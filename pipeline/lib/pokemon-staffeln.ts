@@ -15,16 +15,20 @@ type StaffelFolgen = NonNullable<FranchiseMember['staffelFolgen']>
 
 /** `offen`: die laufende letzte Staffel, deren Ende keine Quelle nennt — ohne `bis` und `folgen`. */
 /** `alteKennung`: die Kennung, unter der die Staffel vom 20. bis 24.11.2026 ein eigener Titel war (Horizonte; Versatz und alte Meldungen). */
-export type StaffelAbschnitt = { nr: number; von: number; bis?: number; folgen?: number; offen?: true; kennung?: number; alteKennung?: number; name?: string }
+/** `behalteSlug`: die Releases dieser Staffel behalten ihren Slug (`pipeline/lib/staffel-titel.ts`). */
+export type StaffelAbschnitt = { nr: number; von: number; bis?: number; folgen?: number; offen?: true; kennung?: number; alteKennung?: number; name?: string; behalteSlug?: true }
 /** `basis` und `kennung`: der Bau schneidet den Titel in einen Titel je Staffel (`pipeline/lib/staffel-titel.ts`). `staffelzaehlung`: siehe Horizonte-Yaml. */
 export type StaffelGrenzen = { anilistId: number; titel?: string; basis?: number; aktiv?: string; staffelzaehlung?: { von: string; bis: string }; staffeln: StaffelAbschnitt[] }
 
 export const POKEMON_STAFFELN = resolve(ROOT, 'data/curated/pokemon-staffeln.yaml')
 export const HORIZONTE_STAFFELN = resolve(ROOT, 'data/curated/horizonte-staffeln.yaml')
 
-/** Ohne Argument beide Dateien. Fehlt eine Datei (Kulissen anderer Prüfungen), trägt sie nichts bei; eine kaputte Datei wirft. */
+/** Angekündigte weitere Staffeln von Cartoons, die nur einen Sammeltitel haben (TMDB-Kennung; The Mighty Nein Staffel 2). */
+export const CARTOON_STAFFELN = resolve(ROOT, 'data/curated/staffel-titel-cartoons.yaml')
+
+/** Ohne Argument alle drei Dateien. Fehlt eine Datei (Kulissen anderer Prüfungen), trägt sie nichts bei; eine kaputte Datei wirft. */
 export function ladeStaffelGrenzen(...dateien: string[]): StaffelGrenzen[] {
-  return (dateien.length ? dateien : [POKEMON_STAFFELN, HORIZONTE_STAFFELN]).flatMap((datei) =>
+  return (dateien.length ? dateien : [POKEMON_STAFFELN, HORIZONTE_STAFFELN, CARTOON_STAFFELN]).flatMap((datei) =>
     existsSync(datei) ? ((yaml.load(readFileSync(datei, 'utf8')) as { titel?: StaffelGrenzen[] } | null)?.titel ?? []).filter((t) => t.staffeln?.length) : [],
   )
 }
@@ -34,9 +38,9 @@ export function startStaffeln(grenzen: StaffelGrenzen[]): Map<number, number> {
   return new Map(grenzen.map((t) => [t.anilistId, t.staffeln[0]!.nr]))
 }
 
-/** Kennung → letzte Staffel, nur für Titel, die mehr als eine abdecken (Pokémon 527: 5). */
+/** Kennung → letzte Staffel, nur für Titel, die mehr als eine abdecken (Pokémon 527: 5); eine Basis, die die erste Staffel behält (Mighty Nein), deckt nur diese ab. */
 export function staffelEnden(grenzen: StaffelGrenzen[]): Map<number, number> {
-  const mehrere = grenzen.filter((t) => t.staffeln[t.staffeln.length - 1]!.nr > t.staffeln[0]!.nr)
+  const mehrere = grenzen.filter((t) => t.basis !== t.staffeln[0]!.nr && t.staffeln[t.staffeln.length - 1]!.nr > t.staffeln[0]!.nr)
   return new Map(mehrere.map((t): [number, number] => [t.anilistId, t.staffeln[t.staffeln.length - 1]!.nr]))
 }
 

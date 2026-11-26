@@ -16,7 +16,8 @@ import type { StaffelGrenzen } from './pokemon-staffeln.ts'
 import { slugify } from './util.ts'
 
 /** `name`: der offizielle deutsche Staffelname aus der Yaml; ohne ihn heißt die Staffel „<Titel> – Staffel N“. */
-export type StaffelPlanZeile = { nr: number; von: number; bis?: number; kennung: number; name?: string }
+/** `behalteSlug`: die Releases dieser Staffel behalten ihren Slug (Meldungs- und Terminverlauf hängen am Slug); nur, wenn kein Release auf mehrere Staffeln fällt. */
+export type StaffelPlanZeile = { nr: number; von: number; bis?: number; kennung: number; name?: string; behalteSlug?: true }
 /** `quelle`: die Wikipedia-Episodenliste, aus der TV-Termine Staffel und Folge bekommen (setzt die Phase), für `sources`. */
 /** `aktiv`: ab diesem Tag zählen Meldungen zur Basis-Staffel in ihrer Staffelzählung, ältere durchlaufend (Meldungen vor der Aktivierung). */
 export type StaffelPlan = { sammel: number; titel: string; basis: number; staffeln: StaffelPlanZeile[]; quelle?: string; aktiv?: string }
@@ -38,7 +39,7 @@ export function staffelPlaene(grenzen: StaffelGrenzen[]): StaffelPlan[] {
       if (s.kennung === undefined || !istStaffelTitel(s.kennung)) throw new Error(`Staffel-Titel ${g.anilistId}: Staffel ${s.nr} ohne gültige kennung (${s.kennung})`)
       if (vergeben.has(s.kennung)) throw new Error(`Staffel-Titel ${g.anilistId}: kennung ${s.kennung} doppelt`)
       vergeben.add(s.kennung)
-      return { nr: s.nr, von: s.von, ...(s.bis !== undefined ? { bis: s.bis } : {}), kennung: s.kennung, ...(s.name ? { name: s.name } : {}) }
+      return { nr: s.nr, von: s.von, ...(s.bis !== undefined ? { bis: s.bis } : {}), kennung: s.kennung, ...(s.name ? { name: s.name } : {}), ...(s.behalteSlug ? { behalteSlug: true as const } : {}) }
     })
     return [{ sammel: g.anilistId, titel: g.titel ?? String(g.anilistId), basis: g.basis, staffeln, ...(g.aktiv ? { aktiv: g.aktiv } : {}) }]
   })
@@ -150,8 +151,22 @@ export function teileTitel(sammel: Title, plan: StaffelPlan): Title[] {
     if (s.nr !== erste) delete t.deErstausgabe
     if (sammel.streams) t.streams = streams.get(s.nr)!
     if (sammel.watchLinks) t.watchLinks = links.get(s.nr)!
+    if (s.kennung !== plan.sammel) lasseErbeFallen(t, s.nr, erste)
     return t
   })
+}
+
+/**
+ * Was eine abgeleitete Staffel ohne eigenen Weg nicht vom Sammeltitel erbt: `dubHinweis` und `staffeln` gelten den Staffeln, die ihre Quelle
+ * führt (Mighty Nein Staffel 2 stünde sonst mit „laut JustWatch Deutsch“ da). `franchiseId` hängt sie an die Reihe des Sammeltitels (Reihen-Karte).
+ */
+function lasseErbeFallen(t: Title, nr: number, erste: number): void {
+  if (nr !== erste && !t.streams?.length) {
+    delete t.dubHinweis
+    delete t.staffeln
+    delete t.staffelnQuelle
+  }
+  t.franchiseId ??= t.staffelTitel!.sammel
 }
 
 type ToggoFolge = { staffel: number; folge: number; ab: string; bis: string }

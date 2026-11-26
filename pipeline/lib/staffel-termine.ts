@@ -96,7 +96,7 @@ export function zielDesTermins(
 export type TerminTeilung = { releases: Release[]; events: ReleaseEvent[]; ohneTreffer: number; vorher: number; nachher: number }
 
 const gruppenSlug = (r: Release, plan: StaffelPlan, kennung: number): string => {
-  if (kennung === plan.sammel) return r.slug
+  if (kennung === plan.sammel || plan.staffeln.find((s) => s.kennung === kennung)?.behalteSlug) return r.slug
   const auto = `auto-${plan.sammel}-`
   return r.slug.startsWith(auto) ? `auto-${kennung}-${r.slug.slice(auto.length)}` : `${r.slug}-s${plan.staffeln.find((s) => s.kennung === kennung)!.nr}`
 }
@@ -129,6 +129,7 @@ export function teileTermine(
     if (r) {
       neu.releaseSlug = gruppenSlug(r, plan, s.kennung)
       const g = gruppen.get(neu.releaseSlug) ?? { r, kennung: s.kennung, nr: s.nr, events: [] }
+      if (g.kennung !== s.kennung) throw new Error(`Staffel-Titel ${plan.titel}: Release ${r.slug} fällt auf mehrere Staffeln, behalteSlug geht nicht`)
       g.events.push(neu)
       gruppen.set(neu.releaseSlug, g)
     }

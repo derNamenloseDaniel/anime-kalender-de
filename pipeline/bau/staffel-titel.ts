@@ -15,7 +15,7 @@ import { todayIso } from '../../shared/time.ts'
 import { aktivTag, staffelPlaene, teileStreams, teileTitel, teileWatchLinks, type StaffelPlan } from '../lib/staffel-titel.ts'
 import { folgentitelJeSendeplatz, staffelJeFolgentitel, teileTermine } from '../lib/staffel-termine.ts'
 import type { WikiListen } from '../lib/tv-termine.ts'
-import { log, readJson, warn } from '../lib/util.ts'
+import { log, readJson, warn, writeJson } from '../lib/util.ts'
 
 /** Der Sammeltitel vor dem Schnitt samt seinen Releases: Die Folgenliste (`folgen-dateien.ts`) wird über ihn gebaut und danach geteilt. */
 export type StaffelSammel = { plan: StaffelPlan; titel: Title; releases: Release[] }
@@ -25,14 +25,21 @@ export type StaffelEingaben = { plaene: StaffelPlan[]; sendungen: TvSendung[]; w
 export function ladeStaffelEingaben(): StaffelEingaben {
   const ohneTag = staffelPlaene(ladeStaffelGrenzen())
   if (!ohneTag.length) return { plaene: ohneTag, sendungen: [], wiki: {} }
-  /* `aktiv` setzt der Bau aus dem zuletzt ausgelieferten Bestand (`aktivTag`), nicht eine Yaml-Zeile mit einem geratenen Merge-Tag. */
   const vorher = readJson<Title[] | { titles: Title[] }>('public/data/titles.json', [])
-  const plaene = ohneTag.map((p) => ({ ...p, aktiv: p.aktiv ?? aktivTag(Array.isArray(vorher) ? vorher : vorher.titles, p.sammel, todayIso()) }))
   return {
-    plaene,
+    plaene: mitAktivTag(ohneTag, Array.isArray(vorher) ? vorher : vorher.titles, todayIso()),
     sendungen: Object.values(readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {}).sendungen ?? {}),
     wiki: readJson<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {},
   }
+}
+
+/**
+ * `aktiv` setzt der Bau aus dem zuletzt ausgelieferten Bestand (`aktivTag`), nicht eine Yaml-Zeile mit einem geratenen Merge-Tag. Eine Basis ab
+ * Folge 1 (Mighty Nein Staffel 1) zählt in der Staffel wie durchlaufend: Sie braucht keinen Tag (ein Cartoon steht nie in `titles.json`, der
+ * Tag spränge sonst bei jedem Bau auf morgen).
+ */
+export function mitAktivTag(plaene: StaffelPlan[], vorher: Title[], heute: string): StaffelPlan[] {
+  return plaene.map((p) => (p.aktiv || p.staffeln.find((s) => s.nr === p.basis)!.von === 1 ? p : { ...p, aktiv: aktivTag(vorher, p.sammel, heute) }))
 }
 
 const wikiAdresse = (seite: string): string => `https://de.wikipedia.org/wiki/${encodeURI(seite.replace(/ /g, '_'))}`
@@ -105,13 +112,34 @@ function ersetzeAnOrt(titles: Map<number, Title>, alt: number, neu: Title[]): vo
   }
 }
 
-/** Die Phase: jeder Sammeltitel mit `basis` in der Yaml. Gibt die Sammeltitel vor dem Schnitt zurück (für die Folgenlisten). */
+/**
+ * Die Phase: jeder Sammeltitel mit `basis` in der Yaml. Gibt die Sammeltitel der Anime vor dem Schnitt zurück (für die Folgenlisten). Ein
+ * Sammeltitel, der kein Anime des Baus ist, ist ein Cartoon: `cartoons.json` steht seit Phase 05 fertig da und wird hier geschnitten.
+ */
 export function teileStaffelTitel(
   bau: { titles: Map<number, Title>; releases: Release[]; events: ReleaseEvent[] },
   eingaben: StaffelEingaben = ladeStaffelEingaben(),
+  cartoonDatei = 'public/data/cartoons.json',
 ): StaffelSammel[] {
+  const cartoonPlaene = eingaben.plaene.filter((p) => !bau.titles.has(p.sammel))
+  if (cartoonPlaene.length) {
+    const cartoons = readJson<Title[]>(cartoonDatei, [])
+    writeJson(cartoonDatei, teileCartoonStaffeln(cartoons, cartoonPlaene, bau, eingaben))
+  }
   return eingaben.plaene.flatMap((plan) => {
-    const s = teileEinenSammeltitel(plan, bau, eingaben)
+    const s = bau.titles.has(plan.sammel) ? teileEinenSammeltitel(plan, bau, eingaben) : undefined
     return s ? [s] : []
   })
+}
+
+/** Schneidet die Cartoons mit Plan wie einen Anime (dieselbe Funktion, derselbe Riegel); Termine und Releases teilt es an Ort und Stelle. */
+export function teileCartoonStaffeln(
+  cartoons: Title[],
+  plaene: StaffelPlan[],
+  bau: { releases: Release[]; events: ReleaseEvent[] },
+  eingaben: Omit<StaffelEingaben, 'plaene'>,
+): Title[] {
+  const titles = new Map(cartoons.map((t) => [t.id, t]))
+  for (const plan of plaene) teileEinenSammeltitel(plan, { titles, ...bau }, eingaben)
+  return [...titles.values()]
 }

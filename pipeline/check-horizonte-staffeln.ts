@@ -50,9 +50,9 @@ const nachtrag = yaml.load(readFileSync('data/curated/streaming-nachtrag-2026.ya
 const s4 = nachtrag.find((r) => r.slug === 'pokemon-horizonte-s4-rtlplus')
 pruefe('Termin pokemon-horizonte-s4-rtlplus beginnt mit der ersten Folge von Staffel 4', s4?.anilistId === ID && s4.schedule?.firstEpisodeNumber === offen.von, JSON.stringify(s4?.schedule))
 
-/* Ohne Argument liest der Bau beide Dateien; die Hauptserie bleibt bei ihren zwölf Titeln. */
+/* Ohne Argument liest der Bau alle drei Dateien (Pokémon, Horizonte, Cartoons); die Hauptserie bleibt bei ihren zwölf Titeln. */
 const alle = ladeStaffelGrenzen()
-pruefe('ladeStaffelGrenzen() liest beide Dateien (12 + 1)', alle.length === 13 && alle.some((t) => t.anilistId === ID) && ladeStaffelGrenzen(POKEMON_STAFFELN).length === 12, String(alle.length))
+pruefe('ladeStaffelGrenzen() liest alle drei Dateien (12 + 1 + 1)', alle.length === 14 && alle.some((t) => t.anilistId === ID) && ladeStaffelGrenzen(POKEMON_STAFFELN).length === 12, String(alle.length))
 pruefe('staffelQuelle 1 (Standardaufruf wie im Bau)', alleStaffelQuellen().get(ID) === 1, String(alleStaffelQuellen().get(ID)))
 pruefe('staffelBis 4', staffelEnden(alle).get(ID) === 4, String(staffelEnden(alle).get(ID)))
 pruefe('Detaildatei s: drei geschlossene, eine offene Staffel', JSON.stringify(staffelListen(alle).get(ID)) === '[[1,1,45],[2,46,89],[3,90,136],[4,137]]', JSON.stringify(staffelListen(alle).get(ID)))

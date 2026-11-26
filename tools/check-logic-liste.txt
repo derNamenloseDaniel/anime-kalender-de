@@ -659,6 +659,7 @@ pipeline/check-staffel-ohne-seite.ts
 pipeline/check-staffel-riegel.ts
 pipeline/check-staffel-synonyme.ts
 pipeline/check-staffel-teil.ts
+pipeline/check-staffel-titel-cartoon.ts
 pipeline/check-staffel-titel-termine.ts
 pipeline/check-staffel-titel.ts
 pipeline/check-staffel-verdrahtung.ts

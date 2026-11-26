@@ -1,8 +1,9 @@
 /**
  * **Eine angekündigte Staffel ohne eigene Seite** (Daniel, 24.11.2026, The Mighty Nein Staffel 2): Ein künftiges Release, dessen erste Folge
  * hinter der Folgenzahl seines Titels liegt, ist eine weitere Staffel, die nur als Termin am Grundtitel hängt. Sie hat dann keine Detailseite,
- * ihre News-Meldung steht an der falschen Staffel und ihr Sprachhinweis an der Seite der ersten. Titel mit belegten Staffelgrenzen sind
- * ausgenommen: Dort ist jede Staffel ein Abschnitt der Seite (F157).
+ * ihre News-Meldung steht an der falschen Staffel und ihr Sprachhinweis an der Seite der ersten. Keine Ausnahme für Titel mit belegten
+ * Staffelgrenzen (Daniel, 26.11.2026: „jede staffel soll eine detailpage bekommen“): Der Staffel-Schnitt (`pipeline/bau/staffel-titel.ts`)
+ * gibt jeder Staffel einen eigenen Titel, das Release hängt danach an ihm und ist kein Fund mehr.
  */
 import type { Release, Title } from '../../shared/types.ts'
 
@@ -15,15 +16,13 @@ export function staffelnOhneSeite(
   titles: Pick<Title, 'id' | 'episodes' | 'staffeln' | 'titleEn' | 'titleDe'>[],
   releases: Pick<Release, 'slug' | 'titleId' | 'schedule' | 'widerlegt'>[],
   heute: string,
-  mitGrenzen: ReadonlySet<number> = new Set(),
 ): StaffelOhneSeite[] {
   const jeId = new Map(titles.map((t) => [t.id, t]))
   return releases.flatMap((r): StaffelOhneSeite[] => {
     const t = jeId.get(r.titleId)
     const ab = r.schedule?.firstEpisodeNumber
     const am = r.schedule?.firstEpisodeDate
-    /* Titel mit belegten Staffelgrenzen (`data/curated/*-staffeln.yaml`) führen jede Staffel als Abschnitt ihrer Seite (F157, 24.11.2026). */
-    if (!t || mitGrenzen.has(t.id) || r.widerlegt || ab === undefined || am === undefined) return []
+    if (!t || r.widerlegt || ab === undefined || am === undefined) return []
     const folgen = seitenFolgen(t)
     if (am < heute || ab < 2 || folgen === undefined || ab <= folgen) return []
     return [{ slug: r.slug, titleId: t.id, titel: t.titleEn ?? t.titleDe ?? String(t.id), ab, am }]

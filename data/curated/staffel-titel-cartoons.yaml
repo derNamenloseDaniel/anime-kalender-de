@@ -1,0 +1,17 @@
+# Eine angekündigte weitere Staffel eines Cartoons bekommt ihre eigene Detailseite (Daniel, 24.11.2026: „Sobald wir Info zu neuen Staffeln haben,
+# muss es Detailpages dazu geben, mit mindestens Beleg und News-Eintrag“; 26.11.2026: „jede staffel soll eine detailpage bekommen und das neue
+# reiter-feature nutzen“). Gleicher Mechanismus wie `horizonte-staffeln.yaml`: `pipeline/bau/staffel-titel.ts` schneidet den Sammeltitel
+# (hier die TMDB-Kennung -219080) in einen Titel je Staffel; Staffel 1 (`basis`) behält Kennung und Adresse, jede weitere trägt eine `kennung`
+# aus dem Staffel-Raum (7.000.000 bis unter 8.000.000, `shared/staffel-titel.ts`). `von`/`bis` sind durchlaufende Folgennummern des
+# Sammeltitels (Staffel 2 beginnt mit `firstEpisodeNumber` 9 im Release). `behalteSlug`: Meldungs- und Terminverlauf in
+# `data/news-historie.json` hängen am Slug des Releases.
+#
+# The Mighty Nein: Staffel 1 mit 8 Folgen seit 19.11.2025, Staffel 2 alle 8 Folgen am 24.03.2027 bei Prime Video (Quellen am Release
+# `the-mighty-nein-s2-primevideo` in `data/curated/streaming-nachtrag-2026.yaml`).
+titel:
+  - anilistId: -219080
+    titel: "The Mighty Nein"
+    basis: 1
+    staffeln:
+      - { nr: 1, von: 1, bis: 8, folgen: 8, name: "The Mighty Nein" }
+      - { nr: 2, von: 9, bis: 16, folgen: 8, kennung: 7000004, name: "The Mighty Nein – Staffel 2", behalteSlug: true }

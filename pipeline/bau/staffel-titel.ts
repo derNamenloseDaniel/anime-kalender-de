@@ -140,6 +140,6 @@ export function teileCartoonStaffeln(
   eingaben: Omit<StaffelEingaben, 'plaene'>,
 ): Title[] {
   const titles = new Map(cartoons.map((t) => [t.id, t]))
-  for (const plan of plaene) teileEinenSammeltitel(plan, { titles, ...bau }, eingaben)
+  for (const plan of plaene) teileEinenSammeltitel(plan, { releases: bau.releases, events: bau.events, titles }, eingaben)
   return [...titles.values()]
 }

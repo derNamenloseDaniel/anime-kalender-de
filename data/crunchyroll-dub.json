@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-28T14:01:47.883Z",
+  "scrapedAt": "2026-11-28T16:01:42.300Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -70312,7 +70312,7 @@
       "seriesId": "GRE50KV36",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-21",
+      "geprueftAm": "2026-11-28",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -70753,199 +70753,199 @@
               "nummer": 70,
               "guid": "GD9UV5V4X",
               "laufend": 19,
-              "verfuegbarAb": "2019-02-12T23:00:00Z"
+              "verfuegbarAb": "2019-02-12T16:00:00Z"
             },
             {
               "nummer": 71,
               "guid": "GN7UDQGW4",
               "laufend": 20,
-              "verfuegbarAb": "2019-02-19T23:00:00Z"
+              "verfuegbarAb": "2019-02-19T16:00:00Z"
             },
             {
               "nummer": 72,
               "guid": "GK9U31Q8D",
               "laufend": 21,
-              "verfuegbarAb": "2019-02-26T23:00:00Z"
+              "verfuegbarAb": "2019-02-26T16:00:00Z"
             },
             {
               "nummer": 73,
               "guid": "GMKUXKW5Q",
               "laufend": 22,
-              "verfuegbarAb": "2019-03-05T23:00:00Z"
+              "verfuegbarAb": "2019-03-05T16:00:00Z"
             },
             {
               "nummer": 74,
               "guid": "GVWU0KJP7",
               "laufend": 23,
-              "verfuegbarAb": "2019-03-12T22:00:00Z"
+              "verfuegbarAb": "2019-03-12T15:00:00Z"
             },
             {
               "nummer": 75,
               "guid": "G31UXGQ7N",
               "laufend": 24,
-              "verfuegbarAb": "2019-03-19T22:00:00Z"
+              "verfuegbarAb": "2019-03-19T15:00:00Z"
             },
             {
               "nummer": 76,
               "guid": "GPWUKPE5N",
               "laufend": 25,
-              "verfuegbarAb": "2019-03-26T22:00:00Z"
+              "verfuegbarAb": "2019-03-26T15:00:00Z"
             },
             {
               "nummer": 77,
               "guid": "G2XU0EJ31",
               "laufend": 26,
-              "verfuegbarAb": "2019-04-02T22:00:00Z"
+              "verfuegbarAb": "2019-04-02T15:00:00Z"
             },
             {
               "nummer": 78,
               "guid": "G8WUNZEWP",
               "laufend": 27,
-              "verfuegbarAb": "2019-04-09T22:00:00Z"
+              "verfuegbarAb": "2019-04-09T15:00:00Z"
             },
             {
               "nummer": 79,
               "guid": "G50UZQW43",
               "laufend": 28,
-              "verfuegbarAb": "2019-04-16T22:00:00Z"
+              "verfuegbarAb": "2019-04-16T15:00:00Z"
             },
             {
               "nummer": 80,
               "guid": "G0DUN7403",
               "laufend": 29,
-              "verfuegbarAb": "2019-04-23T22:00:00Z"
+              "verfuegbarAb": "2019-04-23T15:00:00Z"
             },
             {
               "nummer": 81,
               "guid": "GEVUZ9DMQ",
               "laufend": 30,
-              "verfuegbarAb": "2019-04-30T22:00:00Z"
+              "verfuegbarAb": "2019-04-30T15:00:00Z"
             },
             {
               "nummer": 82,
               "guid": "G7PU4Q1E4",
               "laufend": 31,
-              "verfuegbarAb": "2019-05-07T22:00:00Z"
+              "verfuegbarAb": "2019-05-07T15:00:00Z"
             },
             {
               "nummer": 83,
               "guid": "G9DUE8MJ9",
               "laufend": 32,
-              "verfuegbarAb": "2019-05-14T22:00:00Z"
+              "verfuegbarAb": "2019-05-14T15:00:00Z"
             },
             {
               "nummer": 84,
               "guid": "G4VUQNV94",
               "laufend": 33,
-              "verfuegbarAb": "2019-05-21T22:00:00Z"
+              "verfuegbarAb": "2019-05-21T15:00:00Z"
             },
             {
               "nummer": 85,
               "guid": "GJWU2Z034",
               "laufend": 34,
-              "verfuegbarAb": "2019-05-28T22:00:00Z"
+              "verfuegbarAb": "2019-05-28T15:00:00Z"
             },
             {
               "nummer": 86,
               "guid": "GN7UDQ1EZ",
               "laufend": 35,
-              "verfuegbarAb": "2019-06-04T22:00:00Z"
+              "verfuegbarAb": "2019-06-04T15:00:00Z"
             },
             {
               "nummer": 87,
               "guid": "GK9U31KJ8",
               "laufend": 36,
-              "verfuegbarAb": "2019-06-11T22:00:00Z"
+              "verfuegbarAb": "2019-06-11T15:00:00Z"
             },
             {
               "nummer": 88,
               "guid": "GVWU0K7EJ",
               "laufend": 37,
-              "verfuegbarAb": "2019-06-18T22:00:00Z"
+              "verfuegbarAb": "2019-06-18T15:00:00Z"
             },
             {
               "nummer": 89,
               "guid": "GPWUKPV74",
               "laufend": 38,
-              "verfuegbarAb": "2019-06-25T22:00:00Z"
+              "verfuegbarAb": "2019-06-25T15:00:00Z"
             },
             {
               "nummer": 90,
               "guid": "G2XU0EGKK",
               "laufend": 39,
-              "verfuegbarAb": "2019-07-02T22:00:00Z"
+              "verfuegbarAb": "2019-07-02T15:00:00Z"
             },
             {
               "nummer": 91,
               "guid": "GD9UVXNE4",
               "laufend": 40,
-              "verfuegbarAb": "2019-07-09T22:00:00Z"
+              "verfuegbarAb": "2019-07-09T15:00:00Z"
             },
             {
               "nummer": 92,
               "guid": "GQJUG2DMD",
               "laufend": 41,
-              "verfuegbarAb": "2019-07-16T22:00:00Z"
+              "verfuegbarAb": "2019-07-16T15:00:00Z"
             },
             {
               "nummer": 93,
               "guid": "G50UZ52ME",
               "laufend": 42,
-              "verfuegbarAb": "2019-07-23T22:00:00Z"
+              "verfuegbarAb": "2019-07-23T15:00:00Z"
             },
             {
               "nummer": 94,
               "guid": "GG1U2GMX0",
               "laufend": 43,
-              "verfuegbarAb": "2019-07-30T22:00:00Z"
+              "verfuegbarAb": "2019-07-30T15:00:00Z"
             },
             {
               "nummer": 95,
               "guid": "GEVUZEPW2",
               "laufend": 44,
-              "verfuegbarAb": "2019-08-06T22:00:00Z"
+              "verfuegbarAb": "2019-08-06T15:00:00Z"
             },
             {
               "nummer": 96,
               "guid": "G9DUE3X98",
               "laufend": 45,
-              "verfuegbarAb": "2019-08-13T22:00:00Z"
+              "verfuegbarAb": "2019-08-13T15:00:00Z"
             },
             {
               "nummer": 97,
               "guid": "G4VUQ23W8",
               "laufend": 46,
-              "verfuegbarAb": "2019-08-20T22:00:00Z"
+              "verfuegbarAb": "2019-08-20T15:00:00Z"
             },
             {
               "nummer": 98,
               "guid": "GJWU2VMQ0",
               "laufend": 47,
-              "verfuegbarAb": "2019-08-27T22:00:00Z"
+              "verfuegbarAb": "2019-08-27T15:00:00Z"
             },
             {
               "nummer": 99,
               "guid": "GK9U3XZWV",
               "laufend": 48,
-              "verfuegbarAb": "2019-09-03T22:00:00Z"
+              "verfuegbarAb": "2019-09-03T15:00:00Z"
             },
             {
               "nummer": 100,
               "guid": "GVWU09V12",
               "laufend": 49,
-              "verfuegbarAb": "2019-09-10T22:00:00Z"
+              "verfuegbarAb": "2019-09-10T15:00:00Z"
             },
             {
               "nummer": 101,
               "guid": "GPWUKGQM8",
               "laufend": 50,
-              "verfuegbarAb": "2019-09-17T22:00:00Z"
+              "verfuegbarAb": "2019-09-17T15:00:00Z"
             },
             {
               "nummer": 102,
               "guid": "G8WUNMD5Q",
               "laufend": 51,
-              "verfuegbarAb": "2019-09-24T22:00:00Z"
+              "verfuegbarAb": "2019-09-24T15:00:00Z"
             }
           ]
         },
@@ -71391,9 +71391,9 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00385471JAJP",
-          "folgen": 8,
-          "kacheln": 8,
-          "deutsch": 3,
+          "folgen": 9,
+          "kacheln": 9,
+          "deutsch": 4,
           "fremd": 3,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -71414,11 +71414,18 @@
               "guid": "GE00385474DEDE",
               "laufend": 3,
               "verfuegbarAb": "2026-11-21T16:00:00Z"
+            },
+            {
+              "nummer": 174,
+              "guid": "GE00385475DEDE",
+              "laufend": 4,
+              "verfuegbarAb": "2026-11-28T16:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00385475DEDE",
         "GE00385474DEDE",
         "GE00385473DEDE",
         "GE00385472DEDE"

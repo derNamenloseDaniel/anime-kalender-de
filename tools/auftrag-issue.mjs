@@ -18,7 +18,7 @@ export const REPO = process.env.GITHUB_REPOSITORY || 'derNamenloseDaniel/anime-k
 
 export async function echtesGh(args) {
   try {
-    const { stdout } = await lauf('gh', args, { maxBuffer: 8 << 20 })
+    const { stdout } = await lauf('gh', args, { maxBuffer: 8 << 20, timeout: 60_000 })
     return { code: 0, out: stdout.trim() }
   } catch (e) {
     return { code: typeof e.code === 'number' ? e.code : 1, out: `${e.stdout ?? ''}${e.stderr ?? ''}`.trim() }

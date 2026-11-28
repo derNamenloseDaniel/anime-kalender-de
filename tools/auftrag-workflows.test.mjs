@@ -18,7 +18,7 @@ const ordner = mkdtempSync(join(tmpdir(), 'raeumen-wf-'))
 try {
   writeFileSync(join(ordner, 'node'), '#!/bin/sh\necho "NODE $*"\n')
   chmodSync(join(ordner, 'node'), 0o755)
-  const fahre = (env) => execFileSync('bash', ['-c', skript], { env: { PATH: `${ordner}:${process.env.PATH}`, ...env }, encoding: 'utf8' }).trim()
+  const fahre = (env) => execFileSync('bash', ['-c', skript], { env: { PATH: `${ordner}:${process.env.PATH}`, ...env }, encoding: 'utf8', timeout: 120_000 }).trim()
   const ziel = 'NODE tools/auftrag-zweige-raeumen.mjs'
   assert.equal(fahre({}), `${ziel} --trocken`, 'Eingabe fehlt')
   assert.equal(fahre({ TROCKEN: '' }), `${ziel} --trocken`, 'Eingabe leer')

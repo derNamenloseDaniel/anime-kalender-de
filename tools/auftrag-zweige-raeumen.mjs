@@ -4,6 +4,7 @@
  *
  *   node tools/auftrag-zweige-raeumen.mjs [--trocken]     (Workflow auftrag-zweige-raeumen.yml)
  */
+import { pathToFileURL } from 'node:url'
 import { echtesGh, REPO } from './auftrag-issue.mjs'
 
 export const FREI_TAGE = 7
@@ -45,7 +46,7 @@ export async function raeumen({ trocken = false, gh = echtesGh, jetzt = () => Da
   return bilanz
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const trocken = process.argv.includes('--trocken')
   raeumen({ trocken }).then((b) => {
     for (const z of b.zeilen) console.log(`${trocken ? 'würde löschen' : 'gelöscht'}: ${z}`)

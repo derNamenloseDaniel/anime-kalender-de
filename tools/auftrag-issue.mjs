@@ -9,6 +9,7 @@
  * Nur REST über `gh api` (GraphQL ist in der Cloud gesperrt). `gh` ist injizierbar: (args) => { code, out }.
  */
 import { execFile } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { zweigName } from './auftrag-reservierung.mjs'
 import { pruefePrivat } from './privat-pruefung.mjs'
@@ -117,6 +118,6 @@ async function main([befehl, ...rest]) {
   return 0
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   main(process.argv.slice(2)).then((c) => process.exit(c), (e) => { console.error(e.message); process.exit(1) })
 }

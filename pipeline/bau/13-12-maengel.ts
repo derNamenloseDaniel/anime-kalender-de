@@ -5,6 +5,7 @@ import type { Release, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
+import { anilistOhneGenre, type AnilistGenreQuellen, type GenreEintrag } from '../lib/maengel-ausnahmen.ts'
 import { adresseMehrfach, COVER_BEKANNT_DATEI, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
@@ -60,6 +61,20 @@ function lazyNeinGilt(): Kontext['neinGilt'] {
   return (id, plattform, ab) => (gilt ??= baueNeinGilt(ladeHandbelege()))(id, plattform, ab)
 }
 
+/** Die AniList-Stände mit Genre-Feld werden erst gelesen, wenn ein Titel ohne Genre sie braucht. */
+function lazyGenreQuelle(): Kontext['quelleOhneGenre'] {
+  let q: AnilistGenreQuellen | undefined
+  const lies = (): AnilistGenreQuellen => {
+    const frei = readJson<{ eintraege?: (GenreEintrag & { id: number })[] }>('data/stammdaten/anilist-eingefroren.json', {}).eintraege ?? []
+    return {
+      jeMal: readJson('data/cache/anilist-media.json', {}),
+      jeAniList: readJson('data/cache/anilist-by-id.json', {}),
+      eingefroren: new Map(frei.map((e): [number, GenreEintrag] => [e.id, e])),
+    }
+  }
+  return (t) => anilistOhneGenre(t, (q ??= lies()))
+}
+
 /** Die Folgenlisten sind dieselben wie in `08-news-tv.ts`; das Programm liest die Art ganz, nicht nur ab gestern. */
 function tvOhneFolgeLesen(titel: Title[], alle: Release[]): Set<number> {
   const programm = readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {}).sendungen ?? {}
@@ -85,6 +100,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     tvOhneFolge: tvOhneFolgeLesen(titel, alle),
     franchiseTeile: (t) => (teile.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id),
     neinGilt: lazyNeinGilt(),
+    quelleOhneGenre: lazyGenreQuelle(),
     ...bildLeser(),
     ...leser(),
   }

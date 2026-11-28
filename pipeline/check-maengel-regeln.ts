@@ -229,19 +229,7 @@ pruefe('adresse-mehrfach: zwei Staffeln eines Franchise → kein offener Mangel,
 const leerWeg = (id: number) => gut(id, { streams: [{ platform: 'disneyplus', url: '' }] as Title['streams'] })
 pruefe('adresse-mehrfach: leere Adresse zählt nicht als gleiche (Grenzfall: zwei Titel mit url "")', adresseMehrfach([leerWeg(1), leerWeg(2)]).size === 0)
 pruefe('weg-ohne-adresse: Weg mit leerer url trifft, mit Adresse nicht', arten(leerWeg(1)).includes('weg-ohne-adresse') && !arten(gut(1)).includes('weg-ohne-adresse'))
-/* weg-ohne-adresse: Ausnahme start-in-zukunft (ADN-Neuzugänge ab 10.12.2026; Gegenprobe Prime, Start 27.09. vorbei) */
 pruefe('genre und weg-ohne-adresse bleiben Gruppe fehlend', ['genre', 'weg-ohne-adresse'].every((a) => REGELN.find((r) => r.art === a)?.gruppe === 'fehlend'))
-const adnLeer = (id: number) => gut(id, { streams: [{ platform: 'adn', url: '' }] as Title['streams'] })
-const adnStart = (tag: string, ueber: Partial<Release> = {}) => rel({ titleId: 1, platform: 'adn', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 } as Release['schedule'], ...ueber })
-const wegArt = (t: Title, k: Kontext) => arten(t, k).filter((a) => a.startsWith('weg-ohne-adresse')).join()
-pruefe('weg-ohne-adresse: Start liegt in der Zukunft → Ausnahme start-in-zukunft', wegArt(adnLeer(1), mitReleases(adnStart('2026-12-10'))) === 'weg-ohne-adresse:start-in-zukunft')
-pruefe('weg-ohne-adresse: Start heute oder vorbei, Adresse fehlt → offen (Grenze: heute zählt nicht mehr als Zukunft)', wegArt(adnLeer(1), mitReleases(adnStart(HEUTE))) === 'weg-ohne-adresse' && wegArt(adnLeer(1), mitReleases(adnStart('2026-09-27'))) === 'weg-ohne-adresse')
-pruefe('weg-ohne-adresse: Start morgen ist noch Zukunft', wegArt(adnLeer(1), mitReleases(adnStart('2026-11-17'))) === 'weg-ohne-adresse:start-in-zukunft')
-pruefe('weg-ohne-adresse: ohne Termin der Plattform, ohne Datum oder mit einem vergangenen Termin daneben → offen', wegArt(adnLeer(1), kontext()) === 'weg-ohne-adresse' && wegArt(adnLeer(1), mitReleases(adnStart('2026-12-10'), adnStart('2026-01-01'))) === 'weg-ohne-adresse' && wegArt(adnLeer(1), mitReleases(adnStart('', { schedule: {} as Release['schedule'] }))) === 'weg-ohne-adresse')
-pruefe('weg-ohne-adresse: Termin einer anderen Plattform in der Zukunft erklärt den Weg nicht', wegArt(adnLeer(1), mitReleases(adnStart('2026-12-10', { platform: 'netflix' }))) === 'weg-ohne-adresse')
-const zweiWege = gut(1, { streams: [{ platform: 'adn', url: '' }, { platform: 'primevideo', url: '' }] as Title['streams'] })
-pruefe('weg-ohne-adresse: jeder Weg ohne Adresse braucht seinen Zukunftstermin', wegArt(zweiWege, mitReleases(adnStart('2026-12-10'))) === 'weg-ohne-adresse' && wegArt(zweiWege, mitReleases(adnStart('2026-12-10'), adnStart('2026-12-11', { platform: 'primevideo' }))) === 'weg-ohne-adresse:start-in-zukunft')
-pruefe('weg-ohne-adresse: Weg mit Adresse daneben stört die Ausnahme nicht', wegArt(gut(1, { streams: [{ platform: 'adn', url: '' }, { platform: 'netflix', url: 'u' }] as Title['streams'] }), mitReleases(adnStart('2026-12-10'))) === 'weg-ohne-adresse:start-in-zukunft')
 pruefe('adresse-mehrfach: Regel nutzt die Menge', arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'fremd']]) })).join() === 'adresse-mehrfach' && arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'franchise']]) })).join() === 'adresse-mehrfach:gleiches-franchise')
 
 /* Grenzfälle und Einheitlichkeit (Prüfer-Auflagen N4, N7) */

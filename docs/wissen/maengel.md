@@ -727,6 +727,18 @@ Wächter: `pipeline/check-banner-serienbild.ts` (Regel, Bau-Leser und Bauschleif
 
 **Lehre:** Ein Bild, das eine Quelle je Serie führt, gehört so wenig zu einer Staffel wie ihre Serienkennung. Wer Bilder einer Quelle übernimmt, prüft, auf welcher Ebene die Quelle sie führt. **Warum Prüfer und Kette es durchließen:** `banner` und `bild-fremdsprachig` zählen nur „fehlt“ und „Schrift“, nicht „gehört zu einem anderen Teil“; der Prüfer von 11.10. prüfte Sprache und Breite der Wahl, nicht die Zugehörigkeit. Prüfer-Vorgabe geschärft (`.claude/agents/pruefer.md`, „Bild je Serie“).
 
+## `bild-fremdsprachig`: TMDB-Staffelplakat statt Serienbild, PoC nicht messbar (28.11.2026, Auftrag maengel-staffelplakat)
+
+**Ergebnis: nicht gebaut.** Der PoC an 15 Titeln war aus der Cloud nicht möglich: `api.themoviedb.org` und `themoviedb.org` antworten mit 403 vom Proxy (`CONNECT tunnel failed`), im Lauf gibt es keinen TMDB-Schlüssel. Es wurde nichts am Netz gemessen und nichts hochgerechnet.
+
+**Was sich ohne Abruf belegen lässt (Stand `data/maengel.json` 28.11.2026, 543 offene `bild-fremdsprachig`, gegen `public/data/titles.json`):** 295 tragen ein AniList-Banner, 239 ein TMDB-Serienbild als Banner (`serienbildFremd`), 49 ein AniList-Cover, 491 ein TMDB-Cover (Sprache ohne Abruf nicht erkennbar); 254 haben Banner und Plakat zugleich.
+
+**Warum die Idee für Gruppe A (AniList-Banner) voraussichtlich nicht trägt:** Der Mangel zählt dort das Banner (Querformat, `bannerImage`). TMDB führt Hintergrundbilder nur je Serie (`/tv/{id}/images`, siehe Abschnitt 26.11.); `/tv/{id}/season/{n}/images` liefert nur Hochformat-Plakate. Ein Staffelplakat kann das Banner darum nicht ersetzen, höchstens das Cover. Das Cover der Titel mit eigener TMDB-Kennung ist schon das Serienplakat; Titel ohne Kennung gehen bereits über die Staffelsuche (`staffelAnwaerter`, `lib/tmdb-staffel-wahl.ts`). Ein Staffelfeld in `tmdb-von-hand.yaml` gibt es nicht.
+
+**Gruppe E (66 Special/OVA/ONA einer größeren Serie, Abschnitt 24.11.):** Hier wäre eine Handzuordnung der Staffelnummer (auch Staffel 0 für Specials, `data/tmdb-staffel0.json` führt sie schon für Folgen) der einzige Gewinn; ob die Staffel ein eigenes, lesbares Plakat führt, ist nur per Abruf zu klären.
+
+**Offen / nächster Schritt:** PoC dort fahren, wo TMDB erreichbar ist (Plakat-Workflow oder lokal): je Titel `GET /3/tv/{id}/season/{n}` und `/images?include_image_language=de,null` für 15 Titel aus A und die Teilstaffeln aus E, zählen: Staffel vorhanden, Plakat vorhanden, de/textlos. Erst bei einem Anteil, der den Aufwand trägt (Vorschlag: mindestens die Hälfte der E-Titel mit lesbarem Staffelplakat), bauen: Staffelnummer je Handbeleg, Abruf je Staffel, Regel `fremdeBilder` erkennt Staffelplakat als erledigt. Für das Banner in Gruppe A bleibt nur der Weg der Reihe (`ersetzeAnilistBanner`) oder ein Handbild.
+
 ## `bild-fremdsprachig`: Stand 28.11.2026 (Gruppen A bis E, Auftrag tmdb-hand-gruppe-e)
 
 Gemessen an `data/maengel.json` (28.11.2026): **539 offen**, 230 behoben, Regel `fremdeBilder` (`pipeline/lib/bild-sprache.ts`) gegen `public/data/titles.json` (Stand `ded517612b`), `data/tmdb-poster.json`, `tmdb-banner.json`, `tmdb-titles.json`. Summe der Gruppen = 539:

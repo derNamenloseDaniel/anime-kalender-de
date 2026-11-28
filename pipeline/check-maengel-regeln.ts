@@ -230,6 +230,7 @@ const leerWeg = (id: number) => gut(id, { streams: [{ platform: 'disneyplus', ur
 pruefe('adresse-mehrfach: leere Adresse zählt nicht als gleiche (Grenzfall: zwei Titel mit url "")', adresseMehrfach([leerWeg(1), leerWeg(2)]).size === 0)
 pruefe('weg-ohne-adresse: Weg mit leerer url trifft, mit Adresse nicht', arten(leerWeg(1)).includes('weg-ohne-adresse') && !arten(gut(1)).includes('weg-ohne-adresse'))
 /* weg-ohne-adresse: Ausnahme start-in-zukunft (ADN-Neuzugänge ab 10.12.2026; Gegenprobe Prime, Start 27.09. vorbei) */
+pruefe('genre und weg-ohne-adresse bleiben Gruppe fehlend', ['genre', 'weg-ohne-adresse'].every((a) => REGELN.find((r) => r.art === a)?.gruppe === 'fehlend'))
 const adnLeer = (id: number) => gut(id, { streams: [{ platform: 'adn', url: '' }] as Title['streams'] })
 const adnStart = (tag: string, ueber: Partial<Release> = {}) => rel({ titleId: 1, platform: 'adn', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 } as Release['schedule'], ...ueber })
 const wegArt = (t: Title, k: Kontext) => arten(t, k).filter((a) => a.startsWith('weg-ohne-adresse')).join()

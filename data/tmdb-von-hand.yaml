@@ -596,3 +596,93 @@
   titel: I Want You To Show Me Your Panties With a Disgusted Face Returns
   geprueftAm: '2026-11-26'
   grund: TMDB führt die Reihe als eine Serie „I Want You to Make a Disgusted Face and Show Me Your Underwear“ (嫌な顔されながらおパンツ見せてもらいたい) mit Staffel 3 für 2026 (https://www.themoviedb.org/tv/80867).
+
+# Banner-Mängel (PR 5313, 28.11.2026): Titel, die der Namensabgleich nicht fand (`miss`), von Hand auf themoviedb.org gesucht (Suche je Tab Filme/Serien, Original- und Fremdtitel).
+# Gefunden = Kennung; nicht gefunden = `ohne: true` (damit zählt die Banner-Ausnahme „TMDB hat keins“ nur mit diesem Beleg, nie allein wegen `miss`).
+- anilistId: 5167
+  tmdbId: 201032
+  kind: tv
+  titel: 'Cream Lemon: New Generation'
+  geprueftAm: '2026-11-28'
+  grund: >-
+    TMDB „Cream Lemon: New Generation“, Original くりいむレモン ニュージェネレーション, ja, 4 Folgen in 1 Staffel (https://www.themoviedb.org/tv/201032); TMDB datiert die Staffel 2011, AniList 2006.
+
+- anilistId: 9978
+  tmdbId: 63689
+  kind: tv
+  titel: Kyouryuu Tankentai Born Free
+  geprueftAm: '2026-11-28'
+  grund: >-
+    TMDB „Dinosaur Expedition Born Free“, Original 恐竜探険隊ボーンフリー, ja, ab 1976-10-01, 25 Folgen, NET (https://www.themoviedb.org/tv/63689). Der Film „Return of the Dinosaurs“ (189229, US 1984) ist ein anderes Werk.
+
+- anilistId: 10019909
+  tmdbId: 997318
+  kind: movie
+  titel: Yi Ge Xin Zuqiu
+  geprueftAm: '2026-11-28'
+  grund: >-
+    TMDB „A New Football“, Original 一个新足球, zh, 01.06.1957, 17 min (https://www.themoviedb.org/movie/997318); dieselbe Kurzfilm-Einheit steht zusätzlich als Serie 158674, AniList führt sie als Film.
+
+- anilistId: 10021154
+  tmdbId: 287614
+  kind: tv
+  titel: Nalgaedallin Ryongma
+  geprueftAm: '2026-11-28'
+  grund: >-
+    TMDB „A Winged Horse“, Original 날개달린 용마, ko, 1983-01-01, Miniserie mit 2 Folgen à 25 min (https://www.themoviedb.org/tv/287614); AniList führt sie als Film.
+
+- anilistId: 669
+  ohne: true
+  kind: tv
+  titel: Kujibiki Unbalance
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Kujibiki Unbalance“ und „くじびきアンバランス“ auf themoviedb.org: nur die TV-Serie 2006 (20736, Ajia-do); das OVA von 2004 (Palm Studio) hat keinen eigenen Eintrag, die Kennung 20736 gehört dem anderen Werk.
+
+- anilistId: 7625
+  ohne: true
+  kind: tv
+  titel: Fairy Dick
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Fairy Dick“, „Yousei Dick“, „Hobberdy Dick“ und „妖精ディック“ auf themoviedb.org: kein Treffer in Filmen und Serien.
+
+- anilistId: 99643
+  ohne: true
+  kind: movie
+  titel: Ookami Heart
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Ookami Heart“, „Ookami Heart 2014“ und „オオカミハート“ auf themoviedb.org: kein Treffer in Filmen und Serien.
+
+- anilistId: 102651
+  ohne: true
+  kind: movie
+  titel: The Perfect World
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „The Perfect World“ (je 7 Serien, 21 Filme, nur Fremdwerke wie Perfect World 2019 und A Perfect World 1994), „… Production I.G“ und „… 2018“ auf themoviedb.org: kein Eintrag der Production-I.G-Musikanimation.
+
+- anilistId: 10016854
+  ohne: true
+  kind: movie
+  titel: Huimie Quanwang De Beijing Gushi
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Doomfist Origin Story“, „Doomfist“ und „毀滅拳王的背景故事“ auf themoviedb.org: kein Treffer (nur „Doomfist Love Story“ 1783377, 2019, ein anderes Video).
+
+- anilistId: 10019036
+  ohne: true
+  kind: movie
+  titel: Shirarezaru Momowarou Monogatari
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Untold Story of Pecharunt“, „Pecharunt“ und „モモワロウ物語“ auf themoviedb.org: kein sinnvoller Treffer (nur „Children Digging for Shrimp“ 1896).
+
+- anilistId: 10020137
+  ohne: true
+  kind: movie
+  titel: Zizuocongming Di Xiao Lu
+  geprueftAm: '2026-11-28'
+  grund: >-
+    Suche „Zizuocongming Di Xiao Lu“ und „自作聪明的小驴“ auf themoviedb.org: kein Treffer in Filmen und Serien.

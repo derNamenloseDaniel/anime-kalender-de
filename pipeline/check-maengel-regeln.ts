@@ -51,6 +51,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   plakat: () => undefined,
   banner: () => undefined,
   serienbildFremd: () => false,
+  quelleOhneGenre: () => false,
   ...ueber,
 })
 const arten = (t: Title, k = kontext()) => zaehleMaengel([t], k).map((x) => (x.grund ? `${x.art}:${x.grund}` : x.art))
@@ -148,6 +149,8 @@ pruefe('genre: aniSearch-Zeile ohne Genre (g leer/Unbestimmt, TMDB-Rückfall ohn
 pruefe('studio: Grenze — 10 Mio. ist die erste aniSearch-Kennung, 9.999.999 noch nicht; Gruppe bleibt fehlend', arten(gut(10_000_000, { studios: [] })).join() === 'studio:quelle-ohne-studio' && arten(gut(9_999_999, { studios: [] })).join() === 'studio' && REGELN.find((r) => r.art === 'studio')!.gruppe === 'fehlend')
 pruefe('studio: aniSearch-Zeile mit Studio ist kein Mangel', arten(gut(10_000_042, { studios: ['X'] })).length === 0)
 pruefe('genre: Treffer', arten(gut(1, { genres: [] })).join() === 'genre')
+pruefe('genre: AniList selbst ohne Genre (quelleOhneGenre) ist Ausnahme; andere Titel und Eigentitel bleiben offen', arten(gut(1, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre:quelle-ohne-genre' && arten(gut(2, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
+pruefe('genre: Titel mit Genre ist kein Mangel, auch wenn die Quelle leer wäre', arten(gut(1), kontext({ quelleOhneGenre: () => true })).length === 0)
 pruefe('laufzeit: Treffer', arten(gut(1, { runtimeMin: undefined })).join() === 'laufzeit')
 pruefe('jahr: Treffer', arten(gut(1, { jpYear: undefined })).join() === 'jahr')
 /* jahr: Ankündigung ohne Startdatum (AniList NOT_YET_RELEASED) ist Ausnahme; Stream oder Nicht-Disc-Termin heben sie auf */
@@ -226,6 +229,7 @@ pruefe('adresse-mehrfach: zwei Staffeln eines Franchise → kein offener Mangel,
 const leerWeg = (id: number) => gut(id, { streams: [{ platform: 'disneyplus', url: '' }] as Title['streams'] })
 pruefe('adresse-mehrfach: leere Adresse zählt nicht als gleiche (Grenzfall: zwei Titel mit url "")', adresseMehrfach([leerWeg(1), leerWeg(2)]).size === 0)
 pruefe('weg-ohne-adresse: Weg mit leerer url trifft, mit Adresse nicht', arten(leerWeg(1)).includes('weg-ohne-adresse') && !arten(gut(1)).includes('weg-ohne-adresse'))
+pruefe('genre und weg-ohne-adresse bleiben Gruppe fehlend', ['genre', 'weg-ohne-adresse'].every((a) => REGELN.find((r) => r.art === a)?.gruppe === 'fehlend'))
 pruefe('adresse-mehrfach: Regel nutzt die Menge', arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'fremd']]) })).join() === 'adresse-mehrfach' && arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'franchise']]) })).join() === 'adresse-mehrfach:gleiches-franchise')
 
 /* Grenzfälle und Einheitlichkeit (Prüfer-Auflagen N4, N7) */

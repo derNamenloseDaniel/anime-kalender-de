@@ -463,6 +463,7 @@ pipeline/check-live-adresse.ts
 pipeline/check-logic.ts
 pipeline/check-luecken-gegenprobe.ts
 pipeline/check-luecken-staffel0.ts
+pipeline/check-maengel-ausnahmen.ts
 pipeline/check-maengel-bau-lauf.ts
 pipeline/check-maengel-regeln.ts
 pipeline/check-maengel-register.ts

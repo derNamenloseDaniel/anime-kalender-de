@@ -686,3 +686,54 @@
   geprueftAm: '2026-11-28'
   grund: >-
     Suche „Zizuocongming Di Xiao Lu“ und „自作聪明的小驴“ auf themoviedb.org: kein Treffer in Filmen und Serien.
+
+# Bild-fremdsprachig, Gruppe E (28.11.2026): Titel ohne Kennung, die nur AniList-Bilder hatten, von Hand auf themoviedb.org gesucht.
+# Eingetragen wird nur, wo die TMDB-Serie bzw. der Film den Titel ganz umfasst; Staffeln einer größeren Serie bleiben draußen (sie fielen in „Serienbild anderer Teil“).
+- anilistId: 1050
+  tmdbId: 35236
+  kind: tv
+  titel: Bobobo-bo Bo-bobo
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Serie „Bobobo-bo Bo-bobo“ (ボボボーボ・ボーボボ) mit einer Staffel zu 76 Folgen (https://www.themoviedb.org/tv/35236).
+- anilistId: 2476
+  tmdbId: 28061
+  kind: tv
+  titel: School Days (TV)
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Serie „School Days“ (2007), Staffel 1 mit 12 Folgen (https://www.themoviedb.org/tv/28061).
+- anilistId: 21858
+  tmdbId: 69293
+  kind: tv
+  titel: Little Witch Academia (TV)
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Serie „Little Witch Academia“ (2017), eine Staffel mit 25 Folgen (https://www.themoviedb.org/tv/69293).
+- anilistId: 104325
+  tmdbId: 327054
+  kind: tv
+  titel: Why the hell are you here, Teacher!?
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Serie „Why the Hell Are You Here, Teacher!“ (なんでここに先生が！？, 2019), Staffel 1 mit 12 Folgen (https://www.themoviedb.org/tv/327054).
+- anilistId: 9032
+  tmdbId: 118301
+  kind: movie
+  titel: 'Inazuma Eleven: Saikyou Gundan Ogre Shuurai'
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Film „Inazuma Eleven Der Film - Angriff von Orge der stärksten Armee“ (劇場版 イナズマイレブン 最強軍団オーガ襲来, 23.12.2010; https://www.themoviedb.org/movie/118301).
+- anilistId: 111015
+  tmdbId: 562464
+  kind: movie
+  titel: 'Annyeong, Tyrano: Yeong-wonhi, Hamkke'
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Film „Mein Freund Tyrano“ (ずっとずっといっしょだよ, 2019, 97 min; https://www.themoviedb.org/movie/562464).
+- anilistId: 17657
+  tmdbId: 525219
+  kind: movie
+  titel: 'Chibi Neko Tom no Daibouken: Chikyuu wo Sukue! Nakama-tachi'
+  geprueftAm: '2026-11-28'
+  grund: TMDB-Film „Tomcat's Big Adventure“ (ちびねこトムの大冒険 地球を救え！なかまたち, 82 min; https://www.themoviedb.org/movie/525219); Uraufführung 23.01.1994 (Anime News Network), TMDB nennt die Aufführung 2014.
+- anilistId: 97672
+  tmdbId: 1226221
+  kind: movie
+  titel: 'Danganronpa 3: The End of Kibougamine Gakuen - Kibou-hen'
+  geprueftAm: '2026-11-28'
+  grund: "TMDB-Film „Danganronpa 3: The End of Hope's Peak Academy - Hope Arc“ (29.09.2016, 24 min; https://www.themoviedb.org/movie/1226221)."

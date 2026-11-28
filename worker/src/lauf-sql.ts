@@ -76,6 +76,8 @@ export const LAUF_ARTEN = [
   'Meldungskopie — SQLite-Kopie der Meldungsdaten',
   'Crunchyroll — Regionstest mit fremdem Token',
   'Crunchyroll — Weiche aus der Cloud messen',
+  'Auftrag — Privat-Prüfung',
+  'Auftrag — Zweige räumen',
   'PR-Prüfkette',
   'PR-Prüfer',
   'PR-Prüfer — Neustart bei Nachtrag',

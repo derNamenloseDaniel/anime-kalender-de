@@ -15,6 +15,7 @@ const ERWARTET = ['ANISEARCH_TOKEN', 'CLOUDFLARE_API_TOKEN', 'CR_WEICHE_TOKEN', 
 // Umgebungsnamen, die ein Workflow aus einem Secret setzt, ohne dass sie Schlüssel sind (nur Schalter).
 const KEIN_SCHLUESSEL: Record<string, string> = {
   MERGER_TOKEN_DA: 'Schalter (secrets.NACHT_MERGER_TOKEN != \'\'), kein Wert',
+  PRIVAT_MUSTER: 'Wortliste der Privat-Prüfung (auftrag-privat-pruefung.yml), kein Schlüssel der Datenläufe',
   TROCKEN: 'Schalter (secrets.NACHT_MERGER_TOKEN == \'\'), kein Wert',
 }
 // Anmeldungen der CI (`GH_TOKEN` kommt in Workflows auch aus NACHT_MERGER_TOKEN): `check:logic` entfernt sie wie `tests-alle`.

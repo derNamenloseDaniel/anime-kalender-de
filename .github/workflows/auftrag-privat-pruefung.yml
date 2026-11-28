@@ -1,0 +1,30 @@
+name: Auftrag — Privat-Prüfung
+
+# Jeder Auftrag ist ein öffentliches Issue. Trifft die Prüfung (tools/privat-pruefung.mjs, eingebaute Muster plus Secret PRIVAT_MUSTER),
+# verliert das Issue das Label `auftrag` und bekommt `privat-verdacht`, damit keine Sitzung es greift. Der Treffertext steht nie im Log.
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pruefen:
+    # `labeled` nur, wenn genau `auftrag` dazukam (nachträglich gelabelte Issues); andere Labels lösen keine Prüfung aus.
+    if: contains(github.event.issue.labels.*.name, 'auftrag') && (github.event.action != 'labeled' || github.event.label.name == 'auftrag')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Issue prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVAT_MUSTER: ${{ secrets.PRIVAT_MUSTER }}
+          NUMMER: ${{ github.event.issue.number }}
+        run: node tools/auftrag-issue.mjs pruefen "$NUMMER"

@@ -20,6 +20,17 @@ assert.equal(entscheide(1, [nachtrag], [commit]).erlaubt, true, 'ohne Prüfer-Ur
 assert.equal(entscheide(1, [{ body: 'Urteil: **freigabe**', created_at: urteil.created_at }, nachtrag], [commit]).erlaubt, true, 'Urteil freigabe → allow')
 assert.equal(entscheide(1, [], []).erlaubt, true, 'leer → allow')
 
+const ok = { body: 'Urteil: **ok**', created_at: '2026-11-23T18:10:00Z' }
+const urteil2 = { body: 'Urteil: **aendern**', created_at: '2026-11-23T18:20:00Z' }
+const nachtrag2 = { body: 'Nachtrag: Konflikt behoben', created_at: '2026-11-23T18:30:00Z' }
+assert.equal(entscheide(1, [urteil, { body: '## Nachtrag (Kopf x)', created_at: nachtrag.created_at }], []).erlaubt, false, 'Markdown-Überschrift „## Nachtrag“ zählt')
+assert.equal(entscheide(1, [urteil, { body: 'Kein Nachtrag nötig', created_at: nachtrag.created_at }], []).erlaubt, true, '„Kein Nachtrag“ mitten im Text zählt nicht')
+assert.equal(entscheide(1, [urteil, nachtrag, ok], [commit]).erlaubt, true, 'aendern → Nachtrag → ok → allow')
+assert.equal(entscheide(1, [urteil, nachtrag, { ...ok, body: 'Urteil: freigabe' }], []).erlaubt, true, 'freigabe nach aendern → allow')
+assert.equal(entscheide(1, [urteil, nachtrag, ok, urteil2, nachtrag2], []).erlaubt, false, 'zweites aendern → Nachtrag → deny')
+assert.equal(entscheide(1, [urteil, nachtrag, ok, urteil2], []).erlaubt, true, 'zweites aendern ohne Nachtrag → allow')
+assert.equal(entscheide(1, [{ ...urteil, body: 'Urteil: ändern' }, nachtrag], []).erlaubt, false, 'Umlaut „ändern“ wie aendern')
+
 assert.equal(prNummer('Nachbesserung PR 4747: Punkte'), 4747)
 assert.equal(prNummer('Nachbesserung für #4724'), 4724)
 assert.equal(prNummer('Neue Aufgabe PR 4747'), null, 'ohne „Nachbesserung“: null')

@@ -6,11 +6,14 @@ const REPO = 'derNamenloseDaniel/anime-kalender-de'
 
 /** Entscheidung aus Kommentaren ({body, created_at}) und Commits ({sha, committer}); rein, ohne Netz. */
 function entscheide(pr, kommentare, commits) {
-  const urteile = kommentare.filter((k) => /Urteil:\s*\**\s*aendern/i.test(k.body || ''))
+  const zeitVon = (muster) => kommentare.filter((k) => muster.test(k.body || '')).map((k) => Date.parse(k.created_at))
+  const urteile = zeitVon(/Urteil:\s*\**\s*(aendern|ändern)/i)
   if (!urteile.length) return { erlaubt: true }
-  const urteil = Math.max(...urteile.map((k) => Date.parse(k.created_at)))
+  const urteil = Math.max(...urteile)
+  // Ein späteres ok/freigabe schließt die Runde ab; eine neue Nachbesserung (z. B. Konflikt mit main) ist dann erlaubt.
+  if (zeitVon(/Urteil:\s*\**\s*(ok|freigabe)/i).some((z) => z > urteil)) return { erlaubt: true }
   const nachher = [
-    ...kommentare.filter((k) => /^\s*\**\s*Nachtrag/.test(k.body || '') && Date.parse(k.created_at) > urteil).map((k) => ({ kopf: 'Nachtrag-Kommentar', zeit: k.created_at })),
+    ...kommentare.filter((k) => /^[\s#]*\**\s*Nachtrag/.test(k.body || '') && Date.parse(k.created_at) > urteil).map((k) => ({ kopf: 'Nachtrag-Kommentar', zeit: k.created_at })),
     ...commits.filter((c) => Date.parse(c.committer) > urteil).map((c) => ({ kopf: `Commit ${String(c.sha).slice(0, 9)}`, zeit: c.committer })),
   ]
   if (!nachher.length) return { erlaubt: true }

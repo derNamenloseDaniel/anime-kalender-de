@@ -166,6 +166,24 @@
       "folge": "Wirkt nur, wenn die Weiche zugleich ausfällt; sonst unbemerkt, weil das Secret nach einem Tag ohnehin abgelaufen ist."
     },
     {
+      "id": "PRIVAT_MUSTER",
+      "ort": "github-secret",
+      "wofuer": "Kommagetrennte Wörter, die in öffentlichen Auftrags-Issues nicht vorkommen dürfen (Privat-Prüfung, zusätzlich zu den eingebauten Mustern); der Inhalt steht nie im Repo.",
+      "workflows": [
+        "auftrag-privat-pruefung.yml"
+      ],
+      "gueltig": {
+        "text": "läuft nicht ab (eigene Wortliste)",
+        "beleg": "tools/privat-pruefung.mjs; .github/workflows/auftrag-privat-pruefung.yml",
+        "gueltigBis": null
+      },
+      "erneuerung": {
+        "art": "handgriff",
+        "text": "Wortliste im GitHub-Secret ändern; dieselbe Liste als Cloud-Umgebungsvariable PRIVAT_MUSTER für `auftrag-issue.mjs anlegen`"
+      },
+      "folge": "Fehlt das Secret, prüft der Workflow nur mit den eingebauten Mustern (Warnzeile im Lauf); Namen und Eigenes aus der Liste rutschen dann durch."
+    },
+    {
       "id": "ANISEARCH_TOKEN",
       "ort": "github-secret",
       "wofuer": "aniSearch-API (Synchro-Liste, Limit 1 Abruf je Stunde mit Token, ohne Token 1 je 24 h).",

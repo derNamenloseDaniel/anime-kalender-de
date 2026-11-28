@@ -1,0 +1,37 @@
+name: Auftrag — Zweige räumen
+
+# Löscht Reservierungszweige claude/auftrag-<n> (tools/auftrag-reservierung.mjs), deren Issue geschlossen ist oder deren letzter
+# Zustand „frei“ älter als 7 Tage ist, dazu alle claude/auftrag-test-*. Nur auf Abruf; Trockenlauf ist die Voreinstellung.
+
+on:
+  workflow_dispatch:
+    inputs:
+      trocken:
+        description: 'Trockenlauf: nur zählen, nichts löschen'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  raeumen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Zweige räumen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TROCKEN: ${{ inputs.trocken }}
+        run: |
+          if [ "$TROCKEN" = "true" ]; then
+            node tools/auftrag-zweige-raeumen.mjs --trocken
+          else
+            node tools/auftrag-zweige-raeumen.mjs
+          fi

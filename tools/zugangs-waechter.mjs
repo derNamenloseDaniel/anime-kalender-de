@@ -158,6 +158,7 @@ export function wachePlanBefunde(weckplanText, wacheText) {
 
 /** Workflows, die nur per Abruf starten und bewusst nicht im Weckplan stehen, mit Grund (belegt aus Kopfkommentar und Aufrufern, 13.10.2026). */
 export const OHNE_WECKPLAN = {
+  'auftrag-zweige-raeumen.yml': 'Räumen der Reservierungszweige auf Ansage, Trockenlauf ist Voreinstellung (Kopfkommentar); Weckplan-Eintrag nach Daniels Entscheidung',
   'cache-ablegen.yml': 'startet `tools/cache-holen.mjs` selbst, wenn kein Artefakt jünger als 24 h ist (Kopfkommentar: „Nur auf Abruf, ohne Zeitplan“)',
   'claude-auftrag.yml': 'von Hand angestoßener Arbeitsauftrag (Kopfkommentar)',
   'crunchyroll-nachholen.yml': 'Nachhol-Lauf von Hand, auf Ansage (Kopfkommentar)',

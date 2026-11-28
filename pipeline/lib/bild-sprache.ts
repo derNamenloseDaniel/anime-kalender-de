@@ -12,19 +12,14 @@ export function alsLookup<T>(roh: Record<string, T | null>, gilt: Record<string,
 }
 
 /**
- * Titel ohne TMDB-Serie haben nie einen Banner-Abruf (`holeBanner` fragt nur Titel mit Kennung): „nie gesucht“ ist für sie falsch, TMDB hat kein Banner (`null`).
- * Das sind die von Hand belegten (`ohne: true` in `data/tmdb-von-hand.yaml`) und die Treffer-losen im Titelabruf (`tmdbOhneSerie`). Ein vorhandener Eintrag gewinnt.
+ * Titel, für die von Hand belegt ist, dass TMDB sie nicht führt (`ohne: true` in `data/tmdb-von-hand.yaml`), haben nie einen Banner-Abruf (`holeBanner` fragt nur Titel mit Kennung):
+ * „nie gesucht“ ist für sie falsch, TMDB hat kein Banner (`null`). Ein vorhandener Eintrag gewinnt. Ein `miss` ohne Kennung genügt nicht: er heißt nur „Namensabgleich fand nichts“ oder „Suche scheiterte“.
  */
 export function bannerOhneTmdbSerie<T>(banner: BildLookup<T>, ohneSerie: ReadonlySet<number>): BildLookup<T> {
   return (id) => {
     const eintrag = banner(id)
     return eintrag === undefined && ohneSerie.has(id) ? null : eintrag
   }
-}
-
-/** Kennungen, für die der Titelabruf keine TMDB-Serie fand (`miss` ohne Kennung); gescheiterte Suchen (`suchfehler`) und nie abgefragte Titel zählen nicht. */
-export function tmdbOhneSerie(titles: Record<string, { miss?: boolean; tmdbId?: number; suchfehler?: boolean }>): Set<number> {
-  return new Set(Object.entries(titles).filter(([, e]) => e.miss && !e.tmdbId && !e.suchfehler).map(([id]) => Number(id)))
 }
 
 /** Grund, warum ein Bild mit fremder Schrift zu Recht steht. */

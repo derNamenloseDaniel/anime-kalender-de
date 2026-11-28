@@ -16,8 +16,8 @@ import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { MAENGEL_DATEI, schreibeFort, serialisiere, type Register } from '../lib/maengel-register.ts'
 import { BANNER_DATEI } from '../lib/tmdb-banner.ts'
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
-import { alsLookup, bannerOhneTmdbSerie, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
-import { ohneKennungen } from '../lib/tmdb-von-hand.ts'
+import { alsLookup, bannerOhneTmdbSerie, tmdbOhneSerie, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
+import { mitHandvorrang, ohneKennungen } from '../lib/tmdb-von-hand.ts'
 import { serienbildFremd } from './banner-serienbild.ts'
 import { serienDaten } from './produkt-regel.ts'
 
@@ -50,7 +50,7 @@ function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
       return serienbildFremd(t, zuordnung, folgen, geteilt)
     },
     plakat: bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)'),
-    banner: bannerOhneTmdbSerie(bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)'), ohneKennungen()),
+    banner: bannerOhneTmdbSerie(bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)'), new Set([...ohneKennungen(), ...tmdbOhneSerie(mitHandvorrang(readJson('data/tmdb-titles.json', {})))])),
   }
 }
 

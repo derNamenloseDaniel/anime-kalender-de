@@ -2,7 +2,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
-import { alsLookup, bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
+import { alsLookup, bannerOhneTmdbSerie, tmdbOhneSerie } from './lib/bild-sprache.ts'
 import { franchiseTeile } from './lib/folgenzahl-erklaerung.ts'
 
 let verletzt = 0
@@ -94,6 +94,10 @@ pruefe('bild-fremdsprachig: TMDB-Banner einer anderen Staffel (Serienbild bleibt
 /* Titel ohne TMDB-Serie (Suche ohne Treffer): kein Banner-Abruf, also „TMDB hat keins“ statt „nie gesucht“ */
 const ohneSerie = bannerOhneTmdbSerie(alsLookup({ 5: { p: '/b.jpg' }, 6: null }, { 5: { p: '/b.jpg' }, 6: null }), new Set([1, 5, 6]))
 pruefe('bannerOhneTmdbSerie: ohne Serie und ohne Eintrag null, Eintrag gewinnt, andere bleiben undefined', ohneSerie(1) === null && ohneSerie(5)?.p === '/b.jpg' && ohneSerie(6) === null && ohneSerie(2) === undefined)
+const missSet = tmdbOhneSerie({ 1: { miss: true }, 2: { miss: true, suchfehler: true }, 3: { miss: true, tmdbId: 9 }, 4: {} })
+pruefe('tmdbOhneSerie: nur miss ohne Kennung und ohne Suchfehler; nie abgefragt (5) fehlt', missSet.size === 1 && missSet.has(1) && !missSet.has(5))
+const missBanner = bannerOhneTmdbSerie<{ p: string }>(() => undefined, missSet)
+pruefe('banner: miss-Titel ohne Banner-Eintrag, allein in der Reihe: Ausnahme; nie abgefragter Titel offen', arten(ohneBanner, kontext({ banner: missBanner })).join() === 'banner:kein-banner-bekannt' && arten(gut(5, { bannerImage: undefined }), kontext({ banner: missBanner })).join() === 'banner')
 pruefe('banner: Titel ohne TMDB-Serie, allein in der Reihe: Ausnahme', arten(ohneBanner, kontext({ banner: ohneSerie })).join() === 'banner:kein-banner-bekannt')
 pruefe('banner: Titel ohne TMDB-Serie, Teil mit Banner in der Reihe: offen', arten(ohneBanner, kontext({ banner: ohneSerie, franchiseTeile: (t) => (t.id === 1 ? teile(true) : []) })).join() === 'banner')
 pruefe('bild-fremdsprachig: AniList-Banner und -Cover, Titel ohne TMDB-Serie und ohne Plakat: Ausnahme', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ plakat: () => null, banner: ohneSerie })).join() === 'bild-fremdsprachig:keine-lesbare-fassung')

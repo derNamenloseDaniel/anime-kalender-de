@@ -1,21 +1,21 @@
 # Kontrollmessung: Streaming Availability API
 
-Stand 2026-11-07. Erzeugt von `npm run data:motn:check`, **nicht von Hand pflegen**.
+Stand 2026-11-29. Erzeugt von `npm run data:motn:check`, **nicht von Hand pflegen**.
 
-Bestand: **2123 Serien** der Quelle, davon **835 Zuordnungen**
-zu unseren Einträgen. Davon ließen sich **513** gegen einen unabhängigen Beleg halten
+Bestand: **2192 Serien** der Quelle, davon **865 Zuordnungen**
+zu unseren Einträgen. Davon ließen sich **546** gegen einen unabhängigen Beleg halten
 (Handprüfung oder Crunchyroll-Serienseite).
 
 | | Zahl |
 |---|---|
-| bestätigt (wir ja, Quelle ja) | 170 |
-| **widersprochen** (wir nein, Quelle ja) | 4 |
-| Quelle schweigt (wir ja, Quelle führt es nicht) | 339 |
+| bestätigt (wir ja, Quelle ja) | 195 |
+| **widersprochen** (wir nein, Quelle ja) | 5 |
+| Quelle schweigt (wir ja, Quelle führt es nicht) | 346 |
 
 **Nur die mittlere Zeile ist ein Widerspruch.** Die untere ist der bekannte Verzug der Quelle:
 Sie belegt, was da ist, nie was fehlt (siehe `pipeline/lib/motn.ts`).
 
-**Wie belastbar die Null ist: 29 der 513 Vergleiche standen gegen ein belegtes *Nein*.**
+**Wie belastbar die Null ist: 32 der 546 Vergleiche standen gegen ein belegtes *Nein*.**
 Nur die können überhaupt ein Widerspruch werden — die übrigen messen, ob die Quelle eine
 bekannte Synchro auch kennt, nicht ob sie eine erfindet. Die Decke dafür liegt in unserem
 eigenen Bestand: Belegte Absagen gibt es kaum, und mehr Anfragen an die Quelle ändern das
@@ -26,12 +26,12 @@ das Gegenteil belegt haben" — nicht „sie tut es nie".
 
 | Anbieter | verglichen | bestätigt | widersprochen | Quelle schweigt |
 |---|---|---|---|---|
-| crunchyroll | 263 | 10 | 0 | 253 |
-| netflix | 93 | 59 | 0 | 34 |
-| primevideo | 82 | 52 | 3 | 27 |
-| crunchyroll — Kanal `crunchyrollde` | 44 | 29 | 0 | 15 |
+| crunchyroll | 266 | 11 | 0 | 255 |
+| netflix | 98 | 63 | 0 | 35 |
+| primevideo | 98 | 66 | 2 | 30 |
+| crunchyroll — Kanal `crunchyrollde` | 48 | 32 | 1 | 15 |
 | disneyplus | 24 | 17 | 0 | 7 |
-| adn — Kanal `animedigitalde` | 7 | 3 | 1 | 3 |
+| adn — Kanal `animedigitalde` | 12 | 6 | 2 | 4 |
 
 **Crunchyroll ist hier der Prüfstein, nicht das Ziel.** Für 190 Serien wissen wir aus unserem
 eigenen Abruf, ob dort eine deutsche Tonspur liegt — für Netflix wissen wir es fast nirgends
@@ -53,13 +53,14 @@ fehlt bislang jede Trefferquote.
 | Titel | Anbieter | unsere Angabe | Herkunft | Folgen der Quelle |
 |---|---|---|---|---|
 | Date a Live IV | primevideo | keine Synchro | Handprüfung | 35–46 |
+| The Promised Neverland Staffel 2 | crunchyroll | keine Synchro | Handprüfung | 13–23 |
 | Dorohedoro | adn | keine Synchro | Handprüfung | 1–12 |
-| Ragna Crimson | primevideo | keine Synchro | Handprüfung | 1–24 |
+| Demon Slave: The Chained Soldier | adn | keine Synchro | Handprüfung | 1–12 |
 | Yandere Dark Elf: She Chased Me All the Way from Another World! | primevideo | keine Synchro | Handprüfung | 1–12 |
 
 ## Deutscher Ton bei Netflix, aber keine Zuordnung
 
-**55 Serien** trägt die Quelle mit deutschem Netflix-Ton, ohne dass ein Beleg
+**56 Serien** trägt die Quelle mit deutschem Netflix-Ton, ohne dass ein Beleg
 daraus wird. Fast immer ist es die Folgenrechnung: Die Quelle nummeriert ihre Folgen nicht,
 zugeordnet wird über die **Position** in ihrer Liste, und die geht nur auf, wenn die Länge
 exakt zu unserer Staffelaufteilung passt. 26 Einträge für 25 Folgen heißen, dass irgendwo ein
@@ -79,7 +80,6 @@ Antwort.
 | Sword Art Online | Sword Art Online | 2012 | 96 | = | 49 |
 | Fire Force | Fire Force | 2019 | 73 | = | 48 |
 | Baki Hanma | Baki Hanma | 2021 | 39 | = | 39 |
-| Bastard!! Der Gott der Zerstörung | BASTARD‼ -Heavy Metal, Dark Fantasy- | 2022 | 39 | = | 39 |
 | Konosuba: God’s Blessing on This Wonderful World! | KONOSUBA - God's blessing on this wonderful world! | 2016 | 33 | 31 | 33 |
 | Naruto Shippuden | Naruto Shippūden | 2007 | 32 | 500 | 32 |
 | The Eminence in Shadow | The Eminence in Shadow | 2022 | 32 | = | 32 |
@@ -115,6 +115,8 @@ Antwort.
 | Junji Ito Maniac: Japanese Tales of the Macabre | Junji Ito Maniac: Japanese Tales of the Macabre | 2023 | 12 | = | 12 |
 | Dan Da Dan | Dan Da Dan | 2024 | 24 | = | 12 |
 | Ranma 1/2 (2024) | Ranma1/2 | 2024 | 36 | = | 12 |
+| Akane-banashi | Akane-banashi | 2026 | 13 | = | 12 |
+| ID-0 | ID-0 | 2017 | 12 | = | 12 |
 | Shiboyugi: Das Phantom-Mädchen im Spiel des Todes | SHIBOYUGI: Playing Death Games to Put Food on the Table | 2026 | 12 | = | 12 |
 | Saint Seiya: Die Krieger des Zodiac – Teil 2 | SAINT SEIYA: Knights of the Zodiac | 2019 | 48 | 36 | 12 |
 | Pluto | PLUTO | 2023 | 8 | = | 8 |
@@ -132,8 +134,8 @@ Unsere jüngste **beobachtete** Folge gegen die jüngste, die die Quelle führt.
 
 | Release | unsere Folge | beobachtet am | Folge laut Quelle | Tage seit der Beobachtung |
 |---|---|---|---|---|
-| Das Band der Unterwelt | 15 | 2026-10-10 | 17 | 28 |
-| Blue Box: Staffel 2 | 4 | 2026-10-25 | — | 13 |
+| Das Band der Unterwelt | 15 | 2026-10-10 | 17 | 50 |
+| Blue Box: Staffel 2 | 4 | 2026-10-25 | — | 35 |
 
 ## Was diese Quelle liefern kann
 

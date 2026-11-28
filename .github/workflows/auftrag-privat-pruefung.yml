@@ -5,7 +5,7 @@ name: Auftrag — Privat-Prüfung
 
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: read
@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   pruefen:
-    if: contains(github.event.issue.labels.*.name, 'auftrag')
+    # labeled: nur, wenn gerade `auftrag` gesetzt wurde (ein später gesetztes Label an einem schon geprüften Issue löst nichts aus).
+    if: contains(github.event.issue.labels.*.name, 'auftrag') && (github.event.action != 'labeled' || github.event.label.name == 'auftrag')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

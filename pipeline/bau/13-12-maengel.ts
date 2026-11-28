@@ -5,6 +5,7 @@ import type { Release, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
+import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
 import { anilistOhneGenre, type AnilistGenreQuellen, type GenreEintrag } from '../lib/maengel-ausnahmen.ts'
 import { adresseMehrfach, COVER_BEKANNT_DATEI, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
@@ -65,7 +66,7 @@ function lazyNeinGilt(): Kontext['neinGilt'] {
 function lazyGenreQuelle(): Kontext['quelleOhneGenre'] {
   let q: AnilistGenreQuellen | undefined
   const lies = (): AnilistGenreQuellen => {
-    const frei = readJson<{ eintraege?: (GenreEintrag & { id: number })[] }>('data/stammdaten/anilist-eingefroren.json', {}).eintraege ?? []
+    const frei = readJson<{ eintraege?: (GenreEintrag & { id: number })[] }>(EINGEFROREN_DATEI, {}).eintraege ?? []
     return {
       jeMal: readJson('data/cache/anilist-media.json', {}),
       jeAniList: readJson('data/cache/anilist-by-id.json', {}),

@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { todayIso } from '../shared/time.ts'
 import { COVER_BEKANNT_DATEI } from './lib/maengel-regeln.ts'
+import { EINGEFROREN_DATEI } from './lib/katalog-eingefroren.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -120,7 +121,7 @@ schreibe('data/tmdb-titles.json', { 21: { miss: true }, 22: { miss: true, tmdbId
 schreibe('data/tmdb-von-hand.yaml', '- anilistId: 24\n  tmdbId: 99\n  kind: tv\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n- anilistId: 25\n  ohne: true\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n')
 /* Titel 26: AniList führt ihn selbst mit leerer Genre-Liste → Ausnahme quelle-ohne-genre; 27: AniList hat Genres, im Bestand fehlen sie → offen; 28: leer im eingefrorenen Katalog → Ausnahme (Verdrahtung Bau → Quelle). */
 schreibe('data/cache/anilist-media.json', { 9026: { genres: [] }, 9027: { genres: ['Drama'] } })
-schreibe('data/stammdaten/anilist-eingefroren.json', { eintraege: [{ id: 28, genres: [] }] })
+schreibe(EINGEFROREN_DATEI, { eintraege: [{ id: 28, genres: [] }] })
 /* Titel 29: Weg ohne Adresse, ADN-Start 2099 → Ausnahme start-in-zukunft; Titel 30: Start 2020 vorbei → offen (Verdrahtung Bau → Regel). */
 /* Der Import von `luecken-titel.ts` (über `fehlendes`) liest diese Datei schon beim Laden. */
 schreibe('data/kino-ankuendigungen.yaml', '[]')

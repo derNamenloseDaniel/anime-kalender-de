@@ -44,13 +44,14 @@ function bildBestand<T>(datei: string, was: string): BildLookup<T> {
 
 /** Die Bildbestände von TMDB (gewähltes Plakat mit Sprache, Banner) für `banner` und `bild-fremdsprachig`. */
 function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
+  const bannerBestand = bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)')
   return {
     serienbildFremd: (t) => {
       const { zuordnung, folgen, geteilt } = serienDaten()
       return serienbildFremd(t, zuordnung, folgen, geteilt)
     },
     plakat: bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)'),
-    banner: bannerOhneTmdbSerie(bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)'), ohneKennungen()),
+    banner: bannerOhneTmdbSerie(bannerBestand, ohneKennungen()),
   }
 }
 

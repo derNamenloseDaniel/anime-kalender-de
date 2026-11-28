@@ -42,6 +42,11 @@ function bildBestand<T>(datei: string, was: string): BildLookup<T> {
   return alsLookup(roh, ohneGeteilteFilme(roh, was))
 }
 
+/** Titel ohne TMDB-Serie: von Hand belegt oder im Titelabruf ohne Treffer (mit Handvorrang, wie der Bau die Kennungen liest). */
+function ohneSerie(): Set<number> {
+  return new Set([...ohneKennungen(), ...tmdbOhneSerie(mitHandvorrang(readJson('data/tmdb-titles.json', {})))])
+}
+
 /** Die Bildbestände von TMDB (gewähltes Plakat mit Sprache, Banner) für `banner` und `bild-fremdsprachig`. */
 function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
   return {
@@ -50,7 +55,7 @@ function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
       return serienbildFremd(t, zuordnung, folgen, geteilt)
     },
     plakat: bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)'),
-    banner: bannerOhneTmdbSerie(bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)'), new Set([...ohneKennungen(), ...tmdbOhneSerie(mitHandvorrang(readJson('data/tmdb-titles.json', {})))])),
+    banner: bannerOhneTmdbSerie(bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)'), ohneSerie()),
   }
 }
 

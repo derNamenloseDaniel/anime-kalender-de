@@ -82,6 +82,8 @@ await assert.rejects(anlegen({ titel: '', ziel: 'z', fertig: 'f', rang: 1 }, { g
   const zustand = { 1: 'closed', 2: 'open', 3: 'open', 4: 'open', 5: 'open' }
   const bauen = () => attrappe((a) => {
     if (a.includes('--paginate')) return { code: 0, out: zweige.map((z) => z.join('\t')).join('\n') }
+    const rf = /git\/ref\/(heads\/\S+)$/.exec(a[1])
+    if (rf) return { code: 0, out: JSON.stringify({ object: { sha: zweige.find((z) => z[0] === `refs/${rf[1]}`)[1] } }) }
     const m = /issues\/(\d+)$/.exec(a[1])
     if (m) return { code: 0, out: JSON.stringify({ state: zustand[m[1]] }) }
     const c = /git\/commits\/(\w+)$/.exec(a[1])
@@ -103,9 +105,21 @@ await assert.rejects(anlegen({ titel: '', ziel: 'z', fertig: 'f', rang: 1 }, { g
   const { gh } = attrappe((a) => {
     if (a.includes('--paginate')) return { code: 0, out: 'refs/heads/claude/auftrag-test-y\tsha' }
     if (a.includes('DELETE')) return { code: 1, out: 'HTTP 403' }
+    if (/git\/ref\//.test(a[1])) return { code: 0, out: JSON.stringify({ object: { sha: 'sha' } }) }
     return null
   })
   const b = await raeumen({ gh })
   assert.deepEqual([b.geloescht, b.fehler], [0, 1])
+}
+// raeumen: bewegt sich der Zweig zwischen Urteil und Löschen (neuer SHA) oder ist er nicht lesbar, wird er übersprungen und gezählt.
+for (const [name, antwort] of [['neuer SHA', { code: 0, out: JSON.stringify({ object: { sha: 'neu' } }) }], ['unlesbar', { code: 1, out: 'HTTP 404' }]]) {
+  const { gh, aufrufe } = attrappe((a) => {
+    if (a.includes('--paginate')) return { code: 0, out: 'refs/heads/claude/auftrag-test-z\talt' }
+    if (/git\/ref\//.test(a[1])) return antwort
+    return null
+  })
+  const b = await raeumen({ gh })
+  assert.deepEqual([b.geloescht, b.uebersprungen, b.fehler], [0, 1, 0], name)
+  assert.equal(aufrufe.filter((a) => a.includes('DELETE')).length, 0, `${name}: nicht gelöscht`)
 }
 console.log('auftrag-issue: ok')

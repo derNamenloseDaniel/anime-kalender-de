@@ -30,8 +30,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TROCKEN: ${{ inputs.trocken }}
         run: |
-          if [ "$TROCKEN" = "true" ]; then
-            node tools/auftrag-zweige-raeumen.mjs --trocken
-          else
+          # Gelöscht wird nur bei ausdrücklichem "false"; leer oder fehlend heißt Trockenlauf.
+          if [ "$TROCKEN" = "false" ]; then
             node tools/auftrag-zweige-raeumen.mjs
+          else
+            node tools/auftrag-zweige-raeumen.mjs --trocken
           fi

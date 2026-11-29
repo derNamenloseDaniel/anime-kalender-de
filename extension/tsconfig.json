@@ -37,6 +37,7 @@
     "titel-bindung.js",
     "prime-fassungen.js",
     "prime-region.js",
+    "prime-meldung-koerper.js",
     "prime-stand-ziele.js",
     "prime-stand.js",
     "prime-such-bruecke.js",

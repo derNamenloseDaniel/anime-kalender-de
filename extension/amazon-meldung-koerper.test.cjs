@@ -18,6 +18,7 @@ const QUELLEN = [
   'prime-stand-ziele.js',
   'prime-durchgang-suche.js',
   'prime-region.js',
+  'prime-meldung-koerper.js',
   'amazon-knopf-zeichnen.js',
   'amazon.js',
 ]

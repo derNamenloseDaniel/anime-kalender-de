@@ -41,6 +41,7 @@ import { tokenAusKopf, tokenGleich } from './lauf-token.ts'
 import { mitAnmeldeSchutz } from './anmelde-schutz.ts'
 import { digestStand, mitPlatzpruefung, wochenAboFaellig } from './newsletter-kapazitaet.ts'
 import { handleBeleg } from './beleg.ts'
+import { handleStand } from './stand.ts'
 import { loescheAbgelaufenes } from './loeschfristen.ts'
 import { starteFaelligeLaeufe, starteSchnelleLaeufe } from './wecker.ts'
 import { cors, json } from './antwort.ts'
@@ -670,7 +671,7 @@ async function verteile(request: Request, env: Env, ctx: ExecutionContext): Prom
       case '/health':
         return gesundheit(env, ctx)
       default:
-        return json(env, { error: 'Unbekannter Pfad' }, 404)
+        return url.pathname.startsWith('/stand/') ? handleStand(request, env, url) : json(env, { error: 'Unbekannter Pfad' }, 404)
     }
 }
 

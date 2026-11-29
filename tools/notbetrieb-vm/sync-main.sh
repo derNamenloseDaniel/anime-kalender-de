@@ -16,7 +16,7 @@ cd "$REPO"
 # ohne Blobs (Messung auf der VM: 4 s und +18 MB, mit Blobs 129 s und +585 MB). Die Blobs der Spitze holt der Reset unten nach.
 unshallow=""
 [ "$(git rev-parse --is-shallow-repository)" = true ] && unshallow="--unshallow --filter=blob:none"
-git fetch -q $unshallow "$QUELLE" main || { echo "Abgleich ROT: fetch"; exit 1; }
+timeout 900 git fetch -q $unshallow "$QUELLE" main || { echo "Abgleich ROT: fetch"; exit 1; }
 neu="$(git rev-parse FETCH_HEAD)"
 letzter="$(sed -n 's/.*"sha": *"\([0-9a-f]*\)".*/\1/p' "$DIR/sync.json" 2>/dev/null || true)"
 ergebnis=0
@@ -38,7 +38,7 @@ remote="$(git ls-remote origin main | cut -f1)"
 if [ "$remote" != "$neu" ]; then
   # Das Bare-Repo holt den Stand selbst und flach (Spitze samt Baum): ein Push aus der vollständigen, blobfreien Kopie müsste die ganze
   # Historie samt Blobs nachladen (Probe 29.11.2026: über 100 s ohne Ende).
-  git --git-dir="$HOME/ak-origin.git" fetch -q --depth=1 "$QUELLE" "+$neu:refs/heads/main"
+  timeout 600 git --git-dir="$HOME/ak-origin.git" fetch -q --depth=1 "$QUELLE" "+$neu:refs/heads/main"
 fi
 # Wächter und Laufskript laufen aus ~/notbetrieb und ~/vm-lauf.sh (cron); der Abgleich zieht sie nach, über eine Temp-Datei (ein laufendes Skript behält seine Fassung).
 for paar in "tools/notbetrieb.mjs:$HOME/notbetrieb/notbetrieb.mjs" "tools/notbetrieb-vm/vm-lauf.sh:$HOME/vm-lauf.sh" "tools/notbetrieb-vm/sync-main.sh:$HOME/notbetrieb/sync-main.sh" "tools/notbetrieb-vm/cache-ergaenzen.mjs:$HOME/notbetrieb/cache-ergaenzen.mjs"; do

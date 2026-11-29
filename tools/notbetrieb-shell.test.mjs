@@ -33,9 +33,10 @@ function kulisse({ echtGit = false, commitData = '' } = {}) {
   const bin = join(home, 'bin')
   const repo = join(home, 'anime-kalender-de')
   const stub = (name, body) => schreibe(join(bin, name), `#!/usr/bin/env bash\necho "${name} $*" >> "$STUB_LOG"\n${body}\n`, true)
-  stub('npm', 'echo "npm-pwd $PWD" >> "$STUB_LOG"\ncase "$*" in *data:fetch*) touch data/cache/von-fetch.json;; esac\ncase "$*" in *"$STUB_NPM_ROT"*) [ -n "$STUB_NPM_ROT" ] && exit 1;; esac; exit 0')
+  stub('npm', 'echo "npm-pwd $PWD" >> "$STUB_LOG"\ncase "$*" in *data:fetch*) touch "data/cache/"von-fetch.json;; esac\ncase "$*" in *"$STUB_NPM_ROT"*) [ -n "$STUB_NPM_ROT" ] && exit 1;; esac; exit 0')
   stub('npx', 'exit 0')
-  stub('node', 'case "$*" in *cache-ergaenzen*) exit "${STUB_ERGAENZEN:-0}";; esac; exit "${STUB_VORDEPLOY:-0}"')
+  // cache-ergaenzen.mjs läuft echt (Inhalt prüfbar), außer STUB_ERGAENZEN erzwingt einen Exit-Code
+  stub('node', 'case "$*" in *cache-ergaenzen*) [ -n "$STUB_ERGAENZEN" ] && exit "$STUB_ERGAENZEN"; exec "$AK_ECHTES_NODE" "$AK_ERGAENZEN" "${@:2}";; esac; exit "${STUB_VORDEPLOY:-0}"')
   if (!echtGit) stub('git', 'case "$1" in rev-parse) echo abc1234;; esac; exit 0')
   stub('flock', 'exit "${STUB_FLOCK:-0}"')
   schreibe(join(home, '.ak-secrets'), 'NEWSLETTER_API_URL=https://nl.test\n')
@@ -70,7 +71,7 @@ function kulisse({ echtGit = false, commitData = '' } = {}) {
 
 function fahre(k, env, lauf = 'bau') {
   const r = spawnSync(bash, [posix(join(tools, 'notbetrieb-vm', 'vm-lauf.sh')), lauf], {
-    env: { ...process.env, HOME: k.home, PATH: `${k.bin}${delimiter}${process.env.PATH}`, STUB_LOG: k.log, NOTBETRIEB: '', AK_NOTBETRIEB_SIM: '', HAND: '', STUB_SCHRITT_ROT: '', STUB_ERGAENZEN: '', ...env },
+    env: { ...process.env, HOME: k.home, PATH: `${k.bin}${delimiter}${process.env.PATH}`, STUB_LOG: k.log, NOTBETRIEB: '', AK_NOTBETRIEB_SIM: '', HAND: '', STUB_SCHRITT_ROT: '', STUB_ERGAENZEN: '', AK_ECHTES_NODE: posix(process.execPath), AK_ERGAENZEN: posix(join(tools, 'notbetrieb-vm', 'cache-ergaenzen.mjs')), ...env },
     encoding: 'utf8',
     timeout: 120000,
   })
@@ -150,7 +151,7 @@ const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STU
   rmSync(k.home, { recursive: true, force: true })
 }
 { // Simulation: der Klon enthält gh/main, nicht den VM-Stand (Altlast-Commit, ungetrackte Datei) und hat die Cache-Kopie
-  const k = kulisse({ echtGit: true, commitData: '#!/usr/bin/env bash\nfor d in daten.txt unfertig.txt data/cache/alt.json; do echo "$d: $(cat "$d" 2>/dev/null || echo FEHLT)" >> "$STUB_LOG"; done\nexit 0\n' })
+  const k = kulisse({ echtGit: true, commitData: '#!/usr/bin/env bash\nfor d in daten.txt unfertig.txt "data/cache/"alt.json; do echo "$d: $(cat "$d" 2>/dev/null || echo FEHLT)" >> "$STUB_LOG"; done\nexit 0\n' })
   schreibe(join(k.repo, 'unfertig.txt'), 'x\n')
   schreibe(join(k.repo, 'daten.txt'), 'Altlast\n')
   gitIn(k.repo, 'commit', '-q', '-am', 'Altlast')
@@ -179,7 +180,7 @@ const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STU
 }
 
 // cache_auffrischen: Saat, Zeitlimit, Stempel
-const saatDateien = (k, byId = '{"1":{}}', katalog = '{"k":1}') => {
+const saatDateien = (k, byId = '{"1":{}}', katalog = '{"geholtAm":"2026-11-28T04:00:00.000Z","k":1}') => {
   schreibe(join(k.home, 'cache-saat', 'anilist-by-id.json'), byId)
   schreibe(join(k.home, 'cache-saat', 'anilist-katalog.json'), katalog)
 }
@@ -187,26 +188,26 @@ const stempelDatei = (k) => join(k.repo, 'data', 'cache', '.vm-fetch-stempel')
 const uralt = new Date('2000-01-01T00:00:00Z') // älter als jede Datei, die der Test frisch schreibt
 { // Saat da, kein Stempel: by-id ergänzt (Aufruf mit Saat und Ziel), Katalog aus der Saat (neuer), fetch 45 min, Katalog frisch, Stempel
   const k = kulisse()
-  schreibe(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), '{"k":0}')
-  utimesSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), uralt, uralt)
+  schreibe(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), '{"geholtAm":"2026-09-03T00:00:00.000Z","k":0}')
   saatDateien(k)
   const r = fahre(k, { HAND: '1' })
   assert.equal(r.status, 0, r.aufrufe)
   assert.match(r.aufrufe, /^node \S*\/notbetrieb\/cache-ergaenzen\.mjs \S*\/cache-saat\/anilist-by-id\.json data\/cache\/anilist-by-id\.json$/m)
-  assert.equal(readFileSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), 'utf8'), '{"k":1}', 'neuere Saat ersetzt den Katalog')
+  assert.equal(readFileSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), 'utf8'), '{"geholtAm":"2026-11-28T04:00:00.000Z","k":1}', 'jüngere Saat (geholtAm) ersetzt den Katalog')
   assert.match(r.aufrufe, /^schritt --zeit 45m Rohdaten auffrischen \(AniList, TMDB\) -- npm run data:fetch$/m, 'data:fetch mit 45 min')
   assert.match(r.aufrufe, /^schritt --zeit 10m AniList-Katalog auffrischen -- npm run data:katalog -- --frisch$/m)
   assert.equal(existsSync(stempelDatei(k)), true, 'Stempel nach Erfolg')
   assert.ok(r.aufrufe.indexOf('cache-ergaenzen') < r.aufrufe.indexOf('data:fetch'), 'Saat vor dem Abruf')
   rmSync(k.home, { recursive: true, force: true })
 }
-{ // Katalog der VM neuer als die Saat: bleibt
+{ // Katalog der VM frischer (geholtAm) als die Saat, die Saat-Datei aber eben erst abgelegt (neuere Änderungszeit): der VM-Katalog bleibt
   const k = kulisse()
+  const vm = '{"geholtAm":"2026-11-29T00:00:00.000Z","k":"vm"}'
+  schreibe(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), vm)
+  utimesSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), uralt, uralt)
   saatDateien(k)
-  utimesSync(join(k.home, 'cache-saat', 'anilist-katalog.json'), uralt, uralt)
-  schreibe(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), '{"k":"vm"}')
   fahre(k, { HAND: '1' })
-  assert.equal(readFileSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), 'utf8'), '{"k":"vm"}')
+  assert.equal(readFileSync(join(k.repo, 'data', 'cache', 'anilist-katalog.json'), 'utf8'), vm)
   rmSync(k.home, { recursive: true, force: true })
 }
 { // keine Saat: kein Aufruf, Lauf trotzdem

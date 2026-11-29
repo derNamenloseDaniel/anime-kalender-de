@@ -30,21 +30,22 @@ sim_aufsetzen() {
   rm -rf "$SIM_DIR"; mkdir -p "$SIM_DIR/repo"
   local quelle; quelle="$(git -C "$REPO_ECHT" remote get-url gh)" || return 1
   git init -q "$SIM_DIR/repo" || return 1
-  git -C "$SIM_DIR/repo" fetch -q --depth=1 "$quelle" +main:refs/remotes/gh/main || return 1
+  # Netzabrufe mit Zeitlimit: ein hängendes git hielte sonst über den Dateideskriptor 9 das Lock, Folgeläufe endeten mit 3.
+  timeout 600 git -C "$SIM_DIR/repo" fetch -q --depth=1 "$quelle" +main:refs/remotes/gh/main || return 1
   git -C "$SIM_DIR/repo" checkout -q -B main gh/main || return 1
   # Das Wegwerf-Origin trägt die ganze Historie ohne Blobs: der Patch-Notes-Stempel vertieft den flachen Klon aus `origin` (pipeline/lib/patchnotes-datum.ts);
   # aus einem flachen Origin trügen alle 564 Notizen den heutigen Tag (Probe 29.11.2026: „51 Highlights, erlaubt sind 2“).
   local sha; sha="$(git -C "$SIM_DIR/repo" rev-parse gh/main)" || return 1
   git init -q --bare "$SIM_DIR/origin.git" || return 1
   git -C "$SIM_DIR/origin.git" config uploadpack.allowFilter true || return 1
-  git -C "$SIM_DIR/origin.git" fetch -q --filter=blob:none "$quelle" "+$sha:refs/heads/main" || return 1
+  timeout 600 git -C "$SIM_DIR/origin.git" fetch -q --filter=blob:none "$quelle" "+$sha:refs/heads/main" || return 1
   git -C "$SIM_DIR/repo" remote add origin "$SIM_DIR/origin.git" || return 1
   git -C "$SIM_DIR/repo" update-ref refs/remotes/origin/main "$sha" || return 1
   git -C "$SIM_DIR/repo" branch -q --set-upstream-to=origin/main main || return 1
   ln -s "$REPO_ECHT/node_modules" "$SIM_DIR/repo/node_modules" || return 1
   # Der Cache gehört dem Klon (Kopie): die Simulation frischt ihn auf, ohne den der VM zu verändern.
   mkdir -p "$SIM_DIR/repo/data/cache" || return 1
-  if [ -d "$REPO_ECHT/data/cache" ]; then cp -a "$REPO_ECHT/data/cache/." "$SIM_DIR/repo/data/cache/" || return 1; fi
+  if [ -d "$REPO_ECHT/data/cache" ]; then cp -a "$REPO_ECHT/data/cache"/. "$SIM_DIR/repo/data/cache/" || return 1; fi
   REPO="$SIM_DIR/repo"
 }
 sim_aufraeumen() { rm -rf "$SIM_DIR"; }
@@ -82,8 +83,9 @@ cache_auffrischen() {
   if [ -f "$saat/anilist-by-id.json" ]; then
     node "$HOME/notbetrieb/cache-ergaenzen.mjs" "$saat/anilist-by-id.json" data/cache/anilist-by-id.json || echo "Cache-Saat (by-id) nicht eingespielt"
   fi
-  if [ -f "$saat/anilist-katalog.json" ] && [ "$saat/anilist-katalog.json" -nt data/cache/anilist-katalog.json ]; then
-    cp "$saat/anilist-katalog.json" data/cache/anilist-katalog.json || echo "Cache-Saat (Katalog) nicht eingespielt"
+  # Ob die Saat gilt, entscheidet ihr `geholtAm`, nicht die Änderungszeit der Datei (eine eben abgelegte ältere Saat ersetzte sonst einen frischeren Katalog).
+  if [ -f "$saat/anilist-katalog.json" ]; then
+    node "$HOME/notbetrieb/cache-ergaenzen.mjs" --katalog "$saat/anilist-katalog.json" data/cache/anilist-katalog.json || echo "Cache-Saat (Katalog) nicht eingespielt"
   fi
   [ -n "$(find "$stempel" -mmin -1200 2>/dev/null)" ] && return 0
   # tools/schritt.sh endet immer mit 0; der echte Ausgang steht als letzte Zeile (Name, Exit, Dauer) im Protokoll. Ohne Erfolg kein Stempel, der nächste Bau versucht es erneut.

@@ -3,11 +3,13 @@
  * data-cache), die im Ziel fehlen. Vorhandene Schlüssel bleiben unverändert; AniList liefert manche Titel nicht mehr (2265, 2268: 404),
  * die CI hält sie nur noch im Actions-Cache. Nur Node-Bordmittel (läuft auf der VM ohne `npm ci`).
  *
- * Aufruf: node cache-ergaenzen.mjs <saat.json> <ziel.json>
- * Exit: 0 ergänzt oder nichts zu ergänzen, 1 Saat oder Ziel unlesbar bzw. kein Objekt (nichts geschrieben), 2 falscher Aufruf.
+ * Aufruf: node cache-ergaenzen.mjs [--katalog] <saat.json> <ziel.json>
+ * Mit `--katalog` ersetzt die Saat das Ziel ganz, aber nur wenn ihr `geholtAm` jünger ist (oder das Ziel fehlt bzw. keinen lesbaren Stand trägt);
+ * die Änderungszeit der Dateien zählt nicht (eine eben abgelegte, ältere Saat ersetzte sonst einen frischeren Katalog).
+ * Exit: 0 ergänzt/ersetzt oder nichts zu tun, 1 Saat oder Ziel unlesbar bzw. kein Objekt (nichts geschrieben), 2 falscher Aufruf.
  * Ein fehlendes Ziel zählt als leer und wird angelegt; geschrieben wird über eine Temp-Datei, nie halb.
  */
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const istObjekt = (w) => w !== null && typeof w === 'object' && !Array.isArray(w)
@@ -40,13 +42,39 @@ export function ergaenzeDatei(saatPfad, zielPfad) {
   return neu
 }
 
+const stand = (katalog) => Date.parse(katalog?.geholtAm)
+
+/** Die Saat gilt nur mit lesbarem `geholtAm`, das jünger ist als das des Ziels; ein Ziel ohne lesbaren Stand (oder ohne Datei) weicht. */
+export function saatIstJuenger(saat, ziel) {
+  const s = stand(saat)
+  if (!Number.isFinite(s)) return false
+  const z = stand(ziel)
+  return !Number.isFinite(z) || s > z
+}
+
+/** Ersetzt das Ziel ganz durch die Saat, wenn sie jünger ist (siehe `saatIstJuenger`); atomar. Gibt zurück, ob ersetzt wurde. */
+export function ersetzeKatalog(saatPfad, zielPfad) {
+  const saat = lade(saatPfad, false)
+  const ziel = existsSync(zielPfad) ? lade(zielPfad, false) : {}
+  if (!saatIstJuenger(saat, ziel)) return false
+  copyFileSync(saatPfad, `${zielPfad}.neu`)
+  renameSync(`${zielPfad}.neu`, zielPfad)
+  return true
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [saat, ziel] = process.argv.slice(2)
+  const args = process.argv.slice(2)
+  const katalog = args[0] === '--katalog'
+  const [saat, ziel] = katalog ? args.slice(1) : args
   if (!saat || !ziel) {
-    console.error('Aufruf: cache-ergaenzen.mjs <saat.json> <ziel.json>')
+    console.error('Aufruf: cache-ergaenzen.mjs [--katalog] <saat.json> <ziel.json>')
     process.exit(2)
   }
   try {
+    if (katalog) {
+      console.log(`${ziel}: ${ersetzeKatalog(saat, ziel) ? 'durch die jüngere Saat ersetzt' : 'bleibt (Saat nicht jünger nach geholtAm)'}`)
+      process.exit(0)
+    }
     const neu = ergaenzeDatei(saat, ziel)
     console.log(`${ziel}: ${neu.length} Schlüssel aus der Saat ergänzt${neu.length ? ` (${neu.join(',')})` : ''}`)
   } catch (fehler) {

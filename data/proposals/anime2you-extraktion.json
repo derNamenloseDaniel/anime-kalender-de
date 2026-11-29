@@ -1515,6 +1515,10 @@
       "am": "2026-11-10",
       "vorschlaege": 0
     },
+    "1069344": {
+      "am": "2026-11-29",
+      "vorschlaege": 1
+    },
     "1069349": {
       "am": "2026-11-10",
       "vorschlaege": 0
@@ -2509,6 +2513,14 @@
     },
     "1077831": {
       "am": "2026-11-28",
+      "vorschlaege": 0
+    },
+    "1078057": {
+      "am": "2026-11-29",
+      "vorschlaege": 0
+    },
+    "1078063": {
+      "am": "2026-11-29",
       "vorschlaege": 0
     }
   },
@@ -18917,6 +18929,27 @@
       "quelle": "https://www.anime2you.de/news/1077157/apothecary-diaries-staffel-3-netflix-charts-japan/",
       "veroeffentlicht": "2026-11-28",
       "gelesenAm": "2026-11-28"
+    },
+    {
+      "titel": "My Dress-Up Darling",
+      "zitat": "Die zwölfteilige erste Staffel ist ab Dezember 2026 in einer Steelbook-Komplettbox auf Blu-ray erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1069344",
+      "artikel": "»My Dress-Up Darling«-Figur von Marin als Black Lobelia erhält Neuauflage",
+      "quelle": "https://www.anime2you.de/news/1069344/my-dress-up-darling-marin-black-lobelia-neuauflage/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
     }
   ]
 }

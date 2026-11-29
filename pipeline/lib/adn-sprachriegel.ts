@@ -59,6 +59,7 @@ function altesArchiv(pfad: string): MitSprachen[] | undefined {
   try {
     return (JSON.parse(gunzipSync(readFileSync(pfad)).toString()) as { videos?: MitSprachen[] }).videos
   } catch {
+    console.warn(`⚠  ADN-Archiv ${pfad} nicht lesbar — der Vergleich auf verlorene vde entfällt, der Abzug ersetzt es.`)
     return undefined
   }
 }

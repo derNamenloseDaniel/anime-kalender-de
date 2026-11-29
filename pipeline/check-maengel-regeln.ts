@@ -229,6 +229,10 @@ pruefe('adresse-mehrfach: zwei Staffeln eines Franchise → kein offener Mangel,
 const leerWeg = (id: number) => gut(id, { streams: [{ platform: 'disneyplus', url: '' }] as Title['streams'] })
 pruefe('adresse-mehrfach: leere Adresse zählt nicht als gleiche (Grenzfall: zwei Titel mit url "")', adresseMehrfach([leerWeg(1), leerWeg(2)]).size === 0)
 pruefe('weg-ohne-adresse: Weg mit leerer url trifft, mit Adresse nicht', arten(leerWeg(1)).includes('weg-ohne-adresse') && !arten(gut(1)).includes('weg-ohne-adresse'))
+const startTermin = (tag: string, ueber: Partial<Release> = {}): Release => ({ titleId: 1, platform: 'disneyplus', releaseType: 'batch', schedule: { firstEpisodeDate: tag }, sources: ['q'], ...ueber }) as unknown as Release
+const wegGrund = (r: Release[]) => zaehleMaengel([leerWeg(1)], kontext({ releases: new Map([[1, r]]) })).find((x) => x.art === 'weg-ohne-adresse')?.grund
+pruefe('weg-ohne-adresse: belegter Termin nach heute → Ausnahme adresse-erst-zum-start', wegGrund([startTermin('2026-12-10')]) === 'adresse-erst-zum-start')
+pruefe('weg-ohne-adresse: Termin begonnen, ohne Quelle oder ohne Termin → bleibt offen', wegGrund([startTermin(HEUTE)]) === undefined && wegGrund([startTermin('2026-12-10', { sources: [] })]) === undefined && wegGrund([]) === undefined)
 pruefe('genre und weg-ohne-adresse bleiben Gruppe fehlend', ['genre', 'weg-ohne-adresse'].every((a) => REGELN.find((r) => r.art === a)?.gruppe === 'fehlend'))
 pruefe('adresse-mehrfach: Regel nutzt die Menge', arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'fremd']]) })).join() === 'adresse-mehrfach' && arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'franchise']]) })).join() === 'adresse-mehrfach:gleiches-franchise')
 

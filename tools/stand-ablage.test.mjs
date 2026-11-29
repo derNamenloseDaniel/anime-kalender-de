@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { standAnfrage } from './stand-ablage.mjs'
@@ -34,8 +34,7 @@ function mitAttrappe(datei, args, env = {}, mitWorker = true) {
     timeout: 20_000,
     env: { PATH: process.env.PATH, LAUF_TOKEN: 'tok', ...(mitWorker ? { LAUF_WORKER: 'https://w.example.invalid' } : {}), ATTRAPPE_LOG: log, ...env },
   })
-  let anfrage = null
-  try { anfrage = JSON.parse(readFileSync(log, 'utf8')) } catch {}
+  const anfrage = existsSync(log) ? JSON.parse(readFileSync(log, 'utf8')) : null
   return { ...r, anfrage }
 }
 const quelle = join(ordner, 'quelle.bin')

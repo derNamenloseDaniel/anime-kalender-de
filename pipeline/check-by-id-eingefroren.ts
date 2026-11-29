@@ -29,12 +29,12 @@ for (const datei of ['ohne-synchro-von-hand.yaml', 'kino-ankuendigungen.yaml', '
 writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
 process.env.AK_ROOT = wurzel
 
-const medium = (id: number, name: string): AniListMedia =>
+const medium = (id: number, name: string, format = 'TV'): AniListMedia =>
   ({
     id,
     idMal: null,
     title: { romaji: name, english: name, native: null },
-    format: 'TV',
+    format,
     status: 'FINISHED',
     episodes: 12,
     duration: 24,
@@ -79,8 +79,14 @@ try {
   const { baueTitel } = await import('./bau/02-titel.ts')
   const mit = baueTitel({ byMal: {}, confidenceRaw: {}, byAniId: q.byAniId }).titles
   pruefe('baueTitel: beide Titel bleiben im Bestand (ohne Cache-Eintrag)', mit.has(2265) && mit.has(2268), [...mit.keys()])
-  const ohne = baueTitel({ byMal: {}, confidenceRaw: {}, byAniId: { 900001: medium(900001, 'Probe') } }).titles
-  pruefe('Gegenprobe: ohne die eingefrorenen Medien fehlen beide (so fielen sie aus dem Datensatz)', !ohne.has(2265) && !ohne.has(2268))
+
+  // Ein OVA teilt den TMDB-Serien-Schlüssel mit dem eingefrorenen TV-Medium 2268: es erbt ihn nicht (`sperreSerienTreffer` sieht die Mischung, nicht nur den Cache)
+  writeFileSync(join(wurzel, 'data', 'cache', 'anilist-by-id.json'), JSON.stringify({ 900002: medium(900002, 'Anderer Name', 'OVA') }))
+  writeFileSync(join(wurzel, 'data', 'tmdb-titles.json'), JSON.stringify({ 900002: { tmdbId: 55, kind: 'tv', nameDe: 'Serie' }, 2268: { tmdbId: 55, kind: 'tv', nameDe: 'Serie' } }))
+  const geteilt = ladeQuellen()
+  pruefe('sperreSerienTreffer: das OVA erbt den Serien-Treffer des eingefrorenen TV-Mediums nicht', geteilt.tmdbTitles['900002'] === undefined && geteilt.tmdbMehrdeutig.has('900002'), Object.keys(geteilt.tmdbTitles))
+  pruefe('sperreSerienTreffer: das eingefrorene TV-Medium behält seinen Treffer', geteilt.tmdbTitles['2268'] !== undefined)
+  rmSync(join(wurzel, 'data', 'tmdb-titles.json'))
 
   // Ein Cache-Eintrag schlägt die Datei
   writeFileSync(join(wurzel, 'data', 'cache', 'anilist-by-id.json'), JSON.stringify({ 2265: medium(2265, 'Frisch aus dem Abruf') }))

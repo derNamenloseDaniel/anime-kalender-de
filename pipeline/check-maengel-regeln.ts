@@ -52,6 +52,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   banner: () => undefined,
   serienbildFremd: () => false,
   quelleOhneGenre: () => false,
+  anilistStatus: () => undefined,
   ...ueber,
 })
 const arten = (t: Title, k = kontext()) => zaehleMaengel([t], k).map((x) => (x.grund ? `${x.art}:${x.grund}` : x.art))
@@ -112,6 +113,10 @@ pruefe('folgenzahl: altes Jahr, kein Ende, kein Termin ab heute (abgeschlossen, 
 pruefe('folgenzahl: AniList-Status FINISHED ohne Ende ist offen, auch im laufenden Jahr', fz({ jpYear: 2026, jpStatus: 'FINISHED' }, ohneFolgen) === 'folgenzahl' && fz({ jpYear: 1999, jpStatus: 'FINISHED' }, kontext({ folgen: () => undefined, kuenftig: new Set([1]) })) === 'folgenzahl')
 pruefe('folgenzahl: Gegenprobe laufend — RELEASING, Termin ab heute, Jahr dieses Jahres oder ohne Jahr bleiben Ausnahme', fz({ jpYear: 1999, jpStatus: 'RELEASING' }, ohneFolgen) === 'folgenzahl:laeuft' && fz({ jpYear: 1999 }, kontext({ folgen: () => undefined, kuenftig: new Set([1]) })) === 'folgenzahl:laeuft' && fz({ jpYear: 2026 }, ohneFolgen) === 'folgenzahl:laeuft' && fz({ jpYear: undefined }, ohneFolgen) === 'folgenzahl:laeuft')
 pruefe('folgenzahl: CANCELLED ohne Ende ist offen, auch im laufenden Jahr', fz({ jpYear: 2026, jpStatus: 'CANCELLED' }, ohneFolgen) === 'folgenzahl')
+const mitStatus = (status: string | undefined): Kontext => kontext({ folgen: () => undefined, anilistStatus: () => status })
+pruefe('folgenzahl: Hauptbestand ohne jpStatus, AniList-Stand RELEASING (Shin-chan 966, Jahr 1992, kein Ende, kein Termin) läuft noch', fz({ jpYear: 1992 }, mitStatus('RELEASING')) === 'folgenzahl:laeuft', fz({ jpYear: 1992 }, mitStatus('RELEASING')))
+pruefe('folgenzahl: Gegenprobe Stand aus dem Kontext — FINISHED, CANCELLED, HIATUS oder kein Eintrag lassen den alten Titel offen', ['FINISHED', 'CANCELLED', 'HIATUS', undefined].every((s) => fz({ jpYear: 1992 }, mitStatus(s)) === 'folgenzahl'))
+pruefe('folgenzahl: ein jpStatus am Titel (Katalog) geht dem Stand aus dem Kontext vor', fz({ jpYear: 1992, jpStatus: 'FINISHED' }, mitStatus('RELEASING')) === 'folgenzahl')
 const mitTv = (...r: Release[]) => kontext({ folgen: () => undefined, releases: new Map([[1, r]]) })
 const tvStart = (ueber: Partial<Release['schedule']> = {}, art: Partial<Release> = {}) => rel({ platform: 'tv', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-09-19', episodeCount: 10, ...ueber }, ...art })
 pruefe('folgenzahl: Beyblade-X-Form (Jahr 2023, kein Ende, kein künftiger Termin, TV-Wochentakt seit 2026-09-19 ohne Ende) und Pokémon-Form bleiben laufend', fz({ jpYear: 2023 }, mitTv(tvStart())) === 'folgenzahl:laeuft' && fz({ jpYear: 2023 }, mitTv(tvStart({ firstEpisodeDate: '2026-09-16' }))) === 'folgenzahl:laeuft' && fz({ jpYear: 2023 }, mitTv(tvStart({ firstEpisodeDate: HEUTE }))) === 'folgenzahl:laeuft')

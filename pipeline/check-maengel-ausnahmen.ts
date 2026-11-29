@@ -1,6 +1,6 @@
 /** Test der Mängel-Ausnahme „AniList selbst ohne Genre“ (`anilistOhneGenre`): leerer Eintrag zählt, Genres in der Quelle oder fehlender Eintrag lassen den Mangel offen. */
 import type { Title } from '../shared/types.ts'
-import { anilistOhneGenre, type AnilistQuellen } from './lib/maengel-ausnahmen.ts'
+import { anilistOhneGenre, anilistStatus, type AnilistQuellen } from './lib/maengel-ausnahmen.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -20,6 +20,11 @@ pruefe('kein Eintrag in keiner Quelle: offen (Nichtauskunft ist kein Beleg)', !a
 pruefe('Eintrag ohne Genre-Feld: offen', !anilistOhneGenre(titel(10, 7), quellen({ jeMal: { 7: {} } })))
 pruefe('Quellen widersprechen sich (eine leer, eine mit Genres): offen', !anilistOhneGenre(titel(10, 7), quellen({ jeMal: { 7: { genres: [] } }, jeAniList: { 10: { genres: ['Action'] } } })))
 pruefe('Eintrag eines anderen Titels ändert nichts', !anilistOhneGenre(titel(11), quellen({ jeAniList: { 10: { genres: [] } } })))
+
+const stand = (status: string | undefined) => ({ status, genres: [] })
+pruefe('anilistStatus: Eintrag je AniList-Kennung (Shin-chan 966)', anilistStatus(titel(966), quellen({ jeAniList: { 966: stand('RELEASING') } })) === 'RELEASING')
+pruefe('anilistStatus: Eintrag je MAL-Kennung und eingefrorener Katalog gelten, die AniList-Kennung zuerst', anilistStatus(titel(10, 7), quellen({ jeMal: { 7: stand('FINISHED') } })) === 'FINISHED' && anilistStatus(titel(10), quellen({ eingefroren: new Map([[10, stand('CANCELLED')]]) })) === 'CANCELLED' && anilistStatus(titel(10, 7), quellen({ jeAniList: { 10: stand('RELEASING') }, jeMal: { 7: stand('FINISHED') } })) === 'RELEASING')
+pruefe('anilistStatus: kein Eintrag, Eintrag ohne Status oder Eintrag eines anderen Titels: undefined (Nichtauskunft ist kein Status)', anilistStatus(titel(10, 7), quellen()) === undefined && anilistStatus(titel(10), quellen({ jeAniList: { 10: { genres: [] } } })) === undefined && anilistStatus(titel(11), quellen({ jeAniList: { 10: stand('RELEASING') } })) === undefined)
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

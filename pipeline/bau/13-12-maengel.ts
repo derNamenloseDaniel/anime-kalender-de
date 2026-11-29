@@ -6,7 +6,7 @@ import { todayIso } from '../../shared/time.ts'
 import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
-import { anilistOhneGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
+import { anilistOhneGenre, anilistStatus, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
 import { adresseMehrfach, COVER_BEKANNT_DATEI, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
@@ -104,6 +104,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     franchiseTeile: (t) => (teile.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id),
     neinGilt: lazyNeinGilt(),
     quelleOhneGenre: (t) => anilistOhneGenre(t, anilist()),
+    anilistStatus: (t) => anilistStatus(t, anilist()),
     ...bildLeser(),
     ...leser(),
   }

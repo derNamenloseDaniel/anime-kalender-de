@@ -27,6 +27,8 @@ export interface Env extends MailEnv, PushEnv {
   MONITOR_EMAIL?: string
   /** Private Beleg-Ablage (Screenshots, HTML). Optional: Ohne Bindung antwortet /beleg mit 503. */
   BELEGE?: R2Bucket
+  /** Ablage des gebauten Datenstands (/stand/<name>, nur mit LAUF_TOKEN). Optional: Ohne Bindung antwortet /stand mit 503. */
+  STAND?: R2Bucket
   /** Taktgeber der Schnellmessung (Durable Object mit Alarm), siehe schnellmesser.ts. */
   SCHNELLMESSER: DurableObjectNamespace
 }

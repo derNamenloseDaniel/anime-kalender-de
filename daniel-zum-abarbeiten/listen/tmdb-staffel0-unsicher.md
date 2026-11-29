@@ -1,6 +1,6 @@
 # TMDB-Staffel 0: unsichere Treffer
 
-Erzeugt von `pipeline/lib/tmdb-staffel0-abruf.ts` (im Plakat-Lauf). 124 Titel sind zugeordnet (`data/tmdb-staffel0.json`), 104 unsicher (diese Liste), 0 ohne Zuordnung, weil zwei Titel dieselbe Folge träfen.
+Erzeugt von `pipeline/lib/tmdb-staffel0-abruf.ts` (im Plakat-Lauf). 125 Titel sind zugeordnet (`data/tmdb-staffel0.json`), 103 unsicher (diese Liste), 0 ohne Zuordnung, weil zwei Titel dieselbe Folge träfen.
 Sicher heißt: Datum höchstens ±1 Tag, Name der Folge gleich (englisch oder japanisch), Länge gleich, einziger Treffer. Die Spalte „Tage“ ist TMDB minus unser japanischer Start.
 
 | Titel | Start | TMDB | Werte | Grund |
@@ -105,7 +105,6 @@ Sicher heißt: Datum höchstens ±1 Tag, Name der Folge gleich (englisch oder ja
 | [L/R: Licensed by Royalty – Sweet Enemies in the Same Desert](https://anime-kalender.de/#/woche?t=10014631) | 2003-04-25 | [tv/42787/season/0](https://www.themoviedb.org/tv/42787/season/0) Folge 1 | +0 Tage, Länge ±1 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [Sword Art Online: Alicization - War of Underworld Reflection](https://anime-kalender.de/#/woche?t=10014663) | 2019-10-06 | [tv/45782/season/0](https://www.themoviedb.org/tv/45782/season/0) Folge 24 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [Sword Art Online: Alicization - War of Underworld Episode 12.5](https://anime-kalender.de/#/woche?t=10015501) | 2020-07-05 | [tv/45782/season/0](https://www.themoviedb.org/tv/45782/season/0) Folge 25 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
-| [Lupin the 3rd: Part 6 - The Times](https://anime-kalender.de/#/woche?t=10016648) | 2021-10-10 | [tv/31572/season/0](https://www.themoviedb.org/tv/31572/season/0) Folge 3 | +0 Tage, Länge ±2 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [The Faraway Paladin: The Path Taken](https://anime-kalender.de/#/woche?t=10016980) | 2021-11-27 | [tv/123525/season/0](https://www.themoviedb.org/tv/123525/season/0) Folge 1 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [My Hero Academia: Memories](https://anime-kalender.de/#/woche?t=10019221) | 2024-04-06 | [tv/65930/season/0](https://www.themoviedb.org/tv/65930/season/0) Folge 13 | +0 Tage, Länge ±0 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [Gurren Lagann: There are Some Things I Just Have to See!!](https://anime-kalender.de/#/woche?t=10019260) | 2008-02-26 | [tv/21729/season/0](https://www.themoviedb.org/tv/21729/season/0) Folge 1 | -153 Tage, Länge ±0 min, Name gleich | Name gleich, aber Datum oder Länge tragen nicht |

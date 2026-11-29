@@ -488,6 +488,19 @@
   ]
  },
  {
+  "name": "Modul: Seitenadresse nie in der Notiz",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "asinAusAdresse() && asinAusAdresse() !== id",
+    "ersetze": "false"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
   "name": "Modul: Rohfolgen leer",
   "aenderungen": [
    {

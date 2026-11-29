@@ -1,5 +1,5 @@
 /**
- * Was der Prime-Meldeknopf an den Worker schickt, Feld für Feld, für neunzehn Zustände.
+ * Was der Prime-Meldeknopf an den Worker schickt, Feld für Feld, für einunddreißig Zustände.
  *
  * Der Klick-Handler in `amazon.js` baut den Meldungskörper (`plattform`, `notiz`, `titelId`, `rohfolgen` …)
  * mitten im `fetch`. Wer ihn umbaut, soll sehen, dass dieselben Körper herausgehen: Die Soll-Werte stehen in
@@ -100,6 +100,18 @@ const SZENARIEN = [
   fall('Seite nennt andere Kennung', 12, ALLE_DE, EINTRAG_EINS, { htmlAsin: 'B0SEITE123' }),
   fall('Auftrag meint andere Seite', 12, ALLE_DE, EINTRAG_EINS, { pfad: '/gp/video/detail/B0ANDERE99', schluessel: 'B0ANDERE99' }),
   fall('vier Folgen gesperrt', 12, GESPERRT, EINTRAG_EINS),
+  fall('gemischt andersherum', 12, funde(12, (i) => (i < 6 ? JA : DE)), EINTRAG_EINS),
+  fall('nicht abrufbar aus Suche', 12, [], { ausSuche: true, url: 'https://www.amazon.de/s?k=kill+blue', ...EINTRAG_EINS }, { tot: true }),
+  fall('Film aus Suche', 0, funde(1, () => DE), { ausSuche: true, url: 'https://www.amazon.de/s?k=kill+blue', ...EINTRAG_EINS }),
+  fall('Region weg und gesperrt', 12, GESPERRT, EINTRAG_EINS, { zusatz: 'In deiner Region nicht mehr auf Prime Video verfügbar ' }),
+  fall('Kanal-Abo ohne Kauf', 12, ALLE_DE, EINTRAG_EINS, { seite: { zugaenge: ['crunchyrollde'] } }),
+  fall('teilweise geladen, drei Folgen', 12, funde(3, () => DE), EINTRAG_EINS),
+  fall('Kennung am Eintrag, ein Werk', 12, ALLE_DE, { id: 990008, ...EINTRAG_EINS }),
+  fall('drei Ausgaben', 12, ALLE_DE, EINTRAG_EINS, { seite: { staffel: 2, band: 'Season 2, Volume 1', staffeln: [{ nummer: 2 }, { nummer: 2 }, { nummer: 2 }] } }),
+  fall('Adresse wechselt nach dem Laden', 12, ALLE_DE, EINTRAG_EINS, { pfadNachLaden: '/gp/video/detail/B0NACHGELD' }),
+  fall('Adresse wechselt, Kanal-Abo', 12, ALLE_DE, EINTRAG_EINS, { pfadNachLaden: '/gp/video/detail/B0ZWEITE00', seite: { zugaenge: ['crunchyrollde'] } }),
+  fall('Prime-Abo und Kauf', 12, ALLE_DE, EINTRAG_EINS, { seite: { zugaenge: ['prime'], kaufbar: true, gti: 'amzn1.dv.gti.test-2' } }),
+  fall('nur Kauf ohne Leihe', 12, ALLE_DE, EINTRAG_EINS, { seite: { kaufbar: true } }),
 ]
 
 function classList(el) {
@@ -245,6 +257,7 @@ async function lauf(szenario) {
   takten()
   folgenEinspeisen(sk, szenario)
   takten()
+  if (szenario.pfadNachLaden) sk.location.pathname = szenario.pfadNachLaden
   const knopf = angehaengt.find((e) => (e.className || '').includes('ak-amazon-knopf'))
   if (szenario.tot) knopf.dataset.tot = 'true'
   knopf?.hoerer?.click?.()
@@ -277,6 +290,7 @@ function eckwerte(ist) {
   pruefe('Seite unbekannt: Notiz sagt unbekannt=1', notiz('Seite unbekannt').includes('unbekannt=1'), notiz('Seite unbekannt'))
   pruefe('Prime-Abo: zugang=abo und gti in der Notiz', notiz('Prime-Abo').includes('zugang=abo, gti=amzn1.dv.gti.test-1'), notiz('Prime-Abo'))
   pruefe('Kanal-Abo: Kanal-Warnung und ueberKanal', notiz('Kanal-Abo und Kauf').includes('ACHTUNG: Kanal-Titel') && k('Kanal-Abo und Kauf')[0].ueberKanal === true, notiz('Kanal-Abo und Kauf'))
+  pruefe('Adresse wechselt: Notiz nennt die neue Seitenadresse', notiz('Adresse wechselt nach dem Laden').endsWith(', Seitenadresse: B0NACHGELD'), notiz('Adresse wechselt nach dem Laden'))
   pruefe('zwei Ausgaben: Notiz nennt ausgaben=2', notiz('zwei Ausgaben').includes('ausgaben=2'), notiz('zwei Ausgaben'))
   pruefe('Auftrag meint andere Seite: keine Kennung', k('Auftrag meint andere Seite')[0]?.titelId === null, k('Auftrag meint andere Seite')[0]?.titelId)
   pruefe('vier gesperrt: Notiz nennt 4 in der Region gesperrt', notiz('vier Folgen gesperrt').includes('alle 8 Folgen geprüft, 4 in der Region gesperrt'), notiz('vier Folgen gesperrt'))
@@ -285,7 +299,8 @@ function eckwerte(ist) {
 async function haupt() {
   const ist = await sammle()
   if (process.argv.includes('--schreiben')) {
-    writeFileSync(FIXTURE, JSON.stringify(ist, null, 1) + '\n')
+    const zeilen = Object.entries(ist).map(([name, wert]) => ` ${JSON.stringify(name)}: ${JSON.stringify(wert)}`)
+    writeFileSync(FIXTURE, `{\n${zeilen.join(',\n')}\n}\n`)
     console.log(`Fixture geschrieben: ${Object.keys(ist).length} Zustände`)
     return
   }

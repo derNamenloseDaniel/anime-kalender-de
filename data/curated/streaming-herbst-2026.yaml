@@ -580,3 +580,47 @@
   sources:
     - https://www.anime2you.de/news/1073645/call-of-the-night-bald-auf-netflix/
     - https://www.justwatch.com/de/Serie/Call-of-the-Night
+
+# ADN-Neuzugänge im Dezember 2026 (29.11.2026): Anime2You 1077624 (28.11.) nennt für alle vier „Deutsch, Japanisch (UT)“ und die Tage 05., 10., 15. und 21.12.
+# Die ADN-Schnittstelle (gw.api.animationdigitalnetwork.com/show/<id>, Header X-Target-Distribution: de, gemessen 29.11.2026) führt die Serienseiten schon mit
+# `nextVideoReleaseDate` 2026-12-05/10/15/21T08:00:00Z, aber noch ohne Folgen; der Katalog-Sammler (`data/adn-catalog.json`) nimmt nur Serien mit Folgen auf.
+# Jeder Eintrag ersetzt die automatische Übernahme aus dem Artikel (gleicher Titel, Anbieter, Tag), die keine Titelseite trug (Weg ohne Adresse).
+- slug: auto-101291-adn
+  anilistId: 101291
+  platform: adn
+  platformUrl: https://animationdigitalnetwork.com/de/video/1313-rascal-does-not-dream-of-bunny-girl-senpai
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-12-05" }
+  sources:
+    - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
+    - https://gw.api.animationdigitalnetwork.com/show/1313
+
+- slug: auto-6547-adn
+  anilistId: 6547
+  platform: adn
+  platformUrl: https://animationdigitalnetwork.com/de/video/1304-angel-beats
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-12-10" }
+  sources:
+    - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
+    - https://gw.api.animationdigitalnetwork.com/show/1304
+
+- slug: auto-21685-adn
+  anilistId: 21685
+  platform: adn
+  platformUrl: https://animationdigitalnetwork.com/de/video/1314-eromanga-sensei
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-12-15" }
+  sources:
+    - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
+    - https://gw.api.animationdigitalnetwork.com/show/1314
+
+- slug: auto-6746-adn
+  anilistId: 6746
+  platform: adn
+  platformUrl: https://animationdigitalnetwork.com/de/video/1327-durarara
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-12-21" }
+  sources:
+    - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
+    - https://gw.api.animationdigitalnetwork.com/show/1327

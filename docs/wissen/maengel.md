@@ -804,3 +804,9 @@ Stand `data/maengel.json` 29.11.2026: 190 offen (≤ 2020: 110, ab 2021: 20, ohn
 | Modern Love Tokyo (10021510) | nicht neu gesucht | siehe Abschnitt 27.11.2026 (Prime, Tonspur nicht zuordenbar). Offen. |
 
 **Lehre:** Websuche liefert in der Cloud Snippets ohne Seitenabruf; die Regel „Titel + Anbieter + Deutsch in einem Snippet“ trifft bei diesen 20 Titeln nie zu. Wirkliche Fortschritte brauchen Seitenabruf (JustWatch, Prime, bluray-disc.de) oder die Anbieter-Kataloge im Repo.
+
+## Zuordnungsbefunde kein-weg Lauf 2, 29.11.2026 (Auftrag kein-weg-zuordnung-fix)
+
+- **146310 Cat's Eye 2nd Season:** Prime-Handbeleg (alle 73 Folgen Deutsch, Seite 0NRA8APAOPCTKPDYT08UOO3K4B) steht jetzt auch an 146310 mit `teilBereich` 37–73 (2043 hat 36, 146310 37 Folgen; Vorbild Captain Tsubasa 163024). `check:handbelege` grün; Wirkung am Datensatz erst nach dem Bestandsbau messbar. Die Disc-Boxen (`disc-ausgaben.json`, Schlüssel 2043) bleiben unverändert, welche Box welche Folgen trägt, ist nicht belegt.
+- **2827 Calimero:** nicht umgehängt. OFDb nennt die UFA-Kids-DVD „Calimero (1974)“ (nicht erreichbar); nur ein eBay-Eintrag nennt die Folgen 1–4 (Das Spukschloss, Die Autodiebe, Ruf der Außerirdischen, Auf Schatzsuche), moviepilot führt „Auf Schatzsuche“ unter „Staffel 2“ einer Serie ohne Jahresangabe im Treffer. Kein Beleg für 1992 (7004), Wiedervorlage mit Seitenabruf.
+- **10282 Es war einmal:** aniSearch 2808 stimmt (`anisearch-eintraege.json`: „Manga Nippon Mukashibanashi“, 1975, 12 Folgen, MAL 10282, deutsch ab 1979; `anisearch-mal.json` 10282→2808). 2032 ist laut `anisearch-slugs.json` die andere Serie `manga-nippon-mukashibanashi-1976`; die Angabe 2032 aus der Suchausgabe war eine Verwechslung. Keine Änderung.

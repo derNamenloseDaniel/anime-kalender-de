@@ -22884,6 +22884,14 @@
   dub: true
   checkedAt: '2026-10-02'
   note: "Tonspuren: Deutsch — Amazon-Seite 0NRA8APAOPCTKPDYT08UOO3K4B: alle 73 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, zugang=kauf, gti=amzn1.dv.gti.914ca375-26cf-4fa9-8b58-63c3d7b2e09b"
+- anilistId: 146310
+  title: "Cat’s Eye – Ein Supertrio (2nd Season, Folgen 37–73)"
+  platform: primevideo
+  url: https://www.amazon.de/dp/0NRA8APAOPCTKPDYT08UOO3K4B
+  teilBereich: { von: 37, bis: 73 }
+  dub: true
+  checkedAt: '2026-10-02'
+  note: "Tonspuren: Deutsch — Amazon-Seite 0NRA8APAOPCTKPDYT08UOO3K4B: alle 73 Folgen geprüft (bei uns Staffel 1 = 36, Staffel 2 = 37 Folgen, also 37–73), zugang=kauf; Zuordnung nach Folgenzahl, gleiche Seite wie 2043"
 # --- Aus dem Browser gemeldet, abgeholt am 2026-10-18 ---
 
 - anilistId: -44169

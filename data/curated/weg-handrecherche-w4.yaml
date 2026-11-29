@@ -2,7 +2,7 @@
 # Beleg ist die Einzelseite der DVD-Übersicht auf zeichentrickserien.de (abgerufen 29.11.2026; robots.txt sperrt nur /temp und /mairennenloewen); nur Fakten übernommen.
 # Ein Eintrag ohne EAN bekommt vom Build die Amazon.de-Namenssuche.
 
-# Rough Trade brachte die Serie in drei Doppel-DVD-Boxen (25.09.2015, 29.01.2016, 22.04.2016) und als Komplettbox mit sechs DVDs (21.10.2016) heraus; die Seite nennt als Sprache „Deutsch“.
+# „Rough Trade“ steht so auf der Seite (ob Label oder nur Vertrieb, ist dort nicht unterschieden). Die Serie erschien in drei Doppel-DVD-Boxen (25.09.2015, 29.01.2016, 22.04.2016) und als Komplettbox mit sechs DVDs (21.10.2016) heraus; die Seite nennt als Sprache „Deutsch“.
 # Die deutsche Fassung stammt laut de.wikipedia.org von der Bavaria Film Synchron (KiKA-Erstausstrahlung 04.10.2007); Folge 1-26 sind alle Folgen der Serie.
 - slug: shaolin-wuzang-komplette-serie-rough-trade-dvd-2016-10-21
   anilistId: 102501

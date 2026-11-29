@@ -1,0 +1,14 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Anfang endet ohne „…“", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "m.index + m[0].trimEnd().length : m.index", "ersetze": "m.index : m.index" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Trenner „ …“ weg", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "|\\s-\\s|\\s…(?=\\s)/g", "ersetze": "|\\s-\\s/g" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Lookahead nach „…“ weg", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "|\\s…(?=\\s)/g", "ersetze": "|\\s…/g" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Weiche „…“ immer wahr", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "m[0].trim() === '…' ?", "ersetze": "true ?" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Weiche „…“ immer falsch", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "m[0].trim() === '…' ?", "ersetze": "false ?" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: trimEnd -> trim", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "m[0].trimEnd().length", "ersetze": "m[0].trim().length" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: reverse weg", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "      .reverse(),\n  ]", "ersetze": "  ]" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "zuKurz: „…“ zählt als Wort", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "anfang.replace(/\\s…$/, '').split", "ersetze": "anfang.split" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Trenner „…“ ohne Leerzeichen davor", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "|\\s…(?=\\s)/g", "ersetze": "|…(?=\\s)/g" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "reihenAnfang: Lookahead erlaubt Ende (gleichwertig erwartet)", "aenderungen": [{ "datei": "shared/titles.ts", "suche": "|\\s…(?=\\s)/g", "ersetze": "|\\s…(?=\\s|$)/g" }], "tests": ["npx tsx pipeline/check-logic.ts"] },
+  { "name": "zuKurz: Schwelle 2 -> 1", "aenderungen": [{ "datei": "shared/titles.ts", "suche": ".split(/\\s+/).length < 2\n  for", "ersetze": ".split(/\\s+/).length < 1\n  for" }], "tests": ["npx tsx pipeline/check-logic.ts"] }
+]

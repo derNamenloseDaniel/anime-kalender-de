@@ -150,7 +150,8 @@ export function sendungenAnhaengen(
       .map((s) => {
         const ersatzNr = s.folge ? nummerFuer(ersatzNummern, s.folge) : undefined
         const ersatz = ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, s.folge!) ? ersatzNr : undefined
-        const nr = s.folge ? (nummerFuer(nummern, s.folge) ?? ersatz) : undefined
+        const vorspannOhne = s.nummernAus !== undefined && s.folge ? s.folge.replace(VORSPANN, '') : s.folge
+        const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
         /*
           Die Detailseite der Sendung bei tv.de. `/sendung/r/s,<kennung>/` leitet per 301 auf die
           sprechende Adresse weiter — gemessen am 22.09.2026 an One Piece 23.09. 18:20
@@ -222,6 +223,27 @@ function zielFrei(ziel: string, belegt: Map<string, string>, gruppen: Map<string
   return !belegt.has(ziel) && !gruppen.has(ziel)
 }
 
+const VORSPANN = /^[^:]{3,60}:\s*/
+
+/** Die Nummer aus der Liste des Titels, dem tv.de die Sendung gemeldet hat (nur nach Zuordnung über den Vorspann; die Liste führt die Neuauflage dort ab 1, wie das Geschwister). */
+function nummerAusMutter(liste: WikiListen[string] | undefined, folge: string): number | undefined {
+  return liste?.folgen.length ? nummerFuer(nummernNachTitel(liste.folgen, !liste.url), folge) : undefined
+}
+
+/**
+ * Nennt der Vorspann („Fish-Man Island Saga: …“) den Namen genau eines Geschwistertitels, und führt dessen Liste oder die des gemeldeten Titels den
+ * Folgentitel, gehört die Sendung dem Geschwister — auch wenn die Liste des gemeldeten Titels ihn mitführt (Wikipedia-Liste von One Piece, 29.11.2026:
+ * die Folgen der Neuauflage stehen dort in einer zweiten Tabelle ab 1). Der Vorspann ist nie der Name des gemeldeten Titels selbst.
+ */
+function vorspannGeschwister(s: TvSendung, folge: string, eigen: Title | undefined, reihe: Title[], kern: (id: number) => Set<string>): number | undefined {
+  const vorspann = folgenKern(s.folge?.match(/^([^:]{3,60}):\s/)?.[1])
+  const namen = (t: Title | undefined) => [t?.titleDe, t?.titleRomaji, t?.titleEn].map(folgenKern).filter((n) => n)
+  if (vorspann.length < 6 || namen(eigen).some((n) => n.includes(vorspann))) return undefined
+  const kennt = (id: number) => kern(id).has(folge) || aehnlicherKern(kern(id), folge) !== undefined
+  const treffer = reihe.filter((t) => t.id !== s.titleId && namen(t).some((n) => n.includes(vorspann)))
+  return treffer.length === 1 && (kennt(treffer[0]!.id) || kennt(s.titleId)) ? treffer[0]!.id : undefined
+}
+
 export function sendungNeuZuordnen(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
@@ -239,11 +261,13 @@ export function sendungNeuZuordnen(
     reihe.set(f, [...(reihe.get(f) ?? []), t.id])
   }
   return sendungen.map((s) => {
-    const folge = s.folge ? folgenKern(s.folge.replace(/^[^:]{3,60}:\s*/, '')) : ''
+    const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
+    const t = titles.get(s.titleId)
+    const nachName = vorspannGeschwister(s, folge, t, (reihe.get(t?.franchiseId ?? s.titleId) ?? []).map((id) => titles.get(id)!), kern)
+    if (nachName !== undefined) return { ...s, titleId: nachName, nummernAus: s.titleId }
     const eigene = kern(s.titleId)
     if (!eigene.size || eigene.has(folge) || aehnlicherKern(eigene, folge)) return s
-    const t = titles.get(s.titleId)
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))
     return geschwister.length === 1 ? { ...s, titleId: geschwister[0]! } : s
   })

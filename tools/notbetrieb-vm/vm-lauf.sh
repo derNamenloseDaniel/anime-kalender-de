@@ -6,19 +6,24 @@
 # die Meldungen arbeitet der nächste GitHub-Bau noch einmal ein), Messbelege (R2), Claude-Läufe.
 # Löschbedingung: GitHub-Konto frei und Rückführung des VM-Stands erledigt.
 # Aufruf: vm-lauf.sh stuendlich|taeglich|adn|bau
-set -u
-ERG=0   # Exit-Code für den Wächter: 1, wenn Bau oder Auslieferung rot waren
+# Kein -e: die Sammelschritte sind absichtlich weich (tools/schritt.sh), ein roter Schritt stoppt den Lauf nicht.
+set -uo pipefail
+# Exit-Codes für den Wächter: 0 ausgeliefert, 1 Bau oder Auslieferung rot, 3 übersprungen (Lock, Auslieferung verweigert, nichts zu bauen).
+ERG=0
+UEBER=0
+# Ohne ausdrückliches HAND=1 liefert ein Lauf außerhalb des Wächters nicht aus (alter Eintrag, cron direkt).
 LAUF="${1:?Lauf fehlt}"
 REPO="$HOME/anime-kalender-de"
 LOGS="$HOME/ak-logs"
 mkdir -p "$LOGS"
 exec 9>"$HOME/.ak-lauf.lock"
 # Ein Lauf zugleich (ein Arbeitsbaum). Der Stundenlauf stapelt sich nicht, er fällt aus und kommt zur nächsten Stunde wieder.
-flock -n 9 || { echo "$(date '+%F %T') $LAUF übersprungen: anderer Lauf aktiv" >> "$LOGS/uebersprungen.log"; exit 0; }
+flock -n 9 || { echo "$(date '+%F %T') $LAUF übersprungen: anderer Lauf aktiv" >> "$LOGS/uebersprungen.log"; exit 3; }
 exec >> "$LOGS/$LAUF-$(date +%F).log" 2>&1
 echo "=== $(date '+%F %T') $LAUF ==="
 cd "$REPO" || exit 1
 set -a; . "$HOME/.ak-secrets"; set +a
+umask 077   # /tmp/ak-env trägt den Crunchyroll-Zugang
 export GITHUB_ENV=/tmp/ak-env RUNNER_TEMP=/tmp/ak-lauf-$LAUF
 rm -rf "$RUNNER_TEMP"; mkdir -p "$RUNNER_TEMP"; : > "$GITHUB_ENV"
 find "$LOGS" -name '*.log' -mtime +14 -delete
@@ -55,6 +60,18 @@ bau() {
   ausliefern
 }
 
+# Die Sperre gegen ungewolltes Deploy (Test: tools/notbetrieb-shell.test.mjs). Simulation nie; Notbetrieb nur mit Schalterdatei und
+# „ja“ von vor-deploy (frische Prüfung von GitHub und Live-Stand); sonst nur mit HAND=1.
+auslieferung_erlaubt() {
+  if [ -n "${AK_NOTBETRIEB_SIM:-}" ]; then GRUND="Simulation"; return 1; fi
+  if [ -n "${NOTBETRIEB:-}" ]; then
+    [ -e "$HOME/.ak-notbetrieb/scharf" ] || { GRUND="Schalter aus"; return 1; }
+    node "$HOME/notbetrieb/notbetrieb.mjs" vor-deploy || { GRUND="vor-deploy sagt nein"; return 1; }
+    return 0
+  fi
+  [ "${HAND:-}" = 1 ] || { GRUND="kein Notbetrieb und kein HAND=1"; return 1; }
+}
+
 ausliefern() {
   local zuletzt; zuletzt="$(cat "$HOME/.ak-ausgeliefert" 2>/dev/null || echo)"
   # Im Notbetrieb ist die Live-Seite laut Wächter veraltet: kein „nichts Neues“-Kurzschluss.
@@ -63,11 +80,7 @@ ausliefern() {
   VITE_NEWSLETTER_API="$NEWSLETTER_API_URL" GITHUB_SHA="$(git rev-parse HEAD)" npm run build || { echo "AUSLIEFERUNG ROT: build"; return 1; }
   # Ohne die Adresse im Bündel gehen live Anmeldung, Push und Sync still kaputt (Hand-Deploy 28.11.2026 18:49).
   grep -rlq --include='*.js' "$NEWSLETTER_API_URL" dist/assets || { echo "AUSLIEFERUNG ROT: Newsletter-Adresse nicht im Bündel"; return 1; }
-  # Notbetrieb (tools/notbetrieb.mjs): Deploy nur mit Schalterdatei und nach frischer Prüfung von GitHub und Live-Alter; die Simulation liefert nie aus.
-  if [ -n "${NOTBETRIEB:-}" ] || [ -n "${AK_NOTBETRIEB_SIM:-}" ]; then
-    { [ -z "${AK_NOTBETRIEB_SIM:-}" ] && [ -e "$HOME/.ak-notbetrieb/scharf" ] && node "$HOME/notbetrieb/notbetrieb.mjs" vor-deploy; } \
-      || { echo "Auslieferung übersprungen (Notbetrieb: Simulation, Schalter aus oder vor-deploy sagt nein)"; return 0; }
-  fi
+  auslieferung_erlaubt || { echo "Auslieferung übersprungen: $GRUND"; UEBER=1; return 0; }
   npx wrangler deploy --config wrangler.web.jsonc || { echo "AUSLIEFERUNG ROT: wrangler"; return 1; }
   git rev-parse HEAD > "$HOME/.ak-ausgeliefert"
   echo "ausgeliefert $(git rev-parse --short HEAD) $(date '+%F %T')"
@@ -107,9 +120,10 @@ case "$LAUF" in
   adn)
     AK_ADN_PROXY=https://ak-adn-gw.animekalender.workers.dev/adn-gw S 25m "ADN laufende Serien" -- npm run data:adn:laufend
     S 5m "ADN-Gedächtnis prüfen" -- npm run check:adn-gedaechtnis
-    if einreichen "ADN laufende Serien"; then bau || ERG=1; fi ;;
+    if einreichen "ADN laufende Serien"; then bau || ERG=1; else UEBER=1; fi ;;
   bau) bau || ERG=1 ;;
   *) echo "unbekannter Lauf $LAUF"; exit 2 ;;
 esac
 echo "=== $(date '+%F %T') $LAUF fertig ==="
+[ "$ERG" = 0 ] && [ "$UEBER" = 1 ] && exit 3
 exit "$ERG"

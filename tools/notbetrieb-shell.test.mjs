@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const tools = fileURLToPath(new URL('.', import.meta.url))
 const bash = process.env.AK_BASH || 'bash'
-if (spawnSync(bash, ['-c', 'exit 0']).status !== 0) {
+if (spawnSync(bash, ['-c', 'exit 0'], { timeout: 30000 }).status !== 0) {
   console.log('notbetrieb-shell.test: übersprungen (kein bash)')
   process.exit(0)
 }
@@ -176,10 +176,10 @@ const neuerStand = (s, text) => {
   rmSync(s.wurzel, { recursive: true, force: true })
 }
 { // f) Datenlauf hält das Lock: Exit 3, nichts angefasst (nur mit flock, also auf der VM und in der CI)
-  if (spawnSync('flock', ['--version']).status === 0) {
+  if (spawnSync('flock', ['--version'], { timeout: 30000 }).status === 0) {
     const s = syncKulisse()
     neuerStand(s, 'zwei\n')
-    const halter = spawn(bash, ['-c', 'exec 9>"$HOME/.ak-lauf.lock"; flock 9; echo gehalten; sleep 20'], { env: { ...process.env, HOME: s.home }, stdio: ['ignore', 'pipe', 'ignore'] })
+    const halter = spawn(bash, ['-c', 'exec 9>"$HOME/.ak-lauf.lock"; flock 9; echo gehalten; sleep 20'], { env: { ...process.env, HOME: s.home }, stdio: ['ignore', 'pipe', 'ignore'], timeout: 30000 })
     await new Promise((fertig) => halter.stdout.once('data', fertig))
     const kopf = git(s.vm, 'rev-parse', 'HEAD')
     const r = sync(s)

@@ -3,9 +3,10 @@
  * Läuft in `check:logic`, kein Netz; die Antworten sind gekürzte echte Abrufe vom 29.11.2026 (Aura, Ghost in the Shell, Prinzessin Mononoke, Mushi-Shi S01).
  */
 import type { Title } from '../shared/types.ts'
-import { ABSTAND_MS, type Abruf, type FreenetBefund, type FreenetDatei, befundeAusAntwort, freenetFilmKennung, holeFreenetItems, reihenfolge, setzeFreenetSprache, spracheAusItem } from './lib/freenet-sprache.ts'
-import { kennzeichneFreenet } from './lib/schwester-shop.ts'
+import { ABSTAND_MS, type Abruf, type FreenetBefund, type FreenetDatei, befundeAusAntwort, crawlDelaySekunden, freenetFilmKennung, freenetUrteil, holeFreenetItems, reihenfolge, setzeFreenetSprache, spracheAusItem } from './lib/freenet-sprache.ts'
+import { kennzeichneFreenet, schwesterFehler } from './lib/schwester-shop.ts'
 import { abstandMin, faelligeLaeufe } from '../shared/weckplan.ts'
+import { urteilSchwesterShop } from '../shared/vermutung-beleg.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
@@ -24,27 +25,28 @@ const ANTWORT = {
 }
 const b = befundeAusAntwort(ANTWORT, ['se45148453', 'mo42896013', 'mo44885837'], '2026-11-29')
 pruefe('Film mit languages [Deutsch] → de', b.mo42896013?.sprache === 'de' && b.mo44885837?.sprache === 'de', b)
-pruefe('Serienstaffel ohne languages: kein Befund (alter Zustand bleibt)', !('se45148453' in b), b)
+pruefe('angefragte Kennung ohne Sprache in der Antwort (Serienstaffel): Befund „offen“ mit Tag, damit sie nicht jeden Lauf zuerst kommt', b.se45148453?.sprache === 'offen' && b.se45148453.am === '2026-11-29', b.se45148453)
+pruefe('angefragte Kennung ohne Item in der Antwort: Befund „offen“ mit Tag', befundeAusAntwort(ANTWORT, ['mo99'], '2026-11-29').mo99?.sprache === 'offen' && befundeAusAntwort(ANTWORT, ['mo99'], '2026-11-29').mo99.sprachen.length === 0)
 pruefe('Untertitel „Deutsch für Hörgeschädigte“ ändern das Urteil nicht', b.mo44885837.sprachen.join() === 'Deutsch', b.mo44885837)
 pruefe('Antwort mit Status ≠ 0: nichts', Object.keys(befundeAusAntwort({ ...ANTWORT, Status: { Code: 5 } }, ['mo42896013'], 'h')).length === 0)
 pruefe('Antwort ohne items: nichts', Object.keys(befundeAusAntwort({ Status: { Code: 0 } }, ['mo1'], 'h')).length === 0)
 pruefe('Item, das nicht angefragt wurde, zählt nicht', !('mo44885837' in befundeAusAntwort(ANTWORT, ['mo42896013'], 'h')))
 
-pruefe('nur Japanisch → ohne-deutsch', spracheAusItem({ languages: ['Japanisch'] }).sprache === 'ohne-deutsch')
+for (const sprachen of [['Japanisch'], ['German'], ['de'], ['OV'], ['Englisch']]) pruefe(`nur ${sprachen[0]}: offen, nie ohne Deutsch geraten (nicht gemessen)`, spracheAusItem({ languages: sprachen }).sprache === 'offen', spracheAusItem({ languages: sprachen }))
 pruefe('Englisch und Deutsch → de', spracheAusItem({ languages: ['Englisch', 'Deutsch'] }).sprache === 'de')
 pruefe('leere Liste → offen', spracheAusItem({ languages: [] }).sprache === 'offen')
 pruefe('fehlende Liste → offen', spracheAusItem({}).sprache === 'offen')
-pruefe('„Deutsch (Audiodeskription)“ ohne reines Deutsch: offen, nicht ohne-deutsch', spracheAusItem({ languages: ['Deutsch (Audiodeskription)'] }).sprache === 'offen')
+pruefe('„Deutsch (Audiodeskription)“ ohne reines Deutsch: offen, ', spracheAusItem({ languages: ['Deutsch (Audiodeskription)'] }).sprache === 'offen')
 
 pruefe('Kennung Film', freenetFilmKennung('https://freenet-video.meinvod.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Kennung bei shop.freenet-video.de', freenetFilmKennung('https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Serie hat keine Filmkennung', freenetFilmKennung('https://freenet-video.meinvod.de/mushi-shi-s01-se45148453') === undefined)
 pruefe('Kennung mit Schrägstrich am Ende', freenetFilmKennung('https://freenet-video.meinvod.de/aura-mo43752638/') === 'mo43752638')
 pruefe('Kennung mit Suchteil in der Adresse', freenetFilmKennung('https://freenet-video.meinvod.de/aura-mo43752638?x=1') === 'mo43752638')
-pruefe('Sprachen bleiben am Befund (nur Japanisch)', JSON.stringify(spracheAusItem({ languages: ['Japanisch'] })) === JSON.stringify({ sprache: 'ohne-deutsch', sprachen: ['Japanisch'] }))
+pruefe('Sprachen bleiben am Befund (nur Japanisch)', JSON.stringify(spracheAusItem({ languages: ['Japanisch'] })) === JSON.stringify({ sprache: 'offen', sprachen: ['Japanisch'] }))
 pruefe('offen trägt die gelesenen Sprachen', JSON.stringify(spracheAusItem({ languages: ['Deutsch (Audiodeskription)'] }).sprachen) === JSON.stringify(['Deutsch (Audiodeskription)']))
 pruefe('Leerstrings und Nicht-Strings fallen heraus, Leerraum um „Deutsch“ stört nicht', JSON.stringify(spracheAusItem({ languages: ['', 3, ' Deutsch '] })) === JSON.stringify({ sprache: 'de', sprachen: [' Deutsch '] }))
-pruefe('nur Leerraum → offen, nicht ohne-deutsch', spracheAusItem({ languages: ['  '] }).sprache === 'offen')
+pruefe('nur Leerraum → offen', spracheAusItem({ languages: ['  '] }).sprache === 'offen')
 pruefe('languages als Text statt Liste → offen', spracheAusItem({ languages: 'Deutsch' }).sprache === 'offen')
 pruefe('Befund trägt Datum und Sprachen', JSON.stringify(b.mo42896013) === JSON.stringify({ sprache: 'de', sprachen: ['Deutsch'], am: '2026-11-29' }), b.mo42896013)
 pruefe('Abstand zwischen Abrufen: 300 s laut robots.txt (Crawl-delay)', ABSTAND_MS === 300_000)
@@ -70,8 +72,8 @@ const abgeleitet = film(2, URL_B, 1, { dubAbgeleitet: 'schwester-shop' })
 setzeFreenetSprache([abgeleitet], datei({ mo42896013: {} }))
 pruefe('eigener Beleg löst „laut Schwester-Shop“ ab', !abgeleitet.watchLinks![0].dubAbgeleitet && abgeleitet.watchLinks![0].dubRanges?.[0].dub === true, abgeleitet.watchLinks![0])
 const ohne = film(3, URL_C)
-const nz = setzeFreenetSprache([ohne], datei({ mo44885837: { sprache: 'ohne-deutsch' } }))
-pruefe('ohne Deutsch: dub false, kein Deutsch geraten', ohne.watchLinks![0].dubRanges?.[0].dub === false && nz.ohneDeutsch === 1, ohne.watchLinks![0])
+setzeFreenetSprache([ohne], datei({ mo44885837: { sprache: 'offen', sprachen: ['Japanisch'] } }))
+pruefe('Befund „offen“ (nur Japanisch): kein dub false, kein Marker-Eingriff', !ohne.watchLinks![0].dubRanges, ohne.watchLinks![0])
 const kein = film(4, URL_A)
 setzeFreenetSprache([kein], datei({}))
 pruefe('kein Befund in der Datei: Weg bleibt unverändert', !kein.watchLinks![0].dubRanges && !kein.watchLinks![0].dubAbgeleitet)
@@ -80,7 +82,20 @@ setzeFreenetSprache([eigene], datei({ mo43752638: {} }))
 pruefe('eigene Angabe am Weg bleibt', eigene.watchLinks![0].dubRanges![0].dub === false)
 const drei = film(6, URL_A, 3)
 const nm = setzeFreenetSprache([drei], datei({ mo43752638: {} }))
-pruefe('Titel mit 3 Folgen: Film-Weg belegt keine Folgen, offen und gezählt', !drei.watchLinks![0].dubRanges && nm.mehrfolgig === 1, nm)
+pruefe('Titel mit 3 Folgen: Film-Weg belegt keine Folgen, offen und mit Titel-ID und Kennung gezählt', !drei.watchLinks![0].dubRanges && nm.mehrfolgig.join() === 'Anime 6 (mo43752638)', nm)
+const dreiMarker = film(10, URL_A, 3, { dubAbgeleitet: 'schwester-shop' })
+setzeFreenetSprache([dreiMarker], datei({ mo43752638: {} }))
+pruefe('Titel mit 3 Folgen und Befund: Marker abgelöst, kein dubRanges', !dreiMarker.watchLinks![0].dubAbgeleitet && !dreiMarker.watchLinks![0].dubRanges, dreiMarker.watchLinks![0])
+const dreiGesperrt = film(11, URL_A, 3)
+kennzeichneFreenet(dreiGesperrt.watchLinks!, (w) => freenetUrteil(w, datei({ mo43752638: {} })))
+pruefe('Marker trotz Befund: kennzeichneFreenet setzt ihn bei Befund auch ohne dubRanges nicht', !dreiGesperrt.watchLinks![0].dubAbgeleitet, dreiGesperrt.watchLinks![0])
+const dreiOffen = film(12, URL_A, 3)
+kennzeichneFreenet(dreiOffen.watchLinks!, (w) => freenetUrteil(w, datei({ mo43752638: { sprache: 'offen' } })))
+pruefe('Befund „offen“ sperrt den Marker nicht', dreiOffen.watchLinks![0].dubAbgeleitet === 'schwester-shop', dreiOffen.watchLinks![0])
+pruefe('Urteil Schwester-Shop: de belegt, offen/ohne Befund bleibt', urteilSchwesterShop('de') === 'belegt' && urteilSchwesterShop('offen') === 'bleibt' && urteilSchwesterShop(undefined) === 'bleibt')
+pruefe('freenetUrteil: Weg ohne Kennung → bleibt', freenetUrteil({ name: 'freenet meinVOD', url: 'https://x.example/serie-se1', kind: 'buy' }, datei({ se1: {} })) === 'bleibt')
+const markiert = film(13, URL_A, 3, { dubAbgeleitet: 'schwester-shop' })
+pruefe('Wächter: Marker trotz Katalogbefund wird gemeldet, ohne Befund nicht', schwesterFehler([markiert], (w) => freenetUrteil(w, datei({ mo43752638: {} }))).some((f) => f.includes('Marker trotz Befund')) && schwesterFehler([markiert], (w) => freenetUrteil(w, datei({}))).length === 0)
 const serie = film(7, 'https://freenet-video.meinvod.de/mushi-shi-s01-se45148453')
 setzeFreenetSprache([serie], datei({ se45148453: {} }))
 pruefe('Serienwege bleiben unberührt', !serie.watchLinks![0].dubRanges)
@@ -100,17 +115,38 @@ pruefe('Reihenfolge: ältere vor jüngeren, nie gelesene vorn', reihenfolge(['mo
 pruefe('Reihenfolge: auch umgekehrt eingegeben', reihenfolge(['mo1', 'mo6', 'mo4', 'mo8', 'mo2'], d2, heute).join() === 'mo1,mo4,mo6,mo2,mo8')
 pruefe('Grenze: genau 28 Tage alt ist noch frisch, 29 nicht', reihenfolge(['mo5'], datei({ mo5: { am: alt(28) } }), heute).length === 0 && reihenfolge(['mo5'], datei({ mo5: { am: alt(29) } }), heute).length === 1)
 
+pruefe('Crawl-delay aus der robots.txt (Gruppe *)', crawlDelaySekunden('User-agent: *\nCrawl-delay: 300\n', 'anime-kalender-de') === 300)
+pruefe('Crawl-delay einer fremden Gruppe zählt nicht', crawlDelaySekunden('User-agent: BadBot\nCrawl-delay: 900\n', 'anime-kalender-de') === undefined)
+pruefe('Crawl-delay: eigene Gruppe und *, das größte', crawlDelaySekunden('User-agent: *\nCrawl-delay: 300\n\nUser-agent: anime-kalender-de\nCrawl-delay: 600 # eigener\n', 'anime-kalender-de') === 600)
+pruefe('Crawl-delay ohne Zahl: ignoriert', crawlDelaySekunden('User-agent: *\nCrawl-delay: bald\nCrawl-delay:\n', 'anime-kalender-de') === undefined)
+
 /* Abrufe: Reihenfolge von Pause und Abruf, Gruppen, Sperre */
 const ROBOTS = 'User-agent: *\nCrawl-delay: 300\nDisallow: /suche/\nDisallow: /admin/\n'
 const antwortFuer = (ids: string[]) => ({ items: ids.map((id) => ({ id, languages: ['Deutsch'] })), Status: { Code: 0 } })
 function kulisse(opt: { status?: (gruppe: string[]) => number; robots?: { status: number; text: string } } = {}) {
   const spur: string[] = []
+  const pausen: number[] = []
   const abruf: Abruf = {
     holeRobots: async () => { spur.push('robots'); return opt.robots ?? { status: 200, text: ROBOTS } },
     holeItems: async (k) => { spur.push(`abruf ${k.join(',')}`); return { status: opt.status?.(k) ?? 201, json: async () => antwortFuer(k) } },
-    pause: async () => { spur.push('pause') },
+    pause: async (ms) => { spur.push('pause'); pausen.push(ms) },
   }
-  return { spur, abruf }
+  return { spur, abruf, pausen }
+}
+{
+  const k = kulisse()
+  const lauf = await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
+  pruefe('Pausen: mindestens 300 s (robots.txt ohne Crawl-delay)', k.pausen.length === 2 && k.pausen.every((ms) => ms === ABSTAND_MS) && lauf.abstandMs === ABSTAND_MS, k.pausen)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nCrawl-delay: 600\n' } })
+  await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
+  pruefe('Crawl-delay 600 der robots.txt gilt: Pausen 600 s', k.pausen.length === 2 && k.pausen.every((ms) => ms === 600_000), k.pausen)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nCrawl-delay: 10\n' } })
+  await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
+  pruefe('Crawl-delay unter 300 senkt den Abstand nie', k.pausen.every((ms) => ms === ABSTAND_MS), k.pausen)
 }
 const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
 {

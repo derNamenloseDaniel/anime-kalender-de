@@ -18,7 +18,7 @@ const WEG_ARTEN = ['kein-weg', 'erstausgabe-ohne-weg']
 /** Erstausgabe 2020 oder früher: Mangel bleibt, wird aber nachrangig befüllt (Daniel, 21.11.2026, F152). */
 export const ALT_BIS_JAHR = 2020
 
-/** Jahr der deutschen Erstausgabe (`deErstausgabe.von`, sonst das erste Jahr aus `zeitraum`, z. B. „02.2003 - 03.2003“); ohne beides `null`, kein Schluss aus `jpYear` (die deutsche Fassung kann viel später kommen). */
+/** Jahr der deutschen Erstausgabe (`deErstausgabe.von`, sonst das erste Jahr aus `zeitraum`, z. B. „02.2003 - 03.2003“; bei offenem Beginn „? - 1987“ gilt das Endjahr als Obergrenze); ohne beides `null`, kein Schluss aus `jpYear` (die deutsche Fassung kann viel später kommen). */
 export const erstausgabeJahr = (t) => {
   const e = t?.deErstausgabe
   const jahr = Number(e?.von?.slice(0, 4) || /\b(\d{4})\b/.exec(e?.zeitraum ?? '')?.[1])

@@ -26,6 +26,7 @@ const A2 = 'https://www.anisearch.de/article/222,zweite'
 const A4 = 'https://www.anisearch.de/article/444,nur-japanisch'
 const A5 = 'https://www.anisearch.de/article/555,ohne-audio'
 const A3 = 'https://www.anisearch.de/article/333,dritte'
+const A6 = 'https://www.anisearch.de/article/666,serie-mit-bonus'
 const aus = (datum: string, url: string, kurz: string) => ({ datum, url, format: 'Blu-ray', kurz, edition: kurz })
 const ausgaben = {
   // mehrere Ausgaben: der Weg gilt der ersten (wie der aniSearch-Link), nicht der zweiten
@@ -39,6 +40,8 @@ const ausgaben = {
   '900609': [aus('2020-01-10', A4, 'Box 3'), aus('2021-02-11', A2, 'Box 2')],
   '900610': [aus('2020-01-10', A4, 'Box 3')],
   '900611': [aus('2020-01-10', A5, 'Box 4')],
+  '900612': [aus('2020-01-10', A6, 'Box 5')],
+  '900613': [aus('2020-01-10', A6, 'Box 5')],
 }
 const de = ['Deutsch (Dolby Digital 5.1)', 'Japanisch (Dolby Digital 5.1)']
 const artikel = {
@@ -47,6 +50,8 @@ const artikel = {
   '333': { publisher: 'Kazé', umfang: 'Box', audio: de },
   '444': { ean: '1111111111116', publisher: 'Kazé', umfang: 'Box', audio: ['Japanisch (Dolby Digital 2.0)', 'Englisch (Dolby Digital 2.0)'] },
   '555': { ean: '2222222222222', publisher: 'Kazé', umfang: 'Box' },
+  // Serie 778 mit Bonus 777: das Sprachfeld gilt der Serie
+  '666': { ean: '3333333333338', publisher: 'Kazé', umfang: 'Box', audio: de, enthalten: [{ anisearchId: 777, typ: 'Bonus' }, { anisearchId: 778, typ: 'TV-Serie' }] },
 }
 const ani = { name: 'aniSearch', url: A1, kind: 'buy' as const, zugang: 'kauf' as const }
 const amazon = { name: 'Amazon', url: 'https://www.amazon.de/dp/B0HGB36K4K', kind: 'buy' as const, zugang: 'kauf' as const }
@@ -71,6 +76,8 @@ try {
     titel(900609),
     titel(900610),
     titel(900611),
+    titel(900612, { anisearchId: 777 }),
+    titel(900613, { anisearchId: 778 }),
   ]
   schliesseWegeAb({
     titles: new Map(t.map((x) => [x.id, x as never])),
@@ -106,6 +113,8 @@ try {
   pruefe('erste Ausgabe nur Japanisch/Englisch, zweite Deutsch: EAN der deutschen', ean(900609).length === 1 && ean(900609)[0]!.url === 'https://www.amazon.de/s?k=7630017528209', ws(900609))
   pruefe('Artikel nur Japanisch/Englisch: kein Weg', ean(900610).length === 0, ws(900610))
   pruefe('Artikel ohne Audio-Feld: kein Weg', ean(900611).length === 0, ws(900611))
+  pruefe('nur Bonus neben einer Serie auf der Ausgabe: kein Weg (Tonspur gilt der Serie)', ean(900612).length === 0, ws(900612))
+  pruefe('dieselbe Ausgabe, der Titel ist die Serie: EAN-Weg', ean(900613).length === 1, ws(900613))
   pruefe('Titel ohne Ausgabeliste (aniSearch von anderswo): kein EAN-Weg', ws(900608).length === 1 && ean(900608).length === 0, ws(900608))
 
   console.log('\nZählung (ergaenzeEanHaendlerWege):')
@@ -113,7 +122,7 @@ try {
   const { discIndexLaden } = await import('./lib/disc-ean.ts')
   const frisch = [titel(900601), titel(900605), titel(900608), titel(900602, { streams: [{ platform: 'netflix' }] }), titel(900602, { watchLinks: [] })]
   const anzahl = ergaenzeEanHaendlerWege(frisch as never, discIndexLaden())
-  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 5, auch ohne jeden Weg keiner)', anzahl === 1, anzahl)
+  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 5, auch ohne jeden Weg keiner)', anzahl.gesetzt === 1 && anzahl.nebenbei === 0, anzahl)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

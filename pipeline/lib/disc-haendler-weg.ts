@@ -10,6 +10,7 @@
  */
 import { amazonEanUrl } from '../../shared/plattform-suche.ts'
 import type { Title } from '../../shared/types.ts'
+import { erbtTonspur } from './disc-bonus.ts'
 import { discEan, discIndexLaden, type DiscIndex } from './disc-ean.ts'
 import { log } from './util.ts'
 
@@ -23,31 +24,40 @@ const nurAniSearch = (t: Title): boolean => {
  * (Adresse ohne Query), und die Händler-Ergänzung aus JustWatch weicht einem vorhandenen Händler.
  */
 export function baueEanHaendlerWege(titles: Map<number, Title>): void {
-  log(`${ergaenzeEanHaendlerWege(titles.values(), discIndexLaden())} Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN`)
+  const { gesetzt, nebenbei } = ergaenzeEanHaendlerWege(titles.values(), discIndexLaden())
+  log(`${gesetzt} Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (${nebenbei} nicht: nur als Bonus neben anderem Inhalt auf der Ausgabe)`)
 }
 
-/** Artikel einer Ausgabe nennt in der Tonspurzeile „Deutsch“; ohne Audio-Feld gilt das nicht als belegt. */
-const mitDeutsch = (index: DiscIndex, url: string | undefined): boolean =>
-  (index.artikel[/article\/(\d+)/.exec(url ?? '')?.[1] ?? '']?.audio ?? []).some((z) => /deutsch/i.test(z))
+/** Artikel einer Ausgabe nennt in der Tonspurzeile „Deutsch“ (ohne Audio-Feld nicht belegt) und der Titel erbt sie (`erbtTonspur`). */
+function mitDeutsch(index: DiscIndex, url: string | undefined, aid: number | undefined): boolean {
+  const a = index.artikel[/article\/(\d+)/.exec(url ?? '')?.[1] ?? '']
+  if (!a?.audio?.some((z) => /deutsch/i.test(z))) return false
+  const i = aid === undefined ? undefined : a.enthalten?.find((x) => x.anisearchId === aid)
+  return !i || erbtTonspur({ enthalten: a.enthalten ?? [] }, i)
+}
 
 /** EAN der ersten Ausgabe des Titels mit deutscher Tonspur und eindeutiger EAN (bei mehreren Ausgaben eine deutsche, nicht zwingend die des aniSearch-Wegs). */
-function deutscheEan(titleId: number, index: DiscIndex): string | undefined {
+function deutscheEan(titleId: number, aid: number | undefined, index: DiscIndex): string | undefined {
   for (const a of index.ausgaben[String(titleId)] ?? []) {
-    const ean = mitDeutsch(index, a.url) ? discEan(index, titleId, a.datum) : undefined
+    const ean = mitDeutsch(index, a.url, aid) ? discEan(index, titleId, a.datum) : undefined
     if (ean) return ean
   }
   return undefined
 }
 
-/** Hängt den EAN-Weg an; Rückgabe = Anzahl der Titel, die ihn bekamen. */
-export function ergaenzeEanHaendlerWege(titles: Iterable<Title>, index: DiscIndex): number {
-  let n = 0
+/** Hängt den EAN-Weg an; `nebenbei` zählt Titel, die ihn nur als Bonus neben anderem Inhalt bekämen. */
+export function ergaenzeEanHaendlerWege(titles: Iterable<Title>, index: DiscIndex): { gesetzt: number; nebenbei: number } {
+  let gesetzt = 0
+  let nebenbei = 0
   for (const title of titles) {
     if (!nurAniSearch(title)) continue
-    const ean = deutscheEan(title.id, index)
-    if (!ean) continue
+    const ean = deutscheEan(title.id, title.anisearchId, index)
+    if (!ean) {
+      if (title.anisearchId !== undefined && deutscheEan(title.id, undefined, index)) nebenbei++
+      continue
+    }
     title.watchLinks = [...(title.watchLinks ?? []), { name: 'Amazon', url: amazonEanUrl(ean), kind: 'buy', zugang: 'kauf' }]
-    n++
+    gesetzt++
   }
-  return n
+  return { gesetzt, nebenbei }
 }

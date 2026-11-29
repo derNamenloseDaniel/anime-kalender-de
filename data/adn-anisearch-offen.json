@@ -1,5 +1,5 @@
 {
-  "anzahl": 22,
+  "anzahl": 21,
   "serien": [
     {
       "showId": 444,
@@ -47,13 +47,6 @@
     {
       "showId": 729,
       "title": "Spirou",
-      "grund": "kein-kandidat",
-      "kandidaten": []
-    },
-    {
-      "showId": 731,
-      "title": "Titeuf",
-      "originalTitle": "Titeuf",
       "grund": "kein-kandidat",
       "kandidaten": []
     },

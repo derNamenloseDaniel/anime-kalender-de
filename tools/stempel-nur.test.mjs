@@ -1,8 +1,13 @@
 // Test für tools/stempel-nur.mjs mit verkleinerten Texten aus zwei echten Bestandsbau-Commits:
 // 119d89f13e (29.11.2026 10:18, nur Stempel) und 42144c8316 (08:22, dazu empfehlung.json pool 1518 → 1519).
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
-import { aenderungNurStempel, nurStempel } from './stempel-nur.mjs'
+import { fileURLToPath } from 'node:url'
+import { aenderungenAusGit, aenderungNurStempel, nurStempel } from './stempel-nur.mjs'
 
 const meta = (zeit, titel = 2927) => `{\n  "generatedAt": "${zeit}",\n  "titleCount": ${titel}\n}\n`
 const eingabe = (a, b) => JSON.stringify({ stand: { 'crunchyroll-neu': a, 'tv-programm': b, motn: '2026-11-28T23:58:52.673Z' }, zurueck: [] }, null, 2)
@@ -53,7 +58,7 @@ test('bestand-historie.jsonl: neue Zahl, Delta ungleich null, geänderte alte Ze
   const fall = (neu) => aenderungNurStempel({ pfad: 'data/bestand-historie.jsonl', alt, neu })
   assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, NULL)}\n`), true)
   assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2928, NULL)}\n`), false)
-  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, { ...NULL, titel: 1 })}\n`), false)
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, { ...NULL, titel: -1 })}\n`), false)
   assert.equal(fall(`${zeile('a', '1', 'x', 2926, NULL)}\n${zeile('b', '2', 'y', 2927, NULL)}\n`), false)
   assert.equal(fall(alt), false)
 })
@@ -61,6 +66,60 @@ test('bestand-historie.jsonl: neue Zahl, Delta ungleich null, geänderte alte Ze
 test('17-vorfaelle.md: ein neuer Vorfall ist echt', () => {
   const pfad = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
   assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:01', ['G1']), neu: vorfaelle('2026-11-29 10:01', ['G1', 'G2']) }), false)
+})
+
+test('aenderungenAusGit: liest nur geänderte Pfade mit Regel (HEAD gegen Index), neue und fremde Dateien bleiben ohne Text', () => {
+  const gelesen = []
+  const git = () => 'M\0public/data/meta.json\0A\0public/data/meta-neu.json\0M\0public/data/titles.json\0D\0data/source-health.json\0'
+  const lesen = (ref) => {
+    gelesen.push(ref)
+    return ref.startsWith('HEAD:') ? meta('2026-11-29T09:10:19.333Z') : meta('2026-11-29T10:09:15.090Z')
+  }
+  const liste = aenderungenAusGit(git, lesen)
+  assert.deepEqual(gelesen, ['HEAD:public/data/meta.json', ':public/data/meta.json'])
+  assert.deepEqual(liste.map((a) => [a.pfad, a.alt !== null]), [
+    ['public/data/meta.json', true],
+    ['public/data/meta-neu.json', false],
+    ['public/data/titles.json', false],
+    ['data/source-health.json', false],
+  ])
+  assert.deepEqual(nurStempel(liste).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json'])
+})
+
+// Prozesstest gegen echtes git im Wegwerf-Repo: Exit 0 nur bei reinem Stempel, 1 bei echter Änderung und bei Fehler (kein Repo).
+test('Aufruf als Werkzeug: Exit-Code im echten Repo und ohne Repo', () => {
+  const skript = fileURLToPath(new URL('./stempel-nur.mjs', import.meta.url))
+  const lauf = (cwd) => spawnSync(process.execPath, [skript], { cwd, encoding: 'utf8', timeout: 60000 })
+  const git = (cwd, ...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8' }).status, 0)
+  const ordner = mkdtempSync(join(tmpdir(), 'stempel-'))
+  try {
+    git(ordner, 'init', '-q')
+    mkdirSync(join(ordner, 'public/data'), { recursive: true })
+    writeFileSync(join(ordner, 'public/data/meta.json'), meta('2026-11-29T09:10:19.333Z'))
+    writeFileSync(join(ordner, 'public/data/empfehlung.json'), '{"pool":1518}')
+    git(ordner, 'add', '-A')
+    git(ordner, 'commit', '-q', '-m', 'start')
+    writeFileSync(join(ordner, 'public/data/meta.json'), meta('2026-11-29T10:09:15.090Z'))
+    git(ordner, 'add', '-A')
+    const nur = lauf(ordner)
+    assert.equal(nur.status, 0, nur.stdout)
+    assert.match(nur.stdout, /^Nur Zeitstempel in 1 Datei\(en\)\./)
+    writeFileSync(join(ordner, 'public/data/empfehlung.json'), '{"pool":1519}')
+    git(ordner, 'add', '-A')
+    const echt = lauf(ordner)
+    assert.equal(echt.status, 1)
+    assert.match(echt.stdout, /^Echte Änderung: public\/data\/empfehlung\.json/)
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
+  const keinRepo = mkdtempSync(join(tmpdir(), 'stempel-leer-'))
+  try {
+    const r = lauf(keinRepo)
+    assert.equal(r.status, 1)
+    assert.match(r.stdout, /Stempelprüfung nicht möglich/)
+  } finally {
+    rmSync(keinRepo, { recursive: true, force: true })
+  }
 })
 
 test('Zweifel ist echt: abruf-stempel.json (steuert den nächsten Abruf), neue Datei, gelöschte Datei, kaputtes JSON, leerer Commit', () => {

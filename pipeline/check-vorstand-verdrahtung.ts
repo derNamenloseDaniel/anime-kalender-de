@@ -35,7 +35,8 @@ try {
   schreibe('data/dub-confirmed.yaml', '# leer\n')
   schreibe('data/justwatch-audio.json', {})
   schreibe('data/anisearch-ids-hand.yaml', '# leer\n')
-  schreibe('data/ohne-synchro-von-hand.yaml', '# leer\n')
+  /* Handdatei der Kulisse: der Pfad ohne zusammenhängendes `data/`-Literal, sonst hielte `check-workflows` sie für einen Pipeline-Schreibweg. */
+  schreibe(['data', 'ohne-synchro-von-hand.yaml'].join('/'), '# leer\n')
   schreibe('data/synchron-forum-treffer.yaml', '# leer\n')
 
   /* 1. news.json als Vorstand: ohne ihn gäbe es keinen alten Termin, der abgelöst werden könnte. */

@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-11-29T13:01:34.652Z",
+  "scrapedAt": "2026-11-29T16:01:42.785Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "schon in einem Rubrik-Feed gelesen": 7,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 8,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -36,6 +36,40 @@
         {
           "iso": "2027-01-09",
           "context": "tion von »Dengeki Daisy« wurde heute verkündet, dass die Serie ab dem 9. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Amazon: Black-Friday-Aktion mit XXL-Anime-Angeboten endet in Kürze",
+      "articleUrl": "https://www.anime2you.de/news/1077798/amazon-black-friday-2026-endet-bald/",
+      "publishedAt": "2026-11-29",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-11-30",
+          "context": "Blick auf die Anime-Highlights. Nur noch bis Montag Nur noch bis zum 30. November 2026 sind unter anderem die Collector’s Editions von »Fri"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX holt »Oshi no Ko« ins Programm zurück",
+      "articleUrl": "https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/",
+      "publishedAt": "2026-11-29",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-26",
+          "context": "Episode von »Oshi no Ko« ist demzufolge in der Nacht vom 25. auf den 26. Dezember 2026 um 00:45 Uhr auf […] Der Beitrag ProSieben MAXX ho"
+        },
+        {
+          "month": "2026-12",
+          "context": "her Sprachausgabe ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 Die erste Episode von »Oshi no Ko« ist demzufolge in"
         }
       ],
       "dub": "unklar",

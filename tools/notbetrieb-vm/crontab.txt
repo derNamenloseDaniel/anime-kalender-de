@@ -1,0 +1,5 @@
+# Notbetrieb-Wächter der Oracle-VM (tools/notbetrieb.mjs). Einspielen: crontab ~/notbetrieb/crontab.txt
+# Alle 30 Minuten; ein Tick zugleich (flock). Ohne Schalterdatei ~/.ak-notbetrieb/scharf liefert er nie aus und startet keinen Lauf.
+PATH=/usr/local/bin:/usr/bin:/bin
+*/30 * * * * flock -n "$HOME/.ak-notbetrieb-tick.lock" bash -c 'set -a; . "$HOME/.ak-secrets"; set +a; exec node "$HOME/notbetrieb/notbetrieb.mjs" tick' >> "$HOME/ak-logs/notbetrieb.log" 2>&1 || echo "$(date -u +\%FT\%TZ) Tick übersprungen: der vorige läuft noch (oder Fehlerexit)" >> "$HOME/ak-logs/notbetrieb.log"
+# Die Kopien unter ~/notbetrieb und ~/vm-lauf.sh zieht sync-main.sh bei jedem gesunden Tick aus main nach (mit dem Wächterstand in jeder Meldung).

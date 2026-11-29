@@ -1,5 +1,5 @@
 /**
- * Was der Prime-Meldeknopf an den Worker schickt, Feld für Feld, für siebzehn Zustände.
+ * Was der Prime-Meldeknopf an den Worker schickt, Feld für Feld, für neunzehn Zustände.
  *
  * Der Klick-Handler in `amazon.js` baut den Meldungskörper (`plattform`, `notiz`, `titelId`, `rohfolgen` …)
  * mitten im `fetch`. Wer ihn umbaut, soll sehen, dass dieselben Körper herausgehen: Die Soll-Werte stehen in
@@ -43,9 +43,9 @@ function quelltext(folgen, zusatz = '', asin = ASIN) {
   return teile.join('')
 }
 
-function listeMit(eintrag) {
+function listeMit(eintrag, schluessel = ASIN) {
   return {
-    [ASIN]: {
+    [schluessel]: {
       titel: 'Kill Blue',
       url: `https://www.amazon.de/dp/${ASIN}`,
       ...eintrag,
@@ -76,6 +76,8 @@ const JA = ['日本語']
 /** Ein Zustand: Name, Folgenzahl laut Seite, gelesene Folgen, Listeneintrag, dazu Abweichungen. */
 const fall = (name, gesamt, gelesen, liste, extra = {}) => ({ name, gesamt, funde: gelesen, liste, ...extra })
 const ALLE_DE = funde(12, () => DE)
+/** Acht lesbare Folgen und vier, die Prime in der Region nicht mehr zeigt (ohne Tonspur, `verfuegbar: false`). */
+const GESPERRT = funde(12, () => DE).map((f, i) => (i < 8 ? f : { ...f, sprachen: [], verfuegbar: false }))
 
 const SZENARIEN = [
   fall('gemischt', 12, funde(12, (i) => (i < 4 ? DE : JA)), EINTRAG_EINS),
@@ -95,6 +97,8 @@ const SZENARIEN = [
   fall('nur Kauf', 12, ALLE_DE, EINTRAG_EINS, { seite: { kaufbar: true, leihbar: true } }),
   fall('zwei Ausgaben', 12, ALLE_DE, EINTRAG_EINS, { seite: { staffel: 1, band: 'Season 1, Volume 1', staffeln: [{ nummer: 1 }, { nummer: 1 }] } }),
   fall('Seite nennt andere Kennung', 12, ALLE_DE, EINTRAG_EINS, { htmlAsin: 'B0SEITE123' }),
+  fall('Auftrag meint andere Seite', 12, ALLE_DE, EINTRAG_EINS, { pfad: '/gp/video/detail/B0ANDERE99', schluessel: 'B0ANDERE99' }),
+  fall('vier Folgen gesperrt', 12, GESPERRT, EINTRAG_EINS),
 ]
 
 function classList(el) {
@@ -170,7 +174,7 @@ function sandkasten(szenario, angehaengt, gemeldet, takte) {
     globalThis: null,
     URLSearchParams,
     sessionStorage: { getItem: () => null, setItem() {} },
-    AK_OFFENE_AMAZON: listeMit(szenario.liste),
+    AK_OFFENE_AMAZON: listeMit(szenario.liste, szenario.schluessel),
     location: { pathname: szenario.pfad ?? `/gp/video/detail/${ASIN}`, search: '' },
     document: dokument(quelltext(szenario.gesamt || 1, szenario.zusatz, szenario.htmlAsin), angehaengt),
     chrome: {
@@ -273,6 +277,8 @@ function eckwerte(ist) {
   pruefe('Prime-Abo: zugang=abo und gti in der Notiz', notiz('Prime-Abo').includes('zugang=abo, gti=amzn1.dv.gti.test-1'), notiz('Prime-Abo'))
   pruefe('Kanal-Abo: Kanal-Warnung und ueberKanal', notiz('Kanal-Abo und Kauf').includes('ACHTUNG: Kanal-Titel') && k('Kanal-Abo und Kauf')[0].ueberKanal === true, notiz('Kanal-Abo und Kauf'))
   pruefe('zwei Ausgaben: Notiz nennt ausgaben=2', notiz('zwei Ausgaben').includes('ausgaben=2'), notiz('zwei Ausgaben'))
+  pruefe('Auftrag meint andere Seite: keine Kennung', k('Auftrag meint andere Seite')[0]?.titelId === null, k('Auftrag meint andere Seite')[0]?.titelId)
+  pruefe('vier gesperrt: Notiz nennt 4 in der Region gesperrt', notiz('vier Folgen gesperrt').includes('alle 8 Folgen geprüft, 4 in der Region gesperrt'), notiz('vier Folgen gesperrt'))
 }
 
 async function haupt() {

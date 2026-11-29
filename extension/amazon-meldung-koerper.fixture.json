@@ -5924,5 +5924,463 @@
     "notiz": "Amazon-Seite B0GTN94C9M: alle 12 Folgen geprüft, Abos: keine Angabe"
    }
   ]
+ },
+ "Auftrag meint andere Seite": {
+  "hatKnopf": true,
+  "koerper": [
+   {
+    "plattform": "primevideo",
+    "url": "https://www.amazon.de/dp/B0GTN94C9M",
+    "version": null,
+    "seitenAdresse": "undefined",
+    "suchUrl": null,
+    "seiten_kennung": "B0ANDERE99",
+    "sprachen": [
+     "Deutsch",
+     "日本語"
+    ],
+    "vorhanden": "ja",
+    "ton_de": "ja",
+    "art": "gemessen",
+    "titel": "Kill Blue",
+    "staffel": null,
+    "band": null,
+    "zugang": null,
+    "ueberKanal": false,
+    "folgen": 12,
+    "abos": [],
+    "titelId": null,
+    "rohfolgen": [
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 1,
+      "titel": "Folge 1",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 2,
+      "titel": "Folge 2",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 3,
+      "titel": "Folge 3",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 4,
+      "titel": "Folge 4",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 5,
+      "titel": "Folge 5",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 6,
+      "titel": "Folge 6",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 7,
+      "titel": "Folge 7",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 8,
+      "titel": "Folge 8",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 9,
+      "titel": "Folge 9",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 10,
+      "titel": "Folge 10",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 11,
+      "titel": "Folge 11",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 12,
+      "titel": "Folge 12",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     }
+    ],
+    "notiz": "Amazon-Seite B0ANDERE99: alle 12 Folgen geprüft, Abos: keine Angabe"
+   }
+  ]
+ },
+ "vier Folgen gesperrt": {
+  "hatKnopf": true,
+  "koerper": [
+   {
+    "plattform": "primevideo",
+    "url": "https://www.amazon.de/dp/B0GTN94C9M",
+    "version": null,
+    "seitenAdresse": "undefined",
+    "suchUrl": null,
+    "seiten_kennung": "B0GTN94C9M",
+    "sprachen": [
+     "Deutsch",
+     "日本語"
+    ],
+    "vorhanden": "ja",
+    "ton_de": "ja",
+    "art": "gemessen",
+    "titel": "Kill Blue",
+    "staffel": null,
+    "band": null,
+    "zugang": null,
+    "ueberKanal": false,
+    "folgen": 8,
+    "abos": [],
+    "titelId": 990001,
+    "rohfolgen": [
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 1,
+      "titel": "Folge 1",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 2,
+      "titel": "Folge 2",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 3,
+      "titel": "Folge 3",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 4,
+      "titel": "Folge 4",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 5,
+      "titel": "Folge 5",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 6,
+      "titel": "Folge 6",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 7,
+      "titel": "Folge 7",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "ja",
+      "ton_de": "ja",
+      "asin": null,
+      "gti": null,
+      "nummer": 8,
+      "titel": "Folge 8",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [
+       "Deutsch",
+       "日本語"
+      ],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "nein",
+      "ton_de": "unbekannt",
+      "asin": null,
+      "gti": null,
+      "nummer": 9,
+      "titel": "Folge 9",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "nein",
+      "ton_de": "unbekannt",
+      "asin": null,
+      "gti": null,
+      "nummer": 10,
+      "titel": "Folge 10",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "nein",
+      "ton_de": "unbekannt",
+      "asin": null,
+      "gti": null,
+      "nummer": 11,
+      "titel": "Folge 11",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     },
+     {
+      "vorhanden": "nein",
+      "ton_de": "unbekannt",
+      "asin": null,
+      "gti": null,
+      "nummer": 12,
+      "titel": "Folge 12",
+      "erschienen": null,
+      "dauerSek": null,
+      "sprachen": [],
+      "untertitel": [],
+      "staffelText": null,
+      "staffelNr": null
+     }
+    ],
+    "notiz": "Amazon-Seite B0GTN94C9M: alle 8 Folgen geprüft, 4 in der Region gesperrt, Abos: keine Angabe"
+   }
+  ]
  }
 }

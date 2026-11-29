@@ -1,0 +1,37 @@
+[
+  {
+    "name": "maengel-regeln.ts laeuftNoch: Stand aus dem Kontext geht dem jpStatus am Titel vor",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "t.jpStatus ?? k.anilistStatus(t)", "ersetze": "k.anilistStatus(t) ?? t.jpStatus" }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts laeuftNoch: AniList-Stand aus dem Kontext ignoriert",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "t.jpStatus ?? k.anilistStatus(t)", "ersetze": "t.jpStatus" }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-ausnahmen.ts anilistStatus: Quelle ohne Status zählt als Treffer",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-ausnahmen.ts", "suche": ".find((e) => e?.status)", "ersetze": ".find((e) => e)" }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-ausnahmen.ts"]
+  },
+  {
+    "name": "maengel-ausnahmen.ts anilistStatus: eingefrorener Katalog vor MAL-Kennung",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-ausnahmen.ts", "suche": "t.malId === undefined ? undefined : q.jeMal[t.malId], q.eingefroren.get(t.id)].find", "ersetze": "q.eingefroren.get(t.id), t.malId === undefined ? undefined : q.jeMal[t.malId]].find" }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-ausnahmen.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts baueKontext: anilistStatus nicht verdrahtet",
+    "aenderungen": [
+      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "anilistStatus: (t) => anilistStatus(t, anilist()),", "ersetze": "anilistStatus: () => undefined," }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  }
+]

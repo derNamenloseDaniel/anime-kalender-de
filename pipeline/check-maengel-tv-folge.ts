@@ -122,7 +122,7 @@ const vorFolge = 'Fischmenschen-Insel Saga: Der Neuanfang - Die Wiedervereinigun
 const ziel = (folge: string, listen: WikiListen, titel = vorTitel) => sendungNeuZuordnen([vorSendung(folge)], titel, listen)[0]!.titleId
 pruefe('Vorspann: nennt den Geschwistertitel, der den Folgentitel (Schreibvariante) führt: umgehängt, auch wenn die Mutter ihn ebenfalls führt', ziel(vorFolge, vorListen([MIT])) === VK)
 pruefe('Vorspann: Folgentitel nur ähnlich (ein Zeichen daneben) beim Geschwister: umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte' }])) === VK)
-const OHNE_MUTTER = { ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }] } }
+const OHNE_MUTTER: WikiListen = { ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }] } }
 pruefe('Vorspann: weder das Geschwister noch die Mutter führt den Folgentitel: bleibt bei der Mutter', ziel(vorFolge, OHNE_MUTTER) === VM)
 pruefe('Vorspann: nur die Mutter führt den Folgentitel (Geschwister-Liste ohne ihn): umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }])) === VK)
 const kindTermin = { titleId: VK, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
@@ -137,6 +137,7 @@ pruefe('Vorspann: nur das Geschwister führt den Folgentitel (Mutter-Liste ohne 
 const NAHE = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüten!' }
 pruefe('Vorspann: nur das Geschwister führt den Folgentitel in Schreibvariante (ein Zeichen daneben), Mutter-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...vorListen([NAHE]), [VM]: OHNE_MUTTER[VM] }) === VK)
 pruefe('Vorspann: nur die Mutter führt den Folgentitel in Schreibvariante, Geschwister-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...OHNE_MUTTER, [VM]: { seite: 'W', folgen: [NAHE] } }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich beim Geschwister: umgehängt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: OHNE_MUTTER[VM] }) === VK)
 const VX = 900015
 const vorMitFortsetzung = new Map([...vorTitel, [VX, { id: VX, franchiseId: VM, titleDe: 'Eine Piratenserie 2' } as unknown as Title]])
 pruefe('Vorspann: Sendung bei einer Fortsetzung der Reihe (Franchise-Kennung ≠ eigene): Geschwister über die Reihe gefunden', sendungNeuZuordnen([{ ...vorSendung(vorFolge), titleId: VX }], vorMitFortsetzung, { ...vorListen([MIT]), [VX]: { seite: 'W', folgen: [MIT] } })[0]!.titleId === VK)

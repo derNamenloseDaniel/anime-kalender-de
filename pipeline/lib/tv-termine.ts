@@ -236,7 +236,7 @@ function nummerAusMutter(liste: WikiListen[string] | undefined, folge: string): 
  * die Folgen der Neuauflage stehen dort in einer zweiten Tabelle ab 1). Der Vorspann ist nie der Name des gemeldeten Titels selbst.
  */
 function vorspannGeschwister(s: TvSendung, folge: string, eigen: Title | undefined, reihe: Title[], kern: (id: number) => Set<string>): number | undefined {
-  const vorspann = folgenKern(s.folge?.match(/^([^:]{3,60}):\s/)?.[1])
+  const vorspann = folgenKern(s.folge?.match(VORSPANN)?.[0])
   const namen = (t: Title | undefined) => [t?.titleDe, t?.titleRomaji, t?.titleEn].map(folgenKern).filter((n) => n)
   if (vorspann.length < 6 || namen(eigen).some((n) => n.includes(vorspann))) return undefined
   const kennt = (id: number) => kern(id).has(folge) || aehnlicherKern(kern(id), folge) !== undefined

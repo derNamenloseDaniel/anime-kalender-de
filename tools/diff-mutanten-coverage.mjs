@@ -70,7 +70,7 @@ export function zaehlerAusBereichen(funktionen, laenge) {
   const rumpf = funktionen.map((f) => ({ ...f.ranges[0], name: f.functionName }))
   const totBenannt = rumpf.filter((f) => f.name && f.count === 0)
   for (const f of rumpf) {
-    if (f.name || f.count !== 0) continue
+    if (f.count !== 0) continue
     if (!totBenannt.some((g) => g.startOffset <= f.startOffset && g.endOffset >= f.endOffset)) zaehler.fill(1, f.startOffset, f.endOffset)
   }
   return zaehler
@@ -161,7 +161,7 @@ export function auswertungAusOrdner(ordner, urls, lies = (url) => readFileSync(n
   const erg = new Map()
   const laengen = new Map()
   for (const u of urls) laengen.set(lies(u).length, [...(laengen.get(lies(u).length) ?? []), u])
-  for (const name of readdirSync(ordner).filter((n) => n.endsWith('.json')).sort()) {
+  for (const name of readdirSync(ordner).filter((n) => n.endsWith('.json'))) {
     const roh = JSON.parse(readFileSync(join(ordner, name), 'utf8'))
     for (const eintrag of roh.result) {
       const karte = roh['source-map-cache']?.[eintrag.url]

@@ -805,6 +805,7 @@ pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-premiere-merker.ts
 pipeline/check-tv-rtl-main.ts
+pipeline/check-tv-rtl-maskierung.ts
 pipeline/check-tv-rtl-nachversuch.ts
 pipeline/check-tv-schaetzung.ts
 pipeline/check-tv-sichtungen-vor-start.ts

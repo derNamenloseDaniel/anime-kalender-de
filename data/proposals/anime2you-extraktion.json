@@ -2535,11 +2535,23 @@
       "am": "2026-11-29",
       "vorschlaege": 1
     },
+    "1078075": {
+      "am": "2026-11-29",
+      "vorschlaege": 7
+    },
     "1078101": {
       "am": "2026-11-29",
       "vorschlaege": 4
     },
     "1078171": {
+      "am": "2026-11-29",
+      "vorschlaege": 0
+    },
+    "1078206": {
+      "am": "2026-11-29",
+      "vorschlaege": 1
+    },
+    "1078246": {
       "am": "2026-11-29",
       "vorschlaege": 0
     },
@@ -19124,6 +19136,188 @@
       "artikelId": "1078302",
       "artikel": "Neuer Thriller-Anime »Fool Night« mischt die Netflix-Charts auf",
       "quelle": "https://www.anime2you.de/news/1078302/fool-night-mischt-die-netflix-charts-auf/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Prinzessin Mononoke",
+      "zitat": "Der rund 133 Minuten lange Abendfüller aus dem Jahr 1997 erscheint voraussichtlich am 19. Februar 2027 in einer limitierten Mediabook-Edition, die ihr euch weiter unten ansehen könnt, im Handel.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-02-19",
+      "uhrzeit": null,
+      "anbieter": "LEONINE Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Termin ist im Artikel als 'voraussichtlich' gekennzeichnet, noch nicht endgültig bestätigt.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „LEONINE Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078206",
+      "artikel": "»Prinzessin Mononoke« erscheint als limitierte 4K-Blu-ray-Edition",
+      "quelle": "https://www.anime2you.de/news/1078206/prinzessin-mononoke-limitierte-4k-blu-ray-edition/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "»Die Legende der Prinzessin Kaguya« Sendezeit: 24. Dezember 2026 um 15:10 Uhr Laufzeit: 137 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "15:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "»Tränen der Erinnerung« Sendezeit: 24. Dezember 2026 um 12:55 Uhr Laufzeit: 118 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "»Tränen der Erinnerung« Sendezeit: 24. Dezember 2026 um 12:55 Uhr Laufzeit: 118 Minuten Sprache: Deutsch Hinweis: Free-TV-Premiere (letzte Pay-TV-Ausstrahlung im April 2015 auf ANIMAX, Pay-TV-Senderpremiere auf ProSieben FUN für den 6. Dezember 2026 geplant)",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-06",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Termin bei ProSieben FUN ist laut Artikel nur 'geplant', noch nicht endgültig bestätigt.",
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Digimon Adventure tri. Chapter 4 – Lost",
+      "zitat": "»Digimon Adventure tri. Chapter 4 – Lost« Sendezeit: 25. Dezember 2026 um 12:45 Uhr Laufzeit: 82 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "12:45",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Digimon Adventure tri. Chapter 5 – Coexistence",
+      "zitat": "»Digimon Adventure tri. Chapter 5 – Coexistence« Sendezeit: 25. Dezember 2026 um 14:20 Uhr Laufzeit: 89 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "14:20",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Digimon Adventure tri. Chapter 6 – Our Future",
+      "zitat": "»Digimon Adventure tri. Chapter 6 – Our Future« Sendezeit: 25. Dezember 2026 um 16:00 Uhr Laufzeit: 98 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "16:00",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Beauty Water",
+      "zitat": "»Beauty Water« Sendezeit: 25. Dezember 2026 um 22:05 Uhr Laufzeit: 85 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "22:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078075",
+      "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
+      "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
       "veroeffentlicht": "2026-11-29",
       "gelesenAm": "2026-11-29"
     }

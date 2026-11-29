@@ -9,7 +9,7 @@ assert.match(standAnfrage('x', { LAUF_TOKEN: 't' }).adresse, /^https:\/\/.+\/sta
 assert.throws(() => standAnfrage('daten', {}), /LAUF_TOKEN/)
 for (const schlecht of ['../x', 'A', '', '.a', 'a/b', undefined]) assert.throws(() => standAnfrage(schlecht, { LAUF_TOKEN: 't' }), /Ungültiger Name/)
 // Die Aufrufer enden vor jedem Netzzugriff: ohne Argumente Exit 2, ohne Token Exit 1.
-const lauf = (datei, args) => spawnSync(process.execPath, [`tools/${datei}`, ...args], { encoding: 'utf8', env: { PATH: process.env.PATH } })
+const lauf = (datei, args) => spawnSync(process.execPath, [`tools/${datei}`, ...args], { encoding: 'utf8', timeout: 20_000, env: { PATH: process.env.PATH } })
 for (const datei of ['stand-ablegen.mjs', 'stand-holen.mjs']) {
   assert.equal(lauf(datei, []).status, 2, `${datei} ohne Argumente`)
   const ohneToken = lauf(datei, ['x', 'y'])

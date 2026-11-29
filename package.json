@@ -156,6 +156,7 @@
     "data:rtlplus:folgen": "tsx pipeline/fetch-rtlplus-folgen.ts",
     "data:toggo": "tsx pipeline/fetch-toggo.ts",
     "data:akibapass-sprache": "tsx pipeline/fetch-akibapass-sprache.ts",
+    "data:freenet-sprache": "tsx pipeline/fetch-freenet-sprache.ts",
     "data:kinoheld": "tsx pipeline/fetch-kinoheld.ts",
     "data:imdb": "tsx pipeline/fetch-wikidata-imdb.ts",
     "data:wikipedia-folgen": "tsx pipeline/fetch-wikipedia-folgen.ts",

@@ -65,7 +65,10 @@ Dieses Projekt lebt davon, dass die Termine stimmen. Deshalb gilt ausnahmslos:
   Im Bau angewendet: *Katalog-Release ≈* (`urteilKatalog`: Beobachtung am Starttag oder davor mit der letzten Folge → belegt, später
   gemessen → bleibt ≈; Beobachtung steht als `art: beobachtet` mit `gesehenAm` und `bisFolge` in `data/katalog-release-von-hand.yaml`)
   und *angenommene Folgenzahl* (`urteilFolgenzahl`: letzte Folge in `observed` und belegtes Ende `lastEpisodeDate` auf ihrem Tag →
-  nicht mehr angenommen). Der Bau (`10-termine.ts`) warnt je Marker, dessen Beleg vorliegt. **Inventur, noch nicht angeschlossen:**
+  nicht mehr angenommen) und *„Deutsch laut Schwester-Shop“* am freenet-Weg (`urteilSchwesterShop`, 29.11.2026: der freenet-Katalogbefund
+  `data/freenet-sprache.json` löst den Marker ab, **auch an mehrfolgigen Titeln, wo er keine Folge belegt**; Bau `11-8-schwester-shop.ts` setzt den Marker nie
+  gegen einen Befund und bricht ab, Wächter „Marker trotz Befund“ in `schwesterFehler` und `check-schwester-shop-bestand.ts`; „kein Deutsch“ ist nie gemessen,
+  also kein `dub: false`). Der Bau (`10-termine.ts`) warnt je Marker, dessen Beleg vorliegt. **Inventur, noch nicht angeschlossen:**
   `estimated` (Beleg: Beobachtung der Folge 1 in `observed`, belegter Starttag), `timeEstimated`/„≈“ an der Uhrzeit (Beleg: gemessene
   Uhrzeit, `FESTGELEGTE_ZEITEN` ist der Altfall), `sichtung`/`timeSighting` (Beleg: belegte Folgennummer), `episodeCountSource: 'anisearch'`
   (Beleg: AniList- oder Anbieter-Zahl), `kal.katalogAlleVermutlich`/`kal.katalogVermutlich*` in `i18n-kalender.ts` (folgen aus `katalog`),

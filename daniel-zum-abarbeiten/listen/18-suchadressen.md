@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-11-28 · 24 offen_
+_Stand 2026-11-29 · 23 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -49,12 +49,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 66
 - war verlinkt als: <https://www.amazon.de/s?k=Azumanga%20Daioh&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0F47C5999?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Cat's Eye Season 2
-
-- Anbieter: **primevideo** · unser Titel 146310
-- war verlinkt als: <https://www.amazon.de/s?k=Cat's%20Eye%20Season%202&i=instant-video>
 - **Antwort:** 
 
 ## Chrono Crusade

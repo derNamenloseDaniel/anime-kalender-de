@@ -1,19 +1,18 @@
 {
- "erzeugtAm": "2026-11-29T14:11:49.827Z",
+ "erzeugtAm": "2026-11-29T17:08:13.333Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1014,
-   "gesamt": 1050,
+   "gemeldet": 1015,
+   "gesamt": 1051,
    "offen": 36,
-   "ohneSeite": 8,
+   "ohneSeite": 7,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
     "https://www.amazon.de/s?k=Yandere%20Dark%20Elf%3A%20She%20Chased%20Me%20All%20the%20Way%20from%20Another%20World!&i=instant-video",
     "https://www.amazon.de/s?k=As%20a%20Reincarnated%20Aristocrat%2C%20I%E2%80%99ll%20Use%20My%20Appraisal%20Skill%20to%20Rise%20in%20the%20World%3A%20Staffel%203&i=instant-video",
     "https://www.amazon.de/s?k=Snowball%20Earth&i=instant-video",
-    "https://www.amazon.de/s?k=Cat's%20Eye%20Season%202&i=instant-video",
     "https://www.amazon.de/s?k=Zorros%20Geheimnis&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
@@ -332,9 +331,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 778,
+   "gemeldet": 779,
    "gesamt": 920,
-   "offen": 142,
+   "offen": 141,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -374,10 +373,6 @@
      "staffeln": [
       1
      ]
-    },
-    {
-     "url": "https://www.netflix.com/title/82701514",
-     "titel": "Akane-banashi"
     },
     {
      "url": "https://www.netflix.com/title/82746480",
@@ -1045,10 +1040,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 24,
-   "offen": 24,
+   "gesamt": 23,
+   "offen": 23,
    "titel": 0,
-   "ohneSeite": 24,
+   "ohneSeite": 23,
    "ziel": "https://www.amazon.de/s?k=Aesthetica%20of%20a%20Rogue%20Hero&i=instant-video",
    "ziele": [
     {
@@ -1074,10 +1069,6 @@
     {
      "url": "https://www.amazon.de/s?k=Azumanga%20Daioh&i=instant-video",
      "titel": "Azumanga Daioh"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Cat's%20Eye%20Season%202&i=instant-video",
-     "titel": "Cat's Eye Season 2"
     },
     {
      "url": "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",

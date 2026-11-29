@@ -1342,6 +1342,34 @@ console.log('\nStreaming Availability API:')
     !hatDeutschenTon({ audios: [{ language: 'jpn' }], subtitles: [{ locale: { language: 'deu' } }] }),
   )
 
+  /** Angekündigte Folgestaffel (Jahr 2027, ohne Angebot) zählt nicht als Folge: Akane-banashi 12 statt 13 (29.11.2026). */
+  const akane = bestandAus(
+    {
+      imdbId: 'tt38797595',
+      title: 'Akane-banashi',
+      firstAirYear: 2026,
+      episodeCount: 13,
+      seasons: [
+        { seasonNumber: 1, firstAirYear: 2026, episodes: Array.from({ length: 12 }, (_, i) => folge(i + 1, 'netflix', ['jpn', 'deu'])) },
+        { seasonNumber: 2, firstAirYear: 2027, streamingOptions: {}, episodes: [{ episodeNumber: 1, seasonNumber: 2, title: 'Episode 1' }] },
+      ],
+    },
+    '2026-11-29',
+  )
+  pruefe('angekündigte Folgestaffel ohne Angebot zählt nicht mit', akane?.folgen === 12 && akane.dienste.netflix?.deutsch.length === 12, akane)
+  // Zweite Staffel hinter einer Staffel mit einer Netflix-Folge: wie viele Folgen zählt `bestandAus`?
+  const mitStaffel2 = (s2: Record<string, unknown>, heute = '2026-11-29') =>
+    bestandAus({ imdbId: 'tt1', seasons: [{ seasonNumber: 1, firstAirYear: 2026, episodes: [folge(1, 'netflix', ['deu'])] }, { seasonNumber: 2, ...s2 }] } as Parameters<typeof bestandAus>[0], heute)?.folgen
+  const platz = (n: number, titel = (i: number) => `Episode ${i}`) => Array.from({ length: n }, (_, i) => ({ episodeNumber: i + 1, seasonNumber: 2, title: titel(i + 1) }))
+  pruefe('Platzhalter-Staffel zählt auch im Jahr ihres Starts nicht (Neujahr 2027)', mitStaffel2({ firstAirYear: 2027, episodes: platz(1) }, '2027-01-05') === 1)
+  pruefe('Platzhalter-Staffel ohne Jahr zählt nicht', mitStaffel2({ episodes: platz(12) }) === 1)
+  pruefe('Staffel dieses Jahres mit echten Titeln ohne Angebot bleibt', mitStaffel2({ firstAirYear: 2026, episodes: platz(12, (i) => `Titel ${i}`) }) === 13)
+  pruefe('frühere Staffel mit allgemeinen Titeln ohne Angebot bleibt', mitStaffel2({ firstAirYear: 2025, episodes: platz(12) }) === 13)
+  pruefe('Staffel mit Angebot an einer Folge bleibt ganz', mitStaffel2({ firstAirYear: 2027, episodes: [{ ...folge(1, 'netflix', ['deu']), seasonNumber: 2 }, ...platz(1).map((e) => ({ ...e, episodeNumber: 2 }))] }) === 3)
+  pruefe('Staffel mit Angebot auf Staffelebene bleibt', mitStaffel2({ firstAirYear: 2027, streamingOptions: { de: [{ service: { id: 'netflix' } }] }, episodes: platz(2) }) === 3)
+  pruefe('Staffel ohne Folgenliste ändert nichts', mitStaffel2({ firstAirYear: 2027 }) === 1)
+  pruefe('ohne jedes Angebot bleibt die Zählung, wie sie ist', bestandAus({ imdbId: 'tt1', seasons: [{ seasonNumber: 1, firstAirYear: 2026, episodes: platz(3) }] } as Parameters<typeof bestandAus>[0], '2026-11-29')?.folgen === 3)
+
   /**
    * Grenze 2: Die Serienebene widerspricht der eigenen Episodenebene. Bei
    * „Frieren" meldet sie deutschen Ton bei Crunchyroll, während alle 28

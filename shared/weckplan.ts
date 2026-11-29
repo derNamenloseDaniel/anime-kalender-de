@@ -28,6 +28,8 @@ export const WECKPLAN: Weckplan[] = [
   // Vorher 04:17 / 05:41 / 06:00 nach GitHub-Cron; der Tageslauf endet nach höchstens 75 Minuten, bevor der aniSearch-Katalog um 06:00 beginnt.
   { workflow: 'refresh-data.yml', stunden: [4], abstandMin: 600 },
   { workflow: 'refresh-weekly.yml', stunden: [5], wochentag: 1, abstandMin: 4320 },
+  // freenet-Sprachsammler (ab 29.11.2026): Samstag 22 UTC, Lauf bis ~03 Uhr; `Crawl-delay: 300` der robots.txt verlangt 300 s zwischen zwei Abrufen, alle Filme sind in einem Lauf dran.
+  { workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },
   { workflow: 'adn-laufende.yml', stunden: [2, 8, 14, 20], abstandMin: 240 },
   { workflow: 'claude-verpasst-recherche.yml', stunden: [11], abstandMin: 600 },
   // Stündlich ab 07.11.2026 (vorher täglich 12 Uhr): Ein Artikel von 14:45 UTC wartete ~21 h, Devils' Crest stand so live ohne Synchro. Ohne neue Artikel endet der Lauf nach dem Feed-Abruf ohne Claude.

@@ -138,6 +138,7 @@ pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
 pipeline/check-bookworm-dublette.ts
+pipeline/check-by-id-eingefroren.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -322,6 +323,10 @@ pipeline/check-folgenzahl-kennzeichnung.ts
 pipeline/check-folgenzahl-offen-bau.ts
 pipeline/check-folgenzahl-offen.ts
 pipeline/check-folgenzahl-sichtung.ts
+pipeline/check-freenet-sprache-bau-ohne-datei.ts
+pipeline/check-freenet-sprache-bau.ts
+pipeline/check-freenet-sprache-main.ts
+pipeline/check-freenet-sprache.ts
 pipeline/check-fsk-franchise.ts
 pipeline/check-fsk-justwatch-bilanz.ts
 pipeline/check-fsk-kopf-hinweis.ts
@@ -836,6 +841,7 @@ pipeline/check-weg-aus-meldung.ts
 pipeline/check-weg-handrecherche-b.ts
 pipeline/check-weg-handrecherche-c.ts
 pipeline/check-weg-handrecherche-w3.ts
+pipeline/check-weg-handrecherche-w4.ts
 pipeline/check-weg-massenabgang.ts
 pipeline/check-weg-nein-gti.ts
 pipeline/check-weg-unten.ts

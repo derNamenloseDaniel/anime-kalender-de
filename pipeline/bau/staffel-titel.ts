@@ -16,6 +16,7 @@ import { aktivTag, staffelPlaene, teileStreams, teileTitel, teileWatchLinks, typ
 import { folgentitelJeSendeplatz, staffelJeFolgentitel, teileTermine } from '../lib/staffel-termine.ts'
 import type { WikiListen } from '../lib/tv-termine.ts'
 import { log, readJson, warn } from '../lib/util.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 
 /** Der Sammeltitel vor dem Schnitt samt seinen Releases: Die Folgenliste (`folgen-dateien.ts`) wird über ihn gebaut und danach geteilt. */
 export type StaffelSammel = { plan: StaffelPlan; titel: Title; releases: Release[] }
@@ -26,7 +27,7 @@ export function ladeStaffelEingaben(): StaffelEingaben {
   const ohneTag = staffelPlaene(ladeStaffelGrenzen())
   if (!ohneTag.length) return { plaene: ohneTag, sendungen: [], wiki: {} }
   /* `aktiv` setzt der Bau aus dem zuletzt ausgelieferten Bestand (`aktivTag`), nicht eine Yaml-Zeile mit einem geratenen Merge-Tag. */
-  const vorher = readJson<Title[] | { titles: Title[] }>('public/data/titles.json', [])
+  const vorher = ladeVorstand<Title[] | { titles: Title[] }>('public/data/titles.json')
   const plaene = ohneTag.map((p) => ({ ...p, aktiv: p.aktiv ?? aktivTag(Array.isArray(vorher) ? vorher : vorher.titles, p.sammel, todayIso()) }))
   return {
     plaene,

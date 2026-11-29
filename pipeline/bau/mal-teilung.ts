@@ -2,7 +2,8 @@ import type { Title } from '../../shared/types.ts'
 import { handKennungen } from '../lib/hand-kennungen.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
 import { findeTeilungen } from '../lib/mal-teilung.ts'
-import { log, readJson } from '../lib/util.ts'
+import { log } from '../lib/util.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { alle, ANISEARCH_ID_BASIS, anisearchUmgezogenInBestand, traegerJeSeite, vergebeneSeiten } from './anisearch-titel.ts'
 
 /**
@@ -79,7 +80,7 @@ type AlterTitel = { id: number; malId?: number; episodes?: number | null }
 
 /** Die AniList-Titel der letzten Ausgabe (`titles.json`, Liste oder Karte). */
 function alteTitel(): AlterTitel[] {
-  const alt = readJson<AlterTitel[] | Record<string, AlterTitel>>('public/data/titles.json', [])
+  const alt = ladeVorstand<AlterTitel[] | Record<string, AlterTitel>>('public/data/titles.json')
   return Array.isArray(alt) ? alt : Object.values(alt)
 }
 

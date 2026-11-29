@@ -1,9 +1,10 @@
 # Sprache der freenet-meinVOD-Wege nachts lesen (29.11.2026, F166 A).
 #
-# Die freenet-Filmseite nennt die Sprache selbst („Sprache: Deutsch“); bis dahin stand dort „laut Schwester-Shop“ bzw. „Sprache offen“.
-# Der Betreiber verlangt in der robots.txt `Crawl-delay: 300`: Ein Lauf holt höchstens 58 Seiten im Abstand von 300 s (rund fünf Stunden),
-# der Rest kommt im nächsten Lauf (nie gelesene zuerst, dann die ältesten). Der Stand wird nach jedem Abruf geschrieben.
-name: freenet — Sprache der Filmseiten
+# Der Katalog-Aufruf `ajax/GetItem.json` nennt die Sprache jedes Films („languages: Deutsch“); die Filmseite selbst ist nur eine JS-Hülle.
+# Bis dahin stand dort „laut Schwester-Shop“ bzw. „Sprache offen“. Der Betreiber verlangt in der robots.txt `Crawl-delay: 300`:
+# Ein Lauf holt fünf Kennungen je Abruf im Abstand von 300 s, höchstens 58 Abrufe (rund fünf Stunden); alle rund 216 Filme sind in 44 Abrufen
+# (3,7 h) gelesen, danach bleibt jede Kennung 28 Tage gültig (nie gelesene zuerst, dann die ältesten). Der Stand wird nach jedem Abruf geschrieben.
+name: freenet — Sprache der Filme
 
 on:
   # Zeitplan: Cloudflare-Wecker (`shared/weckplan.ts`) startet diesen Lauf per workflow_dispatch nachts.

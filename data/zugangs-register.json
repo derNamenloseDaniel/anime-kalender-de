@@ -53,6 +53,9 @@
     "pr-pruefer.yml": {
       "name": "Claude — Pull Request prüfen (startet je PR)",
       "claude": true
+    },
+    "freenet-sprache.yml": {
+      "name": "freenet — Sprache der Filme"
     }
   },
   "zugaenge": [
@@ -310,7 +313,8 @@
         "refresh-hourly.yml",
         "refresh-weekly.yml",
         "tonspuren-monatlich.yml",
-        "zug-fahrt.yml"
+        "zug-fahrt.yml",
+        "freenet-sprache.yml"
       ],
       "gueltig": {
         "text": "Läuft nicht ab; gilt, solange die App installiert ist",
@@ -346,7 +350,8 @@
         "refresh-hourly.yml",
         "refresh-weekly.yml",
         "tonspuren-monatlich.yml",
-        "zug-fahrt.yml"
+        "zug-fahrt.yml",
+        "freenet-sprache.yml"
       ],
       "gueltig": {
         "text": "Läuft nicht ab; gilt, bis er in den App-Einstellungen widerrufen wird",

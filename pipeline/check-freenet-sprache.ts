@@ -1,0 +1,151 @@
+/**
+ * Zusicherungen: Die Sprache eines freenet-meinVOD-Films kommt aus `ajax/GetItem.json` (F166 A, 29.11.2026; die Filmseite selbst ist eine JS-Hülle).
+ * Läuft in `check:logic`, kein Netz; die Antworten sind gekürzte echte Abrufe vom 29.11.2026 (Aura, Ghost in the Shell, Prinzessin Mononoke, Mushi-Shi S01).
+ */
+import type { Title } from '../shared/types.ts'
+import { type Abruf, type FreenetBefund, type FreenetDatei, befundeAusAntwort, freenetFilmKennung, holeFreenetItems, reihenfolge, setzeFreenetSprache, spracheAusItem } from './lib/freenet-sprache.ts'
+import { kennzeichneFreenet } from './lib/schwester-shop.ts'
+
+let fehler = 0
+function pruefe(name: string, ok: boolean, ist?: unknown): void {
+  if (ok) return
+  fehler++
+  console.error(`FEHLER: ${name}`, ist === undefined ? '' : JSON.stringify(ist))
+}
+
+const ANTWORT = {
+  items: [
+    { id: 'mo42896013', name: 'Ghost in the Shell', lang: { deu: 'Deutsch' }, languages: ['Deutsch'], subtitles: null },
+    { id: 'mo44885837', name: 'Prinzessin Mononoke', lang: { deu: 'Deutsch' }, languages: ['Deutsch'], subtitles: ['Deutsch für Hörgeschädigte'] },
+    { id: 'se45148453', seriesId: 'sr45146487', name: 'Mushi-Shi S01', season: '1', numberOfEpisodes: '13' },
+  ],
+  Status: { Code: 0, Text: 'Ok' },
+}
+const b = befundeAusAntwort(ANTWORT, ['se45148453', 'mo42896013', 'mo44885837'], '2026-11-29')
+pruefe('Film mit languages [Deutsch] → de', b.mo42896013?.sprache === 'de' && b.mo44885837?.sprache === 'de', b)
+pruefe('Serienstaffel ohne languages: kein Befund (alter Zustand bleibt)', !('se45148453' in b), b)
+pruefe('Untertitel „Deutsch für Hörgeschädigte“ ändern das Urteil nicht', b.mo44885837.sprachen.join() === 'Deutsch', b.mo44885837)
+pruefe('Antwort mit Status ≠ 0: nichts', Object.keys(befundeAusAntwort({ ...ANTWORT, Status: { Code: 5 } }, ['mo42896013'], 'h')).length === 0)
+pruefe('Antwort ohne items: nichts', Object.keys(befundeAusAntwort({ Status: { Code: 0 } }, ['mo1'], 'h')).length === 0)
+pruefe('Item, das nicht angefragt wurde, zählt nicht', !('mo44885837' in befundeAusAntwort(ANTWORT, ['mo42896013'], 'h')))
+
+pruefe('nur Japanisch → ohne-deutsch', spracheAusItem({ languages: ['Japanisch'] }).sprache === 'ohne-deutsch')
+pruefe('Englisch und Deutsch → de', spracheAusItem({ languages: ['Englisch', 'Deutsch'] }).sprache === 'de')
+pruefe('leere Liste → offen', spracheAusItem({ languages: [] }).sprache === 'offen')
+pruefe('fehlende Liste → offen', spracheAusItem({}).sprache === 'offen')
+pruefe('„Deutsch (Audiodeskription)“ ohne reines Deutsch: offen, nicht ohne-deutsch', spracheAusItem({ languages: ['Deutsch (Audiodeskription)'] }).sprache === 'offen')
+
+pruefe('Kennung Film', freenetFilmKennung('https://freenet-video.meinvod.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
+pruefe('Kennung bei shop.freenet-video.de', freenetFilmKennung('https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
+pruefe('Serie hat keine Filmkennung', freenetFilmKennung('https://freenet-video.meinvod.de/mushi-shi-s01-se45148453') === undefined)
+pruefe('TMDB-Adresse hat keine', freenetFilmKennung('https://www.themoviedb.org/movie/227268/watch?locale=DE') === undefined)
+
+const film = (id: number, url: string, episodes = 1, extra: object = {}): Title =>
+  ({ id, episodes, watchLinks: [{ name: 'freenet meinVOD', url, kind: 'buy', ...extra }, { name: 'maxdome', url: 'https://x.example/m', kind: 'buy', dubRanges: [{ from: 1, to: 1, dub: true }] }] }) as unknown as Title
+const URL_A = 'https://freenet-video.meinvod.de/aura-koga-maryuins-last-war-mo43752638'
+const URL_B = 'https://freenet-video.meinvod.de/ghost-in-the-shell-mo42896013'
+const URL_C = 'https://freenet-video.meinvod.de/prinzessin-mononoke-mo44885837'
+const heute = '2026-11-29'
+const datei = (items: Record<string, Partial<FreenetBefund>>): FreenetDatei => ({ items: Object.fromEntries(Object.entries(items).map(([k, v]) => [k, { sprache: 'de', am: heute, sprachen: [], ...v }])) })
+
+const a = film(1, URL_A)
+const n = setzeFreenetSprache([a], datei({ mo43752638: {} }))
+pruefe('Aura: Deutsch belegt, Folge 1', JSON.stringify(a.watchLinks![0].dubRanges) === JSON.stringify([{ from: 1, to: 1, dub: true }]) && n.de === 1, a.watchLinks![0])
+pruefe('Aura: danach keine Schwester-Shop-Ableitung mehr', kennzeichneFreenet(a.watchLinks!) === 0 && !a.watchLinks![0].dubAbgeleitet, a.watchLinks![0])
+const abgeleitet = film(2, URL_B, 1, { dubAbgeleitet: 'schwester-shop' })
+setzeFreenetSprache([abgeleitet], datei({ mo42896013: {} }))
+pruefe('eigener Beleg löst „laut Schwester-Shop“ ab', !abgeleitet.watchLinks![0].dubAbgeleitet && abgeleitet.watchLinks![0].dubRanges?.[0].dub === true, abgeleitet.watchLinks![0])
+const ohne = film(3, URL_C)
+const nz = setzeFreenetSprache([ohne], datei({ mo44885837: { sprache: 'ohne-deutsch' } }))
+pruefe('ohne Deutsch: dub false, kein Deutsch geraten', ohne.watchLinks![0].dubRanges?.[0].dub === false && nz.ohneDeutsch === 1, ohne.watchLinks![0])
+const kein = film(4, URL_A)
+setzeFreenetSprache([kein], datei({}))
+pruefe('kein Befund in der Datei: Weg bleibt unverändert', !kein.watchLinks![0].dubRanges && !kein.watchLinks![0].dubAbgeleitet)
+const eigene = film(5, URL_A, 1, { dubRanges: [{ from: 1, to: 1, dub: false }] })
+setzeFreenetSprache([eigene], datei({ mo43752638: {} }))
+pruefe('eigene Angabe am Weg bleibt', eigene.watchLinks![0].dubRanges![0].dub === false)
+const drei = film(6, URL_A, 3)
+const nm = setzeFreenetSprache([drei], datei({ mo43752638: {} }))
+pruefe('Titel mit 3 Folgen: Film-Weg belegt keine Folgen, offen und gezählt', !drei.watchLinks![0].dubRanges && nm.mehrfolgig === 1, nm)
+const serie = film(7, 'https://freenet-video.meinvod.de/mushi-shi-s01-se45148453')
+setzeFreenetSprache([serie], datei({ se45148453: {} }))
+pruefe('Serienwege bleiben unberührt', !serie.watchLinks![0].dubRanges)
+const fremd = film(8, URL_A)
+fremd.watchLinks![0].name = 'maxdome'
+setzeFreenetSprache([fremd], datei({ mo43752638: {} }))
+pruefe('nur freenet-Wege werden berührt', fremd.watchLinks![0].dubRanges === undefined)
+const nur = film(9, URL_A)
+setzeFreenetSprache([nur], datei({ mo43752638: { sprache: 'offen' } }))
+pruefe('Befund „offen“ setzt nichts', !nur.watchLinks![0].dubRanges)
+
+const alt = (tage: number): string => new Date(Date.parse(heute) - tage * 864e5).toISOString().slice(0, 10)
+const d = datei({ mo2: { am: alt(40) }, mo3: { am: alt(10) }, mo4: { am: alt(90) } })
+pruefe('Reihenfolge: nie gelesen zuerst, dann älteste; frische bleiben draußen', reihenfolge(['mo3', 'mo2', 'mo1', 'mo4'], d, heute).join() === 'mo1,mo4,mo2', reihenfolge(['mo3', 'mo2', 'mo1', 'mo4'], d, heute))
+pruefe('Grenze: genau 28 Tage alt ist noch frisch, 29 nicht', reihenfolge(['mo5'], datei({ mo5: { am: alt(28) } }), heute).length === 0 && reihenfolge(['mo5'], datei({ mo5: { am: alt(29) } }), heute).length === 1)
+
+/* Abrufe: Reihenfolge von Pause und Abruf, Gruppen, Sperre */
+const ROBOTS = 'User-agent: *\nCrawl-delay: 300\nDisallow: /suche/\nDisallow: /admin/\n'
+const antwortFuer = (ids: string[]) => ({ items: ids.map((id) => ({ id, languages: ['Deutsch'] })), Status: { Code: 0 } })
+function kulisse(opt: { status?: (gruppe: string[]) => number; robots?: { status: number; text: string } } = {}) {
+  const spur: string[] = []
+  const abruf: Abruf = {
+    holeRobots: async () => { spur.push('robots'); return opt.robots ?? { status: 200, text: ROBOTS } },
+    holeItems: async (k) => { spur.push(`abruf ${k.join(',')}`); return { status: opt.status?.(k) ?? 201, json: async () => antwortFuer(k) } },
+    pause: async () => { spur.push('pause') },
+  }
+  return { spur, abruf }
+}
+const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
+{
+  const k = kulisse()
+  const gelesen: string[] = []
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, (x) => gelesen.push(...Object.keys(x)))
+  pruefe('Ablauf: robots, Pause, Gruppe von 5, Pause, Rest; keine Pause am Ende', k.spur.join(' | ') === 'robots | pause | abruf mo1,mo2,mo3,mo4,mo5 | pause | abruf mo6,mo7', k.spur)
+  pruefe('alle sieben gelesen, zwei Abrufe', lauf.abrufe === 2 && lauf.gelesen === 7 && gelesen.length === 7, lauf)
+}
+{
+  const k = kulisse({ status: (g) => (g.includes('mo6') ? 429 : 200) })
+  const warnungen: string[] = []
+  const gelesen: string[] = []
+  const lauf = await holeFreenetItems([...ids, 'mo8', 'mo9', 'mo10', 'mo11', 'mo12'], k.abruf, heute, (t) => warnungen.push(t), (x) => gelesen.push(...Object.keys(x)))
+  pruefe('429: Lauf pausiert, kein weiterer Abruf, nichts aus der gesperrten Gruppe', lauf.pausiert && lauf.abrufe === 2 && gelesen.length === 5 && k.spur.filter((s) => s.startsWith('abruf')).length === 2, { lauf, spur: k.spur })
+  pruefe('429: Warnzeile mit Status', warnungen.some((w) => w.includes('429')), warnungen)
+}
+{
+  const k = kulisse({ status: () => 403 })
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, () => { throw new Error('darf nichts schreiben') })
+  pruefe('403 gleich beim ersten Abruf: Pause, nichts geschrieben', lauf.pausiert && lauf.gelesen === 0)
+}
+{
+  const k = kulisse({ status: (g) => (g.includes('mo1') ? 500 : 200) })
+  const gelesen: string[] = []
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, (x) => gelesen.push(...Object.keys(x)))
+  pruefe('500 bei einer Gruppe: übersprungen, nächste Gruppe läuft, kein Befund für die erste', !lauf.pausiert && gelesen.join() === 'mo6,mo7', gelesen)
+}
+{
+  const k = kulisse({ robots: { status: 503, text: '' } })
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, () => {})
+  pruefe('robots 503: kein Abruf der Items', lauf.abrufe === 0 && !k.spur.some((s) => s.startsWith('abruf')), k.spur)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /ajax/\n' } })
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, () => {})
+  pruefe('robots sperrt /ajax/: kein Abruf', lauf.abrufe === 0)
+}
+{
+  const k = kulisse()
+  const viele = Array.from({ length: 400 }, (_, i) => `mo${i + 1}`)
+  const lauf = await holeFreenetItems(viele, k.abruf, heute, () => {}, () => {})
+  pruefe('höchstens 58 Abrufe je Lauf', lauf.abrufe === 58 && k.spur.filter((s) => s.startsWith('abruf')).length === 58, lauf.abrufe)
+}
+{
+  const k = kulisse()
+  const lauf = await holeFreenetItems([], k.abruf, heute, () => {}, () => {})
+  pruefe('nichts dran: nicht einmal robots.txt', lauf.abrufe === 0 && k.spur.length === 0, k.spur)
+}
+
+if (fehler) {
+  console.error(`${fehler} Fehler`)
+  process.exit(1)
+}
+console.log('check-freenet-sprache: ok')

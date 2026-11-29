@@ -317,6 +317,8 @@ QUELLEN=(
   data/toggo.json
   # Sprache der Akibapass-Produktseiten, wöchentlich (28.11.2026, `pipeline/fetch-akibapass-sprache.ts`).
   data/akibapass-sprache.json
+  # Sprache der freenet-meinVOD-Filme aus ajax/GetItem.json, Wecker-Lauf (29.11.2026, `pipeline/fetch-freenet-sprache.ts`).
+  data/freenet-sprache.json
   # kinoheld-Adressen für Kinotermine, über DuckDuckGo gefunden (19.09.2026, wöchentlich).
   data/kinoheld.json
   # IMDb-Kennungen über Wikidata, MAL → IMDb (19.09.2026, wöchentlich).

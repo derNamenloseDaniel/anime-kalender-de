@@ -524,6 +524,10 @@ export function reihenVertreter<T extends Pick<Title, 'jpYear' | 'jpSeason' | 'i
  *   Visionen Volume 3" trägt „Star Wars: Visionen" ohne Trennzeichen dazwischen. Ohne
  *   diese beiden Regeln hieß die Anthologie nur noch „Star Wars".
  *
+ * **Auch ein „ …“ (mit Leerzeichen davor und danach) trennt** („Es war einmal … der Mensch“ → „Es war einmal …“, 29.11.2026); das „…“ bleibt im
+ * Reihennamen und zählt beim Zwei-Wörter-Riegel nicht mit. „...“ (drei Punkte, so schreibt Prime „Es war einmal...“) und „…“ ohne Leerzeichen davor
+ * oder danach trennen nicht, auch gemischt nicht; im Bestand (918 Reihen, 29.11.2026) gibt es keinen solchen Fall.
+ *
  * Gemessen danach: 38 von 467 Reihen bekommen einen kürzeren Namen, alle in der Form
  * „Reihe: Teil" → „Reihe" (Rurouni Kenshin, Sailor Moon, City Hunter, Resident Evil …).
  */
@@ -540,14 +544,17 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
     const b = vereinheitlicht(anfang)
     return a === b || a.startsWith(b + ' ')
   }
+  /* „Es war einmal … der Mensch“: das „…“ gehört zum Reihennamen, der Anfang endet mit ihm (Daniel, 29.11.2026). */
   const anfaenge = (name: string) => [
     name,
-    ...[...name.matchAll(/\s*[:–—]\s|\s-\s/g)].map((m) => name.slice(0, m.index).trim()).reverse(),
+    ...[...name.matchAll(/\s*[:–—]\s|\s-\s|\s…(?=\s)/g)]
+      .map((m) => name.slice(0, m[0].trim() === '…' ? m.index + m[0].trimEnd().length : m.index).trim())
+      .reverse(),
   ]
   const traeger = (anfang: string) => namen.filter((n) => traegt(n, anfang)).length
   /* Ein gekürzter Anfang braucht zwei Wörter („Code" ist keine Reihe); ein ganzer Name
      darf eines haben („Berserk", „K"). */
-  const zuKurz = (anfang: string) => !namen.includes(anfang) && anfang !== kopf && anfang.split(/\s+/).length < 2
+  const zuKurz = (anfang: string) => !namen.includes(anfang) && anfang !== kopf && anfang.replace(/\s…$/, '').split(/\s+/).length < 2
   for (const anfang of anfaenge(kopf)) {
     if (zuKurz(anfang)) continue
     if (traeger(anfang) * 2 > namen.length) return anfang

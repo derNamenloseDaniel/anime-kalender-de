@@ -9,6 +9,10 @@
  *   node tools/diff-mutanten.mjs --liste          nur die Liste (JSON) auf stdout, fährt der Läufer direkt
  *   node tools/diff-mutanten.mjs --test "<befehl>"  Testbefehl statt der Zuordnung Datei → Test (mehrfach möglich)
  *   node tools/diff-mutanten.mjs --basis <ref>    gegen <ref> statt origin/main vergleichen (Zweig baut auf offenem PR auf)
+ *   node tools/diff-mutanten.mjs --ohne-coverage  alter Weg: jede geänderte Zeile bekommt Mutanten (Vorfilter aus)
+ * Coverage-Vorfilter (29.11.2026, diff-mutanten-coverage.mjs): jeder Test läuft einmal mit NODE_V8_COVERAGE; Zeilen, die kein
+ * Test ausführt, bekommen keinen Mutanten, sondern „! Ungetestet: Datei:Zeile“ (Gewicht wie „Überlebt“, Exit 0, Zahl in der Schlusszeile).
+ * Auch --liste filtert (Ungetestet-Zeilen auf stderr, stdout bleibt JSON): die Liste ist der Standardweg zur Remote-Probe.
  * Je Datei läuft eine Sonde mit (wirft beim Laden): bleibt sie grün, lädt der Test die Datei nicht → Abbruch, Exit 2, kein „Überlebt“ (19.11.2026).
  * Test je Datei: `<name>.test.(mjs|cjs|ts|tsx)` neben der Datei, sonst `pipeline/check-<name>.ts`; ohne Test keine Läuferfahrt.
  * Mutantenarten: Vergleich getauscht, Grenze ±1, && ↔ ||, ?:-Zweige vertauscht, Zahl 0/1, Aufruf entfernt, Argumente getauscht;
@@ -21,6 +25,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { ohneUngetestete } from './diff-mutanten-coverage.mjs'
 import { klassenMutanten } from './diff-mutanten-klassen.mjs'
 
 const CODE = /\.(ts|tsx|mjs|js)$/
@@ -178,14 +183,22 @@ export function basisAus(argv) {
   return i < 0 ? 'origin/main' : argv[i + 1] || 'origin/main'
 }
 
-function main(argv) {
+async function main(argv) {
   const tests = argv.flatMap((a, i) => (a === '--test' ? [argv[i + 1]] : []))
   const diff = execFileSync('git', ['diff', '-U0', '--no-renames', `${basisAus(argv)}...HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
-  const { liste, ohneTest } = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)
-  if (argv.includes('--liste')) return console.log(JSON.stringify(liste, null, 2))
-  for (const d of ohneTest) console.log(`  ! Kein Test gefunden für ${d} (--test angeben), keine Mutanten gefahren.`)
+  const alle = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)
+  const { liste, ungetestet } = argv.includes('--ohne-coverage') ? { liste: alle.liste, ungetestet: [] } : await ohneUngetestete(alle.liste, process.cwd())
+  if (argv.includes('--liste')) {
+    // stdout bleibt reines JSON, die Ungetestet-Zeilen gehen nach stderr.
+    for (const z of ungetestet) console.error(`  ! Ungetestet: ${z}`)
+    if (ungetestet.length) console.error(`diff-mutanten: Liste ohne ${alle.liste.length - liste.length} Mutanten auf ${ungetestet.length} ungetesteten Zeilen.`)
+    return console.log(JSON.stringify(liste, null, 2))
+  }
+  for (const d of alle.ohneTest) console.log(`  ! Kein Test gefunden für ${d} (--test angeben), keine Mutanten gefahren.`)
+  for (const z of ungetestet) console.log(`  ! Ungetestet: ${z}`)
   const fahrbar = liste.filter((m) => m.tests)
-  if (!fahrbar.length) return console.log('diff-mutanten: keine fahrbaren Mutanten (Diff ohne Code-Zeilen oder ohne Test).')
+  const ungetestetText = ungetestet.length ? `, ${ungetestet.length} ungetestet (${alle.liste.length - liste.length} Mutanten nicht gefahren)` : ''
+  if (!fahrbar.length) return console.log(ungetestet.length ? `diff-mutanten: keine Mutanten auf ausgeführten Zeilen${ungetestetText}.` : 'diff-mutanten: keine fahrbaren Mutanten (Diff ohne Code-Zeilen oder ohne Test).')
   const ordner = mkdtempSync(join(tmpdir(), 'diff-mutanten-'))
   try {
     const pfad = join(ordner, 'liste.json')
@@ -205,7 +218,7 @@ function main(argv) {
     const kaputt = unbrauchbare(aus)
     for (const n of kaputt) console.log(`  ! Unbrauchbar (nie getestet): ${n}`)
     const bewertet = fahrbar.filter((m) => !blind.includes(m.aenderungen[0].datei)).length
-    console.log(`diff-mutanten: ${bewertet} Mutanten, ${lebt.length} überlebt, ${kaputt.length} unbrauchbar.`)
+    console.log(`diff-mutanten: ${bewertet} Mutanten, ${lebt.length} überlebt, ${kaputt.length} unbrauchbar${ungetestetText}.`)
     if (blind.length) process.exitCode = 2
   } finally {
     rmSync(ordner, { recursive: true, force: true })

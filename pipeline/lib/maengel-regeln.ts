@@ -53,6 +53,8 @@ export interface Kontext {
   serienbildFremd: (t: Title) => boolean
   /** Führt AniList den Titel selbst mit leerer Genre-Liste (`anilistOhneGenre`)? */
   quelleOhneGenre: (t: Title) => boolean
+  /** AniList-Status des Titels (`anilistStatus`), wo der Titel kein `jpStatus` trägt (Hauptbestand). */
+  anilistStatus: (t: Title) => string | undefined
 }
 
 export interface Regel {
@@ -76,15 +78,16 @@ const luecke = (kuerzel: string) => (t: Title): boolean => fehlendes(t, undefine
 /**
  * Läuft noch: eine Gesamtzahl der Folgen gibt es nicht (One Piece, Beyblade X). Ohne `jpEnd` zählt nur Belegtes:
  * ein Wochentakt-Start (Fernsehen/Stream) ohne belegtes Ende, ein Termin ab heute, Jahr dieses Jahres oder gar
- * kein Jahr (im Hauptbestand fehlt `jpStatus`, es greift nur beim Katalog); eine alte abgeschlossene Serie ohne
+ * kein Jahr (den Status liefert im Hauptbestand `k.anilistStatus`, am Titel steht `jpStatus` nur beim Katalog); eine alte abgeschlossene Serie ohne
  * `jpEnd` bleibt offen (Mängelregister, PR 4046). Der Wochentakt-Start überbrückt die Lücke zwischen zwei Folgen.
  */
 function laeuftNoch(t: Title, k: Kontext): boolean {
   /* Eine Staffel aus einem Sammeltitel (`staffelTitel`) ohne Folgenzahl ist die offene, laufende Staffel (Yaml `offen`). */
   if (t.staffelTitel && !t.episodes) return true
   if (t.jpEnd) return t.jpEnd >= k.heute
-  if (t.jpStatus === 'FINISHED' || t.jpStatus === 'CANCELLED') return false
-  if (t.jpStatus === 'RELEASING' || !t.jpYear || t.jpYear >= Number(k.heute.slice(0, 4))) return true
+  const status = t.jpStatus ?? k.anilistStatus(t)
+  if (status === 'FINISHED' || status === 'CANCELLED') return false
+  if (status === 'RELEASING' || !t.jpYear || t.jpYear >= Number(k.heute.slice(0, 4))) return true
   return k.kuenftig.has(t.id) || (k.releases.get(t.id) ?? []).some((r) => wochentaktOhneEnde(r, k.heute))
 }
 

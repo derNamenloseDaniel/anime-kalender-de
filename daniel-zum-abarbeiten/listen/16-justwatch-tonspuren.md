@@ -40,7 +40,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
 ## Titel ganz ohne Bezugsweg
 
-24 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+26 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -48,11 +48,13 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 |---|---|
 | [Dusk Beyond the End of the World](https://anime-kalender.de/#/datenbank?t=195153) | [Aniverse Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Animation Digital Network](https://animationdigitalnetwork.com/de/video/1334-dusk-beyond-the-end-of-the-world/30005-folge-1), [Anime Digital Network Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.32466d79-d505-4816-9cfe-41adaff4075e) |
 | [Detektiv Conan: Der gefallene Engel des Highways](https://anime-kalender.de/#/datenbank?t=198369) | [UCI Kino](https://www.uci-kinowelt.de/film/detektiv-conan-film-29-der-gefallene-engel-des-highways/420556) |
+| [Mit Willy Fog 20.000 Meilen unter dem Meer – Teil 2](https://anime-kalender.de/#/datenbank?t=10004821) | [Netflix](https://www.netflix.com/title/81466296), [Netflix Standard with Ads](https://www.netflix.com/title/81466296) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-255760) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-302696) | [Netflix](https://www.netflix.com/title/82174859), [Netflix Standard with Ads](https://www.netflix.com/title/82174859) |
 | [Miese Dinos](https://anime-kalender.de/#/datenbank?t=-249018) | [Netflix](https://www.netflix.com/title/81301887), [Netflix Standard with Ads](https://www.netflix.com/title/81301887) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-227837) | [Netflix](https://www.netflix.com/title/81306200), [Netflix Standard with Ads](https://www.netflix.com/title/81306200) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-224047) | [Netflix](https://www.netflix.com/title/81313783), [Netflix Standard with Ads](https://www.netflix.com/title/81313783) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-307904) | [HBO Max](https://www.hbomax.com/de/en/show/f5d3a1b4-3344-4039-9675-6bd79b6b6e53/s1/e1-meet-the-batwheels/79f0f833-4216-42a3-98ce-f7b92bbb4100), [HBO Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.397b1809-2f4a-4ab4-bff0-186dfe4636f9) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-216769) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8f9408ea-345e-4a88-9f6e-1245b4eac9bd), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8f9408ea-345e-4a88-9f6e-1245b4eac9bd), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.4cd769c2-e6bf-43ed-83c3-e00e25d850b8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-215586) | [Netflix](https://www.netflix.com/title/81096893), [Netflix Standard with Ads](https://www.netflix.com/title/81096893) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-99788) | [Crunchyroll](https://www.crunchyroll.com/watch/GWDU8K5NE), [Crunchyroll Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.c1e682b5-4773-4ce6-b712-8fa51e12d9e8) |

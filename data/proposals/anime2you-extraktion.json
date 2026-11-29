@@ -2511,6 +2511,10 @@
       "am": "2026-11-28",
       "vorschlaege": 1
     },
+    "1077785": {
+      "am": "2026-11-29",
+      "vorschlaege": 0
+    },
     "1077831": {
       "am": "2026-11-28",
       "vorschlaege": 0
@@ -2520,6 +2524,14 @@
       "vorschlaege": 0
     },
     "1078063": {
+      "am": "2026-11-29",
+      "vorschlaege": 0
+    },
+    "1078067": {
+      "am": "2026-11-29",
+      "vorschlaege": 1
+    },
+    "1078171": {
       "am": "2026-11-29",
       "vorschlaege": 0
     }
@@ -18948,6 +18960,27 @@
       "artikelId": "1069344",
       "artikel": "»My Dress-Up Darling«-Figur von Marin als Black Lobelia erhält Neuauflage",
       "quelle": "https://www.anime2you.de/news/1069344/my-dress-up-darling-marin-black-lobelia-neuauflage/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Dengeki Daisy",
+      "zitat": "Crunchyroll zeigt die Serie für sechs Monate am Stück (zwei Cours) im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078067",
+      "artikel": "Starttermin des Romance-Anime »Dengeki Daisy« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1078067/starttermin-von-dengeki-daisy/",
       "veroeffentlicht": "2026-11-29",
       "gelesenAm": "2026-11-29"
     }

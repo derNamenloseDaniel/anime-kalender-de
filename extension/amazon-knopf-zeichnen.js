@@ -9,178 +9,16 @@
 globalThis.AK_ZEICHNEN_WELT = { __proto__: null }
 with (globalThis.AK_ZEICHNEN_WELT) {
   globalThis.AK_KNOPF_ZEICHNEN = function zeichnenRoh() {
-    /*
-      **Auf einer Suchseite gibt es nichts zu melden — in jedem Takt.**
-
-      Eine Trefferliste hat keine Staffel, keine Folgen und keine Kennung. Der
-      Knopf stand dort trotzdem, mit wechselndem Text: erst „✕ keine Folgen für
-      diese Staffel — melden", dann „Folgen werden geladen …" (Daniel,
-      27.08.2026, zwei Bilder). Er kam dorthin, weil ein Auftrag aus der Suche
-      seit 3.47 wie ein Listeneintrag zählt — richtig für die Titelseite, auf
-      die der Sprung führt, falsch für die Suchseite selbst.
-
-      Die Prüfung steht hier und nicht einmalig beim Aufbau: Der Takt zeichnet
-      alle 500 ms neu und setzte die Anzeige jedes Mal zurück.
-    */
-    /* Während des Sendens gehört der Knopf dem Klick, nicht dem Takt. */
-    if (sendetGerade) return
-
-    if (jetztAufSuchseite()) {
-      knopf.style.display = 'none'
-      gemeldetMarke(false)
-      return
-    }
-
-    /*
-      **Der Takt beginnt ohne Marke — außer dieser Befund ist gemeldet (Sperre) oder alles durch.**
-      Ohne die Sperre hier blendeten Zweige den Knopf aus und der Kasten blieb leer (06.09. und 16.10.2026).
-    */
-    {
-      const an = meldeSperre.gesperrt() || durchFuerPfad === location.pathname
-      const wegweisung = weiterTextPfad === location.pathname ? weiterText : null
-      gemeldetMarke(an, an ? (wegweisung ?? 'gemeldet ✓') : undefined)
-    }
-
-    /* Solange Adresse und Quelltext verschiedene Staffeln nennen, wird nicht gemeldet (Food Wars, 28.08.2026): zwei schon berechnete Zahlen, und wenn sie sich unterscheiden, ist eine falsch. */
-    if (staffelUneins()) return
-
-    /* Eine Staffel ohne Folgenliste hat nichts zu melden (JoJo S2–4); die Prüfung hängt an `hatFolgenReiter` weiter unten, weil ein eigener `seitenLage()`-Aufruf je Takt den Quelltext lädt (Pokémon, 28.08.2026). */
-    /* Die Folgenzahl der Seite ist kein Riegel: Prime bündelt oder teilt Reihen anders als AniList (Captain Tsubasa, Chibi Maruko-chan, 28.08.2026); der Bau ordnet zu, hier bleibt nur der Hinweis. */
-    const auftragJetzt = eintrag?.ausSuche ? suchauftrag() : null
-    if (auftragJetzt?.folgen && Number.isFinite(gesehen?.gesamt) && gesehen.gesamt > 0) {
-      if (gesehen.gesamt !== auftragJetzt.folgen) {
-        notiere('andere-folgenzahl', { erwartet: auftragJetzt.folgen, hier: gesehen.gesamt })
-      }
-    }
+    if (taktVorspann()) return
     /* Einmal berechnen, mehrfach lesen: `quelltextPasst()` zieht `spuren()` mit (25.08.2026). */
-    const passt = quelltextPasst()
-    const istVeraltet = quelltextVeraltet()
-    /* Der Quelltext wird nicht mehr gelesen, auch nicht für die Gesamtzahl: sie steht im Hydration-Block (Daniel, 25.08.2026). */
-    const { lautSeite } = gesamtzahlAbgleichen()
-
-    /* Der innere Zustand, auslesbar ohne Skript: `JSON.parse(document.querySelector('.ak-amazon-knopf').dataset.diag)`. */
-    diagnoseSetzen({ lautSeite, passt, istVeraltet })
-    /* Der Befund kommt aus den Folgen, nicht aus dem Sammel-Set (Hell Mode, 30.08.2026): Das Set sammelt über alles je Eingegangene, `jeFolge` nennt, was auf **dieser** Seite steht. */
-    const deutsch = deutschInFolgen()
-    const geladen = geladeneFolgen()
-    if (geladen !== letzteZahl) {
-      letzteZahl = geladen
-      letzterFortschritt = Date.now()
-    }
-    /* Auf eine Fehlerseite wartet niemand acht Sekunden (Daniel, 24.08.2026); gelesen werden sichtbarer Text und Quelltext, weil der Hinweis in beiden stehen kann. */
-    const lage = seitenLage()
-    const { fehlerseite, stoerung, nichtAbrufbar } = lage
-
-    /* Eine gesperrte Folge sperrt nicht die Staffel (Yu-Gi-Oh! ZEXAL S2, 25.08.2026): weg ist sie nur, wenn keine abrufbare Folge übrig bleibt. */
-    const gesperrteFolgen = gesehen.gesperrt?.size ?? 0
-    const offeneFolgen = gesehen.nummern.size
-    const regionWeg = globalThis.akPrimeStaffelRegionWeg(gesperrteFolgen, offeneFolgen, lage.regionWeg)
-
-    /* „Nicht mehr in deiner Region“ ist eine Auskunft, ein Fehler keine (Chaika, 24.08.2026): eine Störung wird nie zum Befund. */
-    const wartet = !fehlerseite && Date.now() - letzterFortschritt < GEDULD_MS
-    /* Die Beruhigungsfrist gehört in die Signatur: Eine Anzeige, die von der Zeit abhängt, braucht die Zeit darin (Daniel, 24.08.2026). */
-    const zahlenStehen = Date.now() - gesamtGeaendertAm > RUHE_MS
-    /* Auch die Freigabe nach zwölf Sekunden gehört in die Signatur: sonst löst ein Stillstand die Prüfung nicht auf, die ihn auflösen soll (Digimon Adventure, 28.08.2026). */
-    const freigabeReif = Date.now() - letzterFortschritt > WARTE_FRIST_MS
-    /* Und die dritte Schwelle (acht Sekunden bis „Tonspuren nicht gefunden“) genauso: **Jede Frist, die einen Text ändert, steht in der Signatur.** */
-    const ladeFristReif = Date.now() - letzterFortschritt > 8000
-    const stand = globalThis.akPrimeZeichenStand(deutsch, geladen, gesehen.gesamt, wartet, zahlenStehen, freigabeReif, ladeFristReif, standGeladen)
-    if (stand === letzterStand) return
-    letzterStand = stand
-    try {
-      knopf.title = zustandAlsText()
-    } catch {
-      /* Die Diagnose darf den Knopf nie aufhalten. */
-    }
-
-    knopf.dataset.deutsch = String(deutsch)
-    /* Kommt nichts, ist auch das eine Auskunft — erst nach der Geduldsfrist, dann als `nichtAbrufbar`, nicht als „kein Deutsch“ (seit 20.08.2026). */
-    knopf.disabled = geladen ? false : wartet
-    /* Der Prüflisten-Riegel steht ganz vorn (JoJo S2, 25.08.2026): Was nicht auf der Prüfliste steht, wird nicht geprüft — sie sagt bereits, was zu tun ist. */
-    /*
-      **Ein Suchauftrag zählt wie ein Listeneintrag; eine unbekannte Prime-Seite darf melden** (F109 = A, 07.11.2026,
-      vorher „Weg statt grau"): Der Bau ordnet sie zu oder legt sie in die Liste ohne Zuordnung. Weg bleibt der Knopf nur
-      auf Seiten ohne Prime-Video-Merkmal und ohne geladene Prüfliste (`akPrimeKnopfVersteckt`).
-    */
-    if (meldenVersteckt()) {
-      knopf.style.display = 'none'
-      return
-    }
-    knopf.style.display = ''
-
-    /** Ein Knopf, der zur alten Seite gehört, wird nicht angeboten: Jede Auskunft darunter stammt aus dem Quelltext; es löst sich von selbst, sobald Amazon nachgezogen hat. */
-    if (quelltextVonFruehererSeite() || globalThis.akPrimeKennungAlt(document.querySelector('.ak-amazon-suchhinweis .ak-meldet')?.dataset?.kennung, asinAusAdresse())) {
-      knopf.disabled = true
-      knopf.textContent = 'Seite wechselt …'
-      knopf.title = 'Die Angaben gehören noch zur vorigen Seite. Einen Augenblick.'
-      return
-    }
+    const { deutsch, geladen, fehlerseite, stoerung, nichtAbrufbar, gesperrteFolgen, regionWeg, wartet, zahlenStehen, freigabeReif, ladeFristReif } = lesestandBilden()
+    if (knopfGrundzustand({ deutsch, geladen, wartet, zahlenStehen, freigabeReif, ladeFristReif })) return
 
     if (!geladen) return zeichnenUngeladen({ stoerung, fehlerseite, regionWeg, nichtAbrufbar, wartet, ladeFristReif })
     knopf.dataset.tot = 'false'
-    /* Folgen, die in dieser Region nicht mehr laufen, fehlen nicht, sie sind weg (Mahouka S2, 25.08.2026): Die Staffel gilt als vollständig gelesen. */
-    const wegInRegion = globalThis.akPrimeGesperrteZahl(gesehen.gesperrt, seitenLage().regionFolgen)
-    /* Prime teilt eine Staffel in Bände (Yu-Gi-Oh! ZEXAL S3, 25.08.2026): **Vollständig** ist, wenn kein Abschnitt mehr aussteht, nicht wenn eine Zahl erreicht ist. */
-    const vollstaendig = istVollstaendig(
-      gesehen.abschnitte,
-      geladen + wegInRegion,
-      gesehen.gesamt,
-      Date.now() - letzterFortschritt,
-    )
-    /* Ein Film ist keine Folge (Sing a Bit of Harmony, 23.08.2026): erkannt an fehlender Folgenzahl und genau einer Einheit; die „1 Folge“ des Seitengerüsts (Blood-C) zählt nicht. */
-    const istFilm = (istFilmSeite() || !gesehen.gesamt) && geladen === 1
-    const umfang = istFilm
-      ? 'Film'
-      : vollstaendig
-        ? `${geladen} ${geladen === 1 ? 'Folge' : 'Folgen'}`
-        : regionWeg
-          ? // Was fehlt, ist gesperrt — die Zahl sagt, worüber der Befund gilt.
-            `${geladen} von ${gesehen.gesamt}, Rest nicht in Region`
-          : `${geladen} von ${gesehen.gesamt}` +
-            (wartet ? ' — lädt nach' : ' — Abschnitte selbst öffnen')
-    // Bei einem Kanal-Titel ist die Angabe ein Hinweis, kein Beleg.
-    const kanalHinweis = ueberKanal() ? ' · ⚠ Kanal' : ''
-    // Die Zugangsart gehört an den Knopf — sonst meldet man sie blind mit.
-    const art = zugangsart()
-    /* Steht dieselbe Staffel zweimal im Angebot, gilt der Preis nur hier (Mob Psycho 100 II): Der Zusatz steht vor dem Klick am Knopf. */
-    const mehrereAusgaben = ausgabenDieserStaffel() > 1
-    const zugang =
-      (art && art !== 'abo' ? ` · ${ZUGANG_TEXT[art]}` : '') + (mehrereAusgaben ? ' (diese Ausgabe)' : '')
+    const { wegInRegion, vollstaendig, istFilm, umfang, kanalHinweis, zugang } = umfangBilden({ geladen, regionWeg, wartet })
 
-    /* Solange der gespeicherte Stand fehlt, wird nichts angeboten: `speicherLesen` ist asynchron, ein „melden“-Knopf, der seine Meinung ändert, ist falsch. */
-    if (!standGeladen) {
-      knopf.disabled = true
-      knopf.textContent = 'prüfe Melde-Status …'
-      knopf.dataset.deutsch = String(deutsch)
-      return
-    }
-    const jetzigeStaffel = staffelSchluessel()
-    const abgehakt = erledigt[listenId]
-    const schonGemeldet = Boolean(abgehakt?.staffeln?.[jetzigeStaffel])
-    /* „Alles gemeldet“ verlangt zweierlei: Die Zahl allein trägt nicht (Barbapapa), zusätzlich zählt, ob **diese** Staffel dabei ist. */
-    /* Ein offener Auftrag schlägt „alles gemeldet“ (Danganronpa 3, 30.08.2026): Der Abhak-Speicher kennt nur Adresse und Staffel, die Prüfliste weiß es besser. */
-    const { alleDurch } = alleDurchBerechnen({ abgehakt, schonGemeldet })
-
-    /* Alles durch — dann gibt es hier nichts mehr zu tun. */
-    if (alleDurch) {
-      alleDurchZeigen({ deutsch })
-      return
-    }
-
-    /* Diese Staffel steht schon im Bestand — kein zweites Mal: Eine zweite Meldung kann einen guten Befund durch einen schlechteren ersetzen. */
-    /*
-      Was nicht angekommen ist, gilt nicht als gemeldet, auch am Knopf (Daniel, 30.08.2026). Der vierte Sperrzweig griff wirklich:
-      Der lokale Abhak-Speicher kennt keine zweite Ausgabe desselben Werks (Diagnosebericht, 02.09.2026).
-    */
-    if (
-      (schonGemeldet || gemeldeteStaffel === jetzigeStaffel) &&
-      !nichtAngekommen(listenId) &&
-      !wiedervorlage(listenId) &&
-      !seiteOffen()
-    ) {
-      staffelGemeldetZeigen({ deutsch, jetzigeStaffel })
-      return
-    }
+    if (gemeldetAnzeigen({ deutsch })) return
 
     /*
       Die Sperre steht auch beim Zeichnen, nicht nur im Melde-Pfad (Domestic Girlfriend, 28.08.2026): Ein Knopf, der etwas anbietet
@@ -189,97 +27,8 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     /* Eine Seite ohne Folgen bleibt eine Seite ohne Folgen, auch mit Zählstand (Tokyo Ghoul S4, 31.08.2026): Das beantwortet die **Seite**, nicht der Zählstand; die Acht-Sekunden-Frist bleibt, weil Amazon den Reiter spät baut. */
     /* Einmal fragen, zweimal verwenden — `seitenLage()` liest `body.innerText`. */
     const lageJetzt = seitenLage()
-    if (
-      !lageJetzt.hatFolgenReiter &&
-      !lageJetzt.folgenLautSeite &&
-      !istFilm &&
-      !fehlerseite &&
-      !regionWeg &&
-      Date.now() - letzterFortschritt > 8000
-    ) {
-      knopf.dataset.tot = 'true'
-      knopf.disabled = false
-      knopf.dataset.deutsch = String(deutsch)
-      knopf.textContent = '✕ keine Folgen für diese Staffel — melden'
-      knopf.title =
-        'Diese Seite führt keine Folgenliste. Was hier an Zahlen steht, stammt aus einer anderen Staffel.'
-      return
-    }
-    if (!nichtAbrufbar && !istFilm && !vollstaendig && gesehen.gesamt) {
-      const fehlend = Math.max(0, gesehen.gesamt - geladen - wegInRegion)
-      knopf.disabled = true
-      knopf.dataset.deutsch = String(deutsch)
-      /* „0 fehlen noch“ trotz Sperre log über sich selbst (Daniel, 30.08.2026): Wo die Zahl nichts erklärt, muss der Text es tun. */
-      knopf.textContent =
-        fehlend === 0
-          ? `${geladen} von ${gesehen.gesamt} gelesen — ein Abschnitt fehlt noch`
-          : deutsch
-            ? `${geladen} von ${gesehen.gesamt} Folgen gelesen — ${fehlend} fehlen noch` +
-              (gesehen.abschnitte?.unlesbar ? ` (${gesehen.abschnitte.unlesbar} Reiter nicht lesbar)` : '')
-            : globalThis.akPrimeLeseStand({ sollFolgen: gesehen.gesamt, geladen, gesperrt: wegInRegion, fertig: false })
-      knopf.title =
-        'Solange nicht jede Folge gelesen ist, sagt die Meldung mehr, als geprueft wurde. ' +
-        '„Deutsch gefunden" gilt fuer die Sprache sofort — die Zahl der Folgen aber erst, wenn sie stimmt.'
-      return
-    }
-
-    /*
-      Unvollständig geladen oder frisch gewechselt: dann wird nicht gemeldet. `vollstaendig` allein trägt nicht — bei 13 alten
-      und 26 neuen Folgen ist `13 >= 13` erfüllt. Adresse und Quelltext müssen dieselbe Staffel meinen: Beim Dropdown-Wechsel
-      tauscht Amazon die Adresse sofort, den Quelltext gar nicht (GOSICK, 24.08.2026). Verglichen wird deshalb die
-      **Staffelnummer**, nicht die Kennung — verschiedene ASINs in Adresse und Quelltext sind der Normalfall.
-    */
-    if (staffelWechselSperrt()) return
-    if (!zahlenStehen) {
-      wartetAufZahlen({ deutsch, freigabeReif })
-      return
-    }
-    /*
-      Der Regionshinweis ist eine Aussage über das Angebot und gehört **vor** jede Zählung (Chaika S1, 24.08.2026) — aber nur, wo
-      kein deutscher Ton gefunden wurde: Amazon setzt denselben Satz auch an einzelne Folgen (Mahouka S2, 25.08.2026), und aus
-      einem Ausschnitt entsteht nie ein Nein, ein Ja sehr wohl.
-    */
-    if (regionWeg && !deutsch && (!vollstaendig || gesperrteFolgen > 0)) {
-      knopf.disabled = false
-      knopf.dataset.tot = 'true'
-      knopf.dataset.deutsch = 'false'
-      knopf.textContent = '✕ in dieser Region nicht mehr verfügbar — melden'
-      return
-    }
-
-    /**
-     * Fehlende Folgen auf einer Seite mit Regionshinweis fehlen nicht — sie
-     * sind gesperrt. Dann gibt es nichts nachzuladen, und die Meldung geht mit
-     * dem, was belegt ist.
-     */
-    const keinDeutschDaten = {
-      sollFolgen: globalThis.akPrimeSollFolgen(gesehen, lageJetzt.folgenLautSeite, geladen + wegInRegion),
-      geladen,
-      gesperrt: wegInRegion,
-    }
-    /* Dieselbe Regel und Quelle für „nicht abrufbar“ (`dataset.tot`) wie im Klick: was er abweist, bietet der Knopf nicht an. */
-    if (vollstaendig && !globalThis.akPrimeMeldungErlaubt({ nichtAbrufbar: knopf.dataset.tot === 'true', deutsch, ...keinDeutschDaten })) {
-      const sperre = globalThis.akPrimeKeinDeutschSperre({ ...keinDeutschDaten, kanal: ueberKanal() })
-      knopf.disabled = true
-      knopf.dataset.deutsch = 'false'
-      knopf.textContent = sperre.text
-      knopf.title = sperre.title
-      return
-    }
-    if (!vollstaendig && !(regionWeg && deutsch)) {
-      knopf.disabled = true
-      knopf.textContent = wartet
-        ? `${deutsch ? '🇩🇪' : '·'} ${geladen} von ${gesehen.gesamt} — lädt nach`
-        : `${geladen} von ${gesehen.gesamt} — Abschnitte selbst öffnen`
-      knopf.dataset.deutsch = String(deutsch)
-      return
-    }
-    knopf.disabled = false
-    const bereiche = deutschBereiche()
-    const luecken = ungelesen()
-    const lueckenText = luecken.length ? ` (${luecken.length} ungelesen)` : ''
-    const { sprachStand, gelesenText } = sprachStandBilden({ deutsch, geladen, vollstaendig, bereiche, lueckenText })
-    knopfBeschriften({ sprachStand, bereiche, gelesenText, istFilm, umfang, zugang, kanalHinweis, vollstaendig })
+    if (sperrenVorMelden({ deutsch, istFilm, fehlerseite, regionWeg, nichtAbrufbar, vollstaendig, geladen, wegInRegion, freigabeReif, zahlenStehen, lageJetzt })) return
+    meldbarBeschriften({ regionWeg, deutsch, vollstaendig, gesperrteFolgen, lageJetzt, geladen, wegInRegion, wartet, istFilm, umfang, zugang, kanalHinweis })
   }
   /**
    * **Was gemischt ist, wird als Bereich benannt — nicht als „Deutsch".**
@@ -689,6 +438,280 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       weiterText = null
     }
     return { alleDurch }
+  }
+  /** Letzte Stufe des Zeichnens: Region-, Sperr- und Wartezweige, sonst Beschriftung des meldbaren Knopfes. */
+  const meldbarBeschriften = ({ regionWeg, deutsch, vollstaendig, gesperrteFolgen, lageJetzt, geladen, wegInRegion, wartet, istFilm, umfang, zugang, kanalHinweis }) => {
+    /*
+      Der Regionshinweis ist eine Aussage über das Angebot und gehört **vor** jede Zählung (Chaika S1, 24.08.2026) — aber nur, wo
+      kein deutscher Ton gefunden wurde: Amazon setzt denselben Satz auch an einzelne Folgen (Mahouka S2, 25.08.2026), und aus
+      einem Ausschnitt entsteht nie ein Nein, ein Ja sehr wohl.
+    */
+    if (regionWeg && !deutsch && (!vollstaendig || gesperrteFolgen > 0)) {
+      knopf.disabled = false
+      knopf.dataset.tot = 'true'
+      knopf.dataset.deutsch = 'false'
+      knopf.textContent = '✕ in dieser Region nicht mehr verfügbar — melden'
+      return
+    }
+
+    /**
+     * Fehlende Folgen auf einer Seite mit Regionshinweis fehlen nicht — sie
+     * sind gesperrt. Dann gibt es nichts nachzuladen, und die Meldung geht mit
+     * dem, was belegt ist.
+     */
+    const keinDeutschDaten = {
+      sollFolgen: globalThis.akPrimeSollFolgen(gesehen, lageJetzt.folgenLautSeite, geladen + wegInRegion),
+      geladen,
+      gesperrt: wegInRegion,
+    }
+    /* Dieselbe Regel und Quelle für „nicht abrufbar“ (`dataset.tot`) wie im Klick: was er abweist, bietet der Knopf nicht an. */
+    if (vollstaendig && !globalThis.akPrimeMeldungErlaubt({ nichtAbrufbar: knopf.dataset.tot === 'true', deutsch, ...keinDeutschDaten })) {
+      const sperre = globalThis.akPrimeKeinDeutschSperre({ ...keinDeutschDaten, kanal: ueberKanal() })
+      knopf.disabled = true
+      knopf.dataset.deutsch = 'false'
+      knopf.textContent = sperre.text
+      knopf.title = sperre.title
+      return
+    }
+    if (!vollstaendig && !(regionWeg && deutsch)) {
+      knopf.disabled = true
+      knopf.textContent = wartet
+        ? `${deutsch ? '🇩🇪' : '·'} ${geladen} von ${gesehen.gesamt} — lädt nach`
+        : `${geladen} von ${gesehen.gesamt} — Abschnitte selbst öffnen`
+      knopf.dataset.deutsch = String(deutsch)
+      return
+    }
+    knopf.disabled = false
+    const bereiche = deutschBereiche()
+    const luecken = ungelesen()
+    const lueckenText = luecken.length ? ` (${luecken.length} ungelesen)` : ''
+    const { sprachStand, gelesenText } = sprachStandBilden({ deutsch, geladen, vollstaendig, bereiche, lueckenText })
+    knopfBeschriften({ sprachStand, bereiche, gelesenText, istFilm, umfang, zugang, kanalHinweis, vollstaendig })
+  }
+  /** Wahr, wenn ein Sperrzweig den Knopf schon gezeichnet hat (keine Folgenliste, Folgen fehlen, Staffelwechsel, Zahlen noch nicht stabil). */
+  const sperrenVorMelden = ({ deutsch, istFilm, fehlerseite, regionWeg, nichtAbrufbar, vollstaendig, geladen, wegInRegion, freigabeReif, zahlenStehen, lageJetzt }) => {
+    if (
+      !lageJetzt.hatFolgenReiter &&
+      !lageJetzt.folgenLautSeite &&
+      !istFilm &&
+      !fehlerseite &&
+      !regionWeg &&
+      Date.now() - letzterFortschritt > 8000
+    ) {
+      knopf.dataset.tot = 'true'
+      knopf.disabled = false
+      knopf.dataset.deutsch = String(deutsch)
+      knopf.textContent = '✕ keine Folgen für diese Staffel — melden'
+      knopf.title =
+        'Diese Seite führt keine Folgenliste. Was hier an Zahlen steht, stammt aus einer anderen Staffel.'
+      return true
+    }
+    if (!nichtAbrufbar && !istFilm && !vollstaendig && gesehen.gesamt) {
+      const fehlend = Math.max(0, gesehen.gesamt - geladen - wegInRegion)
+      knopf.disabled = true
+      knopf.dataset.deutsch = String(deutsch)
+      /* „0 fehlen noch“ trotz Sperre log über sich selbst (Daniel, 30.08.2026): Wo die Zahl nichts erklärt, muss der Text es tun. */
+      knopf.textContent =
+        fehlend === 0
+          ? `${geladen} von ${gesehen.gesamt} gelesen — ein Abschnitt fehlt noch`
+          : deutsch
+            ? `${geladen} von ${gesehen.gesamt} Folgen gelesen — ${fehlend} fehlen noch` +
+              (gesehen.abschnitte?.unlesbar ? ` (${gesehen.abschnitte.unlesbar} Reiter nicht lesbar)` : '')
+            : globalThis.akPrimeLeseStand({ sollFolgen: gesehen.gesamt, geladen, gesperrt: wegInRegion, fertig: false })
+      knopf.title =
+        'Solange nicht jede Folge gelesen ist, sagt die Meldung mehr, als geprueft wurde. ' +
+        '„Deutsch gefunden" gilt fuer die Sprache sofort — die Zahl der Folgen aber erst, wenn sie stimmt.'
+      return true
+    }
+
+    /*
+      Unvollständig geladen oder frisch gewechselt: dann wird nicht gemeldet. `vollstaendig` allein trägt nicht — bei 13 alten
+      und 26 neuen Folgen ist `13 >= 13` erfüllt. Adresse und Quelltext müssen dieselbe Staffel meinen: Beim Dropdown-Wechsel
+      tauscht Amazon die Adresse sofort, den Quelltext gar nicht (GOSICK, 24.08.2026). Verglichen wird deshalb die
+      **Staffelnummer**, nicht die Kennung — verschiedene ASINs in Adresse und Quelltext sind der Normalfall.
+    */
+    if (staffelWechselSperrt()) return true
+    if (!zahlenStehen) {
+      wartetAufZahlen({ deutsch, freigabeReif })
+      return true
+    }
+    return false
+  }
+  /** Wahr, wenn die Staffel schon gemeldet ist oder der gespeicherte Stand fehlt und der Knopf deshalb nur eine Auskunft zeigt. */
+  const gemeldetAnzeigen = ({ deutsch }) => {
+    /* Solange der gespeicherte Stand fehlt, wird nichts angeboten: `speicherLesen` ist asynchron, ein „melden“-Knopf, der seine Meinung ändert, ist falsch. */
+    if (!standGeladen) {
+      knopf.disabled = true
+      knopf.textContent = 'prüfe Melde-Status …'
+      knopf.dataset.deutsch = String(deutsch)
+      return true
+    }
+    const jetzigeStaffel = staffelSchluessel()
+    const abgehakt = erledigt[listenId]
+    const schonGemeldet = Boolean(abgehakt?.staffeln?.[jetzigeStaffel])
+    /* „Alles gemeldet“ verlangt zweierlei: Die Zahl allein trägt nicht (Barbapapa), zusätzlich zählt, ob **diese** Staffel dabei ist. */
+    /* Ein offener Auftrag schlägt „alles gemeldet“ (Danganronpa 3, 30.08.2026): Der Abhak-Speicher kennt nur Adresse und Staffel, die Prüfliste weiß es besser. */
+    const { alleDurch } = alleDurchBerechnen({ abgehakt, schonGemeldet })
+
+    /* Alles durch — dann gibt es hier nichts mehr zu tun. */
+    if (alleDurch) {
+      alleDurchZeigen({ deutsch })
+      return true
+    }
+
+    /* Diese Staffel steht schon im Bestand — kein zweites Mal: Eine zweite Meldung kann einen guten Befund durch einen schlechteren ersetzen. */
+    /*
+      Was nicht angekommen ist, gilt nicht als gemeldet, auch am Knopf (Daniel, 30.08.2026). Der vierte Sperrzweig griff wirklich:
+      Der lokale Abhak-Speicher kennt keine zweite Ausgabe desselben Werks (Diagnosebericht, 02.09.2026).
+    */
+    if (
+      (schonGemeldet || gemeldeteStaffel === jetzigeStaffel) &&
+      !nichtAngekommen(listenId) &&
+      !wiedervorlage(listenId) &&
+      !seiteOffen()
+    ) {
+      staffelGemeldetZeigen({ deutsch, jetzigeStaffel })
+      return true
+    }
+    return false
+  }
+  /** Vollständigkeit, Umfangstext, Kanalhinweis und Zugangsart des Knopfes aus dem, was gelesen wurde. */
+  const umfangBilden = ({ geladen, regionWeg, wartet }) => {
+    /* Folgen, die in dieser Region nicht mehr laufen, fehlen nicht, sie sind weg (Mahouka S2, 25.08.2026): Die Staffel gilt als vollständig gelesen. */
+    const wegInRegion = globalThis.akPrimeGesperrteZahl(gesehen.gesperrt, seitenLage().regionFolgen)
+    /* Prime teilt eine Staffel in Bände (Yu-Gi-Oh! ZEXAL S3, 25.08.2026): **Vollständig** ist, wenn kein Abschnitt mehr aussteht, nicht wenn eine Zahl erreicht ist. */
+    const vollstaendig = istVollstaendig(
+      gesehen.abschnitte,
+      geladen + wegInRegion,
+      gesehen.gesamt,
+      Date.now() - letzterFortschritt,
+    )
+    /* Ein Film ist keine Folge (Sing a Bit of Harmony, 23.08.2026): erkannt an fehlender Folgenzahl und genau einer Einheit; die „1 Folge“ des Seitengerüsts (Blood-C) zählt nicht. */
+    const istFilm = (istFilmSeite() || !gesehen.gesamt) && geladen === 1
+    const umfang = istFilm
+      ? 'Film'
+      : vollstaendig
+        ? `${geladen} ${geladen === 1 ? 'Folge' : 'Folgen'}`
+        : regionWeg
+          ? // Was fehlt, ist gesperrt — die Zahl sagt, worüber der Befund gilt.
+            `${geladen} von ${gesehen.gesamt}, Rest nicht in Region`
+          : `${geladen} von ${gesehen.gesamt}` +
+            (wartet ? ' — lädt nach' : ' — Abschnitte selbst öffnen')
+    // Bei einem Kanal-Titel ist die Angabe ein Hinweis, kein Beleg.
+    const kanalHinweis = ueberKanal() ? ' · ⚠ Kanal' : ''
+    // Die Zugangsart gehört an den Knopf — sonst meldet man sie blind mit.
+    const art = zugangsart()
+    /* Steht dieselbe Staffel zweimal im Angebot, gilt der Preis nur hier (Mob Psycho 100 II): Der Zusatz steht vor dem Klick am Knopf. */
+    const mehrereAusgaben = ausgabenDieserStaffel() > 1
+    const zugang =
+      (art && art !== 'abo' ? ` · ${ZUGANG_TEXT[art]}` : '') + (mehrereAusgaben ? ' (diese Ausgabe)' : '')
+    return { wegInRegion, vollstaendig, istFilm, umfang, kanalHinweis, zugang }
+  }
+  /** Setzt den Grundzustand des Knopfes; wahr, wenn nichts mehr zu zeichnen ist (Stand unverändert, Knopf versteckt, Seite wechselt). */
+  const knopfGrundzustand = ({ deutsch, geladen, wartet, zahlenStehen, freigabeReif, ladeFristReif }) => {
+    const stand = globalThis.akPrimeZeichenStand(deutsch, geladen, gesehen.gesamt, wartet, zahlenStehen, freigabeReif, ladeFristReif, standGeladen)
+    if (stand === letzterStand) return true
+    letzterStand = stand
+    try {
+      knopf.title = zustandAlsText()
+    } catch {
+      /* Die Diagnose darf den Knopf nie aufhalten. */
+    }
+
+    knopf.dataset.deutsch = String(deutsch)
+    /* Kommt nichts, ist auch das eine Auskunft — erst nach der Geduldsfrist, dann als `nichtAbrufbar`, nicht als „kein Deutsch“ (seit 20.08.2026). */
+    knopf.disabled = geladen ? false : wartet
+    /* Der Prüflisten-Riegel steht ganz vorn (JoJo S2, 25.08.2026): Was nicht auf der Prüfliste steht, wird nicht geprüft — sie sagt bereits, was zu tun ist. */
+    /*
+      **Ein Suchauftrag zählt wie ein Listeneintrag; eine unbekannte Prime-Seite darf melden** (F109 = A, 07.11.2026,
+      vorher „Weg statt grau"): Der Bau ordnet sie zu oder legt sie in die Liste ohne Zuordnung. Weg bleibt der Knopf nur
+      auf Seiten ohne Prime-Video-Merkmal und ohne geladene Prüfliste (`akPrimeKnopfVersteckt`).
+    */
+    if (meldenVersteckt()) {
+      knopf.style.display = 'none'
+      return true
+    }
+    knopf.style.display = ''
+
+    /** Ein Knopf, der zur alten Seite gehört, wird nicht angeboten: Jede Auskunft darunter stammt aus dem Quelltext; es löst sich von selbst, sobald Amazon nachgezogen hat. */
+    if (quelltextVonFruehererSeite() || globalThis.akPrimeKennungAlt(document.querySelector('.ak-amazon-suchhinweis .ak-meldet')?.dataset?.kennung, asinAusAdresse())) {
+      knopf.disabled = true
+      knopf.textContent = 'Seite wechselt …'
+      knopf.title = 'Die Angaben gehören noch zur vorigen Seite. Einen Augenblick.'
+      return true
+    }
+    return false
+  }
+  /** Liest den Stand der Seite (Sprache, Folgen, Lage, Fristen) und schreibt die Diagnose; liefert die Werte, die der Takt weiterverwendet. */
+  const lesestandBilden = () => {
+    const passt = quelltextPasst()
+    const istVeraltet = quelltextVeraltet()
+    /* Der Quelltext wird nicht mehr gelesen, auch nicht für die Gesamtzahl: sie steht im Hydration-Block (Daniel, 25.08.2026). */
+    const { lautSeite } = gesamtzahlAbgleichen()
+
+    /* Der innere Zustand, auslesbar ohne Skript: `JSON.parse(document.querySelector('.ak-amazon-knopf').dataset.diag)`. */
+    diagnoseSetzen({ lautSeite, passt, istVeraltet })
+    /* Der Befund kommt aus den Folgen, nicht aus dem Sammel-Set (Hell Mode, 30.08.2026): Das Set sammelt über alles je Eingegangene, `jeFolge` nennt, was auf **dieser** Seite steht. */
+    const deutsch = deutschInFolgen()
+    const geladen = geladeneFolgen()
+    if (geladen !== letzteZahl) {
+      letzteZahl = geladen
+      letzterFortschritt = Date.now()
+    }
+    /* Auf eine Fehlerseite wartet niemand acht Sekunden (Daniel, 24.08.2026); gelesen werden sichtbarer Text und Quelltext, weil der Hinweis in beiden stehen kann. */
+    const lage = seitenLage()
+    const { fehlerseite, stoerung, nichtAbrufbar } = lage
+
+    /* Eine gesperrte Folge sperrt nicht die Staffel (Yu-Gi-Oh! ZEXAL S2, 25.08.2026): weg ist sie nur, wenn keine abrufbare Folge übrig bleibt. */
+    const gesperrteFolgen = gesehen.gesperrt?.size ?? 0
+    const offeneFolgen = gesehen.nummern.size
+    const regionWeg = globalThis.akPrimeStaffelRegionWeg(gesperrteFolgen, offeneFolgen, lage.regionWeg)
+
+    /* „Nicht mehr in deiner Region“ ist eine Auskunft, ein Fehler keine (Chaika, 24.08.2026): eine Störung wird nie zum Befund. */
+    const wartet = !fehlerseite && Date.now() - letzterFortschritt < GEDULD_MS
+    /* Die Beruhigungsfrist gehört in die Signatur: Eine Anzeige, die von der Zeit abhängt, braucht die Zeit darin (Daniel, 24.08.2026). */
+    const zahlenStehen = Date.now() - gesamtGeaendertAm > RUHE_MS
+    /* Auch die Freigabe nach zwölf Sekunden gehört in die Signatur: sonst löst ein Stillstand die Prüfung nicht auf, die ihn auflösen soll (Digimon Adventure, 28.08.2026). */
+    const freigabeReif = Date.now() - letzterFortschritt > WARTE_FRIST_MS
+    /* Und die dritte Schwelle (acht Sekunden bis „Tonspuren nicht gefunden“) genauso: **Jede Frist, die einen Text ändert, steht in der Signatur.** */
+    const ladeFristReif = Date.now() - letzterFortschritt > 8000
+    return { deutsch, geladen, fehlerseite, stoerung, nichtAbrufbar, gesperrteFolgen, regionWeg, wartet, zahlenStehen, freigabeReif, ladeFristReif }
+  }
+  /** Erste Stufe des Zeichnens: Sendezustand, Suchseite, Marke, Staffel-Uneinigkeit, Folgenzahl-Hinweis; wahr, wenn der Takt hier endet. */
+  const taktVorspann = () => {
+    /* Auf einer Suchseite gibt es nichts zu melden — in jedem Takt (Daniel, 27.08.2026): Eine Trefferliste hat keine Staffel, keine
+       Folgen und keine Kennung, und der Takt zeichnete alle 500 ms neu. */
+    /* Während des Sendens gehört der Knopf dem Klick, nicht dem Takt. */
+    if (sendetGerade) return true
+
+    if (jetztAufSuchseite()) {
+      knopf.style.display = 'none'
+      gemeldetMarke(false)
+      return true
+    }
+
+    /*
+      **Der Takt beginnt ohne Marke — außer dieser Befund ist gemeldet (Sperre) oder alles durch.**
+      Ohne die Sperre hier blendeten Zweige den Knopf aus und der Kasten blieb leer (06.09. und 16.10.2026).
+    */
+    {
+      const an = meldeSperre.gesperrt() || durchFuerPfad === location.pathname
+      const wegweisung = weiterTextPfad === location.pathname ? weiterText : null
+      gemeldetMarke(an, an ? (wegweisung ?? 'gemeldet ✓') : undefined)
+    }
+
+    /* Solange Adresse und Quelltext verschiedene Staffeln nennen, wird nicht gemeldet (Food Wars, 28.08.2026): zwei schon berechnete Zahlen, und wenn sie sich unterscheiden, ist eine falsch. */
+    if (staffelUneins()) return true
+
+    /* Eine Staffel ohne Folgenliste hat nichts zu melden (JoJo S2–4); die Prüfung hängt an `hatFolgenReiter` weiter unten, weil ein eigener `seitenLage()`-Aufruf je Takt den Quelltext lädt (Pokémon, 28.08.2026). */
+    /* Die Folgenzahl der Seite ist kein Riegel: Prime bündelt oder teilt Reihen anders als AniList (Captain Tsubasa, Chibi Maruko-chan, 28.08.2026); der Bau ordnet zu, hier bleibt nur der Hinweis. */
+    const auftragJetzt = eintrag?.ausSuche ? suchauftrag() : null
+    if (auftragJetzt?.folgen && Number.isFinite(gesehen?.gesamt) && gesehen.gesamt > 0) {
+      if (gesehen.gesamt !== auftragJetzt.folgen) {
+        notiere('andere-folgenzahl', { erwartet: auftragJetzt.folgen, hier: gesehen.gesamt })
+      }
+    }
+    return false
   }
   /** Der Knopf, solange noch keine Folge geladen ist (aus `zeichnenRoh` herausgelöst). */
   const zeichnenUngeladen = ({ stoerung, fehlerseite, regionWeg, nichtAbrufbar, wartet, ladeFristReif }) => {

@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { todayIso } from '../../shared/time.ts'
 import type { Title } from '../../shared/types.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
+import { ladeVorstandVerzeichnis } from '../lib/vorstand.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { VOICES_DIR } from './grundlagen.ts'
 import { sammleSchreibweisen } from './sprecher-namen.ts'
@@ -60,11 +61,9 @@ export function zaehle(dateien: Iterable<Rolle[]>): Zaehlung {
 
 function liesDateien(): Map<number, VoiceDatei> {
   const aus = new Map<number, VoiceDatei>()
-  if (!existsSync(VOICES_DIR)) return aus
-  for (const name of readdirSync(VOICES_DIR)) {
-    if (!name.endsWith('.json')) continue
+  for (const { text } of ladeVorstandVerzeichnis(VOICES_DIR)) {
     try {
-      const d = JSON.parse(readFileSync(`${VOICES_DIR}/${name}`, 'utf8')) as VoiceDatei
+      const d = JSON.parse(text()) as VoiceDatei
       // Wikipedia-Rollen leitet die Phase danach jedes Mal neu ab; hier zählen sie weder als Bestand noch als Verlust.
       aus.set(d.titleId, { ...d, roles: (d.roles ?? []).filter((r) => r.von !== 'wikipedia') })
     } catch {

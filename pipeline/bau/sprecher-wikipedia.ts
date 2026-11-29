@@ -1,8 +1,9 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import yaml from 'js-yaml'
 import type { Title } from '../../shared/types.ts'
 import { log, readJson, ROOT, warn } from '../lib/util.ts'
+import { ladeVorstandVerzeichnis } from '../lib/vorstand.ts'
 import type { SprecherDatei } from '../lib/wikipedia-sprecher-sammeln.ts'
 import { wikipediaAdresse } from '../lib/wikipedia-sprecher-seite.ts'
 import { verwirfFalscheStimmen } from '../lib/wikipedia-sprecher-waechter.ts'
@@ -111,10 +112,9 @@ function liesDatei(id: number): VoiceDatei | undefined {
 
 /** Ids, deren Datei noch Wikipedia-Rollen trägt (aus der Handliste gefallene Ziele räumen). */
 function idsMitWikipedia(): number[] {
-  if (!existsSync(VOICES_DIR)) return []
-  return readdirSync(VOICES_DIR)
-    .filter((n) => n.endsWith('.json') && readFileSync(`${VOICES_DIR}/${n}`, 'utf8').includes('"wikipedia"'))
-    .map((n) => Number(n.slice(0, -5)))
+  return ladeVorstandVerzeichnis(VOICES_DIR)
+    .filter(({ text }) => text().includes('"wikipedia"'))
+    .map(({ name }) => Number(name.slice(0, -5)))
 }
 
 /** Ziele der Handliste; fehlt sie (Bau-Kulisse anderer Prüfungen), keine Ziele. Kaputtes YAML bricht ab. */

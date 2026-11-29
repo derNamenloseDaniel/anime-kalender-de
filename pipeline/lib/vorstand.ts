@@ -1,3 +1,4 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { readJson } from './util.ts'
 
 /**
@@ -7,4 +8,12 @@ import { readJson } from './util.ts'
  */
 export function ladeVorstand<T = unknown[]>(pfad: string): T {
   return readJson<T>(pfad, [] as unknown as T)
+}
+
+/** Der Vorstand eines Verzeichnisses (`public/data/voices/`): die `.json`-Dateien, wie sie vor diesem Bau lagen; der Text wird erst beim Aufruf gelesen. Fehlt der Ordner: keine. */
+export function ladeVorstandVerzeichnis(ordner: string): { name: string; text: () => string }[] {
+  if (!existsSync(ordner)) return []
+  return readdirSync(ordner)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => ({ name, text: () => readFileSync(`${ordner}/${name}`, 'utf8') }))
 }

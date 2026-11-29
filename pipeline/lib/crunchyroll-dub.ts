@@ -17,6 +17,7 @@
 import type { Title } from '../../shared/types.ts'
 import { vollstaendigDeutsch } from './crunchyroll-vollstaendig.ts'
 import { serienMitDeutsch } from './cr-dub-katalog.ts'
+import { ohneJapanischeZwillinge } from './cr-zwillingsblock.ts'
 
 /**
  * Eine Folge, für die die Content-API eine deutsche Fassung führt.
@@ -310,9 +311,8 @@ function urteileNachReihenfolge(staffeln: CrStaffel[], unsere: Title[]): Urteil[
 export function beurteile(serie: CrSerie, unsere: Title[]): Urteil[] {
   if (!unsere.length) return []
 
-  const staffeln = serie.staffeln ?? []
+  const staffeln = ohneJapanischeZwillinge(serie.staffeln ?? [])
   if (!staffeln.length) return []
-
   if (!serie.deutschImAngebot) return ohneDeutschesAngebot(serie, unsere, staffeln.length)
 
   const gesamtDeutsch = staffeln.reduce((n, s) => n + s.deutsch, 0)

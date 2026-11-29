@@ -79,10 +79,10 @@ try {
   pruefe('Datei über 512 Byte kommt vollständig an', tar(ziel, '-xzOf', 'fund.tar.gz', 'files/data/ordner-lang/1.json').out === 'x'.repeat(600))
 
   // 2b. Archivzusagen: `manifest.json` zuerst, danach `files/…` sortiert, Zeitstempel 0, gleicher Fund = gleiche Bytes. Die Dateien entstehen in einer Reihenfolge, die weder
-  // aufsteigend noch absteigend ist (Verzeichnisreihenfolge ist je Dateisystem Erstellung, Umkehrung oder Hash); `a-b/` sortiert vor `a.json` (`-` < `.`).
+  // aufsteigend noch absteigend ist. `readdir` liefert je Ordner Namen sortiert, den Abstieg in `a/` vor `a.json`; nur das Sortieren der ganzen Pfade stellt `a.json` (`.` < `/`) davor.
   const ordnung = join(dir, 'ordnung')
   const nummern = ['07', '03', '12', '01', '09', '15', '05', '11', '02', '14', '08', '04', '13', '06', '10', '00']
-  const ordnungPfade = [...nummern.map((n) => `data/f${n}.json`), 'data/a.json', 'data/a-b/x.json']
+  const ordnungPfade = [...nummern.map((n) => `data/f${n}.json`), 'data/a.json', 'data/a/x.json']
   for (const p of ordnungPfade) {
     mkdirSync(dirname(join(ordnung, 'files', p)), { recursive: true })
     writeFileSync(join(ordnung, 'files', p), p)
@@ -91,7 +91,7 @@ try {
   paketSchreiben({ fundDir: ordnung, ziel: join(dir, 'zielO1'), ...kopfOrdnung })
   paketSchreiben({ fundDir: ordnung, ziel: join(dir, 'zielO2'), ...kopfOrdnung })
   const reihenfolge = tar(join(dir, 'zielO1'), '-tzf', 'fund.tar.gz').out.split('\n').filter(Boolean)
-  const sollReihenfolge = ['manifest.json', 'files/data/a-b/x.json', 'files/data/a.json', ...[...nummern].sort().map((n) => `files/data/f${n}.json`)]
+  const sollReihenfolge = ['manifest.json', 'files/data/a.json', 'files/data/a/x.json',...[...nummern].sort().map((n) => `files/data/f${n}.json`)]
   pruefe('Archiv: Manifest zuerst, dann files/… sortiert (Reihenfolge von tar, nicht nachsortiert)', JSON.stringify(reihenfolge) === JSON.stringify(sollReihenfolge), reihenfolge)
   const roh = gunzipSync(readFileSync(join(dir, 'zielO1/fund.tar.gz')))
   const mtimes = []

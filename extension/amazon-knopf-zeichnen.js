@@ -1391,153 +1391,81 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       return
     }
     knopf.disabled = false
-    /**
-     * **Was gemischt ist, wird als Bereich benannt — nicht als „Deutsch".**
-     *
-     * „Kill Blue" trägt Deutsch in Folge 1 bis 4 und Japanisch in 5 bis 12.
-     * „🇩🇪 Deutsch · 12 Folgen" behauptet dort dreimal so viel, wie da ist
-     * (Daniel, 25.08.2026, an drei Quellen nachgemessen). Der Knopf schreibt
-     * deshalb, welche Folgen es wirklich sind.
-     */
-    const deutschBereiche = () => {
-      const karte = gesehen.jeFolge
-      if (!karte || !karte.size) return null
-      const hat = (n) => (n ?? []).some((s) => /deutsch|german/i.test(s))
-      const nummern = [...karte.entries()].filter(([, n]) => hat(n)).map(([nr]) => nr).sort((a, b) => a - b)
-      if (!nummern.length || nummern.length === karte.size) return null
-      const spannen = []
-      let von = nummern[0]
-      let bis = nummern[0]
-      for (const nr of nummern.slice(1)) {
-        if (nr === bis + 1) bis = nr
-        else {
-          spannen.push([von, bis])
-          von = bis = nr
-        }
-      }
-      spannen.push([von, bis])
-      return spannen.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ')
-    }
-    /**
-     * **Was nicht gelesen wurde, ist nicht „kein Deutsch".**
-     *
-     * Die Bereiche entstehen aus `gesehen.jeFolge` — den Folgen, zu denen eine
-     * Antwort vorliegt. Fehlt eine Folge darin, klaffte im Text dieselbe Lücke
-     * wie bei einer Folge ohne deutschen Ton: „Folge 1–4, 6–12" sagte beides.
-     *
-     * Bei „Hensuki" stand Folge 5 so als undeutsch da, obwohl Crunchyroll alle
-     * zwölf synchronisiert führt — sie war auf der Prime-Seite gerade
-     * aufgeklappt (Daniel, 27.08.2026, mit Gegenprobe: „auf echtem crunchyroll
-     * webseite sind alle synchronisiert").
-     *
-     * Eine Lücke im Wissen als Befund auszugeben ist der teuerste Fehler, den
-     * dieses Projekt machen kann: Sie wandert als `dub: false` in den Bestand
-     * und sieht dort aus wie eine Messung.
-     */
-    /**
-     * **Amazon mischt staffelinterne und durchlaufende Nummern.**
-     *
-     * InuYasha Staffel 4 zeigt „28 Folgen" und darin die Nummern 26, 27, 28 —
-     * und dann 105 („Die Rache der legendären Krieger", 17. März 2003). Beides
-     * ist richtig: Die Folge ist die 105. der Reihe und zugleich die 23. dieser
-     * Staffel (TV Wunschliste führt sie als 04x23). Amazons Abschnittswähler
-     * schreibt entsprechend „Folgen 26–105".
-     *
-     * Für die Lückenrechnung heißt das: Eine Nummer über der Staffelgröße ist
-     * keine fehlende Folge, sondern eine anders gezählte. Sie wird mitgezählt,
-     * aber nicht als Position gesucht — sonst meldet der Knopf Lücken, die es
-     * nicht gibt, und die Meldung trüge sie als ungeprüft weiter.
-     */
-    const ungelesen = () => {
-      const karte = gesehen.jeFolge
-      const gesamt = gesehen.gesamtLautSeite ?? gesehen.gesamt
-      if (!karte?.size || !Number.isFinite(gesamt)) return []
-      const ausreisser = [...karte.keys()].filter((n) => n > gesamt).length
-      const fehlt = []
-      for (let n = 1; n <= gesamt; n++) if (!karte.has(n)) fehlt.push(n)
-      /* Je Ausreißer eine Position weniger, die wirklich fehlt. */
-      return fehlt.slice(0, Math.max(0, fehlt.length - ausreisser))
-    }
     const bereiche = deutschBereiche()
     const luecken = ungelesen()
     const lueckenText = luecken.length ? ` (${luecken.length} ungelesen)` : ''
-    /*
-      **Zwei Angaben, ein Bezug — und kein Urteil ohne Grundlage.**
-
-      „Folge 1–25 · 26 Folgen" las sich wie ein Widerspruch („wieso 1-25 = 26?",
-      Daniel, 27.08.2026); gerechnet war es richtig, Folge 26 führte nur
-      Französisch und Japanisch. „von" stellt den Bezug her.
-
-      Und bei „JoJo's Bizarre Adventure" Staffel 5 stand „✕ kein Deutsch (24
-      ungelesen)" — gelesen waren fünfzehn von neununddreißig, der sichtbare
-      Abschnitt hatte gar keine Antwort geliefert. Der Zusatz in Klammern rettet
-      das nicht: „kein Deutsch" steht vorn und wird gelesen, der Rest ist
-      Kleingedrucktes. Ein Urteil über eine Staffel, von der zwei Drittel
-      fehlen, ist keins.
-
-      Ein **positiver** Befund bleibt gültig: Wer deutschen Ton gefunden hat,
-      hat ihn gefunden — dafür genügt eine Folge.
-    */
-    const gesamtFolgen = gesehen.gesamtLautSeite ?? gesehen.gesamt
-    const anteilGelesen = gesamtFolgen && gesehen?.jeFolge?.size ? gesehen.jeFolge.size / gesamtFolgen : 1
-    /*
-      **Und „zu wenig gelesen" gilt nur, solange noch etwas nachkommt.**
-
-      Der Anteil misst gegen `gesamtLautSeite` — dieselbe Zahl, die bei Prime
-      regelmäßig danebenliegt. Ist alles gesammelt, was die Seite hergibt, ist
-      der Befund nicht unklar, sondern fertig: Er gilt eben für die Folgen, die
-      es dort gibt.
-    */
-    const zuWenigGelesen = !deutsch && !bereiche && !vollstaendig && anteilGelesen < 0.34
-    /*
-      **Drei Zahlen, drei Bedeutungen — und der Text nannte nur eine davon.**
-
-      „Folge 1–11 von 15 (2 ungelesen)" stand am 30.08.2026 über „Infinite
-      Dendrogram", und nach dem Klick meldete der Knopf „13 gemeldet". Daniel:
-      „warum nicht 1-13? … was ist angekommen, warum so verwirrend auf button
-      label?"
-
-      Gerechnet war alles richtig, nur hieß jede Zahl etwas anderes:
-      **11** = Folgen mit deutschem Ton (12 und 13 sind dort die englischen
-      Einträge), **15** = Amazons Zahl für die Staffel, **13** = tatsächlich
-      gelesene Folgen. „von" stellte einen Bezug her, den es nicht gibt — es
-      las sich wie „11 von 15 gelesen".
-
-      Jetzt trägt jede Zahl ihr Wort: was deutsch ist, und was gelesen wurde.
-    */
-    /*
-      **Zwei Zahlen nur, wenn wirklich etwas fehlt.**
-
-      Ist jede Folge gelesen, sagt „12 Folgen" alles — „12 von 12 gelesen" wäre
-      dieselbe Auskunft mit mehr Wörtern. Erst wenn eine fehlt, trägt der
-      Unterschied etwas bei.
-
-      Gezählt wird mit `geladen`, nicht mit der rohen Kartengröße: Sonst steht
-      dort „12 von 11 gelesen", sobald Prime eine Nummer über der Staffelgröße
-      vergibt — genau der Fall aus `geladeneFolgen()`.
-    */
-    /*
-      **Eine gesperrte Folge ist gelesen — nur nicht abrufbar.**
-
-      Captain Tsubasa 2018 (`B0GC9MPBHQ`, 15.09.2026): alle Abschnitte geholt,
-      Folgen 1–24 in der Region gesperrt, 25–91 gelesen. Der Knopf sagte „67 von
-      91 gelesen", und Daniel wartete darauf, dass es weiterlädt. Gesperrte
-      zählen deshalb als gelesen und stehen als eigene Zahl daneben.
-    */
-    const gesperrtZahl = gesehen.gesperrt?.size ?? 0
-    const gelesenText =
-      gesamtFolgen && geladen && geladen + gesperrtZahl < gesamtFolgen
-        ? ` · ${geladen} von ${gesamtFolgen} gelesen${gesperrtZahl ? `, ${gesperrtZahl} gesperrt` : ''}`
-        : gesperrtZahl && geladen
-          ? ` · ${gesperrtZahl} gesperrt`
-          : ''
-    const sprachStand = bereiche
-      ? `🇩🇪 Folge ${bereiche} deutsch${gelesenText}`
-      : deutsch
-        ? `🇩🇪 Deutsch${gelesenText || lueckenText}`
-        : zuWenigGelesen
-          ? `? unklar — erst ${gesehen.jeFolge.size} von ${gesamtFolgen} gelesen`
-          : `✕ kein Deutsch${gelesenText || lueckenText}`
+    const { sprachStand, gelesenText } = sprachStandBilden({ deutsch, geladen, vollstaendig, bereiche, lueckenText })
+    knopfBeschriften({ sprachStand, bereiche, gelesenText, istFilm, umfang, zugang, kanalHinweis, vollstaendig })
+  }
+  /**
+   * **Was gemischt ist, wird als Bereich benannt — nicht als „Deutsch".**
+   *
+   * „Kill Blue" trägt Deutsch in Folge 1 bis 4 und Japanisch in 5 bis 12.
+   * „🇩🇪 Deutsch · 12 Folgen" behauptet dort dreimal so viel, wie da ist
+   * (Daniel, 25.08.2026, an drei Quellen nachgemessen). Der Knopf schreibt
+   * deshalb, welche Folgen es wirklich sind.
+   */
+  const deutschBereiche = () => {
+    const karte = gesehen.jeFolge
+    if (!karte || !karte.size) return null
+    const hat = (n) => (n ?? []).some((s) => /deutsch|german/i.test(s))
+    const nummern = [...karte.entries()].filter(([, n]) => hat(n)).map(([nr]) => nr).sort((a, b) => a - b)
+    if (!nummern.length || nummern.length === karte.size) return null
+    const spannen = []
+    let von = nummern[0]
+    let bis = nummern[0]
+    for (const nr of nummern.slice(1)) {
+      if (nr === bis + 1) bis = nr
+      else {
+        spannen.push([von, bis])
+        von = bis = nr
+      }
+    }
+    spannen.push([von, bis])
+    return spannen.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ')
+  }
+  /**
+   * **Was nicht gelesen wurde, ist nicht „kein Deutsch".**
+   *
+   * Die Bereiche entstehen aus `gesehen.jeFolge` — den Folgen, zu denen eine
+   * Antwort vorliegt. Fehlt eine Folge darin, klaffte im Text dieselbe Lücke
+   * wie bei einer Folge ohne deutschen Ton: „Folge 1–4, 6–12" sagte beides.
+   *
+   * Bei „Hensuki" stand Folge 5 so als undeutsch da, obwohl Crunchyroll alle
+   * zwölf synchronisiert führt — sie war auf der Prime-Seite gerade
+   * aufgeklappt (Daniel, 27.08.2026, mit Gegenprobe: „auf echtem crunchyroll
+   * webseite sind alle synchronisiert").
+   *
+   * Eine Lücke im Wissen als Befund auszugeben ist der teuerste Fehler, den
+   * dieses Projekt machen kann: Sie wandert als `dub: false` in den Bestand
+   * und sieht dort aus wie eine Messung.
+   */
+  /**
+   * **Amazon mischt staffelinterne und durchlaufende Nummern.**
+   *
+   * InuYasha Staffel 4 zeigt „28 Folgen" und darin die Nummern 26, 27, 28 —
+   * und dann 105 („Die Rache der legendären Krieger", 17. März 2003). Beides
+   * ist richtig: Die Folge ist die 105. der Reihe und zugleich die 23. dieser
+   * Staffel (TV Wunschliste führt sie als 04x23). Amazons Abschnittswähler
+   * schreibt entsprechend „Folgen 26–105".
+   *
+   * Für die Lückenrechnung heißt das: Eine Nummer über der Staffelgröße ist
+   * keine fehlende Folge, sondern eine anders gezählte. Sie wird mitgezählt,
+   * aber nicht als Position gesucht — sonst meldet der Knopf Lücken, die es
+   * nicht gibt, und die Meldung trüge sie als ungeprüft weiter.
+   */
+  const ungelesen = () => {
+    const karte = gesehen.jeFolge
+    const gesamt = gesehen.gesamtLautSeite ?? gesehen.gesamt
+    if (!karte?.size || !Number.isFinite(gesamt)) return []
+    const ausreisser = [...karte.keys()].filter((n) => n > gesamt).length
+    const fehlt = []
+    for (let n = 1; n <= gesamt; n++) if (!karte.has(n)) fehlt.push(n)
+    /* Je Ausreißer eine Position weniger, die wirklich fehlt. */
+    return fehlt.slice(0, Math.max(0, fehlt.length - ausreisser))
+  }
+  /** Schreibt den Text des Knopfes: Sprachstand, Umfang, Staffel, Zugang und Ziel; hält jeden Wechsel in der Spur fest. */
+  const knopfBeschriften = ({ sprachStand, bereiche, gelesenText, istFilm, umfang, zugang, kanalHinweis, vollstaendig }) => {
     /*
       **Der Knopf nennt die Staffel, die er melden würde.**
 
@@ -1591,6 +1519,39 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     }
     knopf.textContent = neuerText
     knopf.dataset.teilweise = String(!vollstaendig)
+  }
+  /** Der Sprachstand des Knopfes (Bereiche, gelesen, ungelesen) aus dem, was die Seite hergab. */
+  const sprachStandBilden = ({ deutsch, geladen, vollstaendig, bereiche, lueckenText }) => {
+    /*
+      **Zwei Angaben, ein Bezug — und kein Urteil ohne Grundlage.** „Folge 1–25 · 26 Folgen" las sich wie ein
+      Widerspruch (Daniel, 27.08.2026); „von" stellt den Bezug her. Ein Urteil „kein Deutsch" über eine Staffel,
+      von der zwei Drittel fehlen, ist keins (JoJo S5); ein **positiver** Befund gilt dagegen schon mit einer Folge.
+    */
+    const gesamtFolgen = gesehen.gesamtLautSeite ?? gesehen.gesamt
+    const anteilGelesen = gesamtFolgen && gesehen?.jeFolge?.size ? gesehen.jeFolge.size / gesamtFolgen : 1
+    /* „Zu wenig gelesen" gilt nur, solange noch etwas nachkommt: ist alles gesammelt, ist der Befund fertig. */
+    const zuWenigGelesen = !deutsch && !bereiche && !vollstaendig && anteilGelesen < 0.34
+    /*
+      **Drei Zahlen, drei Bedeutungen** (Infinite Dendrogram, 30.08.2026): Folgen mit deutschem Ton, Amazons Zahl
+      für die Staffel, tatsächlich gelesene Folgen. Jede Zahl trägt ihr Wort.
+    */
+    /* Zwei Zahlen nur, wenn etwas fehlt; gezählt wird mit `geladen`, nicht mit der rohen Kartengröße (siehe `geladeneFolgen()`). */
+    /* Eine gesperrte Folge ist gelesen, nur nicht abrufbar (Captain Tsubasa 2018, 15.09.2026): eigene Zahl daneben. */
+    const gesperrtZahl = gesehen.gesperrt?.size ?? 0
+    const gelesenText =
+      gesamtFolgen && geladen && geladen + gesperrtZahl < gesamtFolgen
+        ? ` · ${geladen} von ${gesamtFolgen} gelesen${gesperrtZahl ? `, ${gesperrtZahl} gesperrt` : ''}`
+        : gesperrtZahl && geladen
+          ? ` · ${gesperrtZahl} gesperrt`
+          : ''
+    const sprachStand = bereiche
+      ? `🇩🇪 Folge ${bereiche} deutsch${gelesenText}`
+      : deutsch
+        ? `🇩🇪 Deutsch${gelesenText || lueckenText}`
+        : zuWenigGelesen
+          ? `? unklar — erst ${gesehen.jeFolge.size} von ${gesamtFolgen} gelesen`
+          : `✕ kein Deutsch${gelesenText || lueckenText}`
+    return { sprachStand, gelesenText }
   }
   /** Der Knopf, solange noch keine Folge geladen ist (aus `zeichnenRoh` herausgelöst). */
   const zeichnenUngeladen = ({ stoerung, fehlerseite, regionWeg, nichtAbrufbar, wartet, ladeFristReif }) => {

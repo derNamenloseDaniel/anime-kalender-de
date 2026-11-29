@@ -18,7 +18,7 @@ function pruefe(name, bedingung, gefunden) {
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Kopierliste der Kulisse; tools/kopierlisten-importgraph.test.mjs prüft sie gegen den Importgraph von quellen-pr.sh.
-const KOPIEN = ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'rote-sammler-prs.mjs', 'kind-mit-limit.mjs']
+const KOPIEN = ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'rote-sammler-prs.mjs', 'kind-mit-limit.mjs', 'fund-paket.mjs']
 const posix = (p) => p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_, l) => `/${l.toLowerCase()}`)
 const git = 'git -c user.name=t -c user.email=t@t'
 const sh = (cwd, befehl, env = {}) => {

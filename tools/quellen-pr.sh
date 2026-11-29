@@ -163,6 +163,14 @@ if [ "$PUSH_OK" != 1 ]; then
   exit 1
 fi
 
+# Zweiter Ausgang „R2“ (Plan weniger GitHub-Aktivität, Schritt 6): hinter dem Schalter QUELLEN_R2=1, Standard aus. Packt den Fund aus FUND_DIR (nur Dateien aus quellen-liste.sh)
+# zu einem Paket mit Manifest; hochgeladen wird noch nichts. Ein Fehler hier kostet den Pull Request nichts.
+if [ "${QUELLEN_R2:-}" = 1 ]; then
+  node tools/fund-paket.mjs --fund "${FUND_DIR:-/nonexistent}" --ziel "${QUELLEN_R2_ZIEL:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/fund-paket}" --lauf "${GITHUB_RUN_ID:-lokal}" \
+    --workflow "${GITHUB_WORKFLOW:-lokal}" --job "${GITHUB_JOB:-lokal}" --nachricht "$NACHRICHT" --basis "$(git rev-parse origin/main)" --zeit "$(date -u +%Y-%m-%dT%H:%M:%SZ)" </dev/null \
+    || echo "::warning title=Fund-Paket::Das R2-Paket konnte nicht gebaut werden; der Pull Request ist davon nicht betroffen."
+fi
+
 # **Vor dem Einreichen prüfen (17.10.2026):** Ein Fund, der die Datenprüfungen (`check:logic`) bricht, darf nicht still auf `main` landen — und nicht still verloren gehen.
 # Rot: Der Pull Request entsteht trotzdem, mit Titelpräfix, Label und dem Grund im Text; gemergt wird er nicht (ein Mensch löst, `tools/daten-pr-mergen.sh`).
 PRUEF_ROT=0

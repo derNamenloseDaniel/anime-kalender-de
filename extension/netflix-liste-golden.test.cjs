@@ -6,8 +6,8 @@
  * (nur gegen eine Fassung, deren Ausgabe als richtig gilt).
  */
 const FEST = Date.UTC(2026, 10, 29, 12, 0, 0)
-const EchtDate = Date
-class FestDatum extends EchtDate {
+const { Date: EchtDatum } = globalThis
+class FestDatum extends EchtDatum {
   constructor(...a) { if (a.length) super(...a); else super(FEST) }
   static now() { return FEST }
 }

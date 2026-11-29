@@ -1342,6 +1342,34 @@ console.log('\nStreaming Availability API:')
     !hatDeutschenTon({ audios: [{ language: 'jpn' }], subtitles: [{ locale: { language: 'deu' } }] }),
   )
 
+  /** Angekündigte Folgestaffel (Jahr 2027, ohne Angebot) zählt nicht als Folge: Akane-banashi 12 statt 13 (29.11.2026). */
+  const akane = bestandAus(
+    {
+      imdbId: 'tt38797595',
+      title: 'Akane-banashi',
+      firstAirYear: 2026,
+      episodeCount: 13,
+      seasons: [
+        { seasonNumber: 1, firstAirYear: 2026, episodes: Array.from({ length: 12 }, (_, i) => folge(i + 1, 'netflix', ['jpn', 'deu'])) },
+        { seasonNumber: 2, firstAirYear: 2027, streamingOptions: {}, episodes: [{ episodeNumber: 1, seasonNumber: 2, title: 'Episode 1' }] },
+      ],
+    },
+    '2026-11-29',
+  )
+  pruefe('angekündigte Folgestaffel ohne Angebot zählt nicht mit', akane?.folgen === 12 && akane.dienste.netflix?.deutsch.length === 12, akane)
+  // Zweite Staffel hinter einer Staffel mit einer Netflix-Folge: wie viele Folgen zählt `bestandAus`?
+  const mitStaffel2 = (s2: Record<string, unknown>, heute = '2026-11-29') =>
+    bestandAus({ imdbId: 'tt1', seasons: [{ seasonNumber: 1, firstAirYear: 2026, episodes: [folge(1, 'netflix', ['deu'])] }, { seasonNumber: 2, ...s2 }] } as Parameters<typeof bestandAus>[0], heute)?.folgen
+  const platz = (n: number, titel = (i: number) => `Episode ${i}`) => Array.from({ length: n }, (_, i) => ({ episodeNumber: i + 1, seasonNumber: 2, title: titel(i + 1) }))
+  pruefe('Platzhalter-Staffel zählt auch im Jahr ihres Starts nicht (Neujahr 2027)', mitStaffel2({ firstAirYear: 2027, episodes: platz(1) }, '2027-01-05') === 1)
+  pruefe('Platzhalter-Staffel ohne Jahr zählt nicht', mitStaffel2({ episodes: platz(12) }) === 1)
+  pruefe('Staffel dieses Jahres mit echten Titeln ohne Angebot bleibt', mitStaffel2({ firstAirYear: 2026, episodes: platz(12, (i) => `Titel ${i}`) }) === 13)
+  pruefe('frühere Staffel mit allgemeinen Titeln ohne Angebot bleibt', mitStaffel2({ firstAirYear: 2025, episodes: platz(12) }) === 13)
+  pruefe('Staffel mit Angebot an einer Folge bleibt ganz', mitStaffel2({ firstAirYear: 2027, episodes: [{ ...folge(1, 'netflix', ['deu']), seasonNumber: 2 }, ...platz(1).map((e) => ({ ...e, episodeNumber: 2 }))] }) === 3)
+  pruefe('Staffel mit Angebot auf Staffelebene bleibt', mitStaffel2({ firstAirYear: 2027, streamingOptions: { de: [{ service: { id: 'netflix' } }] }, episodes: platz(2) }) === 3)
+  pruefe('Staffel ohne Folgenliste ändert nichts', mitStaffel2({ firstAirYear: 2027 }) === 1)
+  pruefe('ohne jedes Angebot bleibt die Zählung, wie sie ist', bestandAus({ imdbId: 'tt1', seasons: [{ seasonNumber: 1, firstAirYear: 2026, episodes: platz(3) }] } as Parameters<typeof bestandAus>[0], '2026-11-29')?.folgen === 3)
+
   /**
    * Grenze 2: Die Serienebene widerspricht der eigenen Episodenebene. Bei
    * „Frieren" meldet sie deutschen Ton bei Crunchyroll, während alle 28
@@ -7808,12 +7836,15 @@ console.log('\nDisc-Bonus:')
     '2': { audio: ['Deutsch [Audiobeschreibung]', 'Japanisch'], enthalten: [{ anisearchId: 12, typ: 'Bonus' }] },
     '3': { audio: ['Japanisch'], untertitel: ['Deutsch'], enthalten: [{ anisearchId: 13, typ: 'OVA' }] },
     '4': { audio: ['Deutsch', 'Japanisch'], publisher: 'KSM', enthalten: [{ anisearchId: 14, typ: 'OVA' }, { anisearchId: 14, typ: 'Bonus' }] },
+    '5': { audio: ['Deutsch', 'Japanisch'], enthalten: [{ anisearchId: 15, typ: 'Bonus' }, { anisearchId: 16, typ: 'Bonus' }] },
   } as never
   const datum = new Map([['1', '2019-03-08'], ['4', '2020-01-01'], ['5', '2019-01-01']])
-  const b = discBonusAus(art, datum)
-  pruefe('Disc-Bonus: nur Bonus, OVA und TV-Spezial zählen, die Serie selbst nicht', b.has(11) && !b.has(10))
+  const { bonus: b, nebenbei } = discBonusAus(art, datum)
+  pruefe('Disc-Bonus: ein Bonus neben anderem Inhalt erbt die Tonspur nicht (Tachikoma no Hibi), gezählt', !b.has(11) && nebenbei === 2, nebenbei)
+  pruefe('Disc-Bonus: besteht die Ausgabe nur aus Bonus-Inhalten, zählt jeder', b.has(15) && b.has(16))
+  pruefe('Disc-Bonus: OVA neben einer Serie zählt weiter, die Serie selbst nicht', b.has(14) && !b.has(10))
   pruefe('Disc-Bonus: Audiobeschreibung ist keine deutsche Tonspur, deutsche Untertitel auch nicht', !b.has(12) && !b.has(13))
-  pruefe('Disc-Bonus: Datum und Verlag der Disc kommen mit', b.get(11)?.von === '2019-03-08' && b.get(11)?.publisher === 'polyband' && b.get(14)?.artikel.length === 2)
+  pruefe('Disc-Bonus: Datum und Verlag der Disc kommen mit', b.get(14)?.von === '2020-01-01' && b.get(14)?.publisher === 'KSM' && b.get(14)?.artikel.length === 1)
 }
 
 /* Hinter einer Lücke kann nichts erschienen sein: Polar Opposites S2, Folge 8 dreimal ausgeblieben (04.10.2026). */

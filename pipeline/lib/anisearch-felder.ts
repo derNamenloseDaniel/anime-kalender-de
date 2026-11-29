@@ -23,7 +23,7 @@ export function anisearchFelderAnwenden(titles: Map<number, Title>): string {
       laufzeit++
     } else if (t.runtimeMin && t.id < EIGENE_ID_BASIS) ausAnilist++
   }
-  return `${bonus} Titel als Bonus auf einer deutschen Disc belegt, ${laufzeit} mit Laufzeit aus aniSearch, ${ausAnilist} aus AniList`
+  return `${bonus.belegt} Titel als Bonus auf einer deutschen Disc belegt (${bonus.nebenbei} Bonus-Einträge neben anderem Inhalt verworfen),${laufzeit} mit Laufzeit aus aniSearch, ${ausAnilist} aus AniList`
 }
 
 let laufzeiten: Map<number, number> | undefined

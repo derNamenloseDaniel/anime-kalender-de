@@ -1,4 +1,5 @@
 import { readJson, log } from '../lib/util.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { adressKern, dubKey, type DubCheck } from '../lib/dub-confirmed.ts'
 import { handStichtGegenLink, istTot, juengsteJeKern } from '../lib/link-befund.ts'
 import { deutscheWegeJeTitel, hat404, netflix404EntferntNicht, wegBelegtDeutsch } from '../lib/link-rauschen.ts'
@@ -504,7 +505,7 @@ export function werteLinkpruefungAus({
   const { ytAudio, ytTrailer, deutscheKanaele } = ladeYoutubeBefunde(ytKanal, ytKauf)
   const { linkBefunde, lautPruefungTot } = baueLinkBefunde()
   /** Welche Anbieter der zuletzt ausgelieferte Stand je Titel mit „DE ✓" führte — für die Abgänge. */
-  const vorherStand = vorherTitles ?? readJson<Title[] | Record<string, Title>>('public/data/titles.json', [])
+  const vorherStand = vorherTitles ?? ladeVorstand<Title[] | Record<string, Title>>('public/data/titles.json')
   const vorherDeutsch = deutschJeTitel(vorherStand)
   const vorherWege = deutscheWegeJeTitel(Array.isArray(vorherStand) ? vorherStand : Object.values(vorherStand))
   const netflix404Gehalten: string[] = []

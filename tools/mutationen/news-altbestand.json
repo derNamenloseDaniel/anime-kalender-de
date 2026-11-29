@@ -23,8 +23,8 @@
   { "name": "D2 Bau: leere Seitenmenge", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "[...titles.values()], bekannteSeiten)", "ersetze": "[...titles.values()], new Map())" },
   { "name": "D3 Bau: leere Titelliste", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "traegeAltbestandEin(newsHistorie, [...titles.values()]", "ersetze": "traegeAltbestandEin(newsHistorie, []" },
   { "name": "D4 Bau: Marke an Wegwerf-Gedächtnis", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "traegeAltbestandEin(newsHistorie,", "ersetze": "traegeAltbestandEin({ zuerst: {}, anbieter: {} },", "nr": 1 },
-  { "name": "D5 Bau: Bestand aus anderer Datei", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "vorigeWatchAdressen(readJson<Title[]>(`${OUT}/titles.json`, []))", "ersetze": "vorigeWatchAdressen(readJson<Title[]>(`${OUT}/titles-core.json`, []))" },
-  { "name": "D6 Bau: Bestand leer", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "return vorigeWatchAdressen(readJson<Title[]>(`${OUT}/titles.json`, []))", "ersetze": "return new Map()" },
+  { "name": "D5 Bau: Bestand aus anderer Datei", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "vorigeWatchAdressen(ladeVorstand<Title[]>(`${OUT}/titles.json`))", "ersetze": "vorigeWatchAdressen(ladeVorstand<Title[]>(`${OUT}/titles-core.json`))" },
+  { "name": "D6 Bau: Bestand leer", "datei": "pipeline/bau/13-5-kerndateien.ts", "suche": "return vorigeWatchAdressen(ladeVorstand<Title[]>(`${OUT}/titles.json`))", "ersetze": "return new Map()" },
   { "name": "E1 Datensatz: Seiten nicht an den News-Schritt", "datei": "pipeline/bau/13-schreiben.ts", "suche": "meta, bekannteSeiten })", "ersetze": "meta, bekannteSeiten: new Map() })" },
   { "name": "E2 Datensatz: Bestand leer gelesen", "datei": "pipeline/bau/13-schreiben.ts", "suche": "const bekannteSeiten = bekannteSeitenAusBestand()", "ersetze": "const bekannteSeiten = new Map()" },
   { "name": "E3 Datensatz: Bestand erst nach dem Schreiben gelesen", "aenderungen": [

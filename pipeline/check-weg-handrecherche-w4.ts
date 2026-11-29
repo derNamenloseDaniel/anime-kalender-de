@@ -12,7 +12,10 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
 }
 
 /** Erwartung je Eintrag: Kennung, Tag und Verlag stehen als feste Werte hier, nicht aus der Datei. */
-const SOLL = [{ slug: 'shaolin-wuzang-komplette-serie-rough-trade-dvd-2016-10-21', anilistId: 102501, tag: '2016-10-21', verlag: 'Rough Trade' }]
+const SOLL = [
+  { slug: 'shaolin-wuzang-komplette-serie-rough-trade-dvd-2016-10-21', anilistId: 102501, tag: '2016-10-21', verlag: 'Rough Trade' },
+  { slug: 'pikachus-ferien-pokemon-der-film-dvd-2001-11-08', anilistId: 5526, tag: '2001-11-08', verlag: 'Warner Bros. Family Entertainment' },
+]
 type Soll = (typeof SOLL)[number]
 type Eintrag = ReturnType<typeof loadCurated>[number]
 

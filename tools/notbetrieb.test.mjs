@@ -20,6 +20,8 @@ assert.equal(githubUrteil([{ status: 200 }, { status: 403 }]), 'ok')
 assert.equal(githubUrteil([{ status: 403 }, { status: 429 }]), 'unklar')
 assert.equal(githubUrteil([{ status: 403 }, { status: 403 }]), 'unklar')
 assert.equal(githubUrteil([{ status: 503 }, { status: 200 }]), 'ausfall')
+assert.equal(githubUrteil([{ status: 500 }, { status: 200 }]), 'ausfall')
+assert.equal(githubUrteil([{ status: 499 }, { status: 200 }]), 'ok')
 assert.equal(githubUrteil([{ status: null }, { status: null }], true), 'ausfall')
 assert.equal(githubUrteil([{ status: null }, { status: null }], false), 'unklar')
 
@@ -30,6 +32,8 @@ assert.deepEqual(liveUrteil(meta(jetzt - 181 * MIN), jetzt), { art: 'alter', min
 assert.deepEqual(liveUrteil({ status: 404, text: '' }, jetzt), { art: 'weg' })
 assert.equal(liveUrteil(null, jetzt).art, 'unklar')
 assert.equal(liveUrteil({ status: 500, text: '' }, jetzt).art, 'unklar')
+assert.equal(liveUrteil({ status: 500, text: meta(jetzt - 400 * MIN).text }, jetzt).art, 'unklar', 'Fehlerseite mit lesbarem Rumpf zählt nicht')
+assert.equal(liveUrteil({ status: 403, text: meta(jetzt - 400 * MIN).text }, jetzt).art, 'unklar')
 assert.equal(liveUrteil({ status: 403, text: '' }, jetzt).art, 'unklar')
 assert.equal(liveUrteil({ status: 200, text: 'kein json' }, jetzt).art, 'unklar')
 assert.equal(liveUrteil({ status: 200, text: '{}' }, jetzt).art, 'unklar')
@@ -60,6 +64,10 @@ assert.equal(b({ zustand: z({ syncAm: T0 - 360 * MIN }) }).aktion, 'fahren')
 assert.equal(ersterFaelliger(T0, {}), 'taeglich')
 assert.equal(ersterFaelliger(T0, { taeglich: T0 - 60 * MIN, adn: T0 - 60 * MIN, stuendlich: T0 - 30 * MIN }), 'stuendlich', 'nichts fällig: stündlich')
 assert.equal(ersterFaelliger(T0, { taeglich: T0 - 60 * MIN }), 'adn')
+assert.equal(ersterFaelliger(T0, { taeglich: T0 - 23 * 60 * MIN, adn: T0 - 60 * MIN, stuendlich: T0 - 30 * MIN }), 'stuendlich', 'täglich erst nach 24 h')
+assert.equal(ersterFaelliger(T0, { taeglich: T0 - 24 * 60 * MIN, adn: T0 - 60 * MIN }), 'taeglich', 'genau 24 h ist fällig')
+assert.equal(ersterFaelliger(T0, { taeglich: T0 - 60 * MIN, adn: T0 - 360 * MIN }), 'adn', 'genau 6 h ist fällig')
+assert.equal(ersterFaelliger(T0, { taeglich: T0 - 60 * MIN, adn: T0 - 359 * MIN, stuendlich: T0 - 90 * MIN }), 'stuendlich')
 assert.equal(ersterFaelliger(T0, { taeglich: T0 - 60 * MIN, adn: T0 - 60 * MIN, stuendlich: T0 - 61 * MIN }), 'stuendlich')
 
 // Umwelt für tick: Weltzustand je Zeitpunkt, Aufrufe werden aufgezeichnet.
@@ -132,7 +140,33 @@ const neuAuf = () => ({ logs: [], syncs: 0, laeufe: [], meldungen: [] })
   const a5 = neuAuf()
   await tick(umwelt(dir, gut, T0 + 230 * MIN, a5))
   assert.equal(a5.meldungen.length, 0)
+  // Zweiter Ausfall nach dem Ende: neue Kennung, sonst überschriebe er die Abschlusszeile des ersten.
+  const a6 = neuAuf(), a7 = neuAuf()
+  await tick(umwelt(dir, schlecht, T0 + 1000 * MIN, a6))
+  await tick(umwelt(dir, schlecht, T0 + 1121 * MIN, a7))
+  assert.equal(a7.meldungen.length, 1)
+  assert.notEqual(a7.meldungen[0].body.lauf_id, a2.meldungen[0].body.lauf_id)
+  assert.match(a7.meldungen[0].body.lauf_id, /^notbetrieb-2026-11-29T/)
   rmSync(dir, { recursive: true })
+}
+
+// Riegel gegen veralteten Stand: ohne Abgleich vor dem Ausfall kein Lauf, eine Meldung; in der Simulation keine Meldung.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'notbetrieb-'))
+  writeFileSync(join(dir, 'scharf'), '')
+  const schlecht = () => ({ konto: { status: 404 }, repo: { status: 404 }, metaAntwort: { status: 404 } })
+  await tick(umwelt(dir, schlecht, T0, neuAuf()))
+  const a = neuAuf()
+  assert.equal(await tick(umwelt(dir, schlecht, T0 + 130 * MIN, a)), 'gesperrt')
+  assert.equal(a.laeufe.length, 0)
+  assert.equal(a.meldungen.length, 1)
+  assert.match(a.meldungen[0].body.notiz, /GESPERRT/)
+  const dir2 = mkdtempSync(join(tmpdir(), 'notbetrieb-'))
+  const s = neuAuf()
+  assert.equal(await tick({ ...umwelt(dir2, schlecht, T0, s), simuliere: true }), 'gesperrt')
+  assert.equal(s.meldungen.length, 0)
+  rmSync(dir, { recursive: true })
+  rmSync(dir2, { recursive: true })
 }
 
 // Scharf: Lauf wird mit NOTBETRIEB=1 gestartet, Fehler-Exit erscheint in der Meldung; Simulation: Lauf mit Simulationsmarke, keine Meldung, kein state.json.

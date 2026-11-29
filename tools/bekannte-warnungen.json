@@ -4,5 +4,11 @@
     "muster": "Mängel Stillstand:.*— gestiegen: sprecher$",
     "bis": "2026-11-30",
     "notiz": "sprecher 351→356 bekannt, Besitzer Wochenlauf 30.11."
+  },
+  {
+    "workflow": "Bestandsbau",
+    "muster": "Mängel Stillstand:.*— gestiegen: termin-fehlt-laufend$",
+    "bis": "2026-12-13",
+    "notiz": "Shin-chan (AniList 966): letzter deutscher Termin Vol. 16 am 27.11.2026 (PR 5398), Vol. 17 nicht angekündigt (Suche 29.11.); Nachprüfung 13.12."
   }
 ]

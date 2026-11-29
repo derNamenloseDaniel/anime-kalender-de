@@ -71,6 +71,15 @@ export const namensKern = (s: string | undefined | null): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+/** Löst die JSON-Maskierung eines Literals auf (`/` → `/`); ein kaputtes Literal bleibt, wie es ist. */
+export function literalDekodieren(roh: string): string {
+  try {
+    return JSON.parse(`"${roh}"`) as string
+  } catch {
+    return roh
+  }
+}
+
 /** Liest die Sendungen aus der Seite. Reine Funktion — `check-logic.ts` prüft sie. */
 export function sendungenAusSeite(html: string): { start: string; ende: string; titel: string; folge?: string; kennung: string }[] {
   const s = html.replace(/\\"/g, '"')
@@ -83,8 +92,8 @@ export function sendungenAusSeite(html: string): { start: string; ende: string; 
     aus.push({
       start: m[1]!,
       ende: m[2]!,
-      titel: m[3]!,
-      folge: m[4] === 'null' ? undefined : m[4]!.slice(1, -1),
+      titel: literalDekodieren(m[3]!),
+      folge: m[4] === 'null' ? undefined : literalDekodieren(m[4]!.slice(1, -1)),
       kennung,
     })
   }

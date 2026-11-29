@@ -38,6 +38,7 @@ pruefe('„Deutsch (Audiodeskription)“ ohne reines Deutsch: offen, nicht ohne-
 pruefe('Kennung Film', freenetFilmKennung('https://freenet-video.meinvod.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Kennung bei shop.freenet-video.de', freenetFilmKennung('https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Serie hat keine Filmkennung', freenetFilmKennung('https://freenet-video.meinvod.de/mushi-shi-s01-se45148453') === undefined)
+pruefe('keine Adresse: keine Kennung, kein Absturz', freenetFilmKennung('kein-url-mo123') === undefined)
 pruefe('TMDB-Adresse hat keine', freenetFilmKennung('https://www.themoviedb.org/movie/227268/watch?locale=DE') === undefined)
 
 const film = (id: number, url: string, episodes = 1, extra: object = {}): Title =>
@@ -121,6 +122,14 @@ const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
   const gelesen: string[] = []
   const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, (x) => gelesen.push(...Object.keys(x)))
   pruefe('500 bei einer Gruppe: übersprungen, nächste Gruppe läuft, kein Befund für die erste', !lauf.pausiert && gelesen.join() === 'mo6,mo7', gelesen)
+}
+{
+  const k = kulisse()
+  const wirft: Abruf = { ...k.abruf, holeItems: async (g) => { if (g.includes('mo1')) throw new Error('Timeout'); return { status: 201, json: async () => antwortFuer(g) } } }
+  const warnungen: string[] = []
+  const gelesen: string[] = []
+  const lauf = await holeFreenetItems(ids, wirft, heute, (t) => warnungen.push(t), (x) => gelesen.push(...Object.keys(x)))
+  pruefe('Netzfehler bei einer Gruppe: Warnung mit Ursache, nächste Gruppe läuft, kein Befund', warnungen.some((w) => w.includes('Timeout')) && gelesen.join() === 'mo6,mo7' && !lauf.pausiert, { warnungen, gelesen })
 }
 {
   const k = kulisse({ robots: { status: 503, text: '' } })

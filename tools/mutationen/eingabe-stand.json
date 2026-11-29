@@ -188,7 +188,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/eingabe-stand.ts",
-        "suche": "readJson<Partial<EingabeStandDatei> | null>(pfad, null)",
+        "suche": "ladeVorstand<Partial<EingabeStandDatei>>(pfad)",
         "ersetze": "null"
       }
     ]

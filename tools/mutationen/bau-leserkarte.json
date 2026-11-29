@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Sonde: Schreiben merkt sich nichts", "aenderungen": [{ "datei": "tools/bau-leserkarte.cjs", "suche": "if (schreibt) geschrieben.add(rel)", "ersetze": "" }], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Sonde: Verzeichnis nicht aufgezeichnet", "aenderungen": [{ "datei": "tools/bau-leserkarte.cjs", "suche": "haenge('readdirSync', 'verzeichnis', false)", "ersetze": "" }], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Sonde: existsSync nicht aufgezeichnet", "aenderungen": [{ "datei": "tools/bau-leserkarte.cjs", "suche": "haenge('existsSync', 'existiert', false)", "ersetze": "" }], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Sonde: fremder Ordner zählt mit", "aenderungen": [{ "datei": "tools/bau-leserkarte.cjs", "suche": "if (rel !== ordner && !rel.startsWith(`${ordner}/`)) return", "ersetze": "" }], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Auswertung: Lesen nach Schreiben zählt", "aenderungen": [{ "datei": "tools/bau-leserkarte.mjs", "suche": "!z.vorGeschrieben && z.art", "ersetze": "z.art" }], "tests": ["node tools/bau-leserkarte.test.mjs"] },
+  { "name": "Auswertung: Schreiben zählt als Leser", "aenderungen": [{ "datei": "tools/bau-leserkarte.mjs", "suche": " && z.art !== 'schreiben' && z.art !== 'umbenennen'", "ersetze": "" }], "tests": ["node tools/bau-leserkarte.test.mjs"] }
+]

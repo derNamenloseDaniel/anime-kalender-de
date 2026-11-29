@@ -9,6 +9,7 @@
  * (Zustand des Sammlers, der Bau liest sie nicht).
  */
 import { readJson, writeJson, log } from './util.ts'
+import { ladeVorstand } from './vorstand.ts'
 
 /** Eingaben des Baus mit eigenem Abrufzeitpunkt (Stand 07.11.2026, gegen die Köpfe der Dateien gemessen); Schlüssel in der Datei = Dateiname ohne `.json`. */
 export const EINGABEN: readonly { datei: string; feld: string }[] = [
@@ -80,7 +81,7 @@ export function baueEingabeStandDatei(vorige: Partial<EingabeStandDatei> | null,
 
 /** Liest die bisher ausgelieferte Datei, schreibt die neue und meldet je Rückschritt im Bau-Log (vor dem Neuschreiben der Datei aufrufen). */
 export function schreibeEingabeStand(pfad: string, lies: (datei: string) => unknown = (d) => readJson<unknown>(d, null)): void {
-  const datei = baueEingabeStandDatei(readJson<Partial<EingabeStandDatei> | null>(pfad, null), lies)
+  const datei = baueEingabeStandDatei(ladeVorstand<Partial<EingabeStandDatei>>(pfad), lies)
   for (const r of datei.zurueck) log(rueckschrittZeile(r))
   writeJson(pfad, datei, true)
 }

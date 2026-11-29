@@ -77,3 +77,6 @@
 {"datei":"pipeline/check-staffel-folge-tv.ts","liest":"data/wikipedia-folgen.json","grund":"echter Fall: Staffel/Folge der Sendung liegt an ihrer Stelle der Episodenliste (Folge in der Staffel)"}
 {"datei":"tools/worker-termine.test.ts","liest":"data/kennungen.json","grund":"Invariante über die ganze Datei: Übersetzung der Ausgabe-Kennungen gegen die echte Zuordnungstabelle (Ausschnitt gleich den vollen Dateien), kein fester Schlüssel"}
 {"datei":"tools/ak-von.test.mjs","liest":"data/kennungen.json","grund":"echte Zuordnungstabelle ist der Gegenstand des Tests: wählt Zeilen nach Eigenschaft (eigene ak-Spalte / ohne), kein fester Schlüssel; Fixture würde die Datei nicht mehr prüfen"}
+{"datei":"pipeline/check-vorstand-katalog-leser.ts","liest":"data/anisearch-offen.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
+{"datei":"pipeline/check-vorstand-katalog-leser.ts","liest":"data/luecken-titel.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
+{"datei":"pipeline/check-vorstand-verdrahtung.ts","liest":"data/sprecher-quellen.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}

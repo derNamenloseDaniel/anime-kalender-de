@@ -77,7 +77,7 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
       ).folgen ?? [],
       newsHistorie,
       /* Das zuvor ausgelieferte `news.json` speist beim ersten Lauf den Verlauf. */
-      readJson<NewsEintrag[]>(`${OUT}/news.json`, []), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(),
+      ladeVorstand<NewsEintrag[]>(`${OUT}/news.json`), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(),
     ), readJson<BelegGedaechtnis>('data/beleg-lesungen.json', {}))))
     const sichtbar = ohneUntertitelMeldungen(meldungen)
     writeJson(`${OUT}/news.json`, sichtbar)

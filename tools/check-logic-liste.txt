@@ -825,6 +825,9 @@ pipeline/check-vor-beobachtung.ts
 pipeline/check-vorfaelle-ablauf.ts
 pipeline/check-vorlieben-getrennt.ts
 pipeline/check-vorlieben.ts
+pipeline/check-vorstand-katalog-leser.ts
+pipeline/check-vorstand-verdrahtung.ts
+pipeline/check-vorstand-vorgabe.ts
 pipeline/check-vorstand.ts
 pipeline/check-warnungen-zaehlen.ts
 pipeline/check-weg-adresse-bezugsweg.ts

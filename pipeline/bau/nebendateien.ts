@@ -317,6 +317,11 @@ export function schreibeOhneSynchro(
      * leere Datei zu schreiben hieße, die 15.000 Titel bei jedem solchen Lauf
      * von der Seite verschwinden zu lassen — und mit ihnen die Möglichkeit,
      * einen davon zu merken.
+     *
+     * Folge: Ohne Katalog ist `ohne-synchro.json` für `anisearch-kennung.ts`,
+     * `pruefliste-bereinigen.ts` und `luecken-titel.ts` der Vorstand (Stand des
+     * Vorlaufs), sonst der Nachstand. Der Fall ist möglich (der `bau-vergleich`
+     * baut so); `datensatz.md`, „Ohne Katalog ist ohne-synchro.json der Vorstand“.
      */
     warn(
       'Kein AniList-Katalog im Cache — ohne-synchro.json bleibt auf dem letzten Stand. ' +

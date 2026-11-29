@@ -167,6 +167,16 @@ const keinBannerBekannt = (t: Title, k: Kontext): string | undefined =>
 const jahrNochOhneStart = (t: Title, k: Kontext): string | undefined =>
   t.streams?.length || (k.releases.get(t.id) ?? []).some((r) => r.platform !== 'disc') ? undefined : 'noch-ohne-start'
 
+/** Zu Recht ohne Adresse (29.11.2026): Jeder Weg ohne Adresse gehört zu einem belegten Termin, der erst nach heute beginnt (Trinity Blood, Chrono Crusade: Aniverse 10. bis 31.12.). Mit dem Start fällt die Ausnahme, die Adresse kommt dann über `uebernehmeBezugswegAdressen`. */
+function adresseErstZumStart(t: Title, k: Kontext): string | undefined {
+  const termine = k.releases.get(t.id) ?? []
+  const spaeter = (platform: string): boolean => {
+    const mit = termine.filter((r) => r.platform === platform && r.releaseType !== 'disc' && (r.sources?.length ?? 0) > 0)
+    return mit.length > 0 && mit.every((r) => (r.schedule?.firstEpisodeDate ?? '') > k.heute)
+  }
+  return (t.streams ?? []).filter((s) => !s.url).every((s) => spaeter(s.platform)) ? 'adresse-erst-zum-start' : undefined
+}
+
 export const REGELN: Regel[] = [
   { art: 'cover', gruppe: 'fehlend', wirkung: 3, wer: 'auto:tmdb-poster', zaehle: luecke('c'), ausnahme: (t, k) => (k.coverBekannt[t.id] ? 'ohne-bekanntes-cover' : undefined) },
   { art: 'banner', gruppe: 'fehlend', wirkung: 1, wer: 'auto:tmdb-banner', zaehle: (t) => !t.bannerImage, ausnahme: keinBannerBekannt },
@@ -194,7 +204,7 @@ export const REGELN: Regel[] = [
   { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : undefined) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'herkunft-fremder-titel', gruppe: 'falsch', wirkung: 3, wer: 'auto:bau', zaehle: (t, k) => herkunftFremderTitel(t, k.releases.get(t.id) ?? []) },
-  { art: 'weg-ohne-adresse', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: (t) => Boolean(t.streams?.some((s) => !s.url)) },
+  { art: 'weg-ohne-adresse', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: (t) => Boolean(t.streams?.some((s) => !s.url)), ausnahme: adresseErstZumStart },
   { art: 'tv-sichtung-ohne-folge', gruppe: 'fehlend', wirkung: 2, wer: 'auto:bau', zaehle: (t, k) => k.tvOhneFolge.has(t.id) },
 ]
 

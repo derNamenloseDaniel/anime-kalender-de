@@ -768,3 +768,9 @@ Warnung: `folgenzahl 0→1`, `termin-fehlt-laufend 0→2`, `weg-ohne-adresse 4�
   - **185756 Tensei Kizoku S3 (`weg-ohne-adresse`, Prime-Kanal Crunchyroll):** Suche „Watch As a Reincarnated Aristocrat I use my Appraisal Skill Season 3 Prime Video Crunchyroll“ liefert nur Seiten anderer Staffeln und Regionen, keine Staffel-3-Kennung; Handtermin erst mit belegter Adresse (Vorbild 204389).
   - **27 Trinity Blood, 60 Chrono Crusade (Prime/Aniverse):** unverändert seit 23.11., Start bei Aniverse 10. bis 31.12. (Anime2You 1074092), Adresse kommt mit dem Erscheinen über `uebernehmeBezugswegAdressen`; Nachprüfung 02.01.2027.
   - **170083 Dragon Ball Daima (RTL+):** `data/rtlplus-katalog.json` zuletzt 23.11. (Tiefendurchlauf, nächster um den 06.12.), kein Eintrag; Suche „plus.rtl.de Dragon Ball Daima“ ohne Treffer.
+
+## Stillstand-Auftrag 29.11.2026 (Nachtrag): `weg-ohne-adresse` Ausnahme `adresse-erst-zum-start`
+
+- **Regel (`adresseErstZumStart`, `pipeline/lib/maengel-regeln.ts`):** Ein Weg ohne Adresse ist Ausnahme, solange jeder solche Weg zu einem belegten Nicht-Disc-Termin gehört, dessen Start nach heute liegt. Mit dem Start fällt die Ausnahme, der Mangel steht wieder offen. Betrifft 27 Trinity Blood (31.12.) und 60 Chrono Crusade (10.12.), gemessen mit der echten Regel auf `public/data` (vorher beide offen, nachher `adresse-erst-zum-start`; 170083 und 185756 bleiben offen).
+- **Neue Suchen 29.11.2026:** „Dragon Ball Daima RTL+ Deutsch Start Folgen plus.rtl.de“ (nur Presse, RTL+ ab 25.09., keine plus.rtl.de-Seite); „Als Aristokrat in den Ruhestand Tensei Kizoku Staffel 3 Prime Video Crunchyroll Channel deutsch“ (kein Treffer zu Staffel 3). Nichts eingetragen.
+- **Nicht gebaut, eigener PR nötig (kein lokaler AniList-Stand, `data/cache` fehlt in der Cloud):** 966 Shin-chan (`laeuftNoch` liest `jpStatus` RELEASING nur im Katalog) und 10004750 (`jpEnd` 1993-03-24 hat keinen Handweg für aniSearch-Titel).

@@ -14,6 +14,13 @@
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
+    "name": "maengel-regeln.ts laeuftNoch: abgeschlossener Stand aus dem Kontext (FINISHED/CANCELLED) zählt nur am Titel",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (status === 'FINISHED' || status === 'CANCELLED') return false", "ersetze": "if (t.jpStatus === 'FINISHED' || t.jpStatus === 'CANCELLED') return false" }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
     "name": "maengel-ausnahmen.ts anilistStatus: Quelle ohne Status zählt als Treffer",
     "aenderungen": [
       { "datei": "pipeline/lib/maengel-ausnahmen.ts", "suche": ".find((e) => e?.status)", "ersetze": ".find((e) => e)" }

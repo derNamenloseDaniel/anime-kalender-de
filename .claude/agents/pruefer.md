@@ -112,6 +112,7 @@ Jede Regel ist ein Kurzimperativ; Anlass, PR-Nummer, Datum und alter Wortlaut je
 ## Weitere Prüfregeln
 
 - **Test am echten Datum oder Bestand (Daniel, 26.11.2026):** Ein neuer oder geänderter Test mit `Date.now()`, `new Date()` ohne Argument oder Lesezugriff auf `public/data` ist ein Befund; Soll: Fixture im Test, `today` fest. Bei Verhaltensänderungen am Antwortkasten fährst du zusätzlich `berechneAntwort` vorher/nachher über den ganzen Bestand (nur lesen, nie im Test) und nennst jede geänderte Antwort (Anlass PR 5072).
+- **Fremde Werte gegen echte Ausgabe (Lehre 284, 29.11.2026):** Nennt ein Eintrag oder Test einen Wert eines anderen Systems (Workflow-Name, Verlaufsart, API-Feld), hältst du ihn gegen dessen echte Ausgabe (Verlaufszeile, `name:` der YAML), nicht gegen die Testdaten des PR.
 
 - **Warnung ohne Suche (Lehre 214, 22.11.2026):** Eine Warnung, ein „offen“, „unklar“ oder eine Frage an Daniel im PR oder Bericht zu einer öffentlich nachschlagbaren Angabe (Datum, Folge, Staffel, Zuordnung) ohne genannten Suchbegriff einer vorherigen Websuche ist ein Befund. Anlass: „Ein Lied im Nebel“ lag als Warnung vor, Daniel googelte S1 F31 selbst.
 - **Bild je Serie (27.11.2026, JoJo 2012 mit Steel-Ball-Run-Banner):** Übernimmt ein PR Bilder einer Quelle, prüft er, auf welcher Ebene die Quelle sie führt (TMDB-Hintergrundbild nur je Serie); ein Titel, dessen Serie mehr umfasst als ihn, bekommt kein Serienbild als eigenes, sonst Auflage (`maengel.md`, „Serienbild gehört nur dem Titel …“).

@@ -4882,6 +4882,13 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   pruefe('ein „…“ ohne Leerzeichen davor trennt nichts', reihenAnfang('Nur Du…', ['Nur Du…', 'Nur Du… 2']) === 'Nur Du…')
   const dahinter = ['Alpha Beta …und mehr 1', 'Alpha Beta …und mehr 2']
   pruefe('ein „…“ ohne Leerzeichen dahinter trennt nichts', reihenAnfang(dahinter[0], dahinter) === dahinter[0], reihenAnfang(dahinter[0], dahinter))
+  /* Gegenfälle, die die Weiche erreichen: kopfIstDeutsch gibt sonst den Kopf zurück, nur eine falsche Trennung ändert das Ergebnis. */
+  const nurDu = ['Nur Du …Eins', 'Nur Du … Zwei', 'Nur Du … Drei']
+  pruefe('„ …Wort“ ohne Leerzeichen danach zählt nicht als Trenner', reihenAnfang(nurDu[0], nurDu, true) === nurDu[0], reihenAnfang(nurDu[0], nurDu, true))
+  const nurDu2 = ['Nur Du… Eins', 'Nur Du… Zwei', 'Nur Du… Drei']
+  pruefe('„…“ ohne Leerzeichen davor zählt nicht als Trenner', reihenAnfang(nurDu2[0], nurDu2, true) === nurDu2[0], reihenAnfang(nurDu2[0], nurDu2, true))
+  const prime = ['Es war einmal... der Mensch', 'Es war einmal... der Weltraum', 'Es war einmal... das Leben']
+  pruefe('„...“ mit drei Punkten trennt nicht', reihenAnfang(prime[0], prime, true) === prime[0], reihenAnfang(prime[0], prime, true))
   const ende = ['Nur Du …', 'Nur Du … 2']
   pruefe('ein „…“ am Namensende bleibt, wie es ist', reihenAnfang(ende[0], ende) === 'Nur Du …', reihenAnfang(ende[0], ende))
   const code = ['Code … Alpha', 'Code … Beta', 'Code … Gamma']

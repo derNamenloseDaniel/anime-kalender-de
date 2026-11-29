@@ -25,7 +25,7 @@ cd "$REPO" || exit 1
 set -a; . "$HOME/.ak-secrets"; set +a
 umask 077   # /tmp/ak-env trägt den Crunchyroll-Zugang
 export GITHUB_ENV=/tmp/ak-env RUNNER_TEMP=/tmp/ak-lauf-$LAUF
-rm -rf "$RUNNER_TEMP"; mkdir -p "$RUNNER_TEMP"; : > "$GITHUB_ENV"
+rm -rf "$RUNNER_TEMP" "$GITHUB_ENV"; mkdir -p "$RUNNER_TEMP"; : > "$GITHUB_ENV"
 find "$LOGS" -name '*.log' -mtime +14 -delete
 
 S() { bash tools/schritt.sh --zeit "$@"; }

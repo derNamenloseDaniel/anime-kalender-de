@@ -255,7 +255,9 @@ for (const inhalt of ['das ist kein json', '[1,2]', '{"schlechtSeit": 0, "letzte
   assert.equal(endPosts.length, 1)
   assert.equal(endPosts[0].body.zustand, 'ok')
   assert.equal(endPosts[0].body.lauf_id, posts[0].body.lauf_id, 'dieselbe Kennung wie die Ausfall-Meldung')
-  assert.equal(JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')).kennung, null, 'Kennung nach dem Ende zurückgesetzt')
+  const nachEnde = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8'))
+  assert.equal(nachEnde.kennung, null, 'Kennung nach dem Ende zurückgesetzt')
+  assert.deepEqual(nachEnde.gemeldet, {}, 'beendete Meldungen werden nicht ewig mitgeführt')
   rmSync(dir, { recursive: true })
 }
 

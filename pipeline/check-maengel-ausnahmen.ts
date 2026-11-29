@@ -1,6 +1,6 @@
 /** Test der Mängel-Ausnahme „AniList selbst ohne Genre“ (`anilistOhneGenre`): leerer Eintrag zählt, Genres in der Quelle oder fehlender Eintrag lassen den Mangel offen. */
 import type { Title } from '../shared/types.ts'
-import { anilistOhneGenre, type AnilistGenreQuellen } from './lib/maengel-ausnahmen.ts'
+import { anilistOhneGenre, type AnilistQuellen } from './lib/maengel-ausnahmen.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -10,7 +10,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const titel = (id: number, malId?: number) => ({ id, malId, genres: [] }) as unknown as Title
-const quellen = (ueber: Partial<AnilistGenreQuellen> = {}): AnilistGenreQuellen => ({ jeMal: {}, jeAniList: {}, eingefroren: new Map(), ...ueber })
+const quellen = (ueber: Partial<AnilistQuellen> = {}): AnilistQuellen => ({ jeMal: {}, jeAniList: {}, eingefroren: new Map(), ...ueber })
 
 pruefe('Eintrag je MAL-Kennung mit leerer Genre-Liste: Quelle ohne Genre', anilistOhneGenre(titel(10, 7), quellen({ jeMal: { 7: { genres: [] }, 8: { genres: ['Drama'] } } })))
 pruefe('Rotprobe: Eintrag je MAL-Kennung mit Genres, im Bestand fehlen sie: offen', !anilistOhneGenre(titel(10, 8), quellen({ jeMal: { 7: { genres: [] }, 8: { genres: ['Drama'] } } })))

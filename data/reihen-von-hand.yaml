@@ -64,6 +64,12 @@
 - ids: [10004749, 10005217, 10005293, 10004750, 3624, 11307]
   grund: 'Es war einmal … (Mensch, Entdeckung unserer Welt, Entdecker und Erfinder, Amerika, Leben, Weltraum) ist eine Reihe'
 
+# Saint Seiya: Knights of the Zodiac Teil 1 (102427) kam am 27.11.2026 per `synchro-von-hand.yaml` in den Hauptbestand und stand ohne aniSearch-Kennung allein
+# (Teil 2, 114448, ist an die Reihe 1255 gebunden); beide teilen Netflix 80186926 und zählten als `adresse-mehrfach` (fremd). Eine aniSearch-Kennung für
+# Teil 1 (12698) wäre falsch: die Seite zählt 12 Folgen und öffnete `folgenzahl-widerspruch` ein zweites Mal.
+- ids: [102427, 114448]
+  grund: 'Saint Seiya: Knights of the Zodiac Teil 1 (Folgen 1–6) und Teil 2 (Folgen 7–12) sind eine Netflix-Serie (80186926); AniList: Teil 2 hat PREQUEL Teil 1'
+
 # Marvel Anime 2010/11: vier Serien mit je eigener Handlung (12 Folgen), bei aniSearch nur „Gemeinsames Universum".
 - getrennt: [6875, 6919, 6918, 6920]
   grund: 'Iron Man, X-Men, Wolverine und Blade sind eigene Serien; das Marvel-Universum ist kein Reihenbeleg'

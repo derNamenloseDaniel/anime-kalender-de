@@ -1342,6 +1342,22 @@ console.log('\nStreaming Availability API:')
     !hatDeutschenTon({ audios: [{ language: 'jpn' }], subtitles: [{ locale: { language: 'deu' } }] }),
   )
 
+  /** Angekündigte Folgestaffel (Jahr 2027, ohne Angebot) zählt nicht als Folge: Akane-banashi 12 statt 13 (29.11.2026). */
+  const akane = bestandAus(
+    {
+      imdbId: 'tt38797595',
+      title: 'Akane-banashi',
+      firstAirYear: 2026,
+      episodeCount: 13,
+      seasons: [
+        { seasonNumber: 1, firstAirYear: 2026, episodes: Array.from({ length: 12 }, (_, i) => folge(i + 1, 'netflix', ['jpn', 'deu'])) },
+        { seasonNumber: 2, firstAirYear: 2027, streamingOptions: {}, episodes: [{ episodeNumber: 1, seasonNumber: 2, title: 'Episode 1' }] },
+      ],
+    },
+    '2026-11-29',
+  )
+  pruefe('angekündigte Folgestaffel ohne Angebot zählt nicht mit', akane?.folgen === 12 && akane.dienste.netflix?.deutsch.length === 12, akane)
+
   /**
    * Grenze 2: Die Serienebene widerspricht der eigenen Episodenebene. Bei
    * „Frieren" meldet sie deutschen Ton bei Crunchyroll, während alle 28

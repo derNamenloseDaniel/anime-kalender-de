@@ -15817,7 +15817,7 @@
       "titel": "Delicious in Dungeon",
       "originalTitel": "ダンジョン飯",
       "jahr": 2024,
-      "folgen": 25,
+      "folgen": 24,
       "dienste": {
         "netflix": {
           "gelistet": [
@@ -15875,7 +15875,8 @@
           "seit": "2024-03-10"
         }
       },
-      "geprueftAm": "2026-10-23"
+      "geprueftAm": "2026-10-23",
+      "folgenLautQuelle": 25
     },
     "tt21927720": {
       "imdbId": "tt21927720",
@@ -24980,7 +24981,7 @@
       "titel": "Akane-banashi",
       "originalTitel": "あかね噺",
       "jahr": 2026,
-      "folgen": 13,
+      "folgen": 12,
       "dienste": {
         "netflix": {
           "gelistet": [
@@ -25014,7 +25015,8 @@
           "seit": "2026-05-16"
         }
       },
-      "geprueftAm": "2026-11-29"
+      "geprueftAm": "2026-11-29",
+      "folgenLautQuelle": 13
     },
     "tt40548519": {
       "imdbId": "tt40548519",

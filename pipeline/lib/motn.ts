@@ -73,6 +73,8 @@ export interface MotnEpisode {
 
 export interface MotnSeason {
   seasonNumber?: number
+  firstAirYear?: number
+  streamingOptions?: Record<string, MotnOption[]>
   episodes?: MotnEpisode[]
 }
 
@@ -288,10 +290,25 @@ export function folgenInReihenfolge(show: MotnShow): MotnEpisode[] {
   )
 }
 
+/**
+ * Ohne die angekündigte Staffel: Zukünftiges Jahr und nirgends ein Angebot ist ein Platzhalter der Quelle,
+ * keine erschienene Folge (Akane-banashi 29.11.2026: Staffel 2 für 2027 mit einer „Episode 1“ machte aus 12 Folgen 13,
+ * und die Folgenrechnung ging nicht mehr auf).
+ */
+function ohneAngekuendigteStaffeln(show: MotnShow, heute: string): MotnShow {
+  if (!show.seasons?.length) return show
+  const angeboten = (o?: Record<string, MotnOption[]>) => Object.values(o ?? {}).some((l) => l.length)
+  const jahr = Number(heute.slice(0, 4))
+  const seasons = show.seasons.filter(
+    (s) => !((s.firstAirYear ?? 0) > jahr && !angeboten(s.streamingOptions) && !(s.episodes ?? []).some((e) => angeboten(e.streamingOptions))),
+  )
+  return { ...show, seasons }
+}
+
 /** Fasst eine Antwort der Quelle zu dem zusammen, was `data/motn.json` festhält. */
 export function bestandAus(show: MotnShow, heute: string): MotnBestand | undefined {
   if (!show.imdbId) return undefined
-  const folgen = folgenInReihenfolge(show)
+  const folgen = folgenInReihenfolge(ohneAngekuendigteStaffeln(show, heute))
   const dienste: Partial<Record<PlatformId, MotnDienstBefund>> = {}
   const addons: Record<string, MotnDienstBefund> = {}
 

@@ -14,7 +14,7 @@ const eingabe = (a, b) => JSON.stringify({ stand: { 'crunchyroll-neu': a, 'tv-pr
 const gesund = (run, anzahl) => JSON.stringify({ vorfaelle: { lastOk: run, lastRun: run, lastCount: anzahl } }, null, 2)
 const zeile = (zeit, lauf, basis, titel, delta) => JSON.stringify({ zeitpunkt: zeit, lauf: 'Bestand', laufId: lauf, basis, titel, mitUrteil: 2354, delta })
 const NULL = { titel: 0, verweise: 0, mitUrteil: 0 }
-const vorfaelle = (zeit, namen) => `Stand: ${zeit} · ${namen.length} Vorfälle\n\n${namen.map((n) => `| ${zeit} | crunchyroll | ${n} |`).join('\n')}\n`
+const vorfaelle = (stand, namen, wann = stand) => `Stand: ${stand} · ${namen.length} Vorfälle\n\n${namen.map((n) => `| ${wann} | crunchyroll | ${n} |`).join('\n')}\n`
 
 test('echter Fall 119d89f13e: alle fünf Dateien nur Stempel', () => {
   const r = nurStempel([
@@ -22,7 +22,7 @@ test('echter Fall 119d89f13e: alle fünf Dateien nur Stempel', () => {
     { pfad: 'public/data/eingabe-stand.json', alt: eingabe('2026-11-29T09:01:34.349Z', '2026-11-29T09:01:57.473Z'), neu: eingabe('2026-11-29T10:01:16.336Z', '2026-11-29T10:01:31.050Z') },
     { pfad: 'data/source-health.json', alt: gesund('2026-11-29T09:09:46.666Z', 4), neu: gesund('2026-11-29T10:08:43.526Z', 4) },
     { pfad: 'data/bestand-historie.jsonl', alt: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n`, neu: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n${zeile('b', '2', 'y', 2927, NULL)}\n` },
-    { pfad: 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', alt: vorfaelle('2026-11-29 09:01', ['G1', 'G2']), neu: vorfaelle('2026-11-29 10:01', ['G2', 'G1']) },
+    { pfad: 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', alt: vorfaelle('2026-11-29 09:09', ['G1', 'G2'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G2', 'G1'], '2026-11-29 09:01') },
   ])
   assert.deepEqual(r, { ja: true, echt: [], anzahl: 5 })
 })
@@ -61,6 +61,18 @@ test('bestand-historie.jsonl: neue Zahl, Delta ungleich null, geänderte alte Ze
   assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, { ...NULL, titel: -1 })}\n`), false)
   assert.equal(fall(`${zeile('a', '1', 'x', 2926, NULL)}\n${zeile('b', '2', 'y', 2927, NULL)}\n`), false)
   assert.equal(fall(alt), false)
+})
+
+test('17-vorfaelle.md: gleiche Vorfallzeile mit neuer Wann-Zeit ist eine neue Meldung (echt), sonst würde der Worker sie nach dem Lauf löschen', () => {
+  const pfad = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:09', ['G1'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G1'], '2026-11-29 10:01') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:09', ['G1'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G1'], '2026-11-29 09:01') }), true)
+})
+
+test('meta.json: ein Wert mit Anhang hinter dem ISO-Stempel ist keiner', () => {
+  const pfad = 'public/data/meta.json'
+  assert.equal(aenderungNurStempel({ pfad, alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z x') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('x 2026-11-29T10:09:15.090Z') }), false)
 })
 
 test('17-vorfaelle.md: ein neuer Vorfall ist echt', () => {

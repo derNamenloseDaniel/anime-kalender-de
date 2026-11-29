@@ -51,10 +51,12 @@ export function historieNurStempel(alt, neu) {
   return n.slice(a.length).every((zeile) => ohne(zeile) === letzte && deltaNull(zeile))
 }
 
+// Nur die Kopfzeile „Stand: …“ ist ein Stempel. Die Spalte „Wann“ ist die Meldezeit je Vorfall: eine neue Zeit heißt eine neue Meldung,
+// und der Worker löscht nach dem Lauf, was dieser abgeholt hat (Prüfer PR 5354, A1).
 const vorfaelleNormal = (text) =>
   text
-    .replace(/\d{4}-\d\d-\d\d \d\d:\d\d/g, PLATZHALTER)
     .split('\n')
+    .map((zeile) => zeile.replace(/^Stand: \d{4}-\d\d-\d\d \d\d:\d\d/, `Stand: ${PLATZHALTER}`))
     .sort()
     .join('\n')
 

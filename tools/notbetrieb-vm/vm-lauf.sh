@@ -34,7 +34,16 @@ einreichen() {
   git -c user.name=anime-kalender-vm -c user.email=vm@anime-kalender.invalid commit -q -m "chore(data): $1 (VM)" && git push -q origin main
 }
 
+# Die CI hält data/cache im Actions-Cache frisch; die VM erreicht ihn nicht und hätte den Stand vom ersten Kopieren (3.9.2026):
+# neue Serien fehlten in anilist-media, der Bau scheiterte an der FSK-Zusicherung (Probelauf 29.11.2026). Daher höchstens alle 20 h `data:fetch`.
+cache_auffrischen() {
+  local stempel=data/cache/.vm-fetch-stempel
+  [ -n "$(find "$stempel" -mmin -1200 2>/dev/null)" ] && return 0
+  S 25m "Rohdaten auffrischen (AniList, TMDB)" -- npm run data:fetch && touch "$stempel"
+}
+
 bau() {
+  cache_auffrischen
   rm -rf data/cache/quittung-offen data/cache/quittung-frei
   npm run data:pruefungen -- --abhaken-spaeter || return 1
   for s in data:vorfaelle data:rohfolgen data:folgen-zuordnung data:urteile data:build; do npm run "$s" || { echo "BAU ROT: $s"; return 1; }; done

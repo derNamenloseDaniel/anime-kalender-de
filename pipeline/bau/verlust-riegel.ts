@@ -1,6 +1,7 @@
 import { umgezogeneKennungen } from './mal-teilung.ts'
 import { mitAnkuendigung } from './grundlagen.ts'
-import { readJson, warn } from '../lib/util.ts'
+import { warn } from '../lib/util.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { type Title } from '../../shared/types.ts'
 
@@ -21,7 +22,7 @@ export function pruefeVerlust(slim: { id: number }[], verschoben: Title[]): void
   const ERLAUBTER_VERLUST = 1
   let vorher: number[] = []
   try {
-    const alt = readJson<Title[] | Record<string, Title>>('public/data/titles.json', [])
+    const alt = ladeVorstand<Title[] | Record<string, Title>>('public/data/titles.json')
     vorher = (Array.isArray(alt) ? alt : Object.values(alt)).map((t) => t.id)
   } catch {
     /* Kein voriger Stand — dann gibt es nichts zu verlieren. */

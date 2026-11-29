@@ -1,14 +1,29 @@
 {
-  "scrapedAt": "2026-11-29T11:01:35.259Z",
+  "scrapedAt": "2026-11-29T12:01:25.345Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 7,
+    "schon in einem Rubrik-Feed gelesen": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Letzte Chance: 26 % Rabatt auf fast alles im AniMoon-Shop",
+      "articleUrl": "https://www.anime2you.de/news/1077785/animoon-black-friday-letzte-chance/",
+      "publishedAt": "2026-11-29",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-11-30",
+          "context": "te im Online-Shop des Publishers zum Sonderpreis zu erwerben. Bis zum 30. November 2026 Im Rahmen der »AniMoon Black Weeks« erhalten Kunden"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Start des Original-Anime »LONA« steht fest + Visual",
       "articleUrl": "https://www.anime2you.de/news/1077668/start-des-original-anime-lona/",

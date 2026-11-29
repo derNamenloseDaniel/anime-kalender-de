@@ -4,12 +4,12 @@
  * Nicht beim Import lesen: `check:logic` darf `public/data` nicht anfassen (`tools/bestand-sperre.cjs`).
  */
 import type { Title } from '../../shared/types.ts'
-import { readJson } from './util.ts'
+import { ladeVorstand } from './vorstand.ts'
 
 let vorher: readonly Title[] = []
 
 function ladeListe(datei: string): Title[] {
-  const roh = readJson<Title[] | Record<string, Title>>(`public/data/${datei}`, [])
+  const roh = ladeVorstand<Title[] | Record<string, Title>>(`public/data/${datei}`)
   return Array.isArray(roh) ? roh : Object.values(roh)
 }
 

@@ -138,6 +138,7 @@ pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
 pipeline/check-bookworm-dublette.ts
+pipeline/check-by-id-eingefroren.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts

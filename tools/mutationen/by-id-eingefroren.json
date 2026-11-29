@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] },
+  { "name": "ladeQuellen mischt die eingefrorenen Medien nicht ein", "aenderungen": [{ "datei": "pipeline/bau/01-quellen.ts", "suche": "const byAniId = ladeByIdMitEingefrorenen(byAniIdCache)", "ersetze": "const byAniId = byAniIdCache" }], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] },
+  { "name": "Notbremse liest die Mischung statt des Caches", "aenderungen": [{ "datei": "pipeline/bau/01-quellen.ts", "suche": "&& !Object.keys(byAniIdCache).length", "ersetze": "&& !Object.keys(byAniId).length" }], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] },
+  { "name": "mischeById: eingefroren schlaegt den Cache", "aenderungen": [{ "datei": "pipeline/lib/by-id-eingefroren.ts", "suche": "return { ...eingefroren, ...cache }", "ersetze": "return { ...cache, ...eingefroren }" }], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] },
+  { "name": "mischeById: eingefrorene Medien fallen weg", "aenderungen": [{ "datei": "pipeline/lib/by-id-eingefroren.ts", "suche": "return { ...eingefroren, ...cache }", "ersetze": "return { ...cache }" }], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] },
+  { "name": "ladeByIdEingefroren liest das falsche Feld", "aenderungen": [{ "datei": "pipeline/lib/by-id-eingefroren.ts", "suche": ".eintraege ?? {}", "ersetze": ".quelle as never ?? {}" }], "tests": ["npx tsx pipeline/check-by-id-eingefroren.ts"] }
+]

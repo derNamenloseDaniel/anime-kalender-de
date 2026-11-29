@@ -95,6 +95,9 @@ pruefe('Befund „offen“ setzt nichts', !nur.watchLinks![0].dubRanges)
 const alt = (tage: number): string => new Date(Date.parse(heute) - tage * 864e5).toISOString().slice(0, 10)
 const d = datei({ mo2: { am: alt(40) }, mo3: { am: alt(10) }, mo4: { am: alt(90) } })
 pruefe('Reihenfolge: nie gelesen zuerst, dann älteste; frische bleiben draußen', reihenfolge(['mo3', 'mo2', 'mo1', 'mo4'], d, heute).join() === 'mo1,mo4,mo2', reihenfolge(['mo3', 'mo2', 'mo1', 'mo4'], d, heute))
+const d2 = datei({ mo2: { am: alt(40) }, mo4: { am: alt(90) }, mo6: { am: alt(60) }, mo8: { am: alt(35) } })
+pruefe('Reihenfolge: ältere vor jüngeren, nie gelesene vorn', reihenfolge(['mo2', 'mo8', 'mo4', 'mo6', 'mo1'], d2, heute).join() === 'mo1,mo4,mo6,mo2,mo8', reihenfolge(['mo2', 'mo8', 'mo4', 'mo6', 'mo1'], d2, heute))
+pruefe('Reihenfolge: auch umgekehrt eingegeben', reihenfolge(['mo1', 'mo6', 'mo4', 'mo8', 'mo2'], d2, heute).join() === 'mo1,mo4,mo6,mo2,mo8')
 pruefe('Grenze: genau 28 Tage alt ist noch frisch, 29 nicht', reihenfolge(['mo5'], datei({ mo5: { am: alt(28) } }), heute).length === 0 && reihenfolge(['mo5'], datei({ mo5: { am: alt(29) } }), heute).length === 1)
 
 /* Abrufe: Reihenfolge von Pause und Abruf, Gruppen, Sperre */

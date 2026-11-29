@@ -1,13 +1,12 @@
 {
-  "scrapedAt": "2026-11-29T00:09:36.464Z",
+  "scrapedAt": "2026-11-29T11:01:35.259Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 40,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 54,
-    "schon in einem Rubrik-Feed gelesen": 33,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
-    "Sprachhinweis älter als 45 Tage": 7
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -533,7 +532,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Rascal Does Not Dream of Bunny Girl Senpai",

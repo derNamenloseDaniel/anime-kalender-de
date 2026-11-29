@@ -840,6 +840,7 @@ pipeline/check-weg-aus-meldung.ts
 pipeline/check-weg-handrecherche-b.ts
 pipeline/check-weg-handrecherche-c.ts
 pipeline/check-weg-handrecherche-w3.ts
+pipeline/check-weg-handrecherche-w4.ts
 pipeline/check-weg-massenabgang.ts
 pipeline/check-weg-nein-gti.ts
 pipeline/check-weg-unten.ts

@@ -4876,6 +4876,10 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   const alch = ['Management of a Novice Alchemist', 'Management of Novice Alchemist: Mini Anime', 'Management of Novice Alchemist: Mini Anime - Onsen']
   pruefe('bei Gleichstand schlägt der gemeinsame Anfang den Namen eines Teils', reihenAnfang(alch[0], alch) === 'Management of Novice Alchemist', reihenAnfang(alch[0], alch))
   pruefe('ohne Trennstelle bleibt der Kopf', reihenAnfang(einzeln[0], einzeln) === 'One Piece')
+  /* 29.11.2026 (Daniel, ak 5489): „Es war einmal …“ ist der Reihentitel, „der Mensch“ nur Staffel 1; das „…“ trennt wie ein Doppelpunkt. */
+  const einmal = ['Es war einmal … der Mensch', 'Es war einmal … der Weltraum', 'Es war einmal … das Leben', 'Es war einmal … Amerika', 'Es war einmal … Entdecker und Erfinder', 'Es war einmal … Die Entdeckung unserer Welt']
+  pruefe('„…“ trennt Reihe und Teil: Es war einmal …', reihenAnfang(einmal[0], einmal, true) === 'Es war einmal …', reihenAnfang(einmal[0], einmal, true))
+  pruefe('ein „…“ am Namensende trennt nichts', reihenAnfang('Nur Du…', ['Nur Du…', 'Nur Du… 2']) === 'Nur Du…')
 }
 
 /*

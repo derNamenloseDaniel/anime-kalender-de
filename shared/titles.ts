@@ -533,6 +533,7 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
       .toLowerCase()
       .replace(/[’']/g, "'")
       .replace(/\s*[:–—]\s+|\s+-\s+/g, ' | ')
+      .replace(/\s+…(?=\s|$)/g, ' …')
       .replace(/\s+/g, ' ')
       .trim()
   const traegt = (name: string, anfang: string) => {
@@ -540,9 +541,12 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
     const b = vereinheitlicht(anfang)
     return a === b || a.startsWith(b + ' ')
   }
+  /* „Es war einmal … der Mensch“: das „…“ gehört zum Reihennamen, der Anfang endet mit ihm (Daniel, 29.11.2026). */
   const anfaenge = (name: string) => [
     name,
-    ...[...name.matchAll(/\s*[:–—]\s|\s-\s/g)].map((m) => name.slice(0, m.index).trim()).reverse(),
+    ...[...name.matchAll(/\s*[:–—]\s|\s-\s|\s…(?=\s)/g)]
+      .map((m) => name.slice(0, m[0].trim() === '…' ? m.index + m[0].trimEnd().length : m.index).trim())
+      .reverse(),
   ]
   const traeger = (anfang: string) => namen.filter((n) => traegt(n, anfang)).length
   /* Ein gekürzter Anfang braucht zwei Wörter („Code" ist keine Reihe); ein ganzer Name

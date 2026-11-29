@@ -458,3 +458,15 @@
   sources:
     - https://www.toggo.de/pokemon/serien/pokemon-horizonte-die-serie-vse292
     - https://www.anime2you.de/news/1067953/pokemon-horizonte-staffel-4-toggo-start/
+
+# Aura: Koga Maryuin’s Last War: freenet meinVOD nennt auf der Filmseite „Sprache: Deutsch“ (Daniel, Screenshot 29.11.2026 15:36). Beleg am freenet-Weg
+# selbst statt „laut Schwester-Shop“; Muster wie Your Forma. Der Film hat eine Folge. Handbeleg-Format für freenet ist `watch-links.yaml`, nicht `dub-confirmed.yaml` (dort gibt es keine freenet-Plattform).
+- anilistId: 14669
+  title: "Aura: Koga Maryuin’s Last War"
+  links:
+    - name: freenet meinVOD
+      url: https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638
+      kind: buy
+      dubRanges: [{ from: 1, to: 1, dub: true }]
+  sources:
+    - https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638

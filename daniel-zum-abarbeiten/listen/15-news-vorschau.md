@@ -83,7 +83,7 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | crunchyroll-offene | 5.8 Tage her | 9 |
 | crunchyroll-woche | 0.3 Tage her | 65 |
 | justwatch-audio | 0.8 Tage her | 30 |
-| kinoheld | 5.8 Tage her | 0 |
+| kinoheld | 0.0 Tage her | 0 |
 | kitsu-folgen | 5.8 Tage her | 7 |
 | link-check | 5.8 Tage her | 64 |
 | messbelege | 0.3 Tage her | 0 |
@@ -101,8 +101,8 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | tv-de | 23.0 Tage her | 0 |
 | tv-programm | 0.3 Tage her | 244 |
 | vorfaelle | 0.3 Tage her | 6 |
-| wikidata-imdb | 5.8 Tage her | 5381 |
-| wikidata-titel | 5.8 Tage her | 4 |
+| wikidata-imdb | 0.0 Tage her | 5380 |
+| wikidata-titel | 0.0 Tage her | 3 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 5.8 Tage her | 3 |
+| youtube-check | 0.0 Tage her | 514 |

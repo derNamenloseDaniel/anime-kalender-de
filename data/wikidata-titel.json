@@ -1,11 +1,6 @@
 {
-  "geholtAm": "2026-11-23T05:02:16.590Z",
+  "geholtAm": "2026-11-28T23:58:28.986Z",
   "titel": {
-    "65": {
-      "malId": 65,
-      "label": "Rozen Maiden: Träumend",
-      "verworfen": "gleich dem vorhandenen Namen"
-    },
     "495": {
       "malId": 495,
       "label": "Sorcerer Hunters: Heiße Früchtchen zum Vernaschen"
@@ -15,11 +10,10 @@
       "label": "MegaMan NT Warrior/Staffel 2",
       "verworfen": "Wikipedia-Unterseite, kein Werktitel"
     },
-    "111852": {
-      "malId": 40416,
-      "label": "Dead or Bullet",
-      "artikel": "Dead or Bullet",
-      "verworfen": "Reihenkopf oder Name ohne seine Reihe"
+    "102427": {
+      "malId": 36040,
+      "label": "Saint Seiya: Die Krieger des Zodiac",
+      "artikel": "Saint Seiya: Die Krieger des Zodiac"
     }
   }
 }

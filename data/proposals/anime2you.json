@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-11-28T15:01:47.432Z",
+  "scrapedAt": "2026-11-29T00:03:43.972Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 40,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 54,
+    "schon in einem Rubrik-Feed gelesen": 33,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -731,7 +732,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",
@@ -1485,7 +1486,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -1540,7 +1541,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -2020,7 +2021,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "AniMoon startet große Black-Weeks-Aktion mit 26 % Rabatt",
@@ -2428,7 +2429,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
@@ -2766,7 +2767,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-26"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Design der neuen »Neon Genesis Evangelion«-Komplettbox + Extras",
@@ -4134,7 +4135,7 @@
           "edition": "limited-edition sammelschuber"
         }
       ],
-      "discGelesen": "2026-11-26"
+      "discGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Zwei Synchro-Neuzugänge ab sofort auf Crunchyroll verfügbar",

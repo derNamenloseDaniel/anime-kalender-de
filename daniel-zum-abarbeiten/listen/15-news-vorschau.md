@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-11-28. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-11-29. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-74 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+77 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Stand: 2026-11-28. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-11-26, 2026-11 (Monat) | netflix | ⚠️ offen | [Netflix-Termin des Thriller-Anime »Fool Night« + Teaser](https://www.anime2you.de/news/1043399/fool-night-netflix-termin/) |
 | 2026-11 (Monat) | kino | – unklar | [Deutscher Kinostart von »Godzilla Minus Zero« steht fest + Teaser](https://www.anime2you.de/news/1033172/godzilla-minus-zero-deutscher-kinostart/) |
 | 2026-11-29 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 48/2026](https://www.anime2you.de/news/1075001/anime-tv-programm-48-2026/) |
+| 2026-11-30 | crunchyroll, primevideo, aniverse | – unklar | [Bis Montag: Anime-Channels bei Prime Video ab 99 Cent pro Monat](https://www.anime2you.de/news/1077713/prime-video-channels-black-friday-2026/) |
 | 2026-11-30 | wow | – unklar | [Black-Friday-Aktion: WOW reduziert Abo-Preise um bis zu 70 %](https://www.anime2you.de/news/1074451/wow-black-friday-aktion/) |
 | 2026-11-30 | primevideo, aniverse | – unklar | [Amazon reduziert Anime-Streaming-Channels zum Black Friday](https://www.anime2you.de/news/1073503/amazon-black-friday-2026-streaming-angebote/) |
 | 2026-11-30 | ? | – unklar | [Black-Friday-Aktion: Paramount+ reduziert Abo-Preise um 75 %](https://www.anime2you.de/news/1073451/paramount-plus-black-friday-aktion/) |
@@ -47,62 +48,61 @@ Stand: 2026-11-28. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Neuer Teaser zum deutschen Kinostart von »Witch on the Holy Night«](https://www.anime2you.de/news/1064788/witch-on-the-holy-night-kinostart-neuer-teaser/) |
 | 2027-01 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »BLESS« im Simulcast + Teaser](https://www.anime2you.de/news/1062951/crunchyroll-zeigt-bless-im-simulcast/) |
 | 2027-01 (Monat) | ? | – unklar | [Start von »The True Saint Was Banished« steht fest + Teaser](https://www.anime2you.de/news/1056952/start-von-the-true-saint-was-banished/) |
-| 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Crunchyroll bringt »Witch on the Holy Night« ins Kino + Trailer](https://www.anime2you.de/news/1048494/crunchyroll-witch-on-the-holy-night-kinostart/) |
 
-… und 34 weitere.
+… und 37 weitere.
 
-Dazu 88 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 0.0 Tage her | 6 |
-| adn-catalog | 4.9 Tage her | 121 |
-| adn-news | 0.1 Tage her | 66 |
-| anilist-voices | 5.0 Tage her | 0 |
-| anime-offline-database | 5.0 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 105 |
-| anisearch | 0.9 Tage her | 4 |
-| anisearch-cover-eigen | 23.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 11960 |
-| anisearch-eintraege | 5.0 Tage her | 400 |
-| anisearch-folgen | 5.0 Tage her | 455 |
-| anisearch-slugs | 5.0 Tage her | 14922 |
-| anisearch-zuordnung | 1.0 Tage her | 18530 |
-| ann-voices | 5.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 52 |
-| cartoon-folgen | 5.0 Tage her | 366 |
-| cartoon-reihen | 1.0 Tage her | 0 |
-| cartoons | 1.0 Tage her | 0 |
-| cinestar | 5.0 Tage her | 1 |
-| cr-einzelwerke | 14.5 Tage her | 1 |
-| cr-filmbloecke | 14.5 Tage her | 1 |
-| crunchyroll-dub | 0.5 Tage her | 1157 |
-| crunchyroll-neu | 0.0 Tage her | 213 |
-| crunchyroll-offene | 4.9 Tage her | 9 |
-| crunchyroll-woche | 0.1 Tage her | 65 |
-| justwatch-audio | 1.0 Tage her | 2 |
-| kinoheld | 5.0 Tage her | 0 |
-| kitsu-folgen | 5.0 Tage her | 7 |
-| link-check | 5.0 Tage her | 64 |
-| messbelege | 0.1 Tage her | 0 |
-| motn | 21.0 Tage her | 2123 |
-| motn-changes | 0.0 Tage her | 40 |
-| rohfolgen | 1.4 Tage her | 0 |
-| rtlplus-folgen | 5.0 Tage her | 3 |
-| tmdb-banner | 5.0 Tage her | 29 |
-| tmdb-folgen | 5.0 Tage her | 954 |
-| tmdb-kino | 5.0 Tage her | 3 |
-| tmdb-poster | 5.0 Tage her | 212 |
-| tmdb-titles | 5.0 Tage her | 388 |
-| toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 12 |
-| tv-de | 22.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 286 |
-| vorfaelle | 0.0 Tage her | 6 |
-| wikidata-imdb | 5.0 Tage her | 5381 |
-| wikidata-titel | 5.0 Tage her | 4 |
-| wikipedia-folgen | 0.0 Tage her | 10 |
-| wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 5.0 Tage her | 3 |
+| adn | 0.8 Tage her | 6 |
+| adn-catalog | 5.8 Tage her | 121 |
+| adn-news | 0.9 Tage her | 66 |
+| anilist-voices | 5.8 Tage her | 0 |
+| anime-offline-database | 5.8 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 104 |
+| anisearch | 0.7 Tage her | 161 |
+| anisearch-cover-eigen | 24.4 Tage her | 138 |
+| anisearch-dubs | 0.8 Tage her | 11961 |
+| anisearch-eintraege | 5.8 Tage her | 400 |
+| anisearch-folgen | 5.8 Tage her | 455 |
+| anisearch-slugs | 5.8 Tage her | 14922 |
+| anisearch-zuordnung | 0.8 Tage her | 18531 |
+| ann-voices | 5.8 Tage her | 8876 |
+| beleg-lesungen | 0.8 Tage her | 52 |
+| cartoon-folgen | 5.8 Tage her | 366 |
+| cartoon-reihen | 0.8 Tage her | 0 |
+| cartoons | 0.8 Tage her | 0 |
+| cinestar | 5.8 Tage her | 0 |
+| cr-einzelwerke | 15.3 Tage her | 1 |
+| cr-filmbloecke | 15.3 Tage her | 1 |
+| crunchyroll-dub | 0.3 Tage her | 1157 |
+| crunchyroll-neu | 0.3 Tage her | 216 |
+| crunchyroll-offene | 5.8 Tage her | 9 |
+| crunchyroll-woche | 0.3 Tage her | 65 |
+| justwatch-audio | 0.8 Tage her | 30 |
+| kinoheld | 0.0 Tage her | 0 |
+| kitsu-folgen | 5.8 Tage her | 7 |
+| link-check | 5.8 Tage her | 64 |
+| messbelege | 0.3 Tage her | 0 |
+| motn | 21.8 Tage her | 2123 |
+| motn-changes | 0.8 Tage her | 40 |
+| rohfolgen | 2.2 Tage her | 0 |
+| rtlplus-folgen | 5.8 Tage her | 3 |
+| tmdb-banner | 5.8 Tage her | 29 |
+| tmdb-folgen | 5.8 Tage her | 954 |
+| tmdb-kino | 5.8 Tage her | 3 |
+| tmdb-poster | 5.8 Tage her | 212 |
+| tmdb-titles | 5.8 Tage her | 388 |
+| toggo | 0.8 Tage her | 24 |
+| trailer | 0.8 Tage her | 24 |
+| tv-de | 23.0 Tage her | 0 |
+| tv-programm | 0.3 Tage her | 244 |
+| vorfaelle | 0.3 Tage her | 6 |
+| wikidata-imdb | 0.0 Tage her | 5380 |
+| wikidata-titel | 0.0 Tage her | 3 |
+| wikipedia-folgen | 0.8 Tage her | 10 |
+| wikipedia-sprecher | 0.8 Tage her | 67 |
+| youtube-check | 0.0 Tage her | 514 |

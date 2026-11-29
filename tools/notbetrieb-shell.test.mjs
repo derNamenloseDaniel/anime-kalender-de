@@ -59,7 +59,7 @@ function kulisse({ echtGit = false, commitData = '' } = {}) {
     gitIn(home, 'init', '-q', '--bare', '-b', 'main', join(home, 'gh-quelle.git'))
     gitIn(join(home, 'gh-quelle.git'), 'config', 'uploadpack.allowFilter', 'true')
     gitIn(repo, 'push', '-q', join(home, 'gh-quelle.git'), 'main')
-    gitIn(repo, 'remote', 'add', 'gh', join(home, 'gh-quelle.git'))
+    gitIn(repo, 'remote', 'add', 'gh', pathToFileURL(join(home, 'gh-quelle.git')).href) // wie GitHub: eine URL (ein Pfad taugt nicht als Promisor-Remote)
     gitIn(repo, 'fetch', '-q', 'gh', 'main')
     gitIn(home, 'init', '-q', '--bare', '-b', 'main', join(home, 'ak-origin.git'))
     gitIn(repo, 'remote', 'add', 'origin', join(home, 'ak-origin.git'))
@@ -76,7 +76,7 @@ function fahre(k, env, lauf = 'bau') {
   })
   const aufrufe = existsSync(k.log) ? readFileSync(k.log, 'utf8') : ''
   const lauflog = existsSync(join(k.home, 'ak-logs')) ? readdirSync(join(k.home, 'ak-logs')).map((f) => readFileSync(join(k.home, 'ak-logs', f), 'utf8')).join('') : ''
-  return { status: r.status, aufrufe, lauflog, wrangler: /^npx wrangler deploy/m.test(aufrufe), vorDeploy: /^node .*vor-deploy/m.test(aufrufe) }
+  return { status: r.status, aufrufe, lauflog: lauflog + (r.stderr ?? ""), wrangler: /^npx wrangler deploy/m.test(aufrufe), vorDeploy: /^node .*vor-deploy/m.test(aufrufe) }
 }
 
 const faelle = [

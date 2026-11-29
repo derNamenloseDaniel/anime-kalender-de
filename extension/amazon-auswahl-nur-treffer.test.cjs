@@ -57,9 +57,10 @@ pruefe('der „ähnlich"-Zweig wählt aus befund.treffer, nicht aus der Seite', 
 
 /* Fehler 1/3: ohne Zielmarke gilt der Namensvergleich, und ein nicht neu gebauter Kasten der Vorseite wird ersetzt. */
 {
-  const start = quelltext.indexOf('  function zeigeAuftragshinweis()')
-  const rumpf = quelltext.slice(start, quelltext.indexOf('if (imPlayer()) return false', start))
-  pruefe('Namensvergleich gilt auch ohne zielAsin', /if \(andereSeite \|\| !auftrag\.zielAsin\) \{[\s\S]*return false/.test(rumpf))
+  const start = quelltext.indexOf('  function seitenBezug(auftrag)')
+  if (start < 0) throw new Error('seitenBezug nicht gefunden')
+  const rumpf = quelltext.slice(start, quelltext.indexOf('\n  }\n', start))
+  pruefe('Namensvergleich gilt auch ohne zielAsin', /if \(andereSeite \|\| !auftrag\.zielAsin\) \{[\s\S]*return null/.test(rumpf))
   pruefe('Takt ruft den Helfer mit beiden Bauern und der Hülle', /globalThis\.akPrimeKastenNeu\(alterHinweis, kastenAdresse\(\), location\.pathname, \{ suche: zeigeSuchhinweis, titel: zeigeAuftragshinweis, huelle: /.test(quelltext))
 }
 

@@ -30,8 +30,12 @@ function eintragFehler(e: Eintrag, soll: Soll): string[] {
   return f
 }
 
+/** Wie viele Einträge der Liste tragen einen Soll-Slug; ein doppelter Slug zählt doppelt. */
+const anzahlHand = (liste: Eintrag[]): number => liste.filter((e) => SOLL.some((s) => s.slug === e.slug)).length
+const genauEinmal = (liste: Eintrag[]): boolean => anzahlHand(liste) === SOLL.length
+
 const alle = loadCurated()
-pruefe('alle Handeinträge stehen in der kuratierten Liste', alle.filter((e) => SOLL.some((s) => s.slug === e.slug)).length === SOLL.length)
+pruefe('alle Handeinträge stehen genau einmal in der kuratierten Liste', genauEinmal(alle), anzahlHand(alle))
 
 for (const soll of SOLL) {
   const e = alle.find((x) => x.slug === soll.slug)
@@ -51,6 +55,9 @@ verletzt({ sources: ['https://www.anime2you.de/news/1/x/'] }, 'erste Quelle ist 
 verletzt({ sources: [] }, 'erste Quelle ist die DVD-Seite')
 verletzt({ note: 'Japanisch' }, 'deutsche Tonspur im Hinweis')
 verletzt({ titleDe: 'Shaolin' }, 'eigener deutscher Titel (der Bau übernähme ihn als titleDe)')
+verletzt({ releaseType: 'batch' }, 'Disc mit Erscheinungstag')
 verletzt({ publisher: 'Kazé' }, 'Verlag Rough Trade')
+pruefe('Negativprobe: doppelter Slug ist nicht „genau einmal“', !genauEinmal([...alle, gut]), anzahlHand([...alle, gut]))
+pruefe('Negativprobe: fehlender Slug ist nicht „genau einmal“', !genauEinmal(alle.filter((e) => e.slug !== gut.slug)))
 
 process.exit(fehler ? 1 : 0)

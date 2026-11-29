@@ -112,6 +112,6 @@ try {
 // Echte Workflows: grün, Zahlen als feste Werte (Stand 23.11.2026; sinkt die Zahl der geduldeten Schritte, hier nachziehen).
 const echt = pruefeMeldung(process.cwd())
 assert.deepEqual(echt.meldungen, [])
-assert.equal(echt.geduldet, 101)
-assert.equal(echt.treffer, 43)
+assert.equal(echt.geduldet, 105)
+assert.equal(echt.treffer, 45)
 console.log('coe-meldung-wache.test: grün (Meldungswege, Funde, Ausnahmen, echte Workflows)')

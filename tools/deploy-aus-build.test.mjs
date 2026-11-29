@@ -205,6 +205,22 @@ assert.equal(vergleich['continue-on-error'], undefined, 'ein Widerspruch macht d
 assert.equal(vergleich.if, undefined, 'der Vergleich läuft immer')
 // 18.11.2026: nur noch die Veraltet-Bedingung; ohne Statusfunktion (kein always()) setzt GitHub `success()` davor, der Deploy braucht also weiter den bestandenen Vergleich.
 assert.equal(hart.steps.find((s) => s.id === 'deployment').if, "${{ steps.veraltet.outputs.veraltet != '1' }}", 'der Deploy läuft nur, wenn der Vergleich bestanden hat und kein neuerer schon deployt hat (kein always())')
+// E125 (29.11.2026): beide Deploy-Jobs liefern dasselbe Artefakt nach dem Pages-Schritt an den Worker aus; „Veraltet?“ überspringt auch das; ein Fehler macht den Lauf nicht rot.
+for (const id of ['deploy_hart', 'deploy_schlank']) {
+  const st = jobs[id].steps
+  const nachPages = st.findIndex((s) => s.id === 'deployment')
+  const holen = st.find((s) => s.id === 'worker_artefakt')
+  const aus = st.find((s) => String(s.run ?? '').includes('deploy --config wrangler.web.jsonc'))
+  assert.ok(holen && aus, `${id}: Worker-Schritte vorhanden`)
+  assert.ok(st.indexOf(holen) > nachPages && st.indexOf(aus) > st.indexOf(holen), `${id}: Worker nach Pages, Auslieferung nach dem Holen`)
+  assert.equal(holen.with.name, 'github-pages', `${id}: dasselbe Artefakt, kein zweiter Bau`)
+  for (const s of [holen, aus]) {
+    assert.equal(s.if, "${{ steps.veraltet.outputs.veraltet != '1' }}", `${id}: „${s.name}“ übersprungen, wenn veraltet`)
+    assert.equal(s['continue-on-error'], true, `${id}: „${s.name}“ macht Pages-Deploy nicht rot`)
+  }
+  assert.equal(aus.env.CLOUDFLARE_API_TOKEN, '${{ secrets.CLOUDFLARE_API_TOKEN }}', `${id}: Token aus dem Secret`)
+  assert.ok(!aus.run.includes('npm run build'), `${id}: Worker baut nicht neu`)
+}
 const vergleichLauf = (bau, pruef, zus) => spawnSync('bash', ['-c', vergleich.run], { encoding: 'utf8', windowsHide: true, timeout: 20_000, env: { ...process.env, BAU_TREFFER: bau, PRUEF_TREFFER: pruef, ZUS_TREFFER: zus } })
 for (const [bau, pruef, zus] of [['1', '1', '1'], ['', '', '']]) assert.equal(vergleichLauf(bau, pruef, zus).status, 0, `gleiches Urteil (build '${bau}', pruefen '${pruef}', zusicherungen '${zus}') deployt`)
 // Je Job allein abweichend (beide Richtungen): auch `zusicherungen` allein muss den Deploy stoppen.

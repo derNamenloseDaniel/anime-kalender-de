@@ -57,9 +57,9 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 0.8 Tage her | 6 |
+| adn | 0.0 Tage her | 6 |
 | adn-catalog | 5.8 Tage her | 121 |
-| adn-news | 0.9 Tage her | 66 |
+| adn-news | 0.0 Tage her | 65 |
 | anilist-voices | 5.8 Tage her | 0 |
 | anime-offline-database | 5.8 Tage her | 8876 |
 | anime2you | 0.0 Tage her | 104 |
@@ -71,15 +71,15 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | anisearch-slugs | 5.8 Tage her | 14922 |
 | anisearch-zuordnung | 0.8 Tage her | 18531 |
 | ann-voices | 5.8 Tage her | 8876 |
-| beleg-lesungen | 0.8 Tage her | 52 |
+| beleg-lesungen | 0.0 Tage her | 43 |
 | cartoon-folgen | 5.8 Tage her | 366 |
 | cartoon-reihen | 0.8 Tage her | 0 |
 | cartoons | 0.8 Tage her | 0 |
-| cinestar | 5.8 Tage her | 0 |
+| cinestar | 5.8 Tage her | 1 |
 | cr-einzelwerke | 15.3 Tage her | 1 |
 | cr-filmbloecke | 15.3 Tage her | 1 |
 | crunchyroll-dub | 0.3 Tage her | 1157 |
-| crunchyroll-neu | 0.3 Tage her | 216 |
+| crunchyroll-neu | 0.0 Tage her | 216 |
 | crunchyroll-offene | 5.8 Tage her | 9 |
 | crunchyroll-woche | 0.3 Tage her | 65 |
 | justwatch-audio | 0.8 Tage her | 30 |
@@ -88,7 +88,7 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | link-check | 5.8 Tage her | 64 |
 | messbelege | 0.3 Tage her | 0 |
 | motn | 21.8 Tage her | 2123 |
-| motn-changes | 0.8 Tage her | 40 |
+| motn-changes | 0.0 Tage her | 42 |
 | rohfolgen | 2.2 Tage her | 0 |
 | rtlplus-folgen | 5.8 Tage her | 3 |
 | tmdb-banner | 5.8 Tage her | 29 |
@@ -96,13 +96,13 @@ Dazu 89 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | tmdb-kino | 5.8 Tage her | 3 |
 | tmdb-poster | 5.8 Tage her | 212 |
 | tmdb-titles | 5.8 Tage her | 388 |
-| toggo | 0.8 Tage her | 24 |
+| toggo | 0.0 Tage her | 24 |
 | trailer | 0.8 Tage her | 24 |
 | tv-de | 23.0 Tage her | 0 |
 | tv-programm | 0.3 Tage her | 244 |
 | vorfaelle | 0.3 Tage her | 6 |
 | wikidata-imdb | 0.0 Tage her | 5380 |
 | wikidata-titel | 0.0 Tage her | 3 |
-| wikipedia-folgen | 0.8 Tage her | 10 |
-| wikipedia-sprecher | 0.8 Tage her | 67 |
+| wikipedia-folgen | 0.0 Tage her | 10 |
+| wikipedia-sprecher | 0.0 Tage her | 67 |
 | youtube-check | 0.0 Tage her | 514 |

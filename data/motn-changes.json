@@ -3,7 +3,7 @@
     "2026-08": 55,
     "2026-09": 68,
     "2026-10": 99,
-    "2026-11": 95
+    "2026-11": 99
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1536,7 +1536,7 @@
       "imdbId": "tt9318588",
       "tmdbId": "tv/92388",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -1624,7 +1624,7 @@
       "imdbId": "tt1595859",
       "tmdbId": "tv/32692",
       "dienst": "prime",
-      "am": "2026-11-19",
+      "am": "2026-11-28",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2014,7 +2014,7 @@
       "imdbId": "tt4655480",
       "tmdbId": "tv/62650",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-11-28",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -2718,8 +2718,9 @@
       "imdbId": "tt4643420",
       "tmdbId": "tv/57480",
       "dienst": "prime",
-      "am": "2026-10-12",
-      "deutsch": false
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:2682:prime": {
       "art": "removed",
@@ -2759,7 +2760,7 @@
       "imdbId": "tt2805096",
       "tmdbId": "tv/58841",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-11-28",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -3293,8 +3294,9 @@
       "imdbId": "tt0898266",
       "tmdbId": "tv/1418",
       "dienst": "prime",
-      "am": "2026-09-04",
-      "deutsch": true
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "removed:5056902:prime": {
       "art": "removed",
@@ -3324,8 +3326,9 @@
       "imdbId": "tt1586680",
       "tmdbId": "tv/34307",
       "dienst": "prime",
-      "am": "2026-10-10",
-      "deutsch": true
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "removed:2916:prime": {
       "art": "removed",
@@ -5588,7 +5591,7 @@
       "imdbId": "tt4856322",
       "tmdbId": "tv/77184",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -5797,7 +5800,7 @@
       "imdbId": "tt6693154",
       "tmdbId": "tv/74685",
       "dienst": "prime",
-      "am": "2026-09-27",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -6889,8 +6892,9 @@
       "imdbId": "tt7745956",
       "tmdbId": "tv/79732",
       "dienst": "prime",
-      "am": "2026-10-07",
-      "deutsch": false
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:27635:prime": {
       "art": "removed",
@@ -7827,7 +7831,7 @@
       "imdbId": "tt15758116",
       "tmdbId": "tv/136322",
       "dienst": "prime",
-      "am": "2026-11-06",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13483,7 +13487,7 @@
       "imdbId": "tt2374744",
       "tmdbId": "tv/62404",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -14671,7 +14675,7 @@
       "imdbId": "tt13368190",
       "tmdbId": "tv/114294",
       "dienst": "prime",
-      "am": "2026-11-24",
+      "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -15651,8 +15655,8 @@
       "tmdbId": "tv/97854",
       "dienst": "prime",
       "am": "2026-11-26",
-      "deutsch": true,
-      "deutschBeiDienst": true
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "new:24973315:prime": {
       "art": "new",
@@ -15669,7 +15673,7 @@
       "art": "new",
       "titel": "A Filipino Christmas",
       "originalTitel": "Paskong Pinoy",
-      "imdbId": "tt39751490",
+      "imdbId": "tt39741417",
       "tmdbId": "tv/313701",
       "dienst": "netflix",
       "am": "2026-11-26",
@@ -16258,7 +16262,469 @@
       "am": "2026-11-27",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:26609323:prime": {
+      "art": "new",
+      "titel": "Dinner Club",
+      "originalTitel": "Dinner Club",
+      "imdbId": "tt34796686",
+      "tmdbId": "tv/280586",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27804594:prime": {
+      "art": "new",
+      "titel": "Frei nach Mark Twain",
+      "originalTitel": "Frei nach Mark Twain",
+      "imdbId": "tt0439918",
+      "tmdbId": "tv/235853",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:10286:prime": {
+      "art": "new",
+      "titel": "Haganai: I Don't Have Many Friends",
+      "originalTitel": "僕は友達が少ない",
+      "imdbId": "tt2645500",
+      "tmdbId": "tv/60730",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:60990:prime": {
+      "art": "new",
+      "titel": "Straight to Video: The B-Movie Odyssey",
+      "originalTitel": "Straight to Video: The B-Movie Odyssey",
+      "imdbId": "tt4515590",
+      "tmdbId": "tv/126775",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:20840:prime": {
+      "art": "new",
+      "titel": "Chaika - The Coffin Princess",
+      "originalTitel": "棺姫のチャイカ",
+      "imdbId": "tt3517016",
+      "tmdbId": "tv/60825",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:10523:prime": {
+      "art": "new",
+      "titel": "X-Men",
+      "originalTitel": "エックスメン",
+      "imdbId": "tt2070571",
+      "tmdbId": "tv/43146",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:1831:netflix": {
+      "art": "removed",
+      "titel": "The Staircase",
+      "originalTitel": "Soupçons",
+      "imdbId": "tt0388644",
+      "tmdbId": "tv/21421",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19434:netflix": {
+      "art": "removed",
+      "titel": "Captive",
+      "originalTitel": "Captive",
+      "imdbId": "tt6246500",
+      "tmdbId": "tv/68545",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:20085560:netflix": {
+      "art": "removed",
+      "titel": "Heimspiel",
+      "originalTitel": "Heimspiel",
+      "imdbId": "tt3312434",
+      "tmdbId": "tv/109592",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:2444807:disney": {
+      "art": "removed",
+      "titel": "Man, Woman, Dog",
+      "originalTitel": "Man, Woman, Dog",
+      "imdbId": "tt17793826",
+      "tmdbId": "tv/153939",
+      "dienst": "disney",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10608:netflix": {
+      "art": "removed",
+      "titel": "Jack Taylor",
+      "originalTitel": "Jack Taylor",
+      "imdbId": "tt6954652",
+      "tmdbId": "tv/46705",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:81517:prime": {
+      "art": "removed",
+      "titel": "Clickbait",
+      "originalTitel": "Clickbait",
+      "imdbId": "tt6840500",
+      "tmdbId": "tv/74372",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:4309639:prime": {
+      "art": "removed",
+      "titel": "The Shadow",
+      "originalTitel": "Der Schatten",
+      "imdbId": "tt27835798",
+      "tmdbId": "tv/227813",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:8073:prime": {
+      "art": "removed",
+      "titel": "Usagi Drop",
+      "originalTitel": "うさぎドロップ",
+      "imdbId": "tt2061551",
+      "tmdbId": "tv/45213",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:65486:prime": {
+      "art": "removed",
+      "titel": "Businessmen vs. Aliens",
+      "originalTitel": "宇宙の仕事",
+      "imdbId": "tt5989844",
+      "tmdbId": "tv/88276",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:2022:prime": {
+      "art": "removed",
+      "titel": "Hitler: The Rise of Evil",
+      "originalTitel": "Hitler: The Rise of Evil",
+      "imdbId": "tt0346293",
+      "tmdbId": "tv/46976",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19814050:prime": {
+      "art": "removed",
+      "titel": "Tougen Anki",
+      "originalTitel": "桃源暗鬼",
+      "imdbId": "tt32344704",
+      "tmdbId": "tv/253811",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:3113:prime": {
+      "art": "removed",
+      "titel": "When Calls the Heart",
+      "originalTitel": "When Calls the Heart",
+      "imdbId": "tt2874692",
+      "tmdbId": "tv/61865",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:1262:prime": {
+      "art": "removed",
+      "titel": "Haven",
+      "originalTitel": "Haven",
+      "imdbId": "tt1519931",
+      "tmdbId": "tv/33001",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:21465:prime": {
+      "art": "removed",
+      "titel": "Tokyo Vampire Hotel",
+      "originalTitel": "東京ヴァンパイアホテル",
+      "imdbId": "tt7108184",
+      "tmdbId": "tv/71495",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:57242:prime": {
+      "art": "removed",
+      "titel": "Ebersberg",
+      "originalTitel": "Ebersberg",
+      "imdbId": "tt6269142",
+      "tmdbId": "tv/69546",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:195:prime": {
+      "art": "removed",
+      "titel": "Mad Men",
+      "originalTitel": "Mad Men",
+      "imdbId": "tt0804503",
+      "tmdbId": "tv/1104",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:24338:prime": {
+      "art": "removed",
+      "titel": "Snowfall",
+      "originalTitel": "Snøfall",
+      "imdbId": "tt6294580",
+      "tmdbId": "tv/68913",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:5287627:disney": {
+      "art": "removed",
+      "titel": "Living for the Dead",
+      "originalTitel": "Living for the Dead",
+      "imdbId": "tt28754301",
+      "tmdbId": "tv/233269",
+      "dienst": "disney",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:16493:prime": {
+      "art": "removed",
+      "titel": "Crayon Shin-chan",
+      "originalTitel": "クレヨンしんちゃん",
+      "imdbId": "tt12853970",
+      "tmdbId": "tv/30623",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:42086:prime": {
+      "art": "removed",
+      "titel": "The Jungle Book",
+      "originalTitel": "The Jungle Book",
+      "imdbId": "tt1794595",
+      "tmdbId": "tv/35335",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:70863:prime": {
+      "art": "removed",
+      "titel": "B-PROJECT",
+      "originalTitel": "B-PROJECT～鼓動＊アンビシャス～",
+      "imdbId": "tt5915166",
+      "tmdbId": "tv/67628",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:18899:disney": {
+      "art": "removed",
+      "titel": "Anna",
+      "originalTitel": "Anna",
+      "imdbId": "tt11199132",
+      "tmdbId": "tv/123925",
+      "dienst": "disney",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:72886:prime": {
+      "art": "removed",
+      "titel": "Flower of Evil",
+      "originalTitel": "Flower of Evil",
+      "imdbId": "tt21047992",
+      "tmdbId": "tv/156955",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19840854:prime": {
+      "art": "removed",
+      "titel": "The Agency: Unfiltered",
+      "originalTitel": "The Agency: Unfiltered",
+      "imdbId": "tt22480286",
+      "tmdbId": "tv/291735",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:13608:prime": {
+      "art": "removed",
+      "titel": "Find Me in Paris",
+      "originalTitel": "Léna - Rêve d'étoile",
+      "imdbId": "tt7150060",
+      "tmdbId": "tv/82199",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:19857604:prime": {
+      "art": "removed",
+      "titel": "Secrets",
+      "originalTitel": "Secrets",
+      "imdbId": "tt24251826",
+      "tmdbId": "tv/249116",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:81595:netflix": {
+      "art": "removed",
+      "titel": "The Show",
+      "originalTitel": "The Show",
+      "imdbId": "tt7696850",
+      "tmdbId": "tv/81078",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7205:prime": {
+      "art": "removed",
+      "titel": "Trump: An American Dream",
+      "originalTitel": "Trump: An American Dream",
+      "imdbId": "tt7596008",
+      "tmdbId": "tv/78435",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:23625:netflix": {
+      "art": "removed",
+      "titel": "Twogether",
+      "originalTitel": "투게더",
+      "imdbId": "tt12486430",
+      "tmdbId": "tv/104584",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:85078:netflix": {
+      "art": "removed",
+      "titel": "True Tunes",
+      "originalTitel": "True Tunes",
+      "imdbId": "tt10522374",
+      "tmdbId": "tv/91089",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:52410:netflix": {
+      "art": "removed",
+      "titel": "The Cage",
+      "originalTitel": "القفص",
+      "imdbId": "tt22055232",
+      "tmdbId": "tv/210971",
+      "dienst": "netflix",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:71801:disney": {
+      "art": "removed",
+      "titel": "Because We Forget Everything",
+      "originalTitel": "すべて忘れてしまうから",
+      "imdbId": "tt22055018",
+      "tmdbId": "tv/204070",
+      "dienst": "disney",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19952940:prime": {
+      "art": "removed",
+      "titel": "Chasing Monsters: El Niño",
+      "originalTitel": "Chasing Monsters: El Niño",
+      "imdbId": "tt6293710",
+      "tmdbId": "tv/155347",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:9568:prime": {
+      "art": "removed",
+      "titel": "19-2",
+      "originalTitel": "19-2",
+      "imdbId": "tt3340712",
+      "tmdbId": "tv/61546",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:20138213:disney": {
+      "art": "removed",
+      "titel": "Kreuzfahrt ins Glück",
+      "originalTitel": "Kreuzfahrt ins Glück",
+      "imdbId": "tt0920511",
+      "tmdbId": "tv/40885",
+      "dienst": "disney",
+      "am": "2026-11-28",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:15675:prime": {
+      "art": "removed",
+      "titel": "Kung Fu Panda: The Paws of Destiny",
+      "originalTitel": "Kung Fu Panda: The Paws of Destiny",
+      "imdbId": "tt8271176",
+      "tmdbId": "tv/82747",
+      "dienst": "prime",
+      "am": "2026-11-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-11-28T04:10:11.615Z"
+  "fetchedAt": "2026-11-29T00:05:47.128Z"
 }

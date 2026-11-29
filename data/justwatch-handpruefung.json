@@ -8,7 +8,35 @@
       "folgerung": "nicht mehr da (Reihe „Demon Slayer: Kimetsu no Yaiba\", Werk nicht im Katalog, JustWatch ohne Crunchyroll)",
       "jwPfad": "/de/Film/Demon-Slayer-Kimetsu-no-Yaiba-Mugen-Train",
       "seit": "2026-11-23"
+    },
+    {
+      "titleId": 133845,
+      "titel": "Overlord: The Sacred Kingdom",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GMTE00334078/overlord-the-sacred-kingdom",
+      "folgerung": "nicht mehr da (nicht im deutschen Katalog, JustWatch ohne Crunchyroll)",
+      "jwPfad": "/de/Film/overlord-sei-oukoku-hen",
+      "seit": "2026-11-29"
     }
   ],
-  "kanal": []
+  "kanal": [
+    {
+      "titleId": 173388,
+      "titel": "Plus-Sized Elf",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0DJM2FGH6",
+      "folgerung": "kein Deutsch (Kanal-Meldung + JustWatch: Anime Digital Network Amazon Channel — Ton ja)",
+      "jwPfad": "/de/Serie/plus-sized-elf",
+      "seit": "2026-11-29"
+    },
+    {
+      "titleId": 21311,
+      "titel": "Bungo Stray Dogs",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0CGQ5H216",
+      "folgerung": "kein Deutsch (Kanal-Meldung + JustWatch: Crunchyroll Amazon Channel — Ton en, es, fr, ja, pt, ru)",
+      "jwPfad": "/de/Serie/Bungo-Stray-Dogs",
+      "seit": "2026-11-29"
+    }
+  ]
 }

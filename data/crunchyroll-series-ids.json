@@ -1,5 +1,5 @@
 {
-  "aufgeloestAm": "2026-11-28T16:01:42.334Z",
+  "aufgeloestAm": "2026-11-29T00:21:05.241Z",
   "adressen": {
     "http://www.crunchyroll.com/de/a-place-further-than-the-universe": {
       "seriesId": "GYK541EPR",
@@ -2870,8 +2870,8 @@
       "geprueftAm": "2026-09-06"
     },
     "https://www.crunchyroll.com/de/jungle-emperor-leo": {
-      "ziel": "https://www.crunchyroll.com/de/jungle-emperor-leo?__cf_chl_rt_tk=WnmgDUFzvc8ddxCrTcRmVYSQOIxAOsOWMKpEGWmr49o-1794806319-1.0.1.1-IJD7b0ntT.LkGZmUZR6UYnmVnhlvJPmXrDGOL4TIil4",
-      "geprueftAm": "2026-11-16",
+      "ziel": "https://www.crunchyroll.com/de/watch/GRMGZJ1GR/jungle-emperor-leo",
+      "geprueftAm": "2026-11-29",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/de/origin-spirits-of-the-past": {
@@ -3504,8 +3504,8 @@
       "geprueftAm": "2026-09-06"
     },
     "http://www.crunchyroll.com/mobile-suit-gundam-wing-endless-waltz/mobile-suit-gundam-wing-endless-waltz-gundam-wing-endless-waltz-732801": {
-      "ziel": "https://www.crunchyroll.com/mobile-suit-gundam-wing-endless-waltz/mobile-suit-gundam-wing-endless-waltz-gundam-wing-endless-waltz-732801?__cf_chl_rt_tk=qEyHbuhkoI1odvgiEKtTGH4Aud2qCsc9yAI0pmvZuW4-1794805779-1.0.1.1-5WPaRBtTJzY96szai2g7a0Q.1EyzKcfvFDfu3BULJKM",
-      "geprueftAm": "2026-11-16",
+      "ziel": "https://www.crunchyroll.com/de/watch/G71F4DJ24/endless-waltz",
+      "geprueftAm": "2026-11-29",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "http://www.crunchyroll.com/my-first-girlfriend-is-a-gal/episode-1-my-first-time-begging-for-it-742283": {
@@ -4024,8 +4024,8 @@
       "geprueftAm": "2026-11-02"
     },
     "https://www.crunchyroll.com/de/worlds-end-harem": {
-      "ziel": "https://www.crunchyroll.com/de/worlds-end-harem?__cf_chl_rt_tk=EEXfLQpJer_Fxlud4up4oJqF5miKosNTGKzaMSPlv3I-1793597158-1.0.1.1-v1EH1UWepJYOqEKx8rXJhYXWY7bw_EymCvr7NLluLfo",
-      "geprueftAm": "2026-11-02",
+      "ziel": "https://www.crunchyroll.com/de/worlds-end-harem?__cf_chl_rt_tk=mwrRupPMV.p6imYtmyNLILoqHgChINmkkKNUTG2IFiI-1795911604-1.0.1.1-T_di7QyBOhq_22q.zSpplpfPpBvnpFr16HtGUtgGXPM",
+      "geprueftAm": "2026-11-29",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/GE00375247JAJP/devilish-anecdotes--disparity-of-the-masks--a-shop-for-you--the-spring-of-the-underling--the-tale-of-the-invisible-gyoza-fairy--the-devils-dance--ohba-memories-in-the-night-breeze": {
@@ -4051,6 +4051,16 @@
     "https://www.crunchyroll.com/de/strike-witches": {
       "ziel": "https://www.crunchyroll.com/de/strike-witches?__cf_chl_rt_tk=cZLQevBqKwM5p8y2J.IV96NAvFzY_kxySSUG0hB4rfM-1795411073-1.0.1.1-OgkcDRUITLeNY6dhdfQ6qqaCI1iXRSQmKwvLGgc8Sys",
       "geprueftAm": "2026-11-23",
+      "fehler": "keine Serienkennung hinter dieser Adresse"
+    },
+    "http://www.crunchyroll.com/strike-witches": {
+      "seriesId": "GYEXXWD36",
+      "ziel": "https://www.crunchyroll.com/de/series/GYEXXWD36/strike-witches",
+      "geprueftAm": "2026-11-29"
+    },
+    "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-": {
+      "ziel": "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-?__cf_chl_rt_tk=B9Bc1PPFUPSFPRq43oEprrAaQCSsMqd2ADE9shFvEGw-1795911546-1.0.1.1-48e_y3QLNTh.C7fMNFy_Vd_cS8bXYkhtg7ahQyQj9_U",
+      "geprueftAm": "2026-11-29",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     }
   }

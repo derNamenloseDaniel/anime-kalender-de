@@ -94,23 +94,7 @@
     "tools/commit-data.test.mjs": {
       "ort": "nachts",
       "grund": "123 s, Simulation von commit-data.sh in einem Wegwerf-Repo; in 5 Tagen 0 Funde",
-      "beleg": "Z. 9-13: bash tools/commit-data-test.sh (Wegwerf-Repo, Attrappe-npm, Kopierliste nur aus tools/); Spur: keine Lesung unter data/ oder public/data",
-      "liest": [
-        "tools/commit-data.sh",
-        "tools/commit-data-test.sh",
-        "tools/commit-data-test-stempel.sh",
-        "tools/commit-data-test-beleg.sh",
-        "tools/commit-data-test-neuversuch.sh",
-        "tools/commit-data-test-quarantaene.sh",
-        "tools/commit-data-test-verworfen.sh",
-        "tools/stempel-nur.mjs",
-        "tools/quellen-liste.sh",
-        "tools/quellen-aufsetzen.sh",
-        "tools/neuversuch.sh",
-        "tools/neuversuch-art.mjs",
-        "tools/logik-beleg.mjs",
-        "tools/quarantaene.mjs"
-      ]
+      "beleg": "Z. 9-13: bash tools/commit-data-test.sh (Wegwerf-Repo, Attrappe-npm, Kopierliste nur aus tools/); Spur: keine Lesung unter data/ oder public/data"
     },
     "tools/modul-umzug.test.mjs": {
       "ort": "nachts",

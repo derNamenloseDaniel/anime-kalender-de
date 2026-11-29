@@ -202,6 +202,17 @@ im_fernstand() { git -C "$ORIGIN" cat-file -e "main:$1" 2>/dev/null && echo ja |
 quelle_gepusht() { git -C "$ORIGIN" show main:data/anisearch.json 2>/dev/null | grep -q '"von":"lauf"' && echo ja || echo nein; }
 stempel() { git -C "$ORIGIN" show main:data/meldungen-uebernahme.json 2>/dev/null | tr -d '\n'; }
 
+# NUR_STEMPEL=ja: nur die Stempel-Szenarien (tools/commit-data-stempel.test.mjs, läuft in der PR-Kette); der ganze Test läuft nachts.
+if [ "${NUR_STEMPEL:-nein}" = ja ]; then
+  source "$WURZEL/tools/commit-data-test-stempel.sh"
+  if [ "$FEHLER" -gt 0 ]; then
+    echo "commit-data-test (nur Stempel): $FEHLER Prüfung(en) rot."
+    exit 1
+  fi
+  echo "commit-data-test (nur Stempel): grün."
+  exit 0
+fi
+
 echo "Aufbau gelingt, Bestand ok: grün, Erzeugnisse und Quellen im Fernstand"
 szenario gruen FAKE_BAU=ok FAKE_BESTAND=ok
 pruefe "Exit 0" 0 "$CODE"

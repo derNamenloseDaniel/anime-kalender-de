@@ -2515,6 +2515,10 @@
       "am": "2026-11-29",
       "vorschlaege": 0
     },
+    "1077798": {
+      "am": "2026-11-29",
+      "vorschlaege": 0
+    },
     "1077831": {
       "am": "2026-11-28",
       "vorschlaege": 0
@@ -2531,9 +2535,17 @@
       "am": "2026-11-29",
       "vorschlaege": 1
     },
+    "1078101": {
+      "am": "2026-11-29",
+      "vorschlaege": 4
+    },
     "1078171": {
       "am": "2026-11-29",
       "vorschlaege": 0
+    },
+    "1078302": {
+      "am": "2026-11-29",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -18981,6 +18993,137 @@
       "artikelId": "1078067",
       "artikel": "Starttermin des Romance-Anime »Dengeki Daisy« + Trailer",
       "quelle": "https://www.anime2you.de/news/1078067/starttermin-von-dengeki-daisy/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Die erste Episode von »Oshi no Ko« ist demzufolge in der Nacht vom 25. auf den 26. Dezember 2026 um 00:45 Uhr auf ProSieben MAXX zu sehen. Weitere Episoden werden wöchentlich am Freitagabend im Rahmen der »Anime Night« gezeigt.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-26",
+      "uhrzeit": "00:45",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitagabend",
+      "folgen": null,
+      "unsicher": "Artikel nennt für die erste Folge die Nacht vom 25. auf den 26. Dezember 2026 um 00:45 Uhr, spätere Folgen aber „Freitagabend“ – Kalendertag und Wochentag könnten auseinanderlaufen.",
+      "wochentag": "Samstag",
+      "warnungen": [
+        "2026-12-26 ist ein Samstag, das Zitat nennt andere Wochentage – gegenlesen"
+      ],
+      "artikelId": "1078101",
+      "artikel": "ProSieben MAXX holt »Oshi no Ko« ins Programm zurück",
+      "quelle": "https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Durch einen Eintrag im Programmplan von ProSieben MAXX wurde bekannt, dass der Free-TV-Sender die Anime-Serie »Oshi no Ko« bald erneut mit deutscher Sprachausgabe ausstrahlen wird.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078101",
+      "artikel": "ProSieben MAXX holt »Oshi no Ko« ins Programm zurück",
+      "quelle": "https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Im Anschluss kann die Serie wieder für begrenzte Zeit kostenlos in der Mediathek auf Joyn gestreamt werden.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078101",
+      "artikel": "ProSieben MAXX holt »Oshi no Ko« ins Programm zurück",
+      "quelle": "https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Die Disc-Lizenz liegt beim Publisher peppermint anime, der die dritte Staffel ab April 2027 auf Blu-ray in den Handel bringt.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078101",
+      "artikel": "ProSieben MAXX holt »Oshi no Ko« ins Programm zurück",
+      "quelle": "https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Fool Night",
+      "zitat": "»Fool Night« ist seit dem 26. November 2026 weltweit exklusiv auf Netflix verfügbar.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2026-11-26",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1078302",
+      "artikel": "Neuer Thriller-Anime »Fool Night« mischt die Netflix-Charts auf",
+      "quelle": "https://www.anime2you.de/news/1078302/fool-night-mischt-die-netflix-charts-auf/",
+      "veroeffentlicht": "2026-11-29",
+      "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "Fool Night",
+      "zitat": "Alle zwölf Episoden stehen sowohl mit deutscher Synchronisation als auch im japanischen Originalton mit deutschen Untertiteln auf Abruf zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078302",
+      "artikel": "Neuer Thriller-Anime »Fool Night« mischt die Netflix-Charts auf",
+      "quelle": "https://www.anime2you.de/news/1078302/fool-night-mischt-die-netflix-charts-auf/",
       "veroeffentlicht": "2026-11-29",
       "gelesenAm": "2026-11-29"
     }

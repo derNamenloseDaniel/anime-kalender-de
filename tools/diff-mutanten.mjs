@@ -9,6 +9,9 @@
  *   node tools/diff-mutanten.mjs --liste          nur die Liste (JSON) auf stdout, fährt der Läufer direkt
  *   node tools/diff-mutanten.mjs --test "<befehl>"  Testbefehl statt der Zuordnung Datei → Test (mehrfach möglich)
  *   node tools/diff-mutanten.mjs --basis <ref>    gegen <ref> statt origin/main vergleichen (Zweig baut auf offenem PR auf)
+ *   node tools/diff-mutanten.mjs --ohne-coverage  alter Weg: jede geänderte Zeile bekommt Mutanten (Vorfilter aus)
+ * Coverage-Vorfilter (29.11.2026, diff-mutanten-coverage.mjs): jeder Test läuft einmal mit NODE_V8_COVERAGE; Zeilen, die kein
+ * Test ausführt, bekommen keinen Mutanten, sondern „! Ungetestet: Datei:Zeile“ (Gewicht wie „Überlebt“, Exit 0). --liste bleibt ungefiltert.
  * Je Datei läuft eine Sonde mit (wirft beim Laden): bleibt sie grün, lädt der Test die Datei nicht → Abbruch, Exit 2, kein „Überlebt“ (19.11.2026).
  * Test je Datei: `<name>.test.(mjs|cjs|ts|tsx)` neben der Datei, sonst `pipeline/check-<name>.ts`; ohne Test keine Läuferfahrt.
  * Mutantenarten: Vergleich getauscht, Grenze ±1, && ↔ ||, ?:-Zweige vertauscht, Zahl 0/1, Aufruf entfernt, Argumente getauscht;
@@ -21,6 +24,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { coverageVorfilter } from './diff-mutanten-coverage.mjs'
 import { klassenMutanten } from './diff-mutanten-klassen.mjs'
 
 const CODE = /\.(ts|tsx|mjs|js)$/
@@ -184,8 +188,12 @@ function main(argv) {
   const { liste, ohneTest } = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)
   if (argv.includes('--liste')) return console.log(JSON.stringify(liste, null, 2))
   for (const d of ohneTest) console.log(`  ! Kein Test gefunden für ${d} (--test angeben), keine Mutanten gefahren.`)
-  const fahrbar = liste.filter((m) => m.tests)
-  if (!fahrbar.length) return console.log('diff-mutanten: keine fahrbaren Mutanten (Diff ohne Code-Zeilen oder ohne Test).')
+  const hatTest = liste.filter((m) => m.tests)
+  if (!hatTest.length) return console.log('diff-mutanten: keine fahrbaren Mutanten (Diff ohne Code-Zeilen oder ohne Test).')
+  const { fahren: fahrbar, ungetestet } = argv.includes('--ohne-coverage') ? { fahren: hatTest, ungetestet: [] } : coverageVorfilter(hatTest, process.cwd())
+  for (const z of ungetestet) console.log(`  ! Ungetestet: ${z}`)
+  if (ungetestet.length) console.log(`diff-mutanten: Coverage-Vorfilter: ${ungetestet.length} Zeilen ungetestet, ${hatTest.length - fahrbar.length} von ${hatTest.length} Mutanten nicht gefahren.`)
+  if (!fahrbar.length) return console.log('diff-mutanten: keine Mutanten auf ausgeführten Zeilen.')
   const ordner = mkdtempSync(join(tmpdir(), 'diff-mutanten-'))
   try {
     const pfad = join(ordner, 'liste.json')

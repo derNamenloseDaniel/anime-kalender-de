@@ -4879,7 +4879,13 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   /* 29.11.2026 (Daniel, ak 5489): „Es war einmal …“ ist der Reihentitel, „der Mensch“ nur Staffel 1; das „…“ trennt wie ein Doppelpunkt. */
   const einmal = ['Es war einmal … der Mensch', 'Es war einmal … der Weltraum', 'Es war einmal … das Leben', 'Es war einmal … Amerika', 'Es war einmal … Entdecker und Erfinder', 'Es war einmal … Die Entdeckung unserer Welt']
   pruefe('„…“ trennt Reihe und Teil: Es war einmal …', reihenAnfang(einmal[0], einmal, true) === 'Es war einmal …', reihenAnfang(einmal[0], einmal, true))
-  pruefe('ein „…“ am Namensende trennt nichts', reihenAnfang('Nur Du…', ['Nur Du…', 'Nur Du… 2']) === 'Nur Du…')
+  pruefe('ein „…“ ohne Leerzeichen davor trennt nichts', reihenAnfang('Nur Du…', ['Nur Du…', 'Nur Du… 2']) === 'Nur Du…')
+  const dahinter = ['Alpha Beta …und mehr 1', 'Alpha Beta …und mehr 2']
+  pruefe('ein „…“ ohne Leerzeichen dahinter trennt nichts', reihenAnfang(dahinter[0], dahinter) === dahinter[0], reihenAnfang(dahinter[0], dahinter))
+  const ende = ['Nur Du …', 'Nur Du … 2']
+  pruefe('ein „…“ am Namensende bleibt, wie es ist', reihenAnfang(ende[0], ende) === 'Nur Du …', reihenAnfang(ende[0], ende))
+  const code = ['Code … Alpha', 'Code … Beta', 'Code … Gamma']
+  pruefe('ein Wort vor dem „…“ ist keine Reihe (Zwei-Wörter-Riegel)', reihenAnfang(code[0], code) === code[0], reihenAnfang(code[0], code))
 }
 
 /*

@@ -227,7 +227,7 @@ const VORSPANN = /^[^:]{3,60}:\s*/
 
 /** Die Nummer aus der Liste des Titels, dem tv.de die Sendung gemeldet hat (nur nach Zuordnung über den Vorspann; die Liste führt die Neuauflage dort ab 1, wie das Geschwister). */
 function nummerAusMutter(liste: WikiListen[string] | undefined, folge: string): number | undefined {
-  return liste?.folgen.length ? nummerFuer(nummernNachTitel(liste.folgen, !liste.url), folge) : undefined
+  return liste ? nummerFuer(nummernNachTitel(liste.folgen, !liste.url), folge) : undefined
 }
 
 /**

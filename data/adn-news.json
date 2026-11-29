@@ -1,18 +1,6 @@
 {
-  "geholtAm": "2026-11-28T23:57:48.192Z",
+  "geholtAm": "2026-11-29T00:04:38.820Z",
   "artikel": [
-    {
-      "titel": "7 neue Anime im Dezember 2026 bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/11/27/7-neue-anime-im-dezember-2026-bei-adn/",
-      "datum": "2026-11-27",
-      "showIds": [
-        1313,
-        1314,
-        1327,
-        1304,
-        108
-      ]
-    },
     {
       "titel": "Even the Student Council Has Its Holes! – Episode 9 verschoben",
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/25/even-the-student-council-has-its-holes-episode-9-verschoben/",
@@ -261,11 +249,7 @@
         621,
         1413,
         1218,
-        1346,
-        1313,
-        1304,
-        1314,
-        1327
+        1346
       ]
     },
     {
@@ -650,6 +634,22 @@
       "datum": "2026-06-11",
       "showIds": [
         1362
+      ]
+    },
+    {
+      "titel": "Mystery-Anime Un-Go ab sofort im Stream bei ADN",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/06/08/mystery-anime-un-go-ab-sofort-im-stream-bei-adn/",
+      "datum": "2026-06-08",
+      "showIds": [
+        131
+      ]
+    },
+    {
+      "titel": "Gantz: Außerirdischer Action-Anime im Stream bei ADN",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/06/05/gantz-ausserirdischer-action-anime-im-stream-bei-adn/",
+      "datum": "2026-06-05",
+      "showIds": [
+        1391
       ]
     }
   ]

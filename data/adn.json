@@ -1,8 +1,8 @@
 {
-  "scrapedAt": "2026-11-28T04:10:07.892Z",
+  "scrapedAt": "2026-11-29T00:05:44.023Z",
   "window": {
-    "from": "2026-10-14",
-    "to": "2027-02-11"
+    "from": "2026-10-15",
+    "to": "2027-02-12"
   },
   "shows": [
     {
@@ -12,19 +12,6 @@
       "age": "12+",
       "url": "https://animationdigitalnetwork.com/de/video/887",
       "episodes": [
-        {
-          "date": "2026-10-17",
-          "time": "19:00",
-          "episode": 1,
-          "url": "https://animationdigitalnetwork.com/de/video/887-dreamland/32720-folge-1",
-          "season": "1",
-          "seasonReference": "dreamland_tv",
-          "order": 6,
-          "type": "EPS",
-          "duration": 1380,
-          "title": "Terrence",
-          "image": "https://media.animationdigitalnetwork.com/images/video/e6d25d0c-073d-472f-b8eb-c7f53e6b9a7f/thumbnail.de"
-        },
         {
           "date": "2026-10-24",
           "time": "19:00",

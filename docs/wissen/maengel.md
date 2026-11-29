@@ -834,3 +834,30 @@ Stand `data/maengel.json` 29.11.2026: `kein-weg` 190 offen, davon 60 ohne `deErs
 - **146310 Cat's Eye 2nd Season:** Prime-Handbeleg (alle 73 Folgen Deutsch, Seite 0NRA8APAOPCTKPDYT08UOO3K4B) steht jetzt auch an 146310 mit `teilBereich` 37–73 (2043 hat 36, 146310 37 Folgen; Vorbild Captain Tsubasa 163024). `check:handbelege` grün; Wirkung am Datensatz erst nach dem Bestandsbau messbar. Die Disc-Boxen (`disc-ausgaben.json`, Schlüssel 2043) bleiben unverändert, welche Box welche Folgen trägt, ist nicht belegt.
 - **2827 Calimero:** nicht umgehängt. OFDb nennt die UFA-Kids-DVD „Calimero (1974)“ (nicht erreichbar); nur ein eBay-Eintrag nennt die Folgen 1–4 (Das Spukschloss, Die Autodiebe, Ruf der Außerirdischen, Auf Schatzsuche), moviepilot führt „Auf Schatzsuche“ unter „Staffel 2“ einer Serie ohne Jahresangabe im Treffer. Kein Beleg für 1992 (7004), Wiedervorlage mit Seitenabruf.
 - **10282 Es war einmal:** aniSearch 2808 stimmt (`anisearch-eintraege.json`: „Manga Nippon Mukashibanashi“, 1975, 12 Folgen, MAL 10282, deutsch ab 1979; `anisearch-mal.json` 10282→2808). 2032 ist laut `anisearch-slugs.json` die andere Serie `manga-nippon-mukashibanashi-1976`; die Angabe 2032 aus der Suchausgabe war eine Verwechslung. Keine Änderung.
+
+## Mängel-Abbau kein-weg, 29.11.2026, Lauf 3: Erstausgabe bis 2020 mit Seitenabruf (Auftrag kein-weg-lauf3)
+
+Stand `data/maengel.json` 29.11.2026: 134 offene `kein-weg`-Zeilen mit Erstausgabejahr ≤ 2020 (Zählung über `erstausgabeJahr` aus `tools/maengel.mjs`, also auch Jahre aus `zeitraum`). Erstmals mit Seitenabruf (WebFetch ging lokal). Repo-Vorprüfung aller 134: `disc-ausgaben.json`, `anisearch-artikel.json` (Tonspur Deutsch über `enthalten[].anisearchId`), `justwatch-audio.json`, `dub-confirmed.yaml`: kein Treffer, JustWatch liefert für 133 der 134 keine Angebote (nur Familie Robinson: Filmtap, Englisch). Danach Einzelseiten für rund 35 Titel mit der besten Aussicht. **Wege eingetragen: 1** (`data/curated/weg-handrecherche-w4.yaml`, Wächter `pipeline/check-weg-handrecherche-w4.ts`).
+
+**Hosts, robots (29.11.2026):** zeichentrickserien.de (`Disallow: /temp`, `/mairennenloewen`), bluray-disc.de (`/out.php`, Sortierparameter), ofdb.de (nur `/suchergebnis`), justwatch.com (`Disallow:` leer). Je Titel ein Abruf je Host.
+
+**Eingetragen**
+- **102501 Shaolin Wuzang:** Rough Trade, drei Doppel-DVD-Boxen (25.09.2015, 29.01.2016, 22.04.2016) und Komplettbox 6 DVDs (21.10.2016), Seite `https://www.zeichentrickserien.de/dvd/shaolin-wuzang.htm` nennt Label, Termine und „Sprache: Deutsch“; Titelgleichheit über 26 Folgen, KiKA-Erstausstrahlung 04.10.2007 (de.wikipedia.org). Eingetragen ist nur die Komplettbox.
+
+**Befunde ohne Weg (Hinweis, nichts eingetragen)**
+- **2230 Angel, das Blumenmädchen:** DVD „Der kleine Engel“ (Filmversion aus Folge 1 und 2), Medien Vertriebs GmbH, „Deutsch (Dolby Digital 2.0 Stereo)“, EAN 4022484602149 (`https://www.ofdb.de/fassung/51104,460980,Angel-das-Blumenmädchen/`); der Erscheinungstag fehlt: OFDb führt „01. Jan. 2005“ und vermerkt, der Einsteller habe ihn nicht gefunden; zeichentrickserien.de nennt 2004. Ein Disc-Eintrag braucht einen Tag, sobald ein Händlerbeleg den Tag nennt, ist der Weg nachzutragen.
+- **7779 Pixi im Wolkenkuckucksheim:** United-Labels-DVD mit Folge 1 bis 5, „Sprache: Deutsch“ (`https://www.zeichentrickserien.de/dvd/pixi-im-wolkenkuckucksheim.htm`); weder Seite noch fernsehserien.de (`/dvd-blu-ray`) noch OFDb-Suche nennen den Tag. Bei Fund des Tages eintragen.
+- **13231 Beyblade: Shogun Steel:** waipu.tv führt die Serie seit 03.03.2026 „mit deutscher Sprachfassung auf Abruf“ (anime2you.de/news/986871; `https://play.waipu.tv/waiputhek/channel/beyblade`). `waipu` ist keine `PlatformId`, deshalb kein Eintrag; Vorschlag: Plattform aufnehmen, dann lohnt sich auch Metal Fusion/Masters/Fury.
+- **10013661 Fate/Extra Last Encore – Illustrias Geocentric Theory:** Serie auf Netflix mit Deutsch (anime2you 30.06.2018, SDI Media Germany), OFDb führt den Sprecher Wataru Hatano für das Special, ob das Special auf Netflix liegt, nennt keine Seite. Netflix-Serienseiten sind gesperrt.
+- **2333 D’Artagnan und die drei Musketiere:** Die DVD-Seite (Icestorm, 25.05.2004, drei DVDs) gehört zu „Dogtanian“ (Spanien 1981), nicht zu Anime Sanjuushi 1987 (Studio Gallop). Mögliche Verwechslung des Titels, zu klären, bevor ein Weg dort hängt.
+- **Super Wings (10014353 Staffel 2, 10014354 Mission Teams, 10016008 Staffel 4):** Staffel 1 und 6 haben einen Prime-Handbeleg (RTL+ Channel, 50 bzw. 40 Folgen), die übrigen Staffelseiten sind nicht bekannt; Amazon-Suche ist kein Beleg.
+- **Sailor Moon S: Schneeprinzessin Kaguya (997):** Die Kazé-Gesamtausgabe Staffel 3 (bluray-disc.de 147234, Deutsch DD 2.0, 17.03.2022) führt „Episoden: 90 – 127“, nicht den Film.
+
+**Keine deutsche Ausgabe gefunden (Suchbegriffe)**
+- City Hunter 1/2 (1470, 1471): „City Hunter Ein Fall für Ryo Saeba DVD Box deutsch“, fernsehserien.de-Seite ohne Disc, ADV/Discotek nur Englisch.
+- Goldorak (1985): „Goldorak Grendizer deutsch DVD Gesamtausgabe“, nur Film „Kampf der Welten“ (Fan-Kommentare), Boxen französisch.
+- Transformers: Cybertron (928), Medabots (1138), Kirby (2390): keine deutsche Disc und kein Stream (Wunschliste: keine Streams).
+- Die Schwarzen Brüder (2559): zeichentrickserien.de „keine deutsche DVD bekannt“; Cutey Honey F (1853): ebenso.
+- Judo Boy (4439), Ultraman (3444, nur VHS Silwa/E.A.T. laut OFDb), Yona Yona Pinguin (7314), Der Glückselefant (10011080), Der Zauberpinsel (153734), Pikachus Ferien (5526), Tiffel & Taffel (132340), Sylvanian Families (10015052, 10015165, 10015166), Nori (10015334), The Curious Kitty (10011543): Suchen nach Titel plus DVD/Stream mit Domainfilter ofdb.de, bluray-disc.de, anime2you.de ohne Treffer.
+
+**Rest:** rund 95 der 134 sind in diesem Lauf nicht einzeln abgerufen (Ablauf: Repo-Vorprüfung ohne Treffer, kein Weg aus den Katalogseiten zu erwarten, vor allem alte Nippon-Animation-Titel, chinesische Kurzfilme der Fünfziger und Sechziger, Pokémon-Specials).

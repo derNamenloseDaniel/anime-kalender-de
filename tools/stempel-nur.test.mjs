@@ -1,0 +1,171 @@
+// Test für tools/stempel-nur.mjs mit verkleinerten Texten aus zwei echten Bestandsbau-Commits:
+// 119d89f13e (29.11.2026 10:18, nur Stempel) und 42144c8316 (08:22, dazu empfehlung.json pool 1518 → 1519).
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { aenderungenAusGit, aenderungNurStempel, meldung, nurStempel } from './stempel-nur.mjs'
+
+const meta = (zeit, titel = 2927) => `{\n  "generatedAt": "${zeit}",\n  "titleCount": ${titel}\n}\n`
+const eingabe = (a, b) => JSON.stringify({ stand: { 'crunchyroll-neu': a, 'tv-programm': b, motn: '2026-11-28T23:58:52.673Z' }, zurueck: [] }, null, 2)
+const gesund = (run, anzahl) => JSON.stringify({ vorfaelle: { lastOk: run, lastRun: run, lastCount: anzahl } }, null, 2)
+const zeile = (zeit, lauf, basis, titel, delta) => JSON.stringify({ zeitpunkt: zeit, lauf: 'Bestand', laufId: lauf, basis, titel, mitUrteil: 2354, delta })
+const NULL = { titel: 0, verweise: 0, mitUrteil: 0 }
+const vorfaelle = (stand, namen, wann = stand) => `Stand: ${stand} · ${namen.length} Vorfälle\n\n${namen.map((n) => `| ${wann} | crunchyroll | ${n} |`).join('\n')}\n`
+
+test('echter Fall 119d89f13e: alle fünf Dateien nur Stempel', () => {
+  const r = nurStempel([
+    { pfad: 'public/data/meta.json', alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z') },
+    { pfad: 'public/data/eingabe-stand.json', alt: eingabe('2026-11-29T09:01:34.349Z', '2026-11-29T09:01:57.473Z'), neu: eingabe('2026-11-29T10:01:16.336Z', '2026-11-29T10:01:31.050Z') },
+    { pfad: 'data/source-health.json', alt: gesund('2026-11-29T09:09:46.666Z', 4), neu: gesund('2026-11-29T10:08:43.526Z', 4) },
+    { pfad: 'data/bestand-historie.jsonl', alt: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n`, neu: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n${zeile('b', '2', 'y', 2927, NULL)}\n` },
+    { pfad: 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', alt: vorfaelle('2026-11-29 09:09', ['G1', 'G2'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G2', 'G1'], '2026-11-29 09:01') },
+  ])
+  assert.deepEqual(r, { ja: true, echt: [], anzahl: 5 })
+})
+
+test('echter Fall 42144c8316: eine echte Änderung (empfehlung.json) macht den Commit nötig', () => {
+  const r = nurStempel([
+    { pfad: 'public/data/meta.json', alt: meta('2026-11-29T07:11:29.451Z'), neu: meta('2026-11-29T08:13:33.068Z') },
+    { pfad: 'public/data/empfehlung.json', alt: '{"pool":1518}', neu: '{"pool":1519}' },
+  ])
+  assert.equal(r.ja, false)
+  assert.deepEqual(r.echt, ['public/data/empfehlung.json'])
+})
+
+test('meta.json: andere Zahl neben dem Stempel ist echt', () => {
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z', 2928) }), false)
+})
+
+test('eingabe-stand.json: neuer Schlüssel ist echt, nur neue Zeiten sind Stempel', () => {
+  const alt = eingabe('2026-11-29T09:01:34.349Z', '2026-11-29T09:01:57.473Z')
+  const neu = JSON.parse(eingabe('2026-11-29T10:01:34.349Z', '2026-11-29T10:01:57.473Z'))
+  neu.stand.neu = '2026-11-29T10:01:57.473Z'
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/eingabe-stand.json', alt, neu: JSON.stringify(neu, null, 2) }), false)
+})
+
+test('source-health.json: lastCount ändert sich = echt, nur lastRun/lastOk = Stempel', () => {
+  const alt = gesund('2026-11-29T09:09:46.666Z', 4)
+  assert.equal(aenderungNurStempel({ pfad: 'data/source-health.json', alt, neu: gesund('2026-11-29T10:08:43.526Z', 5) }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'data/source-health.json', alt, neu: gesund('2026-11-29T10:08:43.526Z', 4) }), true)
+})
+
+test('bestand-historie.jsonl: neue Zahl, Delta ungleich null, geänderte alte Zeile oder keine neue Zeile = echt', () => {
+  const alt = `${zeile('a', '1', 'x', 2927, NULL)}\n`
+  const fall = (neu) => aenderungNurStempel({ pfad: 'data/bestand-historie.jsonl', alt, neu })
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, NULL)}\n`), true)
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2928, NULL)}\n`), false)
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, { ...NULL, titel: -1 })}\n`), false)
+  assert.equal(fall(`${zeile('a', '1', 'x', 2926, NULL)}\n${zeile('b', '2', 'y', 2927, NULL)}\n`), false)
+  assert.equal(fall(alt), false)
+})
+
+test('17-vorfaelle.md: gleiche Vorfallzeile mit neuer Wann-Zeit ist eine neue Meldung (echt), sonst würde der Worker sie nach dem Lauf löschen', () => {
+  const pfad = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:09', ['G1'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G1'], '2026-11-29 10:01') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:09', ['G1'], '2026-11-29 09:01'), neu: vorfaelle('2026-11-29 10:08', ['G1'], '2026-11-29 09:01') }), true)
+})
+
+test('meta.json: ein Wert mit Anhang hinter dem ISO-Stempel ist keiner', () => {
+  const pfad = 'public/data/meta.json'
+  assert.equal(aenderungNurStempel({ pfad, alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z x') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('x 2026-11-29T10:09:15.090Z') }), false)
+})
+
+test('17-vorfaelle.md: ein neuer Vorfall ist echt', () => {
+  const pfad = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:01', ['G1']), neu: vorfaelle('2026-11-29 10:01', ['G1', 'G2']) }), false)
+})
+
+test('aenderungenAusGit: liest nur geänderte Pfade mit Regel (HEAD gegen Index), neue und fremde Dateien bleiben ohne Text', () => {
+  const gelesen = []
+  const git = () =>
+    'M\0public/data/meta.json\0A\0public/data/meta-neu.json\0M\0public/data/titles.json\0D\0data/source-health.json\0M\0data/bestand-historie.jsonl\0M\0daniel-zum-abarbeiten/listen/17-vorfaelle.md\0'
+  const lesen = (ref) => {
+    gelesen.push(ref)
+    return ref.startsWith('HEAD:') ? meta('2026-11-29T09:10:19.333Z') : meta('2026-11-29T10:09:15.090Z')
+  }
+  const liste = aenderungenAusGit(git, lesen)
+  assert.deepEqual(gelesen, [
+    'HEAD:public/data/meta.json',
+    ':public/data/meta.json',
+    'HEAD:data/bestand-historie.jsonl',
+    ':data/bestand-historie.jsonl',
+    'HEAD:daniel-zum-abarbeiten/listen/17-vorfaelle.md',
+    ':daniel-zum-abarbeiten/listen/17-vorfaelle.md',
+  ])
+  assert.deepEqual(liste.map((a) => [a.pfad, a.alt !== null]), [
+    ['public/data/meta.json', true],
+    ['public/data/meta-neu.json', false],
+    ['public/data/titles.json', false],
+    ['data/source-health.json', false],
+    ['data/bestand-historie.jsonl', true],
+    ['daniel-zum-abarbeiten/listen/17-vorfaelle.md', true],
+  ])
+  assert.deepEqual(nurStempel(liste).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json', 'data/bestand-historie.jsonl', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'])
+})
+
+test('JSON-Regeln: Stempel in Listen zählen, ein Nicht-Stempel unter lastRun und ein anderer Zeitwert (leerSeit) sind echt', () => {
+  const eingabeListe = (z) => JSON.stringify({ stand: {}, zurueck: [z] })
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/eingabe-stand.json', alt: eingabeListe('2026-11-29T09:01:34.349Z'), neu: eingabeListe('2026-11-29T10:01:34.349Z') }), true)
+  const quelle = (lauf, leer) => JSON.stringify({ q: [{ lastRun: lauf, leerSeit: leer }] })
+  const pfad = 'data/source-health.json'
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', 'a'), neu: quelle('2026-11-29T10:00:00.000Z', 'a') }), true)
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', '2026-11-28T02:38:16.090Z'), neu: quelle('2026-11-29T09:00:00.000Z', '2026-11-29T02:38:16.090Z') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('gesperrt (HTTP 403)', 'a'), neu: quelle('gesperrt (HTTP 429)', 'a') }), false)
+})
+
+test('Logzeile: bei echter Änderung die ersten fünf Pfade und die Restzahl', () => {
+  assert.equal(meldung({ ja: true, echt: [], anzahl: 5 }), 'Nur Zeitstempel in 5 Datei(en).')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b'], anzahl: 3 }), 'Echte Änderung: a, b')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b', 'c', 'd', 'e'], anzahl: 5 }), 'Echte Änderung: a, b, c, d, e')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], anzahl: 9 }), 'Echte Änderung: a, b, c, d, e (+2)')
+})
+
+// Prozesstest gegen echtes git im Wegwerf-Repo: Exit 0 nur bei reinem Stempel, 1 bei echter Änderung und bei Fehler (kein Repo).
+test('Aufruf als Werkzeug: Exit-Code im echten Repo und ohne Repo', () => {
+  const skript = fileURLToPath(new URL('./stempel-nur.mjs', import.meta.url))
+  const lauf = (cwd) => spawnSync(process.execPath, [skript], { cwd, encoding: 'utf8', timeout: 60000 })
+  const git = (cwd, ...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8', timeout: 60000 }).status, 0)
+  const ordner = mkdtempSync(join(tmpdir(), 'stempel-'))
+  try {
+    git(ordner, 'init', '-q')
+    mkdirSync(join(ordner, 'public/data'), { recursive: true })
+    writeFileSync(join(ordner, 'public/data/meta.json'), meta('2026-11-29T09:10:19.333Z'))
+    writeFileSync(join(ordner, 'public/data/empfehlung.json'), '{"pool":1518}')
+    git(ordner, 'add', '-A')
+    git(ordner, 'commit', '-q', '-m', 'start')
+    writeFileSync(join(ordner, 'public/data/meta.json'), meta('2026-11-29T10:09:15.090Z'))
+    git(ordner, 'add', '-A')
+    const nur = lauf(ordner)
+    assert.equal(nur.status, 0, nur.stdout)
+    assert.match(nur.stdout, /^Nur Zeitstempel in 1 Datei\(en\)\./)
+    writeFileSync(join(ordner, 'public/data/empfehlung.json'), '{"pool":1519}')
+    git(ordner, 'add', '-A')
+    const echt = lauf(ordner)
+    assert.equal(echt.status, 1)
+    assert.match(echt.stdout, /^Echte Änderung: public\/data\/empfehlung\.json/)
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
+  const keinRepo = mkdtempSync(join(tmpdir(), 'stempel-leer-'))
+  try {
+    const r = lauf(keinRepo)
+    assert.equal(r.status, 1)
+    assert.match(r.stdout, /Stempelprüfung nicht möglich/)
+  } finally {
+    rmSync(keinRepo, { recursive: true, force: true })
+  }
+})
+
+test('Zweifel ist echt: abruf-stempel.json (steuert den nächsten Abruf), neue Datei, gelöschte Datei, kaputtes JSON, leerer Commit', () => {
+  const t = '{"urteile":"2026-11-29T07:11:00.307Z"}'
+  assert.equal(aenderungNurStempel({ pfad: 'data/abruf-stempel.json', alt: t, neu: '{"urteile":"2026-11-29T13:11:00.307Z"}' }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: null, neu: meta('2026-11-29T10:09:15.090Z') }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: null }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: '{kaputt' }), false)
+  assert.equal(nurStempel([]).ja, false)
+})

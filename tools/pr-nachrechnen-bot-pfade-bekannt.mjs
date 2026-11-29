@@ -38,6 +38,8 @@ const WEGWERF_WURZEL = {
   'tools/delta-wache-pendel.test.mjs': ['data/bestand-historie.jsonl'],
   'pipeline/check-patchnotes-stempel-regel.ts': ['data/bestand-historie.jsonl'],
   'tools/pruefliste-asid.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json'],
+  // Fixtures für die Stempelregeln (Texte im Test, echte Dateien werden nie gelesen); Wegwerf-Repo im Prozesstest.
+  'tools/stempel-nur.test.mjs': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md', 'data/abruf-stempel.json', 'data/bestand-historie.jsonl', 'data/source-health.json'],
 }
 
 // Wächter, die das Lesen verbieten oder prüfen, nennen den Namen als Muster.

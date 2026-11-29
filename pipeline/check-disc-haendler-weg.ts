@@ -10,6 +10,7 @@ import { join } from 'node:path'
 const wurzel = mkdtempSync(join(tmpdir(), 'disc-haendler-weg-'))
 process.env.AK_ROOT = wurzel
 const { suchadressenInTemp } = await import('./lib/suchadressen-temp.ts')
+const { setzeMarkenFuerPruefung } = await import('./lib/anisearch-marke.ts')
 suchadressenInTemp()
 
 let verletzt = 0
@@ -42,6 +43,9 @@ const ausgaben = {
   '900611': [aus('2020-01-10', A5, 'Box 4')],
   '900612': [aus('2020-01-10', A6, 'Box 5')],
   '900613': [aus('2020-01-10', A6, 'Box 5')],
+  '900614': [aus('2020-01-10', A6, 'Box 5')],
+  '900616': [aus('2020-01-10', A6, 'Box 5')],
+  '900617': [aus('2020-01-10', A6, 'Box 5')],
 }
 const de = ['Deutsch (Dolby Digital 5.1)', 'Japanisch (Dolby Digital 5.1)']
 const artikel = {
@@ -51,7 +55,7 @@ const artikel = {
   '444': { ean: '1111111111116', publisher: 'Kazé', umfang: 'Box', audio: ['Japanisch (Dolby Digital 2.0)', 'Englisch (Dolby Digital 2.0)'] },
   '555': { ean: '2222222222222', publisher: 'Kazé', umfang: 'Box' },
   // Serie 778 mit Bonus 777: das Sprachfeld gilt der Serie
-  '666': { ean: '3333333333338', publisher: 'Kazé', umfang: 'Box', audio: de, enthalten: [{ anisearchId: 777, typ: 'Bonus' }, { anisearchId: 778, typ: 'TV-Serie' }] },
+  '666': { ean: '3333333333338', publisher: 'Kazé', umfang: 'Box', audio: de, enthalten: [{ anisearchId: 777, typ: 'Bonus' }, { anisearchId: 778, typ: 'TV-Serie' }, { anisearchId: 779, typ: 'OVA' }] },
 }
 const ani = { name: 'aniSearch', url: A1, kind: 'buy' as const, zugang: 'kauf' as const }
 const amazon = { name: 'Amazon', url: 'https://www.amazon.de/dp/B0HGB36K4K', kind: 'buy' as const, zugang: 'kauf' as const }
@@ -63,6 +67,8 @@ try {
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify(artikel))
   // Handdateien, die der Abschluss ohne Rückfallwert liest: leer genügt.
   for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
+  // Die Marke eines Titels (`deutschMarke`) liest die Brücke samt Handdatei der aniSearch-Kennungen.
+  writeFileSync(join(wurzel, 'data', 'anisearch-ids-hand.yaml'), '')
   const { schliesseWegeAb } = await import('./bau/11-wege-abschluss.ts')
   const t = [
     titel(900601),
@@ -78,7 +84,13 @@ try {
     titel(900611),
     titel(900612, { anisearchId: 777 }),
     titel(900613, { anisearchId: 778 }),
+    // Bonus neben der Serie, aber aniSearch führt ihn selbst als deutsch (Tachikoma no Hibi: Dub-Liste `d`, `dubbed`)
+    titel(900614, { anisearchId: 777, deErstausgabe: { synchro: true } }),
+    // Dub-Liste: `c` (abgebrochen) zählt als eigene Marke, `p` (geplant) nicht
+    titel(900616, { anisearchId: 777 }),
+    titel(900617, { anisearchId: 777 }),
   ]
+  setzeMarkenFuerPruefung({ 900616: 'c', 900617: 'p' })
   schliesseWegeAb({
     titles: new Map(t.map((x) => [x.id, x as never])),
     anisearch: {},
@@ -115,14 +127,24 @@ try {
   pruefe('Artikel ohne Audio-Feld: kein Weg', ean(900611).length === 0, ws(900611))
   pruefe('nur Bonus neben einer Serie auf der Ausgabe: kein Weg (Tonspur gilt der Serie)', ean(900612).length === 0, ws(900612))
   pruefe('dieselbe Ausgabe, der Titel ist die Serie: EAN-Weg', ean(900613).length === 1, ws(900613))
+  pruefe('Bonus neben der Serie mit eigener deutscher Marke: EAN-Weg', ean(900614).length === 1, ws(900614))
+  pruefe('Bonus neben der Serie, Dub-Liste `c`: EAN-Weg', ean(900616).length === 1, ws(900616))
+  pruefe('Bonus neben der Serie, Dub-Liste `p` (geplant): kein Weg', ean(900617).length === 0, ws(900617))
   pruefe('Titel ohne Ausgabeliste (aniSearch von anderswo): kein EAN-Weg', ws(900608).length === 1 && ean(900608).length === 0, ws(900608))
 
   console.log('\nZählung (ergaenzeEanHaendlerWege):')
   const { ergaenzeEanHaendlerWege } = await import('./lib/disc-haendler-weg.ts')
   const { discIndexLaden } = await import('./lib/disc-ean.ts')
-  const frisch = [titel(900601), titel(900605), titel(900608), titel(900602, { streams: [{ platform: 'netflix' }] }), titel(900602, { watchLinks: [] })]
+  const frisch = [titel(900601), titel(900605), titel(900608), titel(900602, { streams: [{ platform: 'netflix' }] }), titel(900602, { watchLinks: [] }), titel(900612, { anisearchId: 777 })]
   const anzahl = ergaenzeEanHaendlerWege(frisch as never, discIndexLaden())
-  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 5, auch ohne jeden Weg keiner)', anzahl.gesetzt === 1 && anzahl.nebenbei === 0, anzahl)
+  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 6) und nennt den Bonus-Titel ohne Marke', anzahl.gesetzt === 1 && anzahl.nebenbei.join() === '900612', anzahl)
+
+  console.log('\nDisc-Beleg am Titel (discBonusAnwenden):')
+  const { discBonusAnwenden } = await import('./lib/disc-bonus.ts')
+  const bonusTitel = titel(900612, { anisearchId: 777 })
+  const ovaTitel = titel(900615, { anisearchId: 779 })
+  const beleg = discBonusAnwenden(new Map([[900612, bonusTitel], [900615, ovaTitel]]) as never)
+  pruefe('OVA neben dem Bonus erbt die Tonspur (Beleg gesetzt), der Bonus nicht und steht in `nebenbei`', beleg.belegt === 1 && beleg.nebenbei.join() === '900612' && !('deErstausgabe' in bonusTitel) && 'deErstausgabe' in ovaTitel, beleg)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

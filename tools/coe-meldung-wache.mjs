@@ -49,6 +49,7 @@ export const AUSNAHMEN = [
   { datei: 'd1-verbrauch.yml', schritt: 'Verbrauch prüfen', grund: 'Der Folgeschritt wertet `verbrauch.txt` aus und meldet; der Schritt schreibt nur die Datei (Tee).' },
   { datei: 'd1-verbrauch.yml', schritt: 'Kapazität messen', grund: 'Wie „Verbrauch prüfen“: die Auswertung der Textdatei folgt im selben Job.' },
   { datei: 'deploy.yml', schritt: 'Artefakt für die Veröffentlichung hochladen', grund: 'Scheitert der Upload, fehlt dem Deploy-Job das Artefakt und er wird selbst rot.' },
+  { datei: 'deploy.yml', schritt: 'Worker — gebautes Artefakt holen', grund: 'Scheitert der Download, meldet der folgende Schritt „Worker ausliefern“ es (Ergebnis dieses Schritts, FEHLER:-Zeile); Pages ist da schon live.' },
   { datei: 'deploy.yml', schritt: 'Überholte rote Läufe abnehmen', grund: 'Aufräumhilfe nach dem Deploy; `laeufe-aufraeumen` läuft an jeder Wachphase erneut.' },
   { datei: 'deploy.yml', schritt: './.github/actions/kette-einrichten', grund: 'Einrichtung für die nachfolgende Live-Messung; scheitert sie, scheitert die Messung selbst sichtbar.' },
   { datei: 'deploy.yml', schritt: 'Kachelränder live messen', grund: 'Messung nach dem Deploy; der Aussehen-Job der Kette misst dieselben Ränder vor dem Merge.' },

@@ -566,6 +566,37 @@ jobs:
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         uses: actions/deploy-pages@v4
 
+      # Worker `anime-kalender-web` (E125, 29.11.2026): dasselbe gebaute Artefakt wie auf Pages, kein zweiter Bau. Pages bleibt der Rückweg: ein Fehler hier färbt den Lauf nicht rot, steht aber als ::error:: im Lauf.
+      - name: Worker — gebautes Artefakt holen
+        id: worker_artefakt
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+
+      - name: Worker ausliefern (anime-kalender-web)
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+          ARTEFAKT_ERGEBNIS: ${{ steps.worker_artefakt.outcome }}
+        run: |
+          fehler() {
+            echo "FEHLER: Worker anime-kalender-web nicht ausgeliefert: $1 (Pages ist live, Rückweg unverändert)"
+            echo "::error::Worker anime-kalender-web nicht ausgeliefert: $1"
+            exit 1
+          }
+          [ "$ARTEFAKT_ERGEBNIS" = success ] || fehler "Artefakt github-pages nicht geladen"
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || fehler "Secret CLOUDFLARE_API_TOKEN fehlt"
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
+          [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
+          npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
+
   deploy_schlank:
     needs: build
     if: ${{ contains(github.event.head_commit.message, '[schlank]') }}
@@ -593,6 +624,37 @@ jobs:
       - id: deployment
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         uses: actions/deploy-pages@v4
+
+      # Worker `anime-kalender-web` wie in deploy_hart (E125, 29.11.2026).
+      - name: Worker — gebautes Artefakt holen
+        id: worker_artefakt
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+
+      - name: Worker ausliefern (anime-kalender-web)
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+          ARTEFAKT_ERGEBNIS: ${{ steps.worker_artefakt.outcome }}
+        run: |
+          fehler() {
+            echo "FEHLER: Worker anime-kalender-web nicht ausgeliefert: $1 (Pages ist live, Rückweg unverändert)"
+            echo "::error::Worker anime-kalender-web nicht ausgeliefert: $1"
+            exit 1
+          }
+          [ "$ARTEFAKT_ERGEBNIS" = success ] || fehler "Artefakt github-pages nicht geladen"
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || fehler "Secret CLOUDFLARE_API_TOKEN fehlt"
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
+          [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
+          npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
 
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.
   # Danach (30.10.2026): Kachelränder an der ausgelieferten Seite, dieselbe Pixelmessung wie in der PR-Kette, aber gegen die echte Adresse (Service Worker gesperrt, fremde Bilder ersetzt).

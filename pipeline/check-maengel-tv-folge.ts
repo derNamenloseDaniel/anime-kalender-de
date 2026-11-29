@@ -138,6 +138,7 @@ const NAHE = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüten!
 pruefe('Vorspann: nur das Geschwister führt den Folgentitel in Schreibvariante (ein Zeichen daneben), Mutter-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...vorListen([NAHE]), [VM]: OHNE_MUTTER[VM] }) === VK)
 pruefe('Vorspann: nur die Mutter führt den Folgentitel in Schreibvariante, Geschwister-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...OHNE_MUTTER, [VM]: { seite: 'W', folgen: [NAHE] } }) === VK)
 pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich beim Geschwister: umgehängt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: OHNE_MUTTER[VM] }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich in beiden Listen: umgehängt, obwohl die Mutter ihn führt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: { seite: 'W', folgen: [{ nr: 3, dt: 'Neuanfang' }] } }) === VK)
 const VX = 900015
 const vorMitFortsetzung = new Map([...vorTitel, [VX, { id: VX, franchiseId: VM, titleDe: 'Eine Piratenserie 2' } as unknown as Title]])
 pruefe('Vorspann: Sendung bei einer Fortsetzung der Reihe (Franchise-Kennung ≠ eigene): Geschwister über die Reihe gefunden', sendungNeuZuordnen([{ ...vorSendung(vorFolge), titleId: VX }], vorMitFortsetzung, { ...vorListen([MIT]), [VX]: { seite: 'W', folgen: [MIT] } })[0]!.titleId === VK)

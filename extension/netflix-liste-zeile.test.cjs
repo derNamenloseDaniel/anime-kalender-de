@@ -84,6 +84,8 @@ console.log('Netflix-Prüfliste: Zeile je Titel\n')
   pruefe('Pille: „fertig“ nur ohne offene Folgen', alleElemente(fertig).filter((el) => el.className === 'ak-folge ak-fertig' && el.kinder?.length).length === 2 && alleElemente(eine).filter((el) => el.className === 'ak-folge ak-fertig' && el.kinder?.length).length === 0)
   const erneut = bauen(abhaengigkeiten({ zustand: (st) => ({ zustand: st === 1 ? 'erneut' : 'melden' }) }).d, '1', { titel: 'Erneut', staffeln: [staffel(1, 3), staffel(2, 2)] })
   pruefe('erneut zu melden: eigene Marke mit ↻', alleElemente(erneut).some((el) => /ak-erneut/.test(el.className) && el.textContent === '↻ E1+2+3'))
+  const nurErneut = bauen(abhaengigkeiten({ zustand: (st) => ({ zustand: st === 1 ? 'erneut' : 'gemeldet' }) }).d, '1', { titel: 'Nur erneut', staffeln: [staffel(1, 3), staffel(2, 2)] })
+  pruefe('erneut zählt als offen: Pille nicht „fertig“, ✕ steht an genau dieser Staffel', alleElemente(nurErneut).filter((el) => el.className === 'ak-folge ak-fertig' && el.kinder?.length).length === 1 && mit(nurErneut, 'ak-staffel-weg').length === 1)
 }
 {
   const { d } = abhaengigkeiten()

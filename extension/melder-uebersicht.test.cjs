@@ -375,6 +375,13 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     pruefe('… und oben „nächste Übernahme: <Uhrzeit>“ (Minute 23 des Datenlaufs)', /^nächste Übernahme: (\d{1,2}\.\d{1,2}\. )?\d\d:23$/.test(String(lauf?.textContent)), lauf?.textContent)
     const folge = zeilenKlassen(einer.body)
     pruefe('Reihenfolge: offen, dann zurückgestellt, dann gemeldet', folge.length === 3 && !folge[0].includes('ak-zurueck') && !folge[0].includes('ak-abgehakt') && folge[1].includes('ak-zurueck') && folge[2].includes('ak-abgehakt'), folge)
+    /* Ein Klick auf den Titel der offenen Zeile merkt Auftrag und Tab dieses Fensters (die Zeile bekommt den Tab aus dem Melder). */
+    const offenerLink = alleElemente(suche(einer.body, 'ak-liste')).find((el) => el.className === 'ak-titel')
+    offenerLink.closest = () => offenerLink
+    vm.runInContext('akKlickVerteilen', vm.createContext(einer.umgebung))({ target: offenerLink })
+    for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r))
+    const geklickt = (await einer.umgebung.chrome.storage.local.get('zuletztGeoeffnet')).zuletztGeoeffnet
+    pruefe('Klick auf den Titel der Liste: merkt Kennung und Tab dieses Fensters', geklickt?.id === '70302573' && typeof geklickt?.tab === 'string' && geklickt.tab.length > 0, geklickt)
   }
   /* Ohne zurückgestellte Titel gibt es weder Filterknopf noch markierte Zeile. */
   {

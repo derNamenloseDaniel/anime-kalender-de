@@ -1507,6 +1507,8 @@ Ergebnis ist eine Rangfolge, die für jeden künftigen Disc-Termin gilt:
 **Praktische Folge:** Widerspricht aniSearch einem Termin, der aus Anime2You stammt und von
 Hand nachgezogen wurde, gewinnt unser Termin. Widerspricht ein **Shop**, wird nachgesehen.
 
+**Herstellershop vor Händler (29.11.2026, PR 5398):** Für Shin-chan Vol. 15 nannte der polyband-Shop den 16.10., Amazon den 20.11.; für Vol. 16 polyband den 27.11., die anime2you-Dezemberliste den 11.12. Disc-Termine eines Labels mit eigenem Shop (polyband anime) zuerst dort prüfen. Cloud-Sitzungen erreichen polyband und anime2you nicht (ENOTFOUND), solche Prüfungen laufen lokal.
+
 **Zwei Termine, keiner belegbar? Dann werden beide geführt** (Daniels Regel, 13.08.2026).
 Nicht heimlich einen wählen und den anderen in einer Fußnote verstecken: Wenn zwei Quellen
 verschiedene Tage nennen und sich keiner davon bestätigen lässt, bekommt der Leser beide —

@@ -9645,38 +9645,62 @@
   ],
   "auto-101291-adn": [
     {
+      "url": "https://gw.api.animationdigitalnetwork.com/show/1313",
+      "name": "ADN API",
+      "gesehenAm": "2026-11-29",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-28",
-      "sagt": "2026-12-05",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "sagt": "2026-12-05"
     }
   ],
   "auto-6547-adn": [
     {
+      "url": "https://gw.api.animationdigitalnetwork.com/show/1304",
+      "name": "ADN API",
+      "gesehenAm": "2026-11-29",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-28",
-      "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "sagt": "2026-12-10"
     }
   ],
   "auto-21685-adn": [
     {
-      "url": "https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-11-28",
-      "sagt": "2026-12-15",
+      "url": "https://gw.api.animationdigitalnetwork.com/show/1314",
+      "name": "ADN API",
+      "gesehenAm": "2026-11-29",
       "stand": "aktuell"
-    }
-  ],
-  "auto-6746-adn": [
+    },
     {
       "url": "https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-28",
-      "sagt": "2026-12-21",
+      "stand": "aktuell",
+      "sagt": "2026-12-15"
+    }
+  ],
+  "auto-6746-adn": [
+    {
+      "url": "https://gw.api.animationdigitalnetwork.com/show/1327",
+      "name": "ADN API",
+      "gesehenAm": "2026-11-29",
       "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-11-28",
+      "stand": "aktuell",
+      "sagt": "2026-12-21"
     }
   ],
   "auto-20807-adn": [

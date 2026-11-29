@@ -1,5 +1,5 @@
 kategorie: bugfix
-text: Willy Fog 2 und Iruka to Shounen mit Serien-Infos
+text: Willy Fog 2 und Delfin-Serie mit Serien-Infos
 untertitel: Bilder und Folgentitel von der passenden Serie
 wartetAuf: "Nächster TMDB-Lauf mit Bestandsbau zu diesem PR. Stand 29.11.2026: Willy Fog 2 Part 1/2 (10004442, 10004821) tragen den Film 134902/101433, Iruka to Shounen (11421) keine Kennung. Probe: in public/data/titles.json zeigen die drei Titel auf tv 71542 bzw. 7253. Ändert sich nichts, wird der Eintrag gelöscht."
 seit: '2026-11-29'

@@ -300,6 +300,23 @@ const neuerStand = (s, text) => {
   assert.equal(git(s.vm, 'branch', '--list', 'notbetrieb/*'), '', 'nichts zu sichern')
   assert.equal(readFileSync(join(s.home, 'notbetrieb', 'cache-ergaenzen.mjs'), 'utf8'), '// ergaenzen v1\n', 'Ergänzungsskript nachgezogen')
   assert.equal(git(s.vm, 'rev-parse', '--is-shallow-repository'), 'false', 'der Abgleich macht die Kopie nicht flach')
+  assert.equal(git(join(s.home, 'ak-origin.git'), 'rev-parse', '--is-shallow-repository'), 'true', 'das Bare-Repo holt flach, ohne die Historie zu schieben')
+  schreibe(join(s.vm, 'daten.txt'), 'drei\n')
+  git(s.vm, 'commit', '-q', '-am', 'Lauf-Commit')
+  git(s.vm, 'push', '-q', 'origin', 'main') // wie tools/commit-data.sh: ein Commit oben auf dem flachen Bare-Repo geht durch
+  assert.equal(git(s.vm, 'ls-remote', 'origin', 'main').split('\t')[0], git(s.vm, 'rev-parse', 'HEAD'))
+  rmSync(s.wurzel, { recursive: true, force: true })
+}
+{ // a2) eine vom alten flachen Abruf schon flache Kopie wird vervollständigt
+  const s = syncKulisse()
+  git(s.vm, 'fetch', '-q', '--depth=1', pathToFileURL(s.quelle).href, 'main')
+  assert.equal(git(s.vm, 'rev-parse', '--is-shallow-repository'), 'true', 'Ausgangslage flach')
+  neuerStand(s, 'zwei\n')
+  const r = sync(s)
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  assert.equal(git(s.vm, 'rev-parse', '--is-shallow-repository'), 'false', 'Kopie vollständig')
+  assert.equal(git(s.vm, 'rev-parse', 'HEAD'), git(s.quelle, 'rev-parse', 'HEAD'))
+  assert.equal(git(s.vm, 'rev-list', '--count', 'HEAD'), '2', 'volle Historie')
   rmSync(s.wurzel, { recursive: true, force: true })
 }
 { // b) Notlauf-Commit wird gesichert statt verworfen, Exit 10

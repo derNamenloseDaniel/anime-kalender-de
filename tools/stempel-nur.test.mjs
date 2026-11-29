@@ -1,0 +1,73 @@
+// Test für tools/stempel-nur.mjs mit verkleinerten Texten aus zwei echten Bestandsbau-Commits:
+// 119d89f13e (29.11.2026 10:18, nur Stempel) und 42144c8316 (08:22, dazu empfehlung.json pool 1518 → 1519).
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { aenderungNurStempel, nurStempel } from './stempel-nur.mjs'
+
+const meta = (zeit, titel = 2927) => `{\n  "generatedAt": "${zeit}",\n  "titleCount": ${titel}\n}\n`
+const eingabe = (a, b) => JSON.stringify({ stand: { 'crunchyroll-neu': a, 'tv-programm': b, motn: '2026-11-28T23:58:52.673Z' }, zurueck: [] }, null, 2)
+const gesund = (run, anzahl) => JSON.stringify({ vorfaelle: { lastOk: run, lastRun: run, lastCount: anzahl } }, null, 2)
+const zeile = (zeit, lauf, basis, titel, delta) => JSON.stringify({ zeitpunkt: zeit, lauf: 'Bestand', laufId: lauf, basis, titel, mitUrteil: 2354, delta })
+const NULL = { titel: 0, verweise: 0, mitUrteil: 0 }
+const vorfaelle = (zeit, namen) => `Stand: ${zeit} · ${namen.length} Vorfälle\n\n${namen.map((n) => `| ${zeit} | crunchyroll | ${n} |`).join('\n')}\n`
+
+test('echter Fall 119d89f13e: alle fünf Dateien nur Stempel', () => {
+  const r = nurStempel([
+    { pfad: 'public/data/meta.json', alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z') },
+    { pfad: 'public/data/eingabe-stand.json', alt: eingabe('2026-11-29T09:01:34.349Z', '2026-11-29T09:01:57.473Z'), neu: eingabe('2026-11-29T10:01:16.336Z', '2026-11-29T10:01:31.050Z') },
+    { pfad: 'data/source-health.json', alt: gesund('2026-11-29T09:09:46.666Z', 4), neu: gesund('2026-11-29T10:08:43.526Z', 4) },
+    { pfad: 'data/bestand-historie.jsonl', alt: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n`, neu: `${zeile('a', '1', 'x', 2927, { ...NULL, mitUrteil: 1 })}\n${zeile('b', '2', 'y', 2927, NULL)}\n` },
+    { pfad: 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', alt: vorfaelle('2026-11-29 09:01', ['G1', 'G2']), neu: vorfaelle('2026-11-29 10:01', ['G2', 'G1']) },
+  ])
+  assert.deepEqual(r, { ja: true, echt: [], anzahl: 5 })
+})
+
+test('echter Fall 42144c8316: eine echte Änderung (empfehlung.json) macht den Commit nötig', () => {
+  const r = nurStempel([
+    { pfad: 'public/data/meta.json', alt: meta('2026-11-29T07:11:29.451Z'), neu: meta('2026-11-29T08:13:33.068Z') },
+    { pfad: 'public/data/empfehlung.json', alt: '{"pool":1518}', neu: '{"pool":1519}' },
+  ])
+  assert.equal(r.ja, false)
+  assert.deepEqual(r.echt, ['public/data/empfehlung.json'])
+})
+
+test('meta.json: andere Zahl neben dem Stempel ist echt', () => {
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T09:10:19.333Z'), neu: meta('2026-11-29T10:09:15.090Z', 2928) }), false)
+})
+
+test('eingabe-stand.json: neuer Schlüssel ist echt, nur neue Zeiten sind Stempel', () => {
+  const alt = eingabe('2026-11-29T09:01:34.349Z', '2026-11-29T09:01:57.473Z')
+  const neu = JSON.parse(eingabe('2026-11-29T10:01:34.349Z', '2026-11-29T10:01:57.473Z'))
+  neu.stand.neu = '2026-11-29T10:01:57.473Z'
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/eingabe-stand.json', alt, neu: JSON.stringify(neu, null, 2) }), false)
+})
+
+test('source-health.json: lastCount ändert sich = echt, nur lastRun/lastOk = Stempel', () => {
+  const alt = gesund('2026-11-29T09:09:46.666Z', 4)
+  assert.equal(aenderungNurStempel({ pfad: 'data/source-health.json', alt, neu: gesund('2026-11-29T10:08:43.526Z', 5) }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'data/source-health.json', alt, neu: gesund('2026-11-29T10:08:43.526Z', 4) }), true)
+})
+
+test('bestand-historie.jsonl: neue Zahl, Delta ungleich null, geänderte alte Zeile oder keine neue Zeile = echt', () => {
+  const alt = `${zeile('a', '1', 'x', 2927, NULL)}\n`
+  const fall = (neu) => aenderungNurStempel({ pfad: 'data/bestand-historie.jsonl', alt, neu })
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, NULL)}\n`), true)
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2928, NULL)}\n`), false)
+  assert.equal(fall(`${alt}${zeile('b', '2', 'y', 2927, { ...NULL, titel: 1 })}\n`), false)
+  assert.equal(fall(`${zeile('a', '1', 'x', 2926, NULL)}\n${zeile('b', '2', 'y', 2927, NULL)}\n`), false)
+  assert.equal(fall(alt), false)
+})
+
+test('17-vorfaelle.md: ein neuer Vorfall ist echt', () => {
+  const pfad = 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'
+  assert.equal(aenderungNurStempel({ pfad, alt: vorfaelle('2026-11-29 09:01', ['G1']), neu: vorfaelle('2026-11-29 10:01', ['G1', 'G2']) }), false)
+})
+
+test('Zweifel ist echt: abruf-stempel.json (steuert den nächsten Abruf), neue Datei, gelöschte Datei, kaputtes JSON, leerer Commit', () => {
+  const t = '{"urteile":"2026-11-29T07:11:00.307Z"}'
+  assert.equal(aenderungNurStempel({ pfad: 'data/abruf-stempel.json', alt: t, neu: '{"urteile":"2026-11-29T13:11:00.307Z"}' }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: null, neu: meta('2026-11-29T10:09:15.090Z') }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: null }), false)
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: '{kaputt' }), false)
+  assert.equal(nurStempel([]).ja, false)
+})

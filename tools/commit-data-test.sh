@@ -137,7 +137,7 @@ szenario() {
   git init -q --bare -b main "$ORIGIN"
   git clone -q "$ORIGIN" "$d/start" 2>/dev/null
   mkdir -p "$d/start/tools" "$d/start/data"
-  for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs kind-mit-limit.mjs zug-aktiv.mjs; do
+  for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs kind-mit-limit.mjs zug-aktiv.mjs stempel-nur.mjs; do
     cp "$WURZEL/tools/$datei" "$d/start/tools/$datei"
   done
   # js-yaml für dub-belege-vereinen: ohne scheitert quellen_aufsetzen jetzt laut.
@@ -337,6 +337,7 @@ source "$WURZEL/tools/commit-data-test-quarantaene.sh"
 source "$WURZEL/tools/commit-data-test-verworfen.sh"
 source "$WURZEL/tools/commit-data-test-neuversuch.sh"
 source "$WURZEL/tools/commit-data-test-beleg.sh"
+source "$WURZEL/tools/commit-data-test-stempel.sh"
 
 echo "Gleichzeitige Läufe teilen sich keine festen Pfade (Wackeln unter Last, 14.10.2026)"
 pruefe "kein fester /tmp-Pfad in commit-data.sh" 0 "$(grep -c "/tmp/" "$WURZEL/tools/commit-data.sh" || true)"

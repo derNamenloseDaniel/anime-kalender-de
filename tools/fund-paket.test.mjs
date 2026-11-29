@@ -21,11 +21,11 @@ const sha = (t) => createHash('sha256').update(t).digest('hex')
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const sh = (cwd, befehl, env = {}) => {
-  const r = spawnSync('bash', ['-c', befehl], { cwd, encoding: 'utf8', env: { ...ohneCiToken(), ...env } })
+  const r = spawnSync('bash', ['-c', befehl], { cwd, encoding: 'utf8', timeout: 120000, env: { ...ohneCiToken(), ...env } })
   return { status: r.status, out: `${r.stdout}${r.stderr}` }
 }
 const tar = (cwd, ...args) => {
-  const r = spawnSync('tar', args, { cwd, encoding: 'utf8' })
+  const r = spawnSync('tar', args, { cwd, encoding: 'utf8', timeout: 30000 })
   return { status: r.status, out: r.stdout, err: r.stderr }
 }
 const git = 'git -c user.name=t -c user.email=t@t'

@@ -118,6 +118,9 @@ pruefe('Grenze: genau 28 Tage alt ist noch frisch, 29 nicht', reihenfolge(['mo5'
 pruefe('Crawl-delay aus der robots.txt (Gruppe *)', crawlDelaySekunden('User-agent: *\nCrawl-delay: 300\n', 'anime-kalender-de') === 300)
 pruefe('Crawl-delay einer fremden Gruppe zählt nicht', crawlDelaySekunden('User-agent: BadBot\nCrawl-delay: 900\n', 'anime-kalender-de') === undefined)
 pruefe('Crawl-delay: eigene Gruppe und *, das größte', crawlDelaySekunden('User-agent: *\nCrawl-delay: 300\n\nUser-agent: anime-kalender-de\nCrawl-delay: 600 # eigener\n', 'anime-kalender-de') === 600)
+pruefe('Crawl-delay: zwei Agent-Zeilen, die zweite trifft → die Gruppe gilt', crawlDelaySekunden('User-agent: BadBot\nUser-agent: anime-kalender-de\nCrawl-delay: 900\n', 'anime-kalender-de') === 900)
+pruefe('Crawl-delay: zwei Agent-Zeilen, nur die erste trifft → die Gruppe gilt', crawlDelaySekunden('User-agent: anime-kalender-de\nUser-agent: BadBot\nCrawl-delay: 900\n', 'anime-kalender-de') === 900)
+pruefe('Crawl-delay: eine neue Gruppe nach einer Regelzeile beginnt neu', crawlDelaySekunden('User-agent: anime-kalender-de\nCrawl-delay: 5\nUser-agent: Other\nCrawl-delay: 900\n', 'anime-kalender-de') === 5)
 pruefe('Crawl-delay ohne Zahl: ignoriert', crawlDelaySekunden('User-agent: *\nCrawl-delay: bald\nCrawl-delay:\n', 'anime-kalender-de') === undefined)
 
 /* Abrufe: Reihenfolge von Pause und Abruf, Gruppen, Sperre */
@@ -137,6 +140,13 @@ function kulisse(opt: { status?: (gruppe: string[]) => number; robots?: { status
   const k = kulisse()
   const lauf = await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
   pruefe('Pausen: mindestens 300 s (robots.txt ohne Crawl-delay)', k.pausen.length === 2 && k.pausen.every((ms) => ms === ABSTAND_MS) && lauf.abstandMs === ABSTAND_MS, k.pausen)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /suche/\n' } })
+  const lauf = await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
+  pruefe('robots.txt ohne Crawl-delay: Pausen 300 s', k.pausen.every((ms) => ms === ABSTAND_MS) && lauf.abstandMs === ABSTAND_MS, k.pausen)
+  const gesperrt = await holeFreenetItems(['mo1'], kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /\n' } }).abruf, heute, () => {}, () => {})
+  pruefe('robots sperrt: Lauf endet vor der Pause, Abstand bleibt 300 s', gesperrt.abrufe === 0 && gesperrt.abstandMs === ABSTAND_MS, gesperrt)
 }
 {
   const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nCrawl-delay: 600\n' } })

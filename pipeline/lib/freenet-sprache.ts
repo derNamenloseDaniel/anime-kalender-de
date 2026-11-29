@@ -12,7 +12,7 @@ export type FreenetSprache = 'de' | 'offen'
 export type FreenetBefund = { sprache: FreenetSprache; am: string; sprachen: string[] }
 export type FreenetDatei = { geholtAm?: string; items: Record<string, FreenetBefund> }
 
-export const istFreenetWeg = (w: WatchLink): boolean => /^freenet meinvod$/i.test(w.name)
+export const istFreenetWeg = (w: Pick<WatchLink, 'name'>): boolean => /^freenet meinvod$/i.test(w.name)
 
 /** `…/aura-koga-maryuins-last-war-mo43752638` → `mo43752638`; Serien (`se…`) und fremde Adressen: undefined. */
 export function freenetFilmKennung(url: string): string | undefined {

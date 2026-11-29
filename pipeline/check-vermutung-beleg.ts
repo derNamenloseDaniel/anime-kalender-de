@@ -5,7 +5,7 @@
  */
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { schreibeKatalogRelease } from '../shared/katalog-release.ts'
-import { loeseFolgenzahlAnnahmen, urteilFolgenzahl, urteilKatalog, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
+import { loeseFolgenzahlAnnahmen, urteilFolgenzahl, urteilKatalog, urteilSchwesterShop, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
 import { katalogBelege, katalogBelegFehler, ladeKatalogBelegEintraege, katalogBeobachtungen } from './lib/katalog-belege.ts'
 
 let verletzt = 0
@@ -39,6 +39,8 @@ console.log('\nAngenommene Folgenzahl:')
 const s = (o: Partial<Release['schedule']>): Release['schedule'] => ({ firstEpisodeDate: START, episodeCount: 12, episodeCountAssumed: true, ...o }) as Release['schedule']
 pruefe('letzte Folge beobachtet und belegtes Ende auf ihrem Tag → belegt', urteilFolgenzahl(s({ observed: { 12: '2026-12-10' }, lastEpisodeDate: '2026-12-10' })) === 'belegt')
 pruefe('Gegenfall: letzte Folge beobachtet, Ende nicht belegt → bleibt', urteilFolgenzahl(s({ observed: { 12: '2026-12-10' } })) === 'bleibt')
+pruefe('Schwester-Shop-Marker: Katalogbefund Deutsch → belegt', urteilSchwesterShop('de') === 'belegt')
+pruefe('Gegenfall: Katalogbefund „offen“ oder keiner → Marker bleibt', urteilSchwesterShop('offen') === 'bleibt' && urteilSchwesterShop(undefined) === 'bleibt')
 pruefe('Gegenfall: nur eine frühere Folge beobachtet → bleibt', urteilFolgenzahl(s({ observed: { 5: '2026-11-01' }, lastEpisodeDate: '2026-12-10' })) === 'bleibt')
 pruefe('Beobachtung über der Zahl widerlegt die Annahme', urteilFolgenzahl(s({ observed: { 13: '2026-12-17' } })) === 'widerlegt')
 {

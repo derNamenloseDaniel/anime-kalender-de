@@ -26,7 +26,7 @@ type Titelliste = { watchLinks?: Weg[] }[]
 function aktuelleKennungen(): string[] {
   const roh = readJson<{ titles: Titelliste } | Titelliste>('public/data/titles.json', [])
   const titel = Array.isArray(roh) ? roh : roh.titles
-  const alle = titel.flatMap((t) => (t.watchLinks ?? []).filter((w) => istFreenetWeg({ ...w, kind: 'stream' })).map((w) => freenetFilmKennung(w.url)))
+  const alle = titel.flatMap((t) => (t.watchLinks ?? []).filter((w) => istFreenetWeg(w)).map((w) => freenetFilmKennung(w.url)))
   return [...new Set(alle.filter((k): k is string => !!k))]
 }
 

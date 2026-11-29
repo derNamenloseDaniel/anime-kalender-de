@@ -29,7 +29,17 @@ const mitBefund = film(900001, 'https://freenet-video.meinvod.de/aura-koga-maryu
 const mehrfolgig = film(900002, 'https://freenet-video.meinvod.de/ein-film-mo900002', 3)
 const ohneBefund = film(900003, 'https://freenet-video.meinvod.de/anderer-film-mo900003')
 const offen = film(900004, 'https://freenet-video.meinvod.de/nur-japanisch-mo900004')
-kennzeichneFreenetLautSchwester(new Map([[900001, mitBefund], [900002, mehrfolgig], [900003, ohneBefund], [900004, offen]]))
+const zeilen: string[] = []
+const echt = console.log
+console.log = (...a: unknown[]) => { zeilen.push(a.join(' ')) }
+try {
+  kennzeichneFreenetLautSchwester(new Map([[900001, mitBefund], [900002, mehrfolgig], [900003, ohneBefund], [900004, offen]]))
+} finally {
+  console.log = echt
+}
+pruefe('Bau-Log: Zahl der belegten Filme', zeilen.some((z) => z.includes('freenet-Filme: 1 mit Deutsch aus dem Katalog belegt')), zeilen)
+pruefe('Bau-Log: mehrfolgige Titel mit Titel-ID und Kennung', zeilen.some((z) => z.includes('mehr als eine Folge') && z.includes('Anime 900002 (mo900002)')), zeilen)
+pruefe('Bau-Log: Zahl der gekennzeichneten Wege (ohne Befund und „offen“)', zeilen.some((z) => z.includes('2 freenet-Wege')), zeilen)
 
 pruefe('Befund Deutsch: dubRanges, keine Schwester-Shop-Ableitung', JSON.stringify(mitBefund.watchLinks![0].dubRanges) === JSON.stringify([{ from: 1, to: 1, dub: true }]) && !mitBefund.watchLinks![0].dubAbgeleitet, mitBefund.watchLinks![0])
 pruefe('Befund Deutsch an Titel mit 3 Folgen: kein dubRanges, aber auch kein Marker (Befund sperrt ihn)', !mehrfolgig.watchLinks![0].dubRanges && !mehrfolgig.watchLinks![0].dubAbgeleitet, mehrfolgig.watchLinks![0])

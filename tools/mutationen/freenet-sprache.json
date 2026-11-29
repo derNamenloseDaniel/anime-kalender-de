@@ -1,58 +1,5 @@
 [
  {
-  "name": "Kontrolle (unmutiert, muss grün bleiben)",
-  "aenderungen": [],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:10 Argumente getauscht setzeFreenetSprache",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "setzeFreenetSprache(titles.values(), readJson<FreenetDatei>('data/freenet-sprache.json', { items: {} }))",
-    "ersetze": "setzeFreenetSprache(readJson<FreenetDatei>('data/freenet-sprache.json', { items: {} }), titles.values())",
-    "zeile": 10
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:10 Parameter am Aufrufort entfernt setzeFreenetSprache (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "setzeFreenetSprache(titles.values(), readJson<FreenetDatei>('data/freenet-sprache.json', { items: {} }))",
-    "ersetze": "setzeFreenetSprache(readJson<FreenetDatei>('data/freenet-sprache.json', { items: {} }))",
-    "zeile": 10
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
-  ]
- },
- {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:10 Parameter am Aufrufort entfernt setzeFreenetSprache (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "setzeFreenetSprache(titles.values(), readJson<FreenetDatei>('data/freenet-sprache.json', { items: {} }))",
-    "ersetze": "setzeFreenetSprache(titles.values())",
-    "zeile": 10
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
-  ]
- },
- {
   "name": "pipeline/bau/11-8-schwester-shop.ts:10 Argumente getauscht readJson",
   "aenderungen": [
    {
@@ -63,8 +10,8 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
@@ -78,8 +25,8 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
@@ -93,8 +40,8 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
@@ -108,53 +55,53 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:11 || → &&",
+  "name": "pipeline/bau/11-8-schwester-shop.ts:11 Argumente getauscht setzeFreenetSprache",
   "aenderungen": [
    {
     "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "eigene.de || eigene.ohneDeutsch",
-    "ersetze": "eigene.de && eigene.ohneDeutsch",
+    "suche": "setzeFreenetSprache(titles.values(), datei)",
+    "ersetze": "setzeFreenetSprache(datei, titles.values())",
     "zeile": 11
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:11 Aufruf entfernt",
+  "name": "pipeline/bau/11-8-schwester-shop.ts:11 Parameter am Aufrufort entfernt setzeFreenetSprache (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "log(`freenet-Filme: ${eigene.de} mit Deutsch, ${eigene.ohneDeutsch} ohne Deutsch aus dem Katalog belegt`)",
-    "ersetze": "void 0",
+    "suche": "setzeFreenetSprache(titles.values(), datei)",
+    "ersetze": "setzeFreenetSprache(datei)",
     "zeile": 11
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
-  "name": "pipeline/bau/11-8-schwester-shop.ts:11 Parameter am Aufrufort entfernt log (1. von 1)",
+  "name": "pipeline/bau/11-8-schwester-shop.ts:11 Parameter am Aufrufort entfernt setzeFreenetSprache (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "log(`freenet-Filme: ${eigene.de} mit Deutsch, ${eigene.ohneDeutsch} ohne Deutsch aus dem Katalog belegt`)",
-    "ersetze": "log()",
+    "suche": "setzeFreenetSprache(titles.values(), datei)",
+    "ersetze": "setzeFreenetSprache(titles.values())",
     "zeile": 11
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
@@ -162,14 +109,14 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "log(`freenet-Filme mit Befund, aber offen: ${eigene.mehrfolgig} an Titeln mit mehr als einer Folge`)",
+    "suche": "log(`freenet-Filme: ${eigene.de} mit Deutsch aus dem Katalog belegt`)",
     "ersetze": "void 0",
     "zeile": 12
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
@@ -177,315 +124,1798 @@
   "aenderungen": [
    {
     "datei": "pipeline/bau/11-8-schwester-shop.ts",
-    "suche": "log(`freenet-Filme mit Befund, aber offen: ${eigene.mehrfolgig} an Titeln mit mehr als einer Folge`)",
+    "suche": "log(`freenet-Filme: ${eigene.de} mit Deutsch aus dem Katalog belegt`)",
     "ersetze": "log()",
     "zeile": 12
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache-bau.ts",
-   "npx tsx pipeline/check-schwester-shop.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:14 Parameter am Aufrufort entfernt /^freenet meinvod$/i.test (1. von 1)",
+  "name": "pipeline/bau/11-8-schwester-shop.ts:13 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "log(`freenet-Filme mit Befund, aber offen (mehr als eine Folge, Marker abgelöst): ${eigene.mehrfolgig.join(', ')}`)",
+    "ersetze": "void 0",
+    "zeile": 13
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:13 Parameter am Aufrufort entfernt log (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "log(`freenet-Filme mit Befund, aber offen (mehr als eine Folge, Marker abgelöst): ${eigene.mehrfolgig.join(', ')}`)",
+    "ersetze": "log()",
+    "zeile": 13
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:13 Parameter am Aufrufort entfernt eigene.mehrfolgig.join (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "eigene.mehrfolgig.join(', ')",
+    "ersetze": "eigene.mehrfolgig.join()",
+    "zeile": 13
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Argumente getauscht kennzeichneFreenet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "kennzeichneFreenet(t.watchLinks ?? [], (w) => freenetUrteil(w, datei))",
+    "ersetze": "kennzeichneFreenet((w) => freenetUrteil(w, datei), t.watchLinks ?? [])",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Parameter am Aufrufort entfernt kennzeichneFreenet (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "kennzeichneFreenet(t.watchLinks ?? [], (w) => freenetUrteil(w, datei))",
+    "ersetze": "kennzeichneFreenet((w) => freenetUrteil(w, datei))",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Parameter am Aufrufort entfernt kennzeichneFreenet (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "kennzeichneFreenet(t.watchLinks ?? [], (w) => freenetUrteil(w, datei))",
+    "ersetze": "kennzeichneFreenet(t.watchLinks ?? [])",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Argumente getauscht freenetUrteil",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei, w)",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Parameter am Aufrufort entfernt freenetUrteil (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei)",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:15 Parameter am Aufrufort entfernt freenetUrteil (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(w)",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "brichAbBeiWiderspruch(schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)), 'freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.')",
+    "ersetze": "void 0",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Argumente getauscht brichAbBeiWiderspruch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "brichAbBeiWiderspruch(schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)), 'freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.')",
+    "ersetze": "brichAbBeiWiderspruch('freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.', schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)))",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt brichAbBeiWiderspruch (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "brichAbBeiWiderspruch(schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)), 'freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.')",
+    "ersetze": "brichAbBeiWiderspruch('freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.')",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt brichAbBeiWiderspruch (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "brichAbBeiWiderspruch(schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)), 'freenet-Wege mit unzulässiger Schwester-Shop-Kennzeichnung — nichts geschrieben.')",
+    "ersetze": "brichAbBeiWiderspruch(schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei)))",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Argumente getauscht schwesterFehler",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei))",
+    "ersetze": "schwesterFehler((w) => freenetUrteil(w, datei), titles.values())",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt schwesterFehler (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei))",
+    "ersetze": "schwesterFehler((w) => freenetUrteil(w, datei))",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt schwesterFehler (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "schwesterFehler(titles.values(), (w) => freenetUrteil(w, datei))",
+    "ersetze": "schwesterFehler(titles.values())",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Argumente getauscht freenetUrteil",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei, w)",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt freenetUrteil (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei)",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt freenetUrteil (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/11-8-schwester-shop.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(w)",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:15 Zahl 30000 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "30_000",
+    "ersetze": "0",
+    "zeile": 15
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:17 Zahl 2000 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "2000",
+    "ersetze": "0",
+    "zeile": 17
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:27 Argumente getauscht readJson",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<{ titles: Titelliste } | Titelliste>('public/data/titles.json', [])",
+    "ersetze": "readJson<{ titles: Titelliste } | Titelliste>([], 'public/data/titles.json')",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:27 Parameter am Aufrufort entfernt readJson (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<{ titles: Titelliste } | Titelliste>('public/data/titles.json', [])",
+    "ersetze": "readJson<{ titles: Titelliste } | Titelliste>([])",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:27 Parameter am Aufrufort entfernt readJson (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<{ titles: Titelliste } | Titelliste>('public/data/titles.json', [])",
+    "ersetze": "readJson<{ titles: Titelliste } | Titelliste>('public/data/titles.json')",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:28 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Array.isArray(roh) ? roh : roh.titles",
+    "ersetze": "Array.isArray(roh) ? roh.titles : roh",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:28 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Array.isArray(roh)",
+    "ersetze": "Array.isArray()",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:29 Parameter am Aufrufort entfernt freenetFilmKennung (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "freenetFilmKennung(w.url)",
+    "ersetze": "freenetFilmKennung()",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:30 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "return [...new Set(alle.filter((k): k is string => !!k))]",
+    "ersetze": "{ if (false) return [...new Set(alle.filter((k): k is string => !!k))] }",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:30 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "new Set(alle.filter((k): k is string => !!k))",
+    "ersetze": "new Set()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:30 Parameter am Aufrufort entfernt alle.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "alle.filter((k): k is string => !!k)",
+    "ersetze": "alle.filter()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:36 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "warn('freenet-Sprache: nur in GitHub Actions, nie von diesem Rechner')",
+    "ersetze": "void 0",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:36 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "warn('freenet-Sprache: nur in GitHub Actions, nie von diesem Rechner')",
+    "ersetze": "warn()",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:37 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "return 1",
+    "ersetze": "{ if (false) return 1 }",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:37 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:42 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "warn('freenet-Sprache: keine freenet-Filmkennungen in public/data/titles.json (fehlt oder leer) — nichts geschrieben, die Befunde bleiben')",
+    "ersetze": "void 0",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:42 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "warn('freenet-Sprache: keine freenet-Filmkennungen in public/data/titles.json (fehlt oder leer) — nichts geschrieben, die Befunde bleiben')",
+    "ersetze": "warn()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:43 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "return 1",
+    "ersetze": "{ if (false) return 1 }",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:43 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:45 Argumente getauscht readJson",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<FreenetDatei>(ZIEL, { items: {} })",
+    "ersetze": "readJson<FreenetDatei>({ items: {} }, ZIEL)",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:45 Parameter am Aufrufort entfernt readJson (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<FreenetDatei>(ZIEL, { items: {} })",
+    "ersetze": "readJson<FreenetDatei>({ items: {} })",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:45 Parameter am Aufrufort entfernt readJson (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "readJson<FreenetDatei>(ZIEL, { items: {} })",
+    "ersetze": "readJson<FreenetDatei>(ZIEL)",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:45 Objekt-Eigenschaft entfernt items",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "items: {}",
+    "ersetze": "...{}",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:46 Argumente getauscht reihenfolge",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "reihenfolge(aktuell, datei, heute)",
+    "ersetze": "reihenfolge(datei, aktuell, heute)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:46 Parameter am Aufrufort entfernt reihenfolge (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "reihenfolge(aktuell, datei, heute)",
+    "ersetze": "reihenfolge(datei, heute)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:46 Parameter am Aufrufort entfernt reihenfolge (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "reihenfolge(aktuell, datei, heute)",
+    "ersetze": "reihenfolge(aktuell, heute)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:46 Parameter am Aufrufort entfernt reihenfolge (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "reihenfolge(aktuell, datei, heute)",
+    "ersetze": "reihenfolge(aktuell, datei)",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:49 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "datei.items = Object.fromEntries(Object.entries(datei.items).filter(([k]) => aktuell.includes(k)))",
+    "ersetze": "{ if (false) datei.items = Object.fromEntries(Object.entries(datei.items).filter(([k]) => aktuell.includes(k))) }",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:49 Parameter am Aufrufort entfernt Object.fromEntries (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.fromEntries(Object.entries(datei.items).filter(([k]) => aktuell.includes(k)))",
+    "ersetze": "Object.fromEntries()",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:49 Parameter am Aufrufort entfernt Object.entries(datei.items).filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.entries(datei.items).filter(([k]) => aktuell.includes(k))",
+    "ersetze": "Object.entries(datei.items).filter()",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:49 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.entries(datei.items)",
+    "ersetze": "Object.entries()",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:49 Parameter am Aufrufort entfernt aktuell.includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "aktuell.includes(k)",
+    "ersetze": "aktuell.includes()",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:50 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "datei.geholtAm = heute",
+    "ersetze": "{ if (false) datei.geholtAm = heute }",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:51 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "writeJson(ZIEL, datei, true)",
+    "ersetze": "void 0",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:51 Argumente getauscht writeJson",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "writeJson(ZIEL, datei, true)",
+    "ersetze": "writeJson(datei, ZIEL, true)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:51 Parameter am Aufrufort entfernt writeJson (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "writeJson(ZIEL, datei, true)",
+    "ersetze": "writeJson(datei, true)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:51 Parameter am Aufrufort entfernt writeJson (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "writeJson(ZIEL, datei, true)",
+    "ersetze": "writeJson(ZIEL, true)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:51 Parameter am Aufrufort entfernt writeJson (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "writeJson(ZIEL, datei, true)",
+    "ersetze": "writeJson(ZIEL, datei)",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Argumente getauscht holeFreenetItems",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    }, dran,\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Parameter am Aufrufort entfernt holeFreenetItems (1. von 5)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Parameter am Aufrufort entfernt holeFreenetItems (2. von 5)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    dran,\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Parameter am Aufrufort entfernt holeFreenetItems (3. von 5)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Parameter am Aufrufort entfernt holeFreenetItems (4. von 5)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:53 Parameter am Aufrufort entfernt holeFreenetItems (5. von 5)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n    (b) => {\n      Object.assign(datei.items, b)\n      speichere()\n    },\n  )",
+    "ersetze": "holeFreenetItems(\n    dran,\n    {\n      holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      },\n      holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }),\n      pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS),\n    },\n    heute,\n    warn,\n  )",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:56 Objekt-Eigenschaft entfernt holeRobots",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeRobots: async () => {\n        const a = await umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })\n        return { status: a.status, text: await a.text() }\n      }",
+    "ersetze": "...{}",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Argumente getauscht umgebung.fetch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch({ headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) }, `${HOST}/robots.txt`)",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Parameter am Aufrufort entfernt umgebung.fetch (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch({ headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Parameter am Aufrufort entfernt umgebung.fetch (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch(`${HOST}/robots.txt`)",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Objekt-Eigenschaft entfernt headers",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "headers: { 'user-agent': UA }",
+    "ersetze": "...{}",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Objekt-Eigenschaft entfernt 'user-agent'",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "'user-agent': UA",
+    "ersetze": "...{}",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Objekt-Eigenschaft entfernt signal",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "signal: AbortSignal.timeout(ABRUF_MS)",
+    "ersetze": "...{}",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:57 Parameter am Aufrufort entfernt AbortSignal.timeout (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "AbortSignal.timeout(ABRUF_MS)",
+    "ersetze": "AbortSignal.timeout()",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:58 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "return { status: a.status, text: await a.text() }",
+    "ersetze": "{ if (false) return { status: a.status, text: await a.text() } }",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:58 Objekt-Eigenschaft entfernt status",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "status: a.status",
+    "ersetze": "...{}",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:58 Objekt-Eigenschaft entfernt text",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "text: await a.text()",
+    "ersetze": "...{}",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt holeItems",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "holeItems: (k) => umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Argumente getauscht umgebung.fetch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch({ headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) }, `${HOST}/ajax/GetItem.json?id=${k.join(',')}`)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Parameter am Aufrufort entfernt umgebung.fetch (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch({ headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Parameter am Aufrufort entfernt umgebung.fetch (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(ABRUF_MS) })",
+    "ersetze": "umgebung.fetch(`${HOST}/ajax/GetItem.json?id=${k.join(',')}`)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Parameter am Aufrufort entfernt k.join (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "k.join(',')",
+    "ersetze": "k.join()",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt headers",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "headers: { 'user-agent': UA, accept: 'application/json' }",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt 'user-agent'",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "'user-agent': UA",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt accept",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "accept: 'application/json'",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt signal",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "signal: AbortSignal.timeout(ABRUF_MS)",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:60 Parameter am Aufrufort entfernt AbortSignal.timeout (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "AbortSignal.timeout(ABRUF_MS)",
+    "ersetze": "AbortSignal.timeout()",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:61 Objekt-Eigenschaft entfernt pause",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "pause: (ms) => umgebung.sleep(ms + ZUSCHLAG_MS)",
+    "ersetze": "...{}",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:61 Parameter am Aufrufort entfernt umgebung.sleep (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "umgebung.sleep(ms + ZUSCHLAG_MS)",
+    "ersetze": "umgebung.sleep()",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:66 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.assign(datei.items, b)",
+    "ersetze": "void 0",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:66 Argumente getauscht Object.assign",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.assign(datei.items, b)",
+    "ersetze": "Object.assign(b, datei.items)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:66 Parameter am Aufrufort entfernt Object.assign (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.assign(datei.items, b)",
+    "ersetze": "Object.assign(b)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:66 Parameter am Aufrufort entfernt Object.assign (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.assign(datei.items, b)",
+    "ersetze": "Object.assign(datei.items)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:67 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "speichere()",
+    "ersetze": "void 0",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:70 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "speichere()",
+    "ersetze": "void 0",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:71 Parameter am Aufrufort entfernt Object.values(datei.items).filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.values(datei.items).filter((e) => e.sprache === s)",
+    "ersetze": "Object.values(datei.items).filter()",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:71 Parameter am Aufrufort entfernt Object.values (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "Object.values(datei.items)",
+    "ersetze": "Object.values()",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:71 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "e.sprache === s",
+    "ersetze": "e.sprache !== s",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:72 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "log(`freenet-Sprache: ${aktuell.length} Filmkennungen, ${dran.length} dran, ${lauf.abrufe} Abrufe, ${lauf.gelesen} gelesen${lauf.pausiert ? ' (pausiert wegen 403/429)' : ''}; de ${zahl('de')}, offen ${zahl('offen')}`)",
+    "ersetze": "void 0",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:72 Parameter am Aufrufort entfernt log (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "log(`freenet-Sprache: ${aktuell.length} Filmkennungen, ${dran.length} dran, ${lauf.abrufe} Abrufe, ${lauf.gelesen} gelesen${lauf.pausiert ? ' (pausiert wegen 403/429)' : ''}; de ${zahl('de')}, offen ${zahl('offen')}`)",
+    "ersetze": "log()",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:72 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "lauf.pausiert ? ' (pausiert wegen 403/429)' : ''",
+    "ersetze": "lauf.pausiert ? '' : ' (pausiert wegen 403/429)'",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:72 Parameter am Aufrufort entfernt zahl (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "zahl('de')",
+    "ersetze": "zahl()",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:72 Parameter am Aufrufort entfernt zahl (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "zahl('offen')",
+    "ersetze": "zahl()",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:73 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "return 0",
+    "ersetze": "{ if (false) return 0 }",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:73 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt process.argv[1]?.replace(/\\\\/g, '/').endsWith (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "process.argv[1]?.replace(/\\\\/g, '/').endsWith('fetch-freenet-sprache.ts')",
+    "ersetze": "process.argv[1]?.replace(/\\\\/g, '/').endsWith()",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Argumente getauscht process.argv[1]?.replace",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "process.argv[1]?.replace(/\\\\/g, '/')",
+    "ersetze": "process.argv[1]?.replace('/', /\\\\/g)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt process.argv[1]?.replace (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "process.argv[1]?.replace(/\\\\/g, '/')",
+    "ersetze": "process.argv[1]?.replace('/')",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt process.argv[1]?.replace (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "process.argv[1]?.replace(/\\\\/g, '/')",
+    "ersetze": "process.argv[1]?.replace(/\\\\/g)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt main (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "main({ fetch, sleep, inActions: !!process.env.GITHUB_ACTIONS })",
+    "ersetze": "main()",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Objekt-Eigenschaft entfernt fetch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "fetch",
+    "ersetze": "...{}",
+    "zeile": 76,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Objekt-Eigenschaft entfernt sleep",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "sleep",
+    "ersetze": "...{}",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/fetch-freenet-sprache.ts:76 Objekt-Eigenschaft entfernt inActions",
+  "aenderungen": [
+   {
+    "datei": "pipeline/fetch-freenet-sprache.ts",
+    "suche": "inActions: !!process.env.GITHUB_ACTIONS",
+    "ersetze": "...{}",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:15 Parameter am Aufrufort entfernt /^freenet meinvod$/i.test (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "/^freenet meinvod$/i.test(w.name)",
     "ersetze": "/^freenet meinvod$/i.test()",
-    "zeile": 14
+    "zeile": 15
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Anweisung → if (false)",
+  "name": "pipeline/lib/freenet-sprache.ts:19 Parameter am Aufrufort entfernt URL.canParse (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "URL.canParse(url)",
+    "ersetze": "URL.canParse()",
+    "zeile": 19
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:20 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "return /-(mo\\d+)$/.exec(new URL(url).pathname.replace(/\\/$/, ''))?.[1]",
     "ersetze": "{ if (false) return /-(mo\\d+)$/.exec(new URL(url).pathname.replace(/\\/$/, ''))?.[1] }",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Parameter am Aufrufort entfernt /-(mo\\d+)$/.exec (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Parameter am Aufrufort entfernt /-(mo\\d+)$/.exec (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "/-(mo\\d+)$/.exec(new URL(url).pathname.replace(/\\/$/, ''))",
     "ersetze": "/-(mo\\d+)$/.exec()",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Argumente getauscht new URL(url).pathname.replace",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Argumente getauscht new URL(url).pathname.replace",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "new URL(url).pathname.replace(/\\/$/, '')",
     "ersetze": "new URL(url).pathname.replace('', /\\/$/)",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Parameter am Aufrufort entfernt new URL(url).pathname.replace (1. von 2)",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Parameter am Aufrufort entfernt new URL(url).pathname.replace (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "new URL(url).pathname.replace(/\\/$/, '')",
     "ersetze": "new URL(url).pathname.replace('')",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Parameter am Aufrufort entfernt new URL(url).pathname.replace (2. von 2)",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Parameter am Aufrufort entfernt new URL(url).pathname.replace (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "new URL(url).pathname.replace(/\\/$/, '')",
     "ersetze": "new URL(url).pathname.replace(/\\/$/)",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Parameter am Aufrufort entfernt URL (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Parameter am Aufrufort entfernt URL (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "new URL(url)",
     "ersetze": "new URL()",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:19 Zahl 1 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:20 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:21 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "return undefined",
-    "ersetze": "{ if (false) return undefined }",
-    "zeile": 21
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:27 ?: Zweige vertauscht",
+  "name": "pipeline/lib/freenet-sprache.ts:28 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "Array.isArray(item.languages) ? item.languages.filter((s): s is string => typeof s === 'string' && s.trim() !== '') : []",
     "ersetze": "Array.isArray(item.languages) ? [] : item.languages.filter((s): s is string => typeof s === 'string' && s.trim() !== '')",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:27 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:28 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "Array.isArray(item.languages)",
     "ersetze": "Array.isArray()",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:27 Parameter am Aufrufort entfernt item.languages.filter (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:28 Parameter am Aufrufort entfernt item.languages.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "item.languages.filter((s): s is string => typeof s === 'string' && s.trim() !== '')",
     "ersetze": "item.languages.filter()",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:27 && → ||",
+  "name": "pipeline/lib/freenet-sprache.ts:28 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "typeof s === 'string' && s.trim() !== ''",
     "ersetze": "typeof s === 'string' || s.trim() !== ''",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:27 === → !==",
+  "name": "pipeline/lib/freenet-sprache.ts:28 === → !==",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "typeof s === 'string'",
     "ersetze": "typeof s !== 'string'",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:27 !== → ===",
+  "name": "pipeline/lib/freenet-sprache.ts:28 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "s.trim() !== ''",
     "ersetze": "s.trim() === ''",
-    "zeile": 27
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:28 Parameter am Aufrufort entfernt sprachen.some (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprachen.some((s) => /^deutsch$/i.test(s.trim()))",
-    "ersetze": "sprachen.some()",
     "zeile": 28
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:28 Parameter am Aufrufort entfernt /^deutsch$/i.test (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "/^deutsch$/i.test(s.trim())",
-    "ersetze": "/^deutsch$/i.test()",
-    "zeile": 28
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:28 Objekt-Eigenschaft entfernt sprache",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprache: 'de'",
-    "ersetze": "...{}",
-    "zeile": 28
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:28 Objekt-Eigenschaft entfernt sprachen",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprachen",
-    "ersetze": "...{}",
-    "zeile": 28,
-    "nr": 2
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:29 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprachen.length && !sprachen.some((s) => /deutsch/i.test(s))",
-    "ersetze": "sprachen.length || !sprachen.some((s) => /deutsch/i.test(s))",
-    "zeile": 29
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -493,29 +1923,27 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprachen.some((s) => /deutsch/i.test(s))",
+    "suche": "sprachen.some((s) => /^deutsch$/i.test(s.trim()))",
     "ersetze": "sprachen.some()",
     "zeile": 29
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:29 Parameter am Aufrufort entfernt /deutsch/i.test (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:29 Parameter am Aufrufort entfernt /^deutsch$/i.test (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "/deutsch/i.test(s)",
-    "ersetze": "/deutsch/i.test()",
+    "suche": "/^deutsch$/i.test(s.trim())",
+    "ersetze": "/^deutsch$/i.test()",
     "zeile": 29
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -523,14 +1951,13 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "sprache: 'ohne-deutsch'",
+    "suche": "sprache: 'de'",
     "ersetze": "...{}",
     "zeile": 29
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -541,12 +1968,11 @@
     "suche": "sprachen",
     "ersetze": "...{}",
     "zeile": 29,
-    "nr": 3
+    "nr": 2
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -560,8 +1986,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -575,8 +2000,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -590,188 +2014,105 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:37 || → &&",
+  "name": "pipeline/lib/freenet-sprache.ts:40 || → &&",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "!antwort || antwort.Status?.Code !== 0 || !Array.isArray(antwort.items)",
     "ersetze": "!antwort || antwort.Status?.Code !== 0 && !Array.isArray(antwort.items)",
-    "zeile": 37
+    "zeile": 40
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:37 || → &&",
+  "name": "pipeline/lib/freenet-sprache.ts:40 || → &&",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "!antwort || antwort.Status?.Code !== 0",
     "ersetze": "!antwort && antwort.Status?.Code !== 0",
-    "zeile": 37
+    "zeile": 40
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:37 !== → ===",
+  "name": "pipeline/lib/freenet-sprache.ts:40 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "antwort.Status?.Code !== 0",
     "ersetze": "antwort.Status?.Code === 0",
-    "zeile": 37
+    "zeile": 40
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:37 Zahl 0 → 1",
+  "name": "pipeline/lib/freenet-sprache.ts:40 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 37
+    "zeile": 40
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:37 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:40 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "Array.isArray(antwort.items)",
     "ersetze": "Array.isArray()",
-    "zeile": 37
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:39 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "typeof item?.id !== 'string' || !angefragt.includes(item.id)",
-    "ersetze": "typeof item?.id !== 'string' && !angefragt.includes(item.id)",
-    "zeile": 39
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:39 !== → ===",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "typeof item?.id !== 'string'",
-    "ersetze": "typeof item?.id === 'string'",
-    "zeile": 39
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:39 Parameter am Aufrufort entfernt angefragt.includes (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "angefragt.includes(item.id)",
-    "ersetze": "angefragt.includes()",
-    "zeile": 39
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:40 Parameter am Aufrufort entfernt spracheAusItem (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "spracheAusItem(item)",
-    "ersetze": "spracheAusItem()",
     "zeile": 40
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:41 !== → ===",
+  "name": "pipeline/lib/freenet-sprache.ts:42 Parameter am Aufrufort entfernt antwort.items.find (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "b.sprache !== 'offen'",
-    "ersetze": "b.sprache === 'offen'",
-    "zeile": 41
+    "suche": "antwort.items.find((i) => i?.id === k)",
+    "ersetze": "antwort.items.find()",
+    "zeile": 42
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:41 Objekt-Eigenschaft entfernt ...",
+  "name": "pipeline/lib/freenet-sprache.ts:42 === → !==",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "...b",
-    "ersetze": "...{}",
-    "zeile": 41
+    "suche": "i?.id === k",
+    "ersetze": "i?.id !== k",
+    "zeile": 42
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:41 Objekt-Eigenschaft entfernt am",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "am: heute",
-    "ersetze": "...{}",
-    "zeile": 41
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -779,966 +2120,983 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "return aus",
-    "ersetze": "{ if (false) return aus }",
+    "suche": "aus[k] = { ...spracheAusItem(item ?? {}), am: heute }",
+    "ersetze": "{ if (false) aus[k] = { ...spracheAusItem(item ?? {}), am: heute } }",
     "zeile": 43
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:46 Zahl 28 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:43 Objekt-Eigenschaft entfernt ...",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "...spracheAusItem(item ?? {})",
+    "ersetze": "...{}",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:43 Parameter am Aufrufort entfernt spracheAusItem (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "spracheAusItem(item ?? {})",
+    "ersetze": "spracheAusItem()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:43 Objekt-Eigenschaft entfernt am",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "am: heute",
+    "ersetze": "...{}",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:45 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "return aus",
+    "ersetze": "{ if (false) return aus }",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:48 Zahl 28 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "28",
     "ersetze": "0",
-    "zeile": 46
+    "zeile": 48
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:47 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:49 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "Date.parse(heute)",
     "ersetze": "Date.parse()",
-    "zeile": 47
+    "zeile": 49
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:47 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:49 Parameter am Aufrufort entfernt Date.parse (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "Date.parse(iso)",
     "ersetze": "Date.parse()",
-    "zeile": 47
+    "zeile": 49
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:47 Zahl 86400000 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:49 Zahl 86400000 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "864e5",
     "ersetze": "0",
-    "zeile": 47
+    "zeile": 49
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:51 ?: Zweige vertauscht",
+  "name": "pipeline/lib/freenet-sprache.ts:53 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "datei.items[k] ? tageSeit(datei.items[k].am, heute) : Infinity",
     "ersetze": "datei.items[k] ? Infinity : tageSeit(datei.items[k].am, heute)",
-    "zeile": 51
+    "zeile": 53
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:51 Argumente getauscht tageSeit",
+  "name": "pipeline/lib/freenet-sprache.ts:53 Argumente getauscht tageSeit",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "tageSeit(datei.items[k].am, heute)",
     "ersetze": "tageSeit(heute, datei.items[k].am)",
-    "zeile": 51
+    "zeile": 53
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:51 Parameter am Aufrufort entfernt tageSeit (1. von 2)",
+  "name": "pipeline/lib/freenet-sprache.ts:53 Parameter am Aufrufort entfernt tageSeit (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "tageSeit(datei.items[k].am, heute)",
     "ersetze": "tageSeit(heute)",
-    "zeile": 51
+    "zeile": 53
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:51 Parameter am Aufrufort entfernt tageSeit (2. von 2)",
+  "name": "pipeline/lib/freenet-sprache.ts:53 Parameter am Aufrufort entfernt tageSeit (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "tageSeit(datei.items[k].am, heute)",
     "ersetze": "tageSeit(datei.items[k].am)",
-    "zeile": 51
+    "zeile": 53
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Anweisung → if (false)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "return kennungen.filter((k) => alter(k) > FRIST_TAGE).sort((a, b) => alter(b) - alter(a))",
     "ersetze": "{ if (false) return kennungen.filter((k) => alter(k) > FRIST_TAGE).sort((a, b) => alter(b) - alter(a)) }",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Parameter am Aufrufort entfernt kennungen.filter((k) => alter(k) > FRIST_TAGE).sort (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Parameter am Aufrufort entfernt kennungen.filter((k) => alter(k) > FRIST_TAGE).sort (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "kennungen.filter((k) => alter(k) > FRIST_TAGE).sort((a, b) => alter(b) - alter(a))",
     "ersetze": "kennungen.filter((k) => alter(k) > FRIST_TAGE).sort()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Parameter am Aufrufort entfernt kennungen.filter (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Parameter am Aufrufort entfernt kennungen.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "kennungen.filter((k) => alter(k) > FRIST_TAGE)",
     "ersetze": "kennungen.filter()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 > → >=",
+  "name": "pipeline/lib/freenet-sprache.ts:54 > → >=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "alter(k) > FRIST_TAGE",
     "ersetze": "alter(k) >= FRIST_TAGE",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 > → <=",
+  "name": "pipeline/lib/freenet-sprache.ts:54 > → <=",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "alter(k) > FRIST_TAGE",
     "ersetze": "alter(k) <= FRIST_TAGE",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Parameter am Aufrufort entfernt alter (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Parameter am Aufrufort entfernt alter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "alter(k)",
     "ersetze": "alter()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Parameter am Aufrufort entfernt alter (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Parameter am Aufrufort entfernt alter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "alter(b)",
     "ersetze": "alter()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:52 Parameter am Aufrufort entfernt alter (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:54 Parameter am Aufrufort entfernt alter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "alter(a)",
     "ersetze": "alter()",
-    "zeile": 52
+    "zeile": 54
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Objekt-Eigenschaft entfernt de",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "de: 0",
-    "ersetze": "...{}",
-    "zeile": 63
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 63,
-    "nr": 1
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Objekt-Eigenschaft entfernt ohneDeutsch",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "ohneDeutsch: 0",
-    "ersetze": "...{}",
-    "zeile": 63
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 63,
-    "nr": 2
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Objekt-Eigenschaft entfernt mehrfolgig",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "mehrfolgig: 0",
-    "ersetze": "...{}",
-    "zeile": 63
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:63 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 63,
-    "nr": 3
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:66 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "!istFreenetWeg(w) || w.dubRanges?.length",
-    "ersetze": "!istFreenetWeg(w) && w.dubRanges?.length",
-    "zeile": 66
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:66 Parameter am Aufrufort entfernt istFreenetWeg (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "istFreenetWeg(w)",
-    "ersetze": "istFreenetWeg()",
-    "zeile": 66
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:67 Parameter am Aufrufort entfernt freenetFilmKennung (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:62 Parameter am Aufrufort entfernt freenetFilmKennung (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "freenetFilmKennung(w.url)",
     "ersetze": "freenetFilmKennung()",
-    "zeile": 67
+    "zeile": 62
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:68 ?: Zweige vertauscht",
+  "name": "pipeline/lib/freenet-sprache.ts:63 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "k ? datei.items[k] : undefined",
-    "ersetze": "k ? undefined : datei.items[k]",
-    "zeile": 68
+    "suche": "return urteilSchwesterShop(k ? datei.items[k]?.sprache : undefined)",
+    "ersetze": "{ if (false) return urteilSchwesterShop(k ? datei.items[k]?.sprache : undefined) }",
+    "zeile": 63
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:69 || → &&",
+  "name": "pipeline/lib/freenet-sprache.ts:63 Parameter am Aufrufort entfernt urteilSchwesterShop (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "!b || b.sprache === 'offen'",
-    "ersetze": "!b && b.sprache === 'offen'",
-    "zeile": 69
+    "suche": "urteilSchwesterShop(k ? datei.items[k]?.sprache : undefined)",
+    "ersetze": "urteilSchwesterShop()",
+    "zeile": 63
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:69 === → !==",
+  "name": "pipeline/lib/freenet-sprache.ts:63 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "b.sprache === 'offen'",
-    "ersetze": "b.sprache !== 'offen'",
-    "zeile": 69
+    "suche": "k ? datei.items[k]?.sprache : undefined",
+    "ersetze": "k ? undefined : datei.items[k]?.sprache",
+    "zeile": 63
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:70 !== → ===",
+  "name": "pipeline/lib/freenet-sprache.ts:72 Objekt-Eigenschaft entfernt de",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "de: 0",
+    "ersetze": "...{}",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:72 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:72 Objekt-Eigenschaft entfernt mehrfolgig",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "mehrfolgig: []",
+    "ersetze": "...{}",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "!istFreenetWeg(w) || w.dubRanges?.length || freenetUrteil(w, datei) === 'bleibt'",
+    "ersetze": "!istFreenetWeg(w) || w.dubRanges?.length && freenetUrteil(w, datei) === 'bleibt'",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "!istFreenetWeg(w) || w.dubRanges?.length",
+    "ersetze": "!istFreenetWeg(w) && w.dubRanges?.length",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 Parameter am Aufrufort entfernt istFreenetWeg (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "istFreenetWeg(w)",
+    "ersetze": "istFreenetWeg()",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "freenetUrteil(w, datei) === 'bleibt'",
+    "ersetze": "freenetUrteil(w, datei) !== 'bleibt'",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 Argumente getauscht freenetUrteil",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei, w)",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 Parameter am Aufrufort entfernt freenetUrteil (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(datei)",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:75 Parameter am Aufrufort entfernt freenetUrteil (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "freenetUrteil(w, datei)",
+    "ersetze": "freenetUrteil(w)",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:77 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "t.episodes !== 1",
     "ersetze": "t.episodes === 1",
-    "zeile": 70
+    "zeile": 77
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:70 Zahl 1 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:77 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 70
+    "zeile": 77
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Anweisung → if (false)",
+  "name": "pipeline/lib/freenet-sprache.ts:77 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "w.dubRanges = [{ from: 1, to: 1, dub: b.sprache === 'de' }]",
-    "ersetze": "{ if (false) w.dubRanges = [{ from: 1, to: 1, dub: b.sprache === 'de' }] }",
-    "zeile": 71
+    "suche": "z.mehrfolgig.push(`Anime ${t.id} (${freenetFilmKennung(w.url)})`);",
+    "ersetze": "void 0;",
+    "zeile": 77
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Objekt-Eigenschaft entfernt from",
+  "name": "pipeline/lib/freenet-sprache.ts:77 Parameter am Aufrufort entfernt z.mehrfolgig.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "z.mehrfolgig.push(`Anime ${t.id} (${freenetFilmKennung(w.url)})`)",
+    "ersetze": "z.mehrfolgig.push()",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:77 Parameter am Aufrufort entfernt freenetFilmKennung (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "freenetFilmKennung(w.url)",
+    "ersetze": "freenetFilmKennung()",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:78 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "w.dubRanges = [{ from: 1, to: 1, dub: true }]",
+    "ersetze": "{ if (false) w.dubRanges = [{ from: 1, to: 1, dub: true }] }",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:78 Objekt-Eigenschaft entfernt from",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "from: 1",
     "ersetze": "...{}",
-    "zeile": 71
+    "zeile": 78
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Zahl 1 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:78 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 71,
+    "zeile": 78,
     "nr": 1
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Objekt-Eigenschaft entfernt to",
+  "name": "pipeline/lib/freenet-sprache.ts:78 Objekt-Eigenschaft entfernt to",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "to: 1",
     "ersetze": "...{}",
-    "zeile": 71
+    "zeile": 78
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Zahl 1 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:78 Zahl 1 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 71,
+    "zeile": 78,
     "nr": 2
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 Objekt-Eigenschaft entfernt dub",
+  "name": "pipeline/lib/freenet-sprache.ts:78 Objekt-Eigenschaft entfernt dub",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "dub: b.sprache === 'de'",
+    "suche": "dub: true",
     "ersetze": "...{}",
-    "zeile": 71
+    "zeile": 78
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:71 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "b.sprache === 'de'",
-    "ersetze": "b.sprache !== 'de'",
-    "zeile": 71
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:73 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "b.sprache === 'de'",
-    "ersetze": "b.sprache !== 'de'",
-    "zeile": 73
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:77 Anweisung → if (false)",
+  "name": "pipeline/lib/freenet-sprache.ts:82 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "return z",
     "ersetze": "{ if (false) return z }",
-    "zeile": 77
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:81 Zahl 300000 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "300_000",
-    "ersetze": "0",
-    "zeile": 81
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:82 Zahl 5 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "5",
-    "ersetze": "0",
     "zeile": 82
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:83 Zahl 58 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:90 Parameter am Aufrufort entfernt robots.split (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "58",
-    "ersetze": "0",
-    "zeile": 83
+    "suche": "robots.split(/\\r?\\n/)",
+    "ersetze": "robots.split()",
+    "zeile": 90
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:97 Objekt-Eigenschaft entfernt abrufe",
+  "name": "pipeline/lib/freenet-sprache.ts:91 Parameter am Aufrufort entfernt /^\\s*([A-Za-z-]+)\\s*:\\s*(.*?)\\s*(?:#.*)?$/.exec (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "abrufe: 0",
-    "ersetze": "...{}",
-    "zeile": 97
+    "suche": "/^\\s*([A-Za-z-]+)\\s*:\\s*(.*?)\\s*(?:#.*)?$/.exec(zeile)",
+    "ersetze": "/^\\s*([A-Za-z-]+)\\s*:\\s*(.*?)\\s*(?:#.*)?$/.exec()",
+    "zeile": 91
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:97 Zahl 0 → 1",
+  "name": "pipeline/lib/freenet-sprache.ts:93 === → !==",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 97,
+    "suche": "feld.toLowerCase() === 'user-agent'",
+    "ersetze": "feld.toLowerCase() !== 'user-agent'",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:94 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "wert === '*' || agent.toLowerCase().includes(wert.toLowerCase())",
+    "ersetze": "wert === '*' && agent.toLowerCase().includes(wert.toLowerCase())",
+    "zeile": 94
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:94 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "wert === '*'",
+    "ersetze": "wert !== '*'",
+    "zeile": 94
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:94 Parameter am Aufrufort entfernt agent.toLowerCase().includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "agent.toLowerCase().includes(wert.toLowerCase())",
+    "ersetze": "agent.toLowerCase().includes()",
+    "zeile": 94
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:95 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gilt = vorherigeZeileAgent ? gilt || trifft : trifft",
+    "ersetze": "{ if (false) gilt = vorherigeZeileAgent ? gilt || trifft : trifft }",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:95 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "vorherigeZeileAgent ? gilt || trifft : trifft",
+    "ersetze": "vorherigeZeileAgent ? trifft : gilt || trifft",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:95 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gilt || trifft",
+    "ersetze": "gilt && trifft",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:96 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "vorherigeZeileAgent = true",
+    "ersetze": "{ if (false) vorherigeZeileAgent = true }",
+    "zeile": 96
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:99 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "vorherigeZeileAgent = false",
+    "ersetze": "{ if (false) vorherigeZeileAgent = false }",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gilt && feld.toLowerCase() === 'crawl-delay' && wert !== '' && Number.isFinite(Number(wert))",
+    "ersetze": "gilt && feld.toLowerCase() === 'crawl-delay' && wert !== '' || Number.isFinite(Number(wert))",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gilt && feld.toLowerCase() === 'crawl-delay' && wert !== ''",
+    "ersetze": "gilt && feld.toLowerCase() === 'crawl-delay' || wert !== ''",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gilt && feld.toLowerCase() === 'crawl-delay'",
+    "ersetze": "gilt || feld.toLowerCase() === 'crawl-delay'",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "feld.toLowerCase() === 'crawl-delay'",
+    "ersetze": "feld.toLowerCase() !== 'crawl-delay'",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "wert !== ''",
+    "ersetze": "wert === ''",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Number.isFinite (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Number.isFinite(Number(wert))",
+    "ersetze": "Number.isFinite()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Number(wert)",
+    "ersetze": "Number()",
+    "zeile": 100,
     "nr": 1
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:97 Objekt-Eigenschaft entfernt gelesen",
+  "name": "pipeline/lib/freenet-sprache.ts:100 Argumente getauscht Math.max",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "gelesen: 0",
-    "ersetze": "...{}",
-    "zeile": 97
+    "suche": "Math.max(delay ?? 0, Number(wert))",
+    "ersetze": "Math.max(Number(wert), delay ?? 0)",
+    "zeile": 100
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:97 Zahl 0 → 1",
+  "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Math.max(delay ?? 0, Number(wert))",
+    "ersetze": "Math.max(Number(wert))",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Math.max(delay ?? 0, Number(wert))",
+    "ersetze": "Math.max(delay ?? 0)",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 97,
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Number(wert)",
+    "ersetze": "Number()",
+    "zeile": 100,
     "nr": 2
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:97 Objekt-Eigenschaft entfernt pausiert",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "pausiert: false",
-    "ersetze": "...{}",
-    "zeile": 97
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robots.status !== 200 && robots.status !== 404",
-    "ersetze": "robots.status !== 200 || robots.status !== 404",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 !== → ===",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robots.status !== 200",
-    "ersetze": "robots.status === 200",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 Zahl 200 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "200",
-    "ersetze": "0",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 !== → ===",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robots.status !== 404",
-    "ersetze": "robots.status === 404",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 Zahl 404 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "404",
-    "ersetze": "0",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 throw → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "throw new Error(`HTTP ${robots.status}`)",
-    "ersetze": "{ if (false) throw new Error(`HTTP ${robots.status}`) }",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:101 Parameter am Aufrufort entfernt Error (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "new Error(`HTTP ${robots.status}`)",
-    "ersetze": "new Error()",
-    "zeile": 101
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Argumente getauscht robotsErlaubt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robotsErlaubt(robots.status === 200 ? robots.text : '', '/ajax/GetItem.json', 'anime-kalender-de')",
-    "ersetze": "robotsErlaubt('/ajax/GetItem.json', robots.status === 200 ? robots.text : '', 'anime-kalender-de')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Parameter am Aufrufort entfernt robotsErlaubt (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robotsErlaubt(robots.status === 200 ? robots.text : '', '/ajax/GetItem.json', 'anime-kalender-de')",
-    "ersetze": "robotsErlaubt('/ajax/GetItem.json', 'anime-kalender-de')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Parameter am Aufrufort entfernt robotsErlaubt (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robotsErlaubt(robots.status === 200 ? robots.text : '', '/ajax/GetItem.json', 'anime-kalender-de')",
-    "ersetze": "robotsErlaubt(robots.status === 200 ? robots.text : '', 'anime-kalender-de')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Parameter am Aufrufort entfernt robotsErlaubt (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robotsErlaubt(robots.status === 200 ? robots.text : '', '/ajax/GetItem.json', 'anime-kalender-de')",
-    "ersetze": "robotsErlaubt(robots.status === 200 ? robots.text : '', '/ajax/GetItem.json')",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 ?: Zweige vertauscht",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robots.status === 200 ? robots.text : ''",
-    "ersetze": "robots.status === 200 ? '' : robots.text",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "robots.status === 200",
-    "ersetze": "robots.status !== 200",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Zahl 200 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "200",
-    "ersetze": "0",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn('robots.txt sperrt /ajax/GetItem.json');",
-    "ersetze": "void 0;",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:102 Parameter am Aufrufort entfernt warn (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn('robots.txt sperrt /ajax/GetItem.json')",
-    "ersetze": "warn()",
-    "zeile": 102
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -1746,764 +3104,1429 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "return lauf",
-    "ersetze": "{ if (false) return lauf }",
+    "suche": "return delay",
+    "ersetze": "{ if (false) return delay }",
     "zeile": 102
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:104 Aufruf entfernt",
+  "name": "pipeline/lib/freenet-sprache.ts:106 Zahl 300000 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`robots.txt von freenet nicht lesbar, Lauf ruht: ${(fehler as Error).message}`)",
-    "ersetze": "void 0",
-    "zeile": 104
+    "suche": "300_000",
+    "ersetze": "0",
+    "zeile": 106
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:104 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:107 Zahl 5 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`robots.txt von freenet nicht lesbar, Lauf ruht: ${(fehler as Error).message}`)",
-    "ersetze": "warn()",
-    "zeile": 104
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:105 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "return lauf",
-    "ersetze": "{ if (false) return lauf }",
-    "zeile": 105
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:107 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "await abruf.pause()",
-    "ersetze": "void 0",
+    "suche": "5",
+    "ersetze": "0",
     "zeile": 107
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 Zahl 0 → 1",
+  "name": "pipeline/lib/freenet-sprache.ts:108 Zahl 58 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "58",
+    "ersetze": "0",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:123 Objekt-Eigenschaft entfernt abrufe",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "abrufe: 0",
+    "ersetze": "...{}",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:123 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 108
+    "zeile": 123,
+    "nr": 1
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 && → ||",
+  "name": "pipeline/lib/freenet-sprache.ts:123 Objekt-Eigenschaft entfernt gelesen",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i < kennungen.length && lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "i < kennungen.length || lauf.abrufe < MAX_ABRUFE",
-    "zeile": 108
+    "suche": "gelesen: 0",
+    "ersetze": "...{}",
+    "zeile": 123
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 < → <=",
+  "name": "pipeline/lib/freenet-sprache.ts:123 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i < kennungen.length",
-    "ersetze": "i <= kennungen.length",
-    "zeile": 108
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 123,
+    "nr": 2
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 < → >=",
+  "name": "pipeline/lib/freenet-sprache.ts:123 Objekt-Eigenschaft entfernt pausiert",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i < kennungen.length",
-    "ersetze": "i >= kennungen.length",
-    "zeile": 108
+    "suche": "pausiert: false",
+    "ersetze": "...{}",
+    "zeile": 123
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 < → <=",
+  "name": "pipeline/lib/freenet-sprache.ts:123 Objekt-Eigenschaft entfernt abstandMs",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "lauf.abrufe <= MAX_ABRUFE",
-    "zeile": 108
+    "suche": "abstandMs: ABSTAND_MS",
+    "ersetze": "...{}",
+    "zeile": 123
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:108 < → >=",
+  "name": "pipeline/lib/freenet-sprache.ts:127 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "lauf.abrufe >= MAX_ABRUFE",
-    "zeile": 108
+    "suche": "robots.status !== 200 && robots.status !== 404",
+    "ersetze": "robots.status !== 200 || robots.status !== 404",
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:109 Argumente getauscht kennungen.slice",
+  "name": "pipeline/lib/freenet-sprache.ts:127 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "kennungen.slice(i, i + JE_ABRUF)",
-    "ersetze": "kennungen.slice(i + JE_ABRUF, i)",
-    "zeile": 109
+    "suche": "robots.status !== 200",
+    "ersetze": "robots.status === 200",
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:109 Parameter am Aufrufort entfernt kennungen.slice (1. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "kennungen.slice(i, i + JE_ABRUF)",
-    "ersetze": "kennungen.slice(i + JE_ABRUF)",
-    "zeile": 109
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:109 Parameter am Aufrufort entfernt kennungen.slice (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "kennungen.slice(i, i + JE_ABRUF)",
-    "ersetze": "kennungen.slice(i)",
-    "zeile": 109
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:112 Parameter am Aufrufort entfernt abruf.holeItems (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "abruf.holeItems(gruppe)",
-    "ersetze": "abruf.holeItems()",
-    "zeile": 112
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status === 403 || antwort.status === 429",
-    "ersetze": "antwort.status === 403 && antwort.status === 429",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status === 403",
-    "ersetze": "antwort.status !== 403",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 Zahl 403 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "403",
-    "ersetze": "0",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 === → !==",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status === 429",
-    "ersetze": "antwort.status !== 429",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 Zahl 429 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "429",
-    "ersetze": "0",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`HTTP ${antwort.status} bei freenet: Pause, Rest im nächsten Lauf`);",
-    "ersetze": "void 0;",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 Parameter am Aufrufort entfernt warn (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`HTTP ${antwort.status} bei freenet: Pause, Rest im nächsten Lauf`)",
-    "ersetze": "warn()",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:113 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.pausiert = true;",
-    "ersetze": "{ if (false) lauf.pausiert = true; }",
-    "zeile": 113
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:114 || → &&",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status < 200 || antwort.status >= 300",
-    "ersetze": "antwort.status < 200 && antwort.status >= 300",
-    "zeile": 114
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:114 < → <=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status < 200",
-    "ersetze": "antwort.status <= 200",
-    "zeile": 114
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:114 < → >=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status < 200",
-    "ersetze": "antwort.status >= 200",
-    "zeile": 114
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:114 Zahl 200 → 0",
+  "name": "pipeline/lib/freenet-sprache.ts:127 Zahl 200 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "200",
     "ersetze": "0",
-    "zeile": 114
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:114 >= → >",
+  "name": "pipeline/lib/freenet-sprache.ts:127 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status >= 300",
-    "ersetze": "antwort.status > 300",
-    "zeile": 114
+    "suche": "robots.status !== 404",
+    "ersetze": "robots.status === 404",
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:114 >= → <",
+  "name": "pipeline/lib/freenet-sprache.ts:127 Zahl 404 → 0",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "antwort.status >= 300",
-    "ersetze": "antwort.status < 300",
-    "zeile": 114
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:114 Zahl 300 → 0",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "300",
+    "suche": "404",
     "ersetze": "0",
-    "zeile": 114
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:114 Aufruf entfernt",
+  "name": "pipeline/lib/freenet-sprache.ts:127 throw → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: HTTP ${antwort.status}`)",
-    "ersetze": "void 0",
-    "zeile": 114
+    "suche": "throw new Error(`HTTP ${robots.status}`)",
+    "ersetze": "{ if (false) throw new Error(`HTTP ${robots.status}`) }",
+    "zeile": 127
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:114 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "name": "pipeline/lib/freenet-sprache.ts:127 Parameter am Aufrufort entfernt Error (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: HTTP ${antwort.status}`)",
+    "suche": "new Error(`HTTP ${robots.status}`)",
+    "ersetze": "new Error()",
+    "zeile": 127
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:128 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robots.status === 200 ? robots.text : ''",
+    "ersetze": "robots.status === 200 ? '' : robots.text",
+    "zeile": 128
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:128 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robots.status === 200",
+    "ersetze": "robots.status !== 200",
+    "zeile": 128
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:128 Zahl 200 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "200",
+    "ersetze": "0",
+    "zeile": 128
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Argumente getauscht robotsErlaubt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robotsErlaubt(text, '/ajax/GetItem.json', 'anime-kalender-de')",
+    "ersetze": "robotsErlaubt('/ajax/GetItem.json', text, 'anime-kalender-de')",
+    "zeile": 129
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Parameter am Aufrufort entfernt robotsErlaubt (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robotsErlaubt(text, '/ajax/GetItem.json', 'anime-kalender-de')",
+    "ersetze": "robotsErlaubt('/ajax/GetItem.json', 'anime-kalender-de')",
+    "zeile": 129
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Parameter am Aufrufort entfernt robotsErlaubt (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robotsErlaubt(text, '/ajax/GetItem.json', 'anime-kalender-de')",
+    "ersetze": "robotsErlaubt(text, 'anime-kalender-de')",
+    "zeile": 129
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Parameter am Aufrufort entfernt robotsErlaubt (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "robotsErlaubt(text, '/ajax/GetItem.json', 'anime-kalender-de')",
+    "ersetze": "robotsErlaubt(text, '/ajax/GetItem.json')",
+    "zeile": 129
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn('robots.txt sperrt /ajax/GetItem.json');",
+    "ersetze": "void 0;",
+    "zeile": 129
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:129 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn('robots.txt sperrt /ajax/GetItem.json')",
     "ersetze": "warn()",
-    "zeile": 114
+    "zeile": 129
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
-  "name": "pipeline/lib/freenet-sprache.ts:114 Parameter am Aufrufort entfernt gruppe.join (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "gruppe.join(',')",
-    "ersetze": "gruppe.join()",
-    "zeile": 114
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:116 Argumente getauscht befundeAusAntwort",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
-    "ersetze": "befundeAusAntwort(gruppe, await antwort.json(), heute)",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:116 Parameter am Aufrufort entfernt befundeAusAntwort (1. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
-    "ersetze": "befundeAusAntwort(gruppe, heute)",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:116 Parameter am Aufrufort entfernt befundeAusAntwort (2. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
-    "ersetze": "befundeAusAntwort(await antwort.json(), heute)",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:116 Parameter am Aufrufort entfernt befundeAusAntwort (3. von 3)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
-    "ersetze": "befundeAusAntwort(await antwort.json(), gruppe)",
-    "zeile": 116
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:117 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.gelesen += Object.keys(b).length",
-    "ersetze": "{ if (false) lauf.gelesen += Object.keys(b).length }",
-    "zeile": 117
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:117 Parameter am Aufrufort entfernt Object.keys (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "Object.keys(b)",
-    "ersetze": "Object.keys()",
-    "zeile": 117
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:118 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "nachAbruf(b)",
-    "ersetze": "void 0",
-    "zeile": 118
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:118 Parameter am Aufrufort entfernt nachAbruf (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "nachAbruf(b)",
-    "ersetze": "nachAbruf()",
-    "zeile": 118
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:121 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: ${(fehler as Error).message}`)",
-    "ersetze": "void 0",
-    "zeile": 121
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:121 Parameter am Aufrufort entfernt warn (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: ${(fehler as Error).message}`)",
-    "ersetze": "warn()",
-    "zeile": 121
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:121 Parameter am Aufrufort entfernt gruppe.join (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "gruppe.join(',')",
-    "ersetze": "gruppe.join()",
-    "zeile": 121
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i + JE_ABRUF < kennungen.length && lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "i + JE_ABRUF < kennungen.length || lauf.abrufe < MAX_ABRUFE",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 < → <=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i + JE_ABRUF < kennungen.length",
-    "ersetze": "i + JE_ABRUF <= kennungen.length",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 < → >=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "i + JE_ABRUF < kennungen.length",
-    "ersetze": "i + JE_ABRUF >= kennungen.length",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 < → <=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "lauf.abrufe <= MAX_ABRUFE",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 < → >=",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "lauf.abrufe < MAX_ABRUFE",
-    "ersetze": "lauf.abrufe >= MAX_ABRUFE",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:123 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/freenet-sprache.ts",
-    "suche": "await abruf.pause()",
-    "ersetze": "void 0",
-    "zeile": 123
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/freenet-sprache.ts:125 Anweisung → if (false)",
+  "name": "pipeline/lib/freenet-sprache.ts:129 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "return lauf",
     "ersetze": "{ if (false) return lauf }",
-    "zeile": 125
+    "zeile": 129
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx pipeline/check-freenet-sprache-bau.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.abstandMs = Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
+    "ersetze": "{ if (false) lauf.abstandMs = Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000) }",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Argumente getauscht Math.max",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
+    "ersetze": "Math.max((crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000, ABSTAND_MS)",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Parameter am Aufrufort entfernt Math.max (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
+    "ersetze": "Math.max((crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Parameter am Aufrufort entfernt Math.max (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
+    "ersetze": "Math.max(ABSTAND_MS)",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Argumente getauscht crawlDelaySekunden",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "crawlDelaySekunden(text, 'anime-kalender-de')",
+    "ersetze": "crawlDelaySekunden('anime-kalender-de', text)",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Parameter am Aufrufort entfernt crawlDelaySekunden (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "crawlDelaySekunden(text, 'anime-kalender-de')",
+    "ersetze": "crawlDelaySekunden('anime-kalender-de')",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Parameter am Aufrufort entfernt crawlDelaySekunden (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "crawlDelaySekunden(text, 'anime-kalender-de')",
+    "ersetze": "crawlDelaySekunden(text)",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 130,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:130 Zahl 1000 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "1000",
+    "ersetze": "0",
+    "zeile": 130
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:132 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`robots.txt von freenet nicht lesbar, Lauf ruht: ${(fehler as Error).message}`)",
+    "ersetze": "void 0",
+    "zeile": 132
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:132 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`robots.txt von freenet nicht lesbar, Lauf ruht: ${(fehler as Error).message}`)",
+    "ersetze": "warn()",
+    "zeile": 132
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:133 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "return lauf",
+    "ersetze": "{ if (false) return lauf }",
+    "zeile": 133
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:135 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "await abruf.pause(lauf.abstandMs)",
+    "ersetze": "void 0",
+    "zeile": 135
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:135 Parameter am Aufrufort entfernt abruf.pause (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "abruf.pause(lauf.abstandMs)",
+    "ersetze": "abruf.pause()",
+    "zeile": 135
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i < kennungen.length && lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "i < kennungen.length || lauf.abrufe < MAX_ABRUFE",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i < kennungen.length",
+    "ersetze": "i <= kennungen.length",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i < kennungen.length",
+    "ersetze": "i >= kennungen.length",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "lauf.abrufe <= MAX_ABRUFE",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:136 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "lauf.abrufe >= MAX_ABRUFE",
+    "zeile": 136
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:137 Argumente getauscht kennungen.slice",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "kennungen.slice(i, i + JE_ABRUF)",
+    "ersetze": "kennungen.slice(i + JE_ABRUF, i)",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:137 Parameter am Aufrufort entfernt kennungen.slice (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "kennungen.slice(i, i + JE_ABRUF)",
+    "ersetze": "kennungen.slice(i + JE_ABRUF)",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:137 Parameter am Aufrufort entfernt kennungen.slice (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "kennungen.slice(i, i + JE_ABRUF)",
+    "ersetze": "kennungen.slice(i)",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:140 Parameter am Aufrufort entfernt abruf.holeItems (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "abruf.holeItems(gruppe)",
+    "ersetze": "abruf.holeItems()",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status === 403 || antwort.status === 429",
+    "ersetze": "antwort.status === 403 && antwort.status === 429",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status === 403",
+    "ersetze": "antwort.status !== 403",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 Zahl 403 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "403",
+    "ersetze": "0",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status === 429",
+    "ersetze": "antwort.status !== 429",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 Zahl 429 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "429",
+    "ersetze": "0",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`HTTP ${antwort.status} bei freenet: Pause, Rest im nächsten Lauf`);",
+    "ersetze": "void 0;",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`HTTP ${antwort.status} bei freenet: Pause, Rest im nächsten Lauf`)",
+    "ersetze": "warn()",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:141 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.pausiert = true;",
+    "ersetze": "{ if (false) lauf.pausiert = true; }",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status < 200 || antwort.status >= 300",
+    "ersetze": "antwort.status < 200 && antwort.status >= 300",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status < 200",
+    "ersetze": "antwort.status <= 200",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status < 200",
+    "ersetze": "antwort.status >= 200",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 Zahl 200 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "200",
+    "ersetze": "0",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 >= → >",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status >= 300",
+    "ersetze": "antwort.status > 300",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 >= → <",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "antwort.status >= 300",
+    "ersetze": "antwort.status < 300",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 Zahl 300 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "300",
+    "ersetze": "0",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: HTTP ${antwort.status}`)",
+    "ersetze": "void 0",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: HTTP ${antwort.status}`)",
+    "ersetze": "warn()",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:142 Parameter am Aufrufort entfernt gruppe.join (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gruppe.join(',')",
+    "ersetze": "gruppe.join()",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:144 Argumente getauscht befundeAusAntwort",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
+    "ersetze": "befundeAusAntwort(gruppe, await antwort.json(), heute)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:144 Parameter am Aufrufort entfernt befundeAusAntwort (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
+    "ersetze": "befundeAusAntwort(gruppe, heute)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:144 Parameter am Aufrufort entfernt befundeAusAntwort (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
+    "ersetze": "befundeAusAntwort(await antwort.json(), heute)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:144 Parameter am Aufrufort entfernt befundeAusAntwort (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "befundeAusAntwort(await antwort.json(), gruppe, heute)",
+    "ersetze": "befundeAusAntwort(await antwort.json(), gruppe)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:145 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.gelesen += Object.keys(b).length",
+    "ersetze": "{ if (false) lauf.gelesen += Object.keys(b).length }",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:145 Parameter am Aufrufort entfernt Object.keys (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "Object.keys(b)",
+    "ersetze": "Object.keys()",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:146 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "nachAbruf(b)",
+    "ersetze": "void 0",
+    "zeile": 146
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:146 Parameter am Aufrufort entfernt nachAbruf (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "nachAbruf(b)",
+    "ersetze": "nachAbruf()",
+    "zeile": 146
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:149 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: ${(fehler as Error).message}`)",
+    "ersetze": "void 0",
+    "zeile": 149
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:149 Parameter am Aufrufort entfernt warn (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "warn(`freenet GetItem ${gruppe.join(',')}: ${(fehler as Error).message}`)",
+    "ersetze": "warn()",
+    "zeile": 149
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:149 Parameter am Aufrufort entfernt gruppe.join (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "gruppe.join(',')",
+    "ersetze": "gruppe.join()",
+    "zeile": 149
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i + JE_ABRUF < kennungen.length && lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "i + JE_ABRUF < kennungen.length || lauf.abrufe < MAX_ABRUFE",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i + JE_ABRUF < kennungen.length",
+    "ersetze": "i + JE_ABRUF <= kennungen.length",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "i + JE_ABRUF < kennungen.length",
+    "ersetze": "i + JE_ABRUF >= kennungen.length",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "lauf.abrufe <= MAX_ABRUFE",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "lauf.abrufe < MAX_ABRUFE",
+    "ersetze": "lauf.abrufe >= MAX_ABRUFE",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "await abruf.pause(lauf.abstandMs)",
+    "ersetze": "void 0",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:151 Parameter am Aufrufort entfernt abruf.pause (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "abruf.pause(lauf.abstandMs)",
+    "ersetze": "abruf.pause()",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/freenet-sprache.ts:153 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/freenet-sprache.ts",
+    "suche": "return lauf",
+    "ersetze": "{ if (false) return lauf }",
+    "zeile": 153
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:28 Parameter-Vorgabe → 0 befund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund: (w: WatchLink) => Beleglage = () => 'bleibt'",
+    "ersetze": "befund: (w: WatchLink) => Beleglage = 0",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 Parameter am Aufrufort entfernt wege.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "wege.filter((w) => istFreenet(w) && !w.dubRanges?.length && !w.dubAbgeleitet && befund(w) === 'bleibt')",
+    "ersetze": "wege.filter()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "istFreenet(w) && !w.dubRanges?.length && !w.dubAbgeleitet && befund(w) === 'bleibt'",
+    "ersetze": "istFreenet(w) && !w.dubRanges?.length && !w.dubAbgeleitet || befund(w) === 'bleibt'",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "istFreenet(w) && !w.dubRanges?.length && !w.dubAbgeleitet",
+    "ersetze": "istFreenet(w) && !w.dubRanges?.length || !w.dubAbgeleitet",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "istFreenet(w) && !w.dubRanges?.length",
+    "ersetze": "istFreenet(w) || !w.dubRanges?.length",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 Parameter am Aufrufort entfernt istFreenet (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "istFreenet(w)",
+    "ersetze": "istFreenet()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund(w) === 'bleibt'",
+    "ersetze": "befund(w) !== 'bleibt'",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:30 Parameter am Aufrufort entfernt befund (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund(w)",
+    "ersetze": "befund()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:36 Parameter-Vorgabe → 0 befund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund: (w: WatchLink) => Beleglage = () => 'bleibt'",
+    "ersetze": "befund: (w: WatchLink) => Beleglage = 0",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:43 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund(w) !== 'bleibt'",
+    "ersetze": "befund(w) === 'bleibt'",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:43 Parameter am Aufrufort entfernt befund (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "befund(w)",
+    "ersetze": "befund()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:43 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "fehler.push(`Anime ${t.id}: Marker trotz Befund — freenet trägt „laut Schwester-Shop\", der Katalog hat Deutsch aber belegt`)",
+    "ersetze": "void 0",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/schwester-shop.ts:43 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/schwester-shop.ts",
+    "suche": "fehler.push(`Anime ${t.id}: Marker trotz Befund — freenet trägt „laut Schwester-Shop\", der Katalog hat Deutsch aber belegt`)",
+    "ersetze": "fehler.push()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-schwester-shop.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2517,8 +4540,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2532,8 +4554,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2547,8 +4568,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2562,8 +4582,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2577,8 +4596,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2592,8 +4610,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {
@@ -2607,8 +4624,7 @@
    }
   ],
   "tests": [
-   "npx tsx pipeline/check-freenet-sprache.ts",
-   "npx tsx tools/worker-wecker.test.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
   ]
  },
  {

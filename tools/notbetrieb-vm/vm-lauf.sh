@@ -21,6 +21,31 @@ exec 9>"$HOME/.ak-lauf.lock"
 flock -n 9 || { echo "$(date '+%F %T') $LAUF übersprungen: anderer Lauf aktiv" >> "$LOGS/uebersprungen.log"; exit 3; }
 exec >> "$LOGS/$LAUF-$(date +%F).log" 2>&1
 echo "=== $(date '+%F %T') $LAUF ==="
+REPO_ECHT="$REPO"
+# Die Simulation fährt in einem frischen flachen Klon von gh/main mit eigenem Wegwerf-Origin und wird danach verworfen: sie committet und pusht
+# nie ins VM-git (29.11.2026: sieben Sim-Commits samt zweier voices-Dateien, die `vite build` brachen, blieben im VM-Stand liegen).
+SIM_DIR="$HOME/ak-sim"
+sim_aufsetzen() {
+  rm -rf "$SIM_DIR"; mkdir -p "$SIM_DIR/repo"
+  git -C "$REPO_ECHT" fetch -q gh main || echo "Warnung: gh/main nicht aktualisiert, es gilt der letzte Abgleich"
+  git init -q --bare "$SIM_DIR/origin.git" || return 1
+  git -C "$SIM_DIR/origin.git" config receive.shallowUpdate true || return 1
+  git init -q "$SIM_DIR/repo" || return 1
+  git -C "$SIM_DIR/repo" fetch -q --depth=1 "file://$REPO_ECHT/.git" +refs/remotes/gh/main:refs/remotes/gh/main || return 1
+  git -C "$SIM_DIR/repo" checkout -q -B main gh/main || return 1
+  git -C "$SIM_DIR/repo" remote add origin "$SIM_DIR/origin.git" || return 1
+  git -C "$SIM_DIR/repo" push -q -u origin main || return 1
+  ln -s "$REPO_ECHT/node_modules" "$SIM_DIR/repo/node_modules" || return 1
+  # Der Cache gehört dem Klon (Kopie): die Simulation frischt ihn auf, ohne den der VM zu verändern.
+  mkdir -p "$SIM_DIR/repo/data/cache" || return 1
+  if [ -d "$REPO_ECHT/data/cache" ]; then cp -a "$REPO_ECHT/data/cache/." "$SIM_DIR/repo/data/cache/" || return 1; fi
+  REPO="$SIM_DIR/repo"
+}
+sim_aufraeumen() { rm -rf "$SIM_DIR"; }
+if [ -n "${AK_NOTBETRIEB_SIM:-}" ]; then
+  trap sim_aufraeumen EXIT
+  sim_aufsetzen || { echo "Simulation ROT: frischer Klon von gh/main gescheitert"; exit 1; }
+fi
 cd "$REPO" || exit 1
 set -a; . "$HOME/.ak-secrets"; set +a
 umask 077   # /tmp/ak-env trägt den Crunchyroll-Zugang
@@ -40,12 +65,29 @@ einreichen() {
 }
 
 # Die CI hält data/cache im Actions-Cache frisch; die VM erreicht ihn nicht und hätte den Stand vom ersten Kopieren (3.9.2026):
-# neue Serien fehlten in anilist-media, der Bau scheiterte an der FSK-Zusicherung (Probelauf 29.11.2026). Daher höchstens alle 20 h `data:fetch`.
+# neue Serien fehlten in anilist-media, der Bau scheiterte an der FSK-Zusicherung (Probelauf 29.11.2026). Daher höchstens alle 20 h `data:fetch`
+# und `data:katalog --frisch`; die Saat (siehe unten) wird bei jedem Bau eingespielt, weil sie billig ist und den Bau sonst rot machte.
 cache_auffrischen() {
   local stempel=data/cache/.vm-fetch-stempel
+  # ~/cache-saat: Kopie von anilist-by-id.json und anilist-katalog.json aus dem CI-Artefakt data-cache, gezogen solange GitHub erreichbar war.
+  # AniList liefert 2265 und 2268 nicht mehr (404), die CI hält sie nur im Actions-Cache; fehlende Schlüssel werden ergänzt, nie überschrieben.
+  # Der Katalog der VM stammte vom 03.09., der der CI vom 28.11. (217070 fehlte, check:bestand rot): die Saat gilt, wenn sie neuer ist.
+  local saat="$HOME/cache-saat"
+  if [ -f "$saat/anilist-by-id.json" ]; then
+    node "$HOME/notbetrieb/cache-ergaenzen.mjs" "$saat/anilist-by-id.json" data/cache/anilist-by-id.json || echo "Cache-Saat (by-id) nicht eingespielt"
+  fi
+  if [ -f "$saat/anilist-katalog.json" ] && [ "$saat/anilist-katalog.json" -nt data/cache/anilist-katalog.json ]; then
+    cp "$saat/anilist-katalog.json" data/cache/anilist-katalog.json || echo "Cache-Saat (Katalog) nicht eingespielt"
+  fi
   [ -n "$(find "$stempel" -mmin -1200 2>/dev/null)" ] && return 0
-  S 25m "Rohdaten auffrischen (AniList, TMDB)" -- npm run data:fetch && touch "$stempel"
+  # tools/schritt.sh endet immer mit 0; der echte Ausgang steht als letzte Zeile (Name, Exit, Dauer) im Protokoll. Ohne Erfolg kein Stempel, der nächste Bau versucht es erneut.
+  S 45m "Rohdaten auffrischen (AniList, TMDB)" -- npm run data:fetch
+  [ "$(schritt_rc)" = 0 ] || return 0
+  S 10m "AniList-Katalog auffrischen" -- npm run data:katalog -- --frisch
+  [ "$(schritt_rc)" = 0 ] && touch "$stempel"
+  return 0
 }
+schritt_rc() { tail -n 1 "$RUNNER_TEMP/schritte.tsv" 2>/dev/null | cut -f2; }
 
 bau() {
   cache_auffrischen

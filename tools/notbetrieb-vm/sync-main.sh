@@ -12,7 +12,8 @@ mkdir -p "$DIR"
 exec 9>"$HOME/.ak-lauf.lock"
 if command -v flock >/dev/null; then flock -n 9 || { echo "Abgleich übersprungen: Datenlauf aktiv"; exit 3; }; fi
 cd "$REPO"
-git fetch -q --depth=1 "$QUELLE" main || { echo "Abgleich ROT: fetch"; exit 1; }
+# Nie flach: ein flacher Abruf machte die VM-Kopie shallow (Befund 29.11.2026: 7 Sim-Commits vor gh/main, Historie nötig zum Vergleich).
+git fetch -q "$QUELLE" main || { echo "Abgleich ROT: fetch"; exit 1; }
 neu="$(git rev-parse FETCH_HEAD)"
 letzter="$(sed -n 's/.*"sha": *"\([0-9a-f]*\)".*/\1/p' "$DIR/sync.json" 2>/dev/null || true)"
 ergebnis=0
@@ -36,7 +37,7 @@ if [ "$remote" != "$neu" ]; then
   git push -q -f origin HEAD:main
 fi
 # Wächter und Laufskript laufen aus ~/notbetrieb und ~/vm-lauf.sh (cron); der Abgleich zieht sie nach, über eine Temp-Datei (ein laufendes Skript behält seine Fassung).
-for paar in "tools/notbetrieb.mjs:$HOME/notbetrieb/notbetrieb.mjs" "tools/notbetrieb-vm/vm-lauf.sh:$HOME/vm-lauf.sh" "tools/notbetrieb-vm/sync-main.sh:$HOME/notbetrieb/sync-main.sh"; do
+for paar in "tools/notbetrieb.mjs:$HOME/notbetrieb/notbetrieb.mjs" "tools/notbetrieb-vm/vm-lauf.sh:$HOME/vm-lauf.sh" "tools/notbetrieb-vm/sync-main.sh:$HOME/notbetrieb/sync-main.sh" "tools/notbetrieb-vm/cache-ergaenzen.mjs:$HOME/notbetrieb/cache-ergaenzen.mjs"; do
   von="${paar%%:*}"
   nach="${paar#*:}"
   if [ -f "$von" ] && ! cmp -s "$von" "$nach"; then

@@ -12,6 +12,6 @@ function dubBasisName(name: string): string | undefined {
  * und fällt aus dem Urteil; ohne Zwilling bleibt der Block ein echtes Nein.
  */
 export function ohneJapanischeZwillinge(staffeln: CrStaffel[]): CrStaffel[] {
-  const dubZwilling = new Set(staffeln.filter((s) => s.deutsch > 0).map((s) => `${dubBasisName(s.name)}|${s.folgen}`))
-  return staffeln.filter((s) => !(s.deutsch === 0 && dubZwilling.has(`${s.name.trim().toLowerCase()}|${s.folgen}`)))
+  const dubZwilling = new Set(staffeln.filter((s) => s.deutsch > 0).map((s) => `${dubBasisName(s.name ?? '')}|${s.folgen}`))
+  return staffeln.filter((s) => !(s.deutsch === 0 && dubZwilling.has(`${(s.name ?? '').trim().toLowerCase()}|${s.folgen}`)))
 }

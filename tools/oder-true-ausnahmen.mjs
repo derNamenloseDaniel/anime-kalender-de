@@ -34,6 +34,7 @@ export const OHNE_BEFUND = [
   { datei: '.github/workflows/pr-pruefer.yml', text: 'stufe.json" || true', grund: 'Begründungsliste nur für die Anzeige im Kommentar; die Stufe steht schon in GITHUB_OUTPUT' },
   { datei: '.github/workflows/pr-pruefer.yml', text: 'ls -la "$T" || true', grund: 'Diagnoseausgabe direkt vor exit 1' },
   { datei: '.github/workflows/weiche-test.yml', text: 'diag=1" || true', grund: 'Diagnoseabruf der Weiche, schreibt keine Daten; die Schleife soll alle drei Versuche zeigen' },
+  { datei: 'tools/quellen-pr.sh', text: 'git rev-parse -q --verify HEAD || true', grund: 'ungeborener HEAD ist ein erlaubter Fall: leere Basis, das R2-Paket entfällt mit Warnung (Test fund-paket)' },
   { datei: 'tools/bau-issues-schliessen.sh', text: 'öffnet der nächste rote Bau ein neues Issue." || true', grund: 'Schließen eines Meldungs-Issues; scheitert es, wird der nächste Lauf es erneut versuchen' },
   { datei: 'tools/commit-data-test-quarantaene.sh', text: 'npm.txt" || true', grund: 'Testskript: grep -c ohne Treffer endet mit 1, 0 ist die Erwartung' },
   { datei: 'tools/commit-data-test-verworfen.sh', text: 'tr -d \'\\n\' || true', grund: 'Testskript: fehlende Datei auf origin ist ein Prüffall' },

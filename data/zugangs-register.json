@@ -53,6 +53,9 @@
     "pr-pruefer.yml": {
       "name": "Claude — Pull Request prüfen (startet je PR)",
       "claude": true
+    },
+    "freenet-sprache.yml": {
+      "name": "freenet — Sprache der Filme"
     }
   },
   "zugaenge": [
@@ -305,6 +308,7 @@
         "delta-wache.yml",
         "extension-version.yml",
         "fund-nachliefern.yml",
+        "freenet-sprache.yml",
         "offizielle-news.yml",
         "refresh-data.yml",
         "refresh-hourly.yml",
@@ -341,6 +345,7 @@
         "delta-wache.yml",
         "extension-version.yml",
         "fund-nachliefern.yml",
+        "freenet-sprache.yml",
         "offizielle-news.yml",
         "refresh-data.yml",
         "refresh-hourly.yml",

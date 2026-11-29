@@ -1023,6 +1023,12 @@ Daniel: Kachel `t=26256` zeige kein Cover, den japanischen Namen und „7 Staffe
 - **Zahlen:** vorher 2.856 Einträge, 191 `keiner` ohne Eintrag (190 `vergebenAn` + Ookami); nachher 3.047 Einträge, 0 fehlen. 188 kamen aus dem Cache (Stand 03.09.2026), 3 per Abruf.
 - **Warnung:** `check:bestand` (`check-katalog-eingefroren-bestand.ts`) warnt (ohne Fehlschlag), wenn eine `keiner`-Kennung nicht eingefroren ist, und nennt den Befehl. Neue `keiner`-Kennungen entstehen mit jedem Abgleichlauf, der Nachtrag wiederholt sich also bis zum Abschalten des Abrufs.
 
+## Eingefrorene Medien für den Hauptbestand: Transformers 2265 und 2268 (29.11.2026)
+
+- **Anlass:** AniList antwortet für 2265 (Transformers The Movie) und 2268 (Transformers Generation 1) mit 404 (VM und Entwicklerrechner, 29.11.2026). Beide kommen über aniSearch (Deutsch vertont, `ausAnisearchDubs`) nur aus `data/cache/anilist-by-id.json` in den Hauptbestand; die CI hielt sie im alten Actions-Cache, ein Neuaufbau des Caches oder der Cache der Oracle-VM hätte sie verloren, und der Verlustriegel (`ABBRUCH: 2 Titel wuerden aus dem Datensatz fallen`) stoppte den Bau.
+- **Warum nicht `anilist-eingefroren.json`:** Diese Datei trägt `KatalogEintrag` (Katalog und `ohne-synchro.json`); `baueTitel` (`bau/02-titel.ts`) baut den Hauptbestand aber nur aus vollen Medien (`byMal`, `byAniId`). Katalog-Einfrieren hält die beiden also nicht im Bestand.
+- **Datei:** `data/stammdaten/anilist-by-id-eingefroren.json` (`eintraege`: Kennung → Medium, wortgleich aus dem Cache `anilist-by-id.json` des CI-Artefakts `data-cache` vom 28.11.2026). Leser: `ladeByIdMitEingefrorenen` (`pipeline/lib/by-id-eingefroren.ts`) in `ladeQuellen`; der Cache gewinnt bei gleicher Kennung, die Datei füllt nur Fehlendes. Die Notbremse „Cache leer“ prüft weiter den Cache allein. Zusicherung: `pipeline/check-by-id-eingefroren.ts` (`check:logic`). Weitere Titel, die AniList nicht mehr liefert, kommen mit demselben Muster dazu (Eintrag aus dem Artefakt, nie erfunden).
+
 ## Fremde Originalschrift bei einem aniSearch-Titel: 1 Fall, Feld geleert (14.10.2026)
 
 - **Befund:** Titel 10013612 (aniSearch 13612, „SAO Alternative: GGO – Refrain“) trug als `titleNative` den Namen der Toji-no-Miko-Zusammenfassung (aniSearch 13554) plus „ルフラン“. Ursache ist aniSearch selbst: Die API (`title_native`, Archiv `data/anisearch-eintraege.json`, Feld `n`) und die Titelliste (`ja-kanji`) liefern denselben falschen Wert. Ein richtiger Wert steht nirgends im Repo (AniList führt den Titel nicht), also wurde `n` entfernt statt geraten.

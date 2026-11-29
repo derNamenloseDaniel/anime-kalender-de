@@ -36,6 +36,8 @@ export const FRISTEN_STUNDEN = {
   'offizielle-news.yml': 36,
   'meldungskopie.yml': 36,
   'refresh-weekly.yml': 336,
+  // Wochenlauf (Samstag 22 UTC, ~4 h); Frist 1,5 Takte, Lücke noch ungemessen (neu 29.11.2026): nach drei Läufen gegen gh run list nachmessen.
+  'freenet-sprache.yml': 252,
   'tonspuren-monatlich.yml': 1008,
 }
 

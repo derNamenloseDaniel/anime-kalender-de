@@ -10,6 +10,7 @@ import { loadCurated } from '../lib/curated.ts'
 import { ladeAnisearchAbruf } from '../lib/anisearch-verworfen.ts'
 import { anisearchBruecke } from '../lib/anisearch-katalog-ids.ts'
 import { sperreSerienTreffer } from '../lib/treffer-erben.ts'
+import { ladeByIdMitEingefrorenen } from '../lib/by-id-eingefroren.ts'
 
 /** Je AniList-ID: deutsche Handlung, FSK und Anbieter aus TMDB (`data/tmdb-titles.json`). */
 export type TmdbTitelEintrag = {
@@ -47,7 +48,9 @@ export type AnisearchEintrag = {
 export function ladeQuellen() {
   const confidenceRaw = readJson<Record<string, DubConfidence>>('data/cache/dub-confidence.json', {})
   const byMal = readJson<Record<string, AniListMedia>>('data/cache/anilist-media.json', {})
-  const byAniId = readJson<Record<string, AniListMedia>>('data/cache/anilist-by-id.json', {})
+  const byAniIdCache = readJson<Record<string, AniListMedia>>('data/cache/anilist-by-id.json', {})
+  /* Eingefrorene Medien (AniList liefert sie nicht mehr) füllen nur, was der Cache nicht hat. */
+  const byAniId = ladeByIdMitEingefrorenen(byAniIdCache)
   const curatedIds = readJson<Record<string, number>>('data/curated-ids.json', {})
   // Liegt bewusst im Repo statt im Cache: ohne TMDB-Key soll ein Build die
   // bereits ermittelten FSK-Angaben nicht wieder verlieren.
@@ -98,7 +101,7 @@ export function ladeQuellen() {
   // `data:build` ohne vorheriges `data:fetch` auf, und `data/cache/` liegt
   // bewusst nicht im Repo. Der Kalender stand danach eine Stunde lang ohne
   // Genre- und Keyword-Filter da.
-  if (!Object.keys(byMal).length && !Object.keys(byAniId).length) {
+  if (!Object.keys(byMal).length && !Object.keys(byAniIdCache).length) {
     console.error(
       'Abbruch: data/cache/ ist leer — ohne AniList-Daten gäbe es keinen einzigen Titel.\n' +
         'Erst `npm run data:fetch` laufen lassen. Der bestehende Datensatz bleibt unangetastet.',

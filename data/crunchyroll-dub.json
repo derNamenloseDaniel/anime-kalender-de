@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-29T00:21:05.207Z",
+  "scrapedAt": "2026-11-29T09:01:42.812Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -23407,7 +23407,7 @@
       "seriesId": "G4PH0WX5J",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-22",
+      "geprueftAm": "2026-11-29",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -23568,10 +23568,10 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00384020JAJP",
-          "folgen": 8,
-          "kacheln": 8,
-          "deutsch": 5,
-          "fremd": 1,
+          "folgen": 9,
+          "kacheln": 9,
+          "deutsch": 6,
+          "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
@@ -23603,11 +23603,18 @@
               "guid": "GE00384113DEDE",
               "laufend": 5,
               "verfuegbarAb": "2026-11-22T10:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GE00384114DEDE",
+              "laufend": 6,
+              "verfuegbarAb": "2026-11-29T09:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384114DEDE",
         "GE00384113DEDE",
         "GE00384112DEDE",
         "GE00384111DEDE",
@@ -169273,7 +169280,7 @@
       "seriesId": "G4PH0WX5J",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-22",
+      "geprueftAm": "2026-11-29",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -169434,10 +169441,10 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00384020JAJP",
-          "folgen": 8,
-          "kacheln": 8,
-          "deutsch": 5,
-          "fremd": 1,
+          "folgen": 9,
+          "kacheln": 9,
+          "deutsch": 6,
+          "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
@@ -169469,11 +169476,18 @@
               "guid": "GE00384113DEDE",
               "laufend": 5,
               "verfuegbarAb": "2026-11-22T10:00:00Z"
+            },
+            {
+              "nummer": 6,
+              "guid": "GE00384114DEDE",
+              "laufend": 6,
+              "verfuegbarAb": "2026-11-29T09:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384114DEDE",
         "GE00384113DEDE",
         "GE00384112DEDE",
         "GE00384111DEDE",

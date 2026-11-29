@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { aenderungenAusGit, aenderungNurStempel, nurStempel } from './stempel-nur.mjs'
+import { aenderungenAusGit, aenderungNurStempel, meldung, nurStempel } from './stempel-nur.mjs'
 
 const meta = (zeit, titel = 2927) => `{\n  "generatedAt": "${zeit}",\n  "titleCount": ${titel}\n}\n`
 const eingabe = (a, b) => JSON.stringify({ stand: { 'crunchyroll-neu': a, 'tv-programm': b, motn: '2026-11-28T23:58:52.673Z' }, zurueck: [] }, null, 2)
@@ -70,20 +70,47 @@ test('17-vorfaelle.md: ein neuer Vorfall ist echt', () => {
 
 test('aenderungenAusGit: liest nur geänderte Pfade mit Regel (HEAD gegen Index), neue und fremde Dateien bleiben ohne Text', () => {
   const gelesen = []
-  const git = () => 'M\0public/data/meta.json\0A\0public/data/meta-neu.json\0M\0public/data/titles.json\0D\0data/source-health.json\0'
+  const git = () =>
+    'M\0public/data/meta.json\0A\0public/data/meta-neu.json\0M\0public/data/titles.json\0D\0data/source-health.json\0M\0data/bestand-historie.jsonl\0M\0daniel-zum-abarbeiten/listen/17-vorfaelle.md\0'
   const lesen = (ref) => {
     gelesen.push(ref)
     return ref.startsWith('HEAD:') ? meta('2026-11-29T09:10:19.333Z') : meta('2026-11-29T10:09:15.090Z')
   }
   const liste = aenderungenAusGit(git, lesen)
-  assert.deepEqual(gelesen, ['HEAD:public/data/meta.json', ':public/data/meta.json'])
+  assert.deepEqual(gelesen, [
+    'HEAD:public/data/meta.json',
+    ':public/data/meta.json',
+    'HEAD:data/bestand-historie.jsonl',
+    ':data/bestand-historie.jsonl',
+    'HEAD:daniel-zum-abarbeiten/listen/17-vorfaelle.md',
+    ':daniel-zum-abarbeiten/listen/17-vorfaelle.md',
+  ])
   assert.deepEqual(liste.map((a) => [a.pfad, a.alt !== null]), [
     ['public/data/meta.json', true],
     ['public/data/meta-neu.json', false],
     ['public/data/titles.json', false],
     ['data/source-health.json', false],
+    ['data/bestand-historie.jsonl', true],
+    ['daniel-zum-abarbeiten/listen/17-vorfaelle.md', true],
   ])
-  assert.deepEqual(nurStempel(liste).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json'])
+  assert.deepEqual(nurStempel(liste).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json', 'data/bestand-historie.jsonl', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'])
+})
+
+test('JSON-Regeln: Stempel in Listen zählen, ein Nicht-Stempel unter lastRun und ein anderer Zeitwert (leerSeit) sind echt', () => {
+  const eingabeListe = (z) => JSON.stringify({ stand: {}, zurueck: [z] })
+  assert.equal(aenderungNurStempel({ pfad: 'public/data/eingabe-stand.json', alt: eingabeListe('2026-11-29T09:01:34.349Z'), neu: eingabeListe('2026-11-29T10:01:34.349Z') }), true)
+  const quelle = (lauf, leer) => JSON.stringify({ q: [{ lastRun: lauf, leerSeit: leer }] })
+  const pfad = 'data/source-health.json'
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', 'a'), neu: quelle('2026-11-29T10:00:00.000Z', 'a') }), true)
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', '2026-11-28T02:38:16.090Z'), neu: quelle('2026-11-29T09:00:00.000Z', '2026-11-29T02:38:16.090Z') }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt: quelle('gesperrt (HTTP 403)', 'a'), neu: quelle('gesperrt (HTTP 429)', 'a') }), false)
+})
+
+test('Logzeile: bei echter Änderung die ersten fünf Pfade und die Restzahl', () => {
+  assert.equal(meldung({ ja: true, echt: [], anzahl: 5 }), 'Nur Zeitstempel in 5 Datei(en).')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b'], anzahl: 3 }), 'Echte Änderung: a, b')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b', 'c', 'd', 'e'], anzahl: 5 }), 'Echte Änderung: a, b, c, d, e')
+  assert.equal(meldung({ ja: false, echt: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], anzahl: 9 }), 'Echte Änderung: a, b, c, d, e (+2)')
 })
 
 // Prozesstest gegen echtes git im Wegwerf-Repo: Exit 0 nur bei reinem Stempel, 1 bei echter Änderung und bei Fehler (kein Repo).

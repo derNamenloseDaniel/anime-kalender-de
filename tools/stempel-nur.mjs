@@ -79,6 +79,12 @@ export function nurStempel(aenderungen) {
   return { ja: aenderungen.length > 0 && echt.length === 0, echt, anzahl: aenderungen.length }
 }
 
+/** Logzeile zum Ergebnis von `nurStempel`: bei echter Änderung die ersten fünf Pfade. */
+export function meldung(r) {
+  if (r.ja) return `Nur Zeitstempel in ${r.anzahl} Datei(en).`
+  return `Echte Änderung: ${r.echt.slice(0, 5).join(', ')}${r.echt.length > 5 ? ` (+${r.echt.length - 5})` : ''}`
+}
+
 /** Texte nur für Pfade mit Regel lesen (Bilder u. a. werden nie geladen). */
 export function aenderungenAusGit(git, lesen) {
   const roh = git(['diff', '--staged', '--name-status', '--no-renames', '-z'])
@@ -98,8 +104,7 @@ function main() {
   const git = (args) => execFileSync('git', args, { encoding: 'utf8', timeout: 60000, maxBuffer: 256 * 1024 * 1024, windowsHide: true })
   try {
     const r = nurStempel(aenderungenAusGit(git, (ref) => git(['show', ref])))
-    if (r.ja) console.log(`Nur Zeitstempel in ${r.anzahl} Datei(en).`)
-    else console.log(`Echte Änderung: ${r.echt.slice(0, 5).join(', ')}${r.echt.length > 5 ? ` (+${r.echt.length - 5})` : ''}`)
+    console.log(meldung(r))
     return r.ja ? 0 : 1
   } catch (fehler) {
     console.log(`Stempelprüfung nicht möglich (${String(fehler.message).split('\n')[0]}), es wird committet.`)

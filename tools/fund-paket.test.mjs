@@ -108,9 +108,22 @@ try {
     const geaendert = sh(ursprung, `git diff --name-only main ${zweig}`).out.trim().split('\n').sort().join(',')
     return { r, geaendert }
   }
-  const aus = einreichen(10, '')
+  // Schalter aus (nicht gesetzt, leer, 0): selbst mit Zielordner entsteht kein Paket und keine Meldung.
+  const aus = einreichen(10, `QUELLEN_R2_ZIEL="${posix(join(dir, 'paket10'))}"`)
   pruefe('Schalter aus: Lauf endet mit Erfolg', aus.r.status === 0, aus.r.out.slice(-500))
   pruefe('Schalter aus: kein Paket-Ordner, keine Paket-Meldung', !existsSync(join(dir, 'paket10')) && !aus.r.out.includes('Fund-Paket'), aus.r.out.slice(-300))
+  for (const wert of ['', '0']) {
+    const nr = wert === '' ? 13 : 14
+    const r = einreichen(nr, `QUELLEN_R2=${wert} QUELLEN_R2_ZIEL="${posix(join(dir, `paket${nr}`))}"`)
+    pruefe(`Schalter „${wert}“: kein Paket`, r.r.status === 0 && !existsSync(join(dir, `paket${nr}`)), r.r.out.slice(-300))
+  }
+  // Der Lauf hat seine Dateien auf diesem Stand geholt; main bewegt sich danach (anderer Klon) und darf die Basis nicht verschieben.
+  const laufStand = sh(lauf, 'git rev-parse HEAD').out.trim()
+  const anderer = join(dir, 'anderer')
+  sh(dir, 'git clone -q ursprung.git anderer 2>/dev/null')
+  writeFileSync(join(anderer, 'fremd.txt'), 'fremd')
+  sh(anderer, `git add -A && ${git} commit -q -m fremd && git push -q origin HEAD:main`)
+  const mainStand = sh(ursprung, 'git rev-parse main').out.trim()
   const paket = join(dir, 'paket11')
   const an = einreichen(11, `QUELLEN_R2=1 QUELLEN_R2_ZIEL="${posix(paket)}"`)
   pruefe('Schalter an: Lauf endet mit Erfolg', an.r.status === 0, an.r.out.slice(-500))
@@ -119,7 +132,13 @@ try {
   pruefe('Paket: genau die Listendateien, nicht die fremde', mAn.dateien.map((d) => d.pfad).join() === 'data/anisearch.json,data/cinestar.json', mAn.dateien)
   pruefe('Paket: Hash der Datei stimmt', mAn.dateien[0].sha256 === sha('{"v":11}'), mAn.dateien[0])
   pruefe('Paket: Lauf, Sammler, Nachricht', mAn.lauf === '11' && mAn.workflow === 'Sammler' && mAn.job === 'jobx' && mAn.nachricht === 'chore(data): T11', mAn)
-  pruefe('Paket: Basis = jüngster main (Sha des Ursprungs)', mAn.basis === start && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(mAn.zeit), [mAn.basis, start])
+  pruefe('Paket: Basis = Stand, auf dem der Lauf startete, nicht der bewegte main', mAn.basis === laufStand && mAn.basis !== mainStand && laufStand !== start, [mAn.basis, laufStand, mainStand])
+  pruefe('Paket: Zeit als UTC-Stempel', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(mAn.zeit), mAn.zeit)
+  // Ohne QUELLEN_R2_ZIEL landet das Paket unter RUNNER_TEMP/fund-paket.
+  const rt = join(dir, 'rt')
+  mkdirSync(rt)
+  const standard = einreichen(15, `QUELLEN_R2=1 RUNNER_TEMP="${posix(rt)}"`)
+  pruefe('Standardziel: <RUNNER_TEMP>/fund-paket/fund.tar.gz', standard.r.status === 0 && existsSync(join(rt, 'fund-paket/fund.tar.gz')), standard.r.out.slice(-300))
 
   // 5. Paket scheitert (Fund-Ordner fehlt): Warnung, Pull Request trotzdem eingereicht.
   writeFileSync(join(lauf, 'data/cinestar.json'), '{"n":12}')

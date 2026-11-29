@@ -123,6 +123,8 @@ fi
 #    Wer während eines laufenden Sammlers einen Workflow änderte, ließ dessen Pull Request scheitern — der Wochenlauf vom 05.10.2026 verlor so 107 Minuten
 #    Abrufe. Auf dem jüngsten `main` geschnitten stimmen die Dateien überein; ändert sich `main` genau zwischen Schnitt und Push, setzt die Schleife neu auf.
 PUSH_OK=0
+# Stand, auf dem der Lauf seine Dateien geholt hat (vor dem Aufsetzen auf main); das R2-Paket nennt ihn als Basis.
+LAUF_BASIS="$(git rev-parse HEAD)"
 for versuch in 1 2 3; do
   git fetch origin main --quiet
   quellen_aufsetzen origin/main
@@ -167,7 +169,7 @@ fi
 # zu einem Paket mit Manifest; hochgeladen wird noch nichts. Ein Fehler hier kostet den Pull Request nichts.
 if [ "${QUELLEN_R2:-}" = 1 ]; then
   node tools/fund-paket.mjs --fund "${FUND_DIR:-/nonexistent}" --ziel "${QUELLEN_R2_ZIEL:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/fund-paket}" --lauf "${GITHUB_RUN_ID:-lokal}" \
-    --workflow "${GITHUB_WORKFLOW:-lokal}" --job "${GITHUB_JOB:-lokal}" --nachricht "$NACHRICHT" --basis "$(git rev-parse origin/main)" --zeit "$(date -u +%Y-%m-%dT%H:%M:%SZ)" </dev/null \
+    --workflow "${GITHUB_WORKFLOW:-lokal}" --job "${GITHUB_JOB:-lokal}" --nachricht "$NACHRICHT" --basis "$LAUF_BASIS" --zeit "$(date -u +%Y-%m-%dT%H:%M:%SZ)" </dev/null \
     || echo "::warning title=Fund-Paket::Das R2-Paket konnte nicht gebaut werden; der Pull Request ist davon nicht betroffen."
 fi
 

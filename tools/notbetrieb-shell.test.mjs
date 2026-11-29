@@ -53,7 +53,11 @@ function kulisse({ echtGit = false, commitData = '' } = {}) {
     gitIn(repo, 'init', '-q', '-b', 'main')
     gitIn(repo, 'add', '-A')
     gitIn(repo, 'commit', '-q', '-m', 'basis')
+    schreibe(join(repo, 'zweiter.txt'), 'zweiter Commit, damit es eine Historie gibt\n')
+    gitIn(repo, 'add', 'zweiter.txt')
+    gitIn(repo, 'commit', '-q', '-m', 'zweiter')
     gitIn(home, 'init', '-q', '--bare', '-b', 'main', join(home, 'gh-quelle.git'))
+    gitIn(join(home, 'gh-quelle.git'), 'config', 'uploadpack.allowFilter', 'true')
     gitIn(repo, 'push', '-q', join(home, 'gh-quelle.git'), 'main')
     gitIn(repo, 'remote', 'add', 'gh', join(home, 'gh-quelle.git'))
     gitIn(repo, 'fetch', '-q', 'gh', 'main')
@@ -119,7 +123,8 @@ if (process.platform !== 'win32') {
 }
 
 const heads = (repo) => gitIn(repo, 'for-each-ref', '--format=%(refname) %(objectname)')
-const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STUB_LOG"\necho neu >> daten.txt\ngit add daten.txt\ngit commit -q -m "Sim-Commit"\ngit push -q && echo "PUSH_OK" >> "$STUB_LOG"\nexit 0\n'
+// Wie pipeline/lib/patchnotes-datum.ts: der flache Klon holt seine Historie aus `origin` (ohne Blobs); danach pusht der Lauf wie commit-data.sh.
+const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STUB_LOG"\ngit fetch -q --unshallow --filter=blob:none origin\necho "historie $(git rev-list --count HEAD) flach=$(git rev-parse --is-shallow-repository)" >> "$STUB_LOG"\necho neu >> daten.txt\ngit add daten.txt\ngit commit -q -m "Sim-Commit"\ngit push -q && echo "PUSH_OK" >> "$STUB_LOG"\nexit 0\n'
 
 { // Simulation: frischer Klon, VM-git (Repo, ak-origin.git, Cache) bleibt unberührt, Klon danach weg
   const k = kulisse({ echtGit: true, commitData: commitUndPush })
@@ -134,6 +139,7 @@ const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STU
   assert.deepEqual(heads(join(k.home, 'ak-origin.git')), vorher.origin, 'ak-origin.git unberührt')
   assert.equal(gitIn(k.repo, 'rev-parse', 'refs/remotes/gh/main'), vorher.kopf, 'gh/main unverändert')
   assert.match(r.aufrufe, /^commit-data-pwd .*\/ak-sim\/repo$/m, 'commit-data läuft im Klon')
+  assert.match(r.aufrufe, /^historie 2 flach=false$/m, 'das Wegwerf-Origin trägt die Historie (Patch-Notes-Stempel vertieft daraus)')
   assert.match(r.aufrufe, /^PUSH_OK$/m, 'Push ging ins Wegwerf-Origin')
   assert.doesNotMatch(r.aufrufe, /^npm-pwd .*\/anime-kalender-de$/m, 'kein Bauschritt im VM-Repo')
   assert.match(r.aufrufe, /^npm-pwd .*\/ak-sim\/repo$/m, 'Bauschritte im Klon')
@@ -260,6 +266,7 @@ function syncKulisse() {
   const home = join(wurzel, 'home')
   mkdirSync(quelle)
   git(quelle, 'init', '-q', '-b', 'main')
+  git(quelle, 'config', 'uploadpack.allowFilter', 'true') // wie GitHub: das Vervollständigen einer flachen Kopie fragt ohne Blobs an
   schreibe(join(quelle, 'daten.txt'), 'eins\n')
   schreibe(join(quelle, 'tools', 'notbetrieb.mjs'), '// wächter v1\n')
   schreibe(join(quelle, 'tools', 'notbetrieb-vm', 'vm-lauf.sh'), '#!/bin/sh\n# v1\n')

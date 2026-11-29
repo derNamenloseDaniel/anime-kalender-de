@@ -12,9 +12,10 @@ mkdir -p "$DIR"
 exec 9>"$HOME/.ak-lauf.lock"
 if command -v flock >/dev/null; then flock -n 9 || { echo "Abgleich übersprungen: Datenlauf aktiv"; exit 3; }; fi
 cd "$REPO"
-# Nie flach: der frühere flache Abruf machte die VM-Kopie shallow (Befund 29.11.2026); eine schon flache Kopie wird hier vervollständigt.
+# Nie flach: der frühere flache Abruf machte die VM-Kopie shallow (Befund 29.11.2026); eine schon flache Kopie wird hier vervollständigt,
+# ohne Blobs (Messung auf der VM: 4 s und +18 MB, mit Blobs 129 s und +585 MB). Die Blobs der Spitze holt der Reset unten nach.
 unshallow=""
-[ "$(git rev-parse --is-shallow-repository)" = true ] && unshallow="--unshallow"
+[ "$(git rev-parse --is-shallow-repository)" = true ] && unshallow="--unshallow --filter=blob:none"
 git fetch -q $unshallow "$QUELLE" main || { echo "Abgleich ROT: fetch"; exit 1; }
 neu="$(git rev-parse FETCH_HEAD)"
 letzter="$(sed -n 's/.*"sha": *"\([0-9a-f]*\)".*/\1/p' "$DIR/sync.json" 2>/dev/null || true)"

@@ -2517,6 +2517,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2531,6 +2532,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2545,6 +2547,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2559,6 +2562,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2573,6 +2577,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2587,6 +2592,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },
@@ -2601,6 +2607,7 @@
    }
   ],
   "tests": [
+   "npx tsx pipeline/check-freenet-sprache.ts",
    "npx tsx tools/worker-wecker.test.ts"
   ]
  },

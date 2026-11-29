@@ -3,8 +3,9 @@
  * Läuft in `check:logic`, kein Netz; die Antworten sind gekürzte echte Abrufe vom 29.11.2026 (Aura, Ghost in the Shell, Prinzessin Mononoke, Mushi-Shi S01).
  */
 import type { Title } from '../shared/types.ts'
-import { type Abruf, type FreenetBefund, type FreenetDatei, befundeAusAntwort, freenetFilmKennung, holeFreenetItems, reihenfolge, setzeFreenetSprache, spracheAusItem } from './lib/freenet-sprache.ts'
+import { ABSTAND_MS, type Abruf, type FreenetBefund, type FreenetDatei, befundeAusAntwort, freenetFilmKennung, holeFreenetItems, reihenfolge, setzeFreenetSprache, spracheAusItem } from './lib/freenet-sprache.ts'
 import { kennzeichneFreenet } from './lib/schwester-shop.ts'
+import { abstandMin, faelligeLaeufe } from '../shared/weckplan.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
@@ -38,6 +39,18 @@ pruefe('„Deutsch (Audiodeskription)“ ohne reines Deutsch: offen, nicht ohne-
 pruefe('Kennung Film', freenetFilmKennung('https://freenet-video.meinvod.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Kennung bei shop.freenet-video.de', freenetFilmKennung('https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638') === 'mo43752638')
 pruefe('Serie hat keine Filmkennung', freenetFilmKennung('https://freenet-video.meinvod.de/mushi-shi-s01-se45148453') === undefined)
+pruefe('Kennung mit Schrägstrich am Ende', freenetFilmKennung('https://freenet-video.meinvod.de/aura-mo43752638/') === 'mo43752638')
+pruefe('Kennung mit Suchteil in der Adresse', freenetFilmKennung('https://freenet-video.meinvod.de/aura-mo43752638?x=1') === 'mo43752638')
+pruefe('Sprachen bleiben am Befund (nur Japanisch)', JSON.stringify(spracheAusItem({ languages: ['Japanisch'] })) === JSON.stringify({ sprache: 'ohne-deutsch', sprachen: ['Japanisch'] }))
+pruefe('offen trägt die gelesenen Sprachen', JSON.stringify(spracheAusItem({ languages: ['Deutsch (Audiodeskription)'] }).sprachen) === JSON.stringify(['Deutsch (Audiodeskription)']))
+pruefe('Leerstrings und Nicht-Strings fallen heraus, Leerraum um „Deutsch“ stört nicht', JSON.stringify(spracheAusItem({ languages: ['', 3, ' Deutsch '] })) === JSON.stringify({ sprache: 'de', sprachen: [' Deutsch '] }))
+pruefe('nur Leerraum → offen, nicht ohne-deutsch', spracheAusItem({ languages: ['  '] }).sprache === 'offen')
+pruefe('languages als Text statt Liste → offen', spracheAusItem({ languages: 'Deutsch' }).sprache === 'offen')
+pruefe('Befund trägt Datum und Sprachen', JSON.stringify(b.mo42896013) === JSON.stringify({ sprache: 'de', sprachen: ['Deutsch'], am: '2026-11-29' }), b.mo42896013)
+pruefe('Abstand zwischen Abrufen: 300 s laut robots.txt (Crawl-delay)', ABSTAND_MS === 300_000)
+pruefe('Wecker: Samstag 22 UTC startet den Sammler', faelligeLaeufe(new Date('2026-11-28T22:00:00Z')).includes('freenet-sprache.yml'))
+pruefe('Wecker: Freitag 22 UTC und Samstag 21 UTC nicht', !faelligeLaeufe(new Date('2026-11-27T22:00:00Z')).includes('freenet-sprache.yml') && !faelligeLaeufe(new Date('2026-11-28T21:00:00Z')).includes('freenet-sprache.yml'))
+pruefe('Wecker: Mindestabstand 3 Tage', abstandMin('freenet-sprache.yml') === 4320)
 pruefe('keine Adresse: keine Kennung, kein Absturz', freenetFilmKennung('kein-url-mo123') === undefined)
 pruefe('TMDB-Adresse hat keine', freenetFilmKennung('https://www.themoviedb.org/movie/227268/watch?locale=DE') === undefined)
 
@@ -102,7 +115,52 @@ const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
   const gelesen: string[] = []
   const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, (x) => gelesen.push(...Object.keys(x)))
   pruefe('Ablauf: robots, Pause, Gruppe von 5, Pause, Rest; keine Pause am Ende', k.spur.join(' | ') === 'robots | pause | abruf mo1,mo2,mo3,mo4,mo5 | pause | abruf mo6,mo7', k.spur)
-  pruefe('alle sieben gelesen, zwei Abrufe', lauf.abrufe === 2 && lauf.gelesen === 7 && gelesen.length === 7, lauf)
+  pruefe('alle sieben gelesen, zwei Abrufe, nicht pausiert', lauf.abrufe === 2 && lauf.gelesen === 7 && gelesen.length === 7 && lauf.pausiert === false, lauf)
+}
+{
+  const k = kulisse()
+  const lauf = await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5'], k.abruf, heute, () => {}, () => {})
+  pruefe('genau eine volle Gruppe: ein Abruf, keine Pause danach', lauf.abrufe === 1 && k.spur.join(' | ') === 'robots | pause | abruf mo1,mo2,mo3,mo4,mo5', k.spur)
+}
+{
+  const k = kulisse()
+  const befunde: Record<string, FreenetBefund>[] = []
+  await holeFreenetItems(['mo1', 'mo2'], k.abruf, '2026-11-29', () => {}, (x) => befunde.push(x))
+  pruefe('Befund aus dem Abruf trägt das Datum des Laufs', befunde[0]?.mo1?.am === '2026-11-29' && befunde[0]?.mo2?.am === '2026-11-29', befunde)
+}
+for (const status of [199, 300, 500]) {
+  const k = kulisse({ status: () => status })
+  const warnungen: string[] = []
+  const gelesen: string[] = []
+  await holeFreenetItems(['mo1', 'mo2'], k.abruf, heute, (t) => warnungen.push(t), (x) => gelesen.push(...Object.keys(x)))
+  pruefe(`HTTP ${status}: kein Befund, Warnzeile mit Status und Kennungen`, gelesen.length === 0 && warnungen.some((w) => w.includes(`HTTP ${status}`) && w.includes('mo1,mo2')), warnungen)
+}
+for (const status of [200, 201, 299]) {
+  const k = kulisse({ status: () => status })
+  const gelesen: string[] = []
+  await holeFreenetItems(['mo1'], k.abruf, heute, () => {}, (x) => gelesen.push(...Object.keys(x)))
+  pruefe(`HTTP ${status} gilt als Antwort`, gelesen.join() === 'mo1')
+}
+{
+  const k = kulisse({ robots: { status: 404, text: 'User-agent: *\nDisallow: /' } })
+  const lauf = await holeFreenetItems(['mo1'], k.abruf, heute, () => {}, () => {})
+  pruefe('robots 404: keine Datei, der Text der Fehlerseite zählt nicht', lauf.abrufe === 1)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: anime-kalender-de\nDisallow: /\n' } })
+  const warnungen: string[] = []
+  const lauf = await holeFreenetItems(['mo1'], k.abruf, heute, (t) => warnungen.push(t), () => {})
+  pruefe('robots sperrt uns namentlich: kein Abruf, Warnzeile', lauf.abrufe === 0 && warnungen.some((w) => w.includes('robots.txt sperrt')), warnungen)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /ajax/Other\nDisallow: /suche/\n' } })
+  const lauf = await holeFreenetItems(['mo1'], k.abruf, heute, () => {}, () => {})
+  pruefe('robots sperrt nur einen anderen Pfad: Abruf läuft', lauf.abrufe === 1)
+}
+{
+  const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /ajax/GetItem\n' } })
+  const lauf = await holeFreenetItems(['mo1'], k.abruf, heute, () => {}, () => {})
+  pruefe('robots sperrt den Pfad GetItem: kein Abruf', lauf.abrufe === 0)
 }
 {
   const k = kulisse({ status: (g) => (g.includes('mo6') ? 429 : 200) })
@@ -133,8 +191,10 @@ const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
 }
 {
   const k = kulisse({ robots: { status: 503, text: '' } })
-  const lauf = await holeFreenetItems(ids, k.abruf, heute, () => {}, () => {})
+  const warnungen: string[] = []
+  const lauf = await holeFreenetItems(ids, k.abruf, heute, (t) => warnungen.push(t), () => {})
   pruefe('robots 503: kein Abruf der Items', lauf.abrufe === 0 && !k.spur.some((s) => s.startsWith('abruf')), k.spur)
+  pruefe('robots 503: Warnzeile mit Status', warnungen.some((w) => w.includes('nicht lesbar') && w.includes('503')), warnungen)
 }
 {
   const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nDisallow: /ajax/\n' } })
@@ -146,6 +206,7 @@ const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
   const viele = Array.from({ length: 400 }, (_, i) => `mo${i + 1}`)
   const lauf = await holeFreenetItems(viele, k.abruf, heute, () => {}, () => {})
   pruefe('höchstens 58 Abrufe je Lauf', lauf.abrufe === 58 && k.spur.filter((s) => s.startsWith('abruf')).length === 58, lauf.abrufe)
+  pruefe('Pausen: nach robots und zwischen den Abrufen, keine nach dem letzten (58)', k.spur.filter((s) => s === 'pause').length === 58 && k.spur.at(-1)!.startsWith('abruf'), k.spur.slice(-3))
 }
 {
   const k = kulisse()

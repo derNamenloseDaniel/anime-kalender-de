@@ -34,6 +34,7 @@ import { recordSource } from './lib/health.ts'
 import { meldeAbbruch } from './lib/abbruch.ts'
 import { belegeAktualisieren } from './lib/woche-bild.ts'
 import { neueEintraege } from './lib/woche-neue-eintraege.ts'
+import { neueAbweichungen } from './lib/woche-vorfaelle.ts'
 
 const args = process.argv.slice(2)
 const HEADED = args.includes('--head')
@@ -280,13 +281,14 @@ export async function artikelAuswerten(roh: WocheRoh, artikel: string, heute: st
   const { eintraege, marken } = eintraegeAus(roh, wocheAb)
   const entschieden = zeilenEntscheiden(eintraege, heute)
   const programm: WochenProgramm = { geholtAm: new Date().toISOString(), artikel, ueberschrift: roh.ueberschrift, wocheAb, eintraege, ...entschieden }
+  const bisherGemeldet = readJson<Partial<WochenProgramm>>('data/crunchyroll-woche.json', {}).abweichungen ?? []
   writeJson('data/crunchyroll-woche.json', programm)
   recordSource('crunchyroll-woche', eintraege.length, eintraege.length ? undefined : 'Artikel gelesen, aber keine Zeile erkannt', eintraege.length)
   const de = eintraege.filter((e) => e.sprache === 'de')
   log(`${roh.ueberschrift}: ${eintraege.length} Zeilen, davon ${de.length} Synchro (${de.filter((e) => e.abweichend).length} mit eigenem Datum)`)
   log(`Übernommen: ${entschieden.uebernommen.length} Folgen · Abweichungen: ${entschieden.abweichungen.length} · ohne Kalendereintrag: ${entschieden.ohneEintrag.length}`)
   for (const a of entschieden.abweichungen) warn(`Wochenprogramm weicht ab: ${a.titel} Folge ${a.von} am ${a.datum} — ${a.grund}`)
-  await abweichungenMelden(entschieden.abweichungen, artikel)
+  await abweichungenMelden(neueAbweichungen(entschieden.abweichungen, bisherGemeldet), artikel)
   return { eintraege, marken, programm }
 }
 

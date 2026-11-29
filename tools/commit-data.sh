@@ -446,6 +446,16 @@ for versuch in $(seq 1 "$VERSUCHE"); do
     exit 0
   fi
 
+  # Bestandsbau, dessen Diff nur Zeitstempel trägt (meta.generatedAt, Eingabestand, Verlaufszeile): kein Commit, wie bei „Keine Änderung“
+  # (28.11.2026, weniger automatische Commits; Regel und Messung: tools/stempel-nur.mjs). Sammler-Läufe (kein BAU_LAUF) bleiben unberührt.
+  if [ "${BAU_LAUF:-0}" = 1 ] && node tools/stempel-nur.mjs; then
+    git reset --quiet
+    echo "Nur Zeitstempel geändert — nichts zu committen."
+    [ "$LAUF_ROT" = 1 ] && exit 1
+    quittungen_freigeben
+    exit 0
+  fi
+
   # Beleg für den Deploy (tools/logik-beleg.mjs): nur wenn der Inhalt außerhalb der Datenpfade der ist, für den check:logic grün war und der
   # Commit ihn ganz trägt; die Warnung („nähme nicht mit: …“) kommt auf stderr ins Log.
   BELEG="$(node tools/logik-beleg.mjs zeile "$LOGIK_ABDRUCK")" || BELEG=""

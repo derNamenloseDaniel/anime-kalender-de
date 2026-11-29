@@ -155,9 +155,8 @@ const commitUndPush = '#!/usr/bin/env bash\necho "commit-data-pwd $PWD" >> "$STU
   assert.match(log, /^data\/cache\/alt\.json: \{\}$/m, 'Cache ist als Kopie da')
   rmSync(k.home, { recursive: true, force: true })
 }
-{ // Simulation: gh/main nicht lesbar -> Exit 1, kein Bauschritt, Klon weg
+{ // Simulation: GitHub (Remote gh) nicht lesbar -> Exit 1, kein Bauschritt, Klon weg; der VM-Stand allein genügt nicht
   const k = kulisse({ echtGit: true })
-  gitIn(k.repo, 'update-ref', '-d', 'refs/remotes/gh/main')
   gitIn(k.repo, 'remote', 'set-url', 'gh', join(k.home, 'gibt-es-nicht'))
   const r = fahre(k, { AK_NOTBETRIEB_SIM: '1', NOTBETRIEB: '1' })
   assert.equal(r.status, 1, r.aufrufe)

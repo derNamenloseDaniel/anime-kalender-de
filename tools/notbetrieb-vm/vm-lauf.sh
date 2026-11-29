@@ -22,16 +22,17 @@ flock -n 9 || { echo "$(date '+%F %T') $LAUF übersprungen: anderer Lauf aktiv" 
 exec >> "$LOGS/$LAUF-$(date +%F).log" 2>&1
 echo "=== $(date '+%F %T') $LAUF ==="
 REPO_ECHT="$REPO"
-# Die Simulation fährt in einem frischen flachen Klon von gh/main mit eigenem Wegwerf-Origin und wird danach verworfen: sie committet und pusht
-# nie ins VM-git (29.11.2026: sieben Sim-Commits samt zweier voices-Dateien, die `vite build` brachen, blieben im VM-Stand liegen).
+# Die Simulation fährt in einem frischen flachen Klon von main (direkt von GitHub, Adresse des Remotes gh) mit eigenem Wegwerf-Origin und wird
+# danach verworfen: sie committet und pusht nie ins VM-git (29.11.2026: sieben Sim-Commits samt zweier voices-Dateien, die `vite build` brachen,
+# blieben im VM-Stand liegen). Aus der blobfreien VM-Kopie ließe sich nicht klonen: ihr upload-pack lädt fehlende Blobs nicht nach.
 SIM_DIR="$HOME/ak-sim"
 sim_aufsetzen() {
   rm -rf "$SIM_DIR"; mkdir -p "$SIM_DIR/repo"
-  git -C "$REPO_ECHT" fetch -q gh main || echo "Warnung: gh/main nicht aktualisiert, es gilt der letzte Abgleich"
+  local quelle; quelle="$(git -C "$REPO_ECHT" remote get-url gh)" || return 1
   git init -q --bare "$SIM_DIR/origin.git" || return 1
   git -C "$SIM_DIR/origin.git" config receive.shallowUpdate true || return 1
   git init -q "$SIM_DIR/repo" || return 1
-  git -C "$SIM_DIR/repo" fetch -q --depth=1 "file://$REPO_ECHT/.git" +refs/remotes/gh/main:refs/remotes/gh/main || return 1
+  git -C "$SIM_DIR/repo" fetch -q --depth=1 "$quelle" +main:refs/remotes/gh/main || return 1
   git -C "$SIM_DIR/repo" checkout -q -B main gh/main || return 1
   git -C "$SIM_DIR/repo" remote add origin "$SIM_DIR/origin.git" || return 1
   git -C "$SIM_DIR/repo" push -q -u origin main || return 1

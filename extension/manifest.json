@@ -136,6 +136,7 @@
         "prime-such-bruecke.js",
         "prime-region.js",
         "prime-treffer-kopf.js",
+        "prime-meldung-koerper.js",
         "amazon-knopf-zeichnen.js",
         "amazon.js"
       ],

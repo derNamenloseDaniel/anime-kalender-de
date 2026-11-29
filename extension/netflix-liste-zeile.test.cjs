@@ -17,7 +17,7 @@ const pruefe = (name, bedingung, gefunden) => {
 
 const { umgebung } = baueUmgebung('/title/1')
 const timer = []
-umgebung.setTimeout = (fn) => timer.push(fn)
+umgebung.setTimeout = (fn, ms) => timer.push({ fn, ms })
 vm.runInContext(readFileSync(resolve(__dirname, 'netflix-liste-zeile.js'), 'utf8'), vm.createContext(umgebung))
 
 /** Attrappen mit Protokoll: jede Abhängigkeit schreibt ihren Aufruf mit. */
@@ -61,9 +61,9 @@ console.log('Netflix-Prüfliste: Zeile je Titel\n')
   let geklickt = 0
   titel.click = () => geklickt++
   const klickZeile = log.find((l) => l.klick === 'ak-zeile').fn
-  klickZeile({ target: { closest: () => ({}) } })
+  klickZeile({ target: { closest: (sel) => (sel === 'a, button' ? {} : null) } })
   pruefe('Klick auf einen Knopf der Zeile öffnet den Titel nicht', geklickt === 0)
-  klickZeile({ target: { closest: () => null } })
+  klickZeile({ target: { closest: (sel) => (sel === 'a, button' ? null : {}) } })
   pruefe('Klick auf die freie Zeile öffnet den Titel', geklickt === 1)
   const klickTitel = log.find((l) => l.klick === 'ak-titel')
   klickTitel.fn()
@@ -110,14 +110,78 @@ console.log('Netflix-Prüfliste: Zeile je Titel\n')
   pruefe('Wiedervorlage: Klasse und Grund als Tooltip', zeile.classList.contains('ak-wiedervorlage') && zeile.title === 'Zweite Quelle widerspricht')
   pruefe('nichts gemeldet, solange niemand klickt', log.every((l) => !l.tot && !l.weg))
 }
+/** Eine Antwort, die der Test selbst freigibt: so ist der Zustand während des Abrufs zu sehen. */
+function offeneAntwort() {
+  let frei
+  const warte = new Promise((r) => { frei = r })
+  return { warte, frei }
+}
+
+{
+  /* Bereiche stehen mit „, “ getrennt; drei Zustände in einer Staffel, je eine Marke. */
+  const { d } = abhaengigkeiten({ zustand: (st, n) => ({ zustand: ['gemeldet', 'melden', 'erneut'][n - 1] }) })
+  d.alsBereiche = (ns) => [`${ns.join('+')}`, 'x']
+  const zeile = bauen(d, '9', { titel: 'Bereiche', staffeln: [staffel(1, 3)] })
+  const texte = alleElemente(zeile).filter((el) => /^(✓ |↻ )?E\d/.test(String(el.textContent)) && !el.kinder?.length).map((el) => el.textContent)
+  pruefe('mehrere Bereiche stehen mit „, “ getrennt (gemeldet, offen, erneut)', texte.join('|') === '✓ E1, x|E2, x|↻ E3, x', texte)
+  const tooltip = alleElemente(zeile).find((el) => el.title === '3 Folgen')
+  pruefe('Pille trägt die Auskunft der Zeilenfunktion als Tooltip', Boolean(tooltip))
+}
+{
+  const { d } = abhaengigkeiten()
+  const mitName = bauen(d, '10', { titel: 'Name ohne außerhalb', staffeln: [staffel(1, 2), staffel(2, 2, { name: 'Part 2' })] })
+  pruefe('Name allein genügt nicht: Tooltip und Nummer bleiben bei der Staffel', mit(mitName, 'ak-staffel-weg')[1].title === 'Staffel 2 gibt es hier nicht — nur diese Staffel melden' && mit(mitName, 'ak-st')[1].textContent === 'S2', mit(mitName, 'ak-staffel-weg').map((w) => w.title))
+  const ausser = bauen(d, '11', { titel: 'Außerhalb', staffeln: [staffel(1, 2), staffel(2, 2, { ausserhalb: true, name: 'Part 2' })] })
+  pruefe('außerhalb mit Name: Tooltip nennt den Namen', mit(ausser, 'ak-staffel-weg')[1].title === '„Part 2" gibt es hier nicht — nur diese Ausgabe melden', mit(ausser, 'ak-staffel-weg').map((w) => w.title))
+  const ohneFolgen = bauen(d, '12', { titel: 'Ohne Feld', staffeln: [{ nr: 1, film: false, offen: true }] })
+  pruefe('Staffel ohne Folgenzahl: keine Pille', mit(ohneFolgen, 'ak-folge').length === 0)
+}
+async function laufendeMeldung() {
+  /* Während des Abrufs: „…“ und gesperrt; danach bei Fehler Text der Antwort und wieder bedienbar. */
+  const { d, log } = abhaengigkeiten()
+  const antwort = offeneAntwort()
+  d.totMelden = () => antwort.warte
+  d.staffelWegMelden = () => antwort.warte
+  const zeile = bauen(d, '13', { titel: 'Laufend', staffeln: [staffel(1, 2), staffel(2, 2)] })
+  const tot = mit(zeile, 'ak-tot')[0]
+  const totKlick = log.find((l) => l.klick === 'ak-tot').fn
+  await totKlick()
+  const lauf = totKlick()
+  pruefe('„nichts da?“ während des Abrufs: „…“ und gesperrt', tot.textContent === '…' && tot.disabled === true, [tot.textContent, tot.disabled])
+  antwort.frei({ ok: false, text: 'Fehler 500' })
+  await lauf
+  pruefe('Fehler: Text der Antwort, wieder bedienbar, Zeile nicht abgehakt, Frage zurückgenommen', tot.textContent === 'Fehler 500' && tot.disabled === false && !zeile.classList.contains('ak-abgehakt') && !tot.classList.contains('ak-frage'), [tot.textContent, tot.disabled])
+  const weg = mit(zeile, 'ak-staffel-weg')[0]
+  const wegKlick = log.filter((l) => l.klick === 'ak-staffel-weg')[0].fn
+  const ereignis = { gestoppt: 0, verhindert: 0, stopPropagation() { this.gestoppt++ }, preventDefault() { this.verhindert++ } }
+  await wegKlick(ereignis)
+  const wegLauf = wegKlick(ereignis)
+  pruefe('✕ während des Abrufs: „…“ und gesperrt', weg.textContent === '…' && weg.disabled === true, [weg.textContent, weg.disabled])
+  pruefe('✕: Klick wird weder weitergereicht noch als Navigation ausgeführt', ereignis.gestoppt === 2 && ereignis.verhindert === 2, ereignis)
+  antwort.frei({ ok: false, text: 'Fehler 500' })
+  await wegLauf
+  const pille = alleElemente(zeile).find((el) => el.tagName === 'SPAN' && el.kinder?.includes(weg))
+  pruefe('✕ Fehler: Text der Antwort, wieder bedienbar, Pille nicht abgehakt', weg.textContent === 'Fehler 500' && weg.disabled === false && !pille.classList.contains('ak-abgehakt') && !weg.classList.contains('ak-frage'), [weg.textContent, weg.disabled])
+  /* Frist verstrichen, ohne zweiten Klick: Knopf und Frage sind zurückgesetzt, auch die Markierung. */
+  const { d: d2, log: log2 } = abhaengigkeiten()
+  const z2 = bauen(d2, '14', { titel: 'Frist', staffeln: [staffel(1, 2), staffel(2, 2)] })
+  timer.length = 0
+  await log2.find((l) => l.klick === 'ak-tot').fn()
+  await log2.filter((l) => l.klick === 'ak-staffel-weg')[0].fn(ereignis)
+  pruefe('beide Fragen setzen eine Frist von 4000 ms', timer.length === 2 && timer.every((t) => t.ms === 4000), timer.map((t) => t.ms))
+  timer.splice(0).forEach((t) => t.fn())
+  pruefe('Frist ohne zweiten Klick: Markierung ak-frage weg, Text zurück', !mit(z2, 'ak-tot')[0].classList.contains('ak-frage') && !mit(z2, 'ak-staffel-weg')[0].classList.contains('ak-frage') && mit(z2, 'ak-staffel-weg')[0].textContent === '✕')
+}
+
 async function zweistufigeKlicks() {
+  await laufendeMeldung()
   const { d, log } = abhaengigkeiten()
   const zeile = bauen(d, '7', { titel: 'Zweistufig', staffeln: [staffel(1, 2), staffel(2, 2)] })
   const tot = mit(zeile, 'ak-tot')[0]
   const totKlick = log.find((l) => l.klick === 'ak-tot').fn
   await totKlick()
   pruefe('erster Klick fragt nach („wirklich?“), meldet nichts', tot.textContent === 'wirklich?' && tot.classList.contains('ak-frage') && !log.some((l) => l.tot))
-  timer.splice(0).forEach((fn) => fn())
+  timer.splice(0).forEach((t) => t.fn())
   pruefe('nach der Frist ist die Frage zurückgenommen', tot.textContent === 'nichts da?' && tot.dataset.sicher === '')
   await totKlick()
   await totKlick()

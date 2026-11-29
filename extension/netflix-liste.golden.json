@@ -1,6 +1,254 @@
 [
  {
   "name": "ohne-stand",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 10",
+           "title": "29 Staffeln zu prüfen"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "10"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-dialog",
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-kasten",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-kopf ak-kopf-zeilen",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-oben",
+           "kinder": [
+            {
+             "tagName": "STRONG",
+             "textContent": "10 Titel zu prüfen"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zu",
+             "textContent": "×",
+             "title": "Schließen (Esc)",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-unten",
+           "kinder": [
+            {
+             "tagName": "INPUT",
+             "className": "ak-suche",
+             "type": "search"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "▶ alle durchgehen",
+             "title": "Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und landet in „Weiter ansehen\". Endet von selbst, wenn nichts mehr offen ist."
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-stand",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-stand-text",
+             "textContent": "noch kein Stand"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter ak-stand-knopf",
+             "textContent": "↻",
+             "title": "Gemeldetes jetzt neu laden"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-liste"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "liste": {
    "tagName": "DIV",
    "className": "ak-liste",
@@ -2347,6 +2595,459 @@
  },
  {
   "name": "erledigt-zurueck-meldungen",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 5",
+           "title": "21 von 29 Staffeln zu prüfen — der Rest ist gemeldet, aber noch nicht eingespielt"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "5"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-dialog",
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-kasten",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-kopf ak-kopf-zeilen",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-oben",
+           "kinder": [
+            {
+             "tagName": "STRONG",
+             "textContent": "5 Titel zu prüfen"
+            },
+            {
+             "tagName": "SPAN",
+             "className": "ak-lauf",
+             "textContent": "nächste Übernahme: 13:23",
+             "title": "Der stündliche Datenlauf holt die Meldungen ab und schreibt sie in den Kalender; Gemeldetes verschwindet dann aus dieser Liste. GitHub startet ihn oft ein paar Minuten später."
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zu",
+             "textContent": "×",
+             "title": "Schließen (Esc)",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-unten",
+           "kinder": [
+            {
+             "tagName": "INPUT",
+             "className": "ak-suche",
+             "type": "search"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "▶ alle durchgehen",
+             "title": "Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und landet in „Weiter ansehen\". Endet von selbst, wenn nichts mehr offen ist."
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "2 zurückgestellt",
+             "title": "Zurückgestellte Titel kommen zu ihrem Termin wieder dran. Hier siehst du sie samt Grund.",
+             "type": "button"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "3 gemeldet",
+             "title": "Nur die gemeldeten Titel zeigen",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-stand",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-stand-text",
+             "textContent": "noch kein Stand"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter ak-stand-knopf",
+             "textContent": "↻",
+             "title": "Gemeldetes jetzt neu laden"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-liste"
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-zurueck-ansicht",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-zurueck-gruende",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zurueck-grundknopf",
+             "textContent": "Erinnern · 1",
+             "title": "Nur Titel mit diesem Grund zeigen",
+             "type": "button"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zurueck-grundknopf",
+             "textContent": "x · 1",
+             "title": "Nur Titel mit diesem Grund zeigen",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "TABLE",
+           "className": "ak-zurueck-tabelle",
+           "kinder": [
+            {
+             "tagName": "THEAD",
+             "kinder": [
+              {
+               "tagName": "TR",
+               "kinder": [
+                {
+                 "tagName": "TH",
+                 "kinder": [
+                  {
+                   "tagName": "BUTTON",
+                   "className": "ak-sortierknopf",
+                   "textContent": "Titel",
+                   "title": "Nach „Titel“ sortieren",
+                   "type": "button"
+                  }
+                 ]
+                },
+                {
+                 "tagName": "TH",
+                 "kinder": [
+                  {
+                   "tagName": "BUTTON",
+                   "className": "ak-sortierknopf",
+                   "textContent": "zurück bis",
+                   "title": "Nach „zurück bis“ sortieren",
+                   "type": "button"
+                  }
+                 ]
+                },
+                {
+                 "tagName": "TH",
+                 "kinder": [
+                  {
+                   "tagName": "BUTTON",
+                   "className": "ak-sortierknopf",
+                   "textContent": "letzte Messung",
+                   "title": "Nach „letzte Messung“ sortieren",
+                   "type": "button"
+                  }
+                 ]
+                },
+                {
+                 "tagName": "TH",
+                 "kinder": [
+                  {
+                   "tagName": "BUTTON",
+                   "className": "ak-sortierknopf",
+                   "textContent": "Grund",
+                   "title": "Nach „Grund“ sortieren",
+                   "type": "button"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tagName": "TBODY",
+             "kinder": [
+              {
+               "tagName": "TR",
+               "kinder": [
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-titel",
+                 "kinder": [
+                  {
+                   "tagName": "A",
+                   "textContent": "Berserk",
+                   "href": "https://www.netflix.com/title/80243876",
+                   "rel": "noreferrer noopener",
+                   "dataset": {
+                    "id": "80243876"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-bis",
+                 "textContent": "auf Weiteres",
+                 "dataset": {
+                  "name": "bis"
+                 }
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-am",
+                 "textContent": "—",
+                 "title": "Für diesen Titel ist keine Messung gespeichert.",
+                 "dataset": {
+                  "name": "gemessen"
+                 }
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-grund",
+                 "textContent": "Erinnern"
+                }
+               ]
+              },
+              {
+               "tagName": "TR",
+               "kinder": [
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-titel",
+                 "kinder": [
+                  {
+                   "tagName": "A",
+                   "textContent": "Ohne Folgen",
+                   "href": "https://www.netflix.com/title/81000003",
+                   "rel": "noreferrer noopener",
+                   "dataset": {
+                    "id": "81000003"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-bis",
+                 "textContent": "auf Weiteres",
+                 "dataset": {
+                  "name": "bis"
+                 }
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-am",
+                 "textContent": "—",
+                 "title": "Für diesen Titel ist keine Messung gespeichert.",
+                 "dataset": {
+                  "name": "gemessen"
+                 }
+                },
+                {
+                 "tagName": "TD",
+                 "className": "ak-zurueck-grund",
+                 "textContent": "x"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tagName": "P",
+           "className": "ak-zurueck-leer",
+           "hidden": true,
+           "textContent": "Kein Treffer"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "liste": {
    "tagName": "DIV",
    "className": "ak-liste",
@@ -4744,6 +5445,254 @@
  },
  {
   "name": "anbieterzaehlung",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 10",
+           "title": "29 Staffeln zu prüfen"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "10"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-dialog",
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-kasten",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-kopf ak-kopf-zeilen",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-oben",
+           "kinder": [
+            {
+             "tagName": "STRONG",
+             "textContent": "10 Titel zu prüfen"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zu",
+             "textContent": "×",
+             "title": "Schließen (Esc)",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-unten",
+           "kinder": [
+            {
+             "tagName": "INPUT",
+             "className": "ak-suche",
+             "type": "search"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "▶ alle durchgehen",
+             "title": "Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und landet in „Weiter ansehen\". Endet von selbst, wenn nichts mehr offen ist."
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-stand",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-stand-text",
+             "textContent": "noch kein Stand"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter ak-stand-knopf",
+             "textContent": "↻",
+             "title": "Gemeldetes jetzt neu laden"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-liste"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "liste": {
    "tagName": "DIV",
    "className": "ak-liste",
@@ -6875,5 +7824,1620 @@
     ]
    }
   }
+ },
+ {
+  "name": "zweimal-offen",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 2",
+           "title": "4 Staffeln zu prüfen"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "2"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-dialog",
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-kasten",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-kopf ak-kopf-zeilen",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-oben",
+           "kinder": [
+            {
+             "tagName": "STRONG",
+             "textContent": "2 Titel zu prüfen"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zu",
+             "textContent": "×",
+             "title": "Schließen (Esc)",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-unten",
+           "kinder": [
+            {
+             "tagName": "INPUT",
+             "className": "ak-suche",
+             "type": "search"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "▶ alle durchgehen",
+             "title": "Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und landet in „Weiter ansehen\". Endet von selbst, wenn nichts mehr offen ist."
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-stand",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-stand-text",
+             "textContent": "noch kein Stand"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter ak-stand-knopf",
+             "textContent": "↻",
+             "title": "Gemeldetes jetzt neu laden"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-liste"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "liste": {
+   "tagName": "DIV",
+   "className": "ak-liste",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-zeile",
+     "dataset": {
+      "suchtext": "berserk"
+     },
+     "kinder": [
+      {
+       "tagName": "A",
+       "className": "ak-titel",
+       "textContent": "Berserk",
+       "href": "https://www.netflix.com/title/80243876",
+       "rel": "noreferrer noopener"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-fuss",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-folgen",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-folge",
+           "title": "zu melden: E1-25",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-folge",
+             "textContent": "E1-25"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-hinweis",
+           "textContent": "keine Folgenangabe"
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-aktionen",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-tot",
+           "textContent": "nichts da?",
+           "title": "Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-zeile",
+     "title": "Zweite Quelle widerspricht",
+     "klassen": [
+      "ak-wiedervorlage"
+     ],
+     "dataset": {
+      "suchtext": "testreihe"
+     },
+     "kinder": [
+      {
+       "tagName": "A",
+       "className": "ak-titel",
+       "textContent": "Testreihe",
+       "href": "https://www.netflix.com/title/81186100",
+       "rel": "noreferrer noopener"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-fuss",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-folgen",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-folge",
+           "title": "zu melden: E1-12",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-folge",
+             "textContent": "E1-12"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-hinweis",
+           "textContent": "keine Folgenangabe"
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-aktionen",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-tot",
+           "textContent": "nichts da?",
+           "title": "Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "klicks": [
+   {
+    "ziel": "ak-zeile|",
+    "erst": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "zweit": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "fristen": [],
+    "frist": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "dritt": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ]
+   },
+   {
+    "ziel": "ak-titel|Berserk",
+    "erst": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-tot|nichts da?",
+    "erst": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-zeile|",
+    "erst": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "zweit": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "fristen": [],
+    "frist": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "dritt": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ]
+   },
+   {
+    "ziel": "ak-titel|Testreihe",
+    "erst": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-quelle|aniSearch",
+    "erst": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-tot|nichts da?",
+    "erst": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "nichts da?",
+     false,
+     [],
+     {}
+    ]
+   }
+  ],
+  "aufrufe": [],
+  "speicher": {}
+ },
+ {
+  "name": "offline-mit-knopf",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "↻ Seite neu laden",
+           "title": "4 Staffeln zu prüfen"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "2"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    }
+   ]
+  },
+  "liste": null,
+  "klicks": [],
+  "aufrufe": [],
+  "speicher": {}
+ },
+ {
+  "name": "offline-ohne-knopf",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 2",
+           "title": "4 Staffeln zu prüfen"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "2"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    }
+   ]
+  },
+  "liste": null,
+  "klicks": [],
+  "aufrufe": [],
+  "speicher": {}
+ },
+ {
+  "name": "speicher-wirft",
+  "rahmen": {
+   "tagName": "BODY",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-box ak-netflix-kasten",
+     "dataset": {
+      "fuerAdresse": "/title/81186100",
+      "version": null
+     },
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-z-titel"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-inhalt"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-melden",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-durchlauf-leiste",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf ak-grenze",
+           "hidden": true,
+           "textContent": "↻ alle",
+           "title": "Prüft auch die Folgen noch einmal, die schon gemeldet sind.\nGilt für einen Lauf."
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-durchlauf",
+           "disabled": true,
+           "textContent": "Keine Folgenliste — nichts zu prüfen",
+           "title": "Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-such-fuss",
+       "kinder": [
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-links"
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-mitte",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-uebersicht ak-uebersicht-innen",
+           "textContent": "Anime-Kalender 1",
+           "title": "2 von 4 Staffeln zu prüfen — der Rest ist gemeldet, aber noch nicht eingespielt"
+          }
+         ]
+        },
+        {
+         "tagName": "SPAN",
+         "className": "ak-such-fuss-rechts",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-such-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-z-debug",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-debugleiste",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "▶",
+             "title": "Hintergrundvideo und Animationen anhalten (für Aufnahmen)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Ruhemodus"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-debugpaar",
+           "kinder": [
+            {
+             "tagName": "BUTTON",
+             "className": "ak-debugknopf",
+             "textContent": "⭳",
+             "title": "Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)",
+             "type": "button"
+            },
+            {
+             "tagName": "SPAN",
+             "textContent": "Bericht laden"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "BUTTON",
+     "className": "ak-icon",
+     "hidden": true,
+     "type": "button",
+     "kinder": [
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-zeichen",
+       "textContent": "AK"
+      },
+      {
+       "tagName": "SPAN",
+       "className": "ak-icon-badge",
+       "textContent": "1"
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-schutzflaeche",
+     "title": "Klicks hier schließen die Netflix-Ansicht nicht"
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-dialog",
+     "kinder": [
+      {
+       "tagName": "DIV",
+       "className": "ak-kasten",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-kopf ak-kopf-zeilen",
+         "kinder": [
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-oben",
+           "kinder": [
+            {
+             "tagName": "STRONG",
+             "textContent": "2 Titel zu prüfen"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-zu",
+             "textContent": "×",
+             "title": "Schließen (Esc)",
+             "type": "button"
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-kopf-unten",
+           "kinder": [
+            {
+             "tagName": "INPUT",
+             "className": "ak-suche",
+             "type": "search"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter",
+             "textContent": "▶ alle durchgehen",
+             "title": "Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und landet in „Weiter ansehen\". Endet von selbst, wenn nichts mehr offen ist."
+            }
+           ]
+          },
+          {
+           "tagName": "DIV",
+           "className": "ak-stand",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-stand-text",
+             "textContent": "noch kein Stand"
+            },
+            {
+             "tagName": "BUTTON",
+             "className": "ak-umschalter ak-stand-knopf",
+             "textContent": "↻",
+             "title": "Gemeldetes jetzt neu laden"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-liste"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "liste": {
+   "tagName": "DIV",
+   "className": "ak-liste",
+   "kinder": [
+    {
+     "tagName": "DIV",
+     "className": "ak-zeile",
+     "dataset": {
+      "suchtext": "berserk"
+     },
+     "kinder": [
+      {
+       "tagName": "A",
+       "className": "ak-titel",
+       "textContent": "Berserk",
+       "href": "https://www.netflix.com/title/80243876",
+       "rel": "noreferrer noopener"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-fuss",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-folgen",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-folge",
+           "title": "zu melden: E1-25",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-folge",
+             "textContent": "E1-25"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-hinweis",
+           "textContent": "keine Folgenangabe"
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-aktionen",
+         "kinder": [
+          {
+           "tagName": "BUTTON",
+           "className": "ak-tot",
+           "textContent": "nichts da?",
+           "title": "Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tagName": "DIV",
+     "className": "ak-zeile",
+     "title": "Zweite Quelle widerspricht",
+     "klassen": [
+      "ak-wiedervorlage"
+     ],
+     "dataset": {
+      "suchtext": "testreihe"
+     },
+     "kinder": [
+      {
+       "tagName": "A",
+       "className": "ak-titel",
+       "textContent": "Testreihe",
+       "href": "https://www.netflix.com/title/81186100",
+       "rel": "noreferrer noopener"
+      },
+      {
+       "tagName": "DIV",
+       "className": "ak-fuss",
+       "kinder": [
+        {
+         "tagName": "DIV",
+         "className": "ak-folgen",
+         "kinder": [
+          {
+           "tagName": "SPAN",
+           "className": "ak-folge",
+           "title": "zu melden: E1-12",
+           "kinder": [
+            {
+             "tagName": "SPAN",
+             "className": "ak-folge",
+             "textContent": "E1-12"
+            }
+           ]
+          },
+          {
+           "tagName": "SPAN",
+           "className": "ak-hinweis",
+           "textContent": "keine Folgenangabe"
+          }
+         ]
+        },
+        {
+         "tagName": "DIV",
+         "className": "ak-aktionen",
+         "kinder": [
+          {
+           "tagName": "A",
+           "className": "ak-quelle",
+           "textContent": "aniSearch",
+           "title": "Deutsche Folgentitel und Anbieter bei aniSearch nachsehen",
+           "href": "https://www.anisearch.de/anime/7/episodes",
+           "rel": "noreferrer noopener",
+           "target": "_blank"
+          },
+          {
+           "tagName": "BUTTON",
+           "className": "ak-tot",
+           "textContent": "nichts da?",
+           "title": "Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "klicks": [
+   {
+    "ziel": "ak-zeile|",
+    "erst": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "zweit": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "fristen": [],
+    "frist": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ],
+    "dritt": [
+     "",
+     false,
+     [],
+     {
+      "suchtext": "berserk"
+     }
+    ]
+   },
+   {
+    "ziel": "ak-titel|Berserk",
+    "erst": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "Berserk",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-tot|nichts da?",
+    "erst": [
+     "wirklich?",
+     false,
+     [
+      "ak-frage"
+     ],
+     {
+      "sicher": "ja"
+     }
+    ],
+    "zweit": [
+     "nichts da ✓",
+     true,
+     [],
+     {
+      "sicher": "ja"
+     }
+    ],
+    "fristen": [
+     4000
+    ],
+    "frist": [
+     "nichts da?",
+     true,
+     [],
+     {
+      "sicher": ""
+     }
+    ],
+    "dritt": [
+     "nichts da?",
+     true,
+     [],
+     {
+      "sicher": ""
+     }
+    ]
+   },
+   {
+    "ziel": "ak-zeile|",
+    "erst": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "zweit": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "fristen": [],
+    "frist": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ],
+    "dritt": [
+     "",
+     false,
+     [
+      "ak-wiedervorlage"
+     ],
+     {
+      "suchtext": "testreihe"
+     }
+    ]
+   },
+   {
+    "ziel": "ak-titel|Testreihe",
+    "erst": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "Testreihe",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-quelle|aniSearch",
+    "erst": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "zweit": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "fristen": [],
+    "frist": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ],
+    "dritt": [
+     "aniSearch",
+     false,
+     [],
+     {}
+    ]
+   },
+   {
+    "ziel": "ak-tot|nichts da?",
+    "erst": [
+     "wirklich?",
+     false,
+     [
+      "ak-frage"
+     ],
+     {
+      "sicher": "ja"
+     }
+    ],
+    "zweit": [
+     "nichts da ✓",
+     true,
+     [],
+     {
+      "sicher": "ja"
+     }
+    ],
+    "fristen": [
+     4000
+    ],
+    "frist": [
+     "nichts da?",
+     true,
+     [],
+     {
+      "sicher": ""
+     }
+    ],
+    "dritt": [
+     "nichts da?",
+     true,
+     [],
+     {
+      "sicher": ""
+     }
+    ]
+   }
+  ],
+  "aufrufe": [
+   {
+    "adresse": "https://newsletter.animekalender.workers.dev/pruefung",
+    "methode": "POST",
+    "body": "{\"plattform\":\"netflix\",\"url\":\"https://www.netflix.com/title/80243876\",\"titelId\":9001,\"sprachen\":[],\"vorhanden\":\"nein\",\"art\":\"gemessen\",\"seitenAdresse\":\"https://www.netflix.com/title/81186100\",\"titel\":\"Berserk\",\"notiz\":\"Aus der Übersicht als toter Verweis gemeldet — leitet auf die Startseite um\"}"
+   },
+   {
+    "adresse": "https://newsletter.animekalender.workers.dev/pruefung",
+    "methode": "POST",
+    "body": "{\"plattform\":\"netflix\",\"url\":\"https://www.netflix.com/title/81186100\",\"titelId\":9001,\"sprachen\":[],\"vorhanden\":\"nein\",\"art\":\"gemessen\",\"seitenAdresse\":\"https://www.netflix.com/title/81186100\",\"titel\":\"Testreihe\",\"notiz\":\"Aus der Übersicht als toter Verweis gemeldet — leitet auf die Startseite um\"}"
+   }
+  ],
+  "speicher": "WURF weg"
  }
 ]

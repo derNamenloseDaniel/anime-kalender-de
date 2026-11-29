@@ -22,14 +22,14 @@ const { lade, suche, alleElemente } = require('./test-melder-sandkasten.cjs')
 
 const warten = async () => { for (let i = 0; i < 12; i++) await new Promise((r) => setImmediate(r)) }
 
-function seriell(el) {
+function seriell(el, ohne) {
   const o = {}
   for (const k of ['tagName', 'className', 'id', 'hidden', 'disabled', 'textContent', 'title', 'href', 'rel', 'target', 'type']) {
     if (el[k] !== undefined && el[k] !== '' && el[k] !== false) o[k] = el[k]
   }
   if (el.classList?._.size) o.klassen = [...el.classList._]
   if (el.dataset && Object.keys(el.dataset).length) o.dataset = { ...el.dataset }
-  if (el.kinder?.length) o.kinder = el.kinder.map(seriell)
+  if (el.kinder?.length && el.className !== ohne) o.kinder = el.kinder.map((k) => seriell(k, ohne))
   return o
 }
 
@@ -49,15 +49,20 @@ const LISTE = {
 }
 const MELDUNGEN = "MELDUNGEN.set('70302573', { jeFolge: new Map(), jeNummer: new Map([[1, '2026-09-01'], [2, '2026-09-02'], [3, ''], [30, '2026-09-03']]), jePaar: new Map() }); MELDUNGEN.set('81000004', { jeFolge: new Map(), jeNummer: new Map([[1, '2026-09-01'], [11, '2026-09-05']]), jePaar: new Map() })"
 const BIS = Number.MAX_SAFE_INTEGER
+const KLEIN = { 80243876: LISTE[80243876], 81186100: LISTE[81186100] }
 const SZENARIEN = [
   { name: 'ohne-stand', start: {}, vor: '' },
   { name: 'erledigt-zurueck-meldungen', start: { erledigt: { 70302573: ['tot'], 81186100: ['tot'], 81000001: ['Film'], 81000002: ['Film 2'] }, netflixZurueckgestellt: { 80243876: { grund: 'Erinnern', bis: BIS }, 81000003: { grund: 'x', bis: BIS } } }, vor: MELDUNGEN },
   { name: 'anbieterzaehlung', start: {}, vor: 'anbieterStaffeln = { 81000007: [{ nr: 1, folgen: 5, erste: 1 }, { nr: 2, folgen: 5, erste: 6 }], 70302573: [{ nr: 1, folgen: 73, erste: 1 }] }' },
+  { name: 'zweimal-offen', start: {}, vor: '', liste: KLEIN, zweimal: true },
+  { name: 'offline-mit-knopf', start: {}, vor: 'globalThis.akKontext.lebt = () => false', liste: KLEIN },
+  { name: 'offline-ohne-knopf', start: {}, vor: 'globalThis.akKontext.lebt = () => false; uebersichtKnopf = null', liste: KLEIN },
+  { name: 'speicher-wirft', start: { erledigt: { 80243876: ['tot'] } }, vor: 'chrome.storage.local.get = async () => { throw new Error("weg") }', liste: KLEIN, speicherDicht: true },
 ]
 const KLICK_KLASSEN = ['ak-tot', 'ak-staffel-weg', 'ak-titel', 'ak-zeile', 'ak-quelle']
 
 async function szenario(s) {
-  const seite = lade('/title/81186100', LISTE, '', s.start)
+  const seite = lade('/title/81186100', s.liste ?? LISTE, '', s.start)
   await warten()
   const u = seite.umgebung
   const ctx = vm.createContext(u)
@@ -70,7 +75,11 @@ async function szenario(s) {
   u.setTimeout = (fn, ms) => { timer.push({ fn, ms }); return timer.length }
   if (s.vor) vm.runInContext(s.vor, ctx)
   await vm.runInContext('dialogOeffnen()', ctx)
+  if (s.zweimal) await vm.runInContext('dialogOeffnen()', ctx)
   const dialog = seite.body.kinder.filter((k) => k.className === 'ak-dialog').pop()
+  const rahmen = seriell(seite.body, 'ak-liste')
+  const speicherLesen = () => u.chrome.storage.local.get(null).catch((e) => 'WURF ' + e.message)
+  if (!dialog) return { name: s.name, rahmen, liste: null, klicks: [], aufrufe, speicher: await speicherLesen() }
   const liste = seriell(suche(dialog, 'ak-liste'))
   const klick = (ziel, closest) => {
     ziel.closest = closest ?? (() => (ziel.tagName === 'A' || ziel.tagName === 'BUTTON' ? ziel : null))
@@ -89,7 +98,7 @@ async function szenario(s) {
   }
   const zeilen = alleElemente(dialog).filter((el) => String(el.className).split(/\s+/).includes('ak-zeile'))
   for (const z of zeilen) { klick(z, () => null); await warten() }
-  return { name: s.name, liste, klicks, aufrufe, speicher: await u.chrome.storage.local.get(null) }
+  return { name: s.name, rahmen, liste, klicks, aufrufe, speicher: await speicherLesen() }
 }
 
 async function main() {
@@ -104,14 +113,14 @@ async function main() {
   const rot = []
   for (const e of ergebnis) {
     const soll = erwartet.find((x) => x.name === e.name)
-    const teile = ['liste', 'klicks', 'aufrufe', 'speicher']
+    const teile = ['rahmen', 'liste', 'klicks', 'aufrufe', 'speicher']
     for (const t of teile) {
       const ok = isDeepStrictEqual(JSON.parse(JSON.stringify(e[t])), soll?.[t])
       console.log(`  ${ok ? '✓' : '✗'} ${e.name}: ${t}`)
       if (!ok) rot.push(`${e.name}:${t}`)
     }
   }
-  const zahlen = ergebnis.map((e) => e.klicks.length)
+  const zahlen = ergebnis.slice(0, 3).map((e) => e.klicks.length)
   const mind = zahlen.every((n) => n > 30)
   console.log(`  ${mind ? '✓' : '✗'} je Szenario mehr als 30 Klickziele (${zahlen.join(', ')})`)
   if (!mind) rot.push('zu wenige Klickziele')

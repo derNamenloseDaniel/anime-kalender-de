@@ -25,6 +25,20 @@ pruefe "nur Stempel: Exit 0" 0 "$CODE"
 pruefe "nur Stempel: Meldung" ja "$(grep -q '^Nur Zeitstempel geändert — nichts zu committen\.$' "$ARBEIT/stempelnur/log.txt" && echo ja || echo nein)"
 pruefe "nur Stempel: kein neuer Commit (nur der Startstand)" 1 "$(commits_im_fernstand)"
 pruefe "nur Stempel: Quittungen frei" "ja ja" "$(frei rohfolgen-abhaken.json) $(frei pruefungen-abhaken.json)"
+pruefe "nur Stempel: Index leer (wie bei „Keine Änderung“)" 0 "$(git -C "$LAUF" diff --staged --name-only | wc -l | tr -d ' ')"
+
+# Fehlt public/og, steht der Lauf rot (Pflicht-Erzeugnis), und der Diff der übrigen Pfade ist trotzdem nur Stempel: rot bleibt rot.
+stempel_lauf_ohne_og() {
+  stempel_lauf_nur "$1"
+  rm -r "$1/public/og"
+}
+echo "Bestandsbau (BAU_LAUF=1), nur Stempel, aber Pflicht-Erzeugnis fehlt: Exit ≠ 0, kein Commit, Quittungen bleiben offen"
+UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=stempel_start LAUF_EXTRA=stempel_lauf_ohne_og szenario stempelrot BAU_LAUF=1
+pruefe "Stempel und rot: Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"
+pruefe "Stempel und rot: Fehler nennt den Ordner" ja "$(grep -q '^::error::Pflicht-Erzeugnis fehlt: public/og$' "$ARBEIT/stempelrot/log.txt" && echo ja || echo nein)"
+pruefe "Stempel und rot: Stempelweg genommen" ja "$(grep -q '^Nur Zeitstempel geändert' "$ARBEIT/stempelrot/log.txt" && echo ja || echo nein)"
+pruefe "Stempel und rot: kein neuer Commit" 1 "$(commits_im_fernstand)"
+pruefe "Stempel und rot: Quittungen nicht frei" "nein nein" "$(frei rohfolgen-abhaken.json) $(frei pruefungen-abhaken.json)"
 
 echo "Bestandsbau (BAU_LAUF=1), generatedAt und echte Änderung: wird committet"
 UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=stempel_start LAUF_EXTRA=stempel_lauf_echt szenario stempelecht BAU_LAUF=1

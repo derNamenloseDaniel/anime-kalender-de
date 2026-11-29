@@ -2225,7 +2225,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-07-24"
     },
     {
@@ -2275,7 +2275,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-08-17"
     },
     {
@@ -2292,7 +2292,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-09-05"
     }
   ],
@@ -2302,7 +2302,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-11"
     }
   ],
@@ -2318,7 +2318,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-10-03"
     },
     {
@@ -2341,7 +2341,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-03"
     },
     {
@@ -2358,7 +2358,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-06-29"
     },
     {
@@ -2375,7 +2375,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-06-29"
     },
     {
@@ -2392,7 +2392,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-01-10"
     }
   ],
@@ -2402,7 +2402,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-04-24"
     },
     {
@@ -2419,7 +2419,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-08-21"
     }
   ],
@@ -2429,7 +2429,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-01-24"
     }
   ],
@@ -2457,7 +2457,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-15"
     }
   ],
@@ -2467,7 +2467,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-10-13"
     },
     {
@@ -2484,7 +2484,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-01-11"
     },
     {
@@ -2501,7 +2501,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-08-14"
     }
   ],
@@ -2556,21 +2556,21 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-11-28",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/427",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-12-23"
     },
     {
       "url": "https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
+      "stand": "aktuell",
       "sagt": "2025-12-23"
     }
   ],
@@ -2579,21 +2579,21 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-11-28",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/427",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-04-01"
     },
     {
       "url": "https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
+      "stand": "aktuell",
       "sagt": "2026-04-01"
     }
   ],
@@ -2626,7 +2626,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-11-26"
     }
   ],
@@ -2636,7 +2636,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-06-06"
     }
   ],
@@ -2646,7 +2646,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-03-31"
     }
   ],
@@ -2656,7 +2656,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-09-26"
     }
   ],
@@ -2675,7 +2675,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-25"
     }
   ],
@@ -2685,7 +2685,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-25"
     }
   ],
@@ -2705,7 +2705,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2715,7 +2715,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2725,7 +2725,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2735,7 +2735,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2745,7 +2745,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2755,7 +2755,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -2765,7 +2765,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -2775,7 +2775,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -2785,7 +2785,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -2795,7 +2795,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -2817,7 +2817,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-01-04"
     },
     {
@@ -2834,7 +2834,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-11"
     },
     {
@@ -2857,7 +2857,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-04-06"
     }
   ],
@@ -2867,7 +2867,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-09-04"
     }
   ],
@@ -2877,7 +2877,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-02-13"
     }
   ],
@@ -2887,7 +2887,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-02-13"
     }
   ],
@@ -2941,7 +2941,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2951,7 +2951,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-12-06"
     },
     {
@@ -2968,7 +2968,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-08-06"
     },
     {
@@ -2985,7 +2985,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -2995,7 +2995,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -3005,7 +3005,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-07-29"
     }
   ],
@@ -3015,7 +3015,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-10-15"
     }
   ],
@@ -3025,7 +3025,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -3035,7 +3035,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-06-05"
     },
     {
@@ -3052,7 +3052,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-06-05"
     },
     {
@@ -3069,7 +3069,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3079,7 +3079,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3089,7 +3089,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3099,7 +3099,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-08-24"
     }
   ],
@@ -3136,7 +3136,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-10-03"
     },
     {
@@ -3153,7 +3153,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-08-16"
     }
   ],
@@ -3163,7 +3163,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-29"
     }
   ],
@@ -3173,7 +3173,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-18"
     }
   ],
@@ -3183,7 +3183,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-09-11"
     }
   ],
@@ -3193,7 +3193,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-05-10"
     }
   ],
@@ -3203,7 +3203,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-05-10"
     }
   ],
@@ -3222,7 +3222,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-06-01"
     },
     {
@@ -3248,7 +3248,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-02-06"
     }
   ],
@@ -3258,7 +3258,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-01-15"
     }
   ],
@@ -3268,7 +3268,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-01-15"
     }
   ],
@@ -3278,7 +3278,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-10-24"
     }
   ],
@@ -3315,7 +3315,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3325,7 +3325,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3335,7 +3335,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3354,7 +3354,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3380,7 +3380,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-09-05"
     }
   ],
@@ -3390,7 +3390,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2015-01-12"
     }
   ],
@@ -3400,7 +3400,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2016-01-07"
     }
   ],
@@ -3410,7 +3410,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-08-08"
     }
   ],
@@ -3420,7 +3420,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-03-11"
     }
   ],
@@ -3430,7 +3430,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-03-04"
     }
   ],
@@ -3440,7 +3440,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-03"
     }
   ],
@@ -3450,7 +3450,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-01-17"
     }
   ],
@@ -3460,7 +3460,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -3470,7 +3470,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-04-01"
     },
     {
@@ -3505,7 +3505,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-10-01"
     },
     {
@@ -3522,7 +3522,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -3532,7 +3532,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-09-23"
     }
   ],
@@ -3542,7 +3542,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3561,7 +3561,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3571,7 +3571,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-01-21"
     }
   ],
@@ -3581,7 +3581,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3591,7 +3591,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3601,7 +3601,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3611,7 +3611,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3621,7 +3621,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-09-14"
     }
   ],
@@ -3631,8 +3631,8 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
-      "bestaetigt": "2019-05-20"
+      "gelesenAm": "2026-11-29",
+      "bestaetigt": "2019-05-27"
     },
     {
       "url": "https://news.animationdigitalnetwork.com/de/2026/10/04/warum-gibt-es-diese-woche-keine-neue-folge-one-piece/",
@@ -3653,7 +3653,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-16"
     },
     {
@@ -3724,7 +3724,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-08-24"
     },
     {
@@ -3750,7 +3750,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-04-10"
     }
   ],
@@ -3760,7 +3760,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-09-24"
     },
     {
@@ -3803,7 +3803,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-04-11"
     },
     {
@@ -3820,7 +3820,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2023-04-05"
     }
   ],
@@ -3882,15 +3882,15 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-26",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-09-01"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/634",
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-09-01"
     },
@@ -3907,7 +3907,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/398",
       "name": "ADN API",
       "gesehenAm": "2026-10-26",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-09-10"
     },
@@ -3915,8 +3915,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-23",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-09-10",
       "sagt": "2026-09-10"
     },
@@ -3934,7 +3934,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-09-17"
     },
     {
@@ -3969,7 +3969,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -6394,7 +6394,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/198",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-10-12"
     },
@@ -6408,8 +6408,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-14",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-26",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -6424,7 +6424,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/352",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-10-12"
     },
@@ -6438,8 +6438,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-14",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-26",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -6454,7 +6454,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/361",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-10-12"
     },
@@ -6468,8 +6468,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-14",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-26",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -6839,7 +6839,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/197",
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-23",
       "bestaetigt": "2026-10-12"
     },
@@ -6859,8 +6859,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-08",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-26",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-12"
     }
   ],
@@ -7414,7 +7414,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -7424,7 +7424,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -7862,7 +7862,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-16",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-28",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-17"
     }
   ],
@@ -7911,8 +7911,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1321",
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-16",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -7925,7 +7925,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-17",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-28",
       "bestaetigt": "2026-10-29"
     }
@@ -7935,8 +7935,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1318",
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-16",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -7949,7 +7949,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-17",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-11-28",
       "bestaetigt": "2026-10-29"
     }
@@ -8053,7 +8053,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-26",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-01-10"
     }
   ],
@@ -8176,7 +8176,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2020-11-11"
     }
   ],
@@ -8186,7 +8186,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8196,7 +8196,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8216,7 +8216,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8226,7 +8226,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8236,7 +8236,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8246,7 +8246,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8256,7 +8256,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8266,7 +8266,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8276,7 +8276,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8286,7 +8286,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8296,7 +8296,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8306,7 +8306,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8316,7 +8316,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8335,7 +8335,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8345,7 +8345,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8355,7 +8355,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8436,7 +8436,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-04",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2021-09-01"
     }
   ],
@@ -8809,7 +8809,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-07",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-28",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2026-11-18"
     }
   ],
@@ -8989,7 +8989,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-09",
       "stand": "aktuell",
-      "gelesenAm": "2026-11-23",
+      "gelesenAm": "2026-11-29",
       "bestaetigt": "2024-07-04"
     }
   ],
@@ -9676,6 +9676,15 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-11-28",
       "sagt": "2026-12-21",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-20807-adn": [
+    {
+      "url": "https://www.anime2you.de/news/1035882/adn-neuzugaenge-im-august-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-11-29",
+      "sagt": "2026-08-10",
       "stand": "aktuell"
     }
   ]

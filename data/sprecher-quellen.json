@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-26",
+  "stand": "2026-11-29",
   "titelVerloren": 0,
   "titelNeu": 0,
   "geteilt": 106,
@@ -7,8 +7,8 @@
   "rollenBehalten": 1867,
   "vorher": {
     "anilist": {
-      "titel": 702,
-      "rollen": 1709
+      "titel": 705,
+      "rollen": 1732
     },
     "ann": {
       "titel": 560,
@@ -18,12 +18,12 @@
       "titel": 2458,
       "rollen": 65016
     },
-    "titelGesamt": 2546
+    "titelGesamt": 2549
   },
   "nachher": {
     "anilist": {
-      "titel": 702,
-      "rollen": 1709
+      "titel": 705,
+      "rollen": 1732
     },
     "ann": {
       "titel": 560,
@@ -33,6 +33,6 @@
       "titel": 2458,
       "rollen": 65016
     },
-    "titelGesamt": 2546
+    "titelGesamt": 2549
   }
 }

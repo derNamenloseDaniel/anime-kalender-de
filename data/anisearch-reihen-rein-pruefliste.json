@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-27",
+  "stand": "2026-11-29",
   "bestand": {
     "inReihen": 3028,
     "reihen": 820,
@@ -6174,6 +6174,23 @@
         ],
         "alleinstehende": [],
         "beispiel": "Mahoutsukai ni Taisetsu na Koto —Gemeinsames Universum→ Mahoutsukai ni Taisetsu na Koto: Natsu no Sora"
+      },
+      {
+        "art": "universum",
+        "reihen": [
+          {
+            "id": 603,
+            "name": "Futari wa Precure",
+            "titel": 48
+          },
+          {
+            "id": 218956,
+            "name": "Dual Shadow: Precure Villain Heroines",
+            "titel": 1
+          }
+        ],
+        "alleinstehende": [],
+        "beispiel": "Futari wa Precure —Gemeinsames Universum→ Dual Shadow: Precure Villain Heroines"
       },
       {
         "art": "universum",

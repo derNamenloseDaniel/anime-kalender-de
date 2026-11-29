@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { beurteile, ersterFaelliger, githubUrteil, liveUrteil, melde, tick, vorDeploy } from './notbetrieb.mjs'
+import { beurteile, ersterFaelliger, githubUrteil, liveUrteil, melde, messen, tick, vorDeploy } from './notbetrieb.mjs'
 
 const MIN = 60000
 const T0 = Date.UTC(2026, 10, 28, 17, 0)
@@ -29,6 +29,8 @@ const netz = [{ status: null }, { status: null }]
 assert.equal(githubUrteil(netz, { internetOk: true, zweit: 200 }), 'unklar', 'Netzfehler an api.github.com, github.com antwortet: Nichtauskunft')
 assert.equal(githubUrteil(netz, { internetOk: true, zweit: null }), 'ausfall', 'beide GitHub-Hosts tot, Netz sonst ok')
 assert.equal(githubUrteil(netz, { internetOk: true, zweit: 503 }), 'ausfall')
+assert.equal(githubUrteil(netz, { internetOk: true, zweit: 500 }), 'ausfall')
+assert.equal(githubUrteil(netz, { internetOk: true, zweit: 499 }), 'unklar')
 assert.equal(githubUrteil(netz, { internetOk: true, zweit: 403 }), 'unklar')
 assert.equal(githubUrteil(netz, { internetOk: false, zweit: null }), 'unklar', 'ohne eigenes Netz kein Urteil')
 assert.equal(githubUrteil([{ status: null }, { status: 200 }], { internetOk: true, zweit: null }), 'ok')
@@ -76,7 +78,7 @@ assert.equal(lueck(46).zustand.schlechtSeit, T0 + 150 * MIN)
 assert.equal(b({ zustand: z({ letzteMessung: undefined }) }).aktion, 'nichts', 'ohne Messung kein Fahren')
 assert.equal(beurteile({ jetzt: T0 + 150 * MIN, github: 'unklar', live: alt, zustand: z({ letzteMessung: T0 }) }).zustand.schlechtSeit, null, 'auch unklar nach Lücke: Uhr neu')
 // A3: kaputte Zeitfelder gelten als fehlend
-for (const falsch of [0, 'x', NaN, null, T0 + 999 * MIN * 1000, {}, [1]]) {
+for (const falsch of [0, 'x', String(T0), NaN, null, T0 + 999 * MIN * 1000, {}, [1]]) {
   const e = b({ zustand: z({ schlechtSeit: falsch }) })
   assert.equal(e.aktion, 'nichts', `schlechtSeit ${JSON.stringify(falsch)} darf nicht fahren lassen`)
   assert.equal(e.zustand.schlechtSeit, T0 + 121 * MIN)
@@ -253,6 +255,7 @@ for (const inhalt of ['das ist kein json', '[1,2]', '{"schlechtSeit": 0, "letzte
   assert.equal(endPosts.length, 1)
   assert.equal(endPosts[0].body.zustand, 'ok')
   assert.equal(endPosts[0].body.lauf_id, posts[0].body.lauf_id, 'dieselbe Kennung wie die Ausfall-Meldung')
+  assert.equal(JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')).kennung, null, 'Kennung nach dem Ende zurückgesetzt')
   rmSync(dir, { recursive: true })
 }
 
@@ -323,7 +326,35 @@ for (const inhalt of ['das ist kein json', '[1,2]', '{"schlechtSeit": 0, "letzte
   assert.equal(zehn.some((m) => /scheitert/.test(m.body.notiz)), false, 'Exit 10 ist kein Scheitern')
   const drei = (await ticken(dir, welt, at(23, 0), at(23, 0) + 120 * MIN, { syncCode: 3 })).flatMap((x) => x.auf.meldungen)
   assert.equal(drei.some((m) => /scheitert/.test(m.body.notiz)), false, 'Exit 3 ist kein Scheitern')
+  const wieder = (await ticken(dir, welt, at(17, 0, 30), at(18, 30, 30), { syncCode: 1 })).flatMap((x) => x.auf.meldungen)
+  assert.equal(wieder.filter((m) => /scheitert/.test(m.body.notiz)).length, 1, 'zweite Störung meldet wieder')
+  const heil2 = await ticken(dir, welt, at(19, 0, 30), at(19, 0, 30), { syncCode: 0 })
+  assert.equal(heil2[0].auf.meldungen[0].body.zustand, 'ok', 'zweite Entwarnung nach erneuter Störung')
   rmSync(dir, { recursive: true })
+}
+
+// Notläufe, die immer „übersprungen“ enden (Exit 3), melden nach dem 4. in Folge.
+{
+  const dir = neuesDir()
+  writeFileSync(join(dir, 'scharf'), '')
+  mitSync(dir, at(16, 30))
+  const e = await ticken(dir, () => ({ ...kaputt, metaAntwort: { status: 404 } }), at(17, 0), at(22, 30), { exit: 3 })
+  const texte = e.flatMap((x) => x.auf.meldungen).map((m) => m.body.notiz)
+  assert.equal(texte.filter((t) => /Notläufe werden übersprungen/.test(t)).length, 1)
+  assert.equal(e.flatMap((x) => x.auf.laeufe).length, 4, 'vier Notläufe im Abstand von 60 min')
+  rmSync(dir, { recursive: true })
+}
+
+// messen: ohne eigenes Netz (auch meta wirft) bleibt es unklar, auch wenn GitHub-Hosts ebenfalls fehlen.
+{
+  const wirft = async () => {
+    throw new Error('Netz')
+  }
+  const aus = await messen({ fetchFn: wirft, jetzt: T0, siteUrl: 'https://seite.test' })
+  assert.equal(aus.github, 'unklar')
+  assert.equal(aus.live.art, 'unklar')
+  const nurMeta = await messen({ fetchFn: async (url) => { if (url.includes('seite.test')) return { status: 200, text: async () => meta(T0).text }; throw new Error('Netz') }, jetzt: T0, siteUrl: 'https://seite.test' })
+  assert.equal(nurMeta.github, 'ausfall')
 }
 
 // Riegel gegen veralteten Stand: ohne Abgleich vor dem Ausfall kein Lauf, eine Meldung; in der Simulation keine Meldung.

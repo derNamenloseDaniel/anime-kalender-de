@@ -3,7 +3,7 @@
  * flock in einem Wegwerf-HOME) und der Abgleich `tools/notbetrieb-vm/sync-main.sh` (echtes git, zwei lokale Repos). Ohne bash: „übersprungen“.
  */
 import assert from 'node:assert/strict'
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
@@ -174,6 +174,22 @@ const neuerStand = (s, text) => {
   assert.equal(readFileSync(join(s.dir, 'sync.json'), 'utf8'), vorher, 'Stempel unverändert (der Riegel liest ihn)')
   assert.equal(git(s.vm, 'rev-parse', 'HEAD'), kopf)
   rmSync(s.wurzel, { recursive: true, force: true })
+}
+{ // f) Datenlauf hält das Lock: Exit 3, nichts angefasst (nur mit flock, also auf der VM und in der CI)
+  if (spawnSync('flock', ['--version']).status === 0) {
+    const s = syncKulisse()
+    neuerStand(s, 'zwei\n')
+    const halter = spawn(bash, ['-c', 'exec 9>"$HOME/.ak-lauf.lock"; flock 9; echo gehalten; sleep 20'], { env: { ...process.env, HOME: s.home }, stdio: ['ignore', 'pipe', 'ignore'] })
+    await new Promise((fertig) => halter.stdout.once('data', fertig))
+    const kopf = git(s.vm, 'rev-parse', 'HEAD')
+    const r = sync(s)
+    halter.kill()
+    assert.equal(r.status, 3, r.stdout + r.stderr)
+    assert.equal(git(s.vm, 'rev-parse', 'HEAD'), kopf, 'während des Datenlaufs nichts verändert')
+    rmSync(s.wurzel, { recursive: true, force: true })
+  } else {
+    console.log('notbetrieb-shell.test: Lock-Fall übersprungen (kein flock)')
+  }
 }
 { // e) Push ins Bare-Repo scheitert: Exit ungleich 0 und kein Stempel (pipefail/errexit)
   const s = syncKulisse()

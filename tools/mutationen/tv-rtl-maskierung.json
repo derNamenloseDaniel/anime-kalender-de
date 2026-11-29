@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-tv-rtl-maskierung.ts"] },
+  { "name": "RTL-Programm: Titel nicht dekodiert", "aenderungen": [{ "datei": "pipeline/fetch-tv-programm.ts", "suche": "titel: literalDekodieren(m[3]!),", "ersetze": "titel: m[3]!," }], "tests": ["npx tsx pipeline/check-tv-rtl-maskierung.ts"] },
+  { "name": "RTL-Programm: Folge nicht dekodiert", "aenderungen": [{ "datei": "pipeline/fetch-tv-programm.ts", "suche": "literalDekodieren(m[4]!.slice(1, -1))", "ersetze": "m[4]!.slice(1, -1)" }], "tests": ["npx tsx pipeline/check-tv-rtl-maskierung.ts"] },
+  { "name": "RTL-Programm: kaputtes Literal wird leer", "aenderungen": [{ "datei": "pipeline/fetch-tv-programm.ts", "suche": "  } catch {\n    return roh\n  }\n}\n\n/** Liest", "ersetze": "  } catch {\n    return ''\n  }\n}\n\n/** Liest" }], "tests": ["npx tsx pipeline/check-tv-rtl-maskierung.ts"] }
+]

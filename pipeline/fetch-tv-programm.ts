@@ -72,8 +72,7 @@ export const namensKern = (s: string | undefined | null): string =>
 /** Löst die JSON-Maskierung eines Literals auf (`/` → `/`); ein kaputtes Literal bleibt, wie es ist. */
 export function literalDekodieren(roh: string): string {
   try {
-    const v: unknown = JSON.parse(`"${roh}"`)
-    return typeof v === 'string' ? v : roh
+    return JSON.parse(`"${roh}"`) as string
   } catch {
     return roh
   }

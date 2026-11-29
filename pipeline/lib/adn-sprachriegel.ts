@@ -8,6 +8,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { verliertVde } from './adn-vde-wache.ts'
 
 type MitSprachen = { languages?: string[] }
 
@@ -52,11 +53,27 @@ export function verwirfFranzoesische(showId: number, videos: MitSprachen[]): boo
   return true
 }
 
-/** Legt die Serie ab, außer die Antwort ist die französische Sicht — dann bleibt das alte Archiv. */
+/** Die Videos des bisherigen Archivs einer Serie; ohne lesbares Archiv `undefined`. */
+function altesArchiv(pfad: string): MitSprachen[] | undefined {
+  if (!existsSync(pfad)) return undefined
+  try {
+    return (JSON.parse(gunzipSync(readFileSync(pfad)).toString()) as { videos?: MitSprachen[] }).videos
+  } catch {
+    console.warn(`⚠  ADN-Archiv ${pfad} nicht lesbar — der Vergleich auf verlorene vde entfällt, der Abzug ersetzt es.`)
+    return undefined
+  }
+}
+
+/** Legt die Serie ab, außer die Antwort ist die französische Sicht oder nimmt der Serie alle `vde` — dann bleibt das alte Archiv. */
 export function schreibeArchiv(verzeichnis: string, showId: number, videos: MitSprachen[]): boolean {
   if (verwirfFranzoesische(showId, videos)) return false
-  if (!existsSync(verzeichnis)) mkdirSync(verzeichnis, { recursive: true })
   const pfad = `${verzeichnis}/${showId}.json.gz`
+  if (verliertVde(altesArchiv(pfad), videos)) {
+    verworfen.push(showId)
+    console.warn(`⚠  ADN ${showId}: Antwort ohne ein einziges vde, das alte Archiv hatte welche — verworfen, alter Stand bleibt.`)
+    return false
+  }
+  if (!existsSync(verzeichnis)) mkdirSync(verzeichnis, { recursive: true })
   const neu = gzipSync(JSON.stringify({ showId, videos }), { level: 9 })
   if (existsSync(pfad) && readFileSync(pfad).equals(neu)) return true
   writeFileSync(pfad, neu)

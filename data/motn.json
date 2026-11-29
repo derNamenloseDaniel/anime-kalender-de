@@ -7182,8 +7182,7 @@
       "titel": "Sentenced to Be a Hero",
       "originalTitel": "勇者刑に処す 懲罰勇者9004隊刑務記録",
       "jahr": 2026,
-      "folgen": 24,
-      "folgenLautQuelle": 12,
+      "folgen": 12,
       "dienste": {
         "crunchyroll": {
           "gelistet": [
@@ -7699,7 +7698,8 @@
       "titel": "The Unaware Atelier Meister",
       "originalTitel": "勘違いの工房主～英雄パーティの元雑用係が、実は戦闘以外がSSSランクだったというよくある話～",
       "jahr": 2025,
-      "folgen": 13,
+      "folgen": 12,
+      "folgenLautQuelle": 13,
       "dienste": {
         "crunchyroll": {
           "gelistet": [
@@ -15818,6 +15818,7 @@
       "originalTitel": "ダンジョン飯",
       "jahr": 2024,
       "folgen": 24,
+      "folgenLautQuelle": 25,
       "dienste": {
         "netflix": {
           "gelistet": [
@@ -15875,8 +15876,7 @@
           "seit": "2024-03-10"
         }
       },
-      "geprueftAm": "2026-10-23",
-      "folgenLautQuelle": 25
+      "geprueftAm": "2026-10-23"
     },
     "tt21927720": {
       "imdbId": "tt21927720",
@@ -24982,6 +24982,7 @@
       "originalTitel": "あかね噺",
       "jahr": 2026,
       "folgen": 12,
+      "folgenLautQuelle": 13,
       "dienste": {
         "netflix": {
           "gelistet": [
@@ -25015,15 +25016,15 @@
           "seit": "2026-05-16"
         }
       },
-      "geprueftAm": "2026-11-29",
-      "folgenLautQuelle": 13
+      "geprueftAm": "2026-11-29"
     },
     "tt40548519": {
       "imdbId": "tt40548519",
       "titel": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
       "originalTitel": "日本三國",
       "jahr": 2026,
-      "folgen": 13,
+      "folgen": 12,
+      "folgenLautQuelle": 13,
       "dienste": {
         "primevideo": {
           "gelistet": [
@@ -30451,7 +30452,7 @@
       "titel": "JoJo's Bizarre Adventure",
       "originalTitel": "ジョジョの奇妙な冒険",
       "jahr": 2012,
-      "folgen": 228,
+      "folgen": 190,
       "folgenLautQuelle": 202,
       "dienste": {
         "netflix": {
@@ -56484,7 +56485,8 @@
       "titel": "TSUKIMICHI -Moonlit Fantasy-",
       "originalTitel": "月が導く異世界道中",
       "jahr": 2021,
-      "folgen": 38,
+      "folgen": 37,
+      "folgenLautQuelle": 38,
       "dienste": {
         "crunchyroll": {
           "gelistet": [
@@ -57148,7 +57150,8 @@
       "titel": "Alya Sometimes Hides Her Feelings in Russian",
       "originalTitel": "時々ボソッとロシア語でデレる隣のアーリャさん",
       "jahr": 2024,
-      "folgen": 13,
+      "folgen": 12,
+      "folgenLautQuelle": 13,
       "dienste": {
         "crunchyroll": {
           "gelistet": [
@@ -72828,7 +72831,7 @@
       "titel": "Super Wings",
       "originalTitel": "출동! 슈퍼윙스",
       "jahr": 2014,
-      "folgen": 672,
+      "folgen": 607,
       "folgenLautQuelle": 665,
       "dienste": {},
       "geprueftAm": "2026-11-29"

@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Akane-banashi zeigt bei Netflix die deutsche Synchro
+untertitel: Alle 12 Folgen laufen dort mit deutschem Ton
+wartetAuf: "Merge von PR 5384 und Bestandsbau auf main. Probe: In public/data/titles.json trägt der Netflix-Verweis von Akane-banashi (196935) dub: true."
+seit: '2026-11-29'

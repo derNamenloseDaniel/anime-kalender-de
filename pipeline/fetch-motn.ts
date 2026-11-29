@@ -44,7 +44,7 @@ import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { loadEnv, log, readJson, ROOT, sleep, slugify, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { bestandAus, besterShow, LEER, suchName, type MotnDaten, type MotnShow } from './lib/motn.ts'
+import { bestandAus, besterShow, LEER, platzhalterStaffeln, suchName, type MotnDaten, type MotnShow } from './lib/motn.ts'
 import { bewerteTreffer, passtZuSerie, staffelnDesFranchise, volltreffer } from './lib/adn.ts'
 import { loadDubChecks } from './lib/dub-confirmed.ts'
 import { beurteile, type CrDubData } from './lib/crunchyroll-dub.ts'
@@ -179,6 +179,8 @@ function archiviere(name: string, text: string): void {
 function merken(show: MotnShow) {
   const bestand = bestandAus(show, heute)
   if (!bestand) return undefined
+  const platzhalter = platzhalterStaffeln(show, heute)
+  if (platzhalter.length) log(`${bestand.imdbId}: ${platzhalter.length} Platzhalter-Staffel(n) nicht gezählt (Staffel ${platzhalter.map((s) => s.seasonNumber ?? '?').join(', ')})`)
   daten.shows[bestand.imdbId] = bestand
   return bestand
 }

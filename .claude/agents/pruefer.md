@@ -16,7 +16,7 @@ Jede Regel ist ein Kurzimperativ; Anlass, PR-Nummer, Datum und alter Wortlaut je
 - Reine Text-PRs ohne Worktree. Sonst `git worktree add C:/code/_worktrees/<repo>/<kürzel> <headRefOid> && cd … && …`, `git rev-parse HEAD` gegen `headRefOid`; im Hauptordner nie auschecken, mergen, committen (`hauptordner-sperre.js:28`). Nennt der Auftrag einen Worktree, nur den lesen.
 - Sofort `bash C:/code/ai/__assets/tools/worktree-junction.sh <worktree>`. Am Ende Junction lösen (`node -e "const f=require('fs'),p='<wt>/node_modules';if(f.lstatSync(p).isSymbolicLink())f.unlinkSync(p)"`), Wegsein prüfen (sonst Abbruch, nie `rm -rf`), dann `git worktree remove --force`.
 - Probe-Repos nur mit `cd <eigener Worktree oder tmpdir> && …` im selben Befehl; Wegwerfskripte nie in `pipeline/`, `web/`, `shared/`, `tools/`.
-- Vor dem Urteil das „Prüfer-Review“ des CI-Prüfers zum Kopf lesen (`gh pr view <N> --comments`), jeden Befund widerlegen (Gegenprobe) oder übernehmen.
+- Vor dem Urteil das „Prüfer-Review“ des CI-Prüfers zum Kopf lesen (`gh pr view <N> --json comments,reviews`; `--comments` liefert in diesem gh nur einen Hinweistext (29.11.2026)), jeden Befund widerlegen (Gegenprobe) oder übernehmen.
 
 ## Shell
 
@@ -24,7 +24,7 @@ Jede Regel ist ein Kurzimperativ; Anlass, PR-Nummer, Datum und alter Wortlaut je
 - Hook-erzwungen: kein `--depth` (`fetch-depth-sperre.js:118`), kein Heredoc (`guard.js:154`, `guard.js:166`), kein `git stash` (`hauptordner-sperre.js:187`), kein Direktstart schwerer Läufe (`schwerlauf-sperre.js:82`), keine schweren Läufe im Hintergrund (`schwerlauf-sperre.js:80`).
 - Ohne Write: `printf '%s\n' … > <scratchpad>/x.mjs`; Umbruch als `String.fromCharCode(10)`, Backslash als `String.fromCharCode(92)`; Listen `|`-getrennt mit Platzhaltern `§` (Backslash) und `¦` (`|`). Kein `cat > Datei` ohne Eingabe; `tsx --eval` mit Top-Level-await liefert nichts.
 - Scratchpad-Unterordner mit Kürzel, Wegwerfdateien nach `mkdir -p X && cd X`; `git status --porcelain` vor und nach jeder Probe.
-- Warten höchstens 170 s je Aufruf, Tests darüber im Hintergrund; Logs mit `tail`/`grep`. `prozess-register` zeigt „gestartet“, nicht „fertig“. Existiert `~/.claude/ruhemodus.txt`, keine künstliche Last.
+- Warten höchstens 170 s je Aufruf, Tests darüber im Hintergrund; Logs mit `tail`/`grep`. `prozess-register` (voller Pfad `C:/code/ai/__assets/tools/prozess-register.mjs`; liegt nicht im Repo) zeigt „gestartet“, nicht „fertig“. Existiert `~/.claude/ruhemodus.txt`, keine künstliche Last.
 - Hänger: nur eigene PID (`taskkill //F //T //PID <pid>`), nie `//IM` oder `pkill`. Eigene Hintergrundläufe vor dem Bericht beenden.
 - `git update-ref` und andere Ref-Befehle nur als `git -C <Worktree>`; im Hauptordner sperrt der Hook schon eine zusammengesetzte Zeile, und dann läuft keiner der Befehle (PR 4591).
 

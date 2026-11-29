@@ -1,8 +1,1672 @@
 {
   "geholtAm": "2026-11-29",
   "items": {
-    "mo43752638": { "sprache": "de", "am": "2026-11-29", "sprachen": ["Deutsch"] },
-    "mo42896013": { "sprache": "de", "am": "2026-11-29", "sprachen": ["Deutsch"] },
-    "mo44885837": { "sprache": "de", "am": "2026-11-29", "sprachen": ["Deutsch"] }
+    "mo43752638": {
+      "sprache": "de",
+      "am": "2026-11-29",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    "mo42896013": {
+      "sprache": "de",
+      "am": "2026-11-29",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    "mo44885837": {
+      "sprache": "de",
+      "am": "2026-11-29",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    "mo44904959": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44885870": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44885766": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44916042": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45698593": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45190313": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972614": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44868918": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44868389": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44885942": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44941051": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44896517": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44868419": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45813197": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45805893": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44886403": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44581199": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44581974": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44586888": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972600": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44886042": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44894601": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45270155": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44581990": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44586904": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44582127": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45226083": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44979041": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44586872": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44159365": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44915967": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972549": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972607": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45222122": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44742169": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45737341": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45223763": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972621": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45631548": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45285996": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44915892": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45112123": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45629737": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45631633": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45629628": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972637": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44714054": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45209477": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44734054": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45634192": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45112202": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45110529": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972628": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44161422": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44734038": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43971872": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44904885": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972641": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45203608": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44159370": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45171736": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44868359": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo32354648": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Mandarin"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29058772": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972648": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45213543": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45936301": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44738131": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45568500": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45371138": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29055661": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972655": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44714096": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29226307": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45163194": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45265473": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44868651": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44886009": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972662": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29058688": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45082105": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29059206": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44714122": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44885975": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45421791": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45195518": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972571": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45124007": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44905216": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752650": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29057416": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo23596826": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44187493": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45184491": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44738115": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45195502": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752626": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43971880": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45679880": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44807910": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45203323": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo23597689": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44714144": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752663": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29252491": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752675": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972556": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44580886": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44744372": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo23245366": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Koreanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43972579": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752687": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44743731": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44159355": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44832781": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752699": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44422684": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo33551831": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44746997": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44162318": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo22670464": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45200243": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43752711": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29245655": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45071027": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44580876": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44162303": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45050573": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45270174": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45053504": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45231132": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45189268": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44162293": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44162298": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45189130": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45231246": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44580896": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo35487349": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45311526": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45136802": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43948712": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45027275": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44832799": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Französisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44832973": {
+      "sprache": "de",
+      "sprachen": [
+        "Chinesisch",
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44743903": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo37826107": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45049797": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44894338": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44856693": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo37433590": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo37825604": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44743928": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44301330": {
+      "sprache": "de",
+      "sprachen": [
+        "Chinesisch ",
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45127827": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44907730": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45270135": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44894402": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45184734": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43919250": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45203469": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43508731": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45025996": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Koreanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45254313": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45050589": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44676061": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Mandarin"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo43695894": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44901885": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44744656": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo35772048": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45736854": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45194337": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44518652": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45438637": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44518595": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44744015": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44096999": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45019948": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45190169": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45011484": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44518673": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45217468": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45049831": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44940806": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45177645": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45212391": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45203588": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45396247": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45544136": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45827948": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45217349": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45551035": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo46084446": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45940081": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo35179380": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45254075": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45212351": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45763407": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29059151": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo23245527": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo23245637": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29059565": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29058580": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29058462": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo31092476": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44453863": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo29058490": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44832829": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo40044812": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo44156394": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45254297": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Japanisch"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45273033": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Mandarin"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45408455": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Mandarin"
+      ],
+      "am": "2026-11-29"
+    },
+    "mo45245950": {
+      "sprache": "de",
+      "sprachen": [
+        "Deutsch",
+        "Englisch"
+      ],
+      "am": "2026-11-29"
+    }
   }
 }

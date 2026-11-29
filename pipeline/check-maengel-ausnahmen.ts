@@ -25,6 +25,8 @@ const stand = (status: string | undefined) => ({ status, genres: [] })
 pruefe('anilistStatus: Eintrag je AniList-Kennung (Shin-chan 966)', anilistStatus(titel(966), quellen({ jeAniList: { 966: stand('RELEASING') } })) === 'RELEASING')
 pruefe('anilistStatus: Eintrag je MAL-Kennung und eingefrorener Katalog gelten, die AniList-Kennung zuerst', anilistStatus(titel(10, 7), quellen({ jeMal: { 7: stand('FINISHED') } })) === 'FINISHED' && anilistStatus(titel(10), quellen({ eingefroren: new Map([[10, stand('CANCELLED')]]) })) === 'CANCELLED' && anilistStatus(titel(10, 7), quellen({ jeAniList: { 10: stand('RELEASING') }, jeMal: { 7: stand('FINISHED') } })) === 'RELEASING')
 pruefe('anilistStatus: kein Eintrag, Eintrag ohne Status oder Eintrag eines anderen Titels: undefined (Nichtauskunft ist kein Status)', anilistStatus(titel(10, 7), quellen()) === undefined && anilistStatus(titel(10), quellen({ jeAniList: { 10: { genres: [] } } })) === undefined && anilistStatus(titel(11), quellen({ jeAniList: { 10: stand('RELEASING') } })) === undefined)
+pruefe('anilistStatus: erste Quelle ohne Status, spätere mit: der erste vorhandene Status gilt', anilistStatus(titel(10, 7), quellen({ jeAniList: { 10: { genres: [] } }, jeMal: { 7: stand('RELEASING') } })) === 'RELEASING')
+pruefe('anilistStatus: Rangfolge je MAL-Kennung vor eingefrorenem Katalog', anilistStatus(titel(10, 7), quellen({ jeMal: { 7: stand('FINISHED') }, eingefroren: new Map([[10, stand('RELEASING')]]) })) === 'FINISHED')
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

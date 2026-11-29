@@ -86,6 +86,7 @@ const weitere = () => [
   einfach(20, { franchiseId: 70 }),
   ...[21, 22, 23, 24, 25].map((id) => einfach(id, { bannerImage: undefined })),
   ...[26, 27, 28].map((id) => einfach(id, { genres: [], malId: 9000 + id })),
+  ...[29, 30].map((id) => einfach(id, { jpYear: 1992, jpEnd: undefined, episodes: undefined, streams: [{ platform: 'netflix', url: `u${id}` }] })),
 ]
 schreibe('public/data/titles.json', [titel1({ coverImage: undefined }), titel(2), kurz(), ...weitere()])
 schreibe('public/data/events.json', [{ titleId: 1, date: '2099-01-01' }, { titleId: 8, date: todayIso() }])
@@ -104,7 +105,7 @@ schreibe('data/tmdb-folgen.json', { 19: { tmdbId: 9019, folgen: [{ s: 1, e: 1, t
 schreibe('public/data/folgen/1.json', { f: [[1, 'A'], [2, 'B'], [3, 'C']] })
 schreibe('public/data/folgen/2.json', { f: [[1, 'A'], [2, ''], [3, 'C']] })
 schreibe('public/data/synopses/1.json', { 1: { de: 'Text' }, 33: { de: 'Text' } })
-for (const id of [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]) schreibe(`public/data/synopses/${id}.json`, { [id]: { de: 'Text' } })
+for (const id of [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]) schreibe(`public/data/synopses/${id}.json`, { [id]: { de: 'Text' } })
 for (const id of [12, 13, 14]) schreibe(`public/data/folgen/${id}.json`, { f: [[1, 'A'], [2, 'B'], [3, 'C']] })
 /* Titel 12 und 13: ein Franchise, je 6 Folgen beim Anbieter bei 3 Folgen und einer Schwester von 3 → Ausnahme anbieter-franchise (Verdrahtung franchiseTeile); Titel 14 ohne Franchise bleibt offen. */
 /* Titel 10 und 11: ein Franchise, eine Netflix-Adresse mit einer Staffel zu einer Folge, zusammen zwei: staffel-zuordnung (Verdrahtung Bau → Regel). */
@@ -118,6 +119,8 @@ schreibe('data/tmdb-titles.json', { 21: { miss: true }, 22: { miss: true, tmdbId
 schreibe('data/tmdb-von-hand.yaml', '- anilistId: 24\n  tmdbId: 99\n  kind: tv\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n- anilistId: 25\n  ohne: true\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n')
 /* Titel 26: AniList führt ihn selbst mit leerer Genre-Liste → Ausnahme quelle-ohne-genre; 27: AniList hat Genres, im Bestand fehlen sie → offen; 28: leer im eingefrorenen Katalog → Ausnahme (Verdrahtung Bau → Quelle). */
 schreibe('data/cache/anilist-media.json', { 9026: { genres: [] }, 9027: { genres: ['Drama'] } })
+/* Titel 29 und 30 (ohne dub: sprachurteil-offen ist erwartet): altes Jahr, kein Ende, keine Folgenzahl; AniList-Stand je Kennung RELEASING → Ausnahme laeuft, FINISHED → offen (Verdrahtung Bau → anilistStatus). */
+schreibe('data/cache/anilist-by-id.json', { 29: { status: 'RELEASING' }, 30: { status: 'FINISHED' } })
 schreibe(EINGEFROREN_DATEI, { eintraege: [{ id: 28, genres: [] }] })
 /* Der Import von `luecken-titel.ts` (über `fehlendes`) liest diese Datei schon beim Laden. */
 schreibe('data/kino-ankuendigungen.yaml', '[]')
@@ -130,7 +133,7 @@ git('commit', '-q', '-m', 'kulisse')
 const l1 = lauf()
 pruefe('Lauf 1 endet mit Exit 0', l1.status === 0, l1.stderr.slice(-300))
 const r1 = register()
-pruefe('Lauf 1: genau die erwarteten Mängel aus den echten Dateiformaten', schluessel(r1) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen cover:1:offen erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen genre:27:offen handlung-de:2:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen tv-sichtung-ohne-folge:18:offen', schluessel(r1))
+pruefe('Lauf 1: genau die erwarteten Mängel aus den echten Dateiformaten', schluessel(r1) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen cover:1:offen erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen handlung-de:2:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen tv-sichtung-ohne-folge:18:offen', schluessel(r1))
 pruefe('Lauf 1: Handliste: Cover von Titel 5 ist Ausnahme (nur im Zähler)', r1.zaehler.cover!.ausnahme === 1 && !r1.zeilen.some((z) => z.art === 'cover' && z.t === 5), r1.zaehler.cover)
 pruefe('Lauf 1: Disc-Termin ist ein Weg (kein kein-weg, kein erstausgabe-ohne-weg bei Titel 4)', !r1.zeilen.some((z) => z.t === 4), r1.zeilen.filter((z) => z.t === 4))
 pruefe('Lauf 1: Termin am heutigen Tag zählt als künftig (kein termin-fehlt-laufend bei Titel 8)', !r1.zeilen.some((z) => z.t === 8), r1.zeilen.filter((z) => z.t === 8))
@@ -150,7 +153,7 @@ schreibe('public/data/synopses/3.json', { 3: { de: 'Text' } })
 schreibe('public/data/titles.json', [titel1(), titel(2), kurz(), einfach(3, { bannerImage: undefined }), ...weitere()])
 pruefe('Lauf 2 endet mit Exit 0', lauf().status === 0)
 const r2 = register()
-pruefe('Lauf 2: Cover behoben, Banner von Titel 3 neu, Rest bleibt', schluessel(r2) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen banner:3:offen cover:1:behoben erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen genre:27:offen handlung-de:2:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen tv-sichtung-ohne-folge:18:offen', schluessel(r2))
+pruefe('Lauf 2: Cover behoben, Banner von Titel 3 neu, Rest bleibt', schluessel(r2) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen banner:3:offen cover:1:behoben erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen handlung-de:2:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen tv-sichtung-ohne-folge:18:offen', schluessel(r2))
 pruefe('Lauf 2: `seit` der offenen Zeile bleibt aus der Vorfassung', r2.zeilen.find((z) => z.art === 'handlung-de')!.seit === '2026-01-01', r2.zeilen)
 pruefe('Lauf 2: Zähler neu 1 (banner), behoben 1 (cover)', r2.zaehler.banner!.neu === 1 && r2.zaehler.cover!.behoben === 1, r2.zaehler)
 pruefe('Lauf 2: Ereignis nur an der neuen Zeile', r2.zeilen.filter((z) => z.ereignis).map((z) => `${z.art}:${z.t}:${z.ereignis}`).join() === 'banner:3:neu', r2.zeilen)

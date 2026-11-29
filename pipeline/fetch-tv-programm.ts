@@ -58,6 +58,8 @@ export interface TvSendung {
   start: string
   ende: string
   gesehenAm: string
+  /** Nur im Bau gesetzt (`sendungNeuZuordnen`): der Titel, dessen Liste die Folge zählt, wenn der Vorspann die Sendung einem Geschwister zugeordnet hat. */
+  nummernAus?: number
 }
 
 /** Vergleichbare Form eines Namens. */

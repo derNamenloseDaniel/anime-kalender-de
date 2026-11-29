@@ -90,7 +90,7 @@ test('aenderungenAusGit: liest nur geänderte Pfade mit Regel (HEAD gegen Index)
 test('Aufruf als Werkzeug: Exit-Code im echten Repo und ohne Repo', () => {
   const skript = fileURLToPath(new URL('./stempel-nur.mjs', import.meta.url))
   const lauf = (cwd) => spawnSync(process.execPath, [skript], { cwd, encoding: 'utf8', timeout: 60000 })
-  const git = (cwd, ...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8' }).status, 0)
+  const git = (cwd, ...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8', timeout: 60000 }).status, 0)
   const ordner = mkdtempSync(join(tmpdir(), 'stempel-'))
   try {
     git(ordner, 'init', '-q')

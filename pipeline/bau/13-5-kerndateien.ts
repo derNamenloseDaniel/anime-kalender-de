@@ -1,4 +1,5 @@
 import { writeJson, readJson, log } from '../lib/util.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { pruefeInvarianten, zaehlworteStimmen } from '../lib/invarianten.ts'
 import { zaehleBelegte } from '../lib/belegstaerke.ts'
 import { OUT } from './grundlagen.ts'
@@ -23,7 +24,7 @@ import { type Release, type ReleaseEvent, type Title, type DataMeta, type NewsEi
 
 /** Die Watchlink-Adressen der zuletzt ausgelieferten `titles.json`; `13-schreiben` liest sie, bevor der Bau die Datei neu schreibt. */
 export function bekannteSeitenAusBestand(): Map<number, Set<string>> {
-  return vorigeWatchAdressen(readJson<Title[]>(`${OUT}/titles.json`, []))
+  return vorigeWatchAdressen(ladeVorstand<Title[]>(`${OUT}/titles.json`))
 }
 
 export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten }: {

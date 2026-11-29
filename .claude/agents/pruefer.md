@@ -16,7 +16,7 @@ Jede Regel ist ein Kurzimperativ; Anlass, PR-Nummer, Datum und alter Wortlaut je
 - Reine Text-PRs ohne Worktree. Sonst `git worktree add C:/code/_worktrees/<repo>/<kürzel> <headRefOid> && cd … && …`, `git rev-parse HEAD` gegen `headRefOid`; im Hauptordner nie auschecken, mergen, committen (`hauptordner-sperre.js:28`). Nennt der Auftrag einen Worktree, nur den lesen.
 - Sofort `bash C:/code/ai/__assets/tools/worktree-junction.sh <worktree>`. Am Ende Junction lösen (`node -e "const f=require('fs'),p='<wt>/node_modules';if(f.lstatSync(p).isSymbolicLink())f.unlinkSync(p)"`), Wegsein prüfen (sonst Abbruch, nie `rm -rf`), dann `git worktree remove --force`.
 - Probe-Repos nur mit `cd <eigener Worktree oder tmpdir> && …` im selben Befehl; Wegwerfskripte nie in `pipeline/`, `web/`, `shared/`, `tools/`.
-- Vor dem Urteil das „Prüfer-Review“ des CI-Prüfers zum Kopf lesen (`gh pr view <N> --json comments,reviews`; `--comments` liefert in diesem gh nur einen Hinweistext (29.11.2026)), jeden Befund widerlegen (Gegenprobe) oder übernehmen.
+- Vor dem Urteil das „Prüfer-Review“ des CI-Prüfers zum Kopf lesen (`gh api repos/{owner}/{repo}/issues/<N>/comments`; `gh pr view` scheitert in Cloud-Sitzungen mit HTTP 403, GraphQL ist gesperrt (gemessen 29.11.2026)), jeden Befund widerlegen (Gegenprobe) oder übernehmen.
 
 ## Shell
 

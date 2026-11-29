@@ -91,7 +91,7 @@ try {
   paketSchreiben({ fundDir: ordnung, ziel: join(dir, 'zielO1'), ...kopfOrdnung })
   paketSchreiben({ fundDir: ordnung, ziel: join(dir, 'zielO2'), ...kopfOrdnung })
   const reihenfolge = tar(join(dir, 'zielO1'), '-tzf', 'fund.tar.gz').out.split('\n').filter(Boolean)
-  const sollReihenfolge = ['manifest.json', 'files/data/a.json', 'files/data/a/x.json',...[...nummern].sort().map((n) => `files/data/f${n}.json`)]
+  const sollReihenfolge = ['manifest.json', 'files/data/a.json', 'files/data/a/x.json', ...[...nummern].sort().map((n) => `files/data/f${n}.json`)]
   pruefe('Archiv: Manifest zuerst, dann files/… sortiert (Reihenfolge von tar, nicht nachsortiert)', JSON.stringify(reihenfolge) === JSON.stringify(sollReihenfolge), reihenfolge)
   const roh = gunzipSync(readFileSync(join(dir, 'zielO1/fund.tar.gz')))
   const mtimes = []

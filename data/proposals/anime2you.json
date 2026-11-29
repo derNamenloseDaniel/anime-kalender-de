@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-29T18:01:36.196Z",
+  "scrapedAt": "2026-11-29T20:01:31.117Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
@@ -326,7 +326,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "discZeilen": [
         {
           "datum": "2026-12-03",

@@ -132,7 +132,11 @@ const nummerBeiKind = (listen: WikiListen) => {
   return tv[0]!.sendungen?.[0]?.nr
 }
 pruefe('Vorspann: Nummer aus der Liste des Geschwisters (Vorspann gestrichen), nicht aus der der Mutter', nummerBeiKind(vorListen([{ nr: 7, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte!' }])) === 7)
-pruefe('Vorspann: Geschwister-Liste ohne den Titel: Nummer aus der Liste der Mutter (Neuauflage ab 1, dort Nr. 2)', nummerBeiKind({ ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }, { nr: 2, dt: MIT.dt }] } }) === 2)
+pruefe('Vorspann: Geschwister-Liste ohne den Titel: Nummer aus der Liste der Mutter (Mutter zählt ab 5, Neuauflage dort Nr. 2 von der ersten Folge an)', nummerBeiKind({ ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 5, dt: 'Hier kommt Ruffy' }, { nr: 6, dt: MIT.dt }] } }) === 2)
+pruefe('Vorspann: nur das Geschwister führt den Folgentitel (Mutter-Liste ohne ihn): umgehängt', ziel(vorFolge, { ...vorListen([MIT]), [VM]: OHNE_MUTTER[VM] }) === VK)
+const kurzVorspann = (v: string) => ziel(`${v}: Der Neuanfang - Die Wiedervereinigung der Strohhüte`, vorListen([MIT]))
+pruefe('Vorspann: Kern mit 6 Zeichen („Fischm“) genügt', kurzVorspann('Fischm') === VK)
+pruefe('Vorspann: Kern mit 5 Zeichen („Insel“, im Namen des Geschwisters) genügt nicht', kurzVorspann('Insel') === VM)
 pruefe('Vorspann: ohne Zuordnung über den Vorspann kein Nummernrückgriff auf eine fremde Liste', (() => {
   const tv = [{ titleId: VA, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } }] as unknown as Release[]
   sendungenAnhaengen(tv, [{ ...vorSendung(vorFolge), titleId: VA }], '0000-00-00', vorListen([MIT]))

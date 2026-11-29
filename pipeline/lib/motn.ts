@@ -73,6 +73,8 @@ export interface MotnEpisode {
 
 export interface MotnSeason {
   seasonNumber?: number
+  firstAirYear?: number
+  streamingOptions?: Record<string, MotnOption[]>
   episodes?: MotnEpisode[]
 }
 
@@ -174,7 +176,7 @@ export interface MotnBestand {
   titel: string
   originalTitel?: string
   jahr?: number
-  /** Wie viele Folgen die Quelle führt. Grundlage jeder Zuordnung. */
+  /** Wie viele Folgen die Quelle führt, ohne Platzhalter-Staffeln (`platzhalterStaffeln`). Grundlage jeder Zuordnung. */
   folgen: number
   /**
    * Was die Quelle selbst als `episodeCount` angibt.
@@ -288,10 +290,30 @@ export function folgenInReihenfolge(show: MotnShow): MotnEpisode[] {
   )
 }
 
+/**
+ * Staffeln, die nur Platzhalter der Quelle sind: nirgends ein Angebot und nur Titel der Art „Episode n“ — keine erschienene
+ * Folge (Akane-banashi 29.11.2026: Staffel 2 für 2027 mit einer „Episode 1“ machte aus 12 Folgen 13, die Folgenrechnung
+ * ging nicht mehr auf). Nur hinter der letzten Staffel mit Angebot, nur Titel „Episode n“, Jahr fehlt oder ist das laufende
+ * oder ein späteres: Echte Titel ohne Angebot bleiben (Grenze 4). Das Jahr allein reicht nicht (wirkte ab Neujahr nicht mehr).
+ */
+export function platzhalterStaffeln(show: MotnShow, heute: string): MotnSeason[] {
+  const hatAngebot = (o?: Record<string, MotnOption[]>) => Object.values(o ?? {}).some((l) => l.length)
+  const allgemein = (t?: string) => !t || /^(Episode|Folge) \d+$/i.test(t)
+  const seasons = show.seasons ?? []
+  // Nur hinter der letzten Staffel mit Angebot: Davor verschöbe das Streichen die Nummern der Folgen danach.
+  const letzte = seasons.findLastIndex((s) => hatAngebot(s.streamingOptions) || (s.episodes ?? []).some((e) => hatAngebot(e.streamingOptions)))
+  if (letzte < 0) return []
+  const jahr = Number(heute.slice(0, 4))
+  // Ohne Jahr oder ab diesem Jahr: Eine Staffel aus früheren Jahren ist keine Ankündigung, auch wenn die Titel allgemein sind.
+  const angekuendigt = (s: MotnSeason) => !s.firstAirYear || s.firstAirYear >= jahr
+  return seasons.slice(letzte + 1).filter((s) => !!s.episodes?.length && angekuendigt(s) && s.episodes.every((e) => allgemein(e.title)))
+}
+
 /** Fasst eine Antwort der Quelle zu dem zusammen, was `data/motn.json` festhält. */
 export function bestandAus(show: MotnShow, heute: string): MotnBestand | undefined {
   if (!show.imdbId) return undefined
-  const folgen = folgenInReihenfolge(show)
+  const weg = new Set(platzhalterStaffeln(show, heute))
+  const folgen = folgenInReihenfolge({ ...show, seasons: show.seasons?.filter((s) => !weg.has(s)) })
   const dienste: Partial<Record<PlatformId, MotnDienstBefund>> = {}
   const addons: Record<string, MotnDienstBefund> = {}
 

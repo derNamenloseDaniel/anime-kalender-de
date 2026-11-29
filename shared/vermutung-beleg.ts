@@ -38,6 +38,15 @@ export function urteilFolgenzahl(s: Pick<Schedule, 'episodeCount' | 'lastEpisode
   return letzte && s.lastEpisodeDate === letzte ? 'belegt' : 'bleibt'
 }
 
+/**
+ * „Deutsch laut Schwester-Shop“ am freenet-Weg (`dubAbgeleitet: 'schwester-shop'`): `belegt`, sobald der freenet-Katalog selbst Deutsch nennt
+ * (`'de'`), auch an Titeln, deren Weg keine Folge belegen kann (mehrfolgig); ohne Befund oder bei „offen“ bleibt die Vermutung. „Kein Deutsch“
+ * ist nie gemessen (kein OmU-Film gelesen), `widerlegt` gibt es hier erst mit einem echten Fall.
+ */
+export function urteilSchwesterShop(katalogSprache: string | undefined): Beleglage {
+  return katalogSprache === 'de' ? 'belegt' : 'bleibt'
+}
+
 /** Nimmt `episodeCountAssumed` (und die Herkunft der Vermutung) weg, wo die letzte Folge belegt ist; liefert die Kennungen. */
 export function loeseFolgenzahlAnnahmen(releases: Release[]): string[] {
   const geloest: string[] = []

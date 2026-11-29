@@ -66,6 +66,7 @@ export const ERZEUGTE_DATEIEN = [
   'disc-ausgaben.json',
   'dubletten-pruefliste.json',
   'folgen-zuordnung.json',
+  'freenet-sprache.json',
   'fsk-kino.json',
   'imdb-ids.json',
   'justwatch-audio.json',

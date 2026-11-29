@@ -1115,3 +1115,13 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 **Wo sind echte Risiken und Lücken?** Die 150 fehlenden Termine (26.11. 23:13) sind nicht erklärt: Der Checkout ist 50 Commits tief und reicht nicht bis dorthin, `00-wache.md` nennt keinen Titel dazu. Es kann eine gewollte Bereinigung gewesen sein, belegt ist es nicht. Titel 154 kehrt erst mit dem nächsten Bestandsbau nach #5229 zurück; ob er dort die Prüfung besteht, ist offen.
 
 **Was läuft komplett falsch?** Nichts Belegbares an Code: kein Fehlerschritt, der Lauf ist absichtlich rot (`exit 1`). Kein Pull Request, die Ursache ist schon gemergt.
+
+## 29.11.2026 — Wache meldet „netflix: 1 Synchro-Belege weniger“ (Lauf 46283065986, Issue #5381)
+
+**Was läuft korrekt.** Die Wache hat den Verlust gefunden und auf einen Titel eingegrenzt: Akane-banashi (196935), Netflix-Weg verlor `dub: true` (Bau `7d71340f`, 29.11. 01:33 UTC; Vorbau `286c6e2d` hatte es noch). Titelbestand unverändert (Titel 0), Briefkasten und alle Workflow-Fristen ✓. Der Lauf ist absichtlich rot (`exit 1`), kein Fehlerschritt.
+
+**Wo ist Verbesserungspotenzial?** Quelle des Verlusts ist `data/motn.json`, Lauf `a514a49b` (Tonspuren, 29.11. 00:04 UTC): Die Serie `tt38797595` meldet jetzt `folgen: 13` statt 12, `deutsch` weiter 1–12 (Netflix, seit 2026-05-16). Unser Titel hat 12 Folgen, die Folgenrechnung in `findeShowZurReihe` (`pipeline/lib/motn.ts`) geht nicht mehr auf, also kein Beleg und kein `dub: true` (`09-5-1-motn-uebernahme.ts`). Die 13. Folge ist vermutlich eine Sonderfolge (JustWatch: „Staffel 2, 1 Folge“; Prime: „13 Folgen“), nicht belegt. Die Wache nennt nur den Titel, nicht die Quelle; eine Zeile „Quelle: motn, Folgenzahl 12→13“ würde die Suche sparen.
+
+**Wo sind echte Risiken und Lücken?** Eine Zählabweichung um eine Folge (Sonderfolge, Recap) lässt Belege still verfallen, gemeldet nur durch diese Wache. Prime (Handbeleg) trägt den Titel weiter, aber Netflix steht auf „offen“, obwohl aniSearch („Deutsch, Netflix, Inc.“) und die Quelle selbst (Deutsch 1–12) dafür sprechen. Im selben Bau wurden zwei weitere Urteile offen (Sailor Moon R, adn; Brave Story, crunchyroll); die Wache zählt sie nicht als ⚠, Ursache dort nicht gemessen.
+
+**Was läuft komplett falsch?** Nichts am Code: Die Rechnung verhält sich wie entworfen (Folgenzahl muss aufgehen). Keine Reparatur, kein Pull Request; ob die 13. Folge eine Toleranz in der Zuordnung oder einen Netflix-Handbeleg verdient, steht als Punkt in `status.md`.

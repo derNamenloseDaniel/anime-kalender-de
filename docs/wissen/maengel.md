@@ -782,6 +782,29 @@ Warnung: `folgenzahl 0→1`, `termin-fehlt-laufend 0→2`, `weg-ohne-adresse 4�
 - **10004750 Es war einmal … Amerika:** `bis` 1993-03-24 im aniSearch-Eintrag statt neuer Handdatei (PR 5369); der Weg steht in `datensatz.md`, Abschnitt „Handweg für `jpEnd` bei reinen aniSearch-Titeln“.
 - **Falle:** Prüfungen, die einen Teil-`Kontext` per `as unknown as Kontext` bauen (`check-maengel-staffel.ts`), brechen an jedem neuen Kontext-Feld, das eine Regel auf dem Pfad liest; beim Erweitern von `Kontext` alle solchen Stellen suchen (`git grep "as unknown as Kontext"`).
 
+## Mängel-Abbau kein-weg, 29.11.2026 (Auftrag maengel-kein-weg-besitzer)
+
+Stand `data/maengel.json` 29.11.2026: 190 offen (≤ 2020: 110, ab 2021: 20, ohne Jahr: 60). Bearbeitet die 20 Titel ab 2021 mit je einer bis zwei Websuchen (Cloud: nur Treffer-Zusammenfassungen, gamepro.de per WebFetch nicht erreichbar). **Wege eingetragen: 0, belegte Gründe: 0**; `weg-handrecherche-w4.yaml` entsteht nicht, weil kein Treffer Titel, Anbieter und Deutsch zugleich für genau diesen Titel nennt. Die 60 Titel ohne Jahr und die 110 bis 2020 sind nicht angefasst (Rest dieses Laufs).
+
+| Titel (ID) | Suchbegriffe | Befund |
+|---|---|---|
+| One Piece: Episode of East Blue (99302), Heart of Gold (21831), Episode of Skypia (101918) | „One Piece Episode of East Blue deutsche Synchro Blu-ray DVD Crunchyroll“ | Nur US-Blu-ray (Funimation, Englisch/Japanisch) und AU-Ausgabe; keine deutsche Ausgabe des Specials gefunden; Crunchyroll-Serie in DE laut mein-mmo nur mit Untertiteln. Kein Weg. |
+| Uzumaki (111314) | „Uzumaki Anime deutsche Synchronisation Streaming Prime Video Blu-ray“ | wunschliste: deutsche TV-Ausstrahlung ab 25.12.2024 Warner TV Comedy; Tonspur nicht genannt; digital nur US. Offen. |
+| Jujutsu Kaisen: Execution (204066) | „Jujutsu Kaisen Execution Kino Deutschland deutsche Synchronfassung Streaming“, „… Crunchyroll Streaming Deutsch … Blu-ray“ | Kino mit deutscher Fassung ab 04.12.2025 (GamePro-Snippet), Kino-Termin vorbei, kein Stream-/Disc-Eintrag gefunden. Offen. |
+| Detektiv Conan: Der gefallene Engel des Highways (198369) | „… Crunchyroll Stream Blu-ray deutsche Synchro“ | Kino 25.08.2026 in deutscher Fassung (Cinestar, Crunchyroll); kino.de: noch nicht im Stream, VoD/Disc 6–12 Monate nach Kinostart. Wiedervorlage ab Frühjahr 2027. |
+| Demon Slayer Band der Geschwister, Natagumo-Berg, Treffen der Säulen (10014215, 10016194, 10016195) | „Demon Slayer Das Band der Geschwister Blu-ray deutsche Synchro …“ | GIGA: Zusammenschnitte bei keinem DE-Dienst; deutsche Blu-rays nur Serie und Mugen Train. Bestätigt den Eintrag vom 25.11. Offen. |
+| Hero Inside 2 (10020251) | „Hero Inside Staffel 2 deutsch Netflix Synchro“ | Cartoon Network ab 02.12.2024 (fernsehserien.de, deutsche Folgentitel), JustWatch-Snippet Sky Go/WOW ohne Sprachangabe; fernsehserien.de/JustWatch sind Hinweis, nicht Beleg. Offen. |
+| Star Wars: Visionen – Die Reise zum dunklen Kopf (10021059) | „… Disney+ deutsche Synchronsprecher“ | Folge 2x5 vom 04.05.2023; keine Sprecher- oder Sprachangabe gefunden. Folge-Beleg fehlt (Titelangabe belegt keine Folge). Offen. |
+| Beyblade Burst Surge (116786) | „Beyblade Burst Surge deutsch Staffel Streaming Netflix Prime Toggo Synchro“ | JustWatch-Snippet: Netflix mit Deutsch, „verfügbar bis 31.8.2025“ (abgelaufen); Quelle nicht erreichbar zum Gegenprüfen. QuadDrive (130253) ohne Treffer. Offen. |
+| Super Wings: Super Pets (10016744) | „Super Wings Super Pets deutsch …“ | Treffer nur zur Serie Super Wings (Prime, RTL+, Toggo, Super RTL), kein Bezug zur Staffel „Super Pets“. Offen. |
+| Infamomo (10019036) | „Die unerzählte Geschichte von Infamomo deutsch Pokémon Kanal Synchro“ | Keine Treffer zum Titel. Offen. |
+| Bakugan: Evolutions (10020252, 10020253) | „Bakugan Evolutions deutsch Staffel Streaming Toggo Netflix Synchro“ | Apple TV nennt Deutsch/RTL als Studio (keine Folge/Staffel), Netflix nur englische Seite; Toggo nur Bakugan 2023. Offen. |
+| Baby Sharks große Show! (10017963) | „Baby Shark Big Show deutsch Netflix Staffel Synchro Sprecher“ | Keine deutsche Sprecher- oder Netflix-DE-Angabe im Treffer. Offen. |
+| T・P Bon Staffel 2 (10019323) | „T・P Bon Staffel 2 Netflix deutsch Synchro“ | Netflix-DE-Titelseite führt Deutsch, aber für den ganzen Titel; Handbeleg misst Deutsch nur Folge 1–12 (siehe oben). Kein Folge-Beleg für Staffel 2. Offen. |
+| Modern Love Tokyo (10021510) | nicht neu gesucht | siehe Abschnitt 27.11.2026 (Prime, Tonspur nicht zuordenbar). Offen. |
+
+**Lehre:** Websuche liefert in der Cloud Snippets ohne Seitenabruf; die Regel „Titel + Anbieter + Deutsch in einem Snippet“ trifft bei diesen 20 Titeln nie zu. Wirkliche Fortschritte brauchen Seitenabruf (JustWatch, Prime, bluray-disc.de) oder die Anbieter-Kataloge im Repo.
+
 ## Mängel-Abbau kein-weg, 29.11.2026, Lauf 2: 60 Titel ohne Erstausgabejahr (Auftrag maengel-kein-weg-besitzer)
 
 Stand `data/maengel.json` 29.11.2026: `kein-weg` 190 offen, davon 60 ohne `deErstausgabe.von`. Je Titel Repo-Vorprüfung (Skript über `disc-ausgaben.json` nach AniList-ID, `anisearch-artikel.json` nach `enthalten[].anisearchId`, `justwatch-audio.json`, `dub-confirmed.yaml`, `synchron-forum-treffer.yaml`, `crunchyroll-dub.json`) und zwei bis fünf Websuchen mit Titelvarianten. **Wege eingetragen: 0** (`weg-handrecherche-w4.yaml` entsteht nicht: kein Treffer nennt Titel, Anbieter und Deutsch zugleich). **Grenze:** WebFetch war in dieser Sitzung für alle Hosts gesperrt (`ENOTFOUND`, auch de.wikipedia.org, fernsehserien.de, anisearch.de); gelesen sind nur Suchausgaben, deren Zitate nicht wörtlich verbürgt sind. Nicht erreicht: justwatch.com, primevideo.com, ofdb.de, zeichentrickserien.de, amazon.de, bluray-disc.de. Wiedervorlage mit Seitenabruf.
@@ -805,3 +828,9 @@ Stand `data/maengel.json` 29.11.2026: `kein-weg` 190 offen, davon 60 ohne `deErs
 | OVAs, Specials | 733, 760, 1719, 2237, 2419, 3005, 4938, 5155, 99717, 10947, 3823, 1941 | Titel + Tokyopop, Panini, Bonus, VHS | offen; 5155: deutsche Blu-ray ist der Film 2000 |
 | Sonstige | 65, 13709, 16560, 18325, 99643, 102651, 120892, 145850, 146310, 154147, 8438 | Titel + KSM, Universum, Kazé | offen; 146310 Zuordnung |
 | 2020er | 137612, 186716, 176245, 178707, 195153, 195384, 202390 | Titel + Kino, Blu-ray, Crunchyroll, Aniverse, Tonkatsu | offen |
+
+## Zuordnungsbefunde kein-weg Lauf 2, 29.11.2026 (Auftrag kein-weg-zuordnung-fix)
+
+- **146310 Cat's Eye 2nd Season:** Prime-Handbeleg (alle 73 Folgen Deutsch, Seite 0NRA8APAOPCTKPDYT08UOO3K4B) steht jetzt auch an 146310 mit `teilBereich` 37–73 (2043 hat 36, 146310 37 Folgen; Vorbild Captain Tsubasa 163024). `check:handbelege` grün; Wirkung am Datensatz erst nach dem Bestandsbau messbar. Die Disc-Boxen (`disc-ausgaben.json`, Schlüssel 2043) bleiben unverändert, welche Box welche Folgen trägt, ist nicht belegt.
+- **2827 Calimero:** nicht umgehängt. OFDb nennt die UFA-Kids-DVD „Calimero (1974)“ (nicht erreichbar); nur ein eBay-Eintrag nennt die Folgen 1–4 (Das Spukschloss, Die Autodiebe, Ruf der Außerirdischen, Auf Schatzsuche), moviepilot führt „Auf Schatzsuche“ unter „Staffel 2“ einer Serie ohne Jahresangabe im Treffer. Kein Beleg für 1992 (7004), Wiedervorlage mit Seitenabruf.
+- **10282 Es war einmal:** aniSearch 2808 stimmt (`anisearch-eintraege.json`: „Manga Nippon Mukashibanashi“, 1975, 12 Folgen, MAL 10282, deutsch ab 1979; `anisearch-mal.json` 10282→2808). 2032 ist laut `anisearch-slugs.json` die andere Serie `manga-nippon-mukashibanashi-1976`; die Angabe 2032 aus der Suchausgabe war eine Verwechslung. Keine Änderung.

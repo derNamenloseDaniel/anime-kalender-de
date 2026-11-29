@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 27.11.2026 um 18:31 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 29.11.2026 um 17:17 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,57 +19,49 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- 150 Termine weniger
-- 1 Titel weniger; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Shaman King (154): https://www.amazon.de/gp/video/detail/B0DYF8BKVP (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true} (jüngere Handprüfung widerspricht))
+- netflix: 1 Synchro-Belege weniger
+- Terminableitung: 3 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 233)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-34 Läufe in den letzten 1 Tagen (2755 insgesamt)
+22 Läufe in den letzten 1 Tagen (2814 insgesamt)
 
-26.11., 19:24  Bestand — zusammenführ   verweise +11, mitUrteil +13, ohneUrteil -2, titelMitSynchro +2
-26.11., 23:13  Bestand — zusammenführ   verweise +1, mitUrteil +3, ohneUrteil -2, titelMitSynchro +1, releases +1, termine -150
-            ⚠  150 Termine weniger
-27.11., 00:24  Bestand — zusammenführ   releases +2, termine +2
-27.11., 00:51  Bestand — zusammenführ   releases +2, termine +2
-27.11., 04:32  Bestand — zusammenführ   titel +3, verweise +4, ohneUrteil +4, releases +1, termine +1
-27.11., 05:17  Bestand — zusammenführ   verweise +1, mitUrteil +2, ohneUrteil -1, titelMitSynchro +1, termine +7
-27.11., 12:55  Bestand — zusammenführ   verweise +1, ohneUrteil +1, releases +1, termine +1
-27.11., 13:56  --ersetzen               titel -1, verweise -1, mitUrteil -1, titelMitSynchro -1, termine -14
-            ⚠  1 Titel weniger; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Shaman King (154): https://www.amazon.de/gp/video/detail/B0DYF8BKVP (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true} (jüngere Handprüfung widerspricht))
-               • Shaman King (154) · Titel entfernt
-27.11., 15:24  --ersetzen               releases -1
-27.11., 16:57  --ersetzen               mitUrteil +1, ohneUrteil -1, titelMitSynchro +1, releases +3, termine +3
-27.11., 17:09  Bestand — zusammenführ   titel +1, verweise +1, mitUrteil +1, titelMitSynchro +1, releases +4, termine +4
+29.11., 01:11  Bestand — zusammenführ   verweise -2, mitUrteil +1, ohneUrteil -3, titelMitSynchro +1, releases -7, termine -6
+            ⚠  netflix: 1 Synchro-Belege weniger
+               • Sailor Moon R (740) · adn · Synchro-Urteil jetzt offen
+               • Brave Story: Ein Abenteuer jenseits der Realität (1681) · crunchyroll · Synchro-Urteil jetzt offen
+               • Akane-banashi (196935) · netflix · Synchro-Urteil jetzt offen (link-check: 200 am 2026-11-09)
+29.11., 09:10  Bestand — zusammenführ   mitUrteil +1, ohneUrteil -1, titelMitSynchro +1
 
-Stand jetzt: 2927 Titel, 2335 Urteile, 152 offen
-Über den Zeitraum: Titel +3, Urteile +19, offen -1
+Stand jetzt: 2927 Titel, 2354 Urteile, 136 offen
+Über den Zeitraum: Titel 0, Urteile +2, offen -4
 
-⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 4128 Meldungen auf 233 Adressen (primevideo 562, adn 133, disneyplus 2217, netflix 1216)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 434 Adressen
+Briefkasten: 4126 Meldungen auf 232 Adressen (primevideo 560, adn 133, disneyplus 2217, netflix 1216)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 431 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-11-27T05:08:44.916Z (data/meldungen-uebernahme.json)
-✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 14 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 109 h (Frist 336 h)
+Übernahme: zuletzt 2026-11-27T21:30:44.991Z (data/meldungen-uebernahme.json)
+✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 16 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 155 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 12 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 494 h (Frist 1008 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 16 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 16 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 47 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 7 h (Frist 36 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 16 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
-ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
 ```
@@ -80,10 +72,10 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 229  Blöcke und Titel verschieden viele (±0)
-  45  Folgenzahl geht nicht auf (±0)
+ 233  Blöcke und Titel verschieden viele (+3)
+  43  Folgenzahl geht nicht auf (-2)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-11-26)
+(Vergleich mit dem Stand vom 2026-11-28)
 ```
 
 ## Tagebuch
@@ -92,6 +84,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 29.11.2026 17:17 | 2927 / 2354 / 136 | Titel 0, Urteile +2, offen -4 | netflix: 1 Synchro-Belege weniger; Terminableitung: 3 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 233) |
 | 27.11.2026 18:31 | 2927 / 2335 / 152 | Titel +3, Urteile +19, offen -1 | 150 Termine weniger; 1 Titel weniger; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Shaman King (154): https://www.amazon.de/gp/video/detail/B0DYF8BKVP (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true} (jüngere Handprüfung widerspricht)) |
 | 26.11.2026 22:21 | 2924 / 2329 / 151 | Titel +1, Urteile +16, offen 0 | Auffälligkeit |
 | 26.11.2026 18:44 | 2924 / 2316 / 153 | Titel +1, Urteile +3, offen +2 | Auffälligkeit |

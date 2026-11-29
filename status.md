@@ -9,6 +9,13 @@ Messungen, verworfene Quellen) und alles, was Code-Kommentare „in `status.md`"
 
 ## Task Queue
 
+- [ ] **laeuftNoch: AniList-`jpStatus` auch im Hauptbestand** — laufende Serien (Shin-chan 966) kippen nach dem letzten Disc-Termin in termin-fehlt-laufend; Nebenfund Mängel-Bauer 29.11. (PR 5350)
+- [ ] **Handdatei `jpEnd` je Kennung** — z. B. 10004750 Es war einmal … Amerika, Ende 24.03.1993 (fr.wikipedia); Nebenfund 29.11.
+- [ ] **`pr-einreichen.sh` schlägt einen Merge-Befehl mit fremdem Text vor** — bei PR 5355 (29.11.) stand im Vorschlag `--body` der Text einer Prüfer-Vorgabe zu PR 4374; Quelle des Textes finden (Zwischendatei?) und auf den eigenen PR-Text bzw. den erlaubten Merge-Befehl umstellen.
+- [ ] **Beleg-Wächter schreibt `Logik-geprueft` nie** — 0 von 200 Commits auf main tragen den Trailer (Stempel-Bauer, 29.11.); prüfen, ob der Wächter tot ist oder der Trailer anders heißt.
+- [ ] **„Sendezeiten gesammelt“ ohne echte Änderung nicht committen** — 42 Sammler-Commits in 3 Tagen (27.–29.11.), größerer Hebel als die ~4 Bau-Stempel am Tag; eigene Stempelregel nach PR 5354 (Plan weniger GitHub-Aktivität).
+- [ ] **Kurzlauf einzelner Szenarien für `commit-data-test.sh`** — Bauer brauchte 10 min je Mutant statt 23 s (Vorschlag Stempel-Bauer 29.11.).
+
 ### Neu (Daniel, 10.10.2026, 00:42)
 
 - [ ] **Rooster Fighter (Netflix): Pille zeigt „seit 10.10.2026“ statt auf https://www.netflix.com/title/82647303 zu verlinken** (Daniel, 10.10.2026, 10:55). Ursache: Handbeleg mit Link fehlte; eingetragen (alle 12 Folgen deutsch, Daniel), Stand 11:03: Änderungen gestaged auf Branch `feat/patchnotes-schlank-rooster-netflix`, `check:vor-commit` grün; Commit wartet auf Ende von Lauf 38036295283 (Wartejob `pmv262ren`, Log `__assets/prozesse/logs/pmv262ren.log`), dann Push und PR. **Prüfliste (Daniel, 10:56, wegen folgenweiser Infos):** `erneut-melden.mjs 179813:netflix` bricht ab („kein Verweis bei netflix“, der Bestandsbau hat den Link noch nicht erzeugt) und wäre wegen des Belegs von heute frühestens am 11.10. vorlegbar → nach dem Bestandsbau am 11.10. nachtragen. Kitti Katz, Jack, Barbie stehen in keiner Prüfliste (nur Handbelege), sind also kein Vorbild.
@@ -51,6 +58,7 @@ Ziel (Daniel, 08.10.2026): Daten aktuell halten und Neuigkeiten einarbeiten, ohn
 
 
 ### In Arbeit
+- [ ] Wache 29.11. (#5381, 1 SP): Akane-banashi (196935) verlor `dub: true` bei Netflix, weil `data/motn.json` (Lauf a514a49b) jetzt 13 statt 12 Folgen meldet und die Folgenrechnung nicht aufgeht (Deutsch weiter 1–12). Quelle verändert, kein Codefehler. Zu prüfen: Folge 13 = Sonderfolge? Dann Toleranz in `findeShowZurReihe` oder Handbeleg; Sailor Moon R (adn), Brave Story (crunchyroll) ebenfalls offen geworden, Ursache nicht gemessen. Auswertung: daniel-zum-abarbeiten/00-wache-auswertung.md
 - [ ] Wache 27.11. (#5234, 1 SP): „Shaman King (154) entfernt“ = Quarantäne folgen-vor-start, behoben mit #5229; „150 Termine weniger“ (26.11. 23:13) nicht erklärt. Zu prüfen: nächster Bestandsbau trägt Titel 154 wieder, Wache ohne ⚠; Herkunft der 150 Termine.
 - [ ] Wache 26.11. (#5121, 1 SP): „Claude-Kontingent leer“ (claude-reparatur 17:44Z), Bestand ohne Verlust; Kontingent seit 21:22Z wieder da. Zu prüfen: nächste Wache ohne ⚠; Wache nach Kontingent-Ausfall nicht mehr rot machen.
 - [ ] Wache 24./25.11. (#4902, #5031, 1 SP): „3 Titel weniger“ = gewollte Zusammenlegung Pokémon Horizonte (PR 4897), `zuAk` steht seit 25.11. 09:08 (f373f1b2). Zu prüfen: Wache 26.11. ohne ⚠ (Fenster-Effekt, kein Fehler). Auswertung: daniel-zum-abarbeiten/00-wache-auswertung.md

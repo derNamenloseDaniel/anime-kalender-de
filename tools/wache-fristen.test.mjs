@@ -30,6 +30,7 @@ const GROESSTE_LUECKE = {
   'meldungskopie.yml': 33.2,
   'nacht-pruefung.yml': 24.0, // Soll-Takt täglich, noch keine Läufe (18.11.2026): nach einer Woche gegen gh run list nachmessen
   'refresh-weekly.yml': 243.6,
+  'freenet-sprache.yml': 168.0, // Soll-Takt wöchentlich, noch keine Läufe (29.11.2026): nach drei Läufen nachmessen
   'tonspuren-monatlich.yml': 867.7,
 }
 const UNTERGRENZE = { 'tonspuren-monatlich.yml': 1.15, 'meldungskopie.yml': 1.05 }

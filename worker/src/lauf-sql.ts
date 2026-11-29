@@ -60,6 +60,7 @@ export const LAUF_ARTEN = [
   'ADN — laufende Serien',
   'Datenlauf auf Abruf',
   'aniSearch-Katalog',
+  'freenet — Sprache der Filme',
   'Offizielle Websites — Meldungen',
   'Crunchyroll — Rückstand nachholen',
   'Monatlich — Tonspuren von der Streaming Availability API',

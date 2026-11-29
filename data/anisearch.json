@@ -4624,7 +4624,7 @@
         "Azu Manga Daioh: The Animation"
       ]
     },
-    "fetchedAt": "2026-10-29T06:01:30.460Z"
+    "fetchedAt": "2026-11-28T23:58:08.933Z"
   },
   "67": {
     "anisearchId": 3167,
@@ -16880,7 +16880,7 @@
         "Elven Song"
       ]
     },
-    "fetchedAt": "2026-10-29T06:01:44.674Z"
+    "fetchedAt": "2026-11-28T23:58:29.445Z"
   },
   "227": {
     "anisearchId": 776,
@@ -16983,7 +16983,7 @@
         "Furi Kuri"
       ]
     },
-    "fetchedAt": "2026-10-29T06:01:51.723Z"
+    "fetchedAt": "2026-11-28T23:58:36.216Z"
   },
   "228": {
     "anisearchId": 2256,
@@ -17360,7 +17360,7 @@
         "Chasseuse de Cartes"
       ]
     },
-    "fetchedAt": "2026-10-29T06:01:58.798Z"
+    "fetchedAt": "2026-11-28T23:58:42.988Z"
   },
   "233": {
     "anisearchId": 3215,
@@ -17693,7 +17693,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:05.833Z"
+    "fetchedAt": "2026-11-28T23:58:49.752Z"
   },
   "237": {
     "anisearchId": 3475,
@@ -17980,7 +17980,7 @@
         "Gankutsuou De Monte Cristo"
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:13.012Z"
+    "fetchedAt": "2026-11-28T23:58:56.609Z"
   },
   "240": {
     "anisearchId": 3357,
@@ -18074,7 +18074,7 @@
         "現代視覚文化研究会"
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:20.057Z"
+    "fetchedAt": "2026-11-28T23:59:03.466Z"
   },
   "241": {
     "anisearchId": 44,
@@ -18305,7 +18305,7 @@
         "Gravitation TV"
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:27.104Z"
+    "fetchedAt": "2026-11-28T23:59:10.240Z"
   },
   "244": {
     "anisearchId": 1415,
@@ -19208,6 +19208,16 @@
           ]
         },
         {
+          "language": "Spanisch",
+          "title": "Voces de una estrella distante",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "22.04.2022",
+          "publisher": [
+            "Selecta Visión S.L.U."
+          ]
+        },
+        {
           "language": "Französisch",
           "title": "The Voices of a Distant Star",
           "status": "Abgeschlossen",
@@ -19258,7 +19268,7 @@
         "Stimme eines fernen Sterns"
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:34.158Z"
+    "fetchedAt": "2026-11-28T23:59:17.023Z"
   },
   "257": {
     "anisearchId": 1865,
@@ -19351,7 +19361,7 @@
         "Battle Vixens"
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:41.216Z"
+    "fetchedAt": "2026-11-28T23:59:23.791Z"
   },
   "258": {
     "anisearchId": 2502,
@@ -20167,7 +20177,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:02:55.446Z"
+    "fetchedAt": "2026-11-28T23:59:30.572Z"
   },
   "269": {
     "anisearchId": 1078,
@@ -20392,13 +20402,17 @@
         {
           "name": "Web Archive (Geneon Ent)",
           "url": "https://web.archive.org/web/20051215112443/https://www.geneon-ent.co.jp/rondorobe/anime/hellsing/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/hellsing/"
         }
       ],
       "synonyms": [
         "Hellsing TV"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:02.508Z"
+    "fetchedAt": "2026-11-28T23:59:37.430Z"
   },
   "271": {
     "anisearchId": 657,
@@ -20565,7 +20579,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:09.560Z"
+    "fetchedAt": "2026-11-28T23:59:44.202Z"
   },
   "273": {
     "anisearchId": 253,
@@ -20651,12 +20665,12 @@
     "descriptionDe": "In einer weit entfernten Zukunft hat sich das Universum gegenüber der heutigen Zeit sehr stark verändert, denn die Menschheit hat sich weiterentwickelt und Planeten überall in der Galaxie kolonisiert. Éclair und Lumière, zwei hübsche junge Mädchen mit übernatürlichen Kräften, sind Mitglieder einer galaktischen Elite-Einheit. Sie arbeiten für die Föderation der Planeten und müssen sich dabei den Herausforderungen stellen, die der Kampf für ein friedliches Universum der Zukunft mit sich bringt. Nach einem Sieg über die Terroristen, die das Hauptquartier der galaktischen Wirtschaftsorganisation G.O.T.T. angegriffen haben, besteht ihre Aufgabe nun darin, Inspekteur Armbrust bei seiner Mission für die friedliche Beilegung der wirtschaftlichen Spannungen zwischen den Planeten Medeia und Faunus zu eskortieren.\n\nDoch dabei müssen Éclair und Lumière gegen die Raumflotte von Faunus bestehen, die im Begriff ist, mit allen Mitteln eine Wirtschaftsblockade gegen Medeia durchzusetzen … \n\nQuelle: www.anisearch.de/anime/3042",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHB2TZBD?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/G62PVK096/kiddy-grade"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHB2TZBD?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -20741,7 +20755,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:16.593Z"
+    "fetchedAt": "2026-11-28T23:59:50.969Z"
   },
   "275": {
     "anisearchId": 2696,
@@ -21383,7 +21397,7 @@
         "Red Haired Anne"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:23.635Z"
+    "fetchedAt": "2026-11-28T23:59:57.732Z"
   },
   "284": {
     "anisearchId": 2629,
@@ -21651,7 +21665,7 @@
         "Grappler Baki TV"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:30.675Z"
+    "fetchedAt": "2026-11-29T00:00:04.501Z"
   },
   "288": {
     "anisearchId": 78,
@@ -21749,7 +21763,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:37.731Z"
+    "fetchedAt": "2026-11-29T00:00:11.277Z"
   },
   "289": {
     "anisearchId": 2998,
@@ -22285,7 +22299,7 @@
         "Grenadier: The Smiling Senshi"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:44.769Z"
+    "fetchedAt": "2026-11-29T00:00:18.050Z"
   },
   "298": {
     "anisearchId": 1650,
@@ -22387,7 +22401,7 @@
         "UdeDen"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:51.837Z"
+    "fetchedAt": "2026-11-29T00:00:24.825Z"
   },
   "299": {
     "anisearchId": 159,
@@ -22771,7 +22785,7 @@
         "the Boy in Future"
       ]
     },
-    "fetchedAt": "2026-10-29T06:03:58.871Z"
+    "fetchedAt": "2026-11-29T00:00:31.589Z"
   },
   "303": {
     "anisearchId": 130,
@@ -22860,7 +22874,7 @@
         "Oh My Goddess!: Small is Useful"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:05.927Z"
+    "fetchedAt": "2026-11-29T00:00:38.583Z"
   },
   "304": {
     "anisearchId": 2085,
@@ -22951,7 +22965,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:12.957Z"
+    "fetchedAt": "2026-11-29T00:00:45.346Z"
   },
   "305": {
     "anisearchId": 2791,
@@ -23051,7 +23065,8 @@
           "dubbed": true,
           "released": "03.04.2003",
           "publisher": [
-            "Déclic Images"
+            "Déclic Images",
+            "Animation Digital Network"
           ]
         },
         {
@@ -23099,7 +23114,7 @@
         "Magical Shopping Arcade Abenobashi"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:20.018Z"
+    "fetchedAt": "2026-11-29T00:00:52.109Z"
   },
   "307": {
     "anisearchId": 1502,
@@ -23182,7 +23197,7 @@
         "The Brave Frog"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:27.348Z"
+    "fetchedAt": "2026-11-29T00:00:58.861Z"
   },
   "308": {
     "anisearchId": 342,
@@ -23325,7 +23340,7 @@
         "Where"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:34.398Z"
+    "fetchedAt": "2026-11-29T00:01:05.615Z"
   },
   "311": {
     "anisearchId": 85,
@@ -23802,7 +23817,7 @@
         "Final Fantasy 7: Advent Children"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:41.436Z"
+    "fetchedAt": "2026-11-29T00:01:12.387Z"
   },
   "318": {
     "anisearchId": 1809,
@@ -23991,7 +24006,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:48.495Z"
+    "fetchedAt": "2026-11-29T00:01:19.158Z"
   },
   "322": {
     "anisearchId": 1416,
@@ -24086,7 +24101,7 @@
         "parakiss"
       ]
     },
-    "fetchedAt": "2026-10-29T06:04:55.532Z"
+    "fetchedAt": "2026-11-29T00:01:25.929Z"
   },
   "323": {
     "anisearchId": 708,
@@ -24185,13 +24200,17 @@
         {
           "name": "Web Archive (Mousou)",
           "url": "https://web.archive.org/web/20031204234420/https://www.mousou.tv/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/paranoia-agent/"
         }
       ],
       "synonyms": [
         "Mousou"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:02.599Z"
+    "fetchedAt": "2026-11-29T00:01:32.712Z"
   },
   "324": {
     "anisearchId": 1942,
@@ -24585,12 +24604,12 @@
     "descriptionDe": "Im Jahre 2075 ist der Weltraum voll von allem möglichen Schrott: ausrangierte Satelliten, Bruchstücke von Raumschiffen oder gar Raumstationen. All diese Reste stellen eine potentielle Gefahr für die im Weltraum verkehrenden Raumschiffe dar. Mehrere Teams mit Weltraummüllsammlern wurden gegründet, damit der Müll eingesammelt und der Weltraum gereinigt wird – die Sektion Debris.\n\nAi Tanabe, eine junge Rekrutin voller Prinzipien und Illusionen, kommt in eines der schlecht angesehenen Teams. Sie lernt dort Menschen voller Zweifel kennen, die aber auch äußerst originell sind. \n\nQuelle: www.anisearch.de/anime/2745",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0DJP48F1J?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/G9VHN9Q14/planetes"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0DJP48F1J?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -24699,7 +24718,7 @@
         "ΠΛΑΝΗΤΕΣ"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:09.765Z"
+    "fetchedAt": "2026-11-29T00:01:39.575Z"
   },
   "330": {
     "anisearchId": 911,
@@ -25149,7 +25168,7 @@
         "Wandering Revelations Meine Liebe"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:16.824Z"
+    "fetchedAt": "2026-11-29T00:01:46.323Z"
   },
   "337": {
     "anisearchId": 643,
@@ -25409,7 +25428,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:23.989Z"
+    "fetchedAt": "2026-11-29T00:01:53.181Z"
   },
   "340": {
     "anisearchId": 2993,
@@ -25609,7 +25628,7 @@
         "SO"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:31.046Z"
+    "fetchedAt": "2026-11-29T00:01:59.936Z"
   },
   "343": {
     "anisearchId": 1218,
@@ -25809,7 +25828,7 @@
         "Emma: Un romance de época"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:38.090Z"
+    "fetchedAt": "2026-11-29T00:02:06.708Z"
   },
   "346": {
     "anisearchId": 1582,
@@ -26118,7 +26137,7 @@
         "Useless Witchgirl Doremi"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:45.153Z"
+    "fetchedAt": "2026-11-29T00:02:13.464Z"
   },
   "351": {
     "anisearchId": 3496,
@@ -26205,7 +26224,7 @@
         "Useless Witch Doremi Sharp"
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:52.184Z"
+    "fetchedAt": "2026-11-29T00:02:20.223Z"
   },
   "352": {
     "anisearchId": 3340,
@@ -27093,7 +27112,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:05:59.238Z"
+    "fetchedAt": "2026-11-29T00:02:26.977Z"
   },
   "366": {
     "anisearchId": 3383,
@@ -27184,7 +27203,7 @@
         "AIKa New Mission"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:06.283Z"
+    "fetchedAt": "2026-11-29T00:02:33.751Z"
   },
   "367": {
     "anisearchId": 1768,
@@ -27498,7 +27517,7 @@
         "Gekijouban Card Captor Sakura"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:13.324Z"
+    "fetchedAt": "2026-11-29T00:02:40.516Z"
   },
   "372": {
     "anisearchId": 2051,
@@ -27590,7 +27609,7 @@
         "Gekijouban Card Captor Sakura: Fuuin Sareta Card"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:20.368Z"
+    "fetchedAt": "2026-11-29T00:02:47.279Z"
   },
   "373": {
     "anisearchId": 3271,
@@ -27922,7 +27941,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:27.411Z"
+    "fetchedAt": "2026-11-29T00:02:54.032Z"
   },
   "378": {
     "anisearchId": 3442,
@@ -28079,10 +28098,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0CJZH535R?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "https://www.crunchyroll.com/fushigi-yugi-ova/episode-1-lost-bonds-694739"
       }
     ],
     "info": {
@@ -28161,7 +28176,7 @@
         "Fushigi Yuugi OVA 1"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:34.459Z"
+    "fetchedAt": "2026-11-29T00:03:00.785Z"
   },
   "381": {
     "anisearchId": 356,
@@ -28170,10 +28185,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0CJZH535R?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "https://www.crunchyroll.com/fushigi-yugi-ova/episode-4-enchantments-quickening-694745"
       }
     ],
     "info": {
@@ -28274,7 +28285,7 @@
         "Fushigi Yuugi OVA 2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:41.497Z"
+    "fetchedAt": "2026-11-29T00:03:07.535Z"
   },
   "383": {
     "anisearchId": 2666,
@@ -28413,7 +28424,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-10-29T06:06:48.548Z"
+    "fetchedAt": "2026-11-29T00:03:14.300Z"
   },
   "386": {
     "anisearchId": 6,
@@ -28561,7 +28572,7 @@
         "Graywing League"
       ]
     },
-    "fetchedAt": "2026-10-29T06:06:55.598Z"
+    "fetchedAt": "2026-11-29T00:03:21.063Z"
   },
   "388": {
     "anisearchId": 1523,
@@ -28741,7 +28752,7 @@
         "Crow"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:02.652Z"
+    "fetchedAt": "2026-11-29T00:03:28.055Z"
   },
   "390": {
     "anisearchId": 2958,
@@ -28981,7 +28992,7 @@
         "Ghost Fighter"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:09.708Z"
+    "fetchedAt": "2026-11-29T00:03:34.813Z"
   },
   "393": {
     "anisearchId": 1990,
@@ -29095,7 +29106,7 @@
         "La Vision d’Escaflowne : Le Film"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:16.763Z"
+    "fetchedAt": "2026-11-29T00:03:41.574Z"
   },
   "394": {
     "anisearchId": 1764,
@@ -29589,7 +29600,7 @@
         "Samurai X: Reflections"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:24.138Z"
+    "fetchedAt": "2026-11-29T00:03:48.324Z"
   },
   "402": {
     "anisearchId": 77,
@@ -29857,7 +29868,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:31.187Z"
+    "fetchedAt": "2026-11-29T00:03:55.089Z"
   },
   "406": {
     "anisearchId": 3336,
@@ -30160,7 +30171,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:38.242Z"
+    "fetchedAt": "2026-11-29T00:04:01.844Z"
   },
   "413": {
     "anisearchId": 288,
@@ -30339,7 +30350,7 @@
         "My Neighbours the Yamadas"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:45.297Z"
+    "fetchedAt": "2026-11-29T00:04:08.608Z"
   },
   "416": {
     "anisearchId": 1386,
@@ -30478,7 +30489,7 @@
         "The Scarlet Pig"
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:52.344Z"
+    "fetchedAt": "2026-11-29T00:04:15.370Z"
   },
   "417": {
     "anisearchId": 914,
@@ -30564,7 +30575,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:07:59.400Z"
+    "fetchedAt": "2026-11-29T00:04:22.141Z"
   },
   "418": {
     "anisearchId": 1057,
@@ -30668,7 +30679,7 @@
         "China- A Battle To Defy the Rules"
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:06.450Z"
+    "fetchedAt": "2026-11-29T00:04:28.895Z"
   },
   "419": {
     "anisearchId": 2111,
@@ -30831,7 +30842,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:13.548Z"
+    "fetchedAt": "2026-11-29T00:04:35.662Z"
   },
   "421": {
     "anisearchId": 1623,
@@ -31504,7 +31515,7 @@
         "Gekijouban Hagane no Renkinjutsushi: Shambala wo Yuku Mono"
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:20.596Z"
+    "fetchedAt": "2026-11-29T00:04:42.427Z"
   },
   "431": {
     "anisearchId": 156,
@@ -31636,6 +31647,10 @@
           "url": "https://gkids.com/films/howls-moving-castle/"
         },
         {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/el-castillo-ambulante/"
+        },
+        {
           "name": "Vertigofilms",
           "url": "https://vertigofilms.es/movie/el-castillo-ambulante/"
         },
@@ -31648,7 +31663,7 @@
         "Hauru no Ugoku Shiro"
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:27.648Z"
+    "fetchedAt": "2026-11-29T00:04:49.201Z"
   },
   "432": {
     "anisearchId": 1470,
@@ -31856,6 +31871,10 @@
         {
           "name": "Gkids",
           "url": "https://gkids.com/films/the-place-promised-in-our-early-days/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/el-lugar-que-nos-prometimos/"
         }
       ],
       "synonyms": [
@@ -31865,7 +31884,7 @@
         "der Ort unseres Versprechens"
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:34.701Z"
+    "fetchedAt": "2026-11-29T00:04:55.967Z"
   },
   "434": {
     "anisearchId": 445,
@@ -32144,10 +32163,22 @@
         {
           "name": "Madhouse",
           "url": "https://madhouse.co.jp/english/works/movie_perfectblue/"
+        },
+        {
+          "name": "Rapideyemovies",
+          "url": "https://rapideyemovies.de/perfectblue/"
+        },
+        {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/perfect-blue/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/perfect-blue/"
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:41.870Z"
+    "fetchedAt": "2026-11-29T00:05:02.824Z"
   },
   "438": {
     "anisearchId": 2024,
@@ -32217,7 +32248,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:48.909Z"
+    "fetchedAt": "2026-11-29T00:05:09.569Z"
   },
   "439": {
     "anisearchId": 1588,
@@ -32517,7 +32548,7 @@
         "Utena : La fillette révolutionnaire - Le Film"
       ]
     },
-    "fetchedAt": "2026-10-29T06:08:55.940Z"
+    "fetchedAt": "2026-11-29T00:05:16.333Z"
   },
   "442": {
     "anisearchId": 604,
@@ -32641,7 +32672,7 @@
         "Naruto: It’s the Snow Princess’ Ninja Art Book!"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:02.995Z"
+    "fetchedAt": "2026-11-29T00:05:23.093Z"
   },
   "443": {
     "anisearchId": 4393,
@@ -33045,7 +33076,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:10.028Z"
+    "fetchedAt": "2026-11-29T00:05:29.859Z"
   },
   "449": {
     "anisearchId": 1902,
@@ -33728,10 +33759,14 @@
         {
           "name": "Web Archive (Mushishi)",
           "url": "https://web.archive.org/web/20050924084129/https://www.mushishi.jp/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/mushi-shi/"
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:17.088Z"
+    "fetchedAt": "2026-11-29T00:05:36.704Z"
   },
   "458": {
     "anisearchId": 1375,
@@ -34731,7 +34766,7 @@
         "Koukaku Kidoutai SAC"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:24.294Z"
+    "fetchedAt": "2026-11-28T23:58:15.803Z"
   },
   "468": {
     "anisearchId": 2753,
@@ -34851,13 +34886,17 @@
         {
           "name": "Gkids",
           "url": "https://gkids.com/films/ghost-in-the-shell-2-innocence/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/ghost-in-the-shell-2-innocence/"
         }
       ],
       "synonyms": [
         "gits2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:31.345Z"
+    "fetchedAt": "2026-11-29T00:05:43.559Z"
   },
   "469": {
     "anisearchId": 1703,
@@ -36008,7 +36047,7 @@
         "Gensoumaden Saiyuuki: Requiem - Erabarezaru Mono e no Chinkonka"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:38.381Z"
+    "fetchedAt": "2026-11-29T00:05:50.310Z"
   },
   "485": {
     "anisearchId": 2067,
@@ -36157,7 +36196,7 @@
         "KnT"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:45.431Z"
+    "fetchedAt": "2026-11-29T00:05:57.078Z"
   },
   "487": {
     "anisearchId": 938,
@@ -36586,7 +36625,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:52.466Z"
+    "fetchedAt": "2026-11-29T00:06:03.832Z"
   },
   "493": {
     "anisearchId": 3177,
@@ -36668,7 +36707,7 @@
         "Armitage III: Polymatrix"
       ]
     },
-    "fetchedAt": "2026-10-29T06:09:59.505Z"
+    "fetchedAt": "2026-11-29T00:06:10.593Z"
   },
   "495": {
     "anisearchId": 1939,
@@ -36725,7 +36764,7 @@
         "Spell Wars: Sorcerer Hunters Revenge"
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:06.539Z"
+    "fetchedAt": "2026-11-29T00:06:17.571Z"
   },
   "496": {
     "anisearchId": 483,
@@ -37039,7 +37078,7 @@
         "Monster City"
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:13.578Z"
+    "fetchedAt": "2026-11-29T00:06:24.330Z"
   },
   "501": {
     "anisearchId": 1840,
@@ -37180,7 +37219,7 @@
         "The Legend of Shenlong"
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:20.905Z"
+    "fetchedAt": "2026-11-29T00:06:31.088Z"
   },
   "503": {
     "anisearchId": 2839,
@@ -37516,7 +37555,7 @@
         "Gravitation OVA"
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:27.942Z"
+    "fetchedAt": "2026-11-29T00:06:37.842Z"
   },
   "508": {
     "anisearchId": 764,
@@ -37601,7 +37640,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:34.970Z"
+    "fetchedAt": "2026-11-29T00:06:44.600Z"
   },
   "509": {
     "anisearchId": 2674,
@@ -37915,7 +37954,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:42.025Z"
+    "fetchedAt": "2026-11-29T00:06:51.377Z"
   },
   "513": {
     "anisearchId": 2767,
@@ -38045,9 +38084,12 @@
           "name": "Luckyred",
           "url": "https://www.luckyred.it/movie/il-castello-nel-cielo/"
         }
+      ],
+      "synonyms": [
+        "Il castello nel cielo"
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:49.065Z"
+    "fetchedAt": "2026-11-29T00:06:58.149Z"
   },
   "514": {
     "anisearchId": 1858,
@@ -38131,7 +38173,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:10:56.115Z"
+    "fetchedAt": "2026-11-29T00:07:04.913Z"
   },
   "515": {
     "anisearchId": 1347,
@@ -38387,7 +38429,7 @@
         "Sukuran OVA"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:03.156Z"
+    "fetchedAt": "2026-11-29T00:07:11.670Z"
   },
   "518": {
     "anisearchId": 844,
@@ -38716,7 +38758,10 @@
           "title": "Metropolis",
           "status": "Abgeschlossen",
           "dubbed": true,
-          "released": "05.06.2002"
+          "released": "05.06.2002",
+          "publisher": [
+            "Splendor Films"
+          ]
         },
         {
           "language": "Italienisch",
@@ -38759,13 +38804,17 @@
         {
           "name": "Sonypictures",
           "url": "https://www.sonypictures.com/cthv/metropolis/"
+        },
+        {
+          "name": "Splendor Films",
+          "url": "https://www.splendor-films.com/films/metropolis"
         }
       ],
       "synonyms": [
         "Osamu Tezuka’s Metropolis"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:10.203Z"
+    "fetchedAt": "2026-11-29T00:07:18.441Z"
   },
   "523": {
     "anisearchId": 1289,
@@ -38897,6 +38946,10 @@
           "url": "https://gkids.com/films/my-neighbor-totoro/"
         },
         {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/mi-vecino-totoro/"
+        },
+        {
           "name": "Vertigofilms",
           "url": "https://vertigofilms.es/movie/mi-vecino-totoro/"
         },
@@ -38909,7 +38962,7 @@
         "My Neighbour Totoro"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:17.251Z"
+    "fetchedAt": "2026-11-29T00:07:25.217Z"
   },
   "524": {
     "anisearchId": 4392,
@@ -39386,7 +39439,7 @@
         "Pokémon the Movie: Mew vs. Mewtwo"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:24.306Z"
+    "fetchedAt": "2026-11-29T00:07:31.996Z"
   },
   "529": {
     "anisearchId": 780,
@@ -39698,7 +39751,7 @@
         "Pretty Soldier Sailor Moon R: The Movie"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:31.332Z"
+    "fetchedAt": "2026-11-29T00:07:38.756Z"
   },
   "532": {
     "anisearchId": 83,
@@ -39954,6 +40007,10 @@
         {
           "name": "TV Tokyo",
           "url": "https://www.tv-tokyo.co.jp/contents/slayers/slayers/story.html"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/slayers/"
         }
       ],
       "synonyms": [
@@ -39962,7 +40019,7 @@
         "Reena Y Gaudy"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:38.380Z"
+    "fetchedAt": "2026-11-29T00:07:45.523Z"
   },
   "535": {
     "anisearchId": 2378,
@@ -40072,13 +40129,17 @@
         {
           "name": "Funimation",
           "url": "https://funimation.com/slayers"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/slayers-next/"
         }
       ],
       "synonyms": [
         "The Slayers: Season 2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:45.427Z"
+    "fetchedAt": "2026-11-29T00:07:52.279Z"
   },
   "536": {
     "anisearchId": 678,
@@ -40169,7 +40230,7 @@
         "Slayers Perfect: The Movie"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:52.469Z"
+    "fetchedAt": "2026-11-29T00:07:59.040Z"
   },
   "537": {
     "anisearchId": 2459,
@@ -40244,7 +40305,7 @@
         "The King Of Iron Fist Tournament The Movie"
       ]
     },
-    "fetchedAt": "2026-10-29T06:11:59.514Z"
+    "fetchedAt": "2026-11-29T00:08:05.803Z"
   },
   "538": {
     "anisearchId": 2842,
@@ -40416,7 +40477,7 @@
         "Tenchi Muyo! Ryo-Ohki"
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:06.563Z"
+    "fetchedAt": "2026-11-29T00:08:12.577Z"
   },
   "540": {
     "anisearchId": 1994,
@@ -40521,7 +40582,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:13.598Z"
+    "fetchedAt": "2026-11-29T00:08:19.328Z"
   },
   "541": {
     "anisearchId": 2754,
@@ -40627,7 +40688,8 @@
           "released": "29.01.2004",
           "publisher": [
             "VCL Communications",
-            "Indeed Film"
+            "Indeed Film",
+            "KSM Anime"
           ]
         },
         {
@@ -40688,7 +40750,7 @@
         "吸血鬼ハンターD ブラッドラスト"
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:20.657Z"
+    "fetchedAt": "2026-11-29T00:08:26.101Z"
   },
   "544": {
     "anisearchId": 339,
@@ -40987,7 +41049,7 @@
         "ワンダフル・デイズ"
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:27.702Z"
+    "fetchedAt": "2026-11-29T00:08:32.860Z"
   },
   "550": {
     "anisearchId": 482,
@@ -41124,7 +41186,7 @@
         "Grappler Baki TV 2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:34.747Z"
+    "fetchedAt": "2026-11-29T00:08:39.620Z"
   },
   "552": {
     "anisearchId": 2710,
@@ -41135,12 +41197,12 @@
         "url": "https://www.amazon.de/dp/B00SZC9B9G?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHHGC263?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/digimon-adventure"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHHGC263?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -41244,7 +41306,7 @@
         "Digimon: Digital Monsters Season 1"
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:41.812Z"
+    "fetchedAt": "2026-11-29T00:08:46.401Z"
   },
   "553": {
     "anisearchId": 838,
@@ -42075,7 +42137,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:48.854Z"
+    "fetchedAt": "2026-11-29T00:08:53.174Z"
   },
   "566": {
     "anisearchId": 2557,
@@ -42490,7 +42552,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:12:55.905Z"
+    "fetchedAt": "2026-11-29T00:08:59.938Z"
   },
   "571": {
     "anisearchId": 1139,
@@ -42560,7 +42622,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:02.932Z"
+    "fetchedAt": "2026-11-29T00:09:06.923Z"
   },
   "572": {
     "anisearchId": 153,
@@ -42707,7 +42769,7 @@
         "Nausicaä: Guerreros del viento"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:09.989Z"
+    "fetchedAt": "2026-11-29T00:09:13.695Z"
   },
   "573": {
     "anisearchId": 2154,
@@ -43098,6 +43160,10 @@
           "url": "https://gkids.com/films/grave-of-the-fireflies/"
         },
         {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/la-tumba-de-las-luciernagas/"
+        },
+        {
           "name": "Luckyred",
           "url": "https://www.luckyred.it/movie/la-tomba-delle-lucciole/"
         }
@@ -43109,7 +43175,7 @@
         "La Tomba delle Lucciole"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:17.346Z"
+    "fetchedAt": "2026-11-29T00:09:20.551Z"
   },
   "579": {
     "anisearchId": 1967,
@@ -43514,7 +43580,7 @@
         "Mimi wo Sumaseba"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:24.396Z"
+    "fetchedAt": "2026-11-29T00:09:27.318Z"
   },
   "586": {
     "anisearchId": 2040,
@@ -43744,7 +43810,7 @@
         "Watashi no Santa"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:31.424Z"
+    "fetchedAt": "2026-11-29T00:09:34.075Z"
   },
   "589": {
     "anisearchId": 2633,
@@ -44115,7 +44181,7 @@
         "Naruto: Jump Festa Anime Tour 2004 (ナルト ジャンプフェスタ・アニメツアー2004)"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:38.468Z"
+    "fetchedAt": "2026-11-29T00:09:40.840Z"
   },
   "595": {
     "anisearchId": 3565,
@@ -44191,7 +44257,7 @@
         "X: Episode 0"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:45.498Z"
+    "fetchedAt": "2026-11-29T00:09:47.593Z"
   },
   "596": {
     "anisearchId": 4803,
@@ -44240,7 +44306,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-10-29T06:13:52.535Z"
+    "fetchedAt": "2026-11-29T00:09:54.350Z"
   },
   "597": {
     "anisearchId": 541,
@@ -44369,7 +44435,7 @@
         "The Cat Returns the Favor"
       ]
     },
-    "fetchedAt": "2026-10-29T06:13:59.573Z"
+    "fetchedAt": "2026-11-29T00:10:01.116Z"
   },
   "598": {
     "anisearchId": 1068,
@@ -44509,7 +44575,7 @@
         "Exorciste S.A."
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:06.629Z"
+    "fetchedAt": "2026-11-29T00:10:07.874Z"
   },
   "600": {
     "anisearchId": 688,
@@ -44679,7 +44745,8 @@
           "released": "05.09.2005 - 15.11.2005",
           "publisher": [
             "LEONINE Anime",
-            "Crunchyroll"
+            "Crunchyroll",
+            "Animation Digital Network (DE)"
           ]
         },
         {
@@ -44745,7 +44812,7 @@
         "purikyaa"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:13.661Z"
+    "fetchedAt": "2026-11-29T00:10:14.643Z"
   },
   "604": {
     "anisearchId": 2023,
@@ -45552,7 +45619,7 @@
         "El oro de los ninjas"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:20.712Z"
+    "fetchedAt": "2026-11-29T00:10:21.411Z"
   },
   "618": {
     "anisearchId": 2499,
@@ -45641,7 +45708,7 @@
         "Wind Ninja Chronicles [Dragon Stone Chapter]"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:27.749Z"
+    "fetchedAt": "2026-11-29T00:10:28.177Z"
   },
   "619": {
     "anisearchId": 2510,
@@ -45765,7 +45832,7 @@
         "Rumic Theater: Mermaid Forest"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:34.801Z"
+    "fetchedAt": "2026-11-29T00:10:34.943Z"
   },
   "621": {
     "anisearchId": 2109,
@@ -46270,7 +46337,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:41.829Z"
+    "fetchedAt": "2026-11-29T00:10:41.697Z"
   },
   "630": {
     "anisearchId": 1328,
@@ -46905,7 +46972,7 @@
         "In a Distant Time"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:48.871Z"
+    "fetchedAt": "2026-11-29T00:10:48.452Z"
   },
   "648": {
     "anisearchId": 3054,
@@ -47451,7 +47518,7 @@
         "Azumanga Daiou: Gekijou Tanpen (あずまんが大王 劇場短編)"
       ]
     },
-    "fetchedAt": "2026-10-29T06:14:55.900Z"
+    "fetchedAt": "2026-11-29T00:10:55.209Z"
   },
   "660": {
     "anisearchId": 1940,
@@ -47950,7 +48017,7 @@
         "Kujibiki Anbaransu"
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:02.941Z"
+    "fetchedAt": "2026-11-29T00:11:01.973Z"
   },
   "670": {
     "anisearchId": 3300,
@@ -48091,7 +48158,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:09.962Z"
+    "fetchedAt": "2026-11-29T00:11:08.720Z"
   },
   "675": {
     "anisearchId": 1746,
@@ -48305,7 +48372,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-10-29T06:15:17.002Z"
+    "fetchedAt": "2026-11-29T00:11:15.478Z"
   },
   "679": {
     "anisearchId": 1081,
@@ -50275,7 +50342,7 @@
       ],
       "adaptedFrom": "Light Novel"
     },
-    "fetchedAt": "2026-10-29T06:15:24.033Z"
+    "fetchedAt": "2026-11-29T00:11:22.242Z"
   },
   "733": {
     "anisearchId": 1074,
@@ -50332,7 +50399,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-10-29T06:15:31.072Z"
+    "fetchedAt": "2026-11-29T00:11:29.003Z"
   },
   "734": {
     "anisearchId": 2098,
@@ -50380,7 +50447,7 @@
         "Bond: Much Ado About Nothing"
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:38.094Z"
+    "fetchedAt": "2026-11-29T00:11:35.752Z"
   },
   "738": {
     "anisearchId": 2941,
@@ -50702,7 +50769,7 @@
         "I Can Hear the Sea"
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:45.143Z"
+    "fetchedAt": "2026-11-29T00:11:42.520Z"
   },
   "744": {
     "anisearchId": 1313,
@@ -50800,7 +50867,7 @@
         "Papa to Kiss: Kiss in the Dark"
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:52.174Z"
+    "fetchedAt": "2026-11-29T00:11:49.281Z"
   },
   "747": {
     "anisearchId": 936,
@@ -50894,7 +50961,7 @@
         "Haru wo Daite Ita"
       ]
     },
-    "fetchedAt": "2026-10-29T06:15:59.233Z"
+    "fetchedAt": "2026-11-29T00:11:56.285Z"
   },
   "748": {
     "anisearchId": 636,
@@ -51426,7 +51493,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:06.292Z"
+    "fetchedAt": "2026-11-29T00:12:03.050Z"
   },
   "760": {
     "anisearchId": 580,
@@ -51457,7 +51524,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:13.647Z"
+    "fetchedAt": "2026-11-29T00:12:09.811Z"
   },
   "761": {
     "anisearchId": 4097,
@@ -51905,7 +51972,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:20.699Z"
+    "fetchedAt": "2026-11-29T00:12:16.578Z"
   },
   "771": {
     "anisearchId": 311,
@@ -52197,10 +52264,6 @@
     "descriptionDe": "»Detektiv Conan: Der tickende Wolkenkratzer« verwickelt Conan Edogawa in seinen womöglich explosivsten Fall – und zwar wortwörtlich. Alles nimmt bereits seinen Lauf, als Conan beim Durchgehen von Professor Agasas Post ein Brief findet, der an selbst adressiert ist – genauer gesagt: an sein reales Ich, Shinichi Kudo. Dieser wird vom Absender, dem berühmten Architekten Teiji Moriya, zu einer Gartenfeier eingeladen, kann aber schlecht selbst dran teilnehmen. Also bittet Conan kurzerhand Ran darum, soll aber im Gegenzug mit ihr ins Kino gehen.\n\nDie Gartenfeier verläuft ohne Ereignisse, doch schon tags darauf erreicht Conan erst die Meldung, dass größere Mengen an Sprengstoffbestandteilen gestohlen wurden, dann wenig später ein Anruf, der sich an Shinichi richtet: Der Täter nötigt ihn dazu, sukzessive in der Stadt Bomben ausfindig zu machen, denn andernfalls könnte es zahlreichen Unschuldigen das Leben kosten. Conan hat letztendlich keine andere Wahl, als Folge zu leisten, doch die Lage spitzt sich so richtig zu, als neben besonders vielen Leben auch das seiner geliebten Ran in Gefahr schwebt … \n\nQuelle: www.anisearch.de/anime/120",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJN4546N?tag=anisearch.de-21"
-      },
-      {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0CBJ7B4LP?tag=anisearch.de-21"
       },
@@ -52211,6 +52274,10 @@
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/detektiv-conan-1-film-der-tickende-wolkenkratzer-mo44581189"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJN4546N?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -52310,16 +52377,12 @@
         "Meitantei Conan Movie 1"
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:27.745Z"
+    "fetchedAt": "2026-11-29T00:12:23.351Z"
   },
   "780": {
     "anisearchId": 2591,
     "descriptionDe": "»Detektiv Conan: Das 14. Ziel« ist der zweite Film des Franchises »Detektiv Conan«. In diesem dreht sich die Handlung um eine Serie von mysteriösen Vorfällen, die vermeintlich von einem Ex-Sträfling begangen wurden, um sich an Kogoro zu rächen, weil dieser für seine Inhaftierung die Verantwortung trägt. Ein mörderisches Katz- und Mausspiel beginnt, in dem der Täter kleine Spuren legt; diese haben was mit Spielkarten zu tun und sollen Aufschluss über den Täter bringen. Klar, dass auch Conan, Ran und Kogoro wieder mit von der Partie sind, aber auch der Inspektor Megure und sein Assistent. Werden sie es schaffen, den Täter rechtzeitig zu überführen, oder schafft der es, seinen Plan in die Tat umzusetzen? \n\nQuelle: www.anisearch.de/anime/2591",
     "streams": [
-      {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJLRDXY5?tag=anisearch.de-21"
-      },
       {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0CBYFC4VN?tag=anisearch.de-21"
@@ -52331,6 +52394,10 @@
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/detektiv-conan-2-film-das-14-ziel-mo44581964"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJLRDXY5?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -52437,16 +52504,12 @@
         "Detektiv Conan Film 2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:34.793Z"
+    "fetchedAt": "2026-11-29T00:12:30.119Z"
   },
   "781": {
     "anisearchId": 1368,
     "descriptionDe": "Als die junge Ayumi in der Schule davon schwärmt, Kaitou Kid in Person getroffen zu haben, schwört sich Conan erneut, ihn eines Tages zu erwischen – nicht ahnend, dass die nächste Gelegenheit bald zum Greifen nahe ist.\n\nBesagter Kaitou Kid zeichnet sich dadurch aus, dass er stets seinen nächsten Raub ankündigt, so wie auch jetzt; schon in wenigen Tagen beabsichtigt er, das Memories Egg zu stehlen. Einst im Besitz eines russischen Zars, wurde es nun in einem Lagerhaus der Suzuki-Familie entdeckt und soll in einer Galerie in Osaka ausgestellt werden. Natürlich ist die Aufregung groß, Gegenmaßnahmen sollen ergriffen werden. So kommt es, dass auf Wunsch des Oberhaupts der Suzukis Detektiv Mori nach Osaka – zum womöglich künftigen Tatort – reist, begleitet von seiner Tochter Ran und natürlich auch Conan.\n\nAllen Gegenmaßnahmen und Tricks zum Trotz erscheint Kaitou Kid, vermag das Ei zu stehlen – und wird bei seiner Flucht von einem Schuss ins rechte Auge getroffen. Nachdem er in die Fluten der Bucht gestürzt ist, bleibt nur das Ei zurück. Der Vorfall bleibt kein Einzelfall, weitere Personen werden mit einem Schuss ins rechte Auge getötet. Während die Polizei einen bekannten Killer verdächtigt, glaubt Conan, es gehe hier um mehr als nur Kunstraub. Es ist jetzt an ihm, das Mysterium rund um das Ei aufzudecken und den Täter zu finden – und natürlich den verschwundenen Kaitou Kid. \n\nQuelle: www.anisearch.de/anime/1368",
     "streams": [
-      {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHLNLGXR?tag=anisearch.de-21"
-      },
       {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0CHL1TMC2?tag=anisearch.de-21"
@@ -52458,6 +52521,10 @@
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/detektiv-conan-3-film-der-magier-des-letzten-jahrhunderts-mo44586878"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHLNLGXR?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -52546,7 +52613,7 @@
         "Detektiv Conan Film 3"
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:41.839Z"
+    "fetchedAt": "2026-11-29T00:12:36.891Z"
   },
   "782": {
     "anisearchId": 258,
@@ -53014,7 +53081,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:49.024Z"
+    "fetchedAt": "2026-11-29T00:12:43.748Z"
   },
   "791": {
     "anisearchId": 2005,
@@ -53183,7 +53250,7 @@
         "Ranma ½: La isla de las doncellas"
       ]
     },
-    "fetchedAt": "2026-10-29T06:16:56.069Z"
+    "fetchedAt": "2026-11-29T00:12:50.519Z"
   },
   "793": {
     "anisearchId": 1944,
@@ -53283,7 +53350,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:03.119Z"
+    "fetchedAt": "2026-11-29T00:12:57.277Z"
   },
   "795": {
     "anisearchId": 1976,
@@ -53763,7 +53830,7 @@
         "gitssac2"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:10.168Z"
+    "fetchedAt": "2026-11-29T00:13:04.058Z"
   },
   "807": {
     "anisearchId": 1536,
@@ -53868,7 +53935,7 @@
         "劇場版 ツバサ・クロニクル 鳥カゴの国の姫君"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:17.214Z"
+    "fetchedAt": "2026-11-29T00:13:10.821Z"
   },
   "808": {
     "anisearchId": 152,
@@ -53966,7 +54033,7 @@
         "The Original Sorcerer Hunters"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:24.250Z"
+    "fetchedAt": "2026-11-29T00:13:17.581Z"
   },
   "810": {
     "anisearchId": 682,
@@ -54089,7 +54156,7 @@
         "I''s [アイズ]"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:31.299Z"
+    "fetchedAt": "2026-11-29T00:13:24.347Z"
   },
   "812": {
     "anisearchId": 46,
@@ -54185,7 +54252,7 @@
         "Earth Maiden Arjuna"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:38.357Z"
+    "fetchedAt": "2026-11-29T00:13:31.209Z"
   },
   "813": {
     "anisearchId": 2938,
@@ -54927,7 +54994,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:45.408Z"
+    "fetchedAt": "2026-11-29T00:13:37.972Z"
   },
   "825": {
     "anisearchId": 3050,
@@ -55903,12 +55970,12 @@
     "descriptionDe": "Als Haruhi Suzumiya sich das erste Mal in ihrer neuen Schule vorstellen soll, erklärt sie ihren neuen Schulkameraden sofort, dass sie kein Interesse an alltäglichen Dingen hat. Das Einzige, wofür sie sich interessiert, sind Aliens, Zeitreisende und Esper – also Wesen mit außergewöhnlichen Fähigkeiten.\n\nSofort gründet sie die SOS-Brigade, einen inoffiziellen Schulklub, der sich mit außergewöhnlichen Dingen beschäftigen soll. Kyon wird von ihr als erstes Mitglied auserkoren – sehr zu seinem Leidwesen, denn ist er doch genau das Gegenteil von Haruhi und hat sich nie besonders für solche Sachen interessiert. Mit der tollpatschigen Mikuru, der schweigsamen Leseratte Yuki (deren Literatur-Clubraum von Haruhi kurzerhand requiriert wird) und dem besonnenen Itsuki finden sich bald drei weitere Club-Mitglieder ein. \n\nQuelle: www.anisearch.de/anime/2522",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGZXLB4V?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/the-melancholy-of-haruhi-suzumiya"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGZXLB4V?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -56012,7 +56079,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:52.594Z"
+    "fetchedAt": "2026-11-29T00:13:44.838Z"
   },
   "850": {
     "anisearchId": 3584,
@@ -56507,7 +56574,7 @@
         "The One Being Sung"
       ]
     },
-    "fetchedAt": "2026-10-29T06:17:59.645Z"
+    "fetchedAt": "2026-11-29T00:13:51.608Z"
   },
   "857": {
     "anisearchId": 2561,
@@ -56761,7 +56828,7 @@
         "Digimon: Digital Monsters Season 5"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:06.696Z"
+    "fetchedAt": "2026-11-29T00:13:58.379Z"
   },
   "860": {
     "anisearchId": 310,
@@ -56926,7 +56993,7 @@
         "xxxHolic"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:13.748Z"
+    "fetchedAt": "2026-11-29T00:14:05.150Z"
   },
   "863": {
     "anisearchId": 1046,
@@ -57180,7 +57247,7 @@
         "Slayers Premium: The Movie"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:20.793Z"
+    "fetchedAt": "2026-11-29T00:14:11.913Z"
   },
   "867": {
     "anisearchId": 2115,
@@ -57262,7 +57329,7 @@
         "Slayers Movie 4"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:27.835Z"
+    "fetchedAt": "2026-11-29T00:14:18.672Z"
   },
   "868": {
     "anisearchId": 545,
@@ -57352,7 +57419,7 @@
         "Slayers Movie 3"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:34.885Z"
+    "fetchedAt": "2026-11-29T00:14:25.438Z"
   },
   "869": {
     "anisearchId": 2089,
@@ -57442,7 +57509,7 @@
         "Slayers Return: The Movie"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:41.928Z"
+    "fetchedAt": "2026-11-29T00:14:32.199Z"
   },
   "870": {
     "anisearchId": 177,
@@ -57513,7 +57580,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:48.973Z"
+    "fetchedAt": "2026-11-29T00:14:38.966Z"
   },
   "872": {
     "anisearchId": 3440,
@@ -57645,16 +57712,16 @@
     "descriptionDe": "Takato Matsuki hat den großen Wunsch ein Digimon zu besitzen und verbringt seine Zeit damit, sich seine Wunsch-Digimon zu zeichnen. Durch Zufall gelingt es dem jungen Takato aus einer dieser Zeichnungen das Digimon Guilmon zu erschaffen, mit dem er sich schnell anfreundet.\n\nKurze Zeit später entdeckt Takato, dass plötzlich immer mehr Digimon in seine Welt gelangen. Jedoch sind diese weit weniger freundlich als sein Guilmon und greifen ohne zu zögern Gebäude und Menschen an. Einige davon sind die Deva, zwölf Digimon, die jeweils in einer anderen Form das Böse verkörpern.\n\nGemeinsam mit Guilmon versucht er gegen diese bösen Digimon zu kämpfen und sie wieder in die Digiwelt zurückzuschicken. Dabei trifft er auf zwei andere Tamer, Rika und Henry. Die beiden schließen sich mit ihren Digimon Takatos Gegenwehr an. Um gegen die Deva zu bestehen, greift bald auch die Organisation Hypnos ein, die die Digimon vernichten will, um die Welt zu retten. \n\nQuelle: www.anisearch.de/anime/1670",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CXGZ5B1L?tag=anisearch.de-21"
-      },
-      {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B0CQ4VL364?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/GYJ0HW59G/digimon-tamers"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CXGZ5B1L?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -57756,7 +57823,7 @@
         "Digimon: Digital Monsters Season 3"
       ]
     },
-    "fetchedAt": "2026-10-29T06:18:56.021Z"
+    "fetchedAt": "2026-11-29T00:14:45.965Z"
   },
   "875": {
     "anisearchId": 2627,
@@ -57856,7 +57923,7 @@
         "Mindgame"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:03.067Z"
+    "fetchedAt": "2026-11-29T00:14:52.735Z"
   },
   "876": {
     "anisearchId": 3222,
@@ -58054,7 +58121,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:10.503Z"
+    "fetchedAt": "2026-11-29T00:14:59.592Z"
   },
   "878": {
     "anisearchId": 3544,
@@ -58483,7 +58550,7 @@
         "Yu Yu Hakusho: Los invasores del infierno"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:17.609Z"
+    "fetchedAt": "2026-11-29T00:15:06.358Z"
   },
   "884": {
     "anisearchId": 89,
@@ -58813,7 +58880,7 @@
         "The Candidate for Goddess OVA"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:24.640Z"
+    "fetchedAt": "2026-11-29T00:15:13.117Z"
   },
   "888": {
     "anisearchId": 1675,
@@ -58893,7 +58960,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:31.688Z"
+    "fetchedAt": "2026-11-29T00:15:19.889Z"
   },
   "889": {
     "anisearchId": 3462,
@@ -59006,7 +59073,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:38.853Z"
+    "fetchedAt": "2026-11-29T00:15:26.769Z"
   },
   "890": {
     "anisearchId": 93,
@@ -59175,7 +59242,7 @@
         "Dragon Ball: La Princesa Durmiente del Castillo del Demonio"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:45.901Z"
+    "fetchedAt": "2026-11-29T00:15:33.537Z"
   },
   "892": {
     "anisearchId": 245,
@@ -59273,7 +59340,7 @@
         "Dragon Ball: Gran Aventura Mística"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:52.930Z"
+    "fetchedAt": "2026-11-29T00:15:40.292Z"
   },
   "893": {
     "anisearchId": 831,
@@ -60315,7 +60382,7 @@
         "Dragon Ball Z: La galaxia corre peligro"
       ]
     },
-    "fetchedAt": "2026-10-29T06:19:59.988Z"
+    "fetchedAt": "2026-11-29T00:15:47.059Z"
   },
   "903": {
     "anisearchId": 1269,
@@ -60415,7 +60482,7 @@
         "Dragonball Z: The Movie - Brolys Rückkehr"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:07.020Z"
+    "fetchedAt": "2026-11-29T00:15:53.818Z"
   },
   "904": {
     "anisearchId": 1054,
@@ -60516,7 +60583,7 @@
         "Dragonball Z: Angriff der Biokämpfer"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:14.073Z"
+    "fetchedAt": "2026-11-29T00:16:00.583Z"
   },
   "905": {
     "anisearchId": 2849,
@@ -60617,7 +60684,7 @@
         "Dragonball Z: The Movie (Teil 1)"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:21.107Z"
+    "fetchedAt": "2026-11-29T00:16:07.350Z"
   },
   "906": {
     "anisearchId": 1441,
@@ -60716,7 +60783,7 @@
         "Dragonball Z: The Movie (Teil 2)"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:28.158Z"
+    "fetchedAt": "2026-11-29T00:16:14.120Z"
   },
   "907": {
     "anisearchId": 444,
@@ -60794,7 +60861,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:35.193Z"
+    "fetchedAt": "2026-11-29T00:16:20.892Z"
   },
   "908": {
     "anisearchId": 2145,
@@ -61262,7 +61329,7 @@
         "Tokko: Devils Awaken"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:42.245Z"
+    "fetchedAt": "2026-11-29T00:16:27.659Z"
   },
   "917": {
     "anisearchId": 2518,
@@ -61318,7 +61385,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:49.274Z"
+    "fetchedAt": "2026-11-29T00:16:34.420Z"
   },
   "918": {
     "anisearchId": 3585,
@@ -201031,7 +201098,7 @@
         "To Aru Majutsu no Index"
       ]
     },
-    "fetchedAt": "2026-10-29T06:20:56.340Z"
+    "fetchedAt": "2026-11-29T00:16:41.279Z"
   },
   "4657": {
     "anisearchId": 5062,
@@ -204962,7 +205029,7 @@
         "Kuroshitsuzi"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:03.388Z"
+    "fetchedAt": "2026-11-29T00:16:48.054Z"
   },
   "4901": {
     "anisearchId": 6023,
@@ -228909,7 +228976,7 @@
         "To Aru Kagaku no Choudenjibou"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:10.453Z"
+    "fetchedAt": "2026-11-29T00:16:54.832Z"
   },
   "6217": {
     "anisearchId": 3747,
@@ -236631,12 +236698,12 @@
     "descriptionDe": "Lucys Traum war es schon immer, die talentierteste Stellarmagierin in ganz Fiore zu werden. Eines Tages trifft sie auf den Feuermagier Natsu Dragneel, Fairy Tails berühmtestes Mitglied und ihre Eintrittskarte zur wildesten Magiergilde, die ihr je begegnet ist. Zusammen mit ihren neuen Freunden Natsu, Happy, Erza und Gray begibt sie sich auf die verrücktesten Missionen, um wieder einmal die Welt zu retten. Ganz nebenbei finden sie dabei neue Mitglieder für die Gilde und neue Schlüssel für Lucys Sammlung von Stellargeistern. \n\nQuelle: www.anisearch.de/anime/5476",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHBX8CM2?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/G6DQDD3WR/fairy-tail"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHBX8CM2?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -236735,10 +236802,14 @@
         {
           "name": "TV Tokyo",
           "url": "https://www.tv-tokyo.co.jp/anime/fairytail2013/index2.html"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/fairy-tail/"
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:17.620Z"
+    "fetchedAt": "2026-11-29T00:17:01.689Z"
   },
   "6704": {
     "anisearchId": 7233,
@@ -237493,12 +237564,12 @@
     "descriptionDe": "Mikado Ryuugamine hat sein bisheriges Leben auf dem Land verbracht, aber das soll sich nun ändern! Er ist in den sagenumwobenen Bezirk Ikebukuro gezogen, wo er diesen Frühling zusammen mit seinem besten Kumpel aus der Grundschulzeit, Kida Masaomi, sein erstes Jahr an der Raira Oberschule absolviert. Ikebukuro ist eine Stadt voller Mysterien, schräger Typen und gefährlicher Straßenbanden, was für Mikado, der sich schon lange nach etwas Aufregung sehnt, erstmal ziemlich verlockend klingt. Die Polizei scheint sich hier in letzter Zeit um etwas Ordnung zu bemühen, aber Masaomi warnt ihn trotzdem vor einigen Leuten, denen er hier besser nicht begegnet: Shizuo Heiwajima, den sogenannten »stärkste Mann in Ikebukuro«; den selbsternannte »Information Broker« Izaya Orihara und den vielen Straßengangs, von denen die Dollars, die durch ihre Online-Aktivitäten immer mehr Mitglieder um sich scharen, momentan die Gefährlichste ist.\n\nWährend Mikado von den vielen Menschen und neuen Eindrücken noch völlig überfordert ist, sind ein paar zwielichtige Gestalten gerade in einem anliegenden Parkhaus damit beschäftigt, ein wehrloses Mädchen zu entführen. Das ruft eine der ungewöhnlichsten Gestalten Ikeburos auf den Plan, die Großstadtlegende des kopflosen Reiters, der wie ein blitzschneller Schatten herbeieilt, um das Mädchen zu retten. Celty Sturluson, die – nur mit ihrem Motorrad bewaffnet – Verbrechern in Ikebukuro schon seit einiger Zeit das Fürchten lehrt, wird meist eher scherzhaft nachgesagt, keinen Kopf zu haben … was nach dem Verlust des Motorradhelms aber gar nicht mehr so lustig erscheint. So ergibt sich die erste Begegnung zwischen dem kopflosen Reiter und Mikado und kurz darauf treffen in den belebten Straßen immer mehr geheimnisvolle Charaktere aufeinander, die sein einstmals normales Leben ordentlich durcheinanderbringen. \n\nQuelle: www.anisearch.de/anime/5473",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJ5RGS26?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/durarara"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJ5RGS26?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -237594,7 +237665,7 @@
         "Dyurarara!!"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:24.685Z"
+    "fetchedAt": "2026-11-28T23:58:22.585Z"
   },
   "6747": {
     "anisearchId": 5472,
@@ -267850,7 +267921,7 @@
         "Stitch! Season 3"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:31.710Z"
+    "fetchedAt": "2026-11-29T00:17:08.443Z"
   },
   "8965": {
     "anisearchId": 1859,
@@ -280919,7 +280990,7 @@
         "Ao no Futsumashi"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:38.776Z"
+    "fetchedAt": "2026-11-29T00:17:15.227Z"
   },
   "9922": {
     "anisearchId": 6650,
@@ -315321,7 +315392,7 @@
         "One Piece Movie 11"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:45.809Z"
+    "fetchedAt": "2026-11-29T00:17:22.001Z"
   },
   "12861": {
     "anisearchId": 4060,
@@ -316415,7 +316486,7 @@
         "Naruto Spin off: Rock Lee und seine Ninja Kumpels"
       ]
     },
-    "fetchedAt": "2026-10-29T06:21:52.860Z"
+    "fetchedAt": "2026-11-29T00:17:28.771Z"
   },
   "12981": {
     "anisearchId": 3460,
@@ -321377,12 +321448,12 @@
     "descriptionDe": "Die Zukunft: Durch den technischen Fortschritt ist es nun möglich, das Gewaltpotential eines Menschen durch Analyse seiner Psyche festzustellen, weshalb man dazu übergegangen ist, die Bevölkerung laufend zu überwachen und ihre Daten im Psycho-Pass festzuhalten. All diejenigen, die einen bestimmten Wert überschreiten, werden festgenommen und therapiert oder in Härtefällen gleich eliminiert.\n\nAkane Tsunemori kommt frisch von der Polizeiakademie und wird den Enforcern zugeteilt, jener Einheit, die Jagd auf die potentiellen und wahrhaftigen Gewalttäter macht. Schnell muss sie feststellen, dass es sich bei ihrer neuen Einheit um ein hartes Pflaster handelt, setzt man doch selbst Kriminelle und Gewalttäter ein, um sich deren Wissen um das Verhalten solcher Leute zu Nutzen zu machen, immer mit der Gefahr im Hinterkopf, dass sie sich irgendwann selbst gegen ihre Einheit stellen könnten. \n\nQuelle: www.anisearch.de/anime/7765",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHFBCK3X?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/psycho-pass"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHFBCK3X?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -321477,7 +321548,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-29T06:22:00.022Z"
+    "fetchedAt": "2026-11-29T00:17:35.854Z"
   },
   "13619": {
     "anisearchId": 8463,
@@ -354015,12 +354086,12 @@
     "descriptionDe": "Itogami City, eine künstliche Insel weit draußen im Pazifik 300km südlich von Tokio. Hier finden mystische Gestalten wie Vampire, Werwölfe und Halb-Dämonen ein Zuhause. Unter ihnen befindet sich auch der Schüler Kojou Akatsuki. Was die Wenigsten wissen, durch eine schicksalhafte Begegnung ist er der vierte Urahn der Vampire und damit der Stärkste ihrer Art geworden. Mächtig genug, um es mit der Armee eines Landes aufzunehmen, lässt ihn die Regierung nicht unbeaufsichtigt herum laufen und beauftragt daher die junge Schwert Schamanin Yukina Himeragi mit seiner Überwachung. Zusammen versuchen sie heraus zu finden, wie Kojou zu seinen Kräften gekommen ist und was aus seinem Vorgänger Kaleid Blood geworden ist. \n\nQuelle: www.anisearch.de/anime/8480",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGPX21F3?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/strike-the-blood"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGPX21F3?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -354114,7 +354185,7 @@
         "StB"
       ]
     },
-    "fetchedAt": "2026-10-29T06:22:07.499Z"
+    "fetchedAt": "2026-11-29T00:17:42.632Z"
   },
   "18283": {
     "anisearchId": 3855,

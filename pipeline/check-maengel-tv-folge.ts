@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import type { WikiListen } from './lib/tv-termine.ts'
+import { sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -101,5 +101,61 @@ pruefe('Ersatz: Schreibvariante „Kame-Hame-Ha“ gegen „Kame-hame-ha“ gilt
 pruefe('Ersatz: „II“ gegen „III“ gilt nicht', !ersatzNummerGilt([{ nr: 3, dt: 'Das Duell II' }], 3, 'Das Duell III'))
 pruefe('Ersatz: Nummer ohne Eintrag gilt nicht', !ersatzNummerGilt([], 3, 'Das Duell'))
 pruefe('Ersatz: aniSearch führt selbst: kein Ersatz bei sich selbst', mitAnisearchErsatz(aniListe, aniListe)[ER]!.ersatz === undefined)
+
+// Vorspann nennt den Geschwistertitel (29.11.2026, One Piece / „One Piece Log: Fish-Man Island Saga“): die Wikipedia-Liste der Mutter führt die Folgen der Neuauflage mit,
+// dann bleibt die Sendung ohne Umhängen bei der Mutter und ihr Vorspann verhindert die Nummer. Der Vorspann entscheidet, nicht die Liste der Mutter.
+const [VM, VK, VA, VB] = [900011, 900012, 900013, 900014]
+const vorTitel = new Map<number, Title>([
+  [VM, { id: VM, franchiseId: VM, titleDe: 'Eine Piratenserie' }],
+  [VK, { id: VK, franchiseId: VM, titleDe: 'Eine Piratenserie Log: Fischmenschen-Insel Saga' }],
+  [VA, { id: VA, franchiseId: VM, titleDe: 'Etwas ganz anderes' }],
+] as unknown as [number, Title][])
+const vorMitZweitem = new Map([...vorTitel, [VB, { id: VB, franchiseId: VM, titleDe: 'Eine Piratenserie Log: Fischmenschen-Insel Saga Zwei' } as unknown as Title]])
+const MIT = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte!' }
+const vorListen = (kind: WikiListen[string]['folgen']): WikiListen => ({
+  [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }, MIT] },
+  [VK]: { seite: 'aniSearch', url: 'u', folgen: kind },
+  [VA]: { seite: 'C', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }] },
+})
+const vorSendung = (folge: string) => ({ ...programm(folge), titleId: VM })
+const vorFolge = 'Fischmenschen-Insel Saga: Der Neuanfang - Die Wiedervereinigung der Strohhüte'
+const ziel = (folge: string, listen: WikiListen, titel = vorTitel) => sendungNeuZuordnen([vorSendung(folge)], titel, listen)[0]!.titleId
+pruefe('Vorspann: nennt den Geschwistertitel, der den Folgentitel (Schreibvariante) führt: umgehängt, auch wenn die Mutter ihn ebenfalls führt', ziel(vorFolge, vorListen([MIT])) === VK)
+pruefe('Vorspann: Folgentitel nur ähnlich (ein Zeichen daneben) beim Geschwister: umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte' }])) === VK)
+const OHNE_MUTTER: WikiListen = { ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }] } }
+pruefe('Vorspann: weder das Geschwister noch die Mutter führt den Folgentitel: bleibt bei der Mutter', ziel(vorFolge, OHNE_MUTTER) === VM)
+pruefe('Vorspann: nur die Mutter führt den Folgentitel (Geschwister-Liste ohne ihn): umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }])) === VK)
+const kindTermin = { titleId: VK, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+const nummerBeiKind = (listen: WikiListen) => {
+  const tv = [{ ...kindTermin }]
+  sendungenAnhaengen(tv, sendungNeuZuordnen([vorSendung(vorFolge)], vorTitel, listen), '0000-00-00', listen)
+  return tv[0]!.sendungen?.[0]?.nr
+}
+pruefe('Vorspann: Nummer aus der Liste des Geschwisters (Vorspann gestrichen), nicht aus der der Mutter', nummerBeiKind(vorListen([{ nr: 7, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte!' }])) === 7)
+pruefe('Vorspann: Geschwister-Liste ohne den Titel: Nummer aus der Liste der Mutter (Mutter zählt ab 5, Neuauflage dort Nr. 2 von der ersten Folge an)', nummerBeiKind({ ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 5, dt: 'Hier kommt Ruffy' }, { nr: 6, dt: MIT.dt }] } }) === 2)
+pruefe('Vorspann: nur das Geschwister führt den Folgentitel (Mutter-Liste ohne ihn): umgehängt', ziel(vorFolge, { ...vorListen([MIT]), [VM]: OHNE_MUTTER[VM] }) === VK)
+const NAHE = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüten!' }
+pruefe('Vorspann: nur das Geschwister führt den Folgentitel in Schreibvariante (ein Zeichen daneben), Mutter-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...vorListen([NAHE]), [VM]: OHNE_MUTTER[VM] }) === VK)
+pruefe('Vorspann: nur die Mutter führt den Folgentitel in Schreibvariante, Geschwister-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...OHNE_MUTTER, [VM]: { seite: 'W', folgen: [NAHE] } }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich beim Geschwister: umgehängt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: OHNE_MUTTER[VM] }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich in beiden Listen: umgehängt, obwohl die Mutter ihn führt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: { seite: 'W', folgen: [{ nr: 3, dt: 'Neuanfang' }] } }) === VK)
+const VX = 900015
+const vorMitFortsetzung = new Map([...vorTitel, [VX, { id: VX, franchiseId: VM, titleDe: 'Eine Piratenserie 2' } as unknown as Title]])
+pruefe('Vorspann: Sendung bei einer Fortsetzung der Reihe (Franchise-Kennung ≠ eigene): Geschwister über die Reihe gefunden', sendungNeuZuordnen([{ ...vorSendung(vorFolge), titleId: VX }], vorMitFortsetzung, { ...vorListen([MIT]), [VX]: { seite: 'W', folgen: [MIT] } })[0]!.titleId === VK)
+const kurzVorspann = (v: string) => ziel(`${v}: Der Neuanfang - Die Wiedervereinigung der Strohhüte`, vorListen([MIT]))
+pruefe('Vorspann: Kern mit 6 Zeichen („Fischm“) genügt', kurzVorspann('Fischm') === VK)
+pruefe('Vorspann: Kern mit 5 Zeichen („Insel“, im Namen des Geschwisters) genügt nicht', kurzVorspann('Insel') === VM)
+pruefe('Vorspann: ohne Zuordnung über den Vorspann kein Nummernrückgriff auf eine fremde Liste', (() => {
+  const tv = [{ titleId: VA, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } }] as unknown as Release[]
+  sendungenAnhaengen(tv, [{ ...vorSendung(vorFolge), titleId: VA }], '0000-00-00', vorListen([MIT]))
+  return tv[0]!.sendungen?.[0]?.nr === undefined
+})())
+pruefe('Vorspann: kein Geschwister trägt den Vorspann im Namen: bleibt bei der Mutter', ziel('Völlig fremde Reihe: Der Neuanfang - Die Wiedervereinigung der Strohhüte', vorListen([MIT])) === VM)
+pruefe('Vorspann: zwei Geschwister tragen den Vorspann und führen den Titel: bleibt (nicht geraten)', ziel(vorFolge, { ...vorListen([MIT]), [VB]: { seite: 'x', url: 'u', folgen: [MIT] } }, vorMitZweitem) === VM)
+pruefe('Vorspann: ohne Vorspann bleibt die Sendung, wo die eigene Liste sie führt', ziel('Der Neuanfang! Die Wiedervereinigung der Strohhüte!', vorListen([MIT])) === VM)
+pruefe('Vorspann: Name der Mutter selbst als Vorspann: kein Umhängen', ziel('Eine Piratenserie: Der Neuanfang! Die Wiedervereinigung der Strohhüte!', vorListen([MIT])) === VM)
+const vorTermin = { titleId: VM, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+pruefe('Vorspann: Messung: Mutter hat nach dem Umhängen keinen Mangel', !titelMitSichtungOhneFolge([vorTermin], [vorSendung(vorFolge)], vorListen([MIT]), vorTitel).has(VM))
+pruefe('Vorspann: Messung: Vorspann ohne Geschwistername bleibt Mangel der Mutter', titelMitSichtungOhneFolge([vorTermin], [vorSendung('Völlig fremde Reihe: Der Neuanfang - Die Wiedervereinigung der Strohhüte')], vorListen([MIT]), vorTitel).has(VM))
 
 process.exit(verletzt ? 1 : 0)

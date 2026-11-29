@@ -7808,12 +7808,15 @@ console.log('\nDisc-Bonus:')
     '2': { audio: ['Deutsch [Audiobeschreibung]', 'Japanisch'], enthalten: [{ anisearchId: 12, typ: 'Bonus' }] },
     '3': { audio: ['Japanisch'], untertitel: ['Deutsch'], enthalten: [{ anisearchId: 13, typ: 'OVA' }] },
     '4': { audio: ['Deutsch', 'Japanisch'], publisher: 'KSM', enthalten: [{ anisearchId: 14, typ: 'OVA' }, { anisearchId: 14, typ: 'Bonus' }] },
+    '5': { audio: ['Deutsch', 'Japanisch'], enthalten: [{ anisearchId: 15, typ: 'Bonus' }, { anisearchId: 16, typ: 'Bonus' }] },
   } as never
   const datum = new Map([['1', '2019-03-08'], ['4', '2020-01-01'], ['5', '2019-01-01']])
-  const b = discBonusAus(art, datum)
-  pruefe('Disc-Bonus: nur Bonus, OVA und TV-Spezial zählen, die Serie selbst nicht', b.has(11) && !b.has(10))
+  const { bonus: b, nebenbei } = discBonusAus(art, datum)
+  pruefe('Disc-Bonus: ein Bonus neben anderem Inhalt erbt die Tonspur nicht (Tachikoma no Hibi), gezählt', !b.has(11) && nebenbei === 2, nebenbei)
+  pruefe('Disc-Bonus: besteht die Ausgabe nur aus Bonus-Inhalten, zählt jeder', b.has(15) && b.has(16))
+  pruefe('Disc-Bonus: OVA neben einer Serie zählt weiter, die Serie selbst nicht', b.has(14) && !b.has(10))
   pruefe('Disc-Bonus: Audiobeschreibung ist keine deutsche Tonspur, deutsche Untertitel auch nicht', !b.has(12) && !b.has(13))
-  pruefe('Disc-Bonus: Datum und Verlag der Disc kommen mit', b.get(11)?.von === '2019-03-08' && b.get(11)?.publisher === 'polyband' && b.get(14)?.artikel.length === 2)
+  pruefe('Disc-Bonus: Datum und Verlag der Disc kommen mit', b.get(14)?.von === '2020-01-01' && b.get(14)?.publisher === 'KSM' && b.get(14)?.artikel.length === 1)
 }
 
 /* Hinter einer Lücke kann nichts erschienen sein: Polar Opposites S2, Folge 8 dreimal ausgeblieben (04.10.2026). */

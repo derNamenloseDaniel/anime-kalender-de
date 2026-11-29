@@ -399,8 +399,19 @@
   publisher: "polyband anime"
   edition: "DVD"
   buyUrl: https://www.amazon.de/dp/B0HBHJZFTC
-  schedule: { firstEpisodeDate: "2026-11-20" }
-  sources: [https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/]
+  schedule: { firstEpisodeDate: "2026-10-16" }
+  sources: [https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-15-DVD/7777435POY, https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/]
+
+- slug: shin-chan-vol16
+  search: "Crayon Shin-chan"
+  titleDe: "Shin Chan – Vol. 16"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "DVD"
+  buyUrl: https://www.amazon.de/dp/B0HLTZJT6D
+  schedule: { firstEpisodeDate: "2026-11-27" }
+  sources: [https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-16-DVD/7777436POY, https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/]
 
 # ---------------------------------------------------------------- Dezember 2026
 

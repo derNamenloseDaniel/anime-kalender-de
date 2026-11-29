@@ -1357,6 +1357,9 @@ console.log('\nStreaming Availability API:')
     '2026-11-29',
   )
   pruefe('angekündigte Folgestaffel ohne Angebot zählt nicht mit', akane?.folgen === 12 && akane.dienste.netflix?.deutsch.length === 12, akane)
+  // Bekannte Grenze: Die Quelle nennt nur das Jahr; ab Neujahr 2027 zählt die leere Staffel, bis ihr Angebot da ist.
+  const akane2027 = bestandAus({ imdbId: 'tt38797595', seasons: [{ seasonNumber: 1, firstAirYear: 2026, episodes: [folge(1, 'netflix', ['deu'])] }, { seasonNumber: 2, firstAirYear: 2027, episodes: [{ episodeNumber: 1, seasonNumber: 2 }] }] }, '2027-01-01')
+  pruefe('Grenze: im Jahr der Staffel zählt der Platzhalter wieder', akane2027?.folgen === 2, akane2027?.folgen)
 
   /**
    * Grenze 2: Die Serienebene widerspricht der eigenen Episodenebene. Bei

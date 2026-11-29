@@ -293,7 +293,8 @@ export function folgenInReihenfolge(show: MotnShow): MotnEpisode[] {
 /**
  * Ohne die angekündigte Staffel: Zukünftiges Jahr und nirgends ein Angebot ist ein Platzhalter der Quelle,
  * keine erschienene Folge (Akane-banashi 29.11.2026: Staffel 2 für 2027 mit einer „Episode 1“ machte aus 12 Folgen 13,
- * und die Folgenrechnung ging nicht mehr auf).
+ * und die Folgenrechnung ging nicht mehr auf). Grenze: Die Quelle nennt nur das Jahr, ab Neujahr 2027 zählt diese Staffel
+ * wieder, bis sie ein Angebot trägt (Akane-banashi: Start 09.01.2027).
  */
 function ohneAngekuendigteStaffeln(show: MotnShow, heute: string): MotnShow {
   if (!show.seasons?.length) return show

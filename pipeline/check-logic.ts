@@ -7839,8 +7839,10 @@ console.log('\nDisc-Bonus:')
     '5': { audio: ['Deutsch', 'Japanisch'], enthalten: [{ anisearchId: 15, typ: 'Bonus' }, { anisearchId: 16, typ: 'Bonus' }] },
   } as never
   const datum = new Map([['1', '2019-03-08'], ['4', '2020-01-01'], ['5', '2019-01-01']])
-  const { bonus: b, nebenbei } = discBonusAus(art, datum)
-  pruefe('Disc-Bonus: ein Bonus neben anderem Inhalt erbt die Tonspur nicht (Tachikoma no Hibi), gezählt', !b.has(11) && nebenbei === 2, nebenbei)
+  const { bonus: b, verworfen } = discBonusAus(art, datum)
+  pruefe('Disc-Bonus: ein Bonus neben anderem Inhalt erbt die Tonspur nicht (Tachikoma no Hibi), als Titel gezählt', !b.has(11) && verworfen.join() === '11', verworfen)
+  const eigen = discBonusAus(art, datum, (aid) => aid === 11)
+  pruefe('Disc-Bonus: führt aniSearch den Bonus selbst als deutsch (Dub-Liste), erbt er die Tonspur und wird nicht verworfen', eigen.bonus.has(11) && eigen.verworfen.length === 0, eigen.verworfen)
   pruefe('Disc-Bonus: besteht die Ausgabe nur aus Bonus-Inhalten, zählt jeder', b.has(15) && b.has(16))
   pruefe('Disc-Bonus: OVA neben einer Serie zählt weiter, die Serie selbst nicht', b.has(14) && !b.has(10))
   pruefe('Disc-Bonus: Audiobeschreibung ist keine deutsche Tonspur, deutsche Untertitel auch nicht', !b.has(12) && !b.has(13))

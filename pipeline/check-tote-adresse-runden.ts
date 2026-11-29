@@ -20,6 +20,7 @@ mkdirSync(join(daten, 'curated'), { recursive: true })
 writeFileSync(join(daten, 'kino-ankuendigungen.yaml'), '[]\n')
 writeFileSync(join(daten, 'shop-wege-falsches-ziel.yaml'), '[]\n')
 writeFileSync(join(daten, 'fanservice-urteil.yaml'), '')
+writeFileSync(join(daten, 'anisearch-ids-hand.yaml'), '')
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

@@ -184,11 +184,11 @@ try {
   pruefe('A3 switch: Mutant auf dem Label `case 1` (Zeile 4) läuft', await bleibt('tools/sw.mjs', 'node tools/sw.test.mjs', 4))
   const rumpf = await coverageVorfilter([echt(3, 'tools/sw.mjs', 'node tools/sw.test.mjs')], w3)
   pruefe('A3 switch: gerufene Funktion, die Klausel `case 5` mit Rumpf auf einer Zeile gilt als ausgeführt', rumpf.fahren.length === 1)
-  // A2 (dokumentierte Grenze): Kind, das per Frist endet, schreibt keine Coverage
+  // A2: ein Kind, das per Frist endet, schreibt keine Coverage: der Vorlauf bemerkt es, der Lauf ist unsicher, der Mutant läuft
   writeFileSync(join(w3, 'tools/kid.mjs'), `${ab}if (process.argv[2] === 'b') {\n  console.log(b(5))\n  setInterval(() => {}, 1000)\n}\n`)
   writeFileSync(join(w3, 'tools/kid.test.mjs'), "import { spawnSync } from 'node:child_process'\nimport { a } from './kid.mjs'\nif (a(1) !== 2) process.exit(1)\nconst r = spawnSync(process.execPath, ['tools/kid.mjs', 'b'], { encoding: 'utf8', timeout: 1500 })\nif (r.stdout.trim() !== 'j') process.exit(1)\n")
   const kid = await coverageVorfilter([echt(5, 'tools/kid.mjs', 'node tools/kid.test.mjs')], w3)
-  pruefe('A2 Grenze (dokumentiert): ein per Frist getötetes Kind schreibt keine Coverage, seine Zeile 5 gilt als „Ungetestet“', kid.ungetestet.join() === 'tools/kid.mjs:5')
+  pruefe('A2: ein per Frist getötetes Kind schreibt keine Coverage: der Lauf gilt als unsicher, der Mutant auf Zeile 5 läuft', kid.fahren.length === 1 && kid.ungetestet.length === 0)
   // A4a: tsx lädt dieselbe Datei per tsImport unter ?tsx-namespace=
   writeFileSync(join(w3, 'pipeline/u.ts'), ab.replace('(x)', '(x: number)').replace('(x) {\n  return x >', '(x: number) {\n  return x >'))
   writeFileSync(join(w3, 'pipeline/check-u.ts'), "import { tsImport } from 'tsx/esm/api'\nimport { a } from './u.ts'\nif (a(1) !== 2) process.exit(1)\nconst m = await tsImport('./u.ts', import.meta.url)\nif (m.b(5) !== 'j') process.exit(1)\n")

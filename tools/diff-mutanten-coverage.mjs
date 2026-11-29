@@ -9,15 +9,17 @@
  * anderer Länge oder mit Source-Map, Source-Map mit mehreren Quellen, roter oder abgelaufener Coverage-Lauf, nie gerufene namenlose
  * Funktion (Rückruf; kann als Text anderswo laufen, z. B. Playwright `evaluate`), `case`-/`default`-Zeilen (V8 rechnet das Label zur
  * nie genommenen Klausel).
+ * Ein Prozess ohne Coverage-Datei (per Frist oder `kill` beendetes Kind) macht den ganzen Testlauf unsicher: der Vorlauf
+ * diff-mutanten-start.cjs (NODE_OPTIONS) trägt jede Prozess-ID ein, jede muss eine `coverage-<pid>-…json` hinterlassen.
  * Grenzen (dann `--ohne-coverage`): Eine Zeile mit auch nur einem ausgeführten Stück (Einzeiler-Funktion neben ihrer Deklaration) gilt als
- * ausgeführt. Ein Kindprozess, der per Frist oder `kill` endet, schreibt keine Coverage: seine Zeilen gelten als nicht ausgeführt. Eine
+ * ausgeführt. Ein Kind ohne NODE_OPTIONS und NODE_V8_COVERAGE bleibt unsichtbar. Eine
  * umbenannte Kopie anderer Länge und ein Test, der nur den Quelltext liest (Textmuster), erzeugen „Ungetestet“, obwohl der alte Weg den
  * Mutanten fangen könnte.
  */
-import { mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { laufTest } from './mutationslaeufer.mjs'
 
 const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
@@ -177,18 +179,31 @@ export function auswertungAusOrdner(ordner, urls, lies = (url) => readFileSync(n
 
 export const TIMEOUT_SEK = 300
 
-/** Fährt `befehl` einmal mit NODE_V8_COVERAGE; null bei rotem oder abgelaufenem Lauf (dann kein Filter). Die Frist beendet den Prozessbaum. */
+const VORLAUF = fileURLToPath(new URL('./diff-mutanten-start.cjs', import.meta.url)).replaceAll('\\', '/')
+
+/** Jeder im Vorlauf eingetragene Prozess hat eine Coverage-Datei `coverage-<pid>-…json` geschrieben (ein per Frist oder kill beendeter nicht). */
+export function alleProzesseGeschrieben(ordner) {
+  const liste = join(ordner, 'gestartet.txt')
+  if (!existsSync(liste)) return true
+  const geschrieben = new Set(readdirSync(ordner).map((n) => /^coverage-(\d+)-/.exec(n)?.[1]))
+  return readFileSync(liste, 'utf8').split('\n').filter(Boolean).every((pid) => geschrieben.has(pid))
+}
+
+/** Fährt `befehl` einmal mit NODE_V8_COVERAGE; null bei rotem, abgelaufenem oder unvollständigem Lauf (dann kein Filter). Die Frist beendet den Prozessbaum. */
 export async function fahreMitCoverage(befehl, cwd, urls, timeoutSek) {
   const ordner = mkdtempSync(join(tmpdir(), 'diff-mutanten-cov-'))
-  const vorher = process.env.NODE_V8_COVERAGE
+  const vorher = { NODE_V8_COVERAGE: process.env.NODE_V8_COVERAGE, NODE_OPTIONS: process.env.NODE_OPTIONS }
   process.env.NODE_V8_COVERAGE = ordner
+  process.env.NODE_OPTIONS = `${vorher.NODE_OPTIONS ?? ''} --require "${VORLAUF}"`.trim()
   try {
     const lauf = await laufTest(befehl, cwd, timeoutSek)
-    return lauf.gruen ? auswertungAusOrdner(ordner, urls) : null
+    return lauf.gruen && alleProzesseGeschrieben(ordner) ? auswertungAusOrdner(ordner, urls) : null
   } finally {
-    if (vorher === undefined) delete process.env.NODE_V8_COVERAGE
-    else process.env.NODE_V8_COVERAGE = vorher
-    rmSync(ordner, { recursive: true, force: true })
+    for (const [name, wert] of Object.entries(vorher)) {
+      if (wert === undefined) delete process.env[name]
+      else process.env[name] = wert
+    }
+    rmSync(ordner, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   }
 }
 

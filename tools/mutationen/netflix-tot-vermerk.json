@@ -240,8 +240,8 @@
   "name": "Liste: „nichts da“ gesperrt ohne Stand",
   "aenderungen": [
    {
-    "datei": "extension/melder.js",
-    "suche": "tot.disabled = totGilt(id)",
+    "datei": "extension/netflix-liste-zeile.js",
+    "suche": "tot.disabled = d.totGilt(id)",
     "ersetze": "tot.disabled = istErledigt(id, 'tot')"
    }
   ],
@@ -253,8 +253,8 @@
   "name": "Liste: „nichts da ✓“ ohne Stand",
   "aenderungen": [
    {
-    "datei": "extension/melder.js",
-    "suche": "tot.textContent = totGilt(id) ?",
+    "datei": "extension/netflix-liste-zeile.js",
+    "suche": "tot.textContent = d.totGilt(id) ?",
     "ersetze": "tot.textContent = istErledigt(id, 'tot') ?"
    }
   ],

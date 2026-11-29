@@ -144,6 +144,7 @@ export default [
         akNetflixZurueckNeu: 'readonly',
         akNetflixKopfText: 'readonly',
         akNetflixListeAnsicht: 'readonly',
+        akNetflixListeZeile: 'readonly',
         akNetflixBericht: 'readonly',
         akNetflixVollMelden: 'readonly',
         akNetflixRandNotiz: 'readonly',

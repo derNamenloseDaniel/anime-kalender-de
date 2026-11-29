@@ -25,6 +25,8 @@ function pruefe(name, bedingung, gefunden) {
 console.log('Zusicherungen zu Nebenausgaben in der Anbieterzählung (Haikyu!!, 10.09.2026)\n')
 
 const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+/* Die Zeile der Prüfliste (Tooltip des ✕) steht in `netflix-liste-zeile.js`. */
+const zeileQuelle = readFileSync(resolve(__dirname, 'netflix-liste-zeile.js'), 'utf8')
 
 const stueck = quelle.match(/function staffelnVon\(id, eintrag\) \{[\s\S]*?\n\}/)
 pruefe('staffelnVon() ist im Quelltext auffindbar', Boolean(stueck))
@@ -89,7 +91,7 @@ if (stueck) {
 /* Und der Tooltip nennt die Sache, nicht eine Nummer, die es beim Anbieter nicht gibt. */
 pruefe(
   'Das ✕ an einer Nebenausgabe nennt ihren Namen',
-  quelle.includes('st.ausserhalb && st.name') && quelle.includes('gibt es hier nicht — nur diese Ausgabe melden'),
+  zeileQuelle.includes('st.ausserhalb && st.name') && zeileQuelle.includes('gibt es hier nicht — nur diese Ausgabe melden'),
 )
 
 console.log('')

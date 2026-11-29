@@ -260,10 +260,12 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
   */
   {
     const q = readFileSync(__dirname + '/melder.js', 'utf8')
+    /* Die Staffel-Pille mit dem ✕ baut seit dem Umbau von dialogOeffnen() netflix-liste-zeile.js. */
+    const z = readFileSync(__dirname + '/netflix-liste-zeile.js', 'utf8')
     pruefe(
       'der Staffel-Knopf verlangt eine aufgelöste Titel-Kennung',
-      q.includes('const staffelTitelId = titelIdFuer(id, st.nr)') &&
-        q.includes('if (staffelTitelId && staffeln.length > 1'),
+      z.includes('const staffelTitelId = d.titelIdFuer(id, st.nr)') &&
+        z.includes('if (staffelTitelId && staffeln.length > 1'),
     )
     const fn = q.slice(q.indexOf('async function staffelWegMelden'), q.indexOf('async function totMelden'))
     pruefe(
@@ -271,7 +273,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       fn.includes('titelId,') && fn.includes('staffel: Number(st.nr)'),
     )
     pruefe('und mit demselben Befund wie ein toter Verweis', fn.includes('...beobachtung(false)'))
-    pruefe('er fragt einmal nach, bevor er streicht', q.includes("weg.dataset.sicher !== 'ja'"))
+    pruefe('er fragt einmal nach, bevor er streicht', z.includes("weg.dataset.sicher !== 'ja'"))
     /*
       **Und was über die Zählung des Anbieters hinausgeht, trägt seinen Namen.**
 
@@ -280,7 +282,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     */
     pruefe(
       'ein Eintrag außerhalb der Anbieter-Zählung zeigt seinen Namen',
-      q.includes('st.ausserhalb && st.name'),
+      z.includes('st.ausserhalb && st.name'),
     )
   }
   {

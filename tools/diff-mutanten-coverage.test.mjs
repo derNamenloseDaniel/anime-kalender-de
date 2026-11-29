@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { TIMEOUT_SEK, auswertungAusOrdner, coverageVorfilter, dekodiereKarte, fahreMitCoverage, ohneUngetestete, vereine, zaehlerAusBereichen, zeilenAusEintrag, zeilenAuswertung } from './diff-mutanten-coverage.mjs'
+import { TIMEOUT_SEK, alleProzesseGeschrieben, auswertungAusOrdner, coverageVorfilter, dekodiereKarte, fahreMitCoverage, ohneUngetestete, vereine, zaehlerAusBereichen, zeilenAusEintrag, zeilenAuswertung } from './diff-mutanten-coverage.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -110,6 +110,19 @@ try {
   pruefe('Ordner: Modul unter ?tsx-namespace= zählt für die Zieldatei (mit seiner eigenen Karte)', liste(mitAnhang.ausgefuehrt) === '1,3' && liste(mitAnhang.bekannt) === '1,3,4')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
+}
+
+// Vorlauf-Liste: jeder eingetragene Prozess muss eine Coverage-Datei hinterlassen haben
+const w1 = mkdtempSync(join(tmpdir(), 'diff-mutanten-cov-liste-'))
+try {
+  pruefe('Prozessliste fehlt (Vorlauf lief nie): nichts zu prüfen, vollständig', alleProzesseGeschrieben(w1) === true)
+  writeFileSync(join(w1, 'gestartet.txt'), '11\n22\n')
+  writeFileSync(join(w1, 'coverage-11-1795957850600-0.json'), '{}')
+  pruefe('Prozessliste: Prozess 22 ohne Coverage-Datei: unvollständig', alleProzesseGeschrieben(w1) === false)
+  writeFileSync(join(w1, 'coverage-22-1795957850601-0.json'), '{}')
+  pruefe('Prozessliste: beide Prozesse haben geschrieben: vollständig', alleProzesseGeschrieben(w1) === true)
+} finally {
+  rmSync(w1, { recursive: true, force: true })
 }
 
 // Vorfilter mit eingespeister Coverage: Wegwerf-Dateien, damit realpath greift

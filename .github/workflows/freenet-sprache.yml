@@ -1,0 +1,43 @@
+# Sprache der freenet-meinVOD-Wege nachts lesen (29.11.2026, F166 A).
+#
+# Die freenet-Filmseite nennt die Sprache selbst („Sprache: Deutsch“); bis dahin stand dort „laut Schwester-Shop“ bzw. „Sprache offen“.
+# Der Betreiber verlangt in der robots.txt `Crawl-delay: 300`: Ein Lauf holt höchstens 58 Seiten im Abstand von 300 s (rund fünf Stunden),
+# der Rest kommt im nächsten Lauf (nie gelesene zuerst, dann die ältesten). Der Stand wird nach jedem Abruf geschrieben.
+name: freenet — Sprache der Filmseiten
+
+on:
+  # Zeitplan: Cloudflare-Wecker (`shared/weckplan.ts`) startet diesen Lauf per workflow_dispatch nachts.
+  workflow_dispatch:
+
+concurrency:
+  group: freenet-sprache
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sprache:
+    runs-on: ubuntu-latest
+    # 58 Abrufe × 300 s = 4,8 h, dazu Einrichten und Einreichen.
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/einrichten
+        with:
+          cache: restore
+
+      - name: Filmseiten lesen
+        run: npm run data:freenet-sprache
+
+      - name: Quellen als Pull Request einreichen
+        if: always()
+        uses: ./.github/actions/einreichen
+        with:
+          nachricht: 'chore(data): freenet — Sprache der Filmseiten gelesen'
+          fund: sprache
+          app-id: ${{ secrets.DATEN_APP_ID }}
+          app-key: ${{ secrets.DATEN_APP_KEY }}

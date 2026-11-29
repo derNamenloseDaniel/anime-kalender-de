@@ -321,6 +321,7 @@ pipeline/check-folgenzahl-kennzeichnung.ts
 pipeline/check-folgenzahl-offen-bau.ts
 pipeline/check-folgenzahl-offen.ts
 pipeline/check-folgenzahl-sichtung.ts
+pipeline/check-freenet-sprache-bau.ts
 pipeline/check-freenet-sprache.ts
 pipeline/check-fsk-franchise.ts
 pipeline/check-fsk-justwatch-bilanz.ts

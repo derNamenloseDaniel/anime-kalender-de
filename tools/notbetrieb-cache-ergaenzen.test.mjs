@@ -74,7 +74,32 @@ const lies = (pfad) => JSON.parse(readFileSync(pfad, 'utf8'))
   assert.equal(fahre().status, 2)
   assert.equal(fahre(join(ordner, 'x.json')).status, 2)
 }
-// Katalog: die Saat gilt nach geholtAm, nicht nach Änderungszeitconst alt = { geholtAm: '2026-09-03T00:00:00.000Z' }const jung = { geholtAm: '2026-11-28T04:04:35.109Z' }assert.equal(saatIstJuenger(jung, alt), true, 'jüngere Saat gilt')assert.equal(saatIstJuenger(alt, jung), false, 'ältere Saat gilt nicht')assert.equal(saatIstJuenger(jung, jung), false, 'gleicher Stand: nichts zu tun')assert.equal(saatIstJuenger(jung, {}), true, 'Ziel ohne Stand weicht')assert.equal(saatIstJuenger(jung, { geholtAm: 'kaputt' }), true, 'Ziel mit unlesbarem Stand weicht')assert.equal(saatIstJuenger({}, alt), false, 'Saat ohne Stand gilt nie')assert.equal(saatIstJuenger({ geholtAm: 'kaputt' }, {}), false, 'Saat mit unlesbarem Stand gilt nie'){ // Prozess --katalog  const saatJung = datei('kat-jung.json', { ...jung, k: 'saat' })  const zielAlt = datei('kat-ziel1.json', { ...alt, k: 'ziel' })  const r = fahre('--katalog', saatJung, zielAlt)  assert.equal(r.status, 0, r.stderr)  assert.match(r.stdout, /ersetzt/)  assert.equal(lies(zielAlt).k, 'saat')  const zielJung = datei('kat-ziel2.json', { geholtAm: '2026-11-29T00:00:00.000Z', k: 'ziel' })  assert.equal(fahre('--katalog', saatJung, zielJung).status, 0)  assert.equal(lies(zielJung).k, 'ziel', 'frischerer VM-Katalog bleibt')  const neuZiel = join(ordner, 'kat-neu.json')  assert.equal(fahre('--katalog', saatJung, neuZiel).status, 0)  assert.equal(lies(neuZiel).k, 'saat', 'fehlendes Ziel wird angelegt')  assert.equal(fahre('--katalog', join(ordner, 'gibt-es-nicht.json'), neuZiel).status, 1, 'Saat fehlt: Exit 1')  assert.equal(fahre('--katalog', saatJung).status, 2, 'ein Pfad fehlt: Exit 2')}
+// Katalog: die Saat gilt nach geholtAm, nicht nach Änderungszeit
+const alt = { geholtAm: '2026-09-03T00:00:00.000Z' }
+const jung = { geholtAm: '2026-11-28T04:04:35.109Z' }
+assert.equal(saatIstJuenger(jung, alt), true, 'jüngere Saat gilt')
+assert.equal(saatIstJuenger(alt, jung), false, 'ältere Saat gilt nicht')
+assert.equal(saatIstJuenger(jung, jung), false, 'gleicher Stand: nichts zu tun')
+assert.equal(saatIstJuenger(jung, {}), true, 'Ziel ohne Stand weicht')
+assert.equal(saatIstJuenger(jung, { geholtAm: 'kaputt' }), true, 'Ziel mit unlesbarem Stand weicht')
+assert.equal(saatIstJuenger({}, alt), false, 'Saat ohne Stand gilt nie')
+assert.equal(saatIstJuenger({ geholtAm: 'kaputt' }, {}), false, 'Saat mit unlesbarem Stand gilt nie')
+{ // Prozess --katalog
+  const saatJung = datei('kat-jung.json', { ...jung, k: 'saat' })
+  const zielAlt = datei('kat-ziel1.json', { ...alt, k: 'ziel' })
+  const r = fahre('--katalog', saatJung, zielAlt)
+  assert.equal(r.status, 0, r.stderr)
+  assert.match(r.stdout, /ersetzt/)
+  assert.equal(lies(zielAlt).k, 'saat')
+  const zielJung = datei('kat-ziel2.json', { geholtAm: '2026-11-29T00:00:00.000Z', k: 'ziel' })
+  assert.equal(fahre('--katalog', saatJung, zielJung).status, 0)
+  assert.equal(lies(zielJung).k, 'ziel', 'frischerer VM-Katalog bleibt')
+  const neuZiel = join(ordner, 'kat-neu.json')
+  assert.equal(fahre('--katalog', saatJung, neuZiel).status, 0)
+  assert.equal(lies(neuZiel).k, 'saat', 'fehlendes Ziel wird angelegt')
+  assert.equal(fahre('--katalog', join(ordner, 'gibt-es-nicht.json'), neuZiel).status, 1, 'Saat fehlt: Exit 1')
+  assert.equal(fahre('--katalog', saatJung).status, 2, 'ein Pfad fehlt: Exit 2')
+}
 assert.equal(readdirSync(ordner).some((n) => n.endsWith('.neu')), false, 'keine Temp-Dateien liegen geblieben')
 assert.equal(existsSync(join(ordner, 'neu.json.neu')), false)
 rmSync(ordner, { recursive: true, force: true })

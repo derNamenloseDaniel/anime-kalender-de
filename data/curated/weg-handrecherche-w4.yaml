@@ -18,7 +18,8 @@
     - https://de.wikipedia.org/wiki/Shaolin_Wuzang
 
 # Lauf 4 (29.11.2026): „Pikachus Ferien“ ist der Kurzfilm auf der DVD „Pokémon - Der Film“ (Mewtu gegen Mew). zeichentrickserien.de führt ihn auf dieser DVD (Termin 8.11.2001, Sprache der Serienseite „Deutsch“);
-# pocketmonsters.net führt dieselbe DVD (Warner Bros. Family Entertainment, Katalognummer Z5 18020) mit „Audio Tracks: German“ und dem Kurzfilm „Pikachu's Vacation“, nennt als Datum aber nur „2000-00-00“ (Jahr unbekannt/Platzhalter). Eingetragen ist der Termin der Seite zeichentrickserien.de.
+# pocketmonsters.net führt dieselbe DVD (Warner Bros. Family Entertainment, Katalognummer Z5 18020) mit „Audio Tracks: German“ und dem Kurzfilm „Pikachu's Vacation“, nennt als Datum nur das deutsche Kinojahr („2000-00-00“; kein DVD-Datum). Zweite Quelle für den Tag: MyMovies, Germany 11/8/2001, EAN 7321921180200 (Suche „Pokémon Der Film DVD Warner 2001 Erscheinungsdatum 8.11.2001 Pikachus Ferien“).
+# Bewusst ohne buyUrl: Die Ware heißt „Pokémon - Der Film“, nicht nach dem Kurzfilm; ein bestätigter Amazon-Link zur Film-DVD (ASIN) liegt nicht vor, die EAN allein führt nicht zu einer Seite. Der Build setzt die Namenssuche.
 - slug: pikachus-ferien-pokemon-der-film-dvd-2001-11-08
   anilistId: 5526
   platform: disc

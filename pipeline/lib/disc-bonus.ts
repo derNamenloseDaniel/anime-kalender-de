@@ -11,7 +11,7 @@
  * Handprüfung am Einzelfall bleibt der Maßstab (`daniel-zum-abarbeiten/`), die Oberfläche nennt die Quelle.
  */
 import type { Title } from '../../shared/types.ts'
-import type { Artikel } from './anisearch-artikel.ts'
+import type { Artikel, EnthaltenerTitel } from './anisearch-artikel.ts'
 import { readJson } from './util.ts'
 
 export interface DiscBonus {
@@ -28,16 +28,29 @@ const AUDIOBESCHREIBUNG = /audiobeschreibung|audio description|audio-description
 export const hatDeutscheTonspur = (audio: string[] | undefined): boolean =>
   (audio ?? []).some((a) => /deutsch/i.test(a) && !AUDIOBESCHREIBUNG.test(a))
 
-/** aniSearch-Anime-Kennung → Beleg. `ausgaben` liefert das Erscheinungsdatum je Artikelnummer. */
+/**
+ * Das Sprachfeld einer Ausgabe gilt der Hauptdisc (aniSearch führt keine Tonspur je Inhalt): ein „Bonus“ neben
+ * einem anderen Inhalt erbt es nicht (Tachikoma no Hibi in über zehn SAC-Artikeln, 29.11.2026).
+ * Besteht die Ausgabe nur aus Bonus-Inhalten, ist der Bonus selbst der Inhalt.
+ */
+export const erbtTonspur = (a: Pick<Artikel, 'enthalten'>, i: EnthaltenerTitel): boolean =>
+  i.typ !== 'Bonus' || (a.enthalten ?? []).every((x) => x.typ === 'Bonus')
+
+/** aniSearch-Anime-Kennung → Beleg. `datumJeArtikel` liefert das Erscheinungsdatum je Artikelnummer; `nebenbei` zählt verworfene Bonus-Einträge. */
 export function discBonusAus(
   artikel: Record<string, Artikel>,
   datumJeArtikel: Map<string, string>,
-): Map<number, DiscBonus> {
+): { bonus: Map<number, DiscBonus>; nebenbei: number } {
   const raus = new Map<number, DiscBonus>()
+  let nebenbei = 0
   for (const [nr, a] of Object.entries(artikel)) {
     if (!hatDeutscheTonspur(a.audio)) continue
     for (const i of a.enthalten ?? []) {
       if (!ZAEHLT.has(i.typ)) continue
+      if (!erbtTonspur(a, i)) {
+        nebenbei++
+        continue
+      }
       const alt = raus.get(i.anisearchId)
       const datum = datumJeArtikel.get(nr)
       raus.set(i.anisearchId, {
@@ -47,7 +60,7 @@ export function discBonusAus(
       })
     }
   }
-  return raus
+  return { bonus: raus, nebenbei }
 }
 
 /** Artikelnummer → frühestes Datum, aus `data/disc-ausgaben.json`. */
@@ -65,8 +78,8 @@ export function datumJeArtikel(ausgaben: Record<string, { url?: string; datum?: 
  * Setzt den Beleg an die Titel: Wer als Bonus auf einer deutschen Disc liegt, gilt als deutsch belegt
  * (`deErstausgabe.synchro`), mit dem Datum und Verlag der Disc. Eine vorhandene Marke bleibt unangetastet.
  */
-export function discBonusAnwenden(titles: Map<number, Title>): number {
-  const bonus = discBonusAus(
+export function discBonusAnwenden(titles: Map<number, Title>): { belegt: number; nebenbei: number } {
+  const { bonus, nebenbei } = discBonusAus(
     readJson<Record<string, Artikel>>('data/anisearch-artikel.json', {}),
     datumJeArtikel(readJson('data/disc-ausgaben.json', {})),
   )
@@ -79,5 +92,5 @@ export function discBonusAnwenden(titles: Map<number, Title>): number {
     t.deErstausgabe = { ...t.deErstausgabe, ...(b.von ? { von: b.von } : {}), ...(b.publisher ? { publisher: b.publisher } : {}), synchro: true, quelle: 'disc' }
     n++
   }
-  return n
+  return { belegt: n, nebenbei }
 }

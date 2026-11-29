@@ -1684,11 +1684,27 @@
   ],
   "shin-chan-vol15": [
     {
+      "url": "https://www.anisearch.de/article/213747,shin-chan-vol-15",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-29",
+      "sagt": "2026-10-30",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-15-DVD/7777435POY",
+      "name": "shop.polyband.de",
+      "gesehenAm": "2026-11-29",
+      "sagt": "2026-10-16",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2026-10-30"
+    },
+    {
       "url": "https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2026-11-20"
+      "sagt": "2026-11-20",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2026-10-30"
     }
   ],
   "spice-and-wolf-2024-vol4": [
@@ -9745,6 +9761,20 @@
     {
       "url": "https://pocketmonsters.net/dvd/view/1",
       "name": "pocketmonsters.net",
+      "gesehenAm": "2026-11-29",
+      "stand": "aktuell"
+    }
+  ],
+  "shin-chan-vol16": [
+    {
+      "url": "https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-16-DVD/7777436POY",
+      "name": "shop.polyband.de",
+      "gesehenAm": "2026-11-29",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
       "gesehenAm": "2026-11-29",
       "stand": "aktuell"
     }

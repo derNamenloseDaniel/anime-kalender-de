@@ -2676,4 +2676,6 @@ Anlass: Am 28.11. war das Konto ab etwa 17:43Z markiert (Actions aus, Pages 403)
 
 **Beleg am 28.11.:** Der Test spielt die Zeitreihe aus dem Lagebuch (Konto und Repo ab 17:51Z 404, Domain 404 bis 20:54Z, danach Worker mit `generatedAt` 17:19Z) im 30-min-Takt ab: erster Notlauf 20:30Z. Die Reihe ist aus den Lagebuch-Messungen rekonstruiert, keine aufgezeichnete Probe.
 
+**Probelauf 29.11. 15:44–15:47 (Simulation, kein Deploy):** `tick --simuliere --art stuendlich` auf der VM sammelte (Crunchyroll, TV-Programm, Anime2You u. a. liefen durch), der Bau endete aber rot: `data:build` bricht bei der FSK-Zusicherung (`pipeline/bau/11-2-1-fsk-justwatch.ts:107`: Anime 196144 und 199448 tragen `fskQuelle justwatch`, obwohl `data/tmdb-titles.json` 16 hat; in `public/data/titles-core.json` auf main sind beide FSK 16 ohne `fskQuelle`). `vm-lauf.sh` meldete Exit 1, der Wächter loggte „Exit 1“, `wrangler` wurde nicht gerufen. Ursache vermutlich die VM-eigene `data/cache/` (nicht in git, anders als der Actions-Cache des Bestandsbaus); nicht verfolgt. **Bis das behoben ist, würde ein Notlauf nicht ausliefern:** Schalter nicht scharf stellen.
+
 **Offen:** Wiedereinspielen der VM-Läufe nach GitHub (ein Notlauf committet nur im VM-git); aniSearch und Crunchyroll von der VM-IP (Crunchyroll liefert 403); die Lauf-Art „VM-Notbetrieb“ in `LAUF_ARTEN` und in der Statusanzeige.

@@ -78,6 +78,7 @@ const jahrTitel = [mitJahr(1, 1, '1998-05-01'), mitJahr(2, 2, '2020-12-31'), mit
 assert.deepEqual(nextTop(jahrRegister, jahrTitel, [], HEUTE, 10).map((e) => e.t), [3, 4, 5, 6, 1, 2, 7], 'gleiche Wirkung: ab 2021 und ohne Jahr vor ≤ 2020 (Grenze 2020/2021), darin nach Rang')
 assert.equal(nextTop(jahrRegister, jahrTitel, [], HEUTE, 10).length, 7, 'alte Titel bleiben in der Liste (Mangel zählt weiter)')
 assert.deepEqual(['1998-05-01', '2020-12-31', '2021-01-01', '2024-04-04', undefined, 'unklar'].map((von) => jahresGruppe(von ? { deErstausgabe: { von } } : {})), ['alt', 'alt', 'neu', 'neu', 'ohneJahr', 'ohneJahr'], 'Jahr aus deErstausgabe.von; fehlend oder unlesbar: ohneJahr')
+assert.deepEqual([{ zeitraum: '02.2003 - 03.2003' }, { zeitraum: '1998 - 1999' }, { zeitraum: '01.2002' }, { zeitraum: '2021' }, { zeitraum: '?' }, { von: '2022-01-01', zeitraum: '1990' }].map((deErstausgabe) => jahresGruppe({ deErstausgabe })), ['alt', 'alt', 'alt', 'neu', 'ohneJahr', 'neu'], 'ohne von zählt das erste Jahr aus zeitraum; von geht vor')
 assert.deepEqual(nextTop({ zeilen: [zeile(1, 'kein-weg', 3, 'daniel'), zeile(3, 'fsk', 1, 'auto:x')] }, jahrTitel, [], HEUTE, 10).map((e) => e.t), [1, 3], 'Wirkung bleibt vor dem Jahr: alt mit Wirkung 3 vor neu mit Wirkung 1')
 assert.deepEqual(jahresZeilen(jahrRegister, jahrTitel), ['kein-weg: ≤ 2020 2 · ab 2021 2 · ohne Jahr 2', 'erstausgabe-ohne-weg: ≤ 2020 1 · ab 2021 0 · ohne Jahr 0'], 'getrennte Zählung offener Weg-Mängel; behobene zählen nicht')
 console.log('maengel: ok')

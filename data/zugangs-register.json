@@ -381,6 +381,7 @@
       "wofuer": "Cloudflare-API-Token „anime-kalender-deploy“ (D1, Workers Scripts, Account Settings) für die Verbrauchswache und den D1-Export der Meldungskopie (der Export braucht D1-Schreibrecht).",
       "workflows": [
         "d1-verbrauch.yml",
+        "deploy.yml",
         "meldungskopie.yml"
       ],
       "gueltig": {
@@ -392,7 +393,7 @@
         "art": "handgriff",
         "text": "Im Cloudflare-Dashboard Roll, danach alle Stellen nachziehen (Wert in my_secrets.md)"
       },
-      "folge": "Verbrauchswache der Datenbank wird rot; der Newsletter-Worker bleibt unberührt."
+      "folge": "Verbrauchswache der Datenbank wird rot; der Newsletter-Worker bleibt unberührt; die Auslieferung des Web-Workers im Deploy meldet FEHLER (Pages bleibt live)."
     },
     {
       "id": "CLOUDFLARE_ANALYTICS_TOKEN",

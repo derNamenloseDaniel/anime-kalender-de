@@ -252,7 +252,7 @@ const bekanntLauf = (notiz, args = [], opt = {}) => {
   const stub =
     `Date.now=()=>Date.parse("${opt.jetzt ?? '2026-11-26T00:00:00Z'}");` +
     `globalThis.fetch=async(u,o)=>{u=String(u);if(o&&o.method==="POST"){console.log("POST "+o.headers["X-Lauf-Token"]+" "+o.body);return new Response("{}",{status:200})}` +
-    `return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [einzel] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { Bestandsbau: [eintrag('warnung', T(2))] } }))},{status:200})}`
+    `return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [einzel] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { 'Bestand — zusammenführen und bauen': [eintrag('warnung', T(2))] } }))},{status:200})}`
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
@@ -268,11 +268,11 @@ assert.doesNotMatch(passend.stdout, /WARNUNG im Verlauf/)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, ['--trocken'])), 0, '--trocken: kein POST')
 const fremd = bekanntLauf(`Datenqualität hart rot: Klammer · ${BEKANNT_STILLSTAND}`)
 assert.equal(posts(fremd), 0, 'fremde Warnung davor: kein POST')
-assert.match(fremd.stdout, /^WARNUNG im Verlauf: Bestandsbau .*Datenqualität hart rot: Klammer$/m)
+assert.match(fremd.stdout, /^WARNUNG im Verlauf: Bestand — zusammenführen und bauen .*Datenqualität hart rot: Klammer$/m)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { eintrag: { lauf_id: undefined } })), 0, 'ohne lauf_id: kein POST')
 // Abgelaufener Eintrag (nach dem 30.11.): gemeldet, auch ohne passende Warnung; die Warnung selbst bleibt sichtbar.
 const abgelaufen = bekanntLauf('Crunchyroll-Folgen ohne Termin (2): Last Boss #1', [], { jetzt: '2026-12-01T00:00:00Z' })
-assert.match(abgelaufen.stdout, /^abgelaufen: Bestandsbau /m)
+assert.match(abgelaufen.stdout, /^abgelaufen: Bestand — zusammenführen und bauen /m)
 assert.match(abgelaufen.stdout, /^WARNUNG im Verlauf: /m)
 assert.equal(posts(abgelaufen), 0)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-01T00:00:00Z' })), 0, 'nach bis: kein POST')

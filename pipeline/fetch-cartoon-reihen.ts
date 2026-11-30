@@ -16,7 +16,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
-import { recordSource } from './lib/health.ts'
+import { recordSource, zuSuchenMitBeleg } from './lib/health.ts'
 import { kennungFaellig, leseEntitaeten, offeneItems, qidAusExternalIds, type ReihenEintrag } from './lib/cartoon-reihen.ts'
 import { REIHEN_DATEI } from './bau/cartoon-reihen.ts'
 import { todayIso } from '../shared/time.ts'
@@ -122,6 +122,8 @@ async function main(): Promise<void> {
   const tmdbIds = cartoons.map((c) => c.tmdbId).sort((a, b) => a - b)
   const daten = readJson<Daten>(REIHEN_DATEI, {})
 
+  // Vor beiden Schritten gezählt: ein Ausfall bleibt „offen“ und gilt nicht als „nichts zu tun“.
+  const zuFragen = tmdbIds.filter((id) => kennungFaellig(daten[String(id)], heute, ALLE)).length
   const neueKennungen = await schritt1Kennungen(tmdbIds, daten, heute, schluessel)
   if (neueKennungen < 0) {
     warn('Kein TMDB_API_KEY und keine --qid-datei — es gibt nichts zu holen.')
@@ -132,11 +134,12 @@ async function main(): Promise<void> {
   const imBestand = new Set(tmdbIds.map(String))
   for (const k of Object.keys(daten)) if (!imBestand.has(k)) delete daten[k]
 
+  const zuLesen = offeneItems(daten, heute, ALLE).length
   const { geholt, ausgefallen } = await schritt2Aussagen(daten, heute)
   const sortiert = Object.fromEntries(Object.entries(daten).sort(([a], [b]) => Number(a) - Number(b)))
   writeJson(REIHEN_DATEI, sortiert, true)
   const mitItem = Object.values(sortiert).filter((e) => e.qid).length
-  recordSource('cartoon-reihen', geholt, undefined, geholt + ausgefallen, true)
+  recordSource('cartoon-reihen', geholt, undefined, geholt + ausgefallen, true, undefined, zuSuchenMitBeleg(tmdbIds.length, zuFragen + zuLesen))
   log(`${neueKennungen} Kennungen gefragt, ${mitItem} von ${tmdbIds.length} Serien mit Wikidata-Item, ${geholt} Items gelesen, ${ausgefallen} offen geblieben`)
 }
 

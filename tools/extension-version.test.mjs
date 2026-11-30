@@ -159,9 +159,9 @@ try {
   // Tageslimit am Prozess: zweiter Push am selben Tag zählt nicht, am Tag danach die ganze Spanne
   const t = repo('tageslimit')
   const einmal = () => ruf(t, 'extension-version.mjs', '--einmal-je-tag', '--rueckfall', 'HEAD')
-  const zaehlerAm = (datum) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', ZAEHLER_BETREFF], { cwd: t, env: { ...process.env, GIT_COMMITTER_DATE: datum, GIT_AUTHOR_DATE: datum } })
+  const zaehlerAm = (datum) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', ZAEHLER_BETREFF], { cwd: t, env: { ...process.env, GIT_COMMITTER_DATE: datum, GIT_AUTHOR_DATE: datum }, timeout: 30000 })
   writeFileSync(join(t, 'extension/manifest.json'), man('4.32.3'))
-  zaehlerAm(new Date().toISOString())
+  zaehlerAm(new Date().toISOString()) // uhr-echt: der Zähler-Commit von heute muss am echten Berliner Tag des Skripts liegen
   writeFileSync(join(t, 'extension/a.js'), 'T1\n')
   git(t, 'commit', '-qam', 'code T1')
   assert.match(einmal().stdout, /unverändert \(heute schon gezählt/, 'Zähler von heute, neuer Code: kein zweiter Zähler')

@@ -498,3 +498,64 @@ jobs:
           else
             bash "$MELDER" "$z"
           fi
+
+  # Schlussjobs statt eigener `workflow_run`-Läufe (30.11.2026, Prüfbericht GitHub-Spam, Plan-Schritt 4). Jeder Abschluss dieses Workflows, auch der übersprungene Push-Lauf der App
+  # (62–77 am Tag), startete bisher `claude-reparatur` (98 % übersprungen), `sammler-rot-erneut` (65 % übersprungen) und `deploy` (65 % übersprungen), zusammen etwa 390 leere Läufe.
+  # Jetzt laufen sie als Jobs dieses Laufs; ein Job, dessen `if` nicht zutrifft, ist kein eigener Lauf. Angestoßen wird per `workflow_dispatch` (das GITHUB_TOKEN darf das).
+  #
+  # Rot: die Untersuchung, wie bisher mit Nummer, Namen und Stand dieses Laufs (`claude-reparatur.yml` wartet selbst, bis der Lauf beendet ist, ehe es das Protokoll liest).
+  nach-rot:
+    needs: [vorab, bauen]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Untersuchung anstoßen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for versuch in 1 2 3; do
+            if gh workflow run claude-reparatur.yml --repo "$GITHUB_REPOSITORY" --ref main -f lauf_id="$GITHUB_RUN_ID" -f lauf_name="$GITHUB_WORKFLOW" -f lauf_sha="$GITHUB_SHA"; then exit 0; fi
+            sleep $((versuch * 5))
+          done
+          echo "::error::claude-reparatur.yml ließ sich nicht anstoßen; der Alarm für einen roten Bestandsbau (tools/bestand-rot-alarm.mjs) bleibt."
+          exit 1
+
+  # Grün: Auslieferung nur bei neuen Daten (`tools/deploy-anstossen.mjs`; nie weniger als bisher: auch ein roter letzter Deploy oder ein verändertes `public/` liefert aus),
+  # und die Neuprüfung markierter Sammler-PRs nur, wenn es welche gibt (bisher lief ihr Suchjob nach jedem grünen Bau auf main).
+  nach-gruen:
+    needs: bauen
+    if: ${{ needs.bauen.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/deploy-anstossen.mjs
+            tools/markierte-sammler-prs.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Auslieferung anstoßen, wenn nötig
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LAUF_ID: ${{ github.run_id }}
+        run: node tools/deploy-anstossen.mjs
+
+      # Ein Handlauf auf einem anderen Zweig zählt nicht (wie bisher `head_branch == 'main'`).
+      - name: Markierte Sammler-PRs neu prüfen lassen
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nummern="$(bash tools/markierte-sammler-prs.sh)"
+          echo "Markierte Sammler-PRs: ${nummern:-keine}"
+          if [ -n "$nummern" ]; then gh workflow run sammler-rot-erneut.yml --repo "$GITHUB_REPOSITORY" --ref main; fi

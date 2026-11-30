@@ -17,9 +17,10 @@ const gleich = (name, ist, soll) => {
 
 /** Wertet einen GitHub-Ausdruck (nur ==, !=, &&, ||, Zeichenketten, Punktpfade) gegen `github` aus; fehlende Pfade sind null. */
 function werte(ausdruck, github) {
+  const startsWith = (t, p) => typeof t === 'string' && t.startsWith(p)
   const hol = (pfad) => pfad.split('.').slice(1).reduce((o, k) => (o == null ? null : (o[k] ?? null)), github)
   const js = ausdruck.replace(/github(\.[A-Za-z_]+)+/g, (pfad) => `hol(${JSON.stringify(pfad)})`).replace(/==/g, '===').replace(/!=/g, '!==')
-  return new Function('hol', `return (${js})`)(hol)
+  return new Function('hol', 'startsWith', `return (${js})`)(hol, startsWith)
 }
 /** Setzt jedes ${{ … }} einer Zeichenkette ein (Gruppe). */
 const einsetzen = (text, github) => text.replace(/\$\{\{\s*(.+?)\s*\}\}/g, (_, a) => String(werte(a, github) ?? ''))

@@ -14,12 +14,23 @@ name: Claude — roten Datenlauf untersuchen
 # API-Rechnung. Erzeugt wird es lokal mit `claude setup-token`.
 
 on:
+  # Seit dem 30.11.2026 stößt der rote Bestandsbau diesen Lauf selbst an (Job `nach-rot` in bestand-bauen.yml): Als `workflow_run`-Auslöser
+  # startete jeder Abschluss des Bestandsbaus einen Lauf, 128 von 130 am Tag übersprungen. Die Eingaben nennen den roten Lauf.
+  workflow_dispatch:
+    inputs:
+      lauf_id:
+        description: 'Nummer des roten Bestandsbaus'
+        required: true
+      lauf_name:
+        description: 'Name des roten Workflows'
+        required: true
+        default: 'Bestand — zusammenführen und bauen'
+      lauf_sha:
+        description: 'Stand (Commit) des roten Laufs'
+        required: true
   workflow_run:
     workflows:
-      # Seit dem 30.08.2026 sammeln die drei planmäßigen Läufe nur noch. Rot
-      # werden kann allein der Bau-Lauf — dort steht auch alles, was er
-      # reparieren könnte.
-      - 'Bestand — zusammenführen und bauen'
+      # Rot werden kann seit dem 30.08.2026 allein der Bau-Lauf (steht oben, startet über `workflow_dispatch`); hier bleibt nur die Wache.
       # **Die Wache findet, dieser Lauf wertet aus.**
       #
       # Am 03.09.2026 meldete die Wache „5 Urteile verloren", und ausgewertet
@@ -47,7 +58,7 @@ concurrency:
 
 jobs:
   untersuchen:
-    if: github.event.workflow_run.conclusion == 'failure'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     # Zweck und Ziel gehen an die Statusanzeige mit. Ohne sie steht dort nur
     # der Workflow-Name, und der sagt bei drei Auftrags-Läufen dreimal
@@ -58,6 +69,22 @@ jobs:
       LAUF_ZWECK: "Untersucht einen rot gelaufenen Datenlauf von anime-kalender.de"
       LAUF_ZIEL: "Ursache benennen und, wenn möglich, als Pull Request beheben"
     steps:
+      # Vom Job `nach-rot` angestoßen, läuft der rote Bau noch (sein letzter Job): Das Protokoll (`--log-failed`) gibt es erst nach dem Ende. Meist Sekunden;
+      # nach 10 min geht es trotzdem weiter (der Untersucher meldet dann ein fehlendes Protokoll, statt hier zu hängen).
+      - name: Auf das Ende des roten Laufs warten
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF_ID: ${{ inputs.lauf_id }}
+        run: |
+          [[ "$LAUF_ID" =~ ^[0-9]+$ ]] || { echo "::error::lauf_id ist keine Zahl"; exit 1; }
+          for _ in $(seq 1 60); do
+            status="$(gh run view "$LAUF_ID" --repo "$GITHUB_REPOSITORY" --json status --jq .status || echo unbekannt)"
+            [ "$status" = completed ] && exit 0
+            sleep 10
+          done
+          echo "::warning::Lauf $LAUF_ID nach 10 min nicht beendet."
+
       # Nur die Sperr-Auswahl für „Gibt es den Fehler noch?“ (dieselbe Funktion wie in der Wache-Zeile).
       - uses: actions/checkout@v4
         with:
@@ -87,10 +114,10 @@ jobs:
           set -euo pipefail
           nachfolger=$(gh run list \
             --repo "${{ github.repository }}" \
-            --workflow "${{ github.event.workflow_run.name }}" \
+            --workflow "${{ github.event.workflow_run.name || inputs.lauf_name }}" \
             --status success --limit 5 \
             --json databaseId,createdAt \
-            --jq "[.[] | select(.databaseId > ${{ github.event.workflow_run.id }})] | length")
+            --jq "[.[] | select(.databaseId > ${{ github.event.workflow_run.id || inputs.lauf_id }})] | length")
           if [ "${nachfolger:-0}" -gt 0 ]; then
             echo "Ein erfolgreicher Lauf desselben Workflows kam danach — nichts zu untersuchen."
             echo "weiter=nein" >> "$GITHUB_OUTPUT"
@@ -184,7 +211,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node tools/untersucher-vorab.mjs "${{ github.event.workflow_run.id }}"
+        run: node tools/untersucher-vorab.mjs "${{ github.event.workflow_run.id || inputs.lauf_id }}"
 
       - name: Abhängigkeiten
         if: steps.noch_da.outputs.weiter == 'ja' && steps.dedupe.outputs.claude != 'nein'
@@ -199,9 +226,9 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: bau-eingaben-${{ github.event.workflow_run.id }}
+          name: bau-eingaben-${{ github.event.workflow_run.id || inputs.lauf_id }}
           path: data
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.lauf_id }}
           github-token: ${{ github.token }}
 
       - uses: anthropics/claude-code-action@v1
@@ -228,9 +255,9 @@ jobs:
             --max-turns 120
             --allowedTools "Bash,Read,Edit,Write,Grep,Glob"
           prompt: |
-            Der Lauf „${{ github.event.workflow_run.name }}" ist fehlgeschlagen.
-            Lauf-Nummer: ${{ github.event.workflow_run.id }}
-            Protokoll: gh run view ${{ github.event.workflow_run.id }} --repo ${{ github.repository }} --log-failed
+            Der Lauf „${{ github.event.workflow_run.name || inputs.lauf_name }}" ist fehlgeschlagen.
+            Lauf-Nummer: ${{ github.event.workflow_run.id || inputs.lauf_id }}
+            Protokoll: gh run view ${{ github.event.workflow_run.id || inputs.lauf_id }} --repo ${{ github.repository }} --log-failed
             ${{ steps.dedupe.outputs.hinweis }}
 
             **Zwei Arten von Läufen kommen hier an, und sie verlangen
@@ -303,7 +330,7 @@ jobs:
             1. Lies das Protokoll des fehlgeschlagenen Schritts und benenne die
                Ursache. Rate nicht — zitiere die Zeile, an der es bricht.
                Schreibst du die Ursache einem Pull Request oder Commit zu,
-               muss der `headSha` des Laufs (`${{ github.event.workflow_run.head_sha }}`) ihn enthalten
+               muss der `headSha` des Laufs (`${{ github.event.workflow_run.head_sha || inputs.lauf_sha }}`) ihn enthalten
                (`git merge-base --is-ancestor <commit> <headSha>`; der Checkout
                ist nur 50 Commits tief, fehlt ein Stand, erst
                `git fetch --depth=300 origin <headSha>`); sonst

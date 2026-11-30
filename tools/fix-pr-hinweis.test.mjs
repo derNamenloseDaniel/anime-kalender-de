@@ -158,7 +158,7 @@ try {
       writeFileSync(log, '')
       writeFileSync(join(ordner, 'prs.json'), JSON.stringify(prs))
       writeFileSync(join(ordner, 'erfolge.json'), JSON.stringify(erfolge))
-      const skript = schritt.run.replaceAll('${{ github.repository }}', 'o/r').replaceAll('${{ github.event.workflow_run.id }}', '100').replaceAll('${{ github.event.workflow_run.name }}', 'Bestand').replace('node _sperre/tools/fix-pr-sperre.mjs', () => `"${process.execPath.replaceAll('\\', '/')}" "${sperrDatei}"`)
+      const skript = schritt.run.replaceAll('${{ github.repository }}', 'o/r').replaceAll('${{ github.event.workflow_run.id || inputs.lauf_id }}', '100').replaceAll('${{ github.event.workflow_run.name || inputs.lauf_name }}', 'Bestand').replace('node _sperre/tools/fix-pr-sperre.mjs', () => `"${process.execPath.replaceAll('\\', '/')}" "${sperrDatei}"`)
       const e = { ...process.env, SPERRE_JETZT_MS: String(JETZT2), GITHUB_OUTPUT: out, GH_LOG: log, PRLISTE: join(ordner, 'prs.json'), ERFOLGE: join(ordner, 'erfolge.json') }
       const p = spawnSync('bash', ['-c', `source ${JSON.stringify(gh.replaceAll('\\', '/'))}\n${skript}`], { encoding: 'utf8', env: e, timeout: 60000 })
       assert.equal(p.status, 0, p.stderr)

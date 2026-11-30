@@ -166,6 +166,7 @@ export const OHNE_WECKPLAN = {
   'mutationsprobe.yml': 'Mutationsreihe per Knopf (gh workflow run), Zweig und Liste als Eingabe',
   'pr-pruefer.yml': 'CI-Prüfer, gestartet per Dispatch am Ende der PR-Prüfkette und bei Nachträgen (pr-pruefer-nachtrag.yml, tools/pr-pruefer-start.mjs)',
   'region-test.yml': 'einmaliger Versuch von Hand (Kopfkommentar)',
+  'sammler-rot-erneut.yml': 'startet nur, wenn der grüne Bestandsbau markierte Sammler-PRs findet (Job nach-gruen in bestand-bauen.yml, per Dispatch; seit 30.11.2026)',
   'weiche-test.yml': 'einmalige Messung von Hand (Kopfkommentar)',
 }
 

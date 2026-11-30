@@ -44,7 +44,7 @@ export function artefaktVerstoesse(bauen, reparatur) {
   const [auf] = hoch
   const [ab] = runter
   if (auf.with.name !== `${ARTEFAKT_VORSATZ}\${{ github.run_id }}`) fehler.push(`Upload-Name ${auf.with.name} ist nicht ${ARTEFAKT_VORSATZ}\${{ github.run_id }}`)
-  const lauf = '${{ github.event.workflow_run.id }}'
+  const lauf = '${{ github.event.workflow_run.id || inputs.lauf_id }}'
   if (ab.with.name !== `${ARTEFAKT_VORSATZ}${lauf}`) fehler.push(`Download-Name ${ab.with.name} nennt nicht den Bau-Lauf (${lauf})`)
   if (ab.with['run-id'] !== lauf) fehler.push(`Download-run-id ${ab.with['run-id']} ist nicht ${lauf}: ohne sie sucht der Download im eigenen Lauf`)
   const { ein, aus } = uploadPfade(auf.with.path)

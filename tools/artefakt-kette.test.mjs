@@ -30,7 +30,7 @@ assert.equal(gemeinsamerOrdner(['data/cache', 'data/cachex/y']), 'data', 'Pfadte
 assert.deepEqual(uploadPfade('data/a\n!data/a/b\n\n  data/c  '), { ein: ['data/a', 'data/c'], aus: ['data/a/b'] })
 
 // Fixtures: je Rolle zwei Glieder (ein fremdes Artefakt daneben), Ausgangslage passt.
-const lauf = '${{ github.event.workflow_run.id }}'
+const lauf = '${{ github.event.workflow_run.id || inputs.lauf_id }}'
 const bauen = (mit = {}) => ({
   jobs: { bau: { steps: [
     { uses: 'actions/upload-artifact@v4', with: { name: 'dist-${{ github.run_id }}', path: 'dist' } },

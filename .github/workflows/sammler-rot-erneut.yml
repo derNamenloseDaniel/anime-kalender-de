@@ -12,11 +12,9 @@ name: Sammler-PRs neu prüfen
 # Nur GITHUB_TOKEN (Kommentar, Titel, Label, Anstoß des Merge-Laufs): Das App-Token, das am Ruleset vorbei mergt, sieht dieser Lauf nie
 # (`tools/app-token-sperre.mjs`); gemergt wird erst im Merge-Lauf.
 
+# Seit dem 30.11.2026 stößt der grüne Bestandsbau diesen Lauf selbst an (Job `nach-gruen` in bestand-bauen.yml, nur wenn markierte PRs da sind, auf main).
+# Als `workflow_run`-Auslöser startete jeder Abschluss des Bestandsbaus einen Lauf, 85 von 130 am Tag übersprungen, die übrigen meist mit leerer Suche.
 on:
-  workflow_run:
-    workflows:
-      - 'Bestand — zusammenführen und bauen'
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -30,20 +28,21 @@ concurrency:
 
 jobs:
   suche:
-    # Nur nach grünem Bestandsbau auf main (dann ist main wieder in Ordnung; ein Handlauf auf einem anderen Zweig zählt nicht); von Hand jederzeit.
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       nummern: ${{ steps.suche.outputs.nummern }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/markierte-sammler-prs.sh
+          sparse-checkout-cone-mode: false
       - id: suche
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Wie `claude-daten-merge.yml`: nur PRs der App aus ihrem Zweig `daten/…`, keine Forks. Nur sie führen Daten ohne Code; fremde PRs prüft die Kette.
-          NUMMERN="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,headRefName,author,isCrossRepository,title \
-            --jq '[.[] | select(.title | startswith("[Prüfung rot]")) | select(.headRefName | startswith("daten/")) | select(.author.login == "app/anime-kalender-daten" and .isCrossRepository == false) | .number] | join(" ")')"
+          # Wie `claude-daten-merge.yml`: nur PRs der App aus ihrem Zweig `daten/…`, keine Forks (die Abfrage steht in tools/markierte-sammler-prs.sh, der Schlussjob des Bestandsbaus nutzt sie ebenso).
+          NUMMERN="$(bash tools/markierte-sammler-prs.sh)"
           echo "nummern=$NUMMERN" >> "$GITHUB_OUTPUT"
           echo "Markierte Sammler-PRs: ${NUMMERN:-keine}"
 

@@ -24,20 +24,9 @@ on:
       # und bei jedem Push, der auch andere Pfade berührt (Vergleich gegen den letzten grünen Lauf: tools/deploy-pfade.mjs). Pushes der Wache (`chore(wache)`) lösten bisher je einen Deploy aus.
       - '.claude/**'
       - 'daniel-zum-abarbeiten/**'
-  # Ohne das hier gehen die Daten der Nachtläufe nie live. GitHub startet
-  # bewusst keine Workflows für Pushes, die aus einer Action mit dem
-  # GITHUB_TOKEN kommen — sonst könnte sich eine Action endlos selbst
-  # auslösen. Folge: Der Datenlauf committet, `push` schweigt, die Seite
-  # zeigt weiter den Stand von gestern. Aufgefallen ist das nur zufällig,
-  # weil an einem Tag jemand von Hand gepusht und damit fremde Daten
-  # mitdeployt hat. `workflow_run` fällt nicht unter die Regel.
-  workflow_run:
-    workflows:
-      # Nur noch der Bau-Lauf: Die drei Sammler committen seit dem 30.08.2026 nur
-      # Quellen und erzeugen keinen neuen Datensatz mehr, den man ausliefern
-      # könnte.
-      - 'Bestand — zusammenführen und bauen'
-    types: [completed]
+  # Daten der Nachtläufe: Pushes der Daten-App starten zwar einen Lauf, `build` überspringt ihn (Job-`if`). Seit dem 30.11.2026 stößt der Bestandsbau selbst
+  # per `workflow_dispatch` an, wenn er Daten gepusht hat oder der letzte Deploy nicht grün war (Job `nach-gruen`, tools/deploy-anstossen.mjs); vorher startete
+  # jeder Abschluss des Bestandsbaus als `workflow_run` einen Lauf (85 von 130 am Tag übersprungen).
   workflow_dispatch:
 
 permissions:
@@ -79,12 +68,7 @@ jobs:
       LAUF_ZWECK: "Veröffentlicht den aktuellen Stand von anime-kalender.de"
       LAUF_ZIEL: "Prüfkette grün, neuer Stand auf GitHub Pages"
       LAUF_SCHRITTE: '6'
-    # Ein gescheiterter Datenlauf soll nichts veröffentlichen. Bei den anderen
-    # Auslösern (push, workflow_dispatch) ist das Feld leer, deshalb die
-    # Oder-Bedingung — sonst würde der Deploy von Hand nie mehr starten.
     if: >-
-      (github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success') &&
       !(github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]')
     steps:
       # Sofort anmelden, noch vor allem anderen.
@@ -235,8 +219,6 @@ jobs:
       LAUF_ZIEL: "Prüfkette grün, neuer Stand auf GitHub Pages"
       LAUF_SCHRITTE: '6'
     if: >-
-      (github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success') &&
       !(github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]')
     steps:
       # Zunächst nur `tools` mit Verlauf für die Herkunftsprüfung und den Workflows-Beleg (tools/workflows-beleg.mjs): Commit-Nachrichten der letzten 30, ohne ihre Inhalte.
@@ -366,8 +348,6 @@ jobs:
       LAUF_ZIEL: "Prüfkette grün, neuer Stand auf GitHub Pages"
       LAUF_SCHRITTE: '6'
     if: >-
-      (github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success') &&
       !(github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]')
     steps:
       # Zunächst nur `tools` mit Verlauf für die Herkunftsprüfung und den Logik-Beleg (tools/logik-beleg.mjs): Commit-Nachrichten der letzten 30, ohne ihre Inhalte.
@@ -527,11 +507,10 @@ jobs:
     # `actions: write` nur für den Anstoß eines frischen Deploy-Laufs, wenn ein neuerer Lauf in der Gruppe ersetzt wurde (tools/deploy-veraltet.mjs).
     permissions: { contents: read, pages: write, id-token: write, actions: write }
     # Nur der Deploy ist serialisiert (18.11.2026, vorher der ganze Lauf). Pushes der Daten-App überspringt der `if` von `build`; ihr Lauf bekäme sonst die Gruppe und verdrängte einen wartenden Deploy.
-    # Ebenso ein workflow_run-Lauf nach nicht erfolgreichem Bestandsbau (16.10.2026: er verdrängte den push-Deploy und übersprang sich dann selbst).
     # Kein Lauf bricht einen laufenden Deploy ab, er wartet; ein neuerer wartender ersetzt den älteren (GitHub hält je Gruppe nur einen, der ältere endet `cancelled`: der neuere gewinnt).
     # Vorher brach jeder Merge den laufenden ab: 60 von ~290 Deploys in 7 Tagen, ein Live-Fix kam je Merge ~8 min später (26.10.2026).
     concurrency:
-      group: ${{ (github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]') && format('app-push-{0}', github.run_id) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && format('uebersprungen-{0}', github.run_id) || 'pages' }}
+      group: ${{ (github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]') && format('app-push-{0}', github.run_id) || 'pages' }}
       cancel-in-progress: false
     environment:
       name: github-pages
@@ -604,7 +583,7 @@ jobs:
     timeout-minutes: 10
     permissions: { contents: read, pages: write, id-token: write, actions: write }
     concurrency:
-      group: ${{ (github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]') && format('app-push-{0}', github.run_id) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && format('uebersprungen-{0}', github.run_id) || 'pages' }}
+      group: ${{ (github.event_name == 'push' && github.actor == 'anime-kalender-daten[bot]') && format('app-push-{0}', github.run_id) || 'pages' }}
       cancel-in-progress: false
     environment:
       name: github-pages

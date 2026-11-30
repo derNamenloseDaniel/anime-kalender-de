@@ -1,10 +1,10 @@
 /**
  * Warteschlange als Ursache sichtbar machen (27.11.2026, Dirigent-Nachtrag 7218441221): Am 27.11. hingen die Prüfer-Übernahme und die
- * Abnahme-Freigabe ab 12:33Z in der Actions-Warteschlange; ohne beide kommt die vom Ruleset verworfene Freigabe nicht zurück und PRs liegen.
+ * Abnahme-Freigabe (damals eigener Workflow, seit 30.11.2026 Job in „PR-Prüfer — Neustart bei Nachtrag“) ab 12:33Z in der Actions-Warteschlange; ohne beide kommt die vom Ruleset verworfene Freigabe nicht zurück und PRs liegen.
  * Ein Lauf dieser Workflows, der länger als QUEUE_MIN auf `queued` steht, ergibt eine Zeile der Wachphase.
  */
 export const QUEUE_MIN = 30
-export const FREIGABE_WORKFLOWS = new Set(['PR-Prüfer', 'PR-Prüfer — Neustart bei Nachtrag', 'Abnahme — Freigabe'])
+export const FREIGABE_WORKFLOWS = new Set(['PR-Prüfer', 'PR-Prüfer — Neustart bei Nachtrag'])
 const MAX_NENNUNGEN = 5
 
 /** Zeile `WARTESCHLANGE: PR-Prüfer #5162 abc (45 min), …` oder null; `ghFn(args)` liefert stdout. */

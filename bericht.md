@@ -50,3 +50,6 @@ Die Trefferzahl ist klein, weil nur Fool Night einen Abruf mit Tag in der Handda
 1. Zweite Quelle mit festem Datum als Beleg, sobald ein Bestandsfall auftaucht (anderer Verlag, `sagt` = Starttag, nicht `datumGeschaetzt`).
 2. Beim Eintragen eines Handbelegs für ein Netflix-/Disney+-Batch den Abruf am Starttag mit `gesehenAm` in `katalog-release-von-hand.yaml` erfassen: sonst bleibt das ≈ trotz belegtem Ton.
 3. `timeEstimated` mit einem Release-Feld ablösen (Messung aus `timeSighting`), eigener PR.
+
+## Nachbesserung (30.11.)
+PR **5515** angelegt. Die erste Abgabe scheiterte an der Patch-Notes-Pflicht; jetzt liegt ein Vorrats-Entwurf (`data/patchnotes/vorrat/belegte-starttage-ohne-ungefaehr-zeichen.yaml`) im Code-Zweig, `pr.md` trägt „Patch Notes: vertagt“. Lokal mit `bewerte()` aus `tools/check-patchnotes-pflicht.mjs` geprüft: ok.

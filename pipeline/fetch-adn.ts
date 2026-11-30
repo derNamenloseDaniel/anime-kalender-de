@@ -25,7 +25,7 @@ import { recordSource } from './lib/health.ts'
 import { episodeAus, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
-import { istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
+import { istFranzoesischeSeite, istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
 import { katalogMitFrist, type LeerZaehler } from './lib/adn-katalog-frist.ts'
 import { baueWarteschlange, fragWarteschlange, warteschlangeZeile } from './lib/adn-katalog-warteschlange.ts'
 import { listeNenntNeuesVde } from './lib/adn-laufend-archiv.ts'
@@ -204,6 +204,11 @@ async function frageSerie(showId: number): Promise<{ videos: AdnVideo[]; abbruch
     }
     const seite = ((await res.json()) as { videos?: AdnVideo[] }).videos ?? []
     videos.push(...seite)
+    // Einzelne Seiten kommen in der französischen Sicht; sie dürfen nicht mit deutschen Seiten ins Archiv (wie Abbruch behandeln).
+    if (istFranzoesischeSeite(seite)) {
+      warn(`ADN ${showId}: Seite ab offset ${offset} in französischer Sicht (Adressen ohne /de/).`)
+      return { videos, abbruch: 'franzoesisch' }
+    }
     if (seite.length < SEITE) break
     await sleep(700)
   }

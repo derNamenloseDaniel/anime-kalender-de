@@ -27,6 +27,27 @@ export function istFranzoesischeSicht(videos: MitSprachen[]): boolean {
   return alle.some((l) => FRANZ.includes(l)) && !alle.some((l) => DEUTSCH.includes(l))
 }
 
+/**
+ * Trägt auch nur ein Video eine Adresse ohne `/de/`? ADN liefert einzelne Seiten (je 100 Videos) in der französischen Sicht, während die
+ * übrigen Seiten derselben Serie deutsch sind; die Sprachkürzel bleiben dabei gemischt, `istFranzoesischeSicht` sieht das nicht
+ * (30.11.2026, Serie 561 One Piece: 300 von 1000 Videos im Archiv auf main, 200 von 918 im Wochenlauf).
+ */
+export function istFranzoesischeSeite(videos: { url?: string }[]): boolean {
+  return videos.some((v) => typeof v.url === 'string' && !v.url.includes('/de/'))
+}
+
+/** Kennungen aller Archive in `verzeichnis` mit mindestens einem Video ohne `/de/` in der Adresse. */
+export function archiveMitFranzoesischenSeiten(verzeichnis: string): string[] {
+  if (!existsSync(verzeichnis)) return []
+  const treffer: string[] = []
+  for (const datei of readdirSync(verzeichnis)) {
+    if (!datei.endsWith('.json.gz')) continue
+    const roh = JSON.parse(gunzipSync(readFileSync(`${verzeichnis}/${datei}`)).toString()) as { videos?: { url?: string }[] }
+    if (istFranzoesischeSeite(roh.videos ?? [])) treffer.push(datei.replace('.json.gz', ''))
+  }
+  return treffer
+}
+
 /** Kennungen aller Archive in `verzeichnis`, die nur französische Kürzel tragen. */
 export function franzoesischeArchive(verzeichnis: string): string[] {
   if (!existsSync(verzeichnis)) return []
@@ -46,10 +67,10 @@ export const verworfen: number[] = []
 export const gefragt: number[] = []
 
 /** Prüft eine Antwort am Abruf: französische Sicht wird gezählt und gemeldet (true), nichts davon darf weiterverarbeitet werden. */
-export function verwirfFranzoesische(showId: number, videos: MitSprachen[]): boolean {
-  if (!istFranzoesischeSicht(videos)) return false
+export function verwirfFranzoesische(showId: number, videos: (MitSprachen & { url?: string })[]): boolean {
+  if (!istFranzoesischeSicht(videos) && !istFranzoesischeSeite(videos)) return false
   verworfen.push(showId)
-  console.warn(`⚠  ADN ${showId}: Antwort trägt nur französische Sprachkürzel (vostf/vf) — verworfen, alter Stand bleibt.`)
+  console.warn(`⚠  ADN ${showId}: Antwort trägt französische Sprachkürzel (vostf/vf) oder Adressen ohne /de/ — verworfen, alter Stand bleibt.`)
   return true
 }
 

@@ -88,6 +88,9 @@ function seite({ vermerk, zaehlungOhneSuche = true, standMitSuche = true }) {
     schneide(q, 'async function briefkastenHolen('),
     schneide(q, 'function suchErledigtFrisch('),
     schneide(q, 'function vermerkVerwerfen('),
+    schneide(q, 'function gemeldetNachWorkerStand('),
+    schneide(q, 'function gemeldetNachErwartung('),
+    schneide(q, 'function gemeldetNachBriefkastenSuchen('),
     schneide(q, 'function istGemeldet('),
   ].join('\n')
   vm.runInContext(code, k)

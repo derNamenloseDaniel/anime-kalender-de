@@ -5085,6 +5085,121 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
   }
 
+  /** Prüfliste-Suche: der Worker-Stand entscheidet; `undefined` = hier nicht zuständig. */
+  function gemeldetNachWorkerStand(url) {
+    /*
+      **Für eine Suche der Prüfliste entscheidet der Worker-Stand — wie bei den Titelseiten.**
+
+      Daniel am 15.09.2026, mit zwei Bildern: Statusanzeige „Amazon 11 offen ·
+      8 Titel · 3 Suchen", die Erweiterung „8 Prime-Titel · 2 Suchen offen".
+      Am 14.09.2026 war nur `fertig()` auf `?stand=1` umgestellt worden, die
+      Suchen rechneten weiter mit Meldungen aller Zeiten. Die neue Ausgaben-Suche
+      für „Bungo Stray Dogs" trägt dieselbe Adresse wie eine Suche, die Wochen
+      vorher gemeldet worden war, und galt deshalb als erledigt.
+
+      Nur für Adressen der Prüfliste: Eine Weitersuche („Kürzer suchen") steht
+      nicht im Stand und darf daraus nicht „gemeldet" ableiten. Eine
+      angekreuzte Erwartung bleibt, was sie ist: Erst alle Ausgaben machen den
+      Auftrag fertig.
+    */
+    if (standZiele && suchliste?.[url]) {
+      if (standZiele.has(url) && !frischGemeldet.has(url) && !globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return false
+      const erwartetStand = erwartungZu(url)
+      if (erwartetStand && briefkastenSeiten) {
+        return erwartetStand.every((k) => briefkastenSeiten.has(String(k)))
+      }
+      return true
+    }
+    return undefined
+  }
+
+  /** Angekreuzte Erwartung und Adressen des Briefkastens; `undefined` = hier nicht zuständig. */
+  function gemeldetNachErwartung(url) {
+    /*
+      **Eine Suchadresse kann der Briefkasten gar nicht kennen.**
+
+      Für Titelseiten ist er die einzige Quelle, und das bleibt so — dort
+      entscheidet er auch gegen einen lokalen Vermerk (28.08.2026).
+
+      Eine Suchadresse landet dort aber nur in einem einzigen Fall: wenn
+      „nicht bei Prime" gemeldet wurde. Wer den Treffer **findet**, meldet
+      unter der Titeladresse — und die Suchadresse bleibt dem Worker
+      unbekannt. `suchAbhaken()` trug sie hilfsweise in die geholte Liste
+      ein, und der nächste Abruf warf sie sofort wieder hinaus.
+
+      Sichtbar wurde das an „Jormungand: Perfect Order": gemeldet, Knopf auf
+      „alles gemeldet", und der Sucheintrag stand weiter in der Liste.
+
+      Deshalb gilt hier beides. Das ist keine Rückkehr zum alten Zustand,
+      sondern die Trennung, die vorher fehlte: Der Briefkasten entscheidet,
+      wo er etwas wissen kann.
+    */
+    /*
+      **Die Erwartung steht vor allem anderen — auch vor dem Briefkasten.**
+
+      Dieser Zweig hier fragte zuerst: Steht die Adresse unter den je gemeldeten?
+      Bei einem Suchauftrag steht sie dort, sobald **eine** Ausgabe gemeldet ist —
+      und damit galt der Auftrag als fertig, obwohl die zweite noch offen war.
+
+      Belegt am 02.09.2026 im Diagnosebericht, nach drei Vermutungen:
+
+          erwartet     B0BYY9NN5D:offen · B0B8TN9LSJ:gemeldet
+          istGemeldet  true          <- falsch
+
+      Wo ein Mensch angekreuzt hat, was zusammengehört, entscheidet das — und
+      sonst nichts.
+    */
+    const erwartetVorab = erwartungZu(url)
+    if (erwartetVorab && briefkastenSeiten) {
+      return erwartetVorab.every((k) => briefkastenSeiten.has(String(k)))
+    }
+    if (briefkastenAdressen?.has(url)) return true
+    return undefined
+  }
+
+  /** Hat der Briefkasten die Suchen geholt, entscheidet er; `undefined` = noch nicht geholt. */
+  function gemeldetNachBriefkastenSuchen(url) {
+    /*
+      **Auch für eine Suchadresse entscheidet jetzt der Briefkasten.**
+
+      Seit dem 02.09.2026 trägt jede Meldung die Suchadresse mit, unter der ihr
+      Auftrag stand (`suchUrl`, Migration 025). Damit ist die Lücke zu, wegen
+      der es hier überhaupt einen lokalen Zweig gab: Wird eine Meldung
+      verworfen, verschwindet sie aus **beiden** Listen, und der Auftrag steht
+      wieder offen — ohne Konsolenbefehl.
+
+      Daniels Regel vom 28.08.2026: „gemeldet/nicht gemeldet sollte ebenfalls
+      synchron remote abgeglichen werden, kein lokales zurücksetzen only, kein
+      localstorage dafür … single source of truth."
+    */
+    /*
+      **Hat der Briefkasten geantwortet, entscheidet er allein — auch gegen
+      den lokalen Vermerk.**
+
+      Bis 4.16.6 stand hier `|| suchErledigtFrisch(url)`, und damit war der
+      Vermerk nicht mehr Überbrückung, sondern zweite Wahrheit: Wer eine
+      Meldung serverseitig verwarf, um einen Titel noch einmal prüfen zu
+      lassen, sah den Eintrag in Daniels Browser trotzdem nicht wieder — es
+      brauchte einen Konsolenbefehl bei ihm.
+
+      Daniel am 09.09.2026: „mach das die prüfliste synchron ist … sodass du
+      einträge beliebig zur prüfung geben kannst, ich will keine console
+      commands bei mir lokal ausführen." Und schon am 28.08.2026: „single
+      source of truth."
+
+      Der Vermerk wird dabei **aufgeräumt**, nicht nur übergangen — sonst
+      bliebe er liegen und entschiede beim nächsten Start wieder mit, solange
+      der Briefkasten noch schweigt.
+    */
+    if (briefkastenSuchen) {
+      const gefuehrt = briefkastenSuchen.has(url)
+      if (!gefuehrt && globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return true // frischer Vermerk bleibt
+      if (!gefuehrt && suchErledigt[url]) vermerkVerwerfen(url)
+      return gefuehrt
+    }
+    return undefined
+  }
+
   function istGemeldet(url) {
     /*
       **Als Funktionsdeklaration, und der Rumpf in try.**
@@ -5099,106 +5214,12 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       die richtige Antwort — nicht gemeldet, also offen.
     */
     try {
-      /*
-        **Eine Suchadresse kann der Briefkasten gar nicht kennen.**
-
-        Für Titelseiten ist er die einzige Quelle, und das bleibt so — dort
-        entscheidet er auch gegen einen lokalen Vermerk (28.08.2026).
-
-        Eine Suchadresse landet dort aber nur in einem einzigen Fall: wenn
-        „nicht bei Prime" gemeldet wurde. Wer den Treffer **findet**, meldet
-        unter der Titeladresse — und die Suchadresse bleibt dem Worker
-        unbekannt. `suchAbhaken()` trug sie hilfsweise in die geholte Liste
-        ein, und der nächste Abruf warf sie sofort wieder hinaus.
-
-        Sichtbar wurde das an „Jormungand: Perfect Order": gemeldet, Knopf auf
-        „alles gemeldet", und der Sucheintrag stand weiter in der Liste.
-
-        Deshalb gilt hier beides. Das ist keine Rückkehr zum alten Zustand,
-        sondern die Trennung, die vorher fehlte: Der Briefkasten entscheidet,
-        wo er etwas wissen kann.
-      */
-      /*
-        **Die Erwartung steht vor allem anderen — auch vor dem Briefkasten.**
-
-        Dieser Zweig hier fragte zuerst: Steht die Adresse unter den je gemeldeten?
-        Bei einem Suchauftrag steht sie dort, sobald **eine** Ausgabe gemeldet ist —
-        und damit galt der Auftrag als fertig, obwohl die zweite noch offen war.
-
-        Belegt am 02.09.2026 im Diagnosebericht, nach drei Vermutungen:
-
-            erwartet     B0BYY9NN5D:offen · B0B8TN9LSJ:gemeldet
-            istGemeldet  true          <- falsch
-
-        Wo ein Mensch angekreuzt hat, was zusammengehört, entscheidet das — und
-        sonst nichts.
-      */
-      /*
-        **Für eine Suche der Prüfliste entscheidet der Worker-Stand — wie bei den Titelseiten.**
-
-        Daniel am 15.09.2026, mit zwei Bildern: Statusanzeige „Amazon 11 offen ·
-        8 Titel · 3 Suchen", die Erweiterung „8 Prime-Titel · 2 Suchen offen".
-        Am 14.09.2026 war nur `fertig()` auf `?stand=1` umgestellt worden, die
-        Suchen rechneten weiter mit Meldungen aller Zeiten. Die neue Ausgaben-Suche
-        für „Bungo Stray Dogs" trägt dieselbe Adresse wie eine Suche, die Wochen
-        vorher gemeldet worden war, und galt deshalb als erledigt.
-
-        Nur für Adressen der Prüfliste: Eine Weitersuche („Kürzer suchen") steht
-        nicht im Stand und darf daraus nicht „gemeldet" ableiten. Eine
-        angekreuzte Erwartung bleibt, was sie ist: Erst alle Ausgaben machen den
-        Auftrag fertig.
-      */
-      if (standZiele && suchliste?.[url]) {
-        if (standZiele.has(url) && !frischGemeldet.has(url) && !globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return false
-        const erwartetStand = erwartungZu(url)
-        if (erwartetStand && briefkastenSeiten) {
-          return erwartetStand.every((k) => briefkastenSeiten.has(String(k)))
-        }
-        return true
-      }
-      const erwartetVorab = erwartungZu(url)
-      if (erwartetVorab && briefkastenSeiten) {
-        return erwartetVorab.every((k) => briefkastenSeiten.has(String(k)))
-      }
-      if (briefkastenAdressen?.has(url)) return true
-      /*
-        **Auch für eine Suchadresse entscheidet jetzt der Briefkasten.**
-
-        Seit dem 02.09.2026 trägt jede Meldung die Suchadresse mit, unter der ihr
-        Auftrag stand (`suchUrl`, Migration 025). Damit ist die Lücke zu, wegen
-        der es hier überhaupt einen lokalen Zweig gab: Wird eine Meldung
-        verworfen, verschwindet sie aus **beiden** Listen, und der Auftrag steht
-        wieder offen — ohne Konsolenbefehl.
-
-        Daniels Regel vom 28.08.2026: „gemeldet/nicht gemeldet sollte ebenfalls
-        synchron remote abgeglichen werden, kein lokales zurücksetzen only, kein
-        localstorage dafür … single source of truth."
-      */
-      /*
-        **Hat der Briefkasten geantwortet, entscheidet er allein — auch gegen
-        den lokalen Vermerk.**
-
-        Bis 4.16.6 stand hier `|| suchErledigtFrisch(url)`, und damit war der
-        Vermerk nicht mehr Überbrückung, sondern zweite Wahrheit: Wer eine
-        Meldung serverseitig verwarf, um einen Titel noch einmal prüfen zu
-        lassen, sah den Eintrag in Daniels Browser trotzdem nicht wieder — es
-        brauchte einen Konsolenbefehl bei ihm.
-
-        Daniel am 09.09.2026: „mach das die prüfliste synchron ist … sodass du
-        einträge beliebig zur prüfung geben kannst, ich will keine console
-        commands bei mir lokal ausführen." Und schon am 28.08.2026: „single
-        source of truth."
-
-        Der Vermerk wird dabei **aufgeräumt**, nicht nur übergangen — sonst
-        bliebe er liegen und entschiede beim nächsten Start wieder mit, solange
-        der Briefkasten noch schweigt.
-      */
-      if (briefkastenSuchen) {
-        const gefuehrt = briefkastenSuchen.has(url)
-        if (!gefuehrt && globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return true // frischer Vermerk bleibt
-        if (!gefuehrt && suchErledigt[url]) vermerkVerwerfen(url)
-        return gefuehrt
-      }
+      const nachStand = gemeldetNachWorkerStand(url)
+      if (nachStand !== undefined) return nachStand
+      const nachErwartung = gemeldetNachErwartung(url)
+      if (nachErwartung !== undefined) return nachErwartung
+      const nachSuchen = gemeldetNachBriefkastenSuchen(url)
+      if (nachSuchen !== undefined) return nachSuchen
       /*
         **Solange der Briefkasten schweigt, gilt der lokale Vermerk — befristet.**
 

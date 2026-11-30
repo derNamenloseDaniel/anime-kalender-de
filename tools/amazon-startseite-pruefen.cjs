@@ -16,7 +16,7 @@ const vm = require('node:vm')
 const DATEIEN = [
   'kontext', 'tageslimit', 'box', 'titel-bindung', 'melde-sperre', 'pruefstand-zeit', 'prime-titelseite', 'prime-durchgang-suche',
   'prime-stand-ziele', 'prime-fassungen', 'prime-stand', 'prime-such-bruecke', 'prime-region', 'prime-treffer-kopf',
-  'prime-meldung-koerper', 'prime-titel-abgleich', 'prime-listen-zeilen', 'amazon-knopf-zeichnen', 'amazon',
+  'prime-meldung-koerper', 'prime-titel-abgleich', 'prime-listen-zeilen', 'prime-seiten-lage', 'amazon-knopf-zeichnen', 'amazon',
 ]
 const quelle = DATEIEN.map((d) => readFileSync(`extension/${d}.js`, 'utf8')).join(String.fromCharCode(10))
 const liste = JSON.parse(

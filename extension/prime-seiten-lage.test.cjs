@@ -1,0 +1,79 @@
+/**
+ * `akPrimeSeitenLage` (prime-seiten-lage.js) und seine Naht in `seitenLage()` (amazon.js).
+ *
+ * Das Modul wird wirklich ausgeführt; `seitenLage()` wird aus amazon.js geschnitten und mit
+ * Attrappen für Seitentext, Quelltext, Region- und Folgenleser gespielt. Erwartete Werte stehen
+ * als Literale da (aus dem Stand vor der Auslagerung, Umbau-Vergleich alt gegen neu).
+ */
+const { readFileSync } = require('node:fs')
+const { resolve } = require('node:path')
+
+const fehler = []
+function pruefe(name, ok, gefunden) {
+  if (ok) return console.log(`  ✓ ${name}`)
+  fehler.push(name)
+  console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const kasten = {}
+new Function('globalThis', readFileSync(resolve(__dirname, 'prime-seiten-lage.js'), 'utf8'))(kasten)
+const lage = (sichtbar, html = '', region = null, folgen = 0) => kasten.akPrimeSeitenLage(sichtbar, html, region, folgen)
+
+console.log('Prime-Seitenlage: Sätze, Staffelzahl, Durchreichen\n')
+
+/* Sätze: sichtbarer Text und Quelltext sind verschiedene Quellen */
+pruefe('Suche ohne Treffer nur aus dem sichtbaren Text', lage('Keine Ergebnisse für X').keineErgebnisse === true && lage('', 'keine ergebnisse').keineErgebnisse === false)
+pruefe('Fehlerseite aus Text und Quelltext', lage('', 'Suchen Sie etwas?').fehlerseite === true && lage('Suchen Sie nichts').fehlerseite === false)
+pruefe('Region weg aus Quelltext, ue-Schreibweise', lage('', 'In deiner Region nicht mehr auf Prime Video verfuegbar').regionWeg === true && lage('Region').regionWeg === false)
+pruefe('„derzeit nicht verfügbar“ (Film) aus dem sichtbaren Text', lage('Dieses Video ist derzeit nicht verfügbar.').nichtAbrufbar === true && lage('Dieses Video ist verfügbar').nichtAbrufbar === false)
+pruefe('Störung aus dem Quelltext', lage('', 'Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten').stoerung === true && lage('Fehler').stoerung === false)
+pruefe('Folgen-Reiter nur als eigene Zeile', lage('a\nFolgen\nb').hatFolgenReiter === true && lage('Alle Folgen ansehen').hatFolgenReiter === false)
+pruefe('Laufzeit in beiden Schreibweisen, nicht „5 Min.x“', lage('1 Std. 26 Min.').hatLaufzeit === true && lage('97 Min.').hatLaufzeit === true && lage('5 Min.x').hatLaufzeit === false)
+
+/* Staffelzahl: sichtbarer Text vor Quelltext vor 1 */
+pruefe('Staffelzahl aus dem sichtbaren Text, Plural', lage('IMDb 8\n2 Staffeln\nStaffel 1', '9 Staffeln').staffelZahl === 2)
+pruefe('Staffelzahl Singular', lage('2007\n1 Staffel\n', '9 Staffeln').staffelZahl === 1)
+pruefe('Staffelzahl Rückfall auf den Quelltext', lage('nichts', '3 Staffeln').staffelZahl === 3)
+pruefe('Staffelzahl ohne Angabe: 1; Altersfeld „18“ ist keine Anzahl', lage('x\n18\nStaffel 1').staffelZahl === 1)
+
+/* Durchreichen: regionFolgen und folgenLautSeite kommen vom Aufrufer unverändert */
+const region = { 3: true }
+const l = lage('Folgen', '', region, 13)
+pruefe('regionFolgen und folgenLautSeite werden durchgereicht', l.regionFolgen === region && l.folgenLautSeite === 13)
+pruefe('Schlüsselreihenfolge unverändert', Object.keys(l).join(',') === 'keineErgebnisse,fehlerseite,regionWeg,nichtAbrufbar,stoerung,hatFolgenReiter,staffelZahl,regionFolgen,folgenLautSeite,hatLaufzeit', Object.keys(l))
+
+/* Naht: seitenLage() aus amazon.js */
+const q = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const von = q.indexOf('  let lage = null')
+const bis = q.indexOf('\n  }\n', q.indexOf('function seitenLage()')) + 5
+pruefe('seitenLage() ist im Quelltext auffindbar', von > 0 && bis > von)
+if (von > 0 && bis > von) {
+  const aufrufe = []
+  let sichtbar = 'Folgen\n3 Staffeln'
+  const bauen = new Function(
+    'seitenHtml', 'regionFolgenAusDom', 'folgenAusText', 'document', 'globalThis',
+    `let htmlGelesenAm = 0\n${q.slice(von, bis)}\nreturn { seitenLage, zeit: (n) => { htmlGelesenAm = n } }`,
+  )
+  const r = bauen(
+    () => (aufrufe.push('html'), '<q>'),
+    () => (aufrufe.push('region'), { 5: true }),
+    (s) => (aufrufe.push('folgen:' + s), 42),
+    { get body() { return { innerText: sichtbar } } },
+    kasten,
+  )
+  r.zeit(1)
+  const a = r.seitenLage()
+  pruefe('Naht: Text, Region und Folgenzahl kommen an', a.staffelZahl === 3 && a.hatFolgenReiter === true && a.regionFolgen[5] === true && a.folgenLautSeite === 42, a)
+  pruefe('Naht: Folgenleser bekommt den sichtbaren Text', aufrufe.includes('folgen:Folgen\n3 Staffeln'), aufrufe)
+  pruefe('Naht: gleicher Zeitstempel gibt dasselbe Objekt ohne Neulesen', r.seitenLage() === a && aufrufe.filter((x) => x === 'region').length === 1)
+  r.zeit(2)
+  sichtbar = 'Keine Ergebnisse'
+  const b = r.seitenLage()
+  pruefe('Naht: neuer Zeitstempel liest neu', b !== a && b.keineErgebnisse === true && b.staffelZahl === 1)
+}
+
+if (fehler.length) {
+  console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)
+  process.exit(1)
+}
+console.log('\nAlle Zusicherungen halten.')

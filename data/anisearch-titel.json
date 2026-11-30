@@ -4781,7 +4781,7 @@
       "Yes! PreCure 5 the Movie: Great Miraculous Adventure in the Mirror Kingdom!"
     ],
     "anisearchId": 5834,
-    "fetchedAt": "2026-09-27T13:21:01.697Z",
+    "fetchedAt": "2026-11-30T13:44:36.220Z",
     "stand": 3
   },
   "3057": {
@@ -5278,7 +5278,7 @@
       "Yes! Pretty Cure 5 Go Go!"
     ],
     "anisearchId": 4536,
-    "fetchedAt": "2026-09-27T13:14:33.080Z",
+    "fetchedAt": "2026-11-30T13:44:22.168Z",
     "stand": 3
   },
   "3727": {
@@ -5589,7 +5589,7 @@
       "Pretty Cure Splash Star Tic-Tac Crisis Hanging by a Thin Thread!"
     ],
     "anisearchId": 3964,
-    "fetchedAt": "2026-09-27T13:26:55.860Z",
+    "fetchedAt": "2026-11-30T13:44:43.252Z",
     "stand": 3
   },
   "4130": {
@@ -5923,7 +5923,7 @@
       "Yes! Precure 5 GOGO! Happy Birthday in the Land of Sweets"
     ],
     "anisearchId": 4915,
-    "fetchedAt": "2026-09-27T13:15:56.378Z",
+    "fetchedAt": "2026-11-30T13:44:29.193Z",
     "stand": 3
   },
   "4705": {
@@ -6479,7 +6479,7 @@
       "Pretty Cure Season 06"
     ],
     "anisearchId": 1895,
-    "fetchedAt": "2026-09-27T13:09:20.460Z",
+    "fetchedAt": "2026-11-30T13:44:08.084Z",
     "stand": 3
   },
   "5688": {
@@ -6957,7 +6957,7 @@
       "Pretty Cure Movie 6"
     ],
     "anisearchId": 5560,
-    "fetchedAt": "2026-09-27T13:10:16.110Z",
+    "fetchedAt": "2026-11-30T13:44:15.122Z",
     "stand": 3
   },
   "6555": {
@@ -7625,7 +7625,7 @@
       "Pretty Cure Season 07"
     ],
     "anisearchId": 5852,
-    "fetchedAt": "2026-09-27T13:04:08.428Z",
+    "fetchedAt": "2026-11-30T13:43:54.024Z",
     "stand": 3
   },
   "7651": {
@@ -8882,7 +8882,7 @@
       "Pretty Cure Movie 7"
     ],
     "anisearchId": 6163,
-    "fetchedAt": "2026-09-27T13:06:54.755Z",
+    "fetchedAt": "2026-11-30T13:44:01.057Z",
     "stand": 3
   },
   "9348": {
@@ -9083,7 +9083,7 @@
       "Suite Pretty Cure"
     ],
     "anisearchId": 6613,
-    "fetchedAt": "2026-09-27T12:59:37.889Z",
+    "fetchedAt": "2026-11-30T13:43:39.934Z",
     "stand": 3
   },
   "9911": {
@@ -9636,7 +9636,7 @@
       "Suite PreCure: Take It Back! The Miraculous Melody That Connects Hearts!"
     ],
     "anisearchId": 7163,
-    "fetchedAt": "2026-09-27T13:01:49.666Z",
+    "fetchedAt": "2026-11-30T13:43:46.989Z",
     "stand": 3
   },
   "10870": {
@@ -10807,14 +10807,13 @@
   "16385": {
     "titel": "Dog Days Season 3",
     "quelle": "ueberschrift",
-    "englisch": "Dog Days Season 3",
     "synonyme": [
       "DD3",
       "Dog Days 3",
       "Dog Days Double Dash"
     ],
     "anisearchId": 8199,
-    "fetchedAt": "2026-09-27T18:42:41.811Z",
+    "fetchedAt": "2026-11-30T14:14:29.249Z",
     "stand": 3
   },
   "16442": {
@@ -11924,7 +11923,7 @@
       "Pretty Cure Season 11"
     ],
     "anisearchId": 9286,
-    "fetchedAt": "2026-09-27T12:44:57.168Z",
+    "fetchedAt": "2026-11-30T13:43:18.805Z",
     "stand": 3
   },
   "20578": {
@@ -12242,12 +12241,11 @@
   "20744": {
     "titel": "Gourmet Girl Graffiti",
     "quelle": "ueberschrift",
-    "englisch": "Gourmet Girl Graffiti",
     "synonyme": [
       "Happy Cooking Graffiti"
     ],
     "anisearchId": 9688,
-    "fetchedAt": "2026-09-27T18:43:44.169Z",
+    "fetchedAt": "2026-11-30T14:14:36.279Z",
     "stand": 3
   },
   "20746": {
@@ -12273,12 +12271,11 @@
   "20753": {
     "titel": "Garo: The Animation",
     "quelle": "ueberschrift",
-    "englisch": "Garo: The Animation",
     "synonyme": [
       "Garo Project"
     ],
     "anisearchId": 9764,
-    "fetchedAt": "2026-10-26T05:12:21.312Z",
+    "fetchedAt": "2026-11-30T13:43:25.853Z",
     "stand": 3
   },
   "20756": {
@@ -12295,9 +12292,8 @@
   "20758": {
     "titel": "Unlimited Fafnir",
     "quelle": "ueberschrift",
-    "englisch": "Unlimited Fafnir",
     "anisearchId": 9900,
-    "fetchedAt": "2026-09-27T18:43:58.011Z",
+    "fetchedAt": "2026-11-30T14:14:43.313Z",
     "stand": 3
   },
   "20760": {
@@ -12424,9 +12420,8 @@
   "20814": {
     "titel": "Re-Kan!",
     "quelle": "ueberschrift",
-    "englisch": "Re-Kan!",
     "anisearchId": 9761,
-    "fetchedAt": "2026-09-27T18:44:32.623Z",
+    "fetchedAt": "2026-11-30T14:14:50.344Z",
     "stand": 3
   },
   "20817": {
@@ -12456,7 +12451,7 @@
       "Magical Girl Lyrical Nanoha ViVid"
     ],
     "anisearchId": 9781,
-    "fetchedAt": "2026-09-27T18:44:46.468Z",
+    "fetchedAt": "2026-11-30T14:14:57.374Z",
     "stand": 3
   },
   "20823": {
@@ -12488,9 +12483,8 @@
   "20843": {
     "titel": "Show by Rock!!",
     "quelle": "ueberschrift",
-    "englisch": "Show by Rock!!",
     "anisearchId": 9850,
-    "fetchedAt": "2026-09-27T18:45:00.323Z",
+    "fetchedAt": "2026-11-30T14:15:04.427Z",
     "stand": 3
   },
   "20847": {
@@ -12513,7 +12507,7 @@
       "Tantei Opera Milky Holmes TD"
     ],
     "anisearchId": 9871,
-    "fetchedAt": "2026-09-27T18:45:07.255Z",
+    "fetchedAt": "2026-11-30T14:15:11.447Z",
     "stand": 3
   },
   "20854": {
@@ -12800,9 +12794,8 @@
   "20951": {
     "titel": "Castle Town Dandelion",
     "quelle": "ueberschrift",
-    "englisch": "Castle Town Dandelion",
     "anisearchId": 9965,
-    "fetchedAt": "2026-09-27T18:46:02.756Z",
+    "fetchedAt": "2026-11-30T14:15:18.486Z",
     "stand": 3
   },
   "20953": {
@@ -12829,12 +12822,11 @@
   "20972": {
     "titel": "Showa Genroku Rakugo Shinju",
     "quelle": "ueberschrift",
-    "englisch": "Showa Genroku Rakugo Shinju",
     "synonyme": [
       "Showa and Genroku Era Lover’s Suicide Through Rakugo"
     ],
     "anisearchId": 10094,
-    "fetchedAt": "2026-09-27T18:26:59.379Z",
+    "fetchedAt": "2026-11-30T13:58:33.226Z",
     "stand": 3
   },
   "20979": {
@@ -12912,12 +12904,11 @@
   "20998": {
     "titel": "Robot Girls Z Plus",
     "quelle": "ueberschrift",
-    "englisch": "Robot Girls Z Plus",
     "synonyme": [
       "Robot Girls Z+"
     ],
     "anisearchId": 10056,
-    "fetchedAt": "2026-09-27T18:46:58.181Z",
+    "fetchedAt": "2026-11-30T14:15:25.510Z",
     "stand": 3
   },
   "21001": {
@@ -12978,12 +12969,11 @@
   "21009": {
     "titel": "Seiyu’s Life!",
     "quelle": "ueberschrift",
-    "englisch": "Seiyu’s Life!",
     "synonyme": [
       "This Is a Voice Actor"
     ],
     "anisearchId": 10112,
-    "fetchedAt": "2026-09-27T18:47:12.064Z",
+    "fetchedAt": "2026-11-30T14:15:32.544Z",
     "stand": 3
   },
   "21010": {
@@ -13040,7 +13030,7 @@
     "titel": "Battle Spirits: Burning Soul",
     "quelle": "ueberschrift",
     "anisearchId": 10118,
-    "fetchedAt": "2026-09-27T18:47:25.919Z",
+    "fetchedAt": "2026-11-30T14:15:39.568Z",
     "stand": 3
   },
   "21021": {
@@ -13100,24 +13090,22 @@
   "21033": {
     "titel": "Actually, I Am...",
     "quelle": "ueberschrift",
-    "englisch": "Actually, I Am...",
     "synonyme": [
       "My Monster Secret"
     ],
     "anisearchId": 10176,
-    "fetchedAt": "2026-09-27T18:47:39.801Z",
+    "fetchedAt": "2026-11-30T14:15:46.609Z",
     "stand": 3
   },
   "21034": {
     "titel": "Is the Order a Rabbit?? Season 2",
     "quelle": "ueberschrift",
-    "englisch": "Is the Order a Rabbit?? Season 2",
     "synonyme": [
       "Gochiusa 2",
       "Gochuumon wa Usagi desu ka? Season 2"
     ],
     "anisearchId": 10175,
-    "fetchedAt": "2026-09-27T18:47:46.742Z",
+    "fetchedAt": "2026-11-30T14:15:53.641Z",
     "stand": 3
   },
   "21038": {
@@ -13146,20 +13134,18 @@
   "21045": {
     "titel": "Dance with Devils",
     "quelle": "ueberschrift",
-    "englisch": "Dance with Devils",
     "synonyme": [
       "DwD"
     ],
     "anisearchId": 10192,
-    "fetchedAt": "2026-09-27T18:48:00.626Z",
+    "fetchedAt": "2026-11-30T14:16:00.680Z",
     "stand": 3
   },
   "21050": {
     "titel": "Momokuri",
     "quelle": "ueberschrift",
-    "englisch": "Momokuri",
     "anisearchId": 10214,
-    "fetchedAt": "2026-09-27T18:27:13.226Z",
+    "fetchedAt": "2026-11-30T13:58:40.265Z",
     "stand": 3
   },
   "21051": {
@@ -13177,7 +13163,7 @@
     "titel": "Super Short Comics",
     "quelle": "ueberschrift",
     "anisearchId": 10213,
-    "fetchedAt": "2026-09-27T18:48:07.560Z",
+    "fetchedAt": "2026-11-30T14:16:07.701Z",
     "stand": 3
   },
   "21053": {
@@ -13225,9 +13211,8 @@
   "21086": {
     "titel": "Venus Project: Climax",
     "quelle": "ueberschrift",
-    "englisch": "Venus Project: Climax",
     "anisearchId": 10256,
-    "fetchedAt": "2026-09-27T18:48:21.429Z",
+    "fetchedAt": "2026-11-30T14:16:14.724Z",
     "stand": 3
   },
   "21088": {
@@ -13307,22 +13292,20 @@
   "21115": {
     "titel": "Aquarion Logos",
     "quelle": "ueberschrift",
-    "englisch": "Aquarion Logos",
     "anisearchId": 10319,
-    "fetchedAt": "2026-09-27T18:48:49.180Z",
+    "fetchedAt": "2026-11-30T14:16:21.747Z",
     "stand": 3
   },
   "21118": {
     "titel": "Starmyu",
     "quelle": "ueberschrift",
-    "englisch": "Starmyu",
     "synonyme": [
       "High School Star Musical",
       "Koukou Hoshi Kageki",
       "Starmu"
     ],
     "anisearchId": 10300,
-    "fetchedAt": "2026-09-27T18:48:56.080Z",
+    "fetchedAt": "2026-11-30T14:16:28.783Z",
     "stand": 3
   },
   "21121": {
@@ -13333,7 +13316,7 @@
       "Pretty Cure Movie 11"
     ],
     "anisearchId": 9755,
-    "fetchedAt": "2026-09-27T12:47:29.720Z",
+    "fetchedAt": "2026-11-30T13:43:32.881Z",
     "stand": 3
   },
   "21122": {
@@ -13371,7 +13354,7 @@
     "titel": "Jewelpet: Magical Change",
     "quelle": "ueberschrift",
     "anisearchId": 10225,
-    "fetchedAt": "2026-09-27T18:49:03.020Z",
+    "fetchedAt": "2026-11-30T14:16:35.809Z",
     "stand": 3
   },
   "21137": {
@@ -13388,9 +13371,8 @@
   "21157": {
     "titel": "Future Card Buddyfight Hundred",
     "quelle": "ueberschrift",
-    "englisch": "Future Card Buddyfight Hundred",
     "anisearchId": 10228,
-    "fetchedAt": "2026-09-27T18:49:09.924Z",
+    "fetchedAt": "2026-11-30T14:16:42.836Z",
     "stand": 3
   },
   "21171": {
@@ -13413,7 +13395,7 @@
     "titel": "Kare Baka: Wagahai no Kare wa Baka de R",
     "quelle": "ueberschrift",
     "anisearchId": 10408,
-    "fetchedAt": "2026-09-27T18:49:16.857Z",
+    "fetchedAt": "2026-11-30T14:16:49.867Z",
     "stand": 3
   },
   "21184": {
@@ -13427,12 +13409,11 @@
   "21185": {
     "titel": "Dokuro",
     "quelle": "ueberschrift",
-    "englisch": "Dokuro",
     "synonyme": [
       "Dokuro the Ghost"
     ],
     "anisearchId": 10211,
-    "fetchedAt": "2026-09-27T18:49:23.751Z",
+    "fetchedAt": "2026-11-30T14:16:56.888Z",
     "stand": 3
   },
   "21186": {
@@ -13459,13 +13440,12 @@
   "21189": {
     "titel": "Rampo Kitan: Game of Laplace",
     "quelle": "ueberschrift",
-    "englisch": "Rampo Kitan: Game of Laplace",
     "synonyme": [
       "Mysterious Stories of Ranpo: Game of Laplace",
       "Rampo Kitan"
     ],
     "anisearchId": 10016,
-    "fetchedAt": "2026-09-27T18:49:30.671Z",
+    "fetchedAt": "2026-11-30T14:17:03.939Z",
     "stand": 3
   },
   "21197": {
@@ -13511,9 +13491,8 @@
   "21213": {
     "titel": "Haruchika: Haruta &amp; Chika",
     "quelle": "ueberschrift",
-    "englisch": "Haruchika: Haruta & Chika",
     "anisearchId": 10493,
-    "fetchedAt": "2026-09-27T18:27:48.129Z",
+    "fetchedAt": "2026-11-30T13:58:47.304Z",
     "stand": 3
   },
   "21218": {
@@ -13561,7 +13540,7 @@
       "God Apprentices: Secretive Cocotama"
     ],
     "anisearchId": 10719,
-    "fetchedAt": "2026-09-27T18:49:44.484Z",
+    "fetchedAt": "2026-11-30T14:17:10.971Z",
     "stand": 3
   },
   "21238": {
@@ -13590,17 +13569,15 @@
   "21242": {
     "titel": "First Love Monster",
     "quelle": "ueberschrift",
-    "englisch": "First Love Monster",
     "anisearchId": 10512,
-    "fetchedAt": "2026-09-27T18:28:08.921Z",
+    "fetchedAt": "2026-11-30T13:58:54.335Z",
     "stand": 3
   },
   "21250": {
     "titel": "ClassicaLoid",
     "quelle": "ueberschrift",
-    "englisch": "ClassicaLoid",
     "anisearchId": 10534,
-    "fetchedAt": "2026-09-27T18:28:15.844Z",
+    "fetchedAt": "2026-11-30T13:59:01.359Z",
     "stand": 3
   },
   "21252": {
@@ -13625,12 +13602,11 @@
   "21260": {
     "titel": "Utano Prince Sama: LS",
     "quelle": "ueberschrift",
-    "englisch": "Utano Prince Sama: LS",
     "synonyme": [
       "Utano☆Princesama Legend Star"
     ],
     "anisearchId": 10834,
-    "fetchedAt": "2026-09-27T18:28:22.756Z",
+    "fetchedAt": "2026-11-30T13:59:08.399Z",
     "stand": 3
   },
   "21261": {
@@ -13714,12 +13690,11 @@
   "21286": {
     "titel": "The File of Young Kindaichi Returns Season 2",
     "quelle": "ueberschrift",
-    "englisch": "The File of Young Kindaichi Returns Season 2",
     "synonyme": [
       "Kindaichi Shounen no Jikenbo R 2nd Season"
     ],
     "anisearchId": 10661,
-    "fetchedAt": "2026-09-27T18:50:12.128Z",
+    "fetchedAt": "2026-11-30T14:17:18.002Z",
     "stand": 3
   },
   "21287": {
@@ -13920,12 +13895,11 @@
   "21321": {
     "titel": "Shonen Maid",
     "quelle": "ueberschrift",
-    "englisch": "Shonen Maid",
     "synonyme": [
       "Boy Maid"
     ],
     "anisearchId": 10728,
-    "fetchedAt": "2026-09-27T18:28:57.392Z",
+    "fetchedAt": "2026-11-30T13:59:15.428Z",
     "stand": 3
   },
   "21322": {
@@ -13956,9 +13930,8 @@
   "21330": {
     "titel": "Prince of Stride: Alternative",
     "quelle": "ueberschrift",
-    "englisch": "Prince of Stride: Alternative",
     "anisearchId": 10726,
-    "fetchedAt": "2026-09-27T18:29:04.335Z",
+    "fetchedAt": "2026-11-30T13:59:22.482Z",
     "stand": 3
   },
   "21331": {
@@ -13979,49 +13952,43 @@
   "21334": {
     "titel": "Three Leaves, Three Colors",
     "quelle": "ueberschrift",
-    "englisch": "Three Leaves, Three Colors",
     "anisearchId": 10737,
-    "fetchedAt": "2026-09-27T18:29:11.271Z",
+    "fetchedAt": "2026-11-30T13:59:29.513Z",
     "stand": 3
   },
   "21342": {
     "titel": "Brave Beats",
     "quelle": "ueberschrift",
-    "englisch": "Brave Beats",
     "anisearchId": 10733,
-    "fetchedAt": "2026-09-27T18:50:32.887Z",
+    "fetchedAt": "2026-11-30T14:17:25.035Z",
     "stand": 3
   },
   "21345": {
     "titel": "Cardfight!! Vanguard G GIRS Crisis",
     "quelle": "ueberschrift",
-    "englisch": "Cardfight!! Vanguard G GIRS Crisis",
     "anisearchId": 10763,
-    "fetchedAt": "2026-09-27T18:50:39.812Z",
+    "fetchedAt": "2026-11-30T14:17:32.065Z",
     "stand": 3
   },
   "21347": {
     "titel": "Peeping Life TV Season 1??",
     "quelle": "ueberschrift",
-    "englisch": "Peeping Life TV Season 1??",
     "anisearchId": 10786,
-    "fetchedAt": "2026-09-27T18:50:46.739Z",
+    "fetchedAt": "2026-11-30T14:17:39.082Z",
     "stand": 3
   },
   "21349": {
     "titel": "All Out!",
     "quelle": "ueberschrift",
-    "englisch": "All Out!",
     "anisearchId": 10741,
-    "fetchedAt": "2026-09-27T18:29:18.206Z",
+    "fetchedAt": "2026-11-30T13:59:36.562Z",
     "stand": 3
   },
   "21357": {
     "titel": "RIN-NE 2",
     "quelle": "ueberschrift",
-    "englisch": "RIN-NE 2",
     "anisearchId": 10750,
-    "fetchedAt": "2026-09-27T18:29:25.125Z",
+    "fetchedAt": "2026-11-30T13:59:43.582Z",
     "stand": 3
   },
   "21360": {
@@ -14048,9 +14015,8 @@
   "21363": {
     "titel": "Monster Hunter Stories: Ride On",
     "quelle": "ueberschrift",
-    "englisch": "Monster Hunter Stories: Ride On",
     "anisearchId": 10769,
-    "fetchedAt": "2026-09-27T18:29:45.935Z",
+    "fetchedAt": "2026-11-30T13:59:50.620Z",
     "stand": 3
   },
   "21366": {
@@ -14099,7 +14065,7 @@
     "titel": "Osiris no Tenbin",
     "quelle": "ueberschrift",
     "anisearchId": 10598,
-    "fetchedAt": "2026-09-27T18:50:53.668Z",
+    "fetchedAt": "2026-11-30T14:17:46.132Z",
     "stand": 3
   },
   "21404": {
@@ -14116,9 +14082,8 @@
   "21406": {
     "titel": "Amanchu!",
     "quelle": "ueberschrift",
-    "englisch": "Amanchu!",
     "anisearchId": 10824,
-    "fetchedAt": "2026-09-27T18:30:06.744Z",
+    "fetchedAt": "2026-11-30T13:59:57.661Z",
     "stand": 3
   },
   "21407": {
@@ -14168,12 +14133,11 @@
   "21423": {
     "titel": "Kumamiko: Girl Meets Bear",
     "quelle": "ueberschrift",
-    "englisch": "Kumamiko: Girl Meets Bear",
     "synonyme": [
       "Kuma Miko: Girl Meets Bear"
     ],
     "anisearchId": 10833,
-    "fetchedAt": "2026-09-27T18:30:20.617Z",
+    "fetchedAt": "2026-11-30T14:00:04.730Z",
     "stand": 3
   },
   "21424": {
@@ -14258,14 +14222,13 @@
   "21444": {
     "titel": "Girls Beyond the Wasteland",
     "quelle": "ueberschrift",
-    "englisch": "Girls Beyond the Wasteland",
     "synonyme": [
       "Girls beyond the youth KOYA",
       "The girls who aim for the wildlands",
       "Shoujo-tachi wa Kouya wo Mezasu"
     ],
     "anisearchId": 10905,
-    "fetchedAt": "2026-09-27T18:30:41.404Z",
+    "fetchedAt": "2026-11-30T14:00:11.770Z",
     "stand": 3
   },
   "21445": {
@@ -14303,7 +14266,7 @@
     "titel": "Isobe Isobee Monogatari: Ukiyo wa Tsurai yo (2015)",
     "quelle": "ueberschrift",
     "anisearchId": 11361,
-    "fetchedAt": "2026-09-27T18:51:00.601Z",
+    "fetchedAt": "2026-11-30T14:17:53.154Z",
     "stand": 3
   },
   "21451": {
@@ -14341,13 +14304,12 @@
   "21457": {
     "titel": "This Art Club Has a Problem!",
     "quelle": "ueberschrift",
-    "englisch": "This Art Club Has a Problem!",
     "synonyme": [
       "Konobi",
       "There’s a Problem with This Art Club!"
     ],
     "anisearchId": 10915,
-    "fetchedAt": "2026-09-27T18:31:02.198Z",
+    "fetchedAt": "2026-11-30T14:00:18.812Z",
     "stand": 3
   },
   "21458": {
@@ -14391,9 +14353,8 @@
   "21471": {
     "titel": "BBK/BRNK",
     "quelle": "ueberschrift",
-    "englisch": "BBK/BRNK",
     "anisearchId": 10971,
-    "fetchedAt": "2026-09-27T18:31:09.131Z",
+    "fetchedAt": "2026-11-30T14:00:25.844Z",
     "stand": 3
   },
   "21474": {
@@ -14406,23 +14367,21 @@
   "21476": {
     "titel": "Show by Rock!!#",
     "quelle": "ueberschrift",
-    "englisch": "Show by Rock!!#",
     "synonyme": [
       "Show by Rock!! Season 2"
     ],
     "anisearchId": 11557,
-    "fetchedAt": "2026-09-27T18:31:16.048Z",
+    "fetchedAt": "2026-11-30T14:00:32.868Z",
     "stand": 3
   },
   "21482": {
     "titel": "Luck &amp; Logic",
     "quelle": "ueberschrift",
-    "englisch": "Luck & Logic",
     "synonyme": [
       "Luck and Logic"
     ],
     "anisearchId": 10944,
-    "fetchedAt": "2026-09-27T18:31:22.991Z",
+    "fetchedAt": "2026-11-30T14:00:39.910Z",
     "stand": 3
   },
   "21483": {
@@ -14470,9 +14429,8 @@
   "21495": {
     "titel": "Tanaka-kun is Always Listless",
     "quelle": "ueberschrift",
-    "englisch": "Tanaka-kun is Always Listless",
     "anisearchId": 10987,
-    "fetchedAt": "2026-09-27T18:31:29.920Z",
+    "fetchedAt": "2026-11-30T14:00:46.950Z",
     "stand": 3
   },
   "21497": {
@@ -14483,7 +14441,7 @@
       "从前有座灵剑山"
     ],
     "anisearchId": 10986,
-    "fetchedAt": "2026-09-27T18:31:36.842Z",
+    "fetchedAt": "2026-11-30T14:00:53.979Z",
     "stand": 3
   },
   "21499": {
@@ -14591,7 +14549,7 @@
     "titel": "Rilu Rilu Fairilu: Yousei no Door",
     "quelle": "ueberschrift",
     "anisearchId": 10994,
-    "fetchedAt": "2026-09-27T18:32:04.536Z",
+    "fetchedAt": "2026-11-30T14:01:01.003Z",
     "stand": 3
   },
   "21555": {
@@ -14677,9 +14635,8 @@
   "21578": {
     "titel": "Days",
     "quelle": "ueberschrift",
-    "englisch": "Days",
     "anisearchId": 11222,
-    "fetchedAt": "2026-09-27T18:32:25.332Z",
+    "fetchedAt": "2026-11-30T14:01:08.042Z",
     "stand": 3
   },
   "21579": {
@@ -14744,9 +14701,8 @@
   "21595": {
     "titel": "Haven&#039;t You Heard? I&#039;m Sakamoto",
     "quelle": "ueberschrift",
-    "englisch": "Haven't You Heard? I'm Sakamoto",
     "anisearchId": 11091,
-    "fetchedAt": "2026-09-27T18:32:32.273Z",
+    "fetchedAt": "2026-11-30T14:01:15.089Z",
     "stand": 3
   },
   "21597": {
@@ -14776,7 +14732,7 @@
     "titel": "Kamiwaza Wanda",
     "quelle": "ueberschrift",
     "anisearchId": 11100,
-    "fetchedAt": "2026-09-27T18:32:46.120Z",
+    "fetchedAt": "2026-11-30T14:01:22.114Z",
     "stand": 3
   },
   "21603": {
@@ -14804,15 +14760,14 @@
       "Age 12: A Little Heart-Pounding"
     ],
     "anisearchId": 11128,
-    "fetchedAt": "2026-09-27T18:32:59.968Z",
+    "fetchedAt": "2026-11-30T14:01:29.145Z",
     "stand": 3
   },
   "21611": {
     "titel": "Endride",
     "quelle": "ueberschrift",
-    "englisch": "Endride",
     "anisearchId": 11096,
-    "fetchedAt": "2026-09-27T18:33:06.899Z",
+    "fetchedAt": "2026-11-30T14:01:36.192Z",
     "stand": 3
   },
   "21624": {
@@ -14830,20 +14785,18 @@
   "21626": {
     "titel": "Handa-kun",
     "quelle": "ueberschrift",
-    "englisch": "Handa-kun",
     "anisearchId": 11093,
-    "fetchedAt": "2026-09-27T18:33:13.817Z",
+    "fetchedAt": "2026-11-30T14:01:43.218Z",
     "stand": 3
   },
   "21627": {
     "titel": "Girlish Number",
     "quelle": "ueberschrift",
-    "englisch": "Girlish Number",
     "synonyme": [
       "Gi(a)rlish Number"
     ],
     "anisearchId": 11084,
-    "fetchedAt": "2026-09-27T18:33:20.772Z",
+    "fetchedAt": "2026-11-30T14:01:50.252Z",
     "stand": 3
   },
   "21629": {
@@ -14857,19 +14810,18 @@
   "21631": {
     "titel": "Poco’s Udon World",
     "quelle": "ueberschrift",
-    "englisch": "Poco’s Udon World",
     "synonyme": [
       "The Udon Country’s Golden Furball"
     ],
     "anisearchId": 11174,
-    "fetchedAt": "2026-09-27T18:33:27.689Z",
+    "fetchedAt": "2026-11-30T14:01:57.284Z",
     "stand": 3
   },
   "21635": {
     "titel": "Battle Spirits: Double Drive",
     "quelle": "ueberschrift",
     "anisearchId": 11166,
-    "fetchedAt": "2026-09-27T18:33:34.615Z",
+    "fetchedAt": "2026-11-30T14:02:04.313Z",
     "stand": 3
   },
   "21638": {
@@ -14906,13 +14858,12 @@
   "21644": {
     "titel": "Puzzle &amp; Dragons X",
     "quelle": "ueberschrift",
-    "englisch": "Puzzle & Dragons X",
     "synonyme": [
       "PazuDora X",
       "Puzzle and Dragons Cross"
     ],
     "anisearchId": 11156,
-    "fetchedAt": "2026-09-27T18:33:48.484Z",
+    "fetchedAt": "2026-11-30T14:02:11.356Z",
     "stand": 3
   },
   "21645": {
@@ -14945,9 +14896,8 @@
   "21652": {
     "titel": "Future Card Buddyfight Triple D",
     "quelle": "ueberschrift",
-    "englisch": "Future Card Buddyfight Triple D",
     "anisearchId": 11289,
-    "fetchedAt": "2026-09-27T18:33:55.394Z",
+    "fetchedAt": "2026-11-30T14:02:18.387Z",
     "stand": 3
   },
   "21657": {
@@ -14959,7 +14909,7 @@
       "Kaname wo"
     ],
     "anisearchId": 11322,
-    "fetchedAt": "2026-09-27T18:51:07.526Z",
+    "fetchedAt": "2026-11-30T14:18:00.179Z",
     "stand": 3
   },
   "21658": {
@@ -14984,9 +14934,8 @@
   "21664": {
     "titel": "Cardfight!! Vanguard G: Stride Gate",
     "quelle": "ueberschrift",
-    "englisch": "Cardfight!! Vanguard G: Stride Gate",
     "anisearchId": 11287,
-    "fetchedAt": "2026-09-27T18:34:09.263Z",
+    "fetchedAt": "2026-11-30T14:02:25.416Z",
     "stand": 3
   },
   "21672": {
@@ -15015,7 +14964,7 @@
     "titel": "Luger Code 1951",
     "quelle": "ueberschrift",
     "anisearchId": 10791,
-    "fetchedAt": "2026-09-27T18:34:16.210Z",
+    "fetchedAt": "2026-11-30T14:02:32.452Z",
     "stand": 3
   },
   "21677": {
@@ -15039,9 +14988,8 @@
   "21682": {
     "titel": "Tiger Mask W",
     "quelle": "ueberschrift",
-    "englisch": "Tiger Mask W",
     "anisearchId": 11310,
-    "fetchedAt": "2026-09-27T18:34:23.143Z",
+    "fetchedAt": "2026-11-30T14:02:39.478Z",
     "stand": 3
   },
   "21687": {
@@ -15098,9 +15046,8 @@
   "21707": {
     "titel": "Regalia: The Three Sacred Stars",
     "quelle": "ueberschrift",
-    "englisch": "Regalia: The Three Sacred Stars",
     "anisearchId": 11237,
-    "fetchedAt": "2026-09-27T18:34:43.913Z",
+    "fetchedAt": "2026-11-30T14:02:46.514Z",
     "stand": 3
   },
   "21708": {
@@ -15137,9 +15084,8 @@
   "21713": {
     "titel": "Cheer Boys!!",
     "quelle": "ueberschrift",
-    "englisch": "Cheer Boys!!",
     "anisearchId": 11257,
-    "fetchedAt": "2026-09-27T18:34:57.782Z",
+    "fetchedAt": "2026-11-30T14:02:53.539Z",
     "stand": 3
   },
   "21715": {
@@ -15153,9 +15099,8 @@
   "21721": {
     "titel": "Flying Witch: Petit",
     "quelle": "ueberschrift",
-    "englisch": "Flying Witch: Petit",
     "anisearchId": 11291,
-    "fetchedAt": "2026-09-27T18:35:11.667Z",
+    "fetchedAt": "2026-11-30T14:03:00.576Z",
     "stand": 3
   },
   "21726": {
@@ -15227,19 +15172,18 @@
       "We Are Luck & Logic Club 2"
     ],
     "anisearchId": 11740,
-    "fetchedAt": "2026-09-27T18:35:18.595Z",
+    "fetchedAt": "2026-11-30T14:03:07.602Z",
     "stand": 3
   },
   "21740": {
     "titel": "BBK/BRNK The Gentle Giants of the Galaxy",
     "quelle": "ueberschrift",
-    "englisch": "BBK/BRNK The Gentle Giants of the Galaxy",
     "synonyme": [
       "BUBUKI/BURANKI The Gentle Giants of the Galaxy",
       "Bubuki Buranki 2"
     ],
     "anisearchId": 11302,
-    "fetchedAt": "2026-09-27T18:35:25.520Z",
+    "fetchedAt": "2026-11-30T14:03:14.659Z",
     "stand": 3
   },
   "21744": {
@@ -15278,12 +15222,11 @@
   "21747": {
     "titel": "Scar-red Rider XechS",
     "quelle": "ueberschrift",
-    "englisch": "Scar-red Rider XechS",
     "synonyme": [
       "Scar-red Riders XechS"
     ],
     "anisearchId": 11360,
-    "fetchedAt": "2026-09-27T18:35:32.454Z",
+    "fetchedAt": "2026-11-30T14:03:21.689Z",
     "stand": 3
   },
   "21748": {
@@ -15314,9 +15257,8 @@
   "21751": {
     "titel": "B-Project",
     "quelle": "ueberschrift",
-    "englisch": "B-Project",
     "anisearchId": 11292,
-    "fetchedAt": "2026-09-27T18:35:39.382Z",
+    "fetchedAt": "2026-11-30T14:03:28.720Z",
     "stand": 3
   },
   "21755": {
@@ -15359,7 +15301,7 @@
     "titel": "Osiris no Tenbin 2",
     "quelle": "ueberschrift",
     "anisearchId": 11405,
-    "fetchedAt": "2026-09-27T18:36:07.096Z",
+    "fetchedAt": "2026-11-30T14:03:35.748Z",
     "stand": 3
   },
   "21769": {
@@ -15417,7 +15359,7 @@
       "Tanaka is Listless Today Too"
     ],
     "anisearchId": 11457,
-    "fetchedAt": "2026-09-27T18:36:14.049Z",
+    "fetchedAt": "2026-11-30T14:03:42.766Z",
     "stand": 3
   },
   "21814": {
@@ -15447,18 +15389,17 @@
       "Cupid’s Chocolates"
     ],
     "anisearchId": 11190,
-    "fetchedAt": "2026-10-12T05:35:14.753Z",
+    "fetchedAt": "2026-11-30T14:18:07.207Z",
     "stand": 3
   },
   "21820": {
     "titel": "Digimon Universe App Monsters",
     "quelle": "ueberschrift",
-    "englisch": "Digimon Universe App Monsters",
     "synonyme": [
       "Appmon"
     ],
     "anisearchId": 11471,
-    "fetchedAt": "2026-09-27T12:35:01.049Z",
+    "fetchedAt": "2026-11-30T14:03:49.798Z",
     "stand": 3
   },
   "21821": {
@@ -15476,13 +15417,12 @@
   "21824": {
     "titel": "Time Travel Girl",
     "quelle": "ueberschrift",
-    "englisch": "Time Travel Girl",
     "synonyme": [
       "Blitz Time Travel Girls",
       "Time Travel Girl: Mari & Waka"
     ],
     "anisearchId": 11507,
-    "fetchedAt": "2026-09-27T18:36:20.973Z",
+    "fetchedAt": "2026-11-30T14:03:56.831Z",
     "stand": 3
   },
   "21832": {
@@ -15515,7 +15455,7 @@
       "Age 12: A Little Heart-Pounding 2"
     ],
     "anisearchId": 11502,
-    "fetchedAt": "2026-09-27T18:36:34.869Z",
+    "fetchedAt": "2026-11-30T14:04:03.868Z",
     "stand": 3
   },
   "21840": {
@@ -15532,9 +15472,8 @@
   "21848": {
     "titel": "Heybot!",
     "quelle": "ueberschrift",
-    "englisch": "Heybot!",
     "anisearchId": 11523,
-    "fetchedAt": "2026-09-27T18:36:41.818Z",
+    "fetchedAt": "2026-11-30T14:04:10.894Z",
     "stand": 3
   },
   "21849": {
@@ -15548,7 +15487,7 @@
       "宮城! 触れ愛プロジェクトin台湾)"
     ],
     "anisearchId": 11314,
-    "fetchedAt": "2026-09-27T18:36:48.747Z",
+    "fetchedAt": "2026-11-30T14:04:17.919Z",
     "stand": 3
   },
   "21850": {
@@ -15603,9 +15542,8 @@
   "21871": {
     "titel": "ViVid Strike!",
     "quelle": "ueberschrift",
-    "englisch": "ViVid Strike!",
     "anisearchId": 11562,
-    "fetchedAt": "2026-09-27T18:37:09.546Z",
+    "fetchedAt": "2026-11-30T14:04:24.956Z",
     "stand": 3
   },
   "21873": {
@@ -15640,7 +15578,7 @@
       "Ribon x Oha Suta Specials"
     ],
     "anisearchId": 10123,
-    "fetchedAt": "2026-09-27T18:51:14.451Z",
+    "fetchedAt": "2026-11-30T14:18:14.245Z",
     "stand": 3
   },
   "21887": {
@@ -15705,9 +15643,8 @@
   "87476": {
     "titel": "Cardfight!! Vanguard G: Next",
     "quelle": "ueberschrift",
-    "englisch": "Cardfight!! Vanguard G: Next",
     "anisearchId": 11768,
-    "fetchedAt": "2026-09-27T18:37:23.385Z",
+    "fetchedAt": "2026-11-30T14:04:31.980Z",
     "stand": 3
   },
   "87484": {
@@ -15718,7 +15655,7 @@
       "Girlfriend Note"
     ],
     "anisearchId": 11680,
-    "fetchedAt": "2026-09-27T18:37:30.321Z",
+    "fetchedAt": "2026-11-30T14:04:39.004Z",
     "stand": 3
   },
   "87486": {
@@ -16010,7 +15947,7 @@
     "titel": "Higanjima X",
     "quelle": "ueberschrift",
     "anisearchId": 11863,
-    "fetchedAt": "2026-09-27T18:37:44.146Z",
+    "fetchedAt": "2026-11-30T14:04:46.042Z",
     "stand": 3
   },
   "97716": {
@@ -16059,7 +15996,7 @@
       "Soul Worker: Your Destiny Awaits"
     ],
     "anisearchId": 11726,
-    "fetchedAt": "2026-09-27T18:37:57.994Z",
+    "fetchedAt": "2026-11-30T14:04:53.065Z",
     "stand": 3
   },
   "97820": {
@@ -16176,7 +16113,7 @@
     "titel": "Mutsugo to Ouma no Monogatari",
     "quelle": "ueberschrift",
     "anisearchId": 12115,
-    "fetchedAt": "2026-09-27T18:38:04.912Z",
+    "fetchedAt": "2026-11-30T14:05:00.099Z",
     "stand": 3
   },
   "97919": {
@@ -16255,14 +16192,14 @@
     "titel": "Onizushi",
     "quelle": "ueberschrift",
     "anisearchId": 11424,
-    "fetchedAt": "2026-09-27T18:38:11.825Z",
+    "fetchedAt": "2026-11-30T14:05:07.123Z",
     "stand": 3
   },
   "97956": {
     "titel": "Zonmi-chan: Halloween - Special Movie!",
     "quelle": "ueberschrift",
     "anisearchId": 12050,
-    "fetchedAt": "2026-09-27T18:51:21.365Z",
+    "fetchedAt": "2026-11-30T14:18:21.267Z",
     "stand": 3
   },
   "97958": {
@@ -16281,29 +16218,28 @@
     "titel": "Anthea-chan",
     "quelle": "ueberschrift",
     "anisearchId": 10706,
-    "fetchedAt": "2026-09-27T18:51:28.287Z",
+    "fetchedAt": "2026-11-30T14:18:28.302Z",
     "stand": 3
   },
   "97965": {
     "titel": "Turnover",
     "quelle": "ueberschrift",
     "anisearchId": 10325,
-    "fetchedAt": "2026-09-27T18:51:35.202Z",
+    "fetchedAt": "2026-11-30T14:18:35.330Z",
     "stand": 3
   },
   "97966": {
     "titel": "Phoenix Wright: Ace Attorney - Spirit of Justice Prologue",
     "quelle": "ueberschrift",
-    "englisch": "Phoenix Wright: Ace Attorney - Spirit of Justice Prologue",
     "anisearchId": 11735,
-    "fetchedAt": "2026-09-27T18:38:25.650Z",
+    "fetchedAt": "2026-11-30T14:05:14.163Z",
     "stand": 3
   },
   "97967": {
     "titel": "Chiryokumaru",
     "quelle": "ueberschrift",
     "anisearchId": 11905,
-    "fetchedAt": "2026-09-27T18:38:32.575Z",
+    "fetchedAt": "2026-11-30T14:05:21.192Z",
     "stand": 3
   },
   "97979": {
@@ -16475,7 +16411,7 @@
       "The Future Me"
     ],
     "anisearchId": 11267,
-    "fetchedAt": "2026-09-27T18:38:39.476Z",
+    "fetchedAt": "2026-11-30T14:05:28.228Z",
     "stand": 3
   },
   "98091": {
@@ -16486,7 +16422,7 @@
       "Kanojo ga Kanji wo Suki na Riyuu."
     ],
     "anisearchId": 10764,
-    "fetchedAt": "2026-09-27T18:51:42.122Z",
+    "fetchedAt": "2026-11-30T14:18:42.370Z",
     "stand": 3
   },
   "98092": {
@@ -16556,7 +16492,7 @@
       "Learn via Anthropomorphization!"
     ],
     "anisearchId": 12146,
-    "fetchedAt": "2026-09-27T18:39:07.209Z",
+    "fetchedAt": "2026-11-30T14:05:35.257Z",
     "stand": 3
   },
   "98107": {
@@ -17267,13 +17203,12 @@
   "98579": {
     "titel": "Henkei Shoujo",
     "quelle": "ueberschrift",
-    "englisch": "Henkei Shoujo",
     "synonyme": [
       "Henkei Girls",
       "Transforming Girls"
     ],
     "anisearchId": 12401,
-    "fetchedAt": "2026-09-27T18:19:36.642Z",
+    "fetchedAt": "2026-11-30T13:46:00.877Z",
     "stand": 3
   },
   "98595": {
@@ -17283,7 +17218,7 @@
       "Augmented Reality Girls Trinary"
     ],
     "anisearchId": 11794,
-    "fetchedAt": "2026-09-27T18:19:43.574Z",
+    "fetchedAt": "2026-11-30T13:46:07.904Z",
     "stand": 3
   },
   "98596": {
@@ -17301,16 +17236,15 @@
   "98607": {
     "titel": "Anime-Gataris",
     "quelle": "ueberschrift",
-    "englisch": "Anime-Gataris",
     "anisearchId": 12440,
-    "fetchedAt": "2026-09-27T18:19:57.464Z",
+    "fetchedAt": "2026-11-30T13:46:14.940Z",
     "stand": 3
   },
   "98611": {
     "titel": "Dekiru ka na",
     "quelle": "ueberschrift",
     "anisearchId": 12737,
-    "fetchedAt": "2026-09-27T18:20:04.422Z",
+    "fetchedAt": "2026-11-30T13:46:21.964Z",
     "stand": 3
   },
   "98621": {
@@ -17337,7 +17271,7 @@
     "titel": "Jingisukan no Jin-kun",
     "quelle": "ueberschrift",
     "anisearchId": 12736,
-    "fetchedAt": "2026-09-27T18:20:11.342Z",
+    "fetchedAt": "2026-11-30T13:46:28.990Z",
     "stand": 3
   },
   "98629": {
@@ -17373,14 +17307,14 @@
     "titel": "Nui Nui Hinobori San Kyoudai",
     "quelle": "ueberschrift",
     "anisearchId": 12471,
-    "fetchedAt": "2026-09-27T18:20:32.114Z",
+    "fetchedAt": "2026-11-30T13:46:36.019Z",
     "stand": 3
   },
   "98638": {
     "titel": "Kuruneko (2017)",
     "quelle": "ueberschrift",
     "anisearchId": 12733,
-    "fetchedAt": "2026-09-27T18:20:39.051Z",
+    "fetchedAt": "2026-11-30T13:46:43.164Z",
     "stand": 3
   },
   "98655": {
@@ -17391,7 +17325,7 @@
       "re:member"
     ],
     "anisearchId": 12447,
-    "fetchedAt": "2026-09-27T18:20:45.958Z",
+    "fetchedAt": "2026-11-30T13:46:50.191Z",
     "stand": 3
   },
   "98658": {
@@ -17417,7 +17351,7 @@
       "Kemono Friends Episode 12.1"
     ],
     "anisearchId": 12407,
-    "fetchedAt": "2026-09-27T18:20:52.895Z",
+    "fetchedAt": "2026-11-30T13:46:57.227Z",
     "stand": 3
   },
   "98702": {
@@ -17461,7 +17395,7 @@
     "titel": "Seizei Ganbare! Mahou Shoujo Kurumi",
     "quelle": "ueberschrift",
     "anisearchId": 12475,
-    "fetchedAt": "2026-09-27T18:20:59.815Z",
+    "fetchedAt": "2026-11-30T13:47:04.249Z",
     "stand": 3
   },
   "98744": {
@@ -17485,7 +17419,7 @@
       "Pretty Cure Movie 13"
     ],
     "anisearchId": 11598,
-    "fetchedAt": "2026-09-27T12:36:45.192Z",
+    "fetchedAt": "2026-11-30T13:43:11.779Z",
     "stand": 3
   },
   "98747": {
@@ -17503,9 +17437,8 @@
   "98751": {
     "titel": "Folktales from Japan Season 2",
     "quelle": "ueberschrift",
-    "englisch": "Folktales from Japan Season 2",
     "anisearchId": 12393,
-    "fetchedAt": "2026-09-27T18:21:06.752Z",
+    "fetchedAt": "2026-11-30T13:47:11.271Z",
     "stand": 3
   },
   "98785": {
@@ -17582,7 +17515,7 @@
       "Twins Spirit Investigators"
     ],
     "anisearchId": 13268,
-    "fetchedAt": "2026-10-12T05:29:44.089Z",
+    "fetchedAt": "2026-11-30T14:05:42.308Z",
     "stand": 3
   },
   "98868": {
@@ -17637,7 +17570,7 @@
       "Precure Movie 14"
     ],
     "anisearchId": 12355,
-    "fetchedAt": "2026-09-27T12:29:21.059Z",
+    "fetchedAt": "2026-11-30T13:43:04.733Z",
     "stand": 3
   },
   "98951": {
@@ -17660,7 +17593,7 @@
       "The Round Happiness a Cat Gave"
     ],
     "anisearchId": 12509,
-    "fetchedAt": "2026-09-27T18:21:41.399Z",
+    "fetchedAt": "2026-11-30T13:47:18.296Z",
     "stand": 3
   },
   "98964": {
@@ -17674,9 +17607,8 @@
   "98966": {
     "titel": "Hey, President Trap-kun!",
     "quelle": "ueberschrift",
-    "englisch": "Hey, President Trap-kun!",
     "anisearchId": 12482,
-    "fetchedAt": "2026-09-27T18:21:48.305Z",
+    "fetchedAt": "2026-11-30T13:47:25.323Z",
     "stand": 3
   },
   "98976": {
@@ -17725,14 +17657,14 @@
     "titel": "Chou Kidou Gaiku: Kashiwa-no-Ha - The Gate Tower",
     "quelle": "ueberschrift",
     "anisearchId": 10830,
-    "fetchedAt": "2026-09-27T18:51:55.952Z",
+    "fetchedAt": "2026-11-30T14:18:49.399Z",
     "stand": 3
   },
   "99002": {
     "titel": "Trigger-chan",
     "quelle": "ueberschrift",
     "anisearchId": 11865,
-    "fetchedAt": "2026-09-27T18:39:14.126Z",
+    "fetchedAt": "2026-11-30T14:05:49.333Z",
     "stand": 3
   },
   "99059": {
@@ -17771,7 +17703,7 @@
       "Used Video Shop's Female Shop Clerk X"
     ],
     "anisearchId": 12875,
-    "fetchedAt": "2026-09-27T18:39:21.054Z",
+    "fetchedAt": "2026-11-30T14:05:56.372Z",
     "stand": 3
   },
   "99148": {
@@ -17801,7 +17733,7 @@
     "titel": "Choujuu Giga",
     "quelle": "ueberschrift",
     "anisearchId": 11995,
-    "fetchedAt": "2026-09-27T18:39:27.978Z",
+    "fetchedAt": "2026-11-30T14:06:03.409Z",
     "stand": 3
   },
   "99217": {
@@ -17812,7 +17744,7 @@
       "Taiko no Tatsujin: Juugo Shuunenkinen Short Animation"
     ],
     "anisearchId": 11136,
-    "fetchedAt": "2026-09-27T18:52:02.878Z",
+    "fetchedAt": "2026-11-30T14:18:56.424Z",
     "stand": 3
   },
   "99281": {
@@ -17930,7 +17862,7 @@
     "titel": "Closers: Side Blacklambs",
     "quelle": "ueberschrift",
     "anisearchId": 12516,
-    "fetchedAt": "2026-10-12T05:29:57.577Z",
+    "fetchedAt": "2026-11-30T14:06:10.448Z",
     "stand": 3
   },
   "99528": {
@@ -17955,7 +17887,6 @@
   "99548": {
     "titel": "National Husband Bring Home",
     "quelle": "ueberschrift",
-    "englisch": "National Husband Bring Home",
     "synonyme": [
       "Bringing Back Home Mr. Perfect",
       "Guomin Laogong Dai Huijia",
@@ -17964,7 +17895,7 @@
       "The Rest Of Your Life Is Good"
     ],
     "anisearchId": 12389,
-    "fetchedAt": "2026-10-12T05:30:04.324Z",
+    "fetchedAt": "2026-11-30T14:06:17.484Z",
     "stand": 3
   },
   "99569": {
@@ -17995,7 +17926,7 @@
       "Mahoujin Guru Guru Petit Anime Theater"
     ],
     "anisearchId": 12666,
-    "fetchedAt": "2026-09-27T18:22:02.159Z",
+    "fetchedAt": "2026-11-30T13:47:32.342Z",
     "stand": 3
   },
   "99608": {
@@ -18005,7 +17936,7 @@
       "Before You Wake Up"
     ],
     "anisearchId": 12638,
-    "fetchedAt": "2026-10-05T15:23:43.568Z",
+    "fetchedAt": "2026-11-30T13:47:39.361Z",
     "stand": 3
   },
   "99624": {
@@ -18052,18 +17983,17 @@
       "Nuwa’s Diary"
     ],
     "anisearchId": 11251,
-    "fetchedAt": "2026-10-12T05:30:11.063Z",
+    "fetchedAt": "2026-11-30T14:06:24.522Z",
     "stand": 3
   },
   "99654": {
     "titel": "The Unparalleled Black &amp; White",
     "quelle": "ueberschrift",
-    "englisch": "The Unparalleled Black & White",
     "synonyme": [
       "Black and White Warriors"
     ],
     "anisearchId": 12923,
-    "fetchedAt": "2026-10-12T05:35:21.503Z",
+    "fetchedAt": "2026-11-30T14:19:03.452Z",
     "stand": 3
   },
   "99658": {
@@ -18076,7 +18006,7 @@
       "Young Bee"
     ],
     "anisearchId": 10580,
-    "fetchedAt": "2026-10-12T05:35:28.237Z",
+    "fetchedAt": "2026-11-30T14:19:10.481Z",
     "stand": 3
   },
   "99659": {
@@ -18094,12 +18024,11 @@
   "99662": {
     "titel": "Elsword: El Lady",
     "quelle": "ueberschrift",
-    "englisch": "Elsword: El Lady",
     "synonyme": [
       "Elsword: El-ui Yeoin"
     ],
     "anisearchId": 12127,
-    "fetchedAt": "2026-10-12T05:30:17.796Z",
+    "fetchedAt": "2026-11-30T14:06:31.544Z",
     "stand": 3
   },
   "99704": {
@@ -18110,7 +18039,7 @@
       "Shi Xiong Season 2"
     ],
     "anisearchId": 11795,
-    "fetchedAt": "2026-10-12T05:35:34.981Z",
+    "fetchedAt": "2026-11-30T14:19:17.511Z",
     "stand": 3
   },
   "99706": {
@@ -18120,7 +18049,7 @@
       "The Prisoners of Time"
     ],
     "anisearchId": 15558,
-    "fetchedAt": "2026-10-12T05:35:41.721Z",
+    "fetchedAt": "2026-11-30T14:19:24.541Z",
     "stand": 3
   },
   "99707": {
@@ -18142,7 +18071,7 @@
       "Xue Mo Ren"
     ],
     "anisearchId": 12824,
-    "fetchedAt": "2026-10-12T05:30:31.285Z",
+    "fetchedAt": "2026-11-30T14:06:38.583Z",
     "stand": 3
   },
   "99713": {
@@ -18200,25 +18129,22 @@
   "99731": {
     "titel": "Gundam Build Fighters: Battlogue",
     "quelle": "ueberschrift",
-    "englisch": "Gundam Build Fighters: Battlogue",
     "anisearchId": 12662,
-    "fetchedAt": "2026-09-27T12:29:48.808Z",
+    "fetchedAt": "2026-11-30T13:47:46.385Z",
     "stand": 3
   },
   "99732": {
     "titel": "Gundam Build Fighters: GM&#039;s Counterattack",
     "quelle": "ueberschrift",
-    "englisch": "Gundam Build Fighters: GM's Counterattack",
     "anisearchId": 12663,
-    "fetchedAt": "2026-09-27T12:29:55.766Z",
+    "fetchedAt": "2026-11-30T13:47:53.410Z",
     "stand": 3
   },
   "99733": {
     "titel": "Cardfight!! Vanguard G Z",
     "quelle": "ueberschrift",
-    "englisch": "Cardfight!! Vanguard G Z",
     "anisearchId": 12673,
-    "fetchedAt": "2026-09-27T18:22:09.064Z",
+    "fetchedAt": "2026-11-30T13:48:00.438Z",
     "stand": 3
   },
   "99748": {
@@ -18251,7 +18177,7 @@
       "Dongguo Xiaojie: Karma"
     ],
     "anisearchId": 12531,
-    "fetchedAt": "2026-10-12T05:30:38.030Z",
+    "fetchedAt": "2026-11-30T14:06:45.606Z",
     "stand": 3
   },
   "99790": {
@@ -18261,7 +18187,7 @@
       "Horse Friends"
     ],
     "anisearchId": 12780,
-    "fetchedAt": "2026-09-27T18:22:15.981Z",
+    "fetchedAt": "2026-11-30T13:48:07.461Z",
     "stand": 3
   },
   "99807": {
@@ -18284,14 +18210,14 @@
       "Jack of All Trades"
     ],
     "anisearchId": 14185,
-    "fetchedAt": "2026-10-12T05:35:48.475Z",
+    "fetchedAt": "2026-11-30T14:19:31.562Z",
     "stand": 3
   },
   "99845": {
     "titel": "Qui Shui Yiyun",
     "quelle": "ueberschrift",
     "anisearchId": 21725,
-    "fetchedAt": "2026-10-12T05:35:55.209Z",
+    "fetchedAt": "2026-11-30T14:19:38.466Z",
     "stand": 3
   },
   "99847": {
@@ -18303,7 +18229,7 @@
       "Xiangling Exorcist"
     ],
     "anisearchId": 12783,
-    "fetchedAt": "2026-10-05T15:23:50.434Z",
+    "fetchedAt": "2026-11-30T13:48:14.487Z",
     "stand": 3
   },
   "99858": {
@@ -18314,18 +18240,17 @@
       "Lan Mo's Flower"
     ],
     "anisearchId": 12854,
-    "fetchedAt": "2026-10-05T15:23:57.305Z",
+    "fetchedAt": "2026-11-30T13:48:21.509Z",
     "stand": 3
   },
   "99934": {
     "titel": "The King of Fighters: Destiny",
     "quelle": "ueberschrift",
-    "englisch": "The King of Fighters: Destiny",
     "synonyme": [
       "Quan Huang Mingyun"
     ],
     "anisearchId": 12723,
-    "fetchedAt": "2026-10-05T15:24:04.175Z",
+    "fetchedAt": "2026-11-30T13:48:28.537Z",
     "stand": 3
   },
   "99935": {
@@ -18347,7 +18272,7 @@
       "Kemono Friends x Anisama 2017 \"Anisama\""
     ],
     "anisearchId": 12842,
-    "fetchedAt": "2026-09-27T18:22:22.901Z",
+    "fetchedAt": "2026-11-30T13:48:35.556Z",
     "stand": 3
   },
   "99963": {
@@ -18368,7 +18293,7 @@
       "Shirotan: Shirotan ga Ippai!"
     ],
     "anisearchId": 12739,
-    "fetchedAt": "2026-09-27T18:22:29.819Z",
+    "fetchedAt": "2026-11-30T13:48:42.575Z",
     "stand": 3
   },
   "100083": {
@@ -18597,7 +18522,7 @@
       "The Running Heroes"
     ],
     "anisearchId": 12843,
-    "fetchedAt": "2026-10-05T15:24:24.767Z",
+    "fetchedAt": "2026-11-30T13:48:49.602Z",
     "stand": 3
   },
   "100296": {
@@ -18608,7 +18533,7 @@
       "My Cultivator Girlfriend"
     ],
     "anisearchId": 13025,
-    "fetchedAt": "2026-10-05T15:24:31.624Z",
+    "fetchedAt": "2026-11-30T13:48:56.634Z",
     "stand": 3
   },
   "100297": {
@@ -18620,7 +18545,7 @@
       "Spiritual Field"
     ],
     "anisearchId": 16117,
-    "fetchedAt": "2026-10-12T05:36:01.953Z",
+    "fetchedAt": "2026-11-30T14:19:45.485Z",
     "stand": 3
   },
   "100305": {
@@ -18652,15 +18577,14 @@
       "Nissin no Donbei x Kemono Friends"
     ],
     "anisearchId": 12845,
-    "fetchedAt": "2026-09-27T18:23:04.449Z",
+    "fetchedAt": "2026-11-30T13:49:03.664Z",
     "stand": 3
   },
   "100339": {
     "titel": "Milpom",
     "quelle": "ueberschrift",
-    "englisch": "Milpom",
     "anisearchId": 10918,
-    "fetchedAt": "2026-09-27T18:52:09.790Z",
+    "fetchedAt": "2026-11-30T14:19:52.512Z",
     "stand": 3
   },
   "100382": {
@@ -18738,15 +18662,14 @@
       "My Part-Time Job Is at an “Evil Organization”?!"
     ],
     "anisearchId": 12986,
-    "fetchedAt": "2026-09-27T18:23:11.354Z",
+    "fetchedAt": "2026-11-30T13:49:10.703Z",
     "stand": 3
   },
   "100522": {
     "titel": "Azure Striker Gunvolt",
     "quelle": "ueberschrift",
-    "englisch": "Azure Striker Gunvolt",
     "anisearchId": 11599,
-    "fetchedAt": "2026-09-27T18:23:18.303Z",
+    "fetchedAt": "2026-11-30T13:49:17.729Z",
     "stand": 3
   },
   "100526": {
@@ -18986,7 +18909,7 @@
       "Cupid’s Chocolates 2nd Season"
     ],
     "anisearchId": 13090,
-    "fetchedAt": "2026-10-05T15:24:45.347Z",
+    "fetchedAt": "2026-11-30T13:49:24.758Z",
     "stand": 3
   },
   "100812": {
@@ -18999,7 +18922,7 @@
       "Gun Girl"
     ],
     "anisearchId": 12858,
-    "fetchedAt": "2026-09-27T18:23:39.051Z",
+    "fetchedAt": "2026-11-30T13:49:31.788Z",
     "stand": 3
   },
   "100813": {
@@ -19161,7 +19084,7 @@
     "titel": "Keifuku-san",
     "quelle": "ueberschrift",
     "anisearchId": 13156,
-    "fetchedAt": "2026-09-27T18:23:45.983Z",
+    "fetchedAt": "2026-11-30T13:49:38.808Z",
     "stand": 3
   },
   "101036": {
@@ -19224,9 +19147,8 @@
   "101077": {
     "titel": "Sword Dynasty",
     "quelle": "ueberschrift",
-    "englisch": "Sword Dynasty",
     "anisearchId": 13158,
-    "fetchedAt": "2026-10-05T15:24:52.214Z",
+    "fetchedAt": "2026-11-30T13:49:45.850Z",
     "stand": 3
   },
   "101078": {
@@ -19259,7 +19181,7 @@
       "Dies Irae Radio Drama"
     ],
     "anisearchId": 16283,
-    "fetchedAt": "2026-09-27T18:23:52.887Z",
+    "fetchedAt": "2026-11-30T13:49:52.871Z",
     "stand": 3
   },
   "101085": {
@@ -19278,7 +19200,7 @@
     "titel": "Kokuhaku",
     "quelle": "ueberschrift",
     "anisearchId": 13215,
-    "fetchedAt": "2026-09-27T18:52:16.720Z",
+    "fetchedAt": "2026-11-30T14:19:59.541Z",
     "stand": 3
   },
   "101089": {
@@ -19333,7 +19255,7 @@
       "Wo Shi Jiang Xiaobai"
     ],
     "anisearchId": 13241,
-    "fetchedAt": "2026-10-05T15:24:59.061Z",
+    "fetchedAt": "2026-11-30T13:49:59.906Z",
     "stand": 3
   },
   "101123": {
@@ -19497,7 +19419,7 @@
     "titel": "Kataribe Shoujo Honoka",
     "quelle": "ueberschrift",
     "anisearchId": 10705,
-    "fetchedAt": "2026-09-27T18:52:23.624Z",
+    "fetchedAt": "2026-11-30T14:20:06.573Z",
     "stand": 3
   },
   "101261": {
@@ -19796,7 +19718,7 @@
       "Way of Choices"
     ],
     "anisearchId": 12625,
-    "fetchedAt": "2026-10-12T05:36:08.684Z",
+    "fetchedAt": "2026-11-30T14:20:13.594Z",
     "stand": 3
   },
   "101410": {
@@ -20111,14 +20033,13 @@
   "101876": {
     "titel": "The Unparalleled Black &amp; White Season 2",
     "quelle": "ueberschrift",
-    "englisch": "The Unparalleled Black & White Season 2",
     "synonyme": [
       "Heibai Wushuang Di 2 Ji",
       "黑白无双 第2季",
       "Black and White Warriors Season 2"
     ],
     "anisearchId": 13036,
-    "fetchedAt": "2026-10-05T15:25:12.768Z",
+    "fetchedAt": "2026-11-30T13:50:06.929Z",
     "stand": 3
   },
   "101877": {
@@ -20129,10 +20050,14 @@
       "Ling Yu Di Er Ji",
       "Ling Yu Di-er Ji",
       "Spirit Realm 2",
-      "Spiritual Domain 2"
+      "Spiritual Domain 2",
+      "Spiritual Field 2",
+      "灵域 2",
+      "灵域 第2季",
+      "灵域 第二季"
     ],
     "anisearchId": 16119,
-    "fetchedAt": "2026-10-12T05:30:44.763Z",
+    "fetchedAt": "2026-11-30T14:06:52.625Z",
     "stand": 3
   },
   "101878": {
@@ -20143,10 +20068,11 @@
       "Spirit Realm 3",
       "Spiritual Domain 3",
       "Spiritual Field 3",
-      "灵域 3"
+      "灵域 3",
+      "灵域 第3季"
     ],
     "anisearchId": 14138,
-    "fetchedAt": "2026-10-12T05:30:51.511Z",
+    "fetchedAt": "2026-11-30T14:06:59.652Z",
     "stand": 3
   },
   "101879": {
@@ -20157,10 +20083,11 @@
       "Spirit Realm 4",
       "Spiritual Domain 4",
       "Spiritual Field 4",
-      "灵域 4"
+      "灵域 4",
+      "灵域 第4季"
     ],
     "anisearchId": 16284,
-    "fetchedAt": "2026-10-12T05:30:58.247Z",
+    "fetchedAt": "2026-11-30T14:07:06.672Z",
     "stand": 3
   },
   "101880": {
@@ -20171,10 +20098,11 @@
       "Spirit Realm 5",
       "Spiritual Domain 5",
       "Spiritual Field 5",
-      "灵域 5"
+      "灵域 5",
+      "灵域 第5季"
     ],
     "anisearchId": 16285,
-    "fetchedAt": "2026-10-05T15:25:19.638Z",
+    "fetchedAt": "2026-11-30T13:50:13.986Z",
     "stand": 3
   },
   "101881": {
@@ -20210,7 +20138,7 @@
       "The Seven"
     ],
     "anisearchId": 12620,
-    "fetchedAt": "2026-10-12T05:31:04.986Z",
+    "fetchedAt": "2026-11-30T14:07:13.691Z",
     "stand": 3
   },
   "101908": {
@@ -20231,14 +20159,14 @@
       "カナダ観光局キャンペーンオリジナル動画"
     ],
     "anisearchId": 12829,
-    "fetchedAt": "2026-10-05T15:25:26.501Z",
+    "fetchedAt": "2026-11-30T13:50:21.011Z",
     "stand": 3
   },
   "101911": {
     "titel": "Masamune Datenicle",
     "quelle": "ueberschrift",
     "anisearchId": 11426,
-    "fetchedAt": "2026-09-27T18:39:34.900Z",
+    "fetchedAt": "2026-11-30T14:07:20.711Z",
     "stand": 3
   },
   "101916": {
@@ -20248,7 +20176,7 @@
       "Tales of Demons and Gods"
     ],
     "anisearchId": 12748,
-    "fetchedAt": "2026-10-05T15:25:33.375Z",
+    "fetchedAt": "2026-11-30T13:50:28.059Z",
     "stand": 3
   },
   "101917": {
@@ -20436,10 +20364,11 @@
       "Super Seminary Fifth Season",
       "Super Seminary Season 5",
       "Transcend the Gods: The Black Troop",
-      "Xiong Bing Lian 1: Tian He Zhan Yi (雄兵连1天河战役 )"
+      "Xiong Bing Lian 1: Tian He Zhan Yi (雄兵连1天河战役 )",
+      "超神学院之雄兵连"
     ],
     "anisearchId": 17411,
-    "fetchedAt": "2026-10-05T15:25:40.233Z",
+    "fetchedAt": "2026-11-30T13:50:35.082Z",
     "stand": 3
   },
   "102003": {
@@ -20474,7 +20403,7 @@
       "Mahjong King"
     ],
     "anisearchId": 12624,
-    "fetchedAt": "2026-10-12T05:31:11.721Z",
+    "fetchedAt": "2026-11-30T14:07:27.733Z",
     "stand": 3
   },
   "102051": {
@@ -20484,28 +20413,28 @@
       "Bibury Animation Studio PROMOTION MOVIE (バイブリーアニメーションスタジオプロモーションムービー)"
     ],
     "anisearchId": 12759,
-    "fetchedAt": "2026-09-27T18:23:59.813Z",
+    "fetchedAt": "2026-11-30T13:50:42.119Z",
     "stand": 3
   },
   "102054": {
     "titel": "Mu Wang Zhi Wang: Qi Lin Jue",
     "quelle": "ueberschrift",
     "anisearchId": 13147,
-    "fetchedAt": "2026-10-12T05:31:18.462Z",
+    "fetchedAt": "2026-11-30T14:07:34.748Z",
     "stand": 3
   },
   "102055": {
     "titel": "Mu Wang Zhi Wang: Han Tie Dou",
     "quelle": "ueberschrift",
     "anisearchId": 13196,
-    "fetchedAt": "2026-10-05T15:25:47.075Z",
+    "fetchedAt": "2026-11-30T13:50:49.146Z",
     "stand": 3
   },
   "102057": {
     "titel": "Mu Wang Zhi Wang: Xuan Guan Si",
     "quelle": "ueberschrift",
     "anisearchId": 13234,
-    "fetchedAt": "2026-10-05T15:25:53.940Z",
+    "fetchedAt": "2026-11-30T13:50:56.329Z",
     "stand": 3
   },
   "102077": {
@@ -20555,7 +20484,7 @@
       "The Legend and the Hero"
     ],
     "anisearchId": 14197,
-    "fetchedAt": "2026-10-12T05:31:25.220Z",
+    "fetchedAt": "2026-11-30T14:07:41.772Z",
     "stand": 3
   },
   "102155": {
@@ -20566,7 +20495,7 @@
       "The Legend and the Hero 2"
     ],
     "anisearchId": 14272,
-    "fetchedAt": "2026-10-05T15:26:00.796Z",
+    "fetchedAt": "2026-11-30T13:51:03.510Z",
     "stand": 3
   },
   "102164": {
@@ -20578,7 +20507,7 @@
       "The Legend of Jade Sword"
     ],
     "anisearchId": 16227,
-    "fetchedAt": "2026-10-12T05:36:15.434Z",
+    "fetchedAt": "2026-11-30T14:20:20.613Z",
     "stand": 3
   },
   "102165": {
@@ -20590,7 +20519,7 @@
       "Way of Choices 2"
     ],
     "anisearchId": 13122,
-    "fetchedAt": "2026-10-12T05:31:32.269Z",
+    "fetchedAt": "2026-11-30T14:07:48.800Z",
     "stand": 3
   },
   "102166": {
@@ -20603,7 +20532,7 @@
       "择天记 第3季"
     ],
     "anisearchId": 13173,
-    "fetchedAt": "2026-10-05T15:26:07.649Z",
+    "fetchedAt": "2026-11-30T13:51:10.546Z",
     "stand": 3
   },
   "102167": {
@@ -20644,7 +20573,7 @@
       "The Young Imperial Guards"
     ],
     "anisearchId": 13207,
-    "fetchedAt": "2026-10-05T15:26:14.492Z",
+    "fetchedAt": "2026-11-30T13:51:17.568Z",
     "stand": 3
   },
   "102352": {
@@ -20730,15 +20659,14 @@
     "titel": "Pride",
     "quelle": "ueberschrift",
     "anisearchId": 16983,
-    "fetchedAt": "2026-09-27T18:52:30.537Z",
+    "fetchedAt": "2026-11-30T14:20:27.637Z",
     "stand": 3
   },
   "102380": {
     "titel": "Robber&#039;s Company",
     "quelle": "ueberschrift",
-    "englisch": "Robber's Company",
     "anisearchId": 11854,
-    "fetchedAt": "2026-09-27T18:39:55.681Z",
+    "fetchedAt": "2026-11-30T14:07:55.822Z",
     "stand": 3
   },
   "102381": {
@@ -20748,7 +20676,7 @@
       "The Totem Warrior"
     ],
     "anisearchId": 12996,
-    "fetchedAt": "2026-10-12T05:36:22.167Z",
+    "fetchedAt": "2026-11-30T14:20:34.671Z",
     "stand": 3
   },
   "102396": {
@@ -20809,10 +20737,11 @@
       "Shaonian Jinyiwei 2",
       "Shaonian Jinyiwei 2nd Season",
       "The Young Imperial Guards 2nd Season",
-      "少年锦衣卫 2"
+      "少年锦衣卫 2",
+      "少年锦衣卫 第2季"
     ],
     "anisearchId": 13347,
-    "fetchedAt": "2026-10-05T15:26:21.346Z",
+    "fetchedAt": "2026-11-30T13:51:24.619Z",
     "stand": 3
   },
   "102436": {
@@ -20864,21 +20793,21 @@
     "titel": "Slide",
     "quelle": "ueberschrift",
     "anisearchId": 11819,
-    "fetchedAt": "2026-09-27T18:24:06.713Z",
+    "fetchedAt": "2026-11-30T13:51:31.635Z",
     "stand": 3
   },
   "102457": {
     "titel": "Kirari Kagayaku",
     "quelle": "ueberschrift",
     "anisearchId": 12553,
-    "fetchedAt": "2026-09-27T18:24:13.633Z",
+    "fetchedAt": "2026-11-30T13:51:38.659Z",
     "stand": 3
   },
   "102462": {
     "titel": "Dou Po Cangqiong: Tebie Pian",
     "quelle": "ueberschrift",
     "anisearchId": 13245,
-    "fetchedAt": "2026-10-05T15:26:28.197Z",
+    "fetchedAt": "2026-11-30T13:51:45.686Z",
     "stand": 3
   },
   "102463": {
@@ -20902,7 +20831,7 @@
       "Fights Break Sphere"
     ],
     "anisearchId": 13239,
-    "fetchedAt": "2026-10-05T15:26:35.045Z",
+    "fetchedAt": "2026-11-30T13:51:52.717Z",
     "stand": 3
   },
   "102508": {
@@ -20928,7 +20857,7 @@
     "titel": "Homé-Pato the Movie",
     "quelle": "ueberschrift",
     "anisearchId": 10579,
-    "fetchedAt": "2026-09-27T18:52:37.433Z",
+    "fetchedAt": "2026-11-30T14:20:41.702Z",
     "stand": 3
   },
   "102525": {
@@ -20947,7 +20876,7 @@
       "疯味英雄 第二季"
     ],
     "anisearchId": 12979,
-    "fetchedAt": "2026-10-05T15:26:41.889Z",
+    "fetchedAt": "2026-11-30T13:51:59.738Z",
     "stand": 3
   },
   "102553": {
@@ -20958,7 +20887,7 @@
       "Crazy Heroes"
     ],
     "anisearchId": 12978,
-    "fetchedAt": "2026-10-12T05:36:28.913Z",
+    "fetchedAt": "2026-11-30T14:20:48.721Z",
     "stand": 3
   },
   "102556": {
@@ -20968,7 +20897,7 @@
       "Hen Xiyou"
     ],
     "anisearchId": 19816,
-    "fetchedAt": "2026-10-12T05:31:39.012Z",
+    "fetchedAt": "2026-11-30T14:08:02.853Z",
     "stand": 3
   },
   "102558": {
@@ -20979,7 +20908,7 @@
       "Painted Jianghu 2"
     ],
     "anisearchId": 13423,
-    "fetchedAt": "2026-10-12T05:36:35.645Z",
+    "fetchedAt": "2026-11-30T14:20:55.957Z",
     "stand": 3
   },
   "102559": {
@@ -20989,7 +20918,7 @@
       "Hua Jiang Hu Zhi Huan Shi Men Sheng"
     ],
     "anisearchId": 16860,
-    "fetchedAt": "2026-10-05T15:26:48.732Z",
+    "fetchedAt": "2026-11-30T13:52:06.757Z",
     "stand": 3
   },
   "102560": {
@@ -20999,7 +20928,7 @@
       "Hua Jiang Hu Zhi Bei Mo Ting"
     ],
     "anisearchId": 16861,
-    "fetchedAt": "2026-10-12T05:31:45.752Z",
+    "fetchedAt": "2026-11-30T14:08:09.881Z",
     "stand": 3
   },
   "102562": {
@@ -21010,10 +20939,13 @@
       "Hua Jiang Hu: Bu Liang Ren Di Er Ji",
       "Hua Jianghu Zhi Bu Liangren II",
       "Hua Jianghu: Bu Liangren Di-er Ji",
-      "Painting Rivers and Lakes 2"
+      "Painting Rivers and Lakes 2",
+      "画江湖之不良人 2",
+      "画江湖之不良人 第2季",
+      "画江湖之不良人 第二季"
     ],
     "anisearchId": 13485,
-    "fetchedAt": "2026-10-12T05:31:52.491Z",
+    "fetchedAt": "2026-11-30T14:08:16.906Z",
     "stand": 3
   },
   "102570": {
@@ -21023,7 +20955,7 @@
       "Bloody Code"
     ],
     "anisearchId": 13233,
-    "fetchedAt": "2026-10-05T15:26:55.571Z",
+    "fetchedAt": "2026-11-30T13:52:13.785Z",
     "stand": 3
   },
   "102571": {
@@ -21035,7 +20967,7 @@
       "Monster List Second Season"
     ],
     "anisearchId": 12728,
-    "fetchedAt": "2026-10-05T15:27:02.422Z",
+    "fetchedAt": "2026-11-30T13:52:20.813Z",
     "stand": 3
   },
   "102573": {
@@ -21048,12 +20980,11 @@
   "102575": {
     "titel": "The Ancient Welkin",
     "quelle": "ueberschrift",
-    "englisch": "The Ancient Welkin",
     "synonyme": [
       "Everlasting Immortal Firmament"
     ],
     "anisearchId": 13117,
-    "fetchedAt": "2026-10-05T15:27:09.266Z",
+    "fetchedAt": "2026-11-30T13:52:27.843Z",
     "stand": 3
   },
   "102576": {
@@ -21074,22 +21005,21 @@
     "titel": "Happy Forest",
     "quelle": "ueberschrift",
     "anisearchId": 12971,
-    "fetchedAt": "2026-09-27T18:52:44.352Z",
+    "fetchedAt": "2026-11-30T14:21:02.973Z",
     "stand": 3
   },
   "102578": {
     "titel": "The Gift",
     "quelle": "ueberschrift",
-    "englisch": "The Gift",
     "anisearchId": 17834,
-    "fetchedAt": "2026-09-27T18:40:02.620Z",
+    "fetchedAt": "2026-11-30T14:08:23.935Z",
     "stand": 3
   },
   "102597": {
     "titel": "Love Bites",
     "quelle": "ueberschrift",
     "anisearchId": 15396,
-    "fetchedAt": "2026-09-27T18:40:09.541Z",
+    "fetchedAt": "2026-11-30T14:08:30.963Z",
     "stand": 3
   },
   "102599": {
@@ -21099,7 +21029,7 @@
       "Fox Spirit Matchmaker Season 2"
     ],
     "anisearchId": 18634,
-    "fetchedAt": "2026-10-12T05:31:59.229Z",
+    "fetchedAt": "2026-11-30T14:08:37.992Z",
     "stand": 3
   },
   "102602": {
@@ -21109,7 +21039,7 @@
       "Fox Spirit Matchmaker Season 4"
     ],
     "anisearchId": 18636,
-    "fetchedAt": "2026-10-05T15:27:16.112Z",
+    "fetchedAt": "2026-11-30T13:52:34.863Z",
     "stand": 3
   },
   "102603": {
@@ -21119,7 +21049,7 @@
       "Fox Spirit Matchmaker Season 5"
     ],
     "anisearchId": 18637,
-    "fetchedAt": "2026-10-05T15:27:22.966Z",
+    "fetchedAt": "2026-11-30T13:52:41.885Z",
     "stand": 3
   },
   "102604": {
@@ -21219,18 +21149,17 @@
       "Twin Moons"
     ],
     "anisearchId": 11841,
-    "fetchedAt": "2026-10-12T05:32:05.969Z",
+    "fetchedAt": "2026-11-30T14:08:45.014Z",
     "stand": 3
   },
   "102646": {
     "titel": "Samurai Noodles: The Originator",
     "quelle": "ueberschrift",
-    "englisch": "Samurai Noodles: The Originator",
     "synonyme": [
       "Nissin: Samurai Noodles \"THE ORIGINATOR\""
     ],
     "anisearchId": 15465,
-    "fetchedAt": "2026-09-27T18:40:23.392Z",
+    "fetchedAt": "2026-11-30T14:08:52.042Z",
     "stand": 3
   },
   "102647": {
@@ -21240,7 +21169,7 @@
       "Lala Maji Opening Animation"
     ],
     "anisearchId": 15216,
-    "fetchedAt": "2026-09-27T18:24:20.531Z",
+    "fetchedAt": "2026-11-30T13:52:48.929Z",
     "stand": 3
   },
   "102651": {
@@ -21255,7 +21184,7 @@
       "Kao Nyantomo CM"
     ],
     "anisearchId": 13421,
-    "fetchedAt": "2026-09-27T18:24:27.453Z",
+    "fetchedAt": "2026-11-30T13:52:55.960Z",
     "stand": 3
   },
   "102663": {
@@ -21272,7 +21201,7 @@
     "titel": "Xing Youji: Fengbao Fa Mila",
     "quelle": "ueberschrift",
     "anisearchId": 13212,
-    "fetchedAt": "2026-10-05T15:27:29.823Z",
+    "fetchedAt": "2026-11-30T13:53:02.986Z",
     "stand": 3
   },
   "102680": {
@@ -21294,7 +21223,7 @@
       "Heroes Don’t Bi-Bi"
     ],
     "anisearchId": 16057,
-    "fetchedAt": "2026-10-12T05:36:42.393Z",
+    "fetchedAt": "2026-11-30T14:21:10.164Z",
     "stand": 3
   },
   "102713": {
@@ -21316,7 +21245,7 @@
       "The iDOLM@STER: Cinderella Girls Theater - 5th Anniversary Short"
     ],
     "anisearchId": 12431,
-    "fetchedAt": "2026-09-27T18:40:30.302Z",
+    "fetchedAt": "2026-11-30T14:08:59.068Z",
     "stand": 3
   },
   "102776": {
@@ -21330,28 +21259,28 @@
       "纳米核心 2"
     ],
     "anisearchId": 11513,
-    "fetchedAt": "2026-10-12T05:32:12.708Z",
+    "fetchedAt": "2026-11-30T14:09:06.092Z",
     "stand": 3
   },
   "102777": {
     "titel": "Nanocore 3rd Season",
     "quelle": "ueberschrift",
     "anisearchId": 12990,
-    "fetchedAt": "2026-10-05T15:27:36.681Z",
+    "fetchedAt": "2026-11-30T13:53:10.010Z",
     "stand": 3
   },
   "102785": {
     "titel": "Dead World",
     "quelle": "ueberschrift",
     "anisearchId": 16359,
-    "fetchedAt": "2026-10-12T05:32:19.455Z",
+    "fetchedAt": "2026-11-30T14:09:13.121Z",
     "stand": 3
   },
   "102786": {
     "titel": "Otousan wa Ai no Hito",
     "quelle": "ueberschrift",
     "anisearchId": 19781,
-    "fetchedAt": "2026-09-27T18:40:37.224Z",
+    "fetchedAt": "2026-11-30T14:09:20.145Z",
     "stand": 3
   },
   "102787": {
@@ -21361,22 +21290,21 @@
       "Mother's Supporter"
     ],
     "anisearchId": 15633,
-    "fetchedAt": "2026-09-27T18:40:44.145Z",
+    "fetchedAt": "2026-11-30T14:09:27.169Z",
     "stand": 3
   },
   "102800": {
     "titel": "GJ8 Man",
     "quelle": "ueberschrift",
-    "englisch": "GJ8 Man",
     "anisearchId": 11867,
-    "fetchedAt": "2026-09-27T18:40:51.050Z",
+    "fetchedAt": "2026-11-30T14:09:34.189Z",
     "stand": 3
   },
   "102801": {
     "titel": "Jakusansei Million Arthur",
     "quelle": "ueberschrift",
     "anisearchId": 11952,
-    "fetchedAt": "2026-09-27T18:52:51.247Z",
+    "fetchedAt": "2026-11-30T14:21:17.194Z",
     "stand": 3
   },
   "102822": {
@@ -21445,7 +21373,7 @@
       "It'd be Good if Only Little Sister Was Here"
     ],
     "anisearchId": 13180,
-    "fetchedAt": "2026-09-27T18:24:34.359Z",
+    "fetchedAt": "2026-11-30T13:53:17.037Z",
     "stand": 3
   },
   "102949": {
@@ -21521,7 +21449,7 @@
       "Star Wars: The Force Awakens"
     ],
     "anisearchId": 14321,
-    "fetchedAt": "2026-10-05T15:27:43.539Z",
+    "fetchedAt": "2026-11-30T13:53:24.055Z",
     "stand": 3
   },
   "103015": {
@@ -21532,13 +21460,12 @@
       "Mercedes-Benz x Perfume"
     ],
     "anisearchId": 11586,
-    "fetchedAt": "2026-10-12T05:36:49.133Z",
+    "fetchedAt": "2026-11-30T14:21:24.242Z",
     "stand": 3
   },
   "103022": {
     "titel": "National Husband Bring Home SS2",
     "quelle": "ueberschrift",
-    "englisch": "National Husband Bring Home SS2",
     "synonyme": [
       "Guomin Laogong Dai Huijia Di 2 Ji",
       "Guomin Laogong Dai Huijia Season 2",
@@ -21546,22 +21473,25 @@
       "国民老公带回家 第2季"
     ],
     "anisearchId": 12796,
-    "fetchedAt": "2026-10-05T15:27:50.419Z",
+    "fetchedAt": "2026-11-30T13:53:31.082Z",
     "stand": 3
   },
   "103023": {
     "titel": "National Husband Bring Home SS3",
     "quelle": "ueberschrift",
-    "englisch": "National Husband Bring Home SS3",
     "synonyme": [
       "Bringing Back Home Mr. Perfect 3rd Season",
       "Guo Min Lao Gong Dai Hui Jia 3",
       "Guo Min Lao Gong Dai Hui Jia Di San Ji",
       "Guo Min Lao Gong Dai Hui Jia Season 3",
-      "Guomin Laogong Dai Huijia Di-san Ji"
+      "Guomin Laogong Dai Huijia Di-san Ji",
+      "How to Steal 55 Kisses 3rd Season",
+      "Taking Everybody’s Husband Home 3rd Season",
+      "国民老公带回家 第3季",
+      "国民老公带回家 第三季"
     ],
     "anisearchId": 14309,
-    "fetchedAt": "2026-10-05T15:27:57.289Z",
+    "fetchedAt": "2026-11-30T13:53:38.106Z",
     "stand": 3
   },
   "103048": {
@@ -21620,7 +21550,7 @@
       "The Legend of Ancient Soul"
     ],
     "anisearchId": 13048,
-    "fetchedAt": "2026-10-05T15:28:04.155Z",
+    "fetchedAt": "2026-11-30T13:53:45.133Z",
     "stand": 3
   },
   "103161": {
@@ -21630,7 +21560,7 @@
       "AOTU World"
     ],
     "anisearchId": 12576,
-    "fetchedAt": "2026-10-12T05:32:26.196Z",
+    "fetchedAt": "2026-11-30T14:09:41.204Z",
     "stand": 3
   },
   "103162": {
@@ -21644,7 +21574,7 @@
       "凹凸世界 第2季"
     ],
     "anisearchId": 13098,
-    "fetchedAt": "2026-10-05T15:28:11.027Z",
+    "fetchedAt": "2026-11-30T13:53:52.168Z",
     "stand": 3
   },
   "103176": {
@@ -21726,7 +21656,7 @@
       "CMFU Xueyuan: Shenshi Ji Jijian Dongman"
     ],
     "anisearchId": 13925,
-    "fetchedAt": "2026-10-05T15:28:17.882Z",
+    "fetchedAt": "2026-11-30T13:53:59.191Z",
     "stand": 3
   },
   "103334": {
@@ -21738,7 +21668,7 @@
       "CMFU Xueyuan: Wangzi Peng Peng Qiu"
     ],
     "anisearchId": 13917,
-    "fetchedAt": "2026-10-12T05:32:32.934Z",
+    "fetchedAt": "2026-11-30T14:09:48.226Z",
     "stand": 3
   },
   "103340": {
@@ -21748,7 +21678,7 @@
       "Kai Feng Story"
     ],
     "anisearchId": 13118,
-    "fetchedAt": "2026-10-05T15:28:24.733Z",
+    "fetchedAt": "2026-11-30T13:54:06.234Z",
     "stand": 3
   },
   "103350": {
@@ -21772,7 +21702,7 @@
       "勇者大冒险第二季"
     ],
     "anisearchId": 14136,
-    "fetchedAt": "2026-10-12T05:32:39.672Z",
+    "fetchedAt": "2026-11-30T14:09:55.244Z",
     "stand": 3
   },
   "103352": {
@@ -21782,7 +21712,7 @@
       "Brave Adventure"
     ],
     "anisearchId": 14086,
-    "fetchedAt": "2026-10-12T05:36:55.880Z",
+    "fetchedAt": "2026-11-30T14:21:31.263Z",
     "stand": 3
   },
   "103361": {
@@ -21793,18 +21723,18 @@
       "Shiwan Ge Lengxiaohua 3",
       "十万个冷笑话 第3季",
       "十萬個冷笑話 第3季",
-      "十萬個冷笑話 第三季"
+      "十萬個冷笑話 第三季",
+      "One Hundred Thousand Bad Jokes 3rd Season"
     ],
     "anisearchId": 11704,
-    "fetchedAt": "2026-10-12T05:37:02.613Z",
+    "fetchedAt": "2026-11-30T14:21:38.303Z",
     "stand": 3
   },
   "103369": {
     "titel": "Don’t Tell Mom",
     "quelle": "ueberschrift",
-    "englisch": "Don’t Tell Mom",
     "anisearchId": 15416,
-    "fetchedAt": "2026-10-12T05:37:09.367Z",
+    "fetchedAt": "2026-11-30T14:21:45.337Z",
     "stand": 3
   },
   "103401": {
@@ -21822,16 +21752,15 @@
   "103402": {
     "titel": "What Happens Before War?",
     "quelle": "ueberschrift",
-    "englisch": "What Happens Before War?",
     "anisearchId": 11285,
-    "fetchedAt": "2026-10-12T05:32:46.410Z",
+    "fetchedAt": "2026-11-30T14:10:02.264Z",
     "stand": 3
   },
   "103419": {
     "titel": "Tomato ni Natta Otokonoko",
     "quelle": "ueberschrift",
     "anisearchId": 10748,
-    "fetchedAt": "2026-10-12T05:37:16.105Z",
+    "fetchedAt": "2026-11-30T14:21:52.364Z",
     "stand": 3
   },
   "103423": {
@@ -21841,7 +21770,7 @@
       "Infinity Nado 3"
     ],
     "anisearchId": 12331,
-    "fetchedAt": "2026-10-12T05:37:22.850Z",
+    "fetchedAt": "2026-11-30T14:21:59.390Z",
     "stand": 3
   },
   "103493": {
@@ -21851,7 +21780,7 @@
       "Cockroach Princess"
     ],
     "anisearchId": 11639,
-    "fetchedAt": "2026-10-12T05:37:29.588Z",
+    "fetchedAt": "2026-11-30T14:22:06.421Z",
     "stand": 3
   },
   "103505": {
@@ -21863,7 +21792,7 @@
       "Sugio: Mori de Koi wo Shite"
     ],
     "anisearchId": 11110,
-    "fetchedAt": "2026-10-12T05:37:36.340Z",
+    "fetchedAt": "2026-11-30T14:22:13.444Z",
     "stand": 3
   },
   "103543": {
@@ -21901,7 +21830,7 @@
     "titel": "Usamaru",
     "quelle": "ueberschrift",
     "anisearchId": 11669,
-    "fetchedAt": "2026-10-12T05:32:53.151Z",
+    "fetchedAt": "2026-11-30T14:10:09.286Z",
     "stand": 3
   },
   "103690": {
@@ -21921,7 +21850,7 @@
       "Revelation"
     ],
     "anisearchId": 20438,
-    "fetchedAt": "2026-10-05T15:28:31.595Z",
+    "fetchedAt": "2026-11-30T13:54:13.254Z",
     "stand": 3
   },
   "103709": {
@@ -21944,21 +21873,21 @@
       "Sono Te."
     ],
     "anisearchId": 13058,
-    "fetchedAt": "2026-10-05T15:28:38.442Z",
+    "fetchedAt": "2026-11-30T13:54:20.292Z",
     "stand": 3
   },
   "103714": {
     "titel": "Onaka Hime",
     "quelle": "ueberschrift",
     "anisearchId": 10564,
-    "fetchedAt": "2026-10-12T05:37:43.076Z",
+    "fetchedAt": "2026-11-30T14:22:20.468Z",
     "stand": 3
   },
   "103715": {
     "titel": "Go! Samurai",
     "quelle": "ueberschrift",
     "anisearchId": 10183,
-    "fetchedAt": "2026-10-12T05:32:59.898Z",
+    "fetchedAt": "2026-11-30T14:10:16.318Z",
     "stand": 3
   },
   "103717": {
@@ -22039,7 +21968,7 @@
       "猪猪侠番外篇之拼装特工队"
     ],
     "anisearchId": 13664,
-    "fetchedAt": "2026-10-12T05:33:06.643Z",
+    "fetchedAt": "2026-11-30T14:10:23.338Z",
     "stand": 3
   },
   "104003": {
@@ -22229,7 +22158,7 @@
     "titel": "Tokyo Cosmo",
     "quelle": "ueberschrift",
     "anisearchId": 11133,
-    "fetchedAt": "2026-10-12T05:37:49.818Z",
+    "fetchedAt": "2026-11-30T14:22:27.515Z",
     "stand": 3
   },
   "104175": {
@@ -22334,7 +22263,7 @@
       "Nine Songs of the Moving Heavens"
     ],
     "anisearchId": 13960,
-    "fetchedAt": "2026-10-12T05:33:13.383Z",
+    "fetchedAt": "2026-11-30T14:10:30.366Z",
     "stand": 3
   },
   "104334": {
@@ -22351,7 +22280,7 @@
     "titel": "Nüsheng Sushe Richang",
     "quelle": "ueberschrift",
     "anisearchId": 13237,
-    "fetchedAt": "2026-10-12T05:33:20.138Z",
+    "fetchedAt": "2026-11-30T14:10:37.403Z",
     "stand": 3
   },
   "104371": {
@@ -22381,7 +22310,7 @@
       "Ai wo Komete"
     ],
     "anisearchId": 11466,
-    "fetchedAt": "2026-10-12T05:37:56.550Z",
+    "fetchedAt": "2026-11-30T14:22:34.537Z",
     "stand": 3
   },
   "104378": {
@@ -22455,7 +22384,7 @@
     "titel": "Futari wa Precure Splash Star: Maji Doki 3D Theater",
     "quelle": "ueberschrift",
     "anisearchId": 7363,
-    "fetchedAt": "2026-09-27T13:28:12.127Z",
+    "fetchedAt": "2026-11-30T13:44:50.291Z",
     "stand": 3
   },
   "104437": {
@@ -22544,7 +22473,7 @@
       "Balala the Fairies: Finding Melody"
     ],
     "anisearchId": 11341,
-    "fetchedAt": "2026-10-12T05:38:03.296Z",
+    "fetchedAt": "2026-11-30T14:22:41.572Z",
     "stand": 3
   },
   "104509": {
@@ -22555,7 +22484,7 @@
       "Balala the Fairies Season 4"
     ],
     "anisearchId": 12559,
-    "fetchedAt": "2026-10-12T05:33:26.870Z",
+    "fetchedAt": "2026-11-30T14:10:44.434Z",
     "stand": 3
   },
   "104530": {
@@ -22576,7 +22505,7 @@
       "Sword Dynasty 2"
     ],
     "anisearchId": 13159,
-    "fetchedAt": "2026-10-05T15:28:45.297Z",
+    "fetchedAt": "2026-11-30T13:54:27.314Z",
     "stand": 3
   },
   "104557": {
@@ -22859,7 +22788,7 @@
       "Eyedrops"
     ],
     "anisearchId": 12043,
-    "fetchedAt": "2026-09-27T18:40:57.975Z",
+    "fetchedAt": "2026-11-30T14:10:51.467Z",
     "stand": 3
   },
   "105893": {
@@ -23014,7 +22943,7 @@
     "titel": "Nisekoimonogatari",
     "quelle": "ueberschrift",
     "anisearchId": 11392,
-    "fetchedAt": "2026-09-27T12:43:06.291Z",
+    "fetchedAt": "2026-11-30T14:22:48.592Z",
     "stand": 3
   },
   "106496": {
@@ -23476,7 +23405,7 @@
     "titel": "Shining Star",
     "quelle": "ueberschrift",
     "anisearchId": 14589,
-    "fetchedAt": "2026-10-05T15:28:52.146Z",
+    "fetchedAt": "2026-11-30T13:54:34.335Z",
     "stand": 3
   },
   "107743": {
@@ -23552,7 +23481,7 @@
       "Age of Gunslingers / Project G"
     ],
     "anisearchId": 16963,
-    "fetchedAt": "2026-10-05T15:28:59.013Z",
+    "fetchedAt": "2026-11-30T13:54:41.353Z",
     "stand": 3
   },
   "107909": {
@@ -24047,14 +23976,14 @@
     "titel": "Capsule Boy",
     "quelle": "ueberschrift",
     "anisearchId": 14371,
-    "fetchedAt": "2026-10-12T05:33:33.620Z",
+    "fetchedAt": "2026-11-30T14:10:58.489Z",
     "stand": 3
   },
   "108997": {
     "titel": "Historical: Shinsengumi",
     "quelle": "ueberschrift",
     "anisearchId": 11282,
-    "fetchedAt": "2026-09-27T18:41:04.878Z",
+    "fetchedAt": "2026-11-30T14:11:05.515Z",
     "stand": 3
   },
   "109002": {
@@ -24147,7 +24076,7 @@
     "titel": "Xiagu Zhongan Zu",
     "quelle": "ueberschrift",
     "anisearchId": 15081,
-    "fetchedAt": "2026-10-05T15:29:05.869Z",
+    "fetchedAt": "2026-11-30T13:54:48.374Z",
     "stand": 3
   },
   "109153": {
@@ -24341,7 +24270,7 @@
     "titel": "Oyako wa Tsuzuku yo",
     "quelle": "ueberschrift",
     "anisearchId": 13223,
-    "fetchedAt": "2026-10-05T15:29:12.737Z",
+    "fetchedAt": "2026-11-30T13:54:55.410Z",
     "stand": 3
   },
   "109731": {
@@ -24368,7 +24297,7 @@
       "Eiga Star Twinkle Precure: Hoshi no Uta ni Omoi wo Komete"
     ],
     "anisearchId": 14054,
-    "fetchedAt": "2026-09-27T12:20:48.070Z",
+    "fetchedAt": "2026-11-30T13:42:57.687Z",
     "stand": 3
   },
   "109745": {
@@ -24398,16 +24327,15 @@
   "109870": {
     "titel": "Turning Mecard",
     "quelle": "ueberschrift",
-    "englisch": "Turning Mecard",
     "anisearchId": 12692,
-    "fetchedAt": "2026-10-12T05:38:10.026Z",
+    "fetchedAt": "2026-11-30T14:22:55.640Z",
     "stand": 3
   },
   "109871": {
     "titel": "Turning Mecard W",
     "quelle": "ueberschrift",
     "anisearchId": 12693,
-    "fetchedAt": "2026-10-12T05:33:40.355Z",
+    "fetchedAt": "2026-11-30T14:11:12.546Z",
     "stand": 3
   },
   "109931": {
@@ -24516,9 +24444,8 @@
   "110250": {
     "titel": "The Light at Night in Summer",
     "quelle": "ueberschrift",
-    "englisch": "The Light at Night in Summer",
     "anisearchId": 13232,
-    "fetchedAt": "2026-10-12T05:38:16.771Z",
+    "fetchedAt": "2026-11-30T14:23:02.676Z",
     "stand": 3
   },
   "110261": {
@@ -24636,7 +24563,7 @@
       "The Immortal Legend"
     ],
     "anisearchId": 15171,
-    "fetchedAt": "2026-10-05T15:29:19.582Z",
+    "fetchedAt": "2026-11-30T13:55:02.437Z",
     "stand": 3
   },
   "110419": {
@@ -24685,7 +24612,7 @@
       "Patisserie Monster"
     ],
     "anisearchId": 11459,
-    "fetchedAt": "2026-10-12T05:33:47.096Z",
+    "fetchedAt": "2026-11-30T14:11:19.575Z",
     "stand": 3
   },
   "110495": {
@@ -24755,7 +24682,7 @@
       "Pokémon: Eevee and Colorful Friends"
     ],
     "anisearchId": 14754,
-    "fetchedAt": "2026-10-05T15:29:26.444Z",
+    "fetchedAt": "2026-11-30T13:55:09.476Z",
     "stand": 3
   },
   "110639": {
@@ -25488,7 +25415,7 @@
     "titel": "PochiHana",
     "quelle": "ueberschrift",
     "anisearchId": 12548,
-    "fetchedAt": "2026-10-12T05:33:53.835Z",
+    "fetchedAt": "2026-11-30T14:11:26.610Z",
     "stand": 3
   },
   "113221": {
@@ -26210,7 +26137,7 @@
       "The Lost Breakfast"
     ],
     "anisearchId": 19535,
-    "fetchedAt": "2026-10-12T05:38:23.509Z",
+    "fetchedAt": "2026-11-30T14:23:09.714Z",
     "stand": 3
   },
   "114474": {
@@ -26485,7 +26412,7 @@
     "titel": "Jinryoku Senkan!? Shiokaze Sawakaze",
     "quelle": "ueberschrift",
     "anisearchId": 12686,
-    "fetchedAt": "2026-09-27T18:24:48.170Z",
+    "fetchedAt": "2026-11-30T13:55:16.497Z",
     "stand": 3
   },
   "115107": {
@@ -26560,7 +26487,7 @@
       "KxDrop!!"
     ],
     "anisearchId": 13023,
-    "fetchedAt": "2026-09-27T18:24:55.068Z",
+    "fetchedAt": "2026-11-30T13:55:23.537Z",
     "stand": 3
   },
   "115519": {
@@ -26788,7 +26715,7 @@
     "titel": "Kakushigoto PV",
     "quelle": "ueberschrift",
     "anisearchId": 11712,
-    "fetchedAt": "2026-10-12T05:34:00.577Z",
+    "fetchedAt": "2026-11-30T14:11:33.633Z",
     "stand": 3
   },
   "116010": {
@@ -26806,14 +26733,14 @@
       "YowaPeda Bicycle Traffic Safety Campaign"
     ],
     "anisearchId": 11728,
-    "fetchedAt": "2026-09-27T18:41:11.808Z",
+    "fetchedAt": "2026-11-30T14:11:40.653Z",
     "stand": 3
   },
   "116059": {
     "titel": "Tama Pawns",
     "quelle": "ueberschrift",
     "anisearchId": 12191,
-    "fetchedAt": "2026-09-27T18:25:01.967Z",
+    "fetchedAt": "2026-11-30T13:55:30.557Z",
     "stand": 3
   },
   "116073": {
@@ -26849,7 +26776,7 @@
     "titel": "Jewelpet: Attack Chance!?",
     "quelle": "ueberschrift",
     "anisearchId": 11129,
-    "fetchedAt": "2026-09-27T18:41:18.739Z",
+    "fetchedAt": "2026-11-30T14:11:47.679Z",
     "stand": 3
   },
   "116173": {
@@ -27158,7 +27085,7 @@
     "titel": "Himitsukessha Taka no Tsume GT",
     "quelle": "ueberschrift",
     "anisearchId": 12735,
-    "fetchedAt": "2026-09-27T18:41:25.663Z",
+    "fetchedAt": "2026-11-30T14:11:54.699Z",
     "stand": 3
   },
   "117325": {
@@ -27276,14 +27203,14 @@
     "titel": "Cogimyun",
     "quelle": "ueberschrift",
     "anisearchId": 12804,
-    "fetchedAt": "2026-09-27T18:25:08.869Z",
+    "fetchedAt": "2026-11-30T13:55:37.595Z",
     "stand": 3
   },
   "118030": {
     "titel": "Hachigatsu no Cinderella Nine",
     "quelle": "ueberschrift",
     "anisearchId": 13608,
-    "fetchedAt": "2026-10-12T05:34:07.324Z",
+    "fetchedAt": "2026-11-30T14:12:01.725Z",
     "stand": 3
   },
   "118031": {
@@ -27436,7 +27363,7 @@
       "The Legend of Super Normal City Kashiwa"
     ],
     "anisearchId": 15568,
-    "fetchedAt": "2026-09-27T18:41:32.578Z",
+    "fetchedAt": "2026-11-30T14:12:08.751Z",
     "stand": 3
   },
   "119403": {
@@ -27456,7 +27383,7 @@
       "Kamigami no Ki Christmas Special"
     ],
     "anisearchId": 12426,
-    "fetchedAt": "2026-10-12T05:34:14.066Z",
+    "fetchedAt": "2026-11-30T14:12:15.774Z",
     "stand": 3
   },
   "119696": {
@@ -27491,7 +27418,7 @@
       "Sanyo CM: Adventure without a Map"
     ],
     "anisearchId": 12544,
-    "fetchedAt": "2026-09-27T18:25:15.766Z",
+    "fetchedAt": "2026-11-30T13:55:44.617Z",
     "stand": 3
   },
   "119795": {
@@ -27502,7 +27429,7 @@
       "Musicians of the Forest"
     ],
     "anisearchId": 10901,
-    "fetchedAt": "2026-09-27T18:52:58.174Z",
+    "fetchedAt": "2026-11-30T14:23:16.730Z",
     "stand": 3
   },
   "119824": {
@@ -27530,7 +27457,7 @@
       "Kyoto Municipal Transportation Bureau CM"
     ],
     "anisearchId": 11520,
-    "fetchedAt": "2026-09-27T18:25:22.681Z",
+    "fetchedAt": "2026-11-30T13:55:51.656Z",
     "stand": 3
   },
   "119873": {
@@ -28070,7 +27997,7 @@
     "titel": "Eiga Healin’ Good Precure: Yume no Machi de Kyun! Tto Go Go! Dai Henshin!!",
     "quelle": "ueberschrift",
     "anisearchId": 15427,
-    "fetchedAt": "2026-09-27T12:12:42.607Z",
+    "fetchedAt": "2026-11-30T13:42:43.601Z",
     "stand": 3
   },
   "121043": {
@@ -28133,7 +28060,7 @@
     "titel": "Nüsheng Sushe Richang Di 2 Ji",
     "quelle": "ueberschrift",
     "anisearchId": 13346,
-    "fetchedAt": "2026-10-05T15:29:33.301Z",
+    "fetchedAt": "2026-11-30T13:55:58.675Z",
     "stand": 3
   },
   "121225": {
@@ -28161,14 +28088,14 @@
       "甜心格格Ⅲ"
     ],
     "anisearchId": 18661,
-    "fetchedAt": "2026-10-05T15:29:40.162Z",
+    "fetchedAt": "2026-11-30T13:56:05.708Z",
     "stand": 3
   },
   "121296": {
     "titel": "Qin Shi Ming Yue: Yi Zhe Ru Shi",
     "quelle": "ueberschrift",
     "anisearchId": 13744,
-    "fetchedAt": "2026-10-05T15:29:47.031Z",
+    "fetchedAt": "2026-11-30T13:56:12.735Z",
     "stand": 3
   },
   "121299": {
@@ -28178,7 +28105,7 @@
       "Qin's Moon: Lady Xiang Descends"
     ],
     "anisearchId": 13584,
-    "fetchedAt": "2026-10-12T05:38:30.253Z",
+    "fetchedAt": "2026-11-30T14:23:23.775Z",
     "stand": 3
   },
   "121433": {
@@ -28188,7 +28115,7 @@
       "Chain Chronicle Girls"
     ],
     "anisearchId": 16248,
-    "fetchedAt": "2026-10-12T05:34:20.813Z",
+    "fetchedAt": "2026-11-30T14:12:22.797Z",
     "stand": 3
   },
   "121467": {
@@ -28285,7 +28212,7 @@
     "titel": "Enoshimans",
     "quelle": "ueberschrift",
     "anisearchId": 12689,
-    "fetchedAt": "2026-09-27T18:25:29.576Z",
+    "fetchedAt": "2026-11-30T13:56:19.760Z",
     "stand": 3
   },
   "121720": {
@@ -28345,7 +28272,7 @@
       "Valhait Rising: What Excitement"
     ],
     "anisearchId": 11716,
-    "fetchedAt": "2026-10-12T05:34:27.551Z",
+    "fetchedAt": "2026-11-30T14:12:29.828Z",
     "stand": 3
   },
   "122248": {
@@ -28704,7 +28631,7 @@
       "The Three-body Problem in MC Season 2"
     ],
     "anisearchId": 19560,
-    "fetchedAt": "2026-10-12T05:34:34.299Z",
+    "fetchedAt": "2026-11-30T14:12:36.854Z",
     "stand": 3
   },
   "123028": {
@@ -28729,7 +28656,7 @@
       "Anime-Gatari x Koukaku Kidoutai Collab Eizou"
     ],
     "anisearchId": 18610,
-    "fetchedAt": "2026-09-27T14:42:36.574Z",
+    "fetchedAt": "2026-11-30T14:23:30.811Z",
     "stand": 3
   },
   "123079": {
@@ -29177,9 +29104,8 @@
   "125575": {
     "titel": "Lights of Sand",
     "quelle": "ueberschrift",
-    "englisch": "Lights of Sand",
     "anisearchId": 14897,
-    "fetchedAt": "2026-10-05T15:29:53.898Z",
+    "fetchedAt": "2026-11-30T13:56:26.782Z",
     "stand": 3
   },
   "125640": {
@@ -29279,7 +29205,7 @@
     "titel": "Nihonbashi City Dressing for Tokyo 2020",
     "quelle": "ueberschrift",
     "anisearchId": 12515,
-    "fetchedAt": "2026-09-27T18:25:36.476Z",
+    "fetchedAt": "2026-11-30T13:56:33.805Z",
     "stand": 3
   },
   "126168": {
@@ -29294,7 +29220,7 @@
     "titel": "Ippou Nippon Mukashibanashi",
     "quelle": "ueberschrift",
     "anisearchId": 11500,
-    "fetchedAt": "2026-09-27T18:41:39.495Z",
+    "fetchedAt": "2026-11-30T14:12:43.876Z",
     "stand": 3
   },
   "126192": {
@@ -29820,13 +29746,12 @@
   "126887": {
     "titel": "Kumo no Mori no Marcus",
     "quelle": "ueberschrift",
-    "englisch": "Kumo no Mori no Marcus",
     "synonyme": [
       "Kumo no Mori Marcus",
       "Skyripper Marcus"
     ],
     "anisearchId": 16116,
-    "fetchedAt": "2026-10-05T15:30:00.760Z",
+    "fetchedAt": "2026-11-30T13:56:40.827Z",
     "stand": 3
   },
   "126888": {
@@ -29876,7 +29801,7 @@
       "Fog Hill of Five Elements"
     ],
     "anisearchId": 14911,
-    "fetchedAt": "2026-10-12T05:34:41.041Z",
+    "fetchedAt": "2026-11-30T14:12:50.894Z",
     "stand": 3
   },
   "127149": {
@@ -29945,7 +29870,7 @@
     "titel": "Midori no Kuni no Otomodachi: Koeda-chan",
     "quelle": "ueberschrift",
     "anisearchId": 12374,
-    "fetchedAt": "2026-09-27T18:25:43.371Z",
+    "fetchedAt": "2026-11-30T13:56:47.850Z",
     "stand": 3
   },
   "127536": {
@@ -30240,7 +30165,7 @@
     "titel": "Turning Mecard W Season 2",
     "quelle": "ueberschrift",
     "anisearchId": 13559,
-    "fetchedAt": "2026-10-05T15:30:07.627Z",
+    "fetchedAt": "2026-11-30T13:56:54.890Z",
     "stand": 3
   },
   "128979": {
@@ -30250,7 +30175,7 @@
       "Turning Mecard W: Van Dine's Secret"
     ],
     "anisearchId": 13810,
-    "fetchedAt": "2026-10-05T15:30:14.472Z",
+    "fetchedAt": "2026-11-30T13:57:01.917Z",
     "stand": 3
   },
   "129068": {
@@ -30274,7 +30199,7 @@
       "机甲兽神3"
     ],
     "anisearchId": 14980,
-    "fetchedAt": "2026-10-12T05:34:47.787Z",
+    "fetchedAt": "2026-11-30T14:12:57.926Z",
     "stand": 3
   },
   "129177": {
@@ -30285,7 +30210,7 @@
       "Opti Morphs 2"
     ],
     "anisearchId": 14942,
-    "fetchedAt": "2026-10-05T15:30:21.340Z",
+    "fetchedAt": "2026-11-30T13:57:08.957Z",
     "stand": 3
   },
   "129190": {
@@ -30343,7 +30268,7 @@
       "Magical Legend: Rise to Immortality"
     ],
     "anisearchId": 16123,
-    "fetchedAt": "2026-10-12T05:34:54.528Z",
+    "fetchedAt": "2026-11-30T14:13:04.964Z",
     "stand": 3
   },
   "129220": {
@@ -30353,7 +30278,7 @@
       "Rise to Immortality II"
     ],
     "anisearchId": 16125,
-    "fetchedAt": "2026-10-05T15:30:28.192Z",
+    "fetchedAt": "2026-11-30T13:57:15.984Z",
     "stand": 3
   },
   "129221": {
@@ -30563,7 +30488,7 @@
       "Honkai Impact 3: Reburn"
     ],
     "anisearchId": 15537,
-    "fetchedAt": "2026-10-05T15:30:35.060Z",
+    "fetchedAt": "2026-11-30T13:57:23.010Z",
     "stand": 3
   },
   "129688": {
@@ -30592,7 +30517,7 @@
     "titel": "Xiang Si",
     "quelle": "ueberschrift",
     "anisearchId": 12539,
-    "fetchedAt": "2026-10-12T05:35:01.273Z",
+    "fetchedAt": "2026-11-30T14:13:11.982Z",
     "stand": 3
   },
   "129770": {
@@ -30698,12 +30623,11 @@
   "130226": {
     "titel": "The Haunted House: The Secret of the Ghost Ball",
     "quelle": "ueberschrift",
-    "englisch": "The Haunted House: The Secret of the Ghost Ball",
     "synonyme": [
       "Mystery Apartment: Ghost Ball Secret"
     ],
     "anisearchId": 14088,
-    "fetchedAt": "2026-10-12T05:35:08.014Z",
+    "fetchedAt": "2026-11-30T14:13:19.009Z",
     "stand": 3
   },
   "130296": {
@@ -30915,7 +30839,7 @@
       "Romance of the Three Kingdoms (2017)"
     ],
     "anisearchId": 18239,
-    "fetchedAt": "2026-10-05T15:30:41.926Z",
+    "fetchedAt": "2026-11-30T13:57:30.026Z",
     "stand": 3
   },
   "130873": {
@@ -31254,7 +31178,7 @@
       "A Polar Bear in Love: Ice Wall Slam"
     ],
     "anisearchId": 13017,
-    "fetchedAt": "2026-09-27T18:25:50.271Z",
+    "fetchedAt": "2026-11-30T13:57:37.048Z",
     "stand": 3
   },
   "132061": {
@@ -31438,7 +31362,7 @@
     "titel": "Kubbe Gachapin Mukku",
     "quelle": "ueberschrift",
     "anisearchId": 12130,
-    "fetchedAt": "2026-09-27T18:41:46.411Z",
+    "fetchedAt": "2026-11-30T14:13:26.031Z",
     "stand": 3
   },
   "132679": {
@@ -31883,7 +31807,7 @@
     "titel": "Oniku Daisuki! Zeushi-kun: Suteki na Hamburger",
     "quelle": "ueberschrift",
     "anisearchId": 11579,
-    "fetchedAt": "2026-09-27T18:41:53.332Z",
+    "fetchedAt": "2026-11-30T14:13:33.054Z",
     "stand": 3
   },
   "135511": {
@@ -31930,7 +31854,7 @@
       "Tropical-Rouge! Precure the Movie: The Snow Princess and the Miraculous Ring"
     ],
     "anisearchId": 16655,
-    "fetchedAt": "2026-09-27T12:14:26.640Z",
+    "fetchedAt": "2026-11-30T13:42:50.641Z",
     "stand": 3
   },
   "135866": {
@@ -34371,9 +34295,8 @@
   "143305": {
     "titel": "Milpom Pilot",
     "quelle": "ueberschrift",
-    "englisch": "Milpom Pilot",
     "anisearchId": 10899,
-    "fetchedAt": "2026-09-27T18:53:05.107Z",
+    "fetchedAt": "2026-11-30T14:23:37.858Z",
     "stand": 3
   },
   "143307": {
@@ -34557,7 +34480,7 @@
     "titel": "Eiga Delicious Party Precure: Yume Miru Oko-sama Lunch!",
     "quelle": "ueberschrift",
     "anisearchId": 17110,
-    "fetchedAt": "2026-09-27T12:10:44.593Z",
+    "fetchedAt": "2026-11-30T13:42:36.575Z",
     "stand": 3
   },
   "144779": {
@@ -34755,7 +34678,7 @@
       "Ponkotsu Quest x Vinland Saga Special"
     ],
     "anisearchId": 10874,
-    "fetchedAt": "2026-09-27T12:43:34.026Z",
+    "fetchedAt": "2026-11-30T14:23:44.891Z",
     "stand": 3
   },
   "145909": {
@@ -35081,7 +35004,7 @@
     "titel": "Ryuuzou to Shichinin no Kobun-tachi",
     "quelle": "ueberschrift",
     "anisearchId": 10844,
-    "fetchedAt": "2026-09-27T18:53:12.035Z",
+    "fetchedAt": "2026-11-30T14:23:51.936Z",
     "stand": 3
   },
   "147133": {
@@ -35293,14 +35216,14 @@
       "Haru’s Funeral of a Rainbow"
     ],
     "anisearchId": 13227,
-    "fetchedAt": "2026-09-27T18:42:00.254Z",
+    "fetchedAt": "2026-11-30T14:13:40.073Z",
     "stand": 3
   },
   "148667": {
     "titel": "Weaving",
     "quelle": "ueberschrift",
     "anisearchId": 16316,
-    "fetchedAt": "2026-09-27T18:26:04.075Z",
+    "fetchedAt": "2026-11-30T13:57:44.070Z",
     "stand": 3
   },
   "148819": {
@@ -36623,7 +36546,7 @@
       "Growing Up"
     ],
     "anisearchId": 19843,
-    "fetchedAt": "2026-09-27T18:26:10.989Z",
+    "fetchedAt": "2026-11-30T13:57:51.091Z",
     "stand": 3
   },
   "155254": {
@@ -36637,7 +36560,7 @@
       "The Totem Warrior 2"
     ],
     "anisearchId": 13049,
-    "fetchedAt": "2026-09-27T18:26:17.895Z",
+    "fetchedAt": "2026-11-30T13:57:58.108Z",
     "stand": 3
   },
   "155302": {
@@ -38318,7 +38241,7 @@
     "titel": "Lycoris Recoil (Shinsaku Animation)",
     "quelle": "ueberschrift",
     "anisearchId": 18206,
-    "fetchedAt": "2026-10-26T05:12:28.270Z",
+    "fetchedAt": "2026-11-30T13:44:57.318Z",
     "stand": 3
   },
   "161505": {
@@ -38799,7 +38722,7 @@
       "Cardcaptor Sakura: Clear Card Arc (Sequel)"
     ],
     "anisearchId": 18326,
-    "fetchedAt": "2026-10-26T05:12:35.235Z",
+    "fetchedAt": "2026-11-30T13:45:04.343Z",
     "stand": 3
   },
   "163364": {
@@ -39109,7 +39032,7 @@
     "titel": "Macross (Shin Series)",
     "quelle": "ueberschrift",
     "anisearchId": 12706,
-    "fetchedAt": "2026-10-26T05:12:42.193Z",
+    "fetchedAt": "2026-11-30T13:45:11.365Z",
     "stand": 3
   },
   "165855": {
@@ -39975,7 +39898,7 @@
     "titel": "Wonderful Precure! The Movie!",
     "quelle": "ueberschrift",
     "anisearchId": 19143,
-    "fetchedAt": "2026-09-27T12:03:35.025Z",
+    "fetchedAt": "2026-11-30T13:42:29.537Z",
     "stand": 3
   },
   "169418": {
@@ -40156,9 +40079,8 @@
   "169792": {
     "titel": "Fintan",
     "quelle": "ueberschrift",
-    "englisch": "Fintan",
     "anisearchId": 12293,
-    "fetchedAt": "2026-09-27T18:26:31.732Z",
+    "fetchedAt": "2026-11-30T13:58:05.127Z",
     "stand": 3
   },
   "169911": {
@@ -40467,7 +40389,7 @@
       "Legend of the Galactic Heroes: Die Neue These (Sequel)"
     ],
     "anisearchId": 18846,
-    "fetchedAt": "2026-10-26T05:12:49.113Z",
+    "fetchedAt": "2026-11-30T13:45:18.410Z",
     "stand": 3
   },
   "170822": {
@@ -40556,7 +40478,7 @@
       "ウルトラマン ~ダークネスヒールズ~"
     ],
     "anisearchId": 19574,
-    "fetchedAt": "2026-10-26T05:12:56.069Z",
+    "fetchedAt": "2026-11-30T13:45:25.437Z",
     "stand": 3
   },
   "171029": {
@@ -40675,7 +40597,7 @@
       "Future Photon Harima Sakura Nex Ray"
     ],
     "anisearchId": 13312,
-    "fetchedAt": "2026-09-27T18:26:38.654Z",
+    "fetchedAt": "2026-11-30T13:58:12.148Z",
     "stand": 3
   },
   "171457": {
@@ -41621,7 +41543,7 @@
       "The Space Cat"
     ],
     "anisearchId": 11332,
-    "fetchedAt": "2026-09-27T18:42:07.186Z",
+    "fetchedAt": "2026-11-30T14:13:47.098Z",
     "stand": 3
   },
   "176881": {
@@ -41742,7 +41664,7 @@
       "Ponkotsu Quest: Season 3"
     ],
     "anisearchId": 12323,
-    "fetchedAt": "2026-09-27T12:38:29.089Z",
+    "fetchedAt": "2026-11-30T14:13:54.115Z",
     "stand": 3
   },
   "177227": {
@@ -41752,7 +41674,7 @@
       "Ponkotsu Quest: Season 4"
     ],
     "anisearchId": 12324,
-    "fetchedAt": "2026-09-27T12:31:46.773Z",
+    "fetchedAt": "2026-11-30T13:58:19.171Z",
     "stand": 3
   },
   "177230": {
@@ -42406,7 +42328,7 @@
       "Letters to the Future: From the Middle of This Path"
     ],
     "anisearchId": 11286,
-    "fetchedAt": "2026-09-27T18:42:14.106Z",
+    "fetchedAt": "2026-11-30T14:14:01.146Z",
     "stand": 3
   },
   "179777": {
@@ -42892,7 +42814,7 @@
       "Tamagotchi! Tama Tomo Daishuu Go"
     ],
     "anisearchId": 10283,
-    "fetchedAt": "2026-09-27T18:53:18.942Z",
+    "fetchedAt": "2026-11-30T14:23:58.972Z",
     "stand": 3
   },
   "181776": {
@@ -43221,7 +43143,7 @@
       "You and Idol Precure the Movie"
     ],
     "anisearchId": 20088,
-    "fetchedAt": "2026-09-27T12:00:13.676Z",
+    "fetchedAt": "2026-11-30T13:42:22.489Z",
     "stand": 3
   },
   "183471": {
@@ -44304,7 +44226,7 @@
     "titel": "Kodoku no Gourmet",
     "quelle": "ueberschrift",
     "anisearchId": 12732,
-    "fetchedAt": "2026-09-27T18:26:45.541Z",
+    "fetchedAt": "2026-11-30T13:58:26.191Z",
     "stand": 3
   },
   "186712": {
@@ -44745,7 +44667,7 @@
     "titel": "100% Pascal-sensei",
     "quelle": "ueberschrift",
     "anisearchId": 12221,
-    "fetchedAt": "2026-09-27T18:42:21.031Z",
+    "fetchedAt": "2026-11-30T14:14:08.171Z",
     "stand": 3
   },
   "188057": {
@@ -44930,20 +44852,18 @@
   "188808": {
     "titel": "Power Battle Watch Car",
     "quelle": "ueberschrift",
-    "englisch": "Power Battle Watch Car",
     "synonyme": [
       "Paweobaeteul Wacika"
     ],
     "anisearchId": 12566,
-    "fetchedAt": "2026-09-27T18:42:27.939Z",
+    "fetchedAt": "2026-11-30T14:14:15.196Z",
     "stand": 3
   },
   "188809": {
     "titel": "Power Battle Watch Car (Season 2)",
     "quelle": "ueberschrift",
-    "englisch": "Power Battle Watch Car (Season 2)",
     "anisearchId": 12567,
-    "fetchedAt": "2026-09-27T18:42:34.876Z",
+    "fetchedAt": "2026-11-30T14:14:22.222Z",
     "stand": 3
   },
   "188889": {
@@ -45074,7 +44994,7 @@
     "titel": "Lalala Lala-chan",
     "quelle": "ueberschrift",
     "anisearchId": 12801,
-    "fetchedAt": "2026-09-27T18:53:25.871Z",
+    "fetchedAt": "2026-11-30T14:24:06.017Z",
     "stand": 3
   },
   "189726": {
@@ -45085,7 +45005,7 @@
       "ラララ ララちゃんミニ(お手紙ビデオ)"
     ],
     "anisearchId": 20076,
-    "fetchedAt": "2026-09-27T18:53:32.780Z",
+    "fetchedAt": "2026-11-30T14:24:13.044Z",
     "stand": 3
   },
   "189832": {
@@ -45600,10 +45520,10 @@
     "stand": 3
   },
   "195448": {
-    "titel": "Monogatari Series: Off &amp; Monster Season (Shin Episode)",
+    "titel": "Monogatari Series: Off &amp; Monster Season - Wazamonogatari: Karen Ouga",
     "quelle": "ueberschrift",
     "anisearchId": 20697,
-    "fetchedAt": "2026-10-26T05:12:14.344Z",
+    "fetchedAt": "2026-11-30T13:42:15.454Z",
     "stand": 3
   },
   "195486": {
@@ -46366,6 +46286,17 @@
     "anisearchId": 20885,
     "fetchedAt": "2026-09-03T16:38:16.400Z"
   },
+  "199449": {
+    "titel": "Nan Hong",
+    "quelle": "ueberschrift",
+    "synonyme": [
+      "Eternal Love",
+      "First Frost"
+    ],
+    "anisearchId": 21206,
+    "fetchedAt": "2026-11-30T13:45:53.524Z",
+    "stand": 3
+  },
   "199479": {
     "titel": "Ganbare! Chrome",
     "quelle": "ueberschrift",
@@ -46764,7 +46695,7 @@
       "Code Geass: Star Chaser Aspal"
     ],
     "anisearchId": 21062,
-    "fetchedAt": "2026-10-26T05:12:00.423Z",
+    "fetchedAt": "2026-11-30T13:42:01.378Z",
     "stand": 3
   },
   "203710": {
@@ -46845,7 +46776,7 @@
       "Princesse de l’Aube (suite)"
     ],
     "anisearchId": 21103,
-    "fetchedAt": "2026-10-26T05:13:09.947Z",
+    "fetchedAt": "2026-11-30T13:45:32.464Z",
     "stand": 3
   },
   "204361": {
@@ -46870,7 +46801,7 @@
       "Kaiju No. 8: The Movie"
     ],
     "anisearchId": 21115,
-    "fetchedAt": "2026-10-26T05:12:07.388Z",
+    "fetchedAt": "2026-11-30T13:42:08.421Z",
     "stand": 3
   },
   "204363": {
@@ -46902,7 +46833,7 @@
       "Chainsaw Man: Assassins Arc"
     ],
     "anisearchId": 21123,
-    "fetchedAt": "2026-10-26T05:13:16.875Z",
+    "fetchedAt": "2026-11-30T13:45:39.485Z",
     "stand": 3
   },
   "204432": {
@@ -47142,9 +47073,8 @@
   "206517": {
     "titel": "Heroes: Legend of Battle Disks",
     "quelle": "ueberschrift",
-    "englisch": "Heroes: Legend of Battle Disks",
     "anisearchId": 13901,
-    "fetchedAt": "2026-09-27T18:53:39.705Z",
+    "fetchedAt": "2026-11-30T14:24:20.087Z",
     "stand": 3
   },
   "206523": {
@@ -47176,7 +47106,7 @@
       "Dragon Ball Super: The Galactic Patrol"
     ],
     "anisearchId": 21188,
-    "fetchedAt": "2026-10-26T05:13:23.821Z",
+    "fetchedAt": "2026-11-30T13:45:46.507Z",
     "stand": 3
   },
   "206814": {

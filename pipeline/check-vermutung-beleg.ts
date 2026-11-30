@@ -5,7 +5,7 @@
  */
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { schreibeKatalogRelease } from '../shared/katalog-release.ts'
-import { loeseFolgenzahlAnnahmen, urteilFolgenzahl, urteilKatalog, urteilSchwesterShop, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
+import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, urteilFolgenzahl, urteilKatalog, urteilSchwesterShop, urteilStarttag, vermutungenMitBeleg, type Beobachtungen } from '../shared/vermutung-beleg.ts'
 import { katalogBelege, katalogBelegFehler, ladeKatalogBelegEintraege, katalogBeobachtungen } from './lib/katalog-belege.ts'
 
 let verletzt = 0
@@ -48,6 +48,23 @@ pruefe('Beobachtung über der Zahl widerlegt die Annahme', urteilFolgenzahl(s({ 
   const bleibt = rel({ slug: 'b', schedule: s({}) })
   const kennungen = loeseFolgenzahlAnnahmen([geloest, bleibt])
   pruefe('der Bau nimmt die Annahme nur dort weg, wo sie belegt ist', kennungen.join() === 'a' && !geloest.schedule.episodeCountAssumed && !geloest.schedule.episodeCountSource && !!bleibt.schedule.episodeCountAssumed, kennungen)
+}
+
+console.log('\nAbgeleiteter Starttag (`estimated`):')
+{
+  const est = (o: Partial<Release> = {}): Release => rel({ schedule: s({ estimated: true, episodeCountAssumed: undefined }), ...o })
+  pruefe('Fool Night: Folge am Starttag gesehen → belegt', urteilStarttag({ firstEpisodeDate: START }, [{ am: START, folge: 1 }]) === 'belegt')
+  pruefe('Gegenfall: erst nach dem Starttag gemessen → bleibt ≈', urteilStarttag({ firstEpisodeDate: START }, [{ am: '2026-11-27', folge: 12 }]) === 'bleibt')
+  pruefe('Gegenfall: keine Beobachtung → bleibt ≈', urteilStarttag({ firstEpisodeDate: START }) === 'bleibt')
+  pruefe('`observed` am Starttag belegt ihn auch ohne Handbeleg', urteilStarttag({ firstEpisodeDate: START, observed: { 1: START } }) === 'belegt')
+  const fool = est()
+  const spaet = est({ slug: 'spaet' })
+  const woche = est({ slug: 'woche', releaseType: 'weekly' })
+  const kennungen = loeseStarttagVermutungen([fool, spaet, woche], new Map([['fool', [{ am: START, folge: 12 }]], ['spaet', [{ am: '2026-11-29', folge: 12 }]], ['woche', [{ am: START, folge: 1 }]]]))
+  pruefe('der Bau löst nur den belegten Einzeltermin', kennungen.join() === 'fool' && !fool.schedule.estimated && !!spaet.schedule.estimated, kennungen)
+  pruefe('Gegenfall: eine Wochenserie behält `estimated` (die Folgetermine bleiben abgeleitet)', !!woche.schedule.estimated)
+  const w = vermutungenMitBeleg([est(), est({ slug: 'x' })], [], mit(START, 12))
+  pruefe('Wächter zählt Marker und löst nur den mit Beleg', w.starttag.marker === 2 && w.starttag.aufloesbar === 1 && w.zeilen.length === 1, w)
 }
 
 console.log('\nWächter:')

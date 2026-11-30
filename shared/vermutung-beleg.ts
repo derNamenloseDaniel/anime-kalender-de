@@ -47,6 +47,32 @@ export function urteilSchwesterShop(katalogSprache: string | undefined): Belegla
   return katalogSprache === 'de' ? 'belegt' : 'bleibt'
 }
 
+/**
+ * Abgeleiteter Starttag (`schedule.estimated` an Einzeltermin-Releases: Meldetag, Katalog-Stempel): `belegt`, wenn der Anbieter selbst am Starttag oder
+ * davor mindestens eine Folge zeigte (Abruf, Handbeleg mit Tag, `observed`); wer später gemessen hat, sagt nichts über den Tag und lässt das ≈ stehen
+ * (wie `urteilKatalog`). Wochenserien urteilen die Folgetermine (`terminGeschaetzt`), nicht dieser Marker. `dub-confirmed.yaml` zählt nicht: sein `checkedAt`
+ * ist der Tag der Stichprobe, meist vor oder lange nach dem Start.
+ */
+export function urteilStarttag(s: Pick<Schedule, 'firstEpisodeDate' | 'observed'>, beobachtungen: readonly Beobachtung[] = []): Beleglage {
+  const start = s.firstEpisodeDate
+  if (!start) return 'bleibt'
+  const gesehen = beobachtungen.some((b) => b.am <= start && b.folge >= 1) || Object.values(s.observed ?? {}).some((tag) => tag <= start)
+  return gesehen ? 'belegt' : 'bleibt'
+}
+
+const EINZELTERMIN = new Set<Release['releaseType']>(['batch', 'movie'])
+
+/** Nimmt `estimated` weg, wo der Starttag belegt ist (nur Einzeltermin-Releases); liefert die Kennungen. */
+export function loeseStarttagVermutungen(releases: Release[], beobachtungen: Beobachtungen): string[] {
+  const geloest: string[] = []
+  for (const r of releases) {
+    if (!r.schedule.estimated || !EINZELTERMIN.has(r.releaseType) || urteilStarttag(r.schedule, beobachtungen.get(r.slug)) !== 'belegt') continue
+    delete r.schedule.estimated
+    geloest.push(r.slug)
+  }
+  return geloest
+}
+
 /** Nimmt `episodeCountAssumed` (und die Herkunft der Vermutung) weg, wo die letzte Folge belegt ist; liefert die Kennungen. */
 export function loeseFolgenzahlAnnahmen(releases: Release[]): string[] {
   const geloest: string[] = []
@@ -63,12 +89,13 @@ export function loeseFolgenzahlAnnahmen(releases: Release[]): string[] {
 export interface VermutungsBilanz {
   katalog: { marker: number; aufloesbar: number }
   folgenzahl: { marker: number; aufloesbar: number }
+  starttag: { marker: number; aufloesbar: number }
   zeilen: string[]
 }
 
 /** Wächter: jeder Marker im Datensatz, dessen Auflösebeleg vorliegt, ist eine Zeile. Gleiche Funktionen wie der Bau. */
 export function vermutungenMitBeleg(releases: readonly Release[], events: readonly ReleaseEvent[], beobachtungen: Beobachtungen): VermutungsBilanz {
-  const bilanz: VermutungsBilanz = { katalog: { marker: 0, aufloesbar: 0 }, folgenzahl: { marker: 0, aufloesbar: 0 }, zeilen: [] }
+  const bilanz: VermutungsBilanz = { katalog: { marker: 0, aufloesbar: 0 }, folgenzahl: { marker: 0, aufloesbar: 0 }, starttag: { marker: 0, aufloesbar: 0 }, zeilen: [] }
   const gemeldet = new Set<string>()
   for (const e of events) {
     if (e.katalog !== 'abgeleitet') continue
@@ -85,6 +112,13 @@ export function vermutungenMitBeleg(releases: readonly Release[], events: readon
     if (urteilFolgenzahl(r.schedule) !== 'belegt') continue
     bilanz.folgenzahl.aufloesbar++
     bilanz.zeilen.push(`Folgenzahl angenommen trotz beobachteter letzter Folge: ${r.slug}`)
+  }
+  for (const r of releases) {
+    if (!r.schedule.estimated || !EINZELTERMIN.has(r.releaseType)) continue
+    bilanz.starttag.marker++
+    if (urteilStarttag(r.schedule, beobachtungen.get(r.slug)) !== 'belegt') continue
+    bilanz.starttag.aufloesbar++
+    bilanz.zeilen.push(`Starttag abgeleitet trotz Beobachtung am Starttag oder davor: ${r.slug}`)
   }
   return bilanz
 }

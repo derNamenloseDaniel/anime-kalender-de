@@ -147,6 +147,7 @@
         "prime-seitentitel.js",
         "prime-titel-abgleich.js",
         "prime-listen-zeilen.js",
+        "prime-briefkasten.js",
         "prime-seiten-lage.js",
         "amazon-knopf-zeichnen.js",
         "amazon.js"

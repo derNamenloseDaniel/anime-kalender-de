@@ -413,6 +413,11 @@ const bau = new Function(
       quelltext.indexOf(String.raw`
   }`, quelltext.indexOf('  const staffelImTitel =')) + 4,
     ),
+    schneide('typPasstFuer'),
+    schneide('kernVorDemDoppelpunkt'),
+    schneide('ohneBeiwerk'),
+    schneide('suchBegriffVon'),
+    schneide('gleichNamigeTreffer'),
     schneide('beurteileTreffer'),
     'return { suchTreffer, beurteileTreffer }',
   ].join('\n'),

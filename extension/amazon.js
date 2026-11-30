@@ -1104,11 +1104,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
   }
 
-  /*
-    **Warum der Kasten fehlt: Player oder fremde Seite?** Auf der Prime-Startseite war er am
-    26.09.2026 unsichtbar, und von außen ließ sich nicht sagen, welche der beiden Bedingungen
-    in `taktSchritt()` griff — nur angemeldet zeigt die Startseite einen Trailer.
-  */
+  /* Warum der Kasten fehlt: Player oder fremde Seite? Auf der Prime-Startseite war er am 26.09.2026 unsichtbar. */
   function berichtSichtbarkeit() {
     return {
       imPlayer: imPlayer(),
@@ -1126,37 +1122,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
       })),
     }
-  }
-
-  /**
-   * **Was der Knopf sagt — und was die Sperren dazu beitragen.**
-   *
-   * Am 02.09.2026 stand dort „✓ alles gemeldet", während die Checkliste
-   * daneben „offen" zeigte; drei gefixte Sperrzweige später sagte er es
-   * immer noch. Von außen war nicht zu sehen, welche Bedingung greift —
-   * vier Runden Raten haben das nicht geklärt, eine Ausgabe hätte es
-   * getan.
-   */
-  function berichtKnopfLage() {
-    return {
-      text: knopf?.textContent ?? null,
-      gesperrt: Boolean(knopf?.disabled),
-      sichtbar: knopf?.style?.display !== 'none',
-      imKasten: Boolean(knopf?.closest?.('.ak-amazon-suchhinweis')),
-      /* Die drei Bedingungen, die ihn sperren — einzeln, damit erkennbar ist, welche. */
-      seiteOffen: seiteOffen(),
-      gemeldeteStaffel: gemeldeteStaffelNummer,
-      lokalAbgehakt: Object.keys(erledigt[listenId]?.staffeln ?? {}),
-      fertigLaut: fertig(listenId),
-    }
-  }
-
-  /*
-    Alle gtis im Quelltext der Seite — für die Frage, ob JustWatchs gti dort
-    irgendwo steht, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear).
-  */
-  function berichtGtis() {
-    return [...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? [])].slice(0, 80)
   }
 
   function berichtZustand() {
@@ -1190,41 +1155,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       fuerAdresse: gesehen?.fuerAdresse ?? null,
       nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
       jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
-      /*
-        **Ohne dieses Feld war der Bericht vom 30.08.2026 nicht auswertbar.**
-
-        Der Knopf stand auf „10 von 10 Folgen gelesen — 0 fehlen noch" und
-        gab nicht frei. Warum, entscheidet `istVollstaendig()`: Sind
-        Abschnitte bekannt, zählt allein `abschnitte.offen`, und die Zahl der
-        Folgen daneben sagt gar nichts mehr. Genau die stand im Bericht — die
-        entscheidende nicht.
-      */
+      /* Ohne `abschnitte` war der Bericht vom 30.08.2026 nicht auswertbar: `istVollstaendig()` zählt dort allein `offen`. */
       abschnitte: gesehen?.abschnitte ?? null,
-    }
-  }
-
-  function berichtSeite() {
-    return {
-      titel: document.title,
-      folgenImDom: document.querySelectorAll('[data-testid="episode-list-item"], li[data-automation-id^="ep-"]').length,
-      knopfText: document.querySelector('.ak-amazon-knopf')?.textContent ?? null,
-    }
-  }
-
-  /*
-    Was sonst noch das Verhalten erklärt: die Größe der Listen, der
-    laufende Suchauftrag, die Zugangsart. Alles knapp gehalten — der
-    Bericht soll gelesen werden, nicht gescrollt.
-  */
-  function berichtUmfeld() {
-    return {
-      eintraegeInListe: Object.keys(liste ?? {}).length,
-      erledigteEintraege: Object.keys(erledigt ?? {}).length,
-      offeneSuchen: Object.keys(suchliste ?? {}).length,
-      suchauftrag: suchauftrag(),
-      zugangsart: zugangsart(),
-      abos: abos(),
-      ueberKanal: ueberKanal(),
     }
   }
 
@@ -1233,8 +1165,25 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     return {
       erwartungsLage: erwartungsLage(),
       sichtbarkeit: sicher(berichtSichtbarkeit),
-      knopfLage: sicher(berichtKnopfLage),
-      gtisImQuelltext: sicher(berichtGtis),
+      /*
+        Was der Knopf sagt — und was die Sperren dazu beitragen. Am 02.09.2026 stand dort „✓ alles gemeldet",
+        während die Checkliste „offen" zeigte; von außen war nicht zu sehen, welche Bedingung greift.
+      */
+      knopfLage: sicher(() => ({
+        text: knopf?.textContent ?? null,
+        gesperrt: Boolean(knopf?.disabled),
+        sichtbar: knopf?.style?.display !== 'none',
+        imKasten: Boolean(knopf?.closest?.('.ak-amazon-suchhinweis')),
+        /* Die drei Bedingungen, die ihn sperren — einzeln, damit erkennbar ist, welche. */
+        seiteOffen: seiteOffen(),
+        gemeldeteStaffel: gemeldeteStaffelNummer,
+        lokalAbgehakt: Object.keys(erledigt[listenId]?.staffeln ?? {}),
+        fertigLaut: fertig(listenId),
+      })),
+      /* Alle gtis im Quelltext der Seite: steht JustWatchs gti irgendwo, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear)? */
+      gtisImQuelltext: sicher(() => [
+        ...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? []),
+      ].slice(0, 80)),
       erzeugtAm: new Date().toISOString(),
       version: globalThis.akKontext.version() ?? 'unbekannt',
       /* Der Durchgang und wie der letzte endete — die Spur überlebt den Seitenwechsel. */
@@ -1242,17 +1191,25 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       adresse: location.href,
       zustand: berichtZustand(),
       zaehlstand: sicher(berichtZaehlstand),
-      /*
-        Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt —
-        und genau da lag der Knopf am 27.08.2026 falsch: Auf der Filmseite von
-        „Halo: Legends" bot er „keine Folgen für diese Staffel" an, obwohl
-         das hätte verhindern müssen.
-      */
+      /* Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt (Halo: Legends, 27.08.2026). */
       lage: sicher(() => seitenLage()),
       istFilmSeite: sicher(() => istFilmSeite()),
       quelltextVeraltet: sicher(() => quelltextVeraltet()),
-      seite: sicher(berichtSeite),
-      umfeld: sicher(berichtUmfeld),
+      seite: sicher(() => ({
+        titel: document.title,
+        folgenImDom: document.querySelectorAll('[data-testid="episode-list-item"], li[data-automation-id^="ep-"]').length,
+        knopfText: document.querySelector('.ak-amazon-knopf')?.textContent ?? null,
+      })),
+      /* Was sonst das Verhalten erklärt: Größe der Listen, laufender Suchauftrag, Zugangsart — knapp, der Bericht soll gelesen werden. */
+      umfeld: sicher(() => ({
+        eintraegeInListe: Object.keys(liste ?? {}).length,
+        erledigteEintraege: Object.keys(erledigt ?? {}).length,
+        offeneSuchen: Object.keys(suchliste ?? {}).length,
+        suchauftrag: suchauftrag(),
+        zugangsart: zugangsart(),
+        abos: abos(),
+        ueberKanal: ueberKanal(),
+      })),
       tagebuch,
     }
   }

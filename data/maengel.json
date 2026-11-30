@@ -22,7 +22,7 @@
     "synchro-schwach": {"wirkung":2,"wer":"hand:synchro-belegen","offen":53,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0},
     "erschienen-ohne-weg": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":4},
     "termin-trotz-nein": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0},
-    "termin-geschaetzt-ohne-weg": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":2,"rueckfall":0,"ausnahme":0},
+    "termin-geschaetzt-ohne-weg": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0},
     "folgenzahl-widerspruch": {"wirkung":2,"wer":"hand:synchro-belegen","offen":16,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":11},
     "adresse-mehrfach": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":470},
     "staffel-zuordnung": {"wirkung":2,"wer":"hand:synchro-belegen","offen":2,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":30},

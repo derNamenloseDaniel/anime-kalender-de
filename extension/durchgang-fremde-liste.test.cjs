@@ -398,7 +398,7 @@ function schluss() {
     pruefe('nur ein offener Film-Eintrag → trotzdem offen', offen({ staffeln: [film] }) === true)
     pruefe('Film neben einer Serienstaffel zählt nicht mit', offen({ staffeln: [film, { nr: 2, offen: false }] }) === false)
     pruefe('der Durchgang fragt gruppeOffen, nicht die Zuordnung', /if \(!gruppeOffen\(reihe, gruppe\)\)/.test(start) && /DURCHLAUF\.erzwungen = true/.test(start))
-    pruefe('ein erzwungener Lauf prüft die ganze Gruppe', /const alleOffen = erzwungen \? \[\.\.\.DURCHLAUF\.folgen\] : durchlaufOffen\(\)/.test(schneide('durchlaufStarten')))
+    pruefe('ein erzwungener Lauf prüft die ganze Gruppe', /const alleOffen = erzwungen \? \[\.\.\.DURCHLAUF\.folgen\] : durchlaufOffen\(\)/.test(schneide('durchlaufAuswaehlen')))
     pruefe('eine Staffel mit einer Folge zählt eine Prüfung', /return Math\.min\(2, gruppe\.length\)/.test(schneide('randPruefungen')))
     pruefe('der Zähler läuft je Titel über alle Staffeln', /DURCHLAUF\.mehrfach = \{ reihe: String\(reihe\), gesamt: offeneGruppen\(\)\.reduce\(\(n, \[, g\]\) => n \+ randPruefungen\(g\), 0\)/.test(start))
     const label = (m) => labelFuer(m, '1')

@@ -120,8 +120,8 @@ pruefe('schon übersprungener Titel: nicht noch einmal', lauf({}, [['540533', 'x
 /* --- Verdrahtung in melder.js: die echten Aufrufstellen laufen mit Attrappen --- */
 const quelle = lies('melder.js')
 {
-  const von = quelle.indexOf('      if (i > 10 && !spuren) {')
-  const bis = quelle.indexOf('\n      }\n', von) + 9
+  const von = quelle.indexOf('    if (i > 10 && !spuren) {')
+  const bis = quelle.indexOf('\n    }\n', von) + 7
   const block = quelle.slice(von, bis)
   pruefe('Störungsstelle in melder.js gefunden', von > 0 && /akNetflixStoerung\(DURCHLAUF, code,/.test(block))
   const ausfuehren = new Function('akNetflixStoerung', 'DURCHLAUF', 'stoerung', 'gemeinteReihe', 'selbstVersucht', 'f', 'vorfallMelden', `const i = 11, spuren = null; for (;;) { ${block}; break }`)
@@ -399,7 +399,7 @@ ${funktionText('async function vielleichtSelbstStarten()')}\nreturn vielleichtSe
 
   /* Logzeile: übersprungener Titel heißt "Übersprungen", nur ein echter Abbruch "Abgebrochen". */
   const warnBlock = (() => {
-    const von = quelle.indexOf('  if (DURCHLAUF.stoerung) {\n    /*\n      Dieselbe Trennung')
+    const von = quelle.indexOf('  if (DURCHLAUF.stoerung) {\n    console.warn(')
     return quelle.slice(von, quelle.indexOf('\n  }\n', von) + 5)
   })()
   const zeile = (code) => {

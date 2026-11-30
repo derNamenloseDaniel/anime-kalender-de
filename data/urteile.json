@@ -76986,6 +76986,11 @@
     "art": "gemessen",
     "tag": "2026-08-28"
   },
+  "2611|primevideo|1": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-08-28"
+  },
   "9760|primevideo|1": {
     "urteil": "deutsch",
     "art": "gemessen",
@@ -77023,6 +77028,11 @@
   },
   "21096|primevideo|1": {
     "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-08-28"
+  },
+  "2848|primevideo|1": {
+    "urteil": "nicht verfügbar",
     "art": "gemessen",
     "tag": "2026-08-28"
   },
@@ -78110,6 +78120,47 @@
     "urteil": "deutsch",
     "art": "gemessen",
     "tag": "2026-08-31"
+  },
+  "138103|primevideo|1": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|2": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|3": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|4": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|5": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|6": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|7": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-11-26"
+  },
+  "138103|primevideo|8": {
+    "urteil": "unbekannt",
+    "art": "gemessen",
+    "tag": "2026-11-26",
+    "grund": "kanal-ohne-abo"
   },
   "5042|primevideo|0": {
     "urteil": "nicht verfügbar",
@@ -86559,47 +86610,6 @@
     "art": "gemessen",
     "tag": "2026-11-26"
   },
-  "138103|primevideo|1": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|2": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|3": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|4": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|5": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|6": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|7": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-11-26"
-  },
-  "138103|primevideo|8": {
-    "urteil": "unbekannt",
-    "art": "gemessen",
-    "tag": "2026-11-26",
-    "grund": "kanal-ohne-abo"
-  },
   "138103|primevideo|9": {
     "urteil": "unbekannt",
     "art": "gemessen",
@@ -89337,6 +89347,11 @@
     "art": "gemessen",
     "tag": "2026-08-30"
   },
+  "20605|netflix|0": {
+    "urteil": "nicht verfügbar",
+    "art": "gemessen",
+    "tag": "2026-08-22"
+  },
   "20555|netflix|1": {
     "urteil": "deutsch",
     "art": "gemessen",
@@ -90973,6 +90988,11 @@
     "tag": "2026-08-22"
   },
   "98035|netflix|0": {
+    "urteil": "nicht verfügbar",
+    "art": "gemessen",
+    "tag": "2026-08-22"
+  },
+  "20923|netflix|0": {
     "urteil": "nicht verfügbar",
     "art": "gemessen",
     "tag": "2026-08-22"

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-30T18:55:10.974Z",
+ "erzeugtAm": "2026-11-30T23:13:55.777Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -326,8 +326,8 @@
    "name": "Netflix",
    "plattform": "netflix",
    "gemeldet": 779,
-   "gesamt": 920,
-   "offen": 141,
+   "gesamt": 921,
+   "offen": 142,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -420,6 +420,10 @@
     {
      "url": "https://www.netflix.com/title/80075178",
      "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen"
+    },
+    {
+     "url": "https://www.netflix.com/title/70204947",
+     "titel": "Afro Samurai"
     },
     {
      "url": "https://www.netflix.com/title/70205010",

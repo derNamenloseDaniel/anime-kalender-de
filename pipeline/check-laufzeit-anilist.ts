@@ -22,6 +22,8 @@ process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data/cache'), { recursive: true })
 /* aniSearch kennt nur 900401 (24 min) und 900403 (ohne Laufzeit). */
 writeFileSync(join(wurzel, 'data/anisearch.json'), JSON.stringify({ 900401: { info: { runtimeMinutes: 24 } }, 900403: { info: {} } }))
+/* Handweg: 900404 und 900406 ohne andere Quelle (Hand füllt); 900402 und 900401 haben AniList bzw. aniSearch (Hand darf nicht überschreiben). */
+writeFileSync(join(wurzel, 'data/laufzeit-hand.yaml'), '- {id: 900404, min: 55, quelle: x}\n- {id: 900406, min: 12, quelle: y}\n- {id: 900402, min: 99, quelle: z}\n- {id: 900401, min: 98, quelle: w}\n- {id: 5000000, min: 77, quelle: v}\n')
 
 try {
   const { titleFromMedia } = await import('./bau/titel-hilfen.ts')
@@ -41,13 +43,15 @@ try {
       titleFromMedia(medium(900_401, 23), 'high'), // aniSearch 24 → 24
       titleFromMedia(medium(900_402, 25), 'high'), // aniSearch ohne Eintrag → AniList 25
       titleFromMedia(medium(900_403, 30), 'high'), // aniSearch-Eintrag ohne Laufzeit → AniList 30
-      titleFromMedia(medium(900_404, null), 'high'), // keine Quelle → leer
+      titleFromMedia(medium(900_404, null), 'high'), // keine Quelle → Handweg 55
+      titleFromMedia(medium(900_406, null), 'high'), // keine Quelle → Handweg 12
+      titleFromMedia(medium(900_407, null), 'high'), // keine Quelle, kein Handweg → leer
       { ...titleFromMedia(medium(900_405, null), 'high'), id: 5_000_000, runtimeMin: 40 }, // Eigentitel (Grenze EIGENE_ID_BASIS): zählt nicht als AniList
     ].map((t) => [t.id, t]),
   )
   const meldung = anisearchFelderAnwenden(karten)
-  const werte = [900_401, 900_402, 900_403, 900_404, 5_000_000].map((id) => karten.get(id)?.runtimeMin ?? null)
-  pruefe('aniSearch schlägt AniList (24 statt 23), sonst bleibt AniList (25, 30), ohne Quelle leer', JSON.stringify(werte) === '[24,25,30,null,40]', werte)
+  const werte = [900_401, 900_402, 900_403, 900_404, 900_406, 900_407, 5_000_000].map((id) => karten.get(id)?.runtimeMin ?? null)
+  pruefe('aniSearch schlägt AniList (24 statt 23), sonst bleibt AniList (25, 30), ohne Quelle füllt der Handweg (55, 12) oder es bleibt leer', JSON.stringify(werte) === '[24,25,30,55,12,null,40]', werte)
   pruefe('Baulog nennt 1 aus aniSearch und 2 aus AniList (Eigentitel nicht mitgezählt)', meldung.endsWith('1 mit Laufzeit aus aniSearch, 2 aus AniList'), meldung)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

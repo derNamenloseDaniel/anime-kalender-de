@@ -4082,64 +4082,20 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
     Das Abhaken im lokalen Speicher folgt danach der Reihe nach, weil es liest und schreibt.
   */
   const abhaken = []
-  const meldungen = folgen.map((f) => {
-    /*
-      **Eine Randprobe kann ueber Staffelgrenzen laufen — die Folge weiss, wohin.**
-
-      `befund` ist die Messung *einer* Folge; ihre Staffel gilt nicht fuer alle
-      uebrigen. Bei Dorohedoro (24 Folgen, zwei Staffeln) landeten so 1, 12 und
-      13 in Staffel 1 und der Rest in Staffel 2 — die Reihenfolge, in der der
-      Player sie gemeldet hat, nicht die des Anbieters (31.08.2026). Seit 4.9.0
-      traegt jede Folge ihre eigene Staffel; die schlaegt beide Rueckfaelle.
-    */
-    /* Aus der Zuordnung der Folge, nicht aus der Ladereihenfolge — siehe staffelFuerFolge(). */
-    const staffelRoh = staffelFuerFolge(reihe, f)
-    /* Eine Nummer, die in diese Staffel nicht passt, geht nicht als solche raus. */
-    const staffelDerFolge = staffelGeprueft(reihe, f.nummer, staffelRoh)
-    const ziel = meldeZiel(reihe, f)
-    return {
-      f,
-      staffelDerFolge,
-      daten: {
-        plattform: 'netflix',
-        url: `https://www.netflix.com/title/${reihe}`,
-        sprachen: befund.echte.map((x) => `${x.code}|${x.name}`),
-        ...beobachtung(true, befund.deutsch, !gemessen.has(Number(f.nummer))),
-        titel: stand.reihe && String(stand.reihe) === String(reihe) ? (stand.serientitel ?? null) : null,
-        folge: f.videoId,
-        folge_nr: f.nummer,
-        staffel: ziel.staffel,
-        titelId: ziel.titelId,
-        staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? ohneKennungen(stand.staffeln) : null,
-        serientitel: stand.reihe && String(stand.reihe) === String(reihe) ? (stand.serientitel ?? null) : null,
-        notiz:
-          /*
-            **Die Notiz nennt die Annahme im Klartext; maschinenlesbar ist `art`.**
-
-            Die Notiz reicht der Worker unverändert bis in
-            `dub-confirmed.yaml` durch, und dort muss stehen, dass hier
-            zwei Folgen gemessen und der Rest angenommen wurde. Sonst sieht
-            eine Annahme später aus wie eine Messung.
-          */
-          akNetflixRandNotiz(folgen, bisNummer, f, DURCHLAUF.staffelLabel, gemessen.has(Number(f.nummer))),
-        /* Auch eine abgeleitete Folge bringt ihren Titel und ihre Felder mit — für die Zuordnung. */
-        rohfolgen: [
-          {
-            gti: f.videoId != null ? String(f.videoId) : null,
-            nummer: f.nummer ?? null,
-            titel: f.titel ?? null,
-            ...akNetflixRohStaffel(ziel, akNetflixMenue(letztesMenue, reihe), DURCHLAUF.staffelLabel, f.seasonId),
-            /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-            ...beobachtung(true, befund.deutsch, !gemessen.has(Number(f.nummer))),
-            roh: {
-              liste: f.felder ?? null,
-              angenommen: !gemessen.has(Number(f.nummer)),
-            },
-          },
-        ],
-      },
-    }
-  })
+  const welt = {
+    reihe,
+    stand,
+    letztesMenue,
+    durchlauf: DURCHLAUF,
+    frischGemeldet: frischGemeldetNetflix,
+    staffelFuerFolge,
+    staffelGeprueft,
+    meldeZiel,
+    beobachtung,
+    ohneKennungen,
+    meldungenMerken,
+  }
+  const meldungen = folgen.map((f) => akNetflixRandMeldung(f, { folgen, befund, bisNummer, gemessen, welt }))
   const stapel = []
   for (let i = 0; i < meldungen.length; i += MELDE_STAPEL) stapel.push(meldungen.slice(i, i + MELDE_STAPEL))
   for (const teil of stapel) {
@@ -4157,27 +4113,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
       teil.forEach(({ f, staffelDerFolge }, i) => {
         if (!ergebnisse[i]?.ok) return
         gemeldet++
-        DURCHLAUF.gemeldet.add(f.videoId)
-        frischGemeldetNetflix.add(String(reihe))
-        /* Abgeleitet zählt wie gemessen — mit demselben Datum. */
-        meldungenMerken(reihe, [
-          {
-            nummer: f.nummer,
-            staffel: staffelDerFolge,
-            staffelBekannt: staffelDerFolge != null,
-            folge: f.videoId,
-            am: new Date().toISOString(),
-          },
-        ])
-        /*
-          **Auch die Abhakliste bekommt es mit.**
-
-          Sie speist die Bereiche im Dialog. Ohne diesen Eintrag stand dort
-          nach einer Randprobe über 61 Folgen weiter „gemeldet: E1-2, E61 |
-          offen: E3-60" — die Meldungen waren raus, nur wusste die Anzeige
-          nichts davon.
-        */
-        abhaken.push([staffelDerFolge, f.nummer])
+        akNetflixRandVerbuchen({ f, staffelDerFolge }, abhaken, welt)
       })
     } catch {
       /* Ein verlorener Stapel hält die übrigen nicht auf. */

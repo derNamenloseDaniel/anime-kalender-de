@@ -15,7 +15,7 @@
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 
-const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8') + readFileSync(resolve(__dirname, 'netflix-rand-meldung.js'), 'utf8')
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
   if (bedingung) return console.log(`  ✓ ${name}`)
@@ -32,7 +32,7 @@ pruefe(
 )
 pruefe(
   'und bei der Staffelstruktur ebenso',
-  quelle.includes('staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? ohneKennungen(stand.staffeln) : null'),
+  quelle.includes('staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? welt.ohneKennungen(stand.staffeln) : null'),
 )
 
 /* Der Durchgang: dieselbe Frage gegen die gemeinte Reihe, die aus der Adresse kommt. */

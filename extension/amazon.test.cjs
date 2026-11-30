@@ -511,7 +511,7 @@ function veraltetTest(schritte) {
     .filter((f) => f.endsWith('.ts'))
     .map((f) => fs.readFileSync(require('node:path').join(ordner, f), 'utf8'))
     .join('\n')
-  const leser = fs.readFileSync(require('node:path').resolve(__dirname, 'prime-meldung-koerper.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
+  const leser = fs.readFileSync(require('node:path').resolve(__dirname, 'prime-meldung-koerper.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'prime-seitentitel.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
   /*
     **Seit Stufe 1 (22.09.2026) meldet der Leser `vorhanden` / `ton_de` / `art`
     statt `befund`.** Dieselbe Frage je Feld: steht jeder Wert, den amazon.js

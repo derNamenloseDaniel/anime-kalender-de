@@ -177,7 +177,7 @@ async function primeKlick({ vorKlick, mittendrin, mischung }) {
   /* Die echten Prime-Hilfen (Widerspruch, Erlaubnis) wie im Browser. */
   const welt = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set, setTimeout: () => 0 })
   welt.globalThis = welt
-  for (const d of ['prime-stand.js', 'prime-region.js', 'prime-meldung-koerper.js']) vm.runInContext(lies(d), welt)
+  for (const d of ['prime-stand.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js']) vm.runInContext(lies(d), welt)
   echt.globalThis = welt
   if (vorKlick) adresse.kennung = null
   const lauf = handlerKompilieren(handler, echt).klick(null)

@@ -7,7 +7,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
-import { ersatzNummerGilt, mitAnisearchErsatz } from './lib/tv-folgen-ersatz.ts'
+import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -157,5 +157,51 @@ pruefe('Vorspann: Name der Mutter selbst als Vorspann: kein Umhängen', ziel('Ei
 const vorTermin = { titleId: VM, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
 pruefe('Vorspann: Messung: Mutter hat nach dem Umhängen keinen Mangel', !titelMitSichtungOhneFolge([vorTermin], [vorSendung(vorFolge)], vorListen([MIT]), vorTitel).has(VM))
 pruefe('Vorspann: Messung: Vorspann ohne Geschwistername bleibt Mangel der Mutter', titelMitSichtungOhneFolge([vorTermin], [vorSendung('Völlig fremde Reihe: Der Neuanfang - Die Wiedervereinigung der Strohhüte')], vorListen([MIT]), vorTitel).has(VM))
+
+// Zählversatz (30.11.2026, Pokémon Reisen: TMDB zählt franchiseweit, Nr. 1112 = aniSearch 24): aniSearch kennt den Sender-Titel, TMDB schreibt ihn anders.
+const PV = 900031
+const titelListe = ['Der Sturm am Ufer', 'Ein Fest im Dorf', 'Die Reise nach Norden', 'Das letzte Duell', 'Ein Gast im Haus', 'Der Preis der Freiheit', 'Der Blick zurück', 'Flucht durch die Nacht']
+const fuehrendFolgen = (versatz: number, ohne: string[] = []) => titelListe.filter((t) => !ohne.includes(t)).map((dt, i) => ({ nr: versatz + i + 1, dt }))
+const aniFolgen = (dts: string[]) => dts.map((dt, i) => ({ nr: i + 1, dt }))
+const SENDER_TITEL = 'Flucht in der Nacht'
+const aniAlle = [...titelListe.slice(0, 7), SENDER_TITEL]
+pruefe('Versatz: sieben gleiche Titel im Abstand 1000 (der achte fehlt der führenden Liste): 1000', zaehlVersatz(fuehrendFolgen(1000, [titelListe[7]!]), aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: genau fünf gleiche Titel genügen', zaehlVersatz(fuehrendFolgen(1000).slice(0, 5), aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: vier gleiche Titel genügen nicht', zaehlVersatz(fuehrendFolgen(1000).slice(0, 4), aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: ein einzelner Ausreißer (5 gegen 1) hebt ihn nicht auf', zaehlVersatz([...fuehrendFolgen(1000).slice(0, 5), { nr: 5000, dt: titelListe[5]! }], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: zwei Abweichler (5 gegen 2) belegen nichts', zaehlVersatz([...fuehrendFolgen(1000).slice(0, 5), { nr: 5000, dt: titelListe[5]! }, { nr: 6000, dt: titelListe[6]! }], aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: gleiche Zählung (Abstand 0) ist kein Versatz', zaehlVersatz(fuehrendFolgen(0), aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: führende Liste zählt niedriger (negativer Abstand) ist kein Versatz', zaehlVersatz(aniFolgen(aniAlle).map((f) => ({ ...f, nr: f.nr - 50 })), aniFolgen(aniAlle)) === undefined)
+const langeReihe = (n: number) => Array.from({ length: n }, (_, i) => `Folge Nummer ${i + 1} der langen Reihe`)
+const mitAbweichlern = (gleich: number) => [...langeReihe(gleich).map((dt, i) => ({ nr: 1000 + i + 1, dt })), { nr: 3000, dt: langeReihe(gleich + 2)[gleich]! }, { nr: 4000, dt: langeReihe(gleich + 2)[gleich + 1]! }]
+pruefe('Versatz: 9 gleiche gegen 2 Abweichler (9 > 4 × 2): 1000', zaehlVersatz(mitAbweichlern(9), aniFolgen(langeReihe(11))) === 1000)
+pruefe('Versatz: 8 gleiche gegen 2 Abweichler (8 ist nicht mehr als 4 × 2): kein Versatz', zaehlVersatz(mitAbweichlern(8), aniFolgen(langeReihe(10))) === undefined)
+const fuenfBei1000 = fuehrendFolgen(1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht in aniSearch-Reihenfolge vorn: 1000', zaehlVersatz([{ nr: 101, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht hinten: 1000', zaehlVersatz([...fuenfBei1000.slice(0, 5), { nr: 106, dt: titelListe[5]! }], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit größerem Abstand (9000) steht vorn: 1000', zaehlVersatz([{ nr: 9001, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Abstand 1 (Nr. 2 gegen Nr. 1) ist ein Versatz', zaehlVersatz(fuehrendFolgen(1), aniFolgen(aniAlle)) === 1)
+const zweiDoppelt = [{ nr: 400, dt: titelListe[0]! }, { nr: 401, dt: titelListe[1]! }]
+pruefe('Versatz: zwei Titel stehen in der führenden Liste doppelt und zählen nicht mit (5 von 7 bleiben): 1000', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: drei doppelte Titel (nur 4 von 7 bleiben): unter der Mindestzahl', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt, { nr: 402, dt: titelListe[2]! }], aniFolgen(aniAlle)) === undefined)
+const pvFuehrend: WikiListen = { [PV]: { seite: 'TMDB', url: 'u', folgen: [...fuehrendFolgen(1000, [titelListe[7]!]), { nr: 1230, dt: 'Etwas ganz anderes dort' }] } }
+const pvAni: WikiListen = { [PV]: { seite: 'aniSearch', url: 'u', folgen: aniFolgen(aniAlle) } }
+const pvErsatz = mitAnisearchErsatz(pvFuehrend, pvAni)
+pruefe('Versatz: Ersatz trägt die Nummern der führenden Zählung (Sender-Titel = aniSearch 8 → 1008)', pvErsatz[PV]!.ersatz?.find((f) => f.dt === SENDER_TITEL)?.nr === 1008)
+pruefe('Versatz: Ersatz verschiebt alle Einträge gleich, auch die schon bekannten (1 → 1001)', pvErsatz[PV]!.ersatz?.find((f) => f.dt === titelListe[0])?.nr === 1001)
+pruefe('Versatz: ohne belegten Versatz (nur drei gleiche Titel) bleibt kein Ersatz', mitAnisearchErsatz({ [PV]: { ...pvFuehrend[PV]!, folgen: [...fuehrendFolgen(1000).slice(0, 3), { nr: 1230, dt: 'Etwas ganz anderes dort' }] } }, pvAni)[PV]!.ersatz === undefined)
+const pvTermin = { titleId: PV, platform: 'tv', sender: 'TOGGO plus', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+const pvTitel = new Map([[PV, { id: PV }]]) as unknown as Map<number, Title>
+const pvNummer = (liste: WikiListen, folge: string) => {
+  const tv = [{ ...pvTermin }]
+  sendungenAnhaengen(tv, [{ ...programm(folge), titleId: PV, sender: 'TOGGO plus' }], '0000-00-00', liste)
+  return tv[0]!.sendungen?.[0]?.nr
+}
+pruefe('Versatz: Sendung mit dem Titel nur bei aniSearch bekommt die Nummer der führenden Zählung (1008)', pvNummer(pvErsatz, SENDER_TITEL) === 1008)
+pruefe('Versatz: ohne Ersatz bleibt dieselbe Sendung ohne Nummer', pvNummer(pvFuehrend, SENDER_TITEL) === undefined)
+pruefe('Versatz: Messung: Mangel bei den Titeln der Liste geschlossen', !titelMitSichtungOhneFolge([pvTermin], [{ ...programm(SENDER_TITEL), titleId: PV, sender: 'TOGGO plus' }], pvErsatz, pvTitel).has(PV))
+pruefe('Versatz: Messung: ein Titel, den keine Liste kennt, bleibt Mangel', titelMitSichtungOhneFolge([pvTermin], [{ ...programm('Völlig unbekannte Folge'), titleId: PV, sender: 'TOGGO plus' }], pvErsatz, pvTitel).has(PV))
+const doppelt = { ...pvFuehrend, [PV]: { ...pvFuehrend[PV]!, folgen: [...pvFuehrend[PV]!.folgen, { nr: 505, dt: SENDER_TITEL }, { nr: 1008, dt: SENDER_TITEL }] } }
+pruefe('Versatz: Titel zweimal in der führenden Liste (505 und 1008): die aniSearch-Nummer entscheidet (1008)', pvNummer(mitAnisearchErsatz(doppelt, pvAni), SENDER_TITEL) === 1008)
 
 process.exit(verletzt ? 1 : 0)

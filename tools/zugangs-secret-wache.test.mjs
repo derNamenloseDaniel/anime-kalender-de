@@ -46,7 +46,8 @@ try {
   const gesundheit = join(ordner, 'g.json')
   writeFileSync(gesundheit, '{}')
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
-  const wache = (env) => lauf(['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit], { LAUF_TOKEN: '', GITHUB_ACTIONS: '', ...env })
+  const SL = ['--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
+  const wache = (env) => lauf(['--import', stub, aufraeumen, ...SL, '--trocken', '--gesundheit', gesundheit], { LAUF_TOKEN: '', GITHUB_ACTIONS: '', ...env })
   const r = wache({})
   assert.equal(r.status, 0, r.stderr)
   assert.match(r.stdout, /^Zugang: Repo-Secret NEU_OHNE_EINTRAG_X hat keinen Eintrag in data\/zugangs-register\.json$/m)

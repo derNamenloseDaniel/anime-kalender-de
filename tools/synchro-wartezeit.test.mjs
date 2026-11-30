@@ -222,7 +222,7 @@ try {
     writeFileSync(join(dir, 'katalog.json'), JSON.stringify(BC))
     writeFileSync(join(dir, 'releases.json'), JSON.stringify(releases))
     const env = { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: dir }
-    return spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit], { encoding: 'utf8', timeout: 120_000, env })
+    return spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], { encoding: 'utf8', timeout: 120_000, env })
   }
   const alarm = fahre([omu()])
   assert.equal(alarm.status, 0, alarm.stderr)
@@ -238,7 +238,7 @@ try {
     { status: 'completed', conclusion: 'failure', createdAt: '2026-10-18T02:00:00Z', databaseId: 2 },
   ]
   const ohneQuelle = (laeufe, fetchTeil) =>
-    spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit], {
+    spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
       env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: '' },

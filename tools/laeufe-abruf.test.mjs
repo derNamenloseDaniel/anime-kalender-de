@@ -2,7 +2,8 @@
 // statt eines JSON-Stacktraces, und dass `laeufe-aufraeumen.mjs --trocken` dabei mit Exit 0 endet. Kein Netz, kein Token.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { dirname } from 'node:path'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { erledigtArgumente, findeRotenLauf, holeLaeufe, letzteDatenAenderung, notizZu, roteArten, stillstand, STILLSTAND_GRENZE_STUNDEN, verlaufsZeile } from './laeufe-abruf.mjs'
 
@@ -45,8 +46,9 @@ assert.deepEqual((await holeLaeufe(antwort(200, '{"laeufe":[{"lauf_id":2}]}'), '
 // Das ganze Werkzeug mit untergeschobenem fetch (500 + HTML): Meldung ohne Stacktrace, Exit 0 nur bei --trocken.
 const vorlauf = 'data:text/javascript,globalThis.fetch=async()=>new Response("<html>error code: 1101</html>",{status:500})'
 const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
+const SL = ['--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
 const lauf = (...args) =>
-  spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...args], {
+  spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     env: { ...process.env, LAUF_TOKEN: '' },
   })
@@ -108,7 +110,7 @@ const mitCommitVor = (stunden, gruenAm = '2026-10-17T00:00:00Z', ghWirftFuer = '
     'import cp from "node:child_process";import {syncBuiltinESMExports} from "node:module";' +
     `const L=${laeufe};cp.execFileSync=(c,a)=>{const w=a[a.indexOf("--workflow")+1];if(c!=="gh"||a[0]!=="run"||a[1]!=="list"||!a.includes("--workflow")||a[a.indexOf("--status")+1]!=="success"||w===${JSON.stringify(ghWirftFuer)})throw new Error("gh?");return JSON.stringify(L.filter(r=>r.workflowName===w&&r.conclusion==="success").sort((x,y)=>y.createdAt.localeCompare(x.createdAt)).slice(0,1))};syncBuiltinESMExports();` +
     `globalThis.fetch=async(u)=>String(u).includes("?verlauf=")?new Response(${JSON.stringify(verlaufAntwort)},{status:200}):String(u).startsWith("https://api.github.com/repos/derNamenloseDaniel/anime-kalender-de/commits?path=public/data&per_page=1")?new Response(${JSON.stringify(commits)},{status:200}):new Response(${JSON.stringify(rotAntwort)},{status:200})`
-  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, '--trocken'], { encoding: 'utf8' })
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...SL, '--trocken'], { encoding: 'utf8' })
 }
 const rot = mitCommitVor(20)
 assert.equal(rot.status, 0)
@@ -193,7 +195,7 @@ const erledigtLauf = (args, token = 'T0K') => {
     `globalThis.fetch=async(u,o)=>{u=String(u);if(o&&o.method==="POST"){console.log("POST "+o.headers["X-Lauf-Token"]+" "+o.body);return new Response("{}",{status:o.headers["X-Lauf-Token"]==="KAPUTT"?500:200})}` +
     `if(u.includes("api.github.com"))return new Response("[]",{status:500});` +
     `return new Response(u.includes("?verlauf=")?(u.includes(encodeURIComponent("Wöchentlich"))?${JSON.stringify(art)}:u.includes(encodeURIComponent("Früh"))?${JSON.stringify(frueh)}:"{\\"laeufe\\":[]}"):${JSON.stringify(uebersicht)},{status:200})}`
-  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...args], {
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     env: { ...process.env, LAUF_TOKEN: token },
   })
@@ -253,7 +255,7 @@ const bekanntLauf = (notiz, args = [], opt = {}) => {
     `Date.now=()=>Date.parse("${opt.jetzt ?? '2026-11-26T00:00:00Z'}");` +
     `globalThis.fetch=async(u,o)=>{u=String(u);if(o&&o.method==="POST"){console.log("POST "+o.headers["X-Lauf-Token"]+" "+o.body);return new Response("{}",{status:200})}` +
     `return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [einzel] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { 'Bestand — zusammenführen und bauen': [eintrag('warnung', T(2))] } }))},{status:200})}`
-  return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...args], {
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
     env: { PATH: dirname(process.execPath), LAUF_TOKEN: 'T0K', ...opt.env },

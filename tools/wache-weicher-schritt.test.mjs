@@ -176,7 +176,7 @@ try {
   const lauf = (createdAt) => JSON.stringify([{ databaseId: 7, conclusion: 'success', createdAt, url: URL_LAUF }])
   const tabelle = { '--workflow refresh-weekly.yml': lauf('2999-12-31T00:00:00Z'), 'actions/runs/7/jobs': JSON.stringify({ jobs }), '/jobs/11/logs': logs[11], '/jobs/12/logs': logs[12] }
   const fahre = (kulissenTabelle, datei) =>
-    spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stubCode)}`, aufraeumen, '--trocken', '--weich-speicher', join(wegwerf, datei)], {
+    spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stubCode)}`, aufraeumen, '--trocken', '--weich-speicher', join(wegwerf, datei), '--schreiblast-speicher', join(wegwerf, `s-${datei}`)], {
       encoding: 'utf8',
       windowsHide: true,
       timeout: 60000,

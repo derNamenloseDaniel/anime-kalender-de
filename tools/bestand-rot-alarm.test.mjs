@@ -182,7 +182,7 @@ const FRISCH = [lauf('success', '2999-12-31T01:00:00Z'), lauf('failure', '2026-1
 const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
 const leereGesundheit = join(mkdtempSync(join(tmpdir(), 'bestand-rot-g-')), 'g.json')
 writeFileSync(leereGesundheit, '{}')
-const fahre = (laeufe) => spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', leereGesundheit], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+const fahre = (laeufe) => spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', leereGesundheit, '--schreiblast-speicher', `${leereGesundheit}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
 const a1 = fahre(ALT)
 assert.equal(a1.status, 0, a1.stderr)
 assert.match(a1.stdout, /^ALARM Bestandsbau seit [\d.]+ h rot \(letzter grüner Lauf 2026-10-18T01:00:00Z, 1 rote/m)

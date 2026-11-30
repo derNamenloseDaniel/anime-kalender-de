@@ -16,9 +16,13 @@ import { mitLimit } from './kind-mit-limit.mjs'
 export const ALARM_LABEL = 'alarm'
 const SCHLUSSZEILE = /Läufe in der App/
 
-/** Die echten Alarmzeilen (`ALARM <Art> …`), ohne Lesefehler und ohne eingerückte Hinweiszeilen. */
+/**
+ * Die echten Alarmzeilen (`ALARM <Art> …`), ohne Lesefehler und ohne eingerückte Hinweiszeilen.
+ * `ALARM Schreiblast` bleibt in der Wachphase sichtbar, macht aber kein Issue samt Mail: Das Budget ist ein Dauerzustand
+ * (30.11.2026: Ist 3–5 × Budget), jede Tageszeile würde echte Alarme verwässern.
+ */
 export function alarmZeilen(ausgabe) {
-  return ausgabe.split('\n').map((z) => z.trimEnd()).filter((z) => z.startsWith('ALARM '))
+  return ausgabe.split('\n').map((z) => z.trimEnd()).filter((z) => z.startsWith('ALARM ') && !z.startsWith('ALARM Schreiblast'))
 }
 
 /** Die Art einer Alarmzeile: die ganze Zeile ohne Zahlen (Stunden, Anzahlen wechseln je Lauf); „rot“ und „Fehlerschritte“ bleiben zwei Arten. */

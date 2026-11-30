@@ -29,6 +29,7 @@ function globaleLaden() {
   vm.runInContext(lies('prime-stand.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
   vm.runInContext(lies('prime-meldung-koerper.js'), k)
+  vm.runInContext(lies('prime-seitentitel.js'), k)
   return k
 }
 

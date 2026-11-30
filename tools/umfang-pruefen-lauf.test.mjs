@@ -1,0 +1,87 @@
+/**
+ * Volllauf von tools/umfang-pruefen.mjs im Wegwerf-Repo (Issue 5487): Zweig wächst in der Luft unter der festen Zahl → rot; rotes main lässt
+ * senkende Commits durch; `--festschreiben` misst nie gegen die Basis. Dazu die Konvexität (Restrisiko, siehe docs/wissen/betrieb.md): zwei
+ * PR, die je +10 Zeilen in dieselbe Datei legen, sind einzeln grün und zusammen rot; nur eine Messung des Merge-Stands (Ansatz a) fängt das.
+ */
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { gegenGrenzen, vermessen } from './umfang-pruefen.mjs'
+
+const tools = fileURLToPath(new URL('.', import.meta.url))
+const R = mkdtempSync(join(tmpdir(), 'umfang-lauf-'))
+const git = (...args) => execFileSync('git', ['-C', R, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8', timeout: 30_000 }).trim()
+const datei = (zeilen, name = 'a.js') => writeFileSync(join(R, 'extension', name), Array.from({ length: zeilen - 1 }, (_, i) => `x${i}()`).join('\n') + '\n')
+const festeGrenze = () => JSON.parse(readFileSync(join(R, 'tools/umfang-grenzen.json'), 'utf8')).ueberlaenge.extension.dateien
+const lauf = (...args) => {
+  const r = spawnSync(process.execPath, [join(R, 'tools/umfang-pruefen.mjs'), ...args], { cwd: R, encoding: 'utf8', timeout: 60_000 })
+  return { exit: r.status, text: r.stdout + r.stderr }
+}
+const commit = (m) => {
+  git('add', '-A')
+  git('commit', '-q', '-m', m)
+}
+try {
+  mkdirSync(join(R, 'tools'))
+  mkdirSync(join(R, 'extension'))
+  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
+  symlinkSync(join(tools, '..', 'node_modules'), join(R, 'node_modules'), 'dir')
+  const grenzen = { ueberlaenge: { extension: { funktionen: 0, dateien: 100, ketten: 0 }, tools: { funktionen: 9999, dateien: 9999, ketten: 9999 } } }
+  writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
+  git('init', '-q', '-b', 'main')
+  datei(850) // Überlänge 50, feste Grenze 100: 50 Zeilen Luft
+  commit('basis')
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+
+  assert.equal(lauf().exit, 0, 'main = origin/main, 50 ≤ 100')
+  datei(960)
+  assert.equal(lauf().exit, 1, 'main = origin/main: feste Zahl gilt weiter (160 > 100)')
+  datei(850)
+
+  git('checkout', '-q', '-b', 'zweig')
+  datei(851)
+  const luft = lauf()
+  assert.equal(luft.exit, 1, 'Zweig wächst in der Luft unter der festen Zahl (51 > Basis 50)')
+  assert.match(luft.text, /51 statt höchstens 50/)
+  datei(850)
+  assert.equal(lauf().exit, 0, 'Stand = Basis: grün')
+  datei(851)
+  commit('wachsen')
+  datei(850)
+  assert.equal(lauf().exit, 0, 'Arbeitsbaum zurück auf den Stand der Basis: grün (die Basis kommt aus dem Commit, nicht aus dem Arbeitsbaum)')
+  datei(851)
+
+  // --festschreiben misst gegen die feste Zahl, nie gegen die Basis: 51 ≤ 100 wird übernommen (gesunken von 100)
+  assert.equal(lauf('--festschreiben').exit, 0, 'festschreiben auf einem Zweig über der Basis, unter der festen Zahl')
+  assert.equal(festeGrenze(), 51)
+  writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
+
+  // rotes main (Überlänge 200 > fest 100): senken geht, gleich geht, wachsen nicht
+  git('checkout', '-q', 'main')
+  datei(1000)
+  commit('rot')
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+  git('checkout', '-q', '-b', 'zweig2')
+  datei(950)
+  assert.equal(lauf().exit, 0, 'rotes main, Zweig senkt auf 150')
+  datei(1000)
+  assert.equal(lauf().exit, 0, 'rotes main, Zweig gleich')
+  datei(1001)
+  assert.equal(lauf().exit, 1, 'rotes main, Zweig wächst')
+  git('checkout', '-q', '-f', 'main')
+  assert.equal(lauf().exit, 1, 'rotes main selbst bleibt rot (feste Zahl)')
+
+  // Konvexität: a.js 790 Zeilen (ohne Überlänge), b.js 900 (Überlänge 100 = Grenze); zwei PR je +10 in a.js
+  const zeilen = (n) => Array.from({ length: n - 1 }, (_, i) => `x${i}()`).join('\n') + '\n'
+  const stand = (a) => vermessen(['extension/a.js', 'extension/b.js'], (p) => (p === 'extension/a.js' ? zeilen(a) : zeilen(900))).stand
+  const erlaubt = { ueberlaenge: { extension: { funktionen: 0, dateien: 100, ketten: 0 } } }
+  const rot = (s, e = erlaubt) => gegenGrenzen(s, e).zuViel.length > 0
+  assert.ok(!rot(stand(790)) && !rot(stand(800)), 'jeder der beiden PR einzeln: Überlänge von a.js bleibt 0 (800 Zeilen), grün')
+  assert.ok(rot(stand(810)), 'main nach beiden Merges: a.js 810, Überlänge 110 > 100, rot')
+  console.log('umfang-pruefen-lauf: ok')
+} finally {
+  rmSync(R, { recursive: true, force: true })
+}

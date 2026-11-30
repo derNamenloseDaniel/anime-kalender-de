@@ -26,4 +26,8 @@ assert.ok(rot(stand(13326), gegenRot), 'neu: wachsender Commit bleibt rot')
 // Bereich, der in der Basis fehlt (0), und die Eingabe bleibt unverändert.
 assert.equal(grenzenAusBasis(erlaubt, {}).ueberlaenge.extension.dateien, 0)
 assert.equal(erlaubt.ueberlaenge.extension.dateien, 13234)
+// Bereich nur in der Basis (nicht in der festen Datei): bekommt seine Grenze aus der Basis; Bereich nur in der festen Datei: 0
+const gemischt = grenzenAusBasis(erlaubt, { neu: { funktionen: 3, dateien: 4, ketten: 5 } }).ueberlaenge
+assert.deepEqual(gemischt.neu, { funktionen: 3, dateien: 4, ketten: 5 })
+assert.deepEqual(gemischt.extension, { funktionen: 0, dateien: 0, ketten: 0 })
 console.log('umfang-basis: ok')

@@ -14,14 +14,12 @@ import { AdminPanel, readAdminToken } from './AdminPanel.tsx'
 import { Button, SectionTitle } from './ui.tsx'
 import { PushTest } from './PushTest.tsx'
 import type { AbmeldeState } from './AboBeenden.tsx'
-import { AboEinstellungen } from './abo-einstellungen.tsx'
 import { ImpressumAnbieter } from './impressum-anbieter.tsx'
-import { WiederherstellenKasten } from './newsletter-kaesten.tsx'
-import { AnmeldeFormular } from './newsletter-kaesten.tsx'
-import { UebernommenKasten } from './newsletter-kaesten.tsx'
+import { UebernommenKasten, WiederherstellenKasten } from './newsletter-kaesten.tsx'
 import { Card, PlatformToggleList } from './static-bausteine.tsx'
 import { FuerApps } from './fuer-apps.tsx'
 import { useAbgleichBeimOeffnen, useAnmeldung, type AbgleichZustand } from './newsletter-zustand.ts'
+import { AboOderAnmeldung } from './newsletter-abo-bereich.tsx'
 
 function CopyField({ value }: { value: string }) {
   const { t } = useLang()
@@ -208,22 +206,9 @@ export function NewsletterView({ meta, data }: { meta: DataMeta; data: Dataset }
   const namen = useUebernommeneNamen(abgleich.uebernommen, data)
   const anmeldung = useAnmeldung(favorites, t)
   const verbindung = useNewsletterVerbindung()
-  /**
-   * Aus dem **reaktiven** Zustand, nicht aus einem Direktzugriff.
-   *
-   * `!!getSyncToken()` war ein Schnappschuss beim Zeichnen: Wurde der Schlüssel
-   * danach weggeräumt — weil das Abo nicht mehr existiert —, bemerkte diese
-   * Ansicht es nicht und zeigte weiter „verbunden". Genau daran hing der
-   * widersprüchliche Zustand vom 18.08.2026.
-   */
+  /** Aus dem reaktiven Zustand, nicht per `!!getSyncToken()`: Der Schnappschuss zeigte nach weggeräumtem Schlüssel weiter „verbunden“ (18.08.2026). */
   const autoSync = verbindung.verbunden
-  /**
-   * Wann der Kasten „Dieses Gerät" statt des Wiederherstellungs-Formulars steht.
-   *
-   * Nach dem Abbestellen ist die Verbindung im selben Augenblick weg — und mit
-   * ihr wäre der Satz „Abo beendet" verschwunden, bevor ihn jemand liest.
-   * Übrig bliebe ein Formular, das aussieht, als sei nichts passiert.
-   */
+  /** „Dieses Gerät“ statt Wiederherstellen; nach dem Abbestellen ist die Verbindung sofort weg, „Abo beendet“ soll lesbar bleiben. */
   const zeigeGeraet = (autoSync || abmeldeState === 'weg') && !restoreOffen
   /** Bewusst aufklappbar: Eine neue Adresse ist eine neue Anmeldung. */
   const [adresseWechseln, setAdresseWechseln] = useState(false)
@@ -248,39 +233,18 @@ export function NewsletterView({ meta, data }: { meta: DataMeta; data: Dataset }
         namen={namen}
       />
 
-      {/*
-        Ein verbundener Browser sieht seinen Stand, kein Anmeldeformular.
-
-        Vorher stand hier für jeden dasselbe Formular — auch für Abonnenten, die
-        weder Rhythmus noch Plattformen ändern konnten, ohne sich neu
-        anzumelden. Wer die Adresse wechseln will,
-        klappt das Formular über den Knopf darunter wieder auf: Eine neue
-        Adresse ist eine neue Anmeldung samt Bestätigung, und das soll sie auch
-        bleiben.
-      */}
-      {verbindung.verbunden && !adresseWechseln ? (
-        <AboEinstellungen meta={meta} onWechseln={() => setAdresseWechseln(true)} abmeldeState={abmeldeState} setAbmeldeState={setAbmeldeState} />
-      ) : (
-      <Card>
-        <AnmeldeFormular
-          submit={anmeldung.submit}
-          t={t}
-          email={anmeldung.email}
-          setEmail={anmeldung.setEmail}
-          frequency={anmeldung.frequency}
-          setFrequency={anmeldung.setFrequency}
-          favorites={favorites}
-          autoSync={autoSync}
-          meta={meta}
-          platforms={anmeldung.platforms}
-          setPlatforms={anmeldung.setPlatforms}
-          consent={anmeldung.consent}
-          setConsent={anmeldung.setConsent}
-          state={anmeldung.state}
-          message={anmeldung.message}
-        />
-      </Card>
-      )}
+      <AboOderAnmeldung
+        verbindung={verbindung}
+        adresseWechseln={adresseWechseln}
+        meta={meta}
+        setAdresseWechseln={setAdresseWechseln}
+        abmeldeState={abmeldeState}
+        setAbmeldeState={setAbmeldeState}
+        anmeldung={anmeldung}
+        t={t}
+        favorites={favorites}
+        autoSync={autoSync}
+      />
 
       <WiederherstellenKasten
         t={t}

@@ -176,6 +176,11 @@ const langeReihe = (n: number) => Array.from({ length: n }, (_, i) => `Folge Num
 const mitAbweichlern = (gleich: number) => [...langeReihe(gleich).map((dt, i) => ({ nr: 1000 + i + 1, dt })), { nr: 3000, dt: langeReihe(gleich + 2)[gleich]! }, { nr: 4000, dt: langeReihe(gleich + 2)[gleich + 1]! }]
 pruefe('Versatz: 9 gleiche gegen 2 Abweichler (9 > 4 × 2): 1000', zaehlVersatz(mitAbweichlern(9), aniFolgen(langeReihe(11))) === 1000)
 pruefe('Versatz: 8 gleiche gegen 2 Abweichler (8 ist nicht mehr als 4 × 2): kein Versatz', zaehlVersatz(mitAbweichlern(8), aniFolgen(langeReihe(10))) === undefined)
+const fuenfBei1000 = fuehrendFolgen(1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht in aniSearch-Reihenfolge vorn: 1000', zaehlVersatz([{ nr: 101, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht hinten: 1000', zaehlVersatz([...fuenfBei1000.slice(0, 5), { nr: 106, dt: titelListe[5]! }], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit größerem Abstand (9000) steht vorn: 1000', zaehlVersatz([{ nr: 9001, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Abstand 1 (Nr. 2 gegen Nr. 1) ist ein Versatz', zaehlVersatz(fuehrendFolgen(1), aniFolgen(aniAlle)) === 1)
 const zweiDoppelt = [{ nr: 400, dt: titelListe[0]! }, { nr: 401, dt: titelListe[1]! }]
 pruefe('Versatz: zwei Titel stehen in der führenden Liste doppelt und zählen nicht mit (5 von 7 bleiben): 1000', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt], aniFolgen(aniAlle)) === 1000)
 pruefe('Versatz: drei doppelte Titel (nur 4 von 7 bleiben): unter der Mindestzahl', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt, { nr: 402, dt: titelListe[2]! }], aniFolgen(aniAlle)) === undefined)

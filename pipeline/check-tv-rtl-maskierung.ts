@@ -46,11 +46,11 @@ const bestand = {
   d: alt('Beyblade X'),
   e: alt('One Piece', 'Kaputt \\u00zz bleibt'),
   f: alt('Dragon Ball \\u002F DAIMA'),
-  g: alt('Rock \\n Roll', 'Anderes Escape bleibt'),
+  g: alt('Rock \\n Roll', 'Anderes \\t Escape bleibt'),
 }
 pruefe('Bestand: drei von sieben Einträgen (a, b, f) werden geändert und gezählt', bestandEntmaskieren(bestand) === 3, bestand)
 pruefe('Bestand: nur der Titel maskiert, keine Folge: Titel dekodiert, kein leeres Folgenfeld', bestand.f.titel === 'Dragon Ball / DAIMA' && !('folge' in bestand.f), bestand.f)
-pruefe('Bestand: Titel mit anderem Backslash-Zeichen (\\n) bleibt unverändert', bestand.g.titel === 'Rock \\n Roll', bestand.g)
+pruefe('Bestand: Titel und Folge mit anderem Backslash-Zeichen (\\n, \\t) bleiben unverändert', bestand.g.titel === 'Rock \\n Roll' && bestand.g.folge === 'Anderes \\t Escape bleibt', bestand.g)
 pruefe('Bestand: maskierte Folge dekodiert', bestand.a.folge === 'Spitzenplatscher für die Krone! / Laschokings Krönung!', bestand.a)
 pruefe('Bestand: maskierter Titel und maskierte Folge im selben Eintrag dekodiert', bestand.b.titel === 'Dragon Ball / DAIMA' && bestand.b.folge === 'Café Piñata', bestand.b)
 pruefe('Bestand: maskierter Titel wird nicht über die Folge hinaus verändert (Titel a bleibt)', bestand.a.titel === 'Pokémon Horizonte: Die Serie', bestand.a)

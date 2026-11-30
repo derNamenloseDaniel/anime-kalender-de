@@ -27,7 +27,7 @@ function schneide(name) {
 }
 const kernQuelle = quelltext.slice(quelltext.indexOf('  const titelKern ='), quelltext.indexOf('  /**', quelltext.indexOf('  const wortFolgePasst =')))
 const staffelQuelle = quelltext.slice(quelltext.indexOf('  const staffelImTitel ='), quelltext.indexOf('\n  }', quelltext.indexOf('  const staffelImTitel =')) + 4)
-const { beurteileTreffer } = new Function([kernQuelle, staffelQuelle, schneide('beurteileTreffer'), 'return { beurteileTreffer }'].join('\n'))()
+const { beurteileTreffer } = new Function([kernQuelle, staffelQuelle, schneide('typPasstFuer'), schneide('kernVorDemDoppelpunkt'), schneide('ohneBeiwerk'), schneide('suchBegriffVon'), schneide('gleichNamigeTreffer'), schneide('beurteileTreffer'), 'return { beurteileTreffer }'].join('\n'))()
 
 const karte = (titel, kennung, typ = 'TV Show') => ({ titel, typ, zugang: 'Entitled', url: `/gp/video/detail/${kennung}` })
 /* Die Seite aus Daniels Meldung: Treffer und Empfehlungsreihen in einer Kartenliste. */

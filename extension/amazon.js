@@ -2626,6 +2626,124 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   /**
+   * **Der Typ trennt, was der Name nicht trennt.**
+   *
+   * Prime nennt an jeder Karte `data-card-entity-type`: „TV Show" oder
+   * „Movie". Film und Serie tragen oft denselben Namen — „Akira", „Ghost in
+   * the Shell", „Fullmetal Alchemist" gibt es als beides. Ohne den Typ
+   * bekäme eine Serie das Urteil ihres Films, und dessen Tonspur ist eine
+   * andere Frage.
+   *
+   * Erwartet wird nach der Folgenzahl aus unserem Bestand: mehr als eine
+   * Folge heißt Serie, genau eine heißt Film. Kennen wir sie nicht, zählt
+   * der Typ nicht mit — dann ist Schweigen besser als eine Regel aus einer
+   * fehlenden Zahl.
+   */
+  function typPasstFuer(auftrag) {
+    const erwartetSerie = auftrag.folgen > 1
+    const erwartetFilm = auftrag.folgen === 1
+    return (t) => {
+      if (!auftrag.folgen) return true
+      const istSerie = /tv|show|serie|season/i.test(t.typ)
+      const istFilm = /movie|film/i.test(t.typ)
+      if (!istSerie && !istFilm) return true
+      return erwartetSerie ? istSerie : erwartetFilm ? istFilm : true
+    }
+  }
+
+  /*
+    **Ein Doppeltitel ist derselbe Titel.**
+    Wir führen „Beyond the Boundary: Kyoukai no Kanata" — englischer Titel,
+    Doppelpunkt, japanischer Titel. Prime führt dieselbe Serie schlicht als
+    „Beyond the Boundary". Der Vergleich auf Gleichheit fand sie nicht,
+    obwohl sie in der Ergebnisliste ganz vorn stand (Daniel, 27.08.2026:
+    „da ist der suchtreffer, warum wird es nicht gefunden?").
+
+    Verglichen wird deshalb auch gegen den Teil vor dem ersten Doppelpunkt —
+    aber nur, wenn der für sich trägt: mindestens zwei Wörter und zehn
+    Zeichen. Sonst würde „Gundam: Iron-Blooded Orphans" jede Karte namens
+    „Gundam" einsammeln, und das ist eine andere Serie.
+  */
+  function kernVorDemDoppelpunkt(titel) {
+    const vorn = titel.split(':')[0].trim()
+    /*
+      Ein Untertitel, der die Staffel nennt, ist kein Untertitel: „Call of the
+      Night: Season 2" auf „Call of the Night" zu kürzen träfe Staffel 1.
+    */
+    const untertitelIstStaffel = staffelImTitel(titel.split(':').slice(1).join(':')) > 1
+    return !untertitelIstStaffel && vorn !== titel.trim() && vorn.split(/\s+/).length >= 2 && titelKern(vorn).length >= 10
+      ? titelKern(vorn)
+      : null
+  }
+
+  /*
+    **Beiwerk vor und hinter dem Titel zählt nicht mit.**
+
+    Prime führt „H.O.T.D. High School of the Dead" und „Highschool of the
+    Dead [dt./OV]" — dieselbe Serie, einmal mit Abkürzung davor, einmal mit
+    Fassungsangabe dahinter. Beide galten nur als „ähnlich" (Daniel,
+    27.08.2026, mit zwei Bildern).
+
+    Weggeschnitten wird deshalb, was erkennbar Beiwerk ist: eine Abkürzung
+    aus Großbuchstaben mit Punkten am Anfang, eine Klammer- oder
+    Fassungsangabe am Ende. Ein bloßes „enthält" wäre zu großzügig —
+    „Naruto" steckt auch in „Naruto Shippuden", und das ist eine andere
+    Serie.
+  */
+  function ohneBeiwerk(t) {
+    return titelKern(
+      (t ?? '')
+        .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
+        /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
+        .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
+        .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
+    )
+  }
+
+  /*
+    **Der Suchbegriff zählt mit, nicht nur unser Anzeigetitel.**
+
+    Wir führen „Captain Tsubasa" mit 52 Folgen; die Suchadresse in unserem
+    Bestand lautet aber `k=Captain Tsubasa (2018)`. Prime nennt die Serie
+    genau so — und der Vergleich gegen den Anzeigetitel fand sie nicht:
+    „captaintsubasa" gegen „captaintsubasa2018".
+
+    Der Begriff ist dabei die **bessere** Auskunft, nicht die schlechtere: Er
+    wurde gezielt gesetzt, weil unser Eintrag die Fassung von 2018 meint und
+    nicht die von 1983 — eine andere Serie mit 128 Folgen. Ein Jahr pauschal
+    wegzuwerfen würde genau diese Unterscheidung zerstören.
+  */
+  function suchBegriffVon(auftrag) {
+    return decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
+  }
+
+  /*
+    Die lockere Form kommt als **weitere** Schreibweise dazu, nicht als
+    Ersatz: Verglichen wird weiterhin zuerst streng, und die Typ- und
+    Staffelprüfung in `beurteileTreffer` gilt unverändert für jeden Treffer.
+  */
+  function gleichNamigeTreffer(auftrag, gefunden, kern) {
+    const kernVorn = kernVorDemDoppelpunkt(auftrag.titel)
+    const begriff = suchBegriffVon(auftrag)
+    const kernBegriff = begriff ? titelKern(begriff) : null
+    const kernLocker = titelKernLocker(auftrag.titel)
+    return gefunden.treffer.filter((t) => {
+      const k = titelKern(t.titel)
+      const roh = ohneBeiwerk(t.titel)
+      const locker = titelKernLocker(t.titel)
+      return (
+        [k, roh, locker].some(
+          (x) => x === kern || x === kernBegriff || (kernVorn !== null && x === kernVorn) || x === kernLocker,
+        ) ||
+        /* Ein Reihenname mitten im Titel — „Arpeggio of Blue Steel - Ars Nova - Cadenza". */
+        wortFolgePasst(auftrag.titel, t.titel) ||
+        globalThis.akPrimeKopfPasst(auftrag.titel, t.titel, titelKern, gefunden.treffer.map((x) => x.titel)) ||
+        (begriff ? wortFolgePasst(begriff, t.titel) : false)
+      )
+    })
+  }
+
+  /**
    * Wie gut passt die Trefferliste zu dem, was wir suchen?
    *
    * Drei Ausgänge, und der mittlere ist der heikle:
@@ -2648,110 +2766,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function beurteileTreffer(auftrag, gefunden) {
     const kern = titelKern(auftrag.titel)
     if (!kern) return { art: 'unklar' }
-    /**
-     * **Der Typ trennt, was der Name nicht trennt.**
-     *
-     * Prime nennt an jeder Karte `data-card-entity-type`: „TV Show" oder
-     * „Movie". Film und Serie tragen oft denselben Namen — „Akira", „Ghost in
-     * the Shell", „Fullmetal Alchemist" gibt es als beides. Ohne den Typ
-     * bekäme eine Serie das Urteil ihres Films, und dessen Tonspur ist eine
-     * andere Frage.
-     *
-     * Erwartet wird nach der Folgenzahl aus unserem Bestand: mehr als eine
-     * Folge heißt Serie, genau eine heißt Film. Kennen wir sie nicht, zählt
-     * der Typ nicht mit — dann ist Schweigen besser als eine Regel aus einer
-     * fehlenden Zahl.
-     */
-    const erwartetSerie = auftrag.folgen > 1
-    const erwartetFilm = auftrag.folgen === 1
-    const typPasst = (t) => {
-      if (!auftrag.folgen) return true
-      const istSerie = /tv|show|serie|season/i.test(t.typ)
-      const istFilm = /movie|film/i.test(t.typ)
-      if (!istSerie && !istFilm) return true
-      return erwartetSerie ? istSerie : erwartetFilm ? istFilm : true
-    }
+    const typPasst = typPasstFuer(auftrag)
+    const gleichNamig = gleichNamigeTreffer(auftrag, gefunden, kern)
 
-    /*
-      **Ein Doppeltitel ist derselbe Titel.**
-      Wir führen „Beyond the Boundary: Kyoukai no Kanata" — englischer Titel,
-      Doppelpunkt, japanischer Titel. Prime führt dieselbe Serie schlicht als
-      „Beyond the Boundary". Der Vergleich auf Gleichheit fand sie nicht,
-      obwohl sie in der Ergebnisliste ganz vorn stand (Daniel, 27.08.2026:
-      „da ist der suchtreffer, warum wird es nicht gefunden?").
-
-      Verglichen wird deshalb auch gegen den Teil vor dem ersten Doppelpunkt —
-      aber nur, wenn der für sich trägt: mindestens zwei Wörter und zehn
-      Zeichen. Sonst würde „Gundam: Iron-Blooded Orphans" jede Karte namens
-      „Gundam" einsammeln, und das ist eine andere Serie.
-    */
-    const vorn = auftrag.titel.split(':')[0].trim()
-    /*
-      Ein Untertitel, der die Staffel nennt, ist kein Untertitel: „Call of the
-      Night: Season 2" auf „Call of the Night" zu kürzen träfe Staffel 1.
-    */
-    const untertitelIstStaffel = staffelImTitel(auftrag.titel.split(':').slice(1).join(':')) > 1
-    const kernVorn =
-      !untertitelIstStaffel && vorn !== auftrag.titel.trim() && vorn.split(/\s+/).length >= 2 && titelKern(vorn).length >= 10
-        ? titelKern(vorn)
-        : null
-    /*
-      **Der Suchbegriff zählt mit, nicht nur unser Anzeigetitel.**
-
-      Wir führen „Captain Tsubasa" mit 52 Folgen; die Suchadresse in unserem
-      Bestand lautet aber `k=Captain Tsubasa (2018)`. Prime nennt die Serie
-      genau so — und der Vergleich gegen den Anzeigetitel fand sie nicht:
-      „captaintsubasa" gegen „captaintsubasa2018".
-
-      Der Begriff ist dabei die **bessere** Auskunft, nicht die schlechtere: Er
-      wurde gezielt gesetzt, weil unser Eintrag die Fassung von 2018 meint und
-      nicht die von 1983 — eine andere Serie mit 128 Folgen. Ein Jahr pauschal
-      wegzuwerfen würde genau diese Unterscheidung zerstören.
-    */
-    const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
-    const kernBegriff = begriff ? titelKern(begriff) : null
-    /*
-      **Beiwerk vor und hinter dem Titel zählt nicht mit.**
-
-      Prime führt „H.O.T.D. High School of the Dead" und „Highschool of the
-      Dead [dt./OV]" — dieselbe Serie, einmal mit Abkürzung davor, einmal mit
-      Fassungsangabe dahinter. Beide galten nur als „ähnlich" (Daniel,
-      27.08.2026, mit zwei Bildern).
-
-      Weggeschnitten wird deshalb, was erkennbar Beiwerk ist: eine Abkürzung
-      aus Großbuchstaben mit Punkten am Anfang, eine Klammer- oder
-      Fassungsangabe am Ende. Ein bloßes „enthält" wäre zu großzügig —
-      „Naruto" steckt auch in „Naruto Shippuden", und das ist eine andere
-      Serie.
-    */
-    const ohneBeiwerk = (t) =>
-      titelKern(
-        (t ?? '')
-          .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
-          /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
-          .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
-          .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
-      )
-    /*
-      Die lockere Form kommt als **weitere** Schreibweise dazu, nicht als
-      Ersatz: Verglichen wird weiterhin zuerst streng, und die Typ- und
-      Staffelprüfung darunter gilt unverändert für jeden Treffer.
-    */
-    const kernLocker = titelKernLocker(auftrag.titel)
-    const gleichNamig = gefunden.treffer.filter((t) => {
-      const k = titelKern(t.titel)
-      const roh = ohneBeiwerk(t.titel)
-      const locker = titelKernLocker(t.titel)
-      return (
-        [k, roh, locker].some(
-          (x) => x === kern || x === kernBegriff || (kernVorn !== null && x === kernVorn) || x === kernLocker,
-        ) ||
-        /* Ein Reihenname mitten im Titel — „Arpeggio of Blue Steel - Ars Nova - Cadenza". */
-        wortFolgePasst(auftrag.titel, t.titel) ||
-        globalThis.akPrimeKopfPasst(auftrag.titel, t.titel, titelKern, gefunden.treffer.map((x) => x.titel)) ||
-        (begriff ? wortFolgePasst(begriff, t.titel) : false)
-      )
-    })
     /*
       **Und die Staffel muss dieselbe sein.**
 

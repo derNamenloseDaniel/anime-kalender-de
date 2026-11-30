@@ -61,7 +61,7 @@ const einzelTermin = [tvTermin('Super RTL')]
 sendungenAnhaengen(einzelTermin, [einzel(EINZEL), einzel(UNBEKANNT)], '0000-00-00', wiki)
 pruefe('Einzelsendung: Folgentitel entfällt, der echte unbekannte bleibt', einzelTermin[0]!.sendungen?.filter((s) => s.folge === UNBEKANNT).length === 1 && einzelTermin[0]!.sendungen?.filter((s) => s.folge === undefined).length === 1)
 
-// Verhalten der Regel (A2):zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
+// Verhalten der Regel (A2): zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
 const regel = REGELN.filter((r) => r.art === 'tv-sichtung-ohne-folge')
 const titel = [{ id: ID }, { id: 1 }] as unknown as Title[]
 const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, releases: new Map() }) as unknown as Kontext

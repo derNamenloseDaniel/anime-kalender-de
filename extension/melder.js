@@ -3752,11 +3752,38 @@ async function durchlaufStarten() {
   }
   const titelseite = location.pathname
   const reihe = gemeinteReihe()
-  /*
-    **Der Staffelname aus Netflix' Menü geht mit jeder Meldung hinaus**. „Golden Wind" sagt
-    jedem, welche JoJo-Staffel gemeint ist; „S4" sagt es nur, wer Netflix' Zählung kennt. Hier
-    festgehalten, weil der Player kein Staffelmenü zeigt.
-  */
+  const offen = await durchlaufAuswaehlen(reihe)
+  if (!offen.length) return
+  /* Wirft ab hier etwas, bliebe `laeuft` auf `true` stehen, und der Knopf wäre tot (er weist einen zweiten Start ab). */
+  durchlaufZuruecksetzen(offen)
+  /* Die erste Folge kommt zuletzt, damit die Staffel bekannt ist: der Player liefert die Metadaten erst beim ersten Öffnen. */
+  const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
+
+  for (const f of reihenfolge) {
+    if (DURCHLAUF.abbruch) break
+    videoAbdrehen(false)
+    gehe(`/watch/${f.videoId}`)
+    const spuren = await spurenAbwarten(f)
+    await folgeAuswerten(f, spuren, reihe)
+    durchlaufKnopfZeigen()
+
+    gehe(titelseite)
+    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
+    await new Promise((r) => setTimeout(r, 1000))
+  }
+
+  await ohneStaffelNachreichen()
+  if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
+  await randprobeAuswerten(reihe)
+  DURCHLAUF.randprobe = null
+  DURCHLAUF.randErgebnis = null
+  protokollAusgeben()
+  durchlaufAbschliessen()
+}
+
+/** Wählt die Folgen dieses Laufs: der Auftrag entscheidet, sonst die Ränder (erste und letzte offene Folge). */
+async function durchlaufAuswaehlen(reihe) {
+  /* Der Staffelname aus Netflix’ Menü geht mit jeder Meldung hinaus („Golden Wind“ sagt mehr als „S4“); der Player zeigt kein Staffelmenü. */
   /* In „Alle Folgen anzeigen" und im Durchgang nennt die Anzeige nicht die Staffel dieser Gruppe. */
   const angezeigt = angezeigterNetflixName()
   DURCHLAUF.staffelLabel =
@@ -3764,28 +3791,12 @@ async function durchlaufStarten() {
   if (!imPlayer()) await netflixStaffelnImMenue()
   if (!DURCHLAUF.uebergangen) await durchlaufStandLaden(reihe)
   DURCHLAUF.uebergangen = false
-  /*
-    **Erzwungen: die ganze Gruppe, erste und letzte Folge** (24.09.2026). Der Durchgang hat über
-    `gruppeOffen()` entschieden, dass diese Netflix-Staffel dran ist. Die Rechnung über
-    `durchlaufAuftrag()` sähe über die Folgenzahl womöglich eine andere, belegte Staffel und fände
-    nichts zu tun (Meine ganz besondere Hochzeit).
-  */
+  /* Erzwungen: die ganze Gruppe, erste und letzte Folge (24.09.2026); `durchlaufAuftrag()` sähe über die Folgenzahl womöglich eine andere, belegte Staffel (Meine ganz besondere Hochzeit). */
   const erzwungen = DURCHLAUF.erzwungen || Boolean(globalThis.AK_GEMELDET?.neu(reihe, DURCHLAUF.folgen, DURCHLAUF.alleFolgen ?? [], DURCHLAUF.gemeldet))
   DURCHLAUF.erzwungen = false
   if (erzwungen) DURCHLAUF.stichprobe = null
   const alleOffen = erzwungen ? [...DURCHLAUF.folgen] : durchlaufOffen()
-  /**
-   * **Der Auftrag entscheidet, sonst die Ränder.**
-   *
-   * Nennt die Prüfliste genaue Folgen („S1 Folge 26"), werden genau die geprüft
-   * — vollständig, denn ein Ausschnitt von drei Folgen ist keine Stichprobe.
-   *
-   * Sagt sie nur „diese Staffel ist offen", bleibt es bei der sparsamen
-   * Fassung: erste und letzte offene Folge. Sie in dieser Reihenfolge zu
-   * prüfen ist Absicht — die Staffelnummer aus der ersten steht dann schon
-   * fest, wenn die letzte gemeldet wird. Bei uneinheitlichem Ergebnis fragt die
-   * Leiste nach der Grenze.
-   */
+  /* Nennt die Prüfliste genaue Folgen („S1 Folge 26“), werden genau die geprüft; sonst erste und letzte offene: so steht die Staffelnummer bei der letzten schon fest. */
   const ausAuftrag = erzwungen ? null : durchlaufAuftrag()
   DURCHLAUF.voll = DURCHLAUF.vollLauf === String(reihe) && Boolean(DURCHLAUF.selbst)
   DURCHLAUF.vollLauf = null
@@ -3797,13 +3808,11 @@ async function durchlaufStarten() {
       ? [basis[0], basis[basis.length - 1]]
       : basis
   DURCHLAUF.randprobe = !ausAuftrag && basis.length > 1 ? basis : null
-  if (!offen.length) return
+  return offen
+}
 
-  /*
-    Ab hier bis zum `finally` unten: Wirft irgendetwas dazwischen, bliebe
-    `laeuft` sonst auf `true` stehen — und der Knopf wäre für immer tot, weil
-    er einen zweiten Start abweist.
-  */
+/** Setzt den Stand für einen neuen Lauf zurück und zeigt ihn am Knopf. */
+function durchlaufZuruecksetzen(offen) {
   DURCHLAUF.laeuft = true
   document.documentElement.classList.add('ak-durchgang')
   /* Der Takt hält sich ab jetzt heraus — siehe durchlaufLaeuftHier(). */
@@ -3813,235 +3822,149 @@ async function durchlaufStarten() {
   DURCHLAUF.stoerung = null
   DURCHLAUF.titelSperre = null
   DURCHLAUF.angenommen = null
-  /*
-    **Hier gehört der Merker zurückgesetzt, nicht beim Rechtsklick.**
-
-    Ein Patch-Skript hat die Zeile am 26.08.2026 in `durchlaufStandVergessen()`
-    einsortiert — beide Funktionen enthielten `DURCHLAUF.stoerung = null`, und
-    der Anker traf den falschen. `DURCHLAUF.staffel` blieb dadurch `undefined`,
-    und jede Prüfung auf `=== null` lief daran vorbei. In der Diagnose stand
-    „gemerkt=undefined".
-
-    Aufgefallen ist es nur, weil die Ausgabe den Wert genannt hat statt eines
-    Urteils darüber.
-  */
+  /* Hier gehört der Merker zurückgesetzt, nicht beim Rechtsklick: ein Patch-Skript hatte die Zeile am 26.08.2026 in `durchlaufStandVergessen()` einsortiert, `DURCHLAUF.staffel` blieb `undefined`. */
   DURCHLAUF.staffel = null
   DURCHLAUF.ohneStaffel = []
   DURCHLAUF.protokoll = []
   DURCHLAUF.fertig = 0
   DURCHLAUF.gesamt = offen.length
   durchlaufKnopfZeigen()
+}
 
-  /*
-    **Die erste Folge kommt zuletzt, wenn die Staffel noch unbekannt ist.**
-
-    Der Player holt seine Metadaten beim ersten Öffnen; bis dahin weiß niemand,
-    welche Staffel läuft. Wer zuerst gemeldet wird, trägt deshalb kein
-    Staffelfeld — und genau die erste Folge ist die, bei der eine falsche
-    Zuordnung am meisten anrichtet (sie passt der Nummer nach auch zu Staffel 1).
-
-    Also wird sie ans Ende gestellt: Dann ist die Staffel längst bekannt.
-  */
-  const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
-
-  for (const f of reihenfolge) {
-    if (DURCHLAUF.abbruch) break
-    videoAbdrehen(false)
-    gehe(`/watch/${f.videoId}`)
-
-    /* Warten, bis der Player die Liste hat — höchstens 20 Sekunden. */
-    let spuren = null
-    for (let i = 0; i < 100 && !spuren && !DURCHLAUF.abbruch; i++) {
-      await new Promise((r) => setTimeout(r, 200))
-      spuren = stand.spuren?.length ? stand.spuren : null
-      /*
-        Eine Störung beendet den Durchlauf sofort. Erst nach zwei Sekunden
-        nachsehen: Beim Aufbau steht kurz alles Mögliche auf der Seite.
-      */
-      if (i > 10 && !spuren) {
-        const code = stoerung()
-        if (code) {
-          /* Bricht den Durchlauf ab; im Durchgang überspringt ein Titel-Code nur den Titel (netflix-erinnern.js). */
-          akNetflixStoerung(DURCHLAUF, code, { reihe: gemeinteReihe(), ziel: selbstVersucht, folge: f.nummer, vorfall: vorfallMelden })
-          break
-        }
-      }
-    }
+/** Wartet auf die Tonspuren (höchstens 20 s) und dann auf die Staffelnummer (bis 5 s); `null`, wenn keine Tonspur kommt. */
+async function spurenAbwarten(f) {
+  let spuren = null
+  for (let i = 0; i < 100 && !spuren && !DURCHLAUF.abbruch; i++) {
+    await new Promise((r) => setTimeout(r, 200))
+    spuren = stand.spuren?.length ? stand.spuren : null
     /*
-      **Auf die Staffel warten, nicht nur auf die Tonspur.**
-
-      Die Tonspur steht nach rund drei Sekunden im Player, die Metadaten mit
-      der Staffelnummer brauchen länger. Wer sofort meldet, schickt
-      `staffel: null` — und die Pipeline verteilt die Folgen dann über zwei
-      Staffeln (Kakegurui, 26.08.2026: Folge 1 zu Staffel 1, der Rest zu 2).
-
-      Die erste Folge des Durchlaufs wartet deshalb bis zu fünf Sekunden
-      länger. Danach steht die Nummer für alle übrigen fest, und keine muss
-      mehr warten.
+      Eine Störung beendet den Durchlauf sofort. Erst nach zwei Sekunden
+      nachsehen: Beim Aufbau steht kurz alles Mögliche auf der Seite.
     */
-    if (spuren && !Number.isFinite(DURCHLAUF.staffel) && !Number.isFinite(stand.staffel)) {
-      for (let i = 0; i < 25 && !Number.isFinite(stand.staffel) && !DURCHLAUF.abbruch; i++) {
-        await new Promise((r) => setTimeout(r, 200))
+    if (i > 10 && !spuren) {
+      const code = stoerung()
+      if (code) {
+        /* Bricht den Durchlauf ab; im Durchgang überspringt ein Titel-Code nur den Titel (netflix-erinnern.js). */
+        akNetflixStoerung(DURCHLAUF, code, { reihe: gemeinteReihe(), ziel: selbstVersucht, folge: f.nummer, vorfall: vorfallMelden })
+        break
       }
     }
-    videoAbdrehen(true)
-
-    /*
-      **Zweiter Riegel: Gehört die laufende Folge überhaupt zu dieser Reihe?**
-
-      Der erste Riegel ist die Typ-Prüfung im Leser. Dieser hier fängt, was
-      trotzdem durchkommt — und am 26.08.2026 kam einiges durch: Heroes,
-      Lucifer und Ozark wurden als One Piece gemeldet, weil niemand nachfragte.
-
-      `stand.reihe` kommt aus dem Player und meint die Reihe der laufenden
-      Folge. Stimmt sie nicht mit der Seite überein, wird nichts gemeldet.
-    */
-    const gehoertDazu = !stand.reihe || String(stand.reihe) === String(gemeinteReihe())
-    if (spuren && gehoertDazu) {
-      const { deutsch, echte } = urteil(spuren)
-      /* Die erste erkannte Staffel gilt für die ganze Liste. */
-      if (!Number.isFinite(DURCHLAUF.staffel) && Number.isFinite(stand.staffel)) {
-        DURCHLAUF.staffel = stand.staffel
-      }
-      /**
-       * **Die Staffel der Folge schlägt die des Players.**
-       *
-       * Der Player nennt die Staffel der gerade laufenden Folge — nur hinkt er
-       * hinterher, und Netflix zählt jede Staffel neu bei 1. Bei „7 Seeds"
-       * landeten dadurch 22 von 24 geprüften Folgen unter Staffel 1 und zwei
-       * unter Staffel 2, praktisch zufällig verteilt.
-       *
-       * Seit 4.8.0 trägt jede Folge ihre Staffel aus der Folgenliste mit —
-       * dort, wo Netflix sie selbst hinschreibt. Der Player bleibt Rückfall für
-       * Seiten, deren Liste keine nennt.
-       */
-      const staffelJetzt = Number.isFinite(f.staffel)
-        ? f.staffel
-        : Number.isFinite(stand.staffel)
-          ? stand.staffel
-          : DURCHLAUF.staffel
-      /*
-        Bei einer Randprobe wird erst gesammelt. Ob gemeldet wird, entscheidet
-        sich, wenn beide Folgen gelesen sind — stimmen sie nicht überein, geht
-        nichts raus.
-      */
-      if (DURCHLAUF.randprobe) {
-        DURCHLAUF.randErgebnis = DURCHLAUF.randErgebnis ?? []
-        DURCHLAUF.randErgebnis.push({ folge: f, echte, deutsch, staffel: staffelJetzt })
-        DURCHLAUF.protokoll.push({
-          Folge: f.nummer,
-          Tonspuren: echte.map((x) => x.code).join(','),
-          Deutsch: deutsch ? 'ja' : 'nein',
-          Player: stand.staffel ?? '—',
-          gemerkt: DURCHLAUF.staffel ?? '—',
-          gemeldet: '(Randprobe)',
-        })
-        DURCHLAUF.fertig++
-        durchlaufKnopfZeigen()
-        gehe(titelseite)
-        await new Promise((r) => setTimeout(r, 1000))
-        continue
-      }
-      /*
-        **Eine Ausgabe je Durchlauf, nicht je Folge.**
-
-        Daniel am 26.08.2026: „mach nicht mehr so getrennte outputs, bündel
-        die, ich musste danach suchen." Bei zwölf Folgen sind das zwölf Zeilen
-        zwischen Netflix' eigenen Meldungen. Gesammelt und am Ende als Tabelle
-        ausgegeben, findet man sie auf einen Blick.
-      */
-      DURCHLAUF.protokoll.push({
-        Folge: f.nummer,
-        Tonspuren: echte.map((x) => x.code).join(','),
-        Deutsch: deutsch ? 'ja' : 'nein',
-        Player: stand.staffel ?? '—',
-        gemerkt: DURCHLAUF.staffel ?? '—',
-        gemeldet: staffelJetzt ?? '—',
-      })
-      const ok = await durchlaufMelden(f, echte, deutsch)
-      if (ok && !Number.isFinite(staffelJetzt)) {
-        /*
-          **Ohne Staffel gemeldet — das wird am Ende nachgeholt.**
-
-          Zweimal versucht, zweimal verschoben: Erst fehlte die Nummer bei
-          Folge 1, dann bei Folge 2, weil die seit 3.9 zuerst läuft. Fünf
-          Sekunden Warten haben nichts geändert — beim allerersten Öffnen
-          liefert der Player die Metadaten offenbar gar nicht, nicht nur spät.
-
-          Statt einer dritten Vermutung über das Timing wird die Meldung
-          nachgereicht, sobald die Staffel feststeht. Der Worker führt je
-          Adresse und Folge einen Eintrag; die zweite Meldung ersetzt die
-          erste.
-        */
-        DURCHLAUF.ohneStaffel = DURCHLAUF.ohneStaffel ?? []
-        DURCHLAUF.ohneStaffel.push({ folge: f, echte, deutsch })
-      }
-      if (ok) {
-        DURCHLAUF.gemeldet.add(f.videoId)
-        /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
-        frischGemeldetNetflix.add(String(reihe))
-        meldungenMerken(reihe, [
-          {
-            nummer: f.nummer,
-            staffel: stand.staffel,
-            staffelBekannt: stand.staffel != null,
-            folge: f.videoId,
-            am: new Date().toISOString(),
-          },
-        ])
-        await durchlaufStandSchreiben(reihe)
-        DURCHLAUF.fertig++
-      } else {
-        DURCHLAUF.fehler = (DURCHLAUF.fehler ?? 0) + 1
-      }
-    } else if (!spuren) {
-      /*
-        Keine Tonspur binnen zwanzig Sekunden — die Folge bleibt offen und
-        kommt beim nächsten Durchlauf wieder dran. Genau das wollte Daniel:
-        „wenn ep 7 nicht erfolgreich geprüft wurde, alle anderen schon, sollte
-        dort 1 folge prüfen stehen." Beim ersten Kakegurui-Lauf traf es drei
-        von zwölf.
-      */
-      /* Ein Netflix-Fehler (UI3012, E103) ist „nicht da", nicht „ohne Tonspur" (15.11.2026). */
-      akNetflixOhneSpurZaehlen(DURCHLAUF)
-      /*
-        **`info`, nicht `warn` — das hier ist kein Fehler.**
-
-        Chrome sammelt `console.warn` im Fehler-Panel, und dort las Daniel am
-        10.09.2026 „[Anime-Kalender] Folge 25: keine Tonspur gelesen" als
-        Störung. Sie ist keine: Netflix hat binnen zwanzig Sekunden keine
-        Tonspur ausgeliefert, die Folge bleibt offen und kommt beim nächsten
-        Durchlauf wieder dran — genau wie vorgesehen.
-      */
-      console.info(`[Anime-Kalender] Folge ${f.nummer}: keine Tonspur gelesen — bleibt offen`)
-      void vorfallMelden('ohne_tonspur', {
-        reihe: gemeinteReihe(),
-        folge_nr: f.nummer,
-        text: `Folge ${f.nummer} lieferte binnen zwanzig Sekunden keine Tonspur — bleibt offen`,
-      })
-    } else {
-      DURCHLAUF.fremde = (DURCHLAUF.fremde ?? 0) + 1
-      /* Auch das ist ein geplanter Fall, kein Fehler — siehe oben. */
-      console.info(
-        `[Anime-Kalender] Folge ${f.nummer} gehört zu Reihe ${stand.reihe}, nicht zu ${gemeinteReihe()} — übersprungen`,
-      )
-      void vorfallMelden('fremde_reihe', {
-        reihe: gemeinteReihe(),
-        folge_nr: f.nummer,
-        text: `Folge ${f.nummer} gehört laut Player zu „${stand.reihe}", erwartet war „${gemeinteReihe()}"`,
-      })
-    }
-    durchlaufKnopfZeigen()
-
-    gehe(titelseite)
-    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
-    await new Promise((r) => setTimeout(r, 1000))
   }
+  /* Die Staffelnummer kommt später als die Tonspur; ohne sie verteilt die Pipeline die Folgen über zwei Staffeln (Kakegurui, 26.08.2026). Danach steht sie für alle übrigen fest. */
+  if (spuren && !Number.isFinite(DURCHLAUF.staffel) && !Number.isFinite(stand.staffel)) {
+    for (let i = 0; i < 25 && !Number.isFinite(stand.staffel) && !DURCHLAUF.abbruch; i++) {
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  }
+  videoAbdrehen(true)
+  return spuren
+}
 
-  /*
-    Was ohne Staffelnummer rausging, wird jetzt nachgereicht — die Nummer
-    steht seit der zweiten Folge fest.
-  */
+/** Zweiter Riegel: gehört die laufende Folge zu dieser Reihe? Heroes, Lucifer und Ozark wurden am 26.08.2026 als One Piece gemeldet. */
+async function folgeAuswerten(f, spuren, reihe) {
+  const gehoertDazu = !stand.reihe || String(stand.reihe) === String(gemeinteReihe())
+  if (spuren && gehoertDazu) await folgeGelesen(f, spuren, reihe)
+  else if (!spuren) folgeOhneSpur(f)
+  else folgeFremd(f)
+}
+
+/** Eine Folge mit Tonspur: Staffel bestimmen, bei der Randprobe sammeln, sonst melden. */
+async function folgeGelesen(f, spuren, reihe) {
+  const { deutsch, echte } = urteil(spuren)
+  /* Die erste erkannte Staffel gilt für die ganze Liste. */
+  if (!Number.isFinite(DURCHLAUF.staffel) && Number.isFinite(stand.staffel)) {
+    DURCHLAUF.staffel = stand.staffel
+  }
+  /* Die Staffel der Folge schlägt die des Players: er hinkt hinterher (7 Seeds: 22 von 24 Folgen unter Staffel 1); seit 4.8.0 trägt jede Folge ihre Staffel aus der Folgenliste mit. */
+  const staffelJetzt = Number.isFinite(f.staffel)
+    ? f.staffel
+    : Number.isFinite(stand.staffel)
+      ? stand.staffel
+      : DURCHLAUF.staffel
+  /* Bei einer Randprobe wird erst gesammelt; ob gemeldet wird, entscheidet sich nach beiden Folgen. Knopf, Rückkehr und Ruhe folgen in der Schleife. */
+  if (DURCHLAUF.randprobe) {
+    DURCHLAUF.randErgebnis = DURCHLAUF.randErgebnis ?? []
+    DURCHLAUF.randErgebnis.push({ folge: f, echte, deutsch, staffel: staffelJetzt })
+    DURCHLAUF.protokoll.push({
+      Folge: f.nummer,
+      Tonspuren: echte.map((x) => x.code).join(','),
+      Deutsch: deutsch ? 'ja' : 'nein',
+      Player: stand.staffel ?? '—',
+      gemerkt: DURCHLAUF.staffel ?? '—',
+      gemeldet: '(Randprobe)',
+    })
+    DURCHLAUF.fertig++
+    return
+  }
+  /* Eine Ausgabe je Durchlauf, nicht je Folge: am Ende als Tabelle (Daniel, 26.08.2026). */
+  DURCHLAUF.protokoll.push({
+    Folge: f.nummer,
+    Tonspuren: echte.map((x) => x.code).join(','),
+    Deutsch: deutsch ? 'ja' : 'nein',
+    Player: stand.staffel ?? '—',
+    gemerkt: DURCHLAUF.staffel ?? '—',
+    gemeldet: staffelJetzt ?? '—',
+  })
+  await folgeMelden(f, echte, deutsch, staffelJetzt, reihe)
+}
+
+/** Meldet eine gelesene Folge und merkt sie; ohne Staffelnummer wird nach dem Lauf nachgereicht. */
+async function folgeMelden(f, echte, deutsch, staffelJetzt, reihe) {
+  const ok = await durchlaufMelden(f, echte, deutsch)
+  if (ok && !Number.isFinite(staffelJetzt)) {
+    /* Zweimal ging die Staffelnummer bei der ersten Folge verloren (Timing nicht greifbar): nachreichen, sobald sie feststeht; der Worker ersetzt die erste Meldung. */
+    DURCHLAUF.ohneStaffel = DURCHLAUF.ohneStaffel ?? []
+    DURCHLAUF.ohneStaffel.push({ folge: f, echte, deutsch })
+  }
+  if (ok) {
+    DURCHLAUF.gemeldet.add(f.videoId)
+    /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
+    frischGemeldetNetflix.add(String(reihe))
+    meldungenMerken(reihe, [
+      {
+        nummer: f.nummer,
+        staffel: stand.staffel,
+        staffelBekannt: stand.staffel != null,
+        folge: f.videoId,
+        am: new Date().toISOString(),
+      },
+    ])
+    await durchlaufStandSchreiben(reihe)
+    DURCHLAUF.fertig++
+  } else {
+    DURCHLAUF.fehler = (DURCHLAUF.fehler ?? 0) + 1
+  }
+}
+
+/** Keine Tonspur binnen zwanzig Sekunden: die Folge bleibt offen und kommt beim nächsten Durchlauf wieder dran. */
+function folgeOhneSpur(f) {
+  /* Ein Netflix-Fehler (UI3012, E103) ist „nicht da", nicht „ohne Tonspur" (15.11.2026). */
+  akNetflixOhneSpurZaehlen(DURCHLAUF)
+  /* `info`, nicht `warn`: Chrome sammelt `console.warn` im Fehler-Panel, und dort las Daniel diese Zeile am 10.09.2026 als Störung. */
+  console.info(`[Anime-Kalender] Folge ${f.nummer}: keine Tonspur gelesen — bleibt offen`)
+  void vorfallMelden('ohne_tonspur', {
+    reihe: gemeinteReihe(),
+    folge_nr: f.nummer,
+    text: `Folge ${f.nummer} lieferte binnen zwanzig Sekunden keine Tonspur — bleibt offen`,
+  })
+}
+
+/** Die Folge gehört laut Player zu einer anderen Reihe: nicht melden, nur vermerken. */
+function folgeFremd(f) {
+  DURCHLAUF.fremde = (DURCHLAUF.fremde ?? 0) + 1
+  /* Auch das ist ein geplanter Fall, kein Fehler: `info`, nicht `warn`. */
+  console.info(
+    `[Anime-Kalender] Folge ${f.nummer} gehört zu Reihe ${stand.reihe}, nicht zu ${gemeinteReihe()} — übersprungen`,
+  )
+  void vorfallMelden('fremde_reihe', {
+    reihe: gemeinteReihe(),
+    folge_nr: f.nummer,
+    text: `Folge ${f.nummer} gehört laut Player zu „${stand.reihe}", erwartet war „${gemeinteReihe()}"`,
+  })
+}
+
+/** Was ohne Staffelnummer rausging, wird nachgereicht; die Nummer steht seit der zweiten Folge fest. */
+async function ohneStaffelNachreichen() {
   if (DURCHLAUF.ohneStaffel?.length && Number.isFinite(DURCHLAUF.staffel)) {
     for (const eintrag of DURCHLAUF.ohneStaffel) {
       await durchlaufMelden(eintrag.folge, eintrag.echte, eintrag.deutsch)
@@ -4051,28 +3974,12 @@ async function durchlaufStarten() {
     )
   }
   DURCHLAUF.ohneStaffel = []
+}
 
-  /*
-    **Die Randprobe auswerten.**
-
-    Stimmen erste und letzte Folge überein, gilt der Befund für die ganze
-    Staffel — als **Annahme**, und die Notiz sagt das. Unterscheiden sie sich,
-    geht nichts raus: Die Grenze liegt dann irgendwo dazwischen, und wo, weiß
-    nur, wer nachsieht.
-  */
-  if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
+/** Randprobe auswerten: stimmen erste und letzte Folge überein, gilt der Befund als Annahme für die Staffel; sonst geht nichts raus. */
+async function randprobeAuswerten(reihe) {
   if (DURCHLAUF.randprobe && !DURCHLAUF.voll && DURCHLAUF.randErgebnis?.length === 2) {
-    /*
-      **Nach Folgennummer ordnen, nicht nach Prüfreihenfolge.**
-
-      Seit 3.9 läuft die erste Folge zuletzt — damit die Staffelnummer schon
-      feststeht, wenn sie gemeldet wird. Für die Randprobe heißt das: Der
-      erste Eintrag im Ergebnis ist die **letzte** Folge. Die Notiz sagte
-      dadurch „gemessen: Folge 1 und 1" statt „1 und 61" (26.08.2026).
-
-      Eine Reihenfolge, die aus einem anderen Grund gewählt wurde, taugt nicht
-      als Ordnungsmerkmal. Die Nummer schon.
-    */
+    /* Nach Folgennummer ordnen, nicht nach Prüfreihenfolge: die erste Folge läuft zuletzt (die Notiz sagte „Folge 1 und 1“ statt „1 und 61“, 26.08.2026). */
     const [ersteFolge, letzteFolge] = [...DURCHLAUF.randErgebnis].sort(
       (a, b) => a.folge.nummer - b.folge.nummer,
     )
@@ -4081,12 +3988,7 @@ async function durchlaufStarten() {
         ersteFolge.folge.nummer,
         letzteFolge.folge.nummer,
       ]))
-      /*
-        **Die Annahme gehört an den Knopf, nicht nur in die Notiz.** Daniel am
-        11.09.2026: „wenn es dazu führt das e2-e25 als dub true gekennzeichnet
-        werden muss es besser kommuniziert werden." Die Notiz erreicht
-        `dub-confirmed.yaml`, der Knopf danach sagte bloß „26 Folgen geprüft".
-      */
+      /* Die Annahme gehört an den Knopf, nicht nur in die Notiz (Daniel, 11.09.2026): sonst sagte er bloß „26 Folgen geprüft“. */
       const gemessen = new Set([ersteFolge.folge.nummer, letzteFolge.folge.nummer])
       DURCHLAUF.angenommen = {
         gemessen: [...gemessen],
@@ -4102,10 +4004,10 @@ async function durchlaufStarten() {
       akNetflixRandUneinheitlich(DURCHLAUF, reihe, DURCHLAUF.selbst && selbstAn, ersteFolge, letzteFolge)
     }
   }
-  DURCHLAUF.randprobe = null
-  DURCHLAUF.randErgebnis = null
+}
 
-  /* Alles auf einmal, statt verstreut zwischen Netflix' eigenen Meldungen. */
+/** Alles auf einmal ausgeben, statt verstreut zwischen Netflix’ eigenen Meldungen. */
+function protokollAusgeben() {
   if (DURCHLAUF.protokoll?.length) {
     console.groupCollapsed(
       `[Anime-Kalender] ${DURCHLAUF.protokoll.length} Folge(n) geprüft` +
@@ -4115,7 +4017,10 @@ async function durchlaufStarten() {
     console.table(DURCHLAUF.protokoll)
     console.groupEnd()
   }
+}
 
+/** Gibt den Lauf frei, übernimmt, was der Leser währenddessen schickte, und setzt den Durchgang fort. */
+function durchlaufAbschliessen() {
   videoAbdrehen(false)
   DURCHLAUF.laeuft = false
   document.documentElement.classList.remove('ak-durchgang')
@@ -4127,15 +4032,12 @@ async function durchlaufStarten() {
     nachrichtEmpfangen({ source: window, data: liste })
   }
   durchlaufKnopfZeigen()
-  /*
-    **Und weiter zum nächsten Auftrag — das ist der Unterschied zwischen
-    „geht mit" und „läuft allein".**
+  selbstFortsetzen()
+  stoerungWarnen()
+}
 
-    Nur nach einem selbsttätigen Durchgang, nur bis zur Obergrenze, und nur
-    wenn nichts schiefgegangen ist: Eine Störung ist ein Grund anzuhalten,
-    kein Grund weiterzumachen (bei `M7…` hilft ohnehin nur, andere Tabs zu
-    schließen).
-  */
+/** Weiter zum nächsten Auftrag: nur nach einem selbsttätigen Durchgang, nur bis zur Obergrenze, nur ohne Störung (eine Störung ist ein Grund anzuhalten). */
+function selbstFortsetzen() {
   if (DURCHLAUF.selbst && selbstAn && akNetflixTitelUeberspringen(DURCHLAUF, selbstUebersprungen, selbstWeiter, bremse, Date.now(), nichtDaTun)) {
     /* Netflix zeigt den Titel nicht: übersprungen, der Durchgang geht weiter. */
   } else if (DURCHLAUF.selbst && selbstAn && (DURCHLAUF.abbruch || DURCHLAUF.stoerung)) {
@@ -4152,12 +4054,11 @@ async function durchlaufStarten() {
       setTimeout(() => void vielleichtSelbstStarten(), 1500)
     } else selbstWeiter()
   }
+}
+
+/** `M7…` meint die Wiedergabe, alles andere den Titel (30.08.2026). */
+function stoerungWarnen() {
   if (DURCHLAUF.stoerung) {
-    /*
-      Dieselbe Trennung wie am Knopf (30.08.2026): `M7…` meint die Wiedergabe,
-      alles andere den Titel. Der Rat „andere Tabs schließen" stand auch hier
-      unter jedem Code und schickte bei E103 in die falsche Richtung.
-    */
     console.warn(
       `[Anime-Kalender] ${DURCHLAUF.titelUebersprungen ? 'Übersprungen' : 'Abgebrochen'} — Netflix meldet ${DURCHLAUF.stoerung}. ` +
         (/^M7/.test(DURCHLAUF.stoerung)

@@ -5049,6 +5049,13 @@ function uebersichtZeigen() {
     }
     return
   }
+  uebersichtKnopfSicherstellen()
+  uebersichtAniSearchZeigen()
+  uebersichtBeschriften()
+}
+
+/** Hängt den Knopf der Prüfliste an, wenn er nicht mehr im Dokument steht (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtKnopfSicherstellen() {
   /*
     **Eine Variable ist kein Beweis, dass das Element noch im Dokument hängt.**
 
@@ -5086,6 +5093,10 @@ function uebersichtZeigen() {
     */
     netflixKasten().querySelector('.ak-such-fuss-mitte')?.appendChild(uebersichtKnopf)
   }
+}
+
+/** Zeigt den aniSearch-Verweis im Fuß des Kastens (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtAniSearchZeigen() {
   /*
     **Und rechts daneben aniSearch** — die Seite, die eine Reihe klärt, wenn
     Netflix sie anders schneidet als wir. Im Prüflisten-Dialog steht der Verweis
@@ -5097,44 +5108,46 @@ function uebersichtZeigen() {
     Reihe im Allgemeinen: `gemeinteReihe()` löst die Netflix-Kennung in unseren
     Eintrag auf, und der trägt die aniSearch-Kennung.
   */
-  {
-    const platz = netflixKasten().querySelector('.ak-such-fuss-rechts')
-    const asId = (() => {
-      try {
-        return offeneTitel[String(gemeinteReihe())]?.asId ?? null
-      } catch {
-        return null
-      }
-    })()
-    const vorhanden = platz?.querySelector('.ak-such-quelle')
-    if (!asId) {
-      vorhanden?.remove()
-    } else if (!vorhanden && platz) {
-      /* Ohne Fuß im Kasten kein Link — vorher ein Absturz, sobald die Liste einen Titel mit aniSearch-Kennung führte (26.09.2026). */
-      const link = document.createElement('a')
-      /*
-        `ak-such-quelle`, nicht `ak-quelle`: Die erste Klasse gehört zum Fuß des
-        Kastens und teilt sich die Breite mit dem Knopf daneben; die zweite ist
-        die Zeile im Prüflisten-Dialog. Mit der falschen nahm aniSearch die
-        ganze Breite ein (10.09.2026, im Bild sichtbar).
-      */
-      link.className = 'ak-such-quelle'
-      link.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
-      /*
-        `_blank`, anders als die Titel-Verweise der Prüfliste: Hier wird gerade
-        gemeldet, und ein Wechsel in dieser Ansicht verlöre den Player samt
-        seiner Tonspurliste.
-      */
-      link.target = '_blank'
-      link.rel = 'noreferrer noopener'
-      link.textContent = 'aniSearch'
-      link.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
-      platz.appendChild(link)
-    } else if (vorhanden && vorhanden.href.indexOf('/' + asId + '/') < 0) {
-      /* Die Reihe hat gewechselt — dann zeigt der alte Verweis auf den falschen Titel. */
-      vorhanden.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
+  const platz = netflixKasten().querySelector('.ak-such-fuss-rechts')
+  const asId = (() => {
+    try {
+      return offeneTitel[String(gemeinteReihe())]?.asId ?? null
+    } catch {
+      return null
     }
+  })()
+  const vorhanden = platz?.querySelector('.ak-such-quelle')
+  if (!asId) {
+    vorhanden?.remove()
+  } else if (!vorhanden && platz) {
+    /* Ohne Fuß im Kasten kein Link — vorher ein Absturz, sobald die Liste einen Titel mit aniSearch-Kennung führte (26.09.2026). */
+    const link = document.createElement('a')
+    /*
+      `ak-such-quelle`, nicht `ak-quelle`: Die erste Klasse gehört zum Fuß des
+      Kastens und teilt sich die Breite mit dem Knopf daneben; die zweite ist
+      die Zeile im Prüflisten-Dialog. Mit der falschen nahm aniSearch die
+      ganze Breite ein (10.09.2026, im Bild sichtbar).
+    */
+    link.className = 'ak-such-quelle'
+    link.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
+    /*
+      `_blank`, anders als die Titel-Verweise der Prüfliste: Hier wird gerade
+      gemeldet, und ein Wechsel in dieser Ansicht verlöre den Player samt
+      seiner Tonspurliste.
+    */
+    link.target = '_blank'
+    link.rel = 'noreferrer noopener'
+    link.textContent = 'aniSearch'
+    link.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
+    platz.appendChild(link)
+  } else if (vorhanden && vorhanden.href.indexOf('/' + asId + '/') < 0) {
+    /* Die Reihe hat gewechselt — dann zeigt der alte Verweis auf den falschen Titel. */
+    vorhanden.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
   }
+}
+
+/** Zählt, beschriftet und erklärt den Knopf der Prüfliste (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtBeschriften() {
   /**
    * Gezählt wird, was noch aussteht — nicht, was in der Liste steht.
    *

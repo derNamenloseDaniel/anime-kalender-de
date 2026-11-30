@@ -68,7 +68,14 @@ test('auftrag-zweige-raeumen (Aufruf der Workflows) nimmt weitere Zweige mit und
 test('Anhängen-Pfad: schreiblast nur für Vortag und heute erhoben, ältere Tage ohne Feld', () => {
   const jetzt = Date.parse('2026-11-30T17:00:00Z')
   const q = {
-    lehrenText: () => '', prs: () => [], commits: () => [], laeufe: () => [], urteile: () => [], seite: () => ({}), warne: () => {}, kette: () => [],
+    lehrenText: () => '',
+    prs: () => [],
+    commits: () => [],
+    laeufe: () => [],
+    urteile: () => [],
+    seite: () => ({}),
+    warne: () => {},
+    kette: () => [],
     schreiblast: (tag) => ({ jeIdentitaet: { tag }, laeufeGesamt: 1 }),
   }
   const { zeilen } = erzeugeZeilen('2026-11-28', '2026-11-29', jetzt, q)

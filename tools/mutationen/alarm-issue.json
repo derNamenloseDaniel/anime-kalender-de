@@ -1,6 +1,6 @@
 [
  {"name": "Kontrolle", "aenderungen": []},
- {"name": "ALARM? zählt als Alarm", "datei": "tools/alarm-issue.mjs", "suche": "z.startsWith('ALARM '))\n}", "ersetze": "z.startsWith('ALARM'))\n}"},
+ {"name": "ALARM? zählt als Alarm", "datei": "tools/alarm-issue.mjs", "suche": "z.startsWith('ALARM ') && !z.startsWith('ALARM Schreiblast'))\n}", "ersetze": "z.startsWith('ALARM') && !z.startsWith('ALARM Schreiblast'))\n}"},
  {"name": "Lesefehler schließt", "datei": "tools/alarm-issue.mjs", "suche": "if (lesefehler || !SCHLUSSZEILE", "ersetze": "if (!SCHLUSSZEILE"},
  {"name": "Unvollständige Ausgabe schließt", "datei": "tools/alarm-issue.mjs", "suche": "if (lesefehler || !SCHLUSSZEILE.test(ausgabe)) return []", "ersetze": "if (lesefehler) return []"},
  {"name": "Vorbei schließt nie", "datei": "tools/alarm-issue.mjs", "suche": "return offene.map((i) => ({ typ: 'schliessen', nummer: i.number, text: 'Kein", "ersetze": "return [].map((i) => ({ typ: 'schliessen', nummer: i.number, text: 'Kein"},

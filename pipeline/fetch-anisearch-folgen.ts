@@ -25,6 +25,10 @@
  * </tr>
  * ```
  *
+ * Seit dem 30.11.2026 steht dort statt der Tabelle eine Karte je Folge
+ * (`<article class="episode-card">`, je Sprache ein Block `episode-translation`);
+ * gelesen wird sie in `lib/anisearch-folgen-seite.ts`.
+ *
  * **Erlaubt.** Die robots.txt sperrt `/r/`, `/rr/`, `/redirect/`, `/usercp/`
  * und einen Bilderpfad — `/anime/<id>/episodes` steht dort nicht.
  *

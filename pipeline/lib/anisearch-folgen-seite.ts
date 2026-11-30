@@ -35,43 +35,41 @@ export function alsIso(text: string): string | undefined {
   return `${m[3]}-${monat}-${m[1].padStart(2, '0')}`
 }
 
+/* Nur diese beiden, wie im Bestand seit 29.08.2026 (`&quot;` bleibt stehen); eine andere Entitäten-Behandlung wäre eine eigene Verhaltensänderung. */
+function klartext(roh: string): string {
+  return roh.replace(/<[^>]*>/g, '').replace(/&#039;/g, "'").replace(/&amp;/g, '&').trim()
+}
+
 /**
- * Die Folgen aus der Seite lesen.
+ * Eine Karte (`<article class="episode-card">`, seit 30.11.2026 statt der Tabellenzeile) → Folge.
  *
- * Gearbeitet wird über die `itemprop`-Auszeichnungen, nicht über Klassennamen:
- * Sie sind schema.org und ändern sich mit dem Aussehen der Seite nicht.
+ * Je Sprache steht ein Block `episode-translation lang="xx"` mit Titel und Meta (Laufzeit, bei
+ * Japanisch zusätzlich die Erstausstrahlung). Eine Karte ohne Blöcke (Film) trägt nur die Nummer.
  */
-export function ausSeite(html: string): AsFolge[] {
-  const folgen: AsFolge[] = []
-  const zeilen = html.split('<tr data-episode="true"').slice(1)
-  for (const roh of zeilen) {
-    const zeile = roh.slice(0, roh.indexOf('</tr>') + 5)
-    const nr = Number(/itemprop="episodeNumber"[^>]*>\s*<b>(\d+)/.exec(zeile)?.[1])
-    if (!Number.isFinite(nr)) continue
+function ausKarte(karte: string): AsFolge | undefined {
+  const nr = Number(/itemprop="episodeNumber"[^>]*>\s*(\d+)/.exec(karte)?.[1])
+  if (!Number.isFinite(nr)) return undefined
 
-    const titel: Record<string, string> = {}
-    for (const t of zeile.matchAll(/<span itemprop="name" lang="(ja|en|de)"[^>]*>([\s\S]*?)<\/span>/g)) {
-      const text = t[2].replace(/<[^>]*>/g, '').replace(/&#039;/g, "'").replace(/&amp;/g, '&').trim()
-      if (text && text !== '&nbsp;') titel[t[1]] = text
-    }
-
-    /*
-      Datum und Laufzeit stehen je Sprache; maßgeblich ist die japanische Spalte
-      — sie trägt die Erstausstrahlung, die deutschen Spalten sind meist leer.
-    */
-    const datumZelle = /data-title="Veröffentlichung"([\s\S]*?)<\/td>/.exec(zeile)?.[1] ?? ''
-    const datumJa = /lang="ja">([^<]*)</.exec(datumZelle)?.[1] ?? ''
-    const minutenZelle = /data-title="Laufzeit"([\s\S]*?)<\/td>/.exec(zeile)?.[1] ?? ''
-    const minuten = Number(/(\d+)\s*min/i.exec(minutenZelle)?.[1])
-
-    folgen.push({
-      nr,
-      datum: alsIso(datumJa),
-      minuten: Number.isFinite(minuten) ? minuten : undefined,
-      de: titel.de,
-      en: titel.en,
-      ja: titel.ja,
-    })
+  const titel: Record<string, string> = {}
+  const bloecke: Record<string, string> = {}
+  for (const b of karte.split('<div class="episode-translation" lang="').slice(1)) {
+    const sprache = b.slice(0, 2)
+    bloecke[sprache] = b
+    const text = klartext(/<span class="episode-title[^"]*" itemprop="name">([\s\S]*?)<\/span>/.exec(b)?.[1] ?? '')
+    if (text) titel[sprache] = text
   }
-  return folgen
+
+  /* Maßgeblich ist der japanische Block — er trägt die Erstausstrahlung; die Laufzeit steht in jedem. */
+  const meta = (sprache: string) => [...(bloecke[sprache] ?? '').matchAll(/<span>([^<]*)<\/span>/g)].map((m) => m[1])
+  const datum = meta('ja').map(alsIso).find(Boolean)
+  const minutenText = [...meta('ja'), ...Object.keys(bloecke).flatMap(meta)].find((s) => /\d+\s*min/i.test(s))
+  const minuten = Number(/(\d+)\s*min/i.exec(minutenText ?? '')?.[1])
+
+  return { nr, datum, minuten: Number.isFinite(minuten) ? minuten : undefined, de: titel.de, en: titel.en, ja: titel.ja }
+}
+
+/** Die Folgen aus der Seite lesen: eine Karte je Folge, Reihenfolge der Seite. */
+export function ausSeite(html: string): AsFolge[] {
+  const karten = html.split('<article class="episode-card"').slice(1)
+  return karten.flatMap((roh) => ausKarte(roh.slice(0, roh.indexOf('</article>'))) ?? [])
 }

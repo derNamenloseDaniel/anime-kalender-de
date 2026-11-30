@@ -6,12 +6,13 @@ import { todayIso } from '../../shared/time.ts'
 import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
-import { anilistOhneGenre, anilistStatus, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
+import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
 import { adresseMehrfach, COVER_BEKANNT_DATEI, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
 import { titelMitSichtungOhneFolge } from '../lib/maengel-tv-folge.ts'
 import { folgenListen } from './08-news-tv.ts'
+import { genresAusTmdb } from './genre-aus-tmdb.ts'
 import type { TvSendung } from '../fetch-tv-programm.ts'
 import { franchiseTeile } from '../lib/folgenzahl-erklaerung.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
@@ -92,6 +93,8 @@ function baueKontext(titel: Title[], heute: string): Kontext {
   for (const r of alle) (releases.get(r.titleId) ?? releases.set(r.titleId, []).get(r.titleId)!).push(r)
   const teile = franchiseTeile(titel)
   const anilist = lazyAnilistQuellen()
+  let tmdb: Record<string, { tmdbId?: number; genreIds?: number[] }> | undefined
+  const tmdbTitel = () => (tmdb ??= readJson('data/tmdb-titles.json', {}))
   return {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),
@@ -103,7 +106,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     tvOhneFolge: tvOhneFolgeLesen(titel, alle),
     franchiseTeile: (t) => (teile.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id),
     neinGilt: lazyNeinGilt(),
-    quelleOhneGenre: (t) => anilistOhneGenre(t, anilist()),
+    quelleOhneGenre: (t) => anilistOhneGenre(t, anilist()) || eigenerTitelOhneTmdbGenre(t, tmdbTitel(), genresAusTmdb),
     anilistStatus: (t) => anilistStatus(t, anilist()),
     ...bildLeser(),
     ...leser(),

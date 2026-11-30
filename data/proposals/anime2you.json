@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-11-30T04:12:29.917Z",
+  "scrapedAt": "2026-11-30T13:23:09.791Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 52,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 54,
     "schon in einem Rubrik-Feed gelesen": 33,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
@@ -30,7 +30,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Letzte Chance: 26 % Rabatt auf fast alles im AniMoon-Shop",
+      "articleTitle": "Letzte Chance: 26 % Rabatt auf fast alle DVDs und Blu-rays im AniMoon-Shop",
       "articleUrl": "https://www.anime2you.de/news/1077785/animoon-black-friday-letzte-chance/",
       "publishedAt": "2026-11-29",
       "category": "disc",
@@ -3370,7 +3370,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Neue Anime-Katalogtitel im November 2026 bei aniverse",
@@ -3456,7 +3456,7 @@
           "folgen": 12
         }
       ],
-      "sammelGelesen": "2026-11-25"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -3495,7 +3495,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Zwei Anime-Neuzugänge auf Deutsch bei Crunchyroll",
@@ -3533,7 +3533,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-24"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Crunchyroll zeigt dritte »Mashle«-Staffel im Simulcast",
@@ -3751,7 +3751,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-18"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Crunchyroll ergänzt zwei weitere Anime-Neuzugänge auf Deutsch",
@@ -3785,7 +3785,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-18"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Crunchyroll bringt besonderes »Black Clover«-Erlebnis nach Deutschland",

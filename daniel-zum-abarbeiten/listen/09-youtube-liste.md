@@ -1,6 +1,6 @@
 # YouTube: was die Prüfung gefunden hat
 
-Stand: 2026-11-29 · geprüft über YouTubes oEmbed-Schnittstelle
+Stand: 2026-11-30 · geprüft über YouTubes oEmbed-Schnittstelle
 (Titel und Kanal je Video, ohne Schlüssel und ohne Kontingent).
 
 Eingetragen wurde nur, wo der **Videotitel die Sprache benennt**. Was hier steht,
@@ -17,7 +17,7 @@ Ein Blick zur Bestätigung, dann ist es ein `0` in der Kurzschrift.
 | Maho Tsukai Tai! Magic User’s Club | Magic User's Club (Sub) | [öffnen](https://www.youtube.com/playlist?list=PLrrh84y760v-07h6z6XgXtUgLCZgQkGT8) |
 | Attack on Titan: Teil 1 - Feuerroter Pfeil und Bogen | Full Movie \| Attack on Titan Part 1 - Guren no Yumiya - (English Dub) | [öffnen](https://www.youtube.com/watch?v=AHT772bRkMY) |
 | Attack on Titan - Movie Teil 2: Flügel der Freiheit | Full Movie \| Attack on Titan Part 2 - Jiyuu no Tsubasa - (English Dub) | [öffnen](https://www.youtube.com/watch?v=oVlEVivdY-Y) |
-| Tokyo Ghoul √A | Tokyo Ghoul, 2. Staffel, 1. Episode, OmU | [öffnen](https://www.youtube.com/watch?v=-BMURrauibg) |
+| Tokyo Ghoul | Tokyo Ghoul, 2. Staffel, 1. Episode, OmU | [öffnen](https://www.youtube.com/watch?v=-BMURrauibg) |
 | My Hero Academia | Anime, My Hero Academia, Episode 01, OmU | [öffnen](https://www.youtube.com/watch?v=rHyR-BKxWqU) |
 | Attack on Titan Movie Teil 3: Gebrüll des Erwachens | Full Movie \| Attack on Titan Season 2 the Movie: Roar of Awakening (English Sub) | [öffnen](https://www.youtube.com/watch?v=VoLMhaee2cs) |
 | No Guns Life | NO GUNS LIFE S2 [English Sub] | [öffnen](https://www.youtube.com/playlist?list=PLwLSw1_eDZl1JaXJh2-Pc_sfEV6VAHO0W) |

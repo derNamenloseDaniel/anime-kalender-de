@@ -23,7 +23,8 @@ fi
 # `{owner}/{repo}` aus dem Git-Remote auf (in der Cloud ein Proxy, dort ohne GH_REPO nicht verlässlich).
 PLATZHALTER="{owner}/{repo}"
 REPO_PFAD="repos/${GH_REPO:-${GITHUB_REPOSITORY:-$PLATZHALTER}}"
-EIGNER="$(gh api "$REPO_PFAD" --jq .owner.login)"
+REPO_VOLL="$(gh api "$REPO_PFAD" --jq .full_name)"
+EIGNER="${REPO_VOLL%%/*}"
 pr_feld() { gh api -X GET "$REPO_PFAD/pulls" -f head="$EIGNER:$ZWEIG" -f state=open --jq ".[0].$1 // empty"; }
 
 # Notbremse (30.11.2026): Am 28.11.2026 war das Konto als „spammy“ markiert (Actions/Pages gesperrt); `GET /users/<Besitzer>` antwortet dann 404.
@@ -32,15 +33,15 @@ konto_aus="$(gh api "users/$EIGNER" 2>&1 >/dev/null)" || case "$konto_aus" in
   *"HTTP 404"*) echo "✖ Einreichen abgebrochen: GET /users/$EIGNER liefert 404, das GitHub-Konto ist vermutlich markiert (Notbremse). Nichts gepusht." >&2; exit 1 ;;
 esac
 
-# Tagesgrenze PRs (30.11.2026): zählt die heute (Europe/Berlin) vom selben Konto erstellten PRs (eine Search-Abfrage). Messung 30.11.2026: ~95 PRs je Tag, Ziel ≤ 20;
+# Tagesgrenze PRs (30.11.2026): zählt die heute (Europe/Berlin) im Repo erstellten PRs, unabhängig vom Autor (eine Search-Abfrage; Nutzer, `claude[bot]` und Daten-Bot
+# zusammen, gemessen 30.11.2026 18:40: 109 = 39 + 21 + 47, ein Autorfilter hätte App-PRs verfehlt). Messung 30.11.2026: ~95 PRs je Tag, Ziel ≤ 20;
 # die Grenze sinkt mit dem Ziel. Ab Warnung nur Hinweis, ab Grenze Abbruch. Nur beim Anlegen eines neuen PR (ein Push auf einen bestehenden legt keinen an);
 # ist die Abfrage nicht lesbar, wird gewarnt und eingereicht.
 PR_TAGESGRENZE=60
 PR_TAGESWARNUNG=30
 if [ -z "$(pr_feld number)" ]; then
-  konto="$(gh api user --jq .login 2>/dev/null || echo "$EIGNER")"
-  ab="$(TZ=Europe/Berlin date -d 'today 00:00' +%Y-%m-%dT%H:%M:%S%:z)"
-  heute_prs="$(gh api -X GET search/issues -f q="author:$konto type:pr created:>=$ab" -f per_page=1 --jq .total_count 2>/dev/null)" || heute_prs=''
+  ab="$(node tools/berlin-tagesanfang.mjs)"
+  heute_prs="$(gh api -X GET search/issues -f q="repo:$REPO_VOLL type:pr created:>=$ab" -f per_page=1 --jq .total_count 2>/dev/null)" || heute_prs=''
   case "$heute_prs" in
     ''|*[!0-9]*) echo "⚠ PR-Tagesgrenze: heutige PRs nicht lesbar, es wird trotzdem eingereicht." >&2 ;;
     *)

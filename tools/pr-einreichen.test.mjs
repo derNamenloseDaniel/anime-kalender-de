@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 if (process.platform === 'win32') {
@@ -39,14 +39,13 @@ if (args[1] === 'users/derNamenloseDaniel') {
     process.exit(1)
   }
   console.log('{}')
-} else if (args[1] === 'user') {
-  console.log('derNamenloseDaniel')
 } else if (args.includes('search/issues')) {
-  streng(args.some((a) => a.startsWith('q=author:derNamenloseDaniel type:pr created:>=')), 'Suche braucht Konto und Tagesanfang')
+  // Repo-weit, ohne Autorfilter (App- und Bot-PRs zählen mit); Tagesanfang mit Berliner Offset
+  streng(args.some((a) => a.startsWith('q=repo:derNamenloseDaniel/anime-kalender-de type:pr created:>=') && (a.endsWith('T00:00:00+01:00') || a.endsWith('T00:00:00+02:00'))), 'Suche braucht Repo und Tagesanfang')
   if (process.env.ATTRAPPE_PRS === 'fehler') process.exit(1)
   console.log(process.env.ATTRAPPE_PRS ?? '0')
 } else if (pfad === basis) {
-  console.log('derNamenloseDaniel')
+  console.log('derNamenloseDaniel/anime-kalender-de')
 } else if (pfad === basis + '/pulls' && args.includes('-X')) {
   // Ohne Eigner-Präfix ignoriert GitHub den head-Filter (sonst wäre das erste Ergebnis ein fremder PR), mit state=all träfe er geschlossene PRs
   streng(args.includes('-f') && args.includes('head=derNamenloseDaniel:' + process.env.ATTRAPPE_ZWEIG), 'head-Filter muss Eigner:Zweig tragen')
@@ -86,6 +85,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     git(arbeit, 'remote', 'add', 'origin', remote)
     mkdirSync(join(arbeit, 'tools'))
     if (tools) copyFileSync(SKRIPT, join(arbeit, 'tools', 'pr-einreichen.sh'))
+    copyFileSync(join(dirname(SKRIPT), 'berlin-tagesanfang.mjs'), join(arbeit, 'tools', 'berlin-tagesanfang.mjs'))
     writeFileSync(join(arbeit, 'tools', 'pr-vorpruefung.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.ATTRAPPE_ORDNER + '/pr_text', process.env.PR_TEXT ?? '')\nprocess.exit(${vorpruefungExit})\n`)
     writeFileSync(join(arbeit, 'a.txt'), 'a\n')
     git(arbeit, 'add', '.')

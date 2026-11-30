@@ -8,6 +8,7 @@ import { premiereHinweis } from './premiere.ts'
 import { fasseFolgenZusammen } from './ics-folgen.ts'
 import { zeitGeschaetzt } from './zeit-text.ts'
 import { fuerBesucher } from './nur-deutsch.ts'
+import { SLOGAN } from './marke.ts'
 
 const PRODID = '-//anime-kalender-de//Anime-Kalender DE//DE'
 
@@ -171,7 +172,7 @@ function veventBody(ev: ReleaseEvent, opts: IcsOptions, bis?: number): string[] 
  * Für Einbinder, die die Seite nie sehen; Kalender-Apps zeigen den Text höchstens in den Kalender-Einstellungen,
  * Google kürzt ihn bei 255 Zeichen (15.11.2026).
  */
-export const ICS_BESCHREIBUNG = 'Daten von anime-kalender.de unter CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/abo'
+export const ICS_BESCHREIBUNG = `${SLOGAN} Daten von anime-kalender.de unter CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/abo`
 
 /** Kopf der Kalenderdatei bis vor den ersten Termin (jede Zeile mit CRLF). */
 export function icsKopf(calendarName = 'Anime-Kalender DE'): string {

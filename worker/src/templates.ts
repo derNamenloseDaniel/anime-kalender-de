@@ -1,5 +1,6 @@
 import type { NewsEintrag, ReleaseEvent } from '../../shared/types.ts'
 import { PLATFORMS, RELEASE_TYPES, anbieterName } from '../../shared/types.ts'
+import { SLOGAN } from '../../shared/marke.ts'
 import { formatDate, weekdayName } from '../../shared/time.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { digestBetreff, neuBloecke, digestFuss } from './digest-kopf.ts'
@@ -536,7 +537,7 @@ export function digestMail(
     textKoerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, siteUrl, neu, auchBei }) +
     `Kalender: ${siteUrl}\n` +
     (options.syncUrl ? `Dieses Gerät mit dem Newsletter verbinden: ${options.syncUrl}\n` : '') +
-    `\nDas hier ist der ${rhythmus.name} — er kommt ${rhythmus.wann}.\n` +
+    `\n${SLOGAN}\nDas hier ist der ${rhythmus.name} — er kommt ${rhythmus.wann}.\n` +
     (options.rhythmusUrl
       ? `Auf ${rhythmus.andere} umstellen: ${options.rhythmusUrl}\n`
       : `Rhythmus ändern: ${siteUrl}#/newsletter\n`) +

@@ -1,5 +1,6 @@
 import type { ReleaseEvent } from '../../shared/types.ts'
 import { formatDate } from '../../shared/time.ts'
+import { SLOGAN } from '../../shared/marke.ts'
 import type { DigestOptions, NeuMitSynchro } from './templates.ts'
 
 /* Teile von `digestMail()`: Betreff, Kopfkästen, Fußzeile. */
@@ -127,7 +128,8 @@ export function digestFuss(rhythmus: { name: string; wann: string; andere: strin
   // Welche Mail das hier ist, gehört hinein: Wer sie seit Monaten bekommt,
   // weiß sonst nicht mehr, ob er den täglichen oder den wöchentlichen
   // Rhythmus gewählt hat — und findet auch nicht, wo er das ändert.
-  return `Das hier ist der <strong style="color:#cbd5e1;">${rhythmus.name}</strong> — er kommt ${rhythmus.wann}.
+  return `${SLOGAN}<br>
+     Das hier ist der <strong style="color:#cbd5e1;">${rhythmus.name}</strong> — er kommt ${rhythmus.wann}.
      Du erhältst ihn, weil du das Abo bestätigt hast.<br>
      <a href="${options.rhythmusUrl ?? `${siteUrl}#/newsletter`}" style="color:#7dd3fc;">${
        options.rhythmusUrl ? `Auf ${rhythmus.andere} umstellen` : 'Rhythmus ändern'

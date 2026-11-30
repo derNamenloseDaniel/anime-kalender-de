@@ -34,6 +34,7 @@ import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
 import { synchroBelegt } from '../shared/titles.ts'
 import { OG_FASSUNG } from './lib/og-fassung.ts'
+import { SLOGAN } from '../shared/marke.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
 import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
 import { standardKennungFuer } from './lib/og-standard.ts'
@@ -374,7 +375,7 @@ function schreibeStartseite(
     name: 'Anime-Kalender DE',
     alternateName: 'Deutscher Anime-Kalender',
     inLanguage: 'de-DE',
-    description: START_AUSSAGE,
+    description: `${SLOGAN} ${START_AUSSAGE}`,
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${SITE}#/datenbank?q={search_term_string}` },

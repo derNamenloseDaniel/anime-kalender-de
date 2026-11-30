@@ -29,7 +29,7 @@ function messen() {
   }
   const sichtbar = (el) => el && el.getClientRects().length > 0
   const marke = kopf.querySelector('a[aria-label]')
-  const name = [...marke.querySelectorAll('span')].find((s) => s.textContent.includes('kalender'))
+  const name = [...marke.querySelectorAll('span')].findLast((s) => s.textContent.includes('kalender'))
   const knoepfe = {}
   for (const b of kopf.querySelectorAll('button')) {
     const l = b.getAttribute('aria-label') ?? ''

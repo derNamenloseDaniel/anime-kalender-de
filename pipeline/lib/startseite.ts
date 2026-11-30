@@ -2,6 +2,7 @@
  * Der vorgerenderte Text der Startseite. Für Besucher mit JavaScript verdeckt der Ladeschirm ihn, bis die App ihn ersetzt;
  * Suchmaschinen und Besucher ohne JavaScript lesen ihn. Er trägt den Suchbegriff „deutscher Anime-Kalender“ in Überschrift und Satz.
  */
+import { SLOGAN } from '../../shared/marke.ts'
 import { ARTIKEL_STIL, SITE } from './titel-seite.ts'
 import { buchstabenLeiste, type Buchstabe } from './titel-verzeichnis.ts'
 
@@ -20,6 +21,7 @@ export function startseiteInhalt(termine: string, anzahlTermine: number, buchsta
   return (
     `<article style="${ARTIKEL_STIL}">\n` +
     `      <h1 style="font-size:1.6rem;margin:0 0 .5rem;color:#fff;">Deutscher Anime-Kalender</h1>\n` +
+    `      <p style="margin:0 0 1rem;">${SLOGAN}</p>\n` +
     ABSAETZE.map((a) => `      <p style="margin:0 0 1rem;">${a}</p>\n`).join('') +
     (termine
       ? `      <h2 style="font-size:1.1rem;margin:1.5rem 0 .5rem;color:#fff;">Als nächstes</h2>\n` +

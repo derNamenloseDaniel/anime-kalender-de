@@ -8,6 +8,7 @@
  */
 import { createHash } from 'node:crypto'
 import { OG_FASSUNG } from './og-fassung.ts'
+import { SLOGAN } from '../../shared/marke.ts'
 
 
 /** Belegte Titel (`belegtCount`), auf Hunderter abgerundet: Ein neuer Titel soll nicht jedes Mal ein neues Bild (und einen Commit) auslösen. */
@@ -27,7 +28,7 @@ export interface StandardDaten {
  */
 export function standardKarte(belegtCount: number): StandardDaten {
   return {
-    claim: 'Alles mit deutscher Synchro',
+    claim: SLOGAN,
     liste: [titelzahlText(belegtCount), 'Streaming, Disc, Kino und TV', 'Kalender-Abo und Newsletter'],
   }
 }

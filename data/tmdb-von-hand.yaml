@@ -548,18 +548,18 @@
   grund: TMDB „Around the World with Willy Fog (TV Series 1983)“, 26 Folgen, Original „La vuelta al mundo de Willy Fog“ (https://www.themoviedb.org/tv/5150-around-the-world-with-willy-fog); gleiche Serie, TMDB nennt die spanische Erstausstrahlung 1983, AniList 1987.
 
 - anilistId: 10004442
-  tmdbId: 134902
-  kind: movie
+  tmdbId: 71542
+  kind: tv
   titel: 'The Adventures of Willy Fog: Journey to Center of the Earth'
-  geprueftAm: '2026-11-26'
-  grund: TMDB „Willy Fog in Journey to the Center of the Earth (1995)“, Fortsetzung der Serie 5150 (https://www.themoviedb.org/movie/134902-willy-fog-in-journey-to-the-center-of-the-earth); Name passt, Jahr bei TMDB 1995, bei AniList 1993.
+  geprueftAm: '2026-11-29'
+  grund: TMDB „Willy Fog 2“ (Mini-Serie 1994), 26 Folgen = unsere zwei Teile je 13; Teil 1 ist die Reise zum Mittelpunkt der Erde (https://www.themoviedb.org/tv/71542). Der bisherige Film 134902 ist die 1995er Filmfassung.
 
 - anilistId: 10004821
-  tmdbId: 101433
-  kind: movie
+  tmdbId: 71542
+  kind: tv
   titel: 'The Adventures of Willy Fog: 20,000 Leagues Under the Sea'
-  geprueftAm: '2026-11-26'
-  grund: TMDB „Willy Fog in 20,000 Leagues Under the Sea (1995)“, Fortsetzung der Serie 5150 (https://www.themoviedb.org/movie/101433-willy-fog-20-000-leguas-de-viaje-submarino); Name passt, Jahr bei TMDB 1995, bei AniList 1993.
+  geprueftAm: '2026-11-29'
+  grund: Dieselbe TMDB-Serie wie Teil 1 (10004442), 26 Folgen in zwei Hälften; Teil 2 ist die Reise unter dem Meer (https://www.themoviedb.org/tv/71542). Der bisherige Film 101433 ist die 1995er Filmfassung.
 
 - anilistId: 10003453
   tmdbId: 241802
@@ -737,3 +737,10 @@
   titel: 'Danganronpa 3: The End of Kibougamine Gakuen - Kibou-hen'
   geprueftAm: '2026-11-28'
   grund: "TMDB-Film „Danganronpa 3: The End of Hope's Peak Academy - Hope Arc“ (29.09.2016, 24 min; https://www.themoviedb.org/movie/1226221)."
+
+- anilistId: 11421
+  tmdbId: 7253
+  kind: tv
+  titel: Iruka to Shounen
+  geprueftAm: '2026-11-29'
+  grund: TMDB „Zoom the White Dolphin“ (Oum le dauphin blanc, TV 1971, 13 Folgen); die Beschreibung nennt die japanische Fassung „Iruka to Shônen“, bei uns 1975 mit 13 Folgen (https://www.themoviedb.org/tv/7253). Der Film 1091293 (1985, 90 min) ist ein anderes Werk.

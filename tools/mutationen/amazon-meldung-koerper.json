@@ -1,0 +1,542 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": [],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: meldungKopf nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: eintrag nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n          eintrag,\n",
+    "ersetze": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: suchauftrag nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          eintrag,\n          suchauftrag,\n",
+    "ersetze": "          eintrag,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: asin nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          suchauftrag,\n          asin,\n",
+    "ersetze": "          suchauftrag,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: kennungAus nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          asin,\n          kennungAus,\n",
+    "ersetze": "          asin,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: sprachen nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          kennungAus,\n          sprachen,\n",
+    "ersetze": "          kennungAus,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: nichtAbrufbar nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          sprachen,\n          nichtAbrufbar,\n",
+    "ersetze": "          sprachen,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: deutsch nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          nichtAbrufbar,\n          deutsch,\n",
+    "ersetze": "          nichtAbrufbar,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: seitenTitel nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          deutsch,\n          seitenTitel,\n",
+    "ersetze": "          deutsch,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: staffelNummer nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          seitenTitel,\n          staffelNummer,\n",
+    "ersetze": "          seitenTitel,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: gemeldeterBand nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          staffelNummer,\n          gemeldeterBand,\n",
+    "ersetze": "          staffelNummer,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: zugangsart nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          gemeldeterBand,\n          zugangsart,\n",
+    "ersetze": "          gemeldeterBand,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: ueberKanal nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          zugangsart,\n          ueberKanal,\n",
+    "ersetze": "          zugangsart,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: geladen nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          ueberKanal,\n          geladen,\n",
+    "ersetze": "          ueberKanal,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: abos nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          geladen,\n          abos,\n",
+    "ersetze": "          geladen,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: gesehen nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          abos,\n          gesehen,\n",
+    "ersetze": "          abos,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: vollstaendig nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          gesehen,\n          vollstaendig,\n",
+    "ersetze": "          gesehen,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: gesperrtN nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          vollstaendig,\n          gesperrtN,\n",
+    "ersetze": "          vollstaendig,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: asinAusAdresse nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          gesperrtN,\n          asinAusAdresse,\n",
+    "ersetze": "          gesperrtN,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: id nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          asinAusAdresse,\n          id,\n",
+    "ersetze": "          asinAusAdresse,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: staffelAusAdresse nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          id,\n          staffelAusAdresse,\n",
+    "ersetze": "          id,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: seitenLage nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          staffelAusAdresse,\n          seitenLage,\n",
+    "ersetze": "          staffelAusAdresse,\n"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Welt: ausgabenDieserStaffel nicht übergeben",
+  "aenderungen": [
+   {
+    "datei": "extension/amazon.js",
+    "suche": "          seitenLage,\n          ausgabenDieserStaffel,\n        })),",
+    "ersetze": "          seitenLage,\n        })),"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Suchadresse ignoriert ausSuche",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return eintrag.ausSuche ?",
+    "ersetze": "return !eintrag.ausSuche ?"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Seitenkennung fehlt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return asin() ?? null",
+    "ersetze": "return null"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Folgennummer fehlt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "folge_nr: teil ? teil.folgeNr : undefined",
+    "ersetze": "folge_nr: undefined"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Tonspur je Folge vertauscht",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "ton_de: (teil ? teil.deutsch : deutsch) ? 'ja' : 'nein'",
+    "ersetze": "ton_de: (teil ? teil.deutsch : deutsch) ? 'nein' : 'ja'"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Band fehlt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "band: gemeldeterBand",
+    "ersetze": "band: null"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Folgenzahl je Teil falsch",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "folgen: teil ? 1 : geladen",
+    "ersetze": "folgen: geladen"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Kanal-Warnung nie",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "ueberKanal: ueberKanal()",
+    "ersetze": "ueberKanal: false"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: zweites Zugangsfeld fehlt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "abos: abos(),",
+    "ersetze": "abos: [],"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Kennung ohne Seitenvergleich",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (hierKennung && auftragsSeite && auftragsSeite !== hierKennung) return null",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: mehrere Werke zählen als eindeutig",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "if (ids.length === 1) return ids[0]",
+    "ersetze": "if (ids.length >= 1) return ids[0]"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Rohfolge ohne Deutschprüfung",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "f.sprachen.some((x) => /deutsch|german/i.test(x))",
+    "ersetze": "true"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Regionsvermerk fehlt",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "return seitenLage().regionWeg ?",
+    "ersetze": "return false ?"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Ausgaben ab zwei Staffeln",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "gleiche > 1 ?",
+    "ersetze": "gleiche > 2 ?"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Notiz ohne Unbekannt-Kennzeichen",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "Titel von der Seite gelesen, unbekannt=1'",
+    "ersetze": "Titel von der Seite gelesen'"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Seitenadresse nie in der Notiz",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "asinAusAdresse() && asinAusAdresse() !== id",
+    "ersetze": "false"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Rohfolgen leer",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "rohfolgen: rohfolgen(welt),",
+    "ersetze": "rohfolgen: [],"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Notiz leer",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "notiz: notiz(welt),",
+    "ersetze": "notiz: '',"
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ },
+ {
+  "name": "Modul: Zugangsfelder fehlen",
+  "aenderungen": [
+   {
+    "datei": "extension/prime-meldung-koerper.js",
+    "suche": "...zugangFelder(welt),",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node --require ./extension/test-kontext.cjs extension/amazon-meldung-koerper.test.cjs"
+  ]
+ }
+]

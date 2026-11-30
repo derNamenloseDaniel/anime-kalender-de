@@ -124,11 +124,11 @@ export function Quellenuebersicht({ title, releases, asZiel, legende }: { title:
   const zeilen = useMemo(() => quellenZeilen(title, terminQuellen, asZiel, t), [terminQuellen, title, t])
 
   return (
-    <div className="mt-2 border-t border-slate-200 pt-2 dark:border-white/10">
+    <div className="mt-2 border-t border-ak-rand pt-2">
       <button
         type="button"
         onClick={() => setOffen((v) => !v)}
-        className="flex min-h-11 w-full cursor-pointer items-center justify-between text-t4 text-slate-600 transition hover:text-ak-text dark:text-slate-300"
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between text-t4 text-ak-leise transition hover:text-ak-text"
       >
         <span>{t('quellen.heading', { count: zeilen.length })}</span>
         <span aria-hidden>{offen ? '▴' : '▾'}</span>
@@ -147,29 +147,29 @@ function QuellenTabelle({ zeilen }: { zeilen: QuellenZeile[] }) {
     <div className="mt-2 overflow-x-auto">
       <table className="w-full text-t5">
         <thead>
-          <tr className="text-left text-slate-400">
+          <tr className="text-left text-ak-sehr-leise">
             <th className="pb-1 font-semibold">{t('quellen.colSource')}</th>
             <th className="pb-1 font-semibold">{t('quellen.colFeeds')}</th>
           </tr>
         </thead>
         <tbody className="align-top">
           {zeilen.map((r) => (
-            <tr key={r.name} className="border-t border-slate-100 dark:border-white/5">
+            <tr key={r.name} className="border-t border-ak-rand">
               <td className="py-1 pr-3 whitespace-nowrap">
                 {r.url ? (
                   <a
                     href={r.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sky-700 dark:text-sky-300 hover:underline"
+                    className="text-ak-link hover:underline"
                   >
                     {r.name}
                   </a>
                 ) : (
-                  <span className="text-slate-600 dark:text-slate-300">{r.name}</span>
+                  <span className="text-ak-leise">{r.name}</span>
                 )}
                 {r.anzahl !== undefined && r.anzahl > 1 && (
-                  <span className="ml-1 tabular-nums text-slate-400">×{r.anzahl}</span>
+                  <span className="ml-1 tabular-nums text-ak-sehr-leise">×{r.anzahl}</span>
                 )}
               </td>
               <td className="py-1 text-ak-leise">{r.speist}</td>
@@ -177,7 +177,7 @@ function QuellenTabelle({ zeilen }: { zeilen: QuellenZeile[] }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-1.5 text-t5 text-slate-400">{t('quellen.note')}</p>
+      <p className="mt-1.5 text-t5 text-ak-sehr-leise">{t('quellen.note')}</p>
     </div>
   )
 }

@@ -106,6 +106,7 @@ function sandkasten(paket: Record<string, unknown>, antwort: 'stand' | 'fehler' 
   vm.runInContext(lies('prime-titelseite.js'), ctx)
   /* Die Datei gibt es erst mit der Lösung; am alten Stand fehlt sie (Gegenprobe). */
   if (existsSync(join(ordner, 'prime-stand-ziele.js'))) vm.runInContext(lies('prime-stand-ziele.js'), ctx)
+  vm.runInContext(lies('prime-briefkasten.js'), ctx)
   const q = lies('amazon.js')
   const schneide = (kopf: string) => {
     const a = q.indexOf(`\n  ${kopf}`)

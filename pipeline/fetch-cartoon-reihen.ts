@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { leseEntitaeten, qidAusExternalIds, type ReihenEintrag } from './lib/cartoon-reihen.ts'
+import { kennungFaellig, leseEntitaeten, offeneItems, qidAusExternalIds, type ReihenEintrag } from './lib/cartoon-reihen.ts'
 import { REIHEN_DATEI } from './bau/cartoon-reihen.ts'
 import { todayIso } from '../shared/time.ts'
 
@@ -25,7 +25,6 @@ const TMDB = 'https://api.themoviedb.org/3'
 const WIKIDATA = 'https://www.wikidata.org/w/api.php'
 /** Wikimedia verlangt `<Client>/<Version> (<Kontakt>)`; leere oder allgemeine Kennungen werden gesperrt. */
 const UA = 'anime-kalender-de-reihen/1.0 (https://anime-kalender.de; https://github.com/derNamenloseDaniel/anime-kalender-de) node'
-const ALTER_TAGE = 30
 const BLOCK = 50
 const ARGS = process.argv.slice(2)
 const ALLE = ARGS.includes('--alle')
@@ -67,18 +66,12 @@ async function holeMitGeduld(url: string, kopf: Record<string, string>, letzteUr
   return null
 }
 
-function faellig(e: ReihenEintrag | undefined, heute: string): boolean {
-  if (ALLE || !e) return true
-  const grenze = new Date(Date.parse(heute) - ALTER_TAGE * 864e5).toISOString().slice(0, 10)
-  return e.geholtAm < grenze
-}
-
 async function schritt1Kennungen(tmdbIds: number[], daten: Daten, heute: string, schluessel: string | undefined): Promise<number> {
   const vorgabe = QID_DATEI ? (JSON.parse(readFileSync(QID_DATEI, 'utf8')) as Record<string, string>) : undefined
   if (!vorgabe && !schluessel) return -1
   let geholt = 0
   for (const id of tmdbIds) {
-    if (!faellig(daten[String(id)], heute) && daten[String(id)]) continue
+    if (!kennungFaellig(daten[String(id)], heute, ALLE) && daten[String(id)]) continue
     let qid: string | null
     if (vorgabe) {
       qid = vorgabe[String(id)] ?? null
@@ -97,8 +90,7 @@ async function schritt1Kennungen(tmdbIds: number[], daten: Daten, heute: string,
 }
 
 async function schritt2Aussagen(daten: Daten, heute: string): Promise<{ geholt: number; ausgefallen: number }> {
-  const grenze = new Date(Date.parse(heute) - ALTER_TAGE * 864e5).toISOString().slice(0, 10)
-  const offen = [...new Set(Object.values(daten).filter((e) => e.qid && (ALLE || !e.rel || (e.aussagenAm ?? '') < grenze)).map((e) => e.qid!))]
+  const offen = offeneItems(daten, heute, ALLE)
   let geholt = 0
   let ausgefallen = 0
   for (let i = 0; i < offen.length; i += BLOCK) {

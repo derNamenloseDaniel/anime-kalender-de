@@ -87,8 +87,8 @@
     // Getroffen wird die ganze Zeile, nicht nur der Linktext; der Klick auf den Verweis selbst bleibt unberührt (sonst ginge er doppelt auf).
     zeile.style.cursor = 'pointer'
     zeile.addEventListener('click', (ev) => {
-      if (ev.target.closest('a')) return
-      if (ev.target.closest('button')) return
+      if (/** @type {Element} */ (ev.target).closest('a')) return
+      if (/** @type {Element} */ (ev.target).closest('button')) return
       verweis.click()
     })
     zeile.appendChild(nichtDaKnopf(welt, e))
@@ -160,7 +160,7 @@
 
     zeile.style.cursor = 'pointer'
     zeile.addEventListener('click', (ev) => {
-      if (ev.target.closest('a')) return
+      if (/** @type {Element} */ (ev.target).closest('a')) return
       verweis.click()
     })
     return zeile

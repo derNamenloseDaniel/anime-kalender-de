@@ -398,6 +398,14 @@ const GEMELDET = {
   quelltextFuer: (asin) => folgenSeite(asin),
 }
 
+/* Die Marke „gemeldet ✓" in der Inhaltszeile des Kastens, wie sie der Knopf-Zeichner setzt. */
+function markeSetzen(sz) {
+  const marke = sz.element('div')
+  marke.className = 'ak-such-fertig'
+  marke.textContent = 'gemeldet ✓'
+  sz.dokument.querySelector('.ak-z-inhalt')?.appendChild(marke)
+}
+
 /* Jedes Szenario: Seite + Handlungen; `mitte`/`weiter`/`spaeter` bekommen die Sitzung. */
 const SZENARIEN = [
   { name: 'titel in liste', pfad: '/dp/B000TESTAA', takte: 6 },
@@ -481,6 +489,19 @@ const SZENARIEN = [
   { name: 'gemeldet, Folgen komplett, Briefkasten spät (A)', pfad: '/dp/B000TESTAA', takte: 3, briefkasten: [], briefkastenNach: 6, ...GEMELDET, weiter: (sz) => {
     sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
   }, nach: 8 },
+  { name: 'Knopf wird versteckt (A)', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
+    sz.sk.akPrimeKnopfVersteckt = () => true
+  } },
+  { name: 'Knopf wird versteckt (B)', pfad: '/dp/B000TESTBB', takte: 4, mitte: (sz) => {
+    sz.sk.akPrimeKnopfVersteckt = () => true
+  } },
+  { name: 'Versteckt-Auskunft wirft', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
+    sz.sk.akPrimeKnopfVersteckt = () => {
+      throw new Error('keine Auskunft')
+    }
+  } },
+  { name: 'Marke steht (A)', pfad: '/dp/B000TESTAA', takte: 4, ...GEMELDET, mitte: (sz) => markeSetzen(sz) },
+  { name: 'Marke steht (B)', pfad: '/dp/B000TESTBB', takte: 4, ...GEMELDET, mitte: (sz) => markeSetzen(sz) },
   { name: 'kern leer 2', pfad: '/dp/B000TESTKK', takte: 5 },
   { name: 'folgen komplett, dann Wechsel 2', pfad: '/dp/B000TESTBB', takte: 3, weiter: (sz) => {
     sz.zeug.hoerer?.(folgenNachricht(sz, 13, funde(13), sz.ort.pathname))

@@ -2585,6 +2585,10 @@
       "am": "2026-11-30",
       "vorschlaege": 9
     },
+    "1078501": {
+      "am": "2026-11-30",
+      "vorschlaege": 0
+    },
     "1078568": {
       "am": "2026-11-30",
       "vorschlaege": 0
@@ -2604,6 +2608,21 @@
     "1078716": {
       "am": "2026-11-30",
       "vorschlaege": 3
+    },
+    "1078750": {
+      "am": "2026-11-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1078772": {
+      "am": "2026-11-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1078799": {
+      "am": "2026-11-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [

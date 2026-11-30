@@ -383,7 +383,7 @@ function fields(block: string): { key: string; label: string; value: string }[] 
   // die zweite Grenze hängte sich an „Ausstrahlung: Mittwoch 23:45 (JST)" noch
   // der englische Titel an, der im HTML unmittelbar darauf folgt.
   const muster =
-    /<div class="([a-z-]+)">\s*<span class="header">([^<]+):<\/span>([\s\S]*?)(?=<div class="[a-z-]+">\s*<span class="header">|<img[^>]*class="flag" alt=|$)/g
+    /<div class="([a-z-]+)">\s*<span class="header">([^<]+):<\/span>([\s\S]*?)(?=<div class="[a-z-]+">\s*<span class="header">|<img[^>]*class="flag" alt=|<span class="langCode|$)/g
   for (const m of block.matchAll(muster)) {
     out.push({ key: m[1], label: decode(m[2]).trim(), value: m[3] })
   }
@@ -432,10 +432,11 @@ export function extractInfo(html: string): AnisearchInfo | undefined {
 function liesSprachbloecke(section: string): AnisearchLanguage[] {
   // Die Flaggen der Sprachblöcke tragen `class` vor `alt`; die kleinen Flaggen
   // in der Webseiten-Zeile umgekehrt. Daran lassen sie sich sauber trennen.
-  const marken = [...section.matchAll(/<img[^>]*class="flag" alt="([^"]+)" title="[^"]*">/g)]
+  // Seit 30.11.2026 steht statt des Bildes `<span class="langCode" title="Deutsch">DE</span>`.
+  const marken = [...section.matchAll(/<img[^>]*class="flag" alt="([^"]+)" title="[^"]*">|<span class="langCode[^"]*" title="([^"]+)">/g)]
   const grenzen = marken.map((m) => m.index!)
   return marken.map((marke, i) =>
-    liesSprachblock(marke[1], section.slice(grenzen[i], grenzen[i + 1] ?? section.length)),
+    liesSprachblock(marke[1] ?? marke[2], section.slice(grenzen[i], grenzen[i + 1] ?? section.length)),
   )
 }
 

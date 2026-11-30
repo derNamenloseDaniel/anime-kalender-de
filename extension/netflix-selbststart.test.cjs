@@ -39,7 +39,7 @@ const hilfe = (opt = {}) => {
 }
 const staffel = (w, film) => ({ reihe: 7, seasonId: 1, gruppe: [{ nummer: 1 }, { nummer: 2 }, { nummer: 3 }], filmHier: film, zaehler: { gesamt: 4, fertig: 1 }, schluessel: '7:g:1' })
 
-;(async () => {
+void (async () => {
   console.log('Netflix-Durchgang: Teilschritte')
   let { w, spuren } = hilfe()
   let s = staffel(w, true)
@@ -47,24 +47,26 @@ const staffel = (w, film) => ({ reihe: 7, seasonId: 1, gruppe: [{ nummer: 1 }, {
   pruefe('Lauf: Zähler fertig + 2, gesamt + (3 − 2)', s.zaehler.fertig === 3 && s.zaehler.gesamt === 5, s.zaehler)
   pruefe('Lauf: Film merkt sich, Staffel gilt als geprüft, kein Weitergehen nötig', gemerkt.join() === '7' && w.selbstStaffelnGeprueft.has('7:g:1') && leer === false, [gemerkt, leer])
   pruefe('Lauf: Spur nennt Grenzen und Kandidaten', spuren[0][0] === 'Durchlauf startet' && spuren[0][1].von === 1 && spuren[0][1].bis === 3 && spuren[0][1].kandidaten[0] === 'k', spuren[0])
-  ;({ w } = hilfe({ vollLauf: true }))
+  w = hilfe({ vollLauf: true }).w
   s = staffel(w, false)
   await ctx.akNetflixStaffelLauf(s, w)
   pruefe('Lauf (vollLauf): Serie merkt nichts, Staffel bleibt offen, Zähler + gesamt + Prüfungen', gemerkt.length === 1 && !w.selbstStaffelnGeprueft.has('7:g:1') && s.zaehler.gesamt === 4 + 1 + 2, s.zaehler)
-  ;({ w } = hilfe({ gesamt: 0 }))
+  w = hilfe({ gesamt: 0 }).w
   leer = await ctx.akNetflixStaffelLauf(staffel(w, false), w)
   pruefe('Lauf ohne Arbeit bei laufendem Durchgang: Staffel geprüft, Weitergehen verlangt', leer === true && w.selbstStaffelnGeprueft.has('7:g:1'), leer)
-  ;({ w } = hilfe({ gesamt: 0, an: false }))
+  w = hilfe({ gesamt: 0, an: false }).w
   leer = await ctx.akNetflixStaffelLauf(staffel(w, false), w)
   pruefe('Lauf ohne Arbeit, Durchgang aus: nichts weiter', leer === false, leer)
 
-  ;({ w, spuren } = hilfe({ fertig: false }))
+  const zweit = hilfe({ fertig: false })
+  w = zweit.w
+  spuren = zweit.spuren
   let b = await ctx.akNetflixTitelBilanz(7, w)
   pruefe('Bilanz: erst Stand holen, offen laut Prüfliste, erster Versuch', spuren[0][0] === 'standHolen' && b.nochOffen === true && b.versuche === 1 && w.selbstVersuche.get('7') === 1, [spuren[0], b])
   pruefe('Bilanz: Spur „Titel fertig“ mit Staffelgrößen und Gemeldetem', spuren[1][0] === 'Titel fertig' && spuren[1][1].staffeln.join() === '3,1' && spuren[1][1].gemeldet === 2 && spuren[1][1].versuche === 1, spuren[1])
   b = await ctx.akNetflixTitelBilanz(7, w)
   pruefe('Bilanz: zweiter Aufruf zählt weiter', b.versuche === 2, b)
-  ;({ w } = hilfe({ fertig: true }))
+  w = hilfe({ fertig: true }).w
   b = await ctx.akNetflixTitelBilanz(7, w)
   pruefe('Bilanz: laut Prüfliste erledigt', b.nochOffen === false, b)
 

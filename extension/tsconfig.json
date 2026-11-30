@@ -24,6 +24,7 @@
     "netflix-bericht.js",
     "netflix-durchgang-schutz.js",
     "netflix-durchgang-steuerung.js",
+    "netflix-durchlauf-meldung.js",
     "netflix-erinnern.js",
     "netflix-film-knopf.js",
     "netflix-liste-ansicht.js",

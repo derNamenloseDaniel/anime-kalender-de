@@ -82,7 +82,7 @@ const ECHT = 'derNamenloseDaniel/anime-kalender-de'
 const starte = (daten) => {
   writeFileSync(join(ordner, 'daten.json'), JSON.stringify(daten))
   const env = { ...process.env, ATTRAPPE_LOG: join(ordner, 'log.txt'), ATTRAPPE_DATEN: join(ordner, 'daten.json'), LAUF_TOKEN: '' }
-  const args = ['--import', vorlader, '--import', pathToFileURL(abruf).href, werkzeug, '--trocken', '--wurzel', ordner, '--gesundheit', join(ordner, 'fehlt.json')]
+  const args = ['--import', vorlader, '--import', pathToFileURL(abruf).href, werkzeug, '--trocken', '--wurzel', ordner, '--gesundheit', join(ordner, 'fehlt.json'), '--schreiblast-speicher', join(ordner, 'schreiblast.json')]
   return spawnSync(process.execPath, args, { encoding: 'utf8', windowsHide: true, timeout: 60_000, env })
 }
 const kette = (annotationen) => ({

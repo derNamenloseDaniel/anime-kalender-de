@@ -83,8 +83,9 @@ try {
   writeFileSync(join(dir, 'liste.json'), JSON.stringify(verschoben))
   const ghEnv = legeGhAttrappe(dir, { befehl, antwortDatei: join(dir, 'liste.json') })
   const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
+  const SL = ['--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
   const wache = (antwort) =>
-    spawnSync(process.execPath, ['--import', `data:text/javascript,globalThis.fetch=async()=>${antwort}`, werkzeug, '--trocken'], {
+    spawnSync(process.execPath, ['--import', `data:text/javascript,globalThis.fetch=async()=>${antwort}`, werkzeug, ...SL, '--trocken'], {
       encoding: 'utf8',
       env: { ...process.env, ...ghEnv },
     })

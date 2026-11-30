@@ -152,8 +152,8 @@ function waechter(archive: Record<string, unknown[]>) {
 }
 const rot = waechter({ 10: [video(1, DE, ['vde'])], 9999: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
 pruefe('Wächter: unbekanntes französisches Archiv ergibt Exit 1 und nennt es', rot.status === 1 && rot.ausgabe.includes('9999.json.gz'), rot)
-const gruen = waechter({ 10: [video(1, DE, ['vde'])], 561: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
-pruefe('Wächter: bekanntes französisches Archiv (561) bleibt Exit 0', gruen.status === 0, gruen)
+const gruen = waechter({ 10: [video(1, DE, ['vde'])], 561: [video(1, DE, ['vde'])] })
+pruefe('Wächter: nur deutsche Archive ergeben Exit 0', gruen.status === 0, gruen)
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

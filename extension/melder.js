@@ -5267,6 +5267,87 @@ function beiEscape(e) {
   if (e.key === 'Escape') dialogSchliessen()
 }
 
+function dialogEintraege() {
+  /**
+   * Offenes zuerst, Erledigtes ans Ende.
+   *
+   * Daniel am 22.08.2026: „7seeds already checked but still in list." Die Liste
+   * selbst entsteht beim Datenlauf und weiß nichts von Meldungen, die noch im
+   * Briefkasten liegen — bis dahin steht ein abgearbeiteter Titel weiter drin.
+   * Er soll dann wenigstens nicht mehr obenauf liegen.
+   */
+  return Object.entries(offeneTitel).sort((a, b) => {
+    const rang = ([id, e]) => Number(fertig(id, e)) * 2 + Number(selbstUebersprungen.zurueckgestellt(id))
+    const d = rang(a) - rang(b)
+    return d || a[1].titel.localeCompare(b[1].titel, 'de')
+  })
+}
+
+function dialogDurchgangKnopf() {
+  /**
+   * Erledigtes ist standardmäßig weg.
+   *
+   * Es blieb sichtbar, damit erkennbar ist, was schon durch ist — bei elf
+   * abgehakten Zeilen und null offenen ist das aber nur noch Ballast (Daniel,
+   * 22.08.2026: „warum sehe ich diese 11 noch in der liste ausgegraut?").
+   * Wer nachsehen will, klappt sie auf.
+   */
+  /*
+    **Der Knopf für den Durchgang über alle offenen Titel.**
+
+    Er steht hier und nicht am Titel: Er gilt für alle Aufträge, nicht für einen.
+    Jede geprüfte Folge ist bei Netflix eine echte Wiedergabesitzung und landet in
+    „Weiter ansehen" (Weg freigegeben am 01.09.2026). Bis zum 21.09.2026 war es ein
+    Schalter, der an blieb — siehe `laufStarten()`.
+  */
+  const selbst = document.createElement('button')
+  selbst.className = 'ak-umschalter' + (selbstAn ? ' ak-selbst-an' : '')
+  selbst.textContent = selbstAn ? '⏹ Durchgang beenden' : '▶ alle durchgehen'
+  selbst.title = selbstAn
+    ? 'Beendet den laufenden Durchgang. Escape bricht die gerade laufende Prüfung ab.'
+    : 'Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und ' +
+      'landet in „Weiter ansehen". Endet von selbst, wenn nichts mehr offen ist.'
+  akKlick(selbst, () => selbstKlick(selbst))
+  return selbst
+}
+
+function dialogKopf(kasten, eintraege, nochOffen, zurueck, selbst) {
+  /*
+    Kopf in zwei Zeilen samt Ansicht der Zurückgestellten (`netflix-liste-ansicht.js`). Wiedervorlage bleibt nur Farbe
+    (blauer Streifen, 4.20.49); Zurückgestellte zählen nicht als gemeldet.
+  */
+  return akNetflixListeAnsicht.kopf({
+    kasten,
+    titel: akNetflixKopfText(nochOffen),
+    selbst,
+    zurueck: akNetflixListeAnsicht.zeilen(eintraege, selbstUebersprungen.zurueckInfo),
+    gemeldet: eintraege.length - nochOffen - zurueck,
+    uebernahme: naechsteUebernahme,
+    zu: dialogSchliessen,
+    klick: akKlick,
+    geoeffnet: (id) => void speicherSchreiben({ zuletztGeoeffnet: { id, zeit: Date.now(), tab: meinTab } }),
+  })
+}
+
+function dialogZeilenAbh() {
+  return {
+    klick: akKlick,
+    schreiben: speicherSchreiben,
+    tab: meinTab,
+    staffelnVon,
+    kuerzelErledigt,
+    folgeZustand,
+    zustandZeilen,
+    alsBereiche,
+    titelIdFuer,
+    staffelWegMelden,
+    totMelden,
+    totGilt,
+    fertig,
+    zurueckgestellt: (id) => selbstUebersprungen.zurueckgestellt(id),
+  }
+}
+
 /**
  * Die Liste der offenen Titel, zum Durchklicken.
  *
@@ -5306,62 +5387,13 @@ async function dialogOeffnen() {
   kasten.className = 'ak-kasten'
   dialog.appendChild(kasten)
 
-  /**
-   * Offenes zuerst, Erledigtes ans Ende.
-   *
-   * Daniel am 22.08.2026: „7seeds already checked but still in list." Die Liste
-   * selbst entsteht beim Datenlauf und weiß nichts von Meldungen, die noch im
-   * Briefkasten liegen — bis dahin steht ein abgearbeiteter Titel weiter drin.
-   * Er soll dann wenigstens nicht mehr obenauf liegen.
-   */
-  const eintraege = Object.entries(offeneTitel).sort((a, b) => {
-    const rang = ([id, e]) => Number(fertig(id, e)) * 2 + Number(selbstUebersprungen.zurueckgestellt(id))
-    const d = rang(a) - rang(b)
-    return d || a[1].titel.localeCompare(b[1].titel, 'de')
-  })
+  const eintraege = dialogEintraege()
   /* Dieselbe Zahl wie am Knopf — aus derselben Funktion, nicht nachgerechnet. */
   const [nochOffen, zurueck] = [offeneTitelZahl(), selbstUebersprungen.zurueckZahl()]
 
-  /**
-   * Erledigtes ist standardmäßig weg.
-   *
-   * Es blieb sichtbar, damit erkennbar ist, was schon durch ist — bei elf
-   * abgehakten Zeilen und null offenen ist das aber nur noch Ballast (Daniel,
-   * 22.08.2026: „warum sehe ich diese 11 noch in der liste ausgegraut?").
-   * Wer nachsehen will, klappt sie auf.
-   */
-  /*
-    **Der Knopf für den Durchgang über alle offenen Titel.**
+  const selbst = dialogDurchgangKnopf()
 
-    Er steht hier und nicht am Titel: Er gilt für alle Aufträge, nicht für einen.
-    Jede geprüfte Folge ist bei Netflix eine echte Wiedergabesitzung und landet in
-    „Weiter ansehen" (Weg freigegeben am 01.09.2026). Bis zum 21.09.2026 war es ein
-    Schalter, der an blieb — siehe `laufStarten()`.
-  */
-  const selbst = document.createElement('button')
-  selbst.className = 'ak-umschalter' + (selbstAn ? ' ak-selbst-an' : '')
-  selbst.textContent = selbstAn ? '⏹ Durchgang beenden' : '▶ alle durchgehen'
-  selbst.title = selbstAn
-    ? 'Beendet den laufenden Durchgang. Escape bricht die gerade laufende Prüfung ab.'
-    : 'Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und ' +
-      'landet in „Weiter ansehen". Endet von selbst, wenn nichts mehr offen ist.'
-  akKlick(selbst, () => selbstKlick(selbst))
-
-  /*
-    Kopf in zwei Zeilen samt Ansicht der Zurückgestellten (`netflix-liste-ansicht.js`). Wiedervorlage bleibt nur Farbe
-    (blauer Streifen, 4.20.49); Zurückgestellte zählen nicht als gemeldet.
-  */
-  const ansicht = akNetflixListeAnsicht.kopf({
-    kasten,
-    titel: akNetflixKopfText(nochOffen),
-    selbst,
-    zurueck: akNetflixListeAnsicht.zeilen(eintraege, selbstUebersprungen.zurueckInfo),
-    gemeldet: eintraege.length - nochOffen - zurueck,
-    uebernahme: naechsteUebernahme,
-    zu: dialogSchliessen,
-    klick: akKlick,
-    geoeffnet: (id) => void speicherSchreiben({ zuletztGeoeffnet: { id, zeit: Date.now(), tab: meinTab } }),
-  })
+  const ansicht = dialogKopf(kasten, eintraege, nochOffen, zurueck, selbst)
   const suche = ansicht.suche
   kasten.appendChild(ansicht.kopf)
 
@@ -5375,364 +5407,8 @@ async function dialogOeffnen() {
    */
   const liste = document.createElement('div')
   liste.className = 'ak-liste'
-  for (const [id, eintrag] of eintraege) {
-    const zeile = document.createElement('div')
-    zeile.className = 'ak-zeile'
-    zeile.dataset.suchtext = eintrag.titel.toLowerCase()
-    /* Wiedervorlage: gelb wie ihre ↻-Pillen, Grund im Tooltip. */
-    if (eintrag.wiedervorlage) {
-      zeile.classList.add('ak-wiedervorlage')
-      zeile.title = eintrag.wiedervorlage
-    }
-
-    const link = document.createElement('a')
-    link.className = 'ak-titel'
-    /*
-      **Immer auf die Titelseite, auch bei einem Film** (Daniel, 30.08.2026:
-      „die links in der prüfliste öffnen direkt die player, stattdessen sollen
-      sie auf overview navigieren").
-
-      Der Umweg über `/watch/` sparte einen Klick und kostete die Übersicht: Der
-      Player startet sofort die Wiedergabe, und wer nur nachsehen wollte, steht
-      mitten im Film. Auf der Titelseite entscheidet Daniel selbst, wann er
-      abspielt — dort liest die Erweiterung dann die Tonspur.
-    */
-    link.href = `https://www.netflix.com/title/${id}`
-    /*
-      **Netflix bleibt im selben Tab**.
-
-      Wer die Liste abarbeitet, öffnet Titel für Titel — bei zwanzig Einträgen
-      sind das zwanzig Tabs, die alle offen bleiben. Und Netflix ist eine
-      Einseiten-Anwendung: Im selben Tab wechselt sie ohne Neuladen, die Liste
-      baut sich danach von selbst wieder auf.
-
-      Der aniSearch-Verweis daneben behält `_blank`: Er ist zum Nachschlagen
-      gedacht, nicht zum Weiterarbeiten — dort würde ein Wechsel die Netflix-
-      Seite verlassen, auf der gerade gemeldet werden soll.
-    */
-    link.rel = 'noreferrer noopener'
-    link.textContent = eintrag.titel || `Titel ${id}`
-
-    /*
-      **Ein zweiter Verweis: aniSearch.**
-
-      Daniel am 28.08.2026: „kannst du die anilist links mit anisearch ersetzen
-      in der melde extension?" Hier gab es bis dahin gar keinen. aniSearch fuehrt
-      deutsche Titel und eine Episodenliste mit deutschen Folgentiteln — bei
-      einer Reihe, die Netflix anders schneidet als wir, ist das die Seite, die
-      es klaert. Der Titel-Link fuehrt weiterhin zu Netflix, denn dort wird
-      gearbeitet.
-    */
-    let asLink = null
-    if (eintrag.asId) {
-      asLink = document.createElement('a')
-      asLink.className = 'ak-quelle'
-      asLink.href = 'https://www.anisearch.de/anime/' + eintrag.asId + '/episodes'
-      asLink.target = '_blank'
-      asLink.rel = 'noreferrer noopener'
-      asLink.textContent = 'aniSearch'
-      asLink.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
-    }
-    /**
-     * Merken, welchen Titel er gerade öffnet.
-     *
-     * Netflix nennt im Player nicht immer dieselbe Reihen-Kennung, unter der
-     * wir den Titel führen: Bei Jujutsu Kaisen meldete sich die Seite als
-     * `80237957`, unser Datensatz kennt `81278456` (22.08.2026). Gespeichert
-     * würde dann unter einer Kennung, die in dieser Liste nicht vorkommt — und
-     * nichts färbt sich.
-     *
-     * `chrome.storage.local` teilen alle Tabs. Der neue Tab findet hier also,
-     * was von hier aus angeklickt wurde, und trägt seinen Befund an der
-     * richtigen Zeile ein.
-     */
-    akKlick(link, () => {
-      /*
-        **Der Klick merkt sich auch, wohin er wollte.**
-
-        Die Weiterleitung wurde bisher erst auf der Zielseite erkannt, und dafür
-        brauchte es einen frischen Zeitstempel. Wer die Seite nur neu lädt oder
-        die Erweiterung neu startet, verliert ihn — bei Daniel lagen zuletzt 8,5
-        Minuten dazwischen, und die Zuordnung kam nie zustande (30.08.2026,
-        vier Berichte in Folge).
-
-        Deshalb wird hier gleich vermerkt, welcher Auftrag geöffnet wurde. Führt
-        die Zielseite eine andere Kennung, trägt der nächste Takt sie als
-        Weiterleitung nach — und zwar dauerhaft, unabhängig von jeder Frist.
-      */
-      void speicherSchreiben({ zuletztGeoeffnet: { id: String(id), zeit: Date.now(), tab: meinTab } })
-    })
-    zeile.appendChild(link)
-
-    /*
-      **Die Fußzeile trägt beides: links die Staffeln, rechts das Tun.**
-
-      Vorher standen Titel, Verweis, Kürzel und Knopf alle im selben Fluss und
-      brachen unregelmäßig um. Zwei Behälter halten das auseinander, ohne dass
-      etwas um dieselbe Zeile konkurriert.
-    */
-    const fuss = document.createElement('div')
-    fuss.className = 'ak-fuss'
-
-    const folgen = document.createElement('div')
-    folgen.className = 'ak-folgen'
-    const staffeln = staffelnVon(id, eintrag)
-
-    /**
-     * **Alle Folgen als Bereiche — gemeldet und offen getrennt.**
-     *
-     * Daniel am 26.08.2026: „der dialog muss alle episoden auflisten, nicht
-     * nur erste und letzte der staffel nach unserer umstellung … weil das evtl
-     * zu viele zum auflisten sind, sollte ein von bis aufzählung sein."
-     *
-     * Vorher standen dort zwei Kacheln je Staffel — die erste und die letzte
-     * Folge, als Empfehlung, wo anzufangen sei. Seit der Durchlauf jede Folge
-     * einzeln meldet, ist das die falsche Auskunft: Es zählt, **welche** Folgen
-     * durch sind.
-     *
-     * Bei One Piece wären das über tausend Kacheln, deshalb Bereiche:
-     * `S1 E1-10, E12` statt elf Kästchen.
-     */
-    for (const st of staffeln) {
-      /*
-        **Ein Film hat keine Folge zum Anklicken — „offen: E1" war eine
-        Anweisung ins Leere** (Daniel, 30.08.2026, an „Gintama the Movie" und
-        „Pokémon: Blauer Himmel in der Ferne!").
-
-        `empfohleneFolgen()` kennt den Fall seit dem 22.08. und schreibt dort
-        „Film". Diese Anzeige hier kannte ihn nicht: Sie baut ihre Kacheln aus
-        `folgen`, und bei einem Film ist das die Eins. Wer darauf klickte,
-        landete auf einer Seite ohne Folgenliste — und ohne Melde-Knopf.
-      */
-      if (st.film) {
-        /* Dasselbe Kürzel wie in `empfohleneFolgen()` und `fertig()` — sonst
-           finden Meldung und Abgleich einander nicht. */
-        const kuerzel = staffeln.length > 1 ? `Film ${st.nr}` : 'Film'
-        const durch = kuerzelErledigt(id, kuerzel)
-        const zeileFilm = document.createElement('div')
-        zeileFilm.className = 'ak-staffelzeile'
-        const marke = document.createElement('span')
-        marke.className = durch ? 'ak-folge ak-fertig' : 'ak-folge'
-        marke.textContent = durch ? 'Film gemeldet' : 'Film — öffnen und melden'
-        marke.title = 'Ein Film wird nicht je Folge geprüft: öffnen, Tonspur ansehen, melden.'
-        zeileFilm.appendChild(marke)
-        folgen.appendChild(zeileFilm)
-        continue
-      }
-      const erste = Number.isFinite(st.erste) ? st.erste : 1
-      const alle = []
-      for (let i = 0; i < (st.folgen ?? 0); i++) alle.push(erste + i)
-      if (!alle.length) continue
-
-      /*
-        **Je Folge genau ein Zustand, aus `folgeZustand()`** (Daniel, 11.09.2026:
-        „zustände sind schließlich nur: gemeldet (+datum wann zuletzt), zu
-        melden, erneut melden"). Vorher rechnete der Dialog aus dem lokalen
-        Speicher und hielt alles Ungemeldete für offen — bei Haikyu!! S1 „E2–25",
-        obwohl der Bestand sie belegt und der Knopf daneben „erledigt" sagte.
-      */
-      const zustaende = alle.map((n) => ({ n, ...folgeZustand(id, st.nr, n) }))
-      const erledigt = zustaende.filter((z) => z.zustand === 'gemeldet').map((z) => z.n)
-      const zuMelden = zustaende.filter((z) => z.zustand === 'melden').map((z) => z.n)
-      const erneut = zustaende.filter((z) => z.zustand === 'erneut').map((z) => z.n)
-      const offen = [...zuMelden, ...erneut]
-
-      /*
-        **Eine Pille je Staffel.** Nummer, Erledigtes und Offenes stehen darin
-        nebeneinander — zusammen ergeben sie die Staffel, und getrennt kosteten
-        sie den doppelten Rahmen und die doppelte Zeile.
-      */
-      const pille = document.createElement("span")
-      pille.className = offen.length ? "ak-folge" : "ak-folge ak-fertig"
-      pille.title = zustandZeilen(zustaende).join('\n')
-
-      if (staffeln.length > 1) {
-        const nr = document.createElement("span")
-        nr.className = "ak-st"
-        /*
-          **Was der Anbieter nicht als Staffel führt, trägt seinen Namen.**
-
-          Seit dem 09.09.2026 hängt die Liste Einträge an, die über die Zählung
-          des Anbieters hinausgehen — „BAKI-DOU: The Invincible Samurai Part 2"
-          ist bei Netflix keine eigene Staffel, bei uns ein eigener Titel. „S6"
-          wäre dort eine Nummer, die es dort nicht gibt; der Name sagt, was
-          gemeint ist.
-        */
-        nr.textContent = st.ausserhalb && st.name ? String(st.name).slice(0, 42) : `S${st.nr}`
-        pille.appendChild(nr)
-      }
-
-      if (erledigt.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge ak-fertig"
-        /* Ein Häkchen statt des Wortes: Die Pille trägt beides, und
-           „gemeldet:" davor kostet die Hälfte des Platzes. */
-        marke.className = "ak-durch"
-        /*
-          **Ein E vorn, danach nur Zahlen**. Das E sagt einmal, was die Zahlen sind.
-        */
-        marke.textContent = `✓ E${alsBereiche(erledigt).join(", ")}`
-        pille.appendChild(marke)
-      }
-      if (zuMelden.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge"
-        marke.textContent = `E${alsBereiche(zuMelden).join(", ")}`
-        pille.appendChild(marke)
-      }
-      /* Erneut zu melden: Es gibt ein Urteil, aber eine zweite Quelle widerspricht. */
-      if (erneut.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge ak-erneut"
-        marke.textContent = `↻ E${alsBereiche(erneut).join(", ")}`
-        pille.appendChild(marke)
-      }
-      /**
-       * **Eine Staffel, die es hier nicht gibt — und nur sie.**
-       *
-       * Daniel am 06.09.2026: „prüfliste fragt nach s3, netflix hat keine s3,
-       * was jetzt? wie melde ich s3 nicht auf netflix? prüfliste bietet keine
-       * option dafür." Netflix führt „Sword Art Online" mit zwei Staffeln,
-       * unsere Liste mit drei — Alicization läuft dort nicht.
-       *
-       * Der Knopf „nichts da?" am Zeilenende gilt dem **Verweis**, und der
-       * gehört allen Staffeln: Ihn zu drücken hätte S1 und S2 mit gestrichen,
-       * die vorhanden und gemeldet sind.
-       *
-       * Dieser hier meldet **titelgenau**. `titelIdFuer(id, st.nr)` löst die
-       * Staffel in unsere AniList-Kennung auf, die Meldung trägt sie als
-       * `titelId` — und `fetch-pruefungen.ts` arbeitet damit genau diesen Titel
-       * ab, statt über die Adresse zu gehen. Ohne aufgelöste Kennung erscheint
-       * er gar nicht: Eine Meldung, die nicht zuzuordnen ist, richtet mehr
-       * Schaden an als der fehlende Knopf.
-       */
-      const staffelTitelId = titelIdFuer(id, st.nr)
-      if (staffelTitelId && staffeln.length > 1 && offen.length) {
-        const weg = document.createElement('button')
-        weg.type = 'button'
-        weg.className = 'ak-staffel-weg'
-        weg.textContent = '✕'
-        weg.title = st.ausserhalb && st.name
-          ? `„${st.name}" gibt es hier nicht — nur diese Ausgabe melden`
-          : `Staffel ${st.nr} gibt es hier nicht — nur diese Staffel melden`
-        akKlick(weg, async (ereignis) => {
-          ereignis.stopPropagation()
-          ereignis.preventDefault()
-          /* Zweistufig wie „nichts da?": Ein Fehlklick streicht eine Staffel. */
-          if (weg.dataset.sicher !== 'ja') {
-            weg.dataset.sicher = 'ja'
-            weg.textContent = 'wirklich?'
-            weg.classList.add('ak-frage')
-            setTimeout(() => {
-              if (weg.dataset.sicher !== 'ja') return
-              weg.dataset.sicher = ''
-              weg.textContent = '✕'
-              weg.classList.remove('ak-frage')
-            }, 4000)
-            return
-          }
-          weg.disabled = true
-          weg.textContent = '…'
-          const { ok, text } = await staffelWegMelden(id, st, staffelTitelId, eintrag.titel)
-          weg.classList.remove('ak-frage')
-          weg.textContent = ok ? '✓' : text
-          weg.disabled = ok
-          if (ok) pille.classList.add('ak-abgehakt')
-        })
-        pille.appendChild(weg)
-      }
-      folgen.appendChild(pille)
-    }
-
-    if (!folgen.childElementCount) {
-      const leer = document.createElement("span")
-      leer.className = "ak-hinweis"
-      leer.textContent = "keine Folgenangabe"
-      folgen.appendChild(leer)
-    }
-    fuss.appendChild(folgen)
-
-    /* Rechts, in fester Reihenfolge: nachschlagen, dann melden. */
-    const aktionen = document.createElement('div')
-    aktionen.className = 'ak-aktionen'
-    if (asLink) aktionen.appendChild(asLink)
-    fuss.appendChild(aktionen)
-    zeile.appendChild(fuss)
-
-    /*
-      **Die ganze Zeile öffnet den Titel, nicht nur seine drei Wörter.**
-
-      Der Titel-Link war das einzige Ziel — bei „7 Seeds" sind das neun Zeichen
-      in einer Zeile von siebenhundert Pixeln. Daniel am 31.08.2026: „zeile muss
-      klickbar sein."
-
-      Die Knöpfe rechts behalten ihr eigenes Verhalten: Ein Klick, der dort
-      landet, ist keiner auf die Zeile.
-    */
-    akKlick(zeile, (ereignis) => {
-      if (ereignis.target.closest('a, button')) return
-      link.click()
-    })
-
-    /**
-     * Der Knopf für einen Verweis, der ins Leere führt.
-     *
-     * Er steht bewusst am Rand und ohne Farbe: Er wird selten gebraucht, und
-     * ein Fehlklick meldet eine Serie als verschwunden, die es noch gibt.
-     * Deshalb fragt er einmal nach.
-     */
-    const tot = document.createElement('button')
-    tot.className = 'ak-tot'
-    tot.textContent = totGilt(id) ? 'nichts da ✓' : 'nichts da?'
-    tot.disabled = totGilt(id)
-    /**
-     * „Tot" heißt hier: dort ist nichts abzuspielen.
-     *
-     * Das trifft drei Fälle, und alle drei sind Daniel begegnet: Die Adresse
-     * leitet auf die Startseite um; die Titelseite bietet nur „Erinnern"; oder
-     * Netflix zeigt eine Folgenliste, die leer ist und beim Klick mit einem
-     * Fehler antwortet (One Punch Man, 22.08.2026). In allen dreien führt der
-     * Verweis zu nichts, und genau das wird gemeldet.
-     */
-    tot.title =
-      'Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler'
-    akKlick(tot, async () => {
-      if (tot.dataset.sicher !== 'ja') {
-        tot.dataset.sicher = 'ja'
-        tot.textContent = 'wirklich?'
-        tot.classList.add('ak-frage')
-        setTimeout(() => {
-          if (tot.dataset.sicher !== 'ja') return
-          tot.dataset.sicher = ''
-          tot.textContent = 'nichts da?'
-          tot.classList.remove('ak-frage')
-        }, 4000)
-        return
-      }
-      tot.disabled = true
-      tot.textContent = '…'
-      const { ok, text } = await totMelden(id, eintrag.titel)
-      tot.classList.remove('ak-frage')
-      tot.textContent = ok ? 'nichts da ✓' : text
-      tot.disabled = ok
-      if (ok) zeile.classList.add('ak-abgehakt')
-    })
-    aktionen.appendChild(tot)
-
-    // Was durch ist, bleibt sichtbar, tritt aber zurück.
-    /*
-      `fertig()` beantwortet dieselbe Frage und kennt die Sonderfälle — etwa,
-      dass ein Titel ohne empfohlene Folgen nicht als erledigt gilt. Beim Umbau
-      auf Bereiche fiel die lokale Variable `empfohlen` weg; diese Zeile blieb
-      stehen und riss den ganzen Dialog mit.
-    */
-    if (fertig(id, eintrag)) {
-      zeile.classList.add('ak-abgehakt')
-    }
-    /* Zurückgestellte stehen in ihrer eigenen Ansicht, nicht in der Liste. */
-    if (selbstUebersprungen.zurueckgestellt(id)) zeile.classList.add('ak-zurueck')
-    liste.appendChild(zeile)
-  }
+  const abh = dialogZeilenAbh()
+  for (const [id, eintrag] of eintraege) liste.appendChild(akNetflixListeZeile.zeile(abh, id, eintrag))
   kasten.appendChild(liste)
   if (ansicht.tabelle) kasten.appendChild(ansicht.tabelle)
   akNetflixListeAnsicht.sperren(kasten, ansicht.kopf, selbst, akNetflixStartHinweis(durchgangBesitzer, meinTab, Date.now())) /* führt ein anderer Tab den Durchgang (4071) */

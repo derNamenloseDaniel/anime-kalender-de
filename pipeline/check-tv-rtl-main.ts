@@ -51,7 +51,8 @@ function health(): { lastError?: string } | undefined {
 
 const log = console.log
 const warnung = console.warn
-console.log = () => {}
+const ausgabe: string[] = []
+console.log = (...teile: unknown[]) => void ausgabe.push(teile.join(' '))
 console.warn = () => {}
 
 zustand()
@@ -87,7 +88,8 @@ pruefe('gut: ein Abruf, Exit 0', gutLauf.aufrufe().length === 1 && gutExit === 0
 pruefe('gut: keine Fehlermeldung in der Health', gutHealth !== undefined && gutHealth.lastError === undefined)
 pruefe('Bestand: maskierte Folge im geschriebenen Bestand dekodiert', geschrieben.k1?.folge === 'Spitzen / Laschok')
 pruefe('Bestand: zweite maskierte Folge (\\u00-Zeichen) dekodiert', geschrieben.k2?.folge === 'Café Piñata')
+pruefe('Bestand: das Log nennt die Zahl der dekodierten Sendungen (2)', ausgabe.includes('[pipeline] 2 maskiert gespeicherte Sendungen dekodiert.'))
 pruefe('Bestand: saubere Folge bleibt', geschrieben.k3?.folge === 'Familienzuwachs!')
 
 if (fehler) process.exit(1)
-console.log('check-tv-rtl-main: 8 Zusicherungen ok')
+console.log('check-tv-rtl-main: 9 Zusicherungen ok')

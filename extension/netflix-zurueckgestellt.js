@@ -247,6 +247,62 @@ function zurueckMitMelden(roh, stand) {
   }
 }
 
+/** Andere Tabs ändern die Merkliste live; `roh.beiAenderung` (Tests) ersetzt den Hörer des Kontexts. `bereit()`: der jeweils letzte Schreibstand. */
+function zurueckHoeren(roh, stand, bereit, umgebung) {
+  const hoeren = roh.beiAenderung ?? ((fn) => globalThis.akKontext?.beiAenderung(fn))
+  hoeren((aenderungen, bereich) => {
+    if (bereich === 'local') void bereit().then(() => zurueckFremd(aenderungen, stand) && umgebung.geaendert?.())
+  })
+}
+
+/**
+ * Die Klasse der Merkliste: die Lauf-Map, deren Einträge überstehen das volle Neuladen jedes Titels (`akNetflixLaufMap`).
+ * `k`: `{ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum }` aus `akNetflixZurueckNeu`.
+ */
+function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum }) {
+  return class Zurueckgestellt extends globalThis.akNetflixLaufMap(umgebung.sitzung ?? globalThis.akNetflixSitzungSpeicher?.(), LAUF_UEBERSPRUNGEN) {
+    has(kennung) {
+      return super.has(kennung) || aktiv(String(kennung))
+    }
+
+    set(kennung, grund) {
+      const k = String(kennung)
+      if (grund === 'fertig') entfernen(k)
+      else {
+        const bis = zurueckBis(grund, zurueckDatumQuelle(grund, datum), jetzt())
+        const am = jetzt()
+        aendern(k, { grund, bis, am }, 'gesetzt')
+      }
+      return super.set(kennung, grund)
+    }
+
+    /** Start eines Durchgangs: auch die „nicht bei Netflix“-Urteile des vorigen Laufs gehen (Zählung des Endberichts). */
+    clear() {
+      super.clear()
+      globalThis.akNetflixNichtDa?.().clear()
+    }
+
+    /** Zurückgestellte, noch offene Titel der Prüfliste; `neue`: nur die, die dieser Lauf nicht schon selbst nennt. */
+    zurueckOffen(neue) {
+      return Object.keys(stand).filter((k) => aktiv(k) && gelistet(k) && !(neue && super.has(k)))
+    }
+
+    /** Anhang der Endanzeige: wie viele offene Titel zurückgestellt sind (leer bei 0). */
+    zurueckText() {
+      const n = this.zurueckOffen(true).length
+      return n ? ` · davor schon zurückgestellt (andere Durchgänge): ${n}` : ''
+    }
+
+    /** Beschriftung des Knopfes, wenn der Durchgang keinen Auftrag findet: Zurückstellung oder wirklich nichts offen. */
+    keinAuftrag() {
+      if (this.zurueckZahl()) {
+        return { text: `nichts offen · ${this.zurueckZahl()} zurückgestellt`, title: 'Zurückgestellte Titel kommen zu ihrem Termin wieder dran (ein Tag bis ein Monat, am Erinnern-Tag stündlich).' }
+      }
+      return { text: 'nichts offen — Seite neu laden', title: 'Die Liste hält gerade keinen offenen Auftrag. Nach einem Neuladen der Seite ist der Prüfstand frisch.' }
+    }
+  }
+}
+
 /**
  * Die Merkliste des Durchgangs (`Map` Kennung → Grund) samt dauerhafter Zurückstellung.
  * `titel`: die Prüfliste (Kennung → Eintrag); `fertig(kennung, eintrag)`: Worker-Stand, `true` = nicht mehr offen.
@@ -289,54 +345,8 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
     .then(() => Object.keys(stand).forEach(aktiv)) /* Abgelaufenes fliegt gleich beim Laden raus. */
     .then(() => umgebung.geaendert?.())
     .catch(() => {})
-  /* Andere Tabs ändern die Merkliste live; `roh.beiAenderung` (Tests) ersetzt den Hörer des Kontexts. */
-  const hoeren = roh.beiAenderung ?? ((fn) => globalThis.akKontext?.beiAenderung(fn))
-  hoeren((aenderungen, bereich) => {
-    if (bereich === 'local') void bereit.then(() => zurueckFremd(aenderungen, stand) && umgebung.geaendert?.())
-  })
-
-  /* Die Einträge dieses Laufs überstehen das volle Neuladen jedes Titels (`akNetflixLaufMap`). */
-  class Zurueckgestellt extends globalThis.akNetflixLaufMap(umgebung.sitzung ?? globalThis.akNetflixSitzungSpeicher?.(), LAUF_UEBERSPRUNGEN) {
-    has(kennung) {
-      return super.has(kennung) || aktiv(String(kennung))
-    }
-
-    set(kennung, grund) {
-      const k = String(kennung)
-      if (grund === 'fertig') entfernen(k)
-      else {
-        const bis = zurueckBis(grund, zurueckDatumQuelle(grund, datum), jetzt())
-        const am = jetzt()
-        aendern(k, { grund, bis, am }, 'gesetzt')
-      }
-      return super.set(kennung, grund)
-    }
-
-    /** Start eines Durchgangs: auch die „nicht bei Netflix“-Urteile des vorigen Laufs gehen (Zählung des Endberichts). */
-    clear() {
-      super.clear()
-      globalThis.akNetflixNichtDa?.().clear()
-    }
-
-    /** Zurückgestellte, noch offene Titel der Prüfliste; `neue`: nur die, die dieser Lauf nicht schon selbst nennt. */
-    zurueckOffen(neue) {
-      return Object.keys(stand).filter((k) => aktiv(k) && gelistet(k) && !(neue && super.has(k)))
-    }
-
-    /** Anhang der Endanzeige: wie viele offene Titel zurückgestellt sind (leer bei 0). */
-    zurueckText() {
-      const n = this.zurueckOffen(true).length
-      return n ? ` · davor schon zurückgestellt (andere Durchgänge): ${n}` : ''
-    }
-
-    /** Beschriftung des Knopfes, wenn der Durchgang keinen Auftrag findet: Zurückstellung oder wirklich nichts offen. */
-    keinAuftrag() {
-      if (this.zurueckZahl()) {
-        return { text: `nichts offen · ${this.zurueckZahl()} zurückgestellt`, title: 'Zurückgestellte Titel kommen zu ihrem Termin wieder dran (ein Tag bis ein Monat, am Erinnern-Tag stündlich).' }
-      }
-      return { text: 'nichts offen — Seite neu laden', title: 'Die Liste hält gerade keinen offenen Auftrag. Nach einem Neuladen der Seite ist der Prüfstand frisch.' }
-    }
-  }
+  zurueckHoeren(roh, stand, () => bereit, umgebung)
+  const Zurueckgestellt = zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum })
   return Object.assign(new Zurueckgestellt(), zurueckFragen(aktiv, gelistet, istFertig, () => Object.keys(stand), () => bereit, (k) => stand[k], (k, grund) => aendern(String(k), zurueckUrteilEintrag(grund, jetzt()), 'gesetzt')))
 }
 

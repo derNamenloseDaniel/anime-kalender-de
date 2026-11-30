@@ -71,8 +71,8 @@ async function schicke(daten, { durchlauf = {}, adresse = null, reihe = null, qu
   }
 }
 
-async function haupt() {
-  /* ak-leserverlauf */
+/* ak-leserverlauf, Herkunft und Lauf */
+async function verlaufUndLauf() {
   let r = await schicke({ marke: 'ak-leserverlauf', verlauf: [{ a: 1 }, { b: 2 }], nachladen: '4' })
   pruefe('Verlauf aus der Nachricht, Nachladezahl als Zahl', JSON.stringify(r.verlauf) === '[{"a":1},{"b":2}]' && r.nachladen === 4, r)
   r = await schicke({ marke: 'ak-leserverlauf', verlauf: 'x', nachladen: 'abc' })
@@ -92,9 +92,11 @@ async function haupt() {
     r.durchlauf.listeNachLauf?.folgen?.length === 2 && r.durchlauf.alleFolgen.length === 3 && r.protokoll.length === 0,
     r,
   )
+}
 
-  /* ak-folgenliste: Seite, Bereinigung, Ablegen */
-  r = await schicke({ marke: 'ak-folgenliste', fuerReihe: '8', folgen: [f(1, 1, 2, 'sA')] }, { adresse: '7' })
+/* ak-folgenliste: Seite, Bereinigung, Ablegen */
+async function listeAblegen() {
+  let r = await schicke({ marke: 'ak-folgenliste', fuerReihe: '8', folgen: [f(1, 1, 2, 'sA')] }, { adresse: '7' })
   pruefe('Liste einer anderen Reihe → leer, listeFuer = Seite', r.durchlauf.alleFolgen.length === 0 && r.durchlauf.listeFuer === '7', r.durchlauf)
   r = await schicke({ marke: 'ak-folgenliste', fuerReihe: 7, folgen: [f(4, 40, 2, 'sA'), f(5, 41, 2, 'sA')] }, { adresse: '7' })
   pruefe('Liste der eigenen Reihe (Zahl gegen Text) wird übernommen', r.durchlauf.alleFolgen.length === 2 && r.durchlauf.listeFuer === '7', r.durchlauf)
@@ -114,9 +116,11 @@ async function haupt() {
   pruefe('Liste aus fremder Quelle ändert nichts', r.durchlauf.alleFolgen.length === 3 && r.protokoll.length === 0 && r.herkunft[0] === 'vorher', r)
   r = await schicke({ marke: 'ak-folgenliste', folgen: 'kaputt' }, { adresse: '7' })
   pruefe('keine Liste → leer', r.durchlauf.alleFolgen.length === 0, r.durchlauf)
+}
 
-  /* Adresse gegen Reihe */
-  r = await schicke({ marke: 'ak-folgenliste', folgen: [f(1, 1, 1, 's')] }, { adresse: null, reihe: '9' })
+/* Adresse gegen Reihe */
+async function adresseGegenReihe() {
+  let r = await schicke({ marke: 'ak-folgenliste', folgen: [f(1, 1, 1, 's')] }, { adresse: null, reihe: '9' })
   pruefe('ohne Adresse zählt die gemeinte Reihe', r.durchlauf.listeFuer === '9', r.durchlauf)
   r = await schicke({ marke: 'ak-folgenliste', folgen: [f(1, 1, 1, 's')] }, { adresse: 7, reihe: '9' })
   pruefe('die Adresse schlägt die gemeinte Reihe', r.durchlauf.listeFuer === '7', r.durchlauf)
@@ -127,10 +131,12 @@ async function haupt() {
     r.protokoll.join() === 'angezeigt,stand:null,knopf,knopf',
     r.protokoll,
   )
+}
 
-  /* ak-spuren */
+/* ak-spuren */
+async function spurenStand() {
   const spuren = { marke: 'ak-spuren', spuren: ['de'], reihe: '7', folge: 5, folge_nr: 3, staffel: 2, staffeln: [1, 2], serientitel: 'T', titel: 'X', folgeRoh: 'r', reiheRoh: 'q' }
-  r = await schicke(spuren)
+  let r = await schicke(spuren)
   pruefe('Spuren → Stand (folge_nr schlägt folgeNr)', r.stand.folgeNr === 3 && r.stand.staffel === 2 && r.stand.titel === 'X' && r.stand.reiheRoh === 'q', r.stand)
   pruefe('… und der Knopf wird gezeichnet', r.protokoll.join() === 'spurKnopf', r.protokoll)
   r = await schicke({ marke: 'ak-spuren', spuren: [], folgeNr: 4 })
@@ -141,9 +147,11 @@ async function haupt() {
   pruefe('ohne beides → null', r.stand.folgeNr === null, r.stand)
   r = await schicke(spuren, { quelleOk: false })
   pruefe('Spuren aus fremder Quelle werden nicht übernommen', r.stand.titel === 'vorher' && r.protokoll.length === 0, r)
+}
 
-  /* Netzfund und Rest */
-  r = await schicke({ marke: 'ak-netzfund', url: 'u1' })
+/* Netzfund, Rest und Verdrahtung */
+async function netzfundUndRest() {
+  let r = await schicke({ marke: 'ak-netzfund', url: 'u1' })
   pruefe('Netzfund gesammelt und geschickt', r.funde.length === 1 && r.protokoll.join() === 'fund:u1', r)
   r = await schicke({ marke: 'ak-netzfund', url: 'u2' }, { quelleOk: false })
   pruefe('Netzfund aus fremder Quelle ignoriert', r.funde.length === 0 && r.protokoll.length === 0, r)
@@ -158,7 +166,14 @@ async function haupt() {
     'Manifest lädt netflix-nachricht.js vor melder.js',
     js.includes('netflix-nachricht.js') && js.indexOf('netflix-nachricht.js') < js.indexOf('melder.js'),
   )
+}
 
+async function haupt() {
+  await verlaufUndLauf()
+  await listeAblegen()
+  await adresseGegenReihe()
+  await spurenStand()
+  await netzfundUndRest()
   if (fehler.length) {
     console.log(`\n${fehler.length} Zusicherung(en) verletzt.`)
     process.exit(1)

@@ -7,9 +7,9 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 52 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 54 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 15, Mehrteiler 14.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 14, Mehrteiler 16.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (817)
+### Kandidaten für neue Wege (816)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -73,8 +73,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Vampire Hunter D (732) | Amazon Video | amazon:amzn1.dv.gti.124692a7-6dd2-4f93-b099-a60ffc917fbc | ja |
 | Flüstern des Meeres: Ocean Waves (743) | Amazon Video | amazon:amzn1.dv.gti.7a036d65-02c5-4117-a31a-aed7721fc80b | ja |
 | Hellsing Ultimate OVA (777) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.bfd3170c-4c27-43c7-ad1b-89123accea12 | nein |
-| Detektiv Conan: Der tickende Wolkenkratzer (779) | Crunchyroll | crunchyroll:G4VUQM050 | ja |
-| Detektiv Conan: Das 14. Ziel (780) | Crunchyroll | crunchyroll:GJWU2J7W2 | ja |
+| Detektiv Conan: Der tickende Wolkenkratzer (779) | Crunchyroll | crunchyroll:GD9UV2ZQP | ja |
+| Detektiv Conan: Das 14. Ziel (780) | Crunchyroll | crunchyroll:G50UZENXP | ja |
 | Detektiv Conan: Der Magier des letzten Jahrhunderts (781) | Crunchyroll | crunchyroll:GWDU8PME1 | ja |
 | Ouran High School Host Club (853) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.f33bc868-ccaa-4373-8364-3a5ca6bb5670 | ja |
 | Air Gear (857) | Amazon Prime Video | amazon:amzn1.dv.gti.66c97aeb-db50-4b80-9691-ddbb8ddeed91 | ja |
@@ -94,7 +94,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Pokémon 7: Destiny Deoxys - Der Film (1122) | Amazon Video | amazon:amzn1.dv.gti.9d34254e-c539-46b6-b62e-c5f39a9c5dfb | ja |
 | Welcome to the N.H.K. (1210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b5e19a7f-b2f2-4269-aa84-801b868e1264 | ja |
 | Detektiv Conan: Der Killer in ihren Augen (1363) | Crunchyroll | crunchyroll:GG1U2D54G | ja |
-| Detektiv Conan: Countdown zum Himmel (1364) | Crunchyroll | crunchyroll:GEVUZ83XX | ja |
+| Detektiv Conan: Countdown zum Himmel (1364) | Crunchyroll | crunchyroll:GVWU0PXM3 | ja |
 | Detektiv Conan: Das Phantom der Baker Street (1365) | Crunchyroll | crunchyroll:GZ7UVP3EJ | ja |
 | Detektiv Conan: Die Kreuzung des Labyrinths (1366) | Amazon Video | amazon:amzn1.dv.gti.6b7bd1d2-ddb7-4baa-9087-f9b74a706fc2 | ja |
 | Detektiv Conan: Der Magier mit den Silberschwingen (1367) | Amazon Video | amazon:amzn1.dv.gti.5d885f93-8db5-40b2-8f11-429b5914cb11 | ja |
@@ -193,7 +193,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Coppelion (9479) | Crunchyroll | crunchyroll:G8WUNXDG9 | ja |
 | Coppelion (9479) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.64003626-91da-4425-98d7-0266a3c3451b | ja |
 | Resident Evil: Damnation (9544) | Amazon Video | amazon:amzn1.dv.gti.bca9f6e1-bd47-1678-b717-de78fbeabb5c | ja |
-| K-On! The Movie (9617) | Crunchyroll | crunchyroll:GG1U2EX49 | ja |
 | Puella Magi Madoka Magica (9756) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.377262b6-58b1-436a-9b9f-35fdfaa100e3 | ja |
 | Die Reise nach Agartha (9760) | Amazon Video | amazon:amzn1.dv.gti.e1378c8f-8984-4c02-b790-f39e1cbd5319 | ja |
 | Detektiv Conan: Die 15 Minuten der Stille (9963) | Crunchyroll | crunchyroll:GD9UV2ENK | ja |

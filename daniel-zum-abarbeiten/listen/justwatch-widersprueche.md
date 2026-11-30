@@ -136,14 +136,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Das Dschungelbuch: Die Serie (2569) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8cae65b1-a45d-4204-b89d-4da0103f1aca | ja |
 | Hanni und Nanni (2570) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.5ac0bd34-b6a7-43a9-a3fb-3ee4e0d39a79 | ja |
 | Alice im Wunderland (2572) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.3c42198b-fba4-44fd-bbdb-affbb8314fa7 | ja |
-| Die Abenteuer des kleinen Panda (2611) | Amazon Prime Video | amazon:amzn1.dv.gti.39344d14-c9e5-4500-b27a-95ceb2c368a3 | ja |
+| Die Abenteuer des kleinen Panda Teil 1 (2611) | Amazon Prime Video | amazon:amzn1.dv.gti.39344d14-c9e5-4500-b27a-95ceb2c368a3 | ja |
 | Evangelion Shin Movie: Jo (2759) | Amazon Video | amazon:amzn1.dv.gti.e5518578-d70e-44f1-aca2-1858375be1cc | ja |
 | Sindbad (2825) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.a0f6d8fc-33d7-4fa3-9146-a5d1e0c07453 | ja |
 | Sindbad (2825) | Amazon Video | amazon:amzn1.dv.gti.32a9f6c7-9829-91d4-1d44-a4a046112f94 | ja |
-| Pokémon: Der Aufstieg von Darkrai (2847) | Amazon Video | amazon:amzn1.dv.gti.d0b902ae-1e48-f5b6-ac50-a653d525e472 | ja |
-| Ein Sommer mit Coo (2848) | Amazon Video | amazon:amzn1.dv.gti.96b88c64-94d0-d762-4164-7aa5debf9e11 | nein |
+| Pokémon 10: Der Aufstieg von Darkrai (2847) | Amazon Video | amazon:amzn1.dv.gti.d0b902ae-1e48-f5b6-ac50-a653d525e472 | ja |
+| Kappa no Coo to Natsuyasumi (2848) | Amazon Video | amazon:amzn1.dv.gti.96b88c64-94d0-d762-4164-7aa5debf9e11 | nein |
 | Bleach: The Movie - The Diamond Dust Rebellion (2889) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.40bc14e0-f21f-49a7-b08c-0e7ef808cb78 | nein |
-| Ponyo: Das große Abenteuer am Meer (2890) | Amazon Video | amazon:amzn1.dv.gti.20ad1cae-dfd2-4197-aee4-abc3a3742827 | ja |
+| Ponyo - Das große Abenteuer am Meer (2890) | Amazon Video | amazon:amzn1.dv.gti.20ad1cae-dfd2-4197-aee4-abc3a3742827 | ja |
 | Elysium (2941) | Amazon Video | amazon:amzn1.dv.gti.20bb5572-b2f6-64be-eeed-b794adb37024 | ja |
 | Z wie Zorro (3010) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5a8b96ab-226b-4fbc-abc0-02f63e871a39 | ja |
 | Kickers (3053) | Crunchyroll | crunchyroll:G50UZ2N2X | nein |

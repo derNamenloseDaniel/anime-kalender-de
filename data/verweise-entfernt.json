@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-30T13:47:09.523Z",
+  "stand": "2026-11-30T15:13:13.033Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -505,7 +505,7 @@
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-11-29",
       "entferntAm": "2026-11-30",
-      "letzterWeg": false
+      "letzterWeg": true
     },
     {
       "titleId": 21462,
@@ -773,7 +773,7 @@
     },
     {
       "titleId": 2884,
-      "titel": "AAchi & SSipak",
+      "titel": "Aachi & Ssipak",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/aachi-ssipak",
       "seriesId": "GY8VXXP4Y",
@@ -2324,7 +2324,7 @@
     },
     {
       "titleId": 3342,
-      "titel": "Rin: Daughters of Mnemosyne",
+      "titel": "RIN ~Daughters of Mnemosyne~",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/rin-daughters-of-mnemosyne",
       "seriesId": "GRK52WP96",
@@ -3886,7 +3886,7 @@
     },
     {
       "titleId": 3323,
-      "titel": "Kite Liberator: Angel of Death",
+      "titel": "Kite Liberator",
       "plattform": "crunchyroll",
       "url": "http://www.crunchyroll.com/de/kite-liberator",
       "seriesId": null,
@@ -4898,7 +4898,7 @@
     },
     {
       "titleId": 2589,
-      "titel": "Black Cat: Die Katze entfernt sich",
+      "titel": "Black Cat: The Distant Cat",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/black-cat",
       "seriesId": null,

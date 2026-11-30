@@ -136,7 +136,7 @@ function baueSandkasten({ element, body, gemeldet, takte, uhr }) {
 }
 
 function ladeAmazon(sandkasten) {
-  vm.runInNewContext(readFileSync('extension/titel-bindung.js', 'utf8') + readFileSync('extension/melde-sperre.js', 'utf8') + readFileSync('extension/prime-stand.js', 'utf8') + readFileSync('extension/prime-stand-ziele.js', 'utf8') + readFileSync('extension/prime-durchgang-suche.js', 'utf8') + readFileSync('extension/prime-region.js', 'utf8') + readFileSync('extension/prime-titel-abgleich.js', 'utf8') + readFileSync('extension/prime-meldung-koerper.js', 'utf8') + readFileSync('extension/amazon-knopf-zeichnen.js', 'utf8') + readFileSync('extension/amazon.js', 'utf8'), sandkasten, { filename: 'amazon.js' })
+  vm.runInNewContext(readFileSync('extension/titel-bindung.js', 'utf8') + readFileSync('extension/melde-sperre.js', 'utf8') + readFileSync('extension/prime-stand.js', 'utf8') + readFileSync('extension/prime-stand-ziele.js', 'utf8') + readFileSync('extension/prime-durchgang-suche.js', 'utf8') + readFileSync('extension/prime-region.js', 'utf8') + readFileSync('extension/prime-titel-abgleich.js', 'utf8') + readFileSync('extension/prime-meldung-koerper.js', 'utf8') +readFileSync('extension/prime-seitentitel.js', 'utf8') + readFileSync('extension/amazon-knopf-zeichnen.js', 'utf8') + readFileSync('extension/amazon.js', 'utf8'), sandkasten, { filename: 'amazon.js' })
 }
 
 function antwortSenderFuer(sandkasten) {

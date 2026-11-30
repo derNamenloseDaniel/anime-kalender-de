@@ -5523,87 +5523,35 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
   let letzteSignatur = null
 
-  function dialogFuellen() {
-    if (!dialog) return
-
-    /**
-     * Nur neu bauen, wenn sich wirklich etwas geändert hat.
-     *
-     * Ohne diese Zeile lief `dialogFuellen` zweimal je Sekunde durch, weil sie
-     * am Ende von `uebersichtZeichnen` steht und die im 500-ms-Takt läuft. Das
-     * Suchfeld bekam dabei jedes Mal neu den Fokus (es blinkte), und ein Klick,
-     * der zwischen `mousedown` und `mouseup` in einen Neuaufbau fiel, traf ein
-     * Element, das es nicht mehr gab — Daniel musste Titel mehrfach anklicken
-     * (24.08.2026).
-     */
-    /**
-     * Ein frisch geöffneter Dialog ist leer — der muss immer gefüllt werden.
-     *
-     * Der Wächter allein prüfte nur, ob sich am **Inhalt** etwas geändert hat.
-     * Beim Schließen und Neuöffnen ändert sich daran nichts, also baute er
-     * nichts: „es kommt backdrop aber kein dialog".
-     */
-    const signatur = listenSignatur()
-    if (signatur === letzteSignatur && dialog.querySelector('.ak-kasten')) return
-    letzteSignatur = signatur
-
-    // Was ein Neuaufbau sonst verschluckt: der eingetippte Suchbegriff, die
-    // Scrollposition und die Einstellung „Erledigte zeigen".
+  /** Was ein Neuaufbau sonst verschluckt: der eingetippte Suchbegriff, die Scrollposition, „Erledigte zeigen" und der Fokus. */
+  function dialogZustandMerken() {
     const altesFeld = dialog.querySelector('.ak-suche')
     const altesInhalt = dialog.querySelector('.ak-liste')
-    const merkeSuche = altesFeld ? altesFeld.value : ''
-    const merkeScroll = altesInhalt ? altesInhalt.scrollTop : 0
-    const merkeErledigte = !!dialog.querySelector('.ak-kasten.ak-mit-erledigten')
-    const hatteFokus = altesFeld && document.activeElement === altesFeld
+    return {
+      altesFeld,
+      suche: altesFeld ? altesFeld.value : '',
+      scroll: altesInhalt ? altesInhalt.scrollTop : 0,
+      erledigte: !!dialog.querySelector('.ak-kasten.ak-mit-erledigten'),
+      hatteFokus: altesFeld && document.activeElement === altesFeld,
+    }
+  }
 
-    dialog.textContent = ''
-
-    const kasten = document.createElement('div')
-    kasten.className = 'ak-kasten'
-    dialog.appendChild(kasten)
-
-    const kopf = document.createElement('div')
-    kopf.className = 'ak-kopf'
-    kasten.appendChild(kopf)
-    globalThis.AK_TAGESLIMIT?.hinweisAnhaengen(kasten)
-
-    const titelzeile = document.createElement('strong')
-    const offen = offeneZahl()
-    titelzeile.textContent = globalThis.akPrimeListenKopf(offen, kartenOffen())
-    kopf.appendChild(titelzeile)
-
-    const suche = document.createElement('input')
-    suche.className = 'ak-suche'
-    suche.type = 'search'
-    suche.placeholder = 'Suchen'
-    kopf.appendChild(suche)
-
-    // Erledigtes ist standardmäßig weg — dieselbe Entscheidung wie bei
-    // Netflix, und aus demselben Grund: Bei 300 abgehakten Zeilen findet man
-    // die offenen sonst nicht mehr.
+  /** Erledigtes ist standardmäßig weg (wie bei Netflix): bei 300 abgehakten Zeilen findet man die offenen sonst nicht mehr. */
+  function erledigteUmschalter(kasten) {
     const umschalter = document.createElement('button')
     umschalter.className = 'ak-umschalter'
     umschalter.type = 'button'
     umschalter.textContent = 'Erledigte zeigen'
     umschalterZeigen(umschalter, false)
     umschalter.addEventListener('click', () => umschalterZeigen(umschalter, kasten.classList.toggle('ak-mit-erledigten')))
-    kopf.appendChild(umschalter)
+    return umschalter
+  }
 
-    /**
-     * Die Abhak-Liste wegwerfen — ohne eine einzige Meldung zu verlieren.
-     *
-     * Beides zu trennen ist der Grund, warum das gefahrlos geht: Was gemeldet
-     * wurde, liegt beim Worker und trägt seine eigene Adresse. Hier steht nur,
-     * was **dieser Browser** für erledigt hält.
-     *
-     * Gebraucht wurde das am 24.08.2026: Ein Fehler in `seitenTitel()` hat
-     * Meldungen unter fremden Serien abgelegt („Ragna Crimson" auf einer
-     * Chaika-Seite), und der Knopf zeigte danach überall den Stand des falschen
-     * Titels. Eine kaputte Abhak-Liste lässt sich nicht reparieren — sie sagt
-     * ja nicht, welcher Eintrag falsch ist. Sie lässt sich nur neu aufbauen,
-     * und das kostet Daniel nichts als ein paar Klicks auf Titel, die er ohnehin
-     * schon gemeldet hat.
-     */
+  /**
+   * Die Abhak-Liste wegwerfen, ohne eine Meldung zu verlieren: Was gemeldet wurde, liegt beim Worker; hier steht nur,
+   * was dieser Browser für erledigt hält (24.08.2026: eine kaputte Liste lässt sich nur neu aufbauen).
+   */
+  function zuruecksetzenKnopf() {
     const zuruecksetzen = document.createElement('button')
     zuruecksetzen.className = 'ak-umschalter'
     zuruecksetzen.type = 'button'
@@ -5620,9 +5568,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       uebersichtZeichnen()
       zeichnen()
     })
-    kopf.appendChild(zuruecksetzen)
+    return zuruecksetzen
+  }
 
-    /* Der Durchgang über alle offenen Titel — siehe primeLaufStarten(). */
+  /** Der Durchgang über alle offenen Titel — siehe primeLaufStarten(). */
+  function durchgangKnopf() {
     const durchgang = document.createElement('button')
     const laeuft = Boolean(primeLaufLesen())
     durchgang.className = 'ak-umschalter' + (laeuft ? ' ak-selbst-an' : '')
@@ -5643,332 +5593,267 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       durchgang.textContent = 'nichts offen'
       durchgang.disabled = true
     })
-    kopf.appendChild(durchgang)
+    return durchgang
+  }
 
+  /** Kopf des Kastens: Tageslimit-Hinweis, Titelzeile, Suchfeld und die drei Knöpfe. */
+  function listenKopfBauen(kasten) {
+    const kopf = document.createElement('div')
+    kopf.className = 'ak-kopf'
+    kasten.appendChild(kopf)
+    globalThis.AK_TAGESLIMIT?.hinweisAnhaengen(kasten)
+
+    const titelzeile = document.createElement('strong')
+    const offen = offeneZahl()
+    titelzeile.textContent = globalThis.akPrimeListenKopf(offen, kartenOffen())
+    kopf.appendChild(titelzeile)
+
+    const suche = document.createElement('input')
+    suche.className = 'ak-suche'
+    suche.type = 'search'
+    suche.placeholder = 'Suchen'
+    kopf.appendChild(suche)
+
+    const umschalter = erledigteUmschalter(kasten)
+    kopf.appendChild(umschalter)
+    kopf.appendChild(zuruecksetzenKnopf())
+    kopf.appendChild(durchgangKnopf())
+    return { suche, umschalter }
+  }
+
+  /**
+   * „✕ nicht da": Ich habe nachgesehen, den Titel gibt es bei Prime nicht — dasselbe Ergebnis wie der Knopf auf der
+   * Seite (`befund: 'weg'`), eine Aussage über das Angebot, nicht über unsere Liste (05.09.2026).
+   */
+  function nichtDaKnopf(e) {
+    const nichtDa = document.createElement('button')
+    nichtDa.className = 'ak-umschalter ak-nichtda'
+    nichtDa.type = 'button'
+    nichtDa.textContent = '✕ nicht da'
+    nichtDa.title =
+      'Ich habe nachgesehen: Diesen Titel gibt es bei Prime Video nicht.\n' +
+      'Wird als „nicht verfügbar" gemeldet, der Verweis verschwindet aus dem Bestand.'
+    nichtDa.addEventListener('click', (ev) => {
+      ev.stopPropagation()
+      void nichtBeiPrimeMelden({ suchUrl: e.url, titel: e.titel }, { art: 'liste' }, nichtDa)
+    })
+    return nichtDa
+  }
+
+  /** Text der Fortschrittsmarke: zwei Aussagen („2 von 9 gemeldet" und der lokale Stand), ausgeschrieben statt „2/9". */
+  function fortschrittText(asinEintrag, stand) {
+    const gemeldet = gemeldetKurz(asinEintrag)
+    if (gemeldet) return stand.includes('/') ? `${gemeldet} gemeldet · ${stand.replace('/', ' von ')}` : `${gemeldet} gemeldet`
+    return stand === '✓' ? '✓ gemeldet' : `${stand.replace('/', ' von ')} gemeldet`
+  }
+
+  /**
+   * Fortschritt und Sendezustand einer Zeile. Lokal abgehakt, beim Worker nichts, muss dastehen („nur auf diesem
+   * Rechner", 30.08.2026): die Marke zeigt den lokal gemerkten Befund, die Zeile bleibt, weil keine Meldung liegt.
+   */
+  function fortschrittMarken(asinEintrag, stand, zeile) {
+    const marke = document.createElement('span')
+    const verloren = nichtAngekommen(asinEintrag)
+    marke.className = fertig(asinEintrag) ? 'ak-folge ak-fertig' : 'ak-folge ak-angefasst'
+    marke.textContent = fortschrittText(asinEintrag, stand)
+    // Beim Überfahren steht da, welche Staffeln durch sind.
+    marke.title = staffelUebersicht(asinEintrag)
+    zeile.appendChild(marke)
+    if (verloren) {
+      const sende = document.createElement('span')
+      sende.className = 'ak-folge ak-verloren'
+      sende.textContent = 'nur auf diesem Rechner'
+      sende.title =
+        'Der Befund steht lokal, im Briefkasten liegt dazu nichts. Kurz nach dem Melden ist das normal — bleibt es stehen, ist die Meldung nicht angekommen.'
+      zeile.appendChild(sende)
+    }
+  }
+
+  /** Der Ergebnisbericht des letzten Durchgangs, wenn es einen gibt. */
+  function durchgangEndeZeile(kasten) {
     const ende = primeLaufEndeLesen()
-    if (ende) {
-      const zeile = document.createElement('div')
-      zeile.className = 'ak-hinweis ak-durchgang-ende'
-      zeile.textContent = akPrimeEndeText({ ...ende, suchen: suchOffen().length })
-      kasten.appendChild(zeile)
+    if (!ende) return
+    const zeile = document.createElement('div')
+    zeile.className = 'ak-hinweis ak-durchgang-ende'
+    zeile.textContent = akPrimeEndeText({ ...ende, suchen: suchOffen().length })
+    kasten.appendChild(zeile)
+  }
+
+  /** Eine Titelzeile der Liste: Verweis, „nicht da", Zahl der Einträge, Fortschritt. */
+  function listenZeileBauen(asinEintrag, e, listenIdJetzt) {
+    const zeile = document.createElement('div')
+    zeile.className = 'ak-zeile'
+    if (fertig(asinEintrag)) zeile.classList.add('ak-abgehakt')
+
+    const verweis = document.createElement('a')
+    verweis.className = 'ak-titel'
+    verweis.href = e.url
+    verweis.textContent = e.titel
+    if (asinEintrag === listenIdJetzt) verweis.textContent = `▸ ${e.titel}`
+    if (String(asinEintrag).startsWith('amzn1.dv.gti.')) {
+      verweis.addEventListener('click', () => gtiSprungMerken(asinEintrag))
+    }
+    zeile.appendChild(verweis)
+
+    // Getroffen wird die ganze Zeile, nicht nur der Linktext; der Klick auf den Verweis selbst bleibt unberührt (sonst ginge er doppelt auf).
+    zeile.style.cursor = 'pointer'
+    zeile.addEventListener('click', (ev) => {
+      if (ev.target.closest('a')) return
+      if (ev.target.closest('button')) return
+      verweis.click()
+    })
+    zeile.appendChild(nichtDaKnopf(e))
+
+    // Mehrere Staffeln unter einer Seite sind der Regelfall, nicht die Ausnahme.
+    const offeneNamen = e.eintraege.filter((x) => x.offen)
+    if (offeneNamen.length > 1) {
+      const zusatz = document.createElement('span')
+      zusatz.className = 'ak-folge'
+      zusatz.textContent = `${offeneNamen.length} Einträge`
+      zeile.appendChild(zusatz)
     }
 
-    const inhalt = document.createElement('div')
-    inhalt.className = 'ak-liste'
-    kasten.appendChild(inhalt)
+    // Der Fortschritt gehört sichtbar in die Zeile: „1/5" sagt, dass hier noch vier Staffeln warten.
+    const stand = fortschritt(asinEintrag)
+    if (stand) fortschrittMarken(asinEintrag, stand, zeile)
+    return zeile
+  }
 
-    /**
-     * Offenes zuerst, Erledigtes ans Ende — und der gerade geöffnete Titel
-     * ganz oben, damit erkennbar ist, wo man steht.
-     */
-    const eintraege = Object.entries(liste).sort((a, b) => {
+  /** Offenes zuerst, Erledigtes ans Ende — und der gerade geöffnete Titel ganz oben, damit erkennbar ist, wo man steht. */
+  function listenEintraegeSortiert() {
+    return Object.entries(liste).sort((a, b) => {
       if (a[0] === listenId) return -1
       if (b[0] === listenId) return 1
       const d = Number(fertig(a[0])) - Number(fertig(b[0]))
       return d || a[1].titel.localeCompare(b[1].titel, 'de')
     })
+  }
 
-    for (const [asinEintrag, e] of eintraege) {
-      const zeile = document.createElement('div')
-      zeile.className = 'ak-zeile'
-      if (fertig(asinEintrag)) zeile.classList.add('ak-abgehakt')
+  /**
+   * Suchzeilen: Aussichtsreiches oben, abgehakt unten, wackelig ganz unten (die Reihenfolge von `vorschlaege-anbieter.ts`);
+   * ein wackeliger Vorschlag wird nicht ausgeblendet, er sagt in der Zeile, woran es liegt.
+   */
+  function suchZeilenSortiert(suchZeilen) {
+    return suchZeilen.sort((a, b) => {
+      const d = Number(istGemeldet(a[0])) - Number(istGemeldet(b[0]))
+      if (d) return d
+      const u = Number(Boolean(a[1].unsicher)) - Number(Boolean(b[1].unsicher))
+      if (u) return u
+      return a[1].titel.localeCompare(b[1].titel, 'de')
+    })
+  }
 
-      const verweis = document.createElement('a')
-      verweis.className = 'ak-titel'
-      verweis.href = e.url
-      verweis.textContent = e.titel
-      if (asinEintrag === listenId) verweis.textContent = `▸ ${e.titel}`
-      /* JustWatch-Adresse: Der Auftrag reist über die Weiterleitung mit (siehe `gtiSprung`). */
-      if (String(asinEintrag).startsWith('amzn1.dv.gti.')) {
-        verweis.addEventListener('click', () => gtiSprungMerken(asinEintrag))
-      }
-      zeile.appendChild(verweis)
+  /** Eine Suchzeile: Titel mit Suche nach dem deutschen Begriff, Folgenzahl als Erkennungsmerkmal, „wackelig". */
+  function suchZeileBauen(url, e) {
+    const zeile = document.createElement('div')
+    zeile.className = 'ak-zeile ak-suchzeile'
+    // `.ak-abgehakt` blendet die Zeile aus; `istGemeldet` ist dieselbe Quelle wie der Zähler (02.09.2026).
+    if (istGemeldet(url) || erwartungZu(url)) zeile.classList.add('ak-abgehakt')
 
-      /**
-       * Getroffen wird die ganze Zeile, nicht nur der Linktext.
-       *
-       * Daniel am 24.08.2026: „das klick event in der liste sollte nicht auf
-       * dem linktext liegen sondern auf der zeile". Bei einem kurzen Titel ist
-       * der Streifen daneben breiter als der Text selbst — und ein Klick
-       * dorthin tat bisher nichts.
-       *
-       * Der Klick auf den Verweis selbst bleibt unberührt: Sonst würde er hier
-       * ein zweites Mal ausgelöst und der Titel ginge doppelt auf.
-       */
-      zeile.style.cursor = 'pointer'
-      zeile.addEventListener('click', (ev) => {
-        if (ev.target.closest('a')) return
-        if (ev.target.closest('button')) return
-        verweis.click()
-      })
+    const verweis = document.createElement('a')
+    verweis.className = 'ak-titel'
+    // Die Adresse bleibt der Schlüssel; gesucht wird mit dem deutschen `suchbegriff` ohne Gattungswörter (31.08.2026).
+    verweis.href = e?.suchbegriff
+      ? `https://www.amazon.de/s?k=${encodeURIComponent(e.suchbegriff)}&i=instant-video`
+      : url
+    verweis.textContent = e.titel
+    zeile.appendChild(verweis)
 
-      /*
-        **„Gibt es dort nicht" braucht keinen Umweg über die Seite.**
-
-        Daniel am 05.09.2026: „warum gibt es in der liste kein button für 'nicht
-        auf prime' melden?" — und auf die Rückfrage, was der Knopf bedeuten
-        soll: „Ich hab nachgesehen, gibt's dort nicht."
-
-        Genau das meldet er: `befund: 'weg'` unter der Adresse des Auftrags,
-        also dasselbe Ergebnis wie der Knopf auf der Seite. Die Übernahme macht
-        daraus ein `available: false` und entfernt den Verweis.
-
-        Er steht **nicht** für „der Auftrag ist Unsinn" — dafür gibt es das X am
-        Kasten, das nur weglegt. Der Unterschied ist der zwischen einer Aussage
-        über das Angebot und einer über unsere Liste.
-      */
-      const nichtDa = document.createElement('button')
-      nichtDa.className = 'ak-umschalter ak-nichtda'
-      nichtDa.type = 'button'
-      nichtDa.textContent = '✕ nicht da'
-      nichtDa.title =
-        'Ich habe nachgesehen: Diesen Titel gibt es bei Prime Video nicht.\n' +
-        'Wird als „nicht verfügbar" gemeldet, der Verweis verschwindet aus dem Bestand.'
-      nichtDa.addEventListener('click', (ev) => {
-        ev.stopPropagation()
-        void nichtBeiPrimeMelden({ suchUrl: e.url, titel: e.titel }, { art: 'liste' }, nichtDa)
-      })
-      zeile.appendChild(nichtDa)
-
-      // Was an dieser Adresse hängt: mehrere Staffeln unter einer Seite sind
-      // der Regelfall, nicht die Ausnahme.
-      const offeneNamen = e.eintraege.filter((x) => x.offen)
-      if (offeneNamen.length > 1) {
-        const zusatz = document.createElement('span')
-        zusatz.className = 'ak-folge'
-        zusatz.textContent = `${offeneNamen.length} Einträge`
-        zeile.appendChild(zusatz)
-      }
-      // Der Fortschritt gehört sichtbar in die Zeile: „1/5" sagt, dass hier
-      // noch vier Staffeln warten.
-      const stand = fortschritt(asinEintrag)
-      if (stand) {
-        const marke = document.createElement('span')
-        /**
-         * **Lokal abgehakt, beim Worker nichts — das muss dastehen.**
-         *
-         * Daniel am 30.08.2026: „einträge in der liste sind mit checkmark und x
-         * symbol markiert, was bedeutet es? wenn das bedeutet sie wurden bereits
-         * gemeldet, warum sind sie dann immer noch in der liste?"
-         *
-         * Beides stimmt gleichzeitig: Die Marke zeigt den **lokal gemerkten**
-         * Befund, und die Zeile bleibt stehen, weil beim Worker keine Meldung
-         * liegt. Gemessen am selben Tag: 435 von 582 Prime-Adressen sind dort
-         * angekommen — die acht in der Liste nicht, obwohl alle acht lokal einen
-         * Befund tragen. Die Meldung ist unterwegs verloren gegangen.
-         *
-         * Die Liste hat recht, sie zu zeigen. Sie war nur stumm darüber, warum.
-         */
-        const verloren = nichtAngekommen(asinEintrag)
-        marke.className = fertig(asinEintrag) ? 'ak-folge ak-fertig' : 'ak-folge ak-angefasst'
-        /*
-          **Zwei Aussagen, zwei Marken — sie zusammenzuziehen war der Fehler.**
-
-          In einer Pille liest man sie als eine Aussage. Es sind aber zwei
-          unabhängige Dinge:
-
-              2 von 9 gemeldet     wie weit die Serie durch ist
-              nur auf dem Rechner  ob die Meldung den Worker erreicht hat
-
-          Dazu kam, dass die zweite Angabe verschwindet, sobald die Meldung
-          ankommt — nach ein paar Sekunden. Nebeneinander in derselben Pille
-          sah das aus wie eine wechselnde Beschriftung derselben Sache.
-
-          Ausgeschrieben statt „2/9": Der Bruchstrich sagt nicht, was gezählt
-          wird, und genau danach musste er fragen.
-        */
-        /*
-          **Die Marke nennt, was gemeldet ist — nicht „alle".**
-
-          Daniel am 14.09.2026 an Digimon: „ich hab nur die 54 folgen von staffel
-          1 gemeldet, warum steht da alle gemeldet statt (s1e1-54) gemeldet?"
-          „✓" hieß hier „so viele Staffeln, wie diese Zeile kennt" — bei einer
-          Zeile mit einer Staffel also immer „alle", auch wenn die Reihe weitere
-          hat, die als eigene Titel geführt werden.
-        */
-        const gemeldet = gemeldetKurz(asinEintrag)
-        marke.textContent = gemeldet
-          ? stand.includes('/')
-            ? `${gemeldet} gemeldet · ${stand.replace('/', ' von ')}`
-            : `${gemeldet} gemeldet`
-          : stand === '✓'
-            ? '✓ gemeldet'
-            : `${stand.replace('/', ' von ')} gemeldet`
-        /**
-         * Beim Überfahren steht da, **welche** Staffeln durch sind.
-         *
-         * „12/15" sagt, dass drei fehlen, aber nicht welche — bei fünfzehn
-         * Staffeln bleibt sonst nur, alle noch einmal durchzugehen (Daniel,
-         * 24.08.2026). Die Antwort liegt im Bestand: Jede gemeldete Staffel
-         * steht dort mit ihrem Befund.
-         */
-        marke.title = staffelUebersicht(asinEintrag)
-        zeile.appendChild(marke)
-        /*
-          **Und der Sendezustand als eigene Marke daneben.**
-
-          Daniel am 09.09.2026: „wenn es nur lokal und noch nicht gesendet ist,
-          mach diesen zustand deutlich." Sie steht nur da, solange der
-          Briefkasten die Adresse nicht führt — im Normalfall also für die
-          Sekunden zwischen Klick und Ankunft, und dauerhaft nur dann, wenn die
-          Meldung wirklich unterwegs verlorengegangen ist (30.08.2026: acht
-          Titel lokal abgehakt, im Briefkasten nie angekommen).
-        */
-        if (verloren) {
-          const sende = document.createElement('span')
-          sende.className = 'ak-folge ak-verloren'
-          sende.textContent = 'nur auf diesem Rechner'
-          sende.title =
-            'Der Befund steht lokal, im Briefkasten liegt dazu nichts. Kurz nach dem Melden ist das normal — bleibt es stehen, ist die Meldung nicht angekommen.'
-          zeile.appendChild(sende)
-        }
-      }
-      inhalt.appendChild(zeile)
+    // Die Folgenzahl ist hier kein Fortschritt, sondern das Erkennungsmerkmal: Die Suche nach „Cowboy Bebop" liefert nur den Film.
+    if (e.folgen) {
+      const marke = document.createElement('span')
+      marke.className = 'ak-folge'
+      marke.textContent = `${e.folgen} Folgen`
+      marke.title = 'So viele Folgen führt unser Bestand. Zeigt der Treffer deutlich weniger, ist es ein anderes Werk — meist der Film zur Serie.'
+      zeile.appendChild(marke)
     }
 
-    /**
-     * **Die Suchadressen — dieselbe Liste, eigener Abschnitt.**
-     *
-     * 118 unserer Prime-Verweise sind Suchen statt Titelseiten. Sie standen
-     * bis zum 27.08.2026 in keiner Übersicht: Der Knopf zählte zwei offene
-     * Titelseiten, und nach deren Meldung schrieb er „Prime: alles geprüft",
-     * während 118 Adressen unbearbeitet waren.
-     *
-     * Sie bekommen einen eigenen Abschnitt, weil sie andere Arbeit meinen:
-     * Eine Titelseite liest die Erweiterung selbst; hier muss erst der
-     * richtige Treffer herausgesucht werden. Die Folgenzahl steht in der
-     * Zeile — sie ist das Merkmal, an dem sich die Serie von ihrem Film
-     * unterscheidet.
-     */
-    auswahlAbschnitt(inhalt)
+    // Der Hinweis steht schon hier, nicht erst auf der Suchseite: Hier entscheidet Daniel, was er anfasst.
+    if (e.unsicher) {
+      const marke = document.createElement('span')
+      marke.className = 'ak-folge ak-unsicher'
+      marke.textContent = 'wackelig'
+      marke.title = e.unsicher + ' — der Anbieter gehört vielleicht einem anderen Werk. Findest du hier nichts, ist das die wahrscheinliche Erklärung.'
+      zeile.appendChild(marke)
+    }
+
+    zeile.style.cursor = 'pointer'
+    zeile.addEventListener('click', (ev) => {
+      if (ev.target.closest('a')) return
+      verweis.click()
+    })
+    return zeile
+  }
+
+  /**
+   * Die Suchadressen — dieselbe Liste, eigener Abschnitt: 118 Prime-Verweise sind Suchen statt Titelseiten (bis 27.08.2026
+   * in keiner Übersicht); hier muss erst der richtige Treffer herausgesucht werden.
+   */
+  function suchAbschnittBauen(inhalt) {
     const suchZeilen = Object.entries(suchliste)
-    if (suchZeilen.length) {
-      const trenner = document.createElement('div')
-      trenner.className = 'ak-abschnitt'
-      trenner.textContent = globalThis.akPrimeSuchUeberschrift('Suchen', suchOffen().length, suchZeilen.length)
-      trenner.title = 'Für diese Titel kennt niemand eine Prime-Adresse. Öffne die Suche und kreuze an, welche Karten zum Titel gehören; sie erscheinen dann hier unter „Gewählte Treffer“.'
-      inhalt.appendChild(trenner)
+    if (!suchZeilen.length) return
+    const trenner = document.createElement('div')
+    trenner.className = 'ak-abschnitt'
+    trenner.textContent = globalThis.akPrimeSuchUeberschrift('Suchen', suchOffen().length, suchZeilen.length)
+    trenner.title = 'Für diese Titel kennt niemand eine Prime-Adresse. Öffne die Suche und kreuze an, welche Karten zum Titel gehören; sie erscheinen dann hier unter „Gewählte Treffer“.'
+    inhalt.appendChild(trenner)
 
-      /*
-        **Was aussichtsreich ist, steht oben — abgehakt unten, wackelig ganz unten.**
+    for (const [url, e] of suchZeilenSortiert(suchZeilen)) inhalt.appendChild(suchZeileBauen(url, e))
+  }
 
-        Die Liste war rein alphabetisch, und damit ging genau die Reihenfolge
-        verloren, die `vorschlaege-anbieter.ts` mühsam herstellt: Titel mit
-        belegten deutschen Sprechrollen zuerst, wackelige TMDB-Treffer zuletzt.
-        Wer von oben nach unten arbeitet, soll den Ertrag vorn haben.
-
-        Ein wackeliger Vorschlag wird deshalb **nicht** ausgeblendet — er ist
-        seltener richtig, nicht nie. Er steht nur hinten und sagt in der Zeile,
-        woran es liegt.
-      */
-      for (const [url, e] of suchZeilen.sort((a, b) => {
-        const d = Number(istGemeldet(a[0])) - Number(istGemeldet(b[0]))
-        if (d) return d
-        const u = Number(Boolean(a[1].unsicher)) - Number(Boolean(b[1].unsicher))
-        if (u) return u
-        return a[1].titel.localeCompare(b[1].titel, 'de')
-      })) {
-        const zeile = document.createElement('div')
-        zeile.className = 'ak-zeile ak-suchzeile'
-        /*
-          **Ausgeblendet wird, was wirklich erledigt ist — nicht, was lokal abgehakt wurde.**
-
-          `.ak-abgehakt` blendet die Zeile ganz aus (`display: none`). Sie hing am
-          lokalen Vermerk, und der steht auch dann, wenn erst eine von zwei
-          angekreuzten Ausgaben gemeldet ist: Die Liste zählte "1 von 1 offen"
-          und zeigte nichts (Daniel, 02.09.2026: "wo ist der listeneintrag?").
-
-          `istGemeldet` ist dieselbe Quelle, aus der der Zähler kommt — damit
-          sagen Zahl und Liste dasselbe.
-        */
-        if (istGemeldet(url) || erwartungZu(url)) zeile.classList.add('ak-abgehakt')
-
-        const verweis = document.createElement('a')
-        verweis.className = 'ak-titel'
-        /*
-          **Geöffnet wird der Suchbegriff, gemeldet die Adresse.**
-
-          Die Adresse aus dem Bestand ist der Schlüssel für jede Zuordnung — sie
-          bleibt unverändert. Womit gesucht wird, ist davon unabhängig: Der
-          Listengenerator legt seit dem 31.08.2026 einen `suchbegriff` bei,
-          gebaut aus dem **deutschen** Titel ohne Gattungswörter.
-
-          Daniel: „alle titel sollen im search mit ihrem deutschen titel gesucht
-          werden … die generics sollen aus der search rausgenommen werden."
-          Gemessen trugen 26 von 51 Adressen den englischen Titel, und der
-          findet bei Prime oft nichts.
-        */
-        verweis.href = e?.suchbegriff
-          ? `https://www.amazon.de/s?k=${encodeURIComponent(e.suchbegriff)}&i=instant-video`
-          : url
-        verweis.textContent = e.titel
-        zeile.appendChild(verweis)
-
-        /*
-          Die Folgenzahl ist hier kein Fortschritt, sondern das Erkennungs-
-          merkmal: Eine Suche nach „Cowboy Bebop" liefert bei Prime nur den
-          Film — eine Folge statt sechsundzwanzig.
-        */
-        if (e.folgen) {
-          const marke = document.createElement('span')
-          marke.className = 'ak-folge'
-          marke.textContent = `${e.folgen} Folgen`
-          marke.title = 'So viele Folgen führt unser Bestand. Zeigt der Treffer deutlich weniger, ist es ein anderes Werk — meist der Film zur Serie.'
-          zeile.appendChild(marke)
-        }
-
-        /*
-          **Der Vermerk gehört in die Zeile, nicht erst in den Kasten.**
-
-          Bis 3.91 stand er nur auf der Suchseite — also erst, nachdem Daniel
-          geklickt und gewartet hat. Hier entscheidet er, was er überhaupt
-          anfasst; ein Hinweis danach kommt zu spät.
-        */
-        if (e.unsicher) {
-          const marke = document.createElement('span')
-          marke.className = 'ak-folge ak-unsicher'
-          marke.textContent = 'wackelig'
-          marke.title = e.unsicher + ' — der Anbieter gehört vielleicht einem anderen Werk. Findest du hier nichts, ist das die wahrscheinliche Erklärung.'
-          zeile.appendChild(marke)
-        }
-
-        zeile.style.cursor = 'pointer'
-        zeile.addEventListener('click', (ev) => {
-          if (ev.target.closest('a')) return
-          verweis.click()
-        })
-        inhalt.appendChild(zeile)
-      }
-    }
-
-    const filtern = () => {
+  /** Das Suchfeld blendet Zeilen aus, deren Text den Begriff nicht enthält. */
+  function listenFilter(suche, inhalt) {
+    return () => {
       const q = suche.value.trim().toLowerCase()
       for (const z of inhalt.children) {
         z.style.display = !q || z.textContent.toLowerCase().includes(q) ? '' : 'none'
       }
     }
+  }
+
+  function dialogFuellen() {
+    if (!dialog) return
+
+    // Nur neu bauen, wenn sich etwas geändert hat (sonst blinkt das Suchfeld und ein Klick trifft ein verschwundenes Element, 24.08.2026);
+    // ein frisch geöffneter Dialog ist leer und wird immer gefüllt.
+    const signatur = listenSignatur()
+    if (signatur === letzteSignatur && dialog.querySelector('.ak-kasten')) return
+    letzteSignatur = signatur
+
+    const gemerkt = dialogZustandMerken()
+    dialog.textContent = ''
+
+    const kasten = document.createElement('div')
+    kasten.className = 'ak-kasten'
+    dialog.appendChild(kasten)
+
+    const { suche, umschalter } = listenKopfBauen(kasten)
+    durchgangEndeZeile(kasten)
+
+    const inhalt = document.createElement('div')
+    inhalt.className = 'ak-liste'
+    kasten.appendChild(inhalt)
+
+    for (const [asinEintrag, e] of listenEintraegeSortiert()) inhalt.appendChild(listenZeileBauen(asinEintrag, e, listenId))
+    auswahlAbschnitt(inhalt)
+    suchAbschnittBauen(inhalt)
+
+    const filtern = listenFilter(suche, inhalt)
     suche.addEventListener('input', filtern)
 
-    // Der gemerkte Zustand zurück: Suchbegriff, Filter, Scrollposition,
-    // „Erledigte zeigen". Ein Neuaufbau soll für den Benutzer unsichtbar sein.
-    if (merkeSuche) {
-      suche.value = merkeSuche
+    // Der gemerkte Zustand zurück: ein Neuaufbau soll für den Benutzer unsichtbar sein.
+    if (gemerkt.suche) {
+      suche.value = gemerkt.suche
       filtern()
     }
-    if (merkeErledigte) {
+    if (gemerkt.erledigte) {
       kasten.classList.add('ak-mit-erledigten')
       umschalterZeigen(umschalter, true)
     }
-    inhalt.scrollTop = merkeScroll
+    inhalt.scrollTop = gemerkt.scroll
 
-    /**
-     * Der Fokus kommt nur beim **Öffnen** ins Suchfeld — oder zurück, wenn er
-     * vorher schon dort war.
-     *
-     * Bedingungslos gesetzt sprang er zweimal je Sekunde hinein, das Feld
-     * blinkte, und wer gerade woanders klickte, verlor den Klick.
-     */
-    if (!altesFeld || hatteFokus) suche.focus()
+    // Der Fokus kommt nur beim Öffnen ins Suchfeld — oder zurück, wenn er vorher schon dort war.
+    if (!gemerkt.altesFeld || gemerkt.hatteFokus) suche.focus()
   }
 
   /**

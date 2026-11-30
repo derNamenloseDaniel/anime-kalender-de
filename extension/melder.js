@@ -1843,42 +1843,11 @@ async function merkeTot(id) {
 
 async function merkeErledigt(id, staffel, folge) {
   if (!id) return
-  /**
-   * Ein Film hat keine Folgennummer — und braucht auch keine.
-   *
-   * Netflix nennt bei „Castle in the Sky" weder Staffel noch Folge; die Meldung
-   * kam mit beidem leer an und fiel deshalb durch. Das Zeichen „Film" blieb
-   * weiß, obwohl die Auskunft im Briefkasten lag.
-   *
-   * Hat der Titel genau eine offene Staffel mit einer einzigen Folge, ist klar,
-   * was gemeint war.
-   */
   if (!folge) {
-    const offene = (offeneTitel[String(id)]?.staffeln ?? []).filter((x) => x.offen)
-    /**
-     * Bei einem Film zählt nicht, wie viele Folgen wir führen.
-     *
-     * „Flavors of Youth" ist ein Anthologie-Film und steht bei AniList mit drei
-     * Episoden — die Bedingung „höchstens eine Folge" schloss ihn deshalb aus,
-     * und die Meldung blieb ohne Vermerk. Wer einen Film
-     * meldet, meint den Film; eine Auswahl gibt es dort nicht.
-     */
-    /**
-     * Nennt der Anbieter keine Folge, gibt es dort auch keine Auswahl.
-     *
-     * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen —
-     * bei Netflix ist es ein Film. Die Meldung kam ohne
-     * Folgennummer, und die alte Bedingung „nur bei Filmen" verwarf sie: Der
-     * Eintrag blieb weiß, obwohl die Auskunft im Briefkasten lag.
-     *
-     * Bei genau einer offenen Staffel ist trotzdem klar, was gemeint war —
-     * wer keine Folgenauswahl vorfindet, hat gesehen, was es dort gibt. Der
-     * Vermerk ist ohnehin nur eine Gedächtnisstütze; der Befund selbst liegt
-     * beim Worker.
-     */
-    if (offene.length !== 1) return
-    staffel = staffel || offene[0].nr
-    folge = offene[0].erste ?? 1
+    const ziel = akNetflixFilmZiel(offeneTitel[String(id)])
+    if (!ziel) return
+    staffel = staffel || ziel.staffel
+    folge = ziel.folge
   }
   /**
    * Kennt die Liste diese Kennung nicht, war es vielleicht eine andere.
@@ -1902,35 +1871,9 @@ async function merkeErledigt(id, staffel, folge) {
     }
   }
   if (!staffel) {
-    /*
-      **Die Folgennummer sagt selbst, in welche Staffel sie gehört.**
-
-      Bis 4.9.2 verlangte diese Stelle „genau eine offene Staffel" und stieg
-      sonst aus. Bei Death Note (drei Staffeln) blieb Folge 31 deshalb schwarz,
-      obwohl die Meldung angekommen war; bei Black Clover standen 168 gemeldete
-      Folgen mit drei geratenen Staffelnummern im Speicher, und der Kasten zeigte
-      nur ein Drittel als erledigt.
-
-      Die Prüfliste trägt je Staffel, wo ihre Zählung beginnt und wie weit sie
-      reicht — bei durchgezählten Reihen ist das die Antwort, ohne zu raten.
-    */
-    const alle = offeneTitel[String(id)]?.staffeln ?? []
-    /*
-      Nur bei durchgezählten Reihen verrät die Nummer die Staffel. Bei JoJo beginnt jede bei 1 —
-      eine Meldung ohne Staffel aus „Golden Wind" hakte E1–26 in Staffel 1 und E27–39 in
-      „Diamond Is Unbreakable" ab (24.09.2026). Dann lieber gar nicht; der Worker-Stand weiß es.
-    */
-    const treffer = !zaehltDurch(id) ? null : alle.find((x) => {
-      const von = x.erste ?? 1
-      return folge >= von && folge < von + (x.folgen ?? 0)
-    })
-    if (treffer) {
-      staffel = treffer.nr
-    } else {
-      const offene = alle.filter((x) => x.offen)
-      if (offene.length !== 1) return
-      staffel = offene[0].nr
-    }
+    const ziel = akNetflixStaffelZurFolge(offeneTitel[String(id)], folge, zaehltDurch(id))
+    if (!ziel) return
+    staffel = ziel.staffel
   }
   const schluessel = String(id)
   const kuerzel = folgenKuerzel(staffel, folge)

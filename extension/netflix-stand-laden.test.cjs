@@ -45,7 +45,14 @@ const hilfe = (opt = {}) => {
 
 void (async () => {
   console.log('Netflix-Stand laden: Teilschritte')
-  let { w, aufrufe } = hilfe()
+  let w
+  let aufrufe
+  const neu = (opt) => {
+    const h = hilfe(opt)
+    w = h.w
+    aufrufe = h.aufrufe
+  }
+  neu()
   let s = ctx.akNetflixStandAusWorker(7, { nummern: ['1', 3] }, w)
   pruefe('Worker-Stand: Nummern als Zahlen, keine Staffelwiederholung', [...s.nummern].join() === '1,3' && s.jeStaffelNeu === false && s.paare.length === 0, [[...s.nummern], s.jeStaffelNeu])
   pruefe('Worker-Stand: ohne geladene Liste gilt die Nummer', [...w.DURCHLAUF.gemeldet].join() === 'v0,v2' && [...w.DURCHLAUF.gemeldeteNummern].join() === '1,3', [...w.DURCHLAUF.gemeldet])
@@ -64,7 +71,7 @@ void (async () => {
   ctx.akNetflixStandAusWorker(7, { nummern: [1] }, w)
   pruefe('Worker-Stand: leere geladene Liste ist keine fehlende (nichts gemeldet)', w.DURCHLAUF.gemeldet.size === 0, [...w.DURCHLAUF.gemeldet])
 
-  ;({ w } = hilfe({ folgen: folgen(1, 2, 1, 2) }))
+  neu({ folgen: folgen(1, 2, 1, 2) })
   s = ctx.akNetflixStandAusWorker(7, { nummern: [], paare: [{ staffel: 2, nummer: 1 }] }, w)
   pruefe('Worker-Stand: doppelte Nummern in der Liste → je Staffel, Paare durchgereicht', s.jeStaffelNeu === true && s.paare.length === 1, s)
   s = ctx.akNetflixStandAusWorker(7, { nummern: [], paare: 'x' }, w)
@@ -73,27 +80,27 @@ void (async () => {
   pruefe('Worker-Stand: Antwort ohne Nummern ergibt leere Menge', s.nummern.size === 0, [...s.nummern])
 
   /* Abhakliste */
-  ;({ w, aufrufe } = hilfe({ erledigt: { 7: ['1e01'], 9: ['x'] }, kuerzel: ['1e02', '1e03'] }))
+  neu({ erledigt: { 7: ['1e01'], 9: ['x'] }, kuerzel: ['1e02', '1e03'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([2, 3]), paare: [], jeStaffelNeu: false }, w)
   pruefe('Abhaken: ergänzt die Kürzel und schreibt den Speicher', w.erledigt[7].join() === '1e01,1e02,1e03' && aufrufe.some((a) => a[0] === 'speichern'), w.erledigt)
   pruefe('Abhaken: fremde Reihen bleiben', w.erledigt[9].join() === 'x', w.erledigt)
   pruefe('Abhaken: Kürzel kommen aus den Staffeln der Prüfliste', aufrufe[0].join() === 'staffelnVon,7,T' && aufrufe[1].join() === 'kuerzel,S,2,3', aufrufe)
 
-  ;({ w, aufrufe } = hilfe({ erledigt: { 7: ['1e01'] }, kuerzel: ['1e01'] }))
+  neu({ erledigt: { 7: ['1e01'] }, kuerzel: ['1e01'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([1]), paare: [], jeStaffelNeu: false }, w)
   pruefe('Abhaken: nichts Neues → kein Schreiben', !aufrufe.some((a) => a[0] === 'speichern'), aufrufe)
 
-  ;({ w, aufrufe } = hilfe({ kuerzel: ['9e99'] }))
+  neu({ kuerzel: ['9e99'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([1, 2]), paare: [{ staffel: 2, nummer: 1 }, { nummer: 5 }], jeStaffelNeu: true }, w)
   pruefe('Abhaken: wiederholte Nummern → Kürzel aus den Paaren (Staffel 1 als Vorgabe, zweistellig)', w.erledigt[7].join() === '2e01,1e05', w.erledigt)
-  ;({ w, aufrufe } = hilfe({ kuerzel: ['1e07'] }))
+  neu({ kuerzel: ['1e07'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([7]), paare: [], jeStaffelNeu: true }, w)
   pruefe('Abhaken: wiederholte Nummern ohne Paare → Suche über die Nummern', w.erledigt[7].join() === '1e07', w.erledigt)
-  ;({ w, aufrufe } = hilfe({ kuerzel: ['1e07'] }))
+  neu({ kuerzel: ['1e07'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([7]), paare: [{ staffel: 2, nummer: 1 }], jeStaffelNeu: false }, w)
   pruefe('Abhaken: Paare bei eindeutigen Nummern werden nicht benutzt', w.erledigt[7].join() === '1e07', w.erledigt)
 
-  ;({ w } = hilfe({ speicherWirft: true, kuerzel: ['1e02'] }))
+  neu({ speicherWirft: true, kuerzel: ['1e02'] })
   await ctx.akNetflixAbhakenAbgleichen(7, { nummern: new Set([2]), paare: [], jeStaffelNeu: false }, w)
   pruefe('Abhaken: ohne Speicher gilt es für diese Sitzung', w.erledigt[7].join() === '1e02')
 

@@ -91,8 +91,10 @@ console.log('liegt-wachphase: eigener Prozess laeufe-aufraeumen --trocken')
   const starte = (d) => {
     fs.rmSync(path.join(werk, 'log.txt'), { force: true })
     fs.writeFileSync(path.join(werk, 'daten.json'), JSON.stringify(d))
+    const schreiblast = path.join(werk, 'schreiblast.json') // frischer Stand, sonst fragt die Wache gh (Kulisse kennt die Abfrage nicht)
+    fs.writeFileSync(schreiblast, JSON.stringify({ zeit: Date.now(), werte: { commits: 0, prs: 0, kommentare: 0, laeufe: 0 } }))
     const env = { ...process.env, ATTRAPPE_LOG: path.join(werk, 'log.txt'), ATTRAPPE_DATEN: path.join(werk, 'daten.json') }
-    return spawnSync(process.execPath, ['--import', vorlader, '--import', pathToFileURL(abruf).href, skript, '--trocken', '--wurzel', werk, '--gesundheit', path.join(werk, 'fehlt.json')], { encoding: 'utf8', env })
+    return spawnSync(process.execPath, ['--import', vorlader, '--import', pathToFileURL(abruf).href, skript, '--trocken', '--wurzel', werk, '--gesundheit', path.join(werk, 'fehlt.json'), '--schreiblast-speicher', schreiblast], { encoding: 'utf8', env })
   }
   const ok = starte(daten)
   pruefe('Kulisse kennt jeden gh-Aufruf der Wachphase', unbekannteGh(daten).length === 0 && !/nicht lesbar: Command failed/.test(ok.stdout), { unbekannt: unbekannteGh(daten), o: ok.stdout })

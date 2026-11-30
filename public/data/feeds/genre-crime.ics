@@ -58,15 +58,14 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:auto-10021751-netflix@2026-11-26@anime-kalender-de
+UID:fool-night-netflix@2026-11-26@anime-kalender-de
 DTSTAMP:20200101T000000Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
-SUMMARY:Fool Night
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nUhrzeit noch nic
- ht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, son
- dern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://anim
- e-kalender.de/t/17705/
+SUMMARY:Fool Night (neu bei Netflix)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nIm Angebot seit 
+ diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit n
+ och nicht bestätigt.\nDetails: https://anime-kalender.de/t/17705/
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
@@ -221,6 +220,20 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
  mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
  t/12/
 CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:banana-fish-netflix@2026-12-10@anime-kalender-de
+DTSTAMP:20200101T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:BANANA FISH (neu bei Netflix) (Synchro offen)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalog\nIm Angebot seit diese
+ m Tag – nicht der Erscheinungstag der deutschen Fassung.\nSynchro offen:
+  Der Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht 
+ bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sonder
+ n aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://anime-k
+ alender.de/t/8868/
+CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-11@anime-kalender-de

@@ -448,15 +448,14 @@ DESCRIPTION:Plattform: Netflix\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
-UID:auto-10021751-netflix@2026-11-26@anime-kalender-de
+UID:fool-night-netflix@2026-11-26@anime-kalender-de
 DTSTAMP:20200101T000000Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
-SUMMARY:Fool Night
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nUhrzeit noch nic
- ht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, son
- dern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://anim
- e-kalender.de/t/17705/
+SUMMARY:Fool Night (neu bei Netflix)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nIm Angebot seit 
+ diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit n
+ och nicht bestätigt.\nDetails: https://anime-kalender.de/t/17705/
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
@@ -1475,10 +1474,8 @@ DTSTAMP:20200101T000000Z
 DTSTART:20261205T160000Z
 DTEND:20261205T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 5/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
- eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
-  oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
- 6920/
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
+ etails: https://anime-kalender.de/t/16920/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
@@ -1818,6 +1815,20 @@ SUMMARY:Angel Beats!
 DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nUhrzeit noch nicht b
  estätigt.\nDetails: https://anime-kalender.de/t/3898/
 CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:banana-fish-netflix@2026-12-10@anime-kalender-de
+DTSTAMP:20200101T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:BANANA FISH (neu bei Netflix) (Synchro offen)
+DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalog\nIm Angebot seit diese
+ m Tag – nicht der Erscheinungstag der deutschen Fassung.\nSynchro offen:
+  Der Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht 
+ bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sonder
+ n aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://anime-k
+ alender.de/t/8868/
+CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-1313-disc@2026-12-10@anime-kalender-de

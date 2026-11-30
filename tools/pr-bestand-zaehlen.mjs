@@ -23,6 +23,12 @@ export function zaehleOderMelde(name, ausgabe, melde = console.log) {
   }
 }
 
+/** Zahl für Meldungen: NaN (Zeile „VERSTÖSSE“ fehlt, meist ein Absturz) heißt „nicht zählbar“, nie „NaN“. */
+export const zahlText = (zahl) => (Number.isNaN(zahl) ? 'nicht zählbar' : String(zahl))
+
+/** Wie `zahlText` mit Wort; bei NaN mit Klartext zur Ursache (Ausgabe der Prüfung steht weiter oben im Log). */
+export const verstoesseText = (zahl) => (Number.isNaN(zahl) ? 'nicht zählbar (Zeile „VERSTÖSSE: <n>“ fehlt, meist ein Absturz der Prüfung)' : `${zahl} Verstöße`)
+
 /** Zerlegt die Ausgabe von `check-logic-alle.mjs` in die Ausgaben je Prüfdatei (eine Kopfzeile `[name i/n] <datei>` leitet jede ein). */
 export function teileListenAusgabe(ausgabe) {
   const teile = new Map()
@@ -62,6 +68,6 @@ export function mitPraefix(text, praefix) {
 
 /** Eine Schlusszeile mit allen roten Prüfungen des PR-Baus (Reihenfolge wie gelaufen), je mit „neu“ oder „geerbt“; `geerbt` leer = alle neu. */
 export function fasseRoteZusammen(prRot, geerbt = []) {
-  const teile = [...prRot].map(([k, z]) => `${k} (${z}) [${geerbt.includes(k) ? 'geerbt' : 'neu'}]`)
+  const teile = [...prRot].map(([k, z]) => `${k} (${zahlText(z)}) [${geerbt.includes(k) ? 'geerbt' : 'neu'}]`)
   return `Rote Bestandsprüfungen insgesamt: ${teile.length} – ${teile.join(', ')}`
 }

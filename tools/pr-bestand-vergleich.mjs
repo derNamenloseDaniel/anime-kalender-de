@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { warnText } from './quarantaene.mjs'
 import { ausgabeDerPruefungen, probeQuarantaene } from './pr-quarantaene-probe.mjs'
-import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, zaehleOderMelde } from './pr-bestand-zaehlen.mjs'
+import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zahlText } from './pr-bestand-zaehlen.mjs'
 
 const LISTE = 'tools/check-bestand-liste.txt'
 /** Kennung für einen roten Listenlauf ohne einzelne Prüfung (Liste unsortiert, Prüfung ändert Dateien): zählt immer als neu. */
@@ -187,7 +187,7 @@ async function vergleiche(wurzel, basisRef) {
     console.log('Bestandsprüfungen: alle grün.')
     return 0
   }
-  const rotText = [...prRot].map(([k, z]) => `${k} (${z})`).join(', ')
+  const rotText = [...prRot].map(([k, z]) => `${k} (${zahlText(z)})`).join(', ')
   console.log(`Rot auf dem PR-Bau (Verstöße): ${rotText}. Gegenprobe auf der Basis ${basisRef} …`)
   const basisRot = await roteDerBasis(wurzel, basisRef, prRot)
   if (basisRot === null) {
@@ -198,7 +198,7 @@ async function vergleiche(wurzel, basisRef) {
   console.log(fasseRoteZusammen(prRot, geerbt))
   for (const k of geerbt) console.log(`::warning::${k} ist schon auf der Basis ${basisRef} rot (${prRot.get(k)} Verstöße, Basis ${basisRot.get(k)}; nicht diesem PR angelastet)`)
   if (neu.length === 0) return 0
-  for (const k of neu) console.log(`${k}: ${prRot.get(k)} Verstöße auf dem PR, ${basisRot.get(k) ?? 'grün'} auf der Basis`)
+  for (const k of neu) console.log(`${k}: ${verstoesseText(prRot.get(k))} auf dem PR, ${basisRot.has(k) ? verstoesseText(basisRot.get(k)) : 'grün'} auf der Basis`)
   const q = await probeQuarantaene(ausgabeDerPruefungen(ausgaben, neu), (liste) => ohneTitelPruefen(wurzel, liste, basisRot))
   if (q.ok) {
     console.log(`::warning::Der Bestandsbau stellt nach dem Merge zurück (Titel-Quarantäne), der Rest des PR geht durch: ${warnText(q.liste)}`)

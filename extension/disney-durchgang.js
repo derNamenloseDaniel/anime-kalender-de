@@ -90,9 +90,8 @@
     })
   }
 
-  /** Die Ablauflogik ohne Browser — `disney-durchgang.test.cjs` spielt sie im Sandkasten. */
-  function durchgang({ speicher, dauer, seitenStart = Infinity, jetzt, offene, oeffne, melde, meldeGebiet = async () => false, ende, zustand = () => ({}), limit = () => null }) {
-    const zurueck = zurueckstellung({ dauer, jetzt })
+  /** Der Lauf im Tab-Speicher: `lesen` liefert nur einen Lauf, der noch keine zwei Stunden alt ist. */
+  function laufSpeicher({ speicher, jetzt }) {
     const lesen = () => {
       try {
         const lauf = JSON.parse(speicher.getItem(LAUF) ?? 'null')
@@ -108,6 +107,27 @@
         /* Ohne Speicher endet der Lauf mit dem nächsten Seitenwechsel. */
       }
     }
+    return { lesen, schreiben }
+  }
+
+  /** Ein Takt: was die Seite über den aktuellen Titel sagt, entscheidet über Rückstellung, Übernahme oder Zeitablauf. */
+  function taktPruefen({ lauf, seitenStart, jetzt, zustand, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken, beenden }) {
+    const seit = jetzt() - lauf.seiteSeit
+    /* Eine Seite, die vor dem Öffnen des Ziels geladen wurde, läuft bis zum Seitenwechsel weiter: ihr Zustand gehört dem Titel davor. */
+    const z = seitenStart >= lauf.seiteSeit ? zustand() : {}
+    /* Disney+ sagt es selbst („nicht in deinem Gebiet verfügbar", Dialog mit „OK"): kein Warten auf die Schonzeit der Startseite. */
+    if (z.gebiet && seit > 1000 && !lauf.meldet) return gebietMelden({ lauf, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken })
+    /* Disney+ leitet einen nicht verfügbaren Titel auf die Startseite um (Dialog „Je nach Standort …"). */
+    if (z.startseite && seit > ANKOMMEN_MS) return nichtDa(lauf, 'nicht verfügbar (Startseite)')
+    /* Eine andere Titelseite heißt: Daniel hat übernommen — der Lauf zieht ihm den Tab nicht weg. */
+    if (z.kennung && z.eintragUrl !== lauf.aktuell && seit > ANKOMMEN_MS) return beenden(lauf, 'von Hand übernommen')
+    if (seit > SEITE_HOECHSTENS_MS) abhaken(lauf, 'kein Ergebnis nach 3 Minuten')
+  }
+
+  /** Die Ablauflogik ohne Browser — `disney-durchgang.test.cjs` spielt sie im Sandkasten. */
+  function durchgang({ speicher, dauer, seitenStart = Infinity, jetzt, offene, oeffne, melde, meldeGebiet = async () => false, ende, zustand = () => ({}), limit = () => null }) {
+    const zurueck = zurueckstellung({ dauer, jetzt })
+    const { lesen, schreiben } = laufSpeicher({ speicher, jetzt })
     function beenden(lauf, grund) {
       const info = endeInfo(lauf, grund, zurueck.uebrige(offene(), lauf.erledigt))
       try {
@@ -163,17 +183,7 @@
       },
       takt() {
         const lauf = lesen()
-        if (!lauf?.aktuell) return
-        const seit = jetzt() - lauf.seiteSeit
-        /* Eine Seite, die vor dem Öffnen des Ziels geladen wurde, läuft bis zum Seitenwechsel weiter: ihr Zustand gehört dem Titel davor. */
-        const z = seitenStart >= lauf.seiteSeit ? zustand() : {}
-        /* Disney+ sagt es selbst („nicht in deinem Gebiet verfügbar", Dialog mit „OK"): kein Warten auf die Schonzeit der Startseite. */
-        if (z.gebiet && seit > 1000 && !lauf.meldet) return gebietMelden({ lauf, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken })
-        /* Disney+ leitet einen nicht verfügbaren Titel auf die Startseite um (Dialog „Je nach Standort …"). */
-        if (z.startseite && seit > ANKOMMEN_MS) return nichtDa(lauf, 'nicht verfügbar (Startseite)')
-        /* Eine andere Titelseite heißt: Daniel hat übernommen — der Lauf zieht ihm den Tab nicht weg. */
-        if (z.kennung && z.eintragUrl !== lauf.aktuell && seit > ANKOMMEN_MS) return beenden(lauf, 'von Hand übernommen')
-        if (seit > SEITE_HOECHSTENS_MS) abhaken(lauf, 'kein Ergebnis nach 3 Minuten')
+        if (lauf?.aktuell) taktPruefen({ lauf, seitenStart, jetzt, zustand, meldeGebiet, lesen, schreiben, zurueck, nichtDa, abhaken, beenden })
       },
     }
   }

@@ -2551,6 +2551,11 @@
       "am": "2026-11-29",
       "vorschlaege": 1
     },
+    "1078245": {
+      "am": "2026-11-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1078246": {
       "am": "2026-11-29",
       "vorschlaege": 0
@@ -2558,6 +2563,10 @@
     "1078302": {
       "am": "2026-11-29",
       "vorschlaege": 2
+    },
+    "1078367": {
+      "am": "2026-11-30",
+      "vorschlaege": 9
     }
   },
   "vorschlaege": [
@@ -3122,7 +3131,8 @@
       "wochentag": null,
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
       ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
@@ -4620,7 +4630,8 @@
         "Uhrzeit widerspricht 18:30 (Artikel 1059541) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
       ],
       "artikelId": "1059480",
       "artikel": "Starttermin von »YAIBA: Samurai Legend« auf ProSieben MAXX",
@@ -6667,7 +6678,8 @@
       "wochentag": null,
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
       ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
@@ -8510,7 +8522,8 @@
       "wochentag": null,
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
       ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
@@ -11572,7 +11585,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Samstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1067953",
       "artikel": "Starttermin der vierten »Pokémon Horizonte«-Staffel auf TOGGO",
       "quelle": "https://www.anime2you.de/news/1067953/pokemon-horizonte-staffel-4-toggo-start/",
@@ -12585,7 +12600,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
       ],
       "artikelId": "1068887",
       "artikel": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
@@ -12934,7 +12950,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1068443",
       "artikel": "Offizielles »Pokémon«-Kissen mit Evoli-Motiven vorgestellt",
       "quelle": "https://www.anime2you.de/news/1068443/pokemon-kissen-mit-evoli-motiven/",
@@ -14666,7 +14684,9 @@
       "folgen": "1324–1370",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1072274",
       "artikel": "Dritte »Pokémon Horizonte«-Staffel erscheint doch noch auf DVD",
       "quelle": "https://www.anime2you.de/news/1072274/dritte-pokemon-horizonte-staffel-auf-dvd/",
@@ -18382,7 +18402,9 @@
       "folgen": null,
       "unsicher": null,
       "wochentag": "Samstag",
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 16:15 (Artikel 1078367) – gegenlesen"
+      ],
       "artikelId": "1077542",
       "artikel": "Neue »Pokémon«-Staffel für 2027 angekündigt + Teaser",
       "quelle": "https://www.anime2you.de/news/1077542/pokemon-neue-staffel-fuer-2027-angekuendigt/",
@@ -19320,6 +19342,201 @@
       "quelle": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
       "veroeffentlicht": "2026-11-29",
       "gelesenAm": "2026-11-29"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 15-19 · Montag bis Freitag um 18:30 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Montag bis Freitag",
+      "folgen": "15-19",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Elainas Reise",
+      "zitat": "Elainas Reise ProSieben MAXX · Folge 1-3 · Freitag ab 22:25 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "1-3",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Akame ga KILL!",
+      "zitat": "Akame ga KILL! ProSieben FUN · Folge 4-5 · Montag ab 20:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:55",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "4-5",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Dororo",
+      "zitat": "Dororo ProSieben FUN · Folge 12-13 · Montag ab 21:45 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "12-13",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Pokémon Horizonte: Wunder in Sicht",
+      "zitat": "Pokémon Horizonte: Wunder in Sicht SUPER RTL · Folge 2 · Samstag um 12:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": "Samstag",
+      "folgen": "2",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Beyblade X",
+      "zitat": "Beyblade X TOGGO plus · Folge 127 · Samstag um 20:40 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:40",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "Samstag",
+      "folgen": "127",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen"
+      ],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Pokémon Meister-Reisen",
+      "zitat": "Pokémon Meister-Reisen TOGGO plus · Ab Dienstag täglich um 21:15 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "Ab Dienstag täglich",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Pokémon Reisen",
+      "zitat": "Pokémon Reisen TOGGO plus · Letzte Episode am Montag um 21:15 Uhr",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Pokémon Horizonte",
+      "zitat": "Pokémon Horizonte SUPER RTL · Letzte Episode am Donnerstag um 16:15 Uhr",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "16:15",
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": "Donnerstag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 12:55 (Artikel 1067953), 12:55 (Artikel 1068443), 12:55 (Artikel 1072274), 12:55 (Artikel 1077542) – gegenlesen"
+      ],
+      "artikelId": "1078367",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
     }
   ]
 }

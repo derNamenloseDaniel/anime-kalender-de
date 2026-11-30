@@ -2626,6 +2626,124 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   /**
+   * **Der Typ trennt, was der Name nicht trennt.**
+   *
+   * Prime nennt an jeder Karte `data-card-entity-type`: „TV Show" oder
+   * „Movie". Film und Serie tragen oft denselben Namen — „Akira", „Ghost in
+   * the Shell", „Fullmetal Alchemist" gibt es als beides. Ohne den Typ
+   * bekäme eine Serie das Urteil ihres Films, und dessen Tonspur ist eine
+   * andere Frage.
+   *
+   * Erwartet wird nach der Folgenzahl aus unserem Bestand: mehr als eine
+   * Folge heißt Serie, genau eine heißt Film. Kennen wir sie nicht, zählt
+   * der Typ nicht mit — dann ist Schweigen besser als eine Regel aus einer
+   * fehlenden Zahl.
+   */
+  function typPasstFuer(auftrag) {
+    const erwartetSerie = auftrag.folgen > 1
+    const erwartetFilm = auftrag.folgen === 1
+    return (t) => {
+      if (!auftrag.folgen) return true
+      const istSerie = /tv|show|serie|season/i.test(t.typ)
+      const istFilm = /movie|film/i.test(t.typ)
+      if (!istSerie && !istFilm) return true
+      return erwartetSerie ? istSerie : erwartetFilm ? istFilm : true
+    }
+  }
+
+  /*
+    **Ein Doppeltitel ist derselbe Titel.**
+    Wir führen „Beyond the Boundary: Kyoukai no Kanata" — englischer Titel,
+    Doppelpunkt, japanischer Titel. Prime führt dieselbe Serie schlicht als
+    „Beyond the Boundary". Der Vergleich auf Gleichheit fand sie nicht,
+    obwohl sie in der Ergebnisliste ganz vorn stand (Daniel, 27.08.2026:
+    „da ist der suchtreffer, warum wird es nicht gefunden?").
+
+    Verglichen wird deshalb auch gegen den Teil vor dem ersten Doppelpunkt —
+    aber nur, wenn der für sich trägt: mindestens zwei Wörter und zehn
+    Zeichen. Sonst würde „Gundam: Iron-Blooded Orphans" jede Karte namens
+    „Gundam" einsammeln, und das ist eine andere Serie.
+  */
+  function kernVorDemDoppelpunkt(titel) {
+    const vorn = titel.split(':')[0].trim()
+    /*
+      Ein Untertitel, der die Staffel nennt, ist kein Untertitel: „Call of the
+      Night: Season 2" auf „Call of the Night" zu kürzen träfe Staffel 1.
+    */
+    const untertitelIstStaffel = staffelImTitel(titel.split(':').slice(1).join(':')) > 1
+    return !untertitelIstStaffel && vorn !== titel.trim() && vorn.split(/\s+/).length >= 2 && titelKern(vorn).length >= 10
+      ? titelKern(vorn)
+      : null
+  }
+
+  /*
+    **Beiwerk vor und hinter dem Titel zählt nicht mit.**
+
+    Prime führt „H.O.T.D. High School of the Dead" und „Highschool of the
+    Dead [dt./OV]" — dieselbe Serie, einmal mit Abkürzung davor, einmal mit
+    Fassungsangabe dahinter. Beide galten nur als „ähnlich" (Daniel,
+    27.08.2026, mit zwei Bildern).
+
+    Weggeschnitten wird deshalb, was erkennbar Beiwerk ist: eine Abkürzung
+    aus Großbuchstaben mit Punkten am Anfang, eine Klammer- oder
+    Fassungsangabe am Ende. Ein bloßes „enthält" wäre zu großzügig —
+    „Naruto" steckt auch in „Naruto Shippuden", und das ist eine andere
+    Serie.
+  */
+  function ohneBeiwerk(t) {
+    return titelKern(
+      (t ?? '')
+        .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
+        /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
+        .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
+        .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
+    )
+  }
+
+  /*
+    **Der Suchbegriff zählt mit, nicht nur unser Anzeigetitel.**
+
+    Wir führen „Captain Tsubasa" mit 52 Folgen; die Suchadresse in unserem
+    Bestand lautet aber `k=Captain Tsubasa (2018)`. Prime nennt die Serie
+    genau so — und der Vergleich gegen den Anzeigetitel fand sie nicht:
+    „captaintsubasa" gegen „captaintsubasa2018".
+
+    Der Begriff ist dabei die **bessere** Auskunft, nicht die schlechtere: Er
+    wurde gezielt gesetzt, weil unser Eintrag die Fassung von 2018 meint und
+    nicht die von 1983 — eine andere Serie mit 128 Folgen. Ein Jahr pauschal
+    wegzuwerfen würde genau diese Unterscheidung zerstören.
+  */
+  function suchBegriffVon(auftrag) {
+    return decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
+  }
+
+  /*
+    Die lockere Form kommt als **weitere** Schreibweise dazu, nicht als
+    Ersatz: Verglichen wird weiterhin zuerst streng, und die Typ- und
+    Staffelprüfung in `beurteileTreffer` gilt unverändert für jeden Treffer.
+  */
+  function gleichNamigeTreffer(auftrag, gefunden, kern) {
+    const kernVorn = kernVorDemDoppelpunkt(auftrag.titel)
+    const begriff = suchBegriffVon(auftrag)
+    const kernBegriff = begriff ? titelKern(begriff) : null
+    const kernLocker = titelKernLocker(auftrag.titel)
+    return gefunden.treffer.filter((t) => {
+      const k = titelKern(t.titel)
+      const roh = ohneBeiwerk(t.titel)
+      const locker = titelKernLocker(t.titel)
+      return (
+        [k, roh, locker].some(
+          (x) => x === kern || x === kernBegriff || (kernVorn !== null && x === kernVorn) || x === kernLocker,
+        ) ||
+        /* Ein Reihenname mitten im Titel — „Arpeggio of Blue Steel - Ars Nova - Cadenza". */
+        wortFolgePasst(auftrag.titel, t.titel) ||
+        globalThis.akPrimeKopfPasst(auftrag.titel, t.titel, titelKern, gefunden.treffer.map((x) => x.titel)) ||
+        (begriff ? wortFolgePasst(begriff, t.titel) : false)
+      )
+    })
+  }
+
+  /**
    * Wie gut passt die Trefferliste zu dem, was wir suchen?
    *
    * Drei Ausgänge, und der mittlere ist der heikle:
@@ -2648,110 +2766,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function beurteileTreffer(auftrag, gefunden) {
     const kern = titelKern(auftrag.titel)
     if (!kern) return { art: 'unklar' }
-    /**
-     * **Der Typ trennt, was der Name nicht trennt.**
-     *
-     * Prime nennt an jeder Karte `data-card-entity-type`: „TV Show" oder
-     * „Movie". Film und Serie tragen oft denselben Namen — „Akira", „Ghost in
-     * the Shell", „Fullmetal Alchemist" gibt es als beides. Ohne den Typ
-     * bekäme eine Serie das Urteil ihres Films, und dessen Tonspur ist eine
-     * andere Frage.
-     *
-     * Erwartet wird nach der Folgenzahl aus unserem Bestand: mehr als eine
-     * Folge heißt Serie, genau eine heißt Film. Kennen wir sie nicht, zählt
-     * der Typ nicht mit — dann ist Schweigen besser als eine Regel aus einer
-     * fehlenden Zahl.
-     */
-    const erwartetSerie = auftrag.folgen > 1
-    const erwartetFilm = auftrag.folgen === 1
-    const typPasst = (t) => {
-      if (!auftrag.folgen) return true
-      const istSerie = /tv|show|serie|season/i.test(t.typ)
-      const istFilm = /movie|film/i.test(t.typ)
-      if (!istSerie && !istFilm) return true
-      return erwartetSerie ? istSerie : erwartetFilm ? istFilm : true
-    }
+    const typPasst = typPasstFuer(auftrag)
+    const gleichNamig = gleichNamigeTreffer(auftrag, gefunden, kern)
 
-    /*
-      **Ein Doppeltitel ist derselbe Titel.**
-      Wir führen „Beyond the Boundary: Kyoukai no Kanata" — englischer Titel,
-      Doppelpunkt, japanischer Titel. Prime führt dieselbe Serie schlicht als
-      „Beyond the Boundary". Der Vergleich auf Gleichheit fand sie nicht,
-      obwohl sie in der Ergebnisliste ganz vorn stand (Daniel, 27.08.2026:
-      „da ist der suchtreffer, warum wird es nicht gefunden?").
-
-      Verglichen wird deshalb auch gegen den Teil vor dem ersten Doppelpunkt —
-      aber nur, wenn der für sich trägt: mindestens zwei Wörter und zehn
-      Zeichen. Sonst würde „Gundam: Iron-Blooded Orphans" jede Karte namens
-      „Gundam" einsammeln, und das ist eine andere Serie.
-    */
-    const vorn = auftrag.titel.split(':')[0].trim()
-    /*
-      Ein Untertitel, der die Staffel nennt, ist kein Untertitel: „Call of the
-      Night: Season 2" auf „Call of the Night" zu kürzen träfe Staffel 1.
-    */
-    const untertitelIstStaffel = staffelImTitel(auftrag.titel.split(':').slice(1).join(':')) > 1
-    const kernVorn =
-      !untertitelIstStaffel && vorn !== auftrag.titel.trim() && vorn.split(/\s+/).length >= 2 && titelKern(vorn).length >= 10
-        ? titelKern(vorn)
-        : null
-    /*
-      **Der Suchbegriff zählt mit, nicht nur unser Anzeigetitel.**
-
-      Wir führen „Captain Tsubasa" mit 52 Folgen; die Suchadresse in unserem
-      Bestand lautet aber `k=Captain Tsubasa (2018)`. Prime nennt die Serie
-      genau so — und der Vergleich gegen den Anzeigetitel fand sie nicht:
-      „captaintsubasa" gegen „captaintsubasa2018".
-
-      Der Begriff ist dabei die **bessere** Auskunft, nicht die schlechtere: Er
-      wurde gezielt gesetzt, weil unser Eintrag die Fassung von 2018 meint und
-      nicht die von 1983 — eine andere Serie mit 128 Folgen. Ein Jahr pauschal
-      wegzuwerfen würde genau diese Unterscheidung zerstören.
-    */
-    const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
-    const kernBegriff = begriff ? titelKern(begriff) : null
-    /*
-      **Beiwerk vor und hinter dem Titel zählt nicht mit.**
-
-      Prime führt „H.O.T.D. High School of the Dead" und „Highschool of the
-      Dead [dt./OV]" — dieselbe Serie, einmal mit Abkürzung davor, einmal mit
-      Fassungsangabe dahinter. Beide galten nur als „ähnlich" (Daniel,
-      27.08.2026, mit zwei Bildern).
-
-      Weggeschnitten wird deshalb, was erkennbar Beiwerk ist: eine Abkürzung
-      aus Großbuchstaben mit Punkten am Anfang, eine Klammer- oder
-      Fassungsangabe am Ende. Ein bloßes „enthält" wäre zu großzügig —
-      „Naruto" steckt auch in „Naruto Shippuden", und das ist eine andere
-      Serie.
-    */
-    const ohneBeiwerk = (t) =>
-      titelKern(
-        (t ?? '')
-          .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
-          /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
-          .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
-          .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
-      )
-    /*
-      Die lockere Form kommt als **weitere** Schreibweise dazu, nicht als
-      Ersatz: Verglichen wird weiterhin zuerst streng, und die Typ- und
-      Staffelprüfung darunter gilt unverändert für jeden Treffer.
-    */
-    const kernLocker = titelKernLocker(auftrag.titel)
-    const gleichNamig = gefunden.treffer.filter((t) => {
-      const k = titelKern(t.titel)
-      const roh = ohneBeiwerk(t.titel)
-      const locker = titelKernLocker(t.titel)
-      return (
-        [k, roh, locker].some(
-          (x) => x === kern || x === kernBegriff || (kernVorn !== null && x === kernVorn) || x === kernLocker,
-        ) ||
-        /* Ein Reihenname mitten im Titel — „Arpeggio of Blue Steel - Ars Nova - Cadenza". */
-        wortFolgePasst(auftrag.titel, t.titel) ||
-        globalThis.akPrimeKopfPasst(auftrag.titel, t.titel, titelKern, gefunden.treffer.map((x) => x.titel)) ||
-        (begriff ? wortFolgePasst(begriff, t.titel) : false)
-      )
-    })
     /*
       **Und die Staffel muss dieselbe sein.**
 
@@ -5929,33 +5946,165 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   } catch {
     /* Ohne Nachrichtenweg (Sandkasten) bleibt es beim ersten Schnappschuss. */
   }
+  /**
+   * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
+   *
+   * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
+   * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
+   * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
+   * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
+   * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
+   * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
+   * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
+   *
+   * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
+   * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
+   *
+   * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
+   * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
+   * und eine überholte Antwort ist schlimmer als keine.
+   */
+  function antwortUeberholt(e) {
+    return (
+      typeof e?.data?.fuerAdresse === 'string' &&
+      e.data.fuerAdresse !== location.pathname + location.search
+    )
+  }
+
+  /**
+   * **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
+   *
+   * Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
+   * 27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
+   * beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
+   * den Weg dorthin.
+   */
+  function antwortVermerken(e, jetzigeAdresse) {
+    notiere('antwort', {
+      fuerAdresse: jetzigeAdresse,
+      standAdresse: gesehen?.fuerAdresse ?? null,
+      nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
+      anzahl: (e.data.folgen ?? []).length,
+      ersetzt: Boolean(e.data.ersetzt),
+    })
+  }
+
+  /** Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
+  function angabenDerAltenAdresseVergessen() {
+    gemeldeteSeitenKennung = null
+    gemeldeterSerientitel = null
+    gemeldeteStaffelNummer = null
+    gemeldeterBand = null
+    letzteZahl = -1
+    gemeldeteStaffel = null
+    letzterStand = ''
+    letzterFortschritt = Date.now()
+  }
+
+  /*
+    **Die Adresse entscheidet, nicht ein Flag.**
+
+    Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
+    `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
+    Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
+
+    Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
+    ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
+    Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
+  */
+  function standAnAntwortBinden(e) {
+    const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
+    antwortVermerken(e, jetzigeAdresse)
+    /*
+      **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
+
+      Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
+      Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
+      Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
+      Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
+    */
+    if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+    }
+    if (gesehen.fuerAdresse !== jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+      angabenDerAltenAdresseVergessen()
+    }
+    if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
+    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
+  }
+
+  /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
+  function quelltextNachgeholt(daten) {
+    if (typeof daten.quelltext === 'string' && daten.quelltextFuer === location.pathname) {
+      ersatzQuelltext = { fuerPfad: daten.quelltextFuer, html: daten.quelltext }
+      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
+      htmlGelesenAm = Date.now()
+      notiere('quelltext-nachgeholt', { pfad: daten.quelltextFuer, zeichen: daten.quelltext.length })
+    }
+  }
+
+  /*
+    Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
+    Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
+  */
+  function seiteUebernehmen(s) {
+    if (s.kennung) gemeldeteSeitenKennung = s.kennung
+    if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
+    if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
+    if (s.band) gemeldeterBand = s.band
+    gesehen.seite = s
+  }
+
+  function fundUebernehmen(f) {
+    /*
+      **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
+
+      Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
+      vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
+      Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
+      ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
+      halbe Staffel ein Nein, das keine Quelle deckt.
+    */
+    if (f.verfuegbar === false) {
+      gesehen.gesperrt ??= new Map()
+      gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
+      return
+    }
+    if (Number.isFinite(f.nummer)) {
+      gesehen.nummern.add(f.nummer)
+      /*
+        Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
+        Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
+        gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
+        abzurufen.
+      */
+      /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
+      gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
+      gesehen.metaJeFolge ??= new Map()
+      gesehen.metaJeFolge.set(f.nummer, f)
+    }
+  }
+
+  function folgenUebernehmen(daten) {
+    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
+    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
+    if (Number.isFinite(daten.gesamt)) gesehen.gesamt = daten.gesamt
+    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
+    if (typeof daten.startAdresse === 'string') startAdresse = daten.startAdresse
+    quelltextNachgeholt(daten)
+    if (daten.seite) seiteUebernehmen(daten.seite)
+    // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
+    // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
+    for (const f of daten.funde ?? []) fundUebernehmen(f)
+  }
+
   window.addEventListener('message', (e) => {
     /* Die Antwort eines Durchgangs-Frames beantwortet `primeHoerer()`, schon vor dem Warten auf eine Kennung. */
     if (e?.data?.marke === 'ak-prime-frame') return
-    /**
-     * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
-     *
-     * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
-     * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
-     * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
-     * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
-     * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
-     * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
-     * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
-     *
-     * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
-     * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
-     *
-     * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
-     * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
-     * und eine überholte Antwort ist schlimmer als keine.
-     */
-    if (
-      typeof e?.data?.fuerAdresse === 'string' &&
-      e.data.fuerAdresse !== location.pathname + location.search
-    ) {
-      return
-    }
+    if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
     htmlNeuLesen()
@@ -5980,118 +6129,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      *
      * Zwei Zeilen tiefer stand das Literal die ganze Zeit richtig da.
      */
-    /*
-      **Die Adresse entscheidet, nicht ein Flag.**
-
-      Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
-      `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
-      Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
-
-      Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
-      ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
-      Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
-    */
-    if (e?.data?.marke === 'ak-amazon-folgen') {
-      const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
-      /*
-        **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
-
-        Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
-        27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
-        beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
-        den Weg dorthin.
-      */
-      notiere('antwort', {
-        fuerAdresse: jetzigeAdresse,
-        standAdresse: gesehen?.fuerAdresse ?? null,
-        nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
-        anzahl: (e.data.folgen ?? []).length,
-        ersetzt: Boolean(e.data.ersetzt),
-      })
-      /*
-        **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
-
-        Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
-        Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
-        Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
-        Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
-      */
-      if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-      }
-      if (gesehen.fuerAdresse !== jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-        /* Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
-        gemeldeteSeitenKennung = null
-        gemeldeterSerientitel = null
-        gemeldeteStaffelNummer = null
-        gemeldeterBand = null
-        letzteZahl = -1
-        gemeldeteStaffel = null
-        letzterStand = ''
-        letzterFortschritt = Date.now()
-      }
-      if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
-    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
-    }
+    if (e?.data?.marke === 'ak-amazon-folgen') standAnAntwortBinden(e)
     if (e.source !== window || e.data?.marke !== 'ak-amazon-folgen') return
-    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
-    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
-    if (Number.isFinite(e.data.gesamt)) gesehen.gesamt = e.data.gesamt
-    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
-    if (typeof e.data.startAdresse === 'string') startAdresse = e.data.startAdresse
-    /*
-      Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
-      Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
-    */
-    /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
-    if (typeof e.data.quelltext === 'string' && e.data.quelltextFuer === location.pathname) {
-      ersatzQuelltext = { fuerPfad: e.data.quelltextFuer, html: e.data.quelltext }
-      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
-      htmlGelesenAm = Date.now()
-      notiere('quelltext-nachgeholt', { pfad: e.data.quelltextFuer, zeichen: e.data.quelltext.length })
-    }
-    if (e.data.seite) {
-      const s = e.data.seite
-      if (s.kennung) gemeldeteSeitenKennung = s.kennung
-      if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
-      if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
-      if (s.band) gemeldeterBand = s.band
-      gesehen.seite = s
-    }
-    for (const f of e.data.funde ?? []) {
-      // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
-      // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
-      /*
-        **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
-
-        Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
-        vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
-        Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
-        ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
-        halbe Staffel ein Nein, das keine Quelle deckt.
-      */
-      if (f.verfuegbar === false) {
-        gesehen.gesperrt ??= new Map()
-        gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
-        continue
-      }
-      if (Number.isFinite(f.nummer)) {
-        gesehen.nummern.add(f.nummer)
-        /*
-          Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
-          Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
-          gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
-          abzurufen.
-        */
-        /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
-        gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
-        gesehen.metaJeFolge ??= new Map()
-        gesehen.metaJeFolge.set(f.nummer, f)
-      }
-    }
+    folgenUebernehmen(e.data)
     zeichnen()
   })
 

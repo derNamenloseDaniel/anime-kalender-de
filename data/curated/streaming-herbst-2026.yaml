@@ -518,6 +518,21 @@
     - https://www.anime2you.de/news/1050718/crunchyroll-19-neue-herbst-2026-simulcasts/
     - https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/
 
+# Call of the Night Staffel 2 bei Prime Video, Aniverse-Kanal (Wochenwache 30.11.2026, DD-02): ersetzt die automatische Übernahme aus Anime2You 1065078,
+# die 13 Folgen trug (die Zahl der ersten Staffel). Die Staffel hat 12: AniList 175914 (12), aniSearch-Folgenliste 19121 (12 Einträge) und die gemessene
+# Amazon-Seite B0FDRD62BF („alle 12 Folgen geprüft“, `data/dub-confirmed.yaml`, 20.11.2026). Tag und Kanal bleiben; die Adresse folgt dem Weg des Titels (B0FDRD62BF),
+# die Übernahme trug B0B6PMM1MZ, die `data/verweise-entfernt.json` am 20.11.2026 als Weg dieses Titels entfernt hat.
+- slug: auto-175914-primevideo
+  anilistId: 175914
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0FDRD62BF
+  kanal: Aniverse
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-11-20", episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/
+
 - slug: appraisal-aristocrat-s3-crunchyroll
   anilistId: 185756
   search: "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season"

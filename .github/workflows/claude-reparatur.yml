@@ -79,6 +79,7 @@ jobs:
         run: |
           [[ "$LAUF_ID" =~ ^[0-9]+$ ]] || { echo "::error::lauf_id ist keine Zahl"; exit 1; }
           for _ in $(seq 1 60); do
+            # stumm: ein Abruffehler zählt als „noch nicht beendet“, die Schleife fragt nach 10 s erneut
             status="$(gh run view "$LAUF_ID" --repo "$GITHUB_REPOSITORY" --json status --jq .status || echo unbekannt)"
             [ "$status" = completed ] && exit 0
             sleep 10

@@ -51,7 +51,8 @@ function oeffentlichSeit(repo, sha) {
   try {
     const n = gh(['api', `repos/${repo}/compare/${sha}...main`, '--jq', '[.files[]?.filename | select(startswith("public/"))] | length'])
     return Number(n.trim()) > 0
-  } catch {
+  } catch (e) {
+    console.error(`Vergleich nicht möglich (${String(e.message).split("\n")[0]}), im Zweifel ausliefern`)
     return null
   }
 }
@@ -62,7 +63,8 @@ function bauHatGepusht(repo, lauf) {
     const start = gh(['api', `repos/${repo}/actions/runs/${lauf}`, '--jq', '.run_started_at']).trim()
     const n = gh(['api', `repos/${repo}/commits?since=${encodeURIComponent(start)}&per_page=50`, '--jq', '[.[] | select(.commit.message | startswith("chore(data): Bestand neu gebaut"))] | length'])
     return Number(n.trim()) > 0
-  } catch {
+  } catch (e) {
+    console.error(`Vergleich nicht möglich (${String(e.message).split("\n")[0]}), im Zweifel ausliefern`)
     return null
   }
 }

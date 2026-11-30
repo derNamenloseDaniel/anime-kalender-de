@@ -95,7 +95,7 @@ function BelegDialog({ belege, betreff, zu }: { belege: NewsBeleg[]; betreff?: s
   useSeiteGesperrt(true)
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`Quellen: ${betreff ?? ''}`} className="ak-immer-dunkel fixed inset-0 z-[60] flex flex-col bg-black/90 text-slate-200" onClick={zu}>
-      <div className="shrink-0 border-b border-white/10 bg-slate-900 px-4 pt-2" onClick={(e) => e.stopPropagation()}>
+      <div className="shrink-0 border-b border-white/10 bg-ak-flaeche px-4 pt-2" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-3 text-sm">
           <b className="min-w-0 flex-1 truncate">{belege.length > 1 ? 'Quellen' : 'Quelle'}{betreff ? `: ${betreff}` : ''}</b>
           <button type="button" onClick={zu} className={BTN}>Schließen</button>
@@ -266,7 +266,7 @@ function BelegBild({ url, alt, einpassen, bereit, children }: { url?: string; al
 /** Unsere Messung als Beleg, wo kein Bild möglich ist: was der Anbieter-Katalog an dem Tag zu den Folgen sagte. */
 function Messung({ m }: { m: NonNullable<NewsBeleg['messung']> }) {
   return (
-    <div className="mx-auto max-w-2xl rounded-lg border border-white/10 bg-slate-900 p-4 text-sm text-slate-200" onClick={(e) => e.stopPropagation()}>
+    <div className="mx-auto max-w-2xl rounded-lg border border-white/10 bg-ak-flaeche p-4 text-sm text-slate-200" onClick={(e) => e.stopPropagation()}>
       <p className="mb-2 font-semibold">Unsere Messung vom {datumKurz(m.am)} ({m.quelle})</p>
       <ul className="space-y-1">
         {m.zeilen.map((z) => (

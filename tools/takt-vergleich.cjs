@@ -406,123 +406,128 @@ function markeSetzen(sz) {
   sz.dokument.querySelector('.ak-z-inhalt')?.appendChild(marke)
 }
 
-/* Jedes Szenario: Seite + Handlungen; `mitte`/`weiter`/`spaeter` bekommen die Sitzung. */
-const SZENARIEN = [
-  { name: 'titel in liste', pfad: '/dp/B000TESTAA', takte: 6 },
-  { name: 'titel mit asId-los', pfad: '/dp/B000TESTBB', takte: 6 },
-  { name: 'titel mit kern', pfad: '/dp/B000TESTCC', takte: 6 },
-  { name: 'titel ohne folgenzahl', pfad: '/dp/B000TESTEE', takte: 6 },
-  { name: 'titel nicht in liste, videoseite', pfad: '/dp/B000FREMDX', takte: 6 },
-  { name: 'titel nicht in liste, fremde seite', pfad: '/dp/B000FREMDX', videoSeite: false, takte: 6 },
-  { name: 'gp/video ohne liste', pfad: '/gp/video/detail/B000FREMDX', liste: {}, takte: 6 },
-  { name: 'startseite leere liste', pfad: '/gp/video/storefront', liste: {}, takte: 4 },
-  { name: 'startseite liste', pfad: '/gp/video/storefront', takte: 4 },
-  { name: 'suchseite', pfad: '/s', suche: '?k=Testserie', takte: 6 },
-  { name: 'suchseite ohne seite', pfad: '/s', suche: '?k=Testserie', videoSeite: false, takte: 6 },
-  { name: 'gespeichert', pfad: '/dp/B000TESTAA', gespeichert: { B000TESTAA: Date.now() }, takte: 6 },
-  { name: 'player', pfad: '/dp/B000TESTAA', takte: 4, vorher: (sz) => void 0, mitte: (sz) => {
-    const p = sz.element('div')
-    p.className = 'webPlayerSDKContainer'
-    p.offsetHeight = 500
-    sz.body.appendChild(p)
-  } },
-  { name: 'folgen komplett (Sparmodus)', pfad: '/dp/B000TESTAA', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 5 },
-  { name: 'folgen teilweise, dann Wechsel auf andere Staffel', pfad: '/dp/B000TESTAA', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(5), sz.ort.pathname))
-  }, nach: 3, wechsel: '/dp/B000TESTBB', nachWechsel: 5 },
-  { name: 'folgen komplett, dann Wechsel', pfad: '/dp/B000TESTAA', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 4, wechsel: '/dp/B000TESTCC', nachWechsel: 6 },
-  { name: 'suche, dann Titel', pfad: '/s', suche: '?k=Testserie', takte: 4, wechsel: '/dp/B000TESTAA', nachWechsel: 5 },
-  { name: 'suche, andere suche', pfad: '/s', suche: '?k=Testserie', takte: 4, wechselSuche: '?k=Andere', nachWechsel: 5 },
-  { name: 'titel, dann suche', pfad: '/dp/B000TESTAA', takte: 4, wechsel: '/s', wechselSuche: '?k=Neu', nachWechsel: 5 },
-  { name: 'titel, dann fremder titel', pfad: '/dp/B000TESTAA', takte: 4, wechsel: '/dp/B000FREMDX', nachWechsel: 5 },
-  { name: 'seite verlassen (kein Videoseite)', pfad: '/dp/B000TESTAA', takte: 4, wechsel: '/gp/cart', videoWeg: true, nachWechsel: 4 },
-  { name: 'player dann weg', pfad: '/dp/B000TESTAA', takte: 3, mitte: (sz) => {
-    const p = sz.element('div')
-    p.className = 'webPlayerSDKContainer'
-    p.offsetHeight = 500
-    sz.body.appendChild(p)
-    sz.player = p
-  }, nach: 3, spaeter: (sz) => sz.player.remove(), nachSpaeter: 4 },
-  { name: 'kern leer', pfad: '/dp/B000TESTKK', takte: 5 },
-  { name: 'ohne titel', pfad: '/dp/B000TESTLL', takte: 5 },
-  { name: 'ohne titel 2', pfad: '/dp/B000TESTLL', takte: 5 },
-  { name: 'zählstand wirft (A)', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeFolgenStand = () => {
-      throw new Error('kein Zählstand')
-    }
-  } },
-  { name: 'zählstand wirft (B)', pfad: '/dp/B000TESTBB', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeFolgenStand = () => {
-      throw new Error('kein Zählstand')
-    }
-  } },
-  { name: 'kasten-neu wirft (Titel)', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeKastenNeu = () => {
-      throw new Error('kein Neubau')
-    }
-  }, wechsel: '/dp/B000TESTBB', nachWechsel: 4 },
-  { name: 'kasten-neu wirft (Suche)', pfad: '/s', suche: '?k=Testserie', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeKastenNeu = () => {
-      throw new Error('kein Neubau')
-    }
-  }, wechselSuche: '?k=Zwei', nachWechsel: 4 },
-  { name: 'folgen wachsen (A)', pfad: '/dp/B000TESTAA', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 4, spaeter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 14, funde(12), sz.ort.pathname))
-  }, nachSpaeter: 4 },
-  { name: 'folgen wachsen (B)', pfad: '/dp/B000TESTBB', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 4, spaeter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 14, funde(12), sz.ort.pathname))
-  }, nachSpaeter: 4 },
-  { name: 'gemeldet, Folgen komplett (A)', pfad: '/dp/B000TESTAA', takte: 3, ...GEMELDET, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 8 },
-  { name: 'gemeldet, Folgen komplett (B)', pfad: '/dp/B000TESTBB', takte: 3, ...GEMELDET, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 8 },
-  { name: 'gemeldet, Folgen komplett, Briefkasten spät (A)', pfad: '/dp/B000TESTAA', takte: 3, briefkasten: [], briefkastenNach: 6, ...GEMELDET, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 12, funde(12), sz.ort.pathname))
-  }, nach: 8 },
-  { name: 'Knopf wird versteckt (A)', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeKnopfVersteckt = () => true
-  } },
-  { name: 'Knopf wird versteckt (B)', pfad: '/dp/B000TESTBB', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeKnopfVersteckt = () => true
-  } },
-  { name: 'Versteckt-Auskunft wirft', pfad: '/dp/B000TESTAA', takte: 4, mitte: (sz) => {
-    sz.sk.akPrimeKnopfVersteckt = () => {
-      throw new Error('keine Auskunft')
-    }
-  } },
-  { name: 'Marke steht (A)', pfad: '/dp/B000TESTAA', takte: 4, ...GEMELDET, mitte: (sz) => markeSetzen(sz) },
-  { name: 'Marke steht (B)', pfad: '/dp/B000TESTBB', takte: 4, ...GEMELDET, mitte: (sz) => markeSetzen(sz) },
-  { name: 'kern leer 2', pfad: '/dp/B000TESTKK', takte: 5 },
-  { name: 'folgen komplett, dann Wechsel 2', pfad: '/dp/B000TESTBB', takte: 3, weiter: (sz) => {
-    sz.zeug.hoerer?.(folgenNachricht(sz, 13, funde(13), sz.ort.pathname))
-  }, nach: 4, wechsel: '/dp/B000TESTAA', nachWechsel: 6 },
-  { name: 'gemeldet, Briefkasten spät leer (A)', pfad: '/dp/B000TESTAA', takte: 10, briefkasten: [], briefkastenNach: 3, ...GEMELDET },
-  { name: 'gemeldet, Briefkasten spät leer (B)', pfad: '/dp/B000TESTBB', takte: 10, briefkasten: [], briefkastenNach: 3, ...GEMELDET },
-  { name: 'gemeldet, Briefkasten spät kennt sie (A)', pfad: '/dp/B000TESTAA', takte: 10, briefkasten: ['B000TESTAA'], briefkastenNach: 3, ...GEMELDET },
-  { name: 'gemeldet, Briefkasten spät kennt sie (B)', pfad: '/dp/B000TESTBB', takte: 10, briefkasten: ['B000TESTBB'], briefkastenNach: 3, ...GEMELDET },
-  { name: 'Briefkasten spät, Startseite', pfad: '/gp/video/storefront', takte: 10, briefkasten: [], briefkastenNach: 3 },
-  { name: 'Briefkasten spät, Startseite 2', pfad: '/gp/video/storefront', takte: 10, briefkasten: ['B000TESTAA'], briefkastenNach: 3 },
-  { name: 'gemeldet, Briefkasten stumm (A)', pfad: '/dp/B000TESTAA', takte: 12, ...GEMELDET },
-  { name: 'gemeldet, Briefkasten stumm (B)', pfad: '/dp/B000TESTBB', takte: 12, ...GEMELDET },
-  { name: 'gemeldet, Briefkasten leer (A)', pfad: '/dp/B000TESTAA', takte: 12, briefkasten: [], ...GEMELDET },
-  { name: 'gemeldet, Briefkasten leer (B)', pfad: '/dp/B000TESTBB', takte: 12, briefkasten: [], ...GEMELDET },
-  { name: 'gemeldet, Briefkasten kennt sie (A)', pfad: '/dp/B000TESTAA', takte: 12, briefkasten: ['B000TESTAA'], ...GEMELDET },
-  { name: 'gemeldet, Briefkasten kennt sie (B)', pfad: '/dp/B000TESTBB', takte: 12, briefkasten: ['B000TESTBB'], ...GEMELDET },
-  { name: 'Briefkasten da, nichts gemeldet (A)', pfad: '/dp/B000TESTAA', takte: 10, briefkasten: [] },
-  { name: 'Briefkasten da, nichts gemeldet (B)', pfad: '/dp/B000TESTCC', takte: 10, briefkasten: [] },
-  { name: 'Briefkasten da, Startseite', pfad: '/gp/video/storefront', takte: 10, briefkasten: [] },
-  { name: 'Briefkasten da, Startseite 2', pfad: '/gp/video/storefront', takte: 10, briefkasten: ['B000TESTAA'] },
+/* Handgriffe der Szenarien (`mitte`, `weiter`, `spaeter`): jeder bekommt die Sitzung. */
+const spielerEinsetzen = (sz) => {
+  const p = sz.element('div')
+  p.className = 'webPlayerSDKContainer'
+  p.offsetHeight = 500
+  sz.body.appendChild(p)
+  sz.player = p
+}
+const meldung = (gesamt, anzahl) => (sz) => sz.zeug.hoerer?.(folgenNachricht(sz, gesamt, funde(anzahl), sz.ort.pathname))
+const wirft = (name, text) => (sz) => {
+  sz.sk[name] = () => {
+    throw new Error(text)
+  }
+}
+const HAKEN = {
+  spieler: spielerEinsetzen,
+  spielerWeg: (sz) => sz.player.remove(),
+  voll12: meldung(12, 12),
+  voll13: meldung(13, 13),
+  teil5: meldung(12, 5),
+  waechst14: meldung(14, 12),
+  wirftStand: wirft('akPrimeFolgenStand', 'kein Zählstand'),
+  wirftNeubau: wirft('akPrimeKastenNeu', 'kein Neubau'),
+  wirftVersteckt: wirft('akPrimeKnopfVersteckt', 'keine Auskunft'),
+  versteckt: (sz) => void (sz.sk.akPrimeKnopfVersteckt = () => true),
+  marke: markeSetzen,
+}
+
+/*
+  Ein Szenario je Zeile: `Name|Pfad|Takte|Option Option …`. Zahlen: nach, nachMitte, nachWechsel,
+  nachSpaeter, briefkastenNach; Haken: mitte, weiter, spaeter; Texte: suche, wechsel, wechselSuche;
+  `briefkasten=leer|A,B`, `liste=leer`, `videoSeite=aus`, `videoWeg=ja`, `gemeldet=ja`.
+*/
+const SZENARIEN_ZEILEN = [
+  'titel in liste|/dp/B000TESTAA|6',
+  'titel mit asId-los|/dp/B000TESTBB|6',
+  'titel mit kern|/dp/B000TESTCC|6',
+  'titel ohne folgenzahl|/dp/B000TESTEE|6',
+  'titel nicht in liste, videoseite|/dp/B000FREMDX|6',
+  'titel nicht in liste, fremde seite|/dp/B000FREMDX|6|videoSeite=aus',
+  'gp/video ohne liste|/gp/video/detail/B000FREMDX|6|liste=leer',
+  'startseite leere liste|/gp/video/storefront|4|liste=leer',
+  'startseite liste|/gp/video/storefront|4',
+  'suchseite|/s|6|suche=?k=Testserie',
+  'suchseite ohne seite|/s|6|suche=?k=Testserie videoSeite=aus',
+  'gespeichert|/dp/B000TESTAA|6|gespeichertFest=ja',
+  'player|/dp/B000TESTAA|4|mitte=spieler',
+  'folgen komplett (Sparmodus)|/dp/B000TESTAA|3|weiter=voll12 nach=5',
+  'folgen teilweise, dann Wechsel auf andere Staffel|/dp/B000TESTAA|3|weiter=teil5 nach=3 wechsel=/dp/B000TESTBB nachWechsel=5',
+  'folgen komplett, dann Wechsel|/dp/B000TESTAA|3|weiter=voll12 nach=4 wechsel=/dp/B000TESTCC nachWechsel=6',
+  'folgen komplett, dann Wechsel 2|/dp/B000TESTBB|3|weiter=voll13 nach=4 wechsel=/dp/B000TESTAA nachWechsel=6',
+  'suche, dann Titel|/s|4|suche=?k=Testserie wechsel=/dp/B000TESTAA nachWechsel=5',
+  'suche, andere suche|/s|4|suche=?k=Testserie wechselSuche=?k=Andere nachWechsel=5',
+  'titel, dann suche|/dp/B000TESTAA|4|wechsel=/s wechselSuche=?k=Neu nachWechsel=5',
+  'titel, dann fremder titel|/dp/B000TESTAA|4|wechsel=/dp/B000FREMDX nachWechsel=5',
+  'seite verlassen (keine Videoseite)|/dp/B000TESTAA|4|wechsel=/gp/cart videoWeg=ja nachWechsel=4',
+  'player dann weg|/dp/B000TESTAA|3|mitte=spieler spaeter=spielerWeg nachSpaeter=4',
+  'kern leer|/dp/B000TESTKK|5',
+  'kern leer 2|/dp/B000TESTKK|5',
+  'ohne titel|/dp/B000TESTLL|5',
+  'ohne titel 2|/dp/B000TESTLL|5',
+  'zählstand wirft (A)|/dp/B000TESTAA|4|mitte=wirftStand',
+  'zählstand wirft (B)|/dp/B000TESTBB|4|mitte=wirftStand',
+  'kasten-neu wirft (Titel)|/dp/B000TESTAA|4|mitte=wirftNeubau wechsel=/dp/B000TESTBB nachWechsel=4',
+  'kasten-neu wirft (Suche)|/s|4|suche=?k=Testserie mitte=wirftNeubau wechselSuche=?k=Zwei nachWechsel=4',
+  'folgen wachsen (A)|/dp/B000TESTAA|3|weiter=voll12 nach=4 spaeter=waechst14 nachSpaeter=4',
+  'folgen wachsen (B)|/dp/B000TESTBB|3|weiter=voll12 nach=4 spaeter=waechst14 nachSpaeter=4',
+  'gemeldet, Folgen komplett (A)|/dp/B000TESTAA|3|gemeldet=ja weiter=voll12 nach=8',
+  'gemeldet, Folgen komplett (B)|/dp/B000TESTBB|3|gemeldet=ja weiter=voll12 nach=8',
+  'gemeldet, Folgen komplett, Briefkasten spät (A)|/dp/B000TESTAA|3|gemeldet=ja briefkasten=leer briefkastenNach=6 weiter=voll12 nach=8',
+  'Knopf wird versteckt (A)|/dp/B000TESTAA|4|mitte=versteckt',
+  'Knopf wird versteckt (B)|/dp/B000TESTBB|4|mitte=versteckt',
+  'Versteckt-Auskunft wirft|/dp/B000TESTAA|4|mitte=wirftVersteckt',
+  'Marke steht (A)|/dp/B000TESTAA|4|gemeldet=ja mitte=marke',
+  'Marke steht (B)|/dp/B000TESTBB|4|gemeldet=ja mitte=marke',
+  'gemeldet, Briefkasten spät leer (A)|/dp/B000TESTAA|10|gemeldet=ja briefkasten=leer briefkastenNach=3',
+  'gemeldet, Briefkasten spät leer (B)|/dp/B000TESTBB|10|gemeldet=ja briefkasten=leer briefkastenNach=3',
+  'gemeldet, Briefkasten spät kennt sie (A)|/dp/B000TESTAA|10|gemeldet=ja briefkasten=B000TESTAA briefkastenNach=3',
+  'gemeldet, Briefkasten spät kennt sie (B)|/dp/B000TESTBB|10|gemeldet=ja briefkasten=B000TESTBB briefkastenNach=3',
+  'Briefkasten spät, Startseite|/gp/video/storefront|10|briefkasten=leer briefkastenNach=3',
+  'Briefkasten spät, Startseite 2|/gp/video/storefront|10|briefkasten=B000TESTAA briefkastenNach=3',
+  'gemeldet, Briefkasten stumm (A)|/dp/B000TESTAA|12|gemeldet=ja',
+  'gemeldet, Briefkasten stumm (B)|/dp/B000TESTBB|12|gemeldet=ja',
+  'gemeldet, Briefkasten leer (A)|/dp/B000TESTAA|12|gemeldet=ja briefkasten=leer',
+  'gemeldet, Briefkasten leer (B)|/dp/B000TESTBB|12|gemeldet=ja briefkasten=leer',
+  'gemeldet, Briefkasten kennt sie (A)|/dp/B000TESTAA|12|gemeldet=ja briefkasten=B000TESTAA',
+  'gemeldet, Briefkasten kennt sie (B)|/dp/B000TESTBB|12|gemeldet=ja briefkasten=B000TESTBB',
+  'Briefkasten da, nichts gemeldet (A)|/dp/B000TESTAA|10|briefkasten=leer',
+  'Briefkasten da, nichts gemeldet (B)|/dp/B000TESTCC|10|briefkasten=leer',
+  'Briefkasten da, Startseite|/gp/video/storefront|10|briefkasten=leer',
+  'Briefkasten da, Startseite 2|/gp/video/storefront|10|briefkasten=B000TESTAA',
 ]
+
+const ZAHLEN = ['nach', 'nachMitte', 'nachWechsel', 'nachSpaeter', 'briefkastenNach']
+const HAKEN_SCHLUESSEL = ['mitte', 'weiter', 'spaeter']
+const FESTE_ZEIT = 1_756_080_000_000
+
+/* Ein Wert der Optionszeile als das, was der Treiber erwartet. */
+function optionWert(schluessel, wert) {
+  if (ZAHLEN.includes(schluessel)) return Number(wert)
+  if (HAKEN_SCHLUESSEL.includes(schluessel)) return HAKEN[wert]
+  if (schluessel === 'briefkasten') return wert === 'leer' ? [] : wert.split(',')
+  if (schluessel === 'liste') return {}
+  if (schluessel === 'videoSeite') return false
+  if (schluessel === 'gespeichertFest') return { B000TESTAA: FESTE_ZEIT }
+  return wert === 'ja' ? true : wert
+}
+
+function szenarioAusZeile(zeile) {
+  const [name, pfad, takte, optionen = ''] = zeile.split('|')
+  const sz = { name, pfad, takte: Number(takte) }
+  for (const o of optionen.split(' ').filter(Boolean)) {
+    const [schluessel, ...rest] = o.split('=')
+    const wert = optionWert(schluessel, rest.join('='))
+    if (schluessel === 'gemeldet') Object.assign(sz, GEMELDET)
+    else if (schluessel === 'gespeichertFest') sz.gespeichert = wert
+    else sz[schluessel] = wert
+  }
+  return sz
+}
+
+const SZENARIEN = SZENARIEN_ZEILEN.map(szenarioAusZeile)
 
 async function fahre(amazonPfad, sz) {
   const s = await starte(amazonPfad, { liste: LISTE, ...sz })

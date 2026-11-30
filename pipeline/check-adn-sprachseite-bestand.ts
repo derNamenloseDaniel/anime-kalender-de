@@ -11,7 +11,8 @@ import { ROOT } from './lib/util.ts'
 
 const BEKANNT = ['561', '1208']
 
-const treffer = archiveMitFranzoesischenSeiten(resolve(ROOT, 'data/adn-raw'))
+// `AK_ADN_ARCHIV` lässt den Test einen Fixture-Ordner prüfen, ohne unter `data/` zu schreiben.
+const treffer = archiveMitFranzoesischenSeiten(process.env.AK_ADN_ARCHIV ?? resolve(ROOT, 'data/adn-raw'))
 const { neu, erledigt } = ratscheAdnSprachseite(treffer, BEKANNT)
 console.log(`ADN-Archive mit französischer Seite: ${treffer.length} (bekannt ${BEKANNT.length}: ${BEKANNT.join(', ')})`)
 for (const k of neu) console.error(`  ✗ data/adn-raw/${k}.json.gz trägt Videos mit Adresse ohne /de/ (französische Seite) — neu abrufen, nicht übernehmen`)

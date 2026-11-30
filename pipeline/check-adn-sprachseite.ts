@@ -141,17 +141,17 @@ pruefe('--refresh gemischt: Serie als verworfen gezählt', aufgefrischt.ausgabe.
 function waechter(archive: Record<string, unknown[]>) {
   const kulisse = mkdtempSync(join(tmpdir(), 'adn-seite-bestand-'))
   try {
-    const raw = join(kulisse, 'data', 'adn-raw')
-    mkdirSync(raw, { recursive: true })
-    for (const [id, videos] of Object.entries(archive)) writeFileSync(join(raw, `${id}.json.gz`), gzipSync(JSON.stringify({ showId: Number(id), videos })))
-    const l = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-adn-sprachseite-bestand.ts')], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, AK_ROOT: kulisse } })
+    const ordner = join(kulisse, 'archiv')
+    mkdirSync(ordner)
+    for (const [id, videos] of Object.entries(archive)) writeFileSync(join(ordner, `${id}.json.gz`), gzipSync(JSON.stringify({ showId: Number(id), videos })))
+    const l = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-adn-sprachseite-bestand.ts')], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, AK_ADN_ARCHIV: ordner } })
     return { status: l.status, ausgabe: `${l.stdout}${l.stderr}` }
   } finally {
     rmSync(kulisse, { recursive: true, force: true })
   }
 }
 const rot = waechter({ 10: [video(1, DE, ['vde'])], 9999: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
-pruefe('Wächter: unbekanntes französisches Archiv ergibt Exit 1 und nennt es', rot.status === 1 && rot.ausgabe.includes('data/adn-raw/9999.json.gz'), rot)
+pruefe('Wächter: unbekanntes französisches Archiv ergibt Exit 1 und nennt es', rot.status === 1 && rot.ausgabe.includes('9999.json.gz'), rot)
 const gruen = waechter({ 10: [video(1, DE, ['vde'])], 561: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
 pruefe('Wächter: bekanntes französisches Archiv (561) bleibt Exit 0', gruen.status === 0, gruen)
 

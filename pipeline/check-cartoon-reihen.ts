@@ -106,6 +106,12 @@ pruefe('Frischer Bestand: keine Kennung fällig', Object.values(bestand).every((
 pruefe('--alle macht jedes Item offen', offeneItems(bestand, '2026-11-30', true).join() === 'Q1,Q2')
 pruefe('Altes und aussageloses Item sind offen, frische nicht', offeneItems({ ...bestand, 4: altesItem, 5: ohneAussage }, '2026-11-30', false).join() === 'Q3,Q4')
 pruefe('Kennung: fehlender und alter Eintrag fällig, frischer nicht', kennungFaellig(undefined, '2026-11-30', false) && kennungFaellig(altesItem, '2026-11-30', false) && !kennungFaellig(frisch, '2026-11-30', false))
+pruefe('Kennung: --alle macht auch frische Einträge fällig', kennungFaellig(frisch, '2026-11-30', true) && kennungFaellig(ohneItem, '2026-11-30', true))
+pruefe('Item ohne `rel` ist offen, auch mit frischem Stempel', offeneItems({ 1: { qid: 'Q5', geholtAm: '2026-11-29', aussagenAm: '2026-11-29' } as ReihenEintrag }, '2026-11-30', false).join() === 'Q5')
+pruefe('Item mit `rel` ohne Aussagen-Stempel ist offen', offeneItems({ 1: { qid: 'Q6', geholtAm: '2026-11-29', rel: {} } as ReihenEintrag }, '2026-11-30', false).join() === 'Q6')
+pruefe('Item mit `rel` und Stempel genau an der Grenze (30 Tage) ist nicht offen, einen Tag früher offen',
+  offeneItems({ 1: { ...frisch, aussagenAm: '2026-10-31' } }, '2026-11-30', false).length === 0
+  && offeneItems({ 1: { ...frisch, aussagenAm: '2026-10-30' } }, '2026-11-30', false).join() === 'Q1')
 pruefe('Kennung: Grenze 30 Tage genau', !kennungFaellig({ qid: null, geholtAm: '2026-10-31' }, '2026-11-30', false) && kennungFaellig({ qid: null, geholtAm: '2026-10-30' }, '2026-11-30', false))
 
 if (fehler) {

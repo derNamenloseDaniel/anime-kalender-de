@@ -148,6 +148,8 @@ export default [
         akNetflixBericht: 'readonly',
         akNetflixVollMelden: 'readonly',
         akNetflixRandNotiz: 'readonly',
+        akNetflixRandMeldung: 'readonly',
+        akNetflixRandVerbuchen: 'readonly',
         akNetflixStaffelNr: 'readonly',
         akNetflixStaffelEintraege: 'readonly',
         akNetflixRohStaffel: 'readonly',

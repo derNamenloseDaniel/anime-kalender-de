@@ -33,6 +33,7 @@ function globaleLaden(k) {
   vm.runInContext(lies('prime-such-bruecke.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
   vm.runInContext(lies('prime-meldung-koerper.js'), k)
+  vm.runInContext(lies('prime-seitentitel.js'), k)
 }
 
 /** Erste Seite: der Klick auf „melden“, Antwort des Workers ist ok. Der Speicher bleibt in `speicher`. */

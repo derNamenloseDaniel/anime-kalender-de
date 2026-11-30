@@ -80,6 +80,22 @@ export function literalDekodieren(roh: string): string {
   }
 }
 
+const MASKIERT = /\\u[0-9a-fA-F]{4}/
+
+/** Heilt Einträge, die vor der Dekodierung (#5419) maskiert gespeichert wurden und nie wieder von der Seite kommen (120 Tage im Bestand); liefert die Zahl geheilter Einträge. */
+export function bestandEntmaskieren(bestand: Record<string, { titel: string; folge?: string }>): number {
+  let geheilt = 0
+  for (const s of Object.values(bestand)) {
+    const titel = MASKIERT.test(s.titel) ? literalDekodieren(s.titel) : s.titel
+    const folge = s.folge && MASKIERT.test(s.folge) ? literalDekodieren(s.folge) : s.folge
+    if (titel === s.titel && folge === s.folge) continue
+    s.titel = titel
+    if (folge !== undefined) s.folge = folge
+    geheilt++
+  }
+  return geheilt
+}
+
 /** Liest die Sendungen aus der Seite. Reine Funktion — `check-logic.ts` prüft sie. */
 export function sendungenAusSeite(html: string): { start: string; ende: string; titel: string; folge?: string; kennung: string }[] {
   const s = html.replace(/\\"/g, '"')
@@ -454,6 +470,8 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
   }
   log(`tv.de: ${tvdeSeiten} Seiten, ${lauf.tvde} Anime-Sendungen aus dem Bestand.`)
 
+  const geheilt = bestandEntmaskieren(bestand)
+  if (geheilt) log(`${geheilt} maskiert gespeicherte Sendungen dekodiert.`)
   aelteresEntfernen(bestand)
   log(`${neu} neue Anime-Sendungen, ${Object.keys(bestand).length} im Bestand.`)
   if (TROCKEN) return

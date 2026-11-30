@@ -19,6 +19,7 @@ const QUELLEN = [
   'prime-durchgang-suche.js',
   'prime-region.js',
   'prime-meldung-koerper.js',
+  'prime-seitentitel.js',
   'prime-titel-abgleich.js',
   'prime-seiten-lage.js',
   'amazon-knopf-zeichnen.js',

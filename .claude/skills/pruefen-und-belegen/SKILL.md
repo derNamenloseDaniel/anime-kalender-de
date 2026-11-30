@@ -758,6 +758,7 @@ Eine neue Nummer ohne neuen Inhalt ist schlimmer als keine, weil sie das Nachseh
 - **Fehlt ein Schnellweg, wird er zuerst gebaut** — als Werkzeug im Repo, nicht als Wegwerfskript, damit der nächste Fix ihn hat. Vorbild: `tools/cr-termine-vorschau.ts` (anime-kalender-de) rechnet die Widerlegung auf `public/data` neu und vergleicht den Katalog mit den Terminen, ~1,4 s statt ~15 min bis live.
 - **Grenze ehrlich nennen:** Was der Schnellweg nicht abdeckt (dort: Änderungen an `data/curated/` brauchen den Bau), steht im Werkzeug und im PR. Für diesen Teil gilt weiter: den langen Weg nehmen und live nachmessen.
 - **Erst danach eine Zeitansage.** „Bald live“ sagt nur, wer das Endergebnis schon im Schnellweg gesehen hat.
+- **Prüftermin „nach Lauf X“ nennt den Codeweg (Lehre 285, 30.11.2026):** Vorher prüfen, ob ein früherer Lauf denselben Weg schon gefahren ist; nachgezählt wird über den Verlauf je Commit, nicht nur am Termin (bild-fremdsprachig: −150 kamen schon 29.11. 01:33, der Wochenlauf 30.11. brachte nichts).
 
 ## Messen kommt vor dem ersten Versuch, nicht erst nach dem zweiten
 

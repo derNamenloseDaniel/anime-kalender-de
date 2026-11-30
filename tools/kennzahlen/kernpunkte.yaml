@@ -187,3 +187,19 @@
     - 'Favoriten gelöscht (242): ein wiederverwendeter Speicherschlüssel ließ den neuen Abgleich Titel entfernen; Hotfix 4763, die Tests liefen nu…'
     - 'Meine Arbeitsweise (228, 232, 235, 236, 243, 244, 246, 247, 249): doppelt gestartete Nachbesserung, rohes gh pr create, Frage auf ungeprüft…'
     - 'Zwei Reverts (Sammler-Stand zurückgenommen): 50dc7544a9 und b76f801cc0 nahmen beide den Sammlerlauf „Sendezeiten gesammelt“ (806f357431, 12…'
+'2026-11-27':
+  geschafft:
+    - 'Synchro und Sprache: OmU nirgends mehr sichtbar, veraltete Synchro-Hinweise weg (5091); kein „Sprache offen“ und kein ≈, wo Deutsch und Fol…'
+    - 'Folgen und Termine: Crunchyroll-Folgen je Staffel (5092); Joyn-Folgen, Takt und Finale aus der TV-Ausstrahlung ohne ≈ (5097); Steel Ball Ru…'
+    - 'Detailseite und Panel: Merken und Teilen als Icon-Knöpfe (5102); Reihe-Gruppen nebeneinander (5112); Panel-Reiter nur bei der Hauptserie, b…'
+    - 'Ein-Satz-Handlung: Lader, Bauphase und Prüfung (5109), alle zwölf Teile mit 2.912 Sätzen (5215), Bestandswächter dafür (5226).'
+    - 'Neue Daten von Hand: Wikipedia-Sprecherliste mit 44 neuen Seiten und 81 zugeordneten Sprecher-Titeln (5158), zweite Tranche (5246), Spreche…'
+    - 'Erweiterung und Kalender: Prime-Pille nimmt Direktlink desselben Kanals (5105), Suchauftrag nur mit Namenstreffern (5096), Prime-Spur begre…'
+    - 'Mängel und Bau: TMDB ohne Serie zählt als „kein Banner“ (5078); Suchfehler getrennt von „kein Treffer“ (5119); AniList-Banner weicht dem TM…'
+    - 'Cloud und Kette: Cloud-Abgabe legt PR, Nachtrag und Stufe-Label selbst an (5098), App-Rechte-Fix samt Wächter (5240); PRs auch in der Cloud…'
+  probleme:
+    - 'Wächter und Prüfer sahen das Falsche: Ableitung lief im Nachtrag auf public/data statt im Bau (5097); Wächter „Erfolg hebt Befund auf“ ohne…'
+    - 'Cloud-Abgaben: cloud-abgabe.yml ging ohne einen Lauf hinter dem Token-Schritt live und verlangte ein Recht, das die Daten-App nicht hat (50…'
+    - 'Merge-Ablauf: Konflikt-Aufträge ließen Prüfer-Auflagen liegen (5165 bis 5169); „keine Checks“ nach Cloud-Nachtrag und abgebrochene Jobs als…'
+    - 'Meine Arbeitsweise: sed mit & im Ersatztext verfälschte Text (zweimal, 5249 und stand.md); befehlsregister beenden traf eigene Monitore; Mu…'
+    - 'Rote Läufe: 35 (Vortag 63), keine Reverts. In der PR-Prüfkette 15 rote Läufe, im Bestandsbau 4, in der Cloud-Abgabe 4 (gh run list --status…'

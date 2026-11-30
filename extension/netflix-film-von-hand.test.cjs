@@ -134,6 +134,7 @@ const BASIS = [
   'netflix-uebernahme.js',
   'netflix-randvoll.js',
   'netflix-seitentreue.js',
+  'netflix-erledigt-ziel.js',
   'netflix-nachricht.js',
   'netflix-staffel.js',
   'netflix-erinnern.js',

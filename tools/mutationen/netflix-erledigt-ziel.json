@@ -1,0 +1,9 @@
+[
+  {"name":"erledigt-ziel: Film ohne Beginn startet bei 0","aenderungen":[{"datei":"extension/netflix-erledigt-ziel.js","suche":"offene[0].erste ?? 1 }","ersetze":"offene[0].erste ?? 0 }"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"erledigt-ziel: Film auch bei mehreren offenen Staffeln","aenderungen":[{"datei":"extension/netflix-erledigt-ziel.js","suche":"if (offene.length !== 1) return null","ersetze":"if (offene.length < 1) return null"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"erledigt-ziel: Bereichsende gehört noch zur Staffel","aenderungen":[{"datei":"extension/netflix-erledigt-ziel.js","suche":"folge < von + (x.folgen ?? 0)","ersetze":"folge <= von + (x.folgen ?? 0)"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"erledigt-ziel: Nummer verrät die Staffel auch ohne Durchzählung","aenderungen":[{"datei":"extension/netflix-erledigt-ziel.js","suche":"const treffer = !durchgezaehlt ? null","ersetze":"const treffer = false ? null"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"erledigt-ziel: Rückfall nimmt auch bei mehreren offenen die erste","aenderungen":[{"datei":"extension/netflix-erledigt-ziel.js","suche":"return offene.length === 1 ? { staffel: offene[0].nr } : null","ersetze":"return offene.length >= 1 ? { staffel: offene[0].nr } : null"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"melder: gegebene Staffel wird überschrieben","aenderungen":[{"datei":"extension/melder.js","suche":"    staffel = staffel || ziel.staffel","ersetze":"    staffel = ziel.staffel"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]},
+  {"name":"melder: Durchzählung immer an","aenderungen":[{"datei":"extension/melder.js","suche":"folge, zaehltDurch(id))","ersetze":"folge, true)"}],"tests":["node extension/netflix-erledigt-ziel.test.cjs"]}
+]

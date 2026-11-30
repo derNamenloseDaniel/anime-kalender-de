@@ -357,7 +357,7 @@ function schluss() {
     pruefe('„Alle Staffeln": nur die offenen Staffeln laufen, nacheinander', kontext.gelaufen.join() === 'a,c', kontext.gelaufen)
     pruefe('… gezählt 2 je offene Staffel', kontext.stand[0] === 4, kontext.stand)
     pruefe('… und danach ist der Mehrfachlauf wieder aus', kontext.DURCHLAUF.mehrfach === null)
-    const knopf = schneide('durchlaufKnopfZeigen')
+    const knopf = schneide('alleStaffelnKnopfZeigen')
     pruefe('der Knopf beschriftet „Alle Staffeln" mit 2 × offene Staffeln', /Alle Staffeln · ▶ \$\{offen \* 2\} Folgen prüfen/.test(knopf))
     pruefe('der Klick startet in dieser Ansicht alle Staffeln', /if \(alleStaffelnAnsicht\(\)\) \{\s*void alleStaffelnPruefen\(\)/.test(quelle))
   }

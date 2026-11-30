@@ -376,9 +376,10 @@ function anbieterDerMeldung(v: Vorschlag): string | undefined {
   return v.platforms?.find((p) => p !== 'disc' && p !== 'kino')
 }
 
-function artDerMeldung(v: Vorschlag, platform: string, treffer: Title): ReleaseType {
-  if (v.category === 'kino' || treffer.format === 'MOVIE') return 'movie'
-  return v.category === 'disc' || platform === 'disc' ? 'disc' : 'batch'
+export function artDerMeldung(v: Vorschlag, platform: string, treffer: Title): ReleaseType {
+  /* Disc zuerst: eine Film-Disc ist ein Handelstermin, kein Film-Start (sonst landet sie im Kalender in der Stream-Reihe). */
+  if (v.category === 'disc' || platform === 'disc') return 'disc'
+  return v.category === 'kino' || treffer.format === 'MOVIE' ? 'movie' : 'batch'
 }
 
 /**

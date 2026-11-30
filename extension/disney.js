@@ -475,6 +475,95 @@
     kopf.appendChild(knopf)
   }
 
+  function dialogUebernahmeHinweis(kopf) {
+    /* Wann das Gemeldete hier wieder verschwindet. */
+    if ([...briefkasten.values()].some((n) => n.length >= 0) && briefkasten.size) {
+      const lauf = document.createElement('span')
+      lauf.style.cssText = 'font-size:11px;opacity:.65;margin-left:auto;white-space:nowrap'
+      lauf.textContent = `Übernahme ab ${uhrzeit(naechsteUebernahme())}`
+      lauf.title =
+        'Der stündliche Datenlauf holt die Meldungen ab und schreibt sie in den Kalender. Danach sind die grünen Bereiche hier weg.'
+      kopf.appendChild(lauf)
+    }
+  }
+
+  function dialogUmschalter(kopf, erledigte) {
+    /* Gemeldetes ist standardmäßig ausgeblendet, wie bei Netflix. */
+    if (erledigte.length) {
+      const umschalter = document.createElement('button')
+      umschalter.type = 'button'
+      umschalter.style.cssText =
+        'padding:2px 9px;border-radius:6px;border:1px solid #ffffff33;background:none;' +
+        'color:#fff;font:11px system-ui,sans-serif;cursor:pointer'
+      const beschriften = () => {
+        umschalter.textContent = zeigeErledigte
+          ? `${erledigte.length} gemeldet ausblenden`
+          : `${erledigte.length} gemeldet zeigen`
+      }
+      beschriften()
+      umschalter.onclick = () => {
+        zeigeErledigte = !zeigeErledigte
+        dialogSchliessen()
+        dialogOeffnen()
+      }
+      kopf.appendChild(umschalter)
+    }
+  }
+
+  function dialogZeile(e) {
+    const zeile = document.createElement('div')
+    zeile.style.cssText = 'padding:6px 0;border-top:1px solid #ffffff1a'
+
+    const verweis = document.createElement('a')
+    verweis.href = e.url
+    verweis.textContent = e.titel
+    verweis.style.cssText = 'color:#7dd3fc;text-decoration:none'
+    /* Die Zielseite weiß nach einer Umleitung nicht mehr, welcher Titel gemeint war — der Klick hinterlegt ihn. */
+    verweis.onclick = () => merkeZiel(e.id)
+    zeile.appendChild(verweis)
+
+    const gemeldet = briefkasten.get(e.url) ?? null
+    if (gemeldet?.length) {
+      const gruen = document.createElement('span')
+      gruen.style.cssText = 'margin-left:8px;color:#4ade80'
+      gruen.textContent = nachStaffeln(gemeldet)
+      zeile.appendChild(gruen)
+    } else {
+      /* Ohne Meldung: was unser Bestand erwartet, mit „ca." — Disney+ teilt Staffeln anders ein. */
+      const grau = document.createElement('span')
+      grau.style.cssText = 'margin-left:8px;opacity:.6'
+      const wartet = istErledigt(e)
+      grau.textContent = wartet ? 'gemeldet, wartet auf Übernahme' : globalThis.akDisneyZeilenText(e, zurueckBis(e.url))
+      zeile.appendChild(grau)
+    }
+
+    /* „Nicht da" steht in der Liste: Ein nicht verfügbarer Titel leitet auf die Startseite um (26.08.2026). */
+    const wegKnopf = document.createElement('button')
+    wegKnopf.type = 'button'
+    wegKnopf.textContent = 'nichts da?'
+    wegKnopf.style.cssText =
+      'margin-left:8px;padding:1px 7px;border-radius:6px;border:1px solid #ffffff33;' +
+      'background:none;color:#fca5a5;font:11px system-ui,sans-serif;cursor:pointer'
+    wegKnopf.onclick = async (ev) => {
+      ev.preventDefault()
+      wegKnopf.disabled = true
+      wegKnopf.textContent = '…'
+      const ok = await meldeWeg(e)
+      if (!ok) {
+        wegKnopf.textContent = 'ging nicht'
+        return
+      }
+      /* Die Zeile verschwindet, sobald der Briefkasten die Meldung kennt — deshalb neu holen. */
+      await briefkastenHolen()
+      zeigeUebersicht()
+      dialogSchliessen()
+      dialogOeffnen()
+    }
+    zeile.appendChild(wegKnopf)
+
+    return zeile
+  }
+
   function dialogOeffnen() {
     if (dialog) return dialogSchliessen()
     const alle = offeneEintraege()
@@ -498,35 +587,8 @@
     kopf.appendChild(titelzeile)
     durchgangKnopf(kopf, zaehlung.offen)
 
-    /* Wann das Gemeldete hier wieder verschwindet. */
-    if ([...briefkasten.values()].some((n) => n.length >= 0) && briefkasten.size) {
-      const lauf = document.createElement('span')
-      lauf.style.cssText = 'font-size:11px;opacity:.65;margin-left:auto;white-space:nowrap'
-      lauf.textContent = `Übernahme ab ${uhrzeit(naechsteUebernahme())}`
-      lauf.title =
-        'Der stündliche Datenlauf holt die Meldungen ab und schreibt sie in den Kalender. Danach sind die grünen Bereiche hier weg.'
-      kopf.appendChild(lauf)
-    }
-    /* Gemeldetes ist standardmäßig ausgeblendet, wie bei Netflix. */
-    if (erledigte.length) {
-      const umschalter = document.createElement('button')
-      umschalter.type = 'button'
-      umschalter.style.cssText =
-        'padding:2px 9px;border-radius:6px;border:1px solid #ffffff33;background:none;' +
-        'color:#fff;font:11px system-ui,sans-serif;cursor:pointer'
-      const beschriften = () => {
-        umschalter.textContent = zeigeErledigte
-          ? `${erledigte.length} gemeldet ausblenden`
-          : `${erledigte.length} gemeldet zeigen`
-      }
-      beschriften()
-      umschalter.onclick = () => {
-        zeigeErledigte = !zeigeErledigte
-        dialogSchliessen()
-        dialogOeffnen()
-      }
-      kopf.appendChild(umschalter)
-    }
+    dialogUebernahmeHinweis(kopf)
+    dialogUmschalter(kopf, erledigte)
 
     const zu = document.createElement('button')
     zu.textContent = '×'
@@ -537,59 +599,7 @@
     kopf.appendChild(zu)
     dialog.appendChild(kopf)
 
-    for (const e of eintraege) {
-      const zeile = document.createElement('div')
-      zeile.style.cssText = 'padding:6px 0;border-top:1px solid #ffffff1a'
-
-      const verweis = document.createElement('a')
-      verweis.href = e.url
-      verweis.textContent = e.titel
-      verweis.style.cssText = 'color:#7dd3fc;text-decoration:none'
-      /* Die Zielseite weiß nach einer Umleitung nicht mehr, welcher Titel gemeint war — der Klick hinterlegt ihn. */
-      verweis.onclick = () => merkeZiel(e.id)
-      zeile.appendChild(verweis)
-
-      const gemeldet = briefkasten.get(e.url) ?? null
-      if (gemeldet?.length) {
-        const gruen = document.createElement('span')
-        gruen.style.cssText = 'margin-left:8px;color:#4ade80'
-        gruen.textContent = nachStaffeln(gemeldet)
-        zeile.appendChild(gruen)
-      } else {
-        /* Ohne Meldung: was unser Bestand erwartet, mit „ca." — Disney+ teilt Staffeln anders ein. */
-        const grau = document.createElement('span')
-        grau.style.cssText = 'margin-left:8px;opacity:.6'
-        const wartet = istErledigt(e)
-        grau.textContent = wartet ? 'gemeldet, wartet auf Übernahme' : globalThis.akDisneyZeilenText(e, zurueckBis(e.url))
-        zeile.appendChild(grau)
-      }
-
-      /* „Nicht da" steht in der Liste: Ein nicht verfügbarer Titel leitet auf die Startseite um (26.08.2026). */
-      const wegKnopf = document.createElement('button')
-      wegKnopf.type = 'button'
-      wegKnopf.textContent = 'nichts da?'
-      wegKnopf.style.cssText =
-        'margin-left:8px;padding:1px 7px;border-radius:6px;border:1px solid #ffffff33;' +
-        'background:none;color:#fca5a5;font:11px system-ui,sans-serif;cursor:pointer'
-      wegKnopf.onclick = async (ev) => {
-        ev.preventDefault()
-        wegKnopf.disabled = true
-        wegKnopf.textContent = '…'
-        const ok = await meldeWeg(e)
-        if (!ok) {
-          wegKnopf.textContent = 'ging nicht'
-          return
-        }
-        /* Die Zeile verschwindet, sobald der Briefkasten die Meldung kennt — deshalb neu holen. */
-        await briefkastenHolen()
-        zeigeUebersicht()
-        dialogSchliessen()
-        dialogOeffnen()
-      }
-      zeile.appendChild(wegKnopf)
-
-      dialog.appendChild(zeile)
-    }
+    for (const e of eintraege) dialog.appendChild(dialogZeile(e))
     document.body.appendChild(dialog)
   }
 

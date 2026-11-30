@@ -51,6 +51,8 @@ Pro Tag **höchstens zwei** Einträge als Höhepunkt (`highlight: true`): den, d
 
 Für jeden Eintrag: Würde ein Fan, der die Seite seit einer Woche nutzt, ihn verstehen, ohne die Seite zu öffnen? Weiß er, wo er hinschauen muss? Ist es wahr und schon live? Wenn eine Antwort nein ist: umschreiben oder streichen.
 
+**Jede Zahl: Bestand oder Zuwachs? (PR 5490, 30.11.2026)** „215 Titel“ war der Zuwachs, der Bestand auf main 216. Vor dem PR die Zahl auf main zählen und im Text sagen, welche es ist („216 Titel“ oder „215 weitere“); Vorrat-Einträge tragen das Merge-Datum, ihre Zahlen am Freigabetag neu zählen.
+
 ## Tooltip „heute“ (Daniel, 11.10.2026)
 
 Jeder Tag nach dem Stempel `data/patchnotes/_ueberarbeitet-bis.txt` trägt im Dialog einen Stift mit Tooltip (Konstante `heuteHinweis` in `web/src/lib/patchnotes-texte.ts`): seine Einträge sind Entwürfe. Der Stift hängt am Stempel, nicht am Kalendertag (17.10.2026). Wortlaut am 13.10.2026 im ersten Lauf gekürzt; im täglichen Lauf nur noch mitlesen, ob er zu den Einträgen passt.

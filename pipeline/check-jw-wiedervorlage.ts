@@ -97,7 +97,7 @@ pruefe('Cartoon-Ausschluss trifft nur die Kennungen der Cartoons', [...imGemisch
 /* Verdrahtung im Abruf: main bildet die Schlange unbedingt aus den Titeln und dem Bestand. */
 const abruf = readFileSync('pipeline/fetch-justwatch-audio.ts', 'utf8')
 const aufruf = unbedingteAufrufe(abruf, 'main').filter((a) => a.name === 'warteschlange')
-pruefe('main ruft warteschlange({ titles, bestand, … }) unbedingt auf', aufruf.length === 1 && aufruf[0]!.args[0] === '{ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)) }', aufruf)
+pruefe('main ruft warteschlange({ titles, bestand, … }) unbedingt auf', aufruf.length === 1 && aufruf[0]!.args[0] === '{ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand }', aufruf)
 
 /*
   `offen` (die Schlange) wird in main und in `frageOffene` nur gelesen: `offen.length`, `offen.slice(0, limit)` und die Übergabe als erstes
@@ -154,7 +154,7 @@ function sliceIstSchleifenZiel(quelltext: string): boolean[] {
 }
 const bindung = offenBindung(abruf)
 pruefe('main bindet offen genau einmal: const offen = warteschlange(…)', bindung.length === 1 && bindung[0]!.istConst && bindung[0]!.aufruf === 'warteschlange', bindung)
-const umweg = offenBindung(abruf.replace('const offen = warteschlange({', 'const offen0 = warteschlange({').replace('t.id)) })', 't.id)) }); const offen = offen0.filter((t) => t.id > 0)'))
+const umweg = offenBindung(abruf.replace('const offen = warteschlange({', 'const offen0 = warteschlange({').replace('t.id)), hand })', 't.id)), hand }); const offen = offen0.filter((t) => t.id > 0)'))
 pruefe('Selbsttest: offen aus .filter(…) statt warteschlange(…) fällt auf', umweg.length === 1 && umweg[0]!.aufruf === '?', umweg)
 const veraenderlich = offenBindung(abruf.replace('const offen = warteschlange({', 'let offen = warteschlange({'))
 pruefe('Selbsttest: let offen fällt auf', veraenderlich.length === 1 && !veraenderlich[0]!.istConst, veraenderlich)

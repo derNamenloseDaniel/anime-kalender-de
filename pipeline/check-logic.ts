@@ -8299,6 +8299,21 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
     pruefe('Nachholen: erfolgreicher Lauf am 2. -> kein Start am 3.', !startErlaubt(w, [lauf('2026-10-02T04:00:00Z', 'success'), lauf('2026-09-02T08:46:21Z', 'success')], am3))
     pruefe('Nachholen: Handlauf am 08. -> kein zweiter Start am 23., Start am 2. des Folgemonats', !startErlaubt(w, [lauf('2026-10-08T12:30:40Z', 'success')], new Date('2026-10-23T04:00:00Z')) && startErlaubt(w, [lauf('2026-10-08T12:30:40Z', 'success')], new Date('2026-11-02T04:00:00Z')))
     pruefe('Nachholen: laufender Lauf sperrt, keine Läufe -> Start', !startErlaubt(w, [lauf('2026-10-02T04:00:00Z', '', 'in_progress')], am3) && startErlaubt(w, [], am3))
+    // Wecker 30.11.2026: ein abgebrochener Wochenlauf (28.11. 23:56Z) sperrte den Montagsslot über den 3-Tage-Abstand.
+    const wo = 'refresh-weekly.yml'
+    const montag = new Date('2026-11-30T05:00:00Z')
+    pruefe('Wecker: abgebrochener Wochenlauf 29 h vor dem Slot sperrt nicht', startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', 'cancelled'), lauf('2026-11-23T05:00:00Z', 'success')], montag))
+    pruefe('Wecker: abgebrochener Lauf vor 10 min bleibt Doppelstart-Schutz', !startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:50:00Z', 'cancelled')], am3))
+    // Feste Zeitstempel, nicht aus der Konstante gerechnet (Mutationsprobe 30.11.2026). Slot Montag 05:00Z; Vorlauf-Erfolg vor 7 Tagen.
+    const erfolg7 = lauf('2026-11-23T05:00:00Z', 'success')
+    const abbruchVor = (min: number) => startErlaubt(wo, [lauf(new Date(montag.getTime() - min * 60000).toISOString(), 'cancelled'), erfolg7], montag)
+    pruefe('Wecker: Abbruch vor 29 min sperrt, vor 30 und 31 min nicht', !abbruchVor(29) && abbruchVor(30) && abbruchVor(31))
+    pruefe('Wecker: Abbruch vor 26 h sperrt nicht (Abstand gilt nicht für Abbrüche)', abbruchVor(26 * 60))
+    pruefe('Wecker: nachholen-Plan, Abbruch vor 10 min, Vormonat erfolgreich -> Start', startErlaubt(w, [lauf('2026-11-02T03:50:00Z', 'cancelled'), lauf('2026-10-02T04:00:00Z', 'success')], new Date('2026-11-02T04:00:00Z')))
+    for (const status of ['in_progress', 'queued', 'pending', 'waiting']) pruefe(`Wecker: ${status} (älter als der Abstand) sperrt`, !startErlaubt(wo, [lauf('2026-11-20T05:00:00Z', '', status)], montag))
+    pruefe('Wecker: aktiver Lauf hinter einem älteren Erfolg sperrt (nicht nur der neueste zählt)', !startErlaubt(wo, [lauf('2026-11-22T05:00:00Z', 'success'), lauf('2026-11-21T05:00:00Z', '', 'in_progress')], montag))
+    pruefe('Wecker: laufender oder wartender Lauf sperrt jeden Plan', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', '', 'in_progress')], montag) && !startErlaubt(wo, [lauf('2026-11-20T00:00:00Z', '', 'queued')], montag))
+    pruefe('Wecker: roter Lauf zählt weiter (kein Dauerstart), letzter Erfolg vor 7 Tagen genügt', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', 'failure')], montag) && startErlaubt(wo, [lauf('2026-11-23T05:00:00Z', 'success')], montag))
     pruefe('Doppelstart-Schutz der übrigen Workflows bleibt: neuester Lauf zählt auch abgebrochen', !startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:50:00Z', 'cancelled')], am3) && startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:00:00Z', 'success')], am3))
   }
   /* Ein Artikel für zwei Titel: Jeder bekommt die Marke seiner eigenen Zeile (Bleach und Madoka, 05.10.2026). */

@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { basisCommit, dateienAusCommit, liesAusCommit } from './umfang-basis.mjs'
 
 const ordner = mkdtempSync(join(tmpdir(), 'umfang-basis-'))
-const g = (...args) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim()
+const g = (...args) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8', timeout: 30_000 }).trim()
 const schreibe = (pfad, text) => {
   mkdirSync(join(ordner, pfad, '..'), { recursive: true })
   writeFileSync(join(ordner, pfad), text)

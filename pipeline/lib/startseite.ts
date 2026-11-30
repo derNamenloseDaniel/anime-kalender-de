@@ -2,12 +2,31 @@
  * Der vorgerenderte Text der Startseite. Für Besucher mit JavaScript verdeckt der Ladeschirm ihn, bis die App ihn ersetzt;
  * Suchmaschinen und Besucher ohne JavaScript lesen ihn. Er trägt den Suchbegriff „deutscher Anime-Kalender“ in Überschrift und Satz.
  */
+import { SLOGAN } from '../../shared/marke.ts'
 import { ARTIKEL_STIL, SITE } from './titel-seite.ts'
 import { buchstabenLeiste, type Buchstabe } from './titel-verzeichnis.ts'
 
 /** Eine Aussage für Maschinenleser (JSON-LD) und für den ersten Absatz der Seite. */
 export const START_AUSSAGE =
   'Der deutsche Anime-Kalender zeigt, wann welcher Anime mit deutscher Synchro erscheint: bei Crunchyroll, Netflix, Prime Video, ADN und Disney+, auf Disc und im Kino.'
+
+/** Maschinenlesbare Angabe der Startseite (`WebSite` mit Suchadresse); die Beschreibung beginnt mit dem Slogan. */
+export function startseiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    url: SITE,
+    name: 'Anime-Kalender DE',
+    alternateName: 'Deutscher Anime-Kalender',
+    inLanguage: 'de-DE',
+    description: `${SLOGAN} ${START_AUSSAGE}`,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE}#/datenbank?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  }
+}
 
 const ABSAETZE = [
   START_AUSSAGE,
@@ -20,6 +39,7 @@ export function startseiteInhalt(termine: string, anzahlTermine: number, buchsta
   return (
     `<article style="${ARTIKEL_STIL}">\n` +
     `      <h1 style="font-size:1.6rem;margin:0 0 .5rem;color:#fff;">Deutscher Anime-Kalender</h1>\n` +
+    `      <p style="margin:0 0 1rem;">${SLOGAN}</p>\n` +
     ABSAETZE.map((a) => `      <p style="margin:0 0 1rem;">${a}</p>\n`).join('') +
     (termine
       ? `      <h2 style="font-size:1.1rem;margin:1.5rem 0 .5rem;color:#fff;">Als nächstes</h2>\n` +

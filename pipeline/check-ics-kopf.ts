@@ -21,7 +21,7 @@ pruefe('Kopf zwischen BEGIN und END:VCALENDAR', kopf[0] === 'BEGIN:VCALENDAR' &&
 /* Lizenzzeile für Einbinder, die die Seite nie sehen (15.11.2026): nach RFC 5545 gefaltet, für Google ≤ 255 Zeichen. */
 const entfaltet = buildIcs([]).replace(/\r\n /g, '').split('\r\n')
 const beschreibung = entfaltet.find((z) => z.startsWith('X-WR-CALDESC:'))
-pruefe('X-WR-CALDESC nennt Lizenz und Hinweis-Adresse', beschreibung === 'X-WR-CALDESC:Daten von anime-kalender.de unter CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/abo')
+pruefe('X-WR-CALDESC nennt Lizenz und Hinweis-Adresse', beschreibung === 'X-WR-CALDESC:Alle Anbieter. Auf Deutsch. Daten von anime-kalender.de unter CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/abo')
 pruefe('X-WR-CALDESC direkt nach X-WR-CALNAME', entfaltet.indexOf(beschreibung!) === entfaltet.findIndex((z) => z.startsWith('X-WR-CALNAME:')) + 1)
 pruefe('X-WR-CALDESC gefaltet, jede Zeile ≤ 75 Oktette', kopf.some((z) => z.startsWith(' ')) && kopf.every((z) => new TextEncoder().encode(z).length <= 75))
 pruefe('Beschreibung ≤ 255 Zeichen', [...ICS_BESCHREIBUNG].length <= 255)

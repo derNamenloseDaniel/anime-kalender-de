@@ -1,5 +1,6 @@
 import type { DataMeta } from '@shared/types.ts'
 import { useLang } from '../lib/i18n.tsx'
+import { SLOGAN } from '@shared/marke.ts'
 
 export function Footer({ meta }: { meta: DataMeta }) {
   const { t } = useLang()
@@ -12,6 +13,8 @@ export function Footer({ meta }: { meta: DataMeta }) {
       <div className="mx-auto flex max-w-[1600px] flex-col gap-1 px-4">
         <p>
           <span className="font-semibold text-slate-700 dark:text-slate-200">{t('app.title')}</span>
+          {' · '}
+          {SLOGAN}
           {' · '}
           {/* Ein Datensatz vor dem ersten Bau mit `belegtCount` (Übergang 09.10.2026) kennt die Aufteilung nicht — dann ohne „belegt“. */}
           {t(meta.belegtCount === undefined ? 'footer.statsGesamt' : 'footer.stats', {

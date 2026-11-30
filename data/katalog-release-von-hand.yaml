@@ -71,7 +71,7 @@
 
 # Fool Night (Netflix): Browser-Meldung vom 26.11.2026 (Starttag), Folge 1 und 12 gemessen, Folgen 1–12 mit deutschem Ton (data/dub-confirmed.yaml).
 # Mit gesehenAm und bisFolge entscheidet shared/vermutung-beleg.ts: am Starttag oder davor mit der letzten Folge → belegt.
-- slug: auto-10021751-netflix
+- slug: fool-night-netflix
   art: beobachtet
   url: https://www.netflix.com/title/81991076
   zitat: "Folgen 1–12 mit deutschem Ton"

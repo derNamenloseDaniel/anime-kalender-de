@@ -105,6 +105,33 @@
     - https://www.anime2you.de/news/1045191/netflix-gintama-film-und-mehr/
     - https://www.anime2you.de/news/1037860/zweiter-mobile-suit-gundam-hathaway-film-auf-netflix/
 
+# Banana Fish (30.11.2026, Auftrag 5496): Nudlaug 29.11.: Netflix-Titelseiten „Ab 9. Dezember“ (UTC), in der AT-App „Ab 10. Dezember“, voraussichtlich 24 Folgen.
+# Deutsche Tonspur: Nudlaug meldet sie als bereitliegend, nicht offiziell, keine Netflix-Meldung — darum `sprache: offen`, kein Handbeleg.
+# Das Nein in data/dub-confirmed.yaml (checkedAt 21.10.2026, toter Verweis) gilt der damaligen Seite und widerlegt den späteren Start nicht.
+- slug: banana-fish-netflix
+  anilistId: 100388
+  platform: netflix
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-10", episodeCount: 24, episodeCountAssumed: true, estimated: true }
+  sprache: offen
+  sources:
+    - https://www.nudlaug.eu/2026/11/banana-fish-voraussichtlich-ab-10-dezember-bei-netflix-in-oesterreich-und-deutschland/
+    - https://www.nudlaug.eu/2026/11/banana-fish-deutsche-tonspur-liegt-bei-netflix-schon-bereit-in-at-und-de-noch-nicht-offiziell/
+
+# Fool Night (Auftrag 5496): Start 26.11.2026 laut Anime2You 1043399 vom 21.08. („ab dem 26. November“), bestätigt durch die Browsermessung vom 26.11. (Folge 1 und 12 deutsch,
+# data/dub-confirmed.yaml). 1076269 ist die Sammelmeldung der bisherigen Auto-Übernahme; als Quelle schaltet sie diese ab (`handTitelJeArtikel`).
+- slug: fool-night-netflix
+  anilistId: 213457
+  platform: netflix
+  platformUrl: https://www.netflix.com/title/81991076
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-11-26", episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/1043399/fool-night-netflix-termin/
+    - https://www.anime2you.de/news/1076269/netflix-fool-night-und-mehr/
+
 # ---------------------------------------------------------------- Disney+
 # 1051128 (17.09.2026): Campfire Cooking Staffel 1 „ab sofort mit deutscher Sprachfassung“ (12 Episoden); One Piece Staffel 4 bis 8, Episoden 93 bis 206,
 # „seit heute mit deutscher Synchronisation“ — 114 Episoden.

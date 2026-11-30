@@ -125,9 +125,11 @@ UID:auto-142770-disc@2026-12-04@anime-kalender-de
 DTSTAMP:20200101T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
-SUMMARY:Suzume
-DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: Film\nUhrzeit noch nicht
-  bestätigt.\nDetails: https://anime-kalender.de/t/13781/
+SUMMARY:Suzume (Disc)
+DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
+ ch vor der Disc bei Crunchyroll im Streaming (spätestens ab 17.11.2023).\
+ nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/1378
+ 1/
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT

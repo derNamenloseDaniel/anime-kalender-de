@@ -1,0 +1,5 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node --require ./extension/test-kontext.cjs extension/meldung-seitenadresse.test.cjs", "node extension/meldung-kopf.test.cjs", "node extension/kontext-schutz.test.cjs"] },
+  { "name": "Zweiter Teil: Suchteil statt Anker abgeschnitten", "aenderungen": [{ "datei": "extension/kontext.js", "suche": "  const seitenAdresse = () => String(location.href).split(/[?#]/)[0]", "ersetze": "  const seitenAdresse = () => String(location.href).split('?')[0]" }], "tests": ["node --require ./extension/test-kontext.cjs extension/meldung-seitenadresse.test.cjs"] },
+  { "name": "Zweiter Teil: Kern wird nicht durchgereicht", "aenderungen": [{ "datei": "extension/kontext.js", "suche": "  return { ...kern, seitenAdresse,", "ersetze": "  return { seitenAdresse," }], "tests": ["node extension/kontext-schutz.test.cjs", "node extension/meldung-kopf.test.cjs"] }
+]

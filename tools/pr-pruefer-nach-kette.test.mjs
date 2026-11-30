@@ -148,7 +148,7 @@ gleich('run enthält keinen Ausdruck', schritt.run.includes('${{'), false)
 // Zeitbudget: 5 min für Checkout und vier Aufrufe plus Zeitkonto für „rate limit“; kein Warten auf den Prüfer mehr.
 const budgetMin = (5 * 60_000 + KONTO_MS) / 60_000
 gleich(`Zeitbudget: 5 min + Zeitkonto = ${budgetMin} min = timeout-minutes ${job['timeout-minutes']}`, job['timeout-minutes'], budgetMin)
-gleich('Gruppe trennt Nachtrag (PR-Nummer) und Kettenende (Kopf), cancelled eigene Gruppe', wf.concurrency.group, "pr-pruefer-nachtrag-${{ github.event_name == 'pull_request_target' && 'basis-' || '' }}${{ github.event.issue.number || github.event.workflow_run.head_sha || github.event.pull_request.number }}${{ github.event.workflow_run.conclusion == 'cancelled' && '-abgebrochen' || '' }}")
+gleich('Gruppe trennt Nachtrag (PR-Nummer) und Kettenende (Kopf), cancelled eigene Gruppe', wf.concurrency.group, "${{ github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '## Nachtrag (Abnahme Dirigent') && 'abnahme-freigabe-' || 'pr-pruefer-nachtrag-' }}${{ github.event_name == 'pull_request_target' && 'basis-' || '' }}${{ github.event.issue.number || github.event.workflow_run.head_sha || github.event.pull_request.number }}${{ github.event.workflow_run.conclusion == 'cancelled' && '-abgebrochen' || '' }}")
 gleich('Rechte: Aktionen schreiben (Dispatch), sonst lesen', wf.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'write' })
 
 console.log(`Prüfer nach Kette: ${fehler.length === 0 ? 'alle Fälle grün' : fehler.length + ' Fälle rot'}`)

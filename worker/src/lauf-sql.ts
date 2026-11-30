@@ -84,7 +84,6 @@ export const LAUF_ARTEN = [
   'PR-Prüfer — Neustart bei Nachtrag',
   'Cache ablegen (für lokale Bauten)',
   'Erweiterung — Version zählen',
-  'Abnahme — Freigabe',
   'Mutationsprobe',
   'Nacht-Merger',
   'Zug — Fahrt',

@@ -131,7 +131,7 @@ assert.equal(ueberholer({ eigener, laeufe: [lauf(11, 'neu'), lauf(12, 'neuer')],
   assert.deepEqual(Object.keys(gruppen).sort(), ['deploy_hart', 'deploy_schlank'], 'die Gruppe hängt genau an den beiden Deploy-Jobs')
   assert.equal(gruppen.deploy_hart.group, gruppen.deploy_schlank.group, 'beide Deploy-Jobs teilen dieselbe Gruppe (sonst deployten sie gleichzeitig)')
   assert.equal(gruppen.deploy_hart['cancel-in-progress'], false, 'kein Abbruch eines laufenden Deploys')
-  for (const text of ['app-push-{0}', 'uebersprungen-{0}', ": 'pages'"].map((t) => t.replace(': ', ''))) assert.ok(gruppen.deploy_hart.group.includes(text), `Gruppenlogik erhalten: ${text}`)
+  for (const text of ['app-push-{0}', ": 'pages'"].map((t) => t.replace(': ', ''))) assert.ok(gruppen.deploy_hart.group.includes(text), `Gruppenlogik erhalten: ${text}`)
   for (const id of ['deploy_hart', 'deploy_schlank']) {
     const schritte = deploy.jobs[id].steps
     const veraltet = schritte.find((s) => s.id === 'veraltet')

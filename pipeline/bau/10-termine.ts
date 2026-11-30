@@ -4,7 +4,7 @@ import { istPremiere, istStaffelfinale, istStaffelstart } from '../../shared/tv-
 import { primeKanalAnbieter, schreibeZweitanbieter } from '../../shared/zweitanbieter.ts'
 import { schreibeStreamingVorher } from '../../shared/streaming-vorher.ts'
 import { ladeKatalogBelegEintraege, katalogBeobachtungen, schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
-import { loeseFolgenzahlAnnahmen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
+import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
 import { log, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
@@ -73,7 +73,7 @@ export function schreibeTvAuskunft(events: ReleaseEvent[], releases: Release[], 
 function meldeVermutungenMitBeleg(events: ReleaseEvent[], releases: Release[]): void {
   const b = vermutungenMitBeleg(releases, events, katalogBeobachtungen(ladeKatalogBelegEintraege()))
   for (const z of b.zeilen) warn(z)
-  log(`Vermutungen: Katalog ≈ ${b.katalog.marker} (${b.katalog.aufloesbar} mit Beleg), angenommene Folgenzahl ${b.folgenzahl.marker} (${b.folgenzahl.aufloesbar} mit Beleg)`)
+  log(`Vermutungen: Katalog ≈ ${b.katalog.marker} (${b.katalog.aufloesbar} mit Beleg), angenommene Folgenzahl ${b.folgenzahl.marker} (${b.folgenzahl.aufloesbar} mit Beleg), Starttag abgeleitet ${b.starttag.marker} (${b.starttag.aufloesbar} mit Beleg)`)
 }
 
 /** Die Marke „Zweitanbieter“ nach den Handbelegen schreiben; ein widersprechender Premiere-Beleg ist eine Warnung. */
@@ -105,6 +105,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)
   if (folgenzahlBelegt.length) log(`${folgenzahlBelegt.length} Folgenzahl(en) nicht mehr angenommen (letzte Folge beobachtet): ${folgenzahlBelegt.join(', ')}`)
+  const starttagBelegt = loeseStarttagVermutungen(releases, katalogBeobachtungen(ladeKatalogBelegEintraege()))
+  if (starttagBelegt.length) log(`${starttagBelegt.length} Starttag(e) nicht mehr abgeleitet (Beobachtung am Starttag oder davor): ${starttagBelegt.join(', ')}`)
   const events: ReleaseEvent[] = releases
     .flatMap(expandEvents)
     .sort(nachTagUndZeit)

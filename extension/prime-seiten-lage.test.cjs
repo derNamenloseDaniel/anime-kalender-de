@@ -55,7 +55,7 @@ if (von > 0 && bis > von) {
     `let htmlGelesenAm = 0\n${q.slice(von, bis)}\nreturn { seitenLage, zeit: (n) => { htmlGelesenAm = n } }`,
   )
   const r = bauen(
-    () => (aufrufe.push('html'), '<q>'),
+    () => (aufrufe.push('html'), '<q>9 Staffeln</q>'),
     () => (aufrufe.push('region'), { 5: true }),
     (s) => (aufrufe.push('folgen:' + s), 42),
     { get body() { return { innerText: sichtbar } } },
@@ -69,7 +69,7 @@ if (von > 0 && bis > von) {
   r.zeit(2)
   sichtbar = 'Keine Ergebnisse'
   const b = r.seitenLage()
-  pruefe('Naht: neuer Zeitstempel liest neu', b !== a && b.keineErgebnisse === true && b.staffelZahl === 1)
+  pruefe('Naht: neuer Zeitstempel liest neu, Quelltext erreicht die Staffelzahl', b !== a && b.keineErgebnisse === true && b.staffelZahl === 9)
 }
 
 if (fehler.length) {

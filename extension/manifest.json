@@ -78,6 +78,7 @@
         "netflix-durchgang-steuerung.js",
         "netflix-zurueckgestellt.js",
         "netflix-liste-ansicht.js",
+        "netflix-liste-zeile.js",
         "netflix-alle-staffeln.js",
         "netflix-staffelzaehlung.js",
         "melder.js",

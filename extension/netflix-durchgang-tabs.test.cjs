@@ -165,9 +165,10 @@ return { gerade: () => zuletztGeoeffnet }`,
 function klickEintraege(tab, id) {
   const treffer = []
   const zeile1 = /geoeffnet: \(id\) => void speicherSchreiben\((.*)\),\n/.exec(melder)?.[1]
-  const zeile2 = /void speicherSchreiben\((\{ zuletztGeoeffnet: \{ id: String\(id\)[^\n]*\} \})\)/.exec(melder)?.[1]
+  /* Die Zeile steht seit dem Umbau von `dialogOeffnen()` in `netflix-liste-zeile.js` und liest den Tab aus `d.tab`. */
+  const zeile2 = /void d\.schreiben\((\{ zuletztGeoeffnet: \{ id: String\(id\)[^\n]*\} \})\)/.exec(lies('netflix-liste-zeile.js'))?.[1]?.replace('d.tab', 'meinTab')
   for (const z of [zeile1, zeile2]) {
-    if (!z) throw new Error('Schreiber von zuletztGeoeffnet nicht in melder.js')
+    if (!z) throw new Error('Schreiber von zuletztGeoeffnet nicht in melder.js / netflix-liste-zeile.js')
     treffer.push(new Function('id', 'meinTab', 'Date', `return ${z}`)(id, tab, { now: () => 5000 }).zuletztGeoeffnet)
   }
   return treffer

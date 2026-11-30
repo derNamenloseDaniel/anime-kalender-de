@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Titel ohne Stream nennen jetzt genauer den Grund
-untertitel: 18 Titel zeigen jetzt Kein Angebot gefunden oder nur Disc
-wartetAuf: "Merge von PR 5499 und Bestandsbau auf main. Probe: In public/data/ohne-weg.json steht Titel 49 nicht mehr auf offen, sondern auf kein-angebot oder nur-disc."
-seit: '2026-11-30'

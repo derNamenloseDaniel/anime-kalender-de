@@ -1,0 +1,5 @@
+kategorie: feature
+text: "One Piece Log: Fish-Man Island Saga: Stream-Angebot geklärt"
+untertitel: Ebenso Baby Sharks große Show! und zwei weitere
+wartetAuf: "Nächster JustWatch-Lauf mit Bestandsbau nach PR 5506 (Handzuordnung für Stilles Wasser -111834, Baby Sharks große Show! 10017963, Clear Card Arc 97881, One Piece Log 183423). Stand 30.11.2026: 183423 steht in public/data/ohne-weg.json auf offen. Probe: 183423 steht dort nicht mehr auf offen oder der Titel trägt einen Weg in titles.json. Vor der Freigabe den Text an das Ergebnis anpassen (Anbieter nennen bzw. Grund) und die vier Titel einzeln zählen. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-11-30'

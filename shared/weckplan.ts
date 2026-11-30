@@ -81,7 +81,8 @@ const ABBRUCH_SCHUTZ_MIN = 30
 export function startErlaubt(workflow: string, laeufe: LaufStand[], jetzt: Date, plan: Weckplan[] = WECKPLAN): boolean {
   const nachholen = plan.find((p) => p.workflow === workflow)?.nachholen === true
   if (laeufe.some((l) => l.status === 'in_progress' || l.status === 'queued' || l.status === 'pending' || l.status === 'waiting')) return false
-  // Abgebrochen = keine Daten geliefert (28.11.2026 sperrte ein Abbruch den Montagslauf über 3 Tage): nur junge Abbrüche (Doppelstart-Schutz) zählen. Rot zählt weiter, die Wache holt es einmal nach.
+  // Abgebrochen = unvollständig, nicht leer (28.11.2026: 7 von 8 Jobs grün, doch der Abbruch sperrte den Montagslauf über 3 Tage). Preis: der Slot fährt nach einem fast vollständigen Lauf alle Familien erneut.
+  // Nur junge Abbrüche (Doppelstart-Schutz) zählen. Rot zählt weiter, die Wache holt es einmal nach. Ein in `queued` hängender Lauf sperrt, bis GitHub ihn abbricht (~24 h; job-haenger zählt queued nicht).
   const massgeblich = laeufe.find((l) => l.conclusion !== 'cancelled' || (nachholen ? false : (jetzt.getTime() - Date.parse(l.created_at ?? '')) / 60000 < ABBRUCH_SCHUTZ_MIN))
   // Ein Monatslauf im laufenden Monat genügt: der Abstand allein startete am 23.10. einen zweiten (Handlauf 08.10. + 14 Tage) und leerte das Kontingent.
   if (nachholen && massgeblich?.created_at?.slice(0, 7) === jetzt.toISOString().slice(0, 7)) return false

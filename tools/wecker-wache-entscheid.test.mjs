@@ -156,3 +156,9 @@ assert.equal(schritte[checkout].if, undefined, 'Checkout läuft immer')
 assert.deepEqual(schritte[checkout].with, { 'sparse-checkout': 'tools/lauf-melden.sh\ntools/wecker-wache-entscheid.mjs\n' }, 'Checkout: nur diese zwei Dateien, kein ref')
 
 console.log('wecker-wache-entscheid: ok')
+
+/* ---- Deckel (30.11.2026): mit ohne-abbruch höchstens ein Nachhol-Start je Abbruchserie, nie alle 3 h ein voller Wochenlauf ---- */
+assert.equal(ja([vor(3, 'cancelled'), vor(199, 'success')], 192, true), true, 'ein Abbruch seit dem Erfolg: einmal nachholen')
+assert.equal(ja([vor(3, 'cancelled'), vor(6, 'cancelled'), vor(199, 'success')], 192, true), false, 'zweiter Abbruch: nicht noch einmal')
+assert.equal(ja([vor(3, 'cancelled'), vor(6, 'cancelled'), vor(9, 'cancelled'), vor(199, 'success')], 192, true), false, 'dritter Abbruch: weiter still')
+assert.equal(ja([vor(3, 'cancelled'), vor(199, 'success'), vor(210, 'cancelled'), vor(220, 'cancelled')], 192, true), true, 'Abbrüche vor dem Erfolg zählen nicht')

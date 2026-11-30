@@ -20,6 +20,10 @@ const AKTIV = ['in_progress', 'queued', 'pending', 'waiting']
 /** `laeufe`: neuester zuerst, wie `gh run list` (createdAt, conclusion, status). */
 export function entscheide(laeufe, jetzt, fristH, ohneAbbruch = false) {
   if (laeufe.some((l) => AKTIV.includes(l.status))) return { nachholen: false, grund: 'läuft gerade' }
+  // Deckel (30.11.2026): mit ohne-abbruch holt die Wache einen abgebrochenen Slot höchstens einmal nach; Abbrüche seit dem letzten Erfolg zählen mit, sonst startete sie alle 3 h einen vollen Wochenlauf.
+  const erfolgPos = laeufe.findIndex((l) => l.conclusion === 'success')
+  const abgebrochen = laeufe.slice(0, erfolgPos === -1 ? laeufe.length : erfolgPos).filter((l) => l.conclusion === 'cancelled').length
+  if (ohneAbbruch && abgebrochen >= MAX_STARTS_OHNE_ERFOLG) return { nachholen: false, grund: `${abgebrochen} Abbrüche seit dem letzten Erfolg, kein weiterer Nachhol-Start` }
   const zaehlt = laeufe.filter((l) => !ohneAbbruch || l.conclusion !== 'cancelled')
   if (zaehlt.length === 0) return { nachholen: true, grund: 'nie gestartet' }
   const alterH = (l) => (jetzt - Date.parse(l.createdAt)) / H

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-30",
+  "stand": "2026-12-01",
   "eintraege": [
     {
       "titel": "Jewel Catch! Teenieping",
@@ -98,6 +98,20 @@
       "anbieter": "unbekannt",
       "start": "2026-12-23",
       "seit": "2026-11-24"
+    },
+    {
+      "titel": "MONOGATARI Series: OFF & MONSTER Season Wazamonogatari: Karen Ogre",
+      "id": 195448,
+      "anbieter": "unbekannt",
+      "start": "2026-12-31",
+      "seit": "2026-12-01"
+    },
+    {
+      "titel": "Moteamashita Jumyou de Ikeru Densetsu to Naru",
+      "id": 202503,
+      "anbieter": "unbekannt",
+      "start": "2026-12-31",
+      "seit": "2026-12-01"
     }
   ],
   "abgeloest": [

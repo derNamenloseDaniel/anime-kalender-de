@@ -33,7 +33,7 @@ function CopyField({ value }: { value: string }) {
         aria-label={t('sub.adresse')}
         value={value}
         onFocus={(e) => e.currentTarget.select()}
-        className="min-w-0 flex-1 cursor-text rounded-lg border border-slate-300 bg-slate-100 px-2 py-1.5 font-mono text-xs dark:border-white/15 dark:bg-black/30"
+        className="min-w-0 flex-1 cursor-text rounded-lg border border-ak-rand bg-ak-flaeche-2 px-2 py-1.5 font-mono text-xs"
       />
       <Button
         size="sm"
@@ -69,9 +69,9 @@ function FavoritenFeed() {
     <Card>
       <SectionTitle>{t('sub.favTitel')}</SectionTitle>
       {!verbunden ? (
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-ak-leise">
           {t('sub.favOhneAbo')}{' '}
-          <a href="#/newsletter" className="text-sky-600 underline underline-offset-2 dark:text-sky-400">
+          <a href="#/newsletter" className="text-ak-link underline underline-offset-2">
             {t('sub.favZumNewsletter')}
           </a>
         </p>
@@ -107,8 +107,8 @@ export function SubscribeView({ meta }: { meta: DataMeta }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t('sub.title')}</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t('sub.intro')}</p>
+        <h1 className="text-2xl font-bold text-ak-text">{t('sub.title')}</h1>
+        <p className="mt-1 text-sm text-ak-leise">{t('sub.intro')}</p>
       </div>
 
       <Card>
@@ -138,7 +138,7 @@ export function SubscribeView({ meta }: { meta: DataMeta }) {
 
       <Card>
         <SectionTitle>{t('sub.how')}</SectionTitle>
-        <ol className="ml-4 list-decimal space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+        <ol className="ml-4 list-decimal space-y-1.5 text-sm text-ak-leise">
           <li>{t('sub.step1')}</li>
           <li>{t('sub.step2')}</li>
           <li>{t('sub.step3')}</li>
@@ -170,7 +170,7 @@ function SyncHinweise({ abgleich, t }: { abgleich: AbgleichZustand; t: Translate
               ? 'border-ak-gut/40 bg-ak-gut-grund text-ak-gut-text'
               : syncState === 'error'
                 ? 'border-ak-fehler/40 bg-ak-fehler-grund text-ak-fehler-text'
-                : 'border-slate-300 text-slate-500 dark:border-white/15',
+                : 'border-ak-rand text-ak-sehr-leise',
           ].join(' ')}
         >
           {syncState === 'sending' ? t('news.syncRunning') : syncMessage}
@@ -185,13 +185,13 @@ function WarteUndFunktionsKarten({ t }: { t: Translate }) {
     <>
       <Card>
         <SectionTitle>{t('news.waitTitle')}</SectionTitle>
-        <p className="text-sm text-slate-600 dark:text-slate-300">{t('news.waitBody')}</p>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t('news.waitHow')}</p>
+        <p className="text-sm text-ak-leise">{t('news.waitBody')}</p>
+        <p className="mt-2 text-sm text-ak-leise">{t('news.waitHow')}</p>
       </Card>
 
       <Card>
         <SectionTitle>{t('news.howTitle')}</SectionTitle>
-        <p className="text-sm text-slate-600 dark:text-slate-300">{t('news.how')}</p>
+        <p className="text-sm text-ak-leise">{t('news.how')}</p>
       </Card>
     </>
   )
@@ -232,8 +232,8 @@ export function NewsletterView({ meta, data }: { meta: DataMeta; data: Dataset }
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t('news.title')}</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t('news.intro')}</p>
+        <h1 className="text-2xl font-bold text-ak-text">{t('news.title')}</h1>
+        <p className="mt-1 text-sm text-ak-leise">{t('news.intro')}</p>
       </div>
 
       {adminToken && <AdminPanel token={adminToken} />}
@@ -303,13 +303,13 @@ export function NewsletterView({ meta, data }: { meta: DataMeta; data: Dataset }
 
 export function ImpressumView() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Impressum</h1>
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 text-sm leading-relaxed text-ak-leise">
+      <h1 className="text-2xl font-bold text-ak-text">Impressum</h1>
 
       <ImpressumAnbieter />
 
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Verantwortlich für den Inhalt</h2>
+        <h2 className="font-semibold text-ak-text">Verantwortlich für den Inhalt</h2>
         <p>Daniel Zaiser, Anschrift wie oben.</p>
       </div>
 
@@ -318,7 +318,7 @@ export function ImpressumView() {
       <ImpressumQuellen />
 
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Streitschlichtung</h2>
+        <h2 className="font-semibold text-ak-text">Streitschlichtung</h2>
         <p>
           Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
@@ -332,7 +332,7 @@ function ImpressumHaftung() {
   return (
     <>
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Haftung für Inhalte</h2>
+        <h2 className="font-semibold text-ak-text">Haftung für Inhalte</h2>
         <p>
           Alle Termine sind ohne Gewähr. Maßgeblich sind ausschließlich die Angaben der jeweiligen
           Anbieter. Erscheinungsdaten verschieben sich in dieser Branche regelmäßig; abgeleitete oder
@@ -341,7 +341,7 @@ function ImpressumHaftung() {
       </div>
 
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Haftung für Links</h2>
+        <h2 className="font-semibold text-ak-text">Haftung für Links</h2>
         <p>
           Diese Seite verlinkt auf Angebote Dritter (Streaming-Anbieter, Händler, Datenbanken). Auf
           deren Inhalte haben wir keinen Einfluss; für sie ist ausschließlich der jeweilige Betreiber
@@ -350,7 +350,7 @@ function ImpressumHaftung() {
       </div>
 
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Urheberrecht</h2>
+        <h2 className="font-semibold text-ak-text">Urheberrecht</h2>
         <p>
           Titelbilder stammen von TMDB, wo es dort ein Plakat gibt, sonst von AniList oder aniSearch; Titel und Beschreibungstexte von AniList und den jeweiligen
           Rechteinhabern und werden hier lediglich eingebunden. Alle Marken- und Bildrechte liegen bei
@@ -365,7 +365,7 @@ function ImpressumHaftung() {
 function ImpressumQuellen() {
   return (
     <div>
-      <h2 className="font-semibold text-slate-800 dark:text-slate-100">Datenquellen</h2>
+      <h2 className="font-semibold text-ak-text">Datenquellen</h2>
       <ul className="ml-4 list-disc space-y-0.5">
         <li>
           Metadaten: <a className="underline" href="https://anilist.co">AniList</a>; Bewertung und Schlagworte: <a className="underline" href="https://www.anisearch.de">aniSearch</a>; Folgentitel und Folgenlängen, wo keine andere Quelle sie hat: <a className="underline" href="https://kitsu.app">Kitsu</a>
@@ -443,7 +443,7 @@ function MitLinks({ text }: { text: string }) {
             href={teil}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sky-600 underline decoration-dotted underline-offset-2 hover:decoration-solid dark:text-sky-400"
+            className="text-ak-link underline decoration-dotted underline-offset-2 hover:decoration-solid"
           >
             {teil.replace(/^https?:\/\/(www\.)?/, '')}
           </a>
@@ -458,8 +458,8 @@ function MitLinks({ text }: { text: string }) {
 export function SourcesView({ meta }: { meta: DataMeta }) {
   const { t } = useLang()
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-      <h1 className="mb-1 text-xl font-bold text-slate-900 dark:text-slate-100">
+    <div className="mx-auto max-w-3xl px-4 py-8 text-sm leading-relaxed text-ak-leise">
+      <h1 className="mb-1 text-xl font-bold text-ak-text">
         {t('sources.title')}
       </h1>
       <p className="mb-6 text-ak-leise">{t('sources.intro')}</p>
@@ -467,7 +467,7 @@ export function SourcesView({ meta }: { meta: DataMeta }) {
         {meta.attribution.map((a) => (
           <li
             key={a}
-            className="rounded-lg border border-slate-200 px-3 py-2 dark:border-white/10"
+            className="rounded-lg border border-ak-linie px-3 py-2"
           >
             <MitLinks text={a} />
           </li>
@@ -509,12 +509,12 @@ function Wissenswert() {
         Jetzt trennen ihn drei Dinge: Größe, eine Linie
         darunter und mehr Abstand.
       */}
-      <h2 className="border-b border-slate-200 pb-2 text-2xl font-bold text-slate-900 dark:border-white/10 dark:text-slate-100">
+      <h2 className="border-b border-ak-linie pb-2 text-2xl font-bold text-ak-text">
         {t('sources.pipelineTitle')}
       </h2>
       {bloecke.map((b) => (
         <div key={b.titel}>
-          <h3 className="font-semibold text-slate-800 dark:text-slate-100">{b.titel}</h3>
+          <h3 className="font-semibold text-ak-text">{b.titel}</h3>
           <p className="mt-0.5">{b.text}</p>
         </div>
       ))}

@@ -161,6 +161,8 @@ export default [
         akNetflixSeitentreu: 'readonly',
         akNetflixFilmZiel: 'readonly',
         akNetflixStaffelZurFolge: 'readonly',
+        akNetflixStaffelLauf: 'readonly',
+        akNetflixTitelBilanz: 'readonly',
         akNetflixMenue: 'readonly',
         akNetflixMenueMerken: 'readonly',
         akRandAusfall: 'readonly',

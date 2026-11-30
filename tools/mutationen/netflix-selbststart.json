@@ -1,0 +1,9 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"selbststart: Zähler ignoriert fertige Folgen","aenderungen":[{"datei":"extension/netflix-selbststart.js","suche":"zaehler.fertig += DURCHLAUF.fertig ?? 0","ersetze":"zaehler.fertig += 0"}],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"selbststart: Bilanz zählt Versuch doppelt","aenderungen":[{"datei":"extension/netflix-selbststart.js","suche":"(w.selbstVersuche.get(String(reihe)) ?? 0) + 1","ersetze":"(w.selbstVersuche.get(String(reihe)) ?? 0) + 2"}],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"selbststart: leerer Lauf meldet kein Weitergehen","aenderungen":[{"datei":"extension/netflix-selbststart.js","suche":"  w.selbstStaffelnGeprueft.add(schluessel)\n  return true","ersetze":"  w.selbstStaffelnGeprueft.add(schluessel)\n  return false"}],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"selbststart: vollLauf-Staffel gilt als geprüft","aenderungen":[{"datei":"extension/netflix-selbststart.js","suche":"if (!DURCHLAUF.vollLauf) w.selbstStaffelnGeprueft.add(schluessel)","ersetze":"w.selbstStaffelnGeprueft.add(schluessel)"}],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"selbststart: Bilanz fragt den Stand nicht","aenderungen":[{"datei":"extension/netflix-selbststart.js","suche":"  await w.standHolen()\n","ersetze":""}],"tests":["node extension/netflix-selbststart.test.cjs"]},
+  {"name":"melder: Helfer ohne randPruefungen","aenderungen":[{"datei":"extension/melder.js","suche":"  durchlaufStarten,\n  randPruefungen,\n}","ersetze":"  durchlaufStarten,\n}"}],"tests":["node extension/netflix-selbststart.test.cjs"]}
+]

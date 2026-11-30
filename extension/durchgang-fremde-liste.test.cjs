@@ -77,9 +77,10 @@ pruefe(
 
 /* 2. Die Automatik wartet auf die Liste dieser Seite. */
 const start = schneide('selbstStartenSchritt')
+const selbststart = readFileSync(resolve(__dirname, 'netflix-selbststart.js'), 'utf8')
 const riegel = start.indexOf("String(DURCHLAUF.listeFuer ?? '') !== seiteHier")
 pruefe('vielleichtSelbstStarten prüft, wem die Liste gehört', riegel > 0)
-pruefe('… bevor es über Staffeln entscheidet', riegel > 0 && riegel < start.indexOf('staffelnDerGruppe('))
+pruefe('… bevor es über Staffeln entscheidet', riegel > 0 && riegel < start.indexOf('akNetflixStaffelLauf('))
 const erinnernQuelle = readFileSync(resolve(__dirname, 'netflix-erinnern.js'), 'utf8')
 pruefe(
   '… und gibt nach einer Frist auf, statt still zu hängen (Frist in netflix-erinnern.js)',
@@ -399,7 +400,7 @@ function schluss() {
     const film = { nr: 1, offen: true, film: true, zustand: 'erneut', seit: '2026-09-25' }
     pruefe('nur ein offener Film-Eintrag → trotzdem offen', offen({ staffeln: [film] }) === true)
     pruefe('Film neben einer Serienstaffel zählt nicht mit', offen({ staffeln: [film, { nr: 2, offen: false }] }) === false)
-    pruefe('der Durchgang fragt gruppeOffen, nicht die Zuordnung', /if \(!gruppeOffen\(reihe, gruppe\)\)/.test(start) && /DURCHLAUF\.erzwungen = true/.test(start))
+    pruefe('der Durchgang fragt gruppeOffen, nicht die Zuordnung', /if \(!gruppeOffen\(reihe, gruppe\)\)/.test(start) && /DURCHLAUF\.erzwungen = true/.test(selbststart))
     pruefe('ein erzwungener Lauf prüft die ganze Gruppe', /const alleOffen = erzwungen \? \[\.\.\.DURCHLAUF\.folgen\] : durchlaufOffen\(\)/.test(schneide('durchlaufAuswaehlen')))
     pruefe('eine Staffel mit einer Folge zählt eine Prüfung', /return Math\.min\(2, gruppe\.length\)/.test(schneide('randPruefungen')))
     pruefe('der Zähler läuft je Titel über alle Staffeln', /DURCHLAUF\.mehrfach = \{ reihe: String\(reihe\), gesamt: offeneGruppen\(\)\.reduce\(\(n, \[, g\]\) => n \+ randPruefungen\(g\), 0\)/.test(start))

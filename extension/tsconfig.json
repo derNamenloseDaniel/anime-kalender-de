@@ -33,6 +33,7 @@
     "netflix-rand-meldung.js",
     "netflix-seitentreue.js",
     "netflix-erledigt-ziel.js",
+    "netflix-selbststart.js",
     "netflix-staffel.js",
     "netflix-stand.js",
     "netflix-stumm-seite.js",

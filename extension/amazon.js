@@ -6074,33 +6074,165 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   } catch {
     /* Ohne Nachrichtenweg (Sandkasten) bleibt es beim ersten Schnappschuss. */
   }
+  /**
+   * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
+   *
+   * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
+   * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
+   * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
+   * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
+   * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
+   * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
+   * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
+   *
+   * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
+   * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
+   *
+   * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
+   * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
+   * und eine überholte Antwort ist schlimmer als keine.
+   */
+  function antwortUeberholt(e) {
+    return (
+      typeof e?.data?.fuerAdresse === 'string' &&
+      e.data.fuerAdresse !== location.pathname + location.search
+    )
+  }
+
+  /**
+   * **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
+   *
+   * Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
+   * 27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
+   * beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
+   * den Weg dorthin.
+   */
+  function antwortVermerken(e, jetzigeAdresse) {
+    notiere('antwort', {
+      fuerAdresse: jetzigeAdresse,
+      standAdresse: gesehen?.fuerAdresse ?? null,
+      nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
+      anzahl: (e.data.folgen ?? []).length,
+      ersetzt: Boolean(e.data.ersetzt),
+    })
+  }
+
+  /** Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
+  function angabenDerAltenAdresseVergessen() {
+    gemeldeteSeitenKennung = null
+    gemeldeterSerientitel = null
+    gemeldeteStaffelNummer = null
+    gemeldeterBand = null
+    letzteZahl = -1
+    gemeldeteStaffel = null
+    letzterStand = ''
+    letzterFortschritt = Date.now()
+  }
+
+  /*
+    **Die Adresse entscheidet, nicht ein Flag.**
+
+    Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
+    `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
+    Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
+
+    Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
+    ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
+    Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
+  */
+  function standAnAntwortBinden(e) {
+    const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
+    antwortVermerken(e, jetzigeAdresse)
+    /*
+      **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
+
+      Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
+      Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
+      Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
+      Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
+    */
+    if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+    }
+    if (gesehen.fuerAdresse !== jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+      angabenDerAltenAdresseVergessen()
+    }
+    if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
+    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
+  }
+
+  /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
+  function quelltextNachgeholt(daten) {
+    if (typeof daten.quelltext === 'string' && daten.quelltextFuer === location.pathname) {
+      ersatzQuelltext = { fuerPfad: daten.quelltextFuer, html: daten.quelltext }
+      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
+      htmlGelesenAm = Date.now()
+      notiere('quelltext-nachgeholt', { pfad: daten.quelltextFuer, zeichen: daten.quelltext.length })
+    }
+  }
+
+  /*
+    Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
+    Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
+  */
+  function seiteUebernehmen(s) {
+    if (s.kennung) gemeldeteSeitenKennung = s.kennung
+    if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
+    if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
+    if (s.band) gemeldeterBand = s.band
+    gesehen.seite = s
+  }
+
+  function fundUebernehmen(f) {
+    /*
+      **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
+
+      Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
+      vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
+      Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
+      ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
+      halbe Staffel ein Nein, das keine Quelle deckt.
+    */
+    if (f.verfuegbar === false) {
+      gesehen.gesperrt ??= new Map()
+      gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
+      return
+    }
+    if (Number.isFinite(f.nummer)) {
+      gesehen.nummern.add(f.nummer)
+      /*
+        Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
+        Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
+        gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
+        abzurufen.
+      */
+      /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
+      gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
+      gesehen.metaJeFolge ??= new Map()
+      gesehen.metaJeFolge.set(f.nummer, f)
+    }
+  }
+
+  function folgenUebernehmen(daten) {
+    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
+    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
+    if (Number.isFinite(daten.gesamt)) gesehen.gesamt = daten.gesamt
+    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
+    if (typeof daten.startAdresse === 'string') startAdresse = daten.startAdresse
+    quelltextNachgeholt(daten)
+    if (daten.seite) seiteUebernehmen(daten.seite)
+    // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
+    // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
+    for (const f of daten.funde ?? []) fundUebernehmen(f)
+  }
+
   window.addEventListener('message', (e) => {
     /* Die Antwort eines Durchgangs-Frames beantwortet `primeHoerer()`, schon vor dem Warten auf eine Kennung. */
     if (e?.data?.marke === 'ak-prime-frame') return
-    /**
-     * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
-     *
-     * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
-     * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
-     * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
-     * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
-     * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
-     * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
-     * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
-     *
-     * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
-     * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
-     *
-     * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
-     * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
-     * und eine überholte Antwort ist schlimmer als keine.
-     */
-    if (
-      typeof e?.data?.fuerAdresse === 'string' &&
-      e.data.fuerAdresse !== location.pathname + location.search
-    ) {
-      return
-    }
+    if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
     htmlNeuLesen()
@@ -6125,118 +6257,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      *
      * Zwei Zeilen tiefer stand das Literal die ganze Zeit richtig da.
      */
-    /*
-      **Die Adresse entscheidet, nicht ein Flag.**
-
-      Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
-      `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
-      Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
-
-      Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
-      ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
-      Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
-    */
-    if (e?.data?.marke === 'ak-amazon-folgen') {
-      const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
-      /*
-        **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
-
-        Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
-        27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
-        beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
-        den Weg dorthin.
-      */
-      notiere('antwort', {
-        fuerAdresse: jetzigeAdresse,
-        standAdresse: gesehen?.fuerAdresse ?? null,
-        nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
-        anzahl: (e.data.folgen ?? []).length,
-        ersetzt: Boolean(e.data.ersetzt),
-      })
-      /*
-        **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
-
-        Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
-        Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
-        Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
-        Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
-      */
-      if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-      }
-      if (gesehen.fuerAdresse !== jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-        /* Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
-        gemeldeteSeitenKennung = null
-        gemeldeterSerientitel = null
-        gemeldeteStaffelNummer = null
-        gemeldeterBand = null
-        letzteZahl = -1
-        gemeldeteStaffel = null
-        letzterStand = ''
-        letzterFortschritt = Date.now()
-      }
-      if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
-    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
-    }
+    if (e?.data?.marke === 'ak-amazon-folgen') standAnAntwortBinden(e)
     if (e.source !== window || e.data?.marke !== 'ak-amazon-folgen') return
-    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
-    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
-    if (Number.isFinite(e.data.gesamt)) gesehen.gesamt = e.data.gesamt
-    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
-    if (typeof e.data.startAdresse === 'string') startAdresse = e.data.startAdresse
-    /*
-      Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
-      Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
-    */
-    /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
-    if (typeof e.data.quelltext === 'string' && e.data.quelltextFuer === location.pathname) {
-      ersatzQuelltext = { fuerPfad: e.data.quelltextFuer, html: e.data.quelltext }
-      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
-      htmlGelesenAm = Date.now()
-      notiere('quelltext-nachgeholt', { pfad: e.data.quelltextFuer, zeichen: e.data.quelltext.length })
-    }
-    if (e.data.seite) {
-      const s = e.data.seite
-      if (s.kennung) gemeldeteSeitenKennung = s.kennung
-      if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
-      if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
-      if (s.band) gemeldeterBand = s.band
-      gesehen.seite = s
-    }
-    for (const f of e.data.funde ?? []) {
-      // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
-      // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
-      /*
-        **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
-
-        Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
-        vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
-        Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
-        ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
-        halbe Staffel ein Nein, das keine Quelle deckt.
-      */
-      if (f.verfuegbar === false) {
-        gesehen.gesperrt ??= new Map()
-        gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
-        continue
-      }
-      if (Number.isFinite(f.nummer)) {
-        gesehen.nummern.add(f.nummer)
-        /*
-          Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
-          Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
-          gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
-          abzurufen.
-        */
-        /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
-        gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
-        gesehen.metaJeFolge ??= new Map()
-        gesehen.metaJeFolge.set(f.nummer, f)
-      }
-    }
+    folgenUebernehmen(e.data)
     zeichnen()
   })
 

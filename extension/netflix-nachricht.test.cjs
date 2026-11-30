@@ -137,7 +137,7 @@ async function adresseGegenReihe() {
 async function spurenStand() {
   const spuren = { marke: 'ak-spuren', spuren: ['de'], reihe: '7', folge: 5, folge_nr: 3, staffel: 2, staffeln: [1, 2], serientitel: 'T', titel: 'X', folgeRoh: 'r', reiheRoh: 'q' }
   let r = await schicke(spuren)
-  pruefe('Spuren → Stand (folge_nr schlägt folgeNr)', r.stand.folgeNr === 3 && r.stand.staffel === 2 && r.stand.titel === 'X' && r.stand.reiheRoh === 'q', r.stand)
+  pruefe('Spuren → Stand (folge_nr schlägt folgeNr)', r.stand.folgeNr === 3 && r.stand.staffel === 2 && r.stand.titel === 'X' && r.stand.reiheRoh === 'q' && r.stand.serientitel === 'T' && r.stand.folgeRoh === 'r' && r.stand.reihe === '7' && r.stand.folge === 5 && r.stand.staffeln.length === 2, r.stand)
   pruefe('… und der Knopf wird gezeichnet', r.protokoll.join() === 'spurKnopf', r.protokoll)
   r = await schicke({ marke: 'ak-spuren', spuren: [], folgeNr: 4 })
   pruefe('folgeNr als Rückfall, fehlende Felder null', r.stand.folgeNr === 4 && r.stand.staffel === null && r.stand.serientitel === null && r.stand.folgeRoh === null, r.stand)

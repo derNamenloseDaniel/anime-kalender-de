@@ -1,14 +1,33 @@
 {
-  "scrapedAt": "2026-11-29T23:01:34.775Z",
+  "scrapedAt": "2026-11-30T03:01:31.876Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 7,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "Sprachhinweis älter als 45 Tage": 8
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "articleUrl": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "publishedAt": "2026-11-30",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-11-30",
+          "context": "ender, damit ihr keine Sendung verpasst! Premieren und Highlights Vom 30. November bis 6. Dezember 2026 gibt es wieder zahlreiche Anime-Prem"
+        },
+        {
+          "iso": "2026-12-06",
+          "context": "keine Sendung verpasst! Premieren und Highlights Vom 30. November bis 6. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highli"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Letzte Chance: 26 % Rabatt auf fast alles im AniMoon-Shop",
       "articleUrl": "https://www.anime2you.de/news/1077785/animoon-black-friday-letzte-chance/",

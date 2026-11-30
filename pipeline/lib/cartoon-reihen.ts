@@ -225,21 +225,3 @@ export function pruefeReihen(reihen: CartoonReihe[], hand: HandReihe[]): string[
   }
   return fehler
 }
-
-/** Frist in Tagen, nach der ein Eintrag neu gefragt wird. */
-export const ALTER_TAGE = 30
-
-function grenzeIso(heute: string): string {
-  return new Date(Date.parse(heute) - ALTER_TAGE * 864e5).toISOString().slice(0, 10)
-}
-
-/** Ist ein Eintrag für die TMDB-Frage fällig (fehlt oder älter als `ALTER_TAGE`)? */
-export function kennungFaellig(e: ReihenEintrag | undefined, heute: string, alle: boolean): boolean {
-  return alle || !e || e.geholtAm < grenzeIso(heute)
-}
-
-/** Wikidata-Items, deren Aussagen fehlen oder älter als `ALTER_TAGE` sind (je Item einmal). */
-export function offeneItems(daten: Record<string, ReihenEintrag>, heute: string, alle: boolean): string[] {
-  const grenze = grenzeIso(heute)
-  return [...new Set(Object.values(daten).filter((e) => e.qid && (alle || !e.rel || (e.aussagenAm ?? '') < grenze)).map((e) => e.qid!))]
-}

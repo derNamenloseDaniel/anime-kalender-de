@@ -99,7 +99,7 @@ pruefe('Adresswache: verlassene Seite mit Kennung und ihrem Titel gemerkt', verl
 
 /* --- 3. Die Kopfzeile „meldet: Name · Kennung" nimmt den Namen nur von der Kennung der Seite --- */
 console.log('Prime-Wechsel: Kopfzeile')
-const kopfText = ausschnitt(quelle, 'const wasGemeldetWird = ', '\n        })()')
+const kopfText = ausschnitt(quelle, 'const wasGemeldetWird = ', '\n      })()')
 function kopfLesen({ liste, auftrag, titel }) {
   const { klick } = handlerKompilieren(kopfText, {
     liste,

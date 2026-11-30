@@ -50,7 +50,7 @@ pruefe('mit passender zielAsin: kein Namensvergleich, Kasten bleibt', zeige({ ..
 
 /* Takt-Zweig: der Block aus amazon.js, mit Stellvertretern für die Seite. */
 const von = quelltext.indexOf("    const alterHinweis = document.querySelector('.ak-amazon-suchhinweis')")
-const bis = quelltext.indexOf('    beiStaffelwechsel()', von)
+const bis = quelltext.indexOf('\n  }\n', von)
 if (von < 0 || bis < 0) throw new Error('Takt-Block nicht gefunden')
 globalThis.document = {}
 vm.runInThisContext(readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8'))

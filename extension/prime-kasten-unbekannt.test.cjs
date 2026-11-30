@@ -49,7 +49,7 @@ pruefe('unbekannt, ohne Name', zeile(true, null, 'B0H') === 'Nicht auf der Prüf
 pruefe('ohne Name und Kennung: keine Kopfzeile', zeile(true, null, null) === '' && zeile(false, '', '') === '')
 
 /* Der echte Aufruf in amazon.js: `eintrag.unbekannt` kommt als Wahrheitswert an der Kopfzeile an. */
-const kopfText = ausschnitt(quelle, 'const wasGemeldetWird = ', '\n        })()')
+const kopfText = ausschnitt(quelle, 'const wasGemeldetWird = ', '\n      })()')
 function kopf(eintrag, titel) {
   return handlerKompilieren(kopfText, {
     liste: {},

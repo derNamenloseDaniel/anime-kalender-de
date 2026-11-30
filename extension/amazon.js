@@ -7227,243 +7227,203 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     setzStil(schutzflaeche, 'height', 'auto')
   }
 
-  function taktSchritt() {
-    const t0 = performance.now()
-    debugLeisteZeichnen()
-    /*
-      **Im Player zeigt die Erweiterung gar nichts.** Gesammelt wird auf der
-      Übersichtsseite; im Player gibt es nichts zu lesen und nichts zu melden,
-      dafür ein Bild, das niemand verdeckt haben will.
-    */
-    /*
-      **Zwei Gruende, sich unsichtbar zu machen — und nur eine Stelle dafuer.**
-
-      Der Player: Wer fernsieht, soll nichts von der Erweiterung sehen
-      (30.08.2026). Und die fremde Seite: Das Manifest laesst uns auf
-      `amazon.de/*` laufen, also auch auf jedem Monitor und jeder Kaffeemaschine
-      — dort hat der Kasten nichts verloren.
-
-      Beide zusammen in **einer** Bedingung, weil der Abriss des Kastens genau
-      einmal im Zeichenpfad stehen darf: Jede weitere Stelle bringt das Flackern
-      zurueck, das am 30.08.2026 abgestellt wurde — eine Zusicherung in
-      `amazon-uebersicht.test.cjs` zaehlt sie deshalb.
-    */
+  /**
+   * Zwei Gründe, sich unsichtbar zu machen — an einer Stelle: im Player (30.08.2026: wer fernsieht,
+   * sieht nichts von der Erweiterung) und auf fremden Seiten (das Manifest läuft auf `amazon.de/*`).
+   * Der Abriss des Kastens darf genau einmal im Zeichenpfad stehen, sonst kehrt das Flackern vom
+   * 30.08.2026 zurück; `amazon-uebersicht.test.cjs` zählt die Stelle.
+   */
+  function taktVerstecken() {
     if (imPlayer() || !seiteGehtUnsAn()) {
       knopf.style.display = 'none'
       uebersichtKnopf.style.display = 'none'
       document.querySelector('.ak-amazon-suchhinweis')?.remove()
       schutzflaecheZeigen(false)
-      return
+      return true
     }
-    uebersichtKnopf.style.display = ''
-    /*
-      **Der Knopf gehört in den Kasten, auch wenn der später entsteht.**
+    return false
+  }
 
-      Er zieht beim Aufbau des Kastens ein — nur entsteht der Kasten manchmal
-      erst danach (Titelseite mit geerbtem Auftrag). Dann stand er wieder
-      draußen, und im Kasten fehlte die Prüfliste. Der Takt holt das nach; er läuft ohnehin.
-    */
-    try {
-      /*
-        **Der Kasten steht immer, sobald die Erweiterung etwas zu sagen hat.**
+  /**
+   * Der Kasten steht, sobald die Erweiterung etwas zu sagen hat — auch ohne Auftrag, sonst standen
+   * nach der Meldung beide Knöpfe wieder frei nebeneinander. Ohne sichtbaren Knopf wird er nicht
+   * gebaut (30.08.2026).
+   */
+  function taktKastenHolen() {
+    const etwasZuZeigen =
+      uebersichtKnopf.style.display !== 'none' || knopf.style.display !== 'none'
+    let kasten = document.querySelector('.ak-amazon-suchhinweis')
+    if (!kasten && etwasZuZeigen) {
+      kasten = kastenSkelett()
+      kasten.classList.add('ak-nur-huelle')
+    }
+    return kasten
+  }
 
-        Er entstand früher nur, wenn es einen Auftrag zu zeigen gab. Nach der
-        Meldung gibt es keinen mehr — und dann standen die beiden Knöpfe wieder
-        frei nebeneinander.
-
-        Ohne sichtbaren Knopf wird er nicht gebaut: Wer gerade fernsieht, soll
-        nichts von der Erweiterung sehen (30.08.2026).
-      */
-      const etwasZuZeigen =
-        uebersichtKnopf.style.display !== 'none' || knopf.style.display !== 'none'
-      let kasten = document.querySelector('.ak-amazon-suchhinweis')
-      if (!kasten && etwasZuZeigen) {
-        kasten = kastenSkelett()
-        kasten.classList.add('ak-nur-huelle')
+  /** Über dem Knopf steht, was er meldet (Daniel, 05.09.2026): eine eigene Zeile, immer sichtbar. */
+  function taktMeldetZeile(kasten) {
+    const meldetZeile = kasten?.querySelector('.ak-z-inhalt')
+    if (!(meldetZeile && knopf.style.display !== 'none')) return
+    /* Dieselbe Quelle wie die Meldung, nicht `id`: das hinkt beim Wechsel nach (Daniel, 09.09.2026). */
+    const kennungJetzt = (() => {
+      try {
+        /* `asin()` fragt zuerst den Quelltext, und der hinkt nach (10.09.2026). */
+        return (quelltextVonFruehererSeite() ? asinAusAdresse() : asin()) ?? id
+      } catch {
+        return id
       }
-
-      /*
-        **Jede Zeile hat ihren Platz, und der bleibt leer, bis sein Inhalt da
-        ist.** Der Takt schiebt nur hinein und räumt nicht mehr um — die Zeilen
-        selbst entstehen einmal in `kastenSkelett()`.
-      */
-      /*
-        **Über dem Knopf steht, was er meldet.**
-
-        Daniel am 05.09.2026: „wieso steht nicht welche asin/serientitel gemeldet
-        wird auf melde button?" Auf seiner Aufnahme stand dort „✕ keine Folgen
-        für diese Staffel — melden" und sonst nichts — die Seite hiess „Cats",
-        der Auftrag „Mao Yu Tao Hua Yuan", und welcher von beiden gleich in den
-        Datensatz geht, war nicht zu sehen.
-
-        Auf seine Wahl hin steht es als **eigene Zeile über dem Knopf** statt am
-        Knopf selbst: Der bleibt damit kurz, und die Angabe ist immer sichtbar
-        statt nur beim Darüberfahren.
-      */
-      const meldetZeile = kasten?.querySelector('.ak-z-inhalt')
-      if (meldetZeile && knopf.style.display !== 'none') {
-        /*
-          **Dieselbe Quelle wie die Meldung — sonst zeigt die Zeile etwas anderes an,
-          als der Knopf sendet.**
-
-          Nicht `id`: das zieht nur `beiStaffelwechsel()` nach, die Meldung liest die
-          Adresse (Daniel, 09.09.2026: Zeile nannte nach dem Wechsel die Staffel davor).
-        */
-        const kennungJetzt = (() => {
-          try {
-            /*
-              `asin()` fragt zuerst den Quelltext, und der hinkt nach (10.09.2026: vier Sekunden
-              lang die Kennung der verlassenen Seite in der Kopfzeile).
-            */
-            return (quelltextVonFruehererSeite() ? asinAusAdresse() : asin()) ?? id
-          } catch {
-            return id
-          }
-        })()
-        const wasGemeldetWird = (() => {
-          /*
-            **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): Wo der Knopf wegbleibt,
-            wird auch nichts angekündigt — dieselbe Entscheidung wie beim Knopf.
-          */
-          try {
-            if (meldenVersteckt()) return ''
-          } catch {
-            /* Ohne Auskunft bleibt es bei der Kopfzeile. */
-          }
-          /* Nur die Kennung der Seite zählt: `id` hinkt beim Wechsel hinterher und nennt den alten Titel. */
-          const e = liste[kennungJetzt]
-          /*
-            Der Auftragstitel steht vor dem Seitentitel (09.09.2026: „Chatverlauf" aus Amazons
-            Navigationsleiste) — aber nur, wenn der Auftrag zu dieser Kennung gehört.
-          */
-          const ausAuftrag = (() => {
-            try {
-              const a = suchauftrag()
-              return a && (!a.zielAsin || zurReihe(a.zielAsin, kennungJetzt)) ? (a.titel ?? null) : null
-            } catch {
-              return null
-            }
-          })()
-          const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
-          return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
-        })()
-        let z = meldetZeile.querySelector('.ak-meldet')
-        if (wasGemeldetWird) {
-          if (!z) {
-            z = document.createElement('div')
-            z.className = 'ak-meldet'
-            meldetZeile.appendChild(z)
-          }
-          /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
-          if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
-          z.dataset.kennung = kennungJetzt ?? ''
-        } else if (z) {
-          z.remove()
-        }
+    })()
+    const wasGemeldetWird = (() => {
+      /* Wo der Knopf wegbleibt, wird auch nichts angekündigt (Daniel, 13.09.2026). */
+      try {
+        if (meldenVersteckt()) return ''
+      } catch {
+        /* Ohne Auskunft bleibt es bei der Kopfzeile. */
       }
-
-      /*
-        **Der aniSearch-Verweis gehört in den Takt, nicht in den Hinweiskasten.**
-
-        Seit 4.12.8 nimmt `hinweisKasten()` die Kennung aus der Liste — nur
-        läuft die Funktion gar nicht, wenn der Kasten keinen Titel bekommt. Bei
-        den vier Titel-Aufträgen ist das der Regelfall: Dort steht die blosse
-        Hülle mit Knopf und Fußzeile, und die Fußzeile blieb rechts leer.
-
-        Hier greift es unabhängig davon: Der Takt läuft immer, und wer zuerst
-        füllt, gewinnt — `hinweisKasten()` prüft dieselbe Bedingung
-        (`!rechts.firstChild`) und lässt eine vorhandene Zeile in Ruhe.
-      */
-      const rechtsPlatz = kasten?.querySelector('.ak-such-fuss-rechts')
-      if (rechtsPlatz && !rechtsPlatz.firstChild) {
+      /* Nur die Kennung der Seite zählt: `id` hinkt beim Wechsel hinterher und nennt den alten Titel. */
+      const e = liste[kennungJetzt]
+      /* Der Auftragstitel steht vor dem Seitentitel (09.09.2026) — aber nur für diese Kennung. */
+      const ausAuftrag = (() => {
         try {
-          const e = liste[id]
-          const asId = e?.eintraege?.find((x) => x?.asId)?.asId
-          if (asId) {
-            rechtsPlatz.appendChild(
-              kastenVerweis('aniSearch', 'https://www.anisearch.de/anime/' + asId),
-            )
-          } else if (e?.titel) {
-            /* Ohne Kennung bleibt die Suche über den Kern des Namens — wie beim Suchauftrag. */
-            const kern = e.titel.split(/[:—–(]/)[0].trim() || e.titel
-            rechtsPlatz.appendChild(
-              kastenVerweis('aniSearch', 'https://www.anisearch.de/search?q=' + encodeURIComponent(kern)),
-            )
-          }
+          const a = suchauftrag()
+          return a && (!a.zielAsin || zurReihe(a.zielAsin, kennungJetzt)) ? (a.titel ?? null) : null
         } catch {
-          /* Ohne Auftrag bleibt der Platz leer — er ist eine Zugabe, keine Bedingung. */
+          return null
         }
+      })()
+      const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
+      return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
+    })()
+    let z = meldetZeile.querySelector('.ak-meldet')
+    if (wasGemeldetWird) {
+      if (!z) {
+        z = document.createElement('div')
+        z.className = 'ak-meldet'
+        meldetZeile.appendChild(z)
       }
+      /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
+      if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
+      z.dataset.kennung = kennungJetzt ?? ''
+    } else if (z) {
+      z.remove()
+    }
+  }
 
-      const mitte = kasten?.querySelector('.ak-such-fuss-mitte')
-      if (mitte) {
-        /*
-          Der Prüflisten-Knopf zieht in die Mitte der Fußzeile. Solange der
-          Briefkasten schweigt, steht dort ein Ladering; steht fest, dass kein
-          Knopf kommt (Antwort da, Knopf versteckt), weicht er ersatzlos.
-
-          Ohne diese zweite Bedingung pulsierte der Platzhalter im Video vom
-          02.09.2026 vier Sekunden lang weiter, bis zum Ende der Aufnahme.
-        */
-        const platz = mitte.querySelector('.ak-laedt')
-        if (uebersichtKnopf.style.display === 'none') {
-          if (briefkastenAdressen) platz?.remove()
-          else if (!platz) mitte.appendChild(ladeRing('Prüfliste'))
-        } else if (uebersichtKnopf.parentElement !== mitte) {
-          uebersichtKnopf.classList.add('ak-uebersicht-innen')
-          platz?.remove()
-          mitte.appendChild(uebersichtKnopf)
-        }
+  /**
+   * Der aniSearch-Verweis gehört in den Takt, nicht in den Hinweiskasten: `hinweisKasten()` läuft bei
+   * Titel-Aufträgen gar nicht. Wer zuerst füllt, gewinnt — `hinweisKasten()` prüft `!rechts.firstChild`.
+   */
+  function taktAnisearchVerweis(kasten) {
+    const rechtsPlatz = kasten?.querySelector('.ak-such-fuss-rechts')
+    if (!(rechtsPlatz && !rechtsPlatz.firstChild)) return
+    try {
+      const e = liste[id]
+      const asId = e?.eintraege?.find((x) => x?.asId)?.asId
+      if (asId) {
+        rechtsPlatz.appendChild(
+          kastenVerweis('aniSearch', 'https://www.anisearch.de/anime/' + asId),
+        )
+      } else if (e?.titel) {
+        /* Ohne Kennung bleibt die Suche über den Kern des Namens — wie beim Suchauftrag. */
+        const kern = e.titel.split(/[:—–(]/)[0].trim() || e.titel
+        rechtsPlatz.appendChild(
+          kastenVerweis('aniSearch', 'https://www.anisearch.de/search?q=' + encodeURIComponent(kern)),
+        )
       }
+    } catch {
+      /* Ohne Auftrag bleibt der Platz leer — er ist eine Zugabe, keine Bedingung. */
+    }
+  }
 
-      /*
-        **Die Meldezeile trägt entweder den Knopf oder die Marke „gemeldet ✓".**
+  /**
+   * Der Prüflisten-Knopf zieht in die Mitte der Fußzeile. Bis der Briefkasten antwortet, steht dort ein
+   * Ladering; steht fest, dass kein Knopf kommt, weicht er ersatzlos (Video vom 02.09.2026).
+   */
+  function taktPruefListeMitte(kasten) {
+    const mitte = kasten?.querySelector('.ak-such-fuss-mitte')
+    if (!mitte) return
+    const platz = mitte.querySelector('.ak-laedt')
+    if (uebersichtKnopf.style.display === 'none') {
+      if (briefkastenAdressen) platz?.remove()
+      else if (!platz) mitte.appendChild(ladeRing('Prüfliste'))
+    } else if (uebersichtKnopf.parentElement !== mitte) {
+      uebersichtKnopf.classList.add('ak-uebersicht-innen')
+      platz?.remove()
+      mitte.appendChild(uebersichtKnopf)
+    }
+  }
 
-        Beides sagt dasselbe über denselben Gegenstand, deshalb derselbe Platz.
-        Solange keins von beidem feststeht, hält ein Ladering die Höhe — die
-        Zeile darf nicht nachträglich erscheinen.
-      */
-      const meldeZeile = kasten?.querySelector('.ak-z-melden')
-      if (meldeZeile) {
-        if (knopf.style.display !== 'none') {
-          if (knopf.parentElement !== meldeZeile) {
-            knopf.classList.add('ak-amazon-knopf-innen')
-            meldeZeile.replaceChildren(knopf)
-          }
-        } else {
-          const marke = kasten.querySelector('.ak-z-inhalt .ak-such-fertig')
-          if (marke) meldeZeile.replaceChildren(marke)
-          else if (!briefkastenAdressen && !meldeZeile.firstChild) {
-            meldeZeile.appendChild(ladeRing('Meldezustand'))
-          } else if (briefkastenAdressen && meldeZeile.querySelector('.ak-laedt')) {
-            meldeZeile.replaceChildren()
-          }
-        }
+  /**
+   * Die Meldezeile trägt den Knopf oder die Marke „gemeldet ✓" — beides sagt dasselbe, also derselbe
+   * Platz. Bis eins feststeht, hält ein Ladering die Höhe: die Zeile darf nicht nachträglich erscheinen.
+   */
+  function taktMeldeZeile(kasten) {
+    const meldeZeile = kasten?.querySelector('.ak-z-melden')
+    if (!meldeZeile) return
+    if (knopf.style.display !== 'none') {
+      if (knopf.parentElement !== meldeZeile) {
+        knopf.classList.add('ak-amazon-knopf-innen')
+        meldeZeile.replaceChildren(knopf)
       }
+    } else {
+      const marke = kasten.querySelector('.ak-z-inhalt .ak-such-fertig')
+      if (marke) meldeZeile.replaceChildren(marke)
+      else if (!briefkastenAdressen && !meldeZeile.firstChild) {
+        meldeZeile.appendChild(ladeRing('Meldezustand'))
+      } else if (briefkastenAdressen && meldeZeile.querySelector('.ak-laedt')) {
+        meldeZeile.replaceChildren()
+      }
+    }
+  }
+
+  /** Der Takt misst sich selbst (`taktSchnitt` im Bericht). */
+  function taktMessen(t0) {
+    taktMs = performance.now() - t0
+    taktSumme += taktMs
+    takte++
+    if (taktMs > taktMax) taktMax = taktMs
+  }
+
+  /**
+   * Der Takt hält an, sobald es nichts mehr zu tun gibt: gemessen am 25.08.2026 verbrauchte er 45 % der
+   * Zeit (zwanzig Regex-Läufe über 2,2 Mio. Zeichen, zweimal je Sekunde), auch wenn längst alles gelesen
+   * war. Sind alle Folgen der Staffel da, geht er auf vier Sekunden und kehrt bei neuer Adresse oder
+   * neuem Zählstand zurück.
+   */
+  function taktTempo() {
+    const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
+    if (fertig !== langsam) {
+      langsam = fertig
+      clearInterval(taktGeber)
+      taktGeber = setInterval(taktSchritt, langsam ? 4000 : 500)
+    }
+  }
+
+  function taktSchritt() {
+    const t0 = performance.now()
+    debugLeisteZeichnen()
+    if (taktVerstecken()) return
+    uebersichtKnopf.style.display = ''
+    /* Der Knopf zieht beim Aufbau des Kastens ein; entsteht der später, holt der Takt es nach. */
+    try {
+      const kasten = taktKastenHolen()
+      taktMeldetZeile(kasten)
+      taktAnisearchVerweis(kasten)
+      taktPruefListeMitte(kasten)
+      taktMeldeZeile(kasten)
     } catch {
       /* Ohne Kasten bleibt er, wo er ist. */
     }
     schutzflaecheZeigen(true)
     /*
-      **Ein Hinweiskasten einer anderen Seite wird weggeräumt und neu gebaut.**
-
-      Prime Video wechselt ohne Neuladen; beide Hinweise entstehen aber nur
-      beim Seitenaufbau. Ohne diese Zeilen bleibt der Befund der Suchseite über
-      einer Titelseite stehen und behauptet dort „Anderes Werk", während der
-      Melde-Weg gerade offen wäre (Daniel, 30.08.2026, an „Danmachi").
-
-      Neu aufgebaut wird nur der Auftragshinweis: Der Suchhinweis gehört auf
-      eine Trefferliste, und die erreicht man nicht per Wechsel innerhalb des
-      Titelbereichs.
+      Ein Hinweiskasten einer anderen Seite wird neu gezeichnet: Prime wechselt ohne Neuladen, beide
+      Hinweise entstehen aber nur beim Seitenaufbau (Daniel, 30.08.2026, „Danmachi"). Neu gezeichnet,
+      nicht abgerissen — sonst verschwinden Elemente für Sekundenbruchteile (Video vom 02.09.2026).
     */
     const alterHinweis = document.querySelector('.ak-amazon-suchhinweis')
     if (alterHinweis) {
       const andereAdresse = alterHinweis.dataset.fuerAdresse !== kastenAdresse()
-      /*
-        Die Folgenzahl kommt Sekunden nach dem Seitenaufbau — und sie
-        entscheidet, welchen Zweig der Auftragshinweis wählt. Ändert sie sich,
-        wird er neu gebaut.
-      */
+      /* Die Folgenzahl kommt Sekunden nach dem Seitenaufbau und entscheidet den Zweig des Auftragshinweises. */
       let andereFolgen = false
       try {
         andereFolgen = alterHinweis.dataset.beiFolgen !== globalThis.akPrimeFolgenStand(gesehen, location)
@@ -7472,30 +7432,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       }
       const andereErwartungen = alterHinweis.dataset.beiErwartungen !== erwartungsMarke()
       if (andereAdresse || andereFolgen || andereErwartungen) {
-        /*
-          Neu **gezeichnet**, nicht abgerissen. Bis 4.11.0 stand hier ein
-          `remove()`, und der folgende Aufruf baute den Kasten von vorn — im
-          Video vom 02.09.2026 der Moment, in dem Elemente verschwinden
-          (Frames 239/240) und Sekundenbruchteile später zurückkommen (277/278).
-
-          Beide Bauer schreiben jetzt in die bestehenden Zeilen; was sich nicht
-          geändert hat, wird nicht angefasst (Signatur in `hinweisKasten`), und
-          den Adresswechsel erledigt `kastenSkelett()`.
-        */
         try {
-          /*
-            **Auf einer Suchseite baut ihn `zeigeSuchhinweis()`, sonst `zeigeAuftragshinweis()`.**
-
-            Bis 4.1.3 stand hier nur der zweite. Auf Titelseiten genügte das, weil
-            der Pfad dort die Kennung trägt und ein Wechsel die Seite neu lädt.
-            Auf Suchseiten war `andereAdresse` nie wahr — der Pfad ist immer
-            `/s` —, also wurde der Kasten dort nie ersetzt: Er zeigte den Auftrag
-            von vorhin.
-
-            Seit der Vergleich die Query einschließt, greift der Zweig auch dort.
-            Nur baute ihn danach niemand neu, und der Kasten war ganz weg
-            („wo ist die extension?"). Beide Bauer gehören hierher.
-          */
+          /* Auf einer Suchseite baut ihn `zeigeSuchhinweis()`, sonst `zeigeAuftragshinweis()` (4.1.3: sonst fehlte der Kasten dort). */
           globalThis.akPrimeKastenNeu(alterHinweis, kastenAdresse(), location.pathname, { suche: zeigeSuchhinweis, titel: zeigeAuftragshinweis, huelle: () => kastenSkelett().classList.add('ak-nur-huelle') })
         } catch {
           /* Ohne Auftrag gibt es nichts zu zeigen — der alte Kasten ist trotzdem weg. */
@@ -7504,45 +7442,12 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
     beiStaffelwechsel()
     zeichnen()
-    /**
-     * Auch der Uebersichts-Knopf gehoert in den Takt.
-     *
-     * Er wurde bisher nur beim Start und nach einer Meldung gezeichnet.
-     * Stirbt die Verbindung mitten in der Sitzung -- beim Neuladen der
-     * Erweiterung --, blieb dort weiter "384 Prime-Titel offen" stehen,
-     * obwohl ein Klick nichts mehr bewirkt haette.
-     */
+    /* Auch der Übersichts-Knopf gehört in den Takt: nach dem Neuladen der Erweiterung zeigte er sonst einen toten Stand. */
     uebersichtZeichnen()
     /* Erst nach dem Zeichnen messen: vorher stehen die Elemente noch anders. */
     schutzflaecheAnpassen()
-    taktMs = performance.now() - t0
-    taktSumme += taktMs
-    takte++
-    if (taktMs > taktMax) taktMax = taktMs
-    /**
-     * **Der Takt hält an, sobald es nichts mehr zu tun gibt.**
-     *
-     * Gemessen am 25.08.2026 in Daniels Sitzung: `taktSchnitt: 226 ms` bei
-     * einem Takt von 500 ms — die Erweiterung verbrauchte **45 % der Zeit**,
-     * Spitze 417 ms. Der Quelltext einer Prime-Seite ist dabei **2,2 Millionen
-     * Zeichen** groß, nicht die zuvor angenommene knappe Million.
-     *
-     * Das ist die Erklärung für „it impacts performance drastically": Nicht
-     * eine teure Einzelstelle, sondern zwanzig Regex-Läufe über zwei Megabyte,
-     * zweimal je Sekunde, **auch wenn längst alles gelesen ist**.
-     *
-     * Ist der Zählstand vollständig — alle Folgen der Staffel liegen vor —,
-     * ändert weiteres Lesen nichts mehr. Der Takt geht dann auf vier Sekunden
-     * und kehrt sofort zurück, sobald sich Adresse oder Zählstand ändern. Das
-     * ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
-     * schon verfolgt.
-     */
-    const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
-    if (fertig !== langsam) {
-      langsam = fertig
-      clearInterval(taktGeber)
-      taktGeber = setInterval(taktSchritt, langsam ? 4000 : 500)
-    }
+    taktMessen(t0)
+    taktTempo()
   }
 
   let taktGeber = setInterval(taktSchritt, 500)

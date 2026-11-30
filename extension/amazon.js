@@ -7533,34 +7533,46 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   // --- Melden --------------------------------------------------------------
 
   const abweisenMitGrund = (grund) => globalThis.akPrimeGrundZeigen(knopf, grund, abweisen)
-  knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {
+
+  // --- Klick-Hilfen (Teile des Klick-Handlers; die Tests schneiden sie mit ihm heraus) ---
+
+  /** Verbindung und Titel der Seite; liefert die Karte der Seite oder `null` (abgewiesen). */
+  const klickSeite = () => {
     if (!verbindungLebt()) {
       abweisen('Erweiterung neu geladen')
       knopf.textContent = '↻ Seite neu laden'
       knopf.title = 'Die Erweiterung wurde neu geladen. Diese Seite kennt sie noch nicht — einmal aktualisieren, dann geht es weiter.'
-      return
+      return null
     }
     /* Die Seite des Klicks: ohne Titel in der Adresse gibt es nichts zu melden, und was nach einem Wechsel noch läuft, wird nicht gesendet. */
     const seitenKarte = titelBindung.karte()
-    if (!seitenKarte) return abweisenMitGrund('Kein Titel geöffnet')
-    // „Nicht abrufbar" ist eine eigene Aussage, kein Sonderfall von „kein
-    // Deutsch" — siehe den Kommentar am Knopf.
-    /* Auf den gespeicherten Stand warten, statt den Klick zu verwerfen: Direkt nach dem Laden ist `erledigt` noch leer, und ein Klick meldete zum zweiten Mal. */
-    if (!standGeladen) {
-      try {
-        await standFertig
-      } catch {
-        /* Ohne Speicher bleibt es beim ungeprüften Stand. */
-      }
-      // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
-      // längst gemeldet.
-      if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
-        abweisen('schon gemeldet', true)
-        letzterStand = ''
-        zeichnen()
-        return
-      }
+    if (!seitenKarte) {
+      abweisenMitGrund('Kein Titel geöffnet')
+      return null
     }
+    return seitenKarte
+  }
+
+  /* Auf den gespeicherten Stand warten, statt den Klick zu verwerfen: Direkt nach dem Laden ist `erledigt` noch leer, und ein Klick meldete zum zweiten Mal. */
+  const klickStandAbwarten = async () => {
+    try {
+      await standFertig
+    } catch {
+      /* Ohne Speicher bleibt es beim ungeprüften Stand. */
+    }
+    // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
+    // längst gemeldet.
+    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
+      abweisen('schon gemeldet', true)
+      letzterStand = ''
+      zeichnen()
+      return true
+    }
+    return false
+  }
+
+  /** Staffelwechsel, Widerspruch zwischen Name und Kennung, Neuladen; `true`, wenn der Klick hier endet. */
+  const klickGesperrt = () => {
     /**
      * Steht der Knopf auf „Neuladen", meldet er nicht — er lädt neu.
      *
@@ -7579,19 +7591,29 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      */
     if (knopf.dataset.wechselt === 'true' && knopf.dataset.neuLaden !== 'true') {
       abweisenMitGrund('Staffelwechsel läuft')
-      return
+      return true
     }
     /* Alter Name mit neuer ASIN wäre Falschdaten: Name und Kennung müssen von derselben Seite stammen. */
     const widerspruch = globalThis.akPrimeMeldungWiderspruch(document, quelltextVonFruehererSeite(), asinAusAdresse(), asinAusSeite(), eintrag.titel ?? seitenTitel(), titelVerlassen)
-    if (widerspruch) return abweisenMitGrund(widerspruch)
+    if (widerspruch) {
+      abweisenMitGrund(widerspruch)
+      return true
+    }
     if (knopf.dataset.neuLaden === 'true') {
       knopf.textContent = '↻ lädt neu …'
       // Defensiv: Im Testsandkasten gibt es kein `reload`.
       if (typeof location?.reload === 'function') location.reload()
       abweisen('Seite lädt neu')
-      return
+      return true
     }
+    return false
+  }
+
+  /** Liest die Folgen und prüft, ob eine Meldung erlaubt ist; liefert den Befund oder `null` (abgewiesen). */
+  const klickBefund = () => {
     htmlNeuLesen()
+    // „Nicht abrufbar" ist eine eigene Aussage, kein Sonderfall von „kein
+    // Deutsch" — siehe den Kommentar am Knopf.
     const nichtAbrufbar = knopf.dataset.tot === 'true'
     const sprachen = sprachenAusFolgen()
     const geladen = geladeneFolgen()
@@ -7599,7 +7621,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     // (der Bau könnte sie per Namen einem Titel zuordnen und dessen Wege aufheben).
     if (!geladen && (!nichtAbrufbar || eintrag.unbekannt)) {
       abweisenMitGrund('keine Folge gelesen')
-      return
+      return null
     }
     const deutsch = deutschInFolgen()
     /**
@@ -7647,27 +7669,32 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         letzterStand = ''
         zeichnen()
       }, 4000)
-      return
+      return null
     }
-    /**
-     * Jeder Schritt sagt, dass er dran ist — und keiner darf ewig dauern.
-     *
-     * Am 24.08.2026 blieb der Knopf eine Minute auf „sende …" stehen. Der
-     * Worker antwortet in 0,2 Sekunden (gemessen, dreimal), also hing etwas
-     * davor — nur ließ sich von außen nicht sagen, was: Der Vorgang hat drei
-     * Wartestellen und alle drei sahen gleich aus.
-     *
-     * Statt zu raten, was hängt, sagt es der Knopf. Und nach fünfzehn Sekunden
-     * bricht er ab: Ein Vorgang, der so lange braucht, kommt nicht mehr, und
-     * ein Knopf, der ewig „sende …" zeigt, sagt weniger als einer, der einen
-     * Fehler nennt.
-     */
-    const mitFrist = (zusage, was) =>
-      Promise.race([
-        Promise.resolve(zusage).then((r) => r ?? Promise.reject(new Error(`${was} antwortet nicht`))),
-        new Promise((_, ab) => setTimeout(() => ab(new Error(`${was} antwortet nicht`)), 15000)),
-      ])
+    return { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN }
+  }
 
+  /**
+   * Jeder Schritt sagt, dass er dran ist — und keiner darf ewig dauern.
+   *
+   * Am 24.08.2026 blieb der Knopf eine Minute auf „sende …" stehen. Der
+   * Worker antwortet in 0,2 Sekunden (gemessen, dreimal), also hing etwas
+   * davor — nur ließ sich von außen nicht sagen, was: Der Vorgang hat drei
+   * Wartestellen und alle drei sahen gleich aus.
+   *
+   * Statt zu raten, was hängt, sagt es der Knopf. Und nach fünfzehn Sekunden
+   * bricht er ab: Ein Vorgang, der so lange braucht, kommt nicht mehr, und
+   * ein Knopf, der ewig „sende …" zeigt, sagt weniger als einer, der einen
+   * Fehler nennt.
+   */
+  const mitFrist = (zusage, was) =>
+    Promise.race([
+      Promise.resolve(zusage).then((r) => r ?? Promise.reject(new Error(`${was} antwortet nicht`))),
+      new Promise((_, ab) => setTimeout(() => ab(new Error(`${was} antwortet nicht`)), 15000)),
+    ])
+
+  /** Holt den Zugangsschlüssel und stellt den Knopf auf „sende …“; liefert den Schlüssel oder `null` (abgewiesen). */
+  const klickSendebereit = async (seitenKarte) => {
     knopf.disabled = true
     let token
     try {
@@ -7680,96 +7707,373 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         letzterStand = ''
         zeichnen()
       }, 3000)
-      return
+      return null
     }
     if (!token) {
       abweisen('kein Token')
       knopf.textContent = globalThis.akKontext.keinTokenText()
-      return
+      return null
     }
-    if (!titelBindung.gueltig(seitenKarte)) return abweisenMitGrund('Seite verlassen — nicht gemeldet')
+    if (!titelBindung.gueltig(seitenKarte)) {
+      abweisenMitGrund('Seite verlassen — nicht gemeldet')
+      return null
+    }
     sendetGerade = true
     knopf.disabled = true
     knopf.textContent = 'sende …'
+    return token
+  }
 
-    /**
-     * **Trägt jede Folge dieselben Sprachen — oder ist die Staffel gemischt?**
-     *
-     * Bei „Kill Blue" (`B0GTN94C9M`) trägt Folge 1 bis 4 `["Deutsch","日本語"]`
-     * und Folge 5 bis 12 nur `["日本語"]`. Bis zum 25.08.2026 wurde daraus eine
-     * Meldung „🇩🇪 Deutsch · 12 Folgen" — zwölf behauptet, vier vorhanden.
-     * Daniel hat es an drei Quellen unabhängig gemessen (ADN 4, Netflix 4,
-     * Crunchyroll 0); Amazon selbst liefert es je Folge und liefert es richtig.
-     *
-     * Ist die Staffel **einheitlich**, bleibt es bei einer Meldung wie bisher —
-     * sonst schwölle der Briefkasten um das Zwölffache an, ohne mehr zu sagen.
-     * Nur bei **Mischung** geht eine Meldung je Folge raus, jede mit ihrer
-     * eigenen `folge_nr`. Aus denen baut `fetch-pruefungen.ts` die
-     * `dubRanges`; das Feld gibt es dort seit jeher, es kam nur nie etwas an.
-     */
-    const meldeTeile = () => {
-      const karte = gesehen.jeFolge
-      if (!karte || karte.size < 2) return [null]
-      /*
-        **Eine Folge ohne Tonspurangabe wird nicht gemeldet — sie hat nichts gesagt.**
+  /**
+   * **Trägt jede Folge dieselben Sprachen — oder ist die Staffel gemischt?**
+   *
+   * Bei „Kill Blue" (`B0GTN94C9M`) trägt Folge 1 bis 4 `["Deutsch","日本語"]`
+   * und Folge 5 bis 12 nur `["日本語"]`. Bis zum 25.08.2026 wurde daraus eine
+   * Meldung „🇩🇪 Deutsch · 12 Folgen" — zwölf behauptet, vier vorhanden.
+   * Daniel hat es an drei Quellen unabhängig gemessen (ADN 4, Netflix 4,
+   * Crunchyroll 0); Amazon selbst liefert es je Folge und liefert es richtig.
+   *
+   * Ist die Staffel **einheitlich**, bleibt es bei einer Meldung wie bisher —
+   * sonst schwölle der Briefkasten um das Zwölffache an, ohne mehr zu sagen.
+   * Nur bei **Mischung** geht eine Meldung je Folge raus, jede mit ihrer
+   * eigenen `folge_nr`. Aus denen baut `fetch-pruefungen.ts` die
+   * `dubRanges`; das Feld gibt es dort seit jeher, es kam nur nie etwas an.
+   */
+  const meldeTeile = () => {
+    const karte = gesehen.jeFolge
+    if (!karte || karte.size < 2) return [null]
+    /*
+      **Eine Folge ohne Tonspurangabe wird nicht gemeldet — sie hat nichts gesagt.**
 
-        Captain Tsubasa 2018, 15.09.2026 (Meldungen 4483 ff.): Folgen 25–52 kamen
-        über den Crunchyroll-Kanal ohne Abo mit leerem `audioTracks` und gingen als
-        `kein_dub` raus. Leer heißt „nicht gezeigt", nicht „kein Deutsch". Solche
-        Folgen machen die Staffel trotzdem zur Mischung — sonst würde aus 53–91
-        Deutsch eine Meldung über alle 91 Folgen.
-      */
-      const bekannt = [...karte.entries()].filter(([, namen]) => (namen ?? []).length)
-      if (!bekannt.length) return [null]
-      const gemischt =
-        bekannt.length < karte.size || bekannt.some(([, n]) => hatDeutsch(n) !== hatDeutsch(bekannt[0][1]))
-      if (!gemischt) return [null]
-      return bekannt
-        .sort((a, b) => a[0] - b[0])
-        .map(([nr, namen]) => ({ folgeNr: nr, sprachen: namen, deutsch: hatDeutsch(namen) }))
-    }
+      Captain Tsubasa 2018, 15.09.2026 (Meldungen 4483 ff.): Folgen 25–52 kamen
+      über den Crunchyroll-Kanal ohne Abo mit leerem `audioTracks` und gingen als
+      `kein_dub` raus. Leer heißt „nicht gezeigt", nicht „kein Deutsch". Solche
+      Folgen machen die Staffel trotzdem zur Mischung — sonst würde aus 53–91
+      Deutsch eine Meldung über alle 91 Folgen.
+    */
+    const bekannt = [...karte.entries()].filter(([, namen]) => (namen ?? []).length)
+    if (!bekannt.length) return [null]
+    const gemischt =
+      bekannt.length < karte.size || bekannt.some(([, n]) => hatDeutsch(n) !== hatDeutsch(bekannt[0][1]))
+    if (!gemischt) return [null]
+    return bekannt
+      .sort((a, b) => a[0] - b[0])
+      .map(([nr, namen]) => ({ folgeNr: nr, sprachen: namen, deutsch: hatDeutsch(namen) }))
+  }
 
-    const teile = meldeTeile()
-    if (teile.length > 1) knopf.textContent = `sende ${teile.length} Folgen …`
-
-    try {
-      let antwort
-      for (const teil of teile) {
+  /** Sendet je Teil eine Meldung; liefert die letzte Antwort (bei der ersten nicht-ok-Antwort ist Schluss). */
+  const meldungenAbsetzen = async (teile, token, seitenKarte, befund) => {
+    const { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN } = befund
+    let antwort
+    for (const teil of teile) {
       if (!titelBindung.gueltig(seitenKarte)) throw new Error('Seite verlassen, Rest nicht gemeldet')
       antwort = await mitFrist(
         fetch(WORKER, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-        body: JSON.stringify(globalThis.akPrimeMeldungKoerper(teil, {
-          meldungKopf: () => globalThis.akKontext.meldungKopf(),
-          eintrag,
-          suchauftrag,
-          asin,
-          kennungAus,
-          sprachen,
-          nichtAbrufbar,
-          deutsch,
-          seitenTitel,
-          staffelNummer,
-          gemeldeterBand,
-          zugangsart,
-          ueberKanal,
-          geladen,
-          abos,
-          gesehen,
-          vollstaendig,
-          gesperrtN,
-          asinAusAdresse,
-          id,
-          staffelAusAdresse,
-          seitenLage,
-          ausgabenDieserStaffel,
-        })),
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
+          body: JSON.stringify(globalThis.akPrimeMeldungKoerper(teil, {
+            meldungKopf: () => globalThis.akKontext.meldungKopf(),
+            eintrag,
+            suchauftrag,
+            asin,
+            kennungAus,
+            sprachen,
+            nichtAbrufbar,
+            deutsch,
+            seitenTitel,
+            staffelNummer,
+            gemeldeterBand,
+            zugangsart,
+            ueberKanal,
+            geladen,
+            abos,
+            gesehen,
+            vollstaendig,
+            gesperrtN,
+            asinAusAdresse,
+            id,
+            staffelAusAdresse,
+            seitenLage,
+            ausgabenDieserStaffel,
+          })),
         }),
         'Der Anime-Kalender',
       )
       if (!antwort.ok) break
+    }
+    return antwort
+  }
+
+  /** Der Speicher ist die gemeinsame Sache mehrerer Tabs: frisch lesen und mit dem eigenen Stand vereinigen. */
+  const erledigtFrisch = async () => {
+    /**
+     * Frisch lesen, zusammenführen, schreiben — nie den eigenen Stand
+     * für die Wahrheit halten.
+     *
+     * Jeder Tab hielt seine Kopie von `erledigt` und schrieb sie beim
+     * Melden **komplett** zurück. Wer zwei Listeneinträge in zwei Tabs
+     * öffnete und nacheinander meldete, verlor die erste Meldung: Der
+     * zweite Tab kannte sie nicht und überschrieb sie mit seinem Stand von
+     * vor dem Öffnen.
+     *
+     * Der Speicher ist die gemeinsame Sache mehrerer Tabs — er wird
+     * behandelt wie eine, nicht wie eine private Variable.
+     */
+    /**
+     * Vereinigt, nicht ersetzt -- in beide Richtungen.
+     *
+     * Der Speicher hat, was andere Tabs gemeldet haben; `erledigt` hat,
+     * was dieser Tab gemeldet hat. **Beide sind gueltig**, denn eine
+     * Meldung wird nie zurueckgenommen. Wer eine Seite als Wahrheit nimmt,
+     * verliert die andere -- und genau das ist zweimal passiert: erst
+     * zwischen zwei Tabs, dann zwischen zwei Klicks im selben Tab, weil
+     * das Schreiben nicht abgewartet wurde und der naechste Lesevorgang
+     * den alten Stand sah.
+     */
+    const frisch = (await speicherLesen('amazonErledigt'))?.amazonErledigt ?? {}
+    const zusammen = { ...frisch }
+    for (const [schluessel, wert] of Object.entries(erledigt)) {
+      zusammen[schluessel] = globalThis.akPrimeEintragVereinigen(frisch[schluessel], wert)
+    }
+    return zusammen
+  }
+
+  /** Trägt die gemeldete Staffel ein und setzt `erledigt`; liefert den Eintrag der Liste. */
+  const staffelEintragen = (zusammen, nr, deutsch, geladen) => {
+    const bisher = zusammen[listenId] ?? { staffeln: {}, gesamt: staffelZahl() }
+    globalThis.akPrimeMeldungEintragen(bisher, nr, deutsch ? '🇩🇪' : '✕', geladen)
+    /**
+     * Die Gesamtzahl wächst, sie schrumpft nicht.
+     *
+     * `staffelZahl()` liest „N Staffeln" aus dem Seitentext. Stand der beim
+     * ersten Melden noch nicht da, kam eine 1 heraus — und jede weitere
+     * Meldung schrieb sie erneut, auch wenn der Text inzwischen 2 sagte.
+     * Der Knopf hielt den Titel dann für fertig (Daniel, 24.08.2026, an
+     * „Barbapapa": „da steht alles gemeldet, obwohl liste sagt s1 muss noch
+     * gemeldet werden").
+     */
+    bisher.gesamt = Math.max(staffelZahl(), bisher.gesamt ?? 1, Object.keys(bisher.staffeln).length)
+    // Der Serienname, wie Amazon ihn nennt — er verbindet Listenzeilen, die
+    // dieselbe Serie meinen (siehe `serienGefaehrten`).
+    /**
+     * Gespeichert wird der **Seitentitel**, nicht unser Listenname.
+     *
+     * Verglichen wird später mit `seitenTitel()` — wer hier etwas anderes
+     * ablegt, findet seinen eigenen Eintrag nie wieder. Genau das ist bei
+     * „Chaika" passiert: Unsere Liste führt ihn als
+     * „Hitsugi no Chaika: AVENGING BATTLE", Amazon nennt beide Staffeln
+     * schlicht „Chaika". Nach dem Neuladen auf Staffel 1 passte nichts
+     * zusammen, die Meldung landete unter einer fremden Kennung, und der
+     * Knopf sagte weiter „noch 1 Staffel" — bei zwei gemeldeten von zwei.
+     *
+     * Der Listenname kommt als Rückfall dahinter: Wo Amazon keinen Titel
+     * hergibt, ist er besser als nichts.
+     */
+    bisher.serie = seitenTitel() ?? eintrag.titel ?? bisher.serie
+    /* Wann abgehakt — der Briefkasten mistet danach aus, siehe briefkastenHolen. */
+    bisher.zeit = globalThis.akPrimeVermerk(Date.now())
+    erledigt = { ...zusammen, [listenId]: bisher }
+    return bisher
+  }
+
+  /** Hakt diese Staffel ab (Speicher und `erledigt`); liefert, ob eine Teilmeldung den Titel offen lässt. */
+  const erledigtVermerken = async (deutsch, geladen) => {
+    /**
+     * Abgehakt wird **diese Staffel** unter der Listen-Kennung.
+     *
+     * Die Meldung trägt die Kennung aus dem Quelltext, die Liste kennt
+     * nur die aus der Adresse — und ein Titel mit fünf Staffeln ist erst
+     * durch, wenn alle fünf gemeldet sind.
+     */
+    /**
+     * Der Schlüssel kommt aus dem Quelltext, nicht aus der Folgenzahl.
+     *
+     * `gesehen.gesamt` als letzte Rückfallebene war der Grund, warum zwei
+     * gemeldete Staffeln als eine gezählt wurden: Stimmt die geladene
+     * Folgenzahl zufällig überein — oder ist sie beim Wechsel noch die der
+     * vorigen Staffel —, kollidieren die Schlüssel und die zweite Meldung
+     * überschreibt die erste (Daniel, 24.08.2026, an Sindbad, Barbapapa
+     * und Bakugan).
+     *
+     * Als allerletzter Ausweg steht jetzt die ASIN dort: Sie ist je
+     * Staffel verschieden und kollidiert nie.
+     */
+    const nr = staffelSchluessel()
+    const zusammen = await erledigtFrisch()
+    const bisher = staffelEintragen(zusammen, nr, deutsch, geladen)
+    /* Eine Teilmeldung schließt den Titel nicht ab (Regel in prime-stand.js). */
+    const teilOffen = globalThis.akPrimeTeilOffen(erledigt, bisher.serie, suchauftrag()?.folgen, titelKern)
+    gemeldeteStaffel = nr
+    // Abwarten: Der naechste Klick liest hier gleich wieder, und ohne das
+    // liest er den Stand von vor dieser Meldung.
+    await speicherSchreiben({ amazonErledigt: erledigt })
+    return teilOffen
+  }
+
+  /** Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf des Briefkastens. */
+  const meldungUeberbruecken = async () => {
+    /*
+      **Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf.**
+
+      `nichtAngekommen()` fragt die geholte Briefkasten-Liste, und die hält die
+      Edge bis zu zwei Stunden (ZAEHLEN_SEKUNDEN). Direkt nach dem Melden stand die Adresse dort
+      noch nicht — der Knopf ging wieder auf „melden", als wäre nichts
+      geschehen. Gemessen war die Meldung längst angekommen.
+
+      Der Eintrag überbrückt die Zeit bis zum nächsten Abruf; danach
+      entscheidet wieder der Worker. Kam sie wirklich nicht an, geht der
+      Knopf dann zu Recht erneut auf.
+    */
+    try {
+      if (briefkastenAdressen && eintrag.url) briefkastenAdressen.add(eintrag.url)
+      /* Dieselbe Überbrückung für den Worker-Stand, bis `briefkastenHolen` ihn neu lädt. */
+      if (eintrag.url) frischGemeldet.add(eintrag.url)
+    } catch {
+      /* Noch keine Auskunft vom Briefkasten — dann gibt es nichts zu ergänzen. */
+    }
+    /*
+      **Und dieselbe Ueberbrueckung fuer die Wiedervorlage.**
+
+      Sie steht in der Liste, bis der naechste Bau sie neu erzeugt — ohne
+      diesen Merker bliebe der Knopf bis dahin offen, auch direkt nach einer
+      angekommenen Meldung (Daniel, 01.09.2026: "ich hab geklickt - button
+      bleibt klickbar - ist was angekommen?"). Sie war angekommen.
+    */
+    const grundJetzt = String(liste[listenId]?.erneut ?? '')
+    if (grundJetzt) {
+      wiedervorlageBeantwortet = { ...wiedervorlageBeantwortet, [listenId]: grundJetzt }
+      await speicherSchreiben({ amazonWiedervorlage: wiedervorlageBeantwortet })
+    }
+    void briefkastenHolen(true)
+  }
+
+  /** Die eigene Seite gilt sofort als gemeldet. */
+  const seiteAlsGemeldet = () => {
+    /*
+      **Die eigene Seite gilt sofort als gemeldet — sonst zählt die
+      Checkliste sie erst nach der nächsten Briefkasten-Antwort.**
+
+      Daniels Erwartung vom 09.09.2026: „nach meldung erwartung:
+      Checklisten Eintrag kriegt checkmark." Der Haken hängt an
+      `briefkastenSeiten`; bis dessen Antwort da ist, vergehen Sekunden.
+      Dieselbe Überbrückung wie bei `briefkastenAdressen` zwei Absätze
+      weiter oben — der Briefkasten bleibt maßgeblich, er kommt nur später.
+    */
+    try {
+      const hier = asin()
+      if (hier) {
+        /*
+          **Beides, und das zweite ist das, was hält.** Der Nachtrag in
+          `briefkastenSeiten` hilft dem laufenden Takt; er verschwindet aber
+          beim nächsten Abruf, weil der die Menge ersetzt. Der eigene Merker
+          bleibt, bis die Seite neu geladen wird.
+        */
+        if (briefkastenSeiten) briefkastenSeiten.add(String(hier))
+        selbstGemeldeteSeiten.add(String(hier))
+        frischGemeldeteSeiten.add(String(hier))
+        void globalThis.akPrimeSeiteSichern(hier, speicherLesen, speicherSchreiben, Date.now()).catch(() => {})
       }
+    } catch {
+      /* Ohne Kennung gibt es nichts nachzutragen — der Briefkasten holt es nach. */
+    }
+  }
+
+  /** Hakt die Suche ab, sobald keine Ausgabe mehr aussteht, und räumt den Auftrag weg. */
+  const suchauftragAbhaken = async (suchAdresse, teilOffen) => {
+    /*
+      **Erst wenn keine Ausgabe mehr aussteht.** Bei zwei bestätigten
+      Ausgaben ist die Suche nach der ersten Meldung nicht erledigt.
+    */
+    if (eintrag.ausSuche && suchAdresse && !teilOffen && !erwartungNochOffen(suchAdresse)) await suchAbhaken(suchAdresse)
+    /*
+      Und der Kasten verschwindet mit ihm. Er sagt „Meldung läuft unter
+      diesem Titel" — nach der Meldung läuft nichts mehr, und er stand
+      trotzdem weiter da.
+    */
+    if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()
+  }
+
+  /** Nach der angekommenen Meldung: abhaken, überbrücken, Suche abschließen. */
+  const meldungAbhaken = async ({ deutsch, geladen }, befundBeimKlick) => {
+    const teilOffen = await erledigtVermerken(deutsch, geladen)
+    await meldungUeberbruecken()
+    /*
+      Kam der Eintrag aus einer Suche, ist die Suchadresse damit erledigt —
+      der Treffer ist gefunden und gemeldet. Getrennt gespeichert, weil die
+      Abhak-Liste der Titelseiten an Kennung, Staffel und Serientitel hängt
+      und eine Suchadresse nichts davon hat.
+    */
+    /*
+      **Die Suchadresse steht im Auftrag, nicht immer im Eintrag.**
+
+      Daniel am 30.08.2026: „nach der meldung ist der eintrag weiterhin in
+      der prüfliste." Sein Diagnosebericht zeigt warum — der Eintrag lautet
+      `{"titel":"Danganronpa 3 … Future Arc","ausSuche":true}`, ohne `url`.
+      Die Bedingung fiel durch, und abgehakt wurde nichts.
+
+      Die Adresse gibt es trotzdem: Der Suchauftrag trägt sie als `suchUrl`
+      über den Sprung von der Trefferliste auf die Titelseite hinweg.
+    */
+    const suchAdresse = eintrag.url ?? suchauftrag()?.suchUrl ?? null
+    seiteAlsGemeldet()
+    await suchauftragAbhaken(suchAdresse, teilOffen)
+    /* Erst hier, nicht nach dem catch: Ein Fehlschlag darf keine Marke setzen. */
+    meldeSperre.vermerken(befundBeimKlick)
+    uebersichtZeichnen()
+  }
+
+  /** Meldung nicht abgesetzt: Knopf und Vorfall nennen den Grund. */
+  const klickFehlgeschlagen = (err) => {
+    knopf.textContent = `Nicht erreichbar: ${err.message}`
+    letzteMeldung = { pfad: location.pathname, ok: false, am: Date.now() }
+    /*
+      **Ein Befund, der nicht ankommt, ist verlorene Arbeit.** Bis zum
+      10.09.2026 stand das nur am Knopf — und war weg, sobald Daniel die Seite
+      verließ. Der Vorfall überlebt das.
+    */
+    void vorfallMelden('melden_fehlgeschlagen', {
+      text: `Meldung nicht abgesetzt: ${String(err?.message ?? err).slice(0, 200)}`,
+    })
+  }
+
+  /** Ende jedes Klicks, der gesendet hat: Merker fällt, der Knopf kehrt nach einer Weile zurück. */
+  const klickAbschliessen = () => {
+    /**
+     * „Gemeldet" bleibt stehen, bis sich etwas ändert.
+     *
+     * Vorher sprang der Knopf nach 2,5 Sekunden zurück auf „melden" — bei
+     * einem Titel mit fünf Staffeln sah das aus, als wäre nichts passiert.
+     *
+     * Zurück kommt er erst beim Staffelwechsel — dort wird
+     * `gemeldeteStaffel` geleert.
+     */
+    /*
+      **Der Merker faellt hier, nicht frueher.** Zwischen Antwort und diesem
+      Punkt liegt das Abhaken; ein Takt dazwischen haette den Knopf schon wieder
+      auf „melden" gestellt, obwohl die Meldung durch ist.
+    */
+    sendetGerade = false
+    setTimeout(() => {
+      knopf.disabled = false
+      letzterStand = ''
+      zeichnen()
+    }, 1200)
+  }
+
+  knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {
+    const seitenKarte = klickSeite()
+    if (!seitenKarte) return
+    if (!standGeladen && (await klickStandAbwarten())) return
+    if (klickGesperrt()) return
+    const befund = klickBefund()
+    if (!befund) return
+    const token = await klickSendebereit(seitenKarte)
+    if (!token) return
+    const teile = meldeTeile()
+    if (teile.length > 1) knopf.textContent = `sende ${teile.length} Folgen …`
+
+    try {
+      const antwort = await meldungenAbsetzen(teile, token, seitenKarte, befund)
       knopf.textContent = 'trage ein …'
       /**
        * Kein Zwischenstand mehr — nur Fehler werden gemeldet.
@@ -7793,221 +8097,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
        * Vermerkt wird der Befund, nicht nur ein Haken: Wer eine Seite ein
        * zweites Mal öffnet, soll sehen, was beim ersten Mal herauskam.
        */
-      if (antwort.ok) {
-        /**
-         * Abgehakt wird **diese Staffel** unter der Listen-Kennung.
-         *
-         * Die Meldung trägt die Kennung aus dem Quelltext, die Liste kennt
-         * nur die aus der Adresse — und ein Titel mit fünf Staffeln ist erst
-         * durch, wenn alle fünf gemeldet sind.
-         */
-        /**
-         * Der Schlüssel kommt aus dem Quelltext, nicht aus der Folgenzahl.
-         *
-         * `gesehen.gesamt` als letzte Rückfallebene war der Grund, warum zwei
-         * gemeldete Staffeln als eine gezählt wurden: Stimmt die geladene
-         * Folgenzahl zufällig überein — oder ist sie beim Wechsel noch die der
-         * vorigen Staffel —, kollidieren die Schlüssel und die zweite Meldung
-         * überschreibt die erste (Daniel, 24.08.2026, an Sindbad, Barbapapa
-         * und Bakugan).
-         *
-         * Als allerletzter Ausweg steht jetzt die ASIN dort: Sie ist je
-         * Staffel verschieden und kollidiert nie.
-         */
-        const nr = staffelSchluessel()
-        /**
-         * Frisch lesen, zusammenführen, schreiben — nie den eigenen Stand
-         * für die Wahrheit halten.
-         *
-         * Jeder Tab hielt seine Kopie von `erledigt` und schrieb sie beim
-         * Melden **komplett** zurück. Wer zwei Listeneinträge in zwei Tabs
-         * öffnete und nacheinander meldete, verlor die erste Meldung: Der
-         * zweite Tab kannte sie nicht und überschrieb sie mit seinem Stand von
-         * vor dem Öffnen.
-         *
-         * Der Speicher ist die gemeinsame Sache mehrerer Tabs — er wird
-         * behandelt wie eine, nicht wie eine private Variable.
-         */
-        /**
-         * Vereinigt, nicht ersetzt -- in beide Richtungen.
-         *
-         * Der Speicher hat, was andere Tabs gemeldet haben; `erledigt` hat,
-         * was dieser Tab gemeldet hat. **Beide sind gueltig**, denn eine
-         * Meldung wird nie zurueckgenommen. Wer eine Seite als Wahrheit nimmt,
-         * verliert die andere -- und genau das ist zweimal passiert: erst
-         * zwischen zwei Tabs, dann zwischen zwei Klicks im selben Tab, weil
-         * das Schreiben nicht abgewartet wurde und der naechste Lesevorgang
-         * den alten Stand sah.
-         */
-        const frisch = (await speicherLesen('amazonErledigt'))?.amazonErledigt ?? {}
-        const zusammen = { ...frisch }
-        for (const [schluessel, wert] of Object.entries(erledigt)) {
-          zusammen[schluessel] = globalThis.akPrimeEintragVereinigen(frisch[schluessel], wert)
-        }
-        const bisher = zusammen[listenId] ?? { staffeln: {}, gesamt: staffelZahl() }
-        globalThis.akPrimeMeldungEintragen(bisher, nr, deutsch ? '🇩🇪' : '✕', geladen)
-        /**
-         * Die Gesamtzahl wächst, sie schrumpft nicht.
-         *
-         * `staffelZahl()` liest „N Staffeln" aus dem Seitentext. Stand der beim
-         * ersten Melden noch nicht da, kam eine 1 heraus — und jede weitere
-         * Meldung schrieb sie erneut, auch wenn der Text inzwischen 2 sagte.
-         * Der Knopf hielt den Titel dann für fertig (Daniel, 24.08.2026, an
-         * „Barbapapa": „da steht alles gemeldet, obwohl liste sagt s1 muss noch
-         * gemeldet werden").
-         */
-        bisher.gesamt = Math.max(staffelZahl(), bisher.gesamt ?? 1, Object.keys(bisher.staffeln).length)
-        // Der Serienname, wie Amazon ihn nennt — er verbindet Listenzeilen, die
-        // dieselbe Serie meinen (siehe `serienGefaehrten`).
-        /**
-         * Gespeichert wird der **Seitentitel**, nicht unser Listenname.
-         *
-         * Verglichen wird später mit `seitenTitel()` — wer hier etwas anderes
-         * ablegt, findet seinen eigenen Eintrag nie wieder. Genau das ist bei
-         * „Chaika" passiert: Unsere Liste führt ihn als
-         * „Hitsugi no Chaika: AVENGING BATTLE", Amazon nennt beide Staffeln
-         * schlicht „Chaika". Nach dem Neuladen auf Staffel 1 passte nichts
-         * zusammen, die Meldung landete unter einer fremden Kennung, und der
-         * Knopf sagte weiter „noch 1 Staffel" — bei zwei gemeldeten von zwei.
-         *
-         * Der Listenname kommt als Rückfall dahinter: Wo Amazon keinen Titel
-         * hergibt, ist er besser als nichts.
-         */
-        bisher.serie = seitenTitel() ?? eintrag.titel ?? bisher.serie
-        /* Wann abgehakt — der Briefkasten mistet danach aus, siehe briefkastenHolen. */
-        bisher.zeit = globalThis.akPrimeVermerk(Date.now())
-        erledigt = { ...zusammen, [listenId]: bisher }
-        /* Eine Teilmeldung schließt den Titel nicht ab (Regel in prime-stand.js). */
-        const teilOffen = globalThis.akPrimeTeilOffen(erledigt, bisher.serie, suchauftrag()?.folgen, titelKern)
-        gemeldeteStaffel = nr
-        // Abwarten: Der naechste Klick liest hier gleich wieder, und ohne das
-        // liest er den Stand von vor dieser Meldung.
-        await speicherSchreiben({ amazonErledigt: erledigt })
-        /*
-          **Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf.**
-
-          `nichtAngekommen()` fragt die geholte Briefkasten-Liste, und die hält die
-          Edge bis zu zwei Stunden (ZAEHLEN_SEKUNDEN). Direkt nach dem Melden stand die Adresse dort
-          noch nicht — der Knopf ging wieder auf „melden", als wäre nichts
-          geschehen. Gemessen war die Meldung längst angekommen.
-
-          Der Eintrag überbrückt die Zeit bis zum nächsten Abruf; danach
-          entscheidet wieder der Worker. Kam sie wirklich nicht an, geht der
-          Knopf dann zu Recht erneut auf.
-        */
-        try {
-          if (briefkastenAdressen && eintrag.url) briefkastenAdressen.add(eintrag.url)
-          /* Dieselbe Überbrückung für den Worker-Stand, bis `briefkastenHolen` ihn neu lädt. */
-          if (eintrag.url) frischGemeldet.add(eintrag.url)
-        } catch {
-          /* Noch keine Auskunft vom Briefkasten — dann gibt es nichts zu ergänzen. */
-        }
-        /*
-          **Und dieselbe Ueberbrueckung fuer die Wiedervorlage.**
-
-          Sie steht in der Liste, bis der naechste Bau sie neu erzeugt — ohne
-          diesen Merker bliebe der Knopf bis dahin offen, auch direkt nach einer
-          angekommenen Meldung (Daniel, 01.09.2026: "ich hab geklickt - button
-          bleibt klickbar - ist was angekommen?"). Sie war angekommen.
-        */
-        const grundJetzt = String(liste[listenId]?.erneut ?? '')
-        if (grundJetzt) {
-          wiedervorlageBeantwortet = { ...wiedervorlageBeantwortet, [listenId]: grundJetzt }
-          await speicherSchreiben({ amazonWiedervorlage: wiedervorlageBeantwortet })
-        }
-        void briefkastenHolen(true)
-        /*
-          Kam der Eintrag aus einer Suche, ist die Suchadresse damit erledigt —
-          der Treffer ist gefunden und gemeldet. Getrennt gespeichert, weil die
-          Abhak-Liste der Titelseiten an Kennung, Staffel und Serientitel hängt
-          und eine Suchadresse nichts davon hat.
-        */
-        /*
-          **Die Suchadresse steht im Auftrag, nicht immer im Eintrag.**
-
-          Daniel am 30.08.2026: „nach der meldung ist der eintrag weiterhin in
-          der prüfliste." Sein Diagnosebericht zeigt warum — der Eintrag lautet
-          `{"titel":"Danganronpa 3 … Future Arc","ausSuche":true}`, ohne `url`.
-          Die Bedingung fiel durch, und abgehakt wurde nichts.
-
-          Die Adresse gibt es trotzdem: Der Suchauftrag trägt sie als `suchUrl`
-          über den Sprung von der Trefferliste auf die Titelseite hinweg.
-        */
-        const suchAdresse = eintrag.url ?? suchauftrag()?.suchUrl ?? null
-        /*
-          **Die eigene Seite gilt sofort als gemeldet — sonst zählt die
-          Checkliste sie erst nach der nächsten Briefkasten-Antwort.**
-
-          Daniels Erwartung vom 09.09.2026: „nach meldung erwartung:
-          Checklisten Eintrag kriegt checkmark." Der Haken hängt an
-          `briefkastenSeiten`; bis dessen Antwort da ist, vergehen Sekunden.
-          Dieselbe Überbrückung wie bei `briefkastenAdressen` zwei Absätze
-          weiter oben — der Briefkasten bleibt maßgeblich, er kommt nur später.
-        */
-        try {
-          const hier = asin()
-          if (hier) {
-            /*
-              **Beides, und das zweite ist das, was hält.** Der Nachtrag in
-              `briefkastenSeiten` hilft dem laufenden Takt; er verschwindet aber
-              beim nächsten Abruf, weil der die Menge ersetzt. Der eigene Merker
-              bleibt, bis die Seite neu geladen wird.
-            */
-            if (briefkastenSeiten) briefkastenSeiten.add(String(hier))
-            selbstGemeldeteSeiten.add(String(hier))
-            frischGemeldeteSeiten.add(String(hier))
-            void globalThis.akPrimeSeiteSichern(hier, speicherLesen, speicherSchreiben, Date.now()).catch(() => {})
-          }
-        } catch {
-          /* Ohne Kennung gibt es nichts nachzutragen — der Briefkasten holt es nach. */
-        }
-        /*
-          **Erst wenn keine Ausgabe mehr aussteht.** Bei zwei bestätigten
-          Ausgaben ist die Suche nach der ersten Meldung nicht erledigt.
-        */
-        if (eintrag.ausSuche && suchAdresse && !teilOffen && !erwartungNochOffen(suchAdresse)) await suchAbhaken(suchAdresse)
-        /*
-          Und der Kasten verschwindet mit ihm. Er sagt „Meldung läuft unter
-          diesem Titel" — nach der Meldung läuft nichts mehr, und er stand
-          trotzdem weiter da.
-        */
-        if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()
-        /* Erst hier, nicht nach dem catch: Ein Fehlschlag darf keine Marke setzen. */
-        meldeSperre.vermerken(befundBeimKlick)
-        uebersichtZeichnen()
-      }
+      if (antwort.ok) await meldungAbhaken(befund, befundBeimKlick)
     } catch (err) {
-      knopf.textContent = `Nicht erreichbar: ${err.message}`
-      letzteMeldung = { pfad: location.pathname, ok: false, am: Date.now() }
-      /*
-        **Ein Befund, der nicht ankommt, ist verlorene Arbeit.** Bis zum
-        10.09.2026 stand das nur am Knopf — und war weg, sobald Daniel die Seite
-        verließ. Der Vorfall überlebt das.
-      */
-      void vorfallMelden('melden_fehlgeschlagen', {
-        text: `Meldung nicht abgesetzt: ${String(err?.message ?? err).slice(0, 200)}`,
-      })
+      klickFehlgeschlagen(err)
     }
-    /**
-     * „Gemeldet" bleibt stehen, bis sich etwas ändert.
-     *
-     * Vorher sprang der Knopf nach 2,5 Sekunden zurück auf „melden" — bei
-     * einem Titel mit fünf Staffeln sah das aus, als wäre nichts passiert.
-     *
-     * Zurück kommt er erst beim Staffelwechsel — dort wird
-     * `gemeldeteStaffel` geleert.
-     */
-    /*
-      **Der Merker faellt hier, nicht frueher.** Zwischen Antwort und diesem
-      Punkt liegt das Abhaken; ein Takt dazwischen haette den Knopf schon wieder
-      auf „melden" gestellt, obwohl die Meldung durch ist.
-    */
-    sendetGerade = false
-    setTimeout(() => {
-      knopf.disabled = false
-      letzterStand = ''
-      zeichnen()
-    }, 1200)
+    klickAbschliessen()
   }))
 
   // --- Durchgang über die Prüfliste ------------------------------------------

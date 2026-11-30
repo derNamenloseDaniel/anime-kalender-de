@@ -6,7 +6,7 @@
  * Gespielt wird der Quelltext der beiden Stellen aus `amazon.js` (Schnitt, keine Nachbildung) mit denselben Eingaben.
  */
 const { readFileSync } = require('node:fs')
-const { kontextNeu } = require('./melde-geruest.cjs')
+const { kontextNeu, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 const { resolve } = require('node:path')
 const vm = require('node:vm')
 
@@ -34,12 +34,8 @@ function schnitt(von, bis, ab = 0) {
 /* Knopf: ab der gemeinsamen Entscheidung bis zur nächsten Sperre. */
 const knopfStart = quelle.indexOf('    const keinDeutschDaten = {\n      sollFolgen')
 const knopfCode = schnitt('    const keinDeutschDaten = {\n      sollFolgen', '    if (!vollstaendig && !(regionWeg && deutsch)) {').code
-/* Klick: der ganze Handler bis vor „Jeder Schritt". */
-const KLICK_KOPF = "knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {\n"
-const klickAb = quelle.indexOf(KLICK_KOPF) + KLICK_KOPF.length
-const klickCode = quelle.slice(klickAb, quelle.indexOf('    /**\n     * Jeder Schritt sagt', klickAb))
-/* Dazu der Token-Teil bis vor das Senden, für die Ausstiege „Speicher“ und „kein Token“. */
-const klickCodeMitToken = quelle.slice(klickAb, quelle.indexOf('    sendetGerade = true', klickAb))
+/* Klick: der ganze Handler samt seinen Hilfen; gespielt wird bis zum Senden („sende …" am Knopf), der Körper fehlt der Kulisse. */
+const klickText = klickHandlerText(readFileSync(resolve(__dirname, 'amazon.js'), 'utf8'))
 
 function knopfBietet(e) {
   const knopf = { dataset: { tot: String(e.tot ?? false) }, textContent: '', title: '', disabled: false }
@@ -55,32 +51,60 @@ function knopfBietet(e) {
 }
 
 async function klick(e, umgebung = {}) {
-  const knopf = { dataset: { tot: String(e.tot ?? false), ...(umgebung.dataset ?? {}) }, textContent: '', title: '' }
+  const gesetzt = []
+  let text = ''
+  const knopf = {
+    dataset: { tot: String(e.tot ?? false), ...(umgebung.dataset ?? {}) },
+    title: '',
+    get textContent() { return text },
+    set textContent(t) { text = t; gesetzt.push(t) },
+  }
   const abgewiesen = []
   const chromeTest = { storage: { sync: { get: umgebung.tokenGet ?? (() => Promise.resolve({ token: 'T' })) } } }
   kasten.akKontext = kontextNeu(() => chromeTest)
-  const f = new Function(
-    'knopf', 'verbindungLebt', 'standGeladen', 'standFertig', 'erledigt', 'listenId', 'staffelSchluessel', 'letzterStand', 'zeichnen',
-    'location', 'htmlNeuLesen', 'sprachenAusFolgen', 'geladeneFolgen', 'deutschInFolgen', 'gesehen', 'seitenLage', 'ueberKanal',
-    'setTimeout', 'abweisen', 'abweisenMitGrund', 'chrome', 'globalThis', 'quelltextVonFruehererSeite', 'titelVerlassen', 'document', 'eintrag', 'asinAusAdresse', 'asinAusSeite', 'seitenTitel', 'titelBindung',
-    `return (async () => {\n${klickCodeMitToken}\nreturn 'sendet'\n})()`,
-  )
-  const ergebnis = await f(
-    knopf, () => umgebung.verbindung ?? true, umgebung.standGeladen ?? true, Promise.resolve(), umgebung.erledigt ?? {}, 'L',
-    () => 'S', '', () => {}, { reload() {} }, () => {}, () => [], () => e.geladen, () => e.deutsch ?? false,
-    { gesamt: e.gesamt, abschnitte: e.abschnitte, gesperrt: e.gesperrt ? karte(e.gesperrt) : undefined },
-    () => ({ folgenLautSeite: e.lautSeite ?? 0, regionFolgen: [] }), () => e.kanal ?? false, () => {},
-    (grund, ok = false) => abgewiesen.push({ grund, ok }),
-    (grund) => abgewiesen.push({ grund, ok: false }),
-    chromeTest, kasten,
-    () => false, null, { querySelector: () => null }, { titel: 'T' }, () => 'A', () => 'A', () => 'T', { karte: () => ({}), gueltig: () => true },
-  )
-  return { sendet: ergebnis === 'sendet', abgewiesen, knopf }
+  const { klick: handler } = handlerKompilieren(klickText, {
+    knopf,
+    verbindungLebt: () => umgebung.verbindung ?? true,
+    standGeladen: umgebung.standGeladen ?? true,
+    standFertig: Promise.resolve(),
+    erledigt: umgebung.erledigt ?? {},
+    listenId: 'L',
+    staffelSchluessel: () => 'S',
+    letzterStand: '',
+    zeichnen: () => {},
+    location: { reload() {}, pathname: '/gp/video/detail/B0X' },
+    htmlNeuLesen: () => {},
+    sprachenAusFolgen: () => [],
+    geladeneFolgen: () => e.geladen,
+    deutschInFolgen: () => e.deutsch ?? false,
+    gesehen: { gesamt: e.gesamt, abschnitte: e.abschnitte, gesperrt: e.gesperrt ? karte(e.gesperrt) : undefined },
+    seitenLage: () => ({ folgenLautSeite: e.lautSeite ?? 0, regionFolgen: [] }),
+    ueberKanal: () => e.kanal ?? false,
+    setTimeout: () => 0,
+    abweisen: (grund, ok = false) => abgewiesen.push({ grund, ok }),
+    abweisenMitGrund: (grund) => abgewiesen.push({ grund, ok: false }),
+    chrome: chromeTest,
+    globalThis: kasten,
+    quelltextVonFruehererSeite: () => false,
+    titelVerlassen: null,
+    document: { querySelector: () => null },
+    eintrag: { titel: 'T' },
+    asinAusAdresse: () => 'A',
+    asinAusSeite: () => 'A',
+    seitenTitel: () => 'T',
+    titelBindung: { karte: () => ({}), gueltig: () => true },
+    /* Der Körper der Meldung fehlt der Kulisse: nach „sende …" bricht der Handler im Fehlerzweig ab, gesendet wird nichts. */
+    fetch: () => { throw new Error('Kulisse sendet nicht') },
+    sendetGerade: false,
+    vorfallMelden: async () => {},
+  })
+  await handler(null)
+  return { sendet: gesetzt.includes('sende …'), abgewiesen, knopf: { textContent: text, title: knopf.title } }
 }
 
 console.log('Prime-Meldung: Knopf und Klick eine Regel\n')
 pruefe('Schnitt Knopf gefunden', knopfStart > 0 && knopfCode.includes('akPrimeMeldungErlaubt'))
-pruefe('Schnitt Klick gefunden', klickCode.length > 500 && klickCode.includes('akPrimeMeldungErlaubt'))
+pruefe('Schnitt Klick gefunden', klickText.length > 500 && klickText.includes('akPrimeMeldungErlaubt'))
 
 /* Tabelle: dieselben Eingaben — Knopf „melden" genau dann, wenn der Klick sendet (Knopf nur geprüft, wo er vollständig meldet). */
 const TABELLE = [

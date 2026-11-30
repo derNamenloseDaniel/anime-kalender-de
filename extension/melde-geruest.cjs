@@ -46,6 +46,22 @@ function ausschnitt(quelle, anfang, ende) {
   return von < 0 || bis < 0 ? '' : quelle.slice(von + anfang.length, bis + ende.length)
 }
 
+const KLICK_KOPF = "knopf.addEventListener('click', meldeSperre.mitSperre("
+const KLICK_HILFEN = '// --- Klick-Hilfen'
+
+/**
+ * Der Klick-Handler der Prime-Taste samt den Hilfsfunktionen vor ihm (ab `// --- Klick-Hilfen`) als ein Ausdruck;
+ * die Hilfen stehen in amazon.js neben dem Handler und gehören zu ihm. Leer, wenn der Handler fehlt.
+ */
+function klickHandlerText(quelle) {
+  const von = quelle.indexOf(KLICK_KOPF)
+  const bis = von < 0 ? -1 : quelle.indexOf('\n  }))\n', von)
+  const hilfen = quelle.indexOf(KLICK_HILFEN)
+  if (bis < 0 || hilfen < 0 || hilfen > von) return ''
+  const handler = quelle.slice(von + KLICK_KOPF.length, bis + '\n  }'.length)
+  return `(() => {\n${quelle.slice(hilfen, von)}\nreturn ${handler}\n})()`
+}
+
 /** Ein Speicher wie `chrome.storage.local`: schreiben mischt, lesen liefert den Stand — er überlebt jede „Seite“. */
 function speicherNeu() {
   const inhalt = {}
@@ -96,4 +112,4 @@ function handlerKompilieren(handler, werteObjekt, DateDerSeite = Date) {
   return { klick, werte }
 }
 
-module.exports = { kontextNeu, lies, stummNeu, knopfNeu, ausschnitt, speicherNeu, uhrNeu, handlerKompilieren }
+module.exports = { kontextNeu, lies, stummNeu, knopfNeu, ausschnitt, speicherNeu, uhrNeu, handlerKompilieren, klickHandlerText }

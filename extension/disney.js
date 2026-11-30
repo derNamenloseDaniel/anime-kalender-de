@@ -759,38 +759,7 @@
         const antwort = await globalThis.AK_DISNEY_NETZ.sende(WORKER, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-          body: JSON.stringify({
-            plattform: 'disneyplus',
-            /* Die Adresse aus unserem Bestand — danach sucht die Pipeline. */
-            url: eintrag.url ?? location.href.split('?')[0],
-            ...globalThis.akKontext.meldungKopf(),
-            /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
-            titelId: globalThis.AK_DISNEY_STAFFELN.titelIdFuer(eintrag.staffeln, r.staffel ?? null, anbieterStaffeln),
-            sprachen: r.sprachen,
-            /* Jede Folge ist einzeln abgefragt — gemessen, nie angenommen. */
-            vorhanden: 'ja',
-            ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
-            art: 'gemessen',
-            titel: eintrag.titel,
-            folge: r.titel || null,
-            folge_nr: r.nummer,
-            staffel: r.staffel,
-            staffeln,
-            serientitel: eintrag.titel,
-            /* Die Rohfolge, unverändert: Sammeln und Zuordnen sind getrennt (docs/wissen/erweiterung.md, 01.09.2026). */
-            rohfolgen: [
-              {
-                gti: r.playbackId ?? null,
-                nummer: r.nummer ?? null,
-                titel: r.titel || null,
-                sprachen: r.sprachen ?? [],
-                staffelNr: Number.isFinite(r.staffel) ? r.staffel : null,
-                /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-                vorhanden: 'ja',
-                ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
-              },
-            ],
-          }),
+          body: meldungKoerper(r, staffeln),
         })
         if (antwort.ok) {
           geschafft++
@@ -810,6 +779,11 @@
         if (gescheitert.delete(k)) (geschafft++, gemeldeteNummern.add(k))
     if (geschafft) wartetAufUebernahme.add(eintrag.url ?? location.href.split('?')[0])
     const fehler = [...gescheitert.values()]
+    await meldungAbschluss(echte, geschafft, fehler)
+  }
+
+  /** Nach dem Senden: Fehlschläge melden, Stand holen, Ergebnis anzeigen. */
+  async function meldungAbschluss(echte, geschafft, fehler) {
     if (fehler.length) {
       console.warn(`[Anime-Kalender] ${fehler.length} Meldungen kamen nicht an:`, fehler)
       /* Verlorene Befunde gehen an den Worker, nicht in die Konsole (10.09.2026). */
@@ -836,6 +810,42 @@
       },
     )
     signal('gemeldet', { ok: geschafft === echte.length })
+  }
+
+  /** Der Körper der Meldung einer Folge. */
+  function meldungKoerper(r, staffeln) {
+    return JSON.stringify({
+      plattform: 'disneyplus',
+      /* Die Adresse aus unserem Bestand — danach sucht die Pipeline. */
+      url: eintrag.url ?? location.href.split('?')[0],
+      ...globalThis.akKontext.meldungKopf(),
+      /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
+      titelId: globalThis.AK_DISNEY_STAFFELN.titelIdFuer(eintrag.staffeln, r.staffel ?? null, anbieterStaffeln),
+      sprachen: r.sprachen,
+      /* Jede Folge ist einzeln abgefragt — gemessen, nie angenommen. */
+      vorhanden: 'ja',
+      ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
+      art: 'gemessen',
+      titel: eintrag.titel,
+      folge: r.titel || null,
+      folge_nr: r.nummer,
+      staffel: r.staffel,
+      staffeln,
+      serientitel: eintrag.titel,
+      /* Die Rohfolge, unverändert: Sammeln und Zuordnen sind getrennt (docs/wissen/erweiterung.md, 01.09.2026). */
+      rohfolgen: [
+        {
+          gti: r.playbackId ?? null,
+          nummer: r.nummer ?? null,
+          titel: r.titel || null,
+          sprachen: r.sprachen ?? [],
+          staffelNr: Number.isFinite(r.staffel) ? r.staffel : null,
+          /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
+          vorhanden: 'ja',
+          ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
+        },
+      ],
+    })
   }
 
   // --- Wenn Disney+ die Seite gar nicht zeigt ------------------------------

@@ -11,7 +11,7 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n",
+    "suche": "            meldungKopf: () => globalThis.akKontext.meldungKopf(),\n",
     "ersetze": ""
    }
   ],
@@ -24,8 +24,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n          eintrag,\n",
-    "ersetze": "          meldungKopf: () => globalThis.akKontext.meldungKopf(),\n"
+    "suche": "            meldungKopf: () => globalThis.akKontext.meldungKopf(),\n            eintrag,\n",
+    "ersetze": "            meldungKopf: () => globalThis.akKontext.meldungKopf(),\n"
    }
   ],
   "tests": [
@@ -37,8 +37,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          eintrag,\n          suchauftrag,\n",
-    "ersetze": "          eintrag,\n"
+    "suche": "            eintrag,\n            suchauftrag,\n",
+    "ersetze": "            eintrag,\n"
    }
   ],
   "tests": [
@@ -50,8 +50,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          suchauftrag,\n          asin,\n",
-    "ersetze": "          suchauftrag,\n"
+    "suche": "            suchauftrag,\n            asin,\n",
+    "ersetze": "            suchauftrag,\n"
    }
   ],
   "tests": [
@@ -63,8 +63,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          asin,\n          kennungAus,\n",
-    "ersetze": "          asin,\n"
+    "suche": "            asin,\n            kennungAus,\n",
+    "ersetze": "            asin,\n"
    }
   ],
   "tests": [
@@ -76,8 +76,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          kennungAus,\n          sprachen,\n",
-    "ersetze": "          kennungAus,\n"
+    "suche": "            kennungAus,\n            sprachen,\n",
+    "ersetze": "            kennungAus,\n"
    }
   ],
   "tests": [
@@ -89,8 +89,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          sprachen,\n          nichtAbrufbar,\n",
-    "ersetze": "          sprachen,\n"
+    "suche": "            sprachen,\n            nichtAbrufbar,\n",
+    "ersetze": "            sprachen,\n"
    }
   ],
   "tests": [
@@ -102,8 +102,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          nichtAbrufbar,\n          deutsch,\n",
-    "ersetze": "          nichtAbrufbar,\n"
+    "suche": "            nichtAbrufbar,\n            deutsch,\n",
+    "ersetze": "            nichtAbrufbar,\n"
    }
   ],
   "tests": [
@@ -115,8 +115,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          deutsch,\n          seitenTitel,\n",
-    "ersetze": "          deutsch,\n"
+    "suche": "            deutsch,\n            seitenTitel,\n",
+    "ersetze": "            deutsch,\n"
    }
   ],
   "tests": [
@@ -128,8 +128,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          seitenTitel,\n          staffelNummer,\n",
-    "ersetze": "          seitenTitel,\n"
+    "suche": "            seitenTitel,\n            staffelNummer,\n",
+    "ersetze": "            seitenTitel,\n"
    }
   ],
   "tests": [
@@ -141,8 +141,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          staffelNummer,\n          gemeldeterBand,\n",
-    "ersetze": "          staffelNummer,\n"
+    "suche": "            staffelNummer,\n            gemeldeterBand,\n",
+    "ersetze": "            staffelNummer,\n"
    }
   ],
   "tests": [
@@ -154,8 +154,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          gemeldeterBand,\n          zugangsart,\n",
-    "ersetze": "          gemeldeterBand,\n"
+    "suche": "            gemeldeterBand,\n            zugangsart,\n",
+    "ersetze": "            gemeldeterBand,\n"
    }
   ],
   "tests": [
@@ -167,8 +167,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          zugangsart,\n          ueberKanal,\n",
-    "ersetze": "          zugangsart,\n"
+    "suche": "            zugangsart,\n            ueberKanal,\n",
+    "ersetze": "            zugangsart,\n"
    }
   ],
   "tests": [
@@ -180,8 +180,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          ueberKanal,\n          geladen,\n",
-    "ersetze": "          ueberKanal,\n"
+    "suche": "            ueberKanal,\n            geladen,\n",
+    "ersetze": "            ueberKanal,\n"
    }
   ],
   "tests": [
@@ -193,8 +193,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          geladen,\n          abos,\n",
-    "ersetze": "          geladen,\n"
+    "suche": "            geladen,\n            abos,\n",
+    "ersetze": "            geladen,\n"
    }
   ],
   "tests": [
@@ -206,8 +206,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          abos,\n          gesehen,\n",
-    "ersetze": "          abos,\n"
+    "suche": "            abos,\n            gesehen,\n",
+    "ersetze": "            abos,\n"
    }
   ],
   "tests": [
@@ -219,8 +219,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          gesehen,\n          vollstaendig,\n",
-    "ersetze": "          gesehen,\n"
+    "suche": "            gesehen,\n            vollstaendig,\n",
+    "ersetze": "            gesehen,\n"
    }
   ],
   "tests": [
@@ -232,8 +232,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          vollstaendig,\n          gesperrtN,\n",
-    "ersetze": "          vollstaendig,\n"
+    "suche": "            vollstaendig,\n            gesperrtN,\n",
+    "ersetze": "            vollstaendig,\n"
    }
   ],
   "tests": [
@@ -245,8 +245,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          gesperrtN,\n          asinAusAdresse,\n",
-    "ersetze": "          gesperrtN,\n"
+    "suche": "            gesperrtN,\n            asinAusAdresse,\n",
+    "ersetze": "            gesperrtN,\n"
    }
   ],
   "tests": [
@@ -258,8 +258,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          asinAusAdresse,\n          id,\n",
-    "ersetze": "          asinAusAdresse,\n"
+    "suche": "            asinAusAdresse,\n            id,\n",
+    "ersetze": "            asinAusAdresse,\n"
    }
   ],
   "tests": [
@@ -271,8 +271,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          id,\n          staffelAusAdresse,\n",
-    "ersetze": "          id,\n"
+    "suche": "            id,\n            staffelAusAdresse,\n",
+    "ersetze": "            id,\n"
    }
   ],
   "tests": [
@@ -284,8 +284,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          staffelAusAdresse,\n          seitenLage,\n",
-    "ersetze": "          staffelAusAdresse,\n"
+    "suche": "            staffelAusAdresse,\n            seitenLage,\n",
+    "ersetze": "            staffelAusAdresse,\n"
    }
   ],
   "tests": [
@@ -297,8 +297,8 @@
   "aenderungen": [
    {
     "datei": "extension/amazon.js",
-    "suche": "          seitenLage,\n          ausgabenDieserStaffel,\n        })),",
-    "ersetze": "          seitenLage,\n        })),"
+    "suche": "            seitenLage,\n            ausgabenDieserStaffel,\n          })),",
+    "ersetze": "            seitenLage,\n          })),"
    }
   ],
   "tests": [

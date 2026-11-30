@@ -1155,6 +1155,125 @@ function beschriftung(spuren) {
   return globalThis.akNetflixFilmKnopf({ spuren, deutsch, adresse: titelDerAdresse(), reihe: stand.reihe, eintrag: offeneTitel[String(stand.reihe)] })
 }
 
+/** Der Befund, den `melden` an den Worker schickt. */
+function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
+  return {
+    plattform: 'netflix',
+    /**
+     * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
+     *
+     * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
+     * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
+     * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
+     * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
+     * Titel, den er angeklickt hat.
+     */
+    url: `https://www.netflix.com/title/${gemeinteReihe()}`,
+    /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
+    titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
+    sprachen: echte.map((s) => `${s.code}|${s.name}`),
+    ...beobachtung(!ohneFolge, deutsch),
+    titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
+    // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
+    folge: stand.folge,
+    // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
+    // welchen Bereich die Auskunft gilt.
+    folge_nr: stand.folgeNr,
+    staffel: stand.staffel,
+    // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
+    // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
+    // zuordnen, auch wenn der Anbieter anders einteilt.
+    staffeln: ohneKennungen(stand.staffeln),
+    /**
+     * **Wie viele Folgen der Anbieter überhaupt führt.**
+     *
+     * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
+     * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
+     * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
+     * existieren, was jetzt?"
+     *
+     * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
+     * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
+     * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
+     * gleich aus.
+     *
+     * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
+     * erwarten. Steht dort nichts, bleibt das Feld leer.
+     */
+    folgen: DURCHLAUF.folgen.length || undefined,
+    serientitel: stand.serientitel,
+    /**
+     * Der Termin, den Netflix selbst nennt.
+     *
+     * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
+     * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
+     * ein solcher Termin immer voraus liegt.
+     */
+    erscheint: ohneFolge ? erscheinungsdatum() : undefined,
+    notiz: ohneFolge
+      ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
+      : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
+  }
+}
+
+/** Was nach einer angekommenen Meldung hier gilt: erledigt, Staffeln, Knopf. */
+function meldungVermerken({ spuren, ohneFolge, deutsch }) {
+  gemeldet.add(stand.reihe)
+  /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
+  frischGemeldetNetflix.add(String(gemeinteReihe()))
+  void standHolen()
+  if (stand.folgeNr) {
+    meldungenMerken(gemeinteReihe(), [
+      {
+        nummer: stand.folgeNr,
+        staffel: stand.staffel,
+        staffelBekannt: stand.staffel != null,
+        folge: stand.folge,
+        am: new Date().toISOString(),
+      },
+    ])
+  }
+  // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
+  // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
+  /**
+   * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
+   *
+   * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
+   * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
+   * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
+   * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
+   */
+  if (ohneFolge) void merkeTot(gemeinteReihe())
+  else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
+  // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
+  // dem nächsten Datenlauf.
+  // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
+  // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
+  // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
+  const reihe = gemeinteReihe()
+  if (stand.staffeln?.length && reihe) {
+    anbieterStaffeln[String(reihe)] = stand.staffeln
+    void speicherSchreiben({ anbieterStaffeln })
+  } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
+    /**
+     * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
+     *
+     * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
+     * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
+     * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
+     * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
+     * sich die Sache ablesen, ohne dass jemand sie melden muss.
+     */
+    anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
+    void speicherSchreiben({ anbieterStaffeln })
+  }
+  gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
+  /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
+  void standHolen()
+  const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
+  zeigeErgebnis(kopf, true)
+}
+
 async function melden({ automatisch = false } = {}) {
   const spuren = stand.spuren
   const ohneFolge = !spuren && keineFolgeVorhanden()
@@ -1173,123 +1292,14 @@ async function melden({ automatisch = false } = {}) {
     const antwort = await fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-      body: JSON.stringify({
-        plattform: 'netflix',
-        /**
-         * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
-         *
-         * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
-         * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
-         * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
-         * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
-         * Titel, den er angeklickt hat.
-         */
-        url: `https://www.netflix.com/title/${gemeinteReihe()}`,
-        /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
-        titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
-        sprachen: echte.map((s) => `${s.code}|${s.name}`),
-        ...beobachtung(!ohneFolge, deutsch),
-        titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
-        // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
-        folge: stand.folge,
-        // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
-        // welchen Bereich die Auskunft gilt.
-        folge_nr: stand.folgeNr,
-        staffel: stand.staffel,
-        // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
-        // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
-        // zuordnen, auch wenn der Anbieter anders einteilt.
-        staffeln: ohneKennungen(stand.staffeln),
-        /**
-         * **Wie viele Folgen der Anbieter überhaupt führt.**
-         *
-         * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
-         * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
-         * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
-         * existieren, was jetzt?"
-         *
-         * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
-         * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
-         * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
-         * gleich aus.
-         *
-         * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
-         * erwarten. Steht dort nichts, bleibt das Feld leer.
-         */
-        folgen: DURCHLAUF.folgen.length || undefined,
-        serientitel: stand.serientitel,
-        /**
-         * Der Termin, den Netflix selbst nennt.
-         *
-         * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
-         * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
-         * ein solcher Termin immer voraus liegt.
-         */
-        erscheint: ohneFolge ? erscheinungsdatum() : undefined,
-        notiz: ohneFolge
-          ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
-          : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
-      }),
+      body: JSON.stringify(meldungKoerper({ spuren, ohneFolge, deutsch, echte })),
     })
     const daten = await antwort.json().catch(() => ({}))
     if (!antwort.ok) {
       gesendet.delete(schluessel())
       return zeigeErgebnis(daten.error ?? `Fehler ${antwort.status}`, false)
     }
-    gemeldet.add(stand.reihe)
-    /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
-    frischGemeldetNetflix.add(String(gemeinteReihe()))
-    void standHolen()
-    if (stand.folgeNr) {
-      meldungenMerken(gemeinteReihe(), [
-        {
-          nummer: stand.folgeNr,
-          staffel: stand.staffel,
-          staffelBekannt: stand.staffel != null,
-          folge: stand.folge,
-          am: new Date().toISOString(),
-        },
-      ])
-    }
-    // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
-    // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
-    /**
-     * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
-     *
-     * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
-     * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
-     * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
-     * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
-     */
-    if (ohneFolge) void merkeTot(gemeinteReihe())
-    else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
-    // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
-    // dem nächsten Datenlauf.
-    // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
-    // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
-    // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
-    const reihe = gemeinteReihe()
-    if (stand.staffeln?.length && reihe) {
-      anbieterStaffeln[String(reihe)] = stand.staffeln
-      void speicherSchreiben({ anbieterStaffeln })
-    } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
-      /**
-       * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
-       *
-       * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
-       * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
-       * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
-       * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
-       * sich die Sache ablesen, ohne dass jemand sie melden muss.
-       */
-      anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
-      void speicherSchreiben({ anbieterStaffeln })
-    }
-    gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
-    /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
-    void standHolen()
-    const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
-    zeigeErgebnis(kopf, true)
+    meldungVermerken({ spuren, ohneFolge, deutsch })
   } catch (err) {
     gesendet.delete(schluessel())
     zeigeErgebnis(`Nicht erreichbar: ${err.message}`, false)

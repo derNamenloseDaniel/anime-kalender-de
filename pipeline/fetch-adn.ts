@@ -25,7 +25,7 @@ import { recordSource } from './lib/health.ts'
 import { episodeAus, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
-import { istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
+import { istFranzoesischeSeite, istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
 import { katalogMitFrist, type LeerZaehler } from './lib/adn-katalog-frist.ts'
 import { baueWarteschlange, fragWarteschlange, warteschlangeZeile } from './lib/adn-katalog-warteschlange.ts'
 import { listeNenntNeuesVde } from './lib/adn-laufend-archiv.ts'
@@ -167,6 +167,24 @@ function archivKopf(showId: number): { id: number; title: string; originalTitle?
   }
 }
 
+/** Versuche je französischer Seite, bevor die Serie als französisch gilt. */
+const SEITEN_VERSUCHE = 3
+const SEITE_WARTE_MS = Number(process.env.AK_ADN_WIEDERHOLUNG_MS ?? 3000)
+
+/** Fragt eine Seite mit Adressen ohne `/de/` bis zu `SEITEN_VERSUCHE`-mal neu; liefert die erste deutsche Seite oder `abbruch: 'franzoesisch'` (bzw. den Status eines Fehlers). */
+async function wiederholeFranzoesischeSeite(showId: number, offset: number, erste: AdnVideo[]): Promise<{ seite: AdnVideo[]; abbruch?: string }> {
+  let seite = erste
+  for (let versuch = 1; istFranzoesischeSeite(seite); versuch++) {
+    if (versuch > SEITEN_VERSUCHE) return { seite, abbruch: 'franzoesisch' }
+    warn(`ADN ${showId}: Seite ab offset ${offset} in französischer Sicht (Adressen ohne /de/), Versuch ${versuch} von ${SEITEN_VERSUCHE}.`)
+    await sleep(SEITE_WARTE_MS)
+    const res = await fetch(`${BASE}/video/show/${showId}?limit=100&offset=${offset}`, { headers: HEADERS })
+    if (!res.ok) return { seite, abbruch: String(res.status) }
+    seite = ((await res.json()) as { videos?: AdnVideo[] }).videos ?? []
+  }
+  return { seite }
+}
+
 /**
  * Holt **alle** Folgen einer Serie — seitenweise.
  *
@@ -203,8 +221,12 @@ async function frageSerie(showId: number): Promise<{ videos: AdnVideo[]; abbruch
       return { videos, abbruch: verneint ? undefined : String(res.status) }
     }
     const seite = ((await res.json()) as { videos?: AdnVideo[] }).videos ?? []
-    videos.push(...seite)
-    if (seite.length < SEITE) break
+    // Einzelne Seiten kommen in der französischen Sicht (561: nur jeder vierte Lauf ganz deutsch): nur diese Seite neu fragen, bleibt sie französisch, gilt der Abbruch.
+    const frisch = await wiederholeFranzoesischeSeite(showId, offset, seite)
+    // Die französische Seite bleibt in `videos`, damit `verwirfFranzoesische` den Verwurf zählt.
+    if (frisch.abbruch) return { videos: [...videos, ...frisch.seite], abbruch: frisch.abbruch }
+    videos.push(...frisch.seite)
+    if (frisch.seite.length < SEITE) break
     await sleep(700)
   }
   // Französische Sicht ist keine Auskunft: wie ein Abbruch behandeln, damit Archiv, Katalog und Stand unberührt bleiben und die Serie wieder drankommt.
@@ -652,7 +674,7 @@ export async function main(argumente: readonly string[] = args): Promise<void> {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main()
     .then(() => {
-      const bilanz = riegelBilanz(verworfen.length, gefragt.length)
+      const bilanz = riegelBilanz(verworfen.length, gefragt.length, verworfen)
       log(bilanz.zeile)
       if (bilanz.rot) process.exitCode = 1
     })

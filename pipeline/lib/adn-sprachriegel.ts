@@ -27,6 +27,32 @@ export function istFranzoesischeSicht(videos: MitSprachen[]): boolean {
   return alle.some((l) => FRANZ.includes(l)) && !alle.some((l) => DEUTSCH.includes(l))
 }
 
+/**
+ * Trägt auch nur ein Video eine Adresse ohne `/de/`? ADN liefert einzelne Seiten (je 100 Videos) in der französischen Sicht, während die
+ * übrigen Seiten derselben Serie deutsch sind; die Sprachkürzel bleiben dabei gemischt, `istFranzoesischeSicht` sieht das nicht
+ * (30.11.2026, Serie 561 One Piece: 300 von 1000 Videos im Archiv auf main, 200 von 918 im Wochenlauf).
+ */
+export function istFranzoesischeSeite(videos: { url?: string }[]): boolean {
+  return videos.some((v) => typeof v.url === 'string' && !v.url.includes('/de/'))
+}
+
+/** Ratsche des Bestandswächters: `neu` = Archive mit französischer Seite außerhalb von `bekannt` (rot), `erledigt` = bekannte, die sauber sind (nur Hinweis). */
+export function ratscheAdnSprachseite(treffer: string[], bekannt: string[]): { neu: string[]; erledigt: string[] } {
+  return { neu: treffer.filter((k) => !bekannt.includes(k)), erledigt: bekannt.filter((k) => !treffer.includes(k)) }
+}
+
+/** Kennungen aller Archive in `verzeichnis` mit mindestens einem Video ohne `/de/` in der Adresse. */
+export function archiveMitFranzoesischenSeiten(verzeichnis: string): string[] {
+  if (!existsSync(verzeichnis)) return []
+  const treffer: string[] = []
+  for (const datei of readdirSync(verzeichnis)) {
+    if (!datei.endsWith('.json.gz')) continue
+    const roh = JSON.parse(gunzipSync(readFileSync(`${verzeichnis}/${datei}`)).toString()) as { videos?: { url?: string }[] }
+    if (istFranzoesischeSeite(roh.videos ?? [])) treffer.push(datei.replace('.json.gz', ''))
+  }
+  return treffer
+}
+
 /** Kennungen aller Archive in `verzeichnis`, die nur französische Kürzel tragen. */
 export function franzoesischeArchive(verzeichnis: string): string[] {
   if (!existsSync(verzeichnis)) return []
@@ -46,10 +72,10 @@ export const verworfen: number[] = []
 export const gefragt: number[] = []
 
 /** Prüft eine Antwort am Abruf: französische Sicht wird gezählt und gemeldet (true), nichts davon darf weiterverarbeitet werden. */
-export function verwirfFranzoesische(showId: number, videos: MitSprachen[]): boolean {
-  if (!istFranzoesischeSicht(videos)) return false
+export function verwirfFranzoesische(showId: number, videos: (MitSprachen & { url?: string })[]): boolean {
+  if (!istFranzoesischeSicht(videos) && !istFranzoesischeSeite(videos)) return false
   verworfen.push(showId)
-  console.warn(`⚠  ADN ${showId}: Antwort trägt nur französische Sprachkürzel (vostf/vf) — verworfen, alter Stand bleibt.`)
+  console.warn(`⚠  ADN ${showId}: Antwort trägt französische Sprachkürzel (vostf/vf) oder Adressen ohne /de/ — verworfen, alter Stand bleibt.`)
   return true
 }
 
@@ -64,7 +90,7 @@ function altesArchiv(pfad: string): MitSprachen[] | undefined {
   }
 }
 
-/** Legt die Serie ab, außer die Antwort ist die französische Sicht oder nimmt der Serie alle `vde` — dann bleibt das alte Archiv. */
+/** Legt die Serie ab, außer die Antwort ist die französische Sicht (Sprachkürzel oder Adresse ohne `/de/`) oder nimmt der Serie alle `vde` — dann bleibt das alte Archiv. */
 export function schreibeArchiv(verzeichnis: string, showId: number, videos: MitSprachen[]): boolean {
   if (verwirfFranzoesische(showId, videos)) return false
   const pfad = `${verzeichnis}/${showId}.json.gz`
@@ -113,10 +139,12 @@ export function verworfenGrenze(gefragtAnzahl: number): number {
 }
 
 /** Schlusszeile des Laufs; `rot` heißt: mehr verworfen als `verworfenGrenze` erlaubt. */
-export function riegelBilanz(anzahl: number, gefragtAnzahl = 0): { zeile: string; rot: boolean } {
+export function riegelBilanz(anzahl: number, gefragtAnzahl = 0, kennungen: number[] = []): { zeile: string; rot: boolean } {
   const grenze = verworfenGrenze(gefragtAnzahl)
+  // Die Kennungen machen einen Dauerverwurf (561: nur jeder vierte Lauf ganz deutsch) im Log sichtbar, auch unter der Grenze.
+  const namen = kennungen.length ? `: ${[...new Set(kennungen)].join(', ')}` : ''
   return {
-    zeile: `ADN-Sprachriegel: ${anzahl} Serien wegen französischer Sprachkürzel verworfen (Grenze ${grenze}, ${gefragtAnzahl} gefragt)`,
+    zeile: `ADN-Sprachriegel: ${anzahl} Serien wegen französischer Sprachkürzel oder Adressen ohne /de/ verworfen (Grenze ${grenze}, ${gefragtAnzahl} gefragt)${namen}`,
     rot: anzahl > grenze,
   }
 }

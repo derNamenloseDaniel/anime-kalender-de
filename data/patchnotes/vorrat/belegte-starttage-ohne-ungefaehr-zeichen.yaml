@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Belegte Starttage verlieren das ≈
-untertitel: Fool Night bei Netflix steht ohne „Termin abgeleitet“
-wartetAuf: "Merge dieses PR und Bestandsbau auf main. Probe: In public/data/events.json trägt der Termin auto-10021751-netflix@2026-11-26 kein estimated."
-seit: '2026-11-30'

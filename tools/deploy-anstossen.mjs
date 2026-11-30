@@ -3,13 +3,17 @@
  * Abschluss des Bestandsbaus (auch die übersprungenen Push-Läufe der App) einen eigenen Deploy-Lauf (85 von 130 am Tag übersprungen),
  * und ein Bau ohne neue Daten lieferte denselben Stand erneut aus.
  *
- * Ausliefern, wenn (1) der Bau Daten gepusht hat (oder das nicht feststellbar ist), (2) der letzte Deploy nicht grün endete (Wiederholung wie bisher durch den nächsten Bau) oder
- * (3) `public/` seit dem letzten grünen Deploy anders ist (Daten, die ein roter Bau noch gepusht hat, oder ein Deploy, der nie kam).
+ * Ausliefern, wenn (1) der Bau Daten gepusht hat (oder das nicht feststellbar ist), (2) der letzte Deploy nicht grün endete (Wiederholung wie bisher
+ * durch den nächsten Bau) oder (3) `public/` seit dem letzten grünen Deploy anders ist (Daten, die ein roter Bau noch gepusht hat, oder ein Deploy,
+ * der nie kam).
  *
  *   node tools/deploy-anstossen.mjs     (liest LAUF_ID und GH_REPO aus env; braucht gh mit actions: write)
  */
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+
+/** Betreff, den `tools/commit-data.sh` im Bestandsbau committet (bestand-bauen.yml, Schritt „Änderungen committen“). */
+export const BAU_BETREFF = 'chore(data): Bestand neu gebaut'
 
 /**
  * Reine Entscheidung. `laeufe`: Läufe von deploy.yml auf main, neueste zuerst (status, conclusion, headSha). Übersprungene Läufe zählen nicht
@@ -45,38 +49,52 @@ function gh(args) {
   return execFileSync('gh', args, { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
 }
 
-/** null, wenn der Vergleich scheitert (Stand nicht mehr auffindbar, API-Fehler). */
-function oeffentlichSeit(repo, sha) {
+/**
+ * Hat ein anderer Commit als `sha` seit dessen Zeitpunkt `public/` berührt? Über die Commit-Liste mit Pfadfilter, nicht über die Dateiliste des
+ * Vergleichs (die ist seitenweise und auf 300 Dateien begrenzt: `public/` stünde alphabetisch hinter `data/…`). null bei Fehler.
+ */
+export function oeffentlichSeit(ghFn, repo, sha) {
   if (!/^[0-9a-f]{40}$/.test(sha ?? '')) return null
   try {
-    const n = gh(['api', `repos/${repo}/compare/${sha}...main`, '--jq', '[.files[]?.filename | select(startswith("public/"))] | length'])
+    const datum = ghFn(['api', `repos/${repo}/commits/${sha}`, '--jq', '.commit.committer.date']).trim()
+    const n = ghFn(['api', `repos/${repo}/commits?path=public&since=${encodeURIComponent(datum)}&per_page=10`, '--jq', `[.[] | select(.sha != "${sha}")] | length`])
     return Number(n.trim()) > 0
   } catch (e) {
-    console.error(`Vergleich nicht möglich (${String(e.message).split("\n")[0]}), im Zweifel ausliefern`)
+    console.error(`Vergleich nicht möglich (${String(e.message).split('\n')[0]}), im Zweifel ausliefern`)
     return null
   }
 }
 
 /** Hat dieser Bau-Lauf Daten gepusht? Ein Bau-Commit seit dem Laufstart (die Gruppe `bau` lässt nur einen Bau zugleich laufen). null bei Fehler. */
-function bauHatGepusht(repo, lauf) {
+export function bauHatGepusht(ghFn, repo, lauf) {
   try {
-    const start = gh(['api', `repos/${repo}/actions/runs/${lauf}`, '--jq', '.run_started_at']).trim()
-    const n = gh(['api', `repos/${repo}/commits?since=${encodeURIComponent(start)}&per_page=50`, '--jq', '[.[] | select(.commit.message | startswith("chore(data): Bestand neu gebaut"))] | length'])
+    const start = ghFn(['api', `repos/${repo}/actions/runs/${lauf}`, '--jq', '.run_started_at']).trim()
+    const n = ghFn(['api', `repos/${repo}/commits?since=${encodeURIComponent(start)}&per_page=50`, '--jq', `[.[] | select(.commit.message | startswith("${BAU_BETREFF}"))] | length`])
     return Number(n.trim()) > 0
   } catch (e) {
-    console.error(`Vergleich nicht möglich (${String(e.message).split("\n")[0]}), im Zweifel ausliefern`)
+    console.error(`Bau-Commit nicht feststellbar (${String(e.message).split('\n')[0]}), im Zweifel ausliefern`)
     return null
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const repo = process.env.GH_REPO
+/** Ganzer Ablauf mit austauschbarem `gh`: liest die Läufe, entscheidet, stößt an. Gibt das Urteil zurück. */
+export function lauf(env, ghFn, pause) {
+  const repo = env.GH_REPO
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GH_REPO fehlt oder ist ungültig')
-  const laeufe = JSON.parse(gh(['run', 'list', '--repo', repo, '--workflow', 'deploy.yml', '--branch', 'main', '--limit', '20', '--json', 'status,conclusion,headSha']))
-  const urteil = deployNoetig({ committed: bauHatGepusht(repo, process.env.LAUF_ID) !== false, laeufe, oeffentlichGeaendert: (sha) => oeffentlichSeit(repo, sha) })
+  const laeufe = JSON.parse(ghFn(['run', 'list', '--repo', repo, '--workflow', 'deploy.yml', '--branch', 'main', '--limit', '20', '--json', 'status,conclusion,headSha']))
+  const urteil = deployNoetig({
+    committed: bauHatGepusht(ghFn, repo, env.LAUF_ID) !== false,
+    laeufe,
+    oeffentlichGeaendert: (sha) => oeffentlichSeit(ghFn, repo, sha),
+  })
   console.log(`Deploy anstoßen: ${urteil.ja ? 'ja' : 'nein'} (${urteil.grund})`)
   if (urteil.ja) {
-    stosseAn(gh, repo, (n) => execFileSync('sleep', [String(n * 5)]))
+    stosseAn(ghFn, repo, pause)
     console.log('deploy.yml angestoßen.')
   }
+  return urteil
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  lauf(process.env, gh, (n) => execFileSync('sleep', [String(n * 5)]))
 }

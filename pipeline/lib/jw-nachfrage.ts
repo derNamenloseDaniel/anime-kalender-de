@@ -46,11 +46,8 @@ export function zaehltAlsLeer(vorher: Vorher | undefined, angebote: number): boo
  */
 export const NACHFRAGE_SEIT = '2026-11-20'
 
-/**
- * Der Knoten zum Pfad; `undefined` = JustWatch kennt die Adresse nicht (NOT_FOUND) oder der Knoten trägt eine andere TMDB-Kennung als `erwartet`.
- * Jeder andere Fehler wirft (Sperre ist keine Verneinung).
- */
-export async function nachfrageUeberPfad(pfad: string, erwartet: number, abruf: typeof fetchJson, endpunkt: string, ua: string): Promise<JwKnoten | undefined> {
+/** Der Knoten zur Adresse; `undefined` = JustWatch kennt sie nicht (NOT_FOUND). Jeder andere Fehler wirft (Sperre ist keine Verneinung). */
+export async function knotenZuPfad(pfad: string, abruf: typeof fetchJson, endpunkt: string, ua: string): Promise<JwKnoten | undefined> {
   const j = await abruf<{
     errors?: { message: string; extensions?: { code?: string } }[]
     data?: { urlV2?: { node?: JwKnoten } | null } | null
@@ -64,7 +61,13 @@ export async function nachfrageUeberPfad(pfad: string, erwartet: number, abruf: 
     throw new Error(j.errors[0].message)
   }
   const knoten = j.data?.urlV2?.node
+  if (!knoten) return undefined
   /* Bei Titeln ohne Angebote liefert JustWatch einen leeren `fullPath`; die Adresse, über die wir gefragt haben, bleibt. */
-  if (!knoten || String(knoten.content.externalIds?.tmdbId ?? '') !== String(erwartet)) return undefined
   return { ...knoten, content: { ...knoten.content, fullPath: knoten.content.fullPath || pfad } }
+}
+
+/** Der Knoten zum Pfad; `undefined` = JustWatch kennt die Adresse nicht oder der Knoten trägt eine andere TMDB-Kennung als `erwartet`. */
+export async function nachfrageUeberPfad(pfad: string, erwartet: number, abruf: typeof fetchJson, endpunkt: string, ua: string): Promise<JwKnoten | undefined> {
+  const knoten = await knotenZuPfad(pfad, abruf, endpunkt, ua)
+  return knoten && String(knoten.content.externalIds?.tmdbId ?? '') === String(erwartet) ? knoten : undefined
 }

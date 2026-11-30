@@ -19,6 +19,21 @@ export interface AndereWerke {
 /** Die Handliste; liegt hier und nicht im Bauschritt, weil `check-workflows` jedes `data/…`-Literal in einer schreibenden Datei als Schreibziel zählt. */
 export const ladeAndereWerke = (): AndereWerke[] => readJson('data/jw-namenstreffer-andere-werke.json', [])
 
+export type BefundMitKennung = JwBefund & { tmdbId?: number; ueberName?: boolean }
+
+/**
+ * **Wächter (30.11.2026): „anderes Werk“ ist falsch, wenn JustWatch die Seite unter unserer TMDB-Kennung führt und dort deutschen Ton hat.** Der Befund trägt dann dieselbe `jwId`
+ * wie der Eintrag, ist über die TMDB-Kennung unseres Titels (`tmdbVon`) zugeordnet (nicht `ueberName`) und hat ein Angebot mit `de`; `ohneAndereWerke` würde ihm sein Angebot nehmen.
+ * Ein alter Befund mit fremder Kennung (Negi: JustWatch 16950, unser 8859) trägt nie unsere Kennung und fällt nicht darunter.
+ */
+export function widerlegteAndereWerke(justwatch: Record<string, BefundMitKennung>, liste: readonly AndereWerke[], tmdbVon: (anilistId: number) => number | undefined): AndereWerke[] {
+  return liste.filter((e) => {
+    const b = justwatch[String(e.anilistId)]
+    const unsere = tmdbVon(e.anilistId)
+    return !!b && !b.ohneTreffer && !b.ueberName && b.jwId === e.jwId && unsere !== undefined && Number(b.tmdbId) === unsere && b.angebote.some((a) => a.audio?.includes('de'))
+  })
+}
+
 /** Eine Kopie des Bestands, in der die verworfenen Namenstreffer fehlen; der Bestand selbst bleibt unverändert. */
 export function ohneAndereWerke(justwatch: Record<string, JwBefund>, liste: readonly AndereWerke[]): Record<string, JwBefund> {
   const aus = { ...justwatch }

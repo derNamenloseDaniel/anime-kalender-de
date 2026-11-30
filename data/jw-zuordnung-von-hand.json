@@ -1,0 +1,30 @@
+[
+  {
+    "anilistId": -111834,
+    "jwId": "ts256068",
+    "jwPfad": "/de/Serie/Stillwater",
+    "grund": "Stilles Wasser = Stillwater (Apple TV+, 2020, Animation): unsere TMDB tv/111834 ist laut Websuche 30.11.2026 (Wikipedia „Stillwater (TV series)“, Start 04.12.2020) richtig; JustWatch-Seite Stillwater 2020 (Detailabruf 30.11.2026: 5 Staffeln, Apple TV mit Deutsch) führt die TMDB-Kennung 290164. Dasselbe Werk, JustWatch verknüpft die Kennung abweichend.",
+    "geprueftAm": "2026-11-30"
+  },
+  {
+    "anilistId": 10017963,
+    "jwId": "ts215433",
+    "jwPfad": "/de/Serie/Baby-Sharks-Big-Show",
+    "grund": "Baby Sharks große Show! = Baby Shark’s Big Show! (Nickelodeon, 2020 US): aniSearch 17963 führt den deutschen Titel „Baby Sharks große Show!“ (28 Folgen, deutsche Fassung ab 21.08.2021), JustWatch-Seite ts215433 trägt Namen und Werk (2020, 61 Folgen = Zählweise nach Segmenten), TMDB-Kennung bei JustWatch leer.",
+    "geprueftAm": "2026-11-30"
+  },
+  {
+    "anilistId": 97881,
+    "jwId": "ts75632",
+    "jwPfad": "/de/Serie/kadokiyaputasakura-kuriakadoBian",
+    "grund": "Cardcaptor Sakura: Clear Card Arc, TV 2018 (MyAnimeList 33354: 22 Folgen, 07.01.–10.06.2018): JustWatch-Seite ist die eigenständige Clear-Card-Serie (2018, 23 Folgen, TMDB 282464, Websuche 30.11.2026), nicht die Reihe von 1998 (TMDB 35790). Dasselbe Werk, unsere Kennung 207336 weicht ab.",
+    "geprueftAm": "2026-11-30"
+  },
+  {
+    "anilistId": 183423,
+    "jwId": "ts452442",
+    "jwPfad": "/de/Serie/one-piece-log-fish-man-island-saga",
+    "grund": "One Piece Log: Fish-Man Island Saga = Special Edited Version der Fischmenscheninsel-Handlung (2024, 21 Folgen laut Anime News Network und Detailabruf 30.11.2026): JustWatch-Seite hat Jahr und Folgenzahl unseres Titels (TMDB 277698, unsere 334601 trägt den Zusatz „SPECIAL EDITED VERSION“). Dasselbe Werk.",
+    "geprueftAm": "2026-11-30"
+  }
+]

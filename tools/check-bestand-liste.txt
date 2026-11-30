@@ -69,6 +69,7 @@ pipeline/check-joyn-termine-bestand.ts
 pipeline/check-jw-folgestaffel-bestand.ts
 pipeline/check-jw-ohne-tmdb-bestand.ts
 pipeline/check-jw-vertrauen-bestand.ts
+pipeline/check-jw-zuordnung-bestand.ts
 pipeline/check-kachel-buendel-bestand.ts
 pipeline/check-kalender-plausibilitaet-bestand.ts
 pipeline/check-katalog-eingefroren-bestand.ts

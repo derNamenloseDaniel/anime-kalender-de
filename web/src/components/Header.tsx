@@ -71,7 +71,7 @@ export function Header({
             <span className="font-display text-[14px] font-bold leading-none tracking-[-0.01em] min-[360px]:text-base sm:text-xl md:text-lg lg:text-xl">
               anime<span className="text-ak-akzent">·</span>kalender
             </span>
-            <span className="text-[11px] font-normal leading-none text-ak-leise">{SLOGAN}</span>
+            <span className="text-[11px] font-normal leading-none text-ak-leise md:max-[819px]:hidden">{SLOGAN}</span>
           </span>
         </a>
         <KopfNavigation view={view} aktiv={aktiv} onView={onView} hrefFuer={hrefFuer} />

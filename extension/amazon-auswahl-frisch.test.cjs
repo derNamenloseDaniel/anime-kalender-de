@@ -11,7 +11,7 @@ const FIXTURE = lies('prime-fassungen.fixture.json')
 const SUCHE = 'https://www.amazon.de/s?k=Fischen+Impossible&i=instant-video'
 const SELBST = '/gp/video/detail/B01MSMV5MA'
 const JETZT = 1_800_000_000_000
-const QUELLEN = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-listen-zeilen.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
+const QUELLEN = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-listen-zeilen.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {

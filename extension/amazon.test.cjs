@@ -592,7 +592,7 @@ function veraltetTest(schritte) {
  */
 {
   const fs = require('node:fs')
-  const leser = fs.readFileSync(require('node:path').resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
+  const leser = fs.readFileSync(require('node:path').resolve(__dirname, 'prime-seiten-lage.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
   pruefe(
     'der Regionshinweis wird erkannt',
     /In deiner Region nicht mehr auf Prime Video/.test(leser),

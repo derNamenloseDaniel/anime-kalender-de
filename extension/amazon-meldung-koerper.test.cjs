@@ -21,6 +21,7 @@ const QUELLEN = [
   'prime-meldung-koerper.js',
   'prime-seitentitel.js',
   'prime-titel-abgleich.js',
+  'prime-seiten-lage.js',
   'amazon-knopf-zeichnen.js',
   'amazon.js',
 ]

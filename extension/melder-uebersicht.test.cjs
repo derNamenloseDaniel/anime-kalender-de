@@ -291,12 +291,14 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       22.09.2026 kamen 8 Netflix-Rohfolgen mit leerem `vorhanden`/`ton_de` an —
       die Meldung trug beides, die Rohfolge daneben nicht.
     */
-    for (const datei of ['melder.js', 'disney.js']) {
-      const q = readFileSync(`${__dirname}/${datei}`, 'utf8')
+    /* Die Netflix-Meldungen stehen seit dem Zerlegen in zwei Modulen, `melder.js` bleibt als Rest mit. */
+    const netflixTeile = ['melder.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js']
+    for (const datei of ['netflix', 'disney.js']) {
+      const q = (datei === 'netflix' ? netflixTeile : [datei]).map((d) => readFileSync(`${__dirname}/${d}`, 'utf8')).join('\n')
       const bloecke = q.split('rohfolgen: [').slice(1).map((b) => b.slice(0, b.search(/\n\s*\],/)))
       pruefe(
         `${datei}: jede Rohfolge trägt vorhanden/ton_de (${bloecke.length} Stellen)`,
-        bloecke.length > 0 && bloecke.every((b) => /\.\.\.beobachtung\(|vorhanden:/.test(b)),
+        bloecke.length > 0 && bloecke.every((b) => /\.\.\.(?:welt\.)?beobachtung\(|vorhanden:/.test(b)),
         bloecke.map((b) => b.slice(0, 80)),
       )
     }

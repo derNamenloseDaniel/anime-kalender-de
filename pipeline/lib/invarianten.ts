@@ -142,6 +142,14 @@ export function sichtungAlsGesamtzahl(releases: Release[], events: ReleaseEvent[
   ]
 }
 
+/** Ein Termin bei der Plattform „disc“ ist `releaseType: 'disc'`; sonst erscheint er im Kalender in der Stream-Reihe statt unter „Im Handel“ (Suzume, 30.11.2026). */
+export function discTerminIstDisc(releases: Release[], events: ReleaseEvent[]): string[] {
+  return [
+    ...releases.filter((r) => r.platform === 'disc' && r.releaseType !== 'disc').map((r) => `"${r.slug}": Plattform disc, aber releaseType ${r.releaseType}`),
+    ...events.filter((e) => e.platform === 'disc' && e.releaseType !== 'disc').map((e) => `"${e.id}": Plattform disc, aber releaseType ${e.releaseType}`),
+  ]
+}
+
 /** Alle Invarianten über Releases und Termine. */
 export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], titles: Map<number, Title>): Invarianten {
   const verweise = verweiseAufgeloest(releases, events, titles)
@@ -150,7 +158,7 @@ export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], t
       ...slugsEindeutig(releases), ...folgennummernEindeutig(releases, events), ...verweise.fehler,
       ...folgenDatumSteigt(releases, events), ...filmOhneMehrereFolgen(releases, titles), ...deutschNichtVorJapan(releases, titles),
       ...terminKennungenEindeutig(events), ...widerlegteOhneTermine(releases, events),
-      ...sichtungAlsGesamtzahl(releases, events),
+      ...sichtungAlsGesamtzahl(releases, events), ...discTerminIstDisc(releases, events),
     ],
     warnungen: verweise.warnungen,
   }

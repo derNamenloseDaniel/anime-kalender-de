@@ -348,7 +348,7 @@ const probe = async (a, { profilwahl = false, werfen = false } = {}) => {
   k.akNetflixOhneSpurZaehlen(dl)
   k.akNetflixOhneSpurZaehlen(dl)
   pruefe('ohne Tonspur ohne Störung: zählt hoch', dl.ohneSpur === 2, dl)
-  pruefe('melder.js: der Durchlauf ruft akNetflixOhneSpurZaehlen(DURCHLAUF) in der Zweigstelle „keine Tonspur“', /else if \(!spuren\) \{[\s\S]{0,1200}?akNetflixOhneSpurZaehlen\(DURCHLAUF\)/.test(melderText) && !/DURCHLAUF\.ohneSpur = /.test(melderText.replace(/DURCHLAUF\.ohneSpur = null/g, '')))
+  pruefe('melder.js: der Durchlauf ruft akNetflixOhneSpurZaehlen(DURCHLAUF) in der Zweigstelle „keine Tonspur“', /else if \(!spuren\) folgeOhneSpur\(f\)/.test(melderText) && /function folgeOhneSpur\(f\) \{[\s\S]{0,1200}?akNetflixOhneSpurZaehlen\(DURCHLAUF\)/.test(melderText) && !/DURCHLAUF\.ohneSpur = /.test(melderText.replace(/DURCHLAUF\.ohneSpur = null/g, '')))
 
   /* --- Start eines Durchgangs: die Urteile des vorigen Laufs gehen (Zählung des Endberichts) --- */
   const karte = k.akNetflixZurueckNeu({}, () => false, { speicher: { get: async () => ({}), set: async () => {} }, jetzt: () => T0, datum: () => null })

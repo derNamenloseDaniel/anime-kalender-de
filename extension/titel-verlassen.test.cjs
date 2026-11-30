@@ -283,6 +283,9 @@ async function disney() {
   console.log('Disney+: melden()')
   const text = lies('disney.js')
   const funktion = ausschnitt(text, 'async function melden() {', '\n  }\n')
+  /* `melden` ruft zwei Hilfen aus derselben Datei; sie laufen im selben Sandkasten mit. */
+  const abschluss = ausschnitt(text, 'async function meldungAbschluss(', '\n  }\n')
+  const koerper = ausschnitt(text, 'function meldungKoerper(', '\n  }\n')
   const lauf = async ({ verlassenVorKlick, verlassenMittendrin, zweiFolgen }) => {
     const adresse = { kennung: 'abc' }
     const gesendet = []
@@ -305,7 +308,7 @@ async function disney() {
     const bindungsZeile = ausschnitt(text, 'const titelBindung = ', '\n').replace(/\n$/, '')
     const bindung = handlerKompilieren(bindungsZeile, { globalThis: welt, kennung: () => adresse.kennung, location: { href: '' } }).klick
     let nachlauf = 0
-    const { klick } = handlerKompilieren(`async function melden() {${funktion}`, {
+    const { klick } = handlerKompilieren(`(() => {\nasync function meldungAbschluss(${abschluss}\nfunction meldungKoerper(${koerper}\nasync function melden() {${funktion}\nreturn melden\n})()`, {
       titelBindung: bindung,
       briefkastenHolen: async () => { nachlauf++ },
       ergebnisse: [1, 2].slice(0, zweiFolgen ? 2 : 1).map((nummer) => ({ staffel: 1, nummer, sprachen: ['de'], titel: 'x' })),

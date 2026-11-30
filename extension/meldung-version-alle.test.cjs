@@ -77,12 +77,14 @@ function sendeaufrufe(quelle) {
 const traegt = (text, def = '', koerper = '') =>
   /\bversion:|meldungKopf\(\)|beobachtung\(/.test(text) ||
   (/mitSeite\(/.test(text) && /\bversion:|meldungKopf\(\)/.test(def)) ||
-  (/\bmeldungKoerper\(/.test(text) && /\bbeobachtung\(/.test(koerper))
+  (/\bmeldungKoerper\(/.test(text) && /\bbeobachtung\(|\bversion:|meldungKopf\(\)/.test(koerper))
 
-/** Rumpf von `function meldungKoerper` (Netflix-Meldung, aus `melden` herausgelöst) bis zur Zeile `}`; sonst ''. */
+/** Rumpf von `function meldungKoerper` (Netflix, Disney+; aus `melden` herausgelöst) bis zur schließenden `}` gleicher Einrückung; sonst ''. */
 function koerperRumpf(ohne) {
   const i = ohne.search(/\bfunction meldungKoerper\(/)
-  return i < 0 ? '' : ohne.slice(i, ohne.indexOf('\n}\n', i))
+  if (i < 0) return ''
+  const einzug = ohne.slice(ohne.lastIndexOf('\n', i) + 1, i).replace(/\S.*/, '')
+  return ohne.slice(i, ohne.indexOf('\n' + einzug + '}\n', i))
 }
 
 function selbsttest() {
@@ -93,6 +95,10 @@ function selbsttest() {
   const rumpf = koerperRumpf('x\nfunction meldungKoerper(a) {\n  return { ...beobachtung(1) }\n}\ny')
   pruefe('Selbsttest: meldungKoerper mit beobachtung trägt', traegt('(WORKER, { body: meldungKoerper(a) })', '', rumpf))
   pruefe('Selbsttest: meldungKoerper ohne beobachtung trägt nicht', !traegt('(WORKER, { body: meldungKoerper(a) })', '', koerperRumpf('function meldungKoerper(a) {\n  return { a }\n}\n')))
+  const mit = koerperRumpf('x\n  function meldungKoerper(a) {\n    return { ...a.meldungKopf() }\n  }\ny')
+  pruefe('Selbsttest: eingerückter meldungKoerper mit meldungKopf trägt', traegt('(WORKER, { body: meldungKoerper(a) })', '', mit))
+  const ohneV = koerperRumpf('x\n  function meldungKoerper(a) {\n    return { a }\n  }\ny')
+  pruefe('Selbsttest: eingerückter meldungKoerper ohne Version trägt nicht', !traegt('(WORKER, { body: meldungKoerper(a) })', '', ohneV))
   pruefe('Selbsttest: ohne meldungKoerper-Funktion trägt nichts', !traegt('(WORKER, { body: meldungKoerper(a) })', '', koerperRumpf('function andere() {\n  beobachtung(1)\n}\n')))
 }
 

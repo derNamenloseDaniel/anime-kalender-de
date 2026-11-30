@@ -34,6 +34,7 @@
     "netflix-seitentreue.js",
     "netflix-erledigt-ziel.js",
     "netflix-selbststart.js",
+    "netflix-stand-laden.js",
     "netflix-staffel.js",
     "netflix-stand.js",
     "netflix-stumm-seite.js",

@@ -163,6 +163,8 @@ export default [
         akNetflixStaffelZurFolge: 'readonly',
         akNetflixStaffelLauf: 'readonly',
         akNetflixTitelBilanz: 'readonly',
+        akNetflixStandAusWorker: 'readonly',
+        akNetflixAbhakenAbgleichen: 'readonly',
         akNetflixMenue: 'readonly',
         akNetflixMenueMerken: 'readonly',
         akRandAusfall: 'readonly',

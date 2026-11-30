@@ -42370,3 +42370,20 @@
   dub: false
   checkedAt: '2026-10-16'
   note: "Tonspuren: 日本語 — Amazon-Seite B0B8JJS62B: alle 3 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.22b8861e-201a-fd6e-f2c6-16e59e904db5"
+
+# --- Edge-Abruf der Prime-Seiten am 2026-11-30 (Mängel 196144, 5000002) ---
+
+- anilistId: 196144
+  title: "SNOWBALL EARTH"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GTCJLRPT
+  dub: true
+  checkedAt: '2026-11-30'
+  note: "Amazon-Seite B0GTCJLRPT (Edge, 30.11.2026): 13 Folgen, Wiedergabesprachen u. a. Deutsch (steht je Seite, nicht je Folge); alle 13 Folgen deutsch sind über Crunchyroll und Disney+ belegt (Daniel, 12.10.2026)."
+- anilistId: 5000002
+  title: "Zorros Geheimnis"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FHNBJG2C
+  dub: true
+  checkedAt: '2026-11-30'
+  note: "Amazon-Seite B0FHNBJG2C „Zorro's Secret“ (Edge, 30.11.2026): Anime, 1 Std. 27 Min., „In Prime enthalten“, Wiedergabesprachen: Deutsch (Einzelfilm)."

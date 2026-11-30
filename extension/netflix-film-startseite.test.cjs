@@ -222,8 +222,9 @@ const verdrahtung = async () => {
   await lauf(w4)
   pruefe('Wiring: Film mit leerem Titelfenster geht nie bis ins Sammeln (kein Player)', sammelte === 0 && w4.selbstVersucht === null, sammelte)
   /* Der Merker steht im Quelltext vor dem Start des Durchlaufs, nicht an der Freigabe. */
-  const nachMerken = quelle.slice(quelle.indexOf('akNetflixFilmVersuchMerken(reihe)'))
-  pruefe('Wiring (A1): der Merker wird gesetzt, bevor durchlaufStarten läuft, und nur für Filme', /^akNetflixFilmVersuchMerken\(reihe\)\n\s+await durchlaufStarten\(\)/.test(nachMerken) && /if \(filmHier\) akNetflixFilmVersuchMerken\(reihe\)/.test(quelle))
+  const staffelLauf = lies('netflix-selbststart.js')
+  const nachMerken = staffelLauf.slice(staffelLauf.indexOf('akNetflixFilmVersuchMerken(reihe)'))
+  pruefe('Wiring (A1): der Merker wird gesetzt, bevor durchlaufStarten läuft, und nur für Filme', /^akNetflixFilmVersuchMerken\(reihe\)\n\s+await w\.durchlaufStarten\(\)/.test(nachMerken) && /if \(filmHier\) akNetflixFilmVersuchMerken\(reihe\)/.test(staffelLauf))
   const rest = melder
   pruefe('Wiring: besucht kommt aus dem Besuchtzähler, nicht aus Sprüngen plus Rückgaben; Laufbeginn zählt den Starttitel', /akNetflixBesuchtStand\(\), offeneTitel/.test(rest) && !/selbstGezaehlt \+ akNetflixErledigtStand\(\)/.test(rest) && /undefined, null, hierAuftrag, hierAuftrag \? String\(gemeinteReihe\(\)\) : null\)/.test(rest))
   pruefe('Wiring: Fortschritt: Titel aus dem Zählerstand, Wartetext, Sprung mit Titel', /akNetflixZaehlerStand\(\)\.titel \?\? offeneTitel/.test(rest) && /akNetflixWartetText\(selbstWartet, Date\.now\(\)\)/.test(rest) && /akNetflixZaehlerSetze\(\+\+selbstGezaehlt, selbstGrenze, undefined, offeneTitel\[naechster\]\?\.titel, false, naechster\)/.test(rest))

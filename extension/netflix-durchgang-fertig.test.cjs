@@ -17,6 +17,7 @@ const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 
 const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+const selbststart = readFileSync(resolve(__dirname, 'netflix-selbststart.js'), 'utf8')
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
   if (bedingung) return console.log(`  ✓ ${name}`)
@@ -32,11 +33,11 @@ pruefe(
 )
 pruefe(
   'vor dem Abhaken wird der Stand der Prüfliste geholt',
-  quelle.includes('await standHolen()') && quelle.includes('!fertig(reihe, offeneTitel[String(reihe)])'),
+  selbststart.includes('await w.standHolen()') && selbststart.includes('!w.fertig(reihe, w.offeneTitel[String(reihe)])'),
 )
 pruefe(
   'ein noch offener Titel bekommt einen zweiten Anlauf, danach eine Grenze',
-  quelle.includes('SELBST_VERSUCHE') && quelle.includes('selbstVersuche.get(String(reihe))') && quelle.includes('versuche < SELBST_VERSUCHE'),
+  quelle.includes('SELBST_VERSUCHE') && selbststart.includes('w.selbstVersuche.get(String(reihe))') && quelle.includes('versuche < SELBST_VERSUCHE'),
 )
 pruefe('die Zahl der Versuche wird je Lauf zurückgesetzt', quelle.includes('selbstVersuche.clear()'))
 pruefe('eine Staffel läuft nicht zweimal (kein Abgleich gegen `vorher`)', !/=== vorher/.test(quelle))

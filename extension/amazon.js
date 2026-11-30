@@ -3575,334 +3575,179 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   */
   let durchFuerPfad = null
 
-  function zeigeSuchhinweis() {
-    /*
-      **Eine zweite Suche gehört noch zum selben Auftrag.**
+  /** Der Suchbegriff (`k`) aus einer Adresse oder einem Suchtext, entschlüsselt. */
+  function suchbegriffAus(text) {
+    return decodeURIComponent((/[?&]k=([^&#]*)/.exec(text)?.[1] ?? '').replace(/\+/g, ' '))
+  }
 
-      `offeneSuche()` vergleicht den Suchbegriff mit unseren Adressen. Wer über
-      „Kürzer suchen" oder „Anders schreiben" weitersucht, steht danach auf
-      einer Adresse, die dort nicht steht — und der Kasten war weg, mitsamt dem
-      Auftrag.
+  /**
+   * Der Begriff ohne das, was Prime nicht führt: Zusatz in Bindestrichen („-Dive to the Future-"),
+   * Klammer, alles ab dem Doppelpunkt. Übrig bleibt der Name, unter dem die Serie dort steht.
+   */
+  function kurzformVon(begriff) {
+    return begriff
+      .replace(/\s-[^-]+-\s*$/, '')
+      .replace(/\s*\([^)]*\)\s*$/, '')
+      .split(':')[0]
+      .trim()
+  }
 
-      Bei „Horimiya" fiel das nicht auf: Die Kurzform ist zufällig selbst ein
-      Eintrag. Das ist der Zufall, nicht die Regel.
+  /** Deutscher und englischer Suchbegriff aus dem Bestand — nicht aus einer Umformung des laufenden Begriffs. */
+  function bestandsBegriffe(auftrag) {
+    const lesen = (feld) => {
+      try {
+        return suchliste[auftrag?.suchUrl]?.[feld] ?? null
+      } catch {
+        return null
+      }
+    }
+    return { de: lesen('suchbegriff'), en: lesen('suchbegriffEn') }
+  }
 
-      Der gemerkte Auftrag gilt zehn Minuten und überlebt jeden Seitenwechsel.
-      Auf einer Suchseite ist er die richtige Auskunft — dort gibt es nichts
-      anderes, worauf er sich beziehen könnte.
-    */
+  /**
+   * Der Auftrag dieser Suchseite: der aus der Liste, sonst der gemerkte — der gilt über „Kürzer suchen" und
+   * „Anders schreiben" hinweg (zehn Minuten, Seitenwechsel), aber nur, wenn die Suche wirklich zu ihm gehört
+   * (`gehoertZurSuche()`), sonst stünde der Auftrag des vorigen Titels über den Treffern des nächsten.
+   */
+  function suchauftragDieserSeite() {
     const ausListe = offeneSuche()
-    /*
-      **Und nur, wenn diese Suche wirklich zu ihm gehört** — siehe
-      `gehoertZurSuche()`. Vorher genügte „irgendeine Suchseite", und der
-      Auftrag des vorigen Titels stand über den Treffern des nächsten.
-    */
     const gemerktRoh = !ausListe && /^\/s(\/|$)/.test(location.pathname) ? suchauftrag() : null
     const gemerkt = gemerktRoh && gehoertZurSuche(gemerktRoh) ? gemerktRoh : null
-    const auftrag = ausListe ?? gemerkt
-    if (!auftrag) return false
-    /*
-      **Die aniSearch-Kennung muss mitwandern.**
+    return ausListe ?? gemerkt
+  }
 
-      Hier standen vier Felder, und `asId` war keines davon. Auf der Suchseite
-      zeigte der Kasten deshalb den aniSearch-Verweis, nach dem Sprung auf die
-      Titelseite — wo der Vergleich wirklich stattfindet — fiel er auf AniList
-      zurück.
+  /**
+   * Die Reihenseite führt unsere Staffel unter dem Grundtitel („Free!" für „Free! Dive to the Future",
+   * 27.08.2026): der Kartentitel ist der Anfang unseres Titels, die Karte eine Serie. Der Sprung dorthin
+   * ersetzt „Anderes Werk".
+   */
+  function reihenTrefferVon(auftrag, befund) {
+    return befund.treffer.find(
+      (t) =>
+        /tv|show|serie|season/i.test(t.typ) &&
+        titelKern(t.titel).length >= 4 &&
+        titelKern(auftrag.titel).startsWith(titelKern(t.titel)) &&
+        titelKern(t.titel) !== titelKern(auftrag.titel),
+    )
+  }
 
-      Daniel am 30.08.2026: „ich will keine anilist links, die sind furchtbar,
-      da kann ich nicht herausfinden wozu das gehört, ich brauche anisearch
-      links zu dem arc, damit ich das vergleichen und korrekt zuordnen kann."
-      Sein Beispiel war „Danganronpa 3 — Future Arc"; der Auftrag trägt
-      `asId: 11046`, nur kam sie nie an.
+  /**
+   * Gleicher Name, anderer Typ — das kann eine Sammelfassung sein („Halo Legends": neun Kurzfilme am Stück als
+   * ein Film). Von hier aus nicht zu unterscheiden, also entscheidet Daniel; der Knopf steht nur bei genau
+   * einem Treffer, dessen Name passt und dessen Typ allein widerspricht.
+   */
+  function nurTypStreitigVon(auftrag, befund, nurAehnlich) {
+    return (
+      nurAehnlich &&
+      befund.treffer.length === 1 &&
+      titelKern(befund.treffer[0].titel) === titelKern(auftrag.titel) &&
+      /movie|film/i.test(befund.treffer[0].typ)
+    )
+  }
 
-      Übernommen wird jetzt der ganze Auftrag; `suchUrl` bleibt ausdrücklich
-      stehen, weil sie aus dem Aufrufer kommt und nicht aus dem Listeneintrag.
-    */
-    suchauftragMerken({ ...auftrag, suchUrl: auftrag.suchUrl })
-    /*
-      Die Treffer stehen erst da, wenn die Seite fertig ist. Zweimal
-      nachsehen genügt: einmal sofort, einmal nach anderthalb Sekunden.
-    */
-    const zeichnen = () => {
-      /*
-        Hier stand bis 4.11.0 ein `remove()`. Es ist überflüssig geworden und
-        war schädlich: `kastenSkelett()` verwaltet den Kasten selbst — es gibt
-        immer genau einen, und er wird nur beim Adresswechsel ersetzt. Wer ihn
-        vorher wegnahm, warf die Knöpfe mit heraus, die im Takt eingezogen sind.
-      */
-      const gefunden = suchTreffer()
-      const befund = beurteileTreffer(auftrag, gefunden)
-      const folgen = auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'}` : ''
-      /*
-        **Gesucht wird oft unter einem anderen Namen, als wir führen.**
+  /**
+   * Die Wege weiter, solange die Adresse nicht gemeldet ist (Reihenfolge: Deutsch, Englisch, Kürzer — alle aus dem
+   * Bestand, „Anders schreiben" ist seit 4.1.1 raus —, dann Reihe und Sammelfassung).
+   */
+  function weitereWegeKnoepfe(auftrag, befund, w) {
+    const suche = (beschriftung, begriff) => kastenKnopf(`${beschriftung} ${begriff}`, () => weitersuchen(auftrag, begriff))
+    return [
+      ...(!istGemeldet(auftrag.suchUrl) && w.de && w.de !== w.jetzt ? [suche('Deutsch suchen:', w.de)] : []),
+      ...(!istGemeldet(auftrag.suchUrl) && w.en && w.en !== w.jetzt ? [suche('Englisch suchen:', w.en)] : []),
+      ...(!istGemeldet(auftrag.suchUrl) && w.kurzform && w.kurzform !== w.jetzt ? [suche('Kürzer suchen:', w.kurzform)] : []),
+      ...(!istGemeldet(auftrag.suchUrl) && w.reihenTreffer && ohneParameter(w.reihenTreffer.url)
+        ? [
+            kastenKnopf(
+              `Zur Reihe springen: ${w.reihenTreffer.titel}`,
+              () => {
+                location.href = ohneParameter(w.reihenTreffer.url)
+              },
+              kennungAus(w.reihenTreffer.url),
+            ),
+          ]
+        : []),
+      ...(!istGemeldet(auftrag.suchUrl) && w.nurTypStreitig
+        ? [
+            kastenKnopf(
+              `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
+              () => {
+                const ziel = ohneParameter(befund.treffer[0].url)
+                if (ziel) location.href = ziel
+              },
+              kennungAus(befund.treffer[0].url),
+            ),
+          ]
+        : []),
+    ]
+  }
 
-        Die Suchadresse stammt aus unserem Bestand und trägt den Begriff, unter
-        dem Prime den Titel kennt — „Captain Tsubasa (2018)", während unser
-        Eintrag „Captain Tsubasa" heißt. Der Kasten zeigte nur unseren Namen,
-        und das sah aus wie ein Fehler: oben ein Titel, in der Suchzeile ein
-        anderer (Daniel, 27.08.2026, mit Bild).
+  /** Die Zeile unter dem Titel, wenn nichts Passendes dasteht. */
+  function keinTrefferText(gefunden, nurAehnlich, reihenTreffer) {
+    if (nurAehnlich) {
+      return reihenTreffer
+        ? 'Prime führt nur den Reihennamen — der Sprung unten führt hin'
+        : 'Anderes Werk — gehört zu einem eigenen Eintrag'
+    }
+    return gefunden.echte ? `${gefunden.echte} Treffer gelesen, keiner passt` : `${gefunden.gesehen} Karten gelesen, alle Empfehlungen`
+  }
 
-        Weichen beide ab, steht der Suchbegriff jetzt dabei.
-      */
-      const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
-      /*
-        Weg mit dem, was Prime nicht führt: der Zusatz in Bindestrichen
-        („-Dive to the Future-"), die Klammer, alles ab dem Doppelpunkt. Was
-        übrig bleibt, ist der Name, unter dem die Serie dort steht.
-      */
-      const kurzform = begriff
-        .replace(/\s-[^-]+-\s*$/, '')
-        .replace(/\s*\([^)]*\)\s*$/, '')
-        .split(':')[0]
-        .trim()
-      /*
-        Die ersten beiden Wörter zusammengezogen: „High School" → „HighSchool".
-        Genau dieses Paar trennt bei Prime Treffer von Nichts.
-      */
-      /*
-        **Verglichen wird mit der Suche, auf der wir stehen — nicht mit unserer.**
+  /**
+   * Kein passender Treffer: Warnzeile, Grund, Ankreuz-Felder (auch beim „ähnlichen" Befund, seit 31.10.2026),
+   * weitere Wege und zuletzt „melden" — oder die Bestätigung, wenn die Adresse schon im Briefkasten liegt.
+   */
+  function keinTrefferZeigen(auftrag, befund, gefunden, kopf, zeichnen) {
+    const nurAehnlich = befund.art === 'aehnlich'
+    const reihenTreffer = reihenTrefferVon(auftrag, befund)
+    const nurTypStreitig = nurTypStreitigVon(auftrag, befund, nurAehnlich)
+    hinweisKasten(
+      auftrag.titel,
+      kopf.folgen,
+      ...kopf.begriffZeile,
+      nurAehnlich
+        ? kastenZeile('ak-such-warn', `Nicht dieser Titel — gefunden: ${befund.treffer.map((t) => t.titel).slice(0, 2).join(', ')}`)
+        : kastenZeile('ak-such-warn', 'Kein Treffer bei Prime'),
+      kastenZeile('ak-such-hinweis', keinTrefferText(gefunden, nurAehnlich, reihenTreffer)),
+      ...(nurAehnlich ? auswahlGruppe(auftrag, { treffer: befund.treffer }) : []),
+      ...weitereWegeKnoepfe(auftrag, befund, { ...kopf.wege, reihenTreffer, nurTypStreitig }),
+      istGemeldet(auftrag.suchUrl)
+        ? kastenZeile('ak-such-fertig', 'gemeldet ✓')
+        : kastenKnopf('Nicht bei Prime — melden', (k) => nichtBeiPrimeMelden(auftrag, befund, k, zeichnen)),
+    )
+  }
 
-        `begriff` kommt aus `auftrag.suchUrl`, also aus dem Bestand. Nach einem
-        Klick auf „Anders schreiben" steht in der Adresse längst die Variante,
-        der Auftrag aber unverändert — und der Knopf bot dieselbe Schreibweise
-        ein zweites Mal an.
+  /**
+   * Der Hinweiskasten der Suchseite, einmal gezeichnet. Gesucht wird oft unter einem anderen Namen, als wir
+   * führen (Suchadresse „Captain Tsubasa (2018)", Eintrag „Captain Tsubasa"): weichen beide ab, steht der
+   * Suchbegriff dabei. Verglichen wird mit der Suche, auf der wir stehen, nicht mit der aus unserem Bestand.
+   */
+  function suchhinweisZeichnen(auftrag, zeichnen) {
+    const gefunden = suchTreffer()
+    const befund = beurteileTreffer(auftrag, gefunden)
+    const folgen = auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'}` : ''
+    const begriff = suchbegriffAus(auftrag.suchUrl ?? '')
+    const kurzform = kurzformVon(begriff)
+    const jetzt = suchbegriffAus(location.search)
+    const bestand = bestandsBegriffe(auftrag)
+    const begriffZeile =
+      begriff && titelKern(begriff) !== titelKern(auftrag.titel) ? [kastenZeile('ak-such-hinweis', `gesucht als: ${begriff}`)] : []
 
-        Steht die Variante schon in der Adresse, ist der Weg zurück das
-        Sinnvolle: Beide Schreibweisen sind dann gesehen.
-      */
-      const jetzigerBegriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(location.search)?.[1] ?? '').replace(/\+/g, ' '))
-      const zusammengezogen = (t) => t.replace(/^(\S+)\s+(\S+)/, (_, a, b) => a + b.charAt(0).toUpperCase() + b.slice(1))
-      const variante = zusammengezogen(begriff)
-      const zusammen = jetzigerBegriff === variante ? begriff : variante
-      /*
-        Die englische Schreibweise kommt aus dem Bestand, nicht aus einer
-        Umformung — der Listengenerator legt sie als `suchbegriffEn` bei.
-      */
-      /* Beide aus dem Bestand, nicht aus einer Umformung des laufenden Begriffs. */
-      const auftragDe = (() => {
-        try {
-          return suchliste[auftrag?.suchUrl]?.suchbegriff ?? null
-        } catch {
-          return null
-        }
-      })()
-      const auftragEn = (() => {
-        try {
-          return suchliste[auftrag?.suchUrl]?.suchbegriffEn ?? null
-        } catch {
-          return null
-        }
-      })()
-      const begriffZeile =
-        begriff && titelKern(begriff) !== titelKern(auftrag.titel)
-          ? [kastenZeile('ak-such-hinweis', `gesucht als: ${begriff}`)]
-          : []
+    if (befund.art === 'genau') return genauZeigen(auftrag, zeichnen, befund, gefunden, begriffZeile, folgen)
 
-      if (befund.art === 'genau') return genauZeigen(auftrag, zeichnen, befund, gefunden, begriffZeile, folgen)
-
-      if (befund.art === 'unklar') {
-        hinweisKasten(auftrag.titel, folgen, kastenZeile('ak-such-hinweis', 'Ergebnisse noch nicht gelesen …'))
-        return
-      }
-
-      /*
-        **Nur Verwandtes ist für diesen Titel dasselbe wie nichts.** Der Film
-        zur Serie ist ein eigener Eintrag in unserem Bestand und bekommt seinen
-        eigenen Verweis; er darf nie das Urteil der Serie werden.
-      */
-      const nurAehnlich = befund.art === 'aehnlich'
-      /*
-        **Gleicher Name, anderer Typ — das kann eine Sammelfassung sein.**
-
-        Die Typregel trennt den Film zur Serie von der Serie („Akira", „Ghost
-        in the Shell"), und das ist richtig: zwei Werke, zwei Verweise.
-
-        Sie trennt aber auch, was zusammengehört. AniList führt „Halo Legends"
-        als ONA mit neun Teilen; Prime zeigt dieselben Kurzfilme am Stück, als
-        Film von 1:57 h — neun mal dreizehn Minuten. Anthologien liegen
-        bei Anbietern regelmäßig so.
-
-        Von hier aus ist beides nicht zu unterscheiden: Die Karte nennt keine
-        Laufzeit. Also entscheidet Daniel — der Knopf steht nur da, wenn der
-        Name **genau** passt und allein der Typ widerspricht.
-      */
-      /*
-        **Die Reihenseite führt unsere Staffel, nur unter dem Grundtitel.**
-
-        Wir führen „Free! Dive to the Future" (Staffel 3), Prime führt „Free!"
-        mit drei Staffeln; dasselbe bei „Food Wars! The Second Plate" gegen
-        „Food Wars!" und „Golden Kamuy 2" gegen „Golden Kamuy" (Daniel,
-        27.08.2026, drei Bilder). Der Kasten sagte jedes Mal „Anderes Werk".
-
-        Erkennbar ist das am Namen: Der Kartentitel ist der Anfang unseres
-        Titels, und die Karte ist eine Serie. Der Sprung führt dann auf die
-        Reihenseite — dort wählt Daniel die Staffel, und die Sperre aus 3.59
-        passt auf, dass er die richtige erwischt.
-      */
-      const reihenTreffer = befund.treffer.find(
-        (t) =>
-          /tv|show|serie|season/i.test(t.typ) &&
-          titelKern(t.titel).length >= 4 &&
-          titelKern(auftrag.titel).startsWith(titelKern(t.titel)) &&
-          titelKern(t.titel) !== titelKern(auftrag.titel),
-      )
-      const nurTypStreitig =
-        nurAehnlich &&
-        befund.treffer.length === 1 &&
-        titelKern(befund.treffer[0].titel) === titelKern(auftrag.titel) &&
-        /movie|film/i.test(befund.treffer[0].typ)
-      hinweisKasten(
-        auftrag.titel,
-        folgen,
-        ...begriffZeile,
-        nurAehnlich
-          ? kastenZeile('ak-such-warn', `Nicht dieser Titel — gefunden: ${befund.treffer.map((t) => t.titel).slice(0, 2).join(', ')}`)
-          : kastenZeile('ak-such-warn', 'Kein Treffer bei Prime'),
-        kastenZeile(
-          'ak-such-hinweis',
-          /*
-            **„Anderes Werk" stimmt nicht, wenn die Reihe danebensteht.**
-
-            Daniel am 31.08.2026 an „Two Car: Racing Sidecar": Die Karte heißt
-            bei Prime schlicht „Two Car" — derselbe Anime, nur ohne Untertitel.
-            Der Wortvergleich verlangt aber **alle** Auftragswörter in der
-            Karte, und „racing sidecar" fehlt dort; ein Präfix-Treffer wäre zu
-            riskant, weil er „Sword Art Online" auf „… Alicization" treffen
-            ließe.
-
-            Der Kasten bietet den richtigen Weg trotzdem an — „Zur Reihe
-            springen" —, sagte darüber aber „Anderes Werk". Zwei Zeilen, die
-            einander widersprechen. Steht ein Reihen-Treffer bereit, sagt die
-            Zeile jetzt, was Sache ist.
-          */
-          nurAehnlich
-            ? reihenTreffer
-              ? 'Prime führt nur den Reihennamen — der Sprung unten führt hin'
-              : 'Anderes Werk — gehört zu einem eigenen Eintrag'
-            : gefunden.echte
-              ? `${gefunden.echte} Treffer gelesen, keiner passt`
-              : `${gefunden.gesehen} Karten gelesen, alle Empfehlungen`,
-        ),
-        /**
-         * **Auch ein „ähnlicher" Befund bekommt die Ankreuz-Felder.**
-         *
-         * Death Note: Relight (09.09.2026) hat zwei Kauftitel mit eigenen Kennungen, die zusammen unser
-         * Eintrag sind; der Kasten bot nur „Anderes Werk" an. Seit 31.10.2026 sind alle angehakt und
-         * Daniel nimmt ab, was fremd ist („Sword Art Online" gegen „… Alicization").
-         */
-        ...(nurAehnlich ? auswahlGruppe(auftrag, { treffer: befund.treffer }) : []),
-        /*
-          **Ein Titel mit Zusatz findet oft nichts, der Haupttitel schon.**
-
-          `Free! -Dive to the Future-` liefert bei Prime null Treffer, `Free!`
-          findet die Serie auf Anhieb; dasselbe bei `Doukyuusei -Classmates-`
-          gegen `Doukyuusei` (Daniel, 27.08.2026, beide mit Bild). Die Zusätze
-          stammen aus unserem Bestand — Prime führt sie nicht.
-
-          Angeboten wird die Kurzform nur, wenn sie sich vom Begriff
-          unterscheidet und noch etwas übrig bleibt. Gesucht wird sie nicht von
-          selbst: Ein zweiter Seitenaufruf ohne Not ist keiner.
-        */
-        /*
-          **Amazon findet je nach Schreibweise etwas anderes.**
-
-          „High School of the Dead" liefert nichts, „HighSchool of the Dead"
-          findet die Serie auf Platz eins (Daniel, 27.08.2026, mit beiden
-          Bildern). Welche Schreibweise trifft, ist von außen nicht zu wissen —
-          also wird die andere angeboten, statt sie zu erraten.
-        */
-        /*
-          **Die englische Schreibweise als zweiter Versuch.**
-
-          Bis 4.1.0 stand hier „Anders schreiben" mit einer aus dem Begriff
-          zusammengezogenen Variante („SailorMoon" statt „Sailor Moon") — ein
-          Rateversuch. Daniel am 31.08.2026: „optional soll ein button angezeigt
-          werden der die englische schreibweise hat (ersetzt ‚anders
-          schreiben')."
-
-          Der englische Titel steht im Bestand und wird vom Listengenerator als
-          `suchbegriffEn` beigelegt, ebenfalls ohne Gattungswörter. Er ist die
-          bessere Zweitsuche: Prime führt manche Titel nur englisch.
-
-          Die zusammengezogene Variante bleibt als dritter Weg — sie hat bei
-          „Horimiya" wirklich getragen —, steht aber hinter dem Englischen.
-        */
-        /*
-          **Der deutsche Titel gehört an die erste Stelle.**
-
-          Daniel am 31.08.2026 vor „Tenjo Tenge OVA": Die Suche lief unter
-          „Tenjho Tenge: The Ultimate Fight", und der Kasten bot „Englisch
-          suchen", „Anders schreiben" und „Kürzer suchen" an — **keiner der drei
-          trug den deutschen Titel**, obwohl er im Auftrag steht.
-
-          Die Vorschläge wurden alle aus dem **laufenden** Suchbegriff gebaut,
-          nicht aus dem Bestand. Der deutsche Titel ist aber der, unter dem Prime
-          einen Titel führt, wenn er ihn führt — er steht deshalb zuerst.
-        */
-        ...(!istGemeldet(auftrag.suchUrl) && auftragDe && auftragDe !== jetzigerBegriff
-          ? [
-              kastenKnopf(`Deutsch suchen: ${auftragDe}`, () => weitersuchen(auftrag, auftragDe)),
-            ]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && auftragEn && auftragEn !== jetzigerBegriff
-          ? [
-              kastenKnopf(`Englisch suchen: ${auftragEn}`, () => weitersuchen(auftrag, auftragEn)),
-            ]
-          : []),
-        /*
-          **„Anders schreiben" ist raus**.
-
-          Der Knopf bot den Begriff mit zusammengezogenen ersten zwei Wörtern an
-          — „DreiKleine Geister" statt „Drei kleine Geister". Bei „Horimiya" hat
-          das einmal getragen, sonst schlägt es Schreibweisen vor, die es nicht
-          gibt. Deutsch und Englisch stehen darüber, „Kürzer suchen" darunter;
-          beide kommen aus dem Bestand statt aus einer Regel.
-        */
-        ...(!istGemeldet(auftrag.suchUrl) && kurzform && kurzform !== jetzigerBegriff
-          ? [kastenKnopf(`Kürzer suchen: ${kurzform}`, () => weitersuchen(auftrag, kurzform))]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && reihenTreffer && ohneParameter(reihenTreffer.url)
-          ? [
-              kastenKnopf(
-                `Zur Reihe springen: ${reihenTreffer.titel}`,
-                () => {
-                  location.href = ohneParameter(reihenTreffer.url)
-                },
-                kennungAus(reihenTreffer.url),
-              ),
-            ]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && nurTypStreitig
-          ? [
-              kastenKnopf(
-                `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
-                () => {
-                  const ziel = ohneParameter(befund.treffer[0].url)
-                  if (ziel) location.href = ziel
-                },
-                kennungAus(befund.treffer[0].url),
-              ),
-            ]
-          : []),
-        /*
-          **Ist die Adresse schon gemeldet, gibt es nichts mehr zu melden.**
-
-          Daniel am 28.08.2026: „gemeldet nicht bei prime -> eintrag
-          verschwindet aus liste korrekt, aber button nicht bei prime melden
-          wird wieder klickbar." Der Knopf wird nach der Meldung gesperrt — nur
-          baut der Takt den Kasten kurz darauf neu auf, und der neue Knopf
-          kennt die Sperre nicht. Ein zweiter Klick haette dieselbe Meldung
-          ein zweites Mal geschickt.
-
-          Gefragt wird deshalb der Briefkasten, nicht der alte Knopf: Liegt die
-          Suchadresse dort, steht an seiner Stelle die Bestaetigung.
-        */
-        istGemeldet(auftrag.suchUrl)
-          ? kastenZeile('ak-such-fertig', 'gemeldet ✓')
-          : kastenKnopf('Nicht bei Prime — melden', (k) => nichtBeiPrimeMelden(auftrag, befund, k, zeichnen)),
-      )
+    if (befund.art === 'unklar') {
+      hinweisKasten(auftrag.titel, folgen, kastenZeile('ak-such-hinweis', 'Ergebnisse noch nicht gelesen …'))
+      return
     }
 
+    keinTrefferZeigen(auftrag, befund, gefunden, { folgen, begriffZeile, wege: { de: bestand.de, en: bestand.en, kurzform, jetzt } }, zeichnen)
+  }
+
+  function zeigeSuchhinweis() {
+    const auftrag = suchauftragDieserSeite()
+    if (!auftrag) return false
+    /* Übernommen wird der ganze Auftrag samt `asId`; `suchUrl` bleibt ausdrücklich stehen, sie kommt aus dem Aufrufer. */
+    suchauftragMerken({ ...auftrag, suchUrl: auftrag.suchUrl })
+    /* Die Treffer stehen erst da, wenn die Seite fertig ist: einmal sofort, einmal nach anderthalb Sekunden. */
+    const zeichnen = () => suchhinweisZeichnen(auftrag, zeichnen)
     zeichnen()
     setTimeout(zeichnen, 1500)
     return true

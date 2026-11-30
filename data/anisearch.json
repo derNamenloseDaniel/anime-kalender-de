@@ -145600,63 +145600,7 @@
     "descriptionDe": "Wir schreiben das Jahr 2307 AD; der Planet steht vor einer globalen Energiekrise, da nahezu alle fossilen Brennstoffe aufgebraucht wurden. Eine Lösung muss schnell her! Alte Pläne rund um das Sammeln von Sonnenenergie im Orbit des Planeten werden ausgegraben, allerdings herrscht ein weiteres Problem, denn die Menschen werden sich einfach nicht einig! Stattdessen entstehen immer mehr Konflikte und viele Länder kämpfen darum, sich schneller aufzurüsten als andere. Der Planet versinkt im Chaos …\n\nDie paramilitärische Geheimgesellschaft Celestial Being mischt sich nun ein: Mit ihrer fortschrittlichen Technologie, riesige Mobile Suits, die sogenannten Gundams, sind sie den anderen Großmächten mehr als nur überlegen. Zudem ist ihr Ziel nobel: Sie wollen den Weltfrieden! \n\nQuelle: www.anisearch.de/anime/4302",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kidou Senshi Gundam 00",
-          "titleNative": "Kidō Senshi Gundam 00",
-          "status": "Abgeschlossen",
-          "released": "06.10.2007 - 29.03.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Mobile Suit Gundam 00",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "21.07.2009 - 01.12.2009",
-          "publisher": [
-            "Bandai Entertainment, Inc.",
-            "Madman Entertainment",
-            "Beez Entertainment",
-            "Crunchyroll",
-            "Anime Consortium Japan Inc.",
-            "Right Stuf Inc.",
-            "Anime Limited (UK)"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Mobile Suit Gundam 00",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "10.07.2009 - 29.01.2010",
-          "publisher": [
-            "Beez Entertainment",
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Mobile Suit Gundam 00",
-          "status": "Abgeschlossen",
-          "released": "17.04.2017 - 08.05.2017",
-          "publisher": [
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Mobile Suit Gundam 00",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "07.2009 - 12.2009",
-          "publisher": [
-            "Beez Entertainment",
-            "Crunchyroll",
-            "Anime Limited (France)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 25,
       "runtimeMinutes": 24,
@@ -145705,7 +145649,7 @@
         "Kidou Senshi Gundam Double O"
       ]
     },
-    "fetchedAt": "2026-10-31T04:21:32.781Z"
+    "fetchedAt": "2026-11-30T13:21:32.627Z"
   },
   "2582": {
     "anisearchId": 2498,
@@ -145970,68 +145914,16 @@
     "descriptionDe": "Das Chronos-Hauptquartier wird von den Kiseitai angegriffen und der bereits schwer verletzte Beluga J.Heard kann sie zwar abwehren, verstirbt aber an Ort und Stelle. Creed Diskenth enthüllt kurz darauf im Fernsehen der ganzen Welt die Existenz von Chronos und offenbart den Menschen seine verdorbene Natur. Die »Numbers« werden unruhig, und Sephiria schreitet ein, um Antworten von Train zu erhalten – und ihn sogar zu töten. Wie das wohl ausgehen wird? \n\nQuelle: www.anisearch.de/anime/8361",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0BZMFZN1J?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/watch/G619ZW5EY/the-distant-cat"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0BZMFZN1J?tag=anisearch.de-21"
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Black Cat: Toozakaru Neko",
-          "titleNative": "Black Cat: Tōzakaru Neko",
-          "status": "Abgeschlossen",
-          "released": "26.07.2006"
-        },
-        {
-          "language": "Englisch",
-          "title": "Black Cat: The Distant Cat",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.05.2007",
-          "publisher": [
-            "FUNimation",
-            "MVM Entertainment Ltd.",
-            "Madman Entertainment"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Black Cat: Die Katze entfernt sich",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "29.04.2008",
-          "publisher": [
-            "OVA Films GmbH",
-            "Nipponart GmbH",
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Black Cat: El Gato Lejano",
-          "status": "Abgeschlossen",
-          "released": "?",
-          "publisher": [
-            "Funimation LATAM"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Black Cat : Un chat fuyant",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "12.11.2008",
-          "publisher": [
-            "Kazé France",
-            "Crunchyroll"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Bonus",
       "episodes": 1,
       "runtimeMinutes": 24,
@@ -146053,7 +145945,7 @@
         "Black Cat: Die distanzierte Katze"
       ]
     },
-    "fetchedAt": "2026-10-31T04:21:39.499Z"
+    "fetchedAt": "2026-11-30T13:21:39.647Z"
   },
   "2591": {
     "anisearchId": 1104,
@@ -146173,56 +146065,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Gekijouban Kara no Kyoukai: Fukan Fuukei",
-          "titleNative": "Gekijōban Kara no Kyōkai: Fukan Fūkei",
-          "status": "Abgeschlossen",
-          "released": "01.12.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Garden of Sinners: Thanatos (Overlooking View)",
-          "status": "Abgeschlossen",
-          "released": "08.02.2011",
-          "publisher": [
-            "Aniplex of America Inc.",
-            "MVM Entertainment Ltd.",
-            "Madman Entertainment",
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "The Garden of Sinners: Thanatos",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.09.2010",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "The Garden of Sinners: Thanatos (Vista panorámica)",
-          "status": "Abgeschlossen",
-          "released": "26.02.2018",
-          "publisher": [
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "The Garden of Sinners: Overlooking View",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "07.07.2010",
-          "publisher": [
-            "Kazé France"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 50,
@@ -146264,53 +146107,14 @@
         "The Garden of Sinners: Chapter 1"
       ]
     },
-    "fetchedAt": "2026-10-31T04:21:46.233Z"
+    "fetchedAt": "2026-11-30T13:21:46.695Z"
   },
   "2594": {
     "anisearchId": 4042,
     "descriptionDe": "»The Piano Forest« handelt vom jungen Shuhei Amamiya, der seit dem zarten Alter von vier Jahren das Klavierspiel erlernt. Er gehört zu einer wohlhabenden Familie, in der dieses Instrument Stellenwert hat, also übt er tagein, tagaus, Stunde um Stunde. Aufgrund familiärer Umstände zieht er mit seiner Familie von Tokio in eine Kleinstadt und besucht dort die Moriwaki-Grundschule. Seine Hoffnungen und Ambitionen erhalten jedoch einen Dämpfer, als einige seiner Klassenkameraden ihn seines Hobbys wegen hänseln.\n\nLetztendlich lässt sich Shuhei dazu beschwatzen, ein vermeintlich verfluchtes Piano mitten im Wald aufzusuchen; den Gerüchten nach lässt sich dem Instrument kein einziger Ton entlocken. Nachdem Shuhei im Wald den offenherzigen Kai Ichinose getroffen hat, fordert der ihn auf, sich am Piano zu versuchen. Shuheis bemüht sich natürlich vergeblich, im Gegensatz zu Kai, der dem Instrument mit Leichtigkeit Töne entlockt und Shuhei beeindruckt. Es ist nun ihre gemeinsame Liebe für die Klaviermusik, welche die zwei gegensätzlichen Charakter zusammenführt. \n\nQuelle: www.anisearch.de/anime/4042",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Piano no Mori: The Perfect World of Kai",
-          "titleNative": "ピアノの森 The Perfect World of Kai",
-          "status": "Abgeschlossen",
-          "released": "21.07.2007"
-        },
-        {
-          "language": "Deutsch",
-          "title": "The Piano Forest",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "27.04.2009",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Piano Forest",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "17.06.2009",
-          "publisher": [
-            "Kazé France",
-            "Euroz00m"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Piano Forest: Il piano nella foresta",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "20.01.2010",
-          "publisher": [
-            "Kazé (IT)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 101,
@@ -146344,7 +146148,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T04:21:52.958Z"
+    "fetchedAt": "2026-11-30T13:21:53.729Z"
   },
   "2595": {
     "anisearchId": 4453,
@@ -147112,66 +146916,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Panda Kopanda",
-          "titleNative": "パンダコパンダ",
-          "status": "Abgeschlossen",
-          "released": "17.12.1972"
-        },
-        {
-          "language": "Englisch",
-          "title": "Panda! Go Panda!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.1990",
-          "publisher": [
-            "Geneon Entertainment (USA) Inc.",
-            "Discotek Media",
-            "Manga Entertainment Ltd.",
-            "GKIDS Inc."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Die Abenteuer des kleinen Panda",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "19.11.2010",
-          "publisher": [
-            "LEONINE Anime",
-            "KSM Anime"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Las Aventuras de Panda y Sus Amigos",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.06.2008",
-          "publisher": [
-            "eOne Films Spain"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Panda Petit Panda",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "14.10.2009"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Panda! Go, panda!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "25.12.2013",
-          "publisher": [
-            "Dynit SRL"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 34,
@@ -147204,59 +146949,14 @@
         "The Adventure of Panda and Friends"
       ]
     },
-    "fetchedAt": "2026-10-31T04:21:59.675Z"
+    "fetchedAt": "2026-11-30T13:22:00.754Z"
   },
   "2612": {
     "anisearchId": 2455,
     "descriptionDe": "Frau Pfeffertopf wohnt mit ihrem Mann, einem Maler, in einem kleinen Dörfchen. Sie führt eigentlich ein ganz normales Leben, aber von Zeit zu Zeit schrumpft sie auf die Größe eines Teelöffels. Einen solchen trägt sie auch an einer Schnur um den Hals. Jedes Mal, wenn sie in diese ungünstige Schrumpfsituation gerät, ist der Teelöffel das einzige, was nicht mitschrumpft, und sie muss ihn mitschleppen.\n\nSchnell erkennt Frau Pfeffertopf, dass ihre kleine Gestalt auch ihr gutes mit sich bringt: In ihrem winzigen Zustand kann sie mit den Tieren sprechen und gewinnt auf diese Weise viele neue Freunde. Besonders gut versteht sie sich mit ihren Haustieren sowie einer Mäusefamilie und dem kleinen, aber mysteriösen Mädchen Lily, das allein im Wald lebt.\n\nMeistens hat Frau Pfeffertopf damit zu kämpfen, im geschrumpften Zustand nicht entdeckt zu werden, doch das ist manchmal ganz schön schwierig … \n\nQuelle: www.anisearch.de/anime/2455",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Spoon Obasan",
-          "titleNative": "スプーンおばさん",
-          "status": "Abgeschlossen",
-          "released": "04.04.1983 - 09.03.1984"
-        },
-        {
-          "language": "Englisch",
-          "title": "Mrs. Pepperpot",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Frau Pfeffertopf",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "12.1994 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Madame Pepperpote",
-          "status": "Abgebrochen",
-          "released": "21.12.1984 - ?",
-          "publisher": [
-            "Éditions René Chateau",
-            "Billy Clap Vidéo"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Lo strano mondo di Minù",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "19.09.1985 - ?",
-          "publisher": [
-            "Sanver Production"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 130,
       "runtimeMinutes": 10,
@@ -147277,7 +146977,7 @@
         "Old-Lady Spoon"
       ]
     },
-    "fetchedAt": "2026-10-31T04:22:06.389Z"
+    "fetchedAt": "2026-11-30T13:22:07.804Z"
   },
   "2613": {
     "anisearchId": 3809,
@@ -147828,45 +147528,7 @@
     "descriptionDe": "»Niklaas: Der Junge aus Flandern« erzählt vom Schicksal des Waisenkinds Niklaas. Der wird von seinem Großvater aufgezogen und verbringt keine leichte Kindheit. Seine geheime Leidenschaft ist das Malen, eines Tages will er prächtige Gemälde wie sein Vorbild Peter Paul Rubens erschaffen, doch aufgrund der Armut seines Großvaters wird Niklaas’ Traum wohl ein solcher bleiben. Stattdessen müssen die beiden Tag für Tag Milch zum Markt in die nächstgelegene Stadt bringen, um halbwegs über die Runde zu kommen.\n\nAls sie eines Tages wieder auf dem Markt sind, bemerkt Niklaas, wie ein Eisenhändler seinen Hund schwer misshandelt und dazu missbraucht, seine Waren zu ziehen. Niklaas bringt’s nicht übers Herz, den Hund zurückzulassen und fleht seinen Großvater an, dem Verkäufer den Hund abzukaufen – doch von welchem Geld? Sein Opa lässt sich erweichen, muss aber nun noch mehr arbeiten als zuvor. So kommt es, dass Niklaas seinen neuen Hund Patrasch mit nach Hause nimmt, aber schon in naher Zukunft an schweren Schicksalsschlägen zu knabbern hat, in dem ihm lediglich sein treuer Gefährte zu Seite steht. \n\nQuelle: www.anisearch.de/anime/553",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "The Dog of Flanders",
-          "status": "Abgeschlossen",
-          "released": "15.03.1997"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Dog of Flanders",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "13.07.1999",
-          "publisher": [
-            "Geneon Entertainment (USA) Inc.",
-            "AnimEigo, Inc."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Niklaas: Der Junge aus Flandern",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.1999",
-          "publisher": [
-            "E-M-S New Media AG",
-            "LEONINE Distribution GmbH",
-            "Black Hill Pictures GmbH",
-            "AVU-Video Vertriebs GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "El Perro de Flandes",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1999"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 93,
@@ -147907,7 +147569,7 @@
         "Damals bei uns"
       ]
     },
-    "fetchedAt": "2026-10-31T04:22:19.838Z"
+    "fetchedAt": "2026-11-30T13:22:14.839Z"
   },
   "2624": {
     "anisearchId": 249,
@@ -156532,49 +156194,7 @@
     "descriptionDe": "Wie ist das Leben aus der Sicht eines Pokémon? Diese Fiktion wird für einen jungen Menschen zur Realität. Nicht nur, dass er nun die Gestalt eines Schiggy angenommen hat, er kann sogar die anderen Pokémon verstehen. Die neue Welt, in der er sich befindet, wimmelt vor lauter Gefahren und so haben sich Pokémon zu Gruppen zusammengeschlossen, um andere in Not geratene Kameraden zu retten. So bildet unser Protagonist zusammen mit den Pokémon Glumanda und Endivie auch eine Gruppe, die sich »Team Flinke Freunde« nennt. Ihr erster Auftrag ist, Pikachu zu befreien. Dabei bekommen sie Konkurrenz von »Team Schikane«. Wird es ihnen gelingen, Pikachu vor den anderen zu finden? \n\nQuelle: www.anisearch.de/anime/4401",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Pokémon Fushigi no Dungeon: Shutsudou Pokémon Kyuujotai Ganbaru ze!",
-          "titleNative": "Pokémon Fushigi no Dungeon: Shutsudō Pokémon Kyūjotai Ganbaru ze!",
-          "status": "Abgeschlossen",
-          "released": "23.03.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Pokémon Mystery Dungeon: Team Go-Getters Out of the Gate!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.09.2006",
-          "publisher": [
-            "The Pokémon Company"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Pokémon Mystery Dungeon: Team Flinke Freunde",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "10.11.2006"
-        },
-        {
-          "language": "Spanisch",
-          "title": "Pokémon Mundo Misterioso: ¡Las primeras aventuras del equipo de rescate!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.12.2006"
-        },
-        {
-          "language": "Französisch",
-          "title": "Pokémon Donjon Mystère : L’Équipe RisqueTout",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "20.10.2006",
-          "publisher": [
-            "I.D.E."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Spezial",
       "episodes": 1,
       "runtimeMinutes": 23,
@@ -156582,13 +156202,13 @@
       "studios": [
         "OLM, Inc."
       ],
-      "adaptedFrom": "Videospiel",
+      "adaptedFrom": "Videospiel EN Pokémon Mystery Dungeon: Team Go-Getters Out of the Gate!",
       "synonyms": [
         "Pokémon: Shutsudo Pokemon Kyujotai Ganbarus!",
         "Pokémon Mystery Dungeon: ¡El equipo todo lo puede al rescate!"
       ]
     },
-    "fetchedAt": "2026-10-31T06:01:51.507Z"
+    "fetchedAt": "2026-11-30T13:22:21.861Z"
   },
   "2847": {
     "anisearchId": 2136,
@@ -156604,59 +156224,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Gekijouban Pocket Monsters Diamond & Pearl: Dialga vs. Palkia vs. Darkrai",
-          "titleNative": "Gekijōban Pocket Monsters Diamond & Pearl: Dialga vs. Palkia vs. Darkrai",
-          "status": "Abgeschlossen",
-          "released": "14.07.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Pokémon: The Rise of Darkrai",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.02.2008",
-          "publisher": [
-            "VIZ Media, LLC",
-            "Cartoon Network (JP)",
-            "Manga Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Pokémon: Der Aufstieg von Darkrai",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "12.12.2008",
-          "publisher": [
-            "Universal Pictures Germany",
-            "polyband Medien GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Pokémon: El desafío de Darkrai",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.09.2008"
-        },
-        {
-          "language": "Französisch",
-          "title": "Pokémon : L’ascension de Darkrai",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.10.2008"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Pokémon: L’ascesa di Darkrai",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "22.07.2011"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 91,
@@ -156676,7 +156244,8 @@
           "name": "Norihiro MATSUBARA"
         },
         {
-          "name": "Sayuri ICHIISHI"
+          "name": "Sayuri ICHIISHI",
+          "role": "Character Design"
         },
         {
           "name": "Shinji MIYAZAKI",
@@ -156695,62 +156264,14 @@
         "Pokémon: El surgimiento de Darkrai"
       ]
     },
-    "fetchedAt": "2026-10-31T06:01:58.666Z"
+    "fetchedAt": "2026-11-30T13:22:28.899Z"
   },
   "2848": {
     "anisearchId": 4154,
     "descriptionDe": "Der kleine Kappa Coo war noch ein Baby, als sein Vater von einem Samurai ermordet wurde. Er verbrachte daraufhin 200 Jahre in fossilen Form im Morast in der Nähe des späteren Tokio, wo er völlig in Vergessenheit gerät. Eines Tages wird er unterhalb eines Steines vom Viertklässler Kouichi Uehara gefunden und zu ihm nach Hause mitgenommen. Von da an lebt er bei der Familie von Kouchi und sie werden gute Freunde, auch wenn er seine frühere Familie und seine Artgenossen immer noch vermisst. Sie fragen sich, ob er der letzte lebende Kappa seiner Art ist oder ob es noch mehr von ihnen gibt, weswegen sie sich auf die Suche begeben und dabei von einem Abenteuer ins nächste stürzen. Werden die beiden Freunde am Ende doch noch andere Kappa in Japan finden? \n\nQuelle: www.anisearch.de/anime/4154",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kappa no Coo to Natsuyasumi",
-          "titleNative": "Kappa no Cō to Natsuyasumi",
-          "status": "Abgeschlossen",
-          "released": "28.07.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Summer Days with Coo",
-          "status": "Abgeschlossen",
-          "released": "21.01.2020",
-          "publisher": [
-            "GKIDS Inc.",
-            "Anime Limited (UK)"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Ein Sommer mit Coo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "23.02.2009",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Un été avec Coo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "10.09.2008",
-          "publisher": [
-            "Kazé France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Un’estate con Coo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.05.2009",
-          "publisher": [
-            "Kazé (IT)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 139,
@@ -156788,7 +156309,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:05.819Z"
+    "fetchedAt": "2026-11-30T13:22:35.930Z"
   },
   "2851": {
     "anisearchId": 3380,
@@ -156922,43 +156443,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Anime Oyako Gekijou",
-          "titleNative": "Anime Oyako Gekijō",
-          "status": "Abgeschlossen",
-          "released": "09.10.1981 - 29.03.1982"
-        },
-        {
-          "language": "Englisch",
-          "title": "Parent and Child Theatre",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1982 - ?"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Superbuch",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1988 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Superlivre",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1995 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Superbook",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1983 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 26,
       "runtimeMinutes": 24,
@@ -156977,7 +156462,8 @@
           "name": "Norio YAZAWA"
         },
         {
-          "name": "Yuuichi FUKUHARA"
+          "name": "Yuuichi FUKUHARA",
+          "role": "Character Design"
         },
         {
           "name": "Masahito MARUYAMA",
@@ -156997,51 +156483,14 @@
         "Superbuch Classic"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:12.964Z"
+    "fetchedAt": "2026-11-30T13:22:42.954Z"
   },
   "2884": {
     "anisearchId": 4292,
     "descriptionDe": "In ferner Zukunft regiert Scheiße die Welt. Tatsächlich wurden menschliche Exkremente als wichtigste Energiequelle entdeckt und eine hohe »Durchfallquote« sorgt dementsprechend für Reichtum. Allerdings in Form süchtig machender Juicybars, die bei Überdosis dafür sorgen, dass die Opfer zu kleinen, blauen Männchen mutieren. Deren Geschlechtsteile sind so sehr verendet, dass sie sich nicht mehr fortpflanzen können und nur ein Ziel haben: Juicybar-Transporte zu plündern! Als mit einem betrügerischen Kniff tausendfach Juicybars verdient werden, sucht auch die Regierung und die Windel-Bande der blauen Männchen nach dem »großen Scheißer«. \n\nQuelle: www.anisearch.de/anime/4292",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Südkorea",
-          "title": "Aachiwa Ssipak",
-          "titleNative": "아치와 씨팍",
-          "status": "Abgeschlossen",
-          "released": "28.06.2006"
-        },
-        {
-          "language": "Englisch",
-          "title": "Aachi & Ssipak",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.02.2014",
-          "publisher": [
-            "Cineverse Corp."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "AAchi & SSipak",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "26.10.2009",
-          "publisher": [
-            "Tonkatsu Pictures GmbH"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Aachi & Ssipak",
-          "status": "Abgeschlossen",
-          "released": "04.11.2008",
-          "publisher": [
-            "STUDIOCANAL S.A."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 90,
@@ -157058,7 +156507,7 @@
         "Achi-wa ssipak"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:20.119Z"
+    "fetchedAt": "2026-11-30T13:22:49.987Z"
   },
   "2885": {
     "anisearchId": 2281,
@@ -157240,80 +156689,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Gake no Ue no Ponyo",
-          "titleNative": "崖の上のポニョ",
-          "status": "Abgeschlossen",
-          "released": "19.07.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Ponyo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "14.08.2009",
-          "publisher": [
-            "STUDIOCANAL Limited",
-            "The Walt Disney Company",
-            "GKIDS Inc.",
-            "Madman Entertainment",
-            "Netflix, Inc."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Ponyo: Das große Abenteuer am Meer",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "16.09.2010",
-          "publisher": [
-            "LEONINE Anime",
-            "Frenetic Films AG",
-            "Netflix, Inc."
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Ponyo en el Acantilado",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.04.2009",
-          "publisher": [
-            "Netflix, Inc.",
-            "Zima Entertainment",
-            "Cinetopia SpA",
-            "Vértigo Films"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Ponyo sur la falaise",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.04.2009",
-          "publisher": [
-            "The Walt Disney Company (France) S.A.S.",
-            "Frenetic Films AG",
-            "Buena Vista Home Entertainment (France) S.A.S.",
-            "Wild Side Vidéo SAS",
-            "Netflix, Inc."
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Ponyo sulla scogliera",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "20.03.2009",
-          "publisher": [
-            "Lucky Red Distribuzione",
-            "Frenetic Films AG",
-            "Netflix, Inc."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 101,
@@ -157346,6 +156722,10 @@
           "url": "https://www.wildbunch-germany.de/movie/ponyo"
         },
         {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/ponyo-y-el-secreto-de-la-sirenita/"
+        },
+        {
           "name": "Vertigofilms",
           "url": "https://vertigofilms.es/movie/ponyo-en-el-acantilado/"
         },
@@ -157360,7 +156740,7 @@
         "Ponyo y El Secreto de la Sirenita"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:27.427Z"
+    "fetchedAt": "2026-11-30T13:22:57.036Z"
   },
   "2891": {
     "anisearchId": 4202,
@@ -157418,53 +156798,7 @@
     "descriptionDe": "Bob ist ein etwas dicklicher, chaotischer Flaschengeist, der seit Tausenden von Jahren in seiner engen Behausung schläft. Eines Tages findet der junge Joey auf dem Dachboden die seltsame Flasche mit dem Flaschengeist, Bob. Als Joey niesen muss, befreit er Bob, der ihm von nun an alle seine Wünsche erfüllen muss. Aber bei dem tapsigen Bob ist Vorsicht geboten … \n\nQuelle: www.anisearch.de/anime/790",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Hakushon Daimaou",
-          "titleNative": "Hakushon Daimaō",
-          "status": "Abgeschlossen",
-          "released": "05.10.1969 - 27.09.1970"
-        },
-        {
-          "language": "Englisch",
-          "title": "Bob in a Bottle",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "09.1992 - 1996",
-          "publisher": [
-            "Saban Entertainment"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Bob, der Flaschengeist",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "21.11.1992 - 26.06.1993"
-        },
-        {
-          "language": "Spanisch",
-          "title": "Yam Yam y el genio",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1980 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Robert est dans la Bouteille",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1990 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Il mago pancione Etcì",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1983"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 25,
@@ -157497,7 +156831,7 @@
         "The Genie Family"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:34.579Z"
+    "fetchedAt": "2026-11-30T13:23:04.074Z"
   },
   "2895": {
     "anisearchId": 2301,
@@ -157849,46 +157183,7 @@
     "descriptionDe": "Auch wenn die verschiedenen Schulen in der Kanto-Region normalerweise mit allen Mitteln um die Vorherrschaft in der Region kämpfen: Hin und wieder müssen selbst die härtesten jungen Kriegerinnen einmal ausspannen. Deswegen haben die hübschen Damen alle Hüllen fallen lassen, um gemeinsam ein Bad in den heißen Quellen zu genießen. Während Koumei eifersüchtig auf die großen Brüste der anderen Mädchen ist, schlägt Gentoku alle Warnungen, nicht zu schnell auf dem glatten Untergrund zu laufen, in den Wind und ist nach einem fatalen Ausrutscher erst einmal außer Gefecht. Immerhin: Die erbitterten Rivalinnen lassen heute ausnahmsweise einmal ihre Feindseligkeiten ruhen und kosten ihren wohlverdienten Urlaub aus.Anmerkung:\nDie Bonus-Episoden zu »Ikkitousen: Dragon Destiny« sind kurze Clips, in denen die Protagonistinnen der Serie abseits der Handlung einmal in gelockerter Atmosphäre zu bewundern sind. Enthalten war dieser Titel erstmals mit einer Folge pro Volume auf der japanischen DVD-Ausgabe des TV-Anime.",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Ikkitousen: Dragon Destiny OVA",
-          "titleNative": "Ikkitōsen: Dragon Destiny OVA",
-          "status": "Abgeschlossen",
-          "released": "22.06.2007 - 21.11.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Ikki Tousen: Dragon Destiny OVAs",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.11.2009 - 28.09.2010",
-          "publisher": [
-            "Media Blasters",
-            "Madman Entertainment",
-            "MVM Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Ikki Tousen: Dragon Destiny - Bonus",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.12.2008",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Ikki Tousen: Dragon Destiny Mini OAVs",
-          "status": "Abgeschlossen",
-          "released": "22.10.2008 - 15.07.2009",
-          "publisher": [
-            "Kazé France"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Bonus",
       "episodes": 6,
       "runtimeMinutes": 4,
@@ -157905,7 +157200,7 @@
         "SekiHeki Onsen's Great Decisive Battle!"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:41.730Z"
+    "fetchedAt": "2026-11-30T13:23:11.110Z"
   },
   "2906": {
     "anisearchId": 513,
@@ -158129,43 +157424,7 @@
     "descriptionDe": "Jacky wächst von Kindesbeinen an mit den exotischen Tier- und Pflanzenarten Kenias auf. Ihr ständiger Begleiter ist das kleine Buschbaby Murphy, ein Ohrenmaki. Da Murphy seine Mutter schon als Junges verloren hatte, zog Jacky die Tierwaise groß.\n\nIn Kenia beginnen Unruhen und nach dem Freiheitskampf ist Jackys Familie dort nicht länger willkommen. Trotz ihrer Trauer trägt die Familie ihr Schicksal mit Würde. Während eines letzten gemeinsamen Ausflugs zum Kilimandscharo entdecken sie zufällig, dass die Wildnis von Wilderern bedroht wird.\n\nAm Tag ihrer Abreise stellt Jacky panisch fest, dass sie die Ausfuhrerlaubnis für Murphy nicht mehr findet. Da sie Murphy nicht zurücklassen will, fährt das Schiff ohne sie ab. Nun sitzt sie in Afrika fest, ganz auf sich allein gestellt. Noch dazu sind ihr die Wilderer und eine Bande Verschwörer auf den Fersen … \n\nQuelle: www.anisearch.de/anime/2448",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Daisougen no Chiisana Tenshi Bush Baby",
-          "titleNative": "Daisōgen no Chīsana Tenshi Bush Baby",
-          "status": "Abgeschlossen",
-          "released": "12.01.1992 - 20.12.1992"
-        },
-        {
-          "language": "Englisch",
-          "title": "Bush Baby, Little Angel of the Great Plains",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1993 - ?"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Buschbabies: Im Land der wilden Tiere",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Jackie dans la Savane",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.01.2000 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Le voci della savana",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "05.1994 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 40,
       "runtimeMinutes": 24,
@@ -158184,7 +157443,7 @@
         "Bush Baby"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:48.884Z"
+    "fetchedAt": "2026-11-30T13:23:18.148Z"
   },
   "2915": {
     "anisearchId": 2912,
@@ -158924,48 +158183,7 @@
     "descriptionDe": "Durch einen Zeitsprung landet Rico mit seinem VW-Käfer, obwohl er keinen Führerschein hat, in der Zukunft. Bei diesem Zeitsprung verliert er sein Gedächtnis – selbst seinen Namen hat er vergessen.\n\nIn der Zukunft kämpft er mit Dr. Gondo und seiner Polizei-Spezialeinheit gegen die Verbrecherorganisation Necrime unter der Führung des geheimnisumwitterten Fuller und seiner rechten Hand Ludwig. Ricos Verbündete sind die ehemalige Nonne Sophia und der smarte Claude. Trotz Verbrecherjagd und dem damit verbundenen Stress denkt Rico oft über seine Vergangenheit nach und versucht mehr über sich zu erfahren. \n\nQuelle: www.anisearch.de/anime/275",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Mirai Keisatsu Urashiman",
-          "titleNative": "未来警察ウラシマン",
-          "status": "Abgeschlossen",
-          "released": "09.01.1983 - 24.12.1983"
-        },
-        {
-          "language": "Englisch",
-          "title": "Urashiman",
-          "status": "Abgeschlossen",
-          "released": "12.12.2014 - ?",
-          "publisher": [
-            "Saban Entertainment",
-            "Sentai"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Rock’n Cop",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "22.02.1995 - 18.05.1995"
-        },
-        {
-          "language": "Französisch",
-          "title": "Super Durand: Détective de choc",
-          "status": "Abgebrochen",
-          "released": "23.03.1986 - ?",
-          "publisher": [
-            "Black Box Éditions"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Ryo, un ragazzo contro un impero",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1996 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 50,
       "runtimeMinutes": 24,
@@ -158994,7 +158212,7 @@
         "Future Police Urashiman"
       ]
     },
-    "fetchedAt": "2026-10-31T06:02:56.031Z"
+    "fetchedAt": "2026-11-30T13:23:25.191Z"
   },
   "2934": {
     "anisearchId": 2475,
@@ -159181,47 +158399,16 @@
     "descriptionDe": "Wir schreiben das Jahr 2113 und die futuristische Erde ist inzwischen völlig überbevölkert. Der 18-jährige Van arbeitet als Pizzalieferant in Manhattan, spielt aber auch leidenschaftlich »Turbo-Pinball« – eine neue Sportart, welche die Welt im Sturm erobert hat. Eigentlich möchte er nur noch ein letztes Match spielen, bei dem es zwei Tickets für eine intergalaktische Reise zu gewinnen gibt, und die Erde danach zusammen mit seiner Freundin Lydia, einer Ballspielerin, verlassen … aber dann kommt alles anders. Zwischen der Erde und dem fernen Imperium von Elysium entbrennt ein verheerender Krieg, nachdem ein Schiff der Menschen wie aus dem Nichts angegriffen wurde. Van wird daraufhin als Weltraum-Ritter einberufen, um die Erde gegen die Invasoren zu verteidigen, was seine Träume fürs Erste platzen lässt … \n\nQuelle: www.anisearch.de/anime/1397",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Südkorea",
-          "title": "Elysium",
-          "titleNative": "엘리시움",
-          "status": "Abgeschlossen",
-          "released": "15.08.2003"
-        },
-        {
-          "language": "Englisch",
-          "title": "Elysium",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "2005"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Elysium",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "21.03.2005",
-          "publisher": [
-            "I-ON New Media GmbH"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Elysium",
-          "status": "Abgeschlossen",
-          "released": "05.11.2003"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 75,
-      "season": "Sommer 2003",
+      "season": "Sommer 2003 EN Elysium",
       "synonyms": [
         "The Last Ark"
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:03.187Z"
+    "fetchedAt": "2026-11-30T13:23:32.220Z"
   },
   "2942": {
     "anisearchId": 4282,
@@ -159454,50 +158641,7 @@
     "descriptionDe": "Vor zwei Jahren stürzte der von Sephiroth beschworene Zauber METEOR auf die Erde und drohte, alles Leben zu vernichten. Nur Cloud Strife und seinen Gefährten gelang es, den antiken Zauber HEILIG zu entfesseln und den Planeten so vor dem Untergang zu bewahren. Seit dieser Zeit hat sich viel in der Welt von »Final Fantasy VII« verändert. Cloud arbeitet gemeinsam mit Tifa in einem kleinen Kurierdienst und auch die restlichen Mitglieder seiner Truppe sind in alle Richtungen verstreut. Doch eine grauenhafte Krankheit namens Geostigma beherrscht die Slums der Stadt Midgar, der auch der Waisenjunge Denzel zum Opfer gefallen ist. Dem Übel ist damit jedoch noch nicht genug getan, denn es treten plötzlich weitere gefährliche Gesellen auf den Plan, angeführt von dem rachsüchtigen Kadaj, der nach seiner Mutter sucht. Was wollen Kadaj und seine Mitstreiter von Cloud und was haben sie mit der Krankheit Geostigma zu tun?Anmerkung:\nEs handelt sich hierbei um eine überarbeitete Version des im Jahre 2005 veröffentlichten Films »Final Fantasy VII – Advent Children«, in der einige neue Kampfszenen und Hintergründe zu den Charakteren eingebaut wurden.",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Final Fantasy VII: Advent Children - Complete",
-          "titleNative": "ファイナルファンタジーVII アドベントチルドレンコンプリート",
-          "status": "Abgeschlossen",
-          "released": "16.04.2009"
-        },
-        {
-          "language": "Englisch",
-          "title": "Final Fantasy VII: Advent Children - Complete",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "02.06.2009",
-          "publisher": [
-            "Sony Pictures Entertainment Inc.",
-            "Sony Pictures Home Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Final Fantasy VII: Advent Children - Director’s Cut",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "09.12.2010",
-          "publisher": [
-            "Sony Pictures Entertainment Deutschland GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Final Fantasy VII: El Rescate",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Final Fantasy VII: Advent Children",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "? Alle anzeigen"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 126,
@@ -159519,7 +158663,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:10.349Z"
+    "fetchedAt": "2026-11-30T13:23:39.258Z"
   },
   "2954": {
     "anisearchId": 9377,
@@ -159558,54 +158702,7 @@
     "descriptionDe": "Hikari findet im Bildschirm ihres Vaters ein seltsames Ei, das sie gemeinsam mit ihrem Bruder vor ihren Eltern versteckt. Schon bald schlüpft ein Digimon daraus und ein kleines Abenteuer beginnt für die beiden.Anmerkung:\nZeitlich gesehen setzt dieser kurze Film drei Jahre vor »Digimon Adventure« an. Es wird eine Geschichte erzählt, auf die im späteren Verlauf der ersten Staffel rückblickend eingegangen wird.",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Digimon Adventure Gekijouban",
-          "titleNative": "Digimon Adventure Gekijōban",
-          "status": "Abgeschlossen",
-          "released": "06.03.1999"
-        },
-        {
-          "language": "Englisch",
-          "title": "Digimon: The Movie (Part 1)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.10.2000",
-          "publisher": [
-            "20th Century Fox Home Entertainment",
-            "20th Century Fox Home Entertainment (UK)",
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Digimon: Der Film (Teil 1)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.03.2001",
-          "publisher": [
-            "20th Century Fox Home Entertainment (Deutschland)"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Digimon : Le Film (Partie 1)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "15.08.2001",
-          "publisher": [
-            "Twentieth Century Fox France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Digimon: Il Film (Parte 1)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "16.03.2001 Alle anzeigen"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 20,
@@ -159639,61 +158736,14 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:17.498Z"
+    "fetchedAt": "2026-11-30T13:23:46.286Z"
   },
   "2962": {
     "anisearchId": 1903,
     "descriptionDe": "T.K.und Kari besuchen Mimi in New York. Dort treffen sie zufällig den jungen Amerikaner Wallace und zwei weitere Digimon, von denen eines – Chocomon genannt – weniger freundlich gesinnt zu sein scheint. Noch bevor sie eingreifen können, verschwindet Chocomon und der Junge flüchtet. Das Ereignis ernst nehmend, trommeln sie ein paar Freunde zusammen und reisen dem Digimon hinterher. \n\nQuelle: www.anisearch.de/anime/1903",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Digimon Adventure 02: Zenpen Digimon Hurricane Jouriku!! - Kouhen Chouzetsu Shinka!! Ougon no Digimental",
-          "titleNative": "Digimon Adventure 02: Zenpen Digimon Hurricane Jōriku!! - Kōhen Chōzetsu Shinka!! Ōgon no Digimental",
-          "status": "Abgeschlossen",
-          "released": "08.07.2000"
-        },
-        {
-          "language": "Englisch",
-          "title": "Digimon: The Movie (Part 3)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.10.2000",
-          "publisher": [
-            "20th Century Fox Home Entertainment",
-            "20th Century Fox Home Entertainment (UK)",
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Digimon: Der Film (Teil 3)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.03.2001",
-          "publisher": [
-            "20th Century Fox Home Entertainment (Deutschland)"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Digimon : Le Film (Partie 3)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "15.08.2001",
-          "publisher": [
-            "Twentieth Century Fox France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Digimon: Il Film (Parte 3)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "16.03.2001"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 2,
       "runtimeMinutes": 32,
@@ -159713,7 +158763,7 @@
         "Digimon Movie 01: Season 02"
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:24.643Z"
+    "fetchedAt": "2026-11-30T13:23:53.568Z"
   },
   "2963": {
     "anisearchId": 4446,
@@ -159897,61 +158947,7 @@
     "descriptionDe": "Lawrence Kraft ist ein umherziehender Händler, der davon lebt, seine Waren in immer neuen Städten zu verkaufen. Eines Tages kommt er mal wieder in die Stadt Pasroe, wo zurzeit ein Erntefest stattfindet. Die Einwohner feiern dieses Fest jedes Jahr, um der Erntegöttin Holo zu danken. Doch in dieser Nacht findet Lawrence in seinem Wagen ein Mädchen mit Wolfsohren, das sich später als eben jene Wolfsgöttin Horo entpuppt. Sie will sich Lawrence anschließen, um zurück in ihre alte Heimat zu gelangen, doch der scheint von dieser Idee nicht sonderlich begeistert zu sein … \n\nQuelle: www.anisearch.de/anime/4488",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Ookami to Koushinryou",
-          "titleNative": "Ōkami to Kōshinryō",
-          "status": "Abgeschlossen",
-          "released": "09.01.2008 - 26.03.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Spice and Wolf",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "22.12.2009",
-          "publisher": [
-            "Kadokawa Pictures USA",
-            "FUNimation",
-            "Madman Entertainment",
-            "Manga Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Spice and Wolf",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "05.12.2019 - 25.05.2020",
-          "publisher": [
-            "Nipponart GmbH",
-            "AniMoon Publishing GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Spice and Wolf",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Coalise Estudio",
-            "Funimation LATAM"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Spice and Wolf",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.07.2013",
-          "publisher": [
-            "Black Box Éditions",
-            "Docomo d Animestore (FR)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 12,
       "runtimeMinutes": 24,
@@ -159991,7 +158987,7 @@
         "Spice & Wolf"
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:31.971Z"
+    "fetchedAt": "2026-11-30T13:24:00.739Z"
   },
   "2967": {
     "anisearchId": 4429,
@@ -160059,43 +159055,7 @@
     "descriptionDe": "Deunan genießt trotz ihres noch recht jungen Alters einen legendären Ruf als Elite-Soldatin. Nachdem ihr Liebhaber Briareos, selbst ein ausgezeichneter Schütze, auf dem Schlachtfeld schwere Verletzungen erleidet, weicht sein organischer Körper dem einer Maschine und er lebt in der Form einer Cyborg-Konstruktion der »Hecantochires-Baureihe« weiter. Als Mitglieder der ESWAT, der Elite Special Forces, dienen sie Olympus und werden selbst nach diesem Ereignis weiterhin eingesetzt, wann immer es Schwierigkeiten gibt.\n\nDoch sie bekommen eines Tages mit Tereus einen neuen Partner an die Seite gestellt, der ein neuartiger Cyborg mit höchsten Fähigkeiten und dem früheren Aussehen und Charme von Briareos ist – was ihre Partnerschaft auf eine harte Probe stellt … \n\nQuelle: www.anisearch.de/anime/2656",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Appleseed Saga Ex Machina",
-          "titleNative": "プルシード サーガ エクスマキナ",
-          "status": "Abgeschlossen",
-          "released": "01.10.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Appleseed: Ex Machina",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.03.2008",
-          "publisher": [
-            "Madman Entertainment",
-            "Warner Bros. Home Entertainment Inc."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Appleseed: Ex Machina",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "18.07.2008",
-          "publisher": [
-            "Warner Bros. Entertainment GmbH"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Appleseed Ex Machina",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.03.2008"
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 104,
@@ -160133,7 +159093,7 @@
         "POSEIDON Project"
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:39.125Z"
+    "fetchedAt": "2026-11-30T13:24:07.786Z"
   },
   "2970": {
     "anisearchId": 4408,
@@ -161375,46 +160335,7 @@
     "descriptionDe": "Durch sein Training unter der Aufsicht seiner Adoptivschwester Elle Ragu, die kürzlich erst zur 59. Sevaar im Königreich Kuruda aufgestiegen ist, konnte Gau Ban einiges an Wachstum verzeichnen und erhebliche Fortschritte als Krieger machen. Um dies, wie jedes Jahr, seinen verstorbenen Eltern zu erzählen, will er zusammen mit Elle deren Grab besuchen. Allerdings gibt es immer noch einige, die einen Weg suchen, sie zu eliminieren, und die jede Gelegenheit für einen tödlichen Angriff gnadenlos ausnutzen werden. Normalen Menschen würde das vielleicht Angst bereiten, doch die Kämpfe, die sie auf dieser Reise erwarten, bieten auch eine Chance, um noch stärker zu werden. Während er danach strebt, so stark wie seine ältere Schwester zu werden, muss Gau die Wahrheit hinter der Schattenfertigkeit verstehen, die sie einsetzt. \n\nQuelle: www.anisearch.de/anime/628",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Shadow Skill",
-          "titleNative": "Shadow Skill ~影技~",
-          "status": "Abgeschlossen",
-          "released": "25.10.1995"
-        },
-        {
-          "language": "Englisch",
-          "title": "Shadow Skill: Epilogue",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1997",
-          "publisher": [
-            "Manga Entertainment, LLC",
-            "Manga Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Shadow Skill",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "05.11.2003",
-          "publisher": [
-            "Selecta Visión S.L.U."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Shadow Skill: Le Prologue",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "03.03.2004",
-          "publisher": [
-            "Manga Vidéo (FR)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 1,
       "runtimeMinutes": 51,
@@ -161436,7 +160357,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:46.270Z"
+    "fetchedAt": "2026-11-30T13:24:14.816Z"
   },
   "3006": {
     "anisearchId": 2038,
@@ -161636,69 +160557,15 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B09RWQHKB1?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0FBK2XM6X?tag=anisearch.de-21"
+      },
+      {
+        "provider": "joyn",
+        "url": "https://www.joyn.de/serien/z-wie-zorro"
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kaiketsu Zorro",
-          "titleNative": "怪傑ゾロ",
-          "status": "Abgeschlossen",
-          "released": "05.04.1996 - 28.03.1997"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Legend of Zorro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Mondo TV S.p.A"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Z wie Zorro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.03.1995 - 16.05.1995",
-          "publisher": [
-            "Fastbreak Entertainment",
-            "New KSM",
-            "Cine Plus Home Entertainment GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "La leyenda del Zorro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1996 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "La Légende de Zorro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "03.09.1997 - ?",
-          "publisher": [
-            "Black Box Éditions",
-            "Alpa Média"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "La leggenda di Zorro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.1995 - ?",
-          "publisher": [
-            "Mondo TV S.p.A"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 24,
@@ -161721,13 +160588,19 @@
         }
       ],
       "adaptedFrom": "Novel",
+      "websites": [
+        {
+          "name": "Web Archive (Pro Reed)",
+          "url": "https://web.archive.org/web/20190201025915/http://pro-reed.com/works/tv_series/w031.html"
+        }
+      ],
       "synonyms": [
         "The Magnificent Zorro",
         "Zorro",
         "la légende continue"
       ]
     },
-    "fetchedAt": "2026-10-31T06:03:53.419Z"
+    "fetchedAt": "2026-11-30T13:24:21.862Z"
   },
   "3011": {
     "anisearchId": 4409,
@@ -161765,35 +160638,7 @@
     "descriptionDe": "Der Fünftklässler Kouya Marino ist der Bruder des inzwischen verstorbenen asiatischen »Crush Gear«-Champions und selbst ein begeisterter Spieler dieser beliebten Sportart, bei der kleine mechanische Maschinen auf einem virtuellen Schlachtfeld gegeneinander antreten. Doch der Crush Gear Club, den sein Bruder zurückgelassen hat, hat inzwischen fast alle seine Mitglieder verloren, und Kouya kämpft verzweifelt darum, ihn mit Erfolgen am Leben zu halten. Bevor er selbst eines Tages ein Champion werden kann, muss er sich allerdings noch so mancherlei Herausforderung stellen und seine Fähigkeiten immer weiter verbessern. \n\nQuelle: www.anisearch.de/anime/3275",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Gekitou! Crush Gear Turbo",
-          "titleNative": "Gekitō! Crush Gear Turbo",
-          "status": "Abgeschlossen",
-          "released": "07.10.2001 - 26.01.2003"
-        },
-        {
-          "language": "Englisch",
-          "title": "Crush Gear Turbo",
-          "status": "Abgeschlossen",
-          "released": "?",
-          "publisher": [
-            "Magna Pacific (Holdings) Limited"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Crush Gear Turbo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "30.10.2004 - 22.05.2005",
-          "publisher": [
-            "Red Planet Lizenz u. Produktions GmbH",
-            "Nipponart GmbH"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 68,
       "runtimeMinutes": 25,
@@ -161817,7 +160662,7 @@
         "Fight! Crush Gear Turbo"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:00.570Z"
+    "fetchedAt": "2026-11-30T13:24:28.897Z"
   },
   "3014": {
     "anisearchId": 352,
@@ -162259,68 +161104,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Ribbon no Kishi",
-          "titleNative": "リボンの騎士",
-          "status": "Abgeschlossen",
-          "released": "02.04.1967 - 07.04.1968"
-        },
-        {
-          "language": "Englisch",
-          "title": "Princess Knight",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1972 - ?",
-          "publisher": [
-            "Hanabee Entertainment",
-            "Nozomi Entertainment",
-            "Crunchyroll"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Choppy und die Prinzessin",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1986 - ?",
-          "publisher": [
-            "New KSM",
-            "UAP Video GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "La princesa caballero",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Le Prince Saphir",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.1974 - ?",
-          "publisher": [
-            "Fil à Film",
-            "Déclic Images"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "La principessa Zaffiro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1980 - ?",
-          "publisher": [
-            "Dynit SRL",
-            "Moviemax Media Group S.p.A.",
-            "Yamato Video S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 25,
@@ -162356,7 +161140,7 @@
         "Der Engel und der Prinz"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:07.716Z"
+    "fetchedAt": "2026-11-30T13:24:35.926Z"
   },
   "3025": {
     "anisearchId": 3484,
@@ -162451,55 +161235,7 @@
     "descriptionDe": "Yuria ist ein junges Waisenkind mit einem verschlossenen Herzen und der ungewollten Kraft der Prophezeiung, als ihr Vormund Dharma sie in den Hokuto-Tempel bringt, in dem derzeit vier ungleiche Brüder trainieren. Dort hat sie eine schicksalhafte Begegnung mit dem Nesthäkchen Ken, der von seinem Kriegermönchvater Ryuuken das legendäre Hokuto Shinken vererbt bekommt, da der eigentlich vorgesehene Nachfolger, Toki, nach dem Atomkrieg unheilbar krank geworden ist. Obwohl das stumme Mädchen selbst gerade erst viele Tragödien erlebt hat, die sie sehr in Mitleidenschaft ziehen, nimmt sie in Ken eine unvergleichliche Güte wahr, weswegen sie sich sofort mit ihm anfreundet. Doch das alles sorgt für Eifersucht unter seinen älteren Brüdern und ist der Auftakt für fulminante Konflikte … \n\nQuelle: www.anisearch.de/anime/2195",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Shin Kyuuseishu Densetsu Hokuto no Ken: Yuria-den",
-          "titleNative": "Shin Kyūseishu Densetsu Hokuto no Ken: Yuria-den",
-          "status": "Abgeschlossen",
-          "released": "23.02.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Fist of the North Star: Legend of the True Savior - Legend of Yuria",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.11.2023",
-          "publisher": [
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Fist of the North Star: Legend of Yuria",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "19.10.2009",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Hokuto no Ken: La Légende de Julia",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Kazé France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Ken il guerriero: La leggenda di Julia",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "30.10.2008",
-          "publisher": [
-            "Yamato Video S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 1,
       "runtimeMinutes": 65,
@@ -162541,7 +161277,7 @@
         "Hokuto no Ken: Yuria Densetsu"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:14.862Z"
+    "fetchedAt": "2026-11-30T13:24:42.963Z"
   },
   "3028": {
     "anisearchId": 3620,
@@ -162877,64 +161613,7 @@
     "descriptionDe": "Prinzessin Marina ist eine Meerjungfrau und Teil der königlichen Familie, die über das Unterwasser-Reich regiert. Ihr bester Freund ist der Delfin Fritz, mit dem sie durch das Meer streift, doch ihre Unachtsamkeit bringt ihr immer wieder Probleme, zum Beispiel als sie in einen von der Seehexe beschworenen Sturm gerät. Eigentlich für Marina an der Zeit, den Status einer Erwachsenen zu erhalten, aber Vorkommnisse wie diese stehen dem im Wege. Erst wenn sich das ändert, wird Marinas Großmutter ihr die zeremonielle Perlenhaarnadel verleihen.\n\nWährend ihre Schwestern als Erwachsene die Oberfläche erkunden dürfen, muss Marina im Meer bleiben. Bei einer erneuten Erkundungsreise finden sie ein gesunkenes Schiff und darin die Statue eines Prinzen. Als sich Marina und Fritz trotz des Verbotes zur Oberfläche stehlen, finden sie tatsächlich ein Schiff mit dem echten Prinzen, aber ein erneuter Sturm befördert jenen Prinzen prompt ins Meer. Nachdem Marina ihn gerettet und an den Strand geschafft hat, soll sich ihr Leben bald für immer verändern – und zwar drastisch, denn sie kann den adretten Mann nicht so einfach vergessen und ringt sich zu einem folgenreichen, aber riskanten Entschluss durch, um dem Ruf ihres Herzens zu folgen.Anmerkung:\nDer Anime basiert auf dem Märchen »Die kleine Meerjungfrau« von Hans Christian Andersen. Der Film beginnt und endet mit kurzen Echtfilm-Abschnitten, die auf diesen Umstand hinweisen. Die deutsche Erstausstrahlung fand auf dem Fernsehsender Deutscher Fernsehfunk DDR1 statt.",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Andersen Douwa: Ningyo-hime",
-          "titleNative": "Andersen Dōwa: Ningyo-hime",
-          "status": "Abgeschlossen",
-          "released": "21.03.1975"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Little Mermaid",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.02.1978",
-          "publisher": [
-            "UAV Corporation",
-            "Starmaker Entertainment, Inc.",
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Die kleine Seejungfrau",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.12.1982"
-        },
-        {
-          "language": "Spanisch",
-          "title": "La Pequeña Sirenita",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "02.11.1977",
-          "publisher": [
-            "Divisa Red"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "La Petite Sirène",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1982",
-          "publisher": [
-            "Jacques Canestrier Video"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "La Sirenetta: La più bella favola di Andersen",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "AVO Film Edizioni Srl"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 68,
@@ -162948,78 +161627,21 @@
           "role": "Original Work"
         }
       ],
-      "adaptedFrom": "Märchen",
+      "adaptedFrom": "Märchen EN The Little Mermaid",
       "synonyms": [
         "Andersen’s Children’s Story: The Mermaid Princess",
         "Hans Christian Anderson’s The Little Mermaid",
         "Die kleine Meerjungfrau"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:22.008Z"
+    "fetchedAt": "2026-11-30T13:24:49.994Z"
   },
   "3044": {
     "anisearchId": 3497,
     "descriptionDe": "Der Sohn des Wissenschaftlers Tenma ist in einer fernen Zukunft, in der Maschinen weit fortgeschritten und zu einem festen Bestandteil in Politik und Gesellschaft geworden sind, verfrüht ums Leben gekommen. Da der Professor über den Tod seines einzigen Sohnes nicht hinwegkommt, erschafft er mithilfe modernster Technik den Androiden Astro Boy, der seinem Sohn ähnlich sieht. Als er jedoch feststellt, dass Astro Boy nicht älter werden kann, verstößt er ihn. Der unschuldige Junge wird daraufhin von dem wohlwollenden Dr. Ochanomizu adoptiert, der seine Superheldenfähigkeiten fördert. In seinem Streben nach Gerechtigkeit gerät Astro Boy von da an in zahlreiche Auseinandersetzungen mit verschiedenen Gruppierungen und wird oft mit den harten Realitäten seiner obskuren Welt konfrontiert. \n\nQuelle: www.anisearch.de/anime/3497",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Tetsuwan Atom (1980)",
-          "titleNative": "鉄腕アトム （1980）",
-          "status": "Abgeschlossen",
-          "released": "01.10.1980 - 23.12.1981"
-        },
-        {
-          "language": "Englisch",
-          "title": "Astro Boy (1980)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "07.05.1982 - 22.04.1983",
-          "publisher": [
-            "Manga Entertainment, LLC",
-            "Manga Entertainment Ltd.",
-            "Madman Entertainment",
-            "Rakuten Viki",
-            "Discotek Media",
-            "Siren Visual"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Astro Boy",
-          "status": "Abgebrochen",
-          "released": "2000",
-          "publisher": [
-            "Kuraoka Entertainment"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Astro Boy (1980)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1984 - 1985"
-        },
-        {
-          "language": "Französisch",
-          "title": "Astro le Petit Robot",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.01.1986 - ?",
-          "publisher": [
-            "Billy Clap Vidéo",
-            "Déclic Images"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Astro Boy",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "? Alle anzeigen"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 25,
@@ -163035,7 +161657,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:29.158Z"
+    "fetchedAt": "2026-11-30T13:24:57.029Z"
   },
   "3051": {
     "anisearchId": 5834,
@@ -163101,61 +161723,16 @@
     "descriptionDe": "Gregor ist ein sehr talentierter Junge, der nur eines im Kopf hat: Fußball. Nachdem er seine Heimat gewechselt hat, sucht er den Verein der neuen Stadt auf. Er trifft auf den Verein: Die Kickers. Oder wie sie in der Umgebung hießen: »Die nie-Gewinner-Kickers« und will bei ihnen eintreten, um mit ihnen Fußball zu spielen. Doch bei den Kickers ist der Glaube an erfolgreiches Fußball schon lang verflogen, denn sie verlieren jedes Spiel und bekommen nicht einmal mehr Gegner.\n\nDoch Gregor ist da anderer Meinung und versucht, ein Treffen mit der besten Mannschaft im Umkreis zu organisieren. Sie stellen eine Wette auf: Wenn er nur einmal vom Elfmeterpunkt treffe – und das gegen den besten Torwart in der Region, der gleichzeitig Kapitän der Mannschaft ist! –, dann würden die Kickers ein Spiel gegen sie spielen dürfen. So kommt es, wie es kommen muss … er trifft und es findet ein Spiel statt! Seitdem haben sie auch wieder Erfolg sowie Spaß am Fußballspielen. Doch das ist noch nicht das Ende; es geht immer weiter hoch hinaus! \n\nQuelle: www.anisearch.de/anime/2133",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH5Y4FL5?tag=anisearch.de-21"
-      },
-      {
         "provider": "youtube",
         "url": "http://www.youtube.com/watch?v=1iZcX5mi2HA"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH5Y4FL5?tag=anisearch.de-21"
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Ganbare! Kickers",
-          "titleNative": "がんばれ！キッカーズ",
-          "status": "Abgeschlossen",
-          "released": "15.10.1986 - 25.03.1987"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Kickers",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "05.05.1992 - 1992",
-          "publisher": [
-            "Kazé Deutschland",
-            "Concorde Home Entertainment GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Supergol",
-          "status": "Abgeschlossen",
-          "released": "1990 - ?",
-          "publisher": [
-            "Savor Ediciones S.A."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "But pour Rudy",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.09.1989 - ?",
-          "publisher": [
-            "Mediawan Thematics"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Palla al centro per Rudy",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "09.1988 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 23,
       "runtimeMinutes": 25,
@@ -163189,46 +161766,14 @@
         "Supergol: Campeones 2"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:36.319Z"
+    "fetchedAt": "2026-11-30T13:25:04.075Z"
   },
   "3054": {
     "anisearchId": 2424,
     "descriptionDe": "Zur Zeit des Rokoko lebt das Blumenmädchen Nadine Lorraine auf der Pariser Cité-Insel. Seit Marie Antoinette und Ludwig XVI. den Thron bestiegen haben, verarmen die Leute aus dem einfachen Volk immer mehr. So ergeht es auch Nadines Eltern.\n\nAls diese von Marie-Antoinettes Schergen getötet werden, schwört Nadine Rache. In der Nacht zieht sie maskiert als »Stern der Seine« durch die Straßen der Stadt, um die Pariser Bürger vor den Fängen des fiesen Hauptmanns Jeroul zu beschützen und ihre Eltern zu rächen. Unterstützung erhält sie von Armand, dem Sohn des Grafen, der selbst schon lange als »Schwarze Tulpe« bekannt ist.\n\nEines Tages erfährt Nadine, dass sie in Wirklichkeit die Tochter von Kaiser Franz I. und einer Opernsängerin ist und somit die Halbschwester von Marie Antoinette. Nun muss sie die Revolution und Hinrichtung des Königspaares verhindern. Doch das erscheint ihr unmöglich … \n\nQuelle: www.anisearch.de/anime/2424",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "La Seine no Hoshi",
-          "titleNative": "ラ・セーヌの星",
-          "status": "Abgeschlossen",
-          "released": "04.04.1975 - 26.12.1975"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Nadine: Stern der Seine",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1996 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "La Tulipe Noire",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "17.07.1989 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Il Tulipano Nero",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.01.1984 - ?",
-          "publisher": [
-            "Yamato Video S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 39,
       "runtimeMinutes": 25,
@@ -163236,14 +161781,14 @@
       "studios": [
         "SUNRISE Inc."
       ],
-      "adaptedFrom": "Originalwerk",
+      "adaptedFrom": "Originalwerk DE Nadine: Stern der Seine",
       "synonyms": [
         "Nadine: Star of the Seine",
         "Étoile de la Seine",
         "Il Tulipano Nero e la Stella della Senna"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:43.462Z"
+    "fetchedAt": "2026-11-30T13:25:11.109Z"
   },
   "3057": {
     "anisearchId": 12377,
@@ -163682,54 +162227,7 @@
     "descriptionDe": "Wir schreiben das Jahr 2025; die Bevölkerungsdichte der Erde hat die 10-Milliarden-Marke überschritten und alle Rohstoffe sind aufgebraucht. Nun versucht man mithilfe von Terraforming andere Planeten für die Menschen bewohnbar zu machen, unter anderem auch den Mars. Von dort gelangt allerdings das Unglück auf die Erde in Form eines großen Kokons. Dieser »entpuppt« sich im wahrsten Sinne des Wortes als gigantisches Alien-Monster, das Tokio unsicher macht. Jetzt ist es an einem Mann, den letzten Kampf zu kämpfen … \n\nQuelle: www.anisearch.de/anime/2534",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Wakusei Daikaiju Negadon",
-          "titleNative": "惑星大怪獣 ネガドン",
-          "status": "Abgeschlossen",
-          "released": "16.10.2005"
-        },
-        {
-          "language": "Englisch",
-          "title": "Negadon: The Monster from Mars",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.07.2006",
-          "publisher": [
-            "Central Park Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Negadon: Das Monster vom Mars",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.01.2008",
-          "publisher": [
-            "Anime House GmbH"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Negadon",
-          "status": "Abgeschlossen",
-          "released": "16.05.2012",
-          "publisher": [
-            "Kazé France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Negadon: Il mostro venuto da Marte",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "14.11.2007",
-          "publisher": [
-            "Dynit SRL"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 25,
@@ -163749,7 +162247,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:50.836Z"
+    "fetchedAt": "2026-11-30T13:25:18.139Z"
   },
   "3071": {
     "anisearchId": 1968,
@@ -163902,35 +162400,7 @@
     "descriptionDe": "Die Kinder Corky, Angey und Justin spielen eine Runde Verstecken im Wald, und Justin ist gerade für das Suchen eingeteilt. Das Spiel scheint für ihn und seine Freunde gut zu laufen, als plötzlich alle drei in ein schreckliches Gewitter geraten.\n\nGerade rechtzeitig entdecken sie daraufhin ein scheinbar gewöhnliches Haus, in dem sie alle Schutz suchen können, doch sie ahnen nicht, dass dieses Haus alles andere als „gewöhnlich“ ist. Es entpuppt sich als fliegende Zeitmaschine, gesteuert von Professor Bumble und seinem Roboter SIR. Professor Bumbles Versuch, Benjamin Franklins berühmtes Blitz-Experiment mithilfe eines Drachen, der außerhalb des Hauses fliegt, nachzustellen, um die Maschine zum Laufen zu bringen, führte allerdings zu einer verheerenden Panne. Zuerst gibt es eine Veränderung der Persönlichkeit von SIR, bevor das gesamte Haus auf Kurs in die Vergangenheit geschickt wird.\n\nBei ihren Bestrebungen, den Weg in ihre Gegenwart zurückzufinden, werden er und die Kinder nun Zeuge zahlreicher Ereignisse, die im Neuen Testament der Bibel geschildert werden … \n\nQuelle: www.anisearch.de/anime/3265",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Tondera House no Daibouken",
-          "titleNative": "Tondera House no Daibōken",
-          "status": "Abgeschlossen",
-          "released": "05.04.1982 - 28.03.1983"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Flying House",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1983 - ?"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Fliegendes Haus",
-          "status": "Abgebrochen",
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "La Maison Volante",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 24,
@@ -163938,12 +162408,12 @@
       "studios": [
         "Tatsunoko Production Co., Ltd."
       ],
-      "adaptedFrom": "Andere",
+      "adaptedFrom": "Andere EN The Flying House",
       "synonyms": [
         "Das fliegende Haus"
       ]
     },
-    "fetchedAt": "2026-10-31T06:04:57.982Z"
+    "fetchedAt": "2026-11-30T13:25:25.161Z"
   },
   "3076": {
     "anisearchId": 8625,
@@ -164255,56 +162725,7 @@
     "descriptionDe": "»Strait Jacket: Legend of the Demon Hunter« spielt in einer Welt, in der Wissenschaft und Magie zusammen bestehen können, sie ergänzen sich sogar, da die Magie auf den verschiedensten Gebieten eingesetzt wird unter anderem in der Medizin oder der militärischen Forschung. Die ganze Sache hat bloß einen entscheidenden Haken: Setzt man Magie zu lange und zu intensiv ein, kann es passieren, dass diese Person zu einem unkontrollierten Monster, einem Dämon, wird und in dieser Form eine extreme Gefahr für die Menschen darstellt. Sogenannte »Tactical Sorcerer«, Spezialisten zur Bekämpfung dieser Dämonen, sind mit allem ausgestattet, was zur blutigen Dämonenjagd gebraucht wird. Einer von ihnen ist Leiot Steinberg, der allerdings noch keine Lizenz hat, um Dämonen offiziell jagen zu können. Er scheint sich auch nicht sonderlich um eine zu bemühen, doch als eines Tages ein zum Dämon gewordener Arzt in einem Krankenhaus Amok läuft, wird seine Hilfe dringend benötigt … \n\nQuelle: www.anisearch.de/anime/4374",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Strait Jacket",
-          "titleNative": "ストレイト・ジャケット",
-          "status": "Abgeschlossen",
-          "released": "30.11.2007 - 30.04.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Strait Jacket",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "07.10.2008",
-          "publisher": [
-            "Manga Entertainment, LLC",
-            "Madman Entertainment",
-            "Manga Entertainment Ltd."
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Strait Jacket: Legend of the Demon Hunter",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.08.2009",
-          "publisher": [
-            "Animaze"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Strait Jacket",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "22.09.2012",
-          "publisher": [
-            "Yowu Entertainment"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Strait Jacket",
-          "status": "Abgeschlossen",
-          "released": "31.08.2009",
-          "publisher": [
-            "RG Square"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 3,
       "runtimeMinutes": 25,
@@ -164337,31 +162758,14 @@
         "Strait Jacket OVA"
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:05.135Z"
+    "fetchedAt": "2026-11-30T13:25:32.189Z"
   },
   "3087": {
     "anisearchId": 4083,
     "descriptionDe": "Als plötzlich ein großes Monster mitten in einer Stadt auftaucht, bricht unter den Bewohnern Panik aus. Nur Yuki, ein von Natur aus mutiges und neugieriges Mädchen, bleibt ruhig, denn sie weiß im Gegensatz zu den anderen, dass ihr Freund Tetsu im Geheimen eine Kreatur namens Cenco gehalten und aufgezogen hat. Doch auch ein mysteriöser Junge, der Kontrolle über das bedrohende Monster zu haben scheint, interessiert sich für Tetsus Kreatur, was alle Zeichen auf Kampf stehen lässt. \n\nQuelle: www.anisearch.de/anime/4083",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Cencoroll",
-          "titleNative": "センコロール",
-          "status": "Abgeschlossen",
-          "released": "28.07.2009"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Cencoroll",
-          "status": "Abgeschlossen",
-          "released": "07.04.2016",
-          "publisher": [
-            "peppermint anime GmbH"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 27,
@@ -164380,52 +162784,14 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:12.287Z"
+    "fetchedAt": "2026-11-30T13:25:39.218Z"
   },
   "3088": {
     "anisearchId": 4439,
     "descriptionDe": "Das Mädchen Chizuru und ihr Freund Yuudai sind oft zusammen. Ja, sie sind ein Paar. Doch während Chizuru mit der Situation unzufrieden ist und die Beziehung beim nächsten Treffen beenden möchte, plant Yuudai, seiner Freundin einmal richtig seine Liebe zu gestehen – zumal ihm das besonders schwerfällt und auch früheren Beziehungen nicht guttat. Doch wie so oft kommt es dann doch völlig anders als erwartet … \n\nQuelle: www.anisearch.de/anime/4439",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Tokyo Marble Chocolate",
-          "titleNative": "東京マーブルチョコレート",
-          "status": "Abgeschlossen",
-          "released": "05.12.2007 - 19.12.2007"
-        },
-        {
-          "language": "Englisch",
-          "title": "Tokyo Marble Chocolate",
-          "status": "Abgeschlossen",
-          "released": "29.05.2017",
-          "publisher": [
-            "Anime Limited (UK)",
-            "Anime Limited (US)"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Tokyo Marble Chocolate",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "26.01.2009",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Tokyo Marble Chocolate",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "03.12.2008",
-          "publisher": [
-            "Kazé France"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 2,
       "runtimeMinutes": 27,
@@ -164441,7 +162807,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:19.440Z"
+    "fetchedAt": "2026-11-30T13:25:46.253Z"
   },
   "3089": {
     "anisearchId": 4363,
@@ -165041,38 +163407,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kaze no Naka no Shoujo Kinpatsu no Jeanie",
-          "titleNative": "Kaze no Naka no Shōjo Kinpatsu no Jeanie",
-          "status": "Abgeschlossen",
-          "released": "15.10.1992 - 30.09.1993"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Jeannie",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1997 - ?",
-          "publisher": [
-            "Pidax film media Ltd."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Le Rêve de Jeanie",
-          "status": "Abgebrochen",
-          "released": "23.12.1996 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Fiocchi di cotone per Jeanie",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.1994 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 25,
@@ -165092,7 +163427,7 @@
         "Jeannie mit den hellbraunen Haaren"
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:26.587Z"
+    "fetchedAt": "2026-11-30T13:25:53.277Z"
   },
   "3111": {
     "anisearchId": 4211,
@@ -165152,34 +163487,7 @@
     "descriptionDe": "Die grausame Attacke auf Shinjuku, bei der die sexy Papillions den Tag gerettet haben, liegt inzwischen ein Jahr zurück, und die charmanten Kriegerinnen haben nach dem Kampf mit Regina Apis all ihre Erinnerungen an ihre Heldentaten verloren. Doch sie werden mehr denn je gebraucht, denn eine neue finstere Macht, die Susanoo Sisters, planen eine Invasion der Erde. Die Katze Ranma eilt in dieser schweren Stunde zur Rettung, denn durch den geschickten Einsatz ihrer Zunge kann sie Papillon Rose zum Höhepunkt bringen, wodurch sie sich wieder an alles erinnert. Doch es bleibt ihnen nicht viel Zeit, um die anderen Magical Girls zu finden und wiederzuerwecken; und zu allem Überfluss hat ihr Manager ausgerechnet in Akiba, dem geplanten Schauplatz der Invasion und Paradies eines jeden Otakus, ein Cosplay-Café eröffnet … \n\nQuelle: www.anisearch.de/anime/1873",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Papillon Rose: New Season",
-          "titleNative": "パピヨンローゼ New Season",
-          "status": "Abgeschlossen",
-          "released": "10.02.2006 - 17.03.2006"
-        },
-        {
-          "language": "Englisch",
-          "title": "Papillon Rose: New Season",
-          "status": "Abgeschlossen",
-          "released": "08.06.2010",
-          "publisher": [
-            "Maiden Japan"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Papillon Rose: New Generation",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.01.2011 - 30.03.2012",
-          "publisher": [
-            "Trimax GmbH"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 6,
       "runtimeMinutes": 25,
@@ -165212,7 +163520,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:33.737Z"
+    "fetchedAt": "2026-11-30T13:26:00.302Z"
   },
   "3113": {
     "anisearchId": 3593,
@@ -165617,61 +163925,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Boukensha",
-          "titleNative": "Bōkensha",
-          "status": "Abgeschlossen",
-          "released": "28.11.2002 - 30.03.2003"
-        },
-        {
-          "language": "Englisch",
-          "title": "Christopher Columbus",
-          "status": "Abgeschlossen",
-          "released": "?",
-          "publisher": [
-            "Mondo TV S.p.A"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Christoph Columbus",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "23.07.1994 - 01.10.1994",
-          "publisher": [
-            "KNM Home Entertainment GmbH",
-            "KSM Anime"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Las aventuras de Cristóbal Colón",
-          "status": "Abgebrochen",
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Christophe Colomb",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "09.1992 - ?",
-          "publisher": [
-            "Black Box Éditions"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Cristoforo Colombo",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "12.08.1992 - 09.10.1992",
-          "publisher": [
-            "Mondo TV S.p.A"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 26,
       "runtimeMinutes": 24,
@@ -165691,7 +163945,7 @@
         "Christopher Columbus : The Commemorative Series"
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:40.882Z"
+    "fetchedAt": "2026-11-30T13:26:07.331Z"
   },
   "3135": {
     "anisearchId": 1075,
@@ -165832,38 +164086,7 @@
     "descriptionDe": "Das Dankesfest steht bevor und viele Charaktere beschäftigen sich mit der Frage: Was ist eigentlich Glück? Und was können sie tun, um ihre Liebsten glücklich(er) zu machen?Anmerkung:\nWährend der Anime in Japan in Form einer Episode auf einer seperaten DVD erschien, wurde er in ausländischen Releases von den zuständigen Publishern zumeist in zwei Episoden aufgeteilt. Inhaltlich ist die OVA gegen Ende der ersten Hälfte der Serie angesiedelt.",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Solty Rei: Surechigau Kimochi de, Omoiau Kokoro de.",
-          "titleNative": "ソルティレイ すれ違うキモチで、 想い合うココロで。",
-          "status": "Abgeschlossen",
-          "released": "26.07.2006"
-        },
-        {
-          "language": "Englisch",
-          "title": "Solty Rei: Opportunities Missed / Love Shared",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "21.08.2007",
-          "publisher": [
-            "MVM Entertainment Ltd.",
-            "FUNimation",
-            "Madman Entertainment"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Solty Rei: Mit dem vorbeigehenden Gefühl, mit dem Herz des Gedankens",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.10.2007 - 02.11.2007",
-          "publisher": [
-            "Nipponart GmbH",
-            "OVA Films GmbH"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 1,
       "runtimeMinutes": 43,
@@ -165886,7 +164109,7 @@
         "Solty Rei Specials"
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:48.028Z"
+    "fetchedAt": "2026-11-30T13:26:14.353Z"
   },
   "3146": {
     "anisearchId": 4022,
@@ -166364,46 +164587,7 @@
     "descriptionDe": "Im Jahre 1912 lebt die sechsjährige Katri zusammen mit ihren Großeltern auf deren kleinen Bauernhof in Finnland. Ein großer Tag steht bevor, denn endlich kommt ihre Mutter zurück, die ein Jahr lang als Haushälterin bei Herrschaften gearbeitet hat und ihre kleine Tochter die ganze Zeit nicht besuchen konnte. Das Wiedersehen währt allerdings nur kurz, denn die Mutter muss noch am selben Tag wieder zurück und dann für drei lange Jahre fortbleiben, da sie ihren Herrschaften nach Deutschland folgt, wo sie mehr verdienen kann. Danach hofft sie, genug Geld gespart zu haben, um für immer bei ihrer Tochter bleiben zu können. Als Trost für die lange Zeit der Trennung hat sie ihrer Tochter einen Welpen geschenkt, den Katri sofort ins Herz schließt und Abel tauft.\n\nDrei Jahre später: Der Erste Weltkrieg ist ausgebrochen und Katri hat seit einem Jahr nichts mehr von ihrer Mutter gehört, da die Post aus dem verfeindeten Deutschland nicht mehr durchkommt. Den Großeltern geht es finanziell auch immer schlechter. Um über den Winter zu kommen, müssen sie sogar die Milchkuh verkaufen. In dieser Zeit treibt sich auch ein Bär in der Gegend herum, der die Kühe auf den Weiden reißt. Als ihr Großvater am späten Abend die verkaufte Kuh durch den Wald zu ihrem neuen Besitzer bringen will, stellt sich ihm plötzlich der Bär in den Weg … \n\nQuelle: www.anisearch.de/anime/913",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Makiba no Shoujo Katri",
-          "titleNative": "Makiba no Shōjo Katri",
-          "status": "Abgeschlossen",
-          "released": "08.01.1984 - 23.12.1984"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Das Mädchen von der Farm",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "08.03.1993 - 17.05.1993",
-          "publisher": [
-            "KSM Anime"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Katoli",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1992 - ?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Cathy la Petite Fermière",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.06.1987 - ?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "Le avventure della dolce Kati",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "10.09.1985 - 28.12.1985"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 49,
       "runtimeMinutes": 25,
@@ -166425,13 +164609,13 @@
           "role": "Music"
         }
       ],
-      "adaptedFrom": "Novel",
+      "adaptedFrom": "Novel DE Das Mädchen von der Farm",
       "synonyms": [
         "Katri",
         "Girl of the Meadows"
       ]
     },
-    "fetchedAt": "2026-10-31T06:05:55.185Z"
+    "fetchedAt": "2026-11-30T13:26:21.384Z"
   },
   "3164": {
     "anisearchId": 4469,
@@ -167051,66 +165235,7 @@
     "descriptionDe": "Prinzessin Odette wurde von einem bösen Zauberer, Rothbart, mit einem Fluch belegt: Sobald die Sonne aufgeht, verwandelt sie sich in einen Schwan; erst bei Sonnenuntergang verwandelt sie sich in einen Menschen zurück. Rothbart dachte, dass er Odette so für sich gewinnen könnte, da die einzige Möglichkeit, den Fluch aufzuheben, ein Kuss jenes Mannes ist, den sie von ganzem Herzen liebt. Zu Rothbarts Unglück begegnet eines Tages Prinz Siegfried aus dem Nachbarkönigreich der in einen Schwan verwandelten Odette und folgt ihr zu einem See. Als die Sonne untergeht, bemerkt er schließlich, dass der Schwan in Wahrheit eine wunderschöne, junge Frau ist … \n\nQuelle: www.anisearch.de/anime/660",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Sekai Meisaku Douwa: Hakuchou no Mizuumi",
-          "titleNative": "Sekai Meisaku Dōwa: Hakuchō no Mizuumi",
-          "status": "Abgeschlossen",
-          "released": "14.03.1981"
-        },
-        {
-          "language": "Englisch",
-          "title": "Swan Lake",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "23.07.1981",
-          "publisher": [
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Schwanensee",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.12.1981",
-          "publisher": [
-            "Madison Film GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "El Lago de los Cisnes",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1983",
-          "publisher": [
-            "Divisa Red"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Le Lac des Cygnes",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1984",
-          "publisher": [
-            "Héméra Vidéo",
-            "Fil à Film"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Il Lago dei Cigni",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Yamato Video S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 74,
@@ -167118,12 +165243,12 @@
       "studios": [
         "Toei Animation Co., Ltd."
       ],
-      "adaptedFrom": "Theater",
+      "adaptedFrom": "Theater EN Swan Lake",
       "synonyms": [
         "Die Schwanenprinzessin"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:02.329Z"
+    "fetchedAt": "2026-11-30T13:26:28.404Z"
   },
   "3190": {
     "anisearchId": 2228,
@@ -167237,58 +165362,7 @@
     "descriptionDe": "Die Meerjungfrau Marina rettet eines Tages den Prinzen Justin vor dem Ertrinken und verliebt sich dabei in ihn. Damit sie ihn wieder sehen und in seiner Nähe sein kann, opfert sie ihre Stimme und nimmt menschliche Gestalt an.\n\nMarina wird zwar freundlich am Hofe des Prinzen aufgenommen, doch zu ihrer großen Enttäuschung, erkennt Justin sie nicht als das Mädchen, das ihm einst das Leben gerettet hat wieder. Er ist im Glauben, dass Cecily seine Lebensretterin ist und bittet sie, seine Frau zu werden. Marina bleibt nicht viel Zeit, um den Prinzen für sich zu gewinnen … \n\nQuelle: www.anisearch.de/anime/1443",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Ningyo-hime Marina no Bouken",
-          "titleNative": "Ningyo-hime Marina no Bōken",
-          "status": "Abgeschlossen",
-          "released": "02.02.1991 - 27.07.1991"
-        },
-        {
-          "language": "Englisch",
-          "title": "Adventures of the Little Mermaid",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1991 - ?",
-          "publisher": [
-            "Saban Entertainment"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Die kleine Meerjungfrau Marina",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "30.01.1994 - 20.11.1994",
-          "publisher": [
-            "Screen Entertainment Film-, Musik- und Software-Handels GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "La Sirenita",
-          "status": "Abgeschlossen",
-          "released": "?"
-        },
-        {
-          "language": "Französisch",
-          "title": "Le Prince et la Siréne",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.1993 - ?",
-          "publisher": [
-            "Déclic Images"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Una sirenetta innamorata",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1992 - ?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 26,
       "runtimeMinutes": 23,
@@ -167296,13 +165370,13 @@
       "studios": [
         "Telescreen"
       ],
-      "adaptedFrom": "Märchen",
+      "adaptedFrom": "Märchen EN Adventures of the Little Mermaid",
       "synonyms": [
         "Aventuras de la Pequeña Sirenita por Saban",
         "Ningyo Hime Marina no Boken"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:09.475Z"
+    "fetchedAt": "2026-11-30T13:26:35.431Z"
   },
   "3196": {
     "anisearchId": 2440,
@@ -167363,69 +165437,15 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B07P7X399V?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0DNDDRHD4?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B07P6SFM5S?tag=anisearch.de-21"
+        "provider": "joyn",
+        "url": "https://www.joyn.de/serien/tico-ein-toller-freund-die-komplette-serie"
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Nanatsu no Umi no Tico",
-          "titleNative": "七つの海のティコ",
-          "status": "Abgeschlossen",
-          "released": "16.01.1994 - 18.12.1994"
-        },
-        {
-          "language": "Englisch",
-          "title": "Tico and Friends",
-          "status": "Abgeschlossen",
-          "released": "?",
-          "publisher": [
-            "Oznoz Entertainment, LLC"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Tico: Ein toller Freund",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.02.1998 - 06.04.1998",
-          "publisher": [
-            "KSM Anime"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Tico y sus Amigos",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Cloverway, Inc."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Tico et ses Amis",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.06.1996 - 1997",
-          "publisher": [
-            "Mediawan Thematics"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Un oceano di avventure",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.07.1996 - 17.08.1997"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 39,
       "runtimeMinutes": 25,
@@ -167445,55 +165465,14 @@
         "Tico of the Seven Seas"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:16.627Z"
+    "fetchedAt": "2026-11-30T13:26:42.469Z"
   },
   "3201": {
     "anisearchId": 552,
     "descriptionDe": "Der Junge Henry lebt mit seinem sehr ungewöhnlichen Freund, dem freundlichen quietschrosaroten Drachen Serendipity auf einer friedlichen kleinen Insel. Ein böser Piratenkapitän stört den idyllischen Frieden, weil er sich den auf der Insel versteckten Goldschatz unter den Nagel reißen will. Henry und Serendipity versuchen ihn aufzuhalten … \n\nQuelle: www.anisearch.de/anime/552",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Serendipity Monogatari: Pyua-tou no Nakama-tachi",
-          "titleNative": "Serendipity Monogatari: Pyua-tō no Nakama-tachi",
-          "status": "Abgeschlossen",
-          "released": "01.07.1983 - 23.12.1983"
-        },
-        {
-          "language": "Englisch",
-          "title": "Serendipity the Pink Dragon",
-          "status": "Abgebrochen",
-          "released": "09.03.1989",
-          "publisher": [
-            "Celebrity Home Entertainment"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Henry und der rosarote Drache",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "04.10.1993 - 08.11.1993"
-        },
-        {
-          "language": "Französisch",
-          "title": "Biniky le Dragon Rose",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "11.09.1985 - ?",
-          "publisher": [
-            "Jacques Canestrier Video"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Rosaura",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 26,
       "runtimeMinutes": 25,
@@ -167501,12 +165480,12 @@
       "studios": [
         "Zuiyo Co., Ltd."
       ],
-      "adaptedFrom": "Andere",
+      "adaptedFrom": "Andere EN Serendipity the Pink Dragon",
       "synonyms": [
         "Serendipity Stories: Friends of Pure Island"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:23.769Z"
+    "fetchedAt": "2026-11-30T13:26:49.719Z"
   },
   "3202": {
     "anisearchId": 5462,
@@ -170075,45 +168054,7 @@
     "descriptionDe": "Dr. Slump ist der genialste Erfinder von Pinguinhausen, einer Stadt, in der Dinge wie sprechende Tiere und seltsame Objekte zum Alltag gehören. Er hat sich nun seinen Traum erfüllt, den weltbesten Roboter in Form eines kleinen Mädchens zu bauen. Seiner Schöpfung, die für ihn wie ein Mitglied seiner Familie ist, gibt er den Namen Arale Norimaki. Allerdings hat er es bei ihren Fähigkeiten vielleicht etwas übertrieben, denn das Robotermädchen ist mit einer immensen Kraft und einem energiegeladenen Temperament ausgestattet, mit dem sie das Dorf schon gerne einmal komplett auf den Kopf stellt. Der kurzsichtige, naive Roboter verursacht dementsprechend eine Menge Ärger in der Nachbarschaft. Trotzdem wollen sie es schaffen, die Menschen davon zu überzeugen, dass sie am Ende des Tages auch nur ein kleines Mädchen mit einem großen Herzen ist. \n\nQuelle: www.anisearch.de/anime/299",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Doctor Slump",
-          "titleNative": "ドクタースランプ",
-          "status": "Abgeschlossen",
-          "released": "26.11.1997 - 22.09.1999"
-        },
-        {
-          "language": "Englisch",
-          "title": "Dr. Slump",
-          "status": "Abgeschlossen",
-          "released": "28.05.2021"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Dr. Slump",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.06.2002 - 17.09.2002",
-          "publisher": [
-            "Oberland Entertainment GbR"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "New Dr. Slump",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        },
-        {
-          "language": "Italienisch",
-          "title": "What a mess Slump e Arale",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "2001 - 2002"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 74,
       "runtimeMinutes": 25,
@@ -170150,52 +168091,14 @@
         "New Dr. Slump"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:30.928Z"
+    "fetchedAt": "2026-11-30T13:26:56.767Z"
   },
   "3313": {
     "anisearchId": 2425,
     "descriptionDe": "Montana und sein Freund Alfred Jones sind es gewohnt, zu zweit auf archäologische Abenteuerreisen zu gehen und Aufträge zu erledigen, die sie von ihrem Lehrer und Sponsor, Professor Garret, zugeschickt bekommen. Doch als sie eines Tages bei einer ihrer Abenteuerreisen auf die junge Journalistin Melissa treffen, ändert sich für die beiden alles. Melissa entschließt sich kurzerhand, die beiden bei ihren Abenteuern rund um die Welt zu begleiten, um verborgene Schätze zu finden und zu bergen und sie dann den Museen der Welt übergeben zu können.\n\nDoch die Drei sind nicht die einzigen Schatzsucher. Der exzentrische Kunstliebhaber und Meisterdieb Lord Zero mit seinen trotteligen Dienern Slim und Slam sowie der Erfinder Dr. Nitro, der immer die verrücktesten Sachen für die Schatzsuche baut, kommen den Montana, Alfred udn Melissa immer wieder in die Quere. \n\nQuelle: www.anisearch.de/anime/2425",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Montana Jones",
-          "titleNative": "モンタナ・ジョーンズ",
-          "status": "Abgeschlossen",
-          "released": "02.04.1994 - 01.04.1995"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Montana",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "1995 - ?",
-          "publisher": [
-            "Pidax film media Ltd."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Montana",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "02.09.1996 - ?",
-          "publisher": [
-            "TF1 Vidéo"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Caccia al tesoro con Montana",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.1997 - ?",
-          "publisher": [
-            "Mediaset S.p.A."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 52,
       "runtimeMinutes": 25,
@@ -170238,32 +168141,14 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:38.073Z"
+    "fetchedAt": "2026-11-30T13:27:03.799Z"
   },
   "3315": {
     "anisearchId": 3308,
     "descriptionDe": "Wir befinden uns im 21. Jahrhundert. Die zunehmende Technisierung hat viele Barrieren überwunden, doch gleichzeitig werden Verbrechen mithilfe modernster Techniken immer skrupelloser. Ein Verbrechersyndikat hat es sich zur Aufgabe gemacht, die Herrschaft über die Menschheit an sich zu reißen – dabei ist ihnen jedes Mittel recht. Ganze Armeen von Robotern und Cyborgs tyrannisieren die Menschen und Städte. Um diesem Treiben ein Ende zu setzen, ruft die Regierung ein Geheimprojekt ins Leben: die Spezialeinheit Metal Jack, die aus Geheimpolizisten mit außergewöhnlichen Fähigkeiten besteht. \n\nQuelle: www.anisearch.de/anime/3308",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kikou Keisatsu Metal Jack",
-          "titleNative": "Kikō Keisatsu Metal Jack",
-          "status": "Abgeschlossen",
-          "released": "08.04.1991 - 23.12.1991"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Spezialeinheit Metal Jack",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "22.02.2001 - 13.04.2001",
-          "publisher": [
-            "Nipponart GmbH"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 37,
       "runtimeMinutes": 23,
@@ -170300,42 +168185,14 @@
         "Armored Police Metal Jack"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:45.217Z"
+    "fetchedAt": "2026-11-30T13:27:10.826Z"
   },
   "3317": {
     "anisearchId": 922,
     "descriptionDe": "Dem Cosmo-Konzern unterliegen viele Raumschiffe und Einheiten, die im Weltraum für Ordnung sorgen. Eines von ihnen ist die Sagittarius, ein ziemlich altes und schon leicht beschädigtes Raumschiff. Seine Besatzung ist ein zusammengewürfelter Haufen, der ausschließlich aus Antihelden besteht. Da ist zunächst Toppy, der manchmal so etwas wie Souveränität ausstrahlt, wenn er nicht gerade seinen zahlreichen Schwächen nachgeht. Sein Freund Rana ist wild auf Lasagne und Mut gehört nicht gerade zu seinen Stärken. Ebenso wie Rana ist auch Giraffe eher ein Feigling. Zum Schluss noch Seebep, die leicht naive Musikerin von Vega 3. Obwohl sie vom Cosmo-Konzern schon immer die Randaufträge bekommen – denn Vertrauen genießt diese Besatzung nicht gerade! –, versuchen sie jeder kleinen Auseinandersetzung aus dem Weg zu gehen, was ihnen jedoch im seltensten Fall gelingt … \n\nQuelle: www.anisearch.de/anime/922",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Uchuusen Sagittarius",
-          "titleNative": "Uchūsen Sagittarius",
-          "status": "Abgeschlossen",
-          "released": "10.01.1986 - 03.10.1987"
-        },
-        {
-          "language": "Englisch",
-          "title": "Spaceship Sagittarius",
-          "status": "Abgeschlossen",
-          "released": "2022"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Die Sternenjäger",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "29.05.1994 - 08.05.1995"
-        },
-        {
-          "language": "Französisch",
-          "title": "Les Aventuriers de l'Espace",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?"
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 77,
       "runtimeMinutes": 24,
@@ -170354,7 +168211,7 @@
         "The Space Sagittarius"
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:52.362Z"
+    "fetchedAt": "2026-11-30T13:27:17.861Z"
   },
   "3318": {
     "anisearchId": 3901,
@@ -170501,37 +168358,7 @@
     "descriptionDe": "Nachdem die Killerin Sawa den Tod ihrer Eltern gerächt hatte, verschwand sie. Einige Jahre später erscheint erneut eine Figur auf der dunklen Seite der Großstadt: Monaka ist eigentlich eine normale Schülerin der Oberstufel, doch als »Engel des Todes« tötet sie ihre Opfer stets auf stilvolle Weise.\n\nMonakas Vater arbeitet indessen auf einer Raumstation, wo die neuste Errungenschaft einer knochenstärkenden Nahrung die Mahlzeiten bereichert. Die eher experimentelle Nahrungsergänzung führt jedoch zu unerwarteten Resultaten, die die Crew zu einer Notevakuierung und Flucht zur Erde zwingt. Nichtsahnend, welche Saat des Bösen sie mit an Board führt. Ein finaler Kampf zwischen dem Engel des Todes und dem Monster von der Raumstation scheint unausweichlich … \n\nQuelle: www.anisearch.de/anime/4280",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kite Liberator",
-          "titleNative": "カイト リベレイター",
-          "status": "Abgeschlossen",
-          "released": "21.03.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Kite Liberator",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "25.03.2008",
-          "publisher": [
-            "Media Blasters",
-            "Madman Entertainment",
-            "Kitty Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Kite Liberator: Angel of Death",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.10.2010",
-          "publisher": [
-            "Animaze"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 1,
       "runtimeMinutes": 57,
@@ -170561,7 +168388,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:06:59.519Z"
+    "fetchedAt": "2026-11-30T13:27:24.918Z"
   },
   "3325": {
     "anisearchId": 1872,
@@ -170716,55 +168543,7 @@
       }
     ],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "School Days: Magical Heart Kokoro-chan",
-          "titleNative": "School Days ~マジカルハート☆こころちゃん~",
-          "status": "Abgeschlossen",
-          "released": "28.03.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "School Days: Magical Heart Kokoro-chan",
-          "status": "Abgeschlossen",
-          "released": "24.06.2014",
-          "publisher": [
-            "Discotek Media",
-            "Viewster AG"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "School Days: Magical Heart Kokoro",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "23.07.2021",
-          "publisher": [
-            "AniMoon Publishing GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "School Days OVA",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.06.2024",
-          "publisher": [
-            "ANIME REMOW LATAM S. de R.L. de C.V."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "School Days : Magical Heart Kokoro-chan",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.02.2011",
-          "publisher": [
-            "We Anim"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "OVA",
       "episodes": 1,
       "runtimeMinutes": 24,
@@ -170798,7 +168577,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:06.679Z"
+    "fetchedAt": "2026-11-30T13:27:31.962Z"
   },
   "3332": {
     "anisearchId": 558,
@@ -170922,58 +168701,7 @@
     "descriptionDe": "Die unsterbliche Rin Asogi hat ein großes Geheimnis. In Wahrheit ist sie keine Büroangestellte, sondern eine Detektivin, die jeden Auftrag annimmt. Sei es die Suche nach einer streunenden Katze oder das Eindringen in ein Hochsicherheitslabor – Rin macht es! Zusammen mit Partnerin Mimi gerät sie in die dunkelsten Machenschaften des sadistischen APOS … \n\nQuelle: www.anisearch.de/anime/4567",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Mnemosyne: Mnemosyne no Musume-tachi",
-          "titleNative": "Mnemosyne -ムネモシュネの娘たち-",
-          "status": "Abgeschlossen",
-          "released": "04.02.2008 - 07.07.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Rin: Daughters of Mnemosyne",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "19.01.2010",
-          "publisher": [
-            "FUNimation",
-            "Siren Visual",
-            "Manga Entertainment Ltd.",
-            "Wakanim Nordic"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Rin: Daughters of Mnemosyne",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "19.04.2011 - 05.07.2011",
-          "publisher": [
-            "Nipponart GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Rin: Hijas de Mnemosyne",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "29.12.2008 - 12.01.2009",
-          "publisher": [
-            "Tema Distribuciones S.L",
-            "ANIME REMOW LATAM S. de R.L. de C.V."
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Rin: Le figlie di Mnemosyne",
-          "status": "Abgeschlossen",
-          "released": "01.09.2015",
-          "publisher": [
-            "Yamato Video S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 6,
       "runtimeMinutes": 45,
@@ -171013,7 +168741,7 @@
         "Mnemosyne’s Daughters"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:13.843Z"
+    "fetchedAt": "2026-11-30T13:27:39.012Z"
   },
   "3345": {
     "anisearchId": 3736,
@@ -171116,53 +168844,7 @@
     "descriptionDe": "Nach den Ereignissen der Vorgeschichte müssen unsere drei Helden erneut einen schweren Kampf beschreiten. Michiru, Shito und Chika gehen ihrer Arbeit als Zombie-Jäger der Firma »Zombie-Loan« nach. Doch der Frieden hält nicht lange an, denn eine rivalisierende Gruppe, die sich selbst Alive-Loan nennt, fordert das Trio in der Zombiejagd heraus! \n\nQuelle: www.anisearch.de/anime/6841",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Zombie-Loan OVA",
-          "status": "Abgeschlossen",
-          "released": "25.04.2008"
-        },
-        {
-          "language": "Englisch",
-          "title": "Zombie-Loan OVA",
-          "status": "Abgeschlossen",
-          "released": "30.09.2014",
-          "publisher": [
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Zombie-Loan OVA",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "27.07.2009",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Zombie-Loan (OVA)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "07.07.2023 - 14.07.2023",
-          "publisher": [
-            "ANIME REMOW LATAM S. de R.L. de C.V."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Zombie-Loan (OAV)",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.05.2009",
-          "publisher": [
-            "Kazé France"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Bonus",
       "episodes": 2,
       "runtimeMinutes": 25,
@@ -171182,7 +168864,7 @@
         "Zombie-Loan Specials"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:20.986Z"
+    "fetchedAt": "2026-11-30T13:27:46.057Z"
   },
   "3355": {
     "anisearchId": 3714,
@@ -171559,45 +169241,7 @@
     "descriptionDe": "Es wird der Alltag einer Schulklasse in Kiba, Tokio, thematisiert. Im Jahr 1956, zehn Jahre nach dem Ende des Zweiten Weltkrieges, haben die Menschen immer noch unter der Niederlage Japans zu leiden und versuchen, sich mit den vorherrschenden Umständen zu arrangieren. Obgleich sich das Land langsam von den Folgen des Krieges erholt, mangelt es den Menschen an vielem, weshalb man sich besondere Sorgen um das Wohl und die Zukunft der Kinder macht.\n\nInmitten dieser prekären Situation versucht die Musiklehrerin Rieko Sakamoto eine Lösung zu finden, die die Schulkinder vom teilweise sehr grauen Alltag ablenkt und ihnen das Gefühl des Zusammenhaltes vermittelt. Dazu möchte sie mit ihrer Klasse den regionalen Chorwettbewerb gewinnen. \n\nQuelle: www.anisearch.de/anime/3726",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Furusato Japan",
-          "titleNative": "ふるさと-Japan",
-          "status": "Abgeschlossen",
-          "released": "07.04.2007"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Mein Heimatland Japan",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.04.2008",
-          "publisher": [
-            "Kazé Deutschland"
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "La Chorale",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "03.09.2008",
-          "publisher": [
-            "Kazé France"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Le voci della nostra infanzia",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "24.10.2009",
-          "publisher": [
-            "Kazé (IT)"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 90,
@@ -171627,7 +169271,7 @@
         "Our Homeland"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:28.131Z"
+    "fetchedAt": "2026-11-30T13:27:53.088Z"
   },
   "3369": {
     "anisearchId": 3002,
@@ -184449,49 +182093,7 @@
     "descriptionDe": "Die junge Prinzessin Elisa lebt glücklich mit ihren sechs Brüdern in einem Schloss im Wald, wo die Geschwister bisher vor allen Gefahren sicher waren. Doch ihr Vater, der König des Landes, verirrte sich eines Tages in den dichten Wäldern und traf eine Hexe, mit der er einen folgenschweren Handel einging. Sie half ihm wieder nach Hause zu kommen, aber dafür musste er ihre hübsche Tochter heiraten, die jetzt doch noch einen Weg gefunden hat, seine Kinder zu erreichen und zu verhexen. Die eifersüchtige neue Königin verzaubert alle sieben Kinder des Königs bis auf eines und verwandelt seine sechs Söhne in Schwäne. Elisa, die als einzige nicht da war, macht sich auf die Suche nach einem Weg, ihre Geschwister von dem Fluch zu befreien. \n\nQuelle: www.anisearch.de/anime/2218",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Sekai Meisaku Douwa: Hakuchou no Ouji",
-          "titleNative": "Sekai Meisaku Dōwa: Hakuchō no Ōji",
-          "status": "Abgeschlossen",
-          "released": "19.03.1977"
-        },
-        {
-          "language": "Englisch",
-          "title": "The Wild Swans",
-          "status": "Abgeschlossen",
-          "released": "?"
-        },
-        {
-          "language": "Deutsch",
-          "title": "Die Wilden Schwäne",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "15.11.1989"
-        },
-        {
-          "language": "Französisch",
-          "title": "Les Cygnes Sauvages",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "01.02.1984",
-          "publisher": [
-            "Universal Pictures Video (France) SAS",
-            "Fil à Film"
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Heidi: Diventa Principessa",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "?",
-          "publisher": [
-            "Cinehollywood S.r.l."
-          ]
-        }
-      ],
+      "languages": [],
       "format": "Film",
       "episodes": 1,
       "runtimeMinutes": 62,
@@ -184530,7 +182132,7 @@
         "白鳥の王子"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:31.985Z"
+    "fetchedAt": "2026-11-30T13:21:18.298Z"
   },
   "3848": {
     "anisearchId": 4495,
@@ -193716,71 +191318,7 @@
     "descriptionDe": "Ryuuji Takasu ist eigentlich ein ganz normaler Highschool-Schüler ‒ wäre da nicht sein Vater, der ihm Augen vererbt hat, die jedem das Blut in den Adern gefrieren lassen. So muss er sich damit abfinden, dass ihn die meisten für einen üblen Schläger halten und er trotz seines umgänglichen Charakters kaum Freunde hat.\n\nDoch das soll nicht sein einziges Problem bleiben, denn pünktlich zu Beginn des neuen Schuljahres trifft er auf die einzige Person der Schule, die noch mehr gefürchtet wird als er, nämlich Taiga Aisaka, auch bekannt als Palmtop Tiger. Es dauert nicht lange, bis die beiden herausfinden, dass sie jeweils den Freund des anderen heimlich lieben ‒ und so schließen sie eine Art Zweckbündnis, um einander zu verkuppeln. \n\nQuelle: www.anisearch.de/anime/4947",
     "streams": [],
     "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Toradora!",
-          "titleNative": "とらドラ！",
-          "status": "Abgeschlossen",
-          "released": "02.10.2008 - 26.03.2009"
-        },
-        {
-          "language": "Englisch",
-          "title": "Toradora!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "06.07.2010 - 28.09.2010",
-          "publisher": [
-            "NIS America, Inc.",
-            "Crunchyroll",
-            "MVM Entertainment Ltd.",
-            "Hanabee Entertainment",
-            "Wakanim Nordic",
-            "Discotek Media"
-          ]
-        },
-        {
-          "language": "Deutsch",
-          "title": "Toradora!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "02.06.2017 - 10.11.2017",
-          "publisher": [
-            "AniMoon Publishing GmbH"
-          ]
-        },
-        {
-          "language": "Spanisch",
-          "title": "Toradora!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "10.10.2014",
-          "publisher": [
-            "Crunchyroll",
-            "Selecta Visión S.L.U."
-          ]
-        },
-        {
-          "language": "Französisch",
-          "title": "Toradora !",
-          "status": "Abgeschlossen",
-          "released": "12.2018",
-          "publisher": [
-            "Animation Digital Network",
-            "Netflix, Inc."
-          ]
-        },
-        {
-          "language": "Italienisch",
-          "title": "Toradora!",
-          "status": "Abgeschlossen",
-          "dubbed": true,
-          "released": "28.04.2011 - 13.10.2011",
-          "publisher": [
-            "Dynit SRL"
-          ]
-        }
-      ],
+      "languages": [],
       "format": "TV-Serie",
       "episodes": 25,
       "runtimeMinutes": 24,
@@ -193826,7 +191364,7 @@
         "Tiger x Dragon"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:12.396Z"
+    "fetchedAt": "2026-11-30T13:21:25.461Z"
   },
   "4232": {
     "anisearchId": 4810,

@@ -40,7 +40,7 @@ import { resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { LEER_IN_FOLGE_ABBRUCH, ersetztBestand } from './lib/anisearch-folgen-uebernahme.ts'
+import { urteilFolgenliste } from './lib/anisearch-folgen-uebernahme.ts'
 import type { Title } from '../shared/types.ts'
 
 /*
@@ -232,15 +232,16 @@ async function main(): Promise<void> {
     }
     await schlaf(DELAY_MS)
     if (!folgen) continue
-    if (!ersetztBestand(bestand[String(asId)], folgen)) {
+    const urteil = urteilFolgenliste(bestand[String(asId)], folgen, leerInFolge)
+    leerInFolge = urteil.leerInFolge
+    if (!urteil.uebernehmen) {
       warn(`aniSearch ${asId}/episodes: 0 Folgen gelesen, die vorhandene Liste bleibt (Seitenformat geändert?)`)
-      if (++leerInFolge >= LEER_IN_FOLGE_ABBRUCH) {
+      if (urteil.abbruch) {
         warn(`Abbruch: ${leerInFolge} leere Listen in Folge, aniSearch hat die Episodenseite vermutlich umgebaut (ausSeite prüfen).`)
         break
       }
       continue
     }
-    leerInFolge = 0
     geholt++
     folgenGesamt += folgen.length
     const deutsche = folgen.filter((f) => f.de).length

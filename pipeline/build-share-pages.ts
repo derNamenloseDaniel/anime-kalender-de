@@ -26,7 +26,7 @@ import { ROOT, log, readJson } from './lib/util.ts'
 import { hauptRelease } from './lib/haupt-release.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
 import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
-import { START_AUSSAGE, startseiteInhalt } from './lib/startseite.ts'
+import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
 import { belegteTermine, uebersichtTexte, type UebersichtTexte } from './lib/termine-uebersicht.ts'
 import { schreibeVerzeichnis, verzeichnisAdressen, type Buchstabe } from './lib/titel-verzeichnis.ts'
 import { umfeldFuer, type UmfeldRahmen } from './lib/titel-umfeld.ts'
@@ -34,7 +34,6 @@ import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
 import { synchroBelegt } from '../shared/titles.ts'
 import { OG_FASSUNG } from './lib/og-fassung.ts'
-import { SLOGAN } from '../shared/marke.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
 import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
 import { standardKennungFuer } from './lib/og-standard.ts'
@@ -368,20 +367,6 @@ function schreibeStartseite(
    * sitzt. Dass eine Suchmaschine hinter dem `#` nichts sieht, ändert daran
    * nichts: Die Angabe sagt einem **Menschen**, wo er landet.
    */
-  const startDaten = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    url: SITE,
-    name: 'Anime-Kalender DE',
-    alternateName: 'Deutscher Anime-Kalender',
-    inLanguage: 'de-DE',
-    description: `${SLOGAN} ${START_AUSSAGE}`,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${SITE}#/datenbank?q={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
-  }
   writeFileSync(
     resolve(DIST, 'index.html'),
     template
@@ -389,7 +374,7 @@ function schreibeStartseite(
       .replaceAll('og/default.jpg"', `og/default.jpg?v=${standardKennung}"`)
       .replace(
         '</head>',
-        `    <script type="application/ld+json">${JSON.stringify(startDaten)}</script>\n  </head>`,
+        `    <script type="application/ld+json">${JSON.stringify(startseiteJsonLd())}</script>\n  </head>`,
       ),
     'utf8',
   )

@@ -10,6 +10,24 @@ import { buchstabenLeiste, type Buchstabe } from './titel-verzeichnis.ts'
 export const START_AUSSAGE =
   'Der deutsche Anime-Kalender zeigt, wann welcher Anime mit deutscher Synchro erscheint: bei Crunchyroll, Netflix, Prime Video, ADN und Disney+, auf Disc und im Kino.'
 
+/** Maschinenlesbare Angabe der Startseite (`WebSite` mit Suchadresse); die Beschreibung beginnt mit dem Slogan. */
+export function startseiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    url: SITE,
+    name: 'Anime-Kalender DE',
+    alternateName: 'Deutscher Anime-Kalender',
+    inLanguage: 'de-DE',
+    description: `${SLOGAN} ${START_AUSSAGE}`,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE}#/datenbank?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  }
+}
+
 const ABSAETZE = [
   START_AUSSAGE,
   'Synchro ist nicht Untertitel: Aufgenommen sind Anime und Animationsserien, für die es eine deutsche Fassung gibt oder angekündigt ist. Was nur wahrscheinlich ist, steht als solches da.',

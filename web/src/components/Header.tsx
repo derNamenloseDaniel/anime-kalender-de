@@ -2,7 +2,7 @@ import type { ViewId } from '../lib/router.ts'
 import { bereichVon } from '../lib/bereiche.ts'
 import { KopfNavigation, einfacherKlick } from './KopfNavigation.tsx'
 import { useLang } from '../lib/i18n.tsx'
-import { SLOGAN } from '@shared/marke.ts'
+import { SchriftzugMitSlogan } from './SchriftzugMitSlogan.tsx'
 import { useThema } from '../lib/thema.ts'
 import { InstallButton } from './InstallPrompt.tsx'
 import { KopfSuchfeld, useKopfSuche } from './kopf-suche.tsx'
@@ -67,12 +67,7 @@ export function Header({
           className="flex shrink-0 cursor-pointer items-center gap-2 text-ak-text min-[360px]:gap-2.5"
         >
           <LogoZeichen className="size-7 min-[360px]:size-8" />
-          <span className="flex shrink-0 flex-col gap-0.5 whitespace-nowrap">
-            <span className="font-display text-[14px] font-bold leading-none tracking-[-0.01em] min-[360px]:text-base sm:text-xl md:text-lg lg:text-xl">
-              anime<span className="text-ak-akzent">·</span>kalender
-            </span>
-            <span className="text-[11px] font-normal leading-none text-ak-leise md:max-[819px]:hidden">{SLOGAN}</span>
-          </span>
+          <SchriftzugMitSlogan />
         </a>
         <KopfNavigation view={view} aktiv={aktiv} onView={onView} hrefFuer={hrefFuer} />
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">

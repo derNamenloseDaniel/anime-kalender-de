@@ -68,10 +68,15 @@ Dieses Projekt lebt davon, dass die Termine stimmen. Deshalb gilt ausnahmslos:
   nicht mehr angenommen) und *„Deutsch laut Schwester-Shop“* am freenet-Weg (`urteilSchwesterShop`, 29.11.2026: der freenet-Katalogbefund
   `data/freenet-sprache.json` löst den Marker ab, **auch an mehrfolgigen Titeln, wo er keine Folge belegt**; Bau `11-8-schwester-shop.ts` setzt den Marker nie
   gegen einen Befund und bricht ab, Wächter „Marker trotz Befund“ in `schwesterFehler` und `check-schwester-shop-bestand.ts`; „kein Deutsch“ ist nie gemessen,
-  also kein `dub: false`). Der Bau (`10-termine.ts`) warnt je Marker, dessen Beleg vorliegt. **Inventur, noch nicht angeschlossen:**
-  `estimated` (Beleg: Beobachtung der Folge 1 in `observed`, belegter Starttag), `timeEstimated`/„≈“ an der Uhrzeit (Beleg: gemessene
-  Uhrzeit, `FESTGELEGTE_ZEITEN` ist der Altfall), `sichtung`/`timeSighting` (Beleg: belegte Folgennummer), `episodeCountSource: 'anisearch'`
-  (Beleg: AniList- oder Anbieter-Zahl), `kal.katalogAlleVermutlich`/`kal.katalogVermutlich*` in `i18n-kalender.ts` (folgen aus `katalog`),
+  also kein `dub: false`). Der Bau (`10-termine.ts`) warnt je Marker, dessen Beleg vorliegt. *Abgeleiteter Starttag* (`estimated` an Einzeltermin-Releases `batch`/`movie`,
+  angeschlossen 30.11.2026: `urteilStarttag`/`loeseStarttagVermutungen`): belegt, wenn der Anbieter am Starttag oder davor eine Folge zeigte
+  (`katalog-release-von-hand.yaml` mit `gesehenAm`, oder `observed` am Starttag oder davor); später gemessen bleibt ≈; `dub-confirmed.yaml` zählt nicht
+  (`checkedAt` = Stichprobentag, sagt nichts über den Starttag); Wochenserien urteilt `terminGeschaetzt` je Folge. Messung 30.11.2026: 25 vergangene
+  `estimated`-Releases, 1 gelöst (Fool Night), die anderen 24 ohne Beleg am Starttag (11 Wochenserien, davon 10 mit beobachteten Folgen: dort
+  schon je Folge gelöst; 9 Batch, 4 Filme). **Inventur, noch nicht angeschlossen** (Stand 30.11.2026): `timeEstimated`/„≈“ an der Uhrzeit (3 Termine, alle
+  Netflix-Eigenproduktion mit 08:00-UTC-Regel aus `logic.ts`, kein Marker am Release, Beleg: gemessene Uhrzeit), `sichtung`/`timeSighting`
+  (3 Releases, 2 mit `observed`; Beleg: belegte Folgennummer), `episodeCountSource: 'anisearch'` (8 Releases, alle mit `episodeCountAssumed`
+  und beobachteten Folgen; Beleg: AniList- oder Anbieter-Zahl), `kal.katalogAlleVermutlich`/`kal.katalogVermutlich*` in `i18n-kalender.ts` (folgen aus `katalog`),
   „voraussichtlich“/„Termin abgeleitet“ (folgen aus `estimated`). Neue Vermutungsmarker bekommen ihre Funktion in dieser Datei.
 - **Keine Folgenzahl erfinden, auch nicht als Rückfall.** Ein einzelner Termin im
   Crunchyroll-Kalender ist kein Beleg für eine Wochenserie — dort stehen auch Specials,

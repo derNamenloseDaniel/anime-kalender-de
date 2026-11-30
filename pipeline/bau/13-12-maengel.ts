@@ -20,7 +20,7 @@ import { MAENGEL_DATEI, schreibeFort, serialisiere, type Register } from '../lib
 import { BANNER_DATEI } from '../lib/tmdb-banner.ts'
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
 import { alsLookup, bannerOhneTmdbSerie, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
-import { ohneKennungen } from '../lib/tmdb-von-hand.ts'
+import { mitHandvorrang, ohneKennungen } from '../lib/tmdb-von-hand.ts'
 import { serienbildFremd } from './banner-serienbild.ts'
 import { serienDaten } from './produkt-regel.ts'
 
@@ -94,7 +94,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
   const teile = franchiseTeile(titel)
   const anilist = lazyAnilistQuellen()
   let tmdb: Record<string, { tmdbId?: number; genreIds?: number[] }> | undefined
-  const tmdbTitel = () => (tmdb ??= readJson('data/tmdb-titles.json', {}))
+  const tmdbTitel = () => (tmdb ??= mitHandvorrang(readJson<Record<string, { tmdbId?: number; genreIds?: number[] }>>('data/tmdb-titles.json', {})))
   return {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),

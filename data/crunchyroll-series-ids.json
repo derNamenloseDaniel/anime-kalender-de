@@ -1,5 +1,5 @@
 {
-  "aufgeloestAm": "2026-11-29T15:01:56.623Z",
+  "aufgeloestAm": "2026-11-30T13:23:53.880Z",
   "adressen": {
     "http://www.crunchyroll.com/de/a-place-further-than-the-universe": {
       "seriesId": "GYK541EPR",
@@ -3914,8 +3914,8 @@
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/G4VUQEP24": {
-      "ziel": "https://www.crunchyroll.com/watch/G4VUQEP24?__cf_chl_rt_tk=vjuQKjQLEEsweO.q8tCoPWGdTLbrf.CVQVIkHU4uU94-1793804550-1.0.1.1-sKbThNfdBbvZYpFk_4z6DIy5Hyq7aKeA0wRklkOPbKE",
-      "geprueftAm": "2026-11-04",
+      "ziel": "https://www.crunchyroll.com/de/watch/G4VUQEP24",
+      "geprueftAm": "2026-11-30",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/G50UZV2GM": {
@@ -3924,8 +3924,8 @@
       "geprueftAm": "2026-09-28"
     },
     "https://www.crunchyroll.com/watch/GEVUZE9V9": {
-      "ziel": "https://www.crunchyroll.com/watch/GEVUZE9V9?__cf_chl_rt_tk=3WIYkdGObWDXEQv1.S1zpPJoEDTI7oVmp6U8_FV2DxM-1793804568-1.0.1.1-jcH.pOElbsMMcfwJUaHviKTae66lRmRDzkVS_lHrVak",
-      "geprueftAm": "2026-11-04",
+      "ziel": "https://www.crunchyroll.com/de/watch/GEVUZE9V9",
+      "geprueftAm": "2026-11-30",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/GG1U2M5E0": {
@@ -3979,9 +3979,9 @@
       "geprueftAm": "2026-11-04"
     },
     "https://www.crunchyroll.com/jujutsu-kaisen/jujutsu-kaisen-0-german-dub-unknown-868375": {
-      "ziel": "https://www.crunchyroll.com/jujutsu-kaisen/jujutsu-kaisen-0-german-dub-unknown-868375?__cf_chl_rt_tk=NlGQHFKHaFGmnR.3MZ.PaMN4HS9v8BYQTR6EFSqLHzQ-1793804346-1.0.1.1-lbuTwJkWDI86mh3cqDRCds2tRjIwu.P26UnAnmZUrJE",
-      "geprueftAm": "2026-11-04",
-      "fehler": "keine Serienkennung hinter dieser Adresse"
+      "seriesId": "GMTE00194450",
+      "ziel": "https://www.crunchyroll.com/de/watch/GK9U3JQ35/jujutsu-kaisen-0-german-dub",
+      "geprueftAm": "2026-11-30"
     },
     "https://www.crunchyroll.com/persona5-the-animation/de-persona5-the-animation-stars-and-ours-850110": {
       "ziel": "https://www.crunchyroll.com/persona5-the-animation/de-persona5-the-animation-stars-and-ours-850110?__cf_chl_rt_tk=6g4Ziu6Lm2UKRO1zK9.evRFlXupuTwjMjMcoyGaDC4I-1791781996-1.0.1.1-z6oLVPVK0rMuOeNz_w.5oJEC2.TfZSduofrGITTwrj4",
@@ -4062,6 +4062,16 @@
       "ziel": "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-?__cf_chl_rt_tk=B9Bc1PPFUPSFPRq43oEprrAaQCSsMqd2ADE9shFvEGw-1795911546-1.0.1.1-48e_y3QLNTh.C7fMNFy_Vd_cS8bXYkhtg7ahQyQj9_U",
       "geprueftAm": "2026-11-29",
       "fehler": "keine Serienkennung hinter dieser Adresse"
+    },
+    "https://www.crunchyroll.com/watch/G50UZQE0Z": {
+      "seriesId": "GVDHX8JKG",
+      "ziel": "https://www.crunchyroll.com/de/watch/G50UZQE0Z",
+      "geprueftAm": "2026-11-30"
+    },
+    "https://www.crunchyroll.com/watch/GG1UX29JX": {
+      "seriesId": "GNVHKNGVD",
+      "ziel": "https://www.crunchyroll.com/de/watch/GG1UX29JX",
+      "geprueftAm": "2026-11-30"
     }
   }
 }

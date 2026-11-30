@@ -238,11 +238,12 @@ function schluss() {
   const fehlt = await nichtDa
   pruefe('ohne passenden Eintrag: false und das Menü wieder zu', fehlt.ok === false && fehlt.geklickt.filter((x) => x === 'knopf').length === 2, fehlt)
   /* Staffelname und Netflix-Staffelzahl gehen mit (24.09.2026). */
-  const melden = schneide('durchlaufMelden') + schneide('randMelden')
+  const durchlaufModul = readFileSync(resolve(__dirname, 'netflix-durchlauf-meldung.js'), 'utf8')
+  const melden = schneide('durchlaufMelden') + schneide('randMelden') + durchlaufModul
   const notizHelfer = readFileSync(resolve(__dirname, 'netflix-randvoll.js'), 'utf8')
   pruefe(
     'beide Melder hängen den Staffelnamen an die Notiz',
-    (melden.match(/` — Netflix: \$\{DURCHLAUF\.staffelLabel\}`/g) ?? []).length === 1 &&
+    (melden.match(/` — Netflix: \$\{durchlauf\.staffelLabel\}`/g) ?? []).length === 1 &&
       melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, DURCHLAUF.staffelLabel, gemessen.has(Number(f.nummer)))') &&
       notizHelfer.includes('` — Netflix: ${staffelLabel}`'),
   )
@@ -253,8 +254,8 @@ function schluss() {
   */
   pruefe(
     'beide Melder nehmen Staffel und Titel aus meldeZiel',
-    /staffel: meldeZiel\(/.test(schneide('durchlaufMelden')) &&
-      /titelId: meldeZiel\(/.test(schneide('durchlaufMelden')) &&
+    /const ziel = welt\.meldeZiel\(reihe, folge\)/.test(durchlaufModul) &&
+      /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(durchlaufModul) &&
       /const ziel = meldeZiel\(reihe, f\)/.test(schneide('randMelden')) &&
       /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(schneide('randMelden')),
   )

@@ -72,6 +72,7 @@
         "netflix-stand.js",
         "netflix-randvoll.js",
         "netflix-seitentreue.js",
+        "netflix-durchlauf-meldung.js",
         "netflix-staffel.js",
         "netflix-erinnern.js",
         "netflix-film-knopf.js",

@@ -36,13 +36,16 @@ pruefe(
 )
 
 /* Der Durchgang: dieselbe Frage gegen die gemeinte Reihe, die aus der Adresse kommt. */
+const durchlaufModul = readFileSync(resolve(__dirname, 'netflix-durchlauf-meldung.js'), 'utf8')
 pruefe(
   'der Durchgang vergleicht mit `gemeinteReihe()`',
-  quelle.includes('staffeln: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? ohneKennungen(stand.staffeln) : null'),
+  quelle.includes('akNetflixDurchlaufDaten(folge, echte, deutsch, { reihe: gemeinteReihe(),') &&
+    durchlaufModul.includes('const standGilt = stand.reihe && String(stand.reihe) === String(reihe)') &&
+    durchlaufModul.includes('staffeln: standGilt ? welt.ohneKennungen(stand.staffeln) : null'),
 )
 pruefe(
   'und meldet den Titel nur aus dem eigenen Stand',
-  quelle.includes('titel: (stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? stand.serientitel : null) ?? folge.titel ?? null'),
+  durchlaufModul.includes('titel: (standGilt ? stand.serientitel : null) ?? folge.titel ?? null'),
 )
 
 console.log('')

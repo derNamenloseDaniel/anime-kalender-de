@@ -27,6 +27,7 @@ export const AUSNAHMEN = [
   'kontext.js',
   'leser.js',
   'melder.js',
+  'netflix-durchlauf-meldung.js',
   'netflix-gemeldet.js',
   'netflix-profilwahl.js',
   'netflix-protokoll.js',

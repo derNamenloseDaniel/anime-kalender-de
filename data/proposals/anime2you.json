@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-11-30T15:01:52.499Z",
+  "scrapedAt": "2026-11-30T17:01:46.771Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 8,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -76,6 +76,23 @@
         {
           "month": "2026-12",
           "context": "r »Rebuild of Evangelion«-Reihe. Wir fassen zusammen. Vier neue Filme im Dezember 2026 Bei den Neuzugängen handelt es sich um »Evangelion: 1"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
+      "articleUrl": "https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/",
+      "publishedAt": "2026-11-30",
+      "category": "streaming",
+      "platforms": [
+        "rtlplus"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-31",
+          "context": "nachfolgend zusammen. Drei Anime-Abgänge Bei den Titeln, die nach dem 31. Dezember 2026 entfernt werden, handelt es sich um jeweils alle Sta"
         }
       ],
       "dub": "unklar",
@@ -856,7 +873,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Call of the Night",
@@ -9300,7 +9317,7 @@
         }
       ],
       "dub": "offen",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Netflix kündigt neuen Original-Anime »Bass X Machina« an + Teaser",

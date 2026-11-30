@@ -4,7 +4,7 @@
  * Auf einem Zweig gilt darum der Stand der Merge-Basis als Grenze: wer nicht wächst, darf durch (auch bei rotem main), wer wächst, nicht.
  * Ein Wachstum von Null je PR summiert sich zu Null; die feste Zahl lässt jedem PR dieselbe Luft, und alle nutzen sie.
  */
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 
 /** Grenzen, in denen der Stand der Basis die feste Zahl ersetzt (je Bereich und Art; fehlt ein Eintrag im Basisstand, gilt 0). */
 export function grenzenAusBasis(erlaubt, basisStand) {
@@ -18,16 +18,33 @@ export function grenzenAusBasis(erlaubt, basisStand) {
 
 const git = (wurzel, ...args) => execFileSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
 
-/** Basis-Commit des Zweigs gegen origin/main; null auf main selbst (dann gilt die feste Zahl) oder ohne origin/main (Flachklon: nie still grün). */
-export function basisCommit(wurzel, ref = 'origin/main') {
-  try {
-    const basis = git(wurzel, 'merge-base', 'HEAD', ref).trim()
-    // Basis == HEAD: auf main (oder losgelöst, Bestandsbau) gilt die feste Zahl; auf einem frischen Zweig ohne Commit die Basis.
-    const auf = basis === git(wurzel, 'rev-parse', 'HEAD').trim() ? git(wurzel, 'rev-parse', '--abbrev-ref', 'HEAD').trim() : ''
-    return auf === 'main' || auf === 'HEAD' ? null : basis
-  } catch {
+/** Ausgabe eines git-Aufrufs, der mit Exit 1 „gibt es nicht“ meint (`rev-parse --verify --quiet`, `merge-base`); null dann, jeder andere Fehler wirft. */
+function frage(wurzel, ...args) {
+  const r = spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8' })
+  if (r.error) throw r.error
+  if (r.status === 0) return r.stdout.trim()
+  if (r.status === 1) return null
+  throw new Error(`git ${args.join(' ')}: Exit ${r.status}: ${r.stderr.trim()}`)
+}
+
+/**
+ * Basis-Commit des Zweigs: gegen `ref` (origin/main), in der Kette (Checkout des Merge-Commits ohne origin/main) der erste Elternteil.
+ * null mit Warnzeile: keine Basis auffindbar (Flachklon) — dann gilt die feste Zahl, sichtbar statt still. null ohne Zeile: auf main
+ * selbst (oder losgelöst auf main, Bestandsbau), dort gilt die feste Zahl absichtlich.
+ */
+export function basisCommit(wurzel, ref = 'origin/main', warne = (t) => console.warn(t)) {
+  const main = frage(wurzel, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`)
+  let basis = null
+  if (main !== null) basis = frage(wurzel, 'merge-base', 'HEAD', main)
+  else if (frage(wurzel, 'rev-parse', '--verify', '--quiet', 'HEAD^2^{commit}') !== null) basis = git(wurzel, 'rev-parse', 'HEAD^1').trim()
+  if (basis === null) {
+    warne(`umfang-pruefen: keine Basis gegen ${ref} auffindbar (Flachklon?), es gilt die feste Zahl aus umfang-grenzen.json`)
     return null
   }
+  // Basis == HEAD: auf main (oder losgelöst, Bestandsbau) gilt die feste Zahl; auf einem frischen Zweig ohne Commit die Basis.
+  if (basis !== git(wurzel, 'rev-parse', 'HEAD').trim()) return basis
+  const zweig = git(wurzel, 'rev-parse', '--abbrev-ref', 'HEAD').trim()
+  return zweig === 'main' || zweig === 'HEAD' ? null : basis
 }
 
 /** Inhalte aller `pfade` im Commit `basis` über einen einzigen `git cat-file --batch` (ein Prozess statt eines je Datei). */
@@ -50,4 +67,4 @@ export function liesAusCommit(wurzel, basis, pfade) {
 
 /** Dateien der vermessenen Bereiche im Commit `basis`. */
 export const dateienAusCommit = (wurzel, basis, bereiche, istVermessen) =>
-  git(wurzel, 'ls-tree', '-r', '--name-only', basis, '--', ...bereiche).split('\n').filter((p) => p && istVermessen(p))
+  git(wurzel, 'ls-tree', '-r', '-z', '--name-only', basis, '--', ...bereiche).split('\0').filter((p) => p && istVermessen(p))

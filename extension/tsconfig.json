@@ -29,6 +29,7 @@
     "netflix-film-knopf.js",
     "netflix-liste-ansicht.js",
     "netflix-liste-zeile.js",
+    "netflix-nachricht.js",
     "netflix-rand-meldung.js",
     "netflix-seitentreue.js",
     "netflix-staffel.js",

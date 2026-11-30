@@ -74,6 +74,7 @@
         "netflix-seitentreue.js",
         "netflix-nachricht.js",
         "netflix-selbststart.js",
+        "netflix-stand-laden.js",
         "netflix-rand-meldung.js",
         "netflix-durchlauf-meldung.js",
         "netflix-staffel.js",

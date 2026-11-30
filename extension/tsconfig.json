@@ -39,6 +39,8 @@
     "prime-fassungen.js",
     "prime-region.js",
     "prime-meldung-koerper.js",
+    "prime-listen-zeilen.js",
+    "prime-titel-abgleich.js",
     "prime-stand-ziele.js",
     "prime-stand.js",
     "prime-such-bruecke.js",

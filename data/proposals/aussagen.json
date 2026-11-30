@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "stand": "2026-11-29",
+  "stand": "2026-11-30",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "aussagen": [
     {
@@ -4853,597 +4853,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 306
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|A Certain Dark Item||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "3309aeaa0433",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "A Certain Dark Item",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-09",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»A Certain Dark Item«\nStart: 9. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 186742,
-          "name": "A Certain Dark Item",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-09",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 277
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|Dandivine||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "152829f72216",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dandivine",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Dandivine«\nStart: 7. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 213068,
-          "name": "Dandivine",
-          "wie": "name-genau",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 296
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|From Far Away||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "91268d37964d",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "From Far Away",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-04",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»From Far Away«\nStart: 4. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 209463,
-          "name": "From Far Away",
-          "wie": "name-genau",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-04",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 318
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|Full Clearing Another World under a Goddess with Zero Believers||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "b314e59c965e",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Full Clearing Another World under a Goddess with Zero Believers",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-11",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Full Clearing Another World under a Goddess with Zero Believers«\nStart: 11. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 205896,
-          "name": "Full Clearing Another World under a Goddess with Zero Believers",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 275
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|Horror Collector||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "f607cdb72db1",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Horror Collector",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Horror Collector«\nStart: 10. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 203473,
-          "name": "HORROR COLLECTOR",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-10",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 285
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "28919b76a60d",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-03",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!«\nStart: 3. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 202250,
-          "name": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
-          "wie": "name-genau",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-03",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 281
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|Super Psychic Policeman Chojo||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "662e9df9f34b",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Super Psychic Policeman Chojo",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-06",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Super Psychic Policeman Chojo«\nStart: 6. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 200294,
-          "name": "Super Psychic Policeman Chojo",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-06",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 269
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/|The Cold Sato-san is Only Sweet to Me||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "9bada2db5a9c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055887/crunchyroll-acht-neue-herbst-2026-simulcasts/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Cold Sato-san is Only Sweet to Me",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "datum": "2026-10-06",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»The Cold Sato-san is Only Sweet to Me«\nStart: 6. Oktober 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 209502,
-          "name": "The Cold Sato-san is Only Sweet to Me",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-06",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 344
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|Even the Student Council Has Its Holes!||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "c79ffcc06399",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Even the Student Council Has Its Holes!",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-03",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:00",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Even the Student Council Has Its Holes!«\nStart: 3. Oktober 2026\nSimulcast: Jeden Samstag um 19:00 Uhr\nSprache: Japanisch (UT)\nHinweis: Die Serie läuft zusätzlich bei ADN im Simulcast und erscheint im nächsten Jahr bei polyband anime auf Blu-ray.\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 191656,
-          "name": "Even the Student Council Has Its Holes!",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-03",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 308
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|My Girlfriend’s Friend||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "0c8050166d89",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "My Girlfriend’s Friend",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-04",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:05",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»My Girlfriend’s Friend«\nStart: 4. Oktober 2026\nSimulcast: Jeden Sonntag um 18:05 Uhr\nSprache: Japanisch (UT)\nHinweis: Die Serie läuft zusätzlich bei ADN im Simulcast und erscheint im nächsten Jahr bei polyband anime auf Blu-ray.\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 211877,
-          "name": "My Girlfriend's Friend",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-04",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 246
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|Now That I Can Control Reality With a Mouse Cursor, I’m Gonna Click Away On The Girls!?||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "b9ae0cc832cb",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Now That I Can Control Reality With a Mouse Cursor, I’m Gonna Click Away On The Girls!?",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-04",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Now That I Can Control Reality With a Mouse Cursor, I’m Gonna Click Away On The Girls!?«\nStart: 4. Oktober 2026\nSimulcast: Jeden Sonntag um 18:00 Uhr\nSprache: Japanisch (UT)\nHinweis: Die Serie läuft zusätzlich bei ADN im Simulcast und erscheint im nächsten Jahr bei polyband anime auf Blu-ray.\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 206774,
-          "name": "Now That I Can Control Reality With A Mouse Cursor, I'm Gonna Click Away On The Girls!",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-04",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 222
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|Reincarnated as a Sword|Staffel 2|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "bf0979111c48",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Reincarnated as a Sword",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-09-30",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "17:30",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Reincarnated as a Sword« – Staffel 2\nStart: 30. September 2026\nSimulcast: Jeden Mittwoch um 17:30 Uhr\nSprache: Japanisch (UT)\nHinweis: Zusätzlich bei AKIBA PASS TV im Simulcast.\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 159042,
-          "name": "Reincarnated as a Sword 2nd Season",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-09-30",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 317
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|Tougen Anki|Staffel 2|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "16d671109f2c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Tougen Anki",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-02",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:00",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»Tougen Anki« – Staffel 2\nStart: 2. Oktober 2026\nSimulcast: Jeden Freitag um 19:00 Uhr\nSprache: Japanisch (UT)\nHinweis: Zusätzlich bei ADN, Crunchyroll und Netflix im Simulcast.\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 204650,
-          "name": "Tougen Anki Season 2",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-02",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 319
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/|With Vengeance, Sincerely, Your Broken Saintess|Staffel 2|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "ed48a47c63cb",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1055850/aniverse-reincarnated-as-a-sword-und-mehr/",
-          "veroeffentlicht": "2026-09-30",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "With Vengeance, Sincerely, Your Broken Saintess",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-01",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:15",
-        "konfidenz": 0.95,
-        "gruende": [
-          "Sprache: Japanisch (UT)"
-        ],
-        "zitat": "»With Vengeance, Sincerely, Your Broken Saintess« – Staffel 2\nStart: 1. Oktober 2026\nSimulcast: Jeden Donnerstag um 18:15 Uhr\nSprache: Japanisch (UT)\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 212144,
-          "name": "With Vengeance, Sincerely, Your Broken Saintess Season 2",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 273
       }
     },
     {
@@ -11006,6 +10415,204 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 342
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Beauty Water||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "525ac84eb3ff",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Beauty Water",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Beauty Water« (TV-Premiere)\n»Beauty Water«\nLaufzeit: 85 Minuten\nSprache: Deutsch\nHinweis: Erste Ausstrahlung im deutschen Fernsehen\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 119978,
+          "name": "Beauty Water",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 417
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Die Legende der Prinzessin Kaguya||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "acd3b34832ff",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Die Legende der Prinzessin Kaguya",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Die Legende der Prinzessin Kaguya« (Free-TV-Premiere)\n»Die Legende der Prinzessin Kaguya«\nLaufzeit: 137 Minuten\nSprache: Deutsch\nHinweis: Erste Ausstrahlung im Free-TV (letzte Pay-TV-Ausstrahlung im Dezember 2019 auf KinoweltTV)\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 16664,
+          "name": "Die Legende der Prinzessin Kaguya",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 320
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Digimon Adventure tri. Chapter 4 – Lost||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "814f174c9284",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 4 – Lost",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 4 – Lost« (TV-Premiere)\n»Digimon Adventure tri. Chapter 4 – Lost«\nLaufzeit: 82 Minuten\nSprache: Deutsch\nHinweis: Erste Ausstrahlung im deutschen Fernsehen\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 97734,
+          "name": "Digimon Adventure tri. Chapter 4: Lost",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 327
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Digimon Adventure tri. Chapter 5 – Coexistence||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "c7b18b8faaf5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 5 – Coexistence",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 5 – Coexistence« (TV-Premiere)\n»Digimon Adventure tri. Chapter 5 – Coexistence«\nLaufzeit: 89 Minuten\nSprache: Deutsch\nHinweis: Erste Ausstrahlung im deutschen Fernsehen\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 98402,
+          "name": "Digimon Adventure tri. Chapter 5: Coexistence",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 360
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Digimon Adventure tri. Chapter 6 – Our Future||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "b7cff07337fa",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 6 – Our Future",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 6 – Our Future« (TV-Premiere)\n»Digimon Adventure tri. Chapter 6 – Our Future«\nLaufzeit: 98 Minuten\nSprache: Deutsch\nHinweis: Erste Ausstrahlung im deutschen Fernsehen\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 100181,
+          "name": "Digimon Adventure tri. - Chapter 6: Our Future",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 293
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/|Tränen der Erinnerung||start|",
+      "erstGesehen": "2026-11-30",
+      "fingerabdruck": "5a689a616669",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+          "veroeffentlicht": "2026-11-29",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tränen der Erinnerung",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Tränen der Erinnerung« (Free-TV-Premiere)\n»Tränen der Erinnerung«\nLaufzeit: 118 Minuten\nSprache: Deutsch\nHinweis: Free-TV-Premiere (letzte Pay-TV-Ausstrahlung im April 2015 auf ANIMAX, Pay-TV-Senderpremiere auf ProSieben FUN für den 6. Dezember 2026 geplant)\nStream: Joyn (nach TV-Ausstrahlung)",
+        "zuordnung": {
+          "anilistId": 1029,
+          "name": "Tränen der Erinnerung: Only Yesterday",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 366
       }
     }
   ]

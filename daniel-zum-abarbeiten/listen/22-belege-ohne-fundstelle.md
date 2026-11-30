@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (46)
+# Belege ohne Fundstelle (48)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -14,7 +14,7 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/ (gelesen 2026-10-28) — Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660)
 - https://news.animationdigitalnetwork.com/de/2026/06/29/maedchen-mit-toedlichen-waffen-gunslinger-girl-jetzt-bei-adn/ (gelesen 2026-10-29) — Gunslinger Girl -Il Teatrino- (3231)
 - https://news.animationdigitalnetwork.com/de/2026/08/17/love-lies-jetzt-im-stream-bei-adn-dystopisches-romance-drama/ (gelesen 2026-10-29) — Love and Lies (98320)
-- https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/ (gelesen 2026-10-29) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239)
+- https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/ (gelesen 2026-11-30) — Pretty Guardian Sailor Moon Crystal: Seasons 1-2 (14751), Sailor Moon: Das Mädchen mit den Zauberkräften (530)
 - https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte (gelesen 2026-11-23) — Pokémon Horizonte – Staffel 4 (158871)
 - https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste (gelesen 2026-11-16) — Detective Conan (235)
 - https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste (gelesen 2026-11-16) — Dragon Ball (223)
@@ -40,7 +40,8 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/ (gelesen 2026-11-09) — BORUTO-ボルト- NARUTO NEXT GENERATIONS (97938)
 - https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (gelesen 2026-11-07) — ＣＬＡＮＮＡＤ -クラナド- (2167), ＣＬＡＮＮＡＤ ~After Story~ クラナド アフターストーリー (4181)
 - https://news.animationdigitalnetwork.com/de/2026/11/02/i-parry-everything-jetzt-auf-deutsch-im-stream-bei-adn/ (gelesen 2026-11-10) — Ore wa Subete wo [Parry] Suru: Gyaku Kanchigai no Sekai Saikyou wa Boukensha ni Naritai (170695)
-- https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/ (gelesen 2026-11-28) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon: Sailor Stars (996), Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660), Shingeki no Kyojin (16498)
+- https://www.joyn.de/filme/akira (gelesen 2026-11-30) — Akira (47)
+- https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/ (gelesen 2026-11-28) — Pretty Guardian Sailor Moon Crystal: Seasons 1-2 (14751), Sailor Moon: Das Mädchen mit den Zauberkräften (530), Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660), Shingeki no Kyojin (16498)
 - https://de.wikipedia.org/wiki/My_Hero_Academia/Episodenliste (gelesen 2026-11-16) — My Hero Academia Staffel 6 (139630)
 - https://news.animationdigitalnetwork.com/de/2026/11/16/witch-watch-staffel-2-ausstrahlung-in-2027-manga-beendet/ (gelesen 2026-11-17) — Witch Watch (180367)
 - https://www.anime2you.de/news/1062132/disc-neuheiten-november-2026/ (gelesen 2026-11-29) — Master Detective Ron Kamonohashi – Staffel 2 – Vol. 2 (172355)
@@ -48,3 +49,4 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/The_Mighty_Nein (gelesen 2026-11-26) — The Mighty Nein (-219080)
 - https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/ (gelesen 2026-11-27) — Yasei no Last Boss ga Arawareta! 2nd Season (204389)
 - https://www.anisearch.de/article/156743,to-love-ru-darkness-2nd-komplettset (gelesen 2026-11-28) — To LOVE-Ru Darkness 2nd Specials (21852)
+- https://de.wikipedia.org/wiki/Shaolin_Wuzang (gelesen 2026-11-30) — Zhong Hua Xiao Zi (102501)

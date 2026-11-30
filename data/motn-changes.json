@@ -3,7 +3,7 @@
     "2026-08": 55,
     "2026-09": 68,
     "2026-10": 99,
-    "2026-11": 99
+    "2026-11": 102
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1760,8 +1760,9 @@
       "imdbId": "tt0398417",
       "tmdbId": "tv/2022",
       "dienst": "prime",
-      "am": "2026-09-01",
-      "deutsch": false
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "new:25868359:prime": {
       "art": "new",
@@ -2014,7 +2015,7 @@
       "imdbId": "tt4655480",
       "tmdbId": "tv/62650",
       "dienst": "prime",
-      "am": "2026-11-28",
+      "am": "2026-11-30",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -2557,7 +2558,7 @@
       "imdbId": "tt11192306",
       "tmdbId": "tv/95057",
       "dienst": "prime",
-      "am": "2026-10-26",
+      "am": "2026-11-29",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -4186,8 +4187,9 @@
       "imdbId": "tt1845307",
       "tmdbId": "tv/39340",
       "dienst": "prime",
-      "am": "2026-09-12",
-      "deutsch": true
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "new:24974277:netflix": {
       "art": "new",
@@ -4688,8 +4690,9 @@
       "imdbId": "tt0461004",
       "tmdbId": "tv/41349",
       "dienst": "prime",
-      "am": "2026-09-25",
-      "deutsch": false
+      "am": "2026-11-30",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "removed:11701:prime": {
       "art": "removed",
@@ -4862,8 +4865,9 @@
       "imdbId": "tt32123369",
       "tmdbId": "tv/248346",
       "dienst": "prime",
-      "am": "2026-09-26",
-      "deutsch": false
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:1696770:prime": {
       "art": "removed",
@@ -5734,7 +5738,7 @@
       "imdbId": "tt5200330",
       "tmdbId": "tv/71655",
       "dienst": "prime",
-      "am": "2026-09-27",
+      "am": "2026-11-29",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -6728,7 +6732,7 @@
       "imdbId": "tt1839578",
       "tmdbId": "tv/1411",
       "dienst": "prime",
-      "am": "2026-11-06",
+      "am": "2026-11-29",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -7438,7 +7442,7 @@
       "imdbId": "tt0206512",
       "tmdbId": "tv/387",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-11-29",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -8137,8 +8141,9 @@
       "imdbId": "tt1751105",
       "tmdbId": "tv/33765",
       "dienst": "prime",
-      "am": "2026-10-12",
-      "deutsch": true
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "removed:19984903:prime": {
       "art": "removed",
@@ -10264,7 +10269,7 @@
       "imdbId": "tt2575684",
       "tmdbId": "tv/46004",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-11-29",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -11914,9 +11919,9 @@
       "imdbId": "tt8673042",
       "tmdbId": "tv/89095",
       "dienst": "prime",
-      "am": "2026-11-26",
-      "deutsch": false,
-      "deutschBeiDienst": false
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "removed:9306743:prime": {
       "art": "removed",
@@ -16724,7 +16729,381 @@
       "am": "2026-11-28",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:25870001:prime": {
+      "art": "new",
+      "titel": "Pamela Rose: The Series",
+      "originalTitel": "Pamela Rose, la série",
+      "imdbId": "tt30142998",
+      "tmdbId": "tv/238193",
+      "dienst": "prime",
+      "am": "2026-11-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:27759068:prime": {
+      "art": "new",
+      "titel": "Hotel Palanca",
+      "originalTitel": "Hotel Palanca",
+      "imdbId": "tt34384787",
+      "tmdbId": "tv/340133",
+      "dienst": "prime",
+      "am": "2026-11-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:22078:prime": {
+      "art": "new",
+      "titel": "Barbie: Dreamhouse Adventures",
+      "originalTitel": "Barbie: Dreamhouse Adventures",
+      "imdbId": "tt7661472",
+      "tmdbId": "tv/89092",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:7894:prime": {
+      "art": "new",
+      "titel": "Gate",
+      "originalTitel": "ゲート 自衛隊 彼の地にて、斯く戦えり",
+      "imdbId": "tt4958580",
+      "tmdbId": "tv/63663",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:24865706:disney": {
+      "art": "new",
+      "titel": "Bluey Fancy Restaurant",
+      "originalTitel": "Bluey Fancy Restaurant",
+      "imdbId": "tt37678086",
+      "tmdbId": "tv/314883",
+      "dienst": "disney",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27789907:prime": {
+      "art": "new",
+      "titel": "Zwei Schlitzohren in Antalya",
+      "originalTitel": "Zwei Schlitzohren in Antalya",
+      "imdbId": "tt0103588",
+      "tmdbId": "tv/62719",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:34372:prime": {
+      "art": "removed",
+      "titel": "Wedding Peach",
+      "originalTitel": "愛天使伝説ウェディングピーチ",
+      "imdbId": "tt0112221",
+      "tmdbId": "tv/46275",
+      "dienst": "prime",
+      "am": "2026-11-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:49498:prime": {
+      "art": "removed",
+      "titel": "Brewster Place",
+      "originalTitel": "Brewster Place",
+      "imdbId": "tt0098757",
+      "tmdbId": "tv/14798",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:28089:prime": {
+      "art": "removed",
+      "titel": "The Remix",
+      "originalTitel": "The Remix",
+      "imdbId": "tt7913564",
+      "tmdbId": "tv/77977",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:17934:prime": {
+      "art": "removed",
+      "titel": "Everything and Nothing",
+      "originalTitel": "Everything and Nothing",
+      "imdbId": "tt2071460",
+      "tmdbId": "tv/67473",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:12032:prime": {
+      "art": "removed",
+      "titel": "Fireman Sam",
+      "originalTitel": "Sam Tân",
+      "imdbId": "tt0329829",
+      "tmdbId": "tv/5200",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:10792:prime": {
+      "art": "removed",
+      "titel": "Madagascar",
+      "originalTitel": "Madagascar",
+      "imdbId": "tt1842793",
+      "tmdbId": "tv/37687",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:55276:prime": {
+      "art": "removed",
+      "titel": "Our Dearest Sakura",
+      "originalTitel": "同期のサクラ",
+      "imdbId": "tt10763106",
+      "tmdbId": "tv/94529",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23380629:prime": {
+      "art": "removed",
+      "titel": "ROSES AND IVY",
+      "originalTitel": "ROSES AND IVY",
+      "imdbId": "tt35069649",
+      "tmdbId": "tv/279349",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:34820:prime": {
+      "art": "removed",
+      "titel": "We're Millennials. Got a Problem?",
+      "originalTitel": "ゆとりですがなにか",
+      "imdbId": "tt5459366",
+      "tmdbId": "tv/68974",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10268776:prime": {
+      "art": "removed",
+      "titel": "Sky Castle",
+      "originalTitel": "スカイキャッスル",
+      "imdbId": "tt33038101",
+      "tmdbId": "tv/257511",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:21476730:prime": {
+      "art": "removed",
+      "titel": "Secret Makeover",
+      "originalTitel": "マル秘の密子さん",
+      "imdbId": "tt32908148",
+      "tmdbId": "tv/255852",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:17767:prime": {
+      "art": "removed",
+      "titel": "Hotaru no Hikari: It's Only a Little Light in My Life",
+      "originalTitel": "ホタルノヒカリ",
+      "imdbId": "tt1068439",
+      "tmdbId": "tv/42893",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:75415:prime": {
+      "art": "removed",
+      "titel": "Nemesis",
+      "originalTitel": "ネメシス",
+      "imdbId": "tt14444722",
+      "tmdbId": "tv/122851",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24975085:prime": {
+      "art": "removed",
+      "titel": "Themis's Uncertain Court",
+      "originalTitel": "テミスの不確かな法廷",
+      "imdbId": "tt39457320",
+      "tmdbId": "tv/305002",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24605362:prime": {
+      "art": "removed",
+      "titel": "Synanthrope",
+      "originalTitel": "シナントロープ",
+      "imdbId": "tt38618238",
+      "tmdbId": "tv/298031",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26893088:prime": {
+      "art": "removed",
+      "titel": "Midnight Taxi",
+      "originalTitel": "ミッドナイトタクシー",
+      "imdbId": "tt43588726",
+      "tmdbId": "tv/315702",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24604708:prime": {
+      "art": "removed",
+      "titel": "Happiness Comes from Eating, Sleeping and Waiting",
+      "originalTitel": "しあわせは食べて寝て待て",
+      "imdbId": "tt36981677",
+      "tmdbId": "tv/286627",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:5286238:prime": {
+      "art": "removed",
+      "titel": "That Cover Girl",
+      "originalTitel": "That Cover Girl",
+      "imdbId": "tt27796029",
+      "tmdbId": "tv/235889",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:11262042:prime": {
+      "art": "removed",
+      "titel": "Shrink: Psychiatrist Yowai",
+      "originalTitel": "Shrink―精神科医ヨワイ―",
+      "imdbId": "tt33310323",
+      "tmdbId": "tv/250558",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:13401882:prime": {
+      "art": "removed",
+      "titel": "The Science Club",
+      "originalTitel": "宙わたる教室",
+      "imdbId": "tt34000616",
+      "tmdbId": "tv/257023",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24593279:prime": {
+      "art": "removed",
+      "titel": "The Decagon House Murders",
+      "originalTitel": "十角館の殺人",
+      "imdbId": "tt31898580",
+      "tmdbId": "tv/242331",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10128:prime": {
+      "art": "removed",
+      "titel": "The World Between Us",
+      "originalTitel": "我們與惡的距離",
+      "imdbId": "tt10073114",
+      "tmdbId": "tv/87969",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:1862:prime": {
+      "art": "removed",
+      "titel": "Why Women Kill",
+      "originalTitel": "Why Women Kill",
+      "imdbId": "tt9054904",
+      "tmdbId": "tv/87428",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:1072:prime": {
+      "art": "removed",
+      "titel": "12 Monkeys",
+      "originalTitel": "12 Monkeys",
+      "imdbId": "tt3148266",
+      "tmdbId": "tv/60948",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:3632:prime": {
+      "art": "removed",
+      "titel": "Copper",
+      "originalTitel": "Copper",
+      "imdbId": "tt2006374",
+      "tmdbId": "tv/44983",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:27486:prime": {
+      "art": "removed",
+      "titel": "Grimm's Fairy Tale Classics",
+      "originalTitel": "グリム名作劇場",
+      "imdbId": "tt0305033",
+      "tmdbId": "tv/9892",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:30553:prime": {
+      "art": "removed",
+      "titel": "Das jüngste Gericht",
+      "originalTitel": "Das jüngste Gericht",
+      "imdbId": "tt1056481",
+      "tmdbId": "tv/202946",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:56761:prime": {
+      "art": "removed",
+      "titel": "Great Yellowstone Thaw",
+      "originalTitel": "Great Yellowstone Thaw",
+      "imdbId": "tt6986448",
+      "tmdbId": "tv/72465",
+      "dienst": "prime",
+      "am": "2026-11-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-11-29T00:05:47.128Z"
+  "fetchedAt": "2026-11-30T04:08:42.166Z"
 }

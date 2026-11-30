@@ -144,7 +144,7 @@ try {
       tabelle[`runs/${id}/jobs`] = JSON.stringify({ jobs })
       for (const j of jobs) tabelle[`jobs/${j.id}/logs`] = LOGS[j.id]
     }
-    return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stubCode)}`, aufraeumen, '--trocken', '--weich-speicher', join(wegwerf, cache)], {
+    return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stubCode)}`, aufraeumen, '--trocken', '--weich-speicher', join(wegwerf, cache), '--schreiblast-speicher', join(wegwerf, `s-${cache}`)], {
       encoding: 'utf8',
       windowsHide: true,
       timeout: 60000,

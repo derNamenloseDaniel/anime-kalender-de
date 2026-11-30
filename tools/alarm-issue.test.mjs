@@ -21,6 +21,7 @@ const issue = (number, title, body = '', kommentare = []) => ({ number, title, b
 /* ---- Zeilen ---- */
 assert.deepEqual(alarmZeilen(mit(BESTAND, `  ALARM? Fix-PRs nicht lesbar: x`, 'ALARM? Läufe nicht lesbar: y')), [BESTAND], 'nur echte Alarmzeilen')
 assert.deepEqual(alarmZeilen('ALARM? nur Lesefehler\n'), [])
+assert.deepEqual(alarmZeilen(`ALARM Schreiblast: Commits 157/30\n${BESTAND}\n`), [BESTAND], 'Schreiblast-Dauerzustand macht kein Issue')
 
 /* ---- Alarm, nichts offen -> neues Tagesissue ---- */
 const neu = alarmEntscheid({ ausgabe: mit(BESTAND), offene: [], tag: TAG })

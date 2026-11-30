@@ -319,7 +319,7 @@ globalThis.fetch = async () => new Response('{}', { status: 500 })
   const leereGesundheit = join(wegwerf, 'g.json')
   writeFileSync(leereGesundheit, '{}')
   const fahre = (...zusatz) => {
-    const r = spawnMitLimit(process.execPath, ['--import', `file:///${kulisse.replace(/\\/g, '/')}`, aufraeumen, ...zusatz, '--gesundheit', leereGesundheit, '--haenger-speicher', join(wegwerf, 'p-merk.json')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+    const r = spawnMitLimit(process.execPath, ['--import', `file:///${kulisse.replace(/\\/g, '/')}`, aufraeumen, ...zusatz, '--gesundheit', leereGesundheit, '--haenger-speicher', join(wegwerf, 'p-merk.json'), '--schreiblast-speicher', join(wegwerf, 'p-schreiblast.json')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
     return r
   }
   const p1 = fahre('--trocken')

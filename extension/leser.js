@@ -651,91 +651,57 @@
     )
   }
 
-  function lesFolgenliste(daten, ausNachladen) {
-    /*
-      Nur auf einer Titelseite. Auf der Startseite und im Player kommen
-      dieselben Antworten, gehören aber zu allem Möglichen.
-    */
-    const kennung = /\/title\/(\d+)/.exec(location.pathname + location.search)?.[1]
+  /*
+    Nur auf einer Titelseite. Auf der Startseite und im Player kommen
+    dieselben Antworten, gehören aber zu allem Möglichen.
+  */
+  function reiheAusAdresse() {
+    return /\/title\/(\d+)/.exec(location.pathname + location.search)?.[1]
       ?? new URLSearchParams(location.search).get('jbv')
-    if (!kennung) return
+  }
 
-    if (folgenFuer !== kennung) {
-      folgenliste.clear()
-      folgenFuer = kennung
-    }
-
-    /**
-     * **Nur `data.videos` — das ist die Folgenliste einer Staffel.**
-     *
-     * Die Diagnose vom 26.08.2026 auf der Kakegurui-Seite zeigt zwei Sorten
-     * Antworten, und beide tragen `__typename: "Episode"`:
-     *
-     * ```
-     * data: videos            12 Folgen, Nr 1,2,3,4,5    ← die Staffel
-     * data: unifiedEntities    4 Folgen, Nr 1,13,1,1     ← Empfehlungsleiste
-     * data: unifiedEntities   13 Folgen, Nr 1,10,1,4,1   ← noch eine
-     * ```
-     *
-     * `unifiedEntities` sind die Reihen der Startseite, die hinter dem
-     * Titel-Dialog weiterlädt. Es sind **echte Folgen** — nur von fremden
-     * Serien, und deshalb ließ die Typ-Prüfung sie durch. Erkennbar an den
-     * Nummern: Keine Staffel zählt `1,13,1,1`.
-     *
-     * Der Ort entscheidet hier, nicht der Typ. Zwei Anläufe zuvor hatte ich es
-     * umgekehrt versucht — erst ein fester Pfad, der nicht griff (weil
-     * `text()` noch nicht eingehakt war), dann eine Suche über den ganzen
-     * Baum, die zu viel fand. Die Diagnose hat beides aufgelöst.
-     */
-    /*
-      **Auch Antworten mit Folgen, die nicht `data.videos` heißen, gehören in den Verlauf**
-      (24.09.2026). Daniel schlug vor, den Durchgang immer über Netflix' Menüeintrag „Alle Folgen
-      anzeigen" laufen zu lassen. Ob diese Ansicht eine eigene Abfrage schickt, war nicht zu sehen:
-      Der Leser verwirft alles außer `data.videos`, und der Bericht trug nur die letzten drei
-      Abrufe. Gezählt wird hier nur — übernommen wird weiterhin nichts davon.
-    */
-    if (daten?.data && !daten.data.videos) {
-      try {
-        const text = JSON.stringify(daten)
-        const episoden = (text.match(/"__typename":"Episode"/g) ?? []).length
-        if (episoden) {
-          herkunft.push({ typ: Object.keys(daten.data).join(','), anzahl: 0, episoden, anfang: text.slice(0, 300) })
-          if (herkunft.length > 40) herkunft.shift()
-          verlaufSenden()
-        }
-      } catch {
-        /* Diagnose, kein Abbruch. */
+  /*
+    **Auch Antworten mit Folgen, die nicht `data.videos` heißen, gehören in den Verlauf**
+    (24.09.2026): Ob „Alle Folgen anzeigen" eine eigene Abfrage schickt, war nicht zu sehen.
+    Gezählt wird hier nur — übernommen wird weiterhin nichts davon.
+  */
+  function fremdeFolgenZaehlen(daten) {
+    if (!daten?.data || daten.data.videos) return
+    try {
+      const text = JSON.stringify(daten)
+      const episoden = (text.match(/"__typename":"Episode"/g) ?? []).length
+      if (episoden) {
+        herkunft.push({ typ: Object.keys(daten.data).join(','), anzahl: 0, episoden, anfang: text.slice(0, 300) })
+        if (herkunft.length > 40) herkunft.shift()
+        verlaufSenden()
       }
+    } catch {
+      /* Diagnose, kein Abbruch. */
     }
-    const gefunden = daten?.data?.videos ? sammleFolgen(daten.data.videos, [], 0) : []
-    if (gefunden.length) {
-      herkunft.push({
-        adresse: location.pathname + location.search,
-        /* Was die Antwort über sich selbst sagt. */
-        typ: daten?.data ? Object.keys(daten.data).join(',') : typeof daten,
-        seasonId: daten?.data?.videos?.videoId ?? null,
-        typname: daten?.data?.videos?.__typename ?? null,
-        anzahl: gefunden.length,
-        nummern: gefunden.slice(0, 5).map((f) => f.nummer),
-        titel: gefunden.slice(0, 5).map((f) => f.titel),
-        /* Wo die Folgen im Baum liegen — daran ist die Staffel abzulesen. */
-        pfade: gefunden.slice(0, 3).map((f) => f.pfad),
-        elternFelder: gefunden.slice(0, 3).map((f) => f.elternFelder),
-        staffeln: gefunden.slice(0, 5).map((f) => f.staffel),
-        /* Die ersten 600 Zeichen der Antwort — daran sieht man, was es war. */
-        anfang: JSON.stringify(daten).slice(0, 600),
-      })
-      if (herkunft.length > 40) herkunft.shift()
-      verlaufSenden()
-    }
-    if (!gefunden.length) return
-    let neu = 0
-    for (const k of gefunden) {
-      if (!folgenliste.has(k.videoId)) neu++
-      folgenliste.set(k.videoId, k)
-    }
-    window.__akFolgen = folgenliste.size
-    if (!neu) return
+  }
+
+  function herkunftMerken(daten, gefunden) {
+    herkunft.push({
+      adresse: location.pathname + location.search,
+      /* Was die Antwort über sich selbst sagt. */
+      typ: daten?.data ? Object.keys(daten.data).join(',') : typeof daten,
+      seasonId: daten?.data?.videos?.videoId ?? null,
+      typname: daten?.data?.videos?.__typename ?? null,
+      anzahl: gefunden.length,
+      nummern: gefunden.slice(0, 5).map((f) => f.nummer),
+      titel: gefunden.slice(0, 5).map((f) => f.titel),
+      /* Wo die Folgen im Baum liegen — daran ist die Staffel abzulesen. */
+      pfade: gefunden.slice(0, 3).map((f) => f.pfad),
+      elternFelder: gefunden.slice(0, 3).map((f) => f.elternFelder),
+      staffeln: gefunden.slice(0, 5).map((f) => f.staffel),
+      /* Die ersten 600 Zeichen der Antwort — daran sieht man, was es war. */
+      anfang: JSON.stringify(daten).slice(0, 600),
+    })
+    if (herkunft.length > 40) herkunft.shift()
+    verlaufSenden()
+  }
+
+  function folgenSenden() {
     window.postMessage(
       {
         marke: MARKE_FOLGEN,
@@ -747,16 +713,41 @@
           `window.__akDiagnose` setzt der Leser — der läuft in der Seiten-Welt,
           der Melder im Content-Script. Die beiden teilen kein `window`, und im
           Diagnosebericht stand deshalb dauerhaft „nicht erreichbar" (belegt am
-          31.08.2026 im Bericht zu „Beastars").
-
-          Ohne diese Angabe war die Staffelzuordnung nicht zu messen, und der
-          erste Fix beruhte auf geratenen Feldnamen — er traf keinen einzigen.
+          31.08.2026 im Bericht zu „Beastars"). Ohne diese Angabe war die
+          Staffelzuordnung nicht zu messen.
         */
         herkunft: herkunft.slice(-3),
       },
       '*',
     )
+  }
 
+  function lesFolgenliste(daten, ausNachladen) {
+    const kennung = reiheAusAdresse()
+    if (!kennung) return
+
+    if (folgenFuer !== kennung) {
+      folgenliste.clear()
+      folgenFuer = kennung
+    }
+
+    /*
+      **Nur `data.videos` — das ist die Folgenliste einer Staffel.** Auch `unifiedEntities` (Empfehlungsleisten
+      der Startseite) tragen `__typename: "Episode"`, aber Folgen fremder Serien (Kakegurui-Diagnose 26.08.2026:
+      Nummern `1,13,1,1`). Der Ort entscheidet, nicht der Typ.
+    */
+    fremdeFolgenZaehlen(daten)
+    const gefunden = daten?.data?.videos ? sammleFolgen(daten.data.videos, [], 0) : []
+    if (!gefunden.length) return
+    herkunftMerken(daten, gefunden)
+    let neu = 0
+    for (const k of gefunden) {
+      if (!folgenliste.has(k.videoId)) neu++
+      folgenliste.set(k.videoId, k)
+    }
+    window.__akFolgen = folgenliste.size
+    if (!neu) return
+    folgenSenden()
     /*
       Ein voller Block heißt: Es gibt wahrscheinlich mehr. Ein halber heißt:
       Das war das Ende. Nachgeladen wird nur aus dem ersten Abruf heraus —

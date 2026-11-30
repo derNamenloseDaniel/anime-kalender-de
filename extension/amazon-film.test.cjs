@@ -103,7 +103,7 @@ function schneide(name) {
 }
 
 vm.runInNewContext(
-  `${schneide('namenAus')}\n${schneide('ausHydration')}\n;globalThis.__ausHydration = ausHydration;`,
+  `${['namenAus', 'zugaengeAus', 'seiteAusKopf', 'folgeAusEintrag', 'folgenAusHydration', 'ausHydration'].map(schneide).join('\n')}\n;globalThis.__ausHydration = ausHydration;`,
   sandkasten,
   { filename: 'amazon-leser.js (Auszug)' },
 )

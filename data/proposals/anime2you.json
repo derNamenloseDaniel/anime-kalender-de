@@ -1,13 +1,12 @@
 {
-  "scrapedAt": "2026-11-30T13:23:09.791Z",
+  "scrapedAt": "2026-11-30T14:01:41.555Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 54,
-    "schon in einem Rubrik-Feed gelesen": 33,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
-    "Sprachhinweis älter als 45 Tage": 8
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -24,6 +23,42 @@
         {
           "iso": "2026-12-06",
           "context": "keine Sendung verpasst! Premieren und Highlights Vom 30. November bis 6. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highli"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "articleUrl": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "publishedAt": "2026-11-30",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-22",
+          "context": "mengefasst. Sechs Anime-Abgänge Während »Oshi no Ko« nur noch bis zum 22. Dezember 2026 ohne Mehrkosten gestreamt werden kann, sind »Kanon«,"
+        },
+        {
+          "month": "2026-12",
+          "context": "ime-Serien aus seinem Programm Der Streaming-Dienst Prime Video nimmt im Dezember 2026 sechs Anime-Serien aus seinem Programm. Welche Titel"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Kostenloser 24-Stunden-Sender AKIBA ANIME kommt zu Vodafone",
+      "articleUrl": "https://www.anime2you.de/news/1078666/akiba-anime-kommt-zu-vodafone/",
+      "publishedAt": "2026-11-30",
+      "category": "streaming",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2026-12",
+          "context": "und wird demnächst auch über Vodafone angeboten. Wir fassen zusammen. Ab Dezember 2026 Wie sich der offiziellen Website von AKIBA ANIME entn"
         }
       ],
       "dub": "unklar",

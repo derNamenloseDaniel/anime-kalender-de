@@ -2710,6 +2710,22 @@ async function vielleichtSelbstStarten() {
   }
 }
 
+/** Zustand und Helfer für `netflix-selbststart.js`. */
+const selbstStartHelfer = {
+  DURCHLAUF,
+  offeneTitel,
+  selbstVersuche,
+  selbstStaffelnGeprueft,
+  selbstAn: () => selbstAn,
+  spur,
+  fertig,
+  standHolen,
+  folgenJeStaffel,
+  staffelnDerGruppe,
+  durchlaufStarten,
+  randPruefungen,
+}
+
 async function selbstStartenSchritt() {
   if (!selbstAn || DURCHLAUF.laeuft) return
   if (!/^\/(?:de-de\/)?title\//.test(location.pathname)) return
@@ -2764,46 +2780,15 @@ async function selbstStartenSchritt() {
       selbstStaffelnGeprueft.add(schluessel)
       continue
     }
-    spur('Durchlauf startet', {
-      reihe: String(reihe),
-      seasonId,
-      folgen: gruppe.length,
-      von: gruppe[0]?.nummer ?? null,
-      bis: gruppe[gruppe.length - 1]?.nummer ?? null,
-      kandidaten: staffelnDerGruppe(reihe, gruppe),
-    })
-    console.log('[Anime-Kalender] Selbsttätiger Durchgang startet …')
-    DURCHLAUF.selbst = true
-    DURCHLAUF.gesamt = 0
-    DURCHLAUF.erzwungen = true
-    if (filmHier) akNetflixFilmVersuchMerken(reihe)
-    await durchlaufStarten()
-    DURCHLAUF.selbst = false
-    zaehler.fertig += DURCHLAUF.fertig ?? 0
-    zaehler.gesamt += Math.max(0, (DURCHLAUF.gesamt ?? 0) - randPruefungen(gruppe)) + (DURCHLAUF.vollLauf ? randPruefungen(gruppe) : 0)
-    /* **Nach einem Lauf ist die Staffel durch** (30.09.2026). Sie galt nur als geprüft, wenn der Lauf NICHTS gemeldet hatte — eine meldende Staffel lief deshalb ein zweites Mal (doppelte Wiedergabe, Zähler „18/14"). Bleibt der Titel offen, greift der zweite Anlauf über `selbstVersuche`. */
-    if (!DURCHLAUF.vollLauf) selbstStaffelnGeprueft.add(schluessel)
-    /* Fand der Durchlauf nichts zu tun, kam er nie bis zum Weitergehen — dann hier weiter. */
-    if (!DURCHLAUF.gesamt && selbstAn) {
-      selbstStaffelnGeprueft.add(schluessel)
+    const leer = await akNetflixStaffelLauf({ reihe, seasonId, gruppe, filmHier, zaehler, schluessel }, selbstStartHelfer)
+    if (leer) {
       selbstVersucht = null
       setTimeout(() => void vielleichtSelbstStarten(), 300)
     }
     return
   }
   DURCHLAUF.mehrfach = null
-  /* Fertig ist, was die Prüfliste nicht mehr führt — nicht der lokale Abhakstand (29.09.2026). */
-  await standHolen()
-  const nochOffen = !fertig(reihe, offeneTitel[String(reihe)])
-  const versuche = (selbstVersuche.get(String(reihe)) ?? 0) + 1
-  selbstVersuche.set(String(reihe), versuche)
-  spur('Titel fertig', {
-    reihe: String(reihe),
-    staffeln: [...folgenJeStaffel(DURCHLAUF.alleFolgen ?? []).values()].map((g) => g.length),
-    gemeldet: DURCHLAUF.gemeldet?.size ?? null,
-    nochOffen,
-    versuche,
-  })
+  const { nochOffen, versuche } = await akNetflixTitelBilanz(reihe, selbstStartHelfer)
   if (nochOffen && versuche < SELBST_VERSUCHE) {
     /* Die Staffeln dieses Titels wieder öffnen — der nächste Takt kommt zurück. */
     for (const s of [...selbstStaffelnGeprueft]) if (s.startsWith(`${reihe}:g:`)) selbstStaffelnGeprueft.delete(s)

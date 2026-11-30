@@ -73,6 +73,7 @@
         "netflix-randvoll.js",
         "netflix-seitentreue.js",
         "netflix-nachricht.js",
+        "netflix-selbststart.js",
         "netflix-rand-meldung.js",
         "netflix-durchlauf-meldung.js",
         "netflix-staffel.js",

@@ -19,7 +19,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js')
+const quelle = lies('amazon.js') + lies('prime-titel-abgleich.js')
 const A = 'B0HKLZZ54Y'
 const B = 'B0GVN98MKW'
 const TITEL_A = "Devils' Crest"

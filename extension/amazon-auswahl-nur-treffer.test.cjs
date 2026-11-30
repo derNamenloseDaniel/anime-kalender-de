@@ -11,7 +11,7 @@
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
 
-const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
 vm.runInThisContext(readFileSync(__dirname + '/prime-treffer-kopf.js', 'utf8'))
 
 const fehler = []

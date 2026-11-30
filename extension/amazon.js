@@ -4370,19 +4370,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       if (!antwort.ok) return
       const daten = await antwort.json()
       if (!Array.isArray(daten.adressen)) return
-      /*
-        **`gemeldet` statt `adressen` — der Unterschied kostete jede Meldung
-        ihre Wirkung.**
-
-        `adressen` führt nur, was der Datenlauf noch nicht abgeholt hat. Wer
-        einen Titel meldete und danach lief ein Datenlauf, fand ihn am nächsten
-        Tag wieder in der Prüfliste — die Meldung war da, nur eben nicht mehr
-        „im Briefkasten".
-
-        Der Rückfall auf `adressen` gilt für die Minuten zwischen dem Ausrollen
-        der Erweiterung und dem des Workers; danach ist `gemeldet` immer da.
-      */
-      briefkastenAdressen = new Set(Array.isArray(daten.gemeldet) ? daten.gemeldet : daten.adressen)
+      const lesung = globalThis.akPrimeBriefkastenLesen(daten)
+      briefkastenAdressen = lesung.adressen
       /*
         **Der Briefkasten räumt den lokalen Speicher auf — an einer Stelle, nicht an siebzehn.**
 
@@ -4414,20 +4403,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       } catch {
         /* Im Zweifel bleibt der Speicher, wie er war — lieber ein Titel zu viel als einer zu wenig. */
       }
-      /*
-        Die Suchadressen, unter denen gemeldet wurde — seit dem 02.09.2026 weiß
-        der Briefkasten sie, und damit entscheidet er auch dort. Vorher blieb
-        für Suchadressen nur der lokale Vermerk, und der ist nicht abgeglichen.
-      */
-      const neueSuchen = Array.isArray(daten.gemeldeteSuchen) ? new Set(daten.gemeldeteSuchen) : null
-      /* Die Seiten, auf denen schon nachgesehen wurde — siehe `seiteOffen`. */
-      const neueSeiten = Array.isArray(daten.gemeldeteSeiten) ? new Set(daten.gemeldeteSeiten) : null
-      /*
-        Welche Ausgaben zu einem Suchauftrag gehören — bestätigt von Daniel, und
-        beim Worker gespeichert. Nicht im Browser: Der erste Anlauf legte es in
-        `sessionStorage` ab und war nach einem Neuladen weg (02.09.2026).
-      */
-      const neueErwartungen = daten.erwartungen && typeof daten.erwartungen === 'object' ? daten.erwartungen : null
       briefkastenGeholtAm = Date.now()
       /*
         **Im selben Takt der Stand, den die Statusanzeige zeigt.**
@@ -4438,9 +4413,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         die Überbrückung in `frischGemeldet` die Adresse.
       */
       standZiele = (await globalThis.akPrimeStandLaden(WORKER, liste, frischGemeldet)) ?? standZiele // ohne Stand gilt in `fertig()` die ältere Rechnung
-      briefkastenSuchen = neueSuchen // erst mit standZiele: die Zählung ist bis 2 h alt
-      briefkastenSeiten = neueSeiten
-      briefkastenErwartungen = neueErwartungen
+      briefkastenSuchen = lesung.suchen // erst mit standZiele: die Zählung ist bis 2 h alt
+      briefkastenSeiten = lesung.seiten
+      briefkastenErwartungen = lesung.erwartungen
       try {
         uebersichtZeichnen()
       } catch {

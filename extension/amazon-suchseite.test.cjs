@@ -965,9 +965,13 @@ pruefe(
 {
   const fs = require('node:fs')
   const quelle = fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
-  const von = quelle.indexOf('function hinweisKasten')
-  const bis = quelle.indexOf('\n  }', von)
+  const von = quelle.indexOf('function kastenStandMarken')
+  const bis = quelle.indexOf('\n  }', quelle.indexOf('function hinweisKasten'))
   const rumpf = quelle.slice(von, bis)
+  pruefe(
+    'hinweisKasten ruft den Verweis-Teil auf',
+    rumpf.slice(rumpf.indexOf('function hinweisKasten')).includes('kastenAniSearchVerweis(kasten)'),
+  )
   /*
     **Es sind aniSearch-Verweise, keine AniList-Verweise mehr.**
 

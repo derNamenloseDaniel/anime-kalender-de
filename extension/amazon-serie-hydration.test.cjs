@@ -60,7 +60,7 @@ const sandkasten = {
 }
 sandkasten.globalThis = sandkasten
 vm.runInNewContext(
-  `${schneide('namenAus')}\n${schneide('ausHydration')}\n;globalThis.__seite = ausHydration(document.getElementById('dv-web-page-hydration-data').textContent);`,
+  `${['namenAus', 'zugaengeAus', 'seiteAusKopf', 'folgeAusEintrag', 'folgenAusHydration', 'ausHydration'].map(schneide).join('\n')}\n;globalThis.__seite = ausHydration(document.getElementById('dv-web-page-hydration-data').textContent);`,
   sandkasten,
   { filename: 'amazon-leser.js (Auszug)' },
 )

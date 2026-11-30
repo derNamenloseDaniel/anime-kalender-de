@@ -161,16 +161,20 @@
     const koepfe = { ...(oben.detail?.detail ?? {}), ...(oben.detail?.headerDetail ?? {}) }
     const kopf = koepfe[kennung] ?? Object.values(oben.detail?.headerDetail ?? {})[0] ?? Object.values(koepfe).find((x) => x?.audioTracks?.length)
     if (!kopf) return null
+    return { ...seiteAusKopf(kennung, koepfe, kopf, oben), folgen: folgenAusHydration(unten) }
+  }
 
-    /*
-      **Die Zugänge stehen am Aktionsblock der Seite.** `benefitId` taucht im
-      ganzen Block auf, auch in Empfehlungsleisten fremder Titel.
-    */
-    const zugaengeAus = (o) => [
-      ...new Set([...JSON.stringify(o ?? {}).matchAll(/"benefitId":"([^"]+)"/g)].map((m) => m[1])),
-    ]
+  /**
+   * **Die Zugänge stehen am Aktionsblock der Seite.** `benefitId` taucht im
+   * ganzen Block auf, auch in Empfehlungsleisten fremder Titel.
+   */
+  function zugaengeAus(o) {
+    return [...new Set([...JSON.stringify(o ?? {}).matchAll(/"benefitId":"([^"]+)"/g)].map((m) => m[1]))]
+  }
 
-    const seite = {
+  /** Die Seite ohne Folgen: Kopf, Zugänge, Staffeln. */
+  function seiteAusKopf(kennung, koepfe, kopf, oben) {
+    return {
       kennung,
       /*
         **Die gti der Seite** (`catalogId` im eigenen Kopf, 17.09.2026). Der Bau stellt einen
@@ -218,40 +222,48 @@
         link: s.seasonLink ?? null,
       })),
     }
+  }
 
+  /** Die Folgen aus dem unteren Teil des Blocks. */
+  function folgenAusHydration(unten) {
     const folgen = []
     for (const [asin, e] of Object.entries(unten?.detail?.detail ?? {})) {
       /* Der Eintrag der Staffel selbst steht mit drin — er ist keine Folge. */
       if (e?.titleType !== 'episode' || !Number.isFinite(e.episodeNumber)) continue
-      /*
-        **Ob die Folge hier abrufbar ist, steht im Aktionsblock.** Bei „In deiner
-        Region nicht mehr auf Prime Video verfügbar" trägt `primaryActions` nur
-        eine MESSAGE, und die `audioTracks` sind leer — das heißt „hier nicht",
-        nicht „ohne deutsche Fassung" (ZEXAL, 25.08.2026).
-      */
-      const aktion = unten?.action?.btf?.[asin]
-      const arten = (aktion?.primaryActions ?? []).map((a) => a?.actionType)
-      const meldung = (aktion?.primaryActions ?? []).map((a) => a?.payload?.message?.message?.string ?? '').find(Boolean)
-      const gesperrt = arten.length > 0 && arten.every((a) => a === 'MESSAGE')
-      folgen.push({
-        nummer: e.episodeNumber,
-        kennung: asin,
-        titel: e.title ?? null,
-        beschreibung: e.synopsis ?? null,
-        sprachen: namenAus(e.audioTracks ?? []),
-        untertitel: Array.isArray(e.subtitles) ? e.subtitles : [],
-        dauerSek: Number.isFinite(e.duration) ? e.duration : null,
-        laufzeit: e.runtime || null,
-        erschienen: e.releaseDate ?? null,
-        jahr: Number.isFinite(e.releaseYear) ? e.releaseYear : null,
-        fsk: unten?.metadata?.[asin]?.maturityRating?.displayText ?? null,
-        bild: e.images?.covershot ?? null,
-        zugaenge: zugaengeAus(aktion),
-        verfuegbar: !gesperrt,
-        hinweis: gesperrt ? (meldung ?? null) : null,
-      })
+      folgen.push(folgeAusEintrag(asin, e, unten))
     }
-    return { ...seite, folgen }
+    return folgen
+  }
+
+  /** Eine Folge samt Verfügbarkeit aus ihrem Eintrag. */
+  function folgeAusEintrag(asin, e, unten) {
+    /*
+      **Ob die Folge hier abrufbar ist, steht im Aktionsblock.** Bei „In deiner
+      Region nicht mehr auf Prime Video verfügbar" trägt `primaryActions` nur
+      eine MESSAGE, und die `audioTracks` sind leer — das heißt „hier nicht",
+      nicht „ohne deutsche Fassung" (ZEXAL, 25.08.2026).
+    */
+    const aktion = unten?.action?.btf?.[asin]
+    const arten = (aktion?.primaryActions ?? []).map((a) => a?.actionType)
+    const meldung = (aktion?.primaryActions ?? []).map((a) => a?.payload?.message?.message?.string ?? '').find(Boolean)
+    const gesperrt = arten.length > 0 && arten.every((a) => a === 'MESSAGE')
+    return {
+      nummer: e.episodeNumber,
+      kennung: asin,
+      titel: e.title ?? null,
+      beschreibung: e.synopsis ?? null,
+      sprachen: namenAus(e.audioTracks ?? []),
+      untertitel: Array.isArray(e.subtitles) ? e.subtitles : [],
+      dauerSek: Number.isFinite(e.duration) ? e.duration : null,
+      laufzeit: e.runtime || null,
+      erschienen: e.releaseDate ?? null,
+      jahr: Number.isFinite(e.releaseYear) ? e.releaseYear : null,
+      fsk: unten?.metadata?.[asin]?.maturityRating?.displayText ?? null,
+      bild: e.images?.covershot ?? null,
+      zugaenge: zugaengeAus(aktion),
+      verfuegbar: !gesperrt,
+      hinweis: gesperrt ? (meldung ?? null) : null,
+    }
   }
 
   /**

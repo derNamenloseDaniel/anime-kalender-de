@@ -94,8 +94,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * `seitenHtml()`** — nie `innerHTML` direkt.
    */
   const HTML_FRIST_MS = 2000
-  /* „N Staffel(n)" als Anzahl: Zahl und Wort auf einer Zeile, keine Zahl dahinter (siehe `seitenLage`). */
-  const STAFFEL_ANZAHL = /(\d+)[  ]*Staffeln?\b(?![  ]*\d)/
   let htmlZwischenspeicher = null
   let htmlGelesenAm = 0
   /**
@@ -205,105 +203,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     const html = seitenHtml()
     if (lage && lageZu === htmlGelesenAm) return lage
     const sichtbar = document.body?.innerText ?? ''
-    const text = `${sichtbar} ${html}`
-    lage = {
-      /** Amazons Satz auf einer Suche ohne Treffer — gelesen in `suchTreffer()`. */
-      keineErgebnisse: /keine\s+ergebnisse|no\s+results\s+for/i.test(sichtbar),
-      fehlerseite: /keine funktionsf(?:ä|ae)hige Seite|Suchen Sie etwas?/i.test(text),
-      regionWeg: /In deiner Region nicht mehr auf Prime Video verf(?:ü|ue)gbar/i.test(text),
-      /**
-       * Amazons dritter Satz für dasselbe Nein — und der einzige, den Filme
-       * bekommen.
-       *
-       * „Dieses Video ist derzeit nicht verfügbar." steht dort, wo sonst der
-       * Abspiel-Knopf sitzt. Belegt am 25.08.2026 an „Onigamiden — Legend of
-       * the Millennium Dragon" (Daniel, mit Bild): ein Film, also ohne
-       * Folgenliste und ohne „Folgen"-Reiter. Der Knopf schickte ihn deshalb
-       * zur „anderen Fassung im Auswahlfeld" — eine, die es bei einem Film
-       * nicht gibt: „kann nicht melden, dass dieses video nicht verfügbar ist".
-       *
-       * Das „derzeit" ändert nichts am Befund: Was heute nicht läuft, ist
-       * heute kein Angebot. Es wird als `weg` gemeldet, wie jedes andere Nein
-       * auch, und ein späterer Lauf darf es zurücknehmen.
-       */
-      nichtAbrufbar: /Dieses Video ist derzeit nicht verf(?:ü|ue)gbar/i.test(text),
-      stoerung: /Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten/i.test(text),
-      hatFolgenReiter: /(^|>)\s*Folgen\s*(<|$)/m.test(sichtbar),
-      /**
-       * Wie viele Staffeln diese Serie führt — aus dem **sichtbaren** Text.
-       *
-       * Bis zum 25.08.2026 suchte `staffelZahl()` `(\\d+)\\s*Staffeln` im ganzen
-       * Quelltext. Der ist 1,6 MB groß und voller Empfehlungskacheln, und die
-       * erste Fundstelle ist dort fast nie die richtige — dieselbe Falle, die
-       * `seitenTitel()` am 24.08. eine fremde Serie lesen ließ.
-       *
-       * Bei „Gurren Lagann" kam beides zusammen: Der Kopf schreibt „1 Staffel"
-       * im **Singular**, die Regex verlangte den Plural und suchte weiter — bis
-       * sie irgendwo „20 Staffeln" fand. Die Übersicht zeigte daraufhin „3/20"
-       * für eine Serie mit einer Staffel (Daniel, 25.08.2026, mit Bild).
-       *
-       * Der sichtbare Text ist um ein Vielfaches kleiner, und der Kopf steht
-       * darin vor allen Kacheln. Findet sich nichts, gilt eine Staffel — die
-       * Annahme, mit der jede Seite ohne Auswahlfeld richtig liegt.
-       *
-       * **Zahl und Wort auf derselben Zeile, und keine Zahl dahinter.** Bei
-       * „Grisaia Phantom Trigger" steht das Altersfeld „18" als letzte Zeile
-       * vor der Überschrift „Staffel 1"; `\s*` lief über den Zeilenumbruch und
-       * las „18 Staffel" — die Erweiterung verlangte „weiter mit Staffel 2" für
-       * eine Serie mit einer Staffel (Daniel, 19.09.2026, Diagnosebericht:
-       * `staffelZahl: 18`). „Staffel 1" ist eine Überschrift, keine Anzahl.
-       */
-      staffelZahl:
-        Number(STAFFEL_ANZAHL.exec(sichtbar)?.[1]) ||
-        // Rückfall auf den Quelltext, solange die Seite noch nichts gerendert
-        // hat. Der Singular gehört dabei dazu: Ohne ihn übersprang die Suche
-        // „1 Staffel" im Kopf und lief bis zur nächsten Empfehlungskachel.
-        Number(STAFFEL_ANZAHL.exec(html)?.[1]) ||
-        1,
-      /**
-       * Welche **einzelnen Folgen** den Regionshinweis in ihrer Kachel tragen.
-       *
-       * Daniel am 25.08.2026 zu „Mahouka" Staffel 2, zweimal: „folge 1 und 2
-       * sind in deiner region nicht mehr verfügbar, aber alle anderen folgen
-       * der staffel sind doch verfügbar" — und dann: „kann ich trotzdem nicht
-       * melden, dass die ersten 2 nicht in region sind, die anderen 11 schon".
-       *
-       * Die Staffel als Ganzes ist abrufbar, ein `weg` wäre also falsch. Die
-       * Auskunft geht deshalb als **Notiz** mit: Sie geht nicht verloren, und
-       * sie behauptet nichts, was der Datensatz nicht abbilden kann.
-       *
-       * Gesucht wird über die Baumstruktur, nicht über einen Abstand in
-       * Zeichen: Vom Element mit dem Satz aus aufwärts, bis ein Vorfahre eine
-       * Folgenüberschrift der Form „N. Titel" trägt. Ein Ausschnitt fester
-       * Länge hinge davon ab, wie lang die Beschreibung daneben gerade ist —
-       * genau die Sorte Zufall mit Frist, an der die Folgenerkennung schon
-       * einmal gescheitert ist (siehe CLAUDE.md).
-       */
-      regionFolgen: regionFolgenAusDom(),
-      /**
-       * Wie viele Folgen die Seite über der Liste **anzeigt** — „13 Folgen".
-       *
-       * Das ist die einzige Angabe zur gewählten Staffel, die ein Dropdown-
-       * Wechsel wirklich aktualisiert: Sie wird gerendert, während die
-       * JSON-Fracht im Skriptblock stehen bleibt (CLAUDE.md, „Der Quelltext
-       * veraltet beim Staffelwechsel").
-       *
-       * Damit ist sie der Prüfstein für alles, was aus dem Quelltext kommt.
-       * Widersprechen sich beide, hat die Seite recht — Daniel am 25.08.2026
-       * an „Solar Impulse": Wechsel von Staffel 7 auf 8, die Seite schreibt
-       * „1 Folge", der Knopf sagte „3 von 26".
-       */
-      folgenLautSeite: folgenAusText(sichtbar),
-      /**
-       * Nennt die Seite eine **Laufzeit** — „1 Std. 26 Min." oder „97 Min."?
-       *
-       * Zusammen mit dem fehlenden „Folgen"-Reiter ist das der Film (siehe
-       * `istFilmSeite()`). Der Wert entsteht hier, weil `body.innerText` ein
-       * Neuberechnen des Layouts erzwingt und deshalb nur an dieser einen
-       * Stelle gelesen wird.
-       */
-      hatLaufzeit: /\d+\s*Std\.\s*\d+\s*Min\.|\b\d{2,3}\s*Min\.\B/.test(sichtbar),
-    }
+    lage = globalThis.akPrimeSeitenLage(sichtbar, html, regionFolgenAusDom(), folgenAusText(sichtbar))
     lageZu = htmlGelesenAm
     return lage
   }
@@ -1095,46 +995,80 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     console.log('[Anime-Kalender] Ruhemodus ' + (an ? 'an' : 'aus') + ' — Hintergrund steht still.')
   })
 
-  function bericht() {
-    const sicher = (f) => {
-      try {
-        return f()
-      } catch (e) {
-        return /before initialization/.test(e?.message) ? 'noch nicht angelegt: die Seite wartet auf eine Titel-Kennung' : `FEHLER: ${e?.message ?? e}`
-      }
+  /** Ein Abschnitt des Berichts darf scheitern, ohne den Rest zu verlieren; der Fehler steht dann im Bericht. */
+  function berichtSicher(f) {
+    try {
+      return f()
+    } catch (e) {
+      return /before initialization/.test(e?.message) ? 'noch nicht angelegt: die Seite wartet auf eine Titel-Kennung' : `FEHLER: ${e?.message ?? e}`
     }
+  }
+
+  /* Warum der Kasten fehlt: Player oder fremde Seite? Auf der Prime-Startseite war er am 26.09.2026 unsichtbar. */
+  function berichtSichtbarkeit() {
+    return {
+      imPlayer: imPlayer(),
+      seiteGehtUnsAn: seiteGehtUnsAn(),
+      fensterHoehe: window.innerHeight,
+      container: [...document.querySelectorAll('.webPlayerSDKContainer, [data-testid="player-container"]')].map((e) => ({
+        klasse: String(e.className).slice(0, 80),
+        hoehe: e.offsetHeight,
+      })),
+      videos: [...document.querySelectorAll('video')].map((v) => ({
+        stumm: v.muted,
+        lautstaerke: v.volume,
+        bereit: v.readyState,
+        hoehe: v.offsetHeight,
+        imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
+      })),
+    }
+  }
+
+  function berichtZustand() {
+    const sicher = berichtSicher
+    return {
+      id: sicher(() => id),
+      listenId: sicher(() => listenId),
+      eintrag: sicher(() => (eintrag ? { titel: eintrag.titel, ausSuche: Boolean(eintrag.ausSuche) } : null)),
+      letzteKennung: sicher(() => letzteKennung),
+      staffelKennung: sicher(() => staffelKennung()),
+      staffelNummer: sicher(() => staffelNummer()),
+      /* Damit der nächste Bericht zeigt, welche der drei Quellen geantwortet hat. */
+      staffelAusAdresse: sicher(() => staffelAusAdresse()),
+      staffelAusSeite: sicher(() => staffelAusSeite()),
+      gemeldeteStaffelNummer: sicher(() => gemeldeteStaffelNummer ?? null),
+      gabStaffelwechsel: sicher(() => gabStaffelwechsel),
+      letzteZahl: sicher(() => letzteZahl),
+      letzterStand: sicher(() => letzterStand),
+      letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
+      wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
+      langsam: sicher(() => langsam),
+      taktMs: sicher(() => taktMs),
+      taktMax: sicher(() => taktMax),
+      takte: sicher(() => takte),
+    }
+  }
+
+  function berichtZaehlstand() {
+    return {
+      gesamt: gesehen?.gesamt ?? null,
+      fuerAdresse: gesehen?.fuerAdresse ?? null,
+      nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
+      jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
+      /* Ohne `abschnitte` war der Bericht vom 30.08.2026 nicht auswertbar: `istVollstaendig()` zählt dort allein `offen`. */
+      abschnitte: gesehen?.abschnitte ?? null,
+    }
+  }
+
+  function bericht() {
+    const sicher = berichtSicher
     return {
       erwartungsLage: erwartungsLage(),
+      sichtbarkeit: sicher(berichtSichtbarkeit),
       /*
-        **Warum der Kasten fehlt: Player oder fremde Seite?** Auf der Prime-Startseite war er am
-        26.09.2026 unsichtbar, und von außen ließ sich nicht sagen, welche der beiden Bedingungen
-        in `taktSchritt()` griff — nur angemeldet zeigt die Startseite einen Trailer.
+        Was der Knopf sagt — und was die Sperren dazu beitragen. Am 02.09.2026 stand dort „✓ alles gemeldet",
+        während die Checkliste „offen" zeigte; von außen war nicht zu sehen, welche Bedingung greift.
       */
-      sichtbarkeit: sicher(() => ({
-        imPlayer: imPlayer(),
-        seiteGehtUnsAn: seiteGehtUnsAn(),
-        fensterHoehe: window.innerHeight,
-        container: [...document.querySelectorAll('.webPlayerSDKContainer, [data-testid="player-container"]')].map((e) => ({
-          klasse: String(e.className).slice(0, 80),
-          hoehe: e.offsetHeight,
-        })),
-        videos: [...document.querySelectorAll('video')].map((v) => ({
-          stumm: v.muted,
-          lautstaerke: v.volume,
-          bereit: v.readyState,
-          hoehe: v.offsetHeight,
-          imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
-        })),
-      })),
-      /**
-       * **Was der Knopf sagt — und was die Sperren dazu beitragen.**
-       *
-       * Am 02.09.2026 stand dort „✓ alles gemeldet", während die Checkliste
-       * daneben „offen" zeigte; drei gefixte Sperrzweige später sagte er es
-       * immer noch. Von außen war nicht zu sehen, welche Bedingung greift —
-       * vier Runden Raten haben das nicht geklärt, eine Ausgabe hätte es
-       * getan.
-       */
       knopfLage: sicher(() => ({
         text: knopf?.textContent ?? null,
         gesperrt: Boolean(knopf?.disabled),
@@ -1146,10 +1080,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         lokalAbgehakt: Object.keys(erledigt[listenId]?.staffeln ?? {}),
         fertigLaut: fertig(listenId),
       })),
-      /*
-        Alle gtis im Quelltext der Seite — für die Frage, ob JustWatchs gti dort
-        irgendwo steht, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear).
-      */
+      /* Alle gtis im Quelltext der Seite: steht JustWatchs gti irgendwo, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear)? */
       gtisImQuelltext: sicher(() => [
         ...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? []),
       ].slice(0, 80)),
@@ -1158,49 +1089,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       /* Der Durchgang und wie der letzte endete — die Spur überlebt den Seitenwechsel. */
       durchgang: sicher(() => ({ lauf: primeLaufLesen(), ende: primeLaufEndeLesen() })),
       adresse: location.href,
-      zustand: {
-        id: sicher(() => id),
-        listenId: sicher(() => listenId),
-        eintrag: sicher(() => (eintrag ? { titel: eintrag.titel, ausSuche: Boolean(eintrag.ausSuche) } : null)),
-        letzteKennung: sicher(() => letzteKennung),
-        staffelKennung: sicher(() => staffelKennung()),
-        staffelNummer: sicher(() => staffelNummer()),
-        /* Damit der nächste Bericht zeigt, welche der drei Quellen geantwortet hat. */
-        staffelAusAdresse: sicher(() => staffelAusAdresse()),
-        staffelAusSeite: sicher(() => staffelAusSeite()),
-        gemeldeteStaffelNummer: sicher(() => gemeldeteStaffelNummer ?? null),
-        gabStaffelwechsel: sicher(() => gabStaffelwechsel),
-        letzteZahl: sicher(() => letzteZahl),
-        letzterStand: sicher(() => letzterStand),
-        letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
-        wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
-        langsam: sicher(() => langsam),
-        taktMs: sicher(() => taktMs),
-        taktMax: sicher(() => taktMax),
-        takte: sicher(() => takte),
-      },
-      zaehlstand: sicher(() => ({
-        gesamt: gesehen?.gesamt ?? null,
-        fuerAdresse: gesehen?.fuerAdresse ?? null,
-        nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
-        jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
-        /*
-          **Ohne dieses Feld war der Bericht vom 30.08.2026 nicht auswertbar.**
-
-          Der Knopf stand auf „10 von 10 Folgen gelesen — 0 fehlen noch" und
-          gab nicht frei. Warum, entscheidet `istVollstaendig()`: Sind
-          Abschnitte bekannt, zählt allein `abschnitte.offen`, und die Zahl der
-          Folgen daneben sagt gar nichts mehr. Genau die stand im Bericht — die
-          entscheidende nicht.
-        */
-        abschnitte: gesehen?.abschnitte ?? null,
-      })),
-      /*
-        Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt —
-        und genau da lag der Knopf am 27.08.2026 falsch: Auf der Filmseite von
-        „Halo: Legends" bot er „keine Folgen für diese Staffel" an, obwohl
-         das hätte verhindern müssen.
-      */
+      zustand: berichtZustand(),
+      zaehlstand: sicher(berichtZaehlstand),
+      /* Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt (Halo: Legends, 27.08.2026). */
       lage: sicher(() => seitenLage()),
       istFilmSeite: sicher(() => istFilmSeite()),
       quelltextVeraltet: sicher(() => quelltextVeraltet()),
@@ -1209,11 +1100,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         folgenImDom: document.querySelectorAll('[data-testid="episode-list-item"], li[data-automation-id^="ep-"]').length,
         knopfText: document.querySelector('.ak-amazon-knopf')?.textContent ?? null,
       })),
-      /*
-        Was sonst noch das Verhalten erklärt: die Größe der Listen, der
-        laufende Suchauftrag, die Zugangsart. Alles knapp gehalten — der
-        Bericht soll gelesen werden, nicht gescrollt.
-      */
+      /* Was sonst das Verhalten erklärt: Größe der Listen, laufender Suchauftrag, Zugangsart — knapp, der Bericht soll gelesen werden. */
       umfeld: sicher(() => ({
         eintraegeInListe: Object.keys(liste ?? {}).length,
         erledigteEintraege: Object.keys(erledigt ?? {}).length,
@@ -1645,26 +1532,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      * und trägt den Serientitel ohne Staffelzusatz.
      */
     /**
-     * Das Auswahlfeld der Staffeln — die verlässlichste Stelle.
-     *
-     * Gemessen am 23.08.2026 an „Oshi no Ko" Staffel 3: `og:title`,
-     * `twitter:title` und `<h1>` sind **alle leer**, `document.title` trägt
-     * „Amazon.de: Season 3 ansehen | Prime Video". Der Serientitel steht
-     * einzig im Auswahlfeld:
-     *
-     *     <span class="_36qUej">[Oshi No Ko] - [Mein*Star] - Staffel 1</span>
-     *
-     * Die Klasse ist generiert und beim nächsten Amazon-Deploy eine andere —
-     * gesucht wird deshalb nach dem **Textmuster**, nicht nach dem Element.
-     *
-     * **Nur der Teil vor „ - Staffel N" wird genommen, nie die Nummer.** Im
-     * Auswahlfeld stand „Season 3", im Quelltext fand sich trotzdem
-     * „… - Staffel 1" (Daniel, 23.08.2026, mit Bild): Der Quelltext führt alle
-     * Einträge, nicht nur den gewählten. Der Serientitel ist bei allen
-     * derselbe und deshalb brauchbar; die Staffelnummer kommt ausschließlich
-     * aus dem Verweis-Parameter.
-     */
-    /**
      * **Die Reihenfolge ist seit dem 24.08.2026 umgekehrt** — und das aus einem
      * Fehler heraus, der teuer hätte werden können.
      *
@@ -1703,50 +1570,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       }
     }
 
-    /**
-     * **Erst den Anker suchen, dann rückwärts lesen — nicht umgekehrt.**
-     *
-     * Hier stand `([^<>"]{3,120}?)\s+[-–—]\s+(?:Staffel|Season)\s+\d+`, und
-     * dieses Muster war mit Abstand der teuerste Posten der ganzen Erweiterung:
-     * **81,4 ms je Durchlauf**, gemessen am 25.08.2026 über einen Quelltext von
-     * knapp einer Million Zeichen — dreißigmal mehr als alle anderen Muster
-     * zusammen.
-     *
-     * Der Grund ist nicht die Länge des Quelltextes, sondern das **faule
-     * Zählquantiv**: An jeder der rund einer Million Startstellen probiert der
-     * Regex-Motor die Längen 3, 4, 5 … durch, bis die Zeichenklasse abbricht.
-     * Ohne Tags im Text sind es sogar 119 ms — die Zahl hängt also nicht an der
-     * Füllmasse, sondern am Rückzugsverhalten.
-     *
-     * Und der Rückfall ist kein Sonderfall: Er greift, sobald `og:title`,
-     * `twitter:title` und `<h1>` **alle** leer sind — genau so sah „Oshi no Ko"
-     * Staffel 3 aus (23.08.2026). Dort ruft ein Takt `seitenTitel()` bis zu
-     * fünfmal auf; fünfmal 81 ms sind 400 ms in einem 500-ms-Takt. Das deckt
-     * sich mit der Messung in Daniels Sitzung: `taktMax: 417 ms`.
-     *
-     * Jetzt sucht ein billiges Muster den **Anker** („– Staffel 3"), und der
-     * Titel wird aus den 120 Zeichen davor gelesen. Der Motor hat damit
-     * höchstens so viele Startstellen wie es Trennzeichen gibt, statt einer je
-     * Zeichen.
-     */
-    const anker = /\s+[-–—]\s+(?:Staffel|Season)\s+\d+/i.exec(seitenHtml())
-    if (anker) {
-      const davor = seitenHtml().slice(Math.max(0, anker.index - 120), anker.index)
-      const ausAuswahl = /([^<>"]{3,120})$/.exec(davor)?.[1]
-      if (ausAuswahl) {
-        const sauber = saeubern(ausAuswahl)
-        if (sauber) return sauber
-      }
-    }
+    const ausAuswahl = globalThis.akPrimeTitelAusAuswahlfeld(seitenHtml(), saeubern)
+    if (ausAuswahl) return ausAuswahl
 
-    const html = seitenHtml()
-    // Amazons eigener Titel für diese Seite — dasselbe Feld, das die
-    // Freigabehinweise und die Besetzung trägt.
-    const ausDaten = /"pageTitle"\\*"?\s*:\s*\\*"([^"\\]{3,120})/.exec(html)?.[1]
-    if (ausDaten) {
-      const sauber = saeubern(ausDaten)
-      if (sauber) return sauber
-    }
+    const ausDaten = globalThis.akPrimeTitelAusPageTitle(seitenHtml(), saeubern)
+    if (ausDaten) return ausDaten
 
     return saeubern(document.title ?? '')
   }
@@ -2395,404 +2223,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
   }
 
-  /** Titel auf ihren Kern bringen — dieselbe Kürzung wie bei Crunchyroll. */
-  const titelKern = (t) =>
-    (t ?? '')
-      .toLowerCase()
-      .replace(/ß/g, 'ss')
-      .normalize('NFKD')
-      .replace(/\b(staffel|season|vol\.?|volume|teil|part)\s*\d+\b/g, '')
-      .replace(/[^a-z0-9]/g, '')
-
-  /**
-   * **Prime zählt Teile, wo unser Bestand keinen Teil kennt.**
-   *
-   * Gemessen am 28.08.2026 an „Code Geass: Akito the Exiled — The Wyvern
-   * Arrives". Die Karte auf Platz 1 der Trefferliste ist der richtige Titel,
-   * der Kasten sagte trotzdem „2 Treffer gelesen, keiner passt":
-   *
-   *     Auftrag  codegeassakitotheexiled thewyvernarrives
-   *     Karte    codegeassakitotheexiled1thewyvernarrivesova
-   *
-   * Zwei Abweichungen, beide von Prime hinzugefügt: die **Teilnummer** mitten
-   * im Titel und das **Typ-Kürzel** am Ende. `titelKern` streicht „Teil 1" und
-   * „Part 1", aber eine nackte Ziffer war nie vorgesehen — und weil sie in der
-   * Mitte steht, greift auch der Rückfall über `includes` nicht.
-   *
-   * **Beide Regeln sind eng gefasst, und das mit Absicht.** Die Ziffer wird nur
-   * einstellig und nur als eigenes Wort entfernt: „Mob Psycho 100" und
-   * „Ranking of Kings" behalten ihre Zahlen, „Golden Kamuy 2" ebenfalls — dort
-   * ist die Zahl die Staffel, und die trennt `staffelImTitel()` weiterhin. Das
-   * Kürzel fällt nur am **Ende**; mittendrin trennt es Ausgaben voneinander
-   * (siehe CLAUDE.md, „Wolf’s Rain OVA" gegen die Serie).
-   */
-  const titelKernLocker = (t) =>
-    titelKern(
-      (t ?? '')
-        .toLowerCase()
-        .replace(/\s*[-–—:]\s*(ova|ona|oad|tv|movie|film)\s*$/i, ' ')
-        .replace(/[[(]\s*(ova|ona|oad|tv)\s*[\])]\s*$/i, ' ')
-        .replace(/\b\d\b/g, ' '),
-    )
-
-  /**
-   * **Ein eingeschobener Reihenname macht aus demselben Titel keinen anderen.**
-   *
-   * Daniel am 28.08.2026 an „Arpeggio of Blue Steel - Cadenza": Die einzige
-   * Karte der Trefferliste heißt bei Prime „Arpeggio of Blue Steel - **Ars
-   * Nova** - Cadenza" — derselbe Film, mit dem Reihennamen dazwischen. Unser
-   * eigener Bestand führt ihn übrigens auch, im japanischen Titel („Aoki
-   * Hagane no Arpeggio: Ars Nova - Cadenza"); nur der deutsche lässt ihn weg.
-   *
-   * Ein Zusatz **am Rand** fangen `ohneBeiwerk` und der `includes`-Rückfall
-   * längst ab. Steht er in der **Mitte**, greift keiner von beiden: Die
-   * Zeichenkette ist an dieser Stelle aufgetrennt.
-   *
-   * Verglichen wird deshalb wortweise. Die Wörter des Auftrags müssen alle in
-   * der Karte vorkommen, **in derselben Reihenfolge** — dazwischen darf stehen,
-   * was will.
-   *
-   * **Zwei Riegel halten das eng**, denn sonst würde „Attack on Titan" auf
-   * „Attack on Titan: Final Season" passen:
-   *
-   * - Höchstens zwei zusätzliche Wörter. Ein Titel, dem drei Wörter fehlen, ist
-   *   ein anderer Titel.
-   * - Keines davon darf eine Fortsetzung ankündigen. `staffelImTitel()` erkennt
-   *   nur nummerierte Staffeln; „Final Season", „The Movie" und „Chapter"
-   *   tragen keine Zahl und kämen sonst durch.
-   */
-  /*
-    **Was eine Fortsetzung ankündigt — und was nur Satzbau ist.**
-
-    `the`, `ova`, `ona` und `oad` standen hier bis 3.83 mit drin und haben
-    „Code Geass: Akito the Exiled 4 — From the Memories of Hatred — OVA"
-    blockiert. Ein Artikel kündigt keine Fortsetzung an,
-    und ein Formatkürzel am Ende schneidet `titelKernLocker` ohnehin weg.
-
-    `movie`, `film` und `special` bleiben: Sie trennen ein eigenes Werk von der
-    Serie („Jujutsu Kaisen" gegen „Jujutsu Kaisen The Movie"), und genau das ist
-    ein Unterschied, der zählt.
-  */
-  const REIHENFOLGE_SPERRE =
-    /^(final|last|first|second|third|next|new|season|staffel|movie|film|part|teil|cour|chapter|kapitel|special|recap|origin|beginning|end|ending|zero|remake|reboot)$/i
-  /**
-   * **Gattungswörter sagen nichts über das Werk.**
-   *
-   * Daniel am 31.08.2026: „remove special characters from matching, just match
-   * with words. instead of 'One Piece Film: Strong World' -> 'One Piece Strong
-   * World'. remove generics and special characters."
-   *
-   * Sonderzeichen fielen schon vorher weg — der Split trennt an allem, was kein
-   * Buchstabe und keine Ziffer ist. Die Gattungswörter blieben und haben den
-   * Vergleich gekippt: Unser Titel führt „Film", Prime schreibt „One Piece –
-   * Strong World", und schon zählte der Auftrag ein Wort mehr als die Karte.
-   *
-   * **Film und Serie trennt trotzdem niemand mehr über den Titel** — das macht
-   * `typPasst()` über Amazons `data-card-entity-type`. Ein Datenfeld schlägt ein
-   * Textmuster, hier wie überall in diesem Projekt.
-   */
-  /*
-    **Gemessen am eigenen Bestand, nicht ausgedacht.**
-
-    Ausgezählt wurden am 31.08.2026 alle Titelzusätze hinter dem letzten
-    Doppelpunkt oder Gedankenstrich:
-
-        40× the movie      18× the animation     17× der film
-         7× the series      5× die serie          5× episoden
-
-    „The Animation" ist der Fall, an dem es auffiel: Unser Titel lautet
-    „Phantasy Star Online 2: The Animation", Prime schreibt „Phantasy Star
-    Online 2".
-
-    **Die Artikel gehören dazu.** Ohne sie bliebe „the" stehen, und der Auftrag
-    hätte immer noch ein Wort mehr als die Karte — der Treffer fiele durch
-    dieselbe Längenprüfung wie vorher. `FUELLWORT` führt sie ohnehin; hier
-    fallen sie eine Stufe früher weg.
-  */
-  const GATTUNG = new Set([
-    'film', 'movie', 'serie', 'series', 'anime', 'animation', 'staffel', 'season',
-    'komplett', 'komplette', 'complete', 'gesamtausgabe', 'edition',
-    'episoden', 'folgen',
-    /* Artikel und Bindewörter — sie benennen nichts. */
-    'the', 'der', 'die', 'das', 'des', 'dem', 'den', 'und', 'and',
-  ])
-  const titelWorte = (t) =>
-    (t ?? '')
-      .toLowerCase()
-      .replace(/\b(staffel|season|vol\.?|volume|teil|part)\s*\d+\b/g, ' ')
-      .split(/[^a-z0-9]+/)
-      .filter((w) => w.length > 2 && !GATTUNG.has(w))
-  /*
-    **Nicht jedes fremde Wort unterscheidet.** „Code Geass: Akito the Exiled —
-    Memories of Hatred" gegen die Prime-Karte „… Akito the Exiled 4 — From the
-    Memories of Hatred — OVA": drei Zusatzwörter, und damit
-    über der Grenze — obwohl nur eines davon etwas aussagt.
-
-        from   ein Wort des Satzbaus
-        the    Füllwort, steht im Auftrag schon einmal
-        ova    Typ-Kürzel am Ende, das `titelKernLocker` längst wegschneidet
-
-    Gezählt werden deshalb nur Wörter, die eine Sache benennen. Die Grenze von
-    zwei bleibt, sie misst jetzt nur das Richtige.
-  */
-  const FUELLWORT = new Set([
-    'the', 'and', 'for', 'from', 'with', 'der', 'die', 'das', 'des', 'dem', 'den',
-    'und', 'von', 'vom', 'zum', 'zur', 'ein', 'eine', 'einen', 'einer',
-  ])
-  const TYP_KUERZEL = new Set([
-    'ova', 'ona', 'oad', 'omu', 'uncut', 'edition',
-  ])
-  const wortFolgePasst = (auftrag, karte) => {
-    const a = titelWorte(auftrag)
-    const k = titelWorte(karte)
-    if (!a.length || k.length < a.length) return false
-    /* Die Auftragswörter der Reihe nach in der Karte suchen. */
-    let n = 0
-    const zusatz = []
-    for (const wort of k) {
-      if (n < a.length && wort === a[n]) n++
-      else zusatz.push(wort)
-    }
-    if (n !== a.length) return false
-    /*
-      Ein Fortsetzungswort sperrt weiterhin sofort, auch als Füllwort-Nachbar —
-      sonst käme „Attack on Titan" auf „Attack on Titan: Final Season" durch.
-    */
-    if (zusatz.some((w) => REIHENFOLGE_SPERRE.test(w))) return false
-    if (zusatz.some((w) => /^\d+$/.test(w))) return false
-    const benennend = zusatz.filter((w) => !FUELLWORT.has(w) && !TYP_KUERZEL.has(w))
-    return benennend.length <= 2
-  }
-
-  /**
-   * **Welche Staffel meint dieser Titel?**
-   *
-   * `titelKern()` wirft die Staffelangabe weg — richtig, wenn es darum geht,
-   * denselben Stoff wiederzuerkennen, und falsch, wenn es darum geht, die
-   * richtige Staffel zu treffen. Bei Prime ist jede Staffel ein eigener
-   * Eintrag mit eigener Kennung: „Call of the Night" (Staffel 1, aniverse,
-   * deutsch) und „Call of the Night (OmU)" (zwei Staffeln, ADN, nur
-   * untertitelt) sind zwei Seiten mit zwei ASINs.
-   *
-   * Ohne diese Unterscheidung meldete die Erweiterung am 27.08.2026 für
-   * „Call of the Night: Season 2" die dreizehn deutschen Folgen der ersten
-   * Staffel — auf einer Seite, die Staffel 2 gar nicht führt (Daniel, mit
-   * drei Bildern).
-   *
-   * Ohne Angabe gilt Staffel 1: Ein Titel ohne Nummer meint die erste.
-   */
-  const staffelImTitel = (t) => {
-    const s = (t ?? '').toLowerCase()
-    /*
-      **Anbieter schreiben Staffeln auf ein halbes Dutzend Arten.**
-
-      „Staffel 2" und „Season 2" waren der einfache Fall. Daneben stehen im
-      Bestand: „Golden Kamuy 2" (nackte Zahl), „Food Wars! The Second Plate"
-      (ausgeschriebenes Zahlwort mit eigenem Substantiv), „2nd Season". Alle
-      drei galten als Staffel 1 — und damit meldete die Erweiterung am
-      27.08.2026 die erste Staffel für einen Auftrag, der die zweite meinte.
-
-      Die nackte Zahl bleibt bewusst auf 2 bis 9 beschränkt: „Fate/Zero" und
-      „Ranking of Kings" enden auch auf Ziffern, und eine dreistellige Zahl war
-      noch nie eine Staffel.
-    */
-    const WORTE = { second: 2, zweite: 2, third: 3, dritte: 3, fourth: 4, vierte: 4, fifth: 5 }
-    const treffer =
-      /\b(?:staffel|season|teil|part|cour|plate)\s*(\d+)\b/.exec(s) ??
-      /\b(\d+)(?:st|nd|rd|th)?\s*(?:staffel|season|plate)\b/.exec(s)
-    if (treffer) return Number(treffer[1])
-    const wort = /\b(second|zweite|third|dritte|fourth|vierte|fifth)\b/.exec(s)?.[1]
-    if (wort) return WORTE[wort]
-    /*
-      **Die nackte Zahl steht am Ende — auch wenn ein Gattungswort folgt.**
-
-      „Phantasy Star Online 2" gilt hier als Staffel 2 (die Zahl schließt den
-      Titel ab), „Phantasy Star Online 2: The Animation" dagegen als Staffel 1
-      — dort endet der Titel auf „animation". Damit galten Auftrag und Karte als
-      verschiedene Staffeln, und der Treffer fiel auf „ähnlich" zurück (Daniel,
-      31.08.2026).
-
-      Gattungswörter sagen nichts über die Staffel; sie werden vorher
-      abgeschnitten. Dass beide Seiten dieselbe Nummer bekommen, ist der ganze
-      Zweck — welche es ist, entscheidet der Rest des Namens.
-    */
-    /* Im Rumpf, nicht daneben: Die Zusicherungen schneiden Funktionen einzeln aus. */
-    const ohneGattung = s.replace(
-      /[\s:–—-]+(?:the\s+)?(?:animation|movie|film|serie|series|anime|edition)\s*$/i,
-      '',
-    )
-    const nackt = /\s([2-9])\s*$/.exec(ohneGattung)?.[1]
-    return nackt ? Number(nackt) : 1
-  }
-
-  /**
-   * Wie gut passt die Trefferliste zu dem, was wir suchen?
-   *
-   * Drei Ausgänge, und der mittlere ist der heikle:
-   *
-   * | Befund | Was er heißt |
-   * |---|---|
-   * | `genau` | Der Titel steht dort — die Tonspuren holt ein Klick |
-   * | `aehnlich` | Etwas Verwandtes, aber nicht **dieses** Werk |
-   * | `keiner` | Prime führt den Titel nicht |
-   *
-   * **`aehnlich` ist für den gesuchten Titel dasselbe wie `keiner`.** Eine
-   * Suche nach „Cowboy Bebop" liefert bei Prime nur den Film von 2001; das
-   * heißt, dass es **die Serie** dort nicht gibt. Der Film ist ein eigener
-   * Eintrag in unserem Bestand und braucht seinen eigenen Verweis — er darf
-   * nie das Urteil der Serie werden.
-   *
-   * Deshalb wird bei `aehnlich` nichts von selbst gemeldet: Der Fund gehört
-   * jemandem, nur nicht dem, der gerade gesucht wurde.
-   */
-  function beurteileTreffer(auftrag, gefunden) {
-    const kern = titelKern(auftrag.titel)
-    if (!kern) return { art: 'unklar' }
-    /**
-     * **Der Typ trennt, was der Name nicht trennt.**
-     *
-     * Prime nennt an jeder Karte `data-card-entity-type`: „TV Show" oder
-     * „Movie". Film und Serie tragen oft denselben Namen — „Akira", „Ghost in
-     * the Shell", „Fullmetal Alchemist" gibt es als beides. Ohne den Typ
-     * bekäme eine Serie das Urteil ihres Films, und dessen Tonspur ist eine
-     * andere Frage.
-     *
-     * Erwartet wird nach der Folgenzahl aus unserem Bestand: mehr als eine
-     * Folge heißt Serie, genau eine heißt Film. Kennen wir sie nicht, zählt
-     * der Typ nicht mit — dann ist Schweigen besser als eine Regel aus einer
-     * fehlenden Zahl.
-     */
-    const erwartetSerie = auftrag.folgen > 1
-    const erwartetFilm = auftrag.folgen === 1
-    const typPasst = (t) => {
-      if (!auftrag.folgen) return true
-      const istSerie = /tv|show|serie|season/i.test(t.typ)
-      const istFilm = /movie|film/i.test(t.typ)
-      if (!istSerie && !istFilm) return true
-      return erwartetSerie ? istSerie : erwartetFilm ? istFilm : true
-    }
-
-    /*
-      **Ein Doppeltitel ist derselbe Titel.**
-      Wir führen „Beyond the Boundary: Kyoukai no Kanata" — englischer Titel,
-      Doppelpunkt, japanischer Titel. Prime führt dieselbe Serie schlicht als
-      „Beyond the Boundary". Der Vergleich auf Gleichheit fand sie nicht,
-      obwohl sie in der Ergebnisliste ganz vorn stand (Daniel, 27.08.2026:
-      „da ist der suchtreffer, warum wird es nicht gefunden?").
-
-      Verglichen wird deshalb auch gegen den Teil vor dem ersten Doppelpunkt —
-      aber nur, wenn der für sich trägt: mindestens zwei Wörter und zehn
-      Zeichen. Sonst würde „Gundam: Iron-Blooded Orphans" jede Karte namens
-      „Gundam" einsammeln, und das ist eine andere Serie.
-    */
-    const vorn = auftrag.titel.split(':')[0].trim()
-    /*
-      Ein Untertitel, der die Staffel nennt, ist kein Untertitel: „Call of the
-      Night: Season 2" auf „Call of the Night" zu kürzen träfe Staffel 1.
-    */
-    const untertitelIstStaffel = staffelImTitel(auftrag.titel.split(':').slice(1).join(':')) > 1
-    const kernVorn =
-      !untertitelIstStaffel && vorn !== auftrag.titel.trim() && vorn.split(/\s+/).length >= 2 && titelKern(vorn).length >= 10
-        ? titelKern(vorn)
-        : null
-    /*
-      **Der Suchbegriff zählt mit, nicht nur unser Anzeigetitel.**
-
-      Wir führen „Captain Tsubasa" mit 52 Folgen; die Suchadresse in unserem
-      Bestand lautet aber `k=Captain Tsubasa (2018)`. Prime nennt die Serie
-      genau so — und der Vergleich gegen den Anzeigetitel fand sie nicht:
-      „captaintsubasa" gegen „captaintsubasa2018".
-
-      Der Begriff ist dabei die **bessere** Auskunft, nicht die schlechtere: Er
-      wurde gezielt gesetzt, weil unser Eintrag die Fassung von 2018 meint und
-      nicht die von 1983 — eine andere Serie mit 128 Folgen. Ein Jahr pauschal
-      wegzuwerfen würde genau diese Unterscheidung zerstören.
-    */
-    const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
-    const kernBegriff = begriff ? titelKern(begriff) : null
-    /*
-      **Beiwerk vor und hinter dem Titel zählt nicht mit.**
-
-      Prime führt „H.O.T.D. High School of the Dead" und „Highschool of the
-      Dead [dt./OV]" — dieselbe Serie, einmal mit Abkürzung davor, einmal mit
-      Fassungsangabe dahinter. Beide galten nur als „ähnlich" (Daniel,
-      27.08.2026, mit zwei Bildern).
-
-      Weggeschnitten wird deshalb, was erkennbar Beiwerk ist: eine Abkürzung
-      aus Großbuchstaben mit Punkten am Anfang, eine Klammer- oder
-      Fassungsangabe am Ende. Ein bloßes „enthält" wäre zu großzügig —
-      „Naruto" steckt auch in „Naruto Shippuden", und das ist eine andere
-      Serie.
-    */
-    const ohneBeiwerk = (t) =>
-      titelKern(
-        (t ?? '')
-          .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
-          /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
-          .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
-          .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
-      )
-    /*
-      Die lockere Form kommt als **weitere** Schreibweise dazu, nicht als
-      Ersatz: Verglichen wird weiterhin zuerst streng, und die Typ- und
-      Staffelprüfung darunter gilt unverändert für jeden Treffer.
-    */
-    const kernLocker = titelKernLocker(auftrag.titel)
-    const gleichNamig = gefunden.treffer.filter((t) => {
-      const k = titelKern(t.titel)
-      const roh = ohneBeiwerk(t.titel)
-      const locker = titelKernLocker(t.titel)
-      return (
-        [k, roh, locker].some(
-          (x) => x === kern || x === kernBegriff || (kernVorn !== null && x === kernVorn) || x === kernLocker,
-        ) ||
-        /* Ein Reihenname mitten im Titel — „Arpeggio of Blue Steel - Ars Nova - Cadenza". */
-        wortFolgePasst(auftrag.titel, t.titel) ||
-        globalThis.akPrimeKopfPasst(auftrag.titel, t.titel, titelKern, gefunden.treffer.map((x) => x.titel)) ||
-        (begriff ? wortFolgePasst(begriff, t.titel) : false)
-      )
-    })
-    /*
-      **Und die Staffel muss dieselbe sein.**
-
-      Ab Staffel 2 zählt der Name allein nicht mehr: Prime führt jede Staffel
-      als eigenen Eintrag, und der trägt ihre Nummer im Titel. Eine Karte ohne
-      Nummer meint die erste — die ist für „Season 2" der falsche Eintrag,
-      selbst wenn sie deutsche Folgen führt.
-
-      Sie fällt damit nicht unter den Tisch, sondern auf „ähnlich": Daniel
-      sieht sie samt Namen und entscheidet selbst.
-    */
-    const gesuchteStaffel = staffelImTitel(auftrag.titel)
-    const staffelPasst = (t) => staffelImTitel(t.titel) === gesuchteStaffel
-    const genau = gleichNamig.filter((t) => typPasst(t) && staffelPasst(t))
-    if (genau.length) return { art: 'genau', treffer: genau, namensgleich: gleichNamig }
-    /*
-      Gleicher Name, falscher Typ — das ist kein Treffer, sondern der
-      Nachbar: der Film zur gesuchten Serie oder umgekehrt.
-    */
-    if (gleichNamig.length) {
-      return { art: 'aehnlich', treffer: gleichNamig }
-    }
-    const aehnlich = gefunden.treffer.filter((t) => {
-      const k = titelKern(t.titel)
-      return k.length >= 4 && (k.includes(kern) || kern.startsWith(k))
-    })
-    if (aehnlich.length) return { art: 'aehnlich', treffer: aehnlich }
-
-    /*
-      Null Karten heißt nicht „null Treffer", sondern „nichts gelesen" — die
-      Seite war vielleicht noch nicht fertig. Ein Befund „nichts gefunden"
-      beantwortet nicht, ob überhaupt gesucht wurde.
-    */
-    if (!gefunden.gesehen && !gefunden.leerGemeldet) return { art: 'unklar' }
-
-    /*
-      Karten da, aber keine trägt den Namen: Der Titel ist nicht dabei. Das
-      ist ein Befund, kein Zweifel — die Karten wurden gelesen.
-    */
-    return { art: 'keiner', treffer: [] }
-  }
+  const { titelKern, staffelImTitel, beurteileTreffer } = globalThis.akPrimeTitelAbgleich
 
   /** Eine Zeile im Kasten, mit eigener Klasse für ihre Rolle. */
   function kastenZeile(klasse, text) {
@@ -2989,8 +2420,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     return huelle
   }
 
-  function hinweisKasten(titel, unterzeile, ...zusatz) {
-    const kasten = kastenSkelett()
+  function kastenStandMarken(kasten) {
     /*
       **Der Kasten gehört zu einem Folgenstand, nicht nur zu einer Adresse.**
 
@@ -3015,7 +2445,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     */
     kasten.dataset.beiErwartungen = erwartungsMarke()
     kasten.classList.remove('ak-nur-huelle')
+  }
 
+  function kastenTitelZeile(kasten, titel, unterzeile) {
     /*
       **Titel und Folgenzahl in einer Zeile.** Zwei Zeilen für zwei Wörter
       kosten Höhe, die der Kasten für die Auswahl braucht.
@@ -3063,7 +2495,99 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       Stelle daran denken muss.
     */
     kasten.classList.toggle('ak-weggelegt', istWeggelegt(suchauftrag()))
+  }
 
+  function verweisAuftrag() {
+    /*
+      **Der Verweis gilt dem Auftrag — egal, aus welcher der beiden Listen er
+      stammt.**
+
+      Bis 4.12.7 kam er nur aus `suchauftrag()`, also aus einem Klick auf eine
+      **Such**adresse. Wer einen Auftrag mit eigener Titelseite oeffnete —
+      seit heute wieder vier davon —, stand ohne Gegenprobe da (Daniel,
+      05.09.2026: „wo ist der anisearch link zum gegenpruefen?").
+
+      Die Kennung liegt seit derselben Fassung in der Liste: `eintraege[].asId`.
+      Wo sie fehlt, bleibt es beim Suchverweis ueber den Namen — besser als
+      nichts, und derselbe Weg wie bisher.
+    */
+    /*
+      Der Auftrag kann unter einer anderen Kennung stehen als die Seite — seit
+      4.20.35 unter JustWatchs gti (To Love-Ru, 19.09.2026: kein aniSearch-Knopf).
+      `listenId` entsteht weiter unten; beim ersten Zeichnen gibt es ihn noch nicht.
+    */
+    const listenEintrag =
+      (() => {
+        try {
+          return listenId ? liste[listenId] : undefined
+        } catch {
+          return undefined
+        }
+      })() ?? liste[id]
+    return suchauftrag() ?? {
+      asId: listenEintrag?.eintraege?.find((e) => e?.asId)?.asId,
+      malId: listenEintrag?.eintraege?.find((e) => e?.malId)?.malId,
+      imdb: listenEintrag?.eintraege?.find((e) => e?.imdb)?.imdb,
+      titel: listenEintrag?.titel,
+    }
+  }
+
+  function kastenNachschlagen(kasten, auftrag) {
+    /*
+      **„Nachschlagen: MAL IMDb“ — eine schmale Zeile über der Fußzeile** (Daniel,
+      19.09.2026, Entwurf B). Für Staffel- und Teilfragen, die aniSearch allein nicht
+      beantwortet (Grisaia Stargazer, Fushigi Yugi OVA). Die Kennungen kommen aus der
+      Prüfliste; IMDb über Wikidata, abgerufen wird IMDb nie.
+    */
+    const ziele = [
+      auftrag?.malId ? ['MAL', 'https://myanimelist.net/anime/' + auftrag.malId] : null,
+      auftrag?.imdb ? ['IMDb', 'https://www.imdb.com/title/' + auftrag.imdb + '/'] : null,
+    ].filter(Boolean)
+    const signatur = ziele.map((z) => z[1]).join(' ')
+    let zeile = kasten.querySelector('.ak-nachschlagen')
+    if (!ziele.length) {
+      zeile?.remove()
+    } else if (!zeile || zeile.dataset.signatur !== signatur) {
+      if (!zeile) {
+        zeile = document.createElement('div')
+        zeile.className = 'ak-nachschlagen'
+        const fuss = kasten.querySelector('.ak-such-fuss')
+        if (fuss) kasten.insertBefore(zeile, fuss)
+        else kasten.appendChild(zeile)
+      }
+      zeile.dataset.signatur = signatur
+      const vorn = document.createElement('span')
+      vorn.textContent = 'Nachschlagen:'
+      zeile.replaceChildren(
+        vorn,
+        ...ziele.map(([text, adresse]) => {
+          const a = document.createElement('a')
+          a.href = adresse
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+          a.textContent = text
+          return a
+        }),
+      )
+    }
+  }
+
+  function aniSearchZiel(auftrag) {
+    return auftrag?.asId
+      ? 'https://www.anisearch.de/anime/' + auftrag.asId
+      : auftrag?.titel
+        ? /*
+            Gesucht wird mit dem **Kern** des Titels: „Kizumonogatari III:
+            Kaltes Blut — Teil 3" findet nichts, „Kizumonogatari" findet beide
+            Filme. Und über `/search?q=` — `/anime/index?text=` ist der Filter
+            des Index und antwortet von außen mit „Suchanfrage ist ungültig".
+          */
+          'https://www.anisearch.de/search?q=' +
+          encodeURIComponent(auftrag.titel.split(/[:—–-]/)[0].trim() || auftrag.titel)
+        : null
+  }
+
+  function kastenAniSearchVerweis(kasten) {
     /*
       **Der aniSearch-Verweis sitzt in der Fußzeile, nicht im Inhalt.**
 
@@ -3077,100 +2601,23 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     */
     try {
       const rechts = kasten.querySelector('.ak-such-fuss-rechts')
-      /*
-        **Der Verweis gilt dem Auftrag — egal, aus welcher der beiden Listen er
-        stammt.**
-
-        Bis 4.12.7 kam er nur aus `suchauftrag()`, also aus einem Klick auf eine
-        **Such**adresse. Wer einen Auftrag mit eigener Titelseite oeffnete —
-        seit heute wieder vier davon —, stand ohne Gegenprobe da (Daniel,
-        05.09.2026: „wo ist der anisearch link zum gegenpruefen?").
-
-        Die Kennung liegt seit derselben Fassung in der Liste: `eintraege[].asId`.
-        Wo sie fehlt, bleibt es beim Suchverweis ueber den Namen — besser als
-        nichts, und derselbe Weg wie bisher.
-      */
-      /*
-        Der Auftrag kann unter einer anderen Kennung stehen als die Seite — seit
-        4.20.35 unter JustWatchs gti (To Love-Ru, 19.09.2026: kein aniSearch-Knopf).
-        `listenId` entsteht weiter unten; beim ersten Zeichnen gibt es ihn noch nicht.
-      */
-      const listenEintrag =
-        (() => {
-          try {
-            return listenId ? liste[listenId] : undefined
-          } catch {
-            return undefined
-          }
-        })() ?? liste[id]
-      const auftrag = suchauftrag() ?? {
-        asId: listenEintrag?.eintraege?.find((e) => e?.asId)?.asId,
-        malId: listenEintrag?.eintraege?.find((e) => e?.malId)?.malId,
-        imdb: listenEintrag?.eintraege?.find((e) => e?.imdb)?.imdb,
-        titel: listenEintrag?.titel,
-      }
-      /*
-        **„Nachschlagen: MAL IMDb“ — eine schmale Zeile über der Fußzeile** (Daniel,
-        19.09.2026, Entwurf B). Für Staffel- und Teilfragen, die aniSearch allein nicht
-        beantwortet (Grisaia Stargazer, Fushigi Yugi OVA). Die Kennungen kommen aus der
-        Prüfliste; IMDb über Wikidata, abgerufen wird IMDb nie.
-      */
-      {
-        const ziele = [
-          auftrag?.malId ? ['MAL', 'https://myanimelist.net/anime/' + auftrag.malId] : null,
-          auftrag?.imdb ? ['IMDb', 'https://www.imdb.com/title/' + auftrag.imdb + '/'] : null,
-        ].filter(Boolean)
-        const signatur = ziele.map((z) => z[1]).join(' ')
-        let zeile = kasten.querySelector('.ak-nachschlagen')
-        if (!ziele.length) {
-          zeile?.remove()
-        } else if (!zeile || zeile.dataset.signatur !== signatur) {
-          if (!zeile) {
-            zeile = document.createElement('div')
-            zeile.className = 'ak-nachschlagen'
-            const fuss = kasten.querySelector('.ak-such-fuss')
-            if (fuss) kasten.insertBefore(zeile, fuss)
-            else kasten.appendChild(zeile)
-          }
-          zeile.dataset.signatur = signatur
-          const vorn = document.createElement('span')
-          vorn.textContent = 'Nachschlagen:'
-          zeile.replaceChildren(
-            vorn,
-            ...ziele.map(([text, adresse]) => {
-              const a = document.createElement('a')
-              a.href = adresse
-              a.target = '_blank'
-              a.rel = 'noopener noreferrer'
-              a.textContent = text
-              return a
-            }),
-          )
-        }
-      }
+      const auftrag = verweisAuftrag()
+      kastenNachschlagen(kasten, auftrag)
       /*
         Die Adresse wird bei jedem Zeichnen neu bestimmt und nur bei einer Änderung
         getauscht: Beim ersten Zeichnen ist der Auftrag oft noch unbekannt (Suchverweis),
         einen Takt später steht die aniSearch-Kennung fest.
       */
-      const ziel = auftrag?.asId
-        ? 'https://www.anisearch.de/anime/' + auftrag.asId
-        : auftrag?.titel
-          ? /*
-              Gesucht wird mit dem **Kern** des Titels: „Kizumonogatari III:
-              Kaltes Blut — Teil 3" findet nichts, „Kizumonogatari" findet beide
-              Filme. Und über `/search?q=` — `/anime/index?text=` ist der Filter
-              des Index und antwortet von außen mit „Suchanfrage ist ungültig".
-            */
-            'https://www.anisearch.de/search?q=' +
-            encodeURIComponent(auftrag.titel.split(/[:—–-]/)[0].trim() || auftrag.titel)
-          : null
+      const ziel = aniSearchZiel(auftrag)
       if (rechts && ziel && rechts.firstChild?.href !== ziel) {
         rechts.replaceChildren(kastenVerweis('aniSearch', ziel))
       }
     } catch {
       /* Ohne Auftrag kein Verweis — die Fußzeile behält ihre beiden anderen Plätze. */
     }
+  }
+
+  function kastenInhalt(kasten, zusatz) {
     /*
       **Derselbe Inhalt wird nicht noch einmal gebaut.**
 
@@ -3188,7 +2635,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       const teile = []
       for (const z of zusatz) if (z) teile.push(String(z.textContent ?? ''))
       const signatur = teile.join('\u0000')
-      if (inhalt.dataset.signatur === signatur && inhalt.firstChild) return kasten
+      if (inhalt.dataset.signatur === signatur && inhalt.firstChild) return
       inhalt.dataset.signatur = signatur
       inhalt.replaceChildren()
       /*
@@ -3211,7 +2658,14 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       }
       for (const z of zusatz) if (z) inhalt.appendChild(z)
     }
+  }
 
+  function hinweisKasten(titel, unterzeile, ...zusatz) {
+    const kasten = kastenSkelett()
+    kastenStandMarken(kasten)
+    kastenTitelZeile(kasten, titel, unterzeile)
+    kastenAniSearchVerweis(kasten)
+    kastenInhalt(kasten, zusatz)
     return kasten
   }
 
@@ -3576,336 +3030,179 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   let durchFuerPfad = null
 
   function zeigeSuchhinweis() {
-    /*
-      **Eine zweite Suche gehört noch zum selben Auftrag.**
-
-      `offeneSuche()` vergleicht den Suchbegriff mit unseren Adressen. Wer über
-      „Kürzer suchen" oder „Anders schreiben" weitersucht, steht danach auf
-      einer Adresse, die dort nicht steht — und der Kasten war weg, mitsamt dem
-      Auftrag.
-
-      Bei „Horimiya" fiel das nicht auf: Die Kurzform ist zufällig selbst ein
-      Eintrag. Das ist der Zufall, nicht die Regel.
-
-      Der gemerkte Auftrag gilt zehn Minuten und überlebt jeden Seitenwechsel.
-      Auf einer Suchseite ist er die richtige Auskunft — dort gibt es nichts
-      anderes, worauf er sich beziehen könnte.
-    */
-    const ausListe = offeneSuche()
-    /*
-      **Und nur, wenn diese Suche wirklich zu ihm gehört** — siehe
-      `gehoertZurSuche()`. Vorher genügte „irgendeine Suchseite", und der
-      Auftrag des vorigen Titels stand über den Treffern des nächsten.
-    */
-    const gemerktRoh = !ausListe && /^\/s(\/|$)/.test(location.pathname) ? suchauftrag() : null
-    const gemerkt = gemerktRoh && gehoertZurSuche(gemerktRoh) ? gemerktRoh : null
-    const auftrag = ausListe ?? gemerkt
+    const auftrag = suchhinweisAuftrag()
     if (!auftrag) return false
-    /*
-      **Die aniSearch-Kennung muss mitwandern.**
-
-      Hier standen vier Felder, und `asId` war keines davon. Auf der Suchseite
-      zeigte der Kasten deshalb den aniSearch-Verweis, nach dem Sprung auf die
-      Titelseite — wo der Vergleich wirklich stattfindet — fiel er auf AniList
-      zurück.
-
-      Daniel am 30.08.2026: „ich will keine anilist links, die sind furchtbar,
-      da kann ich nicht herausfinden wozu das gehört, ich brauche anisearch
-      links zu dem arc, damit ich das vergleichen und korrekt zuordnen kann."
-      Sein Beispiel war „Danganronpa 3 — Future Arc"; der Auftrag trägt
-      `asId: 11046`, nur kam sie nie an.
-
-      Übernommen wird jetzt der ganze Auftrag; `suchUrl` bleibt ausdrücklich
-      stehen, weil sie aus dem Aufrufer kommt und nicht aus dem Listeneintrag.
-    */
+    /* Übernommen wird der ganze Auftrag samt `asId` (Daniel, 30.08.2026: aniSearch-Verweis statt AniList); `suchUrl` kommt aus dem Aufrufer. */
     suchauftragMerken({ ...auftrag, suchUrl: auftrag.suchUrl })
-    /*
-      Die Treffer stehen erst da, wenn die Seite fertig ist. Zweimal
-      nachsehen genügt: einmal sofort, einmal nach anderthalb Sekunden.
-    */
-    const zeichnen = () => {
-      /*
-        Hier stand bis 4.11.0 ein `remove()`. Es ist überflüssig geworden und
-        war schädlich: `kastenSkelett()` verwaltet den Kasten selbst — es gibt
-        immer genau einen, und er wird nur beim Adresswechsel ersetzt. Wer ihn
-        vorher wegnahm, warf die Knöpfe mit heraus, die im Takt eingezogen sind.
-      */
-      const gefunden = suchTreffer()
-      const befund = beurteileTreffer(auftrag, gefunden)
-      const folgen = auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'}` : ''
-      /*
-        **Gesucht wird oft unter einem anderen Namen, als wir führen.**
-
-        Die Suchadresse stammt aus unserem Bestand und trägt den Begriff, unter
-        dem Prime den Titel kennt — „Captain Tsubasa (2018)", während unser
-        Eintrag „Captain Tsubasa" heißt. Der Kasten zeigte nur unseren Namen,
-        und das sah aus wie ein Fehler: oben ein Titel, in der Suchzeile ein
-        anderer (Daniel, 27.08.2026, mit Bild).
-
-        Weichen beide ab, steht der Suchbegriff jetzt dabei.
-      */
-      const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
-      /*
-        Weg mit dem, was Prime nicht führt: der Zusatz in Bindestrichen
-        („-Dive to the Future-"), die Klammer, alles ab dem Doppelpunkt. Was
-        übrig bleibt, ist der Name, unter dem die Serie dort steht.
-      */
-      const kurzform = begriff
-        .replace(/\s-[^-]+-\s*$/, '')
-        .replace(/\s*\([^)]*\)\s*$/, '')
-        .split(':')[0]
-        .trim()
-      /*
-        Die ersten beiden Wörter zusammengezogen: „High School" → „HighSchool".
-        Genau dieses Paar trennt bei Prime Treffer von Nichts.
-      */
-      /*
-        **Verglichen wird mit der Suche, auf der wir stehen — nicht mit unserer.**
-
-        `begriff` kommt aus `auftrag.suchUrl`, also aus dem Bestand. Nach einem
-        Klick auf „Anders schreiben" steht in der Adresse längst die Variante,
-        der Auftrag aber unverändert — und der Knopf bot dieselbe Schreibweise
-        ein zweites Mal an.
-
-        Steht die Variante schon in der Adresse, ist der Weg zurück das
-        Sinnvolle: Beide Schreibweisen sind dann gesehen.
-      */
-      const jetzigerBegriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(location.search)?.[1] ?? '').replace(/\+/g, ' '))
-      const zusammengezogen = (t) => t.replace(/^(\S+)\s+(\S+)/, (_, a, b) => a + b.charAt(0).toUpperCase() + b.slice(1))
-      const variante = zusammengezogen(begriff)
-      const zusammen = jetzigerBegriff === variante ? begriff : variante
-      /*
-        Die englische Schreibweise kommt aus dem Bestand, nicht aus einer
-        Umformung — der Listengenerator legt sie als `suchbegriffEn` bei.
-      */
-      /* Beide aus dem Bestand, nicht aus einer Umformung des laufenden Begriffs. */
-      const auftragDe = (() => {
-        try {
-          return suchliste[auftrag?.suchUrl]?.suchbegriff ?? null
-        } catch {
-          return null
-        }
-      })()
-      const auftragEn = (() => {
-        try {
-          return suchliste[auftrag?.suchUrl]?.suchbegriffEn ?? null
-        } catch {
-          return null
-        }
-      })()
-      const begriffZeile =
-        begriff && titelKern(begriff) !== titelKern(auftrag.titel)
-          ? [kastenZeile('ak-such-hinweis', `gesucht als: ${begriff}`)]
-          : []
-
-      if (befund.art === 'genau') return genauZeigen(auftrag, zeichnen, befund, gefunden, begriffZeile, folgen)
-
-      if (befund.art === 'unklar') {
-        hinweisKasten(auftrag.titel, folgen, kastenZeile('ak-such-hinweis', 'Ergebnisse noch nicht gelesen …'))
-        return
-      }
-
-      /*
-        **Nur Verwandtes ist für diesen Titel dasselbe wie nichts.** Der Film
-        zur Serie ist ein eigener Eintrag in unserem Bestand und bekommt seinen
-        eigenen Verweis; er darf nie das Urteil der Serie werden.
-      */
-      const nurAehnlich = befund.art === 'aehnlich'
-      /*
-        **Gleicher Name, anderer Typ — das kann eine Sammelfassung sein.**
-
-        Die Typregel trennt den Film zur Serie von der Serie („Akira", „Ghost
-        in the Shell"), und das ist richtig: zwei Werke, zwei Verweise.
-
-        Sie trennt aber auch, was zusammengehört. AniList führt „Halo Legends"
-        als ONA mit neun Teilen; Prime zeigt dieselben Kurzfilme am Stück, als
-        Film von 1:57 h — neun mal dreizehn Minuten. Anthologien liegen
-        bei Anbietern regelmäßig so.
-
-        Von hier aus ist beides nicht zu unterscheiden: Die Karte nennt keine
-        Laufzeit. Also entscheidet Daniel — der Knopf steht nur da, wenn der
-        Name **genau** passt und allein der Typ widerspricht.
-      */
-      /*
-        **Die Reihenseite führt unsere Staffel, nur unter dem Grundtitel.**
-
-        Wir führen „Free! Dive to the Future" (Staffel 3), Prime führt „Free!"
-        mit drei Staffeln; dasselbe bei „Food Wars! The Second Plate" gegen
-        „Food Wars!" und „Golden Kamuy 2" gegen „Golden Kamuy" (Daniel,
-        27.08.2026, drei Bilder). Der Kasten sagte jedes Mal „Anderes Werk".
-
-        Erkennbar ist das am Namen: Der Kartentitel ist der Anfang unseres
-        Titels, und die Karte ist eine Serie. Der Sprung führt dann auf die
-        Reihenseite — dort wählt Daniel die Staffel, und die Sperre aus 3.59
-        passt auf, dass er die richtige erwischt.
-      */
-      const reihenTreffer = befund.treffer.find(
-        (t) =>
-          /tv|show|serie|season/i.test(t.typ) &&
-          titelKern(t.titel).length >= 4 &&
-          titelKern(auftrag.titel).startsWith(titelKern(t.titel)) &&
-          titelKern(t.titel) !== titelKern(auftrag.titel),
-      )
-      const nurTypStreitig =
-        nurAehnlich &&
-        befund.treffer.length === 1 &&
-        titelKern(befund.treffer[0].titel) === titelKern(auftrag.titel) &&
-        /movie|film/i.test(befund.treffer[0].typ)
-      hinweisKasten(
-        auftrag.titel,
-        folgen,
-        ...begriffZeile,
-        nurAehnlich
-          ? kastenZeile('ak-such-warn', `Nicht dieser Titel — gefunden: ${befund.treffer.map((t) => t.titel).slice(0, 2).join(', ')}`)
-          : kastenZeile('ak-such-warn', 'Kein Treffer bei Prime'),
-        kastenZeile(
-          'ak-such-hinweis',
-          /*
-            **„Anderes Werk" stimmt nicht, wenn die Reihe danebensteht.**
-
-            Daniel am 31.08.2026 an „Two Car: Racing Sidecar": Die Karte heißt
-            bei Prime schlicht „Two Car" — derselbe Anime, nur ohne Untertitel.
-            Der Wortvergleich verlangt aber **alle** Auftragswörter in der
-            Karte, und „racing sidecar" fehlt dort; ein Präfix-Treffer wäre zu
-            riskant, weil er „Sword Art Online" auf „… Alicization" treffen
-            ließe.
-
-            Der Kasten bietet den richtigen Weg trotzdem an — „Zur Reihe
-            springen" —, sagte darüber aber „Anderes Werk". Zwei Zeilen, die
-            einander widersprechen. Steht ein Reihen-Treffer bereit, sagt die
-            Zeile jetzt, was Sache ist.
-          */
-          nurAehnlich
-            ? reihenTreffer
-              ? 'Prime führt nur den Reihennamen — der Sprung unten führt hin'
-              : 'Anderes Werk — gehört zu einem eigenen Eintrag'
-            : gefunden.echte
-              ? `${gefunden.echte} Treffer gelesen, keiner passt`
-              : `${gefunden.gesehen} Karten gelesen, alle Empfehlungen`,
-        ),
-        /**
-         * **Auch ein „ähnlicher" Befund bekommt die Ankreuz-Felder.**
-         *
-         * Death Note: Relight (09.09.2026) hat zwei Kauftitel mit eigenen Kennungen, die zusammen unser
-         * Eintrag sind; der Kasten bot nur „Anderes Werk" an. Seit 31.10.2026 sind alle angehakt und
-         * Daniel nimmt ab, was fremd ist („Sword Art Online" gegen „… Alicization").
-         */
-        ...(nurAehnlich ? auswahlGruppe(auftrag, { treffer: befund.treffer }) : []),
-        /*
-          **Ein Titel mit Zusatz findet oft nichts, der Haupttitel schon.**
-
-          `Free! -Dive to the Future-` liefert bei Prime null Treffer, `Free!`
-          findet die Serie auf Anhieb; dasselbe bei `Doukyuusei -Classmates-`
-          gegen `Doukyuusei` (Daniel, 27.08.2026, beide mit Bild). Die Zusätze
-          stammen aus unserem Bestand — Prime führt sie nicht.
-
-          Angeboten wird die Kurzform nur, wenn sie sich vom Begriff
-          unterscheidet und noch etwas übrig bleibt. Gesucht wird sie nicht von
-          selbst: Ein zweiter Seitenaufruf ohne Not ist keiner.
-        */
-        /*
-          **Amazon findet je nach Schreibweise etwas anderes.**
-
-          „High School of the Dead" liefert nichts, „HighSchool of the Dead"
-          findet die Serie auf Platz eins (Daniel, 27.08.2026, mit beiden
-          Bildern). Welche Schreibweise trifft, ist von außen nicht zu wissen —
-          also wird die andere angeboten, statt sie zu erraten.
-        */
-        /*
-          **Die englische Schreibweise als zweiter Versuch.**
-
-          Bis 4.1.0 stand hier „Anders schreiben" mit einer aus dem Begriff
-          zusammengezogenen Variante („SailorMoon" statt „Sailor Moon") — ein
-          Rateversuch. Daniel am 31.08.2026: „optional soll ein button angezeigt
-          werden der die englische schreibweise hat (ersetzt ‚anders
-          schreiben')."
-
-          Der englische Titel steht im Bestand und wird vom Listengenerator als
-          `suchbegriffEn` beigelegt, ebenfalls ohne Gattungswörter. Er ist die
-          bessere Zweitsuche: Prime führt manche Titel nur englisch.
-
-          Die zusammengezogene Variante bleibt als dritter Weg — sie hat bei
-          „Horimiya" wirklich getragen —, steht aber hinter dem Englischen.
-        */
-        /*
-          **Der deutsche Titel gehört an die erste Stelle.**
-
-          Daniel am 31.08.2026 vor „Tenjo Tenge OVA": Die Suche lief unter
-          „Tenjho Tenge: The Ultimate Fight", und der Kasten bot „Englisch
-          suchen", „Anders schreiben" und „Kürzer suchen" an — **keiner der drei
-          trug den deutschen Titel**, obwohl er im Auftrag steht.
-
-          Die Vorschläge wurden alle aus dem **laufenden** Suchbegriff gebaut,
-          nicht aus dem Bestand. Der deutsche Titel ist aber der, unter dem Prime
-          einen Titel führt, wenn er ihn führt — er steht deshalb zuerst.
-        */
-        ...(!istGemeldet(auftrag.suchUrl) && auftragDe && auftragDe !== jetzigerBegriff
-          ? [
-              kastenKnopf(`Deutsch suchen: ${auftragDe}`, () => weitersuchen(auftrag, auftragDe)),
-            ]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && auftragEn && auftragEn !== jetzigerBegriff
-          ? [
-              kastenKnopf(`Englisch suchen: ${auftragEn}`, () => weitersuchen(auftrag, auftragEn)),
-            ]
-          : []),
-        /*
-          **„Anders schreiben" ist raus**.
-
-          Der Knopf bot den Begriff mit zusammengezogenen ersten zwei Wörtern an
-          — „DreiKleine Geister" statt „Drei kleine Geister". Bei „Horimiya" hat
-          das einmal getragen, sonst schlägt es Schreibweisen vor, die es nicht
-          gibt. Deutsch und Englisch stehen darüber, „Kürzer suchen" darunter;
-          beide kommen aus dem Bestand statt aus einer Regel.
-        */
-        ...(!istGemeldet(auftrag.suchUrl) && kurzform && kurzform !== jetzigerBegriff
-          ? [kastenKnopf(`Kürzer suchen: ${kurzform}`, () => weitersuchen(auftrag, kurzform))]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && reihenTreffer && ohneParameter(reihenTreffer.url)
-          ? [
-              kastenKnopf(
-                `Zur Reihe springen: ${reihenTreffer.titel}`,
-                () => {
-                  location.href = ohneParameter(reihenTreffer.url)
-                },
-                kennungAus(reihenTreffer.url),
-              ),
-            ]
-          : []),
-        ...(!istGemeldet(auftrag.suchUrl) && nurTypStreitig
-          ? [
-              kastenKnopf(
-                `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
-                () => {
-                  const ziel = ohneParameter(befund.treffer[0].url)
-                  if (ziel) location.href = ziel
-                },
-                kennungAus(befund.treffer[0].url),
-              ),
-            ]
-          : []),
-        /*
-          **Ist die Adresse schon gemeldet, gibt es nichts mehr zu melden.**
-
-          Daniel am 28.08.2026: „gemeldet nicht bei prime -> eintrag
-          verschwindet aus liste korrekt, aber button nicht bei prime melden
-          wird wieder klickbar." Der Knopf wird nach der Meldung gesperrt — nur
-          baut der Takt den Kasten kurz darauf neu auf, und der neue Knopf
-          kennt die Sperre nicht. Ein zweiter Klick haette dieselbe Meldung
-          ein zweites Mal geschickt.
-
-          Gefragt wird deshalb der Briefkasten, nicht der alte Knopf: Liegt die
-          Suchadresse dort, steht an seiner Stelle die Bestaetigung.
-        */
-        istGemeldet(auftrag.suchUrl)
-          ? kastenZeile('ak-such-fertig', 'gemeldet ✓')
-          : kastenKnopf('Nicht bei Prime — melden', (k) => nichtBeiPrimeMelden(auftrag, befund, k, zeichnen)),
-      )
-    }
-
+    /* Die Treffer stehen erst da, wenn die Seite fertig ist: einmal sofort, einmal nach anderthalb Sekunden. */
+    const zeichnen = () => suchhinweisZeichnen(auftrag, zeichnen)
     zeichnen()
     setTimeout(zeichnen, 1500)
     return true
+  }
+
+  /**
+   * Der Auftrag dieser Suchseite: aus der Liste, sonst der gemerkte — der aber nur, wenn die Suche wirklich zu ihm
+   * gehört (`gehoertZurSuche()`). Eine zweite Suche („Kürzer suchen") steht auf einer Adresse, die nicht in der Liste
+   * steht, und behält so ihren Auftrag; der gemerkte gilt zehn Minuten.
+   */
+  function suchhinweisAuftrag() {
+    const ausListe = offeneSuche()
+    const gemerktRoh = !ausListe && /^\/s(\/|$)/.test(location.pathname) ? suchauftrag() : null
+    const gemerkt = gemerktRoh && gehoertZurSuche(gemerktRoh) ? gemerktRoh : null
+    return ausListe ?? gemerkt
+  }
+
+  /** Die Begriffe des Kastens: der Suchbegriff des Auftrags, seine Kurzform, die laufende Suche und die Titel aus dem Bestand. */
+  function suchhinweisBegriffe(auftrag) {
+    // Der Suchbegriff steht im Bestand unter dem Namen, den Prime führt — „Captain Tsubasa (2018)" gegen unser „Captain Tsubasa".
+    const begriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(auftrag.suchUrl ?? '')?.[1] ?? '').replace(/\+/g, ' '))
+    // Weg mit dem, was Prime nicht führt: Zusatz in Bindestrichen, Klammer, alles ab dem Doppelpunkt.
+    const kurzform = begriff
+      .replace(/\s-[^-]+-\s*$/, '')
+      .replace(/\s*\([^)]*\)\s*$/, '')
+      .split(':')[0]
+      .trim()
+    // Verglichen wird mit der Suche, auf der wir stehen, nicht mit der des Auftrags: nach „Anders schreiben" steht die Variante schon in der Adresse.
+    const jetzigerBegriff = decodeURIComponent((/[?&]k=([^&#]*)/.exec(location.search)?.[1] ?? '').replace(/\+/g, ' '))
+    const zusammengezogen = (t) => t.replace(/^(\S+)\s+(\S+)/, (_, a, b) => a + b.charAt(0).toUpperCase() + b.slice(1))
+    const variante = zusammengezogen(begriff)
+    const zusammen = jetzigerBegriff === variante ? begriff : variante
+    // Deutscher und englischer Titel kommen aus dem Bestand (`suchbegriffEn` legt der Listengenerator bei), nicht aus einer Umformung.
+    const auftragDe = (() => {
+      try {
+        return suchliste[auftrag?.suchUrl]?.suchbegriff ?? null
+      } catch {
+        return null
+      }
+    })()
+    const auftragEn = (() => {
+      try {
+        return suchliste[auftrag?.suchUrl]?.suchbegriffEn ?? null
+      } catch {
+        return null
+      }
+    })()
+    return { begriff, kurzform, jetzigerBegriff, auftragDe, auftragEn }
+  }
+
+  /**
+   * Der Kasten einer Suche: genau → `genauZeigen`, unklar → „noch nicht gelesen“, sonst Warnung, Auswahl, Weitersuche
+   * und der Melden-Knopf. Der Kasten wird nie vorher entfernt: `kastenSkelett()` verwaltet ihn selbst.
+   */
+  function suchhinweisZeichnen(auftrag, zeichnen) {
+    const gefunden = suchTreffer()
+    const befund = beurteileTreffer(auftrag, gefunden)
+    const folgen = auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'}` : ''
+    const begriffe = suchhinweisBegriffe(auftrag)
+    const { begriff } = begriffe
+    const begriffZeile =
+      begriff && titelKern(begriff) !== titelKern(auftrag.titel)
+        ? [kastenZeile('ak-such-hinweis', `gesucht als: ${begriff}`)]
+        : []
+
+    if (befund.art === 'genau') return genauZeigen(auftrag, zeichnen, befund, gefunden, begriffZeile, folgen)
+
+    if (befund.art === 'unklar') {
+      hinweisKasten(auftrag.titel, folgen, kastenZeile('ak-such-hinweis', 'Ergebnisse noch nicht gelesen …'))
+      return
+    }
+
+    // Nur Verwandtes ist für diesen Titel dasselbe wie nichts: der Film zur Serie hat seinen eigenen Eintrag und Verweis.
+    const nurAehnlich = befund.art === 'aehnlich'
+    // Die Reihenseite führt unsere Staffel unter dem Grundtitel („Free!" gegen „Free! Dive to the Future"): der Sprung führt dorthin.
+    const reihenTreffer = befund.treffer.find(
+      (t) =>
+        /tv|show|serie|season/i.test(t.typ) &&
+        titelKern(t.titel).length >= 4 &&
+        titelKern(auftrag.titel).startsWith(titelKern(t.titel)) &&
+        titelKern(t.titel) !== titelKern(auftrag.titel),
+    )
+    // Gleicher Name, anderer Typ kann eine Sammelfassung sein („Halo Legends"): Der Knopf steht nur, wenn allein der Typ widerspricht.
+    const nurTypStreitig =
+      nurAehnlich &&
+      befund.treffer.length === 1 &&
+      titelKern(befund.treffer[0].titel) === titelKern(auftrag.titel) &&
+      /movie|film/i.test(befund.treffer[0].typ)
+    hinweisKasten(
+      auftrag.titel,
+      folgen,
+      ...begriffZeile,
+      ...suchhinweisUrteil(befund, gefunden, nurAehnlich, reihenTreffer),
+      // Auch ein „ähnlicher" Befund bekommt die Ankreuz-Felder (Death Note: Relight, 09.09.2026).
+      ...(nurAehnlich ? auswahlGruppe(auftrag, { treffer: befund.treffer }) : []),
+      ...suchhinweisWeitersuche(auftrag, begriffe, befund, reihenTreffer, nurTypStreitig),
+      /* Ist die Adresse schon gemeldet, gibt es nichts mehr zu melden: gefragt wird der Briefkasten, nicht der alte Knopf. */
+      istGemeldet(auftrag.suchUrl)
+        ? kastenZeile('ak-such-fertig', 'gemeldet ✓')
+        : kastenKnopf('Nicht bei Prime — melden', (k) => nichtBeiPrimeMelden(auftrag, befund, k, zeichnen)),
+    )
+  }
+
+  /** Die zwei Zeilen des Urteils: Warnung und Grund. Steht ein Reihen-Treffer bereit, widerspricht die Grundzeile dem Sprung nicht. */
+  function suchhinweisUrteil(befund, gefunden, nurAehnlich, reihenTreffer) {
+    return [
+      nurAehnlich
+        ? kastenZeile('ak-such-warn', `Nicht dieser Titel — gefunden: ${befund.treffer.map((t) => t.titel).slice(0, 2).join(', ')}`)
+        : kastenZeile('ak-such-warn', 'Kein Treffer bei Prime'),
+      kastenZeile(
+        'ak-such-hinweis',
+        nurAehnlich
+          ? reihenTreffer
+            ? 'Prime führt nur den Reihennamen — der Sprung unten führt hin'
+            : 'Anderes Werk — gehört zu einem eigenen Eintrag'
+          : gefunden.echte
+            ? `${gefunden.echte} Treffer gelesen, keiner passt`
+            : `${gefunden.gesehen} Karten gelesen, alle Empfehlungen`,
+      ),
+    ]
+  }
+
+  /**
+   * Die Wege weiter, solange die Adresse nicht gemeldet ist: Deutsch, Englisch (beide aus dem Bestand, Deutsch zuerst),
+   * „Kürzer suchen“, der Sprung zur Reihe und die Sammelfassung. „Anders schreiben“ ist raus: es riet Schreibweisen.
+   * Angeboten wird eine Suche nur, wenn sie sich von der laufenden unterscheidet; gesucht wird nie von selbst.
+   */
+  function suchhinweisWeitersuche(auftrag, begriffe, befund, reihenTreffer, nurTypStreitig) {
+    const { kurzform, jetzigerBegriff, auftragDe, auftragEn } = begriffe
+    return [
+      ...(!istGemeldet(auftrag.suchUrl) && auftragDe && auftragDe !== jetzigerBegriff
+        ? [
+            kastenKnopf(`Deutsch suchen: ${auftragDe}`, () => weitersuchen(auftrag, auftragDe)),
+          ]
+        : []),
+      ...(!istGemeldet(auftrag.suchUrl) && auftragEn && auftragEn !== jetzigerBegriff
+        ? [
+            kastenKnopf(`Englisch suchen: ${auftragEn}`, () => weitersuchen(auftrag, auftragEn)),
+          ]
+        : []),
+      ...(!istGemeldet(auftrag.suchUrl) && kurzform && kurzform !== jetzigerBegriff
+        ? [kastenKnopf(`Kürzer suchen: ${kurzform}`, () => weitersuchen(auftrag, kurzform))]
+        : []),
+      ...(!istGemeldet(auftrag.suchUrl) && reihenTreffer && ohneParameter(reihenTreffer.url)
+        ? [
+            kastenKnopf(
+              `Zur Reihe springen: ${reihenTreffer.titel}`,
+              () => {
+                location.href = ohneParameter(reihenTreffer.url)
+              },
+              kennungAus(reihenTreffer.url),
+            ),
+          ]
+        : []),
+      ...(!istGemeldet(auftrag.suchUrl) && nurTypStreitig
+        ? [
+            kastenKnopf(
+              `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
+              () => {
+                const ziel = ohneParameter(befund.treffer[0].url)
+                if (ziel) location.href = ziel
+              },
+              kennungAus(befund.treffer[0].url),
+            ),
+          ]
+        : []),
+    ]
   }
 
   /** Ein Schalter der Liste zeigt „an" wie die anderen (grün, `ak-selbst-an`) und sagt es mit `aria-pressed`. */
@@ -4036,63 +3333,73 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (!eintrag?.ausSuche) return false
     const auftrag = suchauftrag()
     if (!auftrag) return false
+    const bezug = seitenBezug(auftrag)
+    if (!bezug || imPlayer()) return false
+    const hier = folgenAufSeite()
+    const teilZeilen = [...staffelZeilen(auftrag), ...folgenZeilen(auftrag, hier)]
+    const jahrZeilen = jahrZeilenFuer(auftrag)
+    /*
+      **Nach einem Staffelwechsel schweigt der Kasten über die Seite.** Amazon tauscht beim Wechsel über das
+      Auswahlfeld den Quelltext nicht aus (CLAUDE.md, 24.08.2026): Jahr und Staffelnummer gehören danach zur alten
+      Staffel („Pokémon — Sonne & Mond“, 30.08.2026). Eine falsche Auskunft ist schlechter als keine; Titel,
+      erwartete Folgenzahl und Zugangsart hängen am Auftrag und bleiben richtig.
+    */
+    const seitenAngabenGelten = !quelltextVeraltet()
+
+    hinweisKasten(
+      auftrag.titel,
+      auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'} erwartet` : '',
+      ...(bezug.andereSeite
+        ? [kastenZeile('ak-such-warn', 'Andere Seite als der Treffer aus der Suche — vor dem Melden prüfen')]
+        : []),
+      ...(seitenAngabenGelten
+        ? [...jahrZeilen, ...teilZeilen]
+        /*
+          **„Titel gewechselt", nicht „Staffel gewechselt".** Der Wächter
+          darüber schlägt seit dem 09.09.2026 nur noch an, wenn der Quelltext
+          zu einem anderen **Werk** gehört — beim Staffelwechsel liefert er
+          bauartbedingt false (siehe `quelltextVeraltet()`). Die alte
+          Beschriftung nannte eine Ursache, die es nie war.
+        */
+        : [kastenZeile('ak-such-hinweis', 'Titel gewechselt — für Jahr und Staffelnummer die Seite neu laden')]),
+      ...erwartungsKasten(auftrag),
+      ...nichtBeiPrimeKnopf(auftrag),
+    )
+    return true
+  }
+  /** Ob die Seite zum Suchauftrag gehört: `null` blendet den Kasten aus, sonst sagt es, ob es eine andere Ausgabe ist. */
+  function seitenBezug(auftrag) {
     /*
       **Nur auf der Seite, zu der der Auftrag gehört.** Ein Auftrag gilt zehn
       Minuten; ohne diese Prüfung erschien der Hinweis in dieser Zeit überall,
       auch im Player einer ganz anderen Serie.
     */
     /*
-      **Eine fremde Kennung blendet den Kasten nicht mehr aus — sie warnt.**
-
-      Bis 3.84 verschwand der Hinweis, sobald die Seite eine andere Kennung trug
-      als die Karte, auf die geklickt wurde. Gedacht war das gegen den Fall, dass
-      der Auftrag zehn Minuten lang überall aufpoppt.
-
-      Am 28.08.2026 hat sich die Kehrseite gezeigt: Daniel klickte in der Suche
-      auf ein **zweites** Ergebnis, weil das erste der falsche Titel war — und
-      genau dort war der Kasten weg. Der Melde-Knopf blieb. Damit war die einzige
-      Stelle verschwunden, die die Zuordnung prüft, während die Stelle blieb, die
-      meldet. Das ist die falsche Richtung herum.
-
-      Der Kasten bleibt jetzt und sagt, dass diese Seite nicht die angeklickte
-      ist. Der Player bleibt ausgenommen — dort gehört kein Hinweis hin.
+      **Eine fremde Kennung blendet den Kasten nicht mehr aus — sie warnt.** Bis 3.84 verschwand er; am
+      28.08.2026 fehlte er so beim zweiten Treffer einer Suche (Daniel, mit Bild). Er bleibt und sagt, dass
+      diese Seite nicht die angeklickte ist; im Player bleibt er ausgenommen.
     */
     if (auftrag.zielAsin) reiheMerken([auftrag.zielAsin])
     const andereSeite = Boolean(auftrag.zielAsin && !zurReihe(auftrag.zielAsin, asin()))
     /*
-      **Eine andere Ausgabe ist etwas anderes als ein fremdes Werk.**
-
-      Der Absatz darüber hält den Kasten bewusst offen, wenn die Kennung
-      abweicht — Daniel klickt in derselben Suche auf ein zweites Ergebnis, und
-      dort wird der Hinweis gebraucht.
-
-      Am 30.08.2026 zeigte sich die andere Seite davon: Auf einer
-      Pokémon-Titelseite stand der Kasten für „One Piece Film: Strong World".
-      Der Auftrag gilt zehn Minuten, und Daniel war längst weitergezogen.
-
-      Die Trennlinie ist der **Name**. Trägt der Seitentitel den Auftragstitel
-      (oder umgekehrt), ist es dieselbe Sache in einer anderen Ausgabe — dann
-      warnt der Kasten. Haben beide nichts gemeinsam, ist es ein fremdes Werk,
-      und der Auftrag hat hier nichts zu suchen (Suchbegriffe zählen als Name mit: Prime führt Serien oft englisch).
+      **Eine andere Ausgabe ist etwas anderes als ein fremdes Werk.** Die Trennlinie ist der Name: Trägt der
+      Seitentitel den Auftragstitel (oder umgekehrt), warnt der Kasten; haben beide nichts gemeinsam, ist es
+      ein fremdes Werk und der Auftrag hier fehl am Platz (Pokémon-Seite mit „One Piece Film“, 30.08.2026).
+      Suchbegriffe zählen als Name mit: Prime führt Serien oft englisch.
     */
     if (andereSeite || !auftrag.zielAsin) {
       try {
         const namen = [auftrag.titel, ...['suchbegriff', 'suchbegriffEn'].map((k) => suchliste[auftrag.suchUrl]?.[k])].map((n) => titelKern(n ?? '')).filter(Boolean)
         const b = titelKern(seitenTitel() ?? '')
-        if (b && namen.length && namen.every((a) => !a.includes(b) && !b.includes(a))) return false
+        if (b && namen.length && namen.every((a) => !a.includes(b) && !b.includes(a))) return null
       } catch {
         /* Ohne Titel bleibt es beim bisherigen Verhalten: warnen statt ausblenden. */
       }
     }
-    if (imPlayer()) return false
-    /*
-      **Deutlich mehr Folgen als erwartet heißt: Die Seite bündelt.**
-
-      Vorgeschlagen werden die **letzten** Folgen der Liste, weil Arcs
-      chronologisch angehängt werden — bei Captain Tsubasa liegen die 39
-      Junioren-Folgen hinter den 52 der ersten Staffel. Bestätigt wird die
-      Annahme von Daniel, nicht von der Zahl allein.
-    */
+    return { andereSeite }
+  }
+  /** Gesamtzahl der Folgen, die die Seite führt (0, solange der Stand nicht frisch ist). */
+  function folgenAufSeite() {
     /*
       **Die Gesamtzahl der Seite zählt, nicht die schon geladene.**
 
@@ -4110,22 +3417,23 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     } catch {
       hier = 0
     }
+    return hier
+  }
+  /** Die zwei Fenster, wenn die Seite mehr Folgen führt als der Auftrag erwartet, sonst `null`. */
+  function buendelFenster(auftrag, hier) {
     /*
-      **Welcher Teil gemeint ist, weiß die Seite nicht — also werden beide angeboten.**
+      **Deutlich mehr Folgen als erwartet heißt: Die Seite bündelt.**
 
-      Bis 3.77 stand hier nur das hintere Fenster, begründet damit, dass Arcs
-      chronologisch angehängt werden. Das galt für den Auftrag, an dem es gebaut
-      wurde: „Captain Tsubasa — Junior Youth Arc" mit 39 Folgen liegt bei Prime
-      wirklich hinter den 52 der ersten Staffel.
-
-      Für den Auftrag „Captain Tsubasa (2018)" mit 52 Folgen ist genau dieselbe
-      Seite umgekehrt zu lesen — gemeint sind die **ersten** 52 (Daniel,
-      28.08.2026). Dieselbe Zahl, dieselbe Seite, zwei richtige Antworten; welche
-      gilt, entscheidet der Auftrag, und der steht nicht auf der Seite.
-
-      Beide Fenster werden berechnet und stehen im Diagnosebericht — als
-      Knöpfe gab es sie bis 4.0.16, seitdem ordnet der Bau über die Folgentitel
-      zu. Geraten wird weiterhin nichts.
+      Vorgeschlagen werden die **letzten** Folgen der Liste, weil Arcs
+      chronologisch angehängt werden — bei Captain Tsubasa liegen die 39
+      Junioren-Folgen hinter den 52 der ersten Staffel. Bestätigt wird die
+      Annahme von Daniel, nicht von der Zahl allein.
+    */
+    /*
+      **Welcher Teil gemeint ist, weiß die Seite nicht — also werden beide Fenster berechnet.** „Captain Tsubasa
+      — Junior Youth Arc“ (39) liegt hinter den 52 der ersten Staffel, „Captain Tsubasa (2018)“ meint die ersten
+      52 (Daniel, 28.08.2026); wer gemeint ist, steht im Auftrag. Seit 4.0.16 ordnet der Bau über die
+      Folgentitel zu, geraten wird nichts.
     */
     const buendel =
       auftrag.folgen && hier > auftrag.folgen
@@ -4134,6 +3442,38 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
             { von: hier - auftrag.folgen + 1, bis: hier },
           ]
         : null
+    return buendel
+  }
+  /** Kastenzeilen zur Folgenzahl der Seite gegen die erwartete. */
+  function folgenZeilen(auftrag, hier) {
+    if (buendelFenster(auftrag, hier)) {
+      /*
+        **Zuordnen ist Sache des Baus, nicht Daniels.** Bis 4.0.16 standen hier Knöpfe „Als Folgen 1–12 melden“
+        (eine Sackgasse, Daniel 30.08.2026); seit 3.77 trägt jede Meldung ihre Folgen einzeln mit, und
+        `pipeline/fetch-rohfolgen.ts` legt sie über TMDBs Folgentitel auf unsere Zählung. Es bleibt die Auskunft.
+      */
+      return [
+        kastenZeile('ak-such-hinweis', `${hier} Folgen hier, ${auftrag.folgen} erwartet — Prime bündelt mehrere Teile`),
+        kastenZeile('ak-such-gut', 'Alles melden genügt; welche Folgen zu diesem Titel gehören, entscheidet der Bau über die Folgentitel'),
+      ]
+    }
+    if (auftrag.folgen && hier && hier < auftrag.folgen) {
+      /*
+        **Weniger Folgen heißt: Prime teilt, wo wir zusammenfassen.**
+
+        „Chibi Maruko-chan" führt Prime als Staffel 1 mit 52 Folgen, unser Bestand
+        die Reihe mit 142 (Daniel, 28.08.2026, mit Bild). Gemeldet wird trotzdem —
+        was hier steht, ist wahr, es ist nur ein Teil. Welcher, entscheidet der Bau
+        über die Folgentitel.
+      */
+      return [
+        kastenZeile('ak-such-hinweis', `${hier} Folgen hier, ${auftrag.folgen} erwartet — die Reihe ist aufgeteilt, melden ist richtig`),
+      ]
+    }
+    return []
+  }
+  /** Gesuchte und offene Staffel; `falsch` nur, wenn der Auftragstitel eine Staffel wirklich nennt und sie abweicht. */
+  function staffelAbweichung(auftrag) {
     /*
       **Die offene Staffel muss die gesuchte sein.**
 
@@ -4186,100 +3526,34 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     const auftragNenntStaffel = NENNT_STAFFEL.test(auftrag.titel ?? '')
     const falscheStaffel =
       auftragNenntStaffel && Number.isFinite(offeneStaffel) && offeneStaffel !== gesuchteStaffel
+    return { falsch: falscheStaffel, gesucht: gesuchteStaffel, offene: offeneStaffel }
+  }
+  /** Bei falscher Staffel: Knopf weg und zwei Kastenzeilen, sonst nichts. */
+  function staffelZeilen(auftrag) {
+    const { falsch, gesucht, offene } = staffelAbweichung(auftrag)
+    if (!falsch) return []
     /*
-      **Der Knopf entsteht rund 950 Zeilen weiter unten — vorher wirft jeder
-      Zugriff.**
-
-      `const knopf = document.createElement('button')` steht im selben Scope, und
-      `const` hebt den Namen hoch, aber nicht den Wert. `zeigeAuftragshinweis()`
-      läuft beim Seitenaufbau, also regelmäßig davor:
-
-          Uncaught (in promise) ReferenceError:
-          Cannot access 'knopf' before initialization
-          amazon.js:2398 (zeigeAuftragshinweis)
-
-      Daniel hat es am 28.08.2026 in der Fehlerliste der Erweiterung gefunden —
-      zusammen mit der Meldung, die Erweiterung friere den Rechner ein. Beides
-      gehört zusammen: Der Fehler entsteht in einem `await`-Zweig, wird als
-      abgelehnte Zusage geschluckt und wiederholt sich bei jedem Takt. Chrome
-      hält zu jeder davon einen Stapelauszug fest.
-
-      **Das ist derselbe Fehler wie bei `listenId` am 25.08.2026**, und dieselbe
-      Lehre gilt: Ein `let` oder `const` weiter unten liefert kein `undefined`,
-      es wirft. Ein `typeof` hilft hier nicht — auch das wirft in der toten Zone.
+      **Ist der Knopf noch nicht angelegt, wirft jeder Zugriff.** `const` hebt den Namen hoch, nicht den Wert
+      („Cannot access 'knopf' before initialization“, Daniel, 28.08.2026); derselbe Fehler wie bei `listenId`
+      am 25.08.2026, und auch `typeof` hilft nicht — darum der `try`.
     */
-    if (falscheStaffel) {
-      try {
-        knopf.style.display = 'none'
-      } catch {
-        /* Der Knopf existiert noch nicht; er wird beim Aufbau ohnehin gezeichnet. */
-      }
+    try {
+      knopf.style.display = 'none'
+    } catch {
+      /* Der Knopf existiert noch nicht; er wird beim Aufbau ohnehin gezeichnet. */
     }
-    const teilZeilen = []
-    if (falscheStaffel) {
-      teilZeilen.push(
-        kastenZeile('ak-such-warn', `Hier steht Staffel ${offeneStaffel} — gesucht ist Staffel ${gesuchteStaffel}`),
-        kastenZeile('ak-such-hinweis', 'Oben die richtige Staffel wählen, dann melden'),
-      )
-    }
-    if (buendel) {
-      /*
-        **Zuordnen ist Sache des Baus, nicht Daniels.**
-
-        Hier standen bis 4.0.16 Knöpfe „Als Folgen 1–12 melden" — Daniel sollte
-        die Folgentitel vergleichen und den Bereich wählen. Sein Einwand vom
-        30.08.2026 trifft: „wozu muss ich 1-12 überhaupt melden wenn du die 24
-        bereits gemeldet und im katalog hast, du hättest die verlinkung selbst
-        machen und den eintrag aus der prüfliste nehmen können."
-
-        Er hat recht, und es steht so schon in CLAUDE.md: Seit 3.77 trägt jede
-        Meldung ihre Folgen einzeln mit — Nummer, Titel, Datum, Laufzeit —, und
-        `pipeline/fetch-rohfolgen.ts` legt sie über TMDBs Folgentitel auf unsere
-        Zählung. „Sammeln und zuordnen sind zwei Arbeiten, und nur die erste
-        passiert im Browser."
-
-        Die Knöpfe waren außerdem eine Sackgasse: Sie setzten nur den Bereich
-        und meldeten nichts; der Melde-Knopf daneben stand auf „✓ alles
-        gemeldet" und war gesperrt.
-
-        Was bleibt, ist die Auskunft — sie erklärt, warum hier mehr Folgen
-        stehen als erwartet.
-      */
-      teilZeilen.push(
-        kastenZeile('ak-such-hinweis', `${hier} Folgen hier, ${auftrag.folgen} erwartet — Prime bündelt mehrere Teile`),
-        kastenZeile('ak-such-gut', 'Alles melden genügt; welche Folgen zu diesem Titel gehören, entscheidet der Bau über die Folgentitel'),
-      )
-    } else if (auftrag.folgen && hier && hier < auftrag.folgen) {
-      /*
-        **Weniger Folgen heißt: Prime teilt, wo wir zusammenfassen.**
-
-        „Chibi Maruko-chan" führt Prime als Staffel 1 mit 52 Folgen, unser Bestand
-        die Reihe mit 142 (Daniel, 28.08.2026, mit Bild). Gemeldet wird trotzdem —
-        was hier steht, ist wahr, es ist nur ein Teil. Welcher, entscheidet der Bau
-        über die Folgentitel.
-      */
-      teilZeilen.push(
-        kastenZeile('ak-such-hinweis', `${hier} Folgen hier, ${auftrag.folgen} erwartet — die Reihe ist aufgeteilt, melden ist richtig`),
-      )
-    }
+    return [
+      kastenZeile('ak-such-warn', `Hier steht Staffel ${offene} — gesucht ist Staffel ${gesucht}`),
+      kastenZeile('ak-such-hinweis', 'Oben die richtige Staffel wählen, dann melden'),
+    ]
+  }
+  /** Warnzeile, wenn das Jahr der Seite mindestens fünf Jahre vom Jahr des Auftrags abweicht. */
+  function jahrZeilenFuer(auftrag) {
     /*
-      **Gleicher Name, anderes Jahrzehnt — dann ist es ein anderes Werk.**
-
-      „Elysium" steht bei uns als koreanischer Mecha-Film von 2003 (AniList
-      2941). Die Prime-Suche führt auf den Hollywood-Film mit Matt Damon von
-      2013, und der Kasten bot an, den zu melden. Titel, Typ und Folgenzahl stimmen
-      dort alle überein — nur das Jahr nicht.
-
-      Ein Jahr allein widerlegt noch nichts: Zwischen japanischer
-      Erstausstrahlung und deutscher Veröffentlichung liegen regelmäßig ein, zwei
-      Jahre, und Prime nennt oft das Datum der eigenen Fassung. Der zweite
-      Elysium-Treffer (2005 bei Prime, 2003 bei uns) ist genau so ein Fall und
-      muss durchgehen. Ab **fünf** Jahren Abstand ist es keine Fassung mehr,
-      sondern ein anderer Film.
-
-      Gemeldet wird trotzdem nicht verhindert — Daniel sieht die Seite, wir
-      nicht. Der Kasten sagt beide Jahreszahlen, und der AniList-Verweis
-      daneben klärt den Rest.
+      **Gleicher Name, anderes Jahrzehnt — dann ist es ein anderes Werk.** „Elysium“ (2003, Mecha-Film) gegen den
+      Hollywood-Film von 2013: Titel, Typ und Folgenzahl stimmten, nur das Jahr nicht. Ein, zwei Jahre Abstand
+      sind normal (deutsche Fassung), ab **fünf** ist es keine Fassung mehr. Melden bleibt möglich, der Kasten
+      nennt beide Jahre.
     */
     const jahrZeilen = []
     if (Number.isFinite(auftrag.jahr)) {
@@ -4311,167 +3585,114 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         )
       }
     }
-
+    return jahrZeilen
+  }
+  /** Die Checkliste der bestätigten Ausgaben (oder die Auswahl der Fassungen), leer bei einem Fehler. */
+  function erwartungsKasten(auftrag) {
     /*
-      **Nach einem Staffelwechsel schweigt der Kasten über die Seite.**
-
-      Daniel am 30.08.2026 an „Pokémon — Sonne & Mond": Er wechselte im
-      Auswahlfeld auf „Ultra-Legenden" (Adresse `s2204`, Seite zeigt 2020, 14
-      Folgen) — im Kasten stand weiter „Diese Seite ist von 1999" und „Hier
-      steht Staffel 201".
-
-      Der Grund steht seit dem 24.08.2026 in CLAUDE.md: **Amazon tauscht beim
-      Wechsel über das Auswahlfeld den Quelltext nicht aus.** Jahr und
-      Staffelnummer stammen von dort und gehören danach zur alten Staffel.
-
-      Eine falsche Auskunft ist schlechter als keine — die beiden Zeilen fallen
-      weg, bis die Seite frisch geladen ist. Was der Kasten sonst sagt (Titel,
-      erwartete Folgenzahl, Zugangsart), hängt am Auftrag und bleibt richtig.
+      **Dieselbe Checkliste wie auf der Trefferliste — hier ohne Ankreuzen.** Die aktuelle Seite ist markiert und
+      trägt keinen Sprung, die anderen tragen ihr „öffnen“, und was gemeldet ist, hat ein Häkchen.
     */
-    const seitenAngabenGelten = !quelltextVeraltet()
+    try {
+      const a = suchauftrag()
+      /*
+        **Der Briefkasten gewinnt, der Vermerk überbrückt.**
 
-    hinweisKasten(
-      auftrag.titel,
-      auftrag.folgen ? `${auftrag.folgen} ${auftrag.folgen === 1 ? 'Folge' : 'Folgen'} erwartet` : '',
-      ...(andereSeite
-        ? [kastenZeile('ak-such-warn', 'Andere Seite als der Treffer aus der Suche — vor dem Melden prüfen')]
-        : []),
-      ...(seitenAngabenGelten
-        ? [...jahrZeilen, ...teilZeilen]
+        Auf einer frisch geladenen Titelseite ist `briefkastenErwartungen`
+        beim ersten Zeichnen noch leer; die Checkliste fehlte damit genau
+        dann, wenn sie gebraucht wird — direkt nach dem Sprung von der
+        Suchseite (Daniel, 09.09.2026, mit Bild). Der Vermerk aus dem
+        `sessionStorage` trägt dieselbe Auswahl und ist sofort da.
+      */
+      const suchUrlHier = a?.suchUrl ?? eintrag?.url ?? ''
+      const erwartet = erwartungZu(suchUrlHier) ?? (Array.isArray(a?.erwartet) ? a.erwartet : [])
+      if (!erwartet || !erwartet.length) return fassungenAuswahl({ ...auftrag, suchUrl: suchUrlHier })
+      const hier = asin()
+      reiheMerken(erwartet)
+      const gruppe = document.createElement('div')
+      gruppe.className = 'ak-such-gruppe'
+      for (const k of erwartet) gruppe.appendChild(erwartungsZeile(k, hier, suchUrlHier, erwartet))
+      return [gruppe]
+    } catch {
+      return []
+    }
+  }
+  /** Eine Zeile der Checkliste: Häkchen, Kennung und, außer auf der eigenen Seite, der Sprung. */
+  function erwartungsZeile(k, hier, suchUrlHier, erwartet) {
+    /* Der Briefkasten weiß es später, diese Sitzung weiß es sofort. */
+    const fertig = globalThis.akPrimeSeiteGemeldet(k, briefkastenSeiten, selbstGemeldeteSeiten)
+    const dieseSeite = zurReihe(k, hier)
+    const zeile = document.createElement('div')
+    zeile.className = 'ak-such-auswahl' + (dieseSeite ? ' ak-such-hier' : '')
+    const stand = document.createElement('span')
+    stand.className = fertig ? 'ak-such-haken' : 'ak-such-offen'
+    stand.textContent = fertig ? '✓' : '○'
+    stand.title = fertig ? 'gemeldet' : 'noch offen'
+    zeile.append(stand, document.createTextNode(' ' + k + (String(k) === String(hier) ? ' — diese Seite' : dieseSeite ? ' — diese Reihe' : '')))
+    if (!dieseSeite) zeileKlickbar(zeile, k, suchUrlHier, erwartet)
+    return zeile
+  }
+  /** Macht die Zeile zum Sprung auf die andere Ausgabe; der Auftrag reist mit. */
+  function zeileKlickbar(zeile, k, suchUrlHier, erwartet) {
+    /*
+      **Ohne Ankreuzfeld ist die Zeile selbst der Knopf.**
+
+      Auf der Trefferliste braucht jede Zeile ein Ankreuzfeld — dort wird
+      ausgewählt, und ein Klick auf die Zeile würde die Auswahl umwerfen.
+      Hier gibt es nichts auszuwählen: Die Zeile hat genau einen Zweck,
+      und dafür braucht sie keinen eigenen Knopf daneben (Daniel,
+      02.09.2026).
+
+      Auf die Seite, auf der man steht, führt weiterhin nichts.
+    */
+    zeile.classList.add('ak-such-klickbar')
+    zeile.title = `${k} öffnen`
+    zeile.addEventListener('click', (e) => {
+      e.preventDefault()
+      /*
+        **Der Auftrag reist mit — sonst steht die Zielseite ohne da.**
+
+        Der Sprung auf der Trefferliste merkt ihn seit 4.10.10; dieser
+        hier war neu und tat es nicht. Wer von einer Ausgabe zur
+        anderen springt, landete deshalb auf einer Seite, die ihren
+        Auftrag erst über die Erwartung wiederfinden musste — und
+        solange der Briefkasten noch nicht geantwortet hatte, gar nicht
+        (Daniel, 02.09.2026: „über die prüfliste geöffnet" — nur so
+        ging es).
+      */
+      try {
         /*
-          **„Titel gewechselt", nicht „Staffel gewechselt".** Der Wächter
-          darüber schlägt seit dem 09.09.2026 nur noch an, wenn der Quelltext
-          zu einem anderen **Werk** gehört — beim Staffelwechsel liefert er
-          bauartbedingt false (siehe `quelltextVeraltet()`). Die alte
-          Beschriftung nannte eine Ursache, die es nie war.
+          **Fehlt der Merker, wird er aus dem Eintrag gebaut.** Die
+          Checkliste steht auch dann da, wenn der Auftrag nur über die
+          Erwartung gefunden wurde (`eintragFuer()`); ohne diesen Zweig
+          reiste er von hier aus nicht mit, und die Zielseite fing bei
+          null an.
         */
-        : [kastenZeile('ak-such-hinweis', 'Titel gewechselt — für Jahr und Staffelnummer die Seite neu laden')]),
-      /*
-        **Dieselbe Checkliste wie auf der Trefferliste — hier ohne Ankreuzen.**
-
-        Wer zwei Ausgaben bestätigt hat, arbeitet sie nacheinander ab und braucht
-        auf jeder Seite dasselbe Bild: welche gehören dazu, welche sind schon
-        gemeldet, und wie komme ich zur nächsten.
-
-        Vorher stand hier ein Knopf „nochmal ansehen", der auf den **anderen**
-        Titel führte — verwirrend, weil er wie eine Handlung für diese Seite
-        aussah. Jetzt: Die aktuelle Seite ist markiert und
-        trägt keinen Sprung, die anderen tragen ihr „öffnen", und was gemeldet
-        ist, hat ein Häkchen.
-      */
-      ...(() => {
-        try {
-          const a = suchauftrag()
-          /*
-            **Der Briefkasten gewinnt, der Vermerk überbrückt.**
-
-            Auf einer frisch geladenen Titelseite ist `briefkastenErwartungen`
-            beim ersten Zeichnen noch leer; die Checkliste fehlte damit genau
-            dann, wenn sie gebraucht wird — direkt nach dem Sprung von der
-            Suchseite (Daniel, 09.09.2026, mit Bild). Der Vermerk aus dem
-            `sessionStorage` trägt dieselbe Auswahl und ist sofort da.
-          */
-          const suchUrlHier = a?.suchUrl ?? eintrag?.url ?? ''
-          const erwartet = erwartungZu(suchUrlHier) ?? (Array.isArray(a?.erwartet) ? a.erwartet : [])
-          if (!erwartet || !erwartet.length) return fassungenAuswahl({ ...auftrag, suchUrl: suchUrlHier })
-          const hier = asin()
-          reiheMerken(erwartet)
-          const gruppe = document.createElement('div')
-          gruppe.className = 'ak-such-gruppe'
-          for (const k of erwartet) {
-            /* Der Briefkasten weiß es später, diese Sitzung weiß es sofort. */
-            const fertig = globalThis.akPrimeSeiteGemeldet(k, briefkastenSeiten, selbstGemeldeteSeiten)
-            const dieseSeite = zurReihe(k, hier)
-            const zeile = document.createElement('div')
-            zeile.className = 'ak-such-auswahl' + (dieseSeite ? ' ak-such-hier' : '')
-            const stand = document.createElement('span')
-            stand.className = fertig ? 'ak-such-haken' : 'ak-such-offen'
-            stand.textContent = fertig ? '✓' : '○'
-            stand.title = fertig ? 'gemeldet' : 'noch offen'
-            zeile.append(stand, document.createTextNode(' ' + k + (String(k) === String(hier) ? ' — diese Seite' : dieseSeite ? ' — diese Reihe' : '')))
-            /*
-              **Ohne Ankreuzfeld ist die Zeile selbst der Knopf.**
-
-              Auf der Trefferliste braucht jede Zeile ein Ankreuzfeld — dort wird
-              ausgewählt, und ein Klick auf die Zeile würde die Auswahl umwerfen.
-              Hier gibt es nichts auszuwählen: Die Zeile hat genau einen Zweck,
-              und dafür braucht sie keinen eigenen Knopf daneben (Daniel,
-              02.09.2026).
-
-              Auf die Seite, auf der man steht, führt weiterhin nichts.
-            */
-            if (!dieseSeite) {
-              zeile.classList.add('ak-such-klickbar')
-              zeile.title = `${k} öffnen`
-              zeile.addEventListener('click', (e) => {
-                e.preventDefault()
-                /*
-                  **Der Auftrag reist mit — sonst steht die Zielseite ohne da.**
-
-                  Der Sprung auf der Trefferliste merkt ihn seit 4.10.10; dieser
-                  hier war neu und tat es nicht. Wer von einer Ausgabe zur
-                  anderen springt, landete deshalb auf einer Seite, die ihren
-                  Auftrag erst über die Erwartung wiederfinden musste — und
-                  solange der Briefkasten noch nicht geantwortet hatte, gar nicht
-                  (Daniel, 02.09.2026: „über die prüfliste geöffnet" — nur so
-                  ging es).
-                */
-                try {
-                  /*
-                    **Fehlt der Merker, wird er aus dem Eintrag gebaut.** Die
-                    Checkliste steht auch dann da, wenn der Auftrag nur über die
-                    Erwartung gefunden wurde (`eintragFuer()`); ohne diesen Zweig
-                    reiste er von hier aus nicht mit, und die Zielseite fing bei
-                    null an.
-                  */
-                  const a2 =
-                    suchauftrag() ??
-                    (suchUrlHier ? { titel: suchliste[suchUrlHier]?.titel ?? null, suchUrl: suchUrlHier, erwartet } : null)
-                  if (a2?.suchUrl) suchauftragMerken({ ...a2, zielAsin: String(k) })
-                } catch {
-                  /* Ohne Merker geht es über die Erwartung — nur langsamer. */
-                }
-                location.href = `https://www.amazon.de/gp/video/detail/${k}`
-              })
-            }
-            gruppe.appendChild(zeile)
-          }
-          return [gruppe]
-        } catch {
-          return []
-        }
-      })(),
-      /*
-        Hier stand „Zeigt die Seite deutlich weniger, ist es ein anderes Werk" —
-        entfernt am 02.09.2026 auf Daniels Wunsch: „das kann weg. ist klar."
-        Ein Hinweis, der nur wiederholt, was der Leser ohnehin sieht, kostet
-        Platz und Aufmerksamkeit für die Zeilen, die etwas sagen.
-      */
-      /*
-        **„Nicht bei Prime" gehört auch auf die Titelseite.**
-
-        Auf der Suchseite steht der Knopf seit dem 30.08.2026 — dort sieht man,
-        dass kein Treffer passt. Auf der Titelseite fehlte er, und genau dort
-        merkt man es oft erst: „Pinocchio" verlangt 52 Folgen, die geöffnete
-        Seite führt 18 (Daniel, 31.08.2026, mit Bild).
-
-        Kurz stand daneben ein Schalter „ohne Zuordnung", der die Meldung von
-        ihrem Auftrag löste. Er ist wieder weg — Daniel: „warum ohne zuordnung
-        und nicht bei prime beides?? eins von beidem reicht. besser nicht bei
-        prime, weil das funktioniert."
-
-        Der Knopf ist derselbe wie im Treffer-Kasten und meldet unter der
-        Suchadresse; die Notiz nennt, dass die geöffnete Titelseite nicht passt.
-      */
-      ...(istGemeldet(auftrag.suchUrl)
-        ? []
-        : [
-            kastenKnopf('Nicht bei Prime — melden', (k) =>
-              nichtBeiPrimeMelden(auftrag, { art: 'titelseite' }, k),
-            ),
-          ]),
-    )
-    return true
+        const a2 =
+          suchauftrag() ??
+          (suchUrlHier ? { titel: suchliste[suchUrlHier]?.titel ?? null, suchUrl: suchUrlHier, erwartet } : null)
+        if (a2?.suchUrl) suchauftragMerken({ ...a2, zielAsin: String(k) })
+      } catch {
+        /* Ohne Merker geht es über die Erwartung — nur langsamer. */
+      }
+      location.href = `https://www.amazon.de/gp/video/detail/${k}`
+    })
+  }
+  /** Der „Nicht bei Prime“-Knopf, solange unter der Suchadresse noch nichts gemeldet ist. */
+  function nichtBeiPrimeKnopf(auftrag) {
+    /* „Zeigt die Seite deutlich weniger, ist es ein anderes Werk“ ist entfallen (Daniel, 02.09.2026: „das kann weg“). */
+    /*
+      **„Nicht bei Prime“ gehört auch auf die Titelseite.** Auf der Suchseite steht der Knopf seit dem 30.08.2026;
+      auf der Titelseite merkt man es oft erst („Pinocchio“: 52 Folgen verlangt, 18 geführt, Daniel, 31.08.2026).
+      Der Knopf ist derselbe wie im Treffer-Kasten und meldet unter der Suchadresse.
+    */
+    return istGemeldet(auftrag.suchUrl)
+      ? []
+      : [
+          kastenKnopf('Nicht bei Prime — melden', (k) =>
+            nichtBeiPrimeMelden(auftrag, { art: 'titelseite' }, k),
+          ),
+        ]
   }
   /*
     **Sofort, nicht am Ende des Aufbaus.** Eine Suchseite trägt keine Kennung,
@@ -5149,19 +4370,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       if (!antwort.ok) return
       const daten = await antwort.json()
       if (!Array.isArray(daten.adressen)) return
-      /*
-        **`gemeldet` statt `adressen` — der Unterschied kostete jede Meldung
-        ihre Wirkung.**
-
-        `adressen` führt nur, was der Datenlauf noch nicht abgeholt hat. Wer
-        einen Titel meldete und danach lief ein Datenlauf, fand ihn am nächsten
-        Tag wieder in der Prüfliste — die Meldung war da, nur eben nicht mehr
-        „im Briefkasten".
-
-        Der Rückfall auf `adressen` gilt für die Minuten zwischen dem Ausrollen
-        der Erweiterung und dem des Workers; danach ist `gemeldet` immer da.
-      */
-      briefkastenAdressen = new Set(Array.isArray(daten.gemeldet) ? daten.gemeldet : daten.adressen)
+      const lesung = globalThis.akPrimeBriefkastenLesen(daten)
+      briefkastenAdressen = lesung.adressen
       /*
         **Der Briefkasten räumt den lokalen Speicher auf — an einer Stelle, nicht an siebzehn.**
 
@@ -5193,20 +4403,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       } catch {
         /* Im Zweifel bleibt der Speicher, wie er war — lieber ein Titel zu viel als einer zu wenig. */
       }
-      /*
-        Die Suchadressen, unter denen gemeldet wurde — seit dem 02.09.2026 weiß
-        der Briefkasten sie, und damit entscheidet er auch dort. Vorher blieb
-        für Suchadressen nur der lokale Vermerk, und der ist nicht abgeglichen.
-      */
-      const neueSuchen = Array.isArray(daten.gemeldeteSuchen) ? new Set(daten.gemeldeteSuchen) : null
-      /* Die Seiten, auf denen schon nachgesehen wurde — siehe `seiteOffen`. */
-      const neueSeiten = Array.isArray(daten.gemeldeteSeiten) ? new Set(daten.gemeldeteSeiten) : null
-      /*
-        Welche Ausgaben zu einem Suchauftrag gehören — bestätigt von Daniel, und
-        beim Worker gespeichert. Nicht im Browser: Der erste Anlauf legte es in
-        `sessionStorage` ab und war nach einem Neuladen weg (02.09.2026).
-      */
-      const neueErwartungen = daten.erwartungen && typeof daten.erwartungen === 'object' ? daten.erwartungen : null
       briefkastenGeholtAm = Date.now()
       /*
         **Im selben Takt der Stand, den die Statusanzeige zeigt.**
@@ -5217,9 +4413,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         die Überbrückung in `frischGemeldet` die Adresse.
       */
       standZiele = (await globalThis.akPrimeStandLaden(WORKER, liste, frischGemeldet)) ?? standZiele // ohne Stand gilt in `fertig()` die ältere Rechnung
-      briefkastenSuchen = neueSuchen // erst mit standZiele: die Zählung ist bis 2 h alt
-      briefkastenSeiten = neueSeiten
-      briefkastenErwartungen = neueErwartungen
+      briefkastenSuchen = lesung.suchen // erst mit standZiele: die Zählung ist bis 2 h alt
+      briefkastenSeiten = lesung.seiten
+      briefkastenErwartungen = lesung.erwartungen
       try {
         uebersichtZeichnen()
       } catch {
@@ -5278,6 +4474,121 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
   }
 
+  /** Prüfliste-Suche: der Worker-Stand entscheidet; `undefined` = hier nicht zuständig. */
+  function gemeldetNachWorkerStand(url) {
+    /*
+      **Für eine Suche der Prüfliste entscheidet der Worker-Stand — wie bei den Titelseiten.**
+
+      Daniel am 15.09.2026, mit zwei Bildern: Statusanzeige „Amazon 11 offen ·
+      8 Titel · 3 Suchen", die Erweiterung „8 Prime-Titel · 2 Suchen offen".
+      Am 14.09.2026 war nur `fertig()` auf `?stand=1` umgestellt worden, die
+      Suchen rechneten weiter mit Meldungen aller Zeiten. Die neue Ausgaben-Suche
+      für „Bungo Stray Dogs" trägt dieselbe Adresse wie eine Suche, die Wochen
+      vorher gemeldet worden war, und galt deshalb als erledigt.
+
+      Nur für Adressen der Prüfliste: Eine Weitersuche („Kürzer suchen") steht
+      nicht im Stand und darf daraus nicht „gemeldet" ableiten. Eine
+      angekreuzte Erwartung bleibt, was sie ist: Erst alle Ausgaben machen den
+      Auftrag fertig.
+    */
+    if (standZiele && suchliste?.[url]) {
+      if (standZiele.has(url) && !frischGemeldet.has(url) && !globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return false
+      const erwartetStand = erwartungZu(url)
+      if (erwartetStand && briefkastenSeiten) {
+        return erwartetStand.every((k) => briefkastenSeiten.has(String(k)))
+      }
+      return true
+    }
+    return undefined
+  }
+
+  /** Angekreuzte Erwartung und Adressen des Briefkastens; `undefined` = hier nicht zuständig. */
+  function gemeldetNachErwartung(url) {
+    /*
+      **Eine Suchadresse kann der Briefkasten gar nicht kennen.**
+
+      Für Titelseiten ist er die einzige Quelle, und das bleibt so — dort
+      entscheidet er auch gegen einen lokalen Vermerk (28.08.2026).
+
+      Eine Suchadresse landet dort aber nur in einem einzigen Fall: wenn
+      „nicht bei Prime" gemeldet wurde. Wer den Treffer **findet**, meldet
+      unter der Titeladresse — und die Suchadresse bleibt dem Worker
+      unbekannt. `suchAbhaken()` trug sie hilfsweise in die geholte Liste
+      ein, und der nächste Abruf warf sie sofort wieder hinaus.
+
+      Sichtbar wurde das an „Jormungand: Perfect Order": gemeldet, Knopf auf
+      „alles gemeldet", und der Sucheintrag stand weiter in der Liste.
+
+      Deshalb gilt hier beides. Das ist keine Rückkehr zum alten Zustand,
+      sondern die Trennung, die vorher fehlte: Der Briefkasten entscheidet,
+      wo er etwas wissen kann.
+    */
+    /*
+      **Die Erwartung steht vor allem anderen — auch vor dem Briefkasten.**
+
+      Dieser Zweig hier fragte zuerst: Steht die Adresse unter den je gemeldeten?
+      Bei einem Suchauftrag steht sie dort, sobald **eine** Ausgabe gemeldet ist —
+      und damit galt der Auftrag als fertig, obwohl die zweite noch offen war.
+
+      Belegt am 02.09.2026 im Diagnosebericht, nach drei Vermutungen:
+
+          erwartet     B0BYY9NN5D:offen · B0B8TN9LSJ:gemeldet
+          istGemeldet  true          <- falsch
+
+      Wo ein Mensch angekreuzt hat, was zusammengehört, entscheidet das — und
+      sonst nichts.
+    */
+    const erwartetVorab = erwartungZu(url)
+    if (erwartetVorab && briefkastenSeiten) {
+      return erwartetVorab.every((k) => briefkastenSeiten.has(String(k)))
+    }
+    if (briefkastenAdressen?.has(url)) return true
+    return undefined
+  }
+
+  /** Hat der Briefkasten die Suchen geholt, entscheidet er; `undefined` = noch nicht geholt. */
+  function gemeldetNachBriefkastenSuchen(url) {
+    /*
+      **Auch für eine Suchadresse entscheidet jetzt der Briefkasten.**
+
+      Seit dem 02.09.2026 trägt jede Meldung die Suchadresse mit, unter der ihr
+      Auftrag stand (`suchUrl`, Migration 025). Damit ist die Lücke zu, wegen
+      der es hier überhaupt einen lokalen Zweig gab: Wird eine Meldung
+      verworfen, verschwindet sie aus **beiden** Listen, und der Auftrag steht
+      wieder offen — ohne Konsolenbefehl.
+
+      Daniels Regel vom 28.08.2026: „gemeldet/nicht gemeldet sollte ebenfalls
+      synchron remote abgeglichen werden, kein lokales zurücksetzen only, kein
+      localstorage dafür … single source of truth."
+    */
+    /*
+      **Hat der Briefkasten geantwortet, entscheidet er allein — auch gegen
+      den lokalen Vermerk.**
+
+      Bis 4.16.6 stand hier `|| suchErledigtFrisch(url)`, und damit war der
+      Vermerk nicht mehr Überbrückung, sondern zweite Wahrheit: Wer eine
+      Meldung serverseitig verwarf, um einen Titel noch einmal prüfen zu
+      lassen, sah den Eintrag in Daniels Browser trotzdem nicht wieder — es
+      brauchte einen Konsolenbefehl bei ihm.
+
+      Daniel am 09.09.2026: „mach das die prüfliste synchron ist … sodass du
+      einträge beliebig zur prüfung geben kannst, ich will keine console
+      commands bei mir lokal ausführen." Und schon am 28.08.2026: „single
+      source of truth."
+
+      Der Vermerk wird dabei **aufgeräumt**, nicht nur übergangen — sonst
+      bliebe er liegen und entschiede beim nächsten Start wieder mit, solange
+      der Briefkasten noch schweigt.
+    */
+    if (briefkastenSuchen) {
+      const gefuehrt = briefkastenSuchen.has(url)
+      if (!gefuehrt && globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return true // frischer Vermerk bleibt
+      if (!gefuehrt && suchErledigt[url]) vermerkVerwerfen(url)
+      return gefuehrt
+    }
+    return undefined
+  }
+
   function istGemeldet(url) {
     /*
       **Als Funktionsdeklaration, und der Rumpf in try.**
@@ -5292,106 +4603,12 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       die richtige Antwort — nicht gemeldet, also offen.
     */
     try {
-      /*
-        **Eine Suchadresse kann der Briefkasten gar nicht kennen.**
-
-        Für Titelseiten ist er die einzige Quelle, und das bleibt so — dort
-        entscheidet er auch gegen einen lokalen Vermerk (28.08.2026).
-
-        Eine Suchadresse landet dort aber nur in einem einzigen Fall: wenn
-        „nicht bei Prime" gemeldet wurde. Wer den Treffer **findet**, meldet
-        unter der Titeladresse — und die Suchadresse bleibt dem Worker
-        unbekannt. `suchAbhaken()` trug sie hilfsweise in die geholte Liste
-        ein, und der nächste Abruf warf sie sofort wieder hinaus.
-
-        Sichtbar wurde das an „Jormungand: Perfect Order": gemeldet, Knopf auf
-        „alles gemeldet", und der Sucheintrag stand weiter in der Liste.
-
-        Deshalb gilt hier beides. Das ist keine Rückkehr zum alten Zustand,
-        sondern die Trennung, die vorher fehlte: Der Briefkasten entscheidet,
-        wo er etwas wissen kann.
-      */
-      /*
-        **Die Erwartung steht vor allem anderen — auch vor dem Briefkasten.**
-
-        Dieser Zweig hier fragte zuerst: Steht die Adresse unter den je gemeldeten?
-        Bei einem Suchauftrag steht sie dort, sobald **eine** Ausgabe gemeldet ist —
-        und damit galt der Auftrag als fertig, obwohl die zweite noch offen war.
-
-        Belegt am 02.09.2026 im Diagnosebericht, nach drei Vermutungen:
-
-            erwartet     B0BYY9NN5D:offen · B0B8TN9LSJ:gemeldet
-            istGemeldet  true          <- falsch
-
-        Wo ein Mensch angekreuzt hat, was zusammengehört, entscheidet das — und
-        sonst nichts.
-      */
-      /*
-        **Für eine Suche der Prüfliste entscheidet der Worker-Stand — wie bei den Titelseiten.**
-
-        Daniel am 15.09.2026, mit zwei Bildern: Statusanzeige „Amazon 11 offen ·
-        8 Titel · 3 Suchen", die Erweiterung „8 Prime-Titel · 2 Suchen offen".
-        Am 14.09.2026 war nur `fertig()` auf `?stand=1` umgestellt worden, die
-        Suchen rechneten weiter mit Meldungen aller Zeiten. Die neue Ausgaben-Suche
-        für „Bungo Stray Dogs" trägt dieselbe Adresse wie eine Suche, die Wochen
-        vorher gemeldet worden war, und galt deshalb als erledigt.
-
-        Nur für Adressen der Prüfliste: Eine Weitersuche („Kürzer suchen") steht
-        nicht im Stand und darf daraus nicht „gemeldet" ableiten. Eine
-        angekreuzte Erwartung bleibt, was sie ist: Erst alle Ausgaben machen den
-        Auftrag fertig.
-      */
-      if (standZiele && suchliste?.[url]) {
-        if (standZiele.has(url) && !frischGemeldet.has(url) && !globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return false
-        const erwartetStand = erwartungZu(url)
-        if (erwartetStand && briefkastenSeiten) {
-          return erwartetStand.every((k) => briefkastenSeiten.has(String(k)))
-        }
-        return true
-      }
-      const erwartetVorab = erwartungZu(url)
-      if (erwartetVorab && briefkastenSeiten) {
-        return erwartetVorab.every((k) => briefkastenSeiten.has(String(k)))
-      }
-      if (briefkastenAdressen?.has(url)) return true
-      /*
-        **Auch für eine Suchadresse entscheidet jetzt der Briefkasten.**
-
-        Seit dem 02.09.2026 trägt jede Meldung die Suchadresse mit, unter der ihr
-        Auftrag stand (`suchUrl`, Migration 025). Damit ist die Lücke zu, wegen
-        der es hier überhaupt einen lokalen Zweig gab: Wird eine Meldung
-        verworfen, verschwindet sie aus **beiden** Listen, und der Auftrag steht
-        wieder offen — ohne Konsolenbefehl.
-
-        Daniels Regel vom 28.08.2026: „gemeldet/nicht gemeldet sollte ebenfalls
-        synchron remote abgeglichen werden, kein lokales zurücksetzen only, kein
-        localstorage dafür … single source of truth."
-      */
-      /*
-        **Hat der Briefkasten geantwortet, entscheidet er allein — auch gegen
-        den lokalen Vermerk.**
-
-        Bis 4.16.6 stand hier `|| suchErledigtFrisch(url)`, und damit war der
-        Vermerk nicht mehr Überbrückung, sondern zweite Wahrheit: Wer eine
-        Meldung serverseitig verwarf, um einen Titel noch einmal prüfen zu
-        lassen, sah den Eintrag in Daniels Browser trotzdem nicht wieder — es
-        brauchte einen Konsolenbefehl bei ihm.
-
-        Daniel am 09.09.2026: „mach das die prüfliste synchron ist … sodass du
-        einträge beliebig zur prüfung geben kannst, ich will keine console
-        commands bei mir lokal ausführen." Und schon am 28.08.2026: „single
-        source of truth."
-
-        Der Vermerk wird dabei **aufgeräumt**, nicht nur übergangen — sonst
-        bliebe er liegen und entschiede beim nächsten Start wieder mit, solange
-        der Briefkasten noch schweigt.
-      */
-      if (briefkastenSuchen) {
-        const gefuehrt = briefkastenSuchen.has(url)
-        if (!gefuehrt && globalThis.akPrimeBruecke(suchErledigt[url], Date.now())) return true // frischer Vermerk bleibt
-        if (!gefuehrt && suchErledigt[url]) vermerkVerwerfen(url)
-        return gefuehrt
-      }
+      const nachStand = gemeldetNachWorkerStand(url)
+      if (nachStand !== undefined) return nachStand
+      const nachErwartung = gemeldetNachErwartung(url)
+      if (nachErwartung !== undefined) return nachErwartung
+      const nachSuchen = gemeldetNachBriefkastenSuchen(url)
+      if (nachSuchen !== undefined) return nachSuchen
       /*
         **Solange der Briefkasten schweigt, gilt der lokale Vermerk — befristet.**
 
@@ -5599,87 +4816,35 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
   let letzteSignatur = null
 
-  function dialogFuellen() {
-    if (!dialog) return
-
-    /**
-     * Nur neu bauen, wenn sich wirklich etwas geändert hat.
-     *
-     * Ohne diese Zeile lief `dialogFuellen` zweimal je Sekunde durch, weil sie
-     * am Ende von `uebersichtZeichnen` steht und die im 500-ms-Takt läuft. Das
-     * Suchfeld bekam dabei jedes Mal neu den Fokus (es blinkte), und ein Klick,
-     * der zwischen `mousedown` und `mouseup` in einen Neuaufbau fiel, traf ein
-     * Element, das es nicht mehr gab — Daniel musste Titel mehrfach anklicken
-     * (24.08.2026).
-     */
-    /**
-     * Ein frisch geöffneter Dialog ist leer — der muss immer gefüllt werden.
-     *
-     * Der Wächter allein prüfte nur, ob sich am **Inhalt** etwas geändert hat.
-     * Beim Schließen und Neuöffnen ändert sich daran nichts, also baute er
-     * nichts: „es kommt backdrop aber kein dialog".
-     */
-    const signatur = listenSignatur()
-    if (signatur === letzteSignatur && dialog.querySelector('.ak-kasten')) return
-    letzteSignatur = signatur
-
-    // Was ein Neuaufbau sonst verschluckt: der eingetippte Suchbegriff, die
-    // Scrollposition und die Einstellung „Erledigte zeigen".
+  /** Was ein Neuaufbau sonst verschluckt: der eingetippte Suchbegriff, die Scrollposition, „Erledigte zeigen" und der Fokus. */
+  function dialogZustandMerken() {
     const altesFeld = dialog.querySelector('.ak-suche')
     const altesInhalt = dialog.querySelector('.ak-liste')
-    const merkeSuche = altesFeld ? altesFeld.value : ''
-    const merkeScroll = altesInhalt ? altesInhalt.scrollTop : 0
-    const merkeErledigte = !!dialog.querySelector('.ak-kasten.ak-mit-erledigten')
-    const hatteFokus = altesFeld && document.activeElement === altesFeld
+    return {
+      altesFeld,
+      suche: altesFeld ? altesFeld.value : '',
+      scroll: altesInhalt ? altesInhalt.scrollTop : 0,
+      erledigte: !!dialog.querySelector('.ak-kasten.ak-mit-erledigten'),
+      hatteFokus: altesFeld && document.activeElement === altesFeld,
+    }
+  }
 
-    dialog.textContent = ''
-
-    const kasten = document.createElement('div')
-    kasten.className = 'ak-kasten'
-    dialog.appendChild(kasten)
-
-    const kopf = document.createElement('div')
-    kopf.className = 'ak-kopf'
-    kasten.appendChild(kopf)
-    globalThis.AK_TAGESLIMIT?.hinweisAnhaengen(kasten)
-
-    const titelzeile = document.createElement('strong')
-    const offen = offeneZahl()
-    titelzeile.textContent = globalThis.akPrimeListenKopf(offen, kartenOffen())
-    kopf.appendChild(titelzeile)
-
-    const suche = document.createElement('input')
-    suche.className = 'ak-suche'
-    suche.type = 'search'
-    suche.placeholder = 'Suchen'
-    kopf.appendChild(suche)
-
-    // Erledigtes ist standardmäßig weg — dieselbe Entscheidung wie bei
-    // Netflix, und aus demselben Grund: Bei 300 abgehakten Zeilen findet man
-    // die offenen sonst nicht mehr.
+  /** Erledigtes ist standardmäßig weg (wie bei Netflix): bei 300 abgehakten Zeilen findet man die offenen sonst nicht mehr. */
+  function erledigteUmschalter(kasten) {
     const umschalter = document.createElement('button')
     umschalter.className = 'ak-umschalter'
     umschalter.type = 'button'
     umschalter.textContent = 'Erledigte zeigen'
     umschalterZeigen(umschalter, false)
     umschalter.addEventListener('click', () => umschalterZeigen(umschalter, kasten.classList.toggle('ak-mit-erledigten')))
-    kopf.appendChild(umschalter)
+    return umschalter
+  }
 
-    /**
-     * Die Abhak-Liste wegwerfen — ohne eine einzige Meldung zu verlieren.
-     *
-     * Beides zu trennen ist der Grund, warum das gefahrlos geht: Was gemeldet
-     * wurde, liegt beim Worker und trägt seine eigene Adresse. Hier steht nur,
-     * was **dieser Browser** für erledigt hält.
-     *
-     * Gebraucht wurde das am 24.08.2026: Ein Fehler in `seitenTitel()` hat
-     * Meldungen unter fremden Serien abgelegt („Ragna Crimson" auf einer
-     * Chaika-Seite), und der Knopf zeigte danach überall den Stand des falschen
-     * Titels. Eine kaputte Abhak-Liste lässt sich nicht reparieren — sie sagt
-     * ja nicht, welcher Eintrag falsch ist. Sie lässt sich nur neu aufbauen,
-     * und das kostet Daniel nichts als ein paar Klicks auf Titel, die er ohnehin
-     * schon gemeldet hat.
-     */
+  /**
+   * Die Abhak-Liste wegwerfen, ohne eine Meldung zu verlieren: Was gemeldet wurde, liegt beim Worker; hier steht nur,
+   * was dieser Browser für erledigt hält (24.08.2026: eine kaputte Liste lässt sich nur neu aufbauen).
+   */
+  function zuruecksetzenKnopf() {
     const zuruecksetzen = document.createElement('button')
     zuruecksetzen.className = 'ak-umschalter'
     zuruecksetzen.type = 'button'
@@ -5696,9 +4861,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       uebersichtZeichnen()
       zeichnen()
     })
-    kopf.appendChild(zuruecksetzen)
+    return zuruecksetzen
+  }
 
-    /* Der Durchgang über alle offenen Titel — siehe primeLaufStarten(). */
+  /** Der Durchgang über alle offenen Titel — siehe primeLaufStarten(). */
+  function durchgangKnopf() {
     const durchgang = document.createElement('button')
     const laeuft = Boolean(primeLaufLesen())
     durchgang.className = 'ak-umschalter' + (laeuft ? ' ak-selbst-an' : '')
@@ -5719,332 +4886,122 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       durchgang.textContent = 'nichts offen'
       durchgang.disabled = true
     })
-    kopf.appendChild(durchgang)
+    return durchgang
+  }
 
-    const ende = primeLaufEndeLesen()
-    if (ende) {
-      const zeile = document.createElement('div')
-      zeile.className = 'ak-hinweis ak-durchgang-ende'
-      zeile.textContent = akPrimeEndeText({ ...ende, suchen: suchOffen().length })
-      kasten.appendChild(zeile)
-    }
+  /** Kopf des Kastens: Tageslimit-Hinweis, Titelzeile, Suchfeld und die drei Knöpfe. */
+  function listenKopfBauen(kasten) {
+    const kopf = document.createElement('div')
+    kopf.className = 'ak-kopf'
+    kasten.appendChild(kopf)
+    globalThis.AK_TAGESLIMIT?.hinweisAnhaengen(kasten)
 
-    const inhalt = document.createElement('div')
-    inhalt.className = 'ak-liste'
-    kasten.appendChild(inhalt)
+    const titelzeile = document.createElement('strong')
+    const offen = offeneZahl()
+    titelzeile.textContent = globalThis.akPrimeListenKopf(offen, kartenOffen())
+    kopf.appendChild(titelzeile)
 
-    /**
-     * Offenes zuerst, Erledigtes ans Ende — und der gerade geöffnete Titel
-     * ganz oben, damit erkennbar ist, wo man steht.
-     */
-    const eintraege = Object.entries(liste).sort((a, b) => {
+    const suche = document.createElement('input')
+    suche.className = 'ak-suche'
+    suche.type = 'search'
+    suche.placeholder = 'Suchen'
+    kopf.appendChild(suche)
+
+    const umschalter = erledigteUmschalter(kasten)
+    kopf.appendChild(umschalter)
+    kopf.appendChild(zuruecksetzenKnopf())
+    kopf.appendChild(durchgangKnopf())
+    return { suche, umschalter }
+  }
+
+  let listenZeilenSatz = null
+  /** Die Zeilenbauer der Übersicht (`prime-listen-zeilen.js`), einmal mit den Lesern dieser Seite gebaut. */
+  function listenZeilen() {
+    listenZeilenSatz ??= globalThis.akPrimeListenZeilen({
+      fertig,
+      fortschritt,
+      gemeldetKurz,
+      nichtAngekommen,
+      staffelUebersicht,
+      istGemeldet,
+      erwartungZu,
+      gtiSprungMerken,
+      nichtBeiPrimeMelden,
+      primeLaufEndeLesen,
+      suchOffen,
+    })
+    return listenZeilenSatz
+  }
+
+  /** Offenes zuerst, Erledigtes ans Ende — und der gerade geöffnete Titel ganz oben, damit erkennbar ist, wo man steht. */
+  function listenEintraegeSortiert() {
+    return Object.entries(liste).sort((a, b) => {
       if (a[0] === listenId) return -1
       if (b[0] === listenId) return 1
       const d = Number(fertig(a[0])) - Number(fertig(b[0]))
       return d || a[1].titel.localeCompare(b[1].titel, 'de')
     })
+  }
 
-    for (const [asinEintrag, e] of eintraege) {
-      const zeile = document.createElement('div')
-      zeile.className = 'ak-zeile'
-      if (fertig(asinEintrag)) zeile.classList.add('ak-abgehakt')
-
-      const verweis = document.createElement('a')
-      verweis.className = 'ak-titel'
-      verweis.href = e.url
-      verweis.textContent = e.titel
-      if (asinEintrag === listenId) verweis.textContent = `▸ ${e.titel}`
-      /* JustWatch-Adresse: Der Auftrag reist über die Weiterleitung mit (siehe `gtiSprung`). */
-      if (String(asinEintrag).startsWith('amzn1.dv.gti.')) {
-        verweis.addEventListener('click', () => gtiSprungMerken(asinEintrag))
-      }
-      zeile.appendChild(verweis)
-
-      /**
-       * Getroffen wird die ganze Zeile, nicht nur der Linktext.
-       *
-       * Daniel am 24.08.2026: „das klick event in der liste sollte nicht auf
-       * dem linktext liegen sondern auf der zeile". Bei einem kurzen Titel ist
-       * der Streifen daneben breiter als der Text selbst — und ein Klick
-       * dorthin tat bisher nichts.
-       *
-       * Der Klick auf den Verweis selbst bleibt unberührt: Sonst würde er hier
-       * ein zweites Mal ausgelöst und der Titel ginge doppelt auf.
-       */
-      zeile.style.cursor = 'pointer'
-      zeile.addEventListener('click', (ev) => {
-        if (ev.target.closest('a')) return
-        if (ev.target.closest('button')) return
-        verweis.click()
-      })
-
-      /*
-        **„Gibt es dort nicht" braucht keinen Umweg über die Seite.**
-
-        Daniel am 05.09.2026: „warum gibt es in der liste kein button für 'nicht
-        auf prime' melden?" — und auf die Rückfrage, was der Knopf bedeuten
-        soll: „Ich hab nachgesehen, gibt's dort nicht."
-
-        Genau das meldet er: `befund: 'weg'` unter der Adresse des Auftrags,
-        also dasselbe Ergebnis wie der Knopf auf der Seite. Die Übernahme macht
-        daraus ein `available: false` und entfernt den Verweis.
-
-        Er steht **nicht** für „der Auftrag ist Unsinn" — dafür gibt es das X am
-        Kasten, das nur weglegt. Der Unterschied ist der zwischen einer Aussage
-        über das Angebot und einer über unsere Liste.
-      */
-      const nichtDa = document.createElement('button')
-      nichtDa.className = 'ak-umschalter ak-nichtda'
-      nichtDa.type = 'button'
-      nichtDa.textContent = '✕ nicht da'
-      nichtDa.title =
-        'Ich habe nachgesehen: Diesen Titel gibt es bei Prime Video nicht.\n' +
-        'Wird als „nicht verfügbar" gemeldet, der Verweis verschwindet aus dem Bestand.'
-      nichtDa.addEventListener('click', (ev) => {
-        ev.stopPropagation()
-        void nichtBeiPrimeMelden({ suchUrl: e.url, titel: e.titel }, { art: 'liste' }, nichtDa)
-      })
-      zeile.appendChild(nichtDa)
-
-      // Was an dieser Adresse hängt: mehrere Staffeln unter einer Seite sind
-      // der Regelfall, nicht die Ausnahme.
-      const offeneNamen = e.eintraege.filter((x) => x.offen)
-      if (offeneNamen.length > 1) {
-        const zusatz = document.createElement('span')
-        zusatz.className = 'ak-folge'
-        zusatz.textContent = `${offeneNamen.length} Einträge`
-        zeile.appendChild(zusatz)
-      }
-      // Der Fortschritt gehört sichtbar in die Zeile: „1/5" sagt, dass hier
-      // noch vier Staffeln warten.
-      const stand = fortschritt(asinEintrag)
-      if (stand) {
-        const marke = document.createElement('span')
-        /**
-         * **Lokal abgehakt, beim Worker nichts — das muss dastehen.**
-         *
-         * Daniel am 30.08.2026: „einträge in der liste sind mit checkmark und x
-         * symbol markiert, was bedeutet es? wenn das bedeutet sie wurden bereits
-         * gemeldet, warum sind sie dann immer noch in der liste?"
-         *
-         * Beides stimmt gleichzeitig: Die Marke zeigt den **lokal gemerkten**
-         * Befund, und die Zeile bleibt stehen, weil beim Worker keine Meldung
-         * liegt. Gemessen am selben Tag: 435 von 582 Prime-Adressen sind dort
-         * angekommen — die acht in der Liste nicht, obwohl alle acht lokal einen
-         * Befund tragen. Die Meldung ist unterwegs verloren gegangen.
-         *
-         * Die Liste hat recht, sie zu zeigen. Sie war nur stumm darüber, warum.
-         */
-        const verloren = nichtAngekommen(asinEintrag)
-        marke.className = fertig(asinEintrag) ? 'ak-folge ak-fertig' : 'ak-folge ak-angefasst'
-        /*
-          **Zwei Aussagen, zwei Marken — sie zusammenzuziehen war der Fehler.**
-
-          In einer Pille liest man sie als eine Aussage. Es sind aber zwei
-          unabhängige Dinge:
-
-              2 von 9 gemeldet     wie weit die Serie durch ist
-              nur auf dem Rechner  ob die Meldung den Worker erreicht hat
-
-          Dazu kam, dass die zweite Angabe verschwindet, sobald die Meldung
-          ankommt — nach ein paar Sekunden. Nebeneinander in derselben Pille
-          sah das aus wie eine wechselnde Beschriftung derselben Sache.
-
-          Ausgeschrieben statt „2/9": Der Bruchstrich sagt nicht, was gezählt
-          wird, und genau danach musste er fragen.
-        */
-        /*
-          **Die Marke nennt, was gemeldet ist — nicht „alle".**
-
-          Daniel am 14.09.2026 an Digimon: „ich hab nur die 54 folgen von staffel
-          1 gemeldet, warum steht da alle gemeldet statt (s1e1-54) gemeldet?"
-          „✓" hieß hier „so viele Staffeln, wie diese Zeile kennt" — bei einer
-          Zeile mit einer Staffel also immer „alle", auch wenn die Reihe weitere
-          hat, die als eigene Titel geführt werden.
-        */
-        const gemeldet = gemeldetKurz(asinEintrag)
-        marke.textContent = gemeldet
-          ? stand.includes('/')
-            ? `${gemeldet} gemeldet · ${stand.replace('/', ' von ')}`
-            : `${gemeldet} gemeldet`
-          : stand === '✓'
-            ? '✓ gemeldet'
-            : `${stand.replace('/', ' von ')} gemeldet`
-        /**
-         * Beim Überfahren steht da, **welche** Staffeln durch sind.
-         *
-         * „12/15" sagt, dass drei fehlen, aber nicht welche — bei fünfzehn
-         * Staffeln bleibt sonst nur, alle noch einmal durchzugehen (Daniel,
-         * 24.08.2026). Die Antwort liegt im Bestand: Jede gemeldete Staffel
-         * steht dort mit ihrem Befund.
-         */
-        marke.title = staffelUebersicht(asinEintrag)
-        zeile.appendChild(marke)
-        /*
-          **Und der Sendezustand als eigene Marke daneben.**
-
-          Daniel am 09.09.2026: „wenn es nur lokal und noch nicht gesendet ist,
-          mach diesen zustand deutlich." Sie steht nur da, solange der
-          Briefkasten die Adresse nicht führt — im Normalfall also für die
-          Sekunden zwischen Klick und Ankunft, und dauerhaft nur dann, wenn die
-          Meldung wirklich unterwegs verlorengegangen ist (30.08.2026: acht
-          Titel lokal abgehakt, im Briefkasten nie angekommen).
-        */
-        if (verloren) {
-          const sende = document.createElement('span')
-          sende.className = 'ak-folge ak-verloren'
-          sende.textContent = 'nur auf diesem Rechner'
-          sende.title =
-            'Der Befund steht lokal, im Briefkasten liegt dazu nichts. Kurz nach dem Melden ist das normal — bleibt es stehen, ist die Meldung nicht angekommen.'
-          zeile.appendChild(sende)
-        }
-      }
-      inhalt.appendChild(zeile)
-    }
-
-    /**
-     * **Die Suchadressen — dieselbe Liste, eigener Abschnitt.**
-     *
-     * 118 unserer Prime-Verweise sind Suchen statt Titelseiten. Sie standen
-     * bis zum 27.08.2026 in keiner Übersicht: Der Knopf zählte zwei offene
-     * Titelseiten, und nach deren Meldung schrieb er „Prime: alles geprüft",
-     * während 118 Adressen unbearbeitet waren.
-     *
-     * Sie bekommen einen eigenen Abschnitt, weil sie andere Arbeit meinen:
-     * Eine Titelseite liest die Erweiterung selbst; hier muss erst der
-     * richtige Treffer herausgesucht werden. Die Folgenzahl steht in der
-     * Zeile — sie ist das Merkmal, an dem sich die Serie von ihrem Film
-     * unterscheidet.
-     */
-    auswahlAbschnitt(inhalt)
+  /**
+   * Die Suchadressen — dieselbe Liste, eigener Abschnitt: 118 Prime-Verweise sind Suchen statt Titelseiten (bis 27.08.2026
+   * in keiner Übersicht); hier muss erst der richtige Treffer herausgesucht werden.
+   */
+  function suchAbschnittBauen(inhalt) {
     const suchZeilen = Object.entries(suchliste)
-    if (suchZeilen.length) {
-      const trenner = document.createElement('div')
-      trenner.className = 'ak-abschnitt'
-      trenner.textContent = globalThis.akPrimeSuchUeberschrift('Suchen', suchOffen().length, suchZeilen.length)
-      trenner.title = 'Für diese Titel kennt niemand eine Prime-Adresse. Öffne die Suche und kreuze an, welche Karten zum Titel gehören; sie erscheinen dann hier unter „Gewählte Treffer“.'
-      inhalt.appendChild(trenner)
+    if (!suchZeilen.length) return
+    const trenner = document.createElement('div')
+    trenner.className = 'ak-abschnitt'
+    trenner.textContent = globalThis.akPrimeSuchUeberschrift('Suchen', suchOffen().length, suchZeilen.length)
+    trenner.title = 'Für diese Titel kennt niemand eine Prime-Adresse. Öffne die Suche und kreuze an, welche Karten zum Titel gehören; sie erscheinen dann hier unter „Gewählte Treffer“.'
+    inhalt.appendChild(trenner)
 
-      /*
-        **Was aussichtsreich ist, steht oben — abgehakt unten, wackelig ganz unten.**
+    for (const [url, e] of listenZeilen().suchZeilenSortiert(suchZeilen)) inhalt.appendChild(listenZeilen().suchZeileBauen(url, e))
+  }
 
-        Die Liste war rein alphabetisch, und damit ging genau die Reihenfolge
-        verloren, die `vorschlaege-anbieter.ts` mühsam herstellt: Titel mit
-        belegten deutschen Sprechrollen zuerst, wackelige TMDB-Treffer zuletzt.
-        Wer von oben nach unten arbeitet, soll den Ertrag vorn haben.
+  function dialogFuellen() {
+    if (!dialog) return
 
-        Ein wackeliger Vorschlag wird deshalb **nicht** ausgeblendet — er ist
-        seltener richtig, nicht nie. Er steht nur hinten und sagt in der Zeile,
-        woran es liegt.
-      */
-      for (const [url, e] of suchZeilen.sort((a, b) => {
-        const d = Number(istGemeldet(a[0])) - Number(istGemeldet(b[0]))
-        if (d) return d
-        const u = Number(Boolean(a[1].unsicher)) - Number(Boolean(b[1].unsicher))
-        if (u) return u
-        return a[1].titel.localeCompare(b[1].titel, 'de')
-      })) {
-        const zeile = document.createElement('div')
-        zeile.className = 'ak-zeile ak-suchzeile'
-        /*
-          **Ausgeblendet wird, was wirklich erledigt ist — nicht, was lokal abgehakt wurde.**
+    // Nur neu bauen, wenn sich etwas geändert hat (sonst blinkt das Suchfeld und ein Klick trifft ein verschwundenes Element, 24.08.2026);
+    // ein frisch geöffneter Dialog ist leer und wird immer gefüllt.
+    const signatur = listenSignatur()
+    if (signatur === letzteSignatur && dialog.querySelector('.ak-kasten')) return
+    letzteSignatur = signatur
 
-          `.ak-abgehakt` blendet die Zeile ganz aus (`display: none`). Sie hing am
-          lokalen Vermerk, und der steht auch dann, wenn erst eine von zwei
-          angekreuzten Ausgaben gemeldet ist: Die Liste zählte "1 von 1 offen"
-          und zeigte nichts (Daniel, 02.09.2026: "wo ist der listeneintrag?").
+    const gemerkt = dialogZustandMerken()
+    dialog.textContent = ''
 
-          `istGemeldet` ist dieselbe Quelle, aus der der Zähler kommt — damit
-          sagen Zahl und Liste dasselbe.
-        */
-        if (istGemeldet(url) || erwartungZu(url)) zeile.classList.add('ak-abgehakt')
+    const kasten = document.createElement('div')
+    kasten.className = 'ak-kasten'
+    dialog.appendChild(kasten)
 
-        const verweis = document.createElement('a')
-        verweis.className = 'ak-titel'
-        /*
-          **Geöffnet wird der Suchbegriff, gemeldet die Adresse.**
+    const { suche, umschalter } = listenKopfBauen(kasten)
+    listenZeilen().durchgangEndeZeile(kasten)
 
-          Die Adresse aus dem Bestand ist der Schlüssel für jede Zuordnung — sie
-          bleibt unverändert. Womit gesucht wird, ist davon unabhängig: Der
-          Listengenerator legt seit dem 31.08.2026 einen `suchbegriff` bei,
-          gebaut aus dem **deutschen** Titel ohne Gattungswörter.
+    const inhalt = document.createElement('div')
+    inhalt.className = 'ak-liste'
+    kasten.appendChild(inhalt)
 
-          Daniel: „alle titel sollen im search mit ihrem deutschen titel gesucht
-          werden … die generics sollen aus der search rausgenommen werden."
-          Gemessen trugen 26 von 51 Adressen den englischen Titel, und der
-          findet bei Prime oft nichts.
-        */
-        verweis.href = e?.suchbegriff
-          ? `https://www.amazon.de/s?k=${encodeURIComponent(e.suchbegriff)}&i=instant-video`
-          : url
-        verweis.textContent = e.titel
-        zeile.appendChild(verweis)
+    for (const [asinEintrag, e] of listenEintraegeSortiert()) inhalt.appendChild(listenZeilen().listenZeileBauen(asinEintrag, e, listenId))
+    auswahlAbschnitt(inhalt)
+    suchAbschnittBauen(inhalt)
 
-        /*
-          Die Folgenzahl ist hier kein Fortschritt, sondern das Erkennungs-
-          merkmal: Eine Suche nach „Cowboy Bebop" liefert bei Prime nur den
-          Film — eine Folge statt sechsundzwanzig.
-        */
-        if (e.folgen) {
-          const marke = document.createElement('span')
-          marke.className = 'ak-folge'
-          marke.textContent = `${e.folgen} Folgen`
-          marke.title = 'So viele Folgen führt unser Bestand. Zeigt der Treffer deutlich weniger, ist es ein anderes Werk — meist der Film zur Serie.'
-          zeile.appendChild(marke)
-        }
-
-        /*
-          **Der Vermerk gehört in die Zeile, nicht erst in den Kasten.**
-
-          Bis 3.91 stand er nur auf der Suchseite — also erst, nachdem Daniel
-          geklickt und gewartet hat. Hier entscheidet er, was er überhaupt
-          anfasst; ein Hinweis danach kommt zu spät.
-        */
-        if (e.unsicher) {
-          const marke = document.createElement('span')
-          marke.className = 'ak-folge ak-unsicher'
-          marke.textContent = 'wackelig'
-          marke.title = e.unsicher + ' — der Anbieter gehört vielleicht einem anderen Werk. Findest du hier nichts, ist das die wahrscheinliche Erklärung.'
-          zeile.appendChild(marke)
-        }
-
-        zeile.style.cursor = 'pointer'
-        zeile.addEventListener('click', (ev) => {
-          if (ev.target.closest('a')) return
-          verweis.click()
-        })
-        inhalt.appendChild(zeile)
-      }
-    }
-
-    const filtern = () => {
-      const q = suche.value.trim().toLowerCase()
-      for (const z of inhalt.children) {
-        z.style.display = !q || z.textContent.toLowerCase().includes(q) ? '' : 'none'
-      }
-    }
+    const filtern = listenZeilen().listenFilter(suche, inhalt)
     suche.addEventListener('input', filtern)
 
-    // Der gemerkte Zustand zurück: Suchbegriff, Filter, Scrollposition,
-    // „Erledigte zeigen". Ein Neuaufbau soll für den Benutzer unsichtbar sein.
-    if (merkeSuche) {
-      suche.value = merkeSuche
+    // Der gemerkte Zustand zurück: ein Neuaufbau soll für den Benutzer unsichtbar sein.
+    if (gemerkt.suche) {
+      suche.value = gemerkt.suche
       filtern()
     }
-    if (merkeErledigte) {
+    if (gemerkt.erledigte) {
       kasten.classList.add('ak-mit-erledigten')
       umschalterZeigen(umschalter, true)
     }
-    inhalt.scrollTop = merkeScroll
+    inhalt.scrollTop = gemerkt.scroll
 
-    /**
-     * Der Fokus kommt nur beim **Öffnen** ins Suchfeld — oder zurück, wenn er
-     * vorher schon dort war.
-     *
-     * Bedingungslos gesetzt sprang er zweimal je Sekunde hinein, das Feld
-     * blinkte, und wer gerade woanders klickte, verlor den Klick.
-     */
-    if (!altesFeld || hatteFokus) suche.focus()
+    // Der Fokus kommt nur beim Öffnen ins Suchfeld — oder zurück, wenn er vorher schon dort war.
+    if (!gemerkt.altesFeld || gemerkt.hatteFokus) suche.focus()
   }
 
   /**
@@ -6399,33 +5356,165 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   } catch {
     /* Ohne Nachrichtenweg (Sandkasten) bleibt es beim ersten Schnappschuss. */
   }
+  /**
+   * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
+   *
+   * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
+   * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
+   * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
+   * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
+   * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
+   * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
+   * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
+   *
+   * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
+   * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
+   *
+   * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
+   * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
+   * und eine überholte Antwort ist schlimmer als keine.
+   */
+  function antwortUeberholt(e) {
+    return (
+      typeof e?.data?.fuerAdresse === 'string' &&
+      e.data.fuerAdresse !== location.pathname + location.search
+    )
+  }
+
+  /**
+   * **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
+   *
+   * Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
+   * 27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
+   * beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
+   * den Weg dorthin.
+   */
+  function antwortVermerken(e, jetzigeAdresse) {
+    notiere('antwort', {
+      fuerAdresse: jetzigeAdresse,
+      standAdresse: gesehen?.fuerAdresse ?? null,
+      nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
+      anzahl: (e.data.folgen ?? []).length,
+      ersetzt: Boolean(e.data.ersetzt),
+    })
+  }
+
+  /** Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
+  function angabenDerAltenAdresseVergessen() {
+    gemeldeteSeitenKennung = null
+    gemeldeterSerientitel = null
+    gemeldeteStaffelNummer = null
+    gemeldeterBand = null
+    letzteZahl = -1
+    gemeldeteStaffel = null
+    letzterStand = ''
+    letzterFortschritt = Date.now()
+  }
+
+  /*
+    **Die Adresse entscheidet, nicht ein Flag.**
+
+    Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
+    `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
+    Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
+
+    Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
+    ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
+    Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
+  */
+  function standAnAntwortBinden(e) {
+    const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
+    antwortVermerken(e, jetzigeAdresse)
+    /*
+      **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
+
+      Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
+      Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
+      Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
+      Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
+    */
+    if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+    }
+    if (gesehen.fuerAdresse !== jetzigeAdresse) {
+      gesehen = leererStand()
+      gesehen.fuerAdresse = jetzigeAdresse
+      angabenDerAltenAdresseVergessen()
+    }
+    if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
+    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
+  }
+
+  /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
+  function quelltextNachgeholt(daten) {
+    if (typeof daten.quelltext === 'string' && daten.quelltextFuer === location.pathname) {
+      ersatzQuelltext = { fuerPfad: daten.quelltextFuer, html: daten.quelltext }
+      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
+      htmlGelesenAm = Date.now()
+      notiere('quelltext-nachgeholt', { pfad: daten.quelltextFuer, zeichen: daten.quelltext.length })
+    }
+  }
+
+  /*
+    Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
+    Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
+  */
+  function seiteUebernehmen(s) {
+    if (s.kennung) gemeldeteSeitenKennung = s.kennung
+    if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
+    if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
+    if (s.band) gemeldeterBand = s.band
+    gesehen.seite = s
+  }
+
+  function fundUebernehmen(f) {
+    /*
+      **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
+
+      Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
+      vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
+      Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
+      ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
+      halbe Staffel ein Nein, das keine Quelle deckt.
+    */
+    if (f.verfuegbar === false) {
+      gesehen.gesperrt ??= new Map()
+      gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
+      return
+    }
+    if (Number.isFinite(f.nummer)) {
+      gesehen.nummern.add(f.nummer)
+      /*
+        Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
+        Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
+        gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
+        abzurufen.
+      */
+      /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
+      gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
+      gesehen.metaJeFolge ??= new Map()
+      gesehen.metaJeFolge.set(f.nummer, f)
+    }
+  }
+
+  function folgenUebernehmen(daten) {
+    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
+    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
+    if (Number.isFinite(daten.gesamt)) gesehen.gesamt = daten.gesamt
+    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
+    if (typeof daten.startAdresse === 'string') startAdresse = daten.startAdresse
+    quelltextNachgeholt(daten)
+    if (daten.seite) seiteUebernehmen(daten.seite)
+    // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
+    // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
+    for (const f of daten.funde ?? []) fundUebernehmen(f)
+  }
+
   window.addEventListener('message', (e) => {
     /* Die Antwort eines Durchgangs-Frames beantwortet `primeHoerer()`, schon vor dem Warten auf eine Kennung. */
     if (e?.data?.marke === 'ak-prime-frame') return
-    /**
-     * **Eine späte Antwort des vorigen Titels gehört nicht in diesen Zählstand.**
-     *
-     * Daniel hat den Wettlauf am 25.08.2026 eingekreist, und zwar durch
-     * Abwarten statt durch Raten: Lädt ein Titel noch — erkennbar an Amazons
-     * Abspiel-Knopf, der rund zwanzig Sekunden lang eine Ladeanimation zeigt —
-     * und wechselt man in dieser Zeit, kommen dessen Nachlade-Antworten **nach**
-     * dem Wechsel an. Sie landeten im frisch geleerten Zählstand des neuen
-     * Titels: „13 von 24" bei Clannad, wo die dreizehn zu „Darwin Jihen"
-     * gehörten. Wartete er, bis der vorige Titel fertig war, stimmten die 24.
-     *
-     * Das erklärt auch, warum die Fehler so sprunghaft wirkten: Sie hingen
-     * daran, **wie schnell** geklickt wurde, nicht daran, welcher Titel es war.
-     *
-     * Der Mitleser hängt seit 1.7 an jede Meldung die Adresse, für die er
-     * gelesen hat. Passt sie nicht zur jetzigen, ist die Antwort überholt —
-     * und eine überholte Antwort ist schlimmer als keine.
-     */
-    if (
-      typeof e?.data?.fuerAdresse === 'string' &&
-      e.data.fuerAdresse !== location.pathname + location.search
-    ) {
-      return
-    }
+    if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
     htmlNeuLesen()
@@ -6450,118 +5539,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      *
      * Zwei Zeilen tiefer stand das Literal die ganze Zeit richtig da.
      */
-    /*
-      **Die Adresse entscheidet, nicht ein Flag.**
-
-      Bis zum 25.08.2026 wurde der Stand nur geleert, wenn die Antwort
-      `ersetzt: true` trug — also nur beim gezielt geholten Block. Jede andere
-      Antwort kam obendrauf, auch wenn sie zu einer anderen Staffel gehörte.
-
-      Jetzt gilt: Gehört der Stand zu einer anderen Adresse als diese Antwort,
-      ist er alt und wird weggeworfen. Das deckt beide Fälle ab, den gezielten
-      Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
-    */
-    if (e?.data?.marke === 'ak-amazon-folgen') {
-      const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
-      /*
-        **Jede Antwort wird vermerkt, bevor sie verarbeitet wird.**
-
-        Bei „Haikyu!!" fehlten die Folgen 3 und 4 im Zählstand (Daniel,
-        27.08.2026). Ob ihre Antwort nie kam oder ankam und verworfen wurde,
-        beantwortet nur diese Zeile: Der Zählstand zeigt das Ergebnis, nicht
-        den Weg dorthin.
-      */
-      notiere('antwort', {
-        fuerAdresse: jetzigeAdresse,
-        standAdresse: gesehen?.fuerAdresse ?? null,
-        nummern: (e.data.folgen ?? []).map((f) => f?.nummer ?? null).filter((n) => n !== null),
-        anzahl: (e.data.folgen ?? []).length,
-        ersetzt: Boolean(e.data.ersetzt),
-      })
-      /*
-        **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
-
-        Seit dem Umbau vom 15.09.2026 schickt der Leser immer seinen ganzen
-        Zustand für eine Seite (`amazon-leser.js`, „Das Modell"). Was vorher im
-        Stand lag, ist darin enthalten oder gehört zu einer anderen Seite. Die
-        Adressregel darunter bleibt für die Angaben, die an der Seite hängen.
-      */
-      if (e.data.schnappschuss && gesehen.fuerAdresse === jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-      }
-      if (gesehen.fuerAdresse !== jetzigeAdresse) {
-        gesehen = leererStand()
-        gesehen.fuerAdresse = jetzigeAdresse
-        /* Sie gehören zur alten Adresse — mit ihr wandern sie weg. */
-        gemeldeteSeitenKennung = null
-        gemeldeterSerientitel = null
-        gemeldeteStaffelNummer = null
-        gemeldeterBand = null
-        letzteZahl = -1
-        gemeldeteStaffel = null
-        letzterStand = ''
-        letzterFortschritt = Date.now()
-      }
-      if (e.data.abschnitte) gesehen.abschnitte = e.data.abschnitte
-    if (e.data.ersetzt) frischeStaffel = e.data.asin ?? null
-    }
+    if (e?.data?.marke === 'ak-amazon-folgen') standAnAntwortBinden(e)
     if (e.source !== window || e.data?.marke !== 'ak-amazon-folgen') return
-    // `episodeCount` aus der Nachlade-Antwort ist verlässlicher als die Zahl im
-    // Seitengerüst — die steht dort für die gerade gewählte Staffel.
-    if (Number.isFinite(e.data.gesamt)) gesehen.gesamt = e.data.gesamt
-    // Der Leser sah die Adresse noch mit dem Verweis-Parameter.
-    if (typeof e.data.startAdresse === 'string') startAdresse = e.data.startAdresse
-    /*
-      Was der Hydration-Block über die Seite sagt — Kennung, Serientitel,
-      Staffelnummer, Gesamtzahl. Alles aus gültigem JSON, keine Muster mehr.
-    */
-    /* Der nachgeholte Quelltext einer neuen Staffel — siehe `ersatzQuelltext`. */
-    if (typeof e.data.quelltext === 'string' && e.data.quelltextFuer === location.pathname) {
-      ersatzQuelltext = { fuerPfad: e.data.quelltextFuer, html: e.data.quelltext }
-      /* Die Zwischenspeicher hängen an diesem Zeitstempel — sie rechnen jetzt neu. */
-      htmlGelesenAm = Date.now()
-      notiere('quelltext-nachgeholt', { pfad: e.data.quelltextFuer, zeichen: e.data.quelltext.length })
-    }
-    if (e.data.seite) {
-      const s = e.data.seite
-      if (s.kennung) gemeldeteSeitenKennung = s.kennung
-      if (s.serie || s.titel) gemeldeterSerientitel = s.serie ?? s.titel
-      if (Number.isFinite(s.staffel)) gemeldeteStaffelNummer = s.staffel
-      if (s.band) gemeldeterBand = s.band
-      gesehen.seite = s
-    }
-    for (const f of e.data.funde ?? []) {
-      // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
-      // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
-      /*
-        **Eine gesperrte Folge zählt nicht als „ohne deutsche Fassung".**
-
-        Daniel am 25.08.2026 an „Yu-Gi-Oh! ZEXAL" Staffel 2: Zwölf der
-        vierundzwanzig Folgen tragen statt eines Abspiel-Knopfes nur die
-        Meldung „In deiner Region nicht mehr auf Prime Video verfügbar" — und
-        ihre `audioTracks` sind **leer**. Wer sie mitzählt, meldet für die
-        halbe Staffel ein Nein, das keine Quelle deckt.
-      */
-      if (f.verfuegbar === false) {
-        gesehen.gesperrt ??= new Map()
-        gesehen.gesperrt.set(f.kennung ?? f.nummer, f)
-        continue
-      }
-      if (Number.isFinite(f.nummer)) {
-        gesehen.nummern.add(f.nummer)
-        /*
-          Die ganze Folge, nicht zwei Felder daraus: Titel, Beschreibung,
-          Laufzeit, Erscheinungsdatum, FSK, Zugänge. Der Leser liest sie aus
-          gültigem JSON; sie hier wegzuwerfen hieße, sie später ein zweites Mal
-          abzurufen.
-        */
-        /* Leere Tonspuren überschreiben keine gefüllten — das regelt der Leser (`uebernehmen()`). */
-        gesehen.jeFolge.set(f.nummer, f.sprachen ?? [])
-        gesehen.metaJeFolge ??= new Map()
-        gesehen.metaJeFolge.set(f.nummer, f)
-      }
-    }
+    folgenUebernehmen(e.data)
     zeichnen()
   })
 
@@ -7460,35 +6440,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     setzStil(schutzflaeche, 'height', 'auto')
   }
 
-  function taktSchritt() {
-    const t0 = performance.now()
-    debugLeisteZeichnen()
-    /*
-      **Im Player zeigt die Erweiterung gar nichts.** Gesammelt wird auf der
-      Übersichtsseite; im Player gibt es nichts zu lesen und nichts zu melden,
-      dafür ein Bild, das niemand verdeckt haben will.
-    */
-    /*
-      **Zwei Gruende, sich unsichtbar zu machen — und nur eine Stelle dafuer.**
-
-      Der Player: Wer fernsieht, soll nichts von der Erweiterung sehen
-      (30.08.2026). Und die fremde Seite: Das Manifest laesst uns auf
-      `amazon.de/*` laufen, also auch auf jedem Monitor und jeder Kaffeemaschine
-      — dort hat der Kasten nichts verloren.
-
-      Beide zusammen in **einer** Bedingung, weil der Abriss des Kastens genau
-      einmal im Zeichenpfad stehen darf: Jede weitere Stelle bringt das Flackern
-      zurueck, das am 30.08.2026 abgestellt wurde — eine Zusicherung in
-      `amazon-uebersicht.test.cjs` zaehlt sie deshalb.
-    */
-    if (imPlayer() || !seiteGehtUnsAn()) {
-      knopf.style.display = 'none'
-      uebersichtKnopf.style.display = 'none'
-      document.querySelector('.ak-amazon-suchhinweis')?.remove()
-      schutzflaecheZeigen(false)
-      return
-    }
-    uebersichtKnopf.style.display = ''
+  /** Der Kasten samt Knopfplätzen; jede Zeile füllt ihr eigener Helfer, ein Fehler bricht den Rest still ab. */
+  function kastenTakt() {
     /*
       **Der Knopf gehört in den Kasten, auch wenn der später entsteht.**
 
@@ -7520,163 +6473,178 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         ist.** Der Takt schiebt nur hinein und räumt nicht mehr um — die Zeilen
         selbst entstehen einmal in `kastenSkelett()`.
       */
-      /*
-        **Über dem Knopf steht, was er meldet.**
-
-        Daniel am 05.09.2026: „wieso steht nicht welche asin/serientitel gemeldet
-        wird auf melde button?" Auf seiner Aufnahme stand dort „✕ keine Folgen
-        für diese Staffel — melden" und sonst nichts — die Seite hiess „Cats",
-        der Auftrag „Mao Yu Tao Hua Yuan", und welcher von beiden gleich in den
-        Datensatz geht, war nicht zu sehen.
-
-        Auf seine Wahl hin steht es als **eigene Zeile über dem Knopf** statt am
-        Knopf selbst: Der bleibt damit kurz, und die Angabe ist immer sichtbar
-        statt nur beim Darüberfahren.
-      */
-      const meldetZeile = kasten?.querySelector('.ak-z-inhalt')
-      if (meldetZeile && knopf.style.display !== 'none') {
-        /*
-          **Dieselbe Quelle wie die Meldung — sonst zeigt die Zeile etwas anderes an,
-          als der Knopf sendet.**
-
-          Nicht `id`: das zieht nur `beiStaffelwechsel()` nach, die Meldung liest die
-          Adresse (Daniel, 09.09.2026: Zeile nannte nach dem Wechsel die Staffel davor).
-        */
-        const kennungJetzt = (() => {
-          try {
-            /*
-              `asin()` fragt zuerst den Quelltext, und der hinkt nach (10.09.2026: vier Sekunden
-              lang die Kennung der verlassenen Seite in der Kopfzeile).
-            */
-            return (quelltextVonFruehererSeite() ? asinAusAdresse() : asin()) ?? id
-          } catch {
-            return id
-          }
-        })()
-        const wasGemeldetWird = (() => {
-          /*
-            **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): Wo der Knopf wegbleibt,
-            wird auch nichts angekündigt — dieselbe Entscheidung wie beim Knopf.
-          */
-          try {
-            if (meldenVersteckt()) return ''
-          } catch {
-            /* Ohne Auskunft bleibt es bei der Kopfzeile. */
-          }
-          /* Nur die Kennung der Seite zählt: `id` hinkt beim Wechsel hinterher und nennt den alten Titel. */
-          const e = liste[kennungJetzt]
-          /*
-            Der Auftragstitel steht vor dem Seitentitel (09.09.2026: „Chatverlauf" aus Amazons
-            Navigationsleiste) — aber nur, wenn der Auftrag zu dieser Kennung gehört.
-          */
-          const ausAuftrag = (() => {
-            try {
-              const a = suchauftrag()
-              return a && (!a.zielAsin || zurReihe(a.zielAsin, kennungJetzt)) ? (a.titel ?? null) : null
-            } catch {
-              return null
-            }
-          })()
-          const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
-          return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
-        })()
-        let z = meldetZeile.querySelector('.ak-meldet')
-        if (wasGemeldetWird) {
-          if (!z) {
-            z = document.createElement('div')
-            z.className = 'ak-meldet'
-            meldetZeile.appendChild(z)
-          }
-          /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
-          if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
-          z.dataset.kennung = kennungJetzt ?? ''
-        } else if (z) {
-          z.remove()
-        }
-      }
-
-      /*
-        **Der aniSearch-Verweis gehört in den Takt, nicht in den Hinweiskasten.**
-
-        Seit 4.12.8 nimmt `hinweisKasten()` die Kennung aus der Liste — nur
-        läuft die Funktion gar nicht, wenn der Kasten keinen Titel bekommt. Bei
-        den vier Titel-Aufträgen ist das der Regelfall: Dort steht die blosse
-        Hülle mit Knopf und Fußzeile, und die Fußzeile blieb rechts leer.
-
-        Hier greift es unabhängig davon: Der Takt läuft immer, und wer zuerst
-        füllt, gewinnt — `hinweisKasten()` prüft dieselbe Bedingung
-        (`!rechts.firstChild`) und lässt eine vorhandene Zeile in Ruhe.
-      */
-      const rechtsPlatz = kasten?.querySelector('.ak-such-fuss-rechts')
-      if (rechtsPlatz && !rechtsPlatz.firstChild) {
-        try {
-          const e = liste[id]
-          const asId = e?.eintraege?.find((x) => x?.asId)?.asId
-          if (asId) {
-            rechtsPlatz.appendChild(
-              kastenVerweis('aniSearch', 'https://www.anisearch.de/anime/' + asId),
-            )
-          } else if (e?.titel) {
-            /* Ohne Kennung bleibt die Suche über den Kern des Namens — wie beim Suchauftrag. */
-            const kern = e.titel.split(/[:—–(]/)[0].trim() || e.titel
-            rechtsPlatz.appendChild(
-              kastenVerweis('aniSearch', 'https://www.anisearch.de/search?q=' + encodeURIComponent(kern)),
-            )
-          }
-        } catch {
-          /* Ohne Auftrag bleibt der Platz leer — er ist eine Zugabe, keine Bedingung. */
-        }
-      }
-
-      const mitte = kasten?.querySelector('.ak-such-fuss-mitte')
-      if (mitte) {
-        /*
-          Der Prüflisten-Knopf zieht in die Mitte der Fußzeile. Solange der
-          Briefkasten schweigt, steht dort ein Ladering; steht fest, dass kein
-          Knopf kommt (Antwort da, Knopf versteckt), weicht er ersatzlos.
-
-          Ohne diese zweite Bedingung pulsierte der Platzhalter im Video vom
-          02.09.2026 vier Sekunden lang weiter, bis zum Ende der Aufnahme.
-        */
-        const platz = mitte.querySelector('.ak-laedt')
-        if (uebersichtKnopf.style.display === 'none') {
-          if (briefkastenAdressen) platz?.remove()
-          else if (!platz) mitte.appendChild(ladeRing('Prüfliste'))
-        } else if (uebersichtKnopf.parentElement !== mitte) {
-          uebersichtKnopf.classList.add('ak-uebersicht-innen')
-          platz?.remove()
-          mitte.appendChild(uebersichtKnopf)
-        }
-      }
-
-      /*
-        **Die Meldezeile trägt entweder den Knopf oder die Marke „gemeldet ✓".**
-
-        Beides sagt dasselbe über denselben Gegenstand, deshalb derselbe Platz.
-        Solange keins von beidem feststeht, hält ein Ladering die Höhe — die
-        Zeile darf nicht nachträglich erscheinen.
-      */
-      const meldeZeile = kasten?.querySelector('.ak-z-melden')
-      if (meldeZeile) {
-        if (knopf.style.display !== 'none') {
-          if (knopf.parentElement !== meldeZeile) {
-            knopf.classList.add('ak-amazon-knopf-innen')
-            meldeZeile.replaceChildren(knopf)
-          }
-        } else {
-          const marke = kasten.querySelector('.ak-z-inhalt .ak-such-fertig')
-          if (marke) meldeZeile.replaceChildren(marke)
-          else if (!briefkastenAdressen && !meldeZeile.firstChild) {
-            meldeZeile.appendChild(ladeRing('Meldezustand'))
-          } else if (briefkastenAdressen && meldeZeile.querySelector('.ak-laedt')) {
-            meldeZeile.replaceChildren()
-          }
-        }
-      }
+      meldetZeileTakt(kasten)
+      aniSearchVerweisTakt(kasten)
+      fussMitteTakt(kasten)
+      meldeZeileTakt(kasten)
     } catch {
       /* Ohne Kasten bleibt er, wo er ist. */
     }
-    schutzflaecheZeigen(true)
+  }
+
+  function meldetZeileTakt(kasten) {
+    /*
+      **Über dem Knopf steht, was er meldet.**
+
+      Daniel am 05.09.2026: „wieso steht nicht welche asin/serientitel gemeldet
+      wird auf melde button?" Auf seiner Aufnahme stand dort „✕ keine Folgen
+      für diese Staffel — melden" und sonst nichts — die Seite hiess „Cats",
+      der Auftrag „Mao Yu Tao Hua Yuan", und welcher von beiden gleich in den
+      Datensatz geht, war nicht zu sehen.
+
+      Auf seine Wahl hin steht es als **eigene Zeile über dem Knopf** statt am
+      Knopf selbst: Der bleibt damit kurz, und die Angabe ist immer sichtbar
+      statt nur beim Darüberfahren.
+    */
+    const meldetZeile = kasten?.querySelector('.ak-z-inhalt')
+    if (meldetZeile && knopf.style.display !== 'none') {
+      /*
+        **Dieselbe Quelle wie die Meldung — sonst zeigt die Zeile etwas anderes an,
+        als der Knopf sendet.**
+
+        Nicht `id`: das zieht nur `beiStaffelwechsel()` nach, die Meldung liest die
+        Adresse (Daniel, 09.09.2026: Zeile nannte nach dem Wechsel die Staffel davor).
+      */
+      const kennungJetzt = (() => {
+        try {
+          /*
+            `asin()` fragt zuerst den Quelltext, und der hinkt nach (10.09.2026: vier Sekunden
+            lang die Kennung der verlassenen Seite in der Kopfzeile).
+          */
+          return (quelltextVonFruehererSeite() ? asinAusAdresse() : asin()) ?? id
+        } catch {
+          return id
+        }
+      })()
+      const wasGemeldetWird = (() => {
+        /*
+          **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): Wo der Knopf wegbleibt,
+          wird auch nichts angekündigt — dieselbe Entscheidung wie beim Knopf.
+        */
+        try {
+          if (meldenVersteckt()) return ''
+        } catch {
+          /* Ohne Auskunft bleibt es bei der Kopfzeile. */
+        }
+        /* Nur die Kennung der Seite zählt: `id` hinkt beim Wechsel hinterher und nennt den alten Titel. */
+        const e = liste[kennungJetzt]
+        /*
+          Der Auftragstitel steht vor dem Seitentitel (09.09.2026: „Chatverlauf" aus Amazons
+          Navigationsleiste) — aber nur, wenn der Auftrag zu dieser Kennung gehört.
+        */
+        const ausAuftrag = (() => {
+          try {
+            const a = suchauftrag()
+            return a && (!a.zielAsin || zurReihe(a.zielAsin, kennungJetzt)) ? (a.titel ?? null) : null
+          } catch {
+            return null
+          }
+        })()
+        const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
+        return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
+      })()
+      let z = meldetZeile.querySelector('.ak-meldet')
+      if (wasGemeldetWird) {
+        if (!z) {
+          z = document.createElement('div')
+          z.className = 'ak-meldet'
+          meldetZeile.appendChild(z)
+        }
+        /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
+        if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
+        z.dataset.kennung = kennungJetzt ?? ''
+      } else if (z) {
+        z.remove()
+      }
+    }
+  }
+
+  function aniSearchVerweisTakt(kasten) {
+    /*
+      **Der aniSearch-Verweis gehört in den Takt, nicht in den Hinweiskasten.**
+
+      Seit 4.12.8 nimmt `hinweisKasten()` die Kennung aus der Liste — nur
+      läuft die Funktion gar nicht, wenn der Kasten keinen Titel bekommt. Bei
+      den vier Titel-Aufträgen ist das der Regelfall: Dort steht die blosse
+      Hülle mit Knopf und Fußzeile, und die Fußzeile blieb rechts leer.
+
+      Hier greift es unabhängig davon: Der Takt läuft immer, und wer zuerst
+      füllt, gewinnt — `hinweisKasten()` prüft dieselbe Bedingung
+      (`!rechts.firstChild`) und lässt eine vorhandene Zeile in Ruhe.
+    */
+    const rechtsPlatz = kasten?.querySelector('.ak-such-fuss-rechts')
+    if (rechtsPlatz && !rechtsPlatz.firstChild) {
+      try {
+        const e = liste[id]
+        const asId = e?.eintraege?.find((x) => x?.asId)?.asId
+        if (asId) {
+          rechtsPlatz.appendChild(
+            kastenVerweis('aniSearch', 'https://www.anisearch.de/anime/' + asId),
+          )
+        } else if (e?.titel) {
+          /* Ohne Kennung bleibt die Suche über den Kern des Namens — wie beim Suchauftrag. */
+          const kern = e.titel.split(/[:—–(]/)[0].trim() || e.titel
+          rechtsPlatz.appendChild(
+            kastenVerweis('aniSearch', 'https://www.anisearch.de/search?q=' + encodeURIComponent(kern)),
+          )
+        }
+      } catch {
+        /* Ohne Auftrag bleibt der Platz leer — er ist eine Zugabe, keine Bedingung. */
+      }
+    }
+  }
+
+  function fussMitteTakt(kasten) {
+    const mitte = kasten?.querySelector('.ak-such-fuss-mitte')
+    if (mitte) {
+      /*
+        Der Prüflisten-Knopf zieht in die Mitte der Fußzeile. Solange der
+        Briefkasten schweigt, steht dort ein Ladering; steht fest, dass kein
+        Knopf kommt (Antwort da, Knopf versteckt), weicht er ersatzlos.
+
+        Ohne diese zweite Bedingung pulsierte der Platzhalter im Video vom
+        02.09.2026 vier Sekunden lang weiter, bis zum Ende der Aufnahme.
+      */
+      const platz = mitte.querySelector('.ak-laedt')
+      if (uebersichtKnopf.style.display === 'none') {
+        if (briefkastenAdressen) platz?.remove()
+        else if (!platz) mitte.appendChild(ladeRing('Prüfliste'))
+      } else if (uebersichtKnopf.parentElement !== mitte) {
+        uebersichtKnopf.classList.add('ak-uebersicht-innen')
+        platz?.remove()
+        mitte.appendChild(uebersichtKnopf)
+      }
+    }
+  }
+
+  function meldeZeileTakt(kasten) {
+    /*
+      **Die Meldezeile trägt entweder den Knopf oder die Marke „gemeldet ✓".**
+
+      Beides sagt dasselbe über denselben Gegenstand, deshalb derselbe Platz.
+      Solange keins von beidem feststeht, hält ein Ladering die Höhe — die
+      Zeile darf nicht nachträglich erscheinen.
+    */
+    const meldeZeile = kasten?.querySelector('.ak-z-melden')
+    if (meldeZeile) {
+      if (knopf.style.display !== 'none') {
+        if (knopf.parentElement !== meldeZeile) {
+          knopf.classList.add('ak-amazon-knopf-innen')
+          meldeZeile.replaceChildren(knopf)
+        }
+      } else {
+        const marke = kasten.querySelector('.ak-z-inhalt .ak-such-fertig')
+        if (marke) meldeZeile.replaceChildren(marke)
+        else if (!briefkastenAdressen && !meldeZeile.firstChild) {
+          meldeZeile.appendChild(ladeRing('Meldezustand'))
+        } else if (briefkastenAdressen && meldeZeile.querySelector('.ak-laedt')) {
+          meldeZeile.replaceChildren()
+        }
+      }
+    }
+  }
+
+  function hinweisKastenErneuern() {
     /*
       **Ein Hinweiskasten einer anderen Seite wird weggeräumt und neu gebaut.**
 
@@ -7735,23 +6703,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         }
       }
     }
-    beiStaffelwechsel()
-    zeichnen()
-    /**
-     * Auch der Uebersichts-Knopf gehoert in den Takt.
-     *
-     * Er wurde bisher nur beim Start und nach einer Meldung gezeichnet.
-     * Stirbt die Verbindung mitten in der Sitzung -- beim Neuladen der
-     * Erweiterung --, blieb dort weiter "384 Prime-Titel offen" stehen,
-     * obwohl ein Klick nichts mehr bewirkt haette.
-     */
-    uebersichtZeichnen()
-    /* Erst nach dem Zeichnen messen: vorher stehen die Elemente noch anders. */
-    schutzflaecheAnpassen()
-    taktMs = performance.now() - t0
-    taktSumme += taktMs
-    takte++
-    if (taktMs > taktMax) taktMax = taktMs
+  }
+
+  function taktBremse() {
     /**
      * **Der Takt hält an, sobald es nichts mehr zu tun gibt.**
      *
@@ -7776,6 +6730,58 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       clearInterval(taktGeber)
       taktGeber = setInterval(taktSchritt, langsam ? 4000 : 500)
     }
+  }
+
+  function taktSchritt() {
+    const t0 = performance.now()
+    debugLeisteZeichnen()
+    /*
+      **Im Player zeigt die Erweiterung gar nichts.** Gesammelt wird auf der
+      Übersichtsseite; im Player gibt es nichts zu lesen und nichts zu melden,
+      dafür ein Bild, das niemand verdeckt haben will.
+    */
+    /*
+      **Zwei Gruende, sich unsichtbar zu machen — und nur eine Stelle dafuer.**
+
+      Der Player: Wer fernsieht, soll nichts von der Erweiterung sehen
+      (30.08.2026). Und die fremde Seite: Das Manifest laesst uns auf
+      `amazon.de/*` laufen, also auch auf jedem Monitor und jeder Kaffeemaschine
+      — dort hat der Kasten nichts verloren.
+
+      Beide zusammen in **einer** Bedingung, weil der Abriss des Kastens genau
+      einmal im Zeichenpfad stehen darf: Jede weitere Stelle bringt das Flackern
+      zurueck, das am 30.08.2026 abgestellt wurde — eine Zusicherung in
+      `amazon-uebersicht.test.cjs` zaehlt sie deshalb.
+    */
+    if (imPlayer() || !seiteGehtUnsAn()) {
+      knopf.style.display = 'none'
+      uebersichtKnopf.style.display = 'none'
+      document.querySelector('.ak-amazon-suchhinweis')?.remove()
+      schutzflaecheZeigen(false)
+      return
+    }
+    uebersichtKnopf.style.display = ''
+    kastenTakt()
+    schutzflaecheZeigen(true)
+    hinweisKastenErneuern()
+    beiStaffelwechsel()
+    zeichnen()
+    /**
+     * Auch der Uebersichts-Knopf gehoert in den Takt.
+     *
+     * Er wurde bisher nur beim Start und nach einer Meldung gezeichnet.
+     * Stirbt die Verbindung mitten in der Sitzung -- beim Neuladen der
+     * Erweiterung --, blieb dort weiter "384 Prime-Titel offen" stehen,
+     * obwohl ein Klick nichts mehr bewirkt haette.
+     */
+    uebersichtZeichnen()
+    /* Erst nach dem Zeichnen messen: vorher stehen die Elemente noch anders. */
+    schutzflaecheAnpassen()
+    taktMs = performance.now() - t0
+    taktSumme += taktMs
+    takte++
+    if (taktMs > taktMax) taktMax = taktMs
+    taktBremse()
   }
 
   let taktGeber = setInterval(taktSchritt, 500)
@@ -7845,34 +6851,46 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   // --- Melden --------------------------------------------------------------
 
   const abweisenMitGrund = (grund) => globalThis.akPrimeGrundZeigen(knopf, grund, abweisen)
-  knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {
+
+  // --- Klick-Hilfen (Teile des Klick-Handlers; die Tests schneiden sie mit ihm heraus) ---
+
+  /** Verbindung und Titel der Seite; liefert die Karte der Seite oder `null` (abgewiesen). */
+  const klickSeite = () => {
     if (!verbindungLebt()) {
       abweisen('Erweiterung neu geladen')
       knopf.textContent = '↻ Seite neu laden'
       knopf.title = 'Die Erweiterung wurde neu geladen. Diese Seite kennt sie noch nicht — einmal aktualisieren, dann geht es weiter.'
-      return
+      return null
     }
     /* Die Seite des Klicks: ohne Titel in der Adresse gibt es nichts zu melden, und was nach einem Wechsel noch läuft, wird nicht gesendet. */
     const seitenKarte = titelBindung.karte()
-    if (!seitenKarte) return abweisenMitGrund('Kein Titel geöffnet')
-    // „Nicht abrufbar" ist eine eigene Aussage, kein Sonderfall von „kein
-    // Deutsch" — siehe den Kommentar am Knopf.
-    /* Auf den gespeicherten Stand warten, statt den Klick zu verwerfen: Direkt nach dem Laden ist `erledigt` noch leer, und ein Klick meldete zum zweiten Mal. */
-    if (!standGeladen) {
-      try {
-        await standFertig
-      } catch {
-        /* Ohne Speicher bleibt es beim ungeprüften Stand. */
-      }
-      // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
-      // längst gemeldet.
-      if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
-        abweisen('schon gemeldet', true)
-        letzterStand = ''
-        zeichnen()
-        return
-      }
+    if (!seitenKarte) {
+      abweisenMitGrund('Kein Titel geöffnet')
+      return null
     }
+    return seitenKarte
+  }
+
+  /* Auf den gespeicherten Stand warten, statt den Klick zu verwerfen: Direkt nach dem Laden ist `erledigt` noch leer, und ein Klick meldete zum zweiten Mal. */
+  const klickStandAbwarten = async () => {
+    try {
+      await standFertig
+    } catch {
+      /* Ohne Speicher bleibt es beim ungeprüften Stand. */
+    }
+    // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
+    // längst gemeldet.
+    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
+      abweisen('schon gemeldet', true)
+      letzterStand = ''
+      zeichnen()
+      return true
+    }
+    return false
+  }
+
+  /** Staffelwechsel, Widerspruch zwischen Name und Kennung, Neuladen; `true`, wenn der Klick hier endet. */
+  const klickGesperrt = () => {
     /**
      * Steht der Knopf auf „Neuladen", meldet er nicht — er lädt neu.
      *
@@ -7891,19 +6909,29 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      */
     if (knopf.dataset.wechselt === 'true' && knopf.dataset.neuLaden !== 'true') {
       abweisenMitGrund('Staffelwechsel läuft')
-      return
+      return true
     }
     /* Alter Name mit neuer ASIN wäre Falschdaten: Name und Kennung müssen von derselben Seite stammen. */
     const widerspruch = globalThis.akPrimeMeldungWiderspruch(document, quelltextVonFruehererSeite(), asinAusAdresse(), asinAusSeite(), eintrag.titel ?? seitenTitel(), titelVerlassen)
-    if (widerspruch) return abweisenMitGrund(widerspruch)
+    if (widerspruch) {
+      abweisenMitGrund(widerspruch)
+      return true
+    }
     if (knopf.dataset.neuLaden === 'true') {
       knopf.textContent = '↻ lädt neu …'
       // Defensiv: Im Testsandkasten gibt es kein `reload`.
       if (typeof location?.reload === 'function') location.reload()
       abweisen('Seite lädt neu')
-      return
+      return true
     }
+    return false
+  }
+
+  /** Liest die Folgen und prüft, ob eine Meldung erlaubt ist; liefert den Befund oder `null` (abgewiesen). */
+  const klickBefund = () => {
     htmlNeuLesen()
+    // „Nicht abrufbar" ist eine eigene Aussage, kein Sonderfall von „kein
+    // Deutsch" — siehe den Kommentar am Knopf.
     const nichtAbrufbar = knopf.dataset.tot === 'true'
     const sprachen = sprachenAusFolgen()
     const geladen = geladeneFolgen()
@@ -7911,7 +6939,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     // (der Bau könnte sie per Namen einem Titel zuordnen und dessen Wege aufheben).
     if (!geladen && (!nichtAbrufbar || eintrag.unbekannt)) {
       abweisenMitGrund('keine Folge gelesen')
-      return
+      return null
     }
     const deutsch = deutschInFolgen()
     /**
@@ -7959,27 +6987,32 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         letzterStand = ''
         zeichnen()
       }, 4000)
-      return
+      return null
     }
-    /**
-     * Jeder Schritt sagt, dass er dran ist — und keiner darf ewig dauern.
-     *
-     * Am 24.08.2026 blieb der Knopf eine Minute auf „sende …" stehen. Der
-     * Worker antwortet in 0,2 Sekunden (gemessen, dreimal), also hing etwas
-     * davor — nur ließ sich von außen nicht sagen, was: Der Vorgang hat drei
-     * Wartestellen und alle drei sahen gleich aus.
-     *
-     * Statt zu raten, was hängt, sagt es der Knopf. Und nach fünfzehn Sekunden
-     * bricht er ab: Ein Vorgang, der so lange braucht, kommt nicht mehr, und
-     * ein Knopf, der ewig „sende …" zeigt, sagt weniger als einer, der einen
-     * Fehler nennt.
-     */
-    const mitFrist = (zusage, was) =>
-      Promise.race([
-        Promise.resolve(zusage).then((r) => r ?? Promise.reject(new Error(`${was} antwortet nicht`))),
-        new Promise((_, ab) => setTimeout(() => ab(new Error(`${was} antwortet nicht`)), 15000)),
-      ])
+    return { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN }
+  }
 
+  /**
+   * Jeder Schritt sagt, dass er dran ist — und keiner darf ewig dauern.
+   *
+   * Am 24.08.2026 blieb der Knopf eine Minute auf „sende …" stehen. Der
+   * Worker antwortet in 0,2 Sekunden (gemessen, dreimal), also hing etwas
+   * davor — nur ließ sich von außen nicht sagen, was: Der Vorgang hat drei
+   * Wartestellen und alle drei sahen gleich aus.
+   *
+   * Statt zu raten, was hängt, sagt es der Knopf. Und nach fünfzehn Sekunden
+   * bricht er ab: Ein Vorgang, der so lange braucht, kommt nicht mehr, und
+   * ein Knopf, der ewig „sende …" zeigt, sagt weniger als einer, der einen
+   * Fehler nennt.
+   */
+  const mitFrist = (zusage, was) =>
+    Promise.race([
+      Promise.resolve(zusage).then((r) => r ?? Promise.reject(new Error(`${was} antwortet nicht`))),
+      new Promise((_, ab) => setTimeout(() => ab(new Error(`${was} antwortet nicht`)), 15000)),
+    ])
+
+  /** Holt den Zugangsschlüssel und stellt den Knopf auf „sende …“; liefert den Schlüssel oder `null` (abgewiesen). */
+  const klickSendebereit = async (seitenKarte) => {
     knopf.disabled = true
     let token
     try {
@@ -7992,386 +7025,373 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         letzterStand = ''
         zeichnen()
       }, 3000)
-      return
+      return null
     }
     if (!token) {
       abweisen('kein Token')
       knopf.textContent = globalThis.akKontext.keinTokenText()
-      return
+      return null
     }
-    if (!titelBindung.gueltig(seitenKarte)) return abweisenMitGrund('Seite verlassen — nicht gemeldet')
+    if (!titelBindung.gueltig(seitenKarte)) {
+      abweisenMitGrund('Seite verlassen — nicht gemeldet')
+      return null
+    }
     sendetGerade = true
     knopf.disabled = true
     knopf.textContent = 'sende …'
+    return token
+  }
 
-    /**
-     * **Trägt jede Folge dieselben Sprachen — oder ist die Staffel gemischt?**
-     *
-     * Bei „Kill Blue" (`B0GTN94C9M`) trägt Folge 1 bis 4 `["Deutsch","日本語"]`
-     * und Folge 5 bis 12 nur `["日本語"]`. Bis zum 25.08.2026 wurde daraus eine
-     * Meldung „🇩🇪 Deutsch · 12 Folgen" — zwölf behauptet, vier vorhanden.
-     * Daniel hat es an drei Quellen unabhängig gemessen (ADN 4, Netflix 4,
-     * Crunchyroll 0); Amazon selbst liefert es je Folge und liefert es richtig.
-     *
-     * Ist die Staffel **einheitlich**, bleibt es bei einer Meldung wie bisher —
-     * sonst schwölle der Briefkasten um das Zwölffache an, ohne mehr zu sagen.
-     * Nur bei **Mischung** geht eine Meldung je Folge raus, jede mit ihrer
-     * eigenen `folge_nr`. Aus denen baut `fetch-pruefungen.ts` die
-     * `dubRanges`; das Feld gibt es dort seit jeher, es kam nur nie etwas an.
-     */
-    const meldeTeile = () => {
-      const karte = gesehen.jeFolge
-      if (!karte || karte.size < 2) return [null]
-      /*
-        **Eine Folge ohne Tonspurangabe wird nicht gemeldet — sie hat nichts gesagt.**
+  /**
+   * **Trägt jede Folge dieselben Sprachen — oder ist die Staffel gemischt?**
+   *
+   * Bei „Kill Blue" (`B0GTN94C9M`) trägt Folge 1 bis 4 `["Deutsch","日本語"]`
+   * und Folge 5 bis 12 nur `["日本語"]`. Bis zum 25.08.2026 wurde daraus eine
+   * Meldung „🇩🇪 Deutsch · 12 Folgen" — zwölf behauptet, vier vorhanden.
+   * Daniel hat es an drei Quellen unabhängig gemessen (ADN 4, Netflix 4,
+   * Crunchyroll 0); Amazon selbst liefert es je Folge und liefert es richtig.
+   *
+   * Ist die Staffel **einheitlich**, bleibt es bei einer Meldung wie bisher —
+   * sonst schwölle der Briefkasten um das Zwölffache an, ohne mehr zu sagen.
+   * Nur bei **Mischung** geht eine Meldung je Folge raus, jede mit ihrer
+   * eigenen `folge_nr`. Aus denen baut `fetch-pruefungen.ts` die
+   * `dubRanges`; das Feld gibt es dort seit jeher, es kam nur nie etwas an.
+   */
+  const meldeTeile = () => {
+    const karte = gesehen.jeFolge
+    if (!karte || karte.size < 2) return [null]
+    /*
+      **Eine Folge ohne Tonspurangabe wird nicht gemeldet — sie hat nichts gesagt.**
 
-        Captain Tsubasa 2018, 15.09.2026 (Meldungen 4483 ff.): Folgen 25–52 kamen
-        über den Crunchyroll-Kanal ohne Abo mit leerem `audioTracks` und gingen als
-        `kein_dub` raus. Leer heißt „nicht gezeigt", nicht „kein Deutsch". Solche
-        Folgen machen die Staffel trotzdem zur Mischung — sonst würde aus 53–91
-        Deutsch eine Meldung über alle 91 Folgen.
-      */
-      const bekannt = [...karte.entries()].filter(([, namen]) => (namen ?? []).length)
-      if (!bekannt.length) return [null]
-      const gemischt =
-        bekannt.length < karte.size || bekannt.some(([, n]) => hatDeutsch(n) !== hatDeutsch(bekannt[0][1]))
-      if (!gemischt) return [null]
-      return bekannt
-        .sort((a, b) => a[0] - b[0])
-        .map(([nr, namen]) => ({ folgeNr: nr, sprachen: namen, deutsch: hatDeutsch(namen) }))
-    }
+      Captain Tsubasa 2018, 15.09.2026 (Meldungen 4483 ff.): Folgen 25–52 kamen
+      über den Crunchyroll-Kanal ohne Abo mit leerem `audioTracks` und gingen als
+      `kein_dub` raus. Leer heißt „nicht gezeigt", nicht „kein Deutsch". Solche
+      Folgen machen die Staffel trotzdem zur Mischung — sonst würde aus 53–91
+      Deutsch eine Meldung über alle 91 Folgen.
+    */
+    const bekannt = [...karte.entries()].filter(([, namen]) => (namen ?? []).length)
+    if (!bekannt.length) return [null]
+    const gemischt =
+      bekannt.length < karte.size || bekannt.some(([, n]) => hatDeutsch(n) !== hatDeutsch(bekannt[0][1]))
+    if (!gemischt) return [null]
+    return bekannt
+      .sort((a, b) => a[0] - b[0])
+      .map(([nr, namen]) => ({ folgeNr: nr, sprachen: namen, deutsch: hatDeutsch(namen) }))
+  }
 
-    const teile = meldeTeile()
-    if (teile.length > 1) knopf.textContent = `sende ${teile.length} Folgen …`
-
-    try {
-      let antwort
-      for (const teil of teile) {
+  /** Sendet je Teil eine Meldung; liefert die letzte Antwort (bei der ersten nicht-ok-Antwort ist Schluss). */
+  const meldungenAbsetzen = async (teile, token, seitenKarte, befund) => {
+    const { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN } = befund
+    let antwort
+    for (const teil of teile) {
       if (!titelBindung.gueltig(seitenKarte)) throw new Error('Seite verlassen, Rest nicht gemeldet')
       antwort = await mitFrist(
         fetch(WORKER, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-        body: JSON.stringify({
-          plattform: 'primevideo',
-          url: eintrag.url,
-          ...globalThis.akKontext.meldungKopf(),
-          /**
-           * **Die Suchadresse, unter der dieser Auftrag stand.**
-           *
-           * Ein Suchauftrag wird auf der **Titelseite** gemeldet, nicht auf der
-           * Suchseite — der Worker erfuhr deshalb nie, dass die Suche erledigt
-           * ist. Für „schon gemeldet?" blieb bei Suchadressen nur der lokale
-           * Vermerk, und der ist nicht abgeglichen: Wird eine Meldung im
-           * Briefkasten verworfen, bleibt er stehen und sperrt den Auftrag.
-           *
-           * Real am 02.09.2026 bei „Is This a Zombie?": Briefkasten leer, Knopf
-           * „gemeldet ✓", und Daniel kam nicht weiter — „ich hab ihn nicht
-           * melden können". Zu beheben war es nur mit einem Konsolenbefehl,
-           * und das ist genau, was seine Regel vom 28.08.2026 ausschließt:
-           * „single source of truth … kein lokales zurücksetzen only".
-           *
-           * Mit diesem Feld weiß der Briefkasten es, und `?zaehlen=1` gibt die
-           * erledigten Suchadressen zurück. Der lokale Vermerk überbrückt dann
-           * nur noch die Sekunden bis zur nächsten Antwort — seine eigentliche
-           * Aufgabe.
-           */
-          suchUrl: (() => {
-            try {
-              return eintrag.ausSuche ? (eintrag.url ?? suchauftrag()?.suchUrl ?? null) : (suchauftrag()?.suchUrl ?? null)
-            } catch {
-              return null
-            }
-          })(),
-          /**
-           * **Die Kennung der Seite, auf der wirklich gelesen wurde.**
-           *
-           * `url` ist die Adresse aus unserer Prüfliste — dieselbe für beide
-           * Ausgaben eines Titels. Prime führt aber regelmäßig zwei: „My First
-           * Girlfriend is a Gal" liegt als Kauftitel mit **11 Folgen und FSK 16**
-           * (die KAZÉ-Fassung samt OVA) und über den Crunchyroll-Kanal mit
-           * **10 Folgen und FSK 18**, mit völlig anderen Folgentiteln — zwei
-           * Lokalisierungen, zwei Angebote (Daniel, 30.08.2026, mit Bildern).
-           *
-           * Ohne dieses Feld tragen beide Meldungen dieselbe Adresse, und die
-           * zweite überschreibt die erste schon im Briefkasten. Die Kennung
-           * stand bisher nur im Fließtext der Notiz.
-           */
-          seiten_kennung: (() => {
-            try {
-              return asin() ?? null
-            } catch {
-              return null
-            }
-          })(),
-          sprachen: teil ? teil.sprachen : sprachen,
-          /* Ohne Mischung bleibt das Feld leer — dann gilt der Befund der Staffel. */
-          folge_nr: teil ? teil.folgeNr : undefined,
-          /*
-            Die gültigen Werte stehen in `worker/src/pruefung-speichern.ts` — nachlesen, nicht
-            erraten: Die erste Fassung schickte `befund: 'ja'` und bekam HTTP 400
-            (Digimon Tamers, 23.08.2026).
-          */
-          /*
-            **Stufe 1 des Meldemodells: Verfügbarkeit und Sprache getrennt** (22.09.2026,
-            docs/konzept-meldungen-architektur.md). Der Worker leitet daraus das alte
-            `befund` (`weg` / `dub` / `kein_dub`) für den heutigen Einleser ab. Prime
-            liest jede Folge einzeln aus der Seite — gemessen, nie angenommen.
-          */
-          ...(nichtAbrufbar
-            ? { vorhanden: 'nein', art: 'gemessen' }
-            : { vorhanden: 'ja', ton_de: (teil ? teil.deutsch : deutsch) ? 'ja' : 'nein', art: 'gemessen' }),
-          /**
-           * Kennen wir den Titel nicht, wird er von der Seite gelesen.
-           *
-           * Ohne ihn wäre die Meldung nicht zuzuordnen — und eine Meldung, die
-           * niemand zuordnen kann, ist keine. Amazon setzt den Serientitel in
-           * `<title>`, mit angehängtem „ansehen | Prime Video" o. Ä.; der Teil
-           * hinter dem senkrechten Strich fällt weg.
-           */
-          titel: eintrag.titel ?? seitenTitel(),
-          /**
-           * Die Staffelnummer aus dem Verweis-Parameter, als Zahl.
-           *
-           * Alle Staffeln einer Serie können sich eine ASIN teilen — bei „Oshi
-           * no Ko" ist `B0GFPBT6FG` die Sammelseite für alle drei. Dann ist die
-           * Nummer das Einzige, was die Staffeln auseinanderhält, und sie
-           * gehört in ihr Feld statt in einen Satz.
-           *
-           * **Und der Quelltext ist die zweite Quelle, nicht keine.** Bis zum
-           * 25.08.2026 stand hier allein `staffelAusAdresse()`. Wer eine Seite
-           * öffnet, ohne im Auswahlfeld zu wechseln, hat kein `_sN` in der
-           * Adresse — die Meldung ging dann ohne Nummer raus. Gemessen im
-           * Briefkasten: **203 von 297** Prime-Meldungen tragen `staffel: null`,
-           * und in der Übersicht liest sich das als „S ohne Nummer" neben den
-           * nummerierten (Daniel, 25.08.2026, mit Bild).
-           *
-           * `staffelAusSeite()` liest `seasonNumber` aus dem Quelltext und
-           * schließt die Lücke — aber nur, solange der Quelltext zu dieser
-           * Staffel gehört. Nach einem Wechsel gehört er zur vorigen.
-           *
-           * Ein Film bekommt weiterhin `null`, und das ist richtig: Er hat
-           * keine Staffel, und eine erfundene 1 wäre schlimmer als keine Angabe.
-           */
-          staffel: staffelNummer(),
-          /* Nur gesetzt, wenn Prime die Staffel in Bände geteilt hat. */
-          band: gemeldeterBand,
-          /**
-           * Wie man an den Titel kommt — im Abo, gegen Geld, oder beides.
-           *
-           * Der Datensatz führt 202 Amazon-Verweise mit behaupteter
-           * Zugangsart „Mit Abo", die niemand geprüft hat. Diese Angabe ist
-           * die einzige, die sie berichtigen kann.
-           */
-          zugang: zugangsart(),
-          /**
-           * Laeuft der Titel ueber einen fremden Kanal, ist die
-           * Sprachangabe ein Hinweis und kein Beleg — siehe `ueberKanal()`.
-           * Die Pipeline muss das wissen, sonst wird aus einer Vermutung
-           * eine Handpruefung.
-           */
-          ueberKanal: ueberKanal(),
-          /**
-           * Die geprüfte Folgenzahl, als Zahl.
-           *
-           * Sie stand bisher nur in der Notiz („alle 11 Folgen geprüft") und
-           * musste dort beim Auswerten wieder herausgeklaubt werden. Geschickt
-           * wird die **geladene** Zahl, nicht die behauptete Gesamtzahl: Nur
-           * über die reicht der Befund.
-           */
-          folgen: teil ? 1 : geladen,
-          /**
-           * Zugangsart und Abos als eigene Felder, nicht nur als Fließtext.
-           *
-           * Beides steht seit jeher auf dem Melde-Knopf („🇩🇪 Deutsch · 12 Folgen
-           * · Kaufen oder leihen"), landete aber nur in der Notiz und musste
-           * dort beim Auswerten wieder herausgeklaubt werden — derselbe Umweg,
-           * den die Folgenzahl schon hinter sich hat.
-           *
-           * Bei Prime ist das die einzige Quelle: Kein öffentlicher Dienst nennt
-           * die Zugangsart, weshalb am 24.08.2026 alle 203 Amazon-Suchadressen
-           * ungeprüft „Mit Abo" trugen.
-           *
-           * `abos` trägt die `benefitId`-Liste. Sie unterscheidet, was von außen
-           * nicht zu sehen ist: ob ein Titel Prime-eigen läuft oder über einen
-           * Kanal. Bei „Kill Blue" meldete Amazon zwölf deutsche Folgen — die
-           * aber nur sieht, wer das ADN-Kanal-Abo hat; ohne es sind es vier.
-           */
-          zugang: zugangsart(),
-          abos: abos(),
-         /**
-           * **Die Folgen selbst — roh, ohne Deutung.**
-           *
-           * Bis 3.76 schickte die Meldung ein Urteil: `dub`, eine Folgenzahl, ein
-           * Sprachbündel. Die Grundlage dafür — Titel, Erstausstrahlung, Laufzeit
-           * je Folge — las der Leser längst aus, und die Meldung warf sie weg.
-           *
-           * Damit war jede spätere Frage unbeantwortbar („ist das dieselbe
-           * Folge?", „gehört diese Staffel zu unserem Eintrag?"), und genau
-           * deshalb musste die Erweiterung sie im Browser beantworten. Am
-           * 27.08.2026 hat das neununddreißig Fassungen an einem Abend gekostet.
-           *
-           * Jetzt geht die Liste mit. Die Zuordnung passiert im Bau gegen TMDB —
-           * dort liegen Folgentitel und Erstausstrahlungsdaten, gegen die sich
-           * das abgleichen lässt.
-           */
-          /*
-            **Unsere Titel-Kennung geht mit — sie loest die Zuordnung.**
-
-            Gemessen am 28.08.2026: Von 67 gemeldeten Adressen liess sich
-            genau eine einem Titel zuordnen. Der Bau suchte ueber die Adresse
-            in `titles.streams.url`; ein Titel ohne Verweis steht dort nicht.
-            Die Kennung liegt hier im Auftrag bereit und beendet das Raten.
-          */
-          /*
-            **Die Kennung steht eine Ebene tiefer — deshalb kam nie eine an.**
-
-            Das Feld wurde am 28.08.2026 eingebaut, damit die Zuordnung nicht
-            mehr über die Adresse raten muss. Es blieb trotzdem leer: In
-            `AK_OFFENE_AMAZON` trägt der äußere Eintrag Titel und Adresse, die
-            AniList-Kennung steht je Werk in `eintraege[]`. Gemessen am
-            31.08.2026: **0 von 21 Adressen** haben ein äußeres `id`, 19 haben
-            eines in `eintraege`. Alle 795 gemeldeten Rohfolgen kamen deshalb
-            mit `titel_id: null` an, und der Bau ordnete **null** davon zu.
-
-            Genommen wird sie nur, wenn sie **eindeutig** ist: Hängen zwei
-            Werke an derselben Adresse, entscheidet nicht der erste Treffer,
-            sondern der Bau über die Folgentitel.
-          */
-          titelId: (() => {
-            try {
-              /*
-                **Nach einem Staffelwechsel gilt die Kennung des Auftrags nicht mehr**
-                (17.09.2026, Golden Kamuy): Der Auftrag meint die Seite, von der er
-                kam. Steht jetzt eine andere Kennung in der Adresse, entscheidet der
-                Import über die Staffelnummer.
-              */
-              const hierKennung = String(asin() ?? '')
-              const auftragsSeite = kennungAus(eintrag?.url ?? '') ?? suchauftrag()?.zielAsin ?? null
-              if (hierKennung && auftragsSeite && auftragsSeite !== hierKennung) return null
-              if (eintrag?.id != null) return eintrag.id
-              const ids = [...new Set((eintrag?.eintraege ?? []).map((e) => e?.id).filter((x) => x != null))]
-              if (ids.length === 1) return ids[0]
-              return suchauftrag()?.id ?? null
-            } catch {
-              return null
-            }
-          })(),
-          /*
-            **Gesperrte Folgen gehen mit — als `vorhanden: 'nein'`.**
-
-            Bis 4.20 fielen sie hier ganz heraus (`gesehen.gesperrt`), und mit ihnen die
-            Beobachtung „diese Folge gibt es bei Prime nicht". Das neue Urteil je Folge
-            braucht sie. Der heutige Zuordner sieht sie nicht: `?rohfolgen=1` lässt sie
-            aus, bis Stufe 2 ihn ersetzt (Migration 035).
-
-            `ton_de` ist `unbekannt`, wenn die Folge keine Tonspuren nennt — leer heißt
-            „nicht gezeigt", nicht „kein Deutsch" (Captain Tsubasa, 15.09.2026).
-          */
-          rohfolgen: [
-            ...[...(gesehen.metaJeFolge ?? new Map()).values()].map((f) => ({ f, vorhanden: 'ja' })),
-            ...[...(gesehen.gesperrt ?? new Map()).values()].map((f) => ({ f, vorhanden: 'nein' })),
-          ].map(({ f, vorhanden }) => ({
-            vorhanden,
-            ton_de:
-              vorhanden === 'nein' || !(f.sprachen ?? []).length
-                ? 'unbekannt'
-                : f.sprachen.some((x) => /deutsch|german/i.test(x))
-                  ? 'ja'
-                  : 'nein',
-            asin: f.kennung ?? null,
-            gti: f.gti ?? null,
-            nummer: f.nummer ?? null,
-            titel: f.titel ?? null,
-            erschienen: f.erschienen ?? null,
-            dauerSek: f.dauerSek ?? null,
-            sprachen: f.sprachen ?? [],
-            untertitel: f.untertitel ?? [],
-            staffelText: gemeldeterBand ?? null,
-            staffelNr: (() => {
-              try {
-                return staffelNummer()
-              } catch {
-                return null
-              }
-            })(),
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
+          body: JSON.stringify(globalThis.akPrimeMeldungKoerper(teil, {
+            meldungKopf: () => globalThis.akKontext.meldungKopf(),
+            eintrag,
+            suchauftrag,
+            asin,
+            kennungAus,
+            sprachen,
+            nichtAbrufbar,
+            deutsch,
+            seitenTitel,
+            staffelNummer,
+            gemeldeterBand,
+            zugangsart,
+            ueberKanal,
+            geladen,
+            abos,
+            gesehen,
+            vollstaendig,
+            gesperrtN,
+            asinAusAdresse,
+            id,
+            staffelAusAdresse,
+            seitenLage,
+            ausgabenDieserStaffel,
           })),
-          /**
-           * Die Notiz sagt, worüber der Befund reicht.
-           *
-           * Ein Befund über 24 von 51 Folgen ist kein Befund über die Staffel.
-           * Wer das später liest, muss es sehen können, ohne die Seite noch
-           * einmal zu öffnen.
-           */
-          notiz:
-            `Amazon-Seite ${asin()}: ` +
-            (vollstaendig
-              ? geladen === 1 && !gesehen.gesamt
-                ? 'Film geprüft'
-                : `alle ${geladen} ${geladen === 1 ? 'Folge' : 'Folgen'} geprüft` +
-                  (gesperrtN ? `, ${gesperrtN} in der Region gesperrt` : '')
-              : `nur ${geladen} von ${gesehen.gesamt} Folgen geladen — Rest ungeprüft`) +
-            `, Abos: ${abos().join(', ') || 'keine Angabe'}` +
-            (eintrag.unbekannt ? ' — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1' : '') +
-            // Beide Kennungen, solange sie auseinandergehen können: Die eine
-            // steht in der Adresse, die andere im Quelltext, und nur die
-            // zweite meint die gezeigte Staffel.
-            (asinAusAdresse() && asinAusAdresse() !== id ? `, Seitenadresse: ${asinAusAdresse()}` : '') +
-            (staffelAusAdresse() ? `, laut Adresse Staffel ${staffelAusAdresse()}` : '') +
-            /**
-             * Die Zugangsart auch in die Notiz, nicht nur ins Feld.
-             *
-             * Die Tabelle im Worker hat keine Spalte dafür, und anlegen lässt
-             * sie sich mit den vorhandenen Berechtigungen nicht (D1-API
-             * antwortet 7403). Das Feld bleibt trotzdem im Meldekörper — es
-             * schadet nicht und trägt, sobald die Spalte da ist. Bis dahin ist
-             * die Notiz der Träger: `zugang=kauf` steht maschinenlesbar drin.
-             */
-            (zugangsart() ? `, zugang=${zugangsart()}` : '') +
-            /* Maschinenlesbar wie `zugang=`: Der Import baut daraus ASIN → gti (gti-Brücke, 17.09.2026). */
-            (gesehen.seite?.gti ? `, gti=${gesehen.seite.gti}` : '') +
-            /*
-              **Die Regionssperre gehört in die Meldung, auch wenn Folgen übrig sind.**
-
-              Daniel am 31.08.2026 an „Shakugan no Shana": Die Seite trägt oben
-              und unter Folge 1 „In deiner Region nicht mehr auf Prime Video
-              verfügbar", die Meldung ging trotzdem als `dub` mit
-              `zugang=abo_und_kauf` heraus — ohne jeden Hinweis darauf.
-
-              Der Knopf urteilt zu Recht so: `regionWeg` gilt erst, wenn **keine**
-              Folge mehr abrufbar ist (bei „Chaika" waren es 12 von 24, und die
-              übrigen 12 laufen). Hier sind alle 24 lesbar, weil der Titel
-              **kaufbar** bleibt — weg ist nur das Abo.
-
-              Für die Sprachfrage ändert das nichts, für die Zugangsart schon.
-              Der Vermerk steht deshalb in der Notiz, statt den Befund zu kippen:
-              „deutsch" bleibt wahr, „im Abo" womöglich nicht.
-            */
-            (() => {
-              try {
-                return seitenLage().regionWeg ? ', regionsperre=laut Seite nicht mehr im Abo' : ''
-              } catch {
-                return ''
-              }
-            })() +
-            /*
-              Die Notiz trägt es maschinenlesbar mit, aus demselben Grund wie
-              `zugang=`: Ohne den Vermerk sähe „kauf" im Datensatz aus wie eine
-              Aussage über den Titel, und sie gilt nur für diese Ausgabe.
-            */
-            ((() => {
-              const gleiche = ausgabenDieserStaffel()
-              return gleiche > 1 ? `, ausgaben=${gleiche} (Zugangsart gilt nur für diese)` : ''
-            })()) +
-            (ueberKanal()
-              ? ' — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg'
-              : ''),
-        }),
         }),
         'Der Anime-Kalender',
       )
       if (!antwort.ok) break
+    }
+    return antwort
+  }
+
+  /** Der Speicher ist die gemeinsame Sache mehrerer Tabs: frisch lesen und mit dem eigenen Stand vereinigen. */
+  const erledigtFrisch = async () => {
+    /**
+     * Frisch lesen, zusammenführen, schreiben — nie den eigenen Stand
+     * für die Wahrheit halten.
+     *
+     * Jeder Tab hielt seine Kopie von `erledigt` und schrieb sie beim
+     * Melden **komplett** zurück. Wer zwei Listeneinträge in zwei Tabs
+     * öffnete und nacheinander meldete, verlor die erste Meldung: Der
+     * zweite Tab kannte sie nicht und überschrieb sie mit seinem Stand von
+     * vor dem Öffnen.
+     *
+     * Der Speicher ist die gemeinsame Sache mehrerer Tabs — er wird
+     * behandelt wie eine, nicht wie eine private Variable.
+     */
+    /**
+     * Vereinigt, nicht ersetzt -- in beide Richtungen.
+     *
+     * Der Speicher hat, was andere Tabs gemeldet haben; `erledigt` hat,
+     * was dieser Tab gemeldet hat. **Beide sind gueltig**, denn eine
+     * Meldung wird nie zurueckgenommen. Wer eine Seite als Wahrheit nimmt,
+     * verliert die andere -- und genau das ist zweimal passiert: erst
+     * zwischen zwei Tabs, dann zwischen zwei Klicks im selben Tab, weil
+     * das Schreiben nicht abgewartet wurde und der naechste Lesevorgang
+     * den alten Stand sah.
+     */
+    const frisch = (await speicherLesen('amazonErledigt'))?.amazonErledigt ?? {}
+    const zusammen = { ...frisch }
+    for (const [schluessel, wert] of Object.entries(erledigt)) {
+      zusammen[schluessel] = globalThis.akPrimeEintragVereinigen(frisch[schluessel], wert)
+    }
+    return zusammen
+  }
+
+  /** Trägt die gemeldete Staffel ein und setzt `erledigt`; liefert den Eintrag der Liste. */
+  const staffelEintragen = (zusammen, nr, deutsch, geladen) => {
+    const bisher = zusammen[listenId] ?? { staffeln: {}, gesamt: staffelZahl() }
+    globalThis.akPrimeMeldungEintragen(bisher, nr, deutsch ? '🇩🇪' : '✕', geladen)
+    /**
+     * Die Gesamtzahl wächst, sie schrumpft nicht.
+     *
+     * `staffelZahl()` liest „N Staffeln" aus dem Seitentext. Stand der beim
+     * ersten Melden noch nicht da, kam eine 1 heraus — und jede weitere
+     * Meldung schrieb sie erneut, auch wenn der Text inzwischen 2 sagte.
+     * Der Knopf hielt den Titel dann für fertig (Daniel, 24.08.2026, an
+     * „Barbapapa": „da steht alles gemeldet, obwohl liste sagt s1 muss noch
+     * gemeldet werden").
+     */
+    bisher.gesamt = Math.max(staffelZahl(), bisher.gesamt ?? 1, Object.keys(bisher.staffeln).length)
+    // Der Serienname, wie Amazon ihn nennt — er verbindet Listenzeilen, die
+    // dieselbe Serie meinen (siehe `serienGefaehrten`).
+    /**
+     * Gespeichert wird der **Seitentitel**, nicht unser Listenname.
+     *
+     * Verglichen wird später mit `seitenTitel()` — wer hier etwas anderes
+     * ablegt, findet seinen eigenen Eintrag nie wieder. Genau das ist bei
+     * „Chaika" passiert: Unsere Liste führt ihn als
+     * „Hitsugi no Chaika: AVENGING BATTLE", Amazon nennt beide Staffeln
+     * schlicht „Chaika". Nach dem Neuladen auf Staffel 1 passte nichts
+     * zusammen, die Meldung landete unter einer fremden Kennung, und der
+     * Knopf sagte weiter „noch 1 Staffel" — bei zwei gemeldeten von zwei.
+     *
+     * Der Listenname kommt als Rückfall dahinter: Wo Amazon keinen Titel
+     * hergibt, ist er besser als nichts.
+     */
+    bisher.serie = seitenTitel() ?? eintrag.titel ?? bisher.serie
+    /* Wann abgehakt — der Briefkasten mistet danach aus, siehe briefkastenHolen. */
+    bisher.zeit = globalThis.akPrimeVermerk(Date.now())
+    erledigt = { ...zusammen, [listenId]: bisher }
+    return bisher
+  }
+
+  /** Hakt diese Staffel ab (Speicher und `erledigt`); liefert, ob eine Teilmeldung den Titel offen lässt. */
+  const erledigtVermerken = async (deutsch, geladen) => {
+    /**
+     * Abgehakt wird **diese Staffel** unter der Listen-Kennung.
+     *
+     * Die Meldung trägt die Kennung aus dem Quelltext, die Liste kennt
+     * nur die aus der Adresse — und ein Titel mit fünf Staffeln ist erst
+     * durch, wenn alle fünf gemeldet sind.
+     */
+    /**
+     * Der Schlüssel kommt aus dem Quelltext, nicht aus der Folgenzahl.
+     *
+     * `gesehen.gesamt` als letzte Rückfallebene war der Grund, warum zwei
+     * gemeldete Staffeln als eine gezählt wurden: Stimmt die geladene
+     * Folgenzahl zufällig überein — oder ist sie beim Wechsel noch die der
+     * vorigen Staffel —, kollidieren die Schlüssel und die zweite Meldung
+     * überschreibt die erste (Daniel, 24.08.2026, an Sindbad, Barbapapa
+     * und Bakugan).
+     *
+     * Als allerletzter Ausweg steht jetzt die ASIN dort: Sie ist je
+     * Staffel verschieden und kollidiert nie.
+     */
+    const nr = staffelSchluessel()
+    const zusammen = await erledigtFrisch()
+    const bisher = staffelEintragen(zusammen, nr, deutsch, geladen)
+    /* Eine Teilmeldung schließt den Titel nicht ab (Regel in prime-stand.js). */
+    const teilOffen = globalThis.akPrimeTeilOffen(erledigt, bisher.serie, suchauftrag()?.folgen, titelKern)
+    gemeldeteStaffel = nr
+    // Abwarten: Der naechste Klick liest hier gleich wieder, und ohne das
+    // liest er den Stand von vor dieser Meldung.
+    await speicherSchreiben({ amazonErledigt: erledigt })
+    return teilOffen
+  }
+
+  /** Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf des Briefkastens. */
+  const meldungUeberbruecken = async () => {
+    /*
+      **Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf.**
+
+      `nichtAngekommen()` fragt die geholte Briefkasten-Liste, und die hält die
+      Edge bis zu zwei Stunden (ZAEHLEN_SEKUNDEN). Direkt nach dem Melden stand die Adresse dort
+      noch nicht — der Knopf ging wieder auf „melden", als wäre nichts
+      geschehen. Gemessen war die Meldung längst angekommen.
+
+      Der Eintrag überbrückt die Zeit bis zum nächsten Abruf; danach
+      entscheidet wieder der Worker. Kam sie wirklich nicht an, geht der
+      Knopf dann zu Recht erneut auf.
+    */
+    try {
+      if (briefkastenAdressen && eintrag.url) briefkastenAdressen.add(eintrag.url)
+      /* Dieselbe Überbrückung für den Worker-Stand, bis `briefkastenHolen` ihn neu lädt. */
+      if (eintrag.url) frischGemeldet.add(eintrag.url)
+    } catch {
+      /* Noch keine Auskunft vom Briefkasten — dann gibt es nichts zu ergänzen. */
+    }
+    /*
+      **Und dieselbe Ueberbrueckung fuer die Wiedervorlage.**
+
+      Sie steht in der Liste, bis der naechste Bau sie neu erzeugt — ohne
+      diesen Merker bliebe der Knopf bis dahin offen, auch direkt nach einer
+      angekommenen Meldung (Daniel, 01.09.2026: "ich hab geklickt - button
+      bleibt klickbar - ist was angekommen?"). Sie war angekommen.
+    */
+    const grundJetzt = String(liste[listenId]?.erneut ?? '')
+    if (grundJetzt) {
+      wiedervorlageBeantwortet = { ...wiedervorlageBeantwortet, [listenId]: grundJetzt }
+      await speicherSchreiben({ amazonWiedervorlage: wiedervorlageBeantwortet })
+    }
+    void briefkastenHolen(true)
+  }
+
+  /** Die eigene Seite gilt sofort als gemeldet. */
+  const seiteAlsGemeldet = () => {
+    /*
+      **Die eigene Seite gilt sofort als gemeldet — sonst zählt die
+      Checkliste sie erst nach der nächsten Briefkasten-Antwort.**
+
+      Daniels Erwartung vom 09.09.2026: „nach meldung erwartung:
+      Checklisten Eintrag kriegt checkmark." Der Haken hängt an
+      `briefkastenSeiten`; bis dessen Antwort da ist, vergehen Sekunden.
+      Dieselbe Überbrückung wie bei `briefkastenAdressen` zwei Absätze
+      weiter oben — der Briefkasten bleibt maßgeblich, er kommt nur später.
+    */
+    try {
+      const hier = asin()
+      if (hier) {
+        /*
+          **Beides, und das zweite ist das, was hält.** Der Nachtrag in
+          `briefkastenSeiten` hilft dem laufenden Takt; er verschwindet aber
+          beim nächsten Abruf, weil der die Menge ersetzt. Der eigene Merker
+          bleibt, bis die Seite neu geladen wird.
+        */
+        if (briefkastenSeiten) briefkastenSeiten.add(String(hier))
+        selbstGemeldeteSeiten.add(String(hier))
+        frischGemeldeteSeiten.add(String(hier))
+        void globalThis.akPrimeSeiteSichern(hier, speicherLesen, speicherSchreiben, Date.now()).catch(() => {})
       }
+    } catch {
+      /* Ohne Kennung gibt es nichts nachzutragen — der Briefkasten holt es nach. */
+    }
+  }
+
+  /** Hakt die Suche ab, sobald keine Ausgabe mehr aussteht, und räumt den Auftrag weg. */
+  const suchauftragAbhaken = async (suchAdresse, teilOffen) => {
+    /*
+      **Erst wenn keine Ausgabe mehr aussteht.** Bei zwei bestätigten
+      Ausgaben ist die Suche nach der ersten Meldung nicht erledigt.
+    */
+    if (eintrag.ausSuche && suchAdresse && !teilOffen && !erwartungNochOffen(suchAdresse)) await suchAbhaken(suchAdresse)
+    /*
+      Und der Kasten verschwindet mit ihm. Er sagt „Meldung läuft unter
+      diesem Titel" — nach der Meldung läuft nichts mehr, und er stand
+      trotzdem weiter da.
+    */
+    if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()
+  }
+
+  /** Nach der angekommenen Meldung: abhaken, überbrücken, Suche abschließen. */
+  const meldungAbhaken = async ({ deutsch, geladen }, befundBeimKlick) => {
+    const teilOffen = await erledigtVermerken(deutsch, geladen)
+    await meldungUeberbruecken()
+    /*
+      Kam der Eintrag aus einer Suche, ist die Suchadresse damit erledigt —
+      der Treffer ist gefunden und gemeldet. Getrennt gespeichert, weil die
+      Abhak-Liste der Titelseiten an Kennung, Staffel und Serientitel hängt
+      und eine Suchadresse nichts davon hat.
+    */
+    /*
+      **Die Suchadresse steht im Auftrag, nicht immer im Eintrag.**
+
+      Daniel am 30.08.2026: „nach der meldung ist der eintrag weiterhin in
+      der prüfliste." Sein Diagnosebericht zeigt warum — der Eintrag lautet
+      `{"titel":"Danganronpa 3 … Future Arc","ausSuche":true}`, ohne `url`.
+      Die Bedingung fiel durch, und abgehakt wurde nichts.
+
+      Die Adresse gibt es trotzdem: Der Suchauftrag trägt sie als `suchUrl`
+      über den Sprung von der Trefferliste auf die Titelseite hinweg.
+    */
+    const suchAdresse = eintrag.url ?? suchauftrag()?.suchUrl ?? null
+    seiteAlsGemeldet()
+    await suchauftragAbhaken(suchAdresse, teilOffen)
+    /* Erst hier, nicht nach dem catch: Ein Fehlschlag darf keine Marke setzen. */
+    meldeSperre.vermerken(befundBeimKlick)
+    uebersichtZeichnen()
+  }
+
+  /** Meldung nicht abgesetzt: Knopf und Vorfall nennen den Grund. */
+  const klickFehlgeschlagen = (err) => {
+    knopf.textContent = `Nicht erreichbar: ${err.message}`
+    letzteMeldung = { pfad: location.pathname, ok: false, am: Date.now() }
+    /*
+      **Ein Befund, der nicht ankommt, ist verlorene Arbeit.** Bis zum
+      10.09.2026 stand das nur am Knopf — und war weg, sobald Daniel die Seite
+      verließ. Der Vorfall überlebt das.
+    */
+    void vorfallMelden('melden_fehlgeschlagen', {
+      text: `Meldung nicht abgesetzt: ${String(err?.message ?? err).slice(0, 200)}`,
+    })
+  }
+
+  /** Ende jedes Klicks, der gesendet hat: Merker fällt, der Knopf kehrt nach einer Weile zurück. */
+  const klickAbschliessen = () => {
+    /**
+     * „Gemeldet" bleibt stehen, bis sich etwas ändert.
+     *
+     * Vorher sprang der Knopf nach 2,5 Sekunden zurück auf „melden" — bei
+     * einem Titel mit fünf Staffeln sah das aus, als wäre nichts passiert.
+     *
+     * Zurück kommt er erst beim Staffelwechsel — dort wird
+     * `gemeldeteStaffel` geleert.
+     */
+    /*
+      **Der Merker faellt hier, nicht frueher.** Zwischen Antwort und diesem
+      Punkt liegt das Abhaken; ein Takt dazwischen haette den Knopf schon wieder
+      auf „melden" gestellt, obwohl die Meldung durch ist.
+    */
+    sendetGerade = false
+    setTimeout(() => {
+      knopf.disabled = false
+      letzterStand = ''
+      zeichnen()
+    }, 1200)
+  }
+
+  knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {
+    const seitenKarte = klickSeite()
+    if (!seitenKarte) return
+    if (!standGeladen && (await klickStandAbwarten())) return
+    if (klickGesperrt()) return
+    const befund = klickBefund()
+    if (!befund) return
+    const token = await klickSendebereit(seitenKarte)
+    if (!token) return
+    const teile = meldeTeile()
+    if (teile.length > 1) knopf.textContent = `sende ${teile.length} Folgen …`
+
+    try {
+      const antwort = await meldungenAbsetzen(teile, token, seitenKarte, befund)
       knopf.textContent = 'trage ein …'
       /**
        * Kein Zwischenstand mehr — nur Fehler werden gemeldet.
@@ -8395,221 +7415,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
        * Vermerkt wird der Befund, nicht nur ein Haken: Wer eine Seite ein
        * zweites Mal öffnet, soll sehen, was beim ersten Mal herauskam.
        */
-      if (antwort.ok) {
-        /**
-         * Abgehakt wird **diese Staffel** unter der Listen-Kennung.
-         *
-         * Die Meldung trägt die Kennung aus dem Quelltext, die Liste kennt
-         * nur die aus der Adresse — und ein Titel mit fünf Staffeln ist erst
-         * durch, wenn alle fünf gemeldet sind.
-         */
-        /**
-         * Der Schlüssel kommt aus dem Quelltext, nicht aus der Folgenzahl.
-         *
-         * `gesehen.gesamt` als letzte Rückfallebene war der Grund, warum zwei
-         * gemeldete Staffeln als eine gezählt wurden: Stimmt die geladene
-         * Folgenzahl zufällig überein — oder ist sie beim Wechsel noch die der
-         * vorigen Staffel —, kollidieren die Schlüssel und die zweite Meldung
-         * überschreibt die erste (Daniel, 24.08.2026, an Sindbad, Barbapapa
-         * und Bakugan).
-         *
-         * Als allerletzter Ausweg steht jetzt die ASIN dort: Sie ist je
-         * Staffel verschieden und kollidiert nie.
-         */
-        const nr = staffelSchluessel()
-        /**
-         * Frisch lesen, zusammenführen, schreiben — nie den eigenen Stand
-         * für die Wahrheit halten.
-         *
-         * Jeder Tab hielt seine Kopie von `erledigt` und schrieb sie beim
-         * Melden **komplett** zurück. Wer zwei Listeneinträge in zwei Tabs
-         * öffnete und nacheinander meldete, verlor die erste Meldung: Der
-         * zweite Tab kannte sie nicht und überschrieb sie mit seinem Stand von
-         * vor dem Öffnen.
-         *
-         * Der Speicher ist die gemeinsame Sache mehrerer Tabs — er wird
-         * behandelt wie eine, nicht wie eine private Variable.
-         */
-        /**
-         * Vereinigt, nicht ersetzt -- in beide Richtungen.
-         *
-         * Der Speicher hat, was andere Tabs gemeldet haben; `erledigt` hat,
-         * was dieser Tab gemeldet hat. **Beide sind gueltig**, denn eine
-         * Meldung wird nie zurueckgenommen. Wer eine Seite als Wahrheit nimmt,
-         * verliert die andere -- und genau das ist zweimal passiert: erst
-         * zwischen zwei Tabs, dann zwischen zwei Klicks im selben Tab, weil
-         * das Schreiben nicht abgewartet wurde und der naechste Lesevorgang
-         * den alten Stand sah.
-         */
-        const frisch = (await speicherLesen('amazonErledigt'))?.amazonErledigt ?? {}
-        const zusammen = { ...frisch }
-        for (const [schluessel, wert] of Object.entries(erledigt)) {
-          zusammen[schluessel] = globalThis.akPrimeEintragVereinigen(frisch[schluessel], wert)
-        }
-        const bisher = zusammen[listenId] ?? { staffeln: {}, gesamt: staffelZahl() }
-        globalThis.akPrimeMeldungEintragen(bisher, nr, deutsch ? '🇩🇪' : '✕', geladen)
-        /**
-         * Die Gesamtzahl wächst, sie schrumpft nicht.
-         *
-         * `staffelZahl()` liest „N Staffeln" aus dem Seitentext. Stand der beim
-         * ersten Melden noch nicht da, kam eine 1 heraus — und jede weitere
-         * Meldung schrieb sie erneut, auch wenn der Text inzwischen 2 sagte.
-         * Der Knopf hielt den Titel dann für fertig (Daniel, 24.08.2026, an
-         * „Barbapapa": „da steht alles gemeldet, obwohl liste sagt s1 muss noch
-         * gemeldet werden").
-         */
-        bisher.gesamt = Math.max(staffelZahl(), bisher.gesamt ?? 1, Object.keys(bisher.staffeln).length)
-        // Der Serienname, wie Amazon ihn nennt — er verbindet Listenzeilen, die
-        // dieselbe Serie meinen (siehe `serienGefaehrten`).
-        /**
-         * Gespeichert wird der **Seitentitel**, nicht unser Listenname.
-         *
-         * Verglichen wird später mit `seitenTitel()` — wer hier etwas anderes
-         * ablegt, findet seinen eigenen Eintrag nie wieder. Genau das ist bei
-         * „Chaika" passiert: Unsere Liste führt ihn als
-         * „Hitsugi no Chaika: AVENGING BATTLE", Amazon nennt beide Staffeln
-         * schlicht „Chaika". Nach dem Neuladen auf Staffel 1 passte nichts
-         * zusammen, die Meldung landete unter einer fremden Kennung, und der
-         * Knopf sagte weiter „noch 1 Staffel" — bei zwei gemeldeten von zwei.
-         *
-         * Der Listenname kommt als Rückfall dahinter: Wo Amazon keinen Titel
-         * hergibt, ist er besser als nichts.
-         */
-        bisher.serie = seitenTitel() ?? eintrag.titel ?? bisher.serie
-        /* Wann abgehakt — der Briefkasten mistet danach aus, siehe briefkastenHolen. */
-        bisher.zeit = globalThis.akPrimeVermerk(Date.now())
-        erledigt = { ...zusammen, [listenId]: bisher }
-        /* Eine Teilmeldung schließt den Titel nicht ab (Regel in prime-stand.js). */
-        const teilOffen = globalThis.akPrimeTeilOffen(erledigt, bisher.serie, suchauftrag()?.folgen, titelKern)
-        gemeldeteStaffel = nr
-        // Abwarten: Der naechste Klick liest hier gleich wieder, und ohne das
-        // liest er den Stand von vor dieser Meldung.
-        await speicherSchreiben({ amazonErledigt: erledigt })
-        /*
-          **Die eigene Meldung zählt sofort, nicht erst beim nächsten Abruf.**
-
-          `nichtAngekommen()` fragt die geholte Briefkasten-Liste, und die hält die
-          Edge bis zu zwei Stunden (ZAEHLEN_SEKUNDEN). Direkt nach dem Melden stand die Adresse dort
-          noch nicht — der Knopf ging wieder auf „melden", als wäre nichts
-          geschehen. Gemessen war die Meldung längst angekommen.
-
-          Der Eintrag überbrückt die Zeit bis zum nächsten Abruf; danach
-          entscheidet wieder der Worker. Kam sie wirklich nicht an, geht der
-          Knopf dann zu Recht erneut auf.
-        */
-        try {
-          if (briefkastenAdressen && eintrag.url) briefkastenAdressen.add(eintrag.url)
-          /* Dieselbe Überbrückung für den Worker-Stand, bis `briefkastenHolen` ihn neu lädt. */
-          if (eintrag.url) frischGemeldet.add(eintrag.url)
-        } catch {
-          /* Noch keine Auskunft vom Briefkasten — dann gibt es nichts zu ergänzen. */
-        }
-        /*
-          **Und dieselbe Ueberbrueckung fuer die Wiedervorlage.**
-
-          Sie steht in der Liste, bis der naechste Bau sie neu erzeugt — ohne
-          diesen Merker bliebe der Knopf bis dahin offen, auch direkt nach einer
-          angekommenen Meldung (Daniel, 01.09.2026: "ich hab geklickt - button
-          bleibt klickbar - ist was angekommen?"). Sie war angekommen.
-        */
-        const grundJetzt = String(liste[listenId]?.erneut ?? '')
-        if (grundJetzt) {
-          wiedervorlageBeantwortet = { ...wiedervorlageBeantwortet, [listenId]: grundJetzt }
-          await speicherSchreiben({ amazonWiedervorlage: wiedervorlageBeantwortet })
-        }
-        void briefkastenHolen(true)
-        /*
-          Kam der Eintrag aus einer Suche, ist die Suchadresse damit erledigt —
-          der Treffer ist gefunden und gemeldet. Getrennt gespeichert, weil die
-          Abhak-Liste der Titelseiten an Kennung, Staffel und Serientitel hängt
-          und eine Suchadresse nichts davon hat.
-        */
-        /*
-          **Die Suchadresse steht im Auftrag, nicht immer im Eintrag.**
-
-          Daniel am 30.08.2026: „nach der meldung ist der eintrag weiterhin in
-          der prüfliste." Sein Diagnosebericht zeigt warum — der Eintrag lautet
-          `{"titel":"Danganronpa 3 … Future Arc","ausSuche":true}`, ohne `url`.
-          Die Bedingung fiel durch, und abgehakt wurde nichts.
-
-          Die Adresse gibt es trotzdem: Der Suchauftrag trägt sie als `suchUrl`
-          über den Sprung von der Trefferliste auf die Titelseite hinweg.
-        */
-        const suchAdresse = eintrag.url ?? suchauftrag()?.suchUrl ?? null
-        /*
-          **Die eigene Seite gilt sofort als gemeldet — sonst zählt die
-          Checkliste sie erst nach der nächsten Briefkasten-Antwort.**
-
-          Daniels Erwartung vom 09.09.2026: „nach meldung erwartung:
-          Checklisten Eintrag kriegt checkmark." Der Haken hängt an
-          `briefkastenSeiten`; bis dessen Antwort da ist, vergehen Sekunden.
-          Dieselbe Überbrückung wie bei `briefkastenAdressen` zwei Absätze
-          weiter oben — der Briefkasten bleibt maßgeblich, er kommt nur später.
-        */
-        try {
-          const hier = asin()
-          if (hier) {
-            /*
-              **Beides, und das zweite ist das, was hält.** Der Nachtrag in
-              `briefkastenSeiten` hilft dem laufenden Takt; er verschwindet aber
-              beim nächsten Abruf, weil der die Menge ersetzt. Der eigene Merker
-              bleibt, bis die Seite neu geladen wird.
-            */
-            if (briefkastenSeiten) briefkastenSeiten.add(String(hier))
-            selbstGemeldeteSeiten.add(String(hier))
-            frischGemeldeteSeiten.add(String(hier))
-            void globalThis.akPrimeSeiteSichern(hier, speicherLesen, speicherSchreiben, Date.now()).catch(() => {})
-          }
-        } catch {
-          /* Ohne Kennung gibt es nichts nachzutragen — der Briefkasten holt es nach. */
-        }
-        /*
-          **Erst wenn keine Ausgabe mehr aussteht.** Bei zwei bestätigten
-          Ausgaben ist die Suche nach der ersten Meldung nicht erledigt.
-        */
-        if (eintrag.ausSuche && suchAdresse && !teilOffen && !erwartungNochOffen(suchAdresse)) await suchAbhaken(suchAdresse)
-        /*
-          Und der Kasten verschwindet mit ihm. Er sagt „Meldung läuft unter
-          diesem Titel" — nach der Meldung läuft nichts mehr, und er stand
-          trotzdem weiter da.
-        */
-        if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()
-        /* Erst hier, nicht nach dem catch: Ein Fehlschlag darf keine Marke setzen. */
-        meldeSperre.vermerken(befundBeimKlick)
-        uebersichtZeichnen()
-      }
+      if (antwort.ok) await meldungAbhaken(befund, befundBeimKlick)
     } catch (err) {
-      knopf.textContent = `Nicht erreichbar: ${err.message}`
-      letzteMeldung = { pfad: location.pathname, ok: false, am: Date.now() }
-      /*
-        **Ein Befund, der nicht ankommt, ist verlorene Arbeit.** Bis zum
-        10.09.2026 stand das nur am Knopf — und war weg, sobald Daniel die Seite
-        verließ. Der Vorfall überlebt das.
-      */
-      void vorfallMelden('melden_fehlgeschlagen', {
-        text: `Meldung nicht abgesetzt: ${String(err?.message ?? err).slice(0, 200)}`,
-      })
+      klickFehlgeschlagen(err)
     }
-    /**
-     * „Gemeldet" bleibt stehen, bis sich etwas ändert.
-     *
-     * Vorher sprang der Knopf nach 2,5 Sekunden zurück auf „melden" — bei
-     * einem Titel mit fünf Staffeln sah das aus, als wäre nichts passiert.
-     *
-     * Zurück kommt er erst beim Staffelwechsel — dort wird
-     * `gemeldeteStaffel` geleert.
-     */
-    /*
-      **Der Merker faellt hier, nicht frueher.** Zwischen Antwort und diesem
-      Punkt liegt das Abhaken; ein Takt dazwischen haette den Knopf schon wieder
-      auf „melden" gestellt, obwohl die Meldung durch ist.
-    */
-    sendetGerade = false
-    setTimeout(() => {
-      knopf.disabled = false
-      letzterStand = ''
-      zeichnen()
-    }, 1200)
+    klickAbschliessen()
   }))
 
   // --- Durchgang über die Prüfliste ------------------------------------------

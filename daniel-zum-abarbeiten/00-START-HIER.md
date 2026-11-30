@@ -1,6 +1,6 @@
 # Was zu tun ist
 
-Stand: 2026-11-29 — **erzeugt aus dem ausgelieferten Datensatz**,
+Stand: 2026-11-30 — **erzeugt aus dem ausgelieferten Datensatz**,
 nicht von Hand gepflegt. Wer hier eine Zahl ändert, ändert sie am
 falschen Ort; sie kommt beim nächsten Lauf zurück.
 
@@ -20,8 +20,8 @@ schickt die Meldung ab. Die Listen hier sind zum Nachschlagen, nicht zum Abtippe
 
 ## Was das bringt
 
-Von 2927 Titeln zeigen **207** keinen einzigen Bezugsweg,
-**117** davon mit belegter deutscher Synchro. Für die ist die
+Von 2927 Titeln zeigen **210** keinen einzigen Bezugsweg,
+**120** davon mit belegter deutscher Synchro. Für die ist die
 Antwort auf „wo kann ich das sehen?" heute: nirgends bekannt. Jede Meldung von hier
 macht eine davon weniger.
 

@@ -9,7 +9,7 @@
  * Aufruf: `node extension/amazon-melden-vermerk.test.cjs`
  */
 const vm = require('node:vm')
-const { lies, knopfNeu, ausschnitt, speicherNeu, uhrNeu, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, speicherNeu, uhrNeu, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -24,7 +24,7 @@ const LISTEN_ID = 'B0GXC6GGH6'
 const TITEL = 'https://www.amazon.de/gp/video/detail/B0GXC6GGH6'
 const quelle = lies('amazon.js')
 
-const handler = ausschnitt(quelle, "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(quelle)
 
 /** Die Hilfsdateien, die `amazon.js` im Manifest vor sich lädt, in einem Seiten-Kontext. */
 function globaleLaden(k) {
@@ -32,6 +32,8 @@ function globaleLaden(k) {
   vm.runInContext(lies('prime-stand.js'), k)
   vm.runInContext(lies('prime-such-bruecke.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
+  vm.runInContext(lies('prime-meldung-koerper.js'), k)
+  vm.runInContext(lies('prime-seitentitel.js'), k)
 }
 
 /** Erste Seite: der Klick auf „melden“, Antwort des Workers ist ok. Der Speicher bleibt in `speicher`. */
@@ -174,7 +176,7 @@ async function beideRichtungen() {
 
 async function main() {
   console.log('Prime-Titelseite: melden, neue Seite, fertig() liest „erledigt“\n')
-  pruefe('Handler im Quelltext gefunden', handler.startsWith('async (befundBeimKlick) => {') && handler.length > 1000, handler.length)
+  pruefe('Handler im Quelltext gefunden', handler.includes('return async (befundBeimKlick) => {') && handler.length > 1000, handler.length)
 
   const speicher = speicherNeu()
   const uhr = uhrNeu(FEST)

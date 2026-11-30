@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import type { WikiListen } from './lib/tv-termine.ts'
-import { ersatzNummerGilt, mitAnisearchErsatz } from './lib/tv-folgen-ersatz.ts'
+import { sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -101,5 +101,107 @@ pruefe('Ersatz: Schreibvariante „Kame-Hame-Ha“ gegen „Kame-hame-ha“ gilt
 pruefe('Ersatz: „II“ gegen „III“ gilt nicht', !ersatzNummerGilt([{ nr: 3, dt: 'Das Duell II' }], 3, 'Das Duell III'))
 pruefe('Ersatz: Nummer ohne Eintrag gilt nicht', !ersatzNummerGilt([], 3, 'Das Duell'))
 pruefe('Ersatz: aniSearch führt selbst: kein Ersatz bei sich selbst', mitAnisearchErsatz(aniListe, aniListe)[ER]!.ersatz === undefined)
+
+// Vorspann nennt den Geschwistertitel (29.11.2026, One Piece / „One Piece Log: Fish-Man Island Saga“): die Wikipedia-Liste der Mutter führt die Folgen der Neuauflage mit,
+// dann bleibt die Sendung ohne Umhängen bei der Mutter und ihr Vorspann verhindert die Nummer. Der Vorspann entscheidet, nicht die Liste der Mutter.
+const [VM, VK, VA, VB] = [900011, 900012, 900013, 900014]
+const vorTitel = new Map<number, Title>([
+  [VM, { id: VM, franchiseId: VM, titleDe: 'Eine Piratenserie' }],
+  [VK, { id: VK, franchiseId: VM, titleDe: 'Eine Piratenserie Log: Fischmenschen-Insel Saga' }],
+  [VA, { id: VA, franchiseId: VM, titleDe: 'Etwas ganz anderes' }],
+] as unknown as [number, Title][])
+const vorMitZweitem = new Map([...vorTitel, [VB, { id: VB, franchiseId: VM, titleDe: 'Eine Piratenserie Log: Fischmenschen-Insel Saga Zwei' } as unknown as Title]])
+const MIT = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte!' }
+const vorListen = (kind: WikiListen[string]['folgen']): WikiListen => ({
+  [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }, MIT] },
+  [VK]: { seite: 'aniSearch', url: 'u', folgen: kind },
+  [VA]: { seite: 'C', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }] },
+})
+const vorSendung = (folge: string) => ({ ...programm(folge), titleId: VM })
+const vorFolge = 'Fischmenschen-Insel Saga: Der Neuanfang - Die Wiedervereinigung der Strohhüte'
+const ziel = (folge: string, listen: WikiListen, titel = vorTitel) => sendungNeuZuordnen([vorSendung(folge)], titel, listen)[0]!.titleId
+pruefe('Vorspann: nennt den Geschwistertitel, der den Folgentitel (Schreibvariante) führt: umgehängt, auch wenn die Mutter ihn ebenfalls führt', ziel(vorFolge, vorListen([MIT])) === VK)
+pruefe('Vorspann: Folgentitel nur ähnlich (ein Zeichen daneben) beim Geschwister: umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte' }])) === VK)
+const OHNE_MUTTER: WikiListen = { ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 1, dt: 'Hier kommt Ruffy' }] } }
+pruefe('Vorspann: weder das Geschwister noch die Mutter führt den Folgentitel: bleibt bei der Mutter', ziel(vorFolge, OHNE_MUTTER) === VM)
+pruefe('Vorspann: nur die Mutter führt den Folgentitel (Geschwister-Liste ohne ihn): umgehängt', ziel(vorFolge, vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }])) === VK)
+const kindTermin = { titleId: VK, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+const nummerBeiKind = (listen: WikiListen) => {
+  const tv = [{ ...kindTermin }]
+  sendungenAnhaengen(tv, sendungNeuZuordnen([vorSendung(vorFolge)], vorTitel, listen), '0000-00-00', listen)
+  return tv[0]!.sendungen?.[0]?.nr
+}
+pruefe('Vorspann: Nummer aus der Liste des Geschwisters (Vorspann gestrichen), nicht aus der der Mutter', nummerBeiKind(vorListen([{ nr: 7, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüte!' }])) === 7)
+pruefe('Vorspann: Geschwister-Liste ohne den Titel: Nummer aus der Liste der Mutter (Mutter zählt ab 5, Neuauflage dort Nr. 2 von der ersten Folge an)', nummerBeiKind({ ...vorListen([{ nr: 1, dt: 'Etwas ganz anderes dort' }]), [VM]: { seite: 'W', folgen: [{ nr: 5, dt: 'Hier kommt Ruffy' }, { nr: 6, dt: MIT.dt }] } }) === 2)
+pruefe('Vorspann: nur das Geschwister führt den Folgentitel (Mutter-Liste ohne ihn): umgehängt', ziel(vorFolge, { ...vorListen([MIT]), [VM]: OHNE_MUTTER[VM] }) === VK)
+const NAHE = { nr: 1, dt: 'Der Neuanfang! Die Wiedervereinigung der Strohhüten!' }
+pruefe('Vorspann: nur das Geschwister führt den Folgentitel in Schreibvariante (ein Zeichen daneben), Mutter-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...vorListen([NAHE]), [VM]: OHNE_MUTTER[VM] }) === VK)
+pruefe('Vorspann: nur die Mutter führt den Folgentitel in Schreibvariante, Geschwister-Liste ohne ihn: umgehängt', ziel(vorFolge, { ...OHNE_MUTTER, [VM]: { seite: 'W', folgen: [NAHE] } }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich beim Geschwister: umgehängt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: OHNE_MUTTER[VM] }) === VK)
+pruefe('Vorspann: kurzer Folgentitel (Kern 9 Zeichen) wörtlich in beiden Listen: umgehängt, obwohl die Mutter ihn führt', ziel('Fischmenschen-Insel Saga: Neuanfang', { ...vorListen([{ nr: 1, dt: 'Neuanfang' }]), [VM]: { seite: 'W', folgen: [{ nr: 3, dt: 'Neuanfang' }] } }) === VK)
+const VX = 900015
+const vorMitFortsetzung = new Map([...vorTitel, [VX, { id: VX, franchiseId: VM, titleDe: 'Eine Piratenserie 2' } as unknown as Title]])
+pruefe('Vorspann: Sendung bei einer Fortsetzung der Reihe (Franchise-Kennung ≠ eigene): Geschwister über die Reihe gefunden', sendungNeuZuordnen([{ ...vorSendung(vorFolge), titleId: VX }], vorMitFortsetzung, { ...vorListen([MIT]), [VX]: { seite: 'W', folgen: [MIT] } })[0]!.titleId === VK)
+const kurzVorspann = (v: string) => ziel(`${v}: Der Neuanfang - Die Wiedervereinigung der Strohhüte`, vorListen([MIT]))
+pruefe('Vorspann: Kern mit 6 Zeichen („Fischm“) genügt', kurzVorspann('Fischm') === VK)
+pruefe('Vorspann: Kern mit 5 Zeichen („Insel“, im Namen des Geschwisters) genügt nicht', kurzVorspann('Insel') === VM)
+pruefe('Vorspann: ohne Zuordnung über den Vorspann kein Nummernrückgriff auf eine fremde Liste', (() => {
+  const tv = [{ titleId: VA, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } }] as unknown as Release[]
+  sendungenAnhaengen(tv, [{ ...vorSendung(vorFolge), titleId: VA }], '0000-00-00', vorListen([MIT]))
+  return tv[0]!.sendungen?.[0]?.nr === undefined
+})())
+pruefe('Vorspann: kein Geschwister trägt den Vorspann im Namen: bleibt bei der Mutter', ziel('Völlig fremde Reihe: Der Neuanfang - Die Wiedervereinigung der Strohhüte', vorListen([MIT])) === VM)
+pruefe('Vorspann: zwei Geschwister tragen den Vorspann und führen den Titel: bleibt (nicht geraten)', ziel(vorFolge, { ...vorListen([MIT]), [VB]: { seite: 'x', url: 'u', folgen: [MIT] } }, vorMitZweitem) === VM)
+pruefe('Vorspann: ohne Vorspann bleibt die Sendung, wo die eigene Liste sie führt', ziel('Der Neuanfang! Die Wiedervereinigung der Strohhüte!', vorListen([MIT])) === VM)
+pruefe('Vorspann: Name der Mutter selbst als Vorspann: kein Umhängen', ziel('Eine Piratenserie: Der Neuanfang! Die Wiedervereinigung der Strohhüte!', vorListen([MIT])) === VM)
+const vorTermin = { titleId: VM, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+pruefe('Vorspann: Messung: Mutter hat nach dem Umhängen keinen Mangel', !titelMitSichtungOhneFolge([vorTermin], [vorSendung(vorFolge)], vorListen([MIT]), vorTitel).has(VM))
+pruefe('Vorspann: Messung: Vorspann ohne Geschwistername bleibt Mangel der Mutter', titelMitSichtungOhneFolge([vorTermin], [vorSendung('Völlig fremde Reihe: Der Neuanfang - Die Wiedervereinigung der Strohhüte')], vorListen([MIT]), vorTitel).has(VM))
+
+// Zählversatz (30.11.2026, Pokémon Reisen: TMDB zählt franchiseweit, Nr. 1112 = aniSearch 24): aniSearch kennt den Sender-Titel, TMDB schreibt ihn anders.
+const PV = 900031
+const titelListe = ['Der Sturm am Ufer', 'Ein Fest im Dorf', 'Die Reise nach Norden', 'Das letzte Duell', 'Ein Gast im Haus', 'Der Preis der Freiheit', 'Der Blick zurück', 'Flucht durch die Nacht']
+const fuehrendFolgen = (versatz: number, ohne: string[] = []) => titelListe.filter((t) => !ohne.includes(t)).map((dt, i) => ({ nr: versatz + i + 1, dt }))
+const aniFolgen = (dts: string[]) => dts.map((dt, i) => ({ nr: i + 1, dt }))
+const SENDER_TITEL = 'Flucht in der Nacht'
+const aniAlle = [...titelListe.slice(0, 7), SENDER_TITEL]
+pruefe('Versatz: sieben gleiche Titel im Abstand 1000 (der achte fehlt der führenden Liste): 1000', zaehlVersatz(fuehrendFolgen(1000, [titelListe[7]!]), aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: genau fünf gleiche Titel genügen', zaehlVersatz(fuehrendFolgen(1000).slice(0, 5), aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: vier gleiche Titel genügen nicht', zaehlVersatz(fuehrendFolgen(1000).slice(0, 4), aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: ein einzelner Ausreißer (5 gegen 1) hebt ihn nicht auf', zaehlVersatz([...fuehrendFolgen(1000).slice(0, 5), { nr: 5000, dt: titelListe[5]! }], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: zwei Abweichler (5 gegen 2) belegen nichts', zaehlVersatz([...fuehrendFolgen(1000).slice(0, 5), { nr: 5000, dt: titelListe[5]! }, { nr: 6000, dt: titelListe[6]! }], aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: gleiche Zählung (Abstand 0) ist kein Versatz', zaehlVersatz(fuehrendFolgen(0), aniFolgen(aniAlle)) === undefined)
+pruefe('Versatz: führende Liste zählt niedriger (negativer Abstand) ist kein Versatz', zaehlVersatz(aniFolgen(aniAlle).map((f) => ({ ...f, nr: f.nr - 50 })), aniFolgen(aniAlle)) === undefined)
+const langeReihe = (n: number) => Array.from({ length: n }, (_, i) => `Folge Nummer ${i + 1} der langen Reihe`)
+const mitAbweichlern = (gleich: number) => [...langeReihe(gleich).map((dt, i) => ({ nr: 1000 + i + 1, dt })), { nr: 3000, dt: langeReihe(gleich + 2)[gleich]! }, { nr: 4000, dt: langeReihe(gleich + 2)[gleich + 1]! }]
+pruefe('Versatz: 9 gleiche gegen 2 Abweichler (9 > 4 × 2): 1000', zaehlVersatz(mitAbweichlern(9), aniFolgen(langeReihe(11))) === 1000)
+pruefe('Versatz: 8 gleiche gegen 2 Abweichler (8 ist nicht mehr als 4 × 2): kein Versatz', zaehlVersatz(mitAbweichlern(8), aniFolgen(langeReihe(10))) === undefined)
+const fuenfBei1000 = fuehrendFolgen(1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht in aniSearch-Reihenfolge vorn: 1000', zaehlVersatz([{ nr: 101, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit kleinerem Abstand (100) steht hinten: 1000', zaehlVersatz([...fuenfBei1000.slice(0, 5), { nr: 106, dt: titelListe[5]! }], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Ausreißer mit größerem Abstand (9000) steht vorn: 1000', zaehlVersatz([{ nr: 9001, dt: titelListe[0]! }, ...fuenfBei1000.slice(1, 6)], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: Abstand 1 (Nr. 2 gegen Nr. 1) ist ein Versatz', zaehlVersatz(fuehrendFolgen(1), aniFolgen(aniAlle)) === 1)
+const zweiDoppelt = [{ nr: 400, dt: titelListe[0]! }, { nr: 401, dt: titelListe[1]! }]
+pruefe('Versatz: zwei Titel stehen in der führenden Liste doppelt und zählen nicht mit (5 von 7 bleiben): 1000', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt], aniFolgen(aniAlle)) === 1000)
+pruefe('Versatz: drei doppelte Titel (nur 4 von 7 bleiben): unter der Mindestzahl', zaehlVersatz([...fuehrendFolgen(1000), ...zweiDoppelt, { nr: 402, dt: titelListe[2]! }], aniFolgen(aniAlle)) === undefined)
+const pvFuehrend: WikiListen = { [PV]: { seite: 'TMDB', url: 'u', folgen: [...fuehrendFolgen(1000, [titelListe[7]!]), { nr: 1230, dt: 'Etwas ganz anderes dort' }] } }
+const pvAni: WikiListen = { [PV]: { seite: 'aniSearch', url: 'u', folgen: aniFolgen(aniAlle) } }
+const pvErsatz = mitAnisearchErsatz(pvFuehrend, pvAni)
+pruefe('Versatz: Ersatz trägt die Nummern der führenden Zählung (Sender-Titel = aniSearch 8 → 1008)', pvErsatz[PV]!.ersatz?.find((f) => f.dt === SENDER_TITEL)?.nr === 1008)
+pruefe('Versatz: Ersatz verschiebt alle Einträge gleich, auch die schon bekannten (1 → 1001)', pvErsatz[PV]!.ersatz?.find((f) => f.dt === titelListe[0])?.nr === 1001)
+pruefe('Versatz: ohne belegten Versatz (nur drei gleiche Titel) bleibt kein Ersatz', mitAnisearchErsatz({ [PV]: { ...pvFuehrend[PV]!, folgen: [...fuehrendFolgen(1000).slice(0, 3), { nr: 1230, dt: 'Etwas ganz anderes dort' }] } }, pvAni)[PV]!.ersatz === undefined)
+const pvTermin = { titleId: PV, platform: 'tv', sender: 'TOGGO plus', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+const pvTitel = new Map([[PV, { id: PV }]]) as unknown as Map<number, Title>
+const pvNummer = (liste: WikiListen, folge: string) => {
+  const tv = [{ ...pvTermin }]
+  sendungenAnhaengen(tv, [{ ...programm(folge), titleId: PV, sender: 'TOGGO plus' }], '0000-00-00', liste)
+  return tv[0]!.sendungen?.[0]?.nr
+}
+pruefe('Versatz: Sendung mit dem Titel nur bei aniSearch bekommt die Nummer der führenden Zählung (1008)', pvNummer(pvErsatz, SENDER_TITEL) === 1008)
+pruefe('Versatz: ohne Ersatz bleibt dieselbe Sendung ohne Nummer', pvNummer(pvFuehrend, SENDER_TITEL) === undefined)
+pruefe('Versatz: Messung: Mangel bei den Titeln der Liste geschlossen', !titelMitSichtungOhneFolge([pvTermin], [{ ...programm(SENDER_TITEL), titleId: PV, sender: 'TOGGO plus' }], pvErsatz, pvTitel).has(PV))
+pruefe('Versatz: Messung: ein Titel, den keine Liste kennt, bleibt Mangel', titelMitSichtungOhneFolge([pvTermin], [{ ...programm('Völlig unbekannte Folge'), titleId: PV, sender: 'TOGGO plus' }], pvErsatz, pvTitel).has(PV))
+const doppelt = { ...pvFuehrend, [PV]: { ...pvFuehrend[PV]!, folgen: [...pvFuehrend[PV]!.folgen, { nr: 505, dt: SENDER_TITEL }, { nr: 1008, dt: SENDER_TITEL }] } }
+pruefe('Versatz: Titel zweimal in der führenden Liste (505 und 1008): die aniSearch-Nummer entscheidet (1008)', pvNummer(mitAnisearchErsatz(doppelt, pvAni), SENDER_TITEL) === 1008)
 
 process.exit(verletzt ? 1 : 0)

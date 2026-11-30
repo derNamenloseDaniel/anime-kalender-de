@@ -83,11 +83,15 @@ function seite({ vermerk, zaehlungOhneSuche = true, standMitSuche = true }) {
   k.akPrimeAufraeumen = () => ({ bereinigt: {}, entfernt: 0 })
   vm.runInContext(lies('prime-such-bruecke.js'), k)
   vm.runInContext(lies('prime-stand-ziele.js'), k)
+  vm.runInContext(lies('prime-briefkasten.js'), k)
   const q = lies('amazon.js')
   const code = [
     schneide(q, 'async function briefkastenHolen('),
     schneide(q, 'function suchErledigtFrisch('),
     schneide(q, 'function vermerkVerwerfen('),
+    schneide(q, 'function gemeldetNachWorkerStand('),
+    schneide(q, 'function gemeldetNachErwartung('),
+    schneide(q, 'function gemeldetNachBriefkastenSuchen('),
     schneide(q, 'function istGemeldet('),
   ].join('\n')
   vm.runInContext(code, k)

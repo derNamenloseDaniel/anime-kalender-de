@@ -60,7 +60,7 @@ const sandkasten = {
 }
 sandkasten.globalThis = sandkasten
 vm.runInNewContext(
-  `${schneide('namenAus')}\n${schneide('ausHydration')}\n;globalThis.__seite = ausHydration(document.getElementById('dv-web-page-hydration-data').textContent);`,
+  `${['namenAus', 'zugaengeAus', 'seiteAusKopf', 'folgeAusEintrag', 'folgenAusHydration', 'ausHydration'].map(schneide).join('\n')}\n;globalThis.__seite = ausHydration(document.getElementById('dv-web-page-hydration-data').textContent);`,
   sandkasten,
   { filename: 'amazon-leser.js (Auszug)' },
 )
@@ -179,20 +179,26 @@ pruefe('Beschreibung gelesen', (erste?.beschreibung ?? '').length > 40, (erste?.
  */
 {
   const amazon = readFileSync(resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8')
+  /* Bis zum Ende der Funktion — über die Klammertiefe, nicht über eine Zeilenzahl. */
+  const koerperAb = (marke) => {
+    const ab = amazon.indexOf(marke)
+    let tiefe = 0
+    let ende = amazon.indexOf('{', ab)
+    for (let i = ende; i < amazon.length; i++) {
+      if (amazon[i] === '{') tiefe++
+      else if (amazon[i] === '}' && --tiefe === 0) {
+        ende = i
+        break
+      }
+    }
+    return ab < 0 ? '' : amazon.slice(ab, ende)
+  }
   const von = amazon.indexOf('function zeichnenRoh() {')
   pruefe('zeichnen() ist auffindbar', von > 0, von)
-
-  /* Bis zum Ende der Funktion — über die Klammertiefe, nicht über eine Zeilenzahl. */
-  let tiefe = 0
-  let bis = amazon.indexOf('{', von)
-  for (let i = bis; i < amazon.length; i++) {
-    if (amazon[i] === '{') tiefe++
-    else if (amazon[i] === '}' && --tiefe === 0) {
-      bis = i
-      break
-    }
-  }
-  const koerper = amazon.slice(von, bis)
+  /* Die Gesamtzahl-Zeilen von `zeichnenRoh` stehen seit dem Zerlegen in `gesamtzahlAbgleichen`. */
+  const abgleich = koerperAb('const gesamtzahlAbgleichen = () => {')
+  pruefe('gesamtzahlAbgleichen ist auffindbar', abgleich.length > 100, abgleich.length)
+  const koerper = koerperAb('function zeichnenRoh() {') + '\n' + abgleich
 
   /* Kommentare zählen nicht — dort steht die Begründung, warum es weg ist. */
   const ohneKommentare = koerper

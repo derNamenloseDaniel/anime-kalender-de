@@ -1,13 +1,6 @@
 {
-  "stand": "2026-11-29",
+  "stand": "2026-11-30",
   "eintraege": [
-    {
-      "titel": "Kamisama Kiss: Staffel 2",
-      "id": 20801,
-      "anbieter": "disc",
-      "start": "2026-11-15",
-      "seit": "2026-11-08"
-    },
     {
       "titel": "Jewel Catch! Teenieping",
       "id": 218679,
@@ -108,6 +101,13 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Kamisama Kiss: Staffel 2",
+      "id": 20801,
+      "anbieter": "disc",
+      "start": "2026-11-15",
+      "seit": "2026-11-08"
+    },
     {
       "titel": "Expelled from Paradise: Liberated from Paradise",
       "id": 157330,

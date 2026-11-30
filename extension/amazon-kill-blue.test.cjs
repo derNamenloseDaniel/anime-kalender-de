@@ -83,53 +83,8 @@ const LISTE = {
   },
 }
 
-function starte() {
-  const alle = []
-  function element(tag) {
-    const el = {
-      tag,
-      className: '',
-      dataset: {},
-      disabled: false,
-      title: '',
-      placeholder: '',
-      style: {},
-      _text: '',
-      children: [],
-      hoerer: {},
-      classList: {
-        toggle(name, an) {
-          const hat = el.className.split(' ').includes(name)
-          const soll = an === undefined ? !hat : an
-          const teile = el.className.split(' ').filter((t) => t && t !== name)
-          if (soll) teile.push(name)
-          el.className = teile.join(' ')
-          return soll
-        },
-        add(name) { el.classList.toggle(name, true) },
-        remove(name) { el.classList.toggle(name, false) },
-        contains: (name) => el.className.split(' ').includes(name),
-      },
-      appendChild(kind) { el.children.push(kind); return kind },
-      remove() {},
-      addEventListener(art, fn) { el.hoerer[art] = fn },
-      focus() {},
-      querySelector: () => null,
-      querySelectorAll: () => [],
-      get textContent() { return el._text + el.children.map((k) => k.textContent).join(' ') },
-      set textContent(v) { el._text = v; el.children = [] },
-    }
-    alle.push(el)
-    return el
-  }
-
-  const angehaengt = []
-  const gemeldet = []
-  const uhr = { jetzt: 1_756_080_000_000 }
-  const takte = []
-  const body = element('body')
-  body.appendChild = (kind) => { angehaengt.push(kind); return kind }
-
+/** Die Browser-Kulisse für `amazon.js`: Seite, Speicher und Netz sind Attrappen, Uhr und Takt stellt der Test. */
+function baueSandkasten({ element, body, gemeldet, takte, uhr }) {
   const sandkasten = {
     globalThis: null,
     /* Der Browser hat sie; ohne sie stirbt jede Adressauswertung im Sandkasten. */
@@ -177,9 +132,14 @@ function starte() {
   }
   sandkasten.globalThis = sandkasten
   sandkasten.window.document = sandkasten.document
+  return sandkasten
+}
 
-  vm.runInNewContext(readFileSync('extension/titel-bindung.js', 'utf8') + readFileSync('extension/melde-sperre.js', 'utf8') + readFileSync('extension/prime-stand.js', 'utf8') + readFileSync('extension/prime-stand-ziele.js', 'utf8') + readFileSync('extension/prime-durchgang-suche.js', 'utf8') + readFileSync('extension/prime-region.js', 'utf8') + readFileSync('extension/amazon-knopf-zeichnen.js', 'utf8') + readFileSync('extension/amazon.js', 'utf8'), sandkasten, { filename: 'amazon.js' })
+function ladeAmazon(sandkasten) {
+  vm.runInNewContext(readFileSync('extension/titel-bindung.js', 'utf8') + readFileSync('extension/melde-sperre.js', 'utf8') + readFileSync('extension/prime-stand.js', 'utf8') + readFileSync('extension/prime-stand-ziele.js', 'utf8') + readFileSync('extension/prime-durchgang-suche.js', 'utf8') + readFileSync('extension/prime-region.js', 'utf8') + readFileSync('extension/prime-titel-abgleich.js', 'utf8') + readFileSync('extension/prime-briefkasten.js', 'utf8') + readFileSync('extension/prime-seiten-lage.js', 'utf8') + readFileSync('extension/prime-meldung-koerper.js', 'utf8') +readFileSync('extension/prime-seitentitel.js', 'utf8') + readFileSync('extension/amazon-knopf-zeichnen.js', 'utf8') + readFileSync('extension/amazon.js', 'utf8'), sandkasten, { filename: 'amazon.js' })
+}
 
+function antwortSenderFuer(sandkasten) {
   /**
    * **So kommen die Folgen wirklich an: als Widget-Antwort, nicht als Quelltext.**
    *
@@ -191,7 +151,7 @@ function starte() {
    * Die Nutzlast ist Zeichen für Zeichen die, die `amazon-leser.js` aus
    * `getDetailWidgets` baut.
    */
-  const antwortSenden = () =>
+  return () =>
     sandkasten.__nachrichtenHoerer?.({
       source: sandkasten.window,
       data: {
@@ -208,6 +168,57 @@ function starte() {
         })),
       },
     })
+}
+
+function starte() {
+  const alle = []
+  function element(tag) {
+    const el = {
+      tag,
+      className: '',
+      dataset: {},
+      disabled: false,
+      title: '',
+      placeholder: '',
+      style: {},
+      _text: '',
+      children: [],
+      hoerer: {},
+      classList: {
+        toggle(name, an) {
+          const hat = el.className.split(' ').includes(name)
+          const soll = an === undefined ? !hat : an
+          const teile = el.className.split(' ').filter((t) => t && t !== name)
+          if (soll) teile.push(name)
+          el.className = teile.join(' ')
+          return soll
+        },
+        add(name) { el.classList.toggle(name, true) },
+        remove(name) { el.classList.toggle(name, false) },
+        contains: (name) => el.className.split(' ').includes(name),
+      },
+      appendChild(kind) { el.children.push(kind); return kind },
+      remove() {},
+      addEventListener(art, fn) { el.hoerer[art] = fn },
+      focus() {},
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      get textContent() { return el._text + el.children.map((k) => k.textContent).join(' ') },
+      set textContent(v) { el._text = v; el.children = [] },
+    }
+    alle.push(el)
+    return el
+  }
+
+  const angehaengt = []
+  const gemeldet = []
+  const uhr = { jetzt: 1_756_080_000_000 }
+  const takte = []
+  const body = element('body')
+  body.appendChild = (kind) => { angehaengt.push(kind); return kind }
+  const sandkasten = baueSandkasten({ element, body, gemeldet, takte, uhr })
+  ladeAmazon(sandkasten)
+  const antwortSenden = antwortSenderFuer(sandkasten)
   antwortSenden()
 
   return { angehaengt, sandkasten, takte, gemeldet, uhr, antwortSenden }

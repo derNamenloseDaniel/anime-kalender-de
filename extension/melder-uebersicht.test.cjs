@@ -260,10 +260,12 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
   */
   {
     const q = readFileSync(__dirname + '/melder.js', 'utf8')
+    /* Die Staffel-Pille mit dem ✕ baut seit dem Umbau von dialogOeffnen() netflix-liste-zeile.js. */
+    const z = readFileSync(__dirname + '/netflix-liste-zeile.js', 'utf8')
     pruefe(
       'der Staffel-Knopf verlangt eine aufgelöste Titel-Kennung',
-      q.includes('const staffelTitelId = titelIdFuer(id, st.nr)') &&
-        q.includes('if (staffelTitelId && staffeln.length > 1'),
+      z.includes('const staffelTitelId = d.titelIdFuer(id, st.nr)') &&
+        z.includes('if (staffelTitelId && staffeln.length > 1'),
     )
     const fn = q.slice(q.indexOf('async function staffelWegMelden'), q.indexOf('async function totMelden'))
     pruefe(
@@ -271,7 +273,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       fn.includes('titelId,') && fn.includes('staffel: Number(st.nr)'),
     )
     pruefe('und mit demselben Befund wie ein toter Verweis', fn.includes('...beobachtung(false)'))
-    pruefe('er fragt einmal nach, bevor er streicht', q.includes("weg.dataset.sicher !== 'ja'"))
+    pruefe('er fragt einmal nach, bevor er streicht', z.includes("weg.dataset.sicher !== 'ja'"))
     /*
       **Und was über die Zählung des Anbieters hinausgeht, trägt seinen Namen.**
 
@@ -280,7 +282,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     */
     pruefe(
       'ein Eintrag außerhalb der Anbieter-Zählung zeigt seinen Namen',
-      q.includes('st.ausserhalb && st.name'),
+      z.includes('st.ausserhalb && st.name'),
     )
   }
   {
@@ -289,12 +291,14 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       22.09.2026 kamen 8 Netflix-Rohfolgen mit leerem `vorhanden`/`ton_de` an —
       die Meldung trug beides, die Rohfolge daneben nicht.
     */
-    for (const datei of ['melder.js', 'disney.js']) {
-      const q = readFileSync(`${__dirname}/${datei}`, 'utf8')
+    /* Die Netflix-Meldungen stehen seit dem Zerlegen in zwei Modulen, `melder.js` bleibt als Rest mit. */
+    const netflixTeile = ['melder.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js']
+    for (const datei of ['netflix', 'disney.js']) {
+      const q = (datei === 'netflix' ? netflixTeile : [datei]).map((d) => readFileSync(`${__dirname}/${d}`, 'utf8')).join('\n')
       const bloecke = q.split('rohfolgen: [').slice(1).map((b) => b.slice(0, b.search(/\n\s*\],/)))
       pruefe(
         `${datei}: jede Rohfolge trägt vorhanden/ton_de (${bloecke.length} Stellen)`,
-        bloecke.length > 0 && bloecke.every((b) => /\.\.\.beobachtung\(|vorhanden:/.test(b)),
+        bloecke.length > 0 && bloecke.every((b) => /\.\.\.(?:welt\.)?beobachtung\(|vorhanden:/.test(b)),
         bloecke.map((b) => b.slice(0, 80)),
       )
     }
@@ -373,6 +377,13 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     pruefe('… und oben „nächste Übernahme: <Uhrzeit>“ (Minute 23 des Datenlaufs)', /^nächste Übernahme: (\d{1,2}\.\d{1,2}\. )?\d\d:23$/.test(String(lauf?.textContent)), lauf?.textContent)
     const folge = zeilenKlassen(einer.body)
     pruefe('Reihenfolge: offen, dann zurückgestellt, dann gemeldet', folge.length === 3 && !folge[0].includes('ak-zurueck') && !folge[0].includes('ak-abgehakt') && folge[1].includes('ak-zurueck') && folge[2].includes('ak-abgehakt'), folge)
+    /* Ein Klick auf den Titel der offenen Zeile merkt Auftrag und Tab dieses Fensters (die Zeile bekommt den Tab aus dem Melder). */
+    const offenerLink = alleElemente(suche(einer.body, 'ak-liste')).find((el) => el.className === 'ak-titel')
+    offenerLink.closest = () => offenerLink
+    vm.runInContext('akKlickVerteilen', vm.createContext(einer.umgebung))({ target: offenerLink })
+    for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r))
+    const geklickt = (await einer.umgebung.chrome.storage.local.get('zuletztGeoeffnet')).zuletztGeoeffnet
+    pruefe('Klick auf den Titel der Liste: merkt Kennung und Tab dieses Fensters', geklickt?.id === '70302573' && typeof geklickt?.tab === 'string' && geklickt.tab.length > 0, geklickt)
   }
   /* Ohne zurückgestellte Titel gibt es weder Filterknopf noch markierte Zeile. */
   {

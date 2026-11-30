@@ -794,69 +794,21 @@ function staffelnBereinigen(folgen) {
 
 function nachrichtEmpfangen(e) {
   if (e.source === window && e.data?.marke === 'ak-leserverlauf') {
-    if (Array.isArray(e.data.verlauf)) leserVerlauf = e.data.verlauf
-    leserLaedtNach = Number(e.data.nachladen) || 0
+    const verlauf = akNetflixVerlaufLesen(e.data, leserVerlauf)
+    leserVerlauf = verlauf.verlauf
+    leserLaedtNach = verlauf.nachladen
     return
   }
   if (e.source === window && e.data?.marke === 'ak-folgenliste') {
-    /*
-      Die Liste gilt für eine Reihe. Passt sie nicht zur Seite, gehört sie
-      nicht hierher — beim Wechsel von One Piece zu Kakegurui stand sonst „61
-      Folgen prüfen" auf einer Seite mit zwölf.
-    */
     if (Array.isArray(e.data.herkunft) && e.data.herkunft.length) letzteHerkunft = e.data.herkunft
-    /*
-      **Während eines Durchlaufs wird die Liste nicht ausgetauscht.**
-
-      Ein Durchlauf springt für jede Folge in den Player und zurück. Netflix
-      wählt auf der Übersicht danach **selbst** eine Staffel aus — die zuletzt
-      gesehene, nicht die, aus der der Auftrag stammt. Der Leser schickt dann
-      eine neue Folgenliste, und ab da tragen die Folgen die Nummern und
-      Staffeln einer anderen Staffel.
-
-      Daniel hat es am 06.09.2026 gesehen und benannt: „bei meldung von s1 e1-25
-      ist beim sprung zwischen player und overview von netflix automatisch s2
-      ausgewählt worden … darauf darf man sich nicht verlassen." Im Briefkasten
-      standen danach 48 Meldungen zu „Sword Art Online", darunter eine **S2
-      E25** — Staffel 2 hat 24 Folgen, die Kombination kann es nicht geben —
-      während S1 E25 fehlte.
-
-      Die Liste, mit der ein Durchlauf begonnen hat, gilt deshalb bis zu seinem
-      Ende. Was Netflix zwischendurch anzeigt, ändert den Auftrag nicht.
-    */
-    /*
-      **Aber sie geht nicht verloren** (22.09.2026). Netflix lud bei Dr. STONE während des Laufs
-      über Staffel 1 schon Staffel 2 (nach der Rückkehr aus dem Player wählt es selbst eine), die
-      Liste wurde hier verworfen — und als die Automatik danach selbst auf Staffel 2 wechselte, kam
-      sie aus Netflix' Zwischenspeicher ohne neue Nachricht. Die Erweiterung blieb auf Staffel 1.
-      Die letzte Liste wird deshalb aufgehoben und nach dem Lauf übernommen.
-    */
+    /* Während eines Durchlaufs bleibt die Liste, die ihn begann; die letzte wird nach dem Lauf übernommen (`netflix-nachricht.js`). */
     if (DURCHLAUF.laeuft) {
       DURCHLAUF.listeNachLauf = e.data
       return
     }
-    /*
-      **Verglichen wird mit der Adresse, nicht mit `gemeinteReihe()`** (21.09.2026). Der Leser
-      schickt `fuerReihe` = Kennung aus der Adresse. `gemeinteReihe()` fällt auf `stand.reihe`
-      zurück, und das setzt nur der Player: Nach dem selbsttätigen Sprung von Beastars zu
-      Haikyu!! stand dort noch Beastars, die Haikyu!!-Liste wurde als fremd verworfen, der Knopf
-      blieb aus und die Automatik hing (Daniel mit Bericht).
-    */
+    /* Verglichen wird mit der Adresse, nicht mit `gemeinteReihe()` (Begründung in `netflix-nachricht.js`). */
     const hier = String(titelDerAdresse() ?? gemeinteReihe() ?? '')
-    const neu =
-      e.data.fuerReihe && hier && String(e.data.fuerReihe) !== hier
-        ? []
-        : Array.isArray(e.data.folgen)
-          ? staffelnBereinigen(e.data.folgen)
-          : []
-    /* Welche Staffel eben dazukam — sie ist die angeklickte, solange die Seite nichts anderes zeigt. */
-    const bekannt = new Set((DURCHLAUF.alleFolgen ?? []).map((f) => f.videoId))
-    const dazu = neu.find((f) => !bekannt.has(f.videoId))
-    if (dazu) DURCHLAUF.zuletztGeladen = dazu.seasonId ?? null
-    if (neu.length !== (DURCHLAUF.alleFolgen ?? []).length) DURCHLAUF.listeGeaendertAm = Date.now()
-    DURCHLAUF.alleFolgen = neu
-    /* Für welche Seite die Liste gilt — der Titelwechsel in `pfadPruefen` löscht nur eine fremde. */
-    DURCHLAUF.listeFuer = hier
+    akNetflixListeAblegen(DURCHLAUF, akNetflixListeFuerSeite(e.data, hier, staffelnBereinigen), hier, Date.now())
     angezeigteFolgenSetzen()
     void durchlaufStandLaden(gemeinteReihe()).then(durchlaufKnopfZeigen)
     durchlaufKnopfZeigen()
@@ -864,18 +816,7 @@ function nachrichtEmpfangen(e) {
   }
   if (e.source !== window) return
   if (e.data?.marke === 'ak-spuren') {
-    stand = {
-      spuren: e.data.spuren,
-      reihe: e.data.reihe,
-      folge: e.data.folge,
-      folgeNr: e.data.folge_nr ?? e.data.folgeNr ?? null,
-      staffel: e.data.staffel ?? null,
-      staffeln: e.data.staffeln ?? null,
-      serientitel: e.data.serientitel ?? null,
-      titel: e.data.titel,
-      folgeRoh: e.data.folgeRoh ?? null,
-      reiheRoh: e.data.reiheRoh ?? null,
-    }
+    stand = akNetflixStandAusSpuren(e.data)
     /*
       **Beide Fälle zeichnet `knopfZeigen()` selbst — hier wird nichts mehr
       entfernt.**
@@ -1155,6 +1096,125 @@ function beschriftung(spuren) {
   return globalThis.akNetflixFilmKnopf({ spuren, deutsch, adresse: titelDerAdresse(), reihe: stand.reihe, eintrag: offeneTitel[String(stand.reihe)] })
 }
 
+/** Der Befund, den `melden` an den Worker schickt. */
+function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
+  return {
+    plattform: 'netflix',
+    /**
+     * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
+     *
+     * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
+     * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
+     * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
+     * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
+     * Titel, den er angeklickt hat.
+     */
+    url: `https://www.netflix.com/title/${gemeinteReihe()}`,
+    /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
+    titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
+    sprachen: echte.map((s) => `${s.code}|${s.name}`),
+    ...beobachtung(!ohneFolge, deutsch),
+    titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
+    // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
+    folge: stand.folge,
+    // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
+    // welchen Bereich die Auskunft gilt.
+    folge_nr: stand.folgeNr,
+    staffel: stand.staffel,
+    // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
+    // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
+    // zuordnen, auch wenn der Anbieter anders einteilt.
+    staffeln: ohneKennungen(stand.staffeln),
+    /**
+     * **Wie viele Folgen der Anbieter überhaupt führt.**
+     *
+     * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
+     * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
+     * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
+     * existieren, was jetzt?"
+     *
+     * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
+     * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
+     * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
+     * gleich aus.
+     *
+     * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
+     * erwarten. Steht dort nichts, bleibt das Feld leer.
+     */
+    folgen: DURCHLAUF.folgen.length || undefined,
+    serientitel: stand.serientitel,
+    /**
+     * Der Termin, den Netflix selbst nennt.
+     *
+     * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
+     * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
+     * ein solcher Termin immer voraus liegt.
+     */
+    erscheint: ohneFolge ? erscheinungsdatum() : undefined,
+    notiz: ohneFolge
+      ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
+      : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
+  }
+}
+
+/** Was nach einer angekommenen Meldung hier gilt: erledigt, Staffeln, Knopf. */
+function meldungVermerken({ spuren, ohneFolge, deutsch }) {
+  gemeldet.add(stand.reihe)
+  /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
+  frischGemeldetNetflix.add(String(gemeinteReihe()))
+  void standHolen()
+  if (stand.folgeNr) {
+    meldungenMerken(gemeinteReihe(), [
+      {
+        nummer: stand.folgeNr,
+        staffel: stand.staffel,
+        staffelBekannt: stand.staffel != null,
+        folge: stand.folge,
+        am: new Date().toISOString(),
+      },
+    ])
+  }
+  // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
+  // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
+  /**
+   * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
+   *
+   * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
+   * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
+   * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
+   * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
+   */
+  if (ohneFolge) void merkeTot(gemeinteReihe())
+  else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
+  // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
+  // dem nächsten Datenlauf.
+  // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
+  // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
+  // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
+  const reihe = gemeinteReihe()
+  if (stand.staffeln?.length && reihe) {
+    anbieterStaffeln[String(reihe)] = stand.staffeln
+    void speicherSchreiben({ anbieterStaffeln })
+  } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
+    /**
+     * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
+     *
+     * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
+     * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
+     * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
+     * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
+     * sich die Sache ablesen, ohne dass jemand sie melden muss.
+     */
+    anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
+    void speicherSchreiben({ anbieterStaffeln })
+  }
+  gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
+  /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
+  void standHolen()
+  const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
+  zeigeErgebnis(kopf, true)
+}
+
 async function melden({ automatisch = false } = {}) {
   const spuren = stand.spuren
   const ohneFolge = !spuren && keineFolgeVorhanden()
@@ -1173,123 +1233,14 @@ async function melden({ automatisch = false } = {}) {
     const antwort = await fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-      body: JSON.stringify({
-        plattform: 'netflix',
-        /**
-         * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
-         *
-         * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
-         * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
-         * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
-         * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
-         * Titel, den er angeklickt hat.
-         */
-        url: `https://www.netflix.com/title/${gemeinteReihe()}`,
-        /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
-        titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
-        sprachen: echte.map((s) => `${s.code}|${s.name}`),
-        ...beobachtung(!ohneFolge, deutsch),
-        titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
-        // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
-        folge: stand.folge,
-        // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
-        // welchen Bereich die Auskunft gilt.
-        folge_nr: stand.folgeNr,
-        staffel: stand.staffel,
-        // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
-        // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
-        // zuordnen, auch wenn der Anbieter anders einteilt.
-        staffeln: ohneKennungen(stand.staffeln),
-        /**
-         * **Wie viele Folgen der Anbieter überhaupt führt.**
-         *
-         * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
-         * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
-         * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
-         * existieren, was jetzt?"
-         *
-         * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
-         * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
-         * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
-         * gleich aus.
-         *
-         * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
-         * erwarten. Steht dort nichts, bleibt das Feld leer.
-         */
-        folgen: DURCHLAUF.folgen.length || undefined,
-        serientitel: stand.serientitel,
-        /**
-         * Der Termin, den Netflix selbst nennt.
-         *
-         * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
-         * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
-         * ein solcher Termin immer voraus liegt.
-         */
-        erscheint: ohneFolge ? erscheinungsdatum() : undefined,
-        notiz: ohneFolge
-          ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
-          : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
-      }),
+      body: JSON.stringify(meldungKoerper({ spuren, ohneFolge, deutsch, echte })),
     })
     const daten = await antwort.json().catch(() => ({}))
     if (!antwort.ok) {
       gesendet.delete(schluessel())
       return zeigeErgebnis(daten.error ?? `Fehler ${antwort.status}`, false)
     }
-    gemeldet.add(stand.reihe)
-    /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
-    frischGemeldetNetflix.add(String(gemeinteReihe()))
-    void standHolen()
-    if (stand.folgeNr) {
-      meldungenMerken(gemeinteReihe(), [
-        {
-          nummer: stand.folgeNr,
-          staffel: stand.staffel,
-          staffelBekannt: stand.staffel != null,
-          folge: stand.folge,
-          am: new Date().toISOString(),
-        },
-      ])
-    }
-    // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
-    // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
-    /**
-     * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
-     *
-     * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
-     * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
-     * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
-     * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
-     */
-    if (ohneFolge) void merkeTot(gemeinteReihe())
-    else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
-    // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
-    // dem nächsten Datenlauf.
-    // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
-    // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
-    // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
-    const reihe = gemeinteReihe()
-    if (stand.staffeln?.length && reihe) {
-      anbieterStaffeln[String(reihe)] = stand.staffeln
-      void speicherSchreiben({ anbieterStaffeln })
-    } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
-      /**
-       * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
-       *
-       * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
-       * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
-       * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
-       * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
-       * sich die Sache ablesen, ohne dass jemand sie melden muss.
-       */
-      anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
-      void speicherSchreiben({ anbieterStaffeln })
-    }
-    gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
-    /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
-    void standHolen()
-    const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
-    zeigeErgebnis(kopf, true)
+    meldungVermerken({ spuren, ohneFolge, deutsch })
   } catch (err) {
     gesendet.delete(schluessel())
     zeigeErgebnis(`Nicht erreichbar: ${err.message}`, false)
@@ -1610,12 +1561,51 @@ function browseWegKnopf() {
   return false
 }
 
+/* Hat dieser Tab einen frischen, noch nicht verbrauchten Auftrag aus der Prüfliste, der nicht zu dieser Reihe gehört? Gleiche Minute und gleicher Verbrauch wie in `ausWeiterleitung()`: ein Hinweis über einer fremden Serie ist so falsch wie eine Meldung darüber. */
+function kamAusListeErmitteln() {
+  try {
+    return Boolean(
+      zuletztGeoeffnet?.id &&
+        !zuletztGeoeffnet.verbraucht &&
+        offeneTitel[zuletztGeoeffnet.id] !== undefined &&
+        String(zuletztGeoeffnet.id) !== String(stand.reihe) &&
+        Date.now() - (zuletztGeoeffnet.zeit ?? 0) < 60 * 1000,
+    )
+  } catch {
+    return false
+  }
+}
+
+/*
+  **Netflix leitet um — und dann sah es aus, als hätte Daniel falsch geklickt** (Bericht 30.08.2026,
+  Pokémon: Auftrag `81670593`, Adresse `81706101`, `stoerung: "M7355"`). Die Umleitung geschieht im
+  Client-JavaScript, nicht per HTTP (`fetch` landet auf `/unsupportedbrowser`) und ist von außen
+  nicht zu lesen; also bleibt der Klick aus der Liste, und der Tooltip sagt das geradeheraus.
+*/
+function weitergeleitetKnopfZeigen(kamAusListe) {
+  if (!knopf) {
+    knopf = document.createElement('button')
+    knopf.className = 'ak-melder'
+    akKlick(knopf, melden)
+    /* Der Melde-Knopf sitzt im Kasten, wie bei Prime — siehe netflixKasten(). */
+    netflixKasten().querySelector('.ak-z-melden')?.appendChild(knopf)
+  }
+  knopf.hidden = false
+  knopf.disabled = true
+  knopf.className = 'ak-melder ak-leer'
+  knopf.textContent = 'Weitergeleitet — Auftrag abgelaufen'
+  knopf.title = kamAusListe
+    ? `Geöffnet war „${offeneTitel[zuletztGeoeffnet.id]?.titel ?? zuletztGeoeffnet.id}", und Netflix hat ` +
+      'auf eine andere Kennung geleitet — das ist oft richtig, wenn der Titel eine Folge innerhalb ' +
+      'einer Reihe ist. Einmal über den Link in der Prüfliste öffnen; danach ist die Zuordnung ' +
+      'dauerhaft gemerkt.'
+    : 'Zu dieser Netflix-Kennung gibt es keinen offenen Auftrag. Häufigster Grund: Der Titel aus ' +
+      'der Liste liegt unter einer anderen Kennung — einmal über den Link in der Prüfliste öffnen, ' +
+      'dann sitzt die Zuordnung dauerhaft.'
+}
+
 function knopfZeigen() {
-  /*
-    **Im Player zeichnet niemand.** Der Melde-Knopf dieser Funktion gehört auf die Titelseite;
-    im Player blieb er als leerer weißer Streifen über dem Bild stehen (Daniel, 12.09.2026),
-    und die Player-Anzeige oben links ist seit 4.24.18 weg (Daniel, 09.10.2026).
-  */
+  /* Im Player zeichnet niemand: der Knopf stand dort als leerer Streifen über dem Bild (Daniel, 12.09.2026), die Anzeige oben links ist seit 4.24.18 weg (09.10.2026). */
   if (imPlayer()) {
     knopfEntfernen()
     return
@@ -1623,110 +1613,25 @@ function knopfZeigen() {
   const { spuren, reihe } = stand
   /* Der „nicht bei Netflix“-Knopf von `/browse` hat auf keiner anderen Seite etwas verloren. */
   if (knopf?.dataset?.weg && !/\/browse\b/.test(location.pathname)) knopfEntfernen()
-  // Zweite Sicherung an der Stelle, die tatsächlich in die Seite schreibt: Wer
-  // hier ankommt, ohne dass der Titel gesucht ist, hat einen Weg gefunden, den
-  // niemand vorgesehen hat.
-  /*
-    **Ein Titel, der nicht auf der Liste steht, sagt das — statt zu schweigen.**
-
-    Daniel am 30.08.2026 an „Pokémon: Blauer Himmel in der Ferne!": Der
-    Listen-Eintrag führt `81670593`, geöffnet war `81706101` — eine andere
-    Pokémon-Reihe. Die Erweiterung entfernte ihren Knopf, und damit stand er
-    auf einer Seite, die von außen genauso aussieht wie eine richtige, ohne
-    jede Auskunft: „lässt sich nicht melden".
-
-    Ein Hinweis kostet nichts und beantwortet die Frage sofort. Ganz weg bleibt
-    der Knopf nur, wo ohnehin niemand meldet — auf der Startseite und überall,
-    wo keine Titelkennung in der Adresse steht.
-  */
   if (browseWegKnopf()) return
   if (!istGesucht()) {
+    /*
+      Ein Titel, der nicht auf der Liste steht, sagt das, statt zu schweigen (Pokémon, 30.08.2026) —
+      aber nur auf einer Titelseite und nur nach einem Auftrag aus der Liste: „i am just watching
+      something, there should be no elements from the extension on screen" (Daniel, 30.08.2026,
+      „Heroes", Player). Ohne Auftrag ist die Erweiterung unsichtbar.
+    */
     const aufTitelseite = /^\/(title|watch)\/\d+/.test(location.pathname)
     if (!aufTitelseite) {
       knopfEntfernen()
       return
     }
-    /*
-      **Der Hinweis gilt einem Auftrag, nicht jedem Netflix-Abend.**
-
-      Der Absatz darüber hat die eine Hälfte richtig gesehen und die andere
-      übersehen: Wer aus der Prüfliste kommt und von Netflix woandershin
-      geleitet wird, braucht eine Auskunft. Wer einfach etwas anschaut, braucht
-      sie nicht — und bekam sie trotzdem, quer über dem laufenden Bild.
-
-      Daniel am 30.08.2026, mit Bild aus „Heroes", Folge 4, mitten im Player:
-      „i am just watching something, there should be no elements from the
-      extension on screen."
-
-      `kamAusListe` ist genau diese Unterscheidung, und sie stand schon da — sie
-      entschied bisher nur über den **Text** des Knopfes statt über sein Dasein.
-      Ohne Auftrag ist die Erweiterung unsichtbar.
-    */
-    const kamAusListe = (() => {
-      try {
-        return Boolean(
-          zuletztGeoeffnet?.id &&
-            !zuletztGeoeffnet.verbraucht &&
-            offeneTitel[zuletztGeoeffnet.id] !== undefined &&
-            String(zuletztGeoeffnet.id) !== String(stand.reihe) &&
-            /* Dieselbe Minute und derselbe Verbrauch wie in `ausWeiterleitung()`:
-               Ein Hinweis über einer fremden Serie ist genauso falsch wie eine
-               Meldung darüber. */
-            Date.now() - (zuletztGeoeffnet.zeit ?? 0) < 60 * 1000,
-        )
-      } catch {
-        return false
-      }
-    })()
+    const kamAusListe = kamAusListeErmitteln()
     if (!kamAusListe) {
       knopfEntfernen()
       return
     }
-    if (!knopf) {
-      knopf = document.createElement('button')
-      knopf.className = 'ak-melder'
-      akKlick(knopf, melden)
-      /* Der Melde-Knopf sitzt im Kasten, wie bei Prime — siehe netflixKasten(). */
-      netflixKasten().querySelector('.ak-z-melden')?.appendChild(knopf)
-    }
-    knopf.hidden = false
-    knopf.disabled = true
-    knopf.className = 'ak-melder ak-leer'
-    /*
-      **Netflix leitet um — und dann sah es aus, als hätte Daniel falsch
-      geklickt.**
-
-      Der Bericht vom 30.08.2026 zeigt beides nebeneinander: `zuletztGeoeffnet`
-      steht auf `81670593` (dem Auftrag aus der Liste), die Adresse auf
-      `81706101` — einer anderen Pokémon-Reihe. Der Klick war also richtig, die
-      Weiterleitung kam von Netflix. Dazu `stoerung: "M7355"`, Netflix' Code für
-      „nicht verfügbar".
-
-      Deshalb steht hier, was wirklich passiert ist. Wer **nicht** aus der
-      Liste kam, sieht diesen Knopf gar nicht mehr — siehe oben.
-    */
-    knopf.textContent = 'Weitergeleitet — Auftrag abgelaufen'
-    /*
-      **Der Klick aus der Liste ist der einzige Weg — gemessen, nicht gewählt.**
-
-      Am 30.08.2026 versucht, die Weiterleitung selbst zu finden: ein `fetch`
-      auf `/title/<id>`, der dem Redirect folgt. Netflix leitet aber **nicht**
-      per HTTP um — der Abruf landet auf `/de-en/unsupportedbrowser`, und die
-      Zuordnung entsteht erst im Browser, im JavaScript. Derselbe Befund wie
-      beim Player-Manifest: Was Netflix im Client entscheidet, ist von außen
-      nicht zu lesen.
-
-      Also bleibt der Klick, und der Tooltip sagt es geradeheraus statt eine
-      Automatik anzudeuten, die es nicht gibt.
-    */
-    knopf.title = kamAusListe
-      ? `Geöffnet war „${offeneTitel[zuletztGeoeffnet.id]?.titel ?? zuletztGeoeffnet.id}", und Netflix hat ` +
-        'auf eine andere Kennung geleitet — das ist oft richtig, wenn der Titel eine Folge innerhalb ' +
-        'einer Reihe ist. Einmal über den Link in der Prüfliste öffnen; danach ist die Zuordnung ' +
-        'dauerhaft gemerkt.'
-      : 'Zu dieser Netflix-Kennung gibt es keinen offenen Auftrag. Häufigster Grund: Der Titel aus ' +
-        'der Liste liegt unter einer anderen Kennung — einmal über den Link in der Prüfliste öffnen, ' +
-        'dann sitzt die Zuordnung dauerhaft.'
+    weitergeleitetKnopfZeigen(kamAusListe)
     return
   }
   if (!reihe && !spuren) {
@@ -1938,42 +1843,11 @@ async function merkeTot(id) {
 
 async function merkeErledigt(id, staffel, folge) {
   if (!id) return
-  /**
-   * Ein Film hat keine Folgennummer — und braucht auch keine.
-   *
-   * Netflix nennt bei „Castle in the Sky" weder Staffel noch Folge; die Meldung
-   * kam mit beidem leer an und fiel deshalb durch. Das Zeichen „Film" blieb
-   * weiß, obwohl die Auskunft im Briefkasten lag.
-   *
-   * Hat der Titel genau eine offene Staffel mit einer einzigen Folge, ist klar,
-   * was gemeint war.
-   */
   if (!folge) {
-    const offene = (offeneTitel[String(id)]?.staffeln ?? []).filter((x) => x.offen)
-    /**
-     * Bei einem Film zählt nicht, wie viele Folgen wir führen.
-     *
-     * „Flavors of Youth" ist ein Anthologie-Film und steht bei AniList mit drei
-     * Episoden — die Bedingung „höchstens eine Folge" schloss ihn deshalb aus,
-     * und die Meldung blieb ohne Vermerk. Wer einen Film
-     * meldet, meint den Film; eine Auswahl gibt es dort nicht.
-     */
-    /**
-     * Nennt der Anbieter keine Folge, gibt es dort auch keine Auswahl.
-     *
-     * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen —
-     * bei Netflix ist es ein Film. Die Meldung kam ohne
-     * Folgennummer, und die alte Bedingung „nur bei Filmen" verwarf sie: Der
-     * Eintrag blieb weiß, obwohl die Auskunft im Briefkasten lag.
-     *
-     * Bei genau einer offenen Staffel ist trotzdem klar, was gemeint war —
-     * wer keine Folgenauswahl vorfindet, hat gesehen, was es dort gibt. Der
-     * Vermerk ist ohnehin nur eine Gedächtnisstütze; der Befund selbst liegt
-     * beim Worker.
-     */
-    if (offene.length !== 1) return
-    staffel = staffel || offene[0].nr
-    folge = offene[0].erste ?? 1
+    const ziel = akNetflixFilmZiel(offeneTitel[String(id)])
+    if (!ziel) return
+    staffel = staffel || ziel.staffel
+    folge = ziel.folge
   }
   /**
    * Kennt die Liste diese Kennung nicht, war es vielleicht eine andere.
@@ -1997,35 +1871,9 @@ async function merkeErledigt(id, staffel, folge) {
     }
   }
   if (!staffel) {
-    /*
-      **Die Folgennummer sagt selbst, in welche Staffel sie gehört.**
-
-      Bis 4.9.2 verlangte diese Stelle „genau eine offene Staffel" und stieg
-      sonst aus. Bei Death Note (drei Staffeln) blieb Folge 31 deshalb schwarz,
-      obwohl die Meldung angekommen war; bei Black Clover standen 168 gemeldete
-      Folgen mit drei geratenen Staffelnummern im Speicher, und der Kasten zeigte
-      nur ein Drittel als erledigt.
-
-      Die Prüfliste trägt je Staffel, wo ihre Zählung beginnt und wie weit sie
-      reicht — bei durchgezählten Reihen ist das die Antwort, ohne zu raten.
-    */
-    const alle = offeneTitel[String(id)]?.staffeln ?? []
-    /*
-      Nur bei durchgezählten Reihen verrät die Nummer die Staffel. Bei JoJo beginnt jede bei 1 —
-      eine Meldung ohne Staffel aus „Golden Wind" hakte E1–26 in Staffel 1 und E27–39 in
-      „Diamond Is Unbreakable" ab (24.09.2026). Dann lieber gar nicht; der Worker-Stand weiß es.
-    */
-    const treffer = !zaehltDurch(id) ? null : alle.find((x) => {
-      const von = x.erste ?? 1
-      return folge >= von && folge < von + (x.folgen ?? 0)
-    })
-    if (treffer) {
-      staffel = treffer.nr
-    } else {
-      const offene = alle.filter((x) => x.offen)
-      if (offene.length !== 1) return
-      staffel = offene[0].nr
-    }
+    const ziel = akNetflixStaffelZurFolge(offeneTitel[String(id)], folge, zaehltDurch(id))
+    if (!ziel) return
+    staffel = ziel.staffel
   }
   const schluessel = String(id)
   const kuerzel = folgenKuerzel(staffel, folge)
@@ -2805,6 +2653,22 @@ async function vielleichtSelbstStarten() {
   }
 }
 
+/** Zustand und Helfer für `netflix-selbststart.js`. */
+const selbstStartHelfer = {
+  DURCHLAUF,
+  offeneTitel,
+  selbstVersuche,
+  selbstStaffelnGeprueft,
+  selbstAn: () => selbstAn,
+  spur,
+  fertig,
+  standHolen,
+  folgenJeStaffel,
+  staffelnDerGruppe,
+  durchlaufStarten,
+  randPruefungen,
+}
+
 async function selbstStartenSchritt() {
   if (!selbstAn || DURCHLAUF.laeuft) return
   if (!/^\/(?:de-de\/)?title\//.test(location.pathname)) return
@@ -2859,46 +2723,15 @@ async function selbstStartenSchritt() {
       selbstStaffelnGeprueft.add(schluessel)
       continue
     }
-    spur('Durchlauf startet', {
-      reihe: String(reihe),
-      seasonId,
-      folgen: gruppe.length,
-      von: gruppe[0]?.nummer ?? null,
-      bis: gruppe[gruppe.length - 1]?.nummer ?? null,
-      kandidaten: staffelnDerGruppe(reihe, gruppe),
-    })
-    console.log('[Anime-Kalender] Selbsttätiger Durchgang startet …')
-    DURCHLAUF.selbst = true
-    DURCHLAUF.gesamt = 0
-    DURCHLAUF.erzwungen = true
-    if (filmHier) akNetflixFilmVersuchMerken(reihe)
-    await durchlaufStarten()
-    DURCHLAUF.selbst = false
-    zaehler.fertig += DURCHLAUF.fertig ?? 0
-    zaehler.gesamt += Math.max(0, (DURCHLAUF.gesamt ?? 0) - randPruefungen(gruppe)) + (DURCHLAUF.vollLauf ? randPruefungen(gruppe) : 0)
-    /* **Nach einem Lauf ist die Staffel durch** (30.09.2026). Sie galt nur als geprüft, wenn der Lauf NICHTS gemeldet hatte — eine meldende Staffel lief deshalb ein zweites Mal (doppelte Wiedergabe, Zähler „18/14"). Bleibt der Titel offen, greift der zweite Anlauf über `selbstVersuche`. */
-    if (!DURCHLAUF.vollLauf) selbstStaffelnGeprueft.add(schluessel)
-    /* Fand der Durchlauf nichts zu tun, kam er nie bis zum Weitergehen — dann hier weiter. */
-    if (!DURCHLAUF.gesamt && selbstAn) {
-      selbstStaffelnGeprueft.add(schluessel)
+    const leer = await akNetflixStaffelLauf({ reihe, seasonId, gruppe, filmHier, zaehler, schluessel }, selbstStartHelfer)
+    if (leer) {
       selbstVersucht = null
       setTimeout(() => void vielleichtSelbstStarten(), 300)
     }
     return
   }
   DURCHLAUF.mehrfach = null
-  /* Fertig ist, was die Prüfliste nicht mehr führt — nicht der lokale Abhakstand (29.09.2026). */
-  await standHolen()
-  const nochOffen = !fertig(reihe, offeneTitel[String(reihe)])
-  const versuche = (selbstVersuche.get(String(reihe)) ?? 0) + 1
-  selbstVersuche.set(String(reihe), versuche)
-  spur('Titel fertig', {
-    reihe: String(reihe),
-    staffeln: [...folgenJeStaffel(DURCHLAUF.alleFolgen ?? []).values()].map((g) => g.length),
-    gemeldet: DURCHLAUF.gemeldet?.size ?? null,
-    nochOffen,
-    versuche,
-  })
+  const { nochOffen, versuche } = await akNetflixTitelBilanz(reihe, selbstStartHelfer)
   if (nochOffen && versuche < SELBST_VERSUCHE) {
     /* Die Staffeln dieses Titels wieder öffnen — der nächste Takt kommt zurück. */
     for (const s of [...selbstStaffelnGeprueft]) if (s.startsWith(`${reihe}:g:`)) selbstStaffelnGeprueft.delete(s)
@@ -3030,6 +2863,17 @@ async function grenzeUebernehmen() {
 
 const durchlaufSchluessel = (reihe) => `ak-durchlauf-${reihe}`
 
+/** Zustand und Helfer für `netflix-stand-laden.js` (`erledigt` kommt je Aufruf, die Variable wird neu belegt). */
+const standLadenHelfer = {
+  DURCHLAUF,
+  offeneTitel,
+  meldungenMerken,
+  geladeneZustaende,
+  staffelnVon,
+  kuerzelFuerNummern,
+  speicherSchreiben,
+}
+
 /**
  * **Der Stand kommt aus der Ferne, nicht aus dem Browser.**
  *
@@ -3053,81 +2897,8 @@ async function durchlaufStandLaden(reihe) {
   try {
     const antwort = await fetch(`${WORKER}?gemeldet=${encodeURIComponent(adresse)}`, { cache: 'no-store' })
     const daten = await antwort.json()
-    /* Der Worker führt die Folgennummern; die Kennung steht hier daneben. */
-    const nummern = new Set((daten.nummern ?? []).map(Number))
-    DURCHLAUF.gemeldeteNummern = nummern
-    /*
-      **Wo jede Staffel bei 1 anfängt, trifft eine Nummer zweimal.**
-
-      Bei Kakegurui führt Netflix zwei Staffeln zu je zwölf Folgen, beide von 1
-      bis 12. Gemeldet waren die zwölf der zweiten — über `nummern` gefiltert
-      galten damit **alle vierundzwanzig** als erledigt, und der Knopf sagte
-      „✓ 24 Folgen geprüft" für eine Staffel, von der nichts im Briefkasten lag
-      (Daniel, 01.09.2026, mit Bildschirmaufnahme).
-
-      Der Worker liefert für genau diesen Fall `paare` mit Staffelnummer — der
-      Kommentar dort nennt den Anlass bei Disney+ am 26.08.2026 („2e16? wo sind
-      die ersten 15 von s2?"). `disney.js` nutzt sie seitdem, `melder.js` nie.
-
-      Gebraucht werden sie nur, wo die Nummern sich wiederholen. Läuft die
-      Zählung durch (One Piece: 1 bis 1174), ist die Nummer eindeutig, und die
-      Staffelangabe der Meldung wäre dort die schlechtere Auskunft — sie steht
-      bei durchlaufender Zählung bewusst auf `null` (siehe `staffelnBereinigen`).
-    */
-    const alleNummern = DURCHLAUF.folgen.map((f) => f.nummer)
-    const jeStaffelNeu = alleNummern.length !== new Set(alleNummern).size
-    const paare = Array.isArray(daten.paare) ? daten.paare : []
-    meldungenMerken(reihe, paare)
-    /*
-      **„Gemeldet" kommt aus `folgeZustand()` — derselben Stelle wie im Dialog.**
-      Vorher entschied hier die Nummer allein, sobald die geladene Liste keine
-      doppelten Nummern hatte. Auf der Titelseite ist nur eine Staffel geladen,
-      und eine Meldung von S2 E5 machte damit S1 E5 zu „gemeldet".
-    */
-    const geladen = geladeneZustaende()
-    DURCHLAUF.gemeldet = new Set(
-      geladen
-        ? geladen.filter((z) => z.zustand === 'gemeldet' && !z.ausBestand).map((z) => z.f.videoId)
-        : DURCHLAUF.folgen.filter((f) => nummern.has(f.nummer)).map((f) => f.videoId),
-    )
-
-    /*
-      **Die Abhakliste kommt aus derselben Quelle — und über alle Staffeln.**
-
-      Sie speist die Bereiche im Dialog. Ohne diesen Abgleich stand dort nach einer
-      Randprobe über 61 Folgen weiter „gemeldet: E1-2, E61 | offen: E3-60", während
-      der Knopf daneben „61 Folgen geprüft" sagte.
-
-      Der erste Anlauf ging über `DURCHLAUF.folgen` und hat den Widerspruch nur
-      verschoben: Das sind die Folgen der Staffel, deren Liste Netflix gerade zeigt.
-      Bei One Piece Staffel 38 waren das 34 von 216 gemeldeten; die übrigen 182
-      blieben grau, obwohl der Worker sie führte („e1124-1154 sagt offen, button
-      sagt alles geprüft").
-
-      Die Staffelgrenzen stehen in der Prüfliste und gelten unabhängig davon, was
-      gerade geladen ist. Die Ferne ist die Quelle; die lokale Liste folgt ihr.
-    */
-    const bekannt = new Set(erledigt[String(reihe)] ?? [])
-    const vorher = bekannt.size
-    const staffeln = staffelnVon(reihe, offeneTitel[String(reihe)] ?? {})
-    /*
-      Dieselbe Unterscheidung wie oben: Wiederholen sich die Nummern, sagt erst
-      das Paar, welche Staffel gemeint ist. `kuerzelFuerNummern` nimmt sonst die
-      erste passende — und die ist dann immer Staffel 1.
-    */
-    const kuerzel =
-      jeStaffelNeu && paare.length
-        ? paare.map((x) => `${Number(x.staffel ?? 1)}e${String(x.nummer).padStart(2, '0')}`)
-        : kuerzelFuerNummern(staffeln, nummern)
-    for (const k of kuerzel) bekannt.add(k)
-    if (bekannt.size !== vorher) {
-      erledigt[String(reihe)] = [...bekannt]
-      try {
-        await speicherSchreiben({ erledigt })
-      } catch {
-        /* Ohne Speicher gilt es nur für diese Sitzung. */
-      }
-    }
+    const stand = akNetflixStandAusWorker(reihe, daten, standLadenHelfer)
+    await akNetflixAbhakenAbgleichen(reihe, stand, { ...standLadenHelfer, erledigt })
     await durchlaufStandSchreiben(reihe)
     return
   } catch {
@@ -3752,11 +3523,38 @@ async function durchlaufStarten() {
   }
   const titelseite = location.pathname
   const reihe = gemeinteReihe()
-  /*
-    **Der Staffelname aus Netflix' Menü geht mit jeder Meldung hinaus**. „Golden Wind" sagt
-    jedem, welche JoJo-Staffel gemeint ist; „S4" sagt es nur, wer Netflix' Zählung kennt. Hier
-    festgehalten, weil der Player kein Staffelmenü zeigt.
-  */
+  const offen = await durchlaufAuswaehlen(reihe)
+  if (!offen.length) return
+  /* Wirft ab hier etwas, bliebe `laeuft` auf `true` stehen, und der Knopf wäre tot (er weist einen zweiten Start ab). */
+  durchlaufZuruecksetzen(offen)
+  /* Die erste Folge kommt zuletzt, damit die Staffel bekannt ist: der Player liefert die Metadaten erst beim ersten Öffnen. */
+  const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
+
+  for (const f of reihenfolge) {
+    if (DURCHLAUF.abbruch) break
+    videoAbdrehen(false)
+    gehe(`/watch/${f.videoId}`)
+    const spuren = await spurenAbwarten(f)
+    await folgeAuswerten(f, spuren, reihe)
+    durchlaufKnopfZeigen()
+
+    gehe(titelseite)
+    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
+    await new Promise((r) => setTimeout(r, 1000))
+  }
+
+  await ohneStaffelNachreichen()
+  if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
+  await randprobeAuswerten(reihe)
+  DURCHLAUF.randprobe = null
+  DURCHLAUF.randErgebnis = null
+  protokollAusgeben()
+  durchlaufAbschliessen()
+}
+
+/** Wählt die Folgen dieses Laufs: der Auftrag entscheidet, sonst die Ränder (erste und letzte offene Folge). */
+async function durchlaufAuswaehlen(reihe) {
+  /* Der Staffelname aus Netflix’ Menü geht mit jeder Meldung hinaus („Golden Wind“ sagt mehr als „S4“); der Player zeigt kein Staffelmenü. */
   /* In „Alle Folgen anzeigen" und im Durchgang nennt die Anzeige nicht die Staffel dieser Gruppe. */
   const angezeigt = angezeigterNetflixName()
   DURCHLAUF.staffelLabel =
@@ -3764,28 +3562,12 @@ async function durchlaufStarten() {
   if (!imPlayer()) await netflixStaffelnImMenue()
   if (!DURCHLAUF.uebergangen) await durchlaufStandLaden(reihe)
   DURCHLAUF.uebergangen = false
-  /*
-    **Erzwungen: die ganze Gruppe, erste und letzte Folge** (24.09.2026). Der Durchgang hat über
-    `gruppeOffen()` entschieden, dass diese Netflix-Staffel dran ist. Die Rechnung über
-    `durchlaufAuftrag()` sähe über die Folgenzahl womöglich eine andere, belegte Staffel und fände
-    nichts zu tun (Meine ganz besondere Hochzeit).
-  */
+  /* Erzwungen: die ganze Gruppe, erste und letzte Folge (24.09.2026); `durchlaufAuftrag()` sähe über die Folgenzahl womöglich eine andere, belegte Staffel (Meine ganz besondere Hochzeit). */
   const erzwungen = DURCHLAUF.erzwungen || Boolean(globalThis.AK_GEMELDET?.neu(reihe, DURCHLAUF.folgen, DURCHLAUF.alleFolgen ?? [], DURCHLAUF.gemeldet))
   DURCHLAUF.erzwungen = false
   if (erzwungen) DURCHLAUF.stichprobe = null
   const alleOffen = erzwungen ? [...DURCHLAUF.folgen] : durchlaufOffen()
-  /**
-   * **Der Auftrag entscheidet, sonst die Ränder.**
-   *
-   * Nennt die Prüfliste genaue Folgen („S1 Folge 26"), werden genau die geprüft
-   * — vollständig, denn ein Ausschnitt von drei Folgen ist keine Stichprobe.
-   *
-   * Sagt sie nur „diese Staffel ist offen", bleibt es bei der sparsamen
-   * Fassung: erste und letzte offene Folge. Sie in dieser Reihenfolge zu
-   * prüfen ist Absicht — die Staffelnummer aus der ersten steht dann schon
-   * fest, wenn die letzte gemeldet wird. Bei uneinheitlichem Ergebnis fragt die
-   * Leiste nach der Grenze.
-   */
+  /* Nennt die Prüfliste genaue Folgen („S1 Folge 26“), werden genau die geprüft; sonst erste und letzte offene: so steht die Staffelnummer bei der letzten schon fest. */
   const ausAuftrag = erzwungen ? null : durchlaufAuftrag()
   DURCHLAUF.voll = DURCHLAUF.vollLauf === String(reihe) && Boolean(DURCHLAUF.selbst)
   DURCHLAUF.vollLauf = null
@@ -3797,13 +3579,11 @@ async function durchlaufStarten() {
       ? [basis[0], basis[basis.length - 1]]
       : basis
   DURCHLAUF.randprobe = !ausAuftrag && basis.length > 1 ? basis : null
-  if (!offen.length) return
+  return offen
+}
 
-  /*
-    Ab hier bis zum `finally` unten: Wirft irgendetwas dazwischen, bliebe
-    `laeuft` sonst auf `true` stehen — und der Knopf wäre für immer tot, weil
-    er einen zweiten Start abweist.
-  */
+/** Setzt den Stand für einen neuen Lauf zurück und zeigt ihn am Knopf. */
+function durchlaufZuruecksetzen(offen) {
   DURCHLAUF.laeuft = true
   document.documentElement.classList.add('ak-durchgang')
   /* Der Takt hält sich ab jetzt heraus — siehe durchlaufLaeuftHier(). */
@@ -3813,235 +3593,149 @@ async function durchlaufStarten() {
   DURCHLAUF.stoerung = null
   DURCHLAUF.titelSperre = null
   DURCHLAUF.angenommen = null
-  /*
-    **Hier gehört der Merker zurückgesetzt, nicht beim Rechtsklick.**
-
-    Ein Patch-Skript hat die Zeile am 26.08.2026 in `durchlaufStandVergessen()`
-    einsortiert — beide Funktionen enthielten `DURCHLAUF.stoerung = null`, und
-    der Anker traf den falschen. `DURCHLAUF.staffel` blieb dadurch `undefined`,
-    und jede Prüfung auf `=== null` lief daran vorbei. In der Diagnose stand
-    „gemerkt=undefined".
-
-    Aufgefallen ist es nur, weil die Ausgabe den Wert genannt hat statt eines
-    Urteils darüber.
-  */
+  /* Hier gehört der Merker zurückgesetzt, nicht beim Rechtsklick: ein Patch-Skript hatte die Zeile am 26.08.2026 in `durchlaufStandVergessen()` einsortiert, `DURCHLAUF.staffel` blieb `undefined`. */
   DURCHLAUF.staffel = null
   DURCHLAUF.ohneStaffel = []
   DURCHLAUF.protokoll = []
   DURCHLAUF.fertig = 0
   DURCHLAUF.gesamt = offen.length
   durchlaufKnopfZeigen()
+}
 
-  /*
-    **Die erste Folge kommt zuletzt, wenn die Staffel noch unbekannt ist.**
-
-    Der Player holt seine Metadaten beim ersten Öffnen; bis dahin weiß niemand,
-    welche Staffel läuft. Wer zuerst gemeldet wird, trägt deshalb kein
-    Staffelfeld — und genau die erste Folge ist die, bei der eine falsche
-    Zuordnung am meisten anrichtet (sie passt der Nummer nach auch zu Staffel 1).
-
-    Also wird sie ans Ende gestellt: Dann ist die Staffel längst bekannt.
-  */
-  const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
-
-  for (const f of reihenfolge) {
-    if (DURCHLAUF.abbruch) break
-    videoAbdrehen(false)
-    gehe(`/watch/${f.videoId}`)
-
-    /* Warten, bis der Player die Liste hat — höchstens 20 Sekunden. */
-    let spuren = null
-    for (let i = 0; i < 100 && !spuren && !DURCHLAUF.abbruch; i++) {
-      await new Promise((r) => setTimeout(r, 200))
-      spuren = stand.spuren?.length ? stand.spuren : null
-      /*
-        Eine Störung beendet den Durchlauf sofort. Erst nach zwei Sekunden
-        nachsehen: Beim Aufbau steht kurz alles Mögliche auf der Seite.
-      */
-      if (i > 10 && !spuren) {
-        const code = stoerung()
-        if (code) {
-          /* Bricht den Durchlauf ab; im Durchgang überspringt ein Titel-Code nur den Titel (netflix-erinnern.js). */
-          akNetflixStoerung(DURCHLAUF, code, { reihe: gemeinteReihe(), ziel: selbstVersucht, folge: f.nummer, vorfall: vorfallMelden })
-          break
-        }
-      }
-    }
+/** Wartet auf die Tonspuren (höchstens 20 s) und dann auf die Staffelnummer (bis 5 s); `null`, wenn keine Tonspur kommt. */
+async function spurenAbwarten(f) {
+  let spuren = null
+  for (let i = 0; i < 100 && !spuren && !DURCHLAUF.abbruch; i++) {
+    await new Promise((r) => setTimeout(r, 200))
+    spuren = stand.spuren?.length ? stand.spuren : null
     /*
-      **Auf die Staffel warten, nicht nur auf die Tonspur.**
-
-      Die Tonspur steht nach rund drei Sekunden im Player, die Metadaten mit
-      der Staffelnummer brauchen länger. Wer sofort meldet, schickt
-      `staffel: null` — und die Pipeline verteilt die Folgen dann über zwei
-      Staffeln (Kakegurui, 26.08.2026: Folge 1 zu Staffel 1, der Rest zu 2).
-
-      Die erste Folge des Durchlaufs wartet deshalb bis zu fünf Sekunden
-      länger. Danach steht die Nummer für alle übrigen fest, und keine muss
-      mehr warten.
+      Eine Störung beendet den Durchlauf sofort. Erst nach zwei Sekunden
+      nachsehen: Beim Aufbau steht kurz alles Mögliche auf der Seite.
     */
-    if (spuren && !Number.isFinite(DURCHLAUF.staffel) && !Number.isFinite(stand.staffel)) {
-      for (let i = 0; i < 25 && !Number.isFinite(stand.staffel) && !DURCHLAUF.abbruch; i++) {
-        await new Promise((r) => setTimeout(r, 200))
+    if (i > 10 && !spuren) {
+      const code = stoerung()
+      if (code) {
+        /* Bricht den Durchlauf ab; im Durchgang überspringt ein Titel-Code nur den Titel (netflix-erinnern.js). */
+        akNetflixStoerung(DURCHLAUF, code, { reihe: gemeinteReihe(), ziel: selbstVersucht, folge: f.nummer, vorfall: vorfallMelden })
+        break
       }
     }
-    videoAbdrehen(true)
-
-    /*
-      **Zweiter Riegel: Gehört die laufende Folge überhaupt zu dieser Reihe?**
-
-      Der erste Riegel ist die Typ-Prüfung im Leser. Dieser hier fängt, was
-      trotzdem durchkommt — und am 26.08.2026 kam einiges durch: Heroes,
-      Lucifer und Ozark wurden als One Piece gemeldet, weil niemand nachfragte.
-
-      `stand.reihe` kommt aus dem Player und meint die Reihe der laufenden
-      Folge. Stimmt sie nicht mit der Seite überein, wird nichts gemeldet.
-    */
-    const gehoertDazu = !stand.reihe || String(stand.reihe) === String(gemeinteReihe())
-    if (spuren && gehoertDazu) {
-      const { deutsch, echte } = urteil(spuren)
-      /* Die erste erkannte Staffel gilt für die ganze Liste. */
-      if (!Number.isFinite(DURCHLAUF.staffel) && Number.isFinite(stand.staffel)) {
-        DURCHLAUF.staffel = stand.staffel
-      }
-      /**
-       * **Die Staffel der Folge schlägt die des Players.**
-       *
-       * Der Player nennt die Staffel der gerade laufenden Folge — nur hinkt er
-       * hinterher, und Netflix zählt jede Staffel neu bei 1. Bei „7 Seeds"
-       * landeten dadurch 22 von 24 geprüften Folgen unter Staffel 1 und zwei
-       * unter Staffel 2, praktisch zufällig verteilt.
-       *
-       * Seit 4.8.0 trägt jede Folge ihre Staffel aus der Folgenliste mit —
-       * dort, wo Netflix sie selbst hinschreibt. Der Player bleibt Rückfall für
-       * Seiten, deren Liste keine nennt.
-       */
-      const staffelJetzt = Number.isFinite(f.staffel)
-        ? f.staffel
-        : Number.isFinite(stand.staffel)
-          ? stand.staffel
-          : DURCHLAUF.staffel
-      /*
-        Bei einer Randprobe wird erst gesammelt. Ob gemeldet wird, entscheidet
-        sich, wenn beide Folgen gelesen sind — stimmen sie nicht überein, geht
-        nichts raus.
-      */
-      if (DURCHLAUF.randprobe) {
-        DURCHLAUF.randErgebnis = DURCHLAUF.randErgebnis ?? []
-        DURCHLAUF.randErgebnis.push({ folge: f, echte, deutsch, staffel: staffelJetzt })
-        DURCHLAUF.protokoll.push({
-          Folge: f.nummer,
-          Tonspuren: echte.map((x) => x.code).join(','),
-          Deutsch: deutsch ? 'ja' : 'nein',
-          Player: stand.staffel ?? '—',
-          gemerkt: DURCHLAUF.staffel ?? '—',
-          gemeldet: '(Randprobe)',
-        })
-        DURCHLAUF.fertig++
-        durchlaufKnopfZeigen()
-        gehe(titelseite)
-        await new Promise((r) => setTimeout(r, 1000))
-        continue
-      }
-      /*
-        **Eine Ausgabe je Durchlauf, nicht je Folge.**
-
-        Daniel am 26.08.2026: „mach nicht mehr so getrennte outputs, bündel
-        die, ich musste danach suchen." Bei zwölf Folgen sind das zwölf Zeilen
-        zwischen Netflix' eigenen Meldungen. Gesammelt und am Ende als Tabelle
-        ausgegeben, findet man sie auf einen Blick.
-      */
-      DURCHLAUF.protokoll.push({
-        Folge: f.nummer,
-        Tonspuren: echte.map((x) => x.code).join(','),
-        Deutsch: deutsch ? 'ja' : 'nein',
-        Player: stand.staffel ?? '—',
-        gemerkt: DURCHLAUF.staffel ?? '—',
-        gemeldet: staffelJetzt ?? '—',
-      })
-      const ok = await durchlaufMelden(f, echte, deutsch)
-      if (ok && !Number.isFinite(staffelJetzt)) {
-        /*
-          **Ohne Staffel gemeldet — das wird am Ende nachgeholt.**
-
-          Zweimal versucht, zweimal verschoben: Erst fehlte die Nummer bei
-          Folge 1, dann bei Folge 2, weil die seit 3.9 zuerst läuft. Fünf
-          Sekunden Warten haben nichts geändert — beim allerersten Öffnen
-          liefert der Player die Metadaten offenbar gar nicht, nicht nur spät.
-
-          Statt einer dritten Vermutung über das Timing wird die Meldung
-          nachgereicht, sobald die Staffel feststeht. Der Worker führt je
-          Adresse und Folge einen Eintrag; die zweite Meldung ersetzt die
-          erste.
-        */
-        DURCHLAUF.ohneStaffel = DURCHLAUF.ohneStaffel ?? []
-        DURCHLAUF.ohneStaffel.push({ folge: f, echte, deutsch })
-      }
-      if (ok) {
-        DURCHLAUF.gemeldet.add(f.videoId)
-        /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
-        frischGemeldetNetflix.add(String(reihe))
-        meldungenMerken(reihe, [
-          {
-            nummer: f.nummer,
-            staffel: stand.staffel,
-            staffelBekannt: stand.staffel != null,
-            folge: f.videoId,
-            am: new Date().toISOString(),
-          },
-        ])
-        await durchlaufStandSchreiben(reihe)
-        DURCHLAUF.fertig++
-      } else {
-        DURCHLAUF.fehler = (DURCHLAUF.fehler ?? 0) + 1
-      }
-    } else if (!spuren) {
-      /*
-        Keine Tonspur binnen zwanzig Sekunden — die Folge bleibt offen und
-        kommt beim nächsten Durchlauf wieder dran. Genau das wollte Daniel:
-        „wenn ep 7 nicht erfolgreich geprüft wurde, alle anderen schon, sollte
-        dort 1 folge prüfen stehen." Beim ersten Kakegurui-Lauf traf es drei
-        von zwölf.
-      */
-      /* Ein Netflix-Fehler (UI3012, E103) ist „nicht da", nicht „ohne Tonspur" (15.11.2026). */
-      akNetflixOhneSpurZaehlen(DURCHLAUF)
-      /*
-        **`info`, nicht `warn` — das hier ist kein Fehler.**
-
-        Chrome sammelt `console.warn` im Fehler-Panel, und dort las Daniel am
-        10.09.2026 „[Anime-Kalender] Folge 25: keine Tonspur gelesen" als
-        Störung. Sie ist keine: Netflix hat binnen zwanzig Sekunden keine
-        Tonspur ausgeliefert, die Folge bleibt offen und kommt beim nächsten
-        Durchlauf wieder dran — genau wie vorgesehen.
-      */
-      console.info(`[Anime-Kalender] Folge ${f.nummer}: keine Tonspur gelesen — bleibt offen`)
-      void vorfallMelden('ohne_tonspur', {
-        reihe: gemeinteReihe(),
-        folge_nr: f.nummer,
-        text: `Folge ${f.nummer} lieferte binnen zwanzig Sekunden keine Tonspur — bleibt offen`,
-      })
-    } else {
-      DURCHLAUF.fremde = (DURCHLAUF.fremde ?? 0) + 1
-      /* Auch das ist ein geplanter Fall, kein Fehler — siehe oben. */
-      console.info(
-        `[Anime-Kalender] Folge ${f.nummer} gehört zu Reihe ${stand.reihe}, nicht zu ${gemeinteReihe()} — übersprungen`,
-      )
-      void vorfallMelden('fremde_reihe', {
-        reihe: gemeinteReihe(),
-        folge_nr: f.nummer,
-        text: `Folge ${f.nummer} gehört laut Player zu „${stand.reihe}", erwartet war „${gemeinteReihe()}"`,
-      })
-    }
-    durchlaufKnopfZeigen()
-
-    gehe(titelseite)
-    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
-    await new Promise((r) => setTimeout(r, 1000))
   }
+  /* Die Staffelnummer kommt später als die Tonspur; ohne sie verteilt die Pipeline die Folgen über zwei Staffeln (Kakegurui, 26.08.2026). Danach steht sie für alle übrigen fest. */
+  if (spuren && !Number.isFinite(DURCHLAUF.staffel) && !Number.isFinite(stand.staffel)) {
+    for (let i = 0; i < 25 && !Number.isFinite(stand.staffel) && !DURCHLAUF.abbruch; i++) {
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  }
+  videoAbdrehen(true)
+  return spuren
+}
 
-  /*
-    Was ohne Staffelnummer rausging, wird jetzt nachgereicht — die Nummer
-    steht seit der zweiten Folge fest.
-  */
+/** Zweiter Riegel: gehört die laufende Folge zu dieser Reihe? Heroes, Lucifer und Ozark wurden am 26.08.2026 als One Piece gemeldet. */
+async function folgeAuswerten(f, spuren, reihe) {
+  const gehoertDazu = !stand.reihe || String(stand.reihe) === String(gemeinteReihe())
+  if (spuren && gehoertDazu) await folgeGelesen(f, spuren, reihe)
+  else if (!spuren) folgeOhneSpur(f)
+  else folgeFremd(f)
+}
+
+/** Eine Folge mit Tonspur: Staffel bestimmen, bei der Randprobe sammeln, sonst melden. */
+async function folgeGelesen(f, spuren, reihe) {
+  const { deutsch, echte } = urteil(spuren)
+  /* Die erste erkannte Staffel gilt für die ganze Liste. */
+  if (!Number.isFinite(DURCHLAUF.staffel) && Number.isFinite(stand.staffel)) {
+    DURCHLAUF.staffel = stand.staffel
+  }
+  /* Die Staffel der Folge schlägt die des Players: er hinkt hinterher (7 Seeds: 22 von 24 Folgen unter Staffel 1); seit 4.8.0 trägt jede Folge ihre Staffel aus der Folgenliste mit. */
+  const staffelJetzt = Number.isFinite(f.staffel)
+    ? f.staffel
+    : Number.isFinite(stand.staffel)
+      ? stand.staffel
+      : DURCHLAUF.staffel
+  /* Bei einer Randprobe wird erst gesammelt; ob gemeldet wird, entscheidet sich nach beiden Folgen. Knopf, Rückkehr und Ruhe folgen in der Schleife. */
+  if (DURCHLAUF.randprobe) {
+    DURCHLAUF.randErgebnis = DURCHLAUF.randErgebnis ?? []
+    DURCHLAUF.randErgebnis.push({ folge: f, echte, deutsch, staffel: staffelJetzt })
+    DURCHLAUF.protokoll.push({
+      Folge: f.nummer,
+      Tonspuren: echte.map((x) => x.code).join(','),
+      Deutsch: deutsch ? 'ja' : 'nein',
+      Player: stand.staffel ?? '—',
+      gemerkt: DURCHLAUF.staffel ?? '—',
+      gemeldet: '(Randprobe)',
+    })
+    DURCHLAUF.fertig++
+    return
+  }
+  /* Eine Ausgabe je Durchlauf, nicht je Folge: am Ende als Tabelle (Daniel, 26.08.2026). */
+  DURCHLAUF.protokoll.push({
+    Folge: f.nummer,
+    Tonspuren: echte.map((x) => x.code).join(','),
+    Deutsch: deutsch ? 'ja' : 'nein',
+    Player: stand.staffel ?? '—',
+    gemerkt: DURCHLAUF.staffel ?? '—',
+    gemeldet: staffelJetzt ?? '—',
+  })
+  await folgeMelden(f, echte, deutsch, staffelJetzt, reihe)
+}
+
+/** Meldet eine gelesene Folge und merkt sie; ohne Staffelnummer wird nach dem Lauf nachgereicht. */
+async function folgeMelden(f, echte, deutsch, staffelJetzt, reihe) {
+  const ok = await durchlaufMelden(f, echte, deutsch)
+  if (ok && !Number.isFinite(staffelJetzt)) {
+    /* Zweimal ging die Staffelnummer bei der ersten Folge verloren (Timing nicht greifbar): nachreichen, sobald sie feststeht; der Worker ersetzt die erste Meldung. */
+    DURCHLAUF.ohneStaffel = DURCHLAUF.ohneStaffel ?? []
+    DURCHLAUF.ohneStaffel.push({ folge: f, echte, deutsch })
+  }
+  if (ok) {
+    DURCHLAUF.gemeldet.add(f.videoId)
+    /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
+    frischGemeldetNetflix.add(String(reihe))
+    meldungenMerken(reihe, [
+      {
+        nummer: f.nummer,
+        staffel: stand.staffel,
+        staffelBekannt: stand.staffel != null,
+        folge: f.videoId,
+        am: new Date().toISOString(),
+      },
+    ])
+    await durchlaufStandSchreiben(reihe)
+    DURCHLAUF.fertig++
+  } else {
+    DURCHLAUF.fehler = (DURCHLAUF.fehler ?? 0) + 1
+  }
+}
+
+/** Keine Tonspur binnen zwanzig Sekunden: die Folge bleibt offen und kommt beim nächsten Durchlauf wieder dran. */
+function folgeOhneSpur(f) {
+  /* Ein Netflix-Fehler (UI3012, E103) ist „nicht da", nicht „ohne Tonspur" (15.11.2026). */
+  akNetflixOhneSpurZaehlen(DURCHLAUF)
+  /* `info`, nicht `warn`: Chrome sammelt `console.warn` im Fehler-Panel, und dort las Daniel diese Zeile am 10.09.2026 als Störung. */
+  console.info(`[Anime-Kalender] Folge ${f.nummer}: keine Tonspur gelesen — bleibt offen`)
+  void vorfallMelden('ohne_tonspur', {
+    reihe: gemeinteReihe(),
+    folge_nr: f.nummer,
+    text: `Folge ${f.nummer} lieferte binnen zwanzig Sekunden keine Tonspur — bleibt offen`,
+  })
+}
+
+/** Die Folge gehört laut Player zu einer anderen Reihe: nicht melden, nur vermerken. */
+function folgeFremd(f) {
+  DURCHLAUF.fremde = (DURCHLAUF.fremde ?? 0) + 1
+  /* Auch das ist ein geplanter Fall, kein Fehler: `info`, nicht `warn`. */
+  console.info(
+    `[Anime-Kalender] Folge ${f.nummer} gehört zu Reihe ${stand.reihe}, nicht zu ${gemeinteReihe()} — übersprungen`,
+  )
+  void vorfallMelden('fremde_reihe', {
+    reihe: gemeinteReihe(),
+    folge_nr: f.nummer,
+    text: `Folge ${f.nummer} gehört laut Player zu „${stand.reihe}", erwartet war „${gemeinteReihe()}"`,
+  })
+}
+
+/** Was ohne Staffelnummer rausging, wird nachgereicht; die Nummer steht seit der zweiten Folge fest. */
+async function ohneStaffelNachreichen() {
   if (DURCHLAUF.ohneStaffel?.length && Number.isFinite(DURCHLAUF.staffel)) {
     for (const eintrag of DURCHLAUF.ohneStaffel) {
       await durchlaufMelden(eintrag.folge, eintrag.echte, eintrag.deutsch)
@@ -4051,28 +3745,12 @@ async function durchlaufStarten() {
     )
   }
   DURCHLAUF.ohneStaffel = []
+}
 
-  /*
-    **Die Randprobe auswerten.**
-
-    Stimmen erste und letzte Folge überein, gilt der Befund für die ganze
-    Staffel — als **Annahme**, und die Notiz sagt das. Unterscheiden sie sich,
-    geht nichts raus: Die Grenze liegt dann irgendwo dazwischen, und wo, weiß
-    nur, wer nachsieht.
-  */
-  if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
+/** Randprobe auswerten: stimmen erste und letzte Folge überein, gilt der Befund als Annahme für die Staffel; sonst geht nichts raus. */
+async function randprobeAuswerten(reihe) {
   if (DURCHLAUF.randprobe && !DURCHLAUF.voll && DURCHLAUF.randErgebnis?.length === 2) {
-    /*
-      **Nach Folgennummer ordnen, nicht nach Prüfreihenfolge.**
-
-      Seit 3.9 läuft die erste Folge zuletzt — damit die Staffelnummer schon
-      feststeht, wenn sie gemeldet wird. Für die Randprobe heißt das: Der
-      erste Eintrag im Ergebnis ist die **letzte** Folge. Die Notiz sagte
-      dadurch „gemessen: Folge 1 und 1" statt „1 und 61" (26.08.2026).
-
-      Eine Reihenfolge, die aus einem anderen Grund gewählt wurde, taugt nicht
-      als Ordnungsmerkmal. Die Nummer schon.
-    */
+    /* Nach Folgennummer ordnen, nicht nach Prüfreihenfolge: die erste Folge läuft zuletzt (die Notiz sagte „Folge 1 und 1“ statt „1 und 61“, 26.08.2026). */
     const [ersteFolge, letzteFolge] = [...DURCHLAUF.randErgebnis].sort(
       (a, b) => a.folge.nummer - b.folge.nummer,
     )
@@ -4081,12 +3759,7 @@ async function durchlaufStarten() {
         ersteFolge.folge.nummer,
         letzteFolge.folge.nummer,
       ]))
-      /*
-        **Die Annahme gehört an den Knopf, nicht nur in die Notiz.** Daniel am
-        11.09.2026: „wenn es dazu führt das e2-e25 als dub true gekennzeichnet
-        werden muss es besser kommuniziert werden." Die Notiz erreicht
-        `dub-confirmed.yaml`, der Knopf danach sagte bloß „26 Folgen geprüft".
-      */
+      /* Die Annahme gehört an den Knopf, nicht nur in die Notiz (Daniel, 11.09.2026): sonst sagte er bloß „26 Folgen geprüft“. */
       const gemessen = new Set([ersteFolge.folge.nummer, letzteFolge.folge.nummer])
       DURCHLAUF.angenommen = {
         gemessen: [...gemessen],
@@ -4102,10 +3775,10 @@ async function durchlaufStarten() {
       akNetflixRandUneinheitlich(DURCHLAUF, reihe, DURCHLAUF.selbst && selbstAn, ersteFolge, letzteFolge)
     }
   }
-  DURCHLAUF.randprobe = null
-  DURCHLAUF.randErgebnis = null
+}
 
-  /* Alles auf einmal, statt verstreut zwischen Netflix' eigenen Meldungen. */
+/** Alles auf einmal ausgeben, statt verstreut zwischen Netflix’ eigenen Meldungen. */
+function protokollAusgeben() {
   if (DURCHLAUF.protokoll?.length) {
     console.groupCollapsed(
       `[Anime-Kalender] ${DURCHLAUF.protokoll.length} Folge(n) geprüft` +
@@ -4115,7 +3788,10 @@ async function durchlaufStarten() {
     console.table(DURCHLAUF.protokoll)
     console.groupEnd()
   }
+}
 
+/** Gibt den Lauf frei, übernimmt, was der Leser währenddessen schickte, und setzt den Durchgang fort. */
+function durchlaufAbschliessen() {
   videoAbdrehen(false)
   DURCHLAUF.laeuft = false
   document.documentElement.classList.remove('ak-durchgang')
@@ -4127,15 +3803,12 @@ async function durchlaufStarten() {
     nachrichtEmpfangen({ source: window, data: liste })
   }
   durchlaufKnopfZeigen()
-  /*
-    **Und weiter zum nächsten Auftrag — das ist der Unterschied zwischen
-    „geht mit" und „läuft allein".**
+  selbstFortsetzen()
+  stoerungWarnen()
+}
 
-    Nur nach einem selbsttätigen Durchgang, nur bis zur Obergrenze, und nur
-    wenn nichts schiefgegangen ist: Eine Störung ist ein Grund anzuhalten,
-    kein Grund weiterzumachen (bei `M7…` hilft ohnehin nur, andere Tabs zu
-    schließen).
-  */
+/** Weiter zum nächsten Auftrag: nur nach einem selbsttätigen Durchgang, nur bis zur Obergrenze, nur ohne Störung (eine Störung ist ein Grund anzuhalten). */
+function selbstFortsetzen() {
   if (DURCHLAUF.selbst && selbstAn && akNetflixTitelUeberspringen(DURCHLAUF, selbstUebersprungen, selbstWeiter, bremse, Date.now(), nichtDaTun)) {
     /* Netflix zeigt den Titel nicht: übersprungen, der Durchgang geht weiter. */
   } else if (DURCHLAUF.selbst && selbstAn && (DURCHLAUF.abbruch || DURCHLAUF.stoerung)) {
@@ -4152,12 +3825,11 @@ async function durchlaufStarten() {
       setTimeout(() => void vielleichtSelbstStarten(), 1500)
     } else selbstWeiter()
   }
+}
+
+/** `M7…` meint die Wiedergabe, alles andere den Titel (30.08.2026). */
+function stoerungWarnen() {
   if (DURCHLAUF.stoerung) {
-    /*
-      Dieselbe Trennung wie am Knopf (30.08.2026): `M7…` meint die Wiedergabe,
-      alles andere den Titel. Der Rat „andere Tabs schließen" stand auch hier
-      unter jedem Code und schickte bei E103 in die falsche Richtung.
-    */
     console.warn(
       `[Anime-Kalender] ${DURCHLAUF.titelUebersprungen ? 'Übersprungen' : 'Abgebrochen'} — Netflix meldet ${DURCHLAUF.stoerung}. ` +
         (/^M7/.test(DURCHLAUF.stoerung)
@@ -4217,64 +3889,20 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
     Das Abhaken im lokalen Speicher folgt danach der Reihe nach, weil es liest und schreibt.
   */
   const abhaken = []
-  const meldungen = folgen.map((f) => {
-    /*
-      **Eine Randprobe kann ueber Staffelgrenzen laufen — die Folge weiss, wohin.**
-
-      `befund` ist die Messung *einer* Folge; ihre Staffel gilt nicht fuer alle
-      uebrigen. Bei Dorohedoro (24 Folgen, zwei Staffeln) landeten so 1, 12 und
-      13 in Staffel 1 und der Rest in Staffel 2 — die Reihenfolge, in der der
-      Player sie gemeldet hat, nicht die des Anbieters (31.08.2026). Seit 4.9.0
-      traegt jede Folge ihre eigene Staffel; die schlaegt beide Rueckfaelle.
-    */
-    /* Aus der Zuordnung der Folge, nicht aus der Ladereihenfolge — siehe staffelFuerFolge(). */
-    const staffelRoh = staffelFuerFolge(reihe, f)
-    /* Eine Nummer, die in diese Staffel nicht passt, geht nicht als solche raus. */
-    const staffelDerFolge = staffelGeprueft(reihe, f.nummer, staffelRoh)
-    const ziel = meldeZiel(reihe, f)
-    return {
-      f,
-      staffelDerFolge,
-      daten: {
-        plattform: 'netflix',
-        url: `https://www.netflix.com/title/${reihe}`,
-        sprachen: befund.echte.map((x) => `${x.code}|${x.name}`),
-        ...beobachtung(true, befund.deutsch, !gemessen.has(Number(f.nummer))),
-        titel: stand.reihe && String(stand.reihe) === String(reihe) ? (stand.serientitel ?? null) : null,
-        folge: f.videoId,
-        folge_nr: f.nummer,
-        staffel: ziel.staffel,
-        titelId: ziel.titelId,
-        staffeln: stand.reihe && String(stand.reihe) === String(reihe) ? ohneKennungen(stand.staffeln) : null,
-        serientitel: stand.reihe && String(stand.reihe) === String(reihe) ? (stand.serientitel ?? null) : null,
-        notiz:
-          /*
-            **Die Notiz nennt die Annahme im Klartext; maschinenlesbar ist `art`.**
-
-            Die Notiz reicht der Worker unverändert bis in
-            `dub-confirmed.yaml` durch, und dort muss stehen, dass hier
-            zwei Folgen gemessen und der Rest angenommen wurde. Sonst sieht
-            eine Annahme später aus wie eine Messung.
-          */
-          akNetflixRandNotiz(folgen, bisNummer, f, DURCHLAUF.staffelLabel, gemessen.has(Number(f.nummer))),
-        /* Auch eine abgeleitete Folge bringt ihren Titel und ihre Felder mit — für die Zuordnung. */
-        rohfolgen: [
-          {
-            gti: f.videoId != null ? String(f.videoId) : null,
-            nummer: f.nummer ?? null,
-            titel: f.titel ?? null,
-            ...akNetflixRohStaffel(ziel, akNetflixMenue(letztesMenue, reihe), DURCHLAUF.staffelLabel, f.seasonId),
-            /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-            ...beobachtung(true, befund.deutsch, !gemessen.has(Number(f.nummer))),
-            roh: {
-              liste: f.felder ?? null,
-              angenommen: !gemessen.has(Number(f.nummer)),
-            },
-          },
-        ],
-      },
-    }
-  })
+  const welt = {
+    reihe,
+    stand,
+    letztesMenue,
+    durchlauf: DURCHLAUF,
+    frischGemeldet: frischGemeldetNetflix,
+    staffelFuerFolge,
+    staffelGeprueft,
+    meldeZiel,
+    beobachtung,
+    ohneKennungen,
+    meldungenMerken,
+  }
+  const meldungen = folgen.map((f) => akNetflixRandMeldung(f, { folgen, befund, bisNummer, gemessen, welt }))
   const stapel = []
   for (let i = 0; i < meldungen.length; i += MELDE_STAPEL) stapel.push(meldungen.slice(i, i + MELDE_STAPEL))
   for (const teil of stapel) {
@@ -4292,27 +3920,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
       teil.forEach(({ f, staffelDerFolge }, i) => {
         if (!ergebnisse[i]?.ok) return
         gemeldet++
-        DURCHLAUF.gemeldet.add(f.videoId)
-        frischGemeldetNetflix.add(String(reihe))
-        /* Abgeleitet zählt wie gemessen — mit demselben Datum. */
-        meldungenMerken(reihe, [
-          {
-            nummer: f.nummer,
-            staffel: staffelDerFolge,
-            staffelBekannt: staffelDerFolge != null,
-            folge: f.videoId,
-            am: new Date().toISOString(),
-          },
-        ])
-        /*
-          **Auch die Abhakliste bekommt es mit.**
-
-          Sie speist die Bereiche im Dialog. Ohne diesen Eintrag stand dort
-          nach einer Randprobe über 61 Folgen weiter „gemeldet: E1-2, E61 |
-          offen: E3-60" — die Meldungen waren raus, nur wusste die Anzeige
-          nichts davon.
-        */
-        abhaken.push([staffelDerFolge, f.nummer])
+        akNetflixRandVerbuchen({ f, staffelDerFolge }, abhaken, welt)
       })
     } catch {
       /* Ein verlorener Stapel hält die übrigen nicht auf. */
@@ -4348,82 +3956,9 @@ async function durchlaufMelden(folge, echte, deutsch) {
     const antwort = await fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-      body: JSON.stringify({
-        plattform: 'netflix',
-        url: `https://www.netflix.com/title/${gemeinteReihe()}`,
-        sprachen: echte.map((s) => `${s.code}|${s.name}`),
-        ...beobachtung(true, deutsch),
-        /*
-          **Der Player kennt bei einem Film keinen Serientitel.**
-
-          Die erste Film-Meldung kam mit `titel: null` an (Gintama, 30.08.2026).
-          Zugeordnet wird zwar über die Adresse, aber ein Eintrag ohne Namen ist
-          im Briefkasten nicht nachzusehen — und genau das war am 26.08. schon
-          einmal der Grund, warum eine Meldung als verloren galt.
-
-          Der Name steht im Auftrag, den die Prüfliste mitbringt.
-        */
-        titel: (stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? stand.serientitel : null) ?? folge.titel ?? null,
-        folge: folge.videoId,
-        /*
-          **Ein Film hat keine Folge 1** — dieselbe Regel wie bei Amazon
-          (22.08.2026: „filme in der liste werden als 1e01 gemeldet, obwohl es
-          filme und keine serien sind"). Die Nummer entstünde hier nur, weil der
-          Durchlauf intern bei eins zählt.
-        */
-        folge_nr: folge.film ? null : folge.nummer,
-        /*
-          Der Player nennt die Staffel manchmal erst nach der ersten Folge —
-          dann gilt, was die Liste vorher schon gezeigt hat. Ohne das trug die
-          Meldung zu Folge 1 kein Feld, und die Pipeline schlug sie der
-          falschen Staffel zu.
-        */
-        staffel: meldeZiel(gemeinteReihe(), folge).staffel,
-        titelId: meldeZiel(gemeinteReihe(), folge).titelId,
-        staffeln: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? ohneKennungen(stand.staffeln) : null,
-        serientitel: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? (stand.serientitel ?? null) : null,
-        notiz:
-          `Durchlauf: Folge ${folge.nummer}${folge.titel ? `: ${folge.titel}` : ''}` +
-          (DURCHLAUF.staffelLabel ? ` — Netflix: ${DURCHLAUF.staffelLabel}` : ''),
-        /*
-          **Die Rohfolge — sammeln und zuordnen sind getrennt.**
-
-          Daniel am 01.09.2026: „einfach alles melden was da ist … anbieter
-          zuordnung nicht vertrauen, sondern einzeln episoden korrekt aus
-          gesammeltem zustand rauspicken und korrekt zuordnen, auch wenn
-          anbieter zB folge 13 als staffel 2000 bezeichnet."
-
-          Prime geht diesen Weg seit dem 28.08.2026: Die Meldung trägt neben
-          dem Urteil die **rohen** Angaben der Seite, und `fetch-rohfolgen.ts`
-          legt sie über TMDBs Folgentitel und Erstausstrahlungsdaten auf unsere
-          Zählung. Netflix ging ihn nicht — und genau daran hingen am 01.09.2026
-          drei Fälle an einem Tag (Kakegurui, Dorohedoro, Loser Ranger).
-
-          Was hier mitgeht, ist alles, was der Leser gesehen hat, **unverändert**:
-          Nummer und Staffel so, wie Netflix sie nennt, dazu Titel und Kennung.
-          Ob die Staffelnummer stimmt, entscheidet nicht der Sammler.
-        */
-        rohfolgen: [
-          {
-            gti: folge.videoId != null ? String(folge.videoId) : null,
-            nummer: folge.nummer ?? null,
-            titel: folge.titel ?? null,
-            sprachen: echte.map((x) => `${x.code}|${x.name}`),
-            ...akNetflixRohStaffel(meldeZiel(gemeinteReihe(), folge), akNetflixMenue(letztesMenue, gemeinteReihe()), DURCHLAUF.staffelLabel, folge.seasonId),
-            /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-            ...beobachtung(true, deutsch),
-            /*
-              **Alles, was die Folge über sich sagt**. Aus der Folgenliste und —
-              wenn der Player gerade diese Folge zeigt — aus dem Player.
-            */
-            roh: {
-              liste: folge.felder ?? null,
-              player: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) && String(stand.folge ?? '') === String(folge.videoId) ? stand.folgeRoh : null,
-              reihe: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? (stand.reiheRoh ?? null) : null,
-            },
-          },
-        ],
-      }),
+      body: JSON.stringify(
+        akNetflixDurchlaufDaten(folge, echte, deutsch, { reihe: gemeinteReihe(), stand, letztesMenue, durchlauf: DURCHLAUF, meldeZiel, beobachtung, ohneKennungen }),
+      ),
     })
     if (!antwort.ok) return globalThis.AK_TAGESLIMIT?.fehlgeschlagen(DURCHLAUF) ?? false
     await merkeErledigt(gemeinteReihe(), staffelDerFolge, folge.nummer)
@@ -4490,22 +4025,22 @@ function folgenFuerFilmErgaenzen() {
   }
 }
 
+/*
+  **Der Durchlauf über die ganze Reihe ist richtig, nicht zu viel.**
+  Eine Fassung vorher hatte ich ihn auf einer geerbten Seite gesperrt: „Blauer
+  Himmel in der Ferne!" sei eine Folge, die Reihe habe 54, das wären
+  dreiundfünfzig Meldungen zu viel. Daniel hat widersprochen, und er hat
+  recht (30.08.2026): „alle melden würde info zu dieser einen speziellen
+  episode und allen anderen geben, sonst fragst du mich einzeln nach den 54
+  folgen."
+
+  Jede Folge einzeln zu lesen ist genau der Zweck — es beantwortet die Frage
+  für den gemeinten Titel **und** für alle übrigen in einem Durchgang. Der
+  Fehler saß nie hier, sondern im Zuschnitt des Auftrags.
+*/
 function durchlaufKnopfZeigen() {
   folgenFuerFilmErgaenzen()
   if (akNetflixLeisteOhneListe(DURCHLAUF, imPlayer() || alleStaffelnAnsicht())) return
-  /*
-    **Der Durchlauf über die ganze Reihe ist richtig, nicht zu viel.**
-    Eine Fassung vorher hatte ich ihn auf einer geerbten Seite gesperrt: „Blauer
-    Himmel in der Ferne!" sei eine Folge, die Reihe habe 54, das wären
-    dreiundfünfzig Meldungen zu viel. Daniel hat widersprochen, und er hat
-    recht (30.08.2026): „alle melden würde info zu dieser einen speziellen
-    episode und allen anderen geben, sonst fragst du mich einzeln nach den 54
-    folgen."
-
-    Jede Folge einzeln zu lesen ist genau der Zweck — es beantwortet die Frage
-    für den gemeinten Titel **und** für alle übrigen in einem Durchgang. Der
-    Fehler saß nie hier, sondern im Zuschnitt des Auftrags.
-  */
   /*
     **Während eines Durchlaufs bleibt der Knopf sichtbar — auch im Player.**
 
@@ -4517,45 +4052,10 @@ function durchlaufKnopfZeigen() {
     Ein Notausgang, den man nicht sieht, ist keiner.
   */
   if ((imPlayer() && !DURCHLAUF.laeuft) || !DURCHLAUF.folgen.length) {
-    if (DURCHLAUF.leiste) {
-      DURCHLAUF.leiste.remove()
-      DURCHLAUF.leiste = null
-      DURCHLAUF.knopf = null
-      DURCHLAUF.grenzKnopf = null
-      DURCHLAUF.nochmalKnopf = null
-      DURCHLAUF.grenzeMeldenKnopf = null
-      /*
-        **Auch das Grenzfeld — sonst überlebt die Referenz ihr Element.**
-
-        Daniel am 31.08.2026 an „Black Clover": Der Durchlauf endete
-        uneinheitlich, das Feld „dt. bis Flg. ?" erschien, er öffnete einzelne
-        Folgen zum Nachprüfen — und im Player räumt diese Stelle die Leiste ab.
-        Zurück auf der Titelseite baute sie sich neu auf, das Feld aber nicht:
-        `DURCHLAUF.grenzFeld` war noch gesetzt, also hielt der Aufbau es für
-        vorhanden. Es hing nur längst in keinem Dokument mehr.
-
-        Sein Befund: „ich hab einzeln episoden geprüft, herausgefunden es geht
-        bis 155 deutsch, wollte melden, aber das input ist weg."
-      */
-      DURCHLAUF.grenzFeld = null
-    }
-    schutzflaecheZeigen(false)
+    durchlaufLeisteAbraeumen()
     return
   }
-  /*
-    **Die Leiste gehört in den Kasten dieser Seite** (22.09.2026). Der Kasten entsteht je Adresse
-    neu (`akBox(…, location.pathname)`); nach dem selbsttätigen Sprung zu Haikyu!! hing die Leiste
-    noch am Kasten der vorigen Seite. Weil `DURCHLAUF.knopf` gesetzt blieb, wurde sie nicht neu
-    gebaut — der Lauf meldete, ohne dass ein Knopf zu sehen war (Daniel mit Bericht).
-  */
-  if (DURCHLAUF.leiste) {
-    const ziel = netflixKasten().querySelector('.ak-z-melden')
-    if (ziel && DURCHLAUF.leiste.parentElement !== ziel) {
-      ziel.appendChild(DURCHLAUF.leiste)
-      /* Die Debug-Zeile (Bericht, Ruhemodus) entsteht sonst nur beim ersten Bau — sie zieht mit (22.09.2026). */
-      netflixDebugZeile(netflixKasten())
-    }
-  }
+  durchlaufLeisteUmhaengen()
   if (!DURCHLAUF.knopf) durchlaufKnopfBauen()
   /**
    * **Der Knopf zeigt, was noch fehlt — nicht, was es insgesamt gibt.**
@@ -4581,76 +4081,15 @@ function durchlaufKnopfZeigen() {
   if (DURCHLAUF.nochmalKnopf) DURCHLAUF.nochmalKnopf.hidden = DURCHLAUF.laeuft
   if (globalThis.AK_GEMELDET?.zeigen(DURCHLAUF, gemeinteReihe())) return
   if (!DURCHLAUF.laeuft && DURCHLAUF.stoerung) {
-    /*
-      **Nicht jede Störung heißt „zu viele Tabs".**
-
-      Der Rat stand unter jedem Code. Bei „Pokémon: Blauer Himmel in der Ferne!"
-      führte der Durchlauf auf eine Seite mit **E103** — „Dieser Titel steht
-      nicht zum Streaming zur Verfügung" —, und der Knopf riet, andere Tabs zu
-      schließen. Das schickt in die
-      falsche Richtung: Kein geschlossener Tab macht einen Titel verfügbar.
-
-      Netflix' Codes trennen die Fälle sauber: `M7…` meint die Wiedergabe selbst
-      (zu viele Streams, Netzwerk), `E1…`, `UI…` und `NSES-…` meinen den Titel.
-    */
-    const wiedergabe = /^M7/.test(DURCHLAUF.stoerung)
-    DURCHLAUF.knopf.textContent = wiedergabe
-      ? `⚠ ${DURCHLAUF.stoerung} — andere Tabs schließen`
-      : `⚠ ${DURCHLAUF.stoerung} — hier nicht abrufbar`
-    DURCHLAUF.knopf.title = wiedergabe
-      ? 'Netflix erlaubt nur eine laufende Wiedergabe. Andere Netflix-Tabs schließen, dann hier klicken.'
-      : 'Netflix gibt den Titel nicht wieder — nicht im Angebot, nicht in dieser Region oder ' +
-        'noch nicht erschienen. In der Prüfliste über „nichts da?" abhaken, wenn die Suche ihn auch nicht findet.'
-    DURCHLAUF.knopf.disabled = false
-    DURCHLAUF.knopf.classList.remove('ak-fertig')
+    durchlaufStoerungZeigen()
     return
   }
   if (DURCHLAUF.laeuft || DURCHLAUF.mehrfach) {
-    /*
-      **Abbrechen lohnt erst ab drei Folgen.**
-
-      Daniel am 26.08.2026: „nach den 2 getesteten folgen bleibt der button
-      klickbar, bis nach mehreren sekunden der button zu „61 folgen geprüft"
-      wird. mach ihn direkt unklickbar (nicht abbrechbar), macht eh nur sinn
-      bei mehr als 2 folgen prüfung."
-
-      Bei zwei Folgen ist der Lauf vorbei, bevor jemand den Knopf trifft — ein
-      klickbarer Abbruch verspricht dann etwas, das er nicht mehr einlösen kann.
-    */
-    const lohntAbbruch = DURCHLAUF.gesamt > 2 || Boolean(DURCHLAUF.mehrfach)
-    /* Über alle Staffeln gezählt, wenn „Alle Staffeln" läuft (24.09.2026). */
-    const m = DURCHLAUF.mehrfach
-    /* Zwischen zwei Staffeln steckt der letzte Lauf schon in `m` — nicht doppelt zählen. */
-    const imLauf = DURCHLAUF.laeuft
-    const fertig = (m?.fertig ?? 0) + (imLauf || !m ? DURCHLAUF.fertig : 0)
-    const gesamt = m ? m.gesamt + (imLauf ? Math.max(0, DURCHLAUF.gesamt - 2) : 0) : DURCHLAUF.gesamt
-    const zahl = (selbstAn && akNetflixKnopfZahl(taktTun.fortschritt())) || `${fertig}/${gesamt}`
-    DURCHLAUF.knopf.textContent = lohntAbbruch ? `⏹ ${zahl} — abbrechen` : `${zahl} — läuft`
-    DURCHLAUF.knopf.title = lohntAbbruch
-      ? 'Läuft — jede Folge wird kurz geöffnet und wieder verlassen. Escape bricht ab.'
-      : 'Läuft — gleich fertig.'
-    DURCHLAUF.knopf.disabled = !lohntAbbruch
-    DURCHLAUF.knopf.classList.remove('ak-fertig')
+    durchlaufLaeuftZeigen()
     return
   }
-  /*
-    **In „Alle Folgen anzeigen" spricht der Knopf für alle Staffeln** (Daniel, 24.09.2026, mit
-    Bild: „befindet man sich auf alle folgen anzeigen muss das button label was anderes zeigen … das
-    0/2 passt nicht, eigentlich müsste er die 2 durch 2*(anzahl staffeln - (bereits gemeldete
-    staffeln)) ersetzen. und entsprechend alle durchgehen und melden"). Er zeigte die Staffel,
-    deren Titel am häufigsten sichtbar war — in dieser Ansicht sind es alle.
-  */
   if (alleStaffelnAnsicht()) {
-    const offen = offeneGruppen().length
-    const fertig = globalThis.akAlleStaffelnFertig(folgenJeStaffel(DURCHLAUF.alleFolgen ?? []), MELDUNGEN.get(String(gemeinteReihe()))?.jeFolge, DURCHLAUF.gemeldet)
-    DURCHLAUF.knopf.textContent = offen
-      ? `Alle Staffeln · ▶ ${offen * 2} Folgen prüfen (${offen} von ${fertig.gruppen} Staffeln offen)`
-      : fertig.text
-    DURCHLAUF.knopf.title = offen
-      ? 'Prüft je offene Staffel die erste und die letzte Folge und meldet den Rest mit demselben Befund.'
-      : fertig.title
-    DURCHLAUF.knopf.disabled = !offen
-    DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
+    alleStaffelnKnopfZeigen()
     return
   }
   /*
@@ -4659,37 +4098,167 @@ function durchlaufKnopfZeigen() {
   const staffelKand = staffelnDerGruppe(gemeinteReihe(), DURCHLAUF.folgen ?? [])
   const staffelVorn = DURCHLAUF.folgen?.length ? (staffelKand.length === 1 ? `S${staffelKand[0]} · ` : 'S? · ') : ''
   if (!offen) {
-    const ang =
-      DURCHLAUF.angenommen?.reihe === String(gemeinteReihe()) &&
-      (DURCHLAUF.angenommen.seasonId ?? '') === String(DURCHLAUF.folgen?.[0]?.seasonId ?? '')
-        ? DURCHLAUF.angenommen
-        : null
-    /*
-      **„angenommen" sagte nicht, was mit den Folgen passiert ist.**
-
-      Daniel am 15.09.2026 an FGO Babylonia, mit Bild: „✓ E1 + E22 deutsch ·
-      E2-21 angenommen — warum angenommen? ist damit gemeint, e1 + 22 wurden
-      erfolgreich gemeldet und e2-21 sind davon abgeleitet und alle als de
-      markiert?" Genau das: zwei geprüft, der Rest mit demselben Befund
-      gemeldet. Der Knopf sagt es jetzt so.
-    */
-    DURCHLAUF.knopf.textContent = staffelVorn + (ang?.rest.length
-      ? `✓ E${ang.gemessen.join(' + E')} geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
-        `E${alsBereiche(ang.rest).join(', ')} ebenfalls ${ang.deutsch ? 'als deutsch' : 'ohne Deutsch'} gemeldet`
-      : `✓ ${DURCHLAUF.folgen.length} Folgen geprüft`)
-    DURCHLAUF.knopf.title =
-      (ang?.rest.length
-        ? 'Die Folgen dazwischen wurden nicht einzeln geöffnet, sondern mit dem Befund der beiden geprüften gemeldet. Die Notiz der Meldung vermerkt das.\n'
-        : '') +
-      'Alles gemeldet. Neue Folgen tauchen hier wieder auf.\nRechtsklick: Stand verwerfen und erneut prüfen.'
-    /* Abgeschaltet wäre auch der Rechtsklick tot — also nur still, nicht taub. */
-    DURCHLAUF.knopf.disabled = false
-    DURCHLAUF.knopf.classList.add('ak-fertig')
+    durchlaufFertigZeigen(staffelVorn)
     return
   }
   DURCHLAUF.knopf.disabled = false
   DURCHLAUF.knopf.classList.remove('ak-fertig')
-  /* Der Knopf nennt, was ein Klick wirklich tut — nicht, was insgesamt offen ist. */
+  durchlaufSchalterVerbergen()
+  durchlaufGrenzeZeigen()
+  durchlaufOffenZeigen(offen, staffelVorn)
+}
+
+/*
+  **Die Leiste gehört in den Kasten dieser Seite** (22.09.2026). Der Kasten entsteht je Adresse
+  neu (`akBox(…, location.pathname)`); nach dem selbsttätigen Sprung zu Haikyu!! hing die Leiste
+  noch am Kasten der vorigen Seite. Weil `DURCHLAUF.knopf` gesetzt blieb, wurde sie nicht neu
+  gebaut — der Lauf meldete, ohne dass ein Knopf zu sehen war (Daniel mit Bericht).
+*/
+function durchlaufLeisteUmhaengen() {
+  if (DURCHLAUF.leiste) {
+    const ziel = netflixKasten().querySelector('.ak-z-melden')
+    if (ziel && DURCHLAUF.leiste.parentElement !== ziel) {
+      ziel.appendChild(DURCHLAUF.leiste)
+      /* Die Debug-Zeile (Bericht, Ruhemodus) entsteht sonst nur beim ersten Bau — sie zieht mit (22.09.2026). */
+      netflixDebugZeile(netflixKasten())
+    }
+  }
+}
+
+/** Räumt die Leiste des Durchlaufs ab (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufLeisteAbraeumen() {
+  if (DURCHLAUF.leiste) {
+    DURCHLAUF.leiste.remove()
+    DURCHLAUF.leiste = null
+    DURCHLAUF.knopf = null
+    DURCHLAUF.grenzKnopf = null
+    DURCHLAUF.nochmalKnopf = null
+    DURCHLAUF.grenzeMeldenKnopf = null
+    /*
+      **Auch das Grenzfeld — sonst überlebt die Referenz ihr Element.**
+
+      Daniel am 31.08.2026 an „Black Clover": Der Durchlauf endete
+      uneinheitlich, das Feld „dt. bis Flg. ?" erschien, er öffnete einzelne
+      Folgen zum Nachprüfen — und im Player räumt diese Stelle die Leiste ab.
+      Zurück auf der Titelseite baute sie sich neu auf, das Feld aber nicht:
+      `DURCHLAUF.grenzFeld` war noch gesetzt, also hielt der Aufbau es für
+      vorhanden. Es hing nur längst in keinem Dokument mehr.
+
+      Sein Befund: „ich hab einzeln episoden geprüft, herausgefunden es geht
+      bis 155 deutsch, wollte melden, aber das input ist weg."
+    */
+    DURCHLAUF.grenzFeld = null
+  }
+    schutzflaecheZeigen(false)
+}
+
+/** Beschriftet den Knopf nach einer Störung des Durchlaufs (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufStoerungZeigen() {
+  /*
+    **Nicht jede Störung heißt „zu viele Tabs".**
+
+    Der Rat stand unter jedem Code. Bei „Pokémon: Blauer Himmel in der Ferne!"
+    führte der Durchlauf auf eine Seite mit **E103** — „Dieser Titel steht
+    nicht zum Streaming zur Verfügung" —, und der Knopf riet, andere Tabs zu
+    schließen. Das schickt in die
+    falsche Richtung: Kein geschlossener Tab macht einen Titel verfügbar.
+
+    Netflix' Codes trennen die Fälle sauber: `M7…` meint die Wiedergabe selbst
+    (zu viele Streams, Netzwerk), `E1…`, `UI…` und `NSES-…` meinen den Titel.
+  */
+  const wiedergabe = /^M7/.test(DURCHLAUF.stoerung)
+  DURCHLAUF.knopf.textContent = wiedergabe
+    ? `⚠ ${DURCHLAUF.stoerung} — andere Tabs schließen`
+    : `⚠ ${DURCHLAUF.stoerung} — hier nicht abrufbar`
+  DURCHLAUF.knopf.title = wiedergabe
+    ? 'Netflix erlaubt nur eine laufende Wiedergabe. Andere Netflix-Tabs schließen, dann hier klicken.'
+    : 'Netflix gibt den Titel nicht wieder — nicht im Angebot, nicht in dieser Region oder ' +
+      'noch nicht erschienen. In der Prüfliste über „nichts da?" abhaken, wenn die Suche ihn auch nicht findet.'
+  DURCHLAUF.knopf.disabled = false
+  DURCHLAUF.knopf.classList.remove('ak-fertig')
+}
+
+/** Beschriftet den Knopf, solange der Durchlauf läuft (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufLaeuftZeigen() {
+  /*
+    **Abbrechen lohnt erst ab drei Folgen.**
+
+    Daniel am 26.08.2026: „nach den 2 getesteten folgen bleibt der button
+    klickbar, bis nach mehreren sekunden der button zu „61 folgen geprüft"
+    wird. mach ihn direkt unklickbar (nicht abbrechbar), macht eh nur sinn
+    bei mehr als 2 folgen prüfung."
+
+    Bei zwei Folgen ist der Lauf vorbei, bevor jemand den Knopf trifft — ein
+    klickbarer Abbruch verspricht dann etwas, das er nicht mehr einlösen kann.
+  */
+  const lohntAbbruch = DURCHLAUF.gesamt > 2 || Boolean(DURCHLAUF.mehrfach)
+  /* Über alle Staffeln gezählt, wenn „Alle Staffeln" läuft (24.09.2026). */
+  const m = DURCHLAUF.mehrfach
+  /* Zwischen zwei Staffeln steckt der letzte Lauf schon in `m` — nicht doppelt zählen. */
+  const imLauf = DURCHLAUF.laeuft
+  const fertig = (m?.fertig ?? 0) + (imLauf || !m ? DURCHLAUF.fertig : 0)
+  const gesamt = m ? m.gesamt + (imLauf ? Math.max(0, DURCHLAUF.gesamt - 2) : 0) : DURCHLAUF.gesamt
+  const zahl = (selbstAn && akNetflixKnopfZahl(taktTun.fortschritt())) || `${fertig}/${gesamt}`
+  DURCHLAUF.knopf.textContent = lohntAbbruch ? `⏹ ${zahl} — abbrechen` : `${zahl} — läuft`
+  DURCHLAUF.knopf.title = lohntAbbruch
+    ? 'Läuft — jede Folge wird kurz geöffnet und wieder verlassen. Escape bricht ab.'
+    : 'Läuft — gleich fertig.'
+  DURCHLAUF.knopf.disabled = !lohntAbbruch
+  DURCHLAUF.knopf.classList.remove('ak-fertig')
+}
+
+/*
+  **In „Alle Folgen anzeigen" spricht der Knopf für alle Staffeln** (Daniel, 24.09.2026, mit
+  Bild: „befindet man sich auf alle folgen anzeigen muss das button label was anderes zeigen … das
+  0/2 passt nicht, eigentlich müsste er die 2 durch 2*(anzahl staffeln - (bereits gemeldete
+  staffeln)) ersetzen. und entsprechend alle durchgehen und melden"). Er zeigte die Staffel,
+  deren Titel am häufigsten sichtbar war — in dieser Ansicht sind es alle.
+*/
+function alleStaffelnKnopfZeigen() {
+  const offen = offeneGruppen().length
+  const fertig = globalThis.akAlleStaffelnFertig(folgenJeStaffel(DURCHLAUF.alleFolgen ?? []), MELDUNGEN.get(String(gemeinteReihe()))?.jeFolge, DURCHLAUF.gemeldet)
+  DURCHLAUF.knopf.textContent = offen
+    ? `Alle Staffeln · ▶ ${offen * 2} Folgen prüfen (${offen} von ${fertig.gruppen} Staffeln offen)`
+    : fertig.text
+  DURCHLAUF.knopf.title = offen
+    ? 'Prüft je offene Staffel die erste und die letzte Folge und meldet den Rest mit demselben Befund.'
+    : fertig.title
+  DURCHLAUF.knopf.disabled = !offen
+  DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
+}
+
+/** Der Knopf nach vollständiger Meldung (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufFertigZeigen(staffelVorn) {
+  const ang =
+    DURCHLAUF.angenommen?.reihe === String(gemeinteReihe()) &&
+    (DURCHLAUF.angenommen.seasonId ?? '') === String(DURCHLAUF.folgen?.[0]?.seasonId ?? '')
+      ? DURCHLAUF.angenommen
+      : null
+  /*
+    **„angenommen" sagte nicht, was mit den Folgen passiert ist.**
+
+    Daniel am 15.09.2026 an FGO Babylonia, mit Bild: „✓ E1 + E22 deutsch ·
+    E2-21 angenommen — warum angenommen? ist damit gemeint, e1 + 22 wurden
+    erfolgreich gemeldet und e2-21 sind davon abgeleitet und alle als de
+    markiert?" Genau das: zwei geprüft, der Rest mit demselben Befund
+    gemeldet. Der Knopf sagt es jetzt so.
+  */
+  DURCHLAUF.knopf.textContent = staffelVorn + (ang?.rest.length
+    ? `✓ E${ang.gemessen.join(' + E')} geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
+      `E${alsBereiche(ang.rest).join(', ')} ebenfalls ${ang.deutsch ? 'als deutsch' : 'ohne Deutsch'} gemeldet`
+    : `✓ ${DURCHLAUF.folgen.length} Folgen geprüft`)
+  DURCHLAUF.knopf.title =
+    (ang?.rest.length
+      ? 'Die Folgen dazwischen wurden nicht einzeln geöffnet, sondern mit dem Befund der beiden geprüften gemeldet. Die Notiz der Meldung vermerkt das.\n'
+      : '') +
+    'Alles gemeldet. Neue Folgen tauchen hier wieder auf.\nRechtsklick: Stand verwerfen und erneut prüfen.'
+  /* Abgeschaltet wäre auch der Rechtsklick tot — also nur still, nicht taub. */
+  DURCHLAUF.knopf.disabled = false
+  DURCHLAUF.knopf.classList.add('ak-fertig')
+}
+
+/** Blendet Grenz- und Nochmal-Schalter während eines Laufs aus (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufSchalterVerbergen() {
   /*
     **Während eines Laufs verschwindet der Schalter.**
 
@@ -4700,19 +4269,21 @@ function durchlaufKnopfZeigen() {
   */
   if (DURCHLAUF.grenzKnopf) DURCHLAUF.grenzKnopf.hidden = DURCHLAUF.laeuft
   if (DURCHLAUF.nochmalKnopf) DURCHLAUF.nochmalKnopf.hidden = DURCHLAUF.laeuft
+}
 
-  /*
-    **Uneinheitliche Randprobe: hier entscheidet ein Mensch.**
+/*
+  **Uneinheitliche Randprobe: hier entscheidet ein Mensch.**
 
-    Ist die erste Folge deutsch und die letzte nicht, liegt die Grenze
-    irgendwo dazwischen. Eine Annahme wäre hier eine Behauptung über bis zu
-    sechzig Folgen, gestützt auf zwei — genau das, was dieses Projekt sonst
-    an fremden Quellen bemängelt.
+  Ist die erste Folge deutsch und die letzte nicht, liegt die Grenze
+  irgendwo dazwischen. Eine Annahme wäre hier eine Behauptung über bis zu
+  sechzig Folgen, gestützt auf zwei — genau das, was dieses Projekt sonst
+  an fremden Quellen bemängelt.
 
-    Also wird gefragt: Bis zu welcher Folge ist es deutsch? Daniel prüft das
-    schneller von Hand, als jeder Durchlauf es könnte. Wer lieber messen will,
-    stellt auf „alle" und lässt laufen — beide Wege stehen offen.
-  */
+  Also wird gefragt: Bis zu welcher Folge ist es deutsch? Daniel prüft das
+  schneller von Hand, als jeder Durchlauf es könnte. Wer lieber messen will,
+  stellt auf „alle" und lässt laufen — beide Wege stehen offen.
+*/
+function durchlaufGrenzeZeigen() {
   if (DURCHLAUF.randOffen && !DURCHLAUF.laeuft) {
     /*
       `isConnected` statt eines bloßen Daseins-Tests: Eine Referenz auf ein
@@ -4774,6 +4345,11 @@ function durchlaufKnopfZeigen() {
     if (DURCHLAUF.grenzeMeldenKnopf) DURCHLAUF.grenzeMeldenKnopf.hidden = true
     DURCHLAUF.knopf?.classList.remove('ak-uneinheitlich')
   }
+}
+
+/** Beschriftung und Hinweis des Knopfes bei offenen Folgen (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufOffenZeigen(offen, staffelVorn) {
+  /* Der Knopf nennt, was ein Klick wirklich tut — nicht, was insgesamt offen ist. */
   /* Die offenen Folgen selbst — für die Spanne im Knopftext. */
   let liste = durchlaufOffen()
   /**
@@ -4801,21 +4377,30 @@ function durchlaufKnopfZeigen() {
     war).
   */
   if (auftrag && !auftrag.length) {
-    /*
-      **Die ganze Staffel, mit Herkunft und Datum** (Daniel, 11.09.2026:
-      „extension box muss sagen was bereits für die staffel gemeldet wurde").
-      Die Zeilen kommen aus `zustandZeilen()`, derselben Funktion wie im Dialog.
-    */
-    const geladen = geladeneZustaende() ?? []
-    DURCHLAUF.knopf.textContent = `${staffelVorn}✓ E${alsBereiche(geladen.map((z) => z.n)).join(', ')} erledigt`
-    DURCHLAUF.knopf.title = [
-      ...zustandZeilen(geladen),
-      'Aus dieser Staffel steht nichts mehr auf der Prüfliste.',
-      '„↻ alle" prüft trotzdem jede Folge noch einmal.',
-    ].join('\n')
-    DURCHLAUF.knopf.classList.add('ak-fertig')
+    durchlaufStaffelErledigtZeigen(staffelVorn)
     return
   }
+  durchlaufOffenText(offen, staffelVorn, auftrag, liste)
+  durchlaufOffenTitel(offen, auftrag)
+}
+
+/*
+  **Die ganze Staffel, mit Herkunft und Datum** (Daniel, 11.09.2026:
+  „extension box muss sagen was bereits für die staffel gemeldet wurde").
+  Die Zeilen kommen aus `zustandZeilen()`, derselben Funktion wie im Dialog.
+*/
+function durchlaufStaffelErledigtZeigen(staffelVorn) {
+  const geladen = geladeneZustaende() ?? []
+  DURCHLAUF.knopf.textContent = `${staffelVorn}✓ E${alsBereiche(geladen.map((z) => z.n)).join(', ')} erledigt`
+  DURCHLAUF.knopf.title = [
+    ...zustandZeilen(geladen),
+    'Aus dieser Staffel steht nichts mehr auf der Prüfliste.',
+    '„↻ alle" prüft trotzdem jede Folge noch einmal.',
+  ].join('\n')
+  DURCHLAUF.knopf.classList.add('ak-fertig')
+}
+
+function durchlaufOffenText(offen, staffelVorn, auftrag, liste) {
   /*
     **Wo die Staffel mehrdeutig ist, sagt der Knopf es.**
 
@@ -4865,6 +4450,9 @@ function durchlaufKnopfZeigen() {
         `▶ E${liste[0]?.nummer ?? 1} + E${liste[liste.length - 1]?.nummer ?? offen} prüfen → gilt für ` +
         `E${alsBereiche(liste.map((f) => Number(f.nummer))).join(', ')}`
       : `▶ ${offen} ${offen === 1 ? 'Folge' : 'Folgen'} prüfen`)
+}
+
+function durchlaufOffenTitel(offen, auftrag) {
   const stand =
     offen === DURCHLAUF.folgen.length
       ? `${offen} Folgen sind bekannt. Jede wird kurz geöffnet; das landet in „Weiter ansehen".`
@@ -5095,6 +4683,13 @@ function uebersichtZeigen() {
     }
     return
   }
+  uebersichtKnopfSicherstellen()
+  uebersichtAniSearchZeigen()
+  uebersichtBeschriften()
+}
+
+/** Hängt den Knopf der Prüfliste an, wenn er nicht mehr im Dokument steht (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtKnopfSicherstellen() {
   /*
     **Eine Variable ist kein Beweis, dass das Element noch im Dokument hängt.**
 
@@ -5132,6 +4727,10 @@ function uebersichtZeigen() {
     */
     netflixKasten().querySelector('.ak-such-fuss-mitte')?.appendChild(uebersichtKnopf)
   }
+}
+
+/** Zeigt den aniSearch-Verweis im Fuß des Kastens (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtAniSearchZeigen() {
   /*
     **Und rechts daneben aniSearch** — die Seite, die eine Reihe klärt, wenn
     Netflix sie anders schneidet als wir. Im Prüflisten-Dialog steht der Verweis
@@ -5143,44 +4742,46 @@ function uebersichtZeigen() {
     Reihe im Allgemeinen: `gemeinteReihe()` löst die Netflix-Kennung in unseren
     Eintrag auf, und der trägt die aniSearch-Kennung.
   */
-  {
-    const platz = netflixKasten().querySelector('.ak-such-fuss-rechts')
-    const asId = (() => {
-      try {
-        return offeneTitel[String(gemeinteReihe())]?.asId ?? null
-      } catch {
-        return null
-      }
-    })()
-    const vorhanden = platz?.querySelector('.ak-such-quelle')
-    if (!asId) {
-      vorhanden?.remove()
-    } else if (!vorhanden && platz) {
-      /* Ohne Fuß im Kasten kein Link — vorher ein Absturz, sobald die Liste einen Titel mit aniSearch-Kennung führte (26.09.2026). */
-      const link = document.createElement('a')
-      /*
-        `ak-such-quelle`, nicht `ak-quelle`: Die erste Klasse gehört zum Fuß des
-        Kastens und teilt sich die Breite mit dem Knopf daneben; die zweite ist
-        die Zeile im Prüflisten-Dialog. Mit der falschen nahm aniSearch die
-        ganze Breite ein (10.09.2026, im Bild sichtbar).
-      */
-      link.className = 'ak-such-quelle'
-      link.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
-      /*
-        `_blank`, anders als die Titel-Verweise der Prüfliste: Hier wird gerade
-        gemeldet, und ein Wechsel in dieser Ansicht verlöre den Player samt
-        seiner Tonspurliste.
-      */
-      link.target = '_blank'
-      link.rel = 'noreferrer noopener'
-      link.textContent = 'aniSearch'
-      link.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
-      platz.appendChild(link)
-    } else if (vorhanden && vorhanden.href.indexOf('/' + asId + '/') < 0) {
-      /* Die Reihe hat gewechselt — dann zeigt der alte Verweis auf den falschen Titel. */
-      vorhanden.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
+  const platz = netflixKasten().querySelector('.ak-such-fuss-rechts')
+  const asId = (() => {
+    try {
+      return offeneTitel[String(gemeinteReihe())]?.asId ?? null
+    } catch {
+      return null
     }
+  })()
+  const vorhanden = platz?.querySelector('.ak-such-quelle')
+  if (!asId) {
+    vorhanden?.remove()
+  } else if (!vorhanden && platz) {
+    /* Ohne Fuß im Kasten kein Link — vorher ein Absturz, sobald die Liste einen Titel mit aniSearch-Kennung führte (26.09.2026). */
+    const link = document.createElement('a')
+    /*
+      `ak-such-quelle`, nicht `ak-quelle`: Die erste Klasse gehört zum Fuß des
+      Kastens und teilt sich die Breite mit dem Knopf daneben; die zweite ist
+      die Zeile im Prüflisten-Dialog. Mit der falschen nahm aniSearch die
+      ganze Breite ein (10.09.2026, im Bild sichtbar).
+    */
+    link.className = 'ak-such-quelle'
+    link.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
+    /*
+      `_blank`, anders als die Titel-Verweise der Prüfliste: Hier wird gerade
+      gemeldet, und ein Wechsel in dieser Ansicht verlöre den Player samt
+      seiner Tonspurliste.
+    */
+    link.target = '_blank'
+    link.rel = 'noreferrer noopener'
+    link.textContent = 'aniSearch'
+    link.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
+    platz.appendChild(link)
+  } else if (vorhanden && vorhanden.href.indexOf('/' + asId + '/') < 0) {
+    /* Die Reihe hat gewechselt — dann zeigt der alte Verweis auf den falschen Titel. */
+    vorhanden.href = 'https://www.anisearch.de/anime/' + asId + '/episodes'
   }
+}
+
+/** Zählt, beschriftet und erklärt den Knopf der Prüfliste (aus `uebersichtZeigen` herausgelöst). */
+function uebersichtBeschriften() {
   /**
    * Gezählt wird, was noch aussteht — nicht, was in der Liste steht.
    *
@@ -5267,6 +4868,87 @@ function beiEscape(e) {
   if (e.key === 'Escape') dialogSchliessen()
 }
 
+function dialogEintraege() {
+  /**
+   * Offenes zuerst, Erledigtes ans Ende.
+   *
+   * Daniel am 22.08.2026: „7seeds already checked but still in list." Die Liste
+   * selbst entsteht beim Datenlauf und weiß nichts von Meldungen, die noch im
+   * Briefkasten liegen — bis dahin steht ein abgearbeiteter Titel weiter drin.
+   * Er soll dann wenigstens nicht mehr obenauf liegen.
+   */
+  return Object.entries(offeneTitel).sort((a, b) => {
+    const rang = ([id, e]) => Number(fertig(id, e)) * 2 + Number(selbstUebersprungen.zurueckgestellt(id))
+    const d = rang(a) - rang(b)
+    return d || a[1].titel.localeCompare(b[1].titel, 'de')
+  })
+}
+
+function dialogDurchgangKnopf() {
+  /**
+   * Erledigtes ist standardmäßig weg.
+   *
+   * Es blieb sichtbar, damit erkennbar ist, was schon durch ist — bei elf
+   * abgehakten Zeilen und null offenen ist das aber nur noch Ballast (Daniel,
+   * 22.08.2026: „warum sehe ich diese 11 noch in der liste ausgegraut?").
+   * Wer nachsehen will, klappt sie auf.
+   */
+  /*
+    **Der Knopf für den Durchgang über alle offenen Titel.**
+
+    Er steht hier und nicht am Titel: Er gilt für alle Aufträge, nicht für einen.
+    Jede geprüfte Folge ist bei Netflix eine echte Wiedergabesitzung und landet in
+    „Weiter ansehen" (Weg freigegeben am 01.09.2026). Bis zum 21.09.2026 war es ein
+    Schalter, der an blieb — siehe `laufStarten()`.
+  */
+  const selbst = document.createElement('button')
+  selbst.className = 'ak-umschalter' + (selbstAn ? ' ak-selbst-an' : '')
+  selbst.textContent = selbstAn ? '⏹ Durchgang beenden' : '▶ alle durchgehen'
+  selbst.title = selbstAn
+    ? 'Beendet den laufenden Durchgang. Escape bricht die gerade laufende Prüfung ab.'
+    : 'Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und ' +
+      'landet in „Weiter ansehen". Endet von selbst, wenn nichts mehr offen ist.'
+  akKlick(selbst, () => selbstKlick(selbst))
+  return selbst
+}
+
+function dialogKopf(kasten, eintraege, nochOffen, zurueck, selbst) {
+  /*
+    Kopf in zwei Zeilen samt Ansicht der Zurückgestellten (`netflix-liste-ansicht.js`). Wiedervorlage bleibt nur Farbe
+    (blauer Streifen, 4.20.49); Zurückgestellte zählen nicht als gemeldet.
+  */
+  return akNetflixListeAnsicht.kopf({
+    kasten,
+    titel: akNetflixKopfText(nochOffen),
+    selbst,
+    zurueck: akNetflixListeAnsicht.zeilen(eintraege, selbstUebersprungen.zurueckInfo),
+    gemeldet: eintraege.length - nochOffen - zurueck,
+    uebernahme: naechsteUebernahme,
+    zu: dialogSchliessen,
+    klick: akKlick,
+    geoeffnet: (id) => void speicherSchreiben({ zuletztGeoeffnet: { id, zeit: Date.now(), tab: meinTab } }),
+  })
+}
+
+function dialogZeilenAbh() {
+  return {
+    klick: akKlick,
+    schreiben: speicherSchreiben,
+    tab: meinTab,
+    staffelnVon,
+    kuerzelErledigt,
+    folgeZustand,
+    zustandZeilen,
+    alsBereiche,
+    titelIdFuer,
+    staffelWegMelden,
+    totMelden,
+    totGilt,
+    fertig,
+    zurueckgestellt: (id) => selbstUebersprungen.zurueckgestellt(id),
+  }
+}
+
 /**
  * Die Liste der offenen Titel, zum Durchklicken.
  *
@@ -5306,62 +4988,13 @@ async function dialogOeffnen() {
   kasten.className = 'ak-kasten'
   dialog.appendChild(kasten)
 
-  /**
-   * Offenes zuerst, Erledigtes ans Ende.
-   *
-   * Daniel am 22.08.2026: „7seeds already checked but still in list." Die Liste
-   * selbst entsteht beim Datenlauf und weiß nichts von Meldungen, die noch im
-   * Briefkasten liegen — bis dahin steht ein abgearbeiteter Titel weiter drin.
-   * Er soll dann wenigstens nicht mehr obenauf liegen.
-   */
-  const eintraege = Object.entries(offeneTitel).sort((a, b) => {
-    const rang = ([id, e]) => Number(fertig(id, e)) * 2 + Number(selbstUebersprungen.zurueckgestellt(id))
-    const d = rang(a) - rang(b)
-    return d || a[1].titel.localeCompare(b[1].titel, 'de')
-  })
+  const eintraege = dialogEintraege()
   /* Dieselbe Zahl wie am Knopf — aus derselben Funktion, nicht nachgerechnet. */
   const [nochOffen, zurueck] = [offeneTitelZahl(), selbstUebersprungen.zurueckZahl()]
 
-  /**
-   * Erledigtes ist standardmäßig weg.
-   *
-   * Es blieb sichtbar, damit erkennbar ist, was schon durch ist — bei elf
-   * abgehakten Zeilen und null offenen ist das aber nur noch Ballast (Daniel,
-   * 22.08.2026: „warum sehe ich diese 11 noch in der liste ausgegraut?").
-   * Wer nachsehen will, klappt sie auf.
-   */
-  /*
-    **Der Knopf für den Durchgang über alle offenen Titel.**
+  const selbst = dialogDurchgangKnopf()
 
-    Er steht hier und nicht am Titel: Er gilt für alle Aufträge, nicht für einen.
-    Jede geprüfte Folge ist bei Netflix eine echte Wiedergabesitzung und landet in
-    „Weiter ansehen" (Weg freigegeben am 01.09.2026). Bis zum 21.09.2026 war es ein
-    Schalter, der an blieb — siehe `laufStarten()`.
-  */
-  const selbst = document.createElement('button')
-  selbst.className = 'ak-umschalter' + (selbstAn ? ' ak-selbst-an' : '')
-  selbst.textContent = selbstAn ? '⏹ Durchgang beenden' : '▶ alle durchgehen'
-  selbst.title = selbstAn
-    ? 'Beendet den laufenden Durchgang. Escape bricht die gerade laufende Prüfung ab.'
-    : 'Geht alle offenen Titel nacheinander durch — jede geprüfte Folge wird kurz geöffnet und ' +
-      'landet in „Weiter ansehen". Endet von selbst, wenn nichts mehr offen ist.'
-  akKlick(selbst, () => selbstKlick(selbst))
-
-  /*
-    Kopf in zwei Zeilen samt Ansicht der Zurückgestellten (`netflix-liste-ansicht.js`). Wiedervorlage bleibt nur Farbe
-    (blauer Streifen, 4.20.49); Zurückgestellte zählen nicht als gemeldet.
-  */
-  const ansicht = akNetflixListeAnsicht.kopf({
-    kasten,
-    titel: akNetflixKopfText(nochOffen),
-    selbst,
-    zurueck: akNetflixListeAnsicht.zeilen(eintraege, selbstUebersprungen.zurueckInfo),
-    gemeldet: eintraege.length - nochOffen - zurueck,
-    uebernahme: naechsteUebernahme,
-    zu: dialogSchliessen,
-    klick: akKlick,
-    geoeffnet: (id) => void speicherSchreiben({ zuletztGeoeffnet: { id, zeit: Date.now(), tab: meinTab } }),
-  })
+  const ansicht = dialogKopf(kasten, eintraege, nochOffen, zurueck, selbst)
   const suche = ansicht.suche
   kasten.appendChild(ansicht.kopf)
 
@@ -5375,364 +5008,8 @@ async function dialogOeffnen() {
    */
   const liste = document.createElement('div')
   liste.className = 'ak-liste'
-  for (const [id, eintrag] of eintraege) {
-    const zeile = document.createElement('div')
-    zeile.className = 'ak-zeile'
-    zeile.dataset.suchtext = eintrag.titel.toLowerCase()
-    /* Wiedervorlage: gelb wie ihre ↻-Pillen, Grund im Tooltip. */
-    if (eintrag.wiedervorlage) {
-      zeile.classList.add('ak-wiedervorlage')
-      zeile.title = eintrag.wiedervorlage
-    }
-
-    const link = document.createElement('a')
-    link.className = 'ak-titel'
-    /*
-      **Immer auf die Titelseite, auch bei einem Film** (Daniel, 30.08.2026:
-      „die links in der prüfliste öffnen direkt die player, stattdessen sollen
-      sie auf overview navigieren").
-
-      Der Umweg über `/watch/` sparte einen Klick und kostete die Übersicht: Der
-      Player startet sofort die Wiedergabe, und wer nur nachsehen wollte, steht
-      mitten im Film. Auf der Titelseite entscheidet Daniel selbst, wann er
-      abspielt — dort liest die Erweiterung dann die Tonspur.
-    */
-    link.href = `https://www.netflix.com/title/${id}`
-    /*
-      **Netflix bleibt im selben Tab**.
-
-      Wer die Liste abarbeitet, öffnet Titel für Titel — bei zwanzig Einträgen
-      sind das zwanzig Tabs, die alle offen bleiben. Und Netflix ist eine
-      Einseiten-Anwendung: Im selben Tab wechselt sie ohne Neuladen, die Liste
-      baut sich danach von selbst wieder auf.
-
-      Der aniSearch-Verweis daneben behält `_blank`: Er ist zum Nachschlagen
-      gedacht, nicht zum Weiterarbeiten — dort würde ein Wechsel die Netflix-
-      Seite verlassen, auf der gerade gemeldet werden soll.
-    */
-    link.rel = 'noreferrer noopener'
-    link.textContent = eintrag.titel || `Titel ${id}`
-
-    /*
-      **Ein zweiter Verweis: aniSearch.**
-
-      Daniel am 28.08.2026: „kannst du die anilist links mit anisearch ersetzen
-      in der melde extension?" Hier gab es bis dahin gar keinen. aniSearch fuehrt
-      deutsche Titel und eine Episodenliste mit deutschen Folgentiteln — bei
-      einer Reihe, die Netflix anders schneidet als wir, ist das die Seite, die
-      es klaert. Der Titel-Link fuehrt weiterhin zu Netflix, denn dort wird
-      gearbeitet.
-    */
-    let asLink = null
-    if (eintrag.asId) {
-      asLink = document.createElement('a')
-      asLink.className = 'ak-quelle'
-      asLink.href = 'https://www.anisearch.de/anime/' + eintrag.asId + '/episodes'
-      asLink.target = '_blank'
-      asLink.rel = 'noreferrer noopener'
-      asLink.textContent = 'aniSearch'
-      asLink.title = 'Deutsche Folgentitel und Anbieter bei aniSearch nachsehen'
-    }
-    /**
-     * Merken, welchen Titel er gerade öffnet.
-     *
-     * Netflix nennt im Player nicht immer dieselbe Reihen-Kennung, unter der
-     * wir den Titel führen: Bei Jujutsu Kaisen meldete sich die Seite als
-     * `80237957`, unser Datensatz kennt `81278456` (22.08.2026). Gespeichert
-     * würde dann unter einer Kennung, die in dieser Liste nicht vorkommt — und
-     * nichts färbt sich.
-     *
-     * `chrome.storage.local` teilen alle Tabs. Der neue Tab findet hier also,
-     * was von hier aus angeklickt wurde, und trägt seinen Befund an der
-     * richtigen Zeile ein.
-     */
-    akKlick(link, () => {
-      /*
-        **Der Klick merkt sich auch, wohin er wollte.**
-
-        Die Weiterleitung wurde bisher erst auf der Zielseite erkannt, und dafür
-        brauchte es einen frischen Zeitstempel. Wer die Seite nur neu lädt oder
-        die Erweiterung neu startet, verliert ihn — bei Daniel lagen zuletzt 8,5
-        Minuten dazwischen, und die Zuordnung kam nie zustande (30.08.2026,
-        vier Berichte in Folge).
-
-        Deshalb wird hier gleich vermerkt, welcher Auftrag geöffnet wurde. Führt
-        die Zielseite eine andere Kennung, trägt der nächste Takt sie als
-        Weiterleitung nach — und zwar dauerhaft, unabhängig von jeder Frist.
-      */
-      void speicherSchreiben({ zuletztGeoeffnet: { id: String(id), zeit: Date.now(), tab: meinTab } })
-    })
-    zeile.appendChild(link)
-
-    /*
-      **Die Fußzeile trägt beides: links die Staffeln, rechts das Tun.**
-
-      Vorher standen Titel, Verweis, Kürzel und Knopf alle im selben Fluss und
-      brachen unregelmäßig um. Zwei Behälter halten das auseinander, ohne dass
-      etwas um dieselbe Zeile konkurriert.
-    */
-    const fuss = document.createElement('div')
-    fuss.className = 'ak-fuss'
-
-    const folgen = document.createElement('div')
-    folgen.className = 'ak-folgen'
-    const staffeln = staffelnVon(id, eintrag)
-
-    /**
-     * **Alle Folgen als Bereiche — gemeldet und offen getrennt.**
-     *
-     * Daniel am 26.08.2026: „der dialog muss alle episoden auflisten, nicht
-     * nur erste und letzte der staffel nach unserer umstellung … weil das evtl
-     * zu viele zum auflisten sind, sollte ein von bis aufzählung sein."
-     *
-     * Vorher standen dort zwei Kacheln je Staffel — die erste und die letzte
-     * Folge, als Empfehlung, wo anzufangen sei. Seit der Durchlauf jede Folge
-     * einzeln meldet, ist das die falsche Auskunft: Es zählt, **welche** Folgen
-     * durch sind.
-     *
-     * Bei One Piece wären das über tausend Kacheln, deshalb Bereiche:
-     * `S1 E1-10, E12` statt elf Kästchen.
-     */
-    for (const st of staffeln) {
-      /*
-        **Ein Film hat keine Folge zum Anklicken — „offen: E1" war eine
-        Anweisung ins Leere** (Daniel, 30.08.2026, an „Gintama the Movie" und
-        „Pokémon: Blauer Himmel in der Ferne!").
-
-        `empfohleneFolgen()` kennt den Fall seit dem 22.08. und schreibt dort
-        „Film". Diese Anzeige hier kannte ihn nicht: Sie baut ihre Kacheln aus
-        `folgen`, und bei einem Film ist das die Eins. Wer darauf klickte,
-        landete auf einer Seite ohne Folgenliste — und ohne Melde-Knopf.
-      */
-      if (st.film) {
-        /* Dasselbe Kürzel wie in `empfohleneFolgen()` und `fertig()` — sonst
-           finden Meldung und Abgleich einander nicht. */
-        const kuerzel = staffeln.length > 1 ? `Film ${st.nr}` : 'Film'
-        const durch = kuerzelErledigt(id, kuerzel)
-        const zeileFilm = document.createElement('div')
-        zeileFilm.className = 'ak-staffelzeile'
-        const marke = document.createElement('span')
-        marke.className = durch ? 'ak-folge ak-fertig' : 'ak-folge'
-        marke.textContent = durch ? 'Film gemeldet' : 'Film — öffnen und melden'
-        marke.title = 'Ein Film wird nicht je Folge geprüft: öffnen, Tonspur ansehen, melden.'
-        zeileFilm.appendChild(marke)
-        folgen.appendChild(zeileFilm)
-        continue
-      }
-      const erste = Number.isFinite(st.erste) ? st.erste : 1
-      const alle = []
-      for (let i = 0; i < (st.folgen ?? 0); i++) alle.push(erste + i)
-      if (!alle.length) continue
-
-      /*
-        **Je Folge genau ein Zustand, aus `folgeZustand()`** (Daniel, 11.09.2026:
-        „zustände sind schließlich nur: gemeldet (+datum wann zuletzt), zu
-        melden, erneut melden"). Vorher rechnete der Dialog aus dem lokalen
-        Speicher und hielt alles Ungemeldete für offen — bei Haikyu!! S1 „E2–25",
-        obwohl der Bestand sie belegt und der Knopf daneben „erledigt" sagte.
-      */
-      const zustaende = alle.map((n) => ({ n, ...folgeZustand(id, st.nr, n) }))
-      const erledigt = zustaende.filter((z) => z.zustand === 'gemeldet').map((z) => z.n)
-      const zuMelden = zustaende.filter((z) => z.zustand === 'melden').map((z) => z.n)
-      const erneut = zustaende.filter((z) => z.zustand === 'erneut').map((z) => z.n)
-      const offen = [...zuMelden, ...erneut]
-
-      /*
-        **Eine Pille je Staffel.** Nummer, Erledigtes und Offenes stehen darin
-        nebeneinander — zusammen ergeben sie die Staffel, und getrennt kosteten
-        sie den doppelten Rahmen und die doppelte Zeile.
-      */
-      const pille = document.createElement("span")
-      pille.className = offen.length ? "ak-folge" : "ak-folge ak-fertig"
-      pille.title = zustandZeilen(zustaende).join('\n')
-
-      if (staffeln.length > 1) {
-        const nr = document.createElement("span")
-        nr.className = "ak-st"
-        /*
-          **Was der Anbieter nicht als Staffel führt, trägt seinen Namen.**
-
-          Seit dem 09.09.2026 hängt die Liste Einträge an, die über die Zählung
-          des Anbieters hinausgehen — „BAKI-DOU: The Invincible Samurai Part 2"
-          ist bei Netflix keine eigene Staffel, bei uns ein eigener Titel. „S6"
-          wäre dort eine Nummer, die es dort nicht gibt; der Name sagt, was
-          gemeint ist.
-        */
-        nr.textContent = st.ausserhalb && st.name ? String(st.name).slice(0, 42) : `S${st.nr}`
-        pille.appendChild(nr)
-      }
-
-      if (erledigt.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge ak-fertig"
-        /* Ein Häkchen statt des Wortes: Die Pille trägt beides, und
-           „gemeldet:" davor kostet die Hälfte des Platzes. */
-        marke.className = "ak-durch"
-        /*
-          **Ein E vorn, danach nur Zahlen**. Das E sagt einmal, was die Zahlen sind.
-        */
-        marke.textContent = `✓ E${alsBereiche(erledigt).join(", ")}`
-        pille.appendChild(marke)
-      }
-      if (zuMelden.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge"
-        marke.textContent = `E${alsBereiche(zuMelden).join(", ")}`
-        pille.appendChild(marke)
-      }
-      /* Erneut zu melden: Es gibt ein Urteil, aber eine zweite Quelle widerspricht. */
-      if (erneut.length) {
-        const marke = document.createElement("span")
-        marke.className = "ak-folge ak-erneut"
-        marke.textContent = `↻ E${alsBereiche(erneut).join(", ")}`
-        pille.appendChild(marke)
-      }
-      /**
-       * **Eine Staffel, die es hier nicht gibt — und nur sie.**
-       *
-       * Daniel am 06.09.2026: „prüfliste fragt nach s3, netflix hat keine s3,
-       * was jetzt? wie melde ich s3 nicht auf netflix? prüfliste bietet keine
-       * option dafür." Netflix führt „Sword Art Online" mit zwei Staffeln,
-       * unsere Liste mit drei — Alicization läuft dort nicht.
-       *
-       * Der Knopf „nichts da?" am Zeilenende gilt dem **Verweis**, und der
-       * gehört allen Staffeln: Ihn zu drücken hätte S1 und S2 mit gestrichen,
-       * die vorhanden und gemeldet sind.
-       *
-       * Dieser hier meldet **titelgenau**. `titelIdFuer(id, st.nr)` löst die
-       * Staffel in unsere AniList-Kennung auf, die Meldung trägt sie als
-       * `titelId` — und `fetch-pruefungen.ts` arbeitet damit genau diesen Titel
-       * ab, statt über die Adresse zu gehen. Ohne aufgelöste Kennung erscheint
-       * er gar nicht: Eine Meldung, die nicht zuzuordnen ist, richtet mehr
-       * Schaden an als der fehlende Knopf.
-       */
-      const staffelTitelId = titelIdFuer(id, st.nr)
-      if (staffelTitelId && staffeln.length > 1 && offen.length) {
-        const weg = document.createElement('button')
-        weg.type = 'button'
-        weg.className = 'ak-staffel-weg'
-        weg.textContent = '✕'
-        weg.title = st.ausserhalb && st.name
-          ? `„${st.name}" gibt es hier nicht — nur diese Ausgabe melden`
-          : `Staffel ${st.nr} gibt es hier nicht — nur diese Staffel melden`
-        akKlick(weg, async (ereignis) => {
-          ereignis.stopPropagation()
-          ereignis.preventDefault()
-          /* Zweistufig wie „nichts da?": Ein Fehlklick streicht eine Staffel. */
-          if (weg.dataset.sicher !== 'ja') {
-            weg.dataset.sicher = 'ja'
-            weg.textContent = 'wirklich?'
-            weg.classList.add('ak-frage')
-            setTimeout(() => {
-              if (weg.dataset.sicher !== 'ja') return
-              weg.dataset.sicher = ''
-              weg.textContent = '✕'
-              weg.classList.remove('ak-frage')
-            }, 4000)
-            return
-          }
-          weg.disabled = true
-          weg.textContent = '…'
-          const { ok, text } = await staffelWegMelden(id, st, staffelTitelId, eintrag.titel)
-          weg.classList.remove('ak-frage')
-          weg.textContent = ok ? '✓' : text
-          weg.disabled = ok
-          if (ok) pille.classList.add('ak-abgehakt')
-        })
-        pille.appendChild(weg)
-      }
-      folgen.appendChild(pille)
-    }
-
-    if (!folgen.childElementCount) {
-      const leer = document.createElement("span")
-      leer.className = "ak-hinweis"
-      leer.textContent = "keine Folgenangabe"
-      folgen.appendChild(leer)
-    }
-    fuss.appendChild(folgen)
-
-    /* Rechts, in fester Reihenfolge: nachschlagen, dann melden. */
-    const aktionen = document.createElement('div')
-    aktionen.className = 'ak-aktionen'
-    if (asLink) aktionen.appendChild(asLink)
-    fuss.appendChild(aktionen)
-    zeile.appendChild(fuss)
-
-    /*
-      **Die ganze Zeile öffnet den Titel, nicht nur seine drei Wörter.**
-
-      Der Titel-Link war das einzige Ziel — bei „7 Seeds" sind das neun Zeichen
-      in einer Zeile von siebenhundert Pixeln. Daniel am 31.08.2026: „zeile muss
-      klickbar sein."
-
-      Die Knöpfe rechts behalten ihr eigenes Verhalten: Ein Klick, der dort
-      landet, ist keiner auf die Zeile.
-    */
-    akKlick(zeile, (ereignis) => {
-      if (ereignis.target.closest('a, button')) return
-      link.click()
-    })
-
-    /**
-     * Der Knopf für einen Verweis, der ins Leere führt.
-     *
-     * Er steht bewusst am Rand und ohne Farbe: Er wird selten gebraucht, und
-     * ein Fehlklick meldet eine Serie als verschwunden, die es noch gibt.
-     * Deshalb fragt er einmal nach.
-     */
-    const tot = document.createElement('button')
-    tot.className = 'ak-tot'
-    tot.textContent = totGilt(id) ? 'nichts da ✓' : 'nichts da?'
-    tot.disabled = totGilt(id)
-    /**
-     * „Tot" heißt hier: dort ist nichts abzuspielen.
-     *
-     * Das trifft drei Fälle, und alle drei sind Daniel begegnet: Die Adresse
-     * leitet auf die Startseite um; die Titelseite bietet nur „Erinnern"; oder
-     * Netflix zeigt eine Folgenliste, die leer ist und beim Klick mit einem
-     * Fehler antwortet (One Punch Man, 22.08.2026). In allen dreien führt der
-     * Verweis zu nichts, und genau das wird gemeldet.
-     */
-    tot.title =
-      'Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler'
-    akKlick(tot, async () => {
-      if (tot.dataset.sicher !== 'ja') {
-        tot.dataset.sicher = 'ja'
-        tot.textContent = 'wirklich?'
-        tot.classList.add('ak-frage')
-        setTimeout(() => {
-          if (tot.dataset.sicher !== 'ja') return
-          tot.dataset.sicher = ''
-          tot.textContent = 'nichts da?'
-          tot.classList.remove('ak-frage')
-        }, 4000)
-        return
-      }
-      tot.disabled = true
-      tot.textContent = '…'
-      const { ok, text } = await totMelden(id, eintrag.titel)
-      tot.classList.remove('ak-frage')
-      tot.textContent = ok ? 'nichts da ✓' : text
-      tot.disabled = ok
-      if (ok) zeile.classList.add('ak-abgehakt')
-    })
-    aktionen.appendChild(tot)
-
-    // Was durch ist, bleibt sichtbar, tritt aber zurück.
-    /*
-      `fertig()` beantwortet dieselbe Frage und kennt die Sonderfälle — etwa,
-      dass ein Titel ohne empfohlene Folgen nicht als erledigt gilt. Beim Umbau
-      auf Bereiche fiel die lokale Variable `empfohlen` weg; diese Zeile blieb
-      stehen und riss den ganzen Dialog mit.
-    */
-    if (fertig(id, eintrag)) {
-      zeile.classList.add('ak-abgehakt')
-    }
-    /* Zurückgestellte stehen in ihrer eigenen Ansicht, nicht in der Liste. */
-    if (selbstUebersprungen.zurueckgestellt(id)) zeile.classList.add('ak-zurueck')
-    liste.appendChild(zeile)
-  }
+  const abh = dialogZeilenAbh()
+  for (const [id, eintrag] of eintraege) liste.appendChild(akNetflixListeZeile.zeile(abh, id, eintrag))
   kasten.appendChild(liste)
   if (ansicht.tabelle) kasten.appendChild(ansicht.tabelle)
   akNetflixListeAnsicht.sperren(kasten, ansicht.kopf, selbst, akNetflixStartHinweis(durchgangBesitzer, meinTab, Date.now())) /* führt ein anderer Tab den Durchgang (4071) */

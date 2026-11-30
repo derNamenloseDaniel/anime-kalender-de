@@ -1,14 +1,34 @@
 {
-  "scrapedAt": "2026-11-29T20:01:31.117Z",
+  "scrapedAt": "2026-11-30T04:12:29.917Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 52,
+    "schon in einem Rubrik-Feed gelesen": 33,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
+      "articleUrl": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "publishedAt": "2026-11-30",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-11-30",
+          "context": "ender, damit ihr keine Sendung verpasst! Premieren und Highlights Vom 30. November bis 6. Dezember 2026 gibt es wieder zahlreiche Anime-Prem"
+        },
+        {
+          "iso": "2026-12-06",
+          "context": "keine Sendung verpasst! Premieren und Highlights Vom 30. November bis 6. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highli"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Letzte Chance: 26 % Rabatt auf fast alles im AniMoon-Shop",
       "articleUrl": "https://www.anime2you.de/news/1077785/animoon-black-friday-letzte-chance/",
@@ -1388,7 +1408,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Netflix nimmt »Call of the Night« in sein Programm auf",
@@ -2055,7 +2075,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Black Friday 2026: Erste große Anime-Rabattaktionen gestartet",
@@ -2956,7 +2976,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "AniMoon-Angebot: RomCom-Serie »Toradora!« zum Sonderpreis",
@@ -3012,7 +3032,7 @@
           "folgen": 13
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere",
@@ -3080,7 +3100,7 @@
           "folgen": 13
         }
       ],
-      "sammelGelesen": "2026-11-25"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Sieben Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -3256,7 +3276,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-25"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "19,99 Euro pro Staffel: polyband startet große »Pokémon«-Rabattaktion",
@@ -4999,19 +5019,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Deutscher Synchro-Trailer zu »Cyberpunk: Edgerunners II« + Visual",
-      "articleUrl": "https://www.anime2you.de/news/1060922/cyberpunk-edgerunners-2-synchro-trailer/",
-      "publishedAt": "2026-10-15",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Prime Video nimmt zwei weitere Neuzugänge ins Programm",
       "articleUrl": "https://www.anime2you.de/news/1060946/prime-video-avatar-die-sieben-haefen-und-mehr/",
       "publishedAt": "2026-10-15",
@@ -5072,20 +5079,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Episodenanzahl von »Firefly Wedding« steht fest",
-      "articleUrl": "https://www.anime2you.de/news/1060661/firefly-wedding-episodenanzahl/",
-      "publishedAt": "2026-10-15",
-      "category": "allgemein",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

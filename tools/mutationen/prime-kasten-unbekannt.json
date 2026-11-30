@@ -77,9 +77,9 @@
   { "name": "Seite: Knopf immer \"Sprache melden\"", "tests": ["node extension/meldekasten.test.cjs"],
     "aenderungen": [{ "datei": "extension/amazon-knopf-zeichnen.js", "suche": ": eintrag.unbekannt ? ' · Sprache melden' : ' · melden'", "ersetze": ": ' · Sprache melden'" }] },
   { "name": "Seite: Meldung ohne Kennzeichen", "tests": ["node extension/amazon-melden-spa-wechsel.test.cjs"],
-    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "Titel von der Seite gelesen, unbekannt=1'", "ersetze": "Titel von der Seite gelesen'" }] },
+    "aenderungen": [{ "datei": "extension/prime-meldung-koerper.js", "suche": "Titel von der Seite gelesen, unbekannt=1'", "ersetze": "Titel von der Seite gelesen'" }] },
   { "name": "Seite: Meldung immer mit Kennzeichen", "tests": ["node extension/amazon-melden-spa-wechsel.test.cjs"],
-    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "(eintrag.unbekannt ? ' — Staffel nicht im Bestand", "ersetze": "(true ? ' — Staffel nicht im Bestand" }] },
+    "aenderungen": [{ "datei": "extension/prime-meldung-koerper.js", "suche": "(eintrag.unbekannt ? ' — Staffel nicht im Bestand", "ersetze": "(true ? ' — Staffel nicht im Bestand" }] },
   { "name": "Seite: Kopfzeile immer bekannt", "tests": ["node extension/prime-kasten-unbekannt.test.cjs"],
     "aenderungen": [{ "datei": "extension/amazon.js", "suche": "akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)", "ersetze": "akPrimeMeldetZeile(false, name, kennungJetzt)" }] },
 

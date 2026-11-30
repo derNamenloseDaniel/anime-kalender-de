@@ -77,9 +77,10 @@ pruefe(
 
 /* 2. Die Automatik wartet auf die Liste dieser Seite. */
 const start = schneide('selbstStartenSchritt')
+const selbststart = readFileSync(resolve(__dirname, 'netflix-selbststart.js'), 'utf8')
 const riegel = start.indexOf("String(DURCHLAUF.listeFuer ?? '') !== seiteHier")
 pruefe('vielleichtSelbstStarten prüft, wem die Liste gehört', riegel > 0)
-pruefe('… bevor es über Staffeln entscheidet', riegel > 0 && riegel < start.indexOf('staffelnDerGruppe('))
+pruefe('… bevor es über Staffeln entscheidet', riegel > 0 && riegel < start.indexOf('akNetflixStaffelLauf('))
 const erinnernQuelle = readFileSync(resolve(__dirname, 'netflix-erinnern.js'), 'utf8')
 pruefe(
   '… und gibt nach einer Frist auf, statt still zu hängen (Frist in netflix-erinnern.js)',
@@ -238,12 +239,14 @@ function schluss() {
   const fehlt = await nichtDa
   pruefe('ohne passenden Eintrag: false und das Menü wieder zu', fehlt.ok === false && fehlt.geklickt.filter((x) => x === 'knopf').length === 2, fehlt)
   /* Staffelname und Netflix-Staffelzahl gehen mit (24.09.2026). */
-  const melden = schneide('durchlaufMelden') + schneide('randMelden')
+  const durchlaufModul = readFileSync(resolve(__dirname, 'netflix-durchlauf-meldung.js'), 'utf8')
+  const randModul = readFileSync(resolve(__dirname, 'netflix-rand-meldung.js'), 'utf8')
+  const melden = schneide('durchlaufMelden') + schneide('randMelden') + durchlaufModul + randModul
   const notizHelfer = readFileSync(resolve(__dirname, 'netflix-randvoll.js'), 'utf8')
   pruefe(
     'beide Melder hängen den Staffelnamen an die Notiz',
-    (melden.match(/` — Netflix: \$\{DURCHLAUF\.staffelLabel\}`/g) ?? []).length === 1 &&
-      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, DURCHLAUF.staffelLabel, gemessen.has(Number(f.nummer)))') &&
+    (melden.match(/` — Netflix: \$\{durchlauf\.staffelLabel\}`/g) ?? []).length === 1 &&
+      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)))') &&
       notizHelfer.includes('` — Netflix: ${staffelLabel}`'),
   )
   pruefe('die Einzelmeldung schreibt „Folge N: Titel", die Form, die der Anker liest', /`Durchlauf: Folge \$\{folge\.nummer\}\$\{folge\.titel \? `: \$\{folge\.titel\}`/.test(melden))
@@ -253,10 +256,10 @@ function schluss() {
   */
   pruefe(
     'beide Melder nehmen Staffel und Titel aus meldeZiel',
-    /staffel: meldeZiel\(/.test(schneide('durchlaufMelden')) &&
-      /titelId: meldeZiel\(/.test(schneide('durchlaufMelden')) &&
-      /const ziel = meldeZiel\(reihe, f\)/.test(schneide('randMelden')) &&
-      /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(schneide('randMelden')),
+    /const ziel = welt\.meldeZiel\(reihe, folge\)/.test(durchlaufModul) &&
+      /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(durchlaufModul) &&
+      /const ziel = welt\.meldeZiel\(reihe, f\)/.test(randModul) &&
+      /staffel: ziel\.staffel,[\s\S]*titelId: ziel\.titelId/.test(randModul),
   )
   const zielCode = ['netflixSeqFuerGruppe', 'meldeZiel'].map(schneide).join('\n\n')
   function ziel({ eigene, staffelnPlayer = null, gespeichert = undefined, folge }) {
@@ -357,7 +360,7 @@ function schluss() {
     pruefe('„Alle Staffeln": nur die offenen Staffeln laufen, nacheinander', kontext.gelaufen.join() === 'a,c', kontext.gelaufen)
     pruefe('… gezählt 2 je offene Staffel', kontext.stand[0] === 4, kontext.stand)
     pruefe('… und danach ist der Mehrfachlauf wieder aus', kontext.DURCHLAUF.mehrfach === null)
-    const knopf = schneide('durchlaufKnopfZeigen')
+    const knopf = schneide('alleStaffelnKnopfZeigen')
     pruefe('der Knopf beschriftet „Alle Staffeln" mit 2 × offene Staffeln', /Alle Staffeln · ▶ \$\{offen \* 2\} Folgen prüfen/.test(knopf))
     pruefe('der Klick startet in dieser Ansicht alle Staffeln', /if \(alleStaffelnAnsicht\(\)\) \{\s*void alleStaffelnPruefen\(\)/.test(quelle))
   }
@@ -397,8 +400,8 @@ function schluss() {
     const film = { nr: 1, offen: true, film: true, zustand: 'erneut', seit: '2026-09-25' }
     pruefe('nur ein offener Film-Eintrag → trotzdem offen', offen({ staffeln: [film] }) === true)
     pruefe('Film neben einer Serienstaffel zählt nicht mit', offen({ staffeln: [film, { nr: 2, offen: false }] }) === false)
-    pruefe('der Durchgang fragt gruppeOffen, nicht die Zuordnung', /if \(!gruppeOffen\(reihe, gruppe\)\)/.test(start) && /DURCHLAUF\.erzwungen = true/.test(start))
-    pruefe('ein erzwungener Lauf prüft die ganze Gruppe', /const alleOffen = erzwungen \? \[\.\.\.DURCHLAUF\.folgen\] : durchlaufOffen\(\)/.test(schneide('durchlaufStarten')))
+    pruefe('der Durchgang fragt gruppeOffen, nicht die Zuordnung', /if \(!gruppeOffen\(reihe, gruppe\)\)/.test(start) && /DURCHLAUF\.erzwungen = true/.test(selbststart))
+    pruefe('ein erzwungener Lauf prüft die ganze Gruppe', /const alleOffen = erzwungen \? \[\.\.\.DURCHLAUF\.folgen\] : durchlaufOffen\(\)/.test(schneide('durchlaufAuswaehlen')))
     pruefe('eine Staffel mit einer Folge zählt eine Prüfung', /return Math\.min\(2, gruppe\.length\)/.test(schneide('randPruefungen')))
     pruefe('der Zähler läuft je Titel über alle Staffeln', /DURCHLAUF\.mehrfach = \{ reihe: String\(reihe\), gesamt: offeneGruppen\(\)\.reduce\(\(n, \[, g\]\) => n \+ randPruefungen\(g\), 0\)/.test(start))
     const label = (m) => labelFuer(m, '1')

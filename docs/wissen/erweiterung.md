@@ -2825,3 +2825,19 @@ Anlass: Daniels Bericht 09:42 mit sechs Erinnern-Titeln (AnoHana, Banana Fish, O
 - Klasse (Stand `offene-netflix.js`, 22.11.2026): 2 von 76 offenen Netflix-Titeln sind Einzelfilme (`staffeln` = 1 Eintrag mit `film: true`), beide betroffen; Mischformen (Film plus Staffeln) gibt es 0.
 - Fix: `extension/netflix-film-knopf.js` (`akNetflixFilmKnopf`) — nach dem Anschauen bietet der Knopf auf der Titelseite desselben Films „Film melden — Deutsch gehört / kein Deutsch“; gleiche Kennung in Adresse und Stand ist Pflicht (fremde Tonspuren nie). Im Player bleibt das Bild frei. Test: `extension/netflix-film-von-hand.test.cjs` (rot an origin/main, grün mit Fix).
 - Verworfen: Knopf im Player (nur bei `kamAusListe`) — legt etwas über das Bild und widerspricht der Regel vom 30.08.2026, ein Fall wäre trotzdem der einzige Player-Knopf.
+
+## Der Meldungskörper des Prime-Klicks liegt in `prime-meldung-koerper.js` (29.11.2026)
+
+- Der Klick-Handler in `amazon.js` (766 → 476 Zeilen, Datei 8980 → 8691) baut den Körper nicht mehr selbst: `globalThis.akPrimeMeldungKoerper(teil, welt)` bekommt, was der Handler beim Senden gelesen hat (Werte und Lesefunktionen der Seite). Feldnamen, Reihenfolge und Werte sind unverändert; das doppelte `zugang` bleibt (zweiter Wert an erster Stelle).
+- Beleg: `extension/amazon-meldung-koerper.test.cjs` spielt 19 Zustände (gemischt, Film, gesperrt, Kanal-Abo, fremde Seite …) durch den echten Handler und vergleicht jeden gesendeten Körper mit `amazon-meldung-koerper.fixture.json`, aufgenommen am Stand vor dem Umbau. Mutationsliste: `tools/mutationen/amazon-meldung-koerper.json` (je Eintrag der Welt und je Feld des Moduls).
+- Wer den Handler in einem Test aus dem Quelltext schneidet, lädt das Modul mit (`vm.runInContext(lies('prime-meldung-koerper.js'), …)`), sonst meldet der Knopf „Nicht erreichbar“. Das Modul nennt `akKontext` nicht im Text (der Test-Kontext lädt sonst `kontext.js` vor die Attrappe); `meldungKopf` kommt als Funktion aus dem Handler.
+
+## Der Klick-Handler der Prime-Taste besteht aus Hilfsfunktionen (30.11.2026)
+
+- Der Rückruf von `knopf.addEventListener('click', …)` in `amazon.js` (476 → 43 Zeilen) ruft Hilfsfunktionen auf, die direkt davor stehen (ab `// --- Klick-Hilfen`: `klickSeite`, `klickStandAbwarten`, `klickGesperrt`, `klickBefund`, `klickSendebereit`, `meldungenAbsetzen`, `meldungAbhaken` …). Sie lesen und setzen die Variablen des Tabs wie vorher (gleicher Gültigkeitsbereich), Frühausstiege geben `null`/`true` zurück.
+- Tests, die den Handler aus dem Quelltext schneiden, nehmen ihn samt Hilfen über `klickHandlerText(quelle)` aus `extension/melde-geruest.cjs` (liefert einen Ausdruck; leer, wenn die Marke `// --- Klick-Hilfen` oder der Handler fehlt). Ein Test, der nur ein Stück schneidet (`amazon-region-gesperrt`: `klickBefund`), nennt die Funktion beim Namen.
+- Beleg: `extension/amazon-klick-schnappschuss.test.cjs` spielt 1500 Zustände durch den Handler und vergleicht die Aufzeichnung (Aufrufe mit Argumenten, gesetzte Variablen, Knopftexte, Zeitgeber samt 15-s-Frist) je Zustand mit `amazon-klick-schnappschuss.fixture.json`, aufgenommen am Stand vor der Zerlegung (`--schreiben` nimmt neu auf). Mutationsliste: `tools/mutationen/amazon-klick-zerlegt.json`.
+
+## Die Titelsuche im Quelltext liegt in `prime-seitentitel.js` (30.11.2026)
+
+- `seitenTitel()` in `amazon.js` (133 → 70 Zeilen) ruft `globalThis.akPrimeTitelAusAuswahlfeld(html, saeubern)` und `akPrimeTitelAusPageTitle(html, saeubern)` aus dem neuen Modul; Reihenfolge der Quellen und Ergebnis unverändert (Vergleich alt gegen neu: 31500 Zustände, 0 Unterschiede, vier Mutanten rot). Tests, die `amazon.js` ganz laden, laden das Modul mit.

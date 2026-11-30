@@ -183,7 +183,7 @@ async function checklisteNachNeuladen({ gesichert = {}, gemeldeteSeiten = [], pf
     window: fenster,
   })
   fenster.document = dokument
-  const alle = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-fassungen.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
+  const alle = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-titel-abgleich.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
   const { absturz } = laufen([alle.join('\n')], k)
   await durchlaufen()
   k.takt()

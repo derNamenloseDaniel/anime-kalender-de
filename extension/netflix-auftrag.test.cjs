@@ -35,6 +35,8 @@ function pruefe(name, bedingung, gefunden) {
 console.log('Zusicherungen: Zustand je Folge, eine Quelle (Haikyu!!, 11.09.2026)\n')
 
 const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+/* Die Pille je Staffel baut `netflix-liste-zeile.js` (aus `dialogOeffnen()` herausgelöst). */
+const zeileQuelle = readFileSync(resolve(__dirname, 'netflix-liste-zeile.js'), 'utf8')
 
 function schneide(name) {
   const treffer = new RegExp(`function ${name}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`).exec(quelle)
@@ -239,7 +241,7 @@ pruefe(
 )
 pruefe(
   'die Pille nimmt ihren Zustand aus folgeZustand(), nicht aus dem lokalen Speicher',
-  /folgeZustand\(id, st\.nr, n\)/.test(quelle) && !/alle\.filter\(\(n\) => kuerzelErledigt\(id,/.test(quelle),
+  /d\.folgeZustand\(id, st\.nr, n\)/.test(zeileQuelle) && !/alle\.filter\(\(n\) => (d\.)?kuerzelErledigt\(id,/.test(zeileQuelle),
 )
 const zeilen = ausfuehren(
   "zustandZeilen([1,2,3].map((n) => ({ n, ...folgeZustand('80090673', 2, n) })).concat([{ n: 26, ...folgeZustand('80090673', 2, 26) }]))",

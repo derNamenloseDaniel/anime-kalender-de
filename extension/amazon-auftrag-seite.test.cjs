@@ -5,17 +5,19 @@
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
 
-const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
   if (bedingung) return console.log(`  ✓ ${name}`)
   fehler.push(name)
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
-function schneide(name) {
+/* `zeigeAuftragshinweis` samt seinen Hilfsfunktionen: sie stehen unmittelbar dahinter, bis zum Kommentar „Sofort, nicht am Ende“. */
+function schneideMitHelfern(name) {
   const start = quelltext.indexOf(`  function ${name}(`)
-  if (start < 0) throw new Error(`${name} nicht gefunden`)
-  return quelltext.slice(start, quelltext.indexOf('\n  }\n', start) + 4)
+  const marke = quelltext.indexOf('**Sofort, nicht am Ende des Aufbaus.**', start)
+  if (start < 0 || marke < 0) throw new Error(`${name} samt Helfern nicht gefunden`)
+  return quelltext.slice(start, quelltext.lastIndexOf('  /*', marke))
 }
 const kernQuelle = quelltext.slice(quelltext.indexOf('  const titelKern ='), quelltext.indexOf('  /**', quelltext.indexOf('  const wortFolgePasst =')))
 
@@ -24,7 +26,7 @@ const WEITER = new Error('weiter')
 function zeige(auftrag, seitenTitel, suchliste = {}, asinJetzt = 'B0SEITE0001') {
   const f = new Function(
     'eintrag', 'suchauftrag', 'reiheMerken', 'zurReihe', 'asin', 'seitenTitel', 'suchliste', 'imPlayer',
-    [kernQuelle, schneide('zeigeAuftragshinweis'), 'return zeigeAuftragshinweis'].join('\n'),
+    [kernQuelle, schneideMitHelfern('zeigeAuftragshinweis'), 'return zeigeAuftragshinweis'].join('\n'),
   )
   const imPlayer = () => { throw WEITER }
   try {
@@ -48,7 +50,7 @@ pruefe('mit passender zielAsin: kein Namensvergleich, Kasten bleibt', zeige({ ..
 
 /* Takt-Zweig: der Block aus amazon.js, mit Stellvertretern für die Seite. */
 const von = quelltext.indexOf("    const alterHinweis = document.querySelector('.ak-amazon-suchhinweis')")
-const bis = quelltext.indexOf('    beiStaffelwechsel()', von)
+const bis = quelltext.indexOf('\n  }\n', von)
 if (von < 0 || bis < 0) throw new Error('Takt-Block nicht gefunden')
 globalThis.document = {}
 vm.runInThisContext(readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8'))

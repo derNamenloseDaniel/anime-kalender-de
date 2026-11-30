@@ -10,7 +10,7 @@
  * Aufruf: `node extension/amazon-melden-spa-wechsel.test.cjs`
  */
 const vm = require('node:vm')
-const { lies, knopfNeu, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -19,7 +19,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js')
+const quelle = lies('amazon.js') + lies('prime-titel-abgleich.js')
 const A = 'B0HKLZZ54Y'
 const B = 'B0GVN98MKW'
 const TITEL_A = "Devils' Crest"
@@ -33,6 +33,8 @@ function globaleLaden() {
   k.globalThis = k
   vm.runInContext(lies('prime-stand.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
+  vm.runInContext(lies('prime-meldung-koerper.js'), k)
+  vm.runInContext(lies('prime-seitentitel.js'), k)
   return k
 }
 
@@ -136,7 +138,7 @@ function grundZeigen(knopf, gruende) {
 }
 
 console.log('SPA-Wechsel: Klick')
-const handler = ausschnitt(quelle, "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(quelle)
 
 async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false }) {
   const knopf = knopfNeu()

@@ -17,7 +17,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = readFileSync(resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const quelle = readFileSync(resolve(__dirname, 'prime-meldung-koerper.js'), 'utf8') + readFileSync(resolve(__dirname, 'prime-seitentitel.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
 const kasten = {}
 kasten.globalThis = kasten
 vm.runInNewContext(readFileSync(resolve(__dirname, 'prime-region.js'), 'utf8'), kasten)
@@ -73,8 +73,8 @@ function stueck(von, bis) {
   return quelle.slice(a, b)
 }
 
-/** Klick-Handler: ab `nichtAbrufbar` bis vor den „Jeder Schritt"-Block. Ergebnis 'weiter' = es wird gesendet. */
-const klickCode = stueck("const nichtAbrufbar = knopf.dataset.tot === 'true'", '    /**\n     * Jeder Schritt sagt')
+/** Klick-Handler: `klickBefund` ab `nichtAbrufbar` bis vor sein Ergebnis. Ergebnis 'weiter' = es wird gesendet, null = abgewiesen. */
+const klickCode = stueck("const nichtAbrufbar = knopf.dataset.tot === 'true'", '    return { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN }')
 function klick({ tot = 'false', geladen, gesperrt, soll, deutsch = false, regionDom = [] }) {
   const knopf = { dataset: { tot }, textContent: '', title: '' }
   const f = new Function(
@@ -92,15 +92,15 @@ function klick({ tot = 'false', geladen, gesperrt, soll, deutsch = false, region
   const a = klick({ geladen: 27, gesperrt: 24, soll: 51 })
   pruefe('Klick A: 27 lesbar + 24 gesperrt von 51, kein Deutsch → es wird gesendet', a.ergebnis === 'weiter', a)
   const a2 = klick({ geladen: 27, gesperrt: 10, soll: 51 })
-  pruefe('Klick Gegenfall: 27 lesbar + 10 gesperrt von 51 → gesperrt, Text nennt das Gelesene', a2.ergebnis === undefined && a2.text === '27 Folgen gelesen — mehr zeigt die Seite nicht', a2)
+  pruefe('Klick Gegenfall: 27 lesbar + 10 gesperrt von 51 → gesperrt, Text nennt das Gelesene', a2.ergebnis === null && a2.text === '27 Folgen gelesen — mehr zeigt die Seite nicht', a2)
   const a3 = klick({ geladen: 27, soll: 51 })
-  pruefe('Klick Gegenfall: nichts gesperrt → ebenso, ohne „fehlen"', a3.ergebnis === undefined && a3.text === '27 Folgen gelesen — mehr zeigt die Seite nicht' && !/fehlen/.test(a3.text), a3)
+  pruefe('Klick Gegenfall: nichts gesperrt → ebenso, ohne „fehlen"', a3.ergebnis === null && a3.text === '27 Folgen gelesen — mehr zeigt die Seite nicht' && !/fehlen/.test(a3.text), a3)
   const a4 = klick({ geladen: 27, gesperrt: 10, soll: 51, regionDom: new Array(24) })
   pruefe('Klick: Sperren aus dem DOM zählen ebenfalls', a4.ergebnis === 'weiter', a4)
   const b = klick({ tot: 'true', geladen: 0, gesperrt: 24, soll: 24 })
   pruefe('Klick B: Knopf stand auf „nicht mehr verfügbar" (tot) → es wird gesendet', b.ergebnis === 'weiter', b)
   const b2 = klick({ tot: 'false', geladen: 0, gesperrt: 24, soll: 24 })
-  pruefe('Klick: ohne lesbare Folge und ohne tot-Marke bleibt es still (Knopf muss tot setzen)', b2.ergebnis === undefined && b2.text === '', b2)
+  pruefe('Klick: ohne lesbare Folge und ohne tot-Marke bleibt es still (Knopf muss tot setzen)', b2.ergebnis === null && b2.text === '', b2)
 }
 
 /** Knopf: regionWeg aus Zählwerk, dann der Regionszweig. */
@@ -159,7 +159,7 @@ pruefe('Knopf: nichts gesperrt → „25 fehlen noch"',
   /— 25 fehlen noch$/.test(fehlenText({ geladen: 27, wegInRegion: 0, gesamt: 52, deutsch: true })))
 
 /** Notiz der Meldung: der Ausdruck aus `amazon.js` wird ausgewertet, nicht per Regex gesucht. */
-const notizAusdruck = stueck('(vollstaendig\n              ? geladen === 1 && !gesehen.gesamt', 'Rest ungeprüft`)') + 'Rest ungeprüft`)'
+const notizAusdruck = stueck('(vollstaendig\n        ? geladen === 1 && !gesehen.gesamt', 'Rest ungeprüft`)') + 'Rest ungeprüft`)'
 function notiz({ vollstaendig, geladen, gesperrtN, gesamt }) {
   const f = new Function('vollstaendig', 'geladen', 'gesperrtN', 'gesehen', `return ${notizAusdruck}`)
   return f(vollstaendig, geladen, gesperrtN, { gesamt })

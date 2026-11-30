@@ -137,7 +137,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Hanni und Nanni (2570) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.5ac0bd34-b6a7-43a9-a3fb-3ee4e0d39a79 | ja |
 | Alice im Wunderland (2572) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.3c42198b-fba4-44fd-bbdb-affbb8314fa7 | ja |
 | Die Abenteuer des kleinen Panda (2611) | Amazon Prime Video | amazon:amzn1.dv.gti.39344d14-c9e5-4500-b27a-95ceb2c368a3 | ja |
-| Evangelion: 1.11 - You Are (Not) Alone. (2759) | Amazon Video | amazon:amzn1.dv.gti.e5518578-d70e-44f1-aca2-1858375be1cc | ja |
+| Evangelion Shin Movie: Jo (2759) | Amazon Video | amazon:amzn1.dv.gti.e5518578-d70e-44f1-aca2-1858375be1cc | ja |
 | Sindbad (2825) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.a0f6d8fc-33d7-4fa3-9146-a5d1e0c07453 | ja |
 | Sindbad (2825) | Amazon Video | amazon:amzn1.dv.gti.32a9f6c7-9829-91d4-1d44-a4a046112f94 | ja |
 | Pokémon: Der Aufstieg von Darkrai (2847) | Amazon Video | amazon:amzn1.dv.gti.d0b902ae-1e48-f5b6-ac50-a653d525e472 | ja |
@@ -346,7 +346,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Keijo!!!!!!!! (21639) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.7ab31f73-36b6-c891-7ae5-a11f3492c445 | nein |
 | Kuroko’s Basketball - Winter Cup Highlights Movie 1 Shadow and Light (102093) | Amazon Prime Video | amazon:amzn1.dv.gti.9095f403-0aba-4d18-aea4-36284e16fb0c | nein |
 | Kuroko’s Basketball - Winter Cup Highlights Movie 3 Crossing the Door (102839) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.16237b7b-a9d0-4627-a66a-92056c885b38 | ja |
-| Danmachi: Sword Oratoria (21676) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a4b9065e-6871-85a9-7a1b-a856672444cd | ja |
+| DanMachi: Sword Oratoria (21676) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a4b9065e-6871-85a9-7a1b-a856672444cd | ja |
 | Küss ihn, nicht mich! (21686) | Crunchyroll | crunchyroll:GD9UV2JZQ | ja |
 | Küss ihn, nicht mich! (21686) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.bf543b3f-dfe3-4ced-a7ba-4864dad140d6 | nein |
 | Akashic Records of Bastard Magical Instructor (21700) | Crunchyroll | crunchyroll:GJWU2XGXK | ja |
@@ -361,8 +361,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Planetarian: Storyteller of the Stars (21771) | Amazon Prime Video | amazon:amzn1.dv.gti.bb817e63-f8b0-4b5a-bdcd-452af388d10d | ja |
 | K: Seven Stories Movie 1 - R:B - Blaze (21798) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.dedd5e76-6c7a-44eb-aebf-d6a1c09454cd | ja |
 | ACCA: 13-Territory Inspection Dept. (21823) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.9c971dde-934f-4872-9d32-51c409e8a889 | ja |
-| Armed Girl’s Machiavellism (21851) | Crunchyroll | crunchyroll:G2XU021ZW | nein |
-| Armed Girl’s Machiavellism (21851) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.36ada51d-4cc7-ee48-61ed-b19a071144e6 | ja |
+| Busou Shoujo Machiavellianism (21851) | Crunchyroll | crunchyroll:G2XU021ZW | nein |
+| Busou Shoujo Machiavellianism (21851) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.36ada51d-4cc7-ee48-61ed-b19a071144e6 | ja |
 | UQ Holder! Magister Negi Magi Negima! 2 (21855) | Crunchyroll | crunchyroll:G4VUQENVG | ja |
 | UQ Holder! Magister Negi Magi Negima! 2 (21855) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.2cbbb008-535b-45ab-1106-24fd7945eb0e | ja |
 | WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us? (21860) | Crunchyroll | crunchyroll:GN7UD4Q5K | ja |
@@ -464,7 +464,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | KonoSuba: God’s Blessing on This Wonderful World! The Movie - Legend of Crimson (102976) | Crunchyroll | crunchyroll:GMKUXV1Q3 | ja |
 | Girls und Panzer - Das Finale: Teil 2 (107208) | Amazon Prime Video | amazon:amzn1.dv.gti.95e48c2d-cb33-41f9-8f88-33927ff103a7 | ja |
 | Digimon Adventure: Last Evolution Kizuna (108260) | Amazon Video | amazon:amzn1.dv.gti.53305fda-6062-452a-8307-8b7917458d0d | ja |
-| Kabukicho Sherlock (103638) | Amazon Prime Video | amazon:amzn1.dv.gti.df405152-ba2d-4c9c-ba67-6097634219e5 | ja |
+| Kabukichou Sherlock (103638) | Amazon Prime Video | amazon:amzn1.dv.gti.df405152-ba2d-4c9c-ba67-6097634219e5 | ja |
 | Sakugan (108987) | Crunchyroll | crunchyroll:GN7UD7DK4 | nein |
 | Sakugan (108987) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8887496c-42eb-406d-a2ed-2fcaccca1108 | nein |
 | Mutafukaz (100356) | Amazon Prime Video | amazon:amzn1.dv.gti.68e09a60-41d1-4e0a-b976-f85e89193c09 | ja |
@@ -522,8 +522,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0ee3a766-c9d4-4545-8533-200068427531 | nein |
 | Mein Freund Tyrano: Für immer zusammen (111015) | Amazon Prime Video | amazon:amzn1.dv.gti.17b9832e-b798-4ebe-8eb2-c0d71c373160 | ja |
-| Noblesse (116005) | Crunchyroll | crunchyroll:G31UXPKD9 | ja |
-| Noblesse (116005) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a701007d-4f44-4e87-8aaf-885b83dc065a | nein |
+| NOBLESSE (116005) | Crunchyroll | crunchyroll:G31UXPKD9 | ja |
+| NOBLESSE (116005) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a701007d-4f44-4e87-8aaf-885b83dc065a | nein |
 | The God of High School (116006) | Crunchyroll | crunchyroll:GN7UNKE3D | ja |
 | The God of High School (116006) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.693798b4-2be7-4950-8c1e-05ecf1faf03a | nein |
 | Over the Sky (116226) | Amazon Video | amazon:amzn1.dv.gti.a4d4a67a-1144-46c2-814f-21f483ea39ba | ja |
@@ -543,8 +543,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Day I Became a God (118419) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.b42e11d8-1dac-425b-b169-00bb53ac2083 | nein |
 | She Professed Herself Pupil of the Wise Man (119056) | Crunchyroll | crunchyroll:GVWU8NVV2 | ja |
 | She Professed Herself Pupil of the Wise Man (119056) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.21211aa9-7320-47d7-8c9e-6d7438d15718 | nein |
-| The Dungeon of Black Company (120608) | Crunchyroll | crunchyroll:GG1U20Z5J | ja |
-| The Dungeon of Black Company (120608) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f5a5fcd6-41ab-4ef8-b11e-0b80bd4b940c | nein |
+| Meikyuu Black Company (120608) | Crunchyroll | crunchyroll:GG1U20Z5J | ja |
+| Meikyuu Black Company (120608) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f5a5fcd6-41ab-4ef8-b11e-0b80bd4b940c | nein |
 | Beauty Water (119978) | Amazon Video | amazon:amzn1.dv.gti.46ec2739-8105-49fa-aca6-5de4f07306f9 | ja |
 | Sing a Bit of Harmony (123899) | Crunchyroll | crunchyroll:GEVUZXDV2 | ja |
 | Sing a Bit of Harmony (123899) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7501adcf-3dff-4a06-95e0-f16b73b52406 | ja |

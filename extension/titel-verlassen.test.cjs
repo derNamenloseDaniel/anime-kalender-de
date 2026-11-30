@@ -10,7 +10,7 @@
 const vm = require('node:vm')
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
 const { baueUmgebung } = require('./test-melder-sandkasten.cjs')
-const { lies, knopfNeu, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const faelle = []
 const pruefe = (name, ok, gefunden) => {
@@ -122,7 +122,7 @@ async function netflix() {
 
 const quelle = lies('amazon.js')
 const A = 'B0LANDEI02'
-const handler = ausschnitt(quelle, "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(quelle)
 
 async function primeKlick({ vorKlick, mittendrin, mischung }) {
   const adresse = { kennung: A }
@@ -177,7 +177,7 @@ async function primeKlick({ vorKlick, mittendrin, mischung }) {
   /* Die echten Prime-Hilfen (Widerspruch, Erlaubnis) wie im Browser. */
   const welt = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set, setTimeout: () => 0 })
   welt.globalThis = welt
-  for (const d of ['prime-stand.js', 'prime-region.js']) vm.runInContext(lies(d), welt)
+  for (const d of ['prime-stand.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js']) vm.runInContext(lies(d), welt)
   echt.globalThis = welt
   if (vorKlick) adresse.kennung = null
   const lauf = handlerKompilieren(handler, echt).klick(null)
@@ -283,6 +283,9 @@ async function disney() {
   console.log('Disney+: melden()')
   const text = lies('disney.js')
   const funktion = ausschnitt(text, 'async function melden() {', '\n  }\n')
+  /* `melden` ruft zwei Hilfen aus derselben Datei; sie laufen im selben Sandkasten mit. */
+  const abschluss = ausschnitt(text, 'async function meldungAbschluss(', '\n  }\n')
+  const koerper = ausschnitt(text, 'function meldungKoerper(', '\n  }\n')
   const lauf = async ({ verlassenVorKlick, verlassenMittendrin, zweiFolgen }) => {
     const adresse = { kennung: 'abc' }
     const gesendet = []
@@ -305,7 +308,7 @@ async function disney() {
     const bindungsZeile = ausschnitt(text, 'const titelBindung = ', '\n').replace(/\n$/, '')
     const bindung = handlerKompilieren(bindungsZeile, { globalThis: welt, kennung: () => adresse.kennung, location: { href: '' } }).klick
     let nachlauf = 0
-    const { klick } = handlerKompilieren(`async function melden() {${funktion}`, {
+    const { klick } = handlerKompilieren(`(() => {\nasync function meldungAbschluss(${abschluss}\nfunction meldungKoerper(${koerper}\nasync function melden() {${funktion}\nreturn melden\n})()`, {
       titelBindung: bindung,
       briefkastenHolen: async () => { nachlauf++ },
       ergebnisse: [1, 2].slice(0, zweiFolgen ? 2 : 1).map((nummer) => ({ staffel: 1, nummer, sprachen: ['de'], titel: 'x' })),

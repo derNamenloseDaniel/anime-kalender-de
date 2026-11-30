@@ -11,7 +11,7 @@
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
 
-const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
 vm.runInThisContext(readFileSync(__dirname + '/prime-treffer-kopf.js', 'utf8'))
 
 const fehler = []
@@ -27,7 +27,7 @@ function schneide(name) {
 }
 const kernQuelle = quelltext.slice(quelltext.indexOf('  const titelKern ='), quelltext.indexOf('  /**', quelltext.indexOf('  const wortFolgePasst =')))
 const staffelQuelle = quelltext.slice(quelltext.indexOf('  const staffelImTitel ='), quelltext.indexOf('\n  }', quelltext.indexOf('  const staffelImTitel =')) + 4)
-const { beurteileTreffer } = new Function([kernQuelle, staffelQuelle, schneide('beurteileTreffer'), 'return { beurteileTreffer }'].join('\n'))()
+const { beurteileTreffer } = new Function([kernQuelle, staffelQuelle, schneide('typPasstFuer'), schneide('kernVorDemDoppelpunkt'), schneide('ohneBeiwerk'), schneide('suchBegriffVon'), schneide('gleichNamigeTreffer'), schneide('beurteileTreffer'), 'return { beurteileTreffer }'].join('\n'))()
 
 const karte = (titel, kennung, typ = 'TV Show') => ({ titel, typ, zugang: 'Entitled', url: `/gp/video/detail/${kennung}` })
 /* Die Seite aus Daniels Meldung: Treffer und Empfehlungsreihen in einer Kartenliste. */
@@ -57,9 +57,10 @@ pruefe('der „ähnlich"-Zweig wählt aus befund.treffer, nicht aus der Seite', 
 
 /* Fehler 1/3: ohne Zielmarke gilt der Namensvergleich, und ein nicht neu gebauter Kasten der Vorseite wird ersetzt. */
 {
-  const start = quelltext.indexOf('  function zeigeAuftragshinweis()')
-  const rumpf = quelltext.slice(start, quelltext.indexOf('if (imPlayer()) return false', start))
-  pruefe('Namensvergleich gilt auch ohne zielAsin', /if \(andereSeite \|\| !auftrag\.zielAsin\) \{[\s\S]*return false/.test(rumpf))
+  const start = quelltext.indexOf('  function seitenBezug(auftrag)')
+  if (start < 0) throw new Error('seitenBezug nicht gefunden')
+  const rumpf = quelltext.slice(start, quelltext.indexOf('\n  }\n', start))
+  pruefe('Namensvergleich gilt auch ohne zielAsin', /if \(andereSeite \|\| !auftrag\.zielAsin\) \{[\s\S]*return null/.test(rumpf))
   pruefe('Takt ruft den Helfer mit beiden Bauern und der Hülle', /globalThis\.akPrimeKastenNeu\(alterHinweis, kastenAdresse\(\), location\.pathname, \{ suche: zeigeSuchhinweis, titel: zeigeAuftragshinweis, huelle: /.test(quelltext))
 }
 

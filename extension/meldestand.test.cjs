@@ -65,6 +65,7 @@ function seite({ pruefstandAm = STAND, gemeldet = [], vermerk, listeVom = '2026-
   k.AK_OFFENE_AMAZON_ERZEUGT = listeVom
   vm.runInContext(lies('pruefstand-zeit.js'), k)
   vm.runInContext(lies('prime-such-bruecke.js'), k)
+  vm.runInContext(lies('prime-briefkasten.js'), k)
   const q = lies('amazon.js')
   vm.runInContext(
     [schneide(q, 'function nichtAngekommen('), schneide(q, 'async function briefkastenHolen(')].join('\n') +

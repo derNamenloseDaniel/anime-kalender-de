@@ -271,7 +271,7 @@ function takten(takte, durchlaeufe = 5) {
 
 /* Wie im Manifest: `prime-stand.js` und `prime-such-bruecke.js` vor `amazon.js`, das beim Melden `akPrimeMeldungEintragen` und `akPrimeVermerk` aufruft. */
 function ladeSkripte(sandkasten) {
-  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'amazon-knopf-zeichnen.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
+  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
 }
 
 function starte(seitenAsin, gespeichert = {}, liste = TEST_LISTE, alsVideoSeite = true, weitere = {}) {
@@ -1326,298 +1326,16 @@ void (async () => {
       uebersicht?.textContent,
     )
 
-    /**
-     * **Eine leere Prüfliste ist kein Fehler, sondern das Ziel.**
-     *
-     * Am 25.08.2026 um 05:07 hat der nächtliche Lauf die letzten
-     * Amazon-Meldungen übernommen. `offene-amazon.js` fiel damit auf null
-     * Einträge — und weil diese Zusicherungen die echte Liste lasen, wurden
-     * vier davon rot. Der Deploy blieb drei Läufe lang hängen, die Seite wurde
-     * nicht mehr ausgeliefert.
-     *
-     * Die Erweiterung selbst kam damit gut zurecht: Der Übersichts-Knopf
-     * schrieb „Prime: alles geprüft". Nur die Prüfung hielt das für einen
-     * Fehler.
-     *
-     * Diese Zeilen halten beides fest — dass die echte Liste sich laden lässt,
-     * und dass eine leere Liste sauber durchläuft.
-     */
-    {
-      const echt = readFileSync(__dirname + '/offene-amazon.js', 'utf8')
-      let geladen = null
-      try {
-        geladen = JSON.parse(
-          echt.replace(/^globalThis\.AK_OFFENE_AMAZON = /, '').replace(/;?\s*$/, ''),
-        )
-      } catch {
-        geladen = null
-      }
-      pruefe(
-        'die echte Prüfliste ist gültiges JSON',
-        geladen !== null && typeof geladen === 'object',
-      )
-
-      const leer = starte('B000LEERAA', {}, {})
-      takten(leer.takte)
-      const knopf = leer.angehaengt.find((e) => e.className.includes('ak-uebersicht'))
-      pruefe(
-        'eine leere Prüfliste läuft durch und sagt es',
-        Boolean(knopf) && /alles geprüft|0 Prime-Titel/.test(knopf.textContent),
-        knopf?.textContent,
-      )
-    }
-
-    /*
-      **Nichts schreiben, was sich nicht geändert hat.**
-
-      Daniel am 30.08.2026, mit Videomitschnitt aus dem Elements-Tab: „im
-      element tab flackern die elemente der extension, warum ist das per
-      intervall statt per eventing gemacht?"
-
-      Der Takt war nicht die Ursache. `zeichnen()` steigt aus, wenn sich der
-      Stand nicht geändert hat — nur liefen die Zuweisungen davor jedes Mal
-      durch. Allen voran `dataset.diag`: Es trug vier Taktmesswerte, die sich
-      zweimal je Sekunde ändern.
-
-      Verhaltensecht ist das schwer zu messen (der Elements-Tab lässt sich nicht
-      nachbauen). Am Quelltext ist es ablesbar, und die beiden Regeln sind die
-      ganze Aussage.
-    */
-    {
-      const quelle = readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon.js', 'utf8')
-      const diagBlock = quelle.slice(quelle.indexOf("setzData(knopf, 'diag'"), quelle.indexOf("setzData(knopf, 'diag'") + 2000)
-      pruefe(
-        'die Diagnose am Knopf trägt keine Taktmesswerte mehr',
-        !/taktMs:|taktSchnitt:|taktMax:/.test(diagBlock),
-      )
-      pruefe('sie wird nur bei Änderung geschrieben', /setzData\(knopf, 'diag'/.test(quelle))
-      pruefe(
-        'die Schutzfläche setzt ihre Maße nur bei Änderung',
-        !/schutzflaeche\.style\.(left|top|right|bottom|width|height) =/.test(quelle),
-      )
-      pruefe(
-        'der Übersichts-Knopf schreibt Text und Tooltip nur bei Änderung',
-        !/uebersichtKnopf\.(textContent|title) =/.test(quelle),
-      )
-      /*
-        **Es gibt genau einen Auftragskasten.**
-
-        Daniel am 30.08.2026, mit Bild: „hab es als 1-12 gemeldet, jetzt ist das
-        div doppelt dort?" Der Bereichs-Knopf ruft `zeigeAuftragshinweis()`
-        erneut auf; der Takt räumte den alten Kasten ab, dieser Aufrufer nicht.
-        Die erzeugende Stelle weiß immer, dass es nur einen geben darf — ein
-        Vorsatz je Aufrufer wird vergessen.
-      */
-      /*
-        Seit 4.11.0 wird der Kasten nicht mehr gelöscht und neu gebaut, sondern
-        wiederverwendet: `kastenSkelett()` gibt den vorhandenen zurück und
-        ersetzt ihn nur, wenn die Adresse gewechselt hat. Damit gibt es
-        weiterhin genau einen — auf dem Weg, der auch das Flackern beendet.
-      */
-      /*
-        Das Gerüst steht seit dem 10.09.2026 in `box.js` — dieselbe Regel, aber
-        für alle drei Anbieter. Geprüft wird deshalb dort, nicht mehr in
-        `kastenSkelett()`, das den Kasten nur noch anfordert.
-      */
-      const skelett = require('node:fs').readFileSync(__dirname + '/box.js', 'utf8')
-      pruefe(
-        'kastenSkelett gibt einen vorhandenen Kasten zurück statt einen zweiten zu bauen',
-        /if \(kasten\) return kasten/.test(skelett),
-      )
-      pruefe(
-        'und ersetzt ihn beim Adresswechsel',
-        /dataset\.fuerAdresse !== fuerAdresse/.test(skelett) && /kasten\.remove\(\)/.test(skelett),
-      )
-      /*
-        **Der Kasten wird genau einmal abgerissen: wenn niemand ihn sehen soll.**
-
-        Das ist die Zusicherung, die den Fehler aus dem Video vom 02.09.2026
-        festhält. `zeigeAuftragshinweis()` läuft bei jedem Takt — zweimal je
-        Sekunde —, und solange irgendeine Stelle im Zeichenpfad den Kasten
-        entfernte, flogen Melde-Knopf, Prüflisten-Knopf und Debugleiste jedes
-        Mal mit heraus und mussten zurück. Sichtbar war das als Aufploppen in
-        Stufen (Frames 196, 239/240, 277/278) — Daniels Vorgabe danach: „es soll
-        ruhig sein, möglichst wenig ui changes, kein flackern."
-
-        Erlaubt bleibt die eine Stelle im Player: Wer fernsieht, soll nichts von
-        der Erweiterung sehen (30.08.2026). Kommt eine zweite dazu, ist das
-        Flackern zurück — deshalb zählt diese Prüfung, statt zu beschreiben.
-      */
-      const abrisse = (quelle.match(/\.ak-amazon-suchhinweis'\)\?\.remove\(\)/g) ?? []).length
-      /*
-        **Die Marke „gemeldet ✓" wird gesetzt UND zurückgenommen.**
-
-        In 4.13.2 wurde sie nur gesetzt. Der Kasten überlebt den Wechsel zum
-        nächsten Titel, und damit stand sie dort weiter: „Detektiv Conan …"
-        zeigte gleichzeitig einen grünen „melden"-Knopf und daneben
-        „gemeldet ✓" (Daniel, 06.09.2026, mit Bild — „ich hab das noch nicht
-        gemeldet, da steht gemeldet"). Zwei Aussagen, die sich widersprechen,
-        und die falsche sah aus wie ein Ergebnis.
-      */
-      /*
-        **Und nur eine Stelle entscheidet, ob sie steht.**
-
-        In 4.13.6 setzte der Zweig „alles durch" die Marke direkt, während der
-        Takt darüber sie aus dem Pfad-Merker ableitete — zwei Quellen für
-        dieselbe Anzeige, und sie erschien und verschwand im Halbsekundentakt.
-        Wer die Marke will, setzt den
-        Merker; angezeigt wird sie an genau einer Stelle.
-      */
-      pruefe(
-        'die Marke hat genau eine Anzeigestelle',
-        /* Seit 17.09.2026 zwei Setzer (alles durch / weiter mit Staffel N), beide über denselben Merker. */
-        (quelle.match(/gemeldetMarke\(true, /g) ?? []).length === 2,
-        (quelle.match(/gemeldetMarke\(true, /g) ?? []).length + ' Stellen',
-      )
-      pruefe(
-        '… und wer sie setzt, merkt sich den Pfad',
-        /* Seit 4.20.20 hat „alles gemeldet" einen eigenen Merker (`durchFuerPfad`), der wieder fällt. */
-        (quelle.match(/durchFuerPfad = location\.pathname[\s\S]{0,120}gemeldetMarke\(true, /g) ?? []).length === 2,
-        'der Merker wird nicht zusammen mit der Marke gesetzt',
-      )
-      pruefe(
-        'die Marke „gemeldet ✓" wird auch wieder zurückgenommen',
-        /gemeldetMarke\(true, /.test(quelle) && /gemeldetMarke\(false\)/.test(quelle),
-        'nur eine der beiden Richtungen gefunden',
-      )
-      pruefe(
-        'genau eine Stelle entfernt den Kasten',
-        abrisse === 1,
-        abrisse + ' Stellen',
-      )
-      /*
-        Sie steht im Unsichtbar-Zweig, und der hat seit 4.12.6 zwei Gruende:
-        den Player (30.08.2026) und eine Seite, die nichts mit Prime Video zu
-        tun hat (05.09.2026). Beide in **einer** Bedingung — ein zweiter
-        Abriss brachte das Flackern zurueck.
-      */
-      pruefe(
-        'und sie steht im Unsichtbar-Zweig (Player oder fremde Seite)',
-        /imPlayer\(\) \|\| !seiteGehtUnsAn\(\)\)\s*\{[^}]*\.ak-amazon-suchhinweis'\)\?\.remove\(\)/s.test(
-          quelle,
-        ),
-      )
-      /*
-        Und der Inhalt wird nur bei echter Änderung ersetzt — sonst verlöre ein
-        Haken, den Daniel gerade gesetzt hat, im nächsten halben Takt seinen
-        Zustand.
-      */
-      /*
-        **Kein Knopf zeigt sich außerhalb des Kastens.**
-
-        Beide entstehen frei am `body` und ziehen im Takt ein; dazwischen
-        standen sie an ihren alten Plätzen und damit über dem Kasten (Daniel,
-        02.09.2026, mit zwei Bildern: „da tauchen alte knöpfe teilweise noch auf
-        bis box ganz geladen ist … sie sollen gar nicht erst erscheinen").
-
-        Die Regel galt für den Melde-Knopf und nicht für den Prüflisten-Knopf —
-        ausgerechnet den, der als Erster da ist. Geprüft wird das Stylesheet,
-        weil dort die Antwort steht.
-      */
-      const css = readFileSync(__dirname + '/melder.css', 'utf8')
-      pruefe(
-        'der Melde-Knopf ist unsichtbar, solange er draußen steht',
-        /\.ak-amazon-knopf:not\(\.ak-amazon-knopf-innen\)/.test(css),
-      )
-      pruefe(
-        'und der Prüflisten-Knopf genauso',
-        /\.ak-uebersicht:not\(\.ak-uebersicht-innen\)/.test(css),
-      )
-      /*
-        **Die beiden Pillen der Fußzeile teilen ihre Maße.**
-
-        Ein `<button>` und ein `<a>` nebeneinander laufen auseinander, sobald
-        jeder seine Höhe selbst aus Schrift und Innenabstand bildet — genau das
-        war zu sehen. Steht
-        die Geometrie in einer Regel für beide, kann das nicht mehr passieren.
-      */
-      pruefe(
-        'beide Pillen der Fußzeile stehen in einer Regel',
-        /\.ak-such-fuss a,\s*\.ak-such-fuss \.ak-uebersicht-innen \{/.test(css),
-      )
-      /*
-        Gemessen wird der **Block**, nicht ein Abstand in Zeichen: Ein Kommentar
-        dazwischen verändert die Zeichenzahl, nicht die Regel — und eine
-        Zusicherung, die daran scheitert, meldet einen Fehler, den es nicht gibt
-        (passiert beim nächsten Umbau derselben Regel, 02.09.2026).
-      */
-      const pillenBlock = css.slice(
-        css.indexOf('.ak-such-fuss a,'),
-        css.indexOf('}', css.indexOf('.ak-such-fuss a,')),
-      )
-      pruefe(
-        'und ihre Höhe hängt nicht an der Schrift',
-        /min-height: 26px/.test(pillenBlock),
-        pillenBlock.slice(0, 120),
-      )
-      /*
-        Beide Hälften sind gleich breit — sonst sitzt der Knopf je nach Länge
-        seiner Beschriftung woanders.
-      */
-      /*
-        **Die Aufteilung wird gemessen, nicht im Stylesheet gesucht.**
-
-        Hier stand eine Zusicherung auf `grid-template-columns: 1fr 1fr`. Sie
-        prüfte das **Wie** statt die **Sache** und wurde rot, als dieselbe
-        Aufteilung auf `flex: 1 1 0` umgestellt wurde — obwohl die Hälften
-        danach genauso gleich waren (03.09.2026).
-
-        Was zählt, misst `npm run check:kasten` in Chromium: gleiche Breite bei
-        zwei Knöpfen, volle Breite bei einem. Eine Textsuche im Stylesheet kann
-        das nicht — sie kennt nur die Schreibweise, die zufällig gerade dort
-        steht.
-      */
-      pruefe('beide Pillen füllen ihren Platz', /width: 100%/.test(pillenBlock))
-      pruefe(
-        'die Aufteilung der Fußzeile wird in check:kasten gemessen',
-        readFileSync(__dirname + '/../tools/melder-kasten-bild.mjs', 'utf8').includes(
-          'ohne aniSearch nimmt der Prüflisten-Knopf die ganze Zeile',
-        ),
-      )
-      pruefe(
-        'die Inhaltszeile vergleicht ihre Signatur, bevor sie neu füllt',
-        /inhalt\.dataset\.signatur === signatur/.test(quelle) && /inhalt\.dataset\.signatur = signatur/.test(quelle),
-      )
-      pruefe(
-        'hinweisKasten baut den Kasten nicht selbst',
-        !quelle
-          .slice(quelle.indexOf('function hinweisKasten'), quelle.indexOf('function hinweisKasten') + 900)
-          .includes("createElement('div')"),
-      )
-      /*
-        **Die Suchadresse wird abgehakt, auch ohne `url` am Eintrag.**
-
-        „nach der meldung ist der eintrag weiterhin in der prüfliste" — der
-        Eintrag aus der Suche trägt nur Titel und `ausSuche`, die Adresse steht
-        im Auftrag (`suchUrl`).
-      */
-      pruefe(
-        'nach dem Melden fällt die Suchadresse aus der Liste',
-        quelle.includes('suchauftrag()?.suchUrl') && quelle.includes('await suchAbhaken(suchAdresse)'),
-      )
-      /* Und keine AniList-Verweise mehr — sie sagen nichts über die Zuordnung. */
-      /*
-        **Der Befund kommt aus den Folgen, nicht aus dem Sammel-Set.**
-
-        Daniel am 30.08.2026 an „Hell Mode": Der Knopf sagte „🇩🇪 Deutsch · 12
-        Folgen", die Seite zeigte „Wiedergabesprachen: 日本語" und darunter
-        „Untertitel: Deutsch". Sein Diagnosebericht belegt es: alle zwölf Folgen
-        tragen `["日本語"]`, nur `gesehen.sprachen` enthielt Deutsch. Gegenprobe
-        bei ADN — dort gibt es den Titel nur mit Untertiteln.
-
-        Die Quelle ist ein Fund **ohne Folgennummer** aus der Rückfallebene des
-        Mitlesers: Er landet nicht in `jeFolge`, seine Sprachen aber im Set.
-        Wo Folgendaten vorliegen, entscheiden sie — dieselbe Regel, die dieses
-        Projekt bei Crunchyroll längst zieht.
-      */
-      pruefe(
-        'der Befund liest die Folgen, wo es welche gibt',
-        quelle.includes('gesehen.jeFolge.size') && quelle.includes('deutschInFolgen()'),
-      )
-
-      /* Nur echte Verweise — der Kommentar zitiert Daniels Satz und darf stehen. */
-      pruefe('keine AniList-Verweise mehr im Kasten', !quelle.includes('https://anilist.co/anime/'))
-    }
+    pruefeLeerePruefliste()
+    const quelle =
+      readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon.js', 'utf8')
+    const css = readFileSync(__dirname + '/melder.css', 'utf8')
+    pruefeNurBeiAenderung(quelle)
+    pruefeKastenWiederverwendet()
+    pruefeMarkeUndAbriss(quelle)
+    pruefeKnoepfeNurImKasten(css)
+    pruefePillenDerFusszeile(css)
+    pruefeInhaltUndBefund(quelle)
 
     console.log()
     if (fehler.length) {
@@ -1640,6 +1358,286 @@ void (async () => {
      * zuerst, ob ihr Name in der Ausgabe steht.
      */
   }, 2600)
+}
+
+/**
+ * **Eine leere Prüfliste ist kein Fehler, sondern das Ziel.**
+ *
+ * Am 25.08.2026 um 05:07 hat der nächtliche Lauf die letzten
+ * Amazon-Meldungen übernommen. `offene-amazon.js` fiel damit auf null
+ * Einträge — und weil diese Zusicherungen die echte Liste lasen, wurden
+ * vier davon rot. Der Deploy blieb drei Läufe lang hängen, die Seite wurde
+ * nicht mehr ausgeliefert.
+ *
+ * Die Erweiterung selbst kam damit gut zurecht: Der Übersichts-Knopf
+ * schrieb „Prime: alles geprüft". Nur die Prüfung hielt das für einen
+ * Fehler.
+ *
+ * Diese Zeilen halten beides fest — dass die echte Liste sich laden lässt,
+ * und dass eine leere Liste sauber durchläuft.
+ */
+function pruefeLeerePruefliste() {
+  const echt = readFileSync(__dirname + '/offene-amazon.js', 'utf8')
+  let geladen = null
+  try {
+    geladen = JSON.parse(echt.replace(/^globalThis\.AK_OFFENE_AMAZON = /, '').replace(/;?\s*$/, ''))
+  } catch {
+    geladen = null
+  }
+  pruefe('die echte Prüfliste ist gültiges JSON', geladen !== null && typeof geladen === 'object')
+
+  const leer = starte('B000LEERAA', {}, {})
+  takten(leer.takte)
+  const knopf = leer.angehaengt.find((e) => e.className.includes('ak-uebersicht'))
+  pruefe(
+    'eine leere Prüfliste läuft durch und sagt es',
+    Boolean(knopf) && /alles geprüft|0 Prime-Titel/.test(knopf.textContent),
+    knopf?.textContent,
+  )
+}
+
+/*
+  **Nichts schreiben, was sich nicht geändert hat.**
+
+  Daniel am 30.08.2026, mit Videomitschnitt aus dem Elements-Tab: „im
+  element tab flackern die elemente der extension, warum ist das per
+  intervall statt per eventing gemacht?"
+
+  Der Takt war nicht die Ursache. `zeichnen()` steigt aus, wenn sich der
+  Stand nicht geändert hat — nur liefen die Zuweisungen davor jedes Mal
+  durch. Allen voran `dataset.diag`: Es trug vier Taktmesswerte, die sich
+  zweimal je Sekunde ändern.
+
+  Verhaltensecht ist das schwer zu messen (der Elements-Tab lässt sich nicht
+  nachbauen). Am Quelltext ist es ablesbar, und die beiden Regeln sind die
+  ganze Aussage.
+*/
+function pruefeNurBeiAenderung(quelle) {
+  const diagBlock = quelle.slice(quelle.indexOf("setzData(knopf, 'diag'"), quelle.indexOf("setzData(knopf, 'diag'") + 2000)
+  pruefe(
+    'die Diagnose am Knopf trägt keine Taktmesswerte mehr',
+    !/taktMs:|taktSchnitt:|taktMax:/.test(diagBlock),
+  )
+  pruefe('sie wird nur bei Änderung geschrieben', /setzData\(knopf, 'diag'/.test(quelle))
+  pruefe(
+    'die Schutzfläche setzt ihre Maße nur bei Änderung',
+    !/schutzflaeche\.style\.(left|top|right|bottom|width|height) =/.test(quelle),
+  )
+  pruefe(
+    'der Übersichts-Knopf schreibt Text und Tooltip nur bei Änderung',
+    !/uebersichtKnopf\.(textContent|title) =/.test(quelle),
+  )
+}
+
+/*
+  **Es gibt genau einen Auftragskasten.**
+
+  Daniel am 30.08.2026, mit Bild: „hab es als 1-12 gemeldet, jetzt ist das
+  div doppelt dort?" Der Bereichs-Knopf ruft `zeigeAuftragshinweis()`
+  erneut auf; der Takt räumte den alten Kasten ab, dieser Aufrufer nicht.
+  Die erzeugende Stelle weiß immer, dass es nur einen geben darf — ein
+  Vorsatz je Aufrufer wird vergessen.
+
+  Seit 4.11.0 wird der Kasten nicht mehr gelöscht und neu gebaut, sondern
+  wiederverwendet: `kastenSkelett()` gibt den vorhandenen zurück und
+  ersetzt ihn nur, wenn die Adresse gewechselt hat. Damit gibt es
+  weiterhin genau einen — auf dem Weg, der auch das Flackern beendet.
+
+  Das Gerüst steht seit dem 10.09.2026 in `box.js` — dieselbe Regel, aber
+  für alle drei Anbieter. Geprüft wird deshalb dort, nicht mehr in
+  `kastenSkelett()`, das den Kasten nur noch anfordert.
+*/
+function pruefeKastenWiederverwendet() {
+  const skelett = require('node:fs').readFileSync(__dirname + '/box.js', 'utf8')
+  pruefe(
+    'kastenSkelett gibt einen vorhandenen Kasten zurück statt einen zweiten zu bauen',
+    /if \(kasten\) return kasten/.test(skelett),
+  )
+  pruefe(
+    'und ersetzt ihn beim Adresswechsel',
+    /dataset\.fuerAdresse !== fuerAdresse/.test(skelett) && /kasten\.remove\(\)/.test(skelett),
+  )
+}
+
+/*
+  **Der Kasten wird genau einmal abgerissen: wenn niemand ihn sehen soll.**
+
+  Das ist die Zusicherung, die den Fehler aus dem Video vom 02.09.2026
+  festhält. `zeigeAuftragshinweis()` läuft bei jedem Takt — zweimal je
+  Sekunde —, und solange irgendeine Stelle im Zeichenpfad den Kasten
+  entfernte, flogen Melde-Knopf, Prüflisten-Knopf und Debugleiste jedes
+  Mal mit heraus und mussten zurück. Sichtbar war das als Aufploppen in
+  Stufen (Frames 196, 239/240, 277/278) — Daniels Vorgabe danach: „es soll
+  ruhig sein, möglichst wenig ui changes, kein flackern."
+
+  Erlaubt bleibt die eine Stelle im Player: Wer fernsieht, soll nichts von
+  der Erweiterung sehen (30.08.2026). Kommt eine zweite dazu, ist das
+  Flackern zurück — deshalb zählt diese Prüfung, statt zu beschreiben.
+
+  **Die Marke „gemeldet ✓" wird gesetzt UND zurückgenommen.**
+
+  In 4.13.2 wurde sie nur gesetzt. Der Kasten überlebt den Wechsel zum
+  nächsten Titel, und damit stand sie dort weiter: „Detektiv Conan …"
+  zeigte gleichzeitig einen grünen „melden"-Knopf und daneben
+  „gemeldet ✓" (Daniel, 06.09.2026, mit Bild — „ich hab das noch nicht
+  gemeldet, da steht gemeldet"). Zwei Aussagen, die sich widersprechen,
+  und die falsche sah aus wie ein Ergebnis.
+
+  **Und nur eine Stelle entscheidet, ob sie steht.**
+
+  In 4.13.6 setzte der Zweig „alles durch" die Marke direkt, während der
+  Takt darüber sie aus dem Pfad-Merker ableitete — zwei Quellen für
+  dieselbe Anzeige, und sie erschien und verschwand im Halbsekundentakt.
+  Wer die Marke will, setzt den
+  Merker; angezeigt wird sie an genau einer Stelle.
+*/
+function pruefeMarkeUndAbriss(quelle) {
+  const abrisse = (quelle.match(/\.ak-amazon-suchhinweis'\)\?\.remove\(\)/g) ?? []).length
+  pruefe(
+    'die Marke hat genau eine Anzeigestelle',
+    /* Seit 17.09.2026 zwei Setzer (alles durch / weiter mit Staffel N), beide über denselben Merker. */
+    (quelle.match(/gemeldetMarke\(true, /g) ?? []).length === 2,
+    (quelle.match(/gemeldetMarke\(true, /g) ?? []).length + ' Stellen',
+  )
+  pruefe(
+    '… und wer sie setzt, merkt sich den Pfad',
+    /* Seit 4.20.20 hat „alles gemeldet" einen eigenen Merker (`durchFuerPfad`), der wieder fällt. */
+    (quelle.match(/durchFuerPfad = location\.pathname[\s\S]{0,120}gemeldetMarke\(true, /g) ?? []).length === 2,
+    'der Merker wird nicht zusammen mit der Marke gesetzt',
+  )
+  pruefe(
+    'die Marke „gemeldet ✓" wird auch wieder zurückgenommen',
+    /gemeldetMarke\(true, /.test(quelle) && /gemeldetMarke\(false\)/.test(quelle),
+    'nur eine der beiden Richtungen gefunden',
+  )
+  pruefe('genau eine Stelle entfernt den Kasten', abrisse === 1, abrisse + ' Stellen')
+  /*
+    Sie steht im Unsichtbar-Zweig, und der hat seit 4.12.6 zwei Gruende:
+    den Player (30.08.2026) und eine Seite, die nichts mit Prime Video zu
+    tun hat (05.09.2026). Beide in **einer** Bedingung — ein zweiter
+    Abriss brachte das Flackern zurueck.
+  */
+  pruefe(
+    'und sie steht im Unsichtbar-Zweig (Player oder fremde Seite)',
+    /imPlayer\(\) \|\| !seiteGehtUnsAn\(\)\)\s*\{[^}]*\.ak-amazon-suchhinweis'\)\?\.remove\(\)/s.test(quelle),
+  )
+}
+
+/*
+  Und der Inhalt wird nur bei echter Änderung ersetzt — sonst verlöre ein
+  Haken, den Daniel gerade gesetzt hat, im nächsten halben Takt seinen
+  Zustand.
+
+  **Kein Knopf zeigt sich außerhalb des Kastens.**
+
+  Beide entstehen frei am `body` und ziehen im Takt ein; dazwischen
+  standen sie an ihren alten Plätzen und damit über dem Kasten (Daniel,
+  02.09.2026, mit zwei Bildern: „da tauchen alte knöpfe teilweise noch auf
+  bis box ganz geladen ist … sie sollen gar nicht erst erscheinen").
+
+  Die Regel galt für den Melde-Knopf und nicht für den Prüflisten-Knopf —
+  ausgerechnet den, der als Erster da ist. Geprüft wird das Stylesheet,
+  weil dort die Antwort steht.
+*/
+function pruefeKnoepfeNurImKasten(css) {
+  pruefe(
+    'der Melde-Knopf ist unsichtbar, solange er draußen steht',
+    /\.ak-amazon-knopf:not\(\.ak-amazon-knopf-innen\)/.test(css),
+  )
+  pruefe('und der Prüflisten-Knopf genauso', /\.ak-uebersicht:not\(\.ak-uebersicht-innen\)/.test(css))
+}
+
+/*
+  **Die beiden Pillen der Fußzeile teilen ihre Maße.**
+
+  Ein `<button>` und ein `<a>` nebeneinander laufen auseinander, sobald
+  jeder seine Höhe selbst aus Schrift und Innenabstand bildet — genau das
+  war zu sehen. Steht
+  die Geometrie in einer Regel für beide, kann das nicht mehr passieren.
+*/
+function pruefePillenDerFusszeile(css) {
+  pruefe(
+    'beide Pillen der Fußzeile stehen in einer Regel',
+    /\.ak-such-fuss a,\s*\.ak-such-fuss \.ak-uebersicht-innen \{/.test(css),
+  )
+  /*
+    Gemessen wird der **Block**, nicht ein Abstand in Zeichen: Ein Kommentar
+    dazwischen verändert die Zeichenzahl, nicht die Regel — und eine
+    Zusicherung, die daran scheitert, meldet einen Fehler, den es nicht gibt
+    (passiert beim nächsten Umbau derselben Regel, 02.09.2026).
+  */
+  const pillenBlock = css.slice(
+    css.indexOf('.ak-such-fuss a,'),
+    css.indexOf('}', css.indexOf('.ak-such-fuss a,')),
+  )
+  pruefe('und ihre Höhe hängt nicht an der Schrift', /min-height: 26px/.test(pillenBlock), pillenBlock.slice(0, 120))
+  /*
+    Beide Hälften sind gleich breit — sonst sitzt der Knopf je nach Länge
+    seiner Beschriftung woanders.
+
+    **Die Aufteilung wird gemessen, nicht im Stylesheet gesucht.**
+
+    Hier stand eine Zusicherung auf `grid-template-columns: 1fr 1fr`. Sie
+    prüfte das **Wie** statt die **Sache** und wurde rot, als dieselbe
+    Aufteilung auf `flex: 1 1 0` umgestellt wurde — obwohl die Hälften
+    danach genauso gleich waren (03.09.2026).
+
+    Was zählt, misst `npm run check:kasten` in Chromium: gleiche Breite bei
+    zwei Knöpfen, volle Breite bei einem. Eine Textsuche im Stylesheet kann
+    das nicht — sie kennt nur die Schreibweise, die zufällig gerade dort
+    steht.
+  */
+  pruefe('beide Pillen füllen ihren Platz', /width: 100%/.test(pillenBlock))
+  pruefe(
+    'die Aufteilung der Fußzeile wird in check:kasten gemessen',
+    readFileSync(__dirname + '/../tools/melder-kasten-bild.mjs', 'utf8').includes(
+      'ohne aniSearch nimmt der Prüflisten-Knopf die ganze Zeile',
+    ),
+  )
+}
+
+/*
+  **Die Suchadresse wird abgehakt, auch ohne `url` am Eintrag.**
+
+  „nach der meldung ist der eintrag weiterhin in der prüfliste" — der
+  Eintrag aus der Suche trägt nur Titel und `ausSuche`, die Adresse steht
+  im Auftrag (`suchUrl`).
+
+  **Der Befund kommt aus den Folgen, nicht aus dem Sammel-Set.**
+
+  Daniel am 30.08.2026 an „Hell Mode": Der Knopf sagte „🇩🇪 Deutsch · 12
+  Folgen", die Seite zeigte „Wiedergabesprachen: 日本語" und darunter
+  „Untertitel: Deutsch". Sein Diagnosebericht belegt es: alle zwölf Folgen
+  tragen `["日本語"]`, nur `gesehen.sprachen` enthielt Deutsch. Gegenprobe
+  bei ADN — dort gibt es den Titel nur mit Untertiteln.
+
+  Die Quelle ist ein Fund **ohne Folgennummer** aus der Rückfallebene des
+  Mitlesers: Er landet nicht in `jeFolge`, seine Sprachen aber im Set.
+  Wo Folgendaten vorliegen, entscheiden sie — dieselbe Regel, die dieses
+  Projekt bei Crunchyroll längst zieht.
+*/
+function pruefeInhaltUndBefund(quelle) {
+  pruefe(
+    'die Inhaltszeile vergleicht ihre Signatur, bevor sie neu füllt',
+    /inhalt\.dataset\.signatur === signatur/.test(quelle) && /inhalt\.dataset\.signatur = signatur/.test(quelle),
+  )
+  pruefe(
+    'hinweisKasten baut den Kasten nicht selbst',
+    !quelle
+      .slice(quelle.indexOf('function hinweisKasten'), quelle.indexOf('function hinweisKasten') + 900)
+      .includes("createElement('div')"),
+  )
+  pruefe(
+    'nach dem Melden fällt die Suchadresse aus der Liste',
+    quelle.includes('suchauftrag()?.suchUrl') && quelle.includes('await suchAbhaken(suchAdresse)'),
+  )
+  pruefe(
+    'der Befund liest die Folgen, wo es welche gibt',
+    quelle.includes('gesehen.jeFolge.size') && quelle.includes('deutschInFolgen()'),
+  )
+
+  /* Nur echte Verweise — der Kommentar zitiert Daniels Satz und darf stehen. */
+  pruefe('keine AniList-Verweise mehr im Kasten', !quelle.includes('https://anilist.co/anime/'))
 }
 
 /**
@@ -1801,7 +1799,7 @@ for (const pfad of ['/', '/gp/video/storefront']) {
  * wieder in einer Zeile zusammengesetzt werden.
  */
 {
-  const quelle = readFileSync(require('node:path').join(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon.js'), 'utf8')
+  const quelle = readFileSync(require('node:path').join(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'prime-listen-zeilen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon.js'), 'utf8')
   pruefe(
     'der Fortschritt steht ausgeschrieben, nicht als Bruch',
     quelle.includes("stand.replace('/', ' von ')") && quelle.includes(' gemeldet`'),

@@ -31,6 +31,12 @@ assert.equal(naechsteVersion({ dateien: [], vorherText: man('4.0.1'), bisText: m
 assert.equal(naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.0.1'), bisText: man('4.0.5'), aktuellText: man('4.0.5') }).text, null, 'von Hand angehoben')
 const rennen = naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.32.2'), bisText: man('4.32.2'), aktuellText: man('4.32.3') })
 assert.equal(rennen.text, man('4.32.4'), 'früherer Zähler schon auf main: zählt auf der Arbeitskopie weiter, überspringt nicht')
+// Tageslimit: ein Zähler-Commit je Berliner Tag (30.11.2026: 35 Zähler-Commits an einem Tag)
+const tag = (zaehlerTag, heute) => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.0.1'), bisText: man('4.0.1'), aktuellText: man('4.0.1'), zaehlerTag, heute })
+assert.equal(tag('2026-11-30', '2026-11-30').text, null, 'heute schon gezählt: kein zweiter Commit')
+assert.match(tag('2026-11-30', '2026-11-30').grund, /heute schon gezählt/)
+assert.equal(tag('2026-11-29', '2026-11-30').text, man('4.0.2'), 'neuer Tag: zählt die ganze Spanne')
+assert.equal(tag(null, '2026-11-30').text, man('4.0.2'), 'noch kein Zähler: zählt')
 assert.throws(() => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('1.0.0'), bisText: '{}', aktuellText: '{}' }), /ohne lesbare Version/)
 assert.throws(() => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('1.0.0'), bisText: man('1.0.0'), aktuellText: '{}' }), /ohne lesbare Version/, 'Arbeitskopie ohne Version')
 assert.equal(anhebungRot(man('4.0.1'), '{}'), null, 'PR löscht die Version: kein Anhebungs-Befund')
@@ -150,6 +156,23 @@ try {
   assert.match(zaehle('--rueckfall', basisSha).stdout, hand, '(c) Betreff nur als Teilstück zählt nicht')
   assert.match(zaehle('--von', zaehlerSha).stdout, /Version schon angehoben \(4\.32\.3 -> 4\.32\.9\)/, '--von überschreibt die Suche')
 
+  // Tageslimit am Prozess: zweiter Push am selben Tag zählt nicht, am Tag danach die ganze Spanne
+  const t = repo('tageslimit')
+  const einmal = () => ruf(t, 'extension-version.mjs', '--einmal-je-tag', '--rueckfall', 'HEAD')
+  const zaehlerAm = (datum) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', ZAEHLER_BETREFF], { cwd: t, env: { ...process.env, GIT_COMMITTER_DATE: datum, GIT_AUTHOR_DATE: datum } })
+  writeFileSync(join(t, 'extension/manifest.json'), man('4.32.3'))
+  zaehlerAm(new Date().toISOString())
+  writeFileSync(join(t, 'extension/a.js'), 'T1\n')
+  git(t, 'commit', '-qam', 'code T1')
+  assert.match(einmal().stdout, /unverändert \(heute schon gezählt/, 'Zähler von heute, neuer Code: kein zweiter Zähler')
+  assert.equal(readFileSync(join(t, 'extension/manifest.json'), 'utf8'), man('4.32.3'))
+  git(t, 'reset', '-q', '--hard', 'HEAD~2')
+  writeFileSync(join(t, 'extension/manifest.json'), man('4.32.3'))
+  zaehlerAm('2026-11-29T10:00:00Z')
+  writeFileSync(join(t, 'extension/a.js'), 'T2\n')
+  git(t, 'commit', '-qam', 'code T2')
+  assert.match(einmal().stdout, /angehoben \(4\.32\.3 -> 4\.32\.4\)/, 'Zähler von gestern: zählt')
+
   // Workflow: Auslöser, Reihenfolge, Verdrahtung des Skripts und der Commit-Schritt gegen ein echtes „origin“
   const wf = parse(readFileSync(join(tools, '../.github/workflows/extension-version.yml'), 'utf8'))
   assert.deepEqual(wf.on.push, { branches: ['main'], paths: ['extension/**'] })
@@ -157,7 +180,7 @@ try {
   const schritte = wf.jobs.zaehlen.steps
   const zaehlen = schritte.find((s) => s.name === 'Version zählen')
   assert.deepEqual(zaehlen.env, { VOR_PUSH: '${{ github.event.before }}' })
-  assert.match(zaehlen.run, /node tools\/extension-version\.mjs --rueckfall "\$VOR_PUSH"/)
+  assert.match(zaehlen.run, /node tools\/extension-version\.mjs --einmal-je-tag --rueckfall "\$VOR_PUSH"/)
   assert.ok(schritte.find((s) => s.name === 'Zähler committen').run.includes(`git commit -m "${ZAEHLER_BETREFF}"`), 'Betreff wie die Suche ihn liest')
   assert.ok(schritte.indexOf(zaehlen) < schritte.findIndex((s) => s.name === 'Zähler committen'), 'erst zählen, dann committen')
   const commitSchritt = schritte.find((s) => s.name === 'Zähler committen').run
@@ -188,7 +211,8 @@ try {
   const flachLauf = (name, rueckfall) => {
     const ziel = join(wurzel, name)
     git(wurzel, 'clone', '-q', '--depth=1', `file://${bare.split('\\').join('/')}`, ziel)
-    const r = spawnSync('bash', ['-e', '-c', zaehlen.run], { cwd: ziel, encoding: 'utf8', env: { ...process.env, VOR_PUSH: rueckfall } })
+    // Spannen-Fälle ohne Tageslimit (die Zähler-Commits dieses Tests entstehen heute); das Limit prüft der Fall „tageslimit“ oben
+    const r = spawnSync('bash', ['-e', '-c', zaehlen.run.replace(' --einmal-je-tag', '')], { cwd: ziel, encoding: 'utf8', env: { ...process.env, VOR_PUSH: rueckfall } })
     assert.equal(r.status, 0, `${name}: ${r.stderr}`)
     return { ziel, stdout: r.stdout }
   }

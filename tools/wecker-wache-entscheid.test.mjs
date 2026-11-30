@@ -114,7 +114,7 @@ const nachholen = schritte.find((s) => s.id === 'nachholen')
 assert.equal(wache.jobs.wache.if, undefined, 'Job „wache“ läuft immer (übersprungen zählt als bestanden)')
 assert.equal(wache.jobs.wache['continue-on-error'], undefined, 'Job „wache“ darf nicht rot verschluckt werden')
 assert.deepEqual(wache.on.schedule, [{ cron: '37 */3 * * *' }], 'GitHubs eigener Cron, alle 3 h')
-const FRISTEN = 'refresh-hourly.yml:3 refresh-data.yml:30 refresh-weekly.yml:192 freenet-sprache.yml:192 adn-laufende.yml:9 claude-verpasst-recherche.yml:30 claude-anime2you-extraktion.yml:30 claude-wache-urteil.yml:30 anisearch-katalog.yml:30 ladezeiten.yml:30 nacht-pruefung.yml:30 offizielle-news.yml:30 meldungskopie.yml:30 nacht-merger.yml:3 tonspuren-monatlich.yml:744:ohne-abbruch'
+const FRISTEN = 'refresh-hourly.yml:3 refresh-data.yml:30 refresh-weekly.yml:192:ohne-abbruch freenet-sprache.yml:192:ohne-abbruch adn-laufende.yml:9 claude-verpasst-recherche.yml:30 claude-anime2you-extraktion.yml:30 claude-wache-urteil.yml:30 anisearch-katalog.yml:30 ladezeiten.yml:30 nacht-pruefung.yml:30 offizielle-news.yml:30 meldungskopie.yml:30 nacht-merger.yml:3 tonspuren-monatlich.yml:744:ohne-abbruch'
 /* Der ganze run-Block ohne Kommentare und Leerzeilen, Zeile für Zeile: nichts davor (exit 0), nichts dazwischen, nichts am Ende. */
 const SOLL = [
   `PLAN="${FRISTEN}"`,
@@ -156,3 +156,9 @@ assert.equal(schritte[checkout].if, undefined, 'Checkout läuft immer')
 assert.deepEqual(schritte[checkout].with, { 'sparse-checkout': 'tools/lauf-melden.sh\ntools/wecker-wache-entscheid.mjs\n' }, 'Checkout: nur diese zwei Dateien, kein ref')
 
 console.log('wecker-wache-entscheid: ok')
+
+/* ---- Deckel (30.11.2026): mit ohne-abbruch höchstens ein Nachhol-Start je Abbruchserie, nie alle 3 h ein voller Wochenlauf ---- */
+assert.equal(ja([vor(3, 'cancelled'), vor(199, 'success')], 192, true), true, 'ein Abbruch seit dem Erfolg: einmal nachholen')
+assert.equal(ja([vor(3, 'cancelled'), vor(6, 'cancelled'), vor(199, 'success')], 192, true), false, 'zweiter Abbruch: nicht noch einmal')
+assert.equal(ja([vor(3, 'cancelled'), vor(6, 'cancelled'), vor(9, 'cancelled'), vor(199, 'success')], 192, true), false, 'dritter Abbruch: weiter still')
+assert.equal(ja([vor(3, 'cancelled'), vor(199, 'success'), vor(210, 'cancelled'), vor(220, 'cancelled')], 192, true), true, 'Abbrüche vor dem Erfolg zählen nicht')

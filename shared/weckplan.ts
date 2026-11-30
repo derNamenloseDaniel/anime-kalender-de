@@ -70,15 +70,20 @@ export interface LaufStand {
   conclusion?: string | null
 }
 
+/** So lange nach einem Abbruch (z. B. durch Concurrency) startet der Wecker denselben Workflow nicht gleich neu. */
+const ABBRUCH_SCHUTZ_MIN = 30
+
 /**
- * Darf der Wecker diesen Workflow jetzt starten? Normal zählt der neueste Lauf (Schutz vor Doppelstarts). Bei `nachholen` zählt der neueste *nicht abgebrochene*
- * Lauf, und ein gerade laufender oder wartender Lauf sperrt — so holt der nächste Tag einen abgebrochenen Monatslauf nach, ein Lauf im selben Monat wird nicht wiederholt.
+ * Darf der Wecker diesen Workflow jetzt starten? Ein laufender oder wartender Lauf sperrt immer. Sonst zählt der neueste Lauf, den kein Abbruch ersetzt (Schutz vor Doppelstarts);
+ * abgebrochene Läufe zählen nur in den ersten `ABBRUCH_SCHUTZ_MIN` Minuten, bei `nachholen` nie — so holt der nächste Tag einen abgebrochenen Monatslauf nach, ein Lauf im selben Monat wird nicht wiederholt.
  * `null` im Altersfall (keine Läufe) heißt: starten.
  */
 export function startErlaubt(workflow: string, laeufe: LaufStand[], jetzt: Date, plan: Weckplan[] = WECKPLAN): boolean {
   const nachholen = plan.find((p) => p.workflow === workflow)?.nachholen === true
-  if (nachholen && laeufe.some((l) => l.status === 'in_progress' || l.status === 'queued' || l.status === 'pending' || l.status === 'waiting')) return false
-  const massgeblich = nachholen ? laeufe.find((l) => l.conclusion !== 'cancelled') : laeufe[0]
+  if (laeufe.some((l) => l.status === 'in_progress' || l.status === 'queued' || l.status === 'pending' || l.status === 'waiting')) return false
+  // Abgebrochen = unvollständig, nicht leer (28.11.2026: 7 von 8 Jobs grün, doch der Abbruch sperrte den Montagslauf über 3 Tage). Preis: der Slot fährt nach einem fast vollständigen Lauf alle Familien erneut.
+  // Nur junge Abbrüche (Doppelstart-Schutz) zählen. Rot zählt weiter, die Wache holt es einmal nach. Ein in `queued` hängender Lauf sperrt, bis GitHub ihn abbricht (~24 h; job-haenger zählt queued nicht).
+  const massgeblich = laeufe.find((l) => l.conclusion !== 'cancelled' || (nachholen ? false : (jetzt.getTime() - Date.parse(l.created_at ?? '')) / 60000 < ABBRUCH_SCHUTZ_MIN))
   // Ein Monatslauf im laufenden Monat genügt: der Abstand allein startete am 23.10. einen zweiten (Handlauf 08.10. + 14 Tage) und leerte das Kontingent.
   if (nachholen && massgeblich?.created_at?.slice(0, 7) === jetzt.toISOString().slice(0, 7)) return false
   const t = Date.parse(massgeblich?.created_at ?? '')

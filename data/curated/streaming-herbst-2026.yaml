@@ -589,6 +589,7 @@
   platform: netflix
   platformUrl: https://www.netflix.com/title/81621036
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-11-25", episodeCount: 13 }
   hinweis: "Termin laut Quelle – ob mit deutscher Synchro, sagt sie nicht."
   sprache: offen
@@ -600,11 +601,13 @@
 # Die ADN-Schnittstelle (gw.api.animationdigitalnetwork.com/show/<id>, Header X-Target-Distribution: de, gemessen 29.11.2026) führt die Serienseiten schon mit
 # `nextVideoReleaseDate` 2026-12-05/10/15/21T08:00:00Z, aber noch ohne Folgen; der Katalog-Sammler (`data/adn-catalog.json`) nimmt nur Serien mit Folgen auf.
 # Jeder Eintrag ersetzt die automatische Übernahme aus dem Artikel (gleicher Titel, Anbieter, Tag), die keine Titelseite trug (Weg ohne Adresse).
+# `dateMeaning: available-from`: Katalogaufnahme alter Serien (aniSearch: deutsche Erstausgabe 2011–2021), keine Premiere; die Handersetzung hatte es verloren (DD-11, 30.11.2026).
 - slug: auto-101291-adn
   anilistId: 101291
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1313-rascal-does-not-dream-of-bunny-girl-senpai
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-05" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -615,6 +618,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1304-angel-beats
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-10" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -625,6 +629,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1314-eromanga-sensei
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-15" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -635,6 +640,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1327-durarara
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-21" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/

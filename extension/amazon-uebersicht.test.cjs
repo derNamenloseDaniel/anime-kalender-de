@@ -271,7 +271,7 @@ function takten(takte, durchlaeufe = 5) {
 
 /* Wie im Manifest: `prime-stand.js` und `prime-such-bruecke.js` vor `amazon.js`, das beim Melden `akPrimeMeldungEintragen` und `akPrimeVermerk` aufruft. */
 function ladeSkripte(sandkasten) {
-  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'amazon-knopf-zeichnen.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
+  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-listen-zeilen.js', 'amazon-knopf-zeichnen.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
 }
 
 function starte(seitenAsin, gespeichert = {}, liste = TEST_LISTE, alsVideoSeite = true, weitere = {}) {
@@ -1799,7 +1799,7 @@ for (const pfad of ['/', '/gp/video/storefront']) {
  * wieder in einer Zeile zusammengesetzt werden.
  */
 {
-  const quelle = readFileSync(require('node:path').join(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon.js'), 'utf8')
+  const quelle = readFileSync(require('node:path').join(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'prime-listen-zeilen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon.js'), 'utf8')
   pruefe(
     'der Fortschritt steht ausgeschrieben, nicht als Bruch',
     quelle.includes("stand.replace('/', ' von ')") && quelle.includes(' gemeldet`'),

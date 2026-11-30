@@ -138,6 +138,7 @@
         "prime-region.js",
         "prime-treffer-kopf.js",
         "prime-meldung-koerper.js",
+        "prime-listen-zeilen.js",
         "amazon-knopf-zeichnen.js",
         "amazon.js"
       ],

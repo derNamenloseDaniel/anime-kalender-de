@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { restSkripte } from './pr-bestand-vergleich.mjs'
 import { liesMarken } from './quarantaene.mjs'
 import { ausgabeDerPruefungen } from './pr-quarantaene-probe.mjs'
-import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, zaehleOderMelde, zaehleVerstoesse } from './pr-bestand-zaehlen.mjs'
+import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zaehleVerstoesse, zahlText } from './pr-bestand-zaehlen.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const wurzel = join(tools, '..')
@@ -55,6 +55,11 @@ assert.deepEqual(trenneGeerbtUndNeu(new Map([['a', 2], ['b', 3], ['c', 1], ['d',
 assert.equal(mitPraefix('a\n\n::error::b\n', '[Basis x]'), '[Basis x] a\n\n[Basis x] ::error::b\n')
 assert.equal(mitPraefix('a\nb', ''), 'a\nb')
 assert.equal(fasseRoteZusammen(new Map([['x', 3], ['y', 1]]), ['y']), 'Rote Bestandsprüfungen insgesamt: 2 – x (3) [neu], y (1) [geerbt]')
+// NaN (Prüfung ohne Zählzeile) steht nie als Zahl in der Meldung (30.11.2026, PR 5504: „NaN Verstöße auf dem PR“).
+assert.equal(verstoesseText(3), '3 Verstöße')
+assert.equal(zahlText(3), '3')
+assert.ok(!verstoesseText(NaN).includes('NaN') && /fehlt, meist ein Absturz/.test(verstoesseText(NaN)))
+assert.equal(fasseRoteZusammen(new Map([['x', NaN]])), 'Rote Bestandsprüfungen insgesamt: 1 – x (nicht zählbar) [neu]')
 assert.equal(fasseRoteZusammen(new Map([['x', 3]])), 'Rote Bestandsprüfungen insgesamt: 1 – x (3) [neu]')
 
 // Quarantäne-Probe (tools/pr-quarantaene-probe.mjs): Ausgaben ohne Schlusszeilenumbruch verkleben nicht mit der Marke der nächsten Prüfung; fehlende Namen sind leer.

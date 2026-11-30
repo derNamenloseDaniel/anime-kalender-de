@@ -40,8 +40,8 @@ if (args[1] === 'users/derNamenloseDaniel') {
   }
   console.log('{}')
 } else if (args.includes('search/issues')) {
-  // Repo-weit, ohne Autorfilter (App- und Bot-PRs zählen mit); Tagesanfang mit Berliner Offset
-  streng(args.some((a) => a.startsWith('q=repo:derNamenloseDaniel/anime-kalender-de type:pr created:>=') && (a.endsWith('T00:00:00+01:00') || a.endsWith('T00:00:00+02:00'))), 'Suche braucht Repo und Tagesanfang')
+  // Repo-weit ohne Daten-Bot (Sammler-PRs), Tagesanfang mit Berliner Offset
+  streng(args.some((a) => a.startsWith('q=repo:derNamenloseDaniel/anime-kalender-de type:pr created:>=') && / -author:app\\/anime-kalender-daten$/.test(a) && /T00:00:00\\+0[12]:00 /.test(a)), 'Suche braucht Repo, Tagesanfang und den Ausschluss des Daten-Bots')
   if (process.env.ATTRAPPE_PRS === 'fehler') process.exit(1)
   console.log(process.env.ATTRAPPE_PRS ?? '0')
 } else if (pfad === basis) {

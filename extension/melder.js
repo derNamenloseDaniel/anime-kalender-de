@@ -1155,6 +1155,125 @@ function beschriftung(spuren) {
   return globalThis.akNetflixFilmKnopf({ spuren, deutsch, adresse: titelDerAdresse(), reihe: stand.reihe, eintrag: offeneTitel[String(stand.reihe)] })
 }
 
+/** Der Befund, den `melden` an den Worker schickt. */
+function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
+  return {
+    plattform: 'netflix',
+    /**
+     * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
+     *
+     * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
+     * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
+     * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
+     * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
+     * Titel, den er angeklickt hat.
+     */
+    url: `https://www.netflix.com/title/${gemeinteReihe()}`,
+    /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
+    titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
+    sprachen: echte.map((s) => `${s.code}|${s.name}`),
+    ...beobachtung(!ohneFolge, deutsch),
+    titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
+    // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
+    folge: stand.folge,
+    // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
+    // welchen Bereich die Auskunft gilt.
+    folge_nr: stand.folgeNr,
+    staffel: stand.staffel,
+    // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
+    // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
+    // zuordnen, auch wenn der Anbieter anders einteilt.
+    staffeln: ohneKennungen(stand.staffeln),
+    /**
+     * **Wie viele Folgen der Anbieter überhaupt führt.**
+     *
+     * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
+     * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
+     * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
+     * existieren, was jetzt?"
+     *
+     * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
+     * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
+     * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
+     * gleich aus.
+     *
+     * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
+     * erwarten. Steht dort nichts, bleibt das Feld leer.
+     */
+    folgen: DURCHLAUF.folgen.length || undefined,
+    serientitel: stand.serientitel,
+    /**
+     * Der Termin, den Netflix selbst nennt.
+     *
+     * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
+     * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
+     * ein solcher Termin immer voraus liegt.
+     */
+    erscheint: ohneFolge ? erscheinungsdatum() : undefined,
+    notiz: ohneFolge
+      ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
+      : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
+  }
+}
+
+/** Was nach einer angekommenen Meldung hier gilt: erledigt, Staffeln, Knopf. */
+function meldungVermerken({ spuren, ohneFolge, deutsch }) {
+  gemeldet.add(stand.reihe)
+  /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
+  frischGemeldetNetflix.add(String(gemeinteReihe()))
+  void standHolen()
+  if (stand.folgeNr) {
+    meldungenMerken(gemeinteReihe(), [
+      {
+        nummer: stand.folgeNr,
+        staffel: stand.staffel,
+        staffelBekannt: stand.staffel != null,
+        folge: stand.folge,
+        am: new Date().toISOString(),
+      },
+    ])
+  }
+  // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
+  // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
+  /**
+   * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
+   *
+   * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
+   * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
+   * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
+   * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
+   */
+  if (ohneFolge) void merkeTot(gemeinteReihe())
+  else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
+  // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
+  // dem nächsten Datenlauf.
+  // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
+  // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
+  // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
+  const reihe = gemeinteReihe()
+  if (stand.staffeln?.length && reihe) {
+    anbieterStaffeln[String(reihe)] = stand.staffeln
+    void speicherSchreiben({ anbieterStaffeln })
+  } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
+    /**
+     * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
+     *
+     * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
+     * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
+     * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
+     * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
+     * sich die Sache ablesen, ohne dass jemand sie melden muss.
+     */
+    anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
+    void speicherSchreiben({ anbieterStaffeln })
+  }
+  gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
+  /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
+  void standHolen()
+  const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
+  zeigeErgebnis(kopf, true)
+}
+
 async function melden({ automatisch = false } = {}) {
   const spuren = stand.spuren
   const ohneFolge = !spuren && keineFolgeVorhanden()
@@ -1173,123 +1292,14 @@ async function melden({ automatisch = false } = {}) {
     const antwort = await fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-      body: JSON.stringify({
-        plattform: 'netflix',
-        /**
-         * Die Titelseite, nicht die Abspieladresse — danach sucht die Pipeline.
-         *
-         * **Und die Kennung, unter der wir den Titel führen**, wenn Netflix eine
-         * andere nennt: Bei „Ranma1/2" meldete der Player eine Kennung, die
-         * unser Datensatz nicht kennt. Die Meldung wäre angekommen und hätte
-         * niemandem gehört. Wer aus der Liste heraus geklickt hat, meint den
-         * Titel, den er angeklickt hat.
-         */
-        url: `https://www.netflix.com/title/${gemeinteReihe()}`,
-        /* Welches Werk gemeint ist — der Auftrag weiß es, die Adresse nicht. */
-        titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
-        sprachen: echte.map((s) => `${s.code}|${s.name}`),
-        ...beobachtung(!ohneFolge, deutsch),
-        titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
-        // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
-        folge: stand.folge,
-        // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
-        // welchen Bereich die Auskunft gilt.
-        folge_nr: stand.folgeNr,
-        staffel: stand.staffel,
-        // Wie die Reihe beim Anbieter aufgeteilt ist: je Staffel die Zahl der
-        // Folgen. Damit lässt sich eine Meldung später einer unserer Staffeln
-        // zuordnen, auch wenn der Anbieter anders einteilt.
-        staffeln: ohneKennungen(stand.staffeln),
-        /**
-         * **Wie viele Folgen der Anbieter überhaupt führt.**
-         *
-         * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden
-         * standen 1–36 als geprüft in der Liste und 37–145 als offen — obwohl
-         * es sie dort gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36
-         * existieren, was jetzt?"
-         *
-         * Ohne diese Zahl kann der Bau die beiden Fälle nicht auseinanderhalten:
-         * „noch nicht geprüft" und „führt der Anbieter nicht". Der erste ist
-         * Arbeit, der zweite eine Auskunft — und beide sehen in der Liste
-         * gleich aus.
-         *
-         * Gezählt wird, was die Folgenliste der Seite hergibt, nicht was wir
-         * erwarten. Steht dort nichts, bleibt das Feld leer.
-         */
-        folgen: DURCHLAUF.folgen.length || undefined,
-        serientitel: stand.serientitel,
-        /**
-         * Der Termin, den Netflix selbst nennt.
-         *
-         * Steht bei kuenftigen Titeln ueber der Beschreibung, neben dem
-         * Erinnern-Knopf. Ohne Jahr: Netflix nennt nur Tag und Monat, weil
-         * ein solcher Termin immer voraus liegt.
-         */
-        erscheint: ohneFolge ? erscheinungsdatum() : undefined,
-        notiz: ohneFolge
-          ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
-          : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
-      }),
+      body: JSON.stringify(meldungKoerper({ spuren, ohneFolge, deutsch, echte })),
     })
     const daten = await antwort.json().catch(() => ({}))
     if (!antwort.ok) {
       gesendet.delete(schluessel())
       return zeigeErgebnis(daten.error ?? `Fehler ${antwort.status}`, false)
     }
-    gemeldet.add(stand.reihe)
-    /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
-    frischGemeldetNetflix.add(String(gemeinteReihe()))
-    void standHolen()
-    if (stand.folgeNr) {
-      meldungenMerken(gemeinteReihe(), [
-        {
-          nummer: stand.folgeNr,
-          staffel: stand.staffel,
-          staffelBekannt: stand.staffel != null,
-          folge: stand.folge,
-          am: new Date().toISOString(),
-        },
-      ])
-    }
-    // Für die Übersicht: Diese Folge ist durch. Kein Beleg — der steht im
-    // Datensatz —, sondern eine Gedächtnisstütze beim Abarbeiten.
-    /**
-     * Eine „keine Folge abrufbar"-Meldung trägt keine Folgennummer.
-     *
-     * Sie fiel deshalb durch `merkeErledigt`, das eine Folge verlangt — Daniel
-     * meldete Batman Ninja von der Übersichtsseite und sah den Eintrag
-     * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
-     * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
-     */
-    if (ohneFolge) void merkeTot(gemeinteReihe())
-    else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
-    // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
-    // dem nächsten Datenlauf.
-    // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
-    // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
-    // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
-    const reihe = gemeinteReihe()
-    if (stand.staffeln?.length && reihe) {
-      anbieterStaffeln[String(reihe)] = stand.staffeln
-      void speicherSchreiben({ anbieterStaffeln })
-    } else if (reihe && !stand.staffeln && !stand.folgeNr && spuren) {
-      /**
-       * Weder Staffelliste noch Folgennummer, aber Tonspuren — das ist ein Film.
-       *
-       * „Pokémon: The Arceus Chronicles" führen wir als Serie mit vier Folgen;
-       * bei Netflix ist es ein Film von einer Stunde, und die Liste schickte
-       * Daniel zu „1e04", die es dort nicht gibt (22.08.2026). Der Player
-       * schweigt in genau diesem Fall zu Staffeln **und** Folgen — daraus lässt
-       * sich die Sache ablesen, ohne dass jemand sie melden muss.
-       */
-      anbieterStaffeln[String(reihe)] = [{ seq: 1, name: 'Film', folgen: 1, erste: 1, film: true }]
-      void speicherSchreiben({ anbieterStaffeln })
-    }
-    gesendet.set(schluessel(), deutsch ? 'deutsch' : 'kein_deutsch')
-    /* Die Meldung liegt jetzt im Briefkasten — die Zahl am Knopf muss fallen. */
-    void standHolen()
-    const kopf = ohneFolge ? 'Als nicht abrufbar gemeldet' : deutsch ? 'Deutsche Tonspur gemeldet' : 'Kein Deutsch gemeldet'
-    zeigeErgebnis(kopf, true)
+    meldungVermerken({ spuren, ohneFolge, deutsch })
   } catch (err) {
     gesendet.delete(schluessel())
     zeigeErgebnis(`Nicht erreichbar: ${err.message}`, false)
@@ -1610,12 +1620,51 @@ function browseWegKnopf() {
   return false
 }
 
+/* Hat dieser Tab einen frischen, noch nicht verbrauchten Auftrag aus der Prüfliste, der nicht zu dieser Reihe gehört? Gleiche Minute und gleicher Verbrauch wie in `ausWeiterleitung()`: ein Hinweis über einer fremden Serie ist so falsch wie eine Meldung darüber. */
+function kamAusListeErmitteln() {
+  try {
+    return Boolean(
+      zuletztGeoeffnet?.id &&
+        !zuletztGeoeffnet.verbraucht &&
+        offeneTitel[zuletztGeoeffnet.id] !== undefined &&
+        String(zuletztGeoeffnet.id) !== String(stand.reihe) &&
+        Date.now() - (zuletztGeoeffnet.zeit ?? 0) < 60 * 1000,
+    )
+  } catch {
+    return false
+  }
+}
+
+/*
+  **Netflix leitet um — und dann sah es aus, als hätte Daniel falsch geklickt** (Bericht 30.08.2026,
+  Pokémon: Auftrag `81670593`, Adresse `81706101`, `stoerung: "M7355"`). Die Umleitung geschieht im
+  Client-JavaScript, nicht per HTTP (`fetch` landet auf `/unsupportedbrowser`) und ist von außen
+  nicht zu lesen; also bleibt der Klick aus der Liste, und der Tooltip sagt das geradeheraus.
+*/
+function weitergeleitetKnopfZeigen(kamAusListe) {
+  if (!knopf) {
+    knopf = document.createElement('button')
+    knopf.className = 'ak-melder'
+    akKlick(knopf, melden)
+    /* Der Melde-Knopf sitzt im Kasten, wie bei Prime — siehe netflixKasten(). */
+    netflixKasten().querySelector('.ak-z-melden')?.appendChild(knopf)
+  }
+  knopf.hidden = false
+  knopf.disabled = true
+  knopf.className = 'ak-melder ak-leer'
+  knopf.textContent = 'Weitergeleitet — Auftrag abgelaufen'
+  knopf.title = kamAusListe
+    ? `Geöffnet war „${offeneTitel[zuletztGeoeffnet.id]?.titel ?? zuletztGeoeffnet.id}", und Netflix hat ` +
+      'auf eine andere Kennung geleitet — das ist oft richtig, wenn der Titel eine Folge innerhalb ' +
+      'einer Reihe ist. Einmal über den Link in der Prüfliste öffnen; danach ist die Zuordnung ' +
+      'dauerhaft gemerkt.'
+    : 'Zu dieser Netflix-Kennung gibt es keinen offenen Auftrag. Häufigster Grund: Der Titel aus ' +
+      'der Liste liegt unter einer anderen Kennung — einmal über den Link in der Prüfliste öffnen, ' +
+      'dann sitzt die Zuordnung dauerhaft.'
+}
+
 function knopfZeigen() {
-  /*
-    **Im Player zeichnet niemand.** Der Melde-Knopf dieser Funktion gehört auf die Titelseite;
-    im Player blieb er als leerer weißer Streifen über dem Bild stehen (Daniel, 12.09.2026),
-    und die Player-Anzeige oben links ist seit 4.24.18 weg (Daniel, 09.10.2026).
-  */
+  /* Im Player zeichnet niemand: der Knopf stand dort als leerer Streifen über dem Bild (Daniel, 12.09.2026), die Anzeige oben links ist seit 4.24.18 weg (09.10.2026). */
   if (imPlayer()) {
     knopfEntfernen()
     return
@@ -1623,110 +1672,25 @@ function knopfZeigen() {
   const { spuren, reihe } = stand
   /* Der „nicht bei Netflix“-Knopf von `/browse` hat auf keiner anderen Seite etwas verloren. */
   if (knopf?.dataset?.weg && !/\/browse\b/.test(location.pathname)) knopfEntfernen()
-  // Zweite Sicherung an der Stelle, die tatsächlich in die Seite schreibt: Wer
-  // hier ankommt, ohne dass der Titel gesucht ist, hat einen Weg gefunden, den
-  // niemand vorgesehen hat.
-  /*
-    **Ein Titel, der nicht auf der Liste steht, sagt das — statt zu schweigen.**
-
-    Daniel am 30.08.2026 an „Pokémon: Blauer Himmel in der Ferne!": Der
-    Listen-Eintrag führt `81670593`, geöffnet war `81706101` — eine andere
-    Pokémon-Reihe. Die Erweiterung entfernte ihren Knopf, und damit stand er
-    auf einer Seite, die von außen genauso aussieht wie eine richtige, ohne
-    jede Auskunft: „lässt sich nicht melden".
-
-    Ein Hinweis kostet nichts und beantwortet die Frage sofort. Ganz weg bleibt
-    der Knopf nur, wo ohnehin niemand meldet — auf der Startseite und überall,
-    wo keine Titelkennung in der Adresse steht.
-  */
   if (browseWegKnopf()) return
   if (!istGesucht()) {
+    /*
+      Ein Titel, der nicht auf der Liste steht, sagt das, statt zu schweigen (Pokémon, 30.08.2026) —
+      aber nur auf einer Titelseite und nur nach einem Auftrag aus der Liste: „i am just watching
+      something, there should be no elements from the extension on screen" (Daniel, 30.08.2026,
+      „Heroes", Player). Ohne Auftrag ist die Erweiterung unsichtbar.
+    */
     const aufTitelseite = /^\/(title|watch)\/\d+/.test(location.pathname)
     if (!aufTitelseite) {
       knopfEntfernen()
       return
     }
-    /*
-      **Der Hinweis gilt einem Auftrag, nicht jedem Netflix-Abend.**
-
-      Der Absatz darüber hat die eine Hälfte richtig gesehen und die andere
-      übersehen: Wer aus der Prüfliste kommt und von Netflix woandershin
-      geleitet wird, braucht eine Auskunft. Wer einfach etwas anschaut, braucht
-      sie nicht — und bekam sie trotzdem, quer über dem laufenden Bild.
-
-      Daniel am 30.08.2026, mit Bild aus „Heroes", Folge 4, mitten im Player:
-      „i am just watching something, there should be no elements from the
-      extension on screen."
-
-      `kamAusListe` ist genau diese Unterscheidung, und sie stand schon da — sie
-      entschied bisher nur über den **Text** des Knopfes statt über sein Dasein.
-      Ohne Auftrag ist die Erweiterung unsichtbar.
-    */
-    const kamAusListe = (() => {
-      try {
-        return Boolean(
-          zuletztGeoeffnet?.id &&
-            !zuletztGeoeffnet.verbraucht &&
-            offeneTitel[zuletztGeoeffnet.id] !== undefined &&
-            String(zuletztGeoeffnet.id) !== String(stand.reihe) &&
-            /* Dieselbe Minute und derselbe Verbrauch wie in `ausWeiterleitung()`:
-               Ein Hinweis über einer fremden Serie ist genauso falsch wie eine
-               Meldung darüber. */
-            Date.now() - (zuletztGeoeffnet.zeit ?? 0) < 60 * 1000,
-        )
-      } catch {
-        return false
-      }
-    })()
+    const kamAusListe = kamAusListeErmitteln()
     if (!kamAusListe) {
       knopfEntfernen()
       return
     }
-    if (!knopf) {
-      knopf = document.createElement('button')
-      knopf.className = 'ak-melder'
-      akKlick(knopf, melden)
-      /* Der Melde-Knopf sitzt im Kasten, wie bei Prime — siehe netflixKasten(). */
-      netflixKasten().querySelector('.ak-z-melden')?.appendChild(knopf)
-    }
-    knopf.hidden = false
-    knopf.disabled = true
-    knopf.className = 'ak-melder ak-leer'
-    /*
-      **Netflix leitet um — und dann sah es aus, als hätte Daniel falsch
-      geklickt.**
-
-      Der Bericht vom 30.08.2026 zeigt beides nebeneinander: `zuletztGeoeffnet`
-      steht auf `81670593` (dem Auftrag aus der Liste), die Adresse auf
-      `81706101` — einer anderen Pokémon-Reihe. Der Klick war also richtig, die
-      Weiterleitung kam von Netflix. Dazu `stoerung: "M7355"`, Netflix' Code für
-      „nicht verfügbar".
-
-      Deshalb steht hier, was wirklich passiert ist. Wer **nicht** aus der
-      Liste kam, sieht diesen Knopf gar nicht mehr — siehe oben.
-    */
-    knopf.textContent = 'Weitergeleitet — Auftrag abgelaufen'
-    /*
-      **Der Klick aus der Liste ist der einzige Weg — gemessen, nicht gewählt.**
-
-      Am 30.08.2026 versucht, die Weiterleitung selbst zu finden: ein `fetch`
-      auf `/title/<id>`, der dem Redirect folgt. Netflix leitet aber **nicht**
-      per HTTP um — der Abruf landet auf `/de-en/unsupportedbrowser`, und die
-      Zuordnung entsteht erst im Browser, im JavaScript. Derselbe Befund wie
-      beim Player-Manifest: Was Netflix im Client entscheidet, ist von außen
-      nicht zu lesen.
-
-      Also bleibt der Klick, und der Tooltip sagt es geradeheraus statt eine
-      Automatik anzudeuten, die es nicht gibt.
-    */
-    knopf.title = kamAusListe
-      ? `Geöffnet war „${offeneTitel[zuletztGeoeffnet.id]?.titel ?? zuletztGeoeffnet.id}", und Netflix hat ` +
-        'auf eine andere Kennung geleitet — das ist oft richtig, wenn der Titel eine Folge innerhalb ' +
-        'einer Reihe ist. Einmal über den Link in der Prüfliste öffnen; danach ist die Zuordnung ' +
-        'dauerhaft gemerkt.'
-      : 'Zu dieser Netflix-Kennung gibt es keinen offenen Auftrag. Häufigster Grund: Der Titel aus ' +
-        'der Liste liegt unter einer anderen Kennung — einmal über den Link in der Prüfliste öffnen, ' +
-        'dann sitzt die Zuordnung dauerhaft.'
+    weitergeleitetKnopfZeigen(kamAusListe)
     return
   }
   if (!reihe && !spuren) {

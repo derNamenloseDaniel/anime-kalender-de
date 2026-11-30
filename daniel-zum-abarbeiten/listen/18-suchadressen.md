@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-11-29 · 23 offen_
+_Stand 2026-11-30 · 21 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -105,12 +105,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/dp/B0DP5DZW86?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
-## Snowball Earth
-
-- Anbieter: **primevideo** · unser Titel 196144
-- war verlinkt als: <https://www.amazon.de/s?k=Snowball%20Earth&i=instant-video>
-- **Antwort:** 
-
 ## Summer Wars
 
 - Anbieter: **primevideo** · unser Titel 5681
@@ -158,11 +152,5 @@ hinter einem /dp/ kann eine DVD liegen.
 - war verlinkt als: <https://www.amazon.de/s?k=Yu-Gi-Oh!&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B07DRQFJSK/?tag=anisearch.de-21> — passt das?
 - aniSearch nennt: <https://www.amazon.de/dp/B07DRQFJSK?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Zorros Geheimnis
-
-- Anbieter: **primevideo** · unser Titel 5000002
-- war verlinkt als: <https://www.amazon.de/s?k=Zorros%20Geheimnis&i=instant-video>
 - **Antwort:** 
 

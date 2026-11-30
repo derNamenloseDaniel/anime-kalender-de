@@ -812,7 +812,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Das Band der Unterwelt (195600) | Crunchyroll | crunchyroll:GE00374585ENUS | nein |
 | Das Band der Unterwelt (195600) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1a5e7044-2689-4a5b-ba06-44c5fa9f8237 | nein |
 | Snowball Earth (196144) | Crunchyroll | crunchyroll:GE00375391DEDE | nein |
-| Snowball Earth (196144) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a49dacf7-4ffb-4f41-803a-5b43ba841e13 | nein |
+| Snowball Earth (196144) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a49dacf7-4ffb-4f41-803a-5b43ba841e13 | ja |
 | Kill Blue (198113) | Crunchyroll | crunchyroll:GE00375331DEDE | nein |
 | Kill Blue (198113) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8eb355ee-8001-4741-a2a2-6a6d83b02357 | ja |
 | Marriagetoxin (199547) | Crunchyroll | crunchyroll:GE00374970DEDE | nein |

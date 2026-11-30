@@ -116,10 +116,12 @@ pruefe(dispatches() === 0, 'alle Such-Meldungen abgelehnt: kein Start', starts)
   const anfragen: { url: string; init?: RequestInit }[] = []
   let laeufe: Response | Error = new Response(JSON.stringify({ workflow_runs: [] }), { status: 200 })
   let dispatchStatus = 204
+  let kontoStatus = 200
   const meldungen: string[] = []
   console.error = (...a: unknown[]) => void meldungen.push(a.join(' '))
   globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     anfragen.push({ url: String(url), init })
+    if (String(url).includes('/users/')) return new Response('{}', { status: kontoStatus })
     if (String(url).includes('/runs?')) {
       if (laeufe instanceof Error) throw laeufe
       return laeufe.clone()
@@ -153,10 +155,24 @@ pruefe(dispatches() === 0, 'alle Such-Meldungen abgelehnt: kein Start', starts)
   laeufe = new Error('Netz weg')
   pruefe((await stosseBauAn(env)) === 'gestartet' && !!start(), 'Läufe nicht lesbar: Bau wird trotzdem gestartet')
   pruefe(meldungen.some((m) => m.startsWith('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet: Error Netz weg')), 'Läufe nicht lesbar: Fehlerzeile mit Ursache', meldungen)
-  pruefe(anfragen[0]?.url === 'https://api.github.com/repos/derNamenloseDaniel/anime-kalender-de/actions/workflows/bestand-bauen.yml/runs?per_page=10', 'Läufe werden für Repo und Bau-Workflow gelesen', anfragen[0]?.url)
+  pruefe(anfragen.find((a) => a.url.includes('/runs?'))?.url === 'https://api.github.com/repos/derNamenloseDaniel/anime-kalender-de/actions/workflows/bestand-bauen.yml/runs?per_page=10', 'Läufe werden für Repo und Bau-Workflow gelesen', anfragen.map((a) => a.url))
   anfragen.length = 0
   laeufe = new Response('nein', { status: 500 })
   pruefe((await stosseBauAn(env)) === 'gestartet' && !!start(), 'API-Antwort 500 (null): Bau wird gestartet')
+
+  // Notbremse (30.11.2026): 404 auf /users/<Besitzer> = Konto markiert: kein Start, nicht einmal die Läufe-Abfrage; 403 und 500 zählen nicht
+  anfragen.length = 0
+  meldungen.length = 0
+  laeufe = new Response(JSON.stringify({ workflow_runs: [] }), { status: 200 })
+  kontoStatus = 404
+  pruefe((await stosseBauAn(env)) === 'konto-markiert' && !start() && !anfragen.some((a) => a.url.includes('/runs?')), 'Konto 404: „konto-markiert“, kein Start')
+  pruefe(meldungen.some((m) => m.includes('ALARM')), 'Konto 404: ALARM-Zeile', meldungen)
+  for (const status of [403, 500]) {
+    kontoStatus = status
+    anfragen.length = 0
+    pruefe((await stosseBauAn(env)) === 'gestartet' && !!start(), `Konto ${status}: Bau startet wie bisher`)
+  }
+  kontoStatus = 200
 
   pruefe(stoesstBauAn({ plattform: 'primevideo', suchUrl: 'a' }) === true, 'einstellige suchUrl zählt')
   pruefe(stoesstBauAn({ stapel: [{ plattform: 'netflix', suchUrl: 'x' }, { plattform: 'primevideo', suchUrl: 'https://a' }] }) === true, 'Stapel: eine Prime-Such-Meldung genügt')

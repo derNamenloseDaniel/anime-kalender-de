@@ -1,5 +1,6 @@
 import type { Env } from './env.ts'
-import { KOPF, STANDARD_REPO, letzteLaeufe } from './wecker.ts'
+import { BESITZER, KOPF, STANDARD_REPO, letzteLaeufe } from './wecker.ts'
+import { kontoMarkiert, meldeKontoMarkiert } from './konto-wache.ts'
 import { fehlerLog } from './werte.ts'
 
 /**
@@ -23,10 +24,14 @@ export function stoesstBauAn(daten: unknown): boolean {
   return Array.isArray(stapel) ? stapel.some(einzeln) : einzeln(daten)
 }
 
-export type AnstossErgebnis = 'gestartet' | 'wartet-schon' | 'ohne-token' | 'abgelehnt'
+export type AnstossErgebnis = 'gestartet' | 'wartet-schon' | 'ohne-token' | 'abgelehnt' | 'konto-markiert'
 
 export async function stosseBauAn(env: Env): Promise<AnstossErgebnis> {
   if (!env.GITHUB_WECKER_TOKEN) return 'ohne-token'
+  if (await kontoMarkiert(KOPF(env), BESITZER)) {
+    await meldeKontoMarkiert(env, BESITZER, false)
+    return 'konto-markiert'
+  }
   const laeufe = await letzteLaeufe(env, STANDARD_REPO, BAU).catch((e) => {
     fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)
     return null

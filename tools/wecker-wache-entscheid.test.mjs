@@ -8,6 +8,7 @@ import { parse } from 'yaml'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { entscheide, MAX_STARTS_OHNE_ERFOLG, ROT, ROT_WARTEN_H } from './wecker-wache-entscheid.mjs'
+import { OHNE_WACHE } from './zugangs-waechter.mjs'
 
 const lies = (pfad) => readFileSync(new URL(`../${pfad}`, import.meta.url), 'utf8')
 const JETZT = Date.parse('2026-10-16T12:00:00Z')
@@ -114,7 +115,7 @@ const nachholen = schritte.find((s) => s.id === 'nachholen')
 assert.equal(wache.jobs.wache.if, undefined, 'Job „wache“ läuft immer (übersprungen zählt als bestanden)')
 assert.equal(wache.jobs.wache['continue-on-error'], undefined, 'Job „wache“ darf nicht rot verschluckt werden')
 assert.deepEqual(wache.on.schedule, [{ cron: '37 */3 * * *' }], 'GitHubs eigener Cron, alle 3 h')
-const FRISTEN = 'refresh-hourly.yml:3 refresh-data.yml:30 refresh-weekly.yml:192:ohne-abbruch freenet-sprache.yml:192:ohne-abbruch adn-laufende.yml:9 claude-verpasst-recherche.yml:30 claude-anime2you-extraktion.yml:30 claude-wache-urteil.yml:30 anisearch-katalog.yml:30 ladezeiten.yml:30 nacht-pruefung.yml:30 offizielle-news.yml:30 meldungskopie.yml:30 nacht-merger.yml:3 tonspuren-monatlich.yml:744:ohne-abbruch'
+const FRISTEN = 'refresh-hourly.yml:3 refresh-data.yml:30 refresh-weekly.yml:192:ohne-abbruch freenet-sprache.yml:192:ohne-abbruch adn-laufende.yml:9 claude-verpasst-recherche.yml:30 claude-anime2you-extraktion.yml:30 claude-wache-urteil.yml:30 anisearch-katalog.yml:30 ladezeiten.yml:30 nacht-pruefung.yml:30 offizielle-news.yml:30 meldungskopie.yml:30 tonspuren-monatlich.yml:744:ohne-abbruch'
 /* Der ganze run-Block ohne Kommentare und Leerzeilen, Zeile für Zeile: nichts davor (exit 0), nichts dazwischen, nichts am Ende. */
 const SOLL = [
   `PLAN="${FRISTEN}"`,
@@ -145,7 +146,8 @@ assert.deepEqual(wache.jobs.wache.env, { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
 const plan = nachholen.run.match(/PLAN="([^"]+)"/)[1].split(' ').map((e) => e.split(':')[0])
 const weckplan = [...lies('shared/weckplan.ts').matchAll(/\{ workflow: '([^']+)'(?![^}\n]*\brepo:\s*')/g)].map((m) => m[1])
 assert.ok(weckplan.length >= 12)
-for (const w of weckplan) assert.ok(plan.includes(w), `${w} steht im Weckplan, fehlt aber in der Wecker-Wache`)
+for (const w of weckplan) assert.ok(plan.includes(w) || w in OHNE_WACHE, `${w} steht im Weckplan, fehlt aber in der Wecker-Wache`)
+for (const w of Object.keys(OHNE_WACHE)) assert.ok(!plan.includes(w) && weckplan.includes(w), `${w}: Ausnahme OHNE_WACHE nur, solange er im Weckplan und nicht in der Wache steht`)
 for (const w of plan) assert.ok(weckplan.includes(w), `${w} steht in der Wecker-Wache, fehlt aber im Weckplan`)
 /* Handlauf um 12 Uhr + Wecker um 03 Uhr des Folgetags = 15 h: der Mindestabstand darf den Wecker-Start nicht sperren (16.10.2026 fehlte er so). */
 const mk = lies('shared/weckplan.ts').match(/workflow: 'meldungskopie\.yml', stunden: \[3\], abstandMin: (\d+)/)

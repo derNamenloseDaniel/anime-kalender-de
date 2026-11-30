@@ -3,6 +3,7 @@
  * Quellen nur gh (REST; GraphQL ist in Cloud-Sitzungen gesperrt) und git, nie D1. Rechenregeln: tageskennzahlen-rechnen.mjs.
  *
  *   node tools/tageskennzahlen.mjs [--von=2026-10-01] [--bis=<gestern>] [--lehren=<lehren.md>|--ohne-lehren]   schreibt die Datei neu (idempotent, gleiche Eingabe = gleiche Zeilen); Volllauf ≈ 5000 Abrufe
+ *   node tools/tageskennzahlen.mjs --schreiblast   Schreiblast je Identität für Vortag und heute auf die Konsole (≈ 50 Abrufe, schreibt nichts)
  *   node tools/tageskennzahlen.mjs --anhaengen [--von=…] [--bis=…]   Regelfall: nur diese Tage ersetzen/einsortieren, Rest bleibt; ohne --von ab dem Tag nach der letzten Zeile
  *
  * Voraussetzung: git-Verlauf ab `--von` (bei flachem Klon: git fetch --shallow-since=<von minus 2 Tage> origin main).
@@ -19,6 +20,7 @@ import { leseKette } from './pr-stufe-kette.mjs'
 import { aktualisiereAnsicht } from './kennzahlen-daten-erzeugen.mjs'
 import { lehrenAmTag, lehrenJeTag, unzugeordnet } from './kennzahlen-lehren.mjs'
 import { medianCiGruenBisMergeH, qualitaet, urteileJePr } from './tageskennzahlen-pruefung.mjs'
+import { BUDGET, gesamt, tagesFenster, urteilZeilen, zaehleJeIdentitaet } from './tageskennzahlen-schreiblast.mjs'
 import {
   durchsatz, istBot, istRevert, medianDauerMin, rotStundenJeTag, stauAmTagesende, storyPoints,
   tageZwischen, tagBerlin, tagesBeginnMs, tagPlus,
@@ -120,6 +122,46 @@ function holeCommits(von) {
   })
 }
 
+/** PRs ab `seit` (Tag), neueste zuerst; stoppt nach der ersten Seite, die älter ist (statt alle PRs zu laden). */
+function holePrsSeit(seit) {
+  const jq = '.[]|{number,author:.user.login,createdAt:.created_at}|tojson'
+  const alle = []
+  for (let seite = 1; ; seite++) {
+    const pfad = `repos/${REPO}/pulls?state=all&sort=created&direction=desc&per_page=100&page=${seite}`
+    const zeilen = mitWiederholung(() => ausfuehren('gh', ['api', pfad, '--jq', jq], { timeout: 60_000 })).split('\n').filter(Boolean).map((z) => JSON.parse(z))
+    alle.push(...zeilen)
+    if (zeilen.length < 100 || tagBerlin(zeilen[zeilen.length - 1].createdAt) < seit) return alle
+  }
+}
+
+/** Schreiblast je Identität für einen Tag (Kommentare/Commits als Listen, Läufe als Zahl je Konto); Zählregeln in tageskennzahlen-schreiblast.mjs. */
+function holeSchreiblast(tag, prs) {
+  const [von, bis] = tagesFenster(tag)
+  const listen = {
+    kommentare: gh(`repos/${REPO}/issues/comments?since=${von}&per_page=100`, '.[]|{login:.user.login,zeit:.created_at}|tojson'),
+    commits: gh(`repos/${REPO}/commits?sha=main&since=${von}&until=${bis}&per_page=100`, '.[]|{login:(.author.login // .commit.author.name),zeit:.commit.committer.date}|tojson'),
+  }
+  const laeufe = (konto, _tag, event) => {
+    const pfad = `repos/${REPO}/actions/runs?${konto ? `actor=${encodeURIComponent(konto)}&` : ''}created=${von}..${bis}&per_page=1${event ? `&event=${event}` : ''}`
+    return Number(mitWiederholung(() => ausfuehren('gh', ['api', pfad, '--jq', '.total_count'], { timeout: 60_000 })).trim())
+  }
+  const jeIdentitaet = zaehleJeIdentitaet(tag, { prs, kommentare: () => listen.kommentare, commits: () => listen.commits, laeufe }, REPO.split('/')[0])
+  return { jeIdentitaet, laeufeGesamt: laeufe(null, tag) } // ein Lauf kann bei mehreren Konten zählen (actor): das Budget nimmt die Gesamtzahl
+}
+
+/** `--schreiblast`: Vortag und heute je Identität samt Budgeturteil auf die Konsole (schreibt keine Datei). */
+function schreiblastAusgeben(jetzt) {
+  const heute = tagBerlin(jetzt)
+  const gestern = tagPlus(heute, -1)
+  const prs = holePrsSeit(gestern)
+  for (const tag of [gestern, heute]) {
+    const { jeIdentitaet, laeufeGesamt } = holeSchreiblast(tag, prs)
+    const summe = { ...gesamt(jeIdentitaet), laeufe: laeufeGesamt }
+    console.log(JSON.stringify({ tag, jeIdentitaet, summe, budget: BUDGET }))
+    for (const zeile of urteilZeilen(summe)) console.log(`${zeile} (${tag})`)
+  }
+}
+
 /** PR-Nummer -> { punkte, stufe } aus dem Squash-Commit „… (#N)“. */
 function punkteJePr(commits, kette) {
   const jePr = new Map()
@@ -177,6 +219,7 @@ export function tageszeile(tag, daten) {
     ketteDauerMedianMin: dauer(KETTE),
   }
   for (const k of ['bauDauerMedianMin', 'ketteDauerMedianMin']) if (zeile[k] === undefined) delete zeile[k]
+  if (daten.schreiblast?.[tag]) zeile.schreiblast = daten.schreiblast[tag] // nur für Vortag/heute abgefragt, sonst fehlt das Feld
   return zeile
 }
 
@@ -206,7 +249,9 @@ export function erzeugeZeilen(von, bis, jetzt, q) {
   const frei = unzugeordnet(lehrenText)
   if (frei.length > 0) q.warne(`WARNUNG: ${frei.length} Zeilen der Lehren-Datei mit Datum am Anfang sind keinem Eintrag zugeordnet, z. B. „${frei[0].slice(0, 80)}“`)
   const urteile = urteileJePr(q.urteile(tagPlus(von, -URTEILE_VORLAUF_TAGE)))
-  const daten = { prs, commits, laeufe, rotJeTag, urteile, lehren: lehrenJeTag(lehrenText), seite: q.seite, punkte: punkteJePr(commits, q.kette()) }
+  const jungeTage = tageZwischen(von, bis).filter((t) => t >= tagPlus(tagBerlin(jetzt), -1))
+  const schreiblast = Object.fromEntries(q.schreiblast ? jungeTage.map((t) => [t, q.schreiblast(t, prs)]) : [])
+  const daten = { prs, commits, laeufe, rotJeTag, urteile, lehren: lehrenJeTag(lehrenText), seite: q.seite, punkte: punkteJePr(commits, q.kette()), schreiblast }
   return { zeilen: tageZwischen(von, bis).map((tag) => JSON.stringify(tageszeile(tag, daten))), anzahl: [prs.length, laeufe.length, commits.length] }
 }
 
@@ -225,6 +270,7 @@ function bestehendeZeilen() {
 
 function main(argv) {
   const jetzt = Date.now()
+  if (argv.includes('--schreiblast')) return schreiblastAusgeben(jetzt)
   const anhaengen = argv.includes('--anhaengen')
   const von = lies(argv, 'von', anhaengen ? tagNachLetzterZeile(bestehendeZeilen(), '2026-10-01') : '2026-10-01')
   const bis = lies(argv, 'bis', tagPlus(tagBerlin(jetzt), -1))
@@ -245,6 +291,7 @@ function main(argv) {
     laeufe: holeLaeufe,
     urteile: holeUrteile,
     seite: seitenGroesse,
+    schreiblast: holeSchreiblast,
     warne: console.error,
     kette: () => leseKette(process.cwd()),
     lehrenText: () => leseLehrenAusArgumenten(argv),

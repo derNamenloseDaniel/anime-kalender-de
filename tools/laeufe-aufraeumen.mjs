@@ -31,6 +31,7 @@ import { alarmZeilenMitFixPrs } from './fix-pr-hinweis.mjs'
 import { git, meldeLiegt } from './liegegut.mjs'
 import { prueferZeilen } from './pruefer-unfertig-wache.mjs'
 import { startBudgetZeilen } from './start-budget-wache.mjs'
+import { schreiblastZeilen } from './tageskennzahlen-schreiblast.mjs'
 import { secretZeilen } from './zugangs-secret-wache.mjs'
 import { holeSynchroJson, synchroWartezeitZeilen } from './synchro-wartezeit.mjs'
 import { meldeRoteSammlerPrs } from './rote-sammler-prs.mjs'
@@ -135,6 +136,12 @@ function haengerSpeicher() {
   return i >= 0 ? args[i + 1] : join(tmpdir(), 'ak-wache-haenger.json')
 }
 
+/** `--schreiblast-speicher <datei>` (Test) oder eine Datei im Temp-Ordner: Messung der Schreiblast, 30 min gültig. */
+function schreiblastSpeicher() {
+  const i = args.indexOf('--schreiblast-speicher')
+  return i >= 0 ? args[i + 1] : join(tmpdir(), 'ak-wache-schreiblast.json')
+}
+
 async function main() {
   // Ein roter Sammler-Fund lässt den Lauf grün; er bleibt als PR liegen und muss hier auffallen (tools/rote-sammler-prs.mjs).
   const erledigt = erledigtArgumente(args)
@@ -154,6 +161,7 @@ async function main() {
   for (const zeile of serienWache(ghStapel, REPO, wurzel(), Date.now(), weichSpeicher())) console.log(zeile)
   for (const zeile of prueferZeilen(gh, REPO)) console.log(zeile)
   for (const zeile of startBudgetZeilen((a) => gh(...a), REPO)) console.log(zeile)
+  for (const zeile of schreiblastZeilen((a) => gh(...a), REPO, Date.now(), schreiblastSpeicher())) console.log(zeile)
   // Nur lokal: das GITHUB_TOKEN der CI hat kein Secret-Recht (403), siehe tools/zugangs-secret-wache.mjs.
   if (!process.env.GITHUB_ACTIONS) for (const zeile of secretZeilen((a) => gh(...a), REPO)) console.log(zeile)
   for (const zeile of haengerWache((a) => gh(...a), REPO, wurzel(), Date.now(), haengerSpeicher(), { trocken: TROCKEN })) console.log(zeile)

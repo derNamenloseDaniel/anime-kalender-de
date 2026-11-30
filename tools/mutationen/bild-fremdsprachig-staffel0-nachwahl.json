@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-tmdb-staffel0.ts"] },
+  { "name": "staffel0Faellig: Japanisch-Bedingung entfällt", "aenderungen": [{ "datei": "pipeline/lib/tmdb-staffel0-abruf.ts", "suche": "(japanischOhneBeleg(plakat) && plakat?.p === e.pp)", "ersetze": "(plakat?.p === e.pp)" }], "tests": ["npx tsx pipeline/check-tmdb-staffel0.ts"] },
+  { "name": "staffel0Faellig: Pfadvergleich entfällt (fremdes Bild)", "aenderungen": [{ "datei": "pipeline/lib/tmdb-staffel0-abruf.ts", "suche": "japanischOhneBeleg(plakat) && plakat?.p === e.pp", "ersetze": "japanischOhneBeleg(plakat)" }], "tests": ["npx tsx pipeline/check-tmdb-staffel0.ts"] },
+  { "name": "staffel0Faellig: Nachwahl aus", "aenderungen": [{ "datei": "pipeline/lib/tmdb-staffel0-abruf.ts", "suche": " || (japanischOhneBeleg(plakat) && plakat?.p === e.pp)", "ersetze": "" }], "tests": ["npx tsx pipeline/check-tmdb-staffel0.ts"] },
+  { "name": "staffel0ZuPruefen: Plakat nicht durchgereicht", "aenderungen": [{ "datei": "pipeline/lib/tmdb-staffel0-abruf.ts", "suche": "jetzt, poster[String(k.id)])", "ersetze": "jetzt)" }], "tests": ["npx tsx pipeline/check-tmdb-staffel0.ts"] }
+]

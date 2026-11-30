@@ -5,7 +5,7 @@
  */
 import { eintragHaelt, mehrfachBelegt, urteilStaffel0, type Staffel0Eintrag, type Staffel0Folge, type Staffel0Titel, type Staffel0Urteil } from './lib/tmdb-staffel0.ts'
 import { staffel0Kandidaten, type Staffel0Kandidat } from './lib/tmdb-staffel0-kandidaten.ts'
-import { setzeBilder, staffel0Faellig, streiche, wende, type Bestaende, type Staffel0Bestand } from './lib/tmdb-staffel0-abruf.ts'
+import { setzeBilder, staffel0Faellig, staffel0ZuPruefen, streiche, wende, type Bestaende, type Staffel0Bestand } from './lib/tmdb-staffel0-abruf.ts'
 import type { TmdbBild } from './lib/tmdb-plakat.ts'
 import { eigeneKopie } from './lib/cover-quelle.ts'
 import { readJson } from './lib/util.ts'
@@ -66,6 +66,22 @@ pruefe('Eintrag von heute: nicht fällig', !staffel0Faellig({ inhaltAm: vorTagen
 pruefe('Eintrag vor 150 Tagen: nicht fällig', !staffel0Faellig({ inhaltAm: vorTagen(150) }, jetzt))
 pruefe('Eintrag vor 151 Tagen: fällig (Urteil und Bilder werden neu geholt)', staffel0Faellig({ inhaltAm: vorTagen(151) }, jetzt))
 pruefe('Eintrag ohne Datum: fällig', staffel0Faellig({ inhaltAm: '' }, jetzt))
+const plakatJa = (p: string, extra: object = {}) => ({ p, w: 2000, h: 3000, l: 'ja', inhaltAm: vorTagen(0), ...extra })
+const frisch = (pp: string, inhaltAm = vorTagen(10)) => ({ inhaltAm, pp })
+pruefe('Plakat japanisch ohne Beleg, vom Eintrag gesetzt, unter 150 Tagen: fällig (alte Folge)', staffel0Faellig(frisch('/a.jpg'), jetzt, plakatJa('/a.jpg')))
+pruefe('… zweites Glied: anderes Special, anderer Pfad: ebenfalls fällig', staffel0Faellig(frisch('/b.jpg', vorTagen(80)), jetzt, plakatJa('/b.jpg')))
+pruefe('Plakat japanisch mit Beleg nurJa: nicht fällig (TMDB hat nichts anderes)', !staffel0Faellig(frisch('/a.jpg'), jetzt, plakatJa('/a.jpg', { nurJa: true })))
+pruefe('Plakat englisch: nicht fällig', !staffel0Faellig(frisch('/a.jpg'), jetzt, plakatJa('/a.jpg', { l: 'en' })))
+pruefe('Plakat textlos (l null): nicht fällig', !staffel0Faellig(frisch('/a.jpg'), jetzt, plakatJa('/a.jpg', { l: null })))
+pruefe('japanisches Plakat, das nicht der Eintrag gesetzt hat (fremdes Bild): nicht fällig', !staffel0Faellig(frisch('/a.jpg'), jetzt, plakatJa('/anderes.jpg')))
+pruefe('ohne Plakat im Bestand oder `null`: nicht fällig', !staffel0Faellig(frisch('/a.jpg'), jetzt) && !staffel0Faellig(frisch('/a.jpg'), jetzt, null))
+const lauf = staffel0ZuPruefen(
+  [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }],
+  Object.fromEntries([1, 2, 3, 4].map((id) => [id, { tmdbId: 5, e: 1, tage: 0, laenge: 0, name: true, ...frisch(`/${id}.jpg`) }])) as Staffel0Bestand,
+  { 1: plakatJa('/1.jpg'), 2: plakatJa('/2.jpg', { nurJa: true }), 3: plakatJa('/3.jpg', { l: 'en' }), 4: plakatJa('/fremd.jpg'), 6: plakatJa('/6.jpg') },
+  jetzt,
+)
+pruefe('Lauf: geprüft wird nur der Titel mit japanischem Plakat ohne Beleg (1) und der ohne Eintrag (5), nicht 2 (nurJa), 3 (englisch), 4 (fremdes Bild)', lauf.map((k) => k.id).join() === '1,5', lauf)
 
 console.log('\nTMDB-Staffel 0: Bilder und Besitz (ein fremdes Bild bleibt, ein eigenes wird erneuert oder gestrichen)')
 const bild = (path: string): TmdbBild => ({ file_path: path, width: 2000, height: 3000, iso_639_1: 'ja' })

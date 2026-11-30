@@ -49,7 +49,8 @@ import { todayIso } from '../shared/time.ts'
 import type { Title } from '../shared/types.ts'
 import { STAFFELN_ABFRAGE, staffelnVon, type Staffel, type StaffelRoh } from './lib/jw-staffeln.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
-import { darfNachfragen, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
+import { darfNachfragen, knotenZuPfad, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
+import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-handzuordnung.ts'
 import { abrufAlterTage } from './lib/jw-vertrauen.ts'
 import { ladeFrische } from './lib/jw-frische.ts'
 import { ANBIETERLISTEN, listenVorrangAbrufen, seiteVonJustWatch } from './lib/jw-anbieterliste.ts'
@@ -197,7 +198,14 @@ async function sucheUeberNamen(t: Title, erwartet: number | string, w: Welt): Pr
 }
 
 /** Findet die Namenssuche den Titel nicht, fragt der Lauf einmal über den gespeicherten Pfad nach (`lib/jw-nachfrage.ts`); `jahrAbgewiesen`: das JustWatch-Jahr eines Treffers, der ein Film anderen Jahres ist. */
-async function sucheOderNachfrage(t: Title, erwartet: number, vorher: Befund | undefined, w: Welt): Promise<{ treffer?: JwKnoten; naeherung?: NamensTreffer; jahrAbgewiesen?: number }> {
+async function sucheOderNachfrage(t: Title, erwartet: number, vorher: Befund | undefined, w: Welt, hand?: HandZuordnung): Promise<{ treffer?: JwKnoten; naeherung?: NamensTreffer; jahrAbgewiesen?: number }> {
+  if (hand) {
+    /* Handweg (`lib/jw-handzuordnung.ts`): die Seite gilt, wenn der Knoten zum Pfad die eingetragene Kennung trägt; Jahr und TMDB-Kennung entscheiden hier nicht. */
+    const knoten = await knotenZuPfad(hand.jwPfad, w.abruf, ENDPUNKT, UA)
+    if (knoten?.id === hand.jwId) return { treffer: knoten }
+    warn(`JustWatch: Handzuordnung ${t.id} (${hand.jwPfad}) trägt nicht ${hand.jwId} — die Namenssuche entscheidet.`)
+    await w.pause()
+  }
   let ergebnis = await sucheUeberNamen(t, erwartet, w)
   if (!ergebnis.treffer && darfNachfragen(vorher, erwartet)) {
     await w.pause()
@@ -350,7 +358,7 @@ async function sucheOhneTmdb(titles: Title[], tmdb: Record<string, { tmdbId?: nu
 interface Zaehler { getroffen: number; mitDeutsch: number; fehler: number; leer: number; verfehlt: number; ohneTrefferNeu: number; abgewiesen: string[]; jahrAbgewiesen: string[] }
 
 /** Die Hauptschleife: die ersten `limit` offenen Titel über die TMDB-Kennung bei JustWatch suchen und in `bestand` verbuchen. */
-async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, { tmdbId?: number }>, bestand: Record<string, Befund>, w: Welt): Promise<Zaehler> {
+async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, { tmdbId?: number }>, bestand: Record<string, Befund>, w: Welt, hand: ReadonlyMap<number, HandZuordnung>): Promise<Zaehler> {
   const z: Zaehler = { getroffen: 0, mitDeutsch: 0, fehler: 0, leer: 0, verfehlt: 0, ohneTrefferNeu: 0, abgewiesen: [], jahrAbgewiesen: [] }
   let sperrenInFolge = 0
 
@@ -372,7 +380,7 @@ async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, {
         sauber „0 zugeordnet, 0 Fehler" — der erste Probelauf am 07.09.2026 tat
         genau das, an fünf Titeln, deren Treffer JustWatch alle kannte.
       */
-      const { treffer: gefunden, naeherung, jahrAbgewiesen } = erwartet ? await sucheOderNachfrage(t, erwartet, bestand[String(t.id)], w) : { treffer: undefined, naeherung: undefined, jahrAbgewiesen: undefined }
+      const { treffer: gefunden, naeherung, jahrAbgewiesen } = erwartet ? await sucheOderNachfrage(t, erwartet, bestand[String(t.id)], w, hand.get(t.id)) : { treffer: undefined, naeherung: undefined, jahrAbgewiesen: undefined }
       /* Eine Kennung, die schon eine andere TMDB-Reihe hält, ist ein Fehlgriff von JustWatch (Spin-off auf Hauptserie). */
       const { treffer, halter } = nimmTreffer(bestand, String(t.id), gefunden, erwartet)
       if (halter) z.abgewiesen.push(`${t.titleDe || t.titleRomaji || t.titleEn} (${t.id}, Halter ${halter})`)
@@ -444,7 +452,8 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
   const tmdbVon = (t: Title) => (t as Title & { tmdbId?: number }).tmdbId ?? tmdb[String(t.id)]?.tmdbId
   const listen = await listenVorrangAbrufen(ANBIETERLISTEN, seiteVonJustWatch(ENDPUNKT, UA, welt.abruf), welt.pause, titles, bestand, tmdbVon, todayIso())
   log(`JustWatch: ${listen.vorrang.size} Titel aus Anbieter-Listen vorgezogen (${listen.abrufe} Listenabrufe).`)
-  const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)) })
+  const hand = handNachTitel(ladeHandzuordnung())
+  const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand })
 
   if (!offen.length) {
     log('JustWatch: keine offenen Verweise zur Wiedervorlage.')
@@ -454,7 +463,7 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
 
   log(`JustWatch: ${offen.length} Titel mit offenem Verweis, davon werden ${Math.min(limit, offen.length)} geholt.`)
 
-  const { getroffen, mitDeutsch, fehler, leer, verfehlt, ohneTrefferNeu, abgewiesen, jahrAbgewiesen } = await frageOffene(offen, limit, tmdb, bestand, welt)
+  const { getroffen, mitDeutsch, fehler, leer, verfehlt, ohneTrefferNeu, abgewiesen, jahrAbgewiesen } = await frageOffene(offen, limit, tmdb, bestand, welt, hand)
 
   log(
     `JustWatch: ${getroffen} Titel zugeordnet (${leer} ohne Angebot), ${mitDeutsch} davon mit deutscher Tonspur, ` +

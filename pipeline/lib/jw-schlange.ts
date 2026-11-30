@@ -6,6 +6,7 @@ import type { JwBefund } from './jw-vertrauen.ts'
 import { titelMitJwFlagge, vorgezogen } from './jw-wiedervorlage.ts'
 import { frischFaellig } from './jw-frische.ts'
 import { nachfrageFaellig } from './jw-nachfrage.ts'
+import { handFaellig, type HandZuordnung } from './jw-handzuordnung.ts'
 
 export interface SchlangenEingabe {
   titles: Title[]
@@ -20,6 +21,8 @@ export interface SchlangenEingabe {
   listenVorrang?: ReadonlySet<number>
   /** Kennungen der Cartoons unter `titles` (ihre Serien-Wege bekommen im Bau keine Flagge). */
   cartoonIds: Set<number>
+  /** Handzuordnungen (`lib/jw-handzuordnung.ts`): ein Titel, dessen Befund die Handseite noch nicht trägt, kommt vor der Frist dran. */
+  hand?: ReadonlyMap<number, HandZuordnung>
 }
 
 /** Die drei Lücken der Warteschlange: Weg ohne Sprachurteil, Titel ganz ohne Weg, Weg nur auf die TMDB-Übersicht. */
@@ -35,7 +38,7 @@ export function dringend(t: Title): boolean {
  * Titel mit TMDB-Kennung, die fällig sind: Alter, berichtigte Kennung, Fehlschlag ohne gespeicherte Kennung oder Wiedervorlage.
  * Reihenfolge: berichtigte Kennung, vorgezogen, dringend (`dringend`), dann der älteste Befund zuerst.
  */
-export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = new Set(), listenVorrang = new Set(), cartoonIds }: SchlangenEingabe): Title[] {
+export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = new Set(), listenVorrang = new Set(), cartoonIds, hand = new Map() }: SchlangenEingabe): Title[] {
   const mitFlagge = titelMitJwFlagge(titles, bestand, cartoonIds)
   const tmdbVon = (t: Title) => (t as Title & { tmdbId?: number }).tmdbId ?? tmdb[String(t.id)]?.tmdbId
   /*
@@ -68,7 +71,7 @@ export function warteschlange({ titles, bestand, tmdb, grenze, heute, frisch = n
   }
   const vor = (t: Title) =>
     vorgezogen(t, bestand, heute, mitFlagge) || frischFaellig(t.id, bestand[String(t.id)], frisch, heute) || listenVorrang.has(t.id) ||
-    nachfrageFaellig(bestand[String(t.id)], tmdbVon(t), heute)
+    nachfrageFaellig(bestand[String(t.id)], tmdbVon(t), heute) || handFaellig(bestand[String(t.id)], hand.get(t.id))
   return titles
     .filter((t) => tmdbVon(t))
     .filter((t) => (bestand[String(t.id)]?.geprueftAm ?? '') < grenze || kennungGewechselt(t) || fehlschlagOhneKennung(t) || vor(t))

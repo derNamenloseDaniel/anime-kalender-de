@@ -92,7 +92,7 @@ try {
   writeFileSync(join(synchro, 'katalog.json'), '{"serien":[]}')
   writeFileSync(join(synchro, 'releases.json'), '[]')
   const fahre = (laeufe) =>
-    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit], {
+    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
       windowsHide: true,

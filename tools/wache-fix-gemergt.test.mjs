@@ -107,7 +107,7 @@ try {
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
   const gesundheit = join(wegwerf, 'gesundheit.json')
   writeFileSync(gesundheit, JSON.stringify({ alpha: { lastOk: '2026-01-01T00:00:00Z', lastRun: '2026-10-05T12:00:00Z' }, 'alpha-lang': { lastOk: '2026-01-01T00:00:00Z', lastRun: '2026-10-07T00:00:00Z' } }))
-  const lauf = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit, '--wurzel', repo], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+  const lauf = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`, '--wurzel', repo], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
   assert.equal(lauf.status, 0, lauf.stderr)
   assert.match(lauf.stdout, new RegExp(`^ALARM Quelle alpha seit \\d+\\.\\d Tagen ohne Erfolg \\(Frist 4 Tage, Eskalation ab 8\\) — Änderung an Schreiber oder Workflow gemergt 2026-10-12 \\(${sha2}\\), nächster Lauf steht aus$`, 'm'))
   assert.match(lauf.stdout, /^ALARM Quelle alpha-lang seit \d+\.\d Tagen ohne Erfolg \(Frist 4 Tage, Eskalation ab 8\)$/m, 'Quelle ohne neuen Commit: Alarm ohne Zusatz')

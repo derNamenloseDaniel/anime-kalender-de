@@ -55,7 +55,7 @@ try {
   writeFileSync(join(synchroDir, 'katalog.json'), '{"serien":[]}')
   writeFileSync(join(synchroDir, 'releases.json'), '[]')
   const fahre = (laeufe, gesundheit = datei, synchro = synchroDir) =>
-    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit], {
+    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
       env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro },

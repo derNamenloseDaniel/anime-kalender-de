@@ -112,7 +112,7 @@ try {
   const gesundheit = join(ordner, 'g.json')
   writeFileSync(gesundheit, '{}')
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
-  const r = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' }, timeout: 120000 })
+  const r = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' }, timeout: 120000 })
   assert.equal(r.status, 0, r.stderr)
   assert.match(r.stdout, /^ALARM Bestandsbau seit [\d.]+ h rot[^\n]*\n  Fix-PR #2662 \(fix\/termin-wege-tote-adresse\) offen seit [\d.]+ h, Prüfung: 1 grün, 0 rot, 1 offen\n(?!  Fix-PR #2663)/m)
 

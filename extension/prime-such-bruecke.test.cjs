@@ -57,7 +57,8 @@ function seite({ suchVermerk, titelVermerk, imStand = [SUCHE, TITEL], mitDatei =
   k.globalThis = k
   if (mitDatei) vm.runInContext(lies('prime-such-bruecke.js'), k)
   const q = lies('amazon.js')
-  vm.runInContext([schneide(q, 'istGemeldet'), schneide(q, 'fertig')].join('\n'), k)
+  const teile = ['gemeldetNachWorkerStand', 'gemeldetNachErwartung', 'gemeldetNachBriefkastenSuchen', 'istGemeldet', 'fertig']
+  vm.runInContext(teile.map((n) => schneide(q, n)).join('\n'), k)
   return {
     suche: () => vm.runInContext(`istGemeldet(${JSON.stringify(SUCHE)})`, k),
     titel: () => vm.runInContext("fertig('B0GXC6GGH6')", k),

@@ -371,6 +371,7 @@ const LISTE = {
   },
   B000TESTKK: { titel: '(Kernlos)', url: 'https://www.amazon.de/dp/B000TESTKK', eintraege: [{ id: 900007, name: 'Kernlos', folgen: 3, offen: true }] },
   B000TESTLL: { titel: '', url: 'https://www.amazon.de/dp/B000TESTLL', eintraege: [{ id: 900008, name: 'Ohne Titel', folgen: 3, offen: true }] },
+  B000TESTMM: { titel: 'Name (Zusatz)', url: 'https://www.amazon.de/dp/B000TESTMM', eintraege: [{ id: 900009, name: 'Name', folgen: 3, offen: true }] },
   B000TESTEE: {
     titel: 'Testserie ohne Folgenzahl',
     url: 'https://www.amazon.de/dp/B000TESTEE',
@@ -467,6 +468,8 @@ const SZENARIEN_ZEILEN = [
   'kern leer 2|/dp/B000TESTKK|5',
   'ohne titel|/dp/B000TESTLL|5',
   'ohne titel 2|/dp/B000TESTLL|5',
+  'kern vor der Klammer|/dp/B000TESTMM|5',
+  'kern vor der Klammer 2|/dp/B000TESTMM|5',
   'zählstand wirft (A)|/dp/B000TESTAA|4|mitte=wirftStand',
   'zählstand wirft (B)|/dp/B000TESTBB|4|mitte=wirftStand',
   'kasten-neu wirft (Titel)|/dp/B000TESTAA|4|mitte=wirftNeubau wechsel=/dp/B000TESTBB nachWechsel=4',

@@ -586,93 +586,112 @@ async function gesundheit(env: Env, ctx: ExecutionContext): Promise<Response> {
   return json(env, { ok: true, activeSubscribers: count?.n ?? 0, heute: await tagesstand(env), newsletter: await digestStand(env, new Date()) })
 }
 
-export async function verteile(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const url = new URL(request.url)
+type Route = Promise<Response> | Response | undefined
 
-    if (request.method === 'OPTIONS') return optionenAntwort(url, env)
+/** Anmeldung, Einstellungen, Favoriten, Wiederherstellung — alles, was am Abo hängt. */
+function routeAbo(request: Request, env: Env, ctx: ExecutionContext, url: URL): Route {
+  switch (url.pathname) {
+    case '/subscribe':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return mitPlatzpruefung(request, env, () => mitAnmeldeSchutz(request, env, handleSubscribe, imRahmen, cors(env)), cors(env))
+    case '/confirm':
+      return handleConfirm(request, env)
+    case '/unsubscribe':
+      // GET mit dem `unsub_token` aus der Mail, POST mit dem `pref_token` aus
+      // dem verbundenen Browser — beide beenden dasselbe Abo.
+      if (request.method === 'POST') return handleUnsubscribeByPref(request, env)
+      return handleUnsubscribe(request, env)
+    case '/prefs':
+      // Der verbundene Browser liest und ändert damit seine Einstellungen.
+      if (request.method === 'GET') return handlePrefsGet(request, env)
+      if (request.method !== 'POST') return json(env, { error: 'GET oder POST erwartet' }, 405)
+      return handlePrefsPost(request, env)
+    case '/beleg':
+      return handleBeleg(request, env, url)
+    case '/favorites':
+      // GET holt, POST schreibt.
+      if (request.method === 'GET') return handleFavoritesGet(request, env)
+      if (request.method !== 'POST') return json(env, { error: 'GET oder POST erwartet' }, 405)
+      return handleFavorites(request, env)
+    case '/feed-token':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return handleFeedToken(request, env)
+    case '/feed/favoriten.ics':
+      return handleFavoritenFeed(request, env, ctx, cors(env))
+    case '/restore':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return handleRestore(request, env)
+    case '/restore/confirm':
+      return handleRestoreConfirm(request, env)
+    case '/sync':
+      return handleSync(request, env)
+    case '/rhythmus':
+      // Der Umstell-Knopf aus der Mail. Setzt den Rhythmus und verbindet den
+      // Browser gleich mit — ein Klick, beide Wirkungen.
+      return handleRhythmus(request, env)
+  }
+}
 
-    switch (url.pathname) {
-      case '/subscribe':
-        if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
-        return mitPlatzpruefung(request, env, () => mitAnmeldeSchutz(request, env, handleSubscribe, imRahmen, cors(env)), cors(env))
-      case '/confirm':
-        return handleConfirm(request, env)
-      case '/unsubscribe':
-        // GET mit dem `unsub_token` aus der Mail, POST mit dem `pref_token` aus
-        // dem verbundenen Browser — beide beenden dasselbe Abo.
-        if (request.method === 'POST') return handleUnsubscribeByPref(request, env)
-        return handleUnsubscribe(request, env)
-      case '/prefs':
-        // Der verbundene Browser liest und ändert damit seine Einstellungen.
-        if (request.method === 'GET') return handlePrefsGet(request, env)
-        if (request.method !== 'POST') return json(env, { error: 'GET oder POST erwartet' }, 405)
-        return handlePrefsPost(request, env)
-      case '/beleg':
-        return handleBeleg(request, env, url)
-      case '/favorites':
-        // GET holt, POST schreibt.
-        if (request.method === 'GET') return handleFavoritesGet(request, env)
-        if (request.method !== 'POST') return json(env, { error: 'GET oder POST erwartet' }, 405)
-        return handleFavorites(request, env)
-      case '/push/schluessel':
-        /* Der öffentliche VAPID-Schlüssel — der Client braucht ihn zum Abonnieren. */
-        return json(env, { schluessel: env.VAPID_PUBLIC ?? null })
-      case '/push/test':
-        if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
-        return handlePushTest(request, env, imRahmen, (body, status) => json(env, body, status))
-      case '/push/abo':
-        if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
-        return handlePushAbo(request, env, imRahmen, (body, status) => json(env, body, status))
-      case '/push/nachricht':
-        return pushNachricht(request, env)
-      case '/feed-token':
-        if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
-        return handleFeedToken(request, env)
-      case '/feed/favoriten.ics':
-        return handleFavoritenFeed(request, env, ctx, cors(env))
-      case '/restore':
-        if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
-        return handleRestore(request, env)
-      case '/restore/confirm':
-        return handleRestoreConfirm(request, env)
-      case '/sync':
-        return handleSync(request, env)
-      case '/rhythmus':
-        // Der Umstell-Knopf aus der Mail. Setzt den Rhythmus und verbindet den
-        // Browser gleich mit — ein Klick, beide Wirkungen.
-        return handleRhythmus(request, env)
-      case '/debug/digest':
-        return debugDigest(request, env, url)
-      case '/debug/monitor':
-        return debugMonitor(request, env, url)
-      case '/status':
-        return statusAntwort(env)
-      case '/verlauf':
-        return json(env, await handleVerlauf(env))
-      case '/cr-zugang':
-        return handleCrZugang(request, env)
-      case '/land':
-        return handleLand(request, env)
-      case '/netzfund':
-        return handleNetzfund(request, env)
-      /*
-        **Was der Erweiterung auffaellt** — siehe handleVorfall(). Der Weg ist
-        derselbe wie bei den Pruefungen: melden, abholen, ablegen.
-      */
-      case '/vorfall':
-        return handleVorfall(request, env)
-      case '/ereignisse':
-        return ereignisKanal(request, env)
-      case '/pruefung': {
-        return await handlePruefung(request, env, ctx)
-      }
-      case '/lauf':
-        return handleLauf(request, env, ctx)
-      case '/health':
-        return gesundheit(env, ctx)
-      default:
-        return url.pathname.startsWith('/stand/') ? handleStand(request, env, url) : json(env, { error: 'Unbekannter Pfad' }, 404)
-    }
+function routePush(request: Request, env: Env, url: URL): Route {
+  switch (url.pathname) {
+    case '/push/schluessel':
+      /* Der öffentliche VAPID-Schlüssel — der Client braucht ihn zum Abonnieren. */
+      return json(env, { schluessel: env.VAPID_PUBLIC ?? null })
+    case '/push/test':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return handlePushTest(request, env, imRahmen, (body, status) => json(env, body, status))
+    case '/push/abo':
+      if (request.method !== 'POST') return json(env, { error: 'POST erwartet' }, 405)
+      return handlePushAbo(request, env, imRahmen, (body, status) => json(env, body, status))
+    case '/push/nachricht':
+      return pushNachricht(request, env)
+  }
+}
+
+/** Betrieb und Meldungen der Erweiterung; `/stand/…` ist der einzige Pfad nach Präfix. */
+async function routeBetrieb(request: Request, env: Env, ctx: ExecutionContext, url: URL): Promise<Response | undefined> {
+  switch (url.pathname) {
+    case '/debug/digest':
+      return debugDigest(request, env, url)
+    case '/debug/monitor':
+      return debugMonitor(request, env, url)
+    case '/status':
+      return statusAntwort(env)
+    case '/verlauf':
+      return json(env, await handleVerlauf(env))
+    case '/cr-zugang':
+      return handleCrZugang(request, env)
+    case '/land':
+      return handleLand(request, env)
+    case '/netzfund':
+      return handleNetzfund(request, env)
+    /*
+      **Was der Erweiterung auffaellt** — siehe handleVorfall(). Der Weg ist
+      derselbe wie bei den Pruefungen: melden, abholen, ablegen.
+    */
+    case '/vorfall':
+      return handleVorfall(request, env)
+    case '/ereignisse':
+      return ereignisKanal(request, env)
+    case '/pruefung':
+      return await handlePruefung(request, env, ctx)
+    case '/lauf':
+      return handleLauf(request, env, ctx)
+    case '/health':
+      return gesundheit(env, ctx)
+  }
+  return url.pathname.startsWith('/stand/') ? handleStand(request, env, url) : undefined
+}
+
+async function verteile(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(request.url)
+  if (request.method === 'OPTIONS') return optionenAntwort(url, env)
+  return (
+    (await routeAbo(request, env, ctx, url)) ??
+    (await routePush(request, env, url)) ??
+    (await routeBetrieb(request, env, ctx, url)) ??
+    json(env, { error: 'Unbekannter Pfad' }, 404)
+  )
 }
 
 const digestMitLog = (env: Env, now: Date) =>

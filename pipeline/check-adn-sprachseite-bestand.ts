@@ -6,14 +6,13 @@
  * 561 neu; danach gehört die Kennung hier gestrichen.
  */
 import { resolve } from 'node:path'
-import { archiveMitFranzoesischenSeiten } from './lib/adn-sprachriegel.ts'
+import { archiveMitFranzoesischenSeiten, ratscheAdnSprachseite } from './lib/adn-sprachriegel.ts'
 import { ROOT } from './lib/util.ts'
 
 const BEKANNT = ['561', '1208']
 
 const treffer = archiveMitFranzoesischenSeiten(resolve(ROOT, 'data/adn-raw'))
-const neu = treffer.filter((k) => !BEKANNT.includes(k))
-const erledigt = BEKANNT.filter((k) => !treffer.includes(k))
+const { neu, erledigt } = ratscheAdnSprachseite(treffer, BEKANNT)
 console.log(`ADN-Archive mit französischer Seite: ${treffer.length} (bekannt ${BEKANNT.length}: ${BEKANNT.join(', ')})`)
 for (const k of neu) console.error(`  ✗ data/adn-raw/${k}.json.gz trägt Videos mit Adresse ohne /de/ (französische Seite) — neu abrufen, nicht übernehmen`)
 // Nur ein Hinweis: ein offener Sammler-PR kann ein Archiv bereinigen, bevor diese Liste nachgezogen ist.

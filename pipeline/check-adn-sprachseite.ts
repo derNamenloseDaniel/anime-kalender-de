@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
-import { archiveMitFranzoesischenSeiten, istFranzoesischeSeite } from './lib/adn-sprachriegel.ts'
+import { archiveMitFranzoesischenSeiten, istFranzoesischeSeite, ratscheAdnSprachseite } from './lib/adn-sprachriegel.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown) {
@@ -59,6 +59,13 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }
+
+const unbekannt = ratscheAdnSprachseite(['9999'], ['561'])
+pruefe('Ratsche: unbekanntes Archiv mit Treffer ist neu, nicht leer', unbekannt.neu.join() === '9999' && unbekannt.erledigt.join() === '561', unbekannt)
+const sauber = ratscheAdnSprachseite([], ['561', '1208'])
+pruefe('Ratsche: bekannt und sauber ist erledigt, nicht neu', sauber.neu.length === 0 && sauber.erledigt.join() === '561,1208', sauber)
+const wieBekannt = ratscheAdnSprachseite(['561'], ['561'])
+pruefe('Ratsche: bekannt mit Treffer ist weder neu noch erledigt', wieBekannt.neu.length === 0 && wieBekannt.erledigt.length === 0, wieBekannt)
 
 // Teil 2: der echte Ablauf.
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -129,6 +136,24 @@ const aufgefrischt = lauf([video(1, DE, ['vde', 'vostde']), video(2, FR, ['vf', 
 const eintraege = (b: Buffer) => JSON.stringify((JSON.parse(b.toString()) as { shows: unknown[] }).shows)
 pruefe('--refresh gemischt: Katalogeintrag bleibt unverändert', eintraege(aufgefrischt.katalogVorher) === eintraege(aufgefrischt.katalogNachher), eintraege(aufgefrischt.katalogNachher))
 pruefe('--refresh gemischt: Serie als verworfen gezählt', aufgefrischt.ausgabe.includes('ADN-Sprachriegel: 1 Serien'), aufgefrischt.ausgabe.slice(-300))
+
+// Der Bestandswächter als eigener Prozess gegen einen Fixture-Ordner: ein französisches Archiv außerhalb von BEKANNT (9999) ergibt Exit 1, ein sauberes Archiv Exit 0.
+function waechter(archive: Record<string, unknown[]>) {
+  const kulisse = mkdtempSync(join(tmpdir(), 'adn-seite-bestand-'))
+  try {
+    const raw = join(kulisse, 'data', 'adn-raw')
+    mkdirSync(raw, { recursive: true })
+    for (const [id, videos] of Object.entries(archive)) writeFileSync(join(raw, `${id}.json.gz`), gzipSync(JSON.stringify({ showId: Number(id), videos })))
+    const l = spawnSync(process.execPath, [tsx, join(wurzel, 'pipeline/check-adn-sprachseite-bestand.ts')], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, AK_ROOT: kulisse } })
+    return { status: l.status, ausgabe: `${l.stdout}${l.stderr}` }
+  } finally {
+    rmSync(kulisse, { recursive: true, force: true })
+  }
+}
+const rot = waechter({ 10: [video(1, DE, ['vde'])], 9999: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
+pruefe('Wächter: unbekanntes französisches Archiv ergibt Exit 1 und nennt es', rot.status === 1 && rot.ausgabe.includes('data/adn-raw/9999.json.gz'), rot)
+const gruen = waechter({ 10: [video(1, DE, ['vde'])], 561: [video(1, DE, ['vde']), video(2, FR, ['vf'])] })
+pruefe('Wächter: bekanntes französisches Archiv (561) bleibt Exit 0', gruen.status === 0, gruen)
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

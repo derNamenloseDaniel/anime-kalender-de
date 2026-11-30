@@ -36,6 +36,11 @@ export function istFranzoesischeSeite(videos: { url?: string }[]): boolean {
   return videos.some((v) => typeof v.url === 'string' && !v.url.includes('/de/'))
 }
 
+/** Ratsche des Bestandswächters: `neu` = Archive mit französischer Seite außerhalb von `bekannt` (rot), `erledigt` = bekannte, die sauber sind (nur Hinweis). */
+export function ratscheAdnSprachseite(treffer: string[], bekannt: string[]): { neu: string[]; erledigt: string[] } {
+  return { neu: treffer.filter((k) => !bekannt.includes(k)), erledigt: bekannt.filter((k) => !treffer.includes(k)) }
+}
+
 /** Kennungen aller Archive in `verzeichnis` mit mindestens einem Video ohne `/de/` in der Adresse. */
 export function archiveMitFranzoesischenSeiten(verzeichnis: string): string[] {
   if (!existsSync(verzeichnis)) return []

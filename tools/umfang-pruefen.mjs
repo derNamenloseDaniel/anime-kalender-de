@@ -25,6 +25,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { findeKetten } from './umfang-ketten.mjs'
+import { basisCommit, dateienAusCommit, grenzenAusBasis, liesAusCommit } from './umfang-basis.mjs'
 
 export const GRENZE_FUNKTION = 80
 export const GRENZE_DATEI = 800
@@ -124,6 +125,12 @@ export function gegenGrenzen(stand, erlaubt) {
   return { zuViel, neu }
 }
 
+/** Stand der Merge-Basis, gemessen aus dem Objektspeicher (kein Arbeitsbaum nötig). */
+function basisStand(basis) {
+  const liste = dateienAusCommit(WURZEL, basis, BEREICHE, istVermessen)
+  return vermessen(liste, liesAusCommit(WURZEL, basis, liste)).stand
+}
+
 function main() {
   const { stand, einzeln } = vermessen()
   const erlaubt = JSON.parse(readFileSync(GRENZEN, 'utf8'))
@@ -137,9 +144,12 @@ function main() {
     process.exit(0)
   }
 
-  const { zuViel, neu } = gegenGrenzen(stand, erlaubt)
+  const festschreiben = process.argv.includes('--festschreiben')
+  const basis = festschreiben ? null : basisCommit(WURZEL)
+  const { neu } = gegenGrenzen(stand, erlaubt)
+  const { zuViel } = gegenGrenzen(stand, basis ? grenzenAusBasis(erlaubt, basisStand(basis)) : erlaubt)
 
-  if (process.argv.includes('--festschreiben')) {
+  if (festschreiben) {
     if (zuViel.length) {
       console.error('Festschreiben erhöht nie. Erst die Überlänge abbauen:\n  ' + zuViel.join('\n  '))
       process.exit(1)
@@ -156,7 +166,8 @@ function main() {
         '\n\nNeues nicht in eine übergroße Funktion oder Datei schreiben, sondern als eigene Funktion' +
         '\n(eigenes Modul) herauslösen. Die größten Stellen: node tools/umfang-pruefen.mjs --liste' +
         '\nKetten: jede Anweisung, jedes Typ-Feld, jeder Objekt-Eintrag in eine eigene Zeile (Fundstellen: --ketten).' +
-        '\nDie Grenzen werden nicht angehoben — siehe CLAUDE.md, „Codegestalt".',
+        '\nDie Grenzen werden nicht angehoben — siehe CLAUDE.md, „Codegestalt".' +
+        (basis ? `\nAuf einem Zweig gilt der Stand der Basis (${basis.slice(0, 9)}, origin/main) als Grenze: nicht wachsen, auch nicht in der Luft unter der festen Zahl.` : ''),
     )
     process.exit(1)
   }

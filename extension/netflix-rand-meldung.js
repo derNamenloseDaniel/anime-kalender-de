@@ -45,7 +45,7 @@ globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, wel
           zwei Folgen gemessen und der Rest angenommen wurde. Sonst sieht
           eine Annahme später aus wie eine Messung.
         */
-        akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer))),
+        globalThis.akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer))),
       /* Auch eine abgeleitete Folge bringt ihren Titel und ihre Felder mit — für die Zuordnung. */
       rohfolgen: [
         {

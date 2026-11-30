@@ -30,7 +30,6 @@ export const AUSNAHMEN = [
   'netflix-gemeldet.js',
   'netflix-profilwahl.js',
   'netflix-protokoll.js',
-  'netflix-rand-meldung.js',
   'netflix-randvoll.js',
   'netflix-zurueckgestellt.js',
   'optionen.js',

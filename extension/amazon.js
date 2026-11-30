@@ -1095,46 +1095,80 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     console.log('[Anime-Kalender] Ruhemodus ' + (an ? 'an' : 'aus') + ' — Hintergrund steht still.')
   })
 
-  function bericht() {
-    const sicher = (f) => {
-      try {
-        return f()
-      } catch (e) {
-        return /before initialization/.test(e?.message) ? 'noch nicht angelegt: die Seite wartet auf eine Titel-Kennung' : `FEHLER: ${e?.message ?? e}`
-      }
+  /** Ein Abschnitt des Berichts darf scheitern, ohne den Rest zu verlieren; der Fehler steht dann im Bericht. */
+  function berichtSicher(f) {
+    try {
+      return f()
+    } catch (e) {
+      return /before initialization/.test(e?.message) ? 'noch nicht angelegt: die Seite wartet auf eine Titel-Kennung' : `FEHLER: ${e?.message ?? e}`
     }
+  }
+
+  /* Warum der Kasten fehlt: Player oder fremde Seite? Auf der Prime-Startseite war er am 26.09.2026 unsichtbar. */
+  function berichtSichtbarkeit() {
+    return {
+      imPlayer: imPlayer(),
+      seiteGehtUnsAn: seiteGehtUnsAn(),
+      fensterHoehe: window.innerHeight,
+      container: [...document.querySelectorAll('.webPlayerSDKContainer, [data-testid="player-container"]')].map((e) => ({
+        klasse: String(e.className).slice(0, 80),
+        hoehe: e.offsetHeight,
+      })),
+      videos: [...document.querySelectorAll('video')].map((v) => ({
+        stumm: v.muted,
+        lautstaerke: v.volume,
+        bereit: v.readyState,
+        hoehe: v.offsetHeight,
+        imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
+      })),
+    }
+  }
+
+  function berichtZustand() {
+    const sicher = berichtSicher
+    return {
+      id: sicher(() => id),
+      listenId: sicher(() => listenId),
+      eintrag: sicher(() => (eintrag ? { titel: eintrag.titel, ausSuche: Boolean(eintrag.ausSuche) } : null)),
+      letzteKennung: sicher(() => letzteKennung),
+      staffelKennung: sicher(() => staffelKennung()),
+      staffelNummer: sicher(() => staffelNummer()),
+      /* Damit der nächste Bericht zeigt, welche der drei Quellen geantwortet hat. */
+      staffelAusAdresse: sicher(() => staffelAusAdresse()),
+      staffelAusSeite: sicher(() => staffelAusSeite()),
+      gemeldeteStaffelNummer: sicher(() => gemeldeteStaffelNummer ?? null),
+      gabStaffelwechsel: sicher(() => gabStaffelwechsel),
+      letzteZahl: sicher(() => letzteZahl),
+      letzterStand: sicher(() => letzterStand),
+      letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
+      wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
+      langsam: sicher(() => langsam),
+      taktMs: sicher(() => taktMs),
+      taktMax: sicher(() => taktMax),
+      takte: sicher(() => takte),
+    }
+  }
+
+  function berichtZaehlstand() {
+    return {
+      gesamt: gesehen?.gesamt ?? null,
+      fuerAdresse: gesehen?.fuerAdresse ?? null,
+      nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
+      jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
+      /* Ohne `abschnitte` war der Bericht vom 30.08.2026 nicht auswertbar: `istVollstaendig()` zählt dort allein `offen`. */
+      abschnitte: gesehen?.abschnitte ?? null,
+    }
+  }
+
+  function bericht() {
+    const sicher = berichtSicher
     return {
       erwartungsLage: erwartungsLage(),
+      sichtbarkeit: sicher(berichtSichtbarkeit),
       /*
-        **Warum der Kasten fehlt: Player oder fremde Seite?** Auf der Prime-Startseite war er am
-        26.09.2026 unsichtbar, und von außen ließ sich nicht sagen, welche der beiden Bedingungen
-        in `taktSchritt()` griff — nur angemeldet zeigt die Startseite einen Trailer.
+        Was der Knopf sagt — und was die Sperren dazu beitragen. Am 02.09.2026 stand dort „✓ alles gemeldet",
+        während die Checkliste „offen" zeigte; von außen war nicht zu sehen, welche Bedingung greift.
       */
-      sichtbarkeit: sicher(() => ({
-        imPlayer: imPlayer(),
-        seiteGehtUnsAn: seiteGehtUnsAn(),
-        fensterHoehe: window.innerHeight,
-        container: [...document.querySelectorAll('.webPlayerSDKContainer, [data-testid="player-container"]')].map((e) => ({
-          klasse: String(e.className).slice(0, 80),
-          hoehe: e.offsetHeight,
-        })),
-        videos: [...document.querySelectorAll('video')].map((v) => ({
-          stumm: v.muted,
-          lautstaerke: v.volume,
-          bereit: v.readyState,
-          hoehe: v.offsetHeight,
-          imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
-        })),
-      })),
-      /**
-       * **Was der Knopf sagt — und was die Sperren dazu beitragen.**
-       *
-       * Am 02.09.2026 stand dort „✓ alles gemeldet", während die Checkliste
-       * daneben „offen" zeigte; drei gefixte Sperrzweige später sagte er es
-       * immer noch. Von außen war nicht zu sehen, welche Bedingung greift —
-       * vier Runden Raten haben das nicht geklärt, eine Ausgabe hätte es
-       * getan.
-       */
       knopfLage: sicher(() => ({
         text: knopf?.textContent ?? null,
         gesperrt: Boolean(knopf?.disabled),
@@ -1146,10 +1180,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         lokalAbgehakt: Object.keys(erledigt[listenId]?.staffeln ?? {}),
         fertigLaut: fertig(listenId),
       })),
-      /*
-        Alle gtis im Quelltext der Seite — für die Frage, ob JustWatchs gti dort
-        irgendwo steht, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear).
-      */
+      /* Alle gtis im Quelltext der Seite: steht JustWatchs gti irgendwo, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear)? */
       gtisImQuelltext: sicher(() => [
         ...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? []),
       ].slice(0, 80)),
@@ -1158,49 +1189,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       /* Der Durchgang und wie der letzte endete — die Spur überlebt den Seitenwechsel. */
       durchgang: sicher(() => ({ lauf: primeLaufLesen(), ende: primeLaufEndeLesen() })),
       adresse: location.href,
-      zustand: {
-        id: sicher(() => id),
-        listenId: sicher(() => listenId),
-        eintrag: sicher(() => (eintrag ? { titel: eintrag.titel, ausSuche: Boolean(eintrag.ausSuche) } : null)),
-        letzteKennung: sicher(() => letzteKennung),
-        staffelKennung: sicher(() => staffelKennung()),
-        staffelNummer: sicher(() => staffelNummer()),
-        /* Damit der nächste Bericht zeigt, welche der drei Quellen geantwortet hat. */
-        staffelAusAdresse: sicher(() => staffelAusAdresse()),
-        staffelAusSeite: sicher(() => staffelAusSeite()),
-        gemeldeteStaffelNummer: sicher(() => gemeldeteStaffelNummer ?? null),
-        gabStaffelwechsel: sicher(() => gabStaffelwechsel),
-        letzteZahl: sicher(() => letzteZahl),
-        letzterStand: sicher(() => letzterStand),
-        letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
-        wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
-        langsam: sicher(() => langsam),
-        taktMs: sicher(() => taktMs),
-        taktMax: sicher(() => taktMax),
-        takte: sicher(() => takte),
-      },
-      zaehlstand: sicher(() => ({
-        gesamt: gesehen?.gesamt ?? null,
-        fuerAdresse: gesehen?.fuerAdresse ?? null,
-        nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
-        jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
-        /*
-          **Ohne dieses Feld war der Bericht vom 30.08.2026 nicht auswertbar.**
-
-          Der Knopf stand auf „10 von 10 Folgen gelesen — 0 fehlen noch" und
-          gab nicht frei. Warum, entscheidet `istVollstaendig()`: Sind
-          Abschnitte bekannt, zählt allein `abschnitte.offen`, und die Zahl der
-          Folgen daneben sagt gar nichts mehr. Genau die stand im Bericht — die
-          entscheidende nicht.
-        */
-        abschnitte: gesehen?.abschnitte ?? null,
-      })),
-      /*
-        Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt —
-        und genau da lag der Knopf am 27.08.2026 falsch: Auf der Filmseite von
-        „Halo: Legends" bot er „keine Folgen für diese Staffel" an, obwohl
-         das hätte verhindern müssen.
-      */
+      zustand: berichtZustand(),
+      zaehlstand: sicher(berichtZaehlstand),
+      /* Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt (Halo: Legends, 27.08.2026). */
       lage: sicher(() => seitenLage()),
       istFilmSeite: sicher(() => istFilmSeite()),
       quelltextVeraltet: sicher(() => quelltextVeraltet()),
@@ -1209,11 +1200,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         folgenImDom: document.querySelectorAll('[data-testid="episode-list-item"], li[data-automation-id^="ep-"]').length,
         knopfText: document.querySelector('.ak-amazon-knopf')?.textContent ?? null,
       })),
-      /*
-        Was sonst noch das Verhalten erklärt: die Größe der Listen, der
-        laufende Suchauftrag, die Zugangsart. Alles knapp gehalten — der
-        Bericht soll gelesen werden, nicht gescrollt.
-      */
+      /* Was sonst das Verhalten erklärt: Größe der Listen, laufender Suchauftrag, Zugangsart — knapp, der Bericht soll gelesen werden. */
       umfeld: sicher(() => ({
         eintraegeInListe: Object.keys(liste ?? {}).length,
         erledigteEintraege: Object.keys(erledigt ?? {}).length,

@@ -1,0 +1,1 @@
+Wecker: abgebrochener Lauf zählt nur noch 30 min (Doppelstart-Schutz), laufende Läufe sperren jeden Plan, failure zählt weiter (Wache holt einmal nach). Wache: refresh-weekly mit :ohne-abbruch. Klasse: nur refresh-weekly betroffen. Tests rot→grün in check-logic.

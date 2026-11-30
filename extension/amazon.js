@@ -2989,8 +2989,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     return huelle
   }
 
-  function hinweisKasten(titel, unterzeile, ...zusatz) {
-    const kasten = kastenSkelett()
+  function kastenStandMarken(kasten) {
     /*
       **Der Kasten gehört zu einem Folgenstand, nicht nur zu einer Adresse.**
 
@@ -3015,7 +3014,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     */
     kasten.dataset.beiErwartungen = erwartungsMarke()
     kasten.classList.remove('ak-nur-huelle')
+  }
 
+  function kastenTitelZeile(kasten, titel, unterzeile) {
     /*
       **Titel und Folgenzahl in einer Zeile.** Zwei Zeilen für zwei Wörter
       kosten Höhe, die der Kasten für die Auswahl braucht.
@@ -3063,7 +3064,99 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       Stelle daran denken muss.
     */
     kasten.classList.toggle('ak-weggelegt', istWeggelegt(suchauftrag()))
+  }
 
+  function verweisAuftrag() {
+    /*
+      **Der Verweis gilt dem Auftrag — egal, aus welcher der beiden Listen er
+      stammt.**
+
+      Bis 4.12.7 kam er nur aus `suchauftrag()`, also aus einem Klick auf eine
+      **Such**adresse. Wer einen Auftrag mit eigener Titelseite oeffnete —
+      seit heute wieder vier davon —, stand ohne Gegenprobe da (Daniel,
+      05.09.2026: „wo ist der anisearch link zum gegenpruefen?").
+
+      Die Kennung liegt seit derselben Fassung in der Liste: `eintraege[].asId`.
+      Wo sie fehlt, bleibt es beim Suchverweis ueber den Namen — besser als
+      nichts, und derselbe Weg wie bisher.
+    */
+    /*
+      Der Auftrag kann unter einer anderen Kennung stehen als die Seite — seit
+      4.20.35 unter JustWatchs gti (To Love-Ru, 19.09.2026: kein aniSearch-Knopf).
+      `listenId` entsteht weiter unten; beim ersten Zeichnen gibt es ihn noch nicht.
+    */
+    const listenEintrag =
+      (() => {
+        try {
+          return listenId ? liste[listenId] : undefined
+        } catch {
+          return undefined
+        }
+      })() ?? liste[id]
+    return suchauftrag() ?? {
+      asId: listenEintrag?.eintraege?.find((e) => e?.asId)?.asId,
+      malId: listenEintrag?.eintraege?.find((e) => e?.malId)?.malId,
+      imdb: listenEintrag?.eintraege?.find((e) => e?.imdb)?.imdb,
+      titel: listenEintrag?.titel,
+    }
+  }
+
+  function kastenNachschlagen(kasten, auftrag) {
+    /*
+      **„Nachschlagen: MAL IMDb“ — eine schmale Zeile über der Fußzeile** (Daniel,
+      19.09.2026, Entwurf B). Für Staffel- und Teilfragen, die aniSearch allein nicht
+      beantwortet (Grisaia Stargazer, Fushigi Yugi OVA). Die Kennungen kommen aus der
+      Prüfliste; IMDb über Wikidata, abgerufen wird IMDb nie.
+    */
+    const ziele = [
+      auftrag?.malId ? ['MAL', 'https://myanimelist.net/anime/' + auftrag.malId] : null,
+      auftrag?.imdb ? ['IMDb', 'https://www.imdb.com/title/' + auftrag.imdb + '/'] : null,
+    ].filter(Boolean)
+    const signatur = ziele.map((z) => z[1]).join(' ')
+    let zeile = kasten.querySelector('.ak-nachschlagen')
+    if (!ziele.length) {
+      zeile?.remove()
+    } else if (!zeile || zeile.dataset.signatur !== signatur) {
+      if (!zeile) {
+        zeile = document.createElement('div')
+        zeile.className = 'ak-nachschlagen'
+        const fuss = kasten.querySelector('.ak-such-fuss')
+        if (fuss) kasten.insertBefore(zeile, fuss)
+        else kasten.appendChild(zeile)
+      }
+      zeile.dataset.signatur = signatur
+      const vorn = document.createElement('span')
+      vorn.textContent = 'Nachschlagen:'
+      zeile.replaceChildren(
+        vorn,
+        ...ziele.map(([text, adresse]) => {
+          const a = document.createElement('a')
+          a.href = adresse
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+          a.textContent = text
+          return a
+        }),
+      )
+    }
+  }
+
+  function aniSearchZiel(auftrag) {
+    return auftrag?.asId
+      ? 'https://www.anisearch.de/anime/' + auftrag.asId
+      : auftrag?.titel
+        ? /*
+            Gesucht wird mit dem **Kern** des Titels: „Kizumonogatari III:
+            Kaltes Blut — Teil 3" findet nichts, „Kizumonogatari" findet beide
+            Filme. Und über `/search?q=` — `/anime/index?text=` ist der Filter
+            des Index und antwortet von außen mit „Suchanfrage ist ungültig".
+          */
+          'https://www.anisearch.de/search?q=' +
+          encodeURIComponent(auftrag.titel.split(/[:—–-]/)[0].trim() || auftrag.titel)
+        : null
+  }
+
+  function kastenAniSearchVerweis(kasten) {
     /*
       **Der aniSearch-Verweis sitzt in der Fußzeile, nicht im Inhalt.**
 
@@ -3077,100 +3170,23 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     */
     try {
       const rechts = kasten.querySelector('.ak-such-fuss-rechts')
-      /*
-        **Der Verweis gilt dem Auftrag — egal, aus welcher der beiden Listen er
-        stammt.**
-
-        Bis 4.12.7 kam er nur aus `suchauftrag()`, also aus einem Klick auf eine
-        **Such**adresse. Wer einen Auftrag mit eigener Titelseite oeffnete —
-        seit heute wieder vier davon —, stand ohne Gegenprobe da (Daniel,
-        05.09.2026: „wo ist der anisearch link zum gegenpruefen?").
-
-        Die Kennung liegt seit derselben Fassung in der Liste: `eintraege[].asId`.
-        Wo sie fehlt, bleibt es beim Suchverweis ueber den Namen — besser als
-        nichts, und derselbe Weg wie bisher.
-      */
-      /*
-        Der Auftrag kann unter einer anderen Kennung stehen als die Seite — seit
-        4.20.35 unter JustWatchs gti (To Love-Ru, 19.09.2026: kein aniSearch-Knopf).
-        `listenId` entsteht weiter unten; beim ersten Zeichnen gibt es ihn noch nicht.
-      */
-      const listenEintrag =
-        (() => {
-          try {
-            return listenId ? liste[listenId] : undefined
-          } catch {
-            return undefined
-          }
-        })() ?? liste[id]
-      const auftrag = suchauftrag() ?? {
-        asId: listenEintrag?.eintraege?.find((e) => e?.asId)?.asId,
-        malId: listenEintrag?.eintraege?.find((e) => e?.malId)?.malId,
-        imdb: listenEintrag?.eintraege?.find((e) => e?.imdb)?.imdb,
-        titel: listenEintrag?.titel,
-      }
-      /*
-        **„Nachschlagen: MAL IMDb“ — eine schmale Zeile über der Fußzeile** (Daniel,
-        19.09.2026, Entwurf B). Für Staffel- und Teilfragen, die aniSearch allein nicht
-        beantwortet (Grisaia Stargazer, Fushigi Yugi OVA). Die Kennungen kommen aus der
-        Prüfliste; IMDb über Wikidata, abgerufen wird IMDb nie.
-      */
-      {
-        const ziele = [
-          auftrag?.malId ? ['MAL', 'https://myanimelist.net/anime/' + auftrag.malId] : null,
-          auftrag?.imdb ? ['IMDb', 'https://www.imdb.com/title/' + auftrag.imdb + '/'] : null,
-        ].filter(Boolean)
-        const signatur = ziele.map((z) => z[1]).join(' ')
-        let zeile = kasten.querySelector('.ak-nachschlagen')
-        if (!ziele.length) {
-          zeile?.remove()
-        } else if (!zeile || zeile.dataset.signatur !== signatur) {
-          if (!zeile) {
-            zeile = document.createElement('div')
-            zeile.className = 'ak-nachschlagen'
-            const fuss = kasten.querySelector('.ak-such-fuss')
-            if (fuss) kasten.insertBefore(zeile, fuss)
-            else kasten.appendChild(zeile)
-          }
-          zeile.dataset.signatur = signatur
-          const vorn = document.createElement('span')
-          vorn.textContent = 'Nachschlagen:'
-          zeile.replaceChildren(
-            vorn,
-            ...ziele.map(([text, adresse]) => {
-              const a = document.createElement('a')
-              a.href = adresse
-              a.target = '_blank'
-              a.rel = 'noopener noreferrer'
-              a.textContent = text
-              return a
-            }),
-          )
-        }
-      }
+      const auftrag = verweisAuftrag()
+      kastenNachschlagen(kasten, auftrag)
       /*
         Die Adresse wird bei jedem Zeichnen neu bestimmt und nur bei einer Änderung
         getauscht: Beim ersten Zeichnen ist der Auftrag oft noch unbekannt (Suchverweis),
         einen Takt später steht die aniSearch-Kennung fest.
       */
-      const ziel = auftrag?.asId
-        ? 'https://www.anisearch.de/anime/' + auftrag.asId
-        : auftrag?.titel
-          ? /*
-              Gesucht wird mit dem **Kern** des Titels: „Kizumonogatari III:
-              Kaltes Blut — Teil 3" findet nichts, „Kizumonogatari" findet beide
-              Filme. Und über `/search?q=` — `/anime/index?text=` ist der Filter
-              des Index und antwortet von außen mit „Suchanfrage ist ungültig".
-            */
-            'https://www.anisearch.de/search?q=' +
-            encodeURIComponent(auftrag.titel.split(/[:—–-]/)[0].trim() || auftrag.titel)
-          : null
+      const ziel = aniSearchZiel(auftrag)
       if (rechts && ziel && rechts.firstChild?.href !== ziel) {
         rechts.replaceChildren(kastenVerweis('aniSearch', ziel))
       }
     } catch {
       /* Ohne Auftrag kein Verweis — die Fußzeile behält ihre beiden anderen Plätze. */
     }
+  }
+
+  function kastenInhalt(kasten, zusatz) {
     /*
       **Derselbe Inhalt wird nicht noch einmal gebaut.**
 
@@ -3188,7 +3204,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       const teile = []
       for (const z of zusatz) if (z) teile.push(String(z.textContent ?? ''))
       const signatur = teile.join('\u0000')
-      if (inhalt.dataset.signatur === signatur && inhalt.firstChild) return kasten
+      if (inhalt.dataset.signatur === signatur && inhalt.firstChild) return
       inhalt.dataset.signatur = signatur
       inhalt.replaceChildren()
       /*
@@ -3211,7 +3227,14 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       }
       for (const z of zusatz) if (z) inhalt.appendChild(z)
     }
+  }
 
+  function hinweisKasten(titel, unterzeile, ...zusatz) {
+    const kasten = kastenSkelett()
+    kastenStandMarken(kasten)
+    kastenTitelZeile(kasten, titel, unterzeile)
+    kastenAniSearchVerweis(kasten)
+    kastenInhalt(kasten, zusatz)
     return kasten
   }
 

@@ -429,3 +429,13 @@
   belegtAm: '2026-11-24'
   zugang: abo
   beleg: 'RTL+-Programm-Sitemap, abgeglichen am 30.08.2026 (data/rtlplus-katalog.json, Eintrag 131096, Gattung „video“): Seitentitel „Bakugan: Geogan Rising“, Slug bakugan-geogan-rising-p_5148. Direktabruf am 24.11.2026 nicht möglich (plus.rtl.de ist aus dieser Sitzung gesperrt); Wortlaut und Sprache nicht gelesen'
+
+# Snowball Earth (196144): Der Prime-Termin läuft über den Crunchyroll-Kanal (Anime2You), der Handbeleg vom 30.11.2026 legt aber keinen Weg an.
+# Ohne Weg mit Kanal blieb die Pille in der Amazon-Suche (Wache check-prime-suchlink-bestand, 19. Fall bei Grenze 18).
+- anilistId: 196144
+  title: 'Snowball Earth'
+  platform: primevideo
+  kanal: Crunchyroll
+  url: https://www.amazon.de/gp/video/detail/B0GTCJLRPT
+  belegtAm: '2026-11-30'
+  beleg: 'Amazon-Seite B0GTCJLRPT (Edge-Abruf 30.11.2026, Handbeleg in data/dub-confirmed.yaml): 13 Folgen. Kanal Crunchyroll laut Prime-Termin auto-196144-primevideo (Anime2You, Artikel 1060717). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'

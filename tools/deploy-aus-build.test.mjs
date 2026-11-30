@@ -124,7 +124,7 @@ const jobs = wf.jobs
 assert.deepEqual(Object.keys(jobs), ['build', 'pruefen', 'zusicherungen', 'deploy_hart', 'deploy_schlank', 'abschluss'], 'sechs Jobs, in drei Wellen: (build, pruefen, zusicherungen) -> deploy -> abschluss')
 for (const id of ['build', 'pruefen', 'zusicherungen']) {
   assert.equal(jobs[id].needs, undefined, `${id} wartet auf nichts (parallel, kein Hop vorweg)`)
-  assert.ok(jobs[id].if.includes("github.event.workflow_run.conclusion == 'success'"), `${id}: gescheiterter Datenlauf veröffentlicht nichts`)
+  assert.ok(!jobs[id].if.includes('workflow_run'), `${id}: kein workflow_run-Auslöser mehr, der Bestandsbau stößt per Dispatch an`)
   assert.ok(!jobs[id].if.includes('treffer'), `${id} entfällt bei Treffer nicht als Job, nur seine Schritte`)
   assert.deepEqual(jobs[id].permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' }, `${id}: Rechte der Herkunftsprüfung, weder pages noch id-token`)
   const checkout = jobs[id].steps.find((s) => String(s.uses).startsWith('actions/checkout'))

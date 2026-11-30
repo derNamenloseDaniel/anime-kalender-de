@@ -1,5 +1,5 @@
 /**
- * Test zu tools/abnahme-freigabe.mjs und .github/workflows/abnahme-freigabe.yml.
+ * Test zu tools/abnahme-freigabe.mjs und dem Job `abnahme` in .github/workflows/pr-pruefer-nachtrag.yml.
  * Erwartete Werte stehen fest im Test (nichts aus dem Prüfling importiert außer den Funktionen selbst).
  */
 import { spawnSync } from 'node:child_process'
@@ -83,19 +83,30 @@ const prozess = spawnSync(process.execPath, [fileURLToPath(new URL('./abnahme-fr
 pruefe('Prozess: Start ohne env scheitert mit Meldung', prozess.status !== 0 && prozess.stderr.includes('PR oder REPO ungültig'), prozess.stderr)
 
 // Workflow: geparstes YAML.
-const wf = parse(readFileSync(new URL('../.github/workflows/abnahme-freigabe.yml', import.meta.url), 'utf8'))
+const wf = parse(readFileSync(new URL('../.github/workflows/pr-pruefer-nachtrag.yml', import.meta.url), 'utf8'))
 const auslöser = wf.on ?? wf[true]
-pruefe('Workflow: nur issue_comment created', Object.keys(auslöser).join() === 'issue_comment' && auslöser.issue_comment.types.join() === 'created', auslöser)
-pruefe('Workflow: Rechte genau contents read, pull-requests write', JSON.stringify(wf.permissions) === '{"contents":"read","pull-requests":"write"}', wf.permissions)
-const job = wf.jobs.freigeben
+pruefe('Workflow: issue_comment created ist einer der Auslöser (Job abnahme läuft nur dort)', auslöser.issue_comment.types.join() === 'created' && wf.jobs.abnahme.if.includes("github.event_name == 'issue_comment'"), auslöser)
+pruefe('Workflow: Rechte des Jobs genau contents read, pull-requests write', JSON.stringify(wf.jobs.abnahme.permissions) === '{"contents":"read","pull-requests":"write"}', wf.jobs.abnahme.permissions)
+const job = wf.jobs.abnahme
 const bedingung = job.if.replace(/\s+/g, ' ')
 pruefe('Workflow: Bedingung nennt PR, Autor, OWNER, Präfix',
   ['github.event.issue.pull_request', "github.event.comment.user.login == 'derNamenloseDaniel'", "github.event.comment.author_association == 'OWNER'", "startsWith(github.event.comment.body, '## Nachtrag (Abnahme Dirigent')"].every((t) => bedingung.includes(t)), bedingung)
 pruefe('Workflow: zwei Schritte, Checkout ohne Zweig und ohne Zugangsdaten', job.steps.length === 2 && job.steps[0].uses === 'actions/checkout@v4' && !job.steps[0].with.ref && job.steps[0].with['persist-credentials'] === false)
 const schritt = job.steps[1]
 pruefe('Workflow: Skript ohne Ausdruck im Befehl', schritt.run.trim() === 'node tools/abnahme-freigabe.mjs', schritt.run)
-pruefe('Workflow: Kommentartext nur über env', schritt.env.COMMENT_BODY === '${{ github.event.comment.body }}' && !JSON.stringify(wf).replace(JSON.stringify(schritt.env), '').includes('comment.body }}'))
+pruefe('Workflow: Kommentartext nur über env', schritt.env.COMMENT_BODY === '${{ github.event.comment.body }}' && !JSON.stringify(job).replace(JSON.stringify(schritt.env), '').includes('comment.body }}'))
 pruefe('Workflow: Token GITHUB_TOKEN', schritt.env.GH_TOKEN === '${{ secrets.GITHUB_TOKEN }}')
+
+// Gruppe: Abnahme-Kommentare haben je PR eine eigene Gruppe; ein gewöhnlicher Kommentar (oder Bot-Kommentar) darf eine wartende Freigabe nicht verdrängen.
+const gruppe = (body) => {
+  const ausdruecke = [...wf.concurrency.group.matchAll(/\$\{\{\s*(.+?)\s*\}\}/g)].map((m) => m[1])
+  const github = { event_name: 'issue_comment', event: { issue: { number: 7 }, comment: { body } } }
+  const hol = (pfad) => pfad.split('.').slice(1).reduce((o, k) => (o == null ? null : (o[k] ?? null)), github)
+  const startsWith = (t, p) => typeof t === 'string' && t.startsWith(p)
+  return ausdruecke.map((a) => new Function('hol', 'startsWith', `return (${a.replace(/github(\.[A-Za-z_]+)+/g, (p) => `hol(${JSON.stringify(p)})`).replace(/==/g, '===')})`)(hol, startsWith)).map((w) => (w === false || w == null ? '' : w)).join('')
+}
+pruefe('Workflow: Abnahme-Kommentar hat Gruppe abnahme-freigabe-<PR>', gruppe('## Nachtrag (Abnahme Dirigent abc)') === 'abnahme-freigabe-7', gruppe('## Nachtrag (Abnahme Dirigent abc)'))
+pruefe('Workflow: gewöhnlicher Kommentar bleibt in pr-pruefer-nachtrag-<PR>', gruppe('Hallo') === 'pr-pruefer-nachtrag-7', gruppe('Hallo'))
 
 if (fehler) {
   console.error(`${fehler} von ${anzahl} Fällen rot`)

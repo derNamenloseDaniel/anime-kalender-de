@@ -4,6 +4,8 @@ name: Erweiterung — Version zählen
 # an dieser einen Zeile (24./25.10.2026, 4.32.2 bis 4.32.5). Nach dem Merge zählt dieser Lauf die letzte Stelle hoch.
 # Der Push des Zählers löst einen weiteren Lauf aus; der findet seit dem Zähler-Commit nichts mehr zu zählen
 # (tools/extension-version.mjs). Deploy ignoriert `extension/**`.
+# Höchstens ein Zähler-Commit je Berliner Tag (`--einmal-je-tag`, 30.11.2026: 35 Commits an einem Tag durch Umbau-PRs):
+# spätere Pushes desselben Tages enden ohne Commit, der erste Push des nächsten Tages zählt die ganze Spanne.
 
 on:
   push:
@@ -49,7 +51,7 @@ jobs:
           VOR_PUSH: ${{ github.event.before }}
         run: |
           git fetch --quiet --unshallow --filter=tree:0 origin main
-          node tools/extension-version.mjs --rueckfall "$VOR_PUSH"
+          node tools/extension-version.mjs --einmal-je-tag --rueckfall "$VOR_PUSH"
 
       - name: Zähler committen
         run: |

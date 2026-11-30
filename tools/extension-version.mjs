@@ -2,7 +2,7 @@
  * Versionszähler der Erweiterung (25.10.2026): PRs heben `extension/manifest.json` nicht mehr an (parallele PRs kollidierten
  * an dieser einen Zeile); nach dem Merge zählt `.github/workflows/extension-version.yml` die letzte Stelle hoch.
  *
- *   node tools/extension-version.mjs [--von <sha>] [--bis <sha>] [--rueckfall <sha>] [--manifest extension/manifest.json]
+ *   node tools/extension-version.mjs [--von <sha>] [--bis <sha>] [--rueckfall <sha>] [--einmal-je-tag] [--manifest extension/manifest.json]
  *
  * Die Spanne läuft vom jüngsten Zähler-Commit (ZAEHLER_BETREFF) bis `--bis` (Standard HEAD); gibt es noch keinen, gilt
  * `--rueckfall`. Zählt einmal je Spanne, wenn sie ausgelieferten Erweiterungs-Code ändert und die Version nicht schon
@@ -42,13 +42,14 @@ export function anhebungRot(vorherText, nachherText) {
  * `vorherText`/`bisText` sind die Stände am Anfang und Ende der Push-Spanne (Entscheidung); `aktuellText` ist die Arbeitskopie,
  * die schon weitere Zähler-Commits enthalten kann und die Zahl trägt, auf der gezählt wird.
  */
-export function naechsteVersion({ dateien, vorherText, bisText, aktuellText }) {
+export function naechsteVersion({ dateien, vorherText, bisText, aktuellText, zaehlerTag, heute }) {
   const vorher = versionVon(vorherText)
   const bis = versionVon(bisText)
   const aktuell = versionVon(aktuellText)
   if (bis === null || aktuell === null) throw new Error('Manifest ohne lesbare Version (a.b.c)')
   if (vorher !== null && vorher !== bis) return { text: null, grund: `Version schon angehoben (${vorher} -> ${bis})` }
   if (!dateien.some(zaehltAlsAuslieferung)) return { text: null, grund: 'kein ausgelieferter Erweiterungs-Code geändert' }
+  if (zaehlerTag && zaehlerTag === heute) return { text: null, grund: `heute schon gezählt (${heute}); die Spanne zählt der nächste Tag` }
   const [a, b, c] = aktuell.split('.').map(Number)
   const neu = `${a}.${b}.${c + 1}`
   return { text: aktuellText.replace(VERSION_ZEILE, (_, vor, __, ___, ____, nach) => `${vor}${neu}${nach}`), grund: `${aktuell} -> ${neu}` }
@@ -84,13 +85,19 @@ function letzterZaehler(bis, pfad) {
   return null
 }
 
+const berlinTag = (datum) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(datum)
+
 function main() {
   const bis = argWert('--bis') ?? 'HEAD'
   const pfad = argWert('--manifest') ?? 'extension/manifest.json'
-  const von = argWert('--von') ?? letzterZaehler(bis, pfad) ?? argWert('--rueckfall')
+  const zaehler = letzterZaehler(bis, pfad)
+  const von = argWert('--von') ?? zaehler ?? argWert('--rueckfall')
   if (!von) throw new Error('--von fehlt, kein Zähler-Commit gefunden und kein --rueckfall')
   const dateien = git('diff', '--name-only', '--no-renames', `${von}..${bis}`).split('\n').filter(Boolean)
-  const urteil = naechsteVersion({ dateien, vorherText: manifestAn(von, pfad), bisText: manifestAn(bis, pfad), aktuellText: readFileSync(pfad, 'utf8') })
+  // --einmal-je-tag (30.11.2026): höchstens ein Zähler-Commit je Berliner Tag; die Spanne bleibt, der nächste Tag zählt sie.
+  const tageslimit = process.argv.includes('--einmal-je-tag') && zaehler
+  const zaehlerTag = tageslimit ? berlinTag(new Date(git('log', '-1', '--format=%cI', zaehler).trim())) : null
+  const urteil = naechsteVersion({ dateien, vorherText: manifestAn(von, pfad), bisText: manifestAn(bis, pfad), aktuellText: readFileSync(pfad, 'utf8'), zaehlerTag, heute: berlinTag(new Date()) })
   if (urteil.text !== null) writeFileSync(pfad, urteil.text)
   console.log(`extension-version: ${urteil.text === null ? 'unverändert' : 'angehoben'} (${urteil.grund})`)
 }

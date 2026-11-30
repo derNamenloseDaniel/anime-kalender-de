@@ -3,7 +3,7 @@
  *
  * Ein PR-Kommentar, der wörtlich mit `## Nachtrag (Abnahme Dirigent` beginnt und einen Präfix (>= 9 Zeichen) des aktuellen
  * Kopfs nennt, löst eine APPROVE-Review für genau diesen Kopf aus — auf demselben Weg wie der CI-Prüfer (GITHUB_TOKEN).
- * Workflow: .github/workflows/abnahme-freigabe.yml (issue_comment, Skript aus main, kein PR-Code).
+ * Workflow: .github/workflows/pr-pruefer-nachtrag.yml, Job abnahme (issue_comment, Skript aus main, kein PR-Code).
  *
  *   node tools/abnahme-freigabe.mjs      (liest PR, REPO, COMMENT_USER, COMMENT_ASSOC, COMMENT_URL, COMMENT_BODY aus env)
  */

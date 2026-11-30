@@ -110,22 +110,6 @@
   ]
  },
  {
-  "name": "M8 zusicherungen-Job-if ohne workflow_run-Erfolg",
-  "aenderungen": [
-   {
-    "datei": ".github/workflows/deploy.yml",
-    "suche": "      github.event.workflow_run.conclusion == 'success') &&",
-    "ersetze": "      true) &&",
-    "nr": 3
-   }
-  ],
-  "tests": [
-   "node tools/deploy-aus-build.test.mjs",
-   "node tools/logik-beleg.test.mjs",
-   "node tools/workflows-beleg.test.mjs"
-  ]
- },
- {
   "name": "M9 deploy_hart-if ohne zusicherungen",
   "aenderungen": [
    {

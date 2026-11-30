@@ -10,6 +10,10 @@ name: PR-Prüfer — Neustart bei Nachtrag
 # Zweiter Auslöser (`workflow_run`): Endet die PR-Prüfkette eines Kopfes ohne Prüfer-Urteil, startet tools/pr-pruefer-nach-kette.mjs
 # den Prüfer (seit 21.11.2026 der einzige Start nach einem Push; Marke „Kette offen“ wie bisher). Ohne PR-Code, ohne Kommentartext.
 
+# Vierter Job `abnahme` (30.11.2026, vorher eigener Workflow abnahme-freigabe.yml): Beide hörten auf `issue_comment`, 85–89 % der Läufe endeten im
+# Job-`if` ohne Arbeit; jetzt entsteht je Kommentar ein Lauf. Die Abnahme behält eine eigene Concurrency-Gruppe (Ausdruck unten), damit kein
+# späterer Kommentar eine wartende Freigabe verdrängt; Schreibrecht nur im Job.
+
 on:
   issue_comment:
     types: [created]
@@ -31,7 +35,7 @@ permissions:
 # Ein abgebrochenes Kettenende (cancelled) hat eine eigene Gruppe: sein Lauf tut nichts (Job übersprungen) und darf darum keinen
 # wartenden Neustart desselben Kopfes verdrängen (Kette erneut gestartet, Ende success wartet, cancelled-Ereignis käme als Neueres).
 concurrency:
-  group: pr-pruefer-nachtrag-${{ github.event_name == 'pull_request_target' && 'basis-' || '' }}${{ github.event.issue.number || github.event.workflow_run.head_sha || github.event.pull_request.number }}${{ github.event.workflow_run.conclusion == 'cancelled' && '-abgebrochen' || '' }}
+  group: ${{ github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '## Nachtrag (Abnahme Dirigent') && 'abnahme-freigabe-' || 'pr-pruefer-nachtrag-' }}${{ github.event_name == 'pull_request_target' && 'basis-' || '' }}${{ github.event.issue.number || github.event.workflow_run.head_sha || github.event.pull_request.number }}${{ github.event.workflow_run.conclusion == 'cancelled' && '-abgebrochen' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -105,3 +109,33 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GH_REPO: ${{ github.repository }}
         run: node tools/basis-gemergt-neustart.mjs
+
+  # Freigabe durch den Inhaber (tools/abnahme-freigabe.mjs): ein Kommentar „## Nachtrag (Abnahme Dirigent …“ mit Kopf-Präfix gibt genau diesen Stand frei.
+  abnahme:
+    name: Abnahme-Freigabe
+    if: >-
+      github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == 'derNamenloseDaniel' &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.comment.body, '## Nachtrag (Abnahme Dirigent')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Freigabe prüfen und erteilen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          COMMENT_USER: ${{ github.event.comment.user.login }}
+          COMMENT_ASSOC: ${{ github.event.comment.author_association }}
+          COMMENT_URL: ${{ github.event.comment.html_url }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: node tools/abnahme-freigabe.mjs

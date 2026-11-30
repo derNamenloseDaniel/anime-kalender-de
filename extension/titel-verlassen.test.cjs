@@ -10,7 +10,7 @@
 const vm = require('node:vm')
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
 const { baueUmgebung } = require('./test-melder-sandkasten.cjs')
-const { lies, knopfNeu, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const faelle = []
 const pruefe = (name, ok, gefunden) => {
@@ -122,7 +122,7 @@ async function netflix() {
 
 const quelle = lies('amazon.js')
 const A = 'B0LANDEI02'
-const handler = ausschnitt(quelle, "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(quelle)
 
 async function primeKlick({ vorKlick, mittendrin, mischung }) {
   const adresse = { kennung: A }

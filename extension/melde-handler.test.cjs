@@ -6,7 +6,7 @@
  * `if (antwort.ok)`, der Vermerk und der Fehlerzweig laufen so, wie sie im Code stehen.
  * Gezählt wird, ob die Seite danach gesperrt ist: ein zweiter Klick meldet nichts.
  */
-const { lies, knopfNeu, handlerKompilieren, stummNeu } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, handlerKompilieren, stummNeu, klickHandlerText } = require('./melde-geruest.cjs')
 const vm = require('node:vm')
 
 /** Die echte Widerspruchsregel; der Rest von `globalThis` bleibt hier stumm wie bisher. */
@@ -23,11 +23,8 @@ function pruefe(name, ok, gefunden) {
 }
 
 const quelle = lies('amazon.js')
-const ANFANG = "knopf.addEventListener('click', meldeSperre.mitSperre(async (befundBeimKlick) => {"
-const von = quelle.indexOf(ANFANG)
-const bis = quelle.indexOf('\n  }))\n', von)
-const handler = von < 0 || bis < 0 ? '' : quelle.slice(von + "knopf.addEventListener('click', meldeSperre.mitSperre(".length, bis + 4)
-pruefe('Handler im Quelltext gefunden', handler.startsWith('async (befundBeimKlick) => {') && handler.length > 1000, handler.length)
+const handler = klickHandlerText(quelle)
+pruefe('Handler im Quelltext gefunden', handler.includes('return async (befundBeimKlick) => {') && handler.length > 1000, handler.length)
 
 /** Eine Seite mit dem echten Handler; `antwort` bestimmt, was der Worker auf die Meldung sagt. */
 function seiteNeu(antwort) {

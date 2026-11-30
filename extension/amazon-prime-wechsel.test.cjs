@@ -10,7 +10,7 @@
  * Aufruf: `node extension/amazon-prime-wechsel.test.cjs`
  */
 const vm = require('node:vm')
-const { lies, knopfNeu, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -123,7 +123,7 @@ pruefe('Kontrolle: Eintrag der neuen Kennung liefert den Namen', kopfLesen({ lis
 
 /* --- 4. Der Klick-Handler weist vor dem Senden zurück --- */
 console.log('Prime-Wechsel: Klick')
-const handler = ausschnitt(quelle, "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(quelle)
 async function klicken({ frueher, kopf, adresse, seitenKennung, titel, verlassen }) {
   const k = globaleLaden()
   const knopf = knopfNeu()

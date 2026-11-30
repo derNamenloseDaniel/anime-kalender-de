@@ -306,12 +306,17 @@ console.log('Melde-Knopf: Sperre nach angekommener Meldung\n')
 
   /* Die zwei Stellen im Handler selbst: Registrierung und Vermerk nach Erfolg. */
   pruefe('der Klick-Handler ist mit der Sperre umhüllt', /knopf\.addEventListener\('click', meldeSperre\.mitSperre\(async \(befundBeimKlick\) => \{/.test(quelle))
-  const erfolg = quelle.indexOf('        if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()')
-  const vermerk = quelle.indexOf('        meldeSperre.vermerken(befundBeimKlick)')
+  const abhaken = '    await suchauftragAbhaken(suchAdresse, teilOffen)'
+  const erfolg = quelle.indexOf(abhaken)
+  const vermerk = quelle.indexOf('    meldeSperre.vermerken(befundBeimKlick)')
   const fehlerzweig = quelle.indexOf("knopf.textContent = `Nicht erreichbar: ${err.message}`")
-  pruefe('der Vermerk steht im Erfolgszweig (nach dem Abhaken, vor dem Fehlerzweig)', erfolg > 0 && vermerk > erfolg && vermerk < fehlerzweig, { erfolg, vermerk, fehlerzweig })
+  pruefe('der Vermerk steht nach dem Abhaken, und nur der Erfolgszweig des Handlers ruft das Abhaken',
+    erfolg > 0 && vermerk > erfolg && vermerk < fehlerzweig &&
+      quelle.split('if (antwort.ok) await meldungAbhaken(befund, befundBeimKlick)').length === 2 &&
+      quelle.split('meldungAbhaken(').length === 2,
+    { erfolg, vermerk, fehlerzweig })
   /* Zwischen dem Abhaken und dem Vermerk darf nur Kommentar stehen: keine Steuerzeile (`if (false)`, `return`), die ihn überspringt. */
-  const zwischen = quelle.slice(erfolg + '        if (eintrag.ausSuche && !teilOffen && !erwartungNochOffen(suchAdresse)) suchauftragVergessen()'.length, vermerk)
+  const zwischen = quelle.slice(erfolg + abhaken.length, vermerk)
   pruefe('zwischen Abhaken und Vermerk steht nur Kommentar, nichts, was den Vermerk überspringt',
     erfolg > 0 && vermerk > erfolg && zwischen.replace(/\/\*[\s\S]*?\*\//g, '').trim() === '', zwischen)
   /* Die Marke „alles durch" (`gemeldetMarke(an, …)`) hängt an `durchFuerPfad`, nicht an einer Konstanten. */

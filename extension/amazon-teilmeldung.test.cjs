@@ -8,7 +8,7 @@
  * Aufruf: `node extension/amazon-teilmeldung.test.cjs`
  */
 const vm = require('node:vm')
-const { lies, knopfNeu, ausschnitt, speicherNeu, uhrNeu, handlerKompilieren } = require('./melde-geruest.cjs')
+const { lies, knopfNeu, speicherNeu, uhrNeu, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -20,7 +20,7 @@ function pruefe(name, ok, gefunden) {
 const FEST = Date.parse('2026-10-31T18:00:00Z')
 const ID = 'B06HHFR44A'
 const TITEL = `https://www.amazon.de/gp/video/detail/${ID}`
-const handler = ausschnitt(lies('amazon.js'), "knopf.addEventListener('click', meldeSperre.mitSperre(", '\n  }))\n').replace(/\)\)\n$/, '')
+const handler = klickHandlerText(lies('amazon.js'))
 const kern = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '')
 
 /** Ein Klick auf „melden"; liefert, ob abgehakt und der Auftrag vergessen wurde. */
@@ -78,7 +78,7 @@ async function melden({ folgenDa, erwartet, start = {}, deutsch = false, ausSuch
 
 async function main() {
   console.log('Teilmeldung: Auftrag bleibt offen, bis die Folgen gedeckt sind\n')
-  pruefe('Handler im Quelltext gefunden', handler.startsWith('async (befundBeimKlick) => {') && handler.length > 1000)
+  pruefe('Handler im Quelltext gefunden', handler.includes('return async (befundBeimKlick) => {') && handler.length > 1000)
 
   const teil = await melden({ folgenDa: 8, erwartet: 26 })
   pruefe('8 von 26 Folgen („Nicht bei Prime"): Suche nicht abgehakt', teil.abgehakt === 0, teil)

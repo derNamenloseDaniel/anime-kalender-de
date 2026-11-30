@@ -85,7 +85,7 @@ function altesArchiv(pfad: string): MitSprachen[] | undefined {
   }
 }
 
-/** Legt die Serie ab, außer die Antwort ist die französische Sicht oder nimmt der Serie alle `vde` — dann bleibt das alte Archiv. */
+/** Legt die Serie ab, außer die Antwort ist die französische Sicht (Sprachkürzel oder Adresse ohne `/de/`) oder nimmt der Serie alle `vde` — dann bleibt das alte Archiv. */
 export function schreibeArchiv(verzeichnis: string, showId: number, videos: MitSprachen[]): boolean {
   if (verwirfFranzoesische(showId, videos)) return false
   const pfad = `${verzeichnis}/${showId}.json.gz`
@@ -134,10 +134,12 @@ export function verworfenGrenze(gefragtAnzahl: number): number {
 }
 
 /** Schlusszeile des Laufs; `rot` heißt: mehr verworfen als `verworfenGrenze` erlaubt. */
-export function riegelBilanz(anzahl: number, gefragtAnzahl = 0): { zeile: string; rot: boolean } {
+export function riegelBilanz(anzahl: number, gefragtAnzahl = 0, kennungen: number[] = []): { zeile: string; rot: boolean } {
   const grenze = verworfenGrenze(gefragtAnzahl)
+  // Die Kennungen machen einen Dauerverwurf (561: nur jeder vierte Lauf ganz deutsch) im Log sichtbar, auch unter der Grenze.
+  const namen = kennungen.length ? `: ${[...new Set(kennungen)].join(', ')}` : ''
   return {
-    zeile: `ADN-Sprachriegel: ${anzahl} Serien wegen französischer Sprachkürzel verworfen (Grenze ${grenze}, ${gefragtAnzahl} gefragt)`,
+    zeile: `ADN-Sprachriegel: ${anzahl} Serien wegen französischer Sprachkürzel oder Adressen ohne /de/ verworfen (Grenze ${grenze}, ${gefragtAnzahl} gefragt)${namen}`,
     rot: anzahl > grenze,
   }
 }

@@ -2585,6 +2585,10 @@
       "am": "2026-11-30",
       "vorschlaege": 9
     },
+    "1078568": {
+      "am": "2026-11-30",
+      "vorschlaege": 0
+    },
     "1078613": {
       "am": "2026-11-30",
       "vorschlaege": 4
@@ -2596,6 +2600,10 @@
     "1078666": {
       "am": "2026-11-30",
       "vorschlaege": 0
+    },
+    "1078716": {
+      "am": "2026-11-30",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -19846,6 +19854,78 @@
       "artikelId": "1078613",
       "artikel": "Netflix kündigt vier Anime-Neuzugänge für nächsten Monat an",
       "quelle": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Boruto: Naruto Next Generations",
+      "zitat": "»Boruto: Naruto Next Generations« Verfügbar bis: 31. Dezember 2026 Episoden: 293 (komplett) Sprache: Deutsch",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "293 (komplett)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078716",
+      "artikel": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Naruto",
+      "zitat": "»Naruto« Verfügbar bis: 31. Dezember 2026 Episoden: 220 (komplett) Sprache: Deutsch",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "220 (komplett)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078716",
+      "artikel": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "»Naruto Shippuden« Verfügbar bis: 31. Dezember 2026 Episoden: 500 (komplett) Sprache: Deutsch",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "500 (komplett)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078716",
+      "artikel": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/",
       "veroeffentlicht": "2026-11-30",
       "gelesenAm": "2026-11-30"
     }

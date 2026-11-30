@@ -148,6 +148,7 @@ export default [
         akNetflixBericht: 'readonly',
         akNetflixVollMelden: 'readonly',
         akNetflixRandNotiz: 'readonly',
+        akNetflixDurchlaufDaten: 'readonly',
         akNetflixVerlaufLesen: 'readonly',
         akNetflixListeFuerSeite: 'readonly',
         akNetflixListeAblegen: 'readonly',

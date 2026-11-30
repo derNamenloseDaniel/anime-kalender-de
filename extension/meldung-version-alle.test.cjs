@@ -74,10 +74,12 @@ function sendeaufrufe(quelle) {
 }
 
 /** `def`: die Zeile `const mitSeite = …` der Datei; ADN-Aufrufe tragen die Version nur, wenn dort `version:` oder `meldungKopf()` steht. */
-const traegt = (text, def = '', koerper = '') =>
+const traegt = (text, def = '', koerper = '', daten = '') =>
   /\bversion:|meldungKopf\(\)|beobachtung\(/.test(text) ||
   (/mitSeite\(/.test(text) && /\bversion:|meldungKopf\(\)/.test(def)) ||
-  (/\bmeldungKoerper\(/.test(text) && /\bbeobachtung\(|\bversion:|meldungKopf\(\)/.test(koerper))
+  (/\bmeldungKoerper\(/.test(text) && /\bbeobachtung\(|\bversion:|meldungKopf\(\)/.test(koerper)) ||
+  /* Durchlauf-Meldung: der Rumpf entsteht in `netflix-durchlauf-meldung.js`. */
+  (/\bakNetflixDurchlaufDaten\(/.test(text) && /\bwelt\.beobachtung\(/.test(daten))
 
 /** Rumpf von `function meldungKoerper` (Netflix, Disney+; aus `melden` herausgelöst) bis zur schließenden `}` gleicher Einrückung; sonst ''. */
 function koerperRumpf(ohne) {
@@ -88,6 +90,9 @@ function koerperRumpf(ohne) {
 }
 
 function selbsttest() {
+  const aufruf = '(WORKER, { body: akNetflixDurchlaufDaten(f) })'
+  pruefe('Selbsttest: Durchlauf-Rumpf mit welt.beobachtung trägt', traegt(aufruf, '', '', 'x = { ...welt.beobachtung(true) }'))
+  pruefe('Selbsttest: Durchlauf-Rumpf ohne welt.beobachtung trägt nicht', !traegt(aufruf, '', '', 'x = { a }'))
   const nur = (q) => sendeaufrufe(q).length
   pruefe('Selbsttest: Aufruf im Kommentar zählt nicht', nur("// fetch(WORKER, { method: 'POST' })\n/* sende(worker, { method: 'POST' }) */") === 0)
   pruefe('Selbsttest: GET zählt nicht, POST zählt', nur("fetch(WORKER, { cache: 'x' })") === 0 && nur("fetch(WORKER, { method: 'POST', body: 1 })") === 1)
@@ -103,16 +108,18 @@ function selbsttest() {
 }
 
 selbsttest()
+const durchlaufModul = readFileSync(__dirname + '/netflix-durchlauf-meldung.js', 'utf8')
 const dateien = readdirSync(__dirname).filter((n) => n.endsWith('.js') && !n.startsWith('offene-') && n !== 'kontext.js')
 let stellen = 0
 for (const datei of dateien) {
   const quelle = readFileSync(__dirname + '/' + datei, 'utf8')
   const def = ohneKommentare(quelle).split('\n').find((z) => z.includes('const mitSeite =')) ?? ''
   const koerper = koerperRumpf(ohneKommentare(quelle))
+  const daten = ohneKommentare(durchlaufModul)
   for (const { zeile, text } of sendeaufrufe(quelle)) {
     stellen++
     const ausnahme = Object.keys(OHNE).find((k) => text.includes(k))
-    pruefe(`${datei}:${zeile}: POST an /pruefung trägt version${ausnahme ? ` (Ausnahme: ${OHNE[ausnahme]})` : ''}`, Boolean(ausnahme) || traegt(text, def, koerper), text.slice(0, 120))
+    pruefe(`${datei}:${zeile}: POST an /pruefung trägt version${ausnahme ? ` (Ausnahme: ${OHNE[ausnahme]})` : ''}`, Boolean(ausnahme) || traegt(text, def, koerper, daten), text.slice(0, 120))
   }
 }
 pruefe('Sendeaufrufe gefunden (nicht leer)', stellen >= 9, stellen)

@@ -21,7 +21,7 @@ function pruefe(name, bedingung, gefunden) {
 
 console.log('Zusicherungen zur Staffelzahl (Grisaia Phantom Trigger)\n')
 
-const quelle = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const quelle = readFileSync(resolve(__dirname, 'prime-seiten-lage.js'), 'utf8')
 const treffer = /const STAFFEL_ANZAHL = (\/.+\/)\n/.exec(quelle)
 pruefe('STAFFEL_ANZAHL steht im Quelltext', treffer)
 if (treffer) {

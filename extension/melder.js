@@ -4075,82 +4075,9 @@ async function durchlaufMelden(folge, echte, deutsch) {
     const antwort = await fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-      body: JSON.stringify({
-        plattform: 'netflix',
-        url: `https://www.netflix.com/title/${gemeinteReihe()}`,
-        sprachen: echte.map((s) => `${s.code}|${s.name}`),
-        ...beobachtung(true, deutsch),
-        /*
-          **Der Player kennt bei einem Film keinen Serientitel.**
-
-          Die erste Film-Meldung kam mit `titel: null` an (Gintama, 30.08.2026).
-          Zugeordnet wird zwar über die Adresse, aber ein Eintrag ohne Namen ist
-          im Briefkasten nicht nachzusehen — und genau das war am 26.08. schon
-          einmal der Grund, warum eine Meldung als verloren galt.
-
-          Der Name steht im Auftrag, den die Prüfliste mitbringt.
-        */
-        titel: (stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? stand.serientitel : null) ?? folge.titel ?? null,
-        folge: folge.videoId,
-        /*
-          **Ein Film hat keine Folge 1** — dieselbe Regel wie bei Amazon
-          (22.08.2026: „filme in der liste werden als 1e01 gemeldet, obwohl es
-          filme und keine serien sind"). Die Nummer entstünde hier nur, weil der
-          Durchlauf intern bei eins zählt.
-        */
-        folge_nr: folge.film ? null : folge.nummer,
-        /*
-          Der Player nennt die Staffel manchmal erst nach der ersten Folge —
-          dann gilt, was die Liste vorher schon gezeigt hat. Ohne das trug die
-          Meldung zu Folge 1 kein Feld, und die Pipeline schlug sie der
-          falschen Staffel zu.
-        */
-        staffel: meldeZiel(gemeinteReihe(), folge).staffel,
-        titelId: meldeZiel(gemeinteReihe(), folge).titelId,
-        staffeln: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? ohneKennungen(stand.staffeln) : null,
-        serientitel: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? (stand.serientitel ?? null) : null,
-        notiz:
-          `Durchlauf: Folge ${folge.nummer}${folge.titel ? `: ${folge.titel}` : ''}` +
-          (DURCHLAUF.staffelLabel ? ` — Netflix: ${DURCHLAUF.staffelLabel}` : ''),
-        /*
-          **Die Rohfolge — sammeln und zuordnen sind getrennt.**
-
-          Daniel am 01.09.2026: „einfach alles melden was da ist … anbieter
-          zuordnung nicht vertrauen, sondern einzeln episoden korrekt aus
-          gesammeltem zustand rauspicken und korrekt zuordnen, auch wenn
-          anbieter zB folge 13 als staffel 2000 bezeichnet."
-
-          Prime geht diesen Weg seit dem 28.08.2026: Die Meldung trägt neben
-          dem Urteil die **rohen** Angaben der Seite, und `fetch-rohfolgen.ts`
-          legt sie über TMDBs Folgentitel und Erstausstrahlungsdaten auf unsere
-          Zählung. Netflix ging ihn nicht — und genau daran hingen am 01.09.2026
-          drei Fälle an einem Tag (Kakegurui, Dorohedoro, Loser Ranger).
-
-          Was hier mitgeht, ist alles, was der Leser gesehen hat, **unverändert**:
-          Nummer und Staffel so, wie Netflix sie nennt, dazu Titel und Kennung.
-          Ob die Staffelnummer stimmt, entscheidet nicht der Sammler.
-        */
-        rohfolgen: [
-          {
-            gti: folge.videoId != null ? String(folge.videoId) : null,
-            nummer: folge.nummer ?? null,
-            titel: folge.titel ?? null,
-            sprachen: echte.map((x) => `${x.code}|${x.name}`),
-            ...akNetflixRohStaffel(meldeZiel(gemeinteReihe(), folge), akNetflixMenue(letztesMenue, gemeinteReihe()), DURCHLAUF.staffelLabel, folge.seasonId),
-            /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-            ...beobachtung(true, deutsch),
-            /*
-              **Alles, was die Folge über sich sagt**. Aus der Folgenliste und —
-              wenn der Player gerade diese Folge zeigt — aus dem Player.
-            */
-            roh: {
-              liste: folge.felder ?? null,
-              player: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) && String(stand.folge ?? '') === String(folge.videoId) ? stand.folgeRoh : null,
-              reihe: stand.reihe && String(stand.reihe) === String(gemeinteReihe()) ? (stand.reiheRoh ?? null) : null,
-            },
-          },
-        ],
-      }),
+      body: JSON.stringify(
+        akNetflixDurchlaufDaten(folge, echte, deutsch, { reihe: gemeinteReihe(), stand, letztesMenue, durchlauf: DURCHLAUF, meldeZiel, beobachtung, ohneKennungen }),
+      ),
     })
     if (!antwort.ok) return globalThis.AK_TAGESLIMIT?.fehlgeschlagen(DURCHLAUF) ?? false
     await merkeErledigt(gemeinteReihe(), staffelDerFolge, folge.nummer)

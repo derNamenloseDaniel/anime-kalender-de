@@ -13,6 +13,7 @@ const vm = require('node:vm')
 const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
 const helfer = readFileSync(resolve(__dirname, 'netflix-seitentreue.js'), 'utf8')
 const schutz = readFileSync(resolve(__dirname, 'netflix-durchgang-schutz.js'), 'utf8')
+const durchlaufModul = readFileSync(resolve(__dirname, 'netflix-durchlauf-meldung.js'), 'utf8')
 const randModul = readFileSync(resolve(__dirname, 'netflix-rand-meldung.js'), 'utf8')
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
@@ -73,6 +74,7 @@ async function lauf({ durchlauf, hier, aufruf }) {
   vm.createContext(kontext)
   vm.runInContext(helfer, kontext)
   vm.runInContext(schutz, kontext)
+  vm.runInContext(durchlaufModul, kontext)
   vm.runInContext(randModul, kontext)
   vm.runInContext(['randMelden', 'durchlaufMelden'].map(schneide).join('\n\n'), kontext)
   kontext.befund = { echte: [{ code: 'de', name: 'Deutsch' }], folge: durchlauf.folgen[0], deutsch: true }

@@ -1675,6 +1675,10 @@
       "am": "2026-11-12",
       "vorschlaege": 0
     },
+    "1070838": {
+      "am": "2026-11-30",
+      "vorschlaege": 1
+    },
     "1070874": {
       "am": "2026-11-29",
       "vorschlaege": 0
@@ -1903,6 +1907,10 @@
     },
     "1072697": {
       "am": "2026-11-17",
+      "vorschlaege": 1
+    },
+    "1072767": {
+      "am": "2026-11-30",
       "vorschlaege": 1
     },
     "1072861": {
@@ -2449,6 +2457,10 @@
       "am": "2026-11-27",
       "vorschlaege": 2
     },
+    "1077138": {
+      "am": "2026-11-30",
+      "vorschlaege": 0
+    },
     "1077157": {
       "am": "2026-11-28",
       "vorschlaege": 2
@@ -2523,6 +2535,11 @@
       "am": "2026-11-28",
       "vorschlaege": 0
     },
+    "1078008": {
+      "am": "2026-11-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1078057": {
       "am": "2026-11-29",
       "vorschlaege": 0
@@ -2567,6 +2584,14 @@
     "1078367": {
       "am": "2026-11-30",
       "vorschlaege": 9
+    },
+    "1078657": {
+      "am": "2026-11-30",
+      "vorschlaege": 6
+    },
+    "1078666": {
+      "am": "2026-11-30",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -19535,6 +19560,192 @@
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Kanon",
+      "zitat": "»Kanon« Verfügbar bis: 31. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "»Oshi no Ko« Verfügbar bis: 22. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-22",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Suicide Squad ISEKAI",
+      "zitat": "»Suicide Squad ISEKAI« Verfügbar bis: 31. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "The Eminence in Shadow",
+      "zitat": "»The Eminence in Shadow« Verfügbar bis: 31. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Urusei Yatsura",
+      "zitat": "»Urusei Yatsura« Verfügbar bis: 31. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "When Will Ayumu Make His Move?",
+      "zitat": "»When Will Ayumu Make His Move?« Verfügbar bis: 31. Dezember 2026 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1078657",
+      "artikel": "Prime Video entfernt sechs Anime-Serien aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Mushoku Tensei: Jobless Reincarnation",
+      "zitat": "Der erste Teil der dritten Staffel lief im Sommer 2026 bei Crunchyroll im Simulcast, während der zweite Teil für 2027 geplant ist.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt für den zweiten Teil keinen Anbieter, nur das Jahr 2027.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1072767",
+      "artikel": "COSPA stellt offizielle Jacke zu »Mushoku Tensei« vor",
+      "quelle": "https://www.anime2you.de/news/1072767/mushoku-tensei-cospa-jacke/",
+      "veroeffentlicht": "2026-11-30",
+      "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "TenSura",
+      "zitat": "Der Streaming-Dienst Crunchyroll bietet alle bisherigen Staffeln von »TenSura« sowie beide dazugehörigen Kinofilme auf Abruf an. Die vierte und zugleich neueste Staffel umfasst fünf Cours und wird im Juli 2027 mit dem dritten Cour fortgesetzt.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1070838",
+      "artikel": "»TenSura«-Figur von Rimuru mit ausgebreiteten Flügeln erhält Neuauflage",
+      "quelle": "https://www.anime2you.de/news/1070838/tensura-figur-rimuru-ausgebreitete-fluegel/",
       "veroeffentlicht": "2026-11-30",
       "gelesenAm": "2026-11-30"
     }

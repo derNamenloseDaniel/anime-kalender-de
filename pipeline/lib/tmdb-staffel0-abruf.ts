@@ -1,6 +1,6 @@
 import { fetchJson, log, readJson, sleep, warn, writeJson } from './util.ts'
 import type { Title } from '../../shared/types.ts'
-import { abrufTag, istAbgelaufen } from './tmdb-ablauf.ts'
+import { abrufTag, istAbgelaufen, japanischOhneBeleg } from './tmdb-ablauf.ts'
 import { waehlePlakat, type TmdbBild } from './tmdb-plakat.ts'
 import { plakatEintrag, type PlakatBestand } from './tmdb-plakat-suche.ts'
 import { eigeneKopie, ladeEigeneCover, type EigeneCover } from './cover-quelle.ts'
@@ -22,8 +22,15 @@ type SeasonAntwort = { episodes?: { episode_number: number; name?: string; air_d
 /** Die drei Bestände, die ein Lauf verändert. */
 export type Bestaende = { eintraege: Staffel0Bestand; poster: PlakatBestand; banner: TmdbBanner; eigeneCover: EigeneCover }
 
-/** Ob der Eintrag gegen TMDB neu zu prüfen ist (Urteil und Bilder): fehlt oder ist älter als 150 Tage (`tmdb-ablauf.ts`). */
-export const staffel0Faellig = (e: Pick<Staffel0Eintrag, 'inhaltAm'> | undefined, jetzt: Date): boolean => e === undefined || istAbgelaufen(e.inhaltAm, jetzt)
+/**
+ * Ob der Eintrag gegen TMDB neu zu prüfen ist (Urteil und Bilder): fehlt, ist älter als 150 Tage (`tmdb-ablauf.ts`) oder hat sein Plakat aus der alten
+ * Folge (japanisch vor „ohne Sprache“, bis 21.11.2026) ohne Beleg `nurJa`; sonst bliebe es bis März 2027 (66 Titel, gemessen 29.11.2026).
+ */
+export const staffel0Faellig = (e: Pick<Staffel0Eintrag, 'inhaltAm' | 'pp'> | undefined, jetzt: Date, plakat?: PlakatBestand[string]): boolean =>
+  e === undefined || istAbgelaufen(e.inhaltAm, jetzt) || (japanischOhneBeleg(plakat) && plakat?.p === e.pp)
+
+export const staffel0ZuPruefen = <K extends { id: number }>(kandidaten: K[], eintraege: Staffel0Bestand, poster: PlakatBestand, jetzt: Date): K[] =>
+  kandidaten.filter((k) => staffel0Faellig(eintraege[k.id], jetzt, poster[String(k.id)]))
 
 /** Ein 404 heißt hier „TMDB kennt das nicht“, kein Ausfall; der Fehlertext trägt nie die Adresse (Schlüssel). */
 async function leseOder404<T>(url: string, schluessel: string): Promise<T | null> {
@@ -159,7 +166,7 @@ export async function holeStaffel0(apiKey: string, poster: PlakatBestand): Promi
   const kennungen = new Set(kandidaten.map((k) => String(k.id)))
   for (const id of Object.keys(bestaende.eintraege)) if (!kennungen.has(id)) streiche(id, bestaende)
   const jetzt = new Date()
-  const zuPruefen = kandidaten.filter((k) => staffel0Faellig(bestaende.eintraege[k.id], jetzt))
+  const zuPruefen = staffel0ZuPruefen(kandidaten, bestaende.eintraege, poster, jetzt)
   const pruefung = await pruefeKandidaten(apiKey, zuPruefen)
   const { neu, offen, doppelt } = wende(zuPruefen, pruefung, abrufTag(jetzt), bestaende)
   const plakate = new Map<number, TmdbBild | undefined>()

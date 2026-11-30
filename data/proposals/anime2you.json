@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-11-30T03:01:31.876Z",
+  "scrapedAt": "2026-11-30T04:12:29.917Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 52,
+    "schon in einem Rubrik-Feed gelesen": 33,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
     {
@@ -1407,7 +1408,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Netflix nimmt »Call of the Night« in sein Programm auf",
@@ -2074,7 +2075,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Black Friday 2026: Erste große Anime-Rabattaktionen gestartet",
@@ -2975,7 +2976,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "AniMoon-Angebot: RomCom-Serie »Toradora!« zum Sonderpreis",
@@ -3031,7 +3032,7 @@
           "folgen": 13
         }
       ],
-      "sammelGelesen": "2026-11-27"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere",
@@ -3099,7 +3100,7 @@
           "folgen": 13
         }
       ],
-      "sammelGelesen": "2026-11-25"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "Sieben Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -3275,7 +3276,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-25"
+      "sammelGelesen": "2026-11-30"
     },
     {
       "articleTitle": "19,99 Euro pro Staffel: polyband startet große »Pokémon«-Rabattaktion",

@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 29.11.2026 um 17:17 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 30.11.2026 um 21:16 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,23 +19,32 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- netflix: 1 Synchro-Belege weniger
-- Terminableitung: 3 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 233)
+- 3 Urteile verloren (1 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch Kanal-Titel herabgestuft) (1 weitere durch gewollt entfernten Beleg); crunchyroll: 3 Synchro-Belege weniger; crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! The Movie (9617): https://www.crunchyroll.com/k-on/k-on-the-movie-unbekannt-822264?ssid=424604 (kein link-check-Eintrag)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-22 Läufe in den letzten 1 Tagen (2814 insgesamt)
+24 Läufe in den letzten 1 Tagen (2848 insgesamt)
 
-29.11., 01:11  Bestand — zusammenführ   verweise -2, mitUrteil +1, ohneUrteil -3, titelMitSynchro +1, releases -7, termine -6
-            ⚠  netflix: 1 Synchro-Belege weniger
-               • Sailor Moon R (740) · adn · Synchro-Urteil jetzt offen
-               • Brave Story: Ein Abenteuer jenseits der Realität (1681) · crunchyroll · Synchro-Urteil jetzt offen
-               • Akane-banashi (196935) · netflix · Synchro-Urteil jetzt offen (link-check: 200 am 2026-11-09)
-29.11., 09:10  Bestand — zusammenführ   mitUrteil +1, ohneUrteil -1, titelMitSynchro +1
+29.11., 20:35  Bestand — zusammenführ   mitUrteil +1, ohneUrteil -1, titelMitSynchro +1, releases +1, termine +1
+29.11., 23:35  Bestand — zusammenführ   releases +1
+30.11., 04:37  Bestand — zusammenführ   releases +2, termine +2
+30.11., 06:09  Bestand — zusammenführ   termine +7
+30.11., 13:47  Bestand — zusammenführ   verweise -2, mitUrteil -4, ohneUrteil +2, titelMitSynchro -4, releases +1, termine +1
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, weil ihr Ja nur Amazons Sprachangabe auf einem Kanal-Titel war; 1 Titel ohne Synchro-Beleg, weil ihr Beleg gewollt entfernt wurde; joyn: Weg durch Linkprüfung entfernt – Boruto: Naruto the Movie (21220): https://www.joyn.de/filme/boruto-naruto-the-movie (link-check: {"status":404,"geprueftAm":"2026-11-30"})
+            ⚠  3 Urteile verloren (1 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch Kanal-Titel herabgestuft) (1 weitere durch gewollt entfernten Beleg); crunchyroll: 3 Synchro-Belege weniger; crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! The Movie (9617): https://www.crunchyroll.com/k-on/k-on-the-movie-unbekannt-822264?ssid=424604 (kein link-check-Eintrag)
+               • K-On! (5680) · crunchyroll · Synchro-Beleg weg
+               • K-On! Extrafolge: Livemusik-Klub! (6862) · crunchyroll · Synchro-Beleg weg
+               • K-On!! (7791) · crunchyroll · Synchro-Beleg weg
+               • K-On! The Movie (9617) · crunchyroll · Synchro-Beleg weg
+               • Boruto: Naruto the Movie (21220) · joyn · Synchro-Beleg weg (link-check: 404 am 2026-11-30)
+30.11., 14:12  Bestand — zusammenführ   verweise +4, mitUrteil +4, titelMitSynchro +2
+30.11., 16:34  Bestand — zusammenführ   verweise -2, mitUrteil -2, titelMitSynchro -1, releases +4, termine +4
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, weil ihr Weg an einen anderen Titel ging; adn: Weg verschoben – Yu-Gi-Oh! GX (482): https://animationdigitalnetwork.com/de/video/1261-yu-gi-oh-duel-monsters-germany → Yu-Gi-Oh! (481); adn: Weg verschoben – Pretty Guardian Sailor Moon Crystal (14751): https://animationdigitalnetwork.com/de/video/427-sailor-moon?s=3 → Sailor Moon S (532)
+30.11., 18:55  Bestand — zusammenführ   verweise +2, mitUrteil +2
 
-Stand jetzt: 2927 Titel, 2354 Urteile, 136 offen
-Über den Zeitraum: Titel 0, Urteile +2, offen -4
+Stand jetzt: 2927 Titel, 2357 Urteile, 136 offen
+Über den Zeitraum: Titel 0, Urteile 0, offen +2
 
 ⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
@@ -43,23 +52,24 @@ Stand jetzt: 2927 Titel, 2354 Urteile, 136 offen
 ## Briefkasten
 
 ```
-Briefkasten: 4126 Meldungen auf 232 Adressen (primevideo 560, adn 133, disneyplus 2217, netflix 1216)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 431 Adressen
+Briefkasten: 4124 Meldungen auf 230 Adressen (primevideo 558, adn 133, disneyplus 2217, netflix 1216)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 428 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-11-27T21:30:44.991Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2026-11-30T09:09:13.362Z (data/meldungen-uebernahme.json)
 ✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
 ✓ refresh-data.yml: letzter Erfolg vor 16 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 155 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 16 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 16 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 7 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 3 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 14 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 44 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 28 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 16 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 11 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 9 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 27 h (Frist 252 h)
 ✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
@@ -72,10 +82,10 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 233  Blöcke und Titel verschieden viele (+3)
-  43  Folgenzahl geht nicht auf (-2)
+ 233  Blöcke und Titel verschieden viele (±0)
+  41  Folgenzahl geht nicht auf (-2)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-11-28)
+(Vergleich mit dem Stand vom 2026-11-29)
 ```
 
 ## Tagebuch
@@ -84,6 +94,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 30.11.2026 21:16 | 2927 / 2357 / 136 | Titel 0, Urteile 0, offen +2 | 3 Urteile verloren (1 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch Kanal-Titel herabgestuft) (1 weitere durch gewollt entfernten Beleg); crunchyroll: 3 Synchro-Belege weniger; crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! The Movie (9617): https://www.crunchyroll.com/k-on/k-on-the-movie-unbekannt-822264?ssid=424604 (kein link-check-Eintrag) |
 | 29.11.2026 17:17 | 2927 / 2354 / 136 | Titel 0, Urteile +2, offen -4 | netflix: 1 Synchro-Belege weniger; Terminableitung: 3 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 233) |
 | 27.11.2026 18:31 | 2927 / 2335 / 152 | Titel +3, Urteile +19, offen -1 | 150 Termine weniger; 1 Titel weniger; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Shaman King (154): https://www.amazon.de/gp/video/detail/B0DYF8BKVP (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true} (jüngere Handprüfung widerspricht)) |
 | 26.11.2026 22:21 | 2924 / 2329 / 151 | Titel +1, Urteile +16, offen 0 | Auffälligkeit |

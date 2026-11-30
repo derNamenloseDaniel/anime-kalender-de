@@ -33,7 +33,19 @@ const streng = (bedingung, text) => {
     process.exit(1)
   }
 }
-if (pfad === basis) {
+if (args[1] === 'users/derNamenloseDaniel') {
+  if (process.env.ATTRAPPE_KONTO) {
+    console.error('gh: Not Found (HTTP ' + process.env.ATTRAPPE_KONTO + ')')
+    process.exit(1)
+  }
+  console.log('{}')
+} else if (args[1] === 'user') {
+  console.log('derNamenloseDaniel')
+} else if (args.includes('search/issues')) {
+  streng(args.some((a) => a.startsWith('q=author:derNamenloseDaniel type:pr created:>=')), 'Suche braucht Konto und Tagesanfang')
+  if (process.env.ATTRAPPE_PRS === 'fehler') process.exit(1)
+  console.log(process.env.ATTRAPPE_PRS ?? '0')
+} else if (pfad === basis) {
   console.log('derNamenloseDaniel')
 } else if (pfad === basis + '/pulls' && args.includes('-X')) {
   // Ohne Eigner-Präfix ignoriert GitHub den head-Filter (sonst wäre das erste Ergebnis ein fremder PR), mit state=all träfe er geschlossene PRs
@@ -59,7 +71,7 @@ const git = (ordner, ...args) => {
 }
 
 /** Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT, Zweige des Remotes. */
-function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo } = {}) {
+function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0' } = {}) {
   const wurzel = mkdtempSync(join(tmpdir(), 'pr-einreichen-'))
   try {
     const remote = join(wurzel, 'remote.git')
@@ -81,7 +93,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     writeFileSync(join(bin, 'gh-attrappe.mjs'), ATTRAPPE)
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\nexec "${process.execPath}" "${join(bin, 'gh-attrappe.mjs')}" "$@"\n`)
     chmodSync(join(bin, 'gh'), 0o755)
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, ATTRAPPE_ORDNER: ablage, ATTRAPPE_PR_VORHANDEN: vorhanden ? '1' : '0', ATTRAPPE_ZWEIG: zweig, ATTRAPPE_REPO_PFAD: repo === undefined ? 'repos/{owner}/{repo}' : `repos/${repo.wert}` }
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, ATTRAPPE_ORDNER: ablage, ATTRAPPE_PR_VORHANDEN: vorhanden ? '1' : '0', ATTRAPPE_ZWEIG: zweig, ATTRAPPE_KONTO: konto, ATTRAPPE_PRS: prs, ATTRAPPE_REPO_PFAD: repo === undefined ? 'repos/{owner}/{repo}' : `repos/${repo.wert}` }
     delete env.PR_BASIS
     delete env.GH_REPO
     delete env.GITHUB_REPOSITORY
@@ -146,4 +158,32 @@ for (const repo of [{ name: 'GH_REPO', wert: 'eigner/repo' }, { name: 'GITHUB_RE
   const s = szenario({ repo: { name: 'GITHUB_REPOSITORY', wert: 'andere/sache' } })
   assert.ok(s.aufrufe.some((a) => a.includes('repos/andere/sache/pulls')), 'Pfad aus der Umgebung')
 }
-console.log('pr-einreichen.test: 8 Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, strenge Attrappe)')
+// Notbremse: nur 404 auf /users/<Besitzer> bricht ab, nichts gepusht; 403 und 500 lassen weiterlaufen
+{
+  const s = szenario({ konto: '404' })
+  assert.equal(s.exit, 1, s.aus)
+  assert.match(s.aus, /404.*Notbremse/)
+  assert.equal(s.zweige, '', '404: nichts gepusht')
+  assert.equal(anlegen(s.aufrufe).length, 0, '404: nichts angelegt')
+  assert.equal(szenario({ konto: '404', vorhanden: true }).exit, 1, '404 gilt auch bei bestehendem PR')
+  for (const konto of ['403', '500']) assert.equal(szenario({ konto }).exit, 0, `${konto}: normal weiter`)
+}
+// Tagesgrenze: Warnung ab 30, Abbruch ab 60, unlesbar: Warnung und weiter; ein bestehender PR zählt nicht neu
+{
+  const ok = szenario({ prs: '29' })
+  assert.equal(ok.exit, 0, ok.aus)
+  assert.doesNotMatch(ok.aus, /PR-Tagesgrenze/, '29: keine Warnung')
+  const warn = szenario({ prs: '30' })
+  assert.equal(warn.exit, 0, warn.aus)
+  assert.match(warn.aus, /Warnung ab 30/)
+  assert.equal(szenario({ prs: '59' }).exit, 0, '59: noch frei')
+  const stop = szenario({ prs: '60' })
+  assert.equal(stop.exit, 1, stop.aus)
+  assert.match(stop.aus, /Tagesgrenze PRs erreicht/)
+  assert.equal(stop.zweige, '', 'Grenze: nichts gepusht')
+  const unlesbar = szenario({ prs: 'fehler' })
+  assert.equal(unlesbar.exit, 0, unlesbar.aus)
+  assert.match(unlesbar.aus, /nicht lesbar/)
+  assert.equal(szenario({ prs: '99', vorhanden: true }).exit, 0, 'bestehender PR: kein neuer, Grenze greift nicht')
+}
+console.log('pr-einreichen.test: Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, Notbremse 404, Tagesgrenze, strenge Attrappe)')

@@ -149,11 +149,16 @@ function weckerBefund(ghAufruf = gh, jetzt = Date.now()) {
   return { rot: h > 5, text: `GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor ${Math.round(h)} h` }
 }
 
+/** Weckplan-Workflows, die die Wache bewusst nicht nachholt, mit Grund. */
+export const OHNE_WACHE = {
+  'nacht-merger.yml': 'der Wecker startet ihn nur bei offenem PR mit Freigabe (30.11.2026); Stille ist kein Ausfall, die Wache würde alle 3 h einen Leerlauf starten und rot melden',
+}
+
 /** Workflows, die der Wecker startet, die `wecker-wache.yml` aber nicht nachholen würde (leer = stimmig). */
 export function wachePlanBefunde(weckplanText, wacheText) {
   const plan = [...weckplanText.matchAll(/workflow: '([^']+)'(?![^}\n]*\brepo:\s*')/g)].map((m) => m[1])
   const wache = new Set([...wacheText.matchAll(/([A-Za-z0-9-]+\.yml):\d+/g)].map((m) => m[1]))
-  return plan.filter((w) => !wache.has(w)).map((w) => `Wecker-Plan startet ${w}, die Wecker-Wache holt es nicht nach (PLAN in wecker-wache.yml)`)
+  return plan.filter((w) => !wache.has(w) && !(w in OHNE_WACHE)).map((w) => `Wecker-Plan startet ${w}, die Wecker-Wache holt es nicht nach (PLAN in wecker-wache.yml)`)
 }
 
 /** Workflows, die nur per Abruf starten und bewusst nicht im Weckplan stehen, mit Grund (belegt aus Kopfkommentar und Aufrufern, 13.10.2026). */

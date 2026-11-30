@@ -1,6 +1,7 @@
 import type { Env } from './env.ts'
 import { faelligeEintraege, startErlaubt, type LaufStand } from '../../shared/weckplan.ts'
 import { fehlerLog } from './werte.ts'
+import { kontoMarkiert, meldeKontoMarkiert, mergebereitePrs } from './konto-wache.ts'
 
 /**
  * **Der Wecker für die Datenläufe.** GitHubs eigener Cron-Plan feuert nicht pünktlich: gemessen am 05.10.2026 kam „Stündlich" alle ~4,6 Stunden, „Täglich"
@@ -11,6 +12,7 @@ import { fehlerLog } from './werte.ts'
  * Fällt der Wecker aus, merkt es `wecker-wache.yml` (GitHub-Cron als zweite, unabhängige Linie) und startet überfällige Läufe selbst.
  */
 export const STANDARD_REPO = 'derNamenloseDaniel/anime-kalender-de'
+const NACHT_MERGER = 'nacht-merger.yml'
 
 export const KOPF = (env: Env) => ({
   Authorization: `Bearer ${env.GITHUB_WECKER_TOKEN}`,
@@ -45,10 +47,23 @@ async function starte(env: Env, repo: string, workflow: string, jetzt: Date, sch
   if (r.status !== 204) console.error(`[wecker] ${repo}/${workflow}: HTTP ${r.status}`)
 }
 
-/** Jede volle Stunde aufgerufen (`scheduled`): startet alles, was jetzt fällig ist. Ein Ausfall eines Starts hält die anderen nicht auf. */
+/** Besitzer des Hauptrepos; das Wecker-Token gilt für ein Konto, die Prüfung also einmal je Takt. */
+export const BESITZER = STANDARD_REPO.split('/')[0]
+
+/**
+ * Jede volle Stunde aufgerufen (`scheduled`): startet alles, was jetzt fällig ist. Ein Ausfall eines Starts hält die anderen nicht auf.
+ * Vorher (höchstens zwei Abrufe je Takt): Notbremse bei markiertem Konto (404 auf `/users/…`) und, wenn der Nacht-Merger fällig ist, ob ein PR mit Freigabe offen ist (sonst startet er nicht).
+ */
 export async function starteFaelligeLaeufe(env: Env, jetzt: Date = new Date(), nurFuenfMinutenCron = false): Promise<void> {
   if (!env.GITHUB_WECKER_TOKEN) return
-  await Promise.all(faelligeEintraege(jetzt, undefined, nurFuenfMinutenCron).map((p) => starte(env, p.repo ?? STANDARD_REPO, p.workflow, jetzt, nurFuenfMinutenCron).catch((e) => fehlerLog(`[wecker] ${p.workflow}`, e))))
+  let faellig = faelligeEintraege(jetzt, undefined, nurFuenfMinutenCron)
+  if (faellig.length === 0) return
+  if (await kontoMarkiert(KOPF(env), BESITZER)) return meldeKontoMarkiert(env, BESITZER, !nurFuenfMinutenCron)
+  if (faellig.some((p) => p.workflow === NACHT_MERGER) && !(await mergebereitePrs(KOPF(env), STANDARD_REPO))) {
+    console.log('[wecker] nacht-merger.yml: kein offener PR mit Freigabe, kein Start')
+    faellig = faellig.filter((p) => p.workflow !== NACHT_MERGER)
+  }
+  await Promise.all(faellig.map((p) => starte(env, p.repo ?? STANDARD_REPO, p.workflow, jetzt, nurFuenfMinutenCron).catch((e) => fehlerLog(`[wecker] ${p.workflow}`, e))))
 }
 
 /** Der 5-Minuten-Cron: startet nur Einträge mit `auchImFuenfMinutenCron`. Zur vollen Stunde nicht: dort läuft zeitgleich der Stunden-Cron, zwei Aufrufe überholten sich beim Doppelstart-Schutz. */

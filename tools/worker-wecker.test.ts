@@ -43,6 +43,11 @@ const kopfZeilen: string[] = []
 let bisherige: { created_at: string; status: string; conclusion: string }[] = []
 /** Antwort der Attrappe auf die Lauf-Abfrage (403 und 500: GitHub nicht lesbar). */
 let laeufeStatus = 200
+/** Antwort der Attrappe auf `GET /users/<Besitzer>` (404 = Konto markiert) und Zahl der Abrufe; `suche`: Treffer der Suche nach PRs mit Freigabe (`null` = Attrappe ohne Antwort, `'fehler'` = HTTP 500). */
+let kontoStatus = 200
+let kontoAbrufe = 0
+let suche: number | 'fehler' | null = null
+let suchAbrufe = 0
 
 /** Hängt sich vor die Attrappe und merkt sich, welche Workflows per `dispatches` gestartet wurden. */
 function mitAufzeichnung(): void {
@@ -59,6 +64,15 @@ function mitAufzeichnung(): void {
     if (treffer && init?.method === 'POST' && treffer[1] !== HAUPT && fremdStatus !== 204) return new Response('{}', { status: fremdStatus })
     const abfrage = /repos\/([^/]+\/[^/]+)\/actions\/workflows\/([^/]+)\/runs\?/.exec(url)
     if (abfrage && abfrage[1] !== HAUPT) fremdAbgefragt.push(`${abfrage[1]}/${abfrage[2]}`)
+    if (/api\.github\.com\/users\//.test(url)) {
+      kontoAbrufe++
+      return new Response('{}', { status: kontoStatus })
+    }
+    if (url.includes('/search/issues')) {
+      suchAbrufe++
+      if (suche === 'fehler') return new Response('{}', { status: 500 })
+      if (suche !== null) return new Response(JSON.stringify({ total_count: suche }), { status: 200 })
+    }
     if (url.includes('/runs?')) return new Response(JSON.stringify({ workflow_runs: bisherige }), { status: laeufeStatus })
     return weiter(eingabe, init)
   }) as typeof fetch
@@ -197,6 +211,62 @@ pruefe(zurVollenStunde.filter((w) => w === 'nacht-merger.yml').length === 1, 'vo
 bisherige = []
 pruefe(gleich(await cronFuenf(new Date('2026-10-19T04:00:00.000Z')), []), '5-Minuten-Cron zur vollen Stunde: nichts (der Stunden-Cron startet)')
 pruefe(JSON.stringify(faelligeEintraege(FUENF_ZEIT, WECKPLAN, true).map((p) => p.workflow)) === JSON.stringify(['nacht-merger.yml']), 'Plan: im 5-Minuten-Cron ist nur der Nacht-Merger fällig')
+
+stumm('Notbremse bei markiertem Konto (30.11.2026):')
+const alarme: string[] = []
+console.error = (...a: unknown[]) => void alarme.push(a.join(' '))
+bisherige = []
+kontoStatus = 404
+kontoAbrufe = 0
+fremdGestartet.length = 0
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), []), '404 auf /users/<Besitzer>: nichts startet, auch nicht das Nativ-Repo')
+pruefe(fremdGestartet.length === 0, '404: kein Start im Fremd-Repo')
+pruefe(kontoAbrufe === 1, `404: genau ein Konto-Abruf je Takt (${kontoAbrufe})`)
+pruefe(alarme.some((z) => z.includes('ALARM') && z.includes('derNamenloseDaniel')), '404: ALARM-Zeile im Log')
+pruefe(gleich(await cronFuenf(FUENF_ZEIT), []), '404 im 5-Minuten-Cron: nichts startet')
+for (const status of [403, 500]) {
+  kontoStatus = status
+  pruefe((await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))).includes('refresh-hourly.yml'), `${status} auf /users: kein Markierungsbefund, Wecker läuft normal`)
+}
+kontoStatus = 200
+// Alarmmail: nur zur vollen Stunde und mit MONITOR_EMAIL; der 5-Minuten-Cron mailt nicht
+{
+  const mails: string[] = []
+  const weiterFetch = globalThis.fetch
+  globalThis.fetch = (async (e: RequestInfo | URL, i?: RequestInit) => {
+    if (String(e).includes('api.resend.com')) mails.push(String(i?.body))
+    return weiterFetch(e, i)
+  }) as typeof fetch
+  kontoStatus = 404
+  const mitMail = { ...testEnv(neueDatenbank(), 25), GITHUB_WECKER_TOKEN: 't', MONITOR_EMAIL: 'wache@example.invalid' } as Env
+  await starteFaelligeLaeufe(mitMail, FUENF_ZEIT, true)
+  pruefe(mails.length === 0, '404 im 5-Minuten-Cron: keine Alarmmail')
+  await starteFaelligeLaeufe(mitMail, MONTAG_VIER)
+  pruefe(mails.length === 1 && mails[0].includes('markiert'), `404 zur vollen Stunde: eine Alarmmail (${mails.length})`)
+  globalThis.fetch = weiterFetch
+  kontoStatus = 200
+}
+
+stumm('Nacht-Merger nur bei offenem PR mit Freigabe (30.11.2026):')
+bisherige = []
+suche = 0
+suchAbrufe = 0
+pruefe(gleich(await cronFuenf(FUENF_ZEIT), []), 'kein PR mit Freigabe: Nacht-Merger startet nicht')
+pruefe(suchAbrufe === 1, `eine Suche je Takt (${suchAbrufe})`)
+const ohneMerger = await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))
+pruefe(!ohneMerger.includes('nacht-merger.yml') && ohneMerger.includes('refresh-hourly.yml'), 'zur vollen Stunde fällt nur der Nacht-Merger weg, alle anderen starten')
+suche = 2
+pruefe(gleich(await cronFuenf(FUENF_ZEIT), ['nacht-merger.yml']), 'PR mit Freigabe offen: Nacht-Merger startet')
+for (const unlesbar of ['fehler', null] as const) {
+  suche = unlesbar
+  pruefe(gleich(await cronFuenf(FUENF_ZEIT), ['nacht-merger.yml']), `Suche ${unlesbar === null ? 'ohne lesbare Antwort' : 'HTTP 500'}: im Zweifel startet der Nacht-Merger`)
+}
+suche = 0
+suchAbrufe = 0
+await cronFuenf(new Date('2026-10-19T03:00:00.000Z'), '0 * * * *')
+pruefe(suchAbrufe === 1, 'Stunden-Cron: eine Suche')
+suche = null
+console.error = () => {}
 
 if (fehler) {
   stumm(`\n${fehler} Prüfung(en) rot.`)

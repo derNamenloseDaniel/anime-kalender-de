@@ -53,7 +53,7 @@ pruefe(
 )
 
 /* 2. Der Knopf selbst, mit den echten Funktionen aus melder.js. */
-const code = ['durchlaufKnopfZeigen', 'offeneGruppen', 'gruppeOffen', 'folgenJeStaffel'].map(schneide)
+const code = ['durchlaufKnopfZeigen', 'durchlaufLeisteUmhaengen', 'alleStaffelnKnopfZeigen', 'offeneGruppen', 'gruppeOffen', 'folgenJeStaffel'].map(schneide)
 pruefe('Funktionen des Knopfes auffindbar', code.every(Boolean))
 
 function knopfText({ offeneStaffeln, gemeldet, imLauf = [] }) {

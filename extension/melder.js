@@ -4391,22 +4391,22 @@ function folgenFuerFilmErgaenzen() {
   }
 }
 
+/*
+  **Der Durchlauf über die ganze Reihe ist richtig, nicht zu viel.**
+  Eine Fassung vorher hatte ich ihn auf einer geerbten Seite gesperrt: „Blauer
+  Himmel in der Ferne!" sei eine Folge, die Reihe habe 54, das wären
+  dreiundfünfzig Meldungen zu viel. Daniel hat widersprochen, und er hat
+  recht (30.08.2026): „alle melden würde info zu dieser einen speziellen
+  episode und allen anderen geben, sonst fragst du mich einzeln nach den 54
+  folgen."
+
+  Jede Folge einzeln zu lesen ist genau der Zweck — es beantwortet die Frage
+  für den gemeinten Titel **und** für alle übrigen in einem Durchgang. Der
+  Fehler saß nie hier, sondern im Zuschnitt des Auftrags.
+*/
 function durchlaufKnopfZeigen() {
   folgenFuerFilmErgaenzen()
   if (akNetflixLeisteOhneListe(DURCHLAUF, imPlayer() || alleStaffelnAnsicht())) return
-  /*
-    **Der Durchlauf über die ganze Reihe ist richtig, nicht zu viel.**
-    Eine Fassung vorher hatte ich ihn auf einer geerbten Seite gesperrt: „Blauer
-    Himmel in der Ferne!" sei eine Folge, die Reihe habe 54, das wären
-    dreiundfünfzig Meldungen zu viel. Daniel hat widersprochen, und er hat
-    recht (30.08.2026): „alle melden würde info zu dieser einen speziellen
-    episode und allen anderen geben, sonst fragst du mich einzeln nach den 54
-    folgen."
-
-    Jede Folge einzeln zu lesen ist genau der Zweck — es beantwortet die Frage
-    für den gemeinten Titel **und** für alle übrigen in einem Durchgang. Der
-    Fehler saß nie hier, sondern im Zuschnitt des Auftrags.
-  */
   /*
     **Während eines Durchlaufs bleibt der Knopf sichtbar — auch im Player.**
 
@@ -4418,45 +4418,10 @@ function durchlaufKnopfZeigen() {
     Ein Notausgang, den man nicht sieht, ist keiner.
   */
   if ((imPlayer() && !DURCHLAUF.laeuft) || !DURCHLAUF.folgen.length) {
-    if (DURCHLAUF.leiste) {
-      DURCHLAUF.leiste.remove()
-      DURCHLAUF.leiste = null
-      DURCHLAUF.knopf = null
-      DURCHLAUF.grenzKnopf = null
-      DURCHLAUF.nochmalKnopf = null
-      DURCHLAUF.grenzeMeldenKnopf = null
-      /*
-        **Auch das Grenzfeld — sonst überlebt die Referenz ihr Element.**
-
-        Daniel am 31.08.2026 an „Black Clover": Der Durchlauf endete
-        uneinheitlich, das Feld „dt. bis Flg. ?" erschien, er öffnete einzelne
-        Folgen zum Nachprüfen — und im Player räumt diese Stelle die Leiste ab.
-        Zurück auf der Titelseite baute sie sich neu auf, das Feld aber nicht:
-        `DURCHLAUF.grenzFeld` war noch gesetzt, also hielt der Aufbau es für
-        vorhanden. Es hing nur längst in keinem Dokument mehr.
-
-        Sein Befund: „ich hab einzeln episoden geprüft, herausgefunden es geht
-        bis 155 deutsch, wollte melden, aber das input ist weg."
-      */
-      DURCHLAUF.grenzFeld = null
-    }
-    schutzflaecheZeigen(false)
+    durchlaufLeisteAbraeumen()
     return
   }
-  /*
-    **Die Leiste gehört in den Kasten dieser Seite** (22.09.2026). Der Kasten entsteht je Adresse
-    neu (`akBox(…, location.pathname)`); nach dem selbsttätigen Sprung zu Haikyu!! hing die Leiste
-    noch am Kasten der vorigen Seite. Weil `DURCHLAUF.knopf` gesetzt blieb, wurde sie nicht neu
-    gebaut — der Lauf meldete, ohne dass ein Knopf zu sehen war (Daniel mit Bericht).
-  */
-  if (DURCHLAUF.leiste) {
-    const ziel = netflixKasten().querySelector('.ak-z-melden')
-    if (ziel && DURCHLAUF.leiste.parentElement !== ziel) {
-      ziel.appendChild(DURCHLAUF.leiste)
-      /* Die Debug-Zeile (Bericht, Ruhemodus) entsteht sonst nur beim ersten Bau — sie zieht mit (22.09.2026). */
-      netflixDebugZeile(netflixKasten())
-    }
-  }
+  durchlaufLeisteUmhaengen()
   if (!DURCHLAUF.knopf) durchlaufKnopfBauen()
   /**
    * **Der Knopf zeigt, was noch fehlt — nicht, was es insgesamt gibt.**
@@ -4482,76 +4447,15 @@ function durchlaufKnopfZeigen() {
   if (DURCHLAUF.nochmalKnopf) DURCHLAUF.nochmalKnopf.hidden = DURCHLAUF.laeuft
   if (globalThis.AK_GEMELDET?.zeigen(DURCHLAUF, gemeinteReihe())) return
   if (!DURCHLAUF.laeuft && DURCHLAUF.stoerung) {
-    /*
-      **Nicht jede Störung heißt „zu viele Tabs".**
-
-      Der Rat stand unter jedem Code. Bei „Pokémon: Blauer Himmel in der Ferne!"
-      führte der Durchlauf auf eine Seite mit **E103** — „Dieser Titel steht
-      nicht zum Streaming zur Verfügung" —, und der Knopf riet, andere Tabs zu
-      schließen. Das schickt in die
-      falsche Richtung: Kein geschlossener Tab macht einen Titel verfügbar.
-
-      Netflix' Codes trennen die Fälle sauber: `M7…` meint die Wiedergabe selbst
-      (zu viele Streams, Netzwerk), `E1…`, `UI…` und `NSES-…` meinen den Titel.
-    */
-    const wiedergabe = /^M7/.test(DURCHLAUF.stoerung)
-    DURCHLAUF.knopf.textContent = wiedergabe
-      ? `⚠ ${DURCHLAUF.stoerung} — andere Tabs schließen`
-      : `⚠ ${DURCHLAUF.stoerung} — hier nicht abrufbar`
-    DURCHLAUF.knopf.title = wiedergabe
-      ? 'Netflix erlaubt nur eine laufende Wiedergabe. Andere Netflix-Tabs schließen, dann hier klicken.'
-      : 'Netflix gibt den Titel nicht wieder — nicht im Angebot, nicht in dieser Region oder ' +
-        'noch nicht erschienen. In der Prüfliste über „nichts da?" abhaken, wenn die Suche ihn auch nicht findet.'
-    DURCHLAUF.knopf.disabled = false
-    DURCHLAUF.knopf.classList.remove('ak-fertig')
+    durchlaufStoerungZeigen()
     return
   }
   if (DURCHLAUF.laeuft || DURCHLAUF.mehrfach) {
-    /*
-      **Abbrechen lohnt erst ab drei Folgen.**
-
-      Daniel am 26.08.2026: „nach den 2 getesteten folgen bleibt der button
-      klickbar, bis nach mehreren sekunden der button zu „61 folgen geprüft"
-      wird. mach ihn direkt unklickbar (nicht abbrechbar), macht eh nur sinn
-      bei mehr als 2 folgen prüfung."
-
-      Bei zwei Folgen ist der Lauf vorbei, bevor jemand den Knopf trifft — ein
-      klickbarer Abbruch verspricht dann etwas, das er nicht mehr einlösen kann.
-    */
-    const lohntAbbruch = DURCHLAUF.gesamt > 2 || Boolean(DURCHLAUF.mehrfach)
-    /* Über alle Staffeln gezählt, wenn „Alle Staffeln" läuft (24.09.2026). */
-    const m = DURCHLAUF.mehrfach
-    /* Zwischen zwei Staffeln steckt der letzte Lauf schon in `m` — nicht doppelt zählen. */
-    const imLauf = DURCHLAUF.laeuft
-    const fertig = (m?.fertig ?? 0) + (imLauf || !m ? DURCHLAUF.fertig : 0)
-    const gesamt = m ? m.gesamt + (imLauf ? Math.max(0, DURCHLAUF.gesamt - 2) : 0) : DURCHLAUF.gesamt
-    const zahl = (selbstAn && akNetflixKnopfZahl(taktTun.fortschritt())) || `${fertig}/${gesamt}`
-    DURCHLAUF.knopf.textContent = lohntAbbruch ? `⏹ ${zahl} — abbrechen` : `${zahl} — läuft`
-    DURCHLAUF.knopf.title = lohntAbbruch
-      ? 'Läuft — jede Folge wird kurz geöffnet und wieder verlassen. Escape bricht ab.'
-      : 'Läuft — gleich fertig.'
-    DURCHLAUF.knopf.disabled = !lohntAbbruch
-    DURCHLAUF.knopf.classList.remove('ak-fertig')
+    durchlaufLaeuftZeigen()
     return
   }
-  /*
-    **In „Alle Folgen anzeigen" spricht der Knopf für alle Staffeln** (Daniel, 24.09.2026, mit
-    Bild: „befindet man sich auf alle folgen anzeigen muss das button label was anderes zeigen … das
-    0/2 passt nicht, eigentlich müsste er die 2 durch 2*(anzahl staffeln - (bereits gemeldete
-    staffeln)) ersetzen. und entsprechend alle durchgehen und melden"). Er zeigte die Staffel,
-    deren Titel am häufigsten sichtbar war — in dieser Ansicht sind es alle.
-  */
   if (alleStaffelnAnsicht()) {
-    const offen = offeneGruppen().length
-    const fertig = globalThis.akAlleStaffelnFertig(folgenJeStaffel(DURCHLAUF.alleFolgen ?? []), MELDUNGEN.get(String(gemeinteReihe()))?.jeFolge, DURCHLAUF.gemeldet)
-    DURCHLAUF.knopf.textContent = offen
-      ? `Alle Staffeln · ▶ ${offen * 2} Folgen prüfen (${offen} von ${fertig.gruppen} Staffeln offen)`
-      : fertig.text
-    DURCHLAUF.knopf.title = offen
-      ? 'Prüft je offene Staffel die erste und die letzte Folge und meldet den Rest mit demselben Befund.'
-      : fertig.title
-    DURCHLAUF.knopf.disabled = !offen
-    DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
+    alleStaffelnKnopfZeigen()
     return
   }
   /*
@@ -4560,37 +4464,167 @@ function durchlaufKnopfZeigen() {
   const staffelKand = staffelnDerGruppe(gemeinteReihe(), DURCHLAUF.folgen ?? [])
   const staffelVorn = DURCHLAUF.folgen?.length ? (staffelKand.length === 1 ? `S${staffelKand[0]} · ` : 'S? · ') : ''
   if (!offen) {
-    const ang =
-      DURCHLAUF.angenommen?.reihe === String(gemeinteReihe()) &&
-      (DURCHLAUF.angenommen.seasonId ?? '') === String(DURCHLAUF.folgen?.[0]?.seasonId ?? '')
-        ? DURCHLAUF.angenommen
-        : null
-    /*
-      **„angenommen" sagte nicht, was mit den Folgen passiert ist.**
-
-      Daniel am 15.09.2026 an FGO Babylonia, mit Bild: „✓ E1 + E22 deutsch ·
-      E2-21 angenommen — warum angenommen? ist damit gemeint, e1 + 22 wurden
-      erfolgreich gemeldet und e2-21 sind davon abgeleitet und alle als de
-      markiert?" Genau das: zwei geprüft, der Rest mit demselben Befund
-      gemeldet. Der Knopf sagt es jetzt so.
-    */
-    DURCHLAUF.knopf.textContent = staffelVorn + (ang?.rest.length
-      ? `✓ E${ang.gemessen.join(' + E')} geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
-        `E${alsBereiche(ang.rest).join(', ')} ebenfalls ${ang.deutsch ? 'als deutsch' : 'ohne Deutsch'} gemeldet`
-      : `✓ ${DURCHLAUF.folgen.length} Folgen geprüft`)
-    DURCHLAUF.knopf.title =
-      (ang?.rest.length
-        ? 'Die Folgen dazwischen wurden nicht einzeln geöffnet, sondern mit dem Befund der beiden geprüften gemeldet. Die Notiz der Meldung vermerkt das.\n'
-        : '') +
-      'Alles gemeldet. Neue Folgen tauchen hier wieder auf.\nRechtsklick: Stand verwerfen und erneut prüfen.'
-    /* Abgeschaltet wäre auch der Rechtsklick tot — also nur still, nicht taub. */
-    DURCHLAUF.knopf.disabled = false
-    DURCHLAUF.knopf.classList.add('ak-fertig')
+    durchlaufFertigZeigen(staffelVorn)
     return
   }
   DURCHLAUF.knopf.disabled = false
   DURCHLAUF.knopf.classList.remove('ak-fertig')
-  /* Der Knopf nennt, was ein Klick wirklich tut — nicht, was insgesamt offen ist. */
+  durchlaufSchalterVerbergen()
+  durchlaufGrenzeZeigen()
+  durchlaufOffenZeigen(offen, staffelVorn)
+}
+
+/*
+  **Die Leiste gehört in den Kasten dieser Seite** (22.09.2026). Der Kasten entsteht je Adresse
+  neu (`akBox(…, location.pathname)`); nach dem selbsttätigen Sprung zu Haikyu!! hing die Leiste
+  noch am Kasten der vorigen Seite. Weil `DURCHLAUF.knopf` gesetzt blieb, wurde sie nicht neu
+  gebaut — der Lauf meldete, ohne dass ein Knopf zu sehen war (Daniel mit Bericht).
+*/
+function durchlaufLeisteUmhaengen() {
+  if (DURCHLAUF.leiste) {
+    const ziel = netflixKasten().querySelector('.ak-z-melden')
+    if (ziel && DURCHLAUF.leiste.parentElement !== ziel) {
+      ziel.appendChild(DURCHLAUF.leiste)
+      /* Die Debug-Zeile (Bericht, Ruhemodus) entsteht sonst nur beim ersten Bau — sie zieht mit (22.09.2026). */
+      netflixDebugZeile(netflixKasten())
+    }
+  }
+}
+
+/** Räumt die Leiste des Durchlaufs ab (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufLeisteAbraeumen() {
+  if (DURCHLAUF.leiste) {
+    DURCHLAUF.leiste.remove()
+    DURCHLAUF.leiste = null
+    DURCHLAUF.knopf = null
+    DURCHLAUF.grenzKnopf = null
+    DURCHLAUF.nochmalKnopf = null
+    DURCHLAUF.grenzeMeldenKnopf = null
+    /*
+      **Auch das Grenzfeld — sonst überlebt die Referenz ihr Element.**
+
+      Daniel am 31.08.2026 an „Black Clover": Der Durchlauf endete
+      uneinheitlich, das Feld „dt. bis Flg. ?" erschien, er öffnete einzelne
+      Folgen zum Nachprüfen — und im Player räumt diese Stelle die Leiste ab.
+      Zurück auf der Titelseite baute sie sich neu auf, das Feld aber nicht:
+      `DURCHLAUF.grenzFeld` war noch gesetzt, also hielt der Aufbau es für
+      vorhanden. Es hing nur längst in keinem Dokument mehr.
+
+      Sein Befund: „ich hab einzeln episoden geprüft, herausgefunden es geht
+      bis 155 deutsch, wollte melden, aber das input ist weg."
+    */
+    DURCHLAUF.grenzFeld = null
+  }
+    schutzflaecheZeigen(false)
+}
+
+/** Beschriftet den Knopf nach einer Störung des Durchlaufs (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufStoerungZeigen() {
+  /*
+    **Nicht jede Störung heißt „zu viele Tabs".**
+
+    Der Rat stand unter jedem Code. Bei „Pokémon: Blauer Himmel in der Ferne!"
+    führte der Durchlauf auf eine Seite mit **E103** — „Dieser Titel steht
+    nicht zum Streaming zur Verfügung" —, und der Knopf riet, andere Tabs zu
+    schließen. Das schickt in die
+    falsche Richtung: Kein geschlossener Tab macht einen Titel verfügbar.
+
+    Netflix' Codes trennen die Fälle sauber: `M7…` meint die Wiedergabe selbst
+    (zu viele Streams, Netzwerk), `E1…`, `UI…` und `NSES-…` meinen den Titel.
+  */
+  const wiedergabe = /^M7/.test(DURCHLAUF.stoerung)
+  DURCHLAUF.knopf.textContent = wiedergabe
+    ? `⚠ ${DURCHLAUF.stoerung} — andere Tabs schließen`
+    : `⚠ ${DURCHLAUF.stoerung} — hier nicht abrufbar`
+  DURCHLAUF.knopf.title = wiedergabe
+    ? 'Netflix erlaubt nur eine laufende Wiedergabe. Andere Netflix-Tabs schließen, dann hier klicken.'
+    : 'Netflix gibt den Titel nicht wieder — nicht im Angebot, nicht in dieser Region oder ' +
+      'noch nicht erschienen. In der Prüfliste über „nichts da?" abhaken, wenn die Suche ihn auch nicht findet.'
+  DURCHLAUF.knopf.disabled = false
+  DURCHLAUF.knopf.classList.remove('ak-fertig')
+}
+
+/** Beschriftet den Knopf, solange der Durchlauf läuft (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufLaeuftZeigen() {
+  /*
+    **Abbrechen lohnt erst ab drei Folgen.**
+
+    Daniel am 26.08.2026: „nach den 2 getesteten folgen bleibt der button
+    klickbar, bis nach mehreren sekunden der button zu „61 folgen geprüft"
+    wird. mach ihn direkt unklickbar (nicht abbrechbar), macht eh nur sinn
+    bei mehr als 2 folgen prüfung."
+
+    Bei zwei Folgen ist der Lauf vorbei, bevor jemand den Knopf trifft — ein
+    klickbarer Abbruch verspricht dann etwas, das er nicht mehr einlösen kann.
+  */
+  const lohntAbbruch = DURCHLAUF.gesamt > 2 || Boolean(DURCHLAUF.mehrfach)
+  /* Über alle Staffeln gezählt, wenn „Alle Staffeln" läuft (24.09.2026). */
+  const m = DURCHLAUF.mehrfach
+  /* Zwischen zwei Staffeln steckt der letzte Lauf schon in `m` — nicht doppelt zählen. */
+  const imLauf = DURCHLAUF.laeuft
+  const fertig = (m?.fertig ?? 0) + (imLauf || !m ? DURCHLAUF.fertig : 0)
+  const gesamt = m ? m.gesamt + (imLauf ? Math.max(0, DURCHLAUF.gesamt - 2) : 0) : DURCHLAUF.gesamt
+  const zahl = (selbstAn && akNetflixKnopfZahl(taktTun.fortschritt())) || `${fertig}/${gesamt}`
+  DURCHLAUF.knopf.textContent = lohntAbbruch ? `⏹ ${zahl} — abbrechen` : `${zahl} — läuft`
+  DURCHLAUF.knopf.title = lohntAbbruch
+    ? 'Läuft — jede Folge wird kurz geöffnet und wieder verlassen. Escape bricht ab.'
+    : 'Läuft — gleich fertig.'
+  DURCHLAUF.knopf.disabled = !lohntAbbruch
+  DURCHLAUF.knopf.classList.remove('ak-fertig')
+}
+
+/*
+  **In „Alle Folgen anzeigen" spricht der Knopf für alle Staffeln** (Daniel, 24.09.2026, mit
+  Bild: „befindet man sich auf alle folgen anzeigen muss das button label was anderes zeigen … das
+  0/2 passt nicht, eigentlich müsste er die 2 durch 2*(anzahl staffeln - (bereits gemeldete
+  staffeln)) ersetzen. und entsprechend alle durchgehen und melden"). Er zeigte die Staffel,
+  deren Titel am häufigsten sichtbar war — in dieser Ansicht sind es alle.
+*/
+function alleStaffelnKnopfZeigen() {
+  const offen = offeneGruppen().length
+  const fertig = globalThis.akAlleStaffelnFertig(folgenJeStaffel(DURCHLAUF.alleFolgen ?? []), MELDUNGEN.get(String(gemeinteReihe()))?.jeFolge, DURCHLAUF.gemeldet)
+  DURCHLAUF.knopf.textContent = offen
+    ? `Alle Staffeln · ▶ ${offen * 2} Folgen prüfen (${offen} von ${fertig.gruppen} Staffeln offen)`
+    : fertig.text
+  DURCHLAUF.knopf.title = offen
+    ? 'Prüft je offene Staffel die erste und die letzte Folge und meldet den Rest mit demselben Befund.'
+    : fertig.title
+  DURCHLAUF.knopf.disabled = !offen
+  DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
+}
+
+/** Der Knopf nach vollständiger Meldung (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufFertigZeigen(staffelVorn) {
+  const ang =
+    DURCHLAUF.angenommen?.reihe === String(gemeinteReihe()) &&
+    (DURCHLAUF.angenommen.seasonId ?? '') === String(DURCHLAUF.folgen?.[0]?.seasonId ?? '')
+      ? DURCHLAUF.angenommen
+      : null
+  /*
+    **„angenommen" sagte nicht, was mit den Folgen passiert ist.**
+
+    Daniel am 15.09.2026 an FGO Babylonia, mit Bild: „✓ E1 + E22 deutsch ·
+    E2-21 angenommen — warum angenommen? ist damit gemeint, e1 + 22 wurden
+    erfolgreich gemeldet und e2-21 sind davon abgeleitet und alle als de
+    markiert?" Genau das: zwei geprüft, der Rest mit demselben Befund
+    gemeldet. Der Knopf sagt es jetzt so.
+  */
+  DURCHLAUF.knopf.textContent = staffelVorn + (ang?.rest.length
+    ? `✓ E${ang.gemessen.join(' + E')} geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
+      `E${alsBereiche(ang.rest).join(', ')} ebenfalls ${ang.deutsch ? 'als deutsch' : 'ohne Deutsch'} gemeldet`
+    : `✓ ${DURCHLAUF.folgen.length} Folgen geprüft`)
+  DURCHLAUF.knopf.title =
+    (ang?.rest.length
+      ? 'Die Folgen dazwischen wurden nicht einzeln geöffnet, sondern mit dem Befund der beiden geprüften gemeldet. Die Notiz der Meldung vermerkt das.\n'
+      : '') +
+    'Alles gemeldet. Neue Folgen tauchen hier wieder auf.\nRechtsklick: Stand verwerfen und erneut prüfen.'
+  /* Abgeschaltet wäre auch der Rechtsklick tot — also nur still, nicht taub. */
+  DURCHLAUF.knopf.disabled = false
+  DURCHLAUF.knopf.classList.add('ak-fertig')
+}
+
+/** Blendet Grenz- und Nochmal-Schalter während eines Laufs aus (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufSchalterVerbergen() {
   /*
     **Während eines Laufs verschwindet der Schalter.**
 
@@ -4601,19 +4635,21 @@ function durchlaufKnopfZeigen() {
   */
   if (DURCHLAUF.grenzKnopf) DURCHLAUF.grenzKnopf.hidden = DURCHLAUF.laeuft
   if (DURCHLAUF.nochmalKnopf) DURCHLAUF.nochmalKnopf.hidden = DURCHLAUF.laeuft
+}
 
-  /*
-    **Uneinheitliche Randprobe: hier entscheidet ein Mensch.**
+/*
+  **Uneinheitliche Randprobe: hier entscheidet ein Mensch.**
 
-    Ist die erste Folge deutsch und die letzte nicht, liegt die Grenze
-    irgendwo dazwischen. Eine Annahme wäre hier eine Behauptung über bis zu
-    sechzig Folgen, gestützt auf zwei — genau das, was dieses Projekt sonst
-    an fremden Quellen bemängelt.
+  Ist die erste Folge deutsch und die letzte nicht, liegt die Grenze
+  irgendwo dazwischen. Eine Annahme wäre hier eine Behauptung über bis zu
+  sechzig Folgen, gestützt auf zwei — genau das, was dieses Projekt sonst
+  an fremden Quellen bemängelt.
 
-    Also wird gefragt: Bis zu welcher Folge ist es deutsch? Daniel prüft das
-    schneller von Hand, als jeder Durchlauf es könnte. Wer lieber messen will,
-    stellt auf „alle" und lässt laufen — beide Wege stehen offen.
-  */
+  Also wird gefragt: Bis zu welcher Folge ist es deutsch? Daniel prüft das
+  schneller von Hand, als jeder Durchlauf es könnte. Wer lieber messen will,
+  stellt auf „alle" und lässt laufen — beide Wege stehen offen.
+*/
+function durchlaufGrenzeZeigen() {
   if (DURCHLAUF.randOffen && !DURCHLAUF.laeuft) {
     /*
       `isConnected` statt eines bloßen Daseins-Tests: Eine Referenz auf ein
@@ -4675,6 +4711,11 @@ function durchlaufKnopfZeigen() {
     if (DURCHLAUF.grenzeMeldenKnopf) DURCHLAUF.grenzeMeldenKnopf.hidden = true
     DURCHLAUF.knopf?.classList.remove('ak-uneinheitlich')
   }
+}
+
+/** Beschriftung und Hinweis des Knopfes bei offenen Folgen (aus `durchlaufKnopfZeigen` herausgelöst). */
+function durchlaufOffenZeigen(offen, staffelVorn) {
+  /* Der Knopf nennt, was ein Klick wirklich tut — nicht, was insgesamt offen ist. */
   /* Die offenen Folgen selbst — für die Spanne im Knopftext. */
   let liste = durchlaufOffen()
   /**
@@ -4702,21 +4743,30 @@ function durchlaufKnopfZeigen() {
     war).
   */
   if (auftrag && !auftrag.length) {
-    /*
-      **Die ganze Staffel, mit Herkunft und Datum** (Daniel, 11.09.2026:
-      „extension box muss sagen was bereits für die staffel gemeldet wurde").
-      Die Zeilen kommen aus `zustandZeilen()`, derselben Funktion wie im Dialog.
-    */
-    const geladen = geladeneZustaende() ?? []
-    DURCHLAUF.knopf.textContent = `${staffelVorn}✓ E${alsBereiche(geladen.map((z) => z.n)).join(', ')} erledigt`
-    DURCHLAUF.knopf.title = [
-      ...zustandZeilen(geladen),
-      'Aus dieser Staffel steht nichts mehr auf der Prüfliste.',
-      '„↻ alle" prüft trotzdem jede Folge noch einmal.',
-    ].join('\n')
-    DURCHLAUF.knopf.classList.add('ak-fertig')
+    durchlaufStaffelErledigtZeigen(staffelVorn)
     return
   }
+  durchlaufOffenText(offen, staffelVorn, auftrag, liste)
+  durchlaufOffenTitel(offen, auftrag)
+}
+
+/*
+  **Die ganze Staffel, mit Herkunft und Datum** (Daniel, 11.09.2026:
+  „extension box muss sagen was bereits für die staffel gemeldet wurde").
+  Die Zeilen kommen aus `zustandZeilen()`, derselben Funktion wie im Dialog.
+*/
+function durchlaufStaffelErledigtZeigen(staffelVorn) {
+  const geladen = geladeneZustaende() ?? []
+  DURCHLAUF.knopf.textContent = `${staffelVorn}✓ E${alsBereiche(geladen.map((z) => z.n)).join(', ')} erledigt`
+  DURCHLAUF.knopf.title = [
+    ...zustandZeilen(geladen),
+    'Aus dieser Staffel steht nichts mehr auf der Prüfliste.',
+    '„↻ alle" prüft trotzdem jede Folge noch einmal.',
+  ].join('\n')
+  DURCHLAUF.knopf.classList.add('ak-fertig')
+}
+
+function durchlaufOffenText(offen, staffelVorn, auftrag, liste) {
   /*
     **Wo die Staffel mehrdeutig ist, sagt der Knopf es.**
 
@@ -4766,6 +4816,9 @@ function durchlaufKnopfZeigen() {
         `▶ E${liste[0]?.nummer ?? 1} + E${liste[liste.length - 1]?.nummer ?? offen} prüfen → gilt für ` +
         `E${alsBereiche(liste.map((f) => Number(f.nummer))).join(', ')}`
       : `▶ ${offen} ${offen === 1 ? 'Folge' : 'Folgen'} prüfen`)
+}
+
+function durchlaufOffenTitel(offen, auftrag) {
   const stand =
     offen === DURCHLAUF.folgen.length
       ? `${offen} Folgen sind bekannt. Jede wird kurz geöffnet; das landet in „Weiter ansehen".`

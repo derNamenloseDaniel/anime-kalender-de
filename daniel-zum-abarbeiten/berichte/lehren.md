@@ -1,0 +1,3 @@
+# Lehren
+
+- **30.11.2026 · Disc-Film in der Stream-Reihe (Suzume):** `artDerMeldung` prüfte `format === 'MOVIE'` vor „disc“; jede Film-Disc aus einer Meldung bekam `releaseType: 'movie'`, und `tageDerWoche` (`WeekView.tsx`) sortiert nach `releaseType`. Regel: Die Plattform entscheidet über die Sorte „Handel“, nie das Werkformat; Wächter `discTerminIstDisc` in `lib/invarianten.ts` bricht den Bau ab. Prüfketten-Lücke: alle Disc-Tests nutzten Serien oder handgesetzte `releaseType: 'disc'`, kein Test kombinierte Film und Disc; Prüfer-Vorgabe: bei jeder Sortier-/Typ-Ableitung die Kreuzung Format × Plattform als Fall verlangen.

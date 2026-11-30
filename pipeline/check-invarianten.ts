@@ -6,9 +6,11 @@ import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
-  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
+  DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
   terminKennungenEindeutig, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
 } from './lib/invarianten.ts'
+import { artDerMeldung } from './lib/meldungen.ts'
+import type { Vorschlag } from './lib/meldungen.ts'
 import { reihenVerweiseAufgeloest, synchroNichtHinterToggle, type SynchroQuellen } from './lib/invarianten-auslieferung.ts'
 import { geplantNichtDeutschHeute, ladeGeplantQuelle } from './lib/invarianten-geplant.ts'
 import { dubIdsNachAnisearch, dubsNachTitel } from './lib/anisearch-marke.ts'
@@ -30,6 +32,14 @@ const termin = (releaseSlug: string, episode: number | undefined, date: string):
 const titel = new Map<number, Title>([[1, { id: 1 } as unknown as Title]])
 
 console.log('\nInvarianten am Ergebnis:')
+{
+  // Suzume 30.11.2026: Film-Disc als releaseType movie stand in der Stream-Reihe
+  pruefe('Disc-Termin als movie wird gemeldet', discTerminIstDisc([release('auto-142770-disc', 1, 'disc', 'movie')], []).length === 1)
+  pruefe('Disc-Termin als disc geht durch', discTerminIstDisc([release('d', 1, 'disc', 'disc')], []).length === 0)
+  const film = { format: 'MOVIE' } as unknown as Title
+  pruefe('Film-Disc: artDerMeldung liefert disc, nicht movie', artDerMeldung({ category: 'disc' } as unknown as Vorschlag, 'disc', film) === 'disc')
+  pruefe('Kino-Film bleibt movie', artDerMeldung({ category: 'kino' } as unknown as Vorschlag, 'kino', film) === 'movie')
+}
 {
   // B-04: zwei Releases mit demselben Slug (Pokémon Reisen, TOGGO plus)
   pruefe('Slug doppelt wird gemeldet', slugsEindeutig([release('auto-112153-tv-toggo-plus'), release('auto-112153-tv-toggo-plus')]).length === 1)

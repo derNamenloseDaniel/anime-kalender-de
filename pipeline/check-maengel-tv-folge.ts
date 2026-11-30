@@ -45,7 +45,23 @@ pruefe('Termine: alle gezählt, kein Mangel', !tvSichtungOhneFolge([termin([send
 pruefe('Sendungen: eine ohne Nummer unter gezählten genügt (inner some)', tvSichtungOhneFolge([termin([sendung('A', 1), sendung(UNBEKANNT)])]))
 pruefe('Streaming-Termin ohne Nummer zählt nicht', !tvSichtungOhneFolge([{ platform: 'netflix', sendungen: [sendung('X')] } as unknown as Release]))
 
-// Verhalten der Regel (A2): zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
+// Einzelsendung unter dem Serientitel (30.11.2026, RTL-Film „Blade“ gegen Anime Blade): der Sendungstitel ist der Folgentitel, eine Nummer gibt es nicht.
+const EINZEL = 'Pokémon Horizonte: Die Serie'
+const einzel = (folge: string, titel = EINZEL, sender = 'Super RTL') => ({ ...programm(folge, sender), titel })
+const einzelMessung = (liste: WikiListen, ...sendungen: ReturnType<typeof einzel>[]) => titelMitSichtungOhneFolge([tvTermin('Super RTL')], sendungen, liste, titelMap)
+pruefe('Einzelsendung: Folgentitel gleich Sendungstitel, nicht in der Liste: kein Mangel', !einzelMessung(wiki, einzel(EINZEL)).has(ID))
+pruefe('Einzelsendung: Schreibvariante (Groß-/Kleinschreibung, Satzzeichen) gilt als gleich', !einzelMessung(wiki, einzel('POKÉMON Horizonte - die Serie')).has(ID))
+pruefe('Einzelsendung: zweite Sendung mit echtem unbekanntem Folgentitel zählt weiter', einzelMessung(wiki, einzel(EINZEL), einzel(UNBEKANNT)).has(ID))
+pruefe('Einzelsendung: nur ähnlicher Folgentitel („Pokémon Horizonte“) bleibt Mangel', einzelMessung(wiki, einzel('Pokémon Horizonte')).has(ID))
+const selbst: WikiListen = { [ID]: { seite: 'A', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }, { nr: 2, dt: EINZEL }] } }
+const selbstTermin = [tvTermin('Super RTL')]
+sendungenAnhaengen(selbstTermin, [einzel(EINZEL)], '0000-00-00', selbst)
+pruefe('Einzelsendung: Liste führt den Titel als Folge: Nummer 2 und Folgentitel bleiben', selbstTermin[0]!.sendungen?.[0]?.nr === 2 && selbstTermin[0]!.sendungen?.[0]?.folge === EINZEL)
+const einzelTermin = [tvTermin('Super RTL')]
+sendungenAnhaengen(einzelTermin, [einzel(EINZEL), einzel(UNBEKANNT)], '0000-00-00', wiki)
+pruefe('Einzelsendung: Folgentitel entfällt, der echte unbekannte bleibt', einzelTermin[0]!.sendungen?.filter((s) => s.folge === UNBEKANNT).length === 1 && einzelTermin[0]!.sendungen?.filter((s) => s.folge === undefined).length === 1)
+
+// Verhalten der Regel (A2):zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
 const regel = REGELN.filter((r) => r.art === 'tv-sichtung-ohne-folge')
 const titel = [{ id: ID }, { id: 1 }] as unknown as Title[]
 const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, releases: new Map() }) as unknown as Kontext

@@ -19,7 +19,7 @@
  *   gewinnt; er kennt die Folgennummern.
  */
 import type { Release, Title } from '../../shared/types.ts'
-import { TVDE_SENDER, type TvSendung } from '../fetch-tv-programm.ts'
+import { TVDE_SENDER, namensKern, type TvSendung } from '../fetch-tv-programm.ts'
 import type { WikiFolge } from './wikipedia-folgen.ts'
 import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
@@ -125,6 +125,9 @@ function sendungenJeTermin(
   return jeTermin
 }
 
+/** Folgentitel = Sendungstitel: eine Einzelsendung (RTL-Film „Blade“ unter dem Anime Blade, 07./14.11.2026), kein Folgentitel, den eine Liste führen müsste. */
+export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean => !!s.folge && namensKern(s.folge) === namensKern(s.titel)
+
 /**
  * Hängt jedem TV-Termin seine Sendungen ab gestern an — auch den von Hand gepflegten, denn die
  * Frage „läuft das gerade, bis wann?" beantwortet nur das Programm (22.09.2026).
@@ -158,10 +161,11 @@ export function sendungenAnhaengen(
           („Zou muss verteidigt werden!"), Ziel mit Titel, Sendezeit und Sender.
         */
         const url = s.kennung ? `https://tv.de/sendung/r/s,${s.kennung}/` : undefined
+        const folge = nr === undefined && istEinzelsendung(s) ? undefined : s.folge
         return {
           start: s.start.slice(0, 16),
           ende: s.ende.slice(0, 16),
-          ...(s.folge ? { folge: s.folge } : {}),
+          ...(folge ? { folge } : {}),
           ...(nr ? { nr } : {}),
           ...(url ? { url } : {}),
         }

@@ -931,13 +931,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:14 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "worker/src/bau-anstoss.ts:15 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "new Set(['queued', 'pending', 'waiting', 'requested'])",
         "ersetze": "new Set()",
-        "zeile": 14
+        "zeile": 15
       }
     ],
     "tests": [
@@ -945,13 +945,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 Anweisung → if (false)",
+    "name": "worker/src/bau-anstoss.ts:21 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "return !!d && d.plattform === 'primevideo' && typeof d.suchUrl === 'string' && d.suchUrl.length > 0",
         "ersetze": "{ if (false) return !!d && d.plattform === 'primevideo' && typeof d.suchUrl === 'string' && d.suchUrl.length > 0 }",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -959,13 +959,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 && → ||",
+    "name": "worker/src/bau-anstoss.ts:21 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "!!d && d.plattform === 'primevideo' && typeof d.suchUrl === 'string' && d.suchUrl.length > 0",
         "ersetze": "!!d && d.plattform === 'primevideo' && typeof d.suchUrl === 'string' || d.suchUrl.length > 0",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -973,13 +973,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 && → ||",
+    "name": "worker/src/bau-anstoss.ts:21 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "!!d && d.plattform === 'primevideo' && typeof d.suchUrl === 'string'",
         "ersetze": "!!d && d.plattform === 'primevideo' || typeof d.suchUrl === 'string'",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -987,13 +987,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 && → ||",
+    "name": "worker/src/bau-anstoss.ts:21 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "!!d && d.plattform === 'primevideo'",
         "ersetze": "!!d || d.plattform === 'primevideo'",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1001,13 +1001,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 === → !==",
+    "name": "worker/src/bau-anstoss.ts:21 === → !==",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "d.plattform === 'primevideo'",
         "ersetze": "d.plattform !== 'primevideo'",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1015,13 +1015,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 === → !==",
+    "name": "worker/src/bau-anstoss.ts:21 === → !==",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "typeof d.suchUrl === 'string'",
         "ersetze": "typeof d.suchUrl !== 'string'",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1029,13 +1029,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 > → >=",
+    "name": "worker/src/bau-anstoss.ts:21 > → >=",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "d.suchUrl.length > 0",
         "ersetze": "d.suchUrl.length >= 0",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1043,13 +1043,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 > → <=",
+    "name": "worker/src/bau-anstoss.ts:21 > → <=",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "d.suchUrl.length > 0",
         "ersetze": "d.suchUrl.length <= 0",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1057,13 +1057,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:20 Zahl 0 → 1",
+    "name": "worker/src/bau-anstoss.ts:21 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 20
+        "zeile": 21
       }
     ],
     "tests": [
@@ -1071,13 +1071,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:23 Anweisung → if (false)",
+    "name": "worker/src/bau-anstoss.ts:24 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "return Array.isArray(stapel) ? stapel.some(einzeln) : einzeln(daten)",
         "ersetze": "{ if (false) return Array.isArray(stapel) ? stapel.some(einzeln) : einzeln(daten) }",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -1085,13 +1085,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:23 ?: Zweige vertauscht",
+    "name": "worker/src/bau-anstoss.ts:24 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "Array.isArray(stapel) ? stapel.some(einzeln) : einzeln(daten)",
         "ersetze": "Array.isArray(stapel) ? einzeln(daten) : stapel.some(einzeln)",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -1099,13 +1099,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:23 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+    "name": "worker/src/bau-anstoss.ts:24 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "Array.isArray(stapel)",
         "ersetze": "Array.isArray()",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -1113,13 +1113,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:23 Parameter am Aufrufort entfernt stapel.some (1. von 1)",
+    "name": "worker/src/bau-anstoss.ts:24 Parameter am Aufrufort entfernt stapel.some (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "stapel.some(einzeln)",
         "ersetze": "stapel.some()",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -1127,13 +1127,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:23 Parameter am Aufrufort entfernt einzeln (1. von 1)",
+    "name": "worker/src/bau-anstoss.ts:24 Parameter am Aufrufort entfernt einzeln (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "einzeln(daten)",
         "ersetze": "einzeln()",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -1141,13 +1141,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:30 Parameter am Aufrufort entfernt letzteLaeufe(env, STANDARD_REPO, BAU).catch (1. von 1)",
+    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt letzteLaeufe(env, STANDARD_REPO, BAU).catch (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "letzteLaeufe(env, STANDARD_REPO, BAU).catch((e) => {\n    fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)\n    return null\n  })",
         "ersetze": "letzteLaeufe(env, STANDARD_REPO, BAU).catch()",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -1155,13 +1155,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:30 Argumente getauscht letzteLaeufe",
+    "name": "worker/src/bau-anstoss.ts:35 Argumente getauscht letzteLaeufe",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "letzteLaeufe(env, STANDARD_REPO, BAU)",
         "ersetze": "letzteLaeufe(STANDARD_REPO, env, BAU)",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -1169,13 +1169,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:30 Parameter am Aufrufort entfernt letzteLaeufe (1. von 3)",
+    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt letzteLaeufe (1. von 3)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "letzteLaeufe(env, STANDARD_REPO, BAU)",
         "ersetze": "letzteLaeufe(STANDARD_REPO, BAU)",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -1183,13 +1183,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:30 Parameter am Aufrufort entfernt letzteLaeufe (2. von 3)",
+    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt letzteLaeufe (2. von 3)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "letzteLaeufe(env, STANDARD_REPO, BAU)",
         "ersetze": "letzteLaeufe(env, BAU)",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -1197,13 +1197,13 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:30 Parameter am Aufrufort entfernt letzteLaeufe (3. von 3)",
+    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt letzteLaeufe (3. von 3)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "letzteLaeufe(env, STANDARD_REPO, BAU)",
         "ersetze": "letzteLaeufe(env, STANDARD_REPO)",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -1211,166 +1211,12 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:31 Aufruf entfernt",
+    "name": "worker/src/bau-anstoss.ts:36 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
         "ersetze": "void 0",
-        "zeile": 31
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:31 Argumente getauscht fehlerLog",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
-        "ersetze": "fehlerLog(e, '[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet')",
-        "zeile": 31
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:31 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
-        "ersetze": "fehlerLog(e)",
-        "zeile": 31
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:31 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
-        "ersetze": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet')",
-        "zeile": 31
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:32 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "return null",
-        "ersetze": "{ if (false) return null }",
-        "zeile": 32
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:34 Parameter am Aufrufort entfernt laeufe?.some (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "laeufe?.some((l) => WARTEND.has(String(l.status)))",
-        "ersetze": "laeufe?.some()",
-        "zeile": 34
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:34 Parameter am Aufrufort entfernt WARTEND.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "WARTEND.has(String(l.status))",
-        "ersetze": "WARTEND.has()",
-        "zeile": 34
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:34 Parameter am Aufrufort entfernt String (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "String(l.status)",
-        "ersetze": "String()",
-        "zeile": 34
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:35 Argumente getauscht fetch",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
-        "ersetze": "fetch({\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  }, `https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`)",
-        "zeile": 35
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt fetch (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
-        "ersetze": "fetch({\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
-        "zeile": 35
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:35 Parameter am Aufrufort entfernt fetch (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
-        "ersetze": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`)",
-        "zeile": 35
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:36 Objekt-Eigenschaft entfernt method",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "method: 'POST'",
-        "ersetze": "...{}",
         "zeile": 36
       }
     ],
@@ -1379,138 +1225,166 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:37 Objekt-Eigenschaft entfernt headers",
+    "name": "worker/src/bau-anstoss.ts:36 Argumente getauscht fehlerLog",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
+        "ersetze": "fehlerLog(e, '[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet')",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:36 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
+        "ersetze": "fehlerLog(e)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:36 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
+        "ersetze": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet')",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:37 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "return null",
+        "ersetze": "{ if (false) return null }",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:39 Parameter am Aufrufort entfernt laeufe?.some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "laeufe?.some((l) => WARTEND.has(String(l.status)))",
+        "ersetze": "laeufe?.some()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:39 Parameter am Aufrufort entfernt WARTEND.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "WARTEND.has(String(l.status))",
+        "ersetze": "WARTEND.has()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:39 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "String(l.status)",
+        "ersetze": "String()",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:40 Argumente getauscht fetch",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
+        "ersetze": "fetch({\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  }, `https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`)",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:40 Parameter am Aufrufort entfernt fetch (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
+        "ersetze": "fetch({\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:40 Parameter am Aufrufort entfernt fetch (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`, {\n    method: 'POST',\n    headers: KOPF(env),\n    body: JSON.stringify({ ref: 'main' }),\n  })",
+        "ersetze": "fetch(`https://api.github.com/repos/${STANDARD_REPO}/actions/workflows/${BAU}/dispatches`)",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:41 Objekt-Eigenschaft entfernt method",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "method: 'POST'",
+        "ersetze": "...{}",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:42 Objekt-Eigenschaft entfernt headers",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "headers: KOPF(env)",
         "ersetze": "...{}",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:37 Parameter am Aufrufort entfernt KOPF (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "KOPF(env)",
-        "ersetze": "KOPF()",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:38 Objekt-Eigenschaft entfernt body",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "body: JSON.stringify({ ref: 'main' })",
-        "ersetze": "...{}",
-        "zeile": 38
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:38 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "JSON.stringify({ ref: 'main' })",
-        "ersetze": "JSON.stringify()",
-        "zeile": 38
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:38 Objekt-Eigenschaft entfernt ref",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "ref: 'main'",
-        "ersetze": "...{}",
-        "zeile": 38
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:40 !== → ===",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "r.status !== 204",
-        "ersetze": "r.status === 204",
-        "zeile": 40
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:40 Zahl 204 → 0",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "204",
-        "ersetze": "0",
-        "zeile": 40
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:41 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "console.error(`[bau-anstoss] ${BAU}: HTTP ${r.status}`)",
-        "ersetze": "void 0",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:41 Parameter am Aufrufort entfernt console.error (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "console.error(`[bau-anstoss] ${BAU}: HTTP ${r.status}`)",
-        "ersetze": "console.error()",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:42 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "return 'abgelehnt'",
-        "ersetze": "{ if (false) return 'abgelehnt' }",
         "zeile": 42
       }
     ],
@@ -1519,13 +1393,139 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:44 Anweisung → if (false)",
+    "name": "worker/src/bau-anstoss.ts:42 Parameter am Aufrufort entfernt KOPF (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "KOPF(env)",
+        "ersetze": "KOPF()",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:43 Objekt-Eigenschaft entfernt body",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "body: JSON.stringify({ ref: 'main' })",
+        "ersetze": "...{}",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:43 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "JSON.stringify({ ref: 'main' })",
+        "ersetze": "JSON.stringify()",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:43 Objekt-Eigenschaft entfernt ref",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "ref: 'main'",
+        "ersetze": "...{}",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:45 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "r.status !== 204",
+        "ersetze": "r.status === 204",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:45 Zahl 204 → 0",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "204",
+        "ersetze": "0",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:46 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "console.error(`[bau-anstoss] ${BAU}: HTTP ${r.status}`)",
+        "ersetze": "void 0",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:46 Parameter am Aufrufort entfernt console.error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "console.error(`[bau-anstoss] ${BAU}: HTTP ${r.status}`)",
+        "ersetze": "console.error()",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:47 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/bau-anstoss.ts",
+        "suche": "return 'abgelehnt'",
+        "ersetze": "{ if (false) return 'abgelehnt' }",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-bau-anstoss.test.ts"
+    ]
+  },
+  {
+    "name": "worker/src/bau-anstoss.ts:49 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "worker/src/bau-anstoss.ts",
         "suche": "return 'gestartet'",
         "ersetze": "{ if (false) return 'gestartet' }",
-        "zeile": 44
+        "zeile": 49
       }
     ],
     "tests": [

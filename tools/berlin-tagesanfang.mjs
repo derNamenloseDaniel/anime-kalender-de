@@ -2,6 +2,8 @@
  * Druckt den heutigen Tagesanfang in Europe/Berlin als ISO-Zeit mit Offset (`2026-11-30T00:00:00+01:00`), für `created:>=` der GitHub-Suche.
  * Mit Node statt `TZ=Europe/Berlin date`: Git Bash unter Windows hat keine zoneinfo und lieferte still UTC.
  */
+import { pathToFileURL } from 'node:url'
+
 export function berlinTagesanfang(jetzt = new Date()) {
   const teil = (opt) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', ...opt }).format(jetzt)
   const tag = teil({ year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -12,4 +14,4 @@ export function berlinTagesanfang(jetzt = new Date()) {
   return `${tag}T00:00:00${offset}`
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) console.log(berlinTagesanfang())
+if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(berlinTagesanfang())

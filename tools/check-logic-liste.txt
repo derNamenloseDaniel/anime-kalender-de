@@ -98,6 +98,7 @@ pipeline/check-anisearch-reihen-rein.ts
 pipeline/check-anisearch-reihen.ts
 pipeline/check-anisearch-rohleser.ts
 pipeline/check-anisearch-spalte.ts
+pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-anisearch-warteschlange.ts

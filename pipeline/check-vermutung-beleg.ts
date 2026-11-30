@@ -82,9 +82,9 @@ console.log('\nHandbelege (Handdatei):')
 {
   const eintraege = ladeKatalogBelegEintraege()
   pruefe('Handdatei ohne Strukturfehler', katalogBelegFehler(eintraege).length === 0, katalogBelegFehler(eintraege))
-  const fool = eintraege.find((e) => e.slug === 'auto-10021751-netflix')
+  const fool = eintraege.find((e) => e.slug === 'fool-night-netflix')
   pruefe('Fool Night steht als beobachtet mit Tag und letzter Folge', fool?.art === 'beobachtet' && fool.gesehenAm === START && fool.bisFolge === 12, fool)
-  pruefe('mit Tag und Folge wirkt der Beleg über die zentrale Regel, nicht als Behauptung', !katalogBelege(eintraege).has('auto-10021751-netflix') && katalogBeobachtungen(eintraege).get('auto-10021751-netflix')?.[0]?.folge === 12)
+  pruefe('mit Tag und Folge wirkt der Beleg über die zentrale Regel, nicht als Behauptung', !katalogBelege(eintraege).has('fool-night-netflix') && katalogBeobachtungen(eintraege).get('fool-night-netflix')?.[0]?.folge === 12)
 }
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-11-30T14:01:41.555Z",
+  "scrapedAt": "2026-11-30T15:01:52.499Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 6,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -59,6 +59,23 @@
         {
           "month": "2026-12",
           "context": "und wird demnächst auch über Vodafone angeboten. Wir fassen zusammen. Ab Dezember 2026 Wie sich der offiziellen Website von AKIBA ANIME entn"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix kündigt vier Anime-Neuzugänge für nächsten Monat an",
+      "articleUrl": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+      "publishedAt": "2026-11-30",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "month": "2026-12",
+          "context": "r »Rebuild of Evangelion«-Reihe. Wir fassen zusammen. Vier neue Filme im Dezember 2026 Bei den Neuzugängen handelt es sich um »Evangelion: 1"
         }
       ],
       "dub": "unklar",

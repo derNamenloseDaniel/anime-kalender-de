@@ -42,7 +42,7 @@ export function stosseAn(ghFn, repo, pause = () => {}) {
 }
 
 function gh(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', windowsHide: true })
+  return execFileSync('gh', args, { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
 }
 
 /** null, wenn der Vergleich scheitert (Stand nicht mehr auffindbar, API-Fehler). */

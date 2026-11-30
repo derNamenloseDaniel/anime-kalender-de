@@ -152,6 +152,8 @@ export default [
         akNetflixListeFuerSeite: 'readonly',
         akNetflixListeAblegen: 'readonly',
         akNetflixStandAusSpuren: 'readonly',
+        akNetflixRandMeldung: 'readonly',
+        akNetflixRandVerbuchen: 'readonly',
         akNetflixStaffelNr: 'readonly',
         akNetflixStaffelEintraege: 'readonly',
         akNetflixRohStaffel: 'readonly',

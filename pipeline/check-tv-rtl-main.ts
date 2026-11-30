@@ -51,7 +51,8 @@ function health(): { lastError?: string } | undefined {
 
 const log = console.log
 const warnung = console.warn
-console.log = () => {}
+const ausgabe: string[] = []
+console.log = (...teile: unknown[]) => void ausgabe.push(teile.join(' '))
 console.warn = () => {}
 
 zustand()
@@ -66,6 +67,15 @@ await main(gutLauf.abruf, async () => {})
 const gutExit = process.exitCode
 const gutHealth = health()
 
+/* Bestand von vor der Dekodierung: zwei maskierte und eine saubere Sendung (die Seite liefert sie nicht mehr), der Lauf schreibt sie dekodiert zurück. */
+const eintrag = (folge: string) => ({ titleId: 900041, titel: 'Pokémon Reisen: Die Serie', folge, sender: 'TOGGO plus', start: `${todayIso()}T21:15:00+01:00`, ende: `${todayIso()}T21:40:00+01:00`, gesehenAm: todayIso() })
+writeFileSync(
+  join(ordner, 'tv-programm.json'),
+  JSON.stringify({ tvdeGeholtAm: todayIso(), sendungen: { k1: eintrag('Spitzen \\u002F Laschok'), k2: eintrag('Caf\\u00e9 Pi\\u00f1ata'), k3: eintrag('Familienzuwachs!') } }),
+)
+await main(lauf(gut).abruf, async () => {})
+const geschrieben = JSON.parse(readFileSync(join(ordner, 'tv-programm.json'), 'utf8')).sendungen as Record<string, { folge: string }>
+
 console.log = log
 console.warn = warnung
 process.exitCode = 0
@@ -76,6 +86,10 @@ pruefe('leer: Exit 1', leerExit === 1)
 pruefe('leer: Health nennt „keine Sendung gelesen“', leerHealth?.lastError?.startsWith('keine Sendung gelesen (HTTP 200') === true)
 pruefe('gut: ein Abruf, Exit 0', gutLauf.aufrufe().length === 1 && gutExit === 0)
 pruefe('gut: keine Fehlermeldung in der Health', gutHealth !== undefined && gutHealth.lastError === undefined)
+pruefe('Bestand: maskierte Folge im geschriebenen Bestand dekodiert', geschrieben.k1?.folge === 'Spitzen / Laschok')
+pruefe('Bestand: zweite maskierte Folge (\\u00-Zeichen) dekodiert', geschrieben.k2?.folge === 'Café Piñata')
+pruefe('Bestand: das Log nennt die Zahl der dekodierten Sendungen (2)', ausgabe.includes('[pipeline] 2 maskiert gespeicherte Sendungen dekodiert.'))
+pruefe('Bestand: saubere Folge bleibt', geschrieben.k3?.folge === 'Familienzuwachs!')
 
 if (fehler) process.exit(1)
-console.log('check-tv-rtl-main: 5 Zusicherungen ok')
+console.log('check-tv-rtl-main: 9 Zusicherungen ok')

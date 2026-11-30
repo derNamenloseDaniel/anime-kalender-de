@@ -7,6 +7,7 @@
  */
 const { readFileSync } = require('node:fs')
 const quelle = readFileSync(__dirname + '/melder.js', 'utf8')
+const randModul = readFileSync(__dirname + '/netflix-rand-meldung.js', 'utf8')
 
 // Die beiden Prüffunktionen aus der Quelle holen statt sie nachzubauen.
 let code = ''
@@ -277,7 +278,7 @@ pruefe('ohne Vermerke ist nichts erledigt',
 }
 for (const name of ['durchlaufMelden', 'randMelden']) {
   const von = quelle.indexOf('async function ' + name)
-  const block = quelle.slice(von, quelle.indexOf('\n}\n', von))
+  const block = quelle.slice(von, quelle.indexOf('\n}\n', von)) + (name === 'randMelden' ? randModul : '')
   /*
     Seit dem 11.09.2026 nicht mehr `f.staffel` — das war die Ladereihenfolge des
     Lesers, und Haikyu!! Staffel 3 ging damit als S2 raus. Jede Folge bekommt

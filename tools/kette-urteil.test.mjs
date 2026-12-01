@@ -4,7 +4,9 @@
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { resolve } from 'node:path'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { ABBRUCH_FRIST_MS, abbruchZiel, abgebrochenBeenden, kettenLauf, kettenUrteil, laufAbbrechen } from './kette-urteil.mjs'
 
 const liste = (...r) => Object.fromEntries(r.map((result, i) => [`job${i}`, { result }]))
@@ -105,10 +107,32 @@ assert.equal(gewartet, 1)
 assert.ok(zeilen.includes('kette-urteil: abgebrochen'))
 assert.ok(zeilen.includes('job1: cancelled'))
 calls.length = 0
-assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo' }, () => {}, nurAufruf, warte), 0)
-assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success', 'failure')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo' }, () => {}, nurAufruf, warte), 1)
-assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success', 'cancelled')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo' }, () => {}, nurAufruf, warte), 1)
+const torAbrufe = []
+const nieLesen = (args) => {
+  torAbrufe.push(args)
+  throw new Error('kein Abruf erwartet')
+}
+assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo', GITHUB_BASE_REF: 'zug' }, () => {}, nurAufruf, warte, nieLesen), 0)
+assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success', 'failure')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo', GITHUB_BASE_REF: 'main' }, () => {}, nurAufruf, warte, nieLesen), 1)
+assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('success', 'cancelled')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo', GITHUB_BASE_REF: 'main' }, () => {}, nurAufruf, warte, nieLesen), 1)
 assert.deepEqual(calls, [], 'grün, rot und Mix brechen den Lauf nie ab')
+assert.deepEqual(torAbrufe, [], 'Basis zug, rot und Mix fragen das Tor nichts ab')
+
+// Ausnahme-Tor (01.12.2026): grüne Kette mit Basis main und gelegtem Schalter ist ohne Label rot, mit Label grün
+{
+  const werk = mkdtempSync(join(tmpdir(), 'kette-tor-'))
+  const ereignis = join(werk, 'ereignis.json')
+  writeFileSync(ereignis, JSON.stringify({ pull_request: { number: 900010, user: { login: 'mensch' }, head: { repo: { full_name: 'eigner/repo' } } } }))
+  const lesenMit = (labels) => (args) => (args[1].includes('/contents/') ? Buffer.from('{"aktiv":true}').toString('base64') : JSON.stringify(labels))
+  const env = { NEEDS: JSON.stringify(liste('success', 'success')), GITHUB_RUN_ID: '4711', GITHUB_REPOSITORY: 'eigner/repo', GITHUB_BASE_REF: 'main', GITHUB_HEAD_REF: 'fix/x', GITHUB_EVENT_PATH: ereignis }
+  const torZeilen = []
+  assert.equal(await kettenLauf(env, (z) => torZeilen.push(z), nurAufruf, warte, lesenMit(['bug'])), 1, 'Basis main ohne Label: rot')
+  assert.ok(torZeilen.includes('kette-urteil: gruen'))
+  assert.ok(torZeilen.some((z) => /^zug-tor: rot – Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen/.test(z)), torZeilen)
+  assert.equal(await kettenLauf(env, () => {}, nurAufruf, warte, lesenMit(['ausnahme'])), 0, 'Basis main mit Label ausnahme: grün')
+  assert.deepEqual(calls, [], 'das Tor bricht den Lauf nie ab')
+  rmSync(werk, { recursive: true, force: true })
+}
 assert.equal(gewartet, 1)
 assert.equal(ABBRUCH_FRIST_MS, 120_000)
 assert.equal(abbruchZiel({ GITHUB_REPOSITORY: 'eigner/repo', GITHUB_RUN_ID: '4711' }), ZIEL)
@@ -119,10 +143,11 @@ assert.equal(await kettenLauf({ NEEDS: JSON.stringify(liste('cancelled')), GITHU
 assert.deepEqual(calls, [], 'ohne Repo kein Aufruf')
 
 const SKRIPT = resolve(import.meta.dirname, 'kette-urteil.mjs')
-function lauf(needs) {
-  const env = { ...process.env }
+function lauf(needs, basis = 'zug') {
+  const env = { ...process.env, GITHUB_BASE_REF: basis }
   delete env.GITHUB_RUN_ID
   delete env.NEEDS
+  delete env.GITHUB_EVENT_PATH
   if (needs !== undefined) env.NEEDS = JSON.stringify(needs)
   const r = spawnSync(process.execPath, [SKRIPT], { env, encoding: 'utf8', windowsHide: true })
   return { code: r.status, aus: r.stdout }
@@ -140,6 +165,11 @@ assert.equal(rot.code, 1)
 assert.match(rot.aus, /^kette-urteil: rot$/m)
 assert.equal(lauf(liste('success', 'cancelled')).code, 1)
 assert.equal(lauf(undefined).code, 1, 'ohne NEEDS rot')
+// Prozess: grüne Kette mit Basis main ohne Ereignisdatei bleibt rot (Tor scheitert geschlossen, kein Abruf)
+const ohneEreignis = lauf(liste('success', 'success'), 'main')
+assert.equal(ohneEreignis.code, 1)
+assert.match(ohneEreignis.aus, /^kette-urteil: gruen$/m)
+assert.match(ohneEreignis.aus, /^zug-tor: rot – nicht lesbar: Ereignis: /m)
 
 // Prozess mit Nur-Mod-Eingabe: Exit 0 nur mit grünem Schnellweg
 const nurModGruen = lauf(jobs('1', UEB))

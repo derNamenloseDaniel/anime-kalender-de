@@ -46,7 +46,6 @@
   "leinwand-escape.json": 2,
   "mutationsprobe-workflow.json": 10,
   "nacht-merger-anstossen.json": 10,
-  "nacht-merger.json": 86,
   "nein-nachmessung.json": 24,
   "netflix-404-belegt.json": 24,
   "netflix-tonspur.json": 44,
@@ -83,7 +82,5 @@
   "workflow-ohne-pakete.json": 19,
   "workflows-beleg.json": 69,
   "zug-fahrt.json": 41,
-  "zug-push.json": 22,
-  "zug-schalter.json": 11,
   "zug.json": 127
 }

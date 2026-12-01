@@ -1,7 +1,7 @@
 /**
  * Favoriten-Rand als gerenderte Kachel (Daniel, 17.10.2026): Woche, Monats-Cover, Tagesliste und Punkt am Handy, je mit Favorit,
  * Finale, beidem, Start+Favorit, Katalog+Favorit und (Woche) Kino-Saal+Favorit. Gerendert wird mit `renderToStaticMarkup`; geprüft
- * werden die Klassen am Cover. Lehre: Im Stylesheet schlug `ring-ak-marke/10` (Saal) die später gesetzte Klasse `ring-ak-favorit-rand`,
+ * werden die Klassen am Cover. Lehre: Im Stylesheet schlug `ring-white/10` (Saal) die später gesetzte Klasse `ring-ak-favorit-rand`,
  * der Kino-Favorit blieb ohne Gold — ein Quelltext-Test sah das nicht. Deshalb gilt je Kachel die Regel „genau eine Ringbreite,
  * genau eine Ringfarbe": zwei Klassen derselben Eigenschaft entscheidet sonst die Reihenfolge im gebauten CSS.
  * Läuft in `check:logic`.

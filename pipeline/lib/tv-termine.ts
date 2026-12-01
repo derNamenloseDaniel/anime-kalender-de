@@ -125,8 +125,29 @@ function sendungenJeTermin(
   return jeTermin
 }
 
-/** Folgentitel = Sendungstitel: eine Einzelsendung (RTL-Film „Blade“ unter dem Anime Blade, 07./14.11.2026), kein Folgentitel, den eine Liste führen müsste. */
+/** Folgentitel = Sendungstitel: eine Einzelsendung (RTL-Film „Blade“ unter dem Anime Blade, 07./14.11.2026). */
 export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean => !!s.folge && namensKern(s.folge) === namensKern(s.titel)
+
+/** Formate einer Serie: eine Einzelsendung ist dort kein Termin einer Folge. Filme, Specials und unbekanntes Format bleiben wie bisher zugeordnet. */
+const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
+
+/**
+ * Eine Einzelsendung (Sendungstitel = Folgentitel, in keiner Liste als Folge geführt) gehört keinem Serientitel: „Folge 1 auf RTL“ wäre erfunden.
+ * Sie wird verschoben, nicht gelöscht: der Eintrag bleibt in `data/tv-programm.json`, der Bau zählt und meldet sie.
+ */
+export function einzelsendungenBeiSerien(sendungen: TvSendung[], titles: Map<number, Title>, wiki: WikiListen): { behalten: TvSendung[]; verschoben: TvSendung[] } {
+  const behalten: TvSendung[] = []
+  const verschoben: TvSendung[] = []
+  for (const s of sendungen) {
+    const eigene = wiki[String(s.titleId)]
+    const nummern = eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined
+    const serie = SERIEN_FORMATE.has(titles.get(s.titleId)?.format ?? '')
+    const einzel = serie && istEinzelsendung(s) && nummerFuer(nummern, s.folge!) === undefined
+    const ziel = einzel ? verschoben : behalten
+    ziel.push(s)
+  }
+  return { behalten, verschoben }
+}
 
 /**
  * Hängt jedem TV-Termin seine Sendungen ab gestern an — auch den von Hand gepflegten, denn die
@@ -161,11 +182,10 @@ export function sendungenAnhaengen(
           („Zou muss verteidigt werden!"), Ziel mit Titel, Sendezeit und Sender.
         */
         const url = s.kennung ? `https://tv.de/sendung/r/s,${s.kennung}/` : undefined
-        const folge = nr === undefined && istEinzelsendung(s) ? undefined : s.folge
         return {
           start: s.start.slice(0, 16),
           ende: s.ende.slice(0, 16),
-          ...(folge ? { folge } : {}),
+          ...(s.folge ? { folge: s.folge } : {}),
           ...(nr ? { nr } : {}),
           ...(url ? { url } : {}),
         }
@@ -452,7 +472,9 @@ export function releasesAusTvProgramm(
   vorhanden: Release[],
   wiki: WikiListen = {},
 ): Release[] {
-  sendungen = sendungNeuZuordnen(sendungen, titles, wiki)
+  const { behalten, verschoben } = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki)
+  if (verschoben.length) warn(`${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`)
+  sendungen = behalten
   const belegt = handStart(vorhanden)
   const gruppen = gruppiereSendungen(sendungen, titles, belegt)
   const aus: Release[] = []

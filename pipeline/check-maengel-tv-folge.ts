@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { einzelsendungenBeiSerien, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -45,23 +45,33 @@ pruefe('Termine: alle gezählt, kein Mangel', !tvSichtungOhneFolge([termin([send
 pruefe('Sendungen: eine ohne Nummer unter gezählten genügt (inner some)', tvSichtungOhneFolge([termin([sendung('A', 1), sendung(UNBEKANNT)])]))
 pruefe('Streaming-Termin ohne Nummer zählt nicht', !tvSichtungOhneFolge([{ platform: 'netflix', sendungen: [sendung('X')] } as unknown as Release]))
 
-// Einzelsendung unter dem Serientitel (30.11.2026, RTL-Film „Blade“ gegen Anime Blade): der Sendungstitel ist der Folgentitel, eine Nummer gibt es nicht.
-const EINZEL = 'Pokémon Horizonte: Die Serie'
-const einzel = (folge: string, titel = EINZEL, sender = 'Super RTL') => ({ ...programm(folge, sender), titel })
-const einzelMessung = (liste: WikiListen, ...sendungen: ReturnType<typeof einzel>[]) => titelMitSichtungOhneFolge([tvTermin('Super RTL')], sendungen, liste, titelMap)
-pruefe('Einzelsendung: Folgentitel gleich Sendungstitel, nicht in der Liste: kein Mangel', !einzelMessung(wiki, einzel(EINZEL)).has(ID))
-pruefe('Einzelsendung: Schreibvariante (Groß-/Kleinschreibung, Satzzeichen) gilt als gleich', !einzelMessung(wiki, einzel('POKÉMON Horizonte - die Serie')).has(ID))
-pruefe('Einzelsendung: zweite Sendung mit echtem unbekanntem Folgentitel zählt weiter', einzelMessung(wiki, einzel(EINZEL), einzel(UNBEKANNT)).has(ID))
-pruefe('Einzelsendung: nur ähnlicher Folgentitel („Pokémon Horizonte“) bleibt Mangel', einzelMessung(wiki, einzel('Pokémon Horizonte')).has(ID))
-const selbst: WikiListen = { [ID]: { seite: 'A', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }, { nr: 2, dt: EINZEL }] } }
-const selbstTermin = [tvTermin('Super RTL')]
-sendungenAnhaengen(selbstTermin, [einzel(EINZEL)], '0000-00-00', selbst)
-pruefe('Einzelsendung: Liste führt den Titel als Folge: Nummer 2 und Folgentitel bleiben', selbstTermin[0]!.sendungen?.[0]?.nr === 2 && selbstTermin[0]!.sendungen?.[0]?.folge === EINZEL)
-const einzelTermin = [tvTermin('Super RTL')]
-sendungenAnhaengen(einzelTermin, [einzel(EINZEL), einzel(UNBEKANNT)], '0000-00-00', wiki)
-pruefe('Einzelsendung: Folgentitel entfällt, der echte unbekannte bleibt', einzelTermin[0]!.sendungen?.filter((s) => s.folge === UNBEKANNT).length === 1 && einzelTermin[0]!.sendungen?.filter((s) => s.folge === undefined).length === 1)
+// Einzelsendung unter einem Serientitel (30.11.2026, RTL-Film „Blade“ gegen Anime Blade 6920): kein Termin „Folge 1“, aber verschoben, nicht gelöscht.
+const [S1, S2, F1, F2, S3, SPEC] = [900021, 900022, 900023, 900024, 900025, 900026]
+const fmt = (id: number, format: string | undefined, titleDe: string) => [id, { id, franchiseId: id, format, titleDe }] as unknown as [number, Title]
+const einzelTitel = new Map([fmt(S1, 'TV', 'Die Sendung Eins'), fmt(S2, 'ONA', 'Die Sendung Zwei'), fmt(F1, 'MOVIE', 'Der Film Eins'), fmt(F2, 'MOVIE', 'Der Film Zwei'), fmt(S3, 'TV', 'Die Reihe Drei'), fmt(SPEC, 'SPECIAL', 'Das Special Eins')])
+const einSend = (titleId: number, titel: string, folge: string | undefined, tag = '07') => ({ titleId, titel, ...(folge ? { folge } : {}), sender: 'RTL', start: `2026-11-${tag}T23:10:00+01:00`, ende: `2026-11-${tag}T01:20:00+01:00`, gesehenAm: `2026-11-${tag}` })
+const einListe: WikiListen = { [S3]: { seite: 'A', folgen: [{ nr: 1, dt: 'Die Reihe Drei' }, { nr: 2, dt: 'Etwas ganz anderes hier' }] } }
+const einProgramm = [
+  einSend(S1, 'Die Sendung Eins', 'Die Sendung Eins'),
+  einSend(S1, 'Die Sendung Eins', 'Die Sendung Eins', '14'),
+  einSend(S2, 'Die Sendung Zwei', 'die sendung zwei!'),
+  einSend(F1, 'Der Film Eins', 'Der Film Eins'),
+  einSend(F2, 'Der Film Zwei', 'Der Film Zwei'),
+  einSend(S3, 'Die Reihe Drei', 'Die Reihe Drei'),
+  einSend(SPEC, 'Das Special Eins', 'Das Special Eins'),
+  einSend(S3, 'Die Reihe Drei', 'Etwas ganz anderes hier', '09'),
+]
+const geteilt = einzelsendungenBeiSerien(einProgramm, einzelTitel, einListe)
+pruefe('Einzelsendung: Serien (TV, ONA, auch Schreibvariante, zwei Tage) werden verschoben: 3 von 8', geteilt.verschoben.length === 3 && geteilt.verschoben.every((s) => s.titleId === S1 || s.titleId === S2))
+pruefe('Einzelsendung: Filme, Special, nummerierte Serienfolgen bleiben: 5 von 8', geteilt.behalten.length === 5 && geteilt.verschoben.length + geteilt.behalten.length === einProgramm.length)
+const ausEinzel = releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe).map((r) => r.titleId).sort()
+pruefe('Einzelsendung: Termine nur für Filme, Special und die Reihe mit Nummer (kein „Folge 1“ für S1, S2)', ausEinzel.join() === [F1, F2, S3, SPEC].join())
+pruefe('Einzelsendung: Serie mit Folgentitel aus der Liste (S3 Folge 1) hat ihren Termin', ausEinzel.includes(S3))
+pruefe('Einzelsendung: Serie mit echtem anderem Folgentitel bleibt zugeordnet (zwei Serien)', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', 'Ein ganz anderer Titel'), einSend(S2, 'Die Sendung Zwei', 'Noch ein Titel')], einzelTitel, {}).behalten.length === 2)
+pruefe('Einzelsendung: ohne Folgentitel (nur Sendungstitel) bleibt die Sendung bei einer Serie', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', undefined)], einzelTitel, {}).behalten.length === 1)
+pruefe('Einzelsendung: unbekanntes Format bleibt zugeordnet', einzelsendungenBeiSerien([einSend(77, 'Cartoon Sieben', 'Cartoon Sieben')], new Map([fmt(77, undefined, 'Cartoon Sieben')]), {}).behalten.length === 1)
 
-// Verhalten der Regel (A2): zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
+// Verhalten der Regel (A2):zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
 const regel = REGELN.filter((r) => r.art === 'tv-sichtung-ohne-folge')
 const titel = [{ id: ID }, { id: 1 }] as unknown as Title[]
 const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, releases: new Map() }) as unknown as Kontext

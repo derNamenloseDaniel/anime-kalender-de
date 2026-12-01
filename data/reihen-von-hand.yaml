@@ -70,6 +70,13 @@
 - ids: [102427, 114448]
   grund: 'Saint Seiya: Knights of the Zodiac Teil 1 (Folgen 1–6) und Teil 2 (Folgen 7–12) sind eine Netflix-Serie (80186926); AniList: Teil 2 hat PREQUEL Teil 1'
 
+# Staffel 2 von Sonic X (129610) und Cat's Eye (146310) stehen im Hauptbestand, ihre Staffel 1 (1816, 2043) trägt dort je eine eigene Reihe. AniList verbindet beide Paare
+# (abgefragt 01.12.2026: 1816 SEQUEL 129610, 2043 SEQUEL 146310); TMDB führt je Paar eine Serie mit mehreren Staffeln (tv/10926, tv/34114 in `tmdb-von-hand.yaml`).
+- ids: [1816, 129610]
+  grund: 'Sonic X Staffel 1 (52 Folgen, 2003) und Season 2 / Metarex Saga (26 Folgen, 2005): AniList SEQUEL/PREQUEL; eine TMDB-Serie (tv/10926)'
+- ids: [2043, 146310]
+  grund: 'Cat''s Eye (36 Folgen, 1983) und 2nd Season (37 Folgen, 1984): AniList SEQUEL/PREQUEL; eine TMDB-Serie (tv/34114)'
+
 # Marvel Anime 2010/11: vier Serien mit je eigener Handlung (12 Folgen), bei aniSearch nur „Gemeinsames Universum".
 - getrennt: [6875, 6919, 6918, 6920]
   grund: 'Iron Man, X-Men, Wolverine und Blade sind eigene Serien; das Marvel-Universum ist kein Reihenbeleg'

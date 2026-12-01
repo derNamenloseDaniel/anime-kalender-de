@@ -43,6 +43,7 @@ import { digestStand, mitPlatzpruefung, wochenAboFaellig } from './newsletter-ka
 import { handleBeleg } from './beleg.ts'
 import { handleStand } from './stand.ts'
 import { loescheAbgelaufenes } from './loeschfristen.ts'
+import { frischeWache } from './frische-wache.ts'
 import { starteFaelligeLaeufe, starteSchnelleLaeufe } from './wecker.ts'
 import { cors, json } from './antwort.ts'
 import { handleSubscribe, imRahmen, handleRestore, handleSync, handleRhythmus, handleRestoreConfirm, handleConfirm, handleFavoritesGet, handleFavorites, handlePrefsGet, handlePrefsPost, handleUnsubscribeByPref, handleUnsubscribe, handleFeedToken } from './abo-routen.ts'
@@ -714,6 +715,7 @@ export default {
     const termine = einmal(quelle.termine) // eine Ladung für Push und Messer
     if (event.cron === PUSH_CRON) return ctx.waitUntil(Promise.all([starteSchnelleLaeufe(env, now).catch((e) => fehlerLog('[wecker]', e)), pushSchnellMitLog(env, now, termine), ausbleibenMitLog(env, now, termine)]))
     ctx.waitUntil(sichereSchnellmessung(env.SCHNELLMESSER).catch((e) => fehlerLog('[schnell]', e))); ctx.waitUntil(loescheAbgelaufenes(env, now)) // Löschfristen der Datenschutzerklärung
+    ctx.waitUntil(frischeWache(env, now).catch((e) => fehlerLog('[frische]', e))) // Digest- und 5-Minuten-Trigger kehren oben zurück: nur der Stunden-Cron prüft
     ctx.waitUntil(starteFaelligeLaeufe(env, now).catch((e) => fehlerLog('[wecker]', e))) // Newsletter und Überwachung laufen getrennt, fällt eines aus, laufen die anderen weiter
     // Welches Land bekommt ein Cron-Lauf? Entscheidet, ob sich die Erneuerung des Crunchyroll-Zugangs ohne Daniels Rechner automatisieren lässt.
     ctx.waitUntil(

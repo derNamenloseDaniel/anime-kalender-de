@@ -73,7 +73,7 @@ pruefe('unter sechs Folgen: nichts', direkt(serie({ episodes: 5 }), staffel(1, 5
 pruefe('genau sechs Folgen (Grenze): Titel', direkt(serie({ episodes: 6 }), staffel(1, 6, '1984-12-13'))?.size === 6)
 pruefe('nur die gefragten Nummern kommen (1 bis 6 von 8)', direkt(serie(), fs8, undefined, 'Beispielreihe', [1, 2, 3, 4, 5, 6])?.size === 6)
 pruefe('nur Platzhalter („Folge N“) bei TMDB: nichts', direkt(serie(), staffel(1, 8, '1984-12-13', (i) => `Folge ${i}`)) === undefined)
-pruefe('TMDB-Titel gleich dem englischen: nichts', direkt(serie(), fs8.map((f) => ({ ...f, titel: f.en }))) === undefined)
+pruefe('TMDB-Titel gleich dem englischen: nichts', direkt(serie(), fs8.map((f) => ({ ...f, titel: f.en as string }))) === undefined)
 pruefe('ein einzelner Titel ohne Übersetzung bleibt ohne Titel, die übrigen kommen', direkt(serie(), fs8.map((f) => (f.e === 3 ? { ...f, titel: f.en as string } : f)))?.size === 7)
 
 console.log('\nGegenprobe der Nummern')

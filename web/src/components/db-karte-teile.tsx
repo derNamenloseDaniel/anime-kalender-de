@@ -10,7 +10,7 @@ import { TrefferName, FundstellenZeichen } from './Suchtreffer.tsx'
 import { anzeigeName } from '@shared/titles.ts'
 import { type RelevanzArt } from '../lib/db-relevanz.ts'
 
-const KNOPF_GRUND = 'flex flex-col items-center rounded-full bg-[rgba(13,15,20,.72)] p-0.5 text-[#f2f1ee]'
+const KNOPF_GRUND = 'flex flex-col items-center rounded-full bg-[rgba(13,15,20,.72)] p-0.5 text-ak-text ak-immer-dunkel'
 const ERST_BEIM_ZEIGEN = 'transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0'
 
 export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, gruppe, ab, staffel, platform }: {
@@ -28,7 +28,7 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, g
   return (
     <>
       <span className="flex items-start gap-0.5">
-        <span className="line-clamp-2 text-[13px] font-medium leading-snug text-slate-900 dark:text-slate-100">
+        <span className="line-clamp-2 text-[13px] font-medium leading-snug text-ak-text">
           <TrefferName text={anzeigeName(main)} schluessel={String(main.id)} />
         </span>
         <FundstellenZeichen text={anzeigeName(main)} schluessel={String(main.id)} />
@@ -123,7 +123,7 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
       */}
       <LinkeMarken main={main} angekuendigt={keinDub && members.some(titelSynchroAngekuendigt)} />
       {keinDub && (
-        <span className="absolute inset-x-0 bottom-0 bg-slate-900/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-slate-200 backdrop-blur-[1px]">
+        <span className="absolute inset-x-0 bottom-0 ak-immer-dunkel bg-ak-grund/80 px-1.5 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
           {t(members.every((m) => erscheintErst(m, today)) ? 'geplant.marke' : 'db.noDubBadge')}
         </span>
       )}
@@ -144,7 +144,7 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
         */
         <span
           className={[
-            'absolute right-1 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white',
+            'absolute right-1 rounded ak-immer-dunkel bg-ak-grund/70 px-1.5 py-0.5 text-[11px] font-semibold text-ak-text',
             keinDub ? 'bottom-7' : 'bottom-1',
           ].join(' ')}
         >
@@ -167,7 +167,7 @@ function LinkeMarken({ main, angekuendigt }: { main: Title; angekuendigt: boolea
         </span>
       )}
       {main.westlich && (
-        <span className="rounded bg-slate-600/90 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-[1px]">
+        <span className="rounded ak-immer-dunkel bg-ak-rand/90 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ak-text backdrop-blur-[1px]">
           <Tooltip text={t('db.westlichHinweis')} eigenerFokus>
             {t('db.westlich')}
           </Tooltip>

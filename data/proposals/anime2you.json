@@ -1,15 +1,30 @@
 {
-  "scrapedAt": "2026-12-01T04:15:37.144Z",
+  "scrapedAt": "2026-12-01T16:01:47.301Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 45,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 37,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 51,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
-    "Sprachhinweis älter als 45 Tage": 7
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Konkreter Termin der zweiten »Marriagetoxin«-Staffel + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1079432/marriagetoxin-staffel-2-termin/",
+      "publishedAt": "2026-12-01",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-05",
+          "context": "»Marriagetoxin« wurde heute verkündet, dass die zweite Staffel ab dem 5. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "articleUrl": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",

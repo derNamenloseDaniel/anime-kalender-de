@@ -248,7 +248,7 @@ assert.equal(notizZu([], warnArt), '')
 
 // Bekannte Warnungen im ganzen Werkzeug (Kulisse mit POST-Aufzeichnung, eingefrorene Uhr 26.11.2026). Ohne `gh` im PATH
 // scheitern dessen Aufrufe sofort statt nach je Sekunden am Proxy (lokal ~28 s je Start), und jeder Start hat ein Zeitlimit.
-const BEKANNT_STILLSTAND = 'Mängel Stillstand: seit 2026-11-22: 1 gestiegen (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — gestiegen: sprecher'
+const BEKANNT_STILLSTAND = 'Mängel Stillstand: seit 2026-11-22: 1 gestiegen (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — gestiegen: termin-fehlt-laufend'
 const bekanntLauf = (notiz, args = [], opt = {}) => {
   const einzel = { lauf_id: 'w1', zustand: 'warnung', gemeldet_am: T(2), notiz, ...opt.eintrag }
   const stub =
@@ -265,17 +265,17 @@ const posts = (r) => r.stdout.match(/^POST /gm)?.length ?? 0
 const passend = bekanntLauf(BEKANNT_STILLSTAND)
 assert.equal(passend.status, 0, passend.stderr)
 assert.equal(posts(passend), 1, 'passende Warnung mit Token: genau ein POST')
-assert.match(passend.stdout, /^POST T0K \{"lauf_id":"w1","zustand":"erledigt","notiz":"bekannt bis 2026-11-30: sprecher /m)
+assert.match(passend.stdout, /^POST T0K \{"lauf_id":"w1","zustand":"erledigt","notiz":"bekannt bis 2026-12-13: Shin-chan /m)
 assert.doesNotMatch(passend.stdout, /WARNUNG im Verlauf/)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, ['--trocken'])), 0, '--trocken: kein POST')
 const fremd = bekanntLauf(`Datenqualität hart rot: Klammer · ${BEKANNT_STILLSTAND}`)
 assert.equal(posts(fremd), 0, 'fremde Warnung davor: kein POST')
 assert.match(fremd.stdout, /^WARNUNG im Verlauf: Bestand — zusammenführen und bauen .*Datenqualität hart rot: Klammer$/m)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { eintrag: { lauf_id: undefined } })), 0, 'ohne lauf_id: kein POST')
-// Abgelaufener Eintrag (nach dem 30.11.): gemeldet, auch ohne passende Warnung; die Warnung selbst bleibt sichtbar.
-const abgelaufen = bekanntLauf('Crunchyroll-Folgen ohne Termin (2): Last Boss #1', [], { jetzt: '2026-12-01T00:00:00Z' })
+// Abgelaufener Eintrag (nach dem 13.12.): gemeldet, auch ohne passende Warnung; die Warnung selbst bleibt sichtbar.
+const abgelaufen = bekanntLauf('Crunchyroll-Folgen ohne Termin (2): Last Boss #1', [], { jetzt: '2026-12-14T00:00:00Z' })
 assert.match(abgelaufen.stdout, /^abgelaufen: Bestand — zusammenführen und bauen /m)
 assert.match(abgelaufen.stdout, /^WARNUNG im Verlauf: /m)
 assert.equal(posts(abgelaufen), 0)
-assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-01T00:00:00Z' })), 0, 'nach bis: kein POST')
+assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-14T00:00:00Z' })), 0, 'nach bis: kein POST')
 console.log('laeufe-abruf bekannte Warnungen: ok')

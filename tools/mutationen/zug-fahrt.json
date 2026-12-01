@@ -63,7 +63,6 @@
   { "name": "fahrt start: Konflikt mit Exit 0", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "    return 1\n  }\n  melde(`Fahrt", "ersetze": "    return 0\n  }\n  melde(`Fahrt" }] },
   { "name": "fahrt start: schonGefahren nicht beachtet", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (schonGefahren(git, fahrt.kopf)) return", "ersetze": "if (false) return" }] },
   { "name": "fahrt schonGefahren: immer gleich", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (fern === kopf) return true", "ersetze": "return true" }] },
-  { "name": "fahrt schonGefahren: Eltern-Länge ab 1", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "return b.length > 1 &&", "ersetze": "return b.length > 0 &&" }] },
   { "name": "fahrt schonGefahren: Eltern nicht verglichen", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "a.every((e, i) => e === b[i])", "ersetze": "true" }] },
   { "name": "fahrt schonGefahren: ohne Fern-Kopf", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (fern === null) return false", "ersetze": "" }] },
   { "name": "fahrt pushMitPr: Platzhalter-PR immer", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (vorhandenerPr === null) {", "ersetze": "if (true) {" }] },

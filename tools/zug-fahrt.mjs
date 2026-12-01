@@ -55,7 +55,7 @@ const remoteKopf = (git, zweig) => git(['ls-remote', '--heads', 'origin', zweig]
 
 /**
  * Liegt dieser Stand (gleicher Zug-Kopf und gleiches main) schon auf zug-fahrt? Der Merge-Commit trägt die Uhrzeit und ist nie gleich,
- * darum zählen die Eltern; ein erneuter Push desselben Stands löste ohnehin keine Kette aus.
+ * darum zählen die Eltern (der Kopf aus bereiteFahrt hat immer zwei); ein erneuter Push desselben Stands löste ohnehin keine Kette aus.
  */
 function schonGefahren(git, kopf) {
   const fern = remoteKopf(git, FAHRT_ZWEIG)
@@ -64,7 +64,7 @@ function schonGefahren(git, kopf) {
   git(['fetch', '--quiet', 'origin', FAHRT_ZWEIG])
   const eltern = (sha) => git(['rev-list', '--parents', '-n', '1', sha]).trim().split(' ').slice(1)
   const [a, b] = [eltern(fern), eltern(kopf)]
-  return b.length > 1 && a.length === b.length && a.every((e, i) => e === b[i])
+  return a.length === b.length && a.every((e, i) => e === b[i])
 }
 
 const istVorfahr = (git, a, b) => versuche(() => git(['merge-base', '--is-ancestor', a, b]) ?? '') !== null

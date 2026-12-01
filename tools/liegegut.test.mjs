@@ -11,9 +11,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { freigabeVerworfenSignal, liegegutAlle, liegegutAlleFunde, liegtZeile, offenePrs, checkStand, geteilteEntscheidungen, offeneEntscheidungen, kopfZeitVon, kopfZeiten, liegegut, main, meldeLiegt, hauptordner, standImProjekt, stapelBasis, grepMain, neueBezeichner, naechsterSchritt, signaleEinzel, stillstandSignal, entwurfSignal, datenZweigSignal, stapelKandidat, ueberholtTreffer, urteile, JQ_PATCHES } from './liegegut.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
 // Der echte Vorrat im Hauptordner darf diese Fälle nicht färben (Vorrat-Signal: tools/liegegut-vorrat.test.mjs).
 process.env.AK_VORRAT_ORDNER = path.join(os.tmpdir(), 'liegegut-ohne-vorrat')
+// Zug-Schalter fest aus, auch für den Prozesslauf (Zug-Fälle: tools/zug-aktiv.test.mjs).
+schalterFest(false)
 
 const fehler = []
 const pruefe = (name, ok, info) => {

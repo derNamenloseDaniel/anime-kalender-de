@@ -3,6 +3,7 @@
  * Kette grün, Prüfer-Ok auf dem aktuellen Kopf; Schalter aus und Abruffehler sind Exit 2, nie „frei“.
  */
 import { main, zugFreigabe } from './zug-freigabe.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -69,7 +70,11 @@ const lauf = (argv, ghFn, aktiv) => {
   const d = lauf(['9'], () => { throw new Error('HTTP 502') }, true)
   pruefe('Abruffehler -> Exit 2, Text enthält FEHLER', d.code === 2 && /FEHLER HTTP 502/.test(d.m.join()), d)
   const e = []
-  pruefe('ohne vierten Parameter gilt der eingecheckte Schalter (aus) -> Exit 2', main(['9'], gh(grundPr), (t) => e.push(t)) === 2 && /auf aus/.test(e.join()), e)
+  schalterFest(false)
+  pruefe('ohne vierten Parameter gilt die Schalterdatei (fest aus) -> Exit 2', main(['9'], gh(grundPr), (t) => e.push(t)) === 2 && /auf aus/.test(e.join()), e)
+  const f = []
+  schalterFest(true)
+  pruefe('ohne vierten Parameter gilt die Schalterdatei (fest an) -> Exit 0', main(['9'], gh(grundPr), (t) => f.push(t)) === 0 && f.join() === 'PR 9: frei für zug', f)
   pruefe('kein Argument -> Exit 2', lauf([], gh(grundPr), true).code === 2)
   pruefe('Argument keine Zahl -> Exit 2', lauf(['9x'], gh(grundPr), true).code === 2)
   pruefe('zwei Argumente -> Exit 2', lauf(['9', '10'], gh(grundPr), true).code === 2)

@@ -4,6 +4,9 @@
  */
 import { schleifeSignal, schleifenBeginn, zaehlbeginn } from './nachrechnen-schleife.mjs'
 import { liegegut, liegtZeile, naechsterSchritt } from './liegegut.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+schalterFest(false)
 
 const fehler = []
 const pruefe = (name, ok, info) => {

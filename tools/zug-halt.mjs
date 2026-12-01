@@ -1,0 +1,97 @@
+/**
+ * Rote Fahrt des Sammelzugs (Daniel, 01.12.2026), nur bei gelegtem Schalter (tools/zug-aktiv.json): Aufgerufen aus tools/zug-fahrt.mjs und tools/laeufe-aufraeumen.mjs.
+ *  - Nennt die Schuldsuche genau einen PR, nimmt `nimmAusDemZug` ihn per Revert-Plan (tools/zug.mjs) aus dem Zweig `zug` (Push ohne --force, einmal neu bei Ablehnung).
+ *  - Sonst (main allein rot, Ratsche, Halbierung, Revert-Konflikt, Nachzug-Konflikt) hält der Zug an: Zweig `zug-halt` auf origin, Commit-Nachricht = Grund.
+ *    `start` fährt nicht, solange er steht; `laeufe-aufraeumen` zeigt eine ALARM-Zeile. Freigeben: Zweig löschen (`git push origin --delete zug-halt`).
+ */
+export const HALT_ZWEIG = 'zug-halt'
+export const HALT_PRAEFIX = 'Zug-Halt: '
+
+const fehlerText = (e) => String(e?.stderr || e?.message || e).trim().split('\n')[0]
+
+/** Steht der Halt auf origin? (`ls-remote` liefert bei fehlendem Zweig nichts, aber Exit 0.) */
+export const haltGesetzt = (git) => git(['ls-remote', '--heads', 'origin', HALT_ZWEIG]).trim() !== ''
+
+/** Halt setzen: Commit mit dem Grund (Baum und Eltern = `basis`) als Zweig `zug-halt`. Steht schon einer, bleibt der erste Grund. Rückgabe: ALARM-Zeile fürs Log. */
+export function setzeHalt(git, basis, grund) {
+  if (haltGesetzt(git)) return `ALARM Sammelzug steht schon (Zweig ${HALT_ZWEIG}), neuer Grund: ${grund}`
+  const sha = git(['commit-tree', `${basis}^{tree}`, '-p', basis, '-m', `${HALT_PRAEFIX}${grund}`]).trim()
+  git(['push', 'origin', `${sha}:refs/heads/${HALT_ZWEIG}`])
+  return `ALARM Sammelzug angehalten (Zweig ${HALT_ZWEIG}): ${grund}`
+}
+
+/** Einen Revert-Plan-Befehl (`git revert --no-edit [-m 1] <sha>`) auf dem lokalen Zug ausführen; Konflikt → abbrechen, Grund zurück. */
+function revertAuf(git, b) {
+  try {
+    git(b.befehl.split(' ').slice(1))
+    return null
+  } catch (e) {
+    try {
+      git(['revert', '--abort'])
+    } catch (abbruch) {
+      return `Revert von #${b.nr} (${b.sha.slice(0, 9)}) gescheitert: ${fehlerText(e)}; Abbruch ebenfalls: ${fehlerText(abbruch)}`
+    }
+    return `Revert von #${b.nr} (${b.sha.slice(0, 9)}) hat einen Konflikt: ${fehlerText(e)}`
+  }
+}
+
+const istImZug = (git, sha) => {
+  try {
+    git(['merge-base', '--is-ancestor', sha, 'origin/zug'])
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Den schuldigen PR aus `zug` nehmen: `plan` ist revertPlan(…) aus tools/zug.mjs. Rückgabe { art: 'zurueckgenommen', kopf } oder { art: 'nein', grund }.
+ * Kein --force: wächst der Zug währenddessen, lehnt der Server ab, und der zweite Versuch setzt auf den neuen Kopf.
+ */
+export function nimmAusDemZug(git, plan) {
+  if (plan.fehlt.length > 0 || plan.befehle.length === 0) return { art: 'nein', grund: `PR nicht im Zug: #${plan.fehlt.join(', #')}` }
+  let grund = 'Push auf zug zweimal abgelehnt'
+  for (let versuch = 1; versuch <= 2; versuch++) {
+    git(['fetch', '--quiet', 'origin', 'zug'])
+    const fremd = plan.befehle.find((b) => !istImZug(git, b.sha))
+    if (fremd) return { art: 'nein', grund: `#${fremd.nr} (${fremd.sha.slice(0, 9)}) steht nicht mehr im Zug` }
+    git(['checkout', '-q', '--detach', 'origin/zug'])
+    for (const b of plan.befehle) {
+      const konflikt = revertAuf(git, b)
+      if (konflikt) return { art: 'nein', grund: konflikt }
+    }
+    try {
+      git(['push', 'origin', 'HEAD:refs/heads/zug'])
+      return { art: 'zurueckgenommen', kopf: git(['rev-parse', 'HEAD']).trim() }
+    } catch (e) {
+      grund = `Push auf zug abgelehnt: ${fehlerText(e)}`
+    }
+  }
+  return { art: 'nein', grund }
+}
+
+/** Kommentar am zurückgenommenen Unter-PR. */
+export const ruecknahmeText = (nr, fahrtKopf, revertKopf) =>
+  `Dieser PR (#${nr}) hat die Sammelfahrt ${fahrtKopf.slice(0, 9)} rot gemacht (Schuldsuche: Job und Dateien, Probe „main allein“ grün). ` +
+  `Er ist aus dem Zug genommen (zug steht auf ${revertKopf.slice(0, 9)}). Bitte den Fehler beheben und neu gegen \`zug\` einreichen.`
+
+/** Zeile für laeufe-aufraeumen aus `matching-refs` und dem Halt-Commit (oder null). */
+export function haltZeile(refs, commit) {
+  const ref = refs.find((r) => r.ref === `refs/heads/${HALT_ZWEIG}`)
+  if (!ref) return 'Sammelzug: kein Halt'
+  const grund = String(commit?.message ?? '').split('\n')[0].replace(HALT_PRAEFIX, '') || '(Grund nicht lesbar)'
+  const seit = String(commit?.committer?.date ?? '?').slice(0, 16).replace('T', ' ')
+  return `ALARM Sammelzug steht seit ${seit} UTC: ${grund}; freigeben nach Klärung: git push origin --delete ${HALT_ZWEIG}`
+}
+
+/** Wache: liest den Halt über die API (`gh(...args)` wie in laeufe-aufraeumen); Lesefehler → `ALARM?`-Zeile (scheitert geschlossen). */
+export function zugHaltZeilen(gh, repo) {
+  try {
+    const refs = JSON.parse(gh('api', `repos/${repo}/git/matching-refs/heads/${HALT_ZWEIG}`))
+    const ref = refs.find((r) => r.ref === `refs/heads/${HALT_ZWEIG}`)
+    const commit = ref ? JSON.parse(gh('api', `repos/${repo}/git/commits/${ref.object.sha}`)) : null
+    return [haltZeile(refs, commit)]
+  } catch (e) {
+    return [`ALARM? Sammelzug-Halt nicht lesbar: ${fehlerText(e)}`]
+  }
+}

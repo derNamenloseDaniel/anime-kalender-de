@@ -7,6 +7,8 @@
  * Merge im Lauf auf main (`deploy.yml`) und in der Kette des nächsten PR.
  *
  * Aufruf (Dirigent, vor jedem Merge): node tools/pr-nachrechnen.mjs [--trocken] <PR>
+ *   Exit 5: Sammelzug-Schalter an (`tools/zug-aktiv.json`) und der PR ist nicht frei (`pr-nachrechnen-zug.mjs`): auf `zug` ohne grüne
+ *           Kette oder Prüfer-ok auf dem Kopf, auf `main` ohne Tor-Freigabe (Fahrt, Daten-Bot, Label `ausnahme`): nicht mergen.
  *   Exit 4: der letzte Prüfer-Kommentar verlangt „ändern“, danach kam kein Commit (`pr-nachrechnen-pruefer.mjs`): nicht mergen.
  *   Exit 3: ein offener PR trägt „ersetzt PR <PR>“ (`pr-ersetzt.mjs`), vor allen anderen Urteilen, auch bei gemergtem <PR>: nicht mergen.
  *   Exit 2: nicht offen, Konflikt mit main („erst main hineinmergen“, GitHub `mergeable` CONFLICTING), Mergebarkeit noch nicht
@@ -25,6 +27,7 @@ import { ersetzer, ersetztMeldung } from './pr-ersetzt.mjs'
 import { prueferSperre } from './pr-nachrechnen-pruefer.mjs'
 import { compareKennung, diffGleich } from './pr-eigener-diff.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
+import { ZUG_FELDER, zugSperre } from './pr-nachrechnen-zug.mjs'
 
 const OEFFNEN_VERSUCHE = 3
 /** Warten auf den neu gerechneten Merge-Commit nach dem ersten Wiederöffnen (gemessen 19.10.2026: nach wenigen Sekunden da). */
@@ -45,8 +48,8 @@ export const istDatenpfad = (datei) => DATENPFADE.some((p) => datei.startsWith(p
 
 const kurz = (sha) => sha.slice(0, 9)
 
-/** Felder von `pr view`; `baseRefName` nur bei gelegtem Zug-Schalter, damit der Aufruf mit Schalter aus byte-gleich bleibt. */
-const prFelder = (zugAktiv) => `number,state,mergeable,headRefOid,headRefName,comments,commits${zugAktiv ? ',baseRefName' : ''}`
+/** Felder von `pr view`; die Zug-Felder nur bei gelegtem Zug-Schalter, damit der Aufruf mit Schalter aus byte-gleich bleibt. */
+const prFelder = (zugAktiv) => `number,state,mergeable,headRefOid,headRefName,comments,commits${zugAktiv ? ZUG_FELDER : ''}`
 
 /** Gemeinsame Vorprüfung: { exit } (fertig, Meldung geschrieben) oder { pr } (mergebar, weiter). */
 function vorpruefung(nummer, gh, melde, zugAktiv) {
@@ -66,17 +69,24 @@ function vorpruefung(nummer, gh, melde, zugAktiv) {
     melde(`PR ${nummer}: ${prueferHalt}`)
     return { exit: 4 }
   }
-  if (istZugPr(pr, zugAktiv)) {
-    melde(`PR ${nummer}: Basis ${ZUG}, kein Nachrechnen gegen main (die Fahrt rechnet den ganzen Zug)`)
-    return { exit: 0 }
-  }
   return { pr }
 }
+
+const zugMeldung = (nummer) => `PR ${nummer}: Basis ${ZUG}, kein Nachrechnen gegen main (die Fahrt rechnet den ganzen Zug)`
 
 /** Ablauf für einen PR; `gh(args)` ist eingespeist, `melde` schreibt eine Zeile. Rückgabe: Exit-Code (siehe Kopf). Liest nur, schreibt nie. */
 export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv()) {
   const { exit, pr } = vorpruefung(nummer, gh, melde, zugAktiv)
   if (exit !== undefined) return exit
+  const sperre = zugAktiv === true ? zugSperre(pr, gh) : null
+  if (sperre !== null) {
+    melde(`PR ${nummer}: ${sperre}`)
+    return 5
+  }
+  if (istZugPr(pr, zugAktiv)) {
+    melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok)`)
+    return 0
+  }
   melde(`PR ${nummer}: mergebar, kein Konflikt mit main (Kopf ${kurz(pr.headRefOid)}); eine Bewegung auf main erzwingt keinen Nachzug`)
   return 0
 }
@@ -146,6 +156,10 @@ function anstossenAb(gh, nummer, main, warte, vorher, begonnen) {
 export function nachziehen(nummer, gh, melde, warte, trocken = false, zugAktiv = leseZugAktiv()) {
   const { exit, pr } = vorpruefung(nummer, gh, melde, zugAktiv)
   if (exit !== undefined) return exit
+  if (istZugPr(pr, zugAktiv)) {
+    melde(zugMeldung(nummer))
+    return 0
+  }
   if (trocken) {
     melde(`PR ${nummer}: Kette würde nachgezogen (main in den Zweig), Trockenlauf: nichts geschlossen, geöffnet oder aktualisiert`)
     return 1
@@ -186,11 +200,12 @@ function mitArgumenten(argv, melde, ablauf) {
   }
 }
 
-/** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger). */
-export const main = (argv, ausfuehrer, melde) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde))
+/** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger); `zugAktiv` setzen Tests fest, sonst gilt der Schalter. */
+export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv()) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv))
 
 /** Startlogik für Stapel-PRs (`basis-gemergt-neustart.mjs`). */
-export const nachziehenMain = (argv, ausfuehrer, melde, warte) => mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken))
+export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZugAktiv()) =>
+  mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken, zugAktiv))
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.exit(main(process.argv.slice(2), gh, (t) => console.log(t)))

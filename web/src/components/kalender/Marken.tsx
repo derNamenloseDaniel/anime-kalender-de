@@ -25,7 +25,7 @@ export function ZeitMarke({ event, t, angabe }: { event: ReleaseEvent; t: Transl
   const text = event.time
     ? `${zeitMitMarke(event, '≈ ')}`
     : event.releaseType === 'disc'
-      ? t('card.inStores')
+      ? `${event.estimated ? '≈ ' : ''}${t('card.inStores')}`
       : ''
   if (!text) return null
   const hinweis = event.timeEstimated ? t(event.platform === 'netflix' ? 'card.zeitVoraussichtlich' : 'card.zeitFestgelegt') : event.estimated ? t('legend.estimated') : ''
@@ -88,9 +88,14 @@ export function folgeOhneAnbieter(event: ReleaseEvent, t: Translate, buendel?: R
   return anbieterUndFolge(event, t, buendel).slice(anbieterName(event.platform, event.sender).length).replace(/^ · /, '')
 }
 
-/** Die Zeile unter dem Titel eines einzelnen Anbieters: mit Fahne „Neu bei …“ ohne den Anbieter, sonst „Anbieter · Folge“. */
+/**
+ * Die Zeile unter dem Titel eines einzelnen Anbieters: mit Fahne „Neu bei …“ ohne den Anbieter, sonst „Anbieter · Folge“.
+ * Ein geschätzter Tag ohne Uhrzeit trägt „≈“ vor der Folge, wenn keine Fahne ihn nennt (mit Fahne steht es dort, `artName`).
+ */
 export function anbieterZeile(event: ReleaseEvent, t: Translate, buendel: ReleaseEvent[] | undefined, art: KartenArt | undefined): string {
-  return art === 'imAngebot' ? folgeOhneAnbieter(event, t, buendel) : anbieterUndFolge(event, t, buendel)
+  if (art === 'imAngebot') return folgeOhneAnbieter(event, t, buendel)
+  const folge = !art && event.estimated && !event.time && !event.katalog ? folgeOhneAnbieter(event, t, buendel) : ''
+  return folge ? `${anbieterName(event.platform, event.sender)} · ≈ ${folge}` : anbieterUndFolge(event, t, buendel)
 }
 
 /** Der Tooltip-Text eines nicht eingehaltenen Termins; Tage in Berliner Zeit. */

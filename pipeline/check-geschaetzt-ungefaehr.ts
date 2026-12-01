@@ -9,6 +9,9 @@ import { terminTeil } from '../web/src/components/detail/termin-zeile.tsx'
 import { seitDatumVon } from '../web/src/components/detail/chips-regeln.ts'
 import { artName, type KartenArt } from '../web/src/lib/kachel-folgen.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
+import { anbieterZeile, ZeitMarke } from '../web/src/components/kalender/Marken.tsx'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -62,6 +65,27 @@ for (const f of FAELLE) {
 }
 const katalogV = artName('katalogVermutlich', [ev({ estimated: true, katalog: 'abgeleitet', imAngebot: false })], translate, wochen)
 pruefe('katalogVermutlich trägt sein „≈“ schon im Text: nie ein zweites', katalogV === 'Katalog-Release ≈', katalogV)
+
+console.log('\nFolgenzeile der Karte (Issue 4420, B3):')
+// Zwei Wochen-Termine je Rolle (verschiedene Folgen/Anbieter), damit kein Wert zufällig passt.
+const woche = (episode: number, platform: string, o: Partial<ReleaseEvent> = {}): ReleaseEvent =>
+  ev({ id: `z${episode}@2026-12-10`, platform: platform as ReleaseEvent['platform'], releaseType: 'weekly', episode, episodeCount: 12, imAngebot: false, ...o })
+const zl = (e: ReleaseEvent, art?: KartenArt) => anbieterZeile(e, translate, undefined, art)
+pruefe('geschätzt ohne Zeit, keine Fahne: „≈“ vor der Folge (Crunchyroll)', zl(woche(3, 'crunchyroll', { estimated: true })) === 'Crunchyroll · ≈ Folge 3/12', zl(woche(3, 'crunchyroll', { estimated: true })))
+pruefe('geschätzt ohne Zeit, keine Fahne: „≈“ vor der Folge (Prime Video)', zl(woche(7, 'primevideo', { estimated: true })) === 'Prime Video · ≈ Folge 7/12', zl(woche(7, 'primevideo', { estimated: true })))
+pruefe('belegt: kein ≈ (Crunchyroll)', zl(woche(3, 'crunchyroll')) === 'Crunchyroll · Folge 3/12', zl(woche(3, 'crunchyroll')))
+pruefe('belegt: kein ≈ (Prime Video)', zl(woche(7, 'primevideo')) === 'Prime Video · Folge 7/12', zl(woche(7, 'primevideo')))
+pruefe('geschätzt mit Uhrzeit: die Zeit-Pille trägt das Zeichen, die Zeile nicht', zl(woche(3, 'crunchyroll', { estimated: true, time: '17:00' })) === 'Crunchyroll · Folge 3/12')
+pruefe('geschätzt mit Fahne „start“: das Zeichen steht dort, die Zeile nennt es nicht', zl(woche(1, 'crunchyroll', { estimated: true }), 'start') === 'Crunchyroll · Folge 1/12')
+pruefe('geschätzt mit Fahne „finale“: Zeile ohne zweites ≈', zl(woche(12, 'primevideo', { estimated: true }), 'finale') === 'Prime Video · Folge 12/12')
+pruefe('geschätzt mit Fahne „Neu bei“: Zeile ohne zweites ≈', zl(woche(2, 'crunchyroll', { estimated: true }), 'imAngebot') === 'Folge 2/12')
+pruefe('geschätzt ohne Folgennummer: Zeile bleibt der Anbieter', zl(ev({ estimated: true, platform: 'crunchyroll', releaseType: 'movie', episodeCount: undefined })) === 'Crunchyroll')
+
+console.log('\nDisc „im Handel“ auf dem Cover:')
+const discPille = (o: Partial<ReleaseEvent>) => renderToStaticMarkup(createElement(ZeitMarke, { event: ev({ platform: 'disc', releaseType: 'disc', episodeCount: undefined, ...o }), t: translate }))
+pruefe('geschätzter Handelstag: „≈ im Handel“', discPille({ estimated: true }).includes('≈ im Handel'), discPille({ estimated: true }))
+pruefe('belegter Handelstag: „im Handel“ ohne ≈', discPille({}).includes('im Handel') && !discPille({}).includes('≈'), discPille({}))
+pruefe('geschätzter Handelstag eines zweiten Titels: „≈ im Handel“', discPille({ estimated: true, id: 'd2@2026-12-11', titleId: 2 }).includes('≈ im Handel'))
 
 console.log('\nPille unten:')
 pruefe('ein geschätzter Tag steht nie als „seit/ab“ in der Pille', seitDatumVon('netflix', [rel(true)]) === undefined)

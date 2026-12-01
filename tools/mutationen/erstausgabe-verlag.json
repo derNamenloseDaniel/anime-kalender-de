@@ -2529,5 +2529,57 @@
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
     ]
+  },
+  {
+    "name": "check-handbelege: Bilanz ohne Prüfungszeilen (Argument → leer)",
+    "tests": [
+      "npx tsx pipeline/check-handbelege-erstausgabe-lauf.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-handbelege.ts",
+        "suche": "'public/data/releases.json'), []), rohBelege as DubCheck[])",
+        "ersetze": "'public/data/releases.json'), []), [])"
+      }
+    ]
+  },
+  {
+    "name": "check-handbelege: Bilanz ohne Termine (Argument → leer)",
+    "tests": [
+      "npx tsx pipeline/check-handbelege-erstausgabe-lauf.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-handbelege.ts",
+        "suche": "erstausgabeBilanz(readJson<Release[]>(resolve(ROOT, 'public/data/releases.json'), []), rohBelege",
+        "ersetze": "erstausgabeBilanz([], rohBelege"
+      }
+    ]
+  },
+  {
+    "name": "check-handbelege: Abbruch-Bedingung aus",
+    "tests": [
+      "npx tsx pipeline/check-handbelege-erstausgabe-lauf.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-handbelege.ts",
+        "suche": "if (b.neinAbTag.length) {",
+        "ersetze": "if (false) {"
+      }
+    ]
+  },
+  {
+    "name": "check-handbelege: exit(1) nach Erstausgabe-Fund weg",
+    "tests": [
+      "npx tsx pipeline/check-handbelege-erstausgabe-lauf.ts"
+    ],
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-handbelege.ts",
+        "suche": "console.log(`VERSTÖSSE: ${b.neinAbTag.length}`)\n    process.exit(1)",
+        "ersetze": "console.log(`VERSTÖSSE: ${b.neinAbTag.length}`)"
+      }
+    ]
   }
 ]

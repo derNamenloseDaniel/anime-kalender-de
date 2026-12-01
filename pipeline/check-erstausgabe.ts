@@ -117,6 +117,10 @@ console.log('\nistErstausgabe: Verlag = Anbieter zählt nur mit einer Synchro-Pr
   pruefe('… Ja-Prüfung zwei Tage danach: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am('2026-01-08', true)]))
   pruefe('… Ja-Prüfung am Vortag: „Neu bei“ (sie sagt nichts über den Katalogtag)', !mit(netflix, titel(netflixVerlag, 1, null), [am('2026-01-05', true)]))
   pruefe('… Ja-Prüfung als Datum (js-yaml liest ungequotete Tage als Date): Erstveröffentlichung', mit(netflix, titel(netflixVerlag, 1, null), [{ anilistId: 1, platform: 'netflix', dub: true, checkedAt: new Date(`${TAG}T00:00:00Z`) }]))
+  pruefe('… Ja-Prüfung als Datum am Tag danach (Toleranz 1): Erstveröffentlichung', mit(netflix, titel(netflixVerlag, 1, null), [{ anilistId: 1, platform: 'netflix', dub: true, checkedAt: new Date('2026-01-07T00:00:00Z') }]))
+  pruefe('… Ja am Tag, Nein am selben Tag: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true), am(TAG, false)]))
+  pruefe('… Ja am Tag, später noch ein Ja: Erstveröffentlichung (jede Zeile zählt)', mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true), am('2026-02-01', true)]))
+  pruefe('… Ja am Tag, später eine Zeile ohne Urteil: Erstveröffentlichung (sie ist kein Nein)', mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true), { anilistId: 1, platform: 'netflix', checkedAt: '2026-02-01' }]))
   pruefe('… ohne jede Prüfung: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), []))
   pruefe('Ja-Prüfung am Tag, aber bei einem anderen Anbieter: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true, 'primevideo')]))
   pruefe('Ja-Prüfung am Tag, aber zu einem anderen Titel: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [{ ...am(TAG, true), anilistId: 2 }]))
@@ -182,6 +186,10 @@ console.log('\nerstausgabeBilanz (Wächter in check:handbelege, ohne die Baurege
   pruefe('ohne Prüfung am Tag: Nein vorher, anderer Anbieter, Ja zwei Tage danach, Zeile ohne Urteil', b.ohnePruefungAmTag === 4, b)
   pruefe('Nein am Katalogtag selbst zählt', erstausgabeBilanz([termine[0]], [z(11, 'primevideo', false, TAG)]).neinAbTag.length === 1)
   pruefe('leer: nichts', erstausgabeBilanz([], zeilen).gesamt === 0)
+  const nurJa = (checkedAt: unknown) => erstausgabeBilanz([termine[0]], [z(11, 'primevideo', true, checkedAt)]).jaAmTag
+  pruefe('Ja genau am Katalogtag: Ja am Tag', nurJa(TAG) === 1)
+  pruefe('Ja als Datum am Tag danach: Ja am Tag', nurJa(new Date('2026-01-07T00:00:00Z')) === 1)
+  pruefe('Ja zwei Tage danach allein: kein Ja am Tag', nurJa('2026-01-08') === 0)
 }
 
 console.log('\nerstausgabeTrotzNein (Zusicherung für check:handbelege):')

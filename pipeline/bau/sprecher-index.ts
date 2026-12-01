@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { todayIso } from '../../shared/time.ts'
-import { sprecherGruppe, sprecherName, type SprecherGruppe, type SprecherIndex, type SprecherTitel } from '../../shared/sprecher.ts'
+import { sprecherGruppe, sprecherGruppeFein, sprecherName, type SprecherGruppe, type SprecherIndex, type SprecherTitel } from '../../shared/sprecher.ts'
 import { clearDir, log, writeJson } from '../lib/util.ts'
 import { OUT, VOICES_DIR } from './grundlagen.ts'
 
@@ -26,7 +26,7 @@ interface VoiceDatei {
   wikipedia?: { unsicher?: string }
 }
 
-export function schreibeSprecherIndex({ ausgeliefert }: { ausgeliefert: Set<number> }): void {
+export function schreibeSprecherIndex({ ausgeliefert, gruppeMax = GRUPPE_MAX_GZIP }: { ausgeliefert: Set<number>; gruppeMax?: number }): void {
   const gruppen = new Map<string, SprecherGruppe>()
   const titelJeName = new Map<string, Map<number, SprecherTitel>>()
   let dateienOhneTitel = 0
@@ -62,8 +62,10 @@ export function schreibeSprecherIndex({ ausgeliefert }: { ausgeliefert: Set<numb
   }
 
   const index: SprecherIndex = { stand: todayIso(), sprecher: [] }
+  const zuGross = zuGrosseGruppen(titelJeName, gruppeMax)
   for (const [name, titel] of [...titelJeName].sort(([a], [b]) => a.localeCompare(b, 'de'))) {
-    const gruppe = sprecherGruppe(name)
+    const grob = sprecherGruppe(name)
+    const gruppe = zuGross.has(grob) ? sprecherGruppeFein(name) : grob
     const liste = [...titel.values()]
     pruefeSprecher(name, liste, ausgeliefert)
     index.sprecher.push([name, liste.length, gruppe])
@@ -76,7 +78,7 @@ export function schreibeSprecherIndex({ ausgeliefert }: { ausgeliefert: Set<numb
   for (const [gruppe, inhalt] of gruppen) {
     const bytes = gzipSync(JSON.stringify(inhalt)).length
     groessteGruppe = Math.max(groessteGruppe, bytes)
-    if (bytes > GRUPPE_MAX_GZIP) throw new Error(`Sprecher-Gruppe „${gruppe}" ist gepackt ${bytes} Bytes — Grenze ${GRUPPE_MAX_GZIP}`)
+    if (bytes > gruppeMax) throw new Error(`Sprecher-Gruppe „${gruppe}" ist gepackt ${bytes} Bytes — Grenze ${gruppeMax}`)
     writeJson(`${OUT}/sprecher/${gruppe}.json`, inhalt)
   }
   const indexBytes = gzipSync(JSON.stringify(index)).length
@@ -87,6 +89,17 @@ export function schreibeSprecherIndex({ ausgeliefert }: { ausgeliefert: Set<numb
       (dateienOhneTitel ? `; ${dateienOhneTitel} Sprecherdateien zu nicht ausgelieferten Titeln übergangen` : '') +
       (vermutet ? `; ${vermutet} Titel mit vermuteter Wikipedia-Besetzung nicht im Index` : ''),
   )
+}
+
+/** Zweiergruppen, deren Datei gepackt über {@link GRUPPE_MAX_GZIP} läge; sie teilt der Bau nach drei Buchstaben. */
+export function zuGrosseGruppen(titelJeName: Map<string, Map<number, SprecherTitel>>, grenze = GRUPPE_MAX_GZIP): Set<string> {
+  const roh = new Map<string, SprecherGruppe>()
+  for (const [name, titel] of titelJeName) {
+    const gruppe = sprecherGruppe(name)
+    const g = roh.get(gruppe) ?? roh.set(gruppe, {}).get(gruppe)!
+    g[name] = [...titel.values()]
+  }
+  return new Set([...roh].filter(([, inhalt]) => gzipSync(JSON.stringify(inhalt)).length > grenze).map(([gruppe]) => gruppe))
 }
 
 /** Zusicherung: kein Sprecher ohne Titel, jede Rolle an einem ausgelieferten Titel mit mindestens einer Figur. */

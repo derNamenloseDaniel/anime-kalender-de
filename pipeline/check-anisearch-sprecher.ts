@@ -12,6 +12,7 @@ import { gunzipSync } from 'node:zlib'
 import type { WegListe } from './lib/anisearch-archiv-vorrang.ts'
 import { legeArchivAb, zeilenAus } from './lib/anisearch-sprecher-archiv.ts'
 import { arbeiteAb, type Abruf, type Lauf } from './lib/anisearch-sprecher-lauf.ts'
+import { sprecherAus } from './lib/anisearch-sprecher.ts'
 import { sprecherLuecken, verzahne, type Eintrag } from './lib/anisearch-sprecher-reihe.ts'
 
 let verletzt = 0
@@ -149,6 +150,20 @@ console.log('\naniSearch-Sprecherseiten: Archiv:')
   pruefe('Archiviert die Besetzungszeilen, nicht Kopf und Fuß', zeilenAus(html).startsWith('<tr>') && !zeilenAus(html).includes('kopf') && !zeilenAus(html).includes('fuss'))
   pruefe('Eine Seite ohne Zeilen wird nicht abgelegt', !legeArchivAb(1, '<html>leer</html>', dir))
   pruefe('Legt gzip ab; entpackt stehen die Zeilen darin', legeArchivAb(7, html, dir) && gunzipSync(readFileSync(`${dir}/7.html.gz`)).toString() === zeilenAus(html))
+}
+
+console.log('\naniSearch-Sprecherseiten: Nebenrollen ohne Figurenkopf (Seite 1397, Abruf Oktober 2026):')
+{
+  const nebenrolle = (rolle: string, name: string, slug: string): string =>
+    `<tr><th scope="row" data-title="">&nbsp;</th><td class="left"><div class="seiyuuItem seiyuu_de" title="${rolle}"><img src="https://cdn.anisearch.de/media/country/de.webp" alt="de">${rolle}<br><a href="person/${slug}">${name}</a></div></td></tr>`
+  const haupt = '<tr><th scope="row" data-title="Rin Tohsaka"><a href="character/1,rin">Rin</a></th><td class="left"><div class="seiyuuItem seiyuu_ja"><a href="person/9,x">Y</a></div></td><td class="left"><div class="seiyuuItem seiyuu_de" title="Rin (Kind)"><a href="person/2,mia">Mia</a></div></td></tr>'
+  const ohneKopf = '<tr><td class="left"><div class="seiyuuItem seiyuu_de" title="Fremdzeile"><a href="person/5,q">Q</a></div></td></tr>'
+  const ja = '<tr><th scope="row" data-title="">&nbsp;</th><td class="left"><div class="seiyuuItem seiyuu_ja" title="Wache"><a href="person/8,z">Z</a></div></td></tr>'
+  const s = sprecherAus(`<table>${haupt}${ohneKopf}${nebenrolle('Botschafter', 'Klaus LOCHTHOVE', '3064,klaus-lochthove')}${ja}${nebenrolle('Brückenoffizierin #1', 'Tanya KAHANA', '5427,tanya-kahana')}</table>`)
+  pruefe('Nebenrollen ohne Figurenkopf: Rollenname aus dem Feld der Zeile, beide Zeilen und die Hauptrolle', JSON.stringify(s.de.map((r) => [r.figur, r.sprecher])) === JSON.stringify([['Rin Tohsaka', 'Mia'], ['Botschafter', 'Klaus LOCHTHOVE'], ['Brückenoffizierin #1', 'Tanya KAHANA']]), s.de)
+  pruefe('Japanische Zeile ohne Figurenkopf zählt nicht zu `ja` (Zahl bleibt wie im Bestand)', s.ja === 1, s.ja)
+  const ohneName = sprecherAus(nebenrolle('', 'Nobody', '1,n'))
+  pruefe('Ohne Figurenkopf und ohne Rollenname keine Rolle', ohneName.de.length === 0, ohneName.de)
 }
 
 if (verletzt) {

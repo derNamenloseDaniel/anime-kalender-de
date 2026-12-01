@@ -60,7 +60,7 @@ export function TrefferName({ text, schluessel }: { text: string; schluessel: st
   const fundstellen = useFundstellen(schluessel)
   const stellen = fundstellen ? hervorhebungen(text, fundstellen) : []
   if (!stellen.length) return <>{text}</>
-  return <>{markiere(text, stellen, 'rounded bg-sky-200/80 text-inherit dark:bg-sky-400/30')}</>
+  return <>{markiere(text, stellen, 'rounded bg-ak-info/30 text-inherit')}</>
 }
 
 /**
@@ -96,7 +96,7 @@ function musterFest(teil: string): string {
 function FeldAuszug({ f }: { f: Fundstelle }) {
   const stelle = f.unscharf ? f.wort : (f.teil ?? f.wort)
   if (!stelle || !f.feld.includes(stelle)) return <>{f.feld}</>
-  return <>{markiere(f.feld, [{ text: stelle, ganzesWort: stelle === f.wort }], 'rounded bg-sky-400/40 text-white')}</>
+  return <>{markiere(f.feld, [{ text: stelle, ganzesWort: stelle === f.wort }], 'rounded bg-ak-info/40 text-ak-text')}</>
 }
 
 /**
@@ -160,7 +160,7 @@ export function FundstellenZeichen({ text, schluessel }: { text: string; schlues
       <span
         role="img"
         aria-label={vorleseText}
-        className="ml-1 inline-flex size-3.5 flex-none items-center justify-center rounded-full bg-sky-500/80 text-[11px] font-bold leading-none text-white align-middle"
+        className="ml-1 inline-flex size-3.5 flex-none items-center justify-center rounded-full bg-ak-info text-[11px] font-bold leading-none text-ak-auf-gut align-middle"
       >
         ?
       </span>

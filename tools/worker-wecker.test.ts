@@ -48,6 +48,9 @@ let kontoStatus = 200
 let kontoAbrufe = 0
 let suche: number | 'fehler' | null = null
 let suchAbrufe = 0
+/** Antwort der Attrappe auf `compare/main...zug`: Zahl = `ahead_by`, 404 = kein Zweig `zug` (Vorgabe, damit die übrigen Fälle ohne Zug-Fahrt rechnen), 500 = Fehler. */
+let vergleich: number | 404 | 500 = 404
+let vergleichAbrufe = 0
 
 /** Hängt sich vor die Attrappe und merkt sich, welche Workflows per `dispatches` gestartet wurden. */
 function mitAufzeichnung(): void {
@@ -72,6 +75,11 @@ function mitAufzeichnung(): void {
       suchAbrufe++
       if (suche === 'fehler') return new Response('{}', { status: 500 })
       if (suche !== null) return new Response(JSON.stringify({ total_count: suche }), { status: 200 })
+    }
+    if (url.includes('/compare/main...zug')) {
+      vergleichAbrufe++
+      if (vergleich === 404 || vergleich === 500) return new Response('{}', { status: vergleich })
+      return new Response(JSON.stringify({ ahead_by: vergleich }), { status: 200 })
     }
     if (url.includes('/runs?')) return new Response(JSON.stringify({ workflow_runs: bisherige }), { status: laeufeStatus })
     return weiter(eingabe, init)
@@ -267,6 +275,34 @@ await cronFuenf(new Date('2026-10-19T03:00:00.000Z'), '0 * * * *')
 pruefe(suchAbrufe === 1, 'Stunden-Cron: eine Suche')
 suche = null
 console.error = () => {}
+
+stumm('Sammelzug: Einsteigeschluss zu geraden UTC-Stunden, nur mit Fracht (01.12.2026):')
+bisherige = []
+const MIT_ZUG = ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', 'claude-anime2you-extraktion.yml', 'tonspuren-monatlich.yml', 'zug-fahrt.yml']
+vergleich = 3
+vergleichAbrufe = 0
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), MIT_ZUG), '04:00 UTC, Zug 3 Commits vor main: Zug-Fahrt startet')
+pruefe(vergleichAbrufe === 1, `ein Vergleichsabruf je Takt (${vergleichAbrufe})`)
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml', 'zug-fahrt.yml']), '22:00 UTC (gerade Stunde): Zug-Fahrt startet')
+vergleichAbrufe = 0
+pruefe(!(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T05:00:00.000Z')))).includes('zug-fahrt.yml'), '05:00 UTC (ungerade Stunde): keine Zug-Fahrt')
+pruefe(vergleichAbrufe === 0, 'ungerade Stunde: kein Vergleichsabruf')
+pruefe(!(await cronFuenf(new Date('2026-10-19T04:25:00.000Z'))).includes('zug-fahrt.yml') && vergleichAbrufe === 0, '5-Minuten-Cron: nie eine Zug-Fahrt, kein Vergleichsabruf')
+vergleich = 0
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), MIT_ZUG.filter((w) => w !== 'zug-fahrt.yml')), 'Zug leer (ahead_by 0): keine Fahrt, die übrigen starten')
+vergleich = 404
+pruefe(!(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))).includes('zug-fahrt.yml'), 'kein Zweig zug (404): keine Fahrt')
+vergleich = 500
+pruefe((await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))).includes('zug-fahrt.yml'), 'Vergleich HTTP 500: im Zweifel startet die Fahrt')
+vergleich = 1
+bisherige = lauf(9)
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), []), 'letzter Lauf vor 9 min: Abstand 10 sperrt auch die Zug-Fahrt')
+bisherige = lauf(11)
+pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), ['zug-fahrt.yml']), 'letzter Lauf (etwa ein Urteil) vor 11 min: Zug-Fahrt startet')
+bisherige = [{ created_at: new Date(MONTAG_VIER.getTime() - 60 * 60_000).toISOString(), status: 'in_progress', conclusion: '' }]
+pruefe(!(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))).includes('zug-fahrt.yml'), 'laufende Fahrt: kein zweiter Start')
+bisherige = []
+vergleich = 404
 
 if (fehler) {
   stumm(`\n${fehler} Prüfung(en) rot.`)

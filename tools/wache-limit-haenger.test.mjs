@@ -7,6 +7,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+schalterFest(false)
 
 const tools = fileURLToPath(new URL('.', import.meta.url))
 const dir = mkdtempSync(join(tmpdir(), 'wache-haenger-'))

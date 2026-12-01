@@ -111,6 +111,7 @@ const HANDGEPFLEGT = new Set([
   'data/netflix-fremde-meldungen.json',
   'data/joyn-luecke-ausnahmen.json',
   'data/eigene-titel.yaml',
+  'data/laufzeit-hand.yaml',
 ])
 for (const datei of readdirSync(pipelineDir, { recursive: true })) {
   if (typeof datei !== 'string' || !/\.(ts|mjs|js)$/.test(datei)) continue

@@ -44,10 +44,19 @@ function lauf(name, liste, testText = 'export const x = 1\n', erlaubt = 0, opt =
   symlinkSync(MODULE, join(arbeit, 'node_modules'), 'junction')
   git(arbeit, 'add', '.')
   git(arbeit, 'commit', '-q', '-m', 'basis')
+  if (opt.zug) {
+    // Sammelzug: `zug` ist main voraus, der PR-Zweig zweigt von zug ab
+    git(arbeit, 'checkout', '-q', '-b', 'zug')
+    schreibeExtra(arbeit, opt.zug)
+    git(arbeit, 'add', '.')
+    git(arbeit, 'commit', '-q', '-m', 'zug')
+  }
   git(wurzel, 'clone', '-q', '--bare', arbeit, bare)
   git(arbeit, 'remote', 'add', 'origin', bare)
   git(arbeit, 'fetch', '-q', 'origin')
   git(arbeit, 'checkout', '-q', '-b', 'speed/x')
+  // Ohne eigene Spur von origin/<Basis> muss die Vorprüfung die Basis selbst holen
+  if (opt.prBasis) git(arbeit, 'update-ref', '-d', `refs/remotes/origin/${opt.prBasis}`)
   if (!opt.nurReadme) writeFileSync(join(arbeit, 'tools/check-logic-liste.txt'), liste)
   if (!opt.nurReadme) writeFileSync(join(arbeit, 'tools/zeit.test.mjs'), testText)
   if (opt.readme) writeFileSync(join(arbeit, 'README.md'), opt.readme)
@@ -57,7 +66,10 @@ function lauf(name, liste, testText = 'export const x = 1\n', erlaubt = 0, opt =
   const kopf = opt.nurReadme ? 'README.md geändert.' : 'tools/check-logic-liste.txt und tools/zeit.test.mjs neu (Prüfung der Liste).'
   const text = `${kopf}
 Patch Notes: keine – Technik${opt.zusatz ?? ''}`
-  const r = spawnSync(process.execPath, [SKRIPT, '--titel', opt.titel ?? 't', '--text', text], { cwd: arbeit, encoding: 'utf8' })
+  const env = { ...process.env }
+  delete env.PR_BASIS
+  if (opt.prBasis) env.PR_BASIS = opt.prBasis
+  const r = spawnSync(process.execPath, [SKRIPT, '--titel', opt.titel ?? 't', '--text', text], { cwd: arbeit, encoding: 'utf8', env })
   return { status: r.status, text: `${r.stdout}\n${r.stderr}` }
 }
 
@@ -116,7 +128,18 @@ try {
   assert.equal(ohneBeleg.status, 0, `der Hinweis bricht nicht ab: ${ohneBeleg.text}`)
   const mitBeleg = lauf('mitbeleg', SORTIERT, undefined, 0, { zusatz: '\nBasis: Fall 1 rot (✖)' })
   assert.doesNotMatch(mitBeleg.text, /kein Beleg „rot an der Basis“/, 'mit Beleg im Text kein Hinweis')
-  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg)')
+  // Sammelzug: PR_BASIS=zug vergleicht gegen origin/zug (die Datei der Fahrt gehört nicht zum PR); ohne PR_BASIS gegen main, dort ist sie ungenannt
+  // Die Fahrt hebt die Version der Erweiterung (Workflow auf main); gegen zug ist das keine Anhebung des PR, gegen main schon.
+  const ZUG_DATEI = { 'docs/zug-nur.md': 'z\n', 'extension/manifest.json': '{\n  "version": "1.0.1"\n}\n' }
+  const MANIFEST_MAIN = { 'extension/manifest.json': '{\n  "version": "1.0.0"\n}\n' }
+  const zugBasis = lauf('zugbasis', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, prBasis: 'zug', zusatz: '\nBasis: rot' })
+  assert.equal(zugBasis.status, 0, `PR_BASIS=zug: nur die eigenen Dateien: ${zugBasis.text}`)
+  assert.match(zugBasis.text, /✓ Vorprüfung: 2 Dateien/, 'Diff gegen zug zählt die zwei eigenen Dateien')
+  const zugGegenMain = lauf('zugmain', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, zusatz: '\nBasis: rot' })
+  assert.equal(zugGegenMain.status, 1, 'ohne PR_BASIS: Vergleich gegen main nimmt die Datei des Zugs mit')
+  assert.match(zugGegenMain.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
+  assert.match(zugGegenMain.text, /Version 1\.0\.0 -> 1\.0\.1 im PR angehoben/, 'gegen main gilt die Anhebung der Fahrt als Anhebung des PR')
+  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

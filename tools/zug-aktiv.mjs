@@ -9,9 +9,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 export const ZUG = 'zug'
 export const SCHALTER_DATEI = fileURLToPath(new URL('./zug-aktiv.json', import.meta.url))
+/** Tests legen die Stellung über `ZUG_SCHALTER_DATEI` fest, auch für Kindprozesse; sonst gilt die eingecheckte Datei. */
+export const schalterDatei = (env = process.env) => env.ZUG_SCHALTER_DATEI || SCHALTER_DATEI
 
 /** true nur bei gültigem JSON mit `aktiv === true`. */
-export function leseZugAktiv(datei = SCHALTER_DATEI, fsFn = fs) {
+export function leseZugAktiv(datei = schalterDatei(), fsFn = fs) {
   try {
     return JSON.parse(fsFn.readFileSync(datei, 'utf8')).aktiv === true
   } catch {

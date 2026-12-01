@@ -48,6 +48,7 @@ pipeline/check-ak-umleitung-versatz.ts
 pipeline/check-akibapass-sprache.ts
 pipeline/check-aktive-chips.ts
 pipeline/check-aktualisierung-verborgen.ts
+pipeline/check-amazon-mx-doppelweg.ts
 pipeline/check-anbieter-anzeige.ts
 pipeline/check-anbieter-eintraege-bestand-lauf.ts
 pipeline/check-anbieter-logo.ts
@@ -343,6 +344,7 @@ pipeline/check-fsk-kopf-render.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
 pipeline/check-genre-aus-tmdb.ts
+pipeline/check-geschaetzt-ungefaehr.ts
 pipeline/check-geteilte-adressen.ts
 pipeline/check-gleiche-adresse.ts
 pipeline/check-gleichtag-grenze.ts
@@ -360,6 +362,7 @@ pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-weg.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
+pipeline/check-handbelege-erstausgabe-lauf.ts
 pipeline/check-handbelege-nein-ueberholt-lauf.ts
 pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts
@@ -388,6 +391,7 @@ pipeline/check-install-stellen.ts
 pipeline/check-interne-angaben.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
+pipeline/check-joyn-ablauf.ts
 pipeline/check-joyn-block-wache.ts
 pipeline/check-joyn-danach.ts
 pipeline/check-joyn-folgen-aus-tv.ts
@@ -944,3 +948,4 @@ tools/web-push-voll.test.ts
 tools/werkzeug-ohne-test-wache.mjs
 tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
+tools/zug-schalter-tests.mjs

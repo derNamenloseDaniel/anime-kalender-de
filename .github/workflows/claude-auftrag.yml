@@ -228,8 +228,9 @@ jobs:
             6. **`npm run build` dauert Minuten.** Ruf ihn gezielt auf, nicht nach
                jeder Zeile — sonst geht die Laufzeit fürs Bauen statt für die Arbeit drauf.
             7. Committe auf den Zweig `${{ inputs.zweig }}` und öffne einen
-               Pull Request gegen `main`:
-               `git switch -c ${{ inputs.zweig }} && git add -A && git commit && git push -u origin ${{ inputs.zweig }} && gh pr create --fill`
+               Pull Request gegen `zug`, wenn `tools/zug-aktiv.json` `"aktiv": true`
+               enthält (Sammelzug gelegt; `main` lässt dann nur Ausnahmen durch), sonst gegen `main`:
+               `git switch -c ${{ inputs.zweig }} && git add -A && git commit && git push -u origin ${{ inputs.zweig }} && gh pr create --fill --base <zug oder main>`
                **Niemals direkt auf `main` pushen** — das deployt sofort auf die
                Live-Seite.
             8. In den Pull-Request-Text gehören: was geändert wurde, womit du es

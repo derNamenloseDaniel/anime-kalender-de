@@ -19,7 +19,7 @@ export function Umschalter({ aktivDisc, streamLeer, discLeer, onWahl, T }: {
   if (streamLeer && discLeer) return null
   return (
     <div
-      className="ml-auto inline-flex shrink-0 self-start rounded-full border border-slate-300/60 bg-white/70 p-0.5 text-t3 dark:border-white/15 dark:bg-black/25"
+      className="ml-auto inline-flex shrink-0 self-start rounded-full border border-ak-rand bg-ak-flaeche p-0.5 text-t3"
       role="tablist"
       aria-label={T('where.umschalter')}
     >

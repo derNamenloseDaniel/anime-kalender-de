@@ -54,10 +54,11 @@ const teile: TitelKurz[] = [
   { id: 7, streams: [{ url: NF, teilBereich: { von: 1, bis: 10 } }, { url: NF, teilBereich: { von: 1, bis: 10 } }] },
   { id: 8, streams: [{ url: NF, teilBereich: { von: 1, bis: 10 } }, { url: NF, teilBereich: { von: 5, bis: 10 } }] },
   { id: 9, streams: [{}, {}] },
+  { id: 15, streams: [{ url: NF, teilBereich: { von: 1, bis: 10 } }, { url: NF, teilBereich: { von: 1, bis: 20 } }] },
 ]
 pruefe('zwei Titel mit doppelter Adresse (auch nicht benachbart) werden gezählt', zaehleTitel(doppelt).gleicheAdresse.join() === '1,2', zaehleTitel(doppelt).gleicheAdresse)
 pruefe('verschiedene Adressen, ein Weg, keine Wege: kein Treffer', zaehleTitel(sauber).gleicheAdresse.length === 0)
-pruefe('Teile derselben Seite mit verschiedenem Bereich (nur bis, nur von) und Wege ohne Adresse zählen nicht, gleicher Bereich zählt', zaehleTitel(teile).gleicheAdresse.join() === '7', zaehleTitel(teile).gleicheAdresse)
+pruefe('Teile derselben Seite mit verschiedenem Bereich (nur bis, nur von, beide) und Wege ohne Adresse zählen nicht, gleicher Bereich zählt', zaehleTitel(teile).gleicheAdresse.join() === '7', zaehleTitel(teile).gleicheAdresse)
 pruefe('dieselbe Adresse in zwei Titeln ist kein Fall dieses Zählers', zaehleTitel([sauber[0]!, sauber[1]!]).gleicheAdresse.length === 0)
 
 console.log('\nSuchadresse statt Titelseite:')
@@ -82,9 +83,10 @@ const belegt: TitelKurz[] = [
   { id: 22, streams: [{ url: NF, dub: true }] },
   { id: 23, streams: [{ url: NF2, dub: false, dubAbgeleitet: 'joyn-pauschal' }] },
   { id: 24, streams: [{ url: PRIME }] },
+  { id: 25, streams: [{ url: PRIME, dubAbgeleitet: 'kanal-erbt' }] },
 ]
 pruefe('dub true mit dubAbgeleitet: beide Titel, auch neben einem belegten Weg', zaehleTitel(angenommen).deutschAngenommen.join() === '20,21', zaehleTitel(angenommen).deutschAngenommen)
-pruefe('belegtes Ja, Nein mit Marke und Weg ohne Angabe zählen nicht', zaehleTitel(belegt).deutschAngenommen.length === 0, zaehleTitel(belegt).deutschAngenommen)
+pruefe('belegtes Ja, Nein mit Marke, Marke ohne Ja und Weg ohne Angabe zählen nicht', zaehleTitel(belegt).deutschAngenommen.length === 0, zaehleTitel(belegt).deutschAngenommen)
 
 console.log('\nRatsche:')
 const grenzen = (g: number, s: number, d: number): GrenzenStand => ({ stand: '2026-12-01', hoechstens: { gleicheAdresse: g, suchAdresse: s, deutschAngenommen: d } })

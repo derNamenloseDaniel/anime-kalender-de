@@ -13,11 +13,11 @@ export function VerlaufZeilen({ staende }: { staende: Stand[] }) {
   const { t } = useLang()
   if (!staende.length) return null
   return (
-    <ul className="ml-3 mt-0.5 space-y-1 border-l-2 border-slate-200 pb-1 pl-3 dark:border-slate-700" aria-label={t('news.verlauf')}>
+    <ul className="ml-3 mt-0.5 space-y-1 border-l-2 border-ak-rand pb-1 pl-3" aria-label={t('news.verlauf')}>
       {staende.map((s, i) => {
         const belege = s.m.belege?.length ? s.m.belege : istLink(s.m.quelle) ? [{ url: s.m.quelle!, name: hostVon(s.m.quelle!) }] : []
         return (
-          <li key={`${s.am}-${i}`} className="text-[11px] leading-4 text-slate-400 dark:text-slate-500">
+          <li key={`${s.am}-${i}`} className="text-[11px] leading-4 text-ak-leise">
             <span className="tabular-nums">{datumKurz(s.am)}</span>
             {s.ueberholtAm && <span> · {t('news.ueberholtAm', { datum: datumKurz(s.ueberholtAm) })}</span>}
             <span className="block line-through">{newsSatz(s.m)}</span>

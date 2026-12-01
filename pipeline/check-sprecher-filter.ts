@@ -5,7 +5,8 @@
 import { readFileSync } from 'node:fs'
 import { EMPTY_FILTERS, activeFilterCount, filterTitles, toggleFilter, type FilterState } from '../web/src/lib/filters.ts'
 import { baueAuswahl, kurzeTitelzeile, passtSprecher, sprecherVorschlaege, type SprecherEintrag } from '../web/src/lib/sprecher-auswahl.ts'
-import { sprecherGruppe } from '../shared/sprecher.ts'
+import { sprecherGruppe, sprecherGruppeFein } from '../shared/sprecher.ts'
+import { zuGrosseGruppen } from './bau/sprecher-index.ts'
 import { buildHash, parseHash } from '../web/src/lib/router.ts'
 import { kalenderBasis } from '../web/src/lib/kalender-filter.ts'
 import type { Title } from '../shared/types.ts'
@@ -63,6 +64,13 @@ pruefe('Titelzeile: drei, Rest als Zahl', kurzeTitelzeile(['A', 'B', 'C', 'D', '
 console.log('\nSprecher-Filter: Gruppen')
 pruefe('Gruppe: zwei Buchstaben, Umlaute und Großschreibung gefaltet', sprecherGruppe('Marie Schramm') === 'ma' && sprecherGruppe('Ömer Özdemir') === 'om')
 pruefe('Gruppe: nach einem Buchstaben ein Punkt gibt nur einen, ohne lateinischen Buchstaben `_`', sprecherGruppe('K. Dieter Klebsch') === 'k' && sprecherGruppe('日本') === '_')
+pruefe('Feine Gruppe: drei Buchstaben, kürzer wenn der Name endet, `_` ohne lateinischen Buchstaben', sprecherGruppeFein('Marie Schramm') === 'mar' && sprecherGruppeFein('Ömer Özdemir') === 'ome' && sprecherGruppeFein('Al') === 'al' && sprecherGruppeFein('日本') === '_')
+{
+  const titel = (n: number) => new Map([[n, { id: n, rollen: [`Figur ${n} ${'x'.repeat(40)}`] }]])
+  const namen = new Map([['Marie A', titel(1)], ['Marc B', titel(2)], ['Mara C', titel(3)], ['Olaf D', titel(4)], ['Ole E', titel(5)]])
+  pruefe('zu große Gruppen: nur „ma“ liegt über der Grenze, „ol“ bleibt (kleine Grenze, drei Namen gegen zwei)', [...zuGrosseGruppen(namen, 90)].join() === 'ma', [...zuGrosseGruppen(namen, 90)])
+  pruefe('zu große Gruppen: unter der Grenze keine', zuGrosseGruppen(namen, 100_000).size === 0)
+}
 
 console.log('\nSprecher-Filter: Bau und Oberfläche')
 const quelle = readFileSync('web/src/components/SprecherFilter.tsx', 'utf8')

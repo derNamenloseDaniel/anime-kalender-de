@@ -43,7 +43,7 @@ export function PanelBuehne({ reihenName, teilName, reihenTeile, buehnenBild, gr
     <>
       <div
         data-kopf
-        className="relative h-[200px] shrink-0 cursor-zoom-in overflow-hidden bg-slate-200 min-[512px]:h-[240px] dark:bg-slate-800"
+        className="relative h-[200px] shrink-0 cursor-zoom-in overflow-hidden bg-ak-flaeche-2 min-[512px]:h-[240px]"
         onClick={beiBannerKlick}
         onPointerEnter={coverVorwaermen}
         onTouchStart={coverVorwaermen}

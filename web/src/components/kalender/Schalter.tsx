@@ -21,7 +21,7 @@ export function Schalter({
       className="flex min-h-11 cursor-pointer items-center gap-3 text-left text-sm text-ak-text"
     >
       <span className={`relative h-[22px] w-[38px] shrink-0 rounded-full transition ${an ? 'bg-ak-akzent' : 'bg-ak-rand'}`}>
-        <span className={`absolute top-[3px] size-4 rounded-full transition-all ${an ? 'left-[19px] bg-[#0d0f14]' : 'left-[3px] bg-white shadow'}`} />
+        <span className={`absolute top-[3px] size-4 rounded-full transition-all ${an ? 'left-[19px] bg-ak-auf-akzent' : 'left-[3px] bg-white shadow'}`} />
       </span>
       {label && (
         <span className="flex flex-col">

@@ -96,7 +96,7 @@ export function AdminPanel({ token }: { token: string }) {
       </div>
 
       {output && (
-        <pre className="mt-3 max-h-72 overflow-auto rounded-lg bg-black/40 p-3 text-[11px] leading-relaxed text-slate-200">
+        <pre className="mt-3 max-h-72 overflow-auto rounded-lg bg-ak-flaeche p-3 text-[11px] leading-relaxed text-ak-text">
           {output}
         </pre>
       )}

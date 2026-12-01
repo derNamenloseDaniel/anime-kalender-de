@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-01",
+  "stand": "2026-12-02",
   "eintraege": [
     {
       "titel": "Jewel Catch! Teenieping",
@@ -112,6 +112,20 @@
       "anbieter": "unbekannt",
       "start": "2026-12-31",
       "seit": "2026-12-01"
+    },
+    {
+      "titel": "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu",
+      "id": 207782,
+      "anbieter": "unbekannt",
+      "start": "2027-01-01",
+      "seit": "2026-12-02"
+    },
+    {
+      "titel": "Atashinchi NEXT 3",
+      "id": 219924,
+      "anbieter": "unbekannt",
+      "start": "2027-01-01",
+      "seit": "2026-12-02"
     }
   ],
   "abgeloest": [

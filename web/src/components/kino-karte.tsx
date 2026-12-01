@@ -32,7 +32,7 @@ export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKartePr
         onClick={() => oeffne(f.titelId)}
         className="group flex w-full flex-col gap-1 text-left"
       >
-        <span className="relative block aspect-[2/3] w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-800">
+        <span className="relative block aspect-[2/3] w-full overflow-hidden rounded bg-ak-flaeche-2">
           {titel.coverImage && (
             <img
               {...coverBild(titel.coverImage, 150)}
@@ -43,7 +43,7 @@ export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKartePr
           )}
           <KinoPlakette kommt={kommt} text={zeile} />
         </span>
-        <span className="line-clamp-2 text-xs font-medium text-slate-800 group-hover:underline dark:text-slate-100">
+        <span className="line-clamp-2 text-xs font-medium text-ak-text group-hover:underline">
           {name}
         </span>
       </button>

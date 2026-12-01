@@ -94,7 +94,7 @@ export function folgeOhneAnbieter(event: ReleaseEvent, t: Translate, buendel?: R
  */
 export function anbieterZeile(event: ReleaseEvent, t: Translate, buendel: ReleaseEvent[] | undefined, art: KartenArt | undefined): string {
   if (art === 'imAngebot') return folgeOhneAnbieter(event, t, buendel)
-  const folge = !art && event.estimated && !event.time && !event.katalog ? folgeOhneAnbieter(event, t, buendel) : ''
+  const folge = !art && event.estimated && !event.time ? folgeOhneAnbieter(event, t, buendel) : ''
   return folge ? `${anbieterName(event.platform, event.sender)} · ≈ ${folge}` : anbieterUndFolge(event, t, buendel)
 }
 

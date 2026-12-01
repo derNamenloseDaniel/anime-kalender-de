@@ -67,20 +67,20 @@ export function InstallDialog() {
         aria-modal="true"
         aria-label={t('pwa.title')}
         onClick={(e) => e.stopPropagation()}
-        className="animate-fade-in w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-white/10 dark:bg-[#0d1220]"
+        className="animate-fade-in w-full max-w-sm rounded-2xl border border-ak-rand bg-ak-flaeche p-5 shadow-2xl"
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col items-center gap-3 text-center">
             <AppMark />
             <div className="min-w-0">
-              <p className="text-base font-semibold text-slate-900 dark:text-white">{t('pwa.title')}</p>
+              <p className="text-base font-semibold text-ak-text">{t('pwa.title')}</p>
               <p className="mt-1 text-sm text-ak-leise">{t('pwa.pitch')}</p>
             </div>
           </div>
 
           {needsManual ? (
             // Safari lässt sich nicht fernsteuern — hier hilft nur der Weg.
-            <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm leading-relaxed text-slate-600 dark:bg-white/5 dark:text-slate-300">
+            <p className="rounded-lg bg-ak-flaeche-2 px-3 py-2 text-sm leading-relaxed text-ak-leise">
               {t('pwa.iosHint')}
             </p>
           ) : null}

@@ -76,7 +76,10 @@ assert.deepEqual(alt.zeilen, [abgelaufenZeile(EINTRAG)], 'abgelaufener Eintrag: 
 
 // Der echte Eintrag im Repo trifft den Text, den bestand-bauen.yml erzeugt, und nur ihn.
 const echt = ladeBekannte()
-assert.equal(wendeBekannteAn(echt, [SPRECHER], jetzt).bekannt.length, 1, 'Repo-Eintrag trifft die sprecher-Warnung')
+// Der sprecher-Eintrag ist seit 01.12.2026 gestrichen (Ursache im Parser behoben): er darf keine sprecher-Warnung mehr abnehmen.
+assert.equal(wendeBekannteAn(echt, [SPRECHER], jetzt).bekannt.length, 0, 'Repo: sprecher-Warnung bleibt sichtbar')
+const TERMIN = { ...SPRECHER, notiz: SPRECHER.notiz.replace('sprecher', 'termin-fehlt-laufend') }
+assert.equal(wendeBekannteAn(echt, [TERMIN], jetzt).bekannt.length, echt.length ? 1 : 0, 'Repo-Eintrag trifft die termin-fehlt-laufend-Warnung')
 assert.equal(wendeBekannteAn(echt, [andereArt], jetzt).bekannt.length, 0, 'Repo-Eintrag verschluckt keine weitere Art')
 // Ein Kurzname („Bestandsbau“) traf nie eine Warnung (29.11.2026): jeder Eintrag nennt den `name:` eines Workflows.
 const wfDir = new URL('../.github/workflows/', import.meta.url)

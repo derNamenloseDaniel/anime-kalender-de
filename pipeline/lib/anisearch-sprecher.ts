@@ -25,11 +25,13 @@ export function sprecherAus(html: string): Sprecher {
   const de: DeutscheRolle[] = []
   let ja = 0
   for (const zeile of html.split('<tr>').slice(1)) {
-    const figur = /<th[^>]*data-title="([^"]*)"/.exec(zeile)?.[1]
-    if (!figur) continue
-    if (/class="seiyuuItem seiyuu_ja"/.test(zeile)) ja++
-    const deItem = /class="seiyuuItem seiyuu_de"[\s\S]*?<a href="person\/\d+,[^"]*">([^<]+)<\/a>/.exec(zeile)
-    if (deItem) de.push({ figur: entitaeten(figur), sprecher: entitaeten(deItem[1]!) })
+    const kopf = /<th[^>]*data-title="([^"]*)"/.exec(zeile)?.[1]
+    if (kopf === undefined) continue
+    if (kopf && /class="seiyuuItem seiyuu_ja"/.test(zeile)) ja++
+    const deItem = /class="seiyuuItem seiyuu_de"(?: title="([^"]*)")?[\s\S]*?<a href="person\/\d+,[^"]*">([^<]+)<\/a>/.exec(zeile)
+    // Nebenrollen führt aniSearch ohne Figurenkopf (`data-title=""`), den Rollennamen trägt dann das Feld der Zeile selbst.
+    const figur = kopf || deItem?.[1]
+    if (deItem && figur) de.push({ figur: entitaeten(figur), sprecher: entitaeten(deItem[2]!) })
   }
   return { de, ja }
 }

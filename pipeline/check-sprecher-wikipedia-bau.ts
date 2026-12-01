@@ -171,6 +171,27 @@ try {
 zurueck()
 pruefe('ohne Handliste: kein Abbruch, Warnzeile nennt die Datei, AniList-Rollen bleiben', !abbruch && !!ohneListe?.has(900010) && zeilen.some((z) => z.endsWith('wikipedia-sprecher-seiten.yaml nicht lesbar (fehlt): keine Wikipedia-Sprecher')), abbruch ? String(abbruch) : zeilen)
 
+console.log('\nSprecher-Index: zu große Gruppe wird nach drei Buchstaben geteilt')
+{
+  let z = 12345
+  const rauschen = (): string => Array.from({ length: 2000 }, () => ((z = (z * 1103515245 + 12345) % 2147483648), String.fromCharCode(97 + ((z >> 8) % 26)))).join('')
+  const ids = [900101, 900102, 900103]
+  ids.forEach((id, i) => schreibe(`public/data/voices/${id}.json`, { titleId: id, roles: [{ character: rauschen(), actor: ['Mara Qu', 'Matt Ro', 'Mack Si'][i] }] }))
+  const lese = (): [string, number, string][] => (JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'sprecher.json'), 'utf8')) as { sprecher: [string, number, string][] }).sprecher
+  const datei = (g: string): string => join(wurzel, 'public', 'data', 'sprecher', `${g}.json`)
+  schreibeSprecherIndex({ ausgeliefert: new Set(ids), gruppeMax: 1_000_000 })
+  pruefe('unter der Grenze bleibt es bei zwei Buchstaben', lese().map((s) => s[2]).join() === 'ma,ma,ma' && existsSync(datei('ma')), lese())
+  schreibeSprecherIndex({ ausgeliefert: new Set(ids), gruppeMax: 2_500 })
+  pruefe('über der Grenze: je Name die Gruppe mit drei Buchstaben, die grobe Datei entfällt', lese().map((s) => s[2]).sort().join() === 'mac,mar,mat' && existsSync(datei('mar')) && !existsSync(datei('ma')), lese())
+  let fehler = ''
+  try {
+    schreibeSprecherIndex({ ausgeliefert: new Set(ids), gruppeMax: 100 })
+  } catch (e) {
+    fehler = String(e)
+  }
+  pruefe('auch nach der Teilung zu große Gruppe bricht den Bau ab', /Sprecher-Gruppe „ma[crt]" ist gepackt \d+ Bytes — Grenze 100/.test(fehler), fehler)
+}
+
 rmSync(wurzel, { recursive: true, force: true })
 if (verletzt) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)

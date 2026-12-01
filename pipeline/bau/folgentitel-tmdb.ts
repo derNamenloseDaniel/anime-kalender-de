@@ -35,13 +35,13 @@ export function echterTitel(f: TmdbFolge): string | undefined {
 }
 
 /** Unser Name (auch ohne angehängte Staffelzahl „… II", „… 3": TMDB führt die Staffeln unter dem Namen der ersten, Landei II, 06.10.2026) gleich dem TMDB-Namen. */
-function serieHeisstGleich(titel: Title, tmdbSerie: string | undefined): boolean {
+export function serieHeisstGleich(titel: Title, tmdbSerie: string | undefined): boolean {
   const unser = [titel.titleDe, titel.titleEn, titel.titleRomaji].map(tmdbName).flatMap((n) => [n, n.replace(/(?:iii|ii|iv|[2-5])$/, '')])
   return Boolean(tmdbSerie) && unser.includes(tmdbName(tmdbSerie))
 }
 
 /** Die TMDB-Staffeln ab 1 (Staffel 0 = Specials fällt weg), Folgen nach Nummer; `undefined` bei Lücke in Staffel- oder Folgennummern. */
-function lueckenloseStaffeln(folgen: TmdbFolge[]): TmdbFolge[][] | undefined {
+export function lueckenloseStaffeln(folgen: TmdbFolge[]): TmdbFolge[][] | undefined {
   const jeStaffel = new Map<number, TmdbFolge[]>()
   for (const f of folgen) if (f.s >= 1) jeStaffel.set(f.s, [...(jeStaffel.get(f.s) ?? []), f])
   const staffeln = [...jeStaffel.entries()].sort((a, b) => a[0] - b[0])
@@ -84,7 +84,7 @@ function passtZu(v: string, f: TmdbFolge | undefined): boolean {
  * eigenen Nummer gleichen (abweichende Übersetzungen sind häufig, darum zählt nur Verschiebung als Widerspruch). Ohne vorhandene
  * Titel gibt es keinen Vergleich und keinen Widerspruch.
  */
-function reihenfolgeStimmt(nachNummer: Map<number, TmdbFolge>, vorhanden: Map<number, string>): boolean {
+export function reihenfolgeStimmt(nachNummer: Map<number, TmdbFolge>, vorhanden: Map<number, string>): boolean {
   let verglichen = 0
   let eigene = 0
   for (const [nr, v] of vorhanden) {

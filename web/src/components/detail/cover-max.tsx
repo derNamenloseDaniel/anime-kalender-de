@@ -122,14 +122,14 @@ function CoverSchicht({ bild, label, titel, gr, schliessen, onZu, onKaputt }: {
       aria-modal="true"
       aria-label={`${label}: ${titel}`}
       onClick={(e) => { e.stopPropagation(); onZu() }}
-      className="fixed inset-0 z-[80] grid grid-cols-1 grid-rows-1 cursor-zoom-out place-items-center bg-black/90 p-3"
+      className="fixed inset-0 z-[80] grid grid-cols-1 grid-rows-1 ak-immer-dunkel cursor-zoom-out place-items-center bg-ak-grund/90 p-3"
     >
       <img src={bild} alt={titel} className={`[grid-area:1/1] h-full w-full object-contain transition-opacity ${geladen ? 'opacity-0' : ''}`} />
       <button
         ref={schliessen}
         type="button"
         aria-label="Schließen"
-        className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-xl text-white hover:bg-black/80"
+        className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-ak-grund/60 text-xl text-ak-text hover:bg-ak-grund/80"
       >
         ✕
       </button>

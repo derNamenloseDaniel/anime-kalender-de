@@ -173661,6 +173661,7 @@
           "language": "Englisch",
           "title": "Bumpety Boo",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "1989 - ?",
           "publisher": [
             "Saban Entertainment",
@@ -173710,7 +173711,7 @@
         "Bumpty Boo"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:35.280Z"
+    "fetchedAt": "2026-12-01T04:04:13.555Z"
   },
   "3435": {
     "anisearchId": 1225,
@@ -174100,7 +174101,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:42.440Z"
+    "fetchedAt": "2026-12-01T04:04:20.325Z"
   },
   "3447": {
     "anisearchId": 6845,
@@ -174494,12 +174495,12 @@
     "descriptionDe": "In einer verschneiten Winternacht stand ein kleines Mädchen verloren im Schnee. Ihr Name war Yuki – und diesen Moment in ihrem Leben, in dem sie zum ersten Mal einem Vampir begegnete, der sie aus dem Nichts auftauchend angriff, würde sie niemals vergessen. Doch neben der Bestie gab es in jener Nacht noch einen anderen, weitaus freundlicheren Vampir, der sie gerettet hat und ihr den Ratschlag mit auf den Weg gab, dass sie niemals in die Augen eines Vertreters seiner Art schauen darf – denn sonst würde sie unweigerlich von ihm versklavt werden.\n\nInzwischen ist sie eine Oberschülerin, und da sie noch dazu die Adoptivtochter von Kaien Cross ist, dem Schulleiter der angesehenen Cross Academy, ist es fast schon selbstverständlich, dass sie dort zu einem »Guardian« aufgestiegen ist, der sich für den Schutz und den Frieden aller Schüler einsetzt. Das bedeutet auch, dass sie Sorge dafür tragen muss, dass die Schüler der Day Class nichts von den Aktivitäten der aus Vampiren zusammengesetzten Night Class erfahren dürfen. Hierbei wird sie vor allem von ihrem Kindheitsfreund Zero Kiryu unterstützt, dessen Eltern von dem reinblütigen Vampir Shizuka Hiou getötet wurden, was bis heute einen tiefen Hass in ihm schürt.\n\nDoch nicht alle sind der Meinung, dass es auch gute Vampire gibt und dass die Schüler der Night Class ihren blutdürstigen Trieben für immer abgeschworen haben. Das Zusammenleben von Vampiren und Menschen wird deswegen auf eine harte Probe gestellt, als Yuki und ihr einstiger Retter, der reinblütige Vampir und Anführer der Night Class, Kaname Kuran, aufeinandertreffen und klar wird, dass er seit jenem kalten Tag vor zehn Jahren unsterblich in sie verliebt ist. \n\nQuelle: www.anisearch.de/anime/4714",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0DXCMLM5M?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/GR24GNVM6/vampire-knight"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0DXCMLM5M?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -174604,7 +174605,7 @@
         "Vampire Kishi"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:49.835Z"
+    "fetchedAt": "2026-12-01T04:04:27.095Z"
   },
   "3458": {
     "anisearchId": 472,
@@ -175616,7 +175617,7 @@
         "Tachikomatic Days 2"
       ]
     },
-    "fetchedAt": "2026-10-31T06:07:56.979Z"
+    "fetchedAt": "2026-12-01T04:04:33.851Z"
   },
   "3486": {
     "anisearchId": 761,
@@ -175710,7 +175711,7 @@
         "Murasaki Shikibu’s Tale of Genji"
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:04.132Z"
+    "fetchedAt": "2026-12-01T04:04:40.605Z"
   },
   "3490": {
     "anisearchId": 3843,
@@ -176181,7 +176182,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:11.280Z"
+    "fetchedAt": "2026-12-01T04:04:47.371Z"
   },
   "3509": {
     "anisearchId": 1101,
@@ -177448,7 +177449,7 @@
         "Ancient Ruler Dinosaur King"
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:18.440Z"
+    "fetchedAt": "2026-12-01T04:04:54.134Z"
   },
   "3577": {
     "anisearchId": 4697,
@@ -177641,7 +177642,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:25.623Z"
+    "fetchedAt": "2026-12-01T04:05:00.995Z"
   },
   "3593": {
     "anisearchId": 4819,
@@ -178620,7 +178621,7 @@
         "Siamo fatti così"
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:32.778Z"
+    "fetchedAt": "2026-12-01T04:05:07.754Z"
   },
   "3625": {
     "anisearchId": 106,
@@ -179171,7 +179172,7 @@
         "When They Cry 3"
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:39.946Z"
+    "fetchedAt": "2026-12-01T04:05:14.529Z"
   },
   "3653": {
     "anisearchId": 4654,
@@ -180809,7 +180810,7 @@
         "Familiar of Zero Staffel 3"
       ]
     },
-    "fetchedAt": "2026-10-31T06:08:47.115Z"
+    "fetchedAt": "2026-12-01T04:05:21.309Z"
   },
   "3713": {
     "anisearchId": 4808,
@@ -180933,7 +180934,7 @@
       ],
       "adaptedFrom": "Märchen"
     },
-    "fetchedAt": "2026-10-31T06:08:54.284Z"
+    "fetchedAt": "2026-12-01T04:05:28.064Z"
   },
   "3723": {
     "anisearchId": 4122,
@@ -180994,7 +180995,7 @@
         "Koala Boy Kokki"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:01.430Z"
+    "fetchedAt": "2026-12-01T04:05:34.815Z"
   },
   "3724": {
     "anisearchId": 1832,
@@ -181665,7 +181666,7 @@
         "The Forest is Alive"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:08.595Z"
+    "fetchedAt": "2026-12-01T04:05:41.575Z"
   },
   "3752": {
     "anisearchId": 3086,
@@ -181742,7 +181743,7 @@
         "Nagagutsu wo Haita Neko: 80 Nichikan Sekai Isshuu"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:15.742Z"
+    "fetchedAt": "2026-12-01T04:05:48.322Z"
   },
   "3754": {
     "anisearchId": 2700,
@@ -181895,7 +181896,7 @@
         "World’s Famous Stories for Children: Thumb Princess"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:22.902Z"
+    "fetchedAt": "2026-12-01T04:05:55.305Z"
   },
   "3757": {
     "anisearchId": 810,
@@ -181972,7 +181973,7 @@
         "Aladin und die Wunderlampe"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:30.044Z"
+    "fetchedAt": "2026-12-01T04:06:02.060Z"
   },
   "3758": {
     "anisearchId": 1229,
@@ -182122,7 +182123,7 @@
         "Grimm’s Fairy Tales: The Golden Bird"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:37.204Z"
+    "fetchedAt": "2026-12-01T04:06:08.812Z"
   },
   "3761": {
     "anisearchId": 3109,
@@ -182224,7 +182225,7 @@
         "Woof-woof Three Musketeers"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:44.351Z"
+    "fetchedAt": "2026-12-01T04:06:15.564Z"
   },
   "3762": {
     "anisearchId": 1960,
@@ -182683,7 +182684,7 @@
         "The Garden of Sinners: Chapter 2"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:51.525Z"
+    "fetchedAt": "2026-12-01T04:06:22.336Z"
   },
   "3783": {
     "anisearchId": 5392,
@@ -182783,7 +182784,7 @@
         "The Garden of Sinners: Remaining Sense of Pain"
       ]
     },
-    "fetchedAt": "2026-10-31T06:09:58.685Z"
+    "fetchedAt": "2026-12-01T04:06:29.099Z"
   },
   "3784": {
     "anisearchId": 4678,
@@ -182815,7 +182816,8 @@
             "Madman Entertainment",
             "Amazon.com, Inc.",
             "Periscoop Film",
-            "GKIDS Inc."
+            "GKIDS Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182826,7 +182828,8 @@
           "released": "17.09.2010",
           "publisher": [
             "LEONINE Anime",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182839,7 +182842,8 @@
             "Selecta Visión S.L.U.",
             "Amazon.com, Inc.",
             "Zima Entertainment",
-            "GKIDS Inc."
+            "GKIDS Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182850,7 +182854,8 @@
           "released": "23.11.2010",
           "publisher": [
             "Dybex S.A.",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182861,7 +182866,8 @@
           "released": "30.12.2010",
           "publisher": [
             "Dynit SRL",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         }
       ],
@@ -182898,6 +182904,10 @@
         {
           "name": "Gkids",
           "url": "https://gkids.com/films/evangelion222/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/evangelion-2-22-you-can-not-advance/"
         }
       ],
       "synonyms": [
@@ -182905,7 +182915,7 @@
         "Evangelion: 2.22 - Sie können (nicht) vorrücken."
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:05.871Z"
+    "fetchedAt": "2026-12-01T04:06:35.873Z"
   },
   "3785": {
     "anisearchId": 4679,
@@ -182936,7 +182946,8 @@
             "Manga Entertainment Ltd.",
             "Madman Entertainment",
             "Amazon.com, Inc.",
-            "Periscoop Film"
+            "Periscoop Film",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182947,7 +182958,8 @@
           "released": "13.12.2013",
           "publisher": [
             "LEONINE Anime",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182959,7 +182971,8 @@
           "publisher": [
             "Selecta Visión S.L.U.",
             "Amazon.com, Inc.",
-            "Zima Entertainment"
+            "Zima Entertainment",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182970,7 +182983,8 @@
           "released": "07.2013",
           "publisher": [
             "Dybex S.A.",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -182981,7 +182995,8 @@
           "released": "25.09.2013",
           "publisher": [
             "Dynit SRL",
-            "Amazon.com, Inc."
+            "Amazon.com, Inc.",
+            "Netflix, Inc."
           ]
         }
       ],
@@ -183004,7 +183019,8 @@
           "name": "Mahiro MAEDA"
         },
         {
-          "name": "Masayuki"
+          "name": "Masayuki",
+          "role": "Direction"
         },
         {
           "name": "Shirou SAGISU",
@@ -183016,6 +183032,10 @@
         {
           "name": "Evangelion",
           "url": "https://www.evangelion.co.jp/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/evangelion-3-33-you-can-not-redo/"
         }
       ],
       "synonyms": [
@@ -183025,7 +183045,7 @@
         "Evangelion: 3.33 - Du kannst es (nicht) wieder in Ordnung bringen."
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:13.040Z"
+    "fetchedAt": "2026-12-01T04:06:42.638Z"
   },
   "3786": {
     "anisearchId": 4680,
@@ -183055,7 +183075,8 @@
             "Amazon.com, Inc.",
             "GKIDS Inc.",
             "Encore Films Pte. Ltd.",
-            "Anime Limited (UK)"
+            "Anime Limited (UK)",
+            "Netflix, Inc."
           ]
         },
         {
@@ -183066,7 +183087,8 @@
           "released": "13.08.2021",
           "publisher": [
             "Amazon.com, Inc.",
-            "LEONINE Anime"
+            "LEONINE Anime",
+            "Netflix, Inc."
           ]
         },
         {
@@ -183078,7 +183100,8 @@
           "publisher": [
             "Amazon.com, Inc.",
             "Selecta Visión S.L.U.",
-            "GKIDS Inc."
+            "GKIDS Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -183089,7 +183112,8 @@
           "released": "13.08.2021",
           "publisher": [
             "Amazon.com, Inc.",
-            "GKIDS Inc."
+            "GKIDS Inc.",
+            "Netflix, Inc."
           ]
         },
         {
@@ -183100,7 +183124,8 @@
           "released": "13.08.2021",
           "publisher": [
             "Amazon.com, Inc.",
-            "Dynit SRL"
+            "Dynit SRL",
+            "Netflix, Inc."
           ]
         }
       ],
@@ -183168,7 +183193,7 @@
         "Rebuild of Evangelion: Final"
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:20.213Z"
+    "fetchedAt": "2026-12-01T04:06:49.406Z"
   },
   "3787": {
     "anisearchId": 3509,
@@ -183736,7 +183761,7 @@
         "Shirayuki-hime no Densetsu"
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:34.526Z"
+    "fetchedAt": "2026-12-01T04:06:56.159Z"
   },
   "3810": {
     "anisearchId": 670,
@@ -183803,7 +183828,7 @@
         "Belfy and Lillabit"
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:41.673Z"
+    "fetchedAt": "2026-12-01T04:07:02.913Z"
   },
   "3811": {
     "anisearchId": 2119,
@@ -183915,7 +183940,7 @@
         "Dream Star Button Nose"
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:49.058Z"
+    "fetchedAt": "2026-12-01T04:07:09.661Z"
   },
   "3813": {
     "anisearchId": 1782,
@@ -184347,7 +184372,7 @@
         "Maegamitaro"
       ]
     },
-    "fetchedAt": "2026-10-31T06:10:56.199Z"
+    "fetchedAt": "2026-12-01T04:07:16.415Z"
   },
   "3829": {
     "anisearchId": 2409,
@@ -184512,7 +184537,7 @@
         "Chobin the Star Child"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:03.361Z"
+    "fetchedAt": "2026-12-01T04:07:23.163Z"
   },
   "3835": {
     "anisearchId": 3283,
@@ -184625,7 +184650,7 @@
         "Jolie the Great Dog"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:10.507Z"
+    "fetchedAt": "2026-12-01T04:07:29.917Z"
   },
   "3837": {
     "anisearchId": 2288,
@@ -185001,7 +185026,7 @@
         "Jolly Joker"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:17.674Z"
+    "fetchedAt": "2026-12-01T04:07:36.669Z"
   },
   "3843": {
     "anisearchId": 532,
@@ -185082,10 +185107,12 @@
         "Ali Baba to Yonju-hiki no Touzoku",
         "Alibaba to Yonjubiki no Tozoku",
         "Alibaba and the Forty Thieves",
-        "Ali Baba und die 40 Räuber"
+        "Ali Baba und die 40 Räuber",
+        "Ali Cats und der fliegende Professor",
+        "Ali Baba et les quarante voleurs"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:24.821Z"
+    "fetchedAt": "2026-12-01T04:07:43.427Z"
   },
   "3844": {
     "anisearchId": 2604,
@@ -187272,10 +187299,11 @@
         "Kidou Senshi Gundam 00 2nd Season",
         "Kidou Senshi Gundam 00 Season Two",
         "機動戦士ガンダム00 第2シーズン",
-        "Gundam 00 Season Two"
+        "Gundam 00 Season Two",
+        "Mobile Suit Gundam 00 Season 2"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:39.142Z"
+    "fetchedAt": "2026-12-01T04:07:50.188Z"
   },
   "3929": {
     "anisearchId": 4086,
@@ -189135,7 +189163,7 @@
         "Pokémon: Giratina and the Sky Warrior"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:46.318Z"
+    "fetchedAt": "2026-12-01T04:07:56.953Z"
   },
   "4028": {
     "anisearchId": 4849,
@@ -189880,11 +189908,15 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0CN5T82TL?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0H4LGN96W?tag=anisearch.de-21"
       },
       {
         "provider": "filmfriend-de",
         "url": "https://www.filmfriend.de/de/episodes/2d01f700-837b-4f8a-9127-a6227d712bda"
+      },
+      {
+        "provider": "joyn-(de)",
+        "url": "https://www.joyn.de/serien/clannad-dpp0mkvw37d3/1-24-ova-das-tomoyo-kapitel"
       },
       {
         "provider": "animation-digital-network-(de)",
@@ -189975,7 +190007,7 @@
         "Clannad: Episode 24"
       ]
     },
-    "fetchedAt": "2026-10-31T06:11:53.479Z"
+    "fetchedAt": "2026-12-01T04:08:03.728Z"
   },
   "4060": {
     "anisearchId": 3494,
@@ -190055,7 +190087,7 @@
         "Grimm’s Fairy Tales"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:00.638Z"
+    "fetchedAt": "2026-12-01T04:08:10.484Z"
   },
   "4061": {
     "anisearchId": 2599,
@@ -190130,7 +190162,7 @@
         "New Grimm Masterpiece Theater"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:07.780Z"
+    "fetchedAt": "2026-12-01T04:08:17.234Z"
   },
   "4062": {
     "anisearchId": 4208,
@@ -190234,7 +190266,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:14.959Z"
+    "fetchedAt": "2026-12-01T04:08:24.014Z"
   },
   "4066": {
     "anisearchId": 4953,
@@ -190952,7 +190984,7 @@
         "Wonder Beat Scrumble"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:22.102Z"
+    "fetchedAt": "2026-12-01T04:08:30.767Z"
   },
   "4085": {
     "anisearchId": 7417,
@@ -191329,7 +191361,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:29.271Z"
+    "fetchedAt": "2026-12-01T04:08:37.536Z"
   },
   "4095": {
     "anisearchId": 168,
@@ -191695,7 +191727,7 @@
         "Trigun the Movie"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:36.423Z"
+    "fetchedAt": "2026-12-01T04:08:44.513Z"
   },
   "4107": {
     "anisearchId": 4842,
@@ -192347,7 +192379,7 @@
         "Bauzi: Der kleine Pinguin"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:43.583Z"
+    "fetchedAt": "2026-12-01T04:08:51.272Z"
   },
   "4147": {
     "anisearchId": 359,
@@ -193142,7 +193174,7 @@
         "Darker than Black: Unter den völlig erblühten Kirschblüten"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:50.738Z"
+    "fetchedAt": "2026-12-01T04:08:58.027Z"
   },
   "4183": {
     "anisearchId": 1576,
@@ -193655,12 +193687,12 @@
     "descriptionDe": "In »Ikki Tousen: Great Guardians« ist der Konflikt mit Moutoku überstanden, die Lage in Kanto scheint sich etwas zu beruhigen. Hakufu, nun frei von der Furcht, die Kontrolle über ihre Drachenkraft zu verlieren, will jedoch keineswegs stillsitzen. Ihr Ziel: die Welt zu bereisen und starke Gegner zu bezwingen. Das Vorhaben könnte sich allerdings verzögern, denn unvermittelt erscheint vor ihr ein Mädchen, Chuubou, und behauptet, ihre Schwester zu sein. Nach anfänglicher Überraschung akzeptiert Hakufu den Umstand und lässt Chuubou sogar bei sich zu Hause einziehen. Bald aber gibt es in ihrem Umfeld die ersten Zweifel, ob die beiden wirklich verwandt sind.\n\nDie weit größere Überraschung ist aber das plötzliche Wiederauftauchen der totgeglaubten Housen Ryofu. Unchou Kan’u ist die Erste, die feststellen muss, dass Housen nichts von ihren Fähigkeiten eingebüßt hat; Unchou unterliegt praktisch chancenlos. Im krassen Gegensatz dazu hat Housen offenbar sämtliche Erinnerungen verloren und tut sich schwer damit, sie – trotz reichlich Unterstützung aus ihrem einstigen Umfeld – wiederzuerlangen. Und wie kann Housen nach ihrem damaligen Opfer noch am Leben sein? \n\nQuelle: www.anisearch.de/anime/4748",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHK596BV?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/ikki-tousen"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHK596BV?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -193743,7 +193775,7 @@
         "Ikkitousen: Season 3"
       ]
     },
-    "fetchedAt": "2026-10-31T06:12:57.909Z"
+    "fetchedAt": "2026-12-01T04:09:04.804Z"
   },
   "4197": {
     "anisearchId": 4847,
@@ -193926,7 +193958,7 @@
         "The Tales of the Knights of the Round Table: King Arthur"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:05.056Z"
+    "fetchedAt": "2026-12-01T04:09:11.560Z"
   },
   "4200": {
     "anisearchId": 2512,
@@ -194934,7 +194966,7 @@
         "Psalms of Planets Eureka Seven: Pocket Full of Rainbows"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:19.552Z"
+    "fetchedAt": "2026-12-01T04:09:18.327Z"
   },
   "4250": {
     "anisearchId": 2907,
@@ -195281,7 +195313,7 @@
         "The Garden of Sinners: The Hollow Shrine"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:26.719Z"
+    "fetchedAt": "2026-12-01T04:09:25.091Z"
   },
   "4282": {
     "anisearchId": 5394,
@@ -195384,7 +195416,7 @@
         "The Garden of Sinners: Paradox Spiral"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:33.886Z"
+    "fetchedAt": "2026-12-01T04:09:31.863Z"
   },
   "4286": {
     "anisearchId": 2172,
@@ -195590,7 +195622,7 @@
         "Hokuto no Ken: Toki Densetsu"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:41.048Z"
+    "fetchedAt": "2026-12-01T04:09:38.627Z"
   },
   "4314": {
     "anisearchId": 3216,
@@ -197405,12 +197437,12 @@
     "descriptionDe": "Während einer Probe in der Domoto-Musikakademie werden zwei Musiker bei einem brutalen Bombenattentat getötet, die Musikerin Souko Kawabe überlebt den Anschlag außerdem nur um Haaresbreite. Gefunden wird am Tatort lediglich das Mittelstück einer Querflöte, aber Conan Edogawa beobachtet am Tag danach in der Nähe der Akademie auch einen alten Mann, der eine Klaviertaste aufhebt. Schon wenig später wird ein anderer Musiker durch eine Gasexplosion in seinem Haus getötet und auch an diesem Ort wird ein Stück einer Querflöte gefunden. Als Conan, Kogoro und andere bekannte Gesichter zu einem Konzert in der Akademie eingeladen werden, landen sie bei all dieser Aufregung mittendrin und sogar Genta scheint nicht mehr sicher zu sein. Wer steckt hinter den Morden? \n\nQuelle: www.anisearch.de/anime/4616",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGHZLCMK?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-12-die-partitur-des-grauens-unbekannt-811393?ssid=400590"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGHZLCMK?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -197492,7 +197524,7 @@
         "Meitantei Conan Movie 12"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:48.426Z"
+    "fetchedAt": "2026-12-01T04:09:45.391Z"
   },
   "4450": {
     "anisearchId": 10051,
@@ -197896,10 +197928,11 @@
         "Fantasy Adventure: Adventures of Puss’n Boots",
         "Nagagutsu o Haita Neko no Boken",
         "Nagagutsu wo Haita Neko no Boken",
-        "Puss’n Boots"
+        "Puss’n Boots",
+        "Nagagutsu wo Haita Neko no Bouken"
       ]
     },
-    "fetchedAt": "2026-10-31T06:13:55.565Z"
+    "fetchedAt": "2026-12-01T04:09:52.146Z"
   },
   "4469": {
     "anisearchId": 4664,
@@ -198120,7 +198153,7 @@
         "Lucky Star JK"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:02.723Z"
+    "fetchedAt": "2026-12-01T04:09:58.917Z"
   },
   "4475": {
     "anisearchId": 1701,
@@ -198336,7 +198369,7 @@
         "Westward Voyage"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:09.874Z"
+    "fetchedAt": "2026-12-01T04:10:05.672Z"
   },
   "4483": {
     "anisearchId": 4818,
@@ -198870,7 +198903,7 @@
         "The White Snake Enchantress"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:17.024Z"
+    "fetchedAt": "2026-12-01T04:10:12.428Z"
   },
   "4514": {
     "anisearchId": 1637,
@@ -198962,7 +198995,7 @@
         "Seton Doubutsuki: Kuma no Ko Jacky"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:24.169Z"
+    "fetchedAt": "2026-12-01T04:10:19.178Z"
   },
   "4515": {
     "anisearchId": 742,
@@ -199034,7 +199067,7 @@
         "Seton Doubutsuki: Risu no Banner"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:31.314Z"
+    "fetchedAt": "2026-12-01T04:10:25.943Z"
   },
   "4521": {
     "anisearchId": 4622,
@@ -200251,7 +200284,7 @@
         "Corpse Princess: Shikabane Hime"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:38.468Z"
+    "fetchedAt": "2026-12-01T04:10:32.710Z"
   },
   "4584": {
     "anisearchId": 4151,
@@ -200288,7 +200321,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:45.613Z"
+    "fetchedAt": "2026-12-01T04:10:39.461Z"
   },
   "4586": {
     "anisearchId": 1450,
@@ -200527,7 +200560,7 @@
         "Wind in the Willows"
       ]
     },
-    "fetchedAt": "2026-10-31T06:14:52.761Z"
+    "fetchedAt": "2026-12-01T04:10:46.210Z"
   },
   "4614": {
     "anisearchId": 2357,
@@ -204352,10 +204385,11 @@
         "Bleach: Fade to Black - Kimi no Na wo Yobu",
         "Bleach: Goodbye",
         "Rukia",
-        "Bleach: The Movie 3 - Fade to Black"
+        "Bleach: The Movie 3 - Fade to Black",
+        "Gekijouban Bleach: Fade to Black Kimi no Na wo Yobu"
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:06.828Z"
+    "fetchedAt": "2026-12-01T04:03:26.089Z"
   },
   "4851": {
     "anisearchId": 3753,
@@ -218479,7 +218513,7 @@
   },
   "5630": {
     "anisearchId": 5171,
-    "descriptionDe": "Am 22. November des Jahres 2010 treffen zehn Langstreckenraketen das japanische Festland. Dieser, später als der „Sorglose Montag“ in die Geschichte eingehende und vorher noch nie da gewesene, terroristische Akt der Zerstörung, sollte bald vergessen werden. Denn scheinbar kostete dieser keine Opfer unter der Bevölkerung. Drei Monate später …\n\nSaki Morimi ist eine junge Frau, welche sich zurzeit auf der Abschlussreise in den Vereinigten Staaten von Amerika befindet. Vor dem Weißen Haus in Washington DC stehend, ereilt sie plötzlich Ärger, vor dem sie nur dank dem unerwarteten Eingreifen eines ihrer Landsmänner bewahrt wird. Der Mann, der sich ihr als Akira Takizawa vorstellt, ist für sie ein Mysterium. Er scheint sein Gedächtnis verloren zu haben und ist obendrein, bis auf die Waffe in der einen und das Handy in der anderen Hand, splitterfasernackt. Noch verdächtiger ist der Betrag, der sich auf dem Handy befindet: 8,2 Milliarden Yen in digitaler Währung. \n\nQuelle: www.anisearch.de/anime/5171",
+    "descriptionDe": "Als die junge Studentin Saki Morimi während ihrer Abschlussreise nach Washington D.C. vor dem Weißen Haus in Schwierigkeiten gerät, wird sie völlig unerwartet von einem Landsmann gerettet. Dieser stellt sich als Akira Takizawa vor, gibt ihr aber sofort riesige Rätsel auf. Er hat nicht nur sein komplettes Gedächtnis verloren, sondern steht auch splitterfasernackt vor ihr. Lediglich bewaffnet mit einer Pistole in der einen und einem seltsamen Handy in der anderen Hand. Auf diesem Gerät befindet sich ein digitales Guthaben von unglaublichen 8,2 Milliarden Yen.\n\nGemeinsam kehren die beiden nach Japan zurück, wo das Land nur wenige Monate zuvor von einer beispiellosen Raketenattacke erschüttert wurde, bei der wie durch ein Wunder niemand zu Schaden kam. Während die Öffentlichkeit diesen Vorfall längst verdrängt hat, merken Saki und Akira schnell, dass all diese Ereignisse irgendwie miteinander zusammenhängen. Auf der Suche nach Akiras wahrer Identität und seinen verlorenen Erinnerungen geraten sie immer tiefer in ein gefährliches Netz aus politischen Intrigen. Dabei muss Akira herausfinden, was es wirklich mit dem mysteriösen Geld auf seinem Handy auf sich hat und welche Rolle er in diesem großen Spiel einnimmt. \n\nQuelle: www.anisearch.de/anime/5171",
     "streams": [
       {
         "provider": "amazon-de",
@@ -218571,7 +218605,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:13.988Z"
+    "fetchedAt": "2026-12-01T04:03:32.867Z"
   },
   "5631": {
     "anisearchId": 5260,
@@ -219493,7 +219527,7 @@
         "Guerra cibernética"
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:21.137Z"
+    "fetchedAt": "2026-12-01T04:03:39.633Z"
   },
   "5682": {
     "anisearchId": 5185,
@@ -258637,7 +258671,7 @@
         "Bleach: Hell Chapter"
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:28.275Z"
+    "fetchedAt": "2026-12-01T04:03:46.392Z"
   },
   "8248": {
     "anisearchId": 6477,
@@ -283406,7 +283440,7 @@
         "Yugioh! Zexal"
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:42.555Z"
+    "fetchedAt": "2026-12-01T04:10:52.977Z"
   },
   "10016": {
     "anisearchId": 6882,
@@ -299913,7 +299947,7 @@
         "Hunter x Hunter (2011)"
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:49.844Z"
+    "fetchedAt": "2026-12-01T04:03:53.249Z"
   },
   "11069": {
     "anisearchId": 6678,
@@ -302595,7 +302629,12 @@
   "11433": {
     "anisearchId": 7266,
     "descriptionDe": "Während Kaito Kirishima mit seiner Kamera die Sterne von einem Staudamm aus filmt, schlägt plötzlich in seiner Nähe ein Asteroid ein, durch dessen Wucht er schwer verletzt und von der Kaimauer geschleudert wird. Als er am nächsten Morgen unversehrt in seinem Zimmer aufwacht, ist das einzige, an das er sich noch erinnern kann, eine Hand, die ihn griff und ihn vor dem Absturz in die Tiefe rettete. Noch immer verwirrt, was eigentlich passiert ist, trifft er in der Schule auf die rätselhafte Austauschschülerin Ichika Takatsuki, die allen durch ihre feuerroten Haare auffällt und die Kaitos Freunde für ihr gemeinsames Filmprojekt gewinnen können. \n\nQuelle: www.anisearch.de/anime/7266",
-    "streams": [],
+    "streams": [
+      {
+        "provider": "amazon-(de)",
+        "url": "https://www.amazon.de/dp/B0DJP3MY97?tag=anisearch.de-21"
+      }
+    ],
     "info": {
       "languages": [
         {
@@ -302670,7 +302709,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-01T04:02:56.989Z"
+    "fetchedAt": "2026-12-01T04:04:00.022Z"
   },
   "11441": {
     "anisearchId": 7253,
@@ -311037,7 +311076,8 @@
             "Kazé France",
             "Euroz00m",
             "Anime Limited (France)",
-            "GKIDS Inc."
+            "GKIDS Inc.",
+            "KMBO"
           ]
         },
         {
@@ -311086,6 +311126,10 @@
         {
           "name": "Gkids",
           "url": "https://gkids.com/films/wolf-children/"
+        },
+        {
+          "name": "Kmbofilms",
+          "url": "https://www.kmbofilms.com/distribution/ressortie-mamoru-hosoda/"
         }
       ],
       "synonyms": [
@@ -311094,7 +311138,7 @@
         "Les Enfants Loups : Ame et Yuki"
       ]
     },
-    "fetchedAt": "2026-11-01T04:03:04.142Z"
+    "fetchedAt": "2026-12-01T04:04:06.803Z"
   },
   "12359": {
     "anisearchId": 6212,

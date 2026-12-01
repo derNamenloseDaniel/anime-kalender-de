@@ -15,7 +15,7 @@ import { PosterKarte } from './kalender/PosterKarte.tsx'
 import { useHoverCover } from './kalender/HoverCover.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
 import { ZweitanbieterZeilen } from './kalender/ZweitanbieterZeilen.tsx'
-import { anbieterUndFolge, zaehlung } from './kalender/Marken.tsx'
+import { anbieterZeile, zaehlung } from './kalender/Marken.tsx'
 import { BereichAuge, type Auge } from './kalender/BereichAuge.tsx'
 
 /** Ohne Uhrzeit hinter alles mit — ziffernbasiert, damit jede Kollation es hinten einsortiert. */
@@ -316,7 +316,7 @@ function DiscZeile({
         <span className="min-w-0 flex-1 truncate font-semibold text-ak-text">
           {versteckt ? <span className="text-ak-sehr-leise italic">{ev.name}</span> : ev.name}
         </span>
-        <span className="shrink-0 text-xs text-ak-leise">{anbieterUndFolge(ev, t)}</span>
+        <span className="shrink-0 text-xs text-ak-leise">{anbieterZeile(ev, t, undefined, undefined)}</span>
       </button>
       {vorschau}
     </li>

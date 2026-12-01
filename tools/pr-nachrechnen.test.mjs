@@ -11,8 +11,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
 import { KOPF_ABSTAND_MS, KOPF_PRUEFUNGEN } from './pr-nachrechnen-zweig.mjs'
 import { REF_ABSTAND_MS, REF_PRUEFUNGEN, hindernis, istDatenpfad, main as mainMitSchalter, nachrechnen, nachziehen, nachziehenMain as nachziehenMainMitSchalter, schlafe } from './pr-nachrechnen.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
-// Zug-Schalter fest aus: die Fälle hängen nicht an tools/zug-aktiv.json (der Fall „Schalter an“ steht unten eigens).
+// Zug-Schalter fest aus: die Fälle hängen nicht an tools/zug-aktiv.json (der Fall „Schalter an“ steht unten eigens), auch die Prozessläufe.
+schalterFest(false)
 const main = (argv, gh, melde) => mainMitSchalter(argv, gh, melde, false)
 const nachziehenMain = (argv, gh, melde, warte) => nachziehenMainMitSchalter(argv, gh, melde, warte, false)
 

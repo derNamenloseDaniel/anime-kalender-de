@@ -10,7 +10,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { liegegut, liegegutAlleFunde, liegegutFunde, naechsterSchritt, stapelKandidat } from './liegegut.mjs'
 import { nachrechnen } from './pr-nachrechnen.mjs'
-import { SCHALTER_DATEI, istZugPr, leseZugAktiv } from './zug-aktiv.mjs'
+import { SCHALTER_DATEI, istZugPr, leseZugAktiv, schalterDatei } from './zug-aktiv.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+// Alle Fälle legen die Stellung selbst fest; nur „eingecheckter Schalter steht auf an“ liest tools/zug-aktiv.json.
+schalterFest(false)
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -37,10 +41,22 @@ pruefe('Zahl 1 -> aus', leseZugAktiv(datei('{"aktiv": 1}')) === false)
 pruefe('Feld fehlt -> aus', leseZugAktiv(datei('{}')) === false)
 pruefe('JSON null -> aus', leseZugAktiv(datei('null')) === false)
 const eingechecktJson = JSON.parse(fs.readFileSync(path.join(hier, 'zug-aktiv.json'), 'utf8'))
-pruefe('eingecheckter Schalter steht auf an (Sammelzug scharf seit 01.12.2026)', eingechecktJson.aktiv === true && leseZugAktiv() === true, eingechecktJson)
+pruefe('eingecheckter Schalter steht auf an (Sammelzug scharf seit 01.12.2026)', eingechecktJson.aktiv === true && leseZugAktiv(SCHALTER_DATEI) === true, eingechecktJson)
 pruefe('Standard-Schalterdatei ist die eingecheckte tools/zug-aktiv.json', path.resolve(SCHALTER_DATEI) === path.join(hier, 'zug-aktiv.json') && fs.existsSync(SCHALTER_DATEI), SCHALTER_DATEI)
-const exit = () => spawnSync(process.execPath, [path.join(hier, 'zug-aktiv.mjs')], { encoding: 'utf8', timeout: 20000, windowsHide: true, env: { ...process.env } }).status
-pruefe('CLI mit eingechecktem Schalter: Exit 0 (an)', exit() === 0)
+
+console.log('Naht ZUG_SCHALTER_DATEI: Tests legen die Stellung fest, sonst gilt die eingecheckte Datei')
+pruefe('schalterDatei: Umgebung gesetzt -> diese Datei', schalterDatei({ ZUG_SCHALTER_DATEI: '/fest/s.json' }) === '/fest/s.json')
+pruefe('schalterDatei: Umgebung leer -> eingecheckte Datei', schalterDatei({}) === SCHALTER_DATEI && schalterDatei({ ZUG_SCHALTER_DATEI: '' }) === SCHALTER_DATEI)
+schalterFest(true)
+pruefe('ohne Argument, fest an -> an', leseZugAktiv() === true)
+schalterFest(false)
+pruefe('ohne Argument, fest aus -> aus', leseZugAktiv() === false)
+process.env.ZUG_SCHALTER_DATEI = datei(null)
+pruefe('ohne Argument, festgelegte Datei fehlt -> aus (nie die eingecheckte)', leseZugAktiv() === false)
+const exit = (aktiv) => spawnSync(process.execPath, [path.join(hier, 'zug-aktiv.mjs')], { encoding: 'utf8', timeout: 20000, windowsHide: true, env: { ...process.env, ZUG_SCHALTER_DATEI: datei(JSON.stringify({ aktiv })) } }).status
+pruefe('CLI, Kindprozess erbt fest an: Exit 0', exit(true) === 0)
+pruefe('CLI, Kindprozess erbt fest aus: Exit 1', exit(false) === 1)
+schalterFest(false)
 
 console.log('istZugPr: Basis und Schalter, beides nötig')
 pruefe('Schalter an + Basis zug', istZugPr({ baseRefName: 'zug' }, true))
@@ -85,6 +101,8 @@ function lauf(aktiv, prJson) {
   pruefe('an + Basis zug + Konflikt: Hindernis geht vor (Exit 2)', konflikt.code === 2 && /Konflikt/.test(konflikt.meldungen.join()), konflikt)
   const zu = lauf(true, { ...zugPr, state: 'CLOSED' })
   pruefe('an + Basis zug + geschlossen: Hindernis geht vor (Exit 2)', zu.code === 2, zu)
+  const ohne = lauf(undefined, zugPr)
+  pruefe('ohne Schalter-Argument gilt die Schalterdatei (fest aus): alte Felder', ohne.aufrufe[0] === `pr view 7 --json ${FELDER_ALT}`, ohne.aufrufe)
 }
 
 console.log('liegegut: Zug-PR einordnen')
@@ -115,8 +133,13 @@ function ghAttrappe(basis, gemergteBasis) {
 }
 const zeilen = (basis, gemergt, aktiv) => liegegutFunde(ghAttrappe(basis, gemergt), () => '', JETZT, () => {}, new Set(), aktiv).map((f) => f.zeile)
 {
-  const ohneSchalter = liegegutFunde(ghAttrappe('zug', []), () => '', JETZT, () => {}, new Set()).map((f) => f.zeile)
-  pruefe('ohne Schalter-Argument gilt der eingecheckte Schalter (an): AUF ZUG MERGEN', ohneSchalter.length === 1 && /^anime-kalender-de PR 7: AUF ZUG MERGEN \(merge-reihe-zug\.sh\) – /.test(ohneSchalter[0]), ohneSchalter)
+  const ohneSchalter = () => liegegutFunde(ghAttrappe('zug', []), () => '', JETZT, () => {}, new Set()).map((f) => f.zeile)
+  const ohneAus = ohneSchalter()
+  pruefe('ohne Schalter-Argument gilt die Schalterdatei (fest aus): MERGEN', ohneAus.length === 1 && /^anime-kalender-de PR 7: MERGEN – /.test(ohneAus[0]), ohneAus)
+  schalterFest(true)
+  const ohneAn = ohneSchalter()
+  schalterFest(false)
+  pruefe('ohne Schalter-Argument gilt die Schalterdatei (fest an): AUF ZUG MERGEN', ohneAn.length === 1 && /^anime-kalender-de PR 7: AUF ZUG MERGEN \(merge-reihe-zug\.sh\) – /.test(ohneAn[0]), ohneAn)
   const aus = zeilen('zug', [], false)
   pruefe('aus: PR auf zug, freigegeben und ruhend -> MERGEN wie vorher', aus.length === 1 && /^anime-kalender-de PR 7: MERGEN – Signal 1 Freigabe/.test(aus[0]), aus)
   const an = zeilen('zug', [], true)

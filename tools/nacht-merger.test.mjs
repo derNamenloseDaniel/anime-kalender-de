@@ -6,6 +6,10 @@
 import { BUDGET_MS, UEBERNAHMEN_JE_LAUF, argumente, exitCode, lauf, starte } from './nacht-merger.mjs'
 import { bauCommittetGerade, bestandIstRot, echteWelt, ghEcht, ghMitWiederholung, laeuftSchon, mergeMit5xxPruefung, stufeVon } from './nacht-merger-welt.mjs'
 import { freigabe, freigabeVerworfen, kandidat, ketteStand, neuesteJeCheck, reihenfolge, urteilIstOk, vorabGrund } from './nacht-merger-wahl.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+// echteWelt() ohne `zugAktiv` liest den Schalter: fest aus, die Zug-Fälle setzen ihn je Aufruf.
+schalterFest(false)
 
 let fehler = 0
 let anzahl = 0

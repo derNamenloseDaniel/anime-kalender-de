@@ -8,6 +8,7 @@ import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
 if (process.platform === 'win32') {
   console.log('nacht-merger-prozess.test: übersprungen (Ersatz-gh braucht Unix-Shebang; läuft in CI unter Linux)')
@@ -26,7 +27,8 @@ function pruefe(name, ok, info = '') {
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KOPF = 'a'.repeat(40)
-// Basis zug: der Prozess liest den echten Schalter `tools/zug-aktiv.json`; ein Zug-PR ist bei beiden Stellungen mergebar
+// Der Prozess erbt `ZUG_SCHALTER_DATEI`: Schalter fest aus, die Fälle prüfen den Hauptblock, nicht die Zug-Regel (die steht in nacht-merger.test.mjs).
+schalterFest(false)
 const PR = { number: 7, title: 'T', body: '', headRefOid: KOPF, headRefName: 'fix/x', baseRefName: 'zug', labels: [], isDraft: false, createdAt: '2026-11-01T08:00:00Z', reviewDecision: 'APPROVED', mergeStateStatus: 'UNKNOWN', changedFiles: 1 }
 const CHECKS = [{ __typename: 'CheckRun', name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS' }]
 const NACHTRAG = { login: 'derNamenloseDaniel', assoc: 'OWNER', at: '2026-11-01T11:00:00Z', body: `## Nachtrag (Abnahme Dirigent) — Kopf ${KOPF.slice(0, 9)}\nAuflagen erfüllt` }

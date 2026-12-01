@@ -25,6 +25,46 @@ const nachkommen = (e) => (e?.kinder ?? []).flatMap((k) => [k, ...nachkommen(k)]
 const mitKlasse = (wurzeln, klasse) => wurzeln.flatMap((w) => [w, ...nachkommen(w)]).filter((e) => String(e.className ?? '').split(/\s+/).includes(klasse))
 const texte = (wurzeln) => wurzeln.flatMap((w) => [w, ...nachkommen(w)]).map((e) => e.textContent).filter(Boolean)
 
+/** Wie Chrome: nur die verlangten Schlüssel (sonst überlebt ein falscher Schlüssel im Code). */
+function chromeLokalSpeicher(lokal) {
+  return {
+    get: (verlangt) => {
+      const alle = { amazonErledigt: {}, amazonSuche: {}, ...lokal }
+      const namen = typeof verlangt === 'string' ? [verlangt] : Array.isArray(verlangt) ? verlangt : Object.keys(verlangt ?? alle)
+      return Promise.resolve(Object.fromEntries(namen.filter((n) => n in alle).map((n) => [n, alle[n]])))
+    },
+    set: (werte) => {
+      Object.assign(lokal, werte)
+      return Promise.resolve()
+    },
+  }
+}
+
+/** Antwortet auf POSTs mit leerem Erfolg (und merkt sie in `posts`), auf alles andere mit der alten Briefkasten-Antwort. */
+function fetchAttrappe(alt, posts) {
+  return (u, opt) => {
+    if (opt?.method === 'POST') {
+      posts.push(JSON.parse(opt.body))
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) })
+    }
+    const antwort = String(u).includes('prime-suche.json') || String(u).includes('stand=1') ? {} : { imBriefkasten: {}, adressen: [], gemeldet: [], gemeldeteSuchen: [], ...alt }
+    return Promise.resolve({ ok: true, json: () => Promise.resolve(antwort) })
+  }
+}
+
+/** `Date` mit fester, von Hand vorstellbarer Zeit. */
+function festeUhr(uhr) {
+  return class extends Date {
+    constructor(...a) {
+      if (a.length) super(...a)
+      else super(uhr.jetzt)
+    }
+    static now() {
+      return uhr.jetzt
+    }
+  }
+}
+
 /**
  * Lädt `amazon.js` auf der Titelseite eines Suchauftrags. `lokal` ist der Speicher der Erweiterung (wird von der Seite
  * beschrieben und kann in einen zweiten Aufruf gereicht werden), `alt` die Antwort des Briefkastens (veränderlich).
@@ -34,39 +74,9 @@ function lade({ lokal = {}, alt = {}, uhr = { jetzt: JETZT }, suche = { [SUCHE]:
   const posts = []
   const speicher = auftrag ? { 'ak-prime-suchauftrag': JSON.stringify(auftrag) } : {}
   const fenster = { addEventListener() {}, location: { pathname: SELBST, search: '' } }
-  const k = sandkasten({
-    speicher,
-    chromeLokal: {
-      /* Wie Chrome: nur die verlangten Schlüssel (sonst überlebt ein falscher Schlüssel im Code). */
-      get: (verlangt) => {
-        const alle = { amazonErledigt: {}, amazonSuche: {}, ...lokal }
-        const namen = typeof verlangt === 'string' ? [verlangt] : Array.isArray(verlangt) ? verlangt : Object.keys(verlangt ?? alle)
-        return Promise.resolve(Object.fromEntries(namen.filter((n) => n in alle).map((n) => [n, alle[n]])))
-      },
-      set: (werte) => {
-        Object.assign(lokal, werte)
-        return Promise.resolve()
-      },
-    },
-    fetch: (u, opt) => {
-      if (opt?.method === 'POST') {
-        posts.push(JSON.parse(opt.body))
-        return Promise.resolve({ ok: true, json: () => Promise.resolve({}) })
-      }
-      const antwort = String(u).includes('prime-suche.json') || String(u).includes('stand=1') ? {} : { imBriefkasten: {}, adressen: [], gemeldet: [], gemeldeteSuchen: [], ...alt }
-      return Promise.resolve({ ok: true, json: () => Promise.resolve(antwort) })
-    },
-  })
+  const k = sandkasten({ speicher, chromeLokal: chromeLokalSpeicher(lokal), fetch: fetchAttrappe(alt, posts) })
   k.chrome.storage.sync = { get: () => Promise.resolve({ token: 'T' }), set: () => Promise.resolve() }
-  k.Date = class extends Date {
-    constructor(...a) {
-      if (a.length) super(...a)
-      else super(uhr.jetzt)
-    }
-    static now() {
-      return uhr.jetzt
-    }
-  }
+  k.Date = festeUhr(uhr)
   const neu = () => {
     const e = element()
     e.classList.add = (c) => {

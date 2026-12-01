@@ -89,17 +89,8 @@ function macheElement(tag) {
   }
 }
 
-/**
- * Netflix so weit nachstellen, dass `melder.js` startet.
- *
- * Alles, was hier fehlt, fällt beim Laden als `ReferenceError` auf — und genau
- * das ist der Zweck: Ein Skript, das im Sandkasten nicht durchläuft, läuft auch
- * im Browser nicht durch.
- */
-function baueUmgebung(pfad, suche = '', start = {}) {
-  const body = macheElement('body')
-  /** Alles, was das Skript per setInterval anmeldet — der Test löst es selbst aus. */
-  const takte = []
+/** Das nachgestellte `document` samt suchendem `querySelector`. */
+function baueDokument(body) {
   const doc = {
     body,
     head: macheElement('head'),
@@ -129,9 +120,11 @@ function baueUmgebung(pfad, suche = '', start = {}) {
     getElementById() { return null },
     contains: (k) => body.contains(k),
   }
-  /* Eigene Wurzeln hängen an <html> (akWurzelAnhaengen); die Sucher des Tests lesen den body. */
-  doc.documentElement.appendChild = (k) => body.appendChild(k)
-  const speicher = { ...start }
+  return doc
+}
+
+/** `chrome.storage` über einem einfachen Objekt als Speicher. */
+function baueChrome(speicher) {
   const chrome = {
     storage: {
       local: {
@@ -147,6 +140,25 @@ function baueUmgebung(pfad, suche = '', start = {}) {
     },
     runtime: { getURL: (p) => p, id: 'test', onMessage: { addListener() {} } },
   }
+  return chrome
+}
+
+/**
+ * Netflix so weit nachstellen, dass `melder.js` startet.
+ *
+ * Alles, was hier fehlt, fällt beim Laden als `ReferenceError` auf — und genau
+ * das ist der Zweck: Ein Skript, das im Sandkasten nicht durchläuft, läuft auch
+ * im Browser nicht durch.
+ */
+function baueUmgebung(pfad, suche = '', start = {}) {
+  const body = macheElement('body')
+  /** Alles, was das Skript per setInterval anmeldet — der Test löst es selbst aus. */
+  const takte = []
+  const doc = baueDokument(body)
+  /* Eigene Wurzeln hängen an <html> (akWurzelAnhaengen); die Sucher des Tests lesen den body. */
+  doc.documentElement.appendChild = (k) => body.appendChild(k)
+  const speicher = { ...start }
+  const chrome = baueChrome(speicher)
   const umgebung = {
     document: doc,
     location: { pathname: pfad, search: suche, href: 'https://www.netflix.com' + pfad + suche, hostname: 'www.netflix.com' },

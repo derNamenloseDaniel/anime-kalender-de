@@ -42,8 +42,14 @@ export function sprecherName(name: string): string {
 
 /**
  * Die Gruppe (Datei) eines Namens: seine ersten zwei lateinischen Buchstaben (nur einer, wenn danach keiner folgt), sonst `_`.
- * Zwei, weil „m" mit der aniSearch-Besetzung 72 KB gepackt wöge (Grenze 60 KB); die größte Zweiergruppe „ma" wiegt 51 KB (11.10.2026).
+ * Zwei, weil „m" mit der aniSearch-Besetzung 72 KB gepackt wöge (Grenze 60 KB); die größte Zweiergruppe „ma" wog 51 KB (11.10.2026) und
+ * überschritt die Grenze am 01.12.2026 (60.417 Bytes): Der Bau teilt eine zu große Gruppe nach drei Buchstaben ({@link sprecherGruppeFein}).
  */
 export function sprecherGruppe(name: string): string {
   return /^[a-z][a-z]?/.exec(sprecherNormal(name))?.[0] ?? '_'
+}
+
+/** Die feinere Gruppe (drei Buchstaben) für eine Zweiergruppe, die gepackt zu groß wird; kürzer, wenn der Name vorher endet. */
+export function sprecherGruppeFein(name: string): string {
+  return /^[a-z][a-z]?[a-z]?/.exec(sprecherNormal(name))?.[0] ?? '_'
 }

@@ -53,7 +53,8 @@ pruefe('genanntePfade: Platzhalter und URLs ausgelassen', genanntePfade('data/pa
 pruefe('istErwaehnt: kurzer Kernname zählt nicht', !istErwaehnt('tools/ab.test.mjs', 'ab'))
 
 const sh = readFileSync(new URL('./pr-einreichen.sh', import.meta.url), 'utf8')
-const vorpruefZeile = sh.split('\n').find((z) => z.startsWith('node tools/pr-vorpruefung.mjs')) ?? ''
+// Sammelzug: die Zeile setzt davor die Basis des PR (PR_BASIS="$BASIS")
+const vorpruefZeile = sh.split('\n').find((z) => /^(PR_BASIS="\$BASIS" )?node tools\/pr-vorpruefung\.mjs/.test(z)) ?? ''
 pruefe('pr-einreichen.sh ruft die Vorprüfung vor dem Push auf', sh.indexOf(vorpruefZeile) > 0 && sh.indexOf(vorpruefZeile) < sh.indexOf('git push'))
 pruefe('pr-einreichen.sh bricht bei roter Vorprüfung ab', /\|\| \{[^}]*exit 1/.test(vorpruefZeile))
 pruefe('pr-einreichen.sh nimmt bei vorhandenem PR dessen Beschreibung (REST, Verhalten in pr-einreichen.test.mjs)', /PR_TEXT="\$\(pr_feld body\)"/.test(sh))

@@ -212,9 +212,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # actions: write nur für `force-cancel` (API) im Urteilsskript: bei „alles abgebrochen“ muss dieser Job selbst als abgebrochen enden, Exit 0 zählte als success.
+    # pull-requests: read für die Labels des Ausnahme-Tors (tools/zug-tor.mjs): Basis main ist bei gelegtem Sammelzug nur mit Label `ausnahme` grün.
     permissions:
       contents: read
       actions: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
       - name: Alle Teiljobs grün?

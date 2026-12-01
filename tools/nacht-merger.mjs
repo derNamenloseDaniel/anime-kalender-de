@@ -12,7 +12,7 @@
  */
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
-import { freigabeVerworfen, kandidat, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
+import { NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
 
 export const HOECHSTENS_VORGABE = 3
 /** Übernahme-Anstöße (Prüfer-Läufe) je Lauf: jeder ist ein Actions-Lauf, nicht mehr als beim Merge */
@@ -40,8 +40,6 @@ export function mergeStatusGrund(welt, nummer) {
   }
   return status === 'CLEAN' ? null : { grund: `Mergestatus in der Einzelabfrage ${status}, nicht CLEAN`, unentschieden: status === 'UNKNOWN' }
 }
-
-export const NACHPRUEFUNG_LABEL = 'nachpruefung-offen'
 
 /** Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor); scheitert es, steht der Fehler im Protokoll, der Merge gilt. */
 export function markiereNachpruefung(welt, nummer) {

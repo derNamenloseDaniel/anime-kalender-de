@@ -37,3 +37,22 @@ export function joynAngabe(fenster: FolgenFenster[] | undefined, jetzt = jetztBe
   ].filter(Boolean)
   return teile.length ? teile.join(' · ') : undefined
 }
+
+/** Ab so vielen Tagen vor dem Ende warnt das Panel (Joyn zeigt „Noch 7 Tage“ selbst, Yaiba-Seite 01.12.2026). */
+export const JOYN_WARNUNG_TAGE = 7
+
+/**
+ * **Welche Folgen als Nächste bei Joyn herausfallen** — die offenen Folgen mit dem frühesten Endtag, wenn der innerhalb von
+ * `JOYN_WARNUNG_TAGE` liegt. Gerechnet beim Anzeigen gegen `jetzt`, nie im Bau (abgelaufene Folgen fallen ohne neuen Lauf heraus).
+ * Fenster mit `geschaetzt` zählen nicht: ihr Ende ist nur eine obere Grenze. `bis` ist der Tag („04.12.“), am Endtag selbst „heute 17:30“.
+ */
+export function joynAblauf(fenster: FolgenFenster[] | undefined, jetzt = jetztBerlin()): { bereich: string; bis: string; mehrere: boolean } | undefined {
+  const offen = (fenster ?? []).filter((f) => !f.geschaetzt && f.ab <= jetzt && jetzt < f.ende)
+  if (!offen.length) return undefined
+  const tag = offen.map((f) => f.ende.slice(0, 10)).sort()[0]
+  const grenze = new Date(Date.parse(`${jetzt.slice(0, 10)}T12:00:00Z`) + JOYN_WARNUNG_TAGE * 86_400_000).toISOString().slice(0, 10)
+  if (tag > grenze) return undefined
+  const dran = offen.filter((f) => f.ende.slice(0, 10) === tag)
+  const bis = tag === jetzt.slice(0, 10) ? `heute ${dran[0].ende.slice(11, 16)}` : `${tag.slice(8, 10)}.${tag.slice(5, 7)}.`
+  return { bereich: bereichsText(dran.map((f) => f.nr)), bis, mehrere: dran.length > 1 }
+}

@@ -61,7 +61,7 @@ import { findeVoraussichtlichImBestand } from './lib/voraussichtlich-pruefung.ts
 import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
 import { bezugswegeTrotzNein } from './lib/handbeleg-bezugswege.ts'
 import type { Release, Title } from '../shared/types.ts'
-import { erstausgabeTrotzNein } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeTrotzNein, erstausgabeVerlagVerfehlt } from './bau/erstausgabe-markieren.ts'
 import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
@@ -416,5 +416,17 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
     process.exit(1)
   }
   log('✓ Keine Erstveröffentlichung gegen einen Nein-Handbeleg.')
+}
+
+/* Verlag = Anbieter und Katalogtag = Erstausgabe-Tag, aber ohne „erstausgabe“ (Fool Night, Netflix 26.11.2026: „Neu bei Netflix“ statt „Erstveröffentlichung“). */
+{
+  const alle = readJson<Release[]>(resolve(ROOT, 'public/data/releases.json'), [])
+  const verfehlt = erstausgabeVerlagVerfehlt(alle, nachId, neinHandbelege(belege))
+  console.log(`Erstausgabe-Verlag: ${alle.length} Releases gelesen, ${verfehlt.length} ohne Marke trotz Verlag = Anbieter`)
+  if (verfehlt.length) {
+    warn(`Abbruch: ${verfehlt.length} Release(s) mit Verlag = Anbieter am Erstausgabe-Tag ohne „erstausgabe“: ${verfehlt.slice(0, 5).join(', ')}`)
+    console.log(`VERSTÖSSE: ${verfehlt.length}`)
+    process.exit(1)
+  }
 }
 console.log('VERSTÖSSE: 0')

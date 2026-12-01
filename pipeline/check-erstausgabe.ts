@@ -11,7 +11,7 @@ import { digestMail } from '../worker/src/templates.ts'
 import { ART_STIL, istBreit, kartenArt } from '../web/src/lib/kachel-folgen.ts'
 import { TEXTE_KALENDER } from '../web/src/lib/i18n-kalender.ts'
 import { terminZeilen } from './lib/og-termin.ts'
-import { erstausgabeTrotzNein, istErstausgabe, markiereErstausgabe } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeTrotzNein, erstausgabeVerlagVerfehlt, istErstausgabe, markiereErstausgabe } from './bau/erstausgabe-markieren.ts'
 import { ergaenzeAngebotTermine, terminiereNeueReleases } from './bau/13-7-angebot-termine.ts'
 import { rolleTermineAusMitKomplettabwurf } from './bau/10-komplettabwurf.ts'
 import type { rolleTermineAus } from './bau/10-termine.ts'
@@ -30,7 +30,7 @@ const KEIN_NEIN: ReadonlySet<string> = new Set()
 /** Japanischer Start 66 Tage vor dem deutschen Tag: weit genug weg, die Synchro an diesem Tag ist belegt. */
 const JP_FRUEH = '2025-11-01'
 const titel = (o: Partial<Title['deErstausgabe']> | null = {}, id = 1, jpStartTag: string | null = JP_FRUEH, format = 'TV'): Title =>
-  ({ id, format, jpStartTag: jpStartTag ?? undefined, ...(o ? { deErstausgabe: { von: TAG, publisher: 'Amazon.com, Inc.', synchro: true, ...o } } : {}) }) as unknown as Title
+  ({ id, format, jpStartTag: jpStartTag ?? undefined, ...(o ? { deErstausgabe: { von: TAG, publisher: 'Kazé Deutschland', synchro: true, ...o } } : {}) }) as unknown as Title
 const katalog = (o: Partial<Release> = {}): Release =>
   ({
     slug: 'anisearch-1-primevideo',
@@ -98,6 +98,16 @@ console.log('\nistErstausgabe: Synchro an diesem Tag belegt? (Prüfer-Befund Ble
   pruefe('Handbeleg „Premiere“ für das Fernsehen stützt ihn nicht', !ist(titel({}, 1, TAG), katalog({ premiere: { weg: 'tv', quelle: 'https://x' } })))
   pruefe('Netflix-Eigenproduktion am Simulcast-Tag: Erstveröffentlichung', ist(titel({}, 1, TAG), katalog({ platform: 'netflix', netflixOriginal: true })))
   pruefe('Netflix ohne Eigenproduktion am Simulcast-Tag: „Neu bei“', !ist(titel({}, 1, TAG), katalog({ platform: 'netflix' })))
+  const netflixVerlag = { publisher: 'Netflix, Inc.' }
+  const netflix = katalog({ platform: 'netflix' })
+  pruefe('Verlag = Anbieter (Netflix, Inc.), ohne japanischen Starttag: Erstveröffentlichung (Fool Night)', ist(titel(netflixVerlag, 1, null), netflix))
+  pruefe('Verlag = Anbieter (Amazon.com, Inc. / Prime), am Simulcast-Tag: Erstveröffentlichung', ist(titel({ publisher: 'Amazon.com, Inc.' }, 1, TAG)))
+  pruefe('Verlag = Anbieter (The Walt Disney Company / Disney+): Erstveröffentlichung', ist(titel({ publisher: 'The Walt Disney Company' }, 1, null), katalog({ platform: 'disneyplus' })))
+  pruefe('Fremdverlag (Kazé) beim OmU-Simulcast, nah an Japan: „Neu bei“', !ist(titel({}, 1, TAG), netflix))
+  pruefe('Verlag Crunchyroll bei einem Netflix-Release: kein Beleg', !ist(titel({ publisher: 'Crunchyroll' }, 1, null), netflix))
+  pruefe('Verlag Netflix, Inc. bei einem Prime-Release: kein Beleg', !ist(titel(netflixVerlag, 1, null)))
+  pruefe('Verlag = Anbieter, aber ein Anbieter war früher da: „Neu bei“', !istErstausgabe(netflix, titel(netflixVerlag, 1, null), [netflix, anderer()], KEIN_NEIN))
+  pruefe('Verlag = Anbieter, aber Nein-Handbeleg zum Anbieter: „Neu bei“', !ist(titel({ publisher: 'Amazon.com, Inc.' }, 1, null), r, NEIN_PRIME))
   pruefe('Eigenproduktion-Marke bei einem anderen Anbieter zählt nicht', !ist(titel({}, 1, TAG), katalog({ netflixOriginal: true })))
   pruefe('Nein-Handbeleg „nur Untertitel“ zum Anbieter: „Neu bei“, auch weit nach Japan', !ist(titel(), r, NEIN_PRIME))
   pruefe('Nein-Handbeleg, auch wenn ein Premiere-Handbeleg am Release steht', !ist(titel({}, 1, TAG), katalog({ premiere: { weg: 'stream', quelle: 'https://x' } }), NEIN_PRIME))
@@ -110,6 +120,17 @@ console.log('\nistErstausgabe: Synchro an diesem Tag belegt? (Prüfer-Befund Ble
   pruefe('… und nicht das Release der anderen Adresse', ist(titel(), katalog({ platformUrl: 'https://www.amazon.de/dp/B0JA' }), adresseNein))
   pruefe('Nein-Handbeleg eines anderen Anbieters gilt nicht', ist(titel(), katalog({ platform: 'netflix' }), NEIN_PRIME))
   pruefe('Nein-Handbeleg eines anderen Titels gilt nicht', ist(titel(), katalog({ titleId: 2 }), NEIN_PRIME))
+}
+
+console.log('\nerstausgabeVerlagVerfehlt (Wächter in check:handbelege):')
+{
+  const t = new Map<number, Title>([[1, titel({ publisher: 'Netflix, Inc.' }, 1, null)]])
+  const ohne = katalog({ slug: 'a-netflix', platform: 'netflix' })
+  const mitMarke = katalog({ slug: 'b-netflix', platform: 'netflix', erstausgabe: true })
+  const gefunden = erstausgabeVerlagVerfehlt([ohne, mitMarke], t, KEIN_NEIN)
+  pruefe('nennt genau das Release ohne Marke', JSON.stringify(gefunden) === '["a-netflix"]', gefunden)
+  pruefe('früherer Anbieter: kein Fund', erstausgabeVerlagVerfehlt([ohne, anderer()], t, KEIN_NEIN).length === 0)
+  pruefe('Fremdverlag: kein Fund', erstausgabeVerlagVerfehlt([ohne], new Map([[1, titel({}, 1, null)]]), KEIN_NEIN).length === 0)
 }
 
 console.log('\nerstausgabeTrotzNein (Zusicherung für check:handbelege):')

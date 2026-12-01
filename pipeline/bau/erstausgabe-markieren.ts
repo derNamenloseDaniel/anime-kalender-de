@@ -12,17 +12,34 @@ function fruehererAnbieter(release: Release, geschwister: Release[]): boolean {
 /** Der Tag, ISO oder fehlend, als UTC-Millisekunden. */
 const tagMs = (iso: string | undefined): number | undefined => (iso ? Date.parse(iso) : undefined)
 
+/** Verlagsname der aniSearch-Zeile → Anbieter, der unter diesem Namen selbst veröffentlicht; erweiterbar. */
+const VERLAG_IST_ANBIETER: Readonly<Record<string, Release['platform']>> = {
+  'Netflix, Inc.': 'netflix',
+  'Amazon.com, Inc.': 'primevideo',
+  'The Walt Disney Company': 'disneyplus',
+}
+
+/**
+ * Ist der deutsche Verlag der Erstausgabe der Anbieter des Releases selbst? Dann hat der Dienst die deutsche Fassung veröffentlicht, nicht ein
+ * OmU-Simulcast eines Fremdverlags; das trägt auch ohne japanischen Starttag (Fool Night, Netflix 26.11.2026).
+ */
+export function verlagIstAnbieter(release: Release, title: Title): boolean {
+  const verlag = title.deErstausgabe?.publisher
+  return verlag !== undefined && VERLAG_IST_ANBIETER[verlag] === release.platform
+}
+
 /**
  * Trägt ein Beleg, dass die Synchro an diesem Tag begann? `deErstausgabe.synchro` allein tut es nicht, es ist nur das „dubbed“-Kennzeichen der
  * deutschen aniSearch-Zeile: 13 von 17 Terminen lagen 0–1 Tage nach dem japanischen Start, dem Tag des OmU-Simulcasts. Ein Beleg ist
  * (a) ein Termin mehr als 30 Tage nach Japan (`istNahAmJapanStart`; fehlt der japanische Starttag, ist es kein Beleg),
- * (b) ein Handbeleg „Premiere“ am Release (`Release.premiere`, Weg Streaming, ohne frühere Ausgabe) oder (c) eine Netflix-Eigenproduktion.
+ * (b) ein Handbeleg „Premiere“ am Release (`Release.premiere`, Weg Streaming, ohne frühere Ausgabe), (c) eine Netflix-Eigenproduktion oder
+ * (d) der Verlag der Erstausgabe ist der Anbieter selbst (`verlagIstAnbieter`).
  */
 function synchroAnDiesemTagBelegt(release: Release, title: Title): boolean {
   const jpTag = tagMs(title.jpStartTag)
   const spaeterAlsJapan = jpTag !== undefined && !istNahAmJapanStart(tagMs(release.schedule.firstEpisodeDate), jpTag, title.format)
   const handbeleg = release.premiere?.weg === 'stream' && !release.premiere.vorher
-  return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true)
+  return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || verlagIstAnbieter(release, title)
 }
 
 /**
@@ -51,6 +68,18 @@ export function markiereErstausgabe({ alle, pruefen, titles, handNein }: { alle:
   }
   if (anzahl) log(`${anzahl} Katalogtermine sind laut aniSearch die deutsche Erstveröffentlichung („Erstveröffentlichung“ statt „Neu bei“)`)
   return anzahl
+}
+
+/** Die Releases, deren Verlag der Anbieter ist und die am Katalogtag die Erstausgabe tragen (nicht früher belegt, kein Nein), aber ohne `erstausgabe` stehen. */
+export function erstausgabeVerlagVerfehlt(releases: Release[], titles: Map<number, Title>, handNein: ReadonlySet<string>): string[] {
+  const jeTitel = new Map<number, Release[]>()
+  for (const r of releases) jeTitel.set(r.titleId, [...(jeTitel.get(r.titleId) ?? []), r])
+  return releases
+    .filter((r) => {
+      const t = titles.get(r.titleId)
+      return !r.erstausgabe && t !== undefined && verlagIstAnbieter(r, t) && istErstausgabe(r, t, jeTitel.get(r.titleId) ?? [], handNein)
+    })
+    .map((r) => r.slug)
 }
 
 /** Die Releases mit `erstausgabe`, obwohl ein Nein-Handbeleg ihren Anbieter verneint — das darf nie vorkommen (`check:handbelege`). */

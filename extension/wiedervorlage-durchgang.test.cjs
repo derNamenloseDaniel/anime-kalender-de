@@ -53,7 +53,8 @@ if (fehlend.length || !strenge) {
   console.error('\nOhne die Funktionen prüft der Rest nichts.')
   process.exit(1)
 }
-const CODE = ['const MELDUNGEN = new Map()', strenge, ...teile.map(([, code]) => code)].join('\n\n')
+const WAHL = readFileSync(resolve(__dirname, 'netflix-staffelwahl.js'), 'utf8')
+const CODE = [WAHL, 'const MELDUNGEN = new Map()', strenge, ...teile.map(([, code]) => code)].join('\n\n')
 
 /** Shaman King, wie der Bericht ihn zeigt. */
 const SHAMAN = {

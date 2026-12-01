@@ -33,6 +33,7 @@ const schneide = (name) => {
 }
 
 /* 1. Staffelzuordnung bei einer einzigen eigenen Staffel. */
+const WAHL = readFileSync(resolve(__dirname, 'netflix-staffelwahl.js'), 'utf8')
 const teile = ['anbieterAufteilung', 'rechnetInNetflixStaffeln', 'folgenJeStaffel', 'staffelPerKennung', 'staffelnDerGruppe'].map(schneide)
 pruefe('Funktionen der Staffelzuordnung auffindbar', teile.every(Boolean))
 
@@ -49,7 +50,7 @@ function kandidaten({ staffeln, nummern, angezeigt = null }) {
     ergebnis: null,
   }
   vm.createContext(kontext)
-  vm.runInContext(teile.join('\n\n') + '\nergebnis = staffelnDerGruppe(1, gruppe)', kontext)
+  vm.runInContext(WAHL + '\n' + teile.join('\n\n') + '\nergebnis = staffelnDerGruppe(1, gruppe)', kontext)
   return kontext.ergebnis
 }
 const bereich = (von, bis) => Array.from({ length: bis - von + 1 }, (_, i) => von + i)
@@ -203,7 +204,7 @@ function staffelVomPlayer({ netflixZaehlung = false }) {
     ergebnis: null,
   }
   vm.createContext(kontext)
-  vm.runInContext(fuerFolge.join('\n\n') + '\nergebnis = staffelFuerFolge(1, f)', kontext)
+  vm.runInContext(WAHL + '\n' + fuerFolge.join('\n\n') + '\nergebnis = staffelFuerFolge(1, f)', kontext)
   return kontext.ergebnis
 }
 pruefe('JoJo in unserer Zählung: die Player-Staffel 4 gilt nicht → ohne Staffel', staffelVomPlayer({}) === null)

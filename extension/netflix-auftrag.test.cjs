@@ -74,7 +74,8 @@ if (teile.some(([, code]) => !code) || !strenge) {
   console.error('\nOhne die Funktionen prüft der Rest nichts.')
   process.exit(1)
 }
-const CODE = ['const MELDUNGEN = new Map()', strenge, ...teile.map(([, code]) => code)].join('\n\n')
+const WAHL = readFileSync(resolve(__dirname, 'netflix-staffelwahl.js'), 'utf8')
+const CODE = [WAHL, 'const MELDUNGEN = new Map()', strenge, ...teile.map(([, code]) => code)].join('\n\n')
 
 /** Haikyu!! wie es wirklich dasteht: neun Einträge, in Netflix' vier Staffeln gerechnet. */
 const HAIKYU = {

@@ -1,0 +1,9 @@
+{
+  "_hinweis": "Höchstzahlen der Zähler aus pipeline/lib/daten-zaehler.ts (Titel in titles.json und cartoons.json); nur senken, nie von Hand erhöhen. Ausgangswerte am echten Bestand gemessen am 01.12.2026.",
+  "stand": "2026-12-01",
+  "hoechstens": {
+    "gleicheAdresse": 0,
+    "suchAdresse": 0,
+    "deutschAngenommen": 145
+  }
+}

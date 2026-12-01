@@ -81,7 +81,7 @@ assert.equal(kaputt.at(-3), 'Deploy: kein Alarm')
 
 // Der echte Aufrufer als Prozess: laeufe-aufraeumen --trocken druckt die Zeile (gh als Kulisse; Datum 2999 liegt in der Zukunft, ist also nie „nicht gestartet“).
 const stub = (laeufe) =>
-  `data:text/javascript,import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=()=>${JSON.stringify(JSON.stringify(laeufe))};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})`
+  `data:text/javascript,import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=(f,a)=>String(a).includes("compare/main...zug")?'{"ahead_by":0}':${JSON.stringify(JSON.stringify(laeufe))};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})`
 const wegwerf = mkdtempSync(join(tmpdir(), 'nacht-alarm-'))
 try {
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
@@ -101,7 +101,7 @@ try {
   const rot = fahre([lauf('failure', '2999-12-31T01:00:00Z')])
   assert.match(rot.stdout, /^ALARM Nachtprüfung rot \(neuester Lauf 2999-12-31T01:00:00Z/m, rot.stdout + rot.stderr)
   const gruen = fahre([lauf('success', '2999-12-31T01:00:00Z')])
-  assert.match(gruen.stdout, /^WACHE ruhig: 8 Prüfungen ohne Alarm \(.*Nachtprüfung/m, gruen.stdout + gruen.stderr)
+  assert.match(gruen.stdout, /^WACHE ruhig: 9 Prüfungen ohne Alarm \(.*Nachtprüfung/m, gruen.stdout + gruen.stderr)
   assert.doesNotMatch(gruen.stdout, /ALARM Nachtprüfung/)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

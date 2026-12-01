@@ -74,6 +74,7 @@ console.log('liegt-wachphase: eigener Prozess laeufe-aufraeumen --trocken')
     'run list --repo derNamenloseDaniel/anime-kalender-de --workflow deploy.yml --branch main --status success --limit 6 --json databaseId': { aus: '[]' },
     'secret list --repo derNamenloseDaniel/anime-kalender-de --json name': { aus: '[{"name":"LAUF_TOKEN"}]' },
     'api repos/derNamenloseDaniel/anime-kalender-de/git/matching-refs/heads/zug-halt': { aus: '[]' }, // Sammelzug-Halt (01.12.2026)
+    'api repos/derNamenloseDaniel/anime-kalender-de/compare/main...zug?per_page=1': { aus: '{"ahead_by":0,"commits":[]}' }, // Fracht ohne Fahrt (01.12.2026)
     ...Object.fromEntries(['bestand-bauen.yml', 'deploy.yml', 'nacht-pruefung.yml', 'nachlauf.yml'].map((w) => [`run list --repo derNamenloseDaniel/anime-kalender-de --workflow ${w} --limit 200 --json status,conclusion,createdAt,databaseId,headSha`, { aus: '[]' }])),
   }
   const abruf = path.join(werk, 'abruf-abgelehnt.mjs')

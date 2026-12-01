@@ -1,4 +1,5 @@
 // Schlusszeilen der Wache: was geprüft und ruhig war, was nicht prüfbar war. Ohne sie ist Stille nicht von „nicht gelaufen“ zu unterscheiden.
+import { FRACHT_LESEFEHLER } from './zug-fracht.mjs'
 
 /** Präfix der Lesefehler-Zeile (`ALARM? …`) je Prüfung, in der Reihenfolge der Ausgabe. */
 const LESEFEHLER = [
@@ -8,6 +9,7 @@ const LESEFEHLER = [
   ['Nachtprüfung', 'ALARM? Läufe der Nachtprüfung nicht lesbar: '],
   ['Nachlauf', 'ALARM? Läufe des Nachlaufs nicht lesbar: '],
   ['Sammelzug', 'ALARM? Sammelzug-Halt nicht lesbar: '],
+  ['Sammelzug-Fracht', FRACHT_LESEFEHLER],
   ['Synchro-Wartezeit', 'SYNCHRO? Wartezeit nicht lesbar: '],
 ]
 const QUELLEN = 'Quellen'

@@ -2661,6 +2661,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1079377": {
+      "am": "2026-12-01",
+      "vorschlaege": 1
+    },
     "1079432": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -20074,6 +20078,27 @@
       "artikelId": "1079347",
       "artikel": "»The Apothecary Diaries« erhält kostenloses Smartphone-Spiel + Teaser",
       "quelle": "https://www.anime2you.de/news/1079347/apothecary-diaries-erhaelt-kostenloses-smartphone-spiel/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Mashle: Magic and Muscles",
+      "zitat": "Die ersten beiden Staffeln der Anime-Adaption von Hajime Koumotos Manga-Reihe sind bei Crunchyroll verfügbar. Die dritte Staffel startet am 9. Januar 2027 im japanischen Fernsehen und läuft beim Streaming-Dienst im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1079377",
+      "artikel": "Neuer Teaser zum »Mashle: Magic and Muscles«-Realfilm + Cast",
+      "quelle": "https://www.anime2you.de/news/1079377/mashle-magic-and-muscles-realfilm-teaser/",
       "veroeffentlicht": "2026-12-01",
       "gelesenAm": "2026-12-01"
     }

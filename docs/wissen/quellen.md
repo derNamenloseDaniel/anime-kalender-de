@@ -2976,6 +2976,11 @@ Fg. 128 ab 17:05". Gegenprobe gegen die Joyn-Messung: 126/127 Beginn und Ende 4/
 zwischen 0 und 5 Uhr gelten nicht als Start (Nachtblock 20.09. = Wiederholung von 116–125) — deshalb fehlen
 Folgen, deren Erstausstrahlung vor dem Beginn unseres tv.de-Verlaufs (19.09.) lag. Ohne Fenster zeigt eine
 Joyn-Pille keine Folgenzahl mehr (vorher die des ganzen Titels, bei DBS „131 Fg.").
+**Messpunkt Yaiba, 01.12.2026 (Daniel, Bild der Joyn-Serienseite):** Folge 1 „Folge vom 05.11.2026“ noch 3 Tage, 2 (06.11.) noch 4, 3 (09.11.) noch 7:
+Ende = Sendetag + 29 (04.12., 05.12., 08.12.), deckt sich mit `fenster[].ende` im Bestand (24 Folgen). **Ablaufwarnung (gebaut 01.12.2026):**
+`joynAblauf()` (`web/src/lib/joyn.ts`) nennt unter der Joyn-Pille die offenen Folgen mit dem frühesten Endtag („Folge 1 nur noch bis ≈ 04.12.“), wenn der
+höchstens 7 Tage entfernt liegt; gerechnet beim Anzeigen gegen die Uhr, geschätzte Fenster (obere Grenze) zählen nicht. Die Frist `JOYN_FRIST_TAGE`
+(29) steht im Bau (`pipeline/bau/13-1-joyn-fenster.ts`); belegt nur für ProSieben MAXX (Dragon Ball Super, Yaiba), andere Sender der Gruppe erst nach Messung.
 
 **MOTN kennt für Deutschland 13 Dienste** (`/v4/countries/de`, gemessen 22.09.2026, 1 Anfrage; Kontingent
 456/1000 im September): netflix, prime (addon/buy/rent/free/subscription), disney, hbo, apple (addon/buy/

@@ -203,3 +203,32 @@
     - 'Merge-Ablauf: Konflikt-Aufträge ließen Prüfer-Auflagen liegen (5165 bis 5169); „keine Checks“ nach Cloud-Nachtrag und abgebrochene Jobs als…'
     - 'Meine Arbeitsweise: sed mit & im Ersatztext verfälschte Text (zweimal, 5249 und stand.md); befehlsregister beenden traf eigene Monitore; Mu…'
     - 'Rote Läufe: 35 (Vortag 63), keine Reverts. In der PR-Prüfkette 15 rote Läufe, im Bestandsbau 4, in der Cloud-Abgabe 4 (gh run list --status…'
+'2026-11-28':
+  geschafft:
+    - 'Detailseite und Panel: Handlung zeigt einen Satz, den Volltext gibt es per Klick (5268); überholte Neuigkeiten im Panel sind eingeklappt (5…'
+    - 'Synchro und Termine: Eine Vermutung weicht dem Beleg nach zentraler Regel (Fool Night, 5260); Akibapass-Titel zeigen Deutsch statt „Sprache…'
+    - 'Bilder von Hand belegt: 11 TMDB-Banner für Titel ohne Banner (5313), 8 Belege für fremdsprachige Bilder (5316). Ein Versuch mit Staffelplak…'
+    - 'Patch Notes: Texte vom 28.11. (5263).'
+    - 'Staffelzuschnitt nach bestem Anbieter: Konzept (5285), Teil 1 Umbau ohne Wirkung (5292), Teil 2 Anbieter-Zuschnitt als Daten und Bauphase (…'
+    - 'Auftragsliste: Konzept (5289), atomare Reservierung über Git-Zweig (5288, 5294), Auftrag als öffentliches Issue mit Privat-Prüfung (5319).'
+    - 'Mängel: Stillstand bei Genre und TV-Sichtung ohne Folge abgebaut (5297); Genre-Ausnahme für AniList ohne Genre (5315).'
+    - 'Kette und Skills: Nachbesserungs-Sperre für Markdown-Nachtrag (5312); Cloud-Aufträge prüfen Umfang und Patchnote vor dem Push (5306); Orche…'
+  probleme:
+    - 'Plan nur halb vergeben: 2.899 Sätze der Ein-Satz-Handlung lagen seit 27.11. als Daten im Bestand, die Anzeige war nie beauftragt; behoben i…'
+    - 'Nacht-Ergänzung ohne eingeschaltetes Orchester: Zwei Aufträge von 02:28 lagen bis 10:58, die roten Dirigenten-PRs 5261 und 5263 hatten zehn…'
+    - 'Cloud-Abgaben scheitern am Bau (Lehre 283): Der Reiter-Fix (5304) brach die Kette zweimal am Bau: erst check:umfang, dann die Patchnote. Je…'
+    - 'Rote Läufe: Kennzahl 15; gh run list --status failure --created 2026-11-28 (nach UTC-Datum) liefert 14: PR-Prüfkette 10, Nachlauf auf main…'
+'2026-11-29':
+  geschafft:
+    - 'Synchro, Sprache und Disc: Ein Crunchyroll-Zwillingsblock (German Dub) kippt das Synchro-Urteil nicht mehr (5403); Disc-Bonus erbt die Tons…'
+    - 'Folgen und Termine: Eine angekündigte Folgestaffel zählt nicht als Folge (Akane-banashi, Delicious in Dungeon, 5384); laufend-Status auch i…'
+    - 'Patch Notes: Texte vom 29.11. (5321).'
+    - 'Notbetrieb: Wächter für die Oracle-VM (5374), Simulation im frischen Klon (5394), scharf seit 29.11. (5405).'
+    - 'Datenstand in R2: Fund-Paket hinter Schalter (5358, 5364), Worker-Route /stand (5363), Vorstand-Leser an einer Stelle (5352, 5357); Worker…'
+    - 'Mängel-Abbau: kein-weg-Läufe mit 20 und 60 Titeln (5380, 5385), weitere Befunde (5413); Erstausgabejahr aus zeitraum (5387); weg-ohne-adres…'
+    - 'Kette und Regeln: Bestandsbau committet nicht, wenn nur Zeitstempel wechseln (5354); Mutationsproben und lange Läufe remote (5359), Coverag…'
+  probleme:
+    - 'Bekannte Warnung nahm nie etwas ab (Lehre 284, 5407 → 5408): Der Eintrag nannte den Workflow „Bestandsbau“, die Wache vergleicht mit dem na…'
+    - 'Notbetrieb-Simulation committete im VM-Git: Die Probe vergiftete Folgeläufe (voices-Dateien ohne Kennung brachen vite build); seitdem im fr…'
+    - 'Disc-Bonus erbte die Tonspur nicht: Fix 5388 reichte nicht, Nachprüfung 5399 war nötig.'
+    - 'Rote Läufe: Kennzahl 41; gh run list --status failure --created 2026-11-29 (UTC-Datum) liefert 42 in den Top-8-Gruppen: Mutationsprobe 18,…'

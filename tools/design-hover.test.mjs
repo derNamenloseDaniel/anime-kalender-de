@@ -25,7 +25,7 @@ assert.match(lies('components/ui.tsx'), new RegExp(`'bg-ak-akzent text-ak-auf-ak
 
 // Dunkle Fenster in beiden Themen tragen die Dunkelfassung der Tokens, die ihr Hover braucht.
 assert.match(lies('styles.css'), /\.ak-immer-dunkel \{[^}]*--ak-flaeche-2: #1b202a;[^}]*--ak-text: #f2f1ee;[^}]*--ak-leise: #9aa0ab;/)
-assert.match(lies('components/detail/kino.tsx'), /bg-slate-950 shadow-2xl ak-immer-dunkel"/, 'Trailer-Fenster trägt .ak-immer-dunkel')
+assert.match(lies('components/detail/kino.tsx'), /bg-ak-grund shadow-2xl ak-immer-dunkel"/, 'Trailer-Fenster trägt .ak-immer-dunkel')
 assert.match(lies('components/beleg-dialog.tsx'), /className="ak-immer-dunkel /, 'Beleg-Dialog trägt .ak-immer-dunkel')
 
 console.log('design-hover: ok')

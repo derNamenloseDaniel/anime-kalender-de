@@ -143,14 +143,14 @@ function kinoPille({ t, trailer, deutsch, knopfText, setOffen }: {
           'group inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border py-1 pl-2 pr-4 text-t3 font-semibold transition',
           deutsch
             ? 'border-ak-rand bg-ak-flaeche text-ak-text hover:border-ak-leise hover:bg-ak-flaeche-2'
-            : 'border-slate-300 bg-slate-500/5 text-slate-600 hover:border-ak-leise hover:bg-ak-flaeche-2 dark:border-white/15 dark:text-slate-300',
+            : 'border-ak-rand bg-ak-flaeche text-ak-leise hover:border-ak-leise hover:bg-ak-flaeche-2',
         ].join(' ')}
       >
         <span
           aria-hidden="true"
           className={[
             'grid h-5 w-5 place-items-center rounded-full text-t5 transition group-hover:scale-110',
-            deutsch ? 'bg-ak-akzent text-ak-auf-akzent' : 'bg-slate-500 text-white',
+            deutsch ? 'bg-ak-akzent text-ak-auf-akzent' : 'bg-ak-leise text-ak-flaeche',
           ].join(' ')}
         >
           ▶
@@ -182,10 +182,10 @@ function kinoDialog({ t, titel, trailer, deutsch, spracheName, suche, setOffen }
       {/* Der Klick im Dialog darf ihn nicht schließen — nur der daneben. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-[95vh] w-[95vw] flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-2xl ak-immer-dunkel"
+        className="flex h-[95vh] w-[95vw] flex-col overflow-hidden rounded-2xl border border-ak-rand bg-ak-grund shadow-2xl ak-immer-dunkel"
       >
-        <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-2.5">
-          <h2 className="min-w-0 flex-1 truncate text-t3 font-semibold text-white">
+        <div className="flex shrink-0 items-center gap-3 border-b border-ak-linie px-4 py-2.5">
+          <h2 className="min-w-0 flex-1 truncate text-t3 font-semibold text-ak-text">
             {t('trailer.ueberschrift', { titel })}
             {/*
               Der Hinweis steht **im** Dialog, nicht nur als Tooltip an der
@@ -194,7 +194,7 @@ function kinoDialog({ t, titel, trailer, deutsch, spracheName, suche, setOffen }
               einem Touchgerät gibt es den Tooltip ohnehin nicht.
             */}
             {trailer && !deutsch && (
-              <span className="ml-2 font-normal text-slate-400">
+              <span className="ml-2 font-normal text-ak-leise">
                 · {spracheName} — {t('trailer.nochKeinDeutscher')}
               </span>
             )}
@@ -204,7 +204,7 @@ function kinoDialog({ t, titel, trailer, deutsch, spracheName, suche, setOffen }
               href={`https://www.youtube.com/watch?v=${trailer.video}`}
               target="_blank"
               rel="noreferrer noopener"
-              className="shrink-0 rounded-full border border-white/20 px-3 py-1 text-t4 font-semibold text-slate-200 transition hover:border-ak-leise hover:bg-ak-flaeche-2"
+              className="shrink-0 rounded-full border border-ak-rand px-3 py-1 text-t4 font-semibold text-ak-text transition hover:border-ak-leise hover:bg-ak-flaeche-2"
             >
               {t('trailer.beiYoutube')} ↗
             </a>
@@ -213,7 +213,7 @@ function kinoDialog({ t, titel, trailer, deutsch, spracheName, suche, setOffen }
             type="button"
             onClick={() => setOffen(false)}
             aria-label={t('trailer.schliessen')}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-t2 text-slate-300 transition hover:bg-ak-flaeche-2 hover:text-ak-text"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-t2 text-ak-leise transition hover:bg-ak-flaeche-2 hover:text-ak-text"
           >
             ✕
           </button>
@@ -237,7 +237,7 @@ function kinoVideo({ t, titel, trailer, suche }: { t: Translate; titel: string; 
   ) : (
     <div className="grid min-h-0 flex-1 place-items-center bg-black p-6 text-center">
       <div className="flex max-w-md flex-col items-center gap-4">
-        <p className="text-t3 text-slate-300">{t('trailer.keinerGefunden')}</p>
+        <p className="text-t3 text-ak-leise">{t('trailer.keinerGefunden')}</p>
         <a
           href={suche}
           target="_blank"

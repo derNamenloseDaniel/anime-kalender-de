@@ -46,7 +46,7 @@ export function DubMark({ dub }: { dub?: boolean }) {
   }
   return (
     <Tooltip text={t('detail.dubUnknown')} seite="oben">
-      <span className="text-[11px] text-slate-400">🇩🇪 ?</span>
+      <span className="text-[11px] text-ak-leise">🇩🇪 ?</span>
     </Tooltip>
   )
 }
@@ -96,7 +96,7 @@ export function Chip({
             ? PILLE_JA
             : gross
               ? 'border-ak-text/10 bg-ak-flaeche-2 text-ak-text hover:border-ak-akzent hover:text-ak-akzent-text'
-              : 'border-slate-300/70 text-slate-600 hover:border-ak-leise dark:border-white/15 dark:text-slate-300',
+              : 'border-ak-rand text-ak-leise hover:border-ak-leise',
       ].join(' ')}
     >
       {excluded && (
@@ -216,14 +216,13 @@ export function ReleaseTypeBadge({ type, small }: { type: ReleaseType; small?: b
   )
 }
 
-/* Hell 700er-, dunkel 400er-Töne: die 400er allein lagen im hellen Thema bei 1,9–2,8:1,
-   „unbekannt" dunkel bei 3,5:1 (axe, 18.09.2026). „Erschienen" neutral wie „abgeschlossen": der Regelfall, stand im Akzent auf fast jeder Kachel (08.10.2026). */
+/* Neutrale Status in `ak-leise`, in beiden Themen mit Kontrast (vorher slate-Paare, axe 18.09.2026). „Erschienen" neutral wie „abgeschlossen": der Regelfall, stand im Akzent auf fast jeder Kachel (08.10.2026). */
 const STATUS_STYLE: Record<ReleaseStatus, string> = {
   airing: 'bg-ak-gut-grund text-ak-gut-text ring-ak-gut/40',
-  abgeschlossen: 'bg-slate-500/15 text-slate-600 dark:text-slate-400 ring-slate-500/40',
-  tba: 'bg-slate-500/10 text-ak-leise ring-ak-leise/40',
-  erschienen: 'bg-slate-500/15 text-slate-600 dark:text-slate-400 ring-slate-500/40',
-  unbekannt: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 ring-slate-500/30',
+  abgeschlossen: 'bg-ak-leise/15 text-ak-leise ring-ak-leise/40',
+  tba: 'bg-ak-leise/10 text-ak-leise ring-ak-leise/40',
+  erschienen: 'bg-ak-leise/15 text-ak-leise ring-ak-leise/40',
+  unbekannt: 'bg-ak-leise/10 text-ak-leise ring-ak-leise/30',
 }
 
 const STATUS_KEY: Record<ReleaseStatus, TranslationKey> = {

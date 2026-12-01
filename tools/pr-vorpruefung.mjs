@@ -6,7 +6,8 @@
  *
  * Der PR-Text kommt aus `--text` bzw. der Umgebungsvariable PR_TEXT; fehlt er, gilt der Titel (wie in pr-einreichen.sh).
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
- * Der Diff ist `git diff origin/main...HEAD` (nur Committetes). Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
+ * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis aus PR_BASIS, sonst main; Sammelzug `zug` setzt pr-einreichen.sh).
+ * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
@@ -121,7 +122,7 @@ function waechterRot(skript, name) {
 }
 
 /** Der PR darf die Version der Erweiterung nicht selbst anheben (zählt nach dem Merge der Workflow). */
-function versionRot() {
+function versionRot(basisRef) {
   const pfad = 'extension/manifest.json'
   const lies = (quelle) => {
     try {
@@ -130,7 +131,7 @@ function versionRot() {
       return null
     }
   }
-  const basis = git('merge-base', 'origin/main', 'HEAD').trim()
+  const basis = git('merge-base', basisRef, 'HEAD').trim()
   const rot = anhebungRot(lies(`${basis}:${pfad}`), lies(`HEAD:${pfad}`))
   return rot === null ? [] : [rot]
 }
@@ -158,10 +159,12 @@ function argWert(name) {
 function main() {
   const titel = argWert('--titel') ?? ''
   const text = argWert('--text') || process.env.PR_TEXT || titel
-  git('fetch', '-q', 'origin', 'main')
-  const nameStatus = git('diff', '--name-status', '--no-renames', 'origin/main...HEAD')
+  const basisZweig = process.env.PR_BASIS || 'main'
+  const basisRef = `origin/${basisZweig}`
+  git('fetch', '-q', 'origin', basisZweig)
+  const nameStatus = git('diff', '--name-status', '--no-renames', `${basisRef}...HEAD`)
   const dateien = nameStatus.split('\n').filter(Boolean).map((z) => z.split('\t')[1])
-  const bekannt = new Set(git('ls-tree', '-r', '--name-only', 'origin/main').split('\n'))
+  const bekannt = new Set(git('ls-tree', '-r', '--name-only', basisRef).split('\n'))
   const zweig = git('rev-parse', '--abbrev-ref', 'HEAD').trim()
   const urteil = vorpruefe({
     dateien,
@@ -173,15 +176,15 @@ function main() {
     existiert: existiertIn(bekannt, existsSync),
   })
   const lies = (name) => (existsSync(name) ? readFileSync(name, 'utf8') : null)
-  const leerraum = leerraumRot(git('diff', '-U0', '--no-renames', 'origin/main...HEAD'), text)
+  const leerraum = leerraumRot(git('diff', '-U0', '--no-renames', `${basisRef}...HEAD`), text)
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
-  const rot = [...urteil.rot, ...listenRot(lies), ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(), ...leerraum]
+  const rot = [...urteil.rot, ...listenRot(lies), ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
   const liesBasis = (name) => {
     try {
-      return git('show', `origin/main:${name}`)
+      return git('show', `${basisRef}:${name}`)
     } catch (e) {
-      // Neue Datei: auf main gibt es keine Basis; jeder andere Fehler soll laut werden
+      // Neue Datei: auf der Basis gibt es sie nicht; jeder andere Fehler soll laut werden
       if (/does not exist in|exists on disk, but not in/.test(String(e.stderr ?? e.message))) return null
       throw e
     }

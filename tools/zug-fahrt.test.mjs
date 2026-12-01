@@ -84,7 +84,8 @@ function fakeGh(zustand = {}) {
 }
 const ctx = (w, gh, extra = {}) => {
   const zeilen = []
-  return { gh, git: w.git, melde: (z) => zeilen.push(z), zeilen, trocken: false, ...extra }
+  // feste Uhr: `start` zählt die Fahrten des Berliner Tages ab `jetzt`
+  return { gh, git: w.git, melde: (z) => zeilen.push(z), zeilen, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z'), ...extra }
 }
 delete process.env.GITHUB_STEP_SUMMARY
 const refOrigin = (w, ref) => w.gitOrigin(['rev-parse', '--verify', '-q', ref]).trim()

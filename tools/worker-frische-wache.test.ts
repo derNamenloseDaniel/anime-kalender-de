@@ -20,6 +20,8 @@ const pruefe = (bedingung: boolean, text: string) => {
 console.log = () => {}
 const alarme: string[] = []
 console.error = (...a: unknown[]) => void alarme.push(a.join(' '))
+/** Zone hinter UTC: lokale und UTC-Stunde unterscheiden sich auch bei TZ=UTC auf dem CI-Rechner (`getHours` statt `getUTCHours` fällt auf). */
+process.env.TZ = 'America/Los_Angeles'
 festeUhr('2026-12-01T10:30:00Z')
 
 const JETZT = new Date('2026-12-01T12:00:00.000Z')
@@ -57,13 +59,14 @@ globalThis.fetch = (async (e: RequestInfo | URL, i?: RequestInit) => {
   return weiterFetch(e, i)
 }) as typeof fetch
 
-async function takt(cron: string, zeit: Date): Promise<void> {
+async function takt(cron: string, zeit: Date, ohneMonitorMail = false): Promise<void> {
   alarme.length = 0
   mails.length = 0
   metaAbrufe = 0
   const offen: Promise<unknown>[] = []
   const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
-  await worker.scheduled({ cron, scheduledTime: zeit.getTime(), noRetry: () => {} }, testEnv(neueDatenbank(), 25) as Env, ctx)
+  const umgebung = { ...testEnv(neueDatenbank(), 25), ...(ohneMonitorMail ? { MONITOR_EMAIL: undefined } : {}) } as Env
+  await worker.scheduled({ cron, scheduledTime: zeit.getTime(), noRetry: () => {} }, umgebung, ctx)
   await Promise.allSettled(offen)
 }
 const frischAlarme = () => alarme.filter((z) => z.includes('[frische] ALARM'))
@@ -78,6 +81,10 @@ pruefe(metaAbrufe === 1 && frischAlarme().length === 1 && frischAlarme()[0].incl
 pruefe(mails.length === 1 && mails[0].includes('nicht frisch'), `12 Uhr UTC: eine Alarmmail (${mails.length})`)
 await takt('0 * * * *', SIEBEN)
 pruefe(frischAlarme().length === 1 && mails.length === 0, '13 Uhr UTC: ALARM-Zeile, keine Mail')
+await takt('0 * * * *', SECHS, true)
+pruefe(frischAlarme().length === 1 && mails.length === 0, '12 Uhr UTC ohne MONITOR_EMAIL: ALARM-Zeile, keine Mail')
+await takt('0 * * * *', new Date('2026-12-01T18:00:00.000Z'))
+pruefe(frischAlarme().length === 1 && mails.length === 1, '18 Uhr UTC: wieder eine Alarmmail')
 await takt('0 5,6 * * *', SECHS)
 pruefe(metaAbrufe === 0 && frischAlarme().length === 0, 'Digest-Trigger: keine Prüfung')
 await takt('*/5 * * * *', SECHS)

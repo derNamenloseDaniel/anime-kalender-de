@@ -19,7 +19,7 @@
   { "name": "fahrtGruen: schiebeMain auch bei main-holen", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)", "ersetze": "schiebeMain(ctx, zugKopf, schritt)" }] },
   { "name": "urteil: Bau und Deploy nie gestartet", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0", "ersetze": "const exit = 0" }] },
   { "name": "urteil: Bau und Deploy immer gestartet", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0", "ersetze": "const exit = bauDeploy(ctx)" }] },
-  { "name": "main: --schieben immer an", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "schieben: args.includes('--schieben')", "ersetze": "schieben: true" }] },
-  { "name": "main: --schieben nie durchgereicht", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "schieben: args.includes('--schieben')", "ersetze": "schieben: false" }] },
+  { "name": "main: --schieben immer an", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "const schieben = args.includes('--schieben')", "ersetze": "const schieben = true" }] },
+  { "name": "main: --schieben nie durchgereicht", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "const schieben = args.includes('--schieben')", "ersetze": "const schieben = false" }] },
   { "name": "main: Flag falsch geschrieben", "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "args.includes('--schieben')", "ersetze": "args.includes('--schiebe')" }] }
 ]

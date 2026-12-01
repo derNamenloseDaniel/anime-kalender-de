@@ -25,9 +25,6 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'refresh-hourly.yml', abstandMin: 40 },
   // Nacht-Merger (ab 01.11.2026, F99): alle 20 min (F131: Abstand 15, weil der Start Sekunden nach dem Takt liegt; auch im 5-Minuten-Cron des Weckers); mergt höchstens drei freigegebene PRs je Lauf und endet nach wenigen Minuten (timeout 20).
   { workflow: 'nacht-merger.yml', abstandMin: 15, auchImFuenfMinutenCron: true },
-  // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein, die Abfahrt folgt nach grüner Kette (~30 min).
-  // Der Wecker startet nur bei Fracht (zug vor main). Abstand 10: ein Urteilslauf (workflow_run) kurz vor dem Takt darf den Start nicht sperren.
-  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10 },
   // Vorher 04:17 / 05:41 / 06:00 nach GitHub-Cron; der Tageslauf endet nach höchstens 75 Minuten, bevor der aniSearch-Katalog um 06:00 beginnt.
   { workflow: 'refresh-data.yml', stunden: [4], abstandMin: 600 },
   { workflow: 'refresh-weekly.yml', stunden: [5], wochentag: 1, abstandMin: 4320 },
@@ -51,6 +48,9 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'daten.yml', repo: 'derNamenloseDaniel/anime-kalender-nativ', abstandMin: 40 },
   // Monatskontingent der Streaming Availability API (Reset am Ersten). Vorher nur GitHubs Cron: ein abgebrochener Lauf blieb ohne Nachhol-Start (`motn` am 08.10.2026 36 Tage still).
   { workflow: 'tonspuren-monatlich.yml', stunden: [4], tagImMonat: 2, nachholen: true, abstandMin: 20160 },
+  // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein, die Abfahrt folgt nach grüner Kette (~30 min).
+  // Der Wecker startet nur bei Fracht (zug vor main). Abstand 10: ein Urteilslauf (workflow_run) kurz vor dem Takt darf den Start nicht sperren.
+  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10 },
 ]
 
 /** Mindestabstand eines Workflows in Minuten (Vorgabe 30 für Unbekannte). */

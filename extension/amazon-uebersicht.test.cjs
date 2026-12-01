@@ -274,6 +274,167 @@ function ladeSkripte(sandkasten) {
   for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
 }
 
+/*
+  Ein Wert, der mit `/` beginnt, gilt als vollständiger Pfad. Gebraucht
+  wird das für Seiten ohne Kennung in der Adresse — die Startseite und die
+  Prime-Video-Übersicht. Genau dort ist die Erweiterung am 25.08.2026
+  ausgestiegen, und keine Zusicherung konnte es sehen, weil alle mit
+  `/dp/<ASIN>` starten.
+*/
+function sandkastenLocation(seitenAsin) {
+  const pfad = seitenAsin.startsWith('/') ? seitenAsin : `/dp/${seitenAsin}`
+  /* `href` gehört dazu, seit der Adress-Wachposten ihn vergleicht (4.14.0). */
+  return { pathname: pfad, search: '', href: `https://www.amazon.de${pfad}` }
+}
+
+/*
+  **Der Spread kopiert Werte, keine Zugriffsmethoden.**
+
+  `documentElement` traegt seit 2.3 einen Setter, der aus dem gesetzten
+  Quelltext die Widget-Antwort ableitet. Ueber `{ ...dom }` haette ihn der
+  Spread in einen gewoehnlichen Wert verwandelt — der Test setzt dann eine
+  Eigenschaft, und es passiert nichts. Deshalb wird er danach ausdruecklich
+  wieder gesetzt.
+*/
+/*
+  `querySelector` gehört seit 3.49 zur Grundausstattung: Die Schutzfläche
+  sucht damit bei jedem Takt den Suchkasten, um ihre Maße daraus zu ziehen.
+  Einzelne Fälle weiter unten setzen einen eigenen Sucher; dieser hier ist
+  der Standardfall — die Seite hat keinen Kasten.
+*/
+function sandkastenDocument(dom, alsVideoSeite) {
+  return {
+    ...dom,
+    body: dom.body,
+    documentElement: dom.documentElement,
+    title: 'Testserie ansehen | Prime Video',
+    querySelector: () => null,
+    /*
+      **Der Hydration-Block macht die Attrappe zu einer Prime-Video-Seite.**
+
+      Seit 4.12.6 zeichnet die Erweiterung nur noch, wo sie etwas zu suchen
+      hat (`seiteGehtUnsAn()`) — eine Seite ohne dieses Element ist fuer sie
+      ein Bildschirm im Warenkorb, kein Titel. Ohne die Zeile hier waeren
+      alle Zusicherungen dieser Datei still gruen geworden, weil gar nichts
+      mehr entsteht.
+
+      Der Inhalt bleibt leer: `filmAusSeite()` liest ihn, findet nichts
+      Brauchbares und faellt auf den Textweg zurueck — genau wie vorher.
+    */
+    getElementById: (id) =>
+      alsVideoSeite && id === 'dv-web-page-hydration-data' ? { textContent: '{}' } : null,
+  }
+}
+
+function sandkastenChrome(gespeichert, weitere, gesetzt) {
+  return {
+    /**
+     * Die Kennung der Erweiterung — daran erkennt der Melder, ob seine
+     * Verbindung noch lebt. Chrome trennt sie beim Neuladen der Erweiterung;
+     * ohne diese Zeile prueft der Test den toten Fall statt den lebenden.
+     */
+    runtime: { id: 'test-erweiterung' },
+    storage: {
+      local: {
+        /**
+         * Synchron, nicht async — und das ist Absicht.
+         *
+         * Der Sandkasten fuehrt keine Timer aus und laesst Microtasks nicht
+         * an die Reihe kommen; ein Promise hier haette bedeutet, dass der
+         * Knopf in **jedem** Test dauerhaft "pruefe Melde-Status" zeigt.
+         * Der asynchrone Weg ist damit nicht ungeprueft: Ihn deckt die
+         * Zusicherung ab, die den Klick vor dem geladenen Stand stellt.
+         */
+        get: () => ({ amazonErledigt: gespeichert, ...weitere }),
+        set: async (x) => {
+          gesetzt.push(x)
+        },
+      },
+      sync: { get: async () => ({ token: 'test' }) },
+    },
+  }
+}
+
+/*
+  **Der Wachposten läuft nicht im Takt der Zusicherungen.**
+
+  Seit 4.14.0 registriert die Erweiterung zwei Intervalle: den Takt
+  (500 ms, im Sparmodus 4000) und den Adress-Wachposten (150 ms), der nur
+  `location.href` vergleicht und bei einer Änderung sofort einen Takt
+  auslöst.
+
+  `takten()` fährt bewusst **den Takt**, nicht die Uhr — jeder Aufruf ist
+  ein Durchlauf, und die Zusicherungen zählen darauf. Käme der Wachposten
+  dazu, liefe je Runde ein zweiter, zeitversetzter Takt mit, und jede
+  zeitabhängige Zusicherung dieser Datei stünde auf einem anderen Stand.
+
+  Er wird deshalb getrennt gesammelt: `wachposten` steht bereit, wo ihn
+  eine Zusicherung braucht, und stört die übrigen nicht.
+*/
+function sandkastenTakt(uhr, takte, wachposten) {
+  return {
+    setInterval: (fn, ms = 500) => {
+      if (ms < 500) {
+        wachposten.push(fn)
+        return takte.length + 1000
+      }
+      /*
+        **Die Uhr springt um 500 ms je Aufruf, unabhängig von der Frist.**
+
+        Sonst zählte ein Takt im Sparmodus (4000 ms) volle vier Sekunden je
+        Runde, und nach zwei Runden hielte die Erweiterung die Seite für seit
+        acht Sekunden stehengeblieben — der Zweig „keine Folgen für diese
+        Staffel". Der Sandkasten fährt Durchläufe, nicht Zeit.
+      */
+      takte.push(() => {
+        uhr.jetzt += 500
+        return fn()
+      })
+      return takte.length
+    },
+    /**
+     * Ohne dieses Gegenstück stirbt jeder Durchlauf, der einen Takt beendet.
+     *
+     * Die Erweiterung wartet auf einer Seite ohne Titel-Kennung bis zu fünf
+     * Minuten auf eine — und räumt den Takt danach ab. Erreicht wurde dieser
+     * Zweig erst, als die Testliste leer war und der Sandkasten in die
+     * Warteschleife lief: `ReferenceError: clearInterval is not defined`
+     * (25.08.2026, im Deploy-Lauf).
+     */
+    clearInterval: (nr) => {
+      if (typeof nr === 'number' && takte[nr - 1]) takte[nr - 1] = () => {}
+    },
+  }
+}
+
+function sandkastenDate(uhr) {
+  return class extends Date {
+    constructor(...args) {
+      if (args.length) super(...args)
+      else super(uhr.jetzt)
+    }
+    static now() {
+      return uhr.jetzt
+    }
+  }
+}
+
+function sandkastenFetch(gemeldet) {
+  return async (adresse, wie) => {
+    /**
+     * Nur echte Meldungen zählen — nicht jeder Abruf ist eine.
+     *
+     * Seit dem 24.08.2026 fragt die Erweiterung beim Start den Worker nach
+     * dem Melde-Stand (`GET /pruefung?token=…`). Das ist ein Lesevorgang; ihn
+     * mitzuzählen ließ sechs Zusicherungen fehlschlagen, die prüfen, dass in
+     * bestimmten Lagen **nichts** gemeldet wird.
+     */
+    if (!wie?.body) return { ok: false, status: 204, json: async () => ({ pruefungen: [] }) }
+    gemeldet.push({ adresse: String(adresse), koerper: JSON.parse(wie.body) })
+    return { ok: true, status: 200 }
+  }
+}
+
 function starte(seitenAsin, gespeichert = {}, liste = TEST_LISTE, alsVideoSeite = true, weitere = {}) {
 
   const traeger = { hoerer: null, fenster: null, adresse: null }
@@ -309,80 +470,9 @@ function starte(seitenAsin, gespeichert = {}, liste = TEST_LISTE, alsVideoSeite 
     URLSearchParams,
     sessionStorage: { getItem: () => null, setItem() {} },
     AK_OFFENE_AMAZON: liste,
-    /*
-      Ein Wert, der mit `/` beginnt, gilt als vollständiger Pfad. Gebraucht
-      wird das für Seiten ohne Kennung in der Adresse — die Startseite und die
-      Prime-Video-Übersicht. Genau dort ist die Erweiterung am 25.08.2026
-      ausgestiegen, und keine Zusicherung konnte es sehen, weil alle mit
-      `/dp/<ASIN>` starten.
-    */
-    location: (() => {
-      const pfad = seitenAsin.startsWith('/') ? seitenAsin : `/dp/${seitenAsin}`
-      /* `href` gehört dazu, seit der Adress-Wachposten ihn vergleicht (4.14.0). */
-      return { pathname: pfad, search: '', href: `https://www.amazon.de${pfad}` }
-    })(),
-    /*
-      **Der Spread kopiert Werte, keine Zugriffsmethoden.**
-
-      `documentElement` traegt seit 2.3 einen Setter, der aus dem gesetzten
-      Quelltext die Widget-Antwort ableitet. Ueber `{ ...dom }` haette ihn der
-      Spread in einen gewoehnlichen Wert verwandelt — der Test setzt dann eine
-      Eigenschaft, und es passiert nichts. Deshalb wird er danach ausdruecklich
-      wieder gesetzt.
-    */
-    /*
-      `querySelector` gehört seit 3.49 zur Grundausstattung: Die Schutzfläche
-      sucht damit bei jedem Takt den Suchkasten, um ihre Maße daraus zu ziehen.
-      Einzelne Fälle weiter unten setzen einen eigenen Sucher; dieser hier ist
-      der Standardfall — die Seite hat keinen Kasten.
-    */
-    document: {
-      ...dom,
-      body: dom.body,
-      documentElement: dom.documentElement,
-      title: 'Testserie ansehen | Prime Video',
-      querySelector: () => null,
-      /*
-        **Der Hydration-Block macht die Attrappe zu einer Prime-Video-Seite.**
-
-        Seit 4.12.6 zeichnet die Erweiterung nur noch, wo sie etwas zu suchen
-        hat (`seiteGehtUnsAn()`) — eine Seite ohne dieses Element ist fuer sie
-        ein Bildschirm im Warenkorb, kein Titel. Ohne die Zeile hier waeren
-        alle Zusicherungen dieser Datei still gruen geworden, weil gar nichts
-        mehr entsteht.
-
-        Der Inhalt bleibt leer: `filmAusSeite()` liest ihn, findet nichts
-        Brauchbares und faellt auf den Textweg zurueck — genau wie vorher.
-      */
-      getElementById: (id) =>
-        alsVideoSeite && id === 'dv-web-page-hydration-data' ? { textContent: '{}' } : null,
-    },
-    chrome: {
-      /**
-       * Die Kennung der Erweiterung — daran erkennt der Melder, ob seine
-       * Verbindung noch lebt. Chrome trennt sie beim Neuladen der Erweiterung;
-       * ohne diese Zeile prueft der Test den toten Fall statt den lebenden.
-       */
-      runtime: { id: 'test-erweiterung' },
-      storage: {
-        local: {
-          /**
-           * Synchron, nicht async — und das ist Absicht.
-           *
-           * Der Sandkasten fuehrt keine Timer aus und laesst Microtasks nicht
-           * an die Reihe kommen; ein Promise hier haette bedeutet, dass der
-           * Knopf in **jedem** Test dauerhaft "pruefe Melde-Status" zeigt.
-           * Der asynchrone Weg ist damit nicht ungeprueft: Ihn deckt die
-           * Zusicherung ab, die den Klick vor dem geladenen Stand stellt.
-           */
-          get: () => ({ amazonErledigt: gespeichert, ...weitere }),
-          set: async (x) => {
-            gesetzt.push(x)
-          },
-        },
-        sync: { get: async () => ({ token: 'test' }) },
-      },
-    },
+    location: sandkastenLocation(seitenAsin),
+    document: sandkastenDocument(dom, alsVideoSeite),
+    chrome: sandkastenChrome(gespeichert, weitere, gesetzt),
     akZaehler(k, z) { k?.classList?.toggle?.('ak-fertig', !z); return z }, window: {
       addEventListener(art, fn) {
         if (art === 'message') traeger.hoerer = fn
@@ -391,76 +481,10 @@ function starte(seitenAsin, gespeichert = {}, liste = TEST_LISTE, alsVideoSeite 
     // Die Erweiterung misst seit dem 25.08.2026 ihre eigene Taktdauer. Ohne
     // performance.now() im Sandkasten wirft sie beim ersten Takt.
     performance: { now: () => Date.now() },
-    /*
-      **Der Wachposten läuft nicht im Takt der Zusicherungen.**
-
-      Seit 4.14.0 registriert die Erweiterung zwei Intervalle: den Takt
-      (500 ms, im Sparmodus 4000) und den Adress-Wachposten (150 ms), der nur
-      `location.href` vergleicht und bei einer Änderung sofort einen Takt
-      auslöst.
-
-      `takten()` fährt bewusst **den Takt**, nicht die Uhr — jeder Aufruf ist
-      ein Durchlauf, und die Zusicherungen zählen darauf. Käme der Wachposten
-      dazu, liefe je Runde ein zweiter, zeitversetzter Takt mit, und jede
-      zeitabhängige Zusicherung dieser Datei stünde auf einem anderen Stand.
-
-      Er wird deshalb getrennt gesammelt: `wachposten` steht bereit, wo ihn
-      eine Zusicherung braucht, und stört die übrigen nicht.
-    */
-    setInterval: (fn, ms = 500) => {
-      if (ms < 500) {
-        wachposten.push(fn)
-        return takte.length + 1000
-      }
-      /*
-        **Die Uhr springt um 500 ms je Aufruf, unabhängig von der Frist.**
-
-        Sonst zählte ein Takt im Sparmodus (4000 ms) volle vier Sekunden je
-        Runde, und nach zwei Runden hielte die Erweiterung die Seite für seit
-        acht Sekunden stehengeblieben — der Zweig „keine Folgen für diese
-        Staffel". Der Sandkasten fährt Durchläufe, nicht Zeit.
-      */
-      takte.push(() => {
-        uhr.jetzt += 500
-        return fn()
-      })
-      return takte.length
-    },
-    /**
-     * Ohne dieses Gegenstück stirbt jeder Durchlauf, der einen Takt beendet.
-     *
-     * Die Erweiterung wartet auf einer Seite ohne Titel-Kennung bis zu fünf
-     * Minuten auf eine — und räumt den Takt danach ab. Erreicht wurde dieser
-     * Zweig erst, als die Testliste leer war und der Sandkasten in die
-     * Warteschleife lief: `ReferenceError: clearInterval is not defined`
-     * (25.08.2026, im Deploy-Lauf).
-     */
-    clearInterval: (nr) => {
-      if (typeof nr === 'number' && takte[nr - 1]) takte[nr - 1] = () => {}
-    },
-    Date: class extends Date {
-      constructor(...args) {
-        if (args.length) super(...args)
-        else super(uhr.jetzt)
-      }
-      static now() {
-        return uhr.jetzt
-      }
-    },
+    ...sandkastenTakt(uhr, takte, wachposten),
+    Date: sandkastenDate(uhr),
     setTimeout: () => 0,
-    fetch: async (adresse, wie) => {
-      /**
-       * Nur echte Meldungen zählen — nicht jeder Abruf ist eine.
-       *
-       * Seit dem 24.08.2026 fragt die Erweiterung beim Start den Worker nach
-       * dem Melde-Stand (`GET /pruefung?token=…`). Das ist ein Lesevorgang; ihn
-       * mitzuzählen ließ sechs Zusicherungen fehlschlagen, die prüfen, dass in
-       * bestimmten Lagen **nichts** gemeldet wird.
-       */
-      if (!wie?.body) return { ok: false, status: 204, json: async () => ({ pruefungen: [] }) }
-      gemeldet.push({ adresse: String(adresse), koerper: JSON.parse(wie.body) })
-      return { ok: true, status: 200 }
-    },
+    fetch: sandkastenFetch(gemeldet),
     console,
   }
   sandkasten.globalThis = sandkasten

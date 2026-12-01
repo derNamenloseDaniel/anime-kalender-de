@@ -5,6 +5,7 @@ import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { crFolgentitel, ladeCrArchiv, mitCrTiteln, type CrSerie } from './folgentitel-cr.ts'
 import { crFolgentitelGeteilt } from './folgentitel-cr-geteilt.ts'
 import { tmdbFolgentitel, type TmdbEintrag } from './folgentitel-tmdb.ts'
+import { alleinInhaber, tmdbAlleinStaffel } from './folgentitel-tmdb-allein.ts'
 import { verlaengereBisFolgenzahl } from './folgentitel-verlaengern.ts'
 import { tmdbStaffelFolgentitel } from './folgentitel-tmdb-staffel.ts'
 import { tmdbTitelNachDatum } from './folgentitel-tmdb-datum.ts'
@@ -27,6 +28,8 @@ export interface TitelQuellen {
   crSerien: Map<string, CrSerie>
   tmdbFolgen: Record<string, TmdbEintrag>
   tmdbNamen: Record<string, { nameDe?: string }>
+  /** Titel, denen ihre TMDB-Serie allein gehört; fehlt das Feld, gilt keiner als Alleininhaber (`tmdbAlleinStaffel` bleibt aus). */
+  tmdbAllein?: Set<number>
   kitsu: Record<string, KitsuEintrag>
   rtlplus: Record<string, RtlplusEintrag>
   hand: Record<string, Map<number, string>>
@@ -34,10 +37,12 @@ export interface TitelQuellen {
 
 export function ladeTitelQuellen(): TitelQuellen {
   const cr = readJson<{ serien: (CrSerie & { url: string; katalog?: string })[] }>('data/crunchyroll-dub.json', { serien: [] }).serien
+  const tmdbNamen = mitHandvorrang(readJson<Record<string, { nameDe?: string; tmdbId?: number }>>('data/tmdb-titles.json', {}))
   return {
     crSerien: new Map(cr.filter((s) => s.katalog === 'de').map((s) => [s.url, s])),
     tmdbFolgen: readJson('data/tmdb-folgen.json', {}),
-    tmdbNamen: mitHandvorrang(readJson('data/tmdb-titles.json', {})),
+    tmdbNamen,
+    tmdbAllein: alleinInhaber(tmdbNamen),
     kitsu: readJson('data/kitsu-folgen.json', {}),
     rtlplus: readJson<{ titel?: Record<string, RtlplusEintrag> }>('data/rtlplus-folgen.json', {}).titel ?? {},
     hand: ladeHandTitel(resolve(ROOT, 'data/folgentitel-hand.yaml')),
@@ -78,7 +83,10 @@ export function mitFremdTiteln(t: Title, ausAsRoh: Folge[] | undefined, q: Titel
   const nummern = mitRtl?.length ? mitRtl.map((x) => x.nr) : Array.from({ length: t.episodes ?? 0 }, (_, i) => i + 1)
   /* Eine Liste kürzer als die Folgenzahl (Kickers 23 von 26) bekommt TMDB-Titel auch für die fehlenden Nummern; `verlaengereBisFolgenzahl` prüft sie dann gegen die vorhandenen. */
   const tmdbNummern = (mitRtl?.length ?? 0) >= (t.episodes ?? 0) ? nummern : Array.from({ length: t.episodes ?? 0 }, (_, i) => i + 1)
-  const tmdbEigen = tmdbFolgentitel(t, q.tmdbNamen[String(t.id)]?.nameDe, q.tmdbFolgen[String(t.id)], tmdbNummern, vorhandeneTitel(mitRtl))
+  const tmdbName = q.tmdbNamen[String(t.id)]?.nameDe
+  const tmdbVorhanden = vorhandeneTitel(mitRtl)
+  const tmdbEigen = tmdbFolgentitel(t, tmdbName, q.tmdbFolgen[String(t.id)], tmdbNummern, tmdbVorhanden)
+    ?? (q.tmdbAllein?.has(t.id) ? tmdbAlleinStaffel(t, tmdbName, q.tmdbFolgen[String(t.id)], tmdbNummern, tmdbVorhanden) : undefined)
   // Container-Staffel nur ohne jeden vorhandenen Titel: ohne Reihenfolge-Gegenprobe (vgl. `reihenfolgeStimmt`) füllt sie keine Teillisten.
   const containerStaffel = vorhandeneTitel(mitRtl).size ? undefined : tmdbStaffelFolgentitel(t, q.tmdbFolgen[String(t.franchiseId)], nummern)
   const mitTmdbStaffel = verlaengereBisFolgenzahl(t, mitCrTiteln(mitRtl, tmdbEigen ?? containerStaffel), tmdbEigen, deutscheTitel(mitRtl))

@@ -56,6 +56,8 @@
   --color-ak-flaeche-3: var(--ak-flaeche-3);
   --color-ak-pille: var(--ak-pille);
   --color-ak-pille-hover: var(--ak-pille-hover);
+  --color-ak-fremd: var(--ak-fremd);
+  --color-ak-auf-fremd: var(--ak-auf-fremd);
   --color-ak-akzent-hover: var(--ak-akzent-hover);
   --color-ak-fokus: var(--ak-fokus);
   --color-ak-gewaehlt: var(--ak-gewaehlt);
@@ -106,6 +108,9 @@ html.dark {
   /* Anbieter-Pille: Hover 1,28:1 über der Ruhe (flaeche-2 lag nur 1,03:1 daneben), graue Zusatzzeile darauf 4,7:1 (15.10.2026). */
   --ak-pille: #162238;
   --ak-pille-hover: #26344f;
+  --pille-ring-wert: rgba(255, 255, 255, 0.08);
+  --ak-fremd: #475569;
+  --ak-auf-fremd: #ffffff;
   --ak-akzent-hover: #ff7a5c;
   --ak-fokus: #ff9e85;
   --ak-gewaehlt: var(--ak-akzent);
@@ -174,6 +179,9 @@ html:not(.dark) {
   --ak-flaeche-3: #e4e1da;
   --ak-pille: #ffffff;
   --ak-pille-hover: #ebe9e3;
+  --pille-ring-wert: rgba(15, 23, 42, 0.12);
+  --ak-fremd: #475569;
+  --ak-auf-fremd: #ffffff;
   --ak-akzent-hover: #e8491f;
   --ak-fokus: #b8321a;
   --ak-gewaehlt: var(--ak-akzent);

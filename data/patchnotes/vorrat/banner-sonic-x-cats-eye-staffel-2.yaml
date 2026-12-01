@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Hintergrundbild für zwei weitere Folgestaffeln
+untertitel: Sonic X Staffel 2 und Cat's Eye Staffel 2
+wartetAuf: "Nächster TMDB-Plakat-Lauf (holeBanner) und Bestandsbau nach dem PR zu cloud/banner-rest-0112 (Handkennungen 10926 und 34114 in data/tmdb-von-hand.yaml). Probe: node tools/maengel.mjs zeigt bei banner 0 offene Zeilen, 129610 und 146310 tragen bannerImage in titles.json. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-01'

@@ -177,7 +177,7 @@ function kopfLaeuft({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releas
           ? T('antwort.ausgebliebenMehrere', { von: e.episode ?? '', bis: antwort.ausgebliebenBis })
           : T('antwort.ausgeblieben', { n: e.episode ?? '' })}
       </span>
-      <span className="font-normal text-slate-700 dark:text-slate-300">
+      <span className="font-normal text-ak-text/85">
         {', '}
         {ausgebliebenTerminText(e, T)}
       </span>
@@ -185,7 +185,7 @@ function kopfLaeuft({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releas
   ) : (
     <>
       {betont(kopf)}{' '}
-      <span className="font-normal text-slate-700 dark:text-slate-300">
+      <span className="font-normal text-ak-text/85">
         {/* „heute" in eigener Farbe — der Tag entscheidet, ob man jetzt nachsieht. */}
         {rel && rel === T('antwort.relHeute') && mitZeit.includes(rel) ? (
           <>

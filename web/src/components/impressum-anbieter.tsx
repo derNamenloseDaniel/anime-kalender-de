@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from './Datenschutz.tsx'
 export function ImpressumAnbieter() {
   return (
       <div>
-        <h2 className="font-semibold text-slate-800 dark:text-slate-100">Anbieter</h2>
+        <h2 className="font-semibold text-ak-text">Anbieter</h2>
         <p>
           Daniel Zaiser
           <br />

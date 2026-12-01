@@ -3,8 +3,8 @@ import { type Release, type ReleaseEvent, type Title } from '../../shared/types.
 import { log, readJson, writeJson } from '../lib/util.ts'
 import { OUT, mitAnkuendigung } from './grundlagen.ts'
 import { nachTagUndZeit } from './10-termine.ts'
-import { markiereErstausgabe } from './erstausgabe-markieren.ts'
-import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
+import { markiereErstausgabe, synchroPruefungen, type SynchroPruefungen } from './erstausgabe-markieren.ts'
+import { loadDubChecks, neinHandbelege, roheHandbelege } from '../lib/dub-confirmed.ts'
 
 /** Rechnet die Termine der Releases nach und sortiert sie in `events` ein; gibt die neuen zurück. */
 export function fuegeTermineEin(events: ReleaseEvent[], neue: Release[]): ReleaseEvent[] {
@@ -15,14 +15,15 @@ export function fuegeTermineEin(events: ReleaseEvent[], neue: Release[]): Releas
 }
 
 /** Markiert die Erstveröffentlichungen unter den neuen Releases, dann erst werden ihre Termine gerechnet (die Marke hängt an `expandEvents`). */
-export function terminiereNeueReleases({ events, neue, alle, titles, handNein }: {
+export function terminiereNeueReleases({ events, neue, alle, titles, handNein, pruefungen }: {
   events: ReleaseEvent[]
   neue: Release[]
   alle: Release[]
   titles: Map<number, Title>
   handNein: ReadonlySet<string>
+  pruefungen?: SynchroPruefungen
 }): ReleaseEvent[] {
-  markiereErstausgabe({ alle, pruefen: neue, titles, handNein })
+  markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })
   return fuegeTermineEin(events, neue)
 }
 
@@ -51,10 +52,15 @@ export function ergaenzeAngebotTermine({ events, releases, ab, slim, titles }: {
   titles: Map<number, Title>
 },
 /* Austauschbar nur für die Prüfung (Kern-Datei, Nein-Handbelege); was fehlt, ist der echte Standard, den die Prüfung festhält. */
-quelle: { handNein?: () => ReadonlySet<string>; kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void } } = {},
+quelle: {
+  handNein?: () => ReadonlySet<string>
+  pruefungen?: () => SynchroPruefungen
+  kern?: { lies: () => Title[]; schreibe: (kern: Title[]) => void }
+} = {},
 ): number {
   const handNein = (quelle.handNein ?? (() => neinHandbelege(loadDubChecks())))()
-  const termine = terminiereNeueReleases({ events, neue: releases.slice(ab), alle: releases, titles, handNein })
+  const pruefungen = (quelle.pruefungen ?? (() => synchroPruefungen(roheHandbelege())))()
+  const termine = terminiereNeueReleases({ events, neue: releases.slice(ab), alle: releases, titles, handNein, pruefungen })
   if (!termine.length) return 0
   const datei = quelle.kern ?? { lies: () => readJson<Title[]>(`${OUT}/titles-core.json`, []), schreibe: (k: Title[]) => writeJson(`${OUT}/titles-core.json`, k) }
   const kern = kernMitTerminTiteln(datei.lies(), slim, termine)

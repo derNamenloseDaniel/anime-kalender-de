@@ -61,7 +61,8 @@ import { findeVoraussichtlichImBestand } from './lib/voraussichtlich-pruefung.ts
 import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
 import { bezugswegeTrotzNein } from './lib/handbeleg-bezugswege.ts'
 import type { Release, Title } from '../shared/types.ts'
-import { erstausgabeTrotzNein, erstausgabeVerlagVerfehlt } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeTrotzNein } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeBilanz } from './lib/erstausgabe-bilanz.ts'
 import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
@@ -418,14 +419,13 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
   log('✓ Keine Erstveröffentlichung gegen einen Nein-Handbeleg.')
 }
 
-/* Verlag = Anbieter und Katalogtag = Erstausgabe-Tag, aber ohne „erstausgabe“ (Fool Night, Netflix 26.11.2026: „Neu bei Netflix“ statt „Erstveröffentlichung“). */
+/* Bilanz der Erstveröffentlichungen gegen die Synchro-Prüfungen mit Tag, ohne die Bauregel (`erstausgabeBilanz`): ein Nein ab dem Katalogtag widerlegt die Marke. */
 {
-  const alle = readJson<Release[]>(resolve(ROOT, 'public/data/releases.json'), [])
-  const verfehlt = erstausgabeVerlagVerfehlt(alle, nachId, neinHandbelege(belege))
-  console.log(`Erstausgabe-Verlag: ${alle.length} Releases gelesen, ${verfehlt.length} ohne Marke trotz Verlag = Anbieter`)
-  if (verfehlt.length) {
-    warn(`Abbruch: ${verfehlt.length} Release(s) mit Verlag = Anbieter am Erstausgabe-Tag ohne „erstausgabe“: ${verfehlt.slice(0, 5).join(', ')}`)
-    console.log(`VERSTÖSSE: ${verfehlt.length}`)
+  const b = erstausgabeBilanz(readJson<Release[]>(resolve(ROOT, 'public/data/releases.json'), []), rohBelege as DubCheck[])
+  console.log(`Erstausgabe-Bilanz: ${b.gesamt} Erstveröffentlichungen, ${b.jaAmTag} mit Ja-Prüfung am Tag, ${b.ohnePruefungAmTag} ohne Prüfung am Tag, ${b.neinAbTag.length} mit Nein ab dem Tag`)
+  if (b.neinAbTag.length) {
+    warn(`Abbruch: ${b.neinAbTag.length} Erstveröffentlichung(en), obwohl eine Prüfung ab dem Katalogtag keinen deutschen Ton fand: ${b.neinAbTag.slice(0, 5).join(', ')}`)
+    console.log(`VERSTÖSSE: ${b.neinAbTag.length}`)
     process.exit(1)
   }
 }

@@ -3,7 +3,7 @@
  * kein Anbieter früher), heißt „Erstveröffentlichung“ und nicht „Neu bei X“. Ein später dazugekommener Anbieter bleibt „Neu bei“.
  * Aufruf: `npm run check:logic`.
  */
-import { NEIN_ID } from './lib/kulisse-erstausgabe.ts'
+import { JA_AM_TAG_ID, NEIN_ID } from './lib/kulisse-erstausgabe.ts'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { expandEvents } from '../shared/logic.ts'
 import { ERSTAUSGABE_HINWEIS, eventDescription, eventSummary } from '../shared/ics.ts'
@@ -11,7 +11,8 @@ import { digestMail } from '../worker/src/templates.ts'
 import { ART_STIL, istBreit, kartenArt } from '../web/src/lib/kachel-folgen.ts'
 import { TEXTE_KALENDER } from '../web/src/lib/i18n-kalender.ts'
 import { terminZeilen } from './lib/og-termin.ts'
-import { erstausgabeTrotzNein, erstausgabeVerlagVerfehlt, istErstausgabe, markiereErstausgabe } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeTrotzNein, istErstausgabe, markiereErstausgabe, synchroPruefungen } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeBilanz } from './lib/erstausgabe-bilanz.ts'
 import { ergaenzeAngebotTermine, terminiereNeueReleases } from './bau/13-7-angebot-termine.ts'
 import { rolleTermineAusMitKomplettabwurf } from './bau/10-komplettabwurf.ts'
 import type { rolleTermineAus } from './bau/10-termine.ts'
@@ -98,19 +99,49 @@ console.log('\nistErstausgabe: Synchro an diesem Tag belegt? (Prüfer-Befund Ble
   pruefe('Handbeleg „Premiere“ für das Fernsehen stützt ihn nicht', !ist(titel({}, 1, TAG), katalog({ premiere: { weg: 'tv', quelle: 'https://x' } })))
   pruefe('Netflix-Eigenproduktion am Simulcast-Tag: Erstveröffentlichung', ist(titel({}, 1, TAG), katalog({ platform: 'netflix', netflixOriginal: true })))
   pruefe('Netflix ohne Eigenproduktion am Simulcast-Tag: „Neu bei“', !ist(titel({}, 1, TAG), katalog({ platform: 'netflix' })))
-  const netflixVerlag = { publisher: 'Netflix, Inc.' }
-  const netflix = katalog({ platform: 'netflix' })
-  pruefe('Verlag = Anbieter (Netflix, Inc.), ohne japanischen Starttag: Erstveröffentlichung (Fool Night)', ist(titel(netflixVerlag, 1, null), netflix))
-  pruefe('Verlag = Anbieter (Amazon.com, Inc. / Prime), am Simulcast-Tag: Erstveröffentlichung', ist(titel({ publisher: 'Amazon.com, Inc.' }, 1, TAG)))
-  pruefe('Verlag = Anbieter (The Walt Disney Company / Disney+): Erstveröffentlichung', ist(titel({ publisher: 'The Walt Disney Company' }, 1, null), katalog({ platform: 'disneyplus' })))
-  pruefe('Fremdverlag (Kazé) beim OmU-Simulcast, nah an Japan: „Neu bei“', !ist(titel({}, 1, TAG), netflix))
-  pruefe('Verlag Crunchyroll bei einem Netflix-Release: kein Beleg', !ist(titel({ publisher: 'Crunchyroll' }, 1, null), netflix))
-  pruefe('Verlag Netflix, Inc. bei einem Prime-Release: kein Beleg', !ist(titel(netflixVerlag, 1, null)))
-  pruefe('Verlag = Anbieter, aber ein Anbieter war früher da: „Neu bei“', !istErstausgabe(netflix, titel(netflixVerlag, 1, null), [netflix, anderer()], KEIN_NEIN))
-  pruefe('Verlag = Anbieter, aber Nein-Handbeleg zum Anbieter: „Neu bei“', !ist(titel({ publisher: 'Amazon.com, Inc.' }, 1, null), r, NEIN_PRIME))
   pruefe('Eigenproduktion-Marke bei einem anderen Anbieter zählt nicht', !ist(titel({}, 1, TAG), katalog({ netflixOriginal: true })))
   pruefe('Nein-Handbeleg „nur Untertitel“ zum Anbieter: „Neu bei“, auch weit nach Japan', !ist(titel(), r, NEIN_PRIME))
   pruefe('Nein-Handbeleg, auch wenn ein Premiere-Handbeleg am Release steht', !ist(titel({}, 1, TAG), katalog({ premiere: { weg: 'stream', quelle: 'https://x' } }), NEIN_PRIME))
+}
+
+console.log('\nistErstausgabe: Verlag = Anbieter zählt nur mit einer Synchro-Prüfung am Katalogtag (Prüfer-Befund PR 5638, Runde 1):')
+{
+  const netflixVerlag = { publisher: 'Netflix, Inc.' }
+  const netflix = katalog({ platform: 'netflix' })
+  const disney = katalog({ platform: 'disneyplus' })
+  const am = (am: string, ja: boolean, platform = 'netflix') => ({ anilistId: 1, platform, dub: ja, checkedAt: am })
+  const mit = (rel: Release, t: Title, zeilen: Parameters<typeof synchroPruefungen>[0], andere: Release[] = [], nein = KEIN_NEIN) =>
+    istErstausgabe(rel, t, [rel, ...andere], nein, synchroPruefungen(zeilen))
+  pruefe('Netflix, Inc., Ja-Prüfung am Katalogtag (Fool Night, 26.11.2026): Erstveröffentlichung', mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true)]))
+  pruefe('… Ja-Prüfung am Tag danach (Toleranz 1): Erstveröffentlichung', mit(netflix, titel(netflixVerlag, 1, null), [am('2026-01-07', true)]))
+  pruefe('… Ja-Prüfung zwei Tage danach: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am('2026-01-08', true)]))
+  pruefe('… Ja-Prüfung am Vortag: „Neu bei“ (sie sagt nichts über den Katalogtag)', !mit(netflix, titel(netflixVerlag, 1, null), [am('2026-01-05', true)]))
+  pruefe('… Ja-Prüfung als Datum (js-yaml liest ungequotete Tage als Date): Erstveröffentlichung', mit(netflix, titel(netflixVerlag, 1, null), [{ anilistId: 1, platform: 'netflix', dub: true, checkedAt: new Date(`${TAG}T00:00:00Z`) }]))
+  pruefe('… ohne jede Prüfung: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), []))
+  pruefe('Ja-Prüfung am Tag, aber bei einem anderen Anbieter: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true, 'primevideo')]))
+  pruefe('Ja-Prüfung am Tag, aber zu einem anderen Titel: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [{ ...am(TAG, true), anilistId: 2 }]))
+  pruefe('Ja-Prüfung ohne Urteil (`dub` fehlt): „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [{ anilistId: 1, platform: 'netflix', checkedAt: TAG }]))
+  const bleachTag = '2026-07-25'
+  const bleach = katalog({ platform: 'disneyplus', schedule: { firstEpisodeDate: bleachTag, episodeCount: 10, lastEpisodeDate: bleachTag } })
+  const bleachTitel = titel({ publisher: 'The Walt Disney Company', von: bleachTag }, 1, bleachTag)
+  pruefe('Bleach „The Calamity“ (Disney+, Nein am 20.08., Ja ab 08.10.): „Neu bei“', !mit(bleach, bleachTitel, [am('2026-08-20', false, 'disneyplus'), am('2026-10-08', true, 'disneyplus')]))
+  pruefe('Ja am Katalogtag, Nein danach: „Neu bei“ (das Nein ab dem Tag widerlegt)', !mit(bleach, bleachTitel, [am(bleachTag, true, 'disneyplus'), am('2026-08-20', false, 'disneyplus')]))
+  pruefe('Nein vor dem Katalogtag, Ja am Tag: Erstveröffentlichung', mit(bleach, bleachTitel, [am('2026-07-20', false, 'disneyplus'), am(bleachTag, true, 'disneyplus')]))
+  pruefe('Amazon.com, Inc. / Prime am Simulcast-Tag ohne Synchro-Beleg: „Neu bei“ (Darwin’s Incident, erste Prüfung 231 Tage danach)', !mit(katalog(), titel({ publisher: 'Amazon.com, Inc.' }, 1, TAG), [am('2026-08-25', true, 'primevideo')]))
+  pruefe('Amazon.com, Inc. / Prime mit Ja-Prüfung am Tag: Erstveröffentlichung', mit(katalog(), titel({ publisher: 'Amazon.com, Inc.' }, 1, TAG), [am(TAG, true, 'primevideo')]))
+  pruefe('The Walt Disney Company ohne Synchro-Beleg: „Neu bei“', !mit(disney, titel({ publisher: 'The Walt Disney Company' }, 1, null), []))
+  pruefe('The Walt Disney Company mit Ja-Prüfung am Tag: Erstveröffentlichung', mit(disney, titel({ publisher: 'The Walt Disney Company' }, 1, null), [am(TAG, true, 'disneyplus')]))
+  pruefe('Fremdverlag (Kazé) mit Ja-Prüfung am Tag, nah an Japan: „Neu bei“ (die Prüfung allein belegt keinen ersten Tag)', !mit(netflix, titel({}, 1, TAG), [am(TAG, true)]))
+  pruefe('Verlag Netflix, Inc. bei einem Prime-Release mit Ja am Tag: kein Beleg', !mit(katalog(), titel(netflixVerlag, 1, null), [am(TAG, true, 'primevideo')]))
+  pruefe('Verlag = Anbieter mit Ja am Tag, aber ein Anbieter war früher da: „Neu bei“', !mit(netflix, titel(netflixVerlag, 1, null), [am(TAG, true)], [anderer()]))
+  pruefe('Verlag = Anbieter mit Ja am Tag, aber Nein-Handbeleg zum Anbieter: „Neu bei“', !mit(katalog(), titel({ publisher: 'Amazon.com, Inc.' }, 1, null), [am(TAG, true, 'primevideo')], [], NEIN_PRIME))
+  pruefe('ohne fünftes Argument (Standard: keine Prüfungen): „Neu bei“', !istErstausgabe(netflix, titel(netflixVerlag, 1, null), [netflix], KEIN_NEIN))
+}
+
+console.log('\nistErstausgabe: Nein-Handbelege mit Adresse:')
+{
+  const r = katalog()
+  const ist = (t: Title, rel = r, nein = KEIN_NEIN) => istErstausgabe(rel, t, [rel], nein)
   /* Zwei Ausgaben beim selben Anbieter (Digimon bei Prime): das Nein gehört nur der Adresse, die es nennt. */
   const adresseNein = neinHandbelege([
     { anilistId: 1, platform: 'primevideo', dub: true, url: 'https://www.amazon.de/dp/B0JA' },
@@ -122,15 +153,35 @@ console.log('\nistErstausgabe: Synchro an diesem Tag belegt? (Prüfer-Befund Ble
   pruefe('Nein-Handbeleg eines anderen Titels gilt nicht', ist(titel(), katalog({ titleId: 2 }), NEIN_PRIME))
 }
 
-console.log('\nerstausgabeVerlagVerfehlt (Wächter in check:handbelege):')
+console.log('\nerstausgabeBilanz (Wächter in check:handbelege, ohne die Bauregel):')
 {
-  const t = new Map<number, Title>([[1, titel({ publisher: 'Netflix, Inc.' }, 1, null)]])
-  const ohne = katalog({ slug: 'a-netflix', platform: 'netflix' })
-  const mitMarke = katalog({ slug: 'b-netflix', platform: 'netflix', erstausgabe: true })
-  const gefunden = erstausgabeVerlagVerfehlt([ohne, mitMarke], t, KEIN_NEIN)
-  pruefe('nennt genau das Release ohne Marke', JSON.stringify(gefunden) === '["a-netflix"]', gefunden)
-  pruefe('früherer Anbieter: kein Fund', erstausgabeVerlagVerfehlt([ohne, anderer()], t, KEIN_NEIN).length === 0)
-  pruefe('Fremdverlag: kein Fund', erstausgabeVerlagVerfehlt([ohne], new Map([[1, titel({}, 1, null)]]), KEIN_NEIN).length === 0)
+  const z = (anilistId: number, platform: string, dub: boolean | undefined, checkedAt: unknown) => ({ anilistId, platform, dub, checkedAt })
+  const termine = [
+    katalog({ slug: 'a-ja-am-tag', titleId: 11, erstausgabe: true }),
+    katalog({ slug: 'b-nein-danach', titleId: 12, erstausgabe: true }),
+    katalog({ slug: 'c-ohne-pruefung', titleId: 13, erstausgabe: true }),
+    katalog({ slug: 'd-ohne-marke', titleId: 14 }),
+    katalog({ slug: 'e-nein-vorher', titleId: 15, erstausgabe: true }),
+    katalog({ slug: 'f-nein-anderer-anbieter', titleId: 16, erstausgabe: true }),
+    katalog({ slug: 'g-ja-zwei-tage', titleId: 17, erstausgabe: true }),
+  ]
+  const zeilen = [
+    z(11, 'primevideo', true, '2026-01-07'),
+    z(12, 'primevideo', true, TAG),
+    z(12, 'primevideo', false, new Date('2026-02-01T00:00:00Z')),
+    z(14, 'primevideo', false, TAG),
+    z(15, 'primevideo', false, '2026-01-05'),
+    z(16, 'netflix', false, TAG),
+    z(17, 'primevideo', true, '2026-01-08'),
+    z(13, 'primevideo', undefined, TAG),
+  ]
+  const b = erstausgabeBilanz(termine, zeilen)
+  pruefe('zählt nur Termine mit Marke', b.gesamt === 6, b)
+  pruefe('Nein ab dem Katalogtag (auch als Date): genau dieser Termin', JSON.stringify(b.neinAbTag) === '["b-nein-danach"]', b.neinAbTag)
+  pruefe('Ja am Tag bis Toleranz 1: einer', b.jaAmTag === 1, b)
+  pruefe('ohne Prüfung am Tag: Nein vorher, anderer Anbieter, Ja zwei Tage danach, Zeile ohne Urteil', b.ohnePruefungAmTag === 4, b)
+  pruefe('Nein am Katalogtag selbst zählt', erstausgabeBilanz([termine[0]], [z(11, 'primevideo', false, TAG)]).neinAbTag.length === 1)
+  pruefe('leer: nichts', erstausgabeBilanz([], zeilen).gesamt === 0)
 }
 
 console.log('\nerstausgabeTrotzNein (Zusicherung für check:handbelege):')
@@ -243,6 +294,22 @@ console.log('\nAufrufer im Bau ohne eingesetzte Werte: der Standard liest die ec
   const discDavor = anderer({ slug: 'disc-davor', platform: 'disc', releaseType: 'disc', titleId: OHNE_NEIN_ID })
   const mitDisc = spaet([discDavor, prime(OHNE_NEIN_ID)], 1)
   pruefe('späte Phase: eine frühere Disc verhindert die Marke', mitDisc.length === 1 && mitDisc[0]?.erstausgabe === undefined, mitDisc)
+
+  /* Verlag = Anbieter: der Standard liest die Synchro-Prüfungen mit Tag aus der Datei (JA_AM_TAG_ID: Netflix, Ja am 06.01.2026). */
+  const netflixTitel = new Map([[JA_AM_TAG_ID, titel({ publisher: 'Netflix, Inc.' }, JA_AM_TAG_ID, null)], [JA_AM_TAG_ID + 1, titel({ publisher: 'Netflix, Inc.' }, JA_AM_TAG_ID + 1, null)]])
+  const nf = (id: number) => katalog({ slug: `anisearch-${id}-netflix`, titleId: id, platform: 'netflix' })
+  gesehen.length = 0
+  rolleTermineAusMitKomplettabwurf({ releases: [nf(JA_AM_TAG_ID)], titles: netflixTitel, jpStart: new Map() }, { rolle })
+  rolleTermineAusMitKomplettabwurf({ releases: [nf(JA_AM_TAG_ID + 1)], titles: netflixTitel, jpStart: new Map() }, { rolle })
+  pruefe('frühe Phase, Standard: Verlag = Anbieter mit Ja-Prüfung am Tag markiert, ohne Prüfung nicht', gesehen.length === 2 && gesehen[0] === true && gesehen[1] === undefined, gesehen)
+  const spaetNf = (id: number) => {
+    const events: ReleaseEvent[] = []
+    ergaenzeAngebotTermine({ events, releases: [nf(id)], ab: 0, slim: [], titles: netflixTitel }, { kern: kernOhneDatei() })
+    return events
+  }
+  const jaTag = spaetNf(JA_AM_TAG_ID)
+  const ohneJa = spaetNf(JA_AM_TAG_ID + 1)
+  pruefe('späte Phase, Standard: Verlag = Anbieter mit Ja-Prüfung am Tag trägt „erstausgabe“, ohne Prüfung „imAngebot“', jaTag[0]?.erstausgabe === true && ohneJa[0]?.imAngebot === true && ohneJa[0].erstausgabe === undefined, [jaTag, ohneJa])
 }
 
 console.log('\nTermin (expandEvents):')

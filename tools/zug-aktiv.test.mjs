@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { liegegut, liegegutAlleFunde, liegegutFunde, naechsterSchritt, stapelKandidat } from './liegegut.mjs'
 import { nachrechnen } from './pr-nachrechnen.mjs'
+import { autorLogin } from './pr-nachrechnen-zug.mjs'
 import { SCHALTER_DATEI, istZugPr, leseZugAktiv, schalterDatei } from './zug-aktiv.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
@@ -120,7 +121,20 @@ function lauf(aktiv, prJson) {
   pruefe('an + Basis zug + geschlossen: Hindernis geht vor (Exit 2)', zu.code === 2, zu)
   const ohne = lauf(undefined, zugPr)
   pruefe('ohne Schalter-Argument gilt die Schalterdatei (fest aus): alte Felder', ohne.aufrufe[0] === `pr view 7 --json ${FELDER_ALT}`, ohne.aufrufe)
+  // Fahrt und Daten-Bot auf main (Prüfer A3/A5): `author` wie gh pr view es liefert (gemessen 01.12.2026 an #762 und #5630).
+  const fahrt = { ...zugPr, baseRefName: 'main', headRefName: 'zug-fahrt', author: { is_bot: true, login: 'app/github-actions' } }
+  const tor = (pr) => lauf(true, pr)
+  const frei = (r) => r.code === 0 && !/Sammelzug-Tor/.test(r.meldungen.join())
+  const gesperrt = (r) => r.code === 5 && /Sammelzug-Tor/.test(r.meldungen.join())
+  pruefe('an + Fahrt-PR vom github-actions-Bot aus diesem Repo: frei (Exit 0)', frei(tor(fahrt)), tor(fahrt))
+  pruefe('an + Fahrt-Kopf aus einem Fork: Tor hält an (Exit 5)', gesperrt(tor({ ...fahrt, isCrossRepository: true })), tor({ ...fahrt, isCrossRepository: true }))
+  pruefe('an + Fahrt-Kopf, Fork-Angabe fehlt: Tor hält an (Exit 5)', gesperrt(tor({ ...fahrt, isCrossRepository: undefined })))
+  pruefe('an + Fahrt-Kopf von einem Menschen: Tor hält an (Exit 5)', gesperrt(tor({ ...fahrt, author: { login: 'derNamenloseDaniel', is_bot: false } })))
+  pruefe('an + Fahrt-Kopf, Login app/github-actions ohne is_bot: Tor hält an (Exit 5)', gesperrt(tor({ ...fahrt, author: { login: 'app/github-actions', is_bot: false } })))
+  const daten = { ...zugPr, baseRefName: 'main', headRefName: 'daten/x', author: { is_bot: true, login: 'app/anime-kalender-daten' } }
+  pruefe('an + Daten-Bot auf main: frei (Exit 0)', frei(tor(daten)), tor(daten))
 }
+pruefe('autorLogin: App → <name>[bot], Mensch und fehlender Autor unverändert', autorLogin({ is_bot: true, login: 'app/github-actions' }) === 'github-actions[bot]' && autorLogin({ is_bot: false, login: 'derNamenloseDaniel' }) === 'derNamenloseDaniel' && autorLogin(undefined) === '' && autorLogin({ is_bot: true, login: 'renovate' }) === 'renovate')
 
 console.log('liegegut: Zug-PR einordnen')
 pruefe('stapelKandidat: Basis zug, Schalter aus -> Kandidat wie vorher', stapelKandidat({ baseRefName: 'zug', mergeable: 'MERGEABLE' }) === true)

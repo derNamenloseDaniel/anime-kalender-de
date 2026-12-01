@@ -7,6 +7,8 @@ import { BUDGET_MS, UEBERNAHMEN_JE_LAUF, argumente, exitCode, lauf, starte } fro
 import { bauCommittetGerade, bestandIstRot, echteWelt, ghEcht, ghMitWiederholung, laeuftSchon, mergeMit5xxPruefung, stufeVon } from './nacht-merger-welt.mjs'
 import { freigabe, freigabeVerworfen, kandidat, ketteStand, neuesteJeCheck, reihenfolge, urteilIstOk, vorabGrund } from './nacht-merger-wahl.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 // echteWelt() ohne `zugAktiv` liest den Schalter: fest aus, die Zug-Fälle setzen ihn je Aufruf.
 schalterFest(false)
@@ -652,6 +654,11 @@ pruefe('argumente: ungültig', argumente(['--hoechstens', '0']) === null && argu
   lauf(l, { hoechstens: 3 })
   pruefe('Übernahme: wartender Lauf erzeugt nur die WARTET-Zeile', l.log.zeilen.filter((z) => z.includes('#121')).length === 1 && alleOhneUebersprungen(l))
   pruefe('freigabeVerworfen: gleiche Zeit zweier Urteile, das spätere in der Liste gilt (aendern zuletzt → kein Fall)', freigabeVerworfen(pr({ reviewDecision: 'REVIEW_REQUIRED', kommentare: [urteil(ALTER_KOPF, 'ok', '2026-11-01T10:00:00Z'), urteil(ALTER_KOPF, 'aendern', '2026-11-01T10:00:00Z')] })) === false)
+}
+{
+  // Hauptblock lädt die Welt per top-level `await import`; ein Importzyklus zurück auf den Läufer endet mit Exit 13 statt 2 (PR 5628).
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('./nacht-merger.mjs', import.meta.url)), '--unbekannt'], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  pruefe('Prozess: unbekanntes Argument → Aufruf-Zeile und Exit 2 (Welt ladbar, kein Importzyklus)', r.status === 2 && /^Aufruf: node tools\/nacht-merger\.mjs/m.test(r.stderr), `${r.status} ${String(r.stderr).slice(0, 200)}`)
 }
 if (fehler > 0) {
   console.error(`nacht-merger.test: ${fehler} von ${anzahl} Fällen rot`)

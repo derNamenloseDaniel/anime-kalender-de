@@ -5,7 +5,9 @@
  * (main war am 19.10.2026 so einen Montag lang rot). Neue Tests nehmen eine feste Zeit (`tools/feste-uhr.ts`).
  * Auch die Umgehungen zählen: `globalThis['Date']`, ein Alias (`const D = Date`, `const { now } = Date`; die Bindung zählt einmal)
  * und `Reflect.construct(Date, [])` ohne Argumente; Klammern, `as`, `<T>`, `!` und `satisfies` darum herum werden ausgepackt.
- * Nicht erfasst: Date als Objektwert, Parameter-Vorgabe oder Funktionsargument, `window.Date`/`self.Date`, `{ Date: D } = globalThis`,
+ * Eigene Grenze `erlaubtIndirekt`: `todayIso()`/`nowHhMm()` ohne Argument aus shared/time.ts lesen intern `new Date()`; die direkte
+ * Zählung sah sie nicht (Lücke, 01.12.2026: 46 Aufrufe in 23 Dateien). Auch `zeit.todayIso()` und `{ todayIso as heute }` zählen.
+ * Nicht erfasst: Funktionen mit `jetzt = new Date()` als Parameter-Vorgabe (`istErschienen` u. a.) ohne Argument, Date als Objektwert, Parameter-Vorgabe oder Funktionsargument, `window.Date`/`self.Date`, `{ Date: D } = globalThis`,
  * `let D; D = Date`, `(0, Date)()`, `Date.call()`.
  * Gezählt wird im Syntaxbaum aller getrackten `*.test.*`-Dateien und aller Einträge von tools/check-logic-liste.txt.
  * Misst der Test die Uhr bewusst (Wartezeit, Alter einer Datei), steht in einem Kommentar derselben Zeile
@@ -27,7 +29,7 @@ const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
 const LISTE = 'tools/check-logic-liste.txt'
 const GRUND = /uhr-echt:\s*[^\s*/]/
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026.'
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026.'
 
 /** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
 function testdateien(quelle) {
@@ -80,6 +82,24 @@ function liestUhr(n) {
   return istJetzt(n) && !wirdZugewiesen(n)
 }
 
+const ZEIT_HELFER = new Set(['todayIso', 'nowHhMm'])
+
+/** Ruft eine Funktion dieses Namens auf (`todayIso()` oder `zeit.todayIso()`). */
+function ruftAuf(n, namen) {
+  if (!ts.isCallExpression(n)) return false
+  const f = auspacken(n.expression)
+  return (ts.isIdentifier(f) && namen.has(f.text)) || (ts.isPropertyAccessExpression(f) && namen.has(f.name.text))
+}
+
+/**
+ * Liest die echte Uhr über shared/time.ts: `todayIso()`/`nowHhMm()` ohne Argument (beide rufen intern `new Date()`),
+ * auch als `zeit.todayIso()`; ein Import unter anderem Namen (`{ todayIso as heute }`) zählt einmal an der Bindung.
+ */
+function liestUhrIndirekt(n) {
+  if (ruftAuf(n, ZEIT_HELFER)) return n.arguments.length === 0
+  return ts.isImportSpecifier(n) && n.propertyName !== undefined && ZEIT_HELFER.has(n.propertyName.text) && n.propertyName.text !== n.name.text
+}
+
 /** Zeilen (1-basiert) mit einem Kommentar `uhr-echt: <Grund>`: Kommentare hängen als Trivia an einem Token, nie in einem String. */
 function ausnahmeZeilen(sf, text) {
   const zeilen = new Set()
@@ -98,23 +118,26 @@ function ausnahmeZeilen(sf, text) {
   return zeilen
 }
 
-/** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen. */
-export function stellenInQuelle(pfad, text) {
+/** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
+export function stellenInQuelle(pfad, text, liest = liestUhr) {
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
   const frei = ausnahmeZeilen(sf, text)
   const funde = []
   const besuche = (n) => {
     const zeile = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
-    if (liestUhr(n) && !frei.has(zeile)) funde.push(`${pfad}:${zeile}`)
+    if (liest(n) && !frei.has(zeile)) funde.push(`${pfad}:${zeile}`)
     ts.forEachChild(n, besuche)
   }
   besuche(sf)
   return funde
 }
 
-export function fundstellen(quelle) {
-  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8')))
+export function fundstellen(quelle, liest = liestUhr) {
+  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8'), liest))
 }
+
+/** Die Uhr über shared/time.ts: eigene Grenze `erlaubtIndirekt`, sonst hätte jede Zeile die direkte Grenze gehoben. */
+export const fundstellenIndirekt = (quelle) => fundstellen(quelle, liestUhrIndirekt)
 
 function argument(name, vorgabe) {
   const i = process.argv.indexOf(name)
@@ -130,26 +153,41 @@ function zuViel(funde, erlaubt) {
   return 1
 }
 
+function zuVielIndirekt(funde, erlaubt) {
+  console.error(
+    `✖ Tests mit echter Uhr über shared/time.ts (todayIso() / nowHhMm() ohne Argument): ${funde.length} statt höchstens ${erlaubt}.\n` +
+      'Beide Helfer lesen die echte Uhr; neue Tests nehmen ein festes Datum (tools/feste-uhr.ts) oder reichen `heute` hinein, bewusst steht „uhr-echt: Grund“ als Kommentar in der Zeile.\n' +
+      'Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
+  )
+  return 1
+}
+
+function zahlDa(grenzen, feld) {
+  if (Number.isInteger(grenzen[feld])) return true
+  console.error(`✖ Grenzdatei: Feld „${feld}“ fehlt oder ist keine Zahl.`)
+  return false
+}
+
 export function main() {
   const quelle = argument('--quelle', WURZEL)
   const grenzDatei = argument('--grenzen', join(WURZEL, 'tools/uhr-in-tests-grenzen.json'))
   const funde = fundstellen(quelle)
+  const indirekt = fundstellenIndirekt(quelle)
   if (process.argv.includes('--liste')) {
-    console.log(funde.join('\n'))
+    console.log([...funde, ...indirekt].join('\n'))
     return 0
   }
-  const erlaubt = JSON.parse(readFileSync(grenzDatei, 'utf8')).erlaubt
-  if (!Number.isInteger(erlaubt)) {
-    console.error(`✖ ${grenzDatei}: Feld „erlaubt“ fehlt oder ist keine Zahl.`)
-    return 1
-  }
-  if (funde.length > erlaubt) return zuViel(funde, erlaubt)
+  const grenzen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
+  if (!zahlDa(grenzen, 'erlaubt') || !zahlDa(grenzen, 'erlaubtIndirekt')) return 1
+  if (funde.length > grenzen.erlaubt) return zuViel(funde, grenzen.erlaubt)
+  if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
   if (process.argv.includes('--festschreiben')) {
-    writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length }, null, 2) + '\n')
-    console.log(`Grenze auf ${funde.length} gesetzt.`)
+    writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length }, null, 2) + '\n')
+    console.log(`Grenze auf ${funde.length} und indirekt ${indirekt.length} gesetzt.`)
     return 0
   }
-  console.log(`Uhr in Tests in Ordnung: ${funde.length} Vorkommen, höchstens ${erlaubt} erlaubt.`)
+  console.log(`Uhr in Tests in Ordnung: ${funde.length} Vorkommen, höchstens ${grenzen.erlaubt} erlaubt.`)
+  console.log(`Uhr über shared/time.ts in Ordnung: ${indirekt.length} Vorkommen, höchstens ${grenzen.erlaubtIndirekt} erlaubt.`)
   return 0
 }
 

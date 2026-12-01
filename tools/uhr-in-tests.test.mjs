@@ -36,9 +36,9 @@ function baum(name, dateien, ungetrackt = {}) {
   return wurzel
 }
 
-const grenzen = (n) => {
-  const datei = join(ordner, `grenzen-${n}.json`)
-  writeFileSync(datei, JSON.stringify({ erlaubt: n }))
+const grenzen = (n, indirekt = 99) => {
+  const datei = join(ordner, `grenzen-${n}-${indirekt}.json`)
+  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt }))
   return datei
 }
 
@@ -145,6 +145,34 @@ try {
   assert.deepEqual(funde('const t = Date.now(), s = `uhr-echt: Grund`\n'), ['a.test.ts:1'], 'im Template gilt es nicht')
   assert.deepEqual(funde('// uhr-echt: Grund\nconst t = Date.now()\n'), ['a.test.ts:2'], 'Kommentar in der Zeile davor befreit nicht')
 
+  // Uhr über shared/time.ts (Lücke 01.12.2026): todayIso()/nowHhMm() ohne Argument lesen intern new Date().
+  for (const form of ['todayIso()', 'nowHhMm()', 'zeit.todayIso()', 'zeit.nowHhMm()', '(todayIso as any)()', 'addDays(todayIso(), -3)', 'todayIso( )']) {
+    assert.deepEqual(funde(`const x = 1\nconst t = ${form}\n`), ['a.test.ts:2'], `Uhr über time.ts zählt: ${JSON.stringify(form)}`)
+  }
+  assert.deepEqual(funde("import { todayIso as heute } from '../shared/time.ts'\nconst t = heute()\n"), ['a.test.ts:1'], 'Import unter anderem Namen zählt einmal an der Bindung')
+  assert.deepEqual(funde('const a = todayIso(), b = nowHhMm()\n'), ['a.test.ts:1', 'a.test.ts:1'], 'zwei Aufrufe in einer Zeile zählen zweimal')
+  // Feste Uhr ist in Ordnung, jede Gegenform davon nicht.
+  for (const form of [
+    "'2026-11-26'",
+    "addDays('2026-11-26', 1)",
+    "toIsoDate(new Date('2026-11-26T12:00:00Z'))",
+    'todayIso',
+    "'todayIso()'",
+    '`${1} nowHhMm()`',
+    '/* todayIso() */ 1',
+    'todayIso(x)',
+    "import('x').todayIso",
+    'meineTodayIso()',
+    'nowHhMm2()',
+  ]) {
+    assert.deepEqual(funde(`const t = ${form}\n`), [], `feste Uhr zählt nicht: ${JSON.stringify(form)}`)
+  }
+  for (const einfuehrung of ["import { todayIso } from '../shared/time.ts'", "import { todayIso as todayIso } from '../shared/time.ts'", "import { addDays as heute } from '../shared/time.ts'", "import { todayIso as heute } from '../shared/time.ts' // uhr-echt: misst den Tag"]) {
+    assert.deepEqual(funde(`${einfuehrung}\n`), [], `Import zählt nicht: ${JSON.stringify(einfuehrung)}`)
+  }
+  assert.deepEqual(funde('const t = todayIso() // uhr-echt: misst den Berliner Tag\n'), [], 'Kommentar mit Grund befreit auch die Uhr über time.ts')
+  assert.deepEqual(funde('const t = todayIso() // uhr-echt:\n'), ['a.test.ts:1'], 'ohne Grund zählt die Stelle')
+
   // Reichweite: getrackte Testnamen aller Endungen und die Liste von check:logic; sonst nichts.
   const liste = 'const t = Date.now()\n'
   const wurzel = baum(
@@ -176,13 +204,37 @@ try {
   writeFileSync(kaputt, '{}')
   assert.equal(lauf(baum('grund', grund), kaputt).status, 1, 'Grenzdatei ohne Zahl: rot statt stillschweigend 0')
 
+  // Eigene Grenze für die Uhr über time.ts: unabhängig von der direkten, fehlendes Feld rot.
+  const indirekt = { 'a.test.ts': 'const t = todayIso()\n', 'b.test.mjs': 'const t = nowHhMm()\n', 'c.test.mjs': "const t = '2026-11-26'\n" }
+  assert.equal(lauf(baum('indirekt', indirekt), grenzen(0, 2)).status, 0, 'indirekt genau an der Grenze grün')
+  assert.equal(lauf(baum('indirekt', indirekt), grenzen(0, 3)).status, 0, 'indirekt unter der Grenze grün')
+  const zuviel = lauf(baum('indirekt', indirekt), grenzen(0, 1))
+  assert.equal(zuviel.status, 1, 'ein indirektes Vorkommen über der Grenze rot')
+  assert.match(zuviel.stderr, /shared\/time\.ts.*2 statt höchstens 1/s, 'Meldung nennt die indirekte Grenze')
+  assert.equal(lauf(baum('indirekt', indirekt), grenzen(1, 2)).status, 0, 'direkte Grenze 1 ohne direkten Fund grün')
+  assert.equal(lauf(baum('grund', grund), grenzen(0, 99)).status, 1, 'direkte Grenze gilt weiter neben der indirekten')
+  const ohneFeld = join(ordner, 'ohne-indirekt.json')
+  writeFileSync(ohneFeld, JSON.stringify({ erlaubt: 5 }))
+  const fehlt = lauf(baum('indirekt', indirekt), ohneFeld)
+  assert.equal(fehlt.status, 1, 'ohne erlaubtIndirekt: rot statt stillschweigend ungeprüft')
+  assert.match(fehlt.stderr, /erlaubtIndirekt/)
+  const nurIndirekt = join(ordner, 'nur-indirekt.json')
+  writeFileSync(nurIndirekt, JSON.stringify({ erlaubtIndirekt: 5 }))
+  const ohneDirekt = lauf(baum('indirekt', indirekt), nurIndirekt)
+  assert.equal(ohneDirekt.status, 1, 'ohne erlaubt: rot')
+  assert.match(ohneDirekt.stderr, /„erlaubt“/)
+
   // --festschreiben senkt, erhöht nie.
   const datei = grenzen(5)
   assert.equal(lauf(baum('grund', grund), datei, '--festschreiben').status, 0)
   assert.equal(JSON.parse(readFileSync(datei, 'utf8')).erlaubt, 1, '--festschreiben senkt auf den Bestand')
+  assert.equal(JSON.parse(readFileSync(datei, 'utf8')).erlaubtIndirekt, 0, '--festschreiben senkt auch die indirekte Grenze')
   const hoch = baum('hoch', { 'a.test.ts': 'Date.now()\nDate.now()\n' })
   assert.equal(lauf(hoch, datei, '--festschreiben').status, 1, '--festschreiben erhöht nie')
   assert.equal(JSON.parse(readFileSync(datei, 'utf8')).erlaubt, 1)
+  const hochIndirekt = baum('hoch-indirekt', { 'a.test.ts': 'todayIso()\ntodayIso()\n' })
+  assert.equal(lauf(hochIndirekt, datei, '--festschreiben').status, 1, '--festschreiben erhöht die indirekte Grenze nie')
+  assert.equal(JSON.parse(readFileSync(datei, 'utf8')).erlaubtIndirekt, 0)
 
   // Der Wächter in tools/commit-data.sh (läuft auf main): Zeilenpaar „festschreiben → hinzu“.
   const zeilen = readFileSync(join(tools, 'commit-data.sh'), 'utf8').split('\n').map((z) => z.trim())

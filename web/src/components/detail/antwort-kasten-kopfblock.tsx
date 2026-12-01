@@ -40,7 +40,7 @@ export function KastenKopfblock(p: KopfblockProps) {
       <p
         className={[
           'text-t2 font-bold',
-          gedaempft ? 'text-ak-leise' : 'text-slate-900 dark:text-white',
+          gedaempft ? 'text-ak-leise' : 'text-ak-text',
         ].join(' ')}
       >
         {haupt}
@@ -83,7 +83,7 @@ export function KastenKopfblock(p: KopfblockProps) {
       )}
       {/* Die Erklärung zum Termin, leise: Sie erklärt, sie warnt nicht (Signalfarben nur für Signale). */}
       {notiz && (
-        <p className="mt-1.5 text-t4 text-slate-600 dark:text-slate-300">
+        <p className="mt-1.5 text-t4 text-ak-leise">
           <MitFachwoertern text={notiz} />
         </p>
       )}

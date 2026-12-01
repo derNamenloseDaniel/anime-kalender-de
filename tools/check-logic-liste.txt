@@ -246,6 +246,7 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts

@@ -14,6 +14,7 @@ import { addDays } from '../../shared/time.ts'
 import { quellenName } from './meldungen.ts'
 import { reihenIndex, staffelKette } from './disc-verschiebungen-staffel.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
+import { veroeffentlichungstage } from './disc-anisearch-datum.ts'
 
 export interface Verschiebung {
   /** Wie im Artikel, samt Ausgabe in Klammern. */
@@ -81,6 +82,8 @@ interface Kettenglied {
   alt: string
   neu: string
   url: string
+  /** Tag des Artikels, der die Verschiebung nennt. */
+  am: string
 }
 
 /** Je Name alle Verschiebungen, älteste zuerst. */
@@ -89,7 +92,7 @@ function ketten(artikel: VerschiebungsArtikel[]): Map<string, Kettenglied[]> {
   for (const a of [...artikel].sort((x, y) => x.publishedAt.localeCompare(y.publishedAt)))
     for (const v of a.verschiebungen ?? []) {
       const k = discSchluessel(v.titel)
-      nachName.set(k, [...(nachName.get(k) ?? []), { alt: v.alt, neu: v.neu, url: a.articleUrl }])
+      nachName.set(k, [...(nachName.get(k) ?? []), { alt: v.alt, neu: v.neu, url: a.articleUrl, am: a.publishedAt }])
     }
   return nachName
 }
@@ -112,6 +115,23 @@ function belege(r: Release, kette: Kettenglied[], heute: string): Quelle[] {
 }
 
 /**
+ * Der Handeintrag trägt den neuen Tag schon: Ankündigungen, die vor dem ersten Artikel der Kette erschienen sind,
+ * nannten noch den alten Tag und sind überholt (mit diesem Tag, nichts gelöscht). `undefined`, wenn es keine gibt.
+ */
+function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: VerschiebungsArtikel[], heute: string): Quelle[] | undefined {
+  const erster = kette[0]!
+  const ziel = kette.at(-1)!.neu
+  const ohneStrich = (u: string): string => u.replace(/\/$/, '')
+  const am = veroeffentlichungstage(artikel)
+  const urls = new Set(kette.map((g) => ohneStrich(g.url)))
+  const alt = (u: string): boolean => !urls.has(ohneStrich(u)) && (am.get(ohneStrich(u)) ?? '9999') < erster.am
+  const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))
+  if (!bisher.some((q) => alt(q.url))) return undefined
+  const grund = `Termin verschoben auf: ${ziel}`
+  return bisher.map((q) => (alt(q.url) ? { ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
+}
+
+/**
  * Zieht Disc-Termine nach, die ein Sammelartikel verschoben hat. Ersetzt die betroffenen Releases
  * im Array und gibt zurück, was sich geändert hat.
  */
@@ -131,7 +151,12 @@ export function verschiebungenAnwenden(
     const von = r.schedule.firstEpisodeDate
     if (!kette || !von) return
     const nach = kette.at(-1)!.neu
-    if (von === nach || !kette.some((g) => g.alt === von || g.neu === von)) return
+    if (von === nach) {
+      const quellen = alteAnkuendigungen(r, kette, artikel, heute)
+      if (quellen) releases[i] = { ...r, quellen }
+      return
+    }
+    if (!kette.some((g) => g.alt === von || g.neu === von)) return
     const sources = [...new Set([...r.sources, ...kette.map((g) => g.url)])]
     const buyUrl = discIndex ? buyUrlNachVerschiebung(r.buyUrl, r.titleId, nach, discIndex) : r.buyUrl
     releases[i] = { ...r, ...(buyUrl ? { buyUrl } : {}), schedule: { ...r.schedule, firstEpisodeDate: nach }, year: Number(nach.slice(0, 4)), sources, quellen: belege(r, kette, heute) }

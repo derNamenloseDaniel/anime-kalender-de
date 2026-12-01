@@ -31,11 +31,12 @@ export function EinstellungenDialog({
       aria-modal="true"
       aria-label={t('einstellungen.titel')}
       onClick={schliessen}
-      className="fixed inset-0 z-[130] grid place-items-center bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[130] grid place-items-center p-4"
     >
+      <div aria-hidden className="ak-immer-dunkel absolute inset-0 bg-ak-grund/50 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-ak-rand bg-ak-flaeche p-5 text-ak-text shadow-2xl"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-ak-rand bg-ak-flaeche p-5 text-ak-text shadow-2xl"
       >
         <div className="mb-3 flex items-center gap-3">
           <h2 className="flex-1 font-display text-lg font-bold">
@@ -65,7 +66,7 @@ function ThemaZeile() {
   const [dunkel, umschalten] = useThema()
   return (
     <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-2xl border border-ak-rand p-3 transition hover:bg-ak-flaeche-2 md:hidden">
-      <input type="checkbox" checked={!dunkel} onChange={umschalten} className="h-4 w-4 shrink-0 accent-[#ff5a36]" />
+      <input type="checkbox" checked={!dunkel} onChange={umschalten} className="h-4 w-4 shrink-0 accent-ak-akzent" />
       <span className="text-sm font-semibold">{t('kopf.hell')}</span>
     </label>
   )

@@ -58,9 +58,24 @@ function weltMitFahrt() {
   start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
   return { w, kopf: w.ref('refs/heads/zug-fahrt') }
 }
+/** Herkunft (tools/zug-herkunft.mjs): jeder Zug-Commit ist der Merge von PR #500 auf zug, Kette grün, Prüfer ok; Form wie in tools/zug-fahrt.test.mjs. */
+const HERKUNFT_KOPF = 'c'.repeat(40)
+function herkunftAntwort(a) {
+  const pulls = a[0] === 'api' && /^repos\/\{owner\}\/\{repo\}\/commits\/([0-9a-f]{40})\/pulls$/.exec(a[1])
+  if (pulls) return JSON.stringify([{ number: 500, merge_commit_sha: pulls[1], merged_at: '2026-12-01T09:40:00Z', base: { ref: 'zug' } }])
+  if (a[0] === 'api' && a[1] === `repos/{owner}/{repo}/commits/${HERKUNFT_KOPF}`) return '2026-12-01T09:00:00Z\n'
+  if (a[0] === 'pr' && a[1] === 'view' && a[2] === '500') {
+    const rollup = [{ name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: '2026-12-01T09:20:00Z' }]
+    const comments = [{ author: { login: 'github-actions' }, createdAt: '2026-12-01T09:30:00Z', body: `**Prüfer-Review** für ${HERKUNFT_KOPF.slice(0, 9)} - Urteil: **ok**` }]
+    return JSON.stringify({ number: 500, isDraft: false, headRefOid: HERKUNFT_KOPF, statusCheckRollup: rollup, comments })
+  }
+  return null
+}
 function ghAttrappe({ kopf = 'x', conclusion = 'success', pr = 7 } = {}) {
   const schreib = []
   const gh = (a) => {
+    const herkunft = herkunftAntwort(a)
+    if (herkunft !== null) return herkunft
     if (a[0] === 'pr' && a[1] === 'list') return JSON.stringify(a.includes('zug-fahrt') && pr !== null ? [{ number: pr }] : [])
     if (a[0] === 'run' && a[1] === 'view' && a.includes('--log-failed')) return ''
     if (a[0] === 'run' && a[1] === 'view') return JSON.stringify({ databaseId: 9, workflowName: 'PR-Prüfkette', headBranch: 'zug-fahrt', headSha: kopf, status: 'completed', conclusion })

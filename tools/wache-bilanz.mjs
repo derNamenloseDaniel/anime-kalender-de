@@ -7,6 +7,7 @@ const LESEFEHLER = [
   ['Deploy', 'ALARM? Läufe des Deploys nicht lesbar: '],
   ['Nachtprüfung', 'ALARM? Läufe der Nachtprüfung nicht lesbar: '],
   ['Nachlauf', 'ALARM? Läufe des Nachlaufs nicht lesbar: '],
+  ['Sammelzug', 'ALARM? Sammelzug-Halt nicht lesbar: '],
   ['Synchro-Wartezeit', 'SYNCHRO? Wartezeit nicht lesbar: '],
 ]
 const QUELLEN = 'Quellen'

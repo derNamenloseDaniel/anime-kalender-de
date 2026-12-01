@@ -15,7 +15,9 @@ name: Zug — Fahrt
 #
 # Zugänge: Das Token der Daten-App sieht nur der Checkout (Art `checkout` in tools/app-token-sperre.mjs); die App pusht, weil ein Push mit dem Workflow-Token keine
 # Kette startet. gh läuft mit dem Workflow-Token (PR anlegen und kommentieren, Läufe lesen, Bau und Deploy anstoßen). Ein PR, den dieses Token öffnet, startet
-# ebenfalls keine Kette: tools/zug-fahrt.mjs pusht darum nach dem Anlegen den Kopf noch einmal (synchronize). Zurückgenommen wird nichts, der Revert-Plan steht im Log.
+# ebenfalls keine Kette: tools/zug-fahrt.mjs pusht darum nach dem Anlegen den Kopf noch einmal (synchronize).
+# Rote Fahrt bei gelegtem Schalter (tools/zug-halt.mjs): nennt die Schuldsuche genau einen PR, nimmt ein Revert auf `zug` ihn heraus (App-Push ohne --force) und der PR
+# bekommt einen Kommentar; sonst hält der Zug an (Zweig `zug-halt`, ALARM-Zeile in laeufe-aufraeumen), bis jemand den Zweig löscht. Ohne Schalter nur der Revert-Plan im Log.
 # Code aus `zug` oder dem Unter-PR läuft hier nie: der Checkout ist main, der Zug wird nur mit git gelesen und gemergt.
 
 on:

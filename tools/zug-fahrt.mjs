@@ -2,12 +2,14 @@
  * Fahrt des Sammelzugs (P2b): Ablauf für .github/workflows/zug-fahrt.yml. Entscheidungen stehen als reine Funktionen in tools/zug.mjs, hier nur git und gh.
  *   start     Zug plus main als Schnappschuss `zug-fahrt` bauen, pushen, PR zug-fahrt → main öffnen (die Kette läuft auf dem PR-Kopf)
  *   urteil    Kette auf `zug-fahrt` fertig: grün → Fast-Forward nur `--dry-run`, mit `--schieben` echt (ohne --force, dann bau-deploy); rot → Probe „main allein“ (`zug-probe`) starten.
- *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen; Ergebnis steht im Fahrt-Log, zurückgenommen wird nichts.
+ *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen, Ergebnis im Fahrt-Log. Scharf (Schalter an): genau ein PR → Revert auf
+ *             `zug` und Kommentar am PR, sonst Halt (Zweig `zug-halt`, tools/zug-halt.mjs); ohne Schalter steht nur der Revert-Plan im Log.
  *   bau-deploy  Bau und Deploy per workflow_dispatch (nach dem echten Schieben; zug-fahrt.yml: modus bau-deploy; urteil --schieben startet es selbst)
  * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken|--auto] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
  * `--auto` liest tools/zug-aktiv.json auf origin/main: `start --auto` (Wecker) ist ohne `aktiv: true` trocken, `urteil --auto` (Kettenlauf) schiebt nur mit ihm.
  * `--trocken` schreibt nichts (kein Push, kein PR, kein Kommentar, kein Dispatch). main wird nur mit `--schieben` bewegt (oder `urteil --auto` bei gelegtem Schalter).
  * Abfahrt (tools/zug-abfahrt.mjs): höchstens 12 Fahrten je Berliner Tag, Bot-Stand nach grüner Kette nachholen, danach Nachzug von main in den Zug.
+ * Steht der Zweig `zug-halt` auf origin (rote Fahrt ohne eindeutigen PR, gescheiterter Revert oder Nachzug), fährt `start` nicht.
  * Die App (GH_TOKEN) pusht, damit die Kette auf dem Zweig anläuft; Pushes mit dem Workflow-Token lösen keine Läufe aus.
  */
 import { appendFileSync } from 'node:fs'
@@ -16,6 +18,7 @@ import { mitLimit } from './kind-mit-limit.mjs'
 import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_MERGE, TAGES_GRENZE, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
+import { HALT_ZWEIG, haltGesetzt, nimmAusDemZug, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
@@ -107,6 +110,7 @@ export function start({ gh, git, melde, trocken, jetzt = new Date() }) {
     melde(`Fahrt läuft (PR #${pr}), keine neue`)
     return 0
   }
+  if (haltGesetzt(git)) return ende(melde, `Zug steht (Zweig ${HALT_ZWEIG} auf origin, Grund dort in der Commit-Nachricht): keine Fahrt`)
   const fahrt = bereiteFahrt(git)
   if (fahrt.art === 'kein-zug') return ende(melde, 'Zweig zug fehlt auf origin: keine Fahrt (P2a legt ihn an)')
   if (fahrt.art === 'leer') return ende(melde, 'Zug ist leer (nichts, was main nicht hat): keine Fahrt')
@@ -191,10 +195,36 @@ export function starteProbe({ gh, git, melde, trocken }) {
   return 0
 }
 
-/** Probe fertig: Schuldsuche der roten Fahrt mit dem Urteil „main allein“; zurückgenommen wird nichts, der Revert-Plan steht im Log. */
-function probeFertig({ gh, git }, probe) {
+/**
+ * Folge der Schuldsuche, nur scharf (Schalter an): genau ein PR → aus dem Zug nehmen und am PR kommentieren, sonst oder bei Fehlschlag → Halt (tools/zug-halt.mjs).
+ * Ohne Schalter bleibt es beim Revert-Plan im Log. Rückgabe: true, wenn der Zug angehalten wurde.
+ */
+function reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf, log }) {
+  const { gh, git } = ctx
+  const plan = urteil.art === 'pr' ? revertPlan(zugPrs, [urteil.nr]) : null
+  if (ctx.schieben !== true || ctx.trocken) {
+    for (const b of plan?.befehle ?? []) log.push(`Revert-Plan (nicht ausgeführt): ${b.befehl}, spätere Eingriffe in dieselben Dateien: ${b.risiko.join(' ') || 'keine'}`)
+    return false
+  }
+  const r = plan ? nimmAusDemZug(git, plan) : { art: 'nein', grund: `Schuldsuche ohne eindeutigen PR (${urteil.art})` }
+  if (r.art === 'zurueckgenommen') {
+    log.push(`Aus dem Zug genommen: #${urteil.nr}, zug steht auf ${r.kopf.slice(0, 9)}`)
+    try {
+      gh(['pr', 'comment', String(urteil.nr), '--body', ruecknahmeText(urteil.nr, fahrtKopf, r.kopf)])
+    } catch (e) {
+      log.push(`Kommentar an #${urteil.nr} gescheitert: ${String(e?.message ?? e).split('\n')[0]}`)
+    }
+    return false
+  }
+  log.push(setzeHalt(git, `origin/${FAHRT_ZWEIG}`, `rote Fahrt ${fahrtKopf.slice(0, 9)}, ${r.grund}`))
+  return true
+}
+
+/** Probe fertig: Schuldsuche der roten Fahrt mit dem Urteil „main allein“, dann reagiereAufRot. Rückgabe { log, halt }. */
+function probeFertig(ctx, probe) {
+  const { gh, git } = ctx
   const fahrtLauf = ketteLaeufe(gh, FAHRT_ZWEIG).find((l) => ketteArt(l) === 'rot')
-  if (!fahrtLauf) return { log: ['Probe fertig, aber keine rote Fahrt gefunden: nichts zu tun'] }
+  if (!fahrtLauf) return { log: ['Probe fertig, aber keine rote Fahrt gefunden: nichts zu tun'], halt: false }
   git(['fetch', '--quiet', 'origin', 'main', FAHRT_ZWEIG])
   const jobs = logJobs(gh(['run', 'view', String(fahrtLauf.databaseId), '--log-failed']))
   const grenzeBasis = grenzenDerFahrt(git)
@@ -203,8 +233,8 @@ function probeFertig({ gh, git }, probe) {
   const urteil = schuldsuche({ zugPrs, fehlschlag: { jobs }, mainAllein, grenzeBasis })
   const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt: fahrtSchritt({ kette: 'rot', mainAllein }), ratschen: ratschenZustand(jobs, grenzeBasis), grenzeBasis, urteil })
   log.push(`Probe main allein: ${mainAllein}`)
-  if (urteil.art === 'pr') for (const b of revertPlan(zugPrs, [urteil.nr]).befehle) log.push(`Revert-Plan (nicht ausgeführt): ${b.befehl}, spätere Eingriffe in dieselben Dateien: ${b.risiko.join(' ') || 'keine'}`)
-  return { log }
+  const halt = reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf: fahrtLauf.headSha, log })
+  return { log, halt }
 }
 
 /** Kette auf einem Fahrt- oder Probe-Zweig ist fertig. `lauf`: Nummer des Kettenlaufs (workflow_run.id). */
@@ -216,11 +246,11 @@ export function urteil(ctx, zweig, laufNr) {
   if (kette === 'offen') return ende(melde, `Kette ${laufNr} auf ${zweig}: kein Urteil (${lauf.status}/${lauf.conclusion || '-'})`)
   const pr = offenerPr(gh, FAHRT_ZWEIG)
   if (zweig === PROBE_ZWEIG) {
-    const { log } = probeFertig(ctx, lauf)
+    const { log, halt } = probeFertig(ctx, lauf)
     schreibeLog(log, { ...ctx, pr })
     const probePr = offenerPr(gh, PROBE_ZWEIG)
     if (!trocken && probePr !== null) gh(['pr', 'close', String(probePr), '--delete-branch'])
-    return 0
+    return halt ? 1 : 0
   }
   if (kette === 'gruen') {
     const { log, schritt } = fahrtGruen(ctx, lauf)
@@ -234,6 +264,8 @@ export function urteil(ctx, zweig, laufNr) {
     const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0
     const nach = schritt.art === 'geschoben' ? nachzug(ctx.git) : null
     if (nach) melde(nach.zeile)
+    // Nachzug gescheitert: die nächste Fahrt hätte denselben Konflikt, darum steht der Zug, bis jemand ihn löst.
+    if (nach?.alarm) melde(setzeHalt(ctx.git, 'origin/main', `Nachzug gescheitert: ${nach.zeile}`))
     if (kommentarFehler) throw kommentarFehler
     return nach?.alarm ? 1 : exit
   }

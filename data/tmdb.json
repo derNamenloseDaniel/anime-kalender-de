@@ -4734,5 +4734,82 @@
     "fsk": 6,
     "inhaltAm": "2026-11-30"
   },
-  "pikachus-ferien-pokemon-der-film-dvd-2001-11-08": {}
+  "pikachus-ferien-pokemon-der-film-dvd-2001-11-08": {},
+  "auto-164-disc": {
+    "tmdbId": 128,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/movie/128-mononoke-ji/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "YouTube",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Sky Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-01"
+  },
+  "auto-175914-primevideo": {},
+  "banana-fish-netflix": {
+    "tmdbId": 80564,
+    "fsk": 18,
+    "inhaltAm": "2026-12-01"
+  },
+  "fool-night-netflix": {
+    "tmdbId": 326247,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/326247-furunaito/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "netflix"
+    ],
+    "inhaltAm": "2026-12-01"
+  }
 }

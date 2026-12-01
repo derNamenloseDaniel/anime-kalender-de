@@ -1,25 +1,28 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-11-30. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-01. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-26 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+29 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
 | [Pokémon](https://anime-kalender.de/#/datenbank?t=527) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
 | [Pokémon](https://anime-kalender.de/#/datenbank?t=527) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
+| [K-On!](https://anime-kalender.de/#/datenbank?t=5680) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/K-On) |
+| [K-On!!](https://anime-kalender.de/#/datenbank?t=7791) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/K-On) |
+| [K-On! The Movie](https://anime-kalender.de/#/datenbank?t=9617) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Film/K-ON-The-Movie) |
 | [Steins;Gate 0](https://anime-kalender.de/#/datenbank?t=21127) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Steins-Gate-0) |
 | [Konosuba: God’s Blessing on This Wonderful World!](https://anime-kalender.de/#/datenbank?t=21202) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
 | [Grimgar, Ashes and Illusions](https://anime-kalender.de/#/datenbank?t=21428) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja` | [JustWatch](https://www.justwatch.com/de/Serie/Grimgar-Ashes-and-Illusions) |
 | [KonoSuba: God’s Blessing on This Wonderful World! 2](https://anime-kalender.de/#/datenbank?t=21699) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
-| [Nicht schon wieder, Takagi-san](https://anime-kalender.de/#/datenbank?t=107068) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja, ru` | [JustWatch](https://www.justwatch.com/de/Serie/karakaiShang-Shou-noGao-Mu-san) |
+| [Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion](https://anime-kalender.de/#/datenbank?t=101166) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Film/Is-It-Wrong-to-Try-to-Pick-Up-Girls-in-a-Dungeon-Arrow-of-the-Orion) |
+| [Karakai Jozu no Takagi-san: Staffel 2](https://anime-kalender.de/#/datenbank?t=107068) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja, ru` | [JustWatch](https://www.justwatch.com/de/Serie/karakaiShang-Shou-noGao-Mu-san) |
 | [Beauty Water](https://anime-kalender.de/#/datenbank?t=119978) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
-| [Jujutsu Kaisen 0](https://anime-kalender.de/#/datenbank?t=131573) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, it, ja, pl, pt, ru, th` | [JustWatch](https://www.justwatch.com/de/Film/jujutsu-kaisen-0) |
 | [Saint Seiya: Knights of the Zodiac](https://anime-kalender.de/#/datenbank?t=102427) | crunchyroll | kein Deutsch | `en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Saint-Seiya-Knights-of-the-Zodiac-2019) |
 | [Sonic X Season 2](https://anime-kalender.de/#/datenbank?t=129610) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sonic-X) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-204084) | crunchyroll | kein Deutsch | `en, fr, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dreamland-2026) |
@@ -40,7 +43,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
 ## Titel ganz ohne Bezugsweg
 
-24 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+26 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -48,6 +51,7 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 |---|---|
 | [Dusk Beyond the End of the World](https://anime-kalender.de/#/datenbank?t=195153) | [Aniverse Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Animation Digital Network](https://animationdigitalnetwork.com/de/video/1334-dusk-beyond-the-end-of-the-world/30005-folge-1), [Anime Digital Network Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.32466d79-d505-4816-9cfe-41adaff4075e) |
 | [Detektiv Conan: Der gefallene Engel des Highways](https://anime-kalender.de/#/datenbank?t=198369) | [UCI Kino](https://www.uci-kinowelt.de/film/detektiv-conan-film-29-der-gefallene-engel-des-highways/420556) |
+| [Baby Sharks große Show!](https://anime-kalender.de/#/datenbank?t=10017963) | [Paramount Plus](https://www.paramountplus.com/shows/baby-sharks-big-show/video/pA_c7eJe9N98WZ26wAAhGlgq9Wt5rapB/baby-shark-s-big-show-all-i-want-for-fishmas-part-1-part-2?searchReferral=), [Paramount+ Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.e1067bee-94e9-439a-94a2-4d58dd694ca7) 🇩🇪, [Paramount Plus Apple TV channel](https://tv.apple.com), [Apple TV Store](https://tv.apple.com/de/show/baby-sharks-gro%C3%9Fe-show/umc.cmc.4jqcgu06yvor5bus7kmcud0ge?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-255760) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-302696) | [Netflix](https://www.netflix.com/title/82174859), [Netflix Standard with Ads](https://www.netflix.com/title/82174859) |
 | [Miese Dinos](https://anime-kalender.de/#/datenbank?t=-249018) | [Netflix](https://www.netflix.com/title/81301887), [Netflix Standard with Ads](https://www.netflix.com/title/81301887) |
@@ -60,6 +64,7 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-99789) | [Crunchyroll](https://www.crunchyroll.com/watch/GG1U2E5X5), [Crunchyroll Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.594f377a-0498-4a31-93b9-fc2a6c3f2e4e) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-139480) | [Disney Plus](https://www.disneyplus.com/browse/entity-f6a65b6c-8315-4e66-8245-5e0ec8e6c625) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-120964) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d6baec2d-d9eb-b71e-a5da-194cd8bf1e4f), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d6baec2d-d9eb-b71e-a5da-194cd8bf1e4f), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d6baec2d-d9eb-b71e-a5da-194cd8bf1e4f) |
+| [Stilles Wasser](https://anime-kalender.de/#/datenbank?t=-111834) | [Apple TV](https://tv.apple.com/de/episode/die-macht-der-fantasieein-ganz-besonderer-regenmantel/umc.cmc.4vd049hzyyj851hlereabs4cg?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.4000%3AVZESH0560101&showId=umc.cmc.3czcagetjq31vvbgkkyp1xiao) 🇩🇪, [Apple TV Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.1185d174-5620-413c-8f47-a8cca7919628) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-117074) | [Disney Plus](https://www.disneyplus.com/browse/entity-e8e91af6-5356-40f5-bb12-f7432dcec4fb) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-218998) | [Disney Plus](https://www.disneyplus.com/browse/entity-4fd733c9-0097-4eda-850b-7ddd3e6f5ebb) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-74044) | [Netflix](https://www.netflix.com/title/80152350), [Netflix Standard with Ads](https://www.netflix.com/title/80152350) |

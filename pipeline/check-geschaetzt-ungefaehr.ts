@@ -7,7 +7,7 @@ import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { seitAbText } from '../web/src/components/detail/seit-datum.ts'
 import { terminTeil } from '../web/src/components/detail/termin-zeile.tsx'
 import { seitDatumVon } from '../web/src/components/detail/chips-regeln.ts'
-import { artName } from '../web/src/lib/kachel-folgen.ts'
+import { artName, type KartenArt } from '../web/src/lib/kachel-folgen.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
 
 let verletzt = 0
@@ -40,9 +40,28 @@ console.log('\nFahne der Kachel:')
 pruefe('geschätzt ohne Uhrzeit: „≈ Neu bei Netflix“', artName('imAngebot', [ev({ estimated: true })], translate) === '≈ Neu bei Netflix', artName('imAngebot', [ev({ estimated: true })], translate))
 pruefe('belegt: „Neu bei Netflix“ ohne ≈', artName('imAngebot', [ev()], translate) === 'Neu bei Netflix', artName('imAngebot', [ev()], translate))
 pruefe('geschätzt mit Uhrzeit: die Zeit-Pille trägt das Zeichen, die Fahne nicht', artName('imAngebot', [ev({ estimated: true, time: '08:00' })], translate) === 'Neu bei Netflix')
-pruefe('Fahne „Staffelstart“ geschätzt: „≈“ davor', artName('start', [ev({ estimated: true, imAngebot: false })], translate).startsWith('≈ '))
-pruefe('Fahne „Staffelstart“ belegt: kein ≈', !artName('start', [ev({ imAngebot: false })], translate).includes('≈'))
 pruefe('im Bündel zählt der Termin mit Marke, nicht der erste', artName('imAngebot', [ev({ estimated: true, imAngebot: false }), ev()], translate) === 'Neu bei Netflix')
+
+// Je Art: Träger = der Termin, den `kartenArt` für die Marke braucht; Nicht-Träger trägt sie nicht.
+const wochen = { releaseBySlug: new Map([['w', { slug: 'w', titleId: 1, platform: 'crunchyroll', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-10-18', episodeCount: 14 } } as unknown as Release]]) }
+const wk = (episode: number, o: Partial<ReleaseEvent> = {}): ReleaseEvent => ev({ id: `w@${episode}`, releaseSlug: 'w', platform: 'crunchyroll', releaseType: 'weekly', episode, episodeCount: 14, imAngebot: false, ...o })
+const FAELLE: { art: KartenArt; traeger: (o: Partial<ReleaseEvent>) => ReleaseEvent; nichtTraeger: (o: Partial<ReleaseEvent>) => ReleaseEvent }[] = [
+  { art: 'start', traeger: (o) => wk(1, o), nichtTraeger: (o) => wk(5, o) },
+  { art: 'finale', traeger: (o) => wk(14, o), nichtTraeger: (o) => wk(5, o) },
+  { art: 'katalog', traeger: (o) => ev({ katalog: 'belegt', imAngebot: false, ...o }), nichtTraeger: (o) => ev({ imAngebot: false, ...o }) },
+  { art: 'erstausgabe', traeger: (o) => ev({ erstausgabe: true, imAngebot: false, ...o }), nichtTraeger: (o) => ev({ imAngebot: false, ...o }) },
+  { art: 'imAngebot', traeger: (o) => ev(o), nichtTraeger: (o) => ev({ imAngebot: false, ...o }) },
+]
+for (const f of FAELLE) {
+  const schaetz = { estimated: true }
+  const belegtTraeger = artName(f.art, [f.nichtTraeger({ ...schaetz, id: 'n' }), f.traeger({ id: 't' })], translate, wochen)
+  const geschaetztTraeger = artName(f.art, [f.nichtTraeger({ id: 'n' }), f.traeger({ ...schaetz, id: 't' })], translate, wochen)
+  pruefe(`Bündel ${f.art}: geschätzter Erst-, belegter Trägertermin: kein ≈`, !belegtTraeger.includes('≈'), belegtTraeger)
+  pruefe(`Bündel ${f.art}: belegter Erst-, geschätzter Trägertermin: „≈“ davor`, geschaetztTraeger.startsWith('≈ '), geschaetztTraeger)
+  pruefe(`Bündel ${f.art}: Trägertermin geschätzt mit Uhrzeit: kein ≈`, !artName(f.art, [f.traeger({ ...schaetz, time: '08:00' })], translate, wochen).includes('≈'))
+}
+const katalogV = artName('katalogVermutlich', [ev({ estimated: true, katalog: 'abgeleitet', imAngebot: false })], translate, wochen)
+pruefe('katalogVermutlich trägt sein „≈“ schon im Text: nie ein zweites', katalogV === 'Katalog-Release ≈', katalogV)
 
 console.log('\nPille unten:')
 pruefe('ein geschätzter Tag steht nie als „seit/ab“ in der Pille', seitDatumVon('netflix', [rel(true)]) === undefined)

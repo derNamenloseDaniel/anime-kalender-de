@@ -35,10 +35,24 @@ export function markenAnbieter(art: KartenArt | undefined, termine: ReleaseEvent
   return ev && anbieterName(ev.platform, ev.sender)
 }
 
-/** Text der Fahne; „Neu bei {anbieter}“ nennt den Anbieter des Termins, der die Marke trägt. Ein geschätzter Tag ohne Uhrzeit trägt „≈“ (die Kachel nennt sonst keinen Tag). */
-export function artName(art: KartenArt, termine: ReleaseEvent[], t: Translate): string {
+type MitReleases = Parameters<typeof istStaffelstart>[1]
+
+/** Der Termin, der die Marke der Art trägt (dieselbe Bedingung wie `kartenArt`); Start und Finale brauchen `data`, ohne bleibt es `undefined`. */
+export function markenTraeger(art: KartenArt, termine: ReleaseEvent[], data?: MitReleases): ReleaseEvent | undefined {
+  switch (art) {
+    case 'katalog': return termine.find((e) => e.katalog === 'belegt')
+    case 'imAngebot': return termine.find((e) => e.imAngebot)
+    case 'erstausgabe': return termine.find((e) => e.erstausgabe)
+    case 'start': return data ? termine.find((e) => istStaffelstart(e, data)) : undefined
+    case 'finale': return data ? termine.find((e) => istStaffelfinale(e, data)) : undefined
+    default: return undefined // katalogVermutlich trägt sein „≈“ schon im Text
+  }
+}
+
+/** Text der Fahne; „Neu bei {anbieter}“ nennt den Anbieter des Termins, der die Marke trägt. Trägt ein geschätzter Tag ohne Uhrzeit die Marke, steht „≈“ davor (die Kachel nennt sonst keinen Tag). */
+export function artName(art: KartenArt, termine: ReleaseEvent[], t: Translate, data?: MitReleases): string {
   const anbieter = markenAnbieter(art, termine)
-  const traeger = art === 'imAngebot' ? termine.find((e) => e.imAngebot) : termine[0]
+  const traeger = markenTraeger(art, termine, data)
   const text = t(ART_STIL[art].name, anbieter ? { anbieter } : undefined)
   return traeger?.estimated && !traeger.time ? `≈ ${text}` : text
 }
@@ -73,8 +87,6 @@ export function folgenSpanne(buendel: ReleaseEvent[] | undefined): FolgenSpanne 
   const bis = nummern.at(-1)!
   return nummern.every((n, i) => n === von + i) ? { von, bis } : undefined
 }
-
-type MitReleases = Parameters<typeof istStaffelstart>[1]
 
 /** Die Auszeichnung der Kachel aus ihrem ganzen Bündel: Das Finale steht jetzt neben den anderen Folgen des Tages. */
 export function kartenArt(buendel: ReleaseEvent[], data: MitReleases): KartenArt | undefined {

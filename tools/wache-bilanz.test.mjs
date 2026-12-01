@@ -84,7 +84,8 @@ try {
   assert.notEqual(ruhig.stderr.trim(), '', 'der Lauf-Teil lief vor der Schlusszeile (Worker-Meldung)')
 
   // Fracht seit 2026-10-18 und keine Fahrt: ALARM-Zeile, keine Entwarnung (Prüfer A7, PR 5628).
-  const alteFracht = { ahead_by: 3, commits: [{ commit: { committer: { date: '2026-10-18T01:00:00Z' } } }] }
+  const fracht = (n, date) => ({ sha: `c${n}`, parents: [{ sha: `c${n - 1}` }], commit: { committer: { date } } })
+  const alteFracht = { ahead_by: 3, commits: [fracht(1, '2026-10-18T01:00:00Z'), fracht(2, '2026-10-18T02:00:00Z'), fracht(3, '2026-10-18T03:00:00Z')] }
   const stehend = fahre([lauf('success', '2999-12-31T01:00:00Z')], datei, synchroDir, alteFracht)
   assert.equal(stehend.status, 0, stehend.stderr)
   assert.match(stehend.stdout, /^ALARM Sammelzug-Fracht ohne Fahrt: 3 Commits, ältester seit 2026-10-18 01:00 UTC/m)

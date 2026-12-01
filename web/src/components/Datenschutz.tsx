@@ -5,7 +5,7 @@ export const CONTACT_EMAIL = 'kontakt@anime-kalender.de'
 function Abschnitt({ titel, children }: { titel: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="font-semibold text-slate-800 dark:text-slate-100">{titel}</h2>
+      <h2 className="font-semibold text-ak-text">{titel}</h2>
       {children}
     </div>
   )
@@ -182,8 +182,8 @@ function DienstAbschnitte() {
 
 export function DatenschutzView() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Datenschutzerklärung</h1>
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 text-sm leading-relaxed text-ak-leise">
+      <h1 className="text-2xl font-bold text-ak-text">Datenschutzerklärung</h1>
       <BrowserAbschnitte />
       <DienstAbschnitte />
     </div>

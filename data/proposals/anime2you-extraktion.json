@@ -2593,6 +2593,10 @@
       "am": "2026-11-30",
       "vorschlaege": 9
     },
+    "1078449": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
     "1078501": {
       "am": "2026-11-30",
       "vorschlaege": 0
@@ -2672,6 +2676,10 @@
     "1079433": {
       "am": "2026-12-01",
       "vorschlaege": 0
+    },
+    "1079509": {
+      "am": "2026-12-01",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -20099,6 +20107,54 @@
       "artikelId": "1079377",
       "artikel": "Neuer Teaser zum »Mashle: Magic and Muscles«-Realfilm + Cast",
       "quelle": "https://www.anime2you.de/news/1079377/mashle-magic-and-muscles-realfilm-teaser/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Suzume",
+      "zitat": "»Suzume« Laufzeit: 121 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079509",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort auf Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "One Punch Man",
+      "zitat": "»One Punch Man« – Staffel 1 und 2 Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079509",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort auf Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
       "veroeffentlicht": "2026-12-01",
       "gelesenAm": "2026-12-01"
     }

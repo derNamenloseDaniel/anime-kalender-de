@@ -4,6 +4,7 @@ import { anzeigeName } from '@shared/titles.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { Button } from '../ui.tsx'
 import { PANEL_KENNUNG } from './reihen-spur-regeln.ts'
+import { PANEL_SCHLEIER } from './schleier.ts'
 
 /** Der Rahmen, solange der Titel fehlt: Ladehinweis oder „keine Metadaten“. */
 export function PanelLeer({ holt, t, onClose, platzhalter }: { holt: boolean; t: Translate; onClose: () => void; platzhalter?: ReactNode }) {
@@ -18,7 +19,7 @@ export function PanelLeer({ holt, t, onClose, platzhalter }: { holt: boolean; t:
     weiterscrollen, nur die Seite dahinter nicht.
   */
   return (
-    <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-lg overflow-y-auto pointer-fine:overscroll-contain border-l border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#0d1220]">
+    <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-lg overflow-y-auto pointer-fine:overscroll-contain border-l border-ak-rand bg-ak-flaeche p-4">
       {/*
         **Nachladen statt aufgeben — die Adresse muss teilbar sein.**
 
@@ -33,7 +34,7 @@ export function PanelLeer({ holt, t, onClose, platzhalter }: { holt: boolean; t:
         lange, bis beide Bestände da sind — danach entscheidet erst, ob es den
         Titel wirklich nicht gibt.
       */}
-      {holt && platzhalter ? <div className="mb-3">{platzhalter}</div> : <p className="mb-3 text-t3 text-slate-500">{holt ? t('detail.seasonLoading') : t('detail.noMeta')}</p>}
+      {holt && platzhalter ? <div className="mb-3">{platzhalter}</div> : <p className="mb-3 text-t3 text-ak-leise">{holt ? t('detail.seasonLoading') : t('detail.noMeta')}</p>}
       <Button onClick={onClose} size="sm">
         {t('detail.close')}
       </Button>
@@ -52,14 +53,14 @@ export function PanelVersteckt({ title, t, onClose, onToggleHidden }: {
 }) {
   return (
     <>
-      <div className="fixed inset-0 z-30 cursor-pointer bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+      <div className={PANEL_SCHLEIER} onClick={onClose} aria-hidden="true" />
       <div
-        className="animate-slide-in fixed inset-y-0 right-0 z-40 flex w-full max-w-lg flex-col justify-center gap-4 border-l border-slate-200 bg-white p-6 text-center shadow-2xl dark:border-white/10 dark:bg-[#0d1220]"
+        className="animate-slide-in fixed inset-y-0 right-0 z-40 flex w-full max-w-lg flex-col justify-center gap-4 border-l border-ak-rand bg-ak-flaeche p-6 text-center shadow-2xl"
         role="dialog"
         data-panel={PANEL_KENNUNG}
         aria-label={anzeigeName(title)}
       >
-        <p className="text-t3 font-semibold italic text-slate-400 dark:text-slate-500">
+        <p className="text-t3 font-semibold italic text-ak-sehr-leise">
           {anzeigeName(title)}
         </p>
         <p className="text-t3 text-ak-leise">{t('detail.hiddenNote')}</p>

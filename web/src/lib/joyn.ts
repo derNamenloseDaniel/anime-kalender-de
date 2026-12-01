@@ -9,17 +9,22 @@
 import type { FolgenFenster } from '@shared/types.ts'
 import { jetztBerlin } from './toggo.ts'
 
-/** „≈ Fg. 126–127 · Fg. 128 ab 17:05", „Fg. 130 ab 23.09." — `undefined` ohne bekanntes Fenster. */
-export function joynAngabe(fenster: FolgenFenster[] | undefined, jetzt = jetztBerlin()): string | undefined {
-  if (!fenster?.length) return undefined
-  const offeneFenster = fenster.filter((f) => f.ab <= jetzt && jetzt < f.ende)
-  const offen = offeneFenster.map((f) => f.nr).sort((a, b) => a - b)
+/** Folgennummern als Bereiche: „126–127, 130“. */
+function bereichsText(nrs: number[]): string {
   const bereiche: [number, number][] = []
-  for (const nr of offen) {
+  for (const nr of [...nrs].sort((a, b) => a - b)) {
     const l = bereiche[bereiche.length - 1]
     if (l && nr === l[1] + 1) l[1] = nr
     else bereiche.push([nr, nr])
   }
+  return bereiche.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ')
+}
+
+/** „≈ Fg. 126–127 · Fg. 128 ab 17:05", „Fg. 130 ab 23.09." — `undefined` ohne bekanntes Fenster. */
+export function joynAngabe(fenster: FolgenFenster[] | undefined, jetzt = jetztBerlin()): string | undefined {
+  if (!fenster?.length) return undefined
+  const offeneFenster = fenster.filter((f) => f.ab <= jetzt && jetzt < f.ende)
+  const bereiche = bereichsText(offeneFenster.map((f) => f.nr))
   const naechste = fenster.filter((f) => f.ab > jetzt).sort((a, b) => a.ab.localeCompare(b.ab))[0]
   const wann = naechste
     ? naechste.ab.slice(0, 10) === jetzt.slice(0, 10)
@@ -27,7 +32,7 @@ export function joynAngabe(fenster: FolgenFenster[] | undefined, jetzt = jetztBe
       : `${naechste.ab.slice(8, 10)}.${naechste.ab.slice(5, 7)}.`
     : undefined
   const teile = [
-    bereiche.length ? `${offeneFenster.some((f) => f.geschaetzt) ? '≈ ' : ''}Fg. ${bereiche.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ')}` : undefined,
+    bereiche ? `${offeneFenster.some((f) => f.geschaetzt) ? '≈ ' : ''}Fg. ${bereiche}` : undefined,
     naechste ? `Fg. ${naechste.nr} ab ${wann}` : undefined,
   ].filter(Boolean)
   return teile.length ? teile.join(' · ') : undefined

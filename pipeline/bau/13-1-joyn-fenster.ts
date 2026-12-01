@@ -24,6 +24,12 @@ export function tageAusPlan(r: Release): Record<number, string> {
   return tage
 }
 
+/**
+ * Frist einer Joyn-Folge in Tagen nach der Ausstrahlung (Ende 23:59). Gemessen bei ProSieben MAXX: Dragon Ball Super 16 von 16 (22.09.2026),
+ * Yaiba (Joyn-Seite, Daniel 01.12.2026): Folgen 1–4 „Noch 3/4/7/… Tage“ = Sendetag + 29. Andere Sender der Gruppe ungemessen.
+ */
+export const JOYN_FRIST_TAGE = 29
+
 export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void {
   const SENDER = new Set(['prosieben maxx'])
   const titelNachId = new Map(allTitles.map((t) => [t.id, t]))
@@ -46,7 +52,7 @@ export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void 
     }
     const fenster: FolgenFenster[] = []
     for (const [nr, ab] of [...start].sort((a, b) => a[0] - b[0])) {
-      const frist = `${plusTage(ab.slice(0, 10), 29)}T23:59`
+      const frist = `${plusTage(ab.slice(0, 10), JOYN_FRIST_TAGE)}T23:59`
       /* Nachfolger +20 gesendet: Ende mit dessen Sendeende (gemessen: je 25 Minuten nach Beginn). */
       const nachfolger = start.get(nr + 20)
       const ende = nachfolger && plusMinuten(nachfolger, 25) < frist ? plusMinuten(nachfolger, 25) : frist
@@ -68,7 +74,7 @@ export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void 
     const erste = Math.min(...start.keys())
     const ersteAb = start.get(erste)
     if (ersteAb) {
-      const obergrenze = `${plusTage(ersteAb.slice(0, 10), 29)}T23:59`
+      const obergrenze = `${plusTage(ersteAb.slice(0, 10), JOYN_FRIST_TAGE)}T23:59`
       const davor = `${plusTage(ersteAb.slice(0, 10), -1)}T00:00`
       for (let nr = Math.max(1, erste - 19); nr < erste; nr++) {
         const nachfolger = start.get(nr + 20)

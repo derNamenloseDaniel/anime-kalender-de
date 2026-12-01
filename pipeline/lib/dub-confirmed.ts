@@ -216,6 +216,13 @@ function eintragGenuegt(item: DubCheck): boolean {
   return true
 }
 
+/** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
+export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt'>[] {
+  if (!existsSync(DATEI)) return []
+  const raw = yaml.load(readFileSync(DATEI, 'utf8'))
+  return Array.isArray(raw) ? (raw as DubCheck[]) : []
+}
+
 export function ladeHandbelege(): DubCheck[] {
   if (!existsSync(DATEI)) return []
   const raw = yaml.load(readFileSync(DATEI, 'utf8'))

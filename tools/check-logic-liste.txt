@@ -361,6 +361,7 @@ pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-weg.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
+pipeline/check-handbelege-erstausgabe-lauf.ts
 pipeline/check-handbelege-nein-ueberholt-lauf.ts
 pipeline/check-handbelege-veraltet-lauf.ts
 pipeline/check-handlung-eigen-hinweis.ts

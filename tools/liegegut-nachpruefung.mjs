@@ -3,7 +3,7 @@
  * Stufe-2-PR das Label `nachpruefung-offen` (`markiereNachpruefung` in `nacht-merger.mjs`). Wer den Merge im Nachhinein geprüft hat
  * (Diff gegen Auftrag und Prüferbericht, Wirkung live), entfernt das Label; bis dahin steht der PR hier in einer Zeile.
  */
-import { NACHPRUEFUNG_LABEL } from './nacht-merger.mjs'
+import { NACHPRUEFUNG_LABEL } from './nacht-merger-wahl.mjs'
 
 const STUNDE = 3600 * 1000
 

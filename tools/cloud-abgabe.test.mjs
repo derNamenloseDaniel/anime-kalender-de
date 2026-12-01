@@ -299,31 +299,55 @@ const mitPfad = (teil) => (args) => args.some((x) => String(x).includes(teil))
   pruefe('offenerPr: exakter Zweig im eigenen Repo (Mitte), nicht Fork, nicht Namensanfang', w.offenerPr('fix/foo')?.nummer === 3)
   pruefe('offenerPr: head=Besitzer:Zweig kodiert', aufrufeGh[0].args[1].includes('head=derNamenloseDaniel%3Afix%2Ffoo'), aufrufeGh[0].args[1])
 }
-{
-  const { gh, aufrufeGh } = ghAttrappe([
-    { passt: (a) => a.includes('POST') && mitPfad('/pulls')(a), antwort: JSON.stringify({ number: 91 }) },
-  ])
+// Basis neuer PRs (Prüfer A6, PR 5628): Schalter tools/zug-aktiv.json auf main → zug; aus, fehlt → main; kaputt, Abruffehler → wirft, kein POST.
+const SCHALTER_PFAD = `repos/${R}/contents/tools/zug-aktiv.json?ref=main`
+const schalterAntwort = (antwort) => ({ passt: (a) => a.includes(SCHALTER_PFAD) && a.includes('Accept: application/vnd.github.raw'), ...antwort })
+const basisFall = (name, schalter, soll) => {
+  const { gh, aufrufeGh } = ghAttrappe([schalterAntwort(schalter), { passt: (a) => a.includes('POST') && mitPfad('/pulls')(a), antwort: JSON.stringify({ number: 91 }) }])
   const w = echteWelt({ gh, repo: R })
-  const r = w.prAnlegen({ titel: 'T "x" $(y)', text: PR_MD, zweig: 'fix/foo' })
-  pruefe('prAnlegen: Nummer', r.nummer === 91)
-  const nutz = JSON.parse(aufrufeGh[0].eingabe)
-  gleich('prAnlegen: Nutzlast über stdin, Text bytegleich, Basis main', [nutz.title, nutz.body === PR_MD, nutz.head, nutz.base], ['T "x" $(y)', true, 'fix/foo', 'main'])
-  pruefe('prAnlegen: kein Text im Argument', !aufrufeGh[0].args.some((x) => String(x).includes('rm -rf')))
+  let r
+  try {
+    r = w.prAnlegen({ titel: 'T "x" $(y)', text: PR_MD, zweig: 'fix/foo' })
+  } catch (e) {
+    r = `wirft: ${e.message}`
+  }
+  const post = aufrufeGh.find((a) => a.args.includes('POST'))
+  gleich(`prAnlegen, ${name}`, [typeof r === 'string' ? 'wirft' : r.nummer, post ? JSON.parse(post.eingabe).base : 'kein POST'], soll)
+  return { aufrufeGh, post }
 }
 {
+  const { aufrufeGh, post } = basisFall('Schalter aus → POST pulls mit base main', { antwort: '{\n  "aktiv": false\n}\n' }, [91, 'main'])
+  const nutz = JSON.parse(post.eingabe)
+  gleich('prAnlegen: Nutzlast über stdin, Text bytegleich, Kopf', [nutz.title, nutz.body === PR_MD, nutz.head], ['T "x" $(y)', true, 'fix/foo'])
+  pruefe('prAnlegen: kein Text im Argument', !post.args.some((x) => String(x).includes('rm -rf')))
+  pruefe('prAnlegen: Schalter vor dem POST gelesen', aufrufeGh[0].args.includes(SCHALTER_PFAD) && aufrufeGh[1] === post, aufrufeGh.map((a) => a.args.join(' ')))
+}
+basisFall('Schalter an → POST pulls mit base zug', { antwort: '{\n  "aktiv": true\n}\n' }, [91, 'zug'])
+basisFall('Schalter "true" als Text → main (nur true zählt)', { antwort: '{ "aktiv": "true" }' }, [91, 'main'])
+basisFall('Schalterdatei fehlt (404) → main', { fehler: 'gh: Not Found (HTTP 404)' }, [91, 'main'])
+basisFall('Schalter unlesbar (HTTP 502) → wirft, kein POST', { fehler: 'gh: Bad Gateway (HTTP 502)' }, ['wirft', 'kein POST'])
+basisFall('Schalter kaputtes JSON → wirft, kein POST', { antwort: '{ aktiv' }, ['wirft', 'kein POST'])
+{
   let n = 0
-  const gh422 = () => {
+  const gh422 = (args) => {
+    if (args.includes(SCHALTER_PFAD)) return '{ "aktiv": false }'
     n++
     throw Object.assign(new Error('gh: Validation Failed (HTTP 422)'), { stderr: 'A pull request already exists for x:fix/foo.' })
   }
   pruefe('prAnlegen: 422 „existiert“ → null, ein Versuch', echteWelt({ gh: gh422, repo: R }).prAnlegen({ titel: 't', text: 'x', zweig: 'fix/foo' }) === null && n === 1)
   let wirft = false
+  let posts = 0
+  const ghAnders = (args) => {
+    if (args.includes(SCHALTER_PFAD)) return '{ "aktiv": false }'
+    posts++
+    throw Object.assign(new Error('HTTP 422'), { stderr: 'No commits between main and fix/foo' })
+  }
   try {
-    echteWelt({ gh: () => { throw Object.assign(new Error('HTTP 422'), { stderr: 'No commits between main and fix/foo' }) }, repo: R }).prAnlegen({ titel: 't', text: 'x', zweig: 'fix/foo' })
+    echteWelt({ gh: ghAnders, repo: R }).prAnlegen({ titel: 't', text: 'x', zweig: 'fix/foo' })
   } catch {
     wirft = true
   }
-  pruefe('prAnlegen: anderer 422 (kein Unterschied zu main) wirft', wirft)
+  pruefe('prAnlegen: anderer 422 (kein Unterschied zu main) wirft, nach genau einem POST', wirft && posts === 1)
   n = 0
   try {
     echteWelt({ gh: () => { n++; throw new Error('HTTP 502') }, repo: R }).kommentarSchreiben(5, 'x')
@@ -431,8 +455,10 @@ const mitPfad = (teil) => (args) => args.some((x) => String(x).includes(teil))
   pruefe('labelEntfernen: 404 still', !wirft(() => w.labelEntfernen(5, 'stufe-1')))
 
   antworten.set(`api -X POST repos/${R}/pulls --input -`, '{"number":5}')
+  antworten.set(`api -H Accept: application/vnd.github.raw repos/${R}/contents/tools/zug-aktiv.json?ref=main`, '{\n  "aktiv": true\n}\n')
   w.prAnlegen({ titel: 'T', text: 'X', zweig: 'fix/foo' })
   gleich('prAnlegen: Pfad', letzter().args, ['api', '-X', 'POST', `repos/${R}/pulls`, '--input', '-'])
+  gleich('prAnlegen: Schalter an auf main → Nutzlast mit base zug', JSON.parse(letzter().opt.input).base, 'zug')
   antworten.set('tools/pr-stufe.mjs 12', '{"stufe":1}')
   pruefe('stufe: node mit Frist 90 s, Puffer 16 MiB', w.stufe(12) === 1 && letzter().befehl === process.execPath && letzter().opt.timeout === 90000 && letzter().opt.maxBuffer === 16777216 && letzter().opt.encoding === 'utf8', JSON.stringify(letzter()))
   antworten.set('tools/pr-stufe.mjs 13', fehler500)

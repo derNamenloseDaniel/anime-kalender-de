@@ -87,6 +87,8 @@ fall('fremde Action', (d) => { d.jobs.logik.steps.push({ uses: 'evil/action@v1' 
 fall('Sammeljob ohne permissions', (d) => { delete sammler(d).permissions }, /permissions sind nicht exakt/)
 fall('Sammeljob mit mehr Rechten', (d) => { sammler(d).permissions['pull-requests'] = 'write' }, /permissions sind nicht exakt/)
 fall('Sammeljob ohne Schreibrecht für Läufe', (d) => { sammler(d).permissions.actions = 'read' }, /permissions sind nicht exakt/)
+fall('Sammeljob ohne Leserecht für Labels (Ausnahme-Tor)', (d) => { delete sammler(d).permissions['pull-requests'] }, /permissions sind nicht exakt/)
+fall('Sammeljob mit Schreibrecht auf Inhalte', (d) => { sammler(d).permissions.contents = 'write' }, /permissions sind nicht exakt/)
 fall('Sammeljob ohne GH_TOKEN', (d) => { delete sammler(d).steps[1].env.GH_TOKEN }, /env ist nicht exakt/)
 fall('Teiljob mit eigenen permissions', (d) => { d.jobs.logik.permissions = { actions: 'write' } }, /Schlüssel "permissions" nicht erlaubt/)
 fall('Sammeljob env verändert', (d) => { sammler(d).steps[1].env = { NEEDS: '[]' } }, /env ist nicht exakt/)

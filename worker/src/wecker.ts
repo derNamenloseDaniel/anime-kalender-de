@@ -1,7 +1,7 @@
 import type { Env } from './env.ts'
 import { faelligeEintraege, startErlaubt, type LaufStand } from '../../shared/weckplan.ts'
 import { fehlerLog } from './werte.ts'
-import { kontoMarkiert, meldeKontoMarkiert, mergebereitePrs } from './konto-wache.ts'
+import { kontoMarkiert, meldeKontoMarkiert, mergebereitePrs, zugHatFracht } from './konto-wache.ts'
 
 /**
  * **Der Wecker für die Datenläufe.** GitHubs eigener Cron-Plan feuert nicht pünktlich: gemessen am 05.10.2026 kam „Stündlich" alle ~4,6 Stunden, „Täglich"
@@ -13,6 +13,8 @@ import { kontoMarkiert, meldeKontoMarkiert, mergebereitePrs } from './konto-wach
  */
 export const STANDARD_REPO = 'derNamenloseDaniel/anime-kalender-de'
 const NACHT_MERGER = 'nacht-merger.yml'
+/** Der Start ist der Einsteigeschluss; ohne Eingaben läuft er als `start --auto` (scharf nur bei gelegtem Schalter auf main). */
+const ZUG_FAHRT = 'zug-fahrt.yml'
 
 export const KOPF = (env: Env) => ({
   Authorization: `Bearer ${env.GITHUB_WECKER_TOKEN}`,
@@ -52,7 +54,8 @@ export const BESITZER = STANDARD_REPO.split('/')[0]
 
 /**
  * Jede volle Stunde aufgerufen (`scheduled`): startet alles, was jetzt fällig ist. Ein Ausfall eines Starts hält die anderen nicht auf.
- * Vorher (höchstens zwei Abrufe je Takt): Notbremse bei markiertem Konto (404 auf `/users/…`) und, wenn der Nacht-Merger fällig ist, ob ein PR mit Freigabe offen ist (sonst startet er nicht).
+ * Vorher (höchstens drei Abrufe je Takt): Notbremse bei markiertem Konto (404 auf `/users/…`), wenn der Nacht-Merger fällig ist, ob ein PR mit Freigabe offen ist (sonst startet er nicht),
+ * und wenn die Zug-Fahrt fällig ist, ob der Zug Fracht hat (sonst startet sie nicht).
  */
 export async function starteFaelligeLaeufe(env: Env, jetzt: Date = new Date(), nurFuenfMinutenCron = false): Promise<void> {
   if (!env.GITHUB_WECKER_TOKEN) return
@@ -62,6 +65,10 @@ export async function starteFaelligeLaeufe(env: Env, jetzt: Date = new Date(), n
   if (faellig.some((p) => p.workflow === NACHT_MERGER) && !(await mergebereitePrs(KOPF(env), STANDARD_REPO))) {
     console.log('[wecker] nacht-merger.yml: kein offener PR mit Freigabe, kein Start')
     faellig = faellig.filter((p) => p.workflow !== NACHT_MERGER)
+  }
+  if (faellig.some((p) => p.workflow === ZUG_FAHRT) && !(await zugHatFracht(KOPF(env), STANDARD_REPO))) {
+    console.log('[wecker] zug-fahrt.yml: Zug leer, kein Start')
+    faellig = faellig.filter((p) => p.workflow !== ZUG_FAHRT)
   }
   await Promise.all(faellig.map((p) => starte(env, p.repo ?? STANDARD_REPO, p.workflow, jetzt, nurFuenfMinutenCron).catch((e) => fehlerLog(`[wecker] ${p.workflow}`, e))))
 }

@@ -6,6 +6,12 @@
 import { BUDGET_MS, UEBERNAHMEN_JE_LAUF, argumente, exitCode, lauf, starte } from './nacht-merger.mjs'
 import { bauCommittetGerade, bestandIstRot, echteWelt, ghEcht, ghMitWiederholung, laeuftSchon, mergeMit5xxPruefung, stufeVon } from './nacht-merger-welt.mjs'
 import { freigabe, freigabeVerworfen, kandidat, ketteStand, neuesteJeCheck, reihenfolge, urteilIstOk, vorabGrund } from './nacht-merger-wahl.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
+// echteWelt() ohne `zugAktiv` liest den Schalter: fest aus, die Zug-Fälle setzen ihn je Aufruf.
+schalterFest(false)
 
 let fehler = 0
 let anzahl = 0
@@ -137,6 +143,17 @@ pruefe('Änderungswunsch-Review nie', !wahl({ reviewDecision: 'CHANGES_REQUESTED
 pruefe('Mergestatus BLOCKED nie', wahl({ mergeStateStatus: 'BLOCKED' }).grund.includes('BLOCKED'))
 pruefe('Mergestatus DIRTY nie', !wahl({ mergeStateStatus: 'DIRTY' }).kandidat)
 pruefe('vorabGrund: Basisfall null', vorabGrund(pr()) === null)
+// Sammelzug (01.12.2026): bei gelegtem Schalter nur Basis zug oder main mit Label ausnahme; auf zug ohne APPROVED (kein Ruleset dort)
+pruefe('Zug an: Basis main ohne Label nie', vorabGrund(pr({ zugAktiv: true, basis: 'main', labels: ['bug'] })) === 'Basis main: bei gelegtem Sammelzug nur zug oder main mit Label ausnahme')
+pruefe('Zug an: Basis main mit Label ausnahme Kandidat', vorabGrund(pr({ zugAktiv: true, basis: 'main', labels: ['bug', 'ausnahme'] })) === null)
+pruefe('Zug an: Basis main mit Label ausnahme braucht weiter APPROVED', vorabGrund(pr({ zugAktiv: true, basis: 'main', labels: ['ausnahme'], reviewDecision: '' })) === 'Review-Stand leer, nicht APPROVED')
+pruefe('Zug an: Basis zug ohne Review-Stand Kandidat', vorabGrund(pr({ zugAktiv: true, basis: 'zug', labels: [], reviewDecision: '' })) === null && wahl({ zugAktiv: true, basis: 'zug', labels: [], reviewDecision: '' }).kandidat)
+pruefe('Zug an: Basis zug mit Änderungswunsch auch ohne APPROVED-Pflicht kein Prüfer-ok', !wahl({ zugAktiv: true, basis: 'zug', reviewDecision: '', kommentare: [urteil(KOPF, 'aendern')] }).kandidat)
+pruefe('Zug an: andere Basis nie, auch mit Label', vorabGrund(pr({ zugAktiv: true, basis: 'fix/x', labels: ['ausnahme'] })) === 'Basis fix/x: bei gelegtem Sammelzug nur zug oder main mit Label ausnahme')
+pruefe('Zug an: Labels fehlen ganz (ältere Welt) zählen als keine', vorabGrund(pr({ zugAktiv: true, basis: 'main' })).startsWith('Basis main'))
+pruefe('Zug aus: Basis main ohne Label wie vorher', vorabGrund(pr({ zugAktiv: false, basis: 'main', labels: [] })) === null)
+pruefe('Zug aus: Basis zug braucht weiter APPROVED', vorabGrund(pr({ zugAktiv: false, basis: 'zug', reviewDecision: '' })) === 'Review-Stand leer, nicht APPROVED')
+pruefe('Zug unbekannt (Welt ohne Schalter): wie aus', vorabGrund(pr({ basis: 'main' })) === null && vorabGrund(pr({ zugAktiv: 'true', basis: 'main' })) === null)
 pruefe('Mergestatus UNKNOWN weist in der Vorauswahl nicht ab', vorabGrund(pr({ mergeStateStatus: 'UNKNOWN' })) === null && wahl({ mergeStateStatus: 'UNKNOWN' }).kandidat)
 pruefe('Mergestatus BEHIND, UNSTABLE, DRAFT, leer weisen weiter ab', ['BEHIND', 'UNSTABLE', 'DRAFT', '', undefined].every((s) => vorabGrund(pr({ mergeStateStatus: s })) !== null))
 
@@ -426,7 +443,7 @@ pruefe('stufeVon: Müll, Fehler und Text gelten als 2', stufeVon(5, () => 'kaput
   const gh = (args) => {
     aufrufe.push(args.join(' '))
     const s = args.join(' ')
-    if (s.startsWith('pr list')) return JSON.stringify([{ number: 7, title: 'Titel 7', body: null, headRefOid: KOPF, headRefName: 'fix/a', isDraft: false, createdAt: '2026-11-01T01:00:00Z', reviewDecision: 'APPROVED', mergeStateStatus: 'UNKNOWN', changedFiles: 2 }])
+    if (s.startsWith('pr list')) return JSON.stringify([{ number: 7, title: 'Titel 7', body: null, headRefOid: KOPF, headRefName: 'fix/a', baseRefName: 'main', labels: [], isDraft: false, createdAt: '2026-11-01T01:00:00Z', reviewDecision: 'APPROVED', mergeStateStatus: 'UNKNOWN', changedFiles: 2 }])
     if (s.includes('/files')) return 'web/src/a.tsx\ndocs/alt.md\n'
     if (s.includes('/comments')) return `${JSON.stringify(urteil(KOPF, 'ok'))}\n${JSON.stringify(nachtrag(KOPF))}\n`
     if (s.startsWith('pr view 7 --json statusCheckRollup')) return JSON.stringify(gruen)
@@ -436,9 +453,23 @@ pruefe('stufeVon: Müll, Fehler und Text gelten als 2', stufeVon(5, () => 'kaput
     return ''
   }
   const ausgaben = []
-  const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: (t) => ausgaben.push(t) })
+  const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: (t) => ausgaben.push(t), zugAktiv: () => false })
   const liste = w.offene()
   const voll = w.details(liste[0])
+  pruefe('echteWelt: Liste fragt Basis und Labels mit ab', aufrufe[0].includes('baseRefName,labels'), aufrufe[0])
+  pruefe('echteWelt: Basis, Labels und Schalter (aus) am PR', liste[0].basis === 'main' && liste[0].labels.length === 0 && liste[0].zugAktiv === false)
+  let schalterGelesen = 0
+  const labelPr = (n, basis, labels) => ({ number: n, title: `T${n}`, body: '', headRefOid: KOPF, headRefName: `fix/${n}`, baseRefName: basis, labels, isDraft: false, createdAt: '2026-11-01T01:00:00Z', reviewDecision: '', mergeStateStatus: 'CLEAN', changedFiles: 1 })
+  const zugWelt = echteWelt({
+    gh: () => JSON.stringify([labelPr(900021, 'main', [{ id: 'x', name: 'bug' }]), labelPr(900022, 'main', [{ id: 'y', name: 'ausnahme' }]), labelPr(900023, 'zug', [])]),
+    repo: 'o/r',
+    zeileAus: () => {},
+    zugAktiv: () => ++schalterGelesen > 0,
+  })
+  const zl = zugWelt.offene()
+  pruefe('echteWelt: Schalter an einmal je Liste gelesen und an jedem PR', schalterGelesen === 1 && zl.every((p) => p.zugAktiv === true), String(schalterGelesen))
+  pruefe('echteWelt: Labels als Namen', zl[1].labels.join(',') === 'ausnahme' && zl[0].labels.join(',') === 'bug')
+  pruefe('echteWelt + Regel: main ohne Ausnahme fällt, main mit Ausnahme und zug bleiben (ohne Review nur zug)', vorabGrund(zl[0]).startsWith('Basis main') && vorabGrund(zl[1]) === 'Review-Stand leer, nicht APPROVED' && vorabGrund(zl[2]) === null)
   pruefe('echteWelt: Liste wird abgebildet', liste.length === 1 && liste[0].nummer === 7 && liste[0].beschreibung === '' && liste[0].zweig === 'fix/a' && liste[0].geaenderteDateien === 2)
   pruefe('echteWelt: Liste in der echten gh-Antwortform mit mergeStateStatus UNKNOWN (Stand 14.11.2026) bleibt Kandidat der Vorauswahl', liste[0].mergeStateStatus === 'UNKNOWN' && vorabGrund(liste[0]) === null)
   w.markiere(7, 'nachpruefung-offen')
@@ -623,6 +654,11 @@ pruefe('argumente: ungültig', argumente(['--hoechstens', '0']) === null && argu
   lauf(l, { hoechstens: 3 })
   pruefe('Übernahme: wartender Lauf erzeugt nur die WARTET-Zeile', l.log.zeilen.filter((z) => z.includes('#121')).length === 1 && alleOhneUebersprungen(l))
   pruefe('freigabeVerworfen: gleiche Zeit zweier Urteile, das spätere in der Liste gilt (aendern zuletzt → kein Fall)', freigabeVerworfen(pr({ reviewDecision: 'REVIEW_REQUIRED', kommentare: [urteil(ALTER_KOPF, 'ok', '2026-11-01T10:00:00Z'), urteil(ALTER_KOPF, 'aendern', '2026-11-01T10:00:00Z')] })) === false)
+}
+{
+  // Hauptblock lädt die Welt per top-level `await import`; ein Importzyklus zurück auf den Läufer endet mit Exit 13 statt 2 (PR 5628).
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('./nacht-merger.mjs', import.meta.url)), '--unbekannt'], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  pruefe('Prozess: unbekanntes Argument → Aufruf-Zeile und Exit 2 (Welt ladbar, kein Importzyklus)', r.status === 2 && /^Aufruf: node tools\/nacht-merger\.mjs/m.test(r.stderr), `${r.status} ${String(r.stderr).slice(0, 200)}`)
 }
 if (fehler > 0) {
   console.error(`nacht-merger.test: ${fehler} von ${anzahl} Fällen rot`)

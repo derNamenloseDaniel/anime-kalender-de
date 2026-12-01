@@ -17,7 +17,7 @@ import { ART_STIL, artName, istBreit, randKlassen, type KartenArt } from '../../
 import { istKinoSaal, KinoBuehne, SAAL_FENSTER, SAAL_KNOEPFE, SAAL_MARKEN, SAAL_STERN } from './KinoBuehne.tsx'
 import { FundstellenZeichen, TrefferName } from '../Suchtreffer.tsx'
 
-const KNOPF_GRUND = 'flex items-center gap-0.5 rounded-full bg-[rgba(13,15,20,.72)] px-0.5 text-[#f2f1ee]'
+const KNOPF_GRUND = 'flex items-center gap-0.5 rounded-full bg-[rgba(13,15,20,.72)] px-0.5 text-ak-text ak-immer-dunkel'
 const ERST_BEIM_ZEIGEN = 'transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0'
 
 export interface PosterKarteProps {
@@ -143,7 +143,7 @@ function PosterCover(p: PosterKarteProps & { breit: boolean; saal: boolean }) {
         p.favorite ? 'ring-3' : p.breit ? 'ring-2' : '',
         p.saal ? 'ak-saal' : '',
         /* Der Saal-Rand weicht dem Favoriten-Ring (ein Saal hat nie eine Art), sonst schlüge seine Ringfarbe im CSS die goldene (Reihenfolge der Stylesheet-Regeln). */
-        p.saal && !p.favorite ? 'ring-1 ring-white/10' : '',
+        p.saal && !p.favorite ? 'ring-1 ring-ak-marke/10' : '',
         rand.aussen,
         p.art === 'katalog' && !p.favorite ? 'ak-katalog-glanz' : '',
       ].join(' ')}
@@ -221,7 +221,7 @@ function ArtFahne({ art, termine }: { art: KartenArt; termine: ReleaseEvent[] })
   return (
     <Tooltip text={t(ART_STIL[art].hinweis)} seite="oben">
       <span
-        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold uppercase leading-tight tracking-[0.04em] text-[#0d0f14]', ART_STIL[art].fahne].join(' ')}
+        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold uppercase leading-tight tracking-[0.04em] text-ak-auf-akzent', ART_STIL[art].fahne].join(' ')}
       >
         {artName(art, termine, t)}
       </span>

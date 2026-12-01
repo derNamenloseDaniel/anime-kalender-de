@@ -17,13 +17,13 @@ export function NewsCover({ e }: { e: NewsEintrag }): React.JSX.Element {
       </span>
     )
   }
-  return <span className={`${KACHEL} bg-slate-200 dark:bg-slate-800`} />
+  return <span className={`${KACHEL} bg-ak-flaeche-2`} />
 }
 
 /** Die Datum-Plakette auf dem Kino-Cover. */
 export function KinoPlakette({ kommt, text }: { kommt: boolean; text: string }): React.JSX.Element {
   return (
-    <span className={`absolute left-1 top-1 rounded px-1 py-px text-[11px] font-semibold ${kommt ? 'bg-slate-900/80 text-white' : 'bg-ak-akzent text-ak-auf-akzent'}`}>
+    <span className={`absolute left-1 top-1 rounded px-1 py-px text-[11px] font-semibold ${kommt ? 'bg-[rgba(8,12,18,.8)] text-white' : 'bg-ak-akzent text-ak-auf-akzent'}`}>
       {text}
     </span>
   )

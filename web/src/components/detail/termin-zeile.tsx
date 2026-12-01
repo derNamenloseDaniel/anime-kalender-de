@@ -182,12 +182,12 @@ function LaeuftZeile({ laeuft, t }: { laeuft: NonNullable<NonNullable<TvText>['l
   return (
     <>
       <LangMitTooltip text={[t('tv.laeuft'), laeuft.text].filter(Boolean).join(' · ')}>
-        <span className="line-clamp-2 block text-t4 text-slate-600 dark:text-slate-400">
+        <span className="line-clamp-2 block text-t4 text-ak-leise">
           <span className="font-semibold text-ak-gut-text">{t('tv.laeuft')}</span>
           {laeuft.text ? ` · ${laeuft.text}` : ''}
         </span>
       </LangMitTooltip>
-      <span aria-hidden className="my-0.5 block h-[3px] w-full max-w-72 overflow-hidden rounded bg-slate-200 dark:bg-white/10">
+      <span aria-hidden className="my-0.5 block h-[3px] w-full max-w-72 overflow-hidden rounded bg-ak-rand">
         <span className="block h-full rounded bg-ak-gut" style={{ width: `${Math.round(laeuft.anteil * 100)}%` }} />
       </span>
     </>
@@ -203,7 +203,7 @@ function ProgrammLink({ href, hinweis }: { href: string; hinweis: string }) {
         target="_blank"
         rel="noopener"
         aria-label={hinweis}
-        className="grid size-11 place-items-center rounded-full border border-ak-rand text-slate-500 transition hover:border-ak-leise hover:text-ak-text dark:text-slate-300"
+        className="grid size-11 place-items-center rounded-full border border-ak-rand text-ak-leise transition hover:border-ak-leise hover:text-ak-text"
       >
         <TvZeichen />
       </a>
@@ -233,7 +233,7 @@ function terminName(release: Release, titel: string | undefined, t: Translate, p
   const medium = mediumAus(release.edition)
   return (
     <span className="flex min-w-0 flex-wrap items-center gap-x-1.5">
-      {medium && <span className="shrink-0 rounded bg-black/10 px-1 py-px text-t5 uppercase tracking-[.08em] dark:bg-white/15">{medium}</span>}
+      {medium && <span className="shrink-0 rounded bg-ak-flaeche-3 px-1 py-px text-t5 uppercase tracking-[.08em]">{medium}</span>}
       <span data-termin-name className={release.platform === 'tv' ? '' : 'truncate'}>{kurzerNameVon(release, titel, t)}</span>
       {premiere && <PremiereFaehnchen release={release} />}
     </span>

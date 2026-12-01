@@ -744,3 +744,21 @@
   titel: Iruka to Shounen
   geprueftAm: '2026-11-29'
   grund: TMDB „Zoom the White Dolphin“ (Oum le dauphin blanc, TV 1971, 13 Folgen); die Beschreibung nennt die japanische Fassung „Iruka to Shônen“, bei uns 1975 mit 13 Folgen (https://www.themoviedb.org/tv/7253). Der Film 1091293 (1985, 90 min) ist ein anderes Werk.
+
+- anilistId: 129610
+  tmdbId: 10926
+  kind: tv
+  titel: Sonic X Season 2
+  geprueftAm: '2026-12-01'
+  grund: >-
+    Die Suche nach dem Staffelnamen findet nichts (`miss`). TMDB führt Sonic X (10926, 2003) als eine Serie mit drei Staffeln zu je 26 Folgen,
+    Staffel 2 hat 26 Folgen wie unser Titel; dieselbe Serie trägt Staffel 1 (AniList 1816). Abruf search/tv und tv/10926, 01.12.2026.
+
+- anilistId: 146310
+  tmdbId: 34114
+  kind: tv
+  titel: Cat's Eye 2nd Season
+  geprueftAm: '2026-12-01'
+  grund: >-
+    Die Suche nach dem Staffelnamen findet nichts (`miss`). TMDB führt „Ein Supertrio - Cat's Eye“ (34114, 1983) mit zwei Staffeln zu 36 und 37 Folgen;
+    Staffel 2 hat 37 Folgen wie unser Titel; dieselbe Serie trägt Staffel 1 (AniList 2043). Abruf search/tv und tv/34114, 01.12.2026.

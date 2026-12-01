@@ -4,9 +4,31 @@
   Zustand und Nachbarfunktionen aus `melder.js` kommen als `welt` herein (`melder.js` hat ~5800 Zeilen, hier
   darf nichts dazukommen). Lädt laut Manifest vor `melder.js`.
 */
+/* Die Rohfolge zur Meldung (ein Eintrag je Folge, unverändert wie der Leser sie sah). */
+const akNetflixRohfolge = (folge, echte, deutsch, ziel, standGilt, welt) => {
+  const { reihe, stand, letztesMenue, durchlauf } = welt
+  return {
+    gti: folge.videoId != null ? String(folge.videoId) : null,
+    nummer: folge.nummer ?? null,
+    titel: folge.titel ?? null,
+    sprachen: echte.map((x) => `${x.code}|${x.name}`),
+    ...akNetflixRohStaffel(ziel, akNetflixMenue(letztesMenue, reihe), durchlauf.staffelLabel, folge.seasonId),
+    /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
+    ...welt.beobachtung(true, deutsch),
+    /*
+      **Alles, was die Folge über sich sagt**. Aus der Folgenliste und —
+      wenn der Player gerade diese Folge zeigt — aus dem Player.
+    */
+    roh: {
+      liste: folge.felder ?? null,
+      player: standGilt && String(stand.folge ?? '') === String(folge.videoId) ? stand.folgeRoh : null,
+      reihe: standGilt ? (stand.reiheRoh ?? null) : null,
+    },
+  }
+}
 /* Der Rumpf der Meldung zu `folge`; `reihe` ist die schon bestimmte Netflix-Adresse. */
 globalThis.akNetflixDurchlaufDaten = (folge, echte, deutsch, welt) => {
-  const { reihe, stand, letztesMenue, durchlauf } = welt
+  const { reihe, stand, durchlauf } = welt
   const standGilt = stand.reihe && String(stand.reihe) === String(reihe)
   const ziel = welt.meldeZiel(reihe, folge)
   return {
@@ -64,25 +86,6 @@ globalThis.akNetflixDurchlaufDaten = (folge, echte, deutsch, welt) => {
       Nummer und Staffel so, wie Netflix sie nennt, dazu Titel und Kennung.
       Ob die Staffelnummer stimmt, entscheidet nicht der Sammler.
     */
-    rohfolgen: [
-      {
-        gti: folge.videoId != null ? String(folge.videoId) : null,
-        nummer: folge.nummer ?? null,
-        titel: folge.titel ?? null,
-        sprachen: echte.map((x) => `${x.code}|${x.name}`),
-        ...akNetflixRohStaffel(ziel, akNetflixMenue(letztesMenue, reihe), durchlauf.staffelLabel, folge.seasonId),
-        /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-        ...welt.beobachtung(true, deutsch),
-        /*
-          **Alles, was die Folge über sich sagt**. Aus der Folgenliste und —
-          wenn der Player gerade diese Folge zeigt — aus dem Player.
-        */
-        roh: {
-          liste: folge.felder ?? null,
-          player: standGilt && String(stand.folge ?? '') === String(folge.videoId) ? stand.folgeRoh : null,
-          reihe: standGilt ? (stand.reiheRoh ?? null) : null,
-        },
-      },
-    ],
+    rohfolgen: [akNetflixRohfolge(folge, echte, deutsch, ziel, standGilt, welt)],
   }
 }

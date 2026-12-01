@@ -295,7 +295,13 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     const netflixTeile = ['melder.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js']
     for (const datei of ['netflix', 'disney.js']) {
       const q = (datei === 'netflix' ? netflixTeile : [datei]).map((d) => readFileSync(`${__dirname}/${d}`, 'utf8')).join('\n')
-      const bloecke = q.split('rohfolgen: [').slice(1).map((b) => b.slice(0, b.search(/\n\s*\],/)))
+      /* Die Rohfolge der Durchlauf-Meldung steht in `akNetflixRohfolge`, dort ist der Block zu lesen. */
+      const bloecke = q
+        .split('rohfolgen: [')
+        .slice(1)
+        .filter((b) => !b.startsWith('akNetflixRohfolge('))
+        .map((b) => b.slice(0, b.search(/\n\s*\],/)))
+        .concat(q.split('const akNetflixRohfolge = ').slice(1).map((b) => b.slice(0, b.indexOf('\n}\n'))))
       pruefe(
         `${datei}: jede Rohfolge trägt vorhanden/ton_de (${bloecke.length} Stellen)`,
         bloecke.length > 0 && bloecke.every((b) => /\.\.\.(?:welt\.)?beobachtung\(|vorhanden:/.test(b)),

@@ -15,7 +15,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
   return (
     <>
       {pillen.length > 0 && (
-        <div className="mt-auto shrink-0 border-t border-slate-200/70 pt-2.5 dark:border-white/10">
+        <div className="mt-auto shrink-0 border-t border-ak-linie pt-2.5">
           {/*
             Die Pillen brechen um, der Kasten wächst mit: Ein Rollbereich im scrollenden Panel trifft man am Handy kaum, und eine halb
             verdeckte Pille sieht aus wie ein Fehler. Die Mindesthöhe verhindert Sprünge im Regelfall (`check:panel` misst sie).
@@ -62,7 +62,7 @@ export function KastenWegeHinweis({ pillen, wegeHinweis, antwort }: {
   return (
     <>
       {pillen.length === 0 && wegeHinweis && (
-        <div className="mt-auto shrink-0 border-t border-slate-200/70 pt-2.5 dark:border-white/10">
+        <div className="mt-auto shrink-0 border-t border-ak-linie pt-2.5">
           {/* Beim Kinofilm ist der Satz ein Favoriten-Hinweis und trägt deren Gelb. */}
           <p
             className={[
@@ -122,10 +122,10 @@ export function KastenFakten({ fakten, anteil }: {
         <div className="mb-1 mt-2 flex gap-4">
           {fakten.map((f) => (
             <span key={f.was} className="flex flex-col ">
-              <b className="text-t4 font-bold tabular-nums text-slate-800 dark:text-slate-100">
+              <b className="text-t4 font-bold tabular-nums text-ak-text">
                 {f.wert}
               </b>
-              <span className="text-t5 text-slate-400 dark:text-slate-500">{f.was}</span>
+              <span className="text-t5 text-ak-sehr-leise">{f.was}</span>
             </span>
           ))}
         </div>
@@ -140,11 +140,11 @@ export function KastenFakten({ fakten, anteil }: {
         null
       ) : (
         <div
-          className="mt-2.5 flex h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
+          className="mt-2.5 flex h-1.5 overflow-hidden rounded-full bg-ak-flaeche-3"
           aria-hidden="true"
         >
           <span
-            className={anteil === 0 ? 'bg-slate-300 dark:bg-white/15' : 'bg-ak-gut'}
+            className={anteil === 0 ? 'bg-ak-rand' : 'bg-ak-gut'}
             style={{ width: `${anteil === 0 ? 100 : (anteil ?? 100)}%` }}
           />
           {anteil !== undefined && anteil > 0 && anteil < 100 && (

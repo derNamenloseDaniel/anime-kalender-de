@@ -35,10 +35,12 @@ export function markenAnbieter(art: KartenArt | undefined, termine: ReleaseEvent
   return ev && anbieterName(ev.platform, ev.sender)
 }
 
-/** Text der Fahne; „Neu bei {anbieter}“ nennt den Anbieter des Termins, der die Marke trägt. */
+/** Text der Fahne; „Neu bei {anbieter}“ nennt den Anbieter des Termins, der die Marke trägt. Ein geschätzter Tag ohne Uhrzeit trägt „≈“ (die Kachel nennt sonst keinen Tag). */
 export function artName(art: KartenArt, termine: ReleaseEvent[], t: Translate): string {
   const anbieter = markenAnbieter(art, termine)
-  return t(ART_STIL[art].name, anbieter ? { anbieter } : undefined)
+  const traeger = art === 'imAngebot' ? termine.find((e) => e.imAngebot) : termine[0]
+  const text = t(ART_STIL[art].name, anbieter ? { anbieter } : undefined)
+  return traeger?.estimated && !traeger.time ? `≈ ${text}` : text
 }
 
 /**

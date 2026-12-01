@@ -158,7 +158,7 @@ function terminTeil(release: Release, tvText: TvText | undefined, today: string,
     const naechste = Object.values(release.schedule?.observed ?? {}).filter((d) => d >= today).sort()[0] ?? release.tvLetzteSichtung
     return t('detail.tvGesehen', { d: formatDate(naechste) })
   }
-  return seitAbText(release.schedule?.firstEpisodeDate, today, t)
+  return seitAbText(release.schedule?.firstEpisodeDate, today, t, release.schedule?.estimated)
 }
 
 /** Tag und Uhrzeit farbig, der Rest bleibt grau; ohne Zeit trennt der Platzhalter nichts. */

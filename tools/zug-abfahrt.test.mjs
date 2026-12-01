@@ -5,7 +5,7 @@
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
+import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
 import { gitIn, main, start, urteil } from './zug-fahrt.mjs'
 
 const fehler = []
@@ -124,6 +124,24 @@ const startMitZaehler = (w, anzahl) => {
   pruefe('12 Fahrten: zug-fahrt nicht angelegt', zugFahrt === 'fehlt', zugFahrt)
   const r11 = startMitZaehler(welt(), 11)
   pruefe('11 Fahrten heute → Fahrt 12 startet (PR angelegt)', r11.exit === 0 && r11.schreib.some((s) => s.startsWith('pr create')) && r11.zeilen.includes('Fahrten heute (Berliner Tag): 11 von 12'), r11)
+  pruefe('start nennt die Ausnahmen des Tages direkt nach den Fahrten', r11.zeilen[r11.zeilen.indexOf('Fahrten heute (Berliner Tag): 11 von 12') + 1] === 'Ausnahmen heute (Berliner Tag): 0', r11.zeilen)
+}
+console.log('Ausnahmen am Zug vorbei: Zählung je Berliner Tag')
+{
+  const aufrufe = []
+  const gh = (a) => {
+    aufrufe.push(a)
+    return JSON.stringify([{ number: 900031 }, { number: 900032 }])
+  }
+  const z = ausnahmenZeile(gh, new Date('2026-12-01T23:30:00Z'), 'ausnahme')
+  pruefe('zwei Ausnahmen → Zahl und Nummern', z === 'Ausnahmen heute (Berliner Tag): 2 (#900031, #900032)', z)
+  pruefe('Abfrage: gemergt auf main mit Label, seit Berliner Mitternacht (Winter: 02.12. ab 01.12. 23:00 UTC)', JSON.stringify(aufrufe[0]) === JSON.stringify(['pr', 'list', '--base', 'main', '--state', 'merged', '--label', 'ausnahme', '--search', 'merged:>=2026-12-02T00:00:00+01:00', '--limit', '100', '--json', 'number']), aufrufe[0])
+  pruefe('keine Ausnahme → 0 ohne Klammer', ausnahmenZeile(() => '[]', new Date('2026-12-01T10:00:00Z'), 'ausnahme') === 'Ausnahmen heute (Berliner Tag): 0')
+  const fehlerZeile = ausnahmenZeile(() => {
+    throw Object.assign(new Error('x'), { stderr: 'HTTP 502: Bad Gateway\nmehr' })
+  }, new Date('2026-12-01T10:00:00Z'), 'ausnahme')
+  pruefe('Lesefehler → Zeile mit erster Fehlerzeile, kein Abbruch', fehlerZeile === 'Ausnahmen heute (Berliner Tag): nicht lesbar: HTTP 502: Bad Gateway', fehlerZeile)
+  pruefe('kaputte Antwort → nicht lesbar', ausnahmenZeile(() => 'kein json', new Date('2026-12-01T10:00:00Z'), 'ausnahme').startsWith('Ausnahmen heute (Berliner Tag): nicht lesbar: '))
 }
 {
   const w = welt()

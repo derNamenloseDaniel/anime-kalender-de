@@ -17,7 +17,8 @@ import { pathToFileURL } from 'node:url'
 import { mitLimit } from './kind-mit-limit.mjs'
 import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
-import { FAHRT_MERGE, TAGES_GRENZE, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
+import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
+import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { HALT_ZWEIG, haltGesetzt, nimmAusDemZug, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
 
@@ -121,6 +122,7 @@ export function start({ gh, git, melde, trocken, jetzt = new Date() }) {
   melde(`Fahrt ${fahrt.kopf.slice(0, 9)}: Zug ${fahrt.zugVorher.slice(0, 9)} plus main`)
   const heute = fahrtenHeute(git, jetzt)
   melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
+  melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
   if (heute >= TAGES_GRENZE) return ende(melde, `Tagesgrenze erreicht: keine Fahrt bis Mitternacht (Berlin)`)
   if (trocken) return ende(melde, 'trocken: kein Push, kein PR')
   if (schonGefahren(git, fahrt.kopf)) return ende(melde, 'Zug und main unverändert seit der letzten Fahrt: keine neue (ein Push desselben Kopfs löste keine Kette aus)')

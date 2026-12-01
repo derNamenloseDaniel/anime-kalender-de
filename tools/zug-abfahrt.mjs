@@ -46,6 +46,21 @@ export function fahrtenHeute(git, jetzt) {
 
 const fehlerText = (e) => String(e?.stderr || e?.message || e).trim().split('\n')[0]
 
+/**
+ * Ausnahmen am Zug vorbei (Basis main, Label `ausnahme`), heute (Berliner Tag) gemergt, als Logzeile. Nur Auskunft: ein Lesefehler hält die Fahrt nicht auf,
+ * die Zeile nennt dann die Ursache.
+ */
+export function ausnahmenZeile(gh, jetzt, label) {
+  const titel = 'Ausnahmen heute (Berliner Tag)'
+  let liste
+  try {
+    liste = JSON.parse(gh(['pr', 'list', '--base', 'main', '--state', 'merged', '--label', label, '--search', `merged:>=${berlinTagesanfang(jetzt)}`, '--limit', '100', '--json', 'number']))
+  } catch (e) {
+    return `${titel}: nicht lesbar: ${fehlerText(e)}`
+  }
+  return `${titel}: ${liste.length}${liste.length > 0 ? ` (${liste.map((p) => `#${p.number}`).join(', ')})` : ''}`
+}
+
 /** Merge im losgelösten Kopf; bei Konflikt abbrechen und { dateien } zurück, sonst { kopf }. */
 function mergeAuf(git, basis, text) {
   git(['checkout', '-q', '--detach', basis])

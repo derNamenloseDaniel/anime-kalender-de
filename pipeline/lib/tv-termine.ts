@@ -131,6 +131,10 @@ export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean 
 /** Formate einer Serie: eine Einzelsendung ist dort kein Termin einer Folge. Filme, Specials und unbekanntes Format bleiben wie bisher zugeordnet. */
 const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
 
+/** Die Bau-Warnung über verschobene Einzelsendungen: Zahl und Liste (Kennung, Titel, Tag). */
+export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>
+  `${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`
+
 /**
  * Eine Einzelsendung (Sendungstitel = Folgentitel, in keiner Liste als Folge geführt) gehört keinem Serientitel: „Folge 1 auf RTL“ wäre erfunden.
  * Sie wird verschoben, nicht gelöscht: der Eintrag bleibt in `data/tv-programm.json`, der Bau zählt und meldet sie.
@@ -473,7 +477,7 @@ export function releasesAusTvProgramm(
   wiki: WikiListen = {},
 ): Release[] {
   const { behalten, verschoben } = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki)
-  if (verschoben.length) warn(`${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`)
+  if (verschoben.length) warn(einzelsendungenMeldung(verschoben))
   sendungen = behalten
   const belegt = handStart(vorhanden)
   const gruppen = gruppiereSendungen(sendungen, titles, belegt)

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { einzelsendungenBeiSerien, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { einzelsendungenBeiSerien, einzelsendungenMeldung, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -66,6 +66,20 @@ pruefe('Einzelsendung: Serien (TV, ONA, auch Schreibvariante, zwei Tage) werden 
 pruefe('Einzelsendung: Filme, Special, nummerierte Serienfolgen bleiben: 5 von 8', geteilt.behalten.length === 5 && geteilt.verschoben.length + geteilt.behalten.length === einProgramm.length)
 const ausEinzel = releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe).map((r) => r.titleId).sort()
 pruefe('Einzelsendung: Termine nur für Filme, Special und die Reihe mit Nummer (kein „Folge 1“ für S1, S2)', ausEinzel.join() === [F1, F2, S3, SPEC].join())
+pruefe('Einzelsendung: Meldung nennt Zahl, Kennung, Titel und Tag je Sendung', einzelsendungenMeldung(geteilt.verschoben) === '3 Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): 900021 Die Sendung Eins 2026-11-07, 900021 Die Sendung Eins 2026-11-14, 900022 Die Sendung Zwei 2026-11-07')
+const gewarnt: unknown[][] = []
+const warnAlt = console.warn
+console.warn = (...a: unknown[]) => void gewarnt.push(a)
+releasesAusTvProgramm([einProgramm[3]!, einProgramm[4]!], einzelTitel, [], einListe)
+const warnungenOhne = gewarnt.length
+releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe)
+console.warn = warnAlt
+pruefe('Einzelsendung: Bau warnt einmal mit der Meldung, ohne Einzelsendung nicht', warnungenOhne === 0 && gewarnt.length === 1 && String(gewarnt[0]!.join(' ')).includes(einzelsendungenMeldung(geteilt.verschoben)))
+const [GM, GK, GA] = [900031, 900032, 900033]
+const gTitel = new Map([GM, GK, GA].map((id) => [id, { id, franchiseId: GM, format: 'TV', titleDe: `Reihe ${id}` }])) as unknown as Map<number, Title>
+const gListen: WikiListen = { [GM]: { seite: 'A', folgen: [{ nr: 1, dt: 'Der alte Hafen am Meer' }] }, [GK]: { seite: 'B', folgen: [{ nr: 1, dt: 'Der Neuanfang der Strohhüte' }] }, [GA]: { seite: 'C', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }] } }
+const gTermine = releasesAusTvProgramm([einSend(GM, 'Reihe 900031', 'Der Neuanfang der Strohhüte'), einSend(GM, 'Reihe 900031', 'Der alte Hafen am Meer', '09')], gTitel, [], gListen)
+pruefe('Einzelsendung: Bau ordnet vorher dem Geschwister zu (Folgentitel nur in dessen Liste): beide Titel bekommen ihren Termin', gTermine.map((r) => r.titleId).sort().join() === [GM, GK].join())
 pruefe('Einzelsendung: Serie mit Folgentitel aus der Liste (S3 Folge 1) hat ihren Termin', ausEinzel.includes(S3))
 pruefe('Einzelsendung: Serie mit echtem anderem Folgentitel bleibt zugeordnet (zwei Serien)', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', 'Ein ganz anderer Titel'), einSend(S2, 'Die Sendung Zwei', 'Noch ein Titel')], einzelTitel, {}).behalten.length === 2)
 pruefe('Einzelsendung: ohne Folgentitel (nur Sendungstitel) bleibt die Sendung bei einer Serie', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', undefined)], einzelTitel, {}).behalten.length === 1)

@@ -21,7 +21,7 @@ export function DbSchalter({ ohneSynchro, onOhneSynchroChange, laedt, grouped, o
   /* `relative`: das `sr-only`-Input des Schalters ist absolut positioniert und ragte sonst aus der rollbaren Reihe
      bis zur Seitenkante — das Handy legte den Viewport 594 statt 390 px breit an (gemessen, 08.10.2026). */
   const pille = 'relative inline-flex shrink-0 items-center rounded-full border px-3 py-1.5 max-sm:py-0 whitespace-nowrap transition'
-  const ruhig = 'border-slate-300 dark:border-white/15'
+  const ruhig = 'border-ak-rand'
   return (
     /* Auf dem Handy eine rollbare Reihe (drei Zeilen Schalter über dem Raster waren zu viel), ab `sm` umbrechend. */
     <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
@@ -59,7 +59,7 @@ export function DbKopfzeile({ ergebnisse, mitSynchro, suche, zweizeilig }: { erg
   const zusatz = ergebnisse > 0 && mitSynchro !== ergebnisse
   return (
     <span className={zweizeilig ? 'flex min-w-0 flex-col leading-[1.1]' : 'flex flex-wrap items-center gap-x-2'}>
-      <span className={zweizeilig ? 'truncate text-xs font-semibold text-ak-text' : 'font-semibold text-slate-800 dark:text-slate-100'}>{ergebnisText(ergebnisse, suche, t)}</span>
+      <span className={zweizeilig ? 'truncate text-xs font-semibold text-ak-text' : 'font-semibold text-ak-text'}>{ergebnisText(ergebnisse, suche, t)}</span>
       {zusatz && (
         <span className={zweizeilig ? 'inline-flex items-center gap-1 text-[11px] text-ak-leise' : 'inline-flex items-center gap-1'}>
           {!zweizeilig && '·'} {t('db.mitSynchro', { count: mitSynchro.toLocaleString('de-DE') })} <DeFlaggeZeichen />

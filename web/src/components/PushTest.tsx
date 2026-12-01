@@ -52,12 +52,12 @@ export function PushTest() {
   }
 
   return (
-    <div className="rounded-xl border border-dashed border-sky-500/50 p-4 text-sm">
+    <div className="rounded-xl border border-dashed border-ak-info/50 p-4 text-sm">
       <p className="mb-2 font-semibold">Push-Test</p>
-      <button type="button" onClick={() => void testen()} className="cursor-pointer rounded-lg bg-sky-600 px-3 py-1.5 font-medium text-white">
+      <button type="button" onClick={() => void testen()} className="cursor-pointer rounded-lg bg-ak-akzent px-3 py-1.5 font-medium text-ak-auf-akzent">
         Test-Benachrichtigung schicken
       </button>
-      {lage && <p className="mt-2 text-slate-600 dark:text-slate-300">{lage}</p>}
+      {lage && <p className="mt-2 text-ak-leise">{lage}</p>}
     </div>
   )
 }

@@ -5,6 +5,43 @@
 const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
+/** Die classList eines Test-Elements (Menge statt DOMTokenList). */
+function macheKlassenListe() {
+  return {
+    _: new Set(),
+    add(...n) { n.forEach((x) => this._.add(x)) },
+    remove(...n) { n.forEach((x) => this._.delete(x)) },
+    toggle(n, an) { if (an) this._.add(n); else this._.delete(n) },
+    contains(n) { return this._.has(n) },
+  }
+}
+
+/** Erstes Kind (tief) von el, dessen className die letzte Klasse von sel trägt. */
+function ersterTreffer(el, sel) {
+  const klasse = String(sel).trim().split(/\s+/).pop().replace(/^\./, '')
+  for (const k of el.kinder ?? []) {
+    if (String(k?.className ?? '').split(/\s+/).includes(klasse)) return k
+    const tiefer = k?.querySelector?.(sel)
+    if (tiefer) return tiefer
+  }
+  return null
+}
+
+/** Alle Nachfahren von el für eine reine Klassenliste („.a, .b“); alles andere bleibt leer. */
+function alleTreffer(el, sel) {
+  const klassen = String(sel).split(',').map((s) => /^\.([\w-]+)$/.exec(s.trim())?.[1])
+  if (klassen.some((k) => !k)) return []
+  const treffer = []
+  const suchen = (knoten) => {
+    for (const k of knoten.kinder ?? []) {
+      if (klassen.some((c) => String(k?.className ?? '').split(/\s+/).includes(c))) treffer.push(k)
+      suchen(k)
+    }
+  }
+  suchen(el)
+  return treffer
+}
+
 /** Ein Element, das nur kann, was `melder.js` von ihm verlangt. */
 function macheElement(tag) {
   return {
@@ -20,13 +57,7 @@ function macheElement(tag) {
     style: {},
     dataset: {},
     kinder: [],
-    classList: {
-      _: new Set(),
-      add(...n) { n.forEach((x) => this._.add(x)) },
-      remove(...n) { n.forEach((x) => this._.delete(x)) },
-      toggle(n, an) { if (an) this._.add(n); else this._.delete(n) },
-      contains(n) { return this._.has(n) },
-    },
+    classList: macheKlassenListe(),
     appendChild(k) { this.kinder.push(k); return k },
     append(...k) { this.kinder.push(...k) },
     /* Die Tabelle der Zurückgestellten zeichnet ihren Rumpf damit neu (netflix-liste-ansicht.js). */
@@ -56,29 +87,9 @@ function macheElement(tag) {
       Zeilen und Fuss, und der Melder haengt seine Knoepfe ueber querySelector
       hinein. Ein querySelector, der immer null gibt, laesst alles leer.
     */
-    querySelector(sel) {
-      const klasse = String(sel).trim().split(/\s+/).pop().replace(/^\./, '')
-      for (const k of this.kinder ?? []) {
-        if (String(k?.className ?? '').split(/\s+/).includes(klasse)) return k
-        const tiefer = k?.querySelector?.(sel)
-        if (tiefer) return tiefer
-      }
-      return null
-    },
+    querySelector(sel) { return ersterTreffer(this, sel) },
     /* Nur reine Klassenlisten („.a, .b“), wie sie die Sperre in netflix-liste-ansicht.js fragt; alles andere bleibt leer. */
-    querySelectorAll(sel) {
-      const klassen = String(sel).split(',').map((s) => /^\.([\w-]+)$/.exec(s.trim())?.[1])
-      if (klassen.some((k) => !k)) return []
-      const treffer = []
-      const suchen = (el) => {
-        for (const k of el.kinder ?? []) {
-          if (klassen.some((c) => String(k?.className ?? '').split(/\s+/).includes(c))) treffer.push(k)
-          suchen(k)
-        }
-      }
-      suchen(this)
-      return treffer
-    },
+    querySelectorAll(sel) { return alleTreffer(this, sel) },
     setAttribute() {},
     getAttribute() { return null },
     closest() { return null },

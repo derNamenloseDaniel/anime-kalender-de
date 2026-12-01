@@ -186,11 +186,12 @@ function mitArgumenten(argv, melde, ablauf) {
   }
 }
 
-/** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger). */
-export const main = (argv, ausfuehrer, melde) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde))
+/** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger); `zugAktiv` setzen Tests fest, sonst gilt der Schalter. */
+export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv()) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv))
 
 /** Startlogik für Stapel-PRs (`basis-gemergt-neustart.mjs`). */
-export const nachziehenMain = (argv, ausfuehrer, melde, warte) => mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken))
+export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZugAktiv()) =>
+  mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken, zugAktiv))
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.exit(main(process.argv.slice(2), gh, (t) => console.log(t)))

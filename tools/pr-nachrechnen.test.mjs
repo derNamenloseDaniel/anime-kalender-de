@@ -10,7 +10,11 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
 import { KOPF_ABSTAND_MS, KOPF_PRUEFUNGEN } from './pr-nachrechnen-zweig.mjs'
-import { REF_ABSTAND_MS, REF_PRUEFUNGEN, hindernis, istDatenpfad, main, nachrechnen, nachziehen, nachziehenMain, schlafe } from './pr-nachrechnen.mjs'
+import { REF_ABSTAND_MS, REF_PRUEFUNGEN, hindernis, istDatenpfad, main as mainMitSchalter, nachrechnen, nachziehen, nachziehenMain as nachziehenMainMitSchalter, schlafe } from './pr-nachrechnen.mjs'
+
+// Zug-Schalter fest aus: die Fälle hängen nicht an tools/zug-aktiv.json (der Fall „Schalter an“ steht unten eigens).
+const main = (argv, gh, melde) => mainMitSchalter(argv, gh, melde, false)
+const nachziehenMain = (argv, gh, melde, warte) => nachziehenMainMitSchalter(argv, gh, melde, warte, false)
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -129,16 +133,22 @@ for (const [name, daten, exit, muster] of HALT) {
     [`api repos/{owner}/{repo}/compare/main...${KOPF} --jq .files`]: { aus: datei(kopfZeile) },
   })
   const gleich = kulisse(mitDiff('b'))
-  const code = nachrechnen(7, gleich.gh, gleich.melde)
+  const code = nachrechnen(7, gleich.gh, gleich.melde, false)
   pruefe('nachrechnen: „ok“ am alten Kopf, eigener Diff gleich -> keine Prüfer-Sperre (weiter, aktuell 0)', code === 0 && gleich.aufrufe.filter((a) => a.includes('/compare/main...')).length === 2, { code, a: gleich.aufrufe, m: gleich.meldungen })
   const anders = kulisse(mitDiff('eigen'))
-  pruefe('nachrechnen: eigener Diff anders -> Exit 4', nachrechnen(7, anders.gh, anders.melde) === 4, anders.meldungen)
+  pruefe('nachrechnen: eigener Diff anders -> Exit 4', nachrechnen(7, anders.gh, anders.melde, false) === 4, anders.meldungen)
 }
 // Zug-Schalter: Basis zug -> 0 ohne Urteil über main; das Feld baseRefName kommt nur mit Schalter dazu.
 {
   const daten = { ...antworten(), [`pr view 7 --json ${FELDER},baseRefName`]: { aus: JSON.stringify({ ...PR, baseRefName: 'zug' }) } }
   const k = kulisse(daten)
   pruefe('Zug-PR bei gelegtem Schalter -> 0 mit Zug-Meldung', nachrechnen(7, k.gh, k.melde, true) === 0 && /Basis zug, kein Nachrechnen gegen main/.test(k.meldungen.join()), k.meldungen)
+  // Beide Startlogiken reichen den Schalter durch (sonst läse der Zug-PR ohne baseRefName und würde nachgezogen).
+  const m = kulisse(daten)
+  pruefe('main reicht Schalter an durch -> 0 mit Zug-Meldung', mainMitSchalter(['7'], m.gh, m.melde, true) === 0 && /Basis zug/.test(m.meldungen.join()), m.meldungen)
+  const z = kulisse(daten)
+  const codeZ = nachziehenMainMitSchalter(['--trocken', '7'], z.gh, z.melde, z.warte, true)
+  pruefe('nachziehenMain reicht Schalter an durch -> 0 mit Zug-Meldung, kein Nachzug', codeZ === 0 && /Basis zug/.test(z.meldungen.join()), { codeZ, m: z.meldungen })
 }
 for (const argv of [[], ['abc'], ['7', '8'], ['7x'], ['--trocken'], ['--trocken', 'x']]) {
   const k = kulisse(antworten())
@@ -233,10 +243,16 @@ for (const [alt, ok] of [[3, true], [REF_PRUEFUNGEN + 1, true], [REF_PRUEFUNGEN 
 }
 
 // Startlogik als eigener Prozess: echte argv, echtes gh() mit ersetztem execFileSync, echter Exit-Code.
+// Der Prozess liest den echten Zug-Schalter: die PR-Abfrage steht daher auch mit baseRefName (Basis main) bereit,
+// ein main-PR verhält sich unter beiden Stellungen gleich.
+const mitBasisMain = (daten) => {
+  const mehr = Object.entries(daten).filter(([s]) => s.startsWith('pr view ') && s.endsWith(FELDER))
+  return { ...daten, ...Object.fromEntries(mehr.map(([s, a]) => [`${s},baseRefName`, { aus: JSON.stringify({ ...JSON.parse(a.aus), baseRefName: 'main' }) }])) }
+}
 function prozess(daten, argv) {
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-nachrechnen-'))
   const env = { ...process.env, ATTRAPPE_DATEN: path.join(ordner, 'daten.json'), ATTRAPPE_LOG: path.join(ordner, 'log.ndjson') }
-  fs.writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(daten))
+  fs.writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(mitBasisMain(daten)))
   fs.writeFileSync(env.ATTRAPPE_LOG, '')
   const vorlader = pathToFileURL(fileURLToPath(new URL('./pr-nachrechnen-mock.mjs', import.meta.url))).href
   const skript = fileURLToPath(new URL('./pr-nachrechnen.mjs', import.meta.url))

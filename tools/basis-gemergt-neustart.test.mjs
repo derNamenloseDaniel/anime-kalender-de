@@ -136,9 +136,12 @@ gleich('main: Meldung von nachrechnen kommt als Grund an (Konflikt: Exit 0, eine
 // (Trockenlauf: Exit 1 „würde nachgezogen“), nicht bloß als mergebar beurteilt (das wäre Exit 0 „aktuell“, und die rote Kette bliebe).
 {
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'basis-neustart-'))
+  const stapelPr = { number: 10, state: 'OPEN', mergeable: 'MERGEABLE', headRefOid: 'ab'.padEnd(40, '0'), headRefName: 'fix/y', comments: [], commits: [] }
+  // Der Prozess liest den echten Zug-Schalter: die Abfrage mit baseRefName (Basis main) steht auch bereit, Ergebnis gleich.
   const daten = {
     'pr list --state open --limit 200 --json number,body,isDraft': { aus: JSON.stringify([pr(30, 'Basis'), pr(10, 'mergen nach #30')]) },
-    'pr view 10 --json number,state,mergeable,headRefOid,headRefName,comments,commits': { aus: JSON.stringify({ number: 10, state: 'OPEN', mergeable: 'MERGEABLE', headRefOid: 'ab'.padEnd(40, '0'), headRefName: 'fix/y', comments: [], commits: [] }) },
+    'pr view 10 --json number,state,mergeable,headRefOid,headRefName,comments,commits': { aus: JSON.stringify(stapelPr) },
+    'pr view 10 --json number,state,mergeable,headRefOid,headRefName,comments,commits,baseRefName': { aus: JSON.stringify({ ...stapelPr, baseRefName: 'main' }) },
     'pr list --state open --limit 200 --json number,title,body': { aus: '[]' },
   }
   const env = { ...process.env, BASIS_PR: '30', TROCKEN: 'true', ATTRAPPE_DATEN: path.join(ordner, 'daten.json'), ATTRAPPE_LOG: path.join(ordner, 'log.ndjson') }

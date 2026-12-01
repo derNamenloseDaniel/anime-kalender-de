@@ -10,10 +10,12 @@ import type { Title } from '../../shared/types.ts'
 import { discBonusAnwenden } from './disc-bonus.ts'
 import { ladeAnisearchAbruf } from './anisearch-verworfen.ts'
 import { EIGENE_ID_BASIS } from '../../shared/eigene-titel.ts'
+import { ladeLaufzeitHand } from './laufzeit-hand.ts'
 
 export function anisearchFelderAnwenden(titles: Map<number, Title>): string {
   const bonus = discBonusAnwenden(titles)
   const roh = ladeAnisearchAbruf<{ info?: { runtimeMinutes?: number } }>()
+  const hand = ladeLaufzeitHand()
   let laufzeit = 0
   let ausAnilist = 0
   for (const t of titles.values()) {
@@ -22,6 +24,7 @@ export function anisearchFelderAnwenden(titles: Map<number, Title>): string {
       t.runtimeMin = min
       laufzeit++
     } else if (t.runtimeMin && t.id < EIGENE_ID_BASIS) ausAnilist++
+    else if (!t.runtimeMin && hand.has(t.id)) t.runtimeMin = hand.get(t.id)
   }
   return `${bonus.belegt} Titel als Bonus auf einer deutschen Disc belegt (${bonus.nebenbei.length} nur als Bonus neben anderem Inhalt, ohne Marke: ${bonus.nebenbei.join(', ') || '–'}), ${laufzeit} mit Laufzeit aus aniSearch, ${ausAnilist} aus AniList`
 }

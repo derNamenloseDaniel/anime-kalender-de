@@ -1,0 +1,22 @@
+# Laufzeiten von Hand, nur mit Beleg (Mängelart `laufzeit`; AniList `duration` und aniSearch führen sie für diese Titel nicht).
+# Sie füllen nur eine Lücke: Hat aniSearch oder AniList einen Wert, gilt der. Keine Schätzung, keine Staffel-Vermutung:
+# eine Zeile nur, wenn Name, Jahr und Folgenzahl der Quelle zu unserem Titel passen.
+#
+# id     — unsere Titel-Kennung
+# min    — Minuten je Folge (Film: Gesamtlänge)
+# quelle — Adresse des Belegs, nachgesehen am 30.11.2026
+
+# Girls und Panzer das Finale: Part 5 (Film, 09.10.2026, TMDB-API: runtime 55)
+- id: 202390
+  min: 55
+  quelle: https://www.themoviedb.org/movie/1592548
+
+# Devils' Crest (ONA, 06.11.2026, TMDB-API episode_run_time 24)
+- id: 203275
+  min: 24
+  quelle: https://www.themoviedb.org/tv/328010
+
+# Tokyo Revengers: War of the Three Titans (Folgen 51–59 seit 03.10.2026, TMDB-API je Folge runtime 24)
+- id: 178083
+  min: 24
+  quelle: https://www.themoviedb.org/tv/105009/season/1

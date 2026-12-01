@@ -12,18 +12,18 @@
       "ketten": 36
     },
     "web/src": {
-      "funktionen": 20,
+      "funktionen": 0,
       "dateien": 0,
       "ketten": 36
     },
     "worker/src": {
-      "funktionen": 8,
+      "funktionen": 0,
       "dateien": 0,
       "ketten": 1
     },
     "extension": {
-      "funktionen": 1214,
-      "dateien": 13234,
+      "funktionen": 33,
+      "dateien": 12313,
       "ketten": 45
     },
     "tools": {

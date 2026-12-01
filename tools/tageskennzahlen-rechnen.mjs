@@ -4,16 +4,14 @@
  * Story Points (mechanisch, ein PR):
  *   Grundwert aus geänderten Zeilen (hinzu + weg) ohne Datendateien (data/, public/data/) und Testdateien (*.test.*, *.spec.*):
  *   bis 30 = 1, bis 150 = 2, bis 400 = 3, darüber 5; dazu +1 bei Prüfstufe 2 laut tools/pr-stufe.mjs (bestimmeStufe).
- * Bot-Abgrenzung: Autor endet auf „[bot]“ UND Titel beginnt mit chore(data)/chore(wache)/chore(extension)/Patch Notes …
- *   siehe `istBot`; alles andere zählt als „von Hand“ (auch Daniels Claude-Sitzungen, die unter seinem Konto mergen).
+ * Bot-Abgrenzung nach Autor (`istBot`): App = Autor endet auf „[bot]“ außer claude[bot]; alles andere zählt als „von Hand“
+ *   (Person, claude[bot]). Der Titel zählt nicht.
  */
 
 export const ZEITZONE = 'Europe/Berlin'
 const GRENZEN_PUNKTE = [[30, 1], [150, 2], [400, 3]]
 const DATEN_PFAD = /^(data|public\/data)\//
 const TEST_PFAD = /(^|\/)[^/]+\.(test|spec)\.[cm]?[jt]sx?$/
-// Nur diese Titel-Anfänge gelten bei einem [bot]-Autor als Bot-Arbeit; ein Bot-PR mit anderem Titel ist Handarbeit.
-const BOT_TITEL = /^chore\((data|wache|extension)\)/
 
 const datumFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: ZEITZONE })
 
@@ -54,9 +52,14 @@ export function storyPoints(dateien, stufe) {
   return grund + (stufe === 2 ? 1 : 0)
 }
 
-/** Bot-PR: Autor `…[bot]` mit Bot-Titel (Sammler, Bestandsbau, Wache, Erweiterungs-Version). */
+/** App-Konto: jeder `…[bot]`-Autor außer `claude[bot]` (das sind Claude-Sitzungen, also Handarbeit). */
+export function istAppAutor(autor) {
+  return autor.endsWith('[bot]') && autor !== 'claude[bot]'
+}
+
+/** Bot-PR = von einem App-Konto geöffnet; der Titel zählt nicht. */
 export function istBot(pr) {
-  return pr.author.endsWith('[bot]') && BOT_TITEL.test(pr.title)
+  return istAppAutor(pr.author)
 }
 
 /** Revert-Commit: Betreff beginnt mit „Revert“ (Git-Standard) oder ist ein zurückgenommener Sammler-Stand. */

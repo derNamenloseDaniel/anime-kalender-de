@@ -42,11 +42,28 @@ test('Tagesrechnung: tagPlus über Monatsgrenze, tageZwischen einschließlich', 
   assert.deepEqual(tageZwischen('2026-10-24', '2026-10-26'), ['2026-10-24', '2026-10-25', '2026-10-26'])
 })
 
-test('Bot-Abgrenzung: [bot]-Autor mit chore(data|wache|extension); Hand sonst', () => {
+test('Bot-Abgrenzung: App ist jeder [bot]-Autor außer claude[bot], der Titel zählt nicht', () => {
   assert.equal(istBot({ author: 'anime-kalender-daten[bot]', title: 'chore(data): Sendezeiten gesammelt' }), true)
-  assert.equal(istBot({ author: 'claude[bot]', title: 'chore(wache): durchgesehen' }), true)
+  assert.equal(istBot({ author: 'anime-kalender-daten[bot]', title: 'fix(umfang): Ratsche misst auf Zweigen' }), true)
+  assert.equal(istBot({ author: 'github-actions[bot]', title: 'chore(zug): Fahrt' }), true)
+  assert.equal(istBot({ author: 'github-actions[bot]', title: 'feat(x): y' }), true)
+  assert.equal(istBot({ author: 'claude[bot]', title: 'chore(wache): durchgesehen' }), false)
   assert.equal(istBot({ author: 'claude[bot]', title: 'fix(bau): Riegel' }), false)
   assert.equal(istBot({ author: 'derNamenloseDaniel', title: 'chore(data): TMDB-Fund' }), false)
+  assert.equal(istBot({ author: 'zweitePerson', title: 'fix(a): b' }), false)
+})
+
+test('Hand/App-Zählung folgt den Autoren (Person, claude[bot], App, github-actions)', () => {
+  const am = '2026-11-30T12:00:00Z'
+  const pr = (author, title) => ({ bot: istBot({ author, title }), createdAt: am, mergedAt: am })
+  const z = durchsatz([
+    pr('derNamenloseDaniel', 'fix(a): b'), pr('derNamenloseDaniel', 'chore(data): TMDB-Fund'),
+    pr('claude[bot]', 'fix(c): d'), pr('claude[bot]', 'chore(wache): durchgesehen'),
+    pr('anime-kalender-daten[bot]', 'chore(data): Sammler'), pr('anime-kalender-daten[bot]', 'fix(umfang): Ratsche'),
+    pr('github-actions[bot]', 'chore(zug): Fahrt'),
+  ])
+  assert.equal(z.mergesHand, 4)
+  assert.equal(z.mergesBot, 3)
 })
 
 test('Revert-Erkennung', () => {

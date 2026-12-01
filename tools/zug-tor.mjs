@@ -1,6 +1,6 @@
 /**
  * Ausnahme-Tor des Sammelzugs (Daniel, 01.12.2026): Bei gelegtem Schalter fahren normale PRs auf `zug`. Ein PR mit Basis `main`
- * lässt der Sammeljob `PR-Prüfkette` nur durch, wenn er die Fahrt selbst ist (Kopf `zug-fahrt`/`zug-probe` aus diesem Repo),
+ * lässt der Sammeljob `PR-Prüfkette` nur durch, wenn er die Fahrt selbst ist (Kopf `zug-fahrt`/`zug-probe` aus diesem Repo, angelegt von `FAHRT_AUTOR`),
  * vom Daten-Bot kommt oder das Label `ausnahme` trägt (nur für Ausfall, falsche Daten live, Sicherheit).
  * Schalter und Labels werden live gelesen: der Schalter von main (der PR-Stand könnte ihn umlegen), die Labels vom PR
  * (ein neu gestarteter Sammeljob trägt das Ereignis vom Push, ohne später gesetzte Labels). Unlesbar ist rot.
@@ -12,6 +12,8 @@ import { ZUG } from './zug-aktiv.mjs'
 export const AUSNAHME_LABEL = 'ausnahme'
 export const DATEN_BOT = 'anime-kalender-daten[bot]'
 export const FAHRT_KOEPFE = ['zug-fahrt', 'zug-probe']
+/** Den Fahrt-PR legt `zug-fahrt.yml` mit `github.token` an (Schritt „Fahrt“, GH_TOKEN): Autor im Ereignis ist dann dieser Bot (Prüfer A3, PR 5628). */
+export const FAHRT_AUTOR = 'github-actions[bot]'
 export const AUSNAHME_GRUENDE = 'Ausfall, falsche Daten live, Sicherheit'
 
 /**
@@ -22,7 +24,7 @@ export const AUSNAHME_GRUENDE = 'Ausfall, falsche Daten live, Sicherheit'
 export function torUrteil(pr) {
   if (!pr.basis) return { frei: false, grund: 'Basis des PR unbekannt (GITHUB_BASE_REF fehlt)' }
   if (pr.basis !== 'main') return { frei: true, grund: `Basis ${pr.basis}` }
-  if (FAHRT_KOEPFE.includes(pr.kopf) && pr.kopfRepo === pr.repo) return { frei: true, grund: `Zugfahrt (${pr.kopf})` }
+  if (FAHRT_KOEPFE.includes(pr.kopf) && pr.kopfRepo === pr.repo && pr.autor === FAHRT_AUTOR) return { frei: true, grund: `Zugfahrt (${pr.kopf})` }
   if (pr.autor === DATEN_BOT) return { frei: true, grund: 'Daten-Bot' }
   if (!pr.aktiv()) return { frei: true, grund: 'Sammelzug aus' }
   if (pr.labels().includes(AUSNAHME_LABEL)) return { frei: true, grund: `Label ${AUSNAHME_LABEL}` }

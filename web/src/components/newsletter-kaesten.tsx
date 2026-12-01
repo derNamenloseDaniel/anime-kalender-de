@@ -54,7 +54,7 @@ interface RestoreFormularProps {
 function RestoreFormular({ t, restoreState, setRestoreState, email, setEmail }: RestoreFormularProps) {
   return (
     <>
-      <p className="text-sm text-slate-600 dark:text-slate-300">{t('news.restoreBody')}</p>
+      <p className="text-sm text-ak-leise">{t('news.restoreBody')}</p>
       {restoreState === 'done' ? (
         <p className="mt-3 rounded-lg bg-ak-gut-grund px-3 py-2 text-sm text-ak-gut-text">
           {t('news.restoreSent')}
@@ -167,7 +167,7 @@ interface HaeufigkeitProps {
 function HaeufigkeitWahl({ t, frequency, setFrequency }: HaeufigkeitProps) {
   return (
     <fieldset className="flex flex-col gap-1 text-sm">
-      <legend className="mb-1 font-medium text-slate-700 dark:text-slate-200">{t('news.frequency')}</legend>
+      <legend className="mb-1 font-medium text-ak-text">{t('news.frequency')}</legend>
       <div className="flex gap-2">
         {(
           [
@@ -180,7 +180,7 @@ function HaeufigkeitWahl({ t, frequency, setFrequency }: HaeufigkeitProps) {
             className={[
               'flex-1 cursor-pointer rounded-lg border p-3 transition',
               frequency === value
-                ? 'border-sky-400 bg-sky-400/10'
+                ? 'border-ak-akzent bg-ak-heute'
                 : 'border-ak-rand hover:border-ak-leise',
             ].join(' ')}
           >
@@ -191,7 +191,7 @@ function HaeufigkeitWahl({ t, frequency, setFrequency }: HaeufigkeitProps) {
               checked={frequency === value}
               onChange={() => setFrequency(value)}
             />
-            <span className="block font-medium text-slate-800 dark:text-slate-100">{label}</span>
+            <span className="block font-medium text-ak-text">{label}</span>
             <span className="block text-xs text-ak-leise">{hint}</span>
           </label>
         ))}
@@ -209,7 +209,7 @@ interface FavoritenInfoProps {
 function FavoritenInfo({ t, favorites, autoSync }: FavoritenInfoProps) {
   return (
     <div className="rounded-lg border border-ak-rand px-3 py-2.5 text-sm">
-      <p className="font-medium text-slate-700 dark:text-slate-200">
+      <p className="font-medium text-ak-text">
         ★ {t('news.favorites', { count: favorites.size })}
       </p>
       <p className="mt-0.5 text-xs text-ak-leise">
@@ -248,7 +248,7 @@ interface PlattformWahlProps {
 function PlattformWahl({ t, meta, platforms, setPlatforms }: PlattformWahlProps) {
   return (
     <fieldset>
-      <legend className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+      <legend className="mb-1.5 text-sm font-medium text-ak-text">
         {t('news.platforms')} <span className="font-normal text-ak-sehr-leise">{t('news.platformsHint')}</span>
       </legend>
       <PlatformToggleList
@@ -270,7 +270,7 @@ interface EinwilligungProps {
 
 function EinwilligungFeld({ t, consent, setConsent }: EinwilligungProps) {
   return (
-    <label className="flex cursor-pointer items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+    <label className="flex cursor-pointer items-start gap-2 text-xs text-ak-leise">
       <input
         type="checkbox"
         checked={consent}
@@ -336,7 +336,7 @@ export function AnmeldeFormular({ submit, t, email, setEmail, frequency, setFreq
     <>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700 dark:text-slate-200">{t('news.email')}</span>
+          <span className="font-medium text-ak-text">{t('news.email')}</span>
           <input
             type="email"
             required
@@ -376,11 +376,11 @@ export function UebernommenKasten({ uebernommen, t, favorites, toggleFavorit, na
       {uebernommen.length > 0 && (
         <Card>
           <SectionTitle>{t('news.mergedTitle', { count: uebernommen.length })}</SectionTitle>
-          <p className="text-sm text-slate-600 dark:text-slate-300">{t('news.mergedBody')}</p>
+          <p className="text-sm text-ak-leise">{t('news.mergedBody')}</p>
           <ul className="mt-3 grid gap-1 sm:grid-cols-2">
             {uebernommen.map((id) => (
               <li key={id}>
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-ak-text">
                   <input
                     type="checkbox"
                     checked={favorites.has(id)}

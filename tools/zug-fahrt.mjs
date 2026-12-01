@@ -1,7 +1,8 @@
 /**
  * Fahrt des Sammelzugs (P2b): Ablauf für .github/workflows/zug-fahrt.yml. Entscheidungen stehen als reine Funktionen in tools/zug.mjs, hier nur git und gh.
  *   start     Zug plus main als Schnappschuss `zug-fahrt` bauen, pushen, PR zug-fahrt → main öffnen (die Kette läuft auf dem PR-Kopf)
- *   urteil    Kette auf `zug-fahrt` fertig: grün → Fast-Forward nur `--dry-run`, mit `--schieben` echt (ohne --force, dann bau-deploy); rot → Probe „main allein“ (`zug-probe`) starten.
+ *   urteil    Kette auf `zug-fahrt` fertig: grün → Herkunft jedes Zug-Commits prüfen (tools/zug-herkunft.mjs; fremd: keine Fahrt, scharf Halt), dann Fast-Forward
+ *             nur `--dry-run`, mit `--schieben` echt (ohne --force, dann bau-deploy); rot → Probe „main allein“ (`zug-probe`) starten.
  *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen, Ergebnis im Fahrt-Log. Scharf (Schalter an): genau ein PR → Revert auf
  *             `zug` und Kommentar am PR, sonst Halt (Zweig `zug-halt`, tools/zug-halt.mjs); ohne Schalter steht nur der Revert-Plan im Log.
  *   bau-deploy  Bau und Deploy per workflow_dispatch (nach dem echten Schieben; zug-fahrt.yml: modus bau-deploy; urteil --schieben startet es selbst)
@@ -20,6 +21,7 @@ import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { HALT_ZWEIG, haltGesetzt, nimmAusDemZug, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
+import { zugHerkunft } from './zug-herkunft.mjs'
 import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
@@ -175,17 +177,32 @@ function holeBotStandIn(git, zugKopf, schritt) {
   return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
 }
 
-/** Kette der Fahrt grün: Fast-Forward prüfen und, nur mit `--schieben`, main wirklich auf den Zug-Kopf setzen. */
+/**
+ * Herkunft jedes Zug-Commits vor dem Schieben (tools/zug-herkunft.mjs; `zug` hat kein Ruleset): fremd → keine Fahrt, scharf Halt;
+ * unlesbar → keine Fahrt, kein Halt. Ändert `schritt`, Rückgabe { zeile, halt }.
+ */
+function pruefeHerkunft(ctx, zugKopf, schritt) {
+  const r = zugHerkunft(ctx, zugKopf)
+  if (r.art === 'ok') return { zeile: `Herkunft: ${r.zahl} Commits geprüft (PR ${r.je.pr}, main ${r.je.main}, Revert ${r.je.revert})`, halt: false }
+  Object.assign(schritt, { art: r.art === 'fremd' ? 'halt' : 'herkunft-offen', grund: r.grund })
+  if (r.art !== 'fremd') return { zeile: 'Keine Fahrt: die nächste Fahrt prüft die Herkunft neu', halt: false }
+  if (ctx.schieben !== true || ctx.trocken) return { zeile: 'Halt nicht gesetzt (nur scharf: Schalter an oder --schieben)', halt: false }
+  return { zeile: setzeHalt(ctx.git, `origin/${FAHRT_ZWEIG}`, r.grund), halt: true }
+}
+
+/** Kette der Fahrt grün: Herkunft prüfen, Fast-Forward prüfen und, nur mit `--schieben`, main wirklich auf den Zug-Kopf setzen. */
 function fahrtGruen(ctx, lauf) {
   const { git } = ctx
   git(['fetch', '--quiet', 'origin', 'main', FAHRT_ZWEIG])
   const zugKopf = git(['rev-parse', `origin/${FAHRT_ZWEIG}`]).trim()
   const ff = ffEntscheidung({ mainImZug: istVorfahr(git, 'origin/main', `origin/${FAHRT_ZWEIG}`), kettenKopf: lauf.headSha, zugKopf })
   const schritt = fahrtSchritt({ kette: 'gruen', ff })
+  const herkunft = schritt.art === 'neu-fahren' ? null : pruefeHerkunft(ctx, zugKopf, schritt)
   if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)
   if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(git, zugKopf, schritt)
   const log = fahrtLog({ kopf: zugKopf, kette: 'grün', schritt, grenzeBasis: grenzenDerFahrt(git) })
-  return { log, schritt }
+  if (herkunft) log.push(herkunft.zeile)
+  return { log, schritt, halt: herkunft?.halt === true }
 }
 
 /** Probe „main allein“: main-Kopf plus leerer Commit, PR gegen main; die Kette läuft darauf ohne Unter-PRs. */
@@ -255,7 +272,7 @@ export function urteil(ctx, zweig, laufNr) {
     return halt ? 1 : 0
   }
   if (kette === 'gruen') {
-    const { log, schritt } = fahrtGruen(ctx, lauf)
+    const { log, schritt, halt } = fahrtGruen(ctx, lauf)
     let kommentarFehler = null
     try {
       schreibeLog(log, { ...ctx, pr })
@@ -269,7 +286,7 @@ export function urteil(ctx, zweig, laufNr) {
     // Nachzug gescheitert: die nächste Fahrt hätte denselben Konflikt, darum steht der Zug, bis jemand ihn löst.
     if (nach?.alarm) melde(setzeHalt(ctx.git, 'origin/main', `Nachzug gescheitert: ${nach.zeile}`))
     if (kommentarFehler) throw kommentarFehler
-    return nach?.alarm ? 1 : exit
+    return nach?.alarm || halt ? 1 : exit
   }
   schreibeLog(fahrtLog({ kopf: lauf.headSha, kette: 'rot', schritt: fahrtSchritt({ kette: 'rot' }) }), { ...ctx, pr })
   return starteProbe(ctx)

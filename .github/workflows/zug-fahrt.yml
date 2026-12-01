@@ -68,6 +68,9 @@ jobs:
       contents: read
       pull-requests: write
       actions: write
+      # Herkunftsprüfung vor dem Schieben: Kette jedes Unter-PR lesen (statusCheckRollup, tools/zug-herkunft.mjs)
+      checks: read
+      statuses: read
     steps:
       - name: App-Token holen
         id: app

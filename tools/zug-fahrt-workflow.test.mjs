@@ -37,7 +37,8 @@ fall('ein Job, kein Lauf bricht einen anderen ab, Frist unter 10 Minuten, Rechte
   assert.deepEqual(doc.concurrency, { group: 'zug-fahrt', 'cancel-in-progress': false })
   assert.ok(job['timeout-minutes'] <= 10)
   assert.deepEqual(doc.permissions, { contents: 'read' })
-  assert.deepEqual(job.permissions, { contents: 'read', 'pull-requests': 'write', actions: 'write' })
+  // checks/statuses: die Herkunftsprüfung liest die Kette jedes Unter-PR (statusCheckRollup, tools/zug-herkunft.mjs)
+  assert.deepEqual(job.permissions, { contents: 'read', 'pull-requests': 'write', actions: 'write', checks: 'read', statuses: 'read' })
 })
 fall('Schritte in fester Reihenfolge; das App-Token sieht nur der Checkout (fetch-depth gibt es dort nicht: Verlauf holt der nächste Schritt)', () => {
   assert.deepEqual(schritte.map((s) => s.name ?? s.uses), ['App-Token holen', 'actions/checkout@v4', 'Verlauf holen und Kennung setzen', 'Fahrt'])

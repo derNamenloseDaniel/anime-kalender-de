@@ -61,12 +61,37 @@ function weltMitZug({ konflikt = false, mainWeiter = true } = {}) {
   return w
 }
 
+/**
+ * Herkunft (tools/zug-herkunft.mjs): Standard ist „jeder Commit ein gemergter PR #500 auf zug, Kette grün, Prüfer ok“; `zustand.herkunft`
+ * überschreibt die PR-Liste je Commit (`fremd` → kein PR) oder wirft (`wirft`). Form wie in tools/zug-herkunft.test.mjs (echte Ausgabe 01.12.2026).
+ */
+const HERKUNFT_KOPF = 'c'.repeat(40)
+const HERKUNFT_PR = {
+  number: 500,
+  isDraft: false,
+  headRefOid: HERKUNFT_KOPF,
+  statusCheckRollup: [{ name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: '2026-12-01T09:20:00Z' }],
+  comments: [{ author: { login: 'github-actions' }, createdAt: '2026-12-01T09:30:00Z', body: `**Prüfer-Review** für ${HERKUNFT_KOPF.slice(0, 9)} - Urteil: **ok**` }],
+}
+function herkunftAntwort(zustand, args) {
+  const pfad = args[1] ?? ''
+  if (zustand.herkunft?.wirft) throw new Error(`HTTP 502: ${pfad}`)
+  const pulls = /^repos\/\{owner\}\/\{repo\}\/commits\/([0-9a-f]{40})\/pulls$/.exec(pfad)
+  if (pulls) return JSON.stringify(zustand.herkunft?.fremd === pulls[1] ? [] : [{ number: 500, merge_commit_sha: pulls[1], merged_at: '2026-12-01T09:40:00Z', base: { ref: 'zug' } }])
+  if (pfad === `repos/{owner}/{repo}/commits/${HERKUNFT_KOPF}`) return '2026-12-01T09:00:00Z\n'
+  return null
+}
+
 /** gh-Attrappe: Lesen aus `zustand`, jeder Schreibaufruf landet in `schreib`; Unbekanntes wirft (kein stilles Durchlassen). */
 function fakeGh(zustand = {}) {
   const schreib = []
   const gh = (args) => {
     const [a, b] = args
     const opt = (n) => args[args.indexOf(n) + 1]
+    zustand.abrufe?.push(args.join(' '))
+    const herkunft = a === 'api' ? herkunftAntwort(zustand, args) : null
+    if (herkunft !== null) return herkunft
+    if (a === 'pr' && b === 'view' && args[2] === '500') return JSON.stringify(HERKUNFT_PR)
     if (a === 'pr' && b === 'list') return JSON.stringify(zustand.prs?.[opt('--head')] && opt('--base') === 'main' ? [{ number: zustand.prs[opt('--head')] }] : [])
     if (a === 'run' && b === 'list') return JSON.stringify(zustand.laeufe?.[opt('--branch')] ?? [])
     if (a === 'run' && b === 'view' && args.includes('--log-failed')) return zustand.log?.[args[2]] ?? ''
@@ -561,6 +586,63 @@ const botCommitAufMain = (w) => {
   const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: 'f'.repeat(40) } } })
   urteil(ctx(w, gh, { schieben: true }), 'zug-fahrt', '9')
   pruefe('Kette lief auf anderem Kopf → neu-fahren, nichts geschoben', refOrigin(w, 'refs/heads/main') === mainVorher && !schreib.some((s) => s.startsWith('workflow run')), schreib)
+}
+
+console.log('Herkunft der Zug-Commits vor dem Schieben (Prüfer A3, PR 5628): fremder Commit → keine Fahrt, scharf Halt')
+/** Sha des Zug-Commits mit Betreff `betreff` (aus der echten Wegwerf-Linie, nicht geschrieben). */
+const zugCommit = (w, betreff) => w.git(['log', '--format=%H %s', 'origin/zug']).split('\n').find((z) => z.endsWith(` ${betreff}`)).split(' ')[0]
+const ghHerkunft = (kopf, herkunft, abrufe) => fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf } }, herkunft, abrufe })
+{
+  const { w, kopf } = weltMitFahrt()
+  const abrufe = []
+  const { gh, schreib } = ghHerkunft(kopf, undefined, abrufe)
+  const c = ctx(w, gh, { schieben: true })
+  urteil(c, 'zug-fahrt', '9')
+  const geprueft = abrufe.filter((a) => /^api repos\/\{owner\}\/\{repo\}\/commits\/[0-9a-f]{40}\/pulls$/.test(a))
+  pruefe('alle Commits aus PRs: Herkunft-Zeile im Kommentar (2 PR, 1 Merge von main), dann geschoben', refOrigin(w, 'refs/heads/main') === kopf && /Herkunft: 3 Commits geprüft \(PR 2, main 1, Revert 0\)/.test(schreib[0]), schreib)
+  pruefe('je Unter-PR-Commit genau ein PR-Abruf (der Merge von main braucht keinen)', geprueft.length === 2, geprueft)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const mainVorher = refOrigin(w, 'refs/heads/main')
+  const fremd = zugCommit(w, 'ci(b): zweiter Unter-PR (#102)')
+  const aufgerufen = []
+  const { gh, schreib } = ghHerkunft(kopf, { fremd })
+  const c = ctx(w, gh, { git: gitMitProtokoll(w, aufgerufen), schieben: true })
+  pruefe('fremder Commit + --schieben → Exit 1', urteil(c, 'zug-fahrt', '9') === 1, c.zeilen)
+  pruefe('main unverändert, kein Push nach main, kein Dispatch', refOrigin(w, 'refs/heads/main') === mainVorher && !aufgerufen.some((a) => a[0] === 'push' && a.at(-1).endsWith(':refs/heads/main')) && !schreib.some((s) => s.startsWith('workflow run')), { aufgerufen, schreib })
+  pruefe('Halt gesetzt (Zweig zug-halt), Kommentar nennt Schritt halt und den Commit', hatRef(w, 'refs/heads/zug-halt') && schreib.length === 1 && new RegExp(`Schritt halt \\(fremder Commit ${fremd.slice(0, 9)} im Zug: kein gemergter PR mit Basis zug\\).*ALARM Sammelzug angehalten`, 's').test(schreib[0]), schreib)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const mainVorher = refOrigin(w, 'refs/heads/main')
+  const { gh, schreib } = ghHerkunft(kopf, { fremd: zugCommit(w, 'feat(a): erster Unter-PR (#101)') })
+  const c = ctx(w, gh)
+  pruefe('fremder Commit ohne --schieben → Exit 0, kein Halt, main unverändert', urteil(c, 'zug-fahrt', '9') === 0 && !hatRef(w, 'refs/heads/zug-halt') && refOrigin(w, 'refs/heads/main') === mainVorher, c.zeilen)
+  pruefe('Kommentar: Schritt halt, „Halt nicht gesetzt“, kein Dry-Run-Satz', schreib.length === 1 && /Schritt halt .*Halt nicht gesetzt/s.test(schreib[0]) && !/Dry-Run ok/.test(schreib[0]), schreib)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const mainVorher = refOrigin(w, 'refs/heads/main')
+  const { gh, schreib } = ghHerkunft(kopf, { fremd: zugCommit(w, 'feat(a): erster Unter-PR (#101)') })
+  const c = ctx(w, gh, { schieben: true, trocken: true })
+  pruefe('fremder Commit + --schieben --trocken → Exit 0, kein Halt, main unverändert', urteil(c, 'zug-fahrt', '9') === 0 && !hatRef(w, 'refs/heads/zug-halt') && refOrigin(w, 'refs/heads/main') === mainVorher && schreib.length === 0, { zeilen: c.zeilen, schreib })
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const mainVorher = refOrigin(w, 'refs/heads/main')
+  const { gh, schreib } = ghHerkunft(kopf, { wirft: true })
+  const c = ctx(w, gh, { schieben: true })
+  pruefe('Herkunft unlesbar + --schieben → Exit 0, kein Halt, main unverändert, kein Dispatch', urteil(c, 'zug-fahrt', '9') === 0 && !hatRef(w, 'refs/heads/zug-halt') && refOrigin(w, 'refs/heads/main') === mainVorher && !schreib.some((s) => s.startsWith('workflow run')), { zeilen: c.zeilen, schreib })
+  pruefe('Kommentar: Schritt herkunft-offen mit Grund im Wortlaut', schreib.length === 1 && /Schritt herkunft-offen \(Herkunft nicht lesbar: HTTP 502/.test(schreib[0]), schreib)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  botCommitAufMain(w)
+  const botKopf = refOrigin(w, 'refs/heads/main')
+  const { gh, schreib } = ghHerkunft(kopf, { fremd: zugCommit(w, 'feat(a): erster Unter-PR (#101)') })
+  const c = ctx(w, gh, { schieben: true })
+  pruefe('main weitergelaufen + fremder Commit → kein Bot-Stand-Nachholen, Halt, main beim Bot-Commit', urteil(c, 'zug-fahrt', '9') === 1 && refOrigin(w, 'refs/heads/main') === botKopf && hatRef(w, 'refs/heads/zug-halt') && /Schritt halt/.test(schreib[0]), { zeilen: c.zeilen, schreib })
 }
 {
   const { w, kopf } = weltMitFahrt()

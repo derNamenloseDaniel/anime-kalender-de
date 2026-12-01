@@ -417,6 +417,34 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
   const exit = main(['start', '--trocken'], { gh, git: w.git, melde: (z) => aus.push(z) })
   pruefe('main(start --trocken) schreibt nichts (der Schalter kommt in start an)', exit === 0 && !hatRef(w, 'refs/heads/zug-fahrt') && schreib.length === 0 && /trocken/.test(aus.at(-1)), aus)
 }
+console.log('start --auto (Wecker-Start): scharf nur mit Schalter auf origin/main')
+/** Welt mit Zug; `schalter`: Inhalt von tools/zug-aktiv.json auf main (null = Datei fehlt), `lokal`: nur lokal committet, nicht gepusht. */
+function autoStart({ schalter = null, lokal = null } = {}) {
+  const w = weltMitZug()
+  if (schalter !== null) {
+    w.schreibe('tools/zug-aktiv.json', schalter, 'Schalter')
+    w.git(['push', '-q', 'origin', 'main'])
+  }
+  if (lokal !== null) w.schreibe('tools/zug-aktiv.json', lokal, 'Schalter nur lokal')
+  const aus = []
+  const { gh, schreib } = fakeGh()
+  const exit = main(['start', '--auto'], { gh, git: w.git, melde: (z) => aus.push(z) })
+  return { exit, aus, schreib, gefahren: hatRef(w, 'refs/heads/zug-fahrt') }
+}
+{
+  const an = autoStart({ schalter: '{ "aktiv": true }\n' })
+  pruefe('Schalter an auf main → Fahrt-PR angelegt und zug-fahrt gepusht', an.exit === 0 && an.gefahren && an.schreib.some((s) => s.startsWith('pr create --base main --head zug-fahrt')) && an.aus[0] === 'Schalter tools/zug-aktiv.json auf main: an, die Fahrt ist scharf', an)
+  for (const [name, f] of [
+    ['Datei fehlt auf main', {}],
+    ['Schalter aus auf main', { schalter: '{ "aktiv": false }\n' }],
+    ['Schalter kaputt (kein JSON)', { schalter: '{ aktiv: true' }],
+    ['Schalter "true" als Text', { schalter: '{ "aktiv": "true" }\n' }],
+    ['Schalter nur im lokalen Klon an, auf origin/main aus', { schalter: '{ "aktiv": false }\n', lokal: '{ "aktiv": true }\n' }],
+  ]) {
+    const r = autoStart(f)
+    pruefe(`${name} → trocken, nichts geschrieben`, r.exit === 0 && !r.gefahren && r.schreib.length === 0 && r.aus[0] === 'Schalter tools/zug-aktiv.json auf main: aus, darum trocken' && r.aus.at(-1) === 'trocken: kein Push, kein PR', r)
+  }
+}
 
 console.log('bauDeploy und Einstieg')
 {

@@ -4,7 +4,8 @@
  *   urteil    Kette auf `zug-fahrt` fertig: grün → Fast-Forward nur `--dry-run`, mit `--schieben` echt (ohne --force, dann bau-deploy); rot → Probe „main allein“ (`zug-probe`) starten.
  *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen; Ergebnis steht im Fahrt-Log, zurückgenommen wird nichts.
  *   bau-deploy  Bau und Deploy per workflow_dispatch (nach dem echten Schieben; zug-fahrt.yml: modus bau-deploy; urteil --schieben startet es selbst)
- * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
+ * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken|--auto] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
+ * `--auto` (Wecker-Start) ist trocken, solange tools/zug-aktiv.json auf origin/main nicht `aktiv: true` trägt.
  * `--trocken` schreibt nichts (kein Push, kein PR, kein Kommentar, kein Dispatch). main wird nur mit `--schieben` bewegt; zug-fahrt.yml übergibt es nur beim Hand-Urteil (modus urteil).
  * Die App (GH_TOKEN) pusht, damit die Kette auf dem Zweig anläuft; Pushes mit dem Workflow-Token lösen keine Läufe aus.
  */
@@ -12,10 +13,12 @@ import { appendFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { mitLimit } from './kind-mit-limit.mjs'
 import { logJobs } from './zug-trocken.mjs'
+import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
 const KETTE_NAME = 'PR-Prüfkette'
+const SCHALTER_PFAD = 'tools/zug-aktiv.json'
 const GIT_LIMIT_MS = 120_000
 const PR_TEXT = 'Sammelfahrt des Zugs, wird von zug-fahrt.yml verwaltet, nicht von Hand mergen.\n\nPatch Notes: keine – CI: Fahrt-PR, die Unter-PRs tragen ihre eigenen Patch Notes, 0 Titel/Termine/Meldungen/Wege/Zeilen.'
 
@@ -230,10 +233,26 @@ export function bauDeploy({ gh, melde, trocken }) {
 
 const wert = (args, name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
 
+/** Der Schalter, wie er auf origin/main steht (nicht im Arbeitsbaum); fehlt oder ist kaputt → aus. */
+export function zugAktivAufMain(git) {
+  git(['fetch', '--quiet', 'origin', 'main'])
+  return leseZugAktiv(SCHALTER_PFAD, { readFileSync: () => git(['show', `origin/main:${SCHALTER_PFAD}`]) })
+}
+
+/** `--auto` (Wecker-Start): scharf nur bei gelegtem Schalter auf main, sonst trocken. */
+function trockenVon(args, git, melde) {
+  if (args.includes('--trocken')) return true
+  if (!args.includes('--auto')) return false
+  const aktiv = zugAktivAufMain(git)
+  melde(`Schalter ${SCHALTER_PFAD} auf main: ${aktiv ? 'an, die Fahrt ist scharf' : 'aus, darum trocken'}`)
+  return !aktiv
+}
+
 /** Einstieg; Rückgabe ist der Exit-Code (0 ok oder nichts zu tun, 1 Fahrt nicht möglich, 2 Aufruf oder Abruffehler). */
 export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z) } = {}) {
-  const ctx = { gh, git, melde, trocken: args.includes('--trocken'), schieben: args.includes('--schieben') }
+  const ctx = { gh, git, melde, trocken: false, schieben: args.includes('--schieben') }
   try {
+    ctx.trocken = trockenVon(args, git, melde)
     if (args[0] === 'start') return start(ctx)
     if (args[0] === 'bau-deploy') return bauDeploy(ctx)
     if (args[0] === 'urteil' && [FAHRT_ZWEIG, PROBE_ZWEIG].includes(wert(args, '--zweig')) && /^\d+$/.test(wert(args, '--lauf') ?? '')) return urteil(ctx, wert(args, '--zweig'), wert(args, '--lauf'))

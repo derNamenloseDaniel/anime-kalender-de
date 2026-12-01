@@ -9,8 +9,9 @@ name: Zug — Fahrt
 #    nie `--schieben`). Rot → Probe „main allein“ (`zug-probe`: main plus leerer Commit, Kette ohne Unter-PRs), danach Schuldsuche samt Ratschen-Stand im Fahrt-Log.
 #  - workflow_dispatch: `start` baut die nächste Fahrt, `bau-deploy` startet Bau und Deploy (bestand-bauen.yml und deploy.yml überspringen Push-Läufe
 #    der Daten-App, sie laufen darum nicht von selbst), `urteil` fällt das Urteil für den Kettenlauf `lauf` auf `zug-fahrt` von Hand. Nur dort schiebt `schieben`
-#    main wirklich (Fast-Forward, danach Bau und Deploy); dazu muss auch `trocken` aus sein. Standard ist `trocken`: nichts wird geschrieben.
-#  - Der Wecker (regelmäßiger `start`) folgt später.
+#    main wirklich (Fast-Forward, danach Bau und Deploy); dazu muss `trocken` auf `nein` stehen. Von Hand ist `ja` (nichts schreiben) der sichere Weg.
+#  - Takt (ab 01.12.2026): Der Cloudflare-Wecker startet zu jeder geraden UTC-Stunde `start` ohne Eingaben, nur wenn der Zug Fracht hat (shared/weckplan.ts,
+#    worker/src/wecker.ts). Die Vorgabe `trocken: auto` macht daraus `start --auto`: scharf nur, wenn tools/zug-aktiv.json auf main `aktiv: true` trägt, sonst trocken.
 #
 # Zugänge: Das Token der Daten-App sieht nur der Checkout (Art `checkout` in tools/app-token-sperre.mjs); die App pusht, weil ein Push mit dem Workflow-Token keine
 # Kette startet. gh läuft mit dem Workflow-Token (PR anlegen und kommentieren, Läufe lesen, Bau und Deploy anstoßen). Ein PR, den dieses Token öffnet, startet
@@ -38,9 +39,10 @@ on:
         type: boolean
         default: false
       trocken:
-        description: 'Nur lesen und melden, nichts schreiben'
-        type: boolean
-        default: true
+        description: 'ja = nur lesen und melden, nein = schreiben; auto (Standard, so startet der Wecker) = start schreibt nur bei gelegtem Schalter tools/zug-aktiv.json auf main'
+        type: choice
+        options: [auto, ja, nein]
+        default: auto
 
 permissions:
   contents: read
@@ -99,11 +101,13 @@ jobs:
             node tools/zug-fahrt.mjs urteil --zweig "$ZWEIG" --lauf "$LAUF"
           elif [ "$MODUS" = urteil ]; then
             args=(urteil --zweig zug-fahrt --lauf "$KETTENLAUF")
-            if [ "$TROCKEN" = true ]; then args+=(--trocken); fi
+            if [ "$TROCKEN" != nein ]; then args+=(--trocken); fi
             if [ "$SCHIEBEN" = true ]; then args+=(--schieben); fi
             node tools/zug-fahrt.mjs "${args[@]}"
-          elif [ "$TROCKEN" = true ]; then
-            node tools/zug-fahrt.mjs "$MODUS" --trocken
-          else
+          elif [ "$TROCKEN" = nein ]; then
             node tools/zug-fahrt.mjs "$MODUS"
+          elif [ "$TROCKEN" = auto ] && [ "$MODUS" = start ]; then
+            node tools/zug-fahrt.mjs start --auto
+          else
+            node tools/zug-fahrt.mjs "$MODUS" --trocken
           fi

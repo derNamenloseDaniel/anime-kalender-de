@@ -40,3 +40,19 @@ export async function mergebereitePrs(kopf: Record<string, string>, repo: string
     return true
   }
 }
+
+/**
+ * Hat der Sammelzug Fracht (Zweig `zug` mit Commits, die main nicht hat)? Ein leerer Zug fährt nicht und startet keinen Lauf (Daniel, 01.12.2026).
+ * 404 (kein Zweig `zug`) heißt nein; jeder andere Fehler ja: im Zweifel startet die Fahrt, das Werkzeug erkennt den leeren Zug selbst.
+ */
+export async function zugHatFracht(kopf: Record<string, string>, repo: string): Promise<boolean> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/compare/main...zug?per_page=1`, { headers: kopf })
+    if (r.status === 404) return false
+    if (!r.ok) return true
+    const n = ((await r.json()) as { ahead_by?: unknown }).ahead_by
+    return typeof n === 'number' ? n > 0 : true
+  } catch {
+    return true
+  }
+}

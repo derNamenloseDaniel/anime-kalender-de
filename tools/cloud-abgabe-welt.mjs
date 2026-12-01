@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { stufeVon } from './nacht-merger-welt.mjs'
+import { ZUG } from './zug-aktiv.mjs'
 
 const REPO_STANDARD = 'derNamenloseDaniel/anime-kalender-de'
 const LABEL_FARBE = { 0: '0e8a16', 1: 'fbca04', 2: 'd93f0b' }
@@ -17,6 +18,15 @@ export const ghMit = (ausfuehren) => (args, eingabe) =>
 /** `node tools/pr-stufe.mjs <nr>` mit Frist (Befehl und Argumente in einer Liste, wie in der Nacht-Merger-Welt). */
 export const stufeMit = (ausfuehren) => (args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS, ausfuehren })
 
+/**
+ * Basis neuer PRs: `zug`, wenn der Schalter auf main liegt (wie das Tor, tools/zug-tor.mjs), sonst main (Prüfer A6, PR 5628).
+ * Fehlt die Datei, gilt „aus“ wie in tools/zug-aktiv.mjs; Abruffehler und kaputtes JSON werfen (Exit 2 im Aufrufer, kein PR auf falscher Basis).
+ */
+export function basisNeuerPrs(datei) {
+  const text = datei('main', 'tools/zug-aktiv.json')
+  return text !== null && JSON.parse(text).aktiv === true ? ZUG : 'main'
+}
+
 const fehlerText = (e) => `${e.message}\n${e.stderr ?? ''}\n${e.stdout ?? ''}`
 const ist404 = (e) => /HTTP 404/.test(fehlerText(e))
 const kodiert = (pfad) => pfad.split('/').map(encodeURIComponent).join('/')
@@ -26,16 +36,17 @@ export function echteWelt({ ausfuehren = execFileSync, gh = ghMit(ausfuehren), r
   const besitzer = repo.split('/')[0]
   const lesen = (args) => gh(['api', ...args])
   const schreiben = (methode, pfad, daten) => gh(['api', '-X', methode, `repos/${repo}/${pfad}`, '--input', '-'], JSON.stringify(daten))
+  const datei = (zweig, name) => {
+    try {
+      return lesen(['-H', 'Accept: application/vnd.github.raw', `repos/${repo}/contents/${name}?ref=${encodeURIComponent(zweig)}`])
+    } catch (e) {
+      if (ist404(e)) return null
+      throw e
+    }
+  }
   return {
     zeile,
-    datei: (zweig, name) => {
-      try {
-        return lesen(['-H', 'Accept: application/vnd.github.raw', `repos/${repo}/contents/${name}?ref=${encodeURIComponent(zweig)}`])
-      } catch (e) {
-        if (ist404(e)) return null
-        throw e
-      }
-    },
+    datei,
     zweigSha: (zweig) => {
       try {
         return lesen([`repos/${repo}/git/ref/heads/${kodiert(zweig)}`, '--jq', '.object.sha']).trim() || null
@@ -53,8 +64,9 @@ export function echteWelt({ ausfuehren = execFileSync, gh = ghMit(ausfuehren), r
     aenderungen: (zweig) =>
       lesen([`repos/${repo}/compare/main...${kodiert(zweig)}?per_page=100`, '--jq', '.files[] | "\\(if .status == "added" then "A" else "M" end)\\t\\(.filename)"']),
     prAnlegen: ({ titel, text, zweig }) => {
+      const base = basisNeuerPrs(datei)
       try {
-        return { nummer: JSON.parse(schreiben('POST', 'pulls', { title: titel, head: zweig, base: 'main', body: text })).number }
+        return { nummer: JSON.parse(schreiben('POST', 'pulls', { title: titel, head: zweig, base, body: text })).number }
       } catch (e) {
         if (/HTTP 422/.test(fehlerText(e)) && /already exists/i.test(fehlerText(e))) return null
         throw e

@@ -66,7 +66,7 @@ function useAboStand() {
 function HaeufigkeitWahl({ stand, sichern, t }: { stand: Einstellungen; sichern: Sichern; t: Translate }) {
   return (
     <div>
-      <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
+      <span className="text-sm font-medium text-ak-text">
         {t('news.frequency')}
       </span>
       <div className="mt-1.5 flex gap-2">
@@ -78,8 +78,8 @@ function HaeufigkeitWahl({ stand, sichern, t }: { stand: Einstellungen; sichern:
             className={[
               'cursor-pointer rounded-lg border px-3 py-2 text-sm transition',
               stand.frequency === f
-                ? 'border-sky-500 bg-sky-500/10 font-medium text-slate-900 dark:text-white'
-                : 'border-slate-300 text-slate-600 hover:border-ak-leise dark:border-white/15 dark:text-slate-300',
+                ? 'border-ak-gewaehlt bg-ak-gewaehlt font-bold text-ak-auf-gewaehlt'
+                : 'border-ak-rand text-ak-leise hover:border-ak-leise hover:text-ak-text',
             ].join(' ')}
           >
             {t(f === 'weekly' ? 'news.weekly' : 'news.daily')}
@@ -112,9 +112,9 @@ function FranchiseHinweisWahl({ stand, sichern, t }: { stand: Einstellungen; sic
               franchiseHinweis: e.target.checked,
             })
           }
-          className="mt-0.5 h-4 w-4 cursor-pointer accent-sky-500"
+          className="mt-0.5 h-4 w-4 cursor-pointer accent-ak-akzent"
         />
-        <span className="text-sm text-slate-700 dark:text-slate-200">
+        <span className="text-sm text-ak-text">
           {t('news.franchiseHint')}
           <span className="mt-0.5 block text-xs text-ak-leise">
             {t('news.franchiseHintNote')}
@@ -129,7 +129,7 @@ function FranchiseHinweisWahl({ stand, sichern, t }: { stand: Einstellungen; sic
 function PlattformWahl({ meta, stand, sichern, t }: { meta: DataMeta; stand: Einstellungen; sichern: Sichern; t: Translate }) {
   return (
     <div>
-      <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
+      <span className="text-sm font-medium text-ak-text">
         {t('news.platforms')}
       </span>
       <div className="mt-1.5">
@@ -167,10 +167,10 @@ export function AboEinstellungen({ meta, onWechseln, abmeldeState, setAbmeldeSta
       <SectionTitle>{t('news.yourSubscription')}</SectionTitle>
       {fehler && <p className="mb-2 text-sm text-ak-fehler-text">{fehler}</p>}
       {laedt ? (
-        <p className="text-sm text-slate-400">{t('news.loadingPrefs')}</p>
+        <p className="text-sm text-ak-leise">{t('news.loadingPrefs')}</p>
       ) : !stand ? null : (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-ak-leise">
             {t('news.connectedAs', { mail: stand.email })}
           </p>
 
@@ -179,16 +179,16 @@ export function AboEinstellungen({ meta, onWechseln, abmeldeState, setAbmeldeSta
 
           {speichert === 'ok' && <p className="text-sm text-ak-gut-text">{t('news.prefsSaved')}</p>}
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-3 dark:border-white/10">
+          <div className="flex flex-wrap items-center gap-3 border-t border-ak-linie pt-3">
             <button
               type="button"
               onClick={onWechseln}
-              className="cursor-pointer text-sm text-sky-700 dark:text-sky-300 underline hover:text-ak-text"
+              className="cursor-pointer text-sm text-ak-link underline hover:text-ak-text"
             >
               {t('news.changeAddress')}
             </button>
           </div>
-          <div className="border-t border-slate-200 pt-3 dark:border-white/10">
+          <div className="border-t border-ak-linie pt-3">
             <AboBeenden state={abmeldeState} setState={setAbmeldeState} />
           </div>
         </div>

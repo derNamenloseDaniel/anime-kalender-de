@@ -14,8 +14,12 @@
  *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE
  */
 import { entscheide } from './abnahme-freigabe.mjs'
+import { ZUG } from './zug-aktiv.mjs'
+import { AUSNAHME_LABEL } from './zug-tor.mjs'
 
 export const PFLICHT_CHECK = 'PR-Prüfkette'
+/** Steht hier, nicht im Läufer: `liegegut-nachpruefung` liest es, und der Läufer lädt über `pr-nachrechnen` → `zug.mjs` → `liegegut` sich sonst selbst (Exit 13). */
+export const NACHPRUEFUNG_LABEL = 'nachpruefung-offen'
 const WORKFLOW_ORDNER = '.github/workflows/'
 /** Das CI-Urteil schreibt `github-actions[bot]` (REST-Name, gemessen 01.11.2026 an PR 2639; `gh pr view` zeigt ihn ohne `[bot]`); ein gleich lautender Kommentar anderer Nutzer zählt nie. */
 export const PRUEFER_LOGIN = 'github-actions[bot]'
@@ -85,13 +89,28 @@ export function ketteStand(rollup) {
   return { gruen: true, grund: 'Kette grün' }
 }
 
+/**
+ * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug` und Ausnahmen auf main (Label `ausnahme`);
+ * die Fahrt selbst (`zug-fahrt` auf main) mergt `zug-fahrt.yml`. Schalter aus: null (wie vorher). null = Basis in Ordnung.
+ */
+export function basisGrund(pr) {
+  if (pr.zugAktiv !== true) return null
+  if (pr.basis === ZUG) return null
+  if (pr.basis === 'main' && (pr.labels ?? []).includes(AUSNAHME_LABEL)) return null
+  return `Basis ${pr.basis || 'leer'}: bei gelegtem Sammelzug nur ${ZUG} oder main mit Label ${AUSNAHME_LABEL}`
+}
+
 /** Abweisungen, die schon die Liste der offenen PRs zeigt (ohne weitere Abrufe); null = weiterlesen. */
 export function vorabGrund(pr) {
   if (!pr.offen) return 'nicht offen'
   if (pr.entwurf) return 'Entwurf'
   if (pr.zweig.startsWith('daten/')) return 'Daten-PR (Sache des Sammlers)'
   if (!(pr.geaenderteDateien > 0)) return 'leer (Inhalt schon auf main?)'
-  if (pr.reviewDecision !== 'APPROVED') return `Review-Stand ${pr.reviewDecision || 'leer'}, nicht APPROVED`
+  const basis = basisGrund(pr)
+  if (basis !== null) return basis
+  // `zug` hat kein Ruleset (gemessen 01.12.2026: main-pruefweg gilt nur für den Standardzweig), dort gibt es kein APPROVED; die Freigabe kommt vom Prüfer-Urteil
+  const ohneReview = pr.zugAktiv === true && pr.basis === ZUG
+  if (pr.reviewDecision !== 'APPROVED' && !ohneReview) return `Review-Stand ${pr.reviewDecision || 'leer'}, nicht APPROVED`
   if (pr.mergeStateStatus !== 'CLEAN' && pr.mergeStateStatus !== 'UNKNOWN') return `Mergestatus ${pr.mergeStateStatus}, nicht CLEAN`
   return null
 }

@@ -60,8 +60,8 @@ function zaehleVorkommen(teiljobs, vorCommit) {
 const SAMMEL_ZEILEN = 'node tools/kette-urteil.mjs'
 const CHECKOUT = { uses: 'actions/checkout@v4' }
 const SAMMEL_ENV = { NEEDS: '${{ toJSON(needs) }}', GH_TOKEN: '${{ github.token }}' }
-/** `actions: write` nur für `force-cancel` (API) im Urteilsskript (nichts sonst am Sammeljob). */
-const SAMMEL_RECHTE = { contents: 'read', actions: 'write' }
+/** `actions: write` nur für `force-cancel` (API) im Urteilsskript, `pull-requests: read` für die Labels des Ausnahme-Tors (nichts sonst am Sammeljob). */
+const SAMMEL_RECHTE = { contents: 'read', actions: 'write', 'pull-requests': 'read' }
 const WORKFLOW_SCHLUESSEL = ['name', 'on', 'permissions', 'env', 'concurrency', 'jobs']
 const JOB_SCHLUESSEL = ['name', 'if', 'runs-on', 'timeout-minutes', 'steps']
 const SAMMEL_JOB_SCHLUESSEL = [...JOB_SCHLUESSEL, 'needs', 'permissions']
@@ -120,7 +120,7 @@ function pruefeSammler(jobs, sammlerId) {
   if (sammler.if !== erwartetIf) {
     fehler.push(`Sammeljob: if ist nicht textgleich "${erwartetIf}" (always() ist Pflicht, sonst überspringt ihn ein roter Teiljob = bestanden)`)
   }
-  if (JSON.stringify(sammler.permissions) !== JSON.stringify(SAMMEL_RECHTE)) fehler.push('Sammeljob: permissions sind nicht exakt contents: read, actions: write')
+  if (JSON.stringify(sammler.permissions) !== JSON.stringify(SAMMEL_RECHTE)) fehler.push('Sammeljob: permissions sind nicht exakt contents: read, actions: write, pull-requests: read')
   fehler.push(...pruefeJobForm('Sammeljob', sammler, SAMMEL_JOB_SCHLUESSEL), ...pruefeSammlerSchritte(sammler))
   return fehler
 }

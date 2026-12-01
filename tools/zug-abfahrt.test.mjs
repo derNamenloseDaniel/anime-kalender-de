@@ -1,0 +1,363 @@
+/**
+ * Tests für tools/zug-abfahrt.mjs und die Abfahrt in tools/zug-fahrt.mjs (Tagesgrenze, Bot-Stand nachholen, Nachzug, `urteil --auto`):
+ * echtes git in Wegwerf-Repos unter os.tmpdir, gh als Attrappe. Erwartete Werte stehen fest hier. Aufruf: node tools/zug-abfahrt.test.mjs
+ */
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, nachzug } from './zug-abfahrt.mjs'
+import { gitIn, main, start, urteil } from './zug-fahrt.mjs'
+
+const fehler = []
+const pruefe = (name, ok, info) => {
+  if (ok) return console.log(`  ✓ ${name}`)
+  fehler.push(name)
+  console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
+}
+const wurzel = mkdtempSync(path.join(os.tmpdir(), 'zug-abfahrt-test-'))
+let zaehler = 0
+const BOT = 'anime-kalender-daten[bot]'
+
+/** origin (bare) mit main, Klon; Zug mit Unter-PR #101; `schreibe(datei, inhalt, text, autor)` committet als `autor`. */
+function welt() {
+  const ordner = path.join(wurzel, `w${++zaehler}`)
+  mkdirSync(ordner)
+  const origin = path.join(ordner, 'origin.git')
+  const klon = path.join(ordner, 'klon')
+  gitIn(ordner)(['init', '-q', '--bare', '-b', 'main', origin])
+  gitIn(ordner)(['clone', '-q', origin, klon])
+  const git = gitIn(klon)
+  git(['symbolic-ref', 'HEAD', 'refs/heads/main'])
+  for (const [k, v] of [['user.name', 'anime-kalender-zug'], ['user.email', 'zug@example.invalid'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']]) git(['config', k, v])
+  const schreibe = (datei, inhalt, text, autor = 'Mensch') => {
+    mkdirSync(path.dirname(path.join(klon, datei)), { recursive: true })
+    writeFileSync(path.join(klon, datei), inhalt)
+    git(['add', datei])
+    git(['commit', '-q', `--author=${autor} <a@example.invalid>`, '-m', text])
+  }
+  schreibe('start.txt', 'a\n', 'Anfang')
+  git(['push', '-q', 'origin', 'HEAD:refs/heads/main'])
+  git(['checkout', '-q', '-b', 'zug'])
+  schreibe('web/src/x.ts', 'x\n', 'feat(a): Unter-PR (#101)')
+  git(['push', '-q', 'origin', 'zug'])
+  git(['checkout', '-q', 'main'])
+  const gitOrigin = gitIn(origin)
+  const ref = (r) => gitOrigin(['rev-parse', r]).trim()
+  /** Commit direkt auf origin/main (wie ein Bot): Klon auf main holen, schreiben, pushen. */
+  const aufMain = (datei, inhalt, text, autor = BOT) => {
+    git(['fetch', '-q', 'origin', 'main'])
+    git(['checkout', '-q', '-B', 'main', 'origin/main'])
+    schreibe(datei, inhalt, text, autor)
+    git(['push', '-q', 'origin', 'main'])
+  }
+  return { git, schreibe, gitOrigin, ref, aufMain, ordner }
+}
+/** Welt mit gestarteter Fahrt; `kopf` ist der Kopf von zug-fahrt. */
+function weltMitFahrt() {
+  const w = welt()
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  return { w, kopf: w.ref('refs/heads/zug-fahrt') }
+}
+/** Herkunft (tools/zug-herkunft.mjs): jeder Zug-Commit ist der Merge von PR #500 auf zug, Kette grün, Prüfer ok; Form wie in tools/zug-fahrt.test.mjs. */
+const HERKUNFT_KOPF = 'c'.repeat(40)
+function herkunftAntwort(a) {
+  const pulls = a[0] === 'api' && /^repos\/\{owner\}\/\{repo\}\/commits\/([0-9a-f]{40})\/pulls$/.exec(a[1])
+  if (pulls) return JSON.stringify([{ number: 500, merge_commit_sha: pulls[1], merged_at: '2026-12-01T09:40:00Z', base: { ref: 'zug' } }])
+  if (a[0] === 'api' && a[1] === `repos/{owner}/{repo}/commits/${HERKUNFT_KOPF}`) return '2026-12-01T09:00:00Z\n'
+  if (a[0] === 'pr' && a[1] === 'view' && a[2] === '500') {
+    const rollup = [{ name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: '2026-12-01T09:20:00Z' }]
+    const comments = [{ author: { login: 'github-actions' }, createdAt: '2026-12-01T09:30:00Z', body: `**Prüfer-Review** für ${HERKUNFT_KOPF.slice(0, 9)} - Urteil: **ok**` }]
+    return JSON.stringify({ number: 500, isDraft: false, headRefOid: HERKUNFT_KOPF, statusCheckRollup: rollup, comments })
+  }
+  return null
+}
+function ghAttrappe({ kopf = 'x', conclusion = 'success', pr = 7 } = {}) {
+  const schreib = []
+  const gh = (a) => {
+    const herkunft = herkunftAntwort(a)
+    if (herkunft !== null) return herkunft
+    if (a[0] === 'pr' && a[1] === 'list') return JSON.stringify(a.includes('zug-fahrt') && pr !== null ? [{ number: pr }] : [])
+    if (a[0] === 'run' && a[1] === 'view' && a.includes('--log-failed')) return ''
+    if (a[0] === 'run' && a[1] === 'view') return JSON.stringify({ databaseId: 9, workflowName: 'PR-Prüfkette', headBranch: 'zug-fahrt', headSha: kopf, status: 'completed', conclusion })
+    if (a[0] === 'run' && a[1] === 'list') return '[]'
+    if (['create', 'comment', 'close', 'run'].includes(a[1])) {
+      schreib.push(a.slice(0, 4).join(' '))
+      return ''
+    }
+    throw new Error(`gh-Attrappe kennt nicht: ${a.join(' ')}`)
+  }
+  return { gh, schreib }
+}
+const mitPushes = (w, pushes, vorPush = () => {}) => (a) => {
+  if (a[0] === 'push') {
+    vorPush(a)
+    pushes.push(a.join(' '))
+  }
+  return w.git(a)
+}
+delete process.env.GITHUB_STEP_SUMMARY
+
+console.log('Bot-Pfade und fremde Commits')
+for (const [datei, soll] of [['public/data/titles.json', true], ['public/og/a.png', true], ['data/sammler-x.json', true], ['data/curated/a.yaml', false], ['daniel-zum-abarbeiten/stand.md', true], ['extension/offene-titel.js', true], ['extension/manifest.json', true], ['extension/amazon.js', false], ['tools/umfang-grenzen.json', false], ['web/src/x.ts', false], ['datax/a', false]]) {
+  pruefe(`${datei} → ${soll}`, istBotPfad(datei) === soll)
+}
+{
+  const log = `\x01${'a'.repeat(40)}\t${BOT}\npublic/data/a.json\ndata/b.json\n\n\x01${'b'.repeat(40)}\tgithub-actions[bot]\ntools/umfang-grenzen.json\n\n\x01${'c'.repeat(40)}\tDaniel\npublic/data/a.json\n\n\x01${'d'.repeat(40)}\tanime-kalender-bot\n`
+  const f = fremdeCommits(log)
+  pruefe('Bot auf Bot-Pfaden zählt nicht, Bot auf tools/ und Mensch auf Daten zählen; Merge ohne Dateien vom Bot zählt nicht', JSON.stringify(f) === JSON.stringify([{ sha: 'b'.repeat(40), grund: 'Pfad tools/umfang-grenzen.json' }, { sha: 'c'.repeat(40), grund: 'Autor Daniel' }]), f)
+  pruefe('leeres Log → keine fremden', fremdeCommits('').length === 0)
+}
+
+console.log('Tagesgrenze: Zählung auf origin/main seit Berliner Mitternacht')
+{
+  const aufrufe = []
+  const git = (a) => {
+    aufrufe.push(a)
+    return ["Merge branch 'main' into zug", 'Nachzug: main in den Zug', "Merge branch 'main' into zug (alt)", "Merge branch 'main' into zug", ''].join('\n')
+  }
+  const n = fahrtenHeute(git, new Date('2026-12-01T23:30:00Z'))
+  pruefe('nur der exakte Fahrt-Betreff zählt (2)', n === 2, n)
+  pruefe('Winter: Berliner Tag 02.12. beginnt 01.12. 23:00 UTC, gezählt auf origin/main mit Kennung des Zugs', JSON.stringify(aufrufe[0]) === JSON.stringify(['log', 'origin/main', '--since=2026-12-02T00:00:00+01:00', '--committer=anime-kalender-zug', '--format=%s']), aufrufe[0])
+}
+const startMitZaehler = (w, anzahl) => {
+  const zeilen = []
+  const { gh, schreib } = ghAttrappe({ pr: null })
+  const git = (a) => (a[0] === 'log' && a.some((x) => x.startsWith('--committer=')) ? Array(anzahl).fill("Merge branch 'main' into zug").join('\n') : w.git(a))
+  const exit = start({ gh, git, melde: (z) => zeilen.push(z), trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  return { exit, zeilen, schreib }
+}
+{
+  const w = welt()
+  const r = startMitZaehler(w, 12)
+  pruefe('12 Fahrten heute → keine 13., nichts gepusht, kein PR', r.exit === 0 && r.schreib.length === 0 && r.zeilen.includes('Fahrten heute (Berliner Tag): 12 von 12') && /Tagesgrenze erreicht/.test(r.zeilen.at(-1)), r)
+  let zugFahrt = ''
+  try {
+    zugFahrt = w.ref('refs/heads/zug-fahrt')
+  } catch {
+    zugFahrt = 'fehlt'
+  }
+  pruefe('12 Fahrten: zug-fahrt nicht angelegt', zugFahrt === 'fehlt', zugFahrt)
+  const r11 = startMitZaehler(welt(), 11)
+  pruefe('11 Fahrten heute → Fahrt 12 startet (PR angelegt)', r11.exit === 0 && r11.schreib.some((s) => s.startsWith('pr create')) && r11.zeilen.includes('Fahrten heute (Berliner Tag): 11 von 12'), r11)
+  pruefe('start nennt die Ausnahmen des Tages direkt nach den Fahrten', r11.zeilen[r11.zeilen.indexOf('Fahrten heute (Berliner Tag): 11 von 12') + 1] === 'Ausnahmen heute (Berliner Tag): 0', r11.zeilen)
+}
+console.log('Ausnahmen am Zug vorbei: Zählung je Berliner Tag')
+{
+  const aufrufe = []
+  const gh = (a) => {
+    aufrufe.push(a)
+    return JSON.stringify([{ number: 900031 }, { number: 900032 }])
+  }
+  const z = ausnahmenZeile(gh, new Date('2026-12-01T23:30:00Z'), 'ausnahme')
+  pruefe('zwei Ausnahmen → Zahl und Nummern', z === 'Ausnahmen heute (Berliner Tag): 2 (#900031, #900032)', z)
+  pruefe('Abfrage: gemergt auf main mit Label, seit Berliner Mitternacht (Winter: 02.12. ab 01.12. 23:00 UTC)', JSON.stringify(aufrufe[0]) === JSON.stringify(['pr', 'list', '--base', 'main', '--state', 'merged', '--label', 'ausnahme', '--search', 'merged:>=2026-12-02T00:00:00+01:00', '--limit', '100', '--json', 'number']), aufrufe[0])
+  pruefe('keine Ausnahme → 0 ohne Klammer', ausnahmenZeile(() => '[]', new Date('2026-12-01T10:00:00Z'), 'ausnahme') === 'Ausnahmen heute (Berliner Tag): 0')
+  const fehlerZeile = ausnahmenZeile(() => {
+    throw Object.assign(new Error('x'), { stderr: 'HTTP 502: Bad Gateway\nmehr' })
+  }, new Date('2026-12-01T10:00:00Z'), 'ausnahme')
+  pruefe('Lesefehler → Zeile mit erster Fehlerzeile, kein Abbruch', fehlerZeile === 'Ausnahmen heute (Berliner Tag): nicht lesbar: HTTP 502: Bad Gateway', fehlerZeile)
+  pruefe('kaputte Antwort → nicht lesbar', ausnahmenZeile(() => 'kein json', new Date('2026-12-01T10:00:00Z'), 'ausnahme').startsWith('Ausnahmen heute (Berliner Tag): nicht lesbar: '))
+}
+{
+  const w = welt()
+  w.git(['fetch', '-q', 'origin', 'zug'])
+  w.git(['push', '-q', 'origin', 'origin/zug:refs/heads/main'])
+  w.git(['checkout', '-q', 'zug'])
+  w.schreibe('web/src/y.ts', 'y\n', 'feat(c): Unter-PR (#103)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', 'main'])
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  const eltern = w.gitOrigin(['rev-list', '--parents', '-n', '1', kopf]).trim().split(' ').slice(1)
+  pruefe('main steckt schon im Zug → trotzdem Merge-Commit als Marke: Betreff, Eltern Zug und main, Baum des Zugs', w.gitOrigin(['log', '-1', '--format=%s', kopf]).trim() === "Merge branch 'main' into zug" && eltern[0] === w.ref('refs/heads/zug') && eltern[1] === w.ref('refs/heads/main') && w.ref(`${kopf}^{tree}`) === w.ref('refs/heads/zug^{tree}'), eltern)
+}
+
+console.log('Bot-Stand nachholen (main lief während der Kette weiter)')
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('public/data/a.json', '1\n', 'chore(data): Bestand')
+  w.aufMain('data/b.json', '1\n', 'chore(data): Sammler', 'github-actions[bot]')
+  const pushes = []
+  const r = holeBotStand(mitPushes(w, pushes), kopf)
+  const neu = w.ref('refs/heads/main')
+  const eltern = w.gitOrigin(['rev-list', '--parents', '-n', '1', neu]).trim().split(' ').slice(1)
+  pruefe('nur Bots auf Bot-Pfaden → geholt, main = Merge mit erstem Elternteil geprüfter Kopf', r.art === 'geholt' && r.kopf === neu && eltern[0] === kopf && eltern.length === 2, { r, eltern })
+  pruefe('Merge-Betreff fest', w.gitOrigin(['log', '-1', '--format=%s', neu]).trim() === 'Merge: geprüfter Zug-Kopf plus Bot-Stand von main')
+  pruefe('genau ein Push nach main, ohne --force', JSON.stringify(pushes) === JSON.stringify([`push origin ${neu}:refs/heads/main`]), pushes)
+}
+for (const [name, datei, autor] of [['Mensch auf Bot-Pfad', 'public/data/a.json', 'Daniel'], ['Bot auf tools/', 'tools/umfang-grenzen.json', BOT], ['Bot auf data/curated/', 'data/curated/a.yaml', BOT]]) {
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain(datei, '1\n', 'fremd', autor)
+  const vorher = w.ref('refs/heads/main')
+  const pushes = []
+  const r = holeBotStand(mitPushes(w, pushes), kopf)
+  pruefe(`${name} → nein mit Grund, kein Push, main unverändert`, r.art === 'nein' && /fremde Commits auf main/.test(r.grund) && pushes.length === 0 && w.ref('refs/heads/main') === vorher, r)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('public/data/a.json', '1\n', 'Bot')
+  w.aufMain('public/data/b.json', '1\n', 'Mensch zwischen zwei Bots', 'Daniel')
+  w.aufMain('public/data/c.json', '1\n', 'Bot')
+  const r = holeBotStand(w.git, kopf)
+  pruefe('fremder Commit mitten in der Reihe (nicht nur der neueste) → nein', r.art === 'nein' && /Autor Daniel/.test(r.grund), r)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('web/src/x.ts', 'bot\n', 'Bot ändert dieselbe Datei', BOT)
+  const vorher = w.ref('refs/heads/main')
+  const r = holeBotStand(w.git, kopf)
+  pruefe('Bot-Commit außerhalb der Bot-Pfade wird nie gemergt (Pfad vor Konflikt)', r.art === 'nein' && /Pfad web\/src\/x\.ts/.test(r.grund) && w.ref('refs/heads/main') === vorher, r)
+}
+{
+  const { w } = weltMitFahrt()
+  w.git(['checkout', '-q', 'zug'])
+  w.schreibe('public/data/k.json', 'zug\n', 'feat: Zug schreibt Datendatei (#104)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.aufMain('public/data/k.json', 'bot\n', 'Bot schreibt dieselbe Datei')
+  const kopf2 = w.ref('refs/heads/zug')
+  const vorher = w.ref('refs/heads/main')
+  const r = holeBotStand(w.git, kopf2)
+  pruefe('Konflikt mit dem Bot-Stand → nein, Merge abgebrochen, main unverändert', r.art === 'nein' && /Konflikt mit dem Bot-Stand in: public\/data\/k\.json/.test(r.grund) && w.ref('refs/heads/main') === vorher && w.git(['status', '--porcelain']).trim() === '', r)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('public/data/a.json', '1\n', 'Bot 1')
+  // Rennen: zwischen Merge und Push kommt aus einem zweiten Klon ein weiterer Bot-Commit; der erste Push wird abgelehnt, der zweite Versuch holt beide.
+  let rennen = true
+  const pushes = []
+  const git = mitPushes(w, pushes, () => {
+    if (!rennen) return
+    rennen = false
+    gitIn(w.ordner)(['clone', '-q', 'origin.git', 'neben'])
+    const neben = path.join(w.ordner, 'neben')
+    mkdirSync(path.join(neben, 'public', 'data'), { recursive: true })
+    writeFileSync(path.join(neben, 'public', 'data', 'z.json'), '1\n')
+    const n = gitIn(neben)
+    n(['add', 'public/data/z.json'])
+    n(['-c', 'user.name=x', '-c', 'user.email=x@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-q', `--author=${BOT} <a@example.invalid>`, '-m', 'Bot 2'])
+    n(['push', '-q', 'origin', 'main'])
+  })
+  const r = holeBotStand(git, kopf)
+  const neu = w.ref('refs/heads/main')
+  pruefe('Push abgelehnt (main lief weiter) → zweiter Versuch holt beide Bot-Commits', r.art === 'geholt' && pushes.length === 2 && w.gitOrigin(['log', '--format=%s', neu]).includes('Bot 2') && w.gitOrigin(['rev-parse', `${neu}^1`]).trim() === kopf, { r, pushes })
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('public/data/a.json', '1\n', 'Bot 1')
+  const vorher = w.ref('refs/heads/main')
+  const pushes = []
+  const git = (a) => {
+    if (a[0] === 'push') {
+      pushes.push(a.join(' '))
+      throw Object.assign(new Error('Command failed'), { stderr: '! [rejected] main (fetch first)\n' })
+    }
+    return w.git(a)
+  }
+  const r = holeBotStand(git, kopf)
+  pruefe('Push zweimal abgelehnt → nein mit stderr-Grund, main unverändert, genau zwei Versuche', r.art === 'nein' && /zweimal/.test(r.grund) && /\[rejected\]/.test(r.grund) && pushes.length === 2 && w.ref('refs/heads/main') === vorher, { r, pushes })
+}
+
+console.log('Nachzug: main in den Zug')
+{
+  const { w, kopf } = weltMitFahrt()
+  w.gitOrigin(['update-ref', 'refs/heads/main', kopf])
+  const r = nachzug(w.git)
+  pruefe('Zug ohne Neues → Fast-Forward, zug = main', !r.alarm && w.ref('refs/heads/zug') === kopf && /gleich main/.test(r.zeile), r)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.gitOrigin(['update-ref', 'refs/heads/main', kopf])
+  w.git(['fetch', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', '-B', 'zug', 'origin/zug'])
+  w.schreibe('web/src/z.ts', 'z\n', 'feat(d): eingestiegen nach dem Start (#105)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  const zugVorher = w.ref('refs/heads/zug')
+  const r = nachzug(w.git)
+  const zug = w.ref('refs/heads/zug')
+  pruefe('Unter-PR nach dem Start → Merge „Nachzug“, erster Elternteil alter Zug, main enthalten, Unter-PR bleibt', !r.alarm && w.ref(`${zug}^1`) === zugVorher && w.ref(`${zug}^2`) === kopf && w.gitOrigin(['log', '-1', '--format=%s', zug]).trim() === 'Nachzug: main in den Zug' && /hineingemergt/.test(r.zeile), r)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.gitOrigin(['update-ref', 'refs/heads/main', kopf])
+  const vorher = w.ref('refs/heads/zug')
+  const git = (a) => {
+    if (a[0] === 'push') throw Object.assign(new Error('x'), { stderr: 'remote: protected branch\n' })
+    return w.git(a)
+  }
+  const r = nachzug(git)
+  pruefe('Push auf zug zweimal abgelehnt → ALARM-Zeile, zug unverändert', r.alarm && /^ALARM Nachzug: Push auf zug zweimal abgelehnt \(remote: protected branch\)/.test(r.zeile) && w.ref('refs/heads/zug') === vorher, r)
+}
+{
+  const w = welt()
+  w.aufMain('web/src/x.ts', 'main\n', 'Ausnahme auf main ändert dieselbe Datei', 'Daniel')
+  const r = nachzug(w.git)
+  pruefe('Konflikt beim Nachzug → ALARM-Zeile, Merge abgebrochen', r.alarm && /^ALARM Nachzug: Konflikt/.test(r.zeile) && w.git(['status', '--porcelain']).trim() === '', r)
+}
+
+console.log('urteil --auto: der Schalter auf main entscheidet die Abfahrt')
+const schalterAn = (w) => w.aufMain('tools/zug-aktiv.json', '{ "aktiv": true }\n', 'Schalter an', 'Daniel')
+{
+  const w = welt()
+  schalterAn(w)
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  const { gh, schreib } = ghAttrappe({ kopf })
+  const zeilen = []
+  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git: w.git, melde: (z) => zeilen.push(z) })
+  pruefe('Schalter an, grün → main = Fahrt-Kopf, Bau und Deploy, Nachzug zug = main, Exit 0', exit === 0 && w.ref('refs/heads/main') === kopf && w.ref('refs/heads/zug') === kopf && schreib.includes('workflow run bestand-bauen.yml --ref') && schreib.includes('workflow run deploy.yml --ref') && zeilen.some((z) => /^Nachzug: zug steht auf/.test(z)), { zeilen, schreib })
+}
+{
+  const w = welt()
+  schalterAn(w)
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  w.aufMain('public/data/a.json', '1\n', 'Bot während der Kette')
+  const { gh, schreib } = ghAttrappe({ kopf })
+  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git: w.git, melde: () => {} })
+  const neu = w.ref('refs/heads/main')
+  pruefe('Schalter an, grün, Bot lief weiter → Bot-Merge auf main, Kommentar „geschoben“, Bau und Deploy', exit === 0 && w.ref(`${neu}^1`) === kopf && schreib.some((s) => s.startsWith('pr comment 7')) && schreib.includes('workflow run deploy.yml --ref'), schreib)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('tools/zug-aktiv.json', '{ "aktiv": false }\n', 'Schalter aus', 'Daniel')
+  const vorher = w.ref('refs/heads/main')
+  const { gh, schreib } = ghAttrappe({ kopf })
+  const zeilen = []
+  main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git: w.git, melde: (z) => zeilen.push(z) })
+  pruefe('Schalter aus, grün → nur Dry-Run: main unverändert, kein Bau, Kommentar steht', w.ref('refs/heads/main') === vorher && !schreib.some((s) => s.startsWith('workflow run')) && schreib.some((s) => s.startsWith('pr comment 7')) && zeilen[0] === 'Schalter tools/zug-aktiv.json auf main: aus, bei Grün nur Dry-Run', { zeilen, schreib })
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  w.aufMain('public/data/a.json', '1\n', 'Bot während der Kette')
+  const vorher = w.ref('refs/heads/main')
+  const { gh, schreib } = ghAttrappe({ kopf })
+  main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git: w.git, melde: () => {} })
+  pruefe('Schalter aus (Datei fehlt), grün, Bot lief weiter → kein Bot-Merge, main unverändert, kein Bau', w.ref('refs/heads/main') === vorher && !schreib.some((s) => s.startsWith('workflow run')), schreib)
+}
+{
+  const w = welt()
+  schalterAn(w)
+  start({ gh: ghAttrappe().gh, git: w.git, melde: () => {}, trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const kopf = w.ref('refs/heads/zug-fahrt')
+  const { gh, schreib } = ghAttrappe({ kopf })
+  const zeilen = []
+  const git = (a) => {
+    if (a[0] === 'push' && a.at(-1).endsWith(':refs/heads/zug')) throw Object.assign(new Error('x'), { stderr: 'remote: zug geschützt\n' })
+    return w.git(a)
+  }
+  const exit = main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git, melde: (z) => zeilen.push(z) })
+  pruefe('Schalter an, grün, Nachzug abgelehnt → main geschoben, Bau und Deploy gestartet, ALARM-Zeile, Exit 1', exit === 1 && w.ref('refs/heads/main') === kopf && schreib.includes('workflow run deploy.yml --ref') && zeilen.some((z) => /^ALARM Nachzug: Push auf zug zweimal abgelehnt \(remote: zug geschützt\)/.test(z)), { exit, zeilen })
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const { gh, schreib } = ghAttrappe({ kopf, conclusion: 'failure' })
+  main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '9', '--auto'], { gh, git: w.git, melde: () => {} })
+  pruefe('Schalter aus, rot → Probe main allein startet trotzdem (das Urteil wird nicht trocken)', schreib.some((s) => s === 'pr create --base main') && w.gitOrigin(['rev-parse', '--verify', '-q', 'refs/heads/zug-probe']).trim() !== '', schreib)
+}
+
+rmSync(wurzel, { recursive: true, force: true })
+if (fehler.length > 0) {
+  console.error(`zug-abfahrt.test: ${fehler.length} Fehler`)
+  process.exit(1)
+}
+console.log('zug-abfahrt.test: alle Fälle grün')

@@ -27,7 +27,7 @@ fall('nur diese Auslöser: workflow_run der Prüfkette auf zug-fahrt/zug-probe u
   assert.deepEqual(Object.keys(an).sort(), ['workflow_dispatch', 'workflow_run'])
   assert.deepEqual(an.workflow_run, { workflows: ['PR-Prüfkette'], types: ['completed'], branches: ['zug-fahrt', 'zug-probe'] })
   assert.deepEqual(an.workflow_dispatch.inputs.modus.options, ['start', 'bau-deploy', 'urteil'])
-  assert.equal(an.workflow_dispatch.inputs.trocken.default, true, 'Standard von Hand ist trocken')
+  assert.deepEqual(an.workflow_dispatch.inputs.trocken, { description: an.workflow_dispatch.inputs.trocken.description, type: 'choice', options: ['auto', 'ja', 'nein'], default: 'auto' }, 'Wecker-Start ohne Eingaben = auto')
   assert.equal(an.workflow_dispatch.inputs.schieben.default, false, 'Schieben ist standardmäßig aus')
   assert.equal(an.workflow_dispatch.inputs.schieben.type, 'boolean')
   assert.deepEqual(Object.keys(an.workflow_dispatch.inputs).sort(), ['lauf', 'modus', 'schieben', 'trocken'])
@@ -37,7 +37,8 @@ fall('ein Job, kein Lauf bricht einen anderen ab, Frist unter 10 Minuten, Rechte
   assert.deepEqual(doc.concurrency, { group: 'zug-fahrt', 'cancel-in-progress': false })
   assert.ok(job['timeout-minutes'] <= 10)
   assert.deepEqual(doc.permissions, { contents: 'read' })
-  assert.deepEqual(job.permissions, { contents: 'read', 'pull-requests': 'write', actions: 'write' })
+  // checks/statuses: die Herkunftsprüfung liest die Kette jedes Unter-PR (statusCheckRollup, tools/zug-herkunft.mjs)
+  assert.deepEqual(job.permissions, { contents: 'read', 'pull-requests': 'write', actions: 'write', checks: 'read', statuses: 'read' })
 })
 fall('Schritte in fester Reihenfolge; das App-Token sieht nur der Checkout (fetch-depth gibt es dort nicht: Verlauf holt der nächste Schritt)', () => {
   assert.deepEqual(schritte.map((s) => s.name ?? s.uses), ['App-Token holen', 'actions/checkout@v4', 'Verlauf holen und Kennung setzen', 'Fahrt'])
@@ -83,21 +84,27 @@ const aufrufe = (env) => {
   assert.equal(r.status, 0, r.stderr)
   return r.stdout.trim().split('\n')
 }
-assert.equal(run.split('node tools/zug-fahrt.mjs').length - 1, 4, 'vier Aufrufe: urteil (Kette), urteil (Hand), trocken, echt')
+assert.equal(run.split('node tools/zug-fahrt.mjs').length - 1, 5, 'fünf Aufrufe: urteil (Kette), urteil (Hand), echt, start --auto, trocken')
 assert.equal(run.split('--schieben').length - 1, 1, '--schieben steht genau einmal, im Hand-Urteil')
-const VOR = { EREIGNIS: 'workflow_dispatch', MODUS: 'start', TROCKEN: 'true', SCHIEBEN: 'false', KETTENLAUF: '', ZWEIG: '', LAUF: '' }
+// Wecker-Start: der Dispatch trägt keine Eingaben, GitHub füllt die Vorgaben ein (modus start, trocken auto, schieben false).
+const VOR = { EREIGNIS: 'workflow_dispatch', MODUS: 'start', TROCKEN: 'auto', SCHIEBEN: 'false', KETTENLAUF: '', ZWEIG: '', LAUF: '' }
 const SCHRITT = [
-  ['workflow_run → urteil mit Zweig und Lauf', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: '', ZWEIG: 'zug-probe', LAUF: '123' }, ['ZUG urteil --zweig zug-probe --lauf 123']],
-  ['workflow_run schiebt nie, auch wenn SCHIEBEN gesetzt wäre', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: 'false', SCHIEBEN: 'true', ZWEIG: 'zug-fahrt', LAUF: '55' }, ['ZUG urteil --zweig zug-fahrt --lauf 55']],
-  ['Hand, urteil, Standard (trocken, nicht schieben)', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken']],
+  ['workflow_run → urteil mit Zweig, Lauf und --auto (der Schalter auf main entscheidet das Schieben)', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: '', ZWEIG: 'zug-probe', LAUF: '123' }, ['ZUG urteil --zweig zug-probe --lauf 123 --auto']],
+  ['workflow_run schiebt nie von Hand, auch wenn SCHIEBEN gesetzt wäre', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: 'nein', SCHIEBEN: 'true', ZWEIG: 'zug-fahrt', LAUF: '55' }, ['ZUG urteil --zweig zug-fahrt --lauf 55 --auto']],
+  ['Hand, urteil, Standard auto → trocken, nicht schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken']],
+  ['Hand, urteil, trocken ja', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'ja' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken']],
   ['Hand, urteil, trocken und schieben → bleibt trocken, --schieben wird weitergereicht (der Dry-Run entscheidet im Werkzeug)', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', SCHIEBEN: 'true' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken --schieben']],
-  ['Hand, urteil, nicht trocken, nicht schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'false' }, ['ZUG urteil --zweig zug-fahrt --lauf 77']],
-  ['Hand, urteil, nicht trocken, schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'false', SCHIEBEN: 'true' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --schieben']],
-  ['Hand, start mit gesetztem SCHIEBEN: kein --schieben', { ...VOR, TROCKEN: 'false', SCHIEBEN: 'true' }, ['ZUG start']],
-  ['Hand, start, trocken', VOR, ['ZUG start --trocken']],
-  ['Hand, start, echt', { ...VOR, TROCKEN: 'false' }, ['ZUG start']],
-  ['Hand, bau-deploy, trocken', { ...VOR, MODUS: 'bau-deploy' }, ['ZUG bau-deploy --trocken']],
-  ['Hand, bau-deploy, echt', { ...VOR, MODUS: 'bau-deploy', TROCKEN: 'false' }, ['ZUG bau-deploy']],
+  ['Hand, urteil, nicht trocken, nicht schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'nein' }, ['ZUG urteil --zweig zug-fahrt --lauf 77']],
+  ['Hand, urteil, nicht trocken, schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'nein', SCHIEBEN: 'true' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --schieben']],
+  ['Hand, start mit gesetztem SCHIEBEN: kein --schieben', { ...VOR, TROCKEN: 'nein', SCHIEBEN: 'true' }, ['ZUG start']],
+  ['Wecker (keine Eingaben): start --auto', VOR, ['ZUG start --auto']],
+  ['Hand, start, trocken ja', { ...VOR, TROCKEN: 'ja' }, ['ZUG start --trocken']],
+  ['Hand, start, echt', { ...VOR, TROCKEN: 'nein' }, ['ZUG start']],
+  ['Hand, bau-deploy, auto → trocken (auto macht nur den Start scharf)', { ...VOR, MODUS: 'bau-deploy' }, ['ZUG bau-deploy --trocken']],
+  ['Hand, bau-deploy, trocken ja', { ...VOR, MODUS: 'bau-deploy', TROCKEN: 'ja' }, ['ZUG bau-deploy --trocken']],
+  ['Hand, bau-deploy, echt', { ...VOR, MODUS: 'bau-deploy', TROCKEN: 'nein' }, ['ZUG bau-deploy']],
+  ['alter Wert true (vor der Umstellung) → trocken', { ...VOR, TROCKEN: 'true' }, ['ZUG start --trocken']],
+  ['alter Wert false → trocken, nie still scharf', { ...VOR, TROCKEN: 'false' }, ['ZUG start --trocken']],
 ]
 for (const [name, env, soll] of SCHRITT) fall(name, () => assert.deepEqual(aufrufe(env), soll))
 
@@ -111,7 +118,7 @@ const kulisse = {
   },
   git: () => '', // ls-remote ohne Treffer: Zweig zug fehlt
 }
-for (const [name, args] of [['urteil', ['urteil', '--zweig', 'zug-probe', '--lauf', '123']], ['start --trocken', ['start', '--trocken']], ['start', ['start']], ['bau-deploy --trocken', ['bau-deploy', '--trocken']], ['urteil von Hand --trocken --schieben', ['urteil', '--zweig', 'zug-fahrt', '--lauf', '123', '--trocken', '--schieben']]]) {
+for (const [name, args] of [['urteil --auto (Kettenlauf)', ['urteil', '--zweig', 'zug-probe', '--lauf', '123', '--auto']], ['start --trocken', ['start', '--trocken']], ['start --auto', ['start', '--auto']], ['start', ['start']], ['bau-deploy --trocken', ['bau-deploy', '--trocken']], ['urteil von Hand --trocken --schieben', ['urteil', '--zweig', 'zug-fahrt', '--lauf', '123', '--trocken', '--schieben']]]) {
   fall(`main(${name}) → 0`, () => {
     const zeilen = []
     laufZweig = args[args.indexOf('--zweig') + 1] ?? ''

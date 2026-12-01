@@ -2432,6 +2432,10 @@
       "am": "2026-11-27",
       "vorschlaege": 1
     },
+    "1076785": {
+      "am": "2026-12-01",
+      "vorschlaege": 1
+    },
     "1076796": {
       "am": "2026-11-27",
       "vorschlaege": 1
@@ -2464,6 +2468,10 @@
     "1077157": {
       "am": "2026-11-28",
       "vorschlaege": 2
+    },
+    "1077218": {
+      "am": "2026-12-01",
+      "vorschlaege": 1
     },
     "1077236": {
       "am": "2026-11-29",
@@ -2585,8 +2593,16 @@
       "am": "2026-11-30",
       "vorschlaege": 9
     },
+    "1078449": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
     "1078501": {
       "am": "2026-11-30",
+      "vorschlaege": 0
+    },
+    "1078534": {
+      "am": "2026-12-01",
       "vorschlaege": 0
     },
     "1078568": {
@@ -2627,6 +2643,43 @@
     "1078814": {
       "am": "2026-11-30",
       "vorschlaege": 0
+    },
+    "1079303": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
+    "1079316": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
+    "1079335": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
+    "1079347": {
+      "am": "2026-12-01",
+      "vorschlaege": 2
+    },
+    "1079355": {
+      "am": "2026-12-01",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1079377": {
+      "am": "2026-12-01",
+      "vorschlaege": 1
+    },
+    "1079432": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
+    "1079433": {
+      "am": "2026-12-01",
+      "vorschlaege": 0
+    },
+    "1079509": {
+      "am": "2026-12-01",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -19951,6 +20004,159 @@
       "quelle": "https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/",
       "veroeffentlicht": "2026-11-30",
       "gelesenAm": "2026-11-30"
+    },
+    {
+      "titel": "Colorful Stage! The Movie",
+      "zitat": "»Colorful Stage! The Movie«, der erste Anime-Film zum virtuellen Idol Hatsune Miku, erschien hierzulande durch peppermint anime in einer Limited Edition auf Blu-ray.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1077218",
+      "artikel": "Neues Racing-Merchandise zu Hatsune Miku vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1077218/hatsune-miku-racing-merchandise/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Wandering Witch",
+      "zitat": "»Wandering Witch« steht bei Crunchyroll zur Verfügung und ist darüber hinaus durch AniMoon Publishing auf DVD und Blu-ray erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "AniMoon Publishing",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1076785",
+      "artikel": "Neue »Wandering Witch«-Figur zeigt Elaina im blauen Rock",
+      "quelle": "https://www.anime2you.de/news/1076785/wandering-witch-figur-elaina-im-blauen-rock-2/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel von »The Apothecary Diaries« läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1079347",
+      "artikel": "»The Apothecary Diaries« erhält kostenloses Smartphone-Spiel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1079347/apothecary-diaries-erhaelt-kostenloses-smartphone-spiel/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Ein erster Kinofilm, der auch hierzulande auf die große Leinwand gebracht wird, startet am 11. Dezember 2026 in Japan.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Das genannte Datum (11.12.2026) gilt für den Japan-Start; ein deutscher Kinotermin wird nicht genannt.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079347",
+      "artikel": "»The Apothecary Diaries« erhält kostenloses Smartphone-Spiel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1079347/apothecary-diaries-erhaelt-kostenloses-smartphone-spiel/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Mashle: Magic and Muscles",
+      "zitat": "Die ersten beiden Staffeln der Anime-Adaption von Hajime Koumotos Manga-Reihe sind bei Crunchyroll verfügbar. Die dritte Staffel startet am 9. Januar 2027 im japanischen Fernsehen und läuft beim Streaming-Dienst im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1079377",
+      "artikel": "Neuer Teaser zum »Mashle: Magic and Muscles«-Realfilm + Cast",
+      "quelle": "https://www.anime2you.de/news/1079377/mashle-magic-and-muscles-realfilm-teaser/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Suzume",
+      "zitat": "»Suzume« Laufzeit: 121 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079509",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort auf Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "One Punch Man",
+      "zitat": "»One Punch Man« – Staffel 1 und 2 Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079509",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort auf Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "veroeffentlicht": "2026-12-01",
+      "gelesenAm": "2026-12-01"
     }
   ]
 }

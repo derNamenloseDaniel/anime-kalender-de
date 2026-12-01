@@ -9,10 +9,13 @@
  * Lauf 40226531743) und ein von Hand abgebrochener Lauf wäre ein grüner Pflicht-Check. Darum bricht das Skript den eigenen Lauf
  * erzwungen ab (`force-cancel`; ein zweites gewöhnliches `gh run cancel` ließ den Schritt weiterlaufen, gemessen an PR 2053, Lauf
  * 40228130651); überlebt der Schritt das, bleibt es bei Exit 1.
+ * Grün läuft noch durch das Ausnahme-Tor des Sammelzugs (`tools/zug-tor.mjs`, 01.12.2026): liest GITHUB_BASE_REF, GITHUB_HEAD_REF
+ * und die Ereignisdatei GITHUB_EVENT_PATH (setzt Actions selbst), Schalter und Labels per gh.
  * Aufruf: NEEDS='<toJSON(needs)>' GITHUB_RUN_ID=<id> GITHUB_REPOSITORY=<owner/repo> GH_TOKEN=<token> node tools/kette-urteil.mjs
  */
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { torLauf } from './zug-tor.mjs'
 
 /** Job-Schlüssel in pr-pruefung.yml: Umfangsjob (liefert `nur_mod`) und Mod-Schnellweg (läuft nur bei `nur_mod == '1'`). */
 export const SCOPE_JOB = 'scope'
@@ -68,13 +71,16 @@ export function abbruchZiel(env) {
 /** Wartezeit auf den eigenen Abbruch; danach gilt der Schritt als rot. */
 export const ABBRUCH_FRIST_MS = 120_000
 
-/** Der ganze Ablauf mit eingespeisten Fremdzugriffen; Rückgabe ist der Exit-Code. */
-export async function kettenLauf(env, ausgabe, ausfuehren, warte) {
+/** Frist je gh-Abruf des Ausnahme-Tors. */
+export const TOR_ABRUF_MS = 30_000
+
+/** Der ganze Ablauf mit eingespeisten Fremdzugriffen; Rückgabe ist der Exit-Code. Grün geht noch durch das Ausnahme-Tor des Sammelzugs. */
+export async function kettenLauf(env, ausgabe, ausfuehren, warte, lesen) {
   const needs = JSON.parse(env.NEEDS ?? '{}')
   for (const [name, n] of Object.entries(needs)) ausgabe(`${name}: ${n.result}`)
   const urteil = kettenUrteil(needs)
   ausgabe(`kette-urteil: ${urteil}`)
-  if (urteil === 'gruen') return 0
+  if (urteil === 'gruen') return torLauf(env, ausgabe, lesen)
   if (urteil === 'rot') return 1
   return abgebrochenBeenden(abbruchZiel(env), ausfuehren, warte)
 }
@@ -82,5 +88,6 @@ export async function kettenLauf(env, ausgabe, ausfuehren, warte) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const ausfuehren = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit', windowsHide: true })
   const warte = () => new Promise((fertig) => setTimeout(fertig, ABBRUCH_FRIST_MS))
-  process.exit(await kettenLauf(process.env, console.log, ausfuehren, warte))
+  const lesen = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: TOR_ABRUF_MS, windowsHide: true })
+  process.exit(await kettenLauf(process.env, console.log, ausfuehren, warte, lesen))
 }

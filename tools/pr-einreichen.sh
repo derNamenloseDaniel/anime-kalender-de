@@ -5,12 +5,19 @@
 # Seit dem 11.10.2026 schützt das Ruleset `main-pruefweg` den Hauptzweig: Direkt-Pushes sind nur der Daten-App erlaubt. Alles andere geht als Pull
 # Request. Seit 19.10.2026 mergt nichts von selbst: erst `node tools/pr-nachrechnen.mjs <PR>` (Exit 0), dann `gh pr merge <PR> --squash`. Kein `--admin`.
 #
-# Aufruf: bash tools/pr-einreichen.sh "<Titel>" ["<Text für die Squash-Nachricht>"]
-# `PR_BASIS=zug` setzt eine andere Basis als main (Sammelzug). Der Text gehört beim Merge als --body in die Squash-Nachricht (das Skript druckt den Befehl); `deploy.yml` liest dort `[schlank]`.
+# Aufruf: bash tools/pr-einreichen.sh [--ausnahme] "<Titel>" ["<Text für die Squash-Nachricht>"]
+# Sammelzug (Daniel, 01.12.2026): Steht `tools/zug-aktiv.json` auf an, ist die Basis `zug` und die PR-Tagesgrenze entfällt (die Fahrten begrenzen die Merges).
+# `--ausnahme` reicht am Zug vorbei auf main ein und setzt das Label `ausnahme` (nur Ausfall, falsche Daten live, Sicherheit; Tor: tools/zug-tor.mjs).
+# `PR_BASIS` setzt die Basis ausdrücklich. Der Text gehört beim Merge als --body in die Squash-Nachricht (das Skript druckt den Befehl); `deploy.yml` liest dort `[schlank]`.
 # Alles über REST (`gh api`): Cloud-Sitzungen sperren GraphQL, die `gh pr`-Befehle scheitern dort mit HTTP 403 (gemessen 27.11.2026).
 # Sonst öffneten Cloud-Aufträge ihre PRs an dieser Vorprüfung vorbei (Wellen-PRs 5130–5146: Patch-Notes-Pflicht in allen zwölf rot).
 set -euo pipefail
 
+AUSNAHME=''
+if [ "${1:-}" = --ausnahme ]; then
+  AUSNAHME=1
+  shift
+fi
 TITEL="${1:?Titel fehlt}"
 TEXT="${2:-}"
 ZWEIG="$(git rev-parse --abbrev-ref HEAD)"
@@ -33,13 +40,45 @@ konto_aus="$(gh api "users/$EIGNER" 2>&1 >/dev/null)" || case "$konto_aus" in
   *"HTTP 404"*) echo "✖ Einreichen abgebrochen: GET /users/$EIGNER liefert 404, das GitHub-Konto ist vermutlich markiert (Notbremse). Nichts gepusht." >&2; exit 1 ;;
 esac
 
+# Basis: --ausnahme → main, sonst PR_BASIS, sonst zug bei gelegtem Schalter, sonst main. Schalter über tools/zug-aktiv.mjs (Exit 0 = an; fehlt oder kaputt = aus).
+ZUG_AN=''
+if node tools/zug-aktiv.mjs 2>/dev/null; then ZUG_AN=1; fi
+if [ -n "$AUSNAHME" ]; then
+  if [ "${PR_BASIS:-main}" != main ]; then
+    echo "✖ --ausnahme geht nur auf main, PR_BASIS ist $PR_BASIS. Nichts gepusht." >&2
+    exit 1
+  fi
+  BASIS=main
+  echo "⚠ Ausnahme am Sammelzug vorbei (Basis main, Label ausnahme): nur bei Ausfall, falschen Daten live oder Sicherheit; der PR-Text nennt den Grund." >&2
+elif [ -n "${PR_BASIS:-}" ]; then
+  BASIS="$PR_BASIS"
+elif [ -n "$ZUG_AN" ]; then
+  BASIS=zug
+else
+  BASIS=main
+fi
+if [ -n "$ZUG_AN" ] && [ "$BASIS" = main ] && [ -z "$AUSNAHME" ]; then
+  echo "✖ Sammelzug an: Basis main nur mit --ausnahme (Ausfall, falsche Daten live, Sicherheit), sonst ohne PR_BASIS einreichen (Basis zug). Nichts gepusht." >&2
+  exit 1
+fi
+if [ "$BASIS" != main ] && ! gh api "$REPO_PFAD/branches/$BASIS" --silent 2>/dev/null; then
+  echo "✖ Basis $BASIS fehlt auf origin oder ist nicht lesbar (GET $REPO_PFAD/branches/$BASIS). Nichts gepusht." >&2
+  exit 1
+fi
+# Ein offener PR behält seine Basis (sie gilt auch für die Vorprüfung); weicht sie ab, sagt das Skript es (Tor: Basis main ohne Label ist bei gelegtem Schalter rot).
+ALT_BASIS="$(pr_feld base.ref)"
+if [ -n "$ALT_BASIS" ] && [ "$ALT_BASIS" != "$BASIS" ]; then
+  echo "⚠ Der offene PR hat Basis $ALT_BASIS statt $BASIS; die Vorprüfung vergleicht gegen $ALT_BASIS. Basis wechseln: gh api -X PATCH $REPO_PFAD/pulls/$(pr_feld number) -f base=$BASIS" >&2
+  BASIS="$ALT_BASIS"
+fi
+
 # Tagesgrenze PRs (30.11.2026): zählt die heute (Europe/Berlin) im Repo erstellten PRs ohne die des Daten-Bots (eine Search-Abfrage; Nutzer und `claude[bot]` zählen,
 # gemessen 30.11.2026: 109 insgesamt, 60 ohne `anime-kalender-daten` (47 Sammler-PRs); ein Filter auf den Nutzer allein hätte App-PRs verfehlt). Messung 30.11.2026: ~95 PRs je Tag, Ziel ≤ 20;
 # die Grenze sinkt mit dem Ziel. Ab Warnung nur Hinweis, ab Grenze Abbruch. Nur beim Anlegen eines neuen PR (ein Push auf einen bestehenden legt keinen an);
-# ist die Abfrage nicht lesbar, wird gewarnt und eingereicht.
+# ist die Abfrage nicht lesbar, wird gewarnt und eingereicht. Bei gelegtem Sammelzug entfällt die Grenze (Daniel, 01.12.2026: die Fahrten begrenzen die Merges).
 PR_TAGESGRENZE=60
 PR_TAGESWARNUNG=30
-if [ -z "$(pr_feld number)" ]; then
+if [ -z "$ZUG_AN" ] && [ -z "$(pr_feld number)" ]; then
   ab="$(node tools/berlin-tagesanfang.mjs)"
   heute_prs="$(gh api -X GET search/issues -f q="repo:$REPO_VOLL type:pr created:>=$ab -author:app/anime-kalender-daten" -f per_page=1 --jq .total_count 2>/dev/null)" || heute_prs=''
   case "$heute_prs" in
@@ -62,15 +101,22 @@ else
   PR_TEXT="${TEXT:-$TITEL}"
 fi
 export PR_TEXT
-node tools/pr-vorpruefung.mjs --titel "$TITEL" || { echo "✖ Einreichen abgebrochen: Vorprüfung rot (Befunde oben)." >&2; exit 1; }
+PR_BASIS="$BASIS" node tools/pr-vorpruefung.mjs --titel "$TITEL" || { echo "✖ Einreichen abgebrochen: Vorprüfung rot (Befunde oben)." >&2; exit 1; }
 
 git push -q -u origin "$ZWEIG"
 if [ -z "$(pr_feld number)" ]; then
-  gh api "$REPO_PFAD/pulls" -f title="$TITEL" -f head="$ZWEIG" -f base="${PR_BASIS:-main}" -f body="${TEXT:-$TITEL}" --silent
+  gh api "$REPO_PFAD/pulls" -f title="$TITEL" -f head="$ZWEIG" -f base="$BASIS" -f body="${TEXT:-$TITEL}" --silent
 fi
 PR_URL="$(pr_feld html_url)"
 PR_NR="$(pr_feld number)"
-echo "PR eingereicht: $PR_URL"
+if [ -n "$AUSNAHME" ]; then
+  gh api "$REPO_PFAD/issues/$PR_NR/labels" -f "labels[]=ausnahme" --silent || { echo "✖ PR $PR_NR angelegt, aber das Label ausnahme fehlt (POST issues/$PR_NR/labels gescheitert); ohne Label ist die Kette rot." >&2; exit 1; }
+fi
+echo "PR eingereicht: $PR_URL (Basis $BASIS)"
+if [ "$BASIS" = zug ]; then
+  echo "Nächster Schritt: der Nacht-Merger nimmt den PR nach grüner Kette und Prüfer-Urteil ok in den Zug (Workflow-PRs von Hand, ebenfalls nach zug); die Fahrt bringt ihn nach main."
+  exit 0
+fi
 echo "Nächster Schritt (kein Auto-Merge): node tools/pr-nachrechnen.mjs $PR_NR, bei Exit 0 dann:"
 if [ -n "$TEXT" ]; then
   printf '  gh pr merge %s --squash --delete-branch --match-head-commit <sha vor dem Nachrechnen> --body %q

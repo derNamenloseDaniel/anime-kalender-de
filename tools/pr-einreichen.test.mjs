@@ -44,6 +44,20 @@ if (args[1] === 'users/derNamenloseDaniel') {
   streng(args.some((a) => a.startsWith('q=repo:derNamenloseDaniel/anime-kalender-de type:pr created:>=') && / -author:app\\/anime-kalender-daten$/.test(a) && /T00:00:00\\+0[12]:00 /.test(a)), 'Suche braucht Repo, Tagesanfang und den Ausschluss des Daten-Bots')
   if (process.env.ATTRAPPE_PRS === 'fehler') process.exit(1)
   console.log(process.env.ATTRAPPE_PRS ?? '0')
+} else if (pfad && pfad.startsWith(basis + '/branches/')) {
+  // Zweige auf origin: ATTRAPPE_ZWEIGE (Komma-Liste), 404 wie GitHub für fehlende
+  if (!(process.env.ATTRAPPE_ZWEIGE ?? 'zug').split(',').includes(pfad.slice((basis + '/branches/').length))) {
+    console.error('gh: Branch not found (HTTP 404)')
+    process.exit(1)
+  }
+  console.log('{}')
+} else if (pfad && pfad.endsWith('/labels')) {
+  streng(pfad === basis + '/issues/4711/labels' && args.includes('labels[]=ausnahme'), 'Label ausnahme an den PR 4711')
+  if (process.env.ATTRAPPE_LABEL === 'fehler') {
+    console.error('gh: Validation Failed (HTTP 422)')
+    process.exit(1)
+  }
+  writeFileSync(ablage + '/label', 'ausnahme')
 } else if (pfad === basis) {
   console.log('derNamenloseDaniel/anime-kalender-de')
 } else if (pfad === basis + '/pulls' && args.includes('-X')) {
@@ -52,7 +66,7 @@ if (args[1] === 'users/derNamenloseDaniel') {
   streng(args.includes('state=open'), 'nur offene PRs')
   const feld = (args.find((a) => a.startsWith('.[0].')) ?? '').replace('.[0].', '').replace(' // empty', '')
   const vorhanden = process.env.ATTRAPPE_PR_VORHANDEN === '1' || existsSync(ablage + '/angelegt')
-  const werte = { number: '4711', body: 'Text des alten PR', html_url: 'https://github.com/x/y/pull/4711' }
+  const werte = { number: '4711', body: 'Text des alten PR', html_url: 'https://github.com/x/y/pull/4711', 'base.ref': process.env.ATTRAPPE_PR_BASIS || 'main' }
   if (vorhanden) console.log(werte[feld])
 } else if (pfad === basis + '/pulls') {
   streng(args.includes('head=' + process.env.ATTRAPPE_ZWEIG) && args.some((a) => a.startsWith('title=')) && args.some((a) => a.startsWith('base=')) && args.some((a) => a.startsWith('body=')), 'Anlegen braucht title, head, base, body')
@@ -69,8 +83,11 @@ const git = (ordner, ...args) => {
   return r.stdout.trim()
 }
 
-/** Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT, Zweige des Remotes. */
-function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0' } = {}) {
+/**
+ * Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT und PR_BASIS, Zweige des Remotes, Label.
+ * `zug`: 'an'/'aus' legt tools/zug-aktiv.mjs samt Schalterdatei ab (ohne: Werkzeug fehlt, gilt aus); `zweigeOrigin`, `prBasis`, `label` steuern die Attrappe.
+ */
+function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '' } = {}) {
   const wurzel = mkdtempSync(join(tmpdir(), 'pr-einreichen-'))
   try {
     const remote = join(wurzel, 'remote.git')
@@ -86,7 +103,11 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     mkdirSync(join(arbeit, 'tools'))
     if (tools) copyFileSync(SKRIPT, join(arbeit, 'tools', 'pr-einreichen.sh'))
     copyFileSync(join(dirname(SKRIPT), 'berlin-tagesanfang.mjs'), join(arbeit, 'tools', 'berlin-tagesanfang.mjs'))
-    writeFileSync(join(arbeit, 'tools', 'pr-vorpruefung.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.ATTRAPPE_ORDNER + '/pr_text', process.env.PR_TEXT ?? '')\nprocess.exit(${vorpruefungExit})\n`)
+    if (zug) {
+      copyFileSync(join(dirname(SKRIPT), 'zug-aktiv.mjs'), join(arbeit, 'tools', 'zug-aktiv.mjs'))
+      writeFileSync(join(arbeit, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv: zug === 'an' }))
+    }
+    writeFileSync(join(arbeit, 'tools', 'pr-vorpruefung.mjs'), `import { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.ATTRAPPE_ORDNER + '/pr_text', process.env.PR_TEXT ?? '')\nwriteFileSync(process.env.ATTRAPPE_ORDNER + '/pr_basis', process.env.PR_BASIS ?? '(leer)')\nprocess.exit(${vorpruefungExit})\n`)
     writeFileSync(join(arbeit, 'a.txt'), 'a\n')
     git(arbeit, 'add', '.')
     git(arbeit, 'commit', '-q', '-m', 'x')
@@ -94,16 +115,17 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\nexec "${process.execPath}" "${join(bin, 'gh-attrappe.mjs')}" "$@"\n`)
     chmodSync(join(bin, 'gh'), 0o755)
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, ATTRAPPE_ORDNER: ablage, ATTRAPPE_PR_VORHANDEN: vorhanden ? '1' : '0', ATTRAPPE_ZWEIG: zweig, ATTRAPPE_KONTO: konto, ATTRAPPE_PRS: prs, ATTRAPPE_REPO_PFAD: repo === undefined ? 'repos/{owner}/{repo}' : `repos/${repo.wert}` }
+    Object.assign(env, { ATTRAPPE_ZWEIGE: zweigeOrigin, ATTRAPPE_PR_BASIS: prBasis, ATTRAPPE_LABEL: label })
     delete env.PR_BASIS
     delete env.GH_REPO
     delete env.GITHUB_REPOSITORY
     if (repo !== undefined) env[repo.name] = repo.wert
     if (basis) env.PR_BASIS = basis
-    const r = spawnSync('bash', ['tools/pr-einreichen.sh', 'Titel', 'Text'], { cwd: arbeit, env, encoding: 'utf8', timeout: 60000 })
+    const r = spawnSync('bash', ['tools/pr-einreichen.sh', ...vorn, 'Titel', 'Text'], { cwd: arbeit, env, encoding: 'utf8', timeout: 60000 })
     const aufrufe = existsSync(join(ablage, 'aufrufe.jsonl')) ? readFileSync(join(ablage, 'aufrufe.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((z) => JSON.parse(z)) : []
-    const prText = existsSync(join(ablage, 'pr_text')) ? readFileSync(join(ablage, 'pr_text'), 'utf8') : null
+    const ablageText = (name) => (existsSync(join(ablage, name)) ? readFileSync(join(ablage, name), 'utf8') : null)
     const zweige = spawnSync('git', ['branch', '--list'], { cwd: remote, encoding: 'utf8', timeout: 20000 }).stdout.trim()
-    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText, zweige }
+    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText: ablageText('pr_text'), prBasis: ablageText('pr_basis'), label: ablageText('label'), zweige }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }
@@ -120,6 +142,9 @@ const graphql = (aufrufe) => aufrufe.filter((a) => a[0] === 'pr' || a.includes('
   assert.equal(neu.length, 1, 'genau ein Anlegen')
   for (const feld of ['title=Titel', 'head=fix/test', 'base=main', 'body=Text']) assert.ok(neu[0].includes(feld), `Anlegen trägt ${feld}`)
   assert.equal(s.prText, 'Text', 'Vorprüfung bekommt den Text dieses Aufrufs')
+  assert.equal(s.prBasis, 'main', 'Vorprüfung vergleicht gegen main')
+  assert.ok(!s.aufrufe.some((a) => a.some((x) => x.includes('/branches/'))), 'Basis main: kein Zweig-Abruf')
+  assert.equal(s.label, null, 'ohne --ausnahme kein Label')
   assert.ok(s.zweige.includes('fix/test'), 'Zweig ist gepusht')
   assert.match(s.aus, /PR eingereicht: https:\/\/github\.com\/x\/y\/pull\/4711/)
 }
@@ -127,6 +152,7 @@ const graphql = (aufrufe) => aufrufe.filter((a) => a[0] === 'pr' || a.includes('
   const s = szenario({ basis: 'zug' })
   assert.equal(s.exit, 0, s.aus)
   assert.ok(anlegen(s.aufrufe)[0].includes('base=zug'), 'PR_BASIS=zug setzt die Basis')
+  assert.equal(s.prBasis, 'zug', 'PR_BASIS=zug: Vorprüfung gegen zug')
 }
 {
   const s = szenario({ vorhanden: true })
@@ -185,5 +211,56 @@ for (const repo of [{ name: 'GH_REPO', wert: 'eigner/repo' }, { name: 'GITHUB_RE
   assert.equal(unlesbar.exit, 0, unlesbar.aus)
   assert.match(unlesbar.aus, /nicht lesbar/)
   assert.equal(szenario({ prs: '99', vorhanden: true }).exit, 0, 'bestehender PR: kein neuer, Grenze greift nicht')
+  assert.equal(szenario({ prs: '60', zug: 'aus' }).exit, 1, 'Schalter aus: Grenze gilt')
 }
-console.log('pr-einreichen.test: Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, Notbremse 404, Tagesgrenze, strenge Attrappe)')
+const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
+// Sammelzug an (Daniel, 01.12.2026): Basis zug ohne PR_BASIS, keine Tagesgrenze, zug muss auf origin stehen, main nur mit --ausnahme
+{
+  const s = szenario({ zug: 'an', prs: '60' })
+  assert.equal(s.exit, 0, s.aus)
+  assert.ok(anlegen(s.aufrufe)[0].includes('base=zug'), 'Schalter an: Basis zug')
+  assert.equal(s.prBasis, 'zug', 'Schalter an: Vorprüfung gegen zug')
+  assert.equal(suche(s.aufrufe).length, 0, 'Schalter an: Tagesgrenze nicht abgefragt')
+  assert.ok(s.aufrufe.some((a) => a.some((x) => x.endsWith('/branches/zug'))), 'Schalter an: zug auf origin geprüft')
+  assert.match(s.aus, /Basis zug\)[\s\S]*Nacht-Merger/, 'Hinweis auf den Weg über den Zug')
+  assert.doesNotMatch(s.aus, /gh pr merge/, 'kein Merge-Befehl für einen Zug-PR')
+  const ohneZug = szenario({ zug: 'an', zweigeOrigin: '' })
+  assert.equal(ohneZug.exit, 1, ohneZug.aus)
+  assert.match(ohneZug.aus, /Basis zug fehlt auf origin/)
+  assert.equal(ohneZug.zweige, '', 'zug fehlt: nichts gepusht')
+  assert.equal(anlegen(ohneZug.aufrufe).length, 0, 'zug fehlt: nichts angelegt')
+  const mainOhne = szenario({ zug: 'an', basis: 'main' })
+  assert.equal(mainOhne.exit, 1, mainOhne.aus)
+  assert.match(mainOhne.aus, /Basis main nur mit --ausnahme/)
+  assert.equal(mainOhne.zweige, '', 'main ohne Ausnahme: nichts gepusht')
+}
+// --ausnahme: Basis main, Label ausnahme am neuen PR, Gründe genannt; Label-Fehler ist laut; nur mit Basis main
+{
+  const s = szenario({ zug: 'an', vorn: ['--ausnahme'] })
+  assert.equal(s.exit, 0, s.aus)
+  assert.ok(anlegen(s.aufrufe)[0].includes('base=main'), '--ausnahme: Basis main')
+  assert.ok(anlegen(s.aufrufe)[0].includes('title=Titel'), '--ausnahme ist kein Titel')
+  assert.equal(s.prBasis, 'main', '--ausnahme: Vorprüfung gegen main')
+  assert.equal(s.label, 'ausnahme', 'Label gesetzt')
+  assert.match(s.aus, /Ausfall, falschen Daten live oder Sicherheit/)
+  assert.equal(suche(s.aufrufe).length, 0, '--ausnahme bei gelegtem Schalter: keine Tagesgrenze')
+  const fehler = szenario({ zug: 'an', vorn: ['--ausnahme'], label: 'fehler' })
+  assert.equal(fehler.exit, 1, fehler.aus)
+  assert.match(fehler.aus, /Label ausnahme fehlt/)
+  const zugBasis = szenario({ zug: 'an', vorn: ['--ausnahme'], basis: 'zug' })
+  assert.equal(zugBasis.exit, 1, zugBasis.aus)
+  assert.match(zugBasis.aus, /--ausnahme geht nur auf main/)
+  assert.equal(zugBasis.zweige, '', 'Ausnahme auf zug: nichts gepusht')
+  assert.equal(szenario({ zug: 'aus', vorn: ['--ausnahme'] }).label, 'ausnahme', 'Schalter aus: --ausnahme setzt das Label trotzdem')
+}
+// Offener PR mit Basis main bei gelegtem Schalter: Warnung, Vorprüfung gegen seine Basis, nichts neu angelegt
+{
+  const s = szenario({ zug: 'an', vorhanden: true, prBasis: 'main' })
+  assert.equal(s.exit, 0, s.aus)
+  assert.match(s.aus, /offene PR hat Basis main statt zug/)
+  assert.equal(s.prBasis, 'main', 'Vorprüfung gegen die Basis des offenen PR')
+  assert.equal(anlegen(s.aufrufe).length, 0)
+  const gleich = szenario({ zug: 'an', vorhanden: true, prBasis: 'zug' })
+  assert.doesNotMatch(gleich.aus, /offene PR hat Basis/, 'gleiche Basis: keine Warnung')
+}
+console.log('pr-einreichen.test: Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, Notbremse 404, Tagesgrenze, Sammelzug an/aus, --ausnahme, strenge Attrappe)')

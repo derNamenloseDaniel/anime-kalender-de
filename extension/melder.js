@@ -3283,79 +3283,20 @@ function staffelnDerGruppe(reihe, gruppe) {
     const ids = new Set(st.ids.map(Number))
     if (gruppe.some((f) => ids.has(Number(f.videoId)))) return [Number(st.seq)]
   }
-  /*
-    **Eine Meldung verrät die Staffel — wenn ihre Folgenzahl passt.** Am
-    11.09.2026 lag „S2 E11" für Netflix' Staffel 3 im Briefkasten, aus der
-    Ladereihenfolge. Ohne diesen Riegel hätte die falsche Meldung die Gruppe auf
-    Dauer zu Staffel 2 gemacht, und jede weitere Meldung daraus ebenso.
-  */
-  const m = MELDUNGEN.get(String(reihe))
-  const aufteilung = anbieterAufteilung(reihe)
-  for (const f of gruppe) {
-    const bekannt = m?.jeFolge.get(String(f.videoId))?.staffel
-    if (!Number.isFinite(bekannt)) continue
-    const st = aufteilung.find((x) => x.nr === bekannt)
-    if (!st || st.folgen === gruppe.length) return [bekannt]
-  }
+  const wahl = globalThis.akStaffelWahl
+  const jeFolge = MELDUNGEN.get(String(reihe))?.jeFolge
+  const ausMeldung = wahl.ausMeldung(jeFolge, anbieterAufteilung(reihe), gruppe)
+  if (ausMeldung) return ausMeldung
   const nummern = gruppe.map((f) => Number(f.nummer)).filter(Number.isFinite)
   if (nummern.length) {
-    const kleinste = Math.min(...nummern)
-    const groesste = Math.max(...nummern)
-    let passend = anbieterAufteilung(reihe)
-      .filter(
-        (st) =>
-          !st.film && st.folgen === gruppe.length && st.erste === kleinste && st.erste + st.folgen - 1 === groesste,
-      )
-      .map((st) => st.nr)
-    /*
-      **Was eine andere Gruppe schon belegt, ist hier keine Wahl mehr** (18.09.2026).
-      Zwei Staffeln mit je 12 Folgen ab 1 sind über die Zahl nicht zu trennen. Kennt
-      die Erweiterung eine der beiden über ihre Folgenkennungen, bleibt für die
-      andere nur die übrige Nummer.
-    */
-    if (passend.length > 1) {
-      const eigen = String(gruppe[0]?.seasonId ?? '')
-      const belegt = new Set()
-      for (const [k, g] of folgenJeStaffel(DURCHLAUF.alleFolgen ?? [])) {
-        if (k === eigen || !k) continue
-        const s = staffelPerKennung(reihe, g)
-        if (s != null) belegt.add(s)
-      }
-      /*
-        Auch ohne geladene zweite Gruppe: Kennt der Briefkasten Folgen einer Staffel,
-        die **nicht** in dieser Gruppe stehen, ist diese Gruppe nicht jene Staffel
-        (Quintuplets, 18.09.2026: frisch geladen lag nur Staffel 1 vor, der Knopf zeigte
-        „S?", obwohl Staffel 2 über ihre Kennungen belegt war).
-      */
-      const hier = new Set(gruppe.map((f) => String(f.videoId)))
-      for (const [id, info] of MELDUNGEN.get(String(reihe))?.jeFolge ?? []) {
-        if (!hier.has(id) && Number.isFinite(info?.staffel)) belegt.add(info.staffel)
-      }
-      const rest = passend.filter((n) => !belegt.has(n))
-      if (rest.length) passend = rest
-    }
+    const belegt = () =>
+      wahl.belegte(gruppe, folgenJeStaffel(DURCHLAUF.alleFolgen ?? []), (g) => staffelPerKennung(reihe, g), jeFolge)
+    const passend = wahl.nachFolgenzahl(anbieterAufteilung(reihe), gruppe, nummern, belegt)
     if (passend.length) return passend
   }
-  /*
-    **Führen wir nur eine Staffel, gehört jede passende Netflix-Gruppe zu ihr** (23.09.2026).
-    Naruto (220 Folgen), Shippuden (500), Boruto (293) und Beelzebub (60, bei Netflix 48) standen
-    auf der Prüfliste mit genau einer Staffel. Netflix teilt sie anders oder führt weniger Folgen,
-    der Abgleich über die Folgenzahl fand nichts, der Knopf zeigte „S?" und die Automatik
-    übersprang alle vier.
-
-    Sicher ist die Zuordnung, solange die Nummern der Gruppe in unsere Staffel passen. Ausnahme:
-    Eine spätere Netflix-Staffel, die wieder bei der ersten Nummer anfängt — dort hieße „E1"
-    nicht unsere Folge 1.
-  */
-  const eigene = anbieterAufteilung(reihe).filter((st) => !st.film && st.folgen > 0)
-  if (eigene.length === 1 && nummern.length) {
-    const st = eigene[0]
-    const kleinste = Math.min(...nummern)
-    const groesste = Math.max(...nummern)
-    const angezeigt = imPlayer() ? null : angezeigteNetflixStaffel()
-    const faengtNeuAn = kleinste === st.erste && angezeigt != null && angezeigt > 1
-    if (kleinste >= st.erste && groesste <= st.erste + st.folgen - 1 && !faengtNeuAn) return [st.nr]
-  }
+  const angezeigt = () => (imPlayer() ? null : angezeigteNetflixStaffel())
+  const einzige = wahl.beiEinzigerStaffel(anbieterAufteilung(reihe), nummern, angezeigt)
+  if (einzige) return einzige
   /* Im Player nennt Netflix die Staffel selbst — in Netflix' Zählung. */
   if (rechnetInNetflixStaffeln(reihe) && imPlayer() && Number.isFinite(Number(stand.staffel)))
     return [Number(stand.staffel)]

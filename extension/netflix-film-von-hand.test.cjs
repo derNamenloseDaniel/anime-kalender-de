@@ -141,6 +141,7 @@ const BASIS = [
   'netflix-erinnern.js',
   'netflix-durchgang-steuerung.js',
   'netflix-zurueckgestellt.js',
+  'netflix-staffelwahl.js',
   'netflix-staffelzaehlung.js',
 ]
 const MANIFEST = JSON.parse(readFileSync(join(__dirname, 'manifest.json'), 'utf8'))

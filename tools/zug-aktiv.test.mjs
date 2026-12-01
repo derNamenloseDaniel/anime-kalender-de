@@ -37,10 +37,10 @@ pruefe('Zahl 1 -> aus', leseZugAktiv(datei('{"aktiv": 1}')) === false)
 pruefe('Feld fehlt -> aus', leseZugAktiv(datei('{}')) === false)
 pruefe('JSON null -> aus', leseZugAktiv(datei('null')) === false)
 const eingechecktJson = JSON.parse(fs.readFileSync(path.join(hier, 'zug-aktiv.json'), 'utf8'))
-pruefe('eingecheckter Schalter steht auf aus (bis nach P2c)', eingechecktJson.aktiv === false && leseZugAktiv() === false, eingechecktJson)
+pruefe('eingecheckter Schalter steht auf an (Sammelzug scharf seit 01.12.2026)', eingechecktJson.aktiv === true && leseZugAktiv() === true, eingechecktJson)
 pruefe('Standard-Schalterdatei ist die eingecheckte tools/zug-aktiv.json', path.resolve(SCHALTER_DATEI) === path.join(hier, 'zug-aktiv.json') && fs.existsSync(SCHALTER_DATEI), SCHALTER_DATEI)
 const exit = () => spawnSync(process.execPath, [path.join(hier, 'zug-aktiv.mjs')], { encoding: 'utf8', timeout: 20000, windowsHide: true, env: { ...process.env } }).status
-pruefe('CLI mit eingechecktem Schalter: Exit 1 (aus)', exit() === 1)
+pruefe('CLI mit eingechecktem Schalter: Exit 0 (an)', exit() === 0)
 
 console.log('istZugPr: Basis und Schalter, beides nötig')
 pruefe('Schalter an + Basis zug', istZugPr({ baseRefName: 'zug' }, true))
@@ -116,7 +116,7 @@ function ghAttrappe(basis, gemergteBasis) {
 const zeilen = (basis, gemergt, aktiv) => liegegutFunde(ghAttrappe(basis, gemergt), () => '', JETZT, () => {}, new Set(), aktiv).map((f) => f.zeile)
 {
   const ohneSchalter = liegegutFunde(ghAttrappe('zug', []), () => '', JETZT, () => {}, new Set()).map((f) => f.zeile)
-  pruefe('ohne Schalter-Argument gilt der eingecheckte Schalter (aus): MERGEN wie vorher', ohneSchalter.length === 1 && /^anime-kalender-de PR 7: MERGEN – /.test(ohneSchalter[0]), ohneSchalter)
+  pruefe('ohne Schalter-Argument gilt der eingecheckte Schalter (an): AUF ZUG MERGEN', ohneSchalter.length === 1 && /^anime-kalender-de PR 7: AUF ZUG MERGEN \(merge-reihe-zug\.sh\) – /.test(ohneSchalter[0]), ohneSchalter)
   const aus = zeilen('zug', [], false)
   pruefe('aus: PR auf zug, freigegeben und ruhend -> MERGEN wie vorher', aus.length === 1 && /^anime-kalender-de PR 7: MERGEN – Signal 1 Freigabe/.test(aus[0]), aus)
   const an = zeilen('zug', [], true)

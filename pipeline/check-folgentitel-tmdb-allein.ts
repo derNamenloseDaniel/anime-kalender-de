@@ -4,6 +4,10 @@
  * (Yosuga no Sora, Regina Regenbogen). Sonst bleibt alles wie in `tmdbFolgentitel`.
  * Aufruf: `npm run check:logic`.
  */
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
 import { mitFremdTiteln, type TitelQuellen } from './bau/folgentitel-stufen.ts'
 import { alleinInhaber, tmdbAlleinStaffel } from './bau/folgentitel-tmdb-allein.ts'
@@ -29,8 +33,8 @@ const quellen = (folgen: TmdbFolge[], allein = true, nameDe = 'Beispielreihe'): 
   rtlplus: {},
   hand: {},
 })
-const direkt = (t: Title, folgen: TmdbFolge[], vorhanden = new Map<number, string>(), nameDe = 'Beispielreihe') =>
-  tmdbAlleinStaffel(t, undefined, { folgen, nameDe }, [1, 2, 3, 4, 5, 6, 7, 8], vorhanden)
+const direkt = (t: Title, folgen: TmdbFolge[], vorhanden = new Map<number, string>(), nameDe = 'Beispielreihe', nummern = [1, 2, 3, 4, 5, 6, 7, 8]) =>
+  tmdbAlleinStaffel(t, undefined, { folgen, nameDe }, nummern, vorhanden)
 const benannt = (f: { de?: string }[] | undefined) => f?.filter((x) => x.de).length
 
 console.log('\nBeginnjahr weicht ab, Serie gehört allein diesem Titel')
@@ -62,6 +66,8 @@ pruefe('Nummernlücke (Folge 4 fehlt): nichts', direkt(serie(), fs8.filter((f) =
 pruefe('anderer Seriennamen bei TMDB: nichts', direkt(serie(), fs8, undefined, 'Etwas ganz anderes') === undefined)
 pruefe('OVA: nichts', direkt(serie({ format: 'OVA' }), fs8) === undefined)
 pruefe('unter sechs Folgen: nichts', direkt(serie({ episodes: 5 }), staffel(1, 5, '1984-12-13')) === undefined)
+pruefe('genau sechs Folgen (Grenze): Titel', direkt(serie({ episodes: 6 }), staffel(1, 6, '1984-12-13'))?.size === 6)
+pruefe('nur die gefragten Nummern kommen (1 bis 6 von 8)', direkt(serie(), fs8, undefined, 'Beispielreihe', [1, 2, 3, 4, 5, 6])?.size === 6)
 pruefe('nur Platzhalter („Folge N“) bei TMDB: nichts', direkt(serie(), staffel(1, 8, '1984-12-13', (i) => `Folge ${i}`)) === undefined)
 pruefe('TMDB-Titel gleich dem englischen: nichts', direkt(serie(), fs8.map((f) => ({ ...f, titel: f.en }))) === undefined)
 pruefe('ein einzelner Titel ohne Übersetzung bleibt ohne Titel, die übrigen kommen', direkt(serie(), fs8.map((f) => (f.e === 3 ? { ...f, titel: f.en as string } : f)))?.size === 7)
@@ -78,13 +84,32 @@ const verlauf = (daten: (string | null)[]) => fs8.map((f, i) => ({ ...f, datum: 
 const tage = ['1984-12-13', '1984-12-20', '1984-12-27', '1985-01-03', '1985-01-10', '1985-01-17', '1985-01-24', '1985-01-31']
 pruefe('ohne vorhandene Titel: Sendedaten steigen mit der Nummer: Titel', direkt(serie(), verlauf(tage))?.size === 8)
 pruefe('ohne vorhandene Titel: Sendedaten fallen irgendwo: nichts', direkt(serie(), verlauf([...tage.slice(0, 4), '1984-01-01', ...tage.slice(5)])) === undefined)
-pruefe('ohne vorhandene Titel: eine Folge ohne Datum: nichts', direkt(serie(), verlauf([...tage.slice(0, 7), null])) === undefined)
+pruefe('ohne vorhandene Titel: letzte Folge ohne Datum: nichts', direkt(serie(), verlauf([...tage.slice(0, 7), null])) === undefined)
+pruefe('ohne vorhandene Titel: erste Folge ohne Datum: nichts', direkt(serie(), verlauf([null, ...tage.slice(1)])) === undefined)
 pruefe('mit vorhandenen Titeln zählt das Sendedatum nicht', direkt(serie(), verlauf([...tage.slice(0, 4), '1984-01-01', ...tage.slice(5)]), stimmt)?.size === 8)
 
 console.log('\nVorhandenes bleibt')
 const mitDrei = [1, 2, 3].map((nr) => ({ nr, de: `A1-${nr} Langfassung` as string | undefined })).concat([4, 5, 6, 7, 8].map((nr) => ({ nr, de: undefined })))
 const r = mitFremdTiteln(serie(), mitDrei, quellen(staffel(1, 8, '1984-12-13')))
 pruefe('aniSearch-Titel bleiben, TMDB füllt die Lücke', r?.[0].de === 'A1-1 Langfassung' && r?.[2].de === 'A1-3 Langfassung' && r?.[3].de === 'A1-4' && benannt(r) === 8, r?.map((x) => x.de))
+
+const zeilen = (titel: (string | undefined)[]) => titel.map((de, i) => ({ nr: i + 1, ...(de ? { de } : {}) }))
+const ohneLuecke = mitFremdTiteln(serie(), zeilen(['A1-2', 'A1-3', 'A1-4', undefined, undefined, undefined, undefined, undefined]), quellen(staffel(1, 8, '1984-12-13')))
+pruefe('vorhandene Titel stehen bei TMDB eine Nummer weiter: die Stufe füllt nichts', benannt(ohneLuecke) === 3, ohneLuecke?.map((x) => x.de))
+const kurz = mitFremdTiteln(serie(), zeilen(['A1-1', 'A1-2', 'A1-3', 'A1-4', 'A1-5']), quellen(staffel(1, 8, '1984-12-13')))
+pruefe('Liste kürzer als die Folgenzahl (5 von 8): TMDB liefert 6 bis 8 nach', benannt(kurz) === 8 && kurz?.length === 8, kurz?.map((x) => x.de))
+
+console.log('\nVerdrahtung im Bau (`ladeTitelQuellen`, Kulisse als `AK_ROOT`)')
+const wurzel = mkdtempSync(join(tmpdir(), 'tmdb-allein-'))
+mkdirSync(join(wurzel, 'data'))
+writeFileSync(join(wurzel, 'data', 'tmdb-titles.json'), JSON.stringify({ 900021: { tmdbId: 77 }, 900022: { tmdbId: 78 }, 900023: { tmdbId: 78 }, 900024: {}, 900025: { tmdbId: 79 } }))
+const kind = execFileSync(process.execPath, ['--import', 'tsx', '--eval', "import('./pipeline/bau/folgentitel-stufen.ts').then((m) => console.log(JSON.stringify([...(m.ladeTitelQuellen().tmdbAllein ?? [])])))"], {
+  env: { ...process.env, AK_ROOT: wurzel },
+  encoding: 'utf8',
+  timeout: 60_000,
+})
+rmSync(wurzel, { recursive: true, force: true })
+pruefe('der Bau trägt die Alleininhaber in die Quellen ein', kind.trim() === '[900021,900025]', kind.trim())
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

@@ -8,7 +8,7 @@ export function AufklappKopf({ offen, onClick, steuert, children }: { offen: boo
       onClick={onClick}
       aria-expanded={offen}
       aria-controls={steuert}
-      className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 text-left text-t5 font-bold uppercase tracking-[.08em] text-slate-600 hover:text-ak-text dark:text-slate-300"
+      className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 text-left text-t5 font-bold uppercase tracking-[.08em] text-ak-leise hover:text-ak-text"
     >
       <span aria-hidden className={`transition-transform ${offen ? 'rotate-90' : ''}`}>
         ›

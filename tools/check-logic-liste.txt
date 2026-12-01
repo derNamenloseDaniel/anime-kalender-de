@@ -344,6 +344,7 @@ pipeline/check-fsk-kopf-render.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
 pipeline/check-genre-aus-tmdb.ts
+pipeline/check-geschaetzt-ungefaehr.ts
 pipeline/check-geteilte-adressen.ts
 pipeline/check-gleiche-adresse.ts
 pipeline/check-gleichtag-grenze.ts

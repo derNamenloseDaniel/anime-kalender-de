@@ -227,6 +227,7 @@ export function PosterRaster({
             event={ev}
             title={p.data.titleById.get(ev.titleId)}
             art={kachel.map((b) => kartenArt(b, p.data)).find(Boolean)}
+            data={p.data}
             buendel={kachel[0]}
             anbieter={kachel.length > 1 ? kachel : undefined}
             kanalStart={kachel.length === 1 ? kanalStartVon(p.data.titleById, p.data.releaseBySlug)(ev) : undefined}

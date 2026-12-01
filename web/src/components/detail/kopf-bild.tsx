@@ -2,7 +2,7 @@
  * Das Bild im Panel-Kopf (Variante B, 12.10.2026). Ohne Banner (962 Titel, `listen/luecken/banner.md`) trägt das Cover selbst den Grund:
  * unscharf, einmalig auf diesem einen Element — sonst nirgends im Panel ein `filter` oder `backdrop-filter`.
  */
-const PANEL_GRUND = 'to-white dark:to-[#0d1220]'
+const PANEL_GRUND = 'to-ak-flaeche'
 
 export function KopfGrund({ banner, cover }: { banner: string | undefined; cover: string | undefined }) {
   const unscharf = !banner
@@ -21,7 +21,7 @@ export function KopfGrund({ banner, cover }: { banner: string | undefined; cover
 }
 
 const POSTER =
-  'pointer-events-auto h-[180px] w-[120px] shrink-0 rounded-xl object-cover shadow-[0_8px_24px_rgba(0,0,0,.35)] ring-2 ring-white min-[512px]:h-[210px] min-[512px]:w-[140px] dark:ring-[#0d1220]'
+  'pointer-events-auto h-[180px] w-[120px] shrink-0 rounded-xl object-cover shadow-[0_8px_24px_rgba(0,0,0,.35)] ring-2 ring-ak-flaeche min-[512px]:h-[210px] min-[512px]:w-[140px]'
 
 /** Das ganze Cover, unbeschnitten, als Karte; ragt in das Banner (der Kopf legt sie dorthin). */
 export function Posterkarte({ bild, onClick }: { bild: string | undefined; onClick: (e: { target: EventTarget }) => void }) {

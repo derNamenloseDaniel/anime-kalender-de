@@ -25,6 +25,8 @@ const FAELLE: Fall[] = [
   { id: 158927, wie: '„×" als „x" (Spy x Family)', titel: { titleDe: 'Spy × Family: Staffel 2' }, zeile: '4. Oktober: »Spy x Family« – Staffel 1 und 2' },
   { id: 142838, wie: 'Zusatz „(Cour 2)" entfällt (Anime2You Disney+, 04.10.)', titel: { titleDe: 'Spy × Family (Cour 2)' }, zeile: '4. Oktober: »Spy x Family« – Staffel 1 und 2', nicht: '4. Oktober: »Jujutsu Kaisen« – Staffel 2' },
   { id: 176301, wie: 'Zusatz „Season 2" und „The" entfallen (Apothecary Diaries)', titel: { titleDe: 'The Apothecary Diaries Season 2' }, zeile: 'Termin des zweiten Blu-ray-Volumes der zweiten »Apothecary Diaries«-Staffel + Design', nicht: 'Termin des zweiten Volumes von »Mashle«' },
+  { id: 900011, wie: 'Kopf vor „:" ohne Staffelzusatz (Tokyo Revengers: Tenjiku-hen)', titel: { titleDe: 'Tokyo Revengers: Tenjiku-hen' }, zeile: 'Ab 4. Oktober: »Tokyo Revengers« bei ADN', nicht: 'Ab 4. Oktober: »Tokyo Ghoul« bei ADN' },
+  { id: 900012, wie: 'Kopf vor „:" ohne Staffelzusatz (Mushoku Tensei: Jobless Reincarnation)', titel: { titleDe: 'Mushoku Tensei: Jobless Reincarnation' }, zeile: 'Neu bei Crunchyroll: »Mushoku Tensei« mit deutscher Synchro', nicht: 'Neu bei Crunchyroll: »Mushishi« mit deutscher Synchro' },
   { id: 129188, wie: 'Zusatz „II" entfällt (Goblin Slayer)', titel: { titleDe: 'Goblin Slayer II' }, zeile: 'Ab 1. November: »Goblin Slayer« – Staffel 2', nicht: 'Ab 6. November: »Devils‘ Crest« (Simulcast)' },
   { id: 20791, wie: 'Kopf vor „ – " (Fate/stay night, Gesamtausgabe)', titel: { titleDe: "Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. presage flower)" }, zeile: 'Der Publisher peppermint anime gab heute bekannt, dass man die »Fate/stay night: Heaven’s Feel«-Trilogie noch in diesem Jahr veröffentlichen wird.' },
   { id: 131586, wie: 'Kopf vor „ – " (86 – Teil 2)', titel: { titleDe: '86: Eighty Six – Teil 2' }, zeile: 'Ab 08.10.: »86 EIGHTY-SIX« (Dub + Sub)', nicht: 'Ab 08.10.: »School Babysitters« (Dub + Sub)' },
@@ -47,6 +49,8 @@ function formenFaelle(): void {
   pruefe('Kopf unter 5 Zeichen entsteht nicht („Re - Zero")', !namensformen('Re - Zero').includes('Re'))
   pruefe('Kopf mit genau 5 Zeichen entsteht („Fairy – Tail")', namensformen('Fairy – Tail').includes('Fairy'))
   pruefe('Kopf mit 4 Zeichen entsteht nicht („Fair – Tail")', !namensformen('Fair – Tail').includes('Fair'))
+  pruefe('Kopf vor dem Doppelpunkt entsteht auch ohne Staffelzusatz („Tokyo Revengers: Tenjiku-hen")', namensformen('Tokyo Revengers: Tenjiku-hen').includes('Tokyo Revengers') && namensformen('Mushoku Tensei: Jobless Reincarnation').includes('Mushoku Tensei'))
+  pruefe('Kopf vor dem Doppelpunkt unter 5 Zeichen entsteht nicht („Re: Zero")', !namensformen('Re: Zero').includes('Re'))
   pruefe('Bindestrich ohne Leerzeichen trennt nicht („Dan-Da-Dan")', namensformen('Dan-Da-Dan').length === 1)
   pruefe('„SPY×FAMILY" ergibt „SPY x FAMILY"', namensformen('SPY×FAMILY').includes('SPY x FAMILY'))
   pruefe('„and" nur als ganzes Wort („Candy" bleibt)', namensformen('Candy Land').length === 1 && namensformen('Love and Lies').includes('Love & Lies'))

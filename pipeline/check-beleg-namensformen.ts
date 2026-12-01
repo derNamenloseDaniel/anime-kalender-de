@@ -23,6 +23,9 @@ const FAELLE: Fall[] = [
   { id: 3231, wie: 'Kopf vor -…- (ADN Gunslinger Girl)', titel: { titleDe: 'Gunslinger Girl -Il Teatrino-' }, zeile: 'Gunslinger Girl ist ab sofort in voller Länge bei ADN verfügbar: Streame jetzt Staffel 1-2, mit 2 OVAs' },
   { id: 98320, wie: '„and" als „&" (ADN Love & Lies)', titel: { titleDe: 'Love and Lies' }, zeile: 'Love & Lies jetzt im Stream bei ADN: Dystopisches Romance-Drama' },
   { id: 158927, wie: '„×" als „x" (Spy x Family)', titel: { titleDe: 'Spy × Family: Staffel 2' }, zeile: '4. Oktober: »Spy x Family« – Staffel 1 und 2' },
+  { id: 142838, wie: 'Zusatz „(Cour 2)" entfällt (Anime2You Disney+, 04.10.)', titel: { titleDe: 'Spy × Family (Cour 2)' }, zeile: '4. Oktober: »Spy x Family« – Staffel 1 und 2', nicht: '4. Oktober: »Jujutsu Kaisen« – Staffel 2' },
+  { id: 176301, wie: 'Zusatz „Season 2" und „The" entfallen (Apothecary Diaries)', titel: { titleDe: 'The Apothecary Diaries Season 2' }, zeile: 'Termin des zweiten Blu-ray-Volumes der zweiten »Apothecary Diaries«-Staffel + Design', nicht: 'Termin des zweiten Volumes von »Mashle«' },
+  { id: 129188, wie: 'Zusatz „II" entfällt (Goblin Slayer)', titel: { titleDe: 'Goblin Slayer II' }, zeile: 'Ab 1. November: »Goblin Slayer« – Staffel 2', nicht: 'Ab 6. November: »Devils‘ Crest« (Simulcast)' },
   { id: 20791, wie: 'Kopf vor „ – " (Fate/stay night, Gesamtausgabe)', titel: { titleDe: "Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. presage flower)" }, zeile: 'Der Publisher peppermint anime gab heute bekannt, dass man die »Fate/stay night: Heaven’s Feel«-Trilogie noch in diesem Jahr veröffentlichen wird.' },
   { id: 131586, wie: 'Kopf vor „ – " (86 – Teil 2)', titel: { titleDe: '86: Eighty Six – Teil 2' }, zeile: 'Ab 08.10.: »86 EIGHTY-SIX« (Dub + Sub)', nicht: 'Ab 08.10.: »School Babysitters« (Dub + Sub)' },
 ]
@@ -48,6 +51,12 @@ function formenFaelle(): void {
   pruefe('„SPY×FAMILY" ergibt „SPY x FAMILY"', namensformen('SPY×FAMILY').includes('SPY x FAMILY'))
   pruefe('„and" nur als ganzes Wort („Candy" bleibt)', namensformen('Candy Land').length === 1 && namensformen('Love and Lies').includes('Love & Lies'))
   pruefe('ein Name unter 5 Zeichen bleibt als ganzer Name erhalten („K-On")', namensformen('K-On').includes('K-On'))
+  pruefe('Zusatz „Staffel 2" entfällt', namensformen('Dragon Maid Staffel 2').includes('Dragon Maid'))
+  pruefe('Zusatz „2nd Season" entfällt', namensformen('Kage no Jitsuryokusha 2nd Season').includes('Kage no Jitsuryokusha'))
+  pruefe('ein Name ohne Zusatz bekommt keine Kürzung („Kill la Kill")', namensformen('Kill la Kill').length === 1)
+  pruefe('„II" nur als ganzes Wort am Ende („Mobile Suit Gundam III" ja, „Bilbo" nein)', namensformen('Mobile Suit Gundam III').includes('Mobile Suit Gundam') && namensformen('Hello Bilbo').length === 1)
+  pruefe('eine Kürzung unter 5 Zeichen entsteht nicht („Ao II")', namensformen('Ao II').length === 1)
+  pruefe('„The" nur am Anfang („Breathe The Air" bleibt)', namensformen('Breathe The Air').length === 1 && namensformen('The Mighty Nein').includes('Mighty Nein'))
   pruefe('der ganze Name bleibt an erster Stelle', namensformen('Gunslinger Girl -Il Teatrino-')[0] === 'Gunslinger Girl -Il Teatrino-')
 }
 

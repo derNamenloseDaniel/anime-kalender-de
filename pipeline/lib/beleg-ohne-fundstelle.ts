@@ -38,6 +38,14 @@ export function ohneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<strin
   return raus
 }
 
+/**
+ * Adressen der Liste, die der Lauf wieder liest, auch wenn ihr Termin abgeschlossen ist: Sonst bliebe eine Lesung, die die Marke verloren hat, für immer
+ * auf der Liste (Beelzebub und The Ribbon Hero nennen Titel und Tag heute wieder, 01.12.2026). Wie oft, bestimmt der Abstand der Warteschlange.
+ */
+export function adressenOhneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): string[] {
+  return ohneFundstelle(gedaechtnis, gruppen).map((x) => x.url)
+}
+
 const KOPF = 'Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.'
 
 export function schreibeOhneFundstelle(gedaechtnis: BelegGedaechtnis, gruppen: Map<string, Gruppe[]>): void {

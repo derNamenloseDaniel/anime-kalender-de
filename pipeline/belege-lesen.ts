@@ -22,7 +22,7 @@ import { todayIso } from '../shared/time.ts'
 import type { NewsEintrag, Release } from '../shared/types.ts'
 import { adressenAusNews, adressenMitOffenemTermin, bildOhnePruefung, traegtArtikeldatum, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import type { Fehlschlaege } from './lib/beleg-fehlschlag.ts'
-import { schreibeOhneFundstelle } from './lib/beleg-ohne-fundstelle.ts'
+import { adressenOhneFundstelle, schreibeOhneFundstelle } from './lib/beleg-ohne-fundstelle.ts'
 import { zuordnungFuerLesen } from './lib/beleg-suche.ts'
 import { fuehreLaufAus } from './lib/beleg-lauf.ts'
 
@@ -63,8 +63,8 @@ async function main(): Promise<void> {
   /* Altlast vom 02.10.2026: Produktseiten trugen den Erscheinungstag der Ausgabe als Veröffentlichungsdatum. */
   for (const [url, e] of Object.entries(gedaechtnis))
     if (!traegtArtikeldatum(url)) for (const l of e.lesungen) { l.ausgabe ??= l.veroeffentlicht; delete l.veroeffentlicht; delete l.aktualisiert }
-  const adressen = args.includes('--adresse') ? [args[args.indexOf('--adresse') + 1]!] : belegAdressen(gedaechtnis, heute)
   const { suchbegriffe, gruppen, tage } = zuordnungFuerLesen(readJson)
+  const adressen = args.includes('--adresse') ? [args[args.indexOf('--adresse') + 1]!] : [...belegAdressen(gedaechtnis, heute), ...adressenOhneFundstelle(gedaechtnis, gruppen)]
   const fehlschlaege = readJson<Fehlschlaege>(FEHLSCHLAEGE, {})
   const speichern = (gelesen: number): void => {
     writeJson(DATEI, gedaechtnis, true)

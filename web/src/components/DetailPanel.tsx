@@ -71,7 +71,7 @@ export function DetailPanel({
       <div className={PANEL_SCHLEIER} onClick={onClose} aria-hidden="true" />
       <div
         /* Breite `max-w-lg` (32 rem): Terminzeilen tragen Datum, Ausgabe und Aktion nebeneinander; auf schmalen Schirmen gilt `w-full`. */
-        className="animate-slide-in text-t3 fixed inset-y-0 right-0 z-40 flex w-full max-w-lg flex-col overflow-y-auto pointer-fine:overscroll-contain border-l border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0d1220]"
+        className="animate-slide-in text-t3 fixed inset-y-0 right-0 z-40 flex w-full max-w-lg flex-col overflow-y-auto pointer-fine:overscroll-contain border-l border-ak-rand bg-ak-flaeche shadow-2xl"
         role="dialog"
         data-panel={PANEL_KENNUNG}
         aria-label={anzeigeName(title)}

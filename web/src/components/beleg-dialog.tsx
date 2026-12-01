@@ -29,7 +29,7 @@ export function QuellenKnopf({ belege, betreff }: { belege: NewsBeleg[]; betreff
         <button
           type="button"
           onClick={() => setOffen(true)}
-          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-1 text-t4 text-slate-600 underline underline-offset-2 hover:text-ak-text dark:text-slate-300"
+          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-1 text-t4 text-ak-leise underline underline-offset-2 hover:text-ak-text"
         >
           {archiv ? '▣ ' : ''}
           {text}
@@ -82,7 +82,7 @@ function tabName(b: NewsBeleg, alle: NewsBeleg[]): string {
   return `${name} · ${BELEG_TYP_LABEL[belegTyp(b.url)]}${wann ? ` ${kurzTag(wann)}` : ''}`
 }
 
-const BTN = 'cursor-pointer rounded border border-slate-600 px-2.5 py-1 text-xs hover:bg-ak-flaeche-2'
+const BTN = 'cursor-pointer rounded border border-ak-rand px-2.5 py-1 text-xs hover:bg-ak-flaeche-2'
 
 /**
  * **Das Fenster füllt den ganzen Bildschirm** und hängt am `<body>`: Im Detail-Panel (transformiert) bezog sich `fixed` auf das Panel,
@@ -94,8 +94,8 @@ function BelegDialog({ belege, betreff, zu }: { belege: NewsBeleg[]; betreff?: s
   /* Hinter dem Dialog bleibt die Seite stehen — und ihre Bildlaufleiste verschwindet (Daniel, 04.10.2026). */
   useSeiteGesperrt(true)
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`Quellen: ${betreff ?? ''}`} className="ak-immer-dunkel fixed inset-0 z-[60] flex flex-col bg-black/90 text-slate-200" onClick={zu}>
-      <div className="shrink-0 border-b border-white/10 bg-ak-flaeche px-4 pt-2" onClick={(e) => e.stopPropagation()}>
+    <div role="dialog" aria-modal="true" aria-label={`Quellen: ${betreff ?? ''}`} className="ak-immer-dunkel fixed inset-0 z-[60] flex flex-col bg-ak-grund/90 text-ak-text" onClick={zu}>
+      <div className="shrink-0 border-b border-ak-linie bg-ak-flaeche px-4 pt-2" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-3 text-sm">
           <b className="min-w-0 flex-1 truncate">{belege.length > 1 ? 'Quellen' : 'Quelle'}{betreff ? `: ${betreff}` : ''}</b>
           <button type="button" onClick={zu} className={BTN}>Schließen</button>
@@ -109,7 +109,7 @@ function BelegDialog({ belege, betreff, zu }: { belege: NewsBeleg[]; betreff?: s
                 role="tab"
                 aria-selected={i === aktiv}
                 onClick={() => setAktiv(i)}
-                className={`shrink-0 cursor-pointer rounded-t border border-b-0 px-3 py-1 text-xs ${i === aktiv ? 'border-slate-500 bg-slate-800 font-bold text-white' : 'border-transparent text-slate-400 hover:text-ak-text'}`}
+                className={`shrink-0 cursor-pointer rounded-t border border-b-0 px-3 py-1 text-xs ${i === aktiv ? 'border-ak-rand bg-ak-flaeche-2 font-bold text-ak-text' : 'border-transparent text-ak-leise hover:text-ak-text'}`}
               >
                 {b.bild && WORKER ? '▣ ' : ''}
                 {tabName(b, belege)}
@@ -193,8 +193,8 @@ export function BelegAnsicht({ beleg, zu, worker = WORKER }: { beleg: NewsBeleg;
   }
   return (
     <>
-      <div className="shrink-0 border-b border-white/10 bg-slate-800 px-4 py-2" onClick={(e) => e.stopPropagation()}>
-        <div className="flex flex-wrap items-center gap-2 text-xs leading-snug text-slate-300">
+      <div className="shrink-0 border-b border-ak-linie bg-ak-flaeche-2 px-4 py-2" onClick={(e) => e.stopPropagation()}>
+        <div className="flex flex-wrap items-center gap-2 text-xs leading-snug text-ak-text">
           <Erklaerung beleg={beleg} mitBild={Boolean(bild)} />
           {x !== undefined && url && (
             <button type="button" onClick={zurFundstelle} className={`${BTN} border-ak-fehler text-ak-fehler-text`}>{markiert ? 'Marke aus' : 'Zur Fundstelle'}</button>
@@ -248,7 +248,7 @@ function BelegBild({ url, alt, einpassen, bereit, children }: { url?: string; al
   const hoehe = fertig ? '' : 'min-h-[60svh]'
   return (
     <div className={`relative ${hoehe} ${einpassen ? 'h-full max-w-full' : 'mx-auto w-full max-w-[1800px]'}`} onClick={(e) => e.stopPropagation()}>
-      {!fertig && <Ladeanzeige label="Beleg wird geladen …" className="absolute inset-0 text-slate-300" />}
+      {!fertig && <Ladeanzeige label="Beleg wird geladen …" className="absolute inset-0 text-ak-text" />}
       {url && (
         <img
           src={url}
@@ -266,7 +266,7 @@ function BelegBild({ url, alt, einpassen, bereit, children }: { url?: string; al
 /** Unsere Messung als Beleg, wo kein Bild möglich ist: was der Anbieter-Katalog an dem Tag zu den Folgen sagte. */
 function Messung({ m }: { m: NonNullable<NewsBeleg['messung']> }) {
   return (
-    <div className="mx-auto max-w-2xl rounded-lg border border-white/10 bg-ak-flaeche p-4 text-sm text-slate-200" onClick={(e) => e.stopPropagation()}>
+    <div className="mx-auto max-w-2xl rounded-lg border border-ak-linie bg-ak-flaeche p-4 text-sm text-ak-text" onClick={(e) => e.stopPropagation()}>
       <p className="mb-2 font-semibold">Unsere Messung vom {datumKurz(m.am)} ({m.quelle})</p>
       <ul className="space-y-1">
         {m.zeilen.map((z) => (

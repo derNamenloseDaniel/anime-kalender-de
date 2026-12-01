@@ -151,7 +151,7 @@ function fortschrittVon(release: Release, t: Translate): string {
 }
 
 /** „ab“ oder „seit“ — ein nacktes Datum sagt beides nicht; bei TV-Sichtungen der nächste Sendetag, sonst die letzte Sichtung. */
-function terminTeil(release: Release, tvText: TvText | undefined, today: string, t: Translate): string | undefined {
+export function terminTeil(release: Release, tvText: TvText | undefined, today: string, t: Translate): string | undefined {
   if (tvText) return tvText.text
   if (release.tvLetzteSichtung && release.platform !== 'tv') return t('detail.neuAm', { d: formatDate(release.tvLetzteSichtung) })
   if (release.tvLetzteSichtung) {

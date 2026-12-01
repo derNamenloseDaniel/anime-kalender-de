@@ -5,6 +5,7 @@
  */
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { seitAbText } from '../web/src/components/detail/seit-datum.ts'
+import { terminTeil } from '../web/src/components/detail/termin-zeile.tsx'
 import { seitDatumVon } from '../web/src/components/detail/chips-regeln.ts'
 import { artName } from '../web/src/lib/kachel-folgen.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
@@ -20,6 +21,8 @@ const heute = '2026-12-01'
 const ev = (o: Partial<ReleaseEvent> = {}): ReleaseEvent =>
   ({ id: 'bf@2026-12-10', releaseSlug: 'bf-netflix', titleId: 1, name: 'BF', date: '2026-12-10', releaseType: 'batch', platform: 'netflix', episodeCount: 24, imAngebot: true, ...o }) as unknown as ReleaseEvent
 
+const rel = (estimated: boolean) => ({ slug: 'r', platform: 'netflix', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-12-10', estimated } }) as unknown as Release
+
 console.log('\nPanel „ab …“:')
 const ab = (geschaetzt?: boolean, datum = '2026-12-10') => seitAbText(datum, heute, translate, geschaetzt)
 pruefe('geschätzt, künftig: „ab ≈ 10.12.2026“', ab(true) === 'ab ≈ 10.12.2026', ab(true))
@@ -28,6 +31,10 @@ pruefe('ohne Angabe: kein ≈', ab(undefined) === 'ab 10.12.2026', ab(undefined)
 pruefe('geschätzt, vergangen: „seit ≈ 20.11.2026“', ab(true, '2026-11-20') === 'seit ≈ 20.11.2026', ab(true, '2026-11-20'))
 pruefe('belegt, vergangen: „seit 20.11.2026“', ab(false, '2026-11-20') === 'seit 20.11.2026', ab(false, '2026-11-20'))
 pruefe('ohne Datum: nichts', seitAbText(undefined, heute, translate, true) === undefined)
+
+const zeile = (estimated: boolean) => terminTeil(rel(estimated), undefined, heute, translate)
+pruefe('Panel-Zeile eines geschätzten Releases: „ab ≈ 10.12.2026“', zeile(true) === 'ab ≈ 10.12.2026', zeile(true))
+pruefe('Panel-Zeile eines belegten Releases: „ab 10.12.2026“', zeile(false) === 'ab 10.12.2026', zeile(false))
 
 console.log('\nFahne der Kachel:')
 pruefe('geschätzt ohne Uhrzeit: „≈ Neu bei Netflix“', artName('imAngebot', [ev({ estimated: true })], translate) === '≈ Neu bei Netflix', artName('imAngebot', [ev({ estimated: true })], translate))
@@ -38,7 +45,6 @@ pruefe('Fahne „Staffelstart“ belegt: kein ≈', !artName('start', [ev({ imAn
 pruefe('im Bündel zählt der Termin mit Marke, nicht der erste', artName('imAngebot', [ev({ estimated: true, imAngebot: false }), ev()], translate) === 'Neu bei Netflix')
 
 console.log('\nPille unten:')
-const rel = (estimated: boolean) => ({ slug: 'r', platform: 'netflix', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-12-10', estimated } }) as unknown as Release
 pruefe('ein geschätzter Tag steht nie als „seit/ab“ in der Pille', seitDatumVon('netflix', [rel(true)]) === undefined)
 pruefe('ein belegter steht dort', seitDatumVon('netflix', [rel(false)]) === '2026-12-10')
 

@@ -64,6 +64,10 @@ pruefe('TMDB-Staffel mit 7 statt 8 Folgen: nichts', direkt(serie(), staffel(1, 7
 pruefe('TMDB-Staffel mit 9 statt 8 Folgen: nichts', direkt(serie(), staffel(1, 9, '1984-12-13')) === undefined)
 pruefe('Nummernlücke (Folge 4 fehlt): nichts', direkt(serie(), fs8.filter((f) => f.e !== 4)) === undefined)
 pruefe('anderer Seriennamen bei TMDB: nichts', direkt(serie(), fs8, undefined, 'Etwas ganz anderes') === undefined)
+const mitDoppelpunkt = serie({ titleDe: 'Beispielreihe: Der lange Untertitel', titleRomaji: 'Beispielreihe: Der lange Untertitel' })
+pruefe('TMDB führt den Untertitel selbst im Namen: voller Name gleicht', direkt(mitDoppelpunkt, fs8, undefined, 'Beispielreihe: Der lange Untertitel')?.size === 8)
+pruefe('ohne TMDB-Eintrag: nichts, kein Absturz', tmdbAlleinStaffel(serie(), 'Beispielreihe', undefined, [1, 2, 3, 4, 5, 6, 7, 8], new Map()) === undefined)
+pruefe('TMDB-Eintrag ohne Folgen: nichts, kein Absturz', tmdbAlleinStaffel(serie(), 'Beispielreihe', { nameDe: 'Beispielreihe' }, [1, 2, 3, 4, 5, 6, 7, 8], new Map()) === undefined)
 pruefe('OVA: nichts', direkt(serie({ format: 'OVA' }), fs8) === undefined)
 pruefe('unter sechs Folgen: nichts', direkt(serie({ episodes: 5 }), staffel(1, 5, '1984-12-13')) === undefined)
 pruefe('genau sechs Folgen (Grenze): Titel', direkt(serie({ episodes: 6 }), staffel(1, 6, '1984-12-13'))?.size === 6)
@@ -86,6 +90,7 @@ pruefe('ohne vorhandene Titel: Sendedaten steigen mit der Nummer: Titel', direkt
 pruefe('ohne vorhandene Titel: Sendedaten fallen irgendwo: nichts', direkt(serie(), verlauf([...tage.slice(0, 4), '1984-01-01', ...tage.slice(5)])) === undefined)
 pruefe('ohne vorhandene Titel: letzte Folge ohne Datum: nichts', direkt(serie(), verlauf([...tage.slice(0, 7), null])) === undefined)
 pruefe('ohne vorhandene Titel: erste Folge ohne Datum: nichts', direkt(serie(), verlauf([null, ...tage.slice(1)])) === undefined)
+pruefe('ohne vorhandene Titel: gar kein Sendedatum (noch nicht ausgestrahlt): nichts', direkt(serie(), verlauf(tage.map(() => null))) === undefined)
 pruefe('mit vorhandenen Titeln zählt das Sendedatum nicht', direkt(serie(), verlauf([...tage.slice(0, 4), '1984-01-01', ...tage.slice(5)]), stimmt)?.size === 8)
 
 console.log('\nVorhandenes bleibt')

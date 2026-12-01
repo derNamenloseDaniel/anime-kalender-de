@@ -8,7 +8,7 @@ import { Tooltip } from '../ui.tsx'
 
 /** Nur das Zeichen: 44 × 44, rund — „Ausblenden“ braucht kein Wort, der Name steht in `aria-label` und `title`. */
 const KNOPF_ZEICHEN =
-  'inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-slate-300 text-ak-text transition hover:bg-ak-flaeche-2 dark:border-white/20'
+  'inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-ak-rand text-ak-text transition hover:bg-ak-flaeche-2'
 /** Gemerkt: Goldverlauf, Regeln in `styles.css` (`.ak-merken-an`). */
 const AN = 'ak-merken-an'
 

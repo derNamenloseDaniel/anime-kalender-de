@@ -76,14 +76,9 @@ function dokumentAttrappe(w) {
   return { createElement: frame, body: { appendChild: (el) => w.frames.push(el) } }
 }
 
-/** Eine Sandkasten-Welt. `imFrame` wählt, welche Seite gespielt wird. */
-function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswahl = {} } = {}) {
-  const w = { uhr: 1_000_000, geklickt: 0, neugeladen: 0, frames: [], gepostet: [], briefkasten: 0, gezeichnet: 0, gemerkt: [], hoerer: {}, timer: new Map(), timerNr: 0 }
-  const fenster = {}
-  fenster.top = imFrame ? {} : fenster
-  fenster.parent = { postMessage: (d) => w.gepostet.push(d) }
-  fenster.addEventListener = (art, fn) => (w.hoerer[art] ??= []).push(fn)
-  const kontext = {
+/** Die Vorgaben des Sandkastens: Uhr, Speicher, Seite und Listen, die `amazon.js` aus dem Block erwartet. */
+function kontextVorgaben(w, fenster, speicher, suchen) {
+  return {
     Date: class extends Date {
       static now() {
         return w.uhr
@@ -133,6 +128,16 @@ function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswah
     },
     letzteSignatur: null,
   }
+}
+
+/** Eine Sandkasten-Welt. `imFrame` wählt, welche Seite gespielt wird. */
+function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswahl = {} } = {}) {
+  const w = { uhr: 1_000_000, geklickt: 0, neugeladen: 0, frames: [], gepostet: [], briefkasten: 0, gezeichnet: 0, gemerkt: [], hoerer: {}, timer: new Map(), timerNr: 0 }
+  const fenster = {}
+  fenster.top = imFrame ? {} : fenster
+  fenster.parent = { postMessage: (d) => w.gepostet.push(d) }
+  fenster.addEventListener = (art, fn) => (w.hoerer[art] ??= []).push(fn)
+  const kontext = kontextVorgaben(w, fenster, speicher, suchen)
   vm.createContext(kontext)
   kontext.selbstGemeldeteSeiten = new Set()
   kontext.auswahlKopf = (u) => suchen[u] ?? null

@@ -1,5 +1,7 @@
 [
   { "name": "Kontrolle (unmutiert)", "tests": ["node tools/zug-halt.test.mjs"], "aenderungen": [] },
+  { "name": "halt rueckgaengig: Abbruch-Fehler verschluckt", "tests": ["node tools/zug-halt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-halt.mjs", "suche": "      return `Revert von #${b.nr} (${b.sha.slice(0, 9)}) gescheitert: ${fehlerText(e)}; Abbruch ebenfalls: ${fehlerText(abbruch)}`", "ersetze": "      void abbruch" }] },
+  { "name": "halt ruecknahmeText: Zug-Kopf statt Fahrt", "tests": ["node tools/zug-halt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-halt.mjs", "suche": "hat die Sammelfahrt ${fahrtKopf.slice(0, 9)}", "ersetze": "hat die Sammelfahrt ${revertKopf.slice(0, 9)}" }] },
 
   { "name": "fahrt reagiereAufRot: ohne Schalter scharf", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (ctx.schieben !== true || ctx.trocken) {", "ersetze": "if (ctx.trocken) {" }] },
   { "name": "fahrt reagiereAufRot: trocken scharf", "tests": ["node tools/zug-fahrt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-fahrt.mjs", "suche": "if (ctx.schieben !== true || ctx.trocken) {", "ersetze": "if (ctx.schieben !== true) {" }] },

@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { haltGesetzt, haltZeile, nimmAusDemZug, setzeHalt, zugHaltZeilen } from './zug-halt.mjs'
+import { haltGesetzt, haltZeile, nimmAusDemZug, ruecknahmeText, setzeHalt, zugHaltZeilen } from './zug-halt.mjs'
 import { revertPlan, zugEintraege } from './zug.mjs'
 import { gitIn } from './zug-fahrt.mjs'
 
@@ -126,6 +126,18 @@ console.log('nimmAusDemZug (echtes git)')
   const r = nimmAusDemZug(w.git, w.plan(102))
   pruefe('Revert-Konflikt → nein mit Grund, zug unverändert', r.art === 'nein' && /^Revert von #102 \([0-9a-f]{9}\) hat einen Konflikt/.test(r.grund) && w.ref('refs/heads/zug') === zugVorher, r)
   pruefe('kein halber Revert im Klon', w.git(['status', '--porcelain']).trim() === '', w.git(['status', '--porcelain']))
+  const plan = w.plan(102)
+  const git = (a) => {
+    if (a[0] === 'revert' && a[1] === '--abort') throw Object.assign(new Error('x'), { stderr: 'error: no revert in progress\n' })
+    return w.git(a)
+  }
+  const r2 = nimmAusDemZug(git, plan)
+  pruefe('Revert-Konflikt und Abbruch scheitert → nein mit beiden Ursachen', r2.art === 'nein' && /^Revert von #102 \([0-9a-f]{9}\) gescheitert: .+; Abbruch ebenfalls: error: no revert in progress$/.test(r2.grund), r2)
+  w.git(['revert', '--abort'])
+}
+{
+  const t = ruecknahmeText(900041, 'a'.repeat(40), 'b'.repeat(40))
+  pruefe('Kommentar am zurückgenommenen PR nennt PR, Fahrt, neuen Zug-Kopf und den Weg zurück', t === 'Dieser PR (#900041) hat die Sammelfahrt aaaaaaaaa rot gemacht (Schuldsuche: Job und Dateien, Probe „main allein“ grün). Er ist aus dem Zug genommen (zug steht auf bbbbbbbbb). Bitte den Fehler beheben und neu gegen `zug` einreichen.', t)
 }
 {
   const w = welt()

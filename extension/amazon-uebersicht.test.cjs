@@ -81,6 +81,135 @@ const TEST_LISTE = {
 }
 const ECHTE_LISTE = TEST_LISTE
 
+/* Ein DOM-Element, das gerade genug kann; `alle` ist die Liste, aus der `remove()` es streicht. */
+function machElement(tag, alle) {
+  const el = {
+    tag,
+    className: '',
+    dataset: {},
+    disabled: false,
+    value: '',
+    type: '',
+    href: '',
+    title: '',
+    placeholder: '',
+    style: {},
+    _text: '',
+    children: [],
+    hoerer: {},
+    classList: {
+      toggle(name, an) {
+        const hat = el.className.split(' ').includes(name)
+        const soll = an === undefined ? !hat : an
+        const teile = el.className.split(' ').filter((t) => t && t !== name)
+        if (soll) teile.push(name)
+        el.className = teile.join(' ')
+        return soll
+      },
+      add(name) {
+        el.classList.toggle(name, true)
+      },
+      contains: (name) => el.className.split(' ').includes(name),
+    },
+    appendChild(kind) {
+      el.children.push(kind)
+      return kind
+    },
+    remove() {
+      const i = alle.indexOf(el)
+      if (i >= 0) alle.splice(i, 1)
+    },
+    addEventListener(art, fn) {
+      el.hoerer[art] = fn
+    },
+    focus() {},
+    /*
+      Ein Element kann in sich suchen — der Dialog tut das, um sein
+      Suchfeld zu finden. Ohne diese beiden Zeilen scheitert jede
+      Zusicherung, die den Dialog wirklich öffnet, an der Attrappe statt
+      am Code.
+    */
+    querySelector(wahl) {
+      const passt = (k) =>
+        wahl.startsWith('.') ? (k.className || '').split(' ').includes(wahl.slice(1)) : k.tag === wahl
+      for (const kind of el.children) {
+        if (passt(kind)) return kind
+        const tiefer = kind.querySelector?.(wahl)
+        if (tiefer) return tiefer
+      }
+      return null
+    },
+    querySelectorAll: () => [],
+    get textContent() {
+      return el._text + el.children.map((k) => k.textContent).join(' ')
+    },
+    set textContent(v) {
+      el._text = v
+      el.children = []
+    },
+  }
+  return el
+}
+
+/* Die Widget-Antwort, die Amazon zu einem gesetzten Seiten-Quelltext schickt; null, wenn er keine Folgen beschreibt. */
+function widgetAntwort(wert, traeger) {
+  const spuren = [...wert.matchAll(/"audioTracks"\s*:\s*\[([^\]]*)\]/g)]
+  const nummern = [...wert.matchAll(/"episodeNumber"\s*:\s*(\d+)/g)]
+  if (!spuren.length || !nummern.length) return null
+  const funde = []
+  let i = 0
+  for (const s of spuren) {
+    while (i < nummern.length && (nummern[i].index ?? 0) < (s.index ?? 0)) i++
+    if (i >= nummern.length) break
+    const namen = [...s[1].matchAll(/"displayName"\s*:\s*"([^"]+)"/g)].map((m) => m[1])
+    funde.push({
+      nummer: Number(nummern[i][1]),
+      sprachen: namen.length
+        ? namen
+        : s[1]
+            .split(',')
+            .map((x) => x.trim().replace(/^"|"$/g, ''))
+            .filter((x) => x && !x.includes(':') && !x.includes('{')),
+    })
+  }
+  const gesamt = Number(/"episodeCount"\s*:\s*(\d+)/.exec(wert)?.[1]) || null
+  const asin = /titleID\\*"\s*:\s*\\*"([A-Z0-9]{10,32})/.exec(wert)?.[1] ?? null
+  /*
+    Seit dem 15.09.2026 liest `abos()` die Zugänge aus dem Schnappschuss
+    (`seite.zugaenge`), wie ihn `amazon-leser.js` aus dem Aktionsblock baut.
+    Die Kulisse schickt sie deshalb mit, statt sie im Quelltext liegen zu lassen.
+  */
+  const zugaenge = [...new Set([...wert.matchAll(/"benefitId"\s*:\s*"([^"]+)"/g)].map((m) => m[1]))]
+  /* Kennung und Staffel ebenso — `asinAusSeite()` und `staffelAusSeite()` suchen nicht mehr selbst. */
+  const staffel = Number(/"seasonNumber\\*"\s*:\s*(\d+)/.exec(wert)?.[1]) || null
+  const kaufbar = /Als Kauf-?\s*(oder Leihtitel|titel)\s*verfügbar|(Folge|Staffel)\s+\d+\s+kaufen|Kaufen\s+(SD|HD|UHD)\b/i.test(wert)
+  const leihbar = /Leihtitel|Leihen\s+(SD|HD|UHD)\b/.test(wert)
+  const seite = {
+    ...(zugaenge.length ? { zugaenge } : {}),
+    ...(kaufbar ? { kaufbar } : {}),
+    ...(leihbar ? { leihbar } : {}),
+    ...(asin ? { kennung: asin } : {}),
+    ...(staffel ? { staffel } : {}),
+  }
+  return {
+    marke: 'ak-amazon-folgen',
+    /* Die Adresse kommt vom Traeger: window.location gibt es hier nicht. */
+    fuerAdresse: traeger.adresse?.pathname,
+    gesamt,
+    /*
+      Kein `ersetzt`-Flag: Seit 2.3 entscheidet die Adresse, ob ein Stand
+      alt ist. Das Flag setzt zusaetzlich `frischeStaffel`, und das
+      blockiert `quelltextPasst()`, solange die Kennung im Quelltext eine
+      andere ist als die der Adresse — bei einer Sammelseite ist sie das
+      immer.
+    */
+    ersetzt: false,
+    asin: null,
+    funde,
+    ...(Object.keys(seite).length ? { seite } : {}),
+  }
+}
+
 /**
  * Ein DOM, das gerade genug kann.
  *
@@ -94,80 +223,12 @@ const traegerVon = (sandkasten) => traegerListe.get(sandkasten) ?? {}
 
 function machDom(traeger = { hoerer: null, fenster: null, adresse: null }) {
   const alle = []
-  function element(tag) {
-    const el = {
-      tag,
-      className: '',
-      dataset: {},
-      disabled: false,
-      value: '',
-      type: '',
-      href: '',
-      title: '',
-      placeholder: '',
-      style: {},
-      _text: '',
-      children: [],
-      hoerer: {},
-      classList: {
-        toggle(name, an) {
-          const hat = el.className.split(' ').includes(name)
-          const soll = an === undefined ? !hat : an
-          const teile = el.className.split(' ').filter((t) => t && t !== name)
-          if (soll) teile.push(name)
-          el.className = teile.join(' ')
-          return soll
-        },
-        add(name) {
-          el.classList.toggle(name, true)
-        },
-        contains: (name) => el.className.split(' ').includes(name),
-      },
-      appendChild(kind) {
-        el.children.push(kind)
-        return kind
-      },
-      remove() {
-        const i = alle.indexOf(el)
-        if (i >= 0) alle.splice(i, 1)
-      },
-      addEventListener(art, fn) {
-        el.hoerer[art] = fn
-      },
-      focus() {},
-      /*
-        Ein Element kann in sich suchen — der Dialog tut das, um sein
-        Suchfeld zu finden. Ohne diese beiden Zeilen scheitert jede
-        Zusicherung, die den Dialog wirklich öffnet, an der Attrappe statt
-        am Code.
-      */
-      querySelector(wahl) {
-        const passt = (k) =>
-          wahl.startsWith('.') ? (k.className || '').split(' ').includes(wahl.slice(1)) : k.tag === wahl
-        for (const kind of el.children) {
-          if (passt(kind)) return kind
-          const tiefer = kind.querySelector?.(wahl)
-          if (tiefer) return tiefer
-        }
-        return null
-      },
-      querySelectorAll: () => [],
-      get textContent() {
-        return el._text + el.children.map((k) => k.textContent).join(' ')
-      },
-      set textContent(v) {
-        el._text = v
-        el.children = []
-      },
-    }
-    return el
-  }
-  const body = element('body')
+  const body = machElement('body', alle)
   return {
     alle,
     body,
     createElement(tag) {
-      return Object.assign(element(tag), ATTRAPPE)
+      return Object.assign(machElement(tag, alle), ATTRAPPE)
     },
     /**
      * **Ein gesetzter Quelltext löst die Widget-Antwort aus, die er beschreibt.**
@@ -193,64 +254,8 @@ function machDom(traeger = { hoerer: null, fenster: null, adresse: null }) {
       },
       set innerHTML(wert) {
         this._html = wert
-        const spuren = [...wert.matchAll(/"audioTracks"\s*:\s*\[([^\]]*)\]/g)]
-        const nummern = [...wert.matchAll(/"episodeNumber"\s*:\s*(\d+)/g)]
-        if (!spuren.length || !nummern.length) return
-        const funde = []
-        let i = 0
-        for (const s of spuren) {
-          while (i < nummern.length && (nummern[i].index ?? 0) < (s.index ?? 0)) i++
-          if (i >= nummern.length) break
-          const namen = [...s[1].matchAll(/"displayName"\s*:\s*"([^"]+)"/g)].map((m) => m[1])
-          funde.push({
-            nummer: Number(nummern[i][1]),
-            sprachen: namen.length
-              ? namen
-              : s[1]
-                  .split(',')
-                  .map((x) => x.trim().replace(/^"|"$/g, ''))
-                  .filter((x) => x && !x.includes(':') && !x.includes('{')),
-          })
-        }
-        const gesamt = Number(/"episodeCount"\s*:\s*(\d+)/.exec(wert)?.[1]) || null
-        const asin = /titleID\\*"\s*:\s*\\*"([A-Z0-9]{10,32})/.exec(wert)?.[1] ?? null
-        /*
-          Seit dem 15.09.2026 liest `abos()` die Zugänge aus dem Schnappschuss
-          (`seite.zugaenge`), wie ihn `amazon-leser.js` aus dem Aktionsblock baut.
-          Die Kulisse schickt sie deshalb mit, statt sie im Quelltext liegen zu lassen.
-        */
-        const zugaenge = [...new Set([...wert.matchAll(/"benefitId"\s*:\s*"([^"]+)"/g)].map((m) => m[1]))]
-        /* Kennung und Staffel ebenso — `asinAusSeite()` und `staffelAusSeite()` suchen nicht mehr selbst. */
-        const staffel = Number(/"seasonNumber\\*"\s*:\s*(\d+)/.exec(wert)?.[1]) || null
-        const kaufbar = /Als Kauf-?\s*(oder Leihtitel|titel)\s*verfügbar|(Folge|Staffel)\s+\d+\s+kaufen|Kaufen\s+(SD|HD|UHD)\b/i.test(wert)
-        const leihbar = /Leihtitel|Leihen\s+(SD|HD|UHD)\b/.test(wert)
-        const seite = {
-          ...(zugaenge.length ? { zugaenge } : {}),
-          ...(kaufbar ? { kaufbar } : {}),
-          ...(leihbar ? { leihbar } : {}),
-          ...(asin ? { kennung: asin } : {}),
-          ...(staffel ? { staffel } : {}),
-        }
-        traeger.hoerer?.({
-          source: traeger.fenster,
-          data: {
-            marke: 'ak-amazon-folgen',
-            /* Die Adresse kommt vom Traeger: window.location gibt es hier nicht. */
-            fuerAdresse: traeger.adresse?.pathname,
-            gesamt,
-            /*
-              Kein `ersetzt`-Flag: Seit 2.3 entscheidet die Adresse, ob ein Stand
-              alt ist. Das Flag setzt zusaetzlich `frischeStaffel`, und das
-              blockiert `quelltextPasst()`, solange die Kennung im Quelltext eine
-              andere ist als die der Adresse — bei einer Sammelseite ist sie das
-              immer.
-            */
-            ersetzt: false,
-            asin: null,
-            funde,
-            ...(Object.keys(seite).length ? { seite } : {}),
-          },
-        })
+        const antwort = widgetAntwort(wert, traeger)
+        if (antwort) traeger.hoerer?.({ source: traeger.fenster, data: antwort })
       },
     },
   }

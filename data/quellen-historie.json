@@ -1387,11 +1387,19 @@
   ],
   "my-love-story-with-yamada-kun-vol2": [
     {
+      "url": "https://www.anisearch.de/article/191580,my-love-story-with-yamada-kun-at-lv999-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-01",
+      "sagt": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-28",
       "sagt": "2027-02-05",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2026-12-18"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -1407,7 +1415,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-06",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2026-12-18"
     },
     {
       "url": "https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/",
@@ -1415,7 +1423,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-02",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2026-12-18"
     }
   ],
   "bocchi-the-rock-vol2": [
@@ -9767,16 +9775,27 @@
   ],
   "shin-chan-vol16": [
     {
+      "url": "https://www.anisearch.de/article/220794,shin-chan-vol-16",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-01",
+      "sagt": "2026-12-11",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-16-DVD/7777436POY",
       "name": "shop.polyband.de",
       "gesehenAm": "2026-11-29",
-      "stand": "aktuell"
+      "sagt": "2026-11-27",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2026-12-11"
     },
     {
       "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-29",
-      "stand": "aktuell"
+      "sagt": "2026-11-27",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2026-12-11"
     }
   ],
   "banana-fish-netflix": [

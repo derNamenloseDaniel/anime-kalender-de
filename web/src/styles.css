@@ -205,6 +205,9 @@ html:not(.dark) {
 
 :root {
   color-scheme: dark;
+  /* Logo „Block AK“: in beiden Themen gleich (wie das Favicon). */
+  --ak-logo-grund: #0d0f14;
+  --ak-logo-marke: #ff5a36;
 }
 
 html,

@@ -86,7 +86,7 @@ export function Steuerleiste(p: SteuerProps) {
     >
       <FilterZeichen />
       <span className="hidden sm:inline">{t('filter.button')}</span>
-      {p.filterAnzahl > 0 && <span className="rounded-full bg-[#0d0f14] px-1.5 text-[11px] text-[#f2f1ee]">{p.filterAnzahl}</span>}
+      {p.filterAnzahl > 0 && <span className="rounded-full ak-immer-dunkel bg-ak-grund px-1.5 text-[11px] text-ak-text">{p.filterAnzahl}</span>}
     </button>
   )
   return (

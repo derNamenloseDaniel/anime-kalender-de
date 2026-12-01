@@ -92,9 +92,9 @@ pruefe('Woche Katalog ohne Favorit behält den Glanz', katalog.includes('ak-kata
 console.log('Kino-Saal:')
 const saalFav = klassen(woche(undefined, true, 'kino'), 'bg-ak-flaeche-2')
 pruefe('Saal + Favorit: Saal-Kachel', saalFav.includes('ak-saal'), saalFav)
-pruefe('Saal + Favorit: Gold, kein Saal-Ring (ring-white/10, ring-1)', ringe(saalFav).farben.join() === 'ring-ak-favorit-rand' && ringe(saalFav).breiten.join() === 'ring-3', ringe(saalFav))
+pruefe('Saal + Favorit: Gold, kein Saal-Ring (ring-ak-marke/10, ring-1)', ringe(saalFav).farben.join() === 'ring-ak-favorit-rand' && ringe(saalFav).breiten.join() === 'ring-3', ringe(saalFav))
 const saal = klassen(woche(undefined, false, 'kino'), 'bg-ak-flaeche-2')
-pruefe('Saal ohne Favorit behält ring-1 ring-white/10', ringe(saal).farben.join() === 'ring-white/10' && ringe(saal).breiten.join() === 'ring-1', ringe(saal))
+pruefe('Saal ohne Favorit behält ring-1 ring-ak-marke/10', ringe(saal).farben.join() === 'ring-ak-marke/10' && ringe(saal).breiten.join() === 'ring-1', ringe(saal))
 
 console.log('Monats-Cover:')
 for (const f of FAELLE) {

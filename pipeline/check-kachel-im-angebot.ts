@@ -45,7 +45,7 @@ const posterKarte = readFileSync(new URL('../web/src/components/kalender/PosterK
 const monatsansicht = readFileSync(new URL('../web/src/components/MonthView.tsx', import.meta.url), 'utf8')
 pruefe('PosterKarte: die Breite kommt aus istBreit', /const breit = istBreit\(p\.art\)/.test(posterKarte))
 pruefe('PosterKarte und Monat: Fahnentext über artName, nie t(ART_STIL[…].name)', !/t\(ART_STIL\[[^\]]*\]\.name\)/.test(posterKarte + monatsansicht))
-pruefe('PosterKarte: die Fahne bekommt die Termine der Kachel', posterKarte.includes('<ArtFahne art={p.art} termine={(p.anbieter ?? [p.buendel ?? [p.event]]).flat()} />'))
+pruefe('PosterKarte: die Fahne bekommt die Termine der Kachel', posterKarte.includes('<ArtFahne art={p.art} termine={(p.anbieter ?? [p.buendel ?? [p.event]]).flat()} data={p.data} />'))
 
 console.log('\nKeine Dopplung: Nennt die Fahne den Anbieter, steht er nicht noch einmal daneben:')
 const netflix = ev({ id: 'n@2026-03-31', platform: 'netflix' })

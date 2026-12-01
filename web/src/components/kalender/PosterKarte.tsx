@@ -14,16 +14,19 @@ import { AnbieterAngaben } from './AnbieterAngaben.tsx'
 import { anbieterVerlauf, zeitGemeinsam, type AnbieterKachel } from '../../lib/anbieter-kachel.ts'
 import { PremiereMarke } from './PremiereMarke.tsx'
 import { ART_STIL, artName, istBreit, randKlassen, type KartenArt } from '../../lib/kachel-folgen.ts'
+import type { Dataset } from '../../lib/data.ts'
 import { istKinoSaal, KinoBuehne, SAAL_FENSTER, SAAL_KNOEPFE, SAAL_MARKEN, SAAL_STERN } from './KinoBuehne.tsx'
 import { FundstellenZeichen, TrefferName } from '../Suchtreffer.tsx'
 
-const KNOPF_GRUND = 'flex items-center gap-0.5 rounded-full bg-[rgba(13,15,20,.72)] px-0.5 text-[#f2f1ee]'
+const KNOPF_GRUND = 'flex items-center gap-0.5 rounded-full bg-[rgba(13,15,20,.72)] px-0.5 text-ak-text ak-immer-dunkel'
 const ERST_BEIM_ZEIGEN = 'transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0'
 
 export interface PosterKarteProps {
   event: ReleaseEvent
   title?: Title
   art?: KartenArt
+  /** Bestand für die Fahne: ohne ihn trägt eine geschätzte Staffelstart-/-finale-Fahne kein „≈“. */
+  data?: Dataset
   /** Alle Termine desselben Titels beim selben Anbieter am selben Tag (`buendeleTermine`); der erste ist `event`. */
   buendel?: ReleaseEvent[]
   /** Derselbe Titel bei mehreren Anbietern am selben Tag (`vereineAnbieter`): geteilte Farbleiste, Angaben je Anbieter. */
@@ -143,7 +146,7 @@ function PosterCover(p: PosterKarteProps & { breit: boolean; saal: boolean }) {
         p.favorite ? 'ring-3' : p.breit ? 'ring-2' : '',
         p.saal ? 'ak-saal' : '',
         /* Der Saal-Rand weicht dem Favoriten-Ring (ein Saal hat nie eine Art), sonst schlüge seine Ringfarbe im CSS die goldene (Reihenfolge der Stylesheet-Regeln). */
-        p.saal && !p.favorite ? 'ring-1 ring-white/10' : '',
+        p.saal && !p.favorite ? 'ring-1 ring-ak-marke/10' : '',
         rand.aussen,
         p.art === 'katalog' && !p.favorite ? 'ak-katalog-glanz' : '',
       ].join(' ')}
@@ -164,7 +167,7 @@ function PosterCover(p: PosterKarteProps & { breit: boolean; saal: boolean }) {
       {rand.innen && <span className={`pointer-events-none absolute inset-0 rounded-t-xl border border-ak-grund inset-ring-2 ${rand.innen}`} />}
       <span className={['absolute flex flex-wrap items-center gap-1.5', p.saal ? SAAL_MARKEN : 'top-2 left-2'].join(' ')}>
         {(!p.anbieter || zeitGemeinsam(p.anbieter)) && <ZeitMarke event={p.event} t={t} angabe={p.zeitAngabe} />}
-        {p.art && <ArtFahne art={p.art} termine={(p.anbieter ?? [p.buendel ?? [p.event]]).flat()} />}
+        {p.art && <ArtFahne art={p.art} termine={(p.anbieter ?? [p.buendel ?? [p.event]]).flat()} data={p.data} />}
         {p.event.premiere && <PremiereMarke platform={p.event.platform} vorher={p.event.premiereVorher} className="px-2 py-0.5" />}
       </span>
       <CoverAktionen {...p} saal={p.saal} />
@@ -216,14 +219,14 @@ function CoverAktionen(p: PosterKarteProps & { saal: boolean }) {
   )
 }
 
-function ArtFahne({ art, termine }: { art: KartenArt; termine: ReleaseEvent[] }) {
+function ArtFahne({ art, termine, data }: { art: KartenArt; termine: ReleaseEvent[]; data?: Dataset }) {
   const { t } = useLang()
   return (
     <Tooltip text={t(ART_STIL[art].hinweis)} seite="oben">
       <span
-        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold uppercase leading-tight tracking-[0.04em] text-[#0d0f14]', ART_STIL[art].fahne].join(' ')}
+        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold uppercase leading-tight tracking-[0.04em] text-ak-auf-akzent', ART_STIL[art].fahne].join(' ')}
       >
-        {artName(art, termine, t)}
+        {artName(art, termine, t, data)}
       </span>
     </Tooltip>
   )

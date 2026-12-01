@@ -18,7 +18,7 @@ export function AboBeenden({ state, setState }: { state: AbmeldeState; setState:
         <span className="text-[13px] text-ak-leise">{t('news.unsubDone')}</span>
       ) : abmeldeState === 'fragt' ? (
         <span className="flex items-center gap-2 text-[13px]">
-          <span className="text-slate-600 dark:text-slate-300">{t('news.unsubConfirm')}</span>
+          <span className="text-ak-leise">{t('news.unsubConfirm')}</span>
           <button
             type="button"
             onClick={() => {
@@ -36,7 +36,7 @@ export function AboBeenden({ state, setState }: { state: AbmeldeState; setState:
           <button
             type="button"
             onClick={() => setAbmeldeState('idle')}
-            className="cursor-pointer text-slate-500 underline underline-offset-2 hover:text-ak-text"
+            className="cursor-pointer text-ak-leise underline underline-offset-2 hover:text-ak-text"
           >
             {t('news.unsubNo')}
           </button>

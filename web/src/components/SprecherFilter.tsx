@@ -101,7 +101,7 @@ function SprecherPillen({ t, filters, onChange }: { t: Translate; filters: Filte
             ].join(' ')}
           >
             {name}
-            <button type="button" onClick={() => tausche(name, istMit ? 'exclude' : 'include')} aria-label={t('filter.sprecher.umschalten', { name, art })} className={`${knopf} bg-black/10 dark:bg-white/10`}>
+            <button type="button" onClick={() => tausche(name, istMit ? 'exclude' : 'include')} aria-label={t('filter.sprecher.umschalten', { name, art })} className={`${knopf} bg-ak-text/10`}>
               {art}
             </button>
             <button type="button" onClick={() => tausche(name, istMit ? 'include' : 'exclude')} aria-label={t('filter.entfernen', { name })} className={knopf}>

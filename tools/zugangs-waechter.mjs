@@ -152,6 +152,7 @@ function weckerBefund(ghAufruf = gh, jetzt = Date.now()) {
 /** Weckplan-Workflows, die die Wache bewusst nicht nachholt, mit Grund. */
 export const OHNE_WACHE = {
   'nacht-merger.yml': 'der Wecker startet ihn nur bei offenem PR mit Freigabe (30.11.2026); Stille ist kein Ausfall, die Wache würde alle 3 h einen Leerlauf starten und rot melden',
+  'zug-fahrt.yml': 'der Wecker startet die Fahrt nur, wenn der Zug Fracht hat (01.12.2026); Stille ist kein Ausfall, ein leerer Zug fährt nicht',
 }
 
 /** Workflows, die der Wecker startet, die `wecker-wache.yml` aber nicht nachholen würde (leer = stimmig). */

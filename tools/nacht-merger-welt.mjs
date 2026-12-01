@@ -6,6 +6,7 @@ import { appendFileSync } from 'node:fs'
 import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
+import { leseZugAktiv } from './zug-aktiv.mjs'
 
 const BAU = 'bestand-bauen.yml'
 /** Frist für `pr-stufe` (lädt den Diff über gh): Messung steht beim Eintrag in der PR-Beschreibung. */
@@ -61,7 +62,7 @@ export function stufeVon(nummer, ausfuehren) {
   }
 }
 
-export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t) } = {}) {
+export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
@@ -70,8 +71,10 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       zeileAus(t)
       if (zusammenfassung) appendFileSync(zusammenfassung, `${t}\n`)
     },
-    offene: () =>
-      JSON.parse(gh(['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'number,title,body,headRefOid,headRefName,isDraft,createdAt,reviewDecision,mergeStateStatus,changedFiles'])).map((p) => ({
+    offene: () => {
+      // Schalter aus dem Checkout (der Merger läuft auf main): einmal je Liste, nicht je PR
+      const aktiv = zugAktiv()
+      return JSON.parse(gh(['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'number,title,body,headRefOid,headRefName,baseRefName,labels,isDraft,createdAt,reviewDecision,mergeStateStatus,changedFiles'])).map((p) => ({
         nummer: p.number,
         titel: p.title,
         beschreibung: p.body ?? '',
@@ -83,7 +86,11 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
         reviewDecision: p.reviewDecision,
         mergeStateStatus: p.mergeStateStatus,
         geaenderteDateien: p.changedFiles,
-      })),
+        basis: p.baseRefName,
+        labels: (p.labels ?? []).map((l) => l.name),
+        zugAktiv: aktiv,
+      }))
+    },
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
     leicht: (pr) => ({
       ...pr,

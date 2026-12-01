@@ -17,6 +17,13 @@ export const PHYSISCHE_SHOPS =
   /amazon dvd|blu-ray|thalia|hugendubel|buecher|zavvi|jpc|zoxs|medimops|verleihshop|behind the tree|videobuster/i
 
 /**
+ * „Amazon MX Player“ ist bei JustWatch der Werbetarif von Prime Video, kein eigener Dienst (01.12.2026: in 17 von 17 Einträgen von
+ * `data/justwatch-audio.json` trägt er dieselbe gti wie ein „Amazon Prime Video …“-Angebot; Chaika öffnet „In Prime enthalten“).
+ * Als eigener Weg „kostenlos“ wäre er ein zweiter Weg zur selben Seite mit einem Zugang, den kein Beleg trägt.
+ */
+export const istAmazonMxPlayer = (anbieter: string): boolean => /^amazon mx player/i.test(anbieter)
+
+/**
  * Der Disc-Weg aus `11-1` (aniSearch-Artikel, `data/disc-ausgaben.json`) sagt nichts darüber, wo man den Titel sehen kann, und schließt den
  * Riegel „ohne jeden Weg" deshalb nicht: Mit dem Weg gingen 26 Titel ihre JustWatch-Rückfallwege verloren (Netflix, ADN, Rtl+), 06.11.2026.
  */
@@ -69,6 +76,7 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
     for (const a of nachArt(b.angebote)) {
       if (!a.url || /^justwatch/i.test(a.anbieter)) continue
       if (istTot(a.url)) continue
+      if (istAmazonMxPlayer(a.anbieter)) continue
       const name = providerName(a.anbieter)
       if (!name || wege.some((w) => w.name === name) || da.namen.has(name)) continue
       const plattform = plattformVon(a.anbieter)

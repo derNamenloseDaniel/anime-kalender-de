@@ -62,6 +62,7 @@ import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
 import { bezugswegeTrotzNein } from './lib/handbeleg-bezugswege.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { erstausgabeTrotzNein } from './bau/erstausgabe-markieren.ts'
+import { erstausgabeBilanz } from './lib/erstausgabe-bilanz.ts'
 import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
@@ -416,5 +417,16 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
     process.exit(1)
   }
   log('✓ Keine Erstveröffentlichung gegen einen Nein-Handbeleg.')
+}
+
+/* Bilanz der Erstveröffentlichungen gegen die Synchro-Prüfungen mit Tag, ohne die Bauregel (`erstausgabeBilanz`): ein Nein ab dem Katalogtag widerlegt die Marke. */
+{
+  const b = erstausgabeBilanz(readJson<Release[]>(resolve(ROOT, 'public/data/releases.json'), []), rohBelege as DubCheck[])
+  console.log(`Erstausgabe-Bilanz: ${b.gesamt} Erstveröffentlichungen, ${b.jaAmTag} mit Ja-Prüfung am Tag, ${b.ohnePruefungAmTag} ohne Prüfung am Tag, ${b.neinAbTag.length} mit Nein ab dem Tag`)
+  if (b.neinAbTag.length) {
+    warn(`Abbruch: ${b.neinAbTag.length} Erstveröffentlichung(en), obwohl eine Prüfung ab dem Katalogtag keinen deutschen Ton fand: ${b.neinAbTag.slice(0, 5).join(', ')}`)
+    console.log(`VERSTÖSSE: ${b.neinAbTag.length}`)
+    process.exit(1)
+  }
 }
 console.log('VERSTÖSSE: 0')

@@ -213,7 +213,7 @@ export function punkteLabel(stream: ReleaseEvent[], tvZahl: number, datum: strin
     const koepfe = (p.mehrere?.get(ev.id) ?? [[ev]]).map((b) => b[0]!)
     const termine = termineDerKachel(ev, p.mehrere, p.buendel)
     const anbieter = anbieterNamenDerKachel(koepfe, a, termine).join(' + ')
-    return `${ev.name} (${[anbieter, a ? artName(a, termine, t) : ''].filter(Boolean).join(', ')})`
+    return `${ev.name} (${[anbieter, a ? artName(a, termine, t, p.data) : ''].filter(Boolean).join(', ')})`
   })
   const rest = stream.length - titel.length
   const teile = [...titel, ...(rest > 0 ? [t('kal.undWeitere', { n: rest })] : []), ...(tvZahl ? [t('kal.imTvZahl', { n: tvZahl })] : [])]
@@ -240,7 +240,7 @@ function artenDerKacheln(kacheln: AnbieterKachel[], data: Dataset): Map<string, 
 
 /** Die Leiste bzw. der Punkt in Anbieterfarbe, bei mehreren Anbietern geteilt. */
 function farbleiste(ev: ReleaseEvent, p: MonatProps): string {
-  return anbieterVerlauf((p.mehrere?.get(ev.id) ?? [[ev]]).map((b) => PLATFORMS[b[0]!.platform]?.color ?? '#888'))
+  return anbieterVerlauf((p.mehrere?.get(ev.id) ?? [[ev]]).map((b) => PLATFORMS[b[0]!.platform]?.color ?? 'var(--ak-sehr-leise)'))
 }
 
 /** Ein Cover ohne Text: Zeigen nennt die Einzelheiten, ein Klick öffnet das Panel. */
@@ -351,8 +351,8 @@ export function TerminZeile({ ev, p, gross }: { ev: ReleaseEvent; p: MonatProps;
           {(!kachel || zeitGemeinsam(kachel)) && <ZeitMarke event={ev} t={t} />}
           <SpracheMarke event={ev} t={t} />
           {a && (
-            <span className={`rounded-full px-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0d0f14] ${ART_STIL[a].fahne}`}>
-              {artName(a, termineDerKachel(ev, p.mehrere, p.buendel), t)}
+            <span className={`rounded-full px-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-ak-auf-akzent ${ART_STIL[a].fahne}`}>
+              {artName(a, termineDerKachel(ev, p.mehrere, p.buendel), t, p.data)}
             </span>
           )}
           {ev.premiere && <PremiereMarke platform={ev.platform} vorher={ev.premiereVorher} className="px-1.5" />}

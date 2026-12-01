@@ -3,6 +3,7 @@
 
   { "name": "herkunft: Merge mit einem Elternteil gilt als main-Merge", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "if (c.eltern.length !== 2 || !istVorfahr(", "ersetze": "if (c.eltern.length < 1 || !istVorfahr(" }] },
   { "name": "herkunft: main-Merge ohne Baumvergleich", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "return soll === c.baum ? { art: 'main' }", "ersetze": "return true ? { art: 'main' }" }] },
+  { "name": "herkunft: Konflikt ohne Grund (catch liefert leeren Baum)", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "    return `kein sauberer Merge: ${ersteZeile(e)}`", "ersetze": "    return ''" }] },
   { "name": "herkunft: Revert ohne Baumvergleich", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "return soll === c.baum ? { art: 'revert' }", "ersetze": "return true ? { art: 'revert' }" }] },
   { "name": "herkunft: Revert eines fremden Commits angenommen", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "if (!angenommen.has(ziel)) return", "ersetze": "if (false) return" }] },
   { "name": "herkunft: PR mit anderer Basis angenommen", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "suche": "&& p.base?.ref === ZUG &&", "ersetze": "&&" }] },

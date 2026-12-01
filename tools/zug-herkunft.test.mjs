@@ -120,6 +120,14 @@ console.log('Merges von main')
 }
 {
   const w = welt()
+  const a = w.schreibe('k.txt', 'zug\n', 'feat: Unter-PR (#101)')
+  mainWeiter(w, 'k.txt')
+  w.git(['merge', '-q', '-s', 'ours', '--no-edit', '-m', "Merge branch 'main' into zug", 'origin/main'])
+  const r = zugHerkunft({ git: w.git, gh: fakeGh({ pulls: { [a]: gemergt(a, 101) } }).gh }, w.kopf())
+  pruefe('Merge von main mit Konflikt (merge-tree baut keinen Baum) → fremd mit Grund', r.art === 'fremd' && r.sha === w.kopf() && /\(kein sauberer Merge: /.test(r.grund), r)
+}
+{
+  const w = welt()
   const a = w.schreibe('x.txt', 'x\n', 'feat: Unter-PR (#101)')
   w.git(['checkout', '-q', '-b', 'seite', 'origin/main'])
   w.schreibe('s.txt', 's\n', 'fremde Seite')

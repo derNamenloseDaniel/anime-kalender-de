@@ -28,7 +28,7 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
 
   return (
     <div className="mb-4">
-      <h3 className="sticky top-0 z-10 bg-slate-50/90 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600 backdrop-blur dark:bg-slate-950/90 dark:text-slate-400">
+      <h3 className="sticky top-0 z-10 bg-ak-grund/90 py-1 text-xs font-semibold uppercase tracking-wide text-ak-leise backdrop-blur">
         {tagName(tag)}
       </h3>
       {/*
@@ -48,7 +48,7 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
             ([, n]) => n > 0,
           )
           return (
-            <li key={schluesselVon(e)} className="min-w-0 border-b border-slate-100 dark:border-slate-800/70">
+            <li key={schluesselVon(e)} className="min-w-0 border-b border-ak-linie">
               <NewsEintragInhalt
                 umschalten={umschalten}
                 e={e}
@@ -69,7 +69,7 @@ export function NewsTag({ tag, alle, offen, gleichOffen, schalteGleich, umschalt
           type="button"
           aria-expanded={gleichOffen}
           onClick={schalteGleich}
-          className="mt-1 w-full rounded-lg border border-dashed border-slate-300 py-1.5 text-xs text-slate-600 transition hover:bg-ak-flaeche-2 dark:border-slate-700 dark:text-slate-300"
+          className="mt-1 w-full rounded-lg border border-dashed border-ak-rand py-1.5 text-xs text-ak-leise transition hover:bg-ak-flaeche-2"
         >
           {gleichOffen ? t('news.gleichZu') : t('news.gleich', { n: gleich.length })}
         </button>

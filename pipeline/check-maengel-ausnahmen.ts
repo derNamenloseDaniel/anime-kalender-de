@@ -1,6 +1,6 @@
 /** Test der Mängel-Ausnahme „AniList selbst ohne Genre“ (`anilistOhneGenre`): leerer Eintrag zählt, Genres in der Quelle oder fehlender Eintrag lassen den Mangel offen. */
 import type { Title } from '../shared/types.ts'
-import { anilistOhneGenre, anilistStatus, type AnilistQuellen } from './lib/maengel-ausnahmen.ts'
+import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen } from './lib/maengel-ausnahmen.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -27,6 +27,15 @@ pruefe('anilistStatus: Eintrag je MAL-Kennung und eingefrorener Katalog gelten, 
 pruefe('anilistStatus: kein Eintrag, Eintrag ohne Status oder Eintrag eines anderen Titels: undefined (Nichtauskunft ist kein Status)', anilistStatus(titel(10, 7), quellen()) === undefined && anilistStatus(titel(10), quellen({ jeAniList: { 10: { genres: [] } } })) === undefined && anilistStatus(titel(11), quellen({ jeAniList: { 10: stand('RELEASING') } })) === undefined)
 pruefe('anilistStatus: erste Quelle ohne Status, spätere mit: der erste vorhandene Status gilt', anilistStatus(titel(10, 7), quellen({ jeAniList: { 10: { genres: [] } }, jeMal: { 7: stand('RELEASING') } })) === 'RELEASING')
 pruefe('anilistStatus: Rangfolge je MAL-Kennung vor eingefrorenem Katalog', anilistStatus(titel(10, 7), quellen({ jeMal: { 7: stand('FINISHED') }, eingefroren: new Map([[10, stand('RELEASING')]]) })) === 'FINISHED')
+
+const tmdbGenre = (ids?: number[]) => (ids ?? []).filter((i) => i === 35).map(() => 'Comedy')
+const tmdb = { 5_000_001: { tmdbId: 7, genreIds: [16] }, 5_000_002: { tmdbId: 8, genreIds: [16, 35] }, 5_000_004: { tmdbId: 9 }, 12: { tmdbId: 3, genreIds: [16] } }
+pruefe('Eigentitel, TMDB nur Animation: Quelle ohne Genre', eigenerTitelOhneTmdbGenre(titel(5_000_001), tmdb, tmdbGenre))
+pruefe('Eigentitel, TMDB-Werk ohne Kategorien: Quelle ohne Genre', eigenerTitelOhneTmdbGenre(titel(5_000_004), tmdb, tmdbGenre))
+pruefe('Rotprobe: Eigentitel, TMDB nennt ein Genre: offen', !eigenerTitelOhneTmdbGenre(titel(5_000_002), tmdb, tmdbGenre))
+pruefe('Eigentitel ohne TMDB-Eintrag: offen (Nichtauskunft ist kein Beleg)', !eigenerTitelOhneTmdbGenre(titel(5_000_003), tmdb, tmdbGenre))
+pruefe('Kein Eigentitel (Kennung 12), TMDB nur Animation: offen', !eigenerTitelOhneTmdbGenre(titel(12), tmdb, tmdbGenre))
+pruefe('Grenze des Eigentitel-Raums: 6 Mio. ist keiner mehr', !eigenerTitelOhneTmdbGenre(titel(6_000_000), { 6_000_000: { tmdbId: 1 } }, tmdbGenre))
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

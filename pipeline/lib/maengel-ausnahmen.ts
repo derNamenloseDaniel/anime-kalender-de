@@ -1,4 +1,5 @@
 import type { Title } from '../../shared/types.ts'
+import { istEigenerTitel } from '../../shared/eigene-titel.ts'
 
 /** Ein AniList-Eintrag, soweit die Ausnahmen ihn lesen. */
 export interface AnilistEintrag { genres?: string[]; status?: string }
@@ -22,4 +23,13 @@ export function anilistOhneGenre(t: Title, q: AnilistQuellen): boolean {
 /** AniList-Status des Titels (`RELEASING` …): Der Hauptbestand trägt kein `jpStatus`, nur den Katalog; ohne Eintrag `undefined`, Nichtauskunft ist kein Status. */
 export function anilistStatus(t: Title, q: AnilistQuellen): string | undefined {
   return [q.jeAniList[t.id], t.malId === undefined ? undefined : q.jeMal[t.malId], q.eingefroren.get(t.id)].find((e) => e?.status)?.status
+}
+
+/**
+ * Zu Recht ohne Genre: Eigentitel (kein AniList-/aniSearch-Eintrag), den TMDB als Werk führt (`tmdbId`), dessen Kategorien aber kein Genre hergeben
+ * (nur Animation oder gar keine). Ohne TMDB-Eintrag oder bei mappbarem Genre bleibt der Mangel offen (Letzteres füllt `genre-aus-tmdb`).
+ */
+export function eigenerTitelOhneTmdbGenre(t: Title, tmdb: Record<string, { tmdbId?: number; genreIds?: number[] }>, genresAus: (ids: number[] | undefined) => string[]): boolean {
+  const e = tmdb[String(t.id)]
+  return istEigenerTitel(t.id) && e?.tmdbId !== undefined && genresAus(e.genreIds).length === 0
 }

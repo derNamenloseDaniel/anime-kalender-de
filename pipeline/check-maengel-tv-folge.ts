@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { einzelsendungenBeiSerien, einzelsendungenMeldung, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -45,7 +45,47 @@ pruefe('Termine: alle gezählt, kein Mangel', !tvSichtungOhneFolge([termin([send
 pruefe('Sendungen: eine ohne Nummer unter gezählten genügt (inner some)', tvSichtungOhneFolge([termin([sendung('A', 1), sendung(UNBEKANNT)])]))
 pruefe('Streaming-Termin ohne Nummer zählt nicht', !tvSichtungOhneFolge([{ platform: 'netflix', sendungen: [sendung('X')] } as unknown as Release]))
 
-// Verhalten der Regel (A2): zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
+// Einzelsendung unter einem Serientitel (30.11.2026, RTL-Film „Blade“ gegen Anime Blade 6920): kein Termin „Folge 1“, aber verschoben, nicht gelöscht.
+const [S1, S2, F1, F2, S3, SPEC] = [900021, 900022, 900023, 900024, 900025, 900026]
+const fmt = (id: number, format: string | undefined, titleDe: string) => [id, { id, franchiseId: id, format, titleDe }] as unknown as [number, Title]
+const einzelTitel = new Map([fmt(S1, 'TV', 'Die Sendung Eins'), fmt(S2, 'ONA', 'Die Sendung Zwei'), fmt(F1, 'MOVIE', 'Der Film Eins'), fmt(F2, 'MOVIE', 'Der Film Zwei'), fmt(S3, 'TV', 'Die Reihe Drei'), fmt(SPEC, 'SPECIAL', 'Das Special Eins')])
+const einSend = (titleId: number, titel: string, folge: string | undefined, tag = '07') => ({ titleId, titel, ...(folge ? { folge } : {}), sender: 'RTL', start: `2026-11-${tag}T23:10:00+01:00`, ende: `2026-11-${tag}T01:20:00+01:00`, gesehenAm: `2026-11-${tag}` })
+const einListe: WikiListen = { [S3]: { seite: 'A', folgen: [{ nr: 1, dt: 'Die Reihe Drei' }, { nr: 2, dt: 'Etwas ganz anderes hier' }] } }
+const einProgramm = [
+  einSend(S1, 'Die Sendung Eins', 'Die Sendung Eins'),
+  einSend(S1, 'Die Sendung Eins', 'Die Sendung Eins', '14'),
+  einSend(S2, 'Die Sendung Zwei', 'die sendung zwei!'),
+  einSend(F1, 'Der Film Eins', 'Der Film Eins'),
+  einSend(F2, 'Der Film Zwei', 'Der Film Zwei'),
+  einSend(S3, 'Die Reihe Drei', 'Die Reihe Drei'),
+  einSend(SPEC, 'Das Special Eins', 'Das Special Eins'),
+  einSend(S3, 'Die Reihe Drei', 'Etwas ganz anderes hier', '09'),
+]
+const geteilt = einzelsendungenBeiSerien(einProgramm, einzelTitel, einListe)
+pruefe('Einzelsendung: Serien (TV, ONA, auch Schreibvariante, zwei Tage) werden verschoben: 3 von 8', geteilt.verschoben.length === 3 && geteilt.verschoben.every((s) => s.titleId === S1 || s.titleId === S2))
+pruefe('Einzelsendung: Filme, Special, nummerierte Serienfolgen bleiben: 5 von 8', geteilt.behalten.length === 5 && geteilt.verschoben.length + geteilt.behalten.length === einProgramm.length)
+const ausEinzel = releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe).map((r) => r.titleId).sort()
+pruefe('Einzelsendung: Termine nur für Filme, Special und die Reihe mit Nummer (kein „Folge 1“ für S1, S2)', ausEinzel.join() === [F1, F2, S3, SPEC].join())
+pruefe('Einzelsendung: Meldung nennt Zahl, Kennung, Titel und Tag je Sendung', einzelsendungenMeldung(geteilt.verschoben) === '3 Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): 900021 Die Sendung Eins 2026-11-07, 900021 Die Sendung Eins 2026-11-14, 900022 Die Sendung Zwei 2026-11-07')
+const gewarnt: unknown[][] = []
+const warnAlt = console.warn
+console.warn = (...a: unknown[]) => void gewarnt.push(a)
+releasesAusTvProgramm([einProgramm[3]!, einProgramm[4]!], einzelTitel, [], einListe)
+const warnungenOhne = gewarnt.length
+releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe)
+console.warn = warnAlt
+pruefe('Einzelsendung: Bau warnt einmal mit der Meldung, ohne Einzelsendung nicht', warnungenOhne === 0 && gewarnt.length === 1 && String(gewarnt[0]!.join(' ')).includes(einzelsendungenMeldung(geteilt.verschoben)))
+const [GM, GK, GA] = [900031, 900032, 900033]
+const gTitel = new Map([GM, GK, GA].map((id) => [id, { id, franchiseId: GM, format: 'TV', titleDe: `Reihe ${id}` }])) as unknown as Map<number, Title>
+const gListen: WikiListen = { [GM]: { seite: 'A', folgen: [{ nr: 1, dt: 'Der alte Hafen am Meer' }] }, [GK]: { seite: 'B', folgen: [{ nr: 1, dt: 'Der Neuanfang der Strohhüte' }] }, [GA]: { seite: 'C', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }] } }
+const gTermine = releasesAusTvProgramm([einSend(GM, 'Reihe 900031', 'Der Neuanfang der Strohhüte'), einSend(GM, 'Reihe 900031', 'Der alte Hafen am Meer', '09')], gTitel, [], gListen)
+pruefe('Einzelsendung: Bau ordnet vorher dem Geschwister zu (Folgentitel nur in dessen Liste): beide Titel bekommen ihren Termin', gTermine.map((r) => r.titleId).sort().join() === [GM, GK].join())
+pruefe('Einzelsendung: Serie mit Folgentitel aus der Liste (S3 Folge 1) hat ihren Termin', ausEinzel.includes(S3))
+pruefe('Einzelsendung: Serie mit echtem anderem Folgentitel bleibt zugeordnet (zwei Serien)', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', 'Ein ganz anderer Titel'), einSend(S2, 'Die Sendung Zwei', 'Noch ein Titel')], einzelTitel, {}).behalten.length === 2)
+pruefe('Einzelsendung: ohne Folgentitel (nur Sendungstitel) bleibt die Sendung bei einer Serie', einzelsendungenBeiSerien([einSend(S1, 'Die Sendung Eins', undefined)], einzelTitel, {}).behalten.length === 1)
+pruefe('Einzelsendung: unbekanntes Format bleibt zugeordnet', einzelsendungenBeiSerien([einSend(77, 'Cartoon Sieben', 'Cartoon Sieben')], new Map([fmt(77, undefined, 'Cartoon Sieben')]), {}).behalten.length === 1)
+
+// Verhalten der Regel (A2):zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
 const regel = REGELN.filter((r) => r.art === 'tv-sichtung-ohne-folge')
 const titel = [{ id: ID }, { id: 1 }] as unknown as Title[]
 const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, releases: new Map() }) as unknown as Kontext

@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
 import { LIMIT_STAPEL_MS } from './kind-mit-limit.mjs'
 import { KOPF_ABSTAND_MS, KOPF_PRUEFUNGEN } from './pr-nachrechnen-zweig.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
 import { abhaengige, grundExit2, lauf, main, MAX_PRS, PRO_PR_SEK, VERSUCHE, PAUSE_MS } from './basis-gemergt-neustart.mjs'
 
 const fehler = []
@@ -137,14 +138,13 @@ gleich('main: Meldung von nachrechnen kommt als Grund an (Konflikt: Exit 0, eine
 {
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'basis-neustart-'))
   const stapelPr = { number: 10, state: 'OPEN', mergeable: 'MERGEABLE', headRefOid: 'ab'.padEnd(40, '0'), headRefName: 'fix/y', comments: [], commits: [] }
-  // Der Prozess liest den echten Zug-Schalter: die Abfrage mit baseRefName (Basis main) steht auch bereit, Ergebnis gleich.
   const daten = {
     'pr list --state open --limit 200 --json number,body,isDraft': { aus: JSON.stringify([pr(30, 'Basis'), pr(10, 'mergen nach #30')]) },
     'pr view 10 --json number,state,mergeable,headRefOid,headRefName,comments,commits': { aus: JSON.stringify(stapelPr) },
-    'pr view 10 --json number,state,mergeable,headRefOid,headRefName,comments,commits,baseRefName': { aus: JSON.stringify({ ...stapelPr, baseRefName: 'main' }) },
     'pr list --state open --limit 200 --json number,title,body': { aus: '[]' },
   }
   const env = { ...process.env, BASIS_PR: '30', TROCKEN: 'true', ATTRAPPE_DATEN: path.join(ordner, 'daten.json'), ATTRAPPE_LOG: path.join(ordner, 'log.ndjson') }
+  schalterFest(false, env) // Zug-Schalter aus: der Stapelweg ohne Sammelzug, nicht die eingecheckte Stellung
   fs.writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(daten))
   fs.writeFileSync(env.ATTRAPPE_LOG, '')
   const vorlader = pathToFileURL(fileURLToPath(new URL('./pr-nachrechnen-mock.mjs', import.meta.url))).href

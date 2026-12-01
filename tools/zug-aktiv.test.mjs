@@ -69,7 +69,21 @@ pruefe('Schalter nur truthy (1, "ja") + Basis zug -> kein Zug-PR', !istZugPr({ b
 console.log('pr-nachrechnen: Basis zug')
 const FELDER_ALT = 'number,state,mergeable,headRefOid,headRefName,comments,commits'
 const KOPF = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
-const zugPr = { number: 7, state: 'OPEN', mergeable: 'MERGEABLE', headRefOid: KOPF, headRefName: 'fix/x', baseRefName: 'zug' }
+// Freigabe-Felder (Prüfer A4, PR 5628): grüne Kette und Prüfer-ok auf dem Kopf, sonst hält nachrechnen den Zug-PR an (Exit 5).
+const zugPr = {
+  number: 7,
+  state: 'OPEN',
+  mergeable: 'MERGEABLE',
+  headRefOid: KOPF,
+  headRefName: 'fix/x',
+  baseRefName: 'zug',
+  isDraft: false,
+  statusCheckRollup: [{ name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: '2026-12-01T10:00:00Z' }],
+  comments: [{ author: { login: 'github-actions' }, createdAt: '2026-12-01T10:05:00Z', body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**` }],
+  labels: [],
+  author: { login: 'derNamenloseDaniel', is_bot: false },
+  isCrossRepository: false,
+}
 function lauf(aktiv, prJson) {
   const aufrufe = []
   const meldungen = []
@@ -77,6 +91,7 @@ function lauf(aktiv, prJson) {
     aufrufe.push(args.join(' '))
     if (args[0] === 'pr' && args[1] === 'view') return JSON.stringify(prJson)
     if (args[0] === 'pr' && args[1] === 'list') return '[]'
+    if (args.join(' ') === `api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`) return '2026-12-01T09:00:00Z\n'
     throw new Error('STOPP nach pr view')
   }
   let code
@@ -93,10 +108,12 @@ function lauf(aktiv, prJson) {
   pruefe('aus: pr view mit den alten Feldern, ohne baseRefName', aus.aufrufe[0] === `pr view 7 --json ${FELDER_ALT}`, aus.aufrufe)
   pruefe('aus: PR mit Basis zug läuft wie jeder andere (mergebar, Exit 0, nur PR und Ersatz-Liste gelesen)', aus.code === 0 && aus.aufrufe.length === 2 && /mergebar/.test(aus.meldungen.join()) && !/Basis zug/.test(aus.meldungen.join()), aus)
   const an = lauf(true, zugPr)
-  pruefe('an: pr view fragt zusätzlich baseRefName', an.aufrufe[0] === `pr view 7 --json ${FELDER_ALT},baseRefName`, an.aufrufe)
-  pruefe('an + Basis zug: Exit 0, keine weiteren Aufrufe, Meldung nennt zug', an.code === 0 && an.aufrufe.length === 2 && /Basis zug, kein Nachrechnen/.test(an.meldungen.join()), an)
+  pruefe('an: pr view fragt zusätzlich die Zug-Felder', an.aufrufe[0] === `pr view 7 --json ${FELDER_ALT},baseRefName,isDraft,statusCheckRollup,labels,author,isCrossRepository`, an.aufrufe)
+  pruefe('an + Basis zug, frei: Exit 0, nur Kopfzeit dazu gelesen, Meldung nennt zug', an.code === 0 && an.aufrufe.length === 3 && /Basis zug, kein Nachrechnen/.test(an.meldungen.join()), an)
   const main = lauf(true, { ...zugPr, baseRefName: 'main' })
-  pruefe('an + Basis main: weiter wie jeder PR (mergebar, Exit 0, keine Zug-Meldung)', main.code === 0 && /mergebar/.test(main.meldungen.join()) && !/Basis zug/.test(main.meldungen.join()), main)
+  pruefe('an + Basis main ohne ausnahme: Tor hält an (Exit 5, keine Zug-Meldung)', main.code === 5 && /Sammelzug-Tor/.test(main.meldungen.join()) && !/Basis zug/.test(main.meldungen.join()), main)
+  const ausnahme = lauf(true, { ...zugPr, baseRefName: 'main', labels: [{ name: 'ausnahme' }] })
+  pruefe('an + Basis main mit ausnahme: weiter wie jeder PR (mergebar, Exit 0)', ausnahme.code === 0 && /mergebar/.test(ausnahme.meldungen.join()), ausnahme)
   const konflikt = lauf(true, { ...zugPr, mergeable: 'CONFLICTING' })
   pruefe('an + Basis zug + Konflikt: Hindernis geht vor (Exit 2)', konflikt.code === 2 && /Konflikt/.test(konflikt.meldungen.join()), konflikt)
   const zu = lauf(true, { ...zugPr, state: 'CLOSED' })

@@ -140,17 +140,58 @@ for (const [name, daten, exit, muster] of HALT) {
   const anders = kulisse(mitDiff('eigen'))
   pruefe('nachrechnen: eigener Diff anders -> Exit 4', nachrechnen(7, anders.gh, anders.melde, false) === 4, anders.meldungen)
 }
-// Zug-Schalter: Basis zug -> 0 ohne Urteil über main; das Feld baseRefName kommt nur mit Schalter dazu.
+// Zug-Schalter an (Prüfer A4/A5, PR 5628): die Zug-Felder kommen nur mit Schalter dazu. Basis zug braucht Kette grün und Prüfer-ok
+// auf dem Kopf (sonst Exit 5), Basis main das Urteil des Tors: Fahrt, Daten-Bot oder Label `ausnahme` (sonst Exit 5, auch mit altem Grün).
+const ZUG_FELDER_TEST = `${FELDER},baseRefName,isDraft,statusCheckRollup,labels,author,isCrossRepository`
+const ZEIT = (min) => new Date(Date.parse('2026-12-01T10:00:00Z') + min * 60000).toISOString()
+const URTEIL_OK = { author: { login: 'github-actions' }, createdAt: ZEIT(5), body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**\n\nText` }
+const rollup = (conclusion) => [{ name: 'PR-Prüfkette', status: 'COMPLETED', conclusion, completedAt: ZEIT(0) }]
+const ZUG_PR = { ...PR, baseRefName: 'zug', isDraft: false, statusCheckRollup: rollup('SUCCESS'), comments: [URTEIL_OK], labels: [], author: { login: 'derNamenloseDaniel', is_bot: false }, isCrossRepository: false }
+const MAIN_PR = { ...ZUG_PR, baseRefName: 'main' }
+const zugDaten = (pr) => ({
+  ...antworten(),
+  [`pr view 7 --json ${ZUG_FELDER_TEST}`]: { aus: JSON.stringify(pr) },
+  [`api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`]: { aus: `${ZEIT(-60)}\n` },
+})
+function zugFall(name, pr, soll, muster) {
+  const k = kulisse(zugDaten(pr))
+  const code = nachrechnen(7, k.gh, k.melde, true)
+  pruefe(name, code === soll && muster.test(k.meldungen.join(' | ')) && schreibend(k.aufrufe).length === 0, { code, m: k.meldungen })
+}
+zugFall('Zug-PR grün und ok -> 0 mit Zug-Meldung', ZUG_PR, 0, /^PR 7: Basis zug, kein Nachrechnen gegen main .*; frei \(Kette grün, Prüfer-ok\)$/)
+zugFall('Zug-PR mit roter Kette -> 5', { ...ZUG_PR, statusCheckRollup: rollup('FAILURE') }, 5, /^PR 7: Sammelzug: nicht frei – Kette rot$/)
+zugFall('Zug-PR mit laufender Kette -> 5', { ...ZUG_PR, statusCheckRollup: [{ name: 'PR-Prüfkette', status: 'IN_PROGRESS', conclusion: '', completedAt: '0001-01-01T00:00:00Z', startedAt: ZEIT(0) }] }, 5, /nicht frei – Kette offen$/)
+zugFall('Zug-PR ohne Prüfer-Urteil -> 5', { ...ZUG_PR, comments: [] }, 5, /^PR 7: Sammelzug: nicht frei – kein Urteil auf dem Kopf$/)
+zugFall('Zug-PR mit Urteil zu altem Kopf -> 5', { ...ZUG_PR, comments: [{ ...URTEIL_OK, body: URTEIL_OK.body.replace(KOPF.slice(0, 9), 'abcdef012') }] }, 5, /kein Urteil auf dem Kopf$/)
+zugFall('Zug-PR als Entwurf -> 5', { ...ZUG_PR, isDraft: true }, 5, /nicht frei – Entwurf$/)
+zugFall('main-PR ohne ausnahme, Schalter an, altes Grün -> 5', MAIN_PR, 5, /^PR 7: Sammelzug-Tor: Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen/)
+zugFall('main-PR mit Label ausnahme -> 0 (mergebar)', { ...MAIN_PR, labels: [{ name: 'ausnahme' }] }, 0, /^PR 7: mergebar/)
+zugFall('main-PR mit anderem Label -> 5', { ...MAIN_PR, labels: [{ name: 'doku' }] }, 5, /Sammelzug-Tor/)
+zugFall('main-PR vom Daten-Bot (gh: app/anime-kalender-daten) -> 0', { ...MAIN_PR, headRefName: 'daten/x', author: { login: 'app/anime-kalender-daten', is_bot: true } }, 0, /^PR 7: mergebar/)
+zugFall('main-PR app/anime-kalender-daten ohne is_bot -> 5', { ...MAIN_PR, author: { login: 'app/anime-kalender-daten', is_bot: false } }, 5, /Sammelzug-Tor/)
+zugFall('Fahrt-PR zug-fahrt von github-actions -> 0', { ...MAIN_PR, headRefName: 'zug-fahrt', author: { login: 'app/github-actions', is_bot: true } }, 0, /^PR 7: mergebar/)
+zugFall('Fahrt-Kopf zug-fahrt aus einem Fork -> 5', { ...MAIN_PR, headRefName: 'zug-fahrt', author: { login: 'app/github-actions', is_bot: true }, isCrossRepository: true }, 5, /Sammelzug-Tor/)
+zugFall('Fahrt-Kopf zug-fahrt, Fork unbekannt -> 5', { ...MAIN_PR, headRefName: 'zug-fahrt', author: { login: 'app/github-actions', is_bot: true }, isCrossRepository: undefined }, 5, /Sammelzug-Tor/)
+zugFall('Fahrt-Kopf zug-fahrt von einer Person -> 5', { ...MAIN_PR, headRefName: 'zug-fahrt' }, 5, /Sammelzug-Tor/)
 {
-  const daten = { ...antworten(), [`pr view 7 --json ${FELDER},baseRefName`]: { aus: JSON.stringify({ ...PR, baseRefName: 'zug' }) } }
-  const k = kulisse(daten)
-  pruefe('Zug-PR bei gelegtem Schalter -> 0 mit Zug-Meldung', nachrechnen(7, k.gh, k.melde, true) === 0 && /Basis zug, kein Nachrechnen gegen main/.test(k.meldungen.join()), k.meldungen)
-  // Beide Startlogiken reichen den Schalter durch (sonst läse der Zug-PR ohne baseRefName und würde nachgezogen).
-  const m = kulisse(daten)
-  pruefe('main reicht Schalter an durch -> 0 mit Zug-Meldung', mainMitSchalter(['7'], m.gh, m.melde, true) === 0 && /Basis zug/.test(m.meldungen.join()), m.meldungen)
-  const z = kulisse(daten)
+  // Schalter aus: dieselbe Lage ohne Zug-Felder und ohne Tor (main-PR ohne Label bleibt mergebar).
+  const k = kulisse(antworten())
+  pruefe('Schalter aus: main-PR ohne Label -> 0, nur die alten Felder', nachrechnen(7, k.gh, k.melde, false) === 0 && k.aufrufe[0] === `pr view 7 --json ${FELDER}`, k.aufrufe)
+  // Beide Startlogiken reichen den Schalter durch; nachziehen urteilt nicht über die Freigabe (es mergt nie) und lässt Zug-PRs aus.
+  const m = kulisse(zugDaten({ ...ZUG_PR, statusCheckRollup: rollup('FAILURE') }))
+  pruefe('main reicht Schalter an durch -> 5 bei roter Kette', mainMitSchalter(['7'], m.gh, m.melde, true) === 5 && /Kette rot/.test(m.meldungen.join()), m.meldungen)
+  const z = kulisse(zugDaten({ ...ZUG_PR, statusCheckRollup: rollup('FAILURE') }))
   const codeZ = nachziehenMainMitSchalter(['--trocken', '7'], z.gh, z.melde, z.warte, true)
-  pruefe('nachziehenMain reicht Schalter an durch -> 0 mit Zug-Meldung, kein Nachzug', codeZ === 0 && /Basis zug/.test(z.meldungen.join()), { codeZ, m: z.meldungen })
+  pruefe('nachziehenMain reicht Schalter an durch -> 0 mit Zug-Meldung, kein Nachzug', codeZ === 0 && /^PR 7: Basis zug, kein Nachrechnen gegen main \(die Fahrt rechnet den ganzen Zug\)$/.test(z.meldungen.join()), { codeZ, m: z.meldungen })
+  const n = kulisse(zugDaten(MAIN_PR))
+  pruefe('nachziehen, Schalter an, main-PR ohne Label: Tor gilt hier nicht (Trockenlauf Exit 1)', nachziehenMainMitSchalter(['--trocken', '7'], n.gh, n.melde, n.warte, true) === 1, n.meldungen)
+}
+{
+  // Abruffehler bei der Kopfzeit: kein stilles Grün, sondern Exit 2 über den FEHLER-Weg.
+  const daten = zugDaten(ZUG_PR)
+  delete daten[`api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`]
+  const k = kulisse(daten)
+  pruefe('Zug-PR, Kopfzeit nicht lesbar -> Exit 2 mit FEHLER', mainMitSchalter(['7'], k.gh, k.melde, true) === 2 && /pr-nachrechnen: FEHLER HTTP 404/.test(k.meldungen.join()), k.meldungen)
 }
 for (const argv of [[], ['abc'], ['7', '8'], ['7x'], ['--trocken'], ['--trocken', 'x']]) {
   const k = kulisse(antworten())
@@ -245,16 +286,12 @@ for (const [alt, ok] of [[3, true], [REF_PRUEFUNGEN + 1, true], [REF_PRUEFUNGEN 
 }
 
 // Startlogik als eigener Prozess: echte argv, echtes gh() mit ersetztem execFileSync, echter Exit-Code.
-// Der Prozess liest den echten Zug-Schalter: die PR-Abfrage steht daher auch mit baseRefName (Basis main) bereit,
-// ein main-PR verhält sich unter beiden Stellungen gleich.
-const mitBasisMain = (daten) => {
-  const mehr = Object.entries(daten).filter(([s]) => s.startsWith('pr view ') && s.endsWith(FELDER))
-  return { ...daten, ...Object.fromEntries(mehr.map(([s, a]) => [`${s},baseRefName`, { aus: JSON.stringify({ ...JSON.parse(a.aus), baseRefName: 'main' }) }])) }
-}
-function prozess(daten, argv) {
+// Der Prozess erbt den festgelegten Schalter (oben aus); `schalter` legt für einen Lauf eine eigene Stellung fest.
+function prozess(daten, argv, schalter = null) {
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-nachrechnen-'))
   const env = { ...process.env, ATTRAPPE_DATEN: path.join(ordner, 'daten.json'), ATTRAPPE_LOG: path.join(ordner, 'log.ndjson') }
-  fs.writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(mitBasisMain(daten)))
+  if (schalter !== null) schalterFest(schalter, env)
+  fs.writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(daten))
   fs.writeFileSync(env.ATTRAPPE_LOG, '')
   const vorlader = pathToFileURL(fileURLToPath(new URL('./pr-nachrechnen-mock.mjs', import.meta.url))).href
   const skript = fileURLToPath(new URL('./pr-nachrechnen.mjs', import.meta.url))
@@ -268,6 +305,13 @@ function prozess(daten, argv) {
   pruefe('Prozess: mergebar -> Exit 0, Zeile auf stdout', r.status === 0 && /^PR 7: mergebar, kein Konflikt mit main/m.test(r.aus), r)
   const optionen = r.aufrufe.map(([befehl, , o]) => `${befehl} ${o.encoding} ${o.windowsHide} ${o.maxBuffer}`)
   pruefe('Prozess: zwei Aufrufe, jeder gh, utf8, ohne Fenster, Puffer 64 MiB', optionen.length === 2 && optionen.every((o) => o === `gh utf8 true ${64 * 1024 * 1024}`), optionen)
+}
+{
+  // Startlogik liest den Schalter selbst (Standardwert leseZugAktiv): an -> main-PR ohne Label Exit 5, mit Label 0.
+  const r = prozess(zugDaten(MAIN_PR), ['7'], true)
+  pruefe('Prozess: Schalter an, main-PR ohne ausnahme -> Exit 5 mit Tor-Zeile', r.status === 5 && /^PR 7: Sammelzug-Tor: /m.test(r.aus), r)
+  const l = prozess(zugDaten({ ...MAIN_PR, labels: [{ name: 'ausnahme' }] }), ['7'], true)
+  pruefe('Prozess: Schalter an, main-PR mit ausnahme -> Exit 0', l.status === 0 && /^PR 7: mergebar/m.test(l.aus), l)
 }
 {
   const r = prozess(antworten({ nr: 1602, pr: { ...PR, number: 1602, mergeable: 'CONFLICTING' } }), ['1602'])

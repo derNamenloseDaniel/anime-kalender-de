@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] },
+  { "name": "istAppAutor Zeile 57: [bot]-Bedingung entfällt", "aenderungen": [{ "datei": "tools/tageskennzahlen-rechnen.mjs", "suche": "autor.endsWith('[bot]') && autor !== 'claude[bot]'", "ersetze": "autor !== 'claude[bot]'", "zeile": 57 }], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] },
+  { "name": "istAppAutor Zeile 57: claude[bot] zählt als App", "aenderungen": [{ "datei": "tools/tageskennzahlen-rechnen.mjs", "suche": "autor.endsWith('[bot]') && autor !== 'claude[bot]'", "ersetze": "autor.endsWith('[bot]')", "zeile": 57 }], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] },
+  { "name": "istAppAutor Zeile 57: alle Bots sind Hand", "aenderungen": [{ "datei": "tools/tageskennzahlen-rechnen.mjs", "suche": "autor.endsWith('[bot]') && autor !== 'claude[bot]'", "ersetze": "false", "zeile": 57 }], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] },
+  { "name": "istBot Zeile 62: Titel-Weiche chore(data) statt Autor", "aenderungen": [{ "datei": "tools/tageskennzahlen-rechnen.mjs", "suche": "return istAppAutor(pr.author)", "ersetze": "return istAppAutor(pr.author) && /^chore\\(/.test(pr.title)", "zeile": 62 }], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] },
+  { "name": "istBot Zeile 62: Autor negiert", "aenderungen": [{ "datei": "tools/tageskennzahlen-rechnen.mjs", "suche": "return istAppAutor(pr.author)", "ersetze": "return !istAppAutor(pr.author)", "zeile": 62 }], "tests": ["node tools/tageskennzahlen-rechnen.test.mjs"] }
+]

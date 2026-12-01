@@ -16,6 +16,7 @@ import { pillenSchluessel, type sortiereNachZugang } from './wege-sortieren.ts'
 import { tvAngabe } from '../../lib/tv-angabe.ts'
 import { teilAngaben } from './wege-falten.ts'
 import { pilleUnten } from './pille-unten.ts'
+import { joynAblaufZeile } from './joyn-ablauf.ts'
 import { staffelAngabe } from './staffel-angabe.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 import { ausgabenOhneDeSichtbar, kanalTerminQuelle } from './chips-regeln.ts'
@@ -42,7 +43,7 @@ type StreamWeg = Sortiert[number]['streamWege'][number]
 type FolgenAngabeFuer = (s: { platform?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; dub?: boolean; fenster?: StreamLink['fenster'] } | undefined) => string
 
 /** Die Zeilen unter „Stream" im Antwortkasten (Anbieter, Ausgaben ohne Deutsch, Bezugswege, Termine, TV). */
-export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, streamReleases, releases, tvVorbei, staffeln }: {
+export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, streamReleases, releases, tvVorbei, staffeln, jetzt }: {
   sortiertNachZugang: Sortiert
   title: Title
   t: Translate
@@ -55,8 +56,10 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
   tvVorbei: TvZuletzt[]
   /** Deutsche Staffelgrenzen des Titels (`s` der Folgenliste): die Anbieterzeilen zählen dann in Staffeln. */
   staffeln?: StaffelZeile[]
+  /** Uhrzeit Berlin („2026-12-01T19:00“) für die Joyn-Ablaufwarnung; Standard: jetzt. */
+  jetzt?: string
 }) {
-  return anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, staffeln })
+  return anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, staffeln, jetzt })
     /*
       **Ein Abgang ist eine Auskunft, kein Loch — und er gehört zu
       den anderen Wegen.**
@@ -96,7 +99,7 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
 }
 
 /** Eine Pille je Anbieter mit deutscher Fassung, nach Zugangsart sortiert. */
-function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, staffeln }: {
+function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, staffeln, jetzt }: {
   sortiertNachZugang: Sortiert
   title: Title
   t: Translate
@@ -106,6 +109,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
   releaseJePlattform: Map<string, Release>
   releases: Release[]
   staffeln?: StaffelZeile[]
+  jetzt?: string
 }) {
   /*
     **Stream ist, wo man es ansehen kann.** Die Zugangsart
@@ -130,6 +134,8 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
       */
       /* Regeln an `folgenAngabeFuer()` — Film, Bereiche, laufend, abgeschlossen. */
       const folgenAngabe = folgenAngabeFuer(s)
+      const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())
+      const unten = pilleUnten({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })
       return (
         <Pille
           /*
@@ -143,7 +149,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
           url={s.url}
-          unten={pilleUnten({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })}
+          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : unten}
           /*
             **Was in der Pille kürzt, steht hier ausgeschrieben.**
 
@@ -157,6 +163,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
             [
               ...dubZeilen(s),
               s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
+              ablauf?.titel ?? '',
               (s.sharedWith ?? 0) > 1
                 ? t('detail.sharedUrlNote', { count: s.sharedWith! })
                 : '',

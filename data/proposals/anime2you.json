@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-01T00:02:57.107Z",
+  "scrapedAt": "2026-12-01T04:15:37.144Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 45,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "Sprachhinweis älter als 45 Tage": 6
+    "schon in einem Rubrik-Feed gelesen": 37,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 51,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -75,7 +76,9 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [],
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -411,7 +414,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-28"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -719,7 +722,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-11-28"
+      "discGelesen": "2026-12-01"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -821,7 +824,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-28"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -912,7 +915,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-28"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -1624,6 +1627,10 @@
         "netflix"
       ],
       "dates": [
+        {
+          "iso": "2026-12-18",
+          "context": "zählen alle vier Filme der »Rebuild of Evangelion«-Reihe, die ab dem 18. Dezember 2026 weltweit auf Netflix […] Der Beitrag Netflix: Alle"
+        },
         {
           "month": "2026-12",
           "context": "Netflix: Alle Anime-Neuzugänge im Dezember 2026 Der Streaming-Dienst Netflix erweitert sein Anime-Pro"
@@ -2338,7 +2345,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-28"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "Neun Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -2447,7 +2454,7 @@
           "folgen": 25
         }
       ],
-      "sammelGelesen": "2026-11-28"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "Große Anime-Rabattaktion mit Serien und Filmen bei Amazon gestartet",
@@ -3295,12 +3302,7 @@
       "platforms": [
         "disneyplus"
       ],
-      "dates": [
-        {
-          "month": "2026-11",
-          "context": "er 2026 an Der Streaming-Dienst Disney+ erweitert sein Anime-Programm im November 2026 um zwei neue Serien. Wir fassen die Details zusammen."
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [
@@ -3427,12 +3429,7 @@
         "primevideo",
         "aniverse"
       ],
-      "dates": [
-        {
-          "month": "2026-11",
-          "context": "Neue Anime-Katalogtitel im November 2026 bei aniverse Der Prime Video Channel aniverse stockt"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": true,
       "sammel": [
@@ -3726,12 +3723,7 @@
       "platforms": [
         "adn"
       ],
-      "dates": [
-        {
-          "month": "2026-11",
-          "context": "r 2026 an Der Streaming-Dienst ADN erweitert sein Anime-Programm auch im November 2026 mit mehreren Neuzugängen. Wir fassen zusammen. Neuzug"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [
@@ -4081,12 +4073,7 @@
       "platforms": [
         "netflix"
       ],
-      "dates": [
-        {
-          "month": "2026-11",
-          "context": "Netflix: Alle Anime-Neuzugänge im November 2026 Der Streaming-Dienst Netflix erweitert sein Anime-Pro"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": true,
       "sammel": [

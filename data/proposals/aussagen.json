@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "stand": "2026-11-30",
+  "stand": "2026-12-01",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "aussagen": [
     {
@@ -4175,684 +4175,6 @@
           "status": "ohne-zuordnung"
         },
         "inhaltZeichen": 279
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Berserk|Part 1|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "44e05f95feb7",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Berserk",
-        "zusatz": "Part 1",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-01",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "1. Oktober: »Berserk« – Part 1\n1. Oktober: »Berserk« – Part 1\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 21560,
-          "name": "Berserk (2016)",
-          "wie": "name-genau",
-          "abstandTage": 3744
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 299
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Hände weg, Kotesashi-kun||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "a986fe69076b",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Hände weg, Kotesashi-kun",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-03",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 12,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "3. Oktober: »Hände weg, Kotesashi-kun«\n3. Oktober: »Hände weg, Kotesashi-kun«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 187331,
-          "name": "Hände weg, Kotesashi-kun",
-          "wie": "name-genau",
-          "abstandTage": 362
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-187331-primevideo",
-            "firstEpisodeDate": "2026-10-03"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 327
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Girls & Panzer: Motto Love Love Sakusen desu!||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "18ca511c3870",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Girls & Panzer: Motto Love Love Sakusen desu!",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-08",
-        "datumBedeutung": "genannt",
-        "deutsch": "nein",
-        "folgen": 4,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "8. Oktober: »Girls & Panzer: Motto Love Love Sakusen desu!«\n8. Oktober: »Girls & Panzer: Motto Love Love Sakusen desu!«\nEpisoden: 4 (komplett)\nSprache: Japanisch (UT)\nHinweis: Jeden Donnerstag um 17:00 Uhr erscheint jeweils eine Episode\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 188034,
-          "name": "Girls & Panzer - Motto Love Love Sakusen desu!",
-          "wie": "name-genau",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 310
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Kamisama Kiss|Staffel 1|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "c38583fb7bc3",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Kamisama Kiss",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-08",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "8. Oktober: »Kamisama Kiss« – Staffel 1\n8. Oktober: »Kamisama Kiss« – Staffel 1\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "2 Titel mit diesem Namen",
-          "kandidaten": [
-            {
-              "id": 14713,
-              "name": "Kamisama Kiss",
-              "jpStart": "2012-10-02"
-            },
-            {
-              "id": 20801,
-              "name": "Kamisama Kiss: Staffel 2",
-              "jpStart": "2015-01-06"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 380
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Sankarea||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "aeda2c5234ca",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Sankarea",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-15",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "15. Oktober: »Sankarea«\n15. Oktober: »Sankarea«\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 11499,
-          "name": "Sankarea: Undying Love",
-          "wie": "name-genau",
-          "abstandTage": 5305
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-11499-primevideo",
-            "firstEpisodeDate": "2026-10-15"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 203
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Trinity Seven – Heavens Library & Crimson Lord||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "451d535422f9",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Trinity Seven – Heavens Library & Crimson Lord",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-15",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "15. Oktober: »Trinity Seven – Heavens Library & Crimson Lord«\n15. Oktober: »Trinity Seven – Heavens Library & Crimson Lord«\nLaufzeit: 60 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 103631,
-          "name": "Trinity Seven: Heavens Library & Crimson Lord",
-          "wie": "name-genau",
-          "abstandTage": 2757
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-103631-primevideo",
-            "firstEpisodeDate": "2026-10-15"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 283
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Saiyuki Reload: Zeroin||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "cf5212e68614",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Saiyuki Reload: Zeroin",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-22",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "22. Oktober: »Saiyuki Reload: Zeroin« (Synchro)\n22. Oktober: »Saiyuki Reload: Zeroin« (Synchro)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Der Originalton ist bereits verfügbar\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 128400,
-          "name": "Saiyuki Reload: Zeroin",
-          "wie": "name-genau",
-          "abstandTage": 1750
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-128400-primevideo",
-            "firstEpisodeDate": "2026-10-22"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 296
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/|Your Forma||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "ea41a5d5a709",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056322/aniverse-oktober-2026-neuzugaenge/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Your Forma",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-22",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "22. Oktober: »Your Forma«\n22. Oktober: »Your Forma«\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 167142,
-          "name": "Your Forma",
-          "wie": "name-genau",
-          "abstandTage": 568
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-167142-primevideo",
-            "firstEpisodeDate": "2026-10-22"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 344
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/|My Love Story with Yamada-kun at Lv999||start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "3e59f575de06",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "My Love Story with Yamada-kun at Lv999",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»My Love Story with Yamada-kun at Lv999« (Synchro)\n»My Love Story with Yamada-kun at Lv999« (Synchro)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Eigene deutsche Synchronisation, die vom Disc-Release durch AniMoon abweicht. Die Originalfassung war zuvor bereits verfügbar.\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 154965,
-          "name": "My Love Story with Yamada-kun at Lv999",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-154965-netflix",
-            "firstEpisodeDate": "2026-10-01"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 260
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/|Death Note||start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "9a3b4ff2c94c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Death Note",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 37,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Death Note«\nEpisoden: 37 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Serie sollte ursprünglich am 30. September 2026 entfernt werden\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 1535,
-          "name": "Death Note",
-          "wie": "name-genau",
-          "abstandTage": 7302
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 240
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/|Kuroko’s Basketball||start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "b80bcc8a125f",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Kuroko’s Basketball",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 75,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Kuroko’s Basketball«\nEpisoden: 75 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Serie sollte ursprünglich am 30. September 2026 entfernt werden\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 11771,
-          "name": "Kuroko’s Basketball: 1st Season",
-          "wie": "name-genau",
-          "abstandTage": 5289
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 283
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/|The Ramparts of Ice|Staffel 2|start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "e428bc127c26",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Ramparts of Ice",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Ramparts of Ice« – Staffel 2\nEpisoden: 1 verfügbar\nSimulcast: Jeden Donnerstag eine neue Episode\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 213805,
-          "name": "The Ramparts of Ice: Staffel 2",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-213805-netflix",
-            "firstEpisodeDate": "2026-10-01"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 273
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/|11eyes||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "e648b730f8e0",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "11eyes",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "nein",
-        "folgen": 12,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»11eyes«\nEpisoden: 12 (komplett)\nSprache: Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 6682,
-          "name": "11eyes",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 241
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/|Attack on Titan|Staffel 1|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "0d9ac524335b",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Attack on Titan",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 25,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Attack on Titan« – Staffel 1\nEpisoden: 25 (komplett)\nSprache: Deutsch\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 16498,
-          "name": "Attack on Titan",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-16498-primevideo",
-            "firstEpisodeDate": "2026-10-01"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 300
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/|Bloom Into You||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "928d24e5c9d0",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Bloom Into You",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Bloom Into You«\nEpisoden: 13 (komplett)\nSprache: Deutsch\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 101573,
-          "name": "Bloom into You",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 268
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/|Demon Slayer: Kimetsu no Yaiba|Staffel 1|start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "8e28c95fb9db",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Demon Slayer: Kimetsu no Yaiba",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 26,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Demon Slayer: Kimetsu no Yaiba« – Staffel 1\nEpisoden: 26 (komplett)\nSprache: Deutsch\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 101922,
-          "name": "Demon Slayer: Kimetsu no Yaiba",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "demon-slayer-s1-primevideo",
-            "firstEpisodeDate": "2026-10-01"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 277
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/|Kubo Won’t Let Me Be Invisible||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "dbe3307d438f",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1056121/prime-video-demon-slayer-kimetsu-no-yaiba-und-mehr/",
-          "veroeffentlicht": "2026-10-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Kubo Won’t Let Me Be Invisible",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "nein",
-        "folgen": 12,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Kubo Won’t Let Me Be Invisible«\nEpisoden: 12 (komplett)\nSprache: Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 148969,
-          "name": "Kubo Won’t Let Me Be Invisible",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 306
       }
     },
     {
@@ -9344,7 +8666,7 @@
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|STEEL BALL RUN: JoJo’s Bizarre Adventure|Staffelfinale|start|netflix",
       "erstGesehen": "2026-11-20",
-      "fingerabdruck": "f63315a792fd",
+      "fingerabdruck": "718f1023b914",
       "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
@@ -9361,25 +8683,27 @@
         "datum": "2026-12-04",
         "datumBedeutung": "genannt",
         "deutsch": "ja",
-        "woechentlich": true,
         "konfidenz": 0.95,
         "gruende": [],
-        "zitat": "4. Dezember: »STEEL BALL RUN: JoJo’s Bizarre Adventure« – Staffelfinale\n4. Dezember: »STEEL BALL RUN: JoJo’s Bizarre Adventure« – Staffelfinale\nSimulcast: Jeden Freitag\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-12-04 (Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1: 2026-03-19)",
-          "kandidaten": [
-            {
-              "id": 190327,
-              "name": "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1",
-              "jpStart": "2026-03-19"
-            }
-          ]
+        "zitat": "4. Dezember: »STEEL BALL RUN: JoJo’s Bizarre Adventure« – Staffelfinale\n4. Dezember: »STEEL BALL RUN: JoJo’s Bizarre Adventure« – Staffelfinale\nSprache: Deutsch, Japanisch (UT)\nHinweis: Letzte Episode der Staffel\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 190327,
+          "name": "Steel Ball Run: Jojo’s Bizarre Adventure - Phase 1",
+          "wie": "name-teil",
+          "abstandTage": 260,
+          "vorbehalt": "Zusatz „Staffelfinale\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "abweichend",
+          "release": {
+            "slug": "steel-ball-run-1st-stage",
+            "firstEpisodeDate": "2026-03-19"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 270
-      }
+      },
+      "geaendert": "2026-12-01"
     },
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|The Ramparts of Ice|Staffel 2|start|netflix",
@@ -10613,6 +9937,286 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 366
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/|Evangelion: 1.11 – You Are (Not) Alone.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "7c18d93487da",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+          "veroeffentlicht": "2026-11-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: unbekannt",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Evangelion: 1.11 – You Are (Not) Alone.«\nLaufzeit: 100 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 2759,
+          "name": "Evangelion: 1.11 - You Are (Not) Alone.",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 438
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/|Evangelion: 2.22 – You Can (Not) Advance.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "5064d4aeb39c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+          "veroeffentlicht": "2026-11-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: unbekannt",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Evangelion: 2.22 – You Can (Not) Advance.«\nLaufzeit: 112 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3784,
+          "name": "Evangelion: 2.22 - You Can (Not) Advance.",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 414
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/|Evangelion: 3.33 – You Can (Not) Redo.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "61c642541901",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+          "veroeffentlicht": "2026-11-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: unbekannt",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Evangelion: 3.33 – You Can (Not) Redo.«\nLaufzeit: 95 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3785,
+          "name": "Evangelion: 3.33 - You Can (Not) Redo.",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 383
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/|Evangelion: 3.0+1.01 – Thrice Upon a Time||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "1f10de528966",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/",
+          "veroeffentlicht": "2026-11-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: unbekannt",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Evangelion: 3.0+1.01 – Thrice Upon a Time«\nLaufzeit: 155 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3786,
+          "name": "Evangelion: 3.0+1.01 Thrice upon a Time",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 364
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Evangelion: 1.11 – You Are (Not) Alone.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "9ac58d89d9e0",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "18. Dezember: »Evangelion: 1.11 – You Are (Not) Alone.«\n18. Dezember: »Evangelion: 1.11 – You Are (Not) Alone.«\nLaufzeit: 100 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 2759,
+          "name": "Evangelion: 1.11 - You Are (Not) Alone.",
+          "wie": "name-genau",
+          "abstandTage": 7048
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 445
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Evangelion: 2.22 – You Can (Not) Advance.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "adeaff5f7468",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "18. Dezember: »Evangelion: 2.22 – You Can (Not) Advance.«\n18. Dezember: »Evangelion: 2.22 – You Can (Not) Advance.«\nLaufzeit: 112 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3784,
+          "name": "Evangelion: 2.22 - You Can (Not) Advance.",
+          "wie": "name-genau",
+          "abstandTage": 6383
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 453
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Evangelion: 3.33 – You Can (Not) Redo.||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "0c8f37db77a1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "18. Dezember: »Evangelion: 3.33 – You Can (Not) Redo.«\n18. Dezember: »Evangelion: 3.33 – You Can (Not) Redo.«\nLaufzeit: 95 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3785,
+          "name": "Evangelion: 3.33 - You Can (Not) Redo.",
+          "wie": "name-genau",
+          "abstandTage": 5144
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 484
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Evangelion: 3.0+1.01 – Thrice Upon a Time||start|netflix",
+      "erstGesehen": "2026-12-01",
+      "fingerabdruck": "61ae1e86132a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "18. Dezember: »Evangelion: 3.0+1.01 – Thrice Upon a Time«\n18. Dezember: »Evangelion: 3.0+1.01 – Thrice Upon a Time«\nLaufzeit: 155 Minuten\nSprache: unbekannt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 3786,
+          "name": "Evangelion: 3.0+1.01 Thrice upon a Time",
+          "wie": "name-genau",
+          "abstandTage": 2111
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 364
       }
     }
   ]

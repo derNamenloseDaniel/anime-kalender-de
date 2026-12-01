@@ -45,6 +45,11 @@ pruefe('Titel mit Prime-Stream: auch kein zweiter Prime-Weg (Amazon Prime Video)
 const ohnePrime = lauf(titel(900002, [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/G60919PW6' }] as Title['streams']), 900002)
 pruefe('Titel ohne Prime-Stream: auch kein „Amazon Mx Player“ (kein Gratis-Beleg)', !ohnePrime.some((n) => /mx player/i.test(n)), ohnePrime)
 
+/* Ohne jeden Stream gilt der Riegel „ohne jeden Weg“ nicht (leer): dort kommt der Kanal-Weg dazu, der MX Player nicht. */
+const ohneStream = lauf(titel(900004, []), 900004)
+pruefe('Titel ohne Stream: Kanal-Weg „Crunchyroll Amazon Channel“ steht weiter als Weg da', ohneStream.includes('Crunchyroll Amazon Channel'), ohneStream)
+pruefe('Titel ohne Stream: trotzdem kein „Amazon Mx Player“', !ohneStream.some((n) => /mx player/i.test(n)), ohneStream)
+
 console.log('\nBestandswächter (Fixture):')
 const prime = { platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B07LHFLDBS' }
 const wl = (name: string, url: string) => ({ name, url, kind: 'stream' })

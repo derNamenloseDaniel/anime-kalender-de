@@ -55,6 +55,7 @@ function formenFaelle(): void {
   pruefe('Zusatz „2nd Season" entfällt', namensformen('Kage no Jitsuryokusha 2nd Season').includes('Kage no Jitsuryokusha'))
   pruefe('ein Name ohne Zusatz bekommt keine Kürzung („Kill la Kill")', namensformen('Kill la Kill').length === 1)
   pruefe('„II" nur als ganzes Wort am Ende („Mobile Suit Gundam III" ja, „Bilbo" nein)', namensformen('Mobile Suit Gundam III').includes('Mobile Suit Gundam') && namensformen('Hello Bilbo').length === 1)
+  pruefe('der Zusatz braucht ein Leerzeichen davor („Kamenashii" bleibt ganz)', namensformen('Kamenashii').length === 1)
   pruefe('eine Kürzung unter 5 Zeichen entsteht nicht („Ao II")', namensformen('Ao II').length === 1)
   pruefe('„The" nur am Anfang („Breathe The Air" bleibt)', namensformen('Breathe The Air').length === 1 && namensformen('The Mighty Nein').includes('Mighty Nein'))
   pruefe('der ganze Name bleibt an erster Stelle', namensformen('Gunslinger Girl -Il Teatrino-')[0] === 'Gunslinger Girl -Il Teatrino-')

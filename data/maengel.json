@@ -28,7 +28,7 @@
     "staffel-zuordnung": {"wirkung":2,"wer":"hand:synchro-belegen","offen":2,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":30},
     "herkunft-fremder-titel": {"wirkung":3,"wer":"auto:bau","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0},
     "weg-ohne-adresse": {"wirkung":3,"wer":"auto:anbieterkalender","offen":1,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":2},
-    "tv-sichtung-ohne-folge": {"wirkung":2,"wer":"auto:bau","offen":3,"neu":0,"behoben":1,"rueckfall":0,"ausnahme":0}
+    "tv-sichtung-ohne-folge": {"wirkung":2,"wer":"auto:bau","offen":3,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0}
   },
   "zeilen": [
     {"t":10013739,"art":"cover","wirkung":3,"wer":"auto:tmdb-poster","status":"abwesend","seit":"2026-11-17","bis":"2026-11-17"},

@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-01T16:01:47.301Z",
+  "scrapedAt": "2026-12-01T19:01:51.608Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "schon in einem Rubrik-Feed gelesen": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "schon in einem Rubrik-Feed gelesen": 6,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -22,6 +22,18 @@
           "context": "»Marriagetoxin« wurde heute verkündet, dass die zweite Staffel ab dem 5. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
         }
       ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort auf Disney+ verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "publishedAt": "2026-12-01",
+      "category": "streaming",
+      "platforms": [
+        "disneyplus"
+      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false
     },

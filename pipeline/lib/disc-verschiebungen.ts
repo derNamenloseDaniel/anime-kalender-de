@@ -123,8 +123,7 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
   const ziel = kette.at(-1)!.neu
   const ohneStrich = (u: string): string => u.replace(/\/$/, '')
   const am = veroeffentlichungstage(artikel)
-  const urls = new Set(kette.map((g) => ohneStrich(g.url)))
-  const alt = (u: string): boolean => !urls.has(ohneStrich(u)) && (am.get(ohneStrich(u)) ?? '9999') < erster.am
+  const alt = (u: string): boolean => (am.get(ohneStrich(u)) ?? '9999') < erster.am
   const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))
   if (!bisher.some((q) => alt(q.url))) return undefined
   const grund = `Termin verschoben auf: ${ziel}`

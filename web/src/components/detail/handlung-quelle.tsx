@@ -4,8 +4,8 @@ import type { Translate } from '../../lib/i18n.tsx'
 import type { plotVon } from './plot.ts'
 import { LIZENZ_SEITEN } from '@shared/lizenzen.ts'
 
-const linkKlasse = '-my-3 inline-flex min-h-11 items-center underline decoration-slate-400/50 underline-offset-2 hover:text-ak-text'
-const knopfKlasse = '-my-3 inline-flex min-h-11 cursor-pointer items-center underline decoration-slate-400/50 underline-offset-2 hover:text-ak-text'
+const linkKlasse = '-my-3 inline-flex min-h-11 items-center underline decoration-ak-sehr-leise/50 underline-offset-2 hover:text-ak-text'
+const knopfKlasse = '-my-3 inline-flex min-h-11 cursor-pointer items-center underline decoration-ak-sehr-leise/50 underline-offset-2 hover:text-ak-text'
 
 type Plot = NonNullable<ReturnType<typeof plotVon>['plot']>
 
@@ -74,14 +74,14 @@ export function HandlungFuss({ plot, aufklappbar, unser, t, plotOffen, setPlotOf
           <span />
         )}
         {unser ? (
-          <span className="text-t4 text-slate-600 dark:text-slate-400">
+          <span className="text-t4 text-ak-leise">
             {t('detail.plotQuelle')}{' '}
             <button type="button" onClick={() => setHinweisOffen((v) => !v)} aria-expanded={hinweisOffen} aria-controls={hinweisId} className={knopfKlasse}>
               anime-kalender.de ⓘ
             </button>
           </span>
         ) : plot.quelle ? (
-          <span className="text-t4 text-slate-600 dark:text-slate-400">
+          <span className="text-t4 text-ak-leise">
             {t('detail.plotQuelle')}{' '}
             <a href={plot.quelle.url} target="_blank" rel="noopener noreferrer" className={linkKlasse}>
               {quelleLabel(plot.quelle.name)} ↗

@@ -129,7 +129,7 @@ async function waehle(w) {
   return { gruppe, boxen, uebernehmen }
 }
 
-async function haupt() {
+async function ersteWahl() {
   console.log('Die eigene Auswahl ist sofort sichtbar, obwohl der Briefkasten die alte Antwort hält\n')
 
   const a = lade()
@@ -150,7 +150,10 @@ async function haupt() {
   pruefe('die Prüfliste zeigt die Gruppe „Gewählte Treffer“ mit zwei offenen Zeilen', t.includes('Gewählte Treffer: 2 offen'), t)
   pruefe('der Listenkopf nennt die zwei Karten, nicht „Alles geprüft“', t.includes('2 gewählte Treffer zu prüfen') && !t.includes('Alles geprüft'), t.slice(0, 6))
   pruefe('der Merker mit Zeit liegt im Speicher (überlebt das Neuladen)', a.lokal.primeAuswahlKopf?.[SUCHE]?.eigen?.join() === 'B01MSMV5MA,B01HRLV328' && a.lokal.primeAuswahlKopf[SUCHE].am === JETZT, a.lokal.primeAuswahlKopf)
+  return { a, gruppe }
+}
 
+async function neuladen(a) {
   console.log('\nNeuladen der Seite: nur der Speicher bleibt')
   const b = lade({ lokal: a.lokal })
   await warte(b)
@@ -160,7 +163,9 @@ async function haupt() {
   const bKasten = mitKlasse(b.angehaengt, 'ak-amazon-suchhinweis').at(-1)
   const bZeilen = mitKlasse([bKasten], 'ak-such-auswahl')
   pruefe('… die Titelseite zeigt die Checkliste der Wahl (zwei Zeilen, keine Ankreuzfelder mehr)', bZeilen.length === 2 && bZeilen.every((z) => z.kinder[0].type !== 'checkbox'), bZeilen.map((z) => texte([z])))
+}
 
+async function zuruecknehmen(a, gruppe) {
   console.log('\nZurücknehmen (↺): der Briefkasten führt die Wahl noch')
   const zurueck = nachkommen(gruppe).find((x) => x.textContent === '↺')
   pruefe('nach der Übernahme ist ↺ sichtbar (Kontrolle)', zurueck.hidden === false)
@@ -172,7 +177,9 @@ async function haupt() {
   const c = lade({ lokal: a.lokal, alt: { erwartungen: { [SUCHE]: ['B01MSMV5MA', 'B01HRLV328'] } } })
   await warte(c)
   pruefe('nach dem Neuladen führt der alte Briefkasten die Wahl noch, die Rücknahme gilt trotzdem', c.lage().zeilen[0].erwartet === null && c.lage().suchOffen === 1, c.lage())
+}
 
+async function frist() {
   console.log('\nFrist: nach 125 Minuten gilt wieder der Briefkasten')
   const spaet = lade({ lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA'], am: JETZT - 125 * 60 * 1000 } } } })
   await warte(spaet)
@@ -180,7 +187,9 @@ async function haupt() {
   const knapp = lade({ lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA'], am: JETZT - 125 * 60 * 1000 + 1 } } } })
   await warte(knapp)
   pruefe('eine Millisekunde jünger: die Wahl gilt noch', knapp.lage().zeilen[0].erwartet?.join() === 'B01MSMV5MA', knapp.lage())
+}
 
+async function karteBeiOffenemDialog() {
   console.log('\nEine Karte wird bei offenem Dialog gemeldet (Durchgang, anderer Tab)')
   const d = lade({ lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
   await warte(d)
@@ -194,14 +203,18 @@ async function haupt() {
   await warte(d)
   pruefe('die gemeldete Karte ist ohne weitere Änderung abgehakt, der Dialog hat neu gezeichnet', karten().length === 1 && d.dialogTexte().includes('Gewählte Treffer: 1 offen, 1 erledigt'), d.dialogTexte())
   pruefe('Knopf und Listenkopf zählen jetzt eine offene Karte', /1 gewählte Treffer offen/.test(d.knopf().textContent) && d.dialogTexte().includes('1 gewählte Treffer zu prüfen'), [d.knopf().textContent])
+}
 
+async function bauRaeumtSucheAb() {
   console.log('\nDer Bau hat die Suche abgeräumt: Titel und Folgenzahl kommen aus dem Merker')
   const e = lade({ suche: {}, lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
   await warte(e)
   e.oeffnen()
   await warte(e)
   pruefe('die Zeilen tragen den gemerkten Titel statt „Prime-Treffer“', e.dialogTexte().includes('Fischen Impossible · B01MSMV5MA') && !e.dialogTexte().some((x) => /Prime-Treffer/.test(x)), e.dialogTexte())
+}
 
+async function eineKarteGenuegt() {
   console.log('\nEine gewählte Karte genügt: die Titelseite zeigt die Checkliste, nicht noch einmal die Auswahl')
   const f = lade({ lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01HRLV328'], am: JETZT } } } })
   await warte(f)
@@ -209,11 +222,24 @@ async function haupt() {
   await warte(f)
   const fKasten = mitKlasse(f.angehaengt, 'ak-amazon-suchhinweis').at(-1)
   pruefe('eine Karte gewählt: Checkliste mit einer Zeile, keine Ankreuzfelder', mitKlasse([fKasten], 'ak-such-auswahl').length === 1 && nachkommen(fKasten).every((x) => x.type !== 'checkbox'), mitKlasse([fKasten], 'ak-such-auswahl').length)
+}
 
+async function auftragOhneSuchadresse() {
   console.log('\nAuftrag ohne Suchadresse: keine Auswahl, die nirgends hin speichern könnte')
   const h = lade({ suche: {}, auftrag: { titel: 'Fischen Impossible', id: 1, zeit: JETZT, folgen: 1 } })
   await warte(h)
   pruefe('keine Ankreuzzeilen', mitKlasse(h.angehaengt, 'ak-such-gruppe').length === 0 && mitKlasse(h.angehaengt, 'ak-such-auswahl').length === 0, mitKlasse(h.angehaengt, 'ak-such-auswahl').length)
+}
+
+async function haupt() {
+  const { a, gruppe } = await ersteWahl()
+  await neuladen(a)
+  await zuruecknehmen(a, gruppe)
+  await frist()
+  await karteBeiOffenemDialog()
+  await bauRaeumtSucheAb()
+  await eineKarteGenuegt()
+  await auftragOhneSuchadresse()
 
   if (fehler.length) {
     console.error(`\n${fehler.length} Zusicherung(en) rot.`)

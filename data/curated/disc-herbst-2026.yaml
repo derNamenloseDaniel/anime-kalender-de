@@ -757,3 +757,17 @@
   sources:
     - https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/
     - https://www.anime2you.de/news/1056972/a-new-dawn-erscheint-auf-blu-ray/
+
+# Prinzessin Mononoke, 4K-Mediabook (Wochenwache 30.11.2026, DD-16): Anime2You 1078206 verlinkt die Ausgabe im ersten Satz („erstmals in 4K-Auflösung auf Blu-ray“,
+# amazon.de/dp/B0HT19977Y, Partner-Tag entfernt). Vorher stand nur der automatische Eintrag mit der Amazon-Suche; der Slug bleibt, die Meldung zeigt darauf.
+- slug: auto-164-disc
+  anilistId: 164
+  titleDe: "Prinzessin Mononoke"
+  platform: disc
+  releaseType: disc
+  publisher: "LEONINE Anime"
+  edition: "4K-Blu-ray, limitiertes Mediabook"
+  buyUrl: https://www.amazon.de/dp/B0HT19977Y
+  schedule: { firstEpisodeDate: "2027-02-19" }
+  sources:
+    - https://www.anime2you.de/news/1078206/prinzessin-mononoke-limitierte-4k-blu-ray-edition/

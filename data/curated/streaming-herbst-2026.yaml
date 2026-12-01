@@ -518,6 +518,21 @@
     - https://www.anime2you.de/news/1050718/crunchyroll-19-neue-herbst-2026-simulcasts/
     - https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/
 
+# Call of the Night Staffel 2 bei Prime Video, Aniverse-Kanal (Wochenwache 30.11.2026, DD-02): ersetzt die automatische Übernahme aus Anime2You 1065078,
+# die 13 Folgen trug (die Zahl der ersten Staffel). Die Staffel hat 12: AniList 175914 (12), aniSearch-Folgenliste 19121 (12 Einträge) und die gemessene
+# Amazon-Seite B0FDRD62BF („alle 12 Folgen geprüft“, `data/dub-confirmed.yaml`, 20.11.2026). Tag und Kanal bleiben; die Adresse folgt dem Weg des Titels (B0FDRD62BF),
+# die Übernahme trug B0B6PMM1MZ, die `data/verweise-entfernt.json` am 20.11.2026 als Weg dieses Titels entfernt hat.
+- slug: auto-175914-primevideo
+  anilistId: 175914
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0FDRD62BF
+  kanal: Aniverse
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-11-20", episodeCount: 12 }
+  sources:
+    - https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/
+
 - slug: appraisal-aristocrat-s3-crunchyroll
   anilistId: 185756
   search: "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season"
@@ -574,6 +589,7 @@
   platform: netflix
   platformUrl: https://www.netflix.com/title/81621036
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-11-25", episodeCount: 13 }
   hinweis: "Termin laut Quelle – ob mit deutscher Synchro, sagt sie nicht."
   sprache: offen
@@ -585,11 +601,13 @@
 # Die ADN-Schnittstelle (gw.api.animationdigitalnetwork.com/show/<id>, Header X-Target-Distribution: de, gemessen 29.11.2026) führt die Serienseiten schon mit
 # `nextVideoReleaseDate` 2026-12-05/10/15/21T08:00:00Z, aber noch ohne Folgen; der Katalog-Sammler (`data/adn-catalog.json`) nimmt nur Serien mit Folgen auf.
 # Jeder Eintrag ersetzt die automatische Übernahme aus dem Artikel (gleicher Titel, Anbieter, Tag), die keine Titelseite trug (Weg ohne Adresse).
+# `dateMeaning: available-from`: Katalogaufnahme alter Serien (aniSearch: deutsche Erstausgabe 2011–2021), keine Premiere; die Handersetzung hatte es verloren (DD-11, 30.11.2026).
 - slug: auto-101291-adn
   anilistId: 101291
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1313-rascal-does-not-dream-of-bunny-girl-senpai
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-05" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -600,6 +618,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1304-angel-beats
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-10" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -610,6 +629,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1314-eromanga-sensei
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-15" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
@@ -620,6 +640,7 @@
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1327-durarara
   releaseType: batch
+  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-12-21" }
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/

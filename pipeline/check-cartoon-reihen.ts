@@ -4,7 +4,7 @@
  */
 import { readJson } from './lib/util.ts'
 import {
-  bildeReihen, gemeinsamesWort, leseEntitaeten, pruefeReihen, qidAusExternalIds,
+  bildeReihen, gemeinsamesWort, kennungFaellig, leseEntitaeten, offeneItems, pruefeReihen, qidAusExternalIds,
   type ReihenEintrag,
 } from './lib/cartoon-reihen.ts'
 import { cartoonReihen, ladeEigeneSerien, markiereEigeneWerke, REIHEN_DATEI } from './bau/cartoon-reihen.ts'
@@ -93,6 +93,26 @@ const avatar = markiereEigeneWerke(
 pruefe('Eigene Serien tragen die Marke, die Hauptserie nicht', avatar.map((m) => Boolean(m.eigenesWerk)).join() === 'false,true,true')
 pruefe('Nur Marke-freie Teile zählen als Hauptstaffel', hauptstaffeln(avatar.map((m) => ({ ...m, format: 'TV' }))).map((m) => m.id).join() === '-246')
 pruefe('Die Handdatei der eigenen Serien ist vollständig belegt', ladeEigeneSerien().length >= 1)
+
+// Fälligkeit (Wache „grün, aber leer“, 30.11.2026): frische Einträge sind „nichts zu tun“, alte, fehlende und leere Aussagen sind offen.
+const frisch = { qid: 'Q1', geholtAm: '2026-11-08', aussagenAm: '2026-11-08', rel: {} } as ReihenEintrag
+const frisch2 = { qid: 'Q2', geholtAm: '2026-11-09', aussagenAm: '2026-11-09', rel: {} } as ReihenEintrag
+const ohneItem = { qid: null, geholtAm: '2026-11-08' } as ReihenEintrag
+const altesItem = { qid: 'Q3', geholtAm: '2026-10-01', aussagenAm: '2026-10-01', rel: {} } as ReihenEintrag
+const ohneAussage = { qid: 'Q4', geholtAm: '2026-11-08' } as ReihenEintrag
+const bestand = { 1: frisch, 2: frisch2, 3: ohneItem }
+pruefe('Frischer Bestand: keine Item-Abfrage offen', offeneItems(bestand, '2026-11-30', false).length === 0)
+pruefe('Frischer Bestand: keine Kennung fällig', Object.values(bestand).every((e) => !kennungFaellig(e, '2026-11-30', false)))
+pruefe('--alle macht jedes Item offen', offeneItems(bestand, '2026-11-30', true).join() === 'Q1,Q2')
+pruefe('Altes und aussageloses Item sind offen, frische nicht', offeneItems({ ...bestand, 4: altesItem, 5: ohneAussage }, '2026-11-30', false).join() === 'Q3,Q4')
+pruefe('Kennung: fehlender und alter Eintrag fällig, frischer nicht', kennungFaellig(undefined, '2026-11-30', false) && kennungFaellig(altesItem, '2026-11-30', false) && !kennungFaellig(frisch, '2026-11-30', false))
+pruefe('Kennung: --alle macht auch frische Einträge fällig', kennungFaellig(frisch, '2026-11-30', true) && kennungFaellig(ohneItem, '2026-11-30', true))
+pruefe('Item ohne `rel` ist offen, auch mit frischem Stempel', offeneItems({ 1: { qid: 'Q5', geholtAm: '2026-11-29', aussagenAm: '2026-11-29' } as ReihenEintrag }, '2026-11-30', false).join() === 'Q5')
+pruefe('Item mit `rel` ohne Aussagen-Stempel ist offen', offeneItems({ 1: { qid: 'Q6', geholtAm: '2026-11-29', rel: {} } as ReihenEintrag }, '2026-11-30', false).join() === 'Q6')
+pruefe('Item mit `rel` und Stempel genau an der Grenze (30 Tage) ist nicht offen, einen Tag früher offen',
+  offeneItems({ 1: { ...frisch, aussagenAm: '2026-10-31' } }, '2026-11-30', false).length === 0
+  && offeneItems({ 1: { ...frisch, aussagenAm: '2026-10-30' } }, '2026-11-30', false).join() === 'Q1')
+pruefe('Kennung: Grenze 30 Tage genau', !kennungFaellig({ qid: null, geholtAm: '2026-10-31' }, '2026-11-30', false) && kennungFaellig({ qid: null, geholtAm: '2026-10-30' }, '2026-11-30', false))
 
 if (fehler) {
   console.error(`${fehler} Zusicherung(en) zu Cartoon-Reihen verletzt`)

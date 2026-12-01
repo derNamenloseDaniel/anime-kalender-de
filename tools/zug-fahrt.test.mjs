@@ -449,7 +449,7 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
 }
 console.log('start --auto (Wecker-Start): scharf nur mit Schalter auf origin/main')
 /** Welt mit Zug; `schalter`: Inhalt von tools/zug-aktiv.json auf main (null = Datei fehlt), `lokal`: nur lokal committet, nicht gepusht. */
-function autoStart({ schalter = null, lokal = null } = {}) {
+function autoStart({ schalter = null, lokal = null, args = ['start', '--auto'] } = {}) {
   const w = weltMitZug()
   if (schalter !== null) {
     w.schreibe('tools/zug-aktiv.json', schalter, 'Schalter')
@@ -458,7 +458,7 @@ function autoStart({ schalter = null, lokal = null } = {}) {
   if (lokal !== null) w.schreibe('tools/zug-aktiv.json', lokal, 'Schalter nur lokal')
   const aus = []
   const { gh, schreib } = fakeGh()
-  const exit = main(['start', '--auto'], { gh, git: w.git, melde: (z) => aus.push(z) })
+  const exit = main(args, { gh, git: w.git, melde: (z) => aus.push(z) })
   return { exit, aus, schreib, gefahren: hatRef(w, 'refs/heads/zug-fahrt') }
 }
 {
@@ -474,6 +474,8 @@ function autoStart({ schalter = null, lokal = null } = {}) {
     const r = autoStart(f)
     pruefe(`${name} → trocken, nichts geschrieben`, r.exit === 0 && !r.gefahren && r.schreib.length === 0 && r.aus[0] === 'Schalter tools/zug-aktiv.json auf main: aus, darum trocken' && r.aus.at(-1) === 'trocken: kein Push, kein PR', r)
   }
+  const beides = autoStart({ schalter: '{ "aktiv": true }\n', args: ['start', '--trocken', '--auto'] })
+  pruefe('--trocken schlägt --auto auch bei Schalter an: Schalter nicht gelesen, nichts geschrieben', beides.exit === 0 && !beides.gefahren && beides.schreib.length === 0 && !beides.aus.some((z) => z.startsWith('Schalter ')) && beides.aus.at(-1) === 'trocken: kein Push, kein PR', beides)
 }
 
 console.log('bauDeploy und Einstieg')
@@ -496,6 +498,18 @@ function gleichListe(a, b) {
   const laeuft = { gh: () => JSON.stringify({ workflowName: 'PR-Prüfkette', headBranch: 'zug-fahrt', databaseId: 1, headSha: 'a'.repeat(40), status: 'in_progress', conclusion: '' }), git: () => '', melde: () => {} }
   pruefe('Kontrolle: gültiger Aufruf mit laufender Kette → Exit 0', main(['urteil', '--zweig', 'zug-fahrt', '--lauf', '1'], laeuft) === 0)
   pruefe('urteil mit Zweig main → Exit 2', main(['urteil', '--zweig', 'main', '--lauf', '1'], laeuft) === 2)
+  // Läge der Lauf wirklich auf main, hielte das Urteil ihn nicht auf: der Einstieg weist den Zweig ab, bevor etwas abgerufen wird.
+  let abrufe = 0
+  const lauf = JSON.stringify({ workflowName: 'PR-Prüfkette', headBranch: 'main', databaseId: 1, headSha: 'a'.repeat(40), status: 'in_progress', conclusion: '' })
+  const aufMain = {
+    gh: () => {
+      abrufe++
+      return lauf
+    },
+    git: () => '',
+    melde: () => {},
+  }
+  pruefe('urteil mit Zweig main, Lauf auf main → Exit 2 ohne Abruf', main(['urteil', '--zweig', 'main', '--lauf', '1'], aufMain) === 2 && abrufe === 0, abrufe)
   pruefe('urteil mit Lauf x → Exit 2', main(['urteil', '--zweig', 'zug-fahrt', '--lauf', 'x'], laeuft) === 2)
   pruefe('urteil ohne Lauf → Exit 2', main(['urteil', '--zweig', 'zug-fahrt'], laeuft) === 2)
   const aus2 = []

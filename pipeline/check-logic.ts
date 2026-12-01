@@ -6122,7 +6122,7 @@ pruefe(
   )
   pruefe(
     'sein Tooltip öffnet nach unten mit einer Nase',
-    /seite="unten" mitSpitze=/.test(uiQuelle) && /before:border-b-slate-900/.test(uiQuelle),
+    /seite="unten" mitSpitze=/.test(uiQuelle) && /before:border-b-ak-flaeche-2/.test(uiQuelle),
     'Nase oder untere Ausrichtung fehlen',
   )
   /*

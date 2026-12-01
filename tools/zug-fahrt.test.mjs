@@ -135,7 +135,8 @@ console.log('bereiteFahrt: echtes git')
 {
   const w = weltMitZug({ mainWeiter: false })
   const f = bereiteFahrt(w.git)
-  pruefe('main nichts Neues → kein Merge-Commit, Kopf = Zug-Kopf', f.art === 'bereit' && f.kopf === f.zugVorher, f)
+  const tree = (r) => w.git(['rev-parse', `${r}^{tree}`]).trim()
+  pruefe('main nichts Neues → Marke: Merge-Commit auf dem Zug-Kopf mit dessen Baum (zählt als Fahrt)', f.art === 'bereit' && f.kopf !== f.zugVorher && w.git(['rev-parse', 'HEAD^1']).trim() === f.zugVorher && tree('HEAD') === tree(f.zugVorher) && w.git(['log', '-1', '--format=%s']).trim() === "Merge branch 'main' into zug", f)
 }
 {
   const w = weltMitZug({ konflikt: true })
@@ -351,7 +352,8 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
   w.git(['push', '-q', 'origin', 'zug'])
   w.git(['checkout', '-q', 'main'])
   const fahrt = weltMitFahrt(w)
-  pruefe('Kontrolle: Kopf der Fahrt ist kein Merge-Commit', w.gitOrigin(['rev-list', '--parents', '-n', '1', 'refs/heads/zug-fahrt']).trim().split(' ').length === 2)
+  const [, erster, zweiter] = w.gitOrigin(['rev-list', '--parents', '-n', '1', 'refs/heads/zug-fahrt']).trim().split(' ')
+  pruefe('Kontrolle: Kopf der Fahrt ist nur die Marke (zweiter Elternteil main steckt schon im ersten)', w.gitOrigin(['merge-base', erster, zweiter]).trim() === zweiter)
   const r = probeWelt(logZeile('Kette – Bau und Installation', '  pipeline: Überlänge der funktionen 8980 statt höchstens 8964'), 'success', undefined, fahrt)
   pruefe('ohne Merge von main gilt main als Basis (8986): Wert 8980 hält → ratsche (der Elternteil des Kopfs hätte 8970)', /"art":"ratsche"/.test(r.kommentar) && /Basis 8986/.test(r.kommentar), r.kommentar)
 }
@@ -364,7 +366,7 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
   w.git(['push', '-q', '--force', 'origin', 'zug'])
   w.git(['checkout', '-q', 'main'])
   const c = ctx(w, fakeGh({ prs: { 'zug-fahrt': 7 }, laeufe: { 'zug-fahrt': [{ databaseId: 1, status: 'completed', conclusion: 'failure' }] } }).gh)
-  pruefe('anderer Zug-Kopf mit gleichem Elternteil (ohne Merge) → neue Fahrt, kein „unverändert“', start(c) === 0 && refOrigin(w, 'refs/heads/zug-fahrt') !== erster && refOrigin(w, 'refs/heads/zug-fahrt') === refOrigin(w, 'refs/heads/zug'), c.zeilen)
+  pruefe('anderer Zug-Kopf mit gleichem Elternteil (ohne Merge) → neue Fahrt, kein „unverändert“', start(c) === 0 && refOrigin(w, 'refs/heads/zug-fahrt') !== erster && refOrigin(w, 'refs/heads/zug-fahrt^1') === refOrigin(w, 'refs/heads/zug'), c.zeilen)
 }
 {
   const { w, kopf } = weltMitFahrt()
@@ -496,8 +498,9 @@ const botCommitAufMain = (w) => {
   pruefe('grün + --schieben → Exit 0', urteil(c, 'zug-fahrt', '9') === 0, c.zeilen)
   pruefe('main auf origin steht genau auf dem Zug-Kopf (Fast-Forward, kein neuer Commit)', refOrigin(w, 'refs/heads/main') === kopf)
   pruefe('Unter-PR-Commits sind in main enthalten', w.gitOrigin(['log', '--format=%s', 'main']).includes('feat(a): erster Unter-PR (#101)'))
-  const pushes = aufgerufen.filter((a) => a[0] === 'push')
-  pruefe('genau ein Push, ohne --force und ohne --dry-run', pushes.length === 1 && JSON.stringify(pushes[0]) === JSON.stringify(['push', 'origin', `${kopf}:refs/heads/main`]), pushes)
+  const pushes = aufgerufen.filter((a) => a[0] === 'push' && a.at(-1).endsWith(':refs/heads/main'))
+  pruefe('genau ein Push nach main, ohne --force und ohne --dry-run', pushes.length === 1 && JSON.stringify(pushes[0]) === JSON.stringify(['push', 'origin', `${kopf}:refs/heads/main`]), pushes)
+  pruefe('danach Nachzug: zug steht auf main', refOrigin(w, 'refs/heads/zug') === kopf && c.zeilen.some((z) => /^Nachzug: zug steht auf/.test(z)), c.zeilen)
   pruefe('Kommentar „Schritt geschoben“, danach Bau, dann Deploy', schreib.length === 3 && /^pr comment 7 .*Schritt geschoben/s.test(schreib[0]) && schreib[1] === 'workflow run bestand-bauen.yml --ref main' && schreib[2] === 'workflow run deploy.yml --ref main', schreib)
 }
 {

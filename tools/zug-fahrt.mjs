@@ -5,8 +5,9 @@
  *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen; Ergebnis steht im Fahrt-Log, zurückgenommen wird nichts.
  *   bau-deploy  Bau und Deploy per workflow_dispatch (nach dem echten Schieben; zug-fahrt.yml: modus bau-deploy; urteil --schieben startet es selbst)
  * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken|--auto] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
- * `--auto` (Wecker-Start) ist trocken, solange tools/zug-aktiv.json auf origin/main nicht `aktiv: true` trägt.
- * `--trocken` schreibt nichts (kein Push, kein PR, kein Kommentar, kein Dispatch). main wird nur mit `--schieben` bewegt; zug-fahrt.yml übergibt es nur beim Hand-Urteil (modus urteil).
+ * `--auto` liest tools/zug-aktiv.json auf origin/main: `start --auto` (Wecker) ist ohne `aktiv: true` trocken, `urteil --auto` (Kettenlauf) schiebt nur mit ihm.
+ * `--trocken` schreibt nichts (kein Push, kein PR, kein Kommentar, kein Dispatch). main wird nur mit `--schieben` bewegt (oder `urteil --auto` bei gelegtem Schalter).
+ * Abfahrt (tools/zug-abfahrt.mjs): höchstens 12 Fahrten je Berliner Tag, Bot-Stand nach grüner Kette nachholen, danach Nachzug von main in den Zug.
  * Die App (GH_TOKEN) pusht, damit die Kette auf dem Zweig anläuft; Pushes mit dem Workflow-Token lösen keine Läufe aus.
  */
 import { appendFileSync } from 'node:fs'
@@ -14,6 +15,7 @@ import { pathToFileURL } from 'node:url'
 import { mitLimit } from './kind-mit-limit.mjs'
 import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
+import { FAHRT_MERGE, TAGES_GRENZE, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
 import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
@@ -79,6 +81,8 @@ export function bereiteFahrt(git) {
     git(['merge', '--abort'])
     return { art: 'konflikt', dateien }
   }
+  // Ohne neuen Commit trotzdem ein Merge-Commit: er ist die Marke, an der fahrtenHeute die Fahrten des Tages auf main zählt (Baum = Zug).
+  if (git(['rev-parse', 'HEAD']).trim() === zugVorher) git(['reset', '-q', '--hard', git(['commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-p', 'origin/main', '-m', FAHRT_MERGE]).trim()])
   return { art: 'bereit', kopf: git(['rev-parse', 'HEAD']).trim(), zugVorher }
 }
 
@@ -97,7 +101,7 @@ export function schreibeLog(zeilen, { gh, pr, trocken, melde, zusammenfassung = 
 }
 
 /** Fahrt starten: Schnappschuss bauen und PR öffnen. Eine laufende Fahrt wird nicht gestört. */
-export function start({ gh, git, melde, trocken }) {
+export function start({ gh, git, melde, trocken, jetzt = new Date() }) {
   const pr = offenerPr(gh, FAHRT_ZWEIG)
   if (pr !== null && ketteLaeufe(gh, FAHRT_ZWEIG).some((l) => l.status !== 'completed')) {
     melde(`Fahrt läuft (PR #${pr}), keine neue`)
@@ -111,6 +115,9 @@ export function start({ gh, git, melde, trocken }) {
     return 1
   }
   melde(`Fahrt ${fahrt.kopf.slice(0, 9)}: Zug ${fahrt.zugVorher.slice(0, 9)} plus main`)
+  const heute = fahrtenHeute(git, jetzt)
+  melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
+  if (heute >= TAGES_GRENZE) return ende(melde, `Tagesgrenze erreicht: keine Fahrt bis Mitternacht (Berlin)`)
   if (trocken) return ende(melde, 'trocken: kein Push, kein PR')
   if (schonGefahren(git, fahrt.kopf)) return ende(melde, 'Zug und main unverändert seit der letzten Fahrt: keine neue (ein Push desselben Kopfs löste keine Kette aus)')
   pushMitPr({ gh, git }, FAHRT_ZWEIG, fahrt.kopf, 'chore(zug): Fahrt', pr)
@@ -137,7 +144,9 @@ const zugPrsVon = (git) =>
   zugEintraege(git(['log', '-m', '--first-parent', '--name-only', '--format=%x01%H%x09%P%x09%s', `origin/main..origin/${FAHRT_ZWEIG}`])).filter((e) => e.nr !== null)
 
 function grenzenDerFahrt(git) {
-  const eltern = git(['rev-list', '--parents', '-n', '1', `origin/${FAHRT_ZWEIG}`]).trim().split(' ').length - 1
+  const [, , zweiter] = git(['rev-list', '--parents', '-n', '1', `origin/${FAHRT_ZWEIG}`]).trim().split(' ')
+  // Die Marke (main steckte schon im Zug) hat zwei Eltern, holte aber nichts: Basis wie ohne Merge.
+  const eltern = zweiter && !istVorfahr(git, zweiter, `origin/${FAHRT_ZWEIG}^1`) ? 2 : 1
   return basisGrenzen(liesAm(git, basisRef(eltern)))
 }
 
@@ -153,6 +162,13 @@ function schiebeMain({ git, trocken, schieben }, zugKopf, schritt) {
   return Object.assign(schritt, { grund: 'Dry-Run ok, geschoben wird nur mit --schieben (der Dry-Run prüft das Ruleset nicht)' })
 }
 
+/** main ist weitergelaufen: Bot-Stand nachholen (tools/zug-abfahrt.mjs); geholt → 'geschoben', sonst bleibt 'main-holen' mit Grund. */
+function holeBotStandIn(git, zugKopf, schritt) {
+  const r = holeBotStand(git, zugKopf)
+  if (r.art === 'geholt') return Object.assign(schritt, { art: 'geschoben', grund: `main steht auf ${r.kopf.slice(0, 9)} (geprüfter Zug-Kopf plus Bot-Stand), Bau und Deploy werden gestartet` })
+  return Object.assign(schritt, { grund: `${schritt.grund}; keine Fahrt: ${r.grund}` })
+}
+
 /** Kette der Fahrt grün: Fast-Forward prüfen und, nur mit `--schieben`, main wirklich auf den Zug-Kopf setzen. */
 function fahrtGruen(ctx, lauf) {
   const { git } = ctx
@@ -161,6 +177,7 @@ function fahrtGruen(ctx, lauf) {
   const ff = ffEntscheidung({ mainImZug: istVorfahr(git, 'origin/main', `origin/${FAHRT_ZWEIG}`), kettenKopf: lauf.headSha, zugKopf })
   const schritt = fahrtSchritt({ kette: 'gruen', ff })
   if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)
+  if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(git, zugKopf, schritt)
   const log = fahrtLog({ kopf: zugKopf, kette: 'grün', schritt, grenzeBasis: grenzenDerFahrt(git) })
   return { log, schritt }
 }
@@ -215,8 +232,10 @@ export function urteil(ctx, zweig, laufNr) {
     }
     // Nach dem echten Push startet Bau/Deploy auch, wenn der Kommentar scheitert.
     const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0
+    const nach = schritt.art === 'geschoben' ? nachzug(ctx.git) : null
+    if (nach) melde(nach.zeile)
     if (kommentarFehler) throw kommentarFehler
-    return exit
+    return nach?.alarm ? 1 : exit
   }
   schreibeLog(fahrtLog({ kopf: lauf.headSha, kette: 'rot', schritt: fahrtSchritt({ kette: 'rot' }) }), { ...ctx, pr })
   return starteProbe(ctx)
@@ -239,20 +258,28 @@ export function zugAktivAufMain(git) {
   return leseZugAktiv(SCHALTER_PFAD, { readFileSync: () => git(['show', `origin/main:${SCHALTER_PFAD}`]) })
 }
 
-/** `--auto` (Wecker-Start): scharf nur bei gelegtem Schalter auf main, sonst trocken. */
-function trockenVon(args, git, melde) {
-  if (args.includes('--trocken')) return true
-  if (!args.includes('--auto')) return false
+/**
+ * `--auto` liest den Schalter auf main: beim Wecker-Start (start) entscheidet er trocken, beim Kettenlauf-Urteil nur das Schieben;
+ * das Urteil bleibt sonst unverändert (Kommentar, Probe bei Rot), auch bei Schalter aus.
+ */
+function schalterVon(args, git, melde) {
+  const trocken = args.includes('--trocken')
+  const schieben = args.includes('--schieben')
+  if (trocken || !args.includes('--auto')) return { trocken, schieben }
   const aktiv = zugAktivAufMain(git)
+  if (args[0] === 'urteil') {
+    melde(`Schalter ${SCHALTER_PFAD} auf main: ${aktiv ? 'an, bei Grün fährt der Zug ab' : 'aus, bei Grün nur Dry-Run'}`)
+    return { trocken: false, schieben: schieben || aktiv }
+  }
   melde(`Schalter ${SCHALTER_PFAD} auf main: ${aktiv ? 'an, die Fahrt ist scharf' : 'aus, darum trocken'}`)
-  return !aktiv
+  return { trocken: !aktiv, schieben }
 }
 
 /** Einstieg; Rückgabe ist der Exit-Code (0 ok oder nichts zu tun, 1 Fahrt nicht möglich, 2 Aufruf oder Abruffehler). */
 export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z) } = {}) {
-  const ctx = { gh, git, melde, trocken: false, schieben: args.includes('--schieben') }
+  const ctx = { gh, git, melde, trocken: false, schieben: false }
   try {
-    ctx.trocken = trockenVon(args, git, melde)
+    Object.assign(ctx, schalterVon(args, git, melde))
     if (args[0] === 'start') return start(ctx)
     if (args[0] === 'bau-deploy') return bauDeploy(ctx)
     if (args[0] === 'urteil' && [FAHRT_ZWEIG, PROBE_ZWEIG].includes(wert(args, '--zweig')) && /^\d+$/.test(wert(args, '--lauf') ?? '')) return urteil(ctx, wert(args, '--zweig'), wert(args, '--lauf'))
@@ -260,7 +287,7 @@ export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()
     melde(`zug-fahrt: FEHLER ${e.message}`)
     return 2
   }
-  melde('Aufruf: node tools/zug-fahrt.mjs start|bau-deploy|urteil --zweig zug-fahrt|zug-probe --lauf <Nr> [--trocken] [--schieben]')
+  melde('Aufruf: node tools/zug-fahrt.mjs start|bau-deploy|urteil --zweig zug-fahrt|zug-probe --lauf <Nr> [--trocken] [--schieben] [--auto]')
   return 2
 }
 

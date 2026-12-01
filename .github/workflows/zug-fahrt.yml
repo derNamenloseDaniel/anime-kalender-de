@@ -5,8 +5,8 @@ name: Zug — Fahrt
 # (Entscheidungen als reine Funktionen in tools/zug.mjs), dieser Workflow reicht nur die Zugänge und das Ereignis durch.
 #
 # Auslöser:
-#  - workflow_run der PR-Prüfkette auf `zug-fahrt` oder `zug-probe`: Urteil. Grün → Fast-Forward nur als Dry-Run (dieser Pfad übergibt
-#    nie `--schieben`). Rot → Probe „main allein“ (`zug-probe`: main plus leerer Commit, Kette ohne Unter-PRs), danach Schuldsuche samt Ratschen-Stand im Fahrt-Log.
+#  - workflow_run der PR-Prüfkette auf `zug-fahrt` oder `zug-probe`: Urteil mit `--auto`. Grün → Abfahrt (main schieben, Bot-Stand nachholen, Bau, Deploy,
+#    Nachzug), aber nur bei gelegtem Schalter tools/zug-aktiv.json auf main, sonst Dry-Run (der Pfad übergibt nie `--schieben`). Rot → Probe „main allein“ (`zug-probe`: main plus leerer Commit, Kette ohne Unter-PRs), danach Schuldsuche samt Ratschen-Stand im Fahrt-Log.
 #  - workflow_dispatch: `start` baut die nächste Fahrt, `bau-deploy` startet Bau und Deploy (bestand-bauen.yml und deploy.yml überspringen Push-Läufe
 #    der Daten-App, sie laufen darum nicht von selbst), `urteil` fällt das Urteil für den Kettenlauf `lauf` auf `zug-fahrt` von Hand. Nur dort schiebt `schieben`
 #    main wirklich (Fast-Forward, danach Bau und Deploy); dazu muss `trocken` auf `nein` stehen. Von Hand ist `ja` (nichts schreiben) der sichere Weg.
@@ -98,7 +98,7 @@ jobs:
           LAUF: ${{ github.event.workflow_run.id }}
         run: |
           if [ "$EREIGNIS" = workflow_run ]; then
-            node tools/zug-fahrt.mjs urteil --zweig "$ZWEIG" --lauf "$LAUF"
+            node tools/zug-fahrt.mjs urteil --zweig "$ZWEIG" --lauf "$LAUF" --auto
           elif [ "$MODUS" = urteil ]; then
             args=(urteil --zweig zug-fahrt --lauf "$KETTENLAUF")
             if [ "$TROCKEN" != nein ]; then args+=(--trocken); fi

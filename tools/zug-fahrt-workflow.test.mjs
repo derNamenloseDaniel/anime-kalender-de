@@ -88,8 +88,8 @@ assert.equal(run.split('--schieben').length - 1, 1, '--schieben steht genau einm
 // Wecker-Start: der Dispatch trägt keine Eingaben, GitHub füllt die Vorgaben ein (modus start, trocken auto, schieben false).
 const VOR = { EREIGNIS: 'workflow_dispatch', MODUS: 'start', TROCKEN: 'auto', SCHIEBEN: 'false', KETTENLAUF: '', ZWEIG: '', LAUF: '' }
 const SCHRITT = [
-  ['workflow_run → urteil mit Zweig und Lauf', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: '', ZWEIG: 'zug-probe', LAUF: '123' }, ['ZUG urteil --zweig zug-probe --lauf 123']],
-  ['workflow_run schiebt nie von Hand, auch wenn SCHIEBEN gesetzt wäre', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: 'nein', SCHIEBEN: 'true', ZWEIG: 'zug-fahrt', LAUF: '55' }, ['ZUG urteil --zweig zug-fahrt --lauf 55']],
+  ['workflow_run → urteil mit Zweig, Lauf und --auto (der Schalter auf main entscheidet das Schieben)', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: '', ZWEIG: 'zug-probe', LAUF: '123' }, ['ZUG urteil --zweig zug-probe --lauf 123 --auto']],
+  ['workflow_run schiebt nie von Hand, auch wenn SCHIEBEN gesetzt wäre', { ...VOR, EREIGNIS: 'workflow_run', MODUS: '', TROCKEN: 'nein', SCHIEBEN: 'true', ZWEIG: 'zug-fahrt', LAUF: '55' }, ['ZUG urteil --zweig zug-fahrt --lauf 55 --auto']],
   ['Hand, urteil, Standard auto → trocken, nicht schieben', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken']],
   ['Hand, urteil, trocken ja', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', TROCKEN: 'ja' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken']],
   ['Hand, urteil, trocken und schieben → bleibt trocken, --schieben wird weitergereicht (der Dry-Run entscheidet im Werkzeug)', { ...VOR, MODUS: 'urteil', KETTENLAUF: '77', SCHIEBEN: 'true' }, ['ZUG urteil --zweig zug-fahrt --lauf 77 --trocken --schieben']],
@@ -117,7 +117,7 @@ const kulisse = {
   },
   git: () => '', // ls-remote ohne Treffer: Zweig zug fehlt
 }
-for (const [name, args] of [['urteil', ['urteil', '--zweig', 'zug-probe', '--lauf', '123']], ['start --trocken', ['start', '--trocken']], ['start --auto', ['start', '--auto']], ['start', ['start']], ['bau-deploy --trocken', ['bau-deploy', '--trocken']], ['urteil von Hand --trocken --schieben', ['urteil', '--zweig', 'zug-fahrt', '--lauf', '123', '--trocken', '--schieben']]]) {
+for (const [name, args] of [['urteil --auto (Kettenlauf)', ['urteil', '--zweig', 'zug-probe', '--lauf', '123', '--auto']], ['start --trocken', ['start', '--trocken']], ['start --auto', ['start', '--auto']], ['start', ['start']], ['bau-deploy --trocken', ['bau-deploy', '--trocken']], ['urteil von Hand --trocken --schieben', ['urteil', '--zweig', 'zug-fahrt', '--lauf', '123', '--trocken', '--schieben']]]) {
   fall(`main(${name}) → 0`, () => {
     const zeilen = []
     laufZweig = args[args.indexOf('--zweig') + 1] ?? ''

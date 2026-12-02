@@ -71,7 +71,8 @@ const erstausgabe = { von: '2022-01-01', synchro: true }
   60 bis 62: der dritte läuft (Ende heute) → liste-veraltet. 63 bis 65: der dritte endete am Meldetag (Grenze von jpEnd und gemeldetAm). 66 bis 68: der dritte ohne Ende, AniList-Status beendet
   (kein „läuft“ durch eine Vorgabe ''). 69 bis 71: der dritte läuft, die Liste trägt kein gemeldetAm → Befund bleibt. 72 bis 74: der dritte ohne Ende, AniList-Status laufend → liste-veraltet (nur laeuftNoch weiß es).
 */
-const dritte: [number, number, Record<string, unknown>][] = [[60, 801, { jpEnd: todayIso() }], [63, 802, { jpEnd: '2026-03-05' }], [66, 803, { jpEnd: undefined, jpStatus: 'FINISHED' }], [69, 804, { jpEnd: todayIso() }], [72, 805, { jpEnd: undefined, jpStatus: 'RELEASING' }]]
+const heute = todayIso()
+const dritte: [number, number, Record<string, unknown>][] = [[60, 801, { jpEnd: heute }], [63, 802, { jpEnd: '2026-03-05' }], [66, 803, { jpEnd: undefined, jpStatus: 'FINISHED' }], [69, 804, { jpEnd: heute }], [72, 805, { jpEnd: undefined, jpStatus: 'RELEASING' }]]
 const staffelGruppen = () =>
   dritte.flatMap(([erste, adresse, ende]) =>
     [0, 1, 2].map((i) => einfach(erste + i, { franchiseId: adresse - 700, streams: stream(`https://www.netflix.com/title/${adresse}`), ...(i === 2 ? { episodes: 3, ...ende } : { jpEnd: '2020-12-01' }) })),
@@ -101,7 +102,7 @@ const weitere = () => [
   ...[29, 30].map((id) => einfach(id, { jpYear: 1992, jpEnd: undefined, episodes: undefined, streams: [{ platform: 'netflix', url: `u${id}` }] })),
 ]
 schreibe('public/data/titles.json', [titel1({ coverImage: undefined }), titel(2), kurz(), ...weitere()])
-schreibe('public/data/events.json', [{ titleId: 1, date: '2099-01-01' }, { titleId: 8, date: todayIso() }])
+schreibe('public/data/events.json', [{ titleId: 1, date: '2099-01-01' }, { titleId: 8, date: heute }])
 schreibe('public/data/releases.json', [
   { titleId: 1, platform: 'adn', releaseType: 'batch', sources: [{ url: 'https://q' }], schedule: { firstEpisodeDate: '2020-01-01', episodeCount: 3 } },
   { titleId: 9, platform: 'adn', releaseType: 'batch', sprache: 'omu', sources: [{ url: 'https://q' }], schedule: { firstEpisodeDate: '2020-01-01', episodeCount: 1 } },

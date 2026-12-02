@@ -160,7 +160,7 @@ function waechterLauf(yamlText: string | null, vorschlaege: GespeicherterVorschl
 const andere = v({ titel: 'Blüte 900010', art: 'sprachfassung' })
 const VERWURF = `- titel: Blüte 900011\n  quelle: https://www.anime2you.de/news/900100/ksm/\n  stand: "2026-08-02"\n  verworfen: Grund\n`
 const ohneDatei = waechterLauf(null, [v(), andere])
-pruefe('Wächter: Datei fehlt → Exit 1 mit Grund', ohneDatei.status === 1 && ohneDatei.aus.includes('data/synchro-ankuendigungen.yaml fehlt'), ohneDatei)
+pruefe('Wächter: Datei fehlt → Exit 1 mit Grund', ohneDatei.status === 1 && ohneDatei.aus.includes('/synchro-ankuendigungen.yaml fehlt'), ohneDatei)
 const liegt = waechterLauf('', [v(), andere])
 pruefe('Wächter: Vorschlag der Klasse ohne Satz → Exit 1, Titel und Artikel genannt', liegt.status === 1 && liegt.aus.includes('Blüte 900011 (https://www.anime2you.de/news/900100/ksm/)'), liegt)
 const keineVorschlaege = waechterLauf(VERWURF, [])

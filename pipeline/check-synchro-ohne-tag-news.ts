@@ -88,6 +88,7 @@ const kopf = antwortKopf({
   deSeitNeben: '',
   title: mitTitel,
 })
+pruefe('Kasten: die Zeile „KSM · 2027“ trägt einen Hinweis (Tooltip-Auslöser)', /<span tabindex="0"[^>]*>KSM · 2027<\/span>/.test(mit.html), mit.html)
 pruefe('Kasten: Quelle und Stand am Zusatz („anime2you.de“, „02.08.2026“), nicht gedämpft', String(kopf.nebenTitel).includes('anime2you.de') && String(kopf.nebenTitel).includes('02.08.2026') && !kopf.gedaempft, [kopf.nebenTitel, kopf.gedaempft])
 const ohne = kasten(titel())
 pruefe('Kasten ohne Ankündigung: weder Satz noch Zeile', !ohne.text.includes('angekündigt') && !ohne.text.includes('KSM'), ohne.text)
@@ -101,8 +102,8 @@ const ordner = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-news-'))
 const zurueck = process.cwd()
 try {
   mkdirSync(join(ordner, 'data'))
-  writeFileSync(join(ordner, 'data/ankuendigungen.yaml'), 'eintraege: []\n')
-  writeFileSync(join(ordner, 'data/offizielle-meldungen.yaml'), 'eintraege: []\n')
+  writeFileSync(join(ordner, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
+  writeFileSync(join(ordner, 'data', 'offizielle-meldungen.yaml'), 'eintraege: []\n')
   const satz = (id: number, zeitraum: string, stand = '2026-08-02') =>
     `- anilistId: ${id}\n  titel: T${id}\n  anbieter: KSM\n  zeitraum: "${zeitraum}"\n  zitat: z\n  quelle: ${QUELLE}\n  stand: "${stand}"\n`
   writeFileSync(join(ordner, 'data/synchro-ankuendigungen.yaml'), satz(900211, '2027') + satz(900212, '2024') + satz(900213, '2027'))

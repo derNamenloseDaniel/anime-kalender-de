@@ -1,0 +1,13 @@
+Prüfe zwei kleine PRs schlank (Prüfstufe 1, eine Runde) im Repo derNamenloseDaniel/anime-kalender-de, beide mit Basis zug. Lokaler Ordner: `C:/code/ai/anime-kalender-de`, dort nur lesen. Diff über `gh pr diff <PR> --repo derNamenloseDaniel/anime-kalender-de`, Kopf über `gh pr view <PR> --json headRefOid`.
+
+1. **PR 5708**, docs: Ein Absatz am Ende von `.claude/skills/pruef-technik/SKILL.md`. Prüfe:
+   - widerspricht er keinem bestehenden Absatz;
+   - ist er knapp (Kern, Warum, Anlass) und ohne Dopplung;
+   - stimmen die genannten Fakten zu PR 5707? Quelle ist das Prüferurteil issuecomment-7345277836 auf PR 5707.
+2. **PR 5709**, Daten: `data/titel-de.yaml` bekommt einen Eintrag für 102427 „Saint Seiya: Die Krieger des Zodiac“, dazu eine Patch Note. Prüfe:
+   - zwei unabhängige Quellen nach dem Dateikopf; lies die Quellen selbst, wo erlaubt (de.wikipedia, ANN). Netflix-Seiten werden nicht abgerufen; der Netflix-Link zählt nur als Suchtreffer;
+   - der Name entspricht dem, unter dem der Titel in Deutschland läuft;
+   - die Patch Note nach Skill `patchnotes-autor` (Nutzen für Besucher, kurz);
+   - `npx tsx pipeline/check-anisearch-sprachbloecke.ts` bzw. die Tests, die `titel-de.yaml` lesen, laufen grün. Wenn nötig, in einem Wegwerf-Worktree unter `C:/code/_worktrees/anime-kalender-de/pr5709-p` prüfen, node_modules per `bash C:/code/ai/__assets/tools/worktree-junction.sh <wt>`, danach den Worktree entfernen.
+
+**Ergebnis:** Je PR ein Kommentar `## Prüfer-Urteil für <kopf 10 Zeichen>: ok` oder `… : ändern` mit nummerierter, vollständiger Liste. Bericht an mich: höchstens 8 Zeilen samt Kommentar-IDs, dazu Rückblick (gut, schlecht, unerwartet, Vorschlag).

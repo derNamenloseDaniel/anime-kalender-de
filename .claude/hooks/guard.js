@@ -3,7 +3,7 @@
  * PreToolUse-Wächter: die Regeln, die nicht auf Mitwirkung des Modells angewiesen
  * sein dürfen.
  *
- *   1. Kein PowerShell            → deny   (Regel 30-system-und-sicherheit.md)
+ *   1. Kein PowerShell            → deny   (Blatt betrieb/system-und-sicherheit.md)
  *   2. Keine Server ohne Zustimmung → deny, außer eine gültige Freigabe in
  *      ~/.claude/server-freigaben.json passt (Daniel, F2 A, 13.10.2026: kein Klickfenster,
  *      das den autonomen Modus anhält; „escalate“ kennt Claude Code nicht und ließ alles durch)
@@ -51,7 +51,7 @@ function decide(input) {
     return {
       permissionDecision: 'deny',
       permissionDecisionReason:
-        'Regel „Kein PowerShell" (.claude/rules/30-system-und-sicherheit.md): ' +
+        'Regel „Kein PowerShell" (.claude/baum/betrieb/system-und-sicherheit.md): ' +
         'PowerShell wird nicht aufgerufen. Für Shell-Operationen das Bash-Werkzeug, ' +
         'für Dateizugriffe Read/Write/Edit/Grep/Glob.',
     };
@@ -61,7 +61,7 @@ function decide(input) {
     return {
       permissionDecision: 'deny',
       permissionDecisionReason:
-        'Regel „Kein PowerShell" (.claude/rules/30-system-und-sicherheit.md): ' +
+        'Regel „Kein PowerShell" (.claude/baum/betrieb/system-und-sicherheit.md): ' +
         'Der Befehl ruft powershell.exe/pwsh auf. Stattdessen in Bash lösen.',
     };
   }

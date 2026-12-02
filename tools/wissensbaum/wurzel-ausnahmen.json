@@ -1,0 +1,10 @@
+[
+  {
+    "satz": "- News-Meldung = Aussage zu ihrem Tag, nie umschreiben ([news-plan.md](docs/wissen/news-plan.md)).",
+    "grund": "Linkziel relativ zum neuen Ort .claude/baum/daten/ (../../../docs/wissen/news-plan.md), Wortlaut gleich"
+  },
+  {
+    "satz": "[ARCHITEKTUR.md](ARCHITEKTUR.md);",
+    "grund": "Linkziel relativ zum neuen Ort .claude/baum/betrieb/ (../../../ARCHITEKTUR.md), Wortlaut gleich"
+  }
+]

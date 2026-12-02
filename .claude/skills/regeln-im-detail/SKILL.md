@@ -17,6 +17,10 @@ Zitaten, Beispielen und Begründung — liegt hier, je Regeldatei eine Datei gle
 - `50-git-und-projekte.md`
 - `90-slash-commands.md`
 
+Seit dem Wissensbaum-Umbau S4 (02.12.2026) liegen die Kurzfassungen als Blätter unter
+`.claude/baum/`; welche alte Regeldatei in welchem Blatt steht, zeigt die Wurzel
+`.claude/rules/00-wurzel.md`. Die Dateinamen oben sind die alten Regeldateien.
+
 `60-codegestalt.md` (seit 26.09.2026) hat keinen Volltext hier: Er steht im Skill
 `sauberer-code`, beide verwaltet aus `anime-kalender-de/.claude/`
 — dort ändern.

@@ -90,8 +90,8 @@ if (browserDa('klassen-vergleich.test', chromium)) {
     assert.match(standAbw.stdout, /hell color: alt rgb\(68, 85, 102\) \| neu rgb\(68, 85, 103\)/)
     assert.equal(lauf('alt-g|neu-g').status, 1)
     /* Aufruffehler: Exit 2. */
-    assert.equal(spawnSync(process.execPath, [werkzeug, '--css', cssDatei], { encoding: 'utf8' }).status, 2)
-    assert.equal(spawnSync(process.execPath, [werkzeug, '--css', join(ordner, 'nix.css'), '--paare', 'a|b'], { encoding: 'utf8' }).status, 2)
+    assert.equal(spawnSync(process.execPath, [werkzeug, '--css', cssDatei], { encoding: 'utf8', timeout: 60000 }).status, 2)
+    assert.equal(spawnSync(process.execPath, [werkzeug, '--css', join(ordner, 'nix.css'), '--paare', 'a|b'], { encoding: 'utf8', timeout: 60000 }).status, 2)
   } finally {
     rmSync(ordner, { recursive: true, force: true })
   }

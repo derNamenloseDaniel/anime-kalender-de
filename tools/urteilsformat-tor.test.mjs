@@ -34,18 +34,28 @@ assert.equal(agent(auftrag5708, 'pruefer', 'Task')?.permissionDecision, 'deny', 
 durch(auftrag5712, 'Auftrag 5712 nennt das Format aus pruefer.md')
 durch('Prüfe PR 1234 nach .claude/agents/pruefer.md. Urteil als PR-Kommentar per `gh pr comment 1234 --body-file <datei>`.', 'ohne Formatvorgabe')
 durch('Prüfe PR 1234 (Stufe 1). Bericht an mich höchstens zehn Zeilen.', 'ohne Kommentar und ohne Urteil')
-durch('Urteil als PR-Kommentar, erste Zeile „Prüfer Runde 2: ändern (Kopf 0123abc)“ mit Liste.', 'Format des Lesers im Zitat')
+durch('Urteil als PR-Kommentar, erste Zeile „Prüfer Runde 2: ändern (Kopf 0123abc)“ mit Liste.', 'Format des Lesers im Zitat „…“')
+durch('Kommentar per gh pr comment, erste Zeile “Prüfer Runde 2: freigeben (Kopf abc1234)”.', 'Format des Lesers im Zitat “…”')
+durch('Kommentar per gh pr comment, erste Zeile "Prüfer Runde 1: ändern (Kopf abc1234)".', 'Format des Lesers im Zitat "…"')
+durch('Kommentar per gh pr comment, erste Zeile `Prüfer Runde 1: freigeben (Kopf abc1234)`.', 'Format des Lesers in Backticks')
+durch('Kommentar per gh pr comment. Wenn die Kette „ok“ meldet, fertig.', 'bloßes „ok“ ohne Urteil und ohne Kopf-Merkmal')
+durch('Urteil als PR-Kommentar nach pruefer.md.\nTests ok? Dann weiter.', 'ok in einer anderen Zeile als Urteil')
 
 // Fremde Formate für den Kommentar: Zitat, Zeile ohne Zitat, Überschrift, Review-Knopf, ok statt freigeben.
 abgelehnt('Urteil als PR-Kommentar `ok` oder `aendern` mit nummerierter, vollständiger Liste.', 'Urteil ok/aendern in Backticks')
-abgelehnt('Poste das Urteil als PR-Kommentar. Erste Zeile „Prüfer Runde 1: ok“.', 'Prüfer Runde 1: ok')
+abgelehnt('Poste es als PR-Kommentar. Erste Zeile „Prüfer Runde 1: ok“.', 'Prüfer Runde 1: ok (nur das Zitat entscheidet)')
 abgelehnt('Kommentar am PR mit Überschrift „## Prüfer (lokal): frei“.', 'Überschrift mit frei')
-abgelehnt('Urteil frei oder ändern, als PR-Kommentar per gh pr comment.', 'Zeile ohne Zitat, Wort frei')
-abgelehnt('Urteil als Review am PR: `gh pr review 1234 --approve` oder `--request-changes`.', 'gh pr review --approve')
+abgelehnt('Urteil als PR-Kommentar: ok oder ändern.', 'Zeile ohne Zitat, nur ok')
+abgelehnt('Urteil als Review am PR: `gh pr review 1234 --approve` mit Liste.', 'gh pr review --approve')
+abgelehnt('Poste das Urteil per gh pr comment.\nErste Zeile „## Prüfer-Urteil: ok“.', 'Kommentar und Format in verschiedenen Zeilen eines Absatzes')
+const zeilenFund = agent('Urteil frei oder ändern, als PR-Kommentar per gh pr comment.')
+assert.equal(zeilenFund?.permissionDecision, 'deny', 'abgelehnt: Zeile ohne Zitat, Wort frei')
+assert.ok(zeilenFund.permissionDecisionReason.includes('(„Urteil frei oder ändern, als PR-Kommentar per gh pr comment.“)'), 'Ablehnung zitiert die ganze Zeile')
 
 // Urteil nur im Bericht oder ausdrücklich nicht als Kommentar: liegegut liest es nicht, das Tor lässt es durch.
 durch('Urteil als PR-Kommentar nach pruefer.md. Bericht an mich höchstens 10 Zeilen: Urteil frei/ändern.', 'Urteil frei im Bericht-Satz')
 abgelehnt('Urteil als PR-Kommentar nach pruefer.md. Höchstens 10 Zeilen: Urteil frei/ändern.', 'knapp daneben: derselbe Satz ohne Bericht')
+abgelehnt('Bericht an mich höchstens 10 Zeilen. Kommentar am PR: „## Prüfer-Urteil: ok“.', 'Bericht-Satz endet am Punkt, der nächste Satz zählt')
 durch('Urteil „ok“ oder „ändern“ nur im Bericht, nicht als PR-Kommentar.', 'verneinter Kommentar')
 durch('Kommentar per gh pr comment wie in pruefer.md.\n\nAm Ende: Urteil „ok“ oder „ändern“ in deiner Antwort.', 'Formatvorgabe in einem Absatz ohne Kommentar')
 
@@ -58,6 +68,9 @@ const daniel = (body) => ({ author: { login: 'derNamenloseDaniel' }, createdAt: 
 const gelesen = urteile([daniel('Prüfer Runde 1: freigeben (Kopf c340bac693)\n\n1. …')])
 assert.deepEqual(gelesen.map(({ kopf, gut }) => ({ kopf, gut })), [{ kopf: 'c340bac693', gut: true }], 'liegegut liest das kanonische Urteil')
 assert.equal(urteile([daniel('## Prüfer-Urteil für c340bac693: ok')]).length, 0, 'liegegut liest das 5708-Format nicht')
+assert.equal(urteile([daniel('Prüfer Runde 1: ok (Kopf c340bac693)')]).length, 0, 'liegegut liest „ok“ nicht')
+assert.equal(urteile([daniel('## Prüfer-Urteil: freigeben (Kopf c340bac693)')]).length, 0, 'liegegut liest nur Zeilen ab „Prüfer“')
+abgelehnt('Kommentar am PR, erste Zeile „## Prüfer-Urteil: freigeben (Kopf c340bac693)“.', 'Überschrift vor Prüfer liest liegegut nicht')
 durch('Urteil als PR-Kommentar, erste Zeile „Prüfer Runde 1: freigeben (Kopf c340bac693)“.', 'das gelesene Urteil als Vorgabe')
 
 // Matcher: der Eintrag in settings.json, der den Dispatcher ruft, nennt Agent und Task (sonst läuft das Tor nie).

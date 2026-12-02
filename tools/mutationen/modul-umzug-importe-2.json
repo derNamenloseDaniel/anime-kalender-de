@@ -1,12 +1,12 @@
 [
   {
-    "name": "tools/modul-umzug.mjs:82 Argumente getauscht ziele[0].replace",
+    "name": "tools/modul-umzug.mjs:87 Argumente getauscht ziele[0].replace",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "ziele[0].replace(/\\*$/, '')",
         "ersetze": "ziele[0].replace('', /\\*$/)",
-        "zeile": 82
+        "zeile": 87
       }
     ],
     "tests": [
@@ -14,13 +14,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:83 Argumente getauscht relative",
+    "name": "tools/modul-umzug.mjs:88 Argumente getauscht relative",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "relative(wurzel, datei)",
         "ersetze": "relative(datei, wurzel)",
-        "zeile": 83
+        "zeile": 88
       }
     ],
     "tests": [
@@ -28,13 +28,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:90 Argumente getauscht aliasFuer",
+    "name": "tools/modul-umzug.mjs:95 Argumente getauscht aliasFuer",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "aliasFuer(zuDatei, datei)",
         "ersetze": "aliasFuer(datei, zuDatei)",
-        "zeile": 90
+        "zeile": 95
       }
     ],
     "tests": [
@@ -42,13 +42,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:137 Argumente getauscht ts.getLeadingCommentRanges",
+    "name": "tools/modul-umzug.mjs:142 Argumente getauscht ts.getLeadingCommentRanges",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.getLeadingCommentRanges(text, s.getFullStart())",
         "ersetze": "ts.getLeadingCommentRanges(s.getFullStart(), text)",
-        "zeile": 137
+        "zeile": 142
       }
     ],
     "tests": [
@@ -56,13 +56,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:138 >= → <",
+    "name": "tools/modul-umzug.mjs:143 >= → <",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "i >= 0",
         "ersetze": "i < 0",
-        "zeile": 138
+        "zeile": 143
       }
     ],
     "tests": [
@@ -70,13 +70,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:139 > → <=",
+    "name": "tools/modul-umzug.mjs:144 > → <=",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "text.slice(bereiche[i].end, start).split('\\n').length > 2",
         "ersetze": "text.slice(bereiche[i].end, start).split('\\n').length <= 2",
-        "zeile": 139
+        "zeile": 144
       }
     ],
     "tests": [
@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:147 Argumente getauscht ts.getTrailingCommentRanges",
+    "name": "tools/modul-umzug.mjs:152 Argumente getauscht ts.getTrailingCommentRanges",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.getTrailingCommentRanges(text, s.end)",
         "ersetze": "ts.getTrailingCommentRanges(s.end, text)",
-        "zeile": 147
+        "zeile": 152
       }
     ],
     "tests": [
@@ -98,13 +98,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:153 Argumente getauscht text.slice",
+    "name": "tools/modul-umzug.mjs:158 Argumente getauscht text.slice",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "text.slice(kopfStart(text, s), s.getStart())",
         "ersetze": "text.slice(s.getStart(), kopfStart(text, s))",
-        "zeile": 153
+        "zeile": 158
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:154 Argumente getauscht endeMitZeilenkommentar",
+    "name": "tools/modul-umzug.mjs:159 Argumente getauscht endeMitZeilenkommentar",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "endeMitZeilenkommentar(text, s)",
         "ersetze": "endeMitZeilenkommentar(s, text)",
-        "zeile": 154
+        "zeile": 159
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:163 || → &&",
+    "name": "tools/modul-umzug.mjs:168 || → &&",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "/\\n[ \\t]*\\n[ \\t]*$/.test(davor) || /^[ \\t]*\\n[ \\t]*\\n/.test(danach)",
         "ersetze": "/\\n[ \\t]*\\n[ \\t]*$/.test(davor) && /^[ \\t]*\\n[ \\t]*\\n/.test(danach)",
-        "zeile": 163
+        "zeile": 168
       }
     ],
     "tests": [
@@ -140,13 +140,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:171 && → ||",
+    "name": "tools/modul-umzug.mjs:176 && → ||",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.isVariableStatement(s) &&\n  Boolean(s.declarationList.flags & ts.NodeFlags.Const) &&\n  !s.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)",
         "ersetze": "ts.isVariableStatement(s) &&\n  Boolean(s.declarationList.flags & ts.NodeFlags.Const) ||\n  !s.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)",
-        "zeile": 171
+        "zeile": 176
       }
     ],
     "tests": [
@@ -154,13 +154,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:182 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:187 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "bezeichnerIn(s, benutzt)",
         "ersetze": "void 0",
-        "zeile": 182
+        "zeile": 187
       }
     ],
     "tests": [
@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:185 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:190 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "bezeichnerIn(s, anderswo)",
         "ersetze": "void 0",
-        "zeile": 185
+        "zeile": 190
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:188 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:193 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "mit.push(c)",
         "ersetze": "void 0",
-        "zeile": 188
+        "zeile": 193
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:229 ?: Zweige vertauscht",
+    "name": "tools/modul-umzug.mjs:234 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "standard ? `${standard}, ` : ''",
         "ersetze": "standard ? '' : `${standard}, `",
-        "zeile": 229
+        "zeile": 234
       }
     ],
     "tests": [
@@ -210,13 +210,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:231 <= → >",
+    "name": "tools/modul-umzug.mjs:236 <= → >",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "zeile.length <= 120",
         "ersetze": "zeile.length > 120",
-        "zeile": 231
+        "zeile": 236
       }
     ],
     "tests": [
@@ -224,13 +224,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:239 && → ||",
+    "name": "tools/modul-umzug.mjs:244 && → ||",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "s.importClause.namedBindings && ts.isNamespaceImport(s.importClause.namedBindings)",
         "ersetze": "s.importClause.namedBindings || ts.isNamespaceImport(s.importClause.namedBindings)",
-        "zeile": 239
+        "zeile": 244
       }
     ],
     "tests": [
@@ -238,13 +238,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:247 Argumente getauscht readFileSync",
+    "name": "tools/modul-umzug.mjs:252 Argumente getauscht readFileSync",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "readFileSync(pfad, 'utf8')",
         "ersetze": "readFileSync('utf8', pfad)",
-        "zeile": 247
+        "zeile": 252
       }
     ],
     "tests": [
@@ -252,13 +252,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:252 < → <=",
+    "name": "tools/modul-umzug.mjs:257 < → <=",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "saetze.length < 2",
         "ersetze": "saetze.length <= 2",
-        "zeile": 252
+        "zeile": 257
       }
     ],
     "tests": [
@@ -266,13 +266,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:252 > → >=",
+    "name": "tools/modul-umzug.mjs:257 > → >=",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "standards.length > 1",
         "ersetze": "standards.length >= 1",
-        "zeile": 252
+        "zeile": 257
       }
     ],
     "tests": [
@@ -280,13 +280,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:256 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:261 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "elemente.add(`${s.importClause.isTypeOnly || e.isTypeOnly ? 'type ' : ''}${e.propertyName ? `${e.propertyName.text} as ` : ''}${e.name.text}`)",
         "ersetze": "void 0",
-        "zeile": 256
+        "zeile": 261
       }
     ],
     "tests": [
@@ -294,13 +294,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:256 ?: Zweige vertauscht",
+    "name": "tools/modul-umzug.mjs:261 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "e.propertyName ? `${e.propertyName.text} as ` : ''",
         "ersetze": "e.propertyName ? '' : `${e.propertyName.text} as `",
-        "zeile": 256
+        "zeile": 261
       }
     ],
     "tests": [
@@ -308,13 +308,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:258 Zahl 0 → 1",
+    "name": "tools/modul-umzug.mjs:263 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 258,
+        "zeile": 263,
         "nr": 2
       }
     ],
@@ -323,13 +323,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:259 Zahl 1 → 0",
+    "name": "tools/modul-umzug.mjs:264 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 259,
+        "zeile": 264,
         "nr": 1
       }
     ],
@@ -338,13 +338,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:259 === → !==",
+    "name": "tools/modul-umzug.mjs:264 === → !==",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "text[s.end] === '\\n'",
         "ersetze": "text[s.end] !== '\\n'",
-        "zeile": 259
+        "zeile": 264
       }
     ],
     "tests": [
@@ -352,13 +352,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:262 Zahl 0 → 1",
+    "name": "tools/modul-umzug.mjs:267 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 262,
+        "zeile": 267,
         "nr": 2
       }
     ],
@@ -367,13 +367,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:263 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:268 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "writeFileSync(pfad, neu)",
         "ersetze": "void 0",
-        "zeile": 263
+        "zeile": 268
       }
     ],
     "tests": [
@@ -381,13 +381,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:269 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:274 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "importeAufraeumen(d)",
         "ersetze": "void 0",
-        "zeile": 269
+        "zeile": 274
       }
     ],
     "tests": [
@@ -395,13 +395,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:277 Zahl 0 → 1",
+    "name": "tools/modul-umzug.mjs:282 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 277
+        "zeile": 282
       }
     ],
     "tests": [
@@ -409,13 +409,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:287 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:292 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "writeFileSync(zielPfad, `${teile.join('\\n\\n')}\\n`)",
         "ersetze": "void 0",
-        "zeile": 287
+        "zeile": 292
       }
     ],
     "tests": [
@@ -423,13 +423,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:299 Argumente getauscht mitzunehmende",
+    "name": "tools/modul-umzug.mjs:406 Argumente getauscht mitzunehmende",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "mitzunehmende(uebrige, gewaehlt)",
         "ersetze": "mitzunehmende(gewaehlt, uebrige)",
-        "zeile": 299
+        "zeile": 406
       }
     ],
     "tests": [
@@ -437,13 +437,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:306 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:414 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "console.log(`mitgenommen (nur von den verschobenen Teilen benutzt): ${mit.flatMap(deklName).join(', ')}`)",
         "ersetze": "void 0",
-        "zeile": 306
+        "zeile": 414
       }
     ],
     "tests": [
@@ -451,13 +451,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:311 Argumente getauscht anhaengen",
+    "name": "tools/modul-umzug.mjs:419 Argumente getauscht anhaengen",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
-        "suche": "anhaengen(zielPfad, importsaetze(quellPfad, karte, benutzt, zielPfad), rumpf, anfang)",
-        "ersetze": "anhaengen(importsaetze(quellPfad, karte, benutzt, zielPfad), zielPfad, rumpf, anfang)",
-        "zeile": 311
+        "suche": "anhaengen(zielPfad, [...importsaetze(quellPfad, karte, benutzt, zielPfad), zurueck.satz], rumpf, anfang)",
+        "ersetze": "anhaengen([...importsaetze(quellPfad, karte, benutzt, zielPfad), zurueck.satz], zielPfad, rumpf, anfang)",
+        "zeile": 419
       }
     ],
     "tests": [
@@ -465,13 +465,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:317 Argumente getauscht kopfStart",
+    "name": "tools/modul-umzug.mjs:315 Argumente getauscht kopfStart",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
-        "suche": "kopfStart(text, s)",
-        "ersetze": "kopfStart(s, text)",
-        "zeile": 317
+        "suche": "schneideWeg(t, kopfStart(text, s)",
+        "ersetze": "schneideWeg(t, kopfStart(s, text)",
+        "zeile": 315
       }
     ],
     "tests": [
@@ -479,13 +479,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:320 ?: Zweige vertauscht",
+    "name": "tools/modul-umzug.mjs:427 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "stelle ? `${neu.slice(0, stelle)}\\n${zielImport}${neu.slice(stelle)}` : `${zielImport}\\n\\n${neu}`",
         "ersetze": "stelle ? `${zielImport}\\n\\n${neu}` : `${neu.slice(0, stelle)}\\n${zielImport}${neu.slice(stelle)}`",
-        "zeile": 320
+        "zeile": 427
       }
     ],
     "tests": [
@@ -493,13 +493,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:322 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:429 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "nachbearbeiten(quellPfad, zielPfad)",
         "ersetze": "void 0",
-        "zeile": 322
+        "zeile": 429
       }
     ],
     "tests": [
@@ -507,13 +507,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:327 || → &&",
+    "name": "tools/modul-umzug.mjs:437 || → &&",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.isVariableDeclaration(d) || ts.isParameter(d)",
         "ersetze": "ts.isVariableDeclaration(d) && ts.isParameter(d)",
-        "zeile": 327
+        "zeile": 437
       }
     ],
     "tests": [
@@ -521,13 +521,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:432 Argumente getauscht spezifizierer",
+    "name": "tools/modul-umzug.mjs:542 Argumente getauscht spezifizierer",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "spezifizierer(zielPfad, datei)",
         "ersetze": "spezifizierer(datei, zielPfad)",
-        "zeile": 432
+        "zeile": 542
       }
     ],
     "tests": [
@@ -535,13 +535,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug.mjs:546 Aufruf entfernt",
+    "name": "tools/modul-umzug.mjs:656 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug.mjs",
         "suche": "nachbearbeiten(quellPfad, zielPfad)",
         "ersetze": "void 0",
-        "zeile": 546
+        "zeile": 656
       }
     ],
     "tests": [

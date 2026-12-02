@@ -69,6 +69,7 @@ const GEMEINSAM = [
   'export function e2() { return 2 }',
   'export const e3 = 3',
   'export function bleibt() { return e1() }',
+  'export default function standardQ() { return 0 }',
   '',
 ].join('\n')
 const IMPORTEURE = {
@@ -80,6 +81,8 @@ const IMPORTEURE = {
   'pipeline/p1.ts': "import { e2 } from '../shared/sub/q.ts'\nexport const pp = e2()\n",
   'tools/m1.mjs': "import { e3 } from '../shared/sub/q.ts'\nexport const mm = e3\n",
   'web/src/ohne.ts': "import { bleibt } from '@shared/sub/q.ts'\nexport const wo = bleibt()\n",
+  'web/src/std.ts': "import Std, { e2 } from '@shared/sub/q.ts'\nexport const ws = Std() + e2()\n",
+  'web/src/zwei.ts': "import { e1 } from '@shared/sub/q.ts'\nimport { e2 } from '@shared/sub/q.ts'\nexport const wz = e1() + e2()\n",
   'web/src/fremd.ts': "import { e1 } from './q.ts'\nexport const wf = e1() // gleicher Name, andere Datei\n",
   'web/src/q.ts': 'export const e1 = () => 9\n',
 }
@@ -93,6 +96,8 @@ pruefe('Importeure: benannte Importe wandern aufs Ziel (Alias bleibt Alias, rela
     'worker/src/rel.ts': "import { e1 } from '../../shared/sub/q2.ts'\nexport const wr = e1()\n",
     'pipeline/p1.ts': "import { e2 } from '../shared/sub/q2.ts'\nexport const pp = e2()\n",
     'tools/m1.mjs': "import { e3 } from '../shared/sub/q2.ts'\nexport const mm = e3\n",
+    'web/src/std.ts': "import Std from '@shared/sub/q.ts'\nimport { e2 } from '@shared/sub/q2.ts'\nexport const ws = Std() + e2()\n",
+    'web/src/zwei.ts': "import { e1, e2 } from '@shared/sub/q2.ts'\nexport const wz = e1() + e2()\n",
     'web/src/ohne.ts': IMPORTEURE['web/src/ohne.ts'],
     'web/src/fremd.ts': IMPORTEURE['web/src/fremd.ts'],
   }
@@ -100,7 +105,7 @@ pruefe('Importeure: benannte Importe wandern aufs Ziel (Alias bleibt Alias, rela
     const m = gleich(lies(w, pfad), soll)
     if (m) return `${pfad}:\n${m}`
   }
-  if (!lauf.stdout.includes('6 Importeur(e) umgeschrieben')) return `Zählung der Importeure:\n${lauf.stdout}`
+  if (!lauf.stdout.includes('8 Importeur(e) umgeschrieben')) return `Zählung der Importeure:\n${lauf.stdout}`
   const f = typfehler(w, ['web/src/benannt.ts', 'web/src/benannt2.ts', 'web/src/typ.ts', 'shared/sub/q.ts', 'shared/sub/q2.ts'])
   if (f.length) return `Typfehler:\n${f.join('\n')}`
 })

@@ -83,6 +83,16 @@ pruefe('voll benannt ohne Dub-Bereich: keine Lücke', abrufLuecke(liste('A', 'B'
 const arjuna = ke('812', 13)
 pruefe('Arjuna-Fall: kein Anbieter, kein Dub-Bereich, 1 von 13 offen → wird abgerufen', ids(waehleAbrufe({ alle: [arjuna], bestand: {}, heute: '2026-10-24', alterTage: 30, limit: 10, nurLuecke: false, luecke: (id) => abrufLuecke(liste(...Array.from({ length: 12 }, (_, i) => `T${i}`)), id === '812' ? 13 : 0) })) === '812')
 
+console.log('\nTMDB-Lücke: Eintrag ohne englischen Vergleichstitel')
+const ohneEn = { geholtAm: '2026-10-20', folgen: [{ s: 1, e: 1, titel: 'Der Anfang', datum: '2026-08-20' }] }
+const mitEn = { geholtAm: '2026-10-20', folgen: [{ s: 1, e: 1, titel: 'Der Anfang', en: 'Ep 1', datum: '2026-08-20' }] }
+const nachholen = (bestand: Record<string, typeof ohneEn>, alle = ['x1', 'x2', 'x3', 'x4']): string =>
+  ids(waehleAbrufe({ alle: alle.map(k), bestand, heute: '2026-10-24', alterTage: 30, limit: 10, nurLuecke: false, luecke: l }))
+pruefe('ohne Anbieter, Eintrag ohne en: kommt wieder dran (zwei Fälle)', nachholen({ x1: ohneEn, x2: ohneEn, x3: mitEn, x4: mitEn }) === 'x1,x2', nachholen({ x1: ohneEn, x2: ohneEn, x3: mitEn, x4: mitEn }))
+pruefe('ohne Anbieter, Eintrag mit en und frisch: bleibt draußen', nachholen({ x3: mitEn, x4: mitEn }) === '')
+pruefe('ohne Anbieter, Eintrag ohne en, aber eine Folge: bleibt draußen', ids(waehleAbrufe({ alle: [ke('x1', 1), ke('x2', 1)], bestand: { x1: ohneEn, x2: ohneEn }, heute: '2026-10-24', alterTage: 30, limit: 10, nurLuecke: false, luecke: l })) === '')
+pruefe('ohne Anbieter, ohne Eintrag und ohne Lücke: bleibt draußen', nachholen({}) === '')
+
 console.log('\nTMDB-Lücke: überholte Kennung')
 const folgenBestand: Record<string, { tmdbId?: number }> = { 1: { tmdbId: 10 }, 2: { tmdbId: 20 }, 3: { tmdbId: 30 } }
 const gestrichen = streicheFremdeKennungen(folgenBestand, { 1: { tmdbId: 10 }, 2: { tmdbId: 21 } })

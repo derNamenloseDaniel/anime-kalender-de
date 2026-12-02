@@ -1,5 +1,5 @@
 import { PLATZHALTER } from '../bau/folgentitel-tmdb.ts'
-import { waehleFaellige, type BestandKurz } from './tmdb-folgen-auswahl.ts'
+import { englischFehlt, waehleFaellige, type BestandKurz } from './tmdb-folgen-auswahl.ts'
 import { vermerkGilt, type Vermerk404 } from './tmdb-folgen-404.ts'
 
 /** Eine Folgendatei `public/data/folgen/<id>.json`, soweit die Lückenzählung sie liest. */
@@ -87,8 +87,9 @@ export function waehleAbrufe<T extends AbrufKandidat>(w: AbrufWahl<T>): T[] {
   const grenze = Math.min(LUECKE_LIMIT, w.limit)
   const luecke = waehleLuecke(serien, w.bestand, w.luecke, grenze)
   if (w.nurLuecke) return luecke
-  const mitAnbieter = frei.filter((k) => (k.t.streams ?? []).length > 0 && (k.t.episodes ?? 0) > 1 && !luecke.includes(k))
-  return [...luecke, ...waehleFaellige(mitAnbieter, w.bestand, w.heute, w.alterTage, w.limit)].slice(0, w.limit)
+  // Ein Eintrag ohne `en` trägt dem Bau nichts; ohne Anbieter käme er sonst nie wieder dran (Messung 02.12.2026: 5 offene Fälle).
+  const faellig = frei.filter((k) => ((k.t.streams ?? []).length > 0 || englischFehlt(w.bestand[k.id])) && (k.t.episodes ?? 0) > 1 && !luecke.includes(k))
+  return [...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit)].slice(0, w.limit)
 }
 
 /** Streicht Folgenlisten, deren Kennung nicht mehr die in `tmdb-titles.json` ist (26.10.2026: Titel 161 wechselte 42814 → 21788); der Titel gilt dann als ohne Eintrag und wird neu geholt. */

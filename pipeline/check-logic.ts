@@ -120,13 +120,12 @@ import { gruppiereNachAusgabe, findeStaffel, folgenKern, ordneZu } from '../shar
 import { netflixAdresseTaugt } from '../shared/netflix-adresse-pruefung.ts'
 import { beurteile, kapitelImBlock } from './lib/crunchyroll-dub.ts'
 import {
-  bucketLand,
   hauptStaffeln,
   kennungAusZiel,
-  ladeZugang,
   nameNenntDeutsch,
   staffelAuszaehlen,
 } from './lib/crunchyroll-api.ts'
+import { bucketLand, ladeZugang } from './lib/crunchyroll-zugang.ts'
 import {
   bestandAus,
   belegtDeutsch,

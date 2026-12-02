@@ -11,10 +11,10 @@ import { serieHinterFolge, serieLesen } from './crunchyroll-lesen.ts'
 import type { KennungsDatei } from './cr-dub-kennungen.ts'
 import {
   CrunchyrollGesperrt,
-  ZugangspaketFehlt,
   type CrQuelle,
   type CrunchyrollSeiten,
 } from './crunchyroll-api.ts'
+import { ZugangspaketFehlt } from './crunchyroll-zugang.ts'
 
 /** Alles, was der Lauf einer Adresse mitgibt; nichts davon gehört der Funktion. */
 export interface AdressKontext {

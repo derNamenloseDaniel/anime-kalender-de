@@ -47,10 +47,15 @@ export function versatzTage(id: string | undefined): number {
   return Number.isInteger(n) && n >= 0 ? (n % 4) * 7 : 0
 }
 
+/** Eintrag aus der Zeit vor dem englischen Vergleichstitel (06.10.2026): `echterTitel` verwirft dort jede Folge, bis der Abruf erneuert ist. */
+export function englischFehlt(alt: BestandKurz | undefined): boolean {
+  return alt?.folgen.some((f) => f.s >= 1 && f.en === undefined) ?? false
+}
+
 export function grundFaellig(alt: BestandKurz | undefined, heute: string, alterTage: number, id?: string): boolean {
   if (!alt) return true
   if (diffDays(alt.geholtAm, heute) >= alterTage + versatzTage(id)) return true
-  return alt.folgen.some((f) => f.s >= 1 && f.en === undefined)
+  return englischFehlt(alt)
 }
 
 /** Fällige Schlüssel; laufende Serien mit fehlenden Titeln vor den Übrigen, damit sie nicht hinter dem Limit verhungern. */

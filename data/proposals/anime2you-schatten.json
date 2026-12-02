@@ -2176,6 +2176,31 @@
         "stichprobe": 0,
         "rest": 3
       }
+    },
+    {
+      "am": "2026-12-02",
+      "artikel": 3,
+      "ohneAntwort": 0,
+      "schattenFehler": 0,
+      "gleich": 0,
+      "nurRegel": 0,
+      "nurClaude": 1,
+      "ms": 2.486561999999992,
+      "faelle": [
+        {
+          "artikelId": "1079846",
+          "seite": "nurClaude",
+          "titel": "Blue Box",
+          "plattform": "netflix"
+        }
+      ],
+      "router": {
+        "scharf": false,
+        "artikel": 3,
+        "erspart": 0,
+        "stichprobe": 0,
+        "rest": 3
+      }
     }
   ]
 }

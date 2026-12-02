@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-02T07:14:20.552Z",
+ "erzeugtAm": "2026-12-02T14:22:06.204Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -325,9 +325,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 779,
+   "gemeldet": 780,
    "gesamt": 921,
-   "offen": 142,
+   "offen": 141,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -348,13 +348,6 @@
      "titel": "Cyberpunk: Edgerunners",
      "staffeln": [
       1
-     ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81506915",
-     "titel": "Devil May Cry",
-     "staffeln": [
-      2
      ]
     },
     {

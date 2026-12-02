@@ -28,13 +28,19 @@ function nativeNamen(native: string | undefined): string[] {
 
 const KOPF_MIN_ZEICHEN = 5
 
+/** Staffelzusatz am Ende („Spy x Family (Cour 2)", „Ron Kamonohashi … Season 2", „Goblin Slayer II"): Artikel nennen die Reihe ohne ihn und setzen „Staffel 2“ daneben. */
+const STAFFEL_ZUSATZ = /\s+(?:\((?:cour|staffel|season|teil|part)\s*\d+\)|(?:staffel|season|cour|teil|part)\s*\d+|\d+(?:st|nd|rd|th)\s+season|iii?|iv)$/i
+
 /**
  * Die Schreibweisen, in denen ein Artikel einen Titel nennt: der Name, sein Kopf vor dem Doppelpunkt oder vor einem Gedankenstrich („Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. …)",
  * „Gunslinger Girl -Il Teatrino-") und die Zeichen, die der Abgleich nicht gleichsetzt: „×" als „x" („SPY×FAMILY" → „SPY x FAMILY"), „and" als „&" („Love & Lies").
  */
 export function namensformen(n: string): string[] {
   const koepfe = [n.split(':')[0]!, n.split(/\s[–—-]\s|\s-(?=\S)/)[0]!].map((k) => k.trim()).filter((k) => k.length >= KOPF_MIN_ZEICHEN)
-  const formen = [n, ...koepfe]
+  const voll = [n, ...koepfe]
+  const ohneThe = (f: string): string => f.replace(/^the\s+/i, '')
+  const gekuerzt = voll.flatMap((f) => [f.replace(STAFFEL_ZUSATZ, ''), ohneThe(f), ohneThe(f.replace(STAFFEL_ZUSATZ, ''))]).map((k) => k.trim()).filter((k) => k.length >= KOPF_MIN_ZEICHEN)
+  const formen = [...new Set([...voll, ...gekuerzt])]
   const gleichgesetzt = formen.flatMap((f) => [f.replace(/\s*×\s*/g, ' x '), f.replace(/\band\b/gi, '&')]).filter((f) => !formen.includes(f))
   return [...new Set([...formen, ...gleichgesetzt])]
 }

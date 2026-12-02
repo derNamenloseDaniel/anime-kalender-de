@@ -130,6 +130,7 @@ pipeline/check-beleg-href.ts
 pipeline/check-beleg-lauf.ts
 pipeline/check-beleg-marken.ts
 pipeline/check-beleg-namensformen.ts
+pipeline/check-beleg-schlange.ts
 pipeline/check-beleg-sonderfolgen.ts
 pipeline/check-beleg-stoerung.ts
 pipeline/check-beleg-wege-protokoll.ts

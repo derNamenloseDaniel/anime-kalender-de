@@ -3,10 +3,10 @@
  * eine Lesung, der für einen Titel beides fehlt, wird neu gelesen, und ein Lauf, der sie so zurücklässt, wird rot (Magic Knight Rayearth, 29.10.2026).
  * Aufruf: npx tsx pipeline/check-beleg-marken.ts   (Exit 1 bei Verstoß)
  */
-import { braucheBild, entzieheBild, ohneMarkenJeTitel, type BelegGedaechtnis, type Lesung } from './lib/beleg-lesung.ts'
+import { braucheBild, entzieheBild, ohneMarkenJeTitel, warteschlange, type BelegGedaechtnis, type Lesung } from './lib/beleg-lesung.ts'
 import { markenLuecken, meldeMarkenLuecken, meldeOhneNamen, nameImTextOhneMarke, seitentitelPasst, stilleLuecken } from './lib/beleg-marken.ts'
 import { markierungenJeTitel } from './lib/beleg-bild.ts'
-import { ohneFundstelle } from './lib/beleg-ohne-fundstelle.ts'
+import { adressenOhneFundstelle, ohneFundstelle } from './lib/beleg-ohne-fundstelle.ts'
 import { markiereAbgeloeste } from './lib/beleg-abgeloest.ts'
 import { zuordnungFuerLesen, type Gruppe } from './lib/beleg-suche.ts'
 import type { Stelle } from './lib/beleg-stelle.ts'
@@ -93,6 +93,21 @@ pruefe('Handliste: eine Adresse mit Titel ohne Marke steht darauf (Kontrolle)', 
 const beide = ohneFundstelle(asGed(AS_KURZ, AS_SLUG), new Map([[AS_KURZ, asGruppe], [AS_SLUG, asGruppe]]))
 pruefe('Handliste: Kurz- und Slug-Adresse derselben aniSearch-Seite zählen einmal, in der Slug-Form', beide.length === 1 && beide[0]!.url === AS_SLUG, beide.map((x) => x.url).join(' '))
 pruefe('Handliste: eine Kurzadresse ohne Slug-Zwilling bleibt', ohneFundstelle(asGed(AS_KURZ, 'https://www.anisearch.de/article/216598,x'), new Map([[AS_KURZ, asGruppe]])).map((x) => x.url).join() === AS_KURZ)
+
+/* Abgeschlossene Termine (01.12.2026): Adressen der Liste kommen wieder in die Schlange, mit Abstand; eine mit Marke oder fremde nicht. */
+const A_ALT = 'https://www.anime2you.de/news/1032820/netflix-beelzebub-und-mehr/'
+const A_FREMD = 'https://www.anime2you.de/news/1033802/netflix-anime-neu-im-august-2026/'
+const A_MIT = 'https://www.anime2you.de/news/1034331/avatar/'
+const g1 = (id: number): Gruppe[] => [{ id, suchen: ['X'], tage: [] }]
+const altGed: BelegGedaechtnis = {
+  [A_ALT]: { zuletzt: '2026-10-28', lesungen: [lesung23({ am: '2026-10-28', markierung: undefined, markierungen: undefined })] },
+  [A_FREMD]: { zuletzt: '2026-11-30', lesungen: [lesung23({ am: '2026-10-05', markierung: undefined, markierungen: undefined })] },
+  [A_MIT]: { zuletzt: '2026-10-28', lesungen: [lesung23({ am: '2026-10-28', markierung: [0.1, 0.1, 0.5, 0.1], markierungen: undefined })] },
+}
+const altG = new Map<string, Gruppe[]>([[A_ALT, g1(9513)], [A_FREMD, g1(211308)], [A_MIT, g1(1)]])
+const gewollt = adressenOhneFundstelle(altGed, altG)
+pruefe('Wiederlesen: die Adressen der Liste, nicht die mit Marke', gewollt.length === 2 && gewollt.includes(A_ALT) && gewollt.includes(A_FREMD) && !gewollt.includes(A_MIT), gewollt.join(' '))
+pruefe('Wiederlesen: nur die ältere Lesung kommt dran, die vom Vortag wartet auf den Abstand', warteschlange(gewollt, altGed, '2026-12-01', 7, Infinity).join() === A_ALT)
 
 /* Überholte Quellen (12.11.2026): Form aus dem Bestand — Bocchi Vol. 3, aniSearch-Seite „überholt“ (sagt 2027-01-15), heutiger Tag 2027-02-05 aus Anime2You „aktuell“. */
 const BOCCHI = 'https://www.anisearch.de/article/191584,bocchi-the-rock-staffel-1-vol-3-3-limited-edition-blu-ray'

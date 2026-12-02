@@ -37,6 +37,7 @@ const titel = lies<Title>('titles-core.json', 'titles')
 const releases = lies<Release>('releases.json', 'releases')
 if (!titel.length || !releases.length) {
   console.error(`FEHLER: ${titel.length} Titel, ${releases.length} Releases gelesen`)
+  console.log('VERSTÖSSE: 1')
   process.exit(1)
 }
 const heute = todayIso()
@@ -48,9 +49,13 @@ for (const m of meldungen) console.error(m)
 // Eigener Zähler (02.12.2026): auch ein Titel mit Staffelgrenzen braucht den Reiter der angekündigten Staffel in seiner Detaildatei.
 const ohne = ohneReiter(alle, staffelnJeTitel)
 for (const f of ohne) console.error(`FEHLER: ${f.titel} (${f.titleId}): Release ${f.slug} beginnt mit Folge ${f.ab}, aber die Detaildatei hat keinen Staffel-Reiter ab dieser Folge`)
-const rot = urteilRot || ohne.length > 0
-// Titelmarke: der Bestandsbau stellt nur die betroffenen Titel zurück statt den ganzen Bau zu sperren.
+// Titelmarke: der Bestandsbau stellt nur die betroffenen Titel zurück statt den ganzen Bau zu sperren. Auch „ohne Reiter“ meldet je Titel;
+// zurückgestellt werden nur Anime-Titel (`tools/quarantaene.mjs`), ein Cartoon-Fund sperrt den Bau wie ohne Marke.
 const { neu } = abweichungVonBekannt(faelle, BEKANNT)
 for (const f of faelle.filter((f) => neu.includes(f.slug))) melde(f.titleId, 'staffel-ohne-seite', `Release ${f.slug} ohne eigene Staffel-Seite`)
-if (rot) process.exit(1)
-console.log(`check-staffel-ohne-seite-bestand: ok (${titel.length} Titel, ${releases.length} Releases, ${faelle.length} Staffeln ohne Seite, alle in BEKANNT; ${ohne.length} Releases ohne Staffel-Reiter)`)
+for (const f of ohne) melde(f.titleId, 'staffel-ohne-reiter', `Release ${f.slug} ohne Staffel-Reiter`)
+const verstoesse = meldungen.length + ohne.length
+if (!verstoesse) console.log(`check-staffel-ohne-seite-bestand: ok (${titel.length} Titel, ${releases.length} Releases, ${faelle.length} Staffeln ohne Seite, alle in BEKANNT; ${ohne.length} Releases ohne Staffel-Reiter)`)
+// Schlusszeile auf jedem Ausgang: `zaehleVerstoesse` (tools/pr-bestand-zaehlen.mjs) vergleicht sie mit der Basis.
+console.log(`VERSTÖSSE: ${verstoesse}`)
+process.exit(urteilRot || ohne.length ? 1 : 0)

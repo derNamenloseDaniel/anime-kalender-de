@@ -35,7 +35,7 @@ description: Einstieg in dieses Repo (anime-kalender-de) für Agenten — wo was
 
 ## Vor „fertig"
 
-`npm run check:vor-commit` (Kette steht in `CLAUDE.md`); bei Änderungen an `web/src` zusätzlich `check:ansichten`, `check:panel`; bei Datenänderungen
+`npm run check:vor-commit` (Kette steht in `.claude/baum/bauen/regeln/vor-dem-commit.md`); bei Änderungen an `web/src` zusätzlich `check:ansichten`, `check:panel`; bei Datenänderungen
 `check:handbelege`. Neue Erkenntnisse als `##`-Abschnitt mit Datum in die passende `docs/wissen/`-Datei, Kennzahlen mit Datum.
 
 ## Live messen (04.11.2026)

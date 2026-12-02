@@ -25,7 +25,6 @@ import {
   begrenzeAufFolgenzahl,
   bildeBereiche,
   ordneNachStaffelliste,
-  type Staffeleintrag,
 } from './lib/folgenbereiche.ts'
 import { bereicheDerStaffel, bereicheJeAdnTitel } from './lib/meldungen-bereiche.ts'
 import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
@@ -51,6 +50,7 @@ import { pruefeFolgenzahl, schreibeAuffaelligkeiten, titelMitName, trifftNochZu,
 import { ladeMeldungen, legeAbhakenAb, sperreAufPruefungen } from './lib/meldungen-stapel.ts'
 import { baueNachUrl } from './lib/nach-url.ts'
 import { berlinDatum, ladeBesitz, zieheFremdeBelegeZurueck } from './lib/beleg-fremd-zugeordnet.ts'
+import { type Pruefung, ausSuchadresse, ausgabenart, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN
@@ -64,38 +64,6 @@ const TROCKEN = process.argv.includes('--trocken')
   `tools/commit-data.sh` sie nach dem Commit freigegeben hat (`lib/spaeter-quittieren.ts`).
   Verwirft der Bau die Belege, bleibt die Datei ungenutzt und die Meldungen liegen weiter im Briefkasten.
 */
-
-interface Pruefung {
-  id: number
-  plattform: string
-  url: string
-  sprachen: string | null
-  befund: 'dub' | 'kein_dub' | 'weg'
-  titel: string | null
-  folgen: number | null
-  folge_nr: number | null
-  staffel: number | null
-  staffeln: string | null
-  serientitel: string | null
-  notiz: string | null
-  /* Der Teil der Anbieter-Liste, den dieser Eintrag meint — siehe DubCheck. */
-  teil_von: number | null
-  teil_bis: number | null
-  gemeldet_am: string
-  /**
-   * **Welche Seite angesehen wurde — nicht, welcher Auftrag gemeint war.**
-   *
-   * Der Worker liefert das Feld seit Migration 021; hier stand es nicht, und
-   * damit fehlte es auch in der Gruppierung. Zwei Ausgaben unter einer
-   * Suchadresse wurden dadurch zu einem Beleg (Death Note: Relight,
-   * 09.09.2026).
-   */
-  seiten_kennung?: string | null
-  /** Der Titel der Folge: der Anker, den Nummern nicht ersetzen (Netflix zählt die Haikyu!!-OVA als Folge 26; Migration 028). */
-  folge?: string | null
-  /** Die Adresse der Seite, auf der die Meldung entstand (Migration 066); `null` bei Meldungen davor. */
-  seiten_adresse?: string | null
-}
 
 if (!TOKEN) {
   warn('LAUF_TOKEN fehlt — ohne das Token gibt der Worker die Prüfungen nicht heraus.')
@@ -293,41 +261,6 @@ for (const t of liste) {
   }
 }
 
-/**
- * **Eine Suchadresse trägt den Titel, mit dem wir sie gebaut haben.**
- *
- * Unsere Prüfliste erzeugt Prime-Suchen als
- * `https://www.amazon.de/s?k=<Titel>&i=instant-video`. Der Titel steht dort im
- * Klartext, und er stammt aus **unserem** Bestand — nicht von Amazon. Wer ihn
- * zurückliest und im Bestand genau einen Treffer findet, hat keine Ähnlichkeit
- * geraten, sondern die Adresse gelesen.
- *
- * Das schließt eine Lücke, die der Namensabgleich nicht schließen kann: Die
- * Erweiterung meldet den Titel, den **Amazon** anzeigt. Bei „Code Geass: Akito
- * the Exiled - The Wyvern Arrives" führen wir „… - Der zerrissene Wyvern", der
- * Name trifft also nicht — die Adresse dagegen nennt genau unseren englischen
- * Titel. Am 31.08.2026 lagen 17 solcher Meldungen im Briefkasten, jede mit
- * eindeutigem Vorschlag und keine zugeordnet.
- *
- * `mitTeilnummer()` hängt an mehrteilige Titel „— Teil N" an; das fällt beim
- * zweiten Versuch weg.
- */
-function ausSuchadresse(url: string): number[] {
-  let begriff: string | null = null
-  try {
-    begriff = new URL(url).searchParams.get('k')
-  } catch {
-    return []
-  }
-  if (!begriff) return []
-  const versuche = [begriff, begriff.replace(/\s+[—–-]\s+Teil\s+\d+\s*$/i, '')]
-  for (const v of versuche) {
-    const treffer = [...new Set(nachTitel.get(titelSchluessel(v)) ?? [])]
-    if (treffer.length === 1) return treffer
-  }
-  return []
-}
-
 const heute = berlinDatum(new Date().toISOString())
 const kanalJa = kanalJaAdressKerne(loadDubChecks())
 const zeilen: string[] = []
@@ -372,81 +305,6 @@ const ohneZuordnung: OhneZuordnung[] = []
 const besitz = ladeBesitz(ROOT, liste)
 /** Kennungen der Meldungen, die wirklich eingetragen wurden. */
 const erledigteIds = new Set<number>(gesperrt)
-
-/**
- * Die Staffeln hinter einer Anbieteradresse, in Ausstrahlungsreihenfolge.
- *
- * Die Reihenfolge entscheidet über jede Zuordnung: Rechnet sie falsch, landet
- * ein Befund an der falschen Staffel und sieht dabei aus wie geprüft. Sortiert
- * wird deshalb nach japanischer Erstausstrahlung, nicht nach AniList-Kennung —
- * die steigt zwar meistens mit der Zeit, aber eben nur meistens.
- */
-const JAHRESZEIT: Record<string, number> = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
-function staffelnDerAdresse(ids: number[]): Staffeleintrag[] {
-  /*
-    **Bei einem einzigen Titel braucht es keine Folgenzahl.**
-
-    Die Zahl dient dazu, durchgezählte Meldungen auf mehrere Staffeln zu
-    verteilen. Hängt nur einer an der Adresse, gibt es nichts zu verteilen —
-    der Befund gehört ihm.
-
-    Ohne diese Ausnahme fiel „Beyblade X" durch: AniList führt für den Titel
-    keine Folgenzahl, damit blieb die Staffelliste leer, und die Zuordnung
-    verweigerte sich. 86 Meldungen aus Daniels Durchgang lagen daraufhin im
-    Briefkasten fest (26.08.2026). Vierzehn weitere Titel mit Verweis haben
-    dieselbe Lücke.
-
-    Die Folgenzahl kommt dann von der Meldung selbst: Der Anbieter hat gerade
-    gezählt, wie viele es sind.
-  */
-  const einTitel = ids.length === 1
-  const alle = ids
-    .map((id) => liste.find((x) => x.id === id))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t?.episodes) || (einTitel && Boolean(t)))
-  /**
-   * OVAs und Specials zählen nicht als eigene Staffeln.
-   *
-   * Der Anbieter rechnet sie als Folgen der Staffel mit: Netflix meldet für
-   * HAIKYU!! vier Staffeln zu 26, 26, 11 und 27 Folgen, unsere Einträge an
-   * derselben Adresse sind 25, **1**, 25, **1** — die beiden Einsen sind OVAs.
-   * Der Reihe nach gepaart ergibt das Unsinn, und die Zuordnung verweigerte
-   * sich zu Recht (22.08.2026). Ohne sie stimmt die Reihenfolge.
-   *
-   * Ein Titel, an dessen Adresse **nur** Filme hängen, bleibt unberührt.
-   */
-  /**
-   * **Sie zählen nicht als Staffeln — deshalb müssen sie hier bleiben.**
-   *
-   * Der Absatz darüber stimmt in der Beobachtung und irrte im Schluss: Weil der
-   * Anbieter OVAs als Folgen seiner Staffeln mitrechnet, gehören sie in die
-   * Rechnung — nicht aus ihr heraus. Sie zu entfernen machte aus „Netflix zählt
-   * 26, wir 25" ein unlösbares Rätsel, statt es zu beantworten (die 26. ist die
-   * OVA).
-   *
-   * `ordneNachStaffelliste()` verteilt seit dem 10.09.2026 kumulativ und
-   * braucht dafür **alle** Einträge in ihrer Reihenfolge. Geht die Verteilung
-   * nicht auf, fällt es dort auf die alten Wege zurück — ohne diese Liste fiel
-   * es auf einen falschen.
-   *
-   * Filme bleiben draußen, wo Serien danebenstehen: Ein Film ist keine Folge
-   * einer Staffel, und seine Eins würde die Rechnung um eins verschieben.
-   */
-  const ohneFilme = alle.filter(
-    (t) => t.format !== 'MOVIE' || !alle.some((x) => x.format === 'TV' || x.format === 'ONA'),
-  )
-  return ohneFilme
-    .sort((a, b) => {
-      const jahr = (a.jpYear ?? 0) - (b.jpYear ?? 0)
-      if (jahr) return jahr
-      return (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0)
-    })
-    .map((t) => ({
-      id: t.id,
-      titel: t.titleDe ?? t.titleEn ?? String(t.id),
-      /* Bei einem einzigen Titel ist die Zahl ohne Belang — siehe oben. */
-      folgen: (t.episodes ?? Number.MAX_SAFE_INTEGER) as number,
-    }))
-}
 
 /**
  * Meldungen zur selben Adresse gehören zusammen.
@@ -523,7 +381,7 @@ for (const gruppe of jeAdresse.values()) {
   let ids = ausMeldung.length ? mitEntfernten(ausMeldung, entferntJeAdresse.get(schluesselAdresse(p.url))) : (nachUrl.get(schluesselAdresse(p.url)) ?? [])
   if (ausMeldung.length) ausMeldungZugeordnet++
   if (!ids.length && p.url.includes('/s?k=')) {
-    const ausAdresse = ausSuchadresse(p.url)
+    const ausAdresse = ausSuchadresse(nachTitel, p.url)
     if (ausAdresse.length) {
       ids = ausAdresse
       ausSuchadresseZugeordnet++
@@ -612,12 +470,6 @@ for (const gruppe of jeAdresse.values()) {
    * bisherigen Weg — ein erzwungener Treffer wäre schlimmer als keiner.
    */
   {
-    const ausgabenart = (text: string): 'OVA' | 'SPECIAL' | null => {
-      const t = text.toLowerCase()
-      if (/\bova\b|\boav\b/.test(t)) return 'OVA'
-      if (/\bspecial|\bsonderfolge|\bsonderbeitrag/.test(t)) return 'SPECIAL'
-      return null
-    }
     const gemeldeteArt = gruppe
       .map((x) => (x.folge ? ausgabenart(String(x.folge)) : null))
       .find((a): a is 'OVA' | 'SPECIAL' => Boolean(a))
@@ -833,7 +685,7 @@ for (const gruppe of jeAdresse.values()) {
   */
   let geschrieben = 0
   const von = zeilen.length
-  let staffeln = staffelnDerAdresse(ids)
+  let staffeln = staffelnDerAdresse(liste, ids)
 
   /**
    * Was der Anbieter selbst über seine Staffeln sagt — wenn er es gesagt hat.
@@ -845,7 +697,7 @@ for (const gruppe of jeAdresse.values()) {
    * lesen, schreibt Befunde an die falsche Staffel.
    */
   const anbieterStaffeln = leseAnbieterStaffeln(gruppe)
-  staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(nachUrl.get(schluesselAdresse(p.url)) ?? []))
+  staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
   const summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
 

@@ -38,9 +38,10 @@ function befundVon(zaehlweisen: number[][], folgen: number[]): StaffelBefund | u
  * `ohne-bereich` = keine Staffelliste, `laenger-als-staffel` = ein Titel hat mehr Folgen als jede Staffel, `ueberlappung` = zusammen mehr Folgen als alle Staffeln.
  * `liste-veraltet` (Ausnahme, kein offener Mangel): ein Titel der Adresse hat einen Netflix-Termin ab `gemeldetAm`, die Liste zählt die laufende Staffel nur bis zum Meldetag.
  * `ohne-bereich` ist kein Widerspruch, nur nicht messbar: Ausnahme `ohne-staffelliste` (`STAFFEL_AUSNAHME`).
+ * Läuft ein Titel der Adresse noch (`laeuft`, Ranma 1/2 Staffel 3 mit 4 von 12 Folgen in der Liste), zählt die Liste seine Staffel nur bis zum Meldetag: ebenfalls `liste-veraltet`.
  * Nicht gezählt, weil nicht messbar bzw. kein Fehler der Zuordnung: ein Titel ohne Folgenzahl (`folgenzahl`) und Staffeln ohne Titel (der Katalog kennt sie nicht).
  */
-export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, netflixStart: (id: number) => string | undefined): Map<number, StaffelBefund> {
+export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, netflixStart: (id: number) => string | undefined, laeuft: (t: Title) => boolean = () => false): Map<number, StaffelBefund> {
   const je = new Map<string, Map<number, Title>>()
   for (const t of titel) {
     for (const s of t.streams ?? []) {
@@ -55,7 +56,7 @@ export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, net
     const folgen = (staffeln[id]?.staffeln ?? []).map((s) => s.folgen ?? 0)
     const befund: StaffelBefund | undefined = !folgen.length ? 'ohne-bereich' : befundVon(zaehlweisen(ts), folgen)
     const gemeldet = staffeln[id]?.gemeldetAm
-    const veraltet = Boolean(befund && gemeldet && ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet))
+    const veraltet = Boolean(befund && gemeldet && ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet || laeuft(t)))
     if (befund) for (const t of ts) aus.set(t.id, veraltet ? 'liste-veraltet' : befund)
   }
   return aus

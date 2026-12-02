@@ -102,7 +102,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     releases,
     discTitel: discTitelIds(alle),
     adresseMehrfach: adresseMehrfach(titel),
-    staffelZuordnung: staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? [])),
+    staffelZuordnung: staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), (t) => (t.jpEnd ?? '') >= heute),
     tvOhneFolge: tvOhneFolgeLesen(titel, alle),
     franchiseTeile: (t) => (teile.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id),
     neinGilt: lazyNeinGilt(),

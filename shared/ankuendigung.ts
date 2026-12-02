@@ -8,7 +8,8 @@
  */
 import type { Release, StreamLink, Title } from './types.ts'
 import { PLATFORMS } from './types.ts'
-import { diffDays, formatDate, monthName } from './time.ts'
+import type { SynchroAnkuendigung } from './ankuendigung-typ.ts'
+import { addDays, diffDays, formatDate, monthName } from './time.ts'
 
 type Ankuendigung = NonNullable<Title['ankuendigung']>
 
@@ -57,9 +58,38 @@ export function streamNurOmu(t: { ankuendigung?: Ankuendigung }, s: StreamLink, 
 export const synchroAngekuendigt = (t: { ankuendigung?: Ankuendigung }, s: StreamLink): boolean =>
   t.ankuendigung?.platform === s.platform && t.ankuendigung.synchro === 'angekuendigt'
 
-/** Hat der Anbieter für diesen Titel eine deutsche Synchro angekündigt? Westliche Animation nie (dort gilt die Ankündigung nicht). Antwortkasten und Kachel fragen hier. */
-export const titelSynchroAngekuendigt = (t: { westlich?: true; ankuendigung?: Ankuendigung }): boolean =>
-  !t.westlich && t.ankuendigung?.synchro === 'angekuendigt'
+/**
+ * Hat ein Anbieter für diesen Titel eine deutsche Synchro angekündigt, als Simulcast oder ohne Tag (`synchroAnkuendigung`, Verlag mit Zeitraum)?
+ * Westliche Animation nie (dort gilt die Ankündigung nicht). Antwortkasten und Kachel fragen hier.
+ */
+export const titelSynchroAngekuendigt = (t: { westlich?: true; ankuendigung?: Ankuendigung; synchroAnkuendigung?: SynchroAnkuendigung }): boolean =>
+  !t.westlich && (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)
+
+/** Ein Jahr gilt eine Ankündigung ohne Jahreszahl („folgt später“) ab dem Tag der Quelle. */
+export const OHNE_JAHR_TAGE = 365
+
+/**
+ * Letzter Tag, an dem eine Synchro-Ankündigung ohne Tag gilt: Ende des spätesten genannten Jahres plus `ANKUENDIGUNG_FRIST_TAGE`
+ * („2027“ bis 29.02.2028), ohne Jahreszahl ein Jahr nach der Quelle. Meldung, Obergrenze der News und Antwortkasten fragen hier.
+ */
+export function synchroOhneTagGiltBis(zeitraum: string | undefined, stand: string): string {
+  const jahre = (zeitraum ?? '').match(/\b20\d\d\b/g)?.map(Number)
+  if (!jahre) return addDays(stand, OHNE_JAHR_TAGE)
+  return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)
+}
+
+/**
+ * Ist das eine Meldung „Synchro angekündigt ohne Tag“ (angekündigt, kein `datum`), und gilt sie an `heute` noch? Dann fällt sie weder aus dem
+ * Fenster der News (120 Tage) noch an deren Obergrenze: die Ankündigung bleibt die Nachricht, bis der Zeitraum vorbei ist. `am` ist der Tag der Meldung.
+ */
+export const synchroOhneTagGilt = (m: { omu?: string; datum?: string; zeitraum?: string }, am: string, heute: string): boolean =>
+  m.omu === 'synchro-angekuendigt' && m.datum === undefined && heute <= synchroOhneTagGiltBis(m.zeitraum, am)
+
+/** Die Zeile unter „Deutsche Synchro angekündigt“ im Antwortkasten: „KSM · 2027“, in der Form der Simulcast-Zeile (`ankuendigungZeile`). */
+export const synchroOhneTagZeile = (a: SynchroAnkuendigung): string => [a.anbieter, a.zeitraum].filter(Boolean).join(' · ')
+
+/** „bei KSM, 2027“: was angekündigt ist, ohne Tag. Seite und Mail sagen es gleich. */
+export const synchroOhneTagWas = (a: { anbieter?: string; zeitraum?: string }): string => [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join(', ')
 
 /**
  * Der widerlegte deutsche Termin eines Titels: ein widerlegter Release und kein einziges Ereignis (Wochenprogramm führt nur die
@@ -69,11 +99,11 @@ export const widerlegterTermin = (releases: Release[], anzahlEreignisse: number)
   anzahlEreignisse > 0 ? undefined : releases.find((r) => r.widerlegt)?.widerlegt
 
 /**
- * Die Ankündigung, die im Panel die Karte „Termin offen“ trägt (statt Nebenzeile des Kastens und Anbieter-Pille): Synchro angekündigt
- * und noch kein deutscher Termin (Antwort „ohne“). Jede andere Antwort behält den Kasten, wie er ist.
+ * Die Ankündigung, die im Panel die Karte „Termin offen“ trägt (statt Nebenzeile des Kastens und Anbieter-Pille): Simulcast mit angekündigter
+ * Synchro und noch kein deutscher Termin (Antwort „ohne“). Eine Ankündigung ohne Tag trägt keine Karte, sie steht im Kasten.
  */
 export const ankuendigungOhneTermin = (t: { westlich?: true; ankuendigung?: Ankuendigung }, antwortArt: string | undefined): Ankuendigung | undefined =>
-  antwortArt === 'ohne' && titelSynchroAngekuendigt(t) ? t.ankuendigung : undefined
+  antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined
 
 type Uebersetze = (k: string, v?: Record<string, string | number>) => string
 

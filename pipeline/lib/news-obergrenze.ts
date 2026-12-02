@@ -1,6 +1,6 @@
 import { addDays } from '../../shared/time.ts'
 import type { NewsEintrag } from '../../shared/types.ts'
-import { ankuendigungFrisch } from '../../shared/ankuendigung.ts'
+import { ankuendigungFrisch, synchroOhneTagGilt } from '../../shared/ankuendigung.ts'
 import { traegtOffizielle } from '../../shared/news-typen.ts'
 
 /** So lange gelten Folgen- und Termin-Meldungen einer laufenden Serie als Vorgeschichte, die die Obergrenze nicht kappt. */
@@ -24,4 +24,15 @@ const frischeAnkuendigung = (e: NewsEintrag, heute: string): boolean =>
 export function behalteEintrag(e: NewsEintrag, i: number, heute: string, hoechstens: number): boolean {
   if (i < hoechstens || traegtOffizielle(e)) return true
   return i < GESAMT_HOECHSTENS && (laufendeSerie(e, heute) || frischeAnkuendigung(e, heute))
+}
+
+/**
+ * Die nach Tag sortierten Einträge nach `behalteEintrag` gekappt; danach bekommen Synchro-Ankündigungen ohne Tag (`synchroOhneTagGilt`) die freien
+ * Plätze bis `GESAMT_HOECHSTENS`. Sie stehen am Tag ihrer Quelle und damit hinten (Petals of Reincarnation, 02.08.2026: Platz 706 von 708 am
+ * 02.12.2026), gelten aber bis zum Ende ihres Zeitraums. Sie kommen nur dazu, keine andere Meldung fällt ihretwegen heraus.
+ */
+export function kappeNews(sortiert: NewsEintrag[], heute: string, hoechstens: number): NewsEintrag[] {
+  const bleibt = sortiert.map((e, i) => behalteEintrag(e, i, heute, hoechstens))
+  let frei = GESAMT_HOECHSTENS - bleibt.filter(Boolean).length
+  return sortiert.filter((e, i) => bleibt[i] || (e.meldungen.some((m) => synchroOhneTagGilt(m, e.am, heute)) && frei-- > 0))
 }

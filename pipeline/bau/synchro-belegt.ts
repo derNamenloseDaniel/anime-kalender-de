@@ -1,4 +1,5 @@
 import type { Release, Title } from '../../shared/types.ts'
+import { synchroBelegt } from '../../shared/vermutung-beleg.ts'
 
 /** Je Release-Liste die Titel mit einem sicheren (nicht geschätzten, nicht widerlegten) Termin — einmal gerechnet. */
 const sichereTermine = new WeakMap<Release[], Set<number>>()
@@ -15,7 +16,7 @@ const sichereTermine = new WeakMap<Release[], Set<number>>()
 export function ohneBelegteSynchro(t: Title, releases: Release[]): boolean {
   /* Ein unbekanntes Jahr ist kein altes Jahr: ein Film ohne Jahr (Crown Handler 5 und 6) ist neu genug (31.10.2026). */
   if (!(t.einzelquelle ?? t.dubConfidence === 'low') || (t.jpYear !== undefined && t.jpYear < 2023)) return false
-  if (t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices) return false
+  if (synchroBelegt(t)) return false
   let sicher = sichereTermine.get(releases)
   if (!sicher) {
     sicher = new Set(releases.filter((r) => !r.schedule?.estimated && !r.widerlegt && !r.sprache).map((r) => r.titleId)) // ein OmU-/Sprache-offen-Termin belegt nichts

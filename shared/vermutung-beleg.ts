@@ -3,9 +3,19 @@
  * Eine Stelle entscheidet je Marker und Belegen: `bleibt` Vermutung, `belegt` oder `widerlegt`. Bau (`schreibeKatalogRelease`,
  * `loeseFolgenzahlAnnahmen`) und Wächter (`vermutungenMitBeleg`) fragen dieselben Funktionen; Inventur der Marker: `docs/wissen/projektregeln-im-detail.md`.
  */
-import type { Release, ReleaseEvent, Schedule } from './types.ts'
+import type { Release, ReleaseEvent, Schedule, Title } from './types.ts'
 
 export type Beleglage = 'bleibt' | 'belegt' | 'widerlegt'
+
+/** Deutsche Fassung am Titel belegt: ein Weg mit Synchro, eine deutsche Erstausgabe mit Synchro oder deutsche Sprecher. */
+export const synchroBelegt = (t: Partial<Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>>): boolean =>
+  Boolean(t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices)
+
+/**
+ * Synchro angekündigt ohne Tag (`synchroAnkuendigung`): `belegt`, sobald die deutsche Fassung am Titel belegt ist; dann trägt der Bau das Feld nicht mehr.
+ * Ein sicherer deutscher Termin löst sie im Kasten und an der Kachel schon vorher ab (`berechneAntwort`, `os`); das Feld bleibt, damit ein widerlegter Termin sie wieder zeigt.
+ */
+export const urteilSynchroAnkuendigung = (t: Parameters<typeof synchroBelegt>[0]): Beleglage => (synchroBelegt(t) ? 'belegt' : 'bleibt')
 
 /** Ein Abruf oder Handbeleg: am Tag `am` (Europe/Berlin) war Folge `folge` (die höchste zu sehende) beim Anbieter da. */
 export interface Beobachtung {

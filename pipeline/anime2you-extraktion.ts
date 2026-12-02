@@ -9,7 +9,8 @@
  *   Vorschläge an `data/proposals/anime2you-extraktion.json` und schreibt `zusammenfassung.md` für den Pull Request.
  *
  * - `--belege --verzeichnis <ordner>`: trägt aus den Vorschlägen der letzten Tage die eindeutigen Synchro-Aussagen als Handbeleg in
- *   `data/dub-confirmed.yaml` ein (`lib/synchro-beleg-abgabe.ts`) und meldet `anzahl=<n>`; läuft bei jedem Lauf, auch ohne neuen Artikel.
+ *   `data/dub-confirmed.yaml` ein (`lib/synchro-beleg-abgabe.ts`), jede deutsche Ankündigung ohne Tag in `data/synchro-ankuendigungen.yaml`
+ *   (`lib/synchro-ankuendigung-abgabe.ts`), und meldet `anzahl=<n>`; läuft bei jedem Lauf, auch ohne neuen Artikel.
  *   `--heute JJJJ-MM-TT` setzt den Tag fest (nur für Tests).
  *
  * Claude darf nur Dateien in `ergebnis/` schreiben. Die Quelle eines Vorschlags setzt dieses Skript aus der Artikelkennung – nie das Modell.
@@ -24,7 +25,8 @@ import { rubrikenAusHtml } from './lib/anime2you-router.ts'
 import { beschreibe, pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { zusammenfassung, type Verworfen } from './lib/anime2you-bericht.ts'
-import { belegBericht, gibSynchroBelegeAb, type AbgabeErgebnis } from './lib/synchro-beleg-abgabe.ts'
+import { belegBericht, gibSynchroBelegeAb, ladeKatalog, type AbgabeErgebnis } from './lib/synchro-beleg-abgabe.ts'
+import { gibSynchroAnkuendigungenAb, ohneTagBericht } from './lib/synchro-ankuendigung-abgabe.ts'
 import { belegFlaute } from './lib/synchro-beleg-flaute.ts'
 
 const DATEI = 'data/proposals/anime2you-extraktion.json'
@@ -149,17 +151,21 @@ function uebernehmen(ordner: string): void {
 function belegeAbgeben(ordner: string, heute: string): void {
   const bestand = readJson<Bestand>(DATEI, { gelesen: {}, vorschlaege: [] })
   const frisch = addDays(heute, -BELEG_FENSTER_TAGE)
+  const katalogDateien = [resolve(ROOT, 'public/data/titles.json'), resolve(ROOT, 'public/data/ohne-synchro.json')]
   const erg = gibSynchroBelegeAb({
     vorschlaege: bestand.vorschlaege.filter((v) => v.veroeffentlicht >= frisch),
     belegDatei: resolve(ROOT, 'data/dub-confirmed.yaml'),
-    katalogDateien: [resolve(ROOT, 'public/data/titles.json'), resolve(ROOT, 'public/data/ohne-synchro.json')],
+    katalogDateien,
     heute,
     log,
     warn,
   })
+  /* Alle Vorschläge, nicht nur die frischen: die Datei merkt sich jeden schon geführten, ein später Lauf holt nichts doppelt. */
+  const ohneTag = gibSynchroAnkuendigungenAb({ vorschlaege: bestand.vorschlaege, wurzel: ROOT, katalog: ladeKatalog(katalogDateien) })
   mkdirSync(ordner, { recursive: true })
-  writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute), 'utf8')
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${erg.belege.length}\n`)
+  writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')
+  const anzahl = erg.belege.length + ohneTag.neu.length + ohneTag.verworfen.length
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${anzahl}\n`)
   meldeFlaute(erg, ordner)
 }
 

@@ -21,6 +21,7 @@ import { PLATFORMS, anbieterName } from '../../shared/types.ts'
 import { abzeichen } from './mail-sorten.ts'
 import { hostVon, istLink } from '../../shared/quelle.ts'
 import { formatDate } from '../../shared/time.ts'
+import { synchroOhneTagWas } from '../../shared/ankuendigung.ts'
 
 /** Was jede Zeile zum Verlinken braucht. */
 export interface RowContext {
@@ -128,6 +129,7 @@ export function newsSatz(m: NewsMeldung): string {
         ? `Folgen ${m.von}–${m.bis} auf Deutsch bei ${anbieter}`
         : `Folge ${m.von} auf Deutsch bei ${anbieter}`
     case 'angekuendigt':
+      if (m.omu && !m.datum) return `Deutsche Synchro angekündigt: ${synchroOhneTagWas(m)}`
       if (m.omu) return `Deutsche Synchro angekündigt${anbieter ? ` bei ${anbieter}` : ''}`
       if (m.platform === 'tv' && m.datum) return `${m.premiere ? 'Deutsche TV-Premiere' : 'Im TV'}${m.anbieter ? ` bei ${m.anbieter}` : ''} am ${['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][new Date(`${m.datum}T12:00:00Z`).getUTCDay()]}, den ${datum}`
       if (m.schonKaufbar) return `Ab ${datum} im Abo bei ${anbieter}${m.kanal ? ` (${m.kanal})` : ''}!`

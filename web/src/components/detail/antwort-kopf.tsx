@@ -19,7 +19,9 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
-import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile } from '@shared/ankuendigung.ts'
+import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
+import { hostVon } from '@shared/quelle.ts'
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
@@ -399,6 +401,14 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   gedaempft = !antwort.hatSynchro
   zaehl = ''
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
+  /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
+  const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)
+  if (ohneTag) {
+    haupt = T('antwort.synchroAngekuendigt')
+    neben = synchroOhneTagZeile(ohneTag)
+    nebenTitel = ohneTagQuelle(ohneTag, T)
+    gedaempft = false
+  }
   /*
     **Hier stand dreimal, was oben schon steht.** „2022 erschienen · ab 12 Altersfreigabe · 8-bit Studio" — und in der
     Unterzeile am Cover, drei Zentimeter darüber: „Film · JP 2022 · 8-bit".
@@ -422,6 +432,15 @@ function kopfWiderlegt({ antwort, T }: Omit<KopfEingabe, 'antwort'> & { antwort:
   gedaempft = w.gedaempft
   zaehl = ''
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
+}
+
+/** Die Ankündigung ohne Tag, die der Kasten zeigt: nie bei westlicher Animation, nie neben einem Simulcast mit angekündigter Synchro (der trägt die Karte „Termin offen“). */
+const ohneTagVon = (title: Title): SynchroAnkuendigung | undefined =>
+  title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung
+
+/** Hinweis an der Zeile „Anbieter · Zeitraum“ einer Synchro ohne Tag: Quelle und Stand. */
+function ohneTagQuelle(ohneTag: SynchroAnkuendigung, T: KopfEingabe['T']): string {
+  return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })
 }
 
 /** Antwortart „ohne“. */
@@ -463,12 +482,16 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
     Der Kasten sagt weiter, was **wir** belegen können — und darunter, was die
     Fremdquelle sagt. Beides zusammen ist die ehrliche Auskunft.
   */
+  /* Synchro mit Zeitraum statt Tag angekündigt (Verlag, `synchroAnkuendigung`): Anbieter und Zeitraum stehen darunter, vor einem Simulcast mit offener Synchro. */
+  const ohneTag = ohneTagVon(title)
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
-  nebenTitel = ankuendigung
-    ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
-    : title.deErstausgabe
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
+  nebenTitel = ohneTag
+    ? ohneTagQuelle(ohneTag, T)
+    : ankuendigung
+      ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
+      : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */

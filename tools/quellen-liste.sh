@@ -123,6 +123,9 @@ QUELLEN=(
   # seit dem 24.08.2026 täglich; ohne diese Zeile hätte der Reset seine Arbeit
   # jeden Tag verworfen, und die Meldungen wären im Worker liegen geblieben.
   data/dub-confirmed.yaml
+  # Deutsche Synchro angekündigt ohne Tag (02.12.2026): `anime2you-extraktion.ts --belege` hängt hier
+  # Einträge und Verwürfe an; ohne diese Zeile verwürfe der Reset sie wie die Handbelege darüber.
+  data/synchro-ankuendigungen.yaml
   # Die Staffelaufteilung je Anbieter-Adresse, aus denselben Meldungen. Sie
   # ist der Schlüssel, um eine Meldung später einer unserer Staffeln
   # zuzuordnen, auch wenn der Anbieter anders einteilt.

@@ -74,5 +74,17 @@ pruefe('Kasten ohne Ankündigung: „widerlegt“, nur Grund, gedämpft',
   t2?.haupt === 'antwort.widerlegtTitel' && t2.neben === 'antwort.widerlegtNeben' && t2.gedaempft === true,
   JSON.stringify(t2))
 
+/* Ankündigung ohne Tag (Verlag, `synchroAnkuendigung`): widerlegt ist der Termin, die Synchro bleibt angekündigt. */
+const ohneTag = { anbieter: 'KSM', zeitraum: '2027', quelle: 'https://www.anime2you.de/news/900100/ksm/', stand: '2026-08-02' }
+const mitOhneTag = { ...ohneAnk, synchroAnkuendigung: ohneTag } as unknown as Title
+const a5 = offen(mitOhneTag, [widerlegt])
+pruefe('Ankündigung ohne Tag, alle Termine widerlegt: widerlegt mit terminOffen', a5.widerlegt && a5.terminOffen === true, JSON.stringify(a5))
+const t5 = texte(mitOhneTag)
+pruefe('Kasten Ankündigung ohne Tag: „angekündigt“, Termin offen mit Grund, nicht gedämpft',
+  t5?.haupt === 'antwort.synchroAngekuendigt' && t5.neben === 'antwort.synchroTerminOffen · antwort.widerlegtNeben' && t5.gedaempft === false,
+  JSON.stringify(t5))
+const a6 = offen({ ...ohneAnk, westlich: true, synchroAnkuendigung: ohneTag } as unknown as Title, [widerlegt])
+pruefe('… nicht bei westlicher Animation', a6.widerlegt && a6.terminOffen === false, JSON.stringify(a6))
+
 if (fehler) process.exit(1)
-console.log('check-synchro-termin-offen: 9 Fälle ok')
+console.log('check-synchro-termin-offen: 12 Fälle ok')

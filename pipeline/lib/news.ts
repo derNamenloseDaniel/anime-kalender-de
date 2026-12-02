@@ -36,8 +36,10 @@ import { adnApiBeleg } from './beleg-api.ts'
 import { geerbteWege } from '../../shared/kanal-anbieter.ts'
 import { ohneDoppelteFolgen, verspaetungsMeldungen } from './news-verspaetung.ts'
 import { omuMeldungen } from './news-omu.ts'
+import { synchroOhneTagMeldungen } from './news-synchro-ohne-tag.ts'
+import { synchroOhneTagGilt } from '../../shared/ankuendigung.ts'
 import { fensterBeginn, offizielleMeldungen, type OffizielleMeldung } from './news-offiziell.ts'
-import { behalteEintrag } from './news-obergrenze.ts'
+import { kappeNews } from './news-obergrenze.ts'
 import { titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
 import { rhythmusMeldung } from './news-rhythmus.ts'
 import { ohneDoppelteTakte, taktMeldungen } from './news-takt.ts'
@@ -480,7 +482,7 @@ function datiereMeldungen(roh: RohMeldung[], historie: NewsHistorie, heute: stri
     const { schluessel, fallback, ...rest } = r
     const zuerst = historie.zuerst[schluessel] ?? (fallback > heute ? heute : fallback)
     historie.zuerst[schluessel] = zuerst
-    if (zuerst < fensterBeginn(r.art, heute, grenze)) continue
+    if (zuerst < fensterBeginn(r.art, heute, grenze) && !synchroOhneTagGilt(r, zuerst, heute)) continue
     datiert.push(haltWeitererFest(historie, schluessel, { ...rest, am: zuerst, schluessel }))
   }
   return datiert
@@ -569,6 +571,7 @@ export function baueNews(
 
   /* 3. Termine: angekündigt, auf Disc, im Kino — und die, die niemand eingehalten hat. */
   roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle))
+  roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))
   let datiert = datiereMeldungen(roh, historie, heute, grenze)
 
   /* Alte Schlüssel aus dem Gedächtnis werfen — sonst wächst es ohne Ende. */
@@ -588,14 +591,16 @@ export function baueNews(
     Ein Anime, der heute erstmals deutsch ist, steht über einem, der eine
     weitere Folge bekommen hat — auch wenn er daneben noch drei Termine trägt.
   */
-  return eintraege
-    .sort(
+  return kappeNews(
+    eintraege.sort(
       (a, b) =>
         b.am.localeCompare(a.am) ||
         rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||
         a.titel.localeCompare(b.titel, 'de'),
-    )
-    .filter((e, i) => behalteEintrag(e, i, heute, HOECHSTENS))
+    ),
+    heute,
+    HOECHSTENS,
+  )
 }
 
 /**

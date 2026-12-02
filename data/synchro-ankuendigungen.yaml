@@ -1,0 +1,70 @@
+# Deutsche Synchro angekündigt, aber ohne Tag (Verlag nennt nur einen Zeitraum).
+#
+# Je Eintrag eine Meldung „Deutsche Synchro angekündigt: …“ am Tag der Quelle (`stand`) und im Antwortkasten
+# „Deutsche Synchro angekündigt“ samt Zeile „Anbieter · Zeitraum“. Kein Kalendertermin, kein
+# Synchro-Beleg (`dub` bleibt, wie er ist). Gilt bis Ende des spätesten genannten Jahres plus 60 Tage, ohne
+# Jahreszahl ein Jahr ab `stand` (`synchroOhneTagGiltBis` in `shared/ankuendigung.ts`).
+#
+# Felder: anilistId, titel (wie in der Quelle), anbieter, zeitraum (Wortlaut der
+# Quelle: „2027“, „1. Halbjahr 2027“), zitat (Wortlaut), quelle (Artikel), stand (Tag der Quelle, JJJJ-MM-TT).
+# Ein Vorschlag aus `data/proposals/anime2you-extraktion.json`, der kein Eintrag wird, steht mit `verworfen: <Grund>`
+# (ohne anilistId) hier, damit der Wächter `pipeline/check-synchro-ohne-tag.ts` ihn als erledigt zählt.
+# Wartet der Verwurf auf den Katalog („Titel nicht im Katalog“, „Titel mehrdeutig“), trägt er zitat, anbieter und plattform:
+# der Leser bewertet ihn damit jeden Lauf neu, auch nachdem der Vorschlag nach 90 Tagen aus dem Bestand fiel.
+# Der Leser `pipeline/lib/synchro-ankuendigung-abgabe.ts` hängt neue Fälle an; von Hand gepflegt wie er.
+
+- anilistId: 179950
+  titel: Petals of Reincarnation
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Petals of Reincarnation« Disc-Release: 2027 Synchronstudio: Studio Hamburg"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 195153
+  titel: Dusk Beyond the End of the World
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Dusk Beyond the End of the World« Disc-Release: 2027 Synchronstudio: G&G Tonstudios"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 197824
+  titel: Farming Life in Another World – Staffel 2
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Farming Life in Another World« – Staffel 2 Disc-Release: 2027 Synchronstudio: Studio TGM"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 202390
+  titel: "Girls & Panzer das Finale: Part 5"
+  anbieter: KSM
+  zeitraum: "1. Halbjahr 2027"
+  zitat: "»Girls & Panzer das Finale: Part 5« Disc-Release: 1. Halbjahr 2027 Synchronstudio: G&G Studios"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- titel: One Piece
+  quelle: https://www.anime2you.de/news/1059541/prosieben-maxx-whole-cake-island-arc-one-piece/
+  stand: "2026-10-10"
+  verworfen: Titel 21 hat schon eine deutsche Fassung
+- titel: The Iceblade Sorcerer Shall Rule the World
+  quelle: https://www.anime2you.de/news/1060089/iceblade-sorcerer-staffel-2-episodenanzahl/
+  stand: "2026-10-12"
+  verworfen: Titel 148116 hat schon eine deutsche Fassung
+- titel: Akatsuki no Yona – Prinzessin der Morgendämmerung
+  quelle: https://www.anime2you.de/news/1062293/akatsuki-no-yona-fortsetzung-neue-details/
+  stand: "2026-10-20"
+  verworfen: Titel 20770 hat schon eine deutsche Fassung
+- titel: Der Schatten über Anlegion
+  quelle: https://www.anime2you.de/news/1067575/sparkassen-anime-titelsong-vorgestellt/
+  stand: "2026-11-04"
+  verworfen: "Titel nicht im Katalog: Werbeserie der Sparkasse, sechs Folgen ab Januar 2027 auf YouTube (Suche 02.12.2026: sparkasse.de/klp/alp/anime.html, gamepro.de)"
+  zitat: "»Der Schatten über Anlegion« entsteht in dem japanischen Studio D’ART Shtajio und soll ab Januar 2027 mit deutscher Synchronisation auf YouTube erscheinen."
+  anbieter: YouTube
+  plattform: youtube
+- titel: One Piece
+  quelle: https://www.anime2you.de/news/1074310/prosieben-maxx-one-piece-bald-wieder-in-doppelfolgen/
+  stand: "2026-11-21"
+  verworfen: Zitat nennt keine deutsche Synchro
+- titel: Chainsaw Man
+  quelle: https://www.anime2you.de/news/1074300/prosieben-maxx-wiederholt-chainsaw-man/
+  stand: "2026-11-21"
+  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)

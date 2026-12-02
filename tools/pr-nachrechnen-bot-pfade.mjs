@@ -49,7 +49,6 @@ export const BOT_DATEIEN_OHNE_LESER = [
   'data/motn-raw',
   'data/pillen-luecken.json',
   'data/prime-kanal-aussortiert.json',
-  'data/proposals/anime2you-extraktion.json',
   'data/proposals/anime2you-schatten.json',
   'data/proposals/aussagen.json',
   'data/proposals/offizielle-news.json',

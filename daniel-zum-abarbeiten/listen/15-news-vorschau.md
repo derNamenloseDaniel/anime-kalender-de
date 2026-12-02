@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-01. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-69 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+70 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -44,12 +44,12 @@ Stand: 2026-12-01. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | netflix | – unklar | [Neuer Netflix-Teaser zur zweiten »Sakamoto Days«-Staffel + Visual](https://www.anime2you.de/news/1043270/sakamoto-days-staffel-2-neuer-teaser/) |
 | 2027-01-01 | ? | – unklar | [Konkreter Termin von »In a World Full of Zombies« + Visual](https://www.anime2you.de/news/1073719/in-a-world-full-of-zombies-termin/) |
 | 2027-01-04 | ? | – unklar | [Starttermin von »Shin Oishinbo« steht fest + Trailer](https://www.anime2you.de/news/1073500/konkreter-termin-von-shin-oishinbo/) |
+| 2027-01-05 | ? | – unklar | [Konkreter Termin der zweiten »Marriagetoxin«-Staffel + Trailer](https://www.anime2you.de/news/1079432/marriagetoxin-staffel-2-termin/) |
 | 2027-01-06 | netflix | – unklar | [Termin des Netflix-Anime »Bride of the Barrier Master« + Trailer](https://www.anime2you.de/news/1074561/bride-of-the-barrier-master-konkreter-termin/) |
 | 2027-01-06 | ? | – unklar | [Termin von »Multi-Mind Mayhem: Isekai Tensei Soudouki« + Trailer](https://www.anime2you.de/news/1070995/multi-mind-mayhem-termin/) |
 | 2027-01-07 | ? | – unklar | [Konkreter Termin von »Are You a Landmine, Chihara-san?« + Visual](https://www.anime2you.de/news/1060902/are-you-a-landmine-chihara-san-termin/) |
-| 2027-01-08 | crunchyroll | – unklar | [Konkreter Termin der Anime-Adaption von »BLESS« + Trailer](https://www.anime2you.de/news/1068798/konkreter-termin-von-bless/) |
 
-… und 29 weitere.
+… und 30 weitere.
 
 Dazu 51 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
@@ -57,52 +57,52 @@ Dazu 51 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 0.0 Tage her | 5 |
-| adn-catalog | 0.6 Tage her | 119 |
-| adn-news | 0.1 Tage her | 64 |
-| anilist-voices | 0.6 Tage her | 3018 |
-| anime-offline-database | 0.6 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 87 |
-| anisearch | 0.6 Tage her | 60 |
-| anisearch-cover-eigen | 26.6 Tage her | 138 |
+| adn | 0.0 Tage her | 6 |
+| adn-catalog | 1.6 Tage her | 119 |
+| adn-news | 0.1 Tage her | 63 |
+| anilist-voices | 1.6 Tage her | 3018 |
+| anime-offline-database | 1.6 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 89 |
+| anisearch | 0.9 Tage her | 240 |
+| anisearch-cover-eigen | 27.6 Tage her | 138 |
 | anisearch-dubs | 1.0 Tage her | 11966 |
-| anisearch-eintraege | 0.6 Tage her | 400 |
-| anisearch-folgen | 0.2 Tage her | 11878 |
-| anisearch-slugs | 0.6 Tage her | 14932 |
-| anisearch-zuordnung | 1.0 Tage her | 18533 |
-| ann-voices | 0.6 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 31 |
-| cartoon-folgen | 0.6 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 0 |
-| cartoons | 1.0 Tage her | 2 |
-| cinestar | 8.0 Tage her | 0 |
-| cr-einzelwerke | 17.5 Tage her | 1 |
-| cr-filmbloecke | 17.5 Tage her | 1 |
-| crunchyroll-dub | 0.6 Tage her | 1165 |
+| anisearch-eintraege | 1.6 Tage her | 400 |
+| anisearch-folgen | 1.2 Tage her | 11878 |
+| anisearch-slugs | 1.6 Tage her | 14932 |
+| anisearch-zuordnung | 1.0 Tage her | 18534 |
+| ann-voices | 1.6 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 17 |
+| cartoon-folgen | 1.6 Tage her | 368 |
+| cartoon-reihen | 1.0 Tage her | 1 |
+| cartoons | 1.0 Tage her | 1 |
+| cinestar | 9.0 Tage her | 0 |
+| cr-einzelwerke | 18.5 Tage her | 1 |
+| cr-filmbloecke | 18.5 Tage her | 1 |
+| crunchyroll-dub | 1.5 Tage her | 1165 |
 | crunchyroll-neu | 0.0 Tage her | 221 |
-| crunchyroll-offene | 0.6 Tage her | 7 |
-| crunchyroll-woche | 0.1 Tage her | 65 |
-| justwatch-audio | 0.6 Tage her | 65 |
-| kinoheld | 0.6 Tage her | 0 |
-| kitsu-folgen | 2.2 Tage her | 0 |
-| link-check | 0.6 Tage her | 26 |
-| messbelege | 0.1 Tage her | 0 |
-| motn | 2.2 Tage her | 2192 |
-| motn-changes | 0.0 Tage her | 68 |
-| rohfolgen | 2.1 Tage her | 0 |
-| rtlplus-folgen | 0.6 Tage her | 3 |
-| tmdb-banner | 0.6 Tage her | 0 |
-| tmdb-folgen | 0.6 Tage her | 1040 |
-| tmdb-kino | 0.6 Tage her | 2 |
-| tmdb-poster | 0.6 Tage her | 350 |
-| tmdb-titles | 0.6 Tage her | 358 |
+| crunchyroll-offene | 1.6 Tage her | 7 |
+| crunchyroll-woche | 0.0 Tage her | 65 |
+| justwatch-audio | 1.0 Tage her | 38 |
+| kinoheld | 1.6 Tage her | 0 |
+| kitsu-folgen | 3.1 Tage her | 0 |
+| link-check | 1.6 Tage her | 26 |
+| messbelege | 0.0 Tage her | 0 |
+| motn | 3.2 Tage her | 2192 |
+| motn-changes | 0.0 Tage her | 63 |
+| rohfolgen | 3.1 Tage her | 0 |
+| rtlplus-folgen | 1.6 Tage her | 3 |
+| tmdb-banner | 1.6 Tage her | 0 |
+| tmdb-folgen | 1.6 Tage her | 1040 |
+| tmdb-kino | 1.6 Tage her | 2 |
+| tmdb-poster | 1.6 Tage her | 350 |
+| tmdb-titles | 1.6 Tage her | 358 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 3 |
-| tv-de | 25.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 276 |
+| trailer | 1.0 Tage her | 5 |
+| tv-de | 26.2 Tage her | 0 |
+| tv-programm | 0.0 Tage her | 273 |
 | vorfaelle | 0.1 Tage her | 0 |
-| wikidata-imdb | 0.6 Tage her | 5382 |
-| wikidata-titel | 0.6 Tage her | 27 |
+| wikidata-imdb | 1.6 Tage her | 5382 |
+| wikidata-titel | 1.6 Tage her | 27 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 0.6 Tage her | 0 |
+| youtube-check | 1.6 Tage her | 0 |

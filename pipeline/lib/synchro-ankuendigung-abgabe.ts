@@ -1,0 +1,89 @@
+/**
+ * **Anime2You-Vorschläge „deutsche Synchro angekündigt, ohne Tag“ in `data/synchro-ankuendigungen.yaml`** (02.12.2026, Petals of Reincarnation:
+ * KSM nannte Studio und „2027“, der Vorschlag blieb liegen). Kommt aus `anime2you-extraktion.ts --belege`; die Datei geht wie die Handbelege
+ * über `quellen-pr.sh` als Pull Request raus. Jeder Vorschlag der Klasse (`istOhneTagFall`) wird genau einmal Satz: Eintrag oder Verwurf mit Grund,
+ * damit `pipeline/check-synchro-ohne-tag.ts` nichts liegen sieht. Angehängt wird nur, Kopf und vorhandene Sätze bleiben wörtlich stehen.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import yaml from 'js-yaml'
+import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
+import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import { nenntSynchro, ordneTitelZu, type KatalogTitel } from './synchro-beleg-auswahl.ts'
+import { SYNCHRO_ANKUENDIGUNGEN_DATEI, synchroAnkuendigungenLaden, vorschlagSchluessel, type SynchroEintrag, type SynchroVerwurf } from './synchro-ankuendigungen.ts'
+
+type Vorschlag = Pick<GespeicherterVorschlag, 'titel' | 'art' | 'sprache' | 'datum' | 'zitat' | 'plattform' | 'anbieter' | 'quelle' | 'veroeffentlicht'>
+type Katalog = (KatalogTitel & { ankuendigung?: unknown })[]
+
+/** Die Klasse: Disc oder Ankündigung, deutsche Sprache, kein Tag. Leser und Wächter fragen hier. */
+export const istOhneTagFall = (v: Pick<Vorschlag, 'art' | 'sprache' | 'datum'>): boolean =>
+  (v.art === 'disc' || v.art === 'ankuendigung') && v.sprache.startsWith('deutsch') && !v.datum
+
+const MONATE = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
+/** „18. Dezember 2026“, „18.12.“: das Zitat nennt doch einen Tag — dann ist es ein Termin, kein Fall ohne Tag. */
+const TAG = new RegExp(`\\b\\d{1,2}\\.\\s*(?:\\d{1,2}\\.|(?:${MONATE})\\b)`, 'i')
+/** Der Zeitraum wörtlich: „Frühjahr 2027“, „1. Halbjahr 2027“, „Januar 2027“, „2027“. */
+const ZEITRAUM = new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|Herbst|Winter|\\d\\.\\s*(?:Halbjahr|Quartal)|${MONATE})\\s+)?20\\d\\d`)
+
+export const zeitraumAus = (zitat: string): string | undefined => zitat.match(ZEITRAUM)?.[0]
+
+/** Eintrag oder Grund, in der Reihenfolge der Prüfung: Tag, Synchro im Zitat, Titel, schon Deutsch, schon angekündigt, Anbieter. */
+export function urteileOhneTag(v: Vorschlag, katalog: Katalog): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
+  if (TAG.test(v.zitat)) return { verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)' }
+  if (!nenntSynchro(v.zitat)) return { verworfen: 'Zitat nennt keine deutsche Synchro' }
+  const t = ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)
+  if (typeof t === 'string') return { verworfen: t }
+  if ((t.streams ?? []).some((s) => s.dub === true)) return { verworfen: `Titel ${t.id} hat schon eine deutsche Fassung` }
+  if ((t as Katalog[number]).ankuendigung) return { verworfen: `Titel ${t.id} hat schon eine Ankündigung (data/ankuendigungen.yaml)` }
+  const anbieter = v.anbieter ?? (v.plattform ? PLATFORMS[v.plattform as PlatformId]?.name : undefined)
+  if (!anbieter) return { verworfen: 'kein Anbieter genannt' }
+  const zeitraum = zeitraumAus(v.zitat)
+  return { anilistId: t.id, anbieter, ...(zeitraum ? { zeitraum } : {}), zitat: v.zitat }
+}
+
+export interface OhneTagErgebnis {
+  neu: SynchroEintrag[]
+  verworfen: SynchroVerwurf[]
+}
+
+/**
+ * Hängt jeden noch nicht geführten Vorschlag der Klasse an die Datei unter `wurzel` an (Schlüssel Artikel + Titel, auch innerhalb des Laufs nur einmal).
+ * Danach liest der Lader die Datei; bricht er ab, kommt der alte Stand zurück und der Fehler geht weiter.
+ */
+export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel: string; katalog: Katalog }): OhneTagErgebnis {
+  const pfad = resolve(o.wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)
+  const alt = existsSync(pfad) ? readFileSync(pfad, 'utf8') : ''
+  const vorher = synchroAnkuendigungenLaden(o.wurzel)
+  const bekannt = new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel))
+  const erg: OhneTagErgebnis = { neu: [], verworfen: [] }
+  for (const v of o.vorschlaege.filter(istOhneTagFall)) {
+    if (bekannt.has(vorschlagSchluessel(v))) continue
+    bekannt.add(vorschlagSchluessel(v))
+    const kopf = { titel: v.titel, quelle: v.quelle, stand: v.veroeffentlicht.slice(0, 10) }
+    const urteil = urteileOhneTag(v, o.katalog)
+    if ('verworfen' in urteil) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })
+    else erg.neu.push({ ...kopf, ...urteil })
+  }
+  const saetze = [...erg.neu, ...erg.verworfen]
+  if (!saetze.length) return erg
+  writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\n') ? '\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '"' })}`, 'utf8')
+  try {
+    synchroAnkuendigungenLaden(o.wurzel)
+  } catch (fehler) {
+    writeFileSync(pfad, alt, 'utf8')
+    throw fehler
+  }
+  return erg
+}
+
+/** Abschnitt für `belege.md`: was neu angekündigt ist und was mit welchem Grund liegen bleibt. */
+export function ohneTagBericht(erg: OhneTagErgebnis): string {
+  if (!erg.neu.length && !erg.verworfen.length) return ''
+  return [
+    '',
+    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,
+    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),
+    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),
+    '',
+  ].join('\n')
+}

@@ -179,6 +179,21 @@ Bilder: Scratchpad `design-regeln/bilder/vorher-*` (Woche, Panel, Filter, Suche,
 - Umsetzung in kleinen PRs: `daniel-zum-abarbeiten/vorrat/design-01-…` bis `design-08-…` (Tokens zuerst ohne sichtbare Änderung, dann je Bereich).
 - Nach jeder Umstellung: `npm run check:ansichten` und `check:panel`, Screenshots beider Themen im PR.
 
+**Umbelegte `slate`-/`sky`-Klassen und ihre `ak-*`-Ziele (02.12.2026).** Belegt aus `web/src/styles.css`: Kommentar Zeile 567–574, Werte in `:root` ab Zeile 575, hell Zeile 597–600, dunkel Zeile 601–604. Dort sind die Tailwind-Paletten `slate` und `sky` auf Werte der Poster-Gestaltung umgelegt. Wer eine alte Klasse umstellt, nimmt das Token mit gleichem Wert. `ak-info` ist für `sky-*` falsch, es färbt blau (Zeilen 130 und 201: `#60a5fa`/`#2563eb`; Beispiel PR 5674, `ui.tsx`, Stand 02.12.2026 offen auf `zug`).
+
+| alte Klasse | Wert in `styles.css` | Token mit gleichem Wert |
+|---|---|---|
+| `sky-500` | `#ff5a36` (Zeile 590) | `ak-akzent` dunkel (Zeile 91) |
+| `sky-400` | `#ff7a5c` (Zeile 589) | `ak-akzent-text` dunkel (Zeile 92) |
+| `sky-*` allgemein (Links, aktive Zustände) | Akzentpalette Zeilen 585–595 | `ak-akzent` bzw. `ak-akzent-text`, nie `ak-info` |
+| `slate-400` | dunkel `#9aa0ab` (Zeile 602) | `ak-leise` dunkel (Zeile 89); PR 5667 (`abschnitte.tsx`, offen auf `zug`) |
+| `slate-500` | hell `#555b66` (Zeile 599) | `ak-leise` hell (Zeile 160) |
+| `slate-200` | `#e2dfd8` (Zeile 578) | `ak-linie` hell (Zeile 158) |
+| `slate-900` | `#151922` (Zeile 583) | `ak-flaeche` dunkel (Zeile 84) |
+| `slate-950` | `#0d0f14` (Zeile 584) | `ak-grund` dunkel (Zeile 83) |
+
+Alle anderen Stufen haben keinen Token mit gleichem Wert; dort entscheidet die Rolle (Text, Fläche, Rand, Abschnitt 2), nicht die Nähe der Farbe. Hell- und Dunkelwert einer alten Klasse weichen ab (`slate-400`: hell `#6a6f79`, Zeile 598), darum Token je Rolle wählen und beide Themen ansehen.
+
 ## 8. Kachel-Rand und Anbieter-Leiste (17.10.2026, Daniel)
 
 - Die Anbieter-Leiste schließt das Cover unten ab (Woche `PosterKarte`, Monat `CoverKnopf`): untere Ecken eckig, Leiste bündig an der Unterkante, ohne Überstand. Ring und Glanz enden darüber (`.ak-ring-oben`, `clip-path` schneidet unten ab; wo die Leiste ein Geschwister ist, Woche und Tageszeile: `.ak-ring-oben-leiste`, 1 px höher, weil die Leiste auf ganze Pixel rundet); die oberen Ecken bleiben rund. Der Goldrand eines Favoriten sitzt dadurch nie unter der Leiste und schiebt sie nicht nach oben.

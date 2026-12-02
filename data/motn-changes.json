@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 4
+    "2026-12": 8
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1163,7 +1163,7 @@
       "imdbId": "tt9813792",
       "tmdbId": "tv/124364",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-01",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -1174,7 +1174,7 @@
       "imdbId": "tt10006418",
       "tmdbId": "tv/104279",
       "dienst": "prime",
-      "am": "2026-11-18",
+      "am": "2026-12-02",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -1559,7 +1559,7 @@
       "imdbId": "tt32291998",
       "tmdbId": "tv/243743",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -1614,7 +1614,7 @@
       "imdbId": "tt1988386",
       "tmdbId": "tv/43078",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -2193,7 +2193,7 @@
       "imdbId": "tt0758790",
       "tmdbId": "tv/2942",
       "dienst": "prime",
-      "am": "2026-09-27",
+      "am": "2026-12-01",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2743,7 +2743,7 @@
       "imdbId": "tt7491982",
       "tmdbId": "tv/80748",
       "dienst": "prime",
-      "am": "2026-11-19",
+      "am": "2026-12-02",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2912,8 +2912,9 @@
       "imdbId": "tt0121033",
       "tmdbId": "tv/64611",
       "dienst": "prime",
-      "am": "2026-09-01",
-      "deutsch": false
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:7135:prime": {
       "art": "removed",
@@ -4748,7 +4749,7 @@
       "imdbId": "tt6734482",
       "tmdbId": "tv/72061",
       "dienst": "prime",
-      "am": "2026-11-06",
+      "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -8191,8 +8192,9 @@
       "imdbId": "tt8769360",
       "tmdbId": "tv/113452",
       "dienst": "prime",
-      "am": "2026-10-12",
-      "deutsch": false
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:11344:prime": {
       "art": "removed",
@@ -10353,7 +10355,7 @@
       "imdbId": "tt0106028",
       "tmdbId": "tv/4464",
       "dienst": "prime",
-      "am": "2026-10-31",
+      "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -11123,8 +11125,8 @@
       "imdbId": "tt10569934",
       "tmdbId": "tv/218589",
       "dienst": "prime",
-      "am": "2026-11-26",
-      "deutsch": false,
+      "am": "2026-12-01",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:19909462:prime": {
@@ -12960,7 +12962,7 @@
       "imdbId": "tt8712664",
       "tmdbId": "tv/99822",
       "dienst": "prime",
-      "am": "2026-11-18",
+      "am": "2026-12-02",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -15512,7 +15514,7 @@
       "imdbId": "tt1430509",
       "tmdbId": "tv/13266",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -17858,7 +17860,700 @@
       "am": "2026-12-01",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:25002:prime": {
+      "art": "new",
+      "titel": "Miss Spider's Sunny Patch Friends",
+      "originalTitel": "Miss Spider's Sunny Patch Friends",
+      "imdbId": "tt0428138",
+      "tmdbId": "tv/13287",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:2470126:prime": {
+      "art": "new",
+      "titel": "Boonie Bears: Spring Into Action",
+      "originalTitel": "熊出没之春日对对碰",
+      "imdbId": "tt8089934",
+      "tmdbId": "tv/106215",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27771458:prime": {
+      "art": "new",
+      "titel": "Stinky Dog",
+      "originalTitel": "Chien Pourri !",
+      "imdbId": "tt20259248",
+      "tmdbId": "tv/111723",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:52631:prime": {
+      "art": "new",
+      "titel": "The New Tomorrow",
+      "originalTitel": "The New Tomorrow",
+      "imdbId": "tt0478947",
+      "tmdbId": "tv/13293",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:33997:prime": {
+      "art": "new",
+      "titel": "Gormiti",
+      "originalTitel": "Gormiti: The Lords of Nature Return",
+      "imdbId": "tt1364483",
+      "tmdbId": "tv/35725",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:81673:prime": {
+      "art": "new",
+      "titel": "Der Mondbär",
+      "originalTitel": "Der Mondbär",
+      "imdbId": "tt1289611",
+      "tmdbId": "tv/66091",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27776890:prime": {
+      "art": "new",
+      "titel": "Finger Tips",
+      "originalTitel": "Finger Tips",
+      "imdbId": "tt0357366",
+      "tmdbId": "tv/757",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:58549:prime": {
+      "art": "new",
+      "titel": "Каменская - 2",
+      "originalTitel": "Каменская - 2",
+      "imdbId": "tt0370827",
+      "tmdbId": "tv/80512",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:11923:prime": {
+      "art": "new",
+      "titel": "Inazuma Eleven",
+      "originalTitel": "イナズマイレブン",
+      "imdbId": "tt2189248",
+      "tmdbId": "tv/42912",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:4727:prime": {
+      "art": "new",
+      "titel": "High School Musical: The Musical: The Series",
+      "originalTitel": "High School Musical: The Musical: The Series",
+      "imdbId": "tt8510382",
+      "tmdbId": "tv/85801",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:9436:prime": {
+      "art": "new",
+      "titel": "Ganglands",
+      "originalTitel": "Braqueurs : La série",
+      "imdbId": "tt13278100",
+      "tmdbId": "tv/130523",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:8954000:prime": {
+      "art": "new",
+      "titel": "Vida the Vet",
+      "originalTitel": "Vida the Vet",
+      "imdbId": "tt21104026",
+      "tmdbId": "tv/228436",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:58646:prime": {
+      "art": "new",
+      "titel": "The Ranch",
+      "originalTitel": "Le Ranch",
+      "imdbId": "tt3117648",
+      "tmdbId": "tv/62306",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:14338:prime": {
+      "art": "new",
+      "titel": "Tales from the Cryptkeeper",
+      "originalTitel": "Tales from the Cryptkeeper",
+      "imdbId": "tt0122837",
+      "tmdbId": "tv/13455",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:15540:prime": {
+      "art": "new",
+      "titel": "Gameboys",
+      "originalTitel": "Gameboys",
+      "imdbId": "tt12508898",
+      "tmdbId": "tv/103831",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:27517857:netflix": {
+      "art": "new",
+      "titel": "Trinity",
+      "originalTitel": "Trinity",
+      "imdbId": "tt37433759",
+      "tmdbId": "tv/294607",
+      "dienst": "netflix",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:626:disney": {
+      "art": "new",
+      "titel": "Charmed",
+      "originalTitel": "Charmed",
+      "imdbId": "tt0158552",
+      "tmdbId": "tv/1981",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27767695:disney": {
+      "art": "new",
+      "titel": "The Inspector and the Lake",
+      "originalTitel": "Der Kommissar und der See",
+      "imdbId": "tt32461499",
+      "tmdbId": "tv/215632",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:23392473:disney": {
+      "art": "new",
+      "titel": "Would You Marry Me?",
+      "originalTitel": "우주메리미",
+      "imdbId": "tt38220632",
+      "tmdbId": "tv/281011",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:60494:disney": {
+      "art": "new",
+      "titel": "MARS",
+      "originalTitel": "MARS 〜ただ、君を愛してる〜",
+      "imdbId": "tt5266014",
+      "tmdbId": "tv/91845",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27773849:disney": {
+      "art": "new",
+      "titel": "Nils Holgersson",
+      "originalTitel": "Nils Holgersson",
+      "imdbId": "tt6851660",
+      "tmdbId": "tv/74498",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:24973595:disney": {
+      "art": "new",
+      "titel": "Gold Land",
+      "originalTitel": "골드랜드",
+      "imdbId": "tt37253311",
+      "tmdbId": "tv/278113",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27774199:disney": {
+      "art": "new",
+      "titel": "Mona & Sketch",
+      "originalTitel": "Mona & Sketch",
+      "imdbId": "tt35417684",
+      "tmdbId": "tv/195452",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:25897309:prime": {
+      "art": "new",
+      "titel": "The Vortex",
+      "originalTitel": "Le Vortex",
+      "imdbId": "tt10016766",
+      "tmdbId": "tv/111661",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:24862245:disney": {
+      "art": "new",
+      "titel": "Doctor on the Edge",
+      "originalTitel": "닥터 섬보이",
+      "imdbId": "tt39184653",
+      "tmdbId": "tv/287009",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:16244989:disney": {
+      "art": "new",
+      "titel": "Hyper Knife",
+      "originalTitel": "하이퍼나이프",
+      "imdbId": "tt35378081",
+      "tmdbId": "tv/245079",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:41894:prime": {
+      "art": "removed",
+      "titel": "The SoulTaker",
+      "originalTitel": "The Soul Taker 〜魂狩〜",
+      "imdbId": "tt0374454",
+      "tmdbId": "tv/8654",
+      "dienst": "prime",
+      "am": "2026-12-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19999875:prime": {
+      "art": "removed",
+      "titel": "Hunting Fish",
+      "originalTitel": "Hunting Fish",
+      "imdbId": "tt9886132",
+      "tmdbId": "tv/117486",
+      "dienst": "prime",
+      "am": "2026-12-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23418072:disney": {
+      "art": "removed",
+      "titel": "Moon Girl and Devil Dinosaur: Moon Girl's Lab",
+      "originalTitel": "Moon Girl and Devil Dinosaur: Moon Girl's Lab",
+      "imdbId": "tt32598158",
+      "tmdbId": "tv/302416",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:25875172:disney": {
+      "art": "removed",
+      "titel": "Raffa",
+      "originalTitel": "Raffa",
+      "imdbId": "tt28117185",
+      "tmdbId": "tv/256188",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:37267:disney": {
+      "art": "removed",
+      "titel": "Star Wars Blips",
+      "originalTitel": "Star Wars Blips",
+      "imdbId": "tt11281500",
+      "tmdbId": "tv/105106",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19353:prime": {
+      "art": "removed",
+      "titel": "Pitta Kathalu",
+      "originalTitel": "పిట్టా కథలు",
+      "imdbId": "tt13878800",
+      "tmdbId": "tv/119237",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:805398:prime": {
+      "art": "removed",
+      "titel": "Engga Hostel",
+      "originalTitel": "Engga Hostel",
+      "imdbId": "tt26351394",
+      "tmdbId": "tv/219147",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:20621642:prime": {
+      "art": "removed",
+      "titel": "The Institute",
+      "originalTitel": "The Institute",
+      "imdbId": "tt10946316",
+      "tmdbId": "tv/253372",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:12991:prime": {
+      "art": "removed",
+      "titel": "Trickster",
+      "originalTitel": "Trickster",
+      "imdbId": "tt11187454",
+      "tmdbId": "tv/106707",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19856931:prime": {
+      "art": "removed",
+      "titel": "Anna - tödliche Liebe",
+      "originalTitel": "Anna - tödliche Liebe",
+      "imdbId": "tt27760053",
+      "tmdbId": "tv/276338",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:4470:prime": {
+      "art": "removed",
+      "titel": "Suzhal - The Vortex",
+      "originalTitel": "சுழல் - The Vortex",
+      "imdbId": "tt20873118",
+      "tmdbId": "tv/200861",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:14398178:prime": {
+      "art": "removed",
+      "titel": "De Tatta's: The Series",
+      "originalTitel": "De Tatta's: The Series",
+      "imdbId": "tt34625441",
+      "tmdbId": "tv/277417",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:84820:prime": {
+      "art": "removed",
+      "titel": "Clara",
+      "originalTitel": "Clara",
+      "imdbId": "tt0268790",
+      "tmdbId": "tv/41269",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:2984:prime": {
+      "art": "removed",
+      "titel": "Frank Herbert's Children of Dune",
+      "originalTitel": "Frank Herbert's Children of Dune",
+      "imdbId": "tt0287839",
+      "tmdbId": "tv/9156",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:20002080:disney": {
+      "art": "removed",
+      "titel": "The 2000's: The Decade We Saw It All",
+      "originalTitel": "The 2000's: The Decade We Saw It All",
+      "imdbId": "tt16971110",
+      "tmdbId": "tv/117707",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10801:prime": {
+      "art": "removed",
+      "titel": "Gunslinger Girl",
+      "originalTitel": "GUNSLINGER GIRL",
+      "imdbId": "tt0476042",
+      "tmdbId": "tv/31731",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26598291:disney": {
+      "art": "removed",
+      "titel": "Stick to United With Wayne Rooney",
+      "originalTitel": "Stick to United With Wayne Rooney",
+      "imdbId": "tt44773371",
+      "tmdbId": "tv/332904",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27519512:disney": {
+      "art": "removed",
+      "titel": "The Circle",
+      "originalTitel": "The Circle",
+      "imdbId": "tt49910378",
+      "tmdbId": "tv/339503",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:451:disney": {
+      "art": "removed",
+      "titel": "Broadchurch",
+      "originalTitel": "Broadchurch",
+      "imdbId": "tt2249364",
+      "tmdbId": "tv/1427",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:25873959:disney": {
+      "art": "removed",
+      "titel": "Stick to Football",
+      "originalTitel": "Stick to Football",
+      "imdbId": "tt34580655",
+      "tmdbId": "tv/237241",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:14626422:disney": {
+      "art": "removed",
+      "titel": "SuperKitties: Su-Purr Adventures (Shorts)",
+      "originalTitel": "SuperKitties: Su-Purr Adventures (Shorts)",
+      "imdbId": "tt32598989",
+      "tmdbId": "tv/261557",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:14367014:disney": {
+      "art": "removed",
+      "titel": "Romesh Ranganathan's Parents' Evening",
+      "originalTitel": "Romesh Ranganathan's Parents' Evening",
+      "imdbId": "tt34434436",
+      "tmdbId": "tv/275497",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24602332:disney": {
+      "art": "removed",
+      "titel": "Hey A.J.!",
+      "originalTitel": "Hey A.J.!",
+      "imdbId": "tt19872788",
+      "tmdbId": "tv/257724",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:73020:disney": {
+      "art": "removed",
+      "titel": "Chibi Tiny Tales",
+      "originalTitel": "Chibi Tiny Tales",
+      "imdbId": "tt21204640",
+      "tmdbId": "tv/154010",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23421919:disney": {
+      "art": "removed",
+      "titel": "TikTok: Murder Gone Viral",
+      "originalTitel": "TikTok: Murder Gone Viral",
+      "imdbId": "tt31108835",
+      "tmdbId": "tv/237238",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:39703:disney": {
+      "art": "removed",
+      "titel": "LEGO Star Wars: The Resistance Rises",
+      "originalTitel": "LEGO Star Wars: The Resistance Rises",
+      "imdbId": "tt8352934",
+      "tmdbId": "tv/66487",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26893806:disney": {
+      "art": "removed",
+      "titel": "Gnomes",
+      "originalTitel": "Gnomes",
+      "imdbId": "tt8629424",
+      "tmdbId": "tv/335813",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7865691:disney": {
+      "art": "removed",
+      "titel": "Coppola, the Agent",
+      "originalTitel": "Coppola, el representante",
+      "imdbId": "tt15655872",
+      "tmdbId": "tv/128330",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:46070:prime": {
+      "art": "removed",
+      "titel": "The New Adventures of Peter Pan",
+      "originalTitel": "Les nouvelles aventures de Peter Pan",
+      "imdbId": "tt2795864",
+      "tmdbId": "tv/53113",
+      "dienst": "prime",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:24592781:disney": {
+      "art": "removed",
+      "titel": "Halef",
+      "originalTitel": "Halef: Köklerin Çağrısı",
+      "imdbId": "tt38413198",
+      "tmdbId": "tv/298629",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24669201:disney": {
+      "art": "removed",
+      "titel": "Underground",
+      "originalTitel": "Yeraltı",
+      "imdbId": "tt39222526",
+      "tmdbId": "tv/309328",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7546996:disney": {
+      "art": "removed",
+      "titel": "My Instant Death Ability Is Overpowered",
+      "originalTitel": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
+      "imdbId": "tt30146725",
+      "tmdbId": "tv/236144",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:23352303:disney": {
+      "art": "removed",
+      "titel": "The Hack",
+      "originalTitel": "The Hack",
+      "imdbId": "tt35615598",
+      "tmdbId": "tv/287167",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7502:disney": {
+      "art": "removed",
+      "titel": "Love Island",
+      "originalTitel": "Love Island",
+      "imdbId": "tt4770018",
+      "tmdbId": "tv/66636",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:4485:disney": {
+      "art": "removed",
+      "titel": "Fire Force",
+      "originalTitel": "炎炎ノ消防隊",
+      "imdbId": "tt9307686",
+      "tmdbId": "tv/88046",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:3027:disney": {
+      "art": "removed",
+      "titel": "Taskmaster",
+      "originalTitel": "Taskmaster",
+      "imdbId": "tt4934214",
+      "tmdbId": "tv/63404",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:2464:disney": {
+      "art": "removed",
+      "titel": "Ghosts",
+      "originalTitel": "Ghosts",
+      "imdbId": "tt11379026",
+      "tmdbId": "tv/126027",
+      "dienst": "disney",
+      "am": "2026-12-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-01T04:11:49.746Z"
+  "fetchedAt": "2026-12-02T04:07:57.944Z"
 }

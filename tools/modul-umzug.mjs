@@ -7,6 +7,11 @@
  *   namen     <quelle> <ziel> a,b,c
  *     Die Deklarationen a, b, c (Funktionen, Konstanten, Typen der obersten Ebene) samt ihren
  *     Kommentaren nach <ziel>; <quelle> importiert sie von dort, soweit sie sie noch braucht.
+ *     Konstanten, die nur die verschobenen Teile benutzen, wandern mit (gemeldet und mitgezählt).
+ *     Andere Dateien (pipeline/, tools/, shared/, web/src/, worker/src/ unter dem aktuellen Ordner),
+ *     die verschobene Namen aus <quelle> importieren, zeigen danach aufs Ziel; Namensraum-Importe
+ *     (`import * as`) werden nur gewarnt. Was das Ziel aus <quelle> noch braucht (dort bleibende
+ *     Namen), importiert es von dort, <quelle> exportiert es dafür (Zyklus, wird gewarnt).
  *
  *   abschnitt <quelle> <von> <bis> <ziel> <funktion>
  *     Die Zeilen <von>–<bis> einer Funktion werden Rumpf von `export function <funktion>` in
@@ -24,8 +29,8 @@
  * Danach entfernt es unbenutzte Importe (TypeScript „Organize Imports", nur Entfernen) — der
  * Aufrufer prüft mit `npm run typecheck` und dem passenden Vergleich (Skill `zerlegen`).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, relative, resolve } from 'node:path'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 
 const [modus, ...args] = process.argv.slice(2)
@@ -287,6 +292,108 @@ function anhaengen(zielPfad, kopf, rumpf, anfang = '') {
   writeFileSync(zielPfad, `${teile.join('\n\n')}\n`)
 }
 
+const hatModifikator = (s, art) => Boolean(s.modifiers?.some((m) => m.kind === art))
+
+/**
+ * Was das Ziel aus der Quelle noch braucht (Namen, die dort bleiben): ihr Importsatz fürs Ziel und
+ * die Stellen, an denen die Quelle sie ausführt (`export` davor, damit der Import trägt).
+ */
+function rueckbezugImport(bleiben, rueckbezug, quellPfad, zielPfad) {
+  const betroffene = bleiben.filter((s) => deklName(s).some((n) => rueckbezug.includes(n)))
+  const elemente = betroffene.flatMap((s) => {
+    const nurTyp = ts.isInterfaceDeclaration(s) || ts.isTypeAliasDeclaration(s)
+    return deklName(s).filter((n) => rueckbezug.includes(n)).map((n) => (nurTyp ? `type ${n}` : n))
+  })
+  const stellen = betroffene.filter((s) => !hatModifikator(s, ts.SyntaxKind.ExportKeyword)).map((s) => s.getStart())
+  const satz = elemente.length ? importSatz(spezifizierer(zielPfad, quellPfad), '', elemente) : ''
+  return { satz, stellen }
+}
+
+/** Die Quelle ohne die verschobenen Teile; `export` vor den Deklarationen, die das Ziel von ihr importiert. */
+function quelleOhneVerschobene(text, entfernen, exportStellen) {
+  const aufgaben = [
+    ...entfernen.map((s) => ({ pos: kopfStart(text, s), tu: (t) => schneideWeg(t, kopfStart(text, s), endeMitZeilenkommentar(text, s)) })),
+    ...exportStellen.map((pos) => ({ pos, tu: (t) => `${t.slice(0, pos)}export ${t.slice(pos)}` })),
+  ]
+  let neu = text
+  for (const a of aufgaben.sort((x, y) => y.pos - x.pos)) neu = a.tu(neu)
+  return neu
+}
+
+const IMPORTEUR_ORDNER = ['pipeline', 'tools', 'shared', 'web/src', 'worker/src']
+const optionenJeOrdner = new Map()
+
+/** Quelltextdateien der Projektordner (unter dem aktuellen Ordner), die den Dateinamen der Quelle überhaupt nennen. */
+function importeurKandidaten(quellPfad) {
+  const stamm = basename(quellPfad).replace(/\.[^.]+$/, '')
+  const treffer = []
+  for (const ordner of IMPORTEUR_ORDNER) {
+    if (!existsSync(resolve(ordner))) continue
+    for (const e of readdirSync(resolve(ordner), { recursive: true, withFileTypes: true })) {
+      if (!e.isFile() || !/\.(ts|tsx|mjs)$/.test(e.name) || e.parentPath.includes('node_modules')) continue
+      const pfad = join(e.parentPath, e.name)
+      if (readFileSync(pfad, 'utf8').includes(stamm)) treffer.push(pfad)
+    }
+  }
+  return treffer
+}
+
+/** Löst der Importsatz (relativ oder `@shared/…`) auf genau die Quelldatei auf? */
+function zeigtAufQuelle(s, vonDatei, quellPfad) {
+  const spec = s.moduleSpecifier.text
+  if (!spec.startsWith('.') && !spec.startsWith('@')) return false
+  const ordner = dirname(vonDatei)
+  if (!optionenJeOrdner.has(ordner)) optionenJeOrdner.set(ordner, optionenFuer(vonDatei))
+  const aufgeloest = ts.resolveModuleName(spec, vonDatei, optionenJeOrdner.get(ordner), ts.sys).resolvedModule
+  return aufgeloest !== undefined && resolve(aufgeloest.resolvedFileName) === quellPfad
+}
+
+/** Neuer Text eines Importsatzes der Quelle: der Rest für sie, der verschobene Teil für das Ziel (Alias bleibt Alias). */
+function importSatzUmgeschrieben(s, namen, standard, vonDatei, zielPfad) {
+  const klausel = s.importClause
+  const elemente = klausel.namedBindings?.elements ?? []
+  const wandernde = elemente.filter((e) => namen.has((e.propertyName ?? e.name).text))
+  const standardWandert = Boolean(standard && klausel.name)
+  if (!wandernde.length && !standardWandert) return null
+  const bleibt = elemente.filter((e) => !wandernde.includes(e)).map((e) => e.getText())
+  const rest = klausel.name && !standardWandert ? klausel.name.text : ''
+  const typ = klausel.isTypeOnly ? 'type ' : ''
+  const quelleZeile = rest || bleibt.length ? `import ${typ}${[rest, bleibt.length ? `{ ${bleibt.join(', ')} }` : ''].filter(Boolean).join(', ')} from ${s.moduleSpecifier.getText()}` : ''
+  const modul = (s.moduleSpecifier.text.startsWith('@') && aliasFuer(vonDatei, zielPfad)) || spezifizierer(vonDatei, zielPfad)
+  const zielName = standardWandert ? klausel.name.text : ''
+  const zielElemente = wandernde.map((e) => e.getText())
+  const zielZeile = zielElemente.length ? importSatz(modul, zielName, zielElemente).replace(/^import /, `import ${typ}`) : `import ${typ}${zielName} from '${modul}'`
+  return [quelleZeile, zielZeile].filter(Boolean).join('\n')
+}
+
+/**
+ * Importsätze anderer Dateien, die verschobene Namen aus der Quelle holen, zeigen aufs Ziel. Gibt die
+ * umgeschriebenen Dateien zurück; Namensraum-Importe der Quelle lassen sich nicht umschreiben (Warnung).
+ */
+function importeureUmschreiben(wandern, quellPfad, zielPfad) {
+  const namen = new Set(wandern.filter((s) => hatModifikator(s, ts.SyntaxKind.ExportKeyword)).flatMap(deklName))
+  const standard = wandern.some((s) => hatModifikator(s, ts.SyntaxKind.DefaultKeyword))
+  const geaendert = []
+  for (const pfad of importeurKandidaten(quellPfad)) {
+    if (pfad === quellPfad || pfad === zielPfad) continue
+    const text = readFileSync(pfad, 'utf8')
+    const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, pfad.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+    const saetze = sf.statements.filter((s) => ts.isImportDeclaration(s) && s.importClause && zeigtAufQuelle(s, pfad, quellPfad))
+    for (const s of saetze.filter((x) => ts.isNamespaceImport(x.importClause.namedBindings ?? x))) console.warn(`⚠ Namensraum-Import von ${quellPfad} in ${pfad} — Zugriffe auf verschobene Namen von Hand prüfen`)
+    let neu = text
+    for (const s of [...saetze].reverse()) {
+      const ersatz = importSatzUmgeschrieben(s, namen, standard, pfad, zielPfad)
+      if (ersatz === null) continue
+      neu = neu.slice(0, s.getStart()) + ersatz + neu.slice(s.end)
+    }
+    if (neu === text) continue
+    writeFileSync(pfad, neu)
+    importeZusammenfuehren(pfad)
+    geaendert.push(pfad)
+  }
+  return geaendert
+}
+
 function verschiebeNamen(quellPfad, zielPfad, namen) {
   const { quelle } = programm(quellPfad)
   const text = quelle.getFullText()
@@ -302,25 +409,28 @@ function verschiebeNamen(quellPfad, zielPfad, namen) {
   const benutzt = new Set()
   for (const s of [...wandern, ...mit]) bezeichnerIn(s, benutzt)
   const rueckbezug = [...benutzt].filter((n) => bleibendeNamen.has(n))
-  if (rueckbezug.length) console.warn(`⚠ braucht noch Namen aus ${quellPfad}: ${rueckbezug.join(', ')} — mitverschieben`)
+  const zurueck = rueckbezugImport(bleiben, rueckbezug, quellPfad, zielPfad)
+  if (rueckbezug.length) console.warn(`⚠ Ziel importiert aus ${quellPfad}: ${rueckbezug.join(', ')} — Zyklus, besser mitverschieben`)
   if (mit.length) console.log(`mitgenommen (nur von den verschobenen Teilen benutzt): ${mit.flatMap(deklName).join(', ')}`)
   const draussen = new Set()
   for (const s of bleiben) bezeichnerIn(s, draussen)
   const rumpf = wandern.map((s) => exportiert(text, s, deklName(s).some((n) => draussen.has(n)))).join('\n\n')
   const anfang = mit.map((s) => exportiert(text, s, false)).join('\n\n')
-  anhaengen(zielPfad, importsaetze(quellPfad, karte, benutzt, zielPfad), rumpf, anfang)
+  anhaengen(zielPfad, [...importsaetze(quellPfad, karte, benutzt, zielPfad), zurueck.satz], rumpf, anfang)
 
   const wanderNamen = wandern.flatMap(deklName).filter((n) => draussen.has(n))
   const nurTyp = new Set(wandern.filter((s) => ts.isInterfaceDeclaration(s) || ts.isTypeAliasDeclaration(s)).flatMap(deklName))
   const liste = wanderNamen.map((n) => (nurTyp.has(n) ? `type ${n}` : n)).join(', ')
-  let neu = text
-  for (const s of [...wandern, ...mit].sort((a, b) => b.end - a.end)) neu = schneideWeg(neu, kopfStart(text, s), endeMitZeilenkommentar(text, s))
+  let neu = quelleOhneVerschobene(text, [...wandern, ...mit], zurueck.stellen)
   const stelle = nachImporten(neu)
   const zielImport = `import { ${liste} } from '${spezifizierer(quellPfad, zielPfad)}'`
   if (wanderNamen.length) neu = stelle ? `${neu.slice(0, stelle)}\n${zielImport}${neu.slice(stelle)}` : `${zielImport}\n\n${neu}`
   writeFileSync(quellPfad, neu)
   nachbearbeiten(quellPfad, zielPfad)
-  console.log(`${wanderNamen.length} Deklaration(en) nach ${zielPfad}: ${wanderNamen.join(', ')}`)
+  const umgeschrieben = importeureUmschreiben(wandern, quellPfad, zielPfad)
+  const alleNamen = [...wandern, ...mit].flatMap(deklName)
+  console.log(`${alleNamen.length} Deklaration(en) nach ${zielPfad}: ${alleNamen.join(', ')}`)
+  console.log(`${umgeschrieben.length} Importeur(e) umgeschrieben${umgeschrieben.length ? `: ${umgeschrieben.join(', ')}` : ''}`)
 }
 
 /** Variable ohne Typangabe: ihr Literal-Typ (`'a b'`, `5`) wird zu `string`/`number` geweitet; angegebene Typen bleiben. */

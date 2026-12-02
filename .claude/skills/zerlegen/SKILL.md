@@ -40,6 +40,10 @@ Verwendung), ergänzt Importe auf beiden Seiten und räumt sie auf. Zu wissen:
   einer Deklaration wandert mit (ein durch Leerzeile getrennter bleibt); Konstanten, die nur die
   verschobenen Teile benutzen, wandern mit und stehen hinter den Importen des Ziels („mitgenommen“-Zeile).
   Nach dem Lauf trotzdem `git diff` lesen — nicht von Hand nachziehen, was das Werkzeug kann.
+- **Importeure und Rückbezug (02.12.2026, `namen`):** Dateien, die verschobene Namen aus der Quelle
+  importieren, zeigen danach aufs Ziel (Zeile „N Importeur(e) umgeschrieben“; Namensraum-Importe nur
+  gewarnt, von Hand prüfen). Was das Ziel aus der Quelle noch braucht, importiert es von dort, die Quelle
+  exportiert es (Zyklus, gewarnt: besser mitverschieben). Die Zählung nennt auch Mitgenommene.
 - **Ziel nie gleich Quelle** (12.11.2026): `abschnitt <datei> … <datei> fn` überschreibt die
   Datei und verliert die neue Funktion. Teilschritte einer schon ausgelagerten Funktion zuerst in
   der Ursprungsdatei herauslösen (Zieldatei = neue Datei), dann die große Funktion dorthin.

@@ -32,13 +32,12 @@ import { beurteile, type CrDubData, type CrSerie } from './lib/crunchyroll-dub.t
 import { KEINE_STAFFEL, serieLesen } from './lib/crunchyroll-lesen.ts'
 import {
   CrunchyrollCms,
-  beschaffeZugang,
-  ZugangspaketFehlt,
   type CrApiFolge,
   type CrApiObjekt,
   type CrApiStaffel,
   type CrQuelle,
 } from './lib/crunchyroll-api.ts'
+import { beschaffeZugang, ZugangspaketFehlt } from './lib/crunchyroll-zugang.ts'
 
 const args = process.argv.slice(2)
 const zahl = (name: string, fallback: number) => {

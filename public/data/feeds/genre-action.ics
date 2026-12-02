@@ -11,68 +11,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:auto-158871-tv-super-rtl@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T151500Z
-DTEND:20261125T154500Z
-SUMMARY:Pokémon Horizonte – Folge 39
-DESCRIPTION:Plattform: Super RTL\nRelease-Art: Wöchentlich (Simuldub)\nDet
- ails: https://anime-kalender.de/t/14839/
-CATEGORIES:Super RTL
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-158871-tv-toggo-plus@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T161500Z
-DTEND:20261125T164500Z
-SUMMARY:Pokémon Horizonte – Folge 39
-DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
- tails: https://anime-kalender.de/t/14839/
-CATEGORIES:TOGGO plus
-END:VEVENT
-BEGIN:VEVENT
-UID:yaiba-samurai-legend-prosieben-maxx@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T172500Z
-DTEND:20261125T175500Z
-SUMMARY:YAIBA: Samurai Legend – Folge 13/24
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nErstmals im TV auf Deutsch.\nDetails: https://anime-kalender.de/t/15908/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:yaiba-samurai-legend-joyn@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T175000Z
-DTEND:20261125T182000Z
-SUMMARY:YAIBA: Samurai Legend – Folge 13/24
-DESCRIPTION:Plattform: Joyn\nRelease-Art: Wöchentlich (Simuldub)\nDetails:
-  https://anime-kalender.de/t/15908/
-CATEGORIES:Joyn
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T175000Z
-DTEND:20261125T182000Z
-SUMMARY:ONE PIECE – Folge 792/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:auto-112153-tv-toggo-plus@2026-11-25@anime-kalender-de
-DTSTAMP:20200101T000000Z
-DTSTART:20261125T201500Z
-DTEND:20261125T204500Z
-SUMMARY:Pokémon Reisen: Die Serie
-DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
- tails: https://anime-kalender.de/t/10852/
-CATEGORIES:TOGGO plus
-END:VEVENT
-BEGIN:VEVENT
 UID:auto-158871-tv-super-rtl@2026-11-26@anime-kalender-de
 DTSTAMP:20200101T000000Z
 DTSTART:20261126T151500Z

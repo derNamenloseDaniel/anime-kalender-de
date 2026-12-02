@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-02T14:22:06.204Z",
+ "erzeugtAm": "2026-12-02T23:10:17.806Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -772,9 +772,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 185,
+   "gemeldet": 184,
    "gesamt": 344,
-   "offen": 159,
+   "offen": 160,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -807,6 +807,11 @@
      "url": "https://www.disneyplus.com/browse/entity-f1bf2db1-d201-4c1f-8b4b-3e8cc79a85f6",
      "titel": "The Cleveland Show",
      "hinweis": "Staffeln unklar: TMDB zählt 88 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy",
+     "titel": "Bleach: Thousand-Year Blood War",
+     "seit": "2026-12-03"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",

@@ -1,0 +1,3140 @@
+[
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "(v.art === 'disc' || v.art === 'ankuendigung') && v.sprache.startsWith('deutsch') && !v.datum",
+        "ersetze": "(v.art === 'disc' || v.art === 'ankuendigung') && v.sprache.startsWith('deutsch') || !v.datum",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "(v.art === 'disc' || v.art === 'ankuendigung') && v.sprache.startsWith('deutsch')",
+        "ersetze": "(v.art === 'disc' || v.art === 'ankuendigung') || v.sprache.startsWith('deutsch')",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.art === 'disc' || v.art === 'ankuendigung'",
+        "ersetze": "v.art === 'disc' && v.art === 'ankuendigung'",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.art === 'disc'",
+        "ersetze": "v.art !== 'disc'",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.art === 'ankuendigung'",
+        "ersetze": "v.art !== 'ankuendigung'",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:20 Parameter am Aufrufort entfernt v.sprache.startsWith (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.sprache.startsWith('deutsch')",
+        "ersetze": "v.sprache.startsWith()",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:24 Parameter am Aufrufort entfernt RegExp (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "new RegExp(`\\\\b\\\\d{1,2}\\\\.\\\\s*(?:\\\\d{1,2}\\\\.|(?:${MONATE})\\\\b)`, 'i')",
+        "ersetze": "new RegExp('i')",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:24 Parameter am Aufrufort entfernt RegExp (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "new RegExp(`\\\\b\\\\d{1,2}\\\\.\\\\s*(?:\\\\d{1,2}\\\\.|(?:${MONATE})\\\\b)`, 'i')",
+        "ersetze": "new RegExp(`\\\\b\\\\d{1,2}\\\\.\\\\s*(?:\\\\d{1,2}\\\\.|(?:${MONATE})\\\\b)`)",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:26 Parameter am Aufrufort entfernt RegExp (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|Herbst|Winter|\\\\d\\\\.\\\\s*(?:Halbjahr|Quartal)|${MONATE})\\\\s+)?20\\\\d\\\\d`)",
+        "ersetze": "new RegExp()",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:28 Parameter am Aufrufort entfernt zitat.match (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "zitat.match(ZEITRAUM)",
+        "ersetze": "zitat.match()",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:28 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:32 Parameter am Aufrufort entfernt TAG.test (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "TAG.test(v.zitat)",
+        "ersetze": "TAG.test()",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:32 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)'",
+        "ersetze": "...{}",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:33 Parameter am Aufrufort entfernt nenntSynchro (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "nenntSynchro(v.zitat)",
+        "ersetze": "nenntSynchro()",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:33 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: 'Zitat nennt keine deutsche Synchro'",
+        "ersetze": "...{}",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:34 Argumente getauscht ordneTitelZu",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)",
+        "ersetze": "ordneTitelZu(katalog, v.titel, v.plattform ?? undefined)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:34 Parameter am Aufrufort entfernt ordneTitelZu (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)",
+        "ersetze": "ordneTitelZu(katalog, v.plattform ?? undefined)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:34 Parameter am Aufrufort entfernt ordneTitelZu (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)",
+        "ersetze": "ordneTitelZu(v.titel, v.plattform ?? undefined)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:34 Parameter am Aufrufort entfernt ordneTitelZu (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)",
+        "ersetze": "ordneTitelZu(v.titel, katalog)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:35 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "typeof t === 'string'",
+        "ersetze": "typeof t !== 'string'",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:35 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: t",
+        "ersetze": "...{}",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:36 Parameter am Aufrufort entfernt (t.streams ?? []).some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "(t.streams ?? []).some((s) => s.dub === true)",
+        "ersetze": "(t.streams ?? []).some()",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:36 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "s.dub === true",
+        "ersetze": "s.dub !== true",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:36 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: `Titel ${t.id} hat schon eine deutsche Fassung`",
+        "ersetze": "...{}",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:37 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: `Titel ${t.id} hat schon eine Ankündigung (data/ankuendigungen.yaml)`",
+        "ersetze": "...{}",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:38 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.plattform ? PLATFORMS[v.plattform as PlatformId]?.name : undefined",
+        "ersetze": "v.plattform ? undefined : PLATFORMS[v.plattform as PlatformId]?.name",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:39 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: 'kein Anbieter genannt'",
+        "ersetze": "...{}",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:40 Parameter am Aufrufort entfernt zeitraumAus (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "zeitraumAus(v.zitat)",
+        "ersetze": "zeitraumAus()",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "return { anilistId: t.id, anbieter, ...(zeitraum ? { zeitraum } : {}), zitat: v.zitat }",
+        "ersetze": "{ if (false) return { anilistId: t.id, anbieter, ...(zeitraum ? { zeitraum } : {}), zitat: v.zitat } }",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Objekt-Eigenschaft entfernt anilistId",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "anilistId: t.id",
+        "ersetze": "...{}",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Objekt-Eigenschaft entfernt anbieter",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "anbieter",
+        "ersetze": "...{}",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "...(zeitraum ? { zeitraum } : {})",
+        "ersetze": "...{}",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "zeitraum ? { zeitraum } : {}",
+        "ersetze": "zeitraum ? {} : { zeitraum }",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Objekt-Eigenschaft entfernt zeitraum",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "zeitraum",
+        "ersetze": "...{}",
+        "zeile": 41,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:41 Objekt-Eigenschaft entfernt zitat",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "zitat: v.zitat",
+        "ersetze": "...{}",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:54 Argumente getauscht resolve",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "resolve(o.wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(SYNCHRO_ANKUENDIGUNGEN_DATEI, o.wurzel)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:54 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "resolve(o.wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:54 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "resolve(o.wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(o.wurzel)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:55 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "existsSync(pfad) ? readFileSync(pfad, 'utf8') : ''",
+        "ersetze": "existsSync(pfad) ? '' : readFileSync(pfad, 'utf8')",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:55 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "existsSync(pfad)",
+        "ersetze": "existsSync()",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:55 Argumente getauscht readFileSync",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync('utf8', pfad)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:55 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync('utf8')",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:55 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync(pfad)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:56 Parameter am Aufrufort entfernt synchroAnkuendigungenLaden (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "synchroAnkuendigungenLaden(o.wurzel)",
+        "ersetze": "synchroAnkuendigungenLaden()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:57 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel))",
+        "ersetze": "new Set()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:57 Parameter am Aufrufort entfernt [...vorher.eintraege, ...vorher.verworfen].map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "[...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel)",
+        "ersetze": "[...vorher.eintraege, ...vorher.verworfen].map()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:58 Objekt-Eigenschaft entfernt neu",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "neu: []",
+        "ersetze": "...{}",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:58 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: []",
+        "ersetze": "...{}",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:59 Parameter am Aufrufort entfernt o.vorschlaege.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "o.vorschlaege.filter(istOhneTagFall)",
+        "ersetze": "o.vorschlaege.filter()",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:60 Parameter am Aufrufort entfernt bekannt.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "bekannt.has(vorschlagSchluessel(v))",
+        "ersetze": "bekannt.has()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:60 Parameter am Aufrufort entfernt vorschlagSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "vorschlagSchluessel(v)",
+        "ersetze": "vorschlagSchluessel()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:61 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "bekannt.add(vorschlagSchluessel(v))",
+        "ersetze": "void 0",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:61 Parameter am Aufrufort entfernt bekannt.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "bekannt.add(vorschlagSchluessel(v))",
+        "ersetze": "bekannt.add()",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:61 Parameter am Aufrufort entfernt vorschlagSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "vorschlagSchluessel(v)",
+        "ersetze": "vorschlagSchluessel()",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Objekt-Eigenschaft entfernt titel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "titel: v.titel",
+        "ersetze": "...{}",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Objekt-Eigenschaft entfernt quelle",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "quelle: v.quelle",
+        "ersetze": "...{}",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Objekt-Eigenschaft entfernt stand",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "stand: v.veroeffentlicht.slice(0, 10)",
+        "ersetze": "...{}",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Argumente getauscht v.veroeffentlicht.slice",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.veroeffentlicht.slice(0, 10)",
+        "ersetze": "v.veroeffentlicht.slice(10, 0)",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Parameter am Aufrufort entfernt v.veroeffentlicht.slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.veroeffentlicht.slice(0, 10)",
+        "ersetze": "v.veroeffentlicht.slice(10)",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Parameter am Aufrufort entfernt v.veroeffentlicht.slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "v.veroeffentlicht.slice(0, 10)",
+        "ersetze": "v.veroeffentlicht.slice(0)",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 62,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:62 Zahl 10 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "10",
+        "ersetze": "0",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:63 Argumente getauscht urteileOhneTag",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "urteileOhneTag(v, o.katalog)",
+        "ersetze": "urteileOhneTag(o.katalog, v)",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:63 Parameter am Aufrufort entfernt urteileOhneTag (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "urteileOhneTag(v, o.katalog)",
+        "ersetze": "urteileOhneTag(o.katalog)",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:63 Parameter am Aufrufort entfernt urteileOhneTag (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "urteileOhneTag(v, o.katalog)",
+        "ersetze": "urteileOhneTag(v)",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:64 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })",
+        "ersetze": "void 0",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:64 Parameter am Aufrufort entfernt erg.verworfen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })",
+        "ersetze": "erg.verworfen.push()",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:64 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "...kopf",
+        "ersetze": "...{}",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:64 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "verworfen: urteil.verworfen",
+        "ersetze": "...{}",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:65 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.neu.push({ ...kopf, ...urteil })",
+        "ersetze": "void 0",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:65 Parameter am Aufrufort entfernt erg.neu.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.neu.push({ ...kopf, ...urteil })",
+        "ersetze": "erg.neu.push()",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:65 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "...kopf",
+        "ersetze": "...{}",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:65 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "...urteil",
+        "ersetze": "...{}",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "ersetze": "void 0",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Argumente getauscht writeFileSync",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "ersetze": "writeFileSync(`${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, pfad, 'utf8')",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "ersetze": "writeFileSync(`${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "ersetze": "writeFileSync(pfad, 'utf8')",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt writeFileSync (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`, 'utf8')",
+        "ersetze": "writeFileSync(pfad, `${alt}${alt && !alt.endsWith('\\n') ? '\\n' : ''}${yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })}`)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "alt && !alt.endsWith('\\n') ? '\\n' : ''",
+        "ersetze": "alt && !alt.endsWith('\\n') ? '' : '\\n'",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "alt && !alt.endsWith('\\n')",
+        "ersetze": "alt || !alt.endsWith('\\n')",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt alt.endsWith (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "alt.endsWith('\\n')",
+        "ersetze": "alt.endsWith()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Argumente getauscht yaml.dump",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })",
+        "ersetze": "yaml.dump({ lineWidth: -1, quotingType: '\"' }, saetze)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt yaml.dump (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })",
+        "ersetze": "yaml.dump({ lineWidth: -1, quotingType: '\"' })",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Parameter am Aufrufort entfernt yaml.dump (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "yaml.dump(saetze, { lineWidth: -1, quotingType: '\"' })",
+        "ersetze": "yaml.dump(saetze)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Objekt-Eigenschaft entfernt lineWidth",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "lineWidth: -1",
+        "ersetze": "...{}",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:69 Objekt-Eigenschaft entfernt quotingType",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "quotingType: '\"'",
+        "ersetze": "...{}",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:71 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "synchroAnkuendigungenLaden(o.wurzel)",
+        "ersetze": "void 0",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:71 Parameter am Aufrufort entfernt synchroAnkuendigungenLaden (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "synchroAnkuendigungenLaden(o.wurzel)",
+        "ersetze": "synchroAnkuendigungenLaden()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:73 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, alt, 'utf8')",
+        "ersetze": "void 0",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:73 Argumente getauscht writeFileSync",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, alt, 'utf8')",
+        "ersetze": "writeFileSync(alt, pfad, 'utf8')",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:73 Parameter am Aufrufort entfernt writeFileSync (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, alt, 'utf8')",
+        "ersetze": "writeFileSync(alt, 'utf8')",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:73 Parameter am Aufrufort entfernt writeFileSync (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, alt, 'utf8')",
+        "ersetze": "writeFileSync(pfad, 'utf8')",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:73 Parameter am Aufrufort entfernt writeFileSync (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "writeFileSync(pfad, alt, 'utf8')",
+        "ersetze": "writeFileSync(pfad, alt)",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:74 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "throw fehler",
+        "ersetze": "{ if (false) throw fehler }",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:76 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "return erg",
+        "ersetze": "{ if (false) return erg }",
+        "zeile": 76
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:81 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "new Set([...saetze.eintraege, ...saetze.verworfen].map(vorschlagSchluessel))",
+        "ersetze": "new Set()",
+        "zeile": 81
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:81 Parameter am Aufrufort entfernt [...saetze.eintraege, ...saetze.verworfen].map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "[...saetze.eintraege, ...saetze.verworfen].map(vorschlagSchluessel)",
+        "ersetze": "[...saetze.eintraege, ...saetze.verworfen].map()",
+        "zeile": 81
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "return vorschlaege.filter((v) => istOhneTagFall(v) && !gefuehrt.has(vorschlagSchluessel(v)))",
+        "ersetze": "{ if (false) return vorschlaege.filter((v) => istOhneTagFall(v) && !gefuehrt.has(vorschlagSchluessel(v))) }",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 Parameter am Aufrufort entfernt vorschlaege.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "vorschlaege.filter((v) => istOhneTagFall(v) && !gefuehrt.has(vorschlagSchluessel(v)))",
+        "ersetze": "vorschlaege.filter()",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "istOhneTagFall(v) && !gefuehrt.has(vorschlagSchluessel(v))",
+        "ersetze": "istOhneTagFall(v) || !gefuehrt.has(vorschlagSchluessel(v))",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 Parameter am Aufrufort entfernt istOhneTagFall (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "istOhneTagFall(v)",
+        "ersetze": "istOhneTagFall()",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 Parameter am Aufrufort entfernt gefuehrt.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "gefuehrt.has(vorschlagSchluessel(v))",
+        "ersetze": "gefuehrt.has()",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:82 Parameter am Aufrufort entfernt vorschlagSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "vorschlagSchluessel(v)",
+        "ersetze": "vorschlagSchluessel()",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:87 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "!erg.neu.length && !erg.verworfen.length",
+        "ersetze": "!erg.neu.length || !erg.verworfen.length",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:88 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "return [\n    '',\n    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,\n    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),\n    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),\n    '',\n  ].join('\\n')",
+        "ersetze": "{ if (false) return [\n    '',\n    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,\n    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),\n    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),\n    '',\n  ].join('\\n') }",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:88 Parameter am Aufrufort entfernt [\n    '',\n    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,\n    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),\n    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),\n    '',\n  ].join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "[\n    '',\n    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,\n    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),\n    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),\n    '',\n  ].join('\\n')",
+        "ersetze": "[\n    '',\n    `### Synchro angekündigt ohne Tag: ${erg.neu.length} neu, ${erg.verworfen.length} verworfen`,\n    ...erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`),\n    ...erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`),\n    '',\n  ].join()",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:91 Parameter am Aufrufort entfernt erg.neu.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.neu.map((e) => `- ${e.titel} (${e.anilistId}): ${e.anbieter}${e.zeitraum ? `, ${e.zeitraum}` : ''} — ${e.quelle}`)",
+        "ersetze": "erg.neu.map()",
+        "zeile": 91
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:91 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "e.zeitraum ? `, ${e.zeitraum}` : ''",
+        "ersetze": "e.zeitraum ? '' : `, ${e.zeitraum}`",
+        "zeile": 91
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigung-abgabe.ts:92 Parameter am Aufrufort entfernt erg.verworfen.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
+        "suche": "erg.verworfen.map((e) => `- ${e.titel}: verworfen, ${e.verworfen} — ${e.quelle}`)",
+        "ersetze": "erg.verworfen.map()",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:35 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Set(['titel', 'quelle', 'stand', 'anilistId', 'anbieter', 'zeitraum', 'zitat', 'verworfen'])",
+        "ersetze": "new Set()",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:40 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "typeof w === 'string' && w.trim() ? w : undefined",
+        "ersetze": "typeof w === 'string' && w.trim() ? undefined : w",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:40 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "typeof w === 'string' && w.trim()",
+        "ersetze": "typeof w === 'string' || w.trim()",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:40 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "typeof w === 'string'",
+        "ersetze": "typeof w !== 'string'",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:43 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.titel)",
+        "ersetze": "text()",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:44 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.quelle)",
+        "ersetze": "text()",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:45 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.stand)",
+        "ersetze": "text()",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:46 Parameter am Aufrufort entfernt Object.keys(e).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "Object.keys(e).filter((k) => !FELDER.has(k))",
+        "ersetze": "Object.keys(e).filter()",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:46 Parameter am Aufrufort entfernt Object.keys (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "Object.keys(e)",
+        "ersetze": "Object.keys()",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:46 Parameter am Aufrufort entfernt FELDER.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "FELDER.has(k)",
+        "ersetze": "FELDER.has()",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:47 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: unbekanntes Feld ${fremd.join(', ')}`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: unbekanntes Feld ${fremd.join(', ')}`) }",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:47 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: unbekanntes Feld ${fremd.join(', ')}`)",
+        "ersetze": "new Error()",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:47 Parameter am Aufrufort entfernt fremd.join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "fremd.join(', ')",
+        "ersetze": "fremd.join()",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:48 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: titel fehlt`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: titel fehlt`) }",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:48 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: titel fehlt`)",
+        "ersetze": "new Error()",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:49 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "!quelle || !/^https:\\/\\//.test(quelle)",
+        "ersetze": "!quelle && !/^https:\\/\\//.test(quelle)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:49 Parameter am Aufrufort entfernt /^https:\\/\\//.test (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "/^https:\\/\\//.test(quelle)",
+        "ersetze": "/^https:\\/\\//.test()",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:49 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: quelle ist keine Adresse`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: quelle ist keine Adresse`) }",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:49 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: quelle ist keine Adresse`)",
+        "ersetze": "new Error()",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:50 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "!stand || !/^\\d{4}-\\d{2}-\\d{2}$/.test(stand)",
+        "ersetze": "!stand && !/^\\d{4}-\\d{2}-\\d{2}$/.test(stand)",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:50 Parameter am Aufrufort entfernt /^\\d{4}-\\d{2}-\\d{2}$/.test (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "/^\\d{4}-\\d{2}-\\d{2}$/.test(stand)",
+        "ersetze": "/^\\d{4}-\\d{2}-\\d{2}$/.test()",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:50 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: stand ist kein JJJJ-MM-TT in Anführungszeichen`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: stand ist kein JJJJ-MM-TT in Anführungszeichen`) }",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:50 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: stand ist kein JJJJ-MM-TT in Anführungszeichen`)",
+        "ersetze": "new Error()",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:51 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "return { titel, quelle, stand }",
+        "ersetze": "{ if (false) return { titel, quelle, stand } }",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:51 Objekt-Eigenschaft entfernt titel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "titel",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:51 Objekt-Eigenschaft entfernt quelle",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "quelle",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:51 Objekt-Eigenschaft entfernt stand",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "stand",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:55 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "Number.isInteger(e.anilistId)",
+        "ersetze": "Number.isInteger()",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:55 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: anilistId fehlt`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: anilistId fehlt`) }",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:55 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: anilistId fehlt`)",
+        "ersetze": "new Error()",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:56 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.anbieter)",
+        "ersetze": "text()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:57 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.zitat)",
+        "ersetze": "text()",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:58 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: anbieter fehlt`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: anbieter fehlt`) }",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:58 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: anbieter fehlt`)",
+        "ersetze": "new Error()",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:59 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: zitat fehlt`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: zitat fehlt`) }",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:59 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: zitat fehlt`)",
+        "ersetze": "new Error()",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:60 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "e.zeitraum !== undefined && !text(e.zeitraum)",
+        "ersetze": "e.zeitraum !== undefined || !text(e.zeitraum)",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:60 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "e.zeitraum !== undefined",
+        "ersetze": "e.zeitraum === undefined",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:60 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.zeitraum)",
+        "ersetze": "text()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:60 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: zeitraum ist kein Text (Jahr in Anführungszeichen)`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: zeitraum ist kein Text (Jahr in Anführungszeichen)`) }",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:60 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: zeitraum ist kein Text (Jahr in Anführungszeichen)`)",
+        "ersetze": "new Error()",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:61 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "return {\n    ...kopf,\n    anilistId: e.anilistId as number,\n    anbieter,\n    zitat,\n    ...(text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {}),\n  }",
+        "ersetze": "{ if (false) return {\n    ...kopf,\n    anilistId: e.anilistId as number,\n    anbieter,\n    zitat,\n    ...(text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {}),\n  } }",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:62 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "...kopf",
+        "ersetze": "...{}",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:63 Objekt-Eigenschaft entfernt anilistId",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "anilistId: e.anilistId as number",
+        "ersetze": "...{}",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:64 Objekt-Eigenschaft entfernt anbieter",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "anbieter",
+        "ersetze": "...{}",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:65 Objekt-Eigenschaft entfernt zitat",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "zitat",
+        "ersetze": "...{}",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:66 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "...(text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {})",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:66 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {}",
+        "ersetze": "text(e.zeitraum) ? {} : { zeitraum: text(e.zeitraum) }",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:66 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.zeitraum)",
+        "ersetze": "text()",
+        "zeile": 66,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:66 Objekt-Eigenschaft entfernt zeitraum",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "zeitraum: text(e.zeitraum)",
+        "ersetze": "...{}",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:66 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.zeitraum)",
+        "ersetze": "text()",
+        "zeile": 66,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:75 Argumente getauscht resolve",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(SYNCHRO_ANKUENDIGUNGEN_DATEI, wurzel)",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:75 Parameter am Aufrufort entfernt resolve (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:75 Parameter am Aufrufort entfernt resolve (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)",
+        "ersetze": "resolve(wurzel)",
+        "zeile": 75
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:76 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "existsSync(pfad)",
+        "ersetze": "existsSync()",
+        "zeile": 76
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:76 Objekt-Eigenschaft entfernt eintraege",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "eintraege: []",
+        "ersetze": "...{}",
+        "zeile": 76
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:76 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "verworfen: []",
+        "ersetze": "...{}",
+        "zeile": 76
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:77 Parameter am Aufrufort entfernt yaml.load (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "yaml.load(readFileSync(pfad, 'utf8'))",
+        "ersetze": "yaml.load()",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:77 Argumente getauscht readFileSync",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync('utf8', pfad)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:77 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync('utf8')",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:77 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "readFileSync(pfad, 'utf8')",
+        "ersetze": "readFileSync(pfad)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:78 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "Array.isArray(roh)",
+        "ersetze": "Array.isArray()",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:78 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`)",
+        "ersetze": "{ if (false) throw new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`) }",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:78 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`)",
+        "ersetze": "new Error()",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:83 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:83 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "String(e?.titel ?? '?')",
+        "ersetze": "String()",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:84 Argumente getauscht pruefeKopf",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "pruefeKopf(e ?? {}, wo)",
+        "ersetze": "pruefeKopf(wo, e ?? {})",
+        "zeile": 84
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:84 Parameter am Aufrufort entfernt pruefeKopf (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "pruefeKopf(e ?? {}, wo)",
+        "ersetze": "pruefeKopf(wo)",
+        "zeile": 84
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:84 Parameter am Aufrufort entfernt pruefeKopf (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "pruefeKopf(e ?? {}, wo)",
+        "ersetze": "pruefeKopf(e ?? {})",
+        "zeile": 84
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:85 Parameter am Aufrufort entfernt gesehen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "gesehen.has(vorschlagSchluessel(kopf))",
+        "ersetze": "gesehen.has()",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:85 Parameter am Aufrufort entfernt vorschlagSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "vorschlagSchluessel(kopf)",
+        "ersetze": "vorschlagSchluessel()",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:85 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: Artikel und Titel stehen doppelt`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: Artikel und Titel stehen doppelt`) }",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:85 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: Artikel und Titel stehen doppelt`)",
+        "ersetze": "new Error()",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:86 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "gesehen.add(vorschlagSchluessel(kopf))",
+        "ersetze": "void 0",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:86 Parameter am Aufrufort entfernt gesehen.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "gesehen.add(vorschlagSchluessel(kopf))",
+        "ersetze": "gesehen.add()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:86 Parameter am Aufrufort entfernt vorschlagSchluessel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "vorschlagSchluessel(kopf)",
+        "ersetze": "vorschlagSchluessel()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:87 Parameter am Aufrufort entfernt text (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "text(e.verworfen)",
+        "ersetze": "text()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:88 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "grund && e.anilistId !== undefined",
+        "ersetze": "grund || e.anilistId !== undefined",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:88 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "e.anilistId !== undefined",
+        "ersetze": "e.anilistId === undefined",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:88 throw → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "throw new Error(`${wo}: verworfen und Eintrag zugleich`)",
+        "ersetze": "{ if (false) throw new Error(`${wo}: verworfen und Eintrag zugleich`) }",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:88 Parameter am Aufrufort entfernt Error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "new Error(`${wo}: verworfen und Eintrag zugleich`)",
+        "ersetze": "new Error()",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:89 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "verworfen.push({ ...kopf, verworfen: grund })",
+        "ersetze": "void 0",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:89 Parameter am Aufrufort entfernt verworfen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "verworfen.push({ ...kopf, verworfen: grund })",
+        "ersetze": "verworfen.push()",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:89 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "...kopf",
+        "ersetze": "...{}",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:89 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "verworfen: grund",
+        "ersetze": "...{}",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "eintraege.push(alsEintrag(e, kopf, wo))",
+        "ersetze": "void 0",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Parameter am Aufrufort entfernt eintraege.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "eintraege.push(alsEintrag(e, kopf, wo))",
+        "ersetze": "eintraege.push()",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Argumente getauscht alsEintrag",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "alsEintrag(e, kopf, wo)",
+        "ersetze": "alsEintrag(kopf, e, wo)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Parameter am Aufrufort entfernt alsEintrag (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "alsEintrag(e, kopf, wo)",
+        "ersetze": "alsEintrag(kopf, wo)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Parameter am Aufrufort entfernt alsEintrag (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "alsEintrag(e, kopf, wo)",
+        "ersetze": "alsEintrag(e, wo)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:90 Parameter am Aufrufort entfernt alsEintrag (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "alsEintrag(e, kopf, wo)",
+        "ersetze": "alsEintrag(e, kopf)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:92 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "return { eintraege, verworfen }",
+        "ersetze": "{ if (false) return { eintraege, verworfen } }",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:92 Objekt-Eigenschaft entfernt eintraege",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "eintraege",
+        "ersetze": "...{}",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:92 Objekt-Eigenschaft entfernt verworfen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "verworfen",
+        "ersetze": "...{}",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:98 Parameter am Aufrufort entfernt [...eintraege].sort (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "[...eintraege].sort((a, b) => a.stand.localeCompare(b.stand))",
+        "ersetze": "[...eintraege].sort()",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:98 Parameter am Aufrufort entfernt a.stand.localeCompare (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "a.stand.localeCompare(b.stand)",
+        "ersetze": "a.stand.localeCompare()",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:99 > → >=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "heute > synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "ersetze": "heute >= synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:99 > → <=",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "heute > synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "ersetze": "heute <= synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:99 Argumente getauscht synchroOhneTagGiltBis",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "ersetze": "synchroOhneTagGiltBis(e.stand, e.zeitraum)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:99 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "ersetze": "synchroOhneTagGiltBis(e.stand)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:99 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "synchroOhneTagGiltBis(e.zeitraum, e.stand)",
+        "ersetze": "synchroOhneTagGiltBis(e.zeitraum)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:101 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "raus.set(e.anilistId, ankuendigung)",
+        "ersetze": "void 0",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:101 Argumente getauscht raus.set",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "raus.set(e.anilistId, ankuendigung)",
+        "ersetze": "raus.set(ankuendigung, e.anilistId)",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:101 Parameter am Aufrufort entfernt raus.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "raus.set(e.anilistId, ankuendigung)",
+        "ersetze": "raus.set(ankuendigung)",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:101 Parameter am Aufrufort entfernt raus.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "raus.set(e.anilistId, ankuendigung)",
+        "ersetze": "raus.set(e.anilistId)",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/synchro-ankuendigungen.ts:103 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+        "suche": "return raus",
+        "ersetze": "{ if (false) return raus }",
+        "zeile": 103
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts"
+    ]
+  }
+]

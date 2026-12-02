@@ -93,6 +93,30 @@ pruefe('kein Anbieter, keine Plattform: verworfen', grund({ anbieter: null }) ==
 const ausPlattform = urteileOhneTag(v({ anbieter: null, plattform: 'crunchyroll' }), katalog)
 pruefe('ohne Anbieter, mit Plattform: Anbieter ist der Plattformname', 'anbieter' in ausPlattform && ausPlattform.anbieter === 'Crunchyroll', ausPlattform)
 
+console.log('\nZweiter Artikel zum selben Titel:')
+const ERSTER: SynchroEintrag = { anilistId: 900011, titel: 'Blüte 900011', anbieter: 'KSM', zeitraum: '2027', zitat: 'z', quelle: 'https://www.anime2you.de/news/900100/ksm/', stand: '2026-08-02' }
+const zweiter = (veroeffentlicht: string, frueher: SynchroEintrag[]) =>
+  urteileOhneTag(v({ quelle: 'https://www.anime2you.de/news/900101/herbst/', zitat: 'Disc-Release: Herbst 2027 Synchronstudio: Studio Hamburg', veroeffentlicht }), katalog, frueher)
+const ABGELEHNT = { verworfen: 'Titel 900011 hat schon eine Ankündigung ohne Tag (https://www.anime2you.de/news/900100/ksm/)' }
+pruefe('Geltende Ankündigung ohne Tag: zweiter Artikel verworfen, Grund nennt die erste Quelle', JSON.stringify(zweiter('2026-11-01T10:00:00+01:00', [ERSTER])) === JSON.stringify(ABGELEHNT), zweiter('2026-11-01T10:00:00+01:00', [ERSTER]))
+pruefe('… am letzten Tag der ersten (29.02.2028) noch verworfen', 'verworfen' in zweiter('2028-02-29T10:00:00+01:00', [ERSTER]))
+pruefe('… am Tag danach (01.03.2028) wieder ein Eintrag', 'anilistId' in zweiter('2028-03-01T10:00:00+01:00', [ERSTER]), zweiter('2028-03-01T10:00:00+01:00', [ERSTER]))
+pruefe('Ankündigung eines anderen Titels stört nicht', 'anilistId' in zweiter('2026-11-01T10:00:00+01:00', [{ ...ERSTER, anilistId: 900012 }]))
+pruefe('Ohne frühere Sätze: Eintrag (Herbst 2027)', JSON.stringify(zweiter('2026-11-01T10:00:00+01:00', [])) === JSON.stringify({ anilistId: 900011, anbieter: 'KSM', zeitraum: 'Herbst 2027', zitat: 'Disc-Release: Herbst 2027 Synchronstudio: Studio Hamburg' }))
+const zweiArtikel = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-zwei-'))
+try {
+  mkdirSync(join(zweiArtikel, 'data'))
+  const a2 = v({ quelle: 'https://www.anime2you.de/news/900101/herbst/', veroeffentlicht: '2026-11-01T10:00:00+01:00' })
+  const imLauf = gibSynchroAnkuendigungenAb({ vorschlaege: [v(), a2], wurzel: zweiArtikel, katalog })
+  pruefe('Zwei Artikel im selben Lauf: ein Eintrag, der zweite verworfen', imLauf.neu.length === 1 && imLauf.verworfen[0]?.verworfen === ABGELEHNT.verworfen, imLauf)
+  const a3 = v({ quelle: 'https://www.anime2you.de/news/900102/winter/', veroeffentlicht: '2026-12-01T10:00:00+01:00' })
+  const spaeterLauf = gibSynchroAnkuendigungenAb({ vorschlaege: [v(), a2, a3], wurzel: zweiArtikel, katalog })
+  pruefe('Dritter Artikel im nächsten Lauf: gegen die Datei verworfen', spaeterLauf.neu.length === 0 && spaeterLauf.verworfen[0]?.verworfen === ABGELEHNT.verworfen, spaeterLauf)
+  pruefe('Die Datei führt genau einen Eintrag für 900011 (eine Meldung)', synchroAnkuendigungenLaden(zweiArtikel).eintraege.filter((e) => e.anilistId === 900011).length === 1)
+} finally {
+  rmSync(zweiArtikel, { recursive: true, force: true })
+}
+
 console.log('\nAbgabe in die Datei:')
 const KOPF = '# Kopf bleibt wörtlich\n\n- anilistId: 900012\n  titel: Blüte 900012\n  anbieter: KSM\n  zitat: alt\n  quelle: https://www.anime2you.de/news/900001/alt/\n  stand: "2026-07-01"'
 const wurzel = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-'))

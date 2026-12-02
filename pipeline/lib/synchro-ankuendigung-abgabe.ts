@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
+import { synchroOhneTagGiltBis } from '../../shared/ankuendigung.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { nenntSynchro, ordneTitelZu, type KatalogTitel } from './synchro-beleg-auswahl.ts'
@@ -42,14 +43,20 @@ export function zeitraumAus(zitat: string): string | undefined {
   return kontext.match(ZEITRAUM)?.[0]
 }
 
-/** Eintrag oder Grund, in der Reihenfolge der Prüfung: Tag, Synchro im Zitat, Titel, schon Deutsch, schon angekündigt, Anbieter. */
-export function urteileOhneTag(v: Vorschlag, katalog: Katalog): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
+/**
+ * Eintrag oder Grund, in der Reihenfolge der Prüfung: Tag, Synchro im Zitat, Titel, schon Deutsch, schon angekündigt (mit Tag oder,
+ * am Tag des Artikels noch geltend, ohne Tag in `frueher`: sonst gäbe ein zweiter Artikel eine zweite Meldung), Anbieter.
+ */
+export function urteileOhneTag(v: Vorschlag, katalog: Katalog, frueher: readonly SynchroEintrag[] = []): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
   if (TAG.test(v.zitat)) return { verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)' }
   if (!nenntSynchro(v.zitat)) return { verworfen: 'Zitat nennt keine deutsche Synchro' }
   const t = ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)
   if (typeof t === 'string') return { verworfen: t }
   if ((t.streams ?? []).some((s) => s.dub === true)) return { verworfen: `Titel ${t.id} hat schon eine deutsche Fassung` }
   if ((t as Katalog[number]).ankuendigung) return { verworfen: `Titel ${t.id} hat schon eine Ankündigung (data/ankuendigungen.yaml)` }
+  const stand = v.veroeffentlicht.slice(0, 10)
+  const schon = frueher.find((e) => e.anilistId === t.id && stand <= synchroOhneTagGiltBis(e.zeitraum, e.stand))
+  if (schon) return { verworfen: `Titel ${t.id} hat schon eine Ankündigung ohne Tag (${schon.quelle})` }
   const anbieter = v.anbieter ?? (v.plattform ? PLATFORMS[v.plattform as PlatformId]?.name : undefined)
   if (!anbieter) return { verworfen: 'kein Anbieter genannt' }
   const zeitraum = zeitraumAus(v.zitat)
@@ -77,7 +84,7 @@ export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel
     if (bekannt.has(vorschlagSchluessel(v))) continue
     bekannt.add(vorschlagSchluessel(v))
     const kopf = { titel: v.titel, quelle: v.quelle, stand: v.veroeffentlicht.slice(0, 10) }
-    const urteil = urteileOhneTag(v, o.katalog)
+    const urteil = urteileOhneTag(v, o.katalog, [...vorher.eintraege, ...erg.neu])
     if (!('verworfen' in urteil)) erg.neu.push({ ...kopf, ...urteil })
     else if (!wartend.has(vorschlagSchluessel(v))) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })
   }

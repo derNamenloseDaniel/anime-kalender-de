@@ -1,0 +1,11 @@
+# Codegestalt
+
+Detail zu `.claude/agents/bauer.md`, Phase 2. Wortlaut von vor dem Umbau (02.12.2026); die Pflichtpunkte stehen im Kern.
+
+- Funktionen ≤ 80, Dateien ≤ 800 Zeilen; nie anheben oder umgehen (keine `;`-Ketten, kein Anhängen an Zeilen, keine zusammengezogenen Objektliterale). Passt Neues nicht: auslagern. Berührte Funktion über 70 Zeilen: Länge vorher/nachher in den Bericht. **K26** Vor einer Ergänzung nahe 80 Zeilen `node tools/umfang-pruefen.mjs --liste` lesen.
+- Umbau und Verhaltensänderung in getrennten Commits; Auslagern zum Testbarmachen ist ein eigener Umbau-Commit mit Beleg „Ausgabe gleich“ (`tools/bau-vergleich.mjs`, `panel-vergleich.mjs`). Prüfbare Logik nie in `main()`, sondern exportiert; was ein Mutant treffen soll, braucht einen Export.
+- Eine Urteilsregel, die der Bau schon rechnet (`urteilVon` u. a.), importieren, nie nachbauen; eine Grenze, ein Ort: Wächter und Logik lesen dieselbe exportierte Konstante. Anzeige und Handlung derselben Entscheidung haben genau eine Funktion. Vor neuer Komponente/Datei den Namen in `web/src/components/` greppen; vor neuem Helfer nach vorhandenem suchen (`pipeline/lib/`, `shared/`, `web/src/lib/`).
+- Neues Feld oder neue Option nur mit echtem Nutzer in den Daten. Werkzeuge, die ein Workflow ohne `npm ci` aufruft, nur mit Node-Bordmitteln (vorher den Workflow lesen, `node tools/workflow-ohne-pakete.mjs`). Neuer Code in einem Läufer nimmt Quelle und Zieldatei als Parameter.
+- Kommentare veralten nicht: fällt eine Bedingung weg, Kommentare und Tests nach ihrem Anlassfall greppen (K5b). Lizenztexte fremder Dateien wörtlich aus der Quelle. Doku-Abschnitte thematisch einsortieren; erfüllt der PR eine „nicht möglich“-Aussage in `docs/wissen/`, den Abschnitt nachführen (`grep -rn "<Thema>" docs/wissen/`).
+- `public/data/*` ist erzeugt: nie von Hand oder per sed; Datenkorrektur nur über `data/…`, nie `data/cache/`. `public/data/pruefstand.json` nie zurücksetzen, sondern `node tools/erneut-melden.mjs --neu-erzeugen` (aktueller Ordner, fährt `check:vor-commit`, committet nicht: selbst stagen).
+- Erweiterung: `extension/manifest.json` nie anheben, keine Versionsnummer in Doku (zählt `extension-version.yml`); neuer `chrome.*`-Zugriff nur über `akKontext`; neuer `globalThis`-Name in `globals`.

@@ -1,0 +1,14 @@
+[
+  {
+    "satz": "- **Vor dem ersten Push:** `git fetch`, `origin/main` einmergen (beide Seiten behalten;",
+    "grund": "A4 (Prüfer Runde 1, PR 5721): im Sammelzug ist die Basis origin/zug; Kern und Blatt pr-ablauf nennen jetzt gleichlautend die Basis."
+  },
+  {
+    "satz": "`umfang-grenzen.json` von main), dann die Tabelle oben;",
+    "grund": "A4 (PR 5721): Grenzen von der Basis; die Tabelle steht nicht mehr oben, sondern in den Blättern beruehrt-1 bis beruehrt-3."
+  },
+  {
+    "satz": "`git diff origin/main...HEAD` auf fremde Zeilen lesen, `--stat` leer → „überholt“ melden, Dateiliste gegen `gh pr diff <N> --name-only`.",
+    "grund": "A4 (PR 5721): Vergleich gegen die Basis (im Sammelzug origin/zug), gleichlautend mit dem Kern."
+  }
+]

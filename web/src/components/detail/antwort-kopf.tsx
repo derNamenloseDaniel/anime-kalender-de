@@ -19,7 +19,8 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
-import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile } from '@shared/ankuendigung.ts'
+import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import { hostVon } from '@shared/quelle.ts'
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
@@ -463,12 +464,16 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
     Der Kasten sagt weiter, was **wir** belegen können — und darunter, was die
     Fremdquelle sagt. Beides zusammen ist die ehrliche Auskunft.
   */
+  /* Synchro mit Zeitraum statt Tag angekündigt (Verlag, `synchroAnkuendigung`): Anbieter und Zeitraum stehen darunter, wo kein Simulcast es tut. */
+  const ohneTag = title.westlich || title.ankuendigung ? undefined : title.synchroAnkuendigung
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
+    : ankuendigung ? ankuendigungZeile(ankuendigung, T) : ohneTag ? synchroOhneTagZeile(ohneTag) : deSeitZeile(title, T, true)
   nebenTitel = ankuendigung
     ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
-    : title.deErstausgabe
+    : ohneTag
+      ? T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })
+      : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */

@@ -8,7 +8,8 @@
  */
 import type { Release, StreamLink, Title } from './types.ts'
 import { PLATFORMS } from './types.ts'
-import { diffDays, formatDate, monthName } from './time.ts'
+import type { SynchroAnkuendigung } from './ankuendigung-typ.ts'
+import { addDays, diffDays, formatDate, monthName } from './time.ts'
 
 type Ankuendigung = NonNullable<Title['ankuendigung']>
 
@@ -57,9 +58,41 @@ export function streamNurOmu(t: { ankuendigung?: Ankuendigung }, s: StreamLink, 
 export const synchroAngekuendigt = (t: { ankuendigung?: Ankuendigung }, s: StreamLink): boolean =>
   t.ankuendigung?.platform === s.platform && t.ankuendigung.synchro === 'angekuendigt'
 
-/** Hat der Anbieter für diesen Titel eine deutsche Synchro angekündigt? Westliche Animation nie (dort gilt die Ankündigung nicht). Antwortkasten und Kachel fragen hier. */
-export const titelSynchroAngekuendigt = (t: { westlich?: true; ankuendigung?: Ankuendigung }): boolean =>
-  !t.westlich && t.ankuendigung?.synchro === 'angekuendigt'
+/**
+ * Hat ein Anbieter für diesen Titel eine deutsche Synchro angekündigt, als Simulcast oder ohne Tag (`synchroAnkuendigung`, Verlag mit Zeitraum)?
+ * Westliche Animation nie (dort gilt die Ankündigung nicht). Antwortkasten und Kachel fragen hier.
+ */
+export const titelSynchroAngekuendigt = (t: { westlich?: true; ankuendigung?: Ankuendigung; synchroAnkuendigung?: SynchroAnkuendigung }): boolean =>
+  !t.westlich && (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)
+
+/** Ein Jahr gilt eine Ankündigung ohne Jahreszahl („folgt später“) ab dem Tag der Quelle. */
+export const OHNE_JAHR_TAGE = 365
+
+/**
+ * Letzter Tag, an dem eine Synchro-Ankündigung ohne Tag gilt: Ende des spätesten genannten Jahres plus `ANKUENDIGUNG_FRIST_TAGE`
+ * („2027“ bis 29.02.2028), ohne Jahreszahl ein Jahr nach der Quelle. Meldung, Obergrenze der News und Antwortkasten fragen hier.
+ */
+export function synchroOhneTagGiltBis(zeitraum: string | undefined, stand: string): string {
+  const jahre = (zeitraum ?? '').match(/\b20\d\d\b/g)?.map(Number)
+  if (!jahre) return addDays(stand, OHNE_JAHR_TAGE)
+  return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)
+}
+
+/**
+ * Ist das eine Meldung „Synchro angekündigt ohne Tag“ (angekündigt, kein `datum`), und gilt sie an `heute` noch? Dann fällt sie weder aus dem
+ * Fenster der News (120 Tage) noch an deren Obergrenze: die Ankündigung bleibt die Nachricht, bis der Zeitraum vorbei ist. `am` ist der Tag der Meldung.
+ */
+export const synchroOhneTagGilt = (m: { omu?: string; datum?: string; zeitraum?: string }, am: string, heute: string): boolean =>
+  m.omu === 'synchro-angekuendigt' && m.datum === undefined && heute <= synchroOhneTagGiltBis(m.zeitraum, am)
+
+/** Die Zeile unter „Deutsche Synchro angekündigt“ im Antwortkasten: „KSM · Blu-ray · 2026“, in der Form der Simulcast-Zeile (`ankuendigungZeile`). */
+export const synchroOhneTagZeile = (a: SynchroAnkuendigung): string => [a.anbieter, a.ausgabe, a.zeitraum].filter(Boolean).join(' · ')
+
+/** „Blu-ray bei KSM, 2027“: was angekündigt ist, ohne Tag. Seite, Mail und Antwortkasten sagen es gleich. */
+export function synchroOhneTagWas(a: { anbieter?: string; ausgabe?: string; zeitraum?: string }): string {
+  const wo = a.ausgabe ? `${a.ausgabe} bei ${a.anbieter}` : `bei ${a.anbieter}`
+  return [wo, a.zeitraum].filter(Boolean).join(', ')
+}
 
 /**
  * Der widerlegte deutsche Termin eines Titels: ein widerlegter Release und kein einziges Ereignis (Wochenprogramm führt nur die

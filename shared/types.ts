@@ -5,7 +5,7 @@ import type { ReleaseRhythmus } from './folgenrhythmus.ts'
 import type { DubAbgeleitet, WatchLink } from './watchlink-typ.ts'
 import type { VermerkAusgeblieben } from './vermerk-typ.ts'
 import type { Quelle } from './quelle-typ.ts'
-import type { TitelAnkuendigung } from './ankuendigung-typ.ts'
+import type { SynchroAnkuendigung, TitelAnkuendigung } from './ankuendigung-typ.ts'
 /** Gemeinsame Typen für Pipeline, Web-App und Newsletter-Worker. */
 
 export type PlatformId =
@@ -415,6 +415,8 @@ export interface Title {
   }
   /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */
   ankuendigung?: TitelAnkuendigung
+  /** Deutsche Synchro mit Zeitraum statt Tag angekündigt (`data/synchro-ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */
+  synchroAnkuendigung?: SynchroAnkuendigung
   /** Dasselbe für Anime News Network, die Quelle der deutschen Sprechrollen. */
   annId?: number
   /** Jahr der japanischen Erstausstrahlung. */

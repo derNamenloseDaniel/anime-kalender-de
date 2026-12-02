@@ -1,0 +1,49 @@
+# Deutsche Synchro angekündigt, aber ohne Tag (Verlag nennt nur einen Zeitraum).
+#
+# Je Eintrag eine Meldung „Deutsche Synchro angekündigt: …“ am Tag der Quelle (`stand`) und im Antwortkasten
+# „Deutsche Synchro angekündigt“ samt Zeile „Anbieter · Ausgabe · Zeitraum“. Kein Kalendertermin, kein
+# Synchro-Beleg (`dub` bleibt, wie er ist). Gilt bis Ende des spätesten genannten Jahres plus 60 Tage, ohne
+# Jahreszahl ein Jahr ab `stand` (`synchroOhneTagGiltBis` in `shared/ankuendigung.ts`).
+#
+# Felder: anilistId, titel (wie in der Quelle), anbieter, ausgabe (optional: „Blu-ray“), zeitraum (Wortlaut der
+# Quelle: „2027“, „1. Halbjahr 2027“), zitat (Wortlaut), quelle (Artikel), stand (Tag der Quelle, JJJJ-MM-TT).
+# Ein Vorschlag aus `data/proposals/anime2you-extraktion.json`, der kein Eintrag wird, steht mit `verworfen: <Grund>`
+# (ohne anilistId) hier, damit der Wächter `pipeline/check-synchro-ohne-tag.ts` ihn als erledigt zählt.
+# Der Leser `pipeline/lib/synchro-ankuendigung-abgabe.ts` hängt neue Fälle an; von Hand gepflegt wie er.
+
+- anilistId: 179950
+  titel: Petals of Reincarnation
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Petals of Reincarnation« Disc-Release: 2027 Synchronstudio: Studio Hamburg"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 195153
+  titel: Dusk Beyond the End of the World
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Dusk Beyond the End of the World« Disc-Release: 2027 Synchronstudio: G&G Tonstudios"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 197824
+  titel: Farming Life in Another World – Staffel 2
+  anbieter: KSM
+  zeitraum: "2027"
+  zitat: "»Farming Life in Another World« – Staffel 2 Disc-Release: 2027 Synchronstudio: Studio TGM"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 202390
+  titel: "Girls & Panzer das Finale: Part 5"
+  anbieter: KSM
+  zeitraum: "1. Halbjahr 2027"
+  zitat: "»Girls & Panzer das Finale: Part 5« Disc-Release: 1. Halbjahr 2027 Synchronstudio: G&G Studios"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"
+- anilistId: 177686
+  titel: Die letzte Blüte
+  anbieter: KSM
+  ausgabe: Blu-ray
+  zeitraum: "2026"
+  zitat: "»Die letzte Blüte« Disc-Release: 2026 Format: Blu-ray (Film) Synchronstudio: Studio TGM"
+  quelle: https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/
+  stand: "2026-08-02"

@@ -1,0 +1,97 @@
+/**
+ * **Deutsche Synchro angekündigt, ohne Tag** (`data/synchro-ankuendigungen.yaml`, 02.12.2026, Petals of Reincarnation): ein Verlag nennt Studio
+ * und Zeitraum („KSM, 2027“), aber keinen Tag. Daraus wird eine Meldung am Tag der Quelle und die Zeile im Antwortkasten — kein Termin,
+ * kein Synchro-Beleg. Die Datei führt auch die verworfenen Vorschläge des Anime2You-Lesers mit Grund, damit der Wächter
+ * (`pipeline/check-synchro-ohne-tag.ts`) jeden deutschen Vorschlag ohne Tag einem Satz zuordnen kann. Ein Fehler in der Datei bricht ab.
+ */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import yaml from 'js-yaml'
+import type { SynchroAnkuendigung } from '../../shared/ankuendigung-typ.ts'
+import { synchroOhneTagGiltBis } from '../../shared/ankuendigung.ts'
+
+export const SYNCHRO_ANKUENDIGUNGEN_DATEI = 'data/synchro-ankuendigungen.yaml'
+
+export type SynchroEintrag = SynchroAnkuendigung & { anilistId: number; titel: string; zitat: string }
+export interface SynchroVerwurf {
+  titel: string
+  quelle: string
+  stand: string
+  verworfen: string
+}
+
+interface Roh {
+  titel?: unknown
+  quelle?: unknown
+  stand?: unknown
+  anilistId?: unknown
+  anbieter?: unknown
+  ausgabe?: unknown
+  zeitraum?: unknown
+  zitat?: unknown
+  verworfen?: unknown
+}
+
+/** Ein Satz je Artikel und Titel: so findet der Wächter den Vorschlag wieder. */
+export const vorschlagSchluessel = (v: { quelle: string; titel: string }): string => `${v.quelle}|${v.titel}`
+
+const text = (w: unknown): string | undefined => (typeof w === 'string' && w.trim() ? w : undefined)
+
+function pruefeKopf(e: Roh, wo: string): { titel: string; quelle: string; stand: string } {
+  const titel = text(e.titel)
+  const quelle = text(e.quelle)
+  const stand = text(e.stand)
+  if (!titel) throw new Error(`${wo}: titel fehlt`)
+  if (!quelle || !/^https:\/\//.test(quelle)) throw new Error(`${wo}: quelle ist keine Adresse`)
+  if (!stand || !/^\d{4}-\d{2}-\d{2}$/.test(stand)) throw new Error(`${wo}: stand ist kein JJJJ-MM-TT in Anführungszeichen`)
+  return { titel, quelle, stand }
+}
+
+function alsEintrag(e: Roh, kopf: { titel: string; quelle: string; stand: string }, wo: string): SynchroEintrag {
+  if (!Number.isInteger(e.anilistId)) throw new Error(`${wo}: anilistId fehlt`)
+  const anbieter = text(e.anbieter)
+  const zitat = text(e.zitat)
+  if (!anbieter) throw new Error(`${wo}: anbieter fehlt`)
+  if (!zitat) throw new Error(`${wo}: zitat fehlt`)
+  if (e.zeitraum !== undefined && !text(e.zeitraum)) throw new Error(`${wo}: zeitraum ist kein Text (Jahr in Anführungszeichen)`)
+  if (e.ausgabe !== undefined && !text(e.ausgabe)) throw new Error(`${wo}: ausgabe ist kein Text`)
+  return {
+    ...kopf,
+    anilistId: e.anilistId as number,
+    anbieter,
+    zitat,
+    ...(text(e.ausgabe) ? { ausgabe: text(e.ausgabe) } : {}),
+    ...(text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {}),
+  }
+}
+
+/** Liest die Datei unter `wurzel`: Einträge (Titel mit Ankündigung) und Verwürfe (Vorschlag mit Grund). */
+export function synchroAnkuendigungenLaden(wurzel: string): { eintraege: SynchroEintrag[]; verworfen: SynchroVerwurf[] } {
+  const roh = (yaml.load(readFileSync(resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI), 'utf8')) ?? []) as Roh[]
+  if (!Array.isArray(roh)) throw new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`)
+  const eintraege: SynchroEintrag[] = []
+  const verworfen: SynchroVerwurf[] = []
+  const gesehen = new Set<string>()
+  for (const [i, e] of roh.entries()) {
+    const wo = `${SYNCHRO_ANKUENDIGUNGEN_DATEI}, Satz ${i + 1} (${String(e?.titel ?? '?')})`
+    const kopf = pruefeKopf(e ?? {}, wo)
+    if (gesehen.has(vorschlagSchluessel(kopf))) throw new Error(`${wo}: Artikel und Titel stehen doppelt`)
+    gesehen.add(vorschlagSchluessel(kopf))
+    const grund = text(e.verworfen)
+    if (grund && e.anilistId !== undefined) throw new Error(`${wo}: verworfen und Eintrag zugleich`)
+    if (grund) verworfen.push({ ...kopf, verworfen: grund })
+    else eintraege.push(alsEintrag(e, kopf, wo))
+  }
+  return { eintraege, verworfen }
+}
+
+/** Je Titel die neueste Ankündigung, die an `heute` noch gilt (`synchroOhneTagGiltBis`) — die Zeile im Antwortkasten. */
+export function geltendeJeTitel(eintraege: SynchroEintrag[], heute: string): Map<number, SynchroAnkuendigung> {
+  const raus = new Map<number, SynchroAnkuendigung>()
+  for (const e of [...eintraege].sort((a, b) => a.stand.localeCompare(b.stand))) {
+    if (heute > synchroOhneTagGiltBis(e.zeitraum, e.stand)) continue
+    const { anilistId: _id, titel: _t, zitat: _z, ...ankuendigung } = e
+    raus.set(e.anilistId, ankuendigung)
+  }
+  return raus
+}

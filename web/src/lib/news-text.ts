@@ -2,7 +2,7 @@ import { PLATFORMS, type NewsMeldung, type PlatformId } from '@shared/types.ts'
 import { translate as t } from './i18n.tsx'
 import { weekdayName } from '@shared/time.ts'
 import { ankuendigungsWort } from '@shared/news-typen.ts'
-import { omuDatumText } from '@shared/ankuendigung.ts'
+import { omuDatumText, synchroOhneTagWas } from '@shared/ankuendigung.ts'
 import { folgenProWoche } from '@shared/folgenrhythmus.ts'
 import { taktKurz, taktSatz } from '@shared/takt-text.ts'
 
@@ -64,6 +64,7 @@ export function newsSatz(m: NewsMeldung, am?: string): string {
     case 'angekuendigt':
       /* **Der Satz bleibt kurz**. Der Vermerk (`hinweis`) steht seitdem als
          eigene, leisere Zeile daneben — in der Übersicht kurz, im Aufgeklappten ausführlich. */
+      if (m.omu && !m.datum) return t('news.synchroOhneTag', { was: synchroOhneTagWas(m) })
       if (m.omu) return t('news.omuAngekuendigt', { anbieter }) + lautQuelle(m, am)
       if (m.platform === 'tv' && m.datum) return t(m.premiere ? 'news.angekuendigtTvPremiere' : 'news.angekuendigtTv', { sender: m.anbieter ? ` bei ${m.anbieter}` : '', tag: weekdayName(m.datum), datum }) + lautQuelle(m, am)
       if (m.schonKaufbar) return t('news.angekAbo', { datum, anbieter }) + lautQuelle(m, am)
@@ -113,6 +114,7 @@ export function newsKurz(m: NewsMeldung): string {
         ? t('news.kurz.folgen', { von: m.von ?? '', bis: m.bis, anbieter })
         : t('news.kurz.folge', { von: m.von ?? '', anbieter })
     case 'angekuendigt':
+      if (m.omu && !m.datum) return t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })
       return t('news.kurz.angekuendigt', { datum, anbieter })
     case 'rhythmus':
       return t('news.kurz.angekRhythmus', { zahl: folgenProWoche(m.proWoche ?? [0, 0]), datum, anbieter })

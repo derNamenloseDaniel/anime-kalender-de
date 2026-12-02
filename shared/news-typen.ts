@@ -75,6 +75,8 @@ export interface NewsMeldung {
   abstand?: number
   /** Bei `disc`: welche Ausgabe („Vol. 1/2", „Gesamtausgabe", „Box 9") — ohne sie sagt der Satz bei jedem Volume dasselbe. */
   ausgabe?: string
+  /** Bei `angekuendigt` ohne `datum`: der Zeitraum wörtlich aus der Quelle („2027“, „1. Halbjahr 2027“), `data/synchro-ankuendigungen.yaml`. */
+  zeitraum?: string
   /** Der Termin, um den es geht (angekündigt, Disc, Kino, verpasst). */
   datum?: string
   /** Uhrzeit des Termins ("HH:MM", Berlin), wo die Quelle sie nennt — bei `nachgetragen` im Satz. */

@@ -5,6 +5,8 @@ import { ROOT, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 import type { WocheBelegVermerk } from '../../shared/woche-beleg-typ.ts'
 import { ankuendigungenLaden } from '../lib/ankuendigungen.ts'
+import { geltendeJeTitel, synchroAnkuendigungenLaden } from '../lib/synchro-ankuendigungen.ts'
+import { todayIso } from '../../shared/time.ts'
 
 /**
  * **Kinostart-Ankündigungen, von Hand recherchiert** (`data/kino-ankuendigungen.yaml`).
@@ -111,9 +113,13 @@ export const OUT = 'public/data'
 
 /* Angekündigte Simulcasts fürs Panel — siehe `pipeline/lib/ankuendigungen.ts`. Ein Fehler in der Datei bricht hier ab. */
 const ANKUENDIGUNGEN = ankuendigungenLaden(process.cwd())
+/* Synchro mit Zeitraum statt Tag (`pipeline/lib/synchro-ankuendigungen.ts`), nur solange der Zeitraum gilt. */
+const OHNE_TAG = geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())
 
-export const mitAnkuendigung = <T extends { id: number }>(t: T): T =>
-  ANKUENDIGUNGEN.has(t.id) ? { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) } : t
+export const mitAnkuendigung = <T extends { id: number }>(t: T): T => {
+  const mit = ANKUENDIGUNGEN.has(t.id) ? { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) } : t
+  return OHNE_TAG.has(t.id) ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit
+}
 
 /** Deutsche Sprechrollen, eine Datei je Titel — gefüllt von `data:voices`. */
 export const VOICES_DIR = resolve(ROOT, OUT, 'voices')

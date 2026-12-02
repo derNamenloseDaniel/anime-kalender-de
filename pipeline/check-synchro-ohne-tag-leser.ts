@@ -50,6 +50,10 @@ const katalog = [
   { id: 900014, titleDe: 'Angekündigt 900014', streams: [], ankuendigung: { platform: 'crunchyroll' } },
   { id: 900015, titleDe: 'Doppelt', streams: [] },
   { id: 900016, titleEn: 'Doppelt', streams: [] },
+  /* Drei Namensgleiche, nur der mittlere hat bei Crunchyroll einen Weg mit Urteil (ohne Deutsch). */
+  { id: 900017, titleDe: 'Zwilling', streams: [] },
+  { id: 900018, titleDe: 'Zwilling', streams: [{ platform: 'crunchyroll', dub: false }] },
+  { id: 900019, titleEn: 'Zwilling', streams: [] },
 ]
 
 console.log('\nZeitraum aus dem Zitat:')
@@ -69,6 +73,9 @@ const grund = (o: Partial<GespeicherterVorschlag>): string => {
   return 'verworfen' in u ? u.verworfen : ''
 }
 pruefe('Tag „18. Dezember 2026“ im Zitat: verworfen', grund({ zitat: `${ZITAT}, erscheint am 18. Dezember 2026` }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
+pruefe('Tag klein geschrieben („18. dezember 2026“): verworfen', grund({ zitat: `${ZITAT}, erscheint am 18. dezember 2026` }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
+const zwilling = urteileOhneTag(v({ titel: 'Zwilling', plattform: 'crunchyroll' }), katalog)
+pruefe('Namensgleiche: die Plattform des Vorschlags entscheidet (900018 mit Crunchyroll-Weg)', 'anilistId' in zwilling && zwilling.anilistId === 900018, zwilling)
 pruefe('Tag „18.12.“ im Zitat: verworfen', grund({ zitat: `${ZITAT}, ab 18.12.` }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
 pruefe('„1. Halbjahr 2027“ ist kein Tag', grund({ zitat: 'Disc-Release: 1. Halbjahr 2027 Synchronstudio: G&G' }) === '')
 pruefe('Zitat ohne Synchro: verworfen', grund({ zitat: 'Disc-Release: 2027' }) === 'Zitat nennt keine deutsche Synchro')
@@ -109,6 +116,14 @@ try {
   pruefe('… und der alte Stand steht wieder in der Datei', readFileSync(pfad, 'utf8') === text1)
   pruefe('Bericht nennt Zahl, Eintrag und Grund', ohneTagBericht(erst).includes('### Synchro angekündigt ohne Tag: 1 neu, 1 verworfen') && ohneTagBericht(erst).includes('- Blüte 900011 (900011): KSM, 2027') && ohneTagBericht(erst).includes('verworfen, Titel nicht im Katalog'), ohneTagBericht(erst))
   pruefe('Bericht ohne Sätze ist leer', ohneTagBericht(zweit) === '')
+  const nurNeu = ohneTagBericht({ neu: [{ titel: 'T', quelle: 'https://a.example/1', stand: '2026-08-02', anilistId: 900011, anbieter: 'KSM', zitat: 'z', zeitraum: '2027' }], verworfen: [] })
+  pruefe('Bericht mit 1 neu, 0 verworfen: wörtlich', nurNeu === '\n### Synchro angekündigt ohne Tag: 1 neu, 0 verworfen\n- T (900011): KSM, 2027 — https://a.example/1\n', nurNeu)
+  /* Dritter Lauf auf der Datei mit Zeilenende: keine Leerzeile dazwischen, langes Zitat bleibt eine Zeile. */
+  const LANG = `mit deutscher Synchronfassung von Studio Hamburg ${'und weiteren Angaben zur Ausgabe '.repeat(3)}im Jahr 2027`
+  gibSynchroAnkuendigungenAb({ vorschlaege: [v({ titel: 'Blüte 900010', quelle: 'https://www.anime2you.de/news/900102/lang/', zitat: LANG })], wurzel, katalog })
+  const text3 = readFileSync(pfad, 'utf8')
+  pruefe('Dritter Lauf: angehängt ohne Leerzeile', text3.startsWith(text1) && text3.slice(text1.length).startsWith('- '), text3.slice(text1.length - 20, text1.length + 20))
+  pruefe(`Langes Zitat (${LANG.length} Zeichen) bleibt eine Zeile`, text3.includes(`  zitat: ${LANG}\n`), text3.slice(text1.length))
 
   console.log('\nLader:')
   const neu = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-leer-'))
@@ -116,6 +131,8 @@ try {
   mkdirSync(join(neu, 'data'))
   const erzeugt = gibSynchroAnkuendigungenAb({ vorschlaege: [v()], wurzel: neu, katalog })
   pruefe('Datei fehlt: der Leser legt sie an', erzeugt.neu.length === 1 && synchroAnkuendigungenLaden(neu).eintraege.length === 1)
+  const neuText = readFileSync(join(neu, 'data/synchro-ankuendigungen.yaml'), 'utf8')
+  pruefe('Neue Datei beginnt mit dem Satz, ohne Leerzeile davor', neuText.startsWith('- '), neuText.slice(0, 20))
   rmSync(neu, { recursive: true, force: true })
   const satz = (zeilen: string): (() => unknown) => () => {
     writeFileSync(pfad, zeilen)
@@ -129,6 +146,32 @@ try {
   pruefe('Artikel und Titel doppelt bricht ab', wirft(satz(GUT + GUT), /doppelt/))
   pruefe('Verworfen und Eintrag zugleich bricht ab', wirft(satz(`${GUT}  verworfen: x\n`), /verworfen und Eintrag zugleich/))
   pruefe('Eintrag ohne anbieter bricht ab', wirft(satz(GUT.replace('  anbieter: KSM\n', '')), /anbieter fehlt/))
+  const meldung = (f: () => unknown): string => {
+    try {
+      f()
+      return ''
+    } catch (fehler) {
+      return (fehler as Error).message
+    }
+  }
+  const ZWEITER = '- anilistId: 900012\n  titel: T2\n  anbieter: KSM\n  zitat: z\n  quelle: https://a.example/2\n  stand: "2026-08-03"\n  zeitraum: "2027"\n'
+  const WO2 = 'data/synchro-ankuendigungen.yaml, Satz 2'
+  pruefe('Zwei unbekannte Felder: beide mit Komma genannt', meldung(satz(`${GUT}  zeitram: x\n  anbietr: y\n`)).endsWith(': unbekanntes Feld zeitram, anbietr'), meldung(satz(`${GUT}  zeitram: x\n  anbietr: y\n`)))
+  pruefe('Satz 2 ohne titel: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))) === `${WO2} (?): titel fehlt`, meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))))
+  pruefe('Satz 2 ohne anilistId: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))) === `${WO2} (T2): anilistId fehlt`, meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))))
+  pruefe('Stand als Text in anderer Form („02.08.2026“) bricht ab', wirft(satz(GUT.replace('"2026-08-02"', '"02.08.2026"')), /stand ist kein JJJJ-MM-TT/))
+  pruefe('Eintrag ohne zitat bricht ab', wirft(satz(GUT.replace('  zitat: z\n', '')), /zitat fehlt/))
+  pruefe('Datei ohne Liste bricht ab', wirft(satz('a: 1\n'), /keine Liste/))
+  writeFileSync(pfad, `${GUT}${ZWEITER}- titel: T3\n  quelle: https://a.example/3\n  stand: "2026-08-04"\n  verworfen: Grund\n`)
+  const zwei = synchroAnkuendigungenLaden(wurzel)
+  const erwartet = {
+    eintraege: [
+      { titel: 'T', quelle: 'https://a.example/1', stand: '2026-08-02', anilistId: 900011, anbieter: 'KSM', zitat: 'z' },
+      { titel: 'T2', quelle: 'https://a.example/2', stand: '2026-08-03', anilistId: 900012, anbieter: 'KSM', zitat: 'z', zeitraum: '2027' },
+    ],
+    verworfen: [{ titel: 'T3', quelle: 'https://a.example/3', stand: '2026-08-04', verworfen: 'Grund' }],
+  }
+  pruefe('Lader: Einträge (mit und ohne Zeitraum) und Verwurf vollständig', JSON.stringify(zwei) === JSON.stringify(erwartet) && !('zeitraum' in zwei.eintraege[0]!), zwei)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
@@ -137,6 +180,8 @@ console.log('\nGeltende Ankündigung je Titel:')
 const e = (anilistId: number, stand: string, zeitraum?: string): SynchroEintrag => ({ anilistId, titel: 'T', anbieter: `A${stand}`, zitat: 'z', quelle: 'https://a.example/', stand, ...(zeitraum ? { zeitraum } : {}) })
 const je = (heute: string) => geltendeJeTitel([e(900021, '2026-09-01', '2027'), e(900021, '2026-08-01', '2027'), e(900022, '2026-08-02')], heute)
 pruefe('Die neueste Quelle gewinnt (unabhängig von der Reihenfolge in der Datei)', je('2027-06-01').get(900021)?.anbieter === 'A2026-09-01', je('2027-06-01').get(900021))
+const umgekehrt = geltendeJeTitel([e(900021, '2026-08-01', '2027'), e(900021, '2026-09-01', '2027')], '2027-06-01').get(900021)
+pruefe('… auch in umgekehrter Reihenfolge', umgekehrt?.anbieter === 'A2026-09-01', umgekehrt)
 pruefe('Ohne Feld anilistId/titel/zitat im Titel', JSON.stringify(Object.keys(je('2027-06-01').get(900021) ?? {}).sort()) === JSON.stringify(['anbieter', 'quelle', 'stand', 'zeitraum']))
 pruefe('„2027“ gilt am 29.02.2028 noch', je('2028-02-29').has(900021))
 pruefe('„2027“ gilt am 01.03.2028 nicht mehr', !je('2028-03-01').has(900021))

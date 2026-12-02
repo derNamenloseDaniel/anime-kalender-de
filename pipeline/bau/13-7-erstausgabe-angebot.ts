@@ -6,6 +6,11 @@ import { titelMitTermin } from './titel-mit-termin.ts'
 
 const GRENZE = '2026-01-01'
 
+/** Nennt aniSearch einen Zeitraum (`bis` nach `von`), lief die Serie bis dahin; `von` als Ende ließe sie am Starttag „abgeschlossen“ sein (Nippon Sangoku, 02.12.2026). */
+export function letzterTag(von: string, bis: string | undefined, format?: string): string {
+  return format !== 'MOVIE' && bis && bis > von ? bis : von
+}
+
 /**
  * **„Im Angebot seit" aus aniSearchs Erstausgabe — für die Staffel, die der Plattformkatalog nicht kennt** (Magilumière Staffel 2, Daniel 05.10.2026).
  *
@@ -36,7 +41,7 @@ export function ergaenzeErstausgabeAngebot({ titles, releases, kennungen }: { ti
       platformUrl: verweis.url,
       releaseType: t.format === 'MOVIE' ? 'movie' : 'batch',
       dateMeaning: 'available-from',
-      schedule: { firstEpisodeDate: e.von, episodeCount: t.episodes ?? 1, lastEpisodeDate: e.von },
+      schedule: { firstEpisodeDate: e.von, episodeCount: t.episodes ?? 1, lastEpisodeDate: letzterTag(e.von, e.bis, t.format) },
       year: Number(e.von.slice(0, 4)),
       sources: [quelle],
       quellen: [{ url: quelle, name: 'anisearch.de', gesehenAm: todayIso(), sagt: e.von, stand: 'aktuell' as const }],

@@ -2,7 +2,8 @@
 // steht wörtlich in Kern oder einem Blatt (oder in der Ausnahmeliste mit Grund), jedes Blatt ist vom Kern aus verwiesen
 // (Zeile „Blätter: B name (Auslöser), …“), jeder Verweis trifft eine Datei. Dazu die Inventur aus K-Nummern,
 // Lehre-Nummern und Backtick-Pfaden, die auch Kurzsätze unter der Satzgrenze abdeckt.
-// Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> --kern <datei> --baum <ordner> [--ausnahmen <json>]
+// Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> [--vorher <datei> …] --kern <datei> [--baum <ordner>] [--ausnahmen <json>]
+// Mehrere --vorher (Regeldateien, CLAUDE.md) werden zusammengelegt; ohne --baum entfällt die Prüfung der Blätter.
 // Kürzel-Ordner im Kern („`.claude/baum/bauen/` (B)“) gelten relativ zum Arbeitsordner.
 // Exit 0 = alles erhalten und erreichbar, 1 = Fund (je Fund eine Zeile) oder Vorher-Datei ohne Sätze, 2 = Aufruffehler.
 import { readFileSync, readdirSync } from 'node:fs'
@@ -126,24 +127,33 @@ function mdDateien(ordner) {
   })
 }
 
+/** Alle Werte einer Option, die mehrfach stehen darf (`--vorher a --vorher b`). */
+function argumente(argv, name) {
+  return argv.flatMap((a, i) => (a === name && argv[i + 1] !== undefined ? [argv[i + 1]] : []))
+}
+
 function argument(argv, name) {
-  const i = argv.indexOf(name)
-  return i >= 0 ? argv[i + 1] : undefined
+  return argumente(argv, name)[0]
 }
 
 export function main(argv, wurzel = process.cwd()) {
-  const [vorherDatei, kernDatei, baum] = ['--vorher', '--kern', '--baum'].map((n) => argument(argv, n))
-  if (!vorherDatei || !kernDatei || !baum) {
-    console.error('Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> --kern <datei> --baum <ordner> [--ausnahmen <json>]')
+  const vorherDateien = argumente(argv, '--vorher')
+  const [kernDatei, baum] = ['--kern', '--baum'].map((n) => argument(argv, n))
+  if (!vorherDateien.length || !kernDatei) {
+    console.error(
+      'Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> [--vorher <datei> …] --kern <datei> [--baum <ordner>] [--ausnahmen <json>]',
+    )
     return 2
   }
   const ausnahmenDatei = argument(argv, '--ausnahmen')
   const ausnahmen = ausnahmenDatei ? JSON.parse(readFileSync(ausnahmenDatei, 'utf8')) : []
-  const blaetter = mdDateien(baum)
+  // Ohne --baum (Wurzel-Scheibe: Regeldateien und CLAUDE.md → eine Datei) gibt es keine Blätter und nichts zu verweisen.
+  const blaetter = baum ? mdDateien(baum) : []
   const kern = readFileSync(kernDatei, 'utf8')
   const texte = [kern, ...blaetter.map((d) => readFileSync(d, 'utf8'))]
-  const { fehlt, zaehler, gesamt } = vergleiche(readFileSync(vorherDatei, 'utf8'), texte, ausnahmen)
-  const weg = erreichbarkeit(kern, blaetter, wurzel)
+  const vorher = vorherDateien.map((d) => readFileSync(d, 'utf8')).join('\n')
+  const { fehlt, zaehler, gesamt } = vergleiche(vorher, texte, ausnahmen)
+  const weg = baum ? erreichbarkeit(kern, blaetter, wurzel) : { fehler: [], zaehler: '0/0' }
   for (const z of [...fehlt, ...weg.fehler]) console.log(z)
   console.log(
     `Erhalt: Sätze ${zaehler.saetze} (${ausnahmen.length} Ausnahmen, ${zaehler.kurz} kurz), K ${zaehler.k}, Lehre ${zaehler.lehre}, ` +

@@ -25,7 +25,7 @@
  * | mehrere CSS-Dateien, oder eine CSS über 30 Zeilen                           | 1       |
  * | Skill-Text: .claude/skills/**\/*.md (andere Dateien dort bleiben 2)           | 1       |
  * | web/buehne/** (Mockup-Bühne, nicht ausgeliefert; mit Stufe-2-Pfaden gemischt bleibt 2) | 1 |
- * | .claude/(rules|agents|hooks|mods|commands)/** (steuern Daniels Agenten; settings.json bleibt 2) | 1       |
+ * | .claude/(rules|agents|baum|hooks|mods|commands)/** (steuern Daniels Agenten; settings.json bleibt 2) | 1       |
  * | nur .claude/mods/arbeitsliste/** (+ Skill-Markdown), mindestens eine Mod-Datei (tools/pr-nur-mod.mjs) | 0 |
  * | Handwerkzeug tools/<name>.(mjs|cjs|js|ts) mit eigenem Test, dessen Name in .github, package.json, tools, pipeline, shared, web, worker, extension, .claude, Wurzeldateien nirgends (auch nicht in fremden Tests) vorkommt und kein Glob trifft (tools/pr-stufe-kette.mjs) | 1 |
  * | tools/kennzahlen/tage.jsonl, tools/kennzahlen/daten.js (erzeugte Tageskennzahlen) | 1       |
@@ -57,8 +57,8 @@ const DOKU = /^([^/]+\.md|(docs|mockups|daniel-zum-abarbeiten)\/.+\.(md|png|svg|
 const DOKU_ANDERE_ENDUNG = /^(docs|mockups|daniel-zum-abarbeiten)\//
 // Skill-Texte steuern Agenten, ändern aber keinen Code: Stufe 1 (Prüfer liest den Diff), nie 0. Andere Dateien unter .claude/skills (Skripte) bleiben Stufe 2.
 const SKILL_TEXT = /^\.claude\/skills\/.+\.md$/
-// Die Claude-Konfiguration im Projekt (Regeln, Agenten, Hooks, Mods, Commands) wirkt nicht auf die Website, steuert aber Daniels Agenten (wie Skill-Texte): immer Stufe 1.
-const CLAUDE_GLOBAL = /^\.claude\/(rules|agents|hooks|mods|commands)\//
+// Die Claude-Konfiguration im Projekt (Regeln, Agenten, Wissensbaum, Hooks, Mods, Commands) wirkt nicht auf die Website, steuert aber Daniels Agenten (wie Skill-Texte): immer Stufe 1.
+const CLAUDE_GLOBAL = /^\.claude\/(rules|agents|baum|hooks|mods|commands)\//
 // Bühne (Mockups, Rahmen der echten App für Bilder) läuft nie auf der Live-Seite: Stufe 1 statt „unbekannt“ → 2.
 const BUEHNE = /^web\/buehne\//
 const TEXT = /^(data\/patchnotes\/(vorrat\/)?[^/]+\.yaml|web\/src\/(.*\/)?i18n[^/]*\.tsx?)$/

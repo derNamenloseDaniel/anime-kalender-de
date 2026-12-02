@@ -68,6 +68,23 @@ function verweisFaelle() {
   assert.deepEqual(extra, { fehler: ['Blatt ohne Verweis: b/vier.md'], zaehler: '3/4' })
 }
 
+/** Wurzel-Scheibe (S4): mehrere Vorher-Dateien, ein Kern, kein Baum. */
+function wurzelFaelle(wurzel, satz) {
+  const zwei = 'Der zweite Satz kommt aus einer anderen Vorher-Datei.'
+  writeFileSync(join(wurzel, 'v1.md'), `${satz} K4\n`)
+  writeFileSync(join(wurzel, 'v2.md'), `${zwei} Lehre 12\n`)
+  writeFileSync(join(wurzel, 'wurzel.md'), `${satz} K4\n${zwei} Lehre 12\n`)
+  const args = ['--vorher', 'v1.md', '--vorher', 'v2.md', '--kern', 'wurzel.md']
+  const gruen = lauf(wurzel, ...args)
+  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 2\/2 .*Lehre 1\/1.*; Blätter 0\/0 verwiesen/m, 'beide Vorher-Dateien zählen, kein Baum')
+  writeFileSync(join(wurzel, 'wurzel.md'), `${satz} K4\n`)
+  const lueck = lauf(wurzel, ...args)
+  assert.equal(lueck.status, 1, 'Satz der zweiten Vorher-Datei fehlt im Kern')
+  assert.match(lueck.stdout, /^fehlt Satz: Der zweite Satz/m)
+  assert.match(lueck.stdout, /^fehlt: Lehre 12$/m)
+}
+
 function prozessFaelle() {
   const wurzel = mkdtempSync(join(tmpdir(), 'wb-erhalt-'))
   try {
@@ -95,7 +112,8 @@ function prozessFaelle() {
     const aus = lauf(wurzel, ...args, '--ausnahmen', 'aus.json')
     assert.equal(aus.status, 1, 'Ausnahme für einen erhaltenen Satz ist rot')
     assert.match(aus.stdout, /^Ausnahme greift nicht: Dieser Satz/m)
-    for (const fehlt of ['--vorher', '--kern', '--baum']) {
+    wurzelFaelle(wurzel, satz)
+    for (const fehlt of ['--vorher', '--kern']) {
       const i = args.indexOf(fehlt)
       const r = lauf(wurzel, ...args.slice(0, i), ...args.slice(i + 2))
       assert.equal(r.status, 2, `ohne ${fehlt}`)

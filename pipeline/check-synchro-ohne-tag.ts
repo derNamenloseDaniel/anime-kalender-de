@@ -18,18 +18,19 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 /** Der Stand unter `wurzel` (in der Kette das Repo): Datei da, Vorschläge gelesen, keiner der Klasse ohne Satz. */
-function pruefeEchtenStand(wurzel: string): { offen: string[]; zeile: string; fehler?: string } {
-  if (!existsSync(resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI))) return { offen: [], zeile: '', fehler: `${SYNCHRO_ANKUENDIGUNGEN_DATEI} fehlt` }
+function pruefeEchtenStand(wurzel: string): { offen: string[]; ohneZitat: string[]; zeile: string; fehler?: string } {
+  if (!existsSync(resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI))) return { offen: [], ohneZitat: [], zeile: '', fehler: `${SYNCHRO_ANKUENDIGUNGEN_DATEI} fehlt` }
   const pfad = resolve(wurzel, 'data/proposals/anime2you-extraktion.json')
   const vorschlaege = existsSync(pfad) ? ((JSON.parse(readFileSync(pfad, 'utf8')) as { vorschlaege?: GespeicherterVorschlag[] }).vorschlaege ?? []) : []
-  if (!vorschlaege.length) return { offen: [], zeile: '', fehler: 'data/proposals/anime2you-extraktion.json: keine Vorschläge gelesen (Wächter blind)' }
+  if (!vorschlaege.length) return { offen: [], ohneZitat: [], zeile: '', fehler: 'data/proposals/anime2you-extraktion.json: keine Vorschläge gelesen (Wächter blind)' }
   const saetze = synchroAnkuendigungenLaden(wurzel)
   const offen = offeneOhneTag(vorschlaege, saetze).map((v) => `${v.titel} (${v.quelle})`)
   const klasse = vorschlaege.filter(istOhneTagFall).length
-  const wartend = saetze.verworfen.filter((s) => wartetAufKatalog(s.verworfen)).length
+  const wartend = saetze.verworfen.filter((s) => wartetAufKatalog(s.verworfen))
   return {
     offen,
-    zeile: `${vorschlaege.length} Vorschläge, ${klasse} deutsch ohne Tag (Disc/Ankündigung); Datei: ${saetze.eintraege.length} Einträge, ${saetze.verworfen.length} verworfen (${wartend} davon warten auf den Katalog); ${offen.length} offen`,
+    ohneZitat: wartend.filter((s) => !s.zitat).map((s) => `${s.titel} (${s.quelle})`),
+    zeile: `${vorschlaege.length} Vorschläge, ${klasse} deutsch ohne Tag (Disc/Ankündigung); Datei: ${saetze.eintraege.length} Einträge, ${saetze.verworfen.length} verworfen (${wartend.length} davon warten auf den Katalog); ${offen.length} offen`,
   }
 }
 
@@ -55,6 +56,7 @@ const echt = pruefeEchtenStand(process.cwd())
 if (echt.zeile) console.log(`  ${echt.zeile}`)
 pruefe(`Die echte Datei steht und die Vorschläge sind gelesen${echt.fehler ? ` (${echt.fehler})` : ''}`, !echt.fehler)
 pruefe('Jeder echte Vorschlag der Klasse hat einen Satz (Eintrag oder Verwurf mit Grund)', echt.offen.length === 0, echt.offen)
+pruefe('Jeder wartende Verwurf trägt sein Zitat (Neubewertung nach den 90 Tagen des Vorschlagsbestands)', echt.ohneZitat.length === 0, echt.ohneZitat)
 
 const disc = v({})
 pruefe('Fixture: Disc ohne Tag ohne Satz ist offen', offeneOhneTag([disc], leer).length === 1)

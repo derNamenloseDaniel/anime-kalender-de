@@ -63,6 +63,29 @@ export function urteileOhneTag(v: Vorschlag, katalog: Katalog, frueher: readonly
   return { anilistId: t.id, anbieter, ...(zeitraum ? { zeitraum } : {}), zitat: v.zitat }
 }
 
+/**
+ * Ein wartender Verwurf als Vorschlag, sobald der echte Vorschlag nach `AUFBEWAHREN_TAGE` aus dem Anime2You-Bestand fiel: Titel, Zitat und Weg stehen am
+ * Verwurf, der Tag der Quelle ist `stand`. Art und Sprache gehören zur Klasse (`urteileOhneTag` fragt sie nicht).
+ */
+const ausVerwurf = (s: SynchroVerwurf): Vorschlag => ({
+  titel: s.titel,
+  quelle: s.quelle,
+  zitat: s.zitat ?? '',
+  anbieter: s.anbieter ?? null,
+  plattform: s.plattform ?? null,
+  art: 'ankuendigung',
+  sprache: 'deutsch',
+  datum: null,
+  veroeffentlicht: s.stand,
+})
+
+/** Zitat und Weg am wartenden Verwurf, damit `ausVerwurf` ihn auch ohne den Vorschlag neu bewerten kann. */
+const mitEingaben = (v: Vorschlag): Pick<SynchroVerwurf, 'zitat' | 'anbieter' | 'plattform'> => ({
+  zitat: v.zitat,
+  ...(v.anbieter ? { anbieter: v.anbieter } : {}),
+  ...(v.plattform ? { plattform: v.plattform } : {}),
+})
+
 export interface OhneTagErgebnis {
   neu: SynchroEintrag[]
   verworfen: SynchroVerwurf[]
@@ -70,7 +93,8 @@ export interface OhneTagErgebnis {
 
 /**
  * Hängt jeden noch nicht geführten Vorschlag der Klasse an die Datei unter `wurzel` an (Schlüssel Artikel + Titel, auch innerhalb des Laufs nur einmal).
- * Ein Verwurf, der auf den Katalog wartet (`wartetAufKatalog`), wird neu bewertet; nur ein Eintrag wird angehängt und ersetzt ihn.
+ * Ein Verwurf, der auf den Katalog wartet (`wartetAufKatalog`), wird neu bewertet, auch wenn sein Vorschlag schon aus dem Bestand fiel (`ausVerwurf`);
+ * nur ein Eintrag wird angehängt und ersetzt ihn.
  * Danach liest der Lader die Datei; bricht er ab, kommt der alte Stand zurück und der Fehler geht weiter.
  */
 export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel: string; katalog: Katalog }): OhneTagErgebnis {
@@ -80,13 +104,14 @@ export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel
   const wartend = new Set(vorher.verworfen.filter((s) => wartetAufKatalog(s.verworfen)).map(vorschlagSchluessel))
   const bekannt = new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel).filter((k) => !wartend.has(k)))
   const erg: OhneTagErgebnis = { neu: [], verworfen: [] }
-  for (const v of o.vorschlaege.filter(istOhneTagFall)) {
+  const ausDatei = vorher.verworfen.filter((s) => wartend.has(vorschlagSchluessel(s)) && s.zitat).map(ausVerwurf)
+  for (const v of [...o.vorschlaege.filter(istOhneTagFall), ...ausDatei]) {
     if (bekannt.has(vorschlagSchluessel(v))) continue
     bekannt.add(vorschlagSchluessel(v))
     const kopf = { titel: v.titel, quelle: v.quelle, stand: v.veroeffentlicht.slice(0, 10) }
     const urteil = urteileOhneTag(v, o.katalog, [...vorher.eintraege, ...erg.neu])
     if (!('verworfen' in urteil)) erg.neu.push({ ...kopf, ...urteil })
-    else if (!wartend.has(vorschlagSchluessel(v))) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })
+    else if (!wartend.has(vorschlagSchluessel(v))) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen, ...(wartetAufKatalog(urteil.verworfen) ? mitEingaben(v) : {}) })
   }
   const saetze = [...erg.neu, ...erg.verworfen]
   if (!saetze.length) return erg

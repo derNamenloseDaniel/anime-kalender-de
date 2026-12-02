@@ -242,6 +242,31 @@ try {
   pruefe('Lader: zweiter wartender Verwurf bricht ab', wirft(lade(SATZ('Titel nicht im Katalog') + SATZ('Titel nicht im Katalog')), /doppelt/))
   pruefe('Lader: wartender Verwurf nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ('Titel nicht im Katalog')), /doppelt/))
   pruefe('Lader: Eintrag nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ()), /doppelt/))
+  pruefe('Lader: unbekannte Plattform am Verwurf bricht ab', wirft(lade(`${SATZ('Titel nicht im Katalog')}  plattform: yutube\n`), /plattform „yutube“ unbekannt/))
+  pruefe('Lader: bekannte Plattform am Verwurf geht durch', lade(`${SATZ('Titel nicht im Katalog')}  plattform: youtube\n`)().verworfen[0]?.plattform === 'youtube')
+  /* Der Vorschlag fällt nach 90 Tagen aus dem Anime2You-Bestand: der wartende Verwurf trägt Zitat und Weg selbst. */
+  writeFileSync(spaetPfad, '')
+  lauf(katalog)
+  const gespeichert = synchroAnkuendigungenLaden(spaet).verworfen.map((s) => [s.titel, s.zitat ?? null, s.anbieter ?? null])
+  const sollGespeichert = [['Später 900030', fehlt.zitat, 'KSM'], ['Deutsch 900013', null, null], ['Doppelt', doppelt.zitat, 'KSM']]
+  pruefe('Wartende Verwürfe tragen Zitat und Anbieter, der endgültige nicht', JSON.stringify(gespeichert) === JSON.stringify(sollGespeichert), gespeichert)
+  const ohneVorschlag = gibSynchroAnkuendigungenAb({ vorschlaege: [], wurzel: spaet, katalog: spaeter })
+  const sollNeu = [[900030, 'KSM', '2026-08-02', fehlt.zitat], [900015, 'KSM', '2026-08-02', doppelt.zitat]]
+  const istNeu = ohneVorschlag.neu.map((e) => [e.anilistId, e.anbieter, e.stand, e.zitat])
+  pruefe('Ohne Vorschlag, Titel jetzt im Katalog: Einträge aus den wartenden Verwürfen (Zitat, Anbieter, Tag der Quelle)', JSON.stringify(istNeu) === JSON.stringify(sollNeu) && !ohneVorschlag.verworfen.length, ohneVorschlag)
+  const ausDatei = (zeilen: string) => {
+    writeFileSync(spaetPfad, zeilen)
+    return gibSynchroAnkuendigungenAb({ vorschlaege: [], wurzel: spaet, katalog })
+  }
+  const ZWILLING = `- titel: Zwilling\n  quelle: https://a.example/2\n  stand: "2026-08-02"\n  verworfen: Titel mehrdeutig (900017, 900018, 900019)\n  zitat: "${ZITAT}"\n  anbieter: KSM\n`
+  const mitPlattform = ausDatei(`${ZWILLING}  plattform: crunchyroll\n`)
+  pruefe('Ohne Vorschlag: die Plattform am Verwurf entscheidet den Namensgleichen (900018)', mitPlattform.neu.map((e) => e.anilistId).join() === '900018', mitPlattform)
+  const ohnePlattform = ausDatei(ZWILLING)
+  pruefe('… ohne Plattform bleibt er mehrdeutig, die Datei unverändert', !ohnePlattform.neu.length && readFileSync(spaetPfad, 'utf8') === ZWILLING, ohnePlattform)
+  const ohneZitat = ausDatei(`${ZWILLING.replace(/ {2}zitat: .*\n/, '')}  plattform: crunchyroll\n`)
+  pruefe('Ohne Vorschlag und ohne Zitat am Verwurf: kein Eintrag', !ohneZitat.neu.length, ohneZitat)
+  const endgueltig = ausDatei(`${ZWILLING.replace(/verworfen: .*/, 'verworfen: Zitat nennt keine deutsche Synchro')}  plattform: crunchyroll\n`)
+  pruefe('Ohne Vorschlag: ein endgültiger Verwurf mit Zitat bleibt endgültig', !endgueltig.neu.length, endgueltig)
 } finally {
   rmSync(spaet, { recursive: true, force: true })
 }
@@ -282,8 +307,11 @@ const keineVorschlaege = waechterLauf(VERWURF, [])
 pruefe('Wächter: keine Vorschläge gelesen → Exit 1 (blind)', keineVorschlaege.status === 1 && keineVorschlaege.aus.includes('keine Vorschläge gelesen'), keineVorschlaege)
 const gefuehrt = waechterLauf(VERWURF, [v(), andere])
 pruefe('Wächter: Vorschlag mit Verwurf geführt → Exit 0, Zeile mit Zahlen', gefuehrt.status === 0 && gefuehrt.aus.includes('2 Vorschläge, 1 deutsch ohne Tag (Disc/Ankündigung); Datei: 0 Einträge, 1 verworfen (0 davon warten auf den Katalog); 0 offen'), gefuehrt)
-const wartet = waechterLauf(VERWURF.replace('verworfen: Grund', 'verworfen: Titel nicht im Katalog'), [v(), andere])
+const WARTEND = VERWURF.replace('verworfen: Grund', 'verworfen: Titel nicht im Katalog')
+const wartet = waechterLauf(`${WARTEND}  zitat: z\n`, [v(), andere])
 pruefe('Wächter: wartender Verwurf zählt als geführt und steht in der Zeile', wartet.status === 0 && wartet.aus.includes('Datei: 0 Einträge, 1 verworfen (1 davon warten auf den Katalog); 0 offen'), wartet)
+const wartetOhneZitat = waechterLauf(WARTEND, [v(), andere])
+pruefe('Wächter: wartender Verwurf ohne Zitat → Exit 1, Titel genannt', wartetOhneZitat.status === 1 && wartetOhneZitat.aus.includes('trägt sein Zitat') && wartetOhneZitat.aus.includes('Blüte 900011 (https://www.anime2you.de/news/900100/ksm/)'), wartetOhneZitat)
 
 console.log(verletzt === 0 ? '\nSynchro ohne Tag, Leser: alle Zusicherungen halten.' : `\nSynchro ohne Tag, Leser: ${verletzt} Zusicherung(en) verletzt.`)
 process.exit(verletzt === 0 ? 0 : 1)

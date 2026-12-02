@@ -9,6 +9,8 @@
 # Quelle: „2027“, „1. Halbjahr 2027“), zitat (Wortlaut), quelle (Artikel), stand (Tag der Quelle, JJJJ-MM-TT).
 # Ein Vorschlag aus `data/proposals/anime2you-extraktion.json`, der kein Eintrag wird, steht mit `verworfen: <Grund>`
 # (ohne anilistId) hier, damit der Wächter `pipeline/check-synchro-ohne-tag.ts` ihn als erledigt zählt.
+# Wartet der Verwurf auf den Katalog („Titel nicht im Katalog“, „Titel mehrdeutig“), trägt er zitat, anbieter und plattform:
+# der Leser bewertet ihn damit jeden Lauf neu, auch nachdem der Vorschlag nach 90 Tagen aus dem Bestand fiel.
 # Der Leser `pipeline/lib/synchro-ankuendigung-abgabe.ts` hängt neue Fälle an; von Hand gepflegt wie er.
 
 - anilistId: 179950
@@ -55,6 +57,9 @@
   quelle: https://www.anime2you.de/news/1067575/sparkassen-anime-titelsong-vorgestellt/
   stand: "2026-11-04"
   verworfen: "Titel nicht im Katalog: Werbeserie der Sparkasse, sechs Folgen ab Januar 2027 auf YouTube (Suche 02.12.2026: sparkasse.de/klp/alp/anime.html, gamepro.de)"
+  zitat: "»Der Schatten über Anlegion« entsteht in dem japanischen Studio D’ART Shtajio und soll ab Januar 2027 mit deutscher Synchronisation auf YouTube erscheinen."
+  anbieter: YouTube
+  plattform: youtube
 - titel: One Piece
   quelle: https://www.anime2you.de/news/1074310/prosieben-maxx-one-piece-bald-wieder-in-doppelfolgen/
   stand: "2026-11-21"

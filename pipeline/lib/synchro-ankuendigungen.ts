@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import type { SynchroAnkuendigung } from '../../shared/ankuendigung-typ.ts'
 import { synchroOhneTagGiltBis } from '../../shared/ankuendigung.ts'
+import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 
 export const SYNCHRO_ANKUENDIGUNGEN_DATEI = 'data/synchro-ankuendigungen.yaml'
 
@@ -18,6 +19,10 @@ export interface SynchroVerwurf {
   quelle: string
   stand: string
   verworfen: string
+  /** Nur am wartenden Verwurf: was der Leser zum Neubewerten braucht, wenn der Vorschlag nach 90 Tagen aus dem Bestand fällt. */
+  zitat?: string
+  anbieter?: string
+  plattform?: PlatformId
 }
 
 interface Roh {
@@ -28,11 +33,12 @@ interface Roh {
   anbieter?: unknown
   zeitraum?: unknown
   zitat?: unknown
+  plattform?: unknown
   verworfen?: unknown
 }
 
 /** Ein unbekanntes Feld (Tippfehler „zeitram“) fiele sonst still weg. */
-const FELDER = new Set(['titel', 'quelle', 'stand', 'anilistId', 'anbieter', 'zeitraum', 'zitat', 'verworfen'])
+const FELDER = new Set(['titel', 'quelle', 'stand', 'anilistId', 'anbieter', 'zeitraum', 'zitat', 'plattform', 'verworfen'])
 
 /** Ein Satz je Artikel und Titel: so findet der Wächter den Vorschlag wieder. */
 export const vorschlagSchluessel = (v: { quelle: string; titel: string }): string => `${v.quelle}|${v.titel}`
@@ -44,6 +50,17 @@ export const vorschlagSchluessel = (v: { quelle: string; titel: string }): strin
 export const wartetAufKatalog = (grund: string): boolean => grund.startsWith('Titel nicht im Katalog') || grund.startsWith('Titel mehrdeutig')
 
 const text = (w: unknown): string | undefined => (typeof w === 'string' && w.trim() ? w : undefined)
+
+/** Zitat und Weg eines Verwurfs, soweit angegeben (der Leser schreibt sie an jeden wartenden); eine unbekannte Plattform bricht ab. */
+function eingaben(e: Roh, wo: string): Pick<SynchroVerwurf, 'zitat' | 'anbieter' | 'plattform'> {
+  const plattform = text(e.plattform)
+  if (plattform && !(plattform in PLATFORMS)) throw new Error(`${wo}: plattform „${plattform}“ unbekannt`)
+  return {
+    ...(text(e.zitat) ? { zitat: text(e.zitat) } : {}),
+    ...(text(e.anbieter) ? { anbieter: text(e.anbieter) } : {}),
+    ...(plattform ? { plattform: plattform as PlatformId } : {}),
+  }
+}
 
 function pruefeKopf(e: Roh, wo: string): { titel: string; quelle: string; stand: string } {
   const titel = text(e.titel)
@@ -96,7 +113,7 @@ export function synchroAnkuendigungenLaden(wurzel: string): { eintraege: Synchro
     if (gesehen.has(schluessel) && !ersetzt) throw new Error(`${wo}: Artikel und Titel stehen doppelt`)
     gesehen.add(schluessel)
     if (ersetzt) verworfen.delete(schluessel)
-    if (grund) verworfen.set(schluessel, { ...kopf, verworfen: grund })
+    if (grund) verworfen.set(schluessel, { ...kopf, verworfen: grund, ...eingaben(e, wo) })
     else eintraege.push(alsEintrag(e, kopf, wo))
   }
   return { eintraege, verworfen: [...verworfen.values()] }

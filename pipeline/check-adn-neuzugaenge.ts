@@ -33,7 +33,8 @@ const lade = async (id: number) => {
 const keinePause = async () => {}
 
 console.log('\nWer ist neu:')
-const neu = unbekannteSerien(liste, new Set([1]))
+const JETZT = Date.parse('2026-10-14T06:00:00Z')
+const neu = unbekannteSerien(liste, new Set([1]), {}, JETZT)
 pruefe('Bekannte Serie (Katalog oder Archiv) wird nicht noch einmal gefragt', !neu.some((e) => e.id === 1), neu.map((e) => e.id))
 pruefe('Drei neue Serien', neu.length === 3, neu.map((e) => e.id))
 
@@ -47,7 +48,7 @@ pruefe('Abruffehler: weder Archiv noch Katalog, im nächsten Lauf wieder neu', e
 console.log('\nZweiter Lauf:')
 const katalog: AdnShow[] = katalogMitNeuen([], ergebnis.shows)
 const bekannt = new Set([1, ...katalog.map((s) => s.showId), ...ergebnis.archiv.keys()])
-pruefe('Nur der fehlgeschlagene Film ist noch unbekannt', unbekannteSerien(liste, bekannt).map((e) => e.id).join() === '352')
+pruefe('Nur der fehlgeschlagene Film ist noch unbekannt', unbekannteSerien(liste, bekannt, {}, JETZT).map((e) => e.id).join() === '352')
 const zweimal = katalogMitNeuen(katalog, ergebnis.shows)
 pruefe('Derselbe Eintrag kommt nicht doppelt in den Katalog', zweimal.length === 1)
 const fremd = katalogMitNeuen([{ ...ergebnis.shows[0]!, title: 'Alter Stand' }], ergebnis.shows)

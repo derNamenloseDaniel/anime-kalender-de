@@ -180,7 +180,7 @@ if (process.argv.includes('--bestand')) {
   const a = [
     ...synchroNichtHinterToggle(auslieferung, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: handbelegt, handKeine, heute: todayIso() }),
     ...reihenVerweiseAufgeloest(auslieferung),
-    ...geplantNichtDeutschHeute(releases, titles, ladeGeplantQuelle()),
+    ...geplantNichtDeutschHeute(releases, titles, ladeGeplantQuelle()), // uhr-echt: Bestandsprüfung gegen den heutigen Tag
     ...kanalFehler(titles.values(), releases),
     ...kanalWegeVorhanden(titles),
   ]

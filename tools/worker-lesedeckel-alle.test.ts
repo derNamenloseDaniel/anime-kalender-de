@@ -143,11 +143,11 @@ console.log('Jede Anfrage zählt, gebucht wird gesammelt')
   const spur: Spur = { abfragen: [], extra: extraAusSql }
   const env = umgebung(db, spur)
   ungebuchtFuerTest(0)
-  await mitLesedeckel(anfrage('/status'), env, {}, liesZeilen(BUCHEN_AB - 1))
+  await mitLesedeckel(anfrage('/status'), env, {}, liesZeilen(BUCHEN_AB - 1), FEST)
   pruefe(gelesenHeute(db) === 0 && ungebuchtFuerTest() === BUCHEN_AB - 1, `unter BUCHEN_AB: gesammelt, noch nicht gebucht (${ungebuchtFuerTest()})`)
-  await mitLesedeckel(anfrage('/health'), env, {}, liesZeilen(1))
+  await mitLesedeckel(anfrage('/health'), env, {}, liesZeilen(1), FEST)
   pruefe(gelesenHeute(db) === BUCHEN_AB && ungebuchtFuerTest() === 0, `spätestens nach BUCHEN_AB Zeilen steht alles im Tageszähler (${gelesenHeute(db)}), auch von freien Routen`)
-  await mitLesedeckel(anfrage('/pruefung', { headers: { 'X-Lauf-Token': 't' } }), env, {}, liesZeilen(36_000))
+  await mitLesedeckel(anfrage('/pruefung', { headers: { 'X-Lauf-Token': 't' } }), env, {}, liesZeilen(36_000), FEST)
   pruefe(gelesenHeute(db) === BUCHEN_AB + 36_000, `eine große Anfrage wird sofort gebucht (${gelesenHeute(db)})`)
 }
 {
@@ -155,7 +155,7 @@ console.log('Jede Anfrage zählt, gebucht wird gesammelt')
   const db = neueDatenbank()
   const spur: Spur = { abfragen: [], extra: extraAusSql, langsam: true }
   ungebuchtFuerTest(0)
-  await mitLesedeckel(anfrage('/health'), umgebung(db, spur), {}, liesZeilen(BUCHEN_AB))
+  await mitLesedeckel(anfrage('/health'), umgebung(db, spur), {}, liesZeilen(BUCHEN_AB), FEST)
   pruefe(gelesenHeute(db) === BUCHEN_AB, `die Buchung ist bei der Rückgabe abgeschlossen, nicht im Hintergrund (${gelesenHeute(db)})`)
 }
 {
@@ -198,8 +198,8 @@ console.log('Am Deckel')
   pruefe(spur.abfragen.length === 1 && spur.abfragen[0]!.includes('schreib_tag'), `die Route selbst läuft nicht: nur der Blick in den Zähler (${spur.abfragen.length} Anweisung)`)
   const bau = await eingang(anfrage('/pruefung', { headers: { 'X-Lauf-Token': 't' } }), env)
   pruefe(bau.status === 200 && Array.isArray(((await bau.json()) as { pruefungen?: unknown[] }).pruefungen), 'der Bau (Token) bekommt am Deckel seine Liste')
-  pruefe((await mitLesedeckel(anfrage('/subscribe'), env, {}, liesZeilen(1))).status === 200, 'Besucher-Wege (Newsletter) lesen am Deckel weiter')
-  pruefe((await mitLesedeckel(anfrage('/pruefung?zaehlen=1'), env, {}, async () => new Response('aus dem Cache'))).status === 200, 'eine Antwort aus dem Cache (kein D1-Zugriff) kommt am Deckel weiter')
+  pruefe((await mitLesedeckel(anfrage('/subscribe'), env, {}, liesZeilen(1), FEST)).status === 200, 'Besucher-Wege (Newsletter) lesen am Deckel weiter')
+  pruefe((await mitLesedeckel(anfrage('/pruefung?zaehlen=1'), env, {}, async () => new Response('aus dem Cache'), FEST)).status === 200, 'eine Antwort aus dem Cache (kein D1-Zugriff) kommt am Deckel weiter')
   const gefangen = await mitLesedeckel(anfrage('/pruefung?zaehlen=1'), env, {}, async (e) => {
     try {
       await e.DB.prepare('SELECT 1').all()
@@ -207,14 +207,14 @@ console.log('Am Deckel')
     } catch {
       return new Response('{}', { status: 500 })
     }
-  })
+  }, FEST)
   pruefe(gefangen.status === 429, `fängt die Route den Fehler selbst, bleibt es die 429 (${gefangen.status})`)
   spur.abfragen.length = 0
   setzeHeute(db, 0)
   await mitLesedeckel(anfrage('/pruefung?zaehlen=1'), env, {}, async (e) => {
     for (let i = 0; i < 3; i++) await e.DB.prepare('SELECT 1').all()
     return new Response('{}')
-  })
+  }, FEST)
   const blicke = spur.abfragen.filter((s) => s.includes('FROM schreib_tag')).length
   pruefe(blicke === 1, `der Zähler wird je Anfrage einmal gelesen, nicht je Anweisung (${blicke})`)
 }
@@ -227,7 +227,7 @@ console.log('Die Statusanzeige bleibt am Deckel erreichbar und zählt weiter')
   setzeHeute(db, DECKEL_LESEN)
   for (const pfad of ['/lauf', '/verlauf', '/status']) {
     const vorher = ungebuchtFuerTest()
-    const r = await mitLesedeckel(anfrage(pfad), env, {}, liesZeilen(11))
+    const r = await mitLesedeckel(anfrage(pfad), env, {}, liesZeilen(11), FEST)
     pruefe(r.status === 200 && ungebuchtFuerTest() === vorher + 11, `${pfad} am Deckel: 200, ${ungebuchtFuerTest() - vorher} Zeilen gezählt`)
   }
 }

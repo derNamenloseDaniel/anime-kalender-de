@@ -240,13 +240,13 @@ async function andereRouten() {
   protokoll.length = 0
   const anders = await mitAuffangnetz('/prefs', {}, async () => {
     throw ANDERER()
-  })
+  }, new Date('2026-10-14T12:00:00Z'))
   pruefe(anders.status === 500 && anders.headers.get('Retry-After') === null, `Auffangnetz: anderer Fehler 500 (${anders.status})`)
   pruefe(protokoll.some((z) => z.startsWith('[fetch] Fehler')) && !protokoll.some((z) => z.includes('d1_export')), 'Auffangnetz: anderer Fehler als Fehler geloggt')
   protokoll.length = 0
   const netz = await mitAuffangnetz('/prefs', {}, async () => {
     throw EXPORT()
-  })
+  }, new Date('2026-10-14T12:00:00Z'))
   pruefe(!protokoll.some((z) => z.startsWith('[fetch] Fehler')), 'Auffangnetz: Export ist kein Fehler im Log')
   pruefe(netz.status === 503 && ((await netz.json()) as { error: string }).error === EXPORT_PAUSE_TEXT, 'Auffangnetz: 503 mit Export-Text')
   pruefe(protokoll.some((z) => z.includes('d1_export_abgewiesen') && z.includes('/prefs')), 'Auffangnetz: zählbare Logzeile mit Pfad')

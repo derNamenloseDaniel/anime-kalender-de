@@ -32,13 +32,14 @@ assert.equal(verstoesse('Kalender', { ...k, seo: undefined }, g).length, 1, 'nic
 assert.equal(verstoesse('Kalender', k, { ...g, tbt: undefined }).length, 1, 'Grenze fehlt: rot')
 assert.equal(verstoesse('Kalender', k, undefined).length, 1, 'Seite ohne Grenzen: rot')
 
+const JETZT_FEST = new Date('2026-11-24T18:00:00Z')
 const alt = { pr: { Kalender: g } }
-assert.deepEqual(gelockert(alt, alt), [], 'unverändert: keine Lockerung')
-assert.deepEqual(gelockert({ pr: { Kalender: { ...g, performance: 96, lcp: 900 } } }, alt), [], 'strenger: erlaubt')
-assert.deepEqual(gelockert({ pr: { Kalender: { ...g, performance: 94 } } }, alt), ['pr/Kalender/performance: 95 → 94'], 'Kategorie gesenkt: rot')
-assert.deepEqual(gelockert({ pr: { Kalender: { ...g, bytes: 200001 } } }, alt), ['pr/Kalender/bytes: 200000 → 200001'], 'Byte-Grenze angehoben: rot')
-assert.equal(gelockert({ pr: {} }, alt).length, 8, 'Seite entfernt: jede Grenze zählt')
-assert.deepEqual(gelockert(alt, null), [], 'ohne Basis (Datei neu): keine Prüfung')
+assert.deepEqual(gelockert(alt, alt, [], JETZT_FEST), [], 'unverändert: keine Lockerung')
+assert.deepEqual(gelockert({ pr: { Kalender: { ...g, performance: 96, lcp: 900 } } }, alt, [], JETZT_FEST), [], 'strenger: erlaubt')
+assert.deepEqual(gelockert({ pr: { Kalender: { ...g, performance: 94 } } }, alt, [], JETZT_FEST), ['pr/Kalender/performance: 95 → 94'], 'Kategorie gesenkt: rot')
+assert.deepEqual(gelockert({ pr: { Kalender: { ...g, bytes: 200001 } } }, alt, [], JETZT_FEST), ['pr/Kalender/bytes: 200000 → 200001'], 'Byte-Grenze angehoben: rot')
+assert.equal(gelockert({ pr: {} }, alt, [], JETZT_FEST).length, 8, 'Seite entfernt: jede Grenze zählt')
+assert.deepEqual(gelockert(alt, null, [], JETZT_FEST), [], 'ohne Basis (Datei neu): keine Prüfung')
 
 assert.match(tabelle({ Kalender: k }, { Kalender: g }), /\| Kalender \| 923 \(≤ 1000\) .* 194 KB \(≤ 195 KB\)/, 'Tabelle mit Grenze je Zelle')
 
@@ -70,13 +71,13 @@ for (const [profil, seiten] of Object.entries(GRENZEN)) {
 }
 // Ratsche je Band: Obergrenze höher / Untergrenze tiefer ist eine Lockerung, auch bei den Bandschlüsseln.
 const altBand = { pr: { Datenbank: { tbt: 540, 'tbt-langsam': 1320, performance: 59, 'performance-langsam': 48 } } }
-assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-langsam': 1330 } } }, altBand), ['pr/Datenbank/tbt-langsam: 1320 → 1330'], 'Bandgrenze TBT angehoben: rot')
-assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'performance-langsam': 47 } } }, altBand), ['pr/Datenbank/performance-langsam: 48 → 47'], 'Bandgrenze Performance gesenkt: rot')
-assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-langsam': 1200, 'performance-langsam': 50 } } }, altBand), [], 'Bandgrenzen strenger: erlaubt')
+assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-langsam': 1330 } } }, altBand, [], JETZT_FEST), ['pr/Datenbank/tbt-langsam: 1320 → 1330'], 'Bandgrenze TBT angehoben: rot')
+assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'performance-langsam': 47 } } }, altBand, [], JETZT_FEST), ['pr/Datenbank/performance-langsam: 48 → 47'], 'Bandgrenze Performance gesenkt: rot')
+assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-langsam': 1200, 'performance-langsam': 50 } } }, altBand, [], JETZT_FEST), [], 'Bandgrenzen strenger: erlaubt')
 // Ausnahmeweg (24.11.2026): eine Lockerung kommt nur durch, wenn genau dieser Schritt in LOCKERUNGEN steht.
 const schritt = { profil: 'pr', seite: 'Datenbank', grenze: 'tbt-langsam', von: 1320, auf: 1420, datum: '2026-11-24', grund: 'Test' }
 const locker = { pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-langsam': 1420 } } }
-assert.deepEqual(gelockert(locker, altBand), ['pr/Datenbank/tbt-langsam: 1320 → 1420'], 'ohne Eintrag: rot (Stand main)')
+assert.deepEqual(gelockert(locker, altBand, [], JETZT_FEST), ['pr/Datenbank/tbt-langsam: 1320 → 1420'], 'ohne Eintrag: rot (Stand main)')
 const heute = new Date('2026-11-24T18:00:00Z')
 assert.deepEqual(gelockert(locker, altBand, [schritt], heute), [], 'genau dieser Schritt eingetragen: erlaubt')
 assert.deepEqual(gelockert(locker, altBand, [schritt], new Date('2026-12-08T00:00:00Z')), [], 'Eintrag 14 Tage alt: noch erlaubt')
@@ -88,7 +89,7 @@ assert.deepEqual(gelockert({ pr: { Datenbank: { ...altBand.pr.Datenbank, 'tbt-la
 assert.deepEqual(gelockert({ pr: { Datenbank: { tbt: 540, performance: 59, 'performance-langsam': 48 } } }, altBand, [schritt], heute), ['pr/Datenbank/tbt-langsam: entfernt (main 1320)'], 'entfernte Grenze: rot trotz Eintrag')
 const main2111 = { pr: { Titel: { tbt: 760, 'tbt-mittel': 1100, 'tbt-langsam': 1610 } }, live: { Kalender: { tbt: 100 } } }
 assert.deepEqual(gelockert(GRENZEN, main2111, LOCKERUNGEN, heute), [], 'Lockerung vom 24.11.2026 steht in LOCKERUNGEN (pr und live)')
-assert.equal(gelockert(GRENZEN, main2111).length, 4, 'dieselbe Lockerung ohne LOCKERUNGEN: rot')
+assert.equal(gelockert(GRENZEN, main2111, [], JETZT_FEST).length, 4, 'dieselbe Lockerung ohne LOCKERUNGEN: rot')
 // Alarm 24.11.2026 (Nachlauf 45424597997): Titel TBT 1102 bei benchmark 2754 ist im Band mittel jetzt grün.
 assert.deepEqual(verstoesse('Titel', { ...db, lcp: 14000, bytes: 3459355, tbt: 1102, performance: 50, benchmark: 2754 }, GRENZEN.pr.Titel), [], 'Nachlauf 45424597997: grün')
 assert.match(tabelle({ Datenbank: { ...db, tbt: 1047, performance: 53, benchmark: 2483 } }, { Datenbank: dbGrenze }), /1047 \(≤ 1420\).* 53 \(≥ 48\).* 2483 \|$/m, 'Tabelle zeigt die Grenze des Bands und den benchmark')

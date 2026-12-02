@@ -328,7 +328,7 @@ pruefe(RIEGEL_LESEN_JE_ANFRAGE > 1_200 && RIEGEL_LESEN_JE_ANFRAGE < 50_000, `Rie
       await k.env.DB.prepare('SELECT 1').all()
       await k.env.DB.batch([k.env.DB.prepare(LANG).bind(1)])
       return antwort({ ok: true })
-    }),
+    }, FEST),
   )
   const zeile = protokoll.find((p) => p.includes('RIEGEL JE ANFRAGE')) ?? ''
   pruefe(zeile.endsWith(`in: ${LANG.slice(0, 120)}`), `batch: die teuerste Anweisung mit ihren ersten 120 Zeichen (${zeile.length} Zeichen)`)

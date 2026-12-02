@@ -37,20 +37,20 @@ async function netz() {
   const frueh = await mitAuffangnetz('/prefs', CORS, werfe(D1_LIMIT), mitternacht(0, 0, 0))
   pruefe(frueh.headers.get('Retry-After') === '86400', 'Retry-After: gleich nach Mitternacht ein ganzer Tag, nie 0')
 
-  const normal = await mitAuffangnetz('/prefs', CORS, werfe(new Error('kaputt')))
+  const normal = await mitAuffangnetz('/prefs', CORS, werfe(new Error('kaputt')), mitternacht(12, 0, 0))
   pruefe(normal.status === 500, 'anderer Fehler bleibt 500')
   pruefe(normal.headers.get('Retry-After') === null, 'anderer Fehler: kein Retry-After')
   pruefe(normal.headers.get('Access-Control-Allow-Origin') === CORS['Access-Control-Allow-Origin'], 'anderer Fehler: trotzdem CORS')
   pruefe(Boolean(((await normal.json()) as { error: string }).error), 'anderer Fehler: JSON mit error')
 
   for (const pfad of OFFENE_PFADE_ERWARTET) {
-    const offen = await mitAuffangnetz(pfad, CORS, werfe(new Error('kaputt')))
+    const offen = await mitAuffangnetz(pfad, CORS, werfe(new Error('kaputt')), mitternacht(12, 0, 0))
     pruefe(offen.status === 500 && offen.headers.get('Access-Control-Allow-Origin') === '*', `offener Pfad (${pfad}): 500 mit CORS *`)
     const offenLimit = await mitAuffangnetz(pfad, CORS, werfe(D1_LIMIT), mitternacht(23, 59, 30))
     pruefe(offenLimit.status === 503 && offenLimit.headers.get('Access-Control-Allow-Origin') === '*', `offener Pfad (${pfad}): Tageslimit 503 mit CORS *`)
   }
 
-  const ok = await mitAuffangnetz('/prefs', CORS, async () => new Response('x', { status: 201 }))
+  const ok = await mitAuffangnetz('/prefs', CORS, async () => new Response('x', { status: 201 }), mitternacht(12, 0, 0))
   pruefe(ok.status === 201 && (await ok.text()) === 'x', 'Erfolg wird unverändert durchgereicht')
 }
 

@@ -9,6 +9,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { rtlplusFolgentitel, type RtlplusEintrag } from '../bau/folgentitel-rtlplus.ts'
 import { bewerteLuecken, leereImDeutschen, summe, type FolgenDatei, type OffenListe } from './folgentitel-luecke.ts'
+import { istFolgenDatei } from './folgen-dateiname.ts'
 
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(pfad, 'utf8')) as T
 const kennungen = (liste: string[]): string => `${liste.slice(0, 10).join(', ')}${liste.length > 10 ? ', …' : ''}`
@@ -31,7 +32,7 @@ export function pruefeLuecken(wurzel: string): number {
   const soll = lies<OffenListe>(listePfad)
   const rtl = lies<{ titel?: Record<string, RtlplusEintrag> }>(join(wurzel, 'data', 'rtlplus-folgen.json')).titel ?? {}
   const ordner = join(wurzel, 'public', 'data', 'folgen')
-  const dateien = readdirSync(ordner).filter((f) => /^\d+\.json$/.test(f))
+  const dateien = readdirSync(ordner).filter(istFolgenDatei)
   if (dateien.length < 1000) {
     console.error(`FEHLER: nur ${dateien.length} Folgenlisten gelesen — die Lückenprüfung misst nichts`)
     return 1

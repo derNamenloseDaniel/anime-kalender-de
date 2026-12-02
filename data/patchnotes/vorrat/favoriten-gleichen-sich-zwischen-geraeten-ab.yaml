@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Favoriten gleichen sich zwischen Handy und PC ab
-untertitel: Für Geräte, die über den Newsletter-Link verbunden sind
-wartetAuf: "Ein Gerätepaar messen (Handy und PC über den Newsletter-Link verbunden, Titel am einen Gerät merken, am anderen erscheint er). Live-Bundle enthält favoritenAbgleichBasis (gemessen 02.12.2026, assets/index-BYsSnEgx.js). Nicht löschen: gemerkte-titel-kommen-zurueck sagt etwas anderes (Fix verschwundener Favoriten), den Abgleich kündigt kein veröffentlichter Eintrag an."
-seit: '2026-12-02'

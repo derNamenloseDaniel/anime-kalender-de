@@ -130,7 +130,7 @@ Blätter: T mutation (vor der Probe), T mutation-liste (beim Schreiben und Auswe
 
 Blätter: B pr-ablauf (vor dem ersten Push und dem PR-Text), B patchnotes (bei sichtbarer Änderung), B pr-kette (nach dem Push), B runden (nach dem Prüferurteil, vor dem Bericht).
 
-- **Vor dem ersten Push:** `git fetch`, Basis einmergen (Konflikte gezielt, `--diff-filter=U` leer), Tests danach; `git diff origin/main...HEAD` auf fremde Zeilen, leer → „überholt“. Merge erst committen, dann pushen.
+- **Vor dem ersten Push:** `git fetch`, Basis einmergen (im Sammelzug `origin/zug`, sonst `origin/main`; Konflikte gezielt, `--diff-filter=U` leer), Tests danach; `git diff <Basis>...HEAD` auf fremde Zeilen, leer → „überholt“. Merge erst committen, dann pushen.
 - Nach der Abnahme kein weiterer Commit (Lehre 254).
 - **PR-Beschreibung** vollständig vor dem ersten Push und nach der letzten Messung, danach nie ändern; Nachträge als `gh pr comment` mit `## Nachtrag`. Erst `node tools/pr-vorpruefung.mjs` grün, dann `bash tools/pr-einreichen.sh`. Großer PR: `node tools/pr-diff-bauen.mjs` (Lehre 177). Jede Datei namentlich, Negativtest je Verhaltensänderung, Stapel-PR „erst nach #N“, Zeile „Schätzung vs. Ist“.
 - **Patch Notes:** sichtbare Änderung (alles unter `web/src/`, `shared/`, `data/curated/`) → `data/patchnotes/<slug>.yaml` (Nutzen ≤ 8 Wörter, Untertitel ≤ 10, Titel wie in `titles.json`); sonst „Patch Notes: keine – <Grund>“.

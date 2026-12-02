@@ -22,7 +22,8 @@
  *
  * Aufruf: npm run check:cr-zuordnung
  */
-import { beurteile, beurteileNachFolgennummern, beurteileBlockketten, type CrSerie, type CrDubData, beurteileJeBlock, beurteileTeilblock } from './lib/crunchyroll-dub.ts'
+import { beurteile, beurteileNachFolgennummern, beurteileBlockketten, type CrSerie, type CrDubData, beurteileTeilblock } from './lib/crunchyroll-dub.ts'
+import { beurteileJeBlock } from './lib/crunchyroll-dub-je-block.ts'
 import { ordneCrSerienZu } from './bau/09-4-1-serien.ts'
 import { ergaenzeWegeAusTmdbUndMotn } from './bau/13-3-1-tmdb-wege.ts'
 import { crStaffeln, entferneFremdeNachStaffeln, kennungAusAdresse } from './bau/cr-serie-geteilt.ts'

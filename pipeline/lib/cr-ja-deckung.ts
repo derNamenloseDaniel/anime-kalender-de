@@ -3,13 +3,13 @@ import { crunchyrollSeriesId, type CrunchyrollEntry } from './crunchyroll.ts'
 import {
   beurteile,
   beurteileBlockketten,
-  beurteileJeBlock,
   beurteileNachFolgennummern,
   beurteileTeilblock,
   kapitelImBlock,
   type CrDubData,
   type CrSerie,
 } from './crunchyroll-dub.ts'
+import { beurteileJeBlock } from './crunchyroll-dub-je-block.ts'
 
 /** Serie mit einem Block ohne eine deutsche Folge: Ein Ja für die ganze Adresse kann dort an der falschen Staffel hängen. */
 function hatNullBlock(serie: CrSerie): boolean {

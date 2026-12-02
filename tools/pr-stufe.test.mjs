@@ -60,6 +60,8 @@ fall('Blockkommentar → 0', [d('web/src/App.tsx', ['/*', ' * Warum', ' */'])], 
 fall('.claude-Markdown → nicht 0', [d('.claude/rules/x.md')], (s) => s >= 1)
 fall('.claude: Skill-Markdown → 1', [d('.claude/skills/x/SKILL.md', zeilen(40))], 1)
 fall('.claude: Regel-Markdown → 1', [d('.claude/rules/10-x.md')], 1)
+fall('.claude/baum: Blatt-Markdown → 1', [d('.claude/baum/bauen/x.md')], 1)
+fall('.claude/baum: Karte (.json) → 1', [d('.claude/baum/karte.json')], 1)
 fall('.claude: Hook (.js) → 1', [d('.claude/hooks/a.js')], 1)
 fall('.claude: andere Mod (.ts) → 1', [d('.claude/mods/andere/hooks/prios.ts')], 1)
 fall('.claude: Mod arbeitsliste (.ts) → 0 (Schnellweg)', [d('.claude/mods/arbeitsliste/hooks/prios.ts')], 0)

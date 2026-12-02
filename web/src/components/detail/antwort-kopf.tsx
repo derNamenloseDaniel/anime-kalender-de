@@ -401,6 +401,14 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   gedaempft = !antwort.hatSynchro
   zaehl = ''
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
+  /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
+  const ohneTag = antwort.hatSynchro || title.westlich || title.ankuendigung ? undefined : title.synchroAnkuendigung
+  if (ohneTag) {
+    haupt = T('antwort.synchroAngekuendigt')
+    neben = synchroOhneTagZeile(ohneTag)
+    nebenTitel = ohneTagQuelle(ohneTag, T)
+    gedaempft = false
+  }
   /*
     **Hier stand dreimal, was oben schon steht.** „2022 erschienen · ab 12 Altersfreigabe · 8-bit Studio" — und in der
     Unterzeile am Cover, drei Zentimeter darüber: „Film · JP 2022 · 8-bit".

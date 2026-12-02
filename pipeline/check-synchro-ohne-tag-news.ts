@@ -96,6 +96,24 @@ const westlich = titel({ synchroAnkuendigung: ANK, westlich: true })
 pruefe('Westliche Animation: keine Ankündigung (Titelregel) und keine Zeile', !titelSynchroAngekuendigt(westlich as never) && !kasten(westlich).text.includes('KSM · 2027'))
 pruefe('Titelregel: Ankündigung ohne Tag zählt als angekündigt', titelSynchroAngekuendigt({ synchroAnkuendigung: ANK }))
 
+/* Film ohne Synchro (Girls & Panzer das Finale 5, 202390): vorher „Noch keine deutsche Fassung“ neben der News-Meldung. */
+const film = (extra: object = {}): Title => titel({ format: 'MOVIE', episodes: 1, ...extra })
+const artVon = (t: Title): string => berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!.art
+const filmKopf = (t: Title) =>
+  antwortKopf({ antwort: berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!, T: translate as never, relativImSatz: (d: string) => d, betont: (x: string) => x, ohneSprachbeleg: undefined, releases: [], folgenZahl: undefined, deSeitNeben: '', title: t })
+const filmMit = film({ synchroAnkuendigung: ANK })
+const filmMitKasten = kasten(filmMit)
+pruefe('Film: Antwortart „film“', artVon(filmMit) === 'film', artVon(filmMit))
+pruefe('Film: „Deutsche Synchro angekündigt“ und „KSM · 2027“ statt „Noch keine deutsche Fassung“', filmMitKasten.text.includes('Deutsche Synchro angekündigt') && filmMitKasten.text.includes('KSM · 2027') && !filmMitKasten.text.includes('Noch keine deutsche Fassung'), filmMitKasten.text)
+pruefe('Film: Quelle und Stand am Zusatz, nicht gedämpft', String(filmKopf(filmMit).nebenTitel).includes('anime2you.de') && !filmKopf(filmMit).gedaempft, [filmKopf(filmMit).nebenTitel, filmKopf(filmMit).gedaempft])
+const filmOhne = kasten(film())
+pruefe('Film ohne Ankündigung: „Noch keine deutsche Fassung“, keine Zeile', filmOhne.text.includes('Noch keine deutsche Fassung') && !filmOhne.text.includes('KSM'), filmOhne.text)
+pruefe('Film, westlich: keine Zeile', !kasten(film({ synchroAnkuendigung: ANK, westlich: true })).text.includes('KSM · 2027'))
+const filmDeutsch = film({ synchroAnkuendigung: ANK, streams: [{ platform: 'netflix', url: 'https://www.netflix.com/de/title/900202', dub: true }] })
+pruefe('Film mit deutscher Fassung: die Ankündigung ersetzt nichts', artVon(filmDeutsch) === 'film' && !kasten(filmDeutsch).text.includes('KSM · 2027') && !kasten(filmDeutsch).text.includes('angekündigt'), kasten(filmDeutsch).text)
+const filmSimulcast = film({ synchroAnkuendigung: ANK, ankuendigung: { platform: 'crunchyroll', omuAb: '2026-12-20', synchro: 'angekuendigt', stand: '2026-11-01', quelle: QUELLE } })
+pruefe('Film mit Plattform-Ankündigung: keine Zeile ohne Tag', artVon(filmSimulcast) === 'film' && !kasten(filmSimulcast).text.includes('KSM · 2027'), kasten(filmSimulcast).text)
+
 /* Durch den echten Aufrufer: Bau (`mitAnkuendigung`) und News (`baueNews`) lesen die Datei aus dem Arbeitsordner. */
 console.log('\nBau und News aus der Datei:')
 const ordner = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-news-'))

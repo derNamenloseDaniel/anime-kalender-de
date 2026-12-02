@@ -2219,6 +2219,31 @@
         "stichprobe": 0,
         "rest": 8
       }
+    },
+    {
+      "am": "2026-12-02",
+      "artikel": 1,
+      "ohneAntwort": 0,
+      "schattenFehler": 0,
+      "gleich": 0,
+      "nurRegel": 0,
+      "nurClaude": 1,
+      "ms": 1.9892849999999953,
+      "faelle": [
+        {
+          "artikelId": "1080122",
+          "seite": "nurClaude",
+          "titel": "THE ONE PIECE",
+          "plattform": "netflix"
+        }
+      ],
+      "router": {
+        "scharf": false,
+        "artikel": 1,
+        "erspart": 0,
+        "stichprobe": 0,
+        "rest": 1
+      }
     }
   ]
 }

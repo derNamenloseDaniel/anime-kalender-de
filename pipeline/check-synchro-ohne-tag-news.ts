@@ -11,8 +11,9 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import type { NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
-import { synchroOhneTagGilt, synchroOhneTagGiltBis, synchroOhneTagWas, synchroOhneTagZeile, titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
+import { ankuendigungOhneTermin, synchroOhneTagGilt, synchroOhneTagGiltBis, synchroOhneTagWas, synchroOhneTagZeile, titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
 import { GESAMT_HOECHSTENS, kappeNews } from './lib/news-obergrenze.ts'
+import { synchroOhneTagMeldungen } from './lib/news-synchro-ohne-tag.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { AntwortKasten } from '../web/src/components/detail/antwort-kasten.tsx'
 import { antwortKopf } from '../web/src/components/detail/antwort-kopf.tsx'
@@ -39,6 +40,8 @@ pruefe('zwei Jahre: das spätere zählt', synchroOhneTagGiltBis('Ende 2027 oder 
 pruefe('ohne Jahreszahl: ein Jahr ab Quelle', synchroOhneTagGiltBis(undefined, '2026-08-02') === '2027-08-02' && synchroOhneTagGiltBis('Termin folgt', '2026-08-02') === '2027-08-02')
 pruefe('gilt: ohne Tag, im Zeitraum', synchroOhneTagGilt(OHNE, '2026-08-02', '2028-02-29'))
 pruefe('gilt nicht: Tag danach', !synchroOhneTagGilt(OHNE, '2026-08-02', '2028-03-01'))
+const OHNE_JAHR: NewsMeldung = { art: 'angekuendigt', omu: 'synchro-angekuendigt', anbieter: 'KSM', quelle: QUELLE }
+pruefe('ohne Zeitraum: gilt ein Jahr ab dem Tag der Meldung (02.08.2027 ja, 03.08.2027 nein)', synchroOhneTagGilt(OHNE_JAHR, '2026-08-02', '2027-08-02') && !synchroOhneTagGilt(OHNE_JAHR, '2026-08-02', '2027-08-03'))
 pruefe('gilt nicht: mit Termin (Simulcast-Ankündigung)', !synchroOhneTagGilt({ ...OHNE, datum: '2027-01-01' }, '2026-08-02', HEUTE))
 pruefe('gilt nicht: Synchro offen', !synchroOhneTagGilt({ ...OHNE, omu: 'synchro-offen' }, '2026-08-02', HEUTE))
 pruefe('gilt nicht: keine Ankündigung', !synchroOhneTagGilt({ ...OHNE, omu: undefined }, '2026-08-02', HEUTE))
@@ -51,6 +54,7 @@ pruefe('Seite kurz: „Synchro angekündigt · bei KSM, 2027“', newsKurz(OHNE)
 pruefe('Mail: derselbe Satz', mailSatz(OHNE) === 'Deutsche Synchro angekündigt: bei KSM, 2027', mailSatz(OHNE))
 const simulcast: NewsMeldung = { art: 'angekuendigt', omu: 'synchro-angekuendigt', platform: 'crunchyroll', datum: '2027-01-10', quelle: QUELLE }
 pruefe('Simulcast mit Termin behält seinen Satz (Seite und Mail)', newsSatz(simulcast).startsWith('Deutsche Synchro bei Crunchyroll angekündigt') && mailSatz(simulcast) === 'Deutsche Synchro angekündigt bei Crunchyroll', [newsSatz(simulcast), mailSatz(simulcast)])
+pruefe('Simulcast mit Termin, kurz: „ab <Tag> · Crunchyroll“, nicht die Form ohne Tag', newsKurz(simulcast).startsWith('ab ') && newsKurz(simulcast).endsWith(' · Crunchyroll'), newsKurz(simulcast))
 
 console.log('\nObergrenze der News:')
 const eintrag = (i: number, am: string, m: NewsMeldung): NewsEintrag => ({ am, titelId: 900300 + i, titel: `T${i}`, slug: `t-${i}`, meldungen: [m] })
@@ -74,6 +78,10 @@ function kasten(t: Title): { text: string; html: string } {
   const html = renderToStaticMarkup(createElement(AntwortKasten, { antwort, title: t, t: translate as never, today: HEUTE, releases: [] }))
   return { html, text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') }
 }
+const kopfVon = (t: Title) =>
+  antwortKopf({ antwort: berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!, T: translate as never, relativImSatz: (d: string) => d, betont: (x: string) => x, ohneSprachbeleg: undefined, releases: [], folgenZahl: undefined, deSeitNeben: '', title: t })
+const SIMULCAST_OFFEN = 'Crunchyroll · Synchro offen'
+const ERSTAUSGABE_FREMD = 'aniSearch nennt 01.05.2010 · Kazé'
 const mit = kasten(titel({ synchroAnkuendigung: ANK }))
 pruefe('Kasten: „Deutsche Synchro angekündigt“ und „KSM · 2027“', mit.text.includes('Deutsche Synchro angekündigt') && mit.text.includes('KSM · 2027'), mit.text)
 const mitTitel = titel({ synchroAnkuendigung: ANK })
@@ -95,12 +103,23 @@ pruefe('Kasten ohne Ankündigung: weder Satz noch Zeile', !ohne.text.includes('a
 const westlich = titel({ synchroAnkuendigung: ANK, westlich: true })
 pruefe('Westliche Animation: keine Ankündigung (Titelregel) und keine Zeile', !titelSynchroAngekuendigt(westlich as never) && !kasten(westlich).text.includes('KSM · 2027'))
 pruefe('Titelregel: Ankündigung ohne Tag zählt als angekündigt', titelSynchroAngekuendigt({ synchroAnkuendigung: ANK }))
+/* Die älteren Zweige derselben Zeile: Simulcast mit offener Synchro und deutsche Erstausgabe bleiben, wie sie waren. */
+const neben = (t: Title): string => String(kopfVon(t).neben)
+const SIMULCAST = { platform: 'crunchyroll', omuAb: '2027-01-10', synchro: 'offen', stand: '2026-11-01', quellen: [QUELLE] }
+const nurOffen = titel({ ankuendigung: SIMULCAST })
+pruefe('Simulcast mit offener Synchro allein: seine Zeile', neben(nurOffen) === SIMULCAST_OFFEN, neben(nurOffen))
+const offen = titel({ synchroAnkuendigung: ANK, ankuendigung: SIMULCAST })
+pruefe('Simulcast offen plus Ankündigung ohne Tag: die Zeile ohne Tag samt Quelle', neben(offen) === 'KSM · 2027' && String(kopfVon(offen).nebenTitel).includes('anime2you.de'), [neben(offen), kopfVon(offen).nebenTitel])
+pruefe('Karte „Termin offen“ nur bei angekündigtem Simulcast, nicht bei offenem neben einer Ankündigung ohne Tag', ankuendigungOhneTermin(offen as never, 'ohne') === undefined && ankuendigungOhneTermin(titel({ ankuendigung: { ...SIMULCAST, synchro: 'angekuendigt' } }) as never, 'ohne')?.platform === 'crunchyroll')
+const simulcastAngekuendigt = titel({ synchroAnkuendigung: ANK, ankuendigung: { ...SIMULCAST, synchro: 'angekuendigt' } })
+pruefe('Angekündigter Simulcast plus Ankündigung ohne Tag: keine Zeile ohne Tag (die Karte trägt ihn)', !neben(simulcastAngekuendigt).includes('KSM'), neben(simulcastAngekuendigt))
+const erstausgabe = titel({ deErstausgabe: { von: '2010-05-01', publisher: 'Kazé' } })
+pruefe('Deutsche Erstausgabe ohne Ankündigung: Zeile mit Absender', neben(erstausgabe) === ERSTAUSGABE_FREMD, neben(erstausgabe))
 
 /* Film ohne Synchro (Girls & Panzer das Finale 5, 202390): vorher „Noch keine deutsche Fassung“ neben der News-Meldung. */
 const film = (extra: object = {}): Title => titel({ format: 'MOVIE', episodes: 1, ...extra })
 const artVon = (t: Title): string => berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!.art
-const filmKopf = (t: Title) =>
-  antwortKopf({ antwort: berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!, T: translate as never, relativImSatz: (d: string) => d, betont: (x: string) => x, ohneSprachbeleg: undefined, releases: [], folgenZahl: undefined, deSeitNeben: '', title: t })
+const filmKopf = kopfVon
 const filmMit = film({ synchroAnkuendigung: ANK })
 const filmMitKasten = kasten(filmMit)
 pruefe('Film: Antwortart „film“', artVon(filmMit) === 'film', artVon(filmMit))
@@ -120,11 +139,15 @@ const ordner = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-news-'))
 const zurueck = process.cwd()
 try {
   mkdirSync(join(ordner, 'data'))
-  writeFileSync(join(ordner, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
+  /* Simulcast-Ankündigung für 900213 (auch ohne Tag angekündigt) und 900214 (nur Simulcast). */
+  const simulcastSatz = (id: number) =>
+    `  - anilistId: ${id}\n    platform: crunchyroll\n    omuAb: "2027-01-10"\n    synchro: angekuendigt\n    quellen: [https://a.example/s]\n    stand: "2026-11-01"\n`
+  writeFileSync(join(ordner, 'data', 'ankuendigungen.yaml'), `eintraege:\n${simulcastSatz(900213)}${simulcastSatz(900214)}`)
   writeFileSync(join(ordner, 'data', 'offizielle-meldungen.yaml'), 'eintraege: []\n')
   const satz = (id: number, zeitraum: string, stand = '2026-08-02') =>
     `- anilistId: ${id}\n  titel: T${id}\n  anbieter: KSM\n  zeitraum: "${zeitraum}"\n  zitat: z\n  quelle: ${QUELLE}\n  stand: "${stand}"\n`
-  writeFileSync(join(ordner, 'data/synchro-ankuendigungen.yaml'), satz(900211, '2027') + satz(900212, '2024') + satz(900213, '2027'))
+  /* 900215: abgelaufen, aber genau am ersten Tag des Fensters (02.12. minus 120 Tage = 04.08.): bleibt als gewöhnliche Meldung. */
+  writeFileSync(join(ordner, 'data/synchro-ankuendigungen.yaml'), satz(900211, '2027') + satz(900212, '2024') + satz(900213, '2027') + satz(900215, '2024', '2026-08-04'))
   process.chdir(ordner)
   const { mitAnkuendigung } = await import('./bau/grundlagen.ts')
   const { baueNews } = await import('./lib/news.ts')
@@ -132,8 +155,20 @@ try {
   const a = bau(900211)
   pruefe('Bau: Titel mit geltender Ankündigung trägt sie (ohne Zitat und Titel)', a?.anbieter === 'KSM' && a.zeitraum === '2027' && a.quelle === QUELLE && a.stand === '2026-08-02' && Object.keys(a).length === 4, a)
   pruefe('Bau: abgelaufene („2024“) nicht, fremder Titel nicht', bau(900212) === undefined && bau(900299) === undefined)
-  const news = baueNews([titel({ id: 900211 }), titel({ id: 900212 })], [], [], [], { zuerst: {} })
-  const treffer = news.filter((e) => e.meldungen.some((m) => m.omu === 'synchro-angekuendigt'))
+  const ganz = (id: number) => JSON.stringify(mitAnkuendigung({ id, titleDe: `T${id}` } as Pick<Title, 'id' | 'synchroAnkuendigung'>))
+  const SIMULCAST = { platform: 'crunchyroll', omuAb: '2027-01-10', synchro: 'angekuendigt', quellen: ['https://a.example/s'], stand: '2026-11-01' }
+  const OHNE_BAU = { quelle: QUELLE, stand: '2026-08-02', anbieter: 'KSM', zeitraum: '2027' }
+  pruefe('Bau: nur ohne Tag → Titel samt Feldern plus synchroAnkuendigung', ganz(900211) === JSON.stringify({ id: 900211, titleDe: 'T900211', synchroAnkuendigung: OHNE_BAU }), ganz(900211))
+  pruefe('Bau: beides → Simulcast und ohne Tag', ganz(900213) === JSON.stringify({ id: 900213, titleDe: 'T900213', ankuendigung: SIMULCAST, synchroAnkuendigung: OHNE_BAU }), ganz(900213))
+  pruefe('Bau: nur Simulcast → ankuendigung', ganz(900214) === JSON.stringify({ id: 900214, titleDe: 'T900214', ankuendigung: SIMULCAST }), ganz(900214))
+  pruefe('Bau: nichts → Titel unverändert, kein Feld ankuendigung', ganz(900212) === JSON.stringify({ id: 900212, titleDe: 'T900212' }) && !('ankuendigung' in mitAnkuendigung({ id: 900212 })), ganz(900212))
+  const meldungen = synchroOhneTagMeldungen([titel({ id: 900211 })], [{ anilistId: 900211, titel: 'T', anbieter: 'KSM', zeitraum: '2027', zitat: 'z', quelle: QUELLE, stand: '2026-08-02' }])
+  const erwartet = [{ schluessel: `synchro-ohne-tag:900211:${QUELLE}`, fallback: '2026-08-02', art: 'angekuendigt', titel: titel({ id: 900211 }), anbieter: 'KSM', zeitraum: '2027', quelle: QUELLE, belege: [{ url: QUELLE, name: 'anime2you.de' }], omu: 'synchro-angekuendigt' }]
+  pruefe('Rohmeldung vollständig (Schlüssel, Art, Beleg mit Host)', JSON.stringify(meldungen) === JSON.stringify(erwartet), meldungen)
+  const news = baueNews([titel({ id: 900211 }), titel({ id: 900212 }), titel({ id: 900215, slug: 'rand' })], [], [], [], { zuerst: {} })
+  const rand = news.filter((e) => e.slug === 'rand')
+  pruefe('News: abgelaufene Ankündigung am ersten Tag des Fensters (04.08.) bleibt als gewöhnliche Meldung', rand.length === 1 && rand[0]!.am === '2026-08-04', rand)
+  const treffer = news.filter((e) => e.slug !== 'rand' && e.meldungen.some((m) => m.omu === 'synchro-angekuendigt'))
   pruefe('News: genau eine Meldung, am Tag der Quelle (122 Tage alt, außerhalb des Fensters von 120 Tagen)', treffer.length === 1 && treffer[0]!.am === '2026-08-02' && treffer[0]!.slug === 'x', treffer)
   const m = treffer[0]?.meldungen[0]
   pruefe('News: ohne Termin, mit Zeitraum, Anbieter und Quelle', m?.datum === undefined && m?.zeitraum === '2027' && m?.anbieter === 'KSM' && m?.quelle === QUELLE && m?.belege?.[0]?.url === QUELLE, m)

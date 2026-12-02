@@ -99,11 +99,11 @@ export const widerlegterTermin = (releases: Release[], anzahlEreignisse: number)
   anzahlEreignisse > 0 ? undefined : releases.find((r) => r.widerlegt)?.widerlegt
 
 /**
- * Die Ankündigung, die im Panel die Karte „Termin offen“ trägt (statt Nebenzeile des Kastens und Anbieter-Pille): Synchro angekündigt
- * und noch kein deutscher Termin (Antwort „ohne“). Jede andere Antwort behält den Kasten, wie er ist.
+ * Die Ankündigung, die im Panel die Karte „Termin offen“ trägt (statt Nebenzeile des Kastens und Anbieter-Pille): Simulcast mit angekündigter
+ * Synchro und noch kein deutscher Termin (Antwort „ohne“). Eine Ankündigung ohne Tag trägt keine Karte, sie steht im Kasten.
  */
 export const ankuendigungOhneTermin = (t: { westlich?: true; ankuendigung?: Ankuendigung }, antwortArt: string | undefined): Ankuendigung | undefined =>
-  antwortArt === 'ohne' && titelSynchroAngekuendigt(t) ? t.ankuendigung : undefined
+  antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined
 
 type Uebersetze = (k: string, v?: Record<string, string | number>) => string
 

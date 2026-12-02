@@ -402,7 +402,7 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   zaehl = ''
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle)) : undefined
   /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
-  const ohneTag = antwort.hatSynchro || title.westlich || title.ankuendigung ? undefined : title.synchroAnkuendigung
+  const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)
   if (ohneTag) {
     haupt = T('antwort.synchroAngekuendigt')
     neben = synchroOhneTagZeile(ohneTag)
@@ -433,6 +433,10 @@ function kopfWiderlegt({ antwort, T }: Omit<KopfEingabe, 'antwort'> & { antwort:
   zaehl = ''
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
 }
+
+/** Die Ankündigung ohne Tag, die der Kasten zeigt: nie bei westlicher Animation, nie neben einem Simulcast mit angekündigter Synchro (der trägt die Karte „Termin offen“). */
+const ohneTagVon = (title: Title): SynchroAnkuendigung | undefined =>
+  title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung
 
 /** Hinweis an der Zeile „Anbieter · Zeitraum“ einer Synchro ohne Tag: Quelle und Stand. */
 function ohneTagQuelle(ohneTag: SynchroAnkuendigung, T: KopfEingabe['T']): string {
@@ -478,15 +482,15 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
     Der Kasten sagt weiter, was **wir** belegen können — und darunter, was die
     Fremdquelle sagt. Beides zusammen ist die ehrliche Auskunft.
   */
-  /* Synchro mit Zeitraum statt Tag angekündigt (Verlag, `synchroAnkuendigung`): Anbieter und Zeitraum stehen darunter, wo kein Simulcast es tut. */
-  const ohneTag = title.westlich || title.ankuendigung ? undefined : title.synchroAnkuendigung
+  /* Synchro mit Zeitraum statt Tag angekündigt (Verlag, `synchroAnkuendigung`): Anbieter und Zeitraum stehen darunter, vor einem Simulcast mit offener Synchro. */
+  const ohneTag = ohneTagVon(title)
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ankuendigung ? ankuendigungZeile(ankuendigung, T) : ohneTag ? synchroOhneTagZeile(ohneTag) : deSeitZeile(title, T, true)
-  nebenTitel = ankuendigung
-    ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
-    : ohneTag
-      ? ohneTagQuelle(ohneTag, T)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
+  nebenTitel = ohneTag
+    ? ohneTagQuelle(ohneTag, T)
+    : ankuendigung
+      ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined

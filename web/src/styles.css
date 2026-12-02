@@ -77,6 +77,11 @@
   --color-ak-info: var(--ak-info);
   --color-ak-info-text: var(--ak-info-text);
   --color-ak-info-grund: var(--ak-info-grund);
+  --color-ak-schleier-15: var(--ak-schleier-15);
+  --color-ak-schleier-30: var(--ak-schleier-30);
+  --color-ak-schleier-40: var(--ak-schleier-40);
+  --color-ak-schleier-70: var(--ak-schleier-70);
+  --color-ak-schleier-80: var(--ak-schleier-80);
 }
 
 html.dark {
@@ -208,6 +213,12 @@ html:not(.dark) {
   /* Logo „Block AK“: in beiden Themen gleich (wie das Favicon). */
   --ak-logo-grund: #0d0f14;
   --ak-logo-marke: #ff5a36;
+  /* Schwarzer Schleier hinter Fenstern (Zahl = Deckkraft in %), in beiden Themen gleich; 15 ist der feine Rand um die Flagge. */
+  --ak-schleier-15: color-mix(in oklab, #000 15%, transparent);
+  --ak-schleier-30: color-mix(in oklab, #000 30%, transparent);
+  --ak-schleier-40: color-mix(in oklab, #000 40%, transparent);
+  --ak-schleier-70: color-mix(in oklab, #000 70%, transparent);
+  --ak-schleier-80: color-mix(in oklab, #000 80%, transparent);
 }
 
 html,

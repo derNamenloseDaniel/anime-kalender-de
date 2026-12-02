@@ -177,7 +177,7 @@ function kinoDialog({ t, titel, trailer, deutsch, spracheName, suche, setOffen }
       aria-modal="true"
       aria-label={t('trailer.ueberschrift', { titel })}
       onClick={() => setOffen(false)}
-      className="fixed inset-0 z-[120] grid place-items-center bg-black/80 p-2 backdrop-blur-sm"
+      className="fixed inset-0 z-[120] grid place-items-center bg-ak-schleier-80 p-2 backdrop-blur-sm"
     >
       {/* Der Klick im Dialog darf ihn nicht schließen — nur der daneben. */}
       <div

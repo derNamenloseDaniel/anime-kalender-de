@@ -300,3 +300,8 @@ In Tailwind v4 liegen Utilities in `@layer utilities`; jede ungelayerte Regel ge
 ## Hinweise: eigener Tooltip statt `title` (26.11.2026, Daniel)
 
 Kein natives `title` als Hover-Tooltip in `web/src`: `<Tooltip>` (`ui.tsx`; `Button`/`Chip` reichen ihr `title` schon durch, `mitHinweis()` hüllt nur bei vorhandenem Text). `fuellend` für Zeilen und abgeschnittenen Text, `ohneTabHalt` für Text ohne eigenen Fokus. Lange Listen (Patchnotes, über 500 Einträge): `data-hinweis="Text"` und `useFlaechenHinweis()` (`hinweis-flaeche.tsx`), ein Zustand und eine Blase für die ganze Fläche. Icon-Knopf behält `aria-label`; Knöpfe zeigen auf Touch keine Blase vor dem Klick (iOS schluckt sonst den ersten Tipp). Wächter `tools/title-tooltips.mjs` (Grenze sinkt nur; iframe-Name und Tabtitel mit `title-ok: Grund`).
+
+## Schleier hinter Fenstern: `ak-schleier-*` (02.12.2026)
+
+- Ein schwarzer Schleier (Fenster-Hintergrund, Kino, Installationsfrage, Filterfeld) heißt `bg-ak-schleier-<NN>`, NN = Deckkraft in Prozent: 30 (Filterfeld), 40 (Detail-Panel), 70 (Installationsfrage), 80 (Kino); `ring-ak-schleier-15` ist der feine Rand um die Flagge. Definiert in `web/src/styles.css` (`:root`, ein Wert für beide Themen, `color-mix(in oklab, #000 NN%, transparent)` wie Tailwinds `black/NN`) und im `@theme inline` als `--color-ak-schleier-NN`.
+- Gemessen 02.12.2026: Screenshots der fünf Klassen alt (`bg-black/30…80`, `ring-black/15`) und neu über Streifengrund, hell und dunkel, sind Byte für Byte gleich. `black/` in `web/src` sank von 5 auf 0 (`node tools/design-klassen.mjs --liste`); ein neuer Schleier nimmt eine vorhandene Stufe, nie `black/NN`.

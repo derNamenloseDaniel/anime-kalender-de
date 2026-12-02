@@ -47,7 +47,7 @@ const ZEICHNUNG: Record<Herkunft, ReactNode> = {
 
 export function Flagge({ land }: { land: Herkunft }) {
   return (
-    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" className="shrink-0 rounded-[2px] ring-1 ring-black/15">
+    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" className="shrink-0 rounded-[2px] ring-1 ring-ak-schleier-15">
       {ZEICHNUNG[land]}
     </svg>
   )

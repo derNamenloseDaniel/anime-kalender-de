@@ -36,7 +36,6 @@
   { "name": "main: Aufruffehler verschluckt", "aenderungen": [{ "datei": "tools/wissensbaum-pruefen.mjs", "suche": "    return 2\n", "ersetze": "    return 0\n" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "main: Fund nicht ausgegeben", "aenderungen": [{ "datei": "tools/wissensbaum-pruefen.mjs", "suche": "for (const f of ergebnis.fehler) console.log(f)", "ersetze": "" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Grenzdatei: Kerngrenze angehoben", "aenderungen": [{ "datei": "tools/wissensbaum/grenzen.json", "suche": "\"blatt\": 3000", "ersetze": "\"blatt\": 3001" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
-  { "name": "Echter Baum: Blatt über der Grenze", "aenderungen": [{ "datei": ".claude/baum/bauen/oberflaeche.md", "suche": "# ", "ersetze": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx".repeat(25) + "\n# ", "nr": 1 }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Echter Baum: toter Pfad im Kern", "aenderungen": [{ "datei": ".claude/agents/bauer.md", "suche": "`tools/wissensbaum-erhalt.test.mjs`", "ersetze": "`tools/wissensbaum-weg.test.mjs`" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Echter Baum: Kern ohne Blätter-Zeile für worktree", "aenderungen": [{ "datei": ".claude/agents/bauer.md", "suche": "B worktree", "ersetze": "B worktre" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] }
 ]

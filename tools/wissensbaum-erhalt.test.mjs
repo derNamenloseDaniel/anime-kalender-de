@@ -1,8 +1,8 @@
 // Test für tools/wissensbaum-erhalt.mjs: Inventur, Satzabgleich je Datei samt Ausnahmen, Verweisgrammatik und
-// Erreichbarkeit, Prozessfälle; dazu das echte Paar (alte bauer.md gegen Kern plus Blätter) in einer Wegwerf-Kopie mit den
-// Mutanten des Prüfers aus Runde 1 (PR 5721) und der Größenwächter für Kern und Blätter.
+// Erreichbarkeit, Prozessfälle; dazu die echten Paare (alte bauer.md bzw. pruefer.md gegen Kern plus Blätter) in einer
+// Wegwerf-Kopie mit den Mutanten des Prüfers aus Runde 1 (PR 5721). Größen prüft `tools/wissensbaum-pruefen.mjs`.
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -10,8 +10,6 @@ import { erreichbarkeit, inventur, saetze, vergleiche, verweise } from './wissen
 
 const WERKZEUG = join(import.meta.dirname, 'wissensbaum-erhalt.mjs')
 const REPO = join(import.meta.dirname, '..')
-const KERN_GRENZE = 20000
-const BLATT_GRENZE = 3000
 const lauf = (cwd, ...a) => spawnSync(process.execPath, [WERKZEUG, ...a], { cwd, encoding: 'utf8', timeout: 30000 })
 
 function inventurFaelle() {
@@ -116,6 +114,8 @@ function echtLauf(aendern = () => {}) {
   const w = mkdtempSync(join(tmpdir(), 'wb-echt-'))
   try {
     for (const p of ['tools/wissensbaum', '.claude/agents/bauer.md', '.claude/baum']) cpSync(join(REPO, p), join(w, p), { recursive: true })
+    // Blätter des Prüfers gehören zum Prüfer-Paar, sonst zählen sie hier als Waisen.
+    rmSync(join(w, '.claude/baum/pruefen/pruefer'), { recursive: true, force: true })
     aendern(w)
     return lauf(w, ...ECHT, ...AUSNAHMEN)
   } finally {
@@ -165,23 +165,45 @@ function echtesPaar() {
   return Number(m[1])
 }
 
-function groessen(kernZeichen) {
-  const kern = readFileSync(join(REPO, '.claude/agents/bauer.md'), 'utf8').length
-  assert.equal(kern, kernZeichen, 'Werkzeug zählt dieselben Zeichen')
-  assert.ok(kern <= KERN_GRENZE, `Kern ${kern} Zeichen über ${KERN_GRENZE}: Text ins Blatt verschieben`)
-  const ordner = join(REPO, '.claude/baum')
-  const blaetter = readdirSync(ordner, { recursive: true }).filter((p) => p.endsWith('.md'))
-  assert.equal(blaetter.length, 30)
-  for (const b of blaetter) {
-    const n = readFileSync(join(ordner, b), 'utf8').length
-    assert.ok(n <= BLATT_GRENZE, `Blatt ${b}: ${n} Zeichen über ${BLATT_GRENZE}`)
+const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer']
+
+/** Prüfer-Paar (S3) in einer Wegwerf-Wurzel: grün mit festen Zahlen, dazu drei Mutanten rot. */
+function prueferPaar() {
+  const fahre = (aendern = () => {}) => {
+    const w = mkdtempSync(join(tmpdir(), 'wb-pruefer-'))
+    try {
+      for (const p of ['tools/wissensbaum', '.claude/agents/pruefer.md', '.claude/baum/pruefen/pruefer']) cpSync(join(REPO, p), join(w, p), { recursive: true })
+      aendern(w)
+      return lauf(w, ...PRUEFER)
+    } finally {
+      rmSync(w, { recursive: true, force: true })
+    }
   }
-  return { kern, blaetter: blaetter.length }
+  const gruen = fahre()
+  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 356\/356 \(0 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 17\/17 verwiesen; Kern \d+ Zeichen$/m)
+  const urteil = fahre((w) => rmSync(join(w, '.claude/baum/pruefen/pruefer/urteil.md')))
+  assert.equal(urteil.status, 1, 'Blatt urteil gelöscht')
+  assert.match(urteil.stdout, /^Verweis ohne Blatt: \.claude\/baum\/pruefen\/pruefer\/urteil\.md$/m)
+  assert.match(urteil.stdout, /^fehlt Satz: /m, 'Wortlaut des Urteilsformats verloren')
+  const satz = fahre((w) => {
+    const datei = join(w, '.claude/baum/pruefen/pruefer/k9o-k13.md')
+    const zeilen = readFileSync(datei, 'utf8').split('\n')
+    const rest = zeilen.filter((z) => !z.startsWith('- **K13 Kommentar-Erkennung:**'))
+    assert.equal(rest.length, zeilen.length - 1)
+    writeFileSync(datei, rest.join('\n'))
+  })
+  assert.equal(satz.status, 1, 'Satz zu K13 gelöscht')
+  assert.match(satz.stdout, /^fehlt Satz: - K13 Kommentar-Erkennung:/m)
+  const ohneZeile = fahre((w) => ersetze(w, '.claude/agents/pruefer.md', '\nBlätter: P ticket-bericht', '\nBlaetter: P ticket-bericht'))
+  assert.equal(ohneZeile.status, 1, 'Verweiszeile entfernt')
+  assert.match(ohneZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/pruefer\/ticket-bericht\.md$/m)
 }
 
 inventurFaelle()
 satzFaelle()
 verweisFaelle()
 prozessFaelle()
-const g = groessen(echtesPaar())
-console.log(`wissensbaum-erhalt ok: echtes Paar grün, 8 Mutanten am echten Paar rot, Kern ${g.kern}/${KERN_GRENZE} Zeichen, ${g.blaetter} Blätter je ≤ ${BLATT_GRENZE}`)
+echtesPaar()
+prueferPaar()
+console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 8 Mutanten rot, Prüfer-Paar grün und 3 Mutanten rot')

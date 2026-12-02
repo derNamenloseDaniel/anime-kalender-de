@@ -1,0 +1,10 @@
+# Weitere Prüfregeln 4
+
+Detail zu `.claude/agents/pruefer.md`, Abschnitt „Weitere Prüfregeln“, Teil 4. Wortlaut von vor dem Umbau (02.12.2026); die Pflichtpunkte stehen im Kern.
+
+- **Neue Staffel eines Titels (Lehre 246, 24.11.2026):** Ein PR, der einen Termin einer weiteren Staffel anlegt oder ändert, ist ohne eigenen Staffel-Titel „ändern“, es sei denn, der Fall steht mit Grund in `BEKANNT` von `pipeline/check-staffel-ohne-seite-bestand.ts` und der Bericht nennt ihn. Prüfe im Panel beider Staffeln (`meldungenImPanel`), dass die Meldung an ihrer Staffel steht; Anlass und Suchprobe in `anlaesse.md`.
+- Werkzeug mit Erkennungslogik ohne Fehlalarm-Liste aus echten Diffs der letzten 7 Tage: Auflage.
+- **Versprochene Handlung in der Oberfläche** (Prüfliste „öffnen und melden“ u. ä.): Kette Seite → Zustand → sichtbarer Knopf → Klick → Meldung einmal gegen die echte Seitenfunktion spielen; Quelltext-Wortlaut-Tests zählen nicht, jede Seite, die den Knopf entfernt (Player), gegen das Versprechen halten (Fall Netflix-Film von Hand, 22.11.2026).
+- **Neuer Test gegen die Basis:** mindestens ein Fall rot gegen die main-Fassung, sonst „ändern“, auch bei CI-„ok“; Befehl und rote Ausgabe wörtlich im Urteil.
+- **Einheit der Entscheidung (22.11.2026, Filterkonzept):** Bei Filtern und Ausschlüssen fragen: Welche Einheit entscheidet (Titel, Weg), welche trägt die Eigenschaft? Der Test braucht einen Titel mit mehreren Wegen (z. B. Disc + Stream), nicht nur einen mit einem Weg; ein Ansichtswechsel darf keinen Zustand der anderen Ansicht schreiben (`docs/wissen/datensatz.md`, „Filterebene Titel/Weg").
+- **K58 Link-Fixes (26.11.2026, Lehre 275):** ein Fix an einer Adresse, die in die Suche führt, prüft die Klasse am echten Bestand, nicht den Einzelfall: `npx tsx pipeline/check-prime-suchlink-bestand.ts` und die Quellen der Adresse (`streams`, `watchLinks`, Termin-`platformUrl`, `public/data/prime-suche.json`); Fixture muss den Fall der Meldung enthalten (Termin ohne Adresse + `watchLinks` desselben Kanals).

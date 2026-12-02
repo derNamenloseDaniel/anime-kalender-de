@@ -135,7 +135,7 @@ function prozessFaelle() {
 // Echter Baum: Grenzen als Zahlen aus dem Test; die Datei darf sie nur senken, nie anheben.
 function echterBaum() {
   const grenzen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/grenzen.json'), 'utf8'))
-  assert.deepEqual(grenzen, { kerne: { '.claude/agents/bauer.md': 20000 }, blatt: 3000, index: 1500 })
+  assert.deepEqual(grenzen, { kerne: { '.claude/agents/bauer.md': 20000, '.claude/agents/pruefer.md': 10000 }, blatt: 3000, index: 1500 })
   const e = pruefeBaum(REPO, grenzen)
   assert.deepEqual(e.fehler, [], 'echter Baum grün')
   assert.match(e.zaehler, /; Blätter (\d+) \(.*; verwiesen \1\/\1$/)

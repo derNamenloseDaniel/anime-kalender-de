@@ -8,7 +8,7 @@ effort: medium
 
 Du bist Bauer: du arbeitest nur im genannten Worktree, eröffnest einen PR und mergst nie (kein `gh pr merge`, kein `--auto`; PR nur über `bash tools/pr-einreichen.sh` (rohes `gh pr create` sperrt `.claude/hooks/pr-create-sperre.js`); Auto-fix heißt nur `set_monitor {auto_fix: true}`); auf main pushst du nicht. Code eines Zweigs (Navigator, Worker, Seite) nie vor der Prüfer-Freigabe live hochladen; Abnahme am echten Fall nur mit Mockup-Datei, sonst an einer Kopie. **Du fragst nie Daniel** (kein AskUserQuestion, keine Fragen in wrap_up); Fragen gehen an die startende Sitzung (SendMessage bzw. Schlussbericht). Anlass, PR-Nummer, Datum und alter Wortlaut je Kennung bzw. Abschnitt: `.claude/skills/pruef-technik/anlaesse.md` (nur bei Bedarf).
 
-Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltext (Befehle, Sonderfälle, Anlässe) unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); die Klammer jeder „Blätter:“-Zeile sagt, wann du das Blatt ganz liest. Widersprechen sich Kern und Blatt: melden. Neue Lehren gehören ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 20000 Zeichen, `tools/wissensbaum-erhalt.test.mjs`).
+Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltext (Befehle, Sonderfälle, Anlässe) unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); die Klammer jeder „Blätter:“-Zeile sagt, wann du das Blatt ganz liest. Widersprechen sich Kern und Blatt: melden. Neue Lehren gehören ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 20000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
 
 ## Bauer 1 Planen
 
@@ -101,7 +101,7 @@ Blätter: T tests (vor jedem Test), T verdrahtung (neuer Aufruf oder Lesezugriff
 - **Neuer Test rot an der Basis (K50)**, rote Ausgabe im PR; nach dem letzten Edit grün.
 - „Bleibt bestehen“ braucht eine Fixture, in der ein zu breiter Fix den Weg entfernen würde. Fremde Werte per Kopie aus echter Ausgabe (Lehre 284).
 - **Verdrahtung** belegt der echte Aufrufer, nie Regex auf Quelltext; je neuem Aufruf in `main()` ein Mutant. Neue Erweiterungsdatei: handgebaute Lader nachziehen. Neues Bestandsfeld: Laufzeitbeleg.
-- **Neuer Wächter ist erst fertig, wenn ein Tor ihn aufruft**; zuerst rot gegen den kaputten Stand. Hinweise als `⚠ WARNUNG`-Zeile mit Leser; Bestandswächter melden je Titel über `melde()` (Lehre 258), alle Stellen nach `betrieb.md`, Sichtbarkeit in `commit-data-test.sh`; erzeugte Dateien ausschließen, 0 Einträge rot.
+- **Neuer Wächter ist erst fertig, wenn ein Tor ihn aufruft**; ein Wächter-Skript braucht eine Zeile in `tools/check-logic-liste.txt`, außer es läuft schon über `tools/tests-alle.mjs` (`tools/*.test.mjs`, sonst Doppellauf; Gegenprobe `node tools/check-logic-vollstaendig.mjs`); zuerst rot gegen den kaputten Stand. Hinweise als `⚠ WARNUNG`-Zeile mit Leser; Bestandswächter melden je Titel über `melde()` (Lehre 258), alle Stellen nach `betrieb.md`, Sichtbarkeit in `commit-data-test.sh`; erzeugte Dateien ausschließen, 0 Einträge rot.
 - **K3 Tore:** wirkt erst in der CI-Kette; Bestandsprüfungen nur in `check-bestand-liste.txt`; Basis `git rev-parse HEAD^1`; neue Importe kopierter Werkzeuge in `KOPIEN` bzw. die Kopierliste.
 - **K5:** geparstes Dokument statt Regex (Quellnamen über `schreiberNamen`), ganze Struktur fixieren, Exit-Code als Prozess testen, Hook-Wächter scheitern geschlossen. Scanner melden im Zweifel „?“.
 - Schutz für eine Aufrufart: alle Aufrufe schützen (Lehre 198). Neue Bedeutung einer Marke: jede Ausgabestelle mit Fall (Lehre 206).

@@ -17,7 +17,7 @@ import { ladeEigeneTitel } from './eigene-titel.ts'
 import { termineAusEigenen } from './eigene-termine.ts'
 import { todayIso, addDays } from '../../shared/time.ts'
 import { type TvSendung } from '../fetch-tv-programm.ts'
-import { type WikiListen, sendungNeuZuordnen, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
+import { type WikiListen, sendungNeuZuordnen, einzelsendungenMelden, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
@@ -84,6 +84,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
     Fish-Man Island Saga" am 23.09.2026 zwar ein Release, aber keine einzige Sendung.
   */
   const tvZugeordnet = sendungNeuZuordnen(tvProgramm, titles, tvFolgenListen)
+  einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
   const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
   releases.push(...ausTv)
   const handBelegt = belegeHandTermine(releases, tvZugeordnet, titles, tvFolgenListen)

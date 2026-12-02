@@ -714,6 +714,7 @@ pipeline/check-staffel-gruppe.ts
 pipeline/check-staffel-historie.ts
 pipeline/check-staffel-jahr0.ts
 pipeline/check-staffel-lesekennung.ts
+pipeline/check-staffel-ohne-seite-bestand-lauf.ts
 pipeline/check-staffel-ohne-seite.ts
 pipeline/check-staffel-riegel.ts
 pipeline/check-staffel-synonyme.ts

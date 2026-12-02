@@ -1157,3 +1157,15 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 **Wo sind echte Risiken und Lücken?** Der Weg `/watch/GG1U2DWX5` (5680, 7791) ist die Kennung von Folge 1 der alten deutschen Staffel; ob sie nach dem Umbau noch abrufbar ist, ist nicht belegt (nächste Linkprüfung entscheidet). 6862 hat keinen Weg mehr, Synchro bleibt über andere Quellen `high`. Ein zweiter Lauf auf K-On soll den Stand bestätigen: bleibt `total: 1`, ist der Wegfall endgültig, kommt die Staffel zurück, war es eine Umstellung. Noch offen ist, ob mehrere Adressen einer Serie je Lauf gemeinsam aufgefrischt werden sollten; die Frage betrifft jede Serie mit mehreren Adressen und wurde hier nicht gemessen.
 
 **Was läuft komplett falsch?** Nichts am Code. Der automatische Untersucher (Lauf 46504399479) hat nicht nach einer Minute ohne Ergebnis aufgehört: Er lief 66 s, 14 Züge, `success`, und hat um 20:18:56 UTC in Issue #5536 den Befund kommentiert (Adressvergleich, 6862 offen). Was fehlte, war diese Datei: `permission_denials_count` war 2, der Commit auf `main` kam nicht zustande; welche Aufrufe verweigert wurden, steht im Lauf-Protokoll nicht (Ausgabe nicht ausgeschrieben). Der Artefakt-Download `bau-eingaben-46504027837` schlug fehl, weil die Wache keinen Bau-Lauf ist (`continue-on-error`, erwartet).
+
+## 02.12.2026 — Wache meldet „Patch Notes: favoriten-gleichen-sich-zwischen-geraeten-ab liegt seit 2026-11-24 im Vorrat“ (Lauf 46810141446, Issue #5689)
+
+**Was läuft korrekt.** Die Vorrats-Warnung (`tools/patchnotes-vorrat-alter.mjs`, Frist 7 Tage) hat gegriffen: Der Entwurf lag 8 Tage. Am Bestand ist nichts verloren (Titel 0, Urteile +1, Briefkasten und alle Workflow-Fristen ✓); der Lauf ist absichtlich rot (`exit 1`), kein Fehlerschritt.
+
+**Wo ist Verbesserungspotenzial?** Der Entwurf nannte selbst die Auflösung („deckt PR 4763 dasselbe ab, löschen statt freigeben“); PR 4763 war am 24.11. 05:52 UTC gemergt, sein Eintrag `gemerkte-titel-kommen-zurueck` kam am 01.12. in `data/patchnotes/`. Die Wache prüft die Wartebedingung nicht, sie zählt nur Tage.
+
+**Wo sind echte Risiken und Lücken?** Dass das Live-Bundle `favoritenAbgleichBasis` enthält, wurde hier nicht am Live-System gemessen, nur dass der Schlüssel in `web/src/lib/newsletterSync.ts` steht.
+
+**Was läuft komplett falsch?** Nichts am Code. Behoben durch Löschen des Entwurfs (deckungsgleich mit `gemerkte-titel-kommen-zurueck`).
+
+**Nachtrag Dirigent 02.12.2026:** Live gemessen, `assets/index-BYsSnEgx.js` enthält `favoritenAbgleichBasis`. Der Entwurf bleibt trotzdem: `gemerkte-titel-kommen-zurueck` meldet einen Fix (verschwundene Favoriten), den Abgleich selbst kündigt kein veröffentlichter Eintrag an. Offen ist die Gerätepaar-Messung (steht im `wartetAuf`).

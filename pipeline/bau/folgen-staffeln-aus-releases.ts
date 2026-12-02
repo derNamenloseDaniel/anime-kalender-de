@@ -8,20 +8,26 @@ import type { StaffelZeile } from '../../shared/staffel-folge.ts'
 
 /**
  * `[[1, 1, n], [2, n+1, …], …]` oder nichts. Die Kette bricht ab, wo ein Termin nicht lückenlos anschließt (die Staffel dazwischen wäre erfunden)
- * und nach einem Termin ohne `episodeCount` (offene Staffel, Ende unbelegt). Widerlegte Termine zählen nicht, gleiche Startfolgen einmal.
+ * und nach einem Termin ohne `episodeCount` (offene Staffel, Ende unbelegt). Widerlegte Termine zählen nicht. Mehrere Termine mit derselben
+ * Startfolge, unabhängig von ihrer Reihenfolge: eine belegte Folgenzahl schlägt „ohne“; nennen zwei verschiedene Zahlen, bleibt die Staffel offen.
  */
 export function staffelnAusReleases(t: Pick<Title, 'staffeln'>, releases: Pick<Release, 'schedule' | 'widerlegt'>[]): StaffelZeile[] | undefined {
   const erste = t.staffeln?.[0]
   if (!erste || erste.nr !== 1 || erste.folgen < 1) return undefined
   const starts = new Map<number, number | undefined>()
+  const strittig = new Set<number>()
   for (const r of releases) {
     const ab = r.schedule?.firstEpisodeNumber
-    if (ab !== undefined && ab > erste.folgen && !r.widerlegt && !starts.has(ab)) starts.set(ab, r.schedule?.episodeCount)
+    if (ab === undefined || ab <= erste.folgen || r.widerlegt) continue
+    const anzahl = r.schedule?.episodeCount
+    const bisher = starts.get(ab)
+    if (bisher !== undefined && anzahl !== undefined && anzahl !== bisher) strittig.add(ab)
+    starts.set(ab, bisher ?? anzahl)
   }
   const zeilen: StaffelZeile[] = [[1, 1, erste.folgen]]
   let naechste = erste.folgen + 1
   while (starts.has(naechste)) {
-    const anzahl = starts.get(naechste)
+    const anzahl = strittig.has(naechste) ? undefined : starts.get(naechste)
     const nr = zeilen.length + 1
     if (!anzahl) {
       zeilen.push([nr, naechste])

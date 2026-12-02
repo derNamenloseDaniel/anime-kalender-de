@@ -117,13 +117,14 @@ function schreibeAbgeleiteteStaffeln(ordner: string, titel: Title[], releasesJeT
     const rs = releasesJeTitel.get(t.id) ?? []
     const s = mitDatei.has(t.id) ? undefined : staffelnAusReleases(t, rs)
     if (!s) continue
-    const hoechste = Math.max(...s.map((z) => z[2] ?? z[1]))
-    writeJson(`${ordner}/${t.id}.json`, { f: [], de: deutscheFolgen(t, undefined, heute, hoechste, hoechsteFolgeJeAnbieter(rs, heute)), s })
+    /* Deutsch höchstens bis zum Ende von Staffel 1: die abgeleiteten Staffeln sind angekündigt, ein Weg ohne Bereiche belegt sie nicht. */
+    writeJson(`${ordner}/${t.id}.json`, { f: [], de: deutscheFolgen(t, undefined, heute, s[0]![2]!, hoechsteFolgeJeAnbieter(rs, heute)), s })
     index.push(t.id)
   }
 }
 
-export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt: Release[], staffelSammel: StaffelSammel[] = []): void {
+/** `ohneListe`: Titel außerhalb des Hauptbestands (Cartoons mit Termin), nur für die abgeleiteten Staffeln. */
+export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt: Release[], staffelSammel: StaffelSammel[] = [], ohneListe: Title[] = []): void {
   const { titel, releases } = sammelSicht(nachSchnitt, releasesNachSchnitt, staffelSammel)
   const sammelJeId = new Map(staffelSammel.map((s) => [s.plan.sammel, s]))
   const roh = readJson<Record<string, { folgen?: Folge[] }>>('data/anisearch-folgen.json', {})
@@ -179,7 +180,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     schreibeFolgenEintrag(ordner, t.id, datei, offen.has(t.id) ? [...z, 1] : z, sammelJeId.get(t.id), { index, zaehlung })
     folgenGesamt += f.length
   }
-  schreibeAbgeleiteteStaffeln(ordner, titel, releasesJeTitel, heute, index)
+  schreibeAbgeleiteteStaffeln(ordner, [...titel, ...ohneListe], releasesJeTitel, heute, index)
   writeJson(`${ordner}/index.json`, index.sort((a, b) => a - b))
   writeJson(`${ordner}/zaehlung.json`, zaehlung)
   log(`${index.length} Folgenlisten geschrieben (${folgenGesamt} Folgen, ${verschmolzen} doppelte Nummern aus aniSearch zusammengeführt)`)

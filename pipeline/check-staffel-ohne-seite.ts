@@ -70,6 +70,12 @@ pruefe('Staffeln aus Terminen: Lücke (Start 10 statt 9) erfindet keine Staffel'
 pruefe('Staffeln aus Terminen: Kette Staffel 2 und 3, gleicher Start einmal', staffelnAusReleases(s1, [plan(17, 8), plan(9, 8), plan(9, 8)]), [[1, 1, 8], [2, 9, 16], [3, 17, 24]])
 pruefe('Staffeln aus Terminen: nach einer offenen Staffel endet die Kette', staffelnAusReleases(s1, [plan(9), plan(17, 8)]), [[1, 1, 8], [2, 9]])
 pruefe('Staffeln aus Terminen: widerlegt, ohne Folgennummer, Folge ≤ Staffel 1: nichts', staffelnAusReleases(s1, [plan(9, 8, { widerlegt: { am: '2026-12-01', grund: 'x', gemeldet: true } }), plan(undefined, 8), plan(8, 8)]), undefined)
+/* Gleiche Startfolge, mehrere Termine (Prüfer 5710, A4a): das Ergebnis hängt nicht an der Reihenfolge. */
+pruefe('Staffeln aus Terminen: belegte Zahl schlägt „ohne“, beide Reihenfolgen', [staffelnAusReleases(s1, [plan(9), plan(9, 8)]), staffelnAusReleases(s1, [plan(9, 8), plan(9)])], [[[1, 1, 8], [2, 9, 16]], [[1, 1, 8], [2, 9, 16]]])
+pruefe('Staffeln aus Terminen: zwei verschiedene Zahlen lassen die Staffel offen, beide Reihenfolgen', [staffelnAusReleases(s1, [plan(9, 8), plan(9, 10), plan(17, 8)]), staffelnAusReleases(s1, [plan(17, 8), plan(9, 10), plan(9, 8)])], [[[1, 1, 8], [2, 9]], [[1, 1, 8], [2, 9]]])
+/* Randfälle 0 (A4d): Staffel 1 ohne Folgen leitet nichts ab, Folgenzahl 0 ist unbelegt (offene Staffel). */
+pruefe('Staffeln aus Terminen: Staffel 1 mit 0 Folgen: nichts', staffelnAusReleases({ staffeln: [{ nr: 1, folgen: 0 }] }, [plan(1, 8)]), undefined)
+pruefe('Staffeln aus Terminen: Folgenzahl 0 lässt die Staffel offen', staffelnAusReleases(s1, [plan(9, 0)]), [[1, 1, 8], [2, 9]])
 pruefe('Staffeln aus Terminen: ohne Staffel 1 oder ohne Staffeln nichts', [staffelnAusReleases({ staffeln: undefined }, [plan(9, 8)]), staffelnAusReleases({ staffeln: [{ nr: 2, folgen: 8 }] }, [plan(9, 8)])], [undefined, undefined])
 
 console.log(`${fehler ? '✖' : '✓'} Staffel ohne Seite: ${fehler} Fehler`)

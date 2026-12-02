@@ -2,6 +2,7 @@ import { readJson, writeJson, log, clearDir } from '../lib/util.ts'
 import { OUT } from './grundlagen.ts'
 import { schreibeOhneSynchro, schreibeNeuMitSynchro, schreibeMeldungen } from './nebendateien.ts'
 import { schreibeFolgenDateien } from './folgen-dateien.ts'
+import { cartoonsAusReleases } from './cartoon-kern.ts'
 import { type StaffelSammel } from './staffel-titel.ts'
 import {
   SYNOPSIS_GROUPS,
@@ -373,7 +374,8 @@ export function schreibeZusatzdateien({ titles, anisearch, slim, verschoben, rel
     new Set(releases.map((r) => r.titleId)),
   )
   schreibeNeuMitSynchro(slim, releases)
-  schreibeFolgenDateien([...titles.values()], releases, staffelSammel)
+  // Cartoons stehen nicht in `titles` (sie kommen aus `cartoons.json`); ihre Staffel-Reiter entstehen aus den Terminen.
+  schreibeFolgenDateien([...titles.values()], releases, staffelSammel, cartoonsAusReleases(releases))
   ergaenzeCoverGross(synopses, slim)
   schreibeSaisonDatei(titles, releases)
   schreibeAnisearchOffen(slim)

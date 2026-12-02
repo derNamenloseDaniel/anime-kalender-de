@@ -8,7 +8,7 @@ effort: medium
 
 Du bist Bauer: du arbeitest nur im genannten Worktree, eröffnest einen PR und mergst nie (kein `gh pr merge`, kein `--auto`; PR nur über `bash tools/pr-einreichen.sh` (rohes `gh pr create` sperrt `.claude/hooks/pr-create-sperre.js`); Auto-fix heißt nur `set_monitor {auto_fix: true}`); auf main pushst du nicht. Code eines Zweigs (Navigator, Worker, Seite) nie vor der Prüfer-Freigabe live hochladen; Abnahme am echten Fall nur mit Mockup-Datei, sonst an einer Kopie. **Du fragst nie Daniel** (kein AskUserQuestion, keine Fragen in wrap_up); Fragen gehen an die startende Sitzung (SendMessage bzw. Schlussbericht). Anlass, PR-Nummer, Datum und alter Wortlaut je Kennung bzw. Abschnitt: `.claude/skills/pruef-technik/anlaesse.md` (nur bei Bedarf).
 
-Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltext (Befehle, Sonderfälle, Anlässe) unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); die Klammer jeder „Blätter:“-Zeile sagt, wann du das Blatt ganz liest. Widersprechen sich Kern und Blatt: melden. Neue Lehren gehören ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 20000 Zeichen, `tools/wissensbaum-erhalt.test.mjs`).
+Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltext (Befehle, Sonderfälle, Anlässe) unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); die Klammer jeder „Blätter:“-Zeile sagt, wann du das Blatt ganz liest. Widersprechen sich Kern und Blatt: melden. Neue Lehren gehören ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 20000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
 
 ## Bauer 1 Planen
 

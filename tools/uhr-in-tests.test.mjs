@@ -36,9 +36,9 @@ function baum(name, dateien, ungetrackt = {}) {
   return wurzel
 }
 
-const grenzen = (n, indirekt = 99) => {
-  const datei = join(ordner, `grenzen-${n}-${indirekt}.json`)
-  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt }))
+const grenzen = (n, indirekt = 99, vorgabe = 99) => {
+  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}.json`)
+  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe }))
   return datei
 }
 
@@ -223,6 +223,101 @@ try {
   const ohneDirekt = lauf(baum('indirekt', indirekt), nurIndirekt)
   assert.equal(ohneDirekt.status, 1, 'ohne erlaubt: rot')
   assert.match(ohneDirekt.stderr, /„erlaubt“/)
+
+  // Funktionen mit Uhr-Vorgabe: Testaufrufe ohne das Argument zählen, eigene Grenze `erlaubtVorgabe`.
+  const quellen = {
+    // Jede Spielart der Uhr-Vorgabe in einer eigenen Quelle, damit die Vorfilter des Bestandslesers einzeln gebraucht werden.
+    'lib/heute.ts': [
+      'export const heuteTag = (x: string, y = 1, heute = todayIso()) => x + y + heute',
+      'export const uhrzeit = function (zone: string, jetzt = nowHhMm()) { return zone + jetzt }',
+    ].join('\n') + '\n',
+    'lib/jetzt.ts': 'export function stempel(jetzt = Date.now()): number { return jetzt }\n',
+    'lib/zwei-a.ts': 'export function doppelt(a: number, jetzt = new Date()) { return a + +jetzt }\n',
+    'lib/zwei-b.ts': 'export function doppelt(a: number, jetzt: Date = new Date()) { return a - +jetzt }\n',
+    'lib/zeit.ts': [
+      'export function istErschienen(e: number, jetzt: Date = new Date()) { return e < +jetzt }',
+      'export const tabelle = { fruehestens: (x: number, jetzt = new Date()) => x + +jetzt }',
+      'export function ohneUhr(a: number, b = 2) { return a + b }',
+      'export function wartezeit(a: number, frist = 5) { return a + frist }',
+      'export function zweideutig(a: number, jetzt = new Date()) { return a + +jetzt }',
+      'export function unbenannt(a: number, { jetzt = Date.now() } = {}) { return a + jetzt }',
+      'export const holer: Record<string, unknown> = {}',
+      'holer.dazu = (a: number, jetzt = new Date()) => a + +jetzt',
+      'let spaet: (a: number) => number',
+      'spaet = (a: number, jetzt = Date.now()) => a + jetzt',
+      'export function ueberladen(a: number): number',
+      'export function ueberladen(a: number, jetzt = new Date()) { return a + +jetzt }',
+    ].join('\n') + '\n',
+    'lib/anderes.ts': 'export function zweideutig(a: number) { return a }\n',
+  }
+  const treffer = [
+    'istErschienen(5)',
+    'zeit.istErschienen(5)',
+    'heuteTag("a")',
+    'heuteTag("a", 3)',
+    'stempel()',
+    'uhrzeit("x")',
+    'tabelle.fruehestens(1)',
+    'ueberladen(1)',
+    'holer.dazu(1)',
+    'spaet(1)',
+    'doppelt(1)',
+    ';(istErschienen)(6)',
+  ].join('\n') + '\n'
+  const keinTreffer = [
+    'istErschienen(5, new Date("2026-01-01"))',
+    'heuteTag("a", 3, "2026-01-01")',
+    'stempel(1000)',
+    'uhrzeit("x", "08:00")',
+    'tabelle.fruehestens(1, new Date("2026-01-01"))',
+    'ohneUhr(1)',
+    'wartezeit(1)',
+    'zweideutig(1)',
+    'unbenannt(1)',
+    'istErschienen(...args)',
+    'const f = [1].map(istErschienen)',
+    '// istErschienen(5) steht nur im Kommentar',
+    'const s = "stempel()"',
+    'istErschienen(5) // uhr-echt: misst die Gegenwart bewusst',
+  ].join('\n') + '\n'
+  const vorgabeFunde = (tests) => {
+    const antwort = lauf(baum(`v${zaehler++}`, { ...quellen, ...tests }), grenzen(99), '--liste')
+    assert.equal(antwort.status, 0, antwort.stderr)
+    return antwort.stdout.split('\n').filter(Boolean)
+  }
+  assert.deepEqual(
+    vorgabeFunde({ 'a.test.ts': treffer }),
+    ['a.test.ts:1', 'a.test.ts:2', 'a.test.ts:3', 'a.test.ts:4', 'a.test.ts:5', 'a.test.ts:6', 'a.test.ts:7', 'a.test.ts:8', 'a.test.ts:9', 'a.test.ts:10', 'a.test.ts:11', 'a.test.ts:12'],
+    'jeder Aufruf ohne Uhr-Argument zählt einmal, mit richtiger Zeile (auch als x.f(…), auch mit Argument vor der Uhr-Position)',
+  )
+  assert.deepEqual(vorgabeFunde({ 'b.test.ts': keinTreffer }), [], 'Aufruf mit Argument, Funktion ohne Uhr-Vorgabe, zweideutiger Name, Spread, Wert, Kommentar, String, uhr-echt zählen nicht')
+  assert.deepEqual(
+    vorgabeFunde({ 'c.test.ts': 'function stempel() { return 1 }\nstempel()\nistErschienen(5, 7)\n' }),
+    [],
+    'ein in der Testdatei selbst definierter Name ist kein Aufruf der Uhr-Funktion',
+  )
+  assert.deepEqual(
+    vorgabeFunde({ 'd.test.ts': 'export function istErschienen(e: number, jetzt = 1) { return e < jetzt }\nistErschienen(5)\nstempel(1)\n', 'e.test.ts': 'stempel()\nistErschienen(5)\n' }),
+    ['e.test.ts:1', 'e.test.ts:2'],
+    'die eigene Definition in einer Testdatei macht den Namen nur dort frei und macht ihn nicht zweideutig; andere Testdateien bleiben im Blick',
+  )
+  const vorgabeBaum = { ...quellen, 'a.test.ts': treffer, 'b.test.ts': keinTreffer }
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 12)).status, 0, 'Vorgabe genau an der Grenze grün')
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 13)).status, 0, 'Vorgabe unter der Grenze grün')
+  const vorgabeRot = lauf(baum('vg', vorgabeBaum), grenzen(99, 99, 11))
+  assert.equal(vorgabeRot.status, 1, 'ein Vorgabe-Vorkommen über der Grenze rot')
+  assert.match(vorgabeRot.stderr, /Uhr-Vorgabe.*12 statt höchstens 11/s, 'Meldung nennt die Vorgabe-Grenze')
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 12), '--liste').stdout.split('\n').filter(Boolean).length, 12, '--liste nennt die Vorgabe-Funde')
+  const ohneVorgabe = join(ordner, 'ohne-vorgabe.json')
+  writeFileSync(ohneVorgabe, JSON.stringify({ erlaubt: 5, erlaubtIndirekt: 5 }))
+  const vorgabeFehlt = lauf(baum('vg', vorgabeBaum), ohneVorgabe)
+  assert.equal(vorgabeFehlt.status, 1, 'ohne erlaubtVorgabe: rot statt stillschweigend ungeprüft')
+  assert.match(vorgabeFehlt.stderr, /erlaubtVorgabe/)
+  const vorgabeDatei = grenzen(5, 5, 14)
+  assert.equal(lauf(baum('vg', vorgabeBaum), vorgabeDatei, '--festschreiben').status, 0)
+  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 12, '--festschreiben senkt die Vorgabe-Grenze auf den Bestand')
+  assert.equal(lauf(baum('vg', { ...vorgabeBaum, 'f.test.ts': 'stempel()\n' }), vorgabeDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Vorgabe-Grenze nie')
+  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 12)
 
   // --festschreiben senkt, erhöht nie.
   const datei = grenzen(5)

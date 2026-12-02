@@ -7,7 +7,12 @@
  * und `Reflect.construct(Date, [])` ohne Argumente; Klammern, `as`, `<T>`, `!` und `satisfies` darum herum werden ausgepackt.
  * Eigene Grenze `erlaubtIndirekt`: `todayIso()`/`nowHhMm()` ohne Argument aus shared/time.ts lesen intern `new Date()`; die direkte
  * Zählung sah sie nicht (Lücke, 01.12.2026: 46 Aufrufe in 23 Dateien). Auch `zeit.todayIso()` und `{ todayIso as heute }` zählen.
- * Nicht erfasst: Funktionen mit `jetzt = new Date()` als Parameter-Vorgabe (`istErschienen` u. a.) ohne Argument, Date als Objektwert, Parameter-Vorgabe oder Funktionsargument, `window.Date`/`self.Date`, `{ Date: D } = globalThis`,
+ * Eigene Grenze `erlaubtVorgabe` (02.12.2026): Funktionen mit Uhr-Vorgabe im Parameter (`jetzt = new Date()`, `= Date.now()`, `= todayIso()`)
+ * lesen die echte Uhr, wenn ein Test das Argument weglässt. Gemeldet wird jeder Testaufruf `f(…)`/`x.f(…)`, dessen Argumentzahl die Position
+ * des Uhr-Parameters nicht erreicht. Bewusst nur nach Namen (kein Typchecker, ein Lauf ~6 s): ein Name zählt nur, wenn alle seine Definitionen
+ * in Nicht-Test-Quellen die Vorgabe an derselben Position tragen; definiert die Testdatei den Namen selbst, zählt er dort nicht; Aufrufe mit Spread
+ * zählen nicht. Nicht erfasst: Optionen-Objekte (`{ jetzt = Date.now() } = {}`), Funktionen als Wert (`.map(f)`).
+ * Nicht erfasst: Date als Objektwert, Parameter-Vorgabe an Funktionen als Argument, `window.Date`/`self.Date`, `{ Date: D } = globalThis`,
  * `let D; D = Date`, `(0, Date)()`, `Date.call()`.
  * Gezählt wird im Syntaxbaum aller getrackten `*.test.*`-Dateien und aller Einträge von tools/check-logic-liste.txt.
  * Misst der Test die Uhr bewusst (Wartezeit, Alter einer Datei), steht in einem Kommentar derselben Zeile
@@ -29,7 +34,7 @@ const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
 const LISTE = 'tools/check-logic-liste.txt'
 const GRUND = /uhr-echt:\s*[^\s*/]/
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026.'
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026.'
 
 /** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
 function testdateien(quelle) {
@@ -139,6 +144,95 @@ export function fundstellen(quelle, liest = liestUhr) {
 /** Die Uhr über shared/time.ts: eigene Grenze `erlaubtIndirekt`, sonst hätte jede Zeile die direkte Grenze gehoben. */
 export const fundstellenIndirekt = (quelle) => fundstellen(quelle, liestUhrIndirekt)
 
+const QUELLNAME = /\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
+const FUNKTION = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n)
+
+/** Die Uhr als Wert: `new Date()`, `Date.now()`, `todayIso()`/`nowHhMm()` ohne Argument. */
+function istUhrWert(roh) {
+  const n = auspacken(roh)
+  if (ts.isCallExpression(n) && istJetzt(auspacken(n.expression))) return true
+  return liestUhr(n) || (ts.isCallExpression(n) && ruftAuf(n, ZEIT_HELFER) && n.arguments.length === 0)
+}
+
+/** Name, unter dem eine Funktion aufgerufen wird: eigener Name, `const f = () => …`, `{ f: () => … }`, `x.f = () => …`. */
+function funktionsName(fn) {
+  if (fn.name && (ts.isIdentifier(fn.name) || ts.isStringLiteralLike(fn.name))) return fn.name.text
+  const p = fn.parent
+  if (ts.isVariableDeclaration(p) && ts.isIdentifier(p.name)) return p.name.text
+  if (ts.isPropertyAssignment(p) && (ts.isIdentifier(p.name) || ts.isStringLiteralLike(p.name))) return p.name.text
+  if (ts.isBinaryExpression(p) && p.right === fn) {
+    if (ts.isIdentifier(p.left)) return p.left.text
+    if (ts.isPropertyAccessExpression(p.left)) return p.left.name.text
+  }
+  return undefined
+}
+
+/**
+ * Funktionen mit Rumpf und Name samt Position des ersten Parameters mit Uhr-Vorgabe (`jetzt = new Date()`), sonst -1.
+ * Destrukturierte Optionen (`{ jetzt = Date.now() } = {}`) bleiben außen vor: dort gibt es keine feste Argumentposition.
+ */
+export function funktionen(pfad, text) {
+  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const funde = []
+  const besuche = (n) => {
+    const name = FUNKTION(n) && n.body ? funktionsName(n) : undefined
+    if (name) funde.push({ name, pos: n.parameters.findIndex((p) => p.initializer !== undefined && istUhrWert(p.initializer)) })
+    ts.forEachChild(n, besuche)
+  }
+  besuche(sf)
+  return funde
+}
+
+/** Namen, deren sämtliche Definitionen die Uhr-Vorgabe an derselben Position tragen (sonst wäre ein Aufruf nicht zuzuordnen); -1 = keine Vorgabe, trifft nie. */
+export function uhrVorgaben(definitionen) {
+  const nach = new Map()
+  for (const { name, pos } of definitionen) nach.set(name, [...(nach.get(name) ?? []), pos])
+  const eindeutig = new Map()
+  for (const [name, positionen] of nach) if (positionen.every((p) => p === positionen[0])) eindeutig.set(name, positionen[0])
+  return eindeutig
+}
+
+/** Aufrufstelle `f(…)`/`x.f(…)` ohne Spread, deren Argumentzahl die Uhr-Position nicht erreicht. */
+function laesstUhrWeg(n, vorgaben, eigene) {
+  if (!ts.isCallExpression(n)) return false
+  const f = auspacken(n.expression)
+  const name = ts.isIdentifier(f) ? f.text : ts.isPropertyAccessExpression(f) ? f.name.text : undefined
+  const pos = name === undefined || eigene.has(name) ? undefined : vorgaben.get(name)
+  return pos !== undefined && n.arguments.length <= pos && !n.arguments.some(ts.isSpreadElement)
+}
+
+/** Aufrufe in einer Testdatei, die das Uhr-Argument weglassen; ein lokal neu definierter Name zählt nicht. */
+export function stellenOhneUhrArgument(pfad, text, vorgaben) {
+  const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
+  return stellenInQuelle(pfad, text, (n) => laesstUhrWeg(n, vorgaben, eigene))
+}
+
+/** Funktionen mit Uhr-Vorgabe in den Nicht-Test-Quellen; Zweideutigkeit wird an allen Definitionen eines Namens geprüft. */
+export function vorgabenImBestand(quelle, tests) {
+  const quellen = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 })
+    .split('\0')
+    .filter((p) => QUELLNAME.test(p) && !tests.includes(p))
+  const texte = new Map(quellen.map((p) => [p, readFileSync(join(quelle, p), 'utf8')]))
+  const kandidaten = new Set()
+  for (const [p, t] of texte) {
+    if (!/Date|todayIso|nowHhMm/.test(t)) continue
+    for (const f of funktionen(p, t)) if (f.pos >= 0) kandidaten.add(f.name)
+  }
+  const definitionen = []
+  for (const [p, t] of texte) {
+    if (![...kandidaten].some((k) => t.includes(k))) continue
+    definitionen.push(...funktionen(p, t))
+  }
+  return uhrVorgaben(definitionen)
+}
+
+/** Testaufrufe von Funktionen mit Uhr-Vorgabe ohne das Argument: die Uhr kommt dann still aus der Vorgabe. */
+export function fundstellenVorgabe(quelle) {
+  const tests = testdateien(quelle)
+  const vorgaben = vorgabenImBestand(quelle, tests)
+  return tests.flatMap((p) => stellenOhneUhrArgument(p, readFileSync(join(quelle, p), 'utf8'), vorgaben))
+}
+
 function argument(name, vorgabe) {
   const i = process.argv.indexOf(name)
   return i >= 0 ? resolve(process.argv[i + 1]) : vorgabe
@@ -162,6 +256,15 @@ function zuVielIndirekt(funde, erlaubt) {
   return 1
 }
 
+function zuVielVorgabe(funde, erlaubt) {
+  console.error(
+    `✖ Tests, die eine Funktion mit Uhr-Vorgabe (\`jetzt = new Date()\`, \`heute = todayIso()\`) ohne dieses Argument aufrufen: ${funde.length} statt höchstens ${erlaubt}.\n` +
+      'Die Uhr kommt dann still aus der Vorgabe; neue Tests reichen ein festes Datum hinein (tools/feste-uhr.ts), bewusst steht „uhr-echt: Grund“ als Kommentar in der Zeile.\n' +
+      'Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
+  )
+  return 1
+}
+
 function zahlDa(grenzen, feld) {
   if (Number.isInteger(grenzen[feld])) return true
   console.error(`✖ Grenzdatei: Feld „${feld}“ fehlt oder ist keine Zahl.`)
@@ -173,21 +276,24 @@ export function main() {
   const grenzDatei = argument('--grenzen', join(WURZEL, 'tools/uhr-in-tests-grenzen.json'))
   const funde = fundstellen(quelle)
   const indirekt = fundstellenIndirekt(quelle)
+  const vorgabe = fundstellenVorgabe(quelle)
   if (process.argv.includes('--liste')) {
-    console.log([...funde, ...indirekt].join('\n'))
+    console.log([...funde, ...indirekt, ...vorgabe].join('\n'))
     return 0
   }
   const grenzen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
-  if (!zahlDa(grenzen, 'erlaubt') || !zahlDa(grenzen, 'erlaubtIndirekt')) return 1
+  if (!zahlDa(grenzen, 'erlaubt') || !zahlDa(grenzen, 'erlaubtIndirekt') || !zahlDa(grenzen, 'erlaubtVorgabe')) return 1
   if (funde.length > grenzen.erlaubt) return zuViel(funde, grenzen.erlaubt)
   if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
+  if (vorgabe.length > grenzen.erlaubtVorgabe) return zuVielVorgabe(vorgabe, grenzen.erlaubtVorgabe)
   if (process.argv.includes('--festschreiben')) {
-    writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length }, null, 2) + '\n')
-    console.log(`Grenze auf ${funde.length} und indirekt ${indirekt.length} gesetzt.`)
+    writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length, erlaubtVorgabe: vorgabe.length }, null, 2) + '\n')
+    console.log(`Grenze auf ${funde.length}, indirekt ${indirekt.length} und Vorgabe ${vorgabe.length} gesetzt.`)
     return 0
   }
   console.log(`Uhr in Tests in Ordnung: ${funde.length} Vorkommen, höchstens ${grenzen.erlaubt} erlaubt.`)
   console.log(`Uhr über shared/time.ts in Ordnung: ${indirekt.length} Vorkommen, höchstens ${grenzen.erlaubtIndirekt} erlaubt.`)
+  console.log(`Uhr-Vorgabe ohne Argument in Ordnung: ${vorgabe.length} Vorkommen, höchstens ${grenzen.erlaubtVorgabe} erlaubt.`)
   return 0
 }
 

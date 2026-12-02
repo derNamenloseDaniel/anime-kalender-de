@@ -11,7 +11,7 @@ import { restSkripte } from './pr-bestand-vergleich.mjs'
 import { druecktVerstoessZeile, findeStummeAusgaenge, zaehleFehlerAusgaenge } from './bestand-verstoss-zeile.mjs'
 
 /** Prüfungen ohne Schlusszeile `VERSTÖSSE: <n>` (25.11.2026): nur sinken. Fehlt sie, ist `zaehleOderMelde` NaN und der PR rot trotz gleichem Stand wie main. */
-const BEKANNT = ['pipeline/check-staffel-ohne-seite-bestand.ts']
+const BEKANNT = []
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lies = (rel) => readFileSync(join(wurzel, rel), 'utf8')

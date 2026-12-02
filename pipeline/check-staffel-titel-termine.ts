@@ -253,7 +253,7 @@ pruefe('teileStaffelTitel: fährt jeden Plan und gibt seinen Sammeltitel zurück
   const schreiben = aufrufe('./bau/13-schreiben.ts', 'schreibeDatensatz')
   pruefe('13-schreiben: staffelSammel an schreibeZusatzdateien', /\bstaffelSammel\b/.test(args(schreiben, 'schreibeZusatzdateien') ?? ''), args(schreiben, 'schreibeZusatzdateien'))
   const zusatz = aufrufe('./bau/13-4-zusatzdateien.ts', 'schreibeZusatzdateien')
-  pruefe('13-4: schreibeFolgenDateien(…, releases, staffelSammel)', args(zusatz, 'schreibeFolgenDateien') === '[...titles.values()]|releases|staffelSammel', args(zusatz, 'schreibeFolgenDateien'))
+  pruefe('13-4: schreibeFolgenDateien(…, releases, staffelSammel, Cartoons)', args(zusatz, 'schreibeFolgenDateien') === '[...titles.values()]|releases|staffelSammel|cartoonsAusReleases(releases)', args(zusatz, 'schreibeFolgenDateien'))
   const folgen = aufrufe('./bau/folgen-dateien.ts', 'schreibeFolgenDateien')
   pruefe('folgen-dateien: Sammelsicht vor der Schleife', args(folgen, 'sammelSicht') === 'nachSchnitt|releasesNachSchnitt|staffelSammel', args(folgen, 'sammelSicht'))
 }

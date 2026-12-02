@@ -4,6 +4,7 @@
  * Die Zusicherungen ohne Dateizugriff auf den Bestand stehen in `check-logic.ts`.
  */
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { istFolgenDatei } from './lib/folgen-dateiname.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { belegeUeberFolgenzahl } from './lib/dub-confirmed.ts'
@@ -159,7 +160,7 @@ console.log('\nWerktitel gegen Teiltitel')
 {
   /* Gegenprobe am echten Bestand: Jede Folgendatei steht nach der Übersetzung auch im Verzeichnis, und umgekehrt. */
   const { akVon } = ladeAkVon('data/kennungen.json')
-  const dateien = readdirSync('public/data/folgen').filter((f) => /^\d+\.json$/.test(f)).map((f) => akVon(Number(f.slice(0, -5))))
+  const dateien = readdirSync('public/data/folgen').filter(istFolgenDatei).map((f) => akVon(Number(f.slice(0, -5))))
   const index = new Set(uebersetzeDatei('folgen/index.json', JSON.parse(readFileSync('public/data/folgen/index.json', 'utf8')) as number[], akVon) as number[])
   pruefe('Folgenverzeichnis deckt jede Folgendatei (nach Übersetzung)', dateien.length === index.size && dateien.every((k) => index.has(k)), `${dateien.length} Dateien, ${index.size} im Verzeichnis`)
 }

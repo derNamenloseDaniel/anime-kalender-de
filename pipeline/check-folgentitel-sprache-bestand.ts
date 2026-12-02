@@ -8,6 +8,7 @@ import { englischeTitel, unuebersetzteNummern } from './bau/folgentitel-englisch
 import { fremdtitelZahl, istPlatzhalter, type FolgeQuelle } from './bau/folgentitel-zeilen.ts'
 import { pruefeLuecken } from './lib/folgentitel-luecke-bestand.ts'
 import { pruefeStaffelQuote } from './lib/folgentitel-staffel-quote-bestand.ts'
+import { istFolgenDatei } from './lib/folgen-dateiname.ts'
 
 const roh = JSON.parse(readFileSync('data/anisearch-folgen.json', 'utf8')) as Record<string, { folgen?: FolgeQuelle[] }>
 const kitsu = JSON.parse(readFileSync('data/kitsu-folgen.json', 'utf8')) as Record<string, { f?: [number, string, number][] }>
@@ -18,7 +19,7 @@ const zuordnung = JSON.parse(readFileSync('data/anisearch.json', 'utf8')) as Rec
 let listen = 0
 let titel = 0
 let fremd = 0
-for (const datei of readdirSync('public/data/folgen').filter((f) => /^\d+\.json$/.test(f))) {
+for (const datei of readdirSync('public/data/folgen').filter(istFolgenDatei)) {
   const id = datei.slice(0, -5)
   const liste = JSON.parse(readFileSync(`public/data/folgen/${datei}`, 'utf8')) as { f: [number, string][] }
   const asId = zuordnung[id]?.anisearchId

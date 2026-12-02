@@ -32,6 +32,7 @@ import { englischeTitel, ohneEnglischeTitel } from './folgentitel-englisch.ts'
 import { folgenZeilen } from './folgentitel-zeilen.ts'
 import { eineZeileJeNummer } from './folgen-nummern.ts'
 import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
+import { staffelnAusReleases } from './folgen-staffeln-aus-releases.ts'
 import { sammelSicht, schreibeFolgenEintrag } from './staffel-folgen-schreiben.ts'
 import type { StaffelSammel } from './staffel-titel.ts'
 import { ladeStaffelGrenzen, letzteFolgen, mitStapelFolgen, offeneStaffeln, staffelFeld, staffelListen, staffelNamen, staffelNamenFeld, zaehleFolgen } from '../lib/pokemon-staffeln.ts'
@@ -109,7 +110,21 @@ export function ohneUnuebersetzte(t: Title, f: Folge[] | undefined, asFolgen: Fo
   return ohneEnglischeTitel(f, asDe, englischeTitel(q.kitsu[String(t.id)], q.tmdbFolgen[String(t.id)], asFolgen))
 }
 
-export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt: Release[], staffelSammel: StaffelSammel[] = []): void {
+/** Titel ohne Folgenliste, deren Staffeln belegte Termine nennen (Cartoons): Datei nur mit `de` und `s`, ohne `zaehlung.json`-Zeile (der Kopf zählt weiter wie bisher). */
+function schreibeAbgeleiteteStaffeln(ordner: string, titel: Title[], releasesJeTitel: Map<number, Release[]>, heute: string, index: number[]): void {
+  const mitDatei = new Set(index)
+  for (const t of titel) {
+    const rs = releasesJeTitel.get(t.id) ?? []
+    const s = mitDatei.has(t.id) ? undefined : staffelnAusReleases(t, rs)
+    if (!s) continue
+    /* Deutsch höchstens bis zum Ende von Staffel 1: die abgeleiteten Staffeln sind angekündigt, ein Weg ohne Bereiche belegt sie nicht. */
+    writeJson(`${ordner}/${t.id}.json`, { f: [], de: deutscheFolgen(t, undefined, heute, s[0]![2]!, hoechsteFolgeJeAnbieter(rs, heute)), s })
+    index.push(t.id)
+  }
+}
+
+/** `ohneListe`: Titel außerhalb des Hauptbestands (Cartoons mit Termin), nur für die abgeleiteten Staffeln. */
+export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt: Release[], staffelSammel: StaffelSammel[] = [], ohneListe: Title[] = []): void {
   const { titel, releases } = sammelSicht(nachSchnitt, releasesNachSchnitt, staffelSammel)
   const sammelJeId = new Map(staffelSammel.map((s) => [s.plan.sammel, s]))
   const roh = readJson<Record<string, { folgen?: Folge[] }>>('data/anisearch-folgen.json', {})
@@ -165,6 +180,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     schreibeFolgenEintrag(ordner, t.id, datei, offen.has(t.id) ? [...z, 1] : z, sammelJeId.get(t.id), { index, zaehlung })
     folgenGesamt += f.length
   }
+  schreibeAbgeleiteteStaffeln(ordner, [...titel, ...ohneListe], releasesJeTitel, heute, index)
   writeJson(`${ordner}/index.json`, index.sort((a, b) => a - b))
   writeJson(`${ordner}/zaehlung.json`, zaehlung)
   log(`${index.length} Folgenlisten geschrieben (${folgenGesamt} Folgen, ${verschmolzen} doppelte Nummern aus aniSearch zusammengeführt)`)

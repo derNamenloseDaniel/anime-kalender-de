@@ -5,6 +5,7 @@
  * ausgenommen: Dort ist jede Staffel ein Abschnitt der Seite (F157).
  */
 import type { Release, Title } from '../../shared/types.ts'
+import type { StaffelZeile } from '../../shared/staffel-folge.ts'
 
 export type StaffelOhneSeite = { slug: string; titleId: number; titel: string; ab: number; am: string }
 
@@ -44,4 +45,12 @@ export function bestandUrteil(faelle: StaffelOhneSeite[], bekannt: ReadonlyMap<s
     ...erledigt.map((s) => `FEHLER: ${s} steht in BEKANNT, ist aber kein Fall mehr — Eintrag streichen`),
   ]
   return { rot: neu.length > 0 || erledigt.length > 0, meldungen }
+}
+
+/**
+ * Fälle, deren Staffel keinen Reiter hat (02.12.2026, The Mighty Nein): kein Abschnitt `s` der Detaildatei beginnt bei der ersten Folge des Release.
+ * Eine Seite ohne Datei, ohne `s` oder mit `s` ohne diese Staffel zeigt die Staffel nur als Termin der ersten (`sJeTitel`: Kennung → `s`).
+ */
+export function ohneReiter(faelle: StaffelOhneSeite[], sJeTitel: ReadonlyMap<number, StaffelZeile[]>): StaffelOhneSeite[] {
+  return faelle.filter((f) => !(sJeTitel.get(f.titleId) ?? []).some(([, von]) => von === f.ab))
 }

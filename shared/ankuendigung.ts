@@ -85,14 +85,11 @@ export function synchroOhneTagGiltBis(zeitraum: string | undefined, stand: strin
 export const synchroOhneTagGilt = (m: { omu?: string; datum?: string; zeitraum?: string }, am: string, heute: string): boolean =>
   m.omu === 'synchro-angekuendigt' && m.datum === undefined && heute <= synchroOhneTagGiltBis(m.zeitraum, am)
 
-/** Die Zeile unter „Deutsche Synchro angekündigt“ im Antwortkasten: „KSM · Blu-ray · 2026“, in der Form der Simulcast-Zeile (`ankuendigungZeile`). */
-export const synchroOhneTagZeile = (a: SynchroAnkuendigung): string => [a.anbieter, a.ausgabe, a.zeitraum].filter(Boolean).join(' · ')
+/** Die Zeile unter „Deutsche Synchro angekündigt“ im Antwortkasten: „KSM · 2027“, in der Form der Simulcast-Zeile (`ankuendigungZeile`). */
+export const synchroOhneTagZeile = (a: SynchroAnkuendigung): string => [a.anbieter, a.zeitraum].filter(Boolean).join(' · ')
 
-/** „Blu-ray bei KSM, 2027“: was angekündigt ist, ohne Tag. Seite, Mail und Antwortkasten sagen es gleich. */
-export function synchroOhneTagWas(a: { anbieter?: string; ausgabe?: string; zeitraum?: string }): string {
-  const wo = a.ausgabe ? `${a.ausgabe} bei ${a.anbieter}` : `bei ${a.anbieter}`
-  return [wo, a.zeitraum].filter(Boolean).join(', ')
-}
+/** „bei KSM, 2027“: was angekündigt ist, ohne Tag. Seite und Mail sagen es gleich. */
+export const synchroOhneTagWas = (a: { anbieter?: string; zeitraum?: string }): string => [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join(', ')
 
 /**
  * Der widerlegte deutsche Termin eines Titels: ein widerlegter Release und kein einziges Ereignis (Wochenprogramm führt nur die

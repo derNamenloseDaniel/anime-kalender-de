@@ -25,7 +25,6 @@ export function synchroOhneTagMeldungen(
         art: 'angekuendigt' as const,
         titel: t,
         anbieter: e.anbieter,
-        ...(e.ausgabe ? { ausgabe: e.ausgabe } : {}),
         ...(e.zeitraum ? { zeitraum: e.zeitraum } : {}),
         quelle: e.quelle,
         belege: [{ url: e.quelle, name: hostVon(e.quelle) }],

@@ -4,7 +4,7 @@
  * kein Synchro-Beleg. Die Datei führt auch die verworfenen Vorschläge des Anime2You-Lesers mit Grund, damit der Wächter
  * (`pipeline/check-synchro-ohne-tag.ts`) jeden deutschen Vorschlag ohne Tag einem Satz zuordnen kann. Ein Fehler in der Datei bricht ab.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import type { SynchroAnkuendigung } from '../../shared/ankuendigung-typ.ts'
@@ -26,11 +26,13 @@ interface Roh {
   stand?: unknown
   anilistId?: unknown
   anbieter?: unknown
-  ausgabe?: unknown
   zeitraum?: unknown
   zitat?: unknown
   verworfen?: unknown
 }
+
+/** Ein unbekanntes Feld (Tippfehler „zeitram“) fiele sonst still weg. */
+const FELDER = new Set(['titel', 'quelle', 'stand', 'anilistId', 'anbieter', 'zeitraum', 'zitat', 'verworfen'])
 
 /** Ein Satz je Artikel und Titel: so findet der Wächter den Vorschlag wieder. */
 export const vorschlagSchluessel = (v: { quelle: string; titel: string }): string => `${v.quelle}|${v.titel}`
@@ -41,6 +43,8 @@ function pruefeKopf(e: Roh, wo: string): { titel: string; quelle: string; stand:
   const titel = text(e.titel)
   const quelle = text(e.quelle)
   const stand = text(e.stand)
+  const fremd = Object.keys(e).filter((k) => !FELDER.has(k))
+  if (fremd.length) throw new Error(`${wo}: unbekanntes Feld ${fremd.join(', ')}`)
   if (!titel) throw new Error(`${wo}: titel fehlt`)
   if (!quelle || !/^https:\/\//.test(quelle)) throw new Error(`${wo}: quelle ist keine Adresse`)
   if (!stand || !/^\d{4}-\d{2}-\d{2}$/.test(stand)) throw new Error(`${wo}: stand ist kein JJJJ-MM-TT in Anführungszeichen`)
@@ -54,20 +58,23 @@ function alsEintrag(e: Roh, kopf: { titel: string; quelle: string; stand: string
   if (!anbieter) throw new Error(`${wo}: anbieter fehlt`)
   if (!zitat) throw new Error(`${wo}: zitat fehlt`)
   if (e.zeitraum !== undefined && !text(e.zeitraum)) throw new Error(`${wo}: zeitraum ist kein Text (Jahr in Anführungszeichen)`)
-  if (e.ausgabe !== undefined && !text(e.ausgabe)) throw new Error(`${wo}: ausgabe ist kein Text`)
   return {
     ...kopf,
     anilistId: e.anilistId as number,
     anbieter,
     zitat,
-    ...(text(e.ausgabe) ? { ausgabe: text(e.ausgabe) } : {}),
     ...(text(e.zeitraum) ? { zeitraum: text(e.zeitraum) } : {}),
   }
 }
 
-/** Liest die Datei unter `wurzel`: Einträge (Titel mit Ankündigung) und Verwürfe (Vorschlag mit Grund). */
+/**
+ * Liest die Datei unter `wurzel`: Einträge (Titel mit Ankündigung) und Verwürfe (Vorschlag mit Grund). Fehlt sie, gibt es keine:
+ * die Bau-Kulissen (34 Prüfungen mit eigener Wurzel) legen sie nicht an; dass sie im Repo steht, sichert `pipeline/check-synchro-ohne-tag.ts`.
+ */
 export function synchroAnkuendigungenLaden(wurzel: string): { eintraege: SynchroEintrag[]; verworfen: SynchroVerwurf[] } {
-  const roh = (yaml.load(readFileSync(resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI), 'utf8')) ?? []) as Roh[]
+  const pfad = resolve(wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)
+  if (!existsSync(pfad)) return { eintraege: [], verworfen: [] }
+  const roh = (yaml.load(readFileSync(pfad, 'utf8')) ?? []) as Roh[]
   if (!Array.isArray(roh)) throw new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`)
   const eintraege: SynchroEintrag[] = []
   const verworfen: SynchroVerwurf[] = []

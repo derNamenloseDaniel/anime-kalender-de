@@ -25,8 +25,6 @@ export interface TitelAnkuendigung {
 export interface SynchroAnkuendigung {
   /** Verlag oder Dienst im Klartext („KSM“, „Crunchyroll“). */
   anbieter: string
-  /** Die Ausgabe, wo die Quelle sie nennt („Blu-ray“, „Disc“). */
-  ausgabe?: string
   /** Der Zeitraum wörtlich aus der Quelle; fehlt, wo sie keinen nennt („folgt später“). */
   zeitraum?: string
   quelle: string

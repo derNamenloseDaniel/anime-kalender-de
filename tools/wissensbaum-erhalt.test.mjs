@@ -1,0 +1,187 @@
+// Test für tools/wissensbaum-erhalt.mjs: Inventur, Satzabgleich je Datei samt Ausnahmen, Verweisgrammatik und
+// Erreichbarkeit, Prozessfälle; dazu das echte Paar (alte bauer.md gegen Kern plus Blätter) in einer Wegwerf-Kopie mit den
+// Mutanten des Prüfers aus Runde 1 (PR 5721) und der Größenwächter für Kern und Blätter.
+import assert from 'node:assert/strict'
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { erreichbarkeit, inventur, saetze, vergleiche, verweise } from './wissensbaum-erhalt.mjs'
+
+const WERKZEUG = join(import.meta.dirname, 'wissensbaum-erhalt.mjs')
+const REPO = join(import.meta.dirname, '..')
+const KERN_GRENZE = 20000
+const BLATT_GRENZE = 3000
+const lauf = (cwd, ...a) => spawnSync(process.execPath, [WERKZEUG, ...a], { cwd, encoding: 'utf8', timeout: 30000 })
+
+function inventurFaelle() {
+  const inv = inventur('K47–K49 und K16b, K1. Lehre 214 und Lehre 29.11.2026. `tools/a.mjs` und tools/b.mjs ohne Backticks, `C:/x/y.md`')
+  assert.deepEqual([...inv.k].sort(), ['K1', 'K16b', 'K47', 'K48', 'K49'], 'Spanne aufgelöst, Buchstabe bleibt')
+  assert.deepEqual([...inv.lehre], ['Lehre 214'], 'Lehre mit Datum ist keine Nummer')
+  assert.deepEqual([...inv.pfade], ['tools/a.mjs'], 'nur Repo-Pfade in Backticks')
+  assert.equal(inventur('RK5 K5x0 K12-K13').k.has('K5'), false, 'K nach Buchstabe zählt nicht')
+  assert.deepEqual([...inventur('K12-K13').k].sort(), ['K12', 'K13'], 'Spanne mit Bindestrich')
+}
+
+function satzFaelle() {
+  const s = saetze('- **Erster Satz** mit genug Zeichen für die Grenze. Zweiter Satz, ebenfalls lang genug dafür; kurz: x\n## Kopf')
+  assert.deepEqual(s.liste, ['- Erster Satz mit genug Zeichen für die Grenze.', 'Zweiter Satz, ebenfalls lang genug dafür;'])
+  assert.equal(s.kurz, 3, '„kurz:“, „x“ und „## Kopf“ liegen unter der Grenze')
+  assert.deepEqual(saetze('a'.repeat(30)).liste, ['a'.repeat(30)], '30 Zeichen zählen')
+  assert.deepEqual(saetze('a'.repeat(29)), { liste: [], kurz: 1 }, '29 Zeichen sind kurz')
+  const VORHER = 'Regel K4 gilt immer und überall, Lehre 256. Werkzeug `tools/bau-vergleich.mjs` vor dem Push fahren.'
+  const S1 = 'Regel K4 gilt immer und überall, Lehre 256.'
+  const S2 = 'Werkzeug `tools/bau-vergleich.mjs` vor dem Push fahren.'
+  const voll = vergleiche(VORHER, [`Kern: ${S1}`, `Blatt: **${S2}**`])
+  assert.deepEqual(voll.fehlt, [], 'auf zwei Dateien verteilt, Fett-Marken stören nicht')
+  assert.deepEqual(voll.zaehler, { saetze: '2/2', kurz: 0, k: '1/1', lehre: '1/1', pfade: '1/1' })
+  assert.equal(voll.gesamt, 2)
+  assert.deepEqual(vergleiche(S1, ['Regel K4 gilt immer und\nüberall, Lehre 256.']).fehlt, [], 'Zeilenumbruch im Blatt stört nicht')
+  assert.deepEqual(vergleiche(S1, ['Regel K4 gilt  immer und überall, Lehre 256.']).fehlt, [], 'doppeltes Leerzeichen stört nicht')
+  assert.deepEqual(vergleiche(VORHER, [S1, S2.replace('Push', 'Merge')]).fehlt, [`fehlt Satz: ${S2}`], 'geänderter Satz fehlt')
+  const geteilt = vergleiche(VORHER, [S1 + ' Werkzeug `tools/bau-vergleich.mjs`', 'vor dem Push fahren.'])
+  assert.deepEqual(geteilt.fehlt, [`fehlt Satz: ${S2}`], 'Satzhälften in zwei Dateien gelten nicht')
+  const gruende = [{ satz: S2, grund: 'A4' }]
+  assert.deepEqual(vergleiche(VORHER, [S1, 'K4 `tools/bau-vergleich.mjs`'], gruende).fehlt, [], 'Ausnahme mit Grund')
+  const leererGrund = vergleiche(VORHER, [S1, '`tools/bau-vergleich.mjs`'], [{ satz: S2, grund: ' ' }])
+  assert.deepEqual(leererGrund.fehlt, [`fehlt Satz: ${S2}`, `Ausnahme ohne Grund: ${S2}`], 'Ausnahme ohne Grund deckt nichts')
+  assert.deepEqual(vergleiche(VORHER, [S1, S2], gruende).fehlt, [`Ausnahme greift nicht: ${S2}`], 'Satz steht doch noch da')
+  const fremd = [{ satz: 'Diesen Satz gab es vorher gar nicht, nie.', grund: 'x' }]
+  assert.deepEqual(vergleiche(VORHER, [S1, S2], fremd).fehlt, ['Ausnahme greift nicht: Diesen Satz gab es vorher gar nicht, nie.'])
+  assert.deepEqual(vergleiche(VORHER, [S1, S2.replace('`tools/bau-vergleich.mjs`', 'X'), 'K4 Lehre 256']).fehlt.slice(-1), ['fehlt: tools/bau-vergleich.mjs'])
+  assert.deepEqual(vergleiche('`tools/a.mjs`', ['ende `tools/a.mjs', 'b` anfang']).fehlt, ['fehlt: tools/a.mjs'], 'offener Backtick paart sich nicht über die Dateigrenze')
+  assert.equal(vergleiche('kurz', ['x']).gesamt, 0)
+}
+
+function verweisFaelle() {
+  const KERN = 'Ordner `b/` (B) und `t/x/` (T).\nBlätter: B eins (vor dem Bau), T zwei (vor dem Test).\nText\nBlatt: B drei (am Ende).\n'
+  assert.deepEqual(verweise(KERN), { ziele: ['b/eins.md', 't/x/zwei.md', 'b/drei.md'], fehler: [] })
+  assert.deepEqual(verweise(KERN.replace(' (vor dem Test)', '')).fehler, ['Verweis ohne Auslöser: T zwei'])
+  assert.deepEqual(verweise(KERN.replace(' (am Ende)', ' ()')).fehler, ['Verweis ohne Auslöser: B drei'])
+  assert.deepEqual(verweise(KERN.replace('T zwei', 'Q zwei')).fehler, ['Verweis mit unbekanntem Kürzel: Q zwei'])
+  assert.deepEqual(verweise(KERN.replace('(am Ende).', '(am Ende)')).fehler, ['Verweiszeile nicht lesbar: Blatt: B drei (am Ende)'])
+  assert.deepEqual(verweise('Blätter siehe unten.\n- Blätter: B eins (x).').ziele, [], 'nur Zeilen, die mit „Blätter:“/„Blatt:“ beginnen')
+  const w = join(tmpdir(), 'wurzel')
+  const blaetter = ['b/eins.md', 't/x/zwei.md', 'b/drei.md'].map((p) => join(w, p))
+  assert.deepEqual(erreichbarkeit(KERN, blaetter, w), { fehler: [], zaehler: '3/3' })
+  const ohne = erreichbarkeit(KERN, blaetter.slice(1), w)
+  assert.deepEqual(ohne, { fehler: ['Verweis ohne Blatt: b/eins.md'], zaehler: '2/2' })
+  const extra = erreichbarkeit(KERN, [...blaetter, join(w, 'b/vier.md')], w)
+  assert.deepEqual(extra, { fehler: ['Blatt ohne Verweis: b/vier.md'], zaehler: '3/4' })
+}
+
+function prozessFaelle() {
+  const wurzel = mkdtempSync(join(tmpdir(), 'wb-erhalt-'))
+  try {
+    const satz = 'Dieser Satz steht vorher und nachher wörtlich da.'
+    writeFileSync(join(wurzel, 'vorher.md'), `${satz} K4\n`)
+    mkdirSync(join(wurzel, 'baum', 'b', 'tief'), { recursive: true })
+    writeFileSync(join(wurzel, 'kern.md'), 'Ordner `baum/b/` (B).\nBlätter: B eins (immer).\n')
+    writeFileSync(join(wurzel, 'baum', 'b', 'eins.md'), `${satz} K4`)
+    writeFileSync(join(wurzel, 'baum', 'b', 'notiz.txt'), 'kein Blatt')
+    const args = ['--vorher', 'vorher.md', '--kern', 'kern.md', '--baum', 'baum']
+    const gruen = lauf(wurzel, ...args)
+    assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+    const zeile = 'Erhalt: Sätze 1/1 (0 Ausnahmen, 1 kurz), K 1/1, Lehre 0/0, Pfade 0/0; Blätter 1/1 verwiesen; Kern 47 Zeichen'
+    assert.match(gruen.stdout, new RegExp(`^${zeile.replace(/[()/]/g, '\\$&')}$`, 'm'), 'nur .md, Kürzel relativ zum Arbeitsordner')
+    writeFileSync(join(wurzel, 'baum', 'b', 'tief', 'zwei.md'), 'x')
+    const tief = lauf(wurzel, ...args)
+    assert.equal(tief.status, 1, 'Unterordner werden gelesen')
+    assert.match(tief.stdout, /^Blatt ohne Verweis: baum\/b\/tief\/zwei\.md$/m)
+    rmSync(join(wurzel, 'baum', 'b', 'tief'), { recursive: true })
+    writeFileSync(join(wurzel, 'leer.md'), 'kurz')
+    const leer = lauf(wurzel, '--vorher', 'leer.md', '--kern', 'kern.md', '--baum', 'baum')
+    assert.equal(leer.status, 1, 'Vorher ohne Sätze ist rot')
+    assert.match(leer.stderr, /^Vorher-Datei ohne Sätze/m)
+    writeFileSync(join(wurzel, 'aus.json'), JSON.stringify([{ satz, grund: 'g' }]))
+    const aus = lauf(wurzel, ...args, '--ausnahmen', 'aus.json')
+    assert.equal(aus.status, 1, 'Ausnahme für einen erhaltenen Satz ist rot')
+    assert.match(aus.stdout, /^Ausnahme greift nicht: Dieser Satz/m)
+    for (const fehlt of ['--vorher', '--kern', '--baum']) {
+      const i = args.indexOf(fehlt)
+      const r = lauf(wurzel, ...args.slice(0, i), ...args.slice(i + 2))
+      assert.equal(r.status, 2, `ohne ${fehlt}`)
+      assert.match(r.stderr, /^Aufruf: node tools\/wissensbaum-erhalt\.mjs/m)
+    }
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
+const ECHT = ['--vorher', 'tools/wissensbaum/bauer-vorher.txt', '--kern', '.claude/agents/bauer.md', '--baum', '.claude/baum']
+const AUSNAHMEN = ['--ausnahmen', 'tools/wissensbaum/bauer-ausnahmen.json']
+
+/** Echtes Paar in eine Wegwerf-Wurzel kopieren, `aendern` darauf anwenden, Werkzeug dort fahren. */
+function echtLauf(aendern = () => {}) {
+  const w = mkdtempSync(join(tmpdir(), 'wb-echt-'))
+  try {
+    for (const p of ['tools/wissensbaum', '.claude/agents/bauer.md', '.claude/baum']) cpSync(join(REPO, p), join(w, p), { recursive: true })
+    aendern(w)
+    return lauf(w, ...ECHT, ...AUSNAHMEN)
+  } finally {
+    rmSync(w, { recursive: true, force: true })
+  }
+}
+
+function ersetze(w, pfad, alt, neu) {
+  const text = readFileSync(join(w, pfad), 'utf8')
+  assert.ok(text.includes(alt), `${pfad} enthält ${alt}`)
+  writeFileSync(join(w, pfad), text.split(alt).join(neu))
+}
+
+function echtesPaar() {
+  const gruen = echtLauf()
+  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+  const m = /^Erhalt: Sätze 612\/615 \(3 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 30\/30 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
+  assert.ok(m, gruen.stdout)
+  const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
+  assert.equal(ausnahmen.length, 3, 'nur die drei Sätze aus A4 (PR 5721) sind geändert')
+  const blattWeg = ['bauen/runden', 'bauen/patchnotes', 'bauen/rolle-und-grenzen', 'pruefen/testen/zusagen']
+  for (const b of blattWeg) {
+    const r = echtLauf((w) => rmSync(join(w, '.claude/baum', `${b}.md`)))
+    assert.equal(r.status, 1, `Blatt ${b} gelöscht`)
+    assert.match(r.stdout, new RegExp(`^Verweis ohne Blatt: \\.claude/baum/${b}\\.md$`, 'm'))
+    assert.match(r.stdout, /^fehlt Satz: /m, `${b}: Wortlaut verloren`)
+  }
+  const lehre = echtLauf((w) => {
+    const tests = join(w, '.claude/baum/pruefen/testen/tests.md')
+    const zeilen = readFileSync(tests, 'utf8').split('\n')
+    const rest = zeilen.filter((z) => !z.startsWith('- **Fremde Werte aus echter Ausgabe (Lehre 284'))
+    assert.equal(rest.length, zeilen.length - 1)
+    writeFileSync(tests, rest.join('\n'))
+  })
+  assert.equal(lehre.status, 1, 'Satz zu Lehre 284 gelöscht (die Inventur allein sieht es nicht: Lehre 284 steht auch anderswo)')
+  assert.match(lehre.stdout, /^fehlt Satz: - Fremde Werte aus echter Ausgabe \(Lehre 284, 29\.11\.2026\): Vergleicht/m)
+  assert.match(lehre.stdout, /, Lehre 24\/24, /)
+  const ohneZeilen = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', '\nBlätter: ', '\nBlaetter: '))
+  assert.equal(ohneZeilen.status, 1, 'alle „Blätter:“-Zeilen entfernt')
+  assert.match(ohneZeilen.stdout, /; Blätter 2\/30 verwiesen;/)
+  const ohneAusloeser = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', 'B runden (nach dem Prüferurteil, vor dem Bericht)', 'B runden'))
+  assert.equal(ohneAusloeser.status, 1)
+  assert.match(ohneAusloeser.stdout, /^Verweis ohne Auslöser: B runden$/m)
+  const altWieder = echtLauf((w) => ersetze(w, '.claude/baum/bauen/pr-ablauf.md', 'von der Basis), dann die Tabelle in beruehrt-1 bis beruehrt-3;', 'von main), dann die Tabelle oben;'))
+  assert.equal(altWieder.status, 1, 'alter Satz wieder da: Ausnahme veraltet')
+  assert.match(altWieder.stdout, /^Ausnahme greift nicht: `umfang-grenzen\.json` von main\), dann die Tabelle oben;$/m)
+  return Number(m[1])
+}
+
+function groessen(kernZeichen) {
+  const kern = readFileSync(join(REPO, '.claude/agents/bauer.md'), 'utf8').length
+  assert.equal(kern, kernZeichen, 'Werkzeug zählt dieselben Zeichen')
+  assert.ok(kern <= KERN_GRENZE, `Kern ${kern} Zeichen über ${KERN_GRENZE}: Text ins Blatt verschieben`)
+  const ordner = join(REPO, '.claude/baum')
+  const blaetter = readdirSync(ordner, { recursive: true }).filter((p) => p.endsWith('.md'))
+  assert.equal(blaetter.length, 30)
+  for (const b of blaetter) {
+    const n = readFileSync(join(ordner, b), 'utf8').length
+    assert.ok(n <= BLATT_GRENZE, `Blatt ${b}: ${n} Zeichen über ${BLATT_GRENZE}`)
+  }
+  return { kern, blaetter: blaetter.length }
+}
+
+inventurFaelle()
+satzFaelle()
+verweisFaelle()
+prozessFaelle()
+const g = groessen(echtesPaar())
+console.log(`wissensbaum-erhalt ok: echtes Paar grün, 8 Mutanten am echten Paar rot, Kern ${g.kern}/${KERN_GRENZE} Zeichen, ${g.blaetter} Blätter je ≤ ${BLATT_GRENZE}`)

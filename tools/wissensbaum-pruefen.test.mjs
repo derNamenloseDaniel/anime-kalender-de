@@ -124,6 +124,9 @@ function prozessFaelle() {
     rmSync(join(w, '.claude/agents/bauer.md'))
     writeFileSync(join(w, 'tools/wissensbaum/grenzen.json'), JSON.stringify(GRENZEN))
     assert.equal(lauf(w).status, 2, 'Kern fehlt: Aufruffehler, kein stilles Grün')
+    writeFileSync(join(w, '.claude/agents/bauer.md'), KERN)
+    rmSync(join(w, '.claude/baum'), { recursive: true })
+    assert.equal(lauf(w).status, 2, 'Baum-Ordner fehlt: Aufruffehler, nicht „0 Blätter, grün“')
   } finally {
     rmSync(w, { recursive: true, force: true })
   }

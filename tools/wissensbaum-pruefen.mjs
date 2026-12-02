@@ -4,7 +4,8 @@
 // `pruefeDatei()` aus `.claude/hooks/anleitungs-pfade.js`; Grenzen stehen in `tools/wissensbaum/grenzen.json`.
 // Knoten: Kerne = Schlüssel von `kerne`; unter `.claude/baum/` ist jede `INDEX.md` ein Index (Wurzel der Erreichbarkeit,
 // die lädt später die Wurzel), jede andere `.md` ein Blatt; `archiv/` ist ausgenommen (keine Grenze, nie geladen).
-// Aufruf: node tools/wissensbaum-pruefen.mjs [--grenzen <json>]   (Arbeitsordner = Repo-Wurzel)
+// Eigene `erreichbar()` und `mdDateien()` statt `erreichbarkeit()` aus `wissensbaum-erhalt.mjs`: die kennt nur einen Kern, keine Indizes und kein `archiv/`.
+// Aufruf: node tools/wissensbaum-pruefen.mjs   (Arbeitsordner = Repo-Wurzel)
 // Exit 0 = grün, 1 = Fund, 2 = Aufruffehler (Grenzen unlesbar, Kern fehlt).
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
@@ -83,7 +84,7 @@ export function erreichbar(wurzel, kerne, indizes, blaetter) {
 /** Alle Prüfungen am Baum unter `wurzel`; liefert Funde und Zähler für die Schlusszeile. */
 export function pruefeBaum(wurzel, grenzen) {
   const kerne = Object.entries(grenzen.kerne).map(([datei, grenze]) => [datei, readFileSync(join(wurzel, datei), 'utf8'), grenze])
-  const dateien = existsSync(join(wurzel, BAUM)) ? mdDateien(join(wurzel, BAUM)) : []
+  const dateien = mdDateien(join(wurzel, BAUM))
   const istIndex = (p) => p.endsWith(`${sep}INDEX.md`)
   const indizes = dateien.filter(istIndex).map((p) => [posix(relative(wurzel, p)), readFileSync(p, 'utf8')])
   const blattPfade = dateien.filter((p) => !istIndex(p))
@@ -100,12 +101,10 @@ export function pruefeBaum(wurzel, grenzen) {
   return { fehler, zaehler }
 }
 
-export function main(argv, wurzel = process.cwd()) {
-  const i = argv.indexOf('--grenzen')
-  const datei = i >= 0 ? argv[i + 1] : join(wurzel, 'tools/wissensbaum/grenzen.json')
+export function main(wurzel = process.cwd()) {
   let ergebnis
   try {
-    ergebnis = pruefeBaum(wurzel, JSON.parse(readFileSync(datei, 'utf8')))
+    ergebnis = pruefeBaum(wurzel, JSON.parse(readFileSync(join(wurzel, 'tools/wissensbaum/grenzen.json'), 'utf8')))
   } catch (e) {
     console.error(`wissensbaum-pruefen: ${e.message}`)
     return 2
@@ -115,4 +114,4 @@ export function main(argv, wurzel = process.cwd()) {
   return ergebnis.fehler.length ? 1 : 0
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2))
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main()

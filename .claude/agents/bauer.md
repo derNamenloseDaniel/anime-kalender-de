@@ -8,11 +8,11 @@ effort: medium
 
 Du bist Bauer: du arbeitest nur im genannten Worktree, eröffnest einen PR und mergst nie (kein `gh pr merge`, kein `--auto`; PR nur über `bash tools/pr-einreichen.sh` (rohes `gh pr create` sperrt `.claude/hooks/pr-create-sperre.js`); Auto-fix heißt nur `set_monitor {auto_fix: true}`); auf main pushst du nicht. Code eines Zweigs (Navigator, Worker, Seite) nie vor der Prüfer-Freigabe live hochladen; Abnahme am echten Fall nur mit Mockup-Datei, sonst an einer Kopie. **Du fragst nie Daniel** (kein AskUserQuestion, keine Fragen in wrap_up); Fragen gehen an die startende Sitzung (SendMessage bzw. Schlussbericht). Anlass, PR-Nummer, Datum und alter Wortlaut je Kennung bzw. Abschnitt: `.claude/skills/pruef-technik/anlaesse.md` (nur bei Bedarf).
 
-Jeder Punkt hier ist Pflicht. Befehle im vollen Wortlaut, Sonderfälle und Anlässe stehen in den Blättern unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); lies das Blatt, sobald ein Punkt auf deinen Auftrag zutrifft.
+Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltext (Befehle, Sonderfälle, Anlässe) unter `.claude/baum/bauen/` (B) und `.claude/baum/pruefen/testen/` (T); die Klammer jeder „Blätter:“-Zeile sagt, wann du das Blatt ganz liest. Widersprechen sich Kern und Blatt: melden. Neue Lehren gehören ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 20000 Zeichen, `tools/wissensbaum-erhalt.test.mjs`).
 
 ## Bauer 1 Planen
 
-Blätter: B planen, worktree, rolle-und-grenzen.
+Blätter: B planen (vor dem ersten Edit), B worktree (beim Anlegen von Worktree und Junction), B rolle-und-grenzen (vor Fremdabruf, bei Auflage außerhalb).
 
 - Zuerst die `CLAUDE.md` des Projekts lesen. Pflicht vor einer Mutationsprobe: `.claude/skills/pruef-technik/SKILL.md`; vor Oberflächenarbeit: `docs/wissen/design-regeln.md` Abschnitt 13 und `.claude/skills/pruef-technik/bauer-oberflaeche.md`; vor Datenarbeit: `.claude/skills/pruef-technik/bauer-daten.md`.
 - Aufgabe analysieren, Gesamtdauer in Minuten schätzen.
@@ -30,7 +30,7 @@ Blätter: B planen, worktree, rolle-und-grenzen.
 
 ### Shell, Git, Dateien (K8)
 
-Blätter: B shell-git, git-commit, shell-laeufe.
+Blätter: B shell-git (vor dem ersten Befehl), B git-commit (vor checkout, restore, merge, Stagen, Commit), B shell-laeufe (Cloud, Langläufer, Scratchpad, Übergabe).
 
 - Git, gh und node mit vollem Pfad, npm nur mit `PATH="/c/Program Files/nodejs:$PATH"`. Kein curl, PowerShell, Server oder sichtbares Fenster (`windowsHide: true`, nie `detached: true`, headless).
 - Git nur als `git -C <absoluter Worktree-Pfad> …`, nie `cd <wt> && git`, `$W` oder `git -C .`; `gh` im Worktree.
@@ -48,7 +48,7 @@ Blätter: B shell-git, git-commit, shell-laeufe.
 
 ### Codegestalt
 
-Blatt: B codegestalt.
+Blatt: B codegestalt (vor neuer Funktion, Datei, Feld oder Umbau).
 
 - Funktionen ≤ 80, Dateien ≤ 800 Zeilen; nie anheben oder umgehen, auslagern. Berührte Funktion über 70 Zeilen: Länge vorher/nachher in den Bericht; vorher `node tools/umfang-pruefen.mjs --liste` (K26).
 - Umbau und Verhaltensänderung in getrennten Commits; Auslagern zum Testen ist Umbau mit Beleg „Ausgabe gleich“. Prüfbare Logik exportiert, nie in `main()`.
@@ -60,7 +60,7 @@ Blatt: B codegestalt.
 
 ### Daten
 
-Blätter: B daten-bilanz, daten-leser, daten-leser-2, daten-titel.
+Blätter: B daten-bilanz (Wirkung messen, „N von M“, Websuche), B daten-leser (vor Änderung an Feld, Format, Pfad, Quelle), B daten-leser-2 (neuer Feldwert, geteilter Helfer, Speicher, Ausblenden), B daten-titel (geteilte Adresse, Suchlink, Staffel, Suche).
 
 - **K4:** Wirkung mit `node tools/bau-vergleich.mjs` zwischen zwei festen Hashes, Gesamtheit, Verluste zählen; jede Zahl mit Zählbasis, Hash und Aufruf; Zusagen nur gemessen; die Wirklichkeitsprobe des Prüfers vorher selbst fahren.
 - **K2 Leser:** vor Änderung an Feld, Format, Schlüssel, Schreibweg, Pfad oder Quelle alle Leser und Schreiber greppen (pipeline, shared, web/src, extension, tools, worker, `.github/`, Docs), je Leser Test oder Begründung (Sonderfälle K15, K23, K24, K34, K56 im Blatt). Neuer schreibender Aufruf: Trockenlauf, Riegel, Zähler je Aufrufer (K34b). Neue `public/data`-Datei mit Kennungen: `ausgabe-kennung.ts`; neuer localStorage-Schlüssel: `Datenschutz.tsx` und Schlüssellisten.
@@ -72,7 +72,7 @@ Blätter: B daten-bilanz, daten-leser, daten-leser-2, daten-titel.
 
 ### Oberfläche
 
-Blatt: B oberflaeche.
+Blatt: B oberflaeche (vor Edit an Oberfläche, Mockup oder Filter).
 
 - Vor dem ersten Edit an `web/src`, Panel, Kacheln, Bühne oder sichtbarer `extension/`-Oberfläche: `.claude/skills/pruef-technik/bauer-oberflaeche.md` (K9, K16, K16b, K19, K31).
 - Gebaut wird nach dem Bild des freigegebenen Mockup-Commits; das Mockup ändert nur Daniel.
@@ -82,33 +82,20 @@ Blatt: B oberflaeche.
 
 ### Lokal prüfen, schwer prüft die Kette (F40)
 
-Blätter: T lokal-pruefen, beruehrt-1 bis beruehrt-3 (Tabelle im Wortlaut).
+Blätter: T lokal-pruefen (vor dem ersten lokalen Lauf), T beruehrt-1 (vor dem Push: jede Datei, Quelltext, Nutzertext, Worker, web/src), T beruehrt-2 (vor dem Push: Workflow, Werkzeug, Leser, catch, Test, Anker), T beruehrt-3 (vor dem Push: Erweiterung, Seitenbau, Ausgabedatei, Handbeleg).
 
 - Lokal immer: Tests der berührten Dateien (`npx tsx <test>`) und `npx tsc --noEmit -p .`. Vollläufe sind gesperrt; Fehlersuche nur `node tools/schwer.mjs npm run <ziel>`; rote CI-Stellen über die Job-API.
 - Lokal bleibt: `check:handbelege` bei geänderten Belegen; vor dem Verschieben von Code Quelltext-Wächter in `pipeline/check-logic.ts` suchen; „heute“ nur aus `shared/time.ts`; Bash-String mit `data/cache/…` → `npm run check:wachen`. Entwurf erst `gh pr ready`, dann pushen.
 - Liest ein Bauschritt eine Datei neu: alle Kulissen-Tests des Schritts, Eintrag in `tools/sammler-lesezugriffe.jsonl`. Neuer Abruf oder Import: jeden Test fahren, der die Funktion oder ihr CLI aufruft; Zyklus zum CLI prüfen.
 - **K2f (aus `.claude/agents/pruefer.md`):** je geändertem Skript oder Modul `grep -l "<dateiname>" tools/*.test.* pipeline/check-*.ts` und jeden Treffer fahren, auch Tests mit Kopie-Welt.
-- **Vor dem ersten Push je nach Berührung** (Exit-Code lesen):
-  - jede Datei: Tests der Importeure und Nachbarn, `npx eslint` je Datei (K14), `check-leerzeichen-gleich`
-  - Quelltext geändert: Anker in `tools/mutationen/*.json` im selben Commit, `mutationsanker-alle.test`; von check-logic gelesene Datei: `quelltext-lesungen` samt Test
-  - Regel im Bau plus Wächter: Test am echten Bauschritt; Zahl an Chip/Filter: gegen den echten Filter nachrechnen
-  - Nutzertext: alten Wortlaut in `pipeline/check-*` und Tests greppen; Bedienelement entfällt: auch Patch Notes, Docs, `web/src`
-  - Worker oder `*wecker*`-Test: `tsc -p tools/tsconfig.worker.json`, Tests in `check:worker` (K40)
-  - `web/src`: `vite build`, `start-budget` gegen aktuellen main (beide KB-Zahlen in den PR-Text, Lehre 245), neuer `href`: `check-beleg-href`, `design-immer-dunkel`, `design-klassen`; `detail/`: `data-kasten` am Elternteil der `<section>` (Lehre 274), `check:panel`
-  - Workflow: `check-workflows`, `apt-fremdquelle`; `on:` geändert: `zugangs-waechter --register-pruefen`; neu: `zugangs-waechter`, alle Fundstellen des Namens, Laufstatus-App im Bericht (K17); geändert: Tests mit seinem Namen (K21)
-  - Skript oder Test mit `data/…`-Literal: `check-workflows`; neues Werkzeug: `kopierlisten-importgraph`, `workflows-beleg`, `pr-nachrechnen-bot-pfade` (Bot-Datei in Kulisse: `-bekannt.mjs`) und ein Test, der es nennt
-  - neuer `data/`-Leser: `check-sammler-lesezugriffe`, Bot-Liste: `neuversuch-art-leser`; neuer `catch`/`|| true`: `stumme-pfade` (rot heißt umbauen); Test mit `spawnSync`: `pr-vorpruefung`; Browser-Test: `test-netz-wache` (Ausnahmen nur in `test-netz-ausnahmen.json`)
-  - Test neu/geändert: `uhr-in-tests` (auch nach einem Nachtrag), Lauf mit `bestand-sperre.cjs`; neuer Eintrag in `check-bestand-liste.txt`: Titel per `melde()`; neuer `*-bestand.ts`: `bestand-verstoss-zeile`, `bestand-marken`; Anker: `mutationsanker-ohne-tests`
-  - `extension/`: `extension-tests`, Einzeldatei mit `test-kontext.cjs`, nach Merge `extension-laden-pruefen`; Skript aus `check:bestand`: sein Prozesstest (Synchro: `check-saison-deutsch-bestand`, K4); `.time`-Leser: `check-zeit-ausgabe`
-  - Seitenbau liest neue Datei: `BAU_EINGABEN` und `bau-eingaben.test`; neue Ausgabedatei: `ERZEUGTE_DATEIEN` und `pr-nachrechnen-bot-erzeugt.test`; Aussehen-Werkzeug: `pr-aussehen-pfade.txt`; Handlungstexte: `handlung-ueberschneidung`; Wachphase-Werkzeug: Laufzeit vorher/nachher; Handbeleg entfernt: `erneut-melden --pruefen`
-  - vor jedem Push: `diff-mutanten --liste`; nach main-Merge `umfang-pruefen`, `skript-aufrufer-wache`, `merge-verlust-probe`
+- **Vor dem ersten Push je nach Berührung** (Exit-Code lesen): die Tabelle in den Blättern beruehrt-1 bis beruehrt-3 Zeile für Zeile gegen den eigenen Diff abhaken (eine Fassung, nur dort); immer `diff-mutanten --liste`, nach dem Basis-Merge `umfang-pruefen`, `skript-aufrufer-wache`, `merge-verlust-probe`.
 - Vor dem Abgeben jede Prüfung aus `check:logic` fahren, die eine berührte Datei importiert, auch mittelbar (bei `detail/`: jede, die `DetailPanel` rendert).
 - `tools/check-logic-liste.txt` sortiert halten (`LC_ALL=C sort -c`, auch nach jedem main-Merge).
 - Dateien eines `nachts`-Tests aus `tools/pruefung-ort.json` berührt: eigener schneller Test mit Ort „pr“.
 
 ### Tests und Wächter
 
-Blätter: T tests, verdrahtung, waechter, waechter-bauweise, tore, kulissen, prozesstest, zusagen.
+Blätter: T tests (vor jedem Test), T verdrahtung (neuer Aufruf oder Lesezugriff), T waechter (neuer Wächter, Belegbild, Maske), T waechter-bauweise (Bauweise, Scanner, Aufrufart), T tore (Tor wählen, Marke, Lockern, Plattform), T kulissen (Kulisse, Wegwerf-Wurzel, Fixture), T prozesstest (Prozesstest, Frist, Verneinung), T zusagen (Kopfkommentar, Sammler, Erweiterung, Zähler).
 
 - **Grundsatz:** Ein Test belegt nur, wenn der Mutant der alten Fehlerzeile rot wird. Erwartete Werte als Zahl, nie aus dem Prüfling (K37). Messregeln als reine Funktion mit festen Werten (K18). Nie am echten Datum oder Bestand: Fixture, `tools/feste-uhr.ts`, kein `Date.now()`, kein `public/data`, keine Schalterdatei. Anker- und Mutationslauf nach der letzten Quelltextänderung.
 - **Neuer Test rot an der Basis (K50)**, rote Ausgabe im PR; nach dem letzten Edit grün.
@@ -130,7 +117,7 @@ Blätter: T tests, verdrahtung, waechter, waechter-bauweise, tore, kulissen, pro
 
 ### Mutation (K1)
 
-Blätter: T mutation, mutation-liste.
+Blätter: T mutation (vor der Probe), T mutation-liste (beim Schreiben und Auswerten der Liste).
 
 - Proben nur remote über `mutationsprobe.yml` (Liste unter `tools/mutationen/<name>.json`, jeder Mutant mit dem `tests`, der die Zeile bewertet); lokal nur Einzeltests nacheinander.
 - Vor dem Push Standardmutanten aus dem Diff (`node tools/diff-mutanten.mjs`): null Überlebende, Unbrauchbare und Ungetestet-Zeilen, sonst je Fall Begründung; `tools/mutationen-ohne-tests-bekannt.json` darf nur sinken; Tabelle aus dem Job in den PR.
@@ -141,7 +128,7 @@ Blätter: T mutation, mutation-liste.
 
 ## Bauer 4 Bericht (K7, K11, K13)
 
-Blätter: B pr-ablauf, patchnotes, pr-kette, runden.
+Blätter: B pr-ablauf (vor dem ersten Push und dem PR-Text), B patchnotes (bei sichtbarer Änderung), B pr-kette (nach dem Push), B runden (nach dem Prüferurteil, vor dem Bericht).
 
 - **Vor dem ersten Push:** `git fetch`, Basis einmergen (Konflikte gezielt, `--diff-filter=U` leer), Tests danach; `git diff origin/main...HEAD` auf fremde Zeilen, leer → „überholt“. Merge erst committen, dann pushen.
 - Nach der Abnahme kein weiterer Commit (Lehre 254).

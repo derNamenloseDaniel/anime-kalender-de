@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-02T04:11:50.612Z",
+  "scrapedAt": "2026-12-01T19:01:51.608Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 33,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 54,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -35,32 +35,7 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Suzume",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ],
-          "datum": "2026-12-01",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "One Punch Man",
-          "zusatz": "Staffel 1 und 2",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ],
-          "folgen": 24,
-          "datum": "2026-12-01",
-          "datumGeschaetzt": true
-        }
-      ],
-      "sammelGelesen": "2026-12-02"
+      "alreadyCurated": false
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -130,7 +105,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-02"
+      "sammelGelesen": "2026-12-01"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1005,7 +980,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-02"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",
@@ -1696,43 +1671,7 @@
           "zusatz": "Staffelfinale",
           "datum": "2026-12-04",
           "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ]
-        },
-        {
-          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
-          "datum": "2026-12-18",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ]
-        },
-        {
-          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
-          "datum": "2026-12-18",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ]
-        },
-        {
-          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
-          "datum": "2026-12-18",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ]
-        },
-        {
-          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
-          "datum": "2026-12-18",
-          "deutsch": false,
-          "woechentlich": false,
+          "woechentlich": true,
           "stream": [
             "Netflix"
           ]
@@ -1782,7 +1721,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-02"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -1837,7 +1776,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-02"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -2317,7 +2256,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-02"
+      "sammelGelesen": "2026-11-29"
     },
     {
       "articleTitle": "AniMoon startet große Black-Weeks-Aktion mit 26 % Rabatt",
@@ -2693,6 +2632,18 @@
       ],
       "dates": [],
       "dub": "unklar",
+      "zeiten": [
+        {
+          "tag": "samstag",
+          "zeit": "17:00",
+          "satz": "de der zweiten Staffel von »Black Clover« ab sofort zusätzlich zur japanischen Originalfassung mit Untertiteln auch mit deutscher Sprachausgabe verfügbar. Neue Episoden erscheinen samstags um 17:00 Uhr. Mehr Einzelheiten zu den Neuzugängen g"
+        },
+        {
+          "tag": "Samstag",
+          "zeit": "16:00",
+          "satz": "s stehen auch eigene Werke der Musiker auf dem Programm. »Black Clover Second Season« (Synchro) Episoden: 1 auf Deutsch verfügbar Sprache: Deutsch, Japanisch (UT) Simulcast: Jeden Samstag um 16:00 Uhr (OmU) und 17:00 Uhr (Dub) Stream: Crunc"
+        }
+      ],
       "alreadyCurated": false,
       "sammel": [
         {

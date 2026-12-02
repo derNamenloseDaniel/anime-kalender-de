@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { existiertIn, genanntePfade, istErwaehnt, fundeImDiff, listenRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, existiertIn, genanntePfade, istErwaehnt, fundeImDiff, listenRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -89,6 +90,17 @@ const fahre = () => {
 const REPO = resolve(import.meta.dirname, '..')
 pruefe('Bot-Pfade: ohne Kettendatei kein Aufruf', botPfadeRot(['README.md'], REPO, fahre).length === 0 && gefahren === 0)
 pruefe('Bot-Pfade: Kettendatei des echten Repos -> Wächter gefahren, Befund durchgereicht', botPfadeRot(['pipeline/check-sammelartikel.ts'], REPO, fahre).join() === 'rot' && gefahren === 1)
+
+// Basis wie pr-einreichen.sh: Schalterdatei aus der übergebenen Umgebung, PR_BASIS vor dem Schalter
+const umgebung = (aktiv, extra = {}) => {
+  const env = { ...extra }
+  schalterFest(aktiv, env)
+  return env
+}
+pruefe('Basis: Schalter an → zug', basisZweigVon(umgebung(true)) === 'zug')
+pruefe('Basis: Schalter aus → main', basisZweigVon(umgebung(false)) === 'main')
+pruefe('Basis: PR_BASIS=main schlägt Schalter an', basisZweigVon(umgebung(true, { PR_BASIS: 'main' })) === 'main')
+pruefe('Basis: PR_BASIS=zug schlägt Schalter aus', basisZweigVon(umgebung(false, { PR_BASIS: 'zug' })) === 'zug')
 
 if (fehler.length) {
   console.error(`pr-vorpruefung.test: ${fehler.length} Fehler`)

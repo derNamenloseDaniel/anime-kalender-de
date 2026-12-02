@@ -140,6 +140,8 @@ function echterBaum() {
   assert.deepEqual(e.fehler, [], 'echter Baum grün')
   assert.match(e.zaehler, /; Blätter (\d+) \(.*; verwiesen \1\/\1$/)
   assert.ok(Number(/Blätter (\d+)/.exec(e.zaehler)[1]) >= 30, 'Wächter liest die Blätter (nicht 0 gelesen)')
+  const liste = readFileSync(join(REPO, 'tools/check-logic-liste.txt'), 'utf8').split('\n')
+  assert.ok(liste.includes('tools/wissensbaum-pruefen.mjs'), 'Wächter steht in check:logic (tools/check-logic-liste.txt)')
   const prozess = spawnSync(process.execPath, [WERKZEUG], { cwd: REPO, encoding: 'utf8', timeout: 30000 })
   assert.equal(prozess.status, 0, prozess.stdout + prozess.stderr)
   return e.zaehler

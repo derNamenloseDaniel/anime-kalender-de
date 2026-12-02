@@ -39,6 +39,7 @@
   { "name": "Grenzdatei: Kerngrenze angehoben", "aenderungen": [{ "datei": "tools/wissensbaum/grenzen.json", "suche": "20000", "ersetze": "20001" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Grenzdatei: Indexgrenze angehoben", "aenderungen": [{ "datei": "tools/wissensbaum/grenzen.json", "suche": "\"index\": 1500", "ersetze": "\"index\": 1501" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "pruefeBaum: fehlender Baum-Ordner gibt 0 Blätter statt Fehler", "aenderungen": [{ "datei": "tools/wissensbaum-pruefen.mjs", "suche": "const dateien = mdDateien(join(wurzel, BAUM))", "ersetze": "const dateien = existsSync(join(wurzel, BAUM)) ? mdDateien(join(wurzel, BAUM)) : []" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
+  { "name": "Tor: Wächter aus check-logic-liste entfernt", "aenderungen": [{ "datei": "tools/check-logic-liste.txt", "suche": "tools/wissensbaum-pruefen.mjs\n", "ersetze": "" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Echter Baum: toter Pfad im Kern", "aenderungen": [{ "datei": ".claude/agents/bauer.md", "suche": "`tools/wissensbaum-erhalt.test.mjs`", "ersetze": "`tools/wissensbaum-weg.test.mjs`" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] },
   { "name": "Echter Baum: Kern ohne Blätter-Zeile für worktree", "aenderungen": [{ "datei": ".claude/agents/bauer.md", "suche": "B worktree", "ersetze": "B worktre" }], "tests": ["node tools/wissensbaum-pruefen.test.mjs"] }
 ]

@@ -59,7 +59,7 @@ export function InstallDialog() {
     // gelesen und weggewischt. Der kräftige Hintergrund nimmt der Seite
     // dahinter die Aufmerksamkeit — sonst wirkt die Frage wie eine Randnotiz.
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ak-schleier-70 p-4 backdrop-blur-sm"
       onClick={close}
     >
       <div

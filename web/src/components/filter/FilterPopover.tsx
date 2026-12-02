@@ -55,7 +55,7 @@ export function FilterPopover({ offen, schliessen, ausloeser, label, children }:
   if (!offen || !leiste) return null
   return (
     <>
-      {createPortal(<div data-schleier aria-hidden="true" onClick={schliessen} className="fixed inset-0 z-20 bg-black/30" />, document.body)}
+      {createPortal(<div data-schleier aria-hidden="true" onClick={schliessen} className="fixed inset-0 z-20 bg-ak-schleier-30" />, document.body)}
       {createPortal(
         <div
           ref={dialog}

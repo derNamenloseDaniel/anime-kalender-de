@@ -129,3 +129,5 @@ Ergänzt die Klasse K1 in `bauer.md`/`pruefer.md`; Anlässe stehen in `lehren.md
 - **Mutanten nie per sed auf Windows-Bash (29.11.2026, PR 5387):** MSYS schreibt ein führendes `/` im Argument zu einem Pfad um, der Mutant landet nicht und der Test bleibt „grün“. Mutanten per Node-Skript (Anker prüfen, sonst `throw`) anwenden oder `MSYS_NO_PATHCONV=1` setzen, und vor dem Lauf belegen, dass der Diff des Mutanten da ist.
 
 **Ausnahmeregel in einer Mängel- oder Befundprüfung (Prüfer PR 5707, 02.12.2026):** Jede neue Regel, die Befunde abnimmt, bekommt den Pflichtfall „Gruppe mit echtem Befund plus Ausnahmegrund“, und der echte Befund bleibt dabei sichtbar. Der Fall läuft durch die Verdrahtung (Kontextbau), nicht nur durch die Regelfunktion. Ohne diesen Fall verschluckte die Regel liste-veraltet die Fälle 13+12+12 und 24+12+12, und drei Mutanten der Verdrahtung blieben grün.
+
+- **`mergeable` unmittelbar vor dem Urteil (Lehre 02.12.2026, PR 5707 R2):** Der Prüfer ruft `gh pr view <PR> --json mergeable` unmittelbar vor dem Posten des Urteils erneut ab; ein Konflikt mit `zug`, der erst nach der Prüfung entstand, macht aus „freigeben“ ein „ändern“.

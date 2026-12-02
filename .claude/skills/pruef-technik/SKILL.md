@@ -127,3 +127,5 @@ Ergänzt die Klasse K1 in `bauer.md`/`pruefer.md`; Anlässe stehen in `lehren.md
 
 - **Datums- und Jahresfilter (29.11.2026, PR 5384):** Immer einen Mutanten `>`→`>=` und einen Lauf mit einem Stichtag im Folgejahr fahren; der Akane-Fix wirkte nur bis Neujahr. Mutanten nach Exit-Code lesen, nicht nach Zeichen („✖“ statt „✗“ verdeckte rote Mutanten).
 - **Mutanten nie per sed auf Windows-Bash (29.11.2026, PR 5387):** MSYS schreibt ein führendes `/` im Argument zu einem Pfad um, der Mutant landet nicht und der Test bleibt „grün“. Mutanten per Node-Skript (Anker prüfen, sonst `throw`) anwenden oder `MSYS_NO_PATHCONV=1` setzen, und vor dem Lauf belegen, dass der Diff des Mutanten da ist.
+
+**Ausnahmeregel in einer Mängel- oder Befundprüfung (Prüfer PR 5707, 02.12.2026):** Jede neue Regel, die Befunde abnimmt, bekommt den Pflichtfall „Gruppe mit echtem Befund plus Ausnahmegrund“, und der echte Befund bleibt dabei sichtbar. Der Fall läuft durch die Verdrahtung (Kontextbau), nicht nur durch die Regelfunktion. Ohne diesen Fall verschluckte die Regel liste-veraltet die Fälle 13+12+12 und 24+12+12, und drei Mutanten der Verdrahtung blieben grün.

@@ -128,7 +128,20 @@ export function holeLauf(repo, sha, gh) {
     return { id: Number(id), status, conclusion }
   })
   const gueltig = laeufe.filter((l) => l.conclusion !== 'cancelled')
-  return (gueltig.length > 0 ? gueltig : laeufe).sort((a, b) => b.id - a.id)[0] ?? null
+  return (gueltig.length > 0 ? gueltig : laeufe).sort((a, b) => b.id - a.id)[0] ?? holeLaufUeberCheckRuns(repo, sha, gh)
+}
+
+/** Rückfall, wenn der head_sha-Filter nichts liefert (02.12.2026, PR 5721: Lauf 46928124770 existierte): Lauf-Kennungen aus den Check-Runs des Kopfs, nur pr-pruefung.yml per pull_request. */
+export function holeLaufUeberCheckRuns(repo, sha, gh) {
+  const roh = gh(['api', '--paginate', `repos/${repo}/commits/${sha}/check-runs?per_page=100`, '-q', '.check_runs[].details_url'])
+  const ids = [...new Set(roh.split('\n').map((u) => /\/actions\/runs\/(\d+)\//.exec(u)?.[1]).filter(Boolean))]
+  const laeufe = ids.map((id) => {
+    const z = gh(['api', `repos/${repo}/actions/runs/${id}`, '-q', '[.id, .status, (.conclusion // ""), .path, .event] | @tsv']).trim().split('\t')
+    return { id: Number(z[0]), status: z[1], conclusion: z[2], path: z[3], event: z[4] }
+  }).filter((l) => l.path === '.github/workflows/pr-pruefung.yml' && l.event === 'pull_request')
+  const gueltig = laeufe.filter((l) => l.conclusion !== 'cancelled')
+  const l = (gueltig.length > 0 ? gueltig : laeufe).sort((a, b) => b.id - a.id)[0]
+  return l ? { id: l.id, status: l.status, conclusion: l.conclusion } : null
 }
 
 export function holeJobs(repo, runId, gh) {

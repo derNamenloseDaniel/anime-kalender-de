@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts"] },
+  { "name": "luecke:91 Anbieter-ODER wird UND", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-luecke.ts", "zeile": 91, "suche": "length > 0 || englischFehlt", "ersetze": "length > 0 && englischFehlt" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts"] },
+  { "name": "luecke:91 englischFehlt immer falsch", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-luecke.ts", "zeile": 91, "suche": "englischFehlt(w.bestand[k.id])", "ersetze": "false" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts"] },
+  { "name": "luecke:91 englischFehlt immer wahr", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-luecke.ts", "zeile": 91, "suche": "englischFehlt(w.bestand[k.id])", "ersetze": "true" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts"] },
+  { "name": "luecke:91 Folgenzahl-Grenze > 1 wird >= 1", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-luecke.ts", "zeile": 91, "suche": "(k.t.episodes ?? 0) > 1", "ersetze": "(k.t.episodes ?? 0) >= 1" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts"] },
+  { "name": "auswahl:52 Staffel >= 1 wird >= 0", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "zeile": 52, "suche": "f.s >= 1 && f.en === undefined", "ersetze": "f.s >= 0 && f.en === undefined" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts", "npx tsx pipeline/check-tmdb-folgen-auswahl.ts"] },
+  { "name": "auswahl:52 undefined wird null", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "zeile": 52, "suche": "f.en === undefined", "ersetze": "f.en === null" }], "tests": ["npx tsx pipeline/check-tmdb-folgen-luecke.ts", "npx tsx pipeline/check-tmdb-folgen-auswahl.ts"] }
+]

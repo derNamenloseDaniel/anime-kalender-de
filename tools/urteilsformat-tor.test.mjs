@@ -51,6 +51,10 @@ abgelehnt('Poste das Urteil per gh pr comment.\nErste Zeile „## Prüfer-Urteil
 const zeilenFund = agent('Urteil frei oder ändern, als PR-Kommentar per gh pr comment.')
 assert.equal(zeilenFund?.permissionDecision, 'deny', 'abgelehnt: Zeile ohne Zitat, Wort frei')
 assert.ok(zeilenFund.permissionDecisionReason.includes('(„Urteil frei oder ändern, als PR-Kommentar per gh pr comment.“)'), 'Ablehnung zitiert die ganze Zeile')
+const { fremdeFormate } = require(join(hooks, 'urteilsformat-tor.js'))
+const { URTEIL_ZEILE } = require(join(import.meta.dirname, 'pruefer-urteil.cjs'))
+const langeZeile = `Urteil ok als PR-Kommentar, ${'lang '.repeat(40)}`
+assert.deepEqual(fremdeFormate(langeZeile, URTEIL_ZEILE), [langeZeile.slice(0, 120)], 'Zeilenfund auf 120 Zeichen gekürzt (Export für die Korpusmessung)')
 
 // Urteil nur im Bericht oder ausdrücklich nicht als Kommentar: liegegut liest es nicht, das Tor lässt es durch.
 durch('Urteil als PR-Kommentar nach pruefer.md. Bericht an mich höchstens 10 Zeilen: Urteil frei/ändern.', 'Urteil frei im Bericht-Satz')

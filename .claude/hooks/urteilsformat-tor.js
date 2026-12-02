@@ -2,9 +2,8 @@
 // tools/liegegut.mjs (`urteile`: Zug-Freigabe, Merge-Reihe) liest nur eine erste Zeile „Prüfer … freigeben|ändern“; das vorgegebene
 // „## Prüfer-Urteil für <kopf>: ok“ blieb bei PR 5708/5709 unlesbar (Lehre 02.12.2026). Das Muster kommt aus tools/pruefer-urteil.cjs,
 // derselben Quelle wie der Leser. Geprüft werden nur Absätze, die vom PR-Kommentar sprechen: ein Urteil nur im Bericht liest liegegut nicht.
-const path = require('node:path')
-
-const QUELLE = path.join(__dirname, '..', '..', 'tools', 'pruefer-urteil.cjs')
+// require löst relative Pfade gegen diese Datei auf, nicht gegen das Arbeitsverzeichnis.
+const QUELLE = '../../tools/pruefer-urteil.cjs'
 // Zitate in „…“, “…”, "…" und `…`; je Treffer genau eine Gruppe gesetzt.
 const ZITAT = /„([^“”\n]*)[“”]|“([^”\n]*)”|"([^"\n]*)"|`([^`\n]*)`/gu
 const URTEILSWORT = /(?<!\p{L})(ok|frei|freigeben|ändern|aendern|approve|request-changes)(?!\p{L})/iu

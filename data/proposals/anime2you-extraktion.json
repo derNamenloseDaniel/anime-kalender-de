@@ -2741,6 +2741,10 @@
     "1079993": {
       "am": "2026-12-02",
       "vorschlaege": 0
+    },
+    "1080122": {
+      "am": "2026-12-02",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -20890,6 +20894,27 @@
       "artikelId": "1079823",
       "artikel": "Konkreter Termin der zweiten »Spice and Wolf«-Staffel + Trailer",
       "quelle": "https://www.anime2you.de/news/1079823/spice-and-wolf-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "Die siebenteilige erste Staffel der Neuadaption mit dem Titel »THE ONE PIECE« steht ab dem 4. Februar 2027 weltweit auf Netflix zur Verfügung.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "7",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1080122",
+      "artikel": "Netflix enthüllt Termin des »One Piece«-Reboots + Synchro-Trailer",
+      "quelle": "https://www.anime2you.de/news/1080122/netflix-one-piece-reboot-termin/",
       "veroeffentlicht": "2026-12-02",
       "gelesenAm": "2026-12-02"
     }

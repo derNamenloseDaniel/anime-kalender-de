@@ -7,6 +7,7 @@ import type { WocheBelegVermerk } from '../../shared/woche-beleg-typ.ts'
 import { ankuendigungenLaden } from '../lib/ankuendigungen.ts'
 import { geltendeJeTitel, synchroAnkuendigungenLaden } from '../lib/synchro-ankuendigungen.ts'
 import { todayIso } from '../../shared/time.ts'
+import { urteilSynchroAnkuendigung } from '../../shared/vermutung-beleg.ts'
 
 /**
  * **Kinostart-Ankündigungen, von Hand recherchiert** (`data/kino-ankuendigungen.yaml`).
@@ -113,12 +114,12 @@ export const OUT = 'public/data'
 
 /* Angekündigte Simulcasts fürs Panel — siehe `pipeline/lib/ankuendigungen.ts`. Ein Fehler in der Datei bricht hier ab. */
 const ANKUENDIGUNGEN = ankuendigungenLaden(process.cwd())
-/* Synchro mit Zeitraum statt Tag (`pipeline/lib/synchro-ankuendigungen.ts`), nur solange der Zeitraum gilt. */
+/* Synchro mit Zeitraum statt Tag (`pipeline/lib/synchro-ankuendigungen.ts`), nur solange der Zeitraum gilt und die Fassung nicht belegt ist (`urteilSynchroAnkuendigung`). */
 const OHNE_TAG = geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())
 
-export const mitAnkuendigung = <T extends { id: number }>(t: T): T => {
+export const mitAnkuendigung = <T extends { id: number } & Parameters<typeof urteilSynchroAnkuendigung>[0]>(t: T): T => {
   const mit = ANKUENDIGUNGEN.has(t.id) ? { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) } : t
-  return OHNE_TAG.has(t.id) ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit
+  return OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt' ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit
 }
 
 /** Deutsche Sprechrollen, eine Datei je Titel — gefüllt von `data:voices`. */

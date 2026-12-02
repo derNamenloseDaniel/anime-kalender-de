@@ -11,6 +11,12 @@ export type Beleglage = 'bleibt' | 'belegt' | 'widerlegt'
 export const synchroBelegt = (t: Partial<Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>>): boolean =>
   Boolean(t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices)
 
+/**
+ * Synchro angekündigt ohne Tag (`synchroAnkuendigung`): `belegt`, sobald die deutsche Fassung am Titel belegt ist; dann trägt der Bau das Feld nicht mehr.
+ * Ein sicherer deutscher Termin löst sie im Kasten und an der Kachel schon vorher ab (`berechneAntwort`, `os`); das Feld bleibt, damit ein widerlegter Termin sie wieder zeigt.
+ */
+export const urteilSynchroAnkuendigung = (t: Parameters<typeof synchroBelegt>[0]): Beleglage => (synchroBelegt(t) ? 'belegt' : 'bleibt')
+
 /** Ein Abruf oder Handbeleg: am Tag `am` (Europe/Berlin) war Folge `folge` (die höchste zu sehende) beim Anbieter da. */
 export interface Beobachtung {
   am: string

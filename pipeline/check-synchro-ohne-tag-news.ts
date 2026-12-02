@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import type { NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
+import type { NewsEintrag, NewsMeldung, Release, Title } from '../shared/types.ts'
 import { ankuendigungOhneTermin, synchroOhneTagGilt, synchroOhneTagGiltBis, synchroOhneTagWas, synchroOhneTagZeile, titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
 import { GESAMT_HOECHSTENS, kappeNews } from './lib/news-obergrenze.ts'
 import { synchroOhneTagMeldungen } from './lib/news-synchro-ohne-tag.ts'
@@ -77,9 +77,9 @@ console.log('\nAntwortkasten:')
 const titel = (extra: object = {}): Title =>
   ({ id: 900201, slug: 'x', format: 'TV', episodes: 12, jpYear: 2026, hasVoices: false, streams: [], watchLinks: [], titleDe: 'Probe', ...extra }) as unknown as Title
 const ANK = { anbieter: 'KSM', zeitraum: '2027', quelle: QUELLE, stand: '2026-08-02' }
-function kasten(t: Title): { text: string; html: string } {
-  const antwort = berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!
-  const html = renderToStaticMarkup(createElement(AntwortKasten, { antwort, title: t, t: translate as never, today: HEUTE, releases: [] }))
+function kasten(t: Title, releases: Release[] = []): { text: string; html: string } {
+  const antwort = berechneAntwort({ title: t, releases, today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!
+  const html = renderToStaticMarkup(createElement(AntwortKasten, { antwort, title: t, t: translate as never, today: HEUTE, releases }))
   return { html, text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') }
 }
 const kopfVon = (t: Title) =>
@@ -107,6 +107,12 @@ pruefe('Kasten ohne Ankündigung: weder Satz noch Zeile', !ohne.text.includes('a
 const westlich = titel({ synchroAnkuendigung: ANK, westlich: true })
 pruefe('Westliche Animation: keine Ankündigung (Titelregel) und keine Zeile', !titelSynchroAngekuendigt(westlich as never) && !kasten(westlich).text.includes('KSM · 2027'))
 pruefe('Titelregel: Ankündigung ohne Tag zählt als angekündigt', titelSynchroAngekuendigt({ synchroAnkuendigung: ANK }))
+/* Ein deutscher Termin löst die Zeile im Kasten ab, ein OmU-Termin nicht (das Feld bleibt am Titel, A6). */
+const termin = (extra: object = {}): Release =>
+  ({ slug: 'p-termin', titleId: 900201, name: 'Probe', platform: 'primevideo', platformUrl: 'https://www.example.org/', releaseType: 'weekly', schedule: { firstEpisodeDate: '2027-01-07', episodeCount: 12 }, sources: [], ...extra }) as unknown as Release
+const mitTermin = kasten(titel({ synchroAnkuendigung: ANK }), [termin()])
+pruefe('Kasten: deutscher Termin statt „KSM · 2027“', mitTermin.text.includes('07.01.2027') && !mitTermin.text.includes('KSM · 2027'), mitTermin.text)
+pruefe('Kasten: OmU-Termin lässt „KSM · 2027“ stehen', kasten(titel({ synchroAnkuendigung: ANK }), [termin({ sprache: 'omu' })]).text.includes('KSM · 2027'))
 /* Die älteren Zweige derselben Zeile: Simulcast mit offener Synchro und deutsche Erstausgabe bleiben, wie sie waren. */
 const neben = (t: Title): string => String(kopfVon(t).neben)
 const SIMULCAST = { platform: 'crunchyroll', omuAb: '2027-01-10', synchro: 'offen', stand: '2026-11-01', quellen: [QUELLE] }
@@ -166,6 +172,15 @@ try {
   pruefe('Bau: nur ohne Tag → Titel samt Feldern plus synchroAnkuendigung', ganz(900211) === JSON.stringify({ id: 900211, titleDe: 'T900211', synchroAnkuendigung: OHNE_BAU }), ganz(900211))
   pruefe('Bau: beides → Simulcast und ohne Tag', ganz(900213) === JSON.stringify({ id: 900213, titleDe: 'T900213', ankuendigung: SIMULCAST, synchroAnkuendigung: OHNE_BAU }), ganz(900213))
   pruefe('Bau: nur Simulcast → ankuendigung', ganz(900214) === JSON.stringify({ id: 900214, titleDe: 'T900214', ankuendigung: SIMULCAST }), ganz(900214))
+  /* Erschienen und belegt löst die Ankündigung ab (`urteilSynchroAnkuendigung`): je Beleg ein Fall, der Simulcast-Eintrag bleibt; OmU-Weg belegt nichts. */
+  const mitBeleg = (id: number, beleg: object) => mitAnkuendigung({ id, ...beleg } as Pick<Title, 'id' | 'synchroAnkuendigung'>) as Partial<Title>
+  const DUB = { streams: [{ platform: 'primevideo', url: 'https://www.example.org/', dub: true }] }
+  pruefe('Bau: Weg mit Synchro → keine Ankündigung ohne Tag mehr', !('synchroAnkuendigung' in mitBeleg(900211, DUB)))
+  pruefe('Bau: deutsche Erstausgabe mit Synchro → keine', !('synchroAnkuendigung' in mitBeleg(900211, { deErstausgabe: { synchro: true } })))
+  pruefe('Bau: deutsche Sprecher → keine', !('synchroAnkuendigung' in mitBeleg(900211, { hasVoices: true })))
+  pruefe('Bau: nur OmU-Weg (dub false) → Ankündigung bleibt', mitBeleg(900211, { streams: [{ ...DUB.streams[0], dub: false }] }).synchroAnkuendigung?.anbieter === 'KSM')
+  const beides = mitBeleg(900213, DUB)
+  pruefe('Bau: belegt mit Simulcast-Eintrag → ankuendigung bleibt, ohne Tag weg', beides.ankuendigung?.synchro === 'angekuendigt' && !('synchroAnkuendigung' in beides), beides)
   pruefe('Bau: nichts → Titel unverändert, kein Feld ankuendigung', ganz(900212) === JSON.stringify({ id: 900212, titleDe: 'T900212' }) && !('ankuendigung' in mitAnkuendigung({ id: 900212 })), ganz(900212))
   const meldungen = synchroOhneTagMeldungen([titel({ id: 900211 })], [{ anilistId: 900211, titel: 'T', anbieter: 'KSM', zeitraum: '2027', zitat: 'z', quelle: QUELLE, stand: '2026-08-02' }])
   const erwartet = [{ schluessel: `synchro-ohne-tag:900211:${QUELLE}`, fallback: '2026-08-02', art: 'angekuendigt', titel: titel({ id: 900211 }), anbieter: 'KSM', zeitraum: '2027', quelle: QUELLE, belege: [{ url: QUELLE, name: 'anime2you.de' }], omu: 'synchro-angekuendigt' }]

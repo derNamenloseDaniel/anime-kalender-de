@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Mehr deutsche Sprecher bei Nebenrollen
-untertitel: 27 Titel zeigen jetzt ihre deutsche Besetzung
-wartetAuf: "Nächster Bestandsbau nach dem PR (Parser-Fix in pipeline/lib/anisearch-sprecher.ts und neu gelesenes data/anisearch-sprecher.json). Probe: node tools/maengel.mjs zeigt sprecher 247 → 220 offen; ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-01'

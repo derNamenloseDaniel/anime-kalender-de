@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-02T13:01:50.020Z",
+  "scrapedAt": "2026-12-02T18:01:49.625Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 6,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -50,6 +49,125 @@
         {
           "month": "2027-04",
           "context": "ura Queen« (jap.: »Yurayura Q«) wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen ersten"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix enthüllt Termin des »One Piece«-Reboots + Synchro-Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1080122/netflix-one-piece-reboot-termin/",
+      "publishedAt": "2026-12-02",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2027-02-04",
+          "context": "te Staffel der Neuadaption mit dem Titel »THE ONE PIECE« steht ab dem 4. Februar 2027 weltweit auf Netflix zur Verfügung. […] Der Beitrag"
+        },
+        {
+          "month": "2027-02",
+          "context": "ihr weiter unten sowohl auf Deutsch als auch auf Japanisch. Premiere im Februar 2027 Die siebenteilige erste Staffel der Neuadaption mit de"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix entfernt zwei Anime-Serien aus seinem Katalog",
+      "articleUrl": "https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/",
+      "publishedAt": "2026-12-02",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-19",
+          "context": "ffel der Isekai-Serie »Reincarnated as a Sword«, die nur noch bis zum 19. Dezember 2026 auf Deutsch sowie im Originalton mit deutschen Unter"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "AniMoon reduziert Anime-Wundertüten mit DVDs, Blu-rays und Merchandise",
+      "articleUrl": "https://www.anime2you.de/news/1079304/animoon-reduziert-anime-wundertueten/",
+      "publishedAt": "2026-12-02",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-31",
+          "context": "g in seinem Online-Shop vier verschiedene Überraschungspakete bis zum 31. Dezember 2026 zu Preisen zwischen […] Der Beitrag AniMoon reduzi"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "articleUrl": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-31",
+          "context": "gänzt diese um zwei weitere Titel. Sieben Anime-Filme an Silvester Am 31. Dezember 2026 geht es bereits um 07:30 Uhr mit dem Ghibli-Klassike"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Termin der neuen »Pokémon«-Aktion bei McDonald’s Deutschland",
+      "articleUrl": "https://www.anime2you.de/news/1079760/pokemon-aktion-mcdonalds-deutschland-termin/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-03",
+          "context": "»Pokémon« zurück ins Happy Meal: Die neue Aktion startet am morgigen 3. Dezember 2026 in Deutschland und Österreich. Fans können sich auf S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ZDFneo und ONE werden bald ein gemeinsamer Free-TV-Sender",
+      "articleUrl": "https://www.anime2you.de/news/1079954/zdfneo-und-one-werden-ein-gemeinsamer-sender/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-01",
+          "context": "2027 ARD und ZDF bestätigten bereits im März 2026, dass ZDFneo ab dem 1. Januar 2027 unter dem Namen »neo von ARD […] Der Beitrag ZDFneo u"
+        },
+        {
+          "month": "2027-01",
+          "context": "-Sender ONE zusammengelegt. Wir fassen zusammen. Neuer Sender startet im Januar 2027 ARD und ZDF bestätigten bereits im März 2026, dass ZDFn"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Konkreter Termin der zweiten »Spice and Wolf«-Staffel + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1079823/spice-and-wolf-staffel-2-termin/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-13",
+          "context": "the Wise Wolf« wurde heute verkündet, dass die zweite Staffel ab dem 13. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
         }
       ],
       "dub": "unklar",

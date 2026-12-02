@@ -2652,6 +2652,10 @@
       "am": "2026-12-01",
       "vorschlaege": 0
     },
+    "1079304": {
+      "am": "2026-12-02",
+      "vorschlaege": 0
+    },
     "1079316": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -2685,6 +2689,10 @@
       "am": "2026-12-01",
       "vorschlaege": 2
     },
+    "1079536": {
+      "am": "2026-12-02",
+      "vorschlaege": 7
+    },
     "1079606": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -2697,9 +2705,17 @@
       "am": "2026-12-02",
       "vorschlaege": 0
     },
+    "1079760": {
+      "am": "2026-12-02",
+      "vorschlaege": 0
+    },
     "1079789": {
       "am": "2026-12-02",
       "vorschlaege": 0
+    },
+    "1079823": {
+      "am": "2026-12-02",
+      "vorschlaege": 1
     },
     "1079833": {
       "am": "2026-12-02",
@@ -2709,6 +2725,26 @@
     "1079846": {
       "am": "2026-12-02",
       "vorschlaege": 1
+    },
+    "1079883": {
+      "am": "2026-12-02",
+      "vorschlaege": 15
+    },
+    "1079929": {
+      "am": "2026-12-02",
+      "vorschlaege": 2
+    },
+    "1079954": {
+      "am": "2026-12-02",
+      "vorschlaege": 1
+    },
+    "1079993": {
+      "am": "2026-12-02",
+      "vorschlaege": 0
+    },
+    "1080122": {
+      "am": "2026-12-02",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -18805,7 +18841,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -18828,7 +18865,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -18851,7 +18889,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -18874,7 +18913,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -18897,7 +18937,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -19341,7 +19382,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 13:30 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1078075",
       "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
@@ -19364,7 +19406,8 @@
       "unsicher": null,
       "wochentag": "Donnerstag",
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
       ],
       "artikelId": "1078075",
       "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
@@ -20250,6 +20293,628 @@
       "artikelId": "1079055",
       "artikel": "Zwei neue Minifiguren zu »The Apothecary Diaries« angekündigt",
       "quelle": "https://www.anime2you.de/news/1079055/zwei-bandai-spirits-apothecary-diaries-minifiguren/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Reincarnated as a Sword",
+      "zitat": "»Reincarnated as a Sword« – Staffel 1 Verfügbar bis: 19. Dezember 2026 Episoden: 12 Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-12-19",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079929",
+      "artikel": "Netflix entfernt zwei Anime-Serien aus seinem Katalog",
+      "quelle": "https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "»Naruto Shippuden« Verfügbar bis: 31. Dezember 2026 Episoden: 500 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "500",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079929",
+      "artikel": "Netflix entfernt zwei Anime-Serien aus seinem Katalog",
+      "quelle": "https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "07:30 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "07:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "09:25 Uhr: »Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "09:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "11:15 Uhr: »Tränen der Erinnerung« Laufzeit: 118 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "11:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "zitat": "13:30 Uhr: »Die Legende der Prinzessin Kaguya« Laufzeit: 137 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "13:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 15:10 (Artikel 1077600), 15:10 (Artikel 1078075) – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "16:05 Uhr: »Stimme des Herzens« Laufzeit: 111 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "16:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Mary und die Blume der Hexen",
+      "zitat": "18:15 Uhr: »Mary und die Blume der Hexen« Laufzeit: 103 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Dragon Ball Super: Super Hero",
+      "zitat": "20:15 Uhr: »Dragon Ball Super: Super Hero« Laufzeit: 99 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079536",
+      "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
+      "quelle": "https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "A Gatherer's Adventure in Isekai",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Black Butler: Emerald Witch Arc",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1 DVD & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Jujutsu Kaisen",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1 DVD & Blu-ray Jujutsu Kaisen – Staffel 1 (Limited Steelbook Edition) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Kaiju No. 8",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1 DVD & Blu-ray Jujutsu Kaisen – Staffel 1 (Limited Steelbook Edition) Blu-ray Kaiju No. 8 – Staffel 1 (Limited Steelbook Edition) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Miss Kobayashi's Dragon Maid",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1 DVD & Blu-ray Jujutsu Kaisen – Staffel 1 (Limited Steelbook Edition) Blu-ray Kaiju No. 8 – Staffel 1 (Limited Steelbook Edition) Blu-ray Miss Kobayashi’s Dragon Maid – Staffel 1 (Limited Steelbook Edition) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Miss Kobayashi's Dragon Maid",
+      "zitat": "4. Dezember 2026: Anime Format A Gatherer’s Adventure in Isekai (Komplettbox) Blu-ray Black Butler: Emerald Witch Arc – Vol. 2 DVD & Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1 DVD & Blu-ray Jujutsu Kaisen – Staffel 1 (Limited Steelbook Edition) Blu-ray Kaiju No. 8 – Staffel 1 (Limited Steelbook Edition) Blu-ray Miss Kobayashi’s Dragon Maid – Staffel 1 (Limited Steelbook Edition) Blu-ray Miss Kobayashi’s Dragon Maid – Staffel 2 (Limited Steelbook Edition) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "My Dress-Up Darling",
+      "zitat": "My Dress-Up Darling – Staffel 1 (Limited Steelbook Edition) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Erscheint laut Artikel am 4. Dezember 2026, das Datum steht aber nicht mehr im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Pass the Monster Meat, Milady!",
+      "zitat": "Pass the Monster Meat, Milady! (Komplettbox) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Erscheint laut Artikel am 4. Dezember 2026, das Datum steht aber nicht mehr im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Suzume",
+      "zitat": "Suzume (Limited 4K-Steelbook Edition) 4K-Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Erscheint laut Artikel am 4. Dezember 2026, das Datum steht aber nicht mehr im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "The 100 Girlfriends",
+      "zitat": "The 100 Girlfriends – Staffel 2 – Vol. 1 (Limited Edition mit Sammelschuber) Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Erscheint laut Artikel am 4. Dezember 2026, das Datum steht aber nicht mehr im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Detektiv Conan",
+      "zitat": "18. Dezember 2026: Anime Format Detektiv Conan – Box 1 (30th Anniversary Edition) DVD & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Sailor Moon S",
+      "zitat": "18. Dezember 2026: Anime Format Detektiv Conan – Box 1 (30th Anniversary Edition) DVD & Blu-ray Sailor Moon S (Limited Steelbook Edition) DVD & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "As a Reincarnated Aristocrat",
+      "zitat": "15. Januar 2027: Anime Format As a Reincarnated Aristocrat – Staffel 2 – Vol. 2 Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-15",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin",
+      "zitat": "15. Januar 2027: Anime Format As a Reincarnated Aristocrat – Staffel 2 – Vol. 2 Blu-ray Die Tagebücher der Apothekerin – Staffel 2 – Vol. 2 DVD & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-15",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079883",
+      "artikel": "Crunchyroll stellt Blu-ray-Releaseplan bis Januar 2027 vor",
+      "quelle": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Tokyo Godfathers",
+      "zitat": "Anime-Fans können sich noch vor der Umstellung auf die erneute Ausstrahlung des Weihnachtsfilms »Tokyo Godfathers« freuen. Dieser ist am 13. Dezember 2026 um 16:00 Uhr mit deutscher Synchronisation auf ZDFneo zu sehen und steht im Anschluss wieder kostenlos in der ZDF-Mediathek zur Verfügung.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-13",
+      "uhrzeit": "16:00",
+      "anbieter": null,
+      "sender": "ZDFneo",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1079954",
+      "artikel": "ZDFneo und ONE werden bald ein gemeinsamer Free-TV-Sender",
+      "quelle": "https://www.anime2you.de/news/1079954/zdfneo-und-one-werden-ein-gemeinsamer-sender/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "Spice & Wolf: Merchant Meets the Wise Wolf",
+      "zitat": "Der Streaming-Dienst Crunchyroll zeigt die Fortsetzung im Originalton mit Untertiteln im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der Starttermin 13. Januar 2027 gilt im Artikel ausdrücklich nur für das japanische Fernsehen, nicht ausdrücklich für den Crunchyroll-Simulcast.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079823",
+      "artikel": "Konkreter Termin der zweiten »Spice and Wolf«-Staffel + Trailer",
+      "quelle": "https://www.anime2you.de/news/1079823/spice-and-wolf-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "Die siebenteilige erste Staffel der Neuadaption mit dem Titel »THE ONE PIECE« steht ab dem 4. Februar 2027 weltweit auf Netflix zur Verfügung.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "7",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1080122",
+      "artikel": "Netflix enthüllt Termin des »One Piece«-Reboots + Synchro-Trailer",
+      "quelle": "https://www.anime2you.de/news/1080122/netflix-one-piece-reboot-termin/",
       "veroeffentlicht": "2026-12-02",
       "gelesenAm": "2026-12-02"
     }

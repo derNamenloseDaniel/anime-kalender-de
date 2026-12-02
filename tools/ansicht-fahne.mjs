@@ -10,12 +10,13 @@ import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { montagDerWoche, urteilFahne, wocheAb } from './fahne-urteil.mjs'
+import { montagDerWoche, urteilFahne, urteilFahneMass, wocheAb } from './fahne-urteil.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' }
 const COVER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#4a5a80"/></svg>'
 export const BREITEN = [360, 375]
+export const THEMEN = ['dark', 'light']
 /** Ab dem Montag der laufenden Woche (Berlin) werden so viele Wochen nach einer Kachel mit Fahne abgesucht. */
 const WOCHEN_SUCHE = 16
 const FAHNE = 'span[class*="rounded-2xl"][class*="uppercase"][class*="font-extrabold"][class*="leading-tight"]'
@@ -52,6 +53,10 @@ function messeFahne({ selektor, kurz, lang }) {
     return Math.round(fahne.getBoundingClientRect().height * 10) / 10
   }
   const ergebnis = { schriftDa, kurzHoehe: hoehe(kurz), langHoehe: hoehe(lang), spalte: Math.round(fahne.parentElement.getBoundingClientRect().width) }
+  // Maße der Fahne mit dem langen Text (steht nach `hoehe(lang)` noch drin): Breite gegen die Karte, berechnete Schrift.
+  ergebnis.langBreite = Math.round(fahne.getBoundingClientRect().width)
+  ergebnis.kartenBreite = Math.round((fahne.closest('article') ?? fahne.parentElement).getBoundingClientRect().width)
+  ergebnis.schriftPx = parseFloat(getComputedStyle(fahne).fontSize)
   fahne.textContent = vorher
   return ergebnis
 }
@@ -63,8 +68,8 @@ async function lade(seite, datum) {
   await seite.waitForTimeout(2000)
 }
 
-async function neueSeite(browser, breite, dist) {
-  const kontext = await browser.newContext({ viewport: { width: breite, height: 812 }, isMobile: true, hasTouch: true, colorScheme: 'dark' })
+async function neueSeite(browser, breite, dist, thema) {
+  const kontext = await browser.newContext({ viewport: { width: breite, height: 812 }, isMobile: true, hasTouch: true, colorScheme: thema })
   await kontext.addInitScript(() => {
     localStorage.setItem('kennung:ak1', '1')
     localStorage.setItem('kennung:umleitung', '999999')
@@ -80,8 +85,8 @@ async function neueSeite(browser, breite, dist) {
 }
 
 /** Misst bei einer Breite in der ersten Woche mit Fahne; `null`, wenn keine Woche eine trägt. */
-async function messeBreite(browser, breite, dist) {
-  const seite = await neueSeite(browser, breite, dist)
+async function messeBreite(browser, breite, dist, thema) {
+  const seite = await neueSeite(browser, breite, dist, thema)
   for (let n = 0; n < WOCHEN_SUCHE; n++) {
     const datum = wocheAb(montagDerWoche(Date.now()), n)
     await lade(seite, datum)
@@ -100,10 +105,12 @@ export async function pruefeFahne(dist) {
   const browser = await chromium.launch()
   try {
     const ergebnisse = []
-    for (const breite of BREITEN) {
-      const m = await messeBreite(browser, breite, dist)
-      if (!m) ergebnisse.push({ breite, fehler: [`${breite} px: keine Wochenkachel mit Fahne in ${WOCHEN_SUCHE} Wochen (Messung hätte nichts gemessen)`] })
-      else ergebnisse.push({ ...m, fehler: urteilFahne({ ...m, breite }) })
+    for (const thema of THEMEN) {
+      for (const breite of BREITEN) {
+        const m = await messeBreite(browser, breite, dist, thema)
+        if (!m) ergebnisse.push({ breite, thema, fehler: [`${breite} px (${thema}): keine Wochenkachel mit Fahne in ${WOCHEN_SUCHE} Wochen (Messung hätte nichts gemessen)`] })
+        else ergebnisse.push({ ...m, thema, fehler: [...urteilFahne({ ...m, breite }), ...urteilFahneMass({ ...m, breite })].map((f) => `${f} (${thema})`) })
+      }
     }
     return ergebnisse
   } finally {
@@ -116,7 +123,7 @@ export function meldeFahne(ergebnisse) {
   const rot = ergebnisse.some((e) => e.fehler.length)
   console.log(`\nWoche-Fahne „Neu bei Prime Video“ einzeilig (360/375 px): ${rot ? '' : 'ok'}`)
   for (const e of ergebnisse) {
-    if (e.kurzHoehe !== undefined) console.log(`  ${e.breite} px: Woche ${e.datum}, Spalte ${e.spalte} px, Höhe ${e.langHoehe} px (kurz ${e.kurzHoehe} px)`)
+    if (e.kurzHoehe !== undefined) console.log(`  ${e.breite} px ${e.thema}: Woche ${e.datum}, Spalte ${e.spalte} px, Höhe ${e.langHoehe} px (kurz ${e.kurzHoehe} px), Breite ${e.langBreite} von ${e.kartenBreite} px Karte, Schrift ${e.schriftPx} px`)
     for (const f of e.fehler) console.log(`  ✕ ${f}`)
   }
   return rot

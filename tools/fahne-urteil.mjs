@@ -21,6 +21,23 @@ export function wocheAb(montag, n) {
 /** Spielraum für Rundung (px): einzeilig heißt Höhe des langen Texts <= Höhe des kurzen Texts + dieser Wert. */
 export const RUNDUNG = 1
 
+/** Sollspanne der Fahne: höchstens dieser Anteil der Kartenbreite (gemessen 0,43–0,44), Schrift zwischen Repo-Mindestschrift und Markengröße (px). */
+export const MAX_ANTEIL = 0.5
+export const SCHRIFT_MIN = 11
+export const SCHRIFT_MAX = 13
+
+/**
+ * Maß der Fahne mit dem langen Text: bleibt sie eine kompakte Marke? Fängt, was die Höhe nicht sieht (die Fahne wächst in die Breite,
+ * statt umzubrechen: Laufweite 0,3 em oder Schrift 16 px). `m`: { langBreite, kartenBreite, schriftPx, breite }. Leer = in Ordnung.
+ */
+export function urteilFahneMass(m) {
+  const f = []
+  if (!(m.kartenBreite > 0) || !(m.langBreite > 0)) f.push(`${m.breite} px: Breite von Fahne oder Karte nicht gemessen (${m.langBreite} / ${m.kartenBreite}), Messung ungültig`)
+  else if (m.langBreite > m.kartenBreite * MAX_ANTEIL) f.push(`${m.breite} px: Fahne zu breit (${m.langBreite} von ${m.kartenBreite} px Karte, höchstens ${MAX_ANTEIL * 100} %)`)
+  if (!(m.schriftPx >= SCHRIFT_MIN && m.schriftPx <= SCHRIFT_MAX)) f.push(`${m.breite} px: Fahnenschrift ${m.schriftPx} px außerhalb ${SCHRIFT_MIN}–${SCHRIFT_MAX} px`)
+  return f
+}
+
 /**
  * `m`: { kurzHoehe (Fahne mit kurzem Text, eine Zeile), langHoehe (Fahne mit „Neu bei Prime Video“), breite (Fensterbreite),
  * schriftDa (Referenzschrift Liberation Sans ist installiert; sonst misst die Probe mit einer anderen Schrift) }.

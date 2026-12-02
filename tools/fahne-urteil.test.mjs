@@ -1,10 +1,11 @@
 /** Test für tools/fahne-urteil.mjs (die Browser-Messung dazu: tools/ansicht-fahne.mjs, Mutanten in tools/mutationen/fahne-handy.json):einzeilig bis kurzHoehe + Rundung, darüber Umbruch, ungültige Messung rot. Aufruf: node tools/fahne-urteil.test.mjs */
 import assert from 'node:assert/strict'
-import { BREITEN } from './ansicht-fahne.mjs'
-import { montagDerWoche, RUNDUNG, urteilFahne, wocheAb } from './fahne-urteil.mjs'
+import { BREITEN, THEMEN } from './ansicht-fahne.mjs'
+import { MAX_ANTEIL, montagDerWoche, RUNDUNG, SCHRIFT_MAX, SCHRIFT_MIN, urteilFahne, urteilFahneMass, wocheAb } from './fahne-urteil.mjs'
 
 assert.equal(RUNDUNG, 1)
 assert.deepEqual(BREITEN, [360, 375], 'die Messung fährt beide Handybreiten')
+assert.deepEqual(THEMEN, ['dark', 'light'], 'die Messung fährt beide Themen')
 // Fixtures je Rolle mit zwei Gliedern (360 und 375 px; Werte aus PR 4436: 16,5 einzeilig, 31,5 umgebrochen).
 for (const breite of [360, 375]) {
   assert.deepEqual(urteilFahne({ schriftDa: true, kurzHoehe: 16.5, langHoehe: 16.5, breite }), [], `${breite}: gleiche Höhe ist einzeilig`)
@@ -16,6 +17,21 @@ assert.equal(urteilFahne({ schriftDa: true, kurzHoehe: 0, langHoehe: 0, breite: 
 assert.equal(urteilFahne({ schriftDa: true, kurzHoehe: NaN, langHoehe: 16, breite: 360 }).length, 1, 'ungemessen ist rot')
 for (const schriftDa of [false, undefined]) {
   assert.deepEqual(urteilFahne({ schriftDa, kurzHoehe: 16.5, langHoehe: 16.5, breite: 360 }), ['360 px: Referenzschrift Liberation Sans fehlt, Messung wäre schriftabhängig'], `Schrift ${schriftDa}: rot trotz passender Höhe`)
+}
+// Maß der Fahne (zwei Glieder je Rolle; Messwerte aus dem Lauf am 01.12.2026: 144 von 328 bzw. 343 px, 11 px; Mutanten 202 px bei 16 px).
+assert.deepEqual([MAX_ANTEIL, SCHRIFT_MIN, SCHRIFT_MAX], [0.5, 11, 13])
+for (const [breite, karte] of [[360, 328], [375, 343]]) {
+  const gut = { breite, kartenBreite: karte, langBreite: 144, schriftPx: 11 }
+  assert.deepEqual(urteilFahneMass(gut), [], `${breite}: kompakte Fahne ist in Ordnung`)
+  assert.deepEqual(urteilFahneMass({ ...gut, langBreite: karte / 2 }), [], `${breite}: genau die halbe Karte ist erlaubt`)
+  assert.equal(urteilFahneMass({ ...gut, langBreite: karte / 2 + 1 }).length, 1, `${breite}: knapp über der halben Karte ist rot`)
+  assert.deepEqual(urteilFahneMass({ ...gut, langBreite: 202 }), [`${breite} px: Fahne zu breit (202 von ${karte} px Karte, höchstens 50 %)`])
+  assert.equal(urteilFahneMass({ ...gut, schriftPx: 16 }).length, 1, `${breite}: Schrift 16 px ist rot`)
+  assert.equal(urteilFahneMass({ ...gut, schriftPx: 13 }).length, 0, `${breite}: 13 px ist noch Marke`)
+  assert.equal(urteilFahneMass({ ...gut, schriftPx: 13.5 }).length, 1, `${breite}: knapp über 13 px ist rot`)
+  assert.equal(urteilFahneMass({ ...gut, schriftPx: 10 }).length, 1, `${breite}: 10 px unterschreitet die Mindestschrift`)
+  assert.equal(urteilFahneMass({ ...gut, kartenBreite: 0 }).length, 1, `${breite}: Karte ungemessen ist rot`)
+  assert.equal(urteilFahneMass({ ...gut, langBreite: NaN }).length, 1, `${breite}: Fahne ungemessen ist rot`)
 }
 // Start der Wochensuche aus fester Uhr (Europe/Berlin; 23.11.2026 ist ein Montag, 01.01.2027 ein Freitag).
 const um = (jahr, monat, tag, std, min) => Date.UTC(jahr, monat - 1, tag, std, min)

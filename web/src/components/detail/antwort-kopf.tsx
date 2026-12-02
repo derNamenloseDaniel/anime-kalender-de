@@ -20,6 +20,7 @@ import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
 import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
 import { hostVon } from '@shared/quelle.ts'
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
@@ -425,6 +426,11 @@ function kopfWiderlegt({ antwort, T }: Omit<KopfEingabe, 'antwort'> & { antwort:
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
 }
 
+/** Hinweis an der Zeile „Anbieter · Zeitraum“ einer Synchro ohne Tag: Quelle und Stand. */
+function ohneTagQuelle(ohneTag: SynchroAnkuendigung, T: KopfEingabe['T']): string {
+  return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })
+}
+
 /** Antwortart „ohne“. */
 function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'ohne' }> }): KopfTeile {
   let haupt: ReactNode, neben: string, anteil: number | undefined, zaehl: ReactNode, fakten: Fakt[] | undefined, gedaempft = false, nebenTitel: string | undefined
@@ -472,7 +478,7 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
   nebenTitel = ankuendigung
     ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
     : ohneTag
-      ? T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })
+      ? ohneTagQuelle(ohneTag, T)
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined

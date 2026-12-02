@@ -81,7 +81,7 @@ assert.deepEqual(roteArten(verlauf, gruen, jetztRot), [
   { art: 'F', zustand: 'fehler', am: T(2), stunden: 12 },
   { art: 'H', zustand: 'fehler', am: T(8), stunden: 6 },
 ])
-assert.deepEqual(roteArten(undefined), [])
+assert.deepEqual(roteArten(undefined, new Map(), jetztRot), [])
 assert.equal(roteArten({ G: [eintrag('fehler', T(8))] }, new Map([['G', T(7)]]), jetztRot).length, 1)
 assert.equal(roteArten({ G: [eintrag('fehler', T(8))] }, new Map([['G', T(9)]]), jetztRot).length, 0)
 

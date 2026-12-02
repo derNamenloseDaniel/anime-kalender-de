@@ -20,6 +20,7 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 
 const t = ((k: string, p?: Record<string, unknown>) => (p ? `${k}${JSON.stringify(p)}` : k)) as never
 const HEUTE = '2026-10-11'
+const JETZT = new Date(`${HEUTE}T12:00:00Z`)
 const wochenfolge = (n: number): string => new Date(Date.UTC(2020, 0, 3 + 7 * (n - 1))).toISOString().slice(0, 10)
 
 /** Wöchentlich ab 2020; nur die Folgen `belegt` sind gesehen, alle späteren aus dem Wochentakt fortgeschrieben. */
@@ -72,8 +73,8 @@ pruefe('ohne Ergänzung kein Vermerk', (titelMitTerminBereichen(titel(weg(3), 3)
 /* Einheit: eine ergänzte Folge ist trotz deckendem Bereich unbelegt. */
 const events = expandEvents(beendet)
 const bereiche = [{ from: 1, to: 3, dub: true }]
-pruefe('planGeschaetzt: Bereich deckt, Folge 2–3 ergänzt → geschätzt', planGeschaetzt(events, bereiche, [2, 3]))
-pruefe('planGeschaetzt: Bereich deckt, nichts ergänzt → belegt', !planGeschaetzt(events, bereiche))
+pruefe('planGeschaetzt: Bereich deckt, Folge 2–3 ergänzt → geschätzt', planGeschaetzt(events, bereiche, [2, 3], JETZT))
+pruefe('planGeschaetzt: Bereich deckt, nichts ergänzt → belegt', !planGeschaetzt(events, bereiche, [], JETZT))
 
 if (fehler) {
   console.error(`${fehler} Prüfung(en) fehlgeschlagen`)

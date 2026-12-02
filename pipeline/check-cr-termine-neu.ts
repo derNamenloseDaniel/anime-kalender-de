@@ -204,11 +204,11 @@ const dreiBloecke = (letzterTag: string, jahr: number) => ({
   titel: [titel(1, 'X', 1999, ARI, true, 12), titel(2, 'X Season 2', 1999, ARI, true, 12), titel(3, 'X Season 3', jahr, ARI, true)],
 })
 const alt2001 = dreiBloecke('2001-01-05T15:00:00Z', 2000)
-pruefe('ohne eingespeiste Zeit gilt die echte: ein Block von 2001 ist nicht frisch', termineAusSerie(alt2001.serie, alt2001.titel).length === 0)
+pruefe('ohne eingespeiste Zeit gilt die echte: ein Block von 2001 ist nicht frisch', termineAusSerie(alt2001.serie, alt2001.titel).length === 0) // uhr-echt: prüft die Standardzeit von termineAusSerie
 const fern = dreiBloecke('2999-12-30T15:00:00Z', 2000)
-pruefe('ohne eingespeiste Zeit gilt die echte: ein Block von 2999 ist frisch', termineAusSerie(fern.serie, fern.titel).length === 1)
+pruefe('ohne eingespeiste Zeit gilt die echte: ein Block von 2999 ist frisch', termineAusSerie(fern.serie, fern.titel).length === 1) // uhr-echt: prüft die Standardzeit von termineAusSerie
 const durch = alleTermine([alt2001.serie], new Map([[ARI, alt2001.titel]]), Date.parse('2001-01-10T12:00:00Z'))
-pruefe('alleTermine ohne Zeit: echte Uhr, 2001 alt und 2999 frisch', alleTermine([alt2001.serie], new Map([[ARI, alt2001.titel]])).length === 0 && alleTermine([fern.serie], new Map([[ARI, fern.titel]])).length === 1)
+pruefe('alleTermine ohne Zeit: echte Uhr, 2001 alt und 2999 frisch', alleTermine([alt2001.serie], new Map([[ARI, alt2001.titel]])).length === 0 && alleTermine([fern.serie], new Map([[ARI, fern.titel]])).length === 1) // uhr-echt: prüft die Standardzeit von alleTermine
 pruefe('alleTermine reicht die Zeit durch: 5 Tage nach der Folge von 2001 ist der Block frisch', durch.length === 1 && durch[0]?.titleId === 3, durch)
 
 /* --- Eine Folge allein ist kein Abwurf (Aoashi Staffel 2, 26.10.2026; Zeitstempel wörtlich aus data/crunchyroll-dub.json) --- */

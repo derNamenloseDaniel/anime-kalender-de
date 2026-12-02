@@ -1,8 +1,8 @@
 # Wege zur deutschen Fassung für Titel ohne Weg (Mängel `kein-weg`/`erstausgabe-ohne-weg`), von Hand belegt, Auftrag maengel-weg-b (26.11.2026).
-# Nur Websuche, Seiten selbst waren aus der Cloud nicht abrufbar: Beleg ist je Eintrag der Suchtreffer samt Datum, keine Zitate wörtlich geprüft (darum kein `dub`-Feld).
+# Nur Websuche, Seiten selbst waren aus der Cloud nicht abrufbar: Beleg ist je Eintrag der Suchtreffer samt Datum, keine Zitate wörtlich geprüft (darum kein `dub`-Feld). Ausnahme: Devil May Cry Staffel 2, Seite am 02.12.2026 gelesen, wörtliches Zitat.
 
 # Netflix-Staffel 2 teilt die Serienkennung 81506915 mit Staffel 1 (Titel 10020483, je 8 Folgen laut data/anbieter-staffeln.json).
-# Suchtreffer space4games.com (abgerufen 26.11.2026): Start 12.05.2026, „die deutsche Synchronfassung“ von Anfang an dabei; alle Folgen auf einmal (kino.de: acht neue Folgen).
+# Suchtreffer space4games.com (Suche 26.11.2026, Seite gelesen 02.12.2026): Start 12.05.2026, „die deutsche Synchronfassung“ von Anfang an dabei; alle Folgen auf einmal (kino.de: acht neue Folgen).
 - slug: devil-may-cry-s2-netflix
   anilistId: 10020916
   titleDe: "Devil May Cry: Staffel 2"

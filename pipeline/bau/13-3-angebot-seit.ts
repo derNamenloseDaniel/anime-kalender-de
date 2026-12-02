@@ -28,8 +28,19 @@ function fruehesterAnbieter(show: MotnShow, title: Title, stichtage: Set<string>
   return bester ? { anbieter: bester[0] as PlatformId, seit: bester[1].seit! } : undefined
 }
 
+/**
+ * Ende eines Katalog-Stapels. Läuft die Serie in Japan noch, als der Anbieter sie listet, kann der Stapel nicht komplett sein
+ * (Folgen gibt es erst nach der Ausstrahlung): Das Japan-Ende ist dann die Untergrenze, kein deutscher Beleg.
+ * Sonst endet der Stapel am Listungstag.
+ */
+export function angebotEnde(title: Pick<Title, 'format' | 'jpEnd'>, seit: string): { ende: string; ausJapan: boolean } {
+  const ausJapan = title.format !== 'MOVIE' && !!title.jpEnd && title.jpEnd > seit
+  return { ende: ausJapan ? title.jpEnd! : seit, ausJapan }
+}
+
 function angebotRelease(title: Title, anbieter: PlatformId, seit: string): Release {
   const verweis = title.streams?.find((x) => x.platform === anbieter)
+  const { ende, ausJapan } = angebotEnde(title, seit)
   return {
     slug: `motn-${title.id}-${anbieter}`,
     titleId: title.id,
@@ -41,8 +52,9 @@ function angebotRelease(title: Title, anbieter: PlatformId, seit: string): Relea
     schedule: {
       firstEpisodeDate: seit,
       episodeCount: title.episodes ?? 1,
-      lastEpisodeDate: seit,
+      lastEpisodeDate: ende,
     },
+    ...(ausJapan ? { herkunft: 'Ende: Japan-Ende als Untergrenze (Serie lief beim Listungstag noch in Japan), kein deutscher Beleg' } : {}),
     year: Number(seit.slice(0, 4)),
     sources: [MOTN_API],
     quellen: [

@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "Ende: alter Stand (lastEpisodeDate = seit)", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "lastEpisodeDate: ende,", "ersetze": "lastEpisodeDate: seit,", "zeile": 55 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "angebotEnde: > seit -> >= seit", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "title.jpEnd > seit", "ersetze": "title.jpEnd >= seit", "zeile": 37 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "angebotEnde: > seit -> < seit", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "title.jpEnd > seit", "ersetze": "title.jpEnd < seit", "zeile": 37 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "angebotEnde: Film-Ausschluss entfernt", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "title.format !== 'MOVIE' && ", "ersetze": "", "zeile": 37 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "angebotEnde: ohne Japan-Ende wird seit statt jpEnd (ende = seit)", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "ende: ausJapan ? title.jpEnd! : seit", "ersetze": "ende: seit", "zeile": 38 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "angebotEnde: ende immer jpEnd", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "ende: ausJapan ? title.jpEnd! : seit", "ersetze": "ende: title.jpEnd ?? seit", "zeile": 38 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "Vermerk herkunft: immer", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "...(ausJapan ? { herkunft", "ersetze": "...(true ? { herkunft", "zeile": 57 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "Vermerk herkunft: nie", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "...(ausJapan ? { herkunft", "ersetze": "...(false ? { herkunft", "zeile": 57 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] },
+  { "name": "Aufruf angebotEnde: Argument seit -> festes Datum", "aenderungen": [{ "datei": "pipeline/bau/13-3-angebot-seit.ts", "suche": "angebotEnde(title, seit)", "ersetze": "angebotEnde(title, '2000-01-01')", "zeile": 43 }], "tests": ["npx tsx pipeline/check-angebot-seit.ts"] }
+]

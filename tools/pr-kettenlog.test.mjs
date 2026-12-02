@@ -186,6 +186,26 @@ pruefe('Abruf filtert auf Kopf und pull_request', aufrufe[0].some((a) => a.inclu
 pruefe('neuerer abgebrochener Lauf verliert gegen älteren fertigen', holeLauf('o/r', SHA, () => '12\tcompleted\tcancelled\n8\tcompleted\tsuccess\n').id === 8)
 pruefe('nur abgebrochene Läufe: der neueste', holeLauf('o/r', SHA, () => '3\tcompleted\tcancelled\n12\tcompleted\tcancelled\n').id === 12)
 gleich('kein Lauf: null', holeLauf('o/r', SHA, () => ''), null)
+{
+  // Rückfall: head_sha-Weg leer (PR 5721, Kopf 44f3b5db6b), Lauf nur über die Check-Runs des Kopfs
+  const aufr = []
+  const lauf = (id, pfad, ereignis) => `${id}\tcompleted\tsuccess\t.github/workflows/${pfad}\t${ereignis}\n`
+  const ghRf = (args) => {
+    aufr.push(args)
+    const url = args.find((a) => a.startsWith('repos/')) ?? ''
+    if (url.includes('/workflows/pr-pruefung.yml/runs')) return ''
+    if (url.includes(`/commits/${SHA}/check-runs`)) return [70, 70, 71, 72].map((r, i) => `https://github.com/o/r/actions/runs/${r}/job/${i}\n`).join('')
+    if (url.endsWith('/actions/runs/70')) return lauf(70, 'pr-pruefung.yml', 'pull_request')
+    if (url.endsWith('/actions/runs/71')) return lauf(71, 'anderer.yml', 'pull_request')
+    if (url.endsWith('/actions/runs/72')) return lauf(72, 'pr-pruefung.yml', 'push')
+    throw new Error(`unerwartet ${url}`)
+  }
+  gleich('Rückfall über Check-Runs: nur pr-pruefung.yml per pull_request', holeLauf('o/r', SHA, ghRf), { id: 70, status: 'completed', conclusion: 'success' })
+  pruefe('Rückfall: erst head_sha-Weg, dann Check-Runs, Lauf 70 nur einmal gelesen', aufr[0].some((a) => a.includes('head_sha=')) && aufr[1].some((a) => a.includes('/check-runs')) && aufr.filter((a) => a.some((x) => x.endsWith('/runs/70'))).length === 1, aufr)
+  const nurFremde = (args) => (args.some((a) => a.includes('/check-runs')) ? 'https://github.com/o/r/actions/runs/72/job/4\n' : args.some((a) => a.endsWith('/runs/72')) ? lauf(72, 'pr-pruefung.yml', 'push') : '')
+  gleich('Rückfall ohne passenden Lauf: null', holeLauf('o/r', SHA, nurFremde), null)
+  pruefe('head_sha-Weg hat Vorrang vor dem Rückfall', holeLauf('o/r', SHA, (args) => (args.some((a) => a.includes('head_sha=')) ? '5\tcompleted\tsuccess\n' : ghRf(args))).id === 5)
+}
 const js = holeJobs('o/r', 9, gh)
 pruefe('Jobs gelesen', js.length === 3 && js[1].status === 'in_progress' && js[1].conclusion === '')
 const uMit = uhr()

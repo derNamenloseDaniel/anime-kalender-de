@@ -76,13 +76,10 @@ import {
   CrunchyrollApi,
   CrunchyrollCms,
   CrunchyrollSeiten,
-  ZugangspaketFehlt,
-  beschaffeZugang,
-  bucketLand,
   type CrQuelle,
-  type CrZugang,
   type Tonspur,
 } from './lib/crunchyroll-api.ts'
+import { ZugangspaketFehlt, beschaffeZugang, bucketLand, type CrZugang } from './lib/crunchyroll-zugang.ts'
 
 const CHROME =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'

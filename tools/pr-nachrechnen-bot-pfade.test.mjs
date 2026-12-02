@@ -60,7 +60,6 @@ const ERWARTET = [
   'data/motn-raw',
   'data/pillen-luecken.json',
   'data/prime-kanal-aussortiert.json',
-  'data/proposals/anime2you-extraktion.json',
   'data/proposals/anime2you-schatten.json',
   'data/proposals/aussagen.json',
   'data/proposals/offizielle-news.json',
@@ -90,7 +89,7 @@ for (const eintrag of ERWARTET) {
 // Gelesene Bot-Dateien (Tabelle der PR-Beschreibung) und die ausdrücklich ausgeschlossenen Pfade bleiben draußen.
 const GELESEN = [
   'data/crunchyroll.json', 'data/crunchyroll-woche.json', 'data/termine-verpasst.json', 'data/tv-programm.json', 'data/motn-changes.json',
-  'data/cr-einzelwerke.json', 'data/dub-confirmed.yaml', 'data/adn-raw/561.json.gz', 'data/crunchyroll-raw/GG5H5XQMD.de.json.gz', 'data/anisearch-raw/1.html.gz',
+  'data/cr-einzelwerke.json', 'data/dub-confirmed.yaml', 'data/proposals/anime2you-extraktion.json', 'data/adn-raw/561.json.gz', 'data/crunchyroll-raw/GG5H5XQMD.de.json.gz', 'data/anisearch-raw/1.html.gz',
   'daniel-zum-abarbeiten/listen/justwatch-widersprueche.md', 'daniel-zum-abarbeiten/stand.md', 'daniel-zum-abarbeiten/listen/07-neu.md',
   'docs/wissen/design-regeln.md', 'tools/design-klassen-grenzen.json', 'tools/umfang-grenzen.json', 'extension/offene-netflix.js', 'extension/offene-amazon.js', 'public/og/default.jpg', 'public/og/default.txt', 'public/og/a.gif', 'public/og/unter/a.jpg',
 ]

@@ -1167,3 +1167,5 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 **Wo sind echte Risiken und Lücken?** Dass das Live-Bundle `favoritenAbgleichBasis` enthält, wurde hier nicht am Live-System gemessen, nur dass der Schlüssel in `web/src/lib/newsletterSync.ts` steht.
 
 **Was läuft komplett falsch?** Nichts am Code. Behoben durch Löschen des Entwurfs (deckungsgleich mit `gemerkte-titel-kommen-zurueck`).
+
+**Nachtrag Dirigent 02.12.2026:** Live gemessen, `assets/index-BYsSnEgx.js` enthält `favoritenAbgleichBasis`. Der Entwurf bleibt trotzdem: `gemerkte-titel-kommen-zurueck` meldet einen Fix (verschwundene Favoriten), den Abgleich selbst kündigt kein veröffentlichter Eintrag an. Offen ist die Gerätepaar-Messung (steht im `wartetAuf`).

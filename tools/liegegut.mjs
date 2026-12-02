@@ -15,6 +15,7 @@ import { gruppiereWellen } from './liegegut-wellen.mjs'
 import { vorratMeldung } from './liegegut-vorrat.mjs'
 import { nachpruefungMeldung } from './liegegut-nachpruefung.mjs'
 import { warteschlangeMeldung } from './liegegut-warteschlange.mjs'
+import { URTEIL_KOPF, URTEIL_ZEILE } from './pruefer-urteil.cjs'
 
 const STUNDE = 3600 * 1000
 
@@ -58,8 +59,8 @@ export function urteile(comments) {
       if (m) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'bot', kopf: m[1], gut: m[2] === 'ok' })
     } else if (login === 'derNamenloseDaniel') {
       for (const kopf of abnahmeKoepfe(c.body)) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf, gut: true })
-      const m = /^Prüfer(?!\p{L}).*?(?<!\p{L})(freigeben|ändern)(?!\p{L})/iu.exec(c.body)
-      if (m) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf: /Kopf ([0-9a-f]{7,40})/.exec(c.body)?.[1] ?? null, gut: m[1].toLowerCase() === 'freigeben' })
+      const m = URTEIL_ZEILE.exec(c.body)
+      if (m) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf: URTEIL_KOPF.exec(c.body)?.[1] ?? null, gut: m[1].toLowerCase() === 'freigeben' })
     }
   }
   return aus.sort((a, b) => a.zeit - b.zeit)

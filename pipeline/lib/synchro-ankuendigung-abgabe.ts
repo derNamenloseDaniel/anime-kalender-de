@@ -21,6 +21,8 @@ import {
 } from './synchro-ankuendigungen.ts'
 
 type Vorschlag = Pick<GespeicherterVorschlag, 'titel' | 'art' | 'sprache' | 'datum' | 'zitat' | 'plattform' | 'anbieter' | 'quelle' | 'veroeffentlicht'>
+/** Was das Urteil liest; Art, Sprache und Tag prüft vorher `istOhneTagFall`. */
+type Eingabe = Pick<Vorschlag, 'titel' | 'zitat' | 'plattform' | 'anbieter' | 'quelle' | 'veroeffentlicht'>
 type Katalog = (KatalogTitel & { ankuendigung?: unknown })[]
 
 /** Die Klasse: Disc oder Ankündigung, deutsche Sprache, kein Tag. Leser und Wächter fragen hier. */
@@ -47,7 +49,7 @@ export function zeitraumAus(zitat: string): string | undefined {
  * Eintrag oder Grund, in der Reihenfolge der Prüfung: Tag, Synchro im Zitat, Titel, schon Deutsch, schon angekündigt (mit Tag oder,
  * am Tag des Artikels noch geltend, ohne Tag in `frueher`: sonst gäbe ein zweiter Artikel eine zweite Meldung), Anbieter.
  */
-export function urteileOhneTag(v: Vorschlag, katalog: Katalog, frueher: readonly SynchroEintrag[] = []): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
+export function urteileOhneTag(v: Eingabe, katalog: Katalog, frueher: readonly SynchroEintrag[] = []): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
   if (TAG.test(v.zitat)) return { verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)' }
   if (!nenntSynchro(v.zitat)) return { verworfen: 'Zitat nennt keine deutsche Synchro' }
   const t = ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)
@@ -65,23 +67,19 @@ export function urteileOhneTag(v: Vorschlag, katalog: Katalog, frueher: readonly
 
 /**
  * Ein wartender Verwurf als Vorschlag, sobald der echte Vorschlag nach `AUFBEWAHREN_TAGE` aus dem Anime2You-Bestand fiel: Titel, Zitat und Weg stehen am
- * Verwurf, der Tag der Quelle ist `stand`. Art und Sprache gehören zur Klasse (`urteileOhneTag` fragt sie nicht). Ohne Zitat bleibt er liegen
- * (`nenntSynchro` findet nichts), der Wächter meldet ihn.
+ * Verwurf, der Tag der Quelle ist `stand`. Ohne Zitat bleibt er liegen (`nenntSynchro` findet nichts), der Wächter meldet ihn.
  */
-const ausVerwurf = (s: SynchroVerwurf): Vorschlag => ({
+const ausVerwurf = (s: SynchroVerwurf): Eingabe => ({
   titel: s.titel,
   quelle: s.quelle,
   zitat: s.zitat ?? '',
   anbieter: s.anbieter ?? null,
   plattform: s.plattform ?? null,
-  art: 'ankuendigung',
-  sprache: 'deutsch',
-  datum: null,
   veroeffentlicht: s.stand,
 })
 
 /** Zitat und Weg am wartenden Verwurf, damit `ausVerwurf` ihn auch ohne den Vorschlag neu bewerten kann. */
-const mitEingaben = (v: Vorschlag): Pick<SynchroVerwurf, 'zitat' | 'anbieter' | 'plattform'> => ({
+const mitEingaben = (v: Eingabe): Pick<SynchroVerwurf, 'zitat' | 'anbieter' | 'plattform'> => ({
   zitat: v.zitat,
   ...(v.anbieter ? { anbieter: v.anbieter } : {}),
   ...(v.plattform ? { plattform: v.plattform } : {}),

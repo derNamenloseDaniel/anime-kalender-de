@@ -80,7 +80,7 @@ export function HandlungAbschnitt({ plot, t, plotOffen, setPlotOffen }: {
             {anzeige.text}
           </p>
           {plot.fallback && anzeige.volltext && (
-            <p className="mt-1.5 text-t5 text-slate-400">{t('detail.plotOnlyEnglish')}</p>
+            <p className="mt-1.5 text-t5 text-ak-leise">{t('detail.plotOnlyEnglish')}</p>
           )}
           {/* Die Quelle steht immer sichtbar am Fuß der Karte, auch eingeklappt (aniSearch verlangt Nennung und Link bei übernommenen Texten, 05.10.2026). */}
           <HandlungFuss plot={plot} aufklappbar={anzeige.aufklappbar} unser={textIstUnser(plot, !anzeige.volltext)} t={t} plotOffen={plotOffen} setPlotOffen={setPlotOffen} />

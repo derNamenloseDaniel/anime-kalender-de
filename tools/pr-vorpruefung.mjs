@@ -6,7 +6,7 @@
  *
  * Der PR-Text kommt aus `--text` bzw. der Umgebungsvariable PR_TEXT; fehlt er, gilt der Titel (wie in pr-einreichen.sh).
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
- * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis aus PR_BASIS, sonst main; Sammelzug `zug` setzt pr-einreichen.sh).
+ * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
 import { execFileSync } from 'node:child_process'
@@ -22,6 +22,7 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { leseZugAktiv, schalterDatei, ZUG } from './zug-aktiv.mjs'
 
 const PRUEFLISTEN = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
 
@@ -151,6 +152,11 @@ function uhrRot(dateien) {
   return [eigene.length ? `${rot[0]}\nEchte Uhr in Dateien dieses PR: ${eigene.join(', ')}` : rot[0]]
 }
 
+/** Basiszweig wie in pr-einreichen.sh: gesetztes PR_BASIS gewinnt, sonst `zug` bei gelegtem Sammelzug-Schalter, sonst main. */
+export function basisZweigVon(env = process.env, zugAktiv = leseZugAktiv(schalterDatei(env))) {
+  return env.PR_BASIS || (zugAktiv ? ZUG : 'main')
+}
+
 function argWert(name) {
   const i = process.argv.indexOf(name)
   return i >= 0 ? process.argv[i + 1] : undefined
@@ -159,7 +165,7 @@ function argWert(name) {
 function main() {
   const titel = argWert('--titel') ?? ''
   const text = argWert('--text') || process.env.PR_TEXT || titel
-  const basisZweig = process.env.PR_BASIS || 'main'
+  const basisZweig = basisZweigVon()
   const basisRef = `origin/${basisZweig}`
   git('fetch', '-q', 'origin', basisZweig)
   const nameStatus = git('diff', '--name-status', '--no-renames', `${basisRef}...HEAD`)

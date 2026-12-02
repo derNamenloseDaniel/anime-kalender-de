@@ -1,5 +1,5 @@
 // Test für tools/wissensbaum-erhalt.mjs: Inventur (K-Spannen, Lehre-Datum, Pfade nur in Backticks), Vergleich je Art
-// rot, Archiv-Fund grün, leere Vorher-Inventur rot, Aufruffehler 2; Prozessfälle mit Exit-Code im Wegwerf-Ordner.
+// rot, Dateigrenze, Archiv-Fund grün, leere Vorher-Inventur rot, Aufruffehler 2; Prozessfälle mit Exit-Code im Wegwerf-Ordner.
 import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -28,6 +28,7 @@ assert.deepEqual(vergleiche(VORHER, ['K4 `tools/bau-vergleich.mjs`']).fehlt, ['f
 assert.deepEqual(vergleiche(VORHER, ['K4 Lehre 256 tools/bau-vergleich.mjs']).fehlt, ['fehlt: tools/bau-vergleich.mjs'], 'Pfad ohne Backticks zählt nicht')
 assert.deepEqual(vergleiche(VORHER, ['K40 Lehre 2560']).fehlt.slice(0, 2), ['fehlt: K4', 'fehlt: Lehre 256'], 'K40/Lehre 2560 sind nicht K4/Lehre 256')
 assert.equal(vergleiche('nichts', ['x']).gesamt, 0)
+assert.deepEqual(vergleiche('`tools/a.mjs`', ['ende `tools/a.mjs', 'b` anfang']).fehlt, ['fehlt: tools/a.mjs'], 'offener Backtick paart sich nicht über die Dateigrenze')
 
 // Prozess
 const wurzel = mkdtempSync(join(tmpdir(), 'wb-erhalt-'))

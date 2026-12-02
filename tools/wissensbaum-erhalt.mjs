@@ -39,11 +39,12 @@ function mdDateien(ziel) {
 /** Was aus `vorher` in keinem Nachher-Text steht, als Zeilen „fehlt: …“, dazu die Zähler je Art. */
 export function vergleiche(vorher, nachherTexte) {
   const alt = inventur(vorher)
-  const neu = inventur(nachherTexte.join('\n'))
+  // Je Text einzeln: ein offener Backtick am Dateiende paart sich nicht mit dem der nächsten Datei.
+  const neu = nachherTexte.map(inventur)
   const fehlt = []
   const zaehler = {}
   for (const art of ['k', 'lehre', 'pfade']) {
-    const verloren = [...alt[art]].filter((x) => !neu[art].has(x))
+    const verloren = [...alt[art]].filter((x) => !neu.some((n) => n[art].has(x)))
     fehlt.push(...verloren.map((x) => `fehlt: ${x}`))
     zaehler[art] = `${alt[art].size - verloren.length}/${alt[art].size}`
   }
@@ -69,4 +70,4 @@ export function main(argv) {
   return fehlt.length ? 1 : 0
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2))
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2))

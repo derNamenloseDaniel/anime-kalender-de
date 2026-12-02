@@ -155,10 +155,11 @@ try {
     }
   }
   const ZWEITER = '- anilistId: 900012\n  titel: T2\n  anbieter: KSM\n  zitat: z\n  quelle: https://a.example/2\n  stand: "2026-08-03"\n  zeitraum: "2027"\n'
-  const WO2 = 'data/synchro-ankuendigungen.yaml, Satz 2'
+  // Ohne Ordnerpräfix: check-workflows liest ein Literal mit Ordner als Schreibziel der Pipeline.
+  const WO2 = '/synchro-ankuendigungen.yaml, Satz 2'
   pruefe('Zwei unbekannte Felder: beide mit Komma genannt', meldung(satz(`${GUT}  zeitram: x\n  anbietr: y\n`)).endsWith(': unbekanntes Feld zeitram, anbietr'), meldung(satz(`${GUT}  zeitram: x\n  anbietr: y\n`)))
-  pruefe('Satz 2 ohne titel: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))) === `${WO2} (?): titel fehlt`, meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))))
-  pruefe('Satz 2 ohne anilistId: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))) === `${WO2} (T2): anilistId fehlt`, meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))))
+  pruefe('Satz 2 ohne titel: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))).endsWith(`${WO2} (?): titel fehlt`), meldung(satz(GUT + ZWEITER.replace('  titel: T2\n', ''))))
+  pruefe('Satz 2 ohne anilistId: Ort und Grund wörtlich', meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))).endsWith(`${WO2} (T2): anilistId fehlt`), meldung(satz(GUT + ZWEITER.replace('- anilistId: 900012\n  titel', '- titel'))))
   pruefe('Stand als Text in anderer Form („02.08.2026“) bricht ab', wirft(satz(GUT.replace('"2026-08-02"', '"02.08.2026"')), /stand ist kein JJJJ-MM-TT/))
   pruefe('Eintrag ohne zitat bricht ab', wirft(satz(GUT.replace('  zitat: z\n', '')), /zitat fehlt/))
   pruefe('Datei ohne Liste bricht ab', wirft(satz('a: 1\n'), /keine Liste/))

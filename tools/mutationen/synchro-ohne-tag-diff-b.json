@@ -392,13 +392,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:117 Argumente getauscht geltendeJeTitel",
+    "name": "pipeline/bau/grundlagen.ts:118 Argumente getauscht geltendeJeTitel",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso(), synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -406,13 +406,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:117 Parameter am Aufrufort entfernt geltendeJeTitel (1. von 2)",
+    "name": "pipeline/bau/grundlagen.ts:118 Parameter am Aufrufort entfernt geltendeJeTitel (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso())",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -420,13 +420,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:117 Parameter am Aufrufort entfernt geltendeJeTitel (2. von 2)",
+    "name": "pipeline/bau/grundlagen.ts:118 Parameter am Aufrufort entfernt geltendeJeTitel (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -434,97 +434,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:117 Parameter am Aufrufort entfernt synchroAnkuendigungenLaden (1. von 1)",
+    "name": "pipeline/bau/grundlagen.ts:118 Parameter am Aufrufort entfernt synchroAnkuendigungenLaden (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "synchroAnkuendigungenLaden(process.cwd())",
         "ersetze": "synchroAnkuendigungenLaden()",
-        "zeile": 117
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:120 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "ANKUENDIGUNGEN.has(t.id) ? { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) } : t",
-        "ersetze": "ANKUENDIGUNGEN.has(t.id) ? t : { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) }",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:120 Parameter am Aufrufort entfernt ANKUENDIGUNGEN.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "ANKUENDIGUNGEN.has(t.id)",
-        "ersetze": "ANKUENDIGUNGEN.has()",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:120 Objekt-Eigenschaft entfernt ...",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "...t",
-        "ersetze": "...{}",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:120 Objekt-Eigenschaft entfernt ankuendigung",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "ankuendigung: ANKUENDIGUNGEN.get(t.id)",
-        "ersetze": "...{}",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:120 Parameter am Aufrufort entfernt ANKUENDIGUNGEN.get (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "ANKUENDIGUNGEN.get(t.id)",
-        "ersetze": "ANKUENDIGUNGEN.get()",
-        "zeile": 120
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/grundlagen.ts:121 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "return OHNE_TAG.has(t.id) ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit",
-        "ersetze": "{ if (false) return OHNE_TAG.has(t.id) ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit }",
-        "zeile": 121
+        "zeile": 118
       }
     ],
     "tests": [
@@ -536,8 +452,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "OHNE_TAG.has(t.id) ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit",
-        "ersetze": "OHNE_TAG.has(t.id) ? mit : { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) }",
+        "suche": "ANKUENDIGUNGEN.has(t.id) ? { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) } : t",
+        "ersetze": "ANKUENDIGUNGEN.has(t.id) ? t : { ...t, ankuendigung: ANKUENDIGUNGEN.get(t.id) }",
         "zeile": 121
       }
     ],
@@ -546,12 +462,12 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:121 Parameter am Aufrufort entfernt OHNE_TAG.has (1. von 1)",
+    "name": "pipeline/bau/grundlagen.ts:121 Parameter am Aufrufort entfernt ANKUENDIGUNGEN.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "OHNE_TAG.has(t.id)",
-        "ersetze": "OHNE_TAG.has()",
+        "suche": "ANKUENDIGUNGEN.has(t.id)",
+        "ersetze": "ANKUENDIGUNGEN.has()",
         "zeile": 121
       }
     ],
@@ -564,7 +480,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
-        "suche": "...mit",
+        "suche": "...t",
         "ersetze": "...{}",
         "zeile": 121
       }
@@ -574,13 +490,139 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:121 Objekt-Eigenschaft entfernt synchroAnkuendigung",
+    "name": "pipeline/bau/grundlagen.ts:121 Objekt-Eigenschaft entfernt ankuendigung",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "ankuendigung: ANKUENDIGUNGEN.get(t.id)",
+        "ersetze": "...{}",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:121 Parameter am Aufrufort entfernt ANKUENDIGUNGEN.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "ANKUENDIGUNGEN.get(t.id)",
+        "ersetze": "ANKUENDIGUNGEN.get()",
+        "zeile": 121
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "return OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt' ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit",
+        "ersetze": "{ if (false) return OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt' ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit }",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt' ? { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) } : mit",
+        "ersetze": "OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt' ? mit : { ...mit, synchroAnkuendigung: OHNE_TAG.get(t.id) }",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "OHNE_TAG.has(t.id) && urteilSynchroAnkuendigung(t) === 'bleibt'",
+        "ersetze": "OHNE_TAG.has(t.id) || urteilSynchroAnkuendigung(t) === 'bleibt'",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 Parameter am Aufrufort entfernt OHNE_TAG.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "OHNE_TAG.has(t.id)",
+        "ersetze": "OHNE_TAG.has()",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "urteilSynchroAnkuendigung(t) === 'bleibt'",
+        "ersetze": "urteilSynchroAnkuendigung(t) !== 'bleibt'",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 Parameter am Aufrufort entfernt urteilSynchroAnkuendigung (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "urteilSynchroAnkuendigung(t)",
+        "ersetze": "urteilSynchroAnkuendigung()",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/grundlagen.ts",
+        "suche": "...mit",
+        "ersetze": "...{}",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/grundlagen.ts:122 Objekt-Eigenschaft entfernt synchroAnkuendigung",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "synchroAnkuendigung: OHNE_TAG.get(t.id)",
         "ersetze": "...{}",
-        "zeile": 121
+        "zeile": 122
       }
     ],
     "tests": [
@@ -588,17 +630,33 @@
     ]
   },
   {
-    "name": "pipeline/bau/grundlagen.ts:121 Parameter am Aufrufort entfernt OHNE_TAG.get (1. von 1)",
+    "name": "pipeline/bau/grundlagen.ts:122 Parameter am Aufrufort entfernt OHNE_TAG.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "OHNE_TAG.get(t.id)",
         "ersetze": "OHNE_TAG.get()",
-        "zeile": 121
+        "zeile": 122
       }
     ],
     "tests": [
       "npx tsx pipeline/check-synchro-ohne-tag-news.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/synchro-belegt.ts:19 Parameter am Aufrufort entfernt synchroBelegt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/synchro-belegt.ts",
+        "suche": "synchroBelegt(t)",
+        "ersetze": "synchroBelegt()",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
     ]
   },
   {
@@ -2115,6 +2173,118 @@
       "npx tsx pipeline/check-termin-offen-karte.ts",
       "npx tsx pipeline/check-synchro-termin-offen.ts",
       "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:12 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "Boolean(t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices)",
+        "ersetze": "Boolean()",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:12 || → &&",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro || t.hasVoices",
+        "ersetze": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro && t.hasVoices",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:12 || → &&",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "t.streams?.some((s) => s.dub === true) || t.deErstausgabe?.synchro",
+        "ersetze": "t.streams?.some((s) => s.dub === true) && t.deErstausgabe?.synchro",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:12 Parameter am Aufrufort entfernt t.streams?.some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "t.streams?.some((s) => s.dub === true)",
+        "ersetze": "t.streams?.some()",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:12 === → !==",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "s.dub === true",
+        "ersetze": "s.dub !== true",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:18 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "synchroBelegt(t) ? 'belegt' : 'bleibt'",
+        "ersetze": "synchroBelegt(t) ? 'bleibt' : 'belegt'",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
+    ]
+  },
+  {
+    "name": "shared/vermutung-beleg.ts:18 Parameter am Aufrufort entfernt synchroBelegt (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/vermutung-beleg.ts",
+        "suche": "synchroBelegt(t)",
+        "ersetze": "synchroBelegt()",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-sammeleintrag-synchro.ts",
+      "npx tsx pipeline/check-ankuendigung-sichtbar.ts"
     ]
   },
   {

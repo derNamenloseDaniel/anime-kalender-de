@@ -40,6 +40,18 @@ pruefe('fremdes Franchise zählt `adresse-mehrfach`, nicht diese Art', aus([tite
 pruefe('andere Anbieter haben keine Staffelliste: Crunchyroll-Adresse zählt nicht', aus([{ id: 1, episodes: 12, franchiseId: 1, streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/X' }] }, { id: 2, episodes: 12, franchiseId: 1, streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/X' }] }] as unknown as Title[], {}) === '')
 pruefe('Sprachvariante der Adresse (`/de/title/…`) und Duplikat desselben Titels', aus([titel(1, 13, '95'), { ...titel(2, 13, '95'), streams: [{ platform: 'netflix', url: 'https://www.netflix.com/de/title/95' }, { platform: 'netflix', url: adresse('95') }] } as unknown as Title], {}) === '1:ohne-bereich,2:ohne-bereich')
 
+const ranma = [titel(900001, 12, '81171925'), titel(900002, 12, '81171925'), titel(900003, 12, '81171925')]
+const ranmaListe = { 81171925: { ...liste(12, 12, 4), gemeldetAm: '2026-10-24' } }
+const ausLauf = (laeuftId?: number) => [...staffelZuordnung(ranma, ranmaListe, () => undefined, (t) => t.id === laeuftId)].map(([i, b]) => `${i}:${b}`).join()
+pruefe('Laufende Staffel an der Adresse (Ranma 1/2): 12 + 12 + 12 gegen Liste 12 + 12 + 4 → alle drei Ausnahme; ohne laufenden Titel offen', ausLauf(900003) === '900001:liste-veraltet,900002:liste-veraltet,900003:liste-veraltet' && ausLauf() === '900001:ueberlappung,900002:ueberlappung,900003:ueberlappung')
+const dreiAn = (s1: number, s2: number, s3: number, l: number[] = [12, 12, 4], gemeldetAm = '2026-10-24') =>
+  [...staffelZuordnung([titel(900011, s1, '81171926'), titel(900012, s2, '81171926'), titel(900013, s3, '81171926')], { 81171926: { ...liste(...l), gemeldetAm } }, () => undefined, (t) => t.id === 900013)].map(([i, b]) => `${i}:${b}`).join()
+const alle = (b: string) => `900011:${b},900012:${b},900013:${b}`
+pruefe('Laufende Staffel erklärt nur ihren eigenen Teil: 13 + 12 + 12 (Fall A des Prüfers) und 12 + 12 + 12 gegen 12 + 10 + 4 (echte Überlappung der fertigen Staffeln) bleiben Befund', dreiAn(13, 12, 12) === alle('laenger-als-staffel') && dreiAn(12, 12, 12, [12, 10, 4]) === alle('ueberlappung'), dreiAn(12, 12, 12, [12, 10, 4]))
+pruefe('Laufende Staffel versteckt kein laenger-als-staffel: 24 + 12 + 12 bleibt Befund', dreiAn(24, 12, 12) === alle('laenger-als-staffel'), dreiAn(24, 12, 12))
+pruefe('Laufende Staffel: Ranma-Form 12 + 12 + 12 gegen 12 + 12 + 4 ist liste-veraltet (nur die laufende Staffel ist in der Liste kürzer)', dreiAn(12, 12, 12) === alle('liste-veraltet'), dreiAn(12, 12, 12))
+pruefe('Laufende Staffel ohne gemeldetAm der Liste: kein Meldetag, Befund bleibt', dreiAn(12, 12, 12, [12, 12, 4], '') === alle('ueberlappung'), dreiAn(12, 12, 12, [12, 12, 4], ''))
+pruefe('Alle Titel der Adresse laufen: kein fertiger Rest zu prüfen, liste-veraltet', [...staffelZuordnung([titel(900021, 12, '81171927'), titel(900022, 12, '81171927')], { 81171927: { ...liste(4), gemeldetAm: '2026-10-24' } }, () => undefined, () => true)].map(([i, b]) => `${i}:${b}`).join() === '900021:liste-veraltet,900022:liste-veraltet')
 const kurz = (a: number, b: number, formatB = 'TV_SHORT') => [titel(1, a, '98', 1, 'TV_SHORT'), titel(2, b, '98', 1, formatB)]
 pruefe('Doppelfolgen nur bei reiner Kurzserie: gemischte Gruppe (TV 13 + TV_SHORT 26 gegen 13 + 13) bleibt Befund', aus(kurz(26, 13, 'TV'), { 98: liste(13, 13) }) === '1:laenger-als-staffel,2:laenger-als-staffel')
 pruefe('Doppelfolgen runden auf: 25 Kurzfolgen sind 13 Netflix-Folgen (passt zu 13), 27 sind 14 (passt nicht zu 13)', aus(kurz(25, 25), { 98: liste(13, 13) }) === '' && aus(kurz(27, 27), { 98: liste(13, 13) }) === '1:laenger-als-staffel,2:laenger-als-staffel')

@@ -7,7 +7,7 @@ import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
 import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
-import { adresseMehrfach, COVER_BEKANNT_DATEI, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
+import { adresseMehrfach, COVER_BEKANNT_DATEI, laeuftNoch, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
 import { titelMitSichtungOhneFolge } from '../lib/maengel-tv-folge.ts'
@@ -95,14 +95,14 @@ function baueKontext(titel: Title[], heute: string): Kontext {
   const anilist = lazyAnilistQuellen()
   let tmdb: Record<string, { tmdbId?: number; genreIds?: number[] }> | undefined
   const tmdbTitel = () => (tmdb ??= mitHandvorrang(readJson<Record<string, { tmdbId?: number; genreIds?: number[] }>>('data/tmdb-titles.json', {})))
-  return {
+  const kontext: Kontext = {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),
     kuenftig: new Set(events.filter((e) => (e.date ?? '') >= heute).map((e) => e.titleId!)),
     releases,
     discTitel: discTitelIds(alle),
     adresseMehrfach: adresseMehrfach(titel),
-    staffelZuordnung: staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? [])),
+    staffelZuordnung: new Map(),
     tvOhneFolge: tvOhneFolgeLesen(titel, alle),
     franchiseTeile: (t) => (teile.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id),
     neinGilt: lazyNeinGilt(),
@@ -111,6 +111,10 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     ...bildLeser(),
     ...leser(),
   }
+  /* „Läuft“ wie die Einzel-Ausnahme (`laeuftNoch`) oder: hatte am Meldetag der Liste noch kein Ende. Hängt am Meldetag, nicht nur an heute: nach dem Ende bleibt die Liste veraltet. */
+  const laeuftBeiMeldung = (t: Title, gemeldetAm: string) => laeuftNoch(t, kontext) || (t.jpEnd ?? '') >= gemeldetAm
+  kontext.staffelZuordnung = staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)
+  return kontext
 }
 
 /**

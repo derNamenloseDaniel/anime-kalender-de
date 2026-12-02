@@ -178,6 +178,7 @@ Bilder: Scratchpad `design-regeln/bilder/vorher-*` (Woche, Panel, Filter, Suche,
   ein Nachher-Stylesheet über die echte App (`zelle.tsx`).
 - Umsetzung in kleinen PRs: `daniel-zum-abarbeiten/vorrat/design-01-…` bis `design-08-…` (Tokens zuerst ohne sichtbare Änderung, dann je Bereich).
 - Nach jeder Umstellung: `npm run check:ansichten` und `check:panel`, Screenshots beider Themen im PR.
+- Umgestellte Klassen ohne Server prüfen (Zeile 02.12.2026): `tools/klassen-vergleich.mjs` rendert je Paar alt und neu mit dem gebauten CSS auf Streifengrund im hellen und dunklen Thema und vergleicht den berechneten Stil (Farben, Rand, Schatten, Deckkraft); Exit 1 nennt Abweichung mit beiden Farbwerten oder eine Klasse ohne Wirkung. Aufruf nach `npx vite build`: `node tools/klassen-vergleich.mjs --paare "bg-white dark:bg-slate-900|bg-ak-flaeche" [--css-alt <CSS der Basis>]`; Paare auch als JSON (`--datei`).
 
 ## 8. Kachel-Rand und Anbieter-Leiste (17.10.2026, Daniel)
 

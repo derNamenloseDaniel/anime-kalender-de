@@ -176,19 +176,19 @@ export function funktionen(pfad, text) {
   const funde = []
   const besuche = (n) => {
     const name = FUNKTION(n) && n.body ? funktionsName(n) : undefined
-    if (name) funde.push({ name, pos: n.parameters.findIndex((p) => p.initializer !== undefined && ts.isIdentifier(p.name) && istUhrWert(p.initializer)) })
+    if (name) funde.push({ name, pos: n.parameters.findIndex((p) => p.initializer !== undefined && istUhrWert(p.initializer)) })
     ts.forEachChild(n, besuche)
   }
   besuche(sf)
   return funde
 }
 
-/** Namen, deren sämtliche Definitionen die Uhr-Vorgabe an derselben Position tragen (sonst wäre ein Aufruf nicht zuzuordnen). */
+/** Namen, deren sämtliche Definitionen die Uhr-Vorgabe an derselben Position tragen (sonst wäre ein Aufruf nicht zuzuordnen); -1 = keine Vorgabe, trifft nie. */
 export function uhrVorgaben(definitionen) {
   const nach = new Map()
   for (const { name, pos } of definitionen) nach.set(name, [...(nach.get(name) ?? []), pos])
   const eindeutig = new Map()
-  for (const [name, positionen] of nach) if (positionen[0] >= 0 && positionen.every((p) => p === positionen[0])) eindeutig.set(name, positionen[0])
+  for (const [name, positionen] of nach) if (positionen.every((p) => p === positionen[0])) eindeutig.set(name, positionen[0])
   return eindeutig
 }
 
@@ -221,7 +221,7 @@ export function vorgabenImBestand(quelle, tests) {
   const definitionen = []
   for (const [p, t] of texte) {
     if (![...kandidaten].some((k) => t.includes(k))) continue
-    definitionen.push(...funktionen(p, t).filter((f) => kandidaten.has(f.name)))
+    definitionen.push(...funktionen(p, t))
   }
   return uhrVorgaben(definitionen)
 }

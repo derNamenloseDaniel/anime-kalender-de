@@ -236,6 +236,12 @@ try {
       'export function wartezeit(a: number, frist = 5) { return a + frist }',
       'export function zweideutig(a: number, jetzt = new Date()) { return a + +jetzt }',
       'export function unbenannt(a: number, { jetzt = Date.now() } = {}) { return a + jetzt }',
+      'export const holer: Record<string, unknown> = {}',
+      'holer.dazu = (a: number, jetzt = new Date()) => a + +jetzt',
+      'let spaet: (a: number) => number',
+      'spaet = (a: number, jetzt = Date.now()) => a + jetzt',
+      'export function ueberladen(a: number): number',
+      'export function ueberladen(a: number, jetzt = new Date()) { return a + +jetzt }',
     ].join('\n') + '\n',
     'lib/anderes.ts': 'export function zweideutig(a: number) { return a }\n',
   }
@@ -247,6 +253,9 @@ try {
     'stempel()',
     'uhrzeit("x")',
     'tabelle.fruehestens(1)',
+    'ueberladen(1)',
+    'holer.dazu(1)',
+    'spaet(1)',
   ].join('\n') + '\n'
   const keinTreffer = [
     'istErschienen(5, new Date("2026-01-01"))',
@@ -271,7 +280,7 @@ try {
   }
   assert.deepEqual(
     vorgabeFunde({ 'a.test.ts': treffer }),
-    ['a.test.ts:1', 'a.test.ts:2', 'a.test.ts:3', 'a.test.ts:4', 'a.test.ts:5', 'a.test.ts:6', 'a.test.ts:7'],
+    ['a.test.ts:1', 'a.test.ts:2', 'a.test.ts:3', 'a.test.ts:4', 'a.test.ts:5', 'a.test.ts:6', 'a.test.ts:7', 'a.test.ts:8', 'a.test.ts:9', 'a.test.ts:10'],
     'jeder Aufruf ohne Uhr-Argument zählt einmal, mit richtiger Zeile (auch als x.f(…), auch mit Argument vor der Uhr-Position)',
   )
   assert.deepEqual(vorgabeFunde({ 'b.test.ts': keinTreffer }), [], 'Aufruf mit Argument, Funktion ohne Uhr-Vorgabe, zweideutiger Name, Spread, Wert, Kommentar, String, uhr-echt zählen nicht')
@@ -281,27 +290,27 @@ try {
     'ein in der Testdatei selbst definierter Name ist kein Aufruf der Uhr-Funktion',
   )
   assert.deepEqual(
-    vorgabeFunde({ 'd.test.ts': 'export function istErschienen(e: number, jetzt = 1) { return e < jetzt }\nistErschienen(5)\nstempel(1)\n', 'e.test.ts': 'stempel()\n' }),
-    ['e.test.ts:1'],
-    'die eigene Definition in einer Testdatei macht den Namen nur dort frei; andere Testdateien bleiben im Blick',
+    vorgabeFunde({ 'd.test.ts': 'export function istErschienen(e: number, jetzt = 1) { return e < jetzt }\nistErschienen(5)\nstempel(1)\n', 'e.test.ts': 'stempel()\nistErschienen(5)\n' }),
+    ['e.test.ts:1', 'e.test.ts:2'],
+    'die eigene Definition in einer Testdatei macht den Namen nur dort frei und macht ihn nicht zweideutig; andere Testdateien bleiben im Blick',
   )
   const vorgabeBaum = { ...quellen, 'a.test.ts': treffer, 'b.test.ts': keinTreffer }
-  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 7)).status, 0, 'Vorgabe genau an der Grenze grün')
-  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 8)).status, 0, 'Vorgabe unter der Grenze grün')
-  const vorgabeRot = lauf(baum('vg', vorgabeBaum), grenzen(99, 99, 6))
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 10)).status, 0, 'Vorgabe genau an der Grenze grün')
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 11)).status, 0, 'Vorgabe unter der Grenze grün')
+  const vorgabeRot = lauf(baum('vg', vorgabeBaum), grenzen(99, 99, 9))
   assert.equal(vorgabeRot.status, 1, 'ein Vorgabe-Vorkommen über der Grenze rot')
-  assert.match(vorgabeRot.stderr, /Uhr-Vorgabe.*7 statt höchstens 6/s, 'Meldung nennt die Vorgabe-Grenze')
-  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 7), '--liste').stdout.split('\n').filter(Boolean).length, 7, '--liste nennt die Vorgabe-Funde')
+  assert.match(vorgabeRot.stderr, /Uhr-Vorgabe.*10 statt höchstens 9/s, 'Meldung nennt die Vorgabe-Grenze')
+  assert.equal(lauf(baum('vg', vorgabeBaum), grenzen(0, 0, 10), '--liste').stdout.split('\n').filter(Boolean).length, 10, '--liste nennt die Vorgabe-Funde')
   const ohneVorgabe = join(ordner, 'ohne-vorgabe.json')
   writeFileSync(ohneVorgabe, JSON.stringify({ erlaubt: 5, erlaubtIndirekt: 5 }))
   const vorgabeFehlt = lauf(baum('vg', vorgabeBaum), ohneVorgabe)
   assert.equal(vorgabeFehlt.status, 1, 'ohne erlaubtVorgabe: rot statt stillschweigend ungeprüft')
   assert.match(vorgabeFehlt.stderr, /erlaubtVorgabe/)
-  const vorgabeDatei = grenzen(5, 5, 9)
+  const vorgabeDatei = grenzen(5, 5, 12)
   assert.equal(lauf(baum('vg', vorgabeBaum), vorgabeDatei, '--festschreiben').status, 0)
-  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 7, '--festschreiben senkt die Vorgabe-Grenze auf den Bestand')
+  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 10, '--festschreiben senkt die Vorgabe-Grenze auf den Bestand')
   assert.equal(lauf(baum('vg', { ...vorgabeBaum, 'f.test.ts': 'stempel()\n' }), vorgabeDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Vorgabe-Grenze nie')
-  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 7)
+  assert.equal(JSON.parse(readFileSync(vorgabeDatei, 'utf8')).erlaubtVorgabe, 10)
 
   // --festschreiben senkt, erhöht nie.
   const datei = grenzen(5)

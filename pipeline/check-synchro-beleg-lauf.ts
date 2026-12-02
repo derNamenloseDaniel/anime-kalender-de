@@ -124,6 +124,7 @@ pruefe('Ohne Tag: Eintrag 203275 bei KSM, 2027, am Tag des Artikels in data/sync
   ohneTag.ohneTag)
 pruefe('Ohne Tag: Verwurf mit Grund „Titel nicht im Katalog“', /- titel: Unbekannt 900009\n(?: {2}\w+: [^\n]+\n)* {2}verworfen: Titel nicht im Katalog\n/.test(ohneTag.ohneTag), ohneTag.ohneTag)
 pruefe('Ohne Tag: belege.md nennt „1 neu, 1 verworfen“', ohneTag.bericht.includes('### Synchro angekündigt ohne Tag: 1 neu, 1 verworfen'), ohneTag.bericht)
+pruefe('Ohne Tag: belege.md beginnt mit Kopf und Lauftag', ohneTag.bericht.startsWith('## Synchro-Belege aus Anime2You 2999-12-30\n'), ohneTag.bericht.slice(0, 80))
 const ohneTagMitTag = lauf([{ ...ohneTagVorschlag('Devils’ Crest'), datum: '2999-09-01' }])
 pruefe('Ohne Tag: mit Tag nicht in der Klasse, anzahl=0, keine Datei', ohneTagMitTag.status === 0 && ohneTagMitTag.anzahl === 'anzahl=0' && ohneTagMitTag.ohneTag === '', ohneTagMitTag)
 

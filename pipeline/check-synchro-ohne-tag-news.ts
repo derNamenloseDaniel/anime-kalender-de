@@ -108,6 +108,7 @@ const neben = (t: Title): string => String(kopfVon(t).neben)
 const SIMULCAST = { platform: 'crunchyroll', omuAb: '2027-01-10', synchro: 'offen', stand: '2026-11-01', quellen: [QUELLE] }
 const nurOffen = titel({ ankuendigung: SIMULCAST })
 pruefe('Simulcast mit offener Synchro allein: seine Zeile', neben(nurOffen) === SIMULCAST_OFFEN, neben(nurOffen))
+pruefe('Simulcast mit offener Synchro allein: Hinweis mit Anbieter und Stand', kopfVon(nurOffen).nebenTitel === 'Laut Crunchyroll, Stand 01.11.2026', kopfVon(nurOffen).nebenTitel)
 const offen = titel({ synchroAnkuendigung: ANK, ankuendigung: SIMULCAST })
 pruefe('Simulcast offen plus Ankündigung ohne Tag: die Zeile ohne Tag samt Quelle', neben(offen) === 'KSM · 2027' && String(kopfVon(offen).nebenTitel).includes('anime2you.de'), [neben(offen), kopfVon(offen).nebenTitel])
 pruefe('Karte „Termin offen“ nur bei angekündigtem Simulcast, nicht bei offenem neben einer Ankündigung ohne Tag', ankuendigungOhneTermin(offen as never, 'ohne') === undefined && ankuendigungOhneTermin(titel({ ankuendigung: { ...SIMULCAST, synchro: 'angekuendigt' } }) as never, 'ohne')?.platform === 'crunchyroll')

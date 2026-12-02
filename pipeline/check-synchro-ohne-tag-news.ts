@@ -67,6 +67,10 @@ pruefe('450 alte Einträge: 400 bleiben, die Ankündigung ohne Tag an Platz 451 
 pruefe('440 laufende Einträge: voll, die Ankündigung fällt und verdrängt keinen', behalten([...laufend(440), ...ohneTag(1)]) === 0 && kappeNews([...laufend(440), ...ohneTag(1)], HEUTE, 400).length === 440)
 pruefe('438 laufende Einträge, drei Ankündigungen: genau zwei kommen dazu', behalten([...laufend(438), ...ohneTag(3)]) === 2, behalten([...laufend(438), ...ohneTag(3)]))
 pruefe('Abgelaufene Ankündigung („2024“) kommt nicht dazu', behalten([...alt(450), ...ohneTag(1, '2024')]) === 0)
+/* Ohne Jahreszahl zählt das Jahr ab dem Tag der Meldung (`e.am`), nicht ab heute: vom 01.12.2025 gilt sie bis 01.12.2026, vom 02.12.2025 bis heute. */
+const ohneJahr = (am: string): NewsEintrag => eintrag(5000, am, OHNE_JAHR)
+pruefe('Ohne Jahreszahl, Meldung vom 01.12.2025 (gilt bis gestern): kommt an der Grenze nicht dazu', behalten([...alt(450), ohneJahr('2025-12-01')]) === 0)
+pruefe('Ohne Jahreszahl, Meldung vom 02.12.2025 (gilt bis heute): kommt dazu', behalten([...alt(450), ohneJahr('2025-12-02')]) === 1)
 pruefe('Ankündigung vorn (Platz 1) bleibt ohne Sonderweg', kappeNews([...ohneTag(1, '2024'), ...alt(10)], HEUTE, 400).length === 11)
 
 console.log('\nAntwortkasten:')

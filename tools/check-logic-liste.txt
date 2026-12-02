@@ -248,6 +248,7 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts
@@ -284,6 +285,7 @@ pipeline/check-empfehlung-view-fremder-pool.ts
 pipeline/check-empfehlung.ts
 pipeline/check-episodentitel.ts
 pipeline/check-erscheint-erst.ts
+pipeline/check-erstausgabe-laufzeit.ts
 pipeline/check-erstausgabe-ohne-weg.ts
 pipeline/check-erstausgabe.ts
 pipeline/check-erwartet-wort.ts

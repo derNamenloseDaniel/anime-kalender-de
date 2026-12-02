@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { einzelsendungenBeiSerien, einzelsendungenMeldung, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { belegeHandTermine } from './lib/tv-hand-belege.ts'
+import { einzelsendungenBeiSerien, einzelsendungenMelden, einzelsendungenMeldung, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -70,11 +71,30 @@ pruefe('Einzelsendung: Meldung nennt Zahl, Kennung, Titel und Tag je Sendung', e
 const gewarnt: unknown[][] = []
 const warnAlt = console.warn
 console.warn = (...a: unknown[]) => void gewarnt.push(a)
-releasesAusTvProgramm([einProgramm[3]!, einProgramm[4]!], einzelTitel, [], einListe)
+einzelsendungenMelden([einProgramm[3]!, einProgramm[4]!], einzelTitel, einListe)
 const warnungenOhne = gewarnt.length
-releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe)
+// Wie der Bau: Termine, Hand-Belege (zweiter Aufruf) und die Meldung genau einmal.
+const bauTermine = releasesAusTvProgramm(einProgramm, einzelTitel, [], einListe)
+belegeHandTermine(bauTermine, einProgramm, einzelTitel, einListe)
+const warnungenTermine = gewarnt.length
+einzelsendungenMelden(einProgramm, einzelTitel, einListe)
 console.warn = warnAlt
-pruefe('Einzelsendung: Bau warnt einmal mit der Meldung, ohne Einzelsendung nicht', warnungenOhne === 0 && gewarnt.length === 1 && String(gewarnt[0]!.join(' ')).includes(einzelsendungenMeldung(geteilt.verschoben)))
+pruefe('Einzelsendung: Meldung ohne Einzelsendung bleibt aus', warnungenOhne === 0)
+pruefe('Einzelsendung: Termine und Hand-Belege warnen selbst nicht (sonst steht die Zeile doppelt im Log)', warnungenTermine === 0)
+pruefe('Einzelsendung: genau eine Warnzeile je Bau mit Zahl und Liste', gewarnt.length === 1 && String(gewarnt[0]!.join(' ')).includes(einzelsendungenMeldung(geteilt.verschoben)))
+
+// Folgentitel nur im aniSearch-Ersatz (Nachfolge 5548): die Sendung gehört der Serie und wird nicht verschoben.
+const [E1, E2, E3] = [900041, 900042, 900043]
+const ersatzTitel = new Map([fmt(E1, 'TV', 'Reihe Eins'), fmt(E2, 'TV', 'Reihe Zwei'), fmt(E3, 'ONA', 'Reihe Drei')])
+const ersatzListen: WikiListen = {
+  [E1]: { seite: 'TMDB', url: 'u', folgen: [{ nr: 1, dt: 'Ein Bote der Götter' }, { nr: 2, dt: 'Etwas ganz anderes hier' }], ersatz: [{ nr: 1, dt: 'Der Götterbote von Eins' }, { nr: 2, dt: 'Das Kapitel von Saru Eins' }] },
+  [E2]: { seite: 'TMDB', url: 'u', folgen: [{ nr: 1, dt: 'Ein Bote der Götter' }, { nr: 2, dt: 'Etwas ganz anderes hier' }], ersatz: [{ nr: 1, dt: 'Reihe Zwei' }, { nr: 2, dt: 'Das Kapitel von Saru Zwei' }] },
+  [E3]: { seite: 'TMDB', url: 'u', folgen: [{ nr: 1, dt: 'Ein Bote der Götter' }, { nr: 2, dt: 'Etwas ganz anderes hier' }], ersatz: [{ nr: 7, dt: 'Reihe Drei Teil 2' }, { nr: 8, dt: 'Das Kapitel von Saru Drei' }] },
+}
+const ersatzProgramm = [einSend(E1, 'Reihe Eins', 'Reihe Eins'), einSend(E2, 'Reihe Zwei', 'Reihe Zwei'), einSend(E3, 'Reihe Drei Teil 1', 'Reihe Drei Teil 1'), einSend(E2, 'Reihe Zwei', 'Reihe Zwei', '14')]
+const ersatzGeteilt = einzelsendungenBeiSerien(ersatzProgramm, ersatzTitel, ersatzListen)
+pruefe('Ersatz-Einzelsendung: Titel im aniSearch-Ersatz (E2, zwei Tage) bleibt zugeordnet', ersatzGeteilt.behalten.filter((s) => s.titleId === E2).length === 2)
+pruefe('Ersatz-Einzelsendung: Titel in keiner Liste (E1) oder nur „Teil 2“ statt „Teil 1“ im Ersatz (E3, andere Folge) wird verschoben', ersatzGeteilt.verschoben.map((s) => s.titleId).sort().join() === [E1, E3].join())
 const [GM, GK, GA] = [900031, 900032, 900033]
 const gTitel = new Map([GM, GK, GA].map((id) => [id, { id, franchiseId: GM, format: 'TV', titleDe: `Reihe ${id}` }])) as unknown as Map<number, Title>
 const gListen: WikiListen = { [GM]: { seite: 'A', folgen: [{ nr: 1, dt: 'Der alte Hafen am Meer' }] }, [GK]: { seite: 'B', folgen: [{ nr: 1, dt: 'Der Neuanfang der Strohhüte' }] }, [GA]: { seite: 'C', folgen: [{ nr: 1, dt: 'Etwas ganz anderes hier' }] } }

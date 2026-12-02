@@ -69,6 +69,19 @@ titelMit(12, { netflix: { seit: '2026-01-01' } })
 /* Katalogdatum vor 2026 bleibt wie vorher: kein Termin, angebotSeit unverändert (keine Vergangenheitsflut). */
 titelMit(13, { netflix: { seit: '2025-05-05' } })
 titel.get(13)!.deErstausgabe = { von: '2019-04-01', publisher: 'Netflix, Inc.', synchro: true }
+/* Ende des Stapels: zwei TV-Serien, die beim Listungstag noch in Japan liefen (Netflix, 07.01.2026 / 16.05.2026); Gegenfälle: Japan-Ende davor, am Tag, Film, ohne Ende. */
+titelMit(14, { netflix: { seit: '2026-01-07' } })
+titel.get(14)!.jpEnd = '2026-03-18'
+titelMit(15, { netflix: { seit: '2026-05-16' } })
+titel.get(15)!.jpEnd = '2026-06-20'
+titelMit(16, { netflix: { seit: '2026-05-16' } })
+titel.get(16)!.jpEnd = '2026-03-01'
+titelMit(17, { netflix: { seit: '2026-05-16' } })
+titel.get(17)!.jpEnd = '2026-05-16'
+titelMit(18, { netflix: { seit: '2026-05-16' } })
+titel.get(18)!.jpEnd = '2026-06-20'
+titel.get(18)!.format = 'MOVIE'
+titelMit(19, { netflix: { seit: '2026-05-16' } })
 
 const slim = [...titel.values()].map((t) => ({ ...t }))
 const releases: Release[] = []
@@ -94,6 +107,14 @@ pruefe('Simulcast-Zeitraum (bis gesetzt): das Katalogdatum bleibt', releases.som
 pruefe('Erstausgabe bei einem anderen Dienst: „Neu bei Netflix“ bleibt am Katalogtag', releases.some((r) => r.slug === 'motn-11-netflix' && r.schedule.firstEpisodeDate === '2026-11-25'))
 pruefe('Katalogtag genau 01.01.2026: ein Termin', releases.some((r) => r.slug === 'motn-12-netflix'))
 pruefe('Katalogdatum vor 2026: kein Termin, angebotSeit bleibt', !releases.some((r) => r.titleId === 13) && titel.get(13)!.angebotSeit?.date === '2025-05-05', titel.get(13)!.angebotSeit)
+const ende = (id: number) => releases.find((r) => r.titleId === id)?.schedule.lastEpisodeDate
+pruefe('TV, in Japan noch nicht fertig: Ende = Japan-Ende (Untergrenze, 18.03.2026)', ende(14) === '2026-03-18', ende(14))
+pruefe('TV, in Japan noch nicht fertig: Ende = Japan-Ende (20.06.2026)', ende(15) === '2026-06-20', ende(15))
+pruefe('Japan-Ende vor dem Listungstag: Stapel endet am Listungstag', ende(16) === '2026-05-16', ende(16))
+pruefe('Japan-Ende am Listungstag: Stapel endet am Listungstag, ohne Vermerk', ende(17) === '2026-05-16' && !releases.find((r) => r.titleId === 17)?.herkunft)
+pruefe('Film mit späterem jpEnd: Ende bleibt der Listungstag', ende(18) === '2026-05-16', ende(18))
+pruefe('ohne jpEnd: Ende bleibt der Listungstag', ende(19) === '2026-05-16', ende(19))
+pruefe('Japan-Ende als Ende ist vermerkt, der Start bleibt unmarkiert', !!releases.find((r) => r.titleId === 15)?.herkunft && !releases.find((r) => r.titleId === 15)!.schedule.estimated && !releases.find((r) => r.titleId === 16)?.herkunft)
 const netflixErst = { von: '2026-11-25', publisher: 'Netflix, Inc.', synchro: true }
 pruefe('Gleichtag: Erstausgabe am Katalogtag zählt als Neulistung', erstausgabeBeimAnbieterBis(netflixErst, 'netflix', '2026-11-25'))
 pruefe('Erstausgabe einen Tag nach dem Katalogtag: keine Neulistung', !erstausgabeBeimAnbieterBis(netflixErst, 'netflix', '2026-11-24'))

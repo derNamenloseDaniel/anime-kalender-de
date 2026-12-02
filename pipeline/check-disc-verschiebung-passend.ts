@@ -1,0 +1,75 @@
+/**
+ * Disc-Verschiebung, Handeintrag trägt den neuen Tag schon (Dragon Maid, Afro Samurai; Nachtrag zu PR 5657):
+ * Die Ankündigung davor nannte den alten Tag und ist überholt, nicht „aktuell“. Nichts wird gelöscht,
+ * der Termin bleibt. Feste Fälle, kein Lesen von public/data.
+ */
+import type { Release } from '../shared/types.ts'
+import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
+
+let fehler = 0
+function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
+  if (bedingung) return void console.log(`  ✓ ${name}`)
+  fehler++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const A = 'https://www.anime2you.de/news/900001/'
+const B = 'https://www.anime2you.de/news/900002/'
+const C = 'https://www.anime2you.de/news/900003/'
+const TABELLE = 'https://www.anime2you.de/news/900009/'
+const SHOP = 'https://www.shop.example/900'
+const disc = (name: string, datum: string, sources: string[]) =>
+  ({ slug: name, titleId: 1, name, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: datum }, sources }) as unknown as Release
+const artikel = [
+  { articleUrl: A, publishedAt: '2026-08-29' },
+  { articleUrl: B, publishedAt: '2026-09-01' },
+  { articleUrl: C, publishedAt: '2026-09-30' },
+  {
+    articleUrl: TABELLE,
+    publishedAt: '2026-09-22',
+    verschiebungen: [
+      { titel: 'Dragon Maid (Steelbook)', alt: '2026-11-06', neu: '2026-12-04' },
+      { titel: 'Afro Samurai (Steelbook)', alt: '2026-12-18', neu: '2027-03-05' },
+      { titel: 'Dritter Titel (Steelbook)', alt: '2026-10-02', neu: '2026-11-06' },
+    ],
+  },
+]
+const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
+
+{
+  const rs = [
+    disc('Dragon Maid (Steelbook)', '2026-12-04', [A, B, TABELLE, SHOP]),
+    disc('Afro Samurai (Steelbook)', '2027-03-05', [A, TABELLE]),
+    disc('Dritter Titel (Steelbook)', '2026-10-02', [A, TABELLE]),
+  ]
+  const geaendert = verschiebungenAnwenden(rs, artikel, '2026-12-01', new Map())
+  const d = rs[0]!
+  pruefe('Tag schon passend: Termin bleibt, nur der Fall mit altem Tag gemeldet', d.schedule.firstEpisodeDate === '2026-12-04' && geaendert.length === 1 && geaendert[0]!.name === 'Dritter Titel (Steelbook)', geaendert)
+  pruefe('zwei ältere Ankündigungen: erste überholt mit altem Tag', stand(d, A)?.stand === 'ueberholt' && stand(d, A)?.sagt === '2026-11-06', stand(d, A))
+  pruefe('zwei ältere Ankündigungen: zweite überholt mit altem Tag', stand(d, B)?.stand === 'ueberholt' && stand(d, B)?.sagt === '2026-11-06', stand(d, B))
+  pruefe('Grund nennt den neuen Tag', stand(d, A)?.grund === 'Termin verschoben auf: 2026-12-04', stand(d, A))
+  pruefe('Tabelle bleibt aktuell mit neuem Tag', stand(d, TABELLE)?.stand === undefined && stand(d, TABELLE)?.sagt === '2026-12-04', stand(d, TABELLE))
+  pruefe('Quelle ohne bekannte Veröffentlichung bleibt unberührt', stand(d, SHOP)?.stand === undefined && stand(d, SHOP)?.sagt === '2026-12-04', stand(d, SHOP))
+  pruefe('nichts gelöscht: alle vier Quellen stehen noch', d.quellen?.length === 4 && d.sources.length === 4, d.quellen?.length)
+  const afro = rs[1]!
+  pruefe('eine ältere Ankündigung: überholt mit altem Tag 18.12.', stand(afro, A)?.stand === 'ueberholt' && stand(afro, A)?.sagt === '2026-12-18', stand(afro, A))
+  pruefe('Afro: Tabelle bleibt aktuell', stand(afro, TABELLE)?.stand === undefined, stand(afro, TABELLE))
+  /* Gegenfall: Tag noch alt — der bisherige Weg (Termin zieht nach, Ankündigung überholt mit ihrem Tag). */
+  const gegen = [disc('Dragon Maid (Steelbook)', '2026-11-06', [A, TABELLE])]
+  verschiebungenAnwenden(gegen, artikel, '2026-12-01', new Map())
+  pruefe('Gegenfall Tag noch alt: verschoben auf 04.12.', gegen[0]!.schedule.firstEpisodeDate === '2026-12-04', gegen[0]!.schedule.firstEpisodeDate)
+  /* Artikel jünger als die Tabelle ist keine alte Ankündigung. */
+  const jung = [disc('Dragon Maid (Steelbook)', '2026-12-04', [C, TABELLE])]
+  verschiebungenAnwenden(jung, artikel, '2026-12-01', new Map())
+  pruefe('Ankündigung nach der Tabelle bleibt aktuell (keine Quellen geändert)', jung[0]!.quellen === undefined, jung[0]!.quellen)
+  /* Kette ohne Treffer im Namen: unberührt. */
+  const fremd = [disc('Anderer Titel', '2026-12-04', [A])]
+  verschiebungenAnwenden(fremd, artikel, '2026-12-01', new Map())
+  pruefe('anderer Titel: unberührt', fremd[0]!.quellen === undefined, fremd[0]!.quellen)
+}
+
+if (fehler) {
+  console.error(`✖ ${fehler} Prüfung(en) rot`)
+  process.exit(1)
+}
+console.log('✓ Disc-Verschiebung bei schon passendem Tag: alte Ankündigungen überholt')

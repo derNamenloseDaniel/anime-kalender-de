@@ -81,6 +81,18 @@ assert.equal(wendeBekannteAn(echt, [SPRECHER], jetzt).bekannt.length, 0, 'Repo: 
 const TERMIN = { ...SPRECHER, notiz: SPRECHER.notiz.replace('sprecher', 'termin-fehlt-laufend') }
 assert.equal(wendeBekannteAn(echt, [TERMIN], jetzt).bekannt.length, echt.length ? 1 : 0, 'Repo-Eintrag trifft die termin-fehlt-laufend-Warnung')
 assert.equal(wendeBekannteAn(echt, [andereArt], jetzt).bekannt.length, 0, 'Repo-Eintrag verschluckt keine weitere Art')
+// folgentitel/fsk (bis 16.12.2026): nur der Satz ohne gestiegene oder weitere Arten wird abgenommen (Zeilenform aus maengel-stillstand.ts).
+const STILL = { workflow: WF, notiz: 'Mängel Stillstand: seit 2026-11-29: 2 auto-Arten ohne Abbau (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — ohne Abbau: folgentitel; fsk' }
+const amTag = am('2026-12-02T12:00:00Z')
+assert.equal(wendeBekannteAn(echt, [STILL], amTag).bekannt.length, 1, 'Repo: folgentitel/fsk allein abgenommen')
+for (const notiz of [
+  'Mängel Stillstand: seit 2026-11-29: 2 auto-Arten ohne Abbau, 2 gestiegen (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — ohne Abbau: folgentitel; fsk | gestiegen: titel-de; staffel-zuordnung',
+  STILL.notiz.replace('fsk', 'fsk; cover'),
+  STILL.notiz.replace('folgentitel; ', ''),
+  STILL.notiz.replace('auto-Arten', 'auto/hand-Arten') + ' | ohne Abbau: titel-de',
+  `Fremdtext · ${STILL.notiz}`,
+]) assert.equal(wendeBekannteAn(echt, [{ workflow: WF, notiz }], amTag).bekannt.length, 0, `Repo: bleibt sichtbar: ${notiz}`)
+assert.equal(wendeBekannteAn(echt, [STILL], am('2026-12-17T00:00:00Z')).bekannt.length, 0, 'Repo: nach dem 16.12. sichtbar')
 // Ein Kurzname („Bestandsbau“) traf nie eine Warnung (29.11.2026): jeder Eintrag nennt den `name:` eines Workflows.
 const wfDir = new URL('../.github/workflows/', import.meta.url)
 const namen = new Set(readdirSync(wfDir).filter((d) => d.endsWith('.yml')).map((d) => readFileSync(new URL(d, wfDir), 'utf8').match(/^name:\s*(.+)$/m)?.[1].trim()))

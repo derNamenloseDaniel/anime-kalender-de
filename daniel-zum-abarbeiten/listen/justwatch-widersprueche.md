@@ -375,8 +375,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Interviews mit Monster-Mädchen (97592) | Crunchyroll | crunchyroll:G4VUQEX35 | ja |
 | Lupin III.: Goemon Ishikawa, der es Blut regnen lässt (97619) | Crunchyroll | crunchyroll:GG1U2EX7N | ja |
 | Lupin III.: Goemon Ishikawa, der es Blut regnen lässt (97619) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.aef6200e-8767-417f-95c0-def4020f002e | ja |
-| Detektiv Conan: Episode ONE - Der geschrumpfte Meisterdetektiv (98604) | Crunchyroll | crunchyroll:G4VUQXQZ8 | ja |
-| Detektiv Conan: Episode ONE - Der geschrumpfte Meisterdetektiv (98604) | Amazon Video | amazon:amzn1.dv.gti.86bc09af-a173-b737-192d-175a4d279efe | ja |
+| Detektiv Conan: Episode One - Der geschrumpfte Meisterdetektiv (98604) | Crunchyroll | crunchyroll:G4VUQXQZ8 | ja |
+| Detektiv Conan: Episode One - Der geschrumpfte Meisterdetektiv (98604) | Amazon Video | amazon:amzn1.dv.gti.86bc09af-a173-b737-192d-175a4d279efe | ja |
 | Grimoire of Zero (97682) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a5ead046-236f-4ede-8a32-1dfa90254a81 | ja |
 | Record of Grancrest War (97768) | Crunchyroll | crunchyroll:G14U4W09X | ja |
 | Record of Grancrest War (97768) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d4692d73-a74e-45f6-889c-7267de6dfc95 | nein |

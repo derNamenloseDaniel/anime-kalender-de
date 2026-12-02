@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-30T23:13:55.777Z",
+ "erzeugtAm": "2026-12-02T07:14:20.552Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -780,8 +780,8 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 185,
-   "gesamt": 343,
-   "offen": 158,
+   "gesamt": 344,
+   "offen": 159,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -822,6 +822,10 @@
     {
      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
      "titel": "My Hero Academia"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb",
+     "titel": "One Punch Man 2"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",

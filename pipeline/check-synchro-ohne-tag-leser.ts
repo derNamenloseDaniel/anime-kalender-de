@@ -62,6 +62,11 @@ pruefe('„1. Halbjahr 2027“ wörtlich', zeitraumAus('Disc-Release: 1. Halbjah
 pruefe('„Frühjahr 2027“ wörtlich', zeitraumAus('erscheint im Frühjahr 2027') === 'Frühjahr 2027')
 pruefe('„Januar 2027“ wörtlich', zeitraumAus('erscheint im Januar 2027') === 'Januar 2027')
 pruefe('ohne Jahreszahl kein Zeitraum', zeitraumAus('mit deutscher Synchronfassung, Termin folgt') === undefined)
+pruefe('Jahr im Titel zählt nicht („»Gundam 2020« Disc-Release: 2027“ → „2027“)', zeitraumAus(`»Gundam 2020« ${ZITAT}`) === '2027', zeitraumAus(`»Gundam 2020« ${ZITAT}`))
+pruefe('Jahr im Titel ohne „Release:“ zählt nicht („»Japan 2023« erscheint Herbst 2027“)', zeitraumAus('»Japan 2023« erscheint Herbst 2027') === 'Herbst 2027', zeitraumAus('»Japan 2023« erscheint Herbst 2027'))
+pruefe('Jahr vor „Release:“ zählt nicht („Anime von 2023, Disc-Release: Ende 2027“)', zeitraumAus('Anime von 2023, Disc-Release: Ende 2027') === 'Ende 2027', zeitraumAus('Anime von 2023, Disc-Release: Ende 2027'))
+pruefe('Zwei Jahre im Kontext: kein Zeitraum', zeitraumAus('Synchro von 2023, erscheint 2027') === undefined, zeitraumAus('Synchro von 2023, erscheint 2027'))
+pruefe('Dasselbe Jahr zweimal: Zeitraum bleibt', zeitraumAus('Disc-Release: Anfang 2027, Box Ende 2027') === 'Anfang 2027', zeitraumAus('Disc-Release: Anfang 2027, Box Ende 2027'))
 
 console.log('\nUrteil je Vorschlag:')
 const gut = urteileOhneTag(v(), katalog)

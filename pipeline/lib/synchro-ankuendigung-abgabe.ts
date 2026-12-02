@@ -25,7 +25,15 @@ const TAG = new RegExp(`\\b\\d{1,2}\\.\\s*(?:\\d{1,2}\\.|(?:${MONATE})\\b)`, 'i'
 /** Der Zeitraum wörtlich: „Frühjahr 2027“, „1. Halbjahr 2027“, „Januar 2027“, „2027“. */
 const ZEITRAUM = new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|Herbst|Winter|\\d\\.\\s*(?:Halbjahr|Quartal)|${MONATE})\\s+)?20\\d\\d`)
 
-export const zeitraumAus = (zitat: string): string | undefined => zitat.match(ZEITRAUM)?.[0]
+/**
+ * Der Zeitraum aus dem Termin-Kontext: hinter „Release:“, sonst das ganze Zitat, Titel in »…« nie („»Gundam 2020« Disc-Release: 2027“).
+ * Nennt der Kontext zwei verschiedene Jahre, ist der Zeitraum nicht belegt: kein Feld, die Ankündigung gilt dann ein Jahr ab Quelle.
+ */
+export function zeitraumAus(zitat: string): string | undefined {
+  const kontext = (zitat.split(/Release:/i)[1] ?? zitat).replace(/»[^«]*«/g, '')
+  if (new Set(kontext.match(/20\d\d/g)).size > 1) return undefined
+  return kontext.match(ZEITRAUM)?.[0]
+}
 
 /** Eintrag oder Grund, in der Reihenfolge der Prüfung: Tag, Synchro im Zitat, Titel, schon Deutsch, schon angekündigt, Anbieter. */
 export function urteileOhneTag(v: Vorschlag, katalog: Katalog): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {

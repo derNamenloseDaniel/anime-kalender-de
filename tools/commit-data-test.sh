@@ -138,7 +138,7 @@ szenario() {
   git clone -q "$ORIGIN" "$d/start" 2>/dev/null
   mkdir -p "$d/start/tools" "$d/start/data"
   for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs kind-mit-limit.mjs zug-aktiv.mjs stempel-nur.mjs \
-    pr-nachrechnen-zug.mjs zug-tor.mjs zug.mjs liegegut.mjs liegegut-nachpruefung.mjs liegegut-vorrat.mjs liegegut-warteschlange.mjs liegegut-wellen.mjs \
+    pr-nachrechnen-zug.mjs zug-tor.mjs zug.mjs liegegut.mjs liegegut-nachpruefung.mjs liegegut-vorrat.mjs liegegut-warteschlange.mjs liegegut-wellen.mjs pruefer-urteil.cjs \
     abnahme-freigabe.mjs bestand-rot-alarm.mjs nacht-merger.mjs nacht-merger-wahl.mjs nacht-merger-welt.mjs; do
     cp "$WURZEL/tools/$datei" "$d/start/tools/$datei"
   done

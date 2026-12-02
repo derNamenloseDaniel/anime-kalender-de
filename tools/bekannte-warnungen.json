@@ -4,5 +4,11 @@
     "muster": "Mängel Stillstand:.*— gestiegen: termin-fehlt-laufend$",
     "bis": "2026-12-13",
     "notiz": "Shin-chan (AniList 966): letzter deutscher Termin Vol. 16 am 27.11.2026 (PR 5398), Vol. 17 nicht angekündigt (Suche 29.11.); Nachprüfung 13.12."
+  },
+  {
+    "workflow": "Bestand — zusammenführen und bauen",
+    "muster": "Mängel Stillstand: seit [0-9-]+: 2 auto-Arten ohne Abbau \\(Arten: Logzeile MAENGEL_STILLSTAND_ARTEN\\) — ohne Abbau: folgentitel; fsk",
+    "bis": "2026-12-16",
+    "notiz": "folgentitel 271 und fsk 784 (Bestandsbau 02.12.2026 11:14Z) sinken nur langsam: folgentitel ist großteils strukturell (docs/wissen/maengel.md, 01.12.: 99 per Format ausgeschlossen, 71 bei TMDB nur Platzhalter; PR 5669 wirkt nach dem nächsten TMDB-Folgenlauf), fsk geht nur per Handbeleg ab (maengel.md: JustWatch führt 80 % der offenen Titel nicht). Besitzer: Dirigent (fsk-Handbelege als Auftrag in stand.md); Gestiegenes bleibt sichtbar; Nachprüfung 16.12."
   }
 ]

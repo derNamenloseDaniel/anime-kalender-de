@@ -1,15 +1,60 @@
 {
-  "scrapedAt": "2026-12-01T19:01:51.608Z",
+  "scrapedAt": "2026-12-02T13:01:50.020Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Termin von »Reincarnation in the Game World Dan-Katsu« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1079789/termin-von-reincarnation-in-the-game-world-dan-katsu/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-09",
+          "context": "n Dungeons‹ From a New Game« wurde heute verkündet, dass die Serie am 9. Januar 2027 im japanischen Fernsehen startet. Einen neuen Trailer u"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Starttermin von »Living It Up in Another World Until I Get Bored« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1079724/starttermin-von-living-it-up-in-another-world-until-i-get-bored/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "ething Nobody’s Carefree Life« (jap.: »Isekai Douraku ni Akitara«) am 7. Januar 2027 im japanischen Fernsehen startet. Einen ersten Trailer"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start des »Yura Yura Queen«-Anime steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1079757/start-von-yura-yura-queen/",
+      "publishedAt": "2026-12-02",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "ura Queen« (jap.: »Yurayura Q«) wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen ersten"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Konkreter Termin der zweiten »Marriagetoxin«-Staffel + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1079432/marriagetoxin-staffel-2-termin/",

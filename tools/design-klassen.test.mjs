@@ -73,6 +73,28 @@ try {
     assert.doesNotMatch(r.stderr, /Hex in \.tsx/, `${datei} zählt nicht als .tsx`)
   }
 
+  // Bezeichner mit Farbnamen sind keine Klassen: Anbieter-Slug, Schreibweise mit Leerzeichen, Token-Definition, Prosa.
+  const bezeichner = baum('bezeichner', {
+    ...grundlage,
+    'lib/anbieter.tsx': "const m = { 'sky store': 'sky-store', x: 'amber-hotel', y: 'fade-to-sky-high', z: 'my_text-slate-club' }\n",
+    'styles.css': ':root { --color-sky-50: #fff; --color-slate-400: #fff; }\n',
+  })
+  const rb = lauf(bezeichner, grenzen)
+  assert.equal(rb.status, 0, `Slug, Leerzeichen-Name und Token-Definition zählen nicht:\n${rb.stderr}`)
+  assert.doesNotMatch(lauf(bezeichner, grenzen, '--liste').stdout, /anbieter|styles/, 'auch --liste nennt sie nicht')
+
+  // Echte Klassen zählen, auch hinter Variante und Schrägstrich: je Glied ein eigener Treffer, rot nennt genau diese Zahl.
+  for (const [text, muster] of [
+    ['<i className="text-sky-400">y</i>', 'sky-'],
+    ['<i className="hover:bg-slate-100/50">y</i>', 'slate-'],
+    ['<i className="border-t-amber-300">y</i>', 'amber-'],
+    ['<i className="ring-sky-300">y</i>', 'ring-sky'],
+  ]) {
+    const r = lauf(baum('klasse', { ...grundlage, 'Neu.tsx': text }), grenzen)
+    assert.equal(r.status, 1, `${text} ist rot`)
+    assert.match(r.stderr, new RegExp(`${muster}: 1 statt`), `${text} zählt unter ${muster}`)
+  }
+
   // Unlesbare Grenzdatei: Festschreiben bricht ab und lässt sie unverändert (kein Neuschreiben ohne Sperre); fehlende Datei legt neu an.
   for (const [name, inhalt] of [
     ['kaputt', '{ "vorkommen": { "slate-": 3,\n'],

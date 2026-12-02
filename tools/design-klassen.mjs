@@ -28,7 +28,7 @@ const HEX_AUSNAHMEN = /(^|\/)(detail\/pillen\.tsx|filter\/Flagge\.tsx|de-flagge\
 
 /** Je Muster: Name, Regex, optional ein Filter auf den Pfad relativ zu `web/src`. */
 export const MUSTER = [
-  ...FARBEN.map((f) => ({ name: `${f}-`, regex: new RegExp(`\\b${f}-`, 'g') })),
+  ...FARBEN.map((f) => ({ name: `${f}-`, regex: farbklasse(f) })),
   { name: 'white/', regex: /\bwhite\//g },
   { name: 'black/', regex: /\bblack\//g },
   { name: 'dark:', regex: /\bdark:/g },
@@ -37,6 +37,12 @@ export const MUSTER = [
   { name: 'opacity-30/40/50/60', regex: /\bopacity-(30|40|50|60)\b/g },
   ...['tsx', 'ts', 'css'].map(hexMuster),
 ]
+
+/** Nur eine Tailwind-Farbklasse (`text-sky-400`), kein Bezeichner wie der Anbieter-Slug `sky-store` oder `--color-sky-50`. */
+export function farbklasse(farbe) {
+  const NUTZEN = 'bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|from|to|via|fill|stroke|divide|outline|decoration|shadow|accent|caret|placeholder'
+  return new RegExp(`(?<![\\w-])(?:${NUTZEN})-${farbe}-`, 'g')
+}
 
 /** Hex-Farben je Dateiart mit eigener Grenze, damit eine .ts oder .css nicht unter dem .tsx-Bestand durchrutscht. */
 function hexMuster(endung) {

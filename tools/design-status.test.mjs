@@ -30,7 +30,7 @@ try {
   mkdirSync(join(probe, 'a'), { recursive: true })
   writeFileSync(join(probe, 'a', 'x.tsx'), '<b className="text-amber-400 bg-emerald-500/10 text-rose-300">x</b>\n')
   writeFileSync(join(probe, 'a', 'y.ts'), "export const k = 'border-red-500'\n")
-  writeFileSync(join(probe, 'a', 'z.css'), '.a { color: var(--c); } /* rose-700 */\n')
+  writeFileSync(join(probe, 'a', 'z.css'), '.a { color: var(--c); } .b { @apply text-rose-700; } /* Prefix nötig: nacktes rose-700 ist kein Klassenname */\n')
   assert.equal(statusFunde(probe).length, 5, 'vier Farben in .tsx, .ts und .css werden gesehen')
   writeFileSync(join(probe, 'a', 'x.tsx'), '<b className="text-ak-favorit-text bg-ak-gut-grund text-ak-fehler-text">x</b>\n')
   writeFileSync(join(probe, 'a', 'y.ts'), "export const k = 'border-ak-fehler'\n")

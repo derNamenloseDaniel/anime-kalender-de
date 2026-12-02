@@ -1,10 +1,10 @@
 import {
   deutscheFolgenNachDemEnde,
   beurteileNachFolgennummern,
-  beurteileJeBlock,
   beurteileTeilblock,
   type CrDubData,
 } from '../lib/crunchyroll-dub.ts'
+import { beurteileJeBlock } from '../lib/crunchyroll-dub-je-block.ts'
 import { beurteileBlockkettenOhneLuecke } from '../lib/cr-ja-deckung.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'

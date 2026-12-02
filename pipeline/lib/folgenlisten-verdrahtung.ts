@@ -1,6 +1,6 @@
 import ts from 'typescript'
 
-const AUFRUFER: Record<string, number> = { sendungNeuZuordnen: 3, releasesAusTvProgramm: 4, sendungenAnhaengen: 4 }
+const AUFRUFER: Record<string, number> = { sendungNeuZuordnen: 3, einzelsendungenMelden: 3, releasesAusTvProgramm: 4, sendungenAnhaengen: 4 }
 
 /** Bindung `const X = folgenListen(titles)` in der Funktion: Name der Bindung oder ein Fehler. */
 function bindung(rumpf: ts.Node, fehler: string[]): string | undefined {

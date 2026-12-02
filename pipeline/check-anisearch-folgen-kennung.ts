@@ -80,6 +80,8 @@ const mutanten: [string, string, string][] = [
   ['Argument fehlt bei releasesAusTvProgramm', 'releases, tvFolgenListen)', 'releases)'],
   ['falsches Argument bei sendungenAnhaengen', 'addDays(todayIso(), -1), tvFolgenListen)', 'addDays(todayIso(), -1), tvZugeordnet)'],
   ['Aufruf sendungenAnhaengen weg', 'sendungenAnhaengen(releases', 'void (releases'],
+  ['Argument fehlt bei einzelsendungenMelden', 'einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)', 'einzelsendungenMelden(tvZugeordnet, titles)'],
+  ['Aufruf einzelsendungenMelden weg', '  einzelsendungenMelden(tvZugeordnet', '  void (tvZugeordnet'],
 ]
 for (const [name, alt, neu] of mutanten) {
   const mutiert = bauText.replace(alt, () => neu)

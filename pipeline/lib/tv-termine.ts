@@ -135,6 +135,13 @@ const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
 export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>
   `${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`
 
+/** Die Liste des Titels führt den Folgentitel: in der führenden Liste oder im aniSearch-Ersatz (wie ihn `sendungenAnhaengen` nummeriert). */
+function folgeInListen(eigene: WikiListen[string] | undefined, folge: string): boolean {
+  if (nummerFuer(eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined, folge) !== undefined) return true
+  const ersatzNr = eigene?.ersatz ? nummerFuer(nummernNachTitel(eigene.ersatz, false), folge) : undefined
+  return ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)
+}
+
 /**
  * Eine Einzelsendung (Sendungstitel = Folgentitel, in keiner Liste als Folge geführt) gehört keinem Serientitel: „Folge 1 auf RTL“ wäre erfunden.
  * Sie wird verschoben, nicht gelöscht: der Eintrag bleibt in `data/tv-programm.json`, der Bau zählt und meldet sie.
@@ -143,14 +150,18 @@ export function einzelsendungenBeiSerien(sendungen: TvSendung[], titles: Map<num
   const behalten: TvSendung[] = []
   const verschoben: TvSendung[] = []
   for (const s of sendungen) {
-    const eigene = wiki[String(s.titleId)]
-    const nummern = eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined
     const serie = SERIEN_FORMATE.has(titles.get(s.titleId)?.format ?? '')
-    const einzel = serie && istEinzelsendung(s) && nummerFuer(nummern, s.folge!) === undefined
+    const einzel = serie && istEinzelsendung(s) && !folgeInListen(wiki[String(s.titleId)], s.folge!)
     const ziel = einzel ? verschoben : behalten
     ziel.push(s)
   }
   return { behalten, verschoben }
+}
+
+/** Meldet die verschobenen Einzelsendungen genau einmal je Bau (der Bau ruft `releasesAusTvProgramm` mehrfach, auch für die Hand-Belege). */
+export function einzelsendungenMelden(sendungen: TvSendung[], titles: Map<number, Title>, wiki: WikiListen): void {
+  const { verschoben } = einzelsendungenBeiSerien(sendungen, titles, wiki)
+  if (verschoben.length) warn(einzelsendungenMeldung(verschoben))
 }
 
 /**
@@ -476,9 +487,7 @@ export function releasesAusTvProgramm(
   vorhanden: Release[],
   wiki: WikiListen = {},
 ): Release[] {
-  const { behalten, verschoben } = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki)
-  if (verschoben.length) warn(einzelsendungenMeldung(verschoben))
-  sendungen = behalten
+  sendungen = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
   const gruppen = gruppiereSendungen(sendungen, titles, belegt)
   const aus: Release[] = []

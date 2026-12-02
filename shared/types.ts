@@ -5,6 +5,7 @@ import type { ReleaseRhythmus } from './folgenrhythmus.ts'
 import type { DubAbgeleitet, WatchLink } from './watchlink-typ.ts'
 import type { VermerkAusgeblieben } from './vermerk-typ.ts'
 import type { Quelle } from './quelle-typ.ts'
+import type { TitelAnkuendigung } from './ankuendigung-typ.ts'
 /** Gemeinsame Typen für Pipeline, Web-App und Newsletter-Worker. */
 
 export type PlatformId =
@@ -412,23 +413,8 @@ export interface Title {
     /** Woher das Datum stammt, wenn nicht von aniSearch (19.09.2026: Wikipedia-Episodenliste). */
     quelle?: 'wikipedia' | 'disc'
   }
-  /**
-   * **Ein angekündigter Simulcast — kein Termin, keine deutsche Fassung** (25.09.2026,
-   * `data/ankuendigungen.yaml`). Daniel an Magic Knight Rayearth (2026): Das Panel sagte „Noch
-   * keine deutsche Fassung" und verschwieg, dass Crunchyroll den Titel ab dem 07.10. zeigt und
-   * die Synchro schon angekündigt hat. Steht nur im Antwortkasten; der OmU-Start ist nie ein
-   * Kalendertermin.
-   */
-  ankuendigung?: {
-    platform: PlatformId
-    /** Start mit Untertiteln: ISO-Tag oder, wo nur der Monat genannt ist, `JJJJ-MM`. */
-    omuAb: string
-    /** `angekuendigt`: die Quelle nennt eine deutsche Fassung (Termin offen). `offen`: sie nennt keine. */
-    synchro: 'angekuendigt' | 'offen'
-    quellen: string[]
-    /** Datum der Quelle. */
-    stand: string
-  }
+  /** Angekündigter Simulcast ohne deutsche Fassung (`data/ankuendigungen.yaml`), siehe `shared/ankuendigung-typ.ts`. */
+  ankuendigung?: TitelAnkuendigung
   /** Dasselbe für Anime News Network, die Quelle der deutschen Sprechrollen. */
   annId?: number
   /** Jahr der japanischen Erstausstrahlung. */

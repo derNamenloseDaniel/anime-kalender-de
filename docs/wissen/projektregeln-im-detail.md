@@ -73,7 +73,10 @@ Dieses Projekt lebt davon, dass die Termine stimmen. Deshalb gilt ausnahmslos:
   (`katalog-release-von-hand.yaml` mit `gesehenAm`, oder `observed` am Starttag oder davor); später gemessen bleibt ≈; `dub-confirmed.yaml` zählt nicht
   (`checkedAt` = Stichprobentag, sagt nichts über den Starttag); Wochenserien urteilt `terminGeschaetzt` je Folge. Messung 30.11.2026: 25 vergangene
   `estimated`-Releases, 1 gelöst (Fool Night), die anderen 24 ohne Beleg am Starttag (11 Wochenserien, davon 10 mit beobachteten Folgen: dort
-  schon je Folge gelöst; 9 Batch, 4 Filme). **Inventur, noch nicht angeschlossen** (Stand 30.11.2026): `timeEstimated`/„≈“ an der Uhrzeit (3 Termine, alle
+  schon je Folge gelöst; 9 Batch, 4 Filme). *Synchro angekündigt ohne Tag* (`synchroAnkuendigung`, angeschlossen 02.12.2026: `urteilSynchroAnkuendigung`):
+  belegt, sobald ein Weg mit `dub: true`, eine deutsche Erstausgabe mit Synchro oder deutsche Sprecher (`hasVoices`) am Titel stehen; dann trägt der Bau
+  (`mitAnkuendigung` in `pipeline/bau/grundlagen.ts`) das Feld nicht mehr, ein sicherer deutscher Termin löst Kasten und Kachel schon vorher ab; die alte
+  News-Meldung bleibt als Aussage ihres Tages. **Inventur, noch nicht angeschlossen** (Stand 30.11.2026): `timeEstimated`/„≈“ an der Uhrzeit (3 Termine, alle
   Netflix-Eigenproduktion mit 08:00-UTC-Regel aus `logic.ts`, kein Marker am Release, Beleg: gemessene Uhrzeit), `sichtung`/`timeSighting`
   (3 Releases, 2 mit `observed`; Beleg: belegte Folgennummer), `episodeCountSource: 'anisearch'` (8 Releases, alle mit `episodeCountAssumed`
   und beobachteten Folgen; Beleg: AniList- oder Anbieter-Zahl), `kal.katalogAlleVermutlich`/`kal.katalogVermutlich*` in `i18n-kalender.ts` (folgen aus `katalog`),

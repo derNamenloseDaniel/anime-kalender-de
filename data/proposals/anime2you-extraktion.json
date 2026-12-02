@@ -2644,6 +2644,10 @@
       "am": "2026-11-30",
       "vorschlaege": 0
     },
+    "1079055": {
+      "am": "2026-12-02",
+      "vorschlaege": 2
+    },
     "1079303": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -2681,6 +2685,10 @@
       "am": "2026-12-01",
       "vorschlaege": 2
     },
+    "1079606": {
+      "am": "2026-12-02",
+      "vorschlaege": 0
+    },
     "1079724": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -2697,6 +2705,10 @@
       "am": "2026-12-02",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1079846": {
+      "am": "2026-12-02",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -20174,6 +20186,72 @@
       "quelle": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
       "veroeffentlicht": "2026-12-01",
       "gelesenAm": "2026-12-01"
+    },
+    {
+      "titel": "Blue Box",
+      "zitat": "Die zwölfteilige zweite Staffel läuft seit Oktober 2026 bei Netflix auf Deutsch sowie im japanischen Originalton mit deutschen Untertiteln im Simulcast.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079846",
+      "artikel": "Romance-Manga »Blue Box« erhält Live-Action-Adaption",
+      "quelle": "https://www.anime2you.de/news/1079846/blue-box-erhaelt-live-action-adaption/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel ab Dezember 2026 auf DVD und Blu-ray erscheint.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079055",
+      "artikel": "Zwei neue Minifiguren zu »The Apothecary Diaries« angekündigt",
+      "quelle": "https://www.anime2you.de/news/1079055/zwei-bandai-spirits-apothecary-diaries-minifiguren/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel ab Dezember 2026 auf DVD und Blu-ray erscheint.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079055",
+      "artikel": "Zwei neue Minifiguren zu »The Apothecary Diaries« angekündigt",
+      "quelle": "https://www.anime2you.de/news/1079055/zwei-bandai-spirits-apothecary-diaries-minifiguren/",
+      "veroeffentlicht": "2026-12-02",
+      "gelesenAm": "2026-12-02"
     }
   ]
 }

@@ -1,0 +1,17 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z41 Abweichung: !== zu ===", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "if (alt[thema][e] !== neu[thema][e])", "ersetze": "if (alt[thema][e] === neu[thema][e])", "zeile": 41 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z37 Wirkung: !== zu ===", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "mess[thema][e] !== grund[thema][e]", "ersetze": "mess[thema][e] === grund[thema][e]", "zeile": 37 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z37 Wirkung: some zu every", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": ".some((e) => mess", "ersetze": ".every((e) => mess", "zeile": 37 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z38 ohne Wirkung nie melden", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "if (!wirkt) ohneWirkung.push", "ersetze": "if (false) ohneWirkung.push", "zeile": 38 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z38 ohne Wirkung umgekehrt", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "if (!wirkt) ohneWirkung.push", "ersetze": "if (wirkt) ohneWirkung.push", "zeile": 38 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z22 nur helles Thema", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "THEMEN = ['hell', 'dunkel']", "ersetze": "THEMEN = ['hell']", "zeile": 22 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z80 Thema vertauscht", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "thema === 'dunkel')", "ersetze": "thema !== 'dunkel')", "zeile": 80 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z80 Thema immer hell", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "thema === 'dunkel')", "ersetze": "false)", "zeile": 80 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z25 border-top-color nicht gemessen", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "'background-color', 'border-top-color', ", "ersetze": "'background-color', ", "zeile": 25 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z64 Rest im Paar erlaubt", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": " || p.rest !== undefined", "ersetze": "", "zeile": 64 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z138 Exit immer 0", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "schlecht === 0 ? 0 : 1", "ersetze": "0", "zeile": 138 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z36 Grund alt = Grund neu", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "['alt', alt, leerAlt]", "ersetze": "['alt', alt, leer]", "zeile": 36 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z99 alte Seite mit neuem CSS", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "[altSeite, cssAlt]", "ersetze": "[altSeite, css]", "zeile": 99 }], "tests": ["node tools/klassen-vergleich.test.mjs"] },
+  { "name": "Z124 --css-alt ignoriert", "aenderungen": [{ "datei": "tools/klassen-vergleich.mjs", "suche": "waehle(argv, '--css-alt') === undefined ? css : leseCss(resolve(waehle(argv, '--css-alt')))", "ersetze": "css", "zeile": 124 }], "tests": ["node tools/klassen-vergleich.test.mjs"] }
+]

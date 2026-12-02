@@ -50,6 +50,8 @@ const lies = (pfad: string): string => (existsSync(pfad) ? readFileSync(pfad, 'u
 
 function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei = 'titles.json', inhalt: object[] = katalog, hand = HAND): Lauf {
   const wurzel = mkdtempSync(join(tmpdir(), 'synchro-lauf-'))
+  /* Arbeitsordner ≠ AK_ROOT: ein Pfad ohne ROOT läse sonst zufällig dieselbe Datei. */
+  const anderswo = mkdtempSync(join(tmpdir(), 'synchro-cwd-'))
   try {
     for (const d of ['data/proposals', 'public/data']) mkdirSync(join(wurzel, d), { recursive: true })
     if (vorschlaege) writeFileSync(join(wurzel, 'data/proposals/anime2you-extraktion.json'), JSON.stringify({ gelesen: {}, vorschlaege }))
@@ -57,7 +59,7 @@ function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei =
     writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), hand)
     const ausgabe = join(wurzel, 'github-output.txt')
     const r = spawnSync(process.execPath, [tsx, skript, '--belege', '--verzeichnis', join(wurzel, 'a2y'), '--heute', heute], {
-      cwd: wurzel,
+      cwd: anderswo,
       env: { ...process.env, AK_ROOT: wurzel, GITHUB_OUTPUT: ausgabe },
       encoding: 'utf8',
       timeout: 60000,
@@ -75,6 +77,7 @@ function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei =
     }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
+    rmSync(anderswo, { recursive: true, force: true })
   }
 }
 

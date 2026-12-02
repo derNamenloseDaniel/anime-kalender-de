@@ -101,6 +101,9 @@ const ABGELEHNT = { verworfen: 'Titel 900011 hat schon eine Ankündigung ohne Ta
 pruefe('Geltende Ankündigung ohne Tag: zweiter Artikel verworfen, Grund nennt die erste Quelle', JSON.stringify(zweiter('2026-11-01T10:00:00+01:00', [ERSTER])) === JSON.stringify(ABGELEHNT), zweiter('2026-11-01T10:00:00+01:00', [ERSTER]))
 pruefe('… am letzten Tag der ersten (29.02.2028) noch verworfen', 'verworfen' in zweiter('2028-02-29T10:00:00+01:00', [ERSTER]))
 pruefe('… am Tag danach (01.03.2028) wieder ein Eintrag', 'anilistId' in zweiter('2028-03-01T10:00:00+01:00', [ERSTER]), zweiter('2028-03-01T10:00:00+01:00', [ERSTER]))
+const OHNE_ZEITRAUM: SynchroEintrag = { ...ERSTER, zeitraum: undefined }
+pruefe('Erste ohne Zeitraum gilt ein Jahr ab ihrem Tag: am 02.08.2027 verworfen', 'verworfen' in zweiter('2027-08-02T10:00:00+02:00', [OHNE_ZEITRAUM]), zweiter('2027-08-02T10:00:00+02:00', [OHNE_ZEITRAUM]))
+pruefe('… am 03.08.2027 wieder ein Eintrag', 'anilistId' in zweiter('2027-08-03T10:00:00+02:00', [OHNE_ZEITRAUM]), zweiter('2027-08-03T10:00:00+02:00', [OHNE_ZEITRAUM]))
 pruefe('Ankündigung eines anderen Titels stört nicht', 'anilistId' in zweiter('2026-11-01T10:00:00+01:00', [{ ...ERSTER, anilistId: 900012 }]))
 pruefe('Ohne frühere Sätze: Eintrag (Herbst 2027)', JSON.stringify(zweiter('2026-11-01T10:00:00+01:00', [])) === JSON.stringify({ anilistId: 900011, anbieter: 'KSM', zeitraum: 'Herbst 2027', zitat: 'Disc-Release: Herbst 2027 Synchronstudio: Studio Hamburg' }))
 const zweiArtikel = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-zwei-'))
@@ -242,7 +245,7 @@ try {
   pruefe('Lader: zweiter wartender Verwurf bricht ab', wirft(lade(SATZ('Titel nicht im Katalog') + SATZ('Titel nicht im Katalog')), /doppelt/))
   pruefe('Lader: wartender Verwurf nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ('Titel nicht im Katalog')), /doppelt/))
   pruefe('Lader: Eintrag nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ()), /doppelt/))
-  pruefe('Lader: unbekannte Plattform am Verwurf bricht ab', wirft(lade(`${SATZ('Titel nicht im Katalog')}  plattform: yutube\n`), /plattform „yutube“ unbekannt/))
+  pruefe('Lader: unbekannte Plattform am Verwurf bricht ab, Fehler nennt den Satz', wirft(lade(`${SATZ('Titel nicht im Katalog')}  plattform: yutube\n`), /, Satz 1 \(T\): plattform „yutube“ unbekannt$/))
   pruefe('Lader: bekannte Plattform am Verwurf geht durch', lade(`${SATZ('Titel nicht im Katalog')}  plattform: youtube\n`)().verworfen[0]?.plattform === 'youtube')
   /* Der Vorschlag fällt nach 90 Tagen aus dem Anime2You-Bestand: der wartende Verwurf trägt Zitat und Weg selbst. */
   writeFileSync(spaetPfad, '')

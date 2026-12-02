@@ -64,12 +64,8 @@ export interface Pruefung {
  * zweiten Versuch weg.
  */
 export function ausSuchadresse(nachTitel: Map<string, number[]>, url: string): number[] {
-  let begriff: string | null = null
-  try {
-    begriff = new URL(url).searchParams.get('k')
-  } catch {
-    return []
-  }
+  if (!URL.canParse(url)) return []
+  const begriff = new URL(url).searchParams.get('k')
   if (!begriff) return []
   const versuche = [begriff, begriff.replace(/\s+[—–-]\s+Teil\s+\d+\s*$/i, '')]
   for (const v of versuche) {

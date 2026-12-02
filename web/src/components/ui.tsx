@@ -281,7 +281,7 @@ export function Button({
     variant === 'primary'
       ? 'bg-ak-akzent text-ak-auf-akzent hover:bg-ak-akzent-hover'
       : variant === 'ghost'
-        ? 'text-slate-600 hover:bg-ak-flaeche-2 dark:text-slate-300'
+        ? 'text-ak-leise hover:bg-ak-flaeche-2'
         : 'bg-ak-flaeche-2 text-ak-text hover:bg-ak-flaeche-3',
   ].join(' ')
 
@@ -354,7 +354,7 @@ export function FavoriteStar({
         size === 'sm' ? `size-5 text-[13px] ${TREFFER_24}` : `size-7 text-base${grosseFlaeche ? ` ${TIPPFLAECHE}` : ''}`,
         active
           ? 'text-ak-favorit-text drop-shadow-[0_0_4px_color-mix(in_srgb,var(--ak-favorit)_55%,transparent)]'
-          : 'text-slate-400/70 hover:text-ak-favorit-text dark:text-slate-500',
+          : 'text-ak-sehr-leise/70 hover:text-ak-favorit-text',
       ].join(' ')}
     >
       {active ? '★' : '☆'}
@@ -381,7 +381,7 @@ export function Fragezeichen({ text, gekapselt }: { text: string; gekapselt?: bo
           'inline-flex items-center justify-center font-bold leading-none transition',
           gekapselt
             ? 'h-10 rounded-r-full border-l border-ak-rand bg-ak-flaeche-2 pr-4 pl-[13px] text-xs text-ak-leise hover:bg-ak-flaeche-3 hover:text-ak-text'
-            : 'size-4 rounded-full bg-ak-flaeche-2 text-[11px] text-slate-600 hover:bg-ak-flaeche-3 dark:text-slate-300',
+            : 'size-4 rounded-full bg-ak-flaeche-2 text-[11px] text-ak-leise hover:bg-ak-flaeche-3',
           CLICKABLE,
         ].join(' ')}
       >
@@ -425,8 +425,8 @@ export function HideEye({
         CLICKABLE,
         size === 'sm' ? `size-5 ${TREFFER_24}` : 'size-7',
         hidden
-          ? 'text-sky-500 dark:text-sky-400'
-          : 'text-slate-400/70 hover:text-ak-text dark:text-slate-500',
+          ? 'text-ak-akzent-text'
+          : 'text-ak-sehr-leise/70 hover:text-ak-text',
       ].join(' ')}
     >
       <svg
@@ -476,7 +476,7 @@ export function ShareIcon({
         size === 'sm' ? `size-5 text-[12px] ${TREFFER_24}` : 'size-7 text-sm',
         copied
           ? 'text-ak-gut-text'
-          : 'text-slate-400/70 hover:text-ak-text dark:text-slate-500',
+          : 'text-ak-sehr-leise/70 hover:text-ak-text',
       ].join(' ')}
     >
       {copied ? '✓' : '🔗'}
@@ -516,7 +516,7 @@ export function Toggle({
         aria-hidden="true"
         className={[
           'relative h-5 w-9 rounded-full transition',
-          checked ? 'bg-sky-500' : 'bg-slate-300 dark:bg-white/20',
+          checked ? 'bg-ak-akzent' : 'bg-ak-leise/40',
         ].join(' ')}
       >
         <span
@@ -526,7 +526,7 @@ export function Toggle({
           ].join(' ')}
         />
       </span>
-      <span className="text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="text-ak-leise">{label}</span>
     </label>
   )
   if (!hint) return schalter
@@ -536,7 +536,7 @@ export function Toggle({
       <Tooltip text={hint} seite="unten">
         <span
           aria-label={hint}
-          className="relative z-10 grid size-4 cursor-help place-items-center rounded-full border border-slate-400 text-[11px] font-semibold leading-none text-ak-leise dark:border-slate-500"
+          className="relative z-10 grid size-4 cursor-help place-items-center rounded-full border border-ak-sehr-leise/70 text-[11px] font-semibold leading-none text-ak-leise"
         >
           i
         </span>

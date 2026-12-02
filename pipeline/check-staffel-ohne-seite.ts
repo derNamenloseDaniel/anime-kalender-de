@@ -3,7 +3,8 @@
  * `check-staffel-ohne-seite-bestand.ts`. Anlass: The Mighty Nein Staffel 2 (24.11.2026).
  * Aufruf: npx tsx pipeline/check-staffel-ohne-seite.ts
  */
-import { abweichungVonBekannt, bestandUrteil, staffelnOhneSeite } from './lib/staffel-ohne-seite.ts'
+import { abweichungVonBekannt, bestandUrteil, ohneReiter, staffelnOhneSeite } from './lib/staffel-ohne-seite.ts'
+import { staffelnAusReleases } from './bau/folgen-staffeln-aus-releases.ts'
 
 let fehler = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -55,6 +56,21 @@ pruefe('Bestand: nur ein neuer Fall ist rot', [nurNeu.rot, nurNeu.meldungen.leng
 const nurErledigt = bestandUrteil([], new Map([['erfundener-eintrag', 'Grund']]))
 pruefe('Bestand: nur ein erledigter Eintrag ist rot', [nurErledigt.rot, nurErledigt.meldungen], [true, ['FEHLER: erfundener-eintrag steht in BEKANNT, ist aber kein Fall mehr — Eintrag streichen']])
 pruefe('Bestand: alles bekannt ist grün', bestandUrteil(f1.slice(0, 1), new Map([['alpha-s2', 'Grund']])), { rot: false, meldungen: [] })
+
+/* Reiter (02.12.2026): der Zähler „ohne Reiter“ und die Ableitung der Grenzen aus belegten Terminen. */
+const fall = (ab: number) => ({ slug: `s${ab}`, titleId: -900001, titel: 'Alpha', ab, am: '2027-03-24' })
+pruefe('ohne Reiter: ohne Datei, ohne passende Staffel: Fund; mit Staffel ab dieser Folge: keiner', [ohneReiter([fall(9)], new Map()).length, ohneReiter([fall(9)], new Map([[-900001, [[1, 1, 8]]]])).length, ohneReiter([fall(9)], new Map([[-900001, [[1, 1, 8], [2, 9, 16]]]])).length], [1, 1, 0])
+pruefe('ohne Reiter: Staffel 3 ohne Reiter, Staffel 2 hat einen', ohneReiter([fall(9), fall(17)], new Map([[-900001, [[1, 1, 8], [2, 9, 16]]]])).map((f) => f.ab), [17])
+
+const s1 = { staffeln: [{ nr: 1, folgen: 8 }] }
+const plan = (ab: number | undefined, anzahl?: number, extra: object = {}) => ({ schedule: { firstEpisodeDate: '2027-03-24', firstEpisodeNumber: ab, episodeCount: anzahl }, ...extra }) as never
+pruefe('Staffeln aus Terminen: Staffel 2 ab Folge 9 mit 8 Folgen', staffelnAusReleases(s1, [plan(9, 8)]), [[1, 1, 8], [2, 9, 16]])
+pruefe('Staffeln aus Terminen: ohne Folgenzahl bleibt die Staffel offen', staffelnAusReleases(s1, [plan(9)]), [[1, 1, 8], [2, 9]])
+pruefe('Staffeln aus Terminen: Lücke (Start 10 statt 9) erfindet keine Staffel', staffelnAusReleases(s1, [plan(10, 8)]), undefined)
+pruefe('Staffeln aus Terminen: Kette Staffel 2 und 3, gleicher Start einmal', staffelnAusReleases(s1, [plan(17, 8), plan(9, 8), plan(9, 8)]), [[1, 1, 8], [2, 9, 16], [3, 17, 24]])
+pruefe('Staffeln aus Terminen: nach einer offenen Staffel endet die Kette', staffelnAusReleases(s1, [plan(9), plan(17, 8)]), [[1, 1, 8], [2, 9]])
+pruefe('Staffeln aus Terminen: widerlegt, ohne Folgennummer, Folge ≤ Staffel 1: nichts', staffelnAusReleases(s1, [plan(9, 8, { widerlegt: { am: '2026-12-01', grund: 'x', gemeldet: true } }), plan(undefined, 8), plan(8, 8)]), undefined)
+pruefe('Staffeln aus Terminen: ohne Staffel 1 oder ohne Staffeln nichts', [staffelnAusReleases({ staffeln: undefined }, [plan(9, 8)]), staffelnAusReleases({ staffeln: [{ nr: 2, folgen: 8 }] }, [plan(9, 8)])], [undefined, undefined])
 
 console.log(`${fehler ? '✖' : '✓'} Staffel ohne Seite: ${fehler} Fehler`)
 process.exit(fehler ? 1 : 0)

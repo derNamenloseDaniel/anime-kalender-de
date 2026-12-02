@@ -317,6 +317,7 @@ pipeline/check-folgen-fremde-adressen.ts
 pipeline/check-folgen-nummern-bau.ts
 pipeline/check-folgen-nummern-lauf.ts
 pipeline/check-folgen-nummern.ts
+pipeline/check-folgen-staffeln-aus-releases.ts
 pipeline/check-folgen-staffeln.ts
 pipeline/check-folgen-teile.ts
 pipeline/check-folgen-vor-start.ts

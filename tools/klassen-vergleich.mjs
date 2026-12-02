@@ -18,6 +18,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
+import { sperreNetz } from './netz-sperre.mjs'
 
 export const THEMEN = ['hell', 'dunkel']
 
@@ -96,6 +97,8 @@ export async function vergleiche(css, paare, cssAlt = css) {
   try {
     const neuSeite = await browser.newPage()
     const altSeite = await browser.newPage()
+    await sperreNetz(neuSeite)
+    await sperreNetz(altSeite)
     for (const [seite, text] of [[neuSeite, css], [altSeite, cssAlt]]) {
       await seite.setContent(`<style>${text}</style><div style="padding:8px;background:${STREIFEN}"><div id="probe">x</div></div>`)
     }

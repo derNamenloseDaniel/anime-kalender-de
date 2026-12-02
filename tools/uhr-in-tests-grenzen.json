@@ -1,4 +1,5 @@
 {
-  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026.",
-  "erlaubt": 58
+  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026.",
+  "erlaubt": 58,
+  "erlaubtIndirekt": 46
 }

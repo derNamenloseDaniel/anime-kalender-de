@@ -1,0 +1,98 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/modul-umzug-importeure.test.mjs"] },
+  {
+    "name": "tools/modul-umzug.mjs:348 === → !== (Importsatz zeigt auf die Quelle)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "=== quellPfad", "ersetze": "!== quellPfad", "zeile": 348 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:348 Auflösung → immer wahr (Importeur ohne Bezug)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "resolve(aufgeloest.resolvedFileName) === quellPfad", "ersetze": "true", "zeile": 348 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:344 Alias-Importe nicht erkannt",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": " && !spec.startsWith('@')", "ersetze": "", "zeile": 344 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:355 namen.has → !namen.has",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "namen.has(", "ersetze": "!namen.has(", "zeile": 355 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:356 Standardimport wandert auch ohne verschobenen Standard",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "Boolean(standard && klausel.name)", "ersetze": "Boolean(klausel.name)", "zeile": 356 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:357 && → || (nichts-verschoben-Weiche)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "!wandernde.length && !standardWandert", "ersetze": "!wandernde.length || !standardWandert", "zeile": 357 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:359 Standardname bleibt auch wenn er wandert",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "klausel.name && !standardWandert", "ersetze": "klausel.name", "zeile": 359 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:362 Alias nur bei Alias-Spezifizierer entfällt",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "s.moduleSpecifier.text.startsWith('@') && ", "ersetze": "", "zeile": 362 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:362 immer relativ (Alias geht verloren)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "(s.moduleSpecifier.text.startsWith('@') && aliasFuer(vonDatei, zielPfad)) || spezifizierer(vonDatei, zielPfad)", "ersetze": "spezifizierer(vonDatei, zielPfad)", "zeile": 362 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:365 type-only-Import verliert `type`",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": ".replace(/^import /, `import ${typ}`)", "ersetze": "", "zeile": 365 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:382 Namensraum-Warnung → nie",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "ts.isNamespaceImport(x.importClause.namedBindings ?? x)", "ersetze": "false", "zeile": 382 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:391 Importe des Importeurs nicht zusammenführen",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "importeZusammenfuehren(pfad)", "ersetze": "void 0", "zeile": 391 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:419 Rückbezug-Import des Ziels weg",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": ", zurueck.satz]", "ersetze": "]", "zeile": 419 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:307 Export nur bei schon exportierten (Negation weg)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "!hatModifikator(s, ts.SyntaxKind.ExportKeyword)", "ersetze": "hatModifikator(s, ts.SyntaxKind.ExportKeyword)", "zeile": 307 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:316 kein `export` vor bleibenden Deklarationen",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "`${t.slice(0, pos)}export ${t.slice(pos)}`", "ersetze": "t", "zeile": 316 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:319 Bearbeitungsreihenfolge aufsteigend",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "y.pos - x.pos", "ersetze": "x.pos - y.pos", "zeile": 319 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:305 Typ-Rückbezug ohne `type`",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "(nurTyp ? `type ${n}` : n)", "ersetze": "n", "zeile": 305 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:431 Zählung ohne Mitgenommene",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "[...wandern, ...mit].flatMap(deklName)", "ersetze": "wandern.flatMap(deklName)", "zeile": 431 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:433 Importeur-Zählung fest 0",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "${umgeschrieben.length} Importeur(e)", "ersetze": "0 Importeur(e)", "zeile": 433 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  }
+]

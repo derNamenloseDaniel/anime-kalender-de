@@ -1,8 +1,8 @@
 /**
  * **Anime2You-Vorschläge „deutsche Synchro angekündigt, ohne Tag“ in `data/synchro-ankuendigungen.yaml`** (02.12.2026, Petals of Reincarnation:
  * KSM nannte Studio und „2027“, der Vorschlag blieb liegen). Kommt aus `anime2you-extraktion.ts --belege`; die Datei geht wie die Handbelege
- * über `quellen-pr.sh` als Pull Request raus. Jeder Vorschlag der Klasse (`istOhneTagFall`) wird genau einmal Satz: Eintrag oder Verwurf mit Grund,
- * damit `pipeline/check-synchro-ohne-tag.ts` nichts liegen sieht. Angehängt wird nur, Kopf und vorhandene Sätze bleiben wörtlich stehen.
+ * über `quellen-pr.sh` als Pull Request raus. Jeder Vorschlag der Klasse (`istOhneTagFall`) wird Satz: Eintrag oder Verwurf mit Grund,
+ * damit `pipeline/check-synchro-ohne-tag.ts` nichts liegen sieht; ein Verwurf, der auf den Katalog wartet, kann später ein Eintrag ersetzen. Angehängt wird nur, Kopf und vorhandene Sätze bleiben wörtlich stehen.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -10,7 +10,14 @@ import yaml from 'js-yaml'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { nenntSynchro, ordneTitelZu, type KatalogTitel } from './synchro-beleg-auswahl.ts'
-import { SYNCHRO_ANKUENDIGUNGEN_DATEI, synchroAnkuendigungenLaden, vorschlagSchluessel, type SynchroEintrag, type SynchroVerwurf } from './synchro-ankuendigungen.ts'
+import {
+  SYNCHRO_ANKUENDIGUNGEN_DATEI,
+  synchroAnkuendigungenLaden,
+  vorschlagSchluessel,
+  wartetAufKatalog,
+  type SynchroEintrag,
+  type SynchroVerwurf,
+} from './synchro-ankuendigungen.ts'
 
 type Vorschlag = Pick<GespeicherterVorschlag, 'titel' | 'art' | 'sprache' | 'datum' | 'zitat' | 'plattform' | 'anbieter' | 'quelle' | 'veroeffentlicht'>
 type Katalog = (KatalogTitel & { ankuendigung?: unknown })[]
@@ -56,21 +63,23 @@ export interface OhneTagErgebnis {
 
 /**
  * Hängt jeden noch nicht geführten Vorschlag der Klasse an die Datei unter `wurzel` an (Schlüssel Artikel + Titel, auch innerhalb des Laufs nur einmal).
+ * Ein Verwurf, der auf den Katalog wartet (`wartetAufKatalog`), wird neu bewertet; nur ein Eintrag wird angehängt und ersetzt ihn.
  * Danach liest der Lader die Datei; bricht er ab, kommt der alte Stand zurück und der Fehler geht weiter.
  */
 export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel: string; katalog: Katalog }): OhneTagErgebnis {
   const pfad = resolve(o.wurzel, SYNCHRO_ANKUENDIGUNGEN_DATEI)
   const alt = existsSync(pfad) ? readFileSync(pfad, 'utf8') : ''
   const vorher = synchroAnkuendigungenLaden(o.wurzel)
-  const bekannt = new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel))
+  const wartend = new Set(vorher.verworfen.filter((s) => wartetAufKatalog(s.verworfen)).map(vorschlagSchluessel))
+  const bekannt = new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel).filter((k) => !wartend.has(k)))
   const erg: OhneTagErgebnis = { neu: [], verworfen: [] }
   for (const v of o.vorschlaege.filter(istOhneTagFall)) {
     if (bekannt.has(vorschlagSchluessel(v))) continue
     bekannt.add(vorschlagSchluessel(v))
     const kopf = { titel: v.titel, quelle: v.quelle, stand: v.veroeffentlicht.slice(0, 10) }
     const urteil = urteileOhneTag(v, o.katalog)
-    if ('verworfen' in urteil) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })
-    else erg.neu.push({ ...kopf, ...urteil })
+    if (!('verworfen' in urteil)) erg.neu.push({ ...kopf, ...urteil })
+    else if (!wartend.has(vorschlagSchluessel(v))) erg.verworfen.push({ ...kopf, verworfen: urteil.verworfen })
   }
   const saetze = [...erg.neu, ...erg.verworfen]
   if (!saetze.length) return erg

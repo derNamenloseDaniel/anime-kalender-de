@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { istOhneTagFall, offeneOhneTag } from './lib/synchro-ankuendigung-abgabe.ts'
-import { SYNCHRO_ANKUENDIGUNGEN_DATEI, synchroAnkuendigungenLaden, type SynchroEintrag, type SynchroVerwurf } from './lib/synchro-ankuendigungen.ts'
+import { SYNCHRO_ANKUENDIGUNGEN_DATEI, synchroAnkuendigungenLaden, wartetAufKatalog, type SynchroEintrag, type SynchroVerwurf } from './lib/synchro-ankuendigungen.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -26,9 +26,10 @@ function pruefeEchtenStand(wurzel: string): { offen: string[]; zeile: string; fe
   const saetze = synchroAnkuendigungenLaden(wurzel)
   const offen = offeneOhneTag(vorschlaege, saetze).map((v) => `${v.titel} (${v.quelle})`)
   const klasse = vorschlaege.filter(istOhneTagFall).length
+  const wartend = saetze.verworfen.filter((s) => wartetAufKatalog(s.verworfen)).length
   return {
     offen,
-    zeile: `${vorschlaege.length} Vorschläge, ${klasse} deutsch ohne Tag (Disc/Ankündigung); Datei: ${saetze.eintraege.length} Einträge, ${saetze.verworfen.length} verworfen; ${offen.length} offen`,
+    zeile: `${vorschlaege.length} Vorschläge, ${klasse} deutsch ohne Tag (Disc/Ankündigung); Datei: ${saetze.eintraege.length} Einträge, ${saetze.verworfen.length} verworfen (${wartend} davon warten auf den Katalog); ${offen.length} offen`,
   }
 }
 

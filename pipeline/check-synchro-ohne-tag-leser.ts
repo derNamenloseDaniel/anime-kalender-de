@@ -119,6 +119,7 @@ try {
   const kaputt = () => gibSynchroAnkuendigungenAb({ vorschlaege: [v({ titel: 'Blüte 900010', quelle: 'http://unsicher.example/' })], wurzel, katalog })
   pruefe('Lader bricht nach dem Anhängen ab (quelle ohne https): Fehler geht weiter', wirft(kaputt, /quelle ist keine Adresse/))
   pruefe('… und der alte Stand steht wieder in der Datei', readFileSync(pfad, 'utf8') === text1)
+  pruefe('Wartender Verwurf („Titel nicht im Katalog“) bleibt ohne Katalog beim zweiten Lauf ohne neuen Satz', zweit.verworfen.length === 0 && erst.verworfen[0]?.verworfen === 'Titel nicht im Katalog')
   pruefe('Bericht nennt Zahl, Eintrag und Grund', ohneTagBericht(erst).includes('### Synchro angekündigt ohne Tag: 1 neu, 1 verworfen') && ohneTagBericht(erst).includes('- Blüte 900011 (900011): KSM, 2027') && ohneTagBericht(erst).includes('verworfen, Titel nicht im Katalog'), ohneTagBericht(erst))
   pruefe('Bericht ohne Sätze ist leer', ohneTagBericht(zweit) === '')
   const nurNeu = ohneTagBericht({ neu: [{ titel: 'T', quelle: 'https://a.example/1', stand: '2026-08-02', anilistId: 900011, anbieter: 'KSM', zitat: 'z', zeitraum: '2027' }], verworfen: [] })
@@ -182,6 +183,45 @@ try {
   rmSync(wurzel, { recursive: true, force: true })
 }
 
+console.log('\nVerwurf wartet auf den Katalog:')
+const spaet = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-spaet-'))
+try {
+  mkdirSync(join(spaet, 'data'))
+  const spaetPfad = join(spaet, 'data/synchro-ankuendigungen.yaml')
+  const fehlt = v({ titel: 'Später 900030', quelle: 'https://www.anime2you.de/news/900130/spaet/' })
+  const deutsch = v({ titel: 'Deutsch 900013', quelle: 'https://www.anime2you.de/news/900131/deutsch/' })
+  const doppelt = v({ titel: 'Doppelt', quelle: 'https://www.anime2you.de/news/900132/doppelt/' })
+  const lauf = (k: typeof katalog) => gibSynchroAnkuendigungenAb({ vorschlaege: [fehlt, deutsch, doppelt], wurzel: spaet, katalog: k })
+  const r1 = lauf(katalog)
+  pruefe('Lauf 1: drei Verwürfe (nicht im Katalog, schon Deutsch, mehrdeutig)', r1.neu.length === 0 && r1.verworfen.length === 3, r1)
+  const text1 = readFileSync(spaetPfad, 'utf8')
+  const r2 = lauf(katalog)
+  pruefe('Lauf 2, Katalog unverändert: neu bewertet, aber kein Satz dazu, Datei unverändert', r2.neu.length === 0 && r2.verworfen.length === 0 && readFileSync(spaetPfad, 'utf8') === text1, r2)
+  /* Jetzt stehen alle drei im Katalog: 900030 neu, 900013 ohne Deutsch, „Doppelt“ nur noch einmal. */
+  const spaeter = [...katalog.filter((t) => t.id !== 900013 && t.id !== 900016), { id: 900030, titleDe: 'Später 900030', streams: [] }, { id: 900013, titleDe: 'Deutsch 900013', streams: [] }]
+  const r3 = lauf(spaeter)
+  pruefe('Lauf 3, Titel jetzt im Katalog: Einträge 900030 und 900015, „schon Deutsch“ bleibt endgültig', JSON.stringify(r3.neu.map((e) => e.anilistId)) === '[900030,900015]' && r3.verworfen.length === 0, r3)
+  const geladen = synchroAnkuendigungenLaden(spaet)
+  pruefe('Der Lader: Einträge ersetzen die wartenden Verwürfe, der endgültige bleibt', geladen.eintraege.length === 2 && JSON.stringify(geladen.verworfen.map((s) => s.titel)) === '["Deutsch 900013"]', geladen)
+  pruefe('Die Datei hängt nur an (Lauf-1-Stand bleibt wörtlich am Anfang)', readFileSync(spaetPfad, 'utf8').startsWith(text1))
+  const text3 = readFileSync(spaetPfad, 'utf8')
+  const r4 = lauf(spaeter)
+  pruefe('Lauf 4: nichts neu, Datei unverändert', r4.neu.length === 0 && r4.verworfen.length === 0 && readFileSync(spaetPfad, 'utf8') === text3, r4)
+  const SATZ = (verworfen?: string) =>
+    `- titel: T\n  quelle: https://a.example/1\n  stand: "2026-08-02"\n${verworfen ? `  verworfen: ${verworfen}\n` : '  anilistId: 900011\n  anbieter: KSM\n  zitat: z\n'}`
+  const lade = (text: string) => () => {
+    writeFileSync(spaetPfad, text)
+    return synchroAnkuendigungenLaden(spaet)
+  }
+  pruefe('Lader: Eintrag nach wartendem Verwurf (mehrdeutig) ersetzt ihn', !wirft(lade(SATZ('Titel mehrdeutig (1, 2)') + SATZ()), /./) && lade(SATZ('Titel mehrdeutig (1, 2)') + SATZ())().verworfen.length === 0)
+  pruefe('Lader: Eintrag nach endgültigem Verwurf bricht ab', wirft(lade(SATZ('Zitat nennt keine deutsche Synchro') + SATZ()), /doppelt/))
+  pruefe('Lader: zweiter wartender Verwurf bricht ab', wirft(lade(SATZ('Titel nicht im Katalog') + SATZ('Titel nicht im Katalog')), /doppelt/))
+  pruefe('Lader: wartender Verwurf nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ('Titel nicht im Katalog')), /doppelt/))
+  pruefe('Lader: Eintrag nach Eintrag bricht ab', wirft(lade(SATZ() + SATZ()), /doppelt/))
+} finally {
+  rmSync(spaet, { recursive: true, force: true })
+}
+
 console.log('\nGeltende Ankündigung je Titel:')
 const e = (anilistId: number, stand: string, zeitraum?: string): SynchroEintrag => ({ anilistId, titel: 'T', anbieter: `A${stand}`, zitat: 'z', quelle: 'https://a.example/', stand, ...(zeitraum ? { zeitraum } : {}) })
 const je = (heute: string) => geltendeJeTitel([e(900021, '2026-09-01', '2027'), e(900021, '2026-08-01', '2027'), e(900022, '2026-08-02')], heute)
@@ -217,7 +257,9 @@ pruefe('Wächter: Vorschlag der Klasse ohne Satz → Exit 1, Titel und Artikel g
 const keineVorschlaege = waechterLauf(VERWURF, [])
 pruefe('Wächter: keine Vorschläge gelesen → Exit 1 (blind)', keineVorschlaege.status === 1 && keineVorschlaege.aus.includes('keine Vorschläge gelesen'), keineVorschlaege)
 const gefuehrt = waechterLauf(VERWURF, [v(), andere])
-pruefe('Wächter: Vorschlag mit Verwurf geführt → Exit 0, Zeile mit Zahlen', gefuehrt.status === 0 && gefuehrt.aus.includes('2 Vorschläge, 1 deutsch ohne Tag (Disc/Ankündigung); Datei: 0 Einträge, 1 verworfen; 0 offen'), gefuehrt)
+pruefe('Wächter: Vorschlag mit Verwurf geführt → Exit 0, Zeile mit Zahlen', gefuehrt.status === 0 && gefuehrt.aus.includes('2 Vorschläge, 1 deutsch ohne Tag (Disc/Ankündigung); Datei: 0 Einträge, 1 verworfen (0 davon warten auf den Katalog); 0 offen'), gefuehrt)
+const wartet = waechterLauf(VERWURF.replace('verworfen: Grund', 'verworfen: Titel nicht im Katalog'), [v(), andere])
+pruefe('Wächter: wartender Verwurf zählt als geführt und steht in der Zeile', wartet.status === 0 && wartet.aus.includes('Datei: 0 Einträge, 1 verworfen (1 davon warten auf den Katalog); 0 offen'), wartet)
 
 console.log(verletzt === 0 ? '\nSynchro ohne Tag, Leser: alle Zusicherungen halten.' : `\nSynchro ohne Tag, Leser: ${verletzt} Zusicherung(en) verletzt.`)
 process.exit(verletzt === 0 ? 0 : 1)

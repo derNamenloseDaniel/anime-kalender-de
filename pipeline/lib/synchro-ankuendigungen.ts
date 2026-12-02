@@ -37,6 +37,12 @@ const FELDER = new Set(['titel', 'quelle', 'stand', 'anilistId', 'anbieter', 'ze
 /** Ein Satz je Artikel und Titel: so findet der Wächter den Vorschlag wieder. */
 export const vorschlagSchluessel = (v: { quelle: string; titel: string }): string => `${v.quelle}|${v.titel}`
 
+/**
+ * Ein Verwurf, weil der Titel (noch) fehlt oder mehrdeutig ist, ist nicht endgültig: der Leser bewertet ihn jeden Lauf neu, und ein späterer
+ * Eintrag zum selben Artikel und Titel ersetzt ihn (Projektregel: ein fehlender Katalogeintrag ist nie ein Grund).
+ */
+export const wartetAufKatalog = (grund: string): boolean => grund.startsWith('Titel nicht im Katalog') || grund.startsWith('Titel mehrdeutig')
+
 const text = (w: unknown): string | undefined => (typeof w === 'string' && w.trim() ? w : undefined)
 
 function pruefeKopf(e: Roh, wo: string): { titel: string; quelle: string; stand: string } {
@@ -77,19 +83,23 @@ export function synchroAnkuendigungenLaden(wurzel: string): { eintraege: Synchro
   const roh = (yaml.load(readFileSync(pfad, 'utf8')) ?? []) as Roh[]
   if (!Array.isArray(roh)) throw new Error(`${SYNCHRO_ANKUENDIGUNGEN_DATEI}: keine Liste`)
   const eintraege: SynchroEintrag[] = []
-  const verworfen: SynchroVerwurf[] = []
+  const verworfen = new Map<string, SynchroVerwurf>()
   const gesehen = new Set<string>()
   for (const [i, e] of roh.entries()) {
     const wo = `${SYNCHRO_ANKUENDIGUNGEN_DATEI}, Satz ${i + 1} (${String(e?.titel ?? '?')})`
     const kopf = pruefeKopf(e ?? {}, wo)
-    if (gesehen.has(vorschlagSchluessel(kopf))) throw new Error(`${wo}: Artikel und Titel stehen doppelt`)
-    gesehen.add(vorschlagSchluessel(kopf))
+    const schluessel = vorschlagSchluessel(kopf)
     const grund = text(e.verworfen)
     if (grund && e.anilistId !== undefined) throw new Error(`${wo}: verworfen und Eintrag zugleich`)
-    if (grund) verworfen.push({ ...kopf, verworfen: grund })
+    const wartend = verworfen.get(schluessel)
+    const ersetzt = !grund && wartend !== undefined && wartetAufKatalog(wartend.verworfen)
+    if (gesehen.has(schluessel) && !ersetzt) throw new Error(`${wo}: Artikel und Titel stehen doppelt`)
+    gesehen.add(schluessel)
+    if (ersetzt) verworfen.delete(schluessel)
+    if (grund) verworfen.set(schluessel, { ...kopf, verworfen: grund })
     else eintraege.push(alsEintrag(e, kopf, wo))
   }
-  return { eintraege, verworfen }
+  return { eintraege, verworfen: [...verworfen.values()] }
 }
 
 /** Je Titel die neueste Ankündigung, die an `heute` noch gilt (`synchroOhneTagGiltBis`) — die Zeile im Antwortkasten. */

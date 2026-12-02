@@ -2201,6 +2201,24 @@
         "stichprobe": 0,
         "rest": 3
       }
+    },
+    {
+      "am": "2026-12-02",
+      "artikel": 8,
+      "ohneAntwort": 0,
+      "schattenFehler": 0,
+      "gleich": 2,
+      "nurRegel": 0,
+      "nurClaude": 0,
+      "ms": 3.0145169999999837,
+      "faelle": [],
+      "router": {
+        "scharf": false,
+        "artikel": 8,
+        "erspart": 0,
+        "stichprobe": 0,
+        "rest": 8
+      }
     }
   ]
 }

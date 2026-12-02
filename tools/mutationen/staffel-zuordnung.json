@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/bau/13-12-maengel.ts:48 Argumente getauscht staffelZuordnung",
+    "name": "pipeline/bau/13-12-maengel.ts:116 Argumente getauscht staffelZuordnung",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
-        "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []))",
-        "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []))",
-        "zeile": 48
+        "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
+        "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
+        "zeile": 116
       }
     ],
     "tests": [
@@ -256,13 +256,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 Zahl 2 → 0",
+    "name": "pipeline/lib/maengel-staffel.ts:62 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -304,13 +304,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 Zahl 1 → 0",
+    "name": "pipeline/lib/maengel-staffel.ts:62 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -320,13 +320,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:55 Zahl 0 → 1",
+    "name": "pipeline/lib/maengel-staffel.ts:63 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 55
+        "zeile": 63
       }
     ],
     "tests": [
@@ -512,13 +512,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:58 && → ||",
+    "name": "pipeline/lib/maengel-staffel.ts:66 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
-        "suche": "befund && gemeldet && ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet)",
-        "ersetze": "befund && gemeldet || ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet)",
-        "zeile": 58
+        "suche": "befund && gemeldet && (ts.some(",
+        "ersetze": "befund && gemeldet || (ts.some(",
+        "zeile": 66
       }
     ],
     "tests": [
@@ -528,13 +528,97 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:58 && → ||",
+    "name": "pipeline/lib/maengel-staffel.ts: gemeldet aus der Bedingung gestrichen",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
-        "suche": "befund && gemeldet",
-        "ersetze": "befund || gemeldet",
-        "zeile": 58
+        "suche": "befund && gemeldet && (",
+        "ersetze": "befund && ("
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/maengel-staffel.ts: laufendErklaert immer wahr",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/maengel-staffel.ts",
+        "suche": "=== undefined\n}",
+        "ersetze": "=== undefined || true\n}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts: laeuftBeiMeldung immer falsch",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "laeuftNoch(t, kontext) || (t.jpEnd ?? '') >= gemeldetAm",
+        "ersetze": "false && laeuftNoch(t, kontext) && (t.jpEnd ?? '') >= gemeldetAm"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts: Meldetag-Grenze >= → >",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "(t.jpEnd ?? '') >= gemeldetAm",
+        "ersetze": "(t.jpEnd ?? '') > gemeldetAm"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts: ?? '' → ?? '9'",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "(t.jpEnd ?? '') >= gemeldetAm",
+        "ersetze": "(t.jpEnd ?? '9') >= gemeldetAm"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts: laeuftNoch entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "laeuftNoch(t, kontext) || ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-staffel.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/maengel-staffel.ts:66 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/maengel-staffel.ts",
+        "suche": "befund && gemeldet && (ts.some(",
+        "ersetze": "befund && gemeldet || (ts.some(",
+        "zeile": 66
       }
     ],
     "tests": [

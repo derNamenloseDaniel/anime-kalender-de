@@ -81,7 +81,7 @@ const luecke = (kuerzel: string) => (t: Title): boolean => fehlendes(t, undefine
  * kein Jahr (den Status liefert im Hauptbestand `k.anilistStatus`, am Titel steht `jpStatus` nur beim Katalog); eine alte abgeschlossene Serie ohne
  * `jpEnd` bleibt offen (Mängelregister, PR 4046). Der Wochentakt-Start überbrückt die Lücke zwischen zwei Folgen.
  */
-function laeuftNoch(t: Title, k: Kontext): boolean {
+export function laeuftNoch(t: Title, k: Kontext): boolean {
   /* Eine Staffel aus einem Sammeltitel (`staffelTitel`) ohne Folgenzahl ist die offene, laufende Staffel (Yaml `offen`). */
   if (t.staffelTitel && !t.episodes) return true
   if (t.jpEnd) return t.jpEnd >= k.heute

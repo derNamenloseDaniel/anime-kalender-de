@@ -32,16 +32,23 @@ function befundVon(zaehlweisen: number[][], folgen: number[]): StaffelBefund | u
   return zaehlweisen.some((z) => !je(z)) ? undefined : je(zaehlweisen[0])
 }
 
+/** Erklärt die laufende Staffel den Befund ganz? Ohne die laufenden Titel und ebenso viele letzte Listenstaffeln passt der Rest zur Liste. */
+export function laufendErklaert(ts: Title[], folgen: number[], laeuft: (t: Title) => boolean): boolean {
+  const fertig = ts.filter((t) => !laeuft(t))
+  if (fertig.length === ts.length) return false
+  return fertig.length === 0 || befundVon(zaehlweisen(fertig), folgen.slice(0, Math.max(0, folgen.length - (ts.length - fertig.length)))) === undefined
+}
+
 /**
  * Titel, deren Staffel-Zuordnung an einer geteilten Netflix-Adresse nicht zur Staffelliste des Anbieters passt (nur Titel desselben Franchise; fremde Partner
  * zählt `adresse-mehrfach`). Netflix zählt je Staffel; die Titel einer Adresse müssen in diese Staffeln passen:
  * `ohne-bereich` = keine Staffelliste, `laenger-als-staffel` = ein Titel hat mehr Folgen als jede Staffel, `ueberlappung` = zusammen mehr Folgen als alle Staffeln.
  * `liste-veraltet` (Ausnahme, kein offener Mangel): ein Titel der Adresse hat einen Netflix-Termin ab `gemeldetAm`, die Liste zählt die laufende Staffel nur bis zum Meldetag.
  * `ohne-bereich` ist kein Widerspruch, nur nicht messbar: Ausnahme `ohne-staffelliste` (`STAFFEL_AUSNAHME`).
- * Läuft ein Titel der Adresse noch (`laeuft`, Ranma 1/2 Staffel 3 mit 4 von 12 Folgen in der Liste), zählt die Liste seine Staffel nur bis zum Meldetag: ebenfalls `liste-veraltet`.
+ * Lief am Meldetag ein Titel der Adresse noch (`laeuft`, Ranma 1/2 Staffel 3 mit 4 von 12 Folgen in der Liste), ebenfalls `liste-veraltet`, aber nur wenn der Befund ohne diese Titel und ihre letzten Listenstaffeln verschwindet (`laufendErklaert`); ein echter Befund der fertigen Staffeln bleibt.
  * Nicht gezählt, weil nicht messbar bzw. kein Fehler der Zuordnung: ein Titel ohne Folgenzahl (`folgenzahl`) und Staffeln ohne Titel (der Katalog kennt sie nicht).
  */
-export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, netflixStart: (id: number) => string | undefined, laeuft: (t: Title) => boolean = () => false): Map<number, StaffelBefund> {
+export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, netflixStart: (id: number) => string | undefined, laeuft: (t: Title, gemeldetAm: string) => boolean = () => false): Map<number, StaffelBefund> {
   const je = new Map<string, Map<number, Title>>()
   for (const t of titel) {
     for (const s of t.streams ?? []) {
@@ -56,7 +63,7 @@ export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, net
     const folgen = (staffeln[id]?.staffeln ?? []).map((s) => s.folgen ?? 0)
     const befund: StaffelBefund | undefined = !folgen.length ? 'ohne-bereich' : befundVon(zaehlweisen(ts), folgen)
     const gemeldet = staffeln[id]?.gemeldetAm
-    const veraltet = Boolean(befund && gemeldet && ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet || laeuft(t)))
+    const veraltet = Boolean(befund && gemeldet && (ts.some((t) => (netflixStart(t.id) ?? '') >= gemeldet) || (folgen.length > 0 && laufendErklaert(ts, folgen, (t) => laeuft(t, gemeldet)))))
     if (befund) for (const t of ts) aus.set(t.id, veraltet ? 'liste-veraltet' : befund)
   }
   return aus

@@ -1,0 +1,7 @@
+Lokal nötig: Prüfer-Runde für einen Regel-PR, Abgleich gegen die lokal neuere lehren.md im Hauptordner.
+
+Prüfe PR 5712 im Repo derNamenloseDaniel/anime-kalender-de (Basis `zug`, Zweig `docs/regel-lehren-0212`), Prüferrunde 1, Stufe 1 (schlank). Urteilsformat aus `.claude/agents/pruefer.md`, Abschnitt „Runde und Urteil“: erste Zeile „Prüfer Runde 1: freigeben|ändern (Kopf <sha>)“.
+
+Inhalt: nur Regeltext in `.claude/agents/bauer.md`, `.claude/agents/pruefer.md` und den Skills daniel-dateien-pflegen, delegieren-und-parallelisieren, pruef-technik, pruefen-und-belegen. Er trägt Lehren vom 01./02.12.2026 aus `C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/berichte/lehren.md` ein (dort lesen; Einträge mit 01.12./02.12.).
+
+Prüfe: (1) Jede ergänzte Stelle gibt den „Regel:“-Teil ihrer Lehre richtig und ohne Abschwächung wieder; (2) keine Doppelung mit schon bestehendem Text derselben Datei und kein Widerspruch zu `.claude/rules/*`; (3) jeder Zusatz ist knapp (Kern, Datum, Verweis, keine Chronik); (4) Pfade und Werkzeugnamen im Text existieren (`ls`/grep); (5) Kette `gh pr checks 5712` und `mergeable` unmittelbar vor dem Posten neu abrufen. Ändere nichts. Urteil als PR-Kommentar per `gh pr comment 5712 --body-file <datei im Scratchpad>`. Bericht an mich höchstens zehn Zeilen plus Rückblick (gut, schlecht, unerwartet, Vorschlag, veraltet).

@@ -1,6 +1,6 @@
-// PreToolUse-Bündel (Edit|Write|NotebookEdit|MultiEdit|Bash|preview_start|mcp__ccd_turn__wrap_up|RemoteTrigger): alle Sperren in einem Prozess.
+// PreToolUse-Bündel (Edit|Write|NotebookEdit|MultiEdit|Bash|preview_start|mcp__ccd_turn__wrap_up|RemoteTrigger|Agent|Task): alle Sperren in einem Prozess.
 // Jedes Modul prüft das Werkzeug selbst. Ausgabe: deny eines Moduls gewinnt (mehrere Gründe untereinander), sonst die Eskalation
-// von guard; sonst nichts. `rtk hook claude` und pruefrunden.js (Matcher Agent) bleiben eigene Einträge in settings.json.
+// von guard; sonst nichts. `rtk hook claude`, agenten-grenze.js und pruefrunden.js (Matcher Agent) bleiben eigene Einträge in settings.json.
 // Module, die nur lokal liegen (nicht im öffentlichen Repo), sind über require erreichbar; fehlt eine Datei, wird sie mit einer
 // Zeile auf stderr übersprungen. Ein neues Sperr-Modul mit `pruefe` braucht hier eine Zeile (tools/dispatch-pretooluse.test.mjs).
 const path = require('path')
@@ -41,6 +41,8 @@ const MODULE = [
   ['routine-quellen-sperre.js', 'grund'],
   // Nachbesserungs-Sperre (23.11.2026, Lehre 233): RemoteTrigger run/update einer Nachbesserung nicht, wenn der PR nach dem Prüfer-Urteil schon nachgebessert wurde.
   ['nachbesserungs-sperre.js', 'grund'],
+  // Urteilsformat-Tor (02.12.2026, PR 5708/5709): Prüferauftrag gibt kein eigenes Urteilsformat für den PR-Kommentar vor.
+  ['urteilsformat-tor.js', 'grund'],
   // Befehls-Register (13.10.2026): protokolliert nur, ändert den Befehl nicht (seit 10.11.2026 ohne updatedInput) und entscheidet nie.
   ['befehlsregister.js', 'objekt'],
 ]

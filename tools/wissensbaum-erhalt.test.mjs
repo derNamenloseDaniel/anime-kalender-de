@@ -36,6 +36,8 @@ function satzFaelle() {
   assert.deepEqual(voll.fehlt, [], 'auf zwei Dateien verteilt, Fett-Marken stören nicht')
   assert.deepEqual(voll.zaehler, { saetze: '2/2', kurz: 0, k: '1/1', lehre: '1/1', pfade: '1/1' })
   assert.equal(voll.gesamt, 2)
+  assert.deepEqual(vergleiche(S1, ['Regel K4 gilt immer und\nüberall, Lehre 256.']).fehlt, [], 'Zeilenumbruch im Blatt stört nicht')
+  assert.deepEqual(vergleiche(S1, ['Regel K4 gilt  immer und überall, Lehre 256.']).fehlt, [], 'doppeltes Leerzeichen stört nicht')
   assert.deepEqual(vergleiche(VORHER, [S1, S2.replace('Push', 'Merge')]).fehlt, [`fehlt Satz: ${S2}`], 'geänderter Satz fehlt')
   const geteilt = vergleiche(VORHER, [S1 + ' Werkzeug `tools/bau-vergleich.mjs`', 'vor dem Push fahren.'])
   assert.deepEqual(geteilt.fehlt, [`fehlt Satz: ${S2}`], 'Satzhälften in zwei Dateien gelten nicht')

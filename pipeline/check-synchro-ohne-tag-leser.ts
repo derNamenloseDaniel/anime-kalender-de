@@ -1,0 +1,172 @@
+/**
+ * Zusicherung (Daniel, 02.12.2026, Petals of Reincarnation): Der Leser für „deutsche Synchro angekündigt, ohne Tag“
+ * (`synchro-ankuendigung-abgabe.ts`) und der Lader von `data/synchro-ankuendigungen.yaml` an festen Fällen, dazu der Wächter
+ * `check-synchro-ohne-tag.ts` als eigener Prozess in einem Wegwerf-Ordner (rot bei fehlender Datei und bei liegendem Vorschlag).
+ * Keine Uhr, kein Bestand. Aufruf: `npm run check:logic`.
+ */
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
+import { gibSynchroAnkuendigungenAb, ohneTagBericht, urteileOhneTag, zeitraumAus } from './lib/synchro-ankuendigung-abgabe.ts'
+import { geltendeJeTitel, synchroAnkuendigungenLaden, type SynchroEintrag } from './lib/synchro-ankuendigungen.ts'
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+const wirft = (f: () => unknown, muster: RegExp): boolean => {
+  try {
+    f()
+    return false
+  } catch (e) {
+    return muster.test(String(e))
+  }
+}
+
+const ZITAT = 'Disc-Release: 2027 Synchronstudio: Studio Hamburg'
+const v = (o: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag =>
+  ({
+    titel: 'Blüte 900011',
+    art: 'disc',
+    sprache: 'deutsch',
+    datum: null,
+    zitat: `»Blüte 900011« ${ZITAT}`,
+    plattform: null,
+    anbieter: 'KSM',
+    quelle: 'https://www.anime2you.de/news/900100/ksm/',
+    veroeffentlicht: '2026-08-02T18:00:00+02:00',
+    ...o,
+  }) as GespeicherterVorschlag
+/* Drei Kandidaten, der gemeinte in der Mitte; dazu einer mit deutscher Fassung, einer mit Ankündigung und ein Namenspaar. */
+const katalog = [
+  { id: 900010, titleDe: 'Blüte 900010', streams: [] },
+  { id: 900011, titleDe: 'Blüte 900011', streams: [{ platform: 'primevideo', dub: false }] },
+  { id: 900012, titleDe: 'Blüte 900012', streams: [] },
+  { id: 900013, titleDe: 'Deutsch 900013', streams: [{ platform: 'crunchyroll', dub: true }] },
+  { id: 900014, titleDe: 'Angekündigt 900014', streams: [], ankuendigung: { platform: 'crunchyroll' } },
+  { id: 900015, titleDe: 'Doppelt', streams: [] },
+  { id: 900016, titleEn: 'Doppelt', streams: [] },
+]
+
+console.log('\nZeitraum aus dem Zitat:')
+pruefe('„Disc-Release: 2027“ → „2027“', zeitraumAus(ZITAT) === '2027', zeitraumAus(ZITAT))
+pruefe('„1. Halbjahr 2027“ wörtlich', zeitraumAus('Disc-Release: 1. Halbjahr 2027') === '1. Halbjahr 2027', zeitraumAus('Disc-Release: 1. Halbjahr 2027'))
+pruefe('„Frühjahr 2027“ wörtlich', zeitraumAus('erscheint im Frühjahr 2027') === 'Frühjahr 2027')
+pruefe('„Januar 2027“ wörtlich', zeitraumAus('erscheint im Januar 2027') === 'Januar 2027')
+pruefe('ohne Jahreszahl kein Zeitraum', zeitraumAus('mit deutscher Synchronfassung, Termin folgt') === undefined)
+
+console.log('\nUrteil je Vorschlag:')
+const gut = urteileOhneTag(v(), katalog)
+pruefe('Treffer in der Mitte: Eintrag 900011 bei KSM, 2027, Zitat wörtlich', JSON.stringify(gut) === JSON.stringify({ anilistId: 900011, anbieter: 'KSM', zeitraum: '2027', zitat: `»Blüte 900011« ${ZITAT}` }), gut)
+const ohneJahr = urteileOhneTag(v({ zitat: 'Synchronstudio: Studio Hamburg, Termin folgt' }), katalog)
+pruefe('ohne Jahreszahl: Eintrag ohne Feld zeitraum', 'anilistId' in ohneJahr && !('zeitraum' in ohneJahr), ohneJahr)
+const grund = (o: Partial<GespeicherterVorschlag>): string => {
+  const u = urteileOhneTag(v(o), katalog)
+  return 'verworfen' in u ? u.verworfen : ''
+}
+pruefe('Tag „18. Dezember 2026“ im Zitat: verworfen', grund({ zitat: `${ZITAT}, erscheint am 18. Dezember 2026` }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
+pruefe('Tag „18.12.“ im Zitat: verworfen', grund({ zitat: `${ZITAT}, ab 18.12.` }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
+pruefe('„1. Halbjahr 2027“ ist kein Tag', grund({ zitat: 'Disc-Release: 1. Halbjahr 2027 Synchronstudio: G&G' }) === '')
+pruefe('Zitat ohne Synchro: verworfen', grund({ zitat: 'Disc-Release: 2027' }) === 'Zitat nennt keine deutsche Synchro')
+pruefe('verneinte Synchro: verworfen', grund({ zitat: 'Disc-Release: 2027, ohne deutsche Synchronfassung' }) === 'Zitat nennt keine deutsche Synchro', grund({ zitat: 'Disc-Release: 2027, ohne deutsche Synchronfassung' }))
+pruefe('Titel nicht im Katalog: verworfen', grund({ titel: 'Fehlt 900099' }) === 'Titel nicht im Katalog')
+pruefe('Titel mehrdeutig: verworfen mit beiden Kennungen', grund({ titel: 'Doppelt' }) === 'Titel mehrdeutig (900015, 900016)', grund({ titel: 'Doppelt' }))
+pruefe('schon deutsche Fassung: verworfen', grund({ titel: 'Deutsch 900013' }) === 'Titel 900013 hat schon eine deutsche Fassung')
+pruefe('schon eine Ankündigung: verworfen', grund({ titel: 'Angekündigt 900014' }) === 'Titel 900014 hat schon eine Ankündigung (data/ankuendigungen.yaml)')
+pruefe('kein Anbieter, keine Plattform: verworfen', grund({ anbieter: null }) === 'kein Anbieter genannt')
+const ausPlattform = urteileOhneTag(v({ anbieter: null, plattform: 'crunchyroll' }), katalog)
+pruefe('ohne Anbieter, mit Plattform: Anbieter ist der Plattformname', 'anbieter' in ausPlattform && ausPlattform.anbieter === 'Crunchyroll', ausPlattform)
+
+console.log('\nAbgabe in die Datei:')
+const KOPF = '# Kopf bleibt wörtlich\n\n- anilistId: 900012\n  titel: Blüte 900012\n  anbieter: KSM\n  zitat: alt\n  quelle: https://www.anime2you.de/news/900001/alt/\n  stand: "2026-07-01"'
+const wurzel = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-'))
+try {
+  mkdirSync(join(wurzel, 'data'))
+  const pfad = join(wurzel, 'data/synchro-ankuendigungen.yaml')
+  writeFileSync(pfad, KOPF)
+  const vorschlaege = [
+    v(),
+    v({ titel: 'Fehlt 900099' }),
+    v(),
+    v({ titel: 'Blüte 900012', quelle: 'https://www.anime2you.de/news/900001/alt/' }),
+    v({ titel: 'Blüte 900010', art: 'sprachfassung' }),
+    v({ titel: 'Blüte 900010', datum: '2027-01-28' }),
+  ]
+  const erst = gibSynchroAnkuendigungenAb({ vorschlaege, wurzel, katalog })
+  const text1 = readFileSync(pfad, 'utf8')
+  pruefe('Erster Lauf: 1 neu, 1 verworfen (Doppel im Lauf, schon geführter, Sprachfassung und mit Tag zählen nicht)', erst.neu.length === 1 && erst.verworfen.length === 1, erst)
+  pruefe('Kopf und alter Satz bleiben wörtlich, Zeilenende ergänzt', text1.startsWith(`${KOPF}\n- `), text1.slice(0, KOPF.length + 4))
+  const gelesen = synchroAnkuendigungenLaden(wurzel)
+  pruefe('Der Lader liest 2 Einträge und 1 Verwurf, Stand = Tag des Artikels', gelesen.eintraege.length === 2 && gelesen.verworfen.length === 1 && gelesen.eintraege[1]!.stand === '2026-08-02', gelesen)
+  const zweit = gibSynchroAnkuendigungenAb({ vorschlaege, wurzel, katalog })
+  pruefe('Zweiter Lauf: nichts neu, Datei unverändert', zweit.neu.length === 0 && zweit.verworfen.length === 0 && readFileSync(pfad, 'utf8') === text1, zweit)
+  const kaputt = () => gibSynchroAnkuendigungenAb({ vorschlaege: [v({ titel: 'Blüte 900010', quelle: 'http://unsicher.example/' })], wurzel, katalog })
+  pruefe('Lader bricht nach dem Anhängen ab (quelle ohne https): Fehler geht weiter', wirft(kaputt, /quelle ist keine Adresse/))
+  pruefe('… und der alte Stand steht wieder in der Datei', readFileSync(pfad, 'utf8') === text1)
+  pruefe('Bericht nennt Zahl, Eintrag und Grund', ohneTagBericht(erst).includes('### Synchro angekündigt ohne Tag: 1 neu, 1 verworfen') && ohneTagBericht(erst).includes('- Blüte 900011 (900011): KSM, 2027') && ohneTagBericht(erst).includes('verworfen, Titel nicht im Katalog'), ohneTagBericht(erst))
+  pruefe('Bericht ohne Sätze ist leer', ohneTagBericht(zweit) === '')
+
+  console.log('\nLader:')
+  const neu = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-leer-'))
+  pruefe('Datei fehlt: keine Einträge, kein Fehler', synchroAnkuendigungenLaden(neu).eintraege.length === 0)
+  mkdirSync(join(neu, 'data'))
+  const erzeugt = gibSynchroAnkuendigungenAb({ vorschlaege: [v()], wurzel: neu, katalog })
+  pruefe('Datei fehlt: der Leser legt sie an', erzeugt.neu.length === 1 && synchroAnkuendigungenLaden(neu).eintraege.length === 1)
+  rmSync(neu, { recursive: true, force: true })
+  const satz = (zeilen: string): (() => unknown) => () => {
+    writeFileSync(pfad, zeilen)
+    return synchroAnkuendigungenLaden(wurzel)
+  }
+  const GUT = '- anilistId: 900011\n  titel: T\n  anbieter: KSM\n  zitat: z\n  quelle: https://a.example/1\n  stand: "2026-08-02"\n'
+  pruefe('Gültiger Satz wird gelesen', !wirft(satz(GUT), /./))
+  pruefe('Unbekanntes Feld (Tippfehler „zeitram“) bricht ab', wirft(satz(`${GUT}  zeitram: "2027"\n`), /unbekanntes Feld zeitram/))
+  pruefe('Jahr ohne Anführungszeichen (Zahl) bricht ab', wirft(satz(`${GUT}  zeitraum: 2027\n`), /zeitraum ist kein Text/))
+  pruefe('Stand ohne Anführungszeichen (Datum) bricht ab', wirft(satz(GUT.replace('"2026-08-02"', '2026-08-02')), /stand ist kein JJJJ-MM-TT/))
+  pruefe('Artikel und Titel doppelt bricht ab', wirft(satz(GUT + GUT), /doppelt/))
+  pruefe('Verworfen und Eintrag zugleich bricht ab', wirft(satz(`${GUT}  verworfen: x\n`), /verworfen und Eintrag zugleich/))
+  pruefe('Eintrag ohne anbieter bricht ab', wirft(satz(GUT.replace('  anbieter: KSM\n', '')), /anbieter fehlt/))
+} finally {
+  rmSync(wurzel, { recursive: true, force: true })
+}
+
+console.log('\nGeltende Ankündigung je Titel:')
+const e = (anilistId: number, stand: string, zeitraum?: string): SynchroEintrag => ({ anilistId, titel: 'T', anbieter: `A${stand}`, zitat: 'z', quelle: 'https://a.example/', stand, ...(zeitraum ? { zeitraum } : {}) })
+const je = (heute: string) => geltendeJeTitel([e(900021, '2026-09-01', '2027'), e(900021, '2026-08-01', '2027'), e(900022, '2026-08-02')], heute)
+pruefe('Die neueste Quelle gewinnt (unabhängig von der Reihenfolge in der Datei)', je('2027-06-01').get(900021)?.anbieter === 'A2026-09-01', je('2027-06-01').get(900021))
+pruefe('Ohne Feld anilistId/titel/zitat im Titel', JSON.stringify(Object.keys(je('2027-06-01').get(900021) ?? {}).sort()) === JSON.stringify(['anbieter', 'quelle', 'stand', 'zeitraum']))
+pruefe('„2027“ gilt am 29.02.2028 noch', je('2028-02-29').has(900021))
+pruefe('„2027“ gilt am 01.03.2028 nicht mehr', !je('2028-03-01').has(900021))
+pruefe('ohne Zeitraum gilt ein Jahr ab Quelle: 02.08.2027 ja, 03.08.2027 nein', je('2027-08-02').has(900022) && !je('2027-08-03').has(900022))
+
+console.log('\nWächter als Prozess:')
+const tsx = resolve('node_modules/tsx/dist/cli.mjs')
+const waechter = resolve('pipeline/check-synchro-ohne-tag.ts')
+function waechterLauf(yamlText: string | null, vorschlaege: GespeicherterVorschlag[]): { status: number | null; aus: string } {
+  const w = mkdtempSync(join(tmpdir(), 'synchro-ohne-tag-waechter-'))
+  try {
+    mkdirSync(join(w, 'data/proposals'), { recursive: true })
+    if (yamlText !== null) writeFileSync(join(w, 'data/synchro-ankuendigungen.yaml'), yamlText)
+    writeFileSync(join(w, 'data/proposals/anime2you-extraktion.json'), JSON.stringify({ gelesen: {}, vorschlaege }))
+    const r = spawnSync(process.execPath, [tsx, waechter], { cwd: w, encoding: 'utf8', timeout: 60000, windowsHide: true })
+    return { status: r.status, aus: `${r.stdout}${r.stderr}` }
+  } finally {
+    rmSync(w, { recursive: true, force: true })
+  }
+}
+const andere = v({ titel: 'Blüte 900010', art: 'sprachfassung' })
+const VERWURF = `- titel: Blüte 900011\n  quelle: https://www.anime2you.de/news/900100/ksm/\n  stand: "2026-08-02"\n  verworfen: Grund\n`
+const ohneDatei = waechterLauf(null, [v(), andere])
+pruefe('Wächter: Datei fehlt → Exit 1 mit Grund', ohneDatei.status === 1 && ohneDatei.aus.includes('data/synchro-ankuendigungen.yaml fehlt'), ohneDatei)
+const liegt = waechterLauf('', [v(), andere])
+pruefe('Wächter: Vorschlag der Klasse ohne Satz → Exit 1, Titel und Artikel genannt', liegt.status === 1 && liegt.aus.includes('Blüte 900011 (https://www.anime2you.de/news/900100/ksm/)'), liegt)
+const keineVorschlaege = waechterLauf(VERWURF, [])
+pruefe('Wächter: keine Vorschläge gelesen → Exit 1 (blind)', keineVorschlaege.status === 1 && keineVorschlaege.aus.includes('keine Vorschläge gelesen'), keineVorschlaege)
+const gefuehrt = waechterLauf(VERWURF, [v(), andere])
+pruefe('Wächter: Vorschlag mit Verwurf geführt → Exit 0, Zeile mit Zahlen', gefuehrt.status === 0 && gefuehrt.aus.includes('2 Vorschläge, 1 deutsch ohne Tag (Disc/Ankündigung); Datei: 0 Einträge, 1 verworfen; 0 offen'), gefuehrt)
+
+console.log(verletzt === 0 ? '\nSynchro ohne Tag, Leser: alle Zusicherungen halten.' : `\nSynchro ohne Tag, Leser: ${verletzt} Zusicherung(en) verletzt.`)
+process.exit(verletzt === 0 ? 0 : 1)

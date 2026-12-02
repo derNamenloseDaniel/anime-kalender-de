@@ -45,7 +45,8 @@ const vorschlag = (veroeffentlicht: string) => ({
 })
 const katalog = [{ id: 203275, titleRomaji: "Demons' Crest", titleEn: "Devils' Crest", titleDe: 'Devils’ Crest', streams: [{ platform: 'primevideo' }] }]
 
-interface Lauf { status: number | null; aus: string; yaml: string; anzahl: string; kommentar: boolean; flaute: string }
+interface Lauf { status: number | null; aus: string; yaml: string; anzahl: string; kommentar: boolean; flaute: string; ohneTag: string; bericht: string }
+const lies = (pfad: string): string => (existsSync(pfad) ? readFileSync(pfad, 'utf8') : '')
 
 function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei = 'titles.json', inhalt: object[] = katalog, hand = HAND): Lauf {
   const wurzel = mkdtempSync(join(tmpdir(), 'synchro-lauf-'))
@@ -69,6 +70,8 @@ function lauf(vorschlaege: object[] | null, heute = '2999-12-30', katalogDatei =
       anzahl: existsSync(ausgabe) ? readFileSync(ausgabe, 'utf8').trim() : '',
       kommentar: existsSync(join(wurzel, 'a2y/belege.md')),
       flaute: existsSync(join(wurzel, 'a2y/flaute.txt')) ? readFileSync(join(wurzel, 'a2y/flaute.txt'), 'utf8') : '',
+      ohneTag: lies(join(wurzel, 'data/synchro-ankuendigungen.yaml')),
+      bericht: lies(join(wurzel, 'a2y/belege.md')),
     }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
@@ -110,6 +113,19 @@ const gemischt = lauf(unbekannt(4).concat(unbekannt(3).map((v) => ({ ...v, titel
 pruefe('Flaute: 4 strittige plus 3 richtige: gezählt werden nur die strittigen, keine Warnung', gemischt.status === 0 && gemischt.flaute === '', gemischt)
 const mitBeleg = lauf(unbekannt(5).concat([vorschlag('2999-12-29')]))
 pruefe('Flaute: 5 strittige, aber ein Beleg: keine Warnung', mitBeleg.status === 0 && mitBeleg.anzahl === 'anzahl=1' && mitBeleg.flaute === '', mitBeleg)
+
+// --- Synchro angekündigt ohne Tag (02.12.2026, Petals of Reincarnation): jeder Vorschlag der Klasse wird Satz, auch außerhalb der 7 Tage ---
+const KSM = 'Disc-Release: 2027 Synchronstudio: Studio Hamburg'
+const ohneTagVorschlag = (titel: string) => ({ ...vorschlag('2999-08-02'), titel, art: 'disc', plattform: null, anbieter: 'KSM', sprache: 'deutsch', zitat: `»${titel}« ${KSM}` })
+const ohneTag = lauf([ohneTagVorschlag('Devils’ Crest'), ohneTagVorschlag('Unbekannt 900009')])
+pruefe('Ohne Tag: Exit 0, anzahl=2 (ein Eintrag, ein Verwurf; Artikel 150 Tage alt), Kommentardatei da', ohneTag.status === 0 && ohneTag.anzahl === 'anzahl=2' && ohneTag.kommentar, ohneTag)
+pruefe('Ohne Tag: Eintrag 203275 bei KSM, 2027, am Tag des Artikels in data/synchro-ankuendigungen.yaml, Handbelege unverändert',
+  /- titel: Devils’ Crest\n {2}quelle: https:\/\/www\.anime2you\.de\/news\/1068059\/[^\n]+\n {2}stand: "2999-08-02"\n {2}anilistId: 203275\n {2}anbieter: KSM\n {2}zeitraum: "2027"\n/.test(ohneTag.ohneTag) && ohneTag.yaml === HAND,
+  ohneTag.ohneTag)
+pruefe('Ohne Tag: Verwurf mit Grund „Titel nicht im Katalog“', /- titel: Unbekannt 900009\n(?: {2}\w+: [^\n]+\n)* {2}verworfen: Titel nicht im Katalog\n/.test(ohneTag.ohneTag), ohneTag.ohneTag)
+pruefe('Ohne Tag: belege.md nennt „1 neu, 1 verworfen“', ohneTag.bericht.includes('### Synchro angekündigt ohne Tag: 1 neu, 1 verworfen'), ohneTag.bericht)
+const ohneTagMitTag = lauf([{ ...ohneTagVorschlag('Devils’ Crest'), datum: '2999-09-01' }])
+pruefe('Ohne Tag: mit Tag nicht in der Klasse, anzahl=0, keine Datei', ohneTagMitTag.status === 0 && ohneTagMitTag.anzahl === 'anzahl=0' && ohneTagMitTag.ohneTag === '', ohneTagMitTag)
 
 // --- Der Workflow ruft den Schritt wirklich und legt den Fund auch ohne neuen Artikel vor ---------------------------------------
 interface Schritt {

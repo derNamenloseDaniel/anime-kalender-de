@@ -76,6 +76,12 @@ export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel
   return erg
 }
 
+/** Vorschläge der Klasse ohne Satz in der Datei (weder Eintrag noch Verwurf): was der Wächter `check-synchro-ohne-tag.ts` meldet. */
+export function offeneOhneTag(vorschlaege: Vorschlag[], saetze: { eintraege: SynchroEintrag[]; verworfen: SynchroVerwurf[] }): Vorschlag[] {
+  const gefuehrt = new Set([...saetze.eintraege, ...saetze.verworfen].map(vorschlagSchluessel))
+  return vorschlaege.filter((v) => istOhneTagFall(v) && !gefuehrt.has(vorschlagSchluessel(v)))
+}
+
 /** Abschnitt für `belege.md`: was neu angekündigt ist und was mit welchem Grund liegen bleibt. */
 export function ohneTagBericht(erg: OhneTagErgebnis): string {
   if (!erg.neu.length && !erg.verworfen.length) return ''

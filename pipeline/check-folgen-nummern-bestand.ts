@@ -6,10 +6,11 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { unerlaubteDoppelte } from './bau/folgen-nummern.ts'
 import { melde } from './lib/quarantaene.ts'
+import { istFolgenDatei } from './lib/folgen-dateiname.ts'
 
 let listen = 0
 let fehler = 0
-for (const datei of readdirSync('public/data/folgen').filter((f) => /^\d+\.json$/.test(f))) {
+for (const datei of readdirSync('public/data/folgen').filter(istFolgenDatei)) {
   const id = Number(datei.slice(0, -5))
   const liste = JSON.parse(readFileSync(`public/data/folgen/${datei}`, 'utf8')) as { f: [number, string][] }
   listen++

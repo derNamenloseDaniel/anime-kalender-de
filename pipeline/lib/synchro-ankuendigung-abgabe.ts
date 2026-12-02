@@ -65,7 +65,8 @@ export function urteileOhneTag(v: Vorschlag, katalog: Katalog, frueher: readonly
 
 /**
  * Ein wartender Verwurf als Vorschlag, sobald der echte Vorschlag nach `AUFBEWAHREN_TAGE` aus dem Anime2You-Bestand fiel: Titel, Zitat und Weg stehen am
- * Verwurf, der Tag der Quelle ist `stand`. Art und Sprache gehören zur Klasse (`urteileOhneTag` fragt sie nicht).
+ * Verwurf, der Tag der Quelle ist `stand`. Art und Sprache gehören zur Klasse (`urteileOhneTag` fragt sie nicht). Ohne Zitat bleibt er liegen
+ * (`nenntSynchro` findet nichts), der Wächter meldet ihn.
  */
 const ausVerwurf = (s: SynchroVerwurf): Vorschlag => ({
   titel: s.titel,
@@ -104,7 +105,7 @@ export function gibSynchroAnkuendigungenAb(o: { vorschlaege: Vorschlag[]; wurzel
   const wartend = new Set(vorher.verworfen.filter((s) => wartetAufKatalog(s.verworfen)).map(vorschlagSchluessel))
   const bekannt = new Set([...vorher.eintraege, ...vorher.verworfen].map(vorschlagSchluessel).filter((k) => !wartend.has(k)))
   const erg: OhneTagErgebnis = { neu: [], verworfen: [] }
-  const ausDatei = vorher.verworfen.filter((s) => wartend.has(vorschlagSchluessel(s)) && s.zitat).map(ausVerwurf)
+  const ausDatei = vorher.verworfen.map(ausVerwurf) // endgültige Verwürfe stehen in `bekannt` und fallen unten heraus
   for (const v of [...o.vorschlaege.filter(istOhneTagFall), ...ausDatei]) {
     if (bekannt.has(vorschlagSchluessel(v))) continue
     bekannt.add(vorschlagSchluessel(v))

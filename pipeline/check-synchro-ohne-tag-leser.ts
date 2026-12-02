@@ -246,10 +246,16 @@ try {
   pruefe('Lader: bekannte Plattform am Verwurf geht durch', lade(`${SATZ('Titel nicht im Katalog')}  plattform: youtube\n`)().verworfen[0]?.plattform === 'youtube')
   /* Der Vorschlag fällt nach 90 Tagen aus dem Anime2You-Bestand: der wartende Verwurf trägt Zitat und Weg selbst. */
   writeFileSync(spaetPfad, '')
-  lauf(katalog)
-  const gespeichert = synchroAnkuendigungenLaden(spaet).verworfen.map((s) => [s.titel, s.zitat ?? null, s.anbieter ?? null])
-  const sollGespeichert = [['Später 900030', fehlt.zitat, 'KSM'], ['Deutsch 900013', null, null], ['Doppelt', doppelt.zitat, 'KSM']]
-  pruefe('Wartende Verwürfe tragen Zitat und Anbieter, der endgültige nicht', JSON.stringify(gespeichert) === JSON.stringify(sollGespeichert), gespeichert)
+  const mitWeg = v({ titel: 'Später 900032', quelle: 'https://www.anime2you.de/news/900133/weg/', anbieter: null, plattform: 'youtube' })
+  gibSynchroAnkuendigungenAb({ vorschlaege: [fehlt, deutsch, doppelt, mitWeg], wurzel: spaet, katalog })
+  const gespeichert = synchroAnkuendigungenLaden(spaet).verworfen.map((s) => [s.titel, s.zitat ?? null, s.anbieter ?? null, s.plattform ?? null])
+  const sollGespeichert = [
+    ['Später 900030', fehlt.zitat, 'KSM', null],
+    ['Deutsch 900013', null, null, null],
+    ['Doppelt', doppelt.zitat, 'KSM', null],
+    ['Später 900032', mitWeg.zitat, null, 'youtube'],
+  ]
+  pruefe('Wartende Verwürfe tragen Zitat, Anbieter und Plattform, der endgültige nichts davon', JSON.stringify(gespeichert) === JSON.stringify(sollGespeichert), gespeichert)
   const ohneVorschlag = gibSynchroAnkuendigungenAb({ vorschlaege: [], wurzel: spaet, katalog: spaeter })
   const sollNeu = [[900030, 'KSM', '2026-08-02', fehlt.zitat], [900015, 'KSM', '2026-08-02', doppelt.zitat]]
   const istNeu = ohneVorschlag.neu.map((e) => [e.anilistId, e.anbieter, e.stand, e.zitat])

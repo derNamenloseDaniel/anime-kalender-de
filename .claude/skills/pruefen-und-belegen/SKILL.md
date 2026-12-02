@@ -920,3 +920,7 @@ Die drei Fehler, gegen die das gerichtet ist — alle drei am selben Tag passier
 ## Filter: welche Einheit entscheidet? (22.11.2026)
 
 Vor jedem Filter oder Ausschluss: Welche Einheit entscheidet (Titel oder Weg), welche trägt die Eigenschaft? Ein Test mit einem Titel mit einem Weg beweist nichts; Pflicht-Fixture mit mehreren Wegen (`pipeline/check-filter-wege.ts`).
+
+## App-Zustand messen, nicht erklären (Lehre 02.12.2026)
+
+Vor jeder Erklärung eines App-Zustands („Claude arbeitet noch“) `prozess-register.mjs list` und die Aufgabenliste messen; die Erklärung „mitten in der Antwort“ war falsch, offen war nur ein Hook-Prozess.

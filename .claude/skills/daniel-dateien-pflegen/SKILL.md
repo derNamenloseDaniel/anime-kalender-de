@@ -83,3 +83,5 @@ Zeilennummern von `stand.md` nie aus einem früheren Aufruf übernehmen — Hook
 
 Ersetzungsmuster nie mit offenem Ende (`[^)]*`, `.*`): `stand.md` ist nicht in git, abgeschnittener Text ist verloren (27.10.2026: Details-Link der 2191-Zeile). Den zu ersetzenden Text wörtlich angeben, vorher mit `grep -o` zeigen.
 - **Uhrzeiten in Stand-Skripten (Lehre 124, 17.11.2026):** Stand-Skripte lesen die Uhr beim Lauf selbst (`new Date()`); Ereigniszeiten kommen aus der Werkzeugausgabe des Ereignisses (`merged_at`, `date` direkt danach), nie als getippte Zahl, auch nicht als „geschätzte“ (Lehre 143, 18.11.: „07:08“ statt 07:03); `TZ=Europe/Berlin` wirkt in Git Bash nicht, dafür `toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' })` im Skript. Gilt auch für Patch-Skripte (Lehre 156, 19.11.2026): Uhrzeiten nur als argv aus `date`, nie als Literal.
+
+- **Löschung im Vorrat (Lehre 02.12.2026, PR 5690):** Wer einen Vorrats-Entwurf als „deckt dasselbe ab“ löscht, zitiert beide Einträge im Diff und belegt die `wartetAuf`-Probe live; sonst bleibt der Entwurf.

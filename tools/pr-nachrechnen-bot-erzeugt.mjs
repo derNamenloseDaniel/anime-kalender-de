@@ -151,6 +151,7 @@ export const ERZEUGT_AUSNAHMEN = {
   'data/rtlplus-befunde.json': 'Handbefunde (Berichte lesen sie nur)',
   // Mischformen
   'data/anisearch-ids-katalog.json': 'trägt auch von Hand gesichtete Paare',
+  'data/synchro-ankuendigungen.yaml': 'Anime2You-Lauf schreibt, Korrekturen von Hand wie dub-confirmed.yaml',
   'data/cr-vorschlaege.json': 'Lauf nur von Daniels Rechner (deutsche IP), nicht aus der Cloud',
   // Von Fetch-Skripten geschrieben, aber kein Bot-Lauf hat sie in 45 Tagen auf main geschrieben (Kopfkriterium der Liste, Stand 16.11.2026).
   'data/anisearch-eintraege-ausgelassen.json': 'kein Bot-Lauf in 45 Tagen',

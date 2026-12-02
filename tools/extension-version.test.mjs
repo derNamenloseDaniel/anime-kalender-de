@@ -8,6 +8,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { schalterFest } from './zug-schalter-fest.mjs'
 import { ZAEHLER_BETREFF, anhebungRot, naechsteVersion, versionVon, zaehltAlsAuslieferung } from './extension-version.mjs'
 
 const tools = import.meta.dirname
@@ -49,7 +50,8 @@ assert.equal(anhebungRot(null, man('4.0.2')), null, 'Manifest neu im PR')
 // Prozess im Wegwerf-Repo
 const wurzel = mkdtempSync(join(tmpdir(), 'extension-version-'))
 const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-const ruf = (cwd, skript, ...a) => spawnSync(process.execPath, [join(tools, skript), ...a], { cwd, encoding: 'utf8' })
+const schalterAus = schalterFest(false, {})
+const ruf = (cwd, skript, ...a) => spawnSync(process.execPath, [join(tools, skript), ...a], { cwd, encoding: 'utf8', env: { ...process.env, ZUG_SCHALTER_DATEI: schalterAus } })
 
 function repo(name) {
   const arbeit = join(wurzel, name)

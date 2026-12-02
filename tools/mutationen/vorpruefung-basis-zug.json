@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Zeile 157: Schalter ignoriert (immer main)", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "env.PR_BASIS || (zugAktiv ? ZUG : 'main')", "ersetze": "env.PR_BASIS || 'main'", "zeile": 157 }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Zeile 157: Schalter-Sinn vertauscht", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "(zugAktiv ? ZUG : 'main')", "ersetze": "(zugAktiv ? 'main' : ZUG)", "zeile": 157 }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Zeile 157: PR_BASIS ignoriert", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "env.PR_BASIS || (zugAktiv", "ersetze": "(zugAktiv", "zeile": 157 }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Zeile 157: Schalter schlägt PR_BASIS", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "env.PR_BASIS || (zugAktiv ? ZUG : 'main')", "ersetze": "zugAktiv ? ZUG : (env.PR_BASIS || 'main')", "zeile": 157 }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Zeile 156: Schalterdatei der Umgebung ignoriert", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "leseZugAktiv(schalterDatei(env))", "ersetze": "leseZugAktiv()", "zeile": 156 }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Zeile 168: main fest verdrahtet", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "const basisZweig = basisZweigVon()", "ersetze": "const basisZweig = process.env.PR_BASIS || 'main'", "zeile": 168 }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] }
+]

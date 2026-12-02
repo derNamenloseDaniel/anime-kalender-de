@@ -8,6 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { schalterFest } from './zug-schalter-fest.mjs'
 
 const SKRIPT = resolve(import.meta.dirname, 'pr-vorpruefung.mjs')
 const UHR = resolve(import.meta.dirname, 'uhr-in-tests.mjs')
@@ -15,6 +16,8 @@ const KIND_FRIST = resolve(import.meta.dirname, 'test-kind-frist.mjs')
 const MODULE = resolve(import.meta.dirname, '../node_modules')
 const wurzel = mkdtempSync(join(tmpdir(), 'vorpruefung-lauf-'))
 const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd, stdio: 'ignore' })
+const SCHALTER_AUS = schalterFest(false, {})
+const SCHALTER_AN = schalterFest(true, {})
 const SORTIERT = '# k\npipeline/check-a-b.ts\npipeline/check-a.ts\n'
 
 /** Zusatzdateien (Pfad -> Text) im Arbeitsbaum; Ordner werden angelegt. */
@@ -69,6 +72,7 @@ Patch Notes: keine – Technik${opt.zusatz ?? ''}`
   const env = { ...process.env }
   delete env.PR_BASIS
   if (opt.prBasis) env.PR_BASIS = opt.prBasis
+  env.ZUG_SCHALTER_DATEI = opt.schalter === true ? SCHALTER_AN : SCHALTER_AUS
   const r = spawnSync(process.execPath, [SKRIPT, '--titel', opt.titel ?? 't', '--text', text], { cwd: arbeit, encoding: 'utf8', env })
   return { status: r.status, text: `${r.stdout}\n${r.stderr}` }
 }
@@ -139,7 +143,16 @@ try {
   assert.equal(zugGegenMain.status, 1, 'ohne PR_BASIS: Vergleich gegen main nimmt die Datei des Zugs mit')
   assert.match(zugGegenMain.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
   assert.match(zugGegenMain.text, /Version 1\.0\.0 -> 1\.0\.1 im PR angehoben/, 'gegen main gilt die Anhebung der Fahrt als Anhebung des PR')
-  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug)')
+  // Schalter an, kein PR_BASIS: Basis zug wie in pr-einreichen.sh; gesetztes PR_BASIS=main geht vor (dann gegen main)
+  const schalterAn = lauf('schalteran', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: true, zusatz: '\nBasis: rot' })
+  assert.equal(schalterAn.status, 0, `Schalter an ohne PR_BASIS: nur die eigenen Dateien: ${schalterAn.text}`)
+  assert.match(schalterAn.text, /✓ Vorprüfung: 2 Dateien/, 'Diff gegen zug zählt die zwei eigenen Dateien')
+  const mainGewinnt = lauf('maingewinnt', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: true, prBasis: 'main', zusatz: '\nBasis: rot' })
+  assert.equal(mainGewinnt.status, 1, 'PR_BASIS=main geht dem Schalter vor')
+  assert.match(mainGewinnt.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
+  const zugGewinnt = lauf('zuggewinnt', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: false, prBasis: 'zug', zusatz: '\nBasis: rot' })
+  assert.equal(zugGewinnt.status, 0, `PR_BASIS=zug gilt auch bei aus: ${zugGewinnt.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

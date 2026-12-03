@@ -290,8 +290,7 @@ export function ausIndex(
 
   const treffer = index.filter((v) => {
     if (!istDeutsch(v.titel)) return false
-    const teil = filmteilVon(v.titel)
-    if (!teil || !namen.has(teil)) return false
+    if (!namen.has(filmteilVon(v.titel))) return false
     const grund = ablehnen(v.video, v.titel)
     if (grund) {
       abgelehnt[grund]++

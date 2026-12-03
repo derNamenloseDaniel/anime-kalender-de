@@ -174,6 +174,11 @@ gleich('uebersicht: gleiches Fenster; alter Eintrag ohne PR im Fenster zählt al
 gleich('vorab: alter Eintrag ohne PR im Fenster blockiert seine id nicht', ruf(['vorab', 'x', '--register', regAlt], { prs: [] }).exit, 0)
 gleich('vorab: alter Eintrag mit offenem PR bleibt aktiv (offene PRs kommen vollständig)', ruf(['vorab', 'x', '--register', regAlt], { prs: [offenMit('x')] }).exit, 1)
 gleich('vorab: junger Eintrag ohne PR bleibt aktiv', ruf(['vorab', 'frisch', '--register', regAlt], { prs: [] }).exit, 1)
+const regGrenze = pfad('r-grenze.json')
+writeFileSync(regGrenze, JSON.stringify([{ ...eintrag('h71'), start: new Date(JETZT - 71 * 3600_000).toISOString() }, { ...eintrag('h73'), start: new Date(JETZT - 73 * 3600_000).toISOString() }]))
+gleich('vorab: 71 h alter Eintrag ohne PR bleibt aktiv, 73 h alter gilt als fertig (Grenze 72 h)', [ruf(['vorab', 'h71', '--register', regGrenze], { prs: [] }).exit, ruf(['vorab', 'h73', '--register', regGrenze], { prs: [] }).exit], [1, 0])
+const uOffen = ruf(['uebersicht', '--register', regAlt, '--json'], { prs: [offenMit('x')] })
+gleich('uebersicht: alter Eintrag mit offenem PR ist nicht fertig (PR gefunden, kein Alter-Urteil)', [JSON.parse(uOffen.ausgabe.join('\n')).eintraege.map((s) => s.id), JSON.parse(uOffen.ausgabe.join('\n')).fertig], [['x', 'frisch'], 0])
 writeFileSync(pfad('kaputt.json'), '{"a":1}')
 let wurf = null
 try {

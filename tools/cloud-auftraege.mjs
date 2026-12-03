@@ -8,6 +8,7 @@
  *   eintragen <id> --routine <trig_id> --register <pfad> [--vorrat <datei.md>] [--pr <n>]  (--pr: Nachbesserung an bestehendem PR; gilt als fertig, sobald er gemergt/geschlossen ist)
  *   uebersicht --register <pfad> [--runs <runs.json>] [--json]
  *   PR-Fenster fest 72 h (offene PRs immer vollständig); ein Eintrag älter als das Fenster ohne PR darin gilt als fertig.
+ *   Langlaufende Aufträge ohne PR (Analyse, Orchester) fallen nach 72 h aus der Sicht (samt Sitzungsalarm); sie brauchen `ende` nur, um früher als fertig zu gelten.
  *   Ein Eintrag mit `ende` (ISO-Zeit) gilt als fertig, auch ohne PR.
  *   kontingent
  */

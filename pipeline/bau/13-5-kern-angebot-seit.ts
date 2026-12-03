@@ -32,3 +32,9 @@ export function gleicheKernAngebotSeitAn(
   log(`${geaendert} Kernzeile(n) mit „Im Angebot seit“ aus der Auslieferung ergänzt`)
   return geaendert
 }
+
+/** Datenprüfung am Ergebnis: jede Kernzeile, die auch in `titles.json` steht, trägt dasselbe `angebotSeit` (fehlt der Aufruf in 13-schreiben, bricht der Bau hier ab). */
+export function kernAngebotSeitFehler(titles: Title[], kern: Title[]): string[] {
+  const seit = new Map(titles.map((t) => [t.id, JSON.stringify(t.angebotSeit)]))
+  return kern.filter((t) => seit.has(t.id) && seit.get(t.id) !== JSON.stringify(t.angebotSeit)).map((t) => `Titel ${t.id}: „Im Angebot seit“ in titles-core.json weicht von titles.json ab`)
+}

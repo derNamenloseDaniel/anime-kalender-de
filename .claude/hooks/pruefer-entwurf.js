@@ -10,10 +10,10 @@ function prNummer(input) {
   if (!/^(Agent|Task)$/.test(String(input?.tool_name))) return null
   const e = input.tool_input || {}
   if (e.subagent_type !== 'pruefer') return null
-  // „Prüfe PR N“ zuerst (das Ziel), sonst die erste „PR N“; ein bloßes „#N“ zählt nicht (Basis-PR, Vergleichs-PR).
-  const text = String(e.prompt || '')
-  const m = /Prüf\w*\s+PR\s*#?(\d{3,6})/i.exec(text) || /\bPR\s*#?(\d{3,6})/.exec(text)
-  return m ? Number(m[1]) : null
+  // Nur „PR N“ zählt, ein bloßes „#N“ nicht (Basis-PR, Vergleichs-PR); nennt der Auftrag verschiedene PRs, ist das Ziel unklar: nichts tun.
+  const nummern = new Set([...String(e.prompt || '').matchAll(/\bPR\s*#?(\d{3,6})/g)].map((m) => Number(m[1])))
+  if (nummern.size > 1) process.stderr.write(`pruefer-entwurf: mehrere PR im Auftrag (${[...nummern].join(', ')}), kein Entwurf gesetzt\n`)
+  return nummern.size === 1 ? [...nummern][0] : null
 }
 
 function ghUndo(pr) {

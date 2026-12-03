@@ -34,7 +34,8 @@ function api(pfad) {
 }
 
 // Nur die Kette zählt; Prüfer- und Review-Checks („ändern“ des CI-Prüfers) öffnen die Sperre nicht.
-const KETTEN_CHECK = /^(Kette – |PR-Datenbau|PR-Aussehen|PR-Prüfkette)/
+// Präfix aus den Job-Namen in .github/workflows/pr-pruefung.yml („Kette – Umfang“, „Kette – Logik 1“ …).
+const KETTEN_CHECK = /^Kette/
 
 /** Hat einer der Check-Läufe ({name, conclusion}) der Kette `failure`? Rein. */
 function ketteRot(laeufe) {

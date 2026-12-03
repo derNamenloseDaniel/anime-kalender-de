@@ -51,7 +51,7 @@ assert.equal(rt('update', { enabled: false }), null, 'update ohne Prompt: frei')
 assert.equal(rt('update', { prompt: 'Nachbesserung PR 4747' }, 'Bash'), null, 'anderes Werkzeug: frei')
 // Nur Kette-Checks öffnen die Sperre.
 assert.equal(ketteRot([{ name: 'Kette – Logik 1', conclusion: 'failure' }]), true)
-assert.equal(ketteRot([{ name: 'PR-Datenbau', conclusion: 'failure' }]), true)
+assert.equal(ketteRot([{ name: 'PR-Datenbau', conclusion: 'failure' }]), false, 'nicht „Kette“-Präfix')
 assert.equal(ketteRot([{ name: 'Prüfer-Review', conclusion: 'failure' }]), false, 'Prüfer-Check zählt nicht')
 assert.equal(ketteRot([{ name: 'Kette – Logik 1', conclusion: 'success' }, { name: 'Fremd', conclusion: 'failure' }]), false, 'fremder Check rot')
 assert.equal(ketteRot([]), false)

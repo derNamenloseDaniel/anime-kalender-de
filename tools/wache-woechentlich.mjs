@@ -66,8 +66,9 @@ try {
   // WACHE_DETEKTIV_SKRIPT: Node-Skript statt npx tsx (nur der Prozess-Test setzt es, für den Hänger-Fall).
   const ersatz = process.env.WACHE_DETEKTIV_SKRIPT
   const ausgabe = mitLimit(ersatz ? process.execPath : 'npx', ersatz ? [ersatz] : ['tsx', 'tools/daten-detektiv.ts', '--wache'], { encoding: 'utf8', maxBuffer: 32 << 20, shell: !ersatz && process.platform === 'win32' }, { limitMs: LIMIT_STAPEL_MS })
-  const neu = JSON.parse(ausgabe.trim().split('\n').at(-1)).neu
-  console.log(`Daten-Detektiv (weiche Regeln): ${neu.length} neue Schlüssel`)
+  const { neu, liste } = JSON.parse(ausgabe.trim().split('\n').at(-1))
+  console.log(`Daten-Detektiv (weiche Regeln): ${neu.length} neue Schlüssel, Bekannt-Liste: ${liste.length} Mängel`)
+  if (liste.length) befunde.push(`Daten-Detektiv: Bekannt-Liste hat ${liste.length} Mängel (${liste.filter((b) => b.art === 'tot').length} tot, ${liste.filter((b) => b.art === 'abgelaufen').length} abgelaufen, ${liste.filter((b) => b.art === 'unvollstaendig').length} unvollständig), z. B. ${liste.slice(0, 3).map((b) => `${b.id} ${b.schluessel} (${b.art})`).join(' | ')} (data/detektiv-bekannt.json: Eintrag streichen oder neu prüfen)`)
   if (neu.length) befunde.push(`Daten-Detektiv: ${neu.length} neue Funde, z. B. ${neu.slice(0, 3).map((n) => `${n.id} ${n.text}`).join(' | ')} (npm run detektiv -- --nur ${[...new Set(neu.map((n) => n.id))].join(',')})`)
 } catch (e) {
   befunde.push(`Daten-Detektiv: Lauf fehlgeschlagen (${String(e.message).split('\n')[0]})`)

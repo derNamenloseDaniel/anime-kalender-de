@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { WEICHE_REGELN, festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt } from './daten-detektiv/wache.ts'
+import { WEICHE_REGELN, bekanntBefunde, festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
 
 const tr = (k) => ({ schluessel: k, text: `Text ${k}` })
 const regeln = [
@@ -13,21 +13,74 @@ const regeln = [
 ]
 assert.ok(WEICHE_REGELN.includes('DD-02') && !WEICHE_REGELN.includes('DD-01'))
 
-const bekannt = { 'DD-02': ['a', 'b'] }
+const e = (grund) => ({ grund, geprueft: '2026-11-01', ablauf: '2027-02-01' })
+const bekannt = { 'DD-02': { a: e('ga'), b: e('gb') } }
 assert.deepEqual(neueFunde(regeln, bekannt), [{ id: 'DD-02', schluessel: 'neu', text: 'Text neu' }], 'nur der unbekannte Schlüssel einer weichen Regel')
-assert.deepEqual(neueFunde(regeln, { 'DD-02': ['a', 'b', 'neu'] }), [], 'alles bekannt: grün')
+assert.deepEqual(neueFunde(regeln, { 'DD-02': { a: e('ga'), b: e('gb'), neu: e('gn') } }), [], 'alles bekannt: grün')
 
-assert.deepEqual(festzuschreiben(regeln, bekannt, false), { 'DD-02': ['a', 'b'] }, 'ohne Aufnahme bleibt es beim Bekannten (sortiert, ohne harte Regel)')
-assert.deepEqual(festzuschreiben(regeln, bekannt, true), { 'DD-02': ['a', 'b', 'neu'] }, 'mit Aufnahme kommt der neue Schlüssel dazu')
-assert.deepEqual(festzuschreiben([{ ...regeln[0], treffer: [] }], bekannt, true), {}, 'Regel ohne Treffer fällt aus der Liste')
+assert.deepEqual(festzuschreiben(regeln, bekannt, null), { 'DD-02': { a: e('ga'), b: e('gb') } }, 'ohne Aufnahme bleibt es beim Bekannten samt Grund und Datum (ohne harte Regel)')
+const neue = { grund: 'gewollt', heute: '2026-12-03', ablauf: '2027-03-03' }
+assert.deepEqual(
+  festzuschreiben(regeln, bekannt, neue),
+  { 'DD-02': { a: e('ga'), b: e('gb'), neu: { grund: 'gewollt', geprueft: '2026-12-03', ablauf: '2027-03-03' } } },
+  'mit Aufnahme bekommt nur der neue Schlüssel Grund und Datum, Bekanntes behält seinen Eintrag',
+)
+assert.deepEqual(festzuschreiben([{ ...regeln[0], treffer: [] }], bekannt, neue), {}, 'Regel ohne Treffer fällt aus der Liste')
+
+// Wächter für die Liste selbst: tote, abgelaufene und unvollständige Schlüssel.
+const heute = '2026-12-03'
+const fall = (ablauf, grund = 'gewollt') => ({ grund, geprueft: '2026-09-01', ablauf })
+const regelnB = [
+  { id: 'DD-02', name: 'a', folge: 'f', geprueft: 3, treffer: [tr('a'), tr('b'), tr('c'), tr('d'), tr('e'), tr('f'), tr('g')] },
+  { id: 'DD-16', name: 'b', folge: 'f', geprueft: 3, treffer: [tr('x'), tr('y')] },
+]
+const liste = {
+  'DD-02': {
+    a: fall('2026-12-03'), // Ablauf heute: noch gültig
+    b: fall('2026-12-02'), // gestern: abgelaufen
+    c: { grund: '', geprueft: '2026-09-01', ablauf: '2027-01-01' }, // ohne Grund
+    d: { grund: 'gewollt', geprueft: '2026-09-01' }, // ohne Ablauf
+    e: { grund: 'gewollt', geprueft: '1.9.2026', ablauf: '2027-01-01' }, // Prüfdatum kein ISO
+    f: { grund: 'gewollt', geprueft: '2026-09-01', ablauf: '2027-1-1' }, // Ablauf kein ISO
+    g: fall('2027-01-01', '   '), // Grund nur Leerzeichen
+    weg: fall('2027-01-01'), // schlägt nicht mehr an
+    wegUndAlt: fall('2026-01-01'), // tot und abgelaufen: nur einmal, als tot
+  },
+  'DD-16': { x: fall('2027-01-01'), tot16: fall('2027-01-01') },
+  'DD-01': { h: fall('2027-01-01') }, // keine weiche Regel: kann nie anschlagen
+  'DD-17': { q: fall('2027-01-01') }, // weiche Regel, aber nicht gelaufen (--nur): nicht beurteilbar
+}
+assert.deepEqual(
+  bekanntBefunde(regelnB, liste, heute),
+  [
+    { art: 'abgelaufen', id: 'DD-02', schluessel: 'b' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'c' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'd' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'e' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'f' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'g' },
+    { art: 'tot', id: 'DD-02', schluessel: 'weg' },
+    { art: 'tot', id: 'DD-02', schluessel: 'wegUndAlt' },
+    { art: 'tot', id: 'DD-16', schluessel: 'tot16' },
+    { art: 'tot', id: 'DD-01', schluessel: 'h' },
+  ],
+  'tot, abgelaufen (Ablauf gestern, nicht heute) und unvollständig je einmal; nicht gelaufene weiche Regel bleibt still',
+)
+assert.deepEqual(bekanntBefunde(regelnB, { 'DD-16': { x: fall('2027-01-01'), y: fall('2026-12-03') } }, heute), [], 'sauber: leer')
+
+assert.deepEqual(
+  wacheAusgabe([regelnB[1]], { 'DD-16': { x: fall('2027-01-01'), y: fall('2026-12-02'), gone: fall('2027-01-01') } }, heute),
+  { neu: [], liste: [{ art: 'abgelaufen', id: 'DD-16', schluessel: 'y' }, { art: 'tot', id: 'DD-16', schluessel: 'gone' }] },
+  'die Wache-Zeile trägt neue Funde (neu) und Listenmängel (liste) unter diesen Namen',
+)
 
 const ordner = mkdtempSync(join(tmpdir(), 'dd-wache-'))
 try {
   const pfad = join(ordner, 'bekannt.json')
   assert.deepEqual(ladeBekannt(pfad), {}, 'fehlende Datei = leer')
-  schreibeBekannt({ 'DD-02': ['x'] }, pfad)
+  schreibeBekannt({ 'DD-02': { x: e('gx') } }, pfad)
   assert.ok(readFileSync(pfad, 'utf8').endsWith('}\n'), 'Datei endet mit Zeilenumbruch')
-  assert.deepEqual(ladeBekannt(pfad), { 'DD-02': ['x'] }, 'Rundlauf')
+  assert.deepEqual(ladeBekannt(pfad), { 'DD-02': { x: e('gx') } }, 'Rundlauf')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

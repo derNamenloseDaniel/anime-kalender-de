@@ -545,6 +545,21 @@
   sources:
     - https://www.crunchyroll.com/de/series/GG5H5XQMD/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world
 
+# Appraisal Aristocrat Staffel 3 bei Prime Video, Crunchyroll-Kanal (03.12.2026): ersetzt die automatische Übernahme aus Anime2You 1050718,
+# die keine Titelseite nannte (Weg ohne Adresse). Adresse: Staffel-3-Seite, in Edge auf amazon.de geladen (Staffel-Auswahl der Serienseite B0DDC9CSSZ);
+# sie zeigt „Mit Crunchyroll ansehen“ und Wiedergabesprachen mit Deutsch. Der Ton bleibt Sache der Handbelege, ein Termin ist kein Tonbeleg.
+- slug: auto-185756-primevideo
+  anilistId: 185756
+  titleDe: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3"
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0HJ82WR5Z
+  kanal: Crunchyroll
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-09-27" }
+  sources:
+    - https://www.anime2you.de/news/1050718/crunchyroll-19-neue-herbst-2026-simulcasts/
+    - https://www.amazon.de/gp/video/detail/B0HJ82WR5Z
+
 # Bass X Machina — Netflix-Katalogstart, alle 6 Folgen am 03.11.2026 (Daniel, 03.11.2026 22:30: alle 6 Folgen geöffnet, deutscher Ton).
 # Westliche Produktion (TMDB 314271, Cartoon-Kennung -314271, Studio Mir); bei AniList nicht geführt. Uhrzeit nicht belegt, deshalb keine.
 - slug: bass-x-machina-netflix

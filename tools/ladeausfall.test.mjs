@@ -22,8 +22,10 @@ async function lauf(buendel) {
   const browser = await chromium.launch({ executablePath: process.env.AK_CHROMIUM || undefined })
   const page = await browser.newPage()
   const zaehler = { seite: 0, buendel: 0 }
-  await page.route('http://ak.test/**', (route) => {
-    const pfad = new URL(route.request().url()).pathname
+  await page.route('**/*', (route) => {
+    const adresse = new URL(route.request().url())
+    if (adresse.host !== 'ak.test') return route.abort() // nie ins echte Netz
+    const pfad = adresse.pathname
     if (pfad === '/') {
       zaehler.seite++
       return route.fulfill({ status: 200, contentType: 'text/html', body: html })

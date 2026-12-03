@@ -73,6 +73,21 @@ await zeige(tip({ text: 'Hinweis' }, h('span', null, 'Text')))
 const text = dom.wurzel.finde((k) => k.localName === 'span' && k.textContent === 'Text')[0]!
 pruefe('Text: erster Tipp zeigt die Blase und wird verhindert', (await tippe(text)) === true)
 
+/* `bleibtOffen` (Beleg-Hinweis am Abzeichen): kein Ablauf nach 3 s, erneutes Antippen schließt; ohne die Option läuft er ab. */
+await zeige(tip({ key: 'dauer', text: 'Hinweis', bleibtOffen: true }, h('span', null, 'Dauer')))
+const dauer = dom.wurzel.finde((k) => k.localName === 'span' && k.textContent === 'Dauer')[0]!
+await tippe(dauer)
+pruefe('bleibtOffen: Antippen zeigt die Blase', blasen() === 1, blasen())
+await uhr.schiebe(5000, (f) => act(async () => f()))
+pruefe('bleibtOffen: nach 5 s noch offen', blasen() === 1, blasen())
+await tippe(dauer)
+pruefe('bleibtOffen: erneutes Antippen schließt', blasen() === 0, blasen())
+await zeige(tip({ key: 'kurz', text: 'Hinweis' }, h('span', null, 'Kurz')))
+const kurz = dom.wurzel.finde((k) => k.localName === 'span' && k.textContent === 'Kurz')[0]!
+await tippe(kurz)
+await uhr.schiebe(5000, (f) => act(async () => f()))
+pruefe('ohne bleibtOffen: Blase schließt nach 3 s (Gegenprobe)', blasen() === 0, blasen())
+
 pruefe('kindIstBedienbar: Knopf, Feld, tabIndex, label mit Feld', [h('button'), h('input'), h('select'), h('textarea'), h('span', { tabIndex: 0 }), h('label', null, h('input'))].every(kindIstBedienbar))
 pruefe('kindIstBedienbar: Text, span, label ohne Feld', ![h('span', null, h('button')), h('label', null, 'x'), 'Text'].some(kindIstBedienbar))
 

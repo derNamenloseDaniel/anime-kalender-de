@@ -559,6 +559,8 @@ interface TooltipProps {
   fuellend?: boolean
   /** Der Auslöser ist kein Tab-Halt (Text, dessen Inhalt ohnehin im DOM steht); Maus und Antippen öffnen die Blase. */
   ohneTabHalt?: boolean
+  /** Antippen öffnet und schließt die Blase (kein Ablauf nach 3 s); Tippen daneben schließt sie. Für längere Texte. */
+  bleibtOffen?: boolean
 }
 
 const STEUERELEMENTE = new Set(['a', 'button', 'input', 'select', 'textarea'])
@@ -630,6 +632,7 @@ export function Tooltip({
   mitSpitze,
   fuellend,
   ohneTabHalt,
+  bleibtOffen,
 }: TooltipProps) {
   const [offen, setOffen] = useState(false)
   const anker = useRef<HTMLSpanElement>(null)
@@ -661,6 +664,7 @@ export function Tooltip({
       /* Auf dem Handy gibt es kein Überfahren: Antippen zeigt die Blase drei Sekunden (19.09.2026). */
       onTouchStart={() => {
         if (!tipp.beimAntippen()) return
+        if (bleibtOffen) return setOffen((o) => !o)
         setOffen(true)
         window.clearTimeout(zuTimer.current)
         zuTimer.current = window.setTimeout(() => setOffen(false), 3000)

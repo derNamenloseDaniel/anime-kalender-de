@@ -115,7 +115,7 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
   if (art === 'omu' || (art === 'offen' && kopfOffen)) return null // Untertitel-Wege zeigt die Seite nie (`wegeOhneNurUntertitel`)
   const text = t(STATUS_TEXT[art])
   /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
-  const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben">{text}</Tooltip> : text
+  const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
   /* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
   return (
     <>

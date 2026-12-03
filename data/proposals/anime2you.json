@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-03T12:02:12.656Z",
+  "scrapedAt": "2026-12-03T13:01:46.755Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "schon in einem Rubrik-Feed gelesen": 7,
+    "schon in einem Rubrik-Feed gelesen": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -19,6 +19,23 @@
         {
           "iso": "2027-01-07",
           "context": "on von »Tsugumi Project« wurde heute verkündet, dass die Serie ab dem 7. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Nur heute: Über 100 Crunchyroll-Produkte bei AKIBA PASS reduziert",
+      "articleUrl": "https://www.anime2you.de/news/1080168/akiba-pass-shop-crunchyroll-rabattaktion/",
+      "publishedAt": "2026-12-03",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-03",
+          "context": "er 100 reduzierte Produkte Zu den Highlights der Rabattaktion, die am 3. Dezember 2026 um 23:59 Uhr endet, zählen verschiedene Ausgaben von"
         }
       ],
       "dub": "unklar",

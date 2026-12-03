@@ -4,7 +4,11 @@
  * der Termin bleibt. Feste Fälle, kein Lesen von public/data.
  */
 import type { Release } from '../shared/types.ts'
-import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
+import { handZeilenFehler, mitHandartikeln, toteHandzeilen, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -66,6 +70,39 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   const fremd = [disc('Anderer Titel', '2026-12-04', [A])]
   verschiebungenAnwenden(fremd, artikel, '2026-12-01', new Map())
   pruefe('anderer Titel: unberührt', fremd[0]!.quellen === undefined, fremd[0]!.quellen)
+  /* Ankündigung nicht im Vorschlagsbestand (Handdatei `disc-verschiebungen-hand.json`): der Tag der Quelle zählt. */
+  const ohneBestand = [disc('Dragon Maid (Steelbook)', '2026-12-04', [])]
+  ohneBestand[0]!.quellen = [{ url: SHOP, name: 'x', gesehenAm: '2026-10-01', sagt: '2026-12-04', veroeffentlichtAm: '2026-09-01' }, { url: TABELLE, name: 'x', gesehenAm: '2026-10-01', sagt: '2026-12-04' }]
+  verschiebungenAnwenden(ohneBestand, artikel, '2026-12-01', new Map())
+  pruefe('Ankündigung ohne Vorschlag: überholt über ihren eigenen Tag', stand(ohneBestand[0]!, SHOP)?.stand === 'ueberholt' && stand(ohneBestand[0]!, SHOP)?.sagt === '2026-11-06', stand(ohneBestand[0]!, SHOP))
+  /* Kette zieht weiter (zweite Verschiebung): die Ankündigung davor sagt den alten Tag der Kette, nicht den angezeigten. */
+  const weiter = [disc('Dragon Maid (Steelbook)', '2026-12-04', [A, TABELLE])]
+  const kette = [...artikel, { articleUrl: 'https://www.anime2you.de/news/900004/', publishedAt: '2026-10-16', verschiebungen: [{ titel: 'Dragon Maid (Steelbook)', alt: '2026-12-04', neu: '2027-02-05' }] }]
+  verschiebungenAnwenden(weiter, kette, '2026-12-01', new Map())
+  pruefe('Kette zieht weiter: Termin 05.02.2027', weiter[0]!.schedule.firstEpisodeDate === '2027-02-05', weiter[0]!.schedule.firstEpisodeDate)
+  pruefe('Kette zieht weiter: alte Ankündigung sagt 06.11., Grund nennt 05.02.', stand(weiter[0]!, A)?.sagt === '2026-11-06' && stand(weiter[0]!, A)?.grund === 'Termin verschoben auf: 2027-02-05', stand(weiter[0]!, A))
+}
+
+/* Handdatei: Zusammenführen (Bestand gewinnt) und Verdrahtung gegen die echte Datei. */
+{
+  const zeile = { titel: 'Dragon Maid (Steelbook)', alt: '2026-11-06', neu: '2026-12-04' }
+  const hand = [{ articleUrl: TABELLE, publishedAt: '2026-09-22', verschiebungen: [zeile, { titel: 'Nur Hand', alt: '2026-10-02', neu: '2026-11-06' }] }]
+  const zusammen = mitHandartikeln(artikel, hand)
+  const glieder = zusammen.flatMap((a) => (a.verschiebungen ?? []).filter((v) => discSchluessel(v.titel) === 'dragon maid' && a.articleUrl === TABELLE))
+  pruefe('Hand und Bestand mit gleicher Zeile: Kettenglied nur einmal', glieder.length === 1, glieder.length)
+  pruefe('Handzeile, die der Bestand nicht trägt, bleibt', zusammen.some((a) => (a.verschiebungen ?? []).some((v) => v.titel === 'Nur Hand')))
+  const tot = toteHandzeilen(hand, [{ name: 'Dragon Maid (Steelbook)', releaseType: 'disc' }, { name: 'Nur Hand', releaseType: 'tv' }])
+  pruefe('tote Handzeile gemeldet (Release fehlt oder ist keine Disc), lebende nicht', tot.length === 1 && tot[0] === 'Nur Hand', tot)
+  const echt = verschiebungsArtikelVonHand()
+  pruefe('echte Handdatei am Standardpfad lädt (Pfad und Feld stimmen, wie der Bau sie liest)', echt.length > 0 && echt.every((a) => a.articleUrl && a.publishedAt && a.verschiebungen?.length), echt.length)
+  const fehlerHand = handZeilenFehler([{ name: 'Dragon Maid (Steelbook)', releaseType: 'disc' }], hand)
+  pruefe('Wächter: tote Handzeile ist ein Fehler im Ergebnis', fehlerHand.length === 1 && fehlerHand[0]!.includes('Nur Hand'), fehlerHand)
+  pruefe('Wächter: ohne Disc-Release im Ergebnis nichts zu prüfen', handZeilenFehler([{ name: 'x', releaseType: 'tv' }], hand).length === 0)
+  let wirft = false
+  const kaputt = join(mkdtempSync(join(tmpdir(), 'dv-hand-')), 'x.json')
+  writeFileSync(kaputt, '{"artikle":[]}')
+  try { verschiebungsArtikelVonHand(kaputt) } catch { wirft = true }
+  pruefe('Datei mit falschem Feldnamen fällt laut auf, nicht still', wirft)
 }
 
 if (fehler) {

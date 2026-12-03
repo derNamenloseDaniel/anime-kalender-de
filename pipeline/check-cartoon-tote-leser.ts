@@ -14,6 +14,7 @@ import { join, relative } from 'node:path'
 export const ROH_ERLAUBT: Record<string, string> = {
   'pipeline/bau/nebendateien.ts': 'Schreiber (`schreibeCartoons`); `hatAufnahmeBeleg` schließt tmdbTot ohne ADN dort selbst aus',
   'pipeline/fetch-cartoons.ts': 'Holer und Schreiber der Rohdatei',
+  'pipeline/bau/cartoon-zu-anime.ts': 'liest ungefiltert, um Umzüge mit totem Cartoon zu zählen und zu warnen (`umzuegeMitTotemCartoon`); filtert die Anbieter danach selbst mit `ohneTote`',
   'pipeline/fetch-cartoon-reihen.ts':
     'holt und führt Reihendaten für alle TMDB-Kennungen der Rohdatei; ein Filter würde die Reihen toter Kennungen löschen, die bei zurückgenommenem tmdbTot sofort wieder gebraucht werden; ausgeliefert wird nur über `public/data/cartoons.json` (`bau/cartoon-reihen.ts`)',
   'pipeline/check-tmdb-ablauf-bestand.ts': 'prüft `geholtAm` der Rohdatei, auch toter Einträge',

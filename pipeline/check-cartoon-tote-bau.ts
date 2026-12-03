@@ -82,17 +82,29 @@ try {
     '-666': eintrag(666, 'TotMitAdn', { tmdbTot: '2026-11-11', adnId: 9 }),
   }))
   const alt = console.log
+  const altWarn = console.warn
+  const warnungen: string[] = []
   console.log = () => undefined
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   try {
     ordneCartoonsZuAnime()
   } finally {
     console.log = alt
+    console.warn = altWarn
   }
+  pruefe('Zwilling: der Umzug mit totem Cartoon (-555→101) wird im Lauf gewarnt, die lebenden und ADN-belegten nicht', warnungen.some((w) => w.includes('-555→101')) && !warnungen.some((w) => w.includes('-444→100') || w.includes('-666→102')), warnungen)
   const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'titles.json'), 'utf8')) as { id: number; streams: unknown[] }[]
   const anbieter = (id: number) => titel.find((t) => t.id === id)?.streams.length
   pruefe('Zwilling: Anbieter des lebenden Cartoons kommen an (Kontrolle)', anbieter(100) === 1, titel)
   pruefe('Zwilling: Anbieter eines tmdbTot-Cartoons ohne ADN kommen nicht an', anbieter(101) === 0, titel)
   pruefe('Zwilling: tmdbTot mit ADN-Kennung bleibt Quelle der Anbieter', anbieter(102) === 1, titel)
+
+  /* Ein Umzug mit totem Cartoon (Gundam SEED Destiny -339346 → 94, tmdbTot 03.12.2026) verliert die Anbieter nicht mehr stumm. */
+  const { umzuegeMitTotemCartoon } = await import('./bau/cartoon-zu-anime.ts')
+  const gundam = (extra: Record<string, unknown>) => ({ '-339346': eintrag(339346, 'Kidou Senshi Gundam Seed Destiny', { anbieterDe: ['Crunchyroll'], ...extra }) }) as never
+  const paar: [number, number][] = [[-339346, 94]]
+  pruefe('Umzug mit totem Cartoon: als Ausfall gezählt', umzuegeMitTotemCartoon(paar, gundam({ tmdbTot: '2026-12-03' })).length === 1)
+  pruefe('Umzug mit lebendem oder ADN-belegtem Cartoon: kein Ausfall', umzuegeMitTotemCartoon(paar, gundam({})).length === 0 && umzuegeMitTotemCartoon(paar, gundam({ tmdbTot: '2026-12-03', adnId: 9 })).length === 0)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

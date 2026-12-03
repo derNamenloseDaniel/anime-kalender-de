@@ -8,9 +8,11 @@ const path = require('node:path')
 // Daniel 13.11.2026: „lokal max 2“, „ohne zeit bereich“, mehr nur als Cloud-Sitzung, „nur wenn sinnvoll parallel“
 // (Last auf seinem PC; Arbeitszeit-Probe mit 5 und Ruhemodus damit aufgehoben).
 const GRENZE = 2
+const GRENZE_CLOUD = 5 // Cloud-Sitzung: keine Last auf Daniels Rechner (Nacht-Orchester blieb sonst bei 1–2 Bauern)
 const FRISCH_MS = 60 * 60 * 1000
 const AUSGENOMMEN = new Set(['pruefer'])
-const grenze = () => GRENZE
+const istCloud = () => process.env.CLAUDE_CODE_REMOTE === 'true'
+const grenze = () => (istCloud() ? GRENZE_CLOUD : GRENZE)
 
 function letzteZeile(datei) {
   const groesse = fs.statSync(datei).size
@@ -159,7 +161,9 @@ function pruefe(input, jetzt = Date.now()) {
   const g = grenze()
   if (reserviere(ordner, gezaehlt.length, jetzt)) return null
   const namen = gezaehlt.map((a) => a.beschreibung)
-  return `Agenten-Grenze: ${g} von ${g} lokal laufen oder starten schon (${namen.concat('gerade gestartete').join(' · ')}). Erst starten, wenn einer fertig ist, oder als Cloud-Sitzung (bis 5 insgesamt, nur wenn sinnvoll parallel); Prüfer (pruefer) zählen nicht. Daniel 13.11.2026, Hook .claude/hooks/agenten-grenze.js.`
+  const ort = istCloud() ? 'in der Cloud' : 'lokal'
+  const ausweg = istCloud() ? 'Erst starten, wenn einer fertig ist' : 'Erst starten, wenn einer fertig ist, oder als Cloud-Sitzung (bis 5 insgesamt, nur wenn sinnvoll parallel)'
+  return `Agenten-Grenze: ${g} von ${g} ${ort} laufen oder starten schon (${namen.concat('gerade gestartete').join(' · ')}). ${ausweg}; Prüfer (pruefer) zählen nicht. Daniel 13.11.2026, Hook .claude/hooks/agenten-grenze.js.`
 }
 
 module.exports = { laufendeAgenten, pruefe, GRENZE, grenze }

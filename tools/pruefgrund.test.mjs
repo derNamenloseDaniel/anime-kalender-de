@@ -59,6 +59,16 @@ try {
   const selbsttestAlle = ['  ✖ Kennung doppelt unter den Einstiegen', '  ✓ Bau bricht ab', 'check:logic: 1 von 195 Prüfungen rot:', '  - pipeline/check-sonderfolgen.ts', ''].join('\n')
   assert.equal(grund(selbsttestAlle), 'check:logic: 1 von 195 Prüfungen rot: - pipeline/check-sonderfolgen.ts', '--alle: ebenfalls ohne Selbsttest-✖')
 
+  // Lauf 47102809367 (PR 5767): tests-alle meldet „ist rot." (Punkt); ein grüner Selbsttest mit ✖ mitten in der ✓-Zeile darf nicht zum Grund werden.
+  const testsRot = ['✓ Probebau rot: die ✖-Zeile nennt den Grund', 'AssertionError [ERR_ASSERTION]: erwartet X', 'tests-alle: tools/bestand-verstoss-zeile.test.mjs ist rot.', 'npm error exit 1', '']
+  const erwartet = 'tests-alle: tools/bestand-verstoss-zeile.test.mjs ist rot.'
+  assert.equal(grund(testsRot.join('\n')), erwartet, 'roh: „ist rot." wird erkannt')
+  // `gh run view --log-failed`: Präfix „<Job>\t<Schritt>\t<Zeitstempel> " vor jeder Zeile.
+  const mitGh = (zeilen) => zeilen.map((t) => `Prüfkette / tests\tTests alle\t2026-12-03T10:11:12.1234567Z ${t}`).join('\n')
+  assert.equal(grund(mitGh(testsRot)), erwartet, 'gh-Form: Präfix abgeschnitten')
+  assert.match(grund(mitGh(selbsttest.split('\n'))), /^check:logic: pipeline\/check-sonderfolgen\.ts ist rot \(/, 'gh-Form: check:logic')
+  assert.equal(grund(mitGh(['✓ Probebau rot: die ✖-Zeile x', 'a', 'b', 'c'])), 'a b c', 'kein ✖ aus ✓-Zeile: ohne Marke die letzten drei Zeilen')
+
   const ohneMarke = ['a', 'b', 'c', '', 'd', 'e'].join('\n')
   assert.equal(grund(ohneMarke), 'c d e', 'ohne bekannte Marke die letzten drei nichtleeren Zeilen')
 

@@ -1,0 +1,19 @@
+{
+  "artikel": [
+    {
+      "articleUrl": "https://www.anime2you.de/news/1052846/animoon-crunchyroll-ksm-25-verschiebungen/",
+      "publishedAt": "2026-09-22",
+      "verschiebungen": [
+        { "titel": "Afro Samurai + Afro Samurai Resurrection", "alt": "2026-12-18", "neu": "2027-03-05" },
+        { "titel": "Miss Kobayashi’s Dragon Maid – Staffel 1", "alt": "2026-11-06", "neu": "2026-12-04" }
+      ]
+    },
+    {
+      "articleUrl": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
+      "publishedAt": "2026-10-16",
+      "verschiebungen": [
+        { "titel": "Afro Samurai + Afro Samurai Resurrection", "alt": "2027-03-05", "neu": "2027-05-07" }
+      ]
+    }
+  ]
+}

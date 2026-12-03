@@ -23,6 +23,11 @@ export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial
   return cartoon.streams.filter((s) => !hat.has(s.platform) && !wegVerneint(handNein, anime.id, s.platform, s.url)).map((s) => ({ platform: s.platform, url: s.url, herkunft: 'tmdb' as const, zugang: 'unbekannt' as const }))
 }
 
+/** Umzüge, deren Cartoon tot ist (`tmdbTot`, kein ADN): `ohneTote` hält seine Anbieter vom Anime-Titel fern, der Umzug selbst bleibt. */
+export function umzuegeMitTotemCartoon(umzug: [number, number][], roh: Record<string, CartoonEintrag>): [number, number][] {
+  return umzug.filter(([c]) => roh[String(c)] && !ohneTote({ k: roh[String(c)]! }).k)
+}
+
 /** Schreibt die Anbieter in die Titel-Dateien von `ausgabe` (nur die Prüfung nimmt einen anderen Ordner als `OUT`). */
 export function uebernehmeAnbieter(umzug: [number, number][], cartoons: Map<number, Title>, ausgabe = OUT): number {
   const handNein = neinHandbelege(loadDubChecks())
@@ -69,7 +74,10 @@ export function ordneCartoonsZuAnime(): void {
   const umzug = [...bisher, ...zwillinge.filter((z) => !bekannt.has(z.cartoonId)).map((z) => [z.cartoonId, z.zwilling] as [number, number])]
   if (umzug.length !== bisher.length) writeJson(UMZUG_DATEI, umzug)
   /* Die Anbieter kommen aus dem Cartoon (mit JustWatch-Adresse); ist er schon aus `cartoons.json`, aus dem rohen TMDB-Eintrag. */
-  const roh = ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))
+  const rohAlle = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
+  const tot = umzuegeMitTotemCartoon(umzug, rohAlle)
+  if (tot.length) warn(`Umzug: Cartoon mit toter TMDB-Kennung, seine Anbieter kommen nicht an den Anime-Titel: ${tot.map(([c, a]) => `${c}→${a}`).join(', ')}`)
+  const roh = ohneTote(rohAlle)
   const quellen = new Map<number, Title>(Object.values(roh).map((e) => [e.id, alsTitel(e)]))
   for (const c of cartoons) quellen.set(c.id, c)
   const mitAnbieter = uebernehmeAnbieter(umzug, quellen)

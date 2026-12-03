@@ -123,11 +123,12 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
   const ziel = kette.at(-1)!.neu
   const ohneStrich = (u: string): string => u.replace(/\/$/, '')
   const am = veroeffentlichungstage(artikel)
-  const alt = (u: string): boolean => (am.get(ohneStrich(u)) ?? '9999') < erster.am
   const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))
-  if (!bisher.some((q) => alt(q.url))) return undefined
+  // Fehlt der Artikel im Vorschlagsbestand, gilt der Tag, den die Quelle selbst trägt.
+  const alt = (q: Quelle): boolean => (am.get(ohneStrich(q.url)) ?? q.veroeffentlichtAm ?? '9999') < erster.am
+  if (!bisher.some(alt)) return undefined
   const grund = `Termin verschoben auf: ${ziel}`
-  return bisher.map((q) => (alt(q.url) ? { ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
+  return bisher.map((q) => (alt(q) ?{ ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
 }
 
 /**
@@ -158,7 +159,9 @@ export function verschiebungenAnwenden(
     if (!kette.some((g) => g.alt === von || g.neu === von)) return
     const sources = [...new Set([...r.sources, ...kette.map((g) => g.url)])]
     const buyUrl = discIndex ? buyUrlNachVerschiebung(r.buyUrl, r.titleId, nach, discIndex) : r.buyUrl
-    releases[i] = { ...r, ...(buyUrl ? { buyUrl } : {}), schedule: { ...r.schedule, firstEpisodeDate: nach }, year: Number(nach.slice(0, 4)), sources, quellen: belege(r, kette, heute) }
+    // Ankündigungen vor der Kette nannten den alten Tag der Kette, nicht den bisher angezeigten.
+    const vorKette = alteAnkuendigungen(r, kette, artikel, heute)
+    releases[i] = { ...r, ...(buyUrl ? { buyUrl } : {}), schedule: { ...r.schedule, firstEpisodeDate: nach }, year: Number(nach.slice(0, 4)), sources, quellen: belege(vorKette ? { ...r, quellen: vorKette } : r, kette, heute) }
     geaendert.push({ name: r.name, von, nach })
   })
   return geaendert

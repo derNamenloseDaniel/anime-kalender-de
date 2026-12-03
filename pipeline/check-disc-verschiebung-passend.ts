@@ -66,6 +66,17 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   const fremd = [disc('Anderer Titel', '2026-12-04', [A])]
   verschiebungenAnwenden(fremd, artikel, '2026-12-01', new Map())
   pruefe('anderer Titel: unberührt', fremd[0]!.quellen === undefined, fremd[0]!.quellen)
+  /* Ankündigung nicht im Vorschlagsbestand (Handdatei `disc-verschiebungen-hand.json`): der Tag der Quelle zählt. */
+  const ohneBestand = [disc('Dragon Maid (Steelbook)', '2026-12-04', [])]
+  ohneBestand[0]!.quellen = [{ url: SHOP, name: 'x', gesehenAm: '2026-10-01', sagt: '2026-12-04', veroeffentlichtAm: '2026-09-01' }, { url: TABELLE, name: 'x', gesehenAm: '2026-10-01', sagt: '2026-12-04' }]
+  verschiebungenAnwenden(ohneBestand, artikel, '2026-12-01', new Map())
+  pruefe('Ankündigung ohne Vorschlag: überholt über ihren eigenen Tag', stand(ohneBestand[0]!, SHOP)?.stand === 'ueberholt' && stand(ohneBestand[0]!, SHOP)?.sagt === '2026-11-06', stand(ohneBestand[0]!, SHOP))
+  /* Kette zieht weiter (zweite Verschiebung): die Ankündigung davor sagt den alten Tag der Kette, nicht den angezeigten. */
+  const weiter = [disc('Dragon Maid (Steelbook)', '2026-12-04', [A, TABELLE])]
+  const kette = [...artikel, { articleUrl: 'https://www.anime2you.de/news/900004/', publishedAt: '2026-10-16', verschiebungen: [{ titel: 'Dragon Maid (Steelbook)', alt: '2026-12-04', neu: '2027-02-05' }] }]
+  verschiebungenAnwenden(weiter, kette, '2026-12-01', new Map())
+  pruefe('Kette zieht weiter: Termin 05.02.2027', weiter[0]!.schedule.firstEpisodeDate === '2027-02-05', weiter[0]!.schedule.firstEpisodeDate)
+  pruefe('Kette zieht weiter: alte Ankündigung sagt 06.11., Grund nennt 05.02.', stand(weiter[0]!, A)?.sagt === '2026-11-06' && stand(weiter[0]!, A)?.grund === 'Termin verschoben auf: 2027-02-05', stand(weiter[0]!, A))
 }
 
 if (fehler) {

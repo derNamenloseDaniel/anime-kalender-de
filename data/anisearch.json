@@ -426274,7 +426274,7 @@
         "Haikyuu!! Jump Special Anime Festa 2015"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:44.466Z"
+    "fetchedAt": "2026-12-03T06:08:47.097Z"
   },
   "21349": {
     "anisearchId": 10741,
@@ -458164,7 +458164,7 @@
         "The Dragon Dentist (2017)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:33.497Z"
+    "fetchedAt": "2026-12-03T06:04:40.421Z"
   },
   "97589": {
     "anisearchId": 11730,
@@ -459602,7 +459602,7 @@
         "Pocket Monsters Generations"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:05.676Z"
+    "fetchedAt": "2026-12-03T06:04:13.124Z"
   },
   "97636": {
     "anisearchId": 11758,
@@ -464174,7 +464174,7 @@
         "BBB&B"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:51.770Z"
+    "fetchedAt": "2026-12-03T06:03:59.496Z"
   },
   "97887": {
     "anisearchId": 12123,
@@ -464310,7 +464310,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:44.810Z"
+    "fetchedAt": "2026-12-03T06:03:52.698Z"
   },
   "97889": {
     "anisearchId": 11789,
@@ -464910,7 +464910,7 @@
         "Soll man es sich von unten oder von der Seite ansehen?"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:58.716Z"
+    "fetchedAt": "2026-12-03T06:04:06.308Z"
   },
   "97909": {
     "anisearchId": 12082,
@@ -465362,7 +465362,7 @@
         "Kabaneri of the Iron Fortress: Unato Decisive Battle"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:26.548Z"
+    "fetchedAt": "2026-12-03T06:04:33.576Z"
   },
   "97919": {
     "anisearchId": 12143,
@@ -465584,12 +465584,12 @@
     "descriptionDe": "Der 58-jährige Ichirou Inuyashiki hat einfach kein Glück in seinem Leben. Obwohl er sich noch nicht als alter Mann fühlen möchte, macht sein Rücken ihm enorme Probleme und er vermittelt auch wahrlich keinen gesunden Eindruck bei den Menschen um sich herum. Sein Hund bleibt ihm treu, doch seine Familie scheint ihn bereits aufgegeben zu haben, sogar noch bevor bei ihm Magenkrebs im Endstadium diagnostiziert wird. Aber als es bereits so wirkt, als ob es eigentlich gar nicht mehr schlimmer werden könnte, schlägt ein gleißend helles Licht auf die Erde ein und trifft den alten Mann.\n\nMan würde meinen, er sei vom Blitz getroffen worden und gestorben, doch bald darauf wacht er unversehrt in einem viel jüngeren und stärkeren Körper wieder auf. Ihn wundert nicht nur, dass er damit den Krebs besiegt hat, sondern auch, dass er dadurch in den Besitz von Superkräften gekommen ist, mit denen er sogleich versucht, anderen Menschen zu helfen. Durch seine neuen Fähigkeiten kann er nun ein Held sein, der des Respektes wert ist, den er zuvor nie bekommen hat. Doch bei seiner Verwandlung hat er auch noch andere seltsame Gestalten erblickt, die vermutlich ähnliche Kräfte besitzen wie er. Werden diese sich ebenso für das Gute einsetzen? \n\nQuelle: www.anisearch.de/anime/12108",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHZ9C4Z8?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/inuyashiki-last-hero"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHZ9C4Z8?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -465690,7 +465690,7 @@
         "Inuyashiki l’Ultimo Eroe"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:19.609Z"
+    "fetchedAt": "2026-12-03T06:04:26.759Z"
   },
   "97932": {
     "anisearchId": 11870,
@@ -466141,7 +466141,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:40.461Z"
+    "fetchedAt": "2026-12-03T06:04:47.245Z"
   },
   "97939": {
     "anisearchId": 12106,
@@ -467325,6 +467325,10 @@
           "url": "https://www.selecta-vision.com/catalogos/mary-y-la-flor-de-la-bruja/"
         },
         {
+          "name": "Diaphana",
+          "url": "https://diaphana.fr/film/mary-et-la-fleur-de-la-sorciere/"
+        },
+        {
           "name": "Luckyred",
           "url": "https://www.luckyred.it/movie/mary/"
         }
@@ -467333,7 +467337,7 @@
         "The Little Broomstick"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:12.623Z"
+    "fetchedAt": "2026-12-03T06:04:19.929Z"
   },
   "97983": {
     "anisearchId": 12132,
@@ -467663,7 +467667,8 @@
             "Sentai",
             "Wakanim Nordic",
             "MVM Entertainment Ltd.",
-            "Madman Entertainment"
+            "Madman Entertainment",
+            "Muse Communication Co.,Ltd."
           ]
         },
         {
@@ -467739,10 +467744,14 @@
         {
           "name": "Miabyss",
           "url": "https://miabyss.com/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/made-in-abyss/"
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:54.863Z"
+    "fetchedAt": "2026-12-03T06:05:00.886Z"
   },
   "97988": {
     "anisearchId": 12148,
@@ -468087,7 +468096,7 @@
         "KonoSuba: God’s Blessing on This Wonderful World! 2 OAD"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:01.808Z"
+    "fetchedAt": "2026-12-03T06:05:07.716Z"
   },
   "98004": {
     "anisearchId": 11628,
@@ -468257,7 +468266,7 @@
         "Sweep over the Dance Hall"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:08.741Z"
+    "fetchedAt": "2026-12-03T06:05:14.537Z"
   },
   "98031": {
     "anisearchId": 12135,
@@ -468623,7 +468632,7 @@
         "F/A"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:15.691Z"
+    "fetchedAt": "2026-12-03T06:05:21.354Z"
   },
   "98045": {
     "anisearchId": 11397,
@@ -470406,7 +470415,7 @@
         "The Moon Is Beautiful"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:36.504Z"
+    "fetchedAt": "2026-12-03T06:05:41.800Z"
   },
   "98205": {
     "anisearchId": 12250,
@@ -470791,16 +470800,16 @@
         "url": "https://www.amazon.de/dp/B0GJQ3WS4H?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJV2Q5L2?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-21-der-purpurrote-liebesbrief-unbekannt-812236?ssid=402669"
       },
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/detektiv-conan-21-film-der-purpurrote-liebesbrief-mo44743717"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJV2Q5L2?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -470881,6 +470890,10 @@
         {
           "name": "Tms E",
           "url": "https://www.tms-e.co.jp/alltitles/conan/087321.html"
+        },
+        {
+          "name": "Alfapictures",
+          "url": "https://alfapictures.com/sp/amy_movie/detective-conan-la-carta-de-amor-carmesi-fecha-de-lanzamiento-por-determinar/"
         }
       ],
       "synonyms": [
@@ -470891,7 +470904,7 @@
         "Detektiv Conan Film 21: The Crimson Love Letter"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:37.864Z"
+    "fetchedAt": "2026-12-03T06:03:45.724Z"
   },
   "98223": {
     "anisearchId": 10403,
@@ -471829,7 +471842,7 @@
         "Beyblade Burst Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:43.444Z"
+    "fetchedAt": "2026-12-03T06:05:48.622Z"
   },
   "98290": {
     "anisearchId": 12236,
@@ -472226,7 +472239,7 @@
         "Pokémon Movie 20"
       ]
     },
-    "fetchedAt": "2026-11-03T04:01:53.366Z"
+    "fetchedAt": "2026-12-03T06:01:22.354Z"
   },
   "98310": {
     "anisearchId": 12226,
@@ -472444,7 +472457,7 @@
         "Kakegurui: Spiele ohne Grenzen"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:50.375Z"
+    "fetchedAt": "2026-12-03T06:05:55.435Z"
   },
   "98319": {
     "anisearchId": 12384,
@@ -472976,16 +472989,16 @@
     "descriptionDe": "Die Bewaffneten Detektive haben Atsushi und Kyouka als Neuzugänge in ihre Reihen aufgenommen. Es sind friedliche Tage, bis sich zunehmend mehr seltsame Vorfälle ereignen: Mehrere hundert Menschen mit übernatürlichen Fähigkeiten werden tot aufgefunden. Nach außen hin sieht alles nach Selbstmord aus, scheinbar haben sich die Opfer mit ihren eigenen Fähigkeiten das Leben genommen, doch an jedem Tatort befindet sich ein mysteriöser Nebel. Daher machen sich die Detektive im Auftrag von Ango Sakaguchi daran, den Geschehnissen auf den Grund zu gehen.\n\nSie sollen den Verdächtigen Tatsuhiko Shibusawa, der möglicherweise mit den Ereignissen in Verbindung steht und auch als der »Collector« bekannt ist, ausfindig machen. Er soll sich in Yokohama aufhalten, wo in letzter Zeit auch der als »Dämon« bezeichnete Fjodor Dostoyevsky aus dem Nichts erscheint und wieder verschwindet und die Stadt in einen Albtraum verwandelt. Und dann verschwindet plötzlich auch noch Dazai! Atsushi und Kyouko machen sich deswegen auf den Weg zu Tatsuhikos Festung und erleben dort ein überraschendes Wiedersehen mit Akutagawa von der Hafenmafia, der Atsushi die unglaubliche Wahrheit enthüllt. \n\nQuelle: www.anisearch.de/anime/12234",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJKVFXBF?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "http://www.crunchyroll.com/bungo-stray-dogs/bungo-stray-dogs-dead-apple-dead-apple-777041?ssid=332895"
       },
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/bungo-stray-dogs-dead-apple-mo40419167"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJKVFXBF?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -473083,7 +473096,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:57.328Z"
+    "fetchedAt": "2026-12-03T06:06:02.614Z"
   },
   "98385": {
     "anisearchId": 12256,
@@ -473610,7 +473623,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0B6HFSLZD?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/gp/video/detail/0NVQIFRLI101F9AF4252VDG8ZL?ref_=atv_dl_rdr"
       }
     ],
     "info": {
@@ -473715,7 +473728,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:04.270Z"
+    "fetchedAt": "2026-12-03T06:06:09.909Z"
   },
   "98438": {
     "anisearchId": 12301,
@@ -474108,7 +474121,7 @@
         "The War of 12"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:11.227Z"
+    "fetchedAt": "2026-12-03T06:06:16.739Z"
   },
   "98444": {
     "anisearchId": 12192,
@@ -474227,10 +474240,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0CGZZLM46?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "http://www.crunchyroll.com/kinos-journey-the-beautiful-world-the-animated-series/episode-1-a-country-where-people-can-kill-others-749557?ssid=280919"
       }
     ],
     "info": {
@@ -474332,7 +474341,7 @@
         "KnT"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:18.158Z"
+    "fetchedAt": "2026-12-03T06:06:23.552Z"
   },
   "98449": {
     "anisearchId": 12156,
@@ -474440,7 +474449,7 @@
         "Whale Calves Sing on the Sand"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:22.619Z"
+    "fetchedAt": "2026-12-03T06:05:28.165Z"
   },
   "98450": {
     "anisearchId": 5018,
@@ -474618,7 +474627,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:25.104Z"
+    "fetchedAt": "2026-12-03T06:06:30.373Z"
   },
   "98465": {
     "anisearchId": 12319,
@@ -478989,12 +478998,12 @@
     "descriptionDe": "Gerade eben hat sich Yuzuki noch mit einer Freundin in einem Café getroffen, als plötzlich die Welt rund um sie herum ergraut und sie das Bewusstsein verliert. Wieder aufgewacht, findet sie sich neben einem Schlachtgetümmel aus der Sengoku-Ära wieder. Schnell wird ihr allerdings klar, dass die seltsame Welt nicht die ist, die sie aus Geschichtsbüchern kennt, sondern hat es sie nach Shinga verschlagen – eine Welt, in der Werwölfe, Vampire und andere seltsame Kreaturen gegeneinander kämpfen, um das Land unter ihrer Herrschaft zu vereinen. Als Yuzuki dann vom angesehenen Kriegsherrn Hideyoshi Toyotomi aufgelesen wird, wird sie zusätzlich auch noch in das Kriegsgeschehen hineingezogen. \n\nQuelle: www.anisearch.de/anime/12345",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGNLKTS3?tag=anisearch.de-21"
-      },
-      {
         "provider": "primevideo-channel-aniverse-de",
         "url": "https://www.amazon.de/dp/B0FV2DT45Q?tag=anisearch.de-21"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGNLKTS3?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -479103,7 +479112,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:38.961Z"
+    "fetchedAt": "2026-12-03T06:06:44.148Z"
   },
   "98604": {
     "anisearchId": 11772,
@@ -479841,7 +479850,7 @@
         "Relife: Concluding Story"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:06.767Z"
+    "fetchedAt": "2026-12-03T06:07:11.407Z"
   },
   "98638": {
     "anisearchId": 12733,
@@ -480585,7 +480594,7 @@
         "Kingdom of Gems"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:13.718Z"
+    "fetchedAt": "2026-12-03T06:07:18.308Z"
   },
   "98715": {
     "anisearchId": 12460,
@@ -481225,7 +481234,7 @@
         "Chunibyo & Other Delusions! The Movie: Take on Me"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:20.687Z"
+    "fetchedAt": "2026-12-03T06:07:25.139Z"
   },
   "98763": {
     "anisearchId": 10577,
@@ -481496,15 +481505,31 @@
       "adaptedFrom": "Andere",
       "websites": [
         {
+          "name": "X",
+          "url": "https://x.com/poupellemovie"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/poupelleofchimneytown/"
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/poupellemovie/"
+        },
+        {
           "name": "Poupelle",
           "url": "https://poupelle.com/"
+        },
+        {
+          "name": "Elevenarts",
+          "url": "https://www.elevenarts.net/titles/poupelle-of-chimney-town"
         }
       ],
       "synonyms": [
         "Eiga Entotsu-chou no Poupelle"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:27.629Z"
+    "fetchedAt": "2026-12-03T06:07:31.949Z"
   },
   "98778": {
     "anisearchId": 12480,
@@ -481602,7 +481627,7 @@
         "91 Days: Day 13 - Untiefen der Zeit / Alle gestrigen Tage / Morgen und wieder morgen"
       ]
     },
-    "fetchedAt": "2026-11-03T04:05:29.571Z"
+    "fetchedAt": "2026-12-03T06:05:34.961Z"
   },
   "98779": {
     "anisearchId": 12494,
@@ -482039,7 +482064,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:34.575Z"
+    "fetchedAt": "2026-12-03T06:07:38.755Z"
   },
   "98833": {
     "anisearchId": 12260,
@@ -482362,7 +482387,7 @@
         "Armed Girl’s Machiavellism OAD"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:45.901Z"
+    "fetchedAt": "2026-12-03T06:06:50.971Z"
   },
   "98860": {
     "anisearchId": 11632,
@@ -482688,7 +482713,7 @@
         "Encouragement of Climb: Staffel 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:41.843Z"
+    "fetchedAt": "2026-12-03T06:07:45.560Z"
   },
   "98868": {
     "anisearchId": 12520,
@@ -483103,7 +483128,7 @@
         "Hajimete no Gal OAD"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:32.026Z"
+    "fetchedAt": "2026-12-03T06:06:37.195Z"
   },
   "98891": {
     "anisearchId": 12355,
@@ -484764,7 +484789,7 @@
         "Pluto: Urasawa x Tezuka"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:09.670Z"
+    "fetchedAt": "2026-12-03T06:08:12.860Z"
   },
   "99111": {
     "anisearchId": 9605,
@@ -484943,12 +484968,12 @@
     "descriptionDe": "Die nunmehr dritte Staffel der »Attack on Titan«-Anime-Adaption setzt nahtlos an die Geschehnisse ihrer Vorgängerstaffel an: Eren und seine Kameraden der 104. Trainingseinheit sind nun Teil des neu gegründeten Levi-Squads, dessen Aufgabe es ist, Eren und Historia zu beschützen.\n\nDoch Eren mit seiner neuen Titanen-Verhärtungstechnik und Historia mit all ihrem Wissen und ihrer Abstammung sind nicht nur für den Aufklärungstrupp rund um Erwin und Levi von großer Bedeutung, sondern auch andere Mächte sind daran interessiert, die beiden in ihre Finger zu bekommen – wenn auch zu gänzlich anderen Zwecken als Erwin!\n\nDies bestätigt sich auch durch den brutalen Foltertod des Priesters, den Hanji an einen vermeintlich sicheren Ort brachte. Der Verdacht liegt nahe, dass die Militärpolizei ihre Finger im Spiel hat und ihr neuer (menschlicher) Gegner lässt auch nicht lang auf sich warten. Ein heißes Gefecht entbrennt zwischen Levi und einem alten Bekannten, an den er sich aus seiner Jugend nur zu gut erinnert … \n\nQuelle: www.anisearch.de/anime/12550",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHN2GW12?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/GR751KNZY/attack-on-titan"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHN2GW12?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -484971,7 +484996,8 @@
             "Crunchyroll",
             "Madman Entertainment",
             "Wakanim Nordic",
-            "Muse Communication Co.,Ltd."
+            "Muse Communication Co.,Ltd.",
+            "Kodansha Ltd."
           ]
         },
         {
@@ -485009,7 +485035,7 @@
         },
         {
           "language": "Italienisch",
-          "title": "L'Attacco dei Giganti Stagione 3",
+          "title": "L’Attacco dei Giganti Stagione 3",
           "status": "Abgeschlossen",
           "dubbed": true,
           "released": "21.07.2018 - 14.10.2018",
@@ -485048,6 +485074,10 @@
         {
           "name": "Shingeki",
           "url": "https://shingeki.tv/season3/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/ataque-a-los-titanes-temporada-3-parte-1/"
         }
       ],
       "synonyms": [
@@ -485057,7 +485087,7 @@
         "Ataque a los Titanes: Tercera Temporada"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:16.655Z"
+    "fetchedAt": "2026-12-03T06:08:19.710Z"
   },
   "99148": {
     "anisearchId": 12602,
@@ -485538,19 +485568,19 @@
         "Rilakkuma & Kaoru"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:23.622Z"
+    "fetchedAt": "2026-12-03T06:08:26.586Z"
   },
   "99255": {
     "anisearchId": 12563,
     "descriptionDe": "Mit »Food Wars! The Third Plate« geht die Anime-Adaption von »Shokugeki no Souma« in die dritte Runde. Nach dem »Stagiaire« hat Souma ein klares Ziel vor Augen: den höchsten Rang – den ersten Sitz der Zehner-Elite für sich zu beanspruchen! Ein erstes Aufeinandertreffen zwischen unseren Jungköchen und dieser elitären Gruppe lässt auch nicht lang auf sich warten, denn nach Toutsuki-Tradition folgt nach dem Stagiaire die »Herbstauslese«. Dieses traditionsreiche Ereignis, zu dem nur die Finalisten der Vorrunden zugelassen sind, stellt sich allerdings schnell als alles andere als ein gemütliches Beisammensein heraus …\n\nSouma lässt sich davon jedoch nicht unterkriegen und verfolgt seinen Traum. Bis er seine Chance bekommt, warten jedoch noch einige Herausforderungen auf ihn und seine Freunde. Und auch Erina gibt sich nicht kampflos geschlagen. \n\nQuelle: www.anisearch.de/anime/12563",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CK686VRQ?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/food-wars-shokugeki-no-soma-dubs"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CK686VRQ?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -485654,19 +485684,19 @@
         "Shokugeki no Souma 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:30.580Z"
+    "fetchedAt": "2026-12-03T06:08:33.436Z"
   },
   "99263": {
     "anisearchId": 12575,
     "descriptionDe": "In der Anime-Adaption zur „The Rising of the Shield Hero“-Light-Novel folgen wir dem Alltag des Studenten Naofumi Iwatani, der ein ruhiges und glückliches Studentendasein fristet. Als sein kleiner Bruder von der rechten Bahn abzudriften drohte, setzte Naofumi alles daran, ihn wieder zur Besinnung zu bringen und aus Dank und Anerkennung seitens seiner Eltern genießt er so auch mit 20 noch die Privilegien eines Sohnes: Er wohnt zu Hause und muss Dank des Taschengeldes auch neben dem Studium nicht arbeiten. Doch sein idyllisches Otaku-Leben soll bald ein jähes Ende finden, als er in der Bibliothek auf ein Buch stößt, das neben einer kurzen Geschichte über vier Helden einige leere Seiten beinhaltet.\n\nAls er so durch die leeren Seiten blättert, wird der nichts ahnende Naofumi kurzerhand in eine mittelalterlich anmutende Welt transportiert und als er wieder zu sich kommt, findet er sich gemeinsam mit drei weiteren jungen Männern in einem Thronsaal unter den wachsamen Blicken des Königs und seines Hofstaats wieder. Alle drei haben eine eigene Waffe bekommen: Motoyasu Kitamura hat einen Speer, Ren Amaki trägt ein Schwert und Itsuki Kawasumi hält einen Bogen in der Hand. Naofumi selbst ging natürlich auch nicht leer aus, denn er hat … einen Schild?! Ein kurzes Gespräch mit dem König und seinen Beratern bestätigt, was die vier jungen Männer bereits vermutet hatten: Sie sind als „Helden“ in eine andere Welt beschworen worden, um diese vor bösen Monstern zu retten. Während die drei bewaffneten Helden schnell Gefolgsleute um sich scharen können, geht Naofumi, der Schild-Held, leer aus. Nicht nur, ist er mit den Mechaniken von Videospielen, die dieser Welt ähneln, nicht wirklich vertraut, er scheint auch der unbeliebteste aller Helden zu sein. Sein Herz macht jedoch einen Satz, als die hübsche Myne Suphia sich ihm anschließt. Die beiden besuchen einen Rüstungs- und Waffenhändler, der sie erst einmal ausstattet und starten dann in ihr erstes Abenteuer: Schwache Monster warten auf sie! Nach einigen toten Monstern, beschließen sie, sich in einer Gaststätte einzumieten und den Abend ruhig ausklingen zu lassen und, um für den nächsten Tag fit zu sein, geht Naofumi zeitig zu Bett.\n\nAls er am nächsten Morgen erwacht, ist es jedoch nicht Myne, die auf ihn wartet, sondern die königliche Wache. Seine Ausrüstung und sein Geld? Verschwunden! Was war geschehen? Wurde er über Nacht ausgeraubt? Als er von den Wachen zum Thronsaal geführt wird, stellt sich jedoch heraus, dass er nicht etwa Opfer eines Überfalls, sondern hintergangen wurde! Ohne Ausrüstung und Geld und als Verbrecher geächtet, ist Naofumi auf sich allein gestellt und alles, was ihm noch bleibt, ist sein schwelender Hass auf alle, die ihm Unrecht getan haben. Einfach aufgeben und sterben? Nein, das kommt für ihn nicht infrage; er wird sie büßen lassen! Und so beginnt der „Aufstieg des Schild-Helden“ und sein Rachefeldzug! \n\nQuelle: www.anisearch.de/anime/12575",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHLFHVZJ?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/81058649"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHLFHVZJ?tag=anisearch.de-21"
       },
       {
         "provider": "disneyplus",
@@ -485773,7 +485803,7 @@
         "Tate no Yusha no Nariagari"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:00.469Z"
+    "fetchedAt": "2026-12-03T06:01:29.259Z"
   },
   "99281": {
     "anisearchId": 10443,
@@ -485920,7 +485950,7 @@
         "One Piece: Episodio del Mar del este: La gran aventura de Luffy y sus cuatro compañeros"
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:10.874Z"
+    "fetchedAt": "2026-12-03T06:11:11.689Z"
   },
   "99363": {
     "anisearchId": 12619,
@@ -486291,12 +486321,12 @@
     "descriptionDe": "Es ist Sommer und alle strömen zum Sommerfestival, doch Takahashi-sensei lässt es sich auch hier nicht nehmen, seiner Pflicht als Lehrer nachzukommen und als Aufpasser über das Gelände zu patrouillieren. Satou-sensei kann die Zeit leider ebenso wenig genießen, da sie ständig ihre Succubus-Kräfte unter Kontrolle halten muss, obwohl sie viel lieber mit Takahashi-sensei ausgehen würde. Hikari, Yuki und Kyouko hingegen ziehen ihre Yukatas an und lassen sich den Spaß am Festival nicht nehmen. Eines haben alle jedoch gemeinsam: Sie alle freuen sich auf das große Feuerwerk am Abend. \n\nQuelle: www.anisearch.de/anime/12582",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH8C3895?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/interviews-with-monster-girls/episode-13-the-demi-chans-summer-break-821896?ssid=423529"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH8C3895?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -486396,7 +486426,7 @@
         "Interviews with Monster Girls: Die Sommerferien der Werlinge"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:58.388Z"
+    "fetchedAt": "2026-12-03T06:09:00.799Z"
   },
   "99412": {
     "anisearchId": 12589,
@@ -486677,7 +486707,7 @@
         "Shoujo Apocalypse Adventure"
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:05.330Z"
+    "fetchedAt": "2026-12-03T06:09:07.674Z"
   },
   "99423": {
     "anisearchId": 12599,
@@ -487010,7 +487040,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:19.305Z"
+    "fetchedAt": "2026-12-03T06:09:21.444Z"
   },
   "99426": {
     "anisearchId": 12596,
@@ -487019,10 +487049,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0CJYNND67?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "http://www.crunchyroll.com/a-place-further-than-the-universe/episode-1-one-mwillion-yen-for-youth-757769?ssid=297849"
       }
     ],
     "info": {
@@ -487036,7 +487062,7 @@
         },
         {
           "language": "Englisch",
-          "title": "A Place Further Than the Universe",
+          "title": "A Place Further than the Universe",
           "status": "Abgeschlossen",
           "released": "02.01.2018 - 27.03.2018",
           "publisher": [
@@ -487047,7 +487073,7 @@
         },
         {
           "language": "Deutsch",
-          "title": "A Place Further Than the Universe",
+          "title": "A Place Further than the Universe",
           "status": "Abgeschlossen",
           "dubbed": true,
           "released": "02.01.2018 - 27.03.2018",
@@ -487058,7 +487084,7 @@
         },
         {
           "language": "Spanisch",
-          "title": "A Place Further Than the Universe",
+          "title": "A Place Further than the Universe",
           "status": "Abgeschlossen",
           "released": "02.01.2018 - 27.03.2018",
           "publisher": [
@@ -487067,7 +487093,7 @@
         },
         {
           "language": "Französisch",
-          "title": "A Place Further Than the Universe",
+          "title": "A Place Further than the Universe",
           "status": "Abgeschlossen",
           "released": "02.01.2018 - 27.03.2018",
           "publisher": [
@@ -487076,7 +487102,7 @@
         },
         {
           "language": "Italienisch",
-          "title": "A Place Further Than the Universe",
+          "title": "A Place Further than the Universe",
           "status": "Abgeschlossen",
           "released": "02.01.2018 - 27.03.2018",
           "publisher": [
@@ -487113,11 +487139,11 @@
         }
       ],
       "synonyms": [
-        "A Story That Leads to the Antarctica",
-        "YORIMOI"
+        "YORIMOI",
+        "A Story That Leads to the Antarctica"
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:12.331Z"
+    "fetchedAt": "2026-12-03T06:09:14.573Z"
   },
   "99431": {
     "anisearchId": 8886,
@@ -487273,6 +487299,10 @@
           "url": "https://sayoasa.jp/"
         },
         {
+          "name": "Elevenarts",
+          "url": "https://www.elevenarts.net/titles/maquia"
+        },
+        {
           "name": "Selecta Vision",
           "url": "https://www.selecta-vision.com/catalogos/maquia-una-historia-de-amor-inmortal/"
         }
@@ -487283,7 +487313,7 @@
         "Sayonara no Asa ni Yakusoku no Hana wo Kazarou"
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:26.302Z"
+    "fetchedAt": "2026-12-03T06:09:28.318Z"
   },
   "99468": {
     "anisearchId": 12642,
@@ -487461,7 +487491,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:33.237Z"
+    "fetchedAt": "2026-12-03T06:09:35.348Z"
   },
   "99476": {
     "anisearchId": 12601,
@@ -488025,7 +488055,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:47.109Z"
+    "fetchedAt": "2026-12-03T06:09:49.094Z"
   },
   "99539": {
     "anisearchId": 10789,
@@ -488142,7 +488172,7 @@
         "The Seven Deadly Sins 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:04:47.814Z"
+    "fetchedAt": "2026-12-03T06:04:54.067Z"
   },
   "99540": {
     "anisearchId": 12633,
@@ -488247,7 +488277,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:54.081Z"
+    "fetchedAt": "2026-12-03T06:09:55.955Z"
   },
   "99547": {
     "anisearchId": 12661,
@@ -488962,7 +488992,7 @@
     "descriptionDe": "Als die 13-jährige Rachel erwacht, findet sie sich im Keller eines verlassenen Gebäudes wieder. Sie hat all ihre Erinnerungen verloren und weiß nicht, wo sie sich befindet. Als sie einsam und benommen durch das Gebäude irrt, trifft sie auf einen mysteriösen Jungen, der sich ihr als Zack vorstellt. Er trägt eine Sichel wie die eines Sensenmannes bei sich und sein gesamter Körper ist in Verbände gewickelt. Zwischen Zack und Rachel entsteht nach und nach eine seltsame Bindung und gemeinsam versuchen sie, aus dem Gebäude, in dem sie beide gefangen sind, zu entkommen. \n\nQuelle: www.anisearch.de/anime/12660",
     "streams": [
       {
-        "provider": "primevideo-channel-prosiebenfun-de",
+        "provider": "primevideo-channel-aniverse-de",
         "url": "https://www.amazon.de/dp/B0FQSZLHNP?tag=anisearch.de-21"
       },
       {
@@ -489068,7 +489098,7 @@
         "Angel of Slaughter"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:01.040Z"
+    "fetchedAt": "2026-12-03T06:10:02.871Z"
   },
   "99634": {
     "anisearchId": 12714,
@@ -489184,7 +489214,7 @@
         "L’Attacco dei Giganti: Lost Girls"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:43.119Z"
+    "fetchedAt": "2026-12-03T06:10:44.241Z"
   },
   "99636": {
     "anisearchId": 12657,
@@ -489900,7 +489930,7 @@
         "Twocar: Racing Sidecar"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:07.972Z"
+    "fetchedAt": "2026-12-03T06:10:09.761Z"
   },
   "99678": {
     "anisearchId": 11842,
@@ -489935,16 +489965,16 @@
     "descriptionDe": "Nach dem Abschluss des ersten Jahres an der Oberschule wechselt der Schüler Ren Amamiya auf die Shuujin-Oberschule. Zu Jahresbeginn erwacht in dem bis dahin noch normalen Schüler eine Persona-Fähigkeit, die es ihm erlaubt, in das Unterbewusstsein der Menschen einzudringen und dieses zu verändern. Nach nur kurzer Zeit findet er neue Freunde, die die gleiche Fähigkeit besitzen. Zusammen gründen die Schüler die Organisation Phantom Thieves of Hearts, mit der sie den Menschen ihre Verdorbenheit nehmen wollen. Trotz der umherziehenden Geister, die in Tokio neuerdings ihr Unwesen treiben, folgen die Oberschüler weiterhin ihrem Plan. Doch werden sie es schaffen, ihre Mitmenschen reinzuwaschen …? \n\nQuelle: www.anisearch.de/anime/12675",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH2BVBYC?tag=anisearch.de-21"
-      },
-      {
         "provider": "primevideo-channel-aniverse-de",
         "url": "https://www.amazon.de/dp/B0FQMYN3S3?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/persona5-the-animation"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH2BVBYC?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -490038,7 +490068,7 @@
         "Persona5 The Animation"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:07.437Z"
+    "fetchedAt": "2026-12-03T06:01:36.088Z"
   },
   "99698": {
     "anisearchId": 12684,
@@ -490173,12 +490203,12 @@
     "descriptionDe": "Nur wenige Menschen haben den russisch-japanischen Krieg der Meiji-Zeit überlebt. Einer von diesen wenigen war Saichi Sugimoto, der währenddessen auf der nördlichsten Insel Hokkaido stationiert war. Während er von allen „Sugimoto der Unsterbliche“ genannt wurde, ist sein Kamerad im Krieg gestorben, weswegen er sich zur Aufgabe gemacht hat, die nun verwitwete Ehefrau zu unterstützen und Gold zu suchen.\n\nAuf der Suche nach solchen Reichtümern trifft er dabei immer häufiger auf Hinweise, die einen versteckten Goldvorrat von korrupten Verbrechern ansprechen. Zusammen mit Asirpa, einem Ainu-Mädchen, das sein Leben in den kalten Regionen des Nordens gerettet hat, versucht er alles, um den angesprochenen Schatz zu finden und trifft dabei nicht selten auf andere Menschen, die diesen ebenfalls suchen … \n\nQuelle: www.anisearch.de/anime/12680",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGV9YCJY?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/golden-kamuy"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGV9YCJY?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -490280,7 +490310,7 @@
         "Golden Kamui"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:14.399Z"
+    "fetchedAt": "2026-12-03T06:01:42.924Z"
   },
   "99704": {
     "anisearchId": 11795,
@@ -490950,7 +490980,7 @@
         "AICO Incarnation"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:14.923Z"
+    "fetchedAt": "2026-12-03T06:10:16.644Z"
   },
   "99726": {
     "anisearchId": 12694,
@@ -491468,7 +491498,7 @@
         "Dagashikashi"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:28.804Z"
+    "fetchedAt": "2026-12-03T06:10:30.376Z"
   },
   "99741": {
     "anisearchId": 12665,
@@ -491936,7 +491966,7 @@
         "Kimi no Suizou wo Tabetai"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:36.191Z"
+    "fetchedAt": "2026-12-03T06:10:37.366Z"
   },
   "99753": {
     "anisearchId": 12715,
@@ -492064,12 +492094,12 @@
     "descriptionDe": "Die Makai Order ist die letzte Hoffnung der wohlhabenden Stadt Russell City im Kampf gegen die zahlreich auftretenden Horrorgestalten, die sich aus den negativen Emotionen der Menschen manifestieren. Seit Längerem verbreiten sie schon Chaos und Zerstörung in den Gassen der Stadt. Sword, ein Träger des Garo-Titels, ist ein hochrangiges Mitglied dieser Organisation und kämpft in den Schatten gegen diese monströsen Gestalten, die von den Menschen Besitz ergriffen haben. Sehnlichst wünscht er sich eine dauerhafte Lösung, um die gefährlichen Angriffe zu beenden, hat bisher aber noch keinen Weg gefunden, um die unheilvollen Omen aufzuhalten.\n\nEines Tages hat Sword eine schicksalhafte Begegnung mit einem Mädchen namens Sophie, das er vor der Horrorgestalt Obsessian rettet. Um die Öffentlichkeit zu beruhigen und den Kampf zu verschleiern, erzeugt Swords Partner Luke einen magischen Regen, der die Erinnerung der Zivilisten auslöscht. Aber es passiert auch etwas Ungewöhnliches, denn Obsessian spricht kurz vor seinem Ende von einem mysteriösen »El Dorado«, über das Sword mehr in Erfahrungen bringen will. Der Ausdruck weckt bei Sophia ebenso Erinnerungen, denn ihr Bruder Martin verließ sie einst mit den Worten »El Dorado« auf den Lippen. Sie ist seither auf der Suche nach ihm. Sie tut sich deswegen mit Sword zusammen und die beiden machen sich gemeinsam auf die beschwerliche Reise, um einen verheißungsvollen Ort und vielleicht eine Rettung für die Menschheit zu finden. \n\nQuelle: www.anisearch.de/anime/12741",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0BX1ZVN8F?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/GRVN7ZW3Y/garo--vanishing-line-"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0BX1ZVN8F?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -492171,7 +492201,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:56.976Z"
+    "fetchedAt": "2026-12-03T06:10:57.969Z"
   },
   "99807": {
     "anisearchId": 14628,
@@ -493105,10 +493135,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0BX2TTSCH?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "http://www.crunchyroll.com/junji-ito-collection/episode-1-collection-no-068-souichis-convenient-curses-collection-no-090-hellish-doll-funeral-757805?ssid=298235"
       }
     ],
     "info": {
@@ -493208,7 +493234,7 @@
         "Ito Junji: Collection"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:50.044Z"
+    "fetchedAt": "2026-12-03T06:10:51.120Z"
   },
   "99945": {
     "anisearchId": 12842,
@@ -493727,7 +493753,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:24.786Z"
+    "fetchedAt": "2026-12-03T06:11:25.403Z"
   },
   "100049": {
     "anisearchId": 12797,
@@ -493907,10 +493933,6 @@
       {
         "provider": "primevideo-channel-crunchyroll-de",
         "url": "https://www.amazon.de/dp/B0CJJB6CSL?tag=anisearch.de-21"
-      },
-      {
-        "provider": "crunchyroll",
-        "url": "http://www.crunchyroll.com/hinamatsuri/episode-1-arrival-of-the-psychokinetic-girl-768969?ssid=315707"
       }
     ],
     "info": {
@@ -494011,7 +494033,7 @@
         "Hina Matsuri"
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:31.867Z"
+    "fetchedAt": "2026-12-03T06:11:32.363Z"
   },
   "100083": {
     "anisearchId": 12809,
@@ -494309,12 +494331,12 @@
     "descriptionDe": "Ein junger Mann, der bei einem Unfall umgekommen ist, wird in einer anderen Welt als Baby wiedergeboren. Dort wurde er vom Volkshelden „Sage“ Merlin Wolford aufgenommen und auf den Namen Shin getauft. Von da an wurde er als Enkel Merlins aufgezogen und von ihm unterrichtet, wodurch er mehrere überwältigende Kräfte erlernt hat. An seinem 15. Geburtstag fällt Merlin auf: „Ich habe vergessen, ihm gesunden Menschenverstand zu lehren.“\n\nUnd so beginnt das Leben eines abnormalen Jungen in einer Fantasiewelt. \n\nQuelle: www.anisearch.de/anime/12816",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJKVGH5G?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/wise-mans-grandchild"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJKVGH5G?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -494400,7 +494422,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:45.768Z"
+    "fetchedAt": "2026-12-03T06:11:46.117Z"
   },
   "100133": {
     "anisearchId": 12826,
@@ -494510,16 +494532,16 @@
     "descriptionDe": "Endlich ist der Sommer gekommen und Izuku Midoriya sowie die weiteren Schüler der Klassen 1-A und 1-B der UA High starten in das wohl härteste Trainingscamp ihres Lebens! Angeleitet von den Wild, Wild Pussycats, einer Profi-Heldengruppe bestehend aus Pixie-Bob, Mandalay, Ragdoll und Tiger, sollen die Schüler ihre individuellen Fähigkeiten (sogenannte Macken) an einem geheimen und abgeschiedenen Ort trainieren, um noch stärker zu werden. Doch allzu lange währt die Abgeschiedenheit nicht, denn die Liga der Bösewichte, angeführt von Shigaraki Tomura, ist den Schülern auf den Fersen. Diesmal verfolgen sie ein neues Ziel – und schlagen mit besonderer Härte zu, um dieses zu erreichen! Izuku und seine Freunde müssen erneut all ihre Kräfte sammeln, um vereint in diesem Überlebenskampf zu bestehen. \n\nQuelle: www.anisearch.de/anime/12846",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHPLJ3QX?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/80135674"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/my-hero-academia-international"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHPLJ3QX?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -494625,7 +494647,7 @@
         "My Hero Academia 3. Staffel"
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:52.738Z"
+    "fetchedAt": "2026-12-03T06:11:52.986Z"
   },
   "100168": {
     "anisearchId": 12812,
@@ -494729,10 +494751,6 @@
         "url": "https://www.amazon.de/dp/B0FPBBBS5K?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJY1YQG9?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/liz-and-the-blue-bird/de-liz-und-der-blaue-vogel-unbekannt-850428"
       },
@@ -494743,6 +494761,10 @@
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/liz-und-der-blaue-vogel-mo33551811"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJY1YQG9?tag=anisearch.de-21"
       },
       {
         "provider": "cnma-arthouse",
@@ -494832,6 +494854,10 @@
           "url": "https://liz-bluebird.com/"
         },
         {
+          "name": "Elevenarts",
+          "url": "https://www.elevenarts.net/titles/liz-and-the-blue-bird"
+        },
+        {
           "name": "Gkids",
           "url": "https://gkids.com/films/liz-and-the-blue-bird/"
         }
@@ -494842,7 +494868,7 @@
         "Liz und ein Blauer Vogel"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:55.742Z"
+    "fetchedAt": "2026-12-03T06:07:59.154Z"
   },
   "100179": {
     "anisearchId": 12864,
@@ -494851,6 +494877,10 @@
       {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B09WR1QPTY?tag=anisearch.de-21"
+      },
+      {
+        "provider": "joyn",
+        "url": "https://www.joyn.de/serien/tada-never-falls-in-love"
       }
     ],
     "info": {
@@ -494932,7 +494962,7 @@
         "Tada-kun wa Koi wo Shinai"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:21.370Z"
+    "fetchedAt": "2026-12-03T06:01:49.755Z"
   },
   "100180": {
     "anisearchId": 12904,
@@ -495787,7 +495817,7 @@
         "Tokyo Ghoul: Temporada 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:59.687Z"
+    "fetchedAt": "2026-12-03T06:11:59.868Z"
   },
   "100245": {
     "anisearchId": 12884,
@@ -496036,7 +496066,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:06.621Z"
+    "fetchedAt": "2026-12-03T06:12:06.721Z"
   },
   "100251": {
     "anisearchId": 12900,
@@ -496396,7 +496426,7 @@
         "Pakt der Yokai Movie"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:13.563Z"
+    "fetchedAt": "2026-12-03T06:12:13.598Z"
   },
   "100269": {
     "anisearchId": 12894,
@@ -497209,7 +497239,7 @@
         "Ashita no Joe 50th Anniversary Project"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:27.477Z"
+    "fetchedAt": "2026-12-03T06:01:56.565Z"
   },
   "100305": {
     "anisearchId": 12907,
@@ -497469,7 +497499,7 @@
         "Kokkoku: Moment by Moment"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:20.517Z"
+    "fetchedAt": "2026-12-03T06:12:20.463Z"
   },
   "100339": {
     "anisearchId": 10918,
@@ -497678,12 +497708,12 @@
     "descriptionDe": "Durch einen Beitrag im TV, in dem eine Wahrsagerin durch die Veröffentlichung eines Buches praktisch über Nacht berühmt wurde, kommt nun auch Reigen auf die Idee, ein eigenes Buch zu schreiben. Sein Schüler Mob hat nun die Aufgabe, seine Worte schriftlich festzuhalten. Dabei erzählt Reigen das Geschehen seiner letzten Fälle so wie er es wahrgenommen hat, wodurch das Erzählte nicht immer den tatsächlichen Ereignissen entspricht.Anmerkung:\nDiese OVA ist eine Zusammenfassung der TV-Serie »Mob Psycho 100« mit Reigens Kommentaren.",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHC6YB67?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/mob-psycho-100/de-mob-psycho-100-reigen-the-miraculous-unknown-psychic-reigen-special-788402"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHC6YB67?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -497781,7 +497811,7 @@
         "Mob Psycho 100: Reigen - The Miracle Psychic that Nobody Knows"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:34.424Z"
+    "fetchedAt": "2026-12-03T06:12:27.515Z"
   },
   "100356": {
     "anisearchId": 13839,
@@ -497872,7 +497902,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:44.583Z"
+    "fetchedAt": "2026-12-03T06:21:03.884Z"
   },
   "100358": {
     "anisearchId": 12930,
@@ -498409,7 +498439,7 @@
         "The Piano Forest TV"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:48.314Z"
+    "fetchedAt": "2026-12-03T06:12:41.319Z"
   },
   "100402": {
     "anisearchId": 12966,
@@ -498799,16 +498829,12 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:55.246Z"
+    "fetchedAt": "2026-12-03T06:12:48.173Z"
   },
   "100465": {
     "anisearchId": 12951,
     "descriptionDe": "Nach dem Kampf gegen den weiblichen Titanen hinter der Mauer Sina entdecken Eren und seine Gefährten ein entsetzliches Geheimnis: Ebenjene Mauern enthält schlafende Titanen! Als der Priester Nick zur Rede gestellt wird, entsteht die Vermutung, dass praktisch die ganze Mauer aus diesen Ungetümen bestehen könnte. Doch die Erkenntnis rückt postwendend in den Hintergrund, als die Nachricht eintrifft, die Mauer Rose sei durchbrochen und Titanen rücken unaufhaltsam vor. Angst und Schrecken machen sich breit, denn die Konsequenzen des letzten Mauerverlusts sind bei Weitem nicht vergessen.\n\nNoch während unklar ist, wie groß der Schaden an der Mauer ist, sorgen die Titanen links und rechts des Weges für Schrecken und Zerstörung, darunter auch in Connies Heimatdorf. Doch die beunruhigendste Meldung ist die Sichtung eines riesigen, biestartigen Titans, der deutlich stärker als der gemeine Titan zu sein scheint. Schon bald schweben einige von Erens Freunden in höchster Gefahr und müssen um ihr Leben kämpfen, als gäbe es kein Morgen mehr … \n\nQuelle: www.anisearch.de/anime/12951",
     "streams": [
-      {
-        "provider": "crunchyroll-(de)",
-        "url": "https://www.amazon.de/dp/B0C9H2BQWM?tag=anisearch.de-21"
-      },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/attack-on-titan-movies/film-3-gebrll-des-erwachens-unbekannt-817502?ssid=414213"
@@ -498816,6 +498842,10 @@
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/attack-on-titan-anime-movie-teil-3-gebruell-des-erwachens-mo44778200"
+      },
+      {
+        "provider": "crunchyroll-(de)",
+        "url": "https://www.amazon.de/dp/B0C9H2BQWM?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -498921,7 +498951,7 @@
         "Attack on Titan: Season 2 - The Movie: The Roar of Awakening"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:09.129Z"
+    "fetchedAt": "2026-12-03T06:13:01.903Z"
   },
   "100469": {
     "anisearchId": 12579,
@@ -498984,7 +499014,7 @@
         "Granblue Fantasy: The Animation Episode 14"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:51.405Z"
+    "fetchedAt": "2026-12-03T06:08:53.958Z"
   },
   "100483": {
     "anisearchId": 12952,
@@ -499067,7 +499097,7 @@
         "Yuuna of Yuragi Manor"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:16.079Z"
+    "fetchedAt": "2026-12-03T06:13:08.779Z"
   },
   "100500": {
     "anisearchId": 12976,
@@ -499388,7 +499418,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:23.022Z"
+    "fetchedAt": "2026-12-03T06:13:15.649Z"
   },
   "100526": {
     "anisearchId": 13008,
@@ -500133,7 +500163,7 @@
         "Made in Abyss: Dawn of a Deep Soul"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:30.301Z"
+    "fetchedAt": "2026-12-03T06:13:22.520Z"
   },
   "100644": {
     "anisearchId": 13061,
@@ -500301,16 +500331,16 @@
         "url": "https://www.amazon.de/dp/B08YDPJY7V?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJPKY6LC?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-22-zero-der-vollstrecker-unbekannt-812237?ssid=402670"
       },
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/detektiv-conan-22-film-zero-der-vollstrecker-mo44746987"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJPKY6LC?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -500392,17 +500422,21 @@
         {
           "name": "Conan Movie",
           "url": "https://conan-movie.jp/"
+        },
+        {
+          "name": "Alfapictures",
+          "url": "https://alfapictures.com/sp/amy_movie/detective-conan-el-caso-zero/"
         }
       ],
       "synonyms": [
         "DCM22",
         "Detective Conan Movie 22: Zero the Enforcer",
-        "Detective Conan: Zero's Executioner",
+        "Detective Conan: Zero’s Executioner",
         "Detektiv Conan Film 22",
         "Meitantei Conan Movie 22"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:37.526Z"
+    "fetchedAt": "2026-12-03T06:08:40.279Z"
   },
   "100654": {
     "anisearchId": 13070,
@@ -500734,7 +500768,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:37.237Z"
+    "fetchedAt": "2026-12-03T06:13:29.404Z"
   },
   "100665": {
     "anisearchId": 13081,
@@ -500837,7 +500871,7 @@
         "Back Street Girls: Goku Dolls"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:44.172Z"
+    "fetchedAt": "2026-12-03T06:13:36.309Z"
   },
   "100666": {
     "anisearchId": 13136,
@@ -500984,15 +501018,19 @@
         {
           "name": "Arifureta",
           "url": "https://arifureta.com/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/arifureta/"
         }
       ],
       "synonyms": [
         "Arifureta Shokugyou de Sekaisaikyou",
-        "Arifureta: Der Kampf zurück in meine Welt",
-        "From Common Job Class to the Strongest in the World"
+        "From Common Job Class to the Strongest in the World",
+        "Arifureta: Der Kampf zurück in meine Welt"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:51.233Z"
+    "fetchedAt": "2026-12-03T06:13:43.302Z"
   },
   "100673": {
     "anisearchId": 13187,
@@ -501109,7 +501147,7 @@
         "Drachenflieger: Hisone und Masotan"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:58.179Z"
+    "fetchedAt": "2026-12-03T06:13:50.149Z"
   },
   "100675": {
     "anisearchId": 13083,
@@ -501181,7 +501219,7 @@
         "Saekano: How to Raise a Boring Girlfriend The Movie"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:05.139Z"
+    "fetchedAt": "2026-12-03T06:13:57.031Z"
   },
   "100684": {
     "anisearchId": 12705,
@@ -501272,7 +501310,7 @@
         "Recommendation of the Wonderful Virtual Life Special"
       ]
     },
-    "fetchedAt": "2026-11-03T04:10:21.841Z"
+    "fetchedAt": "2026-12-03T06:10:23.499Z"
   },
   "100714": {
     "anisearchId": 13089,
@@ -501719,7 +501757,7 @@
         "Date a Live 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:12:41.371Z"
+    "fetchedAt": "2026-12-03T06:12:34.426Z"
   },
   "100723": {
     "anisearchId": 13088,
@@ -501730,16 +501768,16 @@
         "url": "https://www.amazon.de/dp/B0FV86Y4H1?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJPBZMBL?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/81051689"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/my-hero-academia-movies/my-hero-academia-two-heroes-unbekannt-820213?ssid=419708"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJPBZMBL?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -501837,6 +501875,10 @@
         {
           "name": "Heroaca Movie",
           "url": "https://heroaca-movie.com/2018/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/my-hero-academia-two-heroes/"
         }
       ],
       "synonyms": [
@@ -501844,7 +501886,7 @@
         "My Hero Academia the Movie: The Two Heroes"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:12.083Z"
+    "fetchedAt": "2026-12-03T06:14:03.894Z"
   },
   "100727": {
     "anisearchId": 12882,
@@ -502143,7 +502185,7 @@
         "Pokémon the Movie: Everyone’s Story"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:28.320Z"
+    "fetchedAt": "2026-12-03T06:02:03.383Z"
   },
   "100745": {
     "anisearchId": 13102,
@@ -502251,7 +502293,7 @@
         "Captain Tsubasa: The New Series"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:32.915Z"
+    "fetchedAt": "2026-12-03T06:14:24.529Z"
   },
   "100749": {
     "anisearchId": 12463,
@@ -502365,7 +502407,7 @@
         "Mirai of the Future"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:39.852Z"
+    "fetchedAt": "2026-12-03T06:02:10.237Z"
   },
   "100762": {
     "anisearchId": 13101,
@@ -502549,12 +502591,12 @@
     "descriptionDe": "Die dritte Staffel der kulinarischen Abenteuer rund um Souma, Erina, Megumi und ihre Freunde geht in ihre zweite Runde und diesmal müssen die jungen Köche sich an Bord des Toutsuki-eigenen Zuges beweisen. Doch damit nicht genug, denn die Aufstiegsprüfung steht bevor und Erina hat beschlossen, den Bewohnern des Polarstern-Wohnheimes während ihrer Zugfahrt nach Hokkaido kräftig unter die Arme zu greifen! Für die erste Phase der Prüfung werden Souma und Co. in Gruppen aufgeteilt und sehen sich nun der gnadenlos unfairen Behandlung seitens Central ausgesetzt, denn wer die Prüfung nicht besteht, wird als Strafe der Schule verwiesen.\n\nEin perfider Plan, die Rebellen, die Azami und seiner Gruppe ein Dorn im Auge sind, loszuwerden, wird in Gang gesetzt und dabei schreckt die »Azami-Administration« vor keiner noch so niederträchtigen Taktik zurück. Können Souma und seine Freunde sich gegen Central durchsetzen oder müssen sie doch Abschied von dem einen oder anderen langjährigen Kameraden nehmen …? \n\nQuelle: www.anisearch.de/anime/13111",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CK686VRQ?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/food-wars-shokugeki-no-soma-dubs"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CK686VRQ?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -502658,7 +502700,7 @@
         "Shokugeki no Souma: San no Sara - Toutsuki Ressha-hen"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:46.787Z"
+    "fetchedAt": "2026-12-03T06:14:31.420Z"
   },
   "100780": {
     "anisearchId": 12813,
@@ -502767,7 +502809,7 @@
         "The New Thesis: Stellar War"
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:38.811Z"
+    "fetchedAt": "2026-12-03T06:11:39.223Z"
   },
   "100784": {
     "anisearchId": 13151,
@@ -503898,7 +503940,7 @@
         "Kakegurui xx"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:07.666Z"
+    "fetchedAt": "2026-12-03T06:14:52.043Z"
   },
   "100878": {
     "anisearchId": 13181,
@@ -503909,12 +503951,12 @@
         "url": "https://www.amazon.de/dp/B0G33CR8NN?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJXDH921?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/saga-of-tanya-the-evil/saga-of-tanya-the-evil-the-movie-german-dub-saga-of-tanya-the-evil-the-movie-874875"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJXDH921?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -504009,7 +504051,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:00.686Z"
+    "fetchedAt": "2026-12-03T06:14:45.150Z"
   },
   "100891": {
     "anisearchId": 13500,
@@ -504101,7 +504143,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:19.043Z"
+    "fetchedAt": "2026-12-03T06:14:10.790Z"
   },
   "100893": {
     "anisearchId": 12347,
@@ -504889,7 +504931,7 @@
         "ACCA 13-ku Kansatsu-ka Specials"
       ]
     },
-    "fetchedAt": "2026-11-03T04:08:02.727Z"
+    "fetchedAt": "2026-12-03T06:08:05.974Z"
   },
   "100983": {
     "anisearchId": 9152,
@@ -505522,12 +505564,12 @@
     "anisearchId": 13558,
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0BX2TTSCH?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "http://www.crunchyroll.com/junji-ito-collection/junji-ito-collection-unbekannt-776930?ssid=333171"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0BX2TTSCH?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -505603,7 +505645,7 @@
         "Junji Itou: Collection Specials"
       ]
     },
-    "fetchedAt": "2026-11-03T04:14:53.740Z"
+    "fetchedAt": "2026-12-03T06:14:38.290Z"
   },
   "101017": {
     "anisearchId": 13161,
@@ -507371,7 +507413,7 @@
         "Beyblade Burst Staffel 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:42.353Z"
+    "fetchedAt": "2026-12-03T06:15:26.501Z"
   },
   "101117": {
     "anisearchId": 12947,
@@ -507846,10 +507888,6 @@
     "descriptionDe": "»Goblins – die schwächsten aller Monster.« Mit der Stärke und dem Verstand von kleinen Kindern ausgestattet, können sie lediglich ihre immerwährende Überzahl zu ihren Stärken zählen. Doch so dumm die Goblins auch sein mögen, sie sind keine Narren und ihr kindliches Denken schlägt schnell ins Grausame und Brutale um, wenn sie glauben, dass ihnen Unrecht geschieht. Eine junge Priesterin, gerade einmal 15 Jahre alt, beschließt, ihren Tempel zu verlassen und als Abenteurerin die Welt etwas sicherer zu machen. Jeder fängt klein an und so schließt sie sich spontan einer Gruppe Abenteurer an, die gerade einen Auftrag in der Gilde angenommen hat, der sie gegen eben diese schwächsten aller Monster führt: Ein paar Mädchen wurden von Goblins entführt und bevor diese zu deren Spielzeugen werden, gilt es, die Goblins zu töten und die Mädchen zu retten!\n\n»Goblins – die schwächsten aller Monster.« Was kann schon schiefgehen? Doch der jugendliche Leichtsinn und die Unerfahrenheit der Gruppe führen sie schnell in einen Hinterhalt der Goblins. Die Magierin schwer verwundet, der Krieger tot und wer weiß, was aus der verschleppten Kämpferin wird … Die verwundete Priesterin ist nun auf sich gestellt und kann nur unter Tränen auf ihr eigenes Ende warten. Doch plötzlich kommt die Rettung! Ihre Peiniger sterben und über ihre Leichen geht ein Mann in schäbiger Ausrüstung, die selbst einem Anfänger peinlich wäre … Goblin Slayer! \n\nQuelle: www.anisearch.de/anime/13356",
     "streams": [
       {
-        "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0CH74QX5C?tag=anisearch.de-21"
-      },
-      {
         "provider": "youtube",
         "url": "https://www.youtube.com/watch?v=Xq4diFCaTR4"
       }
@@ -507950,10 +507988,14 @@
         {
           "name": "Goblinslayer",
           "url": "https://www.goblinslayer.jp/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/4750/"
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:03.331Z"
+    "fetchedAt": "2026-12-03T06:15:47.255Z"
   },
   "101166": {
     "anisearchId": 13353,
@@ -508054,7 +508096,7 @@
         "Gekijouban Dungeon ni Deai wo Motomeru no wa Machigatte Iru darou ka: Orion no Ya"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:56.260Z"
+    "fetchedAt": "2026-12-03T06:15:40.262Z"
   },
   "101167": {
     "anisearchId": 13352,
@@ -508157,15 +508199,19 @@
         {
           "name": "Danmachi",
           "url": "https://danmachi.com/danmachi2/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/danmachi-que-tiene-de-malo-ligar-en-una-mazmorra-season-2/"
         }
       ],
       "synonyms": [
-        "Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? 2",
         "ダンジョンに出会いを求めるのは間違っているだろうかⅡ",
+        "Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? 2",
         "Dungeon ni Deai wo Motomeru no wa Machigatte Iru darou ka: Familia Myth II"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:49.304Z"
+    "fetchedAt": "2026-12-03T06:15:33.377Z"
   },
   "101168": {
     "anisearchId": 13355,
@@ -508539,12 +508585,12 @@
     "descriptionDe": "Während Masamune Besuch von seiner Tante und deren Tochter bekommt und damit zu kämpfen hat, seine eigene Mutter nicht mit ihnen oder seiner Schwester zu verwechseln, machen seine Freunde erneut einen Ausflug in Akis Sommerresidenz. Dort haben sie Spaß am Meer und gemischte Gefühle bzgl. Masamunes Abwesenheit. Außerdem bekommt Yoshino einen Tag frei, weiß aber nicht so recht, was sie mit ihrer Freizeit anfangen soll und macht sich auf die Suche nach ihrem Selbst. \n\nQuelle: www.anisearch.de/anime/13383",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGKJQ6VP?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/watch/G14U4G8V2/"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGKJQ6VP?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -508636,7 +508682,7 @@
         "Futatabi. / 12-ji wo Sugita Cinderella"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:17.208Z"
+    "fetchedAt": "2026-12-03T06:16:00.974Z"
   },
   "101215": {
     "anisearchId": 13388,
@@ -509026,7 +509072,7 @@
         "Shikioriori Project Part 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:24.445Z"
+    "fetchedAt": "2026-12-03T06:16:07.918Z"
   },
   "101239": {
     "anisearchId": 13416,
@@ -509844,7 +509890,7 @@
         "Carole and Tuesday"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:31.383Z"
+    "fetchedAt": "2026-12-03T06:16:14.823Z"
   },
   "101283": {
     "anisearchId": 13456,
@@ -509947,7 +509993,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:59.293Z"
+    "fetchedAt": "2026-12-03T06:16:35.383Z"
   },
   "101289": {
     "anisearchId": 13450,
@@ -510093,10 +510139,6 @@
     "descriptionDe": "Eines Tages begegnet der Oberschüler Sakuta Azusagawa in der Bücherei einem Mädchen im Bunny-Kostüm namens Mai Sakurajima. Es stellt sich heraus, dass sie eine berühmte Schauspielerin und beliebter Kinderstar ist und auf dieselbe Schule geht wie er. Doch trotz ihres Ruhms und aufreizenden Äußeren ist Sakuta der einzige, der Mai sehen und hören kann; aus irgendeinem Grund können die Leute Mai seit ein paar Tagen nicht mehr wahrnehmen und so kam sie in die Bibliothek, um das zu überprüfen. Sakuta stellt sich die Frage, ob das mit dem sogenannten »Pubertätssyndrom« zusammenhängen könnte, ein mysteriöses Phänomen, über das Gerüchte im Internet kursieren. Er entschließt sich, der Sache auf den Grund zu gehen und verbringt so mehr Zeit mit Mai, um dieses Geheimnis zu lüften. Dabei lernt er sie und ihre Gefühle besser kennen und trifft auch auf andere Mädchen mit dem Pubertätssyndrom. \n\nQuelle: www.anisearch.de/anime/13457",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH7JXCRT?tag=anisearch.de-21"
-      },
-      {
         "provider": "primevideo-channel-aniverse-de",
         "url": "https://www.amazon.de/dp/B0G43M5CG4?tag=anisearch.de-21"
       },
@@ -510107,6 +510149,10 @@
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/rascal-does-not-dream-of-bunny-girl-senpai"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH7JXCRT?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -510204,7 +510250,7 @@
         "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:52.339Z"
+    "fetchedAt": "2026-12-03T06:02:17.145Z"
   },
   "101292": {
     "anisearchId": 13464,
@@ -510812,7 +510858,7 @@
         "Iroduku: The World in Colours"
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:06.286Z"
+    "fetchedAt": "2026-12-03T06:16:42.246Z"
   },
   "101317": {
     "anisearchId": 13481,
@@ -511209,23 +511255,19 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:13.238Z"
+    "fetchedAt": "2026-12-03T06:02:23.968Z"
   },
   "101338": {
     "anisearchId": 13484,
     "descriptionDe": "Die Anime-Umsetzung zu Autor und Illustrator ONEs „Mob Psycho 100“-Manga geht in die zweite Runde! Reigen akzeptiert den Auftrag eines Bauern, dessen Felder von einem gefährlichen Geist heimgesucht werden. Um das Problem zu lösen, ruft der Meisterexorzist natürlich wieder Mob herbei, der dem Geist mit seinen psychischen Fähigkeiten schnell den Garaus macht. An Mobs Schule steht jedoch ein Wandel bevor: Der Schülerratspräsident, der in einen Skandal verwickelt war, tritt zurück und eine neue Wahl muss ausgetragen werden. Diese Chance lässt Ichi Mezato sich natürlich nicht entgehen und setzt alles daran, Mob zum nächsten Präsidenten zu machen! Dieser kann mit all dem Druck allerdings nicht umgehen und bei seiner Kandidaturrede scheitert er kläglich … Trotz seiner früheren Taten wird Shinji Kamuro erneut zum Schülerrats­präsidenten gewählt, doch der nieder­geschlagene Mob findet schnell Trost im Zusammentreffen mit Emi …\n\nMobs turbulente Jugend geht weiter und zwischen der Arbeit mit Reigen und seinen privaten Problemen muss er seinen eigenen Weg zur Liebe und zum Erwachsenwerden finden. Und wer weiß: Vielleicht kann selbst Mob zu einem Vorbild für jemanden werden? \n\nQuelle: www.anisearch.de/anime/13484",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHN38LC1?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/80179798"
       },
       {
-        "provider": "crunchyroll",
-        "url": "https://www.crunchyroll.com/mob-psycho-100/episode-1-ripped-apart-someone-is-watching-789709?ssid=360620"
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHN38LC1?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -511332,7 +511374,7 @@
         "Mob Psycho One Hundred"
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:20.219Z"
+    "fetchedAt": "2026-12-03T06:16:49.108Z"
   },
   "101339": {
     "anisearchId": 12308,
@@ -511705,7 +511747,7 @@
         "Dororo to Hyakkimaru"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:35.284Z"
+    "fetchedAt": "2026-12-03T06:02:30.788Z"
   },
   "101348": {
     "anisearchId": 13486,
@@ -511950,7 +511992,7 @@
     "streams": [
       {
         "provider": "amazon-(de)",
-        "url": "https://www.amazon.de/dp/B083F6HNLG/?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0DMF65NY2?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -512037,7 +512079,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:27.158Z"
+    "fetchedAt": "2026-12-03T06:02:37.620Z"
   },
   "101351": {
     "anisearchId": 13496,
@@ -512401,7 +512443,7 @@
         "Sirius der Jäger"
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:34.111Z"
+    "fetchedAt": "2026-12-03T06:16:55.984Z"
   },
   "101367": {
     "anisearchId": 13508,
@@ -513892,10 +513934,11 @@
         "Violet Evergarden OVA: The Day You Understand “I Love You” Will Surely Come.",
         "Violet Evergarden: Extra Episode",
         "Violet Evergarden: Kitto “Koi” o Shiru Hi ga Kuru no Darou",
-        "Violet Evergarden: Kitto “Koi” wo Shiru Hi ga Kuru no Darou"
+        "Violet Evergarden: Kitto “Koi” wo Shiru Hi ga Kuru no Darou",
+        "Violet Evergarden: Kitto “Ai” wo Shiru Hi ga Kuru no Darou"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:14.627Z"
+    "fetchedAt": "2026-12-03T06:14:58.916Z"
   },
   "101435": {
     "anisearchId": 13546,
@@ -514082,7 +514125,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:54.927Z"
+    "fetchedAt": "2026-12-03T06:17:16.559Z"
   },
   "101471": {
     "anisearchId": 13537,
@@ -514172,7 +514215,7 @@
         "Swordgai The Animation 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:47.976Z"
+    "fetchedAt": "2026-12-03T06:17:09.711Z"
   },
   "101474": {
     "anisearchId": 13539,
@@ -514287,19 +514330,19 @@
         "Overlord 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:01.853Z"
+    "fetchedAt": "2026-12-03T06:17:23.453Z"
   },
   "101478": {
     "anisearchId": 13541,
     "descriptionDe": "Nachdem Okko ihre Eltern bei einem Autounfall verlor, zieht sie aufs Land, um bei ihrer Großmutter zu leben. Diese führt ein traditionelles japanisches Gasthaus, das direkt auf einer Wasserquelle gebaut wurde. Schon bald findet sie heraus, dass hier Geister leben, die nur sie sehen kann. Keine beängstigenden, sondern freundliche Geister, die ihre Begleitung suchen. Schon bald wird sie auf die Probe gestellt, als neue Gäste ihre Fähigkeiten als liebenswerte Gastgeberin herausfordern. \n\nQuelle: www.anisearch.de/anime/13541",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJNSN877?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/okkos-inn/okko-und-ihre-geisterfreunde-der-film-unbekannt-810007?ssid=397785"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJNSN877?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -514393,7 +514436,7 @@
         "Okko’s Inn: The Movie"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:08.811Z"
+    "fetchedAt": "2026-12-03T06:17:30.330Z"
   },
   "101497": {
     "anisearchId": 8733,
@@ -514650,7 +514693,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-03T04:16:45.257Z"
+    "fetchedAt": "2026-12-03T06:16:28.520Z"
   },
   "101501": {
     "anisearchId": 13553,
@@ -515068,7 +515111,7 @@
         "The Misfortune of a Certain Zombie Girl"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:15.732Z"
+    "fetchedAt": "2026-12-03T06:17:37.229Z"
   },
   "101546": {
     "anisearchId": 16140,
@@ -515434,7 +515477,7 @@
       ],
       "adaptedFrom": "Andere"
     },
-    "fetchedAt": "2026-11-03T04:14:25.971Z"
+    "fetchedAt": "2026-12-03T06:14:17.642Z"
   },
   "101573": {
     "anisearchId": 13593,
@@ -515532,7 +515575,7 @@
         "YagaKimi"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:29.590Z"
+    "fetchedAt": "2026-12-03T06:17:50.971Z"
   },
   "101574": {
     "anisearchId": 13594,
@@ -516007,7 +516050,7 @@
         "She You Zhi Guo (拾又之国)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:43.474Z"
+    "fetchedAt": "2026-12-03T06:18:04.755Z"
   },
   "101609": {
     "anisearchId": 13601,
@@ -516111,16 +516154,16 @@
     "descriptionDe": "Der Oberschüler Mamoru Suzuhara ist nicht nur unglaublich schüchtern und unscheinbar, er ist auch noch unsterblich in die schöne Aya Chiyono, Tochter eines einflussreichen Lokalpolitikers, verliebt. Allerdings verschwendet er keine Gedanken daran, ihr seine Liebe zu gestehen, denn im Umgang mit Büchern fühlt er sich weitaus sicherer als im Umgang mit Menschen.\n\nSeine kleine Schwester, die ein untrügliches Gespür dafür hat, dass da was im Busch ist, informiert ihn beiläufig über den Umstand, dass Ayas Familie in einer Woche nach Tokio umziehen wird, da ihr Vater dort aufgrund seiner Beziehungen Karriere machen kann. So in Panik versetzt, schafft es Mamoru, über seinen eigenen Schatten zu springen, trifft sich mit Aya und schlägt ihr vor, von zu Hause auszureißen. Das Mädchen, bis gerade eben noch am Boden zerstört, ist hellauf begeistert von diesem Vorschlag und überredet noch ein paar Klassenkameraden mitzukommen. Alsbald stehen sie vor einem stillgelegten Kohlebergwerk, um dort im Betriebsgebäude zu campen und in einer Woche Ayas 17. Geburtstag zu feiern.\n\nBald stellt sich jedoch heraus, dass sie in dem verlassenen Gebäude nicht allein sind, denn auch Mallet, ein Kind illegaler thailändischer Einwanderer und polizeilich gesucht, hat sich hier verschanzt. Auf der Suche nach seinen Eltern, von denen er getrennt worden ist, versucht er hier sich der Obrigkeit zu entziehen, weshalb es die Schüler weitaus früher mit der Polizei zu tun bekommen, als ihnen lieb ist. Was als pubertäre Rebellion gegen die Willkür der Erwachsenen begonnen hat, wächst sich in der Folge zu einem regelrechten Krieg gegen die Staatsgewalt aus, denn das Kind der Polizei auszuliefern, kommt natürlich gar nicht infrage!\n\nDoch dem undurchdringlichen Gestrüpp von Lügen, Intrigen, Korruption und Verantwortlichkeit, in das auch die Eltern verstrickt sind, können letztlich selbst die Kinder nicht entkommen. Und so stehen sie vor der Frage, wer sie wirklich sind, was sie in diesem Leben erreichen wollen und ob sie überhaupt zu Ende bringen können, was sie da so leichtfertig vom Zaun gebrochen haben. \n\nQuelle: www.anisearch.de/anime/13614",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CK5Q1B8C?tag=anisearch.de-21"
-      },
-      {
         "provider": "amazon-de",
         "url": "https://www.amazon.de/dp/B09G7W1XRG?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/seven-days-war/seven-days-war-unbekannt-821929?ssid=423562"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CK5Q1B8C?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -516223,6 +516266,10 @@
           "url": "https://7dayswar.jp/"
         },
         {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/seven-days-war/"
+        },
+        {
           "name": "Eurozoom",
           "url": "https://www.eurozoom.fr/7jours"
         }
@@ -516232,7 +516279,7 @@
         "Our Seven-Day War"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:50.401Z"
+    "fetchedAt": "2026-12-03T06:18:11.776Z"
   },
   "101631": {
     "anisearchId": 13581,
@@ -516744,7 +516791,7 @@
         "Extraterrestial Boys and Girls"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:04.283Z"
+    "fetchedAt": "2026-12-03T06:18:25.497Z"
   },
   "101743": {
     "anisearchId": 13627,
@@ -518283,7 +518330,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:03.914Z"
+    "fetchedAt": "2026-12-03T06:11:04.848Z"
   },
   "101914": {
     "anisearchId": 11591,
@@ -518499,7 +518546,7 @@
         "One Piece: Episode of Skypia"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:57.359Z"
+    "fetchedAt": "2026-12-03T06:18:18.643Z"
   },
   "101919": {
     "anisearchId": 13685,
@@ -518581,12 +518628,12 @@
     "descriptionDe": "In »Kaguya-sama: Love Is War«, der Anime-Adaption zum gleichnamigen Manga von Aka Akasaka, ist der Name Programm! Auf der einen Seite steht die Vizepräsidentin des Schülerrates der renommierten Eliteschule Shuchiin-Akademie und Titelheldin Kaguya Shinomiya. Sie ist die Erbin der Shinomiya-Gruppe, die mit einem Kapitalvermögen von 200 Billionen Yen und mehr als 1000 Tochtergesellschaften eines von Japans vier reichsten Konglomeraten ist. Passend zu ihrer sozialen Stellung sind auch ihre akademischen Leistungen an der Spitze der Nahrungskette zu finden. So konnte die überaus talentierte und hübsche Kaguya bereits mehrere Auszeichnungen in den verschiedensten Gebieten – von Musik bis hin zur Kampfkunst – erringen und ist heute eine mehr als stolze junge Dame. Auf der anderen Seite des Schlachtfelds finden wir den Schülerratspräsidenten Miyuki Shirogane. Im Gegensatz zu Kaguya ist Miyuki kein geborenes Genie, sondern die Personifizierung des Fleißes und der Hingabe. Durch harte Arbeit und ständiges Lernen sichert er sich nicht nur regelmäßig den Platz an der Spitze der Examensergebnisse, sondern konnte so auch die Position des Schülerratspräsidenten erlangen, obwohl er noch relativ frisch an der Shuchiin-Akademie ist.\n\nZwei derart »perfekte« junge Menschen, die (arbeitsbedingt) jeden Tag viel Zeit miteinander verbringen, sind natürlich schnell das Thema von Gesprächen und Gerüchten in der Schülerschaft und während jeder nur darauf wartet, dass die Beziehung zwischen Kaguya und Miyuki endlich offiziell wird, entwickeln sich zwischen den beiden tatsächlich romantische Gefühle. Doch wenn zwei solche Narzissten aufeinander treffen, ist Chaos vorprogrammiert, denn keiner der beiden denkt auch nur im Traum daran, den ersten Schritt zu gehen. So intrigieren sie und schmieden Ränke, um den jeweils anderen dazu zu bewegen, endlich das Liebesgeständnis abzulegen, und liefern sich täglich eine verbale Schlacht nach der anderen – wer wird am Ende wohl siegen? \n\nQuelle: www.anisearch.de/anime/13650",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH86XWR9?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/kaguya-sama-love-is-war"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH86XWR9?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -518681,7 +518728,7 @@
         "Kaguya-sama"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:21.121Z"
+    "fetchedAt": "2026-12-03T06:19:41.346Z"
   },
   "101922": {
     "anisearchId": 13658,
@@ -520709,12 +520756,18 @@
         "Light Chaser Animation Studios"
       ],
       "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "Kmbofilms",
+          "url": "https://www.kmbofilms.com/distribution/oscar-et-le-monde-des-chats-film/"
+        }
+      ],
       "synonyms": [
         "Cats",
         "Rent Cats"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:28.512Z"
+    "fetchedAt": "2026-12-03T06:15:12.612Z"
   },
   "102062": {
     "anisearchId": 11206,
@@ -522514,7 +522567,7 @@
         "Tokyo Ghoul: Temporada 4"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:36.547Z"
+    "fetchedAt": "2026-12-03T06:17:57.864Z"
   },
   "102352": {
     "anisearchId": 13623,
@@ -523408,7 +523461,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:09:40.166Z"
+    "fetchedAt": "2026-12-03T06:09:42.213Z"
   },
   "102399": {
     "anisearchId": 20077,
@@ -524442,7 +524495,7 @@
         "Tarzerix: Die Elefantenpolizei"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:59.794Z"
+    "fetchedAt": "2026-12-03T06:07:04.593Z"
   },
   "102485": {
     "anisearchId": 12909,
@@ -524609,7 +524662,7 @@
         "B: The Beginning Season 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:07.103Z"
+    "fetchedAt": "2026-12-03T06:19:27.491Z"
   },
   "102501": {
     "anisearchId": 11642,
@@ -526727,7 +526780,7 @@
         "KenKen: The Perfect World"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:10.269Z"
+    "fetchedAt": "2026-12-03T06:15:54.100Z"
   },
   "102652": {
     "anisearchId": 11528,
@@ -528394,7 +528447,7 @@
         "Devils’ Line Extra OVA-Folge"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:14.053Z"
+    "fetchedAt": "2026-12-03T06:19:34.388Z"
   },
   "102835": {
     "anisearchId": 13439,
@@ -528490,7 +528543,7 @@
         "Re:Visions"
       ]
     },
-    "fetchedAt": "2026-11-03T04:16:38.344Z"
+    "fetchedAt": "2026-12-03T06:16:21.675Z"
   },
   "102860": {
     "anisearchId": 13689,
@@ -528753,12 +528806,12 @@
     "descriptionDe": "»JoJo’s Bizarre Adventure: Golden Wind« ist die vierte Staffel und spielt zwei Jahre nach den Ereignissen von »JoJo’s Bizarre Adventure: Diamond is Unbreakable«. Koichi Hirose reist auf den Wunsch Jotaro Kujos hin ins italienische Neapel, um nachzuprüfen, ob DIO ein Kind hat, und wird dort direkt von Giorno Giovanna ausgeraubt. Giorno Giovanna ist dabei aber kein normaler Kleinkrimineller, denn er ist ebenso wie Koichi ein Stand-Nutzer. \n\nQuelle: www.anisearch.de/anime/13699",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CG7KDCTS?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/80179831"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CG7KDCTS?tag=anisearch.de-21"
       },
       {
         "provider": "adn-de",
@@ -528876,7 +528929,7 @@
         "Le Bizzarre Avventure Di GioGio Parte 5: Vento Aureo"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:00.173Z"
+    "fetchedAt": "2026-12-03T06:19:20.617Z"
   },
   "102891": {
     "anisearchId": 13702,
@@ -529010,7 +529063,7 @@
         "The Deer King: The Promised Journey with Yuna"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:35.041Z"
+    "fetchedAt": "2026-12-03T06:19:55.058Z"
   },
   "102910": {
     "anisearchId": 11836,
@@ -529254,7 +529307,7 @@
         "The Ones Within [Now Streaming]"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:11.192Z"
+    "fetchedAt": "2026-12-03T06:18:32.382Z"
   },
   "102927": {
     "anisearchId": 13313,
@@ -529510,7 +529563,7 @@
         "M.O.C.S."
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:42.240Z"
+    "fetchedAt": "2026-12-03T06:02:44.445Z"
   },
   "102940": {
     "anisearchId": 12432,
@@ -529940,16 +529993,16 @@
         "url": "https://www.amazon.de/dp/B0FWK6JV5Q?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJM7VKH7?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/81422994"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/watch/GK9U3M93X/konosuba--gods-blessing-on-this-wonderful-world--legend-of-crimson"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJM7VKH7?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -530047,19 +530100,19 @@
         "KonoSuba: God’s Blessing on This Wonderful World! The Movie - Crimson Legend"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:55.904Z"
+    "fetchedAt": "2026-12-03T06:20:15.659Z"
   },
   "102977": {
     "anisearchId": 13714,
     "descriptionDe": "»Golden Kamuy 2« setzt die Erlebnisse von Saichi Sugimoto und Asirpa fort. Die beiden sind noch immer auf dem Weg zum Abashiri-Gefängnis, um Nopperabo zum gestohlenen Goldschatz der Ainu zu befragen. Der angebliche Mörder etlicher Ainu-Angehöriger hat den Weg zum Schatz auf den Rücken mittlerweile entflohener Häftlinge verborgen – in Form von Tätowierungen, von denen die Gruppe um Saichi bereits einige erringen konnte. Doch auch Leutnant Tsurumi, Kommandant der siebten Division, ist auf der Suche und trifft auf den Taxidermisten Yasaku Edogai, der einer bizarren Leidenschaft nachgeht: Er fertigt aus menschlichen Häuten Kleidung. Das bringt den Leutnant auf eine Idee: Yasuku soll Häute mit gefälschten Tätowierungen anfertigen, um so der Konkurrenz die Schatzsuche zu erschweren.\n\nSaichi, Asirpa und ihre Verbündeten können diesen Plan nicht rechtzeitig verhindern und sehen sich gezwungen, ausgerechnet mit Toshizou Hijikata, dem Anführer der entflohenen Häftlinge, und Hyakunosuke Ogata, einem abtrünnigen Soldaten der siebten Division, gemeinsame Sache zu machen. Die Reise zum Gefängnis wird gefährlicher, unter anderem weil nicht jeder Verbündete das ist, was er zu sein vorgibt. \n\nQuelle: www.anisearch.de/anime/13714",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGH5WTP4?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/golden-kamuy"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGH5WTP4?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -530160,7 +530213,7 @@
         "Golden Kamuy: Staffel 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:56.151Z"
+    "fetchedAt": "2026-12-03T06:02:58.058Z"
   },
   "102978": {
     "anisearchId": 13716,
@@ -531228,7 +531281,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:53.216Z"
+    "fetchedAt": "2026-12-03T06:19:13.741Z"
   },
   "103048": {
     "anisearchId": 13795,
@@ -531386,7 +531439,7 @@
         "The Piano Forest TV Season 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:25.354Z"
+    "fetchedAt": "2026-12-03T06:18:46.183Z"
   },
   "103050": {
     "anisearchId": 13686,
@@ -531900,7 +531953,7 @@
         "Domestic Girlfriend : Love x Dilemma"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:39.338Z"
+    "fetchedAt": "2026-12-03T06:18:59.999Z"
   },
   "103140": {
     "anisearchId": 10235,
@@ -532321,7 +532374,7 @@
         "The Sea Monster’s Children"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:32.276Z"
+    "fetchedAt": "2026-12-03T06:18:53.038Z"
   },
   "103222": {
     "anisearchId": 13765,
@@ -532562,7 +532615,7 @@
         "BSD 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:28.080Z"
+    "fetchedAt": "2026-12-03T06:19:48.204Z"
   },
   "103237": {
     "anisearchId": 13678,
@@ -533800,11 +533853,21 @@
       "runtimeMinutes": 77,
       "season": "Winter 2017/18",
       "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "Strandreleasing",
+          "url": "https://strandreleasing.com/films/have-a-nice-day/"
+        },
+        {
+          "name": "Grandfilm",
+          "url": "https://grandfilm.de/have-a-nice-day/"
+        }
+      ],
       "synonyms": [
         "Hao Ji Le (好极了)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:21.571Z"
+    "fetchedAt": "2026-12-03T06:15:05.762Z"
   },
   "103357": {
     "anisearchId": 13342,
@@ -535895,19 +535958,23 @@
         "Free! Iwatobi Swim Club 3 Special"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:41.981Z"
+    "fetchedAt": "2026-12-03T06:20:01.917Z"
   },
   "103631": {
     "anisearchId": 13727,
     "descriptionDe": "»Trinity Seven: Heavens Library & Crimson Lord«, der zweite Anime-Film aus dem »Trinity Seven«-Franchise, erzählt ein weiteres Abenteuer der Truppe um Arata, Lilith, Akio, Liese und Lugh. Als die fünf eines Tages eine Anomalie in der Wüste untersuchen sollen, werden sie plötzlich aus dem Hinterhalt angegriffen. Akio schafft es, sie zu retten, transportiert die Gruppe aber zu einem mysteriösen, in Ruinen liegenden Ort. Es dauert nicht lang, bis die Magier herausfinden, dass es sich bei hierbei um die frühere, nun zerstörte Heimat Akios handelt: Die Himmelsbibliothek – ein Ort, an dem sagenhafte Waffen zu finden seien.\n\nWährend der Angriff von eben wie vergessen scheint und Arata und Akio lieber Bondage-Spielchen mit Lugh veranstalten, nähert sich eine Gefahr, der die vier Freunde nicht gewachsen zu sein scheinen. Der »Scharlachrote Dämonenkönig« ist erwacht! Er war es, der Akios Heimat vernichtete und nun hat er es auf Lilith und Arata abgesehen. Während Letzterer gerade so mit Lughs Hilfe entkommen kann, findet Lilith sich nun in Gefangenschaft dieses mächtigen Feindes wieder.\n\nFür Arata und seine Freunde geht es nun darum, Lilith zu retten, doch dazu müssen sie alle um einiges stärker werden. Der Kampf zwischen Dämonenkönig und Dämonenkönigsanwärter beginnt! \n\nQuelle: www.anisearch.de/anime/13727",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJQFN9QQ?tag=anisearch.de-21"
+        "provider": "amazon-de",
+        "url": "https://www.amazon.de/dp/B0HFKQ7R7T?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/de/trinity-seven/trinity-seven-heavens-library-crimson-lord-heavens-library-crimson-lord-782755?ssid=348246"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJQFN9QQ?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -536007,7 +536074,7 @@
         "Trinity Seven: Heavens Library and Crimson Lord"
       ]
     },
-    "fetchedAt": "2026-11-03T04:02:49.198Z"
+    "fetchedAt": "2026-12-03T06:02:51.256Z"
   },
   "103632": {
     "anisearchId": 13734,
@@ -537986,7 +538053,8 @@
           "name": "Hiromasa YONEBAYASHI"
         },
         {
-          "name": "Yoshiyuki MOMOSE"
+          "name": "Yoshiyuki MOMOSE",
+          "role": "Direction"
         }
       ],
       "adaptedFrom": "Originalwerk",
@@ -538004,7 +538072,7 @@
         "Modest Heroes: Ponoc Short Films Theatre"
       ]
     },
-    "fetchedAt": "2026-11-03T04:17:41.067Z"
+    "fetchedAt": "2026-12-03T06:17:02.850Z"
   },
   "103888": {
     "anisearchId": 13674,
@@ -538032,12 +538100,12 @@
     "descriptionDe": "In »We Never Learn«, der Anime-Adaption zum gleichnamigen Manga von Taishi Tsutsui, folgen wir dem Oberschüler Yuiga Nariyuki, der aus armem Hause kommt und auf ein Stipendium für sein Studium hofft. Als der Schuleiter seiner Schule ihm diesbezüglich ein unwiderstehliches Angebot macht, weiß der arme Kerl jedoch noch nicht, worauf er sich da einlässt … Er soll nun den Nachhilfelehrer für die beiden Genies Rizu Ogata und Fumino Furuhashi spielen und während das zunächst klingt als wäre es ein Klacks, muss Yuiga sehr schnell feststellen, dass er sich hier einer äußerst schwierigen Aufgabe ausgeliefert sieht, an der schon ganz andere Nachhilfelehrer gescheitert sind. Rizu – ein absolutes Genie, wenn es um Naturwissenschaften und Mathematik geht – und Fumino – ein Ausnahmetalent in den Literatur- und Geisteswissenschaften – haben nämlich keinerlei Interesse an ihren eigenen Fachgebieten, sondern wollen in die Disziplin des jeweils anderen einsteigen und dort sind sie leider vollkommen aufgeschmissen und scheinbar völlig lernresistent!\n\nAls sich dann auch noch Yuigas Kindheitsfreundin, das Schwimmass Uruka Takemoto, zu der Gruppe gesellt, um ebenfalls etwas von den Lerneinheiten – und von Yuiga – abzubekommen und auch Kirisu-sensei dem jungen Mann immer häufiger über den Weg läuft, endet sein bisher so langweiliges Leben und er sowie seine Schützlinge finden ganz neuen Spaß am Lernen. \n\nQuelle: www.anisearch.de/anime/13838",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH8D7CDM?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/we-never-learn-bokuben"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH8D7CDM?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -538134,7 +538202,7 @@
         "We Can’t Study"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:30.647Z"
+    "fetchedAt": "2026-12-03T06:20:49.971Z"
   },
   "103919": {
     "anisearchId": 11049,
@@ -539541,12 +539609,12 @@
     "descriptionDe": "»Magia Record: Puella Magi Madoka Magica Side Story« ist eine Side-Story zum bekannten »Puella Magi Madoka Magica«-Franchise, die auf dem gleichnamigen »Magia Record«-Smartphone-Spiel basiert. Im Mittelpunkt steht diesmal nicht Madoka selbst, sondern die junge Iroha Tamaki. In dem florierenden Städtchen Kamihama finden sich geleitet von einer mysteriösen Macht mehr und mehr Magical Girls ein, die mit ihren von Hexen bezogenen Kräften in die Schlacht ziehen. Auch Iroha, die eines Tages nach Kamihama kam, um dort nach ihrer verschwundenen Schwester Ui zu suchen, schließt sich den übrigen Magical Girls an. Es dauert nicht lang, bis auch eine alte Bekannte ihren Auftritt hat: Homura Akemi, die in Kamihama nach einem Weg sucht, um Madoka zu retten. Nur weiß Madoka selbst davon nichts …\n\nSo findet auch Madoka ihren Weg in die Stadt, um dort ihre vermisste Freundin Homura zu finden und die Schicksale der drei Mädchen – Iroha, Madoka und Homura –, die alle um diejenigen kämpfen, die sie lieben, werden auf merkwürdige Weise miteinander verknüpft … \n\nQuelle: www.anisearch.de/anime/13854",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGX9KKK8?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/magia-record-puella-magi-madoka-magica-side-story"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGX9KKK8?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -539645,7 +539713,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:37.602Z"
+    "fetchedAt": "2026-12-03T06:20:56.839Z"
   },
   "104052": {
     "anisearchId": 13732,
@@ -541024,12 +541092,12 @@
     "descriptionDe": "»Rascal Does Not Dream of a Dreaming Girl«, der Anime-Film zur »Seishun Buta Yarou«-Light-Novel, widmet sich dem sechsten und siebten Band ebendieser. Im Mittelpunkt der Handlung steht diesmal Shouko Makinohara, die einstige Flamme Sakutas. Während Shouko sich als Mittelschülerin nach wie vor rührend um ihren kleinen Kater Hayate kümmert, der noch immer bei Sakuta und Kaede wohnt, scheint sie es nicht über sich zu bringen, ihre Eltern zu fragen, ob sie den Kater mit nach Hause nehmen darf. Nachdem Shouko den Azusagawa-Haushalt dann verlässt, ist es endlich Zeit für Sakuta sich voll und ganz seiner geliebten Mai hinzugeben, doch die traute Zweisamkeit soll nicht von langer Dauer sein, denn kaum hatte diese mit dem Kochen begonnen, klingelt es an der Tür … und dort ist keine Geringere als Shouko Makinohara – die Oberschülerin! Nachdem es Kaede zu bunt wird, als die beiden Mädels sich um Sakuta streiten und sie sich wieder in ihr Zimmer zurückzieht, beginnt Mai Shouko auszuquetschen: Was ist sie? Was will sie hier? Und was soll das Ganze? Und Shouko redet auch nicht lang um den heißen Brei herum – sie will bei Sakuta sein und mit ihm Weihnachten verbringen, denn sie liebt ihn!\n\nSakuta ist nun in der Klemme – die Frau, die er liebt oder seine vergangene erste Liebe … Doch dies ist bei Weitem nicht die einzige schwerwiegende Entscheidung, die Sakuta im Verlauf der kommenden Wochen treffen muss, denn »die Shoukos« haben noch weit mehr für ihn auf Lager! Und die mysteriöse Wunde auf seiner Brust meldet sich zu allem Überfluss auch noch zurück … \n\nQuelle: www.anisearch.de/anime/13889",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CW3QZLSS?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/rascal-does-not-dream-of-bunny-girl-senpai/de-rascal-does-not-dream-of-a-dreaming-girl-unbekannt-850431"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CW3QZLSS?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -541122,7 +541190,7 @@
         "Gekijouban Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai"
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:05.489Z"
+    "fetchedAt": "2026-12-03T06:21:24.507Z"
   },
   "104158": {
     "anisearchId": 13895,
@@ -542757,10 +542825,15 @@
         "Keine Cheats für die Liebe: Youth",
         "Love Is Hard for Otaku: Employee Trip Times",
         "Love Is Hard for an Otaku: Youth",
-        "Otaku ni Koi wa Muzukashii: Youth"
+        "Otaku ni Koi wa Muzukashii: Youth",
+        "Wotakoi OVA",
+        "Wotaku ni Koi wa Muzukashii: Shain Ryokou Kai",
+        "Wotaku ni Koi wa Muzukashii: Youth",
+        "ヲタクに恋は難しい Youth",
+        "ヲタクに恋は難しい しゃいん りょこう かい"
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:12.762Z"
+    "fetchedAt": "2026-12-03T06:21:31.355Z"
   },
   "104243": {
     "anisearchId": 13913,
@@ -542947,7 +543020,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:51.558Z"
+    "fetchedAt": "2026-12-03T06:21:10.765Z"
   },
   "104253": {
     "anisearchId": 13883,
@@ -543030,7 +543103,7 @@
         "Kotobuki: The Wasteland Squadron"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:58.534Z"
+    "fetchedAt": "2026-12-03T06:21:17.647Z"
   },
   "104257": {
     "anisearchId": 13656,
@@ -543081,16 +543154,16 @@
     "descriptionDe": "»My Hero Academia« geht in die vierte Runde und setzt die Geschichte um Deku, Shouto, Katsuki und den Rest der jungen Heldenschar fort. Nach dem harten Kampf zwischen All Might und All for One geht das Leben weiter, doch mit dem offiziellen und öffentlichen Ende von All Mights Heldenkarriere ist die Zukunft ungewiss und ohne das »Symbol des Friedens« kriecht langsam Angst in die Herzen der Menschen. Es gilt also, schnell eine neue Nummer 1 zu finden und eine Generation junger Helden zu trainieren, die eines Tages die Aufgaben ihrer Vorgänger übernehmen können. All Mights letzte Worte schwirren noch immer jedem im Kopf herum – »Jetzt bist Du dran!«. Wen meinte der Held damit? Endeavor? Deku? Oder vielleicht doch jeden einzelnen jungen und aufstrebenden Helden? Mit dieser Frage beschäftigen sich auch die Medien und so bekommt Dekus Klasse an der UA einen Überraschungsbesuch von einem Reporter, der genau dem auf den Grund gehen will!\n\nWährend Deku und seine Freunde sich mit Medien, ihrem Training, Praktika und den Erwartungen der Welt auseinandersetzen müssen, regt sich jedoch etwas in den Schatten … Nicht mehr nur die Liga der Bösewichte rund um Tomura Shigaraki, sondern auch die Mafia wittert nach dem Fall All Mights ihre Chance …! \n\nQuelle: www.anisearch.de/anime/13910",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CC5DX1T7?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/80135674"
       },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/my-hero-academia-international"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CC5DX1T7?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -543196,7 +543269,7 @@
         "My Hero Academia: Staffel 4"
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:26.703Z"
+    "fetchedAt": "2026-12-03T06:21:45.131Z"
   },
   "104278": {
     "anisearchId": 13929,
@@ -543714,7 +543787,7 @@
         "High Score Girl: Extra Stage"
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:33.665Z"
+    "fetchedAt": "2026-12-03T06:21:52.010Z"
   },
   "104308": {
     "anisearchId": 13911,
@@ -543923,7 +543996,7 @@
         "Why Are You Here Sensei!?"
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:19.723Z"
+    "fetchedAt": "2026-12-03T06:21:38.246Z"
   },
   "104327": {
     "anisearchId": 3845,
@@ -545958,7 +546031,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:15.397Z"
+    "fetchedAt": "2026-12-03T06:22:26.277Z"
   },
   "104457": {
     "anisearchId": 10215,
@@ -547384,7 +547457,7 @@
         "Even if the World Will End Tomorrow"
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:08.452Z"
+    "fetchedAt": "2026-12-03T06:22:19.422Z"
   },
   "104568": {
     "anisearchId": 12291,
@@ -547512,12 +547585,12 @@
     "descriptionDe": "»Attack on Titan: Staffel 3 (Teil 2)« ist der zweite Teil der dritten Staffel der Anime-Adaption zu Hajime Isayamas gleichnamigem Manga und knüpft nahtlos an seinen Vorgänger an. Nachdem Hanji an der Analyse des Titanenserums gescheitert war, beschloss Erwin, Levi das Serum anzuvertrauen und das Risiko in Kauf zu nehmen, es jemandem verabreichen zu müssen, der es brauche. Mit dem Plan, Mauer Maria zurückzuerobern, könnte das auch schneller der Fall sein, als den Spähern lieb ist. Die Spannungen im Trupp steigen und die Gefühle liegen brach … So kommt es während des Abendessens am Vorabend der Operation zu der einen oder anderen Aus­einander­setzung zwischen den Mitgliedern. Doch der Jubel und die Anfeuerungen der Bewohner des Trost-Distrikts am nächsten Morgen wecken erneut die Ehre und den Willen des Aufklärungstrupps, während Berthold und Reiner auf Wall Maria Wache stehen.\n\nWie wird es um Eren, Mikasa und Armin weitergehen und was hat es mit den beiden Leichen auf sich, die zwischen Eren, Mikasa und Levi einen heftigen Konflikt auslösen …? \n\nQuelle: www.anisearch.de/anime/13942",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CHN2GW12?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/series/GR751KNZY/attack-on-titan"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CHN2GW12?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -547540,7 +547613,8 @@
             "Crunchyroll",
             "Madman Entertainment",
             "Wakanim Nordic",
-            "Muse Communication Co.,Ltd."
+            "Muse Communication Co.,Ltd.",
+            "Kodansha Ltd."
           ]
         },
         {
@@ -547617,6 +547691,10 @@
         {
           "name": "Shingeki",
           "url": "https://shingeki.tv/season3/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/ataque-a-los-titanes-temporada-3-parte-2/"
         }
       ],
       "synonyms": [
@@ -547626,7 +547704,7 @@
         "Ataque a los Titanes: Tercera Temporada (2da Parte)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:22.386Z"
+    "fetchedAt": "2026-12-03T06:22:33.158Z"
   },
   "104580": {
     "anisearchId": 14001,
@@ -548138,7 +548216,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:29.355Z"
+    "fetchedAt": "2026-12-03T06:22:40.017Z"
   },
   "104712": {
     "anisearchId": 13575,
@@ -548303,7 +548381,7 @@
         "Raidbackers"
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:36.311Z"
+    "fetchedAt": "2026-12-03T06:22:46.870Z"
   },
   "104722": {
     "anisearchId": 13950,
@@ -548407,7 +548485,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:50.256Z"
+    "fetchedAt": "2026-12-03T06:23:00.583Z"
   },
   "104723": {
     "anisearchId": 13949,
@@ -549790,7 +549868,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:57.242Z"
+    "fetchedAt": "2026-12-03T06:23:07.443Z"
   },
   "105119": {
     "anisearchId": 13928,
@@ -549877,7 +549955,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:54.534Z"
+    "fetchedAt": "2026-12-03T06:03:04.877Z"
   },
   "105143": {
     "anisearchId": 13833,
@@ -550252,7 +550330,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:11.184Z"
+    "fetchedAt": "2026-12-03T06:23:21.168Z"
   },
   "105191": {
     "anisearchId": 13988,
@@ -550479,7 +550557,7 @@
         "Aggretsuko 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:46.250Z"
+    "fetchedAt": "2026-12-03T06:19:06.855Z"
   },
   "105228": {
     "anisearchId": 13982,
@@ -550778,7 +550856,7 @@
       "season": "Winter 2018/19",
       "adaptedFrom": "Originalwerk"
     },
-    "fetchedAt": "2026-11-03T04:24:25.078Z"
+    "fetchedAt": "2026-12-03T06:23:34.899Z"
   },
   "105246": {
     "anisearchId": 13985,
@@ -551014,12 +551092,12 @@
     "descriptionDe": "In »Dr. Stone«, der Anime-Adaption zu Riichirou Inagakis gleichnamigem Manga, begegnen wir dem Jungen Taiju Ooki. Taiju ist schon seit Jahren in seine Klassenkameradin Yuzuriha Ogawa verliebt und heute soll es endlich so weit sein – heute ist der Tag gekommen, an dem er ihr seine Liebe gesteht! Nachdem er sich also einen letzten Pep-Talk bei seinem besten Freund, dem Leiter des Wissenschaftsclubs, Senkuu Ishigami, abgeholt hat, geht es los. Er und Yuzuriha sind allein beim alten Kampferbaum auf dem Schulgelände und während die übrigen Mitglieder des Wissenschaftsclubs verschiedene Beträge darauf setzen, dass Taiju eine Abfuhr erhält, bemerkt dieser ein gleißend helles Licht am Horizont … Er wirft sich schützend vor seine Angebetete, doch leider vergebens. Er, Yuzuriha, Senkuu und der ganze Rest der Welt werden durch dieses grelle Licht versteinert …\n\n5. Oktober 5738: Taiju, dessen Bewusstsein über 3000 Jahre damit zugebracht hat, an Yuzuriha und seine Gefühle für sie zu denken, schafft es, seinem steinernem Gefängnis zu entkommen. Nun findet er sich einer Welt aus Statuen wieder; unzählige davon überwuchert und zerstört. Die Natur holte sich zurück, was die Menschen ihr nahmen … Aufgeben kommt für Taiju jedoch nicht infrage! Seine geliebte Yuzuriha ist noch immer sicher bei dem alten Kampferbaum und als er seinen besten Freund Senkuu wiedersieht, der schon seit Monaten wieder lebendig ist, beschließen die beiden, die menschliche Zivilisation wieder zum Leben zu erwecken – mit der Macht der Wissenschaft! \n\nQuelle: www.anisearch.de/anime/13989",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0C8X5VZRN?tag=anisearch.de-21"
-      },
-      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/81046193"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0C8X5VZRN?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -551139,16 +551217,12 @@
         "Doctor Stone"
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:39.130Z"
+    "fetchedAt": "2026-12-03T06:23:48.760Z"
   },
   "105334": {
     "anisearchId": 13991,
     "descriptionDe": "Nach einer Familientragödie steht die Welt für die 16-jahrige Oberschülerin Tooru Honda Kopf. Sie packt ihre Sachen und zieht aus … in ein Zelt! Unglücklicherweise stellt sie ihr Zelt auf einem Privatgrundstück des mysteriösen Souma-Clans auf und es dauert nicht lang, bis der Besitzer ihr Geheimnis herausfindet. Doch der Souma-Clan hat sein ganz eigenes Geheimnis, wie Tooru bald erfahren soll. Denn wenn Mitglieder des Clans von einer Person des anderen Geschlechts umarmt werden, verwandeln sie sich in die Tiere der chinesischen Sternzeichen. \n\nQuelle: www.anisearch.de/anime/13991",
     "streams": [
-      {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0G6HF46PV?tag=anisearch.de-21"
-      },
       {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/fruits-basket"
@@ -551162,12 +551236,8 @@
         "url": "https://akibapasstv.vhx.tv/products/fruits-basket-de-season-1-2"
       },
       {
-        "provider": "akibapass",
-        "url": "https://akibapassshop.de/Fruits-Basket-Season-11-DIGITAL_2?ref=anisearch"
-      },
-      {
-        "provider": "akibapass",
-        "url": "https://akibapasstv.vhx.tv/products/fruits-basket-de-season-1-1"
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0G6HF46PV?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -551275,7 +551345,7 @@
         "Fruits Basket (2019)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:32.047Z"
+    "fetchedAt": "2026-12-03T06:23:41.782Z"
   },
   "105387": {
     "anisearchId": 13986,
@@ -551459,7 +551529,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:22:40.638Z"
+    "fetchedAt": "2026-12-03T06:21:58.879Z"
   },
   "105401": {
     "anisearchId": 15359,
@@ -551760,7 +551830,8 @@
           "dubbed": true,
           "released": "01.07.2021",
           "publisher": [
-            "Netflix, Inc."
+            "Netflix, Inc.",
+            "Odex Private Limited"
           ]
         },
         {
@@ -551840,15 +551911,23 @@
       "adaptedFrom": "Originalwerk",
       "websites": [
         {
+          "name": "X",
+          "url": "https://x.com/gundam_hathaway"
+        },
+        {
           "name": "Gundam Hathaway",
           "url": "https://gundam-hathaway.net/"
+        },
+        {
+          "name": "Odex",
+          "url": "https://www.odex.sg/copy-of-2026-gundam-h2-live-1"
         }
       ],
       "synonyms": [
         "Mobile Suit Gundam: Hathaway’s Flash"
       ]
     },
-    "fetchedAt": "2026-11-03T04:18:22.672Z"
+    "fetchedAt": "2026-12-03T06:17:44.101Z"
   },
   "105596": {
     "anisearchId": 14588,
@@ -552020,12 +552099,12 @@
     "descriptionDe": "Die Welt ist ein gefährlicher Ort für den menschlichen Organismus! Das muss auch eine ganz normale Zelle erfahren. Diese ist gelangweilt von ihren monotonen Pflichten und ist so ziemlich genervt von den nervigen T-Killerzellen-Nachbarn. Daher freundet sie sich mit einer seltsamen Zelle an, die nicht spricht und auch einen seltsamen Hut trägt. Zusammen ärgern sie andere Zellen und haben jede Menge Spaß, bis zu dem Zeitpunkt als sich die bisher stumme Zelle offenbart: Sie ist von einem Virus infiziert, der durch den Hut dargestellt wird. Kurz darauf greift sie auch schon die normale Zelle an. Wird die Rettung rechtzeitig eintreffen, bevor die Zelle ebenfalls infiziert wird? \n\nQuelle: www.anisearch.de/anime/13998",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B085X377WQ?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/cells-at-work/episode-14-the-common-cold-848341"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B085X377WQ?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -552106,7 +552185,7 @@
         "Cells at Work! El resfriado común"
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:46.052Z"
+    "fetchedAt": "2026-12-03T06:23:55.758Z"
   },
   "105663": {
     "anisearchId": 13705,
@@ -552349,7 +552428,7 @@
         "Seven Seeds"
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:53.002Z"
+    "fetchedAt": "2026-12-03T06:24:02.646Z"
   },
   "105857": {
     "anisearchId": 14051,
@@ -554259,7 +554338,7 @@
         "Pokémon Movie 22: Mewto Strikes Back Evolution"
       ]
     },
-    "fetchedAt": "2026-11-03T04:19:18.441Z"
+    "fetchedAt": "2026-12-03T06:18:39.268Z"
   },
   "106319": {
     "anisearchId": 14032,
@@ -556826,12 +556905,12 @@
     "descriptionDe": "Obwohl Masayoshi bekehrt ist und seine Sünden gestanden hat, verändert sich nichts. Die Menschen scheinen es nichts realisieren zu wollen. Ren und sein Team müssen sich nun ihrem bisher größten Feind stellen: Der Gesellschaft selbst. Doch dahinter scheint noch eine weitere Entität die Fäden zu ziehen … Diesmal geht es um alles oder nichts. Das Schicksal der Menschheit liegt in den Händen des Tricksters. \n\nQuelle: www.anisearch.de/anime/14139",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH2BVBYC?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/persona5-the-animation/de-persona5-the-animation-stars-and-ours-850110"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH2BVBYC?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -556894,7 +556973,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-03T04:22:47.574Z"
+    "fetchedAt": "2026-12-03T06:22:05.726Z"
   },
   "106915": {
     "anisearchId": 14077,
@@ -559270,7 +559349,7 @@
         "Haikyuu!! OAD"
       ]
     },
-    "fetchedAt": "2026-11-03T04:06:52.861Z"
+    "fetchedAt": "2026-12-03T06:06:57.772Z"
   },
   "107352": {
     "anisearchId": 20369,
@@ -559419,7 +559498,7 @@
           "title": "White Snake",
           "status": "Abgeschlossen",
           "dubbed": true,
-          "released": "02.02.2022",
+          "released": "09.02.2022",
           "publisher": [
             "KMBO"
           ]
@@ -559437,13 +559516,21 @@
         {
           "name": "Gkids",
           "url": "https://gkids.com/films/white-snake/"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/la-serpiente-blanca/"
+        },
+        {
+          "name": "Kmbofilms",
+          "url": "https://www.kmbofilms.com/distribution/white-snake-film/"
         }
       ],
       "synonyms": [
         "White Snake: The Origins"
       ]
     },
-    "fetchedAt": "2026-11-03T04:24:59.955Z"
+    "fetchedAt": "2026-12-03T06:24:09.500Z"
   },
   "107372": {
     "anisearchId": 13958,
@@ -564019,7 +564106,7 @@
         "Digimon Adventure: The New Movie"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:23.688Z"
+    "fetchedAt": "2026-12-03T06:20:43.086Z"
   },
   "108266": {
     "anisearchId": 14238,
@@ -566706,7 +566793,7 @@
         "Special Crime Investigation Unit - Special 7"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:03.136Z"
+    "fetchedAt": "2026-12-03T06:03:11.681Z"
   },
   "108577": {
     "anisearchId": 14279,
@@ -573459,7 +573546,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-11-03T04:24:18.136Z"
+    "fetchedAt": "2026-12-03T06:23:28.030Z"
   },
   "109603": {
     "anisearchId": 14417,
@@ -575631,6 +575718,10 @@
           "url": "https://www.wildbunch-germany.de/movie/der-junge-und-der-reiher"
         },
         {
+          "name": "Cinetopia",
+          "url": "https://www.cinetopia.cl/amy_movie/el-nino-y-la-garza/"
+        },
+        {
           "name": "Vertigofilms",
           "url": "https://vertigofilms.es/movie/el-chico-y-la-garza/"
         },
@@ -575644,7 +575735,7 @@
         "El Niño y la Garza"
       ]
     },
-    "fetchedAt": "2026-11-03T04:13:02.195Z"
+    "fetchedAt": "2026-12-03T06:12:55.031Z"
   },
   "110028": {
     "anisearchId": 14442,
@@ -579020,16 +579111,16 @@
         "url": "https://www.amazon.de/dp/B09C12YM3H?tag=anisearch.de-21"
       },
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CGST24GP?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/arte"
       },
       {
         "provider": "maxdome",
         "url": "https://store.maxdome.de/arte-s01-se40092040"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CGST24GP?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -579126,7 +579217,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:10.108Z"
+    "fetchedAt": "2026-12-03T06:03:18.497Z"
   },
   "110578": {
     "anisearchId": 12125,
@@ -618496,7 +618587,7 @@
       "runtimeMinutes": 8,
       "season": "Herbst 2018"
     },
-    "fetchedAt": "2026-11-03T04:23:01.461Z"
+    "fetchedAt": "2026-12-03T06:22:12.572Z"
   },
   "119846": {
     "anisearchId": 12071,
@@ -628834,7 +628925,7 @@
         "The Legend of Sealed Book"
       ]
     },
-    "fetchedAt": "2026-11-03T04:15:35.415Z"
+    "fetchedAt": "2026-12-03T06:15:19.629Z"
   },
   "123148": {
     "anisearchId": 11203,
@@ -687637,6 +687728,12 @@
       "runtimeMinutes": 88,
       "season": "Winter 2011/12",
       "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "Mfa Film",
+          "url": "https://www.mfa-film.de/kino/id/speckles-die-abenteuer-eines-dinosauriers-1"
+        }
+      ],
       "synonyms": [
         "Dino King: Speckles Big Adventure",
         "Speckles: The Tarbosaurus",
@@ -687644,7 +687741,7 @@
         "The Dino King"
       ]
     },
-    "fetchedAt": "2026-11-03T04:07:48.799Z"
+    "fetchedAt": "2026-12-03T06:07:52.347Z"
   },
   "141167": {
     "anisearchId": 15288,
@@ -704331,7 +704428,7 @@
         "Green Dakara x Mirai no Mirai"
       ]
     },
-    "fetchedAt": "2026-11-03T04:20:48.943Z"
+    "fetchedAt": "2026-12-03T06:20:08.790Z"
   },
   "145852": {
     "anisearchId": 17948,
@@ -797288,7 +797385,7 @@
           "title": "Tokyo Revengers: Santen Sensou-hen",
           "titleNative": "Tokyo Revengers: Santen Sensō-hen",
           "status": "Laufend",
-          "released": "03.10.2026 - ?"
+          "released": "03.10.2026 - 26.12.2026"
         },
         {
           "language": "Englisch",
@@ -797341,12 +797438,8 @@
           ]
         }
       ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
       "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
+      "episodes": 13,
       "season": "Herbst 2026",
       "studios": [
         "LIDEN FILMS Inc."
@@ -797401,7 +797494,7 @@
         "Tokyo Revengers: War of the Three Titans"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:17.071Z"
+    "fetchedAt": "2026-12-03T06:03:25.303Z"
   },
   "178084": {
     "anisearchId": 19367,
@@ -829134,7 +829227,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-03T04:11:17.818Z"
+    "fetchedAt": "2026-12-03T06:11:18.536Z"
   },
   "187053": {
     "anisearchId": 14647,
@@ -829188,7 +829281,7 @@
         "Calico Critters: Mini Episodes - Ivy"
       ]
     },
-    "fetchedAt": "2026-11-03T04:23:43.287Z"
+    "fetchedAt": "2026-12-03T06:22:53.717Z"
   },
   "187054": {
     "anisearchId": 14648,
@@ -832746,7 +832839,7 @@
         "Kkoma-beoseu Tayo 2"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:02.854Z"
+    "fetchedAt": "2026-12-03T06:20:22.504Z"
   },
   "188056": {
     "anisearchId": 12295,
@@ -832798,7 +832891,7 @@
         "Kkoma-beoseu Tayo 3"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:09.809Z"
+    "fetchedAt": "2026-12-03T06:20:29.348Z"
   },
   "188057": {
     "anisearchId": 12297,
@@ -832886,7 +832979,7 @@
         "Kkoma-beoseu Tayo 4"
       ]
     },
-    "fetchedAt": "2026-11-03T04:21:16.759Z"
+    "fetchedAt": "2026-12-03T06:20:36.195Z"
   },
   "188059": {
     "anisearchId": 17351,
@@ -832924,7 +833017,7 @@
       "episodes": 26,
       "season": "Sommer 2018"
     },
-    "fetchedAt": "2026-11-03T04:24:04.185Z"
+    "fetchedAt": "2026-12-03T06:23:14.284Z"
   },
   "188062": {
     "anisearchId": 17353,
@@ -837052,7 +837145,7 @@
         "Meine ganz besondere Hochzeit (2026)"
       ]
     },
-    "fetchedAt": "2026-11-03T04:03:24.019Z"
+    "fetchedAt": "2026-12-03T06:03:32.098Z"
   },
   "190143": {
     "anisearchId": 20450,
@@ -871129,7 +871222,7 @@
       ],
       "broadcast": "Samstag 18:25 (JST)"
     },
-    "fetchedAt": "2026-11-03T04:03:30.924Z"
+    "fetchedAt": "2026-12-03T06:03:38.923Z"
   },
   "212876": {
     "anisearchId": 21587,

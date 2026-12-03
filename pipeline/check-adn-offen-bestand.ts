@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { bewerteOffenDatei } from './lib/adn-offen-wache.ts'
 import { laufendOhneZuordnung, type OffeneSerie, type OffenLage, type OffenSeit } from './lib/adn-offen-seit.ts'
 import { todayIso } from '../shared/time.ts'
+import { ohneTote } from './lib/cartoon-aufnahme.ts'
+import type { CartoonEintrag } from './lib/cartoons.ts'
 
 const lies = <T>(datei: string, leer: T): T => (existsSync(datei) ? (JSON.parse(readFileSync(datei, 'utf8')) as T) : leer)
 
@@ -19,7 +21,7 @@ export function leseOffenLage(wurzel: string, heute: string): OffenLage {
     const shows = lies<{ shows: { showId: number; episodes: { date?: string }[] }[] }>(`${wurzel}/data/${name}`, { shows: [] }).shows
     for (const s of shows) for (const e of s.episodes) if (e.date && e.date > (letzteFolge.get(s.showId) ?? '')) letzteFolge.set(s.showId, e.date)
   }
-  const cartoons = Object.values(lies<Record<string, { adnId?: number }>>(`${wurzel}/data/cartoons.json`, {}))
+  const cartoons = Object.values(ohneTote(lies<Record<string, CartoonEintrag>>(`${wurzel}/data/cartoons.json`, {})))
   return {
     heute,
     seit: lies<OffenSeit>(`${wurzel}/data/adn-offen-seit.json`, {}),

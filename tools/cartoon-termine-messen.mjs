@@ -29,6 +29,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { todayIso } from '../shared/time.ts'
+import { ohneTote } from '../pipeline/lib/cartoon-aufnahme.ts'
 
 const SCHLUESSEL = process.env.TMDB_API_KEY
 if (!SCHLUESSEL) {
@@ -38,7 +39,7 @@ if (!SCHLUESSEL) {
 
 const N = Number(/--n[= ](\d+)/.exec(process.argv.join(' '))?.[1] ?? 100)
 const heute = todayIso()
-const bestand = Object.values(JSON.parse(readFileSync('data/cartoons.json', 'utf8')))
+const bestand = Object.values(ohneTote(JSON.parse(readFileSync('data/cartoons.json', 'utf8'))))
 
 /* Immer dieselbe Stichprobe: Ein fester Startwert macht die Messung wiederholbar. */
 let same = 20260912

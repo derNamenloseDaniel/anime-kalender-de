@@ -33,17 +33,30 @@ function api(pfad) {
   return JSON.parse(execFileSync('gh', ['api', '--paginate', '--slurp', pfad], { encoding: 'utf8', timeout: 20000 })).flat()
 }
 
-/** Hat der aktuelle Kopf des PR mindestens einen fehlgeschlagenen Check? */
-function kopfIstRot(pr) {
-  const gh = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8', timeout: 20000 })
-  const kopf = gh(`repos/${REPO}/pulls/${pr}`, '--jq', '.head.sha').trim()
-  if (!kopf) return false
-  const laeufe = JSON.parse(gh(`repos/${REPO}/commits/${kopf}/check-runs?per_page=100`)).check_runs || []
-  return laeufe.some((c) => c.conclusion === 'failure')
+// Nur die Kette zählt; Prüfer- und Review-Checks („ändern“ des CI-Prüfers) öffnen die Sperre nicht.
+const KETTEN_CHECK = /^(Kette – |PR-Datenbau|PR-Aussehen|PR-Prüfkette)/
+
+/** Hat einer der Check-Läufe ({name, conclusion}) der Kette `failure`? Rein. */
+function ketteRot(laeufe) {
+  return laeufe.some((c) => c.conclusion === 'failure' && KETTEN_CHECK.test(c.name || ''))
 }
 
-/** Grund für die Ablehnung oder null. */
-function pruefe(input) {
+/** Check-Läufe des aktuellen Kopfs; Netz. */
+function kopfLaeufe(pr) {
+  const gh = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8', timeout: 20000 })
+  const kopf = gh(`repos/${REPO}/pulls/${pr}`, '--jq', '.head.sha').trim()
+  if (!kopf) return []
+  return JSON.parse(gh(`repos/${REPO}/commits/${kopf}/check-runs?per_page=100`)).check_runs || []
+}
+
+const NETZ = {
+  kommentare: (pr) => api(`repos/${REPO}/issues/${pr}/comments`),
+  commits: (pr) => api(`repos/${REPO}/pulls/${pr}/commits`).map((c) => ({ sha: c.sha, committer: c.commit?.committer?.date })),
+  laeufe: kopfLaeufe,
+}
+
+/** Grund für die Ablehnung oder null; `quelle` ersetzt das Netz im Test. */
+function pruefe(input, quelle = NETZ) {
   if (!/(^|__)RemoteTrigger$/.test(String(input?.tool_name))) return null
   const e = input.tool_input || {}
   if (e.action !== 'run' && e.action !== 'update') return null
@@ -51,11 +64,11 @@ function pruefe(input) {
   const pr = prNummer(JSON.stringify(e.body))
   if (!pr) return null
   try {
-    const kommentare = api(`repos/${REPO}/issues/${pr}/comments`)
-    const commits = api(`repos/${REPO}/pulls/${pr}/commits`).map((c) => ({ sha: c.sha, committer: c.commit?.committer?.date }))
+    const kommentare = quelle.kommentare(pr)
+    const commits = quelle.commits(pr)
     let r = entscheide(pr, kommentare, commits)
     // Check-Läufe nur nachladen, wenn die Sperre sonst griffe.
-    if (!r.erlaubt) r = entscheide(pr, kommentare, commits, kopfIstRot(pr))
+    if (!r.erlaubt) r = entscheide(pr, kommentare, commits, ketteRot(quelle.laeufe(pr)))
     return r.erlaubt ? null : r.grund
   } catch (err) {
     process.stderr.write(`nachbesserungs-sperre: nicht geprüft (${String(err.message).split('\n')[0]})\n`)
@@ -63,4 +76,4 @@ function pruefe(input) {
   }
 }
 
-module.exports = { pruefe, entscheide, prNummer }
+module.exports = { pruefe, entscheide, prNummer, ketteRot }

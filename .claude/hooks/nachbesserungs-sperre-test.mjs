@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 
-const { entscheide, prNummer, pruefe } = createRequire(import.meta.url)('./nachbesserungs-sperre.js')
+const { entscheide, prNummer, pruefe, ketteRot } = createRequire(import.meta.url)('./nachbesserungs-sperre.js')
 const urteil = { body: '## Prüfer\nUrteil: **aendern**', created_at: '2026-11-23T17:48:54Z' }
 const nachtrag = { body: 'Nachtrag: alle Punkte umgesetzt', created_at: '2026-11-23T17:50:13Z' }
 const commit = { sha: 'abcdef1234567', committer: '2026-11-23T17:49:30Z' }
@@ -49,4 +49,18 @@ assert.equal(rt('run', undefined), null, 'run ohne Body: frei')
 assert.equal(rt('list', { prompt: 'Nachbesserung PR 4747' }), null, 'list: frei')
 assert.equal(rt('update', { enabled: false }), null, 'update ohne Prompt: frei')
 assert.equal(rt('update', { prompt: 'Nachbesserung PR 4747' }, 'Bash'), null, 'anderes Werkzeug: frei')
+// Nur Kette-Checks öffnen die Sperre.
+assert.equal(ketteRot([{ name: 'Kette – Logik 1', conclusion: 'failure' }]), true)
+assert.equal(ketteRot([{ name: 'PR-Datenbau', conclusion: 'failure' }]), true)
+assert.equal(ketteRot([{ name: 'Prüfer-Review', conclusion: 'failure' }]), false, 'Prüfer-Check zählt nicht')
+assert.equal(ketteRot([{ name: 'Kette – Logik 1', conclusion: 'success' }, { name: 'Fremd', conclusion: 'failure' }]), false, 'fremder Check rot')
+assert.equal(ketteRot([]), false)
+
+// Verdrahtung in pruefe() mit Attrappe statt Netz.
+const quelle = (laeufe) => ({ kommentare: () => [urteil, nachtrag], commits: () => [], laeufe: () => laeufe })
+const eingabe = { tool_name: 'RemoteTrigger', tool_input: { action: 'run', body: { prompt: 'Nachbesserung PR 5767' } } }
+assert.equal(pruefe(eingabe, quelle([{ name: 'Kette – Logik 1', conclusion: 'failure' }])), null, 'Kette rot → erlaubt')
+assert.match(pruefe(eingabe, quelle([{ name: 'Kette – Logik 1', conclusion: 'success' }])), /schon nachgebessert/, 'Kette grün → gesperrt')
+assert.match(pruefe(eingabe, quelle([{ name: 'Prüfer-Review', conclusion: 'failure' }])), /schon nachgebessert/, 'nur Prüfer rot → gesperrt')
+assert.equal(pruefe(eingabe, { ...quelle([]), kommentare: () => { throw new Error('netz') } }), null, 'Netzfehler → durchlassen')
 console.log('nachbesserungs-sperre-test: ok')

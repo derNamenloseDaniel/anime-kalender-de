@@ -6,7 +6,10 @@ const { prNummer, setzeEntwurf } = createRequire(import.meta.url)('./pruefer-ent
 const agent = (subagent_type, prompt, tool_name = 'Agent') => ({ tool_name, tool_input: { subagent_type, prompt } })
 
 assert.equal(prNummer(agent('pruefer', 'Prüfe PR 5769 gegen die Liste')), 5769)
-assert.equal(prNummer(agent('pruefer', 'Prüfe #5769')), 5769, '#-Form')
+assert.equal(prNummer(agent('pruefer', 'Prüfe #5769')), null, 'nur #N zählt nicht')
+assert.equal(prNummer(agent('pruefer', 'Basis #5700 zuerst. Prüfe PR 5793')), 5793, 'Basis-#N ignoriert')
+assert.equal(prNummer(agent('pruefer', 'Prüfe 5793, vgl. #4420')), null, 'Vergleichs-#N zählt nicht')
+assert.equal(prNummer(agent('pruefer', 'Basis PR 5700 zuerst. Prüfe PR 5793')), 5793, '„Prüfe PR N“ schlägt die erste PR-Nummer')
 assert.equal(prNummer(agent('pruefer', 'Prüfe PR #5769'), ), 5769, 'PR #-Form')
 assert.equal(prNummer(agent('pruefer', 'Prüfe PR 5769', 'Task')), 5769, 'Task wie Agent')
 assert.equal(prNummer(agent('bauer', 'Baue PR 5769 nach')), null, 'anderer Agent-Typ')

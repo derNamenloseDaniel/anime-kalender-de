@@ -10,8 +10,10 @@ function prNummer(input) {
   if (!/^(Agent|Task)$/.test(String(input?.tool_name))) return null
   const e = input.tool_input || {}
   if (e.subagent_type !== 'pruefer') return null
-  const m = /PR\s*#?(\d{3,6})|#(\d{3,6})/.exec(String(e.prompt || ''))
-  return m ? Number(m[1] || m[2]) : null
+  // „Prüfe PR N“ zuerst (das Ziel), sonst die erste „PR N“; ein bloßes „#N“ zählt nicht (Basis-PR, Vergleichs-PR).
+  const text = String(e.prompt || '')
+  const m = /Prüf\w*\s+PR\s*#?(\d{3,6})/i.exec(text) || /\bPR\s*#?(\d{3,6})/.exec(text)
+  return m ? Number(m[1]) : null
 }
 
 function ghUndo(pr) {

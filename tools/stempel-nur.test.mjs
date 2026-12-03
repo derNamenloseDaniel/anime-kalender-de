@@ -33,7 +33,7 @@ test('echter Fall 42144c8316: eine echte Änderung (empfehlung.json) macht den C
   const r = nurStempel([
     { pfad: 'public/data/meta.json', alt: meta('2026-11-29T07:11:29.451Z'), neu: meta('2026-11-29T08:13:33.068Z') },
     { pfad: 'public/data/empfehlung.json', alt: '{"pool":1518}', neu: '{"pool":1519}' },
-  ])
+  ], JETZT)
   assert.equal(r.ja, false)
   assert.deepEqual(r.echt, ['public/data/empfehlung.json'])
 })
@@ -165,7 +165,7 @@ test('aenderungenAusGit: liest nur geänderte Pfade mit Regel (HEAD gegen Index)
     ['data/bestand-historie.jsonl', true],
     ['daniel-zum-abarbeiten/listen/17-vorfaelle.md', true],
   ])
-  assert.deepEqual(nurStempel(liste).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json', 'data/bestand-historie.jsonl', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'])
+  assert.deepEqual(nurStempel(liste, JETZT).echt, ['public/data/meta-neu.json', 'public/data/titles.json', 'data/source-health.json', 'data/bestand-historie.jsonl', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md'])
 })
 
 test('JSON-Regeln: Stempel in Listen zählen, ein Nicht-Stempel unter lastRun und ein anderer Zeitwert (leerSeit) sind echt', () => {
@@ -227,5 +227,5 @@ test('Zweifel ist echt: abruf-stempel.json (steuert den nächsten Abruf), neue D
   assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: null, neu: meta('2026-11-29T10:09:15.090Z') }), false)
   assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: null }), false)
   assert.equal(aenderungNurStempel({ pfad: 'public/data/meta.json', alt: meta('2026-11-29T10:09:15.090Z'), neu: '{kaputt' }), false)
-  assert.equal(nurStempel([]).ja, false)
+  assert.equal(nurStempel([], JETZT).ja, false)
 })

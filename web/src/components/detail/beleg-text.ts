@@ -6,22 +6,22 @@ export interface BelegAngabe {
   herkunft?: StreamLink['herkunft']
   /** Datum des JustWatch-Befunds, nur wo der Ton allein von JustWatch stammt. */
   stand?: string
-  /** Belege des Baus, stärkster zuerst (`StreamLink.dubBeleg`); der Hinweis nennt den ersten. */
-  beleg?: readonly string[]
+  /** Der stärkste Beleg des Baus (`StreamLink.dubBeleg`). */
+  beleg?: string
 }
 
 export type BelegArt = 'justwatch' | 'hand' | 'katalog' | 'meldung' | 'tonspur' | 'handbeleg' | 'allgemein'
 
-/** Der erste Beleg des Baus als Art und Datum (`hand@2026-11-12` → hand, 2026-11-12); unbekannte Arten zählen nicht. */
-function ersterBeleg(beleg: readonly string[] | undefined): { art: BelegArt; datum: string } | undefined {
-  const [art, datum = ''] = (beleg?.[0] ?? '').split('@')
+/** Der Beleg des Baus als Art und Datum (`hand@2026-11-12` → hand, 2026-11-12); unbekannte Arten zählen nicht. */
+function zerlegeBeleg(beleg: string | undefined): { art: BelegArt; datum: string } | undefined {
+  const [art, datum = ''] = (beleg ?? '').split('@')
   return art === 'hand' || art === 'katalog' || art === 'meldung' || art === 'tonspur' ? { art, datum } : undefined
 }
 
 /** Welcher Beleg-Hinweis gilt; steht als `data-beleg` am Abzeichen, damit Wächter die Verdrahtung sehen. */
 export function belegArt(art: 'belegt' | 'jwDeutsch', beleg: BelegAngabe | undefined): BelegArt {
   if (art === 'jwDeutsch') return 'justwatch'
-  const erster = ersterBeleg(beleg?.beleg)
+  const erster = zerlegeBeleg(beleg?.beleg)
   if (erster) return erster.art
   return beleg?.herkunft === 'handbeleg' ? 'handbeleg' : 'allgemein'
 }
@@ -45,7 +45,7 @@ function datumDeutsch(iso: string | undefined): string {
 /** Der Hinweis am Abzeichen „✓ Deutsch“: was belegt ist und, soweit der Datensatz es am Weg trägt, wodurch und seit wann. */
 export function belegText(art: 'belegt' | 'jwDeutsch', beleg: BelegAngabe | undefined, t: Translate): string {
   const welche = belegArt(art, beleg)
-  const datum = datumDeutsch(welche === 'justwatch' ? beleg?.stand : ersterBeleg(beleg?.beleg)?.datum)
+  const datum = datumDeutsch(welche === 'justwatch' ? beleg?.stand : zerlegeBeleg(beleg?.beleg)?.datum)
   /* Ohne Datum fällt „Stand …“ weg: die Kurzfassung desselben Belegs statt eines Satzes mit Loch. */
   if (!datum && (welche === 'hand' || welche === 'katalog')) return t(welche === 'hand' ? 'detail.belegHandOhne' : 'detail.belegKatalogOhne')
   return t(SCHLUESSEL[welche], { datum })

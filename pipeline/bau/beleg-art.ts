@@ -86,14 +86,14 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   ].filter(Boolean)
 }
 
-/** Schreibt `dubBeleg` an jeden belegten Weg, der mindestens einen Beleg hat; gibt die Zahl der Wege mit Eintrag zurück. */
+/** Schreibt den stärksten Beleg als `dubBeleg` an jeden belegten Weg, der mindestens einen hat (das Panel liest nur diesen); gibt die Zahl der Wege mit Eintrag zurück. */
 export function kennzeichneBelege(titel: Iterable<Title>, q: BelegQuellen): number {
   let n = 0
   for (const t of titel) {
     for (const s of t.streams ?? []) {
       const arten = belegArtenVon(t.id, s, q)
       if (arten.length) {
-        s.dubBeleg = arten
+        s.dubBeleg = arten[0]
         n++
       } else delete s.dubBeleg
     }

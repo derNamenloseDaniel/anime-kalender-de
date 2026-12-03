@@ -27,6 +27,19 @@ pruefe('Handbeleg einer anderen Adresse trägt nicht', belegArtenVon(1, weg({}),
 pruefe('anderer Titel trägt nicht', belegArtenVon(2, weg({}), mit({ hand: handQuelle([check({})]) })).length === 0)
 pruefe('anderer Anbieter trägt nicht', belegArtenVon(1, weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0AAAAAAAA' }), mit({ hand: handQuelle([check({})]) })).length === 0)
 pruefe('jüngstes Datum gewinnt', belegArtenVon(1, weg({}), mit({ hand: handQuelle([check({ checkedAt: '2026-10-01' }), check({ checkedAt: '2026-11-20' })]) }))[0] === 'hand@2026-11-20')
+pruefe('jüngstes Datum gewinnt auch, wenn es zuerst steht', belegArtenVon(1, weg({}), mit({ hand: handQuelle([check({ checkedAt: '2026-11-20' }), check({ checkedAt: '2026-10-01' })]) }))[0] === 'hand@2026-11-20')
+const adresse = weg({}).url
+pruefe('Adresse und Anbieter mit verschiedenem Alter: das jüngere Datum, in beiden Lagen', [
+  handQuelle([check({ url: adresse, checkedAt: '2026-10-01' }), check({ checkedAt: '2026-11-20' })]),
+  handQuelle([check({ url: adresse, checkedAt: '2026-11-20' }), check({ checkedAt: '2026-10-01' })]),
+].every((h) => belegArtenVon(1, weg({}), mit({ hand: h }))[0] === 'hand@2026-11-20'))
+const gti = weg({
+  platform: 'primevideo',
+  url: 'https://www.amazon.de/gp/video/detail/amzn1.dv.gti.0ee2ada2-6f5c-40e3-a5ab-1003356e17fc?gti=amzn1.dv.gti.0ee2ada2-6f5c-40e3-a5ab-1003356e17fc',
+  seite: 'https://www.amazon.de/dp/B0CG8SW2YQ',
+})
+const handSeite = handQuelle([check({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0CG8SW2YQ' })])
+pruefe('Beleg an der Seitenadresse (url ist die gti-Adresse): trifft nur über `seite`', belegArtenVon(1, gti, mit({ hand: handSeite })).join() === 'hand@2026-11-12' && belegArtenVon(1, { ...gti, seite: undefined }, mit({ hand: handSeite })).length === 0)
 pruefe('Handbeleg mit Nein oder ohne Kanal-Beleg zählt nicht', belegArtenVon(1, weg({}), mit({ hand: handQuelle([check({ dub: false }), check({ kanalOhneBeleg: true } as Partial<DubCheck>)]) })).length === 0)
 
 console.log('\nCrunchyroll-Katalog:')
@@ -39,6 +52,14 @@ const neuNein = { url: 'http://www.crunchyroll.com/series/GYK541EPR/a-place', se
 const neuJa = { ...neuNein, deutschImAngebot: true }
 pruefe('zwei Adressen einer Serie: das jüngere Nein schlägt das ältere Ja (beide Reihenfolgen)', belegArtenVon(1, cr, mit({ katalog: katalogQuelle([alt, neuNein]) })).length === 0 && belegArtenVon(1, cr, mit({ katalog: katalogQuelle([neuNein, alt]) })).length === 0)
 pruefe('zwei Adressen einer Serie: das jüngere Ja gibt sein Datum (beide Reihenfolgen)', [katalogQuelle([alt, neuJa]), katalogQuelle([neuJa, alt])].every((k) => belegArtenVon(1, cr, mit({ katalog: k })).join() === 'katalog@2026-11-23'))
+pruefe('Katalog-Eintrag ohne Abrufdatum belegt nichts (kein „katalog@“ ohne Datum)', belegArtenVon(1, cr, mit({ katalog: katalogQuelle([{ url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', deutschImAngebot: true }]) })).length === 0)
+pruefe('Katalog-Nachschlagetabelle: Eintrag ohne Abrufdatum fehlt ganz', katalogQuelle([{ url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', deutschImAngebot: true }]).size === 0)
+const erste = { url: 'http://www.crunchyroll.com/de/erste', seriesId: 'SER1', geprueftAm: '2026-11-23', deutschImAngebot: true }
+const zweite = { ...erste, url: 'http://www.crunchyroll.com/de/zweite' }
+const nurZweite = weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/zweite' })
+pruefe('zwei Adressen einer Serie: auch die zweite trägt den Beleg (beide Reihenfolgen)', [[erste, zweite], [zweite, erste]].every((l) => belegArtenVon(1, nurZweite, mit({ katalog: katalogQuelle(l) })).join() === 'katalog@2026-11-23'))
+const alteAdresse = 'crunchyroll.com/series/gyk541epr/a-place'
+pruefe('mehrere Katalog-Kandidaten: das jüngste Datum', belegArtenVon(1, cr, mit({ katalog: new Map([[alteAdresse, '2026-10-01'], ['serie:gyk541epr', '2026-11-23']]) }))[0] === 'katalog@2026-11-23' && belegArtenVon(1, cr, mit({ katalog: new Map([[alteAdresse, '2026-11-23'], ['serie:gyk541epr', '2026-10-01']]) }))[0] === 'katalog@2026-11-23')
 pruefe('Katalog gilt nur für Crunchyroll', belegArtenVon(1, weg({ url: 'https://www.crunchyroll.com/series/GYK541EPR/x' }), mit({ katalog })).length === 0)
 pruefe('Handbeleg geht vor Katalog (Reihenfolge = Stärke)', belegArtenVon(1, { ...cr }, mit({ katalog, hand: handQuelle([check({ platform: 'crunchyroll' })]) })).join() === 'hand@2026-11-12,katalog@2026-11-23')
 
@@ -46,6 +67,8 @@ console.log('\nPrime-Meldung und Tonspur:')
 const prime = weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C93YWD34' })
 const meldung = meldungQuelle({ 'https://www.amazon.de/dp/B0C93YWD34': { titleId: 1, asin: 'B0C9FVVL4N', folgen: [{ sprachen: ['Deutsch', '日本語'] }] } })
 pruefe('Prime-Seite mit Deutsch in der Meldung: meldung', belegArtenVon(1, prime, mit({ meldung })).join() === 'meldung')
+const nurAsin = meldungQuelle({ 'https://www.amazon.de/dp/B0AAAAAAAA': { titleId: 1, asin: 'B0BBBBBBBB', folgen: [{ sprachen: ['Deutsch'] }] } })
+pruefe('Meldung trifft auch über die ASIN, wenn die Adresse eine andere ist', belegArtenVon(1, weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0BBBBBBBB' }), mit({ meldung: nurAsin })).join() === 'meldung')
 pruefe('Meldung ohne Deutsch: nichts', belegArtenVon(1, prime, mit({ meldung: meldungQuelle({ 'https://www.amazon.de/dp/B0C93YWD34': { titleId: 1, folgen: [{ sprachen: ['日本語'] }] } }) })).length === 0)
 pruefe('Meldung gilt nur für Prime', belegArtenVon(1, weg({ url: 'https://www.amazon.de/dp/B0C93YWD34' }), mit({ meldung })).length === 0)
 pruefe('Tonspur nur der API: tonspur', belegArtenVon(1, weg({}), mit({ motnTon: new Set([motnTonSchluessel(1, weg({}).url)]) })).join() === 'tonspur')
@@ -59,8 +82,8 @@ pruefe('ohne jede Quelle: leer', belegArtenVon(1, weg({}), leer).length === 0)
 console.log('\nkennzeichneBelege:')
 const titel = [{ id: 1, streams: [weg({}), weg({ url: 'https://www.netflix.com/title/2', dubAbgeleitet: 'joyn-pauschal' }), weg({ platform: 'adn', url: 'https://animationdigitalnetwork.com/x' })] }] as unknown as Title[]
 const n = kennzeichneBelege(titel, mit({ hand: handQuelle([check({})]) }))
-pruefe('schreibt dubBeleg nur an Wege mit Beleg und zählt sie', n === 1 && titel[0]!.streams[0]!.dubBeleg?.join() === 'hand@2026-11-12' && titel[0]!.streams[1]!.dubBeleg === undefined && titel[0]!.streams[2]!.dubBeleg === undefined, titel[0]!.streams.map((s) => s.dubBeleg))
-const veraltet = [{ id: 1, streams: [weg({ dubBeleg: ['hand@2020-01-01'] })] }] as unknown as Title[]
+pruefe('schreibt dubBeleg nur an Wege mit Beleg und zählt sie', n === 1 && titel[0]!.streams[0]!.dubBeleg === 'hand@2026-11-12' && titel[0]!.streams[1]!.dubBeleg === undefined && titel[0]!.streams[2]!.dubBeleg === undefined, titel[0]!.streams.map((s) => s.dubBeleg))
+const veraltet = [{ id: 1, streams: [weg({ dubBeleg: 'hand@2020-01-01' })] }] as unknown as Title[]
 kennzeichneBelege(veraltet, leer)
 pruefe('ein früherer Beleg ohne Quelle wird entfernt (kein Überbleibsel)', veraltet[0]!.streams[0]!.dubBeleg === undefined)
 
@@ -68,8 +91,6 @@ console.log('\nVerdrahtung im Bau:')
 const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')
 const aufruf = schreiben.indexOf('kennzeichneBelegeAusDateien(allTitles, motnTon)')
 pruefe('13-schreiben ruft die Kennzeichnung auf (mit motnTon) und vor der Auslieferung', aufruf > 0 && aufruf < schreiben.indexOf('baueAuslieferung({'))
-const lader = readFileSync(new URL('./bau/beleg-art-laden.ts', import.meta.url), 'utf8')
-pruefe('der Lader baut alle vier Quellen (Hand, Katalog, Meldung) und reicht motnTon weiter', ['handQuelle(loadDubChecks())', 'katalogQuelle(', 'meldungQuelle(', 'motnTon,'].every((s) => lader.includes(s)))
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

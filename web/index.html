@@ -179,7 +179,7 @@
                 Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }) }))
               ]),
               new Promise(function (r) { setTimeout(r, 4000) })
-            ]).then(function () { location.reload() })
+            ]).then(function () { if (h.classList.contains('ak-laedt')) location.reload() })
           } catch (e) { location.reload() }
         }
         function melden() {
@@ -196,7 +196,7 @@
         }
         addEventListener('error', function (e) {
           var el = e.target, u = el && (el.src || el.href)
-          if (!el || !el.tagName || !/^(SCRIPT|LINK)$/.test(el.tagName) || !u || u.indexOf('/assets/') < 0) return
+          if (!el || !el.tagName || !(el.tagName === 'SCRIPT' || (el.tagName === 'LINK' && /^(stylesheet|modulepreload)$/.test(el.rel))) || !u || u.indexOf('/assets/') < 0) return
           urls.push(u)
           fehl()
         }, true)

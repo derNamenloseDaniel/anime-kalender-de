@@ -131,6 +131,8 @@ export function terminOhneWeg(b: Bestand): Regel {
   for (const r of b.releases) {
     const t = titel.get(r.titleId)
     if (!t || !STREAM_PLATTFORMEN.has(r.platform) || r.widerlegt || r.schedule.firstEpisodeDate > b.heute) continue
+    // Aniverse-Kanal hat keinen eigenen Anbieter-Weg (quellen.md); mit belegter deutscher Fassung ist der Termin gewollt (Trinity Seven, Yandere Dark Elf).
+    if (r.kanal?.toLowerCase() === 'aniverse' && t.deErstausgabe?.synchro === true) continue
     geprueft++
     if (t.streams.some((s) => s.platform === r.platform) || r.platformUrl) continue
     const entfernt = t.entfernteStreams?.find((s) => s.platform === r.platform)

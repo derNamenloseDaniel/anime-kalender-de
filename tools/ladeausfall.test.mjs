@@ -19,7 +19,7 @@ const pruefe = (name, ok, gefunden) => {
 }
 
 async function lauf(buendel) {
-  const browser = await chromium.launch()
+  const browser = await chromium.launch({ executablePath: process.env.AK_CHROMIUM || undefined })
   const page = await browser.newPage()
   const zaehler = { seite: 0, buendel: 0 }
   await page.route('http://ak.test/**', (route) => {

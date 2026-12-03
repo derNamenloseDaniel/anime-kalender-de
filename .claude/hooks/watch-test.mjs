@@ -36,16 +36,19 @@ schreibe('rules/20-b.md', ['# B', ...zeilen(10, 15)].join('\n') + '\n')
 schreibe('rules/30-c.md', ['# C', ...zeilen(20, 25)].join('\n') + '\n')
 schreibe('rules/40-d.md', ['# D', ...zeilen(30, 35)].join('\n') + '\n')
 schreibe('rules/50-e.md', ['# E', ...zeilen(40, 45)].join('\n') + '\n')
+// h wandert in die Wurzel (Ziel ist eine Regel, kein Blatt); i hat eine Zeile mit genau 20 Zeichen, die nicht mitwandert.
+schreibe('rules/15-h.md', zeilen(70, 75).join('\n') + '\n')
+schreibe('rules/16-i.md', ['Zwanzig Zeichen hier', ...zeilen(80, 83)].join('\n') + '\n')
 const start = lauf(ein, 'SessionStart')
 pruefe('Start: Wurzel geladen, Blätter nicht', start, /Wurzel in \.claude\/rules\/ gilt ausnahmslos.*Blätter unter \.claude\/baum\/ gelten ebenso, sind aber nicht geladen/s)
 pruefe('Start: alter Satz „Die Regeldateien … bereits im Kontext“ weg', /Die Regeldateien in \.claude\/rules\//.test(start), false)
 
 // Austausch gegen Wurzel und Blätter: a ganz in ein Blatt, b auf zwei Blätter verteilt, c zu 4/5 (Grenze), d zu 3/5, e ganz weg.
-weg('rules/10-a.md'); weg('rules/20-b.md'); weg('rules/30-c.md'); weg('rules/40-d.md'); weg('rules/50-e.md')
-schreibe('rules/00-wurzel.md', '# Wurzel\nKern\n')
+weg('rules/10-a.md'); weg('rules/20-b.md'); weg('rules/30-c.md'); weg('rules/40-d.md'); weg('rules/50-e.md'); weg('rules/15-h.md'); weg('rules/16-i.md')
+schreibe('rules/00-wurzel.md', ['# Wurzel', 'Kern', ...zeilen(70, 75)].join('\n') + '\n')
 schreibe('baum/eins/a.md', ['# Anderer Titel', ...zeilen(0, 5)].join('\n') + '\n')
 schreibe('baum/zwei/b1.md', zeilen(10, 12).join('\n') + '\n')
-schreibe('baum/zwei/b2.md', ['kurz', ...zeilen(12, 15)].join('\n') + '\n')
+schreibe('baum/zwei/b2.md', ['kurz', ...zeilen(12, 15), ...zeilen(80, 83)].join('\n') + '\n')
 schreibe('baum/drei/c.md', [...zeilen(20, 24), 'Regelzeile 24 geändert'].join('\n') + '\n')
 schreibe('baum/drei/d.md', zeilen(30, 33).join('\n') + '\n')
 const m = lauf(ein, 'UserPromptSubmit')
@@ -54,6 +57,8 @@ pruefe('Prompt: b verschoben nach beiden Blättern', m, /Verschoben: rules\/20-b
 pruefe('Prompt: c zu 4/5 gilt als verschoben', m, /Verschoben: rules\/30-c\.md — gilt weiter, verschoben nach \.claude\/baum\/drei\/c\.md\./)
 pruefe('Prompt: d zu 3/5 gilt nicht als verschoben', m, /Entfernt: rules\/40-d\.md — gilt nicht mehr\./)
 pruefe('Prompt: e ohne Ziel gilt nicht mehr', m, /Entfernt: rules\/50-e\.md — gilt nicht mehr\./)
+pruefe('Prompt: h verschoben in die Wurzel', m, /Verschoben: rules\/15-h\.md — gilt weiter, verschoben nach \.claude\/rules\/00-wurzel\.md\./)
+pruefe('Prompt: i mit 20-Zeichen-Zeile zählt sie mit (3/4 < 80 %)', m, /Entfernt: rules\/16-i\.md — gilt nicht mehr\./)
 pruefe('Prompt: kein „gilt nicht mehr“ für a, b, c', /rules\/(10-a|20-b|30-c)\.md — gilt nicht mehr/.test(m), false)
 pruefe('Prompt: neue Blätter als Zahl, nicht als Liste', m, /5 neue Blätter unter \.claude\/baum\//)
 pruefe('Prompt: neue Blätter nicht einzeln aufgezählt', /Blatt "baum\/eins\/a\.md"/.test(m), false)
@@ -66,26 +71,44 @@ const b = lauf(ein, 'UserPromptSubmit')
 pruefe('Blatt geändert: Zeile mit Pfad', b, /^\[Regeländerung\] Blatt \.claude\/baum\/eins\/a\.md wurde geändert/m)
 pruefe('Blatt geändert: kein Skill/Slash-Command', /Slash-Command|Skill "/.test(b), false)
 
-// Blatt verschoben in ein anderes Blatt: ebenfalls „verschoben nach“.
+// Skills: ein geänderter Skill meldet sich weiter; ganz entfernte Skill-Ordner sind je eine Zeile mit Dateizahl.
+schreibe('skills/sx/SKILL.md', 'Skill x\n'); schreibe('skills/sx/mehr.md', 'Skill x mehr\n'); schreibe('skills/sy/SKILL.md', 'Skill y\n')
+lauf(ein, 'UserPromptSubmit')
+schreibe('skills/sy/SKILL.md', 'Skill y geändert\n')
+pruefe('Skill geändert: Meldung', lauf(ein, 'UserPromptSubmit'), /^\[Regeländerung\] Skill "sy \(SKILL\.md\)" wurde geändert/m)
+weg('skills/sx/SKILL.md'); weg('skills/sx/mehr.md'); weg('skills/sy/SKILL.md')
+const sk = lauf(ein, 'UserPromptSubmit')
+pruefe('Skill entfernt: zwei Dateien als eine Zeile', sk, /^\[Regeländerung\] Entfernt: Skill sx \(2 Dateien\) — gilt nicht mehr\.$/m)
+pruefe('Skill entfernt: eine Datei', sk, /^\[Regeländerung\] Entfernt: Skill sy \(1 Datei\) — gilt nicht mehr\.$/m)
+
+// Blatt verschoben in ein anderes Blatt: ebenfalls „verschoben nach“; genau ein neues Blatt heißt „1 neues Blatt“.
 weg('baum/drei/d.md')
 schreibe('baum/drei/d-neu.md', zeilen(30, 33).join('\n') + '\n')
-pruefe('Blatt umbenannt: verschoben', lauf(ein, 'UserPromptSubmit'), /Verschoben: baum\/drei\/d\.md — gilt weiter, verschoben nach \.claude\/baum\/drei\/d-neu\.md\./)
+const um = lauf(ein, 'UserPromptSubmit')
+pruefe('Blatt umbenannt: verschoben', um, /Verschoben: baum\/drei\/d\.md — gilt weiter, verschoben nach \.claude\/baum\/drei\/d-neu\.md\./)
+pruefe('Blatt umbenannt: 1 neues Blatt', um, /^\[Regeländerung\] 1 neues Blatt unter \.claude\/baum\//m)
 
 // Alter Wortlaut unbekannt (Zwischenspeicher fehlt): kein falsches „gilt nicht mehr“.
 fs.rmSync(path.join(tmp, '.claude', 'hooks', 'state', 'regeltexte'), { recursive: true, force: true })
 weg('baum/drei/c.md')
 pruefe('Unbekannter Altstand: kein „gilt nicht mehr“', lauf(ein, 'UserPromptSubmit'), /Entfernt: baum\/drei\/c\.md — alter Wortlaut unbekannt; Wurzel und Blätter gelten\./)
 
-// SessionStart nach Änderung: Blätter gezählt, Verschiebung benannt.
+// SessionStart nach Änderung: Blätter gezählt, Verschiebung benannt; g verteilt sich auf zwei Blätter, ein neuer Command heißt „(neu)“.
 const ein2 = { session_id: 'w2' }
 schreibe('rules/60-f.md', zeilen(50, 55).join('\n') + '\n')
+schreibe('rules/70-g.md', zeilen(60, 64).join('\n') + '\n')
 lauf(ein2, 'SessionStart')
-weg('rules/60-f.md')
-schreibe('baum/vier/f.md', zeilen(50, 55).join('\n') + '\n')
+weg('rules/60-f.md'); weg('rules/70-g.md')
+schreibe('baum/vier/f.md', [...zeilen(50, 55), ...zeilen(60, 62)].join('\n') + '\n')
+schreibe('baum/zwei/b1.md', [...zeilen(10, 12), ...zeilen(62, 64)].join('\n') + '\n')
+schreibe('commands/neu.md', 'Neuer Befehl\n')
 const s2 = lauf(ein2, 'SessionStart')
 pruefe('Start: Verschiebung im Regelstand', s2, /rules\/60-f\.md \(verschoben nach \.claude\/baum\/vier\/f\.md\)/)
+pruefe('Start: Verschiebung auf zwei Blätter', s2, /rules\/70-g\.md \(verschoben nach \.claude\/baum\/vier\/f\.md, \.claude\/baum\/zwei\/b1\.md\)/)
 pruefe('Start: neues Blatt als Zahl', s2, /1 neues Blatt/)
-pruefe('Start: Blätter gezählt (a, b1, b2, d-neu, f)', s2, /5 Blätter unter \.claude\/baum\//)
+pruefe('Start: neuer Command mit „(neu)“, Blatt nicht', s2, /commands\/neu\.md \(neu\)/)
+pruefe('Start: kein Blatt einzeln als „(neu)“', /baum\/vier\/f\.md \(neu\)/.test(s2), false)
+pruefe('Start: Zählzeile (1 Regel, 5 Blätter: a, b1, b2, d-neu, f; 0 Skills, 1 Command)', s2, /^\[Regelstand\] 1 Regeldateien \(\d+ Zeilen\) automatisch geladen, 5 Blätter unter \.claude\/baum\/, 0 Skills und 1 Slash-Commands verfügbar\./)
 
 fs.rmSync(tmp, { recursive: true, force: true })
 console.log(fehler ? `watch-test: ${fehler} Fehler` : 'watch-test ok')

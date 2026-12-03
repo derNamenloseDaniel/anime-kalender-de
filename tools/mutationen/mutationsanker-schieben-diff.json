@@ -1,0 +1,1585 @@
+[
+  {
+    "name": "tools/mutationsanker-schieben.mjs:13 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:13 < → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "i < text.length",
+        "ersetze": "i <= text.length",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:13 < → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "i < text.length",
+        "ersetze": "i >= text.length",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:16 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "c === '\\\\'",
+        "ersetze": "c !== '\\\\'",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:17 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "c === '\"'",
+        "ersetze": "c !== '\"'",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:18 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "c === '\"'",
+        "ersetze": "c !== '\"'",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:19 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "c === '{'",
+        "ersetze": "c !== '{'",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:20 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:21 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stapel.push({ start: i, hatKind: false })",
+        "ersetze": "void 0",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:21 Parameter am Aufrufort entfernt stapel.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stapel.push({ start: i, hatKind: false })",
+        "ersetze": "stapel.push()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:21 Objekt-Eigenschaft entfernt start",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "start: i",
+        "ersetze": "...{}",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:21 Objekt-Eigenschaft entfernt hatKind",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "hatKind: false",
+        "ersetze": "...{}",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:22 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "c === '}'",
+        "ersetze": "c !== '}'",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:24 && → ||",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "o && !o.hatKind",
+        "ersetze": "o || !o.hatKind",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:24 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "spannen.push([o.start, i + 1])",
+        "ersetze": "void 0",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:24 Parameter am Aufrufort entfernt spannen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "spannen.push([o.start, i + 1])",
+        "ersetze": "spannen.push()",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:24 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:27 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "return spannen",
+        "ersetze": "{ if (false) return spannen }",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:35 Parameter-Vorgabe → 0 cwd",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "cwd = process.cwd()",
+        "ersetze": "cwd = 0",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:36 Argumente getauscht normalisierePfad",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(ziel, cwd)",
+        "ersetze": "normalisierePfad(cwd, ziel)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:36 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(ziel, cwd)",
+        "ersetze": "normalisierePfad(cwd)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:36 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(ziel, cwd)",
+        "ersetze": "normalisierePfad(ziel)",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:40 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:41 Parameter am Aufrufort entfernt blattObjekte (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "blattObjekte(listeText)",
+        "ersetze": "blattObjekte()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:42 Argumente getauscht listeText.slice",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(von, bis)",
+        "ersetze": "listeText.slice(bis, von)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:42 Parameter am Aufrufort entfernt listeText.slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(von, bis)",
+        "ersetze": "listeText.slice(bis)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:42 Parameter am Aufrufort entfernt listeText.slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(von, bis)",
+        "ersetze": "listeText.slice(von)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:45 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "a = JSON.parse(stueck)",
+        "ersetze": "{ if (false) a = JSON.parse(stueck) }",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:45 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "JSON.parse(stueck)",
+        "ersetze": "JSON.parse()",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad",
+        "ersetze": "typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab && normalisierePfad(a.datei, cwd) !== zielPfad",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab",
+        "ersetze": "typeof a.datei !== 'string' || !Number.isInteger(a.zeile) && a.zeile < ab",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "typeof a.datei !== 'string' || !Number.isInteger(a.zeile)",
+        "ersetze": "typeof a.datei !== 'string' && !Number.isInteger(a.zeile)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "typeof a.datei !== 'string'",
+        "ersetze": "typeof a.datei === 'string'",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "Number.isInteger(a.zeile)",
+        "ersetze": "Number.isInteger()",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 < → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "a.zeile < ab",
+        "ersetze": "a.zeile <= ab",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 < → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "a.zeile < ab",
+        "ersetze": "a.zeile >= ab",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(a.datei, cwd) !== zielPfad",
+        "ersetze": "normalisierePfad(a.datei, cwd) === zielPfad",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 Argumente getauscht normalisierePfad",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(a.datei, cwd)",
+        "ersetze": "normalisierePfad(cwd, a.datei)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(a.datei, cwd)",
+        "ersetze": "normalisierePfad(cwd)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:49 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "normalisierePfad(a.datei, cwd)",
+        "ersetze": "normalisierePfad(a.datei)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:51 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "geschoben.push({ suche: a.suche, alt: a.zeile, neu })",
+        "ersetze": "void 0",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:51 Parameter am Aufrufort entfernt geschoben.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "geschoben.push({ suche: a.suche, alt: a.zeile, neu })",
+        "ersetze": "geschoben.push()",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:51 Objekt-Eigenschaft entfernt suche",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "suche: a.suche",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:51 Objekt-Eigenschaft entfernt alt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "alt: a.zeile",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:51 Objekt-Eigenschaft entfernt neu",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "neu",
+        "ersetze": "...{}",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:52 Parameter am Aufrufort entfernt lies (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "lies(a.datei)",
+        "ersetze": "lies()",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "neu < 1 || quelle === null ? { fehler: 'nicht prüfbar' } : findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu })",
+        "ersetze": "neu < 1 || quelle === null ? findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu }) : { fehler: 'nicht prüfbar' }",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "neu < 1 || quelle === null",
+        "ersetze": "neu < 1 && quelle === null",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 < → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "neu < 1",
+        "ersetze": "neu <= 1",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 < → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "neu < 1",
+        "ersetze": "neu >= 1",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "quelle === null",
+        "ersetze": "quelle !== null",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Objekt-Eigenschaft entfernt fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler: 'nicht prüfbar'",
+        "ersetze": "...{}",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Argumente getauscht findeStelle",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu })",
+        "ersetze": "findeStelle({ ...a, ersetze: a.ersetze ?? '', zeile: neu }, quelle)",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Parameter am Aufrufort entfernt findeStelle (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu })",
+        "ersetze": "findeStelle({ ...a, ersetze: a.ersetze ?? '', zeile: neu })",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Parameter am Aufrufort entfernt findeStelle (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu })",
+        "ersetze": "findeStelle(quelle)",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "...a",
+        "ersetze": "...{}",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Objekt-Eigenschaft entfernt ersetze",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "ersetze: a.ersetze ?? ''",
+        "ersetze": "...{}",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:53 Objekt-Eigenschaft entfernt zeile",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "zeile: neu",
+        "ersetze": "...{}",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stelle.fehler || zeileVon(quelle, stelle.index) !== neu",
+        "ersetze": "stelle.fehler && zeileVon(quelle, stelle.index) !== neu",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "zeileVon(quelle, stelle.index) !== neu",
+        "ersetze": "zeileVon(quelle, stelle.index) === neu",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Argumente getauscht zeileVon",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "zeileVon(quelle, stelle.index)",
+        "ersetze": "zeileVon(stelle.index, quelle)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt zeileVon (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "zeileVon(quelle, stelle.index)",
+        "ersetze": "zeileVon(stelle.index)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt zeileVon (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "zeileVon(quelle, stelle.index)",
+        "ersetze": "zeileVon(quelle)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler.push(`${a.datei}: Anker „${String(a.suche).slice(0, 40)}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)",
+        "ersetze": "void 0",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler.push(`${a.datei}: Anker „${String(a.suche).slice(0, 40)}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)",
+        "ersetze": "fehler.push()",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Argumente getauscht String(a.suche).slice",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "String(a.suche).slice(0, 40)",
+        "ersetze": "String(a.suche).slice(40, 0)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt String(a.suche).slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "String(a.suche).slice(0, 40)",
+        "ersetze": "String(a.suche).slice(40)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt String(a.suche).slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "String(a.suche).slice(0, 40)",
+        "ersetze": "String(a.suche).slice(0)",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "String(a.suche)",
+        "ersetze": "String()",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 54,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:54 Zahl 40 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "40",
+        "ersetze": "0",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "ergebnis += listeText.slice(ende, von) + stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/, (_, kopf) => kopf + neu)",
+        "ersetze": "{ if (false) ergebnis += listeText.slice(ende, von) + stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/, (_, kopf) => kopf + neu) }",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Argumente getauscht listeText.slice",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(ende, von)",
+        "ersetze": "listeText.slice(von, ende)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Parameter am Aufrufort entfernt listeText.slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(ende, von)",
+        "ersetze": "listeText.slice(von)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Parameter am Aufrufort entfernt listeText.slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(ende, von)",
+        "ersetze": "listeText.slice(ende)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Argumente getauscht stueck.replace",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/, (_, kopf) => kopf + neu)",
+        "ersetze": "stueck.replace((_, kopf) => kopf + neu, /(\"zeile\"\\s*:\\s*)\\d+/)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Parameter am Aufrufort entfernt stueck.replace (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/, (_, kopf) => kopf + neu)",
+        "ersetze": "stueck.replace((_, kopf) => kopf + neu)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:56 Parameter am Aufrufort entfernt stueck.replace (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/, (_, kopf) => kopf + neu)",
+        "ersetze": "stueck.replace(/(\"zeile\"\\s*:\\s*)\\d+/)",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:57 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "ende = bis",
+        "ersetze": "{ if (false) ende = bis }",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:59 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "return { text: ergebnis + listeText.slice(ende), geschoben, fehler }",
+        "ersetze": "{ if (false) return { text: ergebnis + listeText.slice(ende), geschoben, fehler } }",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:59 Objekt-Eigenschaft entfernt text",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "text: ergebnis + listeText.slice(ende)",
+        "ersetze": "...{}",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:59 Parameter am Aufrufort entfernt listeText.slice (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "listeText.slice(ende)",
+        "ersetze": "listeText.slice()",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:59 Objekt-Eigenschaft entfernt geschoben",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "geschoben",
+        "ersetze": "...{}",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:59 Objekt-Eigenschaft entfernt fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler",
+        "ersetze": "...{}",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:64 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:67 Parameter am Aufrufort entfernt lies (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "lies(name)",
+        "ersetze": "lies()",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:68 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "text === null",
+        "ersetze": "text !== null",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Argumente getauscht schiebeListeText",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(ziel, text, ab, um, lies)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Parameter am Aufrufort entfernt schiebeListeText (1. von 5)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(ziel, ab, um, lies)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Parameter am Aufrufort entfernt schiebeListeText (2. von 5)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(text, ab, um, lies)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Parameter am Aufrufort entfernt schiebeListeText (3. von 5)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(text, ziel, um, lies)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Parameter am Aufrufort entfernt schiebeListeText (4. von 5)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(text, ziel, ab, lies)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:69 Parameter am Aufrufort entfernt schiebeListeText (5. von 5)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schiebeListeText(text, ziel, ab, um, lies)",
+        "ersetze": "schiebeListeText(text, ziel, ab, um)",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:70 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "geschoben += r.geschoben.length",
+        "ersetze": "{ if (false) geschoben += r.geschoben.length }",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:71 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler.push(...r.fehler.map((f) => `${name}: ${f}`))",
+        "ersetze": "void 0",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:71 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler.push(...r.fehler.map((f) => `${name}: ${f}`))",
+        "ersetze": "fehler.push()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:71 Parameter am Aufrufort entfernt r.fehler.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "r.fehler.map((f) => `${name}: ${f}`)",
+        "ersetze": "r.fehler.map()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:72 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "r.text !== text",
+        "ersetze": "r.text === text",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:72 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schreibe(name, r.text)",
+        "ersetze": "void 0",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:72 Argumente getauscht schreibe",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schreibe(name, r.text)",
+        "ersetze": "schreibe(r.text, name)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:72 Parameter am Aufrufort entfernt schreibe (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schreibe(name, r.text)",
+        "ersetze": "schreibe(r.text)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:72 Parameter am Aufrufort entfernt schreibe (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "schreibe(name, r.text)",
+        "ersetze": "schreibe(name)",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:74 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "return { geschoben, fehler }",
+        "ersetze": "{ if (false) return { geschoben, fehler } }",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:74 Objekt-Eigenschaft entfernt geschoben",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "geschoben",
+        "ersetze": "...{}",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker-schieben.mjs:74 Objekt-Eigenschaft entfernt fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker-schieben.mjs",
+        "suche": "fehler",
+        "ersetze": "...{}",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:189 Parameter am Aufrufort entfernt process.argv.indexOf (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "process.argv.indexOf('--schieben')",
+        "ersetze": "process.argv.indexOf()",
+        "zeile": 189
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 >= → >",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "si >= 0",
+        "ersetze": "si > 0",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 >= → <",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "si >= 0",
+        "ersetze": "si < 0",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 Parameter am Aufrufort entfernt schiebeMain (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "schiebeMain(process.argv.slice(si + 1))",
+        "ersetze": "schiebeMain()",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 Parameter am Aufrufort entfernt process.argv.slice (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "process.argv.slice(si + 1)",
+        "ersetze": "process.argv.slice()",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/mutationsanker.mjs:190 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/mutationsanker.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/mutationsanker-schieben.test.mjs"
+    ]
+  }
+]

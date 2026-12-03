@@ -15,13 +15,14 @@ const pruefe = (name, ok) => {
 
 // Endstand von a.ts nach Einfügung zweier Zeilen vor der alten Zeile 3 (alt: foo foo foo bar foo).
 const NEU = 'foo\nfoo\nneu1\nneu2\nfoo\nbar\nfoo\n'
-const lies = (p) => ({ 'a.ts': NEU, 'b.ts': 'foo\nfoo\nfoo\nfoo\nfoo\nfoo\n' })[p] ?? null
+const lies = (p) => ({ 'a.ts': NEU, 'b.ts': 'foo\nfoo\nfoo\nfoo\nfoo\nfoo\n' })[p.replace(/^\.\//, '')] ?? null
 const liste = (z1, z2, z3, z4, z5, z6) => `[
  {"name": "Kontrolle", "aenderungen": []},
  {"name": "a-flach-1", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": ${z1}},
  {"name": "a-flach-2", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": ${z2}},
  {"name": "a-vorher-1", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": 1},
  {"name": "a-vorher-2", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": 2},
+ {"name": "a-punkt", "datei": "./a.ts", "suche": "foo", "ersetze": "X", "zeile": ${z6}},
  {"name": "b-fremd-1", "datei": "b.ts", "suche": "foo", "ersetze": "X", "zeile": 5},
  {"name": "b-fremd-2", "datei": "./b.ts", "suche": "foo", "ersetze": "X", "zeile": 6},
  {"name": "mehrere", "aenderungen": [
@@ -31,32 +32,32 @@ const liste = (z1, z2, z3, z4, z5, z6) => `[
  {"name": "ohne-zeile", "datei": "a.ts", "suche": "bar", "ersetze": "Z"}
 ]
 `
-const alt = liste(3, 5, 4, 5, 3)
-const soll = liste(5, 7, 6, 7, 3)
+const alt = liste(3, 5, 4, 5, 3, 3)
+const soll = liste(5, 7, 6, 7, 3, 5)
 
 const r = schiebeListeText(alt, 'a.ts', 3, 2, lies)
-pruefe('+2 ab Zeile 3: Text gleich Soll (nur die vier Zahlen der Zieldatei ab m ändern sich)', r.text === soll)
-pruefe('vier Anker verschoben, kein Fehler', r.geschoben.length === 4 && r.fehler.length === 0)
+pruefe('+2 ab Zeile 3: Text gleich Soll (nur die fünf Zahlen der Zieldatei ab m ändern sich)', r.text === soll)
+pruefe('fünf Anker verschoben (auch "./a.ts"), kein Fehler', r.geschoben === 5 && r.fehler.length === 0)
 pruefe('Anker vor m (Zeile 1 und 2) bleiben', r.text.includes('"a-vorher-1", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": 1}') && r.text.includes('"a-vorher-2", "datei": "a.ts", "suche": "foo", "ersetze": "X", "zeile": 2}'))
 pruefe('Anker anderer Datei (b.ts, auch ./b.ts und in aenderungen) bleiben', r.text.includes('"b-fremd-1", "datei": "b.ts", "suche": "foo", "ersetze": "X", "zeile": 5}') && r.text.includes('"datei": "./b.ts", "suche": "foo", "ersetze": "X", "zeile": 6}') && r.text.includes('"datei": "b.ts", "suche": "foo", "ersetze": "Y", "zeile": 3}'))
-pruefe('Zeile genau m zählt mit (>=): im Soll-Stand liegen Anker auf 5, 6, 7, 7: ab 5 vier, ab 6 drei', schiebeListeText(soll, 'a.ts', 5, 0, lies).geschoben.length === 4 && schiebeListeText(soll, 'a.ts', 6, 0, lies).geschoben.length === 3)
+pruefe('Zeile genau m zählt mit (>=): im Soll-Stand liegen Anker auf 5, 6, 7, 7: ab 5 fünf, ab 6 drei', schiebeListeText(soll, 'a.ts', 5, 0, lies).geschoben === 5 && schiebeListeText(soll, 'a.ts', 6, 0, lies).geschoben === 3)
 
 // Negativ: Rückweg liefert den Ausgangstext (Quelle dazu: alter Stand ohne die zwei Zeilen).
 const ALT_QUELLE = 'foo\nfoo\nfoo\nbar\nfoo\n'
-const zurueck = schiebeListeText(soll, 'a.ts', 5, -2, (p) => (p === 'a.ts' ? ALT_QUELLE : lies(p)))
+const zurueck = schiebeListeText(soll, 'a.ts', 5, -2, (p) => (p.endsWith('a.ts') ? ALT_QUELLE : lies(p)))
 pruefe('n negativ: Rückweg ergibt den Ausgangstext', zurueck.text === alt && zurueck.fehler.length === 0)
 
 // Prüfung nach dem Schieben: falscher Betrag trifft die Zeile nicht.
 const falsch = schiebeListeText(alt, 'a.ts', 3, 1, lies)
-pruefe('falscher Betrag (+1 statt +2): Fehler je verschobenem Anker, die nicht treffen', falsch.fehler.length === 4 && falsch.fehler[0].includes('trifft nicht auf Zeile 4'))
+pruefe('falscher Betrag (+1 statt +2): Fehler je verschobenem Anker, die nicht treffen', falsch.fehler.length === 5 && falsch.fehler[0] === 'a.ts: Anker „foo“ trifft nicht auf Zeile 4 (vorher 3)')
 pruefe('Ziel unter Zeile 1 nach dem Schieben: Fehler', schiebeListeText(alt, 'a.ts', 3, -3, lies).fehler.length > 0)
-pruefe('Zieldatei fehlt: Fehler statt Wurf', schiebeListeText(alt, 'a.ts', 3, 2, () => null).fehler.length === 4)
-pruefe('Liste ohne Treffer: Text unverändert, nichts geschoben', schiebeListeText(alt, 'c.ts', 1, 5, lies).text === alt && schiebeListeText(alt, 'c.ts', 1, 5, lies).geschoben.length === 0)
+pruefe('Zieldatei fehlt: Fehler statt Wurf', schiebeListeText(alt, 'a.ts', 3, 2, () => null).fehler.length === 5)
+pruefe('Liste ohne Treffer: Text unverändert, nichts geschoben', schiebeListeText(alt, 'c.ts', 1, 5, lies).text === alt && schiebeListeText(alt, 'c.ts', 1, 5, lies).geschoben === 0)
 
 // Geschweifte Klammern und maskierte Anführungszeichen in Strings stören die Objektsuche nicht.
 const klammer = '[{"name":"k","datei":"a.ts","suche":"bar","ersetze":"q\\"}{\\\\","zeile":4},{"name":"k2","datei":"a.ts","suche":"bar","ersetze":"}","zeile":4}]'
 const kr = schiebeListeText(klammer, 'a.ts', 3, 2, lies)
-pruefe('Strings mit \\" und Klammern: beide Anker geschoben, Rest byte-gleich', kr.geschoben.length === 2 && kr.text === klammer.replaceAll('"zeile":4', '"zeile":6'))
+pruefe('Strings mit \\" und Klammern: beide Anker geschoben, Rest byte-gleich', kr.geschoben === 2 && kr.text === klammer.replaceAll('"zeile":4', '"zeile":6'))
 
 const trick = '[{"name":"t","datei":"a.ts","suche":"bar","ersetze":"\\"zeile\\": 4","zeile":4}]'
 pruefe('maskiertes "zeile": im ersetze-Text bleibt, nur der Schlüssel wandert', schiebeListeText(trick, 'a.ts', 3, 2, lies).text === trick.replace('"zeile":4}', '"zeile":6}'))
@@ -64,7 +65,7 @@ pruefe('maskiertes "zeile": im ersetze-Text bleibt, nur der Schlüssel wandert',
 // Mehrere Listen: nur geänderte werden geschrieben.
 const geschrieben = {}
 const ganz = schiebeAlle(['l1.json', 'l2.json', 'weg.json'], 'a.ts', 3, 2, (p) => ({ 'l1.json': alt, 'l2.json': '[{"name":"x","datei":"b.ts","suche":"foo","ersetze":"X","zeile":9}]' })[p] ?? lies(p), (n, t) => { geschrieben[n] = t })
-pruefe('schiebeAlle: nur l1 geschrieben, vier Anker, kein Fehler', JSON.stringify(Object.keys(geschrieben)) === '["l1.json"]' && geschrieben['l1.json'] === soll && ganz.geschoben === 4 && ganz.fehler.length === 0)
+pruefe('schiebeAlle: nur l1 geschrieben, fünf Anker, kein Fehler', JSON.stringify(Object.keys(geschrieben)) === '["l1.json"]' && geschrieben['l1.json'] === soll && ganz.geschoben === 5 && ganz.fehler.length === 0)
 
 // Prozess: CLI im Wegwerf-Ordner.
 const wurzel = mkdtempSync(join(tmpdir(), 'mutschieb-'))
@@ -80,7 +81,10 @@ try {
   pruefe('Prozess falscher Betrag: Exit 1, Fehlerzeile', f.status === 1 && f.stderr.includes('trifft nicht auf Zeile 4'))
   writeFileSync(datei, alt)
   const g = fahre('a.ts', '3', '2')
-  pruefe('Prozess richtiger Betrag: Exit 0, Zeile mit Zahl, Liste geschrieben', g.status === 0 && /4 Anker in a\.ts ab Zeile 3 um 2 verschoben, 0 treffen nicht/.test(g.stdout) && readFileSync(datei, 'utf8') === soll)
+  pruefe('Prozess richtiger Betrag: Exit 0, Zeile mit Zahl, Liste geschrieben', g.status === 0 && /5 Anker in a\.ts ab Zeile 3 um 2 verschoben, 0 treffen nicht/.test(g.stdout) && readFileSync(datei, 'utf8') === soll)
+  writeFileSync(join(wurzel, 'a.ts'), ALT_QUELLE)
+  const z = fahre('a.ts', '5', '-2')
+  pruefe('Prozess negatives n: Exit 0, Liste wieder im Ausgangstext', z.status === 0 && readFileSync(datei, 'utf8') === alt)
   pruefe('Prozess ohne Argumente: Exit 2', fahre('a.ts').status === 2)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

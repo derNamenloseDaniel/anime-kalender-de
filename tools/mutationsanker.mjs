@@ -187,7 +187,7 @@ function main() {
     return rot.length ? 1 : 0
   }
   const si = process.argv.indexOf('--schieben')
-  if (si >= 0) return schiebeMain(process.argv.slice(si + 1))
+  if (si !== -1) return schiebeMain(process.argv.slice(si + 1))
   const umhaengen = process.argv.includes('--umhaengen')
   const args = process.argv.slice(2).filter((a) => a !== '--umhaengen')
   if (args.includes('--alle')) {

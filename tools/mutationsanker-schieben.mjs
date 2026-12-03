@@ -5,24 +5,16 @@
  */
 import { findeStelle, normalisierePfad, zeileVon } from './mutationslaeufer.mjs'
 
-/** Spannen aller Objekte ohne verschachteltes Objekt (Anker-Einträge, flach oder in `aenderungen`); Strings werden übersprungen. */
-function blattObjekte(text) {
+/**
+ * Spannen [von, bis) aller Objekte im Listentext, nach Ende sortiert (innere vor äußeren). Strings werden als Ganzes übersprungen;
+ * ein Anker mit `datei` und `zeile` ist ein Objekt ohne weiteres Objekt darin, äußere Mutanten-Objekte tragen beides nicht.
+ */
+function objektSpannen(text) {
   const spannen = []
-  const stapel = []
-  let inString = false
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]
-    if (inString) {
-      if (c === '\\') i++
-      else if (c === '"') inString = false
-    } else if (c === '"') inString = true
-    else if (c === '{') {
-      if (stapel.length) stapel[stapel.length - 1].hatKind = true
-      stapel.push({ start: i, hatKind: false })
-    } else if (c === '}') {
-      const o = stapel.pop()
-      if (o && !o.hatKind) spannen.push([o.start, i + 1])
-    }
+  const starts = []
+  for (const t of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}]/g)) {
+    if (t[0] === '{') starts.push(t.index)
+    else if (t[0] === '}') spannen.push([starts.pop(), t.index + 1])
   }
   return spannen
 }
@@ -30,28 +22,23 @@ function blattObjekte(text) {
 /**
  * Schiebt in einem Listentext die `zeile` aller Anker mit `datei` = ziel und zeile >= ab um um.
  * `lies(pfad)` liefert den Text der Zieldatei (Endstand nach der Einfügung) oder null. Rückgabe: { text, geschoben, fehler }
- * mit geschoben = [{ suche, alt, neu }] und fehler = Zeilen für Anker, die an der neuen Zeile nicht treffen.
+ * mit geschoben = Zahl der verschobenen Anker und fehler = Zeilen für Anker, die an der neuen Zeile nicht treffen.
  */
 export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {
   const zielPfad = normalisierePfad(ziel, cwd)
-  const geschoben = []
   const fehler = []
+  let geschoben = 0
   let ergebnis = ''
   let ende = 0
-  for (const [von, bis] of blattObjekte(listeText)) {
+  for (const [von, bis] of objektSpannen(listeText)) {
     const stueck = listeText.slice(von, bis)
-    let a
-    try {
-      a = JSON.parse(stueck)
-    } catch {
-      continue
-    }
+    const a = JSON.parse(stueck)
     if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue
     const neu = a.zeile + um
-    geschoben.push({ suche: a.suche, alt: a.zeile, neu })
+    geschoben++
     const quelle = lies(a.datei)
-    const stelle = neu < 1 || quelle === null ? { fehler: 'nicht prüfbar' } : findeStelle(quelle, { ...a, ersetze: a.ersetze ?? '', zeile: neu })
-    if (stelle.fehler || zeileVon(quelle, stelle.index) !== neu) fehler.push(`${a.datei}: Anker „${String(a.suche).slice(0, 40)}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)
+    const stelle = quelle === null ? { fehler: 'Datei fehlt' } : findeStelle(quelle, { ...a, zeile: neu })
+    if (stelle.fehler || zeileVon(quelle, stelle.index) !== neu) fehler.push(`${a.datei}: Anker „${a.suche}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)
     // In Strings steht `"` nur maskiert (`\"zeile\"`), der Schlüssel ist also die einzige Fundstelle.
     ergebnis += listeText.slice(ende, von) + stueck.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + neu)
     ende = bis
@@ -67,7 +54,7 @@ export function schiebeAlle(listen, ziel, ab, um, lies, schreibe) {
     const text = lies(name)
     if (text === null) continue
     const r = schiebeListeText(text, ziel, ab, um, lies)
-    geschoben += r.geschoben.length
+    geschoben += r.geschoben
     fehler.push(...r.fehler.map((f) => `${name}: ${f}`))
     if (r.text !== text) schreibe(name, r.text)
   }

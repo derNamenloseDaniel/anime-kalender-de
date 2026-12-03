@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-02T18:01:49.625Z",
+  "scrapedAt": "2026-12-03T04:18:44.252Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 43,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "Sprachhinweis älter als 45 Tage": 6
+    "schon in einem Rubrik-Feed gelesen": 34,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 48,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -198,7 +199,31 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Suzume",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Disney+"
+          ],
+          "datum": "2026-12-01",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Naruto Shippuden",
+          "zusatz": "Staffel 5",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Disney+"
+          ],
+          "datum": "2026-12-01",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -268,7 +293,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1143,7 +1168,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",
@@ -1683,7 +1708,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-30"
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "Termin der fünften Blu-ray-Box von »Dragon Ball Z« + Vorbestellung",
@@ -1834,7 +1859,43 @@
           "zusatz": "Staffelfinale",
           "datum": "2026-12-04",
           "deutsch": true,
-          "woechentlich": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
           "stream": [
             "Netflix"
           ]
@@ -1884,7 +1945,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -1939,7 +2000,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-03"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -2795,18 +2856,6 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "zeiten": [
-        {
-          "tag": "samstag",
-          "zeit": "17:00",
-          "satz": "de der zweiten Staffel von »Black Clover« ab sofort zusätzlich zur japanischen Originalfassung mit Untertiteln auch mit deutscher Sprachausgabe verfügbar. Neue Episoden erscheinen samstags um 17:00 Uhr. Mehr Einzelheiten zu den Neuzugängen g"
-        },
-        {
-          "tag": "Samstag",
-          "zeit": "16:00",
-          "satz": "s stehen auch eigene Werke der Musiker auf dem Programm. »Black Clover Second Season« (Synchro) Episoden: 1 auf Deutsch verfügbar Sprache: Deutsch, Japanisch (UT) Simulcast: Jeden Samstag um 16:00 Uhr (OmU) und 17:00 Uhr (Dub) Stream: Crunc"
-        }
-      ],
       "alreadyCurated": false,
       "sammel": [
         {

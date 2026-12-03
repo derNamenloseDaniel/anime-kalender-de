@@ -34,6 +34,11 @@ const cr = weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/seri
 const katalog = katalogQuelle([{ url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', geprueftAm: '2026-11-23', deutschImAngebot: true }])
 pruefe('Serie mit Deutsch: katalog@Abrufdatum (über die Serienkennung)', belegArtenVon(1, cr, mit({ katalog })).join() === 'katalog@2026-11-23')
 pruefe('Serie ohne Deutsch im Katalog: nichts', belegArtenVon(1, cr, mit({ katalog: katalogQuelle([{ url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', geprueftAm: '2026-11-23', deutschImAngebot: false }]) })).length === 0)
+const alt = { url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', geprueftAm: '2026-10-01', deutschImAngebot: true }
+const neuNein = { url: 'http://www.crunchyroll.com/series/GYK541EPR/a-place', seriesId: 'GYK541EPR', geprueftAm: '2026-11-23', deutschImAngebot: false }
+const neuJa = { ...neuNein, deutschImAngebot: true }
+pruefe('zwei Adressen einer Serie: das jüngere Nein schlägt das ältere Ja (beide Reihenfolgen)', belegArtenVon(1, cr, mit({ katalog: katalogQuelle([alt, neuNein]) })).length === 0 && belegArtenVon(1, cr, mit({ katalog: katalogQuelle([neuNein, alt]) })).length === 0)
+pruefe('zwei Adressen einer Serie: das jüngere Ja gibt sein Datum (beide Reihenfolgen)', [katalogQuelle([alt, neuJa]), katalogQuelle([neuJa, alt])].every((k) => belegArtenVon(1, cr, mit({ katalog: k })).join() === 'katalog@2026-11-23'))
 pruefe('Katalog gilt nur für Crunchyroll', belegArtenVon(1, weg({ url: 'https://www.crunchyroll.com/series/GYK541EPR/x' }), mit({ katalog })).length === 0)
 pruefe('Handbeleg geht vor Katalog (Reihenfolge = Stärke)', belegArtenVon(1, { ...cr }, mit({ katalog, hand: handQuelle([check({ platform: 'crunchyroll' })]) })).join() === 'hand@2026-11-12,katalog@2026-11-23')
 

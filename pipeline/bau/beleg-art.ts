@@ -16,6 +16,7 @@ import { adressKern } from '../../shared/adresse-kern.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
+import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 
 export interface BelegQuellen {
   /** `titel|adressKern` oder `titel|anbieter` → jüngstes Prüfdatum eines Handbelegs mit Deutsch. */
@@ -46,11 +47,14 @@ type KatalogSerie = { url: string; seriesId?: string; geprueftAm?: string; deuts
 /** Crunchyroll-Serien mit Deutsch im Katalog, unter Adresskern und Serienkennung abrufbar. */
 export function katalogQuelle(serien: readonly KatalogSerie[]): Map<string, string> {
   const katalog = new Map<string, string>()
-  for (const s of serien) {
-    if (!s.deutschImAngebot || !s.geprueftAm) continue
-    katalog.set(adressKern(s.url), s.geprueftAm)
-    if (s.seriesId) katalog.set(`serie:${s.seriesId.toLowerCase()}`, s.geprueftAm)
+  /* Eine Serienkennung steht oft unter zwei Adressen mit verschieden frischem Abruf: der jüngste Abruf entscheidet, nie der zuletzt gelesene Eintrag. */
+  for (const [kennung, liste] of gruppiereJeKennung(serien, (s) => s.seriesId?.toLowerCase())) {
+    const neuester = liste.reduce((a, b) => ((b.geprueftAm ?? '') > (a.geprueftAm ?? '') ? b : a))
+    if (!neuester.deutschImAngebot || !neuester.geprueftAm) continue
+    katalog.set(`serie:${kennung}`, neuester.geprueftAm)
+    for (const s of liste) katalog.set(adressKern(s.url), neuester.geprueftAm)
   }
+  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(adressKern(s.url), s.geprueftAm!)
   return katalog
 }
 

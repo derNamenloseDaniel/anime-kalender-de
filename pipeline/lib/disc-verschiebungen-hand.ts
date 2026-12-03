@@ -8,8 +8,8 @@ import { readJson } from './util.ts'
 import { discSchluessel, type VerschiebungsArtikel } from './disc-verschiebungen.ts'
 
 export function verschiebungsArtikelVonHand(pfad = 'data/disc-verschiebungen-hand.json'): VerschiebungsArtikel[] {
-  const hand = readJson<{ artikel?: VerschiebungsArtikel[] }>(pfad, {})
-  if (!Array.isArray(hand.artikel)) throw new Error(`${pfad}: Feld „artikel“ fehlt`)
+  const hand = readJson<{ artikel?: VerschiebungsArtikel[] }>(pfad, { artikel: [] })
+  if (!Array.isArray(hand.artikel)) throw new Error(`${pfad}: Feld „artikel“ fehlt oder ist keine Liste`)
   return hand.artikel
 }
 

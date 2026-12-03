@@ -4,7 +4,9 @@
  * der Termin bleibt. Feste Fälle, kein Lesen von public/data.
  */
 import type { Release } from '../shared/types.ts'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
 import { mitHandartikeln, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 
@@ -95,8 +97,10 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   const tot = echt.flatMap((a) => (a.verschiebungen ?? []).filter((v) => !discs.includes(discSchluessel(v.titel))).map((v) => v.titel))
   pruefe('jede Handzeile trifft einen Disc-Release (keine toten Zeilen)', tot.length === 0, tot)
   let wirft = false
-  try { verschiebungsArtikelVonHand('data/gibt-es-nicht.json') } catch { wirft = true }
-  pruefe('fehlende Datei oder Feld „artikel“ fällt laut auf, nicht still', wirft)
+  const kaputt = join(mkdtempSync(join(tmpdir(), 'dv-hand-')), 'x.json')
+  writeFileSync(kaputt, '{"artikle":[]}')
+  try { verschiebungsArtikelVonHand(kaputt) } catch { wirft = true }
+  pruefe('Datei mit falschem Feldnamen fällt laut auf, nicht still', wirft)
 }
 
 if (fehler) {

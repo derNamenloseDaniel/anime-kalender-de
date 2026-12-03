@@ -37,6 +37,12 @@ function gleichheitsFaelle(titel: number[], imFeed: ReleaseEvent[]): [string, nu
   ]
 }
 
+/** Bauzeit aus dem ersten DTSTAMP der Datei (der Ausschnitt übernimmt die Zeilen unverändert); `undefined` ohne Termin. */
+function bauStempel(alle: string): Date | undefined {
+  const m = /^DTSTAMP:(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z\r?$/m.exec(alle)
+  return m ? new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +m[4]!, +m[5]!, +m[6]!)) : undefined
+}
+
 /** Die Zusicherungen zum Feed-Ausschnitt; `messe` liefert die Schnittzeit (im Test eingespeist). */
 export function pruefeFeedBestand(
   alle: string,
@@ -45,8 +51,9 @@ export function pruefeFeedBestand(
 ): Befund[] {
   const titel = [...new Set(imFeed.map((e) => e.titleId))].sort((a, b) => a - b)
   const befunde: Befund[] = []
+  const stempel = bauStempel(alle)
   for (const [name, ids] of gleichheitsFaelle(titel, imFeed)) {
-    const erwartet = buildIcs(imFeed.filter((e) => ids.includes(e.titleId)), { siteUrl: SITE, calendarName: FEED_NAME })
+    const erwartet = buildIcs(imFeed.filter((e) => ids.includes(e.titleId)), { siteUrl: SITE, calendarName: FEED_NAME, stempel })
     befunde.push({ name: `Bestand: Ausschnitt gleich buildIcs (${name}, ${ids.length} Titel)`, ok: schneideFeed(alle, new Set(ids), FEED_NAME) === erwartet })
   }
   const termine = alle.split('BEGIN:VEVENT').length - 1

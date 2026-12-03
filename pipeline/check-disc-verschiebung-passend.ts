@@ -4,7 +4,9 @@
  * der Termin bleibt. Feste Fälle, kein Lesen von public/data.
  */
 import type { Release } from '../shared/types.ts'
-import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
+import { readFileSync } from 'node:fs'
+import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
+import { mitHandartikeln, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -77,6 +79,24 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   verschiebungenAnwenden(weiter, kette, '2026-12-01', new Map())
   pruefe('Kette zieht weiter: Termin 05.02.2027', weiter[0]!.schedule.firstEpisodeDate === '2027-02-05', weiter[0]!.schedule.firstEpisodeDate)
   pruefe('Kette zieht weiter: alte Ankündigung sagt 06.11., Grund nennt 05.02.', stand(weiter[0]!, A)?.sagt === '2026-11-06' && stand(weiter[0]!, A)?.grund === 'Termin verschoben auf: 2027-02-05', stand(weiter[0]!, A))
+}
+
+/* Handdatei: Zusammenführen (Bestand gewinnt) und Verdrahtung gegen die echte Datei. */
+{
+  const zeile = { titel: 'Dragon Maid (Steelbook)', alt: '2026-11-06', neu: '2026-12-04' }
+  const hand = [{ articleUrl: TABELLE, publishedAt: '2026-09-22', verschiebungen: [zeile, { titel: 'Nur Hand', alt: '2026-10-02', neu: '2026-11-06' }] }]
+  const zusammen = mitHandartikeln(artikel, hand)
+  const glieder = zusammen.flatMap((a) => (a.verschiebungen ?? []).filter((v) => discSchluessel(v.titel) === 'dragon maid' && a.articleUrl === TABELLE))
+  pruefe('Hand und Bestand mit gleicher Zeile: Kettenglied nur einmal', glieder.length === 1, glieder.length)
+  pruefe('Handzeile, die der Bestand nicht trägt, bleibt', zusammen.some((a) => (a.verschiebungen ?? []).some((v) => v.titel === 'Nur Hand')))
+  const echt = verschiebungsArtikelVonHand()
+  pruefe('Handdatei lädt Artikel', echt.length > 0 && echt.every((a) => a.articleUrl && a.publishedAt && a.verschiebungen?.length), echt.length)
+  const discs = (JSON.parse(readFileSync('public/data/releases.json', 'utf8')) as Release[]).filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name))
+  const tot = echt.flatMap((a) => (a.verschiebungen ?? []).filter((v) => !discs.includes(discSchluessel(v.titel))).map((v) => v.titel))
+  pruefe('jede Handzeile trifft einen Disc-Release (keine toten Zeilen)', tot.length === 0, tot)
+  let wirft = false
+  try { verschiebungsArtikelVonHand('data/gibt-es-nicht.json') } catch { wirft = true }
+  pruefe('fehlende Datei oder Feld „artikel“ fällt laut auf, nicht still', wirft)
 }
 
 if (fehler) {

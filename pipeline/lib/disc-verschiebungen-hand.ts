@@ -5,8 +5,20 @@
  * abgerufenen Artikel verkettet — der Titel einer Zeile ist hier unser Name (`discSchluessel`).
  */
 import { readJson } from './util.ts'
-import type { VerschiebungsArtikel } from './disc-verschiebungen.ts'
+import { discSchluessel, type VerschiebungsArtikel } from './disc-verschiebungen.ts'
 
 export function verschiebungsArtikelVonHand(pfad = 'data/disc-verschiebungen-hand.json'): VerschiebungsArtikel[] {
-  return readJson<{ artikel?: VerschiebungsArtikel[] }>(pfad, {}).artikel ?? []
+  const hand = readJson<{ artikel?: VerschiebungsArtikel[] }>(pfad, {})
+  if (!Array.isArray(hand.artikel)) throw new Error(`${pfad}: Feld „artikel“ fehlt`)
+  return hand.artikel
+}
+
+/** Bestand plus Handzeilen; eine Handzeile, die der Bestand schon trägt (gleiche URL, Name, alt, neu), fällt weg — der Bestand gewinnt. */
+export function mitHandartikeln(bestand: VerschiebungsArtikel[], hand: VerschiebungsArtikel[]): VerschiebungsArtikel[] {
+  const zeile = (url: string, v: { titel: string; alt: string; neu: string }): string => [url, discSchluessel(v.titel), v.alt, v.neu].join('|')
+  const vorhanden = new Set(bestand.flatMap((a) => (a.verschiebungen ?? []).map((v) => zeile(a.articleUrl, v))))
+  const uebrig = hand
+    .map((a) => ({ ...a, verschiebungen: (a.verschiebungen ?? []).filter((v) => !vorhanden.has(zeile(a.articleUrl, v))) }))
+    .filter((a) => a.verschiebungen.length)
+  return [...bestand, ...uebrig]
 }

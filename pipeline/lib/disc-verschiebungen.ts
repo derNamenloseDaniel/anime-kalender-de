@@ -128,7 +128,7 @@ function alteAnkuendigungen(r: Release, kette: Kettenglied[], artikel: Verschieb
   const alt = (q: Quelle): boolean => (am.get(ohneStrich(q.url)) ?? q.veroeffentlichtAm ?? '9999') < erster.am
   if (!bisher.some(alt)) return undefined
   const grund = `Termin verschoben auf: ${ziel}`
-  return bisher.map((q) => (alt(q) ?{ ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
+  return bisher.map((q) => (alt(q) ? { ...q, sagt: erster.alt, stand: 'ueberholt' as const, grund } : q))
 }
 
 /**

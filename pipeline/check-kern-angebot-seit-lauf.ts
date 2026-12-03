@@ -37,9 +37,12 @@ try {
   pruefe('Angleichung ändert eine Kernzeile', n === 1, n)
   const nachher = lauf()
   pruefe('danach meldet der Aufrufer nichts (Cartoon ohne Gegenstück stört nicht)', nachher.length === 0, nachher)
+  /* Erster Bau ohne Kern: weder Angleichung noch Invariante dürfen an der fehlenden Datei scheitern. */
+  unlinkSync(join(daten, 'titles-core.json'))
+  pruefe('ohne Kerndatei: Angleichung 0, Aufrufer ohne Meldung', gleicheKernAngebotSeitAn(slim) === 0 && lauf().length === 0)
 } finally {
   if (lstatSync(handDaten).isSymbolicLink()) unlinkSync(handDaten)
   rmSync(kulisse, { recursive: true, force: true })
 }
 if (verletzt) process.exit(1)
-console.log('\ncheck-kern-angebot-seit-lauf: 3 Prüfungen ok')
+console.log('\ncheck-kern-angebot-seit-lauf: 4 Prüfungen ok')

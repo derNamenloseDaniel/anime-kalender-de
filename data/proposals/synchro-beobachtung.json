@@ -1,13 +1,6 @@
 {
-  "stand": "2026-12-02",
+  "stand": "2026-12-03",
   "eintraege": [
-    {
-      "titel": "Jewel Catch! Teenieping",
-      "id": 218679,
-      "anbieter": "unbekannt",
-      "start": "2026-11-18",
-      "seit": "2026-11-08"
-    },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,
@@ -126,9 +119,23 @@
       "anbieter": "unbekannt",
       "start": "2027-01-01",
       "seit": "2026-12-02"
+    },
+    {
+      "titel": "In a World Full of Zombies I’m the Only One Who Doesn’t Get Attacked",
+      "id": 174427,
+      "anbieter": "unbekannt",
+      "start": "2027-01-02",
+      "seit": "2026-12-03"
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Jewel Catch! Teenieping",
+      "id": 218679,
+      "anbieter": "unbekannt",
+      "start": "2026-11-18",
+      "seit": "2026-11-08"
+    },
     {
       "titel": "Kamisama Kiss: Staffel 2",
       "id": 20801,

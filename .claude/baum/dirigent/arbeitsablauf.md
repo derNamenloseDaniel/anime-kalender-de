@@ -13,7 +13,7 @@ Skill `regeln-im-detail`).
 
 **Selbstständig aufs Projektziel hinarbeiten** — Mittel frei wählen, solange legal und
 zielführend. Vorher fragen nur bei: Geld, Außenwirkung, schwer Umkehrbarem, Serverstart,
-Umkehr einer Entscheidung, Rechtsgrauzone.
+Umkehr einer Entscheidung, Rechtsgrauzone. Eine eigene Sperre (Hook, Zug-Halt, Werkzeug), die einen eindeutigen Fall aufhält, ist ein Werkzeugfehler: selbst entscheiden und die Sperre per PR schärfen, nie an Daniel eskalieren (Daniel, 03.12.2026).
 
 **Nichts Asynchrones ohne Besitzer, Frist und Eintrag:** jedes Skript, das nach der Antwort weiterläuft, startet über `prozess-register.mjs` (Frist ≤ 4 h), nie `python -`/Heredoc/Schleife ohne Grenze; vor Turn- und Sitzungsende `list` und `aufraeumen` (Skill `hintergrundprozesse`, Wächter-Hook meldet Reste).
 

@@ -31,6 +31,14 @@ assert.equal(entscheide(1, [urteil, nachtrag, ok, urteil2, nachtrag2], []).erlau
 assert.equal(entscheide(1, [urteil, nachtrag, ok, urteil2], []).erlaubt, true, 'zweites aendern ohne Nachtrag → allow')
 assert.equal(entscheide(1, [{ ...urteil, body: 'Urteil: ändern' }, nachtrag], []).erlaubt, false, 'Umlaut „ändern“ wie aendern')
 
+// CI-Fix: roter Kopf nach Nachbesserung ist keine zweite Prüfrunde (PR 5767, 03.12.2026); Grund-Text der Sperre bleibt.
+assert.equal(entscheide(5767, [urteil, nachtrag], [commit], true).erlaubt, true, 'Nachtrag, Kopf rot → allow')
+assert.equal(entscheide(5767, [urteil], [commit], true).erlaubt, true, 'Commit, Kopf rot → allow')
+assert.equal(entscheide(5767, [urteil, nachtrag], [commit], false).erlaubt, false, 'Nachtrag, Kopf grün → deny')
+assert.equal(entscheide(5767, [urteil, nachtrag], [commit]).erlaubt, false, 'ohne Angabe wie grün → deny')
+assert.match(entscheide(5767, [urteil, nachtrag], [], false).grund, /^PR 5767 wurde nach dem Prüfer-Urteil schon nachgebessert \(Nachtrag-Kommentar, 2026-11-23T17:50:13Z\) — erst den Nachtrag gegen die Liste abnehmen, keine zweite Nachbesserung \(Lehre 233\)\.$/)
+assert.equal(entscheide(1, [urteil], [], true).erlaubt, true, 'ohne Nachbesserung bleibt allow')
+
 assert.equal(prNummer('Nachbesserung PR 4747: Punkte'), 4747)
 assert.equal(prNummer('Nachbesserung für #4724'), 4724)
 assert.equal(prNummer('Neue Aufgabe PR 4747'), null, 'ohne „Nachbesserung“: null')

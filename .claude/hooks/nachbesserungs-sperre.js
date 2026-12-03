@@ -4,8 +4,9 @@
 const { execFileSync } = require('child_process')
 const REPO = 'derNamenloseDaniel/anime-kalender-de'
 
-/** Entscheidung aus Kommentaren ({body, created_at}) und Commits ({sha, committer}); rein, ohne Netz. */
-function entscheide(pr, kommentare, commits) {
+/** Entscheidung aus Kommentaren ({body, created_at}) und Commits ({sha, committer}); rein, ohne Netz.
+ *  `kopfRot`: der aktuelle Kopf hat einen fehlgeschlagenen Check — ein CI-Fix ist keine zweite Prüfrunde (03.12.2026, PR 5767). */
+function entscheide(pr, kommentare, commits, kopfRot = false) {
   const zeitVon = (muster) => kommentare.filter((k) => muster.test(k.body || '')).map((k) => Date.parse(k.created_at))
   const urteile = zeitVon(/Urteil:\s*\**\s*(aendern|ändern)/i)
   if (!urteile.length) return { erlaubt: true }
@@ -16,7 +17,7 @@ function entscheide(pr, kommentare, commits) {
     ...kommentare.filter((k) => /^[\s#]*\**\s*Nachtrag/.test(k.body || '') && Date.parse(k.created_at) > urteil).map((k) => ({ kopf: 'Nachtrag-Kommentar', zeit: k.created_at })),
     ...commits.filter((c) => Date.parse(c.committer) > urteil).map((c) => ({ kopf: `Commit ${String(c.sha).slice(0, 9)}`, zeit: c.committer })),
   ]
-  if (!nachher.length) return { erlaubt: true }
+  if (!nachher.length || kopfRot) return { erlaubt: true }
   const z = nachher.sort((a, b) => Date.parse(a.zeit) - Date.parse(b.zeit))[0]
   return { erlaubt: false, grund: `PR ${pr} wurde nach dem Prüfer-Urteil schon nachgebessert (${z.kopf}, ${z.zeit}) — erst den Nachtrag gegen die Liste abnehmen, keine zweite Nachbesserung (Lehre 233).` }
 }
@@ -32,6 +33,15 @@ function api(pfad) {
   return JSON.parse(execFileSync('gh', ['api', '--paginate', '--slurp', pfad], { encoding: 'utf8', timeout: 20000 })).flat()
 }
 
+/** Hat der aktuelle Kopf des PR mindestens einen fehlgeschlagenen Check? */
+function kopfIstRot(pr) {
+  const gh = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8', timeout: 20000 })
+  const kopf = gh(`repos/${REPO}/pulls/${pr}`, '--jq', '.head.sha').trim()
+  if (!kopf) return false
+  const laeufe = JSON.parse(gh(`repos/${REPO}/commits/${kopf}/check-runs?per_page=100`)).check_runs || []
+  return laeufe.some((c) => c.conclusion === 'failure')
+}
+
 /** Grund für die Ablehnung oder null. */
 function pruefe(input) {
   if (!/(^|__)RemoteTrigger$/.test(String(input?.tool_name))) return null
@@ -43,7 +53,9 @@ function pruefe(input) {
   try {
     const kommentare = api(`repos/${REPO}/issues/${pr}/comments`)
     const commits = api(`repos/${REPO}/pulls/${pr}/commits`).map((c) => ({ sha: c.sha, committer: c.commit?.committer?.date }))
-    const r = entscheide(pr, kommentare, commits)
+    let r = entscheide(pr, kommentare, commits)
+    // Check-Läufe nur nachladen, wenn die Sperre sonst griffe.
+    if (!r.erlaubt) r = entscheide(pr, kommentare, commits, kopfIstRot(pr))
     return r.erlaubt ? null : r.grund
   } catch (err) {
     process.stderr.write(`nachbesserungs-sperre: nicht geprüft (${String(err.message).split('\n')[0]})\n`)

@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8').replace(
   '<script type="module" src="/src/main.tsx"></script>',
-  '<script type="module" src="/assets/index-test.js"></script>',
+  '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/schrift-test.woff2"><script type="module" src="/assets/index-test.js"></script>',
 )
 let verletzt = 0
 const pruefe = (name, ok, gefunden) => {
@@ -18,11 +18,13 @@ const pruefe = (name, ok, gefunden) => {
   console.error(`  ✖ ${name} — gefunden: ${JSON.stringify(gefunden)}`)
 }
 
-async function lauf(buendel) {
+async function lauf(buendel, schrift = 'da') {
   const browser = await chromium.launch({ executablePath: process.env.AK_CHROMIUM || undefined })
   const page = await browser.newPage()
   const zaehler = { seite: 0, buendel: 0 }
-  await page.route('**/*', (route) => {
+  // 'gestartet': die App startet kurz nach dem Fehlschlag, während der frische Abruf noch läuft.
+  if (buendel === 'gestartet') await page.addInitScript(() => setTimeout(() => document.documentElement.classList.remove('ak-laedt'), 400))
+  await page.route('**/*', async (route) => {
     const adresse = new URL(route.request().url())
     if (adresse.host !== 'ak.test') return route.abort() // nie ins echte Netz
     const pfad = adresse.pathname
@@ -30,13 +32,18 @@ async function lauf(buendel) {
       zaehler.seite++
       return route.fulfill({ status: 200, contentType: 'text/html', body: html })
     }
+    if (pfad.endsWith('.woff2')) return schrift === 'fehlt' ? route.fulfill({ status: 404, contentType: 'text/html', body: 'nicht da' }) : route.fulfill({ status: 200, contentType: 'font/woff2', body: 'x' })
     zaehler.buendel++
+    if (buendel === 'gestartet') {
+      if (zaehler.buendel > 1) await new Promise((r) => setTimeout(r, 1200))
+      return route.fulfill({ status: 404, contentType: 'text/html', body: 'nicht da' })
+    }
     // Die Deploy-Lücke: 404 als HTML, ein Jahr cachebar.
     if (buendel === 'fehlt') return route.fulfill({ status: 404, contentType: 'text/html', headers: { 'cache-control': 'public, max-age=31536000, immutable' }, body: 'nicht da' })
     return route.fulfill({ status: 200, contentType: 'text/javascript', body: "document.documentElement.classList.remove('ak-laedt')" })
   })
   await page.goto('http://ak.test/')
-  await page.waitForTimeout(buendel === 'fehlt' ? 3500 : 1500)
+  await page.waitForTimeout(buendel === 'da' ? 1500 : 3500)
   const meldung = await page.evaluate(() => {
     const m = document.getElementById('ak-fehler')
     return m && { rolle: m.getAttribute('role'), knopf: m.querySelector('button')?.textContent, fokus: document.activeElement?.tagName }
@@ -65,6 +72,20 @@ console.log('\nNormaler Start')
   pruefe('kein Neuladen', r.vorKnopf === 1, r.vorKnopf)
   pruefe('keine Meldung', r.meldung === null, r.meldung)
   pruefe('kein Riegel', r.riegel === null, r.riegel)
+}
+
+console.log('\nVorgeladene Schrift fehlt (404), Bündel ist da')
+{
+  const r = await lauf('da', 'fehlt')
+  pruefe('kein Neuladen', r.vorKnopf === 1, r.vorKnopf)
+  pruefe('keine Meldung', r.meldung === null, r.meldung)
+  pruefe('kein Riegel', r.riegel === null, r.riegel)
+}
+
+console.log('\nApp startet, während das Heilen noch holt')
+{
+  const r = await lauf('gestartet')
+  pruefe('kein Neuladen nach dem Start', r.vorKnopf === 1, r.vorKnopf)
 }
 
 if (verletzt) {

@@ -2782,6 +2782,14 @@
     "1080398": {
       "am": "2026-12-03",
       "vorschlaege": 1
+    },
+    "1080434": {
+      "am": "2026-12-03",
+      "vorschlaege": 2
+    },
+    "1080465": {
+      "am": "2026-12-03",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -21057,6 +21065,48 @@
       "artikelId": "1080258",
       "artikel": "Zweite »YAIBA«-Staffel läuft kurz nach Japan-Start kostenlos im TV",
       "quelle": "https://www.anime2you.de/news/1080258/yaiba-staffel-2-auf-akiba-anime/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Star Blazers 2199",
+      "zitat": "Hierzulande veröffentlichte der Publisher KSM Anime die ersten beiden Ableger der 2012 gestarteten Neuauflage, »Star Blazers 2199« und »Star Blazers 2202«, bereits vollständig mit deutscher Synchronisation auf Blu-ray.",
+      "art": "disc",
+      "sprache": "deutsch",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080434",
+      "artikel": "»Star Blazers: Space Battleship Yamato« erhält Fortsetzung + Teaser",
+      "quelle": "https://www.anime2you.de/news/1080434/star-blazers-space-battleship-yamato-erhaelt-fortsetzung/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Star Blazers 2202",
+      "zitat": "Hierzulande veröffentlichte der Publisher KSM Anime die ersten beiden Ableger der 2012 gestarteten Neuauflage, »Star Blazers 2199« und »Star Blazers 2202«, bereits vollständig mit deutscher Synchronisation auf Blu-ray.",
+      "art": "disc",
+      "sprache": "deutsch",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080434",
+      "artikel": "»Star Blazers: Space Battleship Yamato« erhält Fortsetzung + Teaser",
+      "quelle": "https://www.anime2you.de/news/1080434/star-blazers-space-battleship-yamato-erhaelt-fortsetzung/",
       "veroeffentlicht": "2026-12-03",
       "gelesenAm": "2026-12-03"
     }

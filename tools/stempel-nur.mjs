@@ -124,17 +124,14 @@ export function letzte20Uhr(jetzt) {
 export function tagesStempelFaellig(aenderungen, jetzt) {
   const g = aenderungen.find((a) => a.pfad === GESUNDHEIT_PFAD)
   if (!g || g.alt === null || g.neu === null) return []
-  try {
-    const alt = JSON.parse(g.alt)
-    const neu = JSON.parse(g.neu)
-    const grenze = letzte20Uhr(jetzt).getTime()
-    return Object.keys(neu).filter((name) => {
-      if (JSON.stringify(alt[name]) === JSON.stringify(neu[name])) return false
-      return !(Date.parse(alt[name]?.lastOk) >= grenze) // fehlt oder unlesbar: im Zweifel fällig
-    })
-  } catch {
-    return []
-  }
+  // Kein try: Bis hierher kommt nur lesbares JSON (sonst ist `aenderungNurStempel` schon falsch); jeder Fehler endet in `main` als Commit.
+  const alt = JSON.parse(g.alt)
+  const neu = JSON.parse(g.neu)
+  const grenze = letzte20Uhr(jetzt).getTime()
+  return Object.keys(neu).filter((name) => {
+    if (JSON.stringify(alt[name]) === JSON.stringify(neu[name])) return false
+    return !(Date.parse(alt[name]?.lastOk) >= grenze) // fehlt oder unlesbar: im Zweifel fällig
+  })
 }
 
 /** Alle Änderungen eines Commits: `ja` nur, wenn es welche gibt, keine eine echte ist und kein Tagesstempel fällig ist. */

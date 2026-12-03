@@ -26,6 +26,10 @@
  *   aufraeumen <datei…>
  *     Nur unbenutzte Importe entfernen.
  *
+ * Bearbeitet werden `.ts`, `.tsx` und `.mjs`. Liegt die Quelle nicht im tsconfig-Programm (z. B. `.mjs` in
+ * tools/), geht nur `namen` (Quelle per `ts.createSourceFile`, ohne Typprüfer); `abschnitt` und `jsx`
+ * brechen dort mit Hinweis ab. Importeure werden syntaktisch umgeschrieben, Namensraum-Importe gewarnt.
+ *
  * Danach entfernt es unbenutzte Importe (TypeScript „Organize Imports", nur Entfernen) — der
  * Aufrufer prüft mit `npm run typecheck` und dem passenden Vergleich (Skill `zerlegen`).
  */
@@ -54,9 +58,20 @@ function optionenFuer(pfad) {
   return { ...ts.parseJsonConfigFileContent(config, ts.sys, dirname(konfig)).options, noEmit: true }
 }
 
+/** Eine Datei außerhalb des tsconfig-Programms (z. B. `.mjs` in tools/) hat dort keine Quelle: ohne Typprüfer lesen. */
 function programm(pfad) {
   const p = ts.createProgram([pfad], optionenFuer(pfad))
-  return { pruefer: p.getTypeChecker(), quelle: p.getSourceFile(pfad) }
+  const imProgramm = p.getSourceFile(pfad)
+  if (imProgramm) return { pruefer: p.getTypeChecker(), quelle: imProgramm }
+  const text = readFileSync(pfad, 'utf8')
+  return { pruefer: null, quelle: ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, /\.(tsx|jsx)$/.test(pfad) ? ts.ScriptKind.TSX : ts.ScriptKind.TS) }
+}
+
+/** `abschnitt` und `jsx` brauchen den Typprüfer; ohne Programm-Quelle brechen sie klar ab statt mit einem TypeError. */
+function programmMitPruefer(pfad) {
+  const p = programm(pfad)
+  if (!p.pruefer) throw new Error(`${pfad} liegt nicht im tsconfig-Programm — abschnitt/jsx brauchen den Typprüfer (nur \`namen\` und \`aufraeumen\` gehen dort)`)
+  return p
 }
 
 /** Importe einer Datei: lokaler Name → { modul, text } (`text` ist der Bezeichner im Importsatz). */
@@ -203,7 +218,7 @@ function mitzunehmende(bleiben, wandern) {
 function importeAufraeumen(pfad, alles = false) {
   const dateien = new Map([[pfad, readFileSync(pfad, 'utf8')]])
   const dienst = ts.createLanguageService({
-    getCompilationSettings: () => optionenFuer(pfad),
+    getCompilationSettings: () => ({ ...optionenFuer(pfad), allowJs: true }),
     getScriptFileNames: () => [pfad],
     getScriptVersion: () => '1',
     getScriptSnapshot: (f) => {
@@ -580,7 +595,7 @@ function pruefeBereich(quelle, quellPfad, zielPfad, von, bis) {
 }
 
 function verschiebeAbschnitt(quellPfad, von, bis, zielPfad, funktion) {
-  const { pruefer, quelle } = programm(quellPfad)
+  const { pruefer, quelle } = programmMitPruefer(quellPfad)
   pruefeBereich(quelle, quellPfad, zielPfad, von, bis)
   const { ein, aendert, aus, benutzt, hatReturn, istAsync, endetMitReturn } = schnittstelle(quelle, pruefer, von, bis)
   if (hatReturn && (!endetMitReturn || aus.size))
@@ -621,7 +636,7 @@ function verschiebeAbschnitt(quellPfad, von, bis, zielPfad, funktion) {
 
 /** Die Zeilen von–bis (vollständige JSX-Kinder) werden eine eigene Komponente mit Props. */
 function verschiebeJsx(quellPfad, von, bis, zielPfad, name) {
-  const { pruefer, quelle } = programm(quellPfad)
+  const { pruefer, quelle } = programmMitPruefer(quellPfad)
   const { ein, aendert, aus, benutzt, hatReturn } = schnittstelle(quelle, pruefer, von, bis)
   const zeilen = quelle.getFullText().split('\n')
   const text = zeilen.slice(von - 1, bis).join('\n')

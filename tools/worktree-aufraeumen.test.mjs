@@ -28,7 +28,7 @@ const pr = (state, extra = {}) => ({ headRefName: 'z', headRefOid: 'k', state, m
 const mit = (...prs) => ({ prs })
 const ALT = { juengsteAenderungMs: 0, kopfZeitMs: 0 }
 
-assert.deepEqual(H.PR_FELDER.split(','), ['headRefName', 'headRefOid', 'state', 'mergedAt', 'closedAt'])
+assert.deepEqual(H.PR_FELDER.split(','), ['number', 'headRefName', 'headRefOid', 'state', 'mergedAt', 'closedAt'])
 assert.equal(PR_SCHON, 24 * 60 * 60 * 1000, 'Schonfrist seit dem Merge ist 24 h')
 assert.deepEqual(e(wt(), mit(pr('MERGED'))), { aktion: 'weg', grund: 'pr-merged' })
 assert.deepEqual(e(wt(), mit(pr('CLOSED', { mergedAt: null, closedAt: iso(JETZT - PR_SCHON) }))), { aktion: 'weg', grund: 'pr-closed' })
@@ -287,7 +287,7 @@ try {
   let jetzt = uhr() + 3 * 3600_000
   const entfernt = []
   // Die echten Adapter (status, worktree remove) laufen gegen das Attrappen-Repo; nur gh und die Uhr sind ersetzt.
-  const echt = H.echteWelt(haupt)
+  const echt = H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') })
   const welt = { ...echt, prs: () => prs, jetzt: () => jetzt, entferne: (pfad) => { entfernt.push(pfad); echt.entferne(pfad) } }
   const grund = (b, name) => b.worktrees.find((w) => w.pfad.endsWith(`/${name}`))
   const lose = (b, name) => b.lose.find((w) => w.pfad.replace(/\\/g, '/').endsWith(`/${name}`))
@@ -423,9 +423,9 @@ try {
   // PR-Abruf des echten Adapters: Limit im Aufruf, volle Liste bricht ab (Attrappe statt gh).
   const ghAufrufe = []
   const ghMit = (n) => (cmd, args) => { ghAufrufe.push(args); return JSON.stringify(prListe(n)) }
-  assert.equal(H.echteWelt(haupt, ghMit(3)).prs().length, 3)
+  assert.equal(H.echteWelt(haupt, ghMit(3), { ordner: join(wurzel, 'zw1') }).prs().length, 3)
   assert.equal(ghAufrufe[0][ghAufrufe[0].indexOf('--limit') + 1], String(L.PR_LIMIT))
-  assert.throws(() => H.echteWelt(haupt, ghMit(L.PR_LIMIT)).prs(), /Limit/)
+  assert.throws(() => H.echteWelt(haupt, ghMit(L.PR_LIMIT), { ordner: join(wurzel, 'zw2') }).prs(), /Limit/)
   assert.deepEqual(urteil('_wt-ohnepr'), ['weg', 'ohne-pr-gesichert'])
   assert.deepEqual(urteil('_wt-inmain'), ['weg', 'ohne-pr-gesichert'])
   assert.deepEqual(urteil('_wt-wieder'), ['weg', 'ohne-pr-gesichert'], 'Zweig mit Arbeit nach dem Merge: Kopf weicht vom PR ab, bleibt aber auf dem Zweig')
@@ -435,9 +435,9 @@ try {
   for (const n of ['_wt-ign-ordner', '_wt-ign-link']) assert.deepEqual(urteil(n), ['behalten', 'geaendert'], `${n}: ignorierter Ordner/fremde Verknüpfung hält`)
   assert.deepEqual(urteil('_wt-cache'), ['behalten', 'cache-inhalt'])
   assert.deepEqual(urteil('_wt-offen'), ['behalten', 'pr-offen'])
-  assert.equal(H.echteWelt(haupt).aufZweig(oid('_wt-lose-kopf')), false, 'echter Hook: Kopf ohne Zweig')
-  assert.equal(H.echteWelt(haupt).aufZweig(oid('_wt-ohnepr')), true, 'echter Hook: Kopf auf Zweig b-ohnepr')
-  assert.equal(H.echteWelt(haupt).aufZweig('0123456789abcdef0123456789abcdef01234567'), false, 'echter Hook: unbekannter Kopf')
+  assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig(oid('_wt-lose-kopf')), false, 'echter Hook: Kopf ohne Zweig')
+  assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig(oid('_wt-ohnepr')), true, 'echter Hook: Kopf auf Zweig b-ohnepr')
+  assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig('0123456789abcdef0123456789abcdef01234567'), false, 'echter Hook: unbekannter Kopf')
   g(haupt, 'worktree', 'remove', '--force', join(wtDir, '_wt-lose-kopf'))
   unlinkSync(join(wtDir, '_wt-ign-link', 'werkzeug', 'fremd.lokal'))
   for (const n of ['_wt-ignoriert', '_wt-ign-ordner', '_wt-ign-link']) g(haupt, 'worktree', 'remove', '--force', join(wtDir, n))
@@ -653,18 +653,18 @@ try {
   console.log = () => {}
   try {
     let gefragt = 0
-    const spaeh = { ...welt, jetzt: () => uhr(), prs: () => { gefragt++; return prs } }
+    const spaeh = { ...welt, jetzt: () => { gefragt++; return uhr() } }
     writeFileSync(vSperre, JSON.stringify({ pid: process.pid, zeit: uhr() }))
     assert.equal(H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: spaeh }), 0)
     assert.equal(gefragt, 0, 'gesperrt: kein Abbau')
     rmSync(vSperre)
     let waehrend = null
-    H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, prs: () => { waehrend = existsSync(vSperre); return prs } } })
+    H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, jetzt: () => { waehrend = existsSync(vSperre); return uhr() } } })
     assert.equal(waehrend, true, 'Sperre gehalten')
     assert.equal(existsSync(vSperre), false, 'danach frei')
-    assert.throws(() => H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, prs: () => { throw new Error('gh kaputt') } } }))
+    assert.throws(() => H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, jetzt: () => { throw new Error('gh kaputt') } } }))
     assert.equal(existsSync(vSperre), false, 'auch nach Fehler frei')
-    H.abbauImVordergrund(false, { haupt, sperre: vSperre, welt: { ...spaeh, prs: () => { waehrend = existsSync(vSperre); return prs } } })
+    H.abbauImVordergrund(false, { haupt, sperre: vSperre, welt: { ...spaeh, jetzt: () => { waehrend = existsSync(vSperre); return uhr() } } })
     assert.equal(waehrend, false, 'Liste braucht keine Sperre')
     // --liste nennt jeden behaltenen Worktree mit Grund (außer Haupt/fremd), sonst nur Entfernte.
     const zeilen = []
@@ -676,7 +676,7 @@ try {
     assert.ok(zeilen.some((z) => z.startsWith('weg ohne-pr-gesichert ') && z.endsWith('_wt-ohnepr')))
     assert.equal(zeilen.some((z) => /^behalten (haupt|fremd) /.test(z)), false, 'Haupt und fremd bleiben still')
     // H1: die Sperre eines anderen Besitzers bleibt stehen; eine unlesbare Sperre wird nicht überschrieben.
-    H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, prs: () => { writeFileSync(vSperre, JSON.stringify({ pid: process.pid + 1, zeit: uhr() })); return prs } } })
+    H.abbauImVordergrund(true, { haupt, sperre: vSperre, welt: { ...spaeh, jetzt: () => { writeFileSync(vSperre, JSON.stringify({ pid: process.pid + 1, zeit: uhr() })); return uhr() } } })
     assert.equal(existsSync(vSperre), true, 'fremde Sperre bleibt')
     writeFileSync(vSperre, 'kaputt')
     assert.equal(H.nimmSperre(vSperre, uhr()), false)

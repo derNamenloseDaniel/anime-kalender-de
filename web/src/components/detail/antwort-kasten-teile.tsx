@@ -4,7 +4,7 @@
 import { type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
-import { BereichKopf } from './bereich-kopf.tsx'
+import { BereichKasten } from './bereich-kopf.tsx'
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -24,27 +24,21 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
           {/* `items-stretch`: Eine Pille ohne zweite Zeile wird so hoch wie ihre Nachbarn (Daniel, 19.09.2026, TOGGO neben RTL+). */}
           <div className="flex flex-col pt-2">
             {mitBereichen ? (
-              <div className="flex w-full flex-col gap-3">
-{/* Der grüne Block nur, wo es wirklich etwas umsonst gibt — sonst wäre er eine leere Behauptung. */}
-                {pillen.some((p) => gruppeVon(p) === 'frei') && (
-                  <div className="flex flex-col gap-2 rounded-lg bg-ak-gut-grund p-2 ring-1 ring-inset ring-ak-gut/30">
-                    <span className="text-t4 font-semibold text-ak-gut-text">{kostenlosKopf}</span>
-                    <div className={PILLEN_REIHE}>{pillen.filter((p) => gruppeVon(p) === 'frei')}</div>
-                  </div>
-                )}
-                {(['abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
+              <div className="flex w-full flex-col gap-1.5">
+                {/* Jeder Bereich ein Kasten mit Reiter; „Kostenlos“ nur, wo es wirklich etwas umsonst gibt — sonst wäre er eine leere Behauptung. */}
+                {(['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
                   const teil = pillen.filter((p) => gruppeVon(p) === g)
                   if (!teil.length) return null
+                  if (g === 'sonst') return <div key={g} className={`${PILLEN_REIHE} pt-2`}>{teil}</div>
                   return (
-                    <div key={g} className="flex flex-col gap-2">
-                      {g !== 'sonst' && <BereichKopf gruppe={g} text={T(`bereich.${g}`)} />}
+                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)}>
                       <div className={PILLEN_REIHE}>{teil}</div>
-                    </div>
+                    </BereichKasten>
                   )
                 })}
               </div>
             ) : (
-              <div className={PILLEN_REIHE}>{pillen}</div>
+              <div className={`${PILLEN_REIHE} pt-2`}>{pillen}</div>
             )}
           </div>
         </div>
@@ -155,5 +149,5 @@ export function KastenFakten({ fakten, anteil }: {
   )
 }
 
-/** Pillenreihe: 8 px zwischen den Pillen, 16 px zwischen den Zeilen (Platz für die Blase), 8 px über der ersten. */
-const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-4 pt-2'
+/** Pillenreihe: 8 px zwischen den Pillen, 14 px zwischen den Zeilen (Platz für die Blase, 12 px hoch); über der ersten legt der Aufrufer Platz. */
+const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-3.5'

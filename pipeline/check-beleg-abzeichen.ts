@@ -8,7 +8,7 @@ import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { belegText } from '../web/src/components/detail/beleg-text.ts'
-import { BereichKopf } from '../web/src/components/detail/bereich-kopf.tsx'
+import { BereichKasten } from '../web/src/components/detail/bereich-kopf.tsx'
 import { DubStatus } from '../web/src/components/detail/pille.tsx'
 import { TEXTE_ZEILEN } from '../web/src/lib/i18n-zeilen.ts'
 
@@ -68,25 +68,26 @@ pruefe('Ton nur laut JustWatch: data-beleg=justwatch', mitBeleg(weg({ dubQuelle:
 for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'meldung', 'tonspur']) {
   pruefe(`Stream mit dubBeleg ${art}: Abzeichen trägt data-beleg=${art.split('@')[0]}`, mitBeleg(weg({ dub: true, dubBeleg: art }), art.split('@')[0]!))
 }
-const GRUPPEN = ['abo', 'kauf', 'tv', 'unbekannt'] as const
+const GRUPPEN = ['frei', 'abo', 'kauf', 'tv', 'unbekannt'] as const
 const kasten = (g: (typeof GRUPPEN)[number]): string => renderToStaticMarkup(createElement(KastenPillen, {
   pillen: [createElement('i', { key: 'a' })],
   mitBereichen: true,
   gruppeVon: () => g,
-  kostenlosKopf: undefined,
+  kostenlosKopf: 'bereich.frei',
   T: (k: string) => k,
 }))
 const kopfDa = (g: (typeof GRUPPEN)[number]): boolean => kasten(g).includes('<svg') && kasten(g).includes(`bereich.${g}`)
 pruefe('KastenPillen setzt den Bereichskopf mit Zeichen und Text je Gruppe', GRUPPEN.every(kopfDa))
 pruefe('KastenPillen: Kauf trägt die Münze', kasten('kauf').includes('M14.8 9.3'))
 
-console.log('\nBereichsköpfe:')
-const kopf = (g: Parameters<typeof BereichKopf>[0]['gruppe']) => renderToStaticMarkup(createElement(BereichKopf, { gruppe: g, text: 'X' }))
-const klassen = (['abo', 'kauf', 'tv', 'unbekannt', 'offen'] as const).map((g) => [g, kopf(g)] as const)
-for (const [g, h] of klassen) pruefe(`${g}: Zeichen (SVG, aria-hidden) und Text`, h.includes('<svg') && h.includes('aria-hidden="true"') && h.endsWith('X</span>'))
-pruefe('jede Zeichnung ist eigen', new Set(klassen.map(([, h]) => h.match(/<svg.*<\/svg>/)![0])).size === 5)
-pruefe('Kauf: Münze (Kreis mit Euro-Strich) und Warnungs-Farbe', kopf('kauf').includes('bg-ak-warnung-grund') && kopf('kauf').includes('M14.8 9.3'))
-pruefe('Abo blau, TV eigene Rolle', kopf('abo').includes('bg-ak-info-grund') && kopf('tv').includes('bg-ak-tv/10'))
+console.log('\nBereichskästen:')
+const kopf = (g: Parameters<typeof BereichKasten>[0]['gruppe']) => renderToStaticMarkup(createElement(BereichKasten, { gruppe: g, text: 'X', children: createElement('i') }))
+const klassen = (['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'offen'] as const).map((g) => [g, kopf(g)] as const)
+for (const [g, h] of klassen) pruefe(`${g}: Reiter mit Zeichen (SVG, aria-hidden) und Text, darunter der Inhalt`, h.includes('<svg') && h.includes('aria-hidden="true"') && h.includes('X</span>') && h.endsWith('<i></i></div></div>'))
+pruefe('jede Zeichnung ist eigen', new Set(klassen.map(([, h]) => h.match(/<svg.*<\/svg>/)![0])).size === 6)
+pruefe('Reiter bündig oben links gerundet, Kasten mit Rand', klassen.every(([, h]) => h.includes('rounded-tl-lg') && h.includes('rounded-br-lg') && h.includes('ring-1')))
+pruefe('Kauf: Münze (Kreis mit Euro-Strich), Warnungs-Farbe, gefüllter Reiter', kopf('kauf').includes('bg-ak-warnung-grund') && kopf('kauf').includes('M14.8 9.3') && kopf('kauf').includes('bg-ak-warnung-text text-ak-flaeche'))
+pruefe('Frei grün, Abo blau, TV eigene Rolle', kopf('frei').includes('bg-ak-gut-grund') && kopf('abo').includes('bg-ak-info-grund') && kopf('tv').includes('bg-ak-tv/10'))
 pruefe('nur ak-Rollen, keine alten Farbklassen', klassen.every(([, h]) => !/(?:bg|text|ring)-(?:red|green|blue|amber|yellow|orange|zinc|slate|gray|neutral|white|black)\b/.test(h)))
 
 if (verletzt) {

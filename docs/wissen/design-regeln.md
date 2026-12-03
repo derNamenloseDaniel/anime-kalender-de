@@ -82,6 +82,11 @@ Zwei Bestandswerte verfehlten die Schwelle und wurden am 13.10.2026 korrigiert: 
 | info-text | flaeche | 4.5 | 9.8 (#93c5fd auf #151922) | 6.7 (#1d4ed8 auf #ffffff) |
 | info-text | info-grund | 4.5 | 8.0 (#93c5fd auf #1e2a3c) | 5.8 (#1d4ed8 auf #e9effd) |
 | tv | tv-grund | 4.5 | 8.5 (#3cc7b4 auf #121821) | 5.0 (#0b7568 auf #eaf4f2) |
+| flaeche | gut-text | 4.5 | 10.3 (#151922 auf #4ade9f) | 7.0 (#ffffff auf #04664a) |
+| flaeche | info-text | 4.5 | 9.8 (#151922 auf #93c5fd) | 6.7 (#ffffff auf #1d4ed8) |
+| flaeche | warnung-text | 4.5 | 12.2 (#151922 auf #fcd34d) | 7.1 (#ffffff auf #92400e) |
+| flaeche | tv | 4.5 | 8.4 (#151922 auf #3cc7b4) | 5.6 (#ffffff auf #0b7568) |
+| flaeche | leise | 4.5 | 6.7 (#151922 auf #9aa0ab) | 6.8 (#ffffff auf #555b66) |
 | favorit-text | flaeche | 4.5 | 10.8 (#f5c542 auf #151922) | 5.4 (#8a6300 auf #ffffff) |
 | finale-text | flaeche | 4.5 | 10.0 (#86d93a auf #151922) | 6.1 (#356f0c auf #ffffff) |
 | finale | flaeche | 3 | 10.0 (#86d93a auf #151922) | 3.5 (#4a9a12 auf #ffffff) |

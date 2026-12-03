@@ -39,7 +39,7 @@ async function lauf(buendel) {
     const m = document.getElementById('ak-fehler')
     return m && { rolle: m.getAttribute('role'), knopf: m.querySelector('button')?.textContent, fokus: document.activeElement?.tagName }
   })
-  const riegel = await page.evaluate(() => sessionStorage.getItem('ak-ladefehler'))
+  const riegel = await page.evaluate(() => globalThis.sessionStorage.getItem('ak-ladefehler'))
   const vorKnopf = zaehler.seite
   if (meldung) await page.click('#ak-fehler button')
   await page.waitForTimeout(800)

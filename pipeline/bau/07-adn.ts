@@ -24,6 +24,7 @@ import { adnShowsAusKalenderUndKatalog, belegeTonKuratierterAdnTermine } from '.
 import { adnShowsMitKatalogKennung, loeseAdnTitelIds, titelZurShow } from './adn-show-titel.ts'
 import { cartoonTitelJeAdn } from './cartoon-adn.ts'
 import type { CartoonEintrag } from '../lib/cartoons.ts'
+import { ohneTote } from '../lib/cartoon-aufnahme.ts'
 import { beobachteteFolgen } from '../lib/adn-beobachtet.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 
@@ -42,7 +43,7 @@ const LEER_ADN: AdnData = {
 
 /** ADN-Termine aus Kalender und Katalog; ein kuratierter Termin desselben Titels am selben Tag geht darin auf (`adn-kuratiert.ts`). */
 export function ergaenzeAdnTitel(eingabe: AdnEingabe) {
-  const cartoonJeAdn = cartoonTitelJeAdn(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))
+  const cartoonJeAdn = cartoonTitelJeAdn(ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})))
   /* Eine einzelne vde-Folge unter lauter vostde ist ein Katalogfehler und belegt keine Synchro (`lib/adn-ausreisser.ts`). */
   const ausreisser = ausreisserAusArchiv(ROOT)
   const ergebnis = ergaenzeAdnTitelAusDaten({ ...eingabe, cartoonJeAdn, ausreisser })

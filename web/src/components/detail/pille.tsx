@@ -1,6 +1,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
+import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
   Fläche mit 1-px-Ring und 3-px-Markenstreifen links; die Markenfarbe steht nur im Zeichen und im Streifen (`--marke`),
@@ -108,18 +109,21 @@ const STATUS_TEXT = { belegt: 'detail.statusDeutsch', jwDeutsch: 'detail.statusD
 export const KopfSagtOffen = createContext(false)
 
 /** Die Blase an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
-export function DubStatus({ art }: { art: DubStatusArt }) {
+export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAngabe }) {
   const { t } = useLang()
   const kopfOffen = useContext(KopfSagtOffen)
   if (art === 'omu' || (art === 'offen' && kopfOffen)) return null // Untertitel-Wege zeigt die Seite nie (`wegeOhneNurUntertitel`)
   const text = t(STATUS_TEXT[art])
+  /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
+  const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
   /* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
   return (
     <>
       <span
+        data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined}
         className={`absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)] ${STATUS_KLASSE[art]}`}
       >
-        {text}
+        {sichtbar}
       </span>
       <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
     </>

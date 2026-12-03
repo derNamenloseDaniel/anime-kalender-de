@@ -171,7 +171,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
               .filter(Boolean)
               .join('\n') || undefined
           }
-          status={<DubStatus art={streamStatus(title, s, releases)} />}
+          status={<DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined }} />}
           aktion={<MerkenKnopf release={releaseJePlattform.get(s.platform)} today={today} zeile />}
         />
       )

@@ -12,7 +12,7 @@ const { pruefe } = createRequire(import.meta.url)(hook)
 const REMOTE_VORHER = process.env.CLAUDE_CODE_REMOTE
 delete process.env.CLAUDE_CODE_REMOTE
 let fehler = 0
-const pruef =(name, ok) => { if (!ok) { fehler++; console.log('ROT', name) } else console.log('ok ', name) }
+const pruef = (name, ok) => { if (!ok) { fehler++; console.log('ROT', name) } else console.log('ok ', name) }
 
 const neueSitzung = () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'grenze-'))

@@ -82,12 +82,17 @@ try {
     '-666': eintrag(666, 'TotMitAdn', { tmdbTot: '2026-11-11', adnId: 9 }),
   }))
   const alt = console.log
+  const altWarn = console.warn
+  const warnungen: string[] = []
   console.log = () => undefined
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   try {
     ordneCartoonsZuAnime()
   } finally {
     console.log = alt
+    console.warn = altWarn
   }
+  pruefe('Zwilling: der Umzug mit totem Cartoon (-555→101) wird im Lauf gewarnt, die lebenden und ADN-belegten nicht', warnungen.some((w) => w.includes('-555→101')) && !warnungen.some((w) => w.includes('-444→100') || w.includes('-666→102')), warnungen)
   const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'titles.json'), 'utf8')) as { id: number; streams: unknown[] }[]
   const anbieter = (id: number) => titel.find((t) => t.id === id)?.streams.length
   pruefe('Zwilling: Anbieter des lebenden Cartoons kommen an (Kontrolle)', anbieter(100) === 1, titel)

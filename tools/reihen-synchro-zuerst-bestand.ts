@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { nachJahrUndId } from '../shared/titles.ts'
 import type { FranchiseMember } from '../shared/types.ts'
 import { reihenGruppen } from '../web/src/components/detail/reihen-gruppen.ts'
+import { melde } from '../pipeline/lib/quarantaene.ts'
 
 const alle: Record<string, FranchiseMember[]> = JSON.parse(readFileSync(new URL('../public/data/franchises.json', import.meta.url), 'utf8'))
 const gundam = alle['105595'] ?? []
@@ -24,7 +25,10 @@ for (const g of gruppen) {
   }
   const flags = g.teile.map((m) => Boolean(m.ohneSynchro))
   const ersteOhne = flags.indexOf(true)
-  if (ersteOhne !== -1 && flags.slice(ersteOhne).includes(false)) verstoesse.push(`${g.titel}: Teil mit Synchro steht hinter einem ohne`)
+  if (ersteOhne !== -1 && flags.slice(ersteOhne).includes(false)) {
+    verstoesse.push(`${g.titel}: Teil mit Synchro steht hinter einem ohne`)
+    for (const m of g.teile.slice(ersteOhne)) if (!m.ohneSynchro) melde(m.id, 'reihen-synchro-zuerst', 'Teil mit Synchro steht in der Reihenliste hinter einem ohne')
+  }
   for (const block of [false, true]) {
     if (!chronologisch(g.teile.filter((m) => Boolean(m.ohneSynchro) === block))) verstoesse.push(`${g.titel}: Ordnung im Block (ohneSynchro=${block}) nicht chronologisch`)
   }

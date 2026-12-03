@@ -100,6 +100,7 @@ test('Tagesstempel: lastOk im Repo älter als der letzte 20-Uhr-Zeitpunkt = Comm
   const fall = (altOk, jetzt = JETZT) => nurStempel([{ pfad: gesundPfad, alt: gesund(altOk, 280), neu: gesund('2026-11-29T10:00:00.000Z', 280) }], jetzt)
   // Grenze = 2026-11-28T19:00Z: eine Minute davor fällig, eine Minute danach nicht.
   assert.deepEqual([fall('2026-11-28T18:59:00.000Z').ja, fall('2026-11-28T18:59:00.000Z').faellig], [false, ['vorfaelle']])
+  assert.equal(fall('2026-11-28T19:00:00.000Z').ja, true) // genau auf der Grenze: nicht älter, also nicht fällig
   assert.equal(fall('2026-11-28T19:01:00.000Z').ja, true)
   // Nach 20 Uhr rückt die Grenze auf heute: der Lauf von 19:59 UTC (20:59 Berlin) schreibt den Stempel von 10:00 UTC fest.
   assert.equal(fall('2026-11-29T10:00:00.000Z', new Date('2026-11-29T19:59:00Z')).ja, true)

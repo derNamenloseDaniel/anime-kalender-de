@@ -106,6 +106,9 @@ Blätter: T tests (vor jedem Test), T verdrahtung (neuer Aufruf oder Lesezugriff
 - **K5:** geparstes Dokument statt Regex (Quellnamen über `schreiberNamen`), ganze Struktur fixieren, Exit-Code als Prozess testen, Hook-Wächter scheitern geschlossen. Scanner melden im Zweifel „?“.
 - Schutz für eine Aufrufart: alle Aufrufe schützen (Lehre 198). Neue Bedeutung einer Marke: jede Ausgabestelle mit Fall (Lehre 206).
 - **Lockern nur mit Gegenfall**, je Bedingung ein Fall (K46).
+- **Grenztests nur mit Extremwerten (03.12.2026, PR 5788):** Jede Frist- oder Fenstergrenze bekommt je einen Fall knapp darunter und knapp darüber, jede Teilbedingung einen Fall, in dem nur sie entscheidet.
+- **Verdrahtung je neuer Option (03.12.2026, PR 5796):** Jede neue Option oder Prop eines geteilten Bausteins bekommt einen Fall, der den echten Aufrufer rendert und bedient; der Mutant „Option am Aufrufer entfernt“ muss rot werden (ein Test nur des Bausteins belegt sie nicht).
+- **Kennungen im Text (03.12.2026, PR 5793):** Werkzeuge und Hooks, die eine PR-, Issue- oder Laufnummer aus Freitext lesen, bekommen als Standardfälle „zwei verschiedene Nummern im Text“ und „bloßes #N“.
 - **Kulissen:** drei Kandidaten, der richtige in der Mitte; Kennung des Prüflings (K38), Testkennungen ab 900000 (K41); das Soll aus der Absicht.
 - Tests gegen `AK_ROOT` bzw. `os.tmpdir()`, `git status --porcelain` vorher gleich nachher; Fixtures nie unter `data/`.
 - **Prozesstest:** zuerst Exit-Code und Schlusszeile; echtes git im Wegwerf-Repo, `timeout` je `execFileSync` (K20); erste Ursache ins Log (K22); gh-Kulisse über `gh-attrappe.mjs`.

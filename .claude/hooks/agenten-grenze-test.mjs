@@ -8,8 +8,11 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 const hook = path.join(path.dirname(fileURLToPath(import.meta.url)), 'agenten-grenze.js')
 const { pruefe } = createRequire(import.meta.url)(hook)
+// Die Grenze hängt von der Umgebung ab (Cloud 5, lokal 2): die Abschnitte 1–8 laufen lokal, Abschnitt 9 in der Cloud.
+const REMOTE_VORHER = process.env.CLAUDE_CODE_REMOTE
+delete process.env.CLAUDE_CODE_REMOTE
 let fehler = 0
-const pruef = (name, ok) => { if (!ok) { fehler++; console.log('ROT', name) } else console.log('ok ', name) }
+const pruef =(name, ok) => { if (!ok) { fehler++; console.log('ROT', name) } else console.log('ok ', name) }
 
 const neueSitzung = () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'grenze-'))
@@ -136,5 +139,19 @@ for (let runde = 0; runde < 10; runde++) {
   pruef('Rechner seit 1 Tag an: beide zählen (wartender Agent bleibt)', ids(86400) === 'nach,vor')
 }
 
-console.log(fehler ? `${fehler} ROT` : 'agenten-grenze-test: alles grün (10 Parallelrunden, Prüfer, Verfall, Ersetzung, Remote zuerst, Neustart)')
+// 9) Cloud (CLAUDE_CODE_REMOTE=true): 6 Starts → 5 erlaubt, 1 verweigert; lokal bleibt es bei 2 (3. verweigert).
+{
+  const starts = (n) => { const s = neueSitzung(); return Array.from({ length: n }, () => pruefe(eingabe(s, 'bauer'), Date.now())) }
+  process.env.CLAUDE_CODE_REMOTE = 'true'
+  const cloud = starts(6)
+  pruef('Cloud: 6 Starts → 5 erlaubt', cloud.filter((x) => x === null).length === 5)
+  pruef('Cloud: 6. Start verweigert, Hinweis nennt 5 von 5', cloud[5] !== null && cloud[5].includes('5 von 5 in der Cloud'))
+  delete process.env.CLAUDE_CODE_REMOTE
+  const lokal = starts(3)
+  pruef('Lokal: 2 erlaubt, 3. verweigert', lokal[0] === null && lokal[1] === null && lokal[2] !== null)
+  pruef('Lokal: Hinweis nennt 2 von 2 lokal', lokal[2] !== null && lokal[2].includes('2 von 2 lokal'))
+}
+if (REMOTE_VORHER !== undefined) process.env.CLAUDE_CODE_REMOTE = REMOTE_VORHER
+
+console.log(fehler ? `${fehler} ROT` : 'agenten-grenze-test: alles grün (10 Parallelrunden, Prüfer, Verfall, Ersetzung, Remote zuerst, Neustart, Cloud-Grenze)')
 process.exit(fehler ? 1 : 0)

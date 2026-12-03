@@ -142,7 +142,7 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
       ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),
   }, anisearch)
   // ADN zuletzt und nur als Nummer für Sendungen, die keine andere Liste findet (Eyeshield 21: „Der Götterbote“ = Folge 85).
-  const adnShows = lies<AdnData>('data/adn-catalog.json', { scrapedAt: '', window: { from: '', to: '' }, shows: [] }).shows
+  const adnShows = lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] }).shows
   const adnZuordnen = dep.adnZuordnung ?? loeseAdnTitelIds
   adnZuordnen(adnShows, titles, () => {})
   return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))

@@ -7,6 +7,8 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { folgenListen } from './bau/08-news-tv.ts'
+import { loeseAdnTitelIds } from './bau/adn-show-titel.ts'
+import { ANISEARCH_ID_BASIS } from './bau/anisearch-titel.ts'
 import type { AdnShow } from './lib/adn.ts'
 import { adnFolgenListe, mitAdnFolgen, zaehlBeleg } from './lib/adn-folgen-liste.ts'
 import { einzelsendungenBeiSerien, sendungenAnhaengen, type WikiListen } from './lib/tv-termine.ts'
@@ -18,13 +20,13 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const [A, B, C, D, E, F, F2, G, H, H2, I, J] = [900101, 900102, 900103, 900104, 900105, 900106, 900116, 900107, 900108, 900118, 900109, 900110]
+const [A, B, C, D, E, F, F2, G, H, H2, I, J, K, F3, H3] = [900101, 900102, 900103, 900104, 900105, 900106, 900116, 900107, 900108, 900118, 900109, 900110, 900111, 900112, 900113]
 const folge = (nr: number, dt: string) => ({ nr, dt })
 const eps = (titel: string[], nummern = titel.map((_, i) => i + 1)) => titel.map((t, i) => ({ type: 'EPS', episode: nummern[i], title: t, date: '2026-01-01', time: '09:00', url: `https://adn.example/${i}` }))
 const show = (showId: number, titleId: number | undefined, titel: string[], nummern?: number[]): AdnShow => ({ showId, title: `Show ${showId}`, titleId, url: `https://adn.example/${showId}`, episodes: eps(titel, nummern) }) as unknown as AdnShow
 
 const titles = new Map(
-  [[A, 6], [B, 4], [C, 3], [D, 3], [E, 3], [F, 3], [F2, 4], [G, 4], [H, 3], [H2, 3], [I, 2], [J, 3]].map(([id, n]) => [id!, { id: id!, franchiseId: id!, format: 'TV', episodes: n!, titleDe: `Reihe ${id}` }]),
+  [[A, 6], [B, 4], [C, 3], [D, 3], [E, 3], [F, 3], [F2, 4], [G, 4], [H, 3], [H2, 3], [I, 2], [J, 3], [K, 3], [F3, 4], [H3, 4]].map(([id, n]) => [id!, { id: id!, franchiseId: id!, format: 'TV', episodes: n!, titleDe: `Reihe ${id}` }]),
 ) as unknown as Map<number, Title>
 
 // Die führende Liste (TMDB) und der aniSearch-Ersatz je Titel; Glieder, die ADN auch führt, belegen die Zählweise.
@@ -40,6 +42,9 @@ const liste: WikiListen = {
   [H]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Ny der Erste'), folge(2, 'Xi der Zweite')] },
   [H2]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Omikron der Erste'), folge(2, 'Pi der Zweite')] },
   [I]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Rho der Erste'), folge(2, 'Sigma der Zweite')] },
+  [K]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Chi der Erste'), folge(3, 'Psi der Zweite')] },
+  [F3]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Omega der Erste'), folge(2, 'Alef der Zweite')] },
+  [H3]: { seite: 'TMDB', url: 'u', folgen: [folge(1, 'Bet der Erste'), folge(2, 'Gimel der Zweite'), folge(3, 'Dalet der Dritte')] },
 }
 const shows: AdnShow[] = [
   show(1, A, ['Die Ankunft in Deimon', 'Der Götterbote', 'Halbzeit für die Bats', 'Willkommen zum Windbeutel-Cup', 'Die fehlende Flamme', 'Folge 6']),
@@ -54,6 +59,9 @@ const shows: AdnShow[] = [
   show(10, H, ['Xi der Zweite', 'Ny der Erste', 'Ein Titel von Ny']), // H: gleiche Titel, andere Nummern
   show(11, H2, ['Omikron der Erste', 'Ein Titel von Omikron', 'Noch ein Titel von Omikron']), // H2: nur ein Beleg
   show(12, I, ['Rho der Erste', 'Sigma der Zweite']), // I: alles schon in der Liste
+  show(14, K, ['Chi der Erste', 'Ein Titel von Chi', 'Psi der Zweite'], [1, 1.5, 3]), // K: Nummer keine ganze Zahl, sonst lückenlos 1…3
+  show(15, F3, ['Omega der Erste', 'Alef der Zweite', 'Ein Titel von Omega', 'Noch ein Titel von Omega'], [1, 2, 4, 4]), // F3: doppelte Nummer, Höchstnummer = Anzahl
+  show(16, H3, ['Bet der Erste', 'Gimel der Zweite', 'Ein Titel von Bet', 'Dalet der Dritte'], [1, 2, 3, 4]), // H3: zwei Belege gleich, einer abweichend (3 gegen 4)
   show(13, J, ['Tau der Erste', 'Ypsilon der Zweite', 'Phi der Dritte']), // J: Titel ohne Liste
 ]
 
@@ -71,11 +79,16 @@ pruefe('H: wörtlich gleiche Titel mit anderen Nummern (Zählweise widerlegt): n
 pruefe('H2: nur ein Titel belegt die Zählweise (zwei verlangt): nichts', adn[String(H2)] === undefined)
 pruefe('I: jeder ADN-Titel steht schon in der Liste: nichts doppelt', adn[String(I)] === undefined)
 pruefe('J: Titel ohne bestehende Liste: nichts', adn[String(J)] === undefined)
+pruefe('K: Nummer 1,5 statt ganzer Zahl (1; 1,5; 3): nichts', adn[String(K)] === undefined)
+pruefe('F3: doppelte Nummer bei Höchstnummer = Anzahl (1,2,4,4): nichts', adn[String(F3)] === undefined)
+pruefe('H3: zwei Belege gleich, einer abweichend: nichts (ein Widerspruch genügt)', adn[String(H3)] === undefined)
 pruefe('Platzhalter „Folge 6“ wird nicht geführt', !(adn[String(A)] ?? []).some((f) => f.nr === 6))
 
 console.log('\nzaehlBeleg')
 const beleg = zaehlBeleg([folge(1, 'Alter Titel eins'), folge(2, 'Alter Titel zwei'), folge(3, 'Alter Titel drei'), folge(4, 'Alter Titel drei')], [folge(1, 'Alter Titel eins'), folge(5, 'Alter Titel zwei'), folge(3, 'Alter Titel drei')])
 pruefe('gleich: Titel eins; anders: Titel zwei; „drei“ ist bei ADN doppelt und zählt nicht', beleg.gleich === 1 && beleg.anders === 1, beleg)
+const doppelt = zaehlBeleg([folge(4, 'Alter Titel vier'), folge(6, 'Alter Titel sechs')], [folge(4, 'Alter Titel vier'), folge(9, 'Alter Titel vier'), folge(6, 'Alter Titel sechs')])
+pruefe('„vier“ steht in der bestehenden Liste doppelt: zählt weder als gleich noch als anders, „sechs“ gleich', doppelt.gleich === 1 && doppelt.anders === 0, doppelt)
 
 console.log('\nmitAdnFolgen')
 const verbunden = mitAdnFolgen(liste, adn)
@@ -122,17 +135,43 @@ const lies = ((pfad: string, rueck: unknown) => (pfad in dateien ? JSON.parse(JS
 // Die Zuordnung der Kulisse setzt `titleId` aus der Show-Nummer (die echte liest die Kennungstabellen, `loeseAdnTitelIds`).
 let zuordnungen = 0
 const ZIEL: Record<number, number> = { 1: A, 2: B }
-const adnZuordnung = ((s: AdnShow[]) => {
+// Die Kulisse prüft die Übergabe: Shows als Liste, Titel als Map, Meldeweg als Funktion (nicht die Vorgabe `log`: das Log bliebe sonst doppelt gefüllt).
+let uebergabe = ''
+const adnZuordnung = ((s: AdnShow[], t: Map<number, Title>, melde: unknown) => {
   zuordnungen++
+  uebergabe = `${Array.isArray(s)}|${t === titles}|${typeof melde}`
   for (const x of s) x.titleId = ZIEL[x.showId]
 }) as never
 const bau = folgenListen(titles, { lies, kennungen: () => new Map(), adnZuordnung })
+pruefe('Bau: die Zuordnung bekommt Shows (Liste), die Titel des Baus und einen Meldeweg', uebergabe === 'true|true|function', uebergabe)
 pruefe('Bau: A trägt ADN-Folgen (Götterbote 2, Windbeutel-Cup 4, Flamme 5: ohne aniSearch-Ersatz neu)', bau[String(A)]?.adn?.map((f) => f.nr).join() === '2,4,5', bau[String(A)]?.adn)
 pruefe('Bau: B trägt ADN-Folgen (2, 4)', bau[String(B)]?.adn?.map((f) => f.nr).join() === '2,4', bau[String(B)]?.adn)
 pruefe('Bau: C (Show ohne Zuordnung) bleibt ohne ADN-Folgen', bau[String(C)]?.adn === undefined)
 pruefe('Bau: die führenden Listen bleiben, wie sie sind (TMDB A: 3 Folgen)', bau[String(A)]?.folgen.length === 3 && bau[String(A)]?.seite === 'TMDB')
 pruefe('Bau: die Zuordnung läuft genau einmal', zuordnungen === 1, zuordnungen)
 pruefe('Bau mit der Nummerierung: „Der Götterbote“ wird Folge 2', nummernVon(A, ['Der Götterbote'], bau)[0] === 2)
+
+const ohneKatalog = folgenListen(titles, { lies: ((pfad: string, rueck: unknown) => (pfad === 'data/adn-catalog.json' ? rueck : dateien[pfad] ?? rueck)) as never, kennungen: () => new Map(), adnZuordnung })
+pruefe('Bau ohne ADN-Katalog (Datei fehlt): keine ADN-Folgen, kein Absturz', Object.values(ohneKatalog).every((l) => l.adn === undefined))
+
+console.log('\nloeseAdnTitelIds: Meldeweg (reiner aniSearch-Titel trägt die Kennung im Titel, ohne Dateien)')
+const ASID = 4242
+const asTitel = (name: string) => new Map([[ANISEARCH_ID_BASIS + ASID, { id: ANISEARCH_ID_BASIS + ASID, titleRomaji: name, titleEn: name }]]) as unknown as Map<number, Title>
+const asShow = (name: string) => ({ showId: 77, title: name, anisearchId: ASID, episodes: [] }) as unknown as AdnShow
+const gemeldet: string[] = []
+const passend = [asShow('Sailor Zwerg')]
+loeseAdnTitelIds(passend, asTitel('Sailor Zwerg'), (z) => gemeldet.push(z))
+pruefe('Name passt: Titel zugeordnet, nichts gemeldet', passend[0]!.titleId === ANISEARCH_ID_BASIS + ASID && gemeldet.length === 0, [passend[0]!.titleId, gemeldet])
+const fremd = [asShow('Ganz Anderer Name')]
+loeseAdnTitelIds(fremd, asTitel('Sailor Zwerg'), (z) => gemeldet.push(z))
+pruefe('Name passt nicht: Zuordnung verworfen und genau eine Meldung mit Show und Titel', fremd[0]!.titleId === undefined && gemeldet.length === 1 && gemeldet[0]!.includes('77') && gemeldet[0]!.includes(String(ANISEARCH_ID_BASIS + ASID)), gemeldet)
+const stumm = [asShow('Ganz Anderer Name')]
+const logAlt = console.log
+const logZeilen: unknown[][] = []
+console.log = (...a: unknown[]) => void logZeilen.push(a)
+loeseAdnTitelIds(stumm, asTitel('Sailor Zwerg'))
+console.log = logAlt
+pruefe('Ohne Meldeweg meldet die Vorgabe (log) und stürzt nicht ab', stumm[0]!.titleId === undefined && logZeilen.length === 1, logZeilen)
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

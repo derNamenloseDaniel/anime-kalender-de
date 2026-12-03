@@ -15,7 +15,7 @@ mkdirSync(process.env.AK_ROOT, { recursive: true })
 symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'))
 // Kennungen liest schreibeAboFeeds relativ zum Arbeitsordner: eigene Kulisse.
 mkdirSync(join(wurzel, 'data'), { recursive: true })
-writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 101], [2, 102]] }))
+writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 101], [2, 102], [3, 103]] }))
 const { schreibeAboFeeds } = await import('./bau/14-ics.ts') // liest beim Laden relativ zum Arbeitsordner (Repo)
 process.chdir(wurzel)
 
@@ -30,16 +30,20 @@ const ev = (i: number, platform: PlatformId): ReleaseEvent =>
 
 function baue(generatedAt: string): Record<string, string[]> {
   const meta = { generatedAt, titleCount: 2, releaseCount: 2, eventCount: 2 } as unknown as DataMeta
-  schreibeAboFeeds({ newsFuerRss: undefined, events: [ev(1, 'crunchyroll'), ev(2, 'netflix')], platforms: ['crunchyroll', 'netflix'], allTitles: [] as Title[], genres: [], meta, keywords: [] })
+  schreibeAboFeeds({ newsFuerRss: undefined, events: [ev(1, 'crunchyroll'), ev(2, 'netflix'), ev(3, 'crunchyroll')], platforms: ['crunchyroll', 'netflix'], allTitles: [101, 102, 103].map((id) => ({ id, genres: ['Action'] })) as unknown as Title[], genres: ['Action'], meta, keywords: [] })
   const stempel = (datei: string) => readFileSync(join(process.env.AK_ROOT!, 'public/data/feeds', datei), 'utf8').split('\r\n').filter((z) => z.startsWith('DTSTAMP:'))
-  return { all: stempel('all.ics'), cr: stempel('platform-crunchyroll.ics'), nf: stempel('platform-netflix.ics') }
+  return { all: stempel('all.ics'), cr: stempel('platform-crunchyroll.ics'), nf: stempel('platform-netflix.ics'), genre: stempel('genre-action.ics') }
 }
 
+/** Jeder Feed hat `anzahl` Termine, alle mit dem Stempel `soll`. */
+const traegt = (z: string[] | undefined, anzahl: number, soll: string) => z?.length === anzahl && z.every((s) => s === `DTSTAMP:${soll}`)
+
 const a = baue('2099-01-01T08:30:15.000Z')
-pruefe('all.ics: beide Termine tragen den Bauzeitpunkt', a.all!.length === 2 && a.all!.every((z) => z === 'DTSTAMP:20990101T083015Z'), a.all)
-pruefe('Plattform-Feeds tragen denselben Bauzeitpunkt', a.cr!.join() === 'DTSTAMP:20990101T083015Z' && a.nf!.join() === 'DTSTAMP:20990101T083015Z', a)
+pruefe('all.ics: alle drei Termine tragen den Bauzeitpunkt', traegt(a.all, 3, '20990101T083015Z'), a.all)
+pruefe('Plattform-Feeds (Crunchyroll 2, Netflix 1) tragen ihn auch', traegt(a.cr, 2, '20990101T083015Z') && traegt(a.nf, 1, '20990101T083015Z'), a)
+pruefe('Genre-Feed trägt ihn auch', traegt(a.genre, 3, '20990101T083015Z'), a.genre)
 const b = baue('2099-01-02T19:45:00.000Z')
-pruefe('späterer Bau: DTSTAMP folgt mit', b.all!.every((z) => z === 'DTSTAMP:20990102T194500Z'), b.all)
+pruefe('späterer Bau: DTSTAMP folgt in allen Feeds mit', [b.all, b.cr, b.nf, b.genre].every((z) => z!.every((s) => s === 'DTSTAMP:20990102T194500Z')), b)
 
 rmSync(wurzel, { recursive: true, force: true })
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'ICS-DTSTAMP: folgt dem Bauzeitpunkt.')

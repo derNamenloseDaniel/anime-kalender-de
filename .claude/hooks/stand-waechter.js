@@ -227,7 +227,8 @@ function spaeterOhneBedingung(zeilen) {
   return ohne.length ? [`Später: ${aufzaehlung(ohne)} verlinkt eine Jetzt-Datei ohne gültiges {wartet: … → <Icon>} am Zeilenende — sonst holt sie nichts zurück (Syntax: Skill daniel-dateien-pflegen)`] : []
 }
 
-const LOKAL_WARTEN = /lokale[nr]?\s+Platz|freien\s+lokalen/i
+const LOKAL_WARTEN = /lokal\w*\s+(?:[\wäöüß]+[-\s])?(?:Platz|Plätze|Slots?)\b|freien\s+lokalen/i
+const LOKAL_NOETIG = /Lokal nötig:\s*[^\s{]/
 /** Handzeilen in „## In Arbeit“ und „## Als Nächstes“, die auf einen lokalen Platz warten, ohne „Lokal nötig: <Grund>“: Remote zuerst (Daniel 13.11./03.12.2026). */
 function lokalWarten(zeilen) {
   const meldungen = []
@@ -237,7 +238,7 @@ function lokalWarten(zeilen) {
     let ende = zeilen.findIndex((z, i) => i > kopf && z.startsWith('## '))
     if (ende < 0) ende = zeilen.length
     for (const z of zeilen.slice(kopf + 1, ende)) {
-      if (z.startsWith('- ') && LOKAL_WARTEN.test(z) && !z.includes('Lokal nötig:')) {
+      if (z.startsWith('- ') && LOKAL_WARTEN.test(z) && !LOKAL_NOETIG.test(z)) {
         meldungen.push(`Zeile wartet auf lokalen Platz: ${anfang(z)} — ohne „Lokal nötig: <Grund>“ sofort als Cloud-Routine starten (Remote zuerst, Daniel 13.11./03.12.2026)`)
       }
     }

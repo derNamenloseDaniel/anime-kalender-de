@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-03T13:01:46.755Z",
+  "scrapedAt": "2026-12-03T16:08:29.121Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
-    "Sprachhinweis älter als 45 Tage": 6
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -36,6 +36,21 @@
         {
           "iso": "2026-12-03",
           "context": "er 100 reduzierte Produkte Zu den Highlights der Rabattaktion, die am 3. Dezember 2026 um 23:59 Uhr endet, zählen verschiedene Ausgaben von"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zweite »YAIBA«-Staffel läuft kurz nach Japan-Start kostenlos im TV",
+      "articleUrl": "https://www.anime2you.de/news/1080258/yaiba-staffel-2-auf-akiba-anime/",
+      "publishedAt": "2026-12-03",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-09",
+          "context": "Vier Episoden am Stück Die zweite Staffel der Actionserie, die ab dem 9. Januar 2027 im japanischen Fernsehen sowie bei AKIBA PASS […] Der"
         }
       ],
       "dub": "unklar",
@@ -229,7 +244,7 @@
         "disneyplus"
       ],
       "dates": [],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false
     },
     {
@@ -316,7 +331,7 @@
           "context": "nachfolgend zusammen. Drei Anime-Abgänge Bei den Titeln, die nach dem 31. Dezember 2026 entfernt werden, handelt es sich um jeweils alle Sta"
         }
       ],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false
     },
     {
@@ -1410,7 +1425,7 @@
           "context": "ausgabe veröffentlicht wird. Wir fassen nachfolgend zusammen. Release im Februar 2027 Die Gesamtausgabe der ersten Staffel von »Horimiya«, d"
         }
       ],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

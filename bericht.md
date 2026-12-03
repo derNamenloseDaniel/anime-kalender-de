@@ -1,9 +1,9 @@
-# Bericht reihe-de-zuerst-0312
+# Bericht reihe-de-zuerst-0312 (Nachbesserung, PR 5767)
 
-- „Hat Synchro“ = `!FranchiseMember.ohneSynchro` (vorhandenes Feld). Neue Funktion `synchroZuerst` in `reihen-gruppen.ts`, angewandt auf eigene Serien, Filme, Specials; Hauptserie und Neuverfilmung bleiben chronologisch.
-- Zweite Stelle: `reihen-uebersicht.tsx` liest dieselben `o.gruppen`, gilt dort automatisch mit; keine weitere Änderung nötig.
-- Schnellweg: `tools/reihen-synchro-zuerst.test.ts` ruft `reihenGruppen` auf Gundam (Franchise 105595, Specials 26 Titel) auf: gegen origin/zug rot, mit Änderung grün.
-- Patch Note angelegt. Zweig `fix/reihe-de-zuerst-0312` (Basis zug) gepusht, kein PR eröffnet.
-- Offen: `tsc --noEmit` lief ohne node_modules nur teilweise (Fehler nur `vite/client` und `baseUrl`, keiner in den geänderten Dateien); die PR-Kette prüft vollständig.
+- Alle roten Jobs gingen auf diesen PR zurück, zwei Ursachen: (1) Test fehlte in `tools/check-logic-liste.txt` → Logik 1/2 und Workflows 2 (Schreiber-Prüfung); (2) Patch Note hatte 10 statt 8 Wörter → `check:patchnotes` brach den Bau ab (Bau und Installation, PR-Datenbau, alle PR-Aussehen-Jobs mit `npm run build`).
+- Behoben: Test eingetragen (Liste sortiert), Patch Note „Reihen zeigen Teile mit Synchro zuerst“ (6 Wörter), Datenwächter-Kommentar im Test.
+- Rot-Probe (Basis rot: „detail.gruppeFilme: erst mit, dann ohne Synchro“, Exit 1; neu grün) steht im Kommentar „Nachbesserung“ an PR 5767, gepostet vor dem Push.
+- Gepusht auf `fix/reihe-de-zuerst-0312` (origin/zug eingemergt). CI läuft neu; Ergebnis nicht abgewartet.
+- Nicht lokal prüfbar (kein node_modules): `check-patchnotes.ts`, `tsc`; die Kette prüft sie.
 
-Rückblick: gut: Gruppen-Zusammenstellung lag schon an einer Stelle. Schlecht: Tests im Repo laufen als `tools/*.test.ts` (node:assert), nicht vitest; Auftrag nannte vitest. Unerwartet: `/t/15213` ist keine Franchise-Kennung, Gundam steht unter 105595. Vorschlag: Auftragsvorlage um Testform ergänzen. Veraltet: nichts.
+Rückblick: gut: Fehlerlogs zeigten beide Ursachen sofort. Schlecht: Ich habe Prüfliste und 8-Wörter-Grenze beim ersten Bau übersehen, obwohl `check-logic-alle.mjs` und `check-patchnotes.ts` sie verlangen. Unerwartet: `gh pr comment` und `gh pr checks` laufen über GraphQL und sind hier gesperrt; REST (`gh api …/issues/N/comments`, `…/check-runs`) geht. Vorschlag: In bauer.md bei „Neue Datei“ „neuer Test → check-logic-liste.txt“ und „Patch Note ≤ 8 Wörter“ nennen. Veraltet: nichts.

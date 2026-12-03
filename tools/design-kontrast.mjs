@@ -45,6 +45,12 @@ export const PAARE = [
   ['info-text', 'flaeche', 4.5],
   ['info-text', 'info-grund', 4.5],
   ['tv', 'tv-grund', 4.5],
+  /* Reiter der Bereichskästen im Antwortkasten: Schrift in `flaeche` auf gefüllter Bereichsfarbe. */
+  ['flaeche', 'gut-text', 4.5],
+  ['flaeche', 'info-text', 4.5],
+  ['flaeche', 'warnung-text', 4.5],
+  ['flaeche', 'tv', 4.5],
+  ['flaeche', 'leise', 4.5],
   ['favorit-text', 'flaeche', 4.5],
   ['finale-text', 'flaeche', 4.5],
   ['finale', 'flaeche', 3],

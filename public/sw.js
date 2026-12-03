@@ -168,12 +168,23 @@ async function staleWhileRevalidate(request, cacheName, event) {
   return hit
 }
 
+/** Passt der Inhaltstyp zur Endung? `.js` nur als JavaScript, `.css` nur als CSS, alles andere unter /assets/ nie als HTML. */
+function passtZurEndung(url, response) {
+  const art = response.headers.get('content-type') || ''
+  if (/\.m?js$/.test(url.pathname)) return /javascript/.test(art)
+  if (/\.css$/.test(url.pathname)) return /text\/css/.test(art)
+  return !/text\/html/.test(art)
+}
+
 /** Cache zuerst, Netz nur beim ersten Mal. Nur für Adressen mit Inhalts-Hash und fremde Cover. */
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName)
   const hit = await cache.match(request)
   if (hit) return hit
   const response = await fetch(request)
+  // Unter /assets/ ist HTML für ein Skript oder Stylesheet eine Fehlantwort (404-Seite, Rückfall). Nie durchreichen und nie ablegen:
+  // ein Netzwerkfehler lässt das Laden scheitern, und das Inline-Skript in index.html heilt das (Ausfall 03.12.2026).
+  if (cacheName === SHELL && !passtZurEndung(new URL(request.url), response)) throw new TypeError(`Fehlantwort für ${request.url}`)
   // `opaque` sind Antworten fremder Server ohne CORS — speichern lässt sich
   // das trotzdem, und für ein <img> genügt es vollauf.
   if (response.ok || response.type === 'opaque') {

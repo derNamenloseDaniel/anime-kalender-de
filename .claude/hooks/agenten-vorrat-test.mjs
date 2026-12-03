@@ -5,6 +5,8 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vorrat-'))
 const { pruefe, markerVon } = createRequire(import.meta.url)('./agenten-vorrat.js')
+// Die Fälle gelten für die lokale Grenze (2); in der Cloud gilt 5.
+delete process.env.CLAUDE_CODE_REMOTE
 // Grenze aus dem Grenz-Hook lesen, damit eine geänderte Zahl den Test nicht rot macht.
 const { GRENZE, pruefe: grenzePruefe } = createRequire(import.meta.url)('./agenten-grenze.js')
 

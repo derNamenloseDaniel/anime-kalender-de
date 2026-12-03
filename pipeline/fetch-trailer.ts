@@ -276,7 +276,7 @@ async function kanalIndex(schluessel: string, label: { name: string; uploads: st
  * den international gebräuchlichen Namen, und der ist mal unser deutscher, mal
  * unser englischer.
  */
-function ausIndex(
+export function ausIndex(
   titel: Titel,
   index: Video[],
   tmdbName: string | undefined,
@@ -284,7 +284,8 @@ function ausIndex(
   abgelehnt: Ablehnungen,
 ): TrailerEintrag | null {
   /* TMDBs deutscher Name zählt mit: „Detektiv Conan Film 29: …" steht so beim Verleih, bei uns ohne „Film 29". */
-  const namen = new Set(animeNamen(titel, tmdbName).map(normal))
+  /* `normal()` macht rein CJK-Namen zu "": ein leerer Name trifft nie (02.12.2026: 16 Filme trugen den Kotobuki-Trailer). */
+  const namen = new Set(animeNamen(titel, tmdbName).map(normal).filter(Boolean))
   if (!namen.size) return null
 
   const treffer = index.filter((v) => {

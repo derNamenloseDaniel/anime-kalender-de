@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Filme zeigen keinen fremden Serientrailer mehr
+untertitel: Auch Gintama ohne den Realfilm-Trailer
+wartetAuf: "Bestandsbau nach PR zu fix/trailer-leerer-name (neu gebaute titles.json). Probe: node -e über public/data/titles.json, Titel mit Trailer VZnUZ5GYk2w oder JyHJyAVwA4M = 0 (vorher 16 + 1, Stand zug 03.12.2026). Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-03'

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-02T23:09:53.910Z",
+  "stand": "2026-12-03T14:14:22.219Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6031,7 +6031,7 @@
     },
     {
       "titleId": 99426,
-      "titel": "A Place Further Than the Universe",
+      "titel": "A Place Further than the Universe",
       "plattform": "crunchyroll",
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
       "seriesId": null,
@@ -6628,17 +6628,6 @@
       "titel": "Higurashi: When They Cry Gou",
       "plattform": "crunchyroll",
       "url": "https://www.crunchyroll.com/de/higurashi-when-they-cry-gou",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-03",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 114622,
-      "titel": "Dorohedoro: Teuflische Anekdoten",
-      "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
@@ -7832,17 +7821,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-03",
       "letzterWeg": true
-    },
-    {
-      "titleId": 102883,
-      "titel": "JoJo’s Bizarre Adventure: Golden Wind",
-      "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-03",
-      "letzterWeg": false
     },
     {
       "titleId": 128223,

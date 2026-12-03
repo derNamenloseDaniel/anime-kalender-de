@@ -7,6 +7,7 @@
  *   vorab <id> --register <pfad>
  *   eintragen <id> --routine <trig_id> --register <pfad> [--vorrat <datei.md>] [--pr <n>]  (--pr: Nachbesserung an bestehendem PR; gilt als fertig, sobald er gemergt/geschlossen ist)
  *   uebersicht --register <pfad> [--runs <runs.json>] [--json]
+ *   PR-Fenster fest 72 h (offene PRs immer vollständig); ein Eintrag älter als das Fenster ohne PR darin gilt als fertig.
  *   Ein Eintrag mit `ende` (ISO-Zeit) gilt als fertig, auch ohne PR.
  *   kontingent
  */
@@ -16,8 +17,6 @@ import { pathToFileURL } from 'node:url'
 const MIN = 60_000
 const STUNDE = 60 * MIN
 export const FENSTER_MS = 72 * STUNDE
-/** Obergrenze für das PR-Fenster (27.11.2026): ein alter Registerstart ließ die Liste über 1000 geschlossene PRs wachsen, `uebersicht` brach ab. Offene PRs kommen immer vollständig. */
-export const FENSTER_MAX_MS = 14 * 24 * STUNDE
 export const KONTINGENT_MIN = 5
 export const KONTINGENT_MAX = 15
 export const AKTIV_HOECHSTENS = 5
@@ -30,7 +29,9 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 export const traegtAuftrag = (pr, id) => new RegExp(`^\\s*Auftrag:\\s*${esc(id)}(?=\\s|·|$)`, 'm').test(pr.beschreibung ?? '')
 const erledigt = (pr) => pr !== undefined && !pr.offen
 /** Fertig: PR gemergt/geschlossen, oder `ende` gesetzt (Auftrag ohne eigenen PR, z. B. Analyse oder Orchester; sonst zählt er für immer als aktiv). */
-const eintragFertig = (prs, e) => e.ende !== undefined || erledigt(prDesEintrags(prs, e))
+const eintragFertig = (prs, e, jetztMs) => e.ende !== undefined || erledigt(prDesEintrags(prs, e)) || vermutetFertig(prs, e, jetztMs)
+/** Älter als das Fenster und kein PR in der Liste: offene PRs kommen immer vollständig, also ist der PR vor dem Fenster gemergt/geschlossen (03.12.2026: sonst spannte jeder alte Eintrag das Fenster auf, >1000 geschlossene PRs). */
+const vermutetFertig = (prs, e, jetztMs) => prDesEintrags(prs, e) === undefined && jetztMs - Date.parse(e.start) > FENSTER_MS
 
 /** PR eines Register-Eintrags: bei `pr` (Nachbesserung an bestehendem PR, ohne eigene Auftragszeile) genau dieser, sonst über die Zeile `Auftrag: <id>`. */
 export const prDesEintrags = (prs, e) => (e.pr === undefined ? prZuAuftrag(prs, e.id) : prs.find((p) => p.nummer === e.pr))
@@ -76,13 +77,13 @@ const hm = (iso) => iso.slice(11, 16)
 export const kontingentZeile = (k) => `Kontingent: ${k.offen}/${k.grenze} (Durchsatz ${k.durchsatz}/h, gemessen ${k.von.slice(0, 10)} ${hm(k.von)}–${k.bis.slice(0, 10)} ${hm(k.bis)} UTC)`
 
 /** Darf der Auftrag starten? { ok, grund } nach den vier Regeln a–d; die erste Abweisung zählt. */
-export function vorabUrteil(id, register, prs, kontingent) {
+export function vorabUrteil(id, register, prs, kontingent, jetztMs = Date.parse(kontingent.bis)) {
   const eintrag = register.find((e) => e.id === id)
-  if (eintrag && !eintragFertig(prs, eintrag)) return { ok: false, grund: `${id} steht im Register und sein PR ist weder gemergt noch geschlossen` }
+  if (eintrag && !eintragFertig(prs, eintrag, jetztMs)) return { ok: false, grund: `${id} steht im Register und sein PR ist weder gemergt noch geschlossen` }
   const offener = prs.find((p) => p.offen && traegtAuftrag(p, id))
   if (offener) return { ok: false, grund: `offener PR #${offener.nummer} trägt „Auftrag: ${id}“` }
   if (kontingent.voll) return { ok: false, grund: kontingentZeile(kontingent) }
-  const aktiv = register.filter((e) => !eintragFertig(prs, e)).length
+  const aktiv = register.filter((e) => !eintragFertig(prs, e, jetztMs)).length
   if (aktiv >= AKTIV_HOECHSTENS) return { ok: false, grund: `${aktiv} aktive Cloud-Sitzungen im Register (höchstens ${AKTIV_HOECHSTENS - 1} plus der neue)` }
   return { ok: true, grund: 'darf starten' }
 }
@@ -118,7 +119,7 @@ export function sitzungVon(lauf, hatPr, startMs, jetztMs) {
 /** Eine Zeile je Eintrag als Objekt; `pruefstand(nummer)` liefert { kette, kandidat, grund } oder wirft. */
 export function eintragStand(eintrag, prs, runs, pruefstand, jetztMs, letzterCommit) {
   const pr = prDesEintrags(prs, eintrag)
-  if (eintragFertig(prs, eintrag)) return { id: eintrag.id, fertig: true, pr: pr?.nummer ?? null }
+  if (eintragFertig(prs, eintrag, jetztMs)) return { id: eintrag.id, fertig: true, pr: pr?.nummer ?? null }
   const sitzung = sitzungVon(letzterEvent(runs?.[eintrag.routine]), pr !== undefined, Date.parse(eintrag.start), jetztMs)
   const stand = { id: eintrag.id, fertig: false, start: eintrag.start, pr: pr?.nummer ?? null, commit: null, kette: null, kandidat: null, grund: null, sitzung: sitzung.zustand, alarm: sitzung.alarm }
   if (pr === undefined) return stand
@@ -154,9 +155,6 @@ function optionen(args) {
   return o
 }
 
-/** Frühester Start im Register, damit die PR-Abfrage alle PRs der Einträge umfasst (ein PR entsteht nach dem Start). */
-const fensterSeit = (register, jetztMs) => Math.max(jetztMs - FENSTER_MAX_MS, Math.min(jetztMs - FENSTER_MS, ...register.map((e) => Date.parse(e.start) || jetztMs)))
-
 /** Ablauf aller Unterbefehle; gibt den Exit-Code zurück. `welt`: { jetzt, prs(seitMs), letzterCommit, pruefstand, zeile }. */
 export function lauf(argv, welt) {
   const [befehl, ...rest] = argv
@@ -177,7 +175,7 @@ export function lauf(argv, welt) {
   const id = o._[0]
   if (!id) return fehler(welt, 'Auftrags-id fehlt')
   if (befehl === 'vorab') {
-    const prs = welt.prs(fensterSeit(register, jetzt))
+    const prs = welt.prs(jetzt - FENSTER_MS)
     const u = vorabUrteil(id, register, prs, kontingentVon(prs, jetzt))
     welt.zeile(u.ok ? u.grund : `nein: ${u.grund}`)
     return u.ok ? 0 : 1
@@ -214,7 +212,7 @@ function befehlUebersicht(o, register, welt, jetzt) {
     if (!existsSync(o.runs)) return fehler(welt, `${o.runs} fehlt`)
     runs = JSON.parse(readFileSync(o.runs, 'utf8'))
   }
-  const u = uebersicht(register, welt.prs(fensterSeit(register, jetzt)), runs, welt, jetzt)
+  const u = uebersicht(register, welt.prs(jetzt - FENSTER_MS), runs, welt, jetzt)
   if (o.json) welt.zeile(JSON.stringify(u, null, 2))
   else {
     for (const s of u.eintraege) welt.zeile(standZeile(s))

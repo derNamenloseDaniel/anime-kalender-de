@@ -64,7 +64,7 @@ Der Auftrag ist vor dem Start vollständig (Umfang, Gegenproben, bekannte Fälle
 
 **Vorrat-Aufträge vor der Vergabe gegen main lesen (15.11.2026, Lehre 91):** Vor jeder Vergabe aus `daniel-zum-abarbeiten/vorrat/*.md` greppe ich die genannten Bezeichner auf main und lese `daniel-zum-abarbeiten/cloud-register.json` gegen die Auftrags-ID — ein Auftrag von 01:25 war um 10:59 schon gemergt (PR 3909), trotzdem lief ein Bauer los.
 
-**Vorgabe zu einer geteilten Funktion (16.11.2026, PR 4045):** Schreibt der Auftrag das Verhalten einer Funktion vor, die mehrere Stellen aufrufen, lese ich vorher ihre Aufrufer (`git grep` auf den Funktionsnamen); „bei 404 ein Neuversuch“ hätte die Abrufe getroffen, für die 404 die normale Antwort ist.
+**Vorgabe zu einer geteilten Funktion (16.11.2026, PR 4045):** Schreibt der Auftrag das Verhalten einer Funktion vor, die mehrere Stellen aufrufen, lese ich vorher ihre Aufrufer (`git grep` auf den Funktionsnamen); „bei 404 ein Neuversuch“ hätte die Abrufe getroffen, für die 404 die normale Antwort ist. **Weiche in einem Skript (03.12.2026, PR 5805):** Schreibt der Auftrag eine Weiche in einem Skript vor, belege ich vorher mit `grep -l <skript> .github/workflows/*.yml`, wer es im Betrieb aufruft, und mache den Auftrag dort fest; der Auftrag nannte `commit-data.sh` (nur Bestandsbau) statt `quellen-pr.sh` (12 Sammler-Workflows).
 
 **Zielzahl vor Auftrag an der Untergrenze messen (27.10.2026, 2166):** Steht eine Grenze im Auftrag („Index < 150 kB“), messe ich vorher mit einem Befehl, was der kleinste mögliche Inhalt wiegt — die Suchnamen allein lagen bei 250 kB gzip, das Ziel war unerreichbar und kostete eine Runde.
 

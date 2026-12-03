@@ -1,7 +1,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
-import { belegText, type BelegAngabe } from './beleg-text.ts'
+import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
   Fläche mit 1-px-Ring und 3-px-Markenstreifen links; die Markenfarbe steht nur im Zeichen und im Streifen (`--marke`),
@@ -120,6 +120,7 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
   return (
     <>
       <span
+        data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined}
         className={`absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)] ${STATUS_KLASSE[art]}`}
       >
         {sichtbar}

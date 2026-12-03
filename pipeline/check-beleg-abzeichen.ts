@@ -1,7 +1,11 @@
 /**
  * Zusicherungen zum Hinweis am Abzeichen „✓ Deutsch“ und zu den Bereichsköpfen (Daniel, 03.12.2026). Aufruf: `npm run check:logic`.
  */
-import { createElement } from 'react'
+import { createElement, Fragment } from 'react'
+import type { StreamLink, Title } from '../shared/types.ts'
+import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
+import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
+import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { belegText } from '../web/src/components/detail/beleg-text.ts'
 import { BereichKopf } from '../web/src/components/detail/bereich-kopf.tsx'
@@ -29,6 +33,40 @@ pruefe('✓ Deutsch ist fokussierbar (Tooltip-Anker, tabindex 0)', /tabindex="0"
 pruefe('jwDeutsch ebenso', /tabindex="0"[^>]*>✓ Deutsch/.test(blase('jwDeutsch')))
 pruefe('„laut JustWatch“ bleibt ohne Hinweis (Legende erklärt es)', !blase('justwatch').includes('tabindex'))
 pruefe('Text im Abzeichen unverändert', blase('belegt').replace(/<[^>]+>/g, '').startsWith('✓ Deutsch'))
+
+console.log('\nVerdrahtung (echte Zeilen und echter Kasten):')
+const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/1', zugang: 'abo', ...extra }) as StreamLink
+const zeilen = (s: StreamLink): string => {
+  const titel = { id: 900003, slug: 'z', format: 'TV', episodes: 12, streams: [s], watchLinks: [] } as unknown as Title
+  const pillen = streamZeilen({
+    sortiertNachZugang: sortiereNachZugang({ title: titel }),
+    title: titel,
+    t: ((k: string) => k) as never,
+    today: '2026-12-03',
+    folgenAngabeFuer: () => '',
+    dubZeilen: () => [],
+    releaseJePlattform: new Map(),
+    streamReleases: [],
+    releases: [],
+    tvVorbei: [],
+  })
+  return renderToStaticMarkup(createElement(Fragment, null, ...pillen))
+}
+const mitBeleg = (s: StreamLink, art: string): boolean => zeilen(s).includes(`data-beleg="${art}"`)
+pruefe('Stream mit Handbeleg-Herkunft: Abzeichen trägt data-beleg=handbeleg', mitBeleg(weg({ dub: true, herkunft: 'handbeleg' }), 'handbeleg'))
+pruefe('gemessener Stream ohne Herkunft: data-beleg=allgemein', mitBeleg(weg({ dub: true }), 'allgemein'))
+pruefe('Ton nur laut JustWatch: data-beleg=justwatch', mitBeleg(weg({ dubQuelle: 'justwatch', dubStand: '2026-11-20' }), 'justwatch'))
+const GRUPPEN = ['abo', 'kauf', 'tv', 'unbekannt'] as const
+const kasten = (g: (typeof GRUPPEN)[number]): string => renderToStaticMarkup(createElement(KastenPillen, {
+  pillen: [createElement('i', { key: 'a' })],
+  mitBereichen: true,
+  gruppeVon: () => g,
+  kostenlosKopf: undefined,
+  T: (k: string) => k,
+}))
+const kopfDa = (g: (typeof GRUPPEN)[number]): boolean => kasten(g).includes('<svg') && kasten(g).includes(`bereich.${g}`)
+pruefe('KastenPillen setzt den Bereichskopf mit Zeichen und Text je Gruppe', GRUPPEN.every(kopfDa))
+pruefe('KastenPillen: Kauf trägt die Münze', kasten('kauf').includes('M14.8 9.3'))
 
 console.log('\nBereichsköpfe:')
 const kopf = (g: Parameters<typeof BereichKopf>[0]['gruppe']) => renderToStaticMarkup(createElement(BereichKopf, { gruppe: g, text: 'X' }))

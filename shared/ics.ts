@@ -64,6 +64,8 @@ export interface IcsOptions {
    * abonnierten Sammelfeeds wären es hunderte Wecker am Tag.
    */
   erinnerung?: boolean
+  /** DTSTAMP aller Termine: Erzeugungszeit des Baus (`meta.generatedAt`); ohne Angabe der feste Altwert 01.01.2020. */
+  stempel?: Date
 }
 
 /** Kennzeichnung eines Termins ohne belegte Synchro (10.10.2026, wie `Marken.tsx`); gilt für ICS und Newsletter. */
@@ -140,7 +142,7 @@ export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): strin
 
 function veventBody(ev: ReleaseEvent, opts: IcsOptions, bis?: number): string[] {
   const lines: string[] = ['BEGIN:VEVENT', `UID:${ev.id}@anime-kalender-de`]
-  lines.push(`DTSTAMP:${toIcsStamp(new Date(Date.UTC(2020, 0, 1)))}`)
+  lines.push(`DTSTAMP:${toIcsStamp(opts.stempel ?? new Date(Date.UTC(2020, 0, 1)))}`)
 
   if (ev.time) {
     const start = berlinToUtc(ev.date, ev.time)

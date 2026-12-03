@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] },
+  { "name": "ics.ts:145 DTSTAMP wieder fest (Option stempel ignoriert)", "aenderungen": [{ "datei": "shared/ics.ts", "suche": "toIcsStamp(opts.stempel ?? new Date(Date.UTC(2020, 0, 1)))", "ersetze": "toIcsStamp(new Date(Date.UTC(2020, 0, 1)))" }], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] },
+  { "name": "14-ics.ts:50 all.ics ohne stempel", "aenderungen": [{ "datei": "pipeline/bau/14-ics.ts", "suche": "buildIcs(aboEvents, { siteUrl, titelId, stempel, calendarName: 'Anime-Kalender DE' })", "ersetze": "buildIcs(aboEvents, { siteUrl, titelId, calendarName: 'Anime-Kalender DE' })" }], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] },
+  { "name": "14-ics.ts:57 Plattform-Feeds ohne stempel", "aenderungen": [{ "datei": "pipeline/bau/14-ics.ts", "suche": "{ siteUrl, titelId, stempel, calendarName: `Anime-Kalender DE – ${platform}` }", "ersetze": "{ siteUrl, titelId, calendarName: `Anime-Kalender DE – ${platform}` }" }], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] },
+  { "name": "14-ics.ts:67 Genre-Feeds ohne stempel", "aenderungen": [{ "datei": "pipeline/bau/14-ics.ts", "suche": "{ siteUrl, titelId, stempel, calendarName: `Anime-Kalender DE – ${genre}` }", "ersetze": "{ siteUrl, titelId, calendarName: `Anime-Kalender DE – ${genre}` }" }], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] },
+  { "name": "14-ics.ts:49 Stempel aus heutiger Uhr statt meta.generatedAt", "aenderungen": [{ "datei": "pipeline/bau/14-ics.ts", "suche": "const stempel = new Date(meta.generatedAt)", "ersetze": "const stempel = new Date()" }], "tests": ["npx tsx pipeline/check-ics-dtstamp.ts"] }
+]

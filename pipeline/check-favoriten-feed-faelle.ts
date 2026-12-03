@@ -34,6 +34,10 @@ const viele = (n: number): ReleaseEvent[] => Array.from({ length: n }, (_, i) =>
 const gut = pruefeFeedBestand(bau(KLEIN), KLEIN, schnell)
 pruefe('Fixture gut: fünf Befunde, keiner rot', gut.length === 5 && rot(gut).length === 0)
 
+/* Seit B7 (03.12.2026) trägt all.ics die Bauzeit als DTSTAMP; der Ausschnitt übernimmt sie, der Vergleich erwartet sie ebenso. */
+const mitStempel = buildIcs(KLEIN, { siteUrl: 'https://anime-kalender.de/', calendarName: 'Anime-Kalender DE', stempel: new Date(Date.UTC(2099, 0, 2, 3, 4, 5)) })
+pruefe('Feed mit Bau-DTSTAMP: keiner rot', rot(pruefeFeedBestand(mitStempel, KLEIN, schnell)).length === 0)
+
 let gesehen: { alle: string; titel: number[] } | undefined
 pruefeFeedBestand(bau(KLEIN), KLEIN, (alle, favoriten) => {
   gesehen = { alle, titel: [...favoriten].sort((a, b) => a - b) }

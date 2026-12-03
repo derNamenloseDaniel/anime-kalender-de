@@ -31,7 +31,7 @@ assert.deepEqual(festzuschreiben([{ ...regeln[0], treffer: [] }], bekannt, neue)
 const heute = '2026-12-03'
 const fall = (ablauf, grund = 'gewollt') => ({ grund, geprueft: '2026-09-01', ablauf })
 const regelnB = [
-  { id: 'DD-02', name: 'a', folge: 'f', geprueft: 3, treffer: [tr('a'), tr('b'), tr('c'), tr('d'), tr('e'), tr('f')] },
+  { id: 'DD-02', name: 'a', folge: 'f', geprueft: 3, treffer: [tr('a'), tr('b'), tr('c'), tr('d'), tr('e'), tr('f'), tr('g')] },
   { id: 'DD-16', name: 'b', folge: 'f', geprueft: 3, treffer: [tr('x'), tr('y')] },
 ]
 const liste = {
@@ -42,6 +42,7 @@ const liste = {
     d: { grund: 'gewollt', geprueft: '2026-09-01' }, // ohne Ablauf
     e: { grund: 'gewollt', geprueft: '1.9.2026', ablauf: '2027-01-01' }, // Prüfdatum kein ISO
     f: { grund: 'gewollt', geprueft: '2026-09-01', ablauf: '2027-1-1' }, // Ablauf kein ISO
+    g: fall('2027-01-01', '   '), // Grund nur Leerzeichen
     weg: fall('2027-01-01'), // schlägt nicht mehr an
     wegUndAlt: fall('2026-01-01'), // tot und abgelaufen: nur einmal, als tot
   },
@@ -57,6 +58,7 @@ assert.deepEqual(
     { art: 'unvollstaendig', id: 'DD-02', schluessel: 'd' },
     { art: 'unvollstaendig', id: 'DD-02', schluessel: 'e' },
     { art: 'unvollstaendig', id: 'DD-02', schluessel: 'f' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'g' },
     { art: 'tot', id: 'DD-02', schluessel: 'weg' },
     { art: 'tot', id: 'DD-02', schluessel: 'wegUndAlt' },
     { art: 'tot', id: 'DD-16', schluessel: 'tot16' },
@@ -67,8 +69,8 @@ assert.deepEqual(
 assert.deepEqual(bekanntBefunde(regelnB, { 'DD-16': { x: fall('2027-01-01'), y: fall('2026-12-03') } }, heute), [], 'sauber: leer')
 
 assert.deepEqual(
-  wacheAusgabe(regelnB, { 'DD-16': { x: fall('2027-01-01'), gone: fall('2027-01-01') } }, heute),
-  { neu: [{ id: 'DD-02', schluessel: 'a', text: 'Text a' }, { id: 'DD-02', schluessel: 'b', text: 'Text b' }, { id: 'DD-02', schluessel: 'c', text: 'Text c' }, { id: 'DD-02', schluessel: 'd', text: 'Text d' }, { id: 'DD-02', schluessel: 'e', text: 'Text e' }, { id: 'DD-02', schluessel: 'f', text: 'Text f' }, { id: 'DD-16', schluessel: 'y', text: 'Text y' }], liste: [{ art: 'tot', id: 'DD-16', schluessel: 'gone' }] },
+  wacheAusgabe([regelnB[1]], { 'DD-16': { x: fall('2027-01-01'), y: fall('2026-12-02'), gone: fall('2027-01-01') } }, heute),
+  { neu: [], liste: [{ art: 'abgelaufen', id: 'DD-16', schluessel: 'y' }, { art: 'tot', id: 'DD-16', schluessel: 'gone' }] },
   'die Wache-Zeile trägt neue Funde (neu) und Listenmängel (liste) unter diesen Namen',
 )
 

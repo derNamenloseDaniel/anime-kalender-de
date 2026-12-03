@@ -96,6 +96,14 @@ try {
   ]
   gruen(lauf({ 91: video(0), 92: video(0), 93: video(0) }, drei), 'transitiv')
   rot(lauf({ 91: video(0), 92: video(0) }, drei), 'A und C allein')
+  /* Kennungen A, B, C: C ist nur mit A verwandt, die Gruppe [B, A] muss A weiter kennen und reicht ein Mitglied */
+  const kette = [
+    { id: 101, franchiseId: 101, titleEn: 'Gundam Origin', titleDe: 'Zeitgeist Reise' },
+    { id: 102, franchiseId: 102, titleEn: 'Gundam Zeta' },
+    { id: 103, franchiseId: 103, titleEn: 'Zeitgeist Nacht' },
+  ]
+  gruen(lauf({ 101: video(0), 102: video(0), 103: video(0) }, kette), 'Kette über das erste Mitglied')
+  rot(lauf({ 102: video(0), 103: video(0) }, kette), 'B und C allein')
 
   /* Ein Titel, den titles.json nicht kennt (Cartoon-Bestand), urteilt nicht mit: Spycies- und Rohirrim-Fall. */
   const unbekannt = lauf({ 51: kotobuki, 98: kotobuki, 99: kotobuki }, [{ id: 51, franchiseId: 51, titleEn: 'Spycies' }])

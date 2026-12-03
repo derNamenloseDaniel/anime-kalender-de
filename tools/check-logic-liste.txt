@@ -823,6 +823,7 @@ pipeline/check-tote-adresse-runden.ts
 pipeline/check-tote-adressen-lauf.ts
 pipeline/check-trailer-auswahl.ts
 pipeline/check-trailer-lauf.ts
+pipeline/check-trailer-leerer-name.ts
 pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-premiere-merker.ts

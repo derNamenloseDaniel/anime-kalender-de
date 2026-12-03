@@ -1,4 +1,6 @@
 // Reihenliste: außer der Hauptserie stehen Teile mit deutscher Synchro vor denen ohne (Gundam, Gruppe „Specials & OVAs“).
+// Datenwächter: Der Test hängt an public/data/franchises.json (echte Gundam-Reihe, Franchise 105595). Ändert sich die Reihe so,
+// dass sie keine Teile mit oder ohne Synchro mehr hat, schlägt die erste Zusicherung an: dann eine andere echte Reihe wählen.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { nachJahrUndId } from '../shared/titles.ts'

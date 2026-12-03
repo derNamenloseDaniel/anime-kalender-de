@@ -37,6 +37,7 @@ pipeline/check-adn-sprachseite-bestand.ts
 pipeline/check-adn-sprachseite.ts
 pipeline/check-adn-staffel-luecken.ts
 pipeline/check-adn-staffel-meldungen.ts
+pipeline/check-adn-staffeln.ts
 pipeline/check-adn-titelliste-abruf.ts
 pipeline/check-adn-vde-wache.ts
 pipeline/check-adn-weg.ts

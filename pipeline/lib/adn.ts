@@ -280,6 +280,30 @@ export function blockPasstInTitel(block: AdnBlock, titel: Title | undefined): bo
 }
 
 /**
+ * Gleich viele Blöcke wie Staffeln, jeder Block höchstens `max(2, 10 %)` von der Staffel
+ * gleicher Position entfernt, aber mindestens einer nicht exakt: 1:1 nach Position zuordnen.
+ * Sonst übersprang die Summensuche eine knapp danebenliegende Staffel (Clannad 24/25 gegen
+ * 23/24: der Block mit 24 nahm After Story, der mit 25 fiel auf den Serientitel zurück).
+ * Gibt `null`, wenn die Bedingung nicht gilt; dann sucht der Aufrufer wie bisher.
+ */
+function ordneNachPosition(bloecke: AdnBlock[], staffeln: Title[]): Blockzuordnung[] | null {
+  if (!bloecke.length || bloecke.length !== staffeln.length) return null
+  const groesse = (b: AdnBlock) => b.nummern.length || b.episodes.length
+  const abweichung = bloecke.map((b, i) => Math.abs((staffeln[i].episodes ?? 0) - groesse(b)))
+  const passt = bloecke.every((b, i) => abweichung[i] <= Math.max(2, Math.round(groesse(b) * 0.1)))
+  if (!passt || abweichung.every((a) => a === 0)) return null
+  return bloecke.map((block, i) => {
+    const von = block.nummern[0] ?? 1
+    const title = staffeln[i]
+    return {
+      block,
+      teile: [{ title, adnVon: von, adnBis: von + (title.episodes ?? 0) - 1 }],
+      unscharf: abweichung[i] > 0 || undefined,
+    }
+  })
+}
+
+/**
  * Ordnet die Blöcke einer ADN-Serie den AniList-Staffeln zu.
  *
  * Der Ansatz ist bewusst arithmetisch statt namensbasiert: ADN benennt seine
@@ -302,6 +326,8 @@ export function blockPasstInTitel(block: AdnBlock, titel: Title | undefined): bo
  * fällt dann auf die Namenszuordnung der Serie zurück.
  */
 export function ordneBloeckeZuStaffeln(bloecke: AdnBlock[], staffeln: Title[]): Blockzuordnung[] {
+  const nachPosition = ordneNachPosition(bloecke, staffeln)
+  if (nachPosition) return nachPosition
   const out: Blockzuordnung[] = []
   let zeiger = 0
   for (const block of bloecke) {

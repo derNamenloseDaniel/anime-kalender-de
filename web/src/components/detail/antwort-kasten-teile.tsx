@@ -4,6 +4,7 @@
 import { type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
+import { BereichKopf } from './bereich-kopf.tsx'
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -36,9 +37,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                   if (!teil.length) return null
                   return (
                     <div key={g} className="flex flex-col gap-2">
-                      {g !== 'sonst' && (
-                        <span className="text-t5 font-bold uppercase tracking-[.08em] text-ak-leise">{T(`bereich.${g}`)}</span>
-                      )}
+                      {g !== 'sonst' && <BereichKopf gruppe={g} text={T(`bereich.${g}`)} />}
                       <div className={PILLEN_REIHE}>{teil}</div>
                     </div>
                   )

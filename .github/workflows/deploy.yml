@@ -555,7 +555,18 @@ jobs:
           name: github-pages
           path: ${{ runner.temp }}/pages
 
+      # Bündel der Vorversion bleiben im Upload (altes HTML zeigt nie auf ein gelöschtes Bündel); der Cache trägt nur die Assets des letzten Deploys, nie mehr.
+      - name: Worker — Assets der Vorversion holen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/assets-alt
+          key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: assets-vorversion-
+
       - name: Worker ausliefern (anime-kalender-web)
+        id: worker_aus
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         continue-on-error: true
         timeout-minutes: 5
@@ -574,7 +585,22 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-alt" "$RUNNER_TEMP/assets-neu" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
+
+      # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
+      - name: Worker — Probe (Bündel 200 und JavaScript, Fehlpfad ohne immutable)
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node tools/worker-probe.mjs dist
+
+      - name: Worker — Assets für den nächsten Deploy merken
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/assets-neu
+          key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy_schlank:
     needs: build
@@ -614,7 +640,18 @@ jobs:
           name: github-pages
           path: ${{ runner.temp }}/pages
 
+      # Bündel der Vorversion bleiben im Upload (altes HTML zeigt nie auf ein gelöschtes Bündel); der Cache trägt nur die Assets des letzten Deploys, nie mehr.
+      - name: Worker — Assets der Vorversion holen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' }}
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/assets-alt
+          key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: assets-vorversion-
+
       - name: Worker ausliefern (anime-kalender-web)
+        id: worker_aus
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         continue-on-error: true
         timeout-minutes: 5
@@ -633,7 +670,22 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-alt" "$RUNNER_TEMP/assets-neu" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
+
+      # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
+      - name: Worker — Probe (Bündel 200 und JavaScript, Fehlpfad ohne immutable)
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        timeout-minutes: 3
+        run: node tools/worker-probe.mjs dist
+
+      - name: Worker — Assets für den nächsten Deploy merken
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/assets-neu
+          key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
 
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.
   # Danach (30.10.2026): Kachelränder an der ausgelieferten Seite, dieselbe Pixelmessung wie in der PR-Kette, aber gegen die echte Adresse (Service Worker gesperrt, fremde Bilder ersetzt).

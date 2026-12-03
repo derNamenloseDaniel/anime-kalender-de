@@ -11,12 +11,27 @@ const quelltext = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf
 async function anfrage(adresse, antwort) {
   const abgelegt = []
   const handler = {}
-  const cache = { match: async () => undefined, put: async (r) => abgelegt.push(r.url ?? String(r)), keys: async () => [], delete: async () => true }
+  const cache = {
+    match: async () => undefined,
+    put: async (r) => abgelegt.push(r.url ?? String(r)),
+    keys: async () => [],
+    delete: async () => true,
+  }
   const kulisse = {
-    self: { addEventListener: (name, f) => (handler[name] = f), location: { origin: 'https://anime-kalender.de' }, skipWaiting() {}, clients: { claim() {} } },
-    caches: { open: async () => cache, keys: async () => [], match: async () => undefined, delete: async () => true },
+    self: {
+      addEventListener: (name, f) => (handler[name] = f),
+      location: { origin: 'https://anime-kalender.de' },
+      skipWaiting() {},
+      clients: { claim() {} },
+    },
+    caches: {
+      open: async () => cache,
+      keys: async () => [],
+      match: async () => undefined,
+      delete: async () => true,
+    },
     fetch: async () => antwort,
-    URL, Request, Response, Promise, console,
+    ...{ URL, Request, Response, Promise, console },
   }
   vm.createContext(kulisse)
   vm.runInContext(quelltext, kulisse)

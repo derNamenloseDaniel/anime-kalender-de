@@ -1,5 +1,5 @@
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# /assets/*: bewusst keine Sammelregel. Sie traf auch 404-Antworten für Pfade, die es nicht gibt, und machte sie ein Jahr cachebar (Ausfall 03.12.2026).
+# Die Regeln `immutable` je vorhandener Datei erzeugt der Deploy (tools/worker-dist-vorbereiten.mjs); GitHub Pages liest diese Datei nicht.
 
 /data/*
   Access-Control-Allow-Origin: *

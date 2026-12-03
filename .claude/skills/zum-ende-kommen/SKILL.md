@@ -13,7 +13,7 @@ Zwei Modi; in beiden steht am Schluss eine Übergabe, mit der die nächste Sitzu
 - Ihre Berichte schließe ich noch ab (Abschnitt „Was trotzdem zu Ende gebracht wird“); laufende Merge-Reihen und Remote-Läufe dürfen auslaufen.
 - Der Schnitt (unten) läuft sofort, die Übergabe wird danach mit jedem Bericht nachgeführt; „nichts läuft mehr“ steht erst, wenn alles still ist.
 
-**Hart: „ende“ allein, „Schluss für heute“, „sofort“, „hart“, „PC geht aus“ — der PC wird heruntergefahren** (Daniel 05.11.2026: „wenn ende dann ende. dann darf nichts mehr laufen“). Lokal läuft nichts weiter: Agenten schreiben ihre Übergabe und werden beendet, Merge-Reihen, Monitore und Hintergrundskripte sofort gestoppt (`ps -ef`, Kontrolle: nichts außer der eigenen Shell). „Was trotzdem zu Ende gebracht wird“ gilt nur, soweit es in Minuten erledigt ist; der Rest geht per Schnitt-Schritt 4 remote (GitHub Actions, Cloud) oder bleibt für morgen. Anlass: Eine Merge-Reihe sollte bis 01:34 laufen und blockierte das Git-Update, dazu 62 verwaiste `tail`/`grep`-Monitore.
+**Hart: „ende“ allein, „Schluss für heute“, „sofort“, „hart“, „PC geht aus“ — der PC wird heruntergefahren** (Daniel 05.11.2026: „wenn ende dann ende. dann darf nichts mehr laufen“). Lokal läuft nichts weiter: Agenten schreiben ihre Übergabe und werden beendet, Merge-Reihen, Monitore und Hintergrundskripte sofort gestoppt (Kontrolle: Ende-Bericht, Schnitt-Schritt 6). „Was trotzdem zu Ende gebracht wird“ gilt nur, soweit es in Minuten erledigt ist; der Rest geht per Schnitt-Schritt 4 remote (GitHub Actions, Cloud) oder bleibt für morgen. Anlass: Eine Merge-Reihe sollte bis 01:34 laufen und blockierte das Git-Update, dazu 62 verwaiste `tail`/`grep`-Monitore.
 
 **Mit Uhrzeit** („ende 23 uhr“): bis dahin normaler Betrieb, ab der Uhrzeit sanft, außer Daniel sagt hart (Abschnitt „Geplantes Ende“).
 
@@ -46,11 +46,26 @@ Zwei Modi; in beiden steht am Schluss eine Übergabe, mit der die nächste Sitzu
    - **was noch läuft und was bei welchem Ergebnis zu tun ist** („frei“ → mergen, „ändern“ → Auflagen eintragen);
    - Warteschlange in Reihenfolge (Verweis auf `stand.md`, nicht kopieren);
    - feste Termine und Crons, die nur in dieser Sitzung leben, samt Ersatzweg, falls die Sitzung endet.
-6. **Antwort an Daniel**, drei, vier Sätze: was noch läuft und was ich damit tue, wann der nächste Termin ist, dazu der Link zum Orchester-Kommentar aus Schritt 4 und die Startzeit der Routine (ohne Link ist die Übergabe nicht geschehen). Kein Footer, keine Liste des Erledigten.
+6. **Ende-Bericht: lokal still und aufgeräumt** (Daniel, 03.12.2026: „sodass ich sicher sein kann, dass keine Warnung kommt, wenn ich die Claude-Windows-App schließe“; „auch dass lokale Worktrees aufgeräumt sind und sonstige Aufräumpflichten erfüllt“). Als letzter Werkzeugaufruf vor der Antwort `node C:/code/ai/__assets/tools/ende-bericht.mjs` (ändert nichts; Exit 0 = alles still). Er prüft:
+   - Prozesse, die die lokale KI gestartet hat und die noch laufen (git, node, bash, sleep …, alles unter der Claude-App außer der eigenen Abfrage);
+   - verwaiste Arbeitsprozesse, deren Elternprozess schon beendet ist und die das Schließen überleben;
+   - offene Einträge im Prozess-Register;
+   - Marker: autonomer Modus, `ende-um.txt`, Edge;
+   - Worktrees der letzten 24 h mit ungesicherter Arbeit. Saubere Worktrees in der Frist baut der Hook selbst ab; der Altbestand erscheint als Zählzeile;
+   - lose Dateien in `C:/code` und `C:/code/_worktrees`.
+
+   Jede ✗-Zeile wird im selben Zug erledigt: eigene Prozesse beenden; Reste ins Scratchpad verschieben; ein Worktree mit fertiger Arbeit wird per PR gesichert, ein Generator-Rest verworfen. Was nur mit Daniels Ja geht (Sperre, Datenverlust), kommt als E-Zeile in `stand.md`. Danach den Bericht neu laufen lassen. Ein Zurücksetzen per Hand („ich glaube, da läuft nichts mehr“) ersetzt ihn nicht.
+7. **Antwort an Daniel**, drei, vier Sätze:
+   - was noch läuft und was ich damit tue;
+   - wann der nächste Termin ist;
+   - der Link zum Orchester-Kommentar aus Schritt 4 und die Startzeit der Routine (ohne Link ist die Übergabe nicht geschehen);
+   - **das Ergebnis des Ende-Berichts**: entweder „Lokal läuft nichts mehr, Worktrees und Reste aufgeräumt — die App kann zu“, oder die offenen ✗-Punkte mit dem, was daran hängt.
+
+   Kein Footer, keine Liste des Erledigten.
 
 ## Danach, bis alles still ist
 
-Jeder eintreffende Bericht wird wie oben abgeschlossen, die Übergabe danach im selben Zug nachgeführt (wer nicht mehr läuft, fliegt aus „läuft noch“). Ist nichts mehr offen, steht in der Übergabe „nichts läuft mehr“ und im Chat ein Satz dazu. Kein Wecker, keine Schleife — die Berichte wecken von selbst.
+Jeder eintreffende Bericht wird wie oben abgeschlossen, die Übergabe danach im selben Zug nachgeführt (wer nicht mehr läuft, fliegt aus „läuft noch“). Ist nichts mehr offen, läuft der Ende-Bericht (Schritt 6) noch einmal, in der Übergabe steht „nichts läuft mehr“ und im Chat ein Satz mit seinem Ergebnis. Kein Wecker, keine Schleife — die Berichte wecken von selbst.
 
 ## Geplantes Ende („ende 23 uhr“, Daniel 18.10.2026)
 

@@ -22,7 +22,7 @@ Aufgabe, die schon auf der Liste steht und nichts Fremdes braucht, ist genau die
 
 🟢 ist eine Aufgabe, die **jetzt** angefangen und zu Ende gebracht werden kann: alle nötigen
 Angaben liegen vor, kein Mensch und kein Fremdlauf muss vorher etwas tun, und sie fällt nicht
-unter die Rückfragegründe der Regel `20-arbeitsweise.md` (Geld, Außenwirkung, Server, schwer
+unter die Rückfragegründe der Regel `.claude/baum/dirigent/arbeitsablauf.md` (Geld, Außenwirkung, Server, schwer
 Umkehrbares, Rechtsgrauzone).
 
 Nicht 🟢 sind:

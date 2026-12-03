@@ -37,6 +37,7 @@ pipeline/check-adn-sprachseite-bestand.ts
 pipeline/check-adn-sprachseite.ts
 pipeline/check-adn-staffel-luecken.ts
 pipeline/check-adn-staffel-meldungen.ts
+pipeline/check-adn-staffeln.ts
 pipeline/check-adn-titelliste-abruf.ts
 pipeline/check-adn-vde-wache.ts
 pipeline/check-adn-weg.ts
@@ -466,6 +467,8 @@ pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
+pipeline/check-kern-angebot-seit-lauf.ts
+pipeline/check-kern-angebot-seit.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-menue.ts
 pipeline/check-kopfzeile-premiere.ts
@@ -694,6 +697,7 @@ pipeline/check-sichtungsfenster.ts
 pipeline/check-slogan.ts
 pipeline/check-sonderfolgen.ts
 pipeline/check-spinoff-zaehlung.ts
+pipeline/check-sprachbefund-ausgabe.ts
 pipeline/check-sprache-netz.ts
 pipeline/check-sprache-termin.ts
 pipeline/check-sprecher-anisearch.ts

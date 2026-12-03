@@ -135,6 +135,7 @@ function prozessFaelle() {
   }
 }
 
+const WURZEL_ORDNER = ['kommunikation', 'dirigent', 'lernen', 'werkzeuge', 'betrieb', 'daten', 'bauen/regeln']
 const ECHT = ['--vorher', 'tools/wissensbaum/bauer-vorher.txt', '--kern', '.claude/agents/bauer.md', '--baum', '.claude/baum']
 const AUSNAHMEN = ['--ausnahmen', 'tools/wissensbaum/bauer-ausnahmen.json']
 
@@ -143,8 +144,8 @@ function echtLauf(aendern = () => {}) {
   const w = mkdtempSync(join(tmpdir(), 'wb-echt-'))
   try {
     for (const p of ['tools/wissensbaum', '.claude/agents/bauer.md', '.claude/baum']) cpSync(join(REPO, p), join(w, p), { recursive: true })
-    // Blätter des Prüfers gehören zum Prüfer-Paar, sonst zählen sie hier als Waisen.
-    rmSync(join(w, '.claude/baum/pruefen/pruefer'), { recursive: true, force: true })
+    // Blätter des Prüfers und der Wurzel (S4) gehören zu ihren Paaren, sonst zählen sie hier als Waisen.
+    for (const d of ['pruefen/pruefer', ...WURZEL_ORDNER]) rmSync(join(w, '.claude/baum', d), { recursive: true, force: true })
     aendern(w)
     return lauf(w, ...ECHT, ...AUSNAHMEN)
   } finally {
@@ -194,7 +195,7 @@ function echtesPaar() {
   return Number(m[1])
 }
 
-const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer']
+const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer', '--ausnahmen', 'tools/wissensbaum/pruefer-ausnahmen.json']
 
 /** Prüfer-Paar (S3) in einer Wegwerf-Wurzel: grün mit festen Zahlen, dazu drei Mutanten rot. */
 function prueferPaar() {
@@ -210,7 +211,7 @@ function prueferPaar() {
   }
   const gruen = fahre()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 356\/356 \(0 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 17\/17 verwiesen; Kern \d+ Zeichen$/m)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 355\/356 \(1 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 17\/17 verwiesen; Kern \d+ Zeichen$/m)
   const urteil = fahre((w) => rmSync(join(w, '.claude/baum/pruefen/pruefer/urteil.md')))
   assert.equal(urteil.status, 1, 'Blatt urteil gelöscht')
   assert.match(urteil.stdout, /^Verweis ohne Blatt: \.claude\/baum\/pruefen\/pruefer\/urteil\.md$/m)
@@ -229,10 +230,43 @@ function prueferPaar() {
   assert.match(ohneZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/pruefer\/ticket-bericht\.md$/m)
 }
 
+const WURZEL = ['--vorher', 'tools/wissensbaum/wurzel-vorher.txt', '--kern', 'kern.md', '--baum', '.claude/baum', '--ausnahmen', 'tools/wissensbaum/wurzel-ausnahmen.json']
+
+/** Wurzel-Paar (S4): alte Regeldateien plus CLAUDE.md gegen CLAUDE.md + Wurzel und die S4-Blätter. */
+function wurzelPaar() {
+  const fahre = (aendern = () => {}) => {
+    const w = mkdtempSync(join(tmpdir(), 'wb-wurzel-'))
+    try {
+      cpSync(join(REPO, 'tools/wissensbaum'), join(w, 'tools/wissensbaum'), { recursive: true })
+      for (const d of WURZEL_ORDNER) cpSync(join(REPO, '.claude/baum', d), join(w, '.claude/baum', d), { recursive: true })
+      const kern = ['CLAUDE.md', '.claude/rules/00-wurzel.md'].map((p) => readFileSync(join(REPO, p), 'utf8')).join('')
+      writeFileSync(join(w, 'kern.md'), kern)
+      aendern(w)
+      return lauf(w, ...WURZEL)
+    } finally {
+      rmSync(w, { recursive: true, force: true })
+    }
+  }
+  const gruen = fahre()
+  assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 18\/18 verwiesen; Kern \d+ Zeichen$/m)
+  const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
+  assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
+  assert.match(fragen.stdout, /^Verweis ohne Blatt: \.claude\/baum\/dirigent\/fragen\.md$/m)
+  assert.match(fragen.stdout, /^fehlt Satz: /m, 'Wortlaut der Frageregel verloren')
+  const satz = fahre((w) => ersetze(w, '.claude/baum/daten/grundsaetze.md', '- **Datenkorrektur gehört ins Repo', '- **Datenkorrektur gehört nicht ins Repo'))
+  assert.equal(satz.status, 1, 'Grundsatz umformuliert')
+  assert.match(satz.stdout, /^fehlt Satz: - Datenkorrektur gehört ins Repo/m)
+  const ohneZeile = fahre((w) => ersetze(w, 'kern.md', '\nBlatt: N grundsaetze', '\nBlatt N grundsaetze'))
+  assert.equal(ohneZeile.status, 1, 'Verweiszeile entfernt')
+  assert.match(ohneZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/daten\/grundsaetze\.md$/m)
+}
+
 inventurFaelle()
 satzFaelle()
 verweisFaelle()
 prozessFaelle()
 echtesPaar()
 prueferPaar()
-console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 8 Mutanten rot, Prüfer-Paar grün und 3 Mutanten rot')
+wurzelPaar()
+console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 8 Mutanten rot, Prüfer-Paar grün und 3 Mutanten rot, Wurzel-Paar grün und 3 Mutanten rot')

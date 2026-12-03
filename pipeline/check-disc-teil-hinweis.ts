@@ -125,5 +125,31 @@ pruefe('Hinweis: Cour 3', JSON.stringify(teilHinweis('X Cour 3')) === '{"art":"p
 pruefe('Hinweis: Filmbox 2', teilHinweis('X Filmbox 2')?.art === 'box')
 pruefe('Hinweis: Steelbook allein ist keiner', teilHinweis('Erste X-Staffel im Steelbook') === undefined)
 
+// Film ohne Zahl als Genre-Zusatz (Die letzte Blüte, 02.12.2026): nur bei einem Film-Titel selbst gilt er als dieser Titel.
+const filme = [
+  { id: 900050, franchiseId: 900050, titleEn: 'Letzte Bluete', format: 'MOVIE' },
+  { id: 900051, franchiseId: 900051, titleEn: 'Gintoki', format: 'TV' },
+  { id: 900052, franchiseId: 900052, titleEn: 'Zwei Filme', format: 'MOVIE' },
+  { id: 900053, franchiseId: 900052, titleEn: 'Zwei Filme 2', format: 'MOVIE' },
+  { id: 900054, franchiseId: 900054, titleEn: 'Wolke: The Movie', format: 'MOVIE' },
+] as unknown as Eingabe[1]
+const filmLauf = (titleId: number, artikel: string) => releasesAus([disc(titleId, artikel)], filme, [], '2026-10-25', [])
+const bluete = filmLauf(900050, 'Drama-Film »Letzte Bluete« erscheint auf Blu-ray')
+pruefe('Film-Titel mit „Film" als Genre-Zusatz: Release am Film', bluete[0]?.titleId === 900050, bluete.map((x) => x.titleId))
+const animeFilm = filmLauf(900050, 'Neuer Anime-Film »Letzte Bluete« auf Blu-ray')
+pruefe('Film-Titel, zweiter Wortlaut: Release am Film', animeFilm[0]?.titleId === 900050, animeFilm.map((x) => x.titleId))
+const tvFilm = filmLauf(900051, 'Neuer »Gintoki«-Film erscheint auf Blu-ray')
+pruefe('Gegenfall: TV-Titel mit „Film" ohne Zahl bleibt verworfen', tvFilm.length === 0, tvFilm)
+const filmZahl = filmLauf(900052, 'Zweiter Film zu »Zwei Filme« auf Blu-ray')
+pruefe('Gegenfall: „Zweiter Film" mit Zahl bleibt der zweite', filmZahl[0]?.titleId === 900053, filmZahl.map((x) => x.titleId))
+const folgeFilm = filmLauf(900050, 'Neuer Film zu »Letzte Bluete« erscheint auf Blu-ray')
+pruefe('Gegenfall: „Neuer Film zu »X«" mit X als Film bleibt verworfen', folgeFilm.length === 0, folgeFilm)
+const kinoFilm = filmLauf(900050, 'Kinostart des neuen Letzte-Bluete-Films, Blu-ray folgt')
+pruefe('Gegenfall: „Kinostart des neuen X-Films" bleibt verworfen', kinoFilm.length === 0, kinoFilm)
+const mehrFilme = filmLauf(900052, 'Neuer Film zu »Zwei Filme« auf Blu-ray')
+pruefe('Gegenfall: Franchise mit zwei Filmen, „Neuer Film zu »X«" bleibt verworfen', mehrFilme.length === 0, mehrFilme)
+const filmImNamen = filmLauf(900054, 'Drama-Film »Wolke: The Movie« erscheint auf Blu-ray')
+pruefe('Gegenfall: Film-Wort im Titelnamen bleibt wie bisher verworfen', filmImNamen.length === 0, filmImNamen)
+
 console.log(`Disc-Teil-Hinweis: ${fehler ? 'FEHLER' : 'alle Zusicherungen erfüllt'}`)
 if (fehler) process.exit(1)

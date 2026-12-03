@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Deutsche Sprachausgabe in Meldungen erkannt
+untertitel: Auch „Vertonung“ und „japanischer und deutscher Sprachausgabe“
+wartetAuf: "Nächster Meldungslauf nach PR zu fix/p-sprachmuster. Probe: die 5 Meldungen vom 01.12.2026 mit „deutsche Sprachausgabe/Vertonung“ tragen danach dub ja statt unklar. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-03'

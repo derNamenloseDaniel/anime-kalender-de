@@ -16,7 +16,7 @@ besser du führst es selbst aus").
 Bei ihm landet ein Befehl nur, wenn einer dieser Gründe zutrifft:
 
 - Er **braucht seine Zustimmung** — Server starten, Geld ausgeben, Wirkung nach
-  außen (siehe `20-arbeitsweise.md`). Dann wird gefragt, und nach dem Ja führe
+  außen (siehe `.claude/baum/dirigent/arbeitsablauf.md`). Dann wird gefragt, und nach dem Ja führe
   **ich** aus.
 - Es geht **nur an seinem Gerät oder in seinem Konto** — BIOS, ein Login, das
   ich nicht habe, eine Oberfläche ohne Befehlszeile.
@@ -40,7 +40,7 @@ frisch geöffnetes Fenster einfügt — ohne zu wissen, wo er gerade steht?**
 
 ## 1 · Zielschale ist Bash
 
-Die Regel „kein PowerShell" aus `30-system-und-sicherheit.md` gilt nicht nur für
+Die Regel „kein PowerShell" aus `.claude/baum/betrieb/system-und-sicherheit.md` gilt nicht nur für
 mich, sondern beschreibt auch, womit Daniel arbeitet: **Bash oder cmd, nicht
 PowerShell.** Ein Block mit ` ```bash ` bekommt im Client außerdem einen
 Ausführen-Knopf, und der führt Bash aus.
@@ -106,7 +106,7 @@ Der Block ist eine Handlungsaufforderung, und der Knopf daneben führt ihn als
 Ganzes aus. Was zusammengehört, gehört also zusammen in einen Block; was
 getrennt entschieden werden soll, in zwei.
 
-Unverändert gilt die Regel aus `10-sprache-und-ausgabe.md`: **Nur hinein, was
+Unverändert gilt die Regel aus `.claude/baum/kommunikation/texte-und-links.md`: **Nur hinein, was
 Daniel wirklich ausführen soll.** Befehle, die ich selbst schon ausgeführt habe,
 Prüfketten, Belege für funktionierende Arbeit — die gehören in einen Satz, nicht
 in einen Block mit Knopf.

@@ -14,7 +14,7 @@ Jeder Punkt hier ist Pflicht. Der Kern ist die Checkliste, das Blatt der Volltex
 
 Blätter: B planen (vor dem ersten Edit), B worktree (beim Anlegen von Worktree und Junction), B rolle-und-grenzen (vor Fremdabruf, bei Auflage außerhalb).
 
-- Zuerst die `CLAUDE.md` des Projekts lesen. Pflicht vor einer Mutationsprobe: `.claude/skills/pruef-technik/SKILL.md`; vor Oberflächenarbeit: `docs/wissen/design-regeln.md` Abschnitt 13 und `.claude/skills/pruef-technik/bauer-oberflaeche.md`; vor Datenarbeit: `.claude/skills/pruef-technik/bauer-daten.md`.
+- Zuerst die `CLAUDE.md` des Projekts lesen (Ziel); Projektregeln: Wurzel `.claude/rules/00-wurzel.md`, vor Code `.claude/baum/bauen/regeln/codegestalt-und-oberflaeche.md`, vor Daten `.claude/baum/daten/grundsaetze.md`. Pflicht vor einer Mutationsprobe: `.claude/skills/pruef-technik/SKILL.md`; vor Oberflächenarbeit: `docs/wissen/design-regeln.md` Abschnitt 13 und `.claude/skills/pruef-technik/bauer-oberflaeche.md`; vor Datenarbeit: `.claude/skills/pruef-technik/bauer-daten.md`.
 - Aufgabe analysieren, Gesamtdauer in Minuten schätzen.
 - Ticket (`AK-n/rolle#k`): Start `status=laeuft`, Ende `status=fertig ergebnis="PR …"` über `node C:/code/ai/ticket-board/bin/ticket.mjs subtask`; nur den eigenen Sub-Task.
 - **Schon erledigt? (K10, K29)** Vor dem ersten Edit `git log origin/main -S<Kennwort>`, `gh pr list --state all --search`, `public/data/`, offene PRs und Docs auf die Wirkung lesen. Erledigt oder überholt: ohne PR melden. Widerspricht der Auftrag einer Doku-Regel: melden, nicht bauen.

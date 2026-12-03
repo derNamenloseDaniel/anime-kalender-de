@@ -6,6 +6,15 @@
 /** Formulierungen, die eine deutsche Sprachfassung ausdrücklich zusagen. */
 const DUB_CONFIRMED =
   /(deutsche[rn]? (synchro|synchronisation|sprachfassung|fassung)|auf deutsch|deutsch(er)? ton|deutsch und japanisch|synchronfassung)/i
+/**
+ * „mit deutscher (und japanischer) Sprachausgabe|Vertonung|Sprachfassung" (Disc, Netflix, ProSieben; 5 Meldungen vom 01.12.2026 blieben `unklar`).
+ * „Tonspur" fehlt mit Absicht (Kommentar zu `DEUTSCH_BEZUG`); eine Verneinung im Satz hebt die Zusage auf.
+ */
+const DEUTSCH_AUSGABE =
+  /(?:deutsch\w*(?:\s+und\s+japanisch\w*)?|japanisch\w*\s+und\s+deutsch\w*)\s+(?:sprachausgabe|vertonung|sprachfassung)/i
+const AUSGABE_VERNEINT = /\b(?:ohne|kein\w*|fehlt|fehlen)\b/i
+const istAusgabeZusage = (satz: string) => DEUTSCH_AUSGABE.test(satz) && !AUSGABE_VERNEINT.test(satz)
+
 /** Formulierungen, die sie ausdrücklich offen lassen — das ist die Warnung. */
 const DUB_OPEN =
   /(sprachfassung(en)? (sind|stehen|ist) noch (offen|aus)|sprache unbekannt|noch nicht bekannt.{0,40}sprach)/i
@@ -60,7 +69,7 @@ export function dubBefund(text: string): Sprachbefund {
   const saetze = text.split(/(?<=[.!?])\s+|\n+/)
   const nurUntertitel = !DEUTSCH_BEZUG.test(text) && saetze.some((s) => NUR_UNTERTITEL.test(s))
   if (DUB_OPEN.test(text)) return nurUntertitel ? 'nein' : 'offen'
-  const mitBezug = saetze.filter((s) => DUB_CONFIRMED.test(s))
+  const mitBezug = saetze.filter((s) => DUB_CONFIRMED.test(s) || istAusgabeZusage(s))
   if (mitBezug.some((s) => !DUB_ZWEIFEL.test(s))) return 'ja'
   if (nurUntertitel) return 'nein'
   return mitBezug.length ? 'offen' : 'unklar'

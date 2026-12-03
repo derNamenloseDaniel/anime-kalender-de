@@ -5,6 +5,7 @@ import {
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
 import { bekannteSeitenAusBestand, schreibeKernUndNews } from './13-5-kerndateien.ts'
+import { gleicheKernAngebotSeitAn } from './13-5-kern-angebot-seit.ts'
 import { ergaenzeKennungen } from './13-6-kennungen.ts'
 import { ergaenzeTitelRang } from './titel-rang.ts'
 import { schreibeWochenDatei } from './13-8-wochen-datei.ts'
@@ -121,6 +122,7 @@ export function schreibeDatensatz({
   ordneCartoonsZuAnime()
   schreibeSprecherIndex({ ausgeliefert: new Set(slim.map((t) => t.id)) })
 
+  gleicheKernAngebotSeitAn(slim)
   const { newsFuerRss } = schreibeKernUndNews({ releases, events, titles, meta, bekannteSeiten })
   ergaenzeKennungen(); ergaenzeTitelRang()
   schreibeWochenDatei()

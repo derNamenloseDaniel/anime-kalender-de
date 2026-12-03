@@ -1,5 +1,5 @@
 // PreToolUse(mcp__ccd_turn__wrap_up): ein Abschluss mit Frage (`ask`) oder Knöpfen (`actions`) wird abgewiesen, nur `recap` geht.
-// Warum: Fragen blockieren nie (Regel 20-arbeitsweise); Frage und Knöpfe im Abschlusskasten wurden trotz Regel mehrfach gestellt
+// Warum: Fragen blockieren nie (Blatt .claude/baum/dirigent/fragen.md); Frage und Knöpfe im Abschlusskasten wurden trotz Regel mehrfach gestellt
 // (zuletzt 14.11.2026). Fragen gehören als F-/E-Zeile nach daniel-zum-abarbeiten/stand.md, „### Jetzt“.
 const WERKZEUG = 'mcp__ccd_turn__wrap_up'
 

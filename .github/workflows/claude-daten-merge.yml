@@ -176,7 +176,8 @@ jobs:
 
             1. `gh pr checkout <nummer>`, dann `git merge origin/main`.
             2. Die Konflikte auflösen. Die Leitregel dabei — sie steht so auch
-               in `CLAUDE.md` und ist der Grund, warum es diesen Lauf gibt:
+               im Blatt `.claude/baum/daten/grundsaetze.md` (Handbelege haben Vorrang)
+               und ist der Grund, warum es diesen Lauf gibt:
 
                - **Was ein Mensch geprüft hat, gewinnt.** In
                  `data/dub-confirmed.yaml` stehen von Hand bestätigte Angaben.

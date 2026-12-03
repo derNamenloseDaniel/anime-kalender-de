@@ -61,7 +61,7 @@ function entscheide(w, ctx) {
   if (ctx.cacheLeer(w.pfad) !== true) return { aktion: 'behalten', grund: 'cache-inhalt' }
   // Arbeit bleibt nur erhalten, wenn der Kopf auf einem Zweig liegt (der Abbau löscht keine Zweige); losgelöst und ungesichert = behalten.
   if (!w.kopf || ctx.aufZweig?.(w.kopf) !== true) return { aktion: 'behalten', grund: 'kopf-ungesichert' }
-  if (ctx.sauber(w.pfad) !== true) return { aktion: 'behalten', grund: 'geaendert' }
+  if (ctx.sauber(w.pfad, w.juengsteAenderungMs) !== true) return { aktion: 'behalten', grund: 'geaendert' }
   return { aktion: 'weg', grund: pr.stand === 'erledigt' ? pr.grund : 'ohne-pr-gesichert' }
 }
 

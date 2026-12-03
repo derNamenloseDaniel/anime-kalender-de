@@ -13,6 +13,7 @@ const { execFileSync, spawnSync } = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
 const L = require('./worktree-aufraeumen-logik.js')
+const S = require('./worktree-aufraeumen-speicher.js')
 
 // Die WT_*-Umgebungswerte gibt es nur für den Prozesstest (Attrappe statt Register, Wegwerf-Repo).
 const HAUPT = process.env.WT_HAUPT ?? 'C:/code/ai/anime-kalender-de'
@@ -26,7 +27,7 @@ const FRIST_MIN = 30
 const RUECK_VERSUCHE = 3
 const RUECK_PAUSE_MS = 200
 /** Felder der PR-Liste: das Erledigt-Zeichen braucht Kopf und Abschlusszeit. */
-const PR_FELDER = 'headRefName,headRefOid,state,mergedAt,closedAt'
+const PR_FELDER = 'number,headRefName,headRefOid,state,mergedAt,closedAt'
 
 const git = (cwd, ...a) => execFileSync('git', ['--no-optional-locks', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }).trim()
 
@@ -141,18 +142,34 @@ function heileProbeOrdner(worktrees, bericht, umbenennen = fs.renameSync) {
   return geheilt
 }
 
-/** Gesammelte Eingaben der echten Welt; im Test ersetzt. */
-function echteWelt(haupt, gh = execFileSync) {
+/**
+ * Gesammelte Eingaben der echten Welt; im Test ersetzt. Zwischenspeicher (PR-Liste, „geändert“-Urteile) liegen in `o.ordner` neben der Sperre;
+ * `o.git`, `o.jetzt` nur für den Test.
+ */
+function echteWelt(haupt, gh = execFileSync, o = {}) {
+  const g = o.git ?? git
+  const jetzt = o.jetzt ?? (() => Date.now())
+  const ordner = o.ordner ?? path.dirname(SPERRE)
+  const urteile = S.geaendertSpeicher(path.join(ordner, 'worktree-aufraeumen-geaendert.json'), jetzt)
   return {
-    prs: () => L.pruefePrZahl(JSON.parse(gh('gh', ['pr', 'list', '--state', 'all', '--limit', String(L.PR_LIMIT), '--json', PR_FELDER], { cwd: haupt, encoding: 'utf8', windowsHide: true, maxBuffer: 256 * 1024 * 1024 }))),
+    prs: () => S.prListe({ gh, haupt, felder: PR_FELDER, datei: path.join(ordner, 'worktree-aufraeumen-prs.json'), jetzt }),
     cacheLeer,
-    sauber: (pfad) => { try { return !L.hatAenderungen(git(pfad, 'status', '--porcelain', '--ignored'), (rel) => nurErlaubteVerknuepfungen(pfad, rel)) } catch { return false } },
-    aufZweig: (kopf) => { try { return git(haupt, 'branch', '-a', '--contains', kopf) !== '' } catch { return false } },
-    entferne: (pfad) => { git(haupt, 'worktree', 'remove', pfad) },
+    // `ms` (Änderungszeit aus der Planung) erlaubt das gespeicherte „geändert“; die erneute Prüfung vor dem Entfernen ruft ohne und prüft immer.
+    sauber: (pfad, ms) => {
+      if (urteile.bekannt(pfad, ms)) return false
+      try {
+        const sauber = !L.hatAenderungen(g(pfad, 'status', '--porcelain', '--ignored'), (rel) => nurErlaubteVerknuepfungen(pfad, rel))
+        urteile.merke(pfad, ms, !sauber)
+        return sauber
+      } catch { return false }
+    },
+    aufZweig: S.zweigPruefer(g, haupt),
+    entferne: (pfad) => { g(haupt, 'worktree', 'remove', pfad) },
     loese: loeseVerknuepfungen,
     frei: ordnerFrei,
     umbenennen: fs.renameSync,
-    jetzt: () => Date.now(),
+    jetzt,
+    speichere: urteile.speichere,
   }
 }
 
@@ -213,7 +230,9 @@ function raeumeLosen(pfad, haupt, unlink = fs.unlinkSync) {
 /** Planen und (mit `los`) ausführen. Rückgabe: { worktrees: [{pfad, zweig, aktion, grund}], lose: [...] , entfernt, fehler }. */
 function abbau(haupt, welt, los) {
   const bericht = { worktrees: [], lose: [], entfernt: 0, entferntDateien: 0, fehler: [] }
-  const ctx = { haupt, jetzt: welt.jetzt(), prs: welt.prs(), cacheLeer: welt.cacheLeer, sauber: welt.sauber, aufZweig: welt.aufZweig }
+  let prs = null
+  // Die PR-Liste (teuerster Aufruf) wird erst geholt, wenn ein Worktree die billigen Prüfungen davor besteht.
+  const ctx = { haupt, jetzt: welt.jetzt(), get prs() { return prs ??= welt.prs() }, cacheLeer: welt.cacheLeer, sauber: welt.sauber, aufZweig: welt.aufZweig }
   const alle = L.leseWorktrees(git(haupt, 'worktree', 'list', '--porcelain'))
   if (los) heileProbeOrdner(alle, bericht, welt.umbenennen)
   for (const w of alle) {
@@ -221,6 +240,7 @@ function abbau(haupt, welt, los) {
     const entscheidung = L.entscheide({ ...w, existiert, juengsteAenderungMs: existiert ? juengsteAenderung(w.pfad, haupt) : 0, kopfZeitMs: existiert ? kopfZeit(w.pfad, haupt) : 0 }, ctx)
     bericht.worktrees.push({ pfad: w.pfad, zweig: w.zweig, ...entscheidung })
   }
+  welt.speichere?.()
   bericht.lose = loseOrdner(haupt, new Set(alle.map((w) => L.norm(w.pfad))), ctx.jetzt)
   if (los) vollziehe(haupt, welt, bericht)
   return bericht
@@ -311,7 +331,8 @@ function starteAbbau(optionen = {}) {
 
 /** Hook-Eingabe (stdin-JSON) → Aktion: 'merge' | 'sitzung' | null. */
 function ausloeser(eingabe) {
-  if (eingabe.hook_event_name === 'SessionStart') return 'sitzung'
+  // Kompaktieren macht nichts abbaubar und blockierte einmal ein Git-Update (02.12.2026).
+  if (eingabe.hook_event_name === 'SessionStart') return eingabe.source === 'compact' ? null : 'sitzung'
   const ok = eingabe.hook_event_name === 'PostToolUse' && eingabe.tool_name === 'Bash' && eingabe.tool_response?.interrupted !== true
   return ok && L.istMerge(eingabe.tool_input?.command) ? 'merge' : null
 }
@@ -344,7 +365,7 @@ function abbauImVordergrund(los, o = {}) {
   const sperre = o.sperre ?? SPERRE
   if (los && !nimmSperre(sperre, Date.now())) { console.log('Abbau läuft schon (Sperre)'); return 0 }
   try {
-    const b = abbau(haupt, o.welt ?? echteWelt(haupt), los)
+    const b = abbau(haupt, o.welt ?? echteWelt(haupt, undefined, { ordner: path.dirname(sperre) }), los)
     for (const w of [...b.worktrees, ...b.lose]) if (w.aktion !== 'behalten' || (!los && !['haupt', 'fremd'].includes(w.grund))) console.log(w.aktion, w.grund, w.pfad)
     console.log(L.schlusszeile(los, b))
     for (const f of b.fehler) console.log(f)

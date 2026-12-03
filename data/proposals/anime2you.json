@@ -1,14 +1,29 @@
 {
-  "scrapedAt": "2026-12-02T18:01:49.625Z",
+  "scrapedAt": "2026-12-03T12:02:12.656Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 7,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "schon in einem Rubrik-Feed gelesen": 7,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Konkreter Termin von »Tsugumi Project« steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1080223/tsugumi-project-konkreter-termin/",
+      "publishedAt": "2026-12-03",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "on von »Tsugumi Project« wurde heute verkündet, dass die Serie ab dem 7. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Termin von »Reincarnation in the Game World Dan-Katsu« + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1079789/termin-von-reincarnation-in-the-game-world-dan-katsu/",

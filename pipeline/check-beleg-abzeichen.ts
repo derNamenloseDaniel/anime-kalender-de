@@ -25,7 +25,16 @@ pruefe('belegt ohne Herkunft: allgemeiner Satz', belegText('belegt', undefined, 
 pruefe('Handbeleg: nennt den Handbeleg', belegText('belegt', { herkunft: 'handbeleg' }, t).includes('Handbeleg'))
 pruefe('andere Herkunft behauptet keinen Handbeleg', !belegText('belegt', { herkunft: 'justwatch' }, t).startsWith('Deutsche Synchro belegt per Handbeleg'))
 const jw = belegText('jwDeutsch', { stand: '2026-11-20' }, t)
-pruefe('JustWatch: Quelle und Stand genannt', jw.includes('JustWatch') && jw.includes('2026-11-20'), jw)
+pruefe('JustWatch: Quelle und Stand (deutsches Datum) genannt', jw.includes('JustWatch') && jw.includes('20.11.2026'), jw)
+const mit = (beleg: string) => belegText('belegt', { beleg }, t)
+pruefe('Beleg hand@Datum: „Von Hand geprüft“ mit deutschem Datum', mit('hand@2026-11-12') === 'Von Hand geprüft, Stand 12.11.2026.', mit('hand@2026-11-12'))
+pruefe('Beleg katalog@Datum: Crunchyroll-Katalog mit Datum', mit('katalog@2026-11-23') === 'Deutscher Ton im Katalog von Crunchyroll, Stand 23.11.2026.', mit('katalog@2026-11-23'))
+pruefe('Beleg meldung: Sprachangabe der Prime-Seite', mit('meldung').includes('Prime-Seite'), mit('meldung'))
+pruefe('Beleg tonspur: Streaming-Datenbank', mit('tonspur').includes('Streaming-Datenbank'), mit('tonspur'))
+pruefe('JustWatch-Stand steht nicht im Satz eines anderen Belegs', belegText('belegt', { stand: '2026-11-20', beleg: 'hand@2026-11-12' }, t) === 'Von Hand geprüft, Stand 12.11.2026.')
+pruefe('hand ohne Datum: Kurzfassung ohne „Stand“', mit('hand') === 'Von Hand geprüft.' && mit('katalog') === 'Deutscher Ton im Katalog von Crunchyroll.')
+pruefe('unbekannte Art oder kaputtes Datum erfindet nichts', mit('ahnung@2026-01-01') === t('detail.belegDeutsch') && !mit('hand@morgen').includes('morgen'))
+pruefe('Beleg schlägt die Herkunft handbeleg nicht ohne Eintrag: Herkunft allein bleibt', belegText('belegt', { herkunft: 'handbeleg', beleg: '' }, t).includes('Handbeleg'))
 
 console.log('\nAbzeichen im Markup:')
 const blase = (art: Parameters<typeof DubStatus>[0]['art']) => renderToStaticMarkup(createElement(DubStatus, { art }))
@@ -56,6 +65,9 @@ const mitBeleg = (s: StreamLink, art: string): boolean => zeilen(s).includes(`da
 pruefe('Stream mit Handbeleg-Herkunft: Abzeichen trägt data-beleg=handbeleg', mitBeleg(weg({ dub: true, herkunft: 'handbeleg' }), 'handbeleg'))
 pruefe('gemessener Stream ohne Herkunft: data-beleg=allgemein', mitBeleg(weg({ dub: true }), 'allgemein'))
 pruefe('Ton nur laut JustWatch: data-beleg=justwatch', mitBeleg(weg({ dubQuelle: 'justwatch', dubStand: '2026-11-20' }), 'justwatch'))
+for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'meldung', 'tonspur']) {
+  pruefe(`Stream mit dubBeleg ${art}: Abzeichen trägt data-beleg=${art.split('@')[0]}`, mitBeleg(weg({ dub: true, dubBeleg: art }), art.split('@')[0]!))
+}
 const GRUPPEN = ['abo', 'kauf', 'tv', 'unbekannt'] as const
 const kasten = (g: (typeof GRUPPEN)[number]): string => renderToStaticMarkup(createElement(KastenPillen, {
   pillen: [createElement('i', { key: 'a' })],

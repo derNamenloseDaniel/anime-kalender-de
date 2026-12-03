@@ -2,6 +2,12 @@
 export const TEXTE_ZEILEN = {
   'detail.statusDeutsch': '✓ Deutsch',
   'detail.belegDeutsch': 'Deutsche Synchro an diesem Anbieter belegt.',
+  'detail.belegHand': 'Von Hand geprüft, Stand {datum}.',
+  'detail.belegHandOhne': 'Von Hand geprüft.',
+  'detail.belegKatalog': 'Deutscher Ton im Katalog von Crunchyroll, Stand {datum}.',
+  'detail.belegKatalogOhne': 'Deutscher Ton im Katalog von Crunchyroll.',
+  'detail.belegMeldung': 'Die Prime-Seite nennt Deutsch als Sprache.',
+  'detail.belegTonspur': 'Deutsche Tonspur laut Streaming-Datenbank.',
   'detail.belegHandbeleg': 'Deutsche Synchro belegt per Handbeleg: von Hand mit Adresse eingetragen.',
   'detail.belegJustwatch': 'Deutscher Ton laut JustWatch an genau dieser Seite, Stand {datum}. Eine zweite Quelle fehlt.',
   'detail.statusJustwatch': 'laut JustWatch',

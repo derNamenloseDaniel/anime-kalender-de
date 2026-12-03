@@ -32,6 +32,7 @@ import { ergaenzeSaetze } from './handlung-satz-einbinden.ts'
 import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
+import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { log } from '../lib/util.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
@@ -90,6 +91,7 @@ export function schreibeDatensatz({
   if (spaet) log(`${spaet} spät entstandene Weg(e) über das Urteil aus Stufe 3 belegt`)
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
+  kennzeichneBelegeAusDateien(allTitles, motnTon)
 
   const { slim } = baueAuslieferung({
     allTitles: mitBelegstaerke(allTitles, releases, motnTon),

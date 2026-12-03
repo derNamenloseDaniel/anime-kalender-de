@@ -21,27 +21,13 @@ import type { Regel } from './daten-detektiv/regel.ts'
 import { regelnQuellen } from './daten-detektiv/regeln-quellen.ts'
 import { regelnTermine } from './daten-detektiv/regeln-termine.ts'
 import { regelnTitel } from './daten-detektiv/regeln-titel.ts'
-import { festzuschreiben, ladeBekannt, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
-import { addDays, todayIso } from '../shared/time.ts'
+import { BEKANNT_PFAD } from './daten-detektiv/wache.ts'
+import { wacheLauf } from './daten-detektiv/wache-lauf.ts'
+import { todayIso } from '../shared/time.ts'
 
 function argument(name: string): string | undefined {
   const i = process.argv.indexOf(name)
   return i >= 0 ? process.argv[i + 1] : undefined
-}
-
-/** `--wache`: eine JSON-Zeile mit den neuen Schlüsseln der weichen Regeln (für `tools/wache-woechentlich.mjs`); `--bekannt-schreiben [--neue-aufnehmen]` schreibt `data/detektiv-bekannt.json`. */
-function wache(regeln: Regel[], heute: string): void {
-  const bekannt = ladeBekannt()
-  if (process.argv.includes('--bekannt-schreiben')) {
-    const grund = argument('--grund')
-    if (process.argv.includes('--neue-aufnehmen') && !grund) throw new Error('--neue-aufnehmen braucht --grund "…"')
-    const neue = process.argv.includes('--neue-aufnehmen') ? { grund: grund!, heute, ablauf: argument('--ablauf') ?? addDays(heute, 90) } : null
-    const neu = festzuschreiben(regeln, bekannt, neue)
-    schreibeBekannt(neu)
-    console.log(`Bekannt: ${Object.values(neu).reduce((n, l) => n + Object.keys(l).length, 0)} Schlüssel in ${Object.keys(neu).length} Regeln geschrieben`)
-    return
-  }
-  console.log(JSON.stringify(wacheAusgabe(regeln, bekannt, heute)))
 }
 
 function main(): void {
@@ -51,7 +37,7 @@ function main(): void {
   const b = ladeBestand(heute)
   let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), ...regelnQuellen(b)]
   if (nur) regeln = regeln.filter((r) => nur.includes(r.id))
-  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wache(regeln, heute)
+  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wacheLauf(regeln, heute, process.argv, BEKANNT_PFAD, console.log)
 
   for (const r of sortiertNachHebel(regeln)) {
     console.log(`${r.id} ${r.name}: ${r.treffer.length} / ${r.geprueft} (Hebel ${hebel(r.id).toFixed(1)})`)

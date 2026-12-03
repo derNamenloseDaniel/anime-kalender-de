@@ -344,5 +344,9 @@ assert.equal(w.waechter(standMit, JETZT, () => true), '', 'ohne Ordnerliste: kei
   assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf freien lokalen Platz${KZ}`), JETZT), LOKAL('Bau X'), 'lokaler Platz wird gemeldet')
   assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf freien lokalen Platz, Lokal nötig: Edge-Login${KZ}`), JETZT), '', 'mit „Lokal nötig:“ erlaubt')
   assert.equal(w.waechter(stand(FRISCH, `- **Bau X** startet beim nächsten freien Platz${KZ}`), JETZT), '', 'freier Platz ohne „lokal“ erlaubt')
+  for (const t of ['wartet auf lokale Plätze', 'wartet auf lokalen Slot', 'wartet auf lokalen Bauer-Platz']) {
+    assert.equal(w.waechter(stand(FRISCH, `- **Bau X** ${t}${KZ}`), JETZT), LOKAL('Bau X'), `Variante gemeldet: ${t}`)
+  }
+  assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf lokalen Platz, Lokal nötig:${KZ}`), JETZT), LOKAL('Bau X'), '„Lokal nötig:“ ohne Grund gilt nicht')
 }
 console.log('stand-waechter.test: ok (tote Datei-Links: tot/lebend, %20, Anker, Dubletten, http, Reihenfolge, echtes Dateisystem; Jetzt-Dateien: Kennung, Reihenfolge, Pflichtabschnitte je einmal, Archiv optional, ohne Link, Link-Ziel, Nicht-Listenzeile)')

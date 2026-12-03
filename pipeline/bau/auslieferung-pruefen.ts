@@ -17,6 +17,7 @@ import { ohneSynchroVonHand } from './ohne-beleg.ts'
 import { alle as anisearchEintraege } from './anisearch-titel.ts'
 import { anisearchZeilenDoppelt } from './anisearch-dubletten.ts'
 import { werkDoppelt } from './werk-doppelt-bau.ts'
+import { kernAngebotSeitFehler } from './13-5-kern-angebot-seit.ts'
 
 /** Die Dateien, in denen aniSearch-Wege stehen und die zu diesem Zeitpunkt des Baus schon frisch geschrieben sind (`releases.json` folgt erst danach; `check:logic` prüft sie nach). */
 function auslieferungstexte(): { datei: string; text: string }[] {
@@ -49,6 +50,7 @@ export function auslieferungsInvarianten(releases: Release[]): string[] {
     ...anisearchKennungMehrfach(auslieferung.titles, anisearchHand),
     ...werkDoppelt(auslieferung.titles, auslieferung.ohneSynchro, anisearchEintraege()),
     ...reihenVerweiseAufgeloest(auslieferung),
+    ...kernAngebotSeitFehler(auslieferung.titles, lies<Title[]>('titles-core.json', [])),
     ...geplantNichtDeutschHeute(releases, new Map(auslieferung.titles.map((t) => [t.id, t])), ladeGeplantQuelle()),
     ...kanalFehler([...auslieferung.titles, ...auslieferung.ohneSynchro], releases),
     ...dubAbgeleitetFehler([...auslieferung.titles, ...auslieferung.ohneSynchro, ...auslieferung.cartoons]),

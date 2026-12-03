@@ -467,6 +467,8 @@ pipeline/check-katalog-release.ts
 pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
+pipeline/check-kern-angebot-seit-lauf.ts
+pipeline/check-kern-angebot-seit.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-menue.ts
 pipeline/check-kopfzeile-premiere.ts

@@ -391,6 +391,7 @@ pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts
 pipeline/check-horizonte-staffeln-bestand-lauf.ts
 pipeline/check-horizonte-staffeln.ts
+pipeline/check-ics-dtstamp.ts
 pipeline/check-ics-folgen.ts
 pipeline/check-ics-kopf.ts
 pipeline/check-ics-rfc-bestand-lauf.ts

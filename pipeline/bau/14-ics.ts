@@ -46,14 +46,15 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
 
   const siteUrl = process.env.SITE_URL ?? 'https://anime-kalender.de/'
   const titelId = ladeAkVon('data/kennungen.json').akVon
-  writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, calendarName: 'Anime-Kalender DE' }))
+  const stempel = new Date(meta.generatedAt)
+  writeText(`${OUT}/feeds/all.ics`, buildIcs(aboEvents, { siteUrl, titelId, stempel, calendarName: 'Anime-Kalender DE' }))
 
   for (const platform of platforms) {
     const subset = aboEvents.filter((e) => e.platform === platform)
     if (!subset.length) continue
     writeText(
       `${OUT}/feeds/platform-${platform}.ics`,
-      buildIcs(subset, { siteUrl, titelId, calendarName: `Anime-Kalender DE – ${platform}` }),
+      buildIcs(subset, { siteUrl, titelId, stempel, calendarName: `Anime-Kalender DE – ${platform}` }),
     )
   }
 
@@ -63,7 +64,7 @@ export function schreibeAboFeeds({ newsFuerRss, events, platforms, allTitles, ge
     if (subset.length < 3) continue
     writeText(
       `${OUT}/feeds/genre-${slugify(genre)}.ics`,
-      buildIcs(subset, { siteUrl, titelId, calendarName: `Anime-Kalender DE – ${genre}` }),
+      buildIcs(subset, { siteUrl, titelId, stempel, calendarName: `Anime-Kalender DE – ${genre}` }),
     )
   }
 

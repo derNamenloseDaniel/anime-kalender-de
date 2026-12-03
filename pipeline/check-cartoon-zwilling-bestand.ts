@@ -10,6 +10,7 @@ import { cartoonUmzug, ladeAkVon } from './lib/ausgabe-kennung.ts'
 import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
+import { ohneTote } from './lib/cartoon-aufnahme.ts'
 import { fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 
 let verletzt = 0
@@ -43,7 +44,7 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const paare = cartoonUmzug('data/kennungen.json', akVon)
   pruefe('Umzug: ak-umleitung.json führt jede alte Cartoon-Kennung auf die ak des Anime-Titels', paare.length === umzug.length && paare.every(([c, ak], i) => c === umzug[i]![0] && ak === akVon(umzug[i]![1]) && ak > 0), paare)
   /* Projektziel 4: Die Anbieter des Cartoons (TMDB, Deutschland) bleiben am Zwilling erhalten, nur ohne Sprachangabe. */
-  const roh = lies<Record<string, CartoonEintrag>>('data/cartoons.json')
+  const roh = ohneTote(lies<Record<string, CartoonEintrag>>('data/cartoons.json'))
   const nachId = new Map(anime.map((a) => [a.id, a]))
   const handNein = neinHandbelege(loadDubChecks())
   const fehlend = umzug.flatMap(([c, a]) => (roh[String(c)] && nachId.get(a) ? fehlendeAnbieter(alsTitel(roh[String(c)]!), nachId.get(a)!, handNein).map((s) => [c, a, s.platform]) : []))

@@ -1,24 +1,31 @@
 import type { ReactNode } from 'react'
 import type { Gruppe } from './stream-pillen.ts'
 
-type Kopfart = Exclude<Gruppe, 'frei'>
-
 /*
   Farbe und Zeichen je Bereich (Daniel, 03.12.2026: „each category needs an icon and a background color … kauf/leihe needs a coin icon,
-  so its more visually obvious that it requires payment“). Nur `ak-*`-Rollen mit geprüftem Kontrast (`tools/design-kontrast.mjs`:
-  info-text/info-grund, warnung-text/warnung-grund, tv/tv-grund; leise auf flaeche-2 wie die Blase „Sprache offen“). Der grüne Block „Kostenlos“ bleibt.
+  so its more visually obvious that it requires payment“; danach: jeder Bereich ein Kasten, das Label als Reiter oben links wie bei „Kostenlos“).
+  Kasten = getönter Grund mit Rand in der Bereichsfarbe; Reiter = gefüllt mit der Textfarbe der Rolle, Schrift in `flaeche`
+  (Kontrast in `tools/design-kontrast.mjs`: flaeche auf gut-text/info-text/warnung-text/tv/leise, alle über 5,5 : 1).
 */
-const STIL: Record<Kopfart, string> = {
-  abo: 'bg-ak-info-grund text-ak-info-text ring-ak-info/30',
-  kauf: 'bg-ak-warnung-grund text-ak-warnung-text ring-ak-warnung/30',
-  /* `tv-grund` hebt sich dunkel kaum vom Kasten ab: in beiden Themen die Senderfarbe als 10-%-Tönung (Text hell 4,8 : 1, dunkel über 7 : 1, von Hand gerechnet). */
-  tv: 'bg-ak-tv/10 text-ak-tv ring-ak-tv/30',
-  unbekannt: 'bg-ak-flaeche-2 text-ak-leise ring-ak-rand',
-  offen: 'bg-ak-flaeche-2 text-ak-leise ring-ak-rand',
+const STIL: Record<Gruppe, { kasten: string; reiter: string }> = {
+  frei: { kasten: 'bg-ak-gut-grund ring-ak-gut/30', reiter: 'bg-ak-gut-text text-ak-flaeche' },
+  abo: { kasten: 'bg-ak-info-grund ring-ak-info/30', reiter: 'bg-ak-info-text text-ak-flaeche' },
+  kauf: { kasten: 'bg-ak-warnung-grund ring-ak-warnung/30', reiter: 'bg-ak-warnung-text text-ak-flaeche' },
+  /* `tv-grund` hebt sich dunkel kaum vom Kasten ab: in beiden Themen die Senderfarbe als 10-%-Tönung. */
+  tv: { kasten: 'bg-ak-tv/10 ring-ak-tv/30', reiter: 'bg-ak-tv text-ak-flaeche' },
+  unbekannt: { kasten: 'bg-ak-flaeche-2 ring-ak-rand', reiter: 'bg-ak-leise text-ak-flaeche' },
+  offen: { kasten: 'bg-ak-flaeche-2 ring-ak-rand', reiter: 'bg-ak-leise text-ak-flaeche' },
 }
 
-/** Zeichen im Strichstil der Aktionsknöpfe (`aktionen.tsx`): 24er-Raster, Strich in der Textfarbe des Kopfs. */
-const ZEICHEN: Record<Kopfart, ReactNode> = {
+/** Zeichen im Strichstil der Aktionsknöpfe (`aktionen.tsx`): 24er-Raster, Strich in der Textfarbe des Reiters. */
+const ZEICHEN: Record<Gruppe, ReactNode> = {
+  /* Haken im Kreis: ohne Bedingung zu sehen. */
+  frei: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.3 2.4 2.4 4.6-5" />
+    </>
+  ),
   abo: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -52,14 +59,18 @@ const ZEICHEN: Record<Kopfart, ReactNode> = {
   ),
 }
 
-/** Überschrift eines Bereichs unter „Auf Deutsch verfügbar“: Plakette mit Zeichen und Wort in der Farbe des Bereichs. */
-export function BereichKopf({ gruppe, text }: { gruppe: Kopfart; text: string }) {
+/** Ein Bereich unter „Auf Deutsch verfügbar“: getönter Kasten, das Wort als gefüllter Reiter bündig oben links, darunter die Pillen. */
+export function BereichKasten({ gruppe, text, children }: { gruppe: Gruppe; text: string; children: ReactNode }) {
+  const stil = STIL[gruppe]
   return (
-    <span className={`inline-flex items-center gap-1.5 self-start rounded-full py-1 pl-2 pr-3 text-t5 font-bold uppercase tracking-[.08em] ring-1 ring-inset ${STIL[gruppe]}`}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-3.5 shrink-0" aria-hidden="true">
-        {ZEICHEN[gruppe]}
-      </svg>
-      {text}
-    </span>
+    <div className={`flex flex-col rounded-lg ring-1 ring-inset ${stil.kasten}`}>
+      <span className={`inline-flex items-center gap-1 self-start rounded-br-lg rounded-tl-lg py-0.5 pl-1.5 pr-2.5 text-t5 font-bold uppercase tracking-[.06em] ${stil.reiter}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-3 shrink-0" aria-hidden="true">
+          {ZEICHEN[gruppe]}
+        </svg>
+        {text}
+      </span>
+      <div className="px-1.5 pb-1.5 pt-3">{children}</div>
+    </div>
   )
 }

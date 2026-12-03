@@ -148,6 +148,17 @@ for versuch in 1 2 3; do
     exit 0
   fi
 
+  # Diff nur aus Zeitstempeln (geholtAm, lastOk/lastRun, lastCount ±, „Stand:“): kein Pull Request (03.12.2026, 13 von 27 Daten-PRs waren leer). Hier, nach dem Aufsetzen,
+  # steht HEAD auf main und die Stempel von `source-health.json` sind je Quelle zusammengeführt. Einmal täglich ab 20:00 Berlin bleibt der Stempel ein Commit
+  # (`tagesStempelFaellig`); jeder Fehler der Prüfung (Exit ≠ 0) heißt: Pull Request wie bisher. Regel und Ausnahmen: tools/stempel-nur.mjs.
+  if node tools/stempel-nur.mjs; then
+    git reset --quiet
+    echo "Nur Zeitstempel geändert — kein Pull Request."
+    melde "gemerged=true"
+    melde "pr="
+    exit 0
+  fi
+
   git checkout -B "$ZWEIG" --quiet
   git -c user.name="$BOT_NAME" -c user.email="$BOT_MAIL" commit -m "$NACHRICHT" --quiet
   if git push -u origin "$ZWEIG" --force --quiet; then

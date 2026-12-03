@@ -144,6 +144,8 @@ szenario() {
   done
   # js-yaml für dub-belege-vereinen: ohne scheitert quellen_aufsetzen jetzt laut.
   mkdir -p "$d/start/node_modules" && cp -r "$WURZEL/node_modules/js-yaml" "$d/start/node_modules/"
+  # stempel-nur.mjs rechnet die 20-Uhr-Grenze über shared/time.ts (03.12.2026).
+  mkdir -p "$d/start/shared" && cp "$WURZEL/shared/time.ts" "$d/start/shared/time.ts"
   echo '{"v":1}' > "$d/start/data/anisearch.json"
   mkdir -p "$d/start/public/data"
   echo '{"stand":"alt"}' > "$d/start/public/data/stand.json"

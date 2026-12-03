@@ -97,7 +97,7 @@ assert.ok(!('crunchyroll' in stunde) && !('crunchyroll' in tag) && !('crunchyrol
 // (Standard, Alarm bei 8), die mit belegtem Takt genau ihr Wert. Wochenquellen, die der Tageslauf nur anstößt, stehen in WOCHE und
 // brauchen die Wochenfrist. Eine neue Quelle im Lauf ist hier rot, bis jemand sie eingeordnet hat.
 const TAEGLICH = {
-  'crunchyroll-woche': 1,
+  'crunchyroll-woche': 2,
   adn: 3,
   anime2you: 3,
   'anisearch-dubs': 3,

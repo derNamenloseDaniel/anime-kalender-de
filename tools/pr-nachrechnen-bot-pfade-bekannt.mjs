@@ -13,6 +13,7 @@ const WEGWERF_WURZEL = {
   'tools/meldungen-stapel.test.mjs': ['data/meldungen-uebernahme.json'],
   'tools/quellen-aufsetzen.test.mjs': ['data/source-health.json'],
   'tools/quellen-gesundheit.test.ts': ['data/source-health.json'],
+  'tools/quellen-pr.test.mjs': ['data/source-health.json'],
   'tools/wache-urteil.test.mjs': ['data/source-health.json'],
   'tools/workflows-beleg.test.mjs': ['data/anbieter-vorschlaege.json', 'data/source-health.json'],
   'tools/worker-rohfolgen-rettung.test.ts': ['data/prime-kanal-aussortiert.json'],
@@ -39,7 +40,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-patchnotes-stempel-regel.ts': ['data/bestand-historie.jsonl'],
   'tools/pruefliste-asid.test.mjs': ['data/anbieter-vorschlaege.json', 'data/kanal-widerspruch.json'],
   // Fixtures für die Stempelregeln (Texte im Test, echte Dateien werden nie gelesen); Wegwerf-Repo im Prozesstest.
-  'tools/stempel-nur.test.mjs': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md', 'data/abruf-stempel.json', 'data/bestand-historie.jsonl', 'data/source-health.json'],
+  'tools/stempel-nur.test.mjs': ['daniel-zum-abarbeiten/listen/12-verpasste-termine.md', 'daniel-zum-abarbeiten/listen/17-vorfaelle.md', 'data/abruf-stempel.json', 'data/bestand-historie.jsonl', 'data/source-health.json'],
 }
 
 // Wächter, die das Lesen verbieten oder prüfen, nennen den Namen als Muster.

@@ -51,3 +51,26 @@ pruefe "echte Änderung: kein Stempel-Hinweis" nein "$(grep -q 'Nur Zeitstempel'
 echo "Sammler-Lauf (ohne BAU_LAUF), nur generatedAt: bleibt beim bisherigen Weg und wird committet"
 UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=stempel_start LAUF_EXTRA=stempel_lauf_nur szenario stempelsammler
 pruefe "Sammler: ein Commit mehr" 2 "$(commits_im_fernstand)"
+
+# Täglicher Stempel (03.12.2026, `tagesStempelFaellig`): Der Bau schreibt einen reinen Stempel-Diff nur fest, wenn das im Repo stehende lastOk der berührten
+# Quelle älter ist als der letzte 20-Uhr-Zeitpunkt. Feste Daten statt Uhr: 2999 ist nie älter, 2000 immer.
+gesund_start() {
+  stempel_start "$1"
+  printf '{"tv-programm":{"lastOk":"%s","lastRun":"%s","lastCount":279}}\n' "$GESUND_ALT" "$GESUND_ALT" > "$1/data/source-health.json"
+}
+gesund_lauf() {
+  stempel_lauf_nur "$1"
+  printf '{"tv-programm":{"lastOk":"2999-02-01T00:00:00.000Z","lastRun":"2999-02-01T00:00:00.000Z","lastCount":280}}\n' > "$1/data/source-health.json"
+}
+echo "Bestandsbau (BAU_LAUF=1), nur Stempel samt source-health, lastOk im Repo nach dem 20-Uhr-Zeitpunkt: kein Commit"
+GESUND_ALT=2999-01-01T00:00:00.000Z UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=gesund_start LAUF_EXTRA=gesund_lauf szenario gesundfrisch BAU_LAUF=1
+pruefe "Tagesstempel nicht fällig: Exit 0" 0 "$CODE"
+pruefe "Tagesstempel nicht fällig: Meldung" ja "$(grep -q '^Nur Zeitstempel geändert — nichts zu committen\.$' "$ARBEIT/gesundfrisch/log.txt" && echo ja || echo nein)"
+pruefe "Tagesstempel nicht fällig: kein neuer Commit" 1 "$(commits_im_fernstand)"
+
+echo "Bestandsbau (BAU_LAUF=1), nur Stempel samt source-health, lastOk im Repo vor dem 20-Uhr-Zeitpunkt: wird einmal festgeschrieben"
+GESUND_ALT=2000-01-01T00:00:00.000Z UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=gesund_start LAUF_EXTRA=gesund_lauf szenario gesundalt BAU_LAUF=1
+pruefe "Tagesstempel fällig: Exit 0" 0 "$CODE"
+pruefe "Tagesstempel fällig: ein Commit mehr" 2 "$(commits_im_fernstand)"
+pruefe "Tagesstempel fällig: Stempel im Fernstand" 2999-02-01T00:00:00.000Z "$(git -C "$ORIGIN" show main:data/source-health.json | grep -o '"lastOk":"[^"]*"' | cut -d'"' -f4)"
+pruefe "Tagesstempel fällig: keine „Nur Zeitstempel“-Meldung" nein "$(grep -q '^Nur Zeitstempel geändert' "$ARBEIT/gesundalt/log.txt" && echo ja || echo nein)"

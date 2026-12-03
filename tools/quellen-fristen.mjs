@@ -44,9 +44,12 @@ export const FRISTEN = {
     Stündlich. Fällt der Leser aus, steht `data/crunchyroll-woche.json` still — und weil der Schritt
     als geduldeter läuft (`continue-on-error`), bleibt der Lauf trotzdem grün: Am 28.09.2026 wechselte
     der Artikel auf die kurze Schreibweise, und die Datei stand drei Tage auf der Vorwoche, ohne dass
-    es jemandem auffiel. Ein Tag Frist meldet das am zweiten Tag als Blocker.
+    es jemandem auffiel. Ein Tag Frist meldete das am zweiten Tag als Blocker.
+
+    Seit 03.12.2026 kommt der Stempel (`lastOk`) nur noch einmal täglich ab 20:00 Berlin ins Repo (`tools/stempel-nur.mjs`):
+    Der Wächter sieht ihn bis zu einen Tag später. Zwei Tage = täglicher Stempel plus Luft, ein ausgefallener Tageslauf löst noch keinen Alarm aus.
   */
-  'crunchyroll-woche': 1,
+  'crunchyroll-woche': 2,
   // Mehrmals täglich; zwei stumme Tage heißen, RTL+ hat die Seite umgebaut.
   'tv-programm': 3,
   /*

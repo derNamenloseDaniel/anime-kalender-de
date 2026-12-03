@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
-import { mitHandartikeln, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
+import { mitHandartikeln, toteHandzeilen, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -91,6 +91,8 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   const glieder = zusammen.flatMap((a) => (a.verschiebungen ?? []).filter((v) => discSchluessel(v.titel) === 'dragon maid' && a.articleUrl === TABELLE))
   pruefe('Hand und Bestand mit gleicher Zeile: Kettenglied nur einmal', glieder.length === 1, glieder.length)
   pruefe('Handzeile, die der Bestand nicht trägt, bleibt', zusammen.some((a) => (a.verschiebungen ?? []).some((v) => v.titel === 'Nur Hand')))
+  const tot = toteHandzeilen(hand, [{ name: 'Dragon Maid (Steelbook)', releaseType: 'disc' }, { name: 'Nur Hand', releaseType: 'tv' }])
+  pruefe('tote Handzeile gemeldet (Release fehlt oder ist keine Disc), lebende nicht', tot.length === 1 && tot[0] === 'Nur Hand', tot)
   let wirft = false
   const kaputt = join(mkdtempSync(join(tmpdir(), 'dv-hand-')), 'x.json')
   writeFileSync(kaputt, '{"artikle":[]}')

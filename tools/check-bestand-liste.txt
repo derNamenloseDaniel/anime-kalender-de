@@ -35,7 +35,6 @@ pipeline/check-disc-handlinks-bestand.ts
 pipeline/check-disc-ohne-lesequelle-bestand.ts
 pipeline/check-disc-suchlinks-bestand.ts
 pipeline/check-disc-termin-frische-bestand.ts
-pipeline/check-disc-verschiebung-hand-bestand.ts
 pipeline/check-eigene-titel-bestand.ts
 pipeline/check-eingabe-stand-bestand.ts
 pipeline/check-empfehlung-bestand.ts

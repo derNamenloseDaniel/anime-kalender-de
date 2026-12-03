@@ -22,3 +22,9 @@ export function mitHandartikeln(bestand: VerschiebungsArtikel[], hand: Verschieb
     .filter((a) => a.verschiebungen.length)
   return [...bestand, ...uebrig]
 }
+
+/** Titel der Handzeilen, die keinen Disc-Release treffen (Name geändert, Release weg); der Bau meldet sie, damit keine Zeile still tot bleibt. */
+export function toteHandzeilen(hand: VerschiebungsArtikel[], releases: { name: string; releaseType?: string }[]): string[] {
+  const namen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
+  return hand.flatMap((a) => (a.verschiebungen ?? []).filter((v) => !namen.has(discSchluessel(v.titel))).map((v) => v.titel))
+}

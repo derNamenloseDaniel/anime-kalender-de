@@ -189,6 +189,9 @@ test('source-health.json: nur lastError, gesperrt oder leerSeit ändert sich = e
   const fall = (a, b) => aenderungNurStempel({ pfad: gesundPfad, alt: eintrag(a), neu: eintrag(b) })
   assert.equal(fall({}, { lastError: 'HTTP 500' }), false)
   assert.equal(fall({ lastError: 'HTTP 500' }, { lastError: 'HTTP 503' }), false)
+  // Die Maske greift nur bei ISO-Werten: erst ein Zeitwert unter lastError/leerSeit/gesperrt zeigt, ob der Schlüssel fälschlich in JSON_STEMPEL steht.
+  assert.equal(fall({ lastError: '2026-11-29T09:00:00.000Z' }, { lastError: '2026-11-29T10:00:00.000Z' }), false)
+  assert.equal(fall({ gesperrt: '2026-11-29T09:00:00.000Z' }, { gesperrt: '2026-11-29T10:00:00.000Z' }), false)
   assert.equal(fall({}, { gesperrt: true }), false)
   assert.equal(fall({ leerSeit: '2026-11-28T02:38:16.090Z' }, { leerSeit: '2026-11-29T02:38:16.090Z' }), false)
   assert.equal(fall({}, {}), true)

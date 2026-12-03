@@ -5,8 +5,12 @@
  */
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { browserDa } from './browser-weiche.mjs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
+
+if (!browserDa('ladeausfall', chromium)) process.exit()
+
 const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8').replace(
   '<script type="module" src="/src/main.tsx"></script>',
   '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/schrift-test.woff2"><script type="module" src="/assets/index-test.js"></script>',

@@ -110,6 +110,12 @@ test('Tagesstempel: lastOk im Repo älter als der letzte 20-Uhr-Zeitpunkt = Comm
   const alt = JSON.stringify({ stumm: q('2026-11-01T00:00:00.000Z'), lebt: q('2026-11-29T09:00:00.000Z') })
   const neuText = JSON.stringify({ stumm: q('2026-11-01T00:00:00.000Z'), lebt: q('2026-11-29T10:00:00.000Z') })
   assert.deepEqual(nurStempel([{ pfad: gesundPfad, alt, neu: neuText }], JETZT).faellig, [])
+  // Fehlendes oder unlesbares lastOk im Repo gilt als alt: im Zweifel fällig, nie still verworfen.
+  // (Nur lastRun ändert sich; lastOk fehlt oder ist in alt und neu gleich unlesbar, damit der Fall überhaupt „nur Stempel“ ist.)
+  const ohneOk = (ok) =>
+    nurStempel([{ pfad: gesundPfad, alt: JSON.stringify({ q: { ...ok, lastRun: '2026-11-29T09:00:00.000Z', lastCount: 3 } }), neu: JSON.stringify({ q: { ...ok, lastRun: '2026-11-29T10:00:00.000Z', lastCount: 3 } }) }], JETZT)
+  assert.deepEqual(ohneOk({}).faellig, ['q'])
+  assert.deepEqual(ohneOk({ lastOk: 'kaputt' }).faellig, ['q'])
   assert.match(meldung({ ja: false, echt: [], faellig: ['x', 'y'], anzahl: 1 }), /^Nur Zeitstempel, aber Tagesstempel fällig .*: x, y$/)
 })
 
@@ -176,6 +182,16 @@ test('JSON-Regeln: Stempel in Listen zählen, ein Nicht-Stempel unter lastRun un
   assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', 'a'), neu: quelle('2026-11-29T10:00:00.000Z', 'a') }), true)
   assert.equal(aenderungNurStempel({ pfad, alt: quelle('2026-11-29T09:00:00.000Z', '2026-11-28T02:38:16.090Z'), neu: quelle('2026-11-29T09:00:00.000Z', '2026-11-29T02:38:16.090Z') }), false)
   assert.equal(aenderungNurStempel({ pfad, alt: quelle('gesperrt (HTTP 403)', 'a'), neu: quelle('gesperrt (HTTP 429)', 'a') }), false)
+})
+
+test('source-health.json: nur lastError, gesperrt oder leerSeit ändert sich = echt (eine Störung darf nie als Stempel verworfen werden)', () => {
+  const eintrag = (zusatz) => JSON.stringify({ q: { lastOk: '2026-11-29T09:00:00.000Z', lastRun: '2026-11-29T09:00:00.000Z', lastCount: 3, ...zusatz } })
+  const fall = (a, b) => aenderungNurStempel({ pfad: gesundPfad, alt: eintrag(a), neu: eintrag(b) })
+  assert.equal(fall({}, { lastError: 'HTTP 500' }), false)
+  assert.equal(fall({ lastError: 'HTTP 500' }, { lastError: 'HTTP 503' }), false)
+  assert.equal(fall({}, { gesperrt: true }), false)
+  assert.equal(fall({ leerSeit: '2026-11-28T02:38:16.090Z' }, { leerSeit: '2026-11-29T02:38:16.090Z' }), false)
+  assert.equal(fall({}, {}), true)
 })
 
 test('Logzeile: bei echter Änderung die ersten fünf Pfade und die Restzahl', () => {

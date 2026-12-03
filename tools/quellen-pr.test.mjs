@@ -259,6 +259,43 @@ esac
   const createArgs = readFileSync(join(bin3, 'create-args'), 'utf8').split('\n')
   pruefe('Aktion einreichen: Anführungszeichen und Shell-Zeichen der Nachricht landen unverändert als Titel', ra.status === 0 && createArgs[createArgs.indexOf('--title') + 1] === boese, createArgs)
   pruefe('Aktion einreichen: die Nachricht schleust keinen Code ein', !['PWNED1', 'PWNED2', 'PWNED3'].some((n) => existsSync(join(dir, n))), ra.out.slice(-300))
+
+  // Diff nur aus Zeitstempeln (03.12.2026, Prüfer 5805 A1: die Weiche saß zuerst im falschen Skript): kein Pull Request, Exit 0, `gemerged=true`/`pr=` wie bei „Keine Änderung“.
+  // Feste Daten statt Uhr: lastOk 2999 im Repo ist nie älter als der letzte 20-Uhr-Zeitpunkt, 2000 immer (dann bleibt der Tagesstempel ein Pull Request).
+  const lauf2 = join(dir, 'lauf2')
+  sh(dir, 'git clone -q ursprung.git lauf2 2>/dev/null')
+  mkdirSync(join(lauf2, 'tools'), { recursive: true })
+  mkdirSync(join(lauf2, 'shared'), { recursive: true })
+  for (const datei of ['quellen-liste.sh', 'quellen-aufsetzen.sh', 'quellen-pr.sh', 'quellen-pruefen.sh', 'quellen-bauprobe.sh', 'health-vereinen.mjs', 'dub-belege-vereinen.mjs', 'stempel-nur.mjs'])
+    copyFileSync(join(wurzel, 'tools', datei), join(lauf2, 'tools', datei))
+  copyFileSync(join(wurzel, 'shared/time.ts'), join(lauf2, 'shared/time.ts'))
+  const gesundheit = (ok, zahl, extra = {}) => `${JSON.stringify({ 'tv-programm': { lastOk: ok, lastRun: ok, lastCount: zahl, ...extra } })}\n`
+  const tv = (geholt) => `${JSON.stringify({ geholtAm: geholt, sendungen: [1, 2, 3] })}\n`
+  /** Setzt den Stand auf main, legt den Repo-Stand (alt) dort fest und den Lauf-Stand (neu) als ungestagte Änderung darüber. */
+  const stempelLauf = (nr, altOk, neuGesundheit) => {
+    sh(lauf2, 'git checkout -q --detach && git fetch -q origin main && git reset -q --hard origin/main')
+    writeFileSync(join(lauf2, 'data/tv-programm.json'), tv('2026-12-03T10:00:00.000Z'))
+    writeFileSync(join(lauf2, 'data/source-health.json'), gesundheit(altOk, 279))
+    sh(lauf2, `git add -A && ${git} commit -q -m "alt ${nr}" && git push -q origin HEAD:main`)
+    writeFileSync(join(lauf2, 'data/tv-programm.json'), tv('2026-12-03T11:00:00.000Z'))
+    writeFileSync(join(lauf2, 'data/source-health.json'), neuGesundheit)
+    const aus = join(dir, `ausgabe-stempel-${nr}.txt`)
+    writeFileSync(aus, '')
+    const res = sh(lauf2, `PATH="${posix(bin)}:$PATH" GITHUB_OUTPUT="${posix(aus)}" GITHUB_RUN_ID=${nr} QUELLEN_PRUEFBEFEHL=true bash tools/quellen-pr.sh "chore(data): Stempel ${nr}"`, {})
+    return { ...res, ausgabe: readFileSync(aus, 'utf8'), zweig: sh(ursprung, `git branch --list "daten/${nr}-*"`).out.trim() }
+  }
+  const jetztOk = '2999-02-01T00:00:00.000Z'
+  const nurStempel = stempelLauf(7791, '2999-01-01T00:00:00.000Z', gesundheit(jetztOk, 280))
+  pruefe('nur Stempel (geholtAm, lastOk/lastRun, lastCount 279→280): Exit 0', nurStempel.status === 0, `${nurStempel.status} ${nurStempel.out.slice(-400)}`)
+  pruefe('nur Stempel: Meldung „kein Pull Request“', /Nur Zeitstempel geändert — kein Pull Request\./.test(nurStempel.out), nurStempel.out.slice(-400))
+  pruefe('nur Stempel: kein Zweig im Ursprung', nurStempel.zweig === '', nurStempel.zweig)
+  pruefe('nur Stempel: gemerged=true und leeres pr= wie bei „Keine Änderung“', /gemerged=true/.test(nurStempel.ausgabe) && /^pr=$/m.test(nurStempel.ausgabe), nurStempel.ausgabe)
+  const tagesStempel = stempelLauf(7792, '2000-01-01T00:00:00.000Z', gesundheit(jetztOk, 280))
+  pruefe('Tagesstempel fällig (lastOk im Repo vor dem 20-Uhr-Zeitpunkt): Pull Request wie bisher', tagesStempel.status === 0 && /daten\/7792-/.test(tagesStempel.zweig) && /pr=99/.test(tagesStempel.ausgabe), `${tagesStempel.status} ${tagesStempel.zweig} ${tagesStempel.out.slice(-300)}`)
+  const aufNull = stempelLauf(7793, '2999-01-01T00:00:00.000Z', gesundheit(jetztOk, 0))
+  pruefe('lastCount 279→0 ist eine echte Änderung: Pull Request', aufNull.status === 0 && /daten\/7793-/.test(aufNull.zweig), `${aufNull.status} ${aufNull.zweig} ${aufNull.out.slice(-300)}`)
+  const stoerung = stempelLauf(7794, '2999-01-01T00:00:00.000Z', gesundheit(jetztOk, 280, { lastError: 'HTTP 500' }))
+  pruefe('neue Fehlermeldung (lastError) ist eine echte Änderung: Pull Request', stoerung.status === 0 && /daten\/7794-/.test(stoerung.zweig), `${stoerung.status} ${stoerung.zweig} ${stoerung.out.slice(-300)}`)
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

@@ -7,17 +7,23 @@
 # Fehlt jede bekannte Marke, bleiben die letzten drei Zeilen — ein leerer Grund darf nie entstehen.
 set -uo pipefail
 
-DATEI="${1:?Protokolldatei fehlt}"
+ROH="${1:?Protokolldatei fehlt}"
 
-# Formatzeilen von check-logic-alle.mjs: `<name>: <datei> ist rot (` bzw. `<name>: N von M Prüfungen rot:` mit `  - <datei>`.
+# `gh run view --log-failed` setzt vor jede Zeile „<Job>\t<Schritt>\t<Zeitstempel> " (Lauf 47102809367); sonst greifen die Zeilenanfang-Anker nicht.
+DATEI="$(mktemp)"
+trap 'rm -f "$DATEI"' EXIT
+TAB="$(printf '\t')"
+sed -E "s/^[^${TAB}]*${TAB}[^${TAB}]*${TAB}[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z ?//" "$ROH" > "$DATEI"
+
+# Formatzeilen von check-logic-alle.mjs: `<name>: <datei> ist rot (` (tests-alle: `ist rot.`) bzw. `<name>: N von M Prüfungen rot:` mit `  - <datei>`.
 # Grüne Testzeilen enthalten oft auch „ist rot" (`✓ … ist rot`), deshalb nur am Zeilenanfang suchen.
 rote_liste() { sed -n '/^[^ ]*: [0-9]* von [0-9]* Prüfungen rot:$/,$p' "$DATEI" | grep -E '^[^ ]+: |^  - '; }
 # Steht eine Formatzeile da, nennt der Grund nur sie: `✖` stammt dann oft aus einem grünen Selbsttest ("Kennung doppelt unter den Einstiegen", gefolgt von "✓ … Bau bricht ab").
-rot="$({ grep -E '^[^ ]+: [^ ]+ ist rot \(' "$DATEI"; rote_liste; } | head -n 3)"
+rot="$({ grep -E '^[^ ]+: [^ ]+ ist rot( \(|\.$)' "$DATEI"; rote_liste; } | head -n 3)"
 if [ -n "$rot" ]; then
   gefunden="$(printf '%s\n' "$rot" | tr -d '\"' | tr -s '[:space:]' ' ')"
 else
-  gefunden="$(grep -E '✖' "$DATEI" | head -n 3 | tr -d '\"' | tr -s '[:space:]' ' ')"
+  gefunden="$(grep -E '^[[:space:]]*✖' "$DATEI" | head -n 3 | tr -d '\"' | tr -s '[:space:]' ' ')"
 fi
 if [ -z "$gefunden" ]; then
   gefunden="$(grep -v '^[[:space:]]*$' "$DATEI" | tail -n 3 | tr -d '\"' | tr -s '[:space:]' ' ')"

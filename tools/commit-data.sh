@@ -446,9 +446,10 @@ for versuch in $(seq 1 "$VERSUCHE"); do
     exit 0
   fi
 
-  # Bestandsbau, dessen Diff nur Zeitstempel trägt (meta.generatedAt, Eingabestand, Verlaufszeile): kein Commit, wie bei „Keine Änderung“
-  # (28.11.2026, weniger automatische Commits; Regel und Messung: tools/stempel-nur.mjs). Sammler-Läufe (kein BAU_LAUF) bleiben unberührt.
-  if [ "${BAU_LAUF:-0}" = 1 ] && node tools/stempel-nur.mjs; then
+  # Lauf, dessen Diff nur Zeitstempel trägt (meta.generatedAt, Eingabestand, Verlaufszeile, geholtAm, lastOk/lastRun): kein Commit, wie bei
+  # „Keine Änderung“ (28.11.2026 Bau, 03.12.2026 auch Sammler-Läufe: 13 von 27 Daten-PRs waren leer; Regel und Messung: tools/stempel-nur.mjs).
+  # Einmal täglich ab 20:00 Berlin wird der Stempel trotzdem festgeschrieben (tagesStempelFaellig); echte Änderungen gehen sofort.
+  if node tools/stempel-nur.mjs; then
     git reset --quiet
     echo "Nur Zeitstempel geändert — nichts zu committen."
     [ "$LAUF_ROT" = 1 ] && exit 1

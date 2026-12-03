@@ -48,6 +48,14 @@ pruefe "echte Änderung: ein Commit mehr" 2 "$(commits_im_fernstand)"
 pruefe "echte Änderung: Wert im Fernstand" '{"pool":1519}' "$(git -C "$ORIGIN" show main:public/data/empfehlung.json | tr -d '\n')"
 pruefe "echte Änderung: kein Stempel-Hinweis" nein "$(grep -q 'Nur Zeitstempel' "$ARBEIT/stempelecht/log.txt" && echo ja || echo nein)"
 
-echo "Sammler-Lauf (ohne BAU_LAUF), nur generatedAt: bleibt beim bisherigen Weg und wird committet"
+echo "Sammler-Lauf (ohne BAU_LAUF), nur generatedAt (seit 03.12.2026 wie der Bau): kein Commit, Exit 0, Quittungen frei"
 UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=stempel_start LAUF_EXTRA=stempel_lauf_nur szenario stempelsammler
-pruefe "Sammler: ein Commit mehr" 2 "$(commits_im_fernstand)"
+pruefe "Sammler nur Stempel: Exit 0" 0 "$CODE"
+pruefe "Sammler nur Stempel: Meldung" ja "$(grep -q '^Nur Zeitstempel geändert — nichts zu committen\.$' "$ARBEIT/stempelsammler/log.txt" && echo ja || echo nein)"
+pruefe "Sammler nur Stempel: kein neuer Commit" 1 "$(commits_im_fernstand)"
+pruefe "Sammler nur Stempel: Quittungen frei" "ja ja ja" "$(frei rohfolgen-abhaken.json) $(frei pruefungen-abhaken.json) $(frei vorfaelle-loeschen.json)"
+
+echo "Sammler-Lauf (ohne BAU_LAUF), Stempel und echte Änderung: wird committet"
+UNBEWEGT=ja LAUF_AENDERT=nein START_EXTRA=stempel_start LAUF_EXTRA=stempel_lauf_echt szenario stempelsammlerecht
+pruefe "Sammler echt: Exit 0" 0 "$CODE"
+pruefe "Sammler echt: ein Commit mehr" 2 "$(commits_im_fernstand)"

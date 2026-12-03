@@ -6,10 +6,14 @@ export const MAENGEL_STILLSTAND_ZEILE = 'MAENGEL_STILLSTAND '
 export const MAENGEL_STILLSTAND_ARTEN = 'MAENGEL_STILLSTAND_ARTEN '
 /** Abstand zum Bezugstag. Mit 3 trifft der Verlauf am 19.11.2026 (erster Tag mit Bezug, `maengel` gibt es seit 16.11.). */
 export const STILLSTAND_TAGE = 3
-/** Unter diesem Abbau (Anteil am Bezug, mindestens ein Mangel) steht eine Art: fsk 1232→1230 in drei Tagen sind rund 600 Tage Restlaufzeit. */
+/** Unter diesem Abbau (Anteil am Bezug, mindestens ein Mangel) steht eine Art: fsk 1232→1230 in drei Tagen waren am 22.11.2026 rund 600 Tage Restlaufzeit. */
 export const MINDESTABBAU_ANTEIL = 0.01
 /** Hand-Arten (`wer: hand:…`) arbeiten Bauer-Aufträge ab, nicht ein täglicher Sammler: Abstand 7 Tage (titel-de stand 22.11.2026 mit 28 offenen Fällen ohne Bewegung). */
 export const STILLSTAND_TAGE_HAND = 7
+
+/** Arten, deren Sammler nur im Wochenlauf läuft (`refresh-weekly.yml`, Messung 03.12.2026): Abstand 8 Tage, sonst meldet der Wächter jede Woche ab Donnerstag. */
+export const STILLSTAND_TAGE_WOCHE = 8
+const WOCHEN_ARTEN = new Set(['bild-fremdsprachig', 'folgentitel', 'fsk'])
 
 export interface Tagesstand {
   gemessenAm: string
@@ -30,14 +34,18 @@ const tagDavor = (heute: string, tage: number): string => new Date(Date.parse(he
  * ihr Sammler läuft nicht, nimmt neue Titel nicht auf oder das Feld kommt im Bau nicht an. Bezug ist der jüngste Verlaufseintrag mit
  * `maengel`, der mindestens so alt ist; Arten ohne Wert am Bezugstag oder ohne offene Mängel heute zählen nicht.
  */
-export const stillstandMessen = (verlauf: Tagesstand[], heute: Tagesstand, register: Register | null): Stillstand | undefined =>
-  gruppeMessen(verlauf, heute, register, 'auto:', STILLSTAND_TAGE)
+export function stillstandMessen(verlauf: Tagesstand[], heute: Tagesstand, register: Register | null): Stillstand | undefined {
+  const taeglich = gruppeMessen(verlauf, heute, register, 'auto:', STILLSTAND_TAGE, (art) => !WOCHEN_ARTEN.has(art))
+  const woechentlich = gruppeMessen(verlauf, heute, register, 'auto:', STILLSTAND_TAGE_WOCHE, (art) => WOCHEN_ARTEN.has(art))
+  if (!taeglich || !woechentlich) return taeglich ?? woechentlich
+  return { seit: taeglich.seit, stehen: [...taeglich.stehen, ...woechentlich.stehen], steigen: [...taeglich.steigen, ...woechentlich.steigen] }
+}
 
 /** Dasselbe für Hand-Arten (`wer: hand:…`) mit dem längeren Abstand {@link STILLSTAND_TAGE_HAND}. */
 export const stillstandMessenHand = (verlauf: Tagesstand[], heute: Tagesstand, register: Register | null): Stillstand | undefined =>
-  gruppeMessen(verlauf, heute, register, 'hand:', STILLSTAND_TAGE_HAND)
+  gruppeMessen(verlauf, heute, register, 'hand:', STILLSTAND_TAGE_HAND, () => true)
 
-function gruppeMessen(verlauf: Tagesstand[], heute: Tagesstand, register: Register | null, praefix: string, tage: number): Stillstand | undefined {
+function gruppeMessen(verlauf: Tagesstand[], heute: Tagesstand, register: Register | null, praefix: string, tage: number, artGilt: (art: string) => boolean): Stillstand | undefined {
   if (!register || !heute.maengel) return undefined
   const grenze = tagDavor(heute.gemessenAm, tage)
   const bezugstag = verlauf.filter((v) => v.gemessenAm <= grenze && v.maengel).at(-1)
@@ -48,7 +56,7 @@ function gruppeMessen(verlauf: Tagesstand[], heute: Tagesstand, register: Regist
   for (const [art, z] of Object.entries(register.zaehler)) {
     const vorher = bezug[art]
     const jetzt = heute.maengel[art]
-    if (!z.wer.startsWith(praefix) || vorher === undefined || jetzt === undefined || jetzt === 0) continue
+    if (!z.wer.startsWith(praefix) || !artGilt(art) || vorher === undefined || jetzt === undefined || jetzt === 0) continue
     const text = `${art} ${vorher}→${jetzt} (${z.wer})`
     const abgebaut = vorher - jetzt >= Math.max(1, vorher * MINDESTABBAU_ANTEIL)
     if (jetzt > vorher) steigen.push(text)

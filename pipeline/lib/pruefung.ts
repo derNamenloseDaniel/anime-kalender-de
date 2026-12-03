@@ -23,6 +23,7 @@ import { addDays } from '../../shared/time.ts'
 import { premiereFehler } from './premiere.ts'
 import { beobachtetOhneTermin } from './folge-ueber-anzahl.ts'
 import { discTerminFehler, type DiscPruefQuellen } from './disc-anisearch-datum.ts'
+import { handZeilenFehler } from './disc-verschiebungen-hand.ts'
 import { sichtungsZeilen } from './sichtungsfenster.ts'
 import { crWegDoppelt } from './cr-doppelter-weg.ts'
 import { deutschBelegtTrotzOffen } from './deutsch-belegt.ts'
@@ -276,6 +277,7 @@ for (const t of titles.values())
 export function schlussFehler(releases: Release[], events: ReleaseEvent[], titles: Map<number, Title>, heute: string, discQuellen?: DiscPruefQuellen): string[] {
   return [
     ...discTerminFehler(releases, heute, discQuellen),
+    ...handZeilenFehler(releases),
     ...landFehler(titles),
     ...crWegDoppelt(titles),
     ...geteilteWegeTrotzWiderlegung(releases, titles),

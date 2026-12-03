@@ -28,3 +28,9 @@ export function toteHandzeilen(hand: VerschiebungsArtikel[], releases: { name: s
   const namen = new Set(releases.filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name)))
   return hand.flatMap((a) => (a.verschiebungen ?? []).filter((v) => !namen.has(discSchluessel(v.titel))).map((v) => v.titel))
 }
+
+/** Wächter (`schlussFehler`): Handzeilen ohne Disc-Release im Ergebnis; ohne Disc-Release im Ergebnis (Teilbau, Fixture) nichts zu vergleichen. */
+export function handZeilenFehler(releases: { name: string; releaseType?: string }[], hand = verschiebungsArtikelVonHand()): string[] {
+  if (!releases.some((r) => r.releaseType === 'disc')) return []
+  return toteHandzeilen(hand, releases).map((t) => `Handzeile „${t}" in data/disc-verschiebungen-hand.json trifft keinen Disc-Release (Name geändert oder Release weg) — Zeile anpassen oder streichen`)
+}

@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
-import { mitHandartikeln, toteHandzeilen, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
+import { handZeilenFehler, mitHandartikeln, toteHandzeilen, verschiebungsArtikelVonHand } from './lib/disc-verschiebungen-hand.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -93,6 +93,11 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   pruefe('Handzeile, die der Bestand nicht trägt, bleibt', zusammen.some((a) => (a.verschiebungen ?? []).some((v) => v.titel === 'Nur Hand')))
   const tot = toteHandzeilen(hand, [{ name: 'Dragon Maid (Steelbook)', releaseType: 'disc' }, { name: 'Nur Hand', releaseType: 'tv' }])
   pruefe('tote Handzeile gemeldet (Release fehlt oder ist keine Disc), lebende nicht', tot.length === 1 && tot[0] === 'Nur Hand', tot)
+  const echt = verschiebungsArtikelVonHand()
+  pruefe('echte Handdatei am Standardpfad lädt (Pfad und Feld stimmen, wie der Bau sie liest)', echt.length > 0 && echt.every((a) => a.articleUrl && a.publishedAt && a.verschiebungen?.length), echt.length)
+  const fehlerHand = handZeilenFehler([{ name: 'Dragon Maid (Steelbook)', releaseType: 'disc' }], hand)
+  pruefe('Wächter: tote Handzeile ist ein Fehler im Ergebnis', fehlerHand.length === 1 && fehlerHand[0]!.includes('Nur Hand'), fehlerHand)
+  pruefe('Wächter: ohne Disc-Release im Ergebnis nichts zu prüfen', handZeilenFehler([{ name: 'x', releaseType: 'tv' }], hand).length === 0)
   let wirft = false
   const kaputt = join(mkdtempSync(join(tmpdir(), 'dv-hand-')), 'x.json')
   writeFileSync(kaputt, '{"artikle":[]}')

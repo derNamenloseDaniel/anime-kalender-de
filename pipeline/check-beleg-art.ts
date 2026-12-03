@@ -64,7 +64,7 @@ const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url)
 const aufruf = schreiben.indexOf('kennzeichneBelegeAusDateien(allTitles, motnTon)')
 pruefe('13-schreiben ruft die Kennzeichnung auf (mit motnTon) und vor der Auslieferung', aufruf > 0 && aufruf < schreiben.indexOf('baueAuslieferung({'))
 const lader = readFileSync(new URL('./bau/beleg-art-laden.ts', import.meta.url), 'utf8')
-pruefe('der Lader liest Handbelege, Crunchyroll-Katalog und Prime-Meldungen und reicht motnTon weiter', ['loadDubChecks()', 'data/crunchyroll-dub.json', 'data/prime-zugeordnet.json', 'motnTon,'].every((s) => lader.includes(s)))
+pruefe('der Lader baut alle vier Quellen (Hand, Katalog, Meldung) und reicht motnTon weiter', ['handQuelle(loadDubChecks())', 'katalogQuelle(', 'meldungQuelle(', 'motnTon,'].every((s) => lader.includes(s)))
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

@@ -8,7 +8,7 @@
  *   npx tsx tools/daten-detektiv.ts --heute 2026-10-08   Stichtag festlegen (Vergleichbarkeit)
  *   npx tsx tools/daten-detektiv.ts --nur DD-01,DD-11      nur diese Regeln, Treffer vollständig auf stdout
  *   npx tsx tools/daten-detektiv.ts --wache              neue Schlüssel der weichen Regeln als JSON-Zeile (Wochenwache)
- *   npx tsx tools/daten-detektiv.ts --bekannt-schreiben [--neue-aufnehmen]   data/detektiv-bekannt.json neu schreiben
+ *   npx tsx tools/daten-detektiv.ts --bekannt-schreiben [--neue-aufnehmen --grund "…" [--ablauf 2027-03-03]]   data/detektiv-bekannt.json neu schreiben (Ablauf sonst heute + 90 Tage)
  *
  * Endet mit Exit 0 (Messlauf). Regeln, Einstufung und Zahlen: docs/wissen/daten-detektiv.md.
  */
@@ -22,7 +22,7 @@ import { regelnQuellen } from './daten-detektiv/regeln-quellen.ts'
 import { regelnTermine } from './daten-detektiv/regeln-termine.ts'
 import { regelnTitel } from './daten-detektiv/regeln-titel.ts'
 import { festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt } from './daten-detektiv/wache.ts'
-import { todayIso } from '../shared/time.ts'
+import { addDays, todayIso } from '../shared/time.ts'
 
 function argument(name: string): string | undefined {
   const i = process.argv.indexOf(name)
@@ -30,12 +30,15 @@ function argument(name: string): string | undefined {
 }
 
 /** `--wache`: eine JSON-Zeile mit den neuen Schlüsseln der weichen Regeln (für `tools/wache-woechentlich.mjs`); `--bekannt-schreiben [--neue-aufnehmen]` schreibt `data/detektiv-bekannt.json`. */
-function wache(regeln: Regel[]): void {
+function wache(regeln: Regel[], heute: string): void {
   const bekannt = ladeBekannt()
   if (process.argv.includes('--bekannt-schreiben')) {
-    const neu = festzuschreiben(regeln, bekannt, process.argv.includes('--neue-aufnehmen'))
+    const grund = argument('--grund')
+    if (process.argv.includes('--neue-aufnehmen') && !grund) throw new Error('--neue-aufnehmen braucht --grund "…"')
+    const neue = process.argv.includes('--neue-aufnehmen') ? { grund: grund!, heute, ablauf: argument('--ablauf') ?? addDays(heute, 90) } : null
+    const neu = festzuschreiben(regeln, bekannt, neue)
     schreibeBekannt(neu)
-    console.log(`Bekannt: ${Object.values(neu).reduce((n, l) => n + l.length, 0)} Schlüssel in ${Object.keys(neu).length} Regeln geschrieben`)
+    console.log(`Bekannt: ${Object.values(neu).reduce((n, l) => n + Object.keys(l).length, 0)} Schlüssel in ${Object.keys(neu).length} Regeln geschrieben`)
     return
   }
   console.log(JSON.stringify({ neu: neueFunde(regeln, bekannt) }))
@@ -48,7 +51,7 @@ function main(): void {
   const b = ladeBestand(heute)
   let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), ...regelnQuellen(b)]
   if (nur) regeln = regeln.filter((r) => nur.includes(r.id))
-  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wache(regeln)
+  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wache(regeln, heute)
 
   for (const r of sortiertNachHebel(regeln)) {
     console.log(`${r.id} ${r.name}: ${r.treffer.length} / ${r.geprueft} (Hebel ${hebel(r.id).toFixed(1)})`)

@@ -11,7 +11,9 @@ import type { Regel } from './regel.ts'
 /** Die weichen Regeln laut `docs/wissen/daten-detektiv.md`; die harten stehen als Bau-Invarianten in `pipeline/lib/invarianten*.ts`. */
 export const WEICHE_REGELN = ['DD-02', 'DD-11', 'DD-17', 'DD-19', 'DD-24', 'DD-16', 'DD-08', 'DD-10', 'DD-03', 'DD-12', 'DD-20']
 
-export type Bekannt = Record<string, string[]>
+/** Warum der Fund bleibt, wann zuletzt geprüft (ISO-Datum) und bis wann er gilt (ISO-Datum). */
+export type BekannterEintrag = { grund: string; geprueft: string; ablauf: string }
+export type Bekannt = Record<string, Record<string, BekannterEintrag>>
 
 export const BEKANNT_PFAD = resolve(WURZEL, 'data/detektiv-bekannt.json')
 
@@ -23,15 +25,21 @@ export function ladeBekannt(pfad = BEKANNT_PFAD): Bekannt {
 export function neueFunde(regeln: Regel[], bekannt: Bekannt): { id: string; schluessel: string; text: string }[] {
   return regeln
     .filter((r) => WEICHE_REGELN.includes(r.id))
-    .flatMap((r) => r.treffer.filter((t) => !(bekannt[r.id] ?? []).includes(t.schluessel)).map((t) => ({ id: r.id, schluessel: t.schluessel, text: t.text })))
+    .flatMap((r) => r.treffer.filter((t) => !(t.schluessel in (bekannt[r.id] ?? {}))).map((t) => ({ id: r.id, schluessel: t.schluessel, text: t.text })))
 }
 
-/** Der Stand zum Festschreiben: alle Schlüssel der weichen Regeln; ohne `neueAufnehmen` nur, was schon bekannt war. */
-export function festzuschreiben(regeln: Regel[], bekannt: Bekannt, neueAufnehmen: boolean): Bekannt {
+/**
+ * Der Stand zum Festschreiben: alle Schlüssel der weichen Regeln; ohne `neueAufnehmen` nur, was schon bekannt war (Eintrag bleibt).
+ * Neue Schlüssel bekommen Grund, Prüfdatum und Ablauf aus `neue`.
+ */
+export function festzuschreiben(regeln: Regel[], bekannt: Bekannt, neue: { grund: string; heute: string; ablauf: string } | null): Bekannt {
   const aus: Bekannt = {}
   for (const r of regeln.filter((x) => WEICHE_REGELN.includes(x.id))) {
-    const schluessel = r.treffer.map((t) => t.schluessel).filter((k) => neueAufnehmen || (bekannt[r.id] ?? []).includes(k))
-    if (schluessel.length) aus[r.id] = schluessel.sort()
+    const alt = bekannt[r.id] ?? {}
+    for (const k of r.treffer.map((t) => t.schluessel).sort()) {
+      const eintrag = alt[k] ?? (neue ? { grund: neue.grund, geprueft: neue.heute, ablauf: neue.ablauf } : null)
+      if (eintrag) (aus[r.id] ??= {})[k] = eintrag
+    }
   }
   return aus
 }

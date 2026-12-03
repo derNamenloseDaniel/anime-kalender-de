@@ -949,6 +949,7 @@ tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts
 tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
+tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs

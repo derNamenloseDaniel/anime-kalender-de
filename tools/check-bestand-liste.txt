@@ -120,5 +120,6 @@ pipeline/check-zaehlung-synchro.ts
 pipeline/check-zuordnung-fremd-bestand.ts
 tools/cartoon-jw-stichprobe-bestand-pruefen.mjs
 tools/pruefliste-asid-bestand.mjs
+tools/reihen-synchro-zuerst-bestand.ts
 tools/sprache-netz-bestand-pruefen.mjs
 tools/tmdb-bilddatum-bestand.mjs

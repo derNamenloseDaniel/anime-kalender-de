@@ -10,11 +10,6 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
-  "adn-655-s2-20240613": {
-   "grund": "Fehler, nicht gewollt: ADN-Show 655 vertauscht zugeordnet (Release s2 mit 25 Folgen an Clannad S1 statt After Story); Korrektur in data/ offen",
-   "geprueft": "2026-12-03",
-   "ablauf": "2026-12-17"
-  },
   "auto-11499-primevideo": {
    "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
    "geprueft": "2026-12-03",
@@ -130,11 +125,6 @@
  },
  "DD-16": {
   "2-5-dimensional-seduction-2026-09-07": {
-   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
-   "geprueft": "2026-12-03",
-   "ablauf": "2027-03-03"
-  },
-  "afro-samurai-steelbook": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"

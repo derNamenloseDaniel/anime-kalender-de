@@ -57,7 +57,8 @@ Disney+-Katalogaufnahmen als „Premiere" (DD-11); (5) acht News-Meldungen ohne 
 - **Weich — Wochenwache:** `tools/wache-woechentlich.mjs` ruft `tools/daten-detektiv.ts --wache` (DD-02, DD-03, DD-08, DD-10, DD-11, DD-12, DD-16, DD-17, DD-19, DD-20, DD-24) und meldet
   nur Schlüssel, die nicht in `data/detektiv-bekannt.json` stehen. Neue Funde: beheben oder mit `npx tsx tools/daten-detektiv.ts --bekannt-schreiben --neue-aufnehmen --grund "…" [--ablauf JJJJ-MM-TT]`
   bewusst aufnehmen; ohne `--neue-aufnehmen` wird die Datei nur kleiner. Die Datei enthält nur Fälle, die geprüft und als gegeben eingestuft sind; Format
-  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 03.12.2026: 54 Schlüssel, 150 tote entfernt; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler gehören als Korrektur in `data/`, nicht hierher.
+  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 03.12.2026: 52 Schlüssel, 152 tote entfernt; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler gehören als Korrektur in `data/`, nicht hierher.
+  Die Wochenwache meldet zusätzlich Mängel der Liste (`bekanntBefunde` in `tools/daten-detektiv/wache.ts`): tot (Schlüssel schlägt nicht mehr an), abgelaufen (Ablauf vor heute), unvollständig (ohne Grund oder Datum).
 - **Nicht laufen lassen:** DD-04, DD-05, DD-09, DD-18, DD-22, DD-25 — Kennzahlen ohne Handlung oder Zählweise-Unterschiede.
 
 ## Funde und was daraus wurde (08.10.2026)

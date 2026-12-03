@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { WEICHE_REGELN, festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt } from './daten-detektiv/wache.ts'
+import { WEICHE_REGELN, bekanntBefunde, festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
 
 const tr = (k) => ({ schluessel: k, text: `Text ${k}` })
 const regeln = [
@@ -26,6 +26,51 @@ assert.deepEqual(
   'mit Aufnahme bekommt nur der neue Schlüssel Grund und Datum, Bekanntes behält seinen Eintrag',
 )
 assert.deepEqual(festzuschreiben([{ ...regeln[0], treffer: [] }], bekannt, neue), {}, 'Regel ohne Treffer fällt aus der Liste')
+
+// Wächter für die Liste selbst: tote, abgelaufene und unvollständige Schlüssel.
+const heute = '2026-12-03'
+const fall = (ablauf, grund = 'gewollt') => ({ grund, geprueft: '2026-09-01', ablauf })
+const regelnB = [
+  { id: 'DD-02', name: 'a', folge: 'f', geprueft: 3, treffer: [tr('a'), tr('b'), tr('c'), tr('d'), tr('e'), tr('f')] },
+  { id: 'DD-16', name: 'b', folge: 'f', geprueft: 3, treffer: [tr('x'), tr('y')] },
+]
+const liste = {
+  'DD-02': {
+    a: fall('2026-12-03'), // Ablauf heute: noch gültig
+    b: fall('2026-12-02'), // gestern: abgelaufen
+    c: { grund: '', geprueft: '2026-09-01', ablauf: '2027-01-01' }, // ohne Grund
+    d: { grund: 'gewollt', geprueft: '2026-09-01' }, // ohne Ablauf
+    e: { grund: 'gewollt', geprueft: '1.9.2026', ablauf: '2027-01-01' }, // Prüfdatum kein ISO
+    f: { grund: 'gewollt', geprueft: '2026-09-01', ablauf: '2027-1-1' }, // Ablauf kein ISO
+    weg: fall('2027-01-01'), // schlägt nicht mehr an
+    wegUndAlt: fall('2026-01-01'), // tot und abgelaufen: nur einmal, als tot
+  },
+  'DD-16': { x: fall('2027-01-01'), tot16: fall('2027-01-01') },
+  'DD-01': { h: fall('2027-01-01') }, // keine weiche Regel: kann nie anschlagen
+  'DD-17': { q: fall('2027-01-01') }, // weiche Regel, aber nicht gelaufen (--nur): nicht beurteilbar
+}
+assert.deepEqual(
+  bekanntBefunde(regelnB, liste, heute),
+  [
+    { art: 'abgelaufen', id: 'DD-02', schluessel: 'b' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'c' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'd' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'e' },
+    { art: 'unvollstaendig', id: 'DD-02', schluessel: 'f' },
+    { art: 'tot', id: 'DD-02', schluessel: 'weg' },
+    { art: 'tot', id: 'DD-02', schluessel: 'wegUndAlt' },
+    { art: 'tot', id: 'DD-16', schluessel: 'tot16' },
+    { art: 'tot', id: 'DD-01', schluessel: 'h' },
+  ],
+  'tot, abgelaufen (Ablauf gestern, nicht heute) und unvollständig je einmal; nicht gelaufene weiche Regel bleibt still',
+)
+assert.deepEqual(bekanntBefunde(regelnB, { 'DD-16': { x: fall('2027-01-01'), y: fall('2026-12-03') } }, heute), [], 'sauber: leer')
+
+assert.deepEqual(
+  wacheAusgabe(regelnB, { 'DD-16': { x: fall('2027-01-01'), gone: fall('2027-01-01') } }, heute),
+  { neu: [{ id: 'DD-02', schluessel: 'a', text: 'Text a' }, { id: 'DD-02', schluessel: 'b', text: 'Text b' }, { id: 'DD-02', schluessel: 'c', text: 'Text c' }, { id: 'DD-02', schluessel: 'd', text: 'Text d' }, { id: 'DD-02', schluessel: 'e', text: 'Text e' }, { id: 'DD-02', schluessel: 'f', text: 'Text f' }, { id: 'DD-16', schluessel: 'y', text: 'Text y' }], liste: [{ art: 'tot', id: 'DD-16', schluessel: 'gone' }] },
+  'die Wache-Zeile trägt neue Funde (neu) und Listenmängel (liste) unter diesen Namen',
+)
 
 const ordner = mkdtempSync(join(tmpdir(), 'dd-wache-'))
 try {

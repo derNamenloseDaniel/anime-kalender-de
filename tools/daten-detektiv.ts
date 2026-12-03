@@ -7,7 +7,7 @@
  *   npx tsx tools/daten-detektiv.ts --aus <ordner>       anderer Zielordner
  *   npx tsx tools/daten-detektiv.ts --heute 2026-10-08   Stichtag festlegen (Vergleichbarkeit)
  *   npx tsx tools/daten-detektiv.ts --nur DD-01,DD-11      nur diese Regeln, Treffer vollständig auf stdout
- *   npx tsx tools/daten-detektiv.ts --wache              neue Schlüssel der weichen Regeln als JSON-Zeile (Wochenwache)
+ *   npx tsx tools/daten-detektiv.ts --wache              neue Schlüssel der weichen Regeln und Mängel der Bekannt-Liste (tot, abgelaufen) als JSON-Zeile (Wochenwache)
  *   npx tsx tools/daten-detektiv.ts --bekannt-schreiben [--neue-aufnehmen --grund "…" [--ablauf 2027-03-03]]   data/detektiv-bekannt.json neu schreiben (Ablauf sonst heute + 90 Tage)
  *
  * Endet mit Exit 0 (Messlauf). Regeln, Einstufung und Zahlen: docs/wissen/daten-detektiv.md.
@@ -21,7 +21,7 @@ import type { Regel } from './daten-detektiv/regel.ts'
 import { regelnQuellen } from './daten-detektiv/regeln-quellen.ts'
 import { regelnTermine } from './daten-detektiv/regeln-termine.ts'
 import { regelnTitel } from './daten-detektiv/regeln-titel.ts'
-import { festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt } from './daten-detektiv/wache.ts'
+import { festzuschreiben, ladeBekannt, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 
 function argument(name: string): string | undefined {
@@ -41,7 +41,7 @@ function wache(regeln: Regel[], heute: string): void {
     console.log(`Bekannt: ${Object.values(neu).reduce((n, l) => n + Object.keys(l).length, 0)} Schlüssel in ${Object.keys(neu).length} Regeln geschrieben`)
     return
   }
-  console.log(JSON.stringify({ neu: neueFunde(regeln, bekannt) }))
+  console.log(JSON.stringify(wacheAusgabe(regeln, bekannt, heute)))
 }
 
 function main(): void {

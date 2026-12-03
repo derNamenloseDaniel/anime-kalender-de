@@ -28,6 +28,35 @@ export function neueFunde(regeln: Regel[], bekannt: Bekannt): { id: string; schl
     .flatMap((r) => r.treffer.filter((t) => !(t.schluessel in (bekannt[r.id] ?? {}))).map((t) => ({ id: r.id, schluessel: t.schluessel, text: t.text })))
 }
 
+export type BekanntBefund = { art: 'tot' | 'abgelaufen' | 'unvollstaendig'; id: string; schluessel: string }
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * Mängel der Bekannt-Liste selbst: tot (Regel gibt es nicht mehr als weiche Regel oder der Schlüssel schlägt nicht mehr an),
+ * abgelaufen (Ablauf liegt vor `heute`) oder unvollständig (kein Grund, kein ISO-Datum). Je Schlüssel ein Befund, tot vor abgelaufen vor unvollständig.
+ * Eine weiche Regel, die nicht gelaufen ist (`--nur`), lässt sich nicht beurteilen und bleibt still.
+ */
+export function bekanntBefunde(regeln: Regel[], bekannt: Bekannt, heute: string): BekanntBefund[] {
+  const lauf = new Map(regeln.map((r) => [r.id, new Set(r.treffer.map((t) => t.schluessel))]))
+  const aus: BekanntBefund[] = []
+  for (const [id, liste] of Object.entries(bekannt)) {
+    const weich = WEICHE_REGELN.includes(id)
+    if (weich && !lauf.has(id)) continue
+    for (const [schluessel, e] of Object.entries(liste)) {
+      const unvollstaendig = !e.grund?.trim() || !ISO.test(e.geprueft ?? '') || !ISO.test(e.ablauf ?? '')
+      const art = !weich || !lauf.get(id)!.has(schluessel) ? 'tot' : !unvollstaendig && e.ablauf < heute ? 'abgelaufen' : unvollstaendig ? 'unvollstaendig' : null
+      if (art) aus.push({ art, id, schluessel })
+    }
+  }
+  return aus
+}
+
+/** Die JSON-Zeile von `--wache`, die `tools/wache-woechentlich.mjs` liest: `neu` (neue Schlüssel) und `liste` (Mängel der Bekannt-Liste). */
+export function wacheAusgabe(regeln: Regel[], bekannt: Bekannt, heute: string): { neu: ReturnType<typeof neueFunde>; liste: BekanntBefund[] } {
+  return { neu: neueFunde(regeln, bekannt), liste: bekanntBefunde(regeln, bekannt, heute) }
+}
+
 /**
  * Der Stand zum Festschreiben: alle Schlüssel der weichen Regeln; ohne `neueAufnehmen` nur, was schon bekannt war (Eintrag bleibt).
  * Neue Schlüssel bekommen Grund, Prüfdatum und Ablauf aus `neue`.

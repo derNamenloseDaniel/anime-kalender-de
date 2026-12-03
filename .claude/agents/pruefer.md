@@ -32,7 +32,7 @@ Blätter: P urteil (vor dem Urteil, in R2, bei „nicht beurteilt“).
 
 Blätter: P k-mutation-1 (Mutationsprobe), P k-mutation-2 (K1b bis K2b), P k2f-k3 (Nachbartests, Kette), P k4-bilanz (Wirkungsaussage), P k4d-k5 (Vollständigkeit, Wächter), P k5b-k6 (Attrappen, Zeit), P k6-k9 (Zustand, Oberfläche), P k9b-k9n (Fristen, Basisstand), P k9o-k13 (Daten, Kommentar-Erkennung).
 
-- **K1 Mutation:** vorher `.claude/skills/pruef-technik/SKILL.md`; in R1 selbst mutieren: Weiche, Auswahl, Seiteneffekt, Verdrahtung, Fallback, Standardwert, Grenze, beide Richtungen, alte Fehlerzeile, Kontrollmutant; je Dateizugriff ein Kulissenfall.
+- **K1 Mutation:** vorher `.claude/skills/pruef-technik/SKILL.md`; in R1 selbst mutieren: Weiche, Auswahl, Seiteneffekt, Verdrahtung je Option, Fallback, Standardwert, Grenze, beide Richtungen, alte Fehlerzeile, Kontrollmutant; je Dateizugriff ein Kulissenfall.
 - **K1 lokal leise:** Mutanten remote (`mutationsprobe-pr.mjs start`/`warte`), lokal nur einzelne Testdateien nacheinander. K1 Ablauf lokal: `mutationslaeufer.mjs`, nie `git checkout`, nie `&`.
 - K1 Urteil: Überlebende im Wortlaut mit Skript-Pfad; „N rot“ des Bauers nie übernehmen; „gleichwertig“ nur mit Datenfall; CI-„ok“ belegt keine Mutation.
 - **K1b Anker:** nach Funktionsname plus Muster. **K1c Klickziele:** jeder Link führt auf eine Seite. **Wächter über `main`:** ein Fall fährt `main` über eine Kulisse.

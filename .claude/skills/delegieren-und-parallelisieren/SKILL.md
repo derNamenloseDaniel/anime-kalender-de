@@ -50,7 +50,7 @@ ode_modules`), dann `git worktree remove` — sonst bleibt der Link stehen (Prü
 
 ## Auftragsvorlage (schlank, seit 20.10.2026; die festen Regeln stehen in den Agent-Definitionen)
 
-Meldet Daniel einen falschen oder fehlenden Eintrag, steht im Auftrag zuerst die Datenkorrektur allein als eigener kleiner PR, Wächter und Klasse als zweiter (09.11.2026, Yaiba PR 3298: 47 min bis live).
+Meldet Daniel einen falschen oder fehlenden Eintrag, steht im Auftrag zuerst die Datenkorrektur allein als eigener kleiner PR, Wächter und Klasse als zweiter (09.11.2026, Yaiba PR 3298: 47 min bis live). Der Auftrag nennt die Einreichhürden: vor `pr-einreichen.sh` committen, bei `data/curated/`-Änderungen eine Patch Note mit Nutzen-Titel und Untertitel (03.12.2026, PR 5798).
 
 Liegt ein Plan nur lokal (daniel-zum-abarbeiten/berichte/, nicht auf main), stehen die nötigen Planabschnitte wörtlich im Auftrag — Cloud-Bauer sehen nur main (PR 5363, 29.11.2026).
 

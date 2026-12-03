@@ -13,6 +13,10 @@
  *                       Zeilen; Volltext bei neuer Datei, unbekanntem Altstand oder Umschreibung).
  *                       Damit wirken Änderungen auch in einer laufenden Sitzung sofort.
  *
+ * Seit dem Wissensbaum (S4, 03.12.2026) zählen auch die Blätter unter .claude/baum/: sie sind nicht geladen, ein
+ * geändertes Blatt meldet nur seinen Pfad. Eine entfernte Regel- oder Blattdatei, deren Wortlaut jetzt in anderen
+ * Dateien steht, heißt „verschoben nach …“ statt „gilt nicht mehr“.
+ *
  * Die Standardausgabe beider Ereignisse landet laut Doku im Kontext des Modells
  * ("stdout is added as context that Claude can see and act on"). Ohne Änderung wird
  * bewusst NICHTS ausgegeben.
@@ -27,6 +31,7 @@ const GLOBAL_DIR = path.join(HOME, '.claude');
 // Seit G2 (09.11.2026) liegen Regeln, Skills und Commands im Projekt; Zustandsdateien bleiben unter ~/.claude.
 const CLAUDE_DIR = process.env.CLAUDE_PROJECT_DIR ? path.join(process.env.CLAUDE_PROJECT_DIR, '.claude') : GLOBAL_DIR;
 const RULES_DIR = path.join(CLAUDE_DIR, 'rules');
+const BAUM_DIR = path.join(CLAUDE_DIR, 'baum');
 const SKILLS_DIR = path.join(CLAUDE_DIR, 'skills');
 const COMMANDS_DIR = path.join(CLAUDE_DIR, 'commands');
 const STATE_DIR = path.join(GLOBAL_DIR, 'hooks', 'state');
@@ -79,6 +84,7 @@ function collect() {
   const globalMd = path.join(CLAUDE_DIR, 'CLAUDE.md');
   if (fs.existsSync(globalMd)) push(globalMd, 'regel');
   for (const p of listMarkdown(RULES_DIR, true)) push(p, 'regel');
+  for (const p of listMarkdown(BAUM_DIR, true)) push(p, 'blatt');
   for (const p of listMarkdown(SKILLS_DIR, true)) if (!appVerwaltet(p)) push(p, 'skill');
   for (const p of listMarkdown(COMMANDS_DIR, true)) push(p, 'command');
   return files;
@@ -110,7 +116,7 @@ const TEXT_DIR = path.join(STATE_DIR, 'regeltexte');
 function cacheRegeln(files) {
   const heute = Date.now();
   for (const f of files) {
-    if (f.kind !== 'regel') continue;
+    if (f.kind !== 'regel' && f.kind !== 'blatt') continue;
     const p = path.join(TEXT_DIR, `${f.hash}.txt`);
     if (fs.existsSync(p)) {
       /* Hält den Stand am Leben, solange ihn eine Sitzung als Grundlage braucht (sweep löscht nach 7 Tagen). */
@@ -177,17 +183,69 @@ function diff(previousMap, files) {
   return { changed, added, removed };
 }
 
-/** Entfernte Dateien als Zeilen; ein ganzer Skill-Ordner zählt als eine Zeile. */
-function entferntZeilen(removed) {
+/** Ab dieser Länge zählt eine Zeile für den Abgleich, ab diesem Anteil gilt eine entfernte Datei als verschoben (S4, 03.12.2026). */
+const VERSCHOBEN_ZEILE = 20;
+const VERSCHOBEN_ANTEIL = 0.8;
+
+/**
+ * Wohin der Wortlaut einer entfernten Regel- oder Blattdatei gewandert ist: die Regeln und Blätter, die ihre langen Zeilen
+ * tragen. null = alter Wortlaut nicht im Zwischenspeicher, [] = nicht verschoben (weniger als VERSCHOBEN_ANTEIL gefunden).
+ */
+function verschobenNach(alterHash, files) {
+  let alt;
+  try { alt = fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8'); } catch { return null; }
+  const lang = [...new Set(alt.split('\n').map((z) => z.trim()).filter((z) => z.length >= VERSCHOBEN_ZEILE))];
+  const texte = files
+    .filter((f) => f.kind === 'regel' || f.kind === 'blatt')
+    .map((f) => ({ name: `.claude/${label(f)}`, zeilen: new Set(f.content.split('\n').map((z) => z.trim())) }));
+  const ziele = new Set();
+  let gefunden = 0;
+  for (const z of lang) {
+    const treffer = texte.filter((t) => t.zeilen.has(z));
+    if (treffer.length) gefunden++;
+    for (const t of treffer) ziele.add(t.name);
+  }
+  return lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL ? [...ziele].sort() : [];
+}
+
+/** Entfernte Dateien als { name, ziele }; ein ganzer Skill-Ordner zählt als eine Zeile; ziele nur für Regeln und Blätter. */
+function entfernt(removed, previousMap, files) {
   const proSkill = new Map();
   const einzeln = [];
   for (const p of removed) {
     const teile = path.relative(CLAUDE_DIR, p).split(path.sep);
     if (teile[0] === 'skills' && teile.length > 2) proSkill.set(teile[1], (proSkill.get(teile[1]) || 0) + 1);
-    else einzeln.push(teile.join('/'));
+    else {
+      const regelOderBlatt = teile[0] === 'rules' || teile[0] === 'baum';
+      einzeln.push({ name: teile.join('/'), ziele: regelOderBlatt ? verschobenNach(previousMap[p], files) : [] });
+    }
   }
-  const zeilen = [...proSkill].map(([n, z]) => `Skill ${n} (${z} ${z === 1 ? 'Datei' : 'Dateien'})`);
+  const zeilen = [...proSkill].map(([n, z]) => ({ name: `Skill ${n} (${z} ${z === 1 ? 'Datei' : 'Dateien'})`, ziele: [] }));
   return [...zeilen, ...einzeln];
+}
+
+/** Meldezeile einer entfernten Datei im laufenden Prompt. */
+function entferntMeldung(e) {
+  if (e.ziele === null) return `[Regeländerung] Entfernt: ${e.name} — alter Wortlaut unbekannt; Wurzel und Blätter gelten.`;
+  if (e.ziele.length) return `[Regeländerung] Verschoben: ${e.name} — gilt weiter, verschoben nach ${e.ziele.join(', ')}.`;
+  return `[Regeländerung] Entfernt: ${e.name} — gilt nicht mehr.`;
+}
+
+/** Kurzform für den Regelstand beim Sitzungsstart. */
+function entferntKurz(e) {
+  if (e.ziele === null) return `${e.name} (entfernt, alter Wortlaut unbekannt)`;
+  return e.ziele.length ? `${e.name} (verschoben nach ${e.ziele.join(', ')})` : `${e.name} (entfernt)`;
+}
+
+/** Neue Blätter als eine Zahl (beim Umstieg sind es Dutzende), geänderte Blätter je eine Zeile mit Pfad. */
+function blattMeldungen(changed, added) {
+  const out = [];
+  const neu = added.filter((f) => f.kind === 'blatt').length;
+  if (neu) out.push(`[Regeländerung] ${neu} ${neu === 1 ? 'neues Blatt' : 'neue Blätter'} unter .claude/baum/ — lesen, sobald die Klammer in der Wurzel zutrifft.`);
+  for (const f of changed.filter((g) => g.kind === 'blatt')) {
+    out.push(`[Regeländerung] Blatt .claude/${label(f)} wurde geändert. Hast du es in dieser Sitzung gelesen, lies es vor der nächsten Nutzung neu.`);
+  }
+  return out;
 }
 
 /** Zustandsdateien alter Sitzungen aufräumen (älter als 7 Tage). */
@@ -209,7 +267,7 @@ function sweep() {
 // -------------------------------------------------------------- Betriebsarten
 
 function onSessionStart(input, files) {
-  const counts = { regel: 0, skill: 0, command: 0 };
+  const counts = { regel: 0, blatt: 0, skill: 0, command: 0 };
   const skillNames = new Set();
   let ruleLines = 0;
   for (const f of files) {
@@ -221,9 +279,9 @@ function onSessionStart(input, files) {
   const out = [];
   out.push(
     `[Regelstand] ${counts.regel} Regeldateien (${ruleLines} Zeilen) automatisch geladen, ` +
-    `${skillNames.size} Skills und ${counts.command} Slash-Commands verfügbar. ` +
-    `Die Regeldateien in .claude/rules/ gelten ausnahmslos — sie sind bereits im Kontext, ` +
-    `sie müssen nicht gelesen werden.`
+    `${counts.blatt} Blätter unter .claude/baum/, ${skillNames.size} Skills und ${counts.command} Slash-Commands verfügbar. ` +
+    `Die Wurzel in .claude/rules/ gilt ausnahmslos und ist bereits im Kontext. Die Blätter unter .claude/baum/ ` +
+    `gelten ebenso, sind aber nicht geladen: lies ein Blatt, sobald seine Klammer in der Wurzel zutrifft.`
   );
 
   const globalStateFile = path.join(STATE_DIR, 'global.json');
@@ -232,8 +290,10 @@ function onSessionStart(input, files) {
     const { changed, added, removed } = diff(prev.files, files);
     const parts = [];
     for (const f of changed) parts.push(`${label(f)} (geändert)`);
-    for (const f of added) parts.push(`${label(f)} (neu)`);
-    for (const z of entferntZeilen(removed)) parts.push(`${z} (entfernt)`);
+    for (const f of added.filter((g) => g.kind !== 'blatt')) parts.push(`${label(f)} (neu)`);
+    const blattNeu = added.length - added.filter((g) => g.kind !== 'blatt').length;
+    if (blattNeu) parts.push(`${blattNeu} ${blattNeu === 1 ? 'neues Blatt' : 'neue Blätter'}`);
+    for (const e of entfernt(removed, prev.files, files)) parts.push(entferntKurz(e));
     if (parts.length) {
       out.push(
         `[Regelstand] Seit der letzten Sitzung geändert: ${parts.join(', ')}. ` +
@@ -273,7 +333,7 @@ function onUserPrompt(input, files) {
 
   const out = [];
   const rules = [...changed, ...added].filter((f) => f.kind === 'regel');
-  const others = [...changed, ...added].filter((f) => f.kind !== 'regel');
+  const others = [...changed, ...added].filter((f) => f.kind === 'skill' || f.kind === 'command');
 
   if (rules.length) {
     out.push(
@@ -295,7 +355,8 @@ function onUserPrompt(input, files) {
     );
   }
 
-  for (const z of entferntZeilen(removed)) out.push(`[Regeländerung] Entfernt: ${z} — gilt nicht mehr.`);
+  out.push(...blattMeldungen(changed, added));
+  for (const e of entfernt(removed, prev.files, files)) out.push(entferntMeldung(e));
 
   return out.join('\n');
 }

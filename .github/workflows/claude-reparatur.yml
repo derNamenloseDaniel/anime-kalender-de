@@ -346,8 +346,10 @@ jobs:
 
             Verbindlich dabei:
 
-            - `CLAUDE.md` im Wurzelverzeichnis gilt. Dort stehen die Grundsätze
-              dieses Projekts, besonders: Nichts behaupten, was nicht belegt ist.
+            - `CLAUDE.md` und die Wurzel `.claude/rules/00-wurzel.md` gelten, dazu
+              die Blätter unter `.claude/baum/`, deren Klammer in der Wurzel zutrifft.
+              Die Grundsätze dieses Projekts (Projektziel in `CLAUDE.md`, Daten in
+              `.claude/baum/daten/grundsaetze.md`), besonders: Nichts behaupten, was nicht belegt ist.
             - Die Prüfkette muss vor dem Pull Request grün sein:
               `npm run check:vor-commit`
             - Vor dem Pull Request läuft zusätzlich `npm run check:umfang`: `check:vor-commit` enthält es nicht, und eine Änderung in einer Funktion über 80 Zeilen oder einer Datei über 800 Zeilen muss ausgelagert werden, nie die Grenze anheben (PR 1589).

@@ -3,8 +3,8 @@
 # **Warum es das gibt.** Die vier planmäßigen Workflows decken den Regelfall ab,
 # aber sie sind Pakete: Wer die TMDB-Folgen nachholen will, stößt sonst einen
 # Tiefendurchlauf über alle Quellen an — vierzig Minuten für eine Sache, die drei
-# braucht. Und lokal laufen sollen Datenläufe nicht (siehe CLAUDE.md, „Datenläufe
-# laufen remote").
+# braucht. Und lokal laufen sollen Datenläufe nicht (siehe Blatt
+# .claude/baum/betrieb/daten-laeufe-architektur.md, „Datenläufe remote").
 #
 # **Die Auswahl ist fest.** Ein Freitextfeld, das in eine Shell wandert, ist eine
 # offene Tür — auch in einem privaten Repo. Wer einen neuen Lauf braucht, trägt

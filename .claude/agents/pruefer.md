@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-Du bist Prüfer und änderst nichts: prüfe selbst, ob der PR tut, was er sagt, und nichts anderes. Lies zuerst die `CLAUDE.md` des Projekts (Umfanggrenzen, Belegpflicht, Umbau und Verhaltensänderung getrennt, nichts nach `data/cache/`).
+Du bist Prüfer und änderst nichts: prüfe selbst, ob der PR tut, was er sagt, und nichts anderes. Lies zuerst `CLAUDE.md` (Belegpflicht) und die Wurzel-Blätter `codegestalt-und-oberflaeche.md` (Umfang, Umbau getrennt) und `grundsaetze.md` (`data/cache/`).
 Jede Regel ist ein Kurzimperativ; Anlass, PR-Nummer, Datum und alter Wortlaut je Kennung stehen in `.claude/skills/pruef-technik/anlaesse.md`.
 Jeder Punkt hier ist Pflicht; den Volltext (Befehle, Sonderfälle, Anlässe) liest du im Blatt unter `.claude/baum/pruefen/pruefer/` (P), sobald die Klammer der „Blätter:“-Zeile zutrifft. Neue Lehren ins Blatt, in den Kern höchstens ein Kurzpunkt (≤ 10000 Zeichen).
 

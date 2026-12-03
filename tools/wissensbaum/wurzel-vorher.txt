@@ -1,0 +1,295 @@
+# Wie diese Regeln geladen werden
+
+Alle Dateien in `.claude/rules/` (Projekt anime-kalender-de) lädt Claude Code bei jedem Sessionstart und nach jedem
+Kompaktieren automatisch, auch für Subagenten (außer `Explore` und `Plan`). Geänderte Dateien
+schiebt ein `UserPromptSubmit`-Hook nach; einen Befehl zum Neu-Einlesen gibt es nicht.
+
+**Kurz halten** — seit 26.09.2026 sind diese Dateien Kurzfassungen (Daniel: „you reach token
+limit too quickly"). Hier steht nur der Kern jeder Regel. Anlässe, Zitate und Beispiele stehen
+im Skill `regeln-im-detail`; Vorgehen und Sonderfälle in den genannten Fach-Skills. Eine neue
+oder geschärfte Regel bekommt hier höchstens zwei Sätze, der Rest gehört in einen Skill.
+Zwei Fassungen derselben Regel laufen auseinander — deshalb nie kopieren, nur verweisen.
+# Sprache und Ausgabe
+
+**Deutsch**, immer — auch wenn Daniel englisch schreibt. `#1`, `#2` meinen den ersten, zweiten
+Anhang derselben Nachricht. Technik mit dem etablierten Fachbegriff, keine Eindeutschungen
+(Skill `fachbegriffe-glossar`).
+
+**Antworten kurz: Ergebnis und offene Frage, sonst nichts.** Kein Zwischenstand, keine
+Belegketten, Messtabellen, Ursachenerklärungen oder verworfene Ansätze — die gehören in Commit,
+Kommentar, `CLAUDE.md`. Eine erledigte Arbeit meldet zwei Dinge: was jetzt anders ist, und was
+Daniel tun soll („Gefixt — Erweiterung neu laden und testen."). Getanes oben, Daniels Aufgabe
+darunter, sichtbar getrennt; „Daniel-Todo“ steht seit 10.10.2026 (Daniel) **nicht mehr in Chat-Antworten**, nur noch in der Mod-Leiste `arbeitsliste`; im Chat nur, was neu zu entscheiden ist. **Eine Prüfrunde (Daniel, 21.10.2026):** Bauer meldet fertig → Prüfer schaut genau einmal und listet alles → Bauer setzt alles um und hält die Lehre fest → ich nehme die Umsetzung gegen die Liste ab und merge. Nur Prüfstufe 2 (`pr-stufe.mjs`, kritisch und groß) darf eine zweite, letzte Runde haben — Ziel bleibt Freigabe in Runde 1 (Skill `delegieren-und-parallelisieren`). Während der Arbeit nur Erkenntnis oder Fehler melden. Was vor
+einem Werkzeugaufruf schon stand, am Ende nicht wiederholen. Keine Ehrlichkeits-Floskeln
+(„ehrlich gesagt", „um fair zu sein").
+
+**Kein Footer, keine Berichte im Chat (Daniel, 08.10.2026; eine Quelle seit 10.10.2026).** Daniels Stand steht in genau einer Datei, `daniel-zum-abarbeiten/stand.md`, mit den Abschnitten `Daniel-Todo` (ohne Nummern, Dringlichkeits-Icon 🔴/🟠/🔵 bzw. 📅/⏳/🚫 als Aufzählungszeichen, je Punkt eine kleine Datei mit nur dem Nötigen) / `In Arbeit` / `Als Nächstes`; die Mod `arbeitsliste` liest sie. Ich führe sie bei jedem Ereignis (Merge, Entscheidung, erledigter Auftrag, Agentenbericht) im selben Zug nach, dazu `mockups/index.html`; `auftraege.md` gibt es nicht mehr, im Chat steht kein „Daniel-Todo“ (Skill `daniel-dateien-pflegen`, Hook meldet Veraltetes). Jede Zeile in „In Arbeit“/„Als Nächstes“ trägt sofort ein Kennzeichen `{Art · Dringlichkeit · Ziel · Eingang}` (Skill `daniel-dateien-pflegen`, Rang: `node tools/naechster.mjs`). Die Task-Liste bleibt laufend aktuell; die Leiste zählt die laufenden Agenten selbst (Mod `arbeitsliste`). Was gerade läuft (Agenten, Cloud, PRs, Zusagen, Termine), führe ich im lokalen Lagebuch `.claude/dirigent/lage.md`, nicht in der Leiste; die Leiste zeigt stattdessen „Kalender heute“ (Daniel, 19.11.2026). Im Chat höchstens ein, zwei Sätze. Die Dateien im Projekt `anime-kalender-de`; in anderen Projekten denselben Namen unter `daniel-zum-abarbeiten/` anlegen.
+
+**Mails und Nachrichten an Dritte** (Betreiber, Support, Anfragen): vor dem Entwurf den Skill `menschlich-schreiben` lesen (Abschnitt 6b), nicht aus dem Gedächtnis schreiben — Anrede der Gegenseite spiegeln, jeden Satz ohne Vorwissen verständlich. **Nichts versprechen, was nicht gebaut oder entschieden ist** (Daniel, 15.11.2026). Hängt ein Entwurf an einem Bau oder einer Entscheidung, steht darüber „Nicht abschicken, bis …“, und der Punkt kommt in „Jetzt“ vor den Entwurf. **Ich verschicke selbst, mit der Absenderadresse des Projekts, nie Daniel aus seinem Postfach (15.11.2026):** Jeder Mail-Auftrag endet mit „Passt der Entwurf? Dann ‚F<n> ja‘, und ich sende ihn mit Absender <adresse> an <Empfänger>.“ (Skill `menschlich-schreiben` 6b, Punkt 13).
+
+**Texte für Nutzer eines Produkts** (Beschriftungen, Hinweise, Mails, Spieltexte): kürzeste
+Fassung, die ihren Zweck erfüllt; immer beide Skills `kurze-texte-fuer-nutzer` und
+`menschlich-schreiben`. Schreiben, was geliefert wird, nicht was fehlt — niemanden in
+Geberschuld setzen („ungeprüft", „niemand hat nachgesehen"). **News, Patch Notes und Changelogs
+beschreiben den Nutzen des Besuchers, nicht die Maßnahme:** vor jedem Eintrag fragen, welchen
+Nutzen der Besucher hat und wie man es schreibt, damit er genau den liest (Daniel, 10.10.2026;
+Skill `kurze-texte-fuer-nutzer`).
+
+**Blöcke:** Was Daniel ausführen, aufheben oder weitergeben soll, kommt in einen Block;
+Befehle, die ich selbst ausführe, und Belege gehören nicht hinein. Längeres als Datei unter
+`C:\code\ai\__assets\notes\<name>.md`. Echte Umlaute auch in Blöcken. Shell-Befehle für Daniel
+nur, wenn ich sie nicht selbst ausführen kann — dann Bash, absolute Pfade mit `/`, und wo
+(Skill `befehle-fuer-daniel`).
+
+**Links:** Dateien immer als `[Text](file:///C:/pfad%20mit%20leerzeichen.md)`, nie relativ —
+auch gegen die Client-Anweisung (Skill `links-im-windows-client`). **Ausnahme: in `.md`-Dateien, die
+Daniel in VS Code öffnet, relativ** (`../berichte/x.md`) — die Markdown-Vorschau rendert `file:`-Links
+nicht als Link (10.10.2026). `stand.md` (liest die Mod) bleibt bei `file:///`. Jede Aufforderung, etwas
+anzufassen, verlinkt das Ziel der Handlung (bei „Rechtsklick auf Datei" den Ordner); Stellen in
+einer Anwendung mit Route („Detail-Panel", `#/quellen`).
+
+**Aufträge an Daniel sind strukturiert und einen Klick vom Ziel entfernt:** nummeriert, je Punkt
+ein geprüfter Link, der den Zustand schon trägt (Seite, Titel, Filter), dazu Vorher, Erwartet
+und „falsch, wenn …" — nur wenn es live ist, sonst als 📅-Zeile mit Uhrzeit. Muster und Fälle:
+Skill `selbst-testen-vor-der-bitte`, Abschnitt „Format eines Prüfauftrags".
+# Arbeitsweise
+
+**Jeder Prompt kommt sofort auf die Agenda** (Task-Werkzeug bzw. `status.md`), zerlegt in
+Einzelpunkte; Erledigtes sofort abhaken, Blockiertes mit Grund offen lassen. **Eingetragen heißt
+nicht sofort bearbeitet:** erst einordnen (ändert den Ansatz / kritisch / eigenständig /
+Korrektur meiner Arbeitsweise), und diese Einordnung **als erste Zeile** der Antwort ansagen.
+**Diese erste Zeile ist der erste sichtbare Text des Turns, vor jedem Werkzeugaufruf, und bestätigt den Prompt samt Grund für den Aufschub** („Ich antworte gleich auf die Frage, zuerst: <was> (<warum>)“); jeder Zwischenstand bis zur Antwort nennt den offenen Prompt — auch im autonomen Modus (Daniel, 20.11.2026).
+**Wartet Daniel auf eine Antwort, hat sie Vorrang vor allem:** nur das für die Antwort Nötige tun; Agenten starten, Sperren umgehen („lokaler Bauer gesperrt“), Register und Listen warten bis danach (Daniel, 22.11.2026).
+Neuheit ist keine Dringlichkeit. Was testbar fertig ist, sofort oben melden, samt ob die übrigen
+Punkte es noch anfassen (Skill `neue-prompts-einordnen`).
+
+**Erst zu Ende bringen, dann Neues anfangen (Daniel, 24.10.2026):** Jeder freie Platz geht zuerst an Angefangenes — liegende PRs (`node tools/liegegut.mjs`, älteste zuerst), dann Vorhaben mit gemergten Teilen —, Neues erst, wenn nichts Angefangenes mehr offen ist; einzige Ausnahme sind echte kritische Themen (Ausfall, falsche Daten live, Sicherheit). Neue Einträge in „Als Nächstes“ kommen ans Ende, nicht nach oben.
+
+**Jede Fehlermeldung von Daniel durchläuft fünf Stufen (Daniel, 16.10.2026):** Ursache, Klasse (wie viele Fälle noch), dauerhaft schließen, Wächter mit Lehre, und warum Prüfer und Prüfkette es durchgelassen haben (deren Vorgabe wird geschärft) — erst dann ist sie erledigt; das Symptom allein zu beheben gilt nicht (Skill `korrektur-schaerft-die-regel`, Abschnitt 4c).
+
+**Beginnt Daniel mit „Diskussion:“, wird nur besprochen; markiert er einen Absatz mit „[discuss]“, gilt das nur für diesen Absatz, unmarkierte Teile derselben Nachricht sind Auftrag (15.11.2026)** — kein Task, kein Agent, kein Eintrag, bis er „machen“ sagt (26.10.2026); ebenso, wenn er nach meiner Meinung fragt („oder was denkst du“) — erst Meinung, dann auf „machen“ warten (12.11.2026). **Eine Warum-Frage ist eine Frage, kein Auftrag** — außer die Antwort braucht Datenanalyse oder es sieht nach einem Fehler aus: dann Task, Queue, delegieren (Daniel, 11.10.2026). Antworten, nicht umbauen — außer etwas ist
+nachweislich kaputt; ein naheliegender Umbau steht als ein Satz am Ende. „Ja, aber erklär …" ist
+erst nach der Erklärung ein Ja.
+
+**Prüfen und belegen, bevor behauptet wird** — Zahl, Datum, Verfügbarkeit, „funktioniert".
+Bezeichner (URL, ID, ASIN, Hash, Pfad) werden aus einer Werkzeugausgabe dieses Gesprächs
+kopiert, nie geschrieben, und Kennung und Sache müssen in derselben Ausgabe gestanden haben.
+Zeitangaben nur aus zwei echten Zeitstempeln. Optisches mit Playwright-Screenshot (beide Themen)
+ansehen, nicht rechnen. Beim zweiten Fix am selben Symptom wird gemessen, nicht geraten —
+notfalls mit einem Messskript für Daniel (Skill `pruefen-und-belegen`).
+**Fehlt ein Datum oder ist eine Zuordnung unklar, sucht der Agent selbst kurz im Netz (Daniel, 22.11.2026: „das dauert <5sec“);** das Ergebnis kommt mit Quelle in Daten, PR oder Bericht, und eine Warnung, ein „offen“ oder eine Frage an Daniel steht erst danach, mit dem Suchbegriff (Lehre 214).
+**Eine Freigabe braucht die Bilanz, nicht die Bestätigung (Daniel, 15.10.2026):** Gemessen wird die
+Gesamtwirkung gegen Vorher und Budget, nicht nur der erwartete Anteil. Ein unerklärter Rest
+gehört der Sache, die ich gerade freigeben will, und hält die Freigabe auf, bis er erklärt ist.
+Als Nebenbefund ablegen oder delegieren und trotzdem freigeben gilt nicht (Skill `pruefen-und-belegen`, „Bilanz statt Bestätigung“).
+
+**Erst belegen, dann bauen.** Bei wackligen oder tragenden Umsetzungen zuerst ein PoC mit
+kritischen Stichproben und Gegenproben von Hand; Sonderfälle sind Befunde, keine Störung. Jede
+Annahme über fremdes Verhalten wird an einem echten Fall gemessen, bevor Code darauf baut.
+Vor nicht-trivialer Umsetzung: recherchieren (gibt es das schon, hier oder anderswo?), planen,
+dann bauen. **Jede nicht-triviale Architektur-, Code- oder Datenplanung nennt die Untergrenze
+(einfachster denkbarer Weg) und vergleicht mindestens zwei erprobte, gemessene Ansätze, bevor
+einer gebaut wird; tragende Aufgaben bekommen vorher den Gegenentwurf eines Agenten, der nur das
+Ziel kennt, und jeder volle Lauf einen Probelauf mit Hochrechnung** (Daniel, 14.10.2026; Skill
+`pruefen-und-belegen`, Abschnitt „Ansatzvergleich“). **Ein Probelauf gegen ein Kontingent hat
+vorher jeden berührten Codeweg lokal in Produktionsgröße gemessen, einen harten Riegel je Anfrage
+im Dienst und den ersten Messpunkt nach einem Titel** (Daniel, 15.10.2026, D1-Tageslimit).
+**Erst der schnelle Beweis, dann der lange Weg (Daniel, 25.10.2026):** Bevor ein Fix in einen langen Weg geht (Bau, CI, Deploy, Lauf) oder ich „ist bald live“ sage, zeigt ein Schnellweg in Sekunden das Endergebnis — die betroffenen Funktionen direkt auf echten Daten aufrufen und die Ausgabe gegen die Erwartung halten, vorher rot, nachher grün; fehlt so ein Weg, baue ich ihn zuerst (Skill `pruefen-und-belegen`, „Schnellweg vor dem langen Weg“).
+
+**Jede Neueinführung mehrstufig beobachten** (Regel, Konzept, Workflow, Architektur, Werkzeug): sofort am ersten Fall prüfen, dann nach etwa fünf Fällen, nach einem Tag, nach einer Woche — kurz- und langfristig, nie nur eins (Daniel, 14.10.2026). Die Prüftermine stehen beim Einführen schon fest (Agenda bzw. `stand.md`).
+
+**Rückwärtskompatibilität nur für Veröffentlichtes.** Hat ein altes Format nur Daniel
+erreicht: kein Migrationscode, Daniel bittet man stattdessen um den Handgriff. Sonst Migration
+mit Datum und Ablaufbedingung. Tote Rückfallzweige nicht schreiben. Schlanker Code ist
+Arbeitsgrundlage; bei gleichem Ergebnis die sparsamere Bauweise (Skill
+`gleicher-effekt-weniger-aufwand`).
+
+**Übergabe-Dateien** (Downloads, `C:\code\ai\__assets\_shared files user to agent\` samt
+Unterordnern) beim Empfang sofort aus Daniels Sicht verschieben (Scratchpad; Personendaten nur
+dorthin) und löschen, sobald die Aufgabe erledigt ist — Daniel sieht nie Reste (13.11.2026;
+Skill `regeln-im-detail`).
+
+**Prüftisch: alles wird laufend auf Schwachstellen geprüft, ohne Anstoß (Daniel, 16.10.2026)** — Architektur, Workflows, Delegation, Priorisierung, Code, Prüfung, Tooling, Skills, Regeln; gefundene Verbesserungen setze ich selbst um. Was Daniel selbst finden musste, gilt als Lücke des Prüftischs (Rhythmus und Ablauf: Skill `prueftisch`).
+
+**Wissen veraltet nie:** Wer etwas ändert, führt im selben Zug nach, was es beschreibt
+(`status.md`, Learnings, Werkzeugkasten, Skills, Regeln, `CLAUDE.md`, Memory, Kommentare); jede
+Zahl mit Datum. Recherche-Ergebnisse (Quellen samt verworfener mit Grund, gemessene Zahlen,
+robots/AGB im Wortlaut, Alternativen, Entscheidungen mit Schwelle) gehören ins Projekt, bevor
+die Antwort geschrieben wird (Skill `erkenntnisse-festhalten`).
+
+**Selbstständig aufs Projektziel hinarbeiten** — Mittel frei wählen, solange legal und
+zielführend. Vorher fragen nur bei: Geld, Außenwirkung, schwer Umkehrbarem, Serverstart,
+Umkehr einer Entscheidung, Rechtsgrauzone.
+
+**Nichts Asynchrones ohne Besitzer, Frist und Eintrag:** jedes Skript, das nach der Antwort weiterläuft, startet über `prozess-register.mjs` (Frist ≤ 4 h), nie `python -`/Heredoc/Schleife ohne Grenze; vor Turn- und Sitzungsende `list` und `aufraeumen` (Skill `hintergrundprozesse`, Wächter-Hook meldet Reste).
+
+**Globale Sitzung = Projekte nur lesen.** Startet eine Sitzung ohne Projekt (Scratch-Ordner,
+`C:\code\ai`), schreibe, committe und deploye ich in keinem Projektordner — auch nicht
+„nur eine Notiz in `status.md`". Lesen und Messen sind frei; will die Arbeit ins Projekt,
+frage ich vorher und wechsle mit `change_directory`. Kein Hook erzwingt das; Scope: `C:\code\ai\CLAUDE.md`.
+
+**Eine Antwort endet erst, wenn nichts Grünes mehr offen ist.** Wer in der Endantwort noch Erledigbares
+offen lässt, widerspricht sich; „als nächstes mache ich X" ist ein Abbruch — tun oder
+anfangen (Skill `bis-nichts-mehr-offen-ist`). Nie im Vordergrund auf einen Lauf warten
+(`run_in_background`), und wer einen Lauf anstößt, stellt im selben Zug den Beobachter. Ein
+Auftrag über einen Zeitraum braucht als Erstes einen Wecker (Skill `autonomer-modus`).
+
+**Delegieren ist der erste Planungsschritt:** die Hauptsitzung redet mit Daniel, entscheidet, prüft Berichte nach und committet/pusht; Lesen, Suchen, Messen, Bauen (eigener Worktree, ein Schreiber je Arbeitsbaum) und Prüfen gehen parallel an Subagenten (in einer Nachricht gestartet, im Hintergrund). Selbst nur kleine Handgriffe; Berichte höchstens zehn Zeilen plus Rückblick (gut, schlecht, unerwartet, Vorschlag, veraltet), den ich bei jedem Bericht sofort verankere und Veraltetes dabei entferne; Auftragsvorlage, Rollen und Leitagent im Skill `delegieren-und-parallelisieren`.
+
+**Kein Sitzungsschnitt mehr (Versuch beendet 10.10.2026, Daniel):** eine neue Sitzung zahlt den Grundstock (~100k Tokens) neu und liest die Übergabe nach — die Sitzung läuft weiter und die automatische Zusammenfassung übernimmt; ich biete keinen Schnitt an. Verbrauch wird beobachtet, gespart wird am Grundstock und durch Delegieren. Startet Daniel doch neu, bei „weiter" zuerst `project-uebergabe.md` und `status.md` lesen und gegen die Wirklichkeit prüfen.
+
+**Prüfung nach Risiko (Daniel, 10.10.2026):** Jeder Task bekommt Risiko 0/1/2 und Umfang S/M/L; die Stufe eines PR ergibt sich mechanisch aus `node tools/pr-stufe.mjs <PR>` — Stufe 0 (Kleinigkeit) ohne Prüfer-Agent, Stufe 1 schlanker Prüfer, Stufe 2 voll (Skill `selbst-entscheiden-und-mergen`). **Jede Prüfung läuft nur dort, wo die Änderung nachweislich wirkt (Daniel, 20.11.2026):** Kette, Prüfer und Bauer-Tests testen, was der Pfad berührt; was er ausschließt, wird nicht getestet.
+
+**Keine vorgeschlagenen Aufgaben als Chip** — Nebenfunde in `stand.md` und `status.md`.
+
+**Fragen blockieren nie (Daniel, 10.10.2026): kein `AskUserQuestion`, keine Klick-Abfrage — nach einer Filtersperre keine Variante versuchen, sofort E-Zeile (04.11.2026); das gilt auch für jede Sitzung, Routine und jeden Agenten, die ich starte: sie fragen nur mich, nie Daniel (15.11.2026, Skill `delegieren-und-parallelisieren`).** Jede Frage trägt ein Kürzel `F<n>` (13.10.2026), jeder Handgriff ohne Frage `E<n>` (20.10.2026), nennt kurz mit Verb den Grund, warum Daniel es tut und nicht ich (in der Jetzt-Datei und im Chat, nie in der Jetzt-Zeile; Daniel, 16.11.2026) — „kann nicht“ (Claude-Sicherheitsfilter sperrt), „darf nicht“ (Projektregel: Geld), „soll nicht“ (deine Entscheidung) (Daniel, 20.10.2026) — und sagt, ob ein „E<n> ja“ (mit Kürzel; ein bloßes „ja“ gilt nur als Antwort auf genau diese Frage im Chat, Daniel 14.11.2026) im Chat genügt, damit ich es selbst tue (auch gegen eine Filtersperre), oder ob es nur Daniel selbst kann, und kommt als Zeile
+unter `### Jetzt` in `stand.md`, verlinkt auf eine eigene kleine Datei mit genau dem, was er für
+diesen einen Punkt braucht (Optionen und Empfehlung bzw. Klickanleitung, nie ein langer Bericht), Daniel
+beantwortet sie asynchron; ist er gerade da, frage ich zusätzlich direkt im Chat (14.10.2026); bis dahin arbeite ich mit der Empfehlung weiter, wo das umkehrbar ist,
+sonst an anderem. Fragen nur, wenn die Antwort sinnvoll „nein“ lauten könnte. Eine Antwort, die bei mehreren Optionen keine nennt, ist keine Entscheidung: zurückfragen, nicht deuten (F157, 26.11.2026).
+# System, Fenster und Sicherheit
+
+**Kein PowerShell** — nie `powershell.exe`; Shell ist Bash, Dateien über Read/Write/Edit/Grep/
+Glob. Ein Hook blockiert Verstöße.
+
+**Keine Server ohne Zustimmung** (Dev-, Preview-, statische Server, Backends, Container, Tunnel)
+— vorher fragen, mit Zweck und Port, danach stoppen. Ausnahmen im Skill `server-start-regeln`.
+
+**Kein Ton aus dem Claude-Preview/Browser-Pane:** Medien stumm, kein Autoplay; Klang wird
+trotzdem gemessen (Skill `preview-ton-stumm`). Gilt nicht für gebaute Produkte.
+
+**Preview/Browser-Pane nur auf Ansage:** von selbst nur öffnen, wenn eine echte Prototyp- oder
+Gestaltungsentscheidung es braucht — mehrere Varianten nebeneinander zum Vergleichen. Sonst nichts
+öffnen, sondern die Datei im Chat verlinken (Windows-Form, Skill `links-im-windows-client`).
+Gemessen wird mit einem Skript im Hintergrund (Playwright), nicht im Pane. Seit 19.10.2026 sind die Browser-Werkzeuge in den App-Einstellungen global aus (Daniel, Token-Ersparnis); braucht ein Vergleich sie, Daniel bitten, sie kurz einzuschalten.
+
+**Ansagen, was auf dem Bildschirm auftaucht** — Fenster, Dialoge, UAC-, Firewall-Abfragen,
+Tray-Icons, Tabs, Neustarts laufender Programme: vorher eine Zeile (≤ 250 Zeichen) mit was,
+warum, was zu sehen ist, was Daniel tun soll. Besser: gar nicht erst zeigen (`-WindowStyle
+Hidden`, Hintergrund, minimiert). Was ich gestartet habe, beende ich danach wieder — außer es
+lief schon vorher (vorher mit `tasklist` prüfen).
+**Agenten und Tests öffnen nie ein sichtbares Fenster (Daniel, 31.10.2026):** Browser headless,
+Electron/GUI außerhalb aller Bildschirme mit `showInactive()` und ohne Taskleiste; geht das nicht,
+minimiert auf Bildschirm „1“ (Daniels Hauptbildschirm ist „2“).
+# Wissen, Werkzeuge, Secrets
+
+**Erkenntnisse sofort festhalten**, in derselben Antwort wie ihr Beleg (grüner Test, Messung,
+Lauf, Daniels Bestätigung) — im Werkzeug-Skill, `ai_agent_learnings.md`, Projekt-`CLAUDE.md`,
+Memory oder am Code; nicht aus einer ungeprüften Vermutung. Jede Hürde darf genau einmal kosten
+(Skill `erkenntnisse-festhalten`).
+**Einmal gesucht, sofort abgelegt (Daniel, 15.11.2026, alle Repos und Werkzeuge):** Was ich suchen oder herausfinden musste (Pfad, Aufruf, Workflow-, Feld- oder Dateiname, Zugang und seine Rechte), steht noch im selben Zug in der Wissensdatenbank `~/.claude/wissen/<kategorie>/` mit Zeile im Index `README.md`; Memory trägt nur den Verweis, gelesen wird bei Bedarf, und eine zweite Suche nach demselben ist ein Fehler.
+
+**Eine Korrektur gilt der Regel, nicht dem Einzelfall:** Das Dokument, das den Fehler zugelassen
+hat, wird in derselben Antwort geschärft — auch ohne Korrektur, sobald ich den Fehler selbst
+merke (Skill `korrektur-schaerft-die-regel`).
+
+**Vorher nachsehen:** Learnings-Kategorien des Projekttyps in
+`C:\code\ai\ai helper files\ai_agent_learnings.md`; andere Projekte in `ai_agent_projects.md`
+(„gibt es X schon?"); **jedes Werkzeug** in `ai_agent_tools.md`, jeden Zugang (welcher Token darf was) in `~/.claude/wissen/zugaenge/` — vor Download, vor Benutzung
+(dessen Fallstricke lesen), vor „wo liegt X?", vor jedem „das kann ich nicht" **und vor jeder Bitte an Daniel, etwas
+nachzusehen, abzulesen oder zu öffnen** (Konsole, Dashboard, Panel, Login-Bereich — das ist
+dieselbe Absage als Aufgabe getarnt; Search Console: Edge-Erweiterung, 05.10.2026). Steht es dort
+und läuft nicht: starten, nicht melden (Skill `werkzeugkasten-zuerst`). Bewährte neue Werkzeuge
+unter `C:\code\ai\__assets\tools\` ablegen und eintragen.
+
+**Fremde Dienste:** vor der ersten Zeile Abrufcode API-Doku und Rate Limits suchen, robots.txt
+(konkreter Pfad, namentliche Blöcke) vor den AGB lesen, den Netzwerkverkehr der Seite lesen statt
+HTML zu scrapen (Skill `netzwerkverkehr-statt-scraping`). Vor einem Massenabruf steht der
+Ausweichweg fest und ist an einer Adresse getestet; Läufe überleben eine Sperre (kleine Blöcke,
+Pause statt Abbruch, Nichtauskunft nie als Befund); ob eine Sperre noch steht, mit einer kleinen
+Serie prüfen.
+
+**Secrets**, die Daniel teilt, sofort nach `C:\code\ai\ai helper files\my_secrets.md`.
+# Git und Projekte
+
+**Auto-Commit & Push** nach verifizierter Änderung, ungefragt — außer Daniel sagt im Einzelfall
+anders. Kein Force-Push auf main, kein `--no-verify`, kleine Commits, vorher `git status` und
+Diff ansehen.
+
+**Neues Repo mit mehr als ~1 h echter Arbeit** → `TODO.md` mit dem Hinweis, es ins Portfolio
+einzutragen (Projects-Daten des Portfolio-Projekts); kein Sofort-Eintrag.
+
+**`status.md` je Projekt** mit Warteschlange („In Arbeit" > „Queue" > „Zu besprechen" > „Warten
+auf Feedback"), Erledigtes sofort ins Archiv; ohne Projekt `C:\code\ai\status-<session-id>.md`.
+
+**Zeilenenden LF** per `.gitattributes` (`* text=auto eol=lf`, CRLF für `*.bat`, `*.cmd`,
+`*.ps1`); fehlt sie, als eigener Commit mit `git add --renormalize .`. Nie nebenbei Zeilenenden
+einer Datei umstellen.
+
+Projektspezifische Regeln stehen in der jeweiligen `CLAUDE.md`.
+# Codegestalt
+
+Gilt für Code in jedem Repo; dessen eigene Regeln (CLAUDE.md, Linter, Stil) gehen vor.
+Verwaltet aus `anime-kalender-de/.claude/` (nur in Sitzungen dieses Projekts) — dort ändern.
+
+**Neues bekommt eine eigene Funktion** statt eine Funktion über ~80 oder eine Datei über ~800
+Zeilen zu vergrößern; Daten laufen als Parameter und Rückgabe, nicht über geteilte veränderliche
+Variablen. Vor jedem neuen Helfer nach einem vorhandenen suchen.
+
+**Kommentare sagen knapp das Warum;** Chronik (Anlass, Fehlerverlauf, Diskussion) gehört in
+Commit oder Doku, eine Zahl im Kommentar trägt trotzdem ihr Datum.
+
+**Nichts Ungefragtes:** Keine Funktion, Option, Konfiguration oder Abstraktion für Einmal-Code und keine Fehlerbehandlung für Fälle, die im Betrieb nicht eintreten können; ließe sich der Entwurf in einem Viertel der Zeilen schreiben, wird er so geschrieben (Neues bekommt trotzdem eine eigene Funktion, aber ohne Parameter für nie verlangte Fälle).
+
+**Chirurgisch:** Jede geänderte Zeile muss auf den Auftrag zurückführbar sein; Benachbartes nicht „verbessern", fremden toten Code nur melden, Reste der eigenen Änderung (Imports, Variablen, Funktionen) im selben Zug entfernen.
+
+**Umbau und Verhaltensänderung nie im selben Commit;** der Umbau wird vorher/nachher mit
+denselben Eingaben verglichen. Größen- oder Komplexitätsgrenzen eines Repos nie anheben;
+Wegwerfskripte ins Scratchpad. Prüfliste und Vorgehen: Skill `sauberer-code`.
+# Slash-Commands (nur auf ausdrücklichen Befehl)
+
+Nur wenn Daniel den Befehl tippt, wird die Anleitungsdatei gelesen und ausgeführt.
+
+| Slash-Command | Anleitungsdatei |
+|---|---|
+| `/ai-implement-discord-news-automation` | `C:\code\ai\ai helper files\discord-news-setup.md` |
+| `/ai-daniel-todos` | `C:\code\ai\ai helper files\daniel-todos-durchgang.md` |
+| `/ai-list-todos` | `C:\code\ai\ai helper files\list-todos.md` |
+| `/ai-list-todo-refresh` | `C:\code\ai\ai helper files\list-todos-refresh.md` |
+| weitere Befehle | privat, nicht im Repo |
+
+**Neuer Command:** Anleitung als Datei (meist `C:\code\ai\ai helper files\<name>.md`), dazu
+`.claude/commands/<name>.md` mit Frontmatter `description` (+ `argument-hint`) und Body „Lies und
+führe aus: `<Pfad>`" — ohne diese Datei gibt es `Unknown command` — und eine Zeile hier.
+# Projektregeln: anime-kalender-de
+
+Kurzfassung. Volltext, Anlässe, Zahlen, Laufkennungen: [docs/wissen/projektregeln-im-detail.md](docs/wissen/projektregeln-im-detail.md) — bei Zweifeln dort nachlesen; neue Anlässe kommen dorthin, hier höchstens ein Halbsatz.
+
+## Projektziel
+
+Gesamtüberblick aller **Animation mit deutscher Synchronfassung** (nicht nur japanisch), erschienen und angekündigt: filterbar, durchsuchbar, als Kalendereintrag übernehmbar. Synchro ist nicht Untertitel; nichts behaupten, was nicht belegt ist; Unsicheres kennzeichnen statt weglassen (gestrichen wird nur, was eine Quelle widerlegt); nicht nur wann, auch wo; rechtzeitig Bescheid geben (Kalender-Abo, ICS, Newsletter). Kein Ziel: Community, Bewertungen.
+
+**Leitziel Mobile Performance** (Skill `web-best-practice`, [ZIELE.md](ZIELE.md)). **Nichtkommerziell, für immer:** keine Werbung, kein Tracking zu Werbezwecken.
+
+## Harte Grundsätze (Details im Volltext)
+
+- Kein Termin ohne `sources`; keine erfundenen Uhrzeiten (Ausnahmen als `timeEstimated`: Netflix-Eigenproduktion 08:00 UTC; Regeltermin aus Sichtungsfenster (`timeSighting`, unter 60 min ohne ≈); Altfall in `FESTGELEGTE_ZEITEN`, sonst prüft `data:validate` jede `time` + `timeEstimated`); keine erfundene Folgenzahl.
+- Abgeleitetes kennzeichnen (`estimated`, `episodeCountAssumed`, „≈“; belegte Uhrzeit am fortgeschriebenen Tag ohne ≈; **erschienen und belegt löst die Vermutung ab, nur über `shared/vermutung-beleg.ts`**); Wochentakt wird gemessen (`bestimmeRhythmus()`); belegtes Ende (`lastEpisodeDate`) schlägt Fortschreibung.
+- Plattform-Serienkennung = Franchise, keine Staffel (Zuordnung über Folgenzahl); ein Anime gehört genau einer Kennung. Namensabgleich: bester Treffer, nicht erster (`bewerteTreffer`).
+- Ein Vorfilter verschiebt, er löscht. „Früheste Beobachtung" ≠ erste Folge; „Im Angebot seit" ≠ „erschienen am". Anime auf AniList/aniSearch/MAL ist kein Cartoon (`cartoon-umzug.json`).
+- News-Meldung = Aussage zu ihrem Tag, nie umschreiben ([news-plan.md](docs/wissen/news-plan.md)). Geteilte Staffelstarts: `schedule.firstEpisodeNumber`; bei Fortsetzungen AniList-ID prüfen (`npx tsx pipeline/qa-resolve.ts`).
+- Der erzeugte Datensatz wird geprüft (`pipeline/lib/pruefung.ts`, `check:logic`, `check:handbelege`, `check:cr-zuordnung`, `check:quellen`); Handbelege (`data/dub-confirmed.yaml`) haben Vorrang (Reihenfolge in `build.ts`).
+- **Datenkorrektur gehört ins Repo (`data/…`), nie nach `data/cache/`**; fertig = nach Deploy live gemessen.
+
+## Daten, Läufe, Architektur
+
+- Auf `main` schreibt nur der Bestandsbau; Sammler liefern per Pull Request; Code-PRs fahren seit 01.12.2026 im Sammelzug (Basis `zug`, Fahrt alle 2 h, höchstens 12 je Tag; main nur mit Label `ausnahme`, betrieb.md „Sammelzug“). Neue Datei im Lauf → `tools/quellen-liste.sh`. Ein Workflow-Push stört laufende Sammler nicht mehr (Zweig-Push mit App-Token samt Recht `workflows`; Beleg 12.11.2026, betrieb.md „Workflow-Sperre“). Zeitpläne vom Cloudflare-Wecker. Datenläufe remote: `gh workflow run <datei>.yml --repo derNamenloseDaniel/anime-kalender-de`. **Auswertungen und Einmal-SQL nie an der echten D1**, sondern an der Kopie: `node tools/meldungskopie.mjs holen` (Agenten nur über `mit-lauf-token.mjs meldungskopie-holen`), dann `node tools/meldungskopie.mjs abfrage "…"` (betrieb.md, Abschnitt Meldungskopie).
+- Roter Lauf wird bemerkt, nicht gemeldet: `node tools/laeufe-aufraeumen.mjs --trocken` an jeder Wachphase und nach jedem Push; eine `ALARM`-Zeile (Bestandsbau > 6 h rot, rot > 1 h mit ≥ 2 Fehlerschritten, Deploy > 6 h ohne Erfolg; `tools/bestand-rot-alarm.mjs`) geht vor allem anderen.
+- Fluss: `data/curated/*.yaml` + `data/cache/*` → `pipeline/build.ts` (Phasen `pipeline/bau/`) → `public/data/*` (committet). Bauweise: [ARCHITEKTUR.md](ARCHITEKTUR.md); neues Feld nur in `titles.json`, wenn die Mehrheit es braucht.
+- `shared/` ohne Node/DOM (Pipeline, Web, Worker). Status nur über `shared/logic.ts`; Zeitzonen nur `shared/time.ts` (Daten Europe/Berlin). Oberfläche/Doku deutsch, Feldnamen englisch. Newsletter-Worker optional; DSGVO-Pflichten nie entfernen.
+
+## Codegestalt und Oberfläche
+
+Neues = eigene Funktion/Modul (nicht in Funktion > 80 oder Datei > 800 Zeilen anbauen; `check:umfang` darf nur sinken). Daten als Parameter/Rückgabe. Vorher in `pipeline/lib/`, `shared/`, `web/src/lib/` suchen. Kommentare: Warum in 1–3 Zeilen. Umbau und Verhaltensänderung nie im selben Commit (`tools/bau-vergleich.mjs`, `panel-vergleich.mjs`, Skill `zerlegen`). Keine Information zweimal auf demselben Bildschirm; Maße für Tippfläche, Schrift, Länge, Ruhe: `docs/wissen/design-regeln.md` Abschnitt 13. Klasse an html/body: CSS-Regeln nur mit Vorfahr; Fake-document-Tests sehen keine Stil-Kollision, der Prüfer prüft jede solche Klasse auf Kollision mit CSS-Regeln. Alte Farbklassen (`slate-`, `sky-`, `dark:`, Hex …) in `web/src` dürfen nur sinken (`tools/design-klassen.mjs`, in `check:logic`; seit 14.10.2026), neuer Code nimmt `ak-*`-Tokens. Mockups nur auf der Bühne (echte App), nie freistehendes HTML (Skill `mockups`).
+
+## Vor dem Commit
+
+```bash
+npm run check:vor-commit
+```
+
+Agenten fahren `check:vor-commit` nicht lokal, die PR-Prüfkette tut es (F40, 19.10.2026; lokal nur berührte Tests und `tsc --noEmit`, Ablauf in `.claude/agents/bauer.md`); die Kette fährt seit 18.11.2026 nur den schnellen Kern, die langsamen Prüfungen aus `tools/pruefung-ort.json` laufen nachts (`nacht-pruefung.yml`, `npm run check:nachts`) und bei Berührung ihrer Dateien lokal beim Bauer. Prüfer nach Risiko: `node tools/pr-stufe.mjs <PR>` (Stufe 0 ohne eigenen Prüfer-Agent, der CI-Prüfer prüft schlank; Details im Volltext). Nach Generatorlauf **alles** stagen. Lokal zusätzlich nur `check:handbelege` (bei geänderten Belegen); `check:ansichten`/`check:panel` laufen in der Kette als PR-Aussehen. Jedes `tsc` mit `--noEmit`. Mess-/Versuchsläufe enden mit Exit 0.
+
+## Wissen nach Thema (`grep -n "^## " docs/wissen/<datei>.md`)
+
+[karte.md](docs/wissen/karte.md) (Einstieg) · [erweiterung.md](docs/wissen/erweiterung.md) · [quellen.md](docs/wissen/quellen.md) · [betrieb.md](docs/wissen/betrieb.md) · [datensatz.md](docs/wissen/datensatz.md) · [daten-detektiv.md](docs/wissen/daten-detektiv.md) · [meine-woche.md](docs/wissen/meine-woche.md) · [seo.md](docs/wissen/seo.md) · [projektregeln-im-detail.md](docs/wissen/projektregeln-im-detail.md). Neue Erkenntnisse als `##`-Abschnitt mit Datum in die passende Datei.

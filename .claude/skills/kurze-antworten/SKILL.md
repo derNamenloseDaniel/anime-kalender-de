@@ -5,7 +5,7 @@ description: "Beim Formulieren jeder Endantwort, besonders nach langer Fehlersuc
 
 # Kurze Antworten — die Anlässe
 
-Die Regel steht in `.claude/rules/10-sprache-und-ausgabe.md` („Antworten sind kurz — Details nur auf Nachfrage“ und die Absätze danach). Hier stehen die realen Fälle, aus denen sie entstanden ist; sie wurden am 18.09.2026 aus der Regel hierher verschoben, damit die immer geladene Menge klein bleibt (Daniel hat das freigegeben).
+Die Regel steht in `.claude/baum/kommunikation/sprache-und-ausgabe.md` („Antworten sind kurz — Details nur auf Nachfrage“ und die Absätze danach). Hier stehen die realen Fälle, aus denen sie entstanden ist; sie wurden am 18.09.2026 aus der Regel hierher verschoben, damit die immer geladene Menge klein bleibt (Daniel hat das freigegeben).
 
 **Mit Subagenten (08.10.2026):** Berichte an mich sind höchstens zehn Zeilen (Ergebnis, Beleg, offene Frage); an Daniel gebe ich sie nicht durch, sondern melde, was jetzt anders ist und was er tun soll. Antworten bleiben kompakt und zielorientiert.
 

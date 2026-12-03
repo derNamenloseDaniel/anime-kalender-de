@@ -56,7 +56,7 @@ console.log('\nStillstand nach Sammler-Rhythmus (täglich 3 Tage, nur wöchentli
   const nachDrei = stillstandMessen([v[1]!], tag('2026-11-21', 1, { fsk: 50, studio: 50 }), reg)
   pruefe('nach 3 Tagen: täglicher Sammler (studio) steht, wöchentlicher (fsk) noch nicht', nachDrei?.stehen.join() === 'studio 50→50 (auto:anilist)', nachDrei)
   const nachAcht = stillstandMessen(v, tag('2026-11-21', 1, { fsk: 50, studio: 50 }), reg)
-  pruefe('nach 8 Tagen (Bezug 13.11.): wöchentlicher Sammler (fsk) steht ebenfalls', nachAcht?.stehen.some((t) => t.startsWith('fsk 50→50')), nachAcht)
+  pruefe('nach 8 Tagen (Bezug 13.11.): wöchentlicher Sammler (fsk) steht ebenfalls', !!nachAcht?.stehen.some((t) => t.startsWith('fsk 50→50')), nachAcht)
 }
 
 console.log('\nStillstand der Hand-Arten (gebaute Fälle, Abstand 7 Tage):')
@@ -111,7 +111,7 @@ console.log('\nStillstand am echten Verlauf (13.–21.11.2026):')
   pruefe('19.11. gestiegen: nur sprecher (folgentitel wöchentlich)', namen(t19?.steigen) === 'sprecher', namen(t19?.steigen))
   pruefe('19.11. echter Abbau (termin-fehlt-laufend 3→2, weg-ohne-adresse 4→3) bleibt still', !/termin-fehlt|weg-ohne/.test(JSON.stringify(t19)), t19)
   const t21 = amTag('2026-11-21')
-  pruefe('21.11. weg-ohne-adresse 3→6 gestiegen, fsk (wöchentlich) noch nicht gemeldet', !t21?.stehen.some((t) => t.startsWith('fsk')) && !!t21.steigen.includes('weg-ohne-adresse 3→6 (auto:anbieterkalender)'), t21)
+  pruefe('21.11. weg-ohne-adresse 3→6 gestiegen, fsk (wöchentlich) noch nicht gemeldet', !t21?.stehen.some((t) => t.startsWith('fsk')) && !!t21?.steigen.includes('weg-ohne-adresse 3→6 (auto:anbieterkalender)'), t21)
   pruefe('21.11. gelöste Arten (cover, folgenzahl, herkunft-fremder-titel 0→0) still', !/cover|folgenzahl |herkunft/.test(JSON.stringify(t21)), t21)
 }
 

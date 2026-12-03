@@ -7,7 +7,7 @@
  *   Zuweisung im Callback entfernt  `cb(() => { s = 1 })` → `void 0`
  *   Parameter am Aufrufort entfernt `f(a, b)` → `f(b)` und `f(a)`
  *   Argument → Nachbar gleichen Typs  `f(e.am, heute)` → `f(heute, heute)` / `f(e.am, e.am)` (Typ grob: Literalart, sonst „wert“; Spread nie)
- *   throw e → if (false)         `throw e;` → `{ if (false) throw e; }`
+ *   throw e → if (false)          `throw e;` → `{ if (false) throw e; }`
  *   Anweisung → if (false)        `x = 1;` / `return x` in einem Block → `{ if (false) x = 1; }` (Prüfer 4109 A5: der Text bleibt stehen, ein Regex-Test trifft ihn weiter)
  */
 import ts from 'typescript'

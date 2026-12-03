@@ -1,15 +1,18 @@
 # Wurzel — anime-kalender-de
 
-Immer geladen, auch in jedem Subagenten. Hier steht nur der Kern; den Volltext jeder Regel liest du im Blatt, sobald die Klammer seiner „Blätter:“-Zeile zutrifft. Projektziel und Wissensdateien: `CLAUDE.md`. Bauen und Prüfen: Rollenkerne `.claude/agents/bauer.md` und `.claude/agents/pruefer.md` mit eigenen Blättern. Neue Regeln ins Blatt, hier höchstens ein Kurzpunkt (≤ 4000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
+Immer geladen, auch in Subagenten. Hier steht der Kern; den Volltext liest du im Blatt, sobald die Klammer seiner „Blätter:“-Zeile zutrifft. Projektziel und Wissen: `CLAUDE.md`. Rollenkerne `.claude/agents/bauer.md` und `.claude/agents/pruefer.md` haben eigene Blätter. Neue Regeln ins Blatt, hier höchstens ein Kurzpunkt (≤ 4000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
 
 ## Kern, gilt immer
 
-1. Deutsch, kurz: Ergebnis und offene Frage. Nichts behaupten ohne Beleg aus dieser Sitzung; Unsicheres kennzeichnen.
-2. Kein Termin ohne `sources`, nichts erfinden (Uhrzeit, Folge, Datum).
-3. Kein PowerShell, keine Server ohne Zustimmung, keine sichtbaren Fenster.
-4. Hauptordner nur lesen; gebaut wird im Worktree; Umbau und Verhalten nie im selben Commit.
+1. Deutsch, kurz: Ergebnis und offene Frage; kein Footer, keine Berichte im Chat, Daniels Stand in `stand.md`. Nichts behaupten ohne Beleg aus dieser Sitzung; Unsicheres kennzeichnen.
+2. Kein Termin ohne `sources`; keine erfundenen Uhrzeiten (Ausnahmen nur als `timeEstimated`) oder Folgenzahlen. Datenkorrektur ins Repo, nie nach `data/cache/`.
+3. Kein PowerShell; keine Server ohne Zustimmung; Agenten und Tests öffnen nie ein sichtbares Fenster, die Hauptsitzung sagt Fenster vorher an.
+4. Im Hauptordner nur lesendes Git und `git pull --ff-only`; Code entsteht im Worktree; Umbau und Verhaltensänderung nie im selben Commit.
 5. Fragen blockieren nie: kein `AskUserQuestion`, Fragen an Daniel als `F<n>` in `stand.md`.
 6. Korrektur gefunden: die Regel schärfen, die den Fehler zugelassen hat, im selben Zug.
+7. Jeder Prompt: die erste sichtbare Zeile ordnet ihn ein, vor jedem Werkzeugaufruf. Wartet Daniel auf eine Antwort, hat sie Vorrang; „Diskussion:“ heißt nur besprechen.
+8. Vorher fragen nur bei Geld, Außenwirkung, schwer Umkehrbarem, Serverstart, Umkehr einer Entscheidung, Rechtsgrauzone.
+9. Kein Force-Push auf main, kein `--no-verify`. Secrets, die Daniel teilt, sofort nach `my_secrets.md`. DSGVO-Pflichten nie entfernen.
 
 ## Blätter je Kategorie
 
@@ -28,7 +31,7 @@ Werkzeuge — bevor du „geht nicht“ sagst oder ein Werkzeug, einen Zugang, e
 Blatt: W wissen-und-werkzeuge (Erkenntnis festhalten, Werkzeug, Zugang, fremder Dienst, Secret).
 
 Betrieb — Shell, Fenster, Server, Workflow, Lauf, D1:
-Blätter: R system-und-sicherheit (Shell, Server, Preview, Fenster, Ton), R daten-laeufe-architektur (Sammler, Zug, Lauf, Meldungskopie, roter Lauf, Bauweise).
+Blätter: R system-und-sicherheit (Shell, Server, Preview, Fenster, Ton), R daten-laeufe-architektur (Sammler, Zug, Lauf, Meldungskopie, roter Lauf, Bauweise, Newsletter, DSGVO).
 
 Daten — Termine, Folgen, Belege, Bau:
 Blatt: N grundsaetze (vor jeder Änderung an Daten, Terminen, Belegen oder Prüfungen des Datensatzes).

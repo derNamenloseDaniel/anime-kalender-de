@@ -195,7 +195,7 @@ function echtesPaar() {
   return Number(m[1])
 }
 
-const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer']
+const PRUEFER = ['--vorher', 'tools/wissensbaum/pruefer-vorher.txt', '--kern', '.claude/agents/pruefer.md', '--baum', '.claude/baum/pruefen/pruefer', '--ausnahmen', 'tools/wissensbaum/pruefer-ausnahmen.json']
 
 /** Prüfer-Paar (S3) in einer Wegwerf-Wurzel: grün mit festen Zahlen, dazu drei Mutanten rot. */
 function prueferPaar() {
@@ -211,7 +211,7 @@ function prueferPaar() {
   }
   const gruen = fahre()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 356\/356 \(0 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 17\/17 verwiesen; Kern \d+ Zeichen$/m)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 355\/356 \(1 Ausnahmen, 86 kurz\), K 61\/61, Lehre 8\/8, Pfade 34\/34; Blätter 17\/17 verwiesen; Kern \d+ Zeichen$/m)
   const urteil = fahre((w) => rmSync(join(w, '.claude/baum/pruefen/pruefer/urteil.md')))
   assert.equal(urteil.status, 1, 'Blatt urteil gelöscht')
   assert.match(urteil.stdout, /^Verweis ohne Blatt: \.claude\/baum\/pruefen\/pruefer\/urteil\.md$/m)

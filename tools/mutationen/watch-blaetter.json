@@ -1,0 +1,1877 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:34 Argumente getauscht path.join",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(CLAUDE_DIR, 'baum')",
+        "ersetze": "path.join('baum', CLAUDE_DIR)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:34 Parameter am Aufrufort entfernt path.join (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(CLAUDE_DIR, 'baum')",
+        "ersetze": "path.join('baum')",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:34 Parameter am Aufrufort entfernt path.join (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(CLAUDE_DIR, 'baum')",
+        "ersetze": "path.join(CLAUDE_DIR)",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Argumente getauscht listMarkdown",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "listMarkdown(BAUM_DIR, true)",
+        "ersetze": "listMarkdown(true, BAUM_DIR)",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Parameter am Aufrufort entfernt listMarkdown (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "listMarkdown(BAUM_DIR, true)",
+        "ersetze": "listMarkdown(true)",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Parameter am Aufrufort entfernt listMarkdown (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "listMarkdown(BAUM_DIR, true)",
+        "ersetze": "listMarkdown(BAUM_DIR)",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "push(p, 'blatt');",
+        "ersetze": "void 0;",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Argumente getauscht push",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "push(p, 'blatt')",
+        "ersetze": "push('blatt', p)",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Parameter am Aufrufort entfernt push (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "push(p, 'blatt')",
+        "ersetze": "push('blatt')",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:87 Parameter am Aufrufort entfernt push (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "push(p, 'blatt')",
+        "ersetze": "push(p)",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:119 && → ||",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind !== 'regel' && f.kind !== 'blatt'",
+        "ersetze": "f.kind !== 'regel' || f.kind !== 'blatt'",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:119 !== → ===",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind !== 'regel'",
+        "ersetze": "f.kind === 'regel'",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:119 !== → ===",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind !== 'blatt'",
+        "ersetze": "f.kind === 'blatt'",
+        "zeile": 119
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:187 Zahl 20 → 0",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "20",
+        "ersetze": "0",
+        "zeile": 187
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:188 Zahl 0.8 → 0",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0.8",
+        "ersetze": "0",
+        "zeile": 188
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "alt = fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8');",
+        "ersetze": "{ if (false) alt = fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8'); }",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Argumente getauscht fs.readFileSync",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8')",
+        "ersetze": "fs.readFileSync('utf8', path.join(TEXT_DIR, `${alterHash}.txt`))",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Parameter am Aufrufort entfernt fs.readFileSync (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8')",
+        "ersetze": "fs.readFileSync('utf8')",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Parameter am Aufrufort entfernt fs.readFileSync (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`), 'utf8')",
+        "ersetze": "fs.readFileSync(path.join(TEXT_DIR, `${alterHash}.txt`))",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Argumente getauscht path.join",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(TEXT_DIR, `${alterHash}.txt`)",
+        "ersetze": "path.join(`${alterHash}.txt`, TEXT_DIR)",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Parameter am Aufrufort entfernt path.join (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(TEXT_DIR, `${alterHash}.txt`)",
+        "ersetze": "path.join(`${alterHash}.txt`)",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Parameter am Aufrufort entfernt path.join (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "path.join(TEXT_DIR, `${alterHash}.txt`)",
+        "ersetze": "path.join(TEXT_DIR)",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:196 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "return null;",
+        "ersetze": "{ if (false) return null; }",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "new Set(alt.split('\\n').map((z) => z.trim()).filter((z) => z.length >= VERSCHOBEN_ZEILE))",
+        "ersetze": "new Set()",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 Parameter am Aufrufort entfernt alt.split('\\n').map((z) => z.trim()).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "alt.split('\\n').map((z) => z.trim()).filter((z) => z.length >= VERSCHOBEN_ZEILE)",
+        "ersetze": "alt.split('\\n').map((z) => z.trim()).filter()",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 Parameter am Aufrufort entfernt alt.split('\\n').map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "alt.split('\\n').map((z) => z.trim())",
+        "ersetze": "alt.split('\\n').map()",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 Parameter am Aufrufort entfernt alt.split (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "alt.split('\\n')",
+        "ersetze": "alt.split()",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 >= → >",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "z.length >= VERSCHOBEN_ZEILE",
+        "ersetze": "z.length > VERSCHOBEN_ZEILE",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:197 >= → <",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "z.length >= VERSCHOBEN_ZEILE",
+        "ersetze": "z.length < VERSCHOBEN_ZEILE",
+        "zeile": 197
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:198 Parameter am Aufrufort entfernt files\n    .filter((f) => f.kind === 'regel' || f.kind === 'blatt')\n    .map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "files\n    .filter((f) => f.kind === 'regel' || f.kind === 'blatt')\n    .map((f) => ({ name: `.claude/${label(f)}`, zeilen: new Set(f.content.split('\\n').map((z) => z.trim())) }))",
+        "ersetze": "files\n    .filter((f) => f.kind === 'regel' || f.kind === 'blatt')\n    .map()",
+        "zeile": 198
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:198 Parameter am Aufrufort entfernt files\n    .filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "files\n    .filter((f) => f.kind === 'regel' || f.kind === 'blatt')",
+        "ersetze": "files\n    .filter()",
+        "zeile": 198
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:199 || → &&",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'regel' || f.kind === 'blatt'",
+        "ersetze": "f.kind === 'regel' && f.kind === 'blatt'",
+        "zeile": 199
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:199 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'regel'",
+        "ersetze": "f.kind !== 'regel'",
+        "zeile": 199
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:199 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'blatt'",
+        "ersetze": "f.kind !== 'blatt'",
+        "zeile": 199
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "name: `.claude/${label(f)}`",
+        "ersetze": "...{}",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Parameter am Aufrufort entfernt label (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "label(f)",
+        "ersetze": "label()",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Objekt-Eigenschaft entfernt zeilen",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "zeilen: new Set(f.content.split('\\n').map((z) => z.trim()))",
+        "ersetze": "...{}",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "new Set(f.content.split('\\n').map((z) => z.trim()))",
+        "ersetze": "new Set()",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Parameter am Aufrufort entfernt f.content.split('\\n').map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.content.split('\\n').map((z) => z.trim())",
+        "ersetze": "f.content.split('\\n').map()",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:200 Parameter am Aufrufort entfernt f.content.split (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.content.split('\\n')",
+        "ersetze": "f.content.split()",
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:202 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 202
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:204 Parameter am Aufrufort entfernt texte.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "texte.filter((t) => t.zeilen.has(z))",
+        "ersetze": "texte.filter()",
+        "zeile": 204
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:204 Parameter am Aufrufort entfernt t.zeilen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "t.zeilen.has(z)",
+        "ersetze": "t.zeilen.has()",
+        "zeile": 204
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:206 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "ziele.add(t.name);",
+        "ersetze": "void 0;",
+        "zeile": 206
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:206 Parameter am Aufrufort entfernt ziele.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "ziele.add(t.name)",
+        "ersetze": "ziele.add()",
+        "zeile": 206
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:208 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "return lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL ? [...ziele].sort() : [];",
+        "ersetze": "{ if (false) return lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL ? [...ziele].sort() : []; }",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:208 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL ? [...ziele].sort() : []",
+        "ersetze": "lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL ? [] : [...ziele].sort()",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:208 && → ||",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "lang.length && gefunden >= lang.length * VERSCHOBEN_ANTEIL",
+        "ersetze": "lang.length || gefunden >= lang.length * VERSCHOBEN_ANTEIL",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:208 >= → >",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "gefunden >= lang.length * VERSCHOBEN_ANTEIL",
+        "ersetze": "gefunden > lang.length * VERSCHOBEN_ANTEIL",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:208 >= → <",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "gefunden >= lang.length * VERSCHOBEN_ANTEIL",
+        "ersetze": "gefunden < lang.length * VERSCHOBEN_ANTEIL",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:219 || → &&",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "teile[0] === 'rules' || teile[0] === 'baum'",
+        "ersetze": "teile[0] === 'rules' && teile[0] === 'baum'",
+        "zeile": 219
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:219 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "teile[0] === 'rules'",
+        "ersetze": "teile[0] !== 'rules'",
+        "zeile": 219
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:219 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 219,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:219 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "teile[0] === 'baum'",
+        "ersetze": "teile[0] !== 'baum'",
+        "zeile": 219
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:219 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 219,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "einzeln.push({ name: teile.join('/'), ziele: regelOderBlatt ? verschobenNach(previousMap[p], files) : [] });",
+        "ersetze": "void 0;",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Parameter am Aufrufort entfernt einzeln.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "einzeln.push({ name: teile.join('/'), ziele: regelOderBlatt ? verschobenNach(previousMap[p], files) : [] })",
+        "ersetze": "einzeln.push()",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "name: teile.join('/')",
+        "ersetze": "...{}",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Parameter am Aufrufort entfernt teile.join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "teile.join('/')",
+        "ersetze": "teile.join()",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Objekt-Eigenschaft entfernt ziele",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "ziele: regelOderBlatt ? verschobenNach(previousMap[p], files) : []",
+        "ersetze": "...{}",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "regelOderBlatt ? verschobenNach(previousMap[p], files) : []",
+        "ersetze": "regelOderBlatt ? [] : verschobenNach(previousMap[p], files)",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Argumente getauscht verschobenNach",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "verschobenNach(previousMap[p], files)",
+        "ersetze": "verschobenNach(files, previousMap[p])",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Parameter am Aufrufort entfernt verschobenNach (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "verschobenNach(previousMap[p], files)",
+        "ersetze": "verschobenNach(files)",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:220 Parameter am Aufrufort entfernt verschobenNach (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "verschobenNach(previousMap[p], files)",
+        "ersetze": "verschobenNach(previousMap[p])",
+        "zeile": 220
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 Parameter am Aufrufort entfernt [...proSkill].map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "[...proSkill].map(([n, z]) => ({ name: `Skill ${n} (${z} ${z === 1 ? 'Datei' : 'Dateien'})`, ziele: [] }))",
+        "ersetze": "[...proSkill].map()",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "name: `Skill ${n} (${z} ${z === 1 ? 'Datei' : 'Dateien'})`",
+        "ersetze": "...{}",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "z === 1 ? 'Datei' : 'Dateien'",
+        "ersetze": "z === 1 ? 'Dateien' : 'Datei'",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "z === 1",
+        "ersetze": "z !== 1",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:223 Objekt-Eigenschaft entfernt ziele",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "ziele: []",
+        "ersetze": "...{}",
+        "zeile": 223
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:229 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "e.ziele === null",
+        "ersetze": "e.ziele !== null",
+        "zeile": 229
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:230 Parameter am Aufrufort entfernt e.ziele.join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "e.ziele.join(', ')",
+        "ersetze": "e.ziele.join()",
+        "zeile": 230
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:231 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "return `[Regeländerung] Entfernt: ${e.name} — gilt nicht mehr.`;",
+        "ersetze": "{ if (false) return `[Regeländerung] Entfernt: ${e.name} — gilt nicht mehr.`; }",
+        "zeile": 231
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:236 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "e.ziele === null",
+        "ersetze": "e.ziele !== null",
+        "zeile": 236
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:237 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "return e.ziele.length ? `${e.name} (verschoben nach ${e.ziele.join(', ')})` : `${e.name} (entfernt)`;",
+        "ersetze": "{ if (false) return e.ziele.length ? `${e.name} (verschoben nach ${e.ziele.join(', ')})` : `${e.name} (entfernt)`; }",
+        "zeile": 237
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:237 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "e.ziele.length ? `${e.name} (verschoben nach ${e.ziele.join(', ')})` : `${e.name} (entfernt)`",
+        "ersetze": "e.ziele.length ? `${e.name} (entfernt)` : `${e.name} (verschoben nach ${e.ziele.join(', ')})`",
+        "zeile": 237
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:237 Parameter am Aufrufort entfernt e.ziele.join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "e.ziele.join(', ')",
+        "ersetze": "e.ziele.join()",
+        "zeile": 237
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:243 Parameter am Aufrufort entfernt added.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "added.filter((f) => f.kind === 'blatt')",
+        "ersetze": "added.filter()",
+        "zeile": 243
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:243 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'blatt'",
+        "ersetze": "f.kind !== 'blatt'",
+        "zeile": 243
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:244 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(`[Regeländerung] ${neu} ${neu === 1 ? 'neues Blatt' : 'neue Blätter'} unter .claude/baum/ — lesen, sobald die Klammer in der Wurzel zutrifft.`);",
+        "ersetze": "void 0;",
+        "zeile": 244
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:244 Parameter am Aufrufort entfernt out.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(`[Regeländerung] ${neu} ${neu === 1 ? 'neues Blatt' : 'neue Blätter'} unter .claude/baum/ — lesen, sobald die Klammer in der Wurzel zutrifft.`)",
+        "ersetze": "out.push()",
+        "zeile": 244
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:244 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "neu === 1 ? 'neues Blatt' : 'neue Blätter'",
+        "ersetze": "neu === 1 ? 'neue Blätter' : 'neues Blatt'",
+        "zeile": 244
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:244 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "neu === 1",
+        "ersetze": "neu !== 1",
+        "zeile": 244
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:244 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 244
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:245 Parameter am Aufrufort entfernt changed.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "changed.filter((g) => g.kind === 'blatt')",
+        "ersetze": "changed.filter()",
+        "zeile": 245
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:245 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "g.kind === 'blatt'",
+        "ersetze": "g.kind !== 'blatt'",
+        "zeile": 245
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:246 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(`[Regeländerung] Blatt .claude/${label(f)} wurde geändert. Hast du es in dieser Sitzung gelesen, lies es vor der nächsten Nutzung neu.`);",
+        "ersetze": "void 0;",
+        "zeile": 246
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:246 Parameter am Aufrufort entfernt out.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(`[Regeländerung] Blatt .claude/${label(f)} wurde geändert. Hast du es in dieser Sitzung gelesen, lies es vor der nächsten Nutzung neu.`)",
+        "ersetze": "out.push()",
+        "zeile": 246
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:246 Parameter am Aufrufort entfernt label (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "label(f)",
+        "ersetze": "label()",
+        "zeile": 246
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:248 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "return out;",
+        "ersetze": "{ if (false) return out; }",
+        "zeile": 248
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Objekt-Eigenschaft entfernt regel",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "regel: 0",
+        "ersetze": "...{}",
+        "zeile": 270
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 270,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Objekt-Eigenschaft entfernt blatt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blatt: 0",
+        "ersetze": "...{}",
+        "zeile": 270
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 270,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Objekt-Eigenschaft entfernt skill",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "skill: 0",
+        "ersetze": "...{}",
+        "zeile": 270
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 270,
+        "nr": 3
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Objekt-Eigenschaft entfernt command",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "command: 0",
+        "ersetze": "...{}",
+        "zeile": 270
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:270 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 270,
+        "nr": 4
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:293 Parameter am Aufrufort entfernt added.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "added.filter((g) => g.kind !== 'blatt')",
+        "ersetze": "added.filter()",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:293 !== → ===",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "g.kind !== 'blatt'",
+        "ersetze": "g.kind === 'blatt'",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:293 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(`${label(f)} (neu)`);",
+        "ersetze": "void 0;",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:293 Parameter am Aufrufort entfernt parts.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(`${label(f)} (neu)`)",
+        "ersetze": "parts.push()",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:293 Parameter am Aufrufort entfernt label (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "label(f)",
+        "ersetze": "label()",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:294 Parameter am Aufrufort entfernt added.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "added.filter((g) => g.kind !== 'blatt')",
+        "ersetze": "added.filter()",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:294 !== → ===",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "g.kind !== 'blatt'",
+        "ersetze": "g.kind === 'blatt'",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:295 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(`${blattNeu} ${blattNeu === 1 ? 'neues Blatt' : 'neue Blätter'}`);",
+        "ersetze": "void 0;",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:295 Parameter am Aufrufort entfernt parts.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(`${blattNeu} ${blattNeu === 1 ? 'neues Blatt' : 'neue Blätter'}`)",
+        "ersetze": "parts.push()",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:295 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blattNeu === 1 ? 'neues Blatt' : 'neue Blätter'",
+        "ersetze": "blattNeu === 1 ? 'neue Blätter' : 'neues Blatt'",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:295 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blattNeu === 1",
+        "ersetze": "blattNeu !== 1",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:295 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Argumente getauscht entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(prev.files, removed, files)",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Parameter am Aufrufort entfernt entfernt (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(prev.files, files)",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Parameter am Aufrufort entfernt entfernt (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(removed, files)",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Parameter am Aufrufort entfernt entfernt (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(removed, prev.files)",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(entferntKurz(e));",
+        "ersetze": "void 0;",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Parameter am Aufrufort entfernt parts.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "parts.push(entferntKurz(e))",
+        "ersetze": "parts.push()",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:296 Parameter am Aufrufort entfernt entferntKurz (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entferntKurz(e)",
+        "ersetze": "entferntKurz()",
+        "zeile": 296
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:336 Parameter am Aufrufort entfernt [...changed, ...added].filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "[...changed, ...added].filter((f) => f.kind === 'skill' || f.kind === 'command')",
+        "ersetze": "[...changed, ...added].filter()",
+        "zeile": 336
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:336 || → &&",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'skill' || f.kind === 'command'",
+        "ersetze": "f.kind === 'skill' && f.kind === 'command'",
+        "zeile": 336
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:336 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'skill'",
+        "ersetze": "f.kind !== 'skill'",
+        "zeile": 336
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:336 === → !==",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "f.kind === 'command'",
+        "ersetze": "f.kind !== 'command'",
+        "zeile": 336
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:358 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(...blattMeldungen(changed, added));",
+        "ersetze": "void 0;",
+        "zeile": 358
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:358 Parameter am Aufrufort entfernt out.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(...blattMeldungen(changed, added))",
+        "ersetze": "out.push()",
+        "zeile": 358
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:358 Argumente getauscht blattMeldungen",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blattMeldungen(changed, added)",
+        "ersetze": "blattMeldungen(added, changed)",
+        "zeile": 358
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:358 Parameter am Aufrufort entfernt blattMeldungen (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blattMeldungen(changed, added)",
+        "ersetze": "blattMeldungen(added)",
+        "zeile": 358
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:358 Parameter am Aufrufort entfernt blattMeldungen (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "blattMeldungen(changed, added)",
+        "ersetze": "blattMeldungen(changed)",
+        "zeile": 358
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Argumente getauscht entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(prev.files, removed, files)",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Parameter am Aufrufort entfernt entfernt (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(prev.files, files)",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Parameter am Aufrufort entfernt entfernt (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(removed, files)",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Parameter am Aufrufort entfernt entfernt (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entfernt(removed, prev.files, files)",
+        "ersetze": "entfernt(removed, prev.files)",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(entferntMeldung(e));",
+        "ersetze": "void 0;",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Parameter am Aufrufort entfernt out.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "out.push(entferntMeldung(e))",
+        "ersetze": "out.push()",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  },
+  {
+    "name": ".claude/hooks/watch.js:359 Parameter am Aufrufort entfernt entferntMeldung (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": ".claude/hooks/watch.js",
+        "suche": "entferntMeldung(e)",
+        "ersetze": "entferntMeldung()",
+        "zeile": 359
+      }
+    ],
+    "tests": [
+      "node .claude/hooks/watch-test.mjs"
+    ]
+  }
+]

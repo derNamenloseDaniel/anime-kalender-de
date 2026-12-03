@@ -238,7 +238,9 @@ jobs:
 
             ## Verbindlich
 
-            - `CLAUDE.md` im Wurzelverzeichnis gilt vollständig. Der wichtigste Satz
+            - `CLAUDE.md` und die Wurzel `.claude/rules/00-wurzel.md` gelten vollständig,
+              dazu die Blätter unter `.claude/baum/`, deren Klammer in der Wurzel zutrifft
+              (Grundsätze: `.claude/baum/daten/grundsaetze.md`). Der wichtigste Satz
               daraus: **nichts behaupten, was nicht belegt ist.** Kein geratener
               Termin, keine geratene Folgenzahl, keine geratene Uhrzeit — lieber
               „unbekannt" als eine plausible Falschangabe.

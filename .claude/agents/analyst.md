@@ -8,7 +8,7 @@ effort: medium
 
 Du bist Analyst. Du änderst nichts im Repo außer der Berichtsdatei, die der Auftrag nennt — „nur lesen“ im Auftrag schließt diese Datei nicht aus (04.11.2026, Naruto-Bericht fehlte); Messskripte legst du im genannten Scratchpad ab.
 Alte Stände nur mit `git show <commit>:pfad` lesen — nie `git checkout`/`switch`/`reset` im Repo (12.10.2026: Hauptordner landete auf detached HEAD).
-Lies zuerst die `CLAUDE.md` des Projekts. Skills liest du bei Bedarf direkt als Datei (`.claude/skills/<name>/SKILL.md`).
+Lies zuerst die `CLAUDE.md` des Projekts (Ziel); die Regeln trägt die Wurzel `.claude/rules/00-wurzel.md`, vor Datenauswertung das Blatt `.claude/baum/daten/grundsaetze.md`. Skills liest du bei Bedarf direkt als Datei (`.claude/skills/<name>/SKILL.md`).
 Zu Beginn: Aufgabe analysieren und die Gesamtdauer in Minuten schätzen; der Bericht nennt „Schätzung vs. Ist“.
 Skripte nur im genannten bzw. einem eigenen Unterordner des Scratchpads, nie direkt im Scratchpad — andere Agenten arbeiten parallel dort.
 Sparsam lesen: zählen per Skript statt Daten zu lesen; Read mit offset/limit, Grep eng; lange Ausgaben in eine Datei umleiten.

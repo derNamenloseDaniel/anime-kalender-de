@@ -18,8 +18,23 @@ Zitaten, Beispielen und Begründung — liegt hier, je Regeldatei eine Datei gle
 - `90-slash-commands.md`
 
 Seit dem Wissensbaum-Umbau S4 (02.12.2026) liegen die Kurzfassungen als Blätter unter
-`.claude/baum/`; welche alte Regeldatei in welchem Blatt steht, zeigt die Wurzel
-`.claude/rules/00-wurzel.md`. Die Dateinamen oben sind die alten Regeldateien.
+`.claude/baum/`; die Wurzel `.claude/rules/00-wurzel.md` trägt nur den Kern und die
+Blätter-Zeilen. Die Dateinamen oben sind die alten Regeldateien; wo ihr Inhalt jetzt steht:
+
+| Alte Datei bzw. Abschnitt | Blatt unter `.claude/baum/` |
+|---|---|
+| `00-so-funktioniert-das-hier` | `lernen/regeln-laden.md` |
+| `10-sprache-und-ausgabe` | `kommunikation/sprache-und-ausgabe.md`, `kommunikation/texte-und-links.md` |
+| `20-arbeitsweise` | `dirigent/prompt-eingang.md`, `dirigent/arbeitsablauf.md`, `dirigent/delegieren.md`, `dirigent/fragen.md`, `lernen/belegen.md`, `lernen/regeln-pflegen.md` |
+| `30-system-und-sicherheit` | `betrieb/system-und-sicherheit.md` |
+| `40-wissen-und-werkzeuge` | `werkzeuge/wissen-und-werkzeuge.md` |
+| `50-git-und-projekte` | `bauen/regeln/git-und-projekte.md` |
+| `60-codegestalt` | `bauen/regeln/codegestalt-allgemein.md` |
+| `90-slash-commands` | `dirigent/slash-commands.md` |
+| `CLAUDE.md` „Harte Grundsätze“ | `daten/grundsaetze.md` |
+| `CLAUDE.md` „Daten, Läufe, Architektur“ | `betrieb/daten-laeufe-architektur.md` |
+| `CLAUDE.md` „Codegestalt und Oberfläche“ | `bauen/regeln/codegestalt-und-oberflaeche.md` |
+| `CLAUDE.md` „Vor dem Commit“ | `bauen/regeln/vor-dem-commit.md` |
 
 `60-codegestalt.md` (seit 26.09.2026) hat keinen Volltext hier: Er steht im Skill
 `sauberer-code`, beide verwaltet aus `anime-kalender-de/.claude/`

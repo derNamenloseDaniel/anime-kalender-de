@@ -1,0 +1,6 @@
+[
+  {
+    "satz": "Lies zuerst die `CLAUDE.md` des Projekts (Umfanggrenzen, Belegpflicht, Umbau und Verhaltensänderung getrennt, nichts nach `data/cache/`).",
+    "grund": "A4 (Prüfer Runde 1, PR 5741): seit S4 stehen Umfanggrenzen, Umbau/Verhalten und data/cache nicht mehr in CLAUDE.md, sondern in den Blättern codegestalt-und-oberflaeche.md und grundsaetze.md; der Satz nennt jetzt diese Blätter."
+  }
+]

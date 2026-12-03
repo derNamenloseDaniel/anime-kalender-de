@@ -166,7 +166,7 @@ function main() {
         '\n\nNeues nicht in eine übergroße Funktion oder Datei schreiben, sondern als eigene Funktion' +
         '\n(eigenes Modul) herauslösen. Die größten Stellen: node tools/umfang-pruefen.mjs --liste' +
         '\nKetten: jede Anweisung, jedes Typ-Feld, jeder Objekt-Eintrag in eine eigene Zeile (Fundstellen: --ketten).' +
-        '\nDie Grenzen werden nicht angehoben — siehe CLAUDE.md, „Codegestalt".' +
+        '\nDie Grenzen werden nicht angehoben — siehe .claude/baum/bauen/regeln/codegestalt-und-oberflaeche.md.' +
         (basis ? `\nAuf einem Zweig gilt der Stand der Basis (${basis.slice(0, 9)}, origin/main) als Grenze: nicht wachsen, auch nicht in der Luft unter der festen Zahl.` : ''),
     )
     process.exit(1)

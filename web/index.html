@@ -131,6 +131,10 @@
       #ak-geruest .k { height: 3.5rem; margin: 0 -1rem 1.5rem; border-radius: 0; border-bottom: 1px solid rgba(128, 128, 128, 0.25) }
       #ak-geruest .r { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 0.75rem; max-width: 640px }
       #ak-geruest .r i { aspect-ratio: 2 / 3 }
+      /* Meldung, wenn das Skript-Bündel auch nach einem Neuladen nicht kommt (Skript unten). */
+      #ak-fehler { position: absolute; inset: 0; display: grid; place-content: center; gap: 1rem; padding: 1rem; text-align: center; background: inherit; color: #222; font: 1rem system-ui, sans-serif }
+      html.dark #ak-fehler { color: #e8e8e8 }
+      #ak-fehler button { font: inherit; padding: 0.6rem 1.2rem; border: 0; border-radius: 0.5rem; background: #ff5a36; color: #111 }
       /* Wer keine Bewegung will, bekommt einen ruhenden Punkt statt keiner Auskunft. */
       @media (prefers-reduced-motion: reduce) {
         #ak-ladeschirm span { animation: none; opacity: 0.6 }
@@ -147,6 +151,61 @@
           document.documentElement.classList.add('ak-geruest')
         }
       } catch (e) {}
+    </script>
+    <script>
+      // Kommt das Skript-Bündel nicht an (Deploy-Lücke 03.12.2026: 404 mit „immutable“), bliebe das Gerüst für immer.
+      // Erster Fehlschlag: Service Worker und Asset-Cache verwerfen, die Datei frisch holen, einmal neu laden (Riegel in
+      // sessionStorage, main.tsx löscht ihn beim Start). Zweiter: Meldung mit Knopf. Der Zeitwächter ist nur der Rückfall
+      // für hängende Abrufe ohne Fehlerereignis und deshalb großzügig.
+      ;(function () {
+        var K = 'ak-ladefehler', h = document.documentElement, urls = [], aus
+        function fehl() {
+          if (aus || !h.classList.contains('ak-laedt')) return
+          aus = 1
+          var neu
+          try {
+            neu = !sessionStorage.getItem(K)
+            if (neu) sessionStorage.setItem(K, '1')
+          } catch (e) {}
+          neu ? heilen() : melden()
+        }
+        function heilen() {
+          try {
+            var c = window.caches, s = navigator.serviceWorker
+            Promise.race([
+              Promise.allSettled([
+                s && s.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister() })) }),
+                c && c.keys().then(function (k) { return Promise.all(k.filter(function (n) { return /^shell-/.test(n) }).map(function (n) { return c.delete(n) })) }),
+                Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }) }))
+              ]),
+              new Promise(function (r) { setTimeout(r, 4000) })
+            ]).then(function () { location.reload() })
+          } catch (e) { location.reload() }
+        }
+        function melden() {
+          var b = document.getElementById('ak-ladeschirm'), d = document.createElement('div'), t = document.createElement('button')
+          if (!b) return
+          d.id = 'ak-fehler'
+          d.setAttribute('role', 'alert')
+          d.textContent = 'Die Seite konnte nicht geladen werden.'
+          t.textContent = 'Neu laden'
+          t.onclick = function () { location.reload() }
+          d.appendChild(t)
+          b.appendChild(d)
+          t.focus()
+        }
+        addEventListener('error', function (e) {
+          var el = e.target, u = el && (el.src || el.href)
+          if (!el || !el.tagName || !/^(SCRIPT|LINK)$/.test(el.tagName) || !u || u.indexOf('/assets/') < 0) return
+          urls.push(u)
+          fehl()
+        }, true)
+        setTimeout(function () {
+          var m = document.querySelector('script[type=module][src*="/assets/"]')
+          if (m) urls.push(m.src)
+          fehl()
+        }, 20000)
+      })()
     </script>
   </head>
   <body>

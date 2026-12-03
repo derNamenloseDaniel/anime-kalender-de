@@ -50,6 +50,11 @@ function ladeschirmEntfernen() {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       document.documentElement.classList.remove('ak-laedt')
+      try {
+        sessionStorage.removeItem('ak-ladefehler') // Start gelungen: der Riegel des Inline-Skripts in index.html fällt
+      } catch {
+        /* ohne Speicher gab es keinen Riegel */
+      }
       document.getElementById('ak-ladeschirm')?.remove()
     })
   })

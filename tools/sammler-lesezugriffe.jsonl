@@ -81,3 +81,9 @@
 {"datei":"pipeline/check-vorstand-katalog-leser.ts","liest":"data/luecken-titel.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
 {"datei":"pipeline/check-vorstand-verdrahtung.ts","liest":"data/sprecher-quellen.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
 {"datei":"pipeline/check-disc-haendler-weg.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/anisearch.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/anisearch-folgen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/tmdb-folgen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/rtlplus-folgen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/wikipedia-folgen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/anisearch-mal-verworfen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}

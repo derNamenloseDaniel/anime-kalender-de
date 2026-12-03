@@ -22,6 +22,7 @@ import { type WikiListen, sendungNeuZuordnen, einzelsendungenMelden, releasesAus
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
+import { type TmdbFolgenRoh, tmdbFolgenListen } from '../lib/tmdb-folgen-liste.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { loeseAdnTitelIds } from './adn-show-titel.ts'
 import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
@@ -128,22 +129,7 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
         zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5
         TV-Titeln — dann bleibt es beim Zählen (19.09.2026).
       */
-      ...Object.fromEntries(
-        Object.entries(
-          lies<Record<string, { tmdbId: number; folgen: { s: number; e: number; titel?: string }[] }>>('data/tmdb-folgen.json', {}),
-        ).map(([id, x]) => [
-          id,
-          {
-            seite: 'TMDB',
-            url: `https://www.themoviedb.org/tv/${x.tmdbId}`,
-            folgen: x.folgen
-              .filter((f) => f.s >= 1)
-              .sort((a, b) => a.s - b.s || a.e - b.e)
-              .map((f, i) => ({ nr: i + 1, dt: f.titel ?? '' }))
-              .filter((f) => f.dt && !/^(folge|episode) \d+$/i.test(f.dt)),
-          },
-        ]),
-      ),
+      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),
       /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */
       ...Object.fromEntries(
         Object.entries(

@@ -338,4 +338,11 @@ assert.equal(w.waechter(standMit, JETZT, () => true), '', 'ohne Ordnerliste: kei
   assert.deepEqual(jetztOrdnerDateien(join(ordner, 'fehlt')), [], 'fehlender Ordner')
   rmSync(ordner, { recursive: true, force: true })
 }
+// Warten auf einen lokalen Platz: Remote zuerst (03.12.2026)
+{
+  const LOKAL = (titel) => `Zeile wartet auf lokalen Platz: ${titel} — ohne „Lokal nötig: <Grund>“ sofort als Cloud-Routine starten (Remote zuerst, Daniel 13.11./03.12.2026)`
+  assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf freien lokalen Platz${KZ}`), JETZT), LOKAL('Bau X'), 'lokaler Platz wird gemeldet')
+  assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf freien lokalen Platz, Lokal nötig: Edge-Login${KZ}`), JETZT), '', 'mit „Lokal nötig:“ erlaubt')
+  assert.equal(w.waechter(stand(FRISCH, `- **Bau X** startet beim nächsten freien Platz${KZ}`), JETZT), '', 'freier Platz ohne „lokal“ erlaubt')
+}
 console.log('stand-waechter.test: ok (tote Datei-Links: tot/lebend, %20, Anker, Dubletten, http, Reihenfolge, echtes Dateisystem; Jetzt-Dateien: Kennung, Reihenfolge, Pflichtabschnitte je einmal, Archiv optional, ohne Link, Link-Ziel, Nicht-Listenzeile)')

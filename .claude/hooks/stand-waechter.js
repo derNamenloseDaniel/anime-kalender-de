@@ -227,6 +227,24 @@ function spaeterOhneBedingung(zeilen) {
   return ohne.length ? [`Später: ${aufzaehlung(ohne)} verlinkt eine Jetzt-Datei ohne gültiges {wartet: … → <Icon>} am Zeilenende — sonst holt sie nichts zurück (Syntax: Skill daniel-dateien-pflegen)`] : []
 }
 
+const LOKAL_WARTEN = /lokale[nr]?\s+Platz|freien\s+lokalen/i
+/** Handzeilen in „## In Arbeit“ und „## Als Nächstes“, die auf einen lokalen Platz warten, ohne „Lokal nötig: <Grund>“: Remote zuerst (Daniel 13.11./03.12.2026). */
+function lokalWarten(zeilen) {
+  const meldungen = []
+  for (const name of ['## In Arbeit', '## Als Nächstes']) {
+    const kopf = zeilen.findIndex((z) => z.startsWith(name))
+    if (kopf < 0) continue
+    let ende = zeilen.findIndex((z, i) => i > kopf && z.startsWith('## '))
+    if (ende < 0) ende = zeilen.length
+    for (const z of zeilen.slice(kopf + 1, ende)) {
+      if (z.startsWith('- ') && LOKAL_WARTEN.test(z) && !z.includes('Lokal nötig:')) {
+        meldungen.push(`Zeile wartet auf lokalen Platz: ${anfang(z)} — ohne „Lokal nötig: <Grund>“ sofort als Cloud-Routine starten (Remote zuerst, Daniel 13.11./03.12.2026)`)
+      }
+    }
+  }
+  return meldungen
+}
+
 /** Meldungstext oder '' (alles in Ordnung). `existiert` prüft Dateipfade (Standard fs.existsSync), `lies` liest Jetzt-Dateien, `aenderung` liefert deren Änderungszeit, `jetztNamen` die Dateinamen in `daniel-zum-abarbeiten/jetzt/`. */
 function waechter(text, jetzt, existiert = fs.existsSync, lies = liesDatei, aenderung = aenderungVon, jetztNamen = []) {
   const luecken = [...punkteOhneJetzt(text.split(/\r?\n/), anfang), ...dateienOhneZeile(text, jetztNamen)]
@@ -236,7 +254,7 @@ function waechter(text, jetzt, existiert = fs.existsSync, lies = liesDatei, aend
 /** Meldungen zu den Abschnitten von stand.md als ein Text oder ''. */
 function waechterAbschnitte(text, jetzt) {
   const zeilen = text.split(/\r?\n/)
-  const meldungen = [...jetztZeilen(zeilen), ...naechstes(zeilen), ...terminZeilen(zeilen), ...spaeterOhneBedingung(zeilen), ...zukunft(zeilen, jetzt)]
+  const meldungen = [...jetztZeilen(zeilen), ...naechstes(zeilen), ...lokalWarten(zeilen), ...terminZeilen(zeilen), ...spaeterOhneBedingung(zeilen), ...zukunft(zeilen, jetzt)]
   const kopf = zeilen.findIndex((z) => z.startsWith('## In Arbeit'))
   // Ein leeres stand.md darf nicht „ok“ heißen (15.11.2026: `sed -i "${n}d"` mit leerem n leerte die Datei).
   if (!text.trim()) return LEER

@@ -11,8 +11,8 @@ const lauf = spawnSync('bash', [join(tools, 'commit-data-test.sh')], { encoding:
 process.stdout.write(lauf.stdout ?? '')
 process.stderr.write(lauf.stderr ?? '')
 const szenarien = (lauf.stdout ?? '').split('\n').filter((z) => z.startsWith('Bestandsbau (BAU_LAUF=1)') || z.startsWith('Sammler-Lauf')).length
-if (lauf.status === 0 && szenarien !== 4) {
-  console.error(`commit-data-stempel: ${szenarien} statt 4 Szenarien gelaufen`)
+if (lauf.status === 0 && szenarien !== 5) {
+  console.error(`commit-data-stempel: ${szenarien} statt 5 Szenarien gelaufen`)
   process.exit(1)
 }
 process.exit(lauf.status ?? 1)

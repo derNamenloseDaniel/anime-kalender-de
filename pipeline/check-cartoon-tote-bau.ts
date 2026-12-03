@@ -93,6 +93,13 @@ try {
   pruefe('Zwilling: Anbieter des lebenden Cartoons kommen an (Kontrolle)', anbieter(100) === 1, titel)
   pruefe('Zwilling: Anbieter eines tmdbTot-Cartoons ohne ADN kommen nicht an', anbieter(101) === 0, titel)
   pruefe('Zwilling: tmdbTot mit ADN-Kennung bleibt Quelle der Anbieter', anbieter(102) === 1, titel)
+
+  /* Ein Umzug mit totem Cartoon (Gundam SEED Destiny -339346 → 94, tmdbTot 03.12.2026) verliert die Anbieter nicht mehr stumm. */
+  const { umzuegeMitTotemCartoon } = await import('./bau/cartoon-zu-anime.ts')
+  const gundam = (extra: Record<string, unknown>) => ({ '-339346': eintrag(339346, 'Kidou Senshi Gundam Seed Destiny', { anbieterDe: ['Crunchyroll'], ...extra }) }) as never
+  const paar: [number, number][] = [[-339346, 94]]
+  pruefe('Umzug mit totem Cartoon: als Ausfall gezählt', umzuegeMitTotemCartoon(paar, gundam({ tmdbTot: '2026-12-03' })).length === 1)
+  pruefe('Umzug mit lebendem oder ADN-belegtem Cartoon: kein Ausfall', umzuegeMitTotemCartoon(paar, gundam({})).length === 0 && umzuegeMitTotemCartoon(paar, gundam({ tmdbTot: '2026-12-03', adnId: 9 })).length === 0)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

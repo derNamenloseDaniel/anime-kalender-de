@@ -2697,6 +2697,10 @@
       "am": "2026-12-02",
       "vorschlaege": 0
     },
+    "1079641": {
+      "am": "2026-12-03",
+      "vorschlaege": 0
+    },
     "1079724": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -2763,6 +2767,10 @@
       "am": "2026-12-03",
       "vorschlaege": 0
     },
+    "1080180": {
+      "am": "2026-12-03",
+      "vorschlaege": 3
+    },
     "1080186": {
       "am": "2026-12-03",
       "vorschlaege": 0
@@ -2779,6 +2787,19 @@
       "am": "2026-12-03",
       "vorschlaege": 3
     },
+    "1080299": {
+      "am": "2026-12-03",
+      "vorschlaege": 0
+    },
+    "1080327": {
+      "am": "2026-12-03",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1080346": {
+      "am": "2026-12-03",
+      "vorschlaege": 1
+    },
     "1080398": {
       "am": "2026-12-03",
       "vorschlaege": 1
@@ -2786,6 +2807,11 @@
     "1080434": {
       "am": "2026-12-03",
       "vorschlaege": 2
+    },
+    "1080451": {
+      "am": "2026-12-03",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1080465": {
       "am": "2026-12-03",
@@ -21107,6 +21133,99 @@
       "artikelId": "1080434",
       "artikel": "»Star Blazers: Space Battleship Yamato« erhält Fortsetzung + Teaser",
       "quelle": "https://www.anime2you.de/news/1080434/star-blazers-space-battleship-yamato-erhaelt-fortsetzung/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Das letzte Einhorn",
+      "zitat": "Der Free-TV-Sender RTL ZWEI hält an seiner langjährigen Weihnachtstradition fest und strahlt den rund 93-minütigen Fantasy-Film am 24. Dezember 2026 um 18:25 Uhr mit deutscher Synchronisation aus.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "18:25",
+      "anbieter": null,
+      "sender": "RTL ZWEI",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1080346",
+      "artikel": "Free-TV-Termine von »Das letzte Einhorn« an Weihnachten 2026",
+      "quelle": "https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "»Call of the Night« – Staffel 2 (Synchro) Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080180",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Overlord: The Sacred Kingdom",
+      "zitat": "»Overlord: The Sacred Kingdom« Laufzeit: 135 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080180",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
+      "veroeffentlicht": "2026-12-03",
+      "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Wolf Girl and Black Prince",
+      "zitat": "»Wolf Girl and Black Prince« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080180",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
       "veroeffentlicht": "2026-12-03",
       "gelesenAm": "2026-12-03"
     }

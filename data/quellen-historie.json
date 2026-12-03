@@ -7425,11 +7425,29 @@
   ],
   "auto-185756-primevideo": [
     {
+      "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
+      "name": "amazon.de",
+      "gesehenAm": "2026-12-03",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-anime-lineup-herbst-2026",
+      "name": "Crunchyroll News",
+      "gesehenAm": "2026-12-03",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-deutsche-synchros-herbst-2026",
+      "name": "Crunchyroll News",
+      "gesehenAm": "2026-12-03",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1050718/crunchyroll-19-neue-herbst-2026-simulcasts/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-13",
-      "sagt": "2026-09-27",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "sagt": "2026-09-27"
     }
   ],
   "auto-152677-primevideo": [

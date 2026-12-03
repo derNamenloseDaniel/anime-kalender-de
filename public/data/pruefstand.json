@@ -1,22 +1,25 @@
 {
- "erzeugtAm": "2026-12-02T23:10:17.806Z",
+ "erzeugtAm": "2026-12-03T18:35:08.517Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
    "gemeldet": 1018,
-   "gesamt": 1053,
-   "offen": 35,
-   "ohneSeite": 5,
+   "gesamt": 1054,
+   "offen": 36,
+   "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
     "https://www.amazon.de/s?k=Yandere%20Dark%20Elf%3A%20She%20Chased%20Me%20All%20the%20Way%20from%20Another%20World!&i=instant-video",
-    "https://www.amazon.de/s?k=As%20a%20Reincarnated%20Aristocrat%2C%20I%E2%80%99ll%20Use%20My%20Appraisal%20Skill%20to%20Rise%20in%20the%20World%3A%20Staffel%203&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
+     "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)"
@@ -141,7 +144,7 @@
      "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)",
+   "naechster": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
    "bekannt": {
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
@@ -1040,10 +1043,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 21,
-   "offen": 21,
+   "gesamt": 20,
+   "offen": 20,
    "titel": 0,
-   "ohneSeite": 21,
+   "ohneSeite": 20,
    "ziel": "https://www.amazon.de/s?k=Aesthetica%20of%20a%20Rogue%20Hero&i=instant-video",
    "ziele": [
     {
@@ -1057,10 +1060,6 @@
     {
      "url": "https://www.amazon.de/s?k=Angel%E2%80%99s%20Egg&i=instant-video",
      "titel": "Angel’s Egg"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=As%20a%20Reincarnated%20Aristocrat%2C%20I%E2%80%99ll%20Use%20My%20Appraisal%20Skill%20to%20Rise%20in%20the%20World%3A%20Staffel%203&i=instant-video",
-     "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3"
     },
     {
      "url": "https://www.amazon.de/s?k=Attack%20on%20Titan&i=instant-video",

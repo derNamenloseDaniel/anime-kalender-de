@@ -6012,18 +6012,27 @@
   ],
   "afro-samurai-steelbook": [
     {
+      "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-03",
+      "sagt": "2027-05-07",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1044479/afro-samurai-steelbook-blu-ray-edition/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2027-03-05"
+      "sagt": "2027-03-05",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-05-07"
     },
     {
       "url": "https://www.anime2you.de/news/1052846/animoon-crunchyroll-ksm-25-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2027-03-05"
+      "sagt": "2027-03-05",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-05-07"
     }
   ],
   "failure-frame-box": [
@@ -9832,6 +9841,15 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-02",
       "sagt": "2027-02-04",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-177686-disc": [
+    {
+      "url": "https://www.anime2you.de/news/1061758/die-letzte-bluete-blu-ray-release/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-03",
+      "sagt": "2027-01-28",
       "stand": "aktuell"
     }
   ]

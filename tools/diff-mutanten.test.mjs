@@ -84,6 +84,7 @@ pruefe('gleicher Text zweimal auf der Zeile: erstes nr 1, zweites nr 2', zwei.le
 const klassen = mutantenListe('a.mjs', 'x = { a: 1 }\ny = f(b, c)\nthrow y\nfunction g() { s = 1 }', new Set([1, 2, 3, 4])).map((m) => m.name)
 pruefe('feste Klassen: Anweisung → if (false) kommt mit', klassen.includes('a.mjs:4 Anweisung → if (false)'))
 pruefe('feste Klassen: Objekt-Eigenschaft und Aufrufort-Parameter kommen mit den Standardmutanten', klassen.includes('a.mjs:1 Objekt-Eigenschaft entfernt a') && klassen.includes('a.mjs:2 Parameter am Aufrufort entfernt f (1. von 2)') && klassen.includes('a.mjs:2 Argumente getauscht f') && klassen.includes('a.mjs:3 throw → if (false)'))
+pruefe('feste Klassen: Argument → Nachbar kommt mit, Nachbar anderen Typs nicht', klassen.includes('a.mjs:2 Argument → Nachbar f (1. durch 2.)') && !mutantenListe('a.mjs', "y = f('b', 1)", new Set([1])).some((m) => m.name.includes('Argument → Nachbar')))
 pruefe('ohne tests: Feld fehlt', !('tests' in mutantenListe('a.mjs', 'x = a && b', new Set([1]))[0]))
 
 // Diff lesen

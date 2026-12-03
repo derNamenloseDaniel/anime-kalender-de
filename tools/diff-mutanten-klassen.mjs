@@ -6,7 +6,8 @@
  *   Parameter-Vorgabe → 0         `(x = []) =>` → `(x = 0) =>`
  *   Zuweisung im Callback entfernt  `cb(() => { s = 1 })` → `void 0`
  *   Parameter am Aufrufort entfernt `f(a, b)` → `f(b)` und `f(a)`
- *   throw e → if (false)          `throw e;` → `{ if (false) throw e; }`
+ *   Argument → Nachbar gleichen Typs  `f(e.am, heute)` → `f(heute, heute)` / `f(e.am, e.am)` (Typ grob: Literalart, sonst „wert“; Spread nie)
+ *   throw e → if (false)         `throw e;` → `{ if (false) throw e; }`
  *   Anweisung → if (false)        `x = 1;` / `return x` in einem Block → `{ if (false) x = 1; }` (Prüfer 4109 A5: der Text bleibt stehen, ein Regex-Test trifft ihn weiter)
  */
 import ts from 'typescript'
@@ -59,6 +60,31 @@ function argumentEntfernt(node) {
   })
 }
 
+/** Grobe Typklasse eines Arguments ohne Typprüfer: Literale und Funktionen nach Art, jeder andere Ausdruck als „wert“; Spread null. */
+function typKlasse(a) {
+  if (ts.isSpreadElement(a)) return null
+  if (ts.isStringLiteralLike(a) || ts.isTemplateExpression(a)) return 'text'
+  if (ts.isNumericLiteral(a)) return 'zahl'
+  if (ts.isObjectLiteralExpression(a)) return 'objekt'
+  if (ts.isArrayLiteralExpression(a)) return 'liste'
+  if (ts.isFunctionLike(a)) return 'funktion'
+  if (a.kind === K.TrueKeyword || a.kind === K.FalseKeyword) return 'bool'
+  return 'wert'
+}
+
+/** Je Argument und gleichtypigem Nachbarn (links, rechts) ein Mutant: `f(e.am, heute)` → `f(heute, heute)` / `f(e.am, e.am)`. */
+function argumentNachbar(node, q) {
+  if (!(ts.isCallExpression(node) || ts.isNewExpression(node))) return []
+  const args = node.arguments ?? []
+  const callee = node.expression.getText()
+  return args.flatMap((a, i) => [i - 1, i + 1].filter((j) => j >= 0 && j < args.length).flatMap((j) => {
+    const klasse = typKlasse(a)
+    const text = q.slice(args[j].getStart(), args[j].end)
+    if (klasse === null || klasse !== typKlasse(args[j])) return []
+    return [{ art: `Argument → Nachbar ${callee} (${i + 1}. durch ${j + 1}.)`, von: a.getStart(), bis: a.end, ersetze: text }]
+  }))
+}
+
 /** `throw` wird nie erreicht; Klammern, damit ein folgendes `else` nicht am inneren `if` hängt. */
 function throwNie(node, q) {
   if (!ts.isThrowStatement(node)) return []
@@ -73,4 +99,4 @@ function anweisungNie(node, q) {
 }
 
 /** Alle festen Klassen für einen Knoten. */
-export const klassenMutanten = (node, q) => [eigenschaftEntfernt, vorgabeNull, zuweisungImCallback, argumentEntfernt, throwNie, anweisungNie].flatMap((f) => f(node, q))
+export const klassenMutanten = (node, q) => [eigenschaftEntfernt, vorgabeNull, zuweisungImCallback, argumentEntfernt, argumentNachbar, throwNie, anweisungNie].flatMap((f) => f(node, q))

@@ -87,6 +87,14 @@ const kurz = dom.wurzel.finde((k) => k.localName === 'span' && k.textContent ===
 await tippe(kurz)
 await uhr.schiebe(5000, (f) => act(async () => f()))
 pruefe('ohne bleibtOffen: Blase schließt nach 3 s (Gegenprobe)', blasen() === 0, blasen())
+/* Verdrahtung: das echte Abzeichen „✓ Deutsch“ schaltet `bleibtOffen` ein. */
+const { DubStatus } = await import('../web/src/components/detail/pille.tsx')
+await zeige(h(DubStatus as never, { key: 'abzeichen', art: 'belegt' } as never))
+const abzeichen = dom.wurzel.finde((k) => k.localName === 'span' && k.textContent === '✓ Deutsch').at(-1)!
+await tippe(abzeichen)
+await uhr.schiebe(5000, (f) => act(async () => f()))
+pruefe('Abzeichen ✓ Deutsch: Hinweis nach 5 s noch offen', blasen() === 1, blasen())
+await tippe(abzeichen)
 
 pruefe('kindIstBedienbar: Knopf, Feld, tabIndex, label mit Feld', [h('button'), h('input'), h('select'), h('textarea'), h('span', { tabIndex: 0 }), h('label', null, h('input'))].every(kindIstBedienbar))
 pruefe('kindIstBedienbar: Text, span, label ohne Feld', ![h('span', null, h('button')), h('label', null, 'x'), 'Text'].some(kindIstBedienbar))

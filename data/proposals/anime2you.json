@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-03T16:08:29.121Z",
+  "scrapedAt": "2026-12-03T17:02:09.316Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -51,6 +51,21 @@
         {
           "iso": "2027-01-09",
           "context": "Vier Episoden am Stück Die zweite Staffel der Actionserie, die ab dem 9. Januar 2027 im japanischen Fernsehen sowie bei AKIBA PASS […] Der"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Konkreter Termin des Comedy-Anime »Giant Ojo-sama« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1080465/giant-ojo-sama-konkreter-termin/",
+      "publishedAt": "2026-12-03",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-12",
+          "context": "sama« (Giant Young Lady) wurde heute verkündet, dass die Serie ab dem 12. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
         }
       ],
       "dub": "unklar",

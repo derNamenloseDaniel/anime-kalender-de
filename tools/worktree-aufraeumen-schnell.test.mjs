@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -121,6 +121,9 @@ try {
     g(join(wtDir, 'd2'), 'commit', '-q', '-m', 'd2 sauber')
     const b5 = H.abbau(haupt, welt(ghAttrappe(pool), zaehlendesGit()), false)
     assert.equal(grund(b5, 'd2'), 'ohne-pr-gesichert')
+    const urteile = JSON.parse(readFileSync(join(zwischen, 'worktree-aufraeumen-geaendert.json'), 'utf8'))
+    assert.equal(Object.keys(urteile).some((k) => k.endsWith('/d2')), false, 'd2 ist sauber: Eintrag aus dem Speicher gelöscht')
+    assert.equal(Object.keys(urteile).some((k) => k.endsWith('/d3')), true, 'd3 bleibt geändert: Eintrag bleibt')
 
     // ---- Offener PR schützt weiter, auch wenn der Speicher den PR als gemergt kennt -------------------------------------------------
     const kopfSauber = g(join(wtDir, 'sauber'), 'rev-parse', 'HEAD')
@@ -146,6 +149,32 @@ try {
     jetzt += 60_000
     H.abbau(haupt, welt(gKaputt, zaehlendesGit()), false)
     assert.equal(gKaputt.voll(), 1, 'ohne brauchbaren Speicher: ganze Liste')
+
+    // ---- Nachladen: Sicherheitsrand, Limit-Rückfall, 7-Tage-Heilung --------------------------------------------------------------------
+    const prsDatei = join(zwischen, 'worktree-aufraeumen-prs.json')
+    const stand = JSON.parse(readFileSync(prsDatei, 'utf8')).stand
+    jetzt += 60_000
+    const gRand = ghAttrappe([], [])
+    H.abbau(haupt, welt(gRand, zaehlendesGit()), false)
+    const suchArg = gRand.aufrufe.find((a) => a.includes('--search'))
+    assert.equal(suchArg[suchArg.indexOf('--search') + 1], `updated:>=${new Date(stand - 10 * 60_000).toISOString()}`, 'Suche beginnt 10 min vor dem letzten Stand')
+    const viele = Array.from({ length: 1000 }, (_, i) => ({ number: 1000 + i, headRefName: `x${i}`, headRefOid: `z${i}`, state: 'MERGED', mergedAt: new Date(SPAET).toISOString(), closedAt: null }))
+    jetzt += 60_000
+    const gLimit = ghAttrappe([], viele)
+    H.abbau(haupt, welt(gLimit, zaehlendesGit()), false)
+    assert.equal(gLimit.voll(), 1, 'Nachlade-Limit erreicht: ganze Liste statt abgeschnittener Suche')
+    jetzt += 8 * 24 * 3600_000
+    const gAlt = ghAttrappe([], [])
+    H.abbau(haupt, welt(gAlt, zaehlendesGit()), false)
+    assert.equal(gAlt.voll(), 1, 'Speicher älter als 7 Tage: ganze Liste')
+    assert.equal(gAlt.suche(), 0)
+
+    // ---- Scheitert die PR-Liste, bricht der Abbau ab: Sperre frei, nichts entfernt (Worktree besteht die billigen Prüfungen) ------------
+    const sperreA3 = join(wurzel, 'a3.lock')
+    jetzt += 60_000
+    assert.throws(() => H.abbauImVordergrund(true, { haupt, sperre: sperreA3, welt: welt({ fn: () => { throw new Error('gh kaputt') } }, zaehlendesGit()) }), /gh kaputt/)
+    assert.equal(existsSync(sperreA3), false, 'Sperre nach dem Fehler frei')
+    assert.equal(existsSync(join(wtDir, 'sauber')), true, 'kein „weg“ ohne PR-Liste')
 
     // ---- Nur junge Worktrees: keine PR-Liste ---------------------------------------------------------------------------------------
     jetzt = Date.now() // uhr-echt: frische Dateien müssen jung sein

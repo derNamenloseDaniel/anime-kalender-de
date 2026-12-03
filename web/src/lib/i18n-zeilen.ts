@@ -4,7 +4,7 @@ export const TEXTE_ZEILEN = {
   'detail.belegDeutsch': 'Deutsche Synchro belegt, durch eine Quelle wie Anbieter-Tonspur, Handbeleg oder Terminmeldung. Welche genau, zeigen wir hier noch nicht.',
   'detail.belegHandbeleg': 'Deutsche Synchro belegt per Handbeleg: von Hand mit Adresse eingetragen.',
   'detail.belegJustwatch': 'Deutscher Ton laut JustWatch an genau dieser Seite, Stand {datum}. Eine zweite Quelle fehlt.',
-  'detail.statusJustwatch':'laut JustWatch',
+  'detail.statusJustwatch': 'laut JustWatch',
   'detail.statusSchwester': 'laut Schwester-Shop',
   'detail.statusAnnahme': 'Deutsch angenommen',
   'detail.statusAnbieter': 'Deutsch laut Anbieter',

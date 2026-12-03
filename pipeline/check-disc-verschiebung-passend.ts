@@ -4,7 +4,7 @@
  * der Termin bleibt. Feste Fälle, kein Lesen von public/data.
  */
 import type { Release } from '../shared/types.ts'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { discSchluessel, verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
@@ -91,11 +91,6 @@ const stand = (r: Release, url: string) => r.quellen?.find((q) => q.url === url)
   const glieder = zusammen.flatMap((a) => (a.verschiebungen ?? []).filter((v) => discSchluessel(v.titel) === 'dragon maid' && a.articleUrl === TABELLE))
   pruefe('Hand und Bestand mit gleicher Zeile: Kettenglied nur einmal', glieder.length === 1, glieder.length)
   pruefe('Handzeile, die der Bestand nicht trägt, bleibt', zusammen.some((a) => (a.verschiebungen ?? []).some((v) => v.titel === 'Nur Hand')))
-  const echt = verschiebungsArtikelVonHand()
-  pruefe('Handdatei lädt Artikel', echt.length > 0 && echt.every((a) => a.articleUrl && a.publishedAt && a.verschiebungen?.length), echt.length)
-  const discs = (JSON.parse(readFileSync('public/data/releases.json', 'utf8')) as Release[]).filter((r) => r.releaseType === 'disc').map((r) => discSchluessel(r.name))
-  const tot = echt.flatMap((a) => (a.verschiebungen ?? []).filter((v) => !discs.includes(discSchluessel(v.titel))).map((v) => v.titel))
-  pruefe('jede Handzeile trifft einen Disc-Release (keine toten Zeilen)', tot.length === 0, tot)
   let wirft = false
   const kaputt = join(mkdtempSync(join(tmpdir(), 'dv-hand-')), 'x.json')
   writeFileSync(kaputt, '{"artikle":[]}')

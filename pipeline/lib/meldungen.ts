@@ -198,6 +198,18 @@ export function teilAusUeberschrift(
 const LAENGSTE_STAFFEL = 26
 
 /**
+ * „Drama-Film »X«" mit X als MOVIE ohne Film-Wort im Namen: „Film" ist hier ein Genre-Zusatz, die Meldung gilt dem Titel selbst.
+ * Nur diese Form: „-Film" steht unmittelbar vor »Name«, und der Name ist der der Basis. „Neuer Film zu »X«" oder „Kinostart des neuen
+ * X-Films" können einen Folgefilm meinen und bleiben verworfen; trägt der Name das Wort („Clannad: Der Film"), ebenso.
+ */
+function filmGenreZusatz(basis: Title, text: string): boolean {
+  const namen = [basis.titleDe, basis.titleEn, basis.titleRomaji].filter((n): n is string => !!n)
+  if (basis.format !== 'MOVIE' || namen.some((n) => /\b(film|movie)\b/i.test(n))) return false
+  const direkt = /-film\s+»([^«]+)«/i.exec(text)
+  return !!direkt && namen.some((n) => norm(n) === norm(direkt[1]))
+}
+
+/**
  * Sucht den gemeinten Teil einer Reihe — oder gibt auf.
  *
  * Aufgeben ist hier die richtige Antwort und keine Schwäche: Ein Termin an der
@@ -213,7 +225,7 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
     // Ohne Hinweis meint die Überschrift den Titel selbst.
     return hinweis ? ordneTeilHinweis(hinweis, basis, alle) : basis
   }
-  if (!teil.nummer) return undefined
+  if (!teil.nummer) return teil.art === 'film' && filmGenreZusatz(basis, text) ? basis : undefined
 
   const reihe = basis.franchiseId ?? basis.id
   const inReihe = alle.filter((t) => (t.franchiseId ?? t.id) === reihe)

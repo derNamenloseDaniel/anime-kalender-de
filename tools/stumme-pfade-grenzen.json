@@ -18,7 +18,6 @@
     "pipeline/fetch-cr-filmbloecke.mjs": 2,
     "pipeline/fetch-cr-katalog.mjs": 1,
     "pipeline/fetch-crunchyroll-offene.ts": 2,
-    "pipeline/fetch-pruefungen.ts": 1,
     "pipeline/lib/abruf-stempel.ts": 1,
     "pipeline/lib/adn-sprachen.ts": 1,
     "pipeline/lib/adn-staffelzuordnung.ts": 1,

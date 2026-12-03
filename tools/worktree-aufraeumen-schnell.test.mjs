@@ -18,7 +18,7 @@ process.env.WT_WURZEL = join(wurzel, '_worktrees')
 const haupt = join(wurzel, 'haupt')
 const wtDir = join(wurzel, '_worktrees', 'haupt')
 const zwischen = join(wurzel, 'zwischen')
-const g = (cwd, ...a) => execFileSync('git', ['--no-optional-locks', '-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+const g = (cwd, ...a) => execFileSync('git', ['--no-optional-locks', '-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 30000 }).trim()
 
 /** Zählt git-Aufrufe der Welt nach Art (status, branch --contains, for-each-ref, sonst). */
 function zaehlendesGit() {
@@ -71,7 +71,7 @@ try {
   const kopfLose = g(join(wtDir, 'lose'), 'rev-parse', 'HEAD')
 
   // Alles gilt als alt (30 h später); Zweige: b-d1..b-d3 und b-sauber haben ihren Kopf als Spitze.
-  const SPAET = Date.now() + 30 * 3600_000
+  const SPAET = Date.now() + 30 * 3600_000 // uhr-echt: Dateizeiten des Wegwerf-Repos sind echte Zeit
   let jetzt = SPAET
   const welt = (gh, git) => H.echteWelt(haupt, gh.fn, { git: git.fn, jetzt: () => jetzt, ordner: zwischen })
   const grund = (b, n) => b.worktrees.find((w) => w.pfad.endsWith(`/${n}`))?.grund
@@ -148,7 +148,7 @@ try {
     assert.equal(gKaputt.voll(), 1, 'ohne brauchbaren Speicher: ganze Liste')
 
     // ---- Nur junge Worktrees: keine PR-Liste ---------------------------------------------------------------------------------------
-    jetzt = Date.now()
+    jetzt = Date.now() // uhr-echt: frische Dateien müssen jung sein
     const gJung = ghAttrappe([])
     H.abbau(haupt, welt(gJung, zaehlendesGit()), false)
     assert.equal(gJung.aufrufe.length, 0, 'alle jung: gh wird nicht gerufen')

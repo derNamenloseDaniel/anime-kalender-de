@@ -227,7 +227,7 @@ function spaeterOhneBedingung(zeilen) {
   return ohne.length ? [`Später: ${aufzaehlung(ohne)} verlinkt eine Jetzt-Datei ohne gültiges {wartet: … → <Icon>} am Zeilenende — sonst holt sie nichts zurück (Syntax: Skill daniel-dateien-pflegen)`] : []
 }
 
-const LOKAL_WARTEN = /lokal\w*\s+(?:[\wäöüß]+[-\s])?(?:Platz|Plätze|Slots?)\b|freien\s+lokalen/i
+const LOKAL_WARTEN = /lokal\w*\s+(?:[\wäöüß]+[-\s])?(?:Platz(?:es)?|Plätze?n?|Slots?)\b|freien\s+lokalen/i
 const LOKAL_NOETIG = /Lokal nötig:\s*[^\s{]/
 /** Handzeilen in „## In Arbeit“ und „## Als Nächstes“, die auf einen lokalen Platz warten, ohne „Lokal nötig: <Grund>“: Remote zuerst (Daniel 13.11./03.12.2026). */
 function lokalWarten(zeilen) {

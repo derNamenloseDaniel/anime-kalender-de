@@ -1,11 +1,12 @@
 {
-  "scrapedAt": "2026-12-03T17:02:09.316Z",
+  "scrapedAt": "2026-12-03T19:02:01.782Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "schon in einem Rubrik-Feed gelesen": 6,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 7,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -66,6 +67,34 @@
         {
           "iso": "2027-01-12",
           "context": "sama« (Giant Young Lady) wurde heute verkündet, dass die Serie ab dem 12. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Drei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
+      "publishedAt": "2026-12-03",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Free-TV-Termine von »Das letzte Einhorn« an Weihnachten 2026",
+      "articleUrl": "https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/",
+      "publishedAt": "2026-12-03",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-24",
+          "context": "achtstradition fest und strahlt den rund 93-minütigen Fantasy-Film am 24. Dezember […] Der Beitrag Free-TV-Termine von »Das letzte Einhorn"
         }
       ],
       "dub": "unklar",

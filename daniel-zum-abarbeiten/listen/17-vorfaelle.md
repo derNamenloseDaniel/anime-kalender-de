@@ -4,14 +4,14 @@ Was der Browser-Erweiterung aufgefallen ist, seit dieser Lauf zuletzt gelesen ha
 Bis zum 10.09.2026 stand das in der Browserkonsole — also an einer Stelle, die
 niemand liest: Daniel schaut dort nicht hin, und der Agent kommt gar nicht daran.
 
-Stand: 2026-11-30 23:11 · 1 Vorfall/Vorfälle
+Stand: 2026-12-02 20:36 · 1 Vorfall/Vorfälle
 
 **Ein Vorfall ist nicht zwingend ein Fehler.** „Keine Tonspur gelesen" ist ein
 vorgesehener Fall — interessant wird er erst durch seine Häufigkeit.
 
-## wochenprogramm — 1×
+## urteile — 1×
 
 | Wann | Plattform | Reihe | Folge | Was | Version |
 |---|---|---|---|---|---|
-| 2026-11-30 22:12 | crunchyroll | — | — | Lauf abgebrochen: Kein Wochenprogramm-Artikel in der Kategorie gefunden | — |
+| 2026-12-02 20:12 | prime | — | — | Lauf abgebrochen: fetch failed | — |
 

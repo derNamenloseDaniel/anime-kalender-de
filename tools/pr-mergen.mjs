@@ -7,27 +7,41 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
+const FRIST_GH_MS = 60000
+const FRIST_NACHRECHNEN_MS = 300000
+
 /** PR-Nummer aus den Argumenten oder null. */
 export function prNummer(argv) {
   return argv.length === 1 && /^[1-9]\d{0,6}$/.test(argv[0]) ? argv[0] : null
 }
 
-/** Die Argumente für `gh pr merge`; ohne Kopf-SHA (40 hex) gibt es keinen Merge. */
+/** Die Argumente für den Squash-Merge; ohne Kopf-SHA (40 hex) gibt es keinen Merge. Trägt der Titel schon „(#N)“, kommt es nicht doppelt. */
 export function mergeArgumente(nr, titel, kopf) {
   if (!/^[0-9a-f]{40}$/.test(kopf)) throw new Error(`Kopf ${kopf} ist kein voller SHA`)
-  return ['pr', 'merge', nr, '--squash', '--subject', `${titel} (#${nr})`, '--match-head-commit', kopf]
+  const betreff = titel.endsWith(`(#${nr})`) ? titel : `${titel} (#${nr})`
+  return ['pr', 'merge', nr, '--squash', '--subject', betreff, '--match-head-commit', kopf]
+}
+
+/**
+ * Ablauf ohne Prozesse: `lies(feld)` liefert ein PR-Feld, `rechneNach()` und `merge(args)` den Exit-Code.
+ * Der Kopf wird vor dem Nachrechnen gelesen; ist das Nachrechnen nicht 0, wird nicht gemergt.
+ */
+export function ablauf(nr, { lies, rechneNach, merge }) {
+  const kopf = lies('headRefOid')
+  const nach = rechneNach()
+  if (nach !== 0) return nach
+  return merge(mergeArgumente(nr, lies('title'), kopf))
 }
 
 function main() {
   const nr = prNummer(process.argv.slice(2))
   if (!nr) { console.error('Aufruf: node tools/pr-mergen.mjs <PR>'); process.exit(2) }
-  const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' }).trim()
-  const kopf = gh('pr', 'view', nr, '--json', 'headRefOid', '-q', '.headRefOid')
-  const nach = spawnSync(process.execPath, ['tools/pr-nachrechnen.mjs', nr], { stdio: 'inherit' })
-  if (nach.status !== 0) process.exit(nach.status ?? 1)
-  const titel = gh('pr', 'view', nr, '--json', 'title', '-q', '.title')
-  const merge = spawnSync('gh', mergeArgumente(nr, titel, kopf), { stdio: 'inherit' })
-  process.exit(merge.status ?? 1)
+  const exit = ablauf(nr, {
+    lies: (feld) => execFileSync('gh', ['pr', 'view', nr, '--json', feld, '-q', `.${feld}`], { encoding: 'utf8', timeout: FRIST_GH_MS }).trim(),
+    rechneNach: () => spawnSync(process.execPath, ['tools/pr-nachrechnen.mjs', nr], { stdio: 'inherit', timeout: FRIST_NACHRECHNEN_MS }).status ?? 1,
+    merge: (args) => spawnSync('gh', args, { stdio: 'inherit', timeout: FRIST_GH_MS }).status ?? 1,
+  })
+  process.exit(exit)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main()

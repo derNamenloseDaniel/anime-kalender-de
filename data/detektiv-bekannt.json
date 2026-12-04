@@ -112,11 +112,6 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
-  "129610": {
-   "grund": "Deutsche Fassung der Folgen 53–78 per Handbeleg belegt (data/synchro-von-hand.yaml: Wikipedia, aniSearch 1013, 26.11.2026); die Regel liest Handbelege nicht; dubConfidence low, gekennzeichnet",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-03-04"
-  },
   "145850": {
    "grund": "dubConfidence low, gekennzeichnet; deutsche Fassung bei aniSearch nur geplant oder ohne Eintrag",
    "geprueft": "2026-12-03",

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import type { AppRoute } from './router.ts'
 import { EMPTY_FILTERS, LIST_KEYS, emptyLists, type FilterState } from './filters.ts'
 import { filterAusVorlieben } from './vorlieben.ts'
+import { listenfilterLesen, listenfilterSchreiben } from './kalender-listen-speicher.ts'
 
 /**
  * **Die Filter von Woche und Monat gehören dem Kalender allein** (Daniel, 09.10.2026: geteilter Zustand mit der
@@ -52,7 +53,7 @@ export function kalenderGrundlage(route: Pick<AppRoute, 'view' | 'filters'>, let
 
 /** Der Speicher dazu für `App.tsx`: die wirksamen Filter und ein `navigate`, das Filteränderungen des Kalenders hier ablegt. */
 export function useKalenderFilter(route: AppRoute, navigate: (next: Partial<AppRoute>) => void) {
-  const [eigen, setEigen] = useState<FilterState>(EMPTY_FILTERS)
+  const [eigen, setEigen] = useState<FilterState>(listenfilterLesen)
   /*
     Die Schnellfilter des Kalenders kommen nur aus seinem eigenen Speicher: im Kalender aus der Route, sonst die zuletzt dort
     gesehenen (Start: Vorlieben im Browser). Die Route der Datenbank trägt deren Filter — ein Chip dort darf das Push-Abo nicht umstellen.
@@ -62,7 +63,10 @@ export function useKalenderFilter(route: AppRoute, navigate: (next: Partial<AppR
   letzte.current = basis
   const filters = useMemo(() => kalenderFilter(basis, eigen), [basis, eigen])
   const kalenderNavigate = (next: Partial<AppRoute>) => {
-    if (next.filters) setEigen(next.filters)
+    if (next.filters) {
+      setEigen(next.filters)
+      listenfilterSchreiben(next.filters)
+    }
     navigate(next)
   }
   return { filters, kalenderNavigate }

@@ -157,3 +157,15 @@ export function ausgabenart(text: string): 'OVA' | 'SPECIAL' | null {
   if (/\bspecial|\bsonderfolge|\bsonderbeitrag/.test(t)) return 'SPECIAL'
   return null
 }
+
+/**
+ * Ein staffelgenaues Disney+-Nein („Staffel 2 führt Disney+ nicht“, Erweiterung seit 04.12.2026) bildet eine eigene Gruppe.
+ *
+ * Disney+ gruppiert sonst alle Meldungen einer Adresse. Läge das Nein zu Staffel 2 bei den Folgen der Staffel 1, trüge die
+ * Gruppe zwei Titelkennungen, `wegGiltGanzerAdresse` ließe das Nein bei zwei Titeln an der Adresse nicht gelten, und die
+ * offene Staffel bliebe offen (Iruma-kun Staffel 2, My Hero Academia Staffel 3). Als eigene Gruppe trägt sie genau eine
+ * Kennung: Das Nein gilt für diesen einen Titel (`available: false`), Staffel 1 bleibt unberührt. Das ganze-Titel-Nein
+ * („nichts da?“) trägt keine Staffel und bleibt bei den übrigen Meldungen seiner Adresse.
+ */
+export const istDisneyStaffelNein = (p: { plattform: string; befund: string; staffel: number | null; titel_id?: number | null }): boolean =>
+  p.plattform === 'disneyplus' && p.befund === 'weg' && typeof p.staffel === 'number' && p.titel_id != null

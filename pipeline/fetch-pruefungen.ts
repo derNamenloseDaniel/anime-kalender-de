@@ -50,7 +50,7 @@ import { pruefeFolgenzahl, schreibeAuffaelligkeiten, titelMitName, trifftNochZu,
 import { ladeMeldungen, legeAbhakenAb, sperreAufPruefungen } from './lib/meldungen-stapel.ts'
 import { baueNachUrl } from './lib/nach-url.ts'
 import { berlinDatum, ladeBesitz, zieheFremdeBelegeZurueck } from './lib/beleg-fremd-zugeordnet.ts'
-import { type Pruefung, ausSuchadresse, ausgabenart, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
+import { type Pruefung, ausSuchadresse, ausgabenart, istDisneyStaffelNein, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN
@@ -343,7 +343,7 @@ for (const p of pruefungen) {
     einer Gruppe und damit in **einem** Beleg. Eine Meldung ohne Staffel bleibt bei den
     übrigen ihrer Adresse — für sie ist die Bündelung weiter der Zweck.
   */
-  const staffelTeil = p.plattform === 'netflix' && typeof p.staffel === 'number' ? `\u0000S${p.staffel}` : ''
+  const staffelTeil = (p.plattform === 'netflix' && typeof p.staffel === 'number') || istDisneyStaffelNein(p) ? `\u0000S${p.staffel}` : ''
   const schluessel = `${p.plattform}\u0000${p.url}\u0000${p.seiten_kennung ?? ''}${staffelTeil}`
   jeAdresse.set(schluessel, [...(jeAdresse.get(schluessel) ?? []), p])
 }

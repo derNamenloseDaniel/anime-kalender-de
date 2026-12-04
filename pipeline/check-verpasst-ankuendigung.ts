@@ -4,7 +4,7 @@
  * (welche Beobachtungen bleiben) und `darfUrteilen` (Fenster, Frist, 24-Stunden-Grenze, Staffel-Eindeutigkeit) als reine Funktionen
  * mit festen Werten; alle Soll-Werte sind Literale. Läuft in `check:logic`.
  */
-import { darfUrteilen, ohneAnkuendigung, type AngekuendigteFolge } from './lib/verpasst-ankuendigung.ts'
+import { darfUrteilen, KATALOG_ALTER_MAX_STUNDEN, ohneAnkuendigung, type AngekuendigteFolge } from './lib/verpasst-ankuendigung.ts'
 
 const fehler: string[] = []
 let zahl = 0
@@ -61,7 +61,7 @@ const FRIST = new Date('2026-10-25T10:00:00Z')
 const katalog = (aus: Partial<{ frist: Date; jetzt: Date; geholtAm: string | undefined; staffelEindeutig: boolean }> = {}) => ({
   frist: FRIST,
   jetzt: new Date('2026-10-26T09:00:00Z'), // 23 h nach der Frist
-  geholtAm: '2026-10-25T12:00:00Z',
+  geholtAm: '2026-10-26T08:00:00Z', // 1 h vor jetzt, 22 h nach der Frist
   staffelEindeutig: true,
   ...aus,
 })
@@ -72,11 +72,18 @@ pruefe('letzter Fenstertag: ja, auch ohne Katalog', darfUrteilen({ date: '2026-1
 pruefe('Tag nach dem Fenster, Katalog frisch und eindeutig: ja', darf('2026-10-22') === true)
 pruefe('Tag nach dem Fenster, Staffel nicht eindeutig: nein', darf('2026-10-22', katalog({ staffelEindeutig: false })) === false)
 pruefe('Tag nach dem Fenster, Katalog nie geholt: nein', darf('2026-10-22', katalog({ geholtAm: undefined })) === false)
-pruefe('Katalog genau zur Frist geholt: ja', darf('2026-10-22', katalog({ geholtAm: '2026-10-25T10:00:00Z' })) === true)
-pruefe('Katalog eine Sekunde vor der Frist geholt: nein', darf('2026-10-22', katalog({ geholtAm: '2026-10-25T09:59:59Z' })) === false)
+pruefe('Katalog genau zur Frist geholt: ja', darf('2026-10-22', katalog({ geholtAm: '2026-10-25T10:00:00Z', jetzt: new Date('2026-10-25T11:00:00Z') })) === true)
+pruefe('Katalog eine Sekunde vor der Frist geholt: nein', darf('2026-10-22', katalog({ geholtAm: '2026-10-25T09:59:59Z', jetzt: new Date('2026-10-25T11:00:00Z') })) === false)
 pruefe('Katalog-Zeitstempel unlesbar: nein', darf('2026-10-22', katalog({ geholtAm: 'gestern' })) === false)
 pruefe('genau 24 h nach der Frist: ja', darf('2026-10-22', katalog({ jetzt: new Date('2026-10-26T10:00:00Z') })) === true)
 pruefe('24 h und eine Sekunde nach der Frist: nein', darf('2026-10-22', katalog({ jetzt: new Date('2026-10-26T10:00:01Z') })) === false)
+/* Höchstalter des Katalogstands: Fiel der Abruf aus, liegt der letzte festgeschriebene Stand in der Datei (bis zu einen Tag alt). */
+const ALTER = KATALOG_ALTER_MAX_STUNDEN * 36e5
+const ab = (geholt: string, nachMs: number) => katalog({ geholtAm: geholt, jetzt: new Date(Date.parse(geholt) + nachMs) })
+pruefe('Katalogstand genau am Höchstalter: ja', darf('2026-10-22', ab('2026-10-25T12:00:00Z', ALTER)) === true)
+pruefe('Katalogstand eine Sekunde über dem Höchstalter: nein', darf('2026-10-22', ab('2026-10-25T12:00:00Z', ALTER + 1000)) === false)
+pruefe('Abruf ausgefallen: Stand nach der Frist, aber 20 h alt, Frist 22 h her: nein', darf('2026-10-22', katalog({ geholtAm: '2026-10-25T11:00:00Z', jetzt: new Date('2026-10-26T07:00:00Z') })) === false)
+pruefe('Höchstalter drei Stunden', KATALOG_ALTER_MAX_STUNDEN === 3, KATALOG_ALTER_MAX_STUNDEN)
 pruefe('Fenstergrenze gilt vor der Katalogregel: letzter Fenstertag trotz uralter Frist ja', darfUrteilen({ date: '2026-10-21' }, fenster, katalog({ jetzt: new Date('2027-01-01T00:00:00Z') })) === true)
 
 if (fehler.length) {

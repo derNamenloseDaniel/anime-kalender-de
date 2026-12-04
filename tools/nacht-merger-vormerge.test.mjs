@@ -222,6 +222,15 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   pruefe('Bau: nach dem Warten BEHIND: nachgezogen statt gemergt', aufrufe(w, /^nachziehen 93/).length === 1 && r.gemergt.length === 0 && zeilen(w, /^NACHGEZOGEN #93/).length === 1, w.log.aufrufe)
 }
 
+{
+  // Der Nachzug nach dem Bau-Warten zählt gegen denselben Riegel (3 je Lauf) wie der Nachzug aus der ersten Abfrage
+  const folge = {}
+  for (const n of [11, 12, 13, 14]) folge[n] = ['CLEAN', 'BEHIND']
+  const w = welt(vier(), { bauFolge: [true, false, true, false, true, false, true, false], status: folge })
+  lauf(w)
+  pruefe('Bau: Nachzüge nach dem Warten zählen gegen den Riegel (3 Nachzüge, der vierte meldet NACHZUG RIEGEL)', aufrufe(w, /^nachziehen/).length === 3 && zeilen(w, /^NACHZUG RIEGEL #14/).length === 1, w.log.aufrufe)
+}
+
 // --- Zeitbudget und Kopfprüfung (vor den neuen Toren, hier mit genauem Wortlaut) ------------------------------------------
 {
   const w = welt([pr(91), pr(92)], { bau: true })

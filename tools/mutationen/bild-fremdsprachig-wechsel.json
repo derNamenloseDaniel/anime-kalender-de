@@ -1,0 +1,156 @@
+[
+  {
+    "name": "pipeline/lib/bild-sprache.ts:40 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "t.bannerVon === undefined && t.bannerImage?.includes('anilist.co')",
+        "ersetze": "t.bannerVon === undefined || t.bannerImage?.includes('anilist.co')",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:40 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "t.bannerVon === undefined",
+        "ersetze": "t.bannerVon !== undefined",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:40 Parameter am Aufrufort entfernt t.bannerImage?.includes (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "t.bannerImage?.includes('anilist.co')",
+        "ersetze": "t.bannerImage?.includes()",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:41 Parameter am Aufrufort entfernt banner (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "banner(t.id)",
+        "ersetze": "banner()",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "aus.push(tmdb === null || (tmdb !== undefined && serienbildFremd(t)))",
+        "ersetze": "void 0",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 Parameter am Aufrufort entfernt aus.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "aus.push(tmdb === null || (tmdb !== undefined && serienbildFremd(t)))",
+        "ersetze": "aus.push()",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 || → &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "tmdb === null || (tmdb !== undefined && serienbildFremd(t))",
+        "ersetze": "tmdb === null && (tmdb !== undefined && serienbildFremd(t))",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 === → !==",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "tmdb === null",
+        "ersetze": "tmdb !== null",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 && → ||",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "tmdb !== undefined && serienbildFremd(t)",
+        "ersetze": "tmdb !== undefined || serienbildFremd(t)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "tmdb !== undefined",
+        "ersetze": "tmdb === undefined",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  },
+  {
+    "name": "pipeline/lib/bild-sprache.ts:42 Parameter am Aufrufort entfernt serienbildFremd (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/bild-sprache.ts",
+        "suche": "serienbildFremd(t)",
+        "ersetze": "serienbildFremd()",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-regeln.ts"
+    ]
+  }
+]

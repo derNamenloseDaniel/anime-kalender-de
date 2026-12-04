@@ -182,7 +182,7 @@ function knopfText(k) {
 
 /* (a) Der Klick: eine Wiedervorlage wird nicht als „schon gemeldet“ abgewiesen, eine gewöhnliche gemeldete Staffel schon. */
 async function klickProbe() {
-  const KLICK =schneide(amazon, '\\n  const klickStandAbwarten = async \\(\\) => \\{[\\s\\S]*?\\n  \\}')
+  const KLICK = schneide(amazon, '\\n  const klickStandAbwarten = async \\(\\) => \\{[\\s\\S]*?\\n  \\}')
   const klickt = async (k) => {
     const abgewiesen = []
     const welt = {

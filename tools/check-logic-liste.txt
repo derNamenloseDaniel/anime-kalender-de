@@ -963,6 +963,7 @@ tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
 tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
+tools/shared-ungetestet.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs
 tools/stumme-pfade.mjs

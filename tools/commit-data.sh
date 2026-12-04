@@ -392,6 +392,11 @@ for versuch in $(seq 1 "$VERSUCHE"); do
       hinzu tools/design-klassen-grenzen.json
     fi
 
+    # Dasselbe für ungetestete exportierte Funktionen in shared/ (tools/shared-ungetestet.mjs).
+    if node tools/shared-ungetestet.mjs --festschreiben > /dev/null 2>&1; then
+      hinzu tools/shared-ungetestet-grenzen.json
+    fi
+
     # Dasselbe für stumme catch-Blöcke und unbegründetes `|| true` (tools/stumme-pfade.mjs).
     if node tools/stumme-pfade.mjs --festschreiben > /dev/null 2>&1; then
       hinzu tools/stumme-pfade-grenzen.json

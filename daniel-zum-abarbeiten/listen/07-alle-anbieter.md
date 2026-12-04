@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-04 · **11 offene Verweise** in **11 Zeilen**.
+Stand 2026-12-04 · **9 offene Verweise** in **9 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,9 +33,9 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Prime Video](07-primevideo.md) | 4 |
 | [Netflix](07-netflix.md) | 3 |
-| [Disney+](07-disneyplus.md) | 3 |
+| [Prime Video](07-primevideo.md) | 3 |
+| [Disney+](07-disneyplus.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
 
 ## Zu prüfen
@@ -49,10 +49,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 5 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
 | 6 | 2020-04-04 | My Hero Academia | [4](https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371) |
 | 7 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 8 | 2019-07-03 | One Punch Man | [2](https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb) |
-| 9 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 10 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
-| 11 | 2006-05-06 | Sonic X | [The Metarex Saga](https://watch.amazon.de/detail?gti=amzn1.dv.gti.38b96790-6f2f-1299-0807-4b7dbf607245) |
+| 8 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 9 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

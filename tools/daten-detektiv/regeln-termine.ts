@@ -144,7 +144,12 @@ export function eventIdsEindeutig(b: Bestand): Regel {
   return regel('DD-21', 'Event-Kennung doppelt', 'Im Kalender-Abo verschmelzen zwei Termine zu einem', b.events.length, treffer)
 }
 
-/** DD-23: Termin in der Zukunft, aber der Titel ist hinter dem Toggle oder fehlt — oder der Release ist widerlegt und hat trotzdem Termine. */
+/**
+ * DD-23: Release ist widerlegt und hat trotzdem Termine im Kalender. Mehr prüft diese Regel nicht.
+ * „Titel hinter dem Toggle oder fehlt" deckt der Bau ab: `verweiseAufgeloest` (pipeline/lib/invarianten.ts:50-61) lässt
+ * Release und Termin nur zu, wenn ihr Titel in `titles.json` steht (nicht in `ohne-synchro.json`); `pruefeInvarianten`
+ * läuft in pipeline/bau/13-5-kerndateien.ts:53 und bricht den Bau bei Widerspruch ab.
+ */
 export function termineWiderlegter(b: Bestand): Regel {
   const je = eventsJeRelease(b.events)
   const treffer: Treffer[] = []

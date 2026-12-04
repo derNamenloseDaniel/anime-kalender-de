@@ -66,6 +66,7 @@ async function klick(e, umgebung = {}) {
     knopf,
     verbindungLebt: () => umgebung.verbindung ?? true,
     standGeladen: umgebung.standGeladen ?? true,
+    wiedervorlage: () => null,
     standFertig: Promise.resolve(),
     erledigt: umgebung.erledigt ?? {},
     listenId: 'L',

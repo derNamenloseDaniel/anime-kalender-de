@@ -3352,11 +3352,11 @@
   dub: true
   dubRanges:
     - from: 1
-      to: 13
+      to: 26
       dub: true
-      checked: [1, 13]
+      checked: [1, 26]
   checkedAt: '2026-08-22'
-  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, tr|Türkisch, ru|Russisch, es|Spanisch (Lateinamerika), en|Englisch, hi|Hindi, ja|Japanisch, zh|Mandarin, vi|Vietnamesisch — 9 Tonspuren, 0 Audiodeskriptionen"
+  note: "Folgen 1–26 mit deutschem Ton — Tonspuren: de|Deutsch, tr|Türkisch, ru|Russisch, es|Spanisch (Lateinamerika), en|Englisch, hi|Hindi, ja|Japanisch, zh|Mandarin, vi|Vietnamesisch — 9 Tonspuren, 0 Audiodeskriptionen — Umrechnung: Netflix-Staffel 1 hat 13 Folgen (gemessen: Folge 1 und 13, dazwischen nicht geprüft), unser Titel zählt dieselbe Staffel mit 26 Folgen zu je 11 min (Netflix 13 zu je rund 24 min, Liste 13 + 13 gegen 26 + 26); gemessene Netflix-Folge 1 und 13 sind unsere Folge 1 und 26"
 - anilistId: 20605
   title: "Tokyo Ghoul"
   platform: netflix

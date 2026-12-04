@@ -6,6 +6,8 @@
 import { findeAnbieterZaehlung, findeHalbierteZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
 import { nurHalbierteZaehlweisePasst } from './lib/maengel-staffel.ts'
 import type { Title } from '../shared/types.ts'
+import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
+import { dubZeilenVon } from '../web/src/components/detail/dub-zeilen.ts'
 import { ordneMeldungZu, ordneNachStaffelliste } from './lib/folgenbereiche.ts'
 
 let fehler = 0
@@ -72,6 +74,23 @@ pruefe('Adresse über den Titel, wenn der Beleg keine url trägt', findeHalbiert
 pruefe('Adresse ohne Titel oder ohne Liste: kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/1' }).length === 0 && halbGefunden(titipo, {}).length === 0)
 pruefe('Titel ohne Folgenzahl: kein Verstoß', findeHalbierteZaehlung([titipo as never], halb2, () => [], () => [titel(1, 26), { id: 2, format: 'TV_SHORT' } as unknown as Title]).length === 0)
 pruefe('nurHalbierteZaehlweisePasst: ungerade Zahl wird aufgerundet (25 gegen 13)', nurHalbierteZaehlweisePasst([titel(1, 25)], [13]) && !nurHalbierteZaehlweisePasst([titel(1, 25)], [25]))
+
+// Anzeige: gemischte Zählweise (Netflix 1–13 neben 26) behauptet eine Lücke, die es nicht gibt; in unserer Zählung (1–26) steht nichts davon da.
+const tt = (key: string, params?: Record<string, string | number>): string => (params ? `${key}${JSON.stringify(params)}` : key)
+const kurzTitel = { id: 188066, format: 'TV_SHORT', episodes: 26, jpYear: 2018, jpEnd: '2018-03-27', streams: [] } as unknown as Title
+const netflixWeg = (bis: number) => ({ platform: 'netflix', url: 'https://www.netflix.com/title/81099976', dub: true, dubRanges: [{ from: 1, to: bis, dub: true }] }) as never
+const zeigen = (bis: number, folgen = 26) => {
+  const titelMit = { ...kurzTitel, episodes: folgen } as Title
+  const pille = folgenAuskunft({ releases: [], title: titelMit, t: tt as never, releaseJePlattform: new Map(), today: '2026-12-04' })(netflixWeg(bis))
+  const zeilen = dubZeilenVon({ title: titelMit, t: tt as never, releases: [], today: '2026-12-04' })(netflixWeg(bis))
+  return { pille, zeilen }
+}
+const gemischt = zeigen(13)
+pruefe('Anzeige gemischt (Netflix 1–13, Titel 26): behauptet „Nicht im Angebot: 14–26“', gemischt.zeilen.join().includes('14–26'), gemischt)
+const einheitlich = zeigen(26)
+pruefe('Anzeige einheitlich (unsere Zählung 1–26, Titel 26): Pille 1–26, keine Lücke', einheitlich.pille.includes('1–26') && einheitlich.zeilen.length === 0, einheitlich)
+const einheitlich2 = zeigen(12, 12)
+pruefe('Anzeige einheitlich, zweite Serie (1–12 bei 12): Pille 1–12, keine Lücke', einheitlich2.pille.includes('1–12') && einheitlich2.zeilen.length === 0, einheitlich2)
 
 // Schreibweg: Liste ab Staffel 2 wird keinem Titel zugeordnet, auch nicht dem einzigen.
 const unsere = [{ id: 165159, titel: 'Beyblade X', folgen: 100 }]

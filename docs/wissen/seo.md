@@ -1,6 +1,6 @@
 # Suchmaschinen: was die Seiten liefern und was gemessen ist
 
-Chronik zu `pipeline/build-share-pages.ts` und `pipeline/lib/{startseite,titel-seite,titel-umfeld,titel-verzeichnis,sitemap-datum,seiten-erreichbar}.ts`. Ältere Befunde zu den Teilen-Seiten (07.09.2026: 62 von 664 Seiten indexiert, `Gefunden – zurzeit nicht indexiert`) stehen als Kommentar an `body()` und im Statusarchiv. Analyse mit Konkurrenz und Suchbegriffen: `daniel-zum-abarbeiten/berichte/seo-analyse-2026-10-13.md`.
+Chronik zu `pipeline/build-share-pages.ts` und `pipeline/lib/{startseite,titel-seite,titel-umfeld,titel-verzeichnis,sitemap-datum,seiten-erreichbar}.ts`. Ältere Befunde zu den Teilen-Seiten (07.09.2026: 62 von 664 Seiten indexiert, `Gefunden – zurzeit nicht indexiert`) stehen als Kommentar an `body()` und im Statusarchiv. Analyse mit Konkurrenz und Suchbegriffen: `daniel-zum-abarbeiten/berichte/seo-analyse-2026-10-13.md` (Stand unklar, Pfad fehlt: nie in Git eingecheckt, `git log --all` leer).
 
 ## Ausgangsstand 13.10.2026 (Search Console, 07.08.–10.10.2026)
 

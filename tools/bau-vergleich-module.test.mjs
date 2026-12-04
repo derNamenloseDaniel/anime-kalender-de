@@ -22,12 +22,18 @@ const schreibe = (ort, pfad, text) => {
   mkdirSync(path.dirname(path.join(ort, pfad)), { recursive: true })
   writeFileSync(path.join(ort, pfad), text)
 }
+// Der Vergleichsbau legt im Baum einen Commit an; der CI-Runner hat keine globale Git-Kennung (Lauf 145433831975: Exit 1, kein Protokoll).
+// Das Kind läuft ohne globale und Systemkonfiguration (wie im Runner), damit der Test auch auf Entwicklerrechnern gleich prüft.
+const LEERE_KONFIG = path.join(wurzel, 'leere-gitconfig')
+const KENNUNG = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }
+const OHNE_KONFIG = { GIT_CONFIG_GLOBAL: LEERE_KONFIG, GIT_CONFIG_NOSYSTEM: '1' }
 const tsxAttrappe = (ort, marke) => {
   schreibe(ort, 'node_modules/tsx/package.json', '{"name":"tsx","version":"0.0.0","type":"module","exports":"./index.mjs"}\n')
   schreibe(ort, 'node_modules/tsx/index.mjs', `console.log('TSX-VON-${marke}')\n`)
 }
 
 try {
+  writeFileSync(LEERE_KONFIG, '')
   // --- Einheiten ---
   const a = path.join(wurzel, 'einheit-a')
   const b = path.join(wurzel, 'einheit-b')
@@ -100,7 +106,7 @@ try {
       cwd: arbeit,
       encoding: 'utf8',
       timeout: 120_000,
-      env: { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, CI: 'true', BAU_VERGLEICH_KATALOG: '' },
+      env: { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, CI: 'true', BAU_VERGLEICH_KATALOG: '', ...OHNE_KONFIG, ...KENNUNG },
     })
     const ablage = path.join(tmp, 'bau-vergleich')
     const protokolle = readdirSync(ablage, { withFileTypes: true })
@@ -112,7 +118,7 @@ try {
   const ohne = lauf('ohne', null)
   const meldung = `${ohne.r.stdout}\n${ohne.r.stderr}`
   assert.equal(ohne.r.status, 1, `Arbeitsbaum ohne node_modules: Vergleich läuft und findet den Unterschied (Exit 1, nicht 2)\n${meldung}`)
-  assert.equal(ohne.protokolle.length, 2, 'beide Bauten haben ein Protokoll')
+  assert.equal(ohne.protokolle.length, 2, `beide Bauten haben ein Protokoll\n${meldung}`)
   for (const p of ohne.protokolle) assert.match(p, /^exit 0\n[\s\S]*TSX-VON-HAUPT/, 'Bau lief mit dem tsx des Hauptordners')
 
   const mit = lauf('mit', 'ARBEIT')

@@ -42,6 +42,7 @@ assert.equal(wartetBisTermin([weg('2026-12-04')], [termin(1, '2026-12-10', { pla
 assert.equal(wartetBisTermin([weg('2026-12-04')], [termin(1, '2026-12-10', { dateMeaning: 'airs-on' })], HEUTE), false, 'nur „available-from“')
 assert.equal(wartetBisTermin([weg('2026-12-04')], [termin(1, '2026-12-10', { platform: 'netflix' })], HEUTE), false, 'nur ein Prime-Termin')
 assert.equal(wartetBisTermin([], [termin(1, '2026-12-10')], HEUTE), false, 'ohne Beleg wartet nichts')
+assert.equal(wartetBisTermin([{ dub: true, checkedAt: '2026-12-04' }], [termin(1, '2026-12-10')], HEUTE), false, 'Gegenfall: ein Urteil ohne Adresse ist kein „weg“')
 
 /* Der Wächter-Kern: wartet zählt gesondert, weder ungeklärt noch Verstoß; ohne `wartend` bleibt es beim alten Urteil. */
 const titel = [{ id: 1, slug: 't-1', titleEn: 'Testtitel 1', streams: [] }]
@@ -67,13 +68,17 @@ const FAELLE = [
   [900004, 'Wegmitseite', '2099-01-01', "  available: false\n  checkedAt: '2026-12-04'"],
   [900005, 'Ohnebeleg', '2099-01-01', null],
   [900006, 'Wegnachtermin', '2099-01-01', "  available: false\n  checkedAt: '2099-06-01'"],
+  /* Keine Termin-Pille: die Suche steht als Verweis am Titel. Die Regel gilt nur für Termin-Pillen, hier bleibt „geprüft ist geprüft“. */
+  [900007, 'Ohnetermin', null, "  available: false\n  checkedAt: '2026-12-04'"],
 ]
+const OHNE_TERMIN = 900007
 const wurzel = mkdtempSync(join(tmpdir(), 'wartet-kulisse-'))
 try {
-  schreibe(wurzel, 'public/data/titles.json', FAELLE.map(([id, name]) => ({ id, titleDe: name, format: 'TV', episodes: 12, jpYear: 2015, streams: [] })))
+  const streamsVon = (id, name) => (id === OHNE_TERMIN ? [{ platform: 'primevideo', url: SUCHE(name) }] : [])
+  schreibe(wurzel, 'public/data/titles.json', FAELLE.map(([id, name]) => ({ id, titleDe: name, format: 'TV', episodes: 12, jpYear: 2015, streams: streamsVon(id, name) })))
   schreibe(wurzel, 'public/data/cartoons.json', [])
-  schreibe(wurzel, 'public/data/releases.json', FAELLE.map(([id, , start]) => termin(id, start)))
-  schreibe(wurzel, 'data/suchadressen-offen.json', FAELLE.map(([id, name]) => ({ id, titel: name, plattform: 'primevideo', url: SUCHE(name), termin: true })))
+  schreibe(wurzel, 'public/data/releases.json', FAELLE.filter(([id]) => id !== OHNE_TERMIN).map(([id, , start]) => termin(id, start)))
+  schreibe(wurzel, 'data/suchadressen-offen.json', FAELLE.filter(([id]) => id !== OHNE_TERMIN).map(([id, name]) => ({ id, titel: name, plattform: 'primevideo', url: SUCHE(name), termin: true })))
   for (const datei of ['anbieter-staffeln', 'kanal-widerspruch', 'link-check', 'anisearch', 'justwatch-audio']) schreibe(wurzel, `data/${datei}.json`, {})
   schreibe(wurzel, 'data/anbieter-vorschlaege.json', [])
   schreibe(wurzel, 'data/pruefliste-regeln.json', { erweitert: true })
@@ -85,7 +90,7 @@ try {
     assert.equal(lauf.status, 0, `${skript}: ${lauf.stderr}`)
   }
   const auftraege = Object.values(JSON.parse(readFileSync(join(wurzel, 'public/data/prime-suche.json'), 'utf8'))).map((e) => e.id).sort()
-  assert.deepEqual(auftraege, [900002, 900005, 900006], 'auf der Liste: Ablauf, ohne Beleg, „weg“ nach dem Termin; nicht: Wartet, Seitenbeleg, „weg“ mit Seite')
+  assert.deepEqual(auftraege, [900002, 900005, 900006], 'auf der Liste: Ablauf, ohne Beleg, „weg“ nach dem Termin; nicht: Wartet, Seitenbeleg, „weg“ mit Seite, Verweis ohne Termin-Pille')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

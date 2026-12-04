@@ -389,7 +389,7 @@ https://claude.ai/artifact/AEJUirTAgvme2kH4m8uHpH) und sie in zwei Runden kommen
   interessant, und als Liste kämpfen sie nicht mit dem Fernseh-Kasten um Platz. Der TV-Kasten füllt
   die Zeilenhöhe (`h-full` im absolut positionierten Rahmen) und scrollt darin; wächst die
   Mittelspalte durch den Disc-Kasten, wächst er mit. Ein Klick auf einen Titel öffnet das Panel mit
-  dem Stream/Disc-Umschalter auf **„Disc"** (`detail/disc-start.ts`, 30.09.2026); der Umschalter
+  dem Stream/Disc-Umschalter auf **„Disc"** (`detail/disc-start.ts`, 30.09.2026; Datei seit 05.10.2026 gelöscht, Commit `3526929247` „Stufe 1d“, laut Commit-Text merken sich Disc-Klicks seither `disc=1` in der Adresse; im heutigen `web/src` ohne Treffer auf `disc=1`, der Ersatzweg ist ungeklärt); der Umschalter
   selbst liegt in `detail/umschalter.tsx`. Bilder: `docs/woche-im-handel*.png`.
 - **Staffelstart und Staffelfinale** nehmen zwei Spalten ein, das Cover füllt die Breite, der Text
   steht wie bei jeder Kachel darunter (Daniel: kein geteiltes Cover/Text). `istStaffelfinale()`:
@@ -758,7 +758,7 @@ und die Prüfung im Browser entfällt.
 
 ## TBT-Befund nach 501–503 und Plakat Dress-Up Darling (08.10.2026)
 
-Messung ohne Netz auf den gebauten Ständen (Playwright, Seite aus `dist/` über `page.route`, Handy 390 × 844, CDP 1,6 Mbit/s × 4 als Ersatz für gzip, 150 ms, CPU 4×, Median von 5, 12 s): TBT vor 501 (`0e6bae771`) 260 ms, nach 501 258, nach 502 291, nach 503 271 ms; Desktop 348 / 323 / 320 / 366 ms — kein Sprung, Streuung ±40 ms. Die Live-Seite maß am selben Abend 393–507 ms (acht Läufe `perf.cjs`), nicht 0,9 s; der Wert 0,9 ließ sich nicht wiederholen. Lange Aufgaben (Handy, 4× CPU): erster Aufbau der Woche 4 Stück zu 60–250 ms (die 200+-ms-Aufgabe ist eine erzwungene Layoutberechnung durch `klebendeUnterkante()` beim Sprung zu heute), und eine Aufgabe 90–140 ms beim Einsetzen der vollen Daten (React-Neuzeichnen, kein `JSON.parse`). Letztere läuft jetzt als `startTransition` (Handy 90 → 55 ms, Desktop 95–140 → 91 ms).
+Messung ohne Netz auf den gebauten Ständen (Playwright, Seite aus `dist/` über `page.route`, Handy 390 × 844, CDP 1,6 Mbit/s × 4 als Ersatz für gzip, 150 ms, CPU 4×, Median von 5, 12 s): TBT vor 501 (`0e6bae771`) 260 ms, nach 501 258, nach 502 291, nach 503 271 ms; Desktop 348 / 323 / 320 / 366 ms — kein Sprung, Streuung ±40 ms. Die Live-Seite maß am selben Abend 393–507 ms (acht Läufe `perf.cjs`, ein Wegwerf-Messskript, nie ins Repo eingecheckt: `git log --all -- perf.cjs` leer, Stand 04.12.2026), nicht 0,9 s; der Wert 0,9 ließ sich nicht wiederholen. Lange Aufgaben (Handy, 4× CPU): erster Aufbau der Woche 4 Stück zu 60–250 ms (die 200+-ms-Aufgabe ist eine erzwungene Layoutberechnung durch `klebendeUnterkante()` beim Sprung zu heute), und eine Aufgabe 90–140 ms beim Einsetzen der vollen Daten (React-Neuzeichnen, kein `JSON.parse`). Letztere läuft jetzt als `startTransition` (Handy 90 → 55 ms, Desktop 95–140 → 91 ms).
 Dress-Up Darling (AniList 132405): dHash-Abstand AniList-Cover gegen TMDB-Plakat = 16 (Schwelle 18, also gleiches Motiv). Die Live-Datei `public/data/synopses/21.json` (134.250 Byte) enthält den Eintrag 132405 samt `cg` nicht, die im Repo (152.179 Byte, `08bd2d45f`) schon — ohne `cg` gibt es kein großes Plakat. Ursache liegt im ausgelieferten Bestand, nicht an der Schwelle.
 
 ## Ein Werk, das auch Anime ist, ist kein Cartoon: Rooster Fighter (09.10.2026)
@@ -1490,3 +1490,20 @@ Klasse (Nachbau der Auswahl `ausgaben[0]` mit `url` über alle Titel mit Eintrag
 ## Belegart am Weg: `dubBeleg` (03.12.2026, Daniel: „wie genau wir es belegt haben“)
 
 Der Bau setzt `dub: true` an über dreißig Stellen (`grep -n "dub = true\|dub: true" pipeline/bau/*.ts`) und hält die Ursache nicht fest. `pipeline/bau/beleg-art.ts` schreibt deshalb vor der Auslieferung (`13-schreiben.ts`, nach `tonDerKanalWege`, Lader `beleg-art-laden.ts`) den **stärksten Beleg, den die Quelldateien für den Weg nennen**, als `StreamLink.dubBeleg` (ein Text, das Panel liest nur ihn): `hand@JJJJ-MM-TT` (`dub-confirmed.yaml` samt Termin-Zitat, je Adresse, sonst je Anbieter des Titels; jüngstes Prüfdatum), `katalog@JJJJ-MM-TT` (`crunchyroll-dub.json`, nur Crunchyroll; je Serienkennung entscheidet der jüngste Abruf, `gruppiereJeKennung`), `meldung` (`prime-zugeordnet.json` über `leseZugeordnet`, also ohne gesperrte Seiten; nur Prime), `tonspur` (`motnTon`), in dieser Reihenfolge der Stärke. Keine Spur für ADN-Sprachcode, Termin des Anbieters und Messurteile der Linkprüfung: der Weg behält den Kernsatz. Wege mit `dubAbgeleitet` bekommen nichts. Eine Quelle ist eine Aussage über die Quelldatei, keine Aussage, dass genau sie `dub` gesetzt hat. Messung an `public/data` (Stand 03.12.2026): 2208 belegte Wege ohne `dubAbgeleitet`, 1973 mit Beleg (stärkster: hand 1267, katalog 620, meldung 86; `tonspur` kennt nur der Bau), 235 ohne; titles.json +58,4 KB roh / +7,4 KB gzip (869,5 → 877,0), titles-core.json +24,0 KB / +2,7 KB gzip (227,0 → 229,7). Als Liste aller Belege eines Wegs (vorher gemessen) wären es +67 KB / +8,2 KB und +27 KB / +2,9 KB gewesen; 416 Wege hatten mehrere, die das Panel nie zeigt. Start-Budget laut Kettenlog: 173,6 KB vor, 173,7 KB nach dem PR-Code (die Daten kommen erst mit dem nächsten Datenbau; erwartet rund 176,4 KB von 190 KB). Wächter `pipeline/check-beleg-art.ts` (Quellen und Vorrang), `check-beleg-art-lader.ts` (Lader mit Kulisse), `check-beleg-abzeichen.ts` (Anzeige).
+
+## `hauptstaffeln`: TV-Teil mit `beiwerk: true` zählt immer, ONA mit `beiwerk` nie (04.12.2026, Auftrag Q6az, nur Befund)
+
+Regel heute (`shared/titles.ts`, `hauptstaffelnAllerTeile`): Gibt es einen TV-Teil, zählt **jeder** TV-Teil (Zeile `m.format === 'TV' || langeOna.includes(m)`), auch mit `beiwerk`. ONA zählen nur ohne `beiwerk`. Ohne TV-Teil fallen Teile mit `beiwerk` heraus. `beiwerk` kommt aus AniList `PARENT` (`FranchiseMember.beiwerk`).
+
+Absicht: kein Commit- oder PR-Text sagt, dass TV mit `beiwerk` bewusst zählt. `ffe91126bc` (13.09.2026, Staffelzählung) und `258b75890d` (16.09.2026, Streaming-Staffeln) behandeln `beiwerk` nur für ONA; die Marke wurde für chinesische ONA-Specials eingeführt (Kommentar an `FranchiseMember.beiwerk`). Die TV-Seite ist also nicht entschieden, nicht belegt als gewollt.
+
+Messung am Bestand (`public/data/franchises.json`, 918 Reihen, 04.12.2026, Stand Zweig zug): 23 Reihen haben einen TV-Teil mit `beiwerk: true`, in 3 davon (Kiss × Sis 5042, Super Sonico 20455, Rokujouma 20638) ist **jeder** TV-Teil Beiwerk. Ließe man TV-Beiwerk nicht zählen, änderte sich in allen 23 die Zahl der TV-Staffeln (Verteilung vorher→nachher z. B. 2→1 in 4, 3→2 in 5, 16→13 in 1).
+
+Die Beispiele stützen keine einheitliche Änderung, die AniList-Marke trifft Echtes und Unechtes:
+- Full Metal Panic (71): „Fumoffu“ (72) ist die echte zweite Staffel, hat aber `beiwerk`; Nichtzählen ließe die zweite Staffel aus der Zählung fallen.
+- Haruhi Suzumiya (849): „Das Verschwinden der Yuki Nagato“ (20566) ist ein Spin-off, Nichtzählen wäre richtig.
+- One Piece (21): „One Piece Log: Fish-Man Island Saga“ (183423) ist eine Zusammenfassung, Nichtzählen wäre richtig.
+- Hamtaro (508) und Chibi Maruko-chan (951): der Haupteintrag selbst trägt `beiwerk`; Nichtzählen nähme der Reihe ihre erste Staffel.
+- Duel Masters (1685): drei Teile mit `beiwerk` (1685, 10525, 98378) neben 13 ohne.
+
+Folge: ein pauschaler Fix (TV mit `beiwerk` nicht zählen) wäre falsch; sinnvoll wäre nur eine Einzelzuordnung (Ausnahmeliste) oder eine bessere Herkunft der Marke. Kein Code geändert. Offene Frage: gewollt? (Haupteinträge mit `beiwerk` und Fumoffu sprechen für „TV zählt immer“.) Die Messung ist ein Wegwerfskript über die Datei, kein Wächter.

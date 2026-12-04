@@ -1,0 +1,1433 @@
+[
+  {
+    "name": "tools/shared-ungetestet.mjs:55 Argumente getauscht ohneKommentar",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ohneKommentar(pfad, text)",
+        "ersetze": "ohneKommentar(text, pfad)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:55 Parameter am Aufrufort entfernt ohneKommentar (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ohneKommentar(pfad, text)",
+        "ersetze": "ohneKommentar(text)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:55 Parameter am Aufrufort entfernt ohneKommentar (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ohneKommentar(pfad, text)",
+        "ersetze": "ohneKommentar(pfad)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:55 Argument → Nachbar ohneKommentar (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ohneKommentar(pfad, text)",
+        "ersetze": "ohneKommentar(text, text)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:55 Argument → Nachbar ohneKommentar (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ohneKommentar(pfad, text)",
+        "ersetze": "ohneKommentar(pfad, pfad)",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "liste.push({ pfad, code, woerter: new Set(code.match(/[\\w$]+/g) ?? []) })",
+        "ersetze": "void 0",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Parameter am Aufrufort entfernt liste.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "liste.push({ pfad, code, woerter: new Set(code.match(/[\\w$]+/g) ?? []) })",
+        "ersetze": "liste.push()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Objekt-Eigenschaft entfernt pfad",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "pfad",
+        "ersetze": "...{}",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Objekt-Eigenschaft entfernt code",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "code",
+        "ersetze": "...{}",
+        "zeile": 56,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Objekt-Eigenschaft entfernt woerter",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woerter: new Set(code.match(/[\\w$]+/g) ?? [])",
+        "ersetze": "...{}",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "new Set(code.match(/[\\w$]+/g) ?? [])",
+        "ersetze": "new Set()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:56 Parameter am Aufrufort entfernt code.match (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "code.match(/[\\w$]+/g)",
+        "ersetze": "code.match()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:58 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return liste",
+        "ersetze": "{ if (false) return liste }",
+        "zeile": 58
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:63 Parameter am Aufrufort entfernt testCode (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "testCode(dateien)",
+        "ersetze": "testCode()",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Parameter am Aufrufort entfernt tests.some (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "tests.some((t) => nenntSkript(t.code, pfad))",
+        "ersetze": "tests.some()",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Argumente getauscht nenntSkript",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "nenntSkript(t.code, pfad)",
+        "ersetze": "nenntSkript(pfad, t.code)",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Parameter am Aufrufort entfernt nenntSkript (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "nenntSkript(t.code, pfad)",
+        "ersetze": "nenntSkript(pfad)",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Parameter am Aufrufort entfernt nenntSkript (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "nenntSkript(t.code, pfad)",
+        "ersetze": "nenntSkript(t.code)",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Argument → Nachbar nenntSkript (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "nenntSkript(t.code, pfad)",
+        "ersetze": "nenntSkript(pfad, pfad)",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:67 Argument → Nachbar nenntSkript (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "nenntSkript(t.code, pfad)",
+        "ersetze": "nenntSkript(t.code, t.code)",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:68 Argumente getauscht exportierteFunktionen",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "exportierteFunktionen(pfad, text)",
+        "ersetze": "exportierteFunktionen(text, pfad)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:68 Parameter am Aufrufort entfernt exportierteFunktionen (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "exportierteFunktionen(pfad, text)",
+        "ersetze": "exportierteFunktionen(text)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:68 Parameter am Aufrufort entfernt exportierteFunktionen (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "exportierteFunktionen(pfad, text)",
+        "ersetze": "exportierteFunktionen(pfad)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:68 Argument → Nachbar exportierteFunktionen (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "exportierteFunktionen(pfad, text)",
+        "ersetze": "exportierteFunktionen(text, text)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:68 Argument → Nachbar exportierteFunktionen (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "exportierteFunktionen(pfad, text)",
+        "ersetze": "exportierteFunktionen(pfad, pfad)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:69 Parameter am Aufrufort entfernt tests.filter((t) => t.woerter.has(name)).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "tests.filter((t) => t.woerter.has(name)).map((t) => t.pfad)",
+        "ersetze": "tests.filter((t) => t.woerter.has(name)).map()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:69 Parameter am Aufrufort entfernt tests.filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "tests.filter((t) => t.woerter.has(name))",
+        "ersetze": "tests.filter()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:69 Parameter am Aufrufort entfernt t.woerter.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "t.woerter.has(name)",
+        "ersetze": "t.woerter.has()",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:70 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "treffer.length ? 'getestet' : modulGenannt ? 'modulGetestet' : 'unberuehrt'",
+        "ersetze": "treffer.length ? modulGenannt ? 'modulGetestet' : 'unberuehrt' : 'getestet'",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:70 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "modulGenannt ? 'modulGetestet' : 'unberuehrt'",
+        "ersetze": "modulGenannt ? 'unberuehrt' : 'modulGetestet'",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "zeilen.push({ modul: pfad, name, art, tests: treffer })",
+        "ersetze": "void 0",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Parameter am Aufrufort entfernt zeilen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "zeilen.push({ modul: pfad, name, art, tests: treffer })",
+        "ersetze": "zeilen.push()",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Objekt-Eigenschaft entfernt modul",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "modul: pfad",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "name",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Objekt-Eigenschaft entfernt art",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "art",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:71 Objekt-Eigenschaft entfernt tests",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "tests: treffer",
+        "ersetze": "...{}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:74 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return zeilen",
+        "ersetze": "{ if (false) return zeilen }",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:79 Parameter am Aufrufort entfernt bewerte (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "bewerte(dateien)",
+        "ersetze": "bewerte()",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Objekt-Eigenschaft entfernt unberuehrt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "unberuehrt: 0",
+        "ersetze": "...{}",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 80,
+        "nr": 1
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Objekt-Eigenschaft entfernt modulGetestet",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "modulGetestet: 0",
+        "ersetze": "...{}",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 80,
+        "nr": 2
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Objekt-Eigenschaft entfernt funktionen",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "funktionen: zeilen.length",
+        "ersetze": "...{}",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:80 Objekt-Eigenschaft entfernt ungetestet",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "ungetestet: []",
+        "ersetze": "...{}",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:82 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "art === 'getestet'",
+        "ersetze": "art !== 'getestet'",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:83 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "stand.ungetestet.push({ modul, name, art })",
+        "ersetze": "void 0",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:83 Parameter am Aufrufort entfernt stand.ungetestet.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "stand.ungetestet.push({ modul, name, art })",
+        "ersetze": "stand.ungetestet.push()",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:83 Objekt-Eigenschaft entfernt modul",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "modul",
+        "ersetze": "...{}",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:83 Objekt-Eigenschaft entfernt name",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "name",
+        "ersetze": "...{}",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:83 Objekt-Eigenschaft entfernt art",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "art",
+        "ersetze": "...{}",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:89 Zahl 3 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "3",
+        "ersetze": "0",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:92 Parameter-Vorgabe → 0 filter",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "filter = null",
+        "ersetze": "filter = 0",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:93 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    })",
+        "ersetze": "{ if (false) return zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    }) }",
+        "zeile": 93
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:93 Parameter am Aufrufort entfernt zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    })",
+        "ersetze": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map()",
+        "zeile": 93
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:93 Parameter am Aufrufort entfernt zeilen\n    .filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)",
+        "ersetze": "zeilen\n    .filter()",
+        "zeile": 93
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:94 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "!filter || z.modul === filter || z.name === filter",
+        "ersetze": "!filter || z.modul === filter && z.name === filter",
+        "zeile": 94
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:94 || → &&",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "!filter || z.modul === filter",
+        "ersetze": "!filter && z.modul === filter",
+        "zeile": 94
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:94 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.modul === filter",
+        "ersetze": "z.modul !== filter",
+        "zeile": 94
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:94 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.name === filter",
+        "ersetze": "z.name !== filter",
+        "zeile": 94
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:97 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.art !== 'getestet'",
+        "ersetze": "z.art === 'getestet'",
+        "zeile": 97
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:98 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''",
+        "ersetze": "z.tests.length > WOHER_MAX ? '' : `, … (+${z.tests.length - WOHER_MAX})`",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:98 > → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.length > WOHER_MAX",
+        "ersetze": "z.tests.length >= WOHER_MAX",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:98 > → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.length > WOHER_MAX",
+        "ersetze": "z.tests.length <= WOHER_MAX",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`",
+        "ersetze": "{ if (false) return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}` }",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Parameter am Aufrufort entfernt z.tests.slice(0, WOHER_MAX).join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.slice(0, WOHER_MAX).join(', ')",
+        "ersetze": "z.tests.slice(0, WOHER_MAX).join()",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Argumente getauscht z.tests.slice",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.slice(0, WOHER_MAX)",
+        "ersetze": "z.tests.slice(WOHER_MAX, 0)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Parameter am Aufrufort entfernt z.tests.slice (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.slice(0, WOHER_MAX)",
+        "ersetze": "z.tests.slice(WOHER_MAX)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Parameter am Aufrufort entfernt z.tests.slice (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "z.tests.slice(0, WOHER_MAX)",
+        "ersetze": "z.tests.slice(0)",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:99 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:105 Parameter am Aufrufort entfernt args.indexOf (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "args.indexOf('--woher')",
+        "ersetze": "args.indexOf()",
+        "zeile": 105
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:106 < → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "i < 0",
+        "ersetze": "i <= 0",
+        "zeile": 106
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:106 < → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "i < 0",
+        "ersetze": "i >= 0",
+        "zeile": 106
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:106 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 106
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:107 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 107
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:108 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return wert && !wert.startsWith('--') ? wert : null",
+        "ersetze": "{ if (false) return wert && !wert.startsWith('--') ? wert : null }",
+        "zeile": 108
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:108 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "wert && !wert.startsWith('--') ? wert : null",
+        "ersetze": "wert && !wert.startsWith('--') ? null : wert",
+        "zeile": 108
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:108 && → ||",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "wert && !wert.startsWith('--')",
+        "ersetze": "wert || !wert.startsWith('--')",
+        "zeile": 108
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:108 Parameter am Aufrufort entfernt wert.startsWith (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "wert.startsWith('--')",
+        "ersetze": "wert.startsWith()",
+        "zeile": 108
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:154 Parameter am Aufrufort entfernt woherFilter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherFilter(process.argv)",
+        "ersetze": "woherFilter()",
+        "zeile": 154
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:155 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "filter !== undefined",
+        "ersetze": "filter === undefined",
+        "zeile": 155
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Argumente getauscht woherZeilen",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "ersetze": "woherZeilen(filter, bewerte(liesDateien(wurzel)))",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Parameter am Aufrufort entfernt woherZeilen (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "ersetze": "woherZeilen(filter)",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Parameter am Aufrufort entfernt woherZeilen (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "ersetze": "woherZeilen(bewerte(liesDateien(wurzel)))",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Argument → Nachbar woherZeilen (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "ersetze": "woherZeilen(filter, filter)",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Argument → Nachbar woherZeilen (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "ersetze": "woherZeilen(bewerte(liesDateien(wurzel)), bewerte(liesDateien(wurzel)))",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Parameter am Aufrufort entfernt bewerte (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "bewerte(liesDateien(wurzel))",
+        "ersetze": "bewerte()",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:156 Parameter am Aufrufort entfernt liesDateien (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "liesDateien(wurzel)",
+        "ersetze": "liesDateien()",
+        "zeile": 156
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:158 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts oder Funktionsname).`)",
+        "ersetze": "void 0",
+        "zeile": 158
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:158 Parameter am Aufrufort entfernt console.error (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts oder Funktionsname).`)",
+        "ersetze": "console.error()",
+        "zeile": 158
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:159 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return 1",
+        "ersetze": "{ if (false) return 1 }",
+        "zeile": 159
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:159 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 159
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:161 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "console.log(z)",
+        "ersetze": "void 0",
+        "zeile": 161
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:161 Parameter am Aufrufort entfernt console.log (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "console.log(z)",
+        "ersetze": "console.log()",
+        "zeile": 161
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:162 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "return 0",
+        "ersetze": "{ if (false) return 0 }",
+        "zeile": 162
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:162 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 162
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:192 Parameter am Aufrufort entfernt process.argv.slice (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "process.argv.slice(2)",
+        "ersetze": "process.argv.slice()",
+        "zeile": 192
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:192 Zahl 2 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "2",
+        "ersetze": "0",
+        "zeile": 192
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:193 Parameter am Aufrufort entfernt args.find (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--woher')",
+        "ersetze": "args.find()",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:193 && → ||",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "!a.startsWith('--') && args[i - 1] !== '--woher'",
+        "ersetze": "!a.startsWith('--') || args[i - 1] !== '--woher'",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:193 Parameter am Aufrufort entfernt a.startsWith (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "a.startsWith('--')",
+        "ersetze": "a.startsWith()",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:193 !== → ===",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "args[i - 1] !== '--woher'",
+        "ersetze": "args[i - 1] === '--woher'",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/shared-ungetestet.mjs:193 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/shared-ungetestet.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/shared-ungetestet.test.mjs"
+    ]
+  }
+]

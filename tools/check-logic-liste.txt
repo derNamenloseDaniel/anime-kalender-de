@@ -284,8 +284,10 @@ pipeline/check-empfehlung-ansicht.ts
 pipeline/check-empfehlung-detail.ts
 pipeline/check-empfehlung-duell-lauf.ts
 pipeline/check-empfehlung-duell.ts
+pipeline/check-empfehlung-einstieg-indizes-0412.ts
 pipeline/check-empfehlung-fortsetzen.ts
 pipeline/check-empfehlung-kern.ts
+pipeline/check-empfehlung-pool-reihe.ts
 pipeline/check-empfehlung-reise-speicher.ts
 pipeline/check-empfehlung-sichtbar.ts
 pipeline/check-empfehlung-speicher.ts
@@ -293,6 +295,7 @@ pipeline/check-empfehlung-view-fremder-pool.ts
 pipeline/check-empfehlung.ts
 pipeline/check-episodentitel.ts
 pipeline/check-erscheint-erst.ts
+pipeline/check-erstausgabe-entscheidungen.ts
 pipeline/check-erstausgabe-laufzeit.ts
 pipeline/check-erstausgabe-ohne-weg.ts
 pipeline/check-erstausgabe.ts
@@ -450,6 +453,7 @@ pipeline/check-kalender-filter.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
 pipeline/check-kanal-abgehakt.ts
+pipeline/check-kanal-anbieter-eigen-0412.ts
 pipeline/check-kanal-anbieter-weg.ts
 pipeline/check-kanal-aussortieren.ts
 pipeline/check-kanal-erbt.ts
@@ -521,6 +525,7 @@ pipeline/check-meldungen-liste.ts
 pipeline/check-meldungen-ohne-release.ts
 pipeline/check-meldungs-auffaelligkeiten.ts
 pipeline/check-messbelege-kalender.ts
+pipeline/check-messung-eigene-saison.ts
 pipeline/check-minuten-takt.ts
 pipeline/check-monitor-statistik.ts
 pipeline/check-motn-reihe.ts
@@ -705,6 +710,10 @@ pipeline/check-serien-vorsatz.ts
 pipeline/check-serienbeleg-folgenbereich.ts
 pipeline/check-share-pages-doppellauf.ts
 pipeline/check-shared-bereiche-tmdb-part.ts
+pipeline/check-shared-kanal-staffel-datum-0412.ts
+pipeline/check-shared-meldungen.ts
+pipeline/check-shared-part-prime-kanal-0412.ts
+pipeline/check-shared-sichtbarkeit-0412.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts
@@ -838,6 +847,7 @@ pipeline/check-tmdb-suche.ts
 pipeline/check-tmdb-suchfehler.ts
 pipeline/check-tmdb-von-hand-abgeleitet.ts
 pipeline/check-toggo-adresse-stabil.ts
+pipeline/check-toggo-offen-grenzen.ts
 pipeline/check-toggo-seiten-bestand-lauf.ts
 pipeline/check-toggo-seiten-verdrahtung.ts
 pipeline/check-toggo-seiten.ts
@@ -945,6 +955,7 @@ tools/buehne-zellenhoehe.test.ts
 tools/check-patchnotes-pflicht.mjs
 tools/design-klassen.mjs
 tools/design-kontrast.mjs
+tools/detektiv-ungetestet.mjs
 tools/dienst-fetch.test.ts
 tools/effekt-abhaengigkeiten.test.ts
 tools/feste-uhr.test.ts

@@ -1,0 +1,111 @@
+/** Test für tools/daten-detektiv/regeln-titel.ts, Regeln DD-05 (`coverFehltTrotzQuelle`), DD-18 (`wegFelder`), DD-22 (`folgenzahlGegenAnisearch`): Fixture-Bestand, kein Datensatz-Zugriff. */
+import assert from 'node:assert/strict'
+import { coverFehltTrotzQuelle, wegFelder, folgenzahlGegenAnisearch } from './daten-detektiv/regeln-titel.ts'
+
+const titel = (id, extra = {}) => ({ id, slug: `t${id}`, titleRomaji: `Name ${id}`, jpYear: 2020, episodes: 12, streams: [], ...extra })
+const leer = { titles: [], ohneSynchro: [], releases: [], anisearchCover: {}, tmdbPoster: {}, anisearchFolgen: {} }
+const keys = (r) => r.treffer.map((t) => t.schluessel)
+
+// ---- DD-05 ----
+{
+  const b = {
+    ...leer,
+    titles: [titel(1), titel(2), titel(3), titel(4, { coverImage: 'x.jpg' }), titel(5), titel(6), titel(7, { coverImage: 'y.jpg' })],
+    anisearchCover: { 1: { cover: 'a.jpg' }, 4: { cover: 'b.jpg' }, 5: { cover: '' }, 6: { cover: 'c.jpg' } },
+    tmdbPoster: { 2: { p: '/p.jpg' }, 5: { p: '/q.jpg' }, 6: { p: '/r.jpg' }, 7: { p: '/s.jpg' } },
+  }
+  const r = coverFehltTrotzQuelle(b)
+  assert.equal(r.id, 'DD-05')
+  assert.deepEqual(keys(r), ['1', '2', '5', '6'], 'nur Titel ohne Cover, bei denen eine Zweitquelle eines kennt')
+  assert.match(r.treffer[0].text, /kein Cover, anisearch-cover\.json kennt eines/)
+  assert.match(r.treffer[1].text, /kein Cover, tmdb-poster\.json kennt eines/)
+  assert.match(r.treffer[2].text, /tmdb-poster\.json/, 'leeres aniSearch-Cover zählt nicht, TMDB-Poster schon')
+  assert.match(r.treffer[3].text, /anisearch-cover\.json/, 'kennen beide eines, gewinnt aniSearch')
+  assert.equal(r.treffer[0].ort, '/t/t1/')
+  assert.equal(r.geprueft, 5, 'Nenner = Titel ohne Cover (1, 2, 3, 5, 6)')
+  assert.match(r.name, /\(5 von 7 ohne Cover\)/)
+  const kein = coverFehltTrotzQuelle({ ...b, anisearchCover: {}, tmdbPoster: {} })
+  assert.deepEqual(kein.treffer, [], 'ohne Zweitquelle kein Treffer')
+}
+
+// ---- DD-18: je Teilbedingung ein eigener Fall ----
+const weg = (url, extra = {}) => ({ platform: 'Prime', url, dub: true, ...extra })
+const wege = (b) => wegFelder({ ...leer, ...b })
+{
+  // entferntAm
+  const r = wege({ titles: [titel(1, { streams: [weg('u1', { entferntAm: '2026-10-01' })] }), titel(2, { streams: [weg('u2'), weg('u2b')] }), titel(3, { streams: [weg('u3', { entferntAm: '2026-09-01' })] })] })
+  assert.equal(r.id, 'DD-18')
+  assert.deepEqual(keys(r), ['1|u1|entfernt', '3|u3|entfernt'], 'nur Wege mit entferntAm')
+  assert.match(r.treffer[0].text, /Weg Prime trägt entferntAm 2026-10-01, steht aber unter streams/)
+  assert.equal(r.geprueft, 4, 'Nenner = Zahl der Wege (nicht der Titel) im Hauptbestand')
+}
+{
+  // dubRanges jenseits der Folgenzahl
+  const r = wege({
+    titles: [
+      titel(1, { streams: [weg('u1', { dubRanges: [{ from: 1, to: 13 }] })] }),
+      titel(2, { streams: [weg('u2', { dubRanges: [{ from: 1, to: 6 }, { from: 7, to: 15 }] })] }),
+      titel(3, { streams: [weg('u3', { dubRanges: [{ from: 1, to: 12 }] })] }),
+      titel(4, { episodes: undefined, streams: [weg('u4', { dubRanges: [{ from: 1, to: 99 }] })] }),
+      titel(5, { streams: [weg('u5')] }),
+    ],
+  })
+  assert.deepEqual(keys(r), ['1|u1|bereich', '2|u2|bereich'], 'Bereich bis Folge 13 bei 12 Folgen; genau 12 ist erlaubt; ohne Folgenzahl kein Treffer')
+  assert.match(r.treffer[0].text, /Prime-Bereich bis Folge 13 bei 12 Folgen/)
+  assert.match(r.treffer[1].text, /bis Folge 15 bei 12 Folgen/, 'größtes Bereichsende wird genannt')
+}
+{
+  // sharedWith gegen Zahl der Adressnutzer (ohneSynchro zählt mit, wird selbst nicht geprüft)
+  const r = wege({
+    titles: [
+      titel(1, { streams: [weg('gemeinsam', { sharedWith: 3 })] }),
+      titel(2, { streams: [weg('gemeinsam', { sharedWith: 3 })] }),
+      titel(3, { streams: [weg('falsch', { sharedWith: 3 })] }),
+      titel(4, { streams: [weg('falsch', { sharedWith: 3 })] }),
+      titel(5, { streams: [weg('ohne-angabe')] }),
+      titel(6, { streams: [weg('ohne-angabe')] }),
+      titel(7, { streams: [weg('einzeln', { sharedWith: 5 })] }),
+      titel(8, { streams: [weg('einzeln2')] }),
+    ],
+    ohneSynchro: [titel(90, { streams: [weg('gemeinsam', { sharedWith: 9 })] })],
+  })
+  assert.deepEqual(keys(r), ['3|falsch|shared', '4|falsch|shared', '5|ohne-angabe|shared', '6|ohne-angabe|shared'], 'gemeinsam: 2 + 1 hinter dem Toggle = 3 stimmt; falsch: 2 Nutzer, sharedWith 3 weicht ab; fehlende Angabe bei 2 Nutzern weicht ab')
+  assert.match(r.treffer[0].text, /Prime-Adresse bedient 2 Titel, sharedWith sagt 3/)
+  assert.match(r.treffer[2].text, /sharedWith sagt nichts/)
+  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('90|')), false, 'Einträge hinter dem Toggle werden nicht selbst geprüft')
+  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('7|')), false, 'Einzelnutzer mit sharedWith ≠ 1 ist kein Treffer')
+  assert.equal(r.geprueft, 8, 'Nenner nur Hauptbestand')
+}
+{
+  // gleiche Adresse, zwei Nutzer, sharedWith passt: kein Treffer
+  const r = wege({ titles: [titel(1, { streams: [weg('g', { sharedWith: 2 })] }), titel(2, { streams: [weg('g', { sharedWith: 2 })] })] })
+  assert.deepEqual(r.treffer, [])
+}
+
+// ---- DD-22 ----
+{
+  const af = (n) => ({ folgen: Array.from({ length: n }, (_, i) => ({ nr: i + 1 })) })
+  const b = {
+    ...leer,
+    titles: [
+      titel(1, { anisearchId: 101, episodes: 12 }), // 13 -> Abstand 1: kein Treffer
+      titel(2, { anisearchId: 102, episodes: 12 }), // 14 -> Abstand 2: Treffer
+      titel(3, { anisearchId: 103, episodes: 12 }), // 10 -> Abstand -2: Treffer
+      titel(4, { anisearchId: 104, episodes: 12 }), // 11 -> Abstand -1: kein Treffer
+      titel(5, { anisearchId: 105, episodes: 1, format: 'MOVIE' }), // Film: übersprungen
+      titel(6, { anisearchId: 106, episodes: undefined }), // keine Folgenzahl: übersprungen
+      titel(7, { anisearchId: 107, episodes: 12 }), // leere Liste: übersprungen
+      titel(8, { episodes: 12 }), // keine aniSearch-Kennung: übersprungen
+      titel(9, { anisearchId: 109, episodes: 24 }), // 50 -> Treffer
+    ],
+    anisearchFolgen: { 101: af(13), 102: af(14), 103: af(10), 104: af(11), 105: af(9), 106: af(30), 107: af(0), 8: af(40), 109: af(50) },
+  }
+  const r = folgenzahlGegenAnisearch(b)
+  assert.equal(r.id, 'DD-22')
+  assert.deepEqual(keys(r), ['2', '3', '9'], 'ab Abstand 2 in beide Richtungen')
+  assert.match(r.treffer[0].text, /12 Folgen laut AniList, aniSearch-Folgenliste hat 14/)
+  assert.equal(r.treffer[0].ort, '/t/t2/')
+  assert.equal(r.geprueft, 5, 'Nenner = geprüfte Titel (1, 2, 3, 4, 9); Film, ohne Folgenzahl, leere Liste, ohne Kennung zählen nicht')
+}
+
+console.log('daten-detektiv-regeln-titel.test: ok')

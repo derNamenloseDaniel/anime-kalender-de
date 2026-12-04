@@ -1,6 +1,6 @@
 /** Regeln der Schnellmessung (`worker/src/schnellmessung.ts`); hier, damit `check-logic` sie ohne Worker-Typen prüft. */
 
-/** Ab dieser Gesamtzeit gilt eine Messung als zu langsam. */
+/** Mehr als diese Gesamtzeit (genau so viel gilt noch als gut) macht eine Messung zu langsam. */
 export const LANGSAM_MS = 3000
 /** So viele schlechte Messungen in Folge lösen den Alarm aus; so viele gute schließen ihn. */
 export const SCHLECHT_IN_FOLGE = 3

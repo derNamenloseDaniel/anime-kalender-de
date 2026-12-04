@@ -57,6 +57,16 @@ const MHA = (): FranchiseMember[] => [
   tv(195322, '2026-01-05', 'My Hero Academia: Vigilantes Staffel 2', { episodes: 13, staffelQuelle: 2 }),
 ]
 
+/** The King’s Avatar, Werte aus `franchises.json` (nur ONA): die drei Specials-Folgen (aniSearch-Format „Web“, „In diesem Special zu …“) standen als „Staffel 2“, „2“ als 3 und „Season 3“ ebenfalls als 3. */
+const KA_NAME = 'The King’s Avatar'
+const KA = (): FranchiseMember[] => [
+  tv(98861, '2017-04-07', KA_NAME, { format: 'ONA' }),
+  tv(101410, '2018-04-26', 'The King’s Avatar Specials', { format: 'ONA', episodes: 3 }),
+  tv(102997, '2020-09-25', 'The King’s Avatar 2', { format: 'ONA' }),
+  tv(137735, '2024-05-31', 'Master of Skills Season 3', { format: 'ONA', episodes: 17 }),
+  tv(185726, '2024-12-14', 'Quanzhi Gaoshou: Rongyao Xiao Juchang', { format: 'ONA' }),
+]
+
 console.log('\nSpin-offs zählen nicht als Staffel:')
 {
   const liste = ladeAlleEigenenWerke()
@@ -93,6 +103,19 @@ console.log('\nSpin-offs zählen nicht als Staffel:')
   pruefe('My Hero Academia: die acht Hauptstaffeln heißen unverändert 1 bis 8', [21459, 21856, 100166, 104276, 117193, 139630, 163139, 182896].every((id, i) => nm[id] === String(i + 1)), nm)
   const nv = nummer(mha, MHA_NAME)
   pruefe('My Hero Academia: die Nummern der Hauptstaffeln sind vor und nach der Markierung gleich', [21459, 21856, 100166, 104276, 117193, 139630, 163139, 182896].every((id) => nm[id] === nv[id]), [nv, nm])
+}
+
+console.log('\nThe King’s Avatar: die Specials zählen nicht als Staffel:')
+{
+  const roh = KA()
+  pruefe('ohne Markierung steht die Staffelnummer 3 doppelt (Kulisse unterscheidet)', doppelt(roh).join() === `${KA_NAME}|3/-`, doppelt(roh))
+  const nachher = markiereEigeneWerke({ 1: kopie(roh) })[1]!
+  const markiert = nachher.filter((m) => m.eigenesWerk).map((m) => m.id)
+  pruefe('die Specials (101410) tragen die Marke, kein anderes Glied', markiert.join() === '101410', markiert)
+  pruefe('danach kommt keine Nummer doppelt vor', doppelt(nachher).length === 0, doppelt(nachher))
+  const nm = nummer(nachher, KA_NAME)
+  pruefe('„2“ heißt 2, „Season 3“ heißt 3, das Glied danach 4', nm[98861] === '1' && nm[102997] === '2' && nm[137735] === '3' && nm[185726] === '4', nm)
+  pruefe('die Specials haben keine Staffelnummer', nm[101410] === undefined, nm)
 }
 
 console.log('\nDie Handliste verlangt Kennungen, Grund und eine https-Quelle:')

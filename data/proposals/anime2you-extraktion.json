@@ -2787,10 +2787,6 @@
       "am": "2026-12-03",
       "vorschlaege": 3
     },
-    "1080286": {
-      "am": "2026-12-04",
-      "vorschlaege": 3
-    },
     "1080299": {
       "am": "2026-12-03",
       "vorschlaege": 0
@@ -2825,10 +2821,6 @@
       "am": "2026-12-04",
       "vorschlaege": 4
     },
-    "1080537": {
-      "am": "2026-12-04",
-      "vorschlaege": 0
-    },
     "1080538": {
       "am": "2026-12-04",
       "vorschlaege": 0,
@@ -2852,21 +2844,9 @@
       "am": "2026-12-04",
       "vorschlaege": 0
     },
-    "1080620": {
-      "am": "2026-12-04",
-      "vorschlaege": 0
-    },
     "1080628": {
       "am": "2026-12-04",
       "vorschlaege": 2
-    },
-    "1080711": {
-      "am": "2026-12-04",
-      "vorschlaege": 0
-    },
-    "1080719": {
-      "am": "2026-12-04",
-      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -21500,69 +21480,6 @@
       "artikelId": "1080596",
       "artikel": "Netflix zeigt zweite »Akane-banashi«-Staffel im Simulcast + Teaser",
       "quelle": "https://www.anime2you.de/news/1080596/netflix-zeigt-akane-banashi-staffel-2-im-simulcast/",
-      "veroeffentlicht": "2026-12-04",
-      "gelesenAm": "2026-12-04"
-    },
-    {
-      "titel": "The Apothecary Diaries: The Late Consort’s Hidden Treasure",
-      "zitat": "Hierzulande wird der Streifen durch Sony Pictures und Crunchyroll in die deutschen Kinos gebracht. Ein konkreter Termin steht bislang noch aus.",
-      "art": "ankuendigung",
-      "sprache": "unklar",
-      "plattform": "kino",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Sony Pictures und Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [],
-      "artikelId": "1080286",
-      "artikel": "»The Apothecary Diaries«-Film erhält IMAX-Fassung + Laufzeit",
-      "quelle": "https://www.anime2you.de/news/1080286/the-apothecary-diaries-film-erhaelt-imax-fassung/",
-      "veroeffentlicht": "2026-12-04",
-      "gelesenAm": "2026-12-04"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "»The Apothecary Diaries« umfasst zwei vollständige Serienstaffeln, die bei Crunchyroll auf Abruf verfügbar sind. Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel ab Dezember 2026 auf DVD und Blu-ray erscheint.",
-      "art": "start",
-      "sprache": "unklar",
-      "plattform": "crunchyroll",
-      "datum": "2026-10-02",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Freitag",
-      "warnungen": [],
-      "artikelId": "1080286",
-      "artikel": "»The Apothecary Diaries«-Film erhält IMAX-Fassung + Laufzeit",
-      "quelle": "https://www.anime2you.de/news/1080286/the-apothecary-diaries-film-erhaelt-imax-fassung/",
-      "veroeffentlicht": "2026-12-04",
-      "gelesenAm": "2026-12-04"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel ab Dezember 2026 auf DVD und Blu-ray erscheint.",
-      "art": "disc",
-      "sprache": "unklar",
-      "plattform": "disc",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": null,
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [],
-      "artikelId": "1080286",
-      "artikel": "»The Apothecary Diaries«-Film erhält IMAX-Fassung + Laufzeit",
-      "quelle": "https://www.anime2you.de/news/1080286/the-apothecary-diaries-film-erhaelt-imax-fassung/",
       "veroeffentlicht": "2026-12-04",
       "gelesenAm": "2026-12-04"
     }

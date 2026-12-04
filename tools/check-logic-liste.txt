@@ -266,6 +266,7 @@ pipeline/check-dub-bereiche.ts
 pipeline/check-dub-durchgehende-zaehlung.ts
 pipeline/check-dub-lesart-faelle.ts
 pipeline/check-dub-lesart.ts
+pipeline/check-dub-luecken-sprecher-name.ts
 pipeline/check-ecchi-ausblenden.ts
 pipeline/check-effekt-abhaengigkeiten.ts
 pipeline/check-eigene-cover-vorschau.ts

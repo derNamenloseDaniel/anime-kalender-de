@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/liste-union-merge.test.mjs"] },
+  { "name": "listenFehler (Zeile 19): Dublette nie gefunden", "aenderungen": [{ "datei": "tools/liste-pruefen.mjs", "suche": "dateien.indexOf(d) !== i)", "ersetze": "dateien.indexOf(d) === -1)" }], "tests": ["node tools/liste-union-merge.test.mjs", "node tools/check-logic-liste.test.mjs"] },
+  { "name": "listenFehler (Zeile 20): Dublette ohne Meldung", "aenderungen": [{ "datei": "tools/liste-pruefen.mjs", "suche": "  if (doppelt) fehler.push(", "ersetze": "  if (false) fehler.push(" }], "tests": ["node tools/liste-union-merge.test.mjs", "node tools/check-logic-liste.test.mjs"] },
+  { "name": "listenFehler: alte Sortierpflicht wieder da (Fehlerzeile vor Q7b)", "aenderungen": [{ "datei": "tools/liste-pruefen.mjs", "suche": "  const doppelt = dateien.find(", "ersetze": "  const unsortiert = dateien.find((d, i) => i > 0 && d < dateien[i - 1])\n  if (unsortiert) fehler.push(`${name} muss alphabetisch sortiert sein`)\n  const doppelt = dateien.find(" }], "tests": ["node tools/liste-union-merge.test.mjs", "node tools/check-logic-liste.test.mjs"] },
+  { "name": "listenEintraege: Kommentarzeilen zählen mit", "aenderungen": [{ "datei": "tools/liste-pruefen.mjs", "suche": "z && !z.startsWith('#')", "ersetze": "z" }], "tests": ["node tools/liste-union-merge.test.mjs"] }
+]

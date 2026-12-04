@@ -162,10 +162,10 @@ function ersetze(w, pfad, alt, neu) {
 function echtesPaar() {
   const gruen = echtLauf()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  const m = /^Erhalt: Sätze 612\/615 \(3 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 30\/30 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
+  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 30\/30 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
   assert.ok(m, gruen.stdout)
   const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
-  assert.equal(ausnahmen.length, 3, 'nur die drei Sätze aus A4 (PR 5721) sind geändert')
+  assert.equal(ausnahmen.length, 5, 'drei Sätze aus A4 (PR 5721) und zwei aus Q7b (Prüfliste ohne Sortierpflicht) sind geändert')
   const blattWeg = ['bauen/runden', 'bauen/patchnotes', 'bauen/rolle-und-grenzen', 'pruefen/testen/zusagen']
   for (const b of blattWeg) {
     const r = echtLauf((w) => rmSync(join(w, '.claude/baum', `${b}.md`)))

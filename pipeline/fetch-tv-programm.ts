@@ -30,6 +30,7 @@ import type { Title } from '../shared/types.ts'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { todayIso } from '../shared/time.ts'
+import { stilleSenderZeilen } from './lib/tv-sender-wache.ts'
 
 const DATEI = 'data/tv-programm.json'
 const UA =
@@ -473,6 +474,8 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
   const geheilt = bestandEntmaskieren(bestand)
   if (geheilt) log(`${geheilt} maskiert gespeicherte Sendungen dekodiert.`)
   aelteresEntfernen(bestand)
+  /* Wächter (04.12.2026): ein Sender ohne Sichtung seit 3 Tagen darf nicht still bleiben. */
+  for (const zeile of stilleSenderZeilen(bestand, heute)) log(zeile)
   log(`${neu} neue Anime-Sendungen, ${Object.keys(bestand).length} im Bestand.`)
   if (TROCKEN) return
   writeJson(DATEI, {

@@ -82,7 +82,8 @@ function main() {
   const zwischen = new Map()
   const ausnahme = (pfad) => {
     if (istLokal(pfad, lokal)) return 'lokal'
-    if (!zwischen.has(pfad)) zwischen.set(pfad, git(wurzel, ['check-ignore', '-q', '--', pfad]).status === 0)
+    // Ein ignorierter Ordner ohne Schrägstrich trifft das Muster `ordner/` nur mit angehängtem `/`.
+    if (!zwischen.has(pfad)) zwischen.set(pfad, [pfad, `${pfad}/`].some((p) => git(wurzel, ['check-ignore', '-q', '--', p]).status === 0))
     return zwischen.get(pfad) ? 'ignoriert' : null
   }
   const summe = { fehlend: 0, ignoriert: 0, lokal: 0, platzhalter: 0 }

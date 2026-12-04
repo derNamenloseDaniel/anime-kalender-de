@@ -47,6 +47,8 @@ for (const zeile of quelle.split('\n')) {
   const treffer = zeile.match(/searchParams\.get\('([^']+)'\) === '([^']+)'/)
   if (treffer) umhuellt.push(treffer[1] + '=' + treffer[2])
 }
+/* `?stand=1` zählt seit 04.12.2026 über `beantworteStand` mit (eigene Prüfung unten). */
+if (quelle.includes("get('stand') === '1') return await beantworteStand(k)")) umhuellt.push('stand=1')
 pruefe(umhuellt.length >= 2, `${umhuellt.length} Endpunkte gehalten: ${umhuellt.join(', ') || '—'}`)
 
 /*
@@ -69,9 +71,11 @@ pruefe(
 )
 
 /* 11.10.2026: Der Stand hält fünf Minuten (vorher eine) — das Lesekontingent war an einem Massenlauftag aufgebraucht. */
+/* 04.12.2026: `?stand=1` läuft über `beantworteStand` (`pruefung-stand-fassung.ts`); alle drei Wege halten 300 Sekunden, nur der Schlüssel (mit/ohne `v`) unterscheidet sich. */
 pruefe(
-  quelle.includes("get('stand') === '1') return ausCache(async () => {\n      return await berechnePruefstand({ env, antwort, zwischen: { ausCache, schluessel: wartendSchluessel(request.url) } })\n    }, 300)"),
-  '?stand=1 hält 300 Sekunden',
+  quelle.includes("get('stand') === '1') return await beantworteStand(k)") &&
+    quelle.includes("await ausCache(rechne, 300, weg === 'frisch' ? request.url : weg === 'ungueltig' ? ohneV(request.url) : undefined)"),
+  '?stand=1 hält 300 Sekunden (auch mit v)',
 )
 
 /*

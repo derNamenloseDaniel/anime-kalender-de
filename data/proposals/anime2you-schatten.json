@@ -2388,6 +2388,67 @@
         "stichprobe": 0,
         "rest": 5
       }
+    },
+    {
+      "am": "2026-12-04",
+      "artikel": 3,
+      "ohneAntwort": 0,
+      "schattenFehler": 0,
+      "gleich": 0,
+      "nurRegel": 7,
+      "nurClaude": 0,
+      "ms": 2.671888999999993,
+      "faelle": [
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "A Silent Voice",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "Jujutsu Kaisen",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "Kaiju No. 8",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "Miss Kobayashi’s Dragon Maid",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "My Dress-Up Darling",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "Sailor Moon",
+          "plattform": "crunchyroll"
+        },
+        {
+          "artikelId": "1080740",
+          "seite": "nurRegel",
+          "titel": "Suzume",
+          "plattform": "crunchyroll"
+        }
+      ],
+      "router": {
+        "scharf": false,
+        "artikel": 3,
+        "erspart": 0,
+        "stichprobe": 0,
+        "rest": 3
+      }
     }
   ]
 }

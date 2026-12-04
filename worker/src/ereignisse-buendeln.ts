@@ -33,6 +33,7 @@ export function typDerNachricht(nachricht: string): string | null {
     const roh = JSON.parse(nachricht) as { typ?: unknown }
     return typeof roh.typ === 'string' ? roh.typ : null
   } catch {
+    console.log('[ereignisse] Nachricht ohne gültiges JSON, geht ungebündelt hinaus')
     return null
   }
 }

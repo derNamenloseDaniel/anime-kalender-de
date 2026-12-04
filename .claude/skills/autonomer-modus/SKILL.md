@@ -76,6 +76,7 @@ Immer in dieser Reihenfolge:
    - **Auswertungs-PRs der Wache lesen, nicht nur mergen (16.11.2026):** Ein offener Punkt unter „echte Risiken und Lücken“ bekommt in derselben Wachphase einen Besitzer (Demon Slayer stand elf Stunden ohne Deutsch).
    - **Uhrzeiten (16.11.2026):** Jede Uhrzeit in `stand.md`, Lehren und Antworten stammt aus `date`, `merged_at` oder dem Systemzeit-Vermerk.
    - **Abbau-Block (16.11.2026):** Je Wachphase `node tools/maengel.mjs --top 20`, solange kein Abbau-PR offen ist.
+   - **Worktrees (E140, 04.12.2026):** je Wachphase `node .claude/hooks/worktree-aufraeumen.js --liste`; ab 20 Worktrees unter `C:/code/_worktrees/anime-kalender-de/` `--abbau` (Dauerfreigabe: Daniel 04.12.2026, „E140 dauerhaft ja“, ohne Rückfrage; Satz im Git-Blatt `.claude/baum/bauen/regeln/git-und-projekte.md` folgt mit PR 5926; abgebaut wird nur, was auf origin liegt und außer erzeugbaren Resten nichts Ungesichertes hat)
    - Hintergrundaufgaben dieser Sitzung (`TaskList`)
    - **Rechnerlast:** `node C:/code/ai/__assets/tools/last-blick.mjs` — jede „ZU VIEL“-Zeile wird in derselben Wachphase behoben (Agent anweisen, Prüfkette serialisieren, Bauer-Zahl senken), nicht nur notiert; Daniel bemerkte 91 bash und Ruckeln vor mir (18.10.2026).
    - **Liegende PRs** (anime-kalender-de, seit 21.10.2026): `node tools/liegegut.mjs` — jede Zeile bekommt in derselben Wachphase einen Besitzer (Merge-Reihe, Nachbesserung in den Vorrat, Schließen mit Beleg); 13 PRs lagen bis zu 4 Tage, weil niemand hinsah. Schwellen seit 27.11.2026 (Wachphase alle 10–60 min): Ändern/Konflikt/rot 2 h, Freigabe grün unbemerkt 1 h, Entwurf/Stillstand 12 h; was länger liegt, ist ein Besitzerloser.
@@ -179,6 +180,8 @@ Beim Beenden den eigenen Marker `autonomer-modus/<Sitzungs-ID>.txt` löschen (Mo
 - **Es geht wirklich nicht weiter** — alles Offene hängt an Daniel oder an einem Lauf, der
   erst morgen kommt. Dann wird das gesagt, mit der Liste, und die Schleife endet; sie läuft
   nicht als leere Hülle bis zur Endzeit weiter.
+
+**Abo-Verbrauch (Daniel 04.12.2026, „F172 Regel 40“):** Um 23:30 per `get_usage` den Wochenverbrauch (alle Modelle, %) als Zeile `JJJJ-MM-TT HH:MM · <n> %` in `daniel-zum-abarbeiten/berichte/abo-verbrauch.md` anhängen. Liegt die Woche im Monat nie über 40 %: F-Zeile „kleiner“ (Abo verkleinern?), sonst nur Zeile „behalten“.
 
 Ein neuer Auftrag von Daniel mitten in der Schleife hat **Vorrang**: erst seine Sache, dann
 die Schleife fortsetzen. Der Weckruf wird dabei neu gesetzt, sonst endet der Turn mit seiner

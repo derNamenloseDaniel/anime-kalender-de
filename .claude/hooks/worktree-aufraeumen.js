@@ -1,8 +1,8 @@
 // Worktrees räumen sich selbst ab (Anlass 18.10.2026: 274 Worktrees ≈ 3 GB Kernel-Dateicache; seit 25.10.2026 liegen sie unter C:/code/_worktrees/<repo>/<thema>). Entscheidungen: worktree-aufraeumen-logik.js.
 // Zwei Auslöser, beide kehren sofort zurück und starten den Abbau unsichtbar über das Prozess-Register (Frist, Sperre = höchstens ein Abbau):
 //   PostToolUse(Bash) nach erfolgreichem `gh pr merge`  und  SessionStart (dort zusätzlich die Wächterzeile bei > 20 Worktrees).
-// Entfernt wird nur: sauberer Worktree (`git status --porcelain --ignored` leer, ausgenommen die Junctions node_modules und data/cache), Ordner frei (Probe-Umbenennen), keine Änderung in den letzten 2 h, kein offener PR (Zweigname oder Kopf), kein echter data/cache,
-// Kopf liegt auf mindestens einem Zweig-Ref (`git branch -a --contains` zählt den eigenen Zweig mit und schützt praktisch nur losgelöste HEADs; Zweige bleiben), und eine Frist von 24 h: seit Merge/Schließen des PR mit Kopf == headRefOid, sonst seit der letzten Datei- oder HEAD-Bewegung.
+// Entfernt wird nur: sauberer Worktree (`git status --porcelain --ignored` leer, ausgenommen erzeugbare Pfade (dist, tsbuildinfo, Wrangler-Ordner von web, buehne-dist; Muster ERZEUGBAR in -logik.js) und die Junctions node_modules und data/cache), Ordner frei (Probe-Umbenennen), keine Änderung in den letzten 2 h, kein offener PR (Zweigname oder Kopf), kein echter data/cache,
+// Kopf liegt in einem origin-Zweig (`git branch -r --contains`; lokale Zweige sichern nichts, E140) oder trägt einen erledigten PR, und eine Frist von 24 h: seit Merge/Schließen des PR mit Kopf == headRefOid, sonst seit der letzten Datei- oder HEAD-Bewegung.
 // Lose reguläre Dateien direkt im Sammelordner (Zwischenausgaben) gehen nach 24 h weg, jüngere und Verknüpfungen bleiben; die Wächterzahl zählt nur Ordner.
 // `--liste` nennt jeden behaltenen Worktree mit Grund.
 // Zweige bleiben. Verknüpfungen (node_modules, data/cache) werden vor dem Entfernen einzeln gelöst, nie rekursiv. Lose Ordner unter _worktrees/<repo>/ ohne Registrierung:

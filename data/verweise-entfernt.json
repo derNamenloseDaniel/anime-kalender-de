@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-04T02:35:43.634Z",
+  "stand": "2026-12-04T13:49:40.124Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -4581,7 +4581,7 @@
       "titleId": 543,
       "titel": "Vampire Hunter D: Bloodlust",
       "plattform": "primevideo",
-      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68239688-dba5-4abc-a3b5-5e554d51081f",
+      "url": "https://www.amazon.de/gp/video/detail/0LBK5AYN323O5J0PE5LBPJPGRJ",
       "seriesId": null,
       "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
       "geprueftAm": null,
@@ -7920,6 +7920,17 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-04",
       "letzterWeg": false
+    },
+    {
+      "titleId": 543,
+      "titel": "Vampire Hunter D: Bloodlust",
+      "plattform": "primevideo",
+      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68239688-dba5-4abc-a3b5-5e554d51081f",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-04",
+      "letzterWeg": true
     },
     {
       "titleId": 103119,

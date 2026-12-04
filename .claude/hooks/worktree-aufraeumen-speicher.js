@@ -28,18 +28,18 @@ function schreibeJson(datei, wert) {
 }
 
 /**
- * `aufZweig(kopf)`: liegt der Kopf auf einem Zweig-Ref? Spitzen aller Zweige einmal als Menge (ein Prozess); nur Köpfe, die keine Spitze sind
- * (losgelöst oder mitten im Zweig), fragen weiter `git branch -a --contains` — dessen Urteil bleibt maßgeblich.
+ * `aufZweig(kopf)`: liegt der Kopf in einem origin-Zweig (`refs/remotes`; lokale Zweige sichern nichts, E140 04.12.2026)? Spitzen aller Remote-Zweige
+ * einmal als Menge (ein Prozess); nur Köpfe, die keine Spitze sind, fragen weiter `git branch -r --contains` — dessen Urteil bleibt maßgeblich.
  */
 function zweigPruefer(git, haupt) {
   let spitzen = null
   const lade = () => {
-    try { return new Set(git(haupt, 'for-each-ref', '--format=%(objectname)', 'refs/heads', 'refs/remotes').split(/\r?\n/).filter(Boolean)) } catch { return new Set() }
+    try { return new Set(git(haupt, 'for-each-ref', '--format=%(objectname)', 'refs/remotes').split(/\r?\n/).filter(Boolean)) } catch { return new Set() }
   }
   return (kopf) => {
     spitzen ??= lade()
     if (spitzen.has(kopf)) return true
-    try { return git(haupt, 'branch', '-a', '--contains', kopf) !== '' } catch { return false }
+    try { return git(haupt, 'branch', '-r', '--contains', kopf) !== '' } catch { return false }
   }
 }
 

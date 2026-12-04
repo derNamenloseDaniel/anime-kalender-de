@@ -147,6 +147,7 @@ function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswah
   kontext.auswahlZeilen = () => kontext.akPrimeAuswahlZeilen(auswahl, kontext.auswahlKopf, (k) => kontext.selbstGemeldeteSeiten.has(k))
   kontext.kartenOffen = () => kontext.auswahlZeilen().filter((z) => !z.gemeldet).length
   vm.runInContext(readFileSync(__dirname + '/prime-region.js', 'utf8'), kontext)
+  vm.runInContext(readFileSync(__dirname + '/prime-stand.js', 'utf8'), kontext)
   vm.runInContext(block, kontext)
   w.kontext = kontext
   w.lauf = () => vm.runInContext('primeLaufLesen()', kontext)

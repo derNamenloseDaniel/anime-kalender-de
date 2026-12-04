@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stilleSender, stilleSenderZeilen, TV_SENDER_STILL_TAGE } from './lib/tv-sender-wache.ts'
-import { todayIso } from '../shared/time.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean): void {
@@ -56,11 +56,11 @@ const ordner = join(wurzel, 'da' + 'ta')
 mkdirSync(ordner, { recursive: true })
 process.env.AK_ROOT = wurzel
 const { main } = await import('./fetch-tv-programm.ts')
-const vor = (tage: number) => new Date(Date.now() - tage * 864e5).toISOString().slice(0, 10)
-const sendung = (sender: string, tag: string) => ({ titleId: 900041, titel: 'Kulisse', sender, start: `${todayIso()}T21:15:00+01:00`, ende: `${todayIso()}T21:40:00+01:00`, gesehenAm: tag })
+const uhrZurueck = festeUhr(`${heute}T12:00:00+01:00`)
+const sendung = (sender: string, tag: string) => ({ titleId: 900041, titel: 'Kulisse', sender, start: `${heute}T21:15:00+01:00`, ende: `${heute}T21:40:00+01:00`, gesehenAm: tag })
 writeFileSync(
   join(ordner, 'tv-programm.json'),
-  JSON.stringify({ tvdeGeholtAm: todayIso(), sendungen: { x1: sendung('ProSieben MAXX', vor(20)), x2: sendung('Disney Channel', vor(1)) } }),
+  JSON.stringify({ tvdeGeholtAm: heute, sendungen: { x1: sendung('ProSieben MAXX', '2026-11-14'), x2: sendung('Disney Channel', '2026-12-03') } }),
 )
 const ausgabe: string[] = []
 const alt = { log: console.log, warn: console.warn }
@@ -72,8 +72,9 @@ console.log = alt.log
 console.warn = alt.warn
 /* Das Kulissen-RTL+ liefert nichts Lesbares: main() setzt dafür Exit 1, das gehört nicht zu dieser Prüfung. */
 process.exitCode = 0
+uhrZurueck()
 const zeilen = ausgabe.filter((z) => z.includes('⚠ WARNUNG TV-Sender'))
-pruefe('main(): genau eine Warnzeile, für MAXX', zeilen.length === 1 && zeilen[0]!.includes('ProSieben MAXX') && zeilen[0]!.includes(vor(20)))
+pruefe('main(): genau eine Warnzeile, für MAXX', zeilen.length === 1 && zeilen[0]!.includes('ProSieben MAXX') && zeilen[0]!.includes('2026-11-14') && zeilen[0]!.includes('20 Tagen'))
 pruefe('main(): frischer Sender (Disney Channel, gestern) ohne Zeile', !zeilen.some((z) => z.includes('Disney Channel')))
 
 if (fehler) {

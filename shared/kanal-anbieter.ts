@@ -15,7 +15,10 @@ const KANAL_ANBIETER: Record<string, PlatformId> = {
 }
 
 /** Die Plattform, deren Bestand der Prime-Kanal führt; ohne Eintrag (Aniverse, RTL+ …) `undefined`. */
-export const anbieterDesKanals = (kanal: string | undefined): PlatformId | undefined => KANAL_ANBIETER[(kanal ?? '').toLowerCase()]
+export const anbieterDesKanals = (kanal: string | undefined): PlatformId | undefined => {
+  const schluessel = (kanal ?? '').toLowerCase()
+  return Object.hasOwn(KANAL_ANBIETER, schluessel) ? KANAL_ANBIETER[schluessel] : undefined // nur eigene Einträge: „constructor“, „__proto__“ … sind kein Kanal
+}
 
 /** Der Anbieter-Weg desselben Titels (Crunchyroll, ADN), dessen belegtes Ja einen Prime-Kanal-Weg trägt; `entferntAm` markiert einen Weg, der nur noch als Vermerk steht. */
 export function anbieterWegMitJa(s: Pick<StreamLink, 'platform' | 'kanal'>, streams: StreamLink[]): StreamLink | undefined {

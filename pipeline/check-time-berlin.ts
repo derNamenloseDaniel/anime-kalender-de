@@ -1,11 +1,11 @@
 /**
- * Zusicherung: **`utcZeitInBerlin`, `addMonths` und `startOfWeek` (samt `weekdayIndex`) in `shared/time.ts` rechnen an den
+ * Zusicherung: **`utcZeitInBerlin`, `addMonths`, `startOfWeek` (samt `weekdayIndex`), `startOfMonth`, `monthName` und `formatDateLong` in `shared/time.ts` rechnen an den
  * Grenzen richtig** — Sommer-/Winterzeit-Sprung (letzter Sonntag im März/Oktober, Umstellung 01:00 UTC), Tageswechsel,
  * Monatsende (28/29/30/31 Tage, Schaltjahr, 2100 kein Schaltjahr), Jahreswechsel, negative Monate, Wochenstart am Monats-/Jahresrand.
  * Die Soll-Werte sind eigene Literale (Kalender 2026–2028), nicht aus dem Prüfling berechnet. Läuft in `check:logic`.
  * Zweck: `shared/` läuft im Browser und im Bau; ein Fehler dort verschöbe Uhrzeiten in ICS/Kalender und Wochenansicht.
  */
-import { addMonths, startOfWeek, utcZeitInBerlin, weekdayIndex } from '../shared/time.ts'
+import { addMonths, formatDateLong, monthName, startOfMonth, startOfWeek, utcZeitInBerlin, weekdayIndex } from '../shared/time.ts'
 
 const fehler: string[] = []
 let pruefungen = 0
@@ -76,6 +76,36 @@ for (const [tag, index, montag] of wochen) {
   erwarte(`weekdayIndex ${tag}`, weekdayIndex(tag), index)
   erwarte(`startOfWeek ${tag}`, startOfWeek(tag), montag)
 }
+
+/* startOfMonth: Monatserster, Monatsende, Schaltjahr, Jahreswechsel; reine Textrechnung, keine Zeitzone. */
+const monatsanfaenge: Array<[string, string]> = [
+  ['2026-12-04', '2026-12-01'],
+  ['2026-12-01', '2026-12-01'], // schon der Erste
+  ['2026-12-31', '2026-12-01'], // Monatsende, Jahreswechsel
+  ['2027-01-01', '2027-01-01'],
+  ['2028-02-29', '2028-02-01'], // Schalttag
+  ['2026-02-28', '2026-02-01'],
+  ['2026-09-30', '2026-09-01'],
+  ['2026-08', '2026-08-01'], // monatsgenau
+]
+for (const [tag, soll] of monatsanfaenge) erwarte(`startOfMonth ${tag}`, startOfMonth(tag), soll)
+
+/* monthName: alle zwölf Monate (Index 0 = Januar), ungültiger Index liefert undefined. */
+const monatsnamen = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+monatsnamen.forEach((name, i) => erwarte(`monthName ${i}`, monthName(i), name))
+for (const ungueltig of [-1, 12, 13, 1.5]) erwarte(`monthName ${ungueltig}`, monthName(ungueltig), undefined)
+
+/* formatDateLong: Tage ohne führende Null, Monatsname ausgeschrieben, Jahr vierstellig. */
+const langdaten: Array<[string, string]> = [
+  ['2026-08-13', '13. August 2026'], // Beispiel aus dem Kommentar
+  ['2026-08-01', '1. August 2026'], // einstellig, führende Null entfällt
+  ['2026-12-31', '31. Dezember 2026'], // Monatsende, Index 11
+  ['2027-01-01', '1. Januar 2027'], // Jahreswechsel, Index 0
+  ['2028-02-29', '29. Februar 2028'], // Schalttag
+  ['2026-03-09', '9. März 2026'], // Umlaut
+  ['2026-10-10', '10. Oktober 2026'], // zweistellig, Tag gleich Monat
+]
+for (const [tag, soll] of langdaten) erwarte(`formatDateLong ${tag}`, formatDateLong(tag), soll)
 
 if (fehler.length) {
   console.error(`check-time-berlin: ${fehler.length} von ${pruefungen} Prüfungen fehlgeschlagen`)

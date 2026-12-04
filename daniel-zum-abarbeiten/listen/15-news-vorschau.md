@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-04. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-70 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+81 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Stand: 2026-12-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-22, 2026-12 (Monat) | primevideo | – unklar | [Prime Video entfernt sechs Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078657/prime-video-entfernt-sechs-serien/) |
 | 2026-12 (Monat) | ? | – unklar | [Kostenloser 24-Stunden-Sender AKIBA ANIME kommt zu Vodafone](https://www.anime2you.de/news/1078666/akiba-anime-kommt-zu-vodafone/) |
 | 2026-12 (Monat) | netflix | – unklar | [Netflix kündigt vier Anime-Neuzugänge für nächsten Monat an](https://www.anime2you.de/news/1078613/netflix-rebuild-of-evangelion-neuzugaenge/) |
-| 2026-12-26, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX holt »Oshi no Ko« ins Programm zurück](https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/) |
+| 2026-12-26, 2026-12 (Monat) | ? | ✅ zugesagt | [ProSieben MAXX holt »Oshi no Ko« ins Programm zurück](https://www.anime2you.de/news/1078101/prosieben-maxx-wiederholt-oshi-no-ko/) |
 | 2026-12 (Monat) | ? | – unklar | [Sieben neue Plüschanhänger zu »Frieren« vorgestellt](https://www.anime2you.de/news/1072379/sieben-frieren-plueschanhaenger/) |
 | 2026-12-14, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »One Piece« bald wieder in Doppelfolgen](https://www.anime2you.de/news/1074310/prosieben-maxx-one-piece-bald-wieder-in-doppelfolgen/) |
 | 2026-12-18, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX strahlt »Chainsaw Man« bald erneut aus](https://www.anime2you.de/news/1074300/prosieben-maxx-wiederholt-chainsaw-man/) |
@@ -21,16 +21,19 @@ Stand: 2026-12-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-04, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere](https://www.anime2you.de/news/1066039/prosieben-maxx-zeigt-wandering-witch-elainas-reise/) |
 | 2026-12-23, 2026-12 (Monat) | disneyplus | – unklar | [Starttermin der zweiten »Disney Twisted-Wonderland«-Staffel + Visual](https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/) |
 | 2026-12-13, 2026-12 (Monat) | kino | – unklar | [»Umamusume: Pretty Derby – Beginning of a New Era« kommt ins Kino](https://www.anime2you.de/news/1064556/umamusume-pretty-derby-film-im-kino/) |
-| 2026-12-03 | primevideo | ✅ zugesagt | [Prime Video entfernt zwei Anime-Titel aus seinem Programm](https://www.anime2you.de/news/1074323/prime-video-entfernt-karakuri-circus-und-mehr/) |
 | 2026-12-06 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 49/2026](https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/) |
 | 2026-12-06 | ? | – unklar | [ProSieben FUN zeigt zehn Anime-Filme am Nikolaustag 2026](https://www.anime2you.de/news/1071510/prosieben-fun-nikolaustag-2026-filme/) |
 | 2026-12-15 | rtlplus | ✅ zugesagt | [RTL+ nimmt drei beliebte Anime-Klassiker in sein Programm auf](https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/) |
+| 2026-12-19 | netflix | ✅ zugesagt | [Netflix entfernt zwei Anime-Serien aus seinem Katalog](https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/) |
+| 2026-12-24 | ? | – unklar | [RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026](https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/) |
 | 2026-12-24 | ? | – unklar | [ProSieben MAXX kündigt sechs Anime-Filmpremieren an](https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/) |
 | 2026-12-24 | ? | – unklar | [ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026](https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/) |
 | 2026-12-26 | ? | – unklar | [»Detektiv Conan« wagt ungewöhnliches KI-Experiment bei Anime-Special](https://www.anime2you.de/news/1078246/detektiv-conan-ungewoehnliches-ki-experiment/) |
 | 2026-12-30, 2027-01-06 | ? | – unklar | [Termin von »The Reincarnated Elf Left on a Journey to Master His Magic« + Trailer](https://www.anime2you.de/news/1073422/the-reincarnated-elf-left-on-a-journey-to-master-his-magic-termin/) |
-| 2026-12-31 | rtlplus | – unklar | [RTL+ entfernt drei Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/) |
+| 2026-12-31 | ? | – unklar | [ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026](https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/) |
+| 2026-12-31 | rtlplus | ✅ zugesagt | [RTL+ entfernt drei Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/) |
 | 2026-12-31 | ? | – unklar | [Termin von »Wazamonogatari: Karen Ogre« steht fest + Trailer](https://www.anime2you.de/news/1077302/termin-von-wazamonogatari-karen-ogre/) |
+| 2027-01-01, 2027-01 (Monat) | ? | – unklar | [ZDFneo und ONE werden bald ein gemeinsamer Free-TV-Sender](https://www.anime2you.de/news/1079954/zdfneo-und-one-werden-ein-gemeinsamer-sender/) |
 | 2027-01 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll kündigt zwei neue Simulcasts für Winter 2027 an](https://www.anime2you.de/news/1073585/crunchyroll-spice-and-wolf-und-mehr/) |
 | 2027-01 (Monat) | ? | – unklar | [Start des Action-Anime »Tsugumi Project« + Visual](https://www.anime2you.de/news/1070626/start-von-tsugumi-project/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt zweite »Medaka Kuroiwa«-Staffel im Simulcast](https://www.anime2you.de/news/1070341/medaka-kuroiwa-staffel-2-crunchyroll/) |
@@ -45,64 +48,61 @@ Stand: 2026-12-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01-01 | ? | – unklar | [Konkreter Termin von »In a World Full of Zombies« + Visual](https://www.anime2you.de/news/1073719/in-a-world-full-of-zombies-termin/) |
 | 2027-01-04 | ? | – unklar | [Starttermin von »Shin Oishinbo« steht fest + Trailer](https://www.anime2you.de/news/1073500/konkreter-termin-von-shin-oishinbo/) |
 | 2027-01-05 | ? | – unklar | [Konkreter Termin der zweiten »Marriagetoxin«-Staffel + Trailer](https://www.anime2you.de/news/1079432/marriagetoxin-staffel-2-termin/) |
-| 2027-01-06 | netflix | – unklar | [Termin des Netflix-Anime »Bride of the Barrier Master« + Trailer](https://www.anime2you.de/news/1074561/bride-of-the-barrier-master-konkreter-termin/) |
-| 2027-01-06 | ? | – unklar | [Termin von »Multi-Mind Mayhem: Isekai Tensei Soudouki« + Trailer](https://www.anime2you.de/news/1070995/multi-mind-mayhem-termin/) |
-| 2027-01-07 | ? | – unklar | [Konkreter Termin von »Are You a Landmine, Chihara-san?« + Visual](https://www.anime2you.de/news/1060902/are-you-a-landmine-chihara-san-termin/) |
 
-… und 30 weitere.
+… und 41 weitere.
 
-Dazu 51 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 52 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 0.0 Tage her | 6 |
-| adn-catalog | 1.6 Tage her | 119 |
+| adn | 2.0 Tage her | 0 |
+| adn-catalog | 3.6 Tage her | 119 |
 | adn-news | 0.1 Tage her | 63 |
-| anilist-voices | 1.6 Tage her | 3018 |
-| anime-offline-database | 1.6 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 89 |
-| anisearch | 0.9 Tage her | 240 |
-| anisearch-cover-eigen | 27.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 11966 |
-| anisearch-eintraege | 1.6 Tage her | 400 |
-| anisearch-folgen | 1.2 Tage her | 11878 |
-| anisearch-slugs | 1.6 Tage her | 14932 |
-| anisearch-zuordnung | 1.0 Tage her | 18534 |
-| ann-voices | 1.6 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 17 |
-| cartoon-folgen | 1.6 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 1 |
-| cartoons | 1.0 Tage her | 1 |
-| cinestar | 9.0 Tage her | 0 |
-| cr-einzelwerke | 18.5 Tage her | 1 |
-| cr-filmbloecke | 18.5 Tage her | 1 |
-| crunchyroll-dub | 1.5 Tage her | 1165 |
-| crunchyroll-neu | 0.0 Tage her | 221 |
-| crunchyroll-offene | 1.6 Tage her | 7 |
-| crunchyroll-woche | 0.0 Tage her | 65 |
-| justwatch-audio | 1.0 Tage her | 38 |
-| kinoheld | 1.6 Tage her | 0 |
-| kitsu-folgen | 3.1 Tage her | 0 |
-| link-check | 1.6 Tage her | 26 |
-| messbelege | 0.0 Tage her | 0 |
-| motn | 3.2 Tage her | 2192 |
-| motn-changes | 0.0 Tage her | 63 |
-| rohfolgen | 3.1 Tage her | 0 |
-| rtlplus-folgen | 1.6 Tage her | 3 |
-| tmdb-banner | 1.6 Tage her | 0 |
-| tmdb-folgen | 1.6 Tage her | 1040 |
-| tmdb-kino | 1.6 Tage her | 2 |
-| tmdb-poster | 1.6 Tage her | 350 |
-| tmdb-titles | 1.6 Tage her | 358 |
+| anilist-voices | 3.6 Tage her | 3018 |
+| anime-offline-database | 3.6 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 98 |
+| anisearch | 0.9 Tage her | 203 |
+| anisearch-cover-eigen | 29.6 Tage her | 138 |
+| anisearch-dubs | 2.0 Tage her | 11966 |
+| anisearch-eintraege | 3.6 Tage her | 400 |
+| anisearch-folgen | 3.2 Tage her | 11878 |
+| anisearch-slugs | 3.6 Tage her | 14932 |
+| anisearch-zuordnung | 2.0 Tage her | 18538 |
+| ann-voices | 3.6 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 57 |
+| cartoon-folgen | 3.6 Tage her | 368 |
+| cartoon-reihen | 2.0 Tage her | 14 |
+| cartoons | 2.0 Tage her | 2 |
+| cinestar | 11.0 Tage her | 0 |
+| cr-einzelwerke | 20.5 Tage her | 1 |
+| cr-filmbloecke | 20.5 Tage her | 1 |
+| crunchyroll-dub | 0.5 Tage her | 1165 |
+| crunchyroll-neu | 0.0 Tage her | 224 |
+| crunchyroll-offene | 3.6 Tage her | 7 |
+| crunchyroll-woche | 0.1 Tage her | 65 |
+| justwatch-audio | 2.0 Tage her | 14 |
+| kinoheld | 3.6 Tage her | 0 |
+| kitsu-folgen | 5.2 Tage her | 0 |
+| link-check | 3.6 Tage her | 26 |
+| messbelege | 0.1 Tage her | 0 |
+| motn | 5.2 Tage her | 2192 |
+| motn-changes | 0.0 Tage her | 57 |
+| rohfolgen | 5.1 Tage her | 0 |
+| rtlplus-folgen | 3.6 Tage her | 3 |
+| tmdb-banner | 3.6 Tage her | 0 |
+| tmdb-folgen | 3.6 Tage her | 1040 |
+| tmdb-kino | 3.6 Tage her | 2 |
+| tmdb-poster | 3.6 Tage her | 350 |
+| tmdb-titles | 3.6 Tage her | 358 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 5 |
-| tv-de | 26.2 Tage her | 0 |
-| tv-programm | 0.0 Tage her | 273 |
-| vorfaelle | 0.1 Tage her | 0 |
-| wikidata-imdb | 1.6 Tage her | 5382 |
-| wikidata-titel | 1.6 Tage her | 27 |
+| trailer | 2.0 Tage her | 3 |
+| tv-de | 28.2 Tage her | 0 |
+| tv-programm | 0.1 Tage her | 283 |
+| vorfaelle | 0.0 Tage her | 0 |
+| wikidata-imdb | 3.6 Tage her | 5382 |
+| wikidata-titel | 3.6 Tage her | 27 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 1.6 Tage her | 0 |
+| youtube-check | 3.6 Tage her | 0 |

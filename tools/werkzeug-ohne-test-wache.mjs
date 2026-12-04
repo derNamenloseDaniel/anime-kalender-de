@@ -106,13 +106,19 @@ export function basisListen(cwd, env = process.env) {
   return { bekannt: new Set(eintraege(bekannt).keys()), frei: new Set(eintraege(frei ?? '').keys()) }
 }
 
-/** Liest alle versionierten Dateien unter `wurzel`, prüft und liefert Fehler, Warnungen, Zahl und Basis. */
-export function pruefeWurzel(wurzel, env = process.env) {
+/** Alle Dateien unter `wurzel`, die der Wächter liest (versioniert oder neu): Map Pfad → Text. */
+export function leseDateien(wurzel) {
   const ls = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], wurzel)
   const dateien = new Map()
   for (const pfad of ls.split('\0').filter((p) => /^(tools|pipeline|web|worker|extension|shared)\/.*\.(mjs|cjs|js|mts|ts|tsx|txt)$/.test(p))) {
     dateien.set(pfad, readFileSync(join(wurzel, pfad), 'utf8'))
   }
+  return dateien
+}
+
+/** Liest alle versionierten Dateien unter `wurzel`, prüft und liefert Fehler, Warnungen, Zahl und Basis. */
+export function pruefeWurzel(wurzel, env = process.env) {
+  const dateien = leseDateien(wurzel)
   const basis = basisListen(wurzel, env)
   const bekanntText = dateien.get(BEKANNT)
   const freigabeText = dateien.get(FREIGABE)

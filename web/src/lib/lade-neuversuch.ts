@@ -49,6 +49,11 @@ export function gemerkt<T>(schluessel: string, laden: () => Promise<T>, ersatz?:
   return neu
 }
 
+/** Die laufende oder fertige Zusage zu `schluessel`, ohne einen Abruf auszulösen; `undefined`, wenn niemand die Datei angefordert hat. */
+export function zusageVon(schluessel: string): Promise<unknown> | undefined {
+  return zusagen.get(schluessel)
+}
+
 const schlafen = (ms: number) => new Promise<void>((fertig) => setTimeout(fertig, ms))
 
 export async function holeMitNeuversuch<T>(adresse: string, datei: string, opt: NeuversuchOptionen = {}): Promise<T> {

@@ -95,6 +95,39 @@ try {
     assert.match(r.stderr, new RegExp(`${muster}: 1 statt`), `${text} zählt unter ${muster}`)
   }
 
+  // Hex im Kommentar ist keine Farbe („#842“ = Issue-Nummer): Zeilen-, Block-, JSX- und mehrzeiliger Kommentar zählen nicht, auch nicht in .ts und .css.
+  const kommentar = baum('hex-kommentar', {
+    ...grundlage,
+    'components/A.tsx': '// siehe #842\nconst a = 1 // Fehler #abc\n',
+    'components/B.tsx': 'const b = <i>{/* Prime-Zeile (#842). */}x</i>\n/* a\n #123456 */\n',
+    'lib/c.ts': '/* Issue #842 */\n// #fff\n',
+    'patchnotes.css': '/* Farbe #ff5a36 war falsch */\n.a { color: var(--c); }\n',
+    // Apostroph im JSX-Text und maskiertes Anführungszeichen dürfen den Kommentar dahinter nicht verstecken.
+    'components/D.tsx': "const d = <i>don't</i>\n// #842\nconst e = <b>it's</b>\n{/* #abc */}\n",
+    'components/E.tsx': 'const s = "a\\"b" // #842\nconst t = \'x\\\'y\' // #abc\n',
+  })
+  const rk = lauf(kommentar, grenzen)
+  assert.equal(rk.status, 0, `Hex in Kommentaren zählt nicht:\n${rk.stderr}`)
+  assert.doesNotMatch(lauf(kommentar, grenzen, '--liste').stdout, /[A-E]\.tsx|c\.ts|patchnotes/, '--liste nennt Kommentar-Hex nicht')
+
+  // Echter Hex bleibt: neben einem Kommentar, nach einer URL mit „//“ im String, hinter einem Blockkommentar; Zeile stimmt nach mehrzeiligem Kommentar.
+  for (const [text, zeile] of [
+    ['const a = "#0d0f14" // Farbe\n', 1],
+    ['const u = "https://a.de"; const c = "#0d0f14"\n', 1],
+    ['/* x */ const c = "#0d0f14"\n', 1],
+    ['/* a\nb */\n// c\nconst c = "#0d0f14"\n', 4],
+  ]) {
+    const r = lauf(baum('hex-code', { ...grundlage, 'components/N.tsx': text }), grenzen)
+    assert.equal(r.status, 1, `${JSON.stringify(text)} ist rot`)
+    assert.match(r.stderr, /Hex in \.tsx: 1 statt/, `${JSON.stringify(text)} zählt einmal`)
+    const l = lauf(baum('hex-code', { ...grundlage, 'components/N.tsx': text }), grenzen, '--liste').stdout
+    assert.match(l, new RegExp(`N\\.tsx:${zeile}\\b`), `${JSON.stringify(text)} meldet Zeile ${zeile}`)
+  }
+
+  // CSS kennt keine Zeilenkommentare: „//“ in url(…) darf den echten Hex dahinter nicht verstecken.
+  const css = baum('hex-css', { ...grundlage, 'patchnotes.css': '.a { background: url(//cdn.de/a.png); color: #ff5a36 }\n' })
+  assert.match(lauf(css, grenzen).stderr, /Hex in \.css: 1 statt/, 'Hex hinter // in .css zählt')
+
   // Unlesbare Grenzdatei: Festschreiben bricht ab und lässt sie unverändert (kein Neuschreiben ohne Sperre); fehlende Datei legt neu an.
   for (const [name, inhalt] of [
     ['kaputt', '{ "vorkommen": { "slate-": 3,\n'],

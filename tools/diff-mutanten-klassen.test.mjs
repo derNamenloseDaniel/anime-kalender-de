@@ -82,6 +82,20 @@ pruefe(`${N}: return in if/else bleibt gültig, je einer`, mutiert('function f()
 pruefe(`${N}: Aufruf, Deklaration, throw und oberste Ebene erzeugen nichts`, mutiert('function f() { g(); const x = 1; throw x }\ny = 2', KN).length === 0)
 pruefe(`${N}: Zeichenkette erzeugt nichts`, mutiert('function f() { g("a = 1;") }', KN).length === 0)
 
+// 7 Argument → Nachbar gleichen Typs
+const G = 'nachbar'
+const KG = 'Argument → Nachbar'
+pruefe(`${G}: zwei Tage, zwei Aufrufe: je Argument der Nachbar`, gleich(mutiert('x = f(e.am, heute)', KG), ['x = f(heute, heute)', 'x = f(e.am, e.am)']) && gleich(mutiert('y = g(von, bis)', KG), ['y = g(bis, bis)', 'y = g(von, von)']))
+pruefe(`${G}: drei Argumente: Mitte hat beide Nachbarn`, gleich(mutiert('x = f(a, b, c)', KG), ['x = f(b, b, c)', 'x = f(a, a, c)', 'x = f(a, c, c)', 'x = f(a, b, b)']))
+pruefe(`${G}: gleicher Literaltyp (Zahl, Text) zählt, auch new`, gleich(mutiert('x = f(1, 2)', KG), ['x = f(2, 2)', 'x = f(1, 1)']) && gleich(mutiert("x = new M('a', 'b')", KG), ["x = new M('b', 'b')", "x = new M('a', 'a')"]))
+pruefe(`${G}: Nachbar anderen Typs bleibt (Text/Zahl, Funktion/Objekt, Wert/Text)`, mutiert("x = f('a', 1)", KG).length === 0 && mutiert('x = f(() => 1, { a: 1 })', KG).length === 0 && mutiert("x = f(heute, 'a')", KG).length === 0 && ['f(heute, 1)', 'f({ a: 1 }, heute)', 'f([], heute)', 'f(() => 1, heute)', 'f(true, heute)', 'f(true, 1)', 'f([], {})'].every((a) => mutiert(`x = ${a}`, KG).length === 0))
+pruefe(`${G}: gleiche Literalart zählt (bool, Liste, Objekt, Funktion)`, mutiert('x = f(true, false)', KG).length === 2 && mutiert('x = f([], [1])', KG).length === 2 && mutiert('x = f({}, { a: 1 })', KG).length === 2 && mutiert('x = f(() => 1, () => 2)', KG).length === 2)
+pruefe(`${G}: nur der gleichtypige Nachbar zählt (Text, Text, Zahl)`, gleich(mutiert("x = f('a', 'b', 3)", KG), ["x = f('b', 'b', 3)", "x = f('a', 'a', 3)"]))
+pruefe(`${G}: einziges Argument und Aufruf ohne Argumente erzeugen nichts`, mutiert('x = f(a)', KG).length === 0 && mutiert('x = f()', KG).length === 0)
+pruefe(`${G}: gleicher Text beider Argumente und Spread erzeugen nichts`, mutiert('x = f(a, a)', KG).length === 0 && mutiert('x = f(...a, b)', KG).length === 0 && mutiert('x = f(...a, ...b)', KG).length === 0)
+pruefe(`${G}: Mutanten bleiben gültig`, mutiert('x = f(e.am, heute, g(a, b))', KG).every(gueltig))
+pruefe(`${G}: Name trägt Aufruf und beide Stellen`, mutantenListe('a.mjs', 'x = f(a, b)', new Set([1])).some((m) => m.name === 'a.mjs:1 Argument → Nachbar f (1. durch 2.)'))
+
 if (fehler.length) {
   console.error(`diff-mutanten-klassen.test: ${fehler.length} Fall/Fälle rot`)
   process.exit(1)

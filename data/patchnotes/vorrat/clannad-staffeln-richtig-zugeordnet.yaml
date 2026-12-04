@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: "Clannad: Staffeln beim ADN-Angebot richtig zugeordnet"
-untertitel: Auch bei Serien mit knapp abweichender Folgenzahl
-wartetAuf: "Bestandsbau nach PR zu fix/p-adn-clannad. Probe: Adresse „…/655?s=2“ steht danach bei Clannad: After Story, nicht mehr bei Clannad (docs/wissen/daten-detektiv.md, Befund Clannad bei ADN). Ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-03'

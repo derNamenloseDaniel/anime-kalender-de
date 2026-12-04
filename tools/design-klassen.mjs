@@ -54,6 +54,39 @@ function hexMuster(endung) {
   }
 }
 
+/** Text ohne Zeilen- und Blockkommentare (auch die im JSX); Zeilenumbrüche bleiben, damit die Zeilennummern stimmen. Strings bleiben stehen. */
+function ohneKommentare(text, endung) {
+  const zeilenkommentar = endung !== 'css'
+  const ende = (marke, ab) => {
+    const j = text.indexOf(marke, ab)
+    return j < 0 ? text.length : j + marke.length
+  }
+  let aus = ''
+  for (let i = 0; i < text.length; ) {
+    const z = text[i]
+    if (z === '/' && text[i + 1] === '*') {
+      const j = ende('*/', i + 2)
+      aus += text.slice(i, j).replace(/[^\n]/g, ' ')
+      i = j
+    } else if (zeilenkommentar && z === '/' && text[i + 1] === '/') {
+      const nl = text.indexOf('\n', i)
+      const e = nl < 0 ? text.length : nl
+      aus += ' '.repeat(e - i)
+      i = e
+    } else if (z === '"' || z === "'" || z === '`') {
+      // ' und " enden spätestens am Zeilenende (Apostroph in JSX-Text), ` darf über Zeilen gehen.
+      let j = i + 1
+      while (j < text.length && text[j] !== z && (z === '`' || text[j] !== '\n')) j += text[j] === '\\' ? 2 : 1
+      aus += text.slice(i, j + 1)
+      i = j + 1
+    } else {
+      aus += z
+      i++
+    }
+  }
+  return aus
+}
+
 function dateien(ordner) {
   return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {
     const pfad = join(ordner, e.name)
@@ -68,10 +101,13 @@ export function fundstellen(quelle) {
   for (const datei of dateien(quelle)) {
     const pfad = relative(quelle, datei).replaceAll('\\', '/')
     const text = readFileSync(datei, 'utf8')
+    const code = ohneKommentare(text, pfad.split('.').pop())
     for (const m of MUSTER) {
       if (m.gilt && !m.gilt(pfad)) continue
-      for (const treffer of text.matchAll(m.regex)) {
-        funde[m.name].push(`${pfad}:${text.slice(0, treffer.index).split('\n').length}`)
+      // Hex-Farben zählen nur im Code: „#842“ im Kommentar ist eine Issue-Nummer.
+      const quelltext = m.gilt ? code : text
+      for (const treffer of quelltext.matchAll(m.regex)) {
+        funde[m.name].push(`${pfad}:${quelltext.slice(0, treffer.index).split('\n').length}`)
       }
     }
   }

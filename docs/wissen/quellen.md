@@ -2983,7 +2983,9 @@ höchstens 7 Tage entfernt liegt; gerechnet beim Anzeigen gegen die Uhr, geschä
 (29) steht im Bau (`pipeline/bau/13-1-joyn-fenster.ts`); belegt nur für ProSieben MAXX (Dragon Ball Super, Yaiba), andere Sender der Gruppe erst nach Messung.
 **Messpunkt Yaiba, 04.12.2026 (Daniel, Bild der Joyn-Serienseite):** Folge 1 (05.11.) „Noch bis 23:59 online“, 2 (06.11.) „Noch 1 Tag“,
 3 (09.11.) „Noch 4 Tage“, 4 (10.11.) „Noch 5 Tage“ — wieder Sendetag + 29. Seitdem steht die Warnung ohne „≈“; „≈“ bleibt geschätzten
-Fenstern (vor der ersten verlässlichen Sichtung) vorbehalten. Das Muster gilt für jeden Titel mit ProSieben-MAXX-Ausstrahlung und Joyn-Weg, nicht nur Yaiba.
+Fenstern (vor der ersten verlässlichen Sichtung) vorbehalten. Der Bau rechnet für jeden Titel mit ProSieben-MAXX-Ausstrahlung und Joyn-Weg
+gleich: Ende = Sendeende von Folge +20, wenn das früher liegt (tägliche Titel wie Dragon Ball Super), sonst Sendetag + 29 um 23:59.
+Belegt sind beide Regeln nur an Dragon Ball Super (+20) und Yaiba (29 Tage); Tooltip und `pipeline/check-joyn-ablauf.ts` nennen bzw. prüfen beide.
 
 **MOTN kennt für Deutschland 13 Dienste** (`/v4/countries/de`, gemessen 22.09.2026, 1 Anfrage; Kontingent
 456/1000 im September): netflix, prime (addon/buy/rent/free/subscription), disney, hbo, apple (addon/buy/

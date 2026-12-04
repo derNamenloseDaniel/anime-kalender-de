@@ -68,7 +68,12 @@ function pille(platform: string, fenster: FolgenFenster[], jetzt: string): strin
 const joyn = pille('joyn', YAIBA, '2026-12-01T19:00')
 pruefe('Joyn-Pille nennt „Folge 1 nur noch bis 04.12.“ ohne ≈', joyn.includes('data-joyn-ablauf') && joyn.includes('Folge 1 nur noch bis 04.12.'), joyn.slice(0, 400))
 pruefe('die Folgenangabe bleibt daneben stehen (nicht doppelt ersetzt)', joyn.includes('Fg. 1–20'), joyn.slice(0, 400))
-pruefe('Tooltip erklärt die Rechnung', joynAblaufZeile({ platform: 'joyn', fenster: YAIBA }, t, '2026-12-01T19:00')?.titel.includes('29. Tag') === true)
+const tooltip = joynAblaufZeile({ platform: 'joyn', fenster: YAIBA }, t, '2026-12-01T19:00')?.titel ?? ''
+pruefe('Tooltip nennt beide Regeln: Folge +20 und spätestens der 29. Tag', tooltip.includes('20 Nummern') && tooltip.includes('29. Tag'), tooltip)
+/* Dragon Ball Super, Messpunkt 22.09.2026: 108 fällt mit dem Sendeende von 128 heraus (17:30), lange vor dem 29. Tag. */
+const DBS = [f(108, '2026-09-03T17:30', '2026-09-22T17:30'), f(109, '2026-09-04T17:30', '2026-09-23T17:30')]
+pruefe('+20-Fall (DBS): Pille nennt das Sendeende von Folge +20, nicht den 29. Tag', pille('joyn', DBS, '2026-09-22T12:00').includes('Folge 108 nur noch bis heute 17:30'), pille('joyn', DBS, '2026-09-22T12:00').slice(0, 400))
+pruefe('+20-Fall (DBS): ab 17:30 ist 109 dran', pille('joyn', DBS, '2026-09-22T17:30').includes('Folge 109 nur noch bis 23.09.'), pille('joyn', DBS, '2026-09-22T17:30').slice(0, 400))
 pruefe('Zeile ohne Joyn-Plattform: leer', joynAblaufZeile({ platform: 'netflix', fenster: YAIBA }, t, '2026-12-01T19:00') === undefined)
 pruefe('Folgen-Mehrzahl in der Pille', pille('joyn', [f(1, '2026-11-05T18:50', '2026-12-04T23:59'), f(2, '2026-11-05T19:20', '2026-12-04T23:59')], '2026-12-01T19:00').includes('Folgen 1–2 nur noch bis 04.12.'))
 pruefe('am 05.12. 00:00 steht Folge 2 da, nicht mehr Folge 1', pille('joyn', YAIBA, '2026-12-05T00:00').includes('Folge 2 nur noch bis heute 23:59'))

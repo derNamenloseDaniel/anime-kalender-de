@@ -18,7 +18,7 @@ export const TEXTE_ZEILEN = {
   'detail.stand': 'Stand {datum}',
   'detail.joynAblauf': 'Folge {bereich} nur noch bis {bis}',
   'detail.joynAblaufMehrere': 'Folgen {bereich} nur noch bis {bis}',
-  'detail.joynAblaufTitel': 'Joyn nimmt eine Folge am 29. Tag nach der Ausstrahlung bei ProSieben MAXX um 23:59 heraus.',
+  'detail.joynAblaufTitel': 'Joyn nimmt eine Folge heraus, sobald die Folge 20 Nummern später gesendet ist, spätestens am 29. Tag nach der Ausstrahlung um 23:59.',
   'detail.pilleJustwatch': 'Deutsch laut JustWatch (Stand {datum})',
   'detail.legendeJustwatch': '„laut JustWatch“: deutsche Tonspur dort gelistet, von uns nicht je Folge geprüft.',
   'detail.legendeSchwester': '„laut Schwester-Shop“: Ein Schwester-Shop (maxdome, MagentaTV, Videoload) führt den Titel auf Deutsch.',

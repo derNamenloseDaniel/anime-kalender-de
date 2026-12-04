@@ -213,6 +213,7 @@ function sperrWerte(S, auf, knopf) {
     ['verbindungLebt', auf('verbindungLebt', () => S.lebt)],
     ['abweisen', auf('abweisen', () => 'ABW')],
     ['abweisenMitGrund', auf('abweisenMitGrund', (g) => `ABWG:${g}`)],
+    ['wiedervorlage', () => null],
     ['standFertigHolen', () => (S.standWirft ? Promise.reject(new Error('stand')) : Promise.resolve())],
     ['zeichnen', auf('zeichnen')],
     ['htmlNeuLesen', auf('htmlNeuLesen')],

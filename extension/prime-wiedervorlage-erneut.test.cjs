@@ -180,8 +180,35 @@ function knopfText(k) {
   pruefe('(d) der Knopf heißt wie bisher „melden“', /· melden$/.test(knopfText(offenStand)), knopfText(offenStand))
 }
 
-if (fehler.length) {
-  console.error(`\n✖ ${fehler.length} Fehler`)
-  process.exit(1)
+/* (a) Der Klick: eine Wiedervorlage wird nicht als „schon gemeldet“ abgewiesen, eine gewöhnliche gemeldete Staffel schon. */
+async function klickProbe() {
+  const KLICK =schneide(amazon, '\\n  const klickStandAbwarten = async \\(\\) => \\{[\\s\\S]*?\\n  \\}')
+  const klickt = async (k) => {
+    const abgewiesen = []
+    const welt = {
+      standFertig: Promise.resolve(),
+      erledigt: { [ID]: { staffeln: { 1: '🇩🇪' }, gesamt: 1 } },
+      listenId: ID,
+      staffelSchluessel: () => '1',
+      wiedervorlage: () => k.frageWiedervorlage(),
+      abweisen: (grund, ok) => abgewiesen.push([grund, ok]),
+      zeichnen: () => {},
+      letzterStand: 'x',
+    }
+    vm.createContext(welt)
+    vm.runInContext(`${KLICK}\nergebnis = klickStandAbwarten()`, welt)
+    return { beendet: await welt.ergebnis, abgewiesen }
+  }
+  const wv = await klickt(seite({ ziele: [URL_RAILGUN] }))
+  pruefe('(a) Klick auf eine Wiedervorlage endet nicht in „schon gemeldet“: er sendet', wv.beendet === false && wv.abgewiesen.length === 0, wv)
+  const gewoehnlich = await klickt(seite({ ziele: [], eintrag: { url: URL_RAILGUN } }))
+  pruefe('(d) Klick auf eine gewöhnliche gemeldete Staffel wird wie bisher abgewiesen', gewoehnlich.beendet === true && gewoehnlich.abgewiesen[0]?.[0] === 'schon gemeldet', gewoehnlich)
 }
-console.log('\nprime-wiedervorlage-erneut: ok')
+
+klickProbe().then(() => {
+  if (fehler.length) {
+    console.error(`\n✖ ${fehler.length} Fehler`)
+    process.exit(1)
+  }
+  console.log('\nprime-wiedervorlage-erneut: ok')
+})

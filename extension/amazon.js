@@ -6882,8 +6882,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       /* Ohne Speicher bleibt es beim ungeprüften Stand. */
     }
     // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
-    // längst gemeldet.
-    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
+    // längst gemeldet — außer als Wiedervorlage: Die steht offen, der Klick sendet.
+    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()] && !wiedervorlage(listenId)) {
       abweisen('schon gemeldet', true)
       letzterStand = ''
       zeichnen()

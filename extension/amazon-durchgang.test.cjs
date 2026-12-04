@@ -340,11 +340,24 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   pruefe('Frame: gelungen, also kein Tagebuch in der Antwort', d.tagebuch === undefined, d.tagebuch)
   pruefe('Frame: nach dem Klick und der Meldung trägt die Antwort gesendet: true (04.12.2026)', d.gesendet === true, d)
 
+  /* Ein Klick, dessen Meldung scheitert, ist nicht gesendet. */
+  const scheitert = welt({ imFrame: true })
+  scheitert.zeige('🇩🇪 Deutsch · 12 Folgen · melden', 1500)
+  scheitert.kontext.letzteMeldung = { pfad: '/x', ok: false, am: scheitert.uhr }
+  scheitert.zeige('Nicht erreichbar', 0, false)
+  pruefe('Frame: gescheiterte Meldung → ok: false, gesendet: false', scheitert.gepostet[0]?.ok === false && scheitert.gepostet[0].gesendet === false, scheitert.gepostet[0])
+
   /* Eine Seite ohne Angebot („gemeldet ✓“) ist ok, aber nichts wurde gesendet: die Seite darf daraus keine Marke machen. */
   const stumm = welt({ imFrame: true })
   stumm.zeige('gemeldet ✓', 5000)
   pruefe('Frame: „gemeldet ✓“ ohne Angebot endet ok, aber gesendet: false', stumm.gepostet[0]?.ok === true && stumm.gepostet[0].gesendet === false, stumm.gepostet[0])
   pruefe('Frame: kein Klick auf eine gesperrte Seite', stumm.geklickt === 0)
+
+  /* Die Meldesperre hält einen eben gesendeten Befund: Das Angebot bleibt ungeklickt, die Meldung ging aber ab. */
+  const gesperrt = welt({ imFrame: true })
+  gesperrt.gesperrt = true
+  gesperrt.zeige('🇩🇪 Deutsch · 12 Folgen · erneut melden', 1500)
+  pruefe('Frame: Meldesperre → ok und gesendet: true, kein zweiter Klick', gesperrt.geklickt === 0 && gesperrt.gepostet[0]?.ok === true && gesperrt.gepostet[0].gesendet === true, gesperrt.gepostet[0])
 
   /* Die Seite: dieselbe Antwort ohne `gesendet` zählt nicht, setzt keine Marke und steht mit Grund in der Handliste, solange der Worker die Adresse führt. */
   const eltern = welt()

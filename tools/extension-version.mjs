@@ -2,11 +2,11 @@
  * Versionszähler der Erweiterung (25.10.2026): PRs heben `extension/manifest.json` nicht mehr an (parallele PRs kollidierten
  * an dieser einen Zeile); nach dem Merge zählt `.github/workflows/extension-version.yml` die letzte Stelle hoch.
  *
- *   node tools/extension-version.mjs [--von <sha>] [--bis <sha>] [--rueckfall <sha>] [--einmal-je-tag] [--manifest extension/manifest.json]
+ *   node tools/extension-version.mjs [--von <sha>] [--bis <sha>] [--rueckfall <sha>] [--manifest extension/manifest.json]
  *
  * Die Spanne läuft vom jüngsten Zähler-Commit (ZAEHLER_BETREFF) bis `--bis` (Standard HEAD); gibt es noch keinen, gilt
  * `--rueckfall`. Zählt einmal je Spanne, wenn sie ausgelieferten Erweiterungs-Code ändert und die Version nicht schon
- * von Hand angehoben wurde. Weil nicht der einzelne Push zählt, sondern alles seit dem letzten Zähler, geht nichts
+ * von Hand angehoben wurde; jede Code-Änderung zählt sofort, kein Tageslimit (Daniel 04.12.2026). Weil nicht der einzelne Push zählt, sondern alles seit dem letzten Zähler, geht nichts
  * verloren, wenn GitHub einen wartenden Lauf durch einen neueren ersetzt. Schreibt nur die Zeile `"version"`.
  */
 import { execFileSync } from 'node:child_process'
@@ -17,9 +17,13 @@ import { fileURLToPath } from 'node:url'
 export const ZAEHLER_BETREFF = 'chore(extension): Version gezählt'
 const VERSION_ZEILE = /^(\s*"version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")/m
 
-/** Zählt nur, was Daniels geladene Erweiterung verändert: keine Tests, Fixtures, Markdown. */
+/**
+ * Zählt nur, was Daniels geladene Erweiterung verändert: keine Tests, Fixtures, Markdown und keine vom Bestandsbau
+ * erzeugten Listen `extension/offene-*.js` (Daten, kein Code; der Bot schreibt unter extension/ nur diese).
+ */
 export function zaehltAlsAuslieferung(pfad) {
   if (!pfad.startsWith('extension/')) return false
+  if (/^extension\/offene-[^/]*\.js$/.test(pfad)) return false
   return !/\.(test\.cjs|test\.js|test\.mjs|fixture\.json|md)$/.test(pfad)
 }
 
@@ -42,14 +46,13 @@ export function anhebungRot(vorherText, nachherText) {
  * `vorherText`/`bisText` sind die Stände am Anfang und Ende der Push-Spanne (Entscheidung); `aktuellText` ist die Arbeitskopie,
  * die schon weitere Zähler-Commits enthalten kann und die Zahl trägt, auf der gezählt wird.
  */
-export function naechsteVersion({ dateien, vorherText, bisText, aktuellText, zaehlerTag, heute }) {
+export function naechsteVersion({ dateien, vorherText, bisText, aktuellText }) {
   const vorher = versionVon(vorherText)
   const bis = versionVon(bisText)
   const aktuell = versionVon(aktuellText)
   if (bis === null || aktuell === null) throw new Error('Manifest ohne lesbare Version (a.b.c)')
   if (vorher !== null && vorher !== bis) return { text: null, grund: `Version schon angehoben (${vorher} -> ${bis})` }
   if (!dateien.some(zaehltAlsAuslieferung)) return { text: null, grund: 'kein ausgelieferter Erweiterungs-Code geändert' }
-  if (zaehlerTag && zaehlerTag === heute) return { text: null, grund: `heute schon gezählt (${heute}); die Spanne zählt der nächste Tag` }
   const [a, b, c] = aktuell.split('.').map(Number)
   const neu = `${a}.${b}.${c + 1}`
   return { text: aktuellText.replace(VERSION_ZEILE, (_, vor, __, ___, ____, nach) => `${vor}${neu}${nach}`), grund: `${aktuell} -> ${neu}` }
@@ -85,8 +88,6 @@ function letzterZaehler(bis, pfad) {
   return null
 }
 
-const berlinTag = (datum) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(datum)
-
 function main() {
   const bis = argWert('--bis') ?? 'HEAD'
   const pfad = argWert('--manifest') ?? 'extension/manifest.json'
@@ -94,10 +95,7 @@ function main() {
   const von = argWert('--von') ?? zaehler ?? argWert('--rueckfall')
   if (!von) throw new Error('--von fehlt, kein Zähler-Commit gefunden und kein --rueckfall')
   const dateien = git('diff', '--name-only', '--no-renames', `${von}..${bis}`).split('\n').filter(Boolean)
-  // --einmal-je-tag (30.11.2026): höchstens ein Zähler-Commit je Berliner Tag; die Spanne bleibt, der nächste Tag zählt sie.
-  const tageslimit = process.argv.includes('--einmal-je-tag') && zaehler
-  const zaehlerTag = tageslimit ? berlinTag(new Date(git('log', '-1', '--format=%cI', zaehler).trim())) : null
-  const urteil = naechsteVersion({ dateien, vorherText: manifestAn(von, pfad), bisText: manifestAn(bis, pfad), aktuellText: readFileSync(pfad, 'utf8'), zaehlerTag, heute: berlinTag(new Date()) })
+  const urteil = naechsteVersion({ dateien, vorherText: manifestAn(von, pfad), bisText: manifestAn(bis, pfad), aktuellText: readFileSync(pfad, 'utf8') })
   if (urteil.text !== null) writeFileSync(pfad, urteil.text)
   console.log(`extension-version: ${urteil.text === null ? 'unverändert' : 'angehoben'} (${urteil.grund})`)
 }

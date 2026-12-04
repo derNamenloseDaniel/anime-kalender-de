@@ -24,7 +24,10 @@ const arg = (name: string, vorgabe: string): string => {
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : vorgabe
 }
 
-const gh = (pfad: string): string => execFileSync('gh', ['api', pfad], { encoding: 'utf8', timeout: 60_000, maxBuffer: 64 * 1024 * 1024, windowsHide: true })
+/** `AK_GH_SKRIPT`: Node-Skript statt `gh` (Test mit Attrappe, `tools/lighthouse-laeufe-sammeln.test.mjs`; plattformgleich, ohne ausführbare Attrappe). */
+const GH_SKRIPT = process.env.AK_GH_SKRIPT
+const gh = (pfad: string): string =>
+  execFileSync(GH_SKRIPT ? process.execPath : 'gh', GH_SKRIPT ? [GH_SKRIPT, 'api', pfad] : ['api', pfad], { encoding: 'utf8', timeout: 60_000, maxBuffer: 64 * 1024 * 1024, windowsHide: true })
 
 /** Alle Einträge `feld` einer paginierten GitHub-Liste, höchstens `max`. */
 function liste<T>(pfad: string, feld: string, max: number): T[] {

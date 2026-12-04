@@ -14,6 +14,7 @@ import { createRequire } from 'node:module'
 import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { erreichtEinesVon } from './akroot-importe.mjs'
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TSX = createRequire(join(WURZEL, 'package.json')).resolve('tsx/cli')
@@ -57,6 +58,21 @@ function laufeAsync(skript) {
     kind.on('error', () => fertig({ code: -1 }))
     kind.on('close', (code) => fertig({ code: code ?? -1 }))
   })
+}
+
+const SONDEN_NAMEN = ['meldung', 'nur-originalton-liste', 'beleg-ohne-fundstelle']
+/** Schreiber, die die Sonde abdeckt (fest eingetragen; der Lauf unten prüft, dass die Sonde sie noch importiert). */
+const SONDEN_SCHREIBER = SONDEN_NAMEN.map((n) => join(WURZEL, 'pipeline', 'lib', `${n}.ts`))
+
+/**
+ * Prüfungen, die unter eigener Kulisse laufen müssen: wer `AK_ROOT`/`schreibWurzel` nennt, oder wer über seine Importe (auch Alias,
+ * Zwischenmodul, dynamisch) einen Sonden-Schreiber erreicht. `check-logic.ts` fehlt absichtlich: es startet alle Prüfungen selbst.
+ */
+export function kulissenPruefungen(ordner, dateien, ziele) {
+  return dateien
+    .filter((f) => /^check-.*\.ts$/.test(f) && f !== 'check-logic.ts')
+    .filter((f) => /AK_ROOT|schreibWurzel/.test(readFileSync(join(ordner, f), 'utf8')) || erreichtEinesVon(WURZEL, join(ordner, f), ziele))
+    .sort()
 }
 
 /** Läuft jede Prüfung einmal; Verstoß ist nur ein veränderter Repo-Stand, ein Exit ≠ 0 macht die Prüfung „ungeprüft“. */
@@ -175,7 +191,30 @@ function pruefeVergleich() {
   }
 }
 
+/** Gegenprobe der Auswahl: jede Importform erreicht den Schreiber, ohne dass die Prüfung `AK_ROOT` nennt; ein Unbeteiligter bleibt draußen. */
+function pruefeAuswahl() {
+  const dir = mkdtempSync(join(tmpdir(), 'akroot-auswahl-'))
+  try {
+    const datei = (n, q) => writeFileSync(join(dir, n), q)
+    datei('schreiber.ts', 'export const schreibe = () => 1\n')
+    datei('zwischen.ts', "export { schreibe as nochmal } from './schreiber.ts'\n")
+    datei('check-alias.ts', "import { schreibe as y } from './schreiber.ts'\ny()\n")
+    datei('check-zwischen.ts', "import { nochmal } from './zwischen.ts'\nnochmal()\n")
+    datei('check-umbruch.ts', "import {\n  schreibe,\n} from './schreiber'\nschreibe()\n")
+    datei('check-dynamisch.ts', "const m = await import('./schreiber.ts')\nm.schreibe()\n")
+    datei('check-seiteneffekt.ts', "import './schreiber.ts'\n")
+    datei('check-mit-kulisse.ts', "process.env.AK_ROOT = '/x'\n")
+    datei('check-fremd.ts', "import { join } from 'node:path'\njoin('a')\n")
+    datei('check-logic.ts', "import './schreiber.ts'\n")
+    const gewaehlt = kulissenPruefungen(dir, readdirSync(dir), new Set([join(dir, 'schreiber.ts')]))
+    assert.deepEqual(gewaehlt, ['check-alias.ts', 'check-dynamisch.ts', 'check-mit-kulisse.ts', 'check-seiteneffekt.ts', 'check-umbruch.ts', 'check-zwischen.ts'], 'Auswahl: Alias, Zwischenmodul, Umbruch, dynamisch und Kulisse-Textmuster, nicht check-fremd und check-logic')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 pruefeGrenze()
+pruefeAuswahl()
 pruefeVergleich()
 pruefeGegenprobe()
 await pruefeStapel()
@@ -198,9 +237,9 @@ try {
 
   // Jede Prüfung, die AK_ROOT nennt oder eine schreibWurzel vorgibt, setzt ihre Kulisse selbst. Der Prozess startet ohne AK_ROOT: sonst verdeckt die Umgebung
   // Module, die vor dem eigenen Setzen laden und die Repo-Wurzel merken.
-  const checks = readdirSync(join(WURZEL, 'pipeline'))
-    .filter((f) => /^check-.*\.ts$/.test(f) && /AK_ROOT|schreibWurzel/.test(readFileSync(join(WURZEL, 'pipeline', f), 'utf8')))
-    .sort()
+  const sondeQuelle = readFileSync(join(WURZEL, 'tools', 'akroot-schreibziel-probe.ts'), 'utf8')
+  for (const n of SONDEN_NAMEN) assert.ok(sondeQuelle.includes(`/lib/${n}.ts'`), `Sonde importiert ${n} nicht mehr`)
+  const checks = kulissenPruefungen(join(WURZEL, 'pipeline'), readdirSync(join(WURZEL, 'pipeline')), new Set(SONDEN_SCHREIBER))
   assert.ok(checks.length > 0, 'keine Prüfung mit Kulisse gefunden')
   const { verstoesse, ungeprueft } = await schreibzielStapel(WURZEL, checks, (f) => laufeAsync(join(WURZEL, 'pipeline', f)), (f) => laufe(join(WURZEL, 'pipeline', f)), availableParallelism())
   for (const zeile of ungeprueft) console.log(`akroot-schreibziel: ${zeile}`)

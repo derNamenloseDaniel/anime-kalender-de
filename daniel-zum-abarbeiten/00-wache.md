@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 02.12.2026 um 05:30 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 04.12.2026 um 16:59 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,45 +19,52 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- Patch Notes: favoriten-gleichen-sich-zwischen-geraeten-ab liegt seit 2026-11-24 im Vorrat (wartet auf: Merge und Deploy von PR 4763 (der Abgleich aus PR 4747 löschte am 23.11. am PC gemerkte Titel). Probe: Das Live-Bundle enthält den Schlüssel favoritenAbgleichBasis, und ein Gerätepaar ist gemessen. PR 4763 bringt den Eintrag gemerkte-titel-kommen-zurueck mit; deckt er dasselbe ab, diesen Entwurf löschen statt freigeben.) – prüfen, ob die Wirkung live ist, dann freigeben
+- 1 Titel weniger
+- 28 Termine weniger
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-⚠  Patch Notes: favoriten-gleichen-sich-zwischen-geraeten-ab liegt seit 2026-11-24 im Vorrat (wartet auf: Merge und Deploy von PR 4763 (der Abgleich aus PR 4747 löschte am 23.11. am PC gemerkte Titel). Probe: Das Live-Bundle enthält den Schlüssel favoritenAbgleichBasis, und ein Gerätepaar ist gemessen. PR 4763 bringt den Eintrag gemerkte-titel-kommen-zurueck mit; deckt er dasselbe ab, diesen Entwurf löschen statt freigeben.) – prüfen, ob die Wirkung live ist, dann freigeben
+33 Läufe in den letzten 1 Tagen (2928 insgesamt)
 
-16 Läufe in den letzten 1 Tagen (2873 insgesamt)
+03.12., 16:02  Bestand — zusammenführ   releases +1, termine +1
+03.12., 23:18  Bestand — zusammenführ   releases +1, termine +13
+04.12., 00:26  --ersetzen               titel -1, termine -3
+            ⚠  1 Titel weniger
+               • Yuna & Stitch Staffel 3 (8964) · Titel entfernt
+04.12., 06:23  --ersetzen               termine +5
+04.12., 13:58  --ersetzen               verweise +1, mitUrteil +4, ohneUrteil -3
+04.12., 15:40  --ersetzen               termine -28
+            ⚠  28 Termine weniger
 
-01.12., 04:32  Bestand — zusammenführ   verweise +1, mitUrteil +1
-01.12., 06:13  Bestand — zusammenführ   termine +7
-01.12., 07:06  Bestand — zusammenführ   verweise +1, mitUrteil +1
+Stand jetzt: 2926 Titel, 2368 Urteile, 133 offen
+Über den Zeitraum: Titel -1, Urteile +4, offen -3
 
-Stand jetzt: 2927 Titel, 2359 Urteile, 136 offen
-Über den Zeitraum: Titel 0, Urteile +1, offen 0
+⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 4124 Meldungen auf 230 Adressen (primevideo 558, adn 133, disneyplus 2217, netflix 1216)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 428 Adressen
+Briefkasten: 4190 Meldungen auf 251 Adressen (primevideo 624, adn 133, disneyplus 2217, netflix 1216)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 437 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
-Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-11-30T09:09:13.362Z (data/meldungen-uebernahme.json)
-✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 24 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 39 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 10 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 22 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 77 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 32 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 19 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 17 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 59 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+16 Adresse(n) noch nicht gelistet — Nachzügler, jünger als 24 Stunden.
+Übernahme: zuletzt 2026-12-04T13:43:57.506Z (data/meldungen-uebernahme.json)
+✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 12 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 99 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 3 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 10 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 136 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 2 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 31 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 7 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 118 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -72,7 +79,7 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
  233  Blöcke und Titel verschieden viele (±0)
   41  Folgenzahl geht nicht auf (±0)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-11-30)
+(Vergleich mit dem Stand vom 2026-12-03)
 ```
 
 ## Tagebuch
@@ -81,6 +88,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 04.12.2026 16:59 | 2926 / 2368 / 133 | Titel -1, Urteile +4, offen -3 | 1 Titel weniger; 28 Termine weniger |
 | 02.12.2026 05:30 | 2927 / 2359 / 136 | Titel 0, Urteile +1, offen 0 | Patch Notes: favoriten-gleichen-sich-zwischen-geraeten-ab liegt seit 2026-11-24 im Vorrat (wartet auf: Merge und Deploy von PR 4763 (der Abgleich aus PR 4747 löschte am 23.11. am PC gemerkte Titel). Probe: Das Live-Bundle enthält den Schlüssel favoritenAbgleichBasis, und ein Gerätepaar ist gemessen. PR 4763 bringt den Eintrag gemerkte-titel-kommen-zurueck mit; deckt er dasselbe ab, diesen Entwurf löschen statt freigeben.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 30.11.2026 21:16 | 2927 / 2357 / 136 | Titel 0, Urteile 0, offen +2 | 3 Urteile verloren (1 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch Kanal-Titel herabgestuft) (1 weitere durch gewollt entfernten Beleg); crunchyroll: 3 Synchro-Belege weniger; crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! The Movie (9617): https://www.crunchyroll.com/k-on/k-on-the-movie-unbekannt-822264?ssid=424604 (kein link-check-Eintrag) |
 | 29.11.2026 17:17 | 2927 / 2354 / 136 | Titel 0, Urteile +2, offen -4 | netflix: 1 Synchro-Belege weniger; Terminableitung: 3 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 233) |

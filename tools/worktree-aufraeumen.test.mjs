@@ -51,7 +51,8 @@ assert.equal(e(wt({ ...ALT, kopfZeitMs: Infinity })).grund, 'ohne-pr-frist', 'un
 assert.equal(e(wt({ ...ALT, kopfZeitMs: undefined })).grund, 'ohne-pr-frist', 'ohne HEAD-Zeit bleibt')
 // Kopf auf keinem Zweig (losgelöst, ungesichert) bleibt, mit und ohne erledigten PR; ohne aufZweig-Hook ebenso (fail-closed).
 assert.equal(e(wt(ALT), { aufZweig: () => false }).grund, 'kopf-ungesichert')
-assert.equal(e(wt(), { ...mit(pr('MERGED')), aufZweig: () => false }).grund, 'kopf-ungesichert')
+assert.equal(e(wt(), { ...mit(pr('MERGED')), aufZweig: () => false }).grund, 'pr-merged', 'erledigter PR trägt den Kopf auch ohne origin-Zweig')
+assert.equal(e(wt(ALT), { ...mit(pr('MERGED', { headRefOid: 'anderer' })), aufZweig: () => false }).grund, 'kopf-ungesichert', 'PR mit anderem Kopf sichert nicht')
 assert.equal(e(wt(ALT), { aufZweig: () => undefined }).grund, 'kopf-ungesichert', 'unbekannt zählt als ungesichert')
 assert.equal(e(wt(ALT), { aufZweig: undefined }).grund, 'kopf-ungesichert')
 assert.equal(e(wt({ ...ALT, kopf: null })).grund, 'kopf-ungesichert')
@@ -108,7 +109,12 @@ assert.equal(L.hatAenderungen(''), false)
 assert.equal(L.hatAenderungen('!! node_modules\n!! data/cache/\n!! worker/node_modules/\n'), false)
 assert.equal(L.hatAenderungen('!! node_modules/\r\n!! data/cache'), false)
 assert.equal(L.hatAenderungen('!! .env\n'), true, 'ignorierte Datei')
-assert.equal(L.hatAenderungen('!! node_modules\n!! dist/\n'), true, 'ignorierter Ordner dist')
+assert.equal(L.hatAenderungen('!! node_modules\n!! dist/\n'), false, 'dist/ ist erzeugbar (E140)')
+assert.equal(L.hatAenderungen('!! dist/\n!! tsconfig.tsbuildinfo\n!! web/.wrangler/\n!! buehne-dist/\n!! data/cache/\n'), false, 'alle erzeugbaren Pfade')
+assert.equal(L.hatAenderungen('!! dist/\n!! build.lokal/\n'), true, 'erzeugbar plus fremder ignorierter Ordner')
+assert.equal(L.hatAenderungen('!! dist/x.js\n'), true, 'nur der Pfad selbst, nicht beliebiger Inhalt darunter')
+assert.equal(L.hatAenderungen('!! web/.wrangler/\n?? neu.txt\n'), true, 'unversioniert zählt trotz erzeugbarem Pfad')
+assert.equal(L.hatAenderungen(' M dist/a.js\n'), true, 'versionierte Änderung unter dist zählt')
 assert.equal(L.hatAenderungen('!! node_modules/paket/x.js\n'), true, 'Inhalt unter node_modules ist keine Junction')
 assert.equal(L.hatAenderungen('!! data/cache' + '/roh.json\n'), true)
 assert.equal(L.hatAenderungen('!! data/cache2/\n'), true)
@@ -116,7 +122,7 @@ assert.equal(L.hatAenderungen('M data/a.txt\n'), true, 'geänderte Datei (getrim
 assert.equal(L.hatAenderungen('?? neu.txt\n!! node_modules\n'), true, 'unversioniert')
 assert.equal(L.hatAenderungen('!! worker/\n'), true, 'zusammengefasster Ordner ohne Auskunft des Dateisystems')
 assert.equal(L.hatAenderungen('!! worker/\n', (rel) => rel === 'worker/'), false, 'Ordner nur mit Junctions')
-assert.equal(L.hatAenderungen('!! dist/\n!! worker/\n', (rel) => rel === 'worker/'), true, 'dist/ bleibt Änderung')
+assert.equal(L.hatAenderungen('!! build.lokal/\n!! worker/\n', (rel) => rel === 'worker/'), true, 'fremder ignorierter Ordner bleibt Änderung')
 assert.equal(L.hatAenderungen('!! worker\n', () => true), true, 'Datei ohne Schrägstrich fragt das Dateisystem nicht')
 assert.equal(L.hatAenderungen('!! worker/\n', () => 'ja'), true, 'nur ein echtes true gilt')
 // PR-Liste: erreicht sie das Limit, fehlen vermutlich PRs → Fehler (kein Abbau).
@@ -187,6 +193,11 @@ if (wurzelVorher !== undefined) process.env.WT_WURZEL = wurzelVorher
 const wurzel = mkdtempSync(join(tmpdir(), 'wt-aufraeumen-'))
 const env = { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }
 const g = (cwd, ...a) => execFileSync('git', a, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }).trim()
+/** Attrappe von origin: spiegelt jeden lokalen Zweig nach refs/remotes/origin (nur Remote-Zweige sichern den Kopf, E140). */
+function spiegleNachOrigin(haupt) {
+  for (const z of g(haupt, 'for-each-ref', '--format=%(refname:short)', 'refs/heads').split(/\r?\n/).filter((z) => Boolean(z) && z !== 'b-nurlokal')) g(haupt, 'update-ref', `refs/remotes/origin/${z}`, z)
+}
+const abbauMitOrigin = (haupt, ...a) => { spiegleNachOrigin(haupt); return H.abbau(haupt, ...a) }
 const origin = join(wurzel, 'origin.git')
 const haupt = join(wurzel, 'haupt').replace(/\\/g, '/')
 const wtDir = join(wurzel, '_worktrees', 'haupt').replace(/\\/g, '/')
@@ -198,7 +209,7 @@ try {
   mkdirSync(origin)
   g(origin, 'init', '--bare', '-b', 'main')
   g(wurzel, 'clone', origin, 'haupt')
-  writeFileSync(join(haupt, '.gitignore'), 'node_modules\ndata/cache\n*.lokal\n')
+  writeFileSync(join(haupt, '.gitignore'), 'node_modules\ndata/cache\n*.lokal\ndist/\ntsconfig.tsbuildinfo\n')
   mkdirSync(join(haupt, 'data'))
   writeFileSync(join(haupt, 'data', 'a.txt'), 'a\n')
   g(haupt, 'add', '.')
@@ -293,7 +304,7 @@ try {
   const lose = (b, name) => b.lose.find((w) => w.pfad.replace(/\\/g, '/').endsWith(`/${name}`))
 
   // Liste ändert nichts.
-  const liste = H.abbau(haupt, welt, false)
+  const liste = abbauMitOrigin(haupt, welt, false)
   assert.equal(entfernt.length, 0)
   assert.equal(existsSync(join(wtDir, '_wt-gemergt')), true)
   const erwartet = {
@@ -319,7 +330,7 @@ try {
 
   // Frisch (jetzt = echte Zeit): nichts wird angefasst.
   jetzt = uhr()
-  const frisch = H.abbau(haupt, welt, true)
+  const frisch = abbauMitOrigin(haupt, welt, true)
   assert.equal(frisch.entfernt, 0, 'alles unter 2 h bleibt')
   assert.equal(grund(frisch, '_wt-gemergt').grund, 'jung')
   assert.equal(lose(frisch, '_wt-lose-leer').grund, 'jung')
@@ -327,7 +338,7 @@ try {
 
   // Abbau.
   jetzt = uhr() + 3 * 3600_000
-  const b = H.abbau(haupt, welt, true)
+  const b = abbauMitOrigin(haupt, welt, true)
   assert.deepEqual(b.fehler, [])
   assert.deepEqual(entfernt.map((p) => p.replace(/^.*\/(_wt-[^/]+)$/, '$1')).sort(), ['_wt-geschlossen', '_wt-gemergt', '_wt-pruefer', '_wt-worker', '_wt-junction'].sort())
   for (const weg of ['_wt-gemergt', '_wt-geschlossen', '_wt-pruefer', '_wt-worker', '_wt-junction', '_wt-lose-leer', '_wt-lose-junction']) assert.equal(existsSync(join(wtDir, weg)), false, `${weg} weg`)
@@ -351,7 +362,7 @@ try {
   symlinkSync(fremdNm, join(wtDir, '_wt-haengt', 'node_modules'), 'junction')
   prs.push(erledigt('b-haengt', '_wt-haengt'))
   prs.push({ headRefName: 'b-haengt', state: 'MERGED' })
-  const haengt = H.abbau(haupt, { ...welt, loese: () => false }, true)
+  const haengt = abbauMitOrigin(haupt, { ...welt, loese: () => false }, true)
   assert.equal(grund(haengt, '_wt-haengt').aktion, 'weg')
   assert.equal(haengt.fehler.filter((f) => f.includes('_wt-haengt')).length, 1)
   assert.equal(existsSync(join(wtDir, '_wt-haengt')), true, 'Worktree mit hängender Verknüpfung bleibt')
@@ -364,18 +375,18 @@ try {
   // Bleibt nach `entferne` ein Rest (z. B. nicht gelöste Verknüpfung in der Tiefe), zählt der Worktree nicht als entfernt.
   neu('_wt-rest', 'b-rest', true)
   prs.push(erledigt('b-rest', '_wt-rest'))
-  const rest = H.abbau(haupt, { ...welt, entferne: (p) => (p.includes('_wt-rest') ? undefined : welt.entferne(p)) }, true)
+  const rest = abbauMitOrigin(haupt, { ...welt, entferne: (p) => (p.includes('_wt-rest') ? undefined : welt.entferne(p)) }, true)
   assert.equal(existsSync(join(wtDir, '_wt-rest')), true)
   assert.equal(rest.fehler.filter((f) => f.startsWith('Rest bleibt') && f.includes('_wt-rest')).length, 1)
   // Zwischen Planung und Entfernen geändert: nichts wird gelöst oder entfernt.
   let status = 0
-  const spaeter = H.abbau(haupt, { ...welt, sauber: (p) => (p.includes('_wt-rest') ? ++status === 1 : welt.sauber(p)) }, true)
+  const spaeter = abbauMitOrigin(haupt, { ...welt, sauber: (p) => (p.includes('_wt-rest') ? ++status === 1 : welt.sauber(p)) }, true)
   assert.equal(spaeter.fehler.filter((f) => f.startsWith('Geändert nach der Prüfung') && f.includes('_wt-rest')).length, 1)
   assert.equal(existsSync(join(wtDir, '_wt-rest')), true)
   // git scheitert beim zweiten Status (Pfad fehlt/Fehler): der echte Adapter meldet „nicht sauber“, nichts wird entfernt.
   assert.equal(welt.sauber(join(wurzel, 'gibt-es-nicht')), false, 'werfendes git zählt als geändert')
   let sauberAufruf = 0
-  const wirft = H.abbau(haupt, { ...welt, sauber: (p) => (p.includes('_wt-rest') ? (++sauberAufruf === 1 ? true : welt.sauber(join(wurzel, 'gibt-es-nicht'))) : welt.sauber(p)) }, true)
+  const wirft = abbauMitOrigin(haupt, { ...welt, sauber: (p) => (p.includes('_wt-rest') ? (++sauberAufruf === 1 ? true : welt.sauber(join(wurzel, 'gibt-es-nicht'))) : welt.sauber(p)) }, true)
   assert.equal(wirft.fehler.filter((f) => f.startsWith('Geändert nach der Prüfung') && f.includes('_wt-rest')).length, 1)
   assert.equal(existsSync(join(wtDir, '_wt-rest')), true)
   // Nicht-leerer loser Ordner und zwischenzeitlich verändertes Worktree: nichts wird erzwungen.
@@ -383,7 +394,7 @@ try {
   H.vollziehe(haupt, welt, nichtLeer)
   assert.equal(nichtLeer.fehler.length, 1)
   assert.equal(readFileSync(join(wtDir, '_wt-lose-inhalt', 'x.txt'), 'utf8'), 'x', 'rmdir, nie rekursiv')
-  const beiRennen = H.abbau(haupt, { ...welt, sauber: () => true }, true)
+  const beiRennen = abbauMitOrigin(haupt, { ...welt, sauber: () => true }, true)
   assert.equal(beiRennen.fehler.filter((f) => f.includes('_wt-dirty') || f.includes('_wt-untracked')).length, 2, 'ohne --force: Entfernen scheitert')
   assert.equal(readFileSync(join(wtDir, '_wt-untracked', 'agent-notiz.txt'), 'utf8'), 'wichtig\n')
   assert.equal(readFileSync(join(wtDir, '_wt-dirty', 'data', 'a.txt'), 'utf8'), 'geändert\n')
@@ -396,7 +407,7 @@ try {
   g(haupt, 'worktree', 'add', join(wtDir, '_wt-a6-alt'), 'b-gemergt')
   const a6 = ['_wt-a6-zweig', '_wt-a6-nachpruefung', '_wt-a6-alt']
   for (const n of a6) setzeKopfZeit(n, 0)
-  const a6Liste = H.abbau(haupt, welt, false)
+  const a6Liste = abbauMitOrigin(haupt, welt, false)
   for (const n of a6) assert.deepEqual([grund(a6Liste, n).aktion, grund(a6Liste, n).grund], ['weg', 'pr-merged'], n)
   for (const n of a6) g(haupt, 'worktree', 'remove', join(wtDir, n))
 
@@ -415,9 +426,15 @@ try {
   neu('_wt-ign-link', 'b-ign-link', true)
   mkdirSync(join(wtDir, '_wt-ign-link', 'werkzeug'))
   symlinkSync(fremdNm, join(wtDir, '_wt-ign-link', 'werkzeug', 'fremd.lokal'), 'junction')
+  // E140: Kopf nur auf einem lokalen Zweig (nie gepusht) bleibt; erzeugbare ignorierte Reste (dist/, tsconfig.tsbuildinfo) halten den Abbau nicht auf.
+  neu('_wt-nurlokal', 'b-nurlokal', true)
+  neu('_wt-erzeugt', 'b-erzeugt', true)
+  mkdirSync(join(wtDir, '_wt-erzeugt', 'dist'))
+  writeFileSync(join(wtDir, '_wt-erzeugt', 'dist', 'x.js'), 'x')
+  writeFileSync(join(wtDir, '_wt-erzeugt', 'tsconfig.tsbuildinfo'), '{}')
   const jetztMerk = jetzt
   jetzt = uhr() + 30 * 3600_000
-  const ohnePr = H.abbau(haupt, welt, false)
+  const ohnePr = abbauMitOrigin(haupt, welt, false)
   jetzt = jetztMerk
   const urteil = (n) => [grund(ohnePr, n).aktion, grund(ohnePr, n).grund]
   // PR-Abruf des echten Adapters: Limit im Aufruf, volle Liste bricht ab (Attrappe statt gh).
@@ -430,6 +447,8 @@ try {
   assert.deepEqual(urteil('_wt-inmain'), ['weg', 'ohne-pr-gesichert'])
   assert.deepEqual(urteil('_wt-wieder'), ['weg', 'ohne-pr-gesichert'], 'Zweig mit Arbeit nach dem Merge: Kopf weicht vom PR ab, bleibt aber auf dem Zweig')
   assert.deepEqual(urteil('_wt-lose-kopf'), ['behalten', 'kopf-ungesichert'], 'Kopf auf keinem Zweig-Ref')
+  assert.deepEqual(urteil('_wt-nurlokal'), ['behalten', 'kopf-ungesichert'], 'Kopf nur auf lokalem Zweig, nicht auf origin')
+  assert.deepEqual(urteil('_wt-erzeugt'), ['weg', 'ohne-pr-gesichert'], 'dist/ und tsconfig.tsbuildinfo zählen nicht als Änderung')
   assert.deepEqual(urteil('_wt-dirty'), ['behalten', 'geaendert'])
   assert.deepEqual(urteil('_wt-ignoriert'), ['behalten', 'geaendert'], 'ignorierte Datei zählt als Änderung')
   for (const n of ['_wt-ign-ordner', '_wt-ign-link']) assert.deepEqual(urteil(n), ['behalten', 'geaendert'], `${n}: ignorierter Ordner/fremde Verknüpfung hält`)
@@ -438,6 +457,7 @@ try {
   assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig(oid('_wt-lose-kopf')), false, 'echter Hook: Kopf ohne Zweig')
   assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig(oid('_wt-ohnepr')), true, 'echter Hook: Kopf auf Zweig b-ohnepr')
   assert.equal(H.echteWelt(haupt, undefined, { ordner: join(wurzel, 'zw0') }).aufZweig('0123456789abcdef0123456789abcdef01234567'), false, 'echter Hook: unbekannter Kopf')
+  for (const n of ['_wt-nurlokal', '_wt-erzeugt']) g(haupt, 'worktree', 'remove', '--force', join(wtDir, n))
   g(haupt, 'worktree', 'remove', '--force', join(wtDir, '_wt-lose-kopf'))
   unlinkSync(join(wtDir, '_wt-ign-link', 'werkzeug', 'fremd.lokal'))
   for (const n of ['_wt-ignoriert', '_wt-ign-ordner', '_wt-ign-link']) g(haupt, 'worktree', 'remove', '--force', join(wtDir, n))
@@ -458,7 +478,7 @@ try {
   neu('_wt-benutzt', 'b-benutzt', true)
   symlinkSync(fremdNm, join(wtDir, '_wt-benutzt', 'node_modules'), 'junction')
   prs.push(erledigt('b-benutzt', '_wt-benutzt'))
-  const belegt = H.abbau(haupt, { ...welt, frei: (p) => H.ordnerFrei(p, ebusy) }, true)
+  const belegt = abbauMitOrigin(haupt, { ...welt, frei: (p) => H.ordnerFrei(p, ebusy) }, true)
   assert.equal(belegt.fehler.filter((f) => f.startsWith('In Benutzung') && f.includes('_wt-benutzt')).length, 1)
   assert.equal(existsSync(join(wtDir, '_wt-benutzt', 'neu.txt')), true, 'Dateien bleiben')
   assert.equal(H.verknuepfungen(join(wtDir, '_wt-benutzt')).length, 1, 'Verknüpfung bleibt')
@@ -470,7 +490,7 @@ try {
     const kind = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { cwd: join(wtDir, '_wt-benutzt'), stdio: 'ignore', windowsHide: true })
     try {
       await new Promise((ok) => setTimeout(ok, 1500))
-      const mitKind = H.abbau(haupt, welt, true)
+      const mitKind = abbauMitOrigin(haupt, welt, true)
       assert.equal(mitKind.fehler.filter((f) => f.startsWith('In Benutzung') && f.includes('_wt-benutzt')).length, 1, 'cwd im Worktree: in Benutzung')
       assert.equal(existsSync(join(wtDir, '_wt-benutzt', 'neu.txt')), true)
       assert.ok(g(haupt, 'worktree', 'list').includes('_wt-benutzt'))
@@ -479,7 +499,7 @@ try {
       await new Promise((ok) => kind.once('exit', ok))
     }
   }
-  const frei = H.abbau(haupt, welt, true)
+  const frei = abbauMitOrigin(haupt, welt, true)
   assert.equal(existsSync(join(wtDir, '_wt-benutzt')), false, 'ohne Benutzung wird abgebaut')
   assert.deepEqual(frei.fehler.filter((f) => f.includes('_wt-benutzt')), [])
   assert.equal(readFileSync(join(fremdNm, 'paket.txt'), 'utf8'), 'p')
@@ -488,7 +508,7 @@ try {
   neu('_wt-rueck', 'b-rueck', true)
   prs.push(erledigt('b-rueck', '_wt-rueck'))
   const nurHin = (von, nach) => { if (nach.endsWith('-p')) renameSync(von, nach); else ebusy() }
-  const rueck = H.abbau(haupt, { ...welt, frei: (p) => H.ordnerFrei(p, nurHin, () => {}) }, true)
+  const rueck = abbauMitOrigin(haupt, { ...welt, frei: (p) => H.ordnerFrei(p, nurHin, () => {}) }, true)
   assert.equal(rueck.fehler.filter((f) => f.startsWith('Zurückbenennen scheitert') && f.includes('_wt-rueck')).length, 1, 'Fehler laut')
   assert.ok(rueck.fehler.some((f) => f.startsWith('prune übersprungen')), 'prune ausgesetzt, gemeldet')
   assert.ok(g(haupt, 'worktree', 'list').includes('_wt-rueck'), 'Registrierung bleibt')
@@ -504,7 +524,7 @@ try {
   prs.push(erledigt('b-rueck2', '_wt-rueck2'))
   renameSync(join(wtDir, '_wt-rueck2'), join(wtDir, '_wt-rueck2-p'))
   for (const n of ['_wt-ohne-registrierung-p', '_wt-beides', '_wt-beides-p']) { mkdirSync(join(wtDir, n)); writeFileSync(join(wtDir, n, 'x.txt'), 'x') }
-  const heilLauf = H.abbau(haupt, welt, true)
+  const heilLauf = abbauMitOrigin(haupt, welt, true)
   assert.equal(existsSync(join(wtDir, '_wt-rueck2-p')), false, 'Lauf heilt liegengebliebenes -p')
   assert.equal(existsSync(join(wtDir, '_wt-ohne-registrierung-p')), true, 'ohne Registrierung bleibt es')
   assert.equal(existsSync(join(wtDir, '_wt-beides-p')), true, 'ist der Zielname belegt, bleibt es')
@@ -514,19 +534,19 @@ try {
   g(haupt, 'worktree', 'add', '-b', 'b-aussen', aussen, c1)
   writeFileSync(join(aussen, 'arbeit.txt'), 'x')
   renameSync(aussen, `${aussen}-p`)
-  const aussenLauf = H.abbau(haupt, welt, true)
+  const aussenLauf = abbauMitOrigin(haupt, welt, true)
   assert.equal(existsSync(`${aussen}-p`), false, 'außerhalb von haupt: -p geheilt')
   assert.equal(readFileSync(join(aussen, 'arbeit.txt'), 'utf8'), 'x')
   assert.ok(g(haupt, 'worktree', 'list').includes('_wt-aussen'), 'Registrierung bleibt')
   assert.deepEqual(aussenLauf.fehler, [])
   // Heilung scheitert (Ordner belegt): Fehlerzeile mit -p, kein prune, Registrierung bleibt.
   renameSync(aussen, `${aussen}-p`)
-  const heilFehler = H.abbau(haupt, { ...welt, umbenennen: ebusy }, true)
+  const heilFehler = abbauMitOrigin(haupt, { ...welt, umbenennen: ebusy }, true)
   assert.deepEqual(heilFehler.fehler.filter((f) => f.startsWith('Heilung scheitert')).map(L.norm), [L.norm(`Heilung scheitert: ${aussen} liegt als ${aussen}-p`)])
   assert.ok(heilFehler.fehler.includes('prune übersprungen (Ordner nicht zurückbenannt)'), 'prune ausgesetzt')
   assert.ok(g(haupt, 'worktree', 'list').includes('_wt-aussen'), 'Registrierung bleibt trotz gescheiterter Heilung')
   assert.equal(existsSync(join(`${aussen}-p`, 'arbeit.txt')), true)
-  H.abbau(haupt, welt, true)
+  abbauMitOrigin(haupt, welt, true)
   assert.equal(existsSync(join(aussen, 'arbeit.txt')), true, 'späterer Lauf heilt')
   // Nur `<pfad>-p` wird zurückbenannt; fehlt er, wird nichts versucht und nichts gemeldet.
   const stray = join(wurzel, 'stray')
@@ -554,7 +574,7 @@ try {
   mkdirSync(join(wtDir, '_wt-lose-echtcache', 'data', 'cache'), { recursive: true })
   writeFileSync(join(wtDir, '_wt-lose-echtcache', 'data', 'cache', 'k.json'), '{}')
   assert.equal(H.zaehleWt(haupt), vorher + 2, 'lose Ordner zählen mit')
-  const loseListe = H.abbau(haupt, { ...welt, jetzt: () => uhr() + 3 * 3600_000 }, true)
+  const loseListe = abbauMitOrigin(haupt, { ...welt, jetzt: () => uhr() + 3 * 3600_000 }, true)
   assert.equal(existsSync(join(wtDir, '_wt-lose-datacache')), false, 'Reste weg')
   assert.equal(readFileSync(join(fremdCache, 'roh.json'), 'utf8'), '{}', 'Ziel der Junction unberührt')
   assert.equal(readFileSync(join(fremdNm, 'paket.txt'), 'utf8'), 'p')
@@ -584,17 +604,17 @@ try {
   symlinkSync(fremdNm, join(tiefe('_wt-nb-sechs', 6), 'node_modules'), 'junction')
   mkdirSync(tiefe('_wt-nb-tief', 7), { recursive: true })
   symlinkSync(fremdNm, join(tiefe('_wt-nb-tief', 7), 'node_modules'), 'junction')
-  const nbListe = H.abbau(haupt, welt, false)
+  const nbListe = abbauMitOrigin(haupt, welt, false)
   assert.deepEqual(['_wt-nb-weg', '_wt-nb-datei', '_wt-nb-git', '_wt-nb.log', '_wt-nb-link', '_wt-nb-tief', '_wt-nb-sechs'].map((n) => lose(nbListe, n).aktion), ['weg', 'behalten', 'behalten', 'behalten', 'behalten', 'behalten', 'weg'])
   assert.deepEqual(['_wt-nb-datei', '_wt-nb-git', '_wt-nb.log', '_wt-nb-link', '_wt-nb-tief'].map((n) => lose(nbListe, n).grund), ['inhalt', 'inhalt', 'lose-datei-jung', 'kein-ordner', 'inhalt'])
   // Seit 25.10.2026 zählt nur noch _worktrees/<repo>/: alte Orte (im Hauptordner, daneben) werden weder gelistet noch angefasst.
   const altOrte = [join(haupt, '_wt-alt-haupt'), join(wurzel, '_wt-alt-nachbar')]
   for (const p of altOrte) mkdirSync(p)
-  const altListe = H.abbau(haupt, welt, false)
+  const altListe = abbauMitOrigin(haupt, welt, false)
   // Fehlt der Ordner unter _worktrees/<repo>/ ganz, gibt es keine losen Ordner und keinen Fehler.
   const echteWurzel = process.env.WT_WURZEL
   process.env.WT_WURZEL = join(wurzel, 'gibt-es-nicht')
-  assert.deepEqual([H.abbau(haupt, welt, false).lose, typeof H.zaehleWt(haupt)], [[], 'number'], 'Ordner fehlt')
+  assert.deepEqual([abbauMitOrigin(haupt, welt, false).lose, typeof H.zaehleWt(haupt)], [[], 'number'], 'Ordner fehlt')
   process.env.WT_WURZEL = echteWurzel
   const gelistet = (p) => altListe.lose.some((o) => o.pfad.replace(/\\/g, '/') === p.replace(/\\/g, '/'))
   assert.deepEqual(altOrte.map(gelistet), [false, false], 'alte Orte nicht gelistet')
@@ -610,7 +630,7 @@ try {
   const alt = new Date('2020-01-01T00:00:00Z')
   writeFileSync(nachbar('_wt-nb-alt.log'), 'alt')
   utimesSync(nachbar('_wt-nb-alt.log'), alt, alt)
-  const dateiListe = H.abbau(haupt, welt, false)
+  const dateiListe = abbauMitOrigin(haupt, welt, false)
   assert.deepEqual(['_wt-nb-alt.log', '_wt-nb.log', '_wt-nb-link'].map((n) => lose(dateiListe, n).grund), ['lose-datei', 'lose-datei-jung', 'kein-ordner'])
   assert.equal(existsSync(nachbar('_wt-nb-alt.log')), true, '--liste löscht keine Datei')
   const dateiBericht = { worktrees: [], lose: dateiListe.lose.filter((o) => o.grund === 'lose-datei'), entfernt: 0, entferntDateien: 0, fehler: [] }
@@ -618,12 +638,12 @@ try {
   assert.deepEqual([existsSync(nachbar('_wt-nb-alt.log')), existsSync(nachbar('_wt-nb.log')), lstatSync(nachbar('_wt-nb-link')).isSymbolicLink(), dateiBericht.entferntDateien, dateiBericht.entfernt], [false, true, true, 1, 0])
   // Haupt-Bestand fehlt: Abbruch, nichts wird gelöst.
   renameSync(join(haupt, 'node_modules'), join(haupt, 'node_modules-weg'))
-  const ohneNm = H.abbau(haupt, welt, true)
+  const ohneNm = abbauMitOrigin(haupt, welt, true)
   assert.ok(ohneNm.fehler.some((f) => f.startsWith('Abbruch, Haupt-Bestand fehlt: node_modules') && f.includes('_wt-nb-weg')), 'Abbruch gemeldet')
   assert.equal(lstatSync(nachbar('_wt-nb-weg', 'node_modules')).isSymbolicLink(), true, 'Link bleibt, wenn der Haupt-Bestand fehlt')
   renameSync(join(haupt, 'node_modules-weg'), join(haupt, 'node_modules'))
   renameSync(join(haupt, 'data', 'cache'), join(haupt, 'data', 'cache-weg'))
-  const ohneCache = H.abbau(haupt, welt, true)
+  const ohneCache = abbauMitOrigin(haupt, welt, true)
   assert.ok(ohneCache.fehler.some((f) => f.startsWith('Abbruch, Haupt-Bestand fehlt: data/cache') && f.includes('_wt-nb-weg')))
   assert.equal(lstatSync(nachbar('_wt-nb-weg', 'node_modules')).isSymbolicLink(), true)
   renameSync(join(haupt, 'data', 'cache-weg'), join(haupt, 'data', 'cache'))
@@ -633,7 +653,7 @@ try {
   // Inhalt neben einer Verknüpfung (nach der Planung dazugekommen): kein Link wird angefasst.
   assert.throws(() => H.raeumeLosen(nachbar('_wt-nb-datei'), haupt), /Inhalt/)
   assert.equal(lstatSync(nachbar('_wt-nb-datei', 'node_modules')).isSymbolicLink(), true, 'Link neben echter Datei bleibt')
-  const nbLauf = H.abbau(haupt, welt, true)
+  const nbLauf = abbauMitOrigin(haupt, welt, true)
   assert.equal(existsSync(nachbar('_wt-nb-weg')), false, 'Nachbar-Ordner samt Links und leeren Ordnern weg')
   for (const bleibt of ['_wt-nb-datei', '_wt-nb-git', '_wt-nb.log', '_wt-nb-link', '_wt-nb-reg']) assert.equal(existsSync(nachbar(bleibt)), true, `${bleibt} bleibt`)
   assert.equal(readFileSync(nachbar('_wt-nb-datei', 'echt.txt'), 'utf8'), 'e')

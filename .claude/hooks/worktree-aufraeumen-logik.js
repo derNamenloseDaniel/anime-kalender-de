@@ -59,8 +59,9 @@ function entscheide(w, ctx) {
   // Ohne erledigten PR: Frist seit der letzten Datei- oder HEAD-Bewegung; fehlende/unlesbare Zeit = behalten.
   if (pr.stand === 'ohne' && !(ctx.jetzt - Math.max(w.juengsteAenderungMs, w.kopfZeitMs) >= SCHONFRIST_PR_MS)) return { aktion: 'behalten', grund: 'ohne-pr-frist' }
   if (ctx.cacheLeer(w.pfad) !== true) return { aktion: 'behalten', grund: 'cache-inhalt' }
-  // Arbeit bleibt nur erhalten, wenn der Kopf auf einem Zweig liegt (der Abbau löscht keine Zweige); losgelöst und ungesichert = behalten.
-  if (!w.kopf || ctx.aufZweig?.(w.kopf) !== true) return { aktion: 'behalten', grund: 'kopf-ungesichert' }
+  // Arbeit bleibt nur erhalten, wenn der Kopf auf origin liegt (ein origin-Zweig enthält ihn) oder ein erledigter PR ihn trägt (E140, 04.12.2026:
+  // ein nur lokaler Zweig sichert nichts, `worktree remove` ließe ungepushte Commits ohne Spur); sonst behalten.
+  if (!w.kopf || (pr.stand !== 'erledigt' && ctx.aufZweig?.(w.kopf) !== true)) return { aktion: 'behalten', grund: 'kopf-ungesichert' }
   if (ctx.sauber(w.pfad, w.juengsteAenderungMs) !== true) return { aktion: 'behalten', grund: 'geaendert' }
   return { aktion: 'weg', grund: pr.stand === 'erledigt' ? pr.grund : 'ohne-pr-gesichert' }
 }
@@ -128,14 +129,17 @@ function pruefePrZahl(liste, limit = PR_LIMIT) {
   return liste
 }
 
+/** Erzeugbare, ignorierte Pfade an der Wurzel des Worktrees: Bauausgaben, die ein Lauf neu erzeugt; sie zählen nicht als Änderung (E140, 04.12.2026). */
+const ERZEUGBAR = /^!! (?:dist|buehne-dist|web\/\.wrangler)\/?$|^!! tsconfig\.tsbuildinfo$/
+
 /**
  * Hat der Worktree Änderungen? text: Ausgabe von `git status --porcelain --ignored`. Ignorierte Dateien zählen (`worktree remove` löscht sie),
- * ausgenommen die Verknüpfungen `node_modules` (auch tiefer) und `data/cache`, die der Abbau einzeln löst. Git fasst Ordner mit nur solchen
+ * ausgenommen die erzeugbaren Pfade (ERZEUGBAR) und die Verknüpfungen `node_modules` (auch tiefer) und `data/cache`, die der Abbau einzeln löst. Git fasst Ordner mit nur solchen
  * Verknüpfungen zu `!! ordner/` zusammen (Windows-Junctions folgt `-uall`, daher nicht verwendbar): dafür fragt `nurVerknuepfungen(relPfad)` das Dateisystem.
  */
 function hatAenderungen(text, nurVerknuepfungen = () => false) {
   const frei = (z) => {
-    if (/^!! (?:.*\/)?node_modules\/?$|^!! data\/cache\/?$/.test(z)) return true
+    if (ERZEUGBAR.test(z) || /^!! (?:.*\/)?node_modules\/?$|^!! data\/cache\/?$/.test(z)) return true
     const ordner = /^!! (.+\/)$/.exec(z)
     return ordner !== null && nurVerknuepfungen(ordner[1]) === true
   }

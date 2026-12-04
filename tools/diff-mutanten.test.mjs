@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
+import { basisAusArgv, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -125,6 +125,12 @@ pruefe('--test überschreibt die Zuordnung', global.liste[0].tests[0] === 'mein 
 const LAEUFER = 'rot            a (Exit 1)\nmehrdeutig     b:1 && → || (b: mehrdeutig (2-mal))\nwirkungslos    c:2 Zahl (x)\nnicht gefunden d:3 ?: (y)\nGRÜN           e:4 (alle Tests grün)\n'
 pruefe('Unbrauchbare aus der Läuferausgabe: alle drei Urteile, sonst nichts', unbrauchbare(LAEUFER).length === 3 && unbrauchbare(LAEUFER)[0].startsWith('mehrdeutig b:1') && unbrauchbare(LAEUFER)[2].startsWith('nicht gefunden d:3'))
 pruefe('Überlebende aus der Läuferausgabe', ueberlebende('rot   a\nGRÜN           b:1 && → || (alle Tests grün)\nGRÜN           Kontrolle\n').join('|') === 'b:1 && → |||Kontrolle')
+
+// --basis
+pruefe('basisAusArgv: ohne Option origin/main', basisAusArgv(['--liste']) === 'origin/main')
+pruefe('basisAusArgv: Ref hinter --basis', basisAusArgv(['--test', 'x', '--basis', 'zweig/a', '--liste']) === 'zweig/a')
+pruefe('basisAusArgv: fehlender Wert wirft', (() => { try { basisAusArgv(['--basis']) } catch { return true } return false })())
+pruefe('basisAusArgv: Option statt Wert wirft', (() => { try { basisAusArgv(['--basis', '--liste']) } catch { return true } return false })())
 
 // Ganzer Lauf in einem Wegwerf-Repo: der Test fängt nur den ersten Mutanten, der zweite überlebt
 const wurzel = mkdtempSync(join(tmpdir(), 'diff-mutanten-'))

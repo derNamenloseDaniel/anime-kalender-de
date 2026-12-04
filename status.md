@@ -59,6 +59,7 @@ Ziel (Daniel, 08.10.2026): Daten aktuell halten und Neuigkeiten einarbeiten, ohn
 
 
 ### In Arbeit
+- [ ] Bestandsbau rot 04.12. (#5935, 1 SP): Lauf 47361794403 wiederholt Lauf 47353377242 — `check-prime-suchlink-bestand` 19 > Grenze 18 (nur 2 Suchaufträge) und Titel 8964 (Stitch! Best Friends Forever, Folgen 1–26 ohne Beleg). Der Lauf nahm den Sammler-Stand selbst zurück (fd51bfff); kein Codefehler. Zu prüfen: nächster Bestandsbau grün; ungeklärte Prime-Handbelege abbauen (Ratsche steht auf der Grenze), Beleg für 8964.
 - [ ] Wache 29.11. (#5381, 1 SP): Akane-banashi (196935) verlor `dub: true` bei Netflix, weil `data/motn.json` (Lauf a514a49b) jetzt 13 statt 12 Folgen meldet und die Folgenrechnung nicht aufgeht (Deutsch weiter 1–12). Quelle verändert, kein Codefehler. Zu prüfen: Folge 13 = Sonderfolge? Dann Toleranz in `findeShowZurReihe` oder Handbeleg; Sailor Moon R (adn), Brave Story (crunchyroll) ebenfalls offen geworden, Ursache nicht gemessen. Auswertung: daniel-zum-abarbeiten/00-wache-auswertung.md
 - [ ] Wache 27.11. (#5234, 1 SP): „Shaman King (154) entfernt“ = Quarantäne folgen-vor-start, behoben mit #5229; „150 Termine weniger“ (26.11. 23:13) nicht erklärt. Zu prüfen: nächster Bestandsbau trägt Titel 154 wieder, Wache ohne ⚠; Herkunft der 150 Termine.
 - [ ] Wache 26.11. (#5121, 1 SP): „Claude-Kontingent leer“ (claude-reparatur 17:44Z), Bestand ohne Verlust; Kontingent seit 21:22Z wieder da. Zu prüfen: nächste Wache ohne ⚠; Wache nach Kontingent-Ausfall nicht mehr rot machen.

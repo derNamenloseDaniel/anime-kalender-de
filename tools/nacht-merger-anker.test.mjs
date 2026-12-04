@@ -71,7 +71,7 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
 {
   const { gh, aufrufe } = ghAttrappe({ eltern: 'd'.repeat(40) })
   const r = ankerRotAmTestMerge(gh, 'o/r', pr)
-  pruefe('Test-Merge liegt auf einer älteren Basis: unklar mit beiden Kurz-Hashes, keine Datei gelesen', typeof r.unklar === 'string' && r.unklar.includes('ddddddddd') && r.unklar.includes('bbbbbbbbb') && r.fehler.length === 0 && zaehle(aufrufe, /contents|blobs/) === 0, JSON.stringify(r))
+  pruefe('Test-Merge liegt auf einer älteren Basis: unklar mit beiden Kurz-Hashes, keine Datei gelesen', r.unklar === 'Test-Merge liegt auf ddddddddd, die Basis zug auf bbbbbbbbb' && r.fehler.length === 0 && zaehle(aufrufe, /contents|blobs/) === 0, JSON.stringify(r))
 }
 {
   const { gh, aufrufe } = ghAttrappe({ base: null })
@@ -125,6 +125,20 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
   }
   const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
   pruefe('echteWelt.nachziehen: PUT update-branch mit dem erwarteten Kopf, Rückgabe ist der neue Kopf', w.nachziehen(7, KOPF) === NEU && aufrufe.length === 2, aufrufe.join(' | '))
+}
+{
+  // GitHub braucht einen Moment: der Kopf ist beim ersten Lesen noch der alte, die Welt wartet (echter `schlafe`, 2 s) und liest erneut
+  const koepfe = [KOPF, NEU]
+  const gh = (args) => {
+    const s = args.join(' ')
+    if (s.startsWith('api -X PUT')) return ''
+    if (s === 'api repos/{owner}/{repo}/pulls/7 --jq .head.sha') return `${koepfe.shift()}\n`
+    throw new Error(`Ersatz-gh kennt den Aufruf nicht: ${s}`)
+  }
+  const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
+  const vor = Date.now()
+  const neu = w.nachziehen(7, KOPF)
+  pruefe('echteWelt.nachziehen: alter Kopf beim ersten Lesen: wartet über die Welt und liefert danach den neuen Kopf', neu === NEU && Date.now() - vor >= 1500, `${neu} ${Date.now() - vor} ms`)
 }
 {
   const gh = () => {

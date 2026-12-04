@@ -62,7 +62,10 @@ function welt(prs, o = {}) {
       uhr += ms
       log.aufrufe.push(`warte ${ms}`)
     },
-    kopfVon: (n) => prs.find((p) => p.nummer === n).kopf,
+    kopfVon: (n) => {
+      uhr += o.proPr ?? 0
+      return o.neuerKopf?.[n] ?? prs.find((p) => p.nummer === n).kopf
+    },
     nachrechnen: (n) => {
       log.aufrufe.push(`nachrechnen ${n}`)
       return { exit: 0, text: 'Exit 0' }
@@ -110,7 +113,7 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   const r = lauf(w)
   pruefe('Nachzug: PR hinter der Basis wird mit seinem Kopf nachgezogen, nicht gemergt', aufrufe(w, /^nachziehen/).join() === `nachziehen 11 ${KOPF}` && !w.log.gemergt.includes(11), w.log.aufrufe)
   pruefe('Nachzug: die übrigen Kandidaten werden gemergt', r.gemergt.join() === '12,13')
-  pruefe('Nachzug: Protokollzeile nennt alten und neuen Kopf', zeilen(w, /^NACHGEZOGEN #11/).length === 1 && zeilen(w, /^NACHGEZOGEN #11/)[0].includes('a1b2c3d4e -> f00dfeedf'), w.log.zeilen)
+  pruefe('Nachzug: Protokollzeile nennt alten und neuen Kopf', zeilen(w, /^NACHGEZOGEN #11/).length === 1 && zeilen(w, /^NACHGEZOGEN #11/)[0].includes('Kopf a1b2c3d4e -> f00dfeedf, hinter der Basis'), w.log.zeilen)
   pruefe('Nachzug: keine ÜBERSPRUNGEN-Zeile für den Nachzug, Exit 0', zeilen(w, /^ÜBERSPRUNGEN #11/).length === 0 && exitCode(r) === 0)
 }
 {
@@ -178,7 +181,7 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
 {
   const w = welt([pr(61)], { anker: { 61: [{ unklar: null, fehler: ['BEFUND-1', 'BEFUND-2', 'BEFUND-3', 'BEFUND-4', 'BEFUND-5'] }] } })
   lauf(w)
-  pruefe('Anker: Grund nennt die Zahl (5) und höchstens drei Befunde', zeilen(w, /^ÜBERSPRUNGEN #61: .*5 Mutationsanker.*BEFUND-1.*BEFUND-3/).length === 1 && !zeilen(w, /^ÜBERSPRUNGEN #61/)[0].includes('BEFUND-4'))
+  pruefe('Anker: Grund nennt die Zahl (5) und höchstens drei Befunde', zeilen(w, /^ÜBERSPRUNGEN #61: .*5 Mutationsanker nicht auffindbar: BEFUND-1; BEFUND-2; BEFUND-3$/).length === 1 && !zeilen(w, /^ÜBERSPRUNGEN #61/)[0].includes('BEFUND-4'))
 }
 
 // --- Warten bei „Bestandsbau committet gerade“ --------------------------------------------------------------------------
@@ -210,6 +213,30 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   const w = welt([pr(81)], { bau: true })
   lauf(w, { trocken: true })
   pruefe('Bau: auch im Trockenlauf wird gewartet und nichts gemergt', aufrufe(w, /^warte 30000/).length === 10 && w.log.gemergt.length === 0)
+}
+
+{
+  // Nach dem Warten wird der Mergestatus erneut gelesen; ist der PR inzwischen hinter der Basis, wird er jetzt nachgezogen
+  const w = welt([pr(93)], { bauFolge: [true, false], status: { 93: ['CLEAN', 'BEHIND'] } })
+  const r = lauf(w)
+  pruefe('Bau: nach dem Warten BEHIND: nachgezogen statt gemergt', aufrufe(w, /^nachziehen 93/).length === 1 && r.gemergt.length === 0 && zeilen(w, /^NACHGEZOGEN #93/).length === 1, w.log.aufrufe)
+}
+
+// --- Zeitbudget und Kopfprüfung (vor den neuen Toren, hier mit genauem Wortlaut) ------------------------------------------
+{
+  const w = welt([pr(91), pr(92)], { bau: true })
+  const r = lauf(w, { budgetMs: 60_000 })
+  pruefe('Budget: nach dem Warten (90 s) ist das Budget von 1 min erschöpft: zweiter PR mit genauem Grund, unentschieden, Stillstand', zeilen(w, /^ÜBERSPRUNGEN #92: Zeitbudget 1 min erschöpft, kommt im nächsten Lauf dran$/).length === 1 && r.stillstand === true, w.log.zeilen)
+}
+{
+  const w = welt([pr(94)], { neuerKopf: { 94: '0badc0de0badc0de0badc0de0badc0de0badc0de' } })
+  lauf(w)
+  pruefe('Kopf geändert: Grund nennt beide Kurz-Hashes, nichts nachgerechnet', zeilen(w, /^ÜBERSPRUNGEN #94: Kopf hat sich geändert \(a1b2c3d4e -> 0badc0de0\), nächster Lauf$/).length === 1 && aufrufe(w, /^nachrechnen/).length === 0, w.log.zeilen)
+}
+{
+  const w = welt([pr(95), pr(96)], { proPr: 5 })
+  const r = lauf(w)
+  pruefe('Vorgabe-Budget: 15 min tragen zwei PR mit je 5 ms Abfragezeit (Vorgabe nicht 0)', r.gemergt.join() === '95,96', w.log.zeilen)
 }
 
 if (fehler > 0) {

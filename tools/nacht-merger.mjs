@@ -52,42 +52,45 @@ export function mergeStatusGrund(welt, nummer) {
   return status === 'CLEAN' ? null : { grund: `Mergestatus in der Einzelabfrage ${status}, nicht CLEAN`, unentschieden: status === 'UNKNOWN', hinter: status === 'BEHIND' }
 }
 
+/** Rückgabe von `nachzugFall`, wenn der PR in diesem Lauf nicht gemergt wird, aber nicht abgewiesen ist (Nachzug erledigt, gemeldet oder aufgeschoben). */
+const ERLEDIGT = Object.freeze({ erledigt: true })
+
 /**
  * PR hinter der Basis (BEHIND): vor dem Merge per update-branch nachziehen, statt die Freigabe still verfallen zu lassen (PR 5246). Der Kopf ändert
  * sich damit: Kette und Prüfer-Ok müssen am neuen Kopf neu entstehen, gemergt wird darum erst in einem späteren Lauf (kein ÜBERSPRUNGEN, der Nachzug
  * ist der Fall). `welt.nachziehen(nummer, kopf)` liefert den neuen Kopf, null bei Abweisung (4xx) und wirft bei unklarem Ausgang.
- * Rückgabe: Abweisungsgrund { grund, unentschieden } oder null (Nachzug ist erledigt oder gemeldet).
+ * Rückgabe: ERLEDIGT (Nachzug erledigt, gemeldet oder aufgeschoben: der PR wird in diesem Lauf nicht gemergt) oder ein Abweisungsgrund { grund }.
  */
 export function nachzugFall(welt, pr, z) {
   const wo = `#${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}`
   if (z.nachzuege >= NACHZUEGE_JE_LAUF) {
     welt.zeile(`NACHZUG RIEGEL ${wo}: höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
-    return null
+    return ERLEDIGT
   }
   if (z.trocken) {
     z.nachzuege += 1
     welt.zeile(`WÜRDE NACHZIEHEN ${wo}: PR hinter der Basis (Trockenlauf)`)
-    return null
+    return ERLEDIGT
   }
   let neu
   try {
     neu = welt.nachziehen(pr.nummer, pr.kopf)
   } catch (e) {
     welt.zeile(`NACHZUG FEHLGESCHLAGEN ${wo}: ${String(e.message).split('\n')[0]}`)
-    return null
+    return ERLEDIGT
   }
-  if (neu === null) return { grund: 'PR hinter der Basis, update-branch abgewiesen (nicht nachziehbar)', unentschieden: false }
+  if (neu === null) return { grund: 'PR hinter der Basis, update-branch abgewiesen (nicht nachziehbar)' }
   z.nachzuege += 1
   welt.zeile(`NACHGEZOGEN #${pr.nummer}: Kopf ${pr.kopf.slice(0, MIN_HASH)} -> ${neu.slice(0, MIN_HASH)}, hinter der Basis; Kette und Prüfer-Ok am neuen Kopf abwarten, kommt in einem späteren Lauf dran`)
-  return null
+  return ERLEDIGT
 }
 
-/** Mergestatus-Tor: Abweisungsgrund, `{ erledigt: true }` (PR war hinter der Basis, Nachzug erledigt oder gemeldet) oder null für „frei“. */
+/** Mergestatus-Tor: Abweisungsgrund, ERLEDIGT (PR war hinter der Basis, siehe `nachzugFall`) oder null für „frei“. */
 function statusTor(welt, pr, z) {
   const statusGrund = mergeStatusGrund(welt, pr.nummer)
   if (statusGrund === null) return null
   if (!statusGrund.hinter) return statusGrund
-  return nachzugFall(welt, pr, z) ?? { erledigt: true }
+  return nachzugFall(welt, pr, z)
 }
 
 /**
@@ -100,7 +103,7 @@ export function ankerTor(welt, pr) {
     try {
       return welt.ankerRot(pr)
     } catch (e) {
-      return { unklar: `Abruf fehlgeschlagen: ${String(e.message).split('\n')[0]}`, fehler: [] }
+      return { unklar: `Abruf fehlgeschlagen: ${String(e.message).split('\n')[0]}` }
     }
   }
   let a = frage()
@@ -110,22 +113,22 @@ export function ankerTor(welt, pr) {
   }
   if (a.unklar) return { grund: `Mutationsanker-Prüfung gegen Basis+PR nicht möglich (${a.unklar})`, unentschieden: true }
   if (a.fehler.length === 0) return null
-  return { grund: `Basis+PR: ${a.fehler.length} Mutationsanker nicht auffindbar: ${a.fehler.slice(0, MAX_BEFUNDE).join('; ')}`, unentschieden: false }
+  return { grund: `Basis+PR: ${a.fehler.length} Mutationsanker nicht auffindbar: ${a.fehler.slice(0, MAX_BEFUNDE).join('; ')}` }
 }
 
 /**
  * Wartet, solange der Bestandsbau committet (siehe BAU_WARTE_MAX_MS); `z.bauWarteRest` ist die Restzeit des ganzen Laufs, nicht je PR.
- * Rückgabe { blockiert, gewartet }: blockiert = committet auch nach der Wartezeit noch.
+ * Rückgabe { blockiert: true } (committet auch nach der Wartezeit noch) oder { gewartet } (frei; gewartet = es wurde gewartet).
  */
 function bauBlockiert(welt, z) {
   let gewartet = false
   while (welt.bauCommittet()) {
-    if (z.bauWarteRest <= 0 || welt.jetzt() - z.start > z.budgetMs) return { blockiert: true, gewartet }
+    if (z.bauWarteRest <= 0 || welt.jetzt() - z.start > z.budgetMs) return { blockiert: true }
     welt.warte(BAU_WARTE_SCHRITT_MS)
     z.bauWarteRest -= BAU_WARTE_SCHRITT_MS
     gewartet = true
   }
-  return { blockiert: false, gewartet }
+  return { gewartet }
 }
 
 /**
@@ -143,7 +146,7 @@ function toreVorMerge(welt, pr, z) {
   if (anker !== null) return anker
   const bau = bauBlockiert(welt, z)
   if (bau.blockiert) {
-    return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau`, unentschieden: false }
+    return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
   }
   return bau.gewartet ? statusTor(welt, pr, z) : null
 }
@@ -218,7 +221,7 @@ function sammleKandidaten(welt, trocken) {
 
 /**
  * Ein Kandidat in der zweiten Runde: Zeitbudget, Riegel, Kopf, die Tore (`toreVorMerge`), dann Merge. `z` ist der Laufzustand
- * { start, budgetMs, hoechstens, trocken, gemergt, unentschieden, nachzuege, bauWarteRest }. Rückgabe true, wenn der Merge scheiterte (der Lauf endet dann).
+ * { start, budgetMs, hoechstens, trocken, gemergt, unentschieden, nachzuege, bauWarteRest }. Rückgabe true, wenn der Merge scheiterte (der Lauf endet dann), sonst false oder nichts.
  */
 function mergeKandidat(welt, pr, z) {
   const abgewiesen = (grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
@@ -258,7 +261,6 @@ function mergeKandidat(welt, pr, z) {
   z.gemergt.push(pr.nummer)
   welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
   if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
-  return false
 }
 
 /**
@@ -272,7 +274,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
   const kandidaten = sammleKandidaten(welt, trocken)
   let fehler = 0
   for (const pr of reihenfolge(kandidaten, welt.bestandRot())) {
-    if (mergeKandidat(welt, pr, z)) {
+    if (mergeKandidat(welt, pr, z) === true) {
       fehler += 1
       break
     }

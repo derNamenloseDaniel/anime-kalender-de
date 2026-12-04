@@ -90,7 +90,7 @@ Blätter: T lokal-pruefen (vor dem ersten lokalen Lauf), T beruehrt-1 (vor dem P
 - **K2f (aus `.claude/agents/pruefer.md`):** je geändertem Skript oder Modul `grep -l "<dateiname>" tools/*.test.* pipeline/check-*.ts` und jeden Treffer fahren, auch Tests mit Kopie-Welt.
 - **Vor dem ersten Push je nach Berührung** (Exit-Code lesen): die Tabelle in den Blättern beruehrt-1 bis beruehrt-3 Zeile für Zeile gegen den eigenen Diff abhaken (eine Fassung, nur dort); immer `diff-mutanten --liste`, nach dem Basis-Merge `umfang-pruefen`, `skript-aufrufer-wache`, `merge-verlust-probe`.
 - Vor dem Abgeben jede Prüfung aus `check:logic` fahren, die eine berührte Datei importiert, auch mittelbar (bei `detail/`: jede, die `DetailPanel` rendert).
-- `tools/check-logic-liste.txt` sortiert halten, auch nach jedem main-Merge (Befehl im Blatt T lokal-pruefen, nicht `sort -c`).
+- `tools/check-logic-liste.txt` sortiert halten, auch nach jedem main-Merge (Befehl im Blatt T beruehrt-3, nicht `sort -c`).
 - Dateien eines `nachts`-Tests aus `tools/pruefung-ort.json` berührt: eigener schneller Test mit Ort „pr“.
 
 ### Tests und Wächter

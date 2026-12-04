@@ -5866,19 +5866,19 @@
       "url": "https://tv.de/sendung/r/s,2437974193/",
       "name": "tv.de",
       "gesehenAm": "2026-10-26",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://tv.de/sendung/r/s,2442081945/",
       "name": "tv.de",
       "gesehenAm": "2026-10-06",
-      "stand": "vermutlich-ueberholt"
+      "stand": "aktuell"
     },
     {
       "url": "https://tv.de/sender/disney-channel/",
       "name": "tv.de",
       "gesehenAm": "2026-10-01",
-      "stand": "ueberholt",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-10-04",
       "grund": "Termin verschoben auf: 2026-09-27"
     },
@@ -5886,7 +5886,7 @@
       "url": "https://www.anisearch.de/anime/5037/episodes",
       "name": "anisearch.de",
       "gesehenAm": "2026-10-01",
-      "stand": "ueberholt",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-10-04",
       "grund": "Termin verschoben auf: 2026-09-27"
     }

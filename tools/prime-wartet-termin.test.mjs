@@ -80,7 +80,6 @@ try {
   schreibe(wurzel, 'public/data/releases.json', FAELLE.filter(([id]) => id !== OHNE_TERMIN).map(([id, , start]) => termin(id, start)))
   schreibe(wurzel, 'data/suchadressen-offen.json', FAELLE.filter(([id]) => id !== OHNE_TERMIN).map(([id, name]) => ({ id, titel: name, plattform: 'primevideo', url: SUCHE(name), termin: true })))
   for (const datei of ['anbieter-staffeln', 'kanal-widerspruch', 'link-check', 'anisearch', 'justwatch-audio']) schreibe(wurzel, `data/${datei}.json`, {})
-  schreibe(wurzel, 'data/anbieter-vorschlaege.json', [])
   schreibe(wurzel, 'data/pruefliste-regeln.json', { erweitert: true })
   mkdirSync(join(wurzel, 'extension'), { recursive: true })
   const block = ([id, name, , urteil], url) => (urteil ? `- anilistId: ${id}\n  title: "${name}"\n  platform: primevideo\n  url: ${url}\n${urteil}\n` : '')

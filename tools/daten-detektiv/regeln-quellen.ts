@@ -81,15 +81,19 @@ export function dubGegenZweitquelle(b: Bestand): Regel {
     if (s.dub !== true || gesehen.has(k)) continue
     const m = motn.get(k)
     const serie = s.platform === 'crunchyroll' ? cr.get(s.url.split('/').pop() ?? '') : undefined
-    const widerspruch = (m && !m.deutsch && m.von <= 1 && !!t.episodes && m.bis >= t.episodes && !s.dubRanges?.length)
-      || (serie?.deutschImAngebot === false && !!serie.staffeln?.length && !(s.sharedWith ?? 0))
+    const motnGanz = !!m && !m.deutsch && m.von <= 1 && !!t.episodes && m.bis >= t.episodes && !s.dubRanges?.length
+    const crKeins = serie?.deutschImAngebot === false && !!serie.staffeln?.length && !(s.sharedWith ?? 0)
+    const widerspruch = motnGanz || crKeins
     if (!m && !serie) continue
     geprueft++
     gesehen.add(k)
     if (!widerspruch) continue
     /* Prüfhierarchie (karte.md §10): Handbeleg und gemessenes Urteil stehen über MotN und CR-Katalog. */
     if (b.dubConfirmed.get(k) === true || b.urteile.get(k)?.has('deutsch')) { hoeherBelegt++; continue }
-    const quelle = m && !m.deutsch ? `MotN-Tonspur sagt kein Deutsch (Folgen ${m.von}–${m.bis}, Stand ${m.stand})` : `CR-Katalog meldet keine deutsche Fassung (${serie!.staffeln!.map((x) => `${x.name}: ${x.deutsch}/${x.folgen}`).join('; ')})`
+    const gruende: string[] = []
+    if (motnGanz) gruende.push(`MotN-Tonspur sagt kein Deutsch (Folgen ${m!.von}–${m!.bis}, Stand ${m!.stand})`)
+    if (crKeins) gruende.push(`CR-Katalog meldet keine deutsche Fassung (${serie!.staffeln!.map((x) => `${x.name}: ${x.deutsch}/${x.folgen}`).join('; ')})`)
+    const quelle = gruende.join(' und ')
     treffer.push({ schluessel: k, text: `${titelName(t)}: ${s.platform}-Weg „deutsch", ${quelle}`, ort: s.url })
   }
   const r = regel('DD-12', 'Weg „deutsch", Zweitquelle sagt „kein Deutsch"', '„DE ✓" an einem Weg ohne deutschen Ton', geprueft, treffer)

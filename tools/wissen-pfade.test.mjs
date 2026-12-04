@@ -1,5 +1,10 @@
-/** Tests zu `tools/wissen-pfade.mjs`: Aufruf `node tools/wissen-pfade.test.mjs` (reine Logik, ohne git). */
+/** Tests zu `tools/wissen-pfade.mjs`: Aufruf `node tools/wissen-pfade.test.mjs` (reine Logik, dazu ein Prozesslauf im Wegwerf-Repo). */
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { istLokal, lokaleAusnahmen, pfadAusStueck, wissenPfade } from './wissen-pfade.mjs'
 
 const repo = new Set(['tools/a.mjs', 'tools/b.test.mjs', 'pipeline/lib/x.ts', 'pipeline/lib/y.ts', 'docs/wissen/karte.md'])
@@ -47,4 +52,44 @@ assert.ok(!istLokal('lokal-datei.mdx', ['lokal-datei.md']))
 assert.deepEqual(lokaleAusnahmen(null), ['daniel-zum-abarbeiten/'])
 assert.deepEqual(lokaleAusnahmen('#c\nfoo/\n**/x\na*b\n'), ['daniel-zum-abarbeiten/', 'foo/', 'x'])
 console.log('  ✓ lokale Ausnahmen: Grenze, feste Liste, führendes **/ entfällt, a*b bleibt ungelesen')
+
+// Prozess: echtes git im Wegwerf-Repo (AK_ROOT), Exit 0 im Bericht, Exit 1 nur mit --streng bei fehlend > 0.
+const werkzeug = join(dirname(fileURLToPath(import.meta.url)), 'wissen-pfade.mjs')
+const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel } })
+const baue = (wurzel, dateien, exclude) => {
+  for (const [name, inhalt] of Object.entries(dateien)) {
+    mkdirSync(dirname(join(wurzel, name)), { recursive: true })
+    writeFileSync(join(wurzel, name), inhalt)
+  }
+  assert.equal(spawnSync('git', ['-C', wurzel, 'init', '-q'], { timeout: 60000 }).status, 0)
+  writeFileSync(join(wurzel, '.git', 'info', 'exclude'), exclude)
+  assert.equal(spawnSync('git', ['-C', wurzel, 'add', '-A'], { timeout: 60000 }).status, 0)
+}
+const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-pfade-'))
+try {
+  const rot = join(wegwerf, 'rot')
+  const sauber = join(wegwerf, 'sauber')
+  baue(rot, {
+    '.gitignore': 'data/cache/\n',
+    'tools/da.mjs': 'x\n',
+    'tools/auch.mjs': 'x\n',
+    'docs/wissen/a.md': 'Eins `tools/da.mjs` `tools/auch.mjs`\nZwei `tools/weg.mjs`\nDrei `data/cache/x.json` `data/cache/y.json`\nVier `docs/lokal-x/a.md` `daniel-zum-abarbeiten/l.md`\nFünf `tools/<n>.mjs` `tools/*.mjs`\n',
+    'docs/wissen/b.md': '`tools/weg2.mjs` und `tools/weg3.mjs`\n',
+  }, '/docs/lokal-x\n')
+  baue(sauber, { 'tools/da.mjs': 'x\n', 'docs/wissen/a.md': '`tools/da.mjs` `tools/`\n' }, '')
+  const bericht = lauf(rot)
+  assert.equal(bericht.status, 0, `Bericht ohne --streng: Exit 0 (${bericht.stderr})`)
+  const zeilen = bericht.stdout.split('\n')
+  assert.ok(zeilen.includes('docs/wissen/a.md: fehlend 1, ausgenommen (ignoriert) 2, ausgenommen (lokal) 2, Platzhalter 2'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/b.md: fehlend 2, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0'), bericht.stdout)
+  assert.ok(zeilen.includes('  docs/wissen/a.md:2 tools/weg.mjs') && zeilen.includes('  docs/wissen/b.md:1 tools/weg2.mjs'), 'Datei:Zeile und Pfad')
+  assert.deepEqual(zeilen.slice(-5, -1), ['Summe: fehlend 3', 'ausgenommen (ignoriert) 2', 'ausgenommen (lokal) 2', 'Platzhalter 2'])
+  assert.equal(lauf(rot, '--streng').status, 1, '--streng bei fehlend > 0: Exit 1')
+  const gruen = lauf(sauber, '--streng')
+  assert.equal(gruen.status, 0, `--streng ohne fehlende: Exit 0 (${gruen.stderr})`)
+  assert.ok(gruen.stdout.includes('Summe: fehlend 0'), gruen.stdout)
+  console.log('  ✓ Prozess: Zählzeilen je Rolle, Datei:Zeile, Exit 0 / --streng 1 / --streng 0')
+} finally {
+  rmSync(wegwerf, { recursive: true, force: true })
+}
 console.log('wissen-pfade.test: grün')

@@ -1,0 +1,373 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:45 Prime-Filter umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "s.platform === 'primevideo'",
+        "ersetze": "s.platform !== 'primevideo'",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:45 Prime-Filter entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "s.platform === 'primevideo'",
+        "ersetze": "true",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:47 eindeutig → mindestens einer",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "anbieter.size === 1",
+        "ersetze": "anbieter.size >= 1",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:47 Größe 1 → 2",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "anbieter.size === 1",
+        "ersetze": "anbieter.size === 2",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:47 und → oder",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "anbieter.size === 1 && einer",
+        "ersetze": "anbieter.size === 1 || einer",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:47 Anbieter-Prüfung entfällt",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "anbieter.size === 1 && einer",
+        "ersetze": "anbieter.size === 1",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/zweitanbieter.ts:47 Wert fest primevideo",
+    "aenderungen": [
+      {
+        "datei": "shared/zweitanbieter.ts",
+        "suche": "je.set(t.id, einer)",
+        "ersetze": "je.set(t.id, 'primevideo')",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:18 Kleinschreibung entfällt",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "(kanal ?? '').toLowerCase()",
+        "ersetze": "(kanal ?? '')",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 TV nicht mehr Staffel",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'TV' ||",
+        "ersetze": "format === 'TX' ||",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 TV_SHORT nicht mehr Staffel",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'TV_SHORT'",
+        "ersetze": "format === 'TV_SHORX'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 ONA nicht mehr Staffel",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'ONA'",
+        "ersetze": "format === 'ONX'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 OVA zählt mit",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'ONA'",
+        "ersetze": "format === 'ONA' || format === 'OVA'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 MOVIE zählt mit",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'ONA'",
+        "ersetze": "format === 'ONA' || format === 'MOVIE'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 oder → und",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'TV' || format === 'TV_SHORT'",
+        "ersetze": "format === 'TV' && format === 'TV_SHORT'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:464 Kleinschreibung toleriert",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "format === 'TV'",
+        "ersetze": "format?.toUpperCase() === 'TV'",
+        "zeile": 464
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:76 Start schon eine Woche weiter",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "let datum = tag",
+        "ersetze": "let datum = addDays(tag, 7)",
+        "zeile": 76
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Pause umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "skips.has(datum)",
+        "ersetze": "!skips.has(datum)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Pause nie erkannt",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "skips.has(datum) &&",
+        "ersetze": "false &&",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Obergrenze 400 → 401",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "i < 400",
+        "ersetze": "i < 401",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Obergrenze 400 → 399",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "i < 400",
+        "ersetze": "i < 399",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 nur ein Schritt",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "i < 400",
+        "ersetze": "i < 1",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Schritt 7 → 6",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "addDays(datum, 7)",
+        "ersetze": "addDays(datum, 6)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Schritt 7 → 8",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "addDays(datum, 7)",
+        "ersetze": "addDays(datum, 8)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Schritt 7 → 14",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "addDays(datum, 7)",
+        "ersetze": "addDays(datum, 14)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:77 Schritt 7 → 1",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "addDays(datum, 7)",
+        "ersetze": "addDays(datum, 1)",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/synchro-original.ts:78 Rückgabe der Eingabe",
+    "aenderungen": [
+      {
+        "datei": "shared/synchro-original.ts",
+        "suche": "return datum",
+        "ersetze": "return tag",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+    ]
+  }
+]

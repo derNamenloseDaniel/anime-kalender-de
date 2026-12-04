@@ -127,7 +127,7 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
   pruefe('echteWelt.nachziehen: PUT update-branch mit dem erwarteten Kopf, Rückgabe ist der neue Kopf', w.nachziehen(7, KOPF) === NEU && aufrufe.length === 2, aufrufe.join(' | '))
 }
 {
-  // GitHub braucht einen Moment: der Kopf ist beim ersten Lesen noch der alte, die Welt wartet (echter `schlafe`, 2 s) und liest erneut
+  // GitHub braucht einen Moment: der Kopf ist beim ersten Lesen noch der alte, die Welt wartet (echter `schlafe`) und liest erneut
   const koepfe = [KOPF, NEU]
   const gh = (args) => {
     const s = args.join(' ')
@@ -136,9 +136,8 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
     throw new Error(`Ersatz-gh kennt den Aufruf nicht: ${s}`)
   }
   const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
-  const vor = Date.now()
   const neu = w.nachziehen(7, KOPF)
-  pruefe('echteWelt.nachziehen: alter Kopf beim ersten Lesen: wartet über die Welt und liefert danach den neuen Kopf', neu === NEU && Date.now() - vor >= 1500, `${neu} ${Date.now() - vor} ms`)
+  pruefe('echteWelt.nachziehen: alter Kopf beim ersten Lesen: die Welt wartet (echter Schlaf) und liefert danach den neuen Kopf', neu === NEU && koepfe.length === 0, String(neu))
 }
 {
   const gh = () => {

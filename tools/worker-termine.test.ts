@@ -50,6 +50,37 @@ function schnitt() {
   pruefe(!deckt(d, '2026-11-22', '2026-11-28'), 'zu alt: deckt nicht')
   pruefe(!deckt(d, '2026-12-02', '2026-12-06'), 'zu weit vorn: deckt nicht')
   pruefe(!deckt([], '2026-11-24', '2026-11-28') && !deckt(null, 'a', 'b'), 'fremde Form: deckt nicht')
+  schnittRaender(e)
+  schnittMitNews()
+}
+
+/** Fenster über Monats- und Jahresgrenze, Tag genau am Stichtag, leere Eingabe; Soll als eigene Literale. */
+function schnittRaender(e: (date: string) => ReleaseEvent) {
+  const a = schneideWorkerTermine([e('2026-02-28'), e('2026-03-01'), e('2026-03-02'), e('2026-03-05'), e('2026-03-13'), e('2026-03-14')], [], '2026-03-05')
+  pruefe(a.von === '2026-03-02' && a.bis === '2026-03-13', `Fenster über Monatsgrenze ${a.von}–${a.bis}`)
+  pruefe(a.termine.map((x) => x.date).join() === '2026-03-02,2026-03-05,2026-03-13', 'beide Fensterränder und der Stichtag selbst gehören dazu, ein Tag davor und danach nicht')
+  const j = schneideWorkerTermine([e('2025-12-29'), e('2025-12-30'), e('2026-01-02'), e('2026-01-10'), e('2026-01-11')], [], '2026-01-02')
+  pruefe(j.von === '2025-12-30' && j.bis === '2026-01-10', `Fenster über Jahresgrenze ${j.von}–${j.bis}`)
+  pruefe(j.termine.map((x) => x.date).join() === '2025-12-30,2026-01-02,2026-01-10', 'Jahresgrenze: Ränder drin, je ein Tag außerhalb draußen')
+  const l = schneideWorkerTermine([], [], '2026-03-05')
+  pruefe(l.termine.length === 0 && l.weitere.length === 0 && l.von === '2026-03-02', 'leere Eingabe: leere Listen, Fenster trotzdem gesetzt')
+}
+
+/** „Jetzt auch bei“ kommt aus den Meldungen, unabhängig vom Terminfenster; ohne Meldungen leer. */
+function schnittMitNews() {
+  const m = (art: string, weiterer: boolean, platform: string, teil?: string) => ({ art, weiterer, platform, ...(teil ? { teil, teilId: 77 } : {}) })
+  const news = [
+    { am: '2026-11-25T08:00:00Z', titelId: 5, titel: 'Alpha', slug: 'alpha', meldungen: [m('neu', true, 'netflix'), m('neu', false, 'primevideo')] },
+    { am: '2026-11-26T09:30:00Z', titelId: 6, titel: 'Beta', slug: 'beta', meldungen: [m('neu', true, 'primevideo', 'Staffel 2'), m('offiziell', true, 'netflix')] },
+    { am: '2026-11-27T10:00:00Z', titelId: 7, titel: 'Gamma', slug: 'gamma', meldungen: [m('neu', false, 'netflix')] },
+  ] as unknown as NewsEintrag[]
+  const d = schneideWorkerTermine([], news, '2026-11-26')
+  const soll = [
+    { id: 5, name: 'Alpha', anbieter: 'Netflix', am: '2026-11-25' },
+    { id: 77, name: 'Beta – Staffel 2', anbieter: 'Prime Video', am: '2026-11-26' },
+  ]
+  pruefe(JSON.stringify(d.weitere) === JSON.stringify(soll), `weitere: nur neue Meldungen mit weiterem Anbieter (${d.weitere.length})`)
+  pruefe(schneideWorkerTermine([], [], '2026-11-26').weitere.length === 0, 'ohne Meldungen: keine weiteren')
 }
 
 const env = { SITE_URL: 'https://anime-kalender.de/' } as Env

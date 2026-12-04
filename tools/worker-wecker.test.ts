@@ -122,6 +122,36 @@ const amZweiten = [{ workflow: 'x.yml', tagImMonat: 2, abstandMin: 30 }]
 const amErsten = [{ workflow: 'x.yml', tagImMonat: 1, abstandMin: 30 }]
 pruefe(gleich(faelligeLaeufe(new Date('2026-11-02T04:00:00.000Z'), amZweiten), ['x.yml']), 'tagImMonat 2 trifft den 2.11. UTC')
 pruefe(faelligeLaeufe(new Date('2026-11-02T04:00:00.000Z'), amErsten).length === 0, 'tagImMonat 1 trifft den 2.11. UTC nicht, auch wenn es lokal der 1.11. ist')
+// faelligeEintraege direkt: Fixture mit mehreren Gliedern je Rolle (Stunden-Liste, Wochentag, Monatstag mit und ohne Nachholen, jede Stunde, 5-Minuten-Feld an und aus).
+{
+  const fixPlan = [
+    { workflow: 'a', stunden: [4, 8], abstandMin: 30 },
+    { workflow: 'b', stunden: [4], wochentag: 1, abstandMin: 30 },
+    { workflow: 'c', wochentag: 7, abstandMin: 30 },
+    { workflow: 'd', tagImMonat: 2, abstandMin: 30 },
+    { workflow: 'e', tagImMonat: 2, nachholen: true, abstandMin: 30 },
+    { workflow: 'f', abstandMin: 30 },
+    { workflow: 'g', auchImFuenfMinutenCron: true, abstandMin: 30 },
+    { workflow: 'h', stunden: [4], auchImFuenfMinutenCron: false, abstandMin: 30 },
+  ]
+  const faellig = (zeit: string, plan = fixPlan, fuenf = false) => faelligeEintraege(new Date(zeit), plan, fuenf).map((p) => p.workflow).join('')
+  pruefe(faellig('2026-10-19T04:00:00.000Z') === 'abefgh', 'Mo 19.10. 04:00 UTC: Stunde 4, Montag, nachholend ab dem 2.; Sonntags- und Monatstag-Eintrag nicht')
+  pruefe(faellig('2026-10-19T03:59:59.999Z') === 'efg', 'eine Millisekunde vor 04:00: Stunde 3, nur Nachholer, jede Stunde, 5-Minuten-Eintrag')
+  pruefe(faellig('2026-10-19T05:00:00.000Z') === 'efg', '05:00: Stunde 5, die Stunden 4 und 8 passen nicht')
+  pruefe(faellig('2026-10-25T08:00:00.000Z') === 'acefg', 'So 25.10. 08:00: zweites Glied der Stundenliste (8), Sonntag = 7')
+  pruefe(faellig('2026-10-25T23:59:59.999Z') === 'cefg', 'So 23:59:59.999 UTC: noch Sonntag')
+  pruefe(faellig('2026-10-26T00:00:00.000Z') === 'efg', 'Mo 00:00 UTC (lokal in Los Angeles noch Sonntag): Sonntag nicht mehr fällig')
+  pruefe(faellig('2026-11-01T04:00:00.000Z') === 'acfgh', 'So 1.11.: Monatstag 2 noch nicht erreicht (weder d noch Nachholer e)')
+  pruefe(faellig('2026-11-02T04:00:00.000Z') === 'abdefgh', 'Mo 2.11.: Monatstag erreicht, d genau am Tag, e ab dem Tag')
+  pruefe(faellig('2026-11-03T04:00:00.000Z') === 'aefgh', 'Di 3.11.: d nur am 2., e (nachholend) weiter fällig')
+  pruefe(faellig('2026-11-30T20:00:00.000Z') === 'efg', 'Mo 30.11. 20:00: Nachholer bis zum Monatsende')
+  pruefe(faellig('2026-11-02T04:00:00.000Z', fixPlan, true) === 'g', '5-Minuten-Cron: nur der Eintrag mit auchImFuenfMinutenCron true, nicht false, nicht fehlend')
+  pruefe(faellig('2026-11-02T04:00:00.000Z', fixPlan.filter((p) => p.workflow !== 'g'), true) === '', '5-Minuten-Cron ohne Eintrag mit dem Feld: nichts')
+  pruefe(faellig('2026-11-02T04:00:00.000Z', fixPlan.filter((p) => p.workflow !== 'g')) === 'abdefh', 'Stunden-Cron: das Feld macht nichts, auch ohne g alle übrigen fällig')
+  pruefe(faellig('2026-11-02T04:00:00.000Z', []) === '' && faellig('2026-11-02T04:00:00.000Z', [], true) === '', 'leerer Plan: nichts fällig')
+  const antwort = faelligeEintraege(new Date('2026-11-02T04:00:00.000Z'), fixPlan)
+  pruefe(antwort[0] === fixPlan[0] && antwort.length === 7, 'die Einträge des Plans selbst kommen zurück (gleiche Objekte)')
+}
 // Jahreswechsel: 00:00 UTC am 1.1. ist die Stunde 0 (in Los Angeles noch der 31.12.); kein Tageslauf, nur der stündliche.
 pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2027-01-01T00:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'claude-anime2you-extraktion.yml']), 'Jahreswechsel 00:00 UTC: nur der stündliche Lauf')
 // 00:30 Berlin (Sommerzeit) ist 22:30 UTC des Vortags: gezählt wird UTC.

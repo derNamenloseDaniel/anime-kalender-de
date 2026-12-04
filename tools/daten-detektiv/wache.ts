@@ -60,11 +60,14 @@ export function wacheAusgabe(regeln: Regel[], bekannt: Bekannt, heute: string): 
 /**
  * Der Stand zum Festschreiben: alle Schlüssel der weichen Regeln; ohne `neueAufnehmen` nur, was schon bekannt war (Eintrag bleibt).
  * Neue Schlüssel bekommen Grund, Prüfdatum und Ablauf aus `neue`; mit `neue.regeln` und/oder `neue.schluessel` nur die dazu passenden
- * (beide gesetzt: beides muss passen). Bestehende Einträge bleiben immer, auch die der nicht gewählten Regeln.
+ * (beide gesetzt: beides muss passen). Bestehende Einträge bleiben immer, auch die der nicht gewählten Regeln; weiche Regeln, die
+ * nicht in `regeln` stehen (nicht gelaufen, `--nur`), bleiben mit allen Einträgen unverändert.
  */
 export type NeueAufnahme = { grund: string; heute: string; ablauf: string; regeln?: string[]; schluessel?: string[] }
 export function festzuschreiben(regeln: Regel[], bekannt: Bekannt, neue: NeueAufnahme | null): Bekannt {
   const aus: Bekannt = {}
+  const gelaufen = new Set(regeln.map((r) => r.id))
+  for (const id of WEICHE_REGELN) if (!gelaufen.has(id) && bekannt[id]) aus[id] = bekannt[id] // nicht gelaufen (--nur): nicht beurteilbar, bleibt unverändert
   for (const r of regeln.filter((x) => WEICHE_REGELN.includes(x.id))) {
     const alt = bekannt[r.id] ?? {}
     for (const k of r.treffer.map((t) => t.schluessel).sort()) {

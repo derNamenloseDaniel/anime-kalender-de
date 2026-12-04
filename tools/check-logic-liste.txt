@@ -697,6 +697,7 @@ pipeline/check-sendepause-folge.ts
 pipeline/check-serien-vorsatz.ts
 pipeline/check-serienbeleg-folgenbereich.ts
 pipeline/check-share-pages-doppellauf.ts
+pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-sichtung-folge.ts
 pipeline/check-sichtungsfenster.ts
 pipeline/check-slogan.ts

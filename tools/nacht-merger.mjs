@@ -88,14 +88,8 @@ export function stillstandWarnung(gemergt, unentschieden) {
   return `::warning::Nacht-Merger: 0 Merges, ${unentschieden.length} PR technisch nicht entschieden (${unentschieden.join(', ')})`
 }
 
-/**
- * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
- *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n); nachrechnen(n) -> { exit, text };
- *   bauCommittet(); bestandRot(); merge(pr); zeile(text).
- * Rückgabe { gemergt: [Nummern], fehler: Zahl }.
- */
-export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
-  const start = welt.jetzt()
+/** Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, Kandidaten sammeln; jede Abweisung steht mit Grund im Protokoll. */
+function sammleKandidaten(welt, trocken) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const kandidaten = []
   let uebernahmen = 0
@@ -112,60 +106,82 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
     if (urteil.kandidat) kandidaten.push({ ...voll, grund: urteil.grund })
     else abgewiesen(pr, urteil.grund)
   }
-  const gemergt = []
-  const unentschieden = []
+  return kandidaten
+}
+
+/**
+ * Ein Kandidat in der zweiten Runde: Zeitbudget, Riegel, Kopf, nachrechnen, Mergestatus, Bestandsbau, dann Merge. `z` ist der Laufzustand
+ * { start, budgetMs, hoechstens, trocken, gemergt, unentschieden }. Rückgabe true, wenn der Merge scheiterte (der Lauf endet dann).
+ */
+function mergeKandidat(welt, pr, z) {
+  const abgewiesen = (grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
+  if (welt.jetzt() - z.start > z.budgetMs) {
+    z.unentschieden.push(`#${pr.nummer}`)
+    abgewiesen(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, kommt im nächsten Lauf dran`)
+    return false
+  }
+  if (z.gemergt.length >= z.hoechstens) {
+    abgewiesen(`Riegel: höchstens ${z.hoechstens} Merges je Lauf, kommt im nächsten Lauf dran`)
+    return false
+  }
+  const kopf = welt.kopfVon(pr.nummer)
+  if (kopf !== pr.kopf) {
+    abgewiesen(`Kopf hat sich geändert (${pr.kopf.slice(0, 9)} -> ${kopf.slice(0, 9)}), nächster Lauf`)
+    return false
+  }
+  const r = nachrechnenMitWiederholung(welt, pr.nummer)
+  if (r.exit !== 0) {
+    if (r.exit === 2 && NOCH_NICHT_BERECHNET.test(r.text)) z.unentschieden.push(`#${pr.nummer}`)
+    abgewiesen(`nicht als mergebar bestätigt (nachrechnen Exit ${r.exit}): ${r.text}`)
+    return false
+  }
+  const statusGrund = mergeStatusGrund(welt, pr.nummer)
+  if (statusGrund !== null) {
+    if (statusGrund.unentschieden) z.unentschieden.push(`#${pr.nummer}`)
+    abgewiesen(statusGrund.grund)
+    return false
+  }
+  if (welt.bauCommittet()) {
+    abgewiesen('Bestandsbau committet gerade, ein Merge erzwänge einen zweiten Bau')
+    return false
+  }
+  if (z.trocken) {
+    z.gemergt.push(pr.nummer)
+    welt.zeile(`WÜRDE MERGEN #${pr.nummer}: ${pr.grund} (Trockenlauf)`)
+    return false
+  }
+  try {
+    welt.merge(pr)
+  } catch (e) {
+    welt.zeile(`MERGE FEHLGESCHLAGEN #${pr.nummer}: ${String(e.message).split('\n')[0]}`)
+    return true
+  }
+  z.gemergt.push(pr.nummer)
+  welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
+  if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
+  return false
+}
+
+/**
+ * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
+ *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
+ *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text).
+ * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
+ */
+export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
+  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [] }
+  const kandidaten = sammleKandidaten(welt, trocken)
   let fehler = 0
   for (const pr of reihenfolge(kandidaten, welt.bestandRot())) {
-    if (welt.jetzt() - start > budgetMs) {
-      unentschieden.push(`#${pr.nummer}`)
-      abgewiesen(pr, `Zeitbudget ${Math.round(budgetMs / 60_000)} min erschöpft, kommt im nächsten Lauf dran`)
-      continue
-    }
-    if (gemergt.length >= hoechstens) {
-      abgewiesen(pr, `Riegel: höchstens ${hoechstens} Merges je Lauf, kommt im nächsten Lauf dran`)
-      continue
-    }
-    const kopf = welt.kopfVon(pr.nummer)
-    if (kopf !== pr.kopf) {
-      abgewiesen(pr, `Kopf hat sich geändert (${pr.kopf.slice(0, 9)} -> ${kopf.slice(0, 9)}), nächster Lauf`)
-      continue
-    }
-    const r = nachrechnenMitWiederholung(welt, pr.nummer)
-    if (r.exit !== 0) {
-      if (r.exit === 2 && NOCH_NICHT_BERECHNET.test(r.text)) unentschieden.push(`#${pr.nummer}`)
-      abgewiesen(pr, `nicht als mergebar bestätigt (nachrechnen Exit ${r.exit}): ${r.text}`)
-      continue
-    }
-    const statusGrund = mergeStatusGrund(welt, pr.nummer)
-    if (statusGrund !== null) {
-      if (statusGrund.unentschieden) unentschieden.push(`#${pr.nummer}`)
-      abgewiesen(pr, statusGrund.grund)
-      continue
-    }
-    if (welt.bauCommittet()) {
-      abgewiesen(pr, 'Bestandsbau committet gerade, ein Merge erzwänge einen zweiten Bau')
-      continue
-    }
-    if (trocken) {
-      gemergt.push(pr.nummer)
-      welt.zeile(`WÜRDE MERGEN #${pr.nummer}: ${pr.grund} (Trockenlauf)`)
-      continue
-    }
-    try {
-      welt.merge(pr)
-    } catch (e) {
+    if (mergeKandidat(welt, pr, z)) {
       fehler += 1
-      welt.zeile(`MERGE FEHLGESCHLAGEN #${pr.nummer}: ${String(e.message).split('\n')[0]}`)
       break
     }
-    gemergt.push(pr.nummer)
-    welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
-    if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
   }
-  welt.zeile(`Nacht-Merger: ${gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten.length} Kandidaten`)
-  const warnung = stillstandWarnung(gemergt.length, unentschieden)
+  welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten.length} Kandidaten`)
+  const warnung = stillstandWarnung(z.gemergt.length, z.unentschieden)
   if (warnung !== null) welt.zeile(warnung)
-  return { gemergt, fehler, stillstand: warnung !== null }
+  return { gemergt: z.gemergt, fehler, stillstand: warnung !== null }
 }
 
 /** Exit 1 bei einem fehlgeschlagenen Merge oder bei Stillstand (0 Merges, PR technisch unentschieden): der rote Lauf fällt der Wache auf. */

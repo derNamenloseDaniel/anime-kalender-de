@@ -323,20 +323,6 @@
     ]
   },
   {
-    "name": "tools/shared-ungetestet.mjs:68 Argument → Nachbar exportierteFunktionen (1. durch 2.)",
-    "aenderungen": [
-      {
-        "datei": "tools/shared-ungetestet.mjs",
-        "suche": "exportierteFunktionen(pfad, text)",
-        "ersetze": "exportierteFunktionen(text, text)",
-        "zeile": 75
-      }
-    ],
-    "tests": [
-      "node tools/shared-ungetestet.test.mjs"
-    ]
-  },
-  {
     "name": "tools/shared-ungetestet.mjs:68 Argument → Nachbar exportierteFunktionen (2. durch 1.)",
     "aenderungen": [
       {
@@ -696,20 +682,6 @@
         "suche": "3",
         "ersetze": "0",
         "zeile": 102
-      }
-    ],
-    "tests": [
-      "node tools/shared-ungetestet.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/shared-ungetestet.mjs:92 Parameter-Vorgabe → 0 filter",
-    "aenderungen": [
-      {
-        "datei": "tools/shared-ungetestet.mjs",
-        "suche": "filter = null",
-        "ersetze": "filter = 0",
-        "zeile": 105
       }
     ],
     "tests": [

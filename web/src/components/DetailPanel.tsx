@@ -53,7 +53,7 @@ export function DetailPanel({
   const nurUntertitel = useMemo(() => data.nurUntertitelByTitle.get(titleId) ?? [], [data, titleId])
   const a = usePanelAntwort({ title, releases, nurUntertitel, today, synopsis: s.synopsis, favorites, verbindung, t })
   const wechsel = useReihenWechsel(titleId, onOpenTitle)
-  const platzhalter = usePanelPlatzhalter(titleId, t, wechsel.wechsleZu)
+  const platzhalter = usePanelPlatzhalter(titleId, t, wechsel.wechsleZu, !title)
   const ersatz = useErsatzHandlung({ titleId, title, synopsis: s.synopsis, reihenTeile })
 
   if (!title) return <PanelLeer holt={holt} t={t} onClose={onClose} platzhalter={platzhalter.element} />

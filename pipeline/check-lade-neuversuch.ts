@@ -6,7 +6,7 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-lade-neuversuch.ts`
  */
 import { gemerkt, holeMitNeuversuch, NEUVERSUCH_PAUSEN_MS, DatenLadefehler } from '../web/src/lib/lade-neuversuch.ts'
-import { loadJson } from '../web/src/lib/data.ts'
+import { loadJson, type Dataset } from '../web/src/lib/data.ts'
 
 let verletzt = 0
 let gesamt = 0
@@ -131,6 +131,34 @@ const ersteNews = await loadNews().then((l) => l.length, () => -1)
 pruefe('loadNews: erster Aufruf scheitert endgültig (vier Anfragen, leere Liste)', ersteNews === 0 && anfragen === 4, [ersteNews, anfragen])
 const zweiteNews = await loadNews().then((l) => l.length, () => -1)
 pruefe('loadNews: zweiter Aufruf fragt neu (fünfte Anfrage, Antwort 200)', zweiteNews >= 0 && anfragen === 5, [zweiteNews, anfragen])
+/* `loadFranchisesNachTiteln` (Direktaufruf eines Titels, Handy: `franchises.json` und `titles.json` teilen die Leitung). */
+const { loadFranchisesNachTiteln, loadAllTitles } = await import('../web/src/lib/data.ts')
+const { zusageVon } = await import('../web/src/lib/lade-neuversuch.ts')
+const gefragt: string[] = []
+const freigabe: Array<() => void> = []
+const abrufe = async (a: unknown): Promise<Response> => {
+  const name = String(a).includes('franchises') ? 'franchises' : 'titles'
+  gefragt.push(name)
+  if (name === 'franchises') return new Response('', { status: 404 }) // 404: Ersatz `{}`, die Zusage wird nicht gemerkt — der nächste Fall fragt neu
+  await new Promise<void>((f) => freigabe.push(f))
+  return new Response('[]', { status: 200 })
+}
+globalThis.fetch = abrufe as typeof fetch
+const leer: Dataset = { titleById: new Map() } as unknown as Dataset
+pruefe('zusageVon: unbekannter Schlüssel löst keinen Abruf aus', zusageVon('allTitles') === undefined && gefragt.length === 0, gefragt)
+/* Fall B (Kalender, `titles.json` nie angefordert): sofort, ohne die große Datei auszulösen. */
+await loadFranchisesNachTiteln()
+pruefe('Franchises ohne angeforderte titles.json: sofort geladen, titles.json nicht angefordert', gefragt.join() === 'franchises', gefragt)
+/* Fall A (Datenbank, `titles.json` unterwegs): die Reihe wartet, bis sie ankommt. */
+gefragt.length = 0
+const titel = loadAllTitles(leer)
+const reihe = loadFranchisesNachTiteln()
+await new Promise((f) => setTimeout(f, 20))
+pruefe('Franchises bei laufender titles.json: noch nicht angefordert', gefragt.join() === 'titles', gefragt)
+freigabe.forEach((f) => f())
+await titel
+await reihe
+pruefe('Franchises bei laufender titles.json: nach deren Ankunft angefordert', gefragt.join() === 'titles,franchises', gefragt)
 globalThis.fetch = echt
 
 console.log(`check-lade-neuversuch: ${gesamt - verletzt} von ${gesamt} Zusicherungen ok`)

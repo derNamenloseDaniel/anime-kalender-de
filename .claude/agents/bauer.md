@@ -44,7 +44,7 @@ Blätter: B shell-git (vor dem ersten Befehl), B git-commit (vor checkout, resto
 - Kein `&`: Langläufer über `run_in_background` mit `ENDE $?`, nie zwei; `</dev/null` und Zeitlimit; warten ≤ 170 s, kein `sleep`; nie `pkill`/`taskkill` auf Muster; eigene Läufe vor dem Bericht beenden. Fremdbefehl in Leseschleife mit `</dev/null`.
 - **Scratchpad:** alles in `<scratchpad>/<thema>-<kürzel>/`, nie `$TMP`, Repo oder lose unter `C:/code/_worktrees/<repo>/`; Pakete absolut laden, Wurzel und Ziel als Argument, `AK_ROOT` setzen.
 - Sparsam lesen; Projektskripte nie mit `--help`; Netzabruf-Skripte nie als Test.
-- Nach ~100 Werkzeugaufrufen oder ~200k Kontext: committen, pushen, mit Übergabe berichten. Übergabedateien von Daniel nach Gebrauch löschen.
+- Nach ~100 Werkzeugaufrufen oder ~200k Kontext: committen, pushen, mit Übergabe berichten. Push nach dem 1. Commit, am Ende alles. Übergabedateien von Daniel nach Gebrauch löschen.
 
 ### Codegestalt
 

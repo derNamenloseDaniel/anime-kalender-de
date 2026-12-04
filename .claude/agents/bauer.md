@@ -90,7 +90,7 @@ Blätter: T lokal-pruefen (vor dem ersten lokalen Lauf), T beruehrt-1 (vor dem P
 - **K2f (aus `.claude/agents/pruefer.md`):** je geändertem Skript oder Modul `grep -l "<dateiname>" tools/*.test.* pipeline/check-*.ts` und jeden Treffer fahren, auch Tests mit Kopie-Welt.
 - **Vor dem ersten Push je nach Berührung** (Exit-Code lesen): die Tabelle in den Blättern beruehrt-1 bis beruehrt-3 Zeile für Zeile gegen den eigenen Diff abhaken (eine Fassung, nur dort); immer `diff-mutanten --liste`, nach dem Basis-Merge `umfang-pruefen`, `skript-aufrufer-wache`, `merge-verlust-probe`.
 - Vor dem Abgeben jede Prüfung aus `check:logic` fahren, die eine berührte Datei importiert, auch mittelbar (bei `detail/`: jede, die `DetailPanel` rendert).
-- `tools/check-logic-liste.txt` sortiert halten (`LC_ALL=C sort -c`, auch nach jedem main-Merge).
+- `tools/check-logic-liste.txt` sortiert halten, auch nach jedem main-Merge (Befehl im Blatt T lokal-pruefen, nicht `sort -c`).
 - Dateien eines `nachts`-Tests aus `tools/pruefung-ort.json` berührt: eigener schneller Test mit Ort „pr“.
 
 ### Tests und Wächter
@@ -135,7 +135,7 @@ Blätter: B pr-ablauf (vor dem ersten Push und dem PR-Text), B patchnotes (bei s
 
 - **Vor dem ersten Push:** `git fetch`, Basis einmergen (im Sammelzug `origin/zug`, sonst `origin/main`; Konflikte gezielt, `--diff-filter=U` leer), Tests danach; `git diff <Basis>...HEAD` auf fremde Zeilen, leer → „überholt“. Merge erst committen, dann pushen.
 - Nach der Abnahme kein weiterer Commit (Lehre 254).
-- **PR-Beschreibung** vollständig vor dem ersten Push und nach der letzten Messung, danach nie ändern; Nachträge als `gh pr comment` mit `## Nachtrag`. Erst `node tools/pr-vorpruefung.mjs` grün, dann `bash tools/pr-einreichen.sh`. Großer PR: `node tools/pr-diff-bauen.mjs` (Lehre 177). Jede Datei namentlich, Negativtest je Verhaltensänderung, Stapel-PR „erst nach #N“, Zeile „Schätzung vs. Ist“.
+- **PR-Beschreibung** vollständig vor dem ersten Push und nach der letzten Messung, danach nie ändern; Nachträge als `gh pr comment` mit `## Nachtrag`. Erst `node tools/pr-vorpruefung.mjs` grün, dann `bash tools/pr-einreichen.sh "<Titel>" "$(cat <datei>)"` (2. Argument = Text, kein Pfad). Großer PR: `node tools/pr-diff-bauen.mjs` (Lehre 177). Jede Datei namentlich, Negativtest je Verhaltensänderung, Stapel-PR „erst nach #N“, Zeile „Schätzung vs. Ist“.
 - **Patch Notes:** sichtbare Änderung (alles unter `web/src/`, `shared/`, `data/curated/`) → `data/patchnotes/<slug>.yaml` (Nutzen ≤ 8 Wörter, Untertitel ≤ 10, Titel wie in `titles.json`); sonst „Patch Notes: keine – <Grund>“.
 - **K4b (aus `.claude/agents/pruefer.md`):** „keine“ nur für Umbau, Test, Werkzeug, CI und Erweiterungs-Interna; neue Titel, Termine, Uhrzeiten oder behobene Anzeige ohne Eintrag ist eine Auflage, auch bei Stufe 0.
 - **Kette lesen:** `gh pr checks <PR>`, Job-API, Log nach `⚠ WARNUNG`; keine Probe-PRs, kein `gh api -X PATCH`; Urteil im Kommentar „Prüfer-Review“. Nur OPEN-PRs bekommen Pushes.

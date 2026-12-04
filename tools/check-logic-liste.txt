@@ -284,6 +284,7 @@ pipeline/check-empfehlung-ansicht.ts
 pipeline/check-empfehlung-detail.ts
 pipeline/check-empfehlung-duell-lauf.ts
 pipeline/check-empfehlung-duell.ts
+pipeline/check-empfehlung-einstieg-indizes-0412.ts
 pipeline/check-empfehlung-fortsetzen.ts
 pipeline/check-empfehlung-kern.ts
 pipeline/check-empfehlung-reise-speicher.ts

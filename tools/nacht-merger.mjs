@@ -121,9 +121,8 @@ function bauBlockiert(welt, z) {
   let gewartet = false
   while (welt.bauCommittet()) {
     if (z.bauWarteRest <= 0 || welt.jetzt() - z.start > z.budgetMs) return { blockiert: true, gewartet }
-    const schritt = Math.min(BAU_WARTE_SCHRITT_MS, z.bauWarteRest)
-    welt.warte(schritt)
-    z.bauWarteRest -= schritt
+    welt.warte(BAU_WARTE_SCHRITT_MS)
+    z.bauWarteRest -= BAU_WARTE_SCHRITT_MS
     gewartet = true
   }
   return { blockiert: false, gewartet }

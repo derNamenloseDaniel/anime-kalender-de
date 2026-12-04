@@ -30,20 +30,21 @@ const kennung = (pfad) => `blob-${pfad.split('/').pop()}`
 /** Ersatz-gh über den Test-Merge `o.merge` (Standard TESTMERGE) auf Elternteil `o.eltern` (Standard BASIS); `aufrufe` sammelt jeden Aufruf. */
 function ghAttrappe(o = {}) {
   const aufrufe = []
+  const M = o.sha ?? TESTMERGE
   const gh = (args) => {
     const s = args.join(' ')
     aufrufe.push(s)
-    if (s === 'api repos/o/r/pulls/7') return JSON.stringify({ merge_commit_sha: o.merge === undefined ? TESTMERGE : o.merge, base: { ref: 'zug' } })
-    if (s.startsWith(`api repos/o/r/commits/${TESTMERGE} `)) return `${o.eltern ?? BASIS}\n`
+    if (s === 'api repos/o/r/pulls/7') return JSON.stringify({ merge_commit_sha: o.merge === undefined ? M : o.merge, base: o.base === undefined ? { ref: 'zug' } : o.base })
+    if (s === `api repos/o/r/commits/${M} --jq .parents[0].sha`) return `${o.eltern ?? BASIS}\n`
     if (s.startsWith('api repos/o/r/git/ref/heads/zug ')) return `${BASIS}\n`
-    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${TESTMERGE}`)) {
+    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${M}`)) {
       // das Verzeichnis enthält auch Nicht-Listen (ein Unterordner, eine Markdown-Datei): sie dürfen nie als Liste gelesen werden
-      const beiwerk = [{ type: 'dir', name: 'unter', path: 'tools/mutationen/unter', sha: 'blob-unter' }, { type: 'file', name: 'notiz.md', path: 'tools/mutationen/notiz.md', sha: 'blob-notiz.md' }]
+      const beiwerk = [{ type: 'dir', name: 'unter', path: 'tools/mutationen/unter', sha: 'blob-unter' }, { type: 'dir', name: 'ordner.json', path: 'tools/mutationen/ordner.json', sha: 'blob-ordner.json' }, { type: 'file', name: 'notiz.md', path: 'tools/mutationen/notiz.md', sha: 'blob-notiz.md' }]
       return JSON.stringify([...beiwerk, ...Object.keys(o.listen ?? LISTEN).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: kennung(pfad) }))])
     }
     const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
     if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
-    const datei = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${TESTMERGE} `).exec(s)
+    const datei = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${M} `).exec(s)
     if (datei) {
       if (o.datei500 === datei[1]) throw new Error('HTTP 500: Server Error')
       const text = (o.dateien ?? DATEIEN)[datei[1]]
@@ -71,6 +72,20 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
   const { gh, aufrufe } = ghAttrappe({ eltern: 'd'.repeat(40) })
   const r = ankerRotAmTestMerge(gh, 'o/r', pr)
   pruefe('Test-Merge liegt auf einer älteren Basis: unklar mit beiden Kurz-Hashes, keine Datei gelesen', typeof r.unklar === 'string' && r.unklar.includes('ddddddddd') && r.unklar.includes('bbbbbbbbb') && r.fehler.length === 0 && zaehle(aufrufe, /contents|blobs/) === 0, JSON.stringify(r))
+}
+{
+  const { gh, aufrufe } = ghAttrappe({ base: null })
+  const r = ankerRotAmTestMerge(gh, 'o/r', pr)
+  pruefe('Antwort ohne Basisnamen: unklar, es wird weder die Basis noch eine Datei gelesen', typeof r.unklar === 'string' && zaehle(aufrufe, /git\/ref|contents|blobs/) === 0, JSON.stringify(r))
+}
+{
+  // Zwei Test-Merges (zwei PR) teilen den Speicher des Laufs: gleiche Datei, anderer Test-Merge, anderer Inhalt -> anderer Befund
+  const speicher = new Map()
+  const alt = ghAttrappe({ sha: TESTMERGE, dateien: { 'a.ts': 'eins zwei\n', 'b.ts': 'drei\n' } })
+  const neu = ghAttrappe({ sha: 'e'.repeat(40), dateien: { 'a.ts': 'eins zwei verschwunden\n', 'b.ts': 'drei\n' } })
+  const ersterBefund = ankerRotAmTestMerge(alt.gh, 'o/r', pr, speicher).fehler.length
+  const zweiterBefund = ankerRotAmTestMerge(neu.gh, 'o/r', pr, speicher).fehler.length
+  pruefe('Speicher: Dateien gelten je Test-Merge (alt 1 toter Anker in y.json, neu 0, weil a.ts dort das Wort enthält)', ersterBefund === 1 && zweiterBefund === 0, `${ersterBefund} ${zweiterBefund}`)
 }
 {
   const { gh } = ghAttrappe({ merge: null })

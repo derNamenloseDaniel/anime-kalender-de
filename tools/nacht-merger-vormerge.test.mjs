@@ -129,6 +129,11 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   pruefe('Nachzug: Trockenlauf zieht nie nach und sagt es', aufrufe(w, /^nachziehen/).length === 0 && zeilen(w, /^WÜRDE NACHZIEHEN #11/).length === 1 && r.gemergt.join() === '12,13')
 }
 {
+  const w = welt(vier(), { status: { 11: ['BEHIND'], 12: ['BEHIND'], 13: ['BEHIND'], 14: ['BEHIND'] } })
+  lauf(w, { trocken: true })
+  pruefe('Nachzug: Trockenlauf zählt gegen den Riegel (3 × WÜRDE NACHZIEHEN, dann NACHZUG RIEGEL)', zeilen(w, /^WÜRDE NACHZIEHEN/).length === 3 && zeilen(w, /^NACHZUG RIEGEL #14/).length === 1)
+}
+{
   const w = welt(drei(), { status: { 11: ['BEHIND'], 12: ['BEHIND'] }, nachzug: { 11: null, 12: new Error('update-branch mit unklarem Ausgang (HTTP 502)\nZweite Zeile') } })
   const r = lauf(w)
   pruefe('Nachzug: abgewiesen (4xx) wird ÜBERSPRUNGEN mit Grund, kein Stillstand', zeilen(w, /^ÜBERSPRUNGEN #11.*update-branch abgewiesen/).length === 1 && r.stillstand === false)
@@ -152,6 +157,9 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   const r = lauf(w)
   pruefe('Anker: toter Anker gegen Basis+PR: nicht gemergt, Grund nennt die Liste', !w.log.gemergt.includes(11) && zeilen(w, /^ÜBERSPRUNGEN #11.*Mutationsanker.*q6af\.json/).length === 1, w.log.zeilen)
   pruefe('Anker: die übrigen Kandidaten kommen dran, toter Anker ist kein Stillstand', r.gemergt.join() === '12,13' && exitCode(r) === 0)
+  const allein = welt([pr(15)], { anker: { 15: [tot] } })
+  const ra = lauf(allein)
+  pruefe('Anker: auch als einziger Kandidat mit totem Anker: 0 Merges, aber kein Stillstand und Exit 0 (der Fehler liegt am PR, nicht am Lauf)', ra.gemergt.length === 0 && ra.stillstand === false && exitCode(ra) === 0)
 }
 {
   const unklar = { unklar: 'Test-Merge noch nicht gegen die jetzige Basis gerechnet', fehler: [] }
@@ -192,6 +200,11 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   const w = welt([pr(71)], { bau: true })
   lauf(w, { budgetMs: 70_000 })
   pruefe('Bau: Zeitbudget des Laufs begrenzt das Warten (70 s Budget: 3 Schritte, dann Schluss)', aufrufe(w, /^warte 30000/).length === 3 && w.log.gemergt.length === 0, aufrufe(w, /^warte/))
+}
+{
+  const w = welt([pr(72)], { bau: true })
+  lauf(w, { budgetMs: 60_000 })
+  pruefe('Bau: Budget genau erreicht (60 s) zählt noch nicht als erschöpft: Schritte bei 0, 30 und 60 s', aufrufe(w, /^warte 30000/).length === 3, aufrufe(w, /^warte/))
 }
 {
   const w = welt([pr(81)], { bau: true })

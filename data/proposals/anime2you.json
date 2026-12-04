@@ -1,15 +1,37 @@
 {
-  "scrapedAt": "2026-12-03T22:06:02.970Z",
+  "scrapedAt": "2026-12-04T13:03:48.479Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "schon in einem Rubrik-Feed gelesen": 4,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "Netflix zeigt zweite »Akane-banashi«-Staffel im Simulcast + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1080596/netflix-zeigt-akane-banashi-staffel-2-im-simulcast/",
+      "publishedAt": "2026-12-04",
+      "category": "streaming",
+      "platforms": [
+        "netflix",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-10",
+          "context": "tart im Januar 2027 Die zweite Staffel von »Akane-banashi« startet am 10. Januar 2027 weltweit in der japanischen Originalfassung mit deutsc"
+        },
+        {
+          "month": "2027-01",
+          "context": "Staffel von »Akane-banashi« gesichert hat. Wir fassen zusammen. Start im Januar 2027 Die zweite Staffel von »Akane-banashi« startet am 10. J"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Konkreter Termin von »Tsugumi Project« steht fest + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1080223/tsugumi-project-konkreter-termin/",

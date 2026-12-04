@@ -1,0 +1,33 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/modul-umzug-importeure.test.mjs"] },
+  {
+    "name": "tools/modul-umzug.mjs:67 Fallback liefert keine Quelle (der alte Absturz)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "quelle: ts.createSourceFile(pfad, text,", "ersetze": "quelle: undefined, x: ts.createSourceFile(pfad, text,", "zeile": 67 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:65 Programm-Quelle wird nie genommen (Typprüfer fehlt überall)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "if (imProgramm) return", "ersetze": "if (false) return", "zeile": 65 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs", "node tools/modul-umzug.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:65 Programm-Quelle nur, wenn sie fehlt (Weiche gedreht)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "if (imProgramm) return", "ersetze": "if (!imProgramm) return", "zeile": 65 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:67 Fallback gibt einen Typprüfer vor (Kontrolle: abschnitt bricht nicht mehr klar ab)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "return { pruefer: null,", "ersetze": "return { pruefer: {},", "zeile": 67 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:73 abschnitt/jsx ohne Typprüfer brechen nicht ab",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "if (!p.pruefer) throw", "ersetze": "if (false) throw", "zeile": 73 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:221 Sprachdienst ohne allowJs (.mjs-Importe bleiben stehen)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "{ ...optionenFuer(pfad), allowJs: true }", "ersetze": "{ ...optionenFuer(pfad), allowJs: false }", "zeile": 221 }],
+    "tests": ["node tools/modul-umzug-importeure.test.mjs"]
+  }
+]

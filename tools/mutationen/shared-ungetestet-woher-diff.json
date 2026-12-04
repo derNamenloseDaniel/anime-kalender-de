@@ -6,7 +6,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ohneKommentar(pfad, text)",
         "ersetze": "ohneKommentar(text, pfad)",
-        "zeile": 55
+        "zeile": 61
       }
     ],
     "tests": [
@@ -20,7 +20,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ohneKommentar(pfad, text)",
         "ersetze": "ohneKommentar(text)",
-        "zeile": 55
+        "zeile": 61
       }
     ],
     "tests": [
@@ -34,7 +34,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ohneKommentar(pfad, text)",
         "ersetze": "ohneKommentar(pfad)",
-        "zeile": 55
+        "zeile": 61
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ohneKommentar(pfad, text)",
         "ersetze": "ohneKommentar(text, text)",
-        "zeile": 55
+        "zeile": 61
       }
     ],
     "tests": [
@@ -62,7 +62,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ohneKommentar(pfad, text)",
         "ersetze": "ohneKommentar(pfad, pfad)",
-        "zeile": 55
+        "zeile": 61
       }
     ],
     "tests": [
@@ -76,7 +76,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "liste.push({ pfad, code, woerter: new Set(code.match(/[\\w$]+/g) ?? []) })",
         "ersetze": "void 0",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -90,7 +90,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "liste.push({ pfad, code, woerter: new Set(code.match(/[\\w$]+/g) ?? []) })",
         "ersetze": "liste.push()",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -104,7 +104,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "pfad",
         "ersetze": "...{}",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "code",
         "ersetze": "...{}",
-        "zeile": 56,
+        "zeile": 62,
         "nr": 1
       }
     ],
@@ -133,7 +133,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "woerter: new Set(code.match(/[\\w$]+/g) ?? [])",
         "ersetze": "...{}",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -147,7 +147,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "new Set(code.match(/[\\w$]+/g) ?? [])",
         "ersetze": "new Set()",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -161,7 +161,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "code.match(/[\\w$]+/g)",
         "ersetze": "code.match()",
-        "zeile": 56
+        "zeile": 62
       }
     ],
     "tests": [
@@ -175,7 +175,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return liste",
         "ersetze": "{ if (false) return liste }",
-        "zeile": 58
+        "zeile": 64
       }
     ],
     "tests": [
@@ -189,7 +189,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "testCode(dateien)",
         "ersetze": "testCode()",
-        "zeile": 63
+        "zeile": 70
       }
     ],
     "tests": [
@@ -203,7 +203,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "tests.some((t) => nenntSkript(t.code, pfad))",
         "ersetze": "tests.some()",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -217,7 +217,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "nenntSkript(t.code, pfad)",
         "ersetze": "nenntSkript(pfad, t.code)",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -231,7 +231,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "nenntSkript(t.code, pfad)",
         "ersetze": "nenntSkript(pfad)",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -245,7 +245,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "nenntSkript(t.code, pfad)",
         "ersetze": "nenntSkript(t.code)",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -259,7 +259,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "nenntSkript(t.code, pfad)",
         "ersetze": "nenntSkript(pfad, pfad)",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -273,7 +273,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "nenntSkript(t.code, pfad)",
         "ersetze": "nenntSkript(t.code, t.code)",
-        "zeile": 67
+        "zeile": 74
       }
     ],
     "tests": [
@@ -287,7 +287,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "exportierteFunktionen(pfad, text)",
         "ersetze": "exportierteFunktionen(text, pfad)",
-        "zeile": 68
+        "zeile": 75
       }
     ],
     "tests": [
@@ -301,7 +301,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "exportierteFunktionen(pfad, text)",
         "ersetze": "exportierteFunktionen(text)",
-        "zeile": 68
+        "zeile": 75
       }
     ],
     "tests": [
@@ -315,7 +315,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "exportierteFunktionen(pfad, text)",
         "ersetze": "exportierteFunktionen(pfad)",
-        "zeile": 68
+        "zeile": 75
       }
     ],
     "tests": [
@@ -329,7 +329,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "exportierteFunktionen(pfad, text)",
         "ersetze": "exportierteFunktionen(text, text)",
-        "zeile": 68
+        "zeile": 75
       }
     ],
     "tests": [
@@ -343,7 +343,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "exportierteFunktionen(pfad, text)",
         "ersetze": "exportierteFunktionen(pfad, pfad)",
-        "zeile": 68
+        "zeile": 75
       }
     ],
     "tests": [
@@ -357,7 +357,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "tests.filter((t) => t.woerter.has(name)).map((t) => t.pfad)",
         "ersetze": "tests.filter((t) => t.woerter.has(name)).map()",
-        "zeile": 69
+        "zeile": 76
       }
     ],
     "tests": [
@@ -371,7 +371,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "tests.filter((t) => t.woerter.has(name))",
         "ersetze": "tests.filter()",
-        "zeile": 69
+        "zeile": 76
       }
     ],
     "tests": [
@@ -385,7 +385,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "t.woerter.has(name)",
         "ersetze": "t.woerter.has()",
-        "zeile": 69
+        "zeile": 76
       }
     ],
     "tests": [
@@ -399,7 +399,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "treffer.length ? 'getestet' : modulGenannt ? 'modulGetestet' : 'unberuehrt'",
         "ersetze": "treffer.length ? modulGenannt ? 'modulGetestet' : 'unberuehrt' : 'getestet'",
-        "zeile": 70
+        "zeile": 77
       }
     ],
     "tests": [
@@ -413,7 +413,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "modulGenannt ? 'modulGetestet' : 'unberuehrt'",
         "ersetze": "modulGenannt ? 'unberuehrt' : 'modulGetestet'",
-        "zeile": 70
+        "zeile": 77
       }
     ],
     "tests": [
@@ -427,7 +427,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "zeilen.push({ modul: pfad, name, art, tests: treffer })",
         "ersetze": "void 0",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -441,7 +441,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "zeilen.push({ modul: pfad, name, art, tests: treffer })",
         "ersetze": "zeilen.push()",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -455,7 +455,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "modul: pfad",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -469,7 +469,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "name",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -483,7 +483,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "art",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -497,7 +497,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "tests: treffer",
         "ersetze": "...{}",
-        "zeile": 71
+        "zeile": 78
       }
     ],
     "tests": [
@@ -511,21 +511,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return zeilen",
         "ersetze": "{ if (false) return zeilen }",
-        "zeile": 74
-      }
-    ],
-    "tests": [
-      "node tools/shared-ungetestet.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/shared-ungetestet.mjs:79 Parameter am Aufrufort entfernt bewerte (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/shared-ungetestet.mjs",
-        "suche": "bewerte(dateien)",
-        "ersetze": "bewerte()",
-        "zeile": 79
+        "zeile": 81
       }
     ],
     "tests": [
@@ -539,7 +525,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "unberuehrt: 0",
         "ersetze": "...{}",
-        "zeile": 80
+        "zeile": 87
       }
     ],
     "tests": [
@@ -553,7 +539,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 80,
+        "zeile": 87,
         "nr": 1
       }
     ],
@@ -568,7 +554,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "modulGetestet: 0",
         "ersetze": "...{}",
-        "zeile": 80
+        "zeile": 87
       }
     ],
     "tests": [
@@ -582,7 +568,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 80,
+        "zeile": 87,
         "nr": 2
       }
     ],
@@ -597,7 +583,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "funktionen: zeilen.length",
         "ersetze": "...{}",
-        "zeile": 80
+        "zeile": 87
       }
     ],
     "tests": [
@@ -611,7 +597,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "ungetestet: []",
         "ersetze": "...{}",
-        "zeile": 80
+        "zeile": 87
       }
     ],
     "tests": [
@@ -625,7 +611,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "art === 'getestet'",
         "ersetze": "art !== 'getestet'",
-        "zeile": 82
+        "zeile": 89
       }
     ],
     "tests": [
@@ -639,7 +625,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "stand.ungetestet.push({ modul, name, art })",
         "ersetze": "void 0",
-        "zeile": 83
+        "zeile": 90
       }
     ],
     "tests": [
@@ -653,7 +639,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "stand.ungetestet.push({ modul, name, art })",
         "ersetze": "stand.ungetestet.push()",
-        "zeile": 83
+        "zeile": 90
       }
     ],
     "tests": [
@@ -667,7 +653,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "modul",
         "ersetze": "...{}",
-        "zeile": 83
+        "zeile": 90
       }
     ],
     "tests": [
@@ -681,7 +667,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "name",
         "ersetze": "...{}",
-        "zeile": 83
+        "zeile": 90
       }
     ],
     "tests": [
@@ -695,7 +681,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "art",
         "ersetze": "...{}",
-        "zeile": 83
+        "zeile": 90
       }
     ],
     "tests": [
@@ -709,7 +695,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "3",
         "ersetze": "0",
-        "zeile": 89
+        "zeile": 102
       }
     ],
     "tests": [
@@ -723,7 +709,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "filter = null",
         "ersetze": "filter = 0",
-        "zeile": 92
+        "zeile": 105
       }
     ],
     "tests": [
@@ -737,7 +723,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    })",
         "ersetze": "{ if (false) return zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    }) }",
-        "zeile": 93
+        "zeile": 106
       }
     ],
     "tests": [
@@ -751,7 +737,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map((z) => {\n      const kopf = `${z.modul} ${z.name} ${z.art}`\n      if (z.art !== 'getestet') return kopf\n      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''\n      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`\n    })",
         "ersetze": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)\n    .map()",
-        "zeile": 93
+        "zeile": 106
       }
     ],
     "tests": [
@@ -765,7 +751,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "zeilen\n    .filter((z) => !filter || z.modul === filter || z.name === filter)",
         "ersetze": "zeilen\n    .filter()",
-        "zeile": 93
+        "zeile": 106
       }
     ],
     "tests": [
@@ -779,7 +765,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "!filter || z.modul === filter || z.name === filter",
         "ersetze": "!filter || z.modul === filter && z.name === filter",
-        "zeile": 94
+        "zeile": 107
       }
     ],
     "tests": [
@@ -793,7 +779,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "!filter || z.modul === filter",
         "ersetze": "!filter && z.modul === filter",
-        "zeile": 94
+        "zeile": 107
       }
     ],
     "tests": [
@@ -807,7 +793,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.modul === filter",
         "ersetze": "z.modul !== filter",
-        "zeile": 94
+        "zeile": 107
       }
     ],
     "tests": [
@@ -821,7 +807,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.name === filter",
         "ersetze": "z.name !== filter",
-        "zeile": 94
+        "zeile": 107
       }
     ],
     "tests": [
@@ -835,7 +821,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.art !== 'getestet'",
         "ersetze": "z.art === 'getestet'",
-        "zeile": 97
+        "zeile": 110
       }
     ],
     "tests": [
@@ -849,7 +835,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''",
         "ersetze": "z.tests.length > WOHER_MAX ? '' : `, … (+${z.tests.length - WOHER_MAX})`",
-        "zeile": 98
+        "zeile": 111
       }
     ],
     "tests": [
@@ -863,7 +849,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.length > WOHER_MAX",
         "ersetze": "z.tests.length >= WOHER_MAX",
-        "zeile": 98
+        "zeile": 111
       }
     ],
     "tests": [
@@ -877,7 +863,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.length > WOHER_MAX",
         "ersetze": "z.tests.length <= WOHER_MAX",
-        "zeile": 98
+        "zeile": 111
       }
     ],
     "tests": [
@@ -891,7 +877,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`",
         "ersetze": "{ if (false) return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}` }",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -905,7 +891,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.slice(0, WOHER_MAX).join(', ')",
         "ersetze": "z.tests.slice(0, WOHER_MAX).join()",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -919,7 +905,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.slice(0, WOHER_MAX)",
         "ersetze": "z.tests.slice(WOHER_MAX, 0)",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -933,7 +919,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.slice(0, WOHER_MAX)",
         "ersetze": "z.tests.slice(WOHER_MAX)",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -947,7 +933,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "z.tests.slice(0, WOHER_MAX)",
         "ersetze": "z.tests.slice(0)",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -961,7 +947,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 99
+        "zeile": 112
       }
     ],
     "tests": [
@@ -975,7 +961,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "args.indexOf('--woher')",
         "ersetze": "args.indexOf()",
-        "zeile": 105
+        "zeile": 118
       }
     ],
     "tests": [
@@ -989,7 +975,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "i < 0",
         "ersetze": "i <= 0",
-        "zeile": 106
+        "zeile": 119
       }
     ],
     "tests": [
@@ -1003,7 +989,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "i < 0",
         "ersetze": "i >= 0",
-        "zeile": 106
+        "zeile": 119
       }
     ],
     "tests": [
@@ -1017,7 +1003,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 106
+        "zeile": 119
       }
     ],
     "tests": [
@@ -1031,7 +1017,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 107
+        "zeile": 120
       }
     ],
     "tests": [
@@ -1045,7 +1031,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return wert && !wert.startsWith('--') ? wert : null",
         "ersetze": "{ if (false) return wert && !wert.startsWith('--') ? wert : null }",
-        "zeile": 108
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1059,7 +1045,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "wert && !wert.startsWith('--') ? wert : null",
         "ersetze": "wert && !wert.startsWith('--') ? null : wert",
-        "zeile": 108
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1073,7 +1059,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "wert && !wert.startsWith('--')",
         "ersetze": "wert || !wert.startsWith('--')",
-        "zeile": 108
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1087,7 +1073,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "wert.startsWith('--')",
         "ersetze": "wert.startsWith()",
-        "zeile": 108
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1101,7 +1087,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "woherFilter(process.argv)",
         "ersetze": "woherFilter()",
-        "zeile": 154
+        "zeile": 168
       }
     ],
     "tests": [
@@ -1115,7 +1101,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "filter !== undefined",
         "ersetze": "filter === undefined",
-        "zeile": 155
+        "zeile": 169
       }
     ],
     "tests": [
@@ -1127,9 +1113,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
-        "ersetze": "woherZeilen(filter, bewerte(liesDateien(wurzel)))",
-        "zeile": 156
+        "suche": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], filter)",
+        "ersetze": "woherZeilen(filter, [...bewerte(dateien), ...bewerte(dateien, 'lib')])",
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1141,9 +1127,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "suche": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], filter)",
         "ersetze": "woherZeilen(filter)",
-        "zeile": 156
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1155,9 +1141,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
-        "ersetze": "woherZeilen(bewerte(liesDateien(wurzel)))",
-        "zeile": 156
+        "suche": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], filter)",
+        "ersetze": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')])",
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1169,9 +1155,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
+        "suche": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], filter)",
         "ersetze": "woherZeilen(filter, filter)",
-        "zeile": 156
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1183,9 +1169,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "woherZeilen(bewerte(liesDateien(wurzel)), filter)",
-        "ersetze": "woherZeilen(bewerte(liesDateien(wurzel)), bewerte(liesDateien(wurzel)))",
-        "zeile": 156
+        "suche": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], filter)",
+        "ersetze": "woherZeilen([...bewerte(dateien), ...bewerte(dateien, 'lib')], [...bewerte(dateien), ...bewerte(dateien, 'lib')])",
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1197,23 +1183,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "bewerte(liesDateien(wurzel))",
+        "suche": "[...bewerte(dateien), ...bewerte(dateien, 'lib')]",
         "ersetze": "bewerte()",
-        "zeile": 156
-      }
-    ],
-    "tests": [
-      "node tools/shared-ungetestet.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/shared-ungetestet.mjs:156 Parameter am Aufrufort entfernt liesDateien (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/shared-ungetestet.mjs",
-        "suche": "liesDateien(wurzel)",
-        "ersetze": "liesDateien()",
-        "zeile": 156
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1225,9 +1197,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts oder Funktionsname).`)",
+        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts, pipeline/lib/abbruch.ts oder Funktionsname).`)",
         "ersetze": "void 0",
-        "zeile": 158
+        "zeile": 172
       }
     ],
     "tests": [
@@ -1239,9 +1211,9 @@
     "aenderungen": [
       {
         "datei": "tools/shared-ungetestet.mjs",
-        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts oder Funktionsname).`)",
+        "suche": "console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts, pipeline/lib/abbruch.ts oder Funktionsname).`)",
         "ersetze": "console.error()",
-        "zeile": 158
+        "zeile": 172
       }
     ],
     "tests": [
@@ -1255,7 +1227,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return 1",
         "ersetze": "{ if (false) return 1 }",
-        "zeile": 159
+        "zeile": 173
       }
     ],
     "tests": [
@@ -1269,7 +1241,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 159
+        "zeile": 173
       }
     ],
     "tests": [
@@ -1283,7 +1255,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "console.log(z)",
         "ersetze": "void 0",
-        "zeile": 161
+        "zeile": 175
       }
     ],
     "tests": [
@@ -1297,7 +1269,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "console.log(z)",
         "ersetze": "console.log()",
-        "zeile": 161
+        "zeile": 175
       }
     ],
     "tests": [
@@ -1311,7 +1283,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "return 0",
         "ersetze": "{ if (false) return 0 }",
-        "zeile": 162
+        "zeile": 176
       }
     ],
     "tests": [
@@ -1325,7 +1297,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 162
+        "zeile": 176
       }
     ],
     "tests": [
@@ -1339,7 +1311,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "process.argv.slice(2)",
         "ersetze": "process.argv.slice()",
-        "zeile": 192
+        "zeile": 207
       }
     ],
     "tests": [
@@ -1353,7 +1325,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 192
+        "zeile": 207
       }
     ],
     "tests": [
@@ -1367,7 +1339,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--woher')",
         "ersetze": "args.find()",
-        "zeile": 193
+        "zeile": 208
       }
     ],
     "tests": [
@@ -1381,7 +1353,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "!a.startsWith('--') && args[i - 1] !== '--woher'",
         "ersetze": "!a.startsWith('--') || args[i - 1] !== '--woher'",
-        "zeile": 193
+        "zeile": 208
       }
     ],
     "tests": [
@@ -1395,7 +1367,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "a.startsWith('--')",
         "ersetze": "a.startsWith()",
-        "zeile": 193
+        "zeile": 208
       }
     ],
     "tests": [
@@ -1409,7 +1381,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "args[i - 1] !== '--woher'",
         "ersetze": "args[i - 1] === '--woher'",
-        "zeile": 193
+        "zeile": 208
       }
     ],
     "tests": [
@@ -1423,7 +1395,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 193
+        "zeile": 208
       }
     ],
     "tests": [

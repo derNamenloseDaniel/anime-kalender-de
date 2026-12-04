@@ -70,6 +70,9 @@ function jetztFormfehler(liste) {
   })
 }
 
+/** Link auf eine Jetzt-Datei: `jetzt/<datei>.md` direkt im Ordner (Unterordner, PR- und Berichtslinks zählen nicht); der Name darf URL-kodiert sein. */
+const JETZT_LINK = /\]\(file:\/\/\/C:\/code\/ai\/anime-kalender-de\/daniel-zum-abarbeiten\/jetzt\/[^/)\s#]+\.md(?:#[^)\s]*)?\)/i
+
 /** Meldungen zu „### Jetzt“: jede Handlungs-/Fragezeile trägt F<n>/E<n>; der Grund „kann/darf/soll nicht“ steht in der Jetzt-Datei, nicht in der Zeile (Daniel, 16.11.2026); 📅-Terminzeilen und Unterzeilen zählen nicht. */
 function jetztZeilen(zeilen) {
   const kopf = zeilen.findIndex((z) => z.startsWith('### Jetzt'))
@@ -80,6 +83,9 @@ function jetztZeilen(zeilen) {
   const meldungen = []
   const ohneKennung = liste.filter((z) => !KENNUNG.test(ohneLinkZiel(z)))
   if (ohneKennung.length) meldungen.push(`Jetzt: ${aufzaehlung(ohneKennung)} ohne Kennung F<n>/E<n>`)
+  for (const z of liste.filter((s) => KENNUNG.test(ohneLinkZiel(s)) && !JETZT_LINK.test(s))) {
+    meldungen.push(`Jetzt: ${anfang(z)} ohne Link auf seine Jetzt-Datei — Datei anlegen und als „ — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/<datei>.md)“ verlinken`)
+  }
   const form = jetztFormfehler(liste)
   if (form.length) meldungen.push(`Jetzt: ${aufzaehlung(form)} mit Text zwischen Titel und „ — “ oder Grund im Titel — Grund gehört in die Jetzt-Datei, Abschnitt ‚Warum ich es nicht selbst tue‘`)
   return meldungen

@@ -1,0 +1,62 @@
+/**
+ * Zeilen-Hinweise (`zeile`) der Mutationslisten nach einer Einfügung oder Löschung nachziehen: alle Anker einer Zieldatei mit
+ * Zeile >= ab um n verschieben (n auch negativ). Danach muss jeder verschobene Anker seinen Suchtext genau an der neuen Zeile treffen.
+ * Der Listentext bleibt außer den Zahlen byte-gleich. Aufruf: node tools/mutationsanker.mjs --schieben <datei> <ab> <n>
+ */
+import { findeStelle, normalisierePfad, zeileVon } from './mutationslaeufer.mjs'
+
+/**
+ * Spannen [von, bis) aller Objekte im Listentext, nach Ende sortiert (innere vor äußeren). Strings werden als Ganzes übersprungen;
+ * ein Anker mit `datei` und `zeile` ist ein Objekt ohne weiteres Objekt darin, äußere Mutanten-Objekte tragen beides nicht.
+ */
+function objektSpannen(text) {
+  const spannen = []
+  const starts = []
+  for (const t of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}]/g)) {
+    if (t[0] === '{') starts.push(t.index)
+    else if (t[0] === '}') spannen.push([starts.pop(), t.index + 1])
+  }
+  return spannen
+}
+
+/**
+ * Schiebt in einem Listentext die `zeile` aller Anker mit `datei` = ziel und zeile >= ab um um.
+ * `lies(pfad)` liefert den Text der Zieldatei (Endstand nach der Einfügung) oder null. Rückgabe: { text, geschoben, fehler }
+ * mit geschoben = Zahl der verschobenen Anker und fehler = Zeilen für Anker, die an der neuen Zeile nicht treffen.
+ */
+export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {
+  const zielPfad = normalisierePfad(ziel, cwd)
+  const fehler = []
+  let geschoben = 0
+  let ergebnis = ''
+  let ende = 0
+  for (const [von, bis] of objektSpannen(listeText)) {
+    const stueck = listeText.slice(von, bis)
+    const a = JSON.parse(stueck)
+    if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue
+    const neu = a.zeile + um
+    geschoben++
+    const quelle = lies(a.datei)
+    const stelle = quelle === null ? { fehler: 'Datei fehlt' } : findeStelle(quelle, { ...a, zeile: neu })
+    if (stelle.fehler || zeileVon(quelle, stelle.index) !== neu) fehler.push(`${a.datei}: Anker „${a.suche}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)
+    // In Strings steht `"` nur maskiert (`\"zeile\"`), der Schlüssel ist also die einzige Fundstelle.
+    ergebnis += listeText.slice(ende, von) + stueck.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + neu)
+    ende = bis
+  }
+  return { text: ergebnis + listeText.slice(ende), geschoben, fehler }
+}
+
+/** Alle Listen: geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geschoben: Zahl, fehler: Zeilen mit Listenname }. */
+export function schiebeAlle(listen, ziel, ab, um, lies, schreibe) {
+  let geschoben = 0
+  const fehler = []
+  for (const name of listen) {
+    const text = lies(name)
+    if (text === null) continue
+    const r = schiebeListeText(text, ziel, ab, um, lies)
+    geschoben += r.geschoben
+    fehler.push(...r.fehler.map((f) => `${name}: ${f}`))
+    if (r.text !== text) schreibe(name, r.text)
+  }
+  return { geschoben, fehler }
+}

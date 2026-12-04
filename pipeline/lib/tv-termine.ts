@@ -35,6 +35,8 @@ export type WikiListen = Record<string, {
   folgen: WikiFolge[]
   /** aniSearch-Liste für Folgentitel, die `folgen` nicht führt (`mitAnisearchErsatz`). */
   ersatz?: WikiFolge[]
+  /** ADN-Folgentitel, die weder `folgen` noch `ersatz` führen — nur für die Nummer einer Sendung, nach beiden (`adnFolgenListe`). */
+  adn?: WikiFolge[]
 }>
 
 /**
@@ -139,7 +141,14 @@ export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>
 function folgeInListen(eigene: WikiListen[string] | undefined, folge: string): boolean {
   if (nummerFuer(eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined, folge) !== undefined) return true
   const ersatzNr = eigene?.ersatz ? nummerFuer(nummernNachTitel(eigene.ersatz, false), folge) : undefined
-  return ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)
+  if (ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)) return true
+  return adnNummer(eigene?.adn, folge) !== undefined
+}
+
+/** Die Nummer der Folge in den ADN-Folgentiteln des Titels (`WikiListen[].adn`); wie beim Ersatz gilt eine unscharf gefundene nur bei gleichem Zählwort am Ende. */
+function adnNummer(adn: WikiFolge[] | undefined, folge: string): number | undefined {
+  const nr = adn ? nummerFuer(nummernNachTitel(adn, false), folge) : undefined
+  return nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined
 }
 
 /**
@@ -190,7 +199,8 @@ export function sendungenAnhaengen(
         const ersatzNr = s.folge ? nummerFuer(ersatzNummern, s.folge) : undefined
         const ersatz = ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, s.folge!) ? ersatzNr : undefined
         const vorspannOhne = s.nummernAus !== undefined && s.folge ? s.folge.replace(VORSPANN, '') : s.folge
-        const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
+        const adn = s.folge ? adnNummer(eigene?.adn, s.folge) : undefined
+        const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
         /*
           Die Detailseite der Sendung bei tv.de. `/sendung/r/s,<kennung>/` leitet per 301 auf die
           sprechende Adresse weiter — gemessen am 22.09.2026 an One Piece 23.09. 18:20

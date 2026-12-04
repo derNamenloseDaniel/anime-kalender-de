@@ -164,6 +164,93 @@ pruefe('Zählung: verschobene und mitgenommene Deklarationen zählen, auch wenn 
   if (quelle.includes('nurV') || !quelle.includes('export const anderes')) return `Quelle:\n${quelle}`
 })
 
+// .mjs außerhalb des tsconfig-Programms (03.12.2026, MU2): `getSourceFile` liefert dort undefined, das Werkzeug stürzte ab.
+const AUSSERHALB = {
+  'tsconfig.json': JSON.stringify({ compilerOptions: { module: 'esnext', moduleResolution: 'bundler', strict: true, noEmit: true }, include: ['shared', 'web'] }),
+  'tools/qa.mjs': 'export function a1() { return 1 }\nexport function a2() { return 2 }\nexport function bleibtA() { return a1() }\n',
+  'tools/qb.mjs': 'export function b1() { return 11 }\nexport function b2() { return 12 }\nexport const bleibtB = 5\n',
+  'tools/h.mjs': 'export function hilf() { return 7 }\n',
+  'tools/qc.mjs': "import { hilf } from './h.mjs'\nexport function c1() { return hilf() }\nexport function c2() { return 2 }\n",
+  'tools/ia1.mjs': "import { a1, bleibtA } from './qa.mjs'\nexport const ra1 = a1() + bleibtA()\n",
+  'tools/ia2.mjs': "import { a1 } from './qa.mjs'\nexport const ra2 = a1()\n",
+  'web/src/ia3.ts': "import { a1 } from '../../tools/qa.mjs'\nexport const ra3 = a1()\n",
+  'web/src/ia4.ts': "import { a2 } from '../../tools/qa.mjs'\nexport const ra4 = a2()\n",
+  'tools/ib1.mjs': "import { b2 } from './qb.mjs'\nexport const rb1 = b2()\n",
+  'web/src/ib2.ts': "import { b2, bleibtB } from '../../tools/qb.mjs'\nexport const rb2 = b2() + bleibtB\n",
+}
+
+function namenMjs(w) {
+  const sicher = (q, z, l) => {
+    try {
+      return namen(w, q, z, l)
+    } catch (e) {
+      return e
+    }
+  }
+  return [sicher('tools/qa.mjs', 'tools/qa2.mjs', 'a1'), sicher('tools/qb.mjs', 'tools/qb2.mjs', 'b2')]
+}
+
+pruefe('.mjs-Quelle außerhalb von tsconfig: Verschieben läuft, Importeure (.mjs und .ts) zeigen aufs Ziel', AUSSERHALB, (w) => {
+  const [la, lb] = namenMjs(w)
+  for (const l of [la, lb]) if (l instanceof Error) return `Absturz:\n${l.message}`
+  const erwartet = {
+    'tools/qa.mjs': "import { a1 } from './qa2.mjs'\n\nexport function a2() { return 2 }\nexport function bleibtA() { return a1() }\n",
+    'tools/qa2.mjs': 'export function a1() { return 1 }\n',
+    'tools/qb.mjs': 'export function b1() { return 11 }\nexport const bleibtB = 5\n',
+    'tools/qb2.mjs': 'export function b2() { return 12 }\n',
+    'tools/ia1.mjs': "import { bleibtA } from './qa.mjs'\nimport { a1 } from './qa2.mjs'\nexport const ra1 = a1() + bleibtA()\n",
+    'tools/ia2.mjs': "import { a1 } from './qa2.mjs'\nexport const ra2 = a1()\n",
+    'web/src/ia3.ts': "import { a1 } from '../../tools/qa2.mjs'\nexport const ra3 = a1()\n",
+    'web/src/ia4.ts': AUSSERHALB['web/src/ia4.ts'],
+    'tools/ib1.mjs': "import { b2 } from './qb2.mjs'\nexport const rb1 = b2()\n",
+    'web/src/ib2.ts': "import { bleibtB } from '../../tools/qb.mjs'\nimport { b2 } from '../../tools/qb2.mjs'\nexport const rb2 = b2() + bleibtB\n",
+  }
+  for (const [pfad, soll] of Object.entries(erwartet)) {
+    const m = gleich(lies(w, pfad), soll)
+    if (m) return `${pfad}:\n${m}`
+  }
+  if (!la.stdout.includes('2 Importeur(e)') && !la.stdout.includes('3 Importeur(e)')) return `Zählung a:\n${la.stdout}`
+  if (!lb.stdout.includes('2 Importeur(e) umgeschrieben')) return `Zählung b:\n${lb.stdout}`
+})
+
+pruefe('.mjs-Quelle: der verwaiste Import der Quelle fällt weg, das Ziel bekommt ihn (Sprachdienst mit allowJs)', AUSSERHALB, (w) => {
+  namen(w, 'tools/qc.mjs', 'tools/qc2.mjs', 'c1')
+  const q = lies(w, 'tools/qc.mjs')
+  const z = lies(w, 'tools/qc2.mjs')
+  if (q.includes('hilf')) return `Quelle behält den Import:\n${q}`
+  if (!z.includes("import { hilf } from './h.mjs'")) return `Ziel ohne Import:\n${z}`
+})
+
+pruefe('abschnitt auf .mjs außerhalb von tsconfig: klare Meldung statt TypeError', AUSSERHALB, (w) => {
+  const lauf = spawnSync(process.execPath, [WERKZEUG, 'abschnitt', join(w, 'tools/qa.mjs'), '1', '1', join(w, 'tools/qa3.mjs'), 'x'], { encoding: 'utf8', timeout: 60000, cwd: w })
+  if (lauf.status === 0) return 'Exit 0 erwartet nicht'
+  if (!lauf.stderr.includes('liegt nicht im tsconfig-Programm')) return `Meldung fehlt:\n${lauf.stderr}`
+  if (lauf.stderr.includes('TypeError')) return `TypeError:\n${lauf.stderr}`
+})
+
+pruefe('.ts-Quelle im Programm: zwei Quellen, Importeure .mjs und .ts', {
+  ...AUSSERHALB,
+  'web/src/pa.ts': 'export function p1() { return 1 }\nexport function p2() { return 2 }\nexport function pRest() { return 3 }\n',
+  'web/src/pb.ts': 'export function s1() { return 1 }\nexport function s2() { return 2 }\nexport function sRest() { return 3 }\n',
+  'tools/ip1.mjs': "import { p1 } from '../web/src/pa.ts'\nexport const rp1 = p1()\n",
+  'tools/ip2.mjs': "import { s1 } from '../web/src/pb.ts'\nexport const rs1 = s1()\n",
+  'web/src/ip3.ts': "import { p1, pRest } from './pa.ts'\nexport const rp3 = p1() + pRest()\n",
+  'web/src/ip4.ts': "import { s1, sRest } from './pb.ts'\nexport const rs4 = s1() + sRest()\n",
+}, (w) => {
+  namen(w, 'web/src/pa.ts', 'web/src/pa2.ts', 'p1')
+  namen(w, 'web/src/pb.ts', 'web/src/pb2.ts', 's1')
+  const erwartet = {
+    'tools/ip1.mjs': "import { p1 } from '../web/src/pa2.ts'\nexport const rp1 = p1()\n",
+    'tools/ip2.mjs': "import { s1 } from '../web/src/pb2.ts'\nexport const rs1 = s1()\n",
+    'web/src/ip3.ts': "import { pRest } from './pa.ts'\nimport { p1 } from './pa2.ts'\nexport const rp3 = p1() + pRest()\n",
+    'web/src/ip4.ts': "import { sRest } from './pb.ts'\nimport { s1 } from './pb2.ts'\nexport const rs4 = s1() + sRest()\n",
+  }
+  for (const [pfad, soll] of Object.entries(erwartet)) {
+    const m = gleich(lies(w, pfad), soll)
+    if (m) return `${pfad}:\n${m}`
+  }
+})
+
 if (fehler.length) {
   console.error(`modul-umzug-importeure.test: ${fehler.length} Fehler`)
   process.exit(1)

@@ -662,7 +662,7 @@ function FilterMehrRest(props: FilterMehrProps) {
       {meta.providers.length > 0 && (
         <Bereich label={providerLabel} klasse="col-span-full" suche={suche} texte={meta.providers} modus={modusVon2('providers', filters.providers.length)}>
           {sichtbareAnbieter.map((name: string) => (
-            <Chip key={name} color="#34d399" {...chipState('providers', name)} onClick={() => pick('providers', name)}>
+            <Chip key={name} color="var(--ak-gut)" {...chipState('providers', name)} onClick={() => pick('providers', name)}>
               {name}
             </Chip>
           ))}

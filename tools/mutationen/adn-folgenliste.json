@@ -1,0 +1,2314 @@
+[
+ {
+  "name": "Kontrolle: unmutiert",
+  "aenderungen": [],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:119 Argumente getauscht mitAnisearchErsatz",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
+    "ersetze": "mitAnisearchErsatz(anisearch, {\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  })",
+    "zeile": 119
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:119 Parameter am Aufrufort entfernt mitAnisearchErsatz (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
+    "ersetze": "mitAnisearchErsatz(anisearch)",
+    "zeile": 119
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:119 Parameter am Aufrufort entfernt mitAnisearchErsatz (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
+    "ersetze": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  })",
+    "zeile": 119
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:145 Argumente getauscht lies",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
+    "ersetze": "lies<Pick<AdnData, 'shows'>>({ shows: [] }, 'data/adn-catalog.json')",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:145 Parameter am Aufrufort entfernt lies (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
+    "ersetze": "lies<Pick<AdnData, 'shows'>>({ shows: [] })",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:145 Parameter am Aufrufort entfernt lies (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
+    "ersetze": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json')",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:145 Objekt-Eigenschaft entfernt shows",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "shows: []",
+    "ersetze": "...{}",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:147 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnZuordnen(adnShows, titles, () => {})",
+    "ersetze": "void 0",
+    "zeile": 147
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:147 Argumente getauscht adnZuordnen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnZuordnen(adnShows, titles, () => {})",
+    "ersetze": "adnZuordnen(titles, adnShows, () => {})",
+    "zeile": 147
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnZuordnen(adnShows, titles, () => {})",
+    "ersetze": "adnZuordnen(titles, () => {})",
+    "zeile": 147
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnZuordnen(adnShows, titles, () => {})",
+    "ersetze": "adnZuordnen(adnShows, () => {})",
+    "zeile": 147
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnZuordnen(adnShows, titles, () => {})",
+    "ersetze": "adnZuordnen(adnShows, titles)",
+    "zeile": 147
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
+    "ersetze": "{ if (false) return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn)) }",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Argumente getauscht mitAdnFolgen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
+    "ersetze": "mitAdnFolgen(adnFolgenListe(adnShows, titles, ohneAdn), ohneAdn)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt mitAdnFolgen (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
+    "ersetze": "mitAdnFolgen(adnFolgenListe(adnShows, titles, ohneAdn))",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt mitAdnFolgen (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
+    "ersetze": "mitAdnFolgen(ohneAdn)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Argumente getauscht adnFolgenListe",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
+    "ersetze": "adnFolgenListe(titles, adnShows, ohneAdn)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
+    "ersetze": "adnFolgenListe(titles, ohneAdn)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
+    "ersetze": "adnFolgenListe(adnShows, ohneAdn)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/08-news-tv.ts",
+    "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
+    "ersetze": "adnFolgenListe(adnShows, titles)",
+    "zeile": 148
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-anisearch-folgen-kennung.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/adn-show-titel.ts:78 Parameter-Vorgabe → 0 melde",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/adn-show-titel.ts",
+    "suche": "melde: (zeile: string) => void = log",
+    "ersetze": "melde: (zeile: string) => void = 0",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/adn-show-titel.ts:84 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/adn-show-titel.ts",
+    "suche": "melde(`ADN-Katalog ${show.showId} („${show.title}“) gehört nicht zu ${t.titleRomaji} (Titel ${t.id}) — Zuordnung verworfen`)",
+    "ersetze": "void 0",
+    "zeile": 84
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/bau/adn-show-titel.ts:84 Parameter am Aufrufort entfernt melde (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/adn-show-titel.ts",
+    "suche": "melde(`ADN-Katalog ${show.showId} („${show.title}“) gehört nicht zu ${t.titleRomaji} (Titel ${t.id}) — Zuordnung verworfen`)",
+    "ersetze": "melde()",
+    "zeile": 84
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:18 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 18
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:26 Parameter am Aufrufort entfernt show.episodes.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "show.episodes.filter((e) => e.type === 'EPS')",
+    "ersetze": "show.episodes.filter()",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:26 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "e.type === 'EPS'",
+    "ersetze": "e.type !== 'EPS'",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:27 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "!eps.length || eps.some((e) => !Number.isInteger(e.episode))",
+    "ersetze": "!eps.length && eps.some((e) => !Number.isInteger(e.episode))",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:27 Parameter am Aufrufort entfernt eps.some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.some((e) => !Number.isInteger(e.episode))",
+    "ersetze": "eps.some()",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:27 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Number.isInteger(e.episode)",
+    "ersetze": "Number.isInteger()",
+    "zeile": 27
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:28 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "new Set(eps.map((e) => e.episode!))",
+    "ersetze": "new Set()",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:28 Parameter am Aufrufort entfernt eps.map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.map((e) => e.episode!)",
+    "ersetze": "eps.map()",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.size !== eps.length || Math.min(...nummern) !== 1 || Math.max(...nummern) !== eps.length",
+    "ersetze": "nummern.size !== eps.length || Math.min(...nummern) !== 1 && Math.max(...nummern) !== eps.length",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.size !== eps.length || Math.min(...nummern) !== 1",
+    "ersetze": "nummern.size !== eps.length && Math.min(...nummern) !== 1",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.size !== eps.length",
+    "ersetze": "nummern.size === eps.length",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Math.min(...nummern) !== 1",
+    "ersetze": "Math.min(...nummern) === 1",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 Parameter am Aufrufort entfernt Math.min (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Math.min(...nummern)",
+    "ersetze": "Math.min()",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Math.max(...nummern) !== eps.length",
+    "ersetze": "Math.max(...nummern) === eps.length",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:29 Parameter am Aufrufort entfernt Math.max (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Math.max(...nummern)",
+    "ersetze": "Math.max()",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:30 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "return eps.map((e) => ({ nr: e.episode!, titel: (e.title ?? '').trim() }))",
+    "ersetze": "{ if (false) return eps.map((e) => ({ nr: e.episode!, titel: (e.title ?? '').trim() })) }",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:30 Parameter am Aufrufort entfernt eps.map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.map((e) => ({ nr: e.episode!, titel: (e.title ?? '').trim() }))",
+    "ersetze": "eps.map()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:30 Objekt-Eigenschaft entfernt nr",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nr: e.episode!",
+    "ersetze": "...{}",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:30 Objekt-Eigenschaft entfernt titel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "titel: (e.title ?? '').trim()",
+    "ersetze": "...{}",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.set(folgenKern(f.dt), [...(nummern.get(folgenKern(f.dt)) ?? []), f.nr])",
+    "ersetze": "void 0",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Argumente getauscht nummern.set",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.set(folgenKern(f.dt), [...(nummern.get(folgenKern(f.dt)) ?? []), f.nr])",
+    "ersetze": "nummern.set([...(nummern.get(folgenKern(f.dt)) ?? []), f.nr], folgenKern(f.dt))",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Parameter am Aufrufort entfernt nummern.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.set(folgenKern(f.dt), [...(nummern.get(folgenKern(f.dt)) ?? []), f.nr])",
+    "ersetze": "nummern.set([...(nummern.get(folgenKern(f.dt)) ?? []), f.nr])",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Parameter am Aufrufort entfernt nummern.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.set(folgenKern(f.dt), [...(nummern.get(folgenKern(f.dt)) ?? []), f.nr])",
+    "ersetze": "nummern.set(folgenKern(f.dt))",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 36,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Parameter am Aufrufort entfernt nummern.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.get(folgenKern(f.dt))",
+    "ersetze": "nummern.get()",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:36 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 36,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.set(folgenKern(f.dt), (eigene.get(folgenKern(f.dt)) ?? 0) + 1)",
+    "ersetze": "void 0",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Argumente getauscht eigene.set",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.set(folgenKern(f.dt), (eigene.get(folgenKern(f.dt)) ?? 0) + 1)",
+    "ersetze": "eigene.set((eigene.get(folgenKern(f.dt)) ?? 0) + 1, folgenKern(f.dt))",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Parameter am Aufrufort entfernt eigene.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.set(folgenKern(f.dt), (eigene.get(folgenKern(f.dt)) ?? 0) + 1)",
+    "ersetze": "eigene.set((eigene.get(folgenKern(f.dt)) ?? 0) + 1)",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Parameter am Aufrufort entfernt eigene.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.set(folgenKern(f.dt), (eigene.get(folgenKern(f.dt)) ?? 0) + 1)",
+    "ersetze": "eigene.set(folgenKern(f.dt))",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 38,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Parameter am Aufrufort entfernt eigene.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.get(folgenKern(f.dt))",
+    "ersetze": "eigene.get()",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 38,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:38 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:39 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:40 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:42 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:43 Parameter am Aufrufort entfernt nummern.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nummern.get(k)",
+    "ersetze": "nummern.get()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "n?.length !== 1 || eigene.get(k) !== 1",
+    "ersetze": "n?.length !== 1 && eigene.get(k) !== 1",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "n?.length !== 1",
+    "ersetze": "n?.length === 1",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 44,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.get(k) !== 1",
+    "ersetze": "eigene.get(k) === 1",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 Parameter am Aufrufort entfernt eigene.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eigene.get(k)",
+    "ersetze": "eigene.get()",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:44 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 44,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:45 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "n[0] === f.nr",
+    "ersetze": "n[0] !== f.nr",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:45 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:48 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "return { gleich, anders }",
+    "ersetze": "{ if (false) return { gleich, anders } }",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:48 Objekt-Eigenschaft entfernt gleich",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "gleich",
+    "ersetze": "...{}",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:48 Objekt-Eigenschaft entfernt anders",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "anders",
+    "ersetze": "...{}",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "s.titleId !== undefined",
+    "ersetze": "s.titleId === undefined",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "jeTitel.set(s.titleId, [...(jeTitel.get(s.titleId) ?? []), s])",
+    "ersetze": "void 0",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 Argumente getauscht jeTitel.set",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "jeTitel.set(s.titleId, [...(jeTitel.get(s.titleId) ?? []), s])",
+    "ersetze": "jeTitel.set([...(jeTitel.get(s.titleId) ?? []), s], s.titleId)",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 Parameter am Aufrufort entfernt jeTitel.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "jeTitel.set(s.titleId, [...(jeTitel.get(s.titleId) ?? []), s])",
+    "ersetze": "jeTitel.set([...(jeTitel.get(s.titleId) ?? []), s])",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 Parameter am Aufrufort entfernt jeTitel.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "jeTitel.set(s.titleId, [...(jeTitel.get(s.titleId) ?? []), s])",
+    "ersetze": "jeTitel.set(s.titleId)",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:57 Parameter am Aufrufort entfernt jeTitel.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "jeTitel.get(s.titleId)",
+    "ersetze": "jeTitel.get()",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:60 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:61 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "treffer.length === 1 ? durchgezaehlt(show) : undefined",
+    "ersetze": "treffer.length === 1 ? undefined : durchgezaehlt(show)",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:61 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "treffer.length === 1",
+    "ersetze": "treffer.length !== 1",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:61 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:61 Parameter am Aufrufort entfernt durchgezaehlt (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "durchgezaehlt(show)",
+    "ersetze": "durchgezaehlt()",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:62 Parameter am Aufrufort entfernt titles.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "titles.get(id)",
+    "ersetze": "titles.get()",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:63 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "!eps || folgenzahl === undefined || eps.length > folgenzahl",
+    "ersetze": "!eps || folgenzahl === undefined && eps.length > folgenzahl",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:63 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "!eps || folgenzahl === undefined",
+    "ersetze": "!eps && folgenzahl === undefined",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:63 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenzahl === undefined",
+    "ersetze": "folgenzahl !== undefined",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:63 > → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.length > folgenzahl",
+    "ersetze": "eps.length >= folgenzahl",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:63 > → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.length > folgenzahl",
+    "ersetze": "eps.length <= folgenzahl",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 Parameter am Aufrufort entfernt eps.filter((e) => e.titel && !PLATZHALTER.test(e.titel)).map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.filter((e) => e.titel && !PLATZHALTER.test(e.titel)).map((e) => ({ nr: e.nr, dt: e.titel }))",
+    "ersetze": "eps.filter((e) => e.titel && !PLATZHALTER.test(e.titel)).map()",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 Parameter am Aufrufort entfernt eps.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "eps.filter((e) => e.titel && !PLATZHALTER.test(e.titel))",
+    "ersetze": "eps.filter()",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "e.titel && !PLATZHALTER.test(e.titel)",
+    "ersetze": "e.titel || !PLATZHALTER.test(e.titel)",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 Parameter am Aufrufort entfernt PLATZHALTER.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "PLATZHALTER.test(e.titel)",
+    "ersetze": "PLATZHALTER.test()",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 Objekt-Eigenschaft entfernt nr",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "nr: e.nr",
+    "ersetze": "...{}",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:64 Objekt-Eigenschaft entfernt dt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "dt: e.titel",
+    "ersetze": "...{}",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:65 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "String(id)",
+    "ersetze": "String()",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:67 Argumente getauscht zaehlBeleg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "zaehlBeleg(adn, bestehend)",
+    "ersetze": "zaehlBeleg(bestehend, adn)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:67 Parameter am Aufrufort entfernt zaehlBeleg (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "zaehlBeleg(adn, bestehend)",
+    "ersetze": "zaehlBeleg(bestehend)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:67 Parameter am Aufrufort entfernt zaehlBeleg (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "zaehlBeleg(adn, bestehend)",
+    "ersetze": "zaehlBeleg(adn)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "beleg.gleich < MIN_BELEG || beleg.anders > 0",
+    "ersetze": "beleg.gleich < MIN_BELEG && beleg.anders > 0",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "beleg.gleich < MIN_BELEG",
+    "ersetze": "beleg.gleich <= MIN_BELEG",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "beleg.gleich < MIN_BELEG",
+    "ersetze": "beleg.gleich >= MIN_BELEG",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 > → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "beleg.anders > 0",
+    "ersetze": "beleg.anders >= 0",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 > → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "beleg.anders > 0",
+    "ersetze": "beleg.anders <= 0",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:68 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:69 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "new Set(bestehend.map((f) => folgenKern(f.dt)))",
+    "ersetze": "new Set()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:69 Parameter am Aufrufort entfernt bestehend.map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "bestehend.map((f) => folgenKern(f.dt))",
+    "ersetze": "bestehend.map()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:69 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:70 Parameter am Aufrufort entfernt adn.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "adn.filter((f) => !bekannt.has(folgenKern(f.dt)))",
+    "ersetze": "adn.filter()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:70 Parameter am Aufrufort entfernt bekannt.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "bekannt.has(folgenKern(f.dt))",
+    "ersetze": "bekannt.has()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:70 Parameter am Aufrufort entfernt folgenKern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "folgenKern(f.dt)",
+    "ersetze": "folgenKern()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:71 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "String(id)",
+    "ersetze": "String()",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:73 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "return aus",
+    "ersetze": "{ if (false) return aus }",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "return Object.fromEntries(Object.entries(liste).map(([id, l]) => [id, adn[id] ? { ...l, adn: adn[id] } : l]))",
+    "ersetze": "{ if (false) return Object.fromEntries(Object.entries(liste).map(([id, l]) => [id, adn[id] ? { ...l, adn: adn[id] } : l])) }",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Parameter am Aufrufort entfernt Object.fromEntries (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Object.fromEntries(Object.entries(liste).map(([id, l]) => [id, adn[id] ? { ...l, adn: adn[id] } : l]))",
+    "ersetze": "Object.fromEntries()",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Parameter am Aufrufort entfernt Object.entries(liste).map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Object.entries(liste).map(([id, l]) => [id, adn[id] ? { ...l, adn: adn[id] } : l])",
+    "ersetze": "Object.entries(liste).map()",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "Object.entries(liste)",
+    "ersetze": "Object.entries()",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "adn[id] ? { ...l, adn: adn[id] } : l",
+    "ersetze": "adn[id] ? l : { ...l, adn: adn[id] }",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Objekt-Eigenschaft entfernt ...",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "...l",
+    "ersetze": "...{}",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/adn-folgen-liste.ts:78 Objekt-Eigenschaft entfernt adn",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/adn-folgen-liste.ts",
+    "suche": "adn: adn[id]",
+    "ersetze": "...{}",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "ersetze": "ersatzNr !== undefined || ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNr !== undefined",
+    "ersetze": "ersatzNr === undefined",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 Argumente getauscht ersatzNummerGilt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "ersetze": "ersatzNummerGilt(ersatzNr, eigene!.ersatz!, folge)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "ersetze": "ersatzNummerGilt(ersatzNr, folge)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "ersetze": "ersatzNummerGilt(eigene!.ersatz!, folge)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
+    "ersetze": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr)",
+    "zeile": 144
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:145 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "return adnNummer(eigene?.adn, folge) !== undefined",
+    "ersetze": "{ if (false) return adnNummer(eigene?.adn, folge) !== undefined }",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:145 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, folge) !== undefined",
+    "ersetze": "adnNummer(eigene?.adn, folge) === undefined",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:145 Argumente getauscht adnNummer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, folge)",
+    "ersetze": "adnNummer(folge, eigene?.adn)",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:145 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, folge)",
+    "ersetze": "adnNummer(folge)",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:145 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, folge)",
+    "ersetze": "adnNummer(eigene?.adn)",
+    "zeile": 145
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adn ? nummerFuer(nummernNachTitel(adn, false), folge) : undefined",
+    "ersetze": "adn ? undefined : nummerFuer(nummernNachTitel(adn, false), folge)",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Argumente getauscht nummerFuer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
+    "ersetze": "nummerFuer(folge, nummernNachTitel(adn, false))",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
+    "ersetze": "nummerFuer(folge)",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
+    "ersetze": "nummerFuer(nummernNachTitel(adn, false))",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Argumente getauscht nummernNachTitel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummernNachTitel(adn, false)",
+    "ersetze": "nummernNachTitel(false, adn)",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummernNachTitel (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummernNachTitel(adn, false)",
+    "ersetze": "nummernNachTitel(false)",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummernNachTitel (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummernNachTitel(adn, false)",
+    "ersetze": "nummernNachTitel(adn)",
+    "zeile": 150
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "return nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined",
+    "ersetze": "{ if (false) return nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined }",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined",
+    "ersetze": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? undefined : nr",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge)",
+    "ersetze": "nr !== undefined || ersatzNummerGilt(adn!, nr, folge)",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nr !== undefined",
+    "ersetze": "nr === undefined",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 Argumente getauscht ersatzNummerGilt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(adn!, nr, folge)",
+    "ersetze": "ersatzNummerGilt(nr, adn!, folge)",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(adn!, nr, folge)",
+    "ersetze": "ersatzNummerGilt(nr, folge)",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(adn!, nr, folge)",
+    "ersetze": "ersatzNummerGilt(adn!, folge)",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "ersatzNummerGilt(adn!, nr, folge)",
+    "ersetze": "ersatzNummerGilt(adn!, nr)",
+    "zeile": 151
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:202 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "s.folge ? adnNummer(eigene?.adn, s.folge) : undefined",
+    "ersetze": "s.folge ? undefined : adnNummer(eigene?.adn, s.folge)",
+    "zeile": 202
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:202 Argumente getauscht adnNummer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, s.folge)",
+    "ersetze": "adnNummer(s.folge, eigene?.adn)",
+    "zeile": 202
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:202 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, s.folge)",
+    "ersetze": "adnNummer(s.folge)",
+    "zeile": 202
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:202 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "adnNummer(eigene?.adn, s.folge)",
+    "ersetze": "adnNummer(eigene?.adn)",
+    "zeile": 202
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined",
+    "ersetze": "vorspannOhne ? undefined : (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne))",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Argumente getauscht nummerFuer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummern, vorspannOhne)",
+    "ersetze": "nummerFuer(vorspannOhne, nummern)",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummern, vorspannOhne)",
+    "ersetze": "nummerFuer(vorspannOhne)",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerFuer(nummern, vorspannOhne)",
+    "ersetze": "nummerFuer(nummern)",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Argumente getauscht nummerAusMutter",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
+    "ersetze": "nummerAusMutter(vorspannOhne, wiki[String(s.nummernAus)])",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerAusMutter (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
+    "ersetze": "nummerAusMutter(vorspannOhne)",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerAusMutter (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
+    "ersetze": "nummerAusMutter(wiki[String(s.nummernAus)])",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "String(s.nummernAus)",
+    "ersetze": "String()",
+    "zeile": 203
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-adn-folgenliste.ts",
+   "npx tsx pipeline/check-maengel-tv-folge.ts"
+  ]
+ }
+]

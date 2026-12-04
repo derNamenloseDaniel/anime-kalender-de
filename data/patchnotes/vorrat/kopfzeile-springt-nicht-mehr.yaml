@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: Kopfzeile springt beim Laden nicht mehr
-untertitel: „Im Angebot seit“ steht bei 13 Titeln sofort da
-wartetAuf: "Bestandsbau nach PR zu fix/p-kern-angebot-seit. Probe: Kerntitel in public/data/titles-core.json mit anderem angebotSeit als in titles.json = 0 (vorher 13 von 739, z. B. 30 und 338; Stand zug 03.12.2026). Ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-03'

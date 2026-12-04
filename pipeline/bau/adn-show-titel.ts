@@ -75,13 +75,13 @@ export function nameTraegt(show: AdnShow, t: Title): boolean {
  * Setzt `titleId` (Titel im Datensatz) an die Serien des Katalogs; nur im Bau, nie in der Datei. Der Weg ist die aniSearch-Kennung der Serie
  * (`anisearchId`, `fetch-adn.ts`). Trägt der Titel den Namen nicht (`nameTraegt`), wird die Zuordnung verworfen.
  */
-export function loeseAdnTitelIds(shows: AdnShow[], titles: Map<number, Title>): void {
+export function loeseAdnTitelIds(shows: AdnShow[], titles: Map<number, Title>, melde: (zeile: string) => void = log): void {
   const jeAnisearch = titelJeAnisearch(titles)
   for (const show of shows) {
     const t = show.anisearchId ? besterTitel(show, jeAnisearch.get(show.anisearchId) ?? []) : undefined
     show.titleId = t?.id
     if (!t || nameTraegt(show, t)) continue
-    log(`ADN-Katalog ${show.showId} („${show.title}“) gehört nicht zu ${t.titleRomaji} (Titel ${t.id}) — Zuordnung verworfen`)
+    melde(`ADN-Katalog ${show.showId} („${show.title}“) gehört nicht zu ${t.titleRomaji} (Titel ${t.id}) — Zuordnung verworfen`)
     show.titleId = undefined
   }
 }

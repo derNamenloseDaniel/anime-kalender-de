@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FranchiseMember, Franchises, Title } from '@shared/types.ts'
 import { anzeigeName, nachJahrUndId } from '@shared/titles.ts'
-import { loadFranchises, type Dataset } from '../../lib/data.ts'
+import { loadFranchisesNachTiteln, type Dataset } from '../../lib/data.ts'
 import { istAusgeblendet } from '../../lib/ecchi.ts'
 
 /**
@@ -17,7 +17,7 @@ export function useReihe(title: Title | undefined): FranchiseMember[] {
   const [franchises, setFranchises] = useState<Franchises>({})
   useEffect(() => {
     let alive = true
-    loadFranchises().then((f) => {
+    loadFranchisesNachTiteln().then((f) => {
       if (alive) setFranchises(f)
     })
     return () => {

@@ -22,6 +22,8 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
+import { FREIGABE, leseDateien } from './werkzeug-ohne-test-wache.mjs'
 import { leseZugAktiv, schalterDatei, ZUG } from './zug-aktiv.mjs'
 
 const PRUEFLISTEN = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
@@ -190,7 +192,8 @@ function main() {
   const leerraum = leerraumRot(git('diff', '-U0', '--no-renames', `${basisRef}...HEAD`), text)
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
-  const rot = [...urteil.rot, ...listenRot(lies), ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
+  const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)

@@ -673,6 +673,7 @@ pipeline/check-rohfolgen-ablauf.ts
 pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
+pipeline/check-rohfolgen-titelwahl.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-saison-deutsch.ts
 pipeline/check-saison-karte-chip.ts
@@ -857,6 +858,7 @@ pipeline/check-verlauf-eintrag.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts
+pipeline/check-verpasst-ankuendigung.ts
 pipeline/check-verpasst-beobachtet.ts
 pipeline/check-verpasst-katalog.ts
 pipeline/check-verpasst-verdrahtung.ts

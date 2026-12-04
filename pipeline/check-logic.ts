@@ -5185,7 +5185,7 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     'eine gesichtete Reihe läuft eine Woche nach der letzten Sichtung noch',
     tv[0] !== undefined && titleStatus([tv[0]], '2026-09-24') === 'airing' && titleStatus([tv[0]], '2026-09-25') !== 'airing',
   )
-  /* Wikipedia-Nummern (19.09.2026): gezählt ab der ersten Folge der Seite, nur bei vollständiger Zuordnung. */
+  /* Wikipedia-Nummern (19.09.2026): gezählt ab der ersten Folge der Seite, je Sendung, die die Liste findet (Teilzuordnung 04.12.2026). */
   const wikiText = [1235, 1236, 1237]
     .map((nr, i) => `{{Episodenlisteneintrag2\n| NR_ST = ${i + 1}\n| NR_GES = ${nr}\n| DT = [[Entei|Enteis]] ''wilder'' Kampfschrei!<ref>x</ref>\n| EAD = ${i + 4}. Sep. 2024\n}}`.replace('Enteis', i === 0 ? 'Enteis' : `Titel ${i}`))
     .join('\n')
@@ -5229,7 +5229,11 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     luecke && expandEvents(luecke).map((e) => `${e.episode}@${e.date}`),
   )
   const halb = releasesAusTvProgramm([s('2026-09-15T16:05:00+02:00', 'Titel 2 wilder Kampfschrei!'), s('2026-09-16T16:05:00+02:00', 'Unbekannt')], titles, [], wiki)
-  pruefe('Wikipedia: fehlt ein Titel in der Liste, wird für die ganze Reihe gezählt', halb[0]?.schedule.firstEpisodeNumber === undefined && halb[0]?.schedule.episodeCount === 2, halb[0]?.schedule)
+  pruefe(
+    'Wikipedia: fehlt ein Titel in der Liste, bleibt er ohne Nummer; die Treffer behalten ihre Folge (nichts erschlossen, 04.12.2026)',
+    JSON.stringify(halb[0]?.schedule.observed) === '{"3":"2026-09-15"}' && halb[0]?.folgenBelegt === true && /1 davon ohne Treffer/.test(halb[0]?.herkunft ?? ''),
+    halb[0],
+  )
   /* RTL+-Folgen (19.09.2026): Sitemap ohne Einbettungen, Zuordnung über den Titel, Zählung über Staffeln. */
   const url = (pfad: string, titel: string, datum: string) =>
     `<url><loc>https://plus.rtl.de/beyblade-x-p_9519/video/${pfad}</loc><video:video><video:title>${titel}</video:title><video:publication_date>${datum}T00:00:00.000Z</video:publication_date></video:video></url>`
@@ -5246,13 +5250,19 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     durchzaehlen(rv).find((f) => f.staffel === 3)?.nr === 115,
     durchzaehlen(rv),
   )
+  const ohneListe = releasesAusTvProgramm([s('2026-09-15T16:05:00+02:00', 'Titel 2 wilder Kampfschrei!'), s('2026-09-16T16:05:00+02:00', 'Unbekannt')], titles, [])
   pruefe(
     'eine TV-Sichtung mit Folgenliste zeigt ihre Nummern, eine ohne nicht',
-    mitNr[0] !== undefined && halb[0] !== undefined && expandEvents(mitNr[0]).every((e) => !e.sichtung) && expandEvents(halb[0]).every((e) => e.sichtung),
+    mitNr[0] !== undefined && ohneListe[0] !== undefined && expandEvents(mitNr[0]).every((e) => !e.sichtung) && expandEvents(ohneListe[0]).every((e) => e.sichtung),
   )
   pruefe(
     'Teilen-Seite: eine Sichtungs-Nummer wird nicht als Folge genannt (/t/12/ sagte Folge 21 für One Piece, 08.10.2026)',
-    halb[0] !== undefined && expandEvents(halb[0]).every((e) => !anzeigeFolge(e)) && expandEvents(mitNr[0]!).some((e) => anzeigeFolge(e)),
+    ohneListe[0] !== undefined && expandEvents(ohneListe[0]).every((e) => !anzeigeFolge(e)) && expandEvents(mitNr[0]!).some((e) => anzeigeFolge(e)),
+  )
+  pruefe(
+    'Teilzuordnung: die Folge des Treffers ist belegt (keine Sichtung), die Sendung ohne Treffer bleibt ohne Folge im Termin (04.12.2026)',
+    halb[0] !== undefined && expandEvents(halb[0]).map((e) => `${e.episode}:${e.sichtung ? 's' : 'b'}`).join() === '3:b',
+    halb[0] && expandEvents(halb[0]).map((e) => `${e.episode}:${e.sichtung}`),
   )
   /* RTL+-Wochentermin (19.09.2026): nur gemessener Wochentakt, nur laufend, nur mit belegter Synchro. */
   {

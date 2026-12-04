@@ -31,12 +31,61 @@ export function tageAusPlan(r: Release): Record<number, string> {
  */
 export const JOYN_FRIST_TAGE = 29
 
+const SENDER = new Set(['prosieben maxx'])
+
+const plusTage = (tag: string, n: number) => new Date(Date.parse(tag + 'T12:00:00Z') + n * 86_400_000).toISOString().slice(0, 10)
+const plusMinuten = (ab: string, n: number) => new Date(Date.parse(ab + ':00Z') + n * 60_000).toISOString().slice(0, 16)
+
+/** Folge → Sendebeginn („YYYY-MM-DDTHH:MM“); Erstsichtungen vor 05:00 zählen nicht als Start. */
+function startJeFolge(r: Release, beobachtet: Record<number, string>): Map<number, string> {
+  const start = new Map<number, string>()
+  for (const [nr, tag] of Object.entries(beobachtet)) {
+    const z = r.schedule.zeiten?.[Number(nr)] ?? r.schedule.time
+    if (!z || Number(z.slice(0, 2)) < 5) continue
+    start.set(Number(nr), `${tag}T${z}`)
+  }
+  return start
+}
+
+/** Die Fenster der gesichteten Folgen: Beginn mit dem Sendeende, Ende mit dem Sendeende der Folge +20, spätestens am Tag 29. */
+export function fensterDerSichtungen(start: Map<number, string>): FolgenFenster[] {
+  const fenster: FolgenFenster[] = []
+  const letzte = Math.max(...start.keys())
+  for (const [nr, ab] of [...start].sort((a, b) => a[0] - b[0])) {
+    const frist = `${plusTage(ab.slice(0, 10), JOYN_FRIST_TAGE)}T23:59`
+    /* Nachfolger +20 gesendet: Ende mit dessen Sendeende (gemessen: je 25 Minuten nach Beginn). */
+    const nachfolger = start.get(nr + 20)
+    const ende = nachfolger && plusMinuten(nachfolger, 25) < frist ? plusMinuten(nachfolger, 25) : frist
+    /*
+      **Lücke in der Reihe** (04.12.2026, Teilzuordnung): Fehlt Folge +20, wir sahen aber eine noch spätere, lief +20 zwischendurch
+      (unzugeordnet oder nachts) — das Ende ist dann nur die obere Grenze (Tag 29) und das Fenster „geschätzt“ (kein Ablaufhinweis, „≈“).
+    */
+    const luecke = !nachfolger && letzte > nr + 20
+    /*
+      Abrufbar ab dem **Sendeende**, nicht dem Sendebeginn: Joyns `airdate` ist der TV-Termin.
+      Gemessen 22.09.2026 (Daniel): 128 lief 17:05–17:30, fehlte um 17:25 und 17:28, war um 17:31 da.
+    */
+    fenster.push({ nr, ab: plusMinuten(ab, 25), ende, ...(luecke ? { geschaetzt: true as const } : {}) })
+  }
+  return fenster
+}
+
+/**
+ * Fenster mehrerer Termine desselben Joyn-Wegs vereinen (ein Titel kann beim selben Sender mehrere Termine haben, One Piece 04.12.2026):
+ * je Folge zählt ein sicheres vor einem geschätzten, sonst das frühere `ab`. Der spätere Termin überschreibt den früheren nicht.
+ */
+export function vereineFenster(bisher: FolgenFenster[] | undefined, neu: FolgenFenster[]): FolgenFenster[] {
+  const jeNr = new Map((bisher ?? []).map((f) => [f.nr, f]))
+  for (const f of neu) {
+    const alt = jeNr.get(f.nr)
+    const besser = !alt || (!!alt.geschaetzt && !f.geschaetzt) || (!!alt.geschaetzt === !!f.geschaetzt && f.ab < alt.ab)
+    if (besser) jeNr.set(f.nr, f)
+  }
+  return [...jeNr.values()].sort((a, b) => a.nr - b.nr)
+}
+
 export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void {
-  const SENDER = new Set(['prosieben maxx'])
   const titelNachId = new Map(allTitles.map((t) => [t.id, t]))
-  const plusTage = (tag: string, n: number) => new Date(Date.parse(tag + 'T12:00:00Z') + n * 86_400_000).toISOString().slice(0, 10)
-  const plusMinuten = (ab: string, n: number) =>
-    new Date(Date.parse(ab + ':00Z') + n * 60_000).toISOString().slice(0, 16)
   let joynFenster = 0
   for (const r of releases) {
     if (r.platform !== 'tv' || !r.folgenBelegt || !SENDER.has((r.sender ?? '').toLowerCase())) continue
@@ -44,25 +93,8 @@ export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void 
     const joyn = (t?.streams ?? []).find((s) => s.platform === 'joyn')
     const beobachtet = tageAusPlan(r)
     if (!joyn || !Object.keys(beobachtet).length) continue
-    const zeit = (nr: number) => r.schedule.zeiten?.[nr] ?? r.schedule.time
-    const start = new Map<number, string>()
-    for (const [nr, tag] of Object.entries(beobachtet)) {
-      const z = zeit(Number(nr))
-      if (!z || Number(z.slice(0, 2)) < 5) continue
-      start.set(Number(nr), `${tag}T${z}`)
-    }
-    const fenster: FolgenFenster[] = []
-    for (const [nr, ab] of [...start].sort((a, b) => a[0] - b[0])) {
-      const frist = `${plusTage(ab.slice(0, 10), JOYN_FRIST_TAGE)}T23:59`
-      /* Nachfolger +20 gesendet: Ende mit dessen Sendeende (gemessen: je 25 Minuten nach Beginn). */
-      const nachfolger = start.get(nr + 20)
-      const ende = nachfolger && plusMinuten(nachfolger, 25) < frist ? plusMinuten(nachfolger, 25) : frist
-      /*
-        Abrufbar ab dem **Sendeende**, nicht dem Sendebeginn: Joyns `airdate` ist der TV-Termin.
-        Gemessen 22.09.2026 (Daniel): 128 lief 17:05–17:30, fehlte um 17:25 und 17:28, war um 17:31 da.
-      */
-      fenster.push({ nr, ab: plusMinuten(ab, 25), ende })
-    }
+    const start = startJeFolge(r, beobachtet)
+    const fenster = fensterDerSichtungen(start)
     /*
       **Die 19 Folgen vor der ersten sicheren Sichtung** (Daniel, 22.09.2026: „die Folgen in der pill
       sind falsch" — „≈ Fg. 126–129", bei Joyn standen 110–129). Joyn hält die letzten 20 Folgen
@@ -85,8 +117,8 @@ export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void 
       fenster.sort((a, b) => a.nr - b.nr)
     }
     if (!fenster.length) continue
-    joyn.fenster = fenster
-    joynFenster++
+    if (!joyn.fenster) joynFenster++
+    joyn.fenster = vereineFenster(joyn.fenster, fenster)
   }
   if (joynFenster) log(`${joynFenster} Joyn-Weg(e) mit Abruffenstern aus dem ProSieben-MAXX-Programm`)
 }

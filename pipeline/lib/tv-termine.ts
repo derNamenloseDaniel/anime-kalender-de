@@ -380,6 +380,8 @@ function erstJeFolgenKern(wikiListe: WikiListen[string] | undefined): Map<string
 interface Nummerierung {
   title: Title
   mitWiki: boolean
+  /** Sendungen, die die Liste keiner Folge zuordnet (nur bei `mitWiki`): ohne Nummer, nicht in `observed`. */
+  ohneNummer: number
   sichtungen: TvSendung[]
   observed: Record<number, string>
   zeitJeFolge: Record<number, string>
@@ -388,13 +390,14 @@ interface Nummerierung {
   n: number
 }
 
-/** Nummern aus der Episodenliste — nur wenn jede Sichtung darin steht; sonst zählt jeder neue Folgentitel. */
+/** Nummern aus der Episodenliste — für jede Sendung, die darin steht; steht keine darin, zählt jeder neue Folgentitel. Eine Sendung ohne Treffer bekommt nie eine erschlossene Nummer. */
 function nummeriereGruppe(
   liste: TvSendung[],
   titles: Map<number, Title>,
   belegt: Map<string, string>,
   gruppen: Map<string, unknown>,
   wikiListe: WikiListen[string] | undefined,
+  nurVollstaendig: boolean,
 ): Nummerierung {
   const erste = liste[0]!
   let title = titles.get(erste.titleId)!
@@ -402,10 +405,14 @@ function nummeriereGruppe(
   const zugeordnet = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
   const erstJeKern = erstJeFolgenKern(wikiListe)
   const ersteDeutsch: Record<number, string> = {}
-  let mitWiki = zugeordnet.every((x) => x !== undefined)
+  const vergeben = zugeordnet.filter((x): x is number => x !== undefined)
+  /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
+  const volle = vergeben.length === zugeordnet.length
+  /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
+  let mitWiki = vergeben.length > 0 && (volle || (!nurVollstaendig && vergeben.length * 2 >= zugeordnet.length))
   let versatz = 0
-  if (mitWiki && title.episodes && Math.max(...(zugeordnet as number[])) > title.episodes) {
-    const platz = spaetereStaffel(title, Math.min(...(zugeordnet as number[])), Math.max(...(zugeordnet as number[])), titles)
+  if (mitWiki && title.episodes && Math.max(...vergeben) > title.episodes) {
+    const platz = spaetereStaffel(title, Math.min(...vergeben), Math.max(...vergeben), titles)
     if (platz && zielFrei(`${platz.title.id}|${erste.sender.toLowerCase()}`, belegt, gruppen)) {
       title = platz.title
       versatz = platz.versatz
@@ -419,6 +426,7 @@ function nummeriereGruppe(
   let ab = 1
   if (mitWiki) {
     liste.forEach((s, i) => {
+      if (zugeordnet[i] === undefined) return
       const nr = zugeordnet[i]! - versatz
       if (observed[nr]) return
       observed[nr] = berlinTag(s.start)
@@ -432,7 +440,8 @@ function nummeriereGruppe(
   } else {
     n = zaehleOhneListe(sichtungen, observed, zeitJeFolge)
   }
-  return { title, mitWiki, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
+  const ohneNummer = mitWiki ? zugeordnet.length - vergeben.length : 0
+  return { title, mitWiki, ohneNummer, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
 }
 
 /** Herkunftstext und Quellen: tv.de für die Sender aus `TVDE_SENDER`, sonst das RTL+-Programm; mit Liste kommt ihre Seite hinzu. */
@@ -440,10 +449,12 @@ function herkunftUndQuellen(
   liste: TvSendung[],
   mitWiki: boolean,
   wikiListe: WikiListen[string] | undefined,
+  ohneNummer = 0,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
-  const nr = !mitWiki ? '' : ` Folgennummern aus ${wikiListe!.url ? wikiListe!.seite : 'der Episodenliste der Wikipedia'}.`
+  const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
+  const nr = !mitWiki ? '' : ` Folgennummern aus ${wikiListe!.url ? wikiListe!.seite : 'der Episodenliste der Wikipedia'}.${teil}`
   const wikiQuelle = !mitWiki ? [] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
   return tvde
     ? {
@@ -486,7 +497,7 @@ function tvReleaseAusGruppe(
     ...(mitWiki ? { folgenBelegt: true } : {}),
     ...(mitWiki && Object.keys(ersteDeutsch).length ? { ersteDeutsch } : {}),
     year: Number(erste.start.slice(0, 4)),
-    ...herkunftUndQuellen(liste, mitWiki, wikiListe),
+    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer),
     automatisch: true,
   }
 }
@@ -496,6 +507,7 @@ export function releasesAusTvProgramm(
   titles: Map<number, Title>,
   vorhanden: Release[],
   wiki: WikiListen = {},
+  nurVollstaendig = false,
 ): Release[] {
   sendungen = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
@@ -504,7 +516,7 @@ export function releasesAusTvProgramm(
   for (const liste of gruppen.values()) {
     liste.sort((a, b) => a.start.localeCompare(b.start))
     const wikiListe = wiki[String(liste[0]!.titleId)]
-    aus.push(tvReleaseAusGruppe(liste, nummeriereGruppe(liste, titles, belegt, gruppen, wikiListe), wikiListe))
+    aus.push(tvReleaseAusGruppe(liste, nummeriereGruppe(liste, titles, belegt, gruppen, wikiListe, nurVollstaendig), wikiListe))
   }
   return einzigeJeSlug(aus)
 }

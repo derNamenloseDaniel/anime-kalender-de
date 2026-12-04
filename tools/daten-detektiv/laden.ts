@@ -57,6 +57,8 @@ export interface Bestand {
   handbelegteIds: Set<number>
   /** AniList-Kennungen mit Handurteil „keine Synchro" samt Quelle (`data/ohne-synchro-von-hand.yaml`). */
   handKeine: Set<number>
+  /** AniList-Kennungen aus `data/synchro-von-hand.yaml` (Synchro von Hand belegt, mindestens zwei Quellen wie im Bau, `loadSynchroVonHand`). */
+  synchroVonHand: Set<number>
   /** Gemessene Urteile `titleId|platform` → Menge der Urteile („deutsch", „kein deutsch", …). */
   urteile: Map<string, Set<string>>
   /** aniSearch-Rohdaten je Titel-Kennung — nur `descriptionDe`, die Datei ist 24 MB. */
@@ -82,6 +84,16 @@ function handKeine(): Set<number> {
   const pfad = resolve(WURZEL, 'data/ohne-synchro-von-hand.yaml')
   const liste = (existsSync(pfad) ? yaml(readFileSync(pfad, 'utf8')) : []) as Array<{ anilistId?: number; sources?: string[] }> | null
   return new Set((liste ?? []).filter((e) => e.anilistId && e.sources?.length).map((e) => e.anilistId!))
+}
+
+/** Wie der Bau (`loadSynchroVonHand`): ein Eintrag zählt nur mit Kennung und mindestens zwei Quellen. */
+export function synchroVonHandIds(liste: Array<{ anilistId?: number; sources?: string[] }> | null): Set<number> {
+  return new Set((liste ?? []).filter((e) => e?.anilistId && (e.sources?.length ?? 0) >= 2).map((e) => e.anilistId!))
+}
+
+function synchroVonHand(): Set<number> {
+  const pfad = resolve(WURZEL, 'data/synchro-von-hand.yaml')
+  return synchroVonHandIds(existsSync(pfad) ? (yaml(readFileSync(pfad, 'utf8')) as Array<{ anilistId?: number; sources?: string[] }> | null) : [])
 }
 
 function urteile(): Map<string, Set<string>> {
@@ -134,6 +146,7 @@ export function ladeBestand(heute = todayIso()): Bestand {
     dubConfirmed: handbelege(),
     handbelegteIds: handbelegteIds(),
     handKeine: handKeine(),
+    synchroVonHand: synchroVonHand(),
     urteile: urteile(),
     anisearchBeschreibung: anisearchBeschreibungen(),
   }

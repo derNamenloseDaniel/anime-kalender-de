@@ -3,12 +3,12 @@
  * die rot wird, wenn der Fix verloren geht. Die harten Bau-Regeln stehen in `pipeline/check-invarianten.ts`.
  */
 import type { Title } from '../shared/types.ts'
-import { loadCurated } from './lib/curated.ts'
+import { loadCurated, loadSynchroVonHand } from './lib/curated.ts'
 import { zeitplanAusVorschlag } from './lib/meldungen.ts'
 import { folgenzahlUeberWerk } from './lib/pruefung.ts'
 import { releasesAusTvProgramm } from './lib/tv-termine.ts'
 import { durchAnilistBekannt } from './fetch-anisearch-eintraege.ts'
-import type { Bestand } from '../tools/daten-detektiv/laden.ts'
+import { ladeBestand, synchroVonHandIds, type Bestand } from '../tools/daten-detektiv/laden.ts'
 import { ohneJedenBeleg } from '../tools/daten-detektiv/regeln-titel.ts'
 import { premiereGegenErstausgabe, toteWege } from '../tools/daten-detektiv/regeln-quellen.ts'
 
@@ -68,12 +68,30 @@ console.log('\nBehobene Funde des Daten-Detektivs:')
     releases: [],
     anisearchDubs: { '1': 'd', '2': 'c', '3': 'p' },
     anisearchDubIds: { '99': 'd' },
+    synchroVonHand: new Set<number>(),
   } as unknown as Bestand
   const ohneBeleg = ohneJedenBeleg(bestand24).treffer.map((t) => t.schluessel)
   // DD-16: der Artikel verlinkt die Amazon-Ausgabe, also steht sie als Kaufweg da und nicht eine Suche
   const produktseite = ['auto-153288-disc', 'jujutsu-kaisen-hidden-inventory-premature-death-blu-ray'].filter((s) => !/amazon\.de\/dp\/B0[A-Z0-9]{8}$/.test(eintrag(s)?.buyUrl ?? ''))
   pruefe('DD-16: Kaiju No. 8 Staffel 1 und der Jujutsu-Film führen die Amazon-Produktseite', produktseite.length === 0, produktseite)
   pruefe('DD-24: d und c bei aniSearch zählen als Beleg, auch über die aniSearch-Kennung', ohneBeleg.join() === '3,4', ohneBeleg)
+
+  // DD-24: Handbeleg in data/synchro-von-hand.yaml (zwei Titel) ist ein Beleg; ein Eintrag mit nur einer Quelle zählt wie im Bau nicht
+  const handListe = [{ anilistId: 11, sources: ['a', 'b'] }, { anilistId: 12, sources: ['a', 'b', 'c'] }, { anilistId: 13, sources: ['a'] }, { title: 'ohne Kennung', sources: ['a', 'b'] }, { anilistId: 15 }]
+  pruefe('DD-24: synchroVonHandIds nimmt nur Einträge mit Kennung und mindestens zwei Quellen', [...synchroVonHandIds(handListe)].join() === '11,12', [...synchroVonHandIds(handListe)])
+  const bestandHand = {
+    titles: [nackt(11), nackt(12), nackt(13), nackt(14), nackt(15)],
+    releases: [],
+    anisearchDubs: {},
+    anisearchDubIds: {},
+    synchroVonHand: synchroVonHandIds(handListe),
+  } as unknown as Bestand
+  const ohneHand = ohneJedenBeleg(bestandHand).treffer.map((t) => t.schluessel)
+  pruefe('DD-24: Titel mit Handbeleg in synchro-von-hand.yaml bleiben still, die ohne (auch mit nur einer Quelle) werden gemeldet', ohneHand.join() === '13,14,15', ohneHand)
+  // Verdrahtung: der echte Lader füllt Bestand.synchroVonHand mit allen Kennungen, die der Bau (`loadSynchroVonHand`) liest
+  const imBau = loadSynchroVonHand().map((e) => e.anilistId)
+  const geladen = ladeBestand().synchroVonHand
+  pruefe('DD-24: ladeBestand liest synchro-von-hand.yaml wie der Bau', imBau.length > 0 && geladen.size === new Set(imBau).size && imBau.every((id) => geladen.has(id)), [imBau.length, geladen.size])
 }
 
 console.log('\nDD-03 zählt nur gewertete 404:')

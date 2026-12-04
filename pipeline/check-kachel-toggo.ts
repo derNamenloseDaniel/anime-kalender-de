@@ -6,7 +6,8 @@
 import type { Title, WatchLink } from '../shared/types.ts'
 import type { WochenDatei } from '../shared/wochen-datei.ts'
 import { kostenloseFolgen } from '../shared/kostenlos.ts'
-import { offeneFenster } from '../shared/toggo-fenster.ts'
+import { offeneFenster, pruefZeiten } from '../shared/toggo-fenster.ts'
+import { toggoAbgleich } from '../shared/kachel-toggo.ts'
 import { baueKachelDatei, pruefeKachelDatei } from '../shared/wochen-kacheln.ts'
 
 let verletzt = 0
@@ -91,6 +92,48 @@ const ohneFenster = { ...kachel, titles: [{ ...kachel.titles[0]!, watchLinks: [{
 pruefe('verlorene Fenster werden gemeldet', meldet(ohneFenster, 'verliert die Toggo-Fenster'))
 pruefe('Fenster ohne Blöcke in der Wochen-Datei werden gemeldet', pruefeKachelDatei(mitFenster([]), { ...woche, titles: [mitWeg(6, [])].map((t) => ({ ...t, watchLinks: [{ ...t.watchLinks![0]!, toggo: undefined } as WatchLink] })) }, JETZT).some((f) => f.includes('ohne Blöcke')))
 pruefe('anderer Wert im Weg wird weiter gemeldet', meldet({ ...kachel, titles: [{ ...kachel.titles[0]!, watchLinks: [{ ...kachel.titles[0]!.watchLinks![0]!, url: 'https://x' }] }] }, 'weicht von der Wochen-Datei ab'))
+
+/* pruefZeiten: Zeitpunkte, an denen „offen“ kippen kann; Soll-Werte stehen als Literale hier (Zeiten sind Berliner Ortszeit-Texte, kein Zeitzonenumrechnen). */
+const zf = (ab: string, ende: string): [string, string] => [ab, ende]
+pruefe('pruefZeiten: leere Listen geben nur jetzt', JSON.stringify(pruefZeiten([], [], JETZT)) === '["2026-11-07T10:00"]', pruefZeiten([], [], JETZT))
+const pz = pruefZeiten([block(1, '2026-11-07T09:59', '2026-11-07T10:00'), block(2, '2026-11-07T10:01', '2026-11-12T00:00')], [zf('2026-11-07T10:01', '2026-11-12T00:00'), zf('2026-11-20T00:00', '2026-11-21T00:00')], JETZT)
+pruefe('pruefZeiten: eine Minute davor fällt weg, genau jetzt und eine Minute danach bleiben, ohne Doppelte, sortiert', JSON.stringify(pz) === '["2026-11-07T10:00","2026-11-07T10:01","2026-11-12T00:00","2026-11-20T00:00","2026-11-21T00:00"]', pz)
+const gemischtZ = pruefZeiten([block(1, '2026-11-12T00:00', '2026-11-14T00:00'), block(2, '2026-11-09T00:00', '2026-11-10T00:00')], [zf('2026-11-11T00:00', '2026-11-15T00:00'), zf('2026-11-08T00:00', '2026-11-08T12:00')], JETZT)
+pruefe('pruefZeiten: Blöcke und Fenster gemischt, zwei je Rolle, aufsteigend', JSON.stringify(gemischtZ) === '["2026-11-07T10:00","2026-11-08T00:00","2026-11-08T12:00","2026-11-09T00:00","2026-11-10T00:00","2026-11-11T00:00","2026-11-12T00:00","2026-11-14T00:00","2026-11-15T00:00"]', gemischtZ)
+const nurBloecke = pruefZeiten([block(1, '2026-11-08T00:00', '2026-11-09T00:00'), block(2, '2026-11-10T00:00', '2026-11-11T00:00')], [], JETZT)
+pruefe('pruefZeiten: nur Blöcke zählen Beginn und Ende beider Blöcke', JSON.stringify(nurBloecke) === '["2026-11-07T10:00","2026-11-08T00:00","2026-11-09T00:00","2026-11-10T00:00","2026-11-11T00:00"]', nurBloecke)
+const nurFenster = pruefZeiten([], [zf('2026-11-08T00:00', '2026-11-09T00:00'), zf('2026-11-10T00:00', '2026-11-11T00:00')], JETZT)
+pruefe('pruefZeiten: nur Fenster zählen Beginn und Ende beider Fenster', JSON.stringify(nurFenster) === '["2026-11-07T10:00","2026-11-08T00:00","2026-11-09T00:00","2026-11-10T00:00","2026-11-11T00:00"]', nurFenster)
+const ueberlapp = pruefZeiten([block(1, '2026-11-08T00:00', '2026-11-10T00:00'), block(2, '2026-11-09T00:00', '2026-11-11T00:00')], [zf('2026-11-08T00:00', '2026-11-11T00:00')], JETZT)
+pruefe('pruefZeiten: überlappende Blöcke behalten jede Grenze, gleiche Zeiten nur einmal', JSON.stringify(ueberlapp) === '["2026-11-07T10:00","2026-11-08T00:00","2026-11-09T00:00","2026-11-10T00:00","2026-11-11T00:00"]', ueberlapp)
+const tageswechsel = pruefZeiten([block(1, '2026-11-07T23:59', '2026-11-08T00:00')], [zf('2026-11-08T00:01', '2026-11-08T01:00')], '2026-11-07T23:59')
+pruefe('pruefZeiten: Tageswechsel 23:59 → 00:00 → 00:01, jetzt auf der Grenze bleibt', JSON.stringify(tageswechsel) === '["2026-11-07T23:59","2026-11-08T00:00","2026-11-08T00:01","2026-11-08T01:00"]', tageswechsel)
+
+/* toggoAbgleich: Meldetext nennt die erste Zeit, an der Fenster und Blöcke verschieden sagen. */
+const weg = (felder: object): WatchLink => ({ name: 'TOGGO', kind: 'stream', zugang: 'kostenlos', url: 'https://t', ...felder }) as unknown as WatchLink
+const titelMit = (id: number, wege: WatchLink[]): Title => ({ id, slug: `t${id}`, watchLinks: wege }) as unknown as Title
+const bloeckeA = [block(1, '2026-11-08T00:00', '2026-11-09T00:00'), block(2, '2026-11-12T00:00', '2026-11-14T00:00')]
+const bloeckeB = [block(1, '2026-11-10T00:00', '2026-11-11T00:00'), block(2, '2026-11-15T00:00', '2026-11-16T00:00')]
+function abgleich(fensterA: unknown, fensterB: unknown, jetzt: string = JETZT): string[] {
+  const fehler: string[] = []
+  toggoAbgleich(titelMit(9, [weg({ toggoOffen: fensterA }), weg({ toggoOffen: fensterB })]), titelMit(9, [weg({ toggo: bloeckeA }), weg({ toggo: bloeckeB })]), jetzt, fehler)
+  return fehler
+}
+const richtigA = [zf('2026-11-08T00:00', '2026-11-09T00:00'), zf('2026-11-12T00:00', '2026-11-14T00:00')]
+const richtigB = [zf('2026-11-10T00:00', '2026-11-11T00:00'), zf('2026-11-15T00:00', '2026-11-16T00:00')]
+const meldung = (z: string): string => `Kachel-Datei: Titel 9 sagt Toggo zu ${z} anders als die Wochen-Datei`
+const gleichA = JSON.stringify(abgleich(richtigA, richtigB))
+pruefe('toggoAbgleich: richtige Fenster beider Wege, keine Meldung', gleichA === '[]', gleichA)
+pruefe('toggoAbgleich: Ende eine Minute zu spät, Meldung zur Blockgrenze', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-09T00:01'), richtigA[1]!], richtigB)) === JSON.stringify([meldung('2026-11-09T00:00')]))
+pruefe('toggoAbgleich: Ende eine Minute zu früh, Meldung eine Minute davor', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-08T23:59'), richtigA[1]!], richtigB)) === JSON.stringify([meldung('2026-11-08T23:59')]))
+pruefe('toggoAbgleich: Beginn eine Minute zu spät, Meldung zur Blockgrenze', JSON.stringify(abgleich(richtigA, [zf('2026-11-10T00:01', '2026-11-11T00:00'), richtigB[1]!])) === JSON.stringify([meldung('2026-11-10T00:00')]))
+pruefe('toggoAbgleich: Beginn eine Minute zu früh, Meldung eine Minute davor', JSON.stringify(abgleich(richtigA, [richtigB[0]!, zf('2026-11-14T23:59', '2026-11-16T00:00')])) === JSON.stringify([meldung('2026-11-14T23:59')]))
+pruefe('toggoAbgleich: beide Wege falsch, je eine Meldung, erste Zeit je Weg', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-09T00:01'), richtigA[1]!], [richtigB[0]!, zf('2026-11-15T00:00', '2026-11-16T00:01')])) === JSON.stringify([meldung('2026-11-09T00:00'), meldung('2026-11-16T00:00')]))
+pruefe('toggoAbgleich: zwei Abweichungen, gemeldet wird die früheste Zeit', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-09T00:00'), zf('2026-11-11T00:00', '2026-11-15T00:00')], richtigB)) === JSON.stringify([meldung('2026-11-11T00:00')]))
+pruefe('toggoAbgleich: Abweichung genau zu jetzt wird gemeldet', JSON.stringify(abgleich([zf('2026-11-07T09:00', '2026-11-09T00:00'), richtigA[1]!], richtigB)) === JSON.stringify([meldung('2026-11-07T10:00')]))
+const frueherBeginn = [zf('2026-11-07T09:00', '2026-11-09T00:00'), richtigA[1]!]
+pruefe('toggoAbgleich: Abweichung (Beginn 07T09:00 statt 08T00:00) liegt vor jetzt und wird nicht gemeldet', abgleich(frueherBeginn, richtigB, '2026-11-08T00:01').length === 0)
+pruefe('toggoAbgleich: Gegenfall, dieselbe Abweichung liegt bei früherem jetzt nach jetzt und wird gemeldet', JSON.stringify(abgleich(frueherBeginn, richtigB, '2026-11-07T08:00')) === JSON.stringify([meldung('2026-11-07T09:00')]))
 
 console.log(verletzt ? `\n${verletzt} von ${faelle} Zusicherungen zu den Toggo-Fenstern verletzt.` : `\nToggo-Fenster der Kachel: ${faelle} Zusicherungen halten.`)
 process.exit(verletzt ? 1 : 0)

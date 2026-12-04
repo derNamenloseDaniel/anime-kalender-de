@@ -8,7 +8,7 @@ import { zeitplanAusVorschlag } from './lib/meldungen.ts'
 import { folgenzahlUeberWerk } from './lib/pruefung.ts'
 import { releasesAusTvProgramm } from './lib/tv-termine.ts'
 import { durchAnilistBekannt } from './fetch-anisearch-eintraege.ts'
-import { ladeBestand, synchroVonHandIds, type Bestand } from '../tools/daten-detektiv/laden.ts'
+import { synchroVonHand, synchroVonHandIds, type Bestand } from '../tools/daten-detektiv/laden.ts'
 import { ohneJedenBeleg } from '../tools/daten-detektiv/regeln-titel.ts'
 import { premiereGegenErstausgabe, toteWege } from '../tools/daten-detektiv/regeln-quellen.ts'
 
@@ -90,8 +90,8 @@ console.log('\nBehobene Funde des Daten-Detektivs:')
   pruefe('DD-24: Titel mit Handbeleg in synchro-von-hand.yaml bleiben still, die ohne (auch mit nur einer Quelle) werden gemeldet', ohneHand.join() === '13,14,15', ohneHand)
   // Verdrahtung: der echte Lader füllt Bestand.synchroVonHand mit allen Kennungen, die der Bau (`loadSynchroVonHand`) liest
   const imBau = loadSynchroVonHand().map((e) => e.anilistId)
-  const geladen = ladeBestand().synchroVonHand
-  pruefe('DD-24: ladeBestand liest synchro-von-hand.yaml wie der Bau', imBau.length > 0 && geladen.size === new Set(imBau).size && imBau.every((id) => geladen.has(id)), [imBau.length, geladen.size])
+  const geladen = synchroVonHand()
+  pruefe('DD-24: synchroVonHand liest synchro-von-hand.yaml wie der Bau', imBau.length > 0 && geladen.size === new Set(imBau).size && imBau.every((id) => geladen.has(id)), [imBau.length, geladen.size])
 }
 
 console.log('\nDD-03 zählt nur gewertete 404:')

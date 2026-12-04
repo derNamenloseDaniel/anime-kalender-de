@@ -91,7 +91,7 @@ export function synchroVonHandIds(liste: Array<{ anilistId?: number; sources?: s
   return new Set((liste ?? []).filter((e) => e?.anilistId && (e.sources?.length ?? 0) >= 2).map((e) => e.anilistId!))
 }
 
-function synchroVonHand(): Set<number> {
+export function synchroVonHand(): Set<number> {
   const pfad = resolve(WURZEL, 'data/synchro-von-hand.yaml')
   return synchroVonHandIds(existsSync(pfad) ? (yaml(readFileSync(pfad, 'utf8')) as Array<{ anilistId?: number; sources?: string[] }> | null) : [])
 }

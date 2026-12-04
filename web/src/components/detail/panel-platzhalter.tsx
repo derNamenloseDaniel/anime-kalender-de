@@ -9,9 +9,9 @@ import type { ReihenReiter } from './reihen-reiter-liste.ts'
 const BLOCK = 'animate-pulse motion-reduce:animate-none rounded-xl bg-ak-flaeche-2'
 
 /** Merkt die Reiter des gezeigten Titels (`merke`); wechselt der Klick auf einen noch ungeladenen Teil, bleiben sie im Platzhalter stehen. */
-export function usePanelPlatzhalter(titleId: number, t: Translate, wechsleZu: (id: number) => void) {
+export function usePanelPlatzhalter(titleId: number, t: Translate, wechsleZu: (id: number) => void, titelFehlt: boolean) {
   const letzteReiter = useRef<ReihenReiter[]>([])
-  const mitglied = useReihenmitglied(titleId)
+  const mitglied = useReihenmitglied(titleId, titelFehlt)
   const merke = (reiter: ReihenReiter[]) => (letzteReiter.current = reiter)
   const element = <PanelPlatzhalter titleId={titleId} reiter={letzteReiter.current} mitglied={mitglied} t={t} wechsleZu={wechsleZu} />
   return { merke, element }

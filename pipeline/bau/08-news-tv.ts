@@ -24,6 +24,9 @@ import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '..
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
 import { type TmdbFolgenRoh, tmdbFolgenListen } from '../lib/tmdb-folgen-liste.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
+import { loeseAdnTitelIds } from './adn-show-titel.ts'
+import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
+import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 
@@ -101,6 +104,8 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
 export interface FolgenQuellen {
   lies: typeof readJson
   kennungen: typeof anisearchKennungen
+  /** Setzt `titleId` an die ADN-Shows (im Test ersetzt, weil die echte die Kennungstabellen liest). */
+  adnZuordnung: typeof loeseAdnTitelIds
 }
 
 /** Folgentitel je Titel für die TV-Termine: aniSearch als Grundstock, spätere Listen gewinnen. */
@@ -111,7 +116,7 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
   const kennungenDerTitel = kennungenVon([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
   const anisearchFolgen = lies<AnisearchFolgen>('data/anisearch-folgen.json', {})
   const anisearch = anisearchFolgenListe(kennungenVereint(ladeAnisearchAbruf<{ anisearchId?: number }>(lies), kennungenDerTitel), anisearchFolgen)
-  return mitAnisearchErsatz({
+  const ohneAdn = mitAnisearchErsatz({
     /*
       **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne
       Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga" (183423)
@@ -136,4 +141,9 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
       ),
       ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),
   }, anisearch)
+  // ADN zuletzt und nur als Nummer für Sendungen, die keine andere Liste findet (Eyeshield 21: „Der Götterbote“ = Folge 85).
+  const adnShows = lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] }).shows
+  const adnZuordnen = dep.adnZuordnung ?? loeseAdnTitelIds
+  adnZuordnen(adnShows, titles, () => {})
+  return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))
 }

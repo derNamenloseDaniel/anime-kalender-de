@@ -131,7 +131,9 @@ pruefe('toggoAbgleich: Beginn eine Minute zu früh, Meldung eine Minute davor', 
 pruefe('toggoAbgleich: beide Wege falsch, je eine Meldung, erste Zeit je Weg', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-09T00:01'), richtigA[1]!], [richtigB[0]!, zf('2026-11-15T00:00', '2026-11-16T00:01')])) === JSON.stringify([meldung('2026-11-09T00:00'), meldung('2026-11-16T00:00')]))
 pruefe('toggoAbgleich: zwei Abweichungen, gemeldet wird die früheste Zeit', JSON.stringify(abgleich([zf('2026-11-08T00:00', '2026-11-09T00:00'), zf('2026-11-11T00:00', '2026-11-15T00:00')], richtigB)) === JSON.stringify([meldung('2026-11-11T00:00')]))
 pruefe('toggoAbgleich: Abweichung genau zu jetzt wird gemeldet', JSON.stringify(abgleich([zf('2026-11-07T09:00', '2026-11-09T00:00'), richtigA[1]!], richtigB)) === JSON.stringify([meldung('2026-11-07T10:00')]))
-pruefe('toggoAbgleich: Abweichung nur vor jetzt wird nicht gemeldet', abgleich([zf('2026-11-08T00:00', '2026-11-09T00:00'), richtigA[1]!], richtigB, '2026-11-08T00:01').length === 0)
+const frueherBeginn = [zf('2026-11-07T09:00', '2026-11-09T00:00'), richtigA[1]!]
+pruefe('toggoAbgleich: Abweichung (Beginn 07T09:00 statt 08T00:00) liegt vor jetzt und wird nicht gemeldet', abgleich(frueherBeginn, richtigB, '2026-11-08T00:01').length === 0)
+pruefe('toggoAbgleich: Gegenfall, dieselbe Abweichung liegt bei früherem jetzt nach jetzt und wird gemeldet', JSON.stringify(abgleich(frueherBeginn, richtigB, '2026-11-07T08:00')) === JSON.stringify([meldung('2026-11-07T09:00')]))
 
 console.log(verletzt ? `\n${verletzt} von ${faelle} Zusicherungen zu den Toggo-Fenstern verletzt.` : `\nToggo-Fenster der Kachel: ${faelle} Zusicherungen halten.`)
 process.exit(verletzt ? 1 : 0)

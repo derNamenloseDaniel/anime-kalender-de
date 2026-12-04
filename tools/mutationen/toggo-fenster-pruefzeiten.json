@@ -14,5 +14,6 @@
  { "name": "pruefZeiten: nicht sortiert", "tests": ["npx tsx pipeline/check-kachel-toggo.ts"], "aenderungen": [{ "datei": "shared/toggo-fenster.ts", "suche": ".filter((z) => z >= jetzt).sort()", "ersetze": ".filter((z) => z >= jetzt)" }] },
  { "name": "pruefZeiten: Doppelte bleiben", "tests": ["npx tsx pipeline/check-kachel-toggo.ts"], "aenderungen": [{ "datei": "shared/toggo-fenster.ts", "suche": "[...new Set([jetzt", "ersetze": "[...([jetzt" }] },
  { "name": "wegFehler: meldet die späteste statt der frühesten Abweichung", "tests": ["npx tsx pipeline/check-kachel-toggo.ts"], "aenderungen": [{ "datei": "shared/kachel-toggo.ts", "suche": "pruefZeiten(bloecke, fenster, jetzt).find(", "ersetze": "pruefZeiten(bloecke, fenster, jetzt).findLast(" }] },
+ { "name": "wegFehler: Vergangenes bleibt drin (jetzt leer an pruefZeiten)", "tests": ["npx tsx pipeline/check-kachel-toggo.ts"], "aenderungen": [{ "datei": "shared/kachel-toggo.ts", "suche": "pruefZeiten(bloecke, fenster, jetzt).find(", "ersetze": "pruefZeiten(bloecke, fenster, '').find(" }] },
  { "name": "wegFehler: Vergleich gedreht", "tests": ["npx tsx pipeline/check-kachel-toggo.ts"], "aenderungen": [{ "datei": "shared/kachel-toggo.ts", "suche": "fensterOffen(fenster, z) !== bloeckeOffen(bloecke, z)", "ersetze": "fensterOffen(fenster, z) === bloeckeOffen(bloecke, z)" }] }
 ]

@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-03T18:35:08.517Z",
+ "erzeugtAm": "2026-12-04T13:53:20.277Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1018,
-   "gesamt": 1054,
-   "offen": 36,
+   "gemeldet": 1026,
+   "gesamt": 1055,
+   "offen": 29,
    "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
@@ -19,10 +19,6 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
      "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
-     "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2)"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B09JLN6S1R",
@@ -65,10 +61,6 @@
      "titel": "Golden Kamuy 4 (Golden Kamuy Season 4)"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CFKZQ6FN",
-     "titel": "Goblin Slayer"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
      "titel": "Beyblade Burst"
     },
@@ -105,33 +97,12 @@
      "titel": "Higurashi no Naku Koro ni Kai (When They Cry Kai)"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.38b96790-6f2f-1299-0807-4b7dbf607245",
-     "titel": "Sonic X: The Metarex Saga"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.68239688-dba5-4abc-a3b5-5e554d51081f",
-     "titel": "Vampire Hunter D: Bloodlust"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
      "titel": "Cardcaptor Sakura"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0F3GCF61R",
      "titel": "Future Boy Conan"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0H3YRYT5Z",
-     "titel": "Wickie und die starken Männer (Vicky the Viking)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B00WDK3XPE",
-     "titel": "Wickie und die starken Männer (Vicky the Viking)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH4SQ8VB",
-     "titel": "Polly Pocket",
-     "hinweis": "Staffeln unklar: TMDB zählt 168 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
@@ -306,6 +277,7 @@
     "0LT5I796GDNEXFC0NA9A653MJR": 24,
     "B0FZLQTT9W": 13,
     "B0GZD5N2GP": 10,
+    "B0DKVR6N6P": 12,
     "B0DZCJFGCL": 12,
     "B0FMQS7651": 12,
     "B0D8Z7K7Y3": 12,
@@ -328,9 +300,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 780,
-   "gesamt": 921,
-   "offen": 141,
+   "gemeldet": 781,
+   "gesamt": 920,
+   "offen": 139,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -418,10 +390,6 @@
      "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen"
     },
     {
-     "url": "https://www.netflix.com/title/70204947",
-     "titel": "Afro Samurai"
-    },
-    {
      "url": "https://www.netflix.com/title/70205010",
      "titel": "Nana",
      "staffeln": [
@@ -449,11 +417,6 @@
      "staffeln": [
       1
      ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81678020",
-     "titel": "Doozie's Doghouse",
-     "hinweis": "Staffeln unklar: TMDB zählt 7 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.netflix.com/title/81306317",
@@ -775,9 +738,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 184,
+   "gemeldet": 187,
    "gesamt": 344,
-   "offen": 160,
+   "offen": 157,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -812,21 +775,12 @@
      "hinweis": "Staffeln unklar: TMDB zählt 88 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy",
-     "titel": "Bleach: Thousand-Year Blood War",
-     "seit": "2026-12-03"
-    },
-    {
      "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",
      "titel": "Welcome to Demon School! Iruma-kun"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
      "titel": "My Hero Academia"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb",
-     "titel": "One Punch Man 2"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
@@ -922,11 +876,6 @@
      "url": "https://www.disneyplus.com/browse/entity-f8943a45-a9dd-4554-92ba-5c43560ee888",
      "titel": "Vampirina",
      "hinweis": "Staffeln unklar: TMDB zählt 147 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-9bb98007-88b2-4f5d-80ee-3eaecd20924d",
-     "titel": "Micky und die flinken Flitzer",
-     "hinweis": "Staffeln unklar: TMDB zählt 174 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-9deca978-0d17-451d-9c8b-673133716a7c",

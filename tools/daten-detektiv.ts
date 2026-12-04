@@ -8,7 +8,7 @@
  *   npx tsx tools/daten-detektiv.ts --heute 2026-10-08   Stichtag festlegen (Vergleichbarkeit)
  *   npx tsx tools/daten-detektiv.ts --nur DD-01,DD-11      nur diese Regeln, Treffer vollständig auf stdout
  *   npx tsx tools/daten-detektiv.ts --wache              neue Schlüssel der weichen Regeln und Mängel der Bekannt-Liste (tot, abgelaufen) als JSON-Zeile (Wochenwache)
- *   npx tsx tools/daten-detektiv.ts --bekannt-schreiben [--neue-aufnehmen --grund "…" [--ablauf 2027-03-03]]   data/detektiv-bekannt.json neu schreiben (Ablauf sonst heute + 90 Tage)
+ *   npx tsx tools/daten-detektiv.ts --bekannt-schreiben [--neue-aufnehmen --grund "…" [--ablauf 2027-03-03] [--regel DD-02,DD-10] [--schluessel a,b]]   data/detektiv-bekannt.json neu schreiben (Ablauf sonst heute + 90 Tage)
  *
  * Endet mit Exit 0 (Messlauf). Regeln, Einstufung und Zahlen: docs/wissen/daten-detektiv.md.
  */

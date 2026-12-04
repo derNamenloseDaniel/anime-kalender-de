@@ -45,30 +45,41 @@ export function exportierteFunktionen(pfad, text) {
   return namen
 }
 
-/** Menge aller Wörter im Code der Testdateien (ohne Kommentare). */
-export function testWoerter(dateien) {
-  const woerter = new Set()
+/** Je Testdatei: Pfad, Code ohne Kommentare und die Menge seiner Wörter. */
+function testCode(dateien) {
+  const liste = []
   for (const [pfad, text] of dateien) {
     if (!istTestdatei(pfad)) continue
-    for (const w of ohneKommentar(pfad, text).match(/[\w$]+/g) ?? []) woerter.add(w)
+    const code = ohneKommentar(pfad, text)
+    liste.push({ pfad, code, woerter: new Set(code.match(/[\w$]+/g) ?? []) })
   }
-  return woerter
+  return liste
+}
+
+/** Eine Zeile je exportierter Funktion in shared/: { modul, name, art, tests } mit art getestet | modulGetestet | unberuehrt; `tests` = Testdateien, deren Code den Namen enthält. */
+export function bewerte(dateien) {
+  const tests = testCode(dateien)
+  const zeilen = []
+  for (const [pfad, text] of dateien) {
+    if (!istSharedModul(pfad)) continue
+    const modulGenannt = tests.some((t) => nenntSkript(t.code, pfad))
+    for (const name of exportierteFunktionen(pfad, text)) {
+      const treffer = tests.filter((t) => t.woerter.has(name)).map((t) => t.pfad)
+      const art = treffer.length ? 'getestet' : modulGenannt ? 'modulGetestet' : 'unberuehrt'
+      zeilen.push({ modul: pfad, name, art, tests: treffer })
+    }
+  }
+  return zeilen
 }
 
 /** Stand: { unberuehrt, modulGetestet, gesamt, funktionen, ungetestet: [{ modul, name, art }] } aus `Map Pfad → Text`. */
 export function messe(dateien) {
-  const woerter = testWoerter(dateien)
-  const tests = [...dateien].filter(([p]) => istTestdatei(p)).map(([p, t]) => ohneKommentar(p, t))
-  const stand = { unberuehrt: 0, modulGetestet: 0, funktionen: 0, ungetestet: [] }
-  for (const [pfad, text] of dateien) {
-    if (!istSharedModul(pfad)) continue
-    const namen = exportierteFunktionen(pfad, text)
-    stand.funktionen += namen.length
-    const offen = namen.filter((n) => !woerter.has(n))
-    if (!offen.length) continue
-    const art = tests.some((t) => nenntSkript(t, pfad)) ? 'modulGetestet' : 'unberuehrt'
-    for (const name of offen) stand.ungetestet.push({ modul: pfad, name, art })
-    stand[art] += offen.length
+  const zeilen = bewerte(dateien)
+  const stand = { unberuehrt: 0, modulGetestet: 0, funktionen: zeilen.length, ungetestet: [] }
+  for (const { modul, name, art } of zeilen) {
+    if (art === 'getestet') continue
+    stand.ungetestet.push({ modul, name, art })
+    stand[art]++
   }
   return { ...stand, gesamt: stand.unberuehrt + stand.modulGetestet }
 }

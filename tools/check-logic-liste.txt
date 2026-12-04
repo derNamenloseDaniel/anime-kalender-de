@@ -106,6 +106,7 @@ pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-anisearch-warteschlange.ts
+pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-news.ts
 pipeline/check-ankuendigung-sichtbar.ts
 pipeline/check-ann-rollen.ts
@@ -508,6 +509,7 @@ pipeline/check-mail-sorten.ts
 pipeline/check-mail-verschoben-datum.ts
 pipeline/check-mal-dubletten.ts
 pipeline/check-mal-teilung.ts
+pipeline/check-mappings-anbieter.ts
 pipeline/check-meldung-cartoon.ts
 pipeline/check-meldung-gti.ts
 pipeline/check-meldung-praefix.ts
@@ -699,8 +701,10 @@ pipeline/check-sendepause-folge.ts
 pipeline/check-serien-vorsatz.ts
 pipeline/check-serienbeleg-folgenbereich.ts
 pipeline/check-share-pages-doppellauf.ts
+pipeline/check-shared-bereiche-tmdb-part.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts
+pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-sichtung-folge.ts
 pipeline/check-sichtungsfenster.ts
 pipeline/check-slogan.ts
@@ -963,6 +967,7 @@ tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
 tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
+tools/shared-ungetestet.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs
 tools/stumme-pfade.mjs

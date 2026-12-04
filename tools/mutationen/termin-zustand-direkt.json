@@ -1,0 +1,117 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "abstandSeitTermin: Tagesschluss 00:00 (Zeile 64)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 64, "suche": "e.time ?? '23:59').getTime()", "ersetze": "e.time ?? '00:00').getTime()" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "abstandSeitTermin: Tagesschluss 23:58 (Zeile 64)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 64, "suche": "e.time ?? '23:59').getTime()", "ersetze": "e.time ?? '23:58').getTime()" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "abstandSeitTermin: Uhrzeit ignoriert (Zeile 64)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 64, "suche": "e.time ?? '23:59').getTime()", "ersetze": "'23:59').getTime()" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "abstandSeitTermin: Vorzeichen (Zeile 64)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 64, "suche": "return jetzt.getTime() - berlinToUtc", "ersetze": "return berlinToUtc" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "abstandSeitTermin: Datum ignoriert, immer 01.01. (Zeile 64)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 64, "suche": "berlinToUtc(e.date, e.time ?? '23:59')", "ersetze": "berlinToUtc('2026-01-01', e.time ?? '23:59')" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: ohne Plan neue Liste statt derselben (Zeile 84)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 84, "suche": "if (!s) return termine", "ersetze": "if (!s) return termine.map((e) => e)" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Plan ignoriert, alle markiert (Zeile 84)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 84, "suche": "if (!s) return termine", "ersetze": "if (!s) return termine.map((e) => ({ ...e, ohneSichtung: true }))" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: estimated ignoriert (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "(e.estimated && e.episode != null", "ersetze": "(e.episode != null" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Folge 0 fällt raus (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "e.episode != null && !e.verpasst", "ersetze": "e.episode && !e.verpasst" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Folgennummer nicht verlangt (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "e.estimated && e.episode != null && !e.verpasst && ohneSichtungVon(release, s, e.episode)", "ersetze": "e.estimated && !e.verpasst && ohneSichtungVon(release, s, e.episode as number)" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Vermerk ignoriert (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "&& !e.verpasst &&", "ersetze": "&&" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: nur ausgebliebener Vermerk sperrt, nachgeholt nicht (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "!e.verpasst &&", "ersetze": "!(e.verpasst && !e.verpasst.erschienenAm) &&" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Sichtungsurteil ignoriert (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "&& ohneSichtungVon(release, s, e.episode) ?", "ersetze": "?" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Eingabe verändert statt kopiert (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "{ ...e, ohneSichtung: true } : e", "ersetze": "Object.assign(e, { ohneSichtung: true }) : e" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "markiereOhneSichtung: Kopie verliert Felder (Zeile 85)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 85, "suche": "{ ...e, ohneSichtung: true }", "ersetze": "{ ohneSichtung: true } as ReleaseEvent" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: belegtBis-Grenze exklusiv (Zeile 76)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 76, "suche": "episode <= s.belegtBis.folge", "ersetze": "episode < s.belegtBis.folge" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: belegtBis ignoriert (Zeile 76)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 76, "suche": "if (s.belegtBis && episode <= s.belegtBis.folge) return false", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: eigene Beobachtung ignoriert (Zeile 75)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 75, "suche": "if (s.observed?.[episode]) return false", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: spätere Beobachtung ignoriert (Zeile 78)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 78, "suche": "return !beobachtet.some((n) => n > episode)", "ersetze": "return true" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: Plattform egal (Zeile 74)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 74, "suche": "release.platform !== 'crunchyroll' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: Wochenplan egal (Zeile 74)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 74, "suche": "release.releaseType !== 'weekly' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  },
+  {
+    "name": "ohneSichtungVon: TV-Sichtung ignoriert (Zeile 74)",
+    "aenderungen": [{ "datei": "shared/termin-zustand.ts", "zeile": 74, "suche": " || release.tvLetzteSichtung) return false", "ersetze": ") return false" }],
+    "tests": ["npx tsx pipeline/check-termin-zustand.ts"]
+  }
+]

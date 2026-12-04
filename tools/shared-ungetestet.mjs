@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+/**
+ * Ratsche „ungetestete Exporte in shared/“ (04.12.2026): Zählt exportierte Funktionen in `shared/*.ts`, deren Name in keiner
+ * Testdatei (`pipeline/check-*.ts|mjs`, `*.test.*` unter tools/, web/src/, pipeline/, shared/) außerhalb von Kommentaren steht.
+ * Anlass: drei Bauer zählten die Zahl von Hand mit grep (51 → 48 → 46) und fanden zwei Schwächen: ein Name in einem Testkommentar
+ * zählte als getestet, und „Modul kommt im Test vor, Funktion nicht“ galt gleich wie „Modul völlig unberührt“.
+ * Ausgewiesen wird getrennt: `modulGetestet` (ein Test nennt das Modul als Importpfad, die Funktion aber nicht) und `unberuehrt`
+ * (kein Test nennt das Modul). Die Summe (`gesamt`) und `unberuehrt` stehen in `tools/shared-ungetestet-grenzen.json` und dürfen nur sinken.
+ * Bewusste Grenze: „Name kommt als Wort im Test-Code vor“ (auch in einem String) heißt getestet; ob der Test die Funktion wirklich prüft, sieht nur der Prüfer.
+ *
+ * Aufruf (in check:logic):
+ *   node tools/shared-ungetestet.mjs [wurzel]        prüfen (Exit 1 bei Wachstum gegen die Grenzdatei oder gegen die Basis im PR-Ereignis)
+ *   node tools/shared-ungetestet.mjs --liste         die ungetesteten Funktionen je Modul zeigen
+ *   node tools/shared-ungetestet.mjs --festschreiben gesunkene Werte übernehmen (erhöht nie); nur der Bestandsbau, nie ein PR
+ */
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import ts from 'typescript'
+import { ladeBasis } from './pr-basis.mjs'
+import { nenntSkript, ohneKommentar } from './skript-aufrufer-wache.mjs'
+
+export const GRENZEN = 'tools/shared-ungetestet-grenzen.json'
+const ARTEN = ['gesamt', 'unberuehrt']
+const SHARED = /^shared\/[^/]+\.ts$/
+const TESTDATEI = /^(?:pipeline\/check-[^/]+\.(?:ts|mjs)|(?:tools|web\/src|pipeline|shared)\/(?:.+\/)?[^/]+\.test\.[^/]+)$/
+const QUELLEN = /\.(mjs|cjs|js|mts|ts|tsx)$/
+export const istSharedModul = (pfad) => SHARED.test(pfad) && !pfad.endsWith('.d.ts') && !/\.test\./.test(pfad)
+export const istTestdatei = (pfad) => TESTDATEI.test(pfad)
+
+const exportiert = (n) => n.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) ?? false
+const istFunktionswert = (i) => !!i && (ts.isArrowFunction(i) || ts.isFunctionExpression(i))
+
+/** Namen der exportierten Funktionen (`export function`, `export const f = () =>`/`function`), ohne Typen und sonstige Werte. */
+export function exportierteFunktionen(pfad, text) {
+  const quelle = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, false)
+  const namen = []
+  for (const n of quelle.statements) {
+    if (ts.isFunctionDeclaration(n) && n.name && exportiert(n)) namen.push(n.name.text)
+    if (ts.isVariableStatement(n) && exportiert(n)) {
+      for (const d of n.declarationList.declarations) if (ts.isIdentifier(d.name) && istFunktionswert(d.initializer)) namen.push(d.name.text)
+    }
+  }
+  return namen
+}
+
+/** Menge aller Wörter im Code der Testdateien (ohne Kommentare). */
+export function testWoerter(dateien) {
+  const woerter = new Set()
+  for (const [pfad, text] of dateien) {
+    if (!istTestdatei(pfad)) continue
+    for (const w of ohneKommentar(pfad, text).match(/[\w$]+/g) ?? []) woerter.add(w)
+  }
+  return woerter
+}
+
+/** Stand: { unberuehrt, modulGetestet, gesamt, funktionen, ungetestet: [{ modul, name, art }] } aus `Map Pfad → Text`. */
+export function messe(dateien) {
+  const woerter = testWoerter(dateien)
+  const tests = [...dateien].filter(([p]) => istTestdatei(p)).map(([p, t]) => ohneKommentar(p, t))
+  const stand = { unberuehrt: 0, modulGetestet: 0, funktionen: 0, ungetestet: [] }
+  for (const [pfad, text] of dateien) {
+    if (!istSharedModul(pfad)) continue
+    const namen = exportierteFunktionen(pfad, text)
+    stand.funktionen += namen.length
+    const offen = namen.filter((n) => !woerter.has(n))
+    if (!offen.length) continue
+    const art = tests.some((t) => nenntSkript(t, pfad)) ? 'modulGetestet' : 'unberuehrt'
+    for (const name of offen) stand.ungetestet.push({ modul: pfad, name, art })
+    stand[art] += offen.length
+  }
+  return { ...stand, gesamt: stand.unberuehrt + stand.modulGetestet }
+}
+
+/** Fehlertexte: Stand gegen die Grenzdatei und (falls vorhanden) gegen die Grenzen der Basis; `neu` = gesunkene Grenzen. */
+export function gegenGrenzen(stand, erlaubt, basis = null) {
+  const fehler = []
+  const neu = { ...erlaubt }
+  for (const art of ARTEN) {
+    const grenze = erlaubt[art]
+    if (!Number.isInteger(grenze)) fehler.push(`${GRENZEN}: „${art}“ fehlt oder ist keine Zahl.`)
+    else if (stand[art] > grenze) fehler.push(`shared/: Zähler „${art}“ steht bei ${stand[art]} statt höchstens ${grenze}: Test für die neue oder berührte Funktion schreiben (Name im Code eines Tests, nicht im Kommentar).`)
+    else if (stand[art] < grenze) neu[art] = stand[art]
+    if (basis && Number.isInteger(basis[art]) && grenze > basis[art]) fehler.push(`${GRENZEN}: „${art}“ ${grenze} ist höher als auf der Basis (${basis[art]}), die Grenze darf nur sinken.`)
+  }
+  return { fehler, neu }
+}
+
+const FRIST_MS = 60000
+const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, timeout: FRIST_MS, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })
+
+/** Grenzen auf der Basis (PR-Ereignis: `HEAD^1`, Fehler wirft); sonst null. Fehlt die Datei dort, null (neue Datei). */
+export function basisGrenzen(cwd, env = process.env) {
+  if (env.GITHUB_EVENT_NAME !== 'pull_request') return null
+  const sha = ladeBasis((...a) => git(a, cwd))
+  if (!git(['ls-tree', '--name-only', sha, GRENZEN], cwd).trim()) return null
+  return JSON.parse(git(['show', `${sha}:${GRENZEN}`], cwd))
+}
+
+/** Alle versionierten Quelldateien unter `wurzel` als Map Pfad → Text. */
+export function liesDateien(wurzel) {
+  const ls = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], wurzel)
+  const dateien = new Map()
+  for (const pfad of ls.split('\0')) {
+    if (!/^(tools|pipeline|web|worker|extension|shared)\//.test(pfad) || !QUELLEN.test(pfad)) continue
+    // Datei im Index, aber nicht im Arbeitsbaum (gelöscht): zählt nicht.
+    if (existsSync(join(wurzel, pfad))) dateien.set(pfad, readFileSync(join(wurzel, pfad), 'utf8'))
+  }
+  return dateien
+}
+
+function main(wurzel) {
+  const stand = messe(liesDateien(wurzel))
+  if (stand.funktionen === 0) {
+    console.error('check:logic: 0 exportierte Funktionen in shared/ gefunden, der Wächter wäre blind.')
+    return 1
+  }
+  if (process.argv.includes('--liste')) {
+    for (const u of stand.ungetestet) console.log(`${u.art.padEnd(13)} ${u.modul} ${u.name}`)
+    return 0
+  }
+  const pfad = join(wurzel, GRENZEN)
+  const erlaubt = JSON.parse(readFileSync(pfad, 'utf8'))
+  const festschreiben = process.argv.includes('--festschreiben')
+  let basis = null
+  try {
+    basis = festschreiben ? null : basisGrenzen(wurzel)
+  } catch (e) {
+    console.error(`check:logic: Basis nicht lesbar (${e.message.split('\n')[0]}): kein Urteil möglich.`)
+    return 1
+  }
+  const { fehler, neu } = gegenGrenzen(stand, erlaubt, basis)
+  for (const f of fehler) console.error(`check:logic: ${f}`)
+  if (fehler.length) return 1
+  if (festschreiben) {
+    writeFileSync(pfad, JSON.stringify(neu, null, 2) + '\n')
+    console.log('Gesunkene Werte übernommen.')
+    return 0
+  }
+  const gesunken = JSON.stringify(neu) !== JSON.stringify(erlaubt)
+  console.log(`shared-ungetestet: ${stand.gesamt} von ${stand.funktionen} exportierten Funktionen in shared/ ohne Test (${stand.modulGetestet} im getesteten Modul, ${stand.unberuehrt} im unberührten), nur sinkend.${gesunken ? ' Gesunken: der nächste Bestandsbau übernimmt es, im PR nicht festschreiben.' : ''}`)
+  return 0
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const wurzel = process.argv.slice(2).find((a) => !a.startsWith('--'))
+  process.exit(main(wurzel ?? join(dirname(fileURLToPath(import.meta.url)), '..')))
+}

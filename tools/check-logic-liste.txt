@@ -522,6 +522,7 @@ pipeline/check-meldungen-liste.ts
 pipeline/check-meldungen-ohne-release.ts
 pipeline/check-meldungs-auffaelligkeiten.ts
 pipeline/check-messbelege-kalender.ts
+pipeline/check-messung-eigene-saison.ts
 pipeline/check-minuten-takt.ts
 pipeline/check-monitor-statistik.ts
 pipeline/check-motn-reihe.ts
@@ -708,6 +709,7 @@ pipeline/check-share-pages-doppellauf.ts
 pipeline/check-shared-bereiche-tmdb-part.ts
 pipeline/check-shared-kanal-staffel-datum-0412.ts
 pipeline/check-shared-sichtbarkeit-0412.ts
+pipeline/check-shared-meldungen.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts
@@ -841,6 +843,7 @@ pipeline/check-tmdb-suche.ts
 pipeline/check-tmdb-suchfehler.ts
 pipeline/check-tmdb-von-hand-abgeleitet.ts
 pipeline/check-toggo-adresse-stabil.ts
+pipeline/check-toggo-offen-grenzen.ts
 pipeline/check-toggo-seiten-bestand-lauf.ts
 pipeline/check-toggo-seiten-verdrahtung.ts
 pipeline/check-toggo-seiten.ts

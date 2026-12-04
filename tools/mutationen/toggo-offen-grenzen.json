@@ -1,0 +1,295 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": [],
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: ab ausgeschlossen",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "ab <= jetzt && jetzt < ende",
+    "ersetze": "ab < jetzt && jetzt < ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: ende eingeschlossen",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "ab <= jetzt && jetzt < ende",
+    "ersetze": "ab <= jetzt && jetzt <= ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: some -> every",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "fenster.some(([ab, ende])",
+    "ersetze": "fenster.every(([ab, ende])"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: && -> ||",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "ab <= jetzt && jetzt < ende",
+    "ersetze": "ab <= jetzt || jetzt < ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: ab-Bedingung weg",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "ab <= jetzt && jetzt < ende",
+    "ersetze": "jetzt < ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:24 fensterOffen: ende-Bedingung weg",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "ab <= jetzt && jetzt < ende",
+    "ersetze": "ab <= jetzt"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: ab ausgeschlossen",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "b.ab <= jetzt && jetzt < b.ende",
+    "ersetze": "b.ab < jetzt && jetzt < b.ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: ende eingeschlossen",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "b.ab <= jetzt && jetzt < b.ende",
+    "ersetze": "b.ab <= jetzt && jetzt <= b.ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: some -> every",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "bloecke.some((b) => b.bis >= b.von",
+    "ersetze": "bloecke.every((b) => b.bis >= b.von"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: bis > von (bis = von zählt nicht)",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "bloecke.some((b) => b.bis >= b.von",
+    "ersetze": "bloecke.some((b) => b.bis > b.von"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: bis <= von",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "bloecke.some((b) => b.bis >= b.von",
+    "ersetze": "bloecke.some((b) => b.bis <= b.von"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: bis/von-Bedingung weg",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "bloecke.some((b) => b.bis >= b.von && ",
+    "ersetze": "bloecke.some((b) => "
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: ab/ende && -> ||",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "b.ab <= jetzt && jetzt < b.ende",
+    "ersetze": "b.ab <= jetzt || jetzt < b.ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: ab-Bedingung weg",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "b.ab <= jetzt && jetzt < b.ende",
+    "ersetze": "jetzt < b.ende"
+   }
+  ]
+ },
+ {
+  "name": "shared/toggo-fenster.ts:27 bloeckeOffen: ende-Bedingung weg",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/toggo-fenster.ts",
+    "suche": "b.ab <= jetzt && jetzt < b.ende",
+    "ersetze": "b.ab <= jetzt"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:9 toggoKompakt: Weg ohne toggo wird kopiert",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "if (!bloecke) return weg",
+    "ersetze": "if (!bloecke) return { ...weg }"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:9 toggoKompakt: leere Blockliste gilt als ohne toggo",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "if (!bloecke) return weg",
+    "ersetze": "if (!bloecke?.length) return weg"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:9 toggoKompakt: Weg mit toggo bleibt unverändert",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "if (!bloecke) return weg",
+    "ersetze": "if (bloecke) return weg"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:10 toggoKompakt: toggo bleibt im Ergebnis",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "const { toggo: _weg, ...rest } = weg as WatchLink",
+    "ersetze": "const rest = weg as WatchLink"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:11 toggoKompakt: rohe Blöcke statt Fenster",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "toggoOffen: offeneFenster(bloecke, jetzt)",
+    "ersetze": "toggoOffen: bloecke"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:11 toggoKompakt: jetzt nicht durchgereicht",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "toggoOffen: offeneFenster(bloecke, jetzt)",
+    "ersetze": "toggoOffen: offeneFenster(bloecke, '')"
+   }
+  ]
+ },
+ {
+  "name": "shared/kachel-toggo.ts:11 toggoKompakt: übrige Felder verloren",
+  "tests": [
+   "npx tsx pipeline/check-toggo-offen-grenzen.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/kachel-toggo.ts",
+    "suche": "{ ...rest, toggoOffen",
+    "ersetze": "{ toggoOffen"
+   }
+  ]
+ }
+]

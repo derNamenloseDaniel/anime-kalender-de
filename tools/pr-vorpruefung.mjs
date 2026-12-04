@@ -195,7 +195,7 @@ function main() {
       throw e
     }
   }
-  const hinweise = [...urteil.gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text), ...stempelHinweise(nameStatus, lies('data/patchnotes/_ueberarbeitet-bis.txt'), heuteBerlin())]
+  const hinweise = [...urteil.gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text, lies), ...stempelHinweise(nameStatus, lies('data/patchnotes/_ueberarbeitet-bis.txt'), heuteBerlin())]
   for (const h of hinweise) console.log(`  ! Hinweis: ${h}`)
   for (const r of rot) console.error(`  ✖ Vorprüfung: ${r}`)
   if (rot.length) {

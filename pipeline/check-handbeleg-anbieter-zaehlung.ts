@@ -73,7 +73,9 @@ pruefe('andere Plattform kein Verstoß', halbGefunden({ ...titipo, platform: 'pr
 pruefe('Adresse über den Titel, wenn der Beleg keine url trägt', findeHalbierteZaehlung([{ ...titipo, url: undefined } as never], halb2, () => ['81099976'], an(gruppen)).length === 1)
 pruefe('Adresse ohne Titel oder ohne Liste: kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/1' }).length === 0 && halbGefunden(titipo, {}).length === 0)
 pruefe('Titel ohne Folgenzahl: kein Verstoß', findeHalbierteZaehlung([titipo as never], halb2, () => [], () => [titel(1, 26), { id: 2, format: 'TV_SHORT' } as unknown as Title]).length === 0)
-pruefe('nurHalbierteZaehlweisePasst: ungerade Zahl wird aufgerundet (25 gegen 13)', nurHalbierteZaehlweisePasst([titel(1, 25)], [13]) && !nurHalbierteZaehlweisePasst([titel(1, 25)], [25]))
+pruefe('nurHalbierteZaehlweisePasst: ungerade Zahl wird aufgerundet (25 gegen 13 passt, gegen 12 nicht, gegen 25 passt der Katalog)', nurHalbierteZaehlweisePasst([titel(1, 25)], [13]) && !nurHalbierteZaehlweisePasst([titel(1, 25)], [12]) && !nurHalbierteZaehlweisePasst([titel(1, 25)], [25]))
+pruefe('nurHalbierteZaehlweisePasst: passt auch die halbierte Zahl nicht (26 + 26 gegen 5 + 5), ist es kein Fall der Netflix-Zählung', !nurHalbierteZaehlweisePasst([titel(1, 26), titel(2, 26)], [5, 5]) && nurHalbierteZaehlweisePasst([titel(1, 26), titel(2, 26)], [13, 13]))
+pruefe('nurHalbierteZaehlweisePasst: leere Liste und leere Gruppe sind kein Fall', !nurHalbierteZaehlweisePasst([titel(1, 26)], []) && !nurHalbierteZaehlweisePasst([], [13]))
 
 // Anzeige: gemischte Zählweise (Netflix 1–13 neben 26) behauptet eine Lücke, die es nicht gibt; in unserer Zählung (1–26) steht nichts davon da.
 const tt = (key: string, params?: Record<string, string | number>): string => (params ? `${key}${JSON.stringify(params)}` : key)

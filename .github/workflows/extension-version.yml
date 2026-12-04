@@ -42,16 +42,20 @@ jobs:
         with:
           ref: main
           token: ${{ steps.app.outputs.token }}
+          # Volle Historie für tools/extension-version.mjs (sucht den letzten Zähler-Commit, diff't Spannen).
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # 04.12.2026, Lauf 47394846709: `git fetch --unshallow --filter=tree:0` stürzte ab ("BUG: builtin/pack-objects.c:5098",
+      # Exit 128; git-Fehler bei unshallow plus Partial-Filter auf flachem Checkout). Deshalb holt der Checkout die Historie
+      # selbst (`fetch-depth: 0`), ohne Filter: das Skript liest per `git show` Manifest-Blobs, die ein Filter einzeln nachladen müsste.
       - name: Version zählen
         env:
           VOR_PUSH: ${{ github.event.before }}
         run: |
-          git fetch --quiet --unshallow --filter=tree:0 origin main
           node tools/extension-version.mjs --rueckfall "$VOR_PUSH"
 
       - name: Zähler committen

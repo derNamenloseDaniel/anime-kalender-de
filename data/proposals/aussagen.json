@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "stand": "2026-12-04",
+  "stand": "2026-12-01",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "aussagen": [
     {
@@ -1864,6 +1864,2317 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 328
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|A Certain Dark Item||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "85ca704e07c3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "A Certain Dark Item",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»A Certain Dark Item«\nStart: 9. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 186742,
+          "name": "A Certain Dark Item",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-09",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 303
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|A Tale of the Secret Saint||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e2b096020203",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "A Tale of the Secret Saint",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "15:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»A Tale of the Secret Saint«\nStart: 3. Oktober 2026\nSimulcast: Samstag um 15:00 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 187402,
+          "name": "A Tale of the Secret Saint",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 312
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Battle Spirits [Re]: Zekkai no Kuu||start|",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "b97a6758b592",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Battle Spirits [Re]: Zekkai no Kuu",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2026-10-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Battle Spirits [Re]: Zekkai no Kuu«\nStart: 6. Oktober 2026\nStream: Noch nicht angekündigt",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 264
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Blue Legend Welsh & Shedar||start|",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "348e85adb0ab",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Blue Legend Welsh & Shedar",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2026-10-02",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Blue Legend Welsh & Shedar«\nStart: 2. Oktober 2026\nStream: Noch nicht angekündigt",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 316
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Devils‘ Crest||start|primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "f3653bc920b4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Devils‘ Crest",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "datum": "2026-11-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Devils‘ Crest«\nStart: 6. November 2026\nSprache: Japanisch (UT)\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 203275,
+          "name": "Devils' Crest",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 270
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Dragon Ball Super: Beerus||start|adn+crunchyroll+netflix",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "d785821538eb",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dragon Ball Super: Beerus",
+        "art": "start",
+        "plattformen": [
+          "adn",
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2026-10-11",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Dragon Ball Super: Beerus«\nStart: 11. Oktober 2026\nSprache: Japanisch (UT)\nStream: ADN, Crunchyroll, Netflix",
+        "zuordnung": {
+          "anilistId": 206814,
+          "name": "Dragon Ball Super: Beerus",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "dragon-ball-super-beerus-netflix",
+            "firstEpisodeDate": "2026-10-18"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-11",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 250
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Dreamland||start|adn+crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e74ded68a0cc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dreamland",
+        "art": "start",
+        "plattformen": [
+          "adn",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-16",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Dreamland«\nStart: 16. Oktober 2026\nSprache: Japanisch (UT)\nStream: ADN, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 114466,
+          "name": "DREAMLAND",
+          "wie": "name-genau",
+          "abstandTage": 3210
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 371
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "31044e926784",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "16:30",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé«\nStart: 4. Oktober 2026\nSimulcast: Sonntag um 16:30 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 200455,
+          "name": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 338
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|From Far Away||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "df5b6b9a0dee",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "From Far Away",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»From Far Away«\nStart: 4. Oktober 2026\nSimulcast: Sonntag um 18:00 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 209463,
+          "name": "From Far Away",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Full Clearing Another World under a Goddess with Zero Believers||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "aa0c068a0696",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Full Clearing Another World under a Goddess with Zero Believers",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-11",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Full Clearing Another World under a Goddess with Zero Believers«\nStart: 11. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 205896,
+          "name": "Full Clearing Another World under a Goddess with Zero Believers",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-11",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 289
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "68d7767eaacd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "14:30",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!«\nStart: 5. Oktober 2026\nSimulcast: Montag um 14:30 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 207191,
+          "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-05",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 259
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|I’m Dating a Dark Summoner!||start|",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "fd4e6fc827df",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I’m Dating a Dark Summoner!",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2026-10-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»I’m Dating a Dark Summoner!«\nStart: 4. Oktober 2026\nStream: Noch nicht angekündigt",
+        "zuordnung": {
+          "anilistId": 208025,
+          "name": "I'm Dating a Dark Summoner",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 272
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Magic Knight Rayearth||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "ce461c37bc5e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magic Knight Rayearth",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen"
+        ],
+        "zitat": "»Magic Knight Rayearth«\nStart: 7. Oktober 2026\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 178868,
+          "name": "Magic Knight Rayearth",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-07",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 220
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "2ff88c246325",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "20:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!«\nStart: 3. Oktober 2026\nSimulcast: Samstag um 20:00 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 202250,
+          "name": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 215
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Magical Explorer||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4ae730c2d372",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Explorer",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Magical Explorer«\nStart: 3. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 169581,
+          "name": "Magical Explorer",
+          "wie": "name-genau",
+          "abstandTage": 6
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 335
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Nia Liston: The Merciless Maiden||start|adn",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e0f82b372106",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Nia Liston: The Merciless Maiden",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2026-10-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "14:55",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Nia Liston: The Merciless Maiden«\nStart: 6. Oktober 2026\nSimulcast: Dienstag um 14:55 Uhr\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 206949,
+          "name": "Nia Liston: The Merciless Maiden",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-06",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 199
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Overgeared||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "02bac522b5ae",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Overgeared",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-09-27",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "zeit": "16:30",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "»Overgeared«\nStart: 27. September 2026\nSimulcast: Sonntag um 16:30 Uhr\nSprache: Deutsch, Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 212888,
+          "name": "Overgeared",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "cr-GT00384004",
+            "firstEpisodeDate": "2026-09-27"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-09-27",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 332
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "ac110714bd46",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "zeit": "16:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "»Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!«\nStart: 4. Oktober 2026\nSimulcast: Sonntag um 16:00 Uhr\nSprache: Deutsch, Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 186541,
+          "name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "cr-GT00384006",
+            "firstEpisodeDate": "2026-10-04"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 335
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Romelia War Chronicle||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "8414760ab7e7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Romelia War Chronicle",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Romelia War Chronicle«\nStart: 3. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 180894,
+          "name": "Romelia War Chronicle",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 189
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|So What’s Wrong with Getting Reborn as a Goblin?||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "71a2e848d90f",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "So What’s Wrong with Getting Reborn as a Goblin?",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-10-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "15:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»So What’s Wrong with Getting Reborn as a Goblin?«\nStart: 5. Oktober 2026\nSimulcast: Montag um 15:00 Uhr\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 209219,
+          "name": "So What's Wrong with Getting Reborn as a Goblin?",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-05",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 215
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|Suikoden: The Anime||start|adn+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "14a78b4daeb1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Suikoden: The Anime",
+        "art": "start",
+        "plattformen": [
+          "adn",
+          "primevideo"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "13:00",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Suikoden: The Anime«\nStart: 3. Oktober 2026\nSimulcast: Samstag um 13:00 Uhr\nSprache: Japanisch (UT)\nStream: ADN, Prime Video",
+        "zuordnung": {
+          "anilistId": 187316,
+          "name": "Suikoden: The Anime",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 207
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "d2dbebc50ce5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life«\nStart: 6. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 207329,
+          "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-06",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 187
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|The Vermilion Mask||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e5ac209c132a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Vermilion Mask",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen"
+        ],
+        "zitat": "»The Vermilion Mask«\nStart: 10. Oktober 2026\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 195571,
+          "name": "The Vermilion Mask",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-10",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 273
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/|The World’s Strongest Witch||start|crunchyroll",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "3165c1abc229",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1055344/fantasy-isekai-herbst-2026/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The World’s Strongest Witch",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-10-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The World’s Strongest Witch«\nStart: 7. Oktober 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 211778,
+          "name": "The World’s Strongest Witch",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-07",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 205
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|Aoashi|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4c150813404e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Aoashi",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "11:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Aoashi« – Staffel 2\nEpisoden: 1 von 24 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 11:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 191788,
+          "name": "Aoashi Staffel 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 222
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "ce48938a16c7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "16:30",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé«\nEpisoden: 1 von 12 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 16:30 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 200455,
+          "name": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|From Far Away||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e3c9ffbbf1f8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "From Far Away",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»From Far Away«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 209463,
+          "name": "From Far Away",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 305
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|Hotel Inhumans|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "8bab69042096",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Hotel Inhumans",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "17:15",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Hotel Inhumans« – Staffel 2\nEpisoden: 1 von 13 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 17:15 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 199426,
+          "name": "Hotel Inhumans (2026)",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 286
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4a66fe16a662",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "zeit": "16:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!«\nEpisoden: 1 verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Sonntag um 16:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 186541,
+          "name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "cr-GT00384006",
+            "firstEpisodeDate": "2026-10-04"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 301
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/|Uncle’s Obsession with Cute Things||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "1d4bd733b0ae",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Uncle’s Obsession with Cute Things",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "16:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Uncle’s Obsession with Cute Things«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 16:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 202079,
+          "name": "Uncle’s Obsession with Cute Things",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-04",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 280
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/|Blue Box|Staffel 2|start|netflix",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "164643bbe0f8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Blue Box",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Blue Box« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Sonntag eine neue Episode\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 189123,
+          "name": "Blue Box: Staffel 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-189123-netflix",
+            "firstEpisodeDate": "2026-10-04"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 313
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/|Ranma 1/2|Staffel 3|start|netflix",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "9ed55cb3e05b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Ranma 1/2",
+        "zusatz": "Staffel 3",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Ranma 1/2« – Staffel 3\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag eine neue Episode\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 209872,
+          "name": "Ranma 1/2: Staffel 3",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "ranma-s3-folge1-netflix",
+            "firstEpisodeDate": "2026-10-05"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 304
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/|Tougen Anki|Staffel 2|start|netflix",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4b415b2198ec",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tougen Anki",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tougen Anki« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Freitag eine neue Episode\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 204650,
+          "name": "Tougen Anki Season 2",
+          "wie": "name+start",
+          "abstandTage": 2
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-02",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 358
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/|Die sieben Ritter des Königreichs der Marronniers||start|primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "01694c1930aa",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Die sieben Ritter des Königreichs der Marronniers",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Die sieben Ritter des Königreichs der Marronniers« (Simulcast)\n»Die sieben Ritter des Königreichs der Marronniers« (Simulcast)\nEpisoden: 1 von 20 verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Samstag eine neue Episode\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 212799,
+          "name": "Die sieben Ritter des Königreichs der Marronniers",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "seven-knights-marronnier-kingdom-primevideo",
+            "firstEpisodeDate": "2026-10-03"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 374
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/|Tank Chair||start|primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4b1c2bfa5c2e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tank Chair",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tank Chair« (Simulcast)\n»Tank Chair« (Simulcast)\nEpisoden: 1 verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Sonntag eine neue Episode\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 209499,
+          "name": "Tank Chair",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "tank-chair-primevideo",
+            "firstEpisodeDate": "2026-10-04"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 335
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/|Sengoku Night Blood||start|primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "35e29d2655c5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/",
+          "veroeffentlicht": "2026-10-04",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sengoku Night Blood",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "datum": "2026-10-04",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Sengoku Night Blood«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: wieder verfügbar\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 98603,
+          "name": "Sengoku Night Blood",
+          "wie": "name-genau",
+          "abstandTage": 3288
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 391
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|#I’m Looking for a Zombie||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "4a81c8fc6ce4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "#I’m Looking for a Zombie",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "17:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»#I’m Looking for a Zombie«\nEpisoden: 1 von 12 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 17:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 199007,
+          "name": "#I’m Looking for a Zombie",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 311
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|A Tale of the Secret Saint||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "e81801c65013",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "A Tale of the Secret Saint",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "15:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»A Tale of the Secret Saint«\nEpisoden: 2 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 15:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 187402,
+          "name": "A Tale of the Secret Saint",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 314
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Black Clover Second Season||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "53bb9e9f26d5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Black Clover Second Season",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "angekuendigt",
+        "woechentlich": true,
+        "zeit": "17:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Hinweis: Synchronisation angekündigt",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Black Clover Second Season«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 17:00 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 195604,
+          "name": "Black Clover: Staffel 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "black-clover-s2-crunchyroll",
+            "firstEpisodeDate": "2026-10-03"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Keroro☆||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "deb1431fc8dc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Keroro☆",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "03:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Keroro☆«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 03:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 216557,
+          "name": "KERORO☆",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 148
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "b9790dbee02e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "20:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 20:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 202250,
+          "name": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 252
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Magical Explorer||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "94e7123b216f",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Explorer",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:30",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Magical Explorer«\nEpisoden: 2 von 13 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 18:30 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 169581,
+          "name": "Magical Explorer",
+          "wie": "name+start",
+          "abstandTage": 6
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 282
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Romelia War Chronicle||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "bf56a894d0be",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Romelia War Chronicle",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "15:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Romelia War Chronicle«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 15:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 180894,
+          "name": "Romelia War Chronicle",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 328
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/|Vertex Force||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "840c939b7336",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1057187/crunchyroll-black-clover-second-season-und-mehr/",
+          "veroeffentlicht": "2026-10-03",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Vertex Force",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-03",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Vertex Force«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 209562,
+          "name": "VERTEX FORCE",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-03",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 254
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/|Detektiv Conan: The Counterfeit Crime Case of Ultra 30||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "0270390c1f26",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Detektiv Conan: The Counterfeit Crime Case of Ultra 30",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Detektiv Conan: The Counterfeit Crime Case of Ultra 30«\nLaufzeit: 93 Minuten\nSprache: Japanisch (UT)\nStream: Prime Video, Crunchyroll",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 329
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/|Die Tagebücher der Apothekerin|Staffel 3|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "b258bad7715e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Die Tagebücher der Apothekerin",
+        "zusatz": "Staffel 3",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "angekuendigt",
+        "woechentlich": true,
+        "zeit": "17:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Hinweis: Synchronisation angekündigt",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Die Tagebücher der Apothekerin« – Staffel 3\nEpisoden: 1 von 24 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Freitag um 17:00 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 195516,
+          "name": "Die Tagebücher der Apothekerin: Staffel 3 - Cour 1",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "apothecary-diaries-s3-cour1",
+            "firstEpisodeDate": "2026-10-02"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-02",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 392
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/|FX Fighter Kurumi-chan||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "54ede0f0a6d7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "FX Fighter Kurumi-chan",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "14:30",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»FX Fighter Kurumi-chan«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Donnerstag um 14:30 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 206401,
+          "name": "FX Fighter Kurumi-chan",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 227
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/|The Prince of Tennis II U-17 WORLD CUP: Final Member Selection Match||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "8a48958f4d3d",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Prince of Tennis II U-17 WORLD CUP: Final Member Selection Match",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»The Prince of Tennis II U-17 WORLD CUP: Final Member Selection Match«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Donnerstag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 199068,
+          "name": "The Prince of Tennis II: U-17 World Cup - Selection Match",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-09-30",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 171
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/|Tougen Anki|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "5dc30eb97b41",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056817/crunchyroll-apothecary-diaires-staffel-3-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tougen Anki",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tougen Anki« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Freitag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 204650,
+          "name": "Tougen Anki Season 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2026-10-02",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 401
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056837/joyn-plus-hells-paradise-und-mehr/|Dororo||start|joyn+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "312096a8c044",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056837/joyn-plus-hells-paradise-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dororo",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Dororo«\nEpisoden: 24 (komplett)\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "offen": {
+          "grund": "2 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 101347,
+              "name": "Dororo",
+              "jpStart": "2019-01-07"
+            },
+            {
+              "id": 5760,
+              "name": "Dororo (1969)",
+              "jpStart": "1969-04-06"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 333
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056837/joyn-plus-hells-paradise-und-mehr/|Hell’s Paradise|Staffel 1|start|joyn+primevideo",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "19343ad8c3bc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056837/joyn-plus-hells-paradise-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Hell’s Paradise",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "deutsch": "ja",
+        "folgen": 13,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Hell’s Paradise« – Staffel 1\nEpisoden: 13 (komplett)\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 128893,
+          "name": "Hell’s Paradise",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "hells-paradise-s1-joyn",
+            "firstEpisodeDate": "2026-10-02"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 245
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/|Tokyo Revengers: War of the Three Titan Arc|Episode 1|start|disneyplus",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "8612dc693cee",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tokyo Revengers: War of the Three Titan Arc",
+        "zusatz": "Episode 1",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Tokyo Revengers: War of the Three Titan Arc« – Episode 1",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/|Honey Lemon Soda||start|disneyplus",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "113d64fa17b8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Honey Lemon Soda",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2026-11-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 3. November: »Honey Lemon Soda«\nAb 3. November: »Honey Lemon Soda«\nEpisoden: 12\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 175443,
+          "name": "Honey Lemon Soda",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "honey-lemon-soda-disneyplus",
+            "firstEpisodeDate": "2026-11-03"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 431
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/|Tokyo Revengers: War of the Three Titan Arc||start|disneyplus",
+      "erstGesehen": "2026-10-13",
+      "fingerabdruck": "96c76b130cff",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1056867/disney-plus-tokyo-revengers-simulcast-und-mehr/",
+          "veroeffentlicht": "2026-10-02",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tokyo Revengers: War of the Three Titan Arc",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2026-10-02",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "zeit": "19:00",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Tokyo Revengers: War of the Three Titan Arc«\nEpisoden: 1 verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Samstag um 19:00 Uhr\nStream: Disney+",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 279
       }
     },
     {
@@ -7906,254 +10217,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 364
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/|Call of the Night|Staffel 2|start|primevideo",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "f3d9e0c7cd7e",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
-          "veroeffentlicht": "2026-12-03",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Call of the Night",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-12-03",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "konfidenz": 0.8,
-        "gruende": [
-          "(Synchro)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Call of the Night« – Staffel 2 (Synchro)",
-        "zuordnung": {
-          "anilistId": 175914,
-          "name": "Call of the Night: Season 2",
-          "wie": "name-genau",
-          "abstandTage": 517
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "auto-175914-primevideo",
-            "firstEpisodeDate": "2026-11-20"
-          },
-          "hatSynchroBelege": true
-        }
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/|Call of the Night|Staffel 2|start|primevideo",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "3e43ce9f2bb1",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
-          "veroeffentlicht": "2026-12-03",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Call of the Night",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-12-03",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Call of the Night« – Staffel 2 (Synchro)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Die japanische Originalfassung war zuvor bereits verfügbar.\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 175914,
-          "name": "Call of the Night: Season 2",
-          "wie": "name-genau",
-          "abstandTage": 517
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "auto-175914-primevideo",
-            "firstEpisodeDate": "2026-11-20"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 302
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/|Overlord: The Sacred Kingdom||start|primevideo",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "265720206010",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
-          "veroeffentlicht": "2026-12-03",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Overlord: The Sacred Kingdom",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-12-03",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Overlord: The Sacred Kingdom«\nLaufzeit: 135 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 133845,
-          "name": "Overlord: The Sacred Kingdom",
-          "wie": "name-genau",
-          "abstandTage": 804
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-133845-primevideo",
-            "firstEpisodeDate": "2026-12-03"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 330
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/|Wolf Girl and Black Prince||start|primevideo",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "bb093cf68e58",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
-          "veroeffentlicht": "2026-12-03",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Wolf Girl and Black Prince",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-12-03",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Wolf Girl and Black Prince«\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
-        "zuordnung": {
-          "anilistId": 20701,
-          "name": "Wolf Girl & Black Prince",
-          "wie": "name-genau",
-          "abstandTage": 4442
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "auto-20701-primevideo",
-            "firstEpisodeDate": "2026-11-19"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 232
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/|Suzume||start|disneyplus",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "cdf373d159f1",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
-          "veroeffentlicht": "2026-12-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Suzume",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "datum": "2026-12-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Suzume«\nLaufzeit: 121 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: Disney+",
-        "zuordnung": {
-          "anilistId": 142770,
-          "name": "Suzume",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 405
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/|Naruto Shippuden|Staffel 5|start|disneyplus",
-      "erstGesehen": "2026-12-04",
-      "fingerabdruck": "1badf328dac8",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
-          "veroeffentlicht": "2026-12-01",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Naruto Shippuden",
-        "zusatz": "Staffel 5",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "datum": "2026-12-01",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Naruto Shippuden« – Staffel 5\nEpisoden: 65\nSprache: Deutsch, Japanisch (UT)\nStream: Disney+",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 354
       }
     }
   ]

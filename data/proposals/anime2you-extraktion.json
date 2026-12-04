@@ -2867,6 +2867,23 @@
     "1080719": {
       "am": "2026-12-04",
       "vorschlaege": 0
+    },
+    "1080740": {
+      "am": "2026-12-04",
+      "vorschlaege": 8
+    },
+    "1080788": {
+      "am": "2026-12-04",
+      "vorschlaege": 0
+    },
+    "1080817": {
+      "am": "2026-12-04",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1080841": {
+      "am": "2026-12-04",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -21563,6 +21580,190 @@
       "artikelId": "1080286",
       "artikel": "»The Apothecary Diaries«-Film erhält IMAX-Fassung + Laufzeit",
       "quelle": "https://www.anime2you.de/news/1080286/the-apothecary-diaries-film-erhaelt-imax-fassung/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "A Silent Voice",
+      "zitat": "»A Silent Voice« Laufzeit: 130 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Jujutsu Kaisen – Staffel 1",
+      "zitat": "»Jujutsu Kaisen« – Staffel 1 Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Kaiju No. 8 – Staffel 1",
+      "zitat": "»Kaiju No. 8« – Staffel 1 Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Miss Kobayashi’s Dragon Maid – Staffel 1",
+      "zitat": "»Miss Kobayashi’s Dragon Maid« – Staffel 1 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Miss Kobayashi’s Dragon Maid – Staffel 2",
+      "zitat": "»Miss Kobayashi’s Dragon Maid« – Staffel 2 Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "My Dress-Up Darling – Staffel 1",
+      "zitat": "»My Dress-Up Darling« – Staffel 1 Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Sailor Moon – Staffel 2",
+      "zitat": "»Sailor Moon« – Staffel 2 Episoden: 43 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "43 (komplett)",
+      "unsicher": "Laut den Extras ist Episode 89 nur im Original mit Untertiteln (OmU) enthalten, nicht durchgehend synchronisiert.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Suzume – 4K-Edition",
+      "zitat": "»Suzume« – 4K-Edition Laufzeit: 122 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080740",
+      "artikel": "Acht limitierte Blu-ray-Steelbooks von Crunchyroll ab sofort erhältlich",
+      "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
       "veroeffentlicht": "2026-12-04",
       "gelesenAm": "2026-12-04"
     }

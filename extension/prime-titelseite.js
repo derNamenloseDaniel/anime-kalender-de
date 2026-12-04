@@ -77,6 +77,31 @@ globalThis.akPrimeTitelErgebnis = (lauf, frameKennung, ok, url, frischGemeldet) 
   if (ok && url && frameKennung === lauf.titel) frischGemeldet.add(url)
 }
 
+/*
+  Der Frame fand die Seite ohne Melde-Angebot („gemeldet ✓“, kein Knopf) und sendete nichts, der Worker führt die Adresse aber
+  weiter als Ziel: Der Titel ist nicht durchgegangen, sondern gehört mit Grund in die Handliste (Railgun S, 04.12.2026:
+  „Alles geprüft“, 1/10, nach dem Neuladen wieder offen). Gibt den Grund zurück, sonst `null`.
+*/
+globalThis.akPrimeNichtGesendet = (lauf, frameKennung, daten, url, standZiele) =>
+  daten?.ok && !daten.gesendet && url && frameKennung === lauf.titel && standZiele?.has(url)
+    ? `nichts gesendet (${String(daten.grund ?? 'ohne Angabe')}), der Worker führt die Seite weiter offen`
+    : null
+
+/* Bucht die Antwort eines Frames: Seitenzahl, Karten-Haken (auch gesichert) und Handliste. `sichern(kennung)` schreibt den Haken fort. */
+globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbstGemeldet, name, sichern) => {
+  if (daten.ok && daten.gesendet) {
+    lauf.seiten = (lauf.seiten ?? 0) + 1
+    /* Die Zeile einer gewählten Karte ist sofort erledigt, nicht erst nach dem nächsten Abruf des Briefkastens. */
+    if (lauf.suche) {
+      const karte = globalThis.akPrimeEintragKennung(kennung)
+      selbstGemeldet.add(karte)
+      void Promise.resolve(sichern(karte)).catch(() => {})
+    }
+  }
+  const grund = globalThis.akPrimeNichtGesendet(lauf, kennung, daten, url, standZiele)
+  if (grund) globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund))
+}
+
 /* Startkennung eines Titels: die gti aus JustWatchs Adresse, sonst die Kennung der Titelseite. */
 globalThis.akPrimeStartKennung = (url, kennungAus) =>
   /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/.exec(String(url ?? ''))?.[1] ?? kennungAus(url)

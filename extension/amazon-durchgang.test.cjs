@@ -103,6 +103,9 @@ function kontextVorgaben(w, fenster, speicher, suchen) {
       SUCHE: { titel: 'Anonymous Noise', url: 'https://www.amazon.de/s?k=Anonymous+Noise&i=instant-video' },
     },
     fertig: () => false,
+    standZiele: null,
+    speicherLesen: async () => ({}),
+    speicherSchreiben: async () => {},
     listenId: 'B07VP6VPVR',
     kennungAus: (url) => /\/detail\/([A-Z0-9]+)/.exec(url)?.[1] ?? null,
     gesehen: { seite: { staffeln: STAFFELN } },
@@ -156,7 +159,7 @@ function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswah
   /** Ein Frame meldet sein Ergebnis — so, wie `frameFertig()` es schickt. */
   w.ergebnis = (el, daten) => {
     kontext.__el = el
-    kontext.__daten = { ok: true, grund: 'gemeldet', staffeln: [], ...daten }
+    kontext.__daten = { ok: true, grund: 'gemeldet', gesendet: true, staffeln: [], ...daten }
     vm.runInContext('primeFrameErgebnis(__el, __daten)', kontext)
   }
   w.takt = (ms = 500) => {
@@ -184,7 +187,7 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
 
   /* Die Antwort kommt als `message` an, wie `frameFertig()` sie schickt — nur vom eigenen Frame und eigenen Ursprung. */
   const hoerer = vm.runInContext('primeHoerer', k)
-  const antwort = (origin, source) => ({ data: { marke: 'ak-prime-frame', ok: true, grund: 'gemeldet', hier: 'B07VP6VPVR', staffeln: STAFFELN }, origin, source })
+  const antwort = (origin, source) => ({ data: { marke: 'ak-prime-frame', ok: true, grund: 'gemeldet', gesendet: true, hier: 'B07VP6VPVR', staffeln: STAFFELN }, origin, source })
   hoerer(antwort('https://fremd.example', w.offen()[0].contentWindow))
   pruefe('Hörer: eine Antwort von fremdem Ursprung zählt nicht', w.lauf().seiten === 0 && w.offen().length === 1)
   hoerer(antwort('https://www.amazon.de', {}))
@@ -334,6 +337,22 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   pruefe('Frame: der Handler sagt gemeldet, die Antwort geht an die Seite', d?.marke === 'ak-prime-frame' && d.ok === true && d.grund === 'gemeldet', d)
   pruefe('Frame: die Antwort trägt die Staffelliste', d?.staffeln?.length === 9 && d.staffeln[0].kennung === NARUTO[0], d?.staffeln)
   pruefe('Frame: gelungen, also kein Tagebuch in der Antwort', d.tagebuch === undefined, d.tagebuch)
+  pruefe('Frame: nach dem Klick und der Meldung trägt die Antwort gesendet: true (04.12.2026)', d.gesendet === true, d)
+
+  /* Eine Seite ohne Angebot („gemeldet ✓“) ist ok, aber nichts wurde gesendet: die Seite darf daraus keine Marke machen. */
+  const stumm = welt({ imFrame: true })
+  stumm.zeige('gemeldet ✓', 5000)
+  pruefe('Frame: „gemeldet ✓“ ohne Angebot endet ok, aber gesendet: false', stumm.gepostet[0]?.ok === true && stumm.gepostet[0].gesendet === false, stumm.gepostet[0])
+  pruefe('Frame: kein Klick auf eine gesperrte Seite', stumm.geklickt === 0)
+
+  /* Die Seite: dieselbe Antwort ohne `gesendet` zählt nicht, setzt keine Marke und steht mit Grund in der Handliste, solange der Worker die Adresse führt. */
+  const eltern = welt()
+  eltern.kontext.standZiele = new Set(['https://www.amazon.de/gp/video/detail/B07VP6VPVR'])
+  vm.runInContext('primeLaufStarten()', eltern.kontext)
+  eltern.ergebnis(eltern.offen()[0], { gesendet: false, grund: 'gemeldet ✓', staffeln: [] })
+  pruefe('Seite: Antwort ohne Senden zählt nicht als gemeldete Seite', (eltern.lauf()?.seiten ?? 0) === 0, eltern.lauf()?.seiten)
+  pruefe('Seite: … und setzt keine Marke frischGemeldet', eltern.kontext.frischGemeldet.size === 0, [...eltern.kontext.frischGemeldet])
+  pruefe('Seite: … und der Titel steht mit Grund in der Handliste, solange der Worker ihn führt', /nichts gesendet/.test((eltern.lauf()?.uebersprungen ?? eltern.ende()?.uebersprungen ?? []).join()), eltern.lauf()?.uebersprungen ?? eltern.ende())
 
   /* Dropdown-Einträge reisen mit Link und Auswahl-Flag, sonst unterscheidet der Lauf Staffeln einer ASIN nicht. */
   const dd = welt({ imFrame: true })

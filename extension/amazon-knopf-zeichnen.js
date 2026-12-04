@@ -137,7 +137,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     const zielTitel = eintrag?.ausSuche ? (eintrag.titel ?? '') : ''
     const kurz = zielTitel.length > 38 ? zielTitel.slice(0, 36) + '…' : zielTitel
     // Eine Seite außerhalb der Prüfliste sagt es in der Kopfzeile des Kastens; am Knopf steht, was er tut.
-    const zielTeil = kurz ? ` · melden als „${kurz}"` : eintrag.unbekannt ? ' · Sprache melden' : ' · melden'
+    const zielTeil = kurz ? ` · melden als „${kurz}"` : eintrag.unbekannt ? ' · Sprache melden' : wiedervorlage(listenId) ? ' · erneut melden' : ' · melden'
     const neuerText = `${sprachStand}${umfangTeil}${staffelText2 ?? ''}${zugang}${kanalHinweis}${zielTeil}`
     /*
       **Jeder Wechsel der Beschriftung wird mitgeschrieben.**

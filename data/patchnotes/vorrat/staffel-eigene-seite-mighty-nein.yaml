@@ -1,0 +1,5 @@
+kategorie: feature
+text: Angekündigte Staffeln haben eine eigene Seite
+untertitel: The Mighty Nein Staffel 2 mit Termin und Quellen
+wartetAuf: "Erster Bestandsbau nach dem Merge (schneidet The Mighty Nein in zwei Titel). Probe: public/data/cartoons.json hat -219080 mit episodes 8 und 7000004 „The Mighty Nein – Staffel 2“, releases.json hängt the-mighty-nein-s2-primevideo an 7000004. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-11-26'

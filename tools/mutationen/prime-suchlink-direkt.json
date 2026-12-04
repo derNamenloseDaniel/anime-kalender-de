@@ -609,13 +609,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:37 Parameter am Aufrufort entfernt Map (1. von 1)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:39 Parameter am Aufrufort entfernt Map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "new Map(titles.map((t) => [t.id, t]))",
         "ersetze": "new Map()",
-        "zeile": 37
+        "zeile": 39
       }
     ],
     "tests": [
@@ -623,13 +623,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:37 Parameter am Aufrufort entfernt titles.map (1. von 1)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:39 Parameter am Aufrufort entfernt titles.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "titles.map((t) => [t.id, t])",
         "ersetze": "titles.map()",
-        "zeile": 37
+        "zeile": 39
       }
     ],
     "tests": [
@@ -637,13 +637,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:41 || → &&",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:44 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "r.platform !== 'primevideo' || r.releaseType === 'disc' || r.buyUrl",
         "ersetze": "r.platform !== 'primevideo' || r.releaseType === 'disc' && r.buyUrl",
-        "zeile": 41
+        "zeile": 44
       }
     ],
     "tests": [
@@ -651,13 +651,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:41 || → &&",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:44 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "r.platform !== 'primevideo' || r.releaseType === 'disc'",
         "ersetze": "r.platform !== 'primevideo' && r.releaseType === 'disc'",
-        "zeile": 41
+        "zeile": 44
       }
     ],
     "tests": [
@@ -665,13 +665,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:41 !== → ===",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:44 !== → ===",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "r.platform !== 'primevideo'",
         "ersetze": "r.platform === 'primevideo'",
-        "zeile": 41
+        "zeile": 44
       }
     ],
     "tests": [
@@ -679,13 +679,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:41 === → !==",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:44 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "r.releaseType === 'disc'",
         "ersetze": "r.releaseType !== 'disc'",
-        "zeile": 41
+        "zeile": 44
       }
     ],
     "tests": [
@@ -693,13 +693,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:42 && → ||",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:45 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "r.platformUrl && !istKeineTitelseite(r.platformUrl)",
         "ersetze": "r.platformUrl || !istKeineTitelseite(r.platformUrl)",
-        "zeile": 42
+        "zeile": 45
       }
     ],
     "tests": [
@@ -707,13 +707,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:42 Parameter am Aufrufort entfernt istKeineTitelseite (1. von 1)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:45 Parameter am Aufrufort entfernt istKeineTitelseite (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "istKeineTitelseite(r.platformUrl)",
         "ersetze": "istKeineTitelseite()",
-        "zeile": 42
+        "zeile": 45
       }
     ],
     "tests": [
@@ -721,13 +721,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:43 Parameter am Aufrufort entfernt titelNachId.get (1. von 1)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:46 Parameter am Aufrufort entfernt titelNachId.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "titelNachId.get(r.titleId)",
         "ersetze": "titelNachId.get()",
-        "zeile": 43
+        "zeile": 46
       }
     ],
     "tests": [
@@ -735,13 +735,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:45 Argumente getauscht adresseDesWegs",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Argumente getauscht adresseDesWegs",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "adresseDesWegs(r, titel)",
         "ersetze": "adresseDesWegs(titel, r)",
-        "zeile": 45
+        "zeile": 48
       }
     ],
     "tests": [
@@ -749,13 +749,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:45 Parameter am Aufrufort entfernt adresseDesWegs (1. von 2)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Parameter am Aufrufort entfernt adresseDesWegs (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "adresseDesWegs(r, titel)",
         "ersetze": "adresseDesWegs(titel)",
-        "zeile": 45
+        "zeile": 48
       }
     ],
     "tests": [
@@ -763,96 +763,12 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:45 Parameter am Aufrufort entfernt adresseDesWegs (2. von 2)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Parameter am Aufrufort entfernt adresseDesWegs (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "adresseDesWegs(r, titel)",
         "ersetze": "adresseDesWegs(r)",
-        "zeile": 45
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:46 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, der Direktlink desselben Kanals liegt vor (${direkt})`)",
-        "ersetze": "void 0",
-        "zeile": 46
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:46 Parameter am Aufrufort entfernt probleme.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, der Direktlink desselben Kanals liegt vor (${direkt})`)",
-        "ersetze": "probleme.push()",
-        "zeile": 46
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:47 Parameter am Aufrufort entfernt auftragsIds.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "auftragsIds.has(r.titleId)",
-        "ersetze": "auftragsIds.has()",
-        "zeile": 47
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Parameter am Aufrufort entfernt geprueft.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "geprueft.has(r.titleId)",
-        "ersetze": "geprueft.has()",
-        "zeile": 48
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "ungeklaert.push(r.titleId)",
-        "ersetze": "void 0",
-        "zeile": 48
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
-    ]
-  },
-  {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:48 Parameter am Aufrufort entfernt ungeklaert.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "ungeklaert.push(r.titleId)",
-        "ersetze": "ungeklaert.push()",
         "zeile": 48
       }
     ],
@@ -865,7 +781,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, Titel ${r.titleId} steht auf keiner Suchauftragsliste`)",
+        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, der Direktlink desselben Kanals liegt vor (${direkt})`)",
         "ersetze": "void 0",
         "zeile": 49
       }
@@ -879,7 +795,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, Titel ${r.titleId} steht auf keiner Suchauftragsliste`)",
+        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, der Direktlink desselben Kanals liegt vor (${direkt})`)",
         "ersetze": "probleme.push()",
         "zeile": 49
       }
@@ -889,13 +805,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:51 Anweisung → if (false)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:50 Parameter am Aufrufort entfernt auftragsIds.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "return { probleme, ungeklaert }",
-        "ersetze": "{ if (false) return { probleme, ungeklaert } }",
-        "zeile": 51
+        "suche": "auftragsIds.has(r.titleId)",
+        "ersetze": "auftragsIds.has()",
+        "zeile": 50
       }
     ],
     "tests": [
@@ -903,13 +819,97 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:51 Objekt-Eigenschaft entfernt probleme",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:52 Parameter am Aufrufort entfernt geprueft.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "geprueft.has(r.titleId)",
+        "ersetze": "geprueft.has()",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:52 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "ungeklaert.push(r.titleId)",
+        "ersetze": "void 0",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:52 Parameter am Aufrufort entfernt ungeklaert.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "ungeklaert.push(r.titleId)",
+        "ersetze": "ungeklaert.push()",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:53 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, Titel ${r.titleId} steht auf keiner Suchauftragsliste`)",
+        "ersetze": "void 0",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:53 Parameter am Aufrufort entfernt probleme.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "probleme.push(`${r.slug}: Pille führt in die Suche, Titel ${r.titleId} steht auf keiner Suchauftragsliste`)",
+        "ersetze": "probleme.push()",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:55 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-3-termin-suchen.ts",
+        "suche": "return { probleme, ungeklaert, wartet }",
+        "ersetze": "{ if (false) return { probleme, ungeklaert, wartet } }",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-prime-suchlink-direkt.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-3-termin-suchen.ts:53 Objekt-Eigenschaft entfernt probleme",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "probleme",
         "ersetze": "...{}",
-        "zeile": 51
+        "zeile": 53
       }
     ],
     "tests": [
@@ -917,13 +917,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:51 Objekt-Eigenschaft entfernt ungeklaert",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:55 Objekt-Eigenschaft entfernt ungeklaert",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
         "suche": "ungeklaert",
         "ersetze": "...{}",
-        "zeile": 51
+        "zeile": 55
       }
     ],
     "tests": [

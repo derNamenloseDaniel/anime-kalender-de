@@ -55,7 +55,7 @@ import yaml from 'js-yaml'
 import { nimmJa } from './lib/dub-bereiche.ts'
 import { findeKonflikte, findeVereinte } from './lib/dub-konflikt.ts'
 import { findeSchrumpf } from './lib/dub-schrumpf.ts'
-import { findeAnbieterZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
+import { findeAnbieterZaehlung, findeHalbierteZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
 import { findeUnbestaetigteSumme, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche } from './lib/staffelsumme.ts'
 import { findeVoraussichtlichImBestand } from './lib/voraussichtlich-pruefung.ts'
 import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
@@ -334,6 +334,15 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
     console.log(`VERSTÖSSE: ${falsch.length}`)
     process.exit(1)
   }
+  /* Kurzserien, bei denen Netflix zwei Folgen zu einer fasst (Titipo 13 + 13 gegen 26 + 26): der Bereich steht in unserer Zählung oder trägt den Umrechnungsvermerk, sonst mischt die Anzeige zwei Zählweisen. */
+  const halbiert = findeHalbierteZaehlung(rohBelege as DubCheck[], listen, (id) => netflixKennungen(nachId.get(id)?.streams), (kennung) => titel.filter((t) => netflixKennungen(t.streams).includes(kennung)))
+  if (halbiert.length) {
+    warn(`Abbruch: ${halbiert.length} Handbeleg(e) mit Netflix-Zählung gegen unsere doppelt so hohe Folgenzahl:`)
+    for (const f of halbiert) warn(`   ${f}`)
+    console.log(`VERSTÖSSE: ${halbiert.length}`)
+    process.exit(1)
+  }
+  log('✓ Kein Netflix-Bereich einer Kurzserie steht in halbierter Netflix-Zählung gegen unsere Folgenzahl.')
   const mitVermerk = (rohBelege as DubCheck[]).filter((b) => b.platform === 'netflix' && b.note?.includes(UMRECHNUNGS_VERMERK)).length
   log(`✓ Kein Netflix-Bereich steht in Staffelzählung einer Liste ohne Staffel 1 (${mitVermerk} Beleg(e) mit Umrechnungsvermerk).`)
   const ohneBestaetigung = findeUnbestaetigteSumme(rohBelege as DubCheck[])

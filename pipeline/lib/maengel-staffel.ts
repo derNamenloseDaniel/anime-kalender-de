@@ -32,6 +32,16 @@ function befundVon(zaehlweisen: number[][], folgen: number[]): StaffelBefund | u
   return zaehlweisen.some((z) => !je(z)) ? undefined : je(zaehlweisen[0])
 }
 
+/**
+ * Passt zur Staffelliste des Anbieters nur die halbierte Zählweise (reine Kurzserien, Titipo: 26 + 26 gegen 13 + 13), nicht die des Katalogs?
+ * Dann zählt Netflix anders als wir, und ein Bereich in Netflix-Nummern stünde gegen unsere Folgenzahl.
+ */
+export function nurHalbierteZaehlweisePasst(ts: Title[], folgen: number[]): boolean {
+  if (!ts.length || !folgen.length || ts.some((t) => !t.episodes) || !ts.every((t) => t.format === 'TV_SHORT')) return false
+  const katalog = ts.map((t) => t.episodes!)
+  return befundVon([katalog], folgen) !== undefined && befundVon([katalog.map((n) => Math.ceil(n / 2))], folgen) === undefined
+}
+
 /** Erklärt die laufende Staffel den Befund ganz? Ohne die laufenden Titel und ebenso viele letzte Listenstaffeln passt der Rest zur Liste. */
 export function laufendErklaert(ts: Title[], folgen: number[], laeuft: (t: Title) => boolean): boolean {
   const fertig = ts.filter((t) => !laeuft(t))

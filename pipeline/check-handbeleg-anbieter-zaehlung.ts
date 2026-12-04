@@ -3,7 +3,9 @@
  * Netflix führte nur Staffel 2 (49 Folgen), der Handbeleg "Folgen 2–48" stand als unsere Zählung (richtig: 53–99).
  * Der Handbeleg ohne `url` trägt die Adresse nur über den Titel; die Staffel-Paarung darf eine Liste ab Staffel 2 nicht auf unseren ersten Titel legen.
  */
-import { findeAnbieterZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
+import { findeAnbieterZaehlung, findeHalbierteZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
+import { nurHalbierteZaehlweisePasst } from './lib/maengel-staffel.ts'
+import type { Title } from '../shared/types.ts'
 import { ordneMeldungZu, ordneNachStaffelliste } from './lib/folgenbereiche.ts'
 
 let fehler = 0
@@ -37,6 +39,39 @@ pruefe('leere oder fehlende Liste kein Verstoß', gefunden({ ...beyblade, anilis
 pruefe('Titel mit zwei Adressen: nur die ohne Staffel 1 trifft', gefunden({ ...beyblade, anilistId: 900003 }).length === 1)
 pruefe('Titel ohne Netflix-Adresse kein Verstoß', gefunden({ ...beyblade, anilistId: 777 }).length === 0)
 pruefe('netflixKennungen liest nur Netflix-Verweise', netflixKennungen([{ platform: 'netflix', url: 'https://www.netflix.com/title/81924739' }, { platform: 'disneyplus', url: 'https://x/title/5' }, { platform: 'disneyplus', url: 'https://www.netflix.com/title/7' }, { platform: 'netflix', url: 'https://www.netflix.com/search?q=a' }]).join() === '81924739')
+
+// Halbierte Zählweise (Titipo, 04.12.2026): Netflix zählt 13 + 13, bei uns 26 + 26 — ein Bereich in Netflix-Nummern stünde neben "26".
+const titel = (id: number, episodes: number, format = 'TV_SHORT'): Title => ({ id, episodes, format }) as unknown as Title
+const an = (gruppe: Record<string, Title[]>) => (kennung: string): Title[] => gruppe[kennung] ?? []
+const halb: StaffelListen = {
+  '81099976': { staffeln: [{ seq: 1, folgen: 13 }, { seq: 2, folgen: 13 }] }, // Titipo
+  '80000001': { staffeln: [{ seq: 1, folgen: 26 }, { seq: 2, folgen: 26 }] }, // Kurzserie, Netflix zählt wie wir
+  '80000002': { staffeln: [{ seq: 1, folgen: 13 }, { seq: 2, folgen: 13 }] }, // Reihe aus Kurzserie und Serie
+  '80000003': { staffeln: [{ seq: 1, folgen: 12 }, { seq: 2, folgen: 12 }] }, // 24-Folgen-Serie in zwei Staffeln, Netflix zählt wie wir
+}
+const gruppen = {
+  '81099976': [titel(188066, 26), titel(188067, 26)], // gemischt 1: Titipo
+  '80000001': [titel(900101, 26), titel(900102, 26)], // einheitlich 1: Katalog passt
+  '80000002': [titel(900201, 26), titel(900202, 12, 'TV')], // einheitlich 2: eine Serie dabei, keine halbierte Zählung
+  '80000003': [titel(900301, 12, 'TV'), titel(900302, 12, 'TV')], // einheitlich 3
+  '80000004': [titel(900401, 26), titel(900402, 26)], // gemischt 2: andere Kurzserie, Liste 13 + 13
+}
+const halb2: StaffelListen = { ...halb, '80000004': { staffeln: [{ seq: 1, folgen: 13 }, { seq: 2, folgen: 13 }] } }
+const titipo = { anilistId: 188066, title: 'Titipo Titipo', platform: 'netflix', url: 'https://www.netflix.com/title/81099976', dubRanges: [{ from: 1, to: 13, dub: true }] }
+const halbGefunden = (b: object, l: StaffelListen = halb2): string[] => findeHalbierteZaehlung([b as never], l, () => [], an(gruppen))
+const titipoTreffer = halbGefunden(titipo)
+pruefe('Titipo: Bereich 1–13 in Netflix-Zählung neben 26 + 26 -> Verstoß mit Bereich und Liste', titipoTreffer.length === 1 && titipoTreffer[0]!.includes('1–13') && titipoTreffer[0]!.includes('13 + 13'), titipoTreffer)
+pruefe('zweite Kurzserie mit Liste 13 + 13 -> Verstoß', halbGefunden({ ...titipo, anilistId: 900401, url: 'https://www.netflix.com/title/80000004' }).length === 1)
+pruefe('Umrechnungsvermerk nimmt den Verstoß', halbGefunden({ ...titipo, note: `Folgen 1–26 — ${UMRECHNUNGS_VERMERK} Netflix zählt 13 Folgen` }).length === 0)
+pruefe('Kurzserie, Liste 26 + 26 (Netflix zählt wie wir): kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/80000001' }).length === 0)
+pruefe('Kurzserie mit Serie an derselben Adresse: kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/80000002' }).length === 0)
+pruefe('Serie 12 + 12 gegen Liste 12 + 12: kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/80000003' }).length === 0)
+pruefe('halbierte Zählweise, ohne Bereiche kein Verstoß', halbGefunden({ ...titipo, dubRanges: undefined }).length === 0)
+pruefe('andere Plattform kein Verstoß', halbGefunden({ ...titipo, platform: 'primevideo' }).length === 0)
+pruefe('Adresse über den Titel, wenn der Beleg keine url trägt', findeHalbierteZaehlung([{ ...titipo, url: undefined } as never], halb2, () => ['81099976'], an(gruppen)).length === 1)
+pruefe('Adresse ohne Titel oder ohne Liste: kein Verstoß', halbGefunden({ ...titipo, url: 'https://www.netflix.com/title/1' }).length === 0 && halbGefunden(titipo, {}).length === 0)
+pruefe('Titel ohne Folgenzahl: kein Verstoß', findeHalbierteZaehlung([titipo as never], halb2, () => [], () => [titel(1, 26), { id: 2, format: 'TV_SHORT' } as unknown as Title]).length === 0)
+pruefe('nurHalbierteZaehlweisePasst: ungerade Zahl wird aufgerundet (25 gegen 13)', nurHalbierteZaehlweisePasst([titel(1, 25)], [13]) && !nurHalbierteZaehlweisePasst([titel(1, 25)], [25]))
 
 // Schreibweg: Liste ab Staffel 2 wird keinem Titel zugeordnet, auch nicht dem einzigen.
 const unsere = [{ id: 165159, titel: 'Beyblade X', folgen: 100 }]

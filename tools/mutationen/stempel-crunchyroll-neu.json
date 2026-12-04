@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/stempel-nur.test.mjs"] },
+  { "name": "stempel:crunchyroll-neu Regel entfernt", "aenderungen": [{ "datei": "tools/stempel-nur.mjs", "suche": "  'data/crunchyroll-neu.json': ['geholtAm'],\n", "ersetze": "" }], "tests": ["node tools/stempel-nur.test.mjs"] },
+  { "name": "stempel:crunchyroll-neu falscher Schlüssel", "aenderungen": [{ "datei": "tools/stempel-nur.mjs", "suche": "'data/crunchyroll-neu.json': ['geholtAm']", "ersetze": "'data/crunchyroll-neu.json': ['gesehenAm']" }], "tests": ["node tools/stempel-nur.test.mjs"] },
+  { "name": "stempel:crunchyroll-neu jeder ISO-Wert ist Stempel", "aenderungen": [{ "datei": "tools/stempel-nur.mjs", "suche": "'data/crunchyroll-neu.json': ['geholtAm']", "ersetze": "'data/crunchyroll-neu.json': '*'" }], "tests": ["node tools/stempel-nur.test.mjs"] }
+]

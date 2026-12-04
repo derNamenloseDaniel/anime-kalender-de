@@ -59,6 +59,13 @@ export function ohneAnkuendigung<T extends { date: string; episode?: number; que
 export const KATALOG_URTEIL_STUNDEN = 24
 
 /**
+ * Höchstalter des Katalogstands beim Urteil. Der Stundenlauf holt den Katalog und prüft im selben Job; ist der Abruf
+ * ausgefallen, liegt der Stand vom letzten Commit in der Datei, und der kann seit der Stempelregel (`tools/stempel-nur.mjs`,
+ * `geholtAm` wird nur einmal täglich festgeschrieben) bis zu einem Tag alt sein. Dann lieber nicht urteilen.
+ */
+export const KATALOG_ALTER_MAX_STUNDEN = 3
+
+/**
  * Führt der Katalog die Serie in genau der Staffel, in der der Lauf sucht? Nur dann ist „nicht gefunden“ eine Auskunft.
  * Ascendance of a Bookworm (allein stehend, also Staffel 1 gerechnet) steht im Katalog als „Staffel 4“: Ohne diese Probe
  * hätten die pünktlichen Folgen 23 und 24 als ausgeblieben gegolten.
@@ -83,5 +90,6 @@ export function darfUrteilen(
   if (!katalog.staffelEindeutig || !katalog.geholtAm) return false
   const geholt = new Date(katalog.geholtAm).getTime()
   if (!(geholt >= katalog.frist.getTime())) return false
+  if (!(katalog.jetzt.getTime() - geholt <= KATALOG_ALTER_MAX_STUNDEN * 36e5)) return false
   return katalog.jetzt.getTime() - katalog.frist.getTime() <= KATALOG_URTEIL_STUNDEN * 36e5
 }

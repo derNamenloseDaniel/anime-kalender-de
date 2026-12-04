@@ -64,14 +64,26 @@ test('lastCount: 279 → 280 ist Rauschen, 280 → 0 und 0 → 5 sind echt (Wach
   assert.equal(z(0, 0), true)
 })
 
-test('geholtAm: crunchyroll-woche und tv-programm sind Stempel, crunchyroll-neu und adn-katalog-stand nicht (ein Programm liest sie)', () => {
+test('geholtAm: crunchyroll-woche, tv-programm und crunchyroll-neu sind Stempel, adn-katalog-stand nicht (ein Programm liest ihn)', () => {
   const datei = (zeit, rest) => JSON.stringify({ geholtAm: zeit, rest })
-  for (const pfad of ['data/crunchyroll-woche.json', 'data/tv-programm.json']) {
+  for (const pfad of ['data/crunchyroll-woche.json', 'data/tv-programm.json', 'data/crunchyroll-neu.json']) {
     assert.equal(aenderungNurStempel({ pfad, alt: datei('2026-11-29T09:00:00.000Z', 1), neu: datei('2026-11-29T10:00:00.000Z', 1) }), true, pfad)
     assert.equal(aenderungNurStempel({ pfad, alt: datei('2026-11-29T09:00:00.000Z', 1), neu: datei('2026-11-29T10:00:00.000Z', 2) }), false, pfad)
   }
-  assert.equal(aenderungNurStempel({ pfad: 'data/crunchyroll-neu.json', alt: datei('2026-11-29T09:00:00.000Z', 1), neu: datei('2026-11-29T10:00:00.000Z', 1) }), false)
   assert.equal(aenderungNurStempel({ pfad: 'data/adn-katalog-stand.json', alt: '{"22":"2026-11-29T09:00:00.000Z"}', neu: '{"22":"2026-11-29T10:00:00.000Z"}' }), false)
+})
+
+test('crunchyroll-neu: neue Folge, andere Felder oder ein zweiter Stempel unter anderem Schlüssel bleiben echte Änderungen', () => {
+  const pfad = 'data/crunchyroll-neu.json'
+  const folge = (n, extra = {}) => ({ serieId: 'G1', nummer: n, gesehenAm: '2026-12-04', ...extra })
+  const datei = (zeit, folgen) => JSON.stringify({ geholtAm: zeit, folgen })
+  const alt = datei('2026-12-04T10:01:26.352Z', [folge(1)])
+  assert.equal(aenderungNurStempel({ pfad, alt, neu: datei('2026-12-04T11:01:38.285Z', [folge(1)]) }), true)
+  assert.equal(aenderungNurStempel({ pfad, alt, neu: datei('2026-12-04T11:01:38.285Z', [folge(1), folge(2)]) }), false)
+  assert.equal(aenderungNurStempel({ pfad, alt, neu: datei('2026-12-04T11:01:38.285Z', [folge(1, { verfuegbarAb: '2026-12-04T09:00:00.000Z' })]) }), false)
+  // Nur `geholtAm` ist Stempel: ein ISO-Wert unter anderem Schlüssel (hier `verfuegbarAb`) zählt als Inhalt.
+  const mitAb = (ab) => datei('2026-12-04T10:00:00.000Z', [folge(1, { verfuegbarAb: ab })])
+  assert.equal(aenderungNurStempel({ pfad, alt: mitAb('2026-12-04T09:00:00.000Z'), neu: mitAb('2026-12-04T09:30:00.000Z') }), false)
 })
 
 test('12-verpasste-termine.md: nur die Zeile „Stand:“ ist ein Stempel', () => {

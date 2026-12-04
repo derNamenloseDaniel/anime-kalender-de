@@ -18,7 +18,7 @@ import { ausgabeDerPruefungen, probeQuarantaene } from './pr-quarantaene-probe.m
 import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zahlText } from './pr-bestand-zaehlen.mjs'
 
 const LISTE = 'tools/check-bestand-liste.txt'
-/** Kennung für einen roten Listenlauf ohne einzelne Prüfung (Liste unsortiert, Prüfung ändert Dateien): zählt immer als neu. */
+/** Kennung für einen roten Listenlauf ohne einzelne Prüfung (Liste mit Dublette, Prüfung ändert Dateien): zählt immer als neu. */
 const GANZE_LISTE = 'check:bestand-liste'
 /** Was der Basis-Worktree vom Arbeitsbaum teilt: Abhängigkeiten und den Cache, auf dem auch der PR gebaut hat. */
 const GETEILT = ['node_modules', 'data/cache']

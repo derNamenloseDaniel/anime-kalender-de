@@ -4,6 +4,7 @@
  * Eigene Attrappe-Welt, über `lauf` mit dem echten Ablauf; erwartete Werte stehen fest im Test (Zahlen, Zeilen, Reihenfolge der Aufrufe).
  */
 import * as merger from './nacht-merger.mjs'
+import { ghMitWiederholung } from './nacht-merger-welt.mjs'
 import { vorabGrund } from './nacht-merger-wahl.mjs'
 
 const { lauf, exitCode } = merger
@@ -246,6 +247,30 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   const w = welt([pr(95), pr(96)], { proPr: 5 })
   const r = lauf(w)
   pruefe('Vorgabe-Budget: 15 min tragen zwei PR mit je 5 ms Abfragezeit (Vorgabe nicht 0)', r.gemergt.join() === '95,96', w.log.zeilen)
+}
+
+{
+  // Auflage A1 (Prüfer 5981): die Hülle der echten Welt wiederholt GitHub-5xx, aber nie den PUT update-branch
+  const f502 = () => new Error('HTTP 502: Bad Gateway')
+  const zaehler = { put: 0, andere: 0 }
+  const h = ghMitWiederholung((args) => {
+    if (args.some((a) => /\/update-branch$/.test(a))) zaehler.put++
+    else zaehler.andere++
+    throw f502()
+  }, () => {})
+  let geworfen = false
+  try {
+    h(['api', '-X', 'PUT', 'repos/o/r/pulls/7/update-branch', '-f', `expected_head_sha=${KOPF}`])
+  } catch {
+    geworfen = true
+  }
+  pruefe('Hülle: 5xx beim PUT update-branch löst genau einen PUT aus, Fehler wird weitergereicht', geworfen && zaehler.put === 1, JSON.stringify(zaehler))
+  try {
+    h(['api', 'repos/o/r/pulls/7'])
+  } catch {
+    // erwartet: zweiter Fehler wird weitergereicht
+  }
+  pruefe('Hülle: andere api-Aufrufe werden bei 5xx weiter einmal wiederholt (zwei Aufrufe)', zaehler.andere === 2, JSON.stringify(zaehler))
 }
 
 if (fehler > 0) {

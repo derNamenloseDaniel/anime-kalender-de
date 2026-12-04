@@ -26,6 +26,8 @@ export function ghMitWiederholung(gh, schlafen = schlafe) {
     } catch (e) {
       // merge/close/reopen nie wiederholen: nach einem 504 kann die Änderung schon durch sein (sonst falsches „already merged/closed“); `merge` prüft den Zustand selbst
       if (args[0] === 'pr' && ['merge', 'close', 'reopen'].includes(args[1])) throw e
+      // update-branch (PUT) nie wiederholen: kam der erste durch, scheitert der zweite mit expected_head_sha; `aktualisiereZweig` prüft den Kopf selbst
+      if (args[0] === 'api' && args.some((a) => /\/update-branch$/.test(a))) throw e
       if (!/HTTP 5\d\d/.test(`${e.message}\n${e.stderr ?? ''}`)) throw e
       schlafen(GH_5XX_PAUSE_MS)
       return gh(args)

@@ -1,0 +1,205 @@
+[
+  {
+    "name": "shared/ankuendigung.ts:17 nurMonat Länge 7 → 8",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "omuAb.length === 7",
+        "ersetze": "omuAb.length === 8",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:17 nurMonat Länge 7 → 6",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "omuAb.length === 7",
+        "ersetze": "omuAb.length === 6",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:21 omuDatumText: Weiche invertiert",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "if (!nurMonat(omuAb)) return",
+        "ersetze": "if (nurMonat(omuAb)) return",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:23 omuDatumText: Monatsindex ohne -1",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "monthName(Number(monat) - 1)",
+        "ersetze": "monthName(Number(monat))",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:23 omuDatumText: Monatsindex -2",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "monthName(Number(monat) - 1)",
+        "ersetze": "monthName(Number(monat) - 2)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:22 omuDatumText: Jahr und Monat vertauscht",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "const [jahr, monat] = omuAb.split('-')",
+        "ersetze": "const [monat, jahr] = omuAb.split('-')",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:37 Frist 60 → 59",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "ANKUENDIGUNG_FRIST_TAGE = 60",
+        "ersetze": "ANKUENDIGUNG_FRIST_TAGE = 59",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:37 Frist 60 → 61",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "ANKUENDIGUNG_FRIST_TAGE = 60",
+        "ersetze": "ANKUENDIGUNG_FRIST_TAGE = 61",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:42 ankuendigungFrisch: <= → <",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "heute) <= ANKUENDIGUNG_FRIST_TAGE",
+        "ersetze": "heute) < ANKUENDIGUNG_FRIST_TAGE",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:42 ankuendigungFrisch: <= → >=",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "heute) <= ANKUENDIGUNG_FRIST_TAGE",
+        "ersetze": "heute) >= ANKUENDIGUNG_FRIST_TAGE",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:42 ankuendigungFrisch: Argumente vertauscht",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "diffDays(tag, heute)",
+        "ersetze": "diffDays(heute, tag)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:41 ankuendigungFrisch: Monat zählt Monatsende",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "`${omuAb}-01`",
+        "ersetze": "`${omuAb}-31`",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:41 ankuendigungFrisch: Monat zählt Monatsmitte",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "`${omuAb}-01`",
+        "ersetze": "`${omuAb}-15`",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:41 ankuendigungFrisch: Monatsweiche invertiert",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "const tag = nurMonat(omuAb) ?",
+        "ersetze": "const tag = !nurMonat(omuAb) ?",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  },
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-frist.ts"
+    ]
+  }
+]

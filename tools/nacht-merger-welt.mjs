@@ -5,7 +5,9 @@
 import { appendFileSync } from 'node:fs'
 import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
+import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
+import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
 
 const BAU = 'bestand-bauen.yml'
@@ -66,6 +68,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
+  const ankerSpeicher = new Map()
   const welt = {
     zeile: (t) => {
       zeileAus(t)
@@ -101,6 +104,10 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript) }),
     warte: schlafe,
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
+    // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)
+    nachziehen: (n, kopf) => aktualisiereZweig(gh, n, kopf, schlafe, (t) => welt.zeile(t)),
+    // Mutationsanker gegen den Test-Merge (Basis + PR); der Speicher gilt für den ganzen Lauf
+    ankerRot: (pr) => ankerRotAmTestMerge(gh, repo, pr, ankerSpeicher),
     mergeStatus: (n) => gh(['pr', 'view', String(n), '--json', 'mergeStateStatus', '--jq', '.mergeStateStatus']).trim(),
     // nachrechnen liest nur (seit 21.11.2026 kein Nachzug bei bewegtem main), darum auch im Trockenlauf ohne Riegel
     nachrechnen: (n) => {

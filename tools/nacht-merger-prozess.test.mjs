@@ -27,6 +27,8 @@ function pruefe(name, ok, info = '') {
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KOPF = 'a'.repeat(40)
+const BASIS = 'b'.repeat(40)
+const TESTMERGE = 'c'.repeat(40)
 // Der Prozess erbt `ZUG_SCHALTER_DATEI`: Schalter fest aus, die Fälle prüfen den Hauptblock, nicht die Zug-Regel (die steht in nacht-merger.test.mjs).
 schalterFest(false)
 const PR = { number: 7, title: 'T', body: '', headRefOid: KOPF, headRefName: 'fix/x', baseRefName: 'zug', labels: [], isDraft: false, createdAt: '2026-11-01T08:00:00Z', reviewDecision: 'APPROVED', mergeStateStatus: 'UNKNOWN', changedFiles: 1 }
@@ -40,6 +42,11 @@ const j = a.join(' ')
 const aus = (x) => { process.stdout.write(typeof x === 'string' ? x : JSON.stringify(x)); process.exit(0) }
 if (a[0] === 'pr' && a[1] === 'list') aus(Array.from({ length: Number(process.env.PR_ANZAHL || 1) }, (_, i) => Object.assign({}, ${JSON.stringify(PR)}, { number: 7 + i })))
 if (a[0] === 'api' && /\\/pulls\\/\\d+\\/files/.test(j)) aus('web/src/a.tsx\\n')
+// Ankerprüfung gegen Basis+PR (nacht-merger-anker.mjs): Test-Merge liegt auf der Basis, das Listenverzeichnis ist leer
+if (a[0] === 'api' && /\\/pulls\\/\\d+$/.test(j)) aus({ merge_commit_sha: '${TESTMERGE}', base: { ref: 'zug' } })
+if (a[0] === 'api' && j.includes('/commits/${TESTMERGE}')) aus('${BASIS}\\n')
+if (a[0] === 'api' && j.includes('/git/ref/heads/zug')) aus('${BASIS}\\n')
+if (a[0] === 'api' && j.includes('/contents/tools/mutationen')) aus('[]')
 if (a[0] === 'api' && /\\/issues\\/\\d+\\/comments/.test(j)) aus(${JSON.stringify(JSON.stringify(NACHTRAG))} + '\\n')
 if (a[0] === 'pr' && a[1] === 'view' && j.includes('statusCheckRollup')) aus(${JSON.stringify(CHECKS)})
 if (a[0] === 'pr' && a[1] === 'view' && j.includes('headRefOid') && !j.includes('mergeable')) aus('${KOPF}\\n')

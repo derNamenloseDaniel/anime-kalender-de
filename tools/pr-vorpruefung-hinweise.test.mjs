@@ -59,4 +59,29 @@ assert.equal(claudeTest('.claude/hooks/sub/x-test.mjs'), 0, 'Hook-Test in Untero
 assert.equal(neuerTestBasisHinweise('A\t.claude/hooks/x-test.mjs', BELEG).length, 0, 'Beleg im Text unterdrückt den Hinweis auch für Hook-Tests')
 assert.match(neuerTestBasisHinweise('A\t.claude/hooks/x-test.mjs', '')[0], /\.claude\/hooks\/x-test\.mjs: kein Beleg/, 'Hinweis nennt den Hook-Test')
 
+// Q7c: Mutantenbeleg statt „rot an der Basis“, wenn der Test neu und der Prüfling unverändert ist
+const MBELEG = 'Mutationsprobe: Mutant „Grenze +1“ rot, Mutant „Weiche gedreht“ rot, 0 überlebt.'
+const QUELLE = "import { f } from './pruef.mjs'\nimport { g } from '../shared/zeit.ts'\n"
+const QUELLEN = { 'tools/x.test.mjs': QUELLE, 'tools/y.test.mjs': "import { h } from './anders.mjs'\n" }
+const lies = (pfad) => QUELLEN[pfad] ?? null
+const mb = (status, text) => neuerTestBasisHinweise(status, text, lies).length
+assert.equal(mb(NEU, MBELEG), 0, 'neuer Test, Prüfling unverändert, Mutantenbeleg -> kein Hinweis')
+assert.equal(mb(`${NEU}\nA\ttools/y.test.mjs`, MBELEG), 0, 'zwei neue Tests, beide Prüflinge unverändert -> kein Hinweis')
+assert.equal(mb(`${NEU}\nM\tdocs/a.md`, MBELEG), 0, 'fremde geänderte Datei ist kein Prüfling -> kein Hinweis')
+assert.equal(mb(`${NEU}\nM\ttools/pruef.mjs`, MBELEG), 1, 'Prüfling (erster Import) geändert -> Basisbeleg bleibt Pflicht')
+assert.equal(mb(`${NEU}\nM\tshared/zeit.ts`, MBELEG), 1, 'Prüfling (zweiter Import, ../) geändert -> Basisbeleg bleibt Pflicht')
+assert.equal(mb(`${NEU}\nA\ttools/pruef.mjs`, MBELEG), 1, 'neuer Prüfling -> Basisbeleg bleibt Pflicht')
+assert.equal(mb(`${NEU}\nD\ttools/pruef.mjs`, MBELEG), 1, 'gelöschter Prüfling -> Basisbeleg bleibt Pflicht')
+assert.equal(mb(`${NEU}\nA\ttools/y.test.mjs\nM\ttools/anders.mjs`, MBELEG), 1, 'bei zwei neuen Tests genügt ein geänderter Prüfling des zweiten')
+assert.equal(mb(NEU, 'Neuer Test, grün.'), 1, 'Mutantenbeleg fehlt -> Basisbeleg bleibt Pflicht')
+assert.equal(mb(NEU, 'Der Mutant wurde gefangen.'), 0, 'Mutant + gefangen belegt wie rot')
+assert.equal(mb(NEU, 'Mutant überlebt, Kontrolle grün.'), 1, 'Mutant ohne „rot“ belegt nichts')
+assert.equal(mb(NEU, 'Mutant erwähnt.\nTest rot.'), 1, 'Wörter in verschiedenen Zeilen belegen nichts')
+assert.equal(mb(NEU, 'Mutanten sind gut, die Rotation auch.'), 1, '„rot“ nur als Wortteil belegt nichts')
+assert.equal(neuerTestBasisHinweise(NEU, MBELEG).length, 1, 'ohne lesbaren Test (liesTest fehlt) ist der Prüfling unbekannt -> Pflicht')
+assert.equal(neuerTestBasisHinweise(NEU, MBELEG, () => 'console.log(1)').length, 1, 'Test ohne erkennbaren Prüfling -> Pflicht')
+assert.equal(neuerTestBasisHinweise(NEU, MBELEG, () => "const p = 'tools/pruef.mjs'").length, 0, 'Prüfling als Repo-Pfad genannt, unverändert -> kein Hinweis')
+assert.equal(neuerTestBasisHinweise(`${NEU}\nM\ttools/pruef.mjs`, MBELEG, () => "const p = 'tools/pruef.mjs'").length, 1, 'Prüfling als Repo-Pfad genannt, geändert -> Pflicht')
+assert.equal(neuerTestBasisHinweise(`${NEU}\nM\tshared/zeit.js`, MBELEG, lies).length, 1, 'Endungsvarianten (.js statt .ts) gelten als derselbe Prüfling')
+
 console.log('pr-vorpruefung-hinweise.test: ok (Mutanten ohne tests: neu, Altfall, Kontrolle, fremde/gelöschte/kaputte Liste; Stempel: gestern, heute, fehlt, neu, gelöscht, Unterordner; neuer Test ohne Basis-Beleg)')

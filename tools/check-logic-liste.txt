@@ -842,6 +842,7 @@ pipeline/check-tmdb-suche.ts
 pipeline/check-tmdb-suchfehler.ts
 pipeline/check-tmdb-von-hand-abgeleitet.ts
 pipeline/check-toggo-adresse-stabil.ts
+pipeline/check-toggo-offen-grenzen.ts
 pipeline/check-toggo-seiten-bestand-lauf.ts
 pipeline/check-toggo-seiten-verdrahtung.ts
 pipeline/check-toggo-seiten.ts

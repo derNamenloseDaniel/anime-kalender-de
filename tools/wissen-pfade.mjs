@@ -6,7 +6,7 @@
  * einer eigenen Zählzeile ausgewiesen: `ausgenommen (ignoriert)` (gitignoriert), `ausgenommen (lokal)`
  * (`.git/info/exclude`, fest `daniel-zum-abarbeiten/`, siehe docs/wissen/projektregeln-im-detail.md
  * „Vor dem Commit“), `Platzhalter` (`<…>`, `*`, `…`, `{`) und `überholt vermerkt` (fehlender Pfad in einer Zeile,
- * die das Wort „überholt“ oder „entfernt“ trägt, klein oder mit großem Anfang, ganzes Wort; nur dieselbe Zeile,
+ * die das Wort „überholt“, „entfernt“ oder „gelöscht“ trägt, klein oder mit großem Anfang, ganzes Wort; nur dieselbe Zeile,
  * ein Absatzvermerk zählt nicht, weil Aufzählungspunkte hier je eine Zeile sind). Exit 0 immer, mit `--streng` Exit 1 bei fehlend > 0.
  *
  * Reine Logik: `wissenPfade(text, repoPfade, ausnahme)`. `ausnahme(pfad)` liefert 'lokal', 'ignoriert' oder null.
@@ -20,7 +20,7 @@ export const ANFAENGE = ['shared/', 'pipeline/', 'tools/', 'web/', 'worker/', 'd
 export const LOKAL_FEST = ['daniel-zum-abarbeiten/']
 const PLATZHALTER = /[<>*…{}]|\.\.\./
 // Vermerkwort in derselben Zeile: ganzes Wort, klein oder mit großem Anfang (nicht „überholte“, nicht „ÜBERHOLT?“).
-const UEBERHOLT = /(?<!\p{L})(?:[üÜ]berholt|[eE]ntfernt)(?!\p{L})/u
+const UEBERHOLT = /(?<!\p{L})(?:[üÜ]berholt|[eE]ntfernt|[gG]elöscht)(?!\p{L})/u
 
 /** Pfad aus dem Inhalt eines Backtick-Stücks: erstes Wort, ohne `:Zeile`, Satzzeichen und Schrägstrich am Ende. */
 export function pfadAusStueck(stueck) {

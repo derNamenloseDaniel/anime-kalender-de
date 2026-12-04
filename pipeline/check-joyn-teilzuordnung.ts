@@ -41,7 +41,7 @@ pruefe('Grenze: genau die Hälfte (2 von 4) trifft — Teilzuordnung', teil.folg
 const handSperre = releasesAusTvProgramm([sendung('2026-11-05', folgeNr(5)), sendung('2026-11-06', 'Unbekannt A')], new Map([[ID, titel()]]), [], liste, true)[0]!
 pruefe('Handtermin-Weg (`nurVollstaendig`): eine Sendung ohne Treffer sperrt weiter alles', handSperre.folgenBelegt === undefined, handSperre.schedule.observed)
 
-const nurOhne =bau([sendung('2026-11-05', 'Unbekannt A'), sendung('2026-11-06', 'Unbekannt B')])
+const nurOhne = bau([sendung('2026-11-05', 'Unbekannt A'), sendung('2026-11-06', 'Unbekannt B')])
 pruefe('Kontrolle: findet die Liste keine einzige Sendung, bleibt der Termin ohne Folgen (Zählung wie bisher)', nurOhne.folgenBelegt === undefined && nurOhne.schedule.observed?.[1] === '2026-11-05', nurOhne)
 const alle = bau([sendung('2026-11-05', folgeNr(5)), sendung('2026-11-06', folgeNr(6))])
 pruefe('Kontrolle: findet die Liste jede Sendung, bleibt der Herkunftstext wie bisher (kein „ohne Treffer“)', alle.folgenBelegt === true && !/ohne Treffer/.test(alle.herkunft ?? ''), alle.herkunft)

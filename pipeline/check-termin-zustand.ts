@@ -5,7 +5,8 @@
  * Läuft in `check:logic`. Die Uhr steht fest, die Systemuhr spielt keine Rolle.
  */
 import { istAusgeblieben, istErschienen, istKatalogstartOhneUhrzeit } from '../shared/logic.ts'
-import { terminZustand, type TerminFelder } from '../shared/termin-zustand.ts'
+import { abstandSeitTermin, markiereOhneSichtung, terminZustand, type TerminFelder } from '../shared/termin-zustand.ts'
+import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { berlinToUtc } from '../shared/time.ts'
 import {
   faelligeArten,
@@ -166,6 +167,43 @@ pruefe('naechsteRecherche: nächster Tageslauf 11:17 UTC', altRecherche.naechste
 pruefe('naechsteRecherche: frühestens 6 h nach dem Termin, Lauf am Folgetag', altRecherche.naechsteRecherche(vermerk, new Date('2026-11-15T10:00:00Z'))?.toISOString() === '2026-11-16T11:17:00.000Z')
 pruefe('naechsteRecherche: Lauf noch am selben Tag', altRecherche.naechsteRecherche({ erwartetAm: '2026-11-14T02:00:00Z' }, new Date('2026-11-15T10:00:00Z'))?.toISOString() === '2026-11-15T11:17:00.000Z')
 pruefe('rechercheFaellig ab 6 h ja', altRecherche.rechercheFaellig(vermerk, new Date('2026-11-15T20:00:00Z')))
+
+// abstandSeitTermin: Abstand in ms, Soll als Literale (Berlin: November UTC+1, Juli UTC+2, 29.03.2026 Umstellung auf Sommerzeit).
+const abst = (date: string, time: string | undefined, jetzt: string) => abstandSeitTermin({ date, time }, new Date(jetzt))
+pruefe('abstand: genau zur Uhrzeit 0', abst('2026-11-15', '15:00', '2026-11-15T14:00:00Z') === 0)
+pruefe('abstand: 1 s danach', abst('2026-11-15', '15:00', '2026-11-15T14:00:01Z') === 1000)
+pruefe('abstand: 1 min davor negativ', abst('2026-11-15', '15:00', '2026-11-15T13:59:00Z') === -60000)
+pruefe('abstand: Sommerzeit UTC+2', abst('2026-07-01', '15:00', '2026-07-01T13:30:00Z') === 30 * 60000)
+pruefe('abstand: 00:00 Berlin ist 23:00 UTC des Vortags', abst('2026-11-15', '00:00', '2026-11-15T00:00:00Z') === 3600000)
+pruefe('abstand: ohne Uhrzeit Tagesschluss 23:59 (22:59 UTC)', abst('2026-11-15', undefined, '2026-11-15T23:00:00Z') === 60000)
+pruefe('abstand: ohne Uhrzeit vor Tagesschluss negativ', abst('2026-11-15', undefined, '2026-11-15T22:00:00Z') === -3540000)
+pruefe('abstand: ohne Uhrzeit im Sommer (21:59 UTC)', abst('2026-07-01', undefined, '2026-07-01T22:00:00Z') === 60000)
+pruefe('abstand: Umstellungstag, 23:59 Berlin ist schon UTC+2', abst('2026-03-29', undefined, '2026-03-29T22:00:00Z') === 60000)
+pruefe('abstand: Tag vor der Umstellung noch UTC+1', abst('2026-03-28', undefined, '2026-03-28T23:00:00Z') === 60000)
+pruefe('abstand: Tag der Umstellung auf Winterzeit (25.10.) 23:59 ist UTC+1', abst('2026-10-25', undefined, '2026-10-25T23:00:00Z') === 60000)
+pruefe('abstand: Uhrzeit schlägt Tagesschluss', abst('2026-11-15', '20:00', '2026-11-15T19:00:00Z') === 0)
+
+// markiereOhneSichtung: Wochenplan eines Crunchyroll-Titels, Folgen 1 bis 4 geplant.
+const cr = (schedule: Record<string, unknown> | undefined, extra: Record<string, unknown> = {}) => ({ platform: 'crunchyroll', releaseType: 'weekly', schedule, ...extra }) as unknown as Release
+const ter = (episode: number | undefined, extra: Record<string, unknown> = {}) => ({ date: '2026-11-15', episode, estimated: true, ...extra }) as unknown as ReleaseEvent
+const flags = (r: Release, ts: ReleaseEvent[]) => markiereOhneSichtung(r, ts).map((x) => Boolean(x.ohneSichtung)).join()
+const vier = [ter(1), ter(2), ter(3), ter(4)]
+pruefe('markiere: ohne schedule dieselbe Liste', markiereOhneSichtung(cr(undefined), vier) === vier)
+pruefe('markiere: ohne Beobachtung alle markiert', flags(cr({}), vier) === 'true,true,true,true')
+pruefe('markiere: Beobachtung Folge 2, 1 und 2 frei, 3 und 4 ohne', flags(cr({ observed: { 2: 'x' } }), vier) === 'false,false,true,true')
+pruefe('markiere: spätere Beobachtung (4) überholt 1 bis 3', flags(cr({ observed: { 4: 'x' } }), vier) === 'false,false,false,false')
+pruefe('markiere: Beobachtung nur Folge 1', flags(cr({ observed: { 1: 'x' } }), vier) === 'false,true,true,true')
+pruefe('markiere: belegtBis 2 deckt 1 und 2, nicht 3', flags(cr({ belegtBis: { folge: 2, am: '2026-11-14' } }), vier) === 'false,false,true,true')
+pruefe('markiere: belegtBis 3 deckt 3 (Grenze gehört dazu)', flags(cr({ belegtBis: { folge: 3, am: '2026-11-14' } }), vier) === 'false,false,false,true')
+pruefe('markiere: andere Plattform nie', flags(cr({}, { platform: 'netflix' }), vier) === 'false,false,false,false')
+pruefe('markiere: Batch nie', flags(cr({}, { releaseType: 'batch' }), vier) === 'false,false,false,false')
+pruefe('markiere: tvLetzteSichtung nie', flags(cr({}, { tvLetzteSichtung: '2026-11-10' }), vier) === 'false,false,false,false')
+pruefe('markiere: nicht geschätzter Termin bleibt', flags(cr({}), [ter(1, { estimated: false }), ter(2, { estimated: undefined }), ter(3)]) === 'false,false,true')
+pruefe('markiere: Termin ohne Folgennummer bleibt, Nummer 0 zählt', flags(cr({}), [ter(undefined), ter(0), ter(1)]) === 'false,true,true')
+pruefe('markiere: Vermerk (auch nachgeholt) bleibt unberührt', flags(cr({}), [ter(1, { verpasst: {} }), ter(2, { verpasst: { erschienenAm: '2026-11-16' } }), ter(3)]) === 'false,false,true')
+const vorher = JSON.stringify(vier)
+const ergebnis = markiereOhneSichtung(cr({}), vier)
+pruefe('markiere: Eingabe unverändert, Länge und Reihenfolge gleich', JSON.stringify(vier) === vorher && ergebnis.length === 4 && ergebnis.map((x) => x.episode).join() === '1,2,3,4' && ergebnis[0] !== vier[0] && ergebnis[0].date === '2026-11-15')
 
 console.log(`check-termin-zustand: ${faelle} Fälle (Raster ${raster}), ${fehler} Fehler`)
 if (fehler) process.exit(1)

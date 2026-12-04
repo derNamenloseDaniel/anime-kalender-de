@@ -42,5 +42,8 @@
   {"name":"wissen-pfade:51 Vermerkzweig immer genommen","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"UEBERHOLT.test(zeile)","ersetze":"true","zeile":51}],"tests":["node tools/wissen-pfade.test.mjs"]},
   {"name":"wissen-pfade:94 Summe überholt startet bei 1","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"ueberholt: 0","ersetze":"ueberholt: 1","zeile":94}],"tests":["node tools/wissen-pfade.test.mjs"]},
   {"name":"wissen-pfade:99 Dateizeile ohne überholt-Zähler","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":", überholt vermerkt ${r.ueberholt.length}","ersetze":"","zeile":99}],"tests":["node tools/wissen-pfade.test.mjs"]},
-  {"name":"wissen-pfade:106 Summenzeile überholt fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"console.log(`überholt vermerkt ${summe.ueberholt}`)","ersetze":"","zeile":106}],"tests":["node tools/wissen-pfade.test.mjs"]}
+  {"name":"wissen-pfade:106 Summenzeile überholt fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"console.log(`überholt vermerkt ${summe.ueberholt}`)","ersetze":"","zeile":106}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort gelöscht ohne Großschreibung","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"[gG]elöscht","ersetze":"gelöscht","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort gelöscht fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[gG]elöscht","ersetze":"","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort gelöscht ohne Wortgrenze hinten","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[gG]elöscht)(?!\\p{L})","ersetze":"|[gG]elöscht)","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]}
 ]

@@ -3,10 +3,9 @@ import { tokenAusKopf, tokenGleich } from './lauf-token.ts'
 import { ausSpeicher } from './export-speicher.ts'
 import { zaehleOffenePruefungen, ZAEHLEN_SEKUNDEN } from './pruefung-zaehlen.ts'
 import { liefereRohfolgen } from './pruefung-rohfolgen.ts'
-import { berechnePruefstand } from './pruefung-stand.ts'
+import { beantworteStand } from './pruefung-stand-fassung.ts'
 import { leseGemeldet } from './pruefung-gemeldet.ts'
 import { GEMELDET_SEKUNDEN, gemeldetSchluessel } from './pruefung-gemeldet-cache.ts'
-import { wartendSchluessel } from './pruefung-stand-briefkasten.ts'
 import { type AusCache } from './cache-kurz.ts'
 import { allePruefungen, offenePruefungen } from './titelzeile-lesen.ts'
 
@@ -42,9 +41,8 @@ export async function beantwortePruefungLesen(k: LeseKontext) {
      * Gezählt wird in **Staffeln**, wie im Prüfstand; `titel` nennt daneben die
      * Zahl der Adressen, damit eine Liste ihre eigene Länge belegen kann.
      */
-    if (new URL(request.url).searchParams.get('stand') === '1') return ausCache(async () => {
-      return await berechnePruefstand({ env, antwort, zwischen: { ausCache, schluessel: wartendSchluessel(request.url) } })
-    }, 300)
+    /* Mit `&v=<fassung>` frisch, aber nur für die aktuelle Fassung des Ereigniskanals (`pruefung-stand-fassung.ts`, 04.12.2026). */
+    if (new URL(request.url).searchParams.get('stand') === '1') return await beantworteStand(k)
 
     if (new URL(request.url).searchParams.get('rohfolgen') === '1') return await rohfolgenRoute(k)
 

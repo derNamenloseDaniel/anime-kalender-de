@@ -1,3 +1,5 @@
+import { alarmZeit, FASSUNG, SERIE_BEGINN, typDerNachricht } from './ereignisse-buendeln.ts'
+
 /**
  * Der Kanal, über den die Statusanzeige sofort erfährt, dass sich etwas
  * geändert hat.
@@ -25,6 +27,39 @@
 export class Ereignisse implements DurableObject {
   constructor(private readonly state: DurableObjectState) {}
 
+  /** Nachricht an alle offenen Verbindungen; zählt die erreichten. Eine tote Verbindung hält den Rest nicht auf. */
+  private verteilen(nachricht: string): number {
+    let erreicht = 0
+    for (const socket of this.state.getWebSockets()) {
+      try {
+        socket.send(nachricht)
+        erreicht++
+      } catch {
+        /* Tot; `webSocketClose` räumt sie ab. */
+      }
+    }
+    return erreicht
+  }
+
+  /** Ein Ereignis `pruefung` vormerken und den Alarm setzen; der Beginn der Serie bleibt im Speicher. */
+  private async buendeln(jetzt: number): Promise<void> {
+    const erster = (await this.state.storage.get<number>(SERIE_BEGINN)) ?? jetzt
+    await this.state.storage.put(SERIE_BEGINN, erster)
+    await this.state.storage.setAlarm(alarmZeit(jetzt, erster))
+  }
+
+  /**
+   * Der Alarm einer Serie: genau ein Ereignis `{typ:'pruefung', v}` an alle. `v` ist die neue Fassung (ms, immer
+   * größer als die vorige) und wird vor dem Versand gespeichert — wer sofort mit `&v=` nachfragt, findet sie gültig.
+   */
+  async alarm(): Promise<void> {
+    const vorige = (await this.state.storage.get<number>(FASSUNG)) ?? 0
+    const v = Math.max(Date.now(), vorige + 1)
+    await this.state.storage.put(FASSUNG, v)
+    await this.state.storage.delete(SERIE_BEGINN)
+    this.verteilen(JSON.stringify({ typ: 'pruefung', v }))
+  }
+
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url)
 
@@ -36,16 +71,17 @@ export class Ereignisse implements DurableObject {
     */
     if (url.pathname === '/senden') {
       const nachricht = await request.text()
-      let erreicht = 0
-      for (const socket of this.state.getWebSockets()) {
-        try {
-          socket.send(nachricht)
-          erreicht++
-        } catch {
-          /* Eine tote Verbindung hält den Rest nicht auf. */
-        }
+      /* Meldungen kommen in Serien: gebündelt, nicht einzeln (Kopf von `ereignisse-buendeln.ts`). */
+      if (typDerNachricht(nachricht) === 'pruefung') {
+        await this.buendeln(Date.now())
+        return new Response('gebuendelt')
       }
-      return new Response(String(erreicht))
+      return new Response(String(this.verteilen(nachricht)))
+    }
+
+    /* Die aktuelle Fassung des Prüfstands (ms), leer vor dem ersten Alarm: `fassungGueltig` im Worker fragt hier. */
+    if (url.pathname === '/fassung') {
+      return new Response(String((await this.state.storage.get<number>(FASSUNG)) ?? ''))
     }
 
     if (request.headers.get('Upgrade') !== 'websocket') {

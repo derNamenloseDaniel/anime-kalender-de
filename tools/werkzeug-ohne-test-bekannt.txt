@@ -133,7 +133,6 @@ tools/trefferprobe-selbsttest.mjs # Altbestand 12.11.2026, Test fehlt
 tools/tv-schalter-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/vorlieben-pruefen.mts # Altbestand 12.11.2026, Test fehlt
 tools/weg-zuordnung-echt.mjs # Altbestand 12.11.2026, Test fehlt
-tools/worker-cache-pruefen.cjs # Altbestand 12.11.2026, Test fehlt
 tools/worker-folge-lesen-messen.ts # Altbestand 12.11.2026, Test fehlt
 tools/worker-lesezeilen-messen.ts # Altbestand 12.11.2026, Test fehlt
 tools/worker-meldung-lesezeilen-messen.ts # Altbestand 12.11.2026, Test fehlt

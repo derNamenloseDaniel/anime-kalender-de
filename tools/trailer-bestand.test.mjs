@@ -115,8 +115,8 @@ try {
   gruen(paar('Black', 305, 306, 600, 3), 'Black: 5 Franchises')
   gruen(paar('Digimon', 307, 308, 700, 3), 'Digimon: 5 Franchises')
   /* gleiche franchiseId bleibt ein Werk, auch bei Allerweltswort */
-  gruen(paar('Black', 309, 310, 800, 4, 309), 'Black, gleiche franchiseId')
-  gruen(paar('Dragon', 311, 312, 900, 4, 311), 'Dragon, gleiche franchiseId')
+  gruen(paar('Black', 309, 310, 800, 5, 309), 'Black, gleiche franchiseId')
+  gruen(paar('Dragon', 311, 312, 900, 5, 311), 'Dragon, gleiche franchiseId')
   /* Franchises werden gezählt, nicht Titel: zwei Titel einer Franchise plus 4 weitere sind 5 Franchises, das Wort trägt noch */
   const gemeinsam = [{ id: 315, franchiseId: 5000, titleEn: 'Black Alpha' }, { id: 316, franchiseId: 5000, titleEn: 'Black Beta' }, ...fueller('Black', 4, 1100)]
   gruen(lauf({ 315: video(0), 1100: video(0) }, gemeinsam), 'Franchises statt Titel gezählt')

@@ -106,6 +106,7 @@ pipeline/check-anisearch-sprachbloecke.ts
 pipeline/check-anisearch-sprecher.ts
 pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-anisearch-warteschlange.ts
+pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-news.ts
 pipeline/check-ankuendigung-sichtbar.ts
 pipeline/check-ann-rollen.ts

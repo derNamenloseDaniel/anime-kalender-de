@@ -1,13 +1,6 @@
 {
-  "stand": "2026-12-03",
+  "stand": "2026-12-04",
   "eintraege": [
-    {
-      "titel": "Kubo Won’t Let Me Be Invisible",
-      "id": 148969,
-      "anbieter": "disc",
-      "start": "2026-11-19",
-      "seit": "2026-11-08"
-    },
     {
       "titel": "Soukou Kihei Votoms: Haiiro no Hexe",
       "id": 206163,
@@ -126,9 +119,23 @@
       "anbieter": "unbekannt",
       "start": "2027-01-02",
       "seit": "2026-12-03"
+    },
+    {
+      "titel": "The Kept Man of the Princess Knight",
+      "id": 186741,
+      "anbieter": "unbekannt",
+      "start": "2027-01-03",
+      "seit": "2026-12-04"
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Kubo Won’t Let Me Be Invisible",
+      "id": 148969,
+      "anbieter": "disc",
+      "start": "2026-11-19",
+      "seit": "2026-11-08"
+    },
     {
       "titel": "Jewel Catch! Teenieping",
       "id": 218679,

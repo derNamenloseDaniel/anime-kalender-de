@@ -286,6 +286,7 @@ pipeline/check-empfehlung-duell-lauf.ts
 pipeline/check-empfehlung-duell.ts
 pipeline/check-empfehlung-fortsetzen.ts
 pipeline/check-empfehlung-kern.ts
+pipeline/check-empfehlung-pool-reihe.ts
 pipeline/check-empfehlung-reise-speicher.ts
 pipeline/check-empfehlung-sichtbar.ts
 pipeline/check-empfehlung-speicher.ts

@@ -30,6 +30,6 @@
   {"name":"werk Allerweltswort ohne TMDB-Namen (Zeile 37)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"animeNamen(t, t.tmdbName).map(erstesWort))) {","ersetze":"animeNamen(t, undefined).map(erstesWort))) {","zeile":37}],"tests":["node tools/trailer-bestand.test.mjs"]},
   {"name":"werk Allerweltswort sperrt nichts (Zeile 47)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"!allgemein.has(w) && ","ersetze":"","zeile":47}],"tests":["node tools/trailer-bestand.test.mjs"]},
   {"name":"werk Allerweltswort sperrt alles (Zeile 47)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"!allgemein.has(w)","ersetze":"allgemein.has(w)","zeile":47}],"tests":["node tools/trailer-bestand.test.mjs"]},
-  {"name":"werk Allerweltswort wird nicht durchgereicht (Zeile 75)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"werkAnzahl(ts, allgemein) > 1","ersetze":"werkAnzahl(ts, allgemein) > 1","zeile":75}],"tests":["node tools/trailer-bestand.test.mjs"]},
+  {"name":"werk Allerweltswort wird nicht durchgereicht (Zeile 75)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"werkAnzahl(ts, allgemein) > 1","ersetze":"werkAnzahl(ts) > 1","zeile":75}],"tests":["node tools/trailer-bestand.test.mjs"]},
   {"name":"werk Allerweltswort nur aus den Titeln des Videos (Zeile 69)","aenderungen":[{"datei":"pipeline/lib/trailer-werk.ts","suche":"allgemeineWoerter(titel.values())","ersetze":"allgemeineWoerter([...titel.values()].slice(0, 2))","zeile":69}],"tests":["node tools/trailer-bestand.test.mjs"]}
 ]

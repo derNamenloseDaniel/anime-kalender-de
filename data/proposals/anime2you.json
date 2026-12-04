@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-04T18:02:14.702Z",
+  "scrapedAt": "2026-12-04T23:01:47.105Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 17,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 5,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 7
   },
@@ -84,6 +84,21 @@
     {
       "articleTitle": "»Senren＊Banka« erscheint in zwei Zensurstufen + Visual",
       "articleUrl": "https://www.anime2you.de/news/1080620/senren%ef%bc%8abanka-zwei-zensurstufen/",
+      "publishedAt": "2026-12-04",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Ausstrahlung der Serie verkündet. Ein Visual findet ihr unten. Start im April 2027 Der neue Romance-Fantasy-Anime startet demzufolge im Apr"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Senren＊Banka« erscheint in zwei Zensurstufen + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1080620/senren-banka-zwei-zensurstufen/",
       "publishedAt": "2026-12-04",
       "category": "allgemein",
       "platforms": [],

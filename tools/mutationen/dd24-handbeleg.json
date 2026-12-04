@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 regeln-titel.ts:130: Handbeleg-Bedingung weg", "aenderungen": [{ "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": " && !b.synchroVonHand.has(t.id)", "ersetze": "" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 regeln-titel.ts:130: Handbeleg-Bedingung umgekehrt", "aenderungen": [{ "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "!b.synchroVonHand.has(t.id)", "ersetze": "b.synchroVonHand.has(t.id)" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 laden.ts:91: eine Quelle genügt", "aenderungen": [{ "datei": "tools/daten-detektiv/laden.ts", "suche": "(e.sources?.length ?? 0) >= 2", "ersetze": "(e.sources?.length ?? 0) >= 1" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 laden.ts:91: drei Quellen nötig", "aenderungen": [{ "datei": "tools/daten-detektiv/laden.ts", "suche": "(e.sources?.length ?? 0) >= 2", "ersetze": "(e.sources?.length ?? 0) >= 3" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 laden.ts:91: Kennungs-Prüfung weg", "aenderungen": [{ "datei": "tools/daten-detektiv/laden.ts", "suche": "e?.anilistId && (e.sources", "ersetze": "(e.sources" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] },
+  { "name": "DD-24 laden.ts:149: Lader liefert leere Menge", "aenderungen": [{ "datei": "tools/daten-detektiv/laden.ts", "suche": "synchroVonHand: synchroVonHand(),", "ersetze": "synchroVonHand: new Set<number>()," }], "tests": ["npx tsx pipeline/check-detektiv-handbeleg-bestand.ts"] },
+  { "name": "DD-24 laden.ts:95: falsche Datei gelesen", "aenderungen": [{ "datei": "tools/daten-detektiv/laden.ts", "suche": "'data/synchro-von-hand.yaml')", "ersetze": "'data/ohne-synchro-von-hand.yaml')" }], "tests": ["npx tsx pipeline/check-detektiv-funde.ts"] }
+]

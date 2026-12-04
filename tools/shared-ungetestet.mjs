@@ -11,6 +11,8 @@
  * Aufruf (in check:logic):
  *   node tools/shared-ungetestet.mjs [wurzel]        prüfen (Exit 1 bei Wachstum gegen die Grenzdatei oder gegen die Basis im PR-Ereignis)
  *   node tools/shared-ungetestet.mjs --liste         die ungetesteten Funktionen je Modul zeigen
+ *   node tools/shared-ungetestet.mjs --woher [Modul|Funktion]  je Funktion Modul, Name, Zustand (getestet | modulGetestet | unberuehrt) und
+ *                                                    bei getestet die Testdateien (höchstens drei, dazu die Gesamtzahl); Filter z. B. shared/time.ts oder addMonths
  *   node tools/shared-ungetestet.mjs --festschreiben gesunkene Werte übernehmen (erhöht nie); nur der Bestandsbau, nie ein PR
  */
 import { execFileSync } from 'node:child_process'
@@ -84,6 +86,28 @@ export function messe(dateien) {
   return { ...stand, gesamt: stand.unberuehrt + stand.modulGetestet }
 }
 
+const WOHER_MAX = 3
+
+/** `--woher`-Zeilen: „Modul Funktion Zustand“, bei getestet „N Testdateien: …“ (höchstens drei genannt); Filter = Modulpfad oder Funktionsname, leer = alle. */
+export function woherZeilen(zeilen, filter = null) {
+  return zeilen
+    .filter((z) => !filter || z.modul === filter || z.name === filter)
+    .map((z) => {
+      const kopf = `${z.modul} ${z.name} ${z.art}`
+      if (z.art !== 'getestet') return kopf
+      const mehr = z.tests.length > WOHER_MAX ? `, … (+${z.tests.length - WOHER_MAX})` : ''
+      return `${kopf} ${z.tests.length} Testdateien: ${z.tests.slice(0, WOHER_MAX).join(', ')}${mehr}`
+    })
+}
+
+/** Filter hinter `--woher` (null = alle); ein Wert mit `--` davor ist kein Filter. */
+export function woherFilter(args) {
+  const i = args.indexOf('--woher')
+  if (i < 0) return undefined
+  const wert = args[i + 1]
+  return wert && !wert.startsWith('--') ? wert : null
+}
+
 /** Fehlertexte: Stand gegen die Grenzdatei und (falls vorhanden) gegen die Grenzen der Basis; `neu` = gesunkene Grenzen. */
 export function gegenGrenzen(stand, erlaubt, basis = null) {
   const fehler = []
@@ -127,6 +151,16 @@ function main(wurzel) {
     console.error('check:logic: 0 exportierte Funktionen in shared/ gefunden, der Wächter wäre blind.')
     return 1
   }
+  const filter = woherFilter(process.argv)
+  if (filter !== undefined) {
+    const zeilen = woherZeilen(bewerte(liesDateien(wurzel)), filter)
+    if (!zeilen.length) {
+      console.error(`shared-ungetestet --woher: keine exportierte Funktion zu „${filter}“ (Modulpfad wie shared/time.ts oder Funktionsname).`)
+      return 1
+    }
+    for (const z of zeilen) console.log(z)
+    return 0
+  }
   if (process.argv.includes('--liste')) {
     for (const u of stand.ungetestet) console.log(`${u.art.padEnd(13)} ${u.modul} ${u.name}`)
     return 0
@@ -155,6 +189,7 @@ function main(wurzel) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const wurzel = process.argv.slice(2).find((a) => !a.startsWith('--'))
+  const args = process.argv.slice(2)
+  const wurzel = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--woher')
   process.exit(main(wurzel ?? join(dirname(fileURLToPath(import.meta.url)), '..')))
 }

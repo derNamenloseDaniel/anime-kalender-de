@@ -4052,6 +4052,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     try {
       const grund = String(liste[asinEintrag]?.erneut ?? '') || null
       if (!grund) return null
+      /* Mit Worker-Stand entscheidet allein er: der Merker gilt dem Text, nicht dem Stand (Railgun S, 04.12.2026). */
+      if (standZiele && liste[asinEintrag]?.url) return fertig(asinEintrag) ? null : grund
       return wiedervorlageBeantwortet[asinEintrag] === grund ? null : grund
     } catch {
       return null
@@ -4922,6 +4924,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       fortschritt,
       gemeldetKurz,
       nichtAngekommen,
+      wiedervorlage,
       staffelUebersicht,
       istGemeldet,
       erwartungZu,
@@ -6879,8 +6882,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       /* Ohne Speicher bleibt es beim ungeprüften Stand. */
     }
     // Der Stand kann die Lage geändert haben — diese Staffel ist womöglich
-    // längst gemeldet.
-    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()]) {
+    // längst gemeldet — außer als Wiedervorlage: Die steht offen, der Klick sendet.
+    if (erledigt[listenId]?.staffeln?.[staffelSchluessel()] && !wiedervorlage(listenId)) {
       abweisen('schon gemeldet', true)
       letzterStand = ''
       zeichnen()
@@ -7621,11 +7624,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (!lauf) return
     lauf.laufend = lauf.laufend.filter((k) => k !== f.kennung)
     primeSpur(lauf, 'seite', { kennung: f.kennung, ok: Boolean(daten.ok), grund: daten.grund ?? null, tagebuch: daten.tagebuch ?? null, abschnitte: daten.abschnitte ?? undefined })
-    if (daten.ok) {
-      lauf.seiten = (lauf.seiten ?? 0) + 1
-      /* Die Zeile einer gewählten Karte ist sofort erledigt, nicht erst nach dem nächsten Abruf des Briefkastens. */
-      if (lauf.suche) selbstGemeldeteSeiten.add(globalThis.akPrimeEintragKennung(f.kennung))
-    }
+    /* Gezählt und überbrückt wird nur, was der Frame abgeschickt hat; ohne Senden steht ein vom Worker geführter Titel mit Grund in der Handliste (04.12.2026). */
+    globalThis.akPrimeFrameVerbuchen(lauf, f.kennung, daten, liste[lauf.titel]?.url, standZiele, selbstGemeldeteSeiten, primeLaufName(lauf), (k) => globalThis.akPrimeSeiteSichern(k, speicherLesen, speicherSchreiben, Date.now()))
     /*
       Die Meldung ging aus dem Frame, nicht von dieser Seite — `frischGemeldet` wusste nichts
       davon. `?stand=1` läuft beim Worker nach einer Minute ab, statt bei jeder Meldung verworfen
@@ -7633,7 +7633,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       Durchgang endete mit „fertig“ neben „1 Prime-Titel zu prüfen“ (Daniel, 26.09.2026, Dating Sim S2).
       Nur die eigene Seite des Titels zählt (`akPrimeTitelErgebnis`).
     */
-    globalThis.akPrimeTitelErgebnis(lauf, f.kennung, Boolean(daten.ok), liste[lauf.titel]?.url, frischGemeldet)
+    globalThis.akPrimeTitelErgebnis(lauf, f.kennung, Boolean(daten.ok && daten.gesendet), liste[lauf.titel]?.url, frischGemeldet)
     if (/kein Token/.test(String(daten.grund ?? ''))) return primeLaufBeenden(lauf, 'kein Token in den Optionen')
     if (!lauf.planBekannt) {
       const { eintraege: staffeln, verloren } = globalThis.akPrimePlanEintraege(daten.staffeln, [f.kennung, daten.hier], lauf.plan)
@@ -7701,14 +7701,14 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   const frameZustand = { start: Date.now(), text: null, textSeit: Date.now(), geklickt: null, fertig: false, tagebuch: [] }
 
   /** Scheitert der Frame, nennt die Antwort seine letzten Knopftexte mit Zeit. */
-  function frameFertig(ok, grund) {
+  function frameFertig(ok, grund, gesendet = false) {
     if (frameZustand.fertig) return
     frameZustand.fertig = true
     const staffeln = (gesehen?.seite?.staffeln ?? [])
       .filter((s) => s?.kennung)
       .map((s) => ({ kennung: String(s.kennung), nummer: s.nummer ?? null, name: s.name ?? null, link: s.link ?? null, gewaehlt: Boolean(s.gewaehlt) }))
     window.parent.postMessage(
-      { marke: 'ak-prime-frame', ok, grund, hier: String(asin() ?? ''), staffeln, abschnitte: ok ? null : globalThis.akPrimeAbschnittSpur(gesehen?.abschnitte), limit: globalThis.AK_TAGESLIMIT?.rest() ?? null, tagebuch: ok ? undefined : frameZustand.tagebuch },
+      { marke: 'ak-prime-frame', ok, grund, gesendet, hier: String(asin() ?? ''), staffeln, abschnitte: ok ? null : globalThis.akPrimeAbschnittSpur(gesehen?.abschnitte), limit: globalThis.AK_TAGESLIMIT?.rest() ?? null, tagebuch: ok ? undefined : frameZustand.tagebuch },
       location.origin,
     )
   }
@@ -7741,7 +7741,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         const a = globalThis.akPrimeAbweisungAntwort(m)
         return frameFertig(a.ok, a.grund)
       }
-      if (m && m.am >= frameZustand.geklickt) return frameFertig(m.ok, m.ok ? 'gemeldet' : `Fehler: ${text}`)
+      if (m && m.am >= frameZustand.geklickt) return frameFertig(m.ok, m.ok ? 'gemeldet' : `Fehler: ${text}`, Boolean(m.ok))
       /* Jeder bewusste Ausstieg setzt `letzteMeldung` (`abweisen`); hier bleibt nur echtes Ausbleiben. */
       if (jetzt - frameZustand.geklickt > 15_000) return frameFertig(false, `keine Rückmeldung: ${text}`)
       return
@@ -7760,7 +7760,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       }
       return frameFertig(false, text)
     }
-    if (bietetMelden && meldeSperre.gesperrt()) return frameFertig(true, 'schon gemeldet')
+    if (bietetMelden && meldeSperre.gesperrt()) return frameFertig(true, 'schon gemeldet', true)
     if (bietetMelden) {
       frameZustand.geklickt = jetzt
       return knopf.click()

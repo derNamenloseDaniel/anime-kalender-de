@@ -42,7 +42,9 @@
     const marke = document.createElement('span')
     const verloren = nichtAngekommen(asinEintrag)
     marke.className = fertig(asinEintrag) ? 'ak-folge ak-fertig' : 'ak-folge ak-angefasst'
-    marke.textContent = fortschrittText(welt, asinEintrag, stand)
+    /* Steht der Titel als Wiedervorlage offen, nennt die Pille den Grund; „gemeldet“ wäre die Aussage von vorher (04.12.2026). */
+    const grund = welt.wiedervorlage?.(asinEintrag)
+    marke.textContent = grund ? `offen: ${grund.replace(/^Wiedervorlage: /, '')}` : fortschrittText(welt, asinEintrag, stand)
     // Beim Überfahren steht da, welche Staffeln durch sind.
     marke.title = staffelUebersicht(asinEintrag)
     zeile.appendChild(marke)

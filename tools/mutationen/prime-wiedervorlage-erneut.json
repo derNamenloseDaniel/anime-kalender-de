@@ -1,0 +1,28 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"], "aenderungen": [] },
+
+  { "name": "Buchung zählt Frames ohne Senden", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "if (daten.ok && daten.gesendet) {", "ersetze": "if (daten.ok) {" }] },
+  { "name": "Marke nach Frame ohne Senden", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "Boolean(daten.ok && daten.gesendet), liste[lauf.titel]?.url, frischGemeldet)", "ersetze": "Boolean(daten.ok), liste[lauf.titel]?.url, frischGemeldet)" }] },
+  { "name": "Aufrufseite: Frame-Antwort wird nicht gebucht", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "globalThis.akPrimeFrameVerbuchen(lauf, f.kennung, daten, ", "ersetze": "void (lauf, f.kennung, daten, " }] },
+  { "name": "Frame: Meldesperre meldet nicht gesendet", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "frameFertig(true, 'schon gemeldet', true)", "ersetze": "frameFertig(true, 'schon gemeldet', false)" }] },
+  { "name": "Frame: Meldung ok meldet nicht gesendet", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "`Fehler: ${text}`, Boolean(m.ok))", "ersetze": "`Fehler: ${text}`, false)" }] },
+  { "name": "Frame: Antwort trägt gesendet immer", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "`Fehler: ${text}`, Boolean(m.ok))", "ersetze": "`Fehler: ${text}`, true)" }] },
+  { "name": "Wiedervorlage: Worker-Stand entscheidet nicht", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "if (standZiele && liste[asinEintrag]?.url) return fertig(asinEintrag) ? null : grund", "ersetze": "" }] },
+  { "name": "Klick: Wiedervorlage wird als schon gemeldet abgewiesen", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "&& !wiedervorlage(listenId)) {\n      abweisen('schon gemeldet', true)", "ersetze": ") {\n      abweisen('schon gemeldet', true)" }] },
+  { "name": "Knopf: kein „erneut melden“", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon-knopf-zeichnen.js", "suche": "wiedervorlage(listenId) ? ' · erneut melden' : ' · melden'", "ersetze": "false ? ' · erneut melden' : ' · melden'" }] },
+  { "name": "Zeile: Pille nennt den Grund nicht", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-listen-zeilen.js", "suche": "const grund = welt.wiedervorlage?.(asinEintrag)", "ersetze": "const grund = null" }] },
+  { "name": "Handliste: Frame ohne Senden bleibt unbemerkt", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "&& frameKennung === lauf.titel && standZiele?.has(url)", "ersetze": "&& frameKennung === lauf.titel && false" }] },
+  { "name": "Handliste: Frame ohne Senden immer auffällig", "tests": ["node extension/prime-wiedervorlage-erneut.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "&& frameKennung === lauf.titel && standZiele?.has(url)", "ersetze": "&& frameKennung === lauf.titel" }] }
+]

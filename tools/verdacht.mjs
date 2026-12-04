@@ -61,7 +61,7 @@ function ausTonspurVerdacht(wurzel, plattform, raus) {
     const roh = JSON.parse(readFileSync(resolve(wurzel, 'data/tonspur-verdacht.json'), 'utf8'))
     for (const v of Array.isArray(roh) ? roh : []) {
       if (v.erledigt || v.platform !== plattform) continue
-      raus.set(v.titleId, { von: v.von, bis: v.bis, seit: v.seit })
+      raus.set(v.titleId, { von: v.von, bis: v.bis, vorherSeit: v.vorherSeit, seit: v.seit })
     }
   } catch {
     /* Ohne Datei gibt es keine Verdachtsfälle — die Liste bleibt, wie sie war. */

@@ -703,6 +703,7 @@ pipeline/check-serien-vorsatz.ts
 pipeline/check-serienbeleg-folgenbereich.ts
 pipeline/check-share-pages-doppellauf.ts
 pipeline/check-shared-bereiche-tmdb-part.ts
+pipeline/check-shared-kanal-staffel-datum-0412.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts

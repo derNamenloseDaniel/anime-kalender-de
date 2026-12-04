@@ -1,5 +1,7 @@
 # „Meine Woche" — Konzept (08.10.2026)
 
+**Stand (04.12.2026): Konzept und Prototyp, nicht ausgeliefert.** Der Prototyp (`web/src/lib/meine-woche.ts`, `web/src/components/kalender/MeineWoche.tsx`, Commit `909ec0cbfb`, #496) wurde am 09.10.2026 mit Commit `2e62863fec` (#546) gelöscht; auf `origin/zug` gibt es weder diese Dateien noch einen Treffer auf `meineWoche`, `meinePlattformen` oder `MeineWoche` in `web/src` und `worker/src`. Die Pfade unten sind der Stand des Entwurfs, kein heutiger Code; den Prototyp findet man in der Git-Historie (`git show 909ec0cbfb`).
+
 **Kernidee:** Die Seite kennt heute alle deutschen Termine; der Besucher will nur seine. „Meine Woche" ist
 dieselbe Wochenansicht, gefiltert auf das, was er gemerkt hat (★) und auf die Anbieter, die er bezahlt — mit
 dem Sprung zum Anbieter an jedem Termin. Daraus folgt der Grund, wiederzukommen: *Was kann ich diese Woche

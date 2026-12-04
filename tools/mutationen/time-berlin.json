@@ -23,5 +23,16 @@
   {"name":"time.ts:137 addMonths: Monatserster statt Monatsende","aenderungen":[{"datei":"shared/time.ts","suche":"Date.UTC(ny, nm, 0)","ersetze":"Date.UTC(ny, nm, 1)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
   {"name":"time.ts:139 addMonths: Tag nicht gekappt","aenderungen":[{"datei":"shared/time.ts","suche":"p(Math.min(d, lastDay))","ersetze":"p(d)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
   {"name":"time.ts:139 addMonths: immer Monatsende","aenderungen":[{"datei":"shared/time.ts","suche":"p(Math.min(d, lastDay))","ersetze":"p(lastDay)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
-  {"name":"time.ts:139 addMonths: Max statt Min","aenderungen":[{"datei":"shared/time.ts","suche":"Math.min(d, lastDay)","ersetze":"Math.max(d, lastDay)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]}
+  {"name":"time.ts:139 addMonths: Max statt Min","aenderungen":[{"datei":"shared/time.ts","suche":"Math.min(d, lastDay)","ersetze":"Math.max(d, lastDay)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:129 startOfMonth: Tag 02 statt 01","aenderungen":[{"datei":"shared/time.ts","suche":"`${iso.slice(0, 7)}-01`","ersetze":"`${iso.slice(0, 7)}-02`"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:129 startOfMonth: Tag unverändert","aenderungen":[{"datei":"shared/time.ts","suche":"`${iso.slice(0, 7)}-01`","ersetze":"iso"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:129 startOfMonth: Monat abgeschnitten","aenderungen":[{"datei":"shared/time.ts","suche":"iso.slice(0, 7)","ersetze":"iso.slice(0, 6)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:129 startOfMonth: Jahr abgeschnitten","aenderungen":[{"datei":"shared/time.ts","suche":"iso.slice(0, 7)","ersetze":"iso.slice(1, 7)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:157 monthName: Index um eins vor","aenderungen":[{"datei":"shared/time.ts","suche":"NAMES.months[monthIndex0]","ersetze":"NAMES.months[monthIndex0 + 1]"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:157 monthName: Index um eins zurück","aenderungen":[{"datei":"shared/time.ts","suche":"NAMES.months[monthIndex0]","ersetze":"NAMES.months[monthIndex0 - 1]"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:157 monthName: Index mit Modulo umgebrochen","aenderungen":[{"datei":"shared/time.ts","suche":"NAMES.months[monthIndex0]","ersetze":"NAMES.months[((monthIndex0 % 12) + 12) % 12]"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:179 formatDateLong: Monat nicht um eins verringert","aenderungen":[{"datei":"shared/time.ts","suche":"monthName(m - 1)","ersetze":"monthName(m)"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:179 formatDateLong: Tag zweistellig aufgefüllt","aenderungen":[{"datei":"shared/time.ts","suche":"`${d}. ${monthName(m - 1)} ${y}`","ersetze":"`${String(d).padStart(2, '0')}. ${monthName(m - 1)} ${y}`"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:179 formatDateLong: Punkt nach Tag fehlt","aenderungen":[{"datei":"shared/time.ts","suche":"`${d}. ${monthName(m - 1)} ${y}`","ersetze":"`${d} ${monthName(m - 1)} ${y}`"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]},
+  {"name":"time.ts:179 formatDateLong: Jahr und Tag vertauscht","aenderungen":[{"datei":"shared/time.ts","suche":"`${d}. ${monthName(m - 1)} ${y}`","ersetze":"`${y}. ${monthName(m - 1)} ${d}`"}],"tests":["npx tsx pipeline/check-time-berlin.ts"]}
 ]

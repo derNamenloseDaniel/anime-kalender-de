@@ -306,6 +306,28 @@ labelVideos = []
 rmSync(join(wurzel, 'data', 'curated'), { recursive: true, force: true })
 rmSync(join(wurzel, 'data', 'trailer-label-kanaele.json'), { force: true })
 
+/* A7b (Issue 5880): ein gesperrtes Video im Label-Index kommt auch über den Label-Weg nicht zurück; ein ungesperrtes Video desselben Kanals schon. */
+mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
+writeFileSync(join(wurzel, 'data', 'curated', 'trailer-label-kanaele.yaml'), 'kanaele:\n  - name: KSM Anime\n    beispielVideo: BEISPIEL\n')
+writeFileSync(join(wurzel, 'data', 'curated', 'trailer-sperre.yaml'), 'sperre:\n  - video: ksmGesperrt\n    grund: Realfilm, kein Trailer der Serie\n')
+richteEin(
+  [probe(910003, 'TV', 2023, 'Gesperrte Probe Saga'), probe(910004, 'TV', 2023, 'Freie Probe Saga')],
+  { '910003': { tmdbId: 56, kind: 'tv' }, '910004': { tmdbId: 57, kind: 'tv' } },
+)
+rmSync(join(wurzel, 'data', 'trailer-label-kanaele.json'), { force: true })
+schreibe('public/data/empfehlung.json', { einstiege: [] })
+labelVideos = [
+  { id: 'ksmGesperrt', titel: 'GESPERRTE PROBE SAGA | Trailer HD | Deutsch | Anime | 2026' },
+  { id: 'ksmFrei0001', titel: 'FREIE PROBE SAGA | Trailer HD | Deutsch | Anime | 2026' },
+]
+await main({ riegel: 9 })
+const labelSperre = lies<Record<string, { video: string; herkunft: string }>>(join('data', 'trailer.json'))
+pruefe('Label-Sperre: gesperrtes Label-Video wird nicht zugeordnet', labelSperre['910003']?.video !== 'ksmGesperrt', labelSperre['910003'])
+pruefe('Label-Sperre: ungesperrtes Label-Video desselben Kanals wird zugeordnet', labelSperre['910004']?.video === 'ksmFrei0001' && labelSperre['910004']?.herkunft === 'label', labelSperre['910004'])
+labelVideos = []
+rmSync(join(wurzel, 'data', 'curated'), { recursive: true, force: true })
+rmSync(join(wurzel, 'data', 'trailer-label-kanaele.json'), { force: true })
+
 /* A8: ein Review als „Trailer“ wird nicht geschrieben und gezählt, der nächste echte Trailer genommen, ein Review im Bestand entfernt. */
 richteEin(
   [probe(911001, 'TV', 2005, 'Serie Gamma'), probe(911002, 'TV', 2005, 'Serie Epsilon'), probe(911003, 'TV', 2005, 'Serie Delta')],

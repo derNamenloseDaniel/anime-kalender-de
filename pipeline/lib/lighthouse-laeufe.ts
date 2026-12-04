@@ -43,7 +43,7 @@ export function leseLog(log: string, lauf: string, art: string): LogLauf | null 
   const iTbt = kopf?.indexOf('tbt') ?? -1
   const iPerf = kopf?.indexOf('performance') ?? -1
   const iBench = kopf?.indexOf('benchmark') ?? -1
-  if (iTbt < 0 || iPerf < 0 || iBench < 0 || !daten.length) return null
+  if (iPerf < 0 || !daten.length) return null // fehlt tbt oder benchmark, ist der Wert NaN und der Lauf fällt unten heraus
   const seiten: LogLauf['seiten'] = {}
   const bench: number[] = []
   for (const d of daten) {

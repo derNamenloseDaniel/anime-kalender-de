@@ -334,7 +334,13 @@
       „alles gemeldet“ da, und auf der Titelseite gab es nichts zu melden (26.09.2026).
     */
     if (e.seit) return globalThis.AK_DISNEY_WEG.erledigt(e.url, e.seit, erneutBeantwortet.has(e.url))
-    return globalThis.AK_DISNEY_WEG.erledigt(e.url, null, briefkasten.has(e.url) || gemeldeteAdressen.has(e.url) || wartetAufUebernahme.has(e.url))
+    const gemeldetHier = briefkasten.has(e.url) || gemeldeteAdressen.has(e.url) || wartetAufUebernahme.has(e.url)
+    const beantwortet = globalThis.akDisneyAntwortet(e, {
+      signal: gemeldetHier,
+      gemeldet: globalThis.akDisneyStaffelnGemeldet(e.url, briefkasten.get(e.url)),
+      nein: (nr) => globalThis.AK_DISNEY_WEG.gilt(globalThis.akDisneyStaffelNeinSchluessel(e.url, nr), null),
+    })
+    return beantwortet || globalThis.AK_DISNEY_WEG.gilt(e.url, null)
   }
 
   const zurueckBis = (url) => globalThis.akDisneyZurueckBis(localStorage, url, Date.now())
@@ -385,14 +391,16 @@
     const seitVon = new Map(Object.values(liste).filter((e) => e.seit && e.url).map((e) => [e.url, e.seit]))
     /* Autoritativ je offener Adresse nachfragen (gebündelt, gemerkt); ohne Auskunft bleibt der Zustand. */
     const offene = [...new Set([...offeneEintraege().filter((e) => !e.seit && !istErledigt(e)).map((e) => e.url), ...wartetAufUebernahme])]
+    /* `istErledigt` braucht die Staffeln der Antworten (`disney-offene-staffel.js`). */
+    const merkend = globalThis.akDisneyMerkend(gemeldeteHolen)
     /* Alle Adressen in einer Anfrage, erst beim ersten Bedarf (`disney-sammel.js`). */
     const sammel = globalThis.akDisneySammel?.(WORKER, () => [...seitVon.keys(), ...offene])
     erneutBeantwortet = await globalThis.AK_DISNEY_NETZ.frischGemeldet(
       [...seitVon.keys()],
-      (u) => gemeldeteHolen(u, seitVon.get(u), true, sammel),
+      (u) => merkend(u, seitVon.get(u), true, sammel),
       { seit: (u) => seitVon.get(u) },
     )
-    wartetAufUebernahme = await globalThis.AK_DISNEY_NETZ.frischGemeldet(offene, (u) => gemeldeteHolen(u, null, true, sammel))
+    wartetAufUebernahme = await globalThis.AK_DISNEY_NETZ.frischGemeldet(offene, (u) => merkend(u, null, true, sammel))
   }
 
   function dialogSchliessen() {
@@ -602,14 +610,23 @@
     const adresse = eintrag.url ?? location.href.split('?')[0]
     gemeldeteNummern = await gemeldeteHolen(adresse, eintrag.seit ?? null)
 
+    /* Eine offene Staffel, die Disney+ nicht führt, wird mit Nein beantwortet; sonst nur die offenen, die es gibt (`disney-offene-staffel.js`). */
+    const fehlend = globalThis.akDisneyFehlendeStaffeln(eintrag, anbieterStaffeln)
+    const nein = fehlend.length ? await globalThis.akDisneyFehlendeBeantworten(eintrag, fehlend, { worker: WORKER, anbieterStaffeln, weg: globalThis.AK_DISNEY_WEG }) : null
+    const offeneDa = new Set(eintrag.staffeln.filter((st) => st.offen && !fehlend.includes(st)).map((st) => st.nr))
+
     /* Nach Staffel und Folge, nicht in Ladereihenfolge. */
-    const alle = [...folgen].sort(
+    const alle = folgen.filter((f) => !nein || offeneDa.has(f.staffel ?? 1)).sort(
       (a, b) => (a.staffel ?? 0) - (b.staffel ?? 0) || a.nummer - b.nummer,
     )
     const istGemeldet = (f) => gemeldeteNummern.has(folgenSchluessel(f.staffel, f.nummer))
     const zuPruefen = alle.filter((f) => !istGemeldet(f))
     const schon = alle.filter(istGemeldet)
 
+    if (nein && !alle.length) {
+      zeigePruefung(`${eintrag.titel}\n${nein.text}`, { klasse: nein.ok ? 'gut' : 'schlecht' })
+      return signal('geprueft', { url: eintrag.url, zuMelden: 0, ...(nein.ok ? {} : { fehler: 'Nein kam nicht an' }) })
+    }
     if (!zuPruefen.length) {
       zeigePruefung(`${eintrag.titel}\n✓ ${nachStaffeln(alle)} gemeldet`, { klasse: 'gut' })
       return signal('geprueft', { url: eintrag.url, zuMelden: 0, schon: alle.length })
@@ -720,7 +737,10 @@
     if (gescheitert.size)
       for (const k of await gemeldeteHolen(eintrag.url ?? location.href.split('?')[0]))
         if (gescheitert.delete(k)) (geschafft++, gemeldeteNummern.add(k))
-    if (geschafft) wartetAufUebernahme.add(eintrag.url ?? location.href.split('?')[0])
+    if (geschafft) {
+      wartetAufUebernahme.add(eintrag.url ?? location.href.split('?')[0])
+      globalThis.akDisneyStaffelnMerken(eintrag.url ?? location.href.split('?')[0], echte.map((r) => r.staffel ?? 1))
+    }
     const fehler = [...gescheitert.values()]
     await meldungAbschluss(echte, geschafft, fehler)
   }

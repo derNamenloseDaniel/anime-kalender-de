@@ -189,13 +189,14 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
     const wegKontext = {}
     wegKontext.globalThis = wegKontext
     require('node:vm').runInNewContext(readFileSync(__dirname + '/disney-weg.js', 'utf8'), wegKontext)
+    require('node:vm').runInNewContext(readFileSync(__dirname + '/disney-offene-staffel.js', 'utf8'), wegKontext)
     const kontext = {
       briefkasten: new Map(),
       gemeldeteAdressen: new Set(),
       erneutBeantwortet: new Set(),
       wartetAufUebernahme: new Set(),
       offeneEintraege: () => [],
-      globalThis: { akDisneyStandEinarbeiten: async () => null, AK_DISNEY_NETZ: { frischGemeldet: async () => new Set() }, AK_DISNEY_WEG: wegKontext.AK_DISNEY_WEG },
+      globalThis: { akDisneyStandEinarbeiten: async () => null, AK_DISNEY_NETZ: { frischGemeldet: async () => new Set() }, AK_DISNEY_WEG: wegKontext.AK_DISNEY_WEG, akDisneyAntwortet: wegKontext.akDisneyAntwortet, akDisneyStaffelnGemeldet: wegKontext.akDisneyStaffelnGemeldet, akDisneyStaffelNeinSchluessel: wegKontext.akDisneyStaffelNeinSchluessel, akDisneyMerkend: wegKontext.akDisneyMerkend },
       liste: {},
       WORKER: 'w',
       fetch: async () => ({ ok: true, json: async () => antwort }),
@@ -249,6 +250,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
     const vm = require('node:vm')
     vm.runInNewContext(readFileSync(__dirname + '/disney-netz.js', 'utf8'), kontext)
     vm.runInNewContext(readFileSync(__dirname + '/disney-weg.js', 'utf8'), kontext)
+    vm.runInNewContext(readFileSync(__dirname + '/disney-offene-staffel.js', 'utf8'), kontext)
     vm.runInNewContext(
       schnitt('function istErledigt(') +
         schnitt('function offeneEintraege(') +

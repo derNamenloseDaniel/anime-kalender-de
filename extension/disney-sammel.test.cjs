@@ -68,7 +68,8 @@ function seite(route, vorab = {}, einzelStatus = 200) {
   })
   k.globalThis = k
   k.akDisneyStandEinarbeiten = async () => null
-  k.AK_DISNEY_WEG = { erledigt: (u, seit, gemeldet) => gemeldet }
+  k.AK_DISNEY_WEG = { erledigt: (u, seit, gemeldet) => gemeldet, gilt: () => false }
+  vm.runInContext(lies('disney-offene-staffel.js'), k)
   for (const d of ['disney-netz.js', 'netflix-uebernahme.js', 'disney-sammel.js']) vm.runInContext(lies(d), k)
   const quelle = lies('disney.js')
   vm.runInContext(

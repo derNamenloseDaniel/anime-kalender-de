@@ -1,6 +1,6 @@
 /**
- * Test für `tools/listen-gestagt-pruefen.mjs` (Pre-commit): gestagte Prüfliste mit unsortierter oder doppelter Zeile hält den Commit an,
- * sortierte läuft durch, nicht gestagte und fremde Listen werden nicht geprüft; `--einrichten` hängt die Prüfung in den Hook.
+ * Test für `tools/listen-gestagt-pruefen.mjs` (Pre-commit): gestagte Prüfliste mit doppelter Zeile hält den Commit an,
+ * eine nur anders geordnete läuft durch, nicht gestagte und fremde Listen werden nicht geprüft; `--einrichten` hängt die Prüfung in den Hook.
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -15,7 +15,8 @@ const fake = (namen, texte) => (...a) => (a[0] === 'diff' ? namen.join('\0') : t
 const auswahl = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt', 'tools/check-logic-liste-ausnahmen.txt', 'tools/x/check-logic-liste.txt', 'tools/check-logic-liste.txt.bak', 'pipeline/check-a.ts']
 assert.deepEqual(gestagteListen(fake(auswahl, {})), ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt'], 'nur echte Prüflisten')
 assert.deepEqual(listenRot(fake(['tools/check-logic-liste.txt'], { 'tools/check-logic-liste.txt': 'a\nb\n' })), [])
-assert.match(listenRot(fake(['tools/check-logic-liste.txt'], { 'tools/check-logic-liste.txt': 'b\na\n' }))[0], /check-logic-liste\.txt muss alphabetisch sortiert sein/)
+assert.deepEqual(listenRot(fake(['tools/check-logic-liste.txt'], { 'tools/check-logic-liste.txt': 'b\na\n' })), [], 'Reihenfolge ist egal')
+assert.match(listenRot(fake(['tools/check-logic-liste.txt'], { 'tools/check-logic-liste.txt': 'a\nb\na\n' }))[0], /a steht mehrfach in tools\/check-logic-liste\.txt/)
 
 const tools = import.meta.dirname
 const wurzel = mkdtempSync(path.join(tmpdir(), 'listen-gestagt-'))
@@ -40,22 +41,22 @@ try {
   schreibe('tools/check-logic-liste.txt', ['pipeline/check-a.ts', 'pipeline/check-c.ts', 'pipeline/check-b.ts'])
   assert.equal(lauf().status, 0, 'nicht gestagte Liste wird nicht geprüft')
   git('add', 'tools/check-logic-liste.txt')
-  const unsortiert = lauf()
-  assert.equal(unsortiert.status, 1, unsortiert.stderr)
-  assert.match(unsortiert.stderr, /check-b\.ts steht zu früh/, 'zu früh stehender Eintrag wird genannt')
-  assert.match(unsortiert.stderr, /listen-gestagt-pruefen: Commit angehalten \(1 Fehler\):\n {2}✖ /, 'Kopfzeile mit Zahl, dann die Fehler')
+  assert.equal(lauf().status, 0, 'Eintrag am Listenende ist ohne Sortierpflicht grün (merge=union)')
 
   schreibe('tools/check-logic-liste.txt', ['pipeline/check-a.ts', 'pipeline/check-b.ts', 'pipeline/check-b.ts'])
   git('add', 'tools/check-logic-liste.txt')
-  assert.match(lauf().stderr, /mehrfach/, 'Doppelzeile wird genannt')
+  const doppelt = lauf()
+  assert.equal(doppelt.status, 1, doppelt.stderr)
+  assert.match(doppelt.stderr, /check-b\.ts steht mehrfach/, 'Doppelzeile wird genannt')
+  assert.match(doppelt.stderr, /listen-gestagt-pruefen: Commit angehalten \(1 Fehler\):\n {2}✖ /, 'Kopfzeile mit Zahl, dann die Fehler')
 
   schreibe('tools/check-logic-liste.txt', ['pipeline/check-a.ts', '# Kommentar', 'pipeline/check-b.ts', 'pipeline/check-c.ts'])
   git('add', 'tools/check-logic-liste.txt')
-  assert.equal(lauf().status, 0, 'sortierte Liste mit Kommentar ist grün')
+  assert.equal(lauf().status, 0, 'Liste mit Kommentar ist grün')
 
   // Gleichartige Liste (Bestand) wird mitgeprüft, fremde Dateien nicht.
-  schreibe('tools/check-bestand-liste.txt', ['pipeline/z.ts', 'pipeline/a.ts'])
-  schreibe('tools/check-logic-liste-ausnahmen.txt', ['pipeline/z.ts', 'pipeline/a.ts'])
+  schreibe('tools/check-bestand-liste.txt', ['pipeline/a.ts', 'pipeline/a.ts'])
+  schreibe('tools/check-logic-liste-ausnahmen.txt', ['pipeline/a.ts', 'pipeline/a.ts'])
   git('add', 'tools/check-logic-liste-ausnahmen.txt')
   assert.equal(lauf().status, 0, 'Ausnahmen-Datei ist keine Prüfliste')
   git('add', 'tools/check-bestand-liste.txt')
@@ -72,7 +73,7 @@ try {
   const hook = readFileSync(path.join(wurzel, '.git/hooks/pre-commit'), 'utf8')
   assert.match(hook, /node tools\/listen-gestagt-pruefen\.mjs/, 'Listen-Prüfung im Hook')
   assert.match(hook, /umfang-pruefen\.mjs/, 'bisherige Prüfung bleibt')
-  console.log('listen-gestagt: ok (unsortiert, doppelt, sortiert, Bestandsliste, Ausnahmen/gelöscht außen, Hook)')
+  console.log('listen-gestagt: ok (Reihenfolge egal, doppelt, Bestandsliste, Ausnahmen/gelöscht außen, Hook)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

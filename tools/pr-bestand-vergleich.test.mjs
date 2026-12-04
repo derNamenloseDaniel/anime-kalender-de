@@ -271,8 +271,8 @@ try {
   // Der Abbruch des Basis-Baus ist als Basis gekennzeichnet, nie als Zeile des PR-Baus.
   assert.match(e.aus, /^\[Basis \S+\] data:build ist auf der Basis gescheitert/m)
 
-  // Rot ohne einzelne Prüfung (Liste unsortiert): zählt als Ganzes und gilt nie als geerbt.
-  e = fall({ prListe: ['pruef/b.mjs', 'pruef/a.mjs', 'pruef/c.mjs'] })
+  // Rot ohne einzelne Prüfung (Liste mit doppeltem Eintrag): zählt als Ganzes und gilt nie als geerbt.
+  e = fall({ prListe: ['pruef/a.mjs', 'pruef/b.mjs', 'pruef/a.mjs', 'pruef/c.mjs'] })
   assert.equal(e.status, 1, e.aus)
   assert.deepEqual(e.basis, [])
   assert.match(e.aus, /::error::.*weniger verletzt sind: check:bestand-liste\n/)

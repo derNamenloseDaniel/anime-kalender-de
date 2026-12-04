@@ -45,10 +45,13 @@ const vermerk = [
   '`tools/a.mjs` überholt', // 6: vorhandene Datei zählt nirgends
   'Entfernt: `tools/alt6.mjs`', // 7: großer Anfang bei entfernt
   'Vorsilbe `tools/vor.mjs` unüberholt und unentfernt', // 8: Buchstabe davor, kein ganzes Wort, bleibt fehlend
+  'Datei `tools/gel1.mjs` gelöscht mit PR 1, `tools/gel2.mjs` auch.', // 9: gelöscht
+  'Gelöscht: `tools/gel3.mjs`', // 10: großer Anfang bei gelöscht
+  'Flexion `tools/gel4.mjs` gelöschte Datei, ungelöscht', // 11: kein ganzes Wort, bleibt fehlend
 ].join('\n')
 const rv = wissenPfade(vermerk, repo, ausnahme)
-assert.equal(z(rv.ueberholt), '1:tools/alt1.mjs 1:tools/alt2.mjs 2:tools/alt3.mjs 2:tools/alt4.mjs 3:tools/alt5.mjs 7:tools/alt6.mjs', 'überholt/entfernt in derselben Zeile: eigene Rolle')
-assert.equal(z(rv.fehlend), '4:tools/normal1.mjs 4:tools/normal2.mjs 5:tools/flex.mjs 8:tools/vor.mjs', 'ohne Vermerkwort (auch Flexion, ganz groß) bleibt fehlend')
+assert.equal(z(rv.ueberholt), '1:tools/alt1.mjs 1:tools/alt2.mjs 2:tools/alt3.mjs 2:tools/alt4.mjs 3:tools/alt5.mjs 7:tools/alt6.mjs 9:tools/gel1.mjs 9:tools/gel2.mjs 10:tools/gel3.mjs', 'überholt/entfernt/gelöscht in derselben Zeile: eigene Rolle')
+assert.equal(z(rv.fehlend), '4:tools/normal1.mjs 4:tools/normal2.mjs 5:tools/flex.mjs 8:tools/vor.mjs 11:tools/gel4.mjs', 'ohne Vermerkwort (auch Flexion, ganz groß) bleibt fehlend')
 console.log('  ✓ Überholt-Vermerk: überholt und entfernt getrennt von fehlend, normale Zeile bleibt fehlend')
 
 // Ohne Prüfer ist ein ignorierter Pfad fehlend (der Prüfer macht den Unterschied).

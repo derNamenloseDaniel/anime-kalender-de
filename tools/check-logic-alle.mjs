@@ -3,8 +3,8 @@
  * Eine Datei je Zeile (Pfad ab Repo-Wurzel), `#` beginnt einen Kommentar. Nach dem ersten Fehler startet keine weitere Prüfung;
  * dessen Exit-Code ist der des Laufs. Mit `--alle` — und in CI (`CI=true`, 17.10.2026: sonst blieben die Prüfungen hinter der ersten roten in fremden PRs ungeprüft) — laufen alle durch, am Ende steht die Liste der roten
  * (Exit 1). Eigene Datei statt einer Kette in package.json, damit zwei PRs,
- * die je einen Check ergänzen, nicht in derselben Zeile kollidieren; die Liste ist sortiert, damit sie auch
- * nicht an derselben Stelle (Listenende) einfügen.
+ * die je einen Check ergänzen, nicht in derselben Zeile kollidieren; die Liste führt `merge=union`
+ * (.gitattributes) zusammen; die Reihenfolge ist egal, nur Dubletten sind ein Fehler (tools/liste-pruefen.mjs).
  *
  * Dieselbe Mechanik fährt `npm run check:bestand-liste` (tools/check-bestand-liste.txt): `node tools/check-logic-alle.mjs <liste> <name>`.
  *

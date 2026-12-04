@@ -10,5 +10,13 @@
   {
     "satz": "`git diff origin/main...HEAD` auf fremde Zeilen lesen, `--stat` leer → „überholt“ melden, Dateiliste gegen `gh pr diff <N> --name-only`.",
     "grund": "A4 (PR 5721): Vergleich gegen die Basis (im Sammelzug origin/zug), gleichlautend mit dem Kern."
+  },
+  {
+    "satz": "`tools/check-logic-liste.txt` nach dem Eintragen:",
+    "grund": "Q7b (04.12.2026): Sortierpflicht der Prüfliste entfallen, merge=union brach sie; Blatt lokal-pruefen.md und Kern nennen jetzt nur noch Dubletten."
+  },
+  {
+    "satz": "`grep -v '^#' tools/check-logic-liste.txt | LC_ALL=C sort -c` (auch nach jedem main-Merge).",
+    "grund": "Q7b (04.12.2026): Sortierpflicht der Prüfliste entfallen, merge=union brach sie; Blatt lokal-pruefen.md und Kern nennen jetzt nur noch Dubletten."
   }
 ]

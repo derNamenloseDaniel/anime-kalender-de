@@ -25,6 +25,20 @@
 export class Ereignisse implements DurableObject {
   constructor(private readonly state: DurableObjectState) {}
 
+  /** Nachricht an alle offenen Verbindungen; zählt die erreichten. Eine tote Verbindung hält den Rest nicht auf. */
+  private verteilen(nachricht: string): number {
+    let erreicht = 0
+    for (const socket of this.state.getWebSockets()) {
+      try {
+        socket.send(nachricht)
+        erreicht++
+      } catch {
+        /* Tot; `webSocketClose` räumt sie ab. */
+      }
+    }
+    return erreicht
+  }
+
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url)
 
@@ -36,16 +50,7 @@ export class Ereignisse implements DurableObject {
     */
     if (url.pathname === '/senden') {
       const nachricht = await request.text()
-      let erreicht = 0
-      for (const socket of this.state.getWebSockets()) {
-        try {
-          socket.send(nachricht)
-          erreicht++
-        } catch {
-          /* Eine tote Verbindung hält den Rest nicht auf. */
-        }
-      }
-      return new Response(String(erreicht))
+      return new Response(String(this.verteilen(nachricht)))
     }
 
     if (request.headers.get('Upgrade') !== 'websocket') {

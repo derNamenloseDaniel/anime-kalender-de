@@ -41,10 +41,11 @@ export function useTitelNachladen(data: Dataset, titleId: number): boolean {
   return !data.titleById.has(titleId) && fertigId !== titleId
 }
 
-/** Ein Teil der Reihe aus `franchises.json` (Cover, Name), solange der Titelbestand noch fehlt. */
-export function useReihenmitglied(titleId: number): FranchiseMember | undefined {
+/** Ein Teil der Reihe aus `franchises.json` (Cover, Name), solange der Titelbestand noch fehlt; `gebraucht` ist nur dann wahr, sonst wird die Datei hier nicht angefordert (sie konkurriert auf dem Handy mit `titles.json`). */
+export function useReihenmitglied(titleId: number, gebraucht: boolean): FranchiseMember | undefined {
   const [gefunden, setGefunden] = useState<FranchiseMember | undefined>(undefined)
   useEffect(() => {
+    if (!gebraucht) return
     let alive = true
     loadFranchises()
       .then((f) => {
@@ -55,7 +56,7 @@ export function useReihenmitglied(titleId: number): FranchiseMember | undefined 
     return () => {
       alive = false
     }
-  }, [titleId])
+  }, [titleId, gebraucht])
   return gefunden?.id === titleId ? gefunden : undefined
 }
 

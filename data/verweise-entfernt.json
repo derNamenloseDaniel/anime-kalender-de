@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-04T13:49:40.124Z",
+  "stand": "2026-12-04T18:25:44.536Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -7506,24 +7506,13 @@
     {
       "titleId": 180829,
       "titel": "Yandere Dark Elf: She Chased Me All the Way from Another World!",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/dp/B0DJKGJQ7K",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-04",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 180829,
-      "titel": "Yandere Dark Elf: She Chased Me All the Way from Another World!",
       "plattform": "adn",
       "url": "https://animationdigitalnetwork.com/de/video/1283-yandere-dark-elf-she-chased-me-all-the-way-from-another-world",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-04",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 179126,
@@ -7920,6 +7909,17 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-04",
       "letzterWeg": false
+    },
+    {
+      "titleId": 180829,
+      "titel": "Yandere Dark Elf: She Chased Me All the Way from Another World!",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/dp/B0DJKGJQ7K",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-04",
+      "letzterWeg": true
     },
     {
       "titleId": 543,

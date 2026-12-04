@@ -42526,3 +42526,22 @@
   dub: true
   checkedAt: '2026-12-04'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0GY2FJ8ZT: alle 18 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.9a0ab2b7-02df-49bc-a052-e8f1fd43cf4e"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-04 ---
+
+- anilistId: 60
+  title: "Chrono Crusade"
+  platform: primevideo
+  url: https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video
+  available: false
+  checkedAt: '2026-12-04'
+  note: "Suche auf Prime Video: kein einziger Treffer"
+
+- anilistId: 180829
+  title: "Yandere Dark Elf: She Chased Me All the Way from Another World!"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F3KMK1L4
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0F3KMK1L4: alle 12 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.fbf6e3d3-b2ed-4dec-8edd-2c17f9f6bde4 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

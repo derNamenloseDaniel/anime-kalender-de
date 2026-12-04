@@ -130,7 +130,7 @@ export function widerlegteOhneTermine(releases: Release[], events: ReleaseEvent[
 const SICHTUNGS_RELEASE = /^auto-\d+-(tv-|rtlplus-staffel-)/
 
 /**
- * DD-24: Eine Gesamtzahl, die nur die höchste gesichtete Folge ist (Beyblade X: „123/≈123“ bei RTL+, „122/122“ bei TOGGO, Japan bei 138),
+ * Sichtungszahl als Gesamtzahl (ohne eigene Kennung; DD-24 trägt die Detektiv-Regel „Im Bestand ohne Beleg“): Eine Gesamtzahl, die nur die höchste gesichtete Folge ist (Beyblade X: „123/≈123“ bei RTL+, „122/122“ bei TOGGO, Japan bei 138),
  * steht an keinem Termin. Die automatischen Sichtungs-Releases tragen `episodeCountNurGesichtet`, ihre Termine keine `episodeCount`.
  */
 export function sichtungAlsGesamtzahl(releases: Release[], events: ReleaseEvent[]): string[] {

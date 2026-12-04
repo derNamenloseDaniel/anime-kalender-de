@@ -11,8 +11,6 @@
 // einmal täglich ab 20:00 (Europe/Berlin) ins Repo, siehe `tagesStempelFaellig`. Echte Änderungen gehen weiter sofort.
 //
 // Bewusst KEINE Regel (ein Programm liest den Wert und entscheidet damit über einen Abruf oder ein Urteil):
-//  - `geholtAm` in `data/crunchyroll-neu.json`: `pipeline/termine-pruefen.ts` setzt daraus `geprueftAm`, und `darfUrteilen` urteilt nur
-//    über Termine nach dem Katalogstand (`pipeline/lib/verpasst-ankuendigung.ts`).
 //  - `data/adn-katalog-stand.json` (Schlüssel = Serien-ID): `fetch-adn.ts` wählt danach die nächsten Serien, `adn-lesetag.ts` den Lesetag.
 //
 // Aufruf: node tools/stempel-nur.mjs   (liest den Index gegen HEAD; Exit 0 = nur Stempel, 1 = echte Änderung oder Zweifel)
@@ -31,6 +29,10 @@ export const JSON_STEMPEL = {
   // Niemand liest `geholtAm` dieser beiden außer dem Abruf selbst und `eingabe-stand.json` (selbst ein Stempel).
   'data/crunchyroll-woche.json': ['geholtAm'],
   'data/tv-programm.json': ['geholtAm'],
+  // Auch `crunchyroll-neu`: Den Wert liest nur `pipeline/termine-pruefen.ts` (setzt `geprueftAm` daraus, `darfUrteilen`), und zwar im selben Stundenlauf
+  // nach dem Abruf aus der frisch geschriebenen Datei. Fiel der Abruf aus, liegt der Stand vom letzten Commit dort (bis zu einen Tag alt): `darfUrteilen`
+  // urteilt dann nicht (`KATALOG_ALTER_MAX_STUNDEN`). Ändert sich der Inhalt, gilt die Datei als echte Änderung und trägt den neuen Stand sofort.
+  'data/crunchyroll-neu.json': ['geholtAm'],
 }
 export const GESUNDHEIT_PFAD = 'data/source-health.json'
 export const VERPASSTE_PFAD = 'daniel-zum-abarbeiten/listen/12-verpasste-termine.md'

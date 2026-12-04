@@ -63,7 +63,7 @@ const zeige = async (titleId: number) => {
 
 /* `titles.json` läuft (wie in der Datenbank), antwortet aber erst am Ende. */
 const titelLauf = loadAllTitles(data as never)
-titelLauf.catch(() => {})
+void titelLauf
 await act(async () => new Promise((f) => setTimeout(f, 10)))
 pruefe('Vorbereitung: titles.json ist angefordert, franchises.json nicht', gefragt.join() === 'titles', gefragt)
 

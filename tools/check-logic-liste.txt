@@ -948,6 +948,7 @@ tools/buehne-zellenhoehe.test.ts
 tools/check-patchnotes-pflicht.mjs
 tools/design-klassen.mjs
 tools/design-kontrast.mjs
+tools/detektiv-ungetestet.mjs
 tools/dienst-fetch.test.ts
 tools/effekt-abhaengigkeiten.test.ts
 tools/feste-uhr.test.ts

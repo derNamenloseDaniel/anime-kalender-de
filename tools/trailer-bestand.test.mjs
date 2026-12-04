@@ -105,6 +105,36 @@ try {
   gruen(lauf({ 101: video(0), 102: video(0), 103: video(0) }, kette), 'Kette über das erste Mitglied')
   rot(lauf({ 102: video(0), 103: video(0) }, kette), 'B und C allein')
 
+  /* Allerweltswort: ein erstes Wort bei mehr als 5 Franchises (MAX_FRANCHISES) trägt allein kein Werk (Black Clover / Black Lagoon, Dragon Ball / Dragon Quest). */
+  const fueller = (wort, anzahl, ab) => Array.from({ length: anzahl }, (_, i) => ({ id: ab + i, franchiseId: ab + i, titleEn: `${wort} Fueller ${i}` }))
+  const paar = (wort, a, b, ab, fuellerAnzahl, franchiseB = b) =>
+    lauf({ [a]: video(0), [b]: video(0) }, [{ id: a, franchiseId: a, titleEn: `${wort} Alpha` }, { id: b, franchiseId: franchiseB, titleEn: `${wort} Beta` }, ...fueller(wort, fuellerAnzahl, ab)])
+  rot(paar('Black', 301, 302, 400, 4), 'Black: 6 Franchises')
+  rot(paar('Dragon', 303, 304, 500, 4), 'Dragon: 6 Franchises')
+  /* Grenze: genau 5 Franchises tragen noch ein Werk (Digimon-Fall), 6 nicht */
+  gruen(paar('Black', 305, 306, 600, 3), 'Black: 5 Franchises')
+  gruen(paar('Digimon', 307, 308, 700, 3), 'Digimon: 5 Franchises')
+  /* gleiche franchiseId bleibt ein Werk, auch bei Allerweltswort */
+  gruen(paar('Black', 309, 310, 800, 4, 309), 'Black, gleiche franchiseId')
+  gruen(paar('Dragon', 311, 312, 900, 4, 311), 'Dragon, gleiche franchiseId')
+  /* Franchises werden gezählt, nicht Titel: zwei Titel einer Franchise plus 4 weitere sind 5 Franchises, das Wort trägt noch */
+  const gemeinsam = [{ id: 315, franchiseId: 5000, titleEn: 'Black Alpha' }, { id: 316, franchiseId: 5000, titleEn: 'Black Beta' }, ...fueller('Black', 4, 1100)]
+  gruen(lauf({ 315: video(0), 1100: video(0) }, gemeinsam), 'Franchises statt Titel gezählt')
+  gruen(lauf({ 316: video(0), 1101: video(0) }, gemeinsam), 'Franchises statt Titel gezählt, zweites Paar')
+  /* Titel ohne franchiseId sind je ein eigenes Franchise */
+  const ohneFranchise = (wort, ab) => Array.from({ length: 6 }, (_, i) => ({ id: ab + i, titleEn: `${wort} Solo ${i}` }))
+  rot(lauf({ 1200: video(0), 1201: video(0) }, ohneFranchise('Black', 1200)), 'ohne franchiseId')
+  rot(lauf({ 1300: video(0), 1301: video(0) }, ohneFranchise('Dragon', 1300)), 'ohne franchiseId, zweites Wort')
+  /* das Wort wird über alle Schreibweisen gezählt, auch den TMDB-Namen */
+  writeFileSync(join(wurzel, 'data', 'tmdb-titles.json'), JSON.stringify(Object.fromEntries([321, 322, 323, 324, 325, 326].map((id) => [id, { nameDe: `Goldregen Teil ${id}` }]))))
+  rot(lauf({ 321: video(0), 322: video(0) }, [321, 322, 323, 324, 325, 326].map((id) => ({ id, franchiseId: id, titleEn: `Titel${id}` }))), 'TMDB-Wort allgemein')
+
+  /* Das Allerweltswort sperrt nur dieses Wort: ein zweites gemeinsames Wort in anderer Schreibweise trägt weiter */
+  gruen(
+    lauf({ 313: video(0), 314: video(0) }, [{ id: 313, franchiseId: 313, titleEn: 'Black Alpha', titleDe: 'Mondschein Chronik' }, { id: 314, franchiseId: 314, titleEn: 'Black Beta', titleDe: 'Mondschein Legende' }, ...fueller('Black', 4, 1000)]),
+    'zweite Schreibweise',
+  )
+
   /* Ein Titel, den titles.json nicht kennt (Cartoon-Bestand), urteilt nicht mit: Spycies- und Rohirrim-Fall. */
   const unbekannt = lauf({ 51: kotobuki, 98: kotobuki, 99: kotobuki }, [{ id: 51, franchiseId: 51, titleEn: 'Spycies' }])
   assert.equal(unbekannt.status, 0, unbekannt.ausgabe)

@@ -33,10 +33,13 @@ export function suchlinksOhneAusweg(
   titles: Title[],
   auftragsIds: ReadonlySet<number>,
   geprueft: ReadonlySet<number> = new Set(),
-): { probleme: string[]; ungeklaert: number[] } {
+  /** Titel, die bis zu ihrem Termin warten (`wartetBisTermin`): kein Verstoß, nicht „ungeklärt“, gesondert gezählt. */
+  wartend: ReadonlySet<number> = new Set(),
+): { probleme: string[]; ungeklaert: number[]; wartet: number[] } {
   const titelNachId = new Map(titles.map((t) => [t.id, t]))
   const probleme: string[] = []
   const ungeklaert: number[] = []
+  const wartet: number[] = []
   for (const r of releases) {
     if (r.platform !== 'primevideo' || r.releaseType === 'disc' || r.buyUrl) continue
     if (r.platformUrl && !istKeineTitelseite(r.platformUrl)) continue
@@ -45,8 +48,9 @@ export function suchlinksOhneAusweg(
     const direkt = adresseDesWegs(r, titel)
     if (direkt) probleme.push(`${r.slug}: Pille führt in die Suche, der Direktlink desselben Kanals liegt vor (${direkt})`)
     else if (auftragsIds.has(r.titleId)) continue
+    else if (wartend.has(r.titleId)) wartet.push(r.titleId)
     else if (geprueft.has(r.titleId)) ungeklaert.push(r.titleId)
     else probleme.push(`${r.slug}: Pille führt in die Suche, Titel ${r.titleId} steht auf keiner Suchauftragsliste`)
   }
-  return { probleme, ungeklaert }
+  return { probleme, ungeklaert, wartet }
 }

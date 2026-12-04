@@ -71,6 +71,7 @@
   "tools/pr-pruefer-freigabe.test.mjs": 1,
   "tools/pr-pruefer-modus.test.mjs": 3,
   "tools/pr-vorpruefung-lauf.test.mjs": 2,
+  "tools/prime-wartet-termin.test.mjs": 2,
   "tools/pruef-bestand.test.mjs": 1,
   "tools/pruefgrund.test.mjs": 1,
   "tools/pruefliste-asid.test.mjs": 1,

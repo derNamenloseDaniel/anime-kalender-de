@@ -287,6 +287,7 @@ pipeline/check-empfehlung-duell.ts
 pipeline/check-empfehlung-einstieg-indizes-0412.ts
 pipeline/check-empfehlung-fortsetzen.ts
 pipeline/check-empfehlung-kern.ts
+pipeline/check-empfehlung-pool-reihe.ts
 pipeline/check-empfehlung-reise-speicher.ts
 pipeline/check-empfehlung-sichtbar.ts
 pipeline/check-empfehlung-speicher.ts
@@ -452,6 +453,7 @@ pipeline/check-kalender-filter.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
 pipeline/check-kanal-abgehakt.ts
+pipeline/check-kanal-anbieter-eigen-0412.ts
 pipeline/check-kanal-anbieter-weg.ts
 pipeline/check-kanal-aussortieren.ts
 pipeline/check-kanal-erbt.ts
@@ -710,6 +712,7 @@ pipeline/check-share-pages-doppellauf.ts
 pipeline/check-shared-bereiche-tmdb-part.ts
 pipeline/check-shared-kanal-staffel-datum-0412.ts
 pipeline/check-shared-meldungen.ts
+pipeline/check-shared-sichtbarkeit-0412.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts

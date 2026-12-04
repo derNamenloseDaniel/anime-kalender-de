@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung entfernt (alter Fehler)",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
+        "ersetze": "true",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
+        "ersetze": "!Object.hasOwn(KANAL_ANBIETER, schluessel)",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:20 Eigen-Prüfung immer falsch",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
+        "ersetze": "false",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:19 Kleinschreibung entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": ".toLowerCase()",
+        "ersetze": "",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:19 undefined wird nicht zu leerem Text",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "(kanal ?? '')",
+        "ersetze": "(kanal ?? 'adn')",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  },
+  {
+    "name": "shared/kanal-anbieter.ts:13 Tabelle: crunchyroll zeigt auf adn",
+    "aenderungen": [
+      {
+        "datei": "shared/kanal-anbieter.ts",
+        "suche": "crunchyroll: 'crunchyroll'",
+        "ersetze": "crunchyroll: 'adn'",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+    ]
+  }
+]

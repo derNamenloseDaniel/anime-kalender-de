@@ -9,7 +9,7 @@ import { releasesAusTvProgramm, type WikiListen } from './tv-termine.ts'
 function schattenAbStart(hand: Release, start: string, sendungen: TvSendung[], titles: Map<number, Title>, wiki: WikiListen): Release | undefined {
   const sender = (hand.sender ?? '').toLowerCase()
   const ab = sendungen.filter((s) => hand.titleId === s.titleId && s.sender.toLowerCase() === sender && s.start.slice(0, 10) >= start)
-  return releasesAusTvProgramm(ab, titles, [], wiki).find((r) => r.folgenBelegt)
+  return releasesAusTvProgramm(ab, titles, [], wiki, true).find((r) => r.folgenBelegt)
 }
 
 /**
@@ -22,7 +22,7 @@ function schattenAbStart(hand: Release, start: string, sendungen: TvSendung[], t
  * Findet der Gesamtbestand keinen Treffer, zählen nur die Sichtungen ab dem Start des Handtermins (`schattenAbStart`).
  */
 export function belegeHandTermine(releases: Release[], sendungen: TvSendung[], titles: Map<number, Title>, wiki: WikiListen): number {
-  const schatten = releasesAusTvProgramm(sendungen, titles, [], wiki).filter((r) => r.folgenBelegt)
+  const schatten = releasesAusTvProgramm(sendungen, titles, [], wiki, true).filter((r) => r.folgenBelegt)
   let belegt = 0
   for (const hand of releases) {
     if (hand.platform !== 'tv' || hand.slug.startsWith('auto-') || Object.keys(hand.schedule.observed ?? {}).length) continue

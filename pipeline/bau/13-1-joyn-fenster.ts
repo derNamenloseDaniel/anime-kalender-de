@@ -48,20 +48,40 @@ function startJeFolge(r: Release, beobachtet: Record<number, string>): Map<numbe
 }
 
 /** Die Fenster der gesichteten Folgen: Beginn mit dem Sendeende, Ende mit dem Sendeende der Folge +20, spätestens am Tag 29. */
-function fensterDerSichtungen(start: Map<number, string>): FolgenFenster[] {
+export function fensterDerSichtungen(start: Map<number, string>): FolgenFenster[] {
   const fenster: FolgenFenster[] = []
+  const letzte = Math.max(...start.keys())
   for (const [nr, ab] of [...start].sort((a, b) => a[0] - b[0])) {
     const frist = `${plusTage(ab.slice(0, 10), JOYN_FRIST_TAGE)}T23:59`
     /* Nachfolger +20 gesendet: Ende mit dessen Sendeende (gemessen: je 25 Minuten nach Beginn). */
     const nachfolger = start.get(nr + 20)
     const ende = nachfolger && plusMinuten(nachfolger, 25) < frist ? plusMinuten(nachfolger, 25) : frist
     /*
+      **Lücke in der Reihe** (04.12.2026, Teilzuordnung): Fehlt Folge +20, wir sahen aber eine noch spätere, lief +20 zwischendurch
+      (unzugeordnet oder nachts) — das Ende ist dann nur die obere Grenze (Tag 29) und das Fenster „geschätzt“ (kein Ablaufhinweis, „≈“).
+    */
+    const luecke = !nachfolger && letzte > nr + 20
+    /*
       Abrufbar ab dem **Sendeende**, nicht dem Sendebeginn: Joyns `airdate` ist der TV-Termin.
       Gemessen 22.09.2026 (Daniel): 128 lief 17:05–17:30, fehlte um 17:25 und 17:28, war um 17:31 da.
     */
-    fenster.push({ nr, ab: plusMinuten(ab, 25), ende })
+    fenster.push({ nr, ab: plusMinuten(ab, 25), ende, ...(luecke ? { geschaetzt: true as const } : {}) })
   }
   return fenster
+}
+
+/**
+ * Fenster mehrerer Termine desselben Joyn-Wegs vereinen (ein Titel kann beim selben Sender mehrere Termine haben, One Piece 04.12.2026):
+ * je Folge zählt ein sicheres vor einem geschätzten, sonst das frühere `ab`. Der spätere Termin überschreibt den früheren nicht.
+ */
+export function vereineFenster(bisher: FolgenFenster[] | undefined, neu: FolgenFenster[]): FolgenFenster[] {
+  const jeNr = new Map((bisher ?? []).map((f) => [f.nr, f]))
+  for (const f of neu) {
+    const alt = jeNr.get(f.nr)
+    const besser = !alt || (!!alt.geschaetzt && !f.geschaetzt) || (!!alt.geschaetzt === !!f.geschaetzt && f.ab < alt.ab)
+    if (besser) jeNr.set(f.nr, f)
+  }
+  return [...jeNr.values()].sort((a, b) => a.nr - b.nr)
 }
 
 export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void {
@@ -97,8 +117,8 @@ export function setzeJoynFenster(allTitles: Title[], releases: Release[]): void 
       fenster.sort((a, b) => a.nr - b.nr)
     }
     if (!fenster.length) continue
-    joyn.fenster = fenster
-    joynFenster++
+    if (!joyn.fenster) joynFenster++
+    joyn.fenster = vereineFenster(joyn.fenster, fenster)
   }
   if (joynFenster) log(`${joynFenster} Joyn-Weg(e) mit Abruffenstern aus dem ProSieben-MAXX-Programm`)
 }

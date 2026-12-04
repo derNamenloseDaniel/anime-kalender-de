@@ -73,6 +73,8 @@ erwarte('BASH_ENV im Job', (s) => { job(s, ...URTEIL.slice(0, 2)).env.BASH_ENV =
 erwarte('NODE_OPTIONS im Workflow', (s) => { s.workflows['claude-daten-merge.yml'].env = { NODE_OPTIONS: '--require x' } }, /claude-daten-merge\.yml: Job nachholen holt ein App-Token; env nur/)
 erwarte('defaults im Job', (s) => { job(s, ...MERGEN.slice(0, 2)).defaults = { run: { shell: 'node {0}' } } }, /Job nachholen holt ein App-Token.*defaults/)
 erwarte('defaults im Workflow', (s) => { s.workflows['claude-wache-urteil.yml'].defaults = { run: { shell: 'node {0}' } } }, /Job urteilen holt ein App-Token.*defaults/)
+erwarteOk('Checkout mit fetch-depth 0 (Versionszähler, 04.12.2026)', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['fetch-depth'] = 0 })
+erwarte('Checkout mit fetch-depth 1', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['fetch-depth'] = 1 }, /delta-wache\.yml: Job wache.*\(checkout\)/)
 erwarte('Checkout mit weiterem with', (s) => { job(s, 'delta-wache.yml', 'wache').steps.find((x) => x.with?.token === TOKEN).with['persist-credentials'] = 'true' }, /delta-wache\.yml: Job wache.*\(checkout\)/)
 
 // Wer das Token sieht: genau ein Schritt. Der zweite steht einmal vor, einmal nach dem erlaubten (der richtige in der Mitte).

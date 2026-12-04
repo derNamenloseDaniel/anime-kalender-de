@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-04T13:03:48.479Z",
+  "scrapedAt": "2026-12-04T16:02:16.564Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "schon in einem Rubrik-Feed gelesen": 4,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -30,6 +30,36 @@
         }
       ],
       "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Nur heute: »Call of the Night« im AKIBA PASS SHOP zum Sonderpreis",
+      "articleUrl": "https://www.anime2you.de/news/1080711/call-of-the-night-akiba-pass-shop-aktion/",
+      "publishedAt": "2026-12-04",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-04",
+          "context": "chandise-Artikel zu »Call of the Night« reduziert – allerdings nur am 4. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 28 Produkte zu So"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Senren＊Banka« erscheint in zwei Zensurstufen + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1080620/senren%ef%bc%8abanka-zwei-zensurstufen/",
+      "publishedAt": "2026-12-04",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Ausstrahlung der Serie verkündet. Ein Visual findet ihr unten. Start im April 2027 Der neue Romance-Fantasy-Anime startet demzufolge im Apr"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

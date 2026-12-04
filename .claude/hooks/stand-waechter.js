@@ -116,7 +116,9 @@ function toteLinks(text, existiert) {
   return [...namen].map((n) => `Toter Link: ${n} — umbenannt? Link nachziehen`)
 }
 
-const DATEI_ABSCHNITTE = ['Deine Aufgabe', 'Worum es geht', 'Warum ich es nicht selbst tue', 'Archiv']
+/** „Permanent“: Vorschlag, wie Probleme dieser Art dauerhaft verschwinden (Daniel, 04.12.2026). Alle außer Archiv sind Pflicht. */
+const DATEI_ABSCHNITTE = ['Deine Aufgabe', 'Worum es geht', 'Warum ich es nicht selbst tue', 'Permanent', 'Archiv']
+const PFLICHT_ABSCHNITTE = 4
 
 /** Liest eine Datei als Text oder null (fehlt/unlesbar). */
 function liesDatei(pfad) {
@@ -136,16 +138,25 @@ function dateiAufbau(kennung, text, mtime) {
   const ränge = zeilen.filter((z) => /^## /.test(z)).map((z) => DATEI_ABSCHNITTE.indexOf(z.slice(3).trim()))
   DATEI_ABSCHNITTE.forEach((name, i) => {
     const anzahl = ränge.filter((r) => r === i).length
-    if (anzahl === 0 && i < 3) meldungen.push(`Jetzt-Datei ${kennung}: Abschnitt „${name}“ fehlt`)
+    if (anzahl === 0 && i < PFLICHT_ABSCHNITTE) meldungen.push(`Jetzt-Datei ${kennung}: Abschnitt „${name}“ fehlt`)
     if (anzahl > 1) meldungen.push(`Jetzt-Datei ${kennung}: Abschnitt „${name}“ doppelt`)
   })
   if (ränge[0] !== 0) meldungen.push(`Jetzt-Datei ${kennung}: Abschnitt „Deine Aufgabe“ nicht zuerst`)
   const bekannt = ränge.filter((r) => r >= 0)
   if (bekannt.some((r, i) => i > 0 && r < bekannt[i - 1])) {
-    meldungen.push(`Jetzt-Datei ${kennung}: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Archiv`)
+    meldungen.push(`Jetzt-Datei ${kennung}: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Permanent, Archiv`)
   }
-  meldungen.push(...warumGrund(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
+  meldungen.push(...warumGrund(kennung, zeilen), ...permanentLeer(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
   return meldungen
+}
+
+/** Der Abschnitt „Permanent“ enthält Text, nicht nur die Überschrift. Fehlt der Abschnitt, meldet das dateiAufbau. */
+function permanentLeer(kennung, zeilen) {
+  const von = zeilen.findIndex((z) => z.startsWith('## ') && z.slice(3).trim() === DATEI_ABSCHNITTE[3])
+  if (von < 0) return []
+  let bis = zeilen.findIndex((z, i) => i > von && z.startsWith('## '))
+  if (bis < 0) bis = zeilen.length
+  return zeilen.slice(von + 1, bis).some((z) => z.trim()) ? [] : [`Jetzt-Datei ${kennung}: Abschnitt „${DATEI_ABSCHNITTE[3]}“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet`]
 }
 
 const DATEI_STAND = /^\*Stand: (\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)\*\s*$/

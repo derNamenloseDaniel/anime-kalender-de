@@ -14,4 +14,9 @@ auf Feedback"), Erledigtes sofort ins Archiv; ohne Projekt `C:\code\ai\status-<s
 `*.ps1`); fehlt sie, als eigener Commit mit `git add --renormalize .`. Nie nebenbei Zeilenenden
 einer Datei umstellen.
 
+**Worktrees abbauen** (Daniel, 04.12.2026, „E140 dauerhaft ja“): Worktrees, deren Zweig
+vollständig auf origin liegt, baut Claude ohne Rückfrage ab. Ungepushte Commits oder
+uncommittete eigene Arbeit sind damit nicht gemeint; Sicherheitsfilter und Hooks bleiben, wie
+sie sind.
+
 Projektspezifische Regeln stehen in der jeweiligen `CLAUDE.md`.

@@ -60,6 +60,63 @@ try {
   setze()
   lauf(['--bekannt-schreiben', '--neue-aufnehmen', '--grund', 'g', '--ablauf', '2027-01-15'])
   assert.deepEqual(datei()['DD-02'].b, { grund: 'g', geprueft: heute, ablauf: '2027-01-15' })
+
+  // Filter: zwei Regeln mit je zwei neuen Funden (n1/n2 bei DD-02, m1/m2 bei DD-16), DD-10 hat nur Bekanntes
+  const regelnF = [
+    { id: 'DD-02', name: 'a', folge: 'f', geprueft: 2, treffer: [tr('n1'), tr('n2')] },
+    { id: 'DD-16', name: 'b', folge: 'f', geprueft: 2, treffer: [tr('m1'), tr('m2')] },
+    { id: 'DD-10', name: 'c', folge: 'f', geprueft: 1, treffer: [tr('k')] },
+    { id: 'DD-01', name: 'd', folge: 'f', geprueft: 1, treffer: [tr('z')] },
+  ]
+  const startF = { 'DD-10': { k: eintrag('2027-02-02') }, 'DD-16': { m1: eintrag('2027-01-01') } }
+  const setzeF = () => writeFileSync(pfad, JSON.stringify(startF))
+  const laufF = (zusatz) => {
+    const zeilen = []
+    wacheLauf(regelnF, heute, ['--bekannt-schreiben', '--neue-aufnehmen', '--grund', 'F', ...zusatz], pfad, (z) => zeilen.push(z))
+    return zeilen
+  }
+  const neuF = { grund: 'F', geprueft: heute, ablauf: '2027-03-03' }
+
+  // ohne Filter bleibt es wie bisher: alle neuen Funde aller Regeln
+  setzeF()
+  laufF([])
+  assert.deepEqual(datei(), {
+    'DD-02': { n1: neuF, n2: neuF },
+    'DD-10': startF['DD-10'],
+    'DD-16': { m1: startF['DD-16'].m1, m2: neuF },
+  })
+
+  // --regel DD-02: nur dessen neue Funde; DD-16 bekommt m2 nicht, bestehende Einträge anderer Regeln bleiben
+  setzeF()
+  assert.deepEqual(laufF(['--regel', 'DD-02']), ['Bekannt: 4 Schlüssel in 3 Regeln geschrieben'])
+  assert.deepEqual(datei(), { 'DD-02': { n1: neuF, n2: neuF }, 'DD-10': startF['DD-10'], 'DD-16': { m1: startF['DD-16'].m1 } })
+
+  // --regel mit zwei Regeln, Leerraum um den Namen toleriert
+  setzeF()
+  laufF(['--regel', 'DD-02, DD-16'])
+  assert.deepEqual(Object.keys(datei()['DD-16']).sort(), ['m1', 'm2'])
+  assert.deepEqual(Object.keys(datei()['DD-02']).sort(), ['n1', 'n2'])
+
+  // --schluessel: nur dieser Fund, auch quer über Regeln
+  setzeF()
+  laufF(['--schluessel', 'n2,m2'])
+  assert.deepEqual(datei(), { 'DD-02': { n2: neuF }, 'DD-10': startF['DD-10'], 'DD-16': { m1: startF['DD-16'].m1, m2: neuF } })
+
+  // beide Filter: beides muss passen (n1 gehört zu DD-02, m2 zu DD-16)
+  setzeF()
+  laufF(['--regel', 'DD-02', '--schluessel', 'n1,m2'])
+  assert.deepEqual(datei(), { 'DD-02': { n1: neuF }, 'DD-10': startF['DD-10'], 'DD-16': { m1: startF['DD-16'].m1 } })
+
+  // unbekannte Namen, fehlende Listen und Filter ohne --neue-aufnehmen sind Fehler; die Datei bleibt unberührt
+  setzeF()
+  assert.throws(() => laufF(['--regel', 'DD-02,DD-99']), /unbekannte Regel DD-99/)
+  assert.throws(() => laufF(['--regel', 'DD-01']), /unbekannte Regel DD-01/, 'DD-01 läuft, ist aber keine weiche Regel')
+  assert.throws(() => laufF(['--schluessel', 'z']), /unbekannter Schlüssel z/, 'z gehört nur der nicht weichen Regel')
+  assert.throws(() => laufF(['--schluessel', 'n1,gibtsnicht']), /unbekannter Schlüssel gibtsnicht/)
+  assert.throws(() => laufF(['--regel']), /--regel braucht eine Liste/)
+  assert.throws(() => laufF(['--schluessel', ',']), /--schluessel braucht eine Liste/)
+  assert.throws(() => lauf(['--bekannt-schreiben', '--regel', 'DD-02']), /brauchen --neue-aufnehmen/)
+  assert.deepEqual(datei(), startF, 'nach den Fehlern unverändert')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

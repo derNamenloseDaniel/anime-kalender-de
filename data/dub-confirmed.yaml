@@ -37938,7 +37938,7 @@
   platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0CFKZQ6FN
   available: false
-  checkedAt: '2026-10-31'
+  checkedAt: '2026-12-04'
   note: "Amazon-Seite B0CFKZQ6FN: alle 0 Folgen geprüft, 12 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.99a568db-85e8-4fef-9505-e019a9b483fe, regionsperre=laut Seite nicht mehr im Abo"
 - anilistId: 100561
   title: "Godzilla: Eine Stadt am Rande der Schlacht"
@@ -41742,7 +41742,7 @@
   url: https://www.amazon.de/dp/B0DJKGJQ7K
   dub: false
   checkedAt: '2026-09-09'
-  nachgemessenAm: '2026-11-26'
+  nachgemessenAm: '2026-12-04'
   zweiteQuelle: "JustWatch 2026-09-07: Anime Digital Network Amazon Channel — Ton ja, Deutsch nur als Untertitel"
   note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-20 ---
@@ -42360,7 +42360,6 @@
   dub: true
   checkedAt: '2026-09-28'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0DYBKP9XR: alle 26 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.dffe5a08-86ef-4b84-9b40-d8c31b29dfbc"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-11-30 ---
 
 - anilistId: 108307
@@ -42370,7 +42369,6 @@
   dub: false
   checkedAt: '2026-10-16'
   note: "Tonspuren: 日本語 — Amazon-Seite B0B8JJS62B: alle 3 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.22b8861e-201a-fd6e-f2c6-16e59e904db5"
-
 # --- Edge-Abruf der Prime-Seiten am 2026-11-30 (Mängel 196144, 5000002) ---
 
 - anilistId: 196144
@@ -42387,3 +42385,144 @@
   dub: true
   checkedAt: '2026-11-30'
   note: "Amazon-Seite B0FHNBJG2C „Zorro's Secret“ (Edge, 30.11.2026): Anime, 1 Std. 27 Min., „In Prime enthalten“, Wiedergabesprachen: Deutsch (Einzelfilm)."
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-04 ---
+
+- anilistId: 178434
+  title: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DKVR6N6P
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], 日本語 — Amazon-Seite B0DKVR6N6P: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.b0fbd53d-4ae7-474e-9004-5e4f616b3923 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 116674
+  title: "Bleach: Thousand-Year Blood War"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de, en, es-419, ja, pt-BR"
+- anilistId: 159322
+  title: "Bleach: Thousand-Year Blood War"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de, en, es-419, ja, pt-BR"
+- anilistId: 169755
+  title: "Bleach: Thousand-Year Blood War"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–14 mit deutschem Ton — Tonspuren: de, en, es-419, ja, pt-BR"
+- anilistId: 185874
+  title: "Bleach: Thousand-Year Blood War - The Calamity"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–10 mit deutschem Ton — Tonspuren: de, en, es-419, ja, pt-BR"
+- anilistId: -70823
+  title: "Micky und die flinken Flitzer"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-9bb98007-88b2-4f5d-80ee-3eaecd20924d
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 3
+      dub: true
+      checked: [1, 2, 3]
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–3 mit deutschem Ton — Tonspuren: ar, ar-EG, cmn-TW, cs, da, de, el, en, es-419, es-ES, fi, fr-FR, he, hu, id, it, ja, ko, ms, nl, no, pl, pt-BR, pt-PT, ro, sk, sv, th, tr, yue"
+- anilistId: 204389
+  title: "A Wild Last Boss Appeared! Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 10
+      dub: false
+      checked: [8, 9, 10]
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–7 mit deutschem Ton, Folgen 8–10 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite 0OPTCDPN7UYNAUNUCD1KACDL6P: alle 10 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a1805407-c758-4c6b-8796-de94a8b02081 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 97668
+  title: "One Punch Man 2"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de, ja"
+- anilistId: 204389
+  title: "A Wild Last Boss Appeared! Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HJK2XKR3
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 10
+      dub: false
+      checked: [8, 9, 10]
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–7 mit deutschem Ton, Folgen 8–10 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HJK2XKR3: alle 10 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a1805407-c758-4c6b-8796-de94a8b02081 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 1292
+  title: "Afro Samurai"
+  platform: netflix
+  url: https://www.netflix.com/title/70204947
+  available: false
+  checkedAt: '2026-12-04'
+  note: "Vom Durchgang als nicht bei Netflix gemeldet — Umleitung auf Startseite"
+- anilistId: 129188
+  title: "Goblin Slayer 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D98PQ1FW
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語 — Amazon-Seite B0D98PQ1FW: alle 12 Folgen geprüft, Abos: Prime, aniversede, zugang=abo_und_kauf, gti=amzn1.dv.gti.61834376-ed4f-4023-aeb8-77d64030b60e"
+- anilistId: -89095
+  title: "Polly Pocket"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B09WW3JLYS
+  available: false
+  checkedAt: '2026-12-04'
+  note: "Amazon-Seite B09WW3JLYS: alle 0 Folgen geprüft, 13 in der Region gesperrt, Abos: keine Angabe, gti=amzn1.dv.gti.c12162d8-6c48-41cf-b9dd-296896e85f67, regionsperre=laut Seite nicht mehr im Abo"
+- anilistId: 129610
+  title: "Sonic X: The Metarex Saga"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0III6NT3LCQ2B1OOEYJE98XQV9
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-04'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite 0III6NT3LCQ2B1OOEYJE98XQV9: alle 52 Folgen geprüft, Abos: freewithads, zugang=abo_und_kauf, gti=amzn1.dv.gti.3eb96790-70a9-6c13-22dd-e46dd7777f33 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 543
+  title: "Vampire Hunter D: Bloodlust"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0LBK5AYN323O5J0PE5LBPJPGRJ
+  dub: false
+  checkedAt: '2026-12-04'
+  note: "Amazon-Seite 0LBK5AYN323O5J0PE5LBPJPGRJ: alle 1 Folge geprüft, Abos: keine Angabe, gti=amzn1.dv.gti.68239688-dba5-4abc-a3b5-5e554d51081f, regionsperre=laut Seite nicht mehr im Abo"
+- anilistId: -336478
+  title: "Doozie's Doghouse"
+  platform: netflix
+  url: https://www.netflix.com/title/81678020
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Folgen 1–7 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, it|Italienisch, ja|Japanisch, ko|Koreanisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 7, dazwischen nicht geprüft — Folge 7: Pixiepfötchens Wunschtag"
+- anilistId: 2836
+  title: "Wickie und die starken Männer"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GY2FJ8ZT
+  dub: true
+  checkedAt: '2026-12-04'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0GY2FJ8ZT: alle 18 Folgen geprüft, Abos: keine Angabe, zugang=kauf, gti=amzn1.dv.gti.9a0ab2b7-02df-49bc-a052-e8f1fd43cf4e"

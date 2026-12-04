@@ -34,7 +34,7 @@ const dateien: Record<string, unknown> = {
 }
 const lies = ((pfad: string, rueck: unknown) => {
   if (pfad in dateien) return dateien[pfad]
-  if (['data/rtlplus-folgen.json', 'data/wikipedia-folgen.json', 'data/anisearch-mal-verworfen.json'].includes(pfad)) return rueck
+  if (['data/rtlplus-folgen.json', 'data/wikipedia-folgen.json', 'data/anisearch-mal-verworfen.json', 'data/adn-catalog.json'].includes(pfad)) return rueck
   throw new Error(`unerwarteter Pfad ${pfad}`)
 }) as never
 const kennungen = () => new Map<number, number>([[1, 101], [2, 102]])

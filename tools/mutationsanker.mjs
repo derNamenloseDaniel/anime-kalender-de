@@ -10,6 +10,8 @@
  *                                                       Exit 1 bei totem Anker (Wächter vor dem Push: .claude/hooks/anker-wache.js)
  *         --umhaengen (zusätzlich)                      totem Anker: enthält genau eine Quelldatei (ohne Tests) die `suche`, wird sie eingetragen;
  *                                                       mehrere oder keine Treffer: nur gemeldet (tools/mutationsanker-umhaengen.mjs)
+ *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
+ *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung)
  * tests-alle fährt dasselbe über tools/mutationsanker-alle.test.mjs für jeden PR (Merge-Ref = Stand von main):
  * so fallen Rennen paralleler PRs auf, die der Diff-Filter unten nicht sieht.
  * Mutanten ohne `tests`-Eintrag meldet der Aufruf mit Listen als Warnung (⚠, Exit unverändert); die Ratsche steht in
@@ -21,6 +23,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ankerVorschlaege, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
+import { schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
 const LISTEN_ORDNER = 'tools/mutationen/'
@@ -163,6 +166,18 @@ function diffRot() {
   return ankerRot(diff.split('\n').filter(Boolean))
 }
 
+/** --schieben <datei> <ab> <n>: `zeile` aller Anker der Datei ab Zeile `ab` um n verschieben, dann jeden verschobenen Anker prüfen. */
+function schiebeMain([ziel, ab, um]) {
+  if (!ziel || !/^\d+$/.test(ab ?? '') || !/^-?\d+$/.test(um ?? '')) {
+    console.error('Aufruf: node tools/mutationsanker.mjs --schieben <datei> <ab-zeile> <n>')
+    return 2
+  }
+  const r = schiebeAlle(listenAufPlatte(), ziel, Number(ab), Number(um), leseDatei, (name, text) => writeFileSync(name, text))
+  for (const f of r.fehler) console.error(`  ✖ ${f}`)
+  console.log(`Mutationsanker (schieben): ${r.geschoben} Anker in ${ziel} ab Zeile ${ab} um ${um} verschoben, ${r.fehler.length} treffen nicht`)
+  return r.fehler.length ? 1 : 0
+}
+
 function main() {
   if (process.argv.includes('--diff')) {
     const rot = diffRot()
@@ -171,6 +186,8 @@ function main() {
     console.log(`Mutationsanker (Diff): ${rot.length} Anker nicht auffindbar`)
     return rot.length ? 1 : 0
   }
+  const si = process.argv.indexOf('--schieben')
+  if (si !== -1) return schiebeMain(process.argv.slice(si + 1))
   const umhaengen = process.argv.includes('--umhaengen')
   const args = process.argv.slice(2).filter((a) => a !== '--umhaengen')
   if (args.includes('--alle')) {

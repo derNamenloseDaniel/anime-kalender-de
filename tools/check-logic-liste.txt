@@ -16,6 +16,7 @@ pipeline/check-adn-anisearch.ts
 pipeline/check-adn-ausreisser.ts
 pipeline/check-adn-block-durchgezaehlt.ts
 pipeline/check-adn-film.ts
+pipeline/check-adn-folgenliste.ts
 pipeline/check-adn-katalog-frist-lauf.ts
 pipeline/check-adn-katalog-frist.ts
 pipeline/check-adn-katalog-warteschlange.ts
@@ -672,6 +673,7 @@ pipeline/check-rohfolgen-ablauf.ts
 pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
+pipeline/check-rohfolgen-titelwahl.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-saison-deutsch.ts
 pipeline/check-saison-karte-chip.ts
@@ -696,6 +698,7 @@ pipeline/check-sendepause-folge.ts
 pipeline/check-serien-vorsatz.ts
 pipeline/check-serienbeleg-folgenbereich.ts
 pipeline/check-share-pages-doppellauf.ts
+pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-sichtung-folge.ts
 pipeline/check-sichtungsfenster.ts
 pipeline/check-slogan.ts
@@ -855,6 +858,7 @@ pipeline/check-verlauf-eintrag.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts
+pipeline/check-verpasst-ankuendigung.ts
 pipeline/check-verpasst-beobachtet.ts
 pipeline/check-verpasst-katalog.ts
 pipeline/check-verpasst-verdrahtung.ts

@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Eyeshield 21: Folgennummern an den TV-Sendungen"
+untertitel: Wo nur ADN den deutschen Folgentitel kennt
+wartetAuf: "Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-04'

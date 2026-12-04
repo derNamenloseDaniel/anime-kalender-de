@@ -193,6 +193,8 @@ try {
   assert.deepEqual(wf.concurrency, { group: 'extension-version', 'cancel-in-progress': false })
   const schritte = wf.jobs.zaehlen.steps
   const zaehlen = schritte.find((s) => s.name === 'Version zählen')
+  assert.equal(schritte.find((s) => s.uses === 'actions/checkout@v4').with['fetch-depth'], 0, 'Checkout holt die volle Historie (Lauf 47394846709: unshallow-Fetch stürzte ab)')
+  assert.ok(!/git fetch/.test(zaehlen.run), 'kein eigener Fetch im Schritt')
   assert.deepEqual(zaehlen.env, { VOR_PUSH: '${{ github.event.before }}' })
   assert.match(zaehlen.run, /node tools\/extension-version\.mjs --rueckfall "\$VOR_PUSH"/)
   assert.ok(!JSON.stringify(wf).includes('einmal-je-tag'), 'Tageslimit entfernt')
@@ -215,7 +217,7 @@ try {
   writeFileSync(join(k1, 'extension/manifest.json'), man('4.32.3'))
   assert.equal(commitLauf(k1).status, 0)
   assert.match(git(bare, 'log', '-1', '--format=%s', 'main'), /Version gezählt/, 'Zähler liegt auf origin')
-  // Zwei Merges ohne Zähler dazwischen, flacher Klon wie actions/checkout: ein Lauf zählt beide genau einmal
+  // Zwei Merges ohne Zähler dazwischen, Klon mit voller Historie wie actions/checkout mit fetch-depth: 0 (kein eigener Fetch mehr im Schritt): ein Lauf zählt beide genau einmal
   const vorPush = git(bare, 'rev-parse', 'main').trim()
   for (const [n, inhalt] of [['kA', 'A\n'], ['kB', 'B\n']]) {
     const k = klon(n)
@@ -225,7 +227,7 @@ try {
   }
   const flachLauf = (name, rueckfall) => {
     const ziel = join(wurzel, name)
-    git(wurzel, 'clone', '-q', '--depth=1', `file://${bare.split('\\').join('/')}`, ziel)
+    git(wurzel, 'clone', '-q', `file://${bare.split('\\').join('/')}`, ziel)
     const r = spawnSync('bash', ['-e', '-c', zaehlen.run], { cwd: ziel, encoding: 'utf8', env: { ...process.env, VOR_PUSH: rueckfall } })
     assert.equal(r.status, 0, `${name}: ${r.stderr}`)
     return { ziel, stdout: r.stdout }

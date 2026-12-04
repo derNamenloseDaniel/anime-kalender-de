@@ -96,8 +96,8 @@ function pruefeSecrets(datei, doc) {
 /** Prüft die Form des einen Weitergabe-Schritts je Art; `ausdruck` ist `${{ steps.<id>.outputs.token }}`. */
 function formFehler(art, s, ausdruck) {
   if (art === 'checkout') {
-    const ok = s.uses === 'actions/checkout@v4' && s.env === undefined && Object.keys(s.with ?? {}).every((k) => ['ref', 'token'].includes(k)) && s.with?.token === ausdruck
-    return ok ? [] : ['nur actions/checkout@v4 mit with.token (und ref)']
+    const ok = s.uses === 'actions/checkout@v4' && s.env === undefined && Object.keys(s.with ?? {}).every((k) => ['ref', 'token', 'fetch-depth'].includes(k)) && (s.with?.['fetch-depth'] ?? 0) === 0 && s.with?.token === ausdruck
+    return ok ? [] : ['nur actions/checkout@v4 mit with.token (und ref, fetch-depth: 0)']
   }
   const fehler = []
   if (Object.keys(s).some((k) => !RUN_SCHLUESSEL.includes(k))) fehler.push(`nur die Schlüssel ${RUN_SCHLUESSEL.join(', ')}`)

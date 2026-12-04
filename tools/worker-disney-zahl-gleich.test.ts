@@ -86,6 +86,7 @@ function sandkasten(paket: Record<string, any>, antwort: Antwort, stand: any, ge
   const ctx = vm.createContext(k)
   vm.runInContext(lies('pruefstand-zeit.js'), ctx)
   vm.runInContext(lies('disney-weg.js'), ctx)
+  vm.runInContext(lies('disney-offene-staffel.js'), ctx)
   vm.runInContext(lies('disney-staffeln.js'), ctx)
   /* Die Datei gibt es erst mit der Lösung; am alten Stand fehlt sie (Gegenprobe). */
   if (existsSync(join(ordner, 'disney-stand-ziele.js'))) vm.runInContext(lies('disney-stand-ziele.js'), ctx)

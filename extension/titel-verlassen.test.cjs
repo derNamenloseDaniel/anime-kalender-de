@@ -303,6 +303,7 @@ async function disney() {
         },
       },
       AK_DISNEY_STAFFELN: { staffelnDerMeldung: () => [], titelIdFuer: () => null },
+      akDisneyStaffelnMerken: () => {},
     }
     /* Die echte Zeile aus disney.js bindet die Regel an `kennung(location.href)`; die Kulisse nennt die Kennung der Adresse. */
     const bindungsZeile = ausschnitt(text, 'const titelBindung = ', '\n').replace(/\n$/, '')

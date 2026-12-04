@@ -23,8 +23,11 @@ const speicherNeu = () => {
   }
 }
 const uhrNeu = () => ({ t: 1_700_000_000_000 })
-
 /* Eine Seite = ein frischer Kontext; die Uhr und die Ablage überleben sie. */
+/* Einmal übersetzt: `seite()` läuft je Titelseite eines Durchgangs, jedes erneute Einlesen kostete die Testlaufzeit. */
+const staffelSkript = new vm.Script(lies('disney-offene-staffel.js'))
+/* Eine Seite = ein frischer Kontext; die Uhr und die Ablage überleben sie. */
+
 const seite = (speicher, uhr, zusatz = {}) => {
   class Uhr extends Date {
     static now() {
@@ -49,6 +52,7 @@ const seite = (speicher, uhr, zusatz = {}) => {
   k.globalThis = k
   vm.runInNewContext(lies('disney-netz.js'), k)
   vm.runInNewContext(lies('disney-weg.js'), k)
+  staffelSkript.runInContext(vm.createContext(k))
   return k
 }
 

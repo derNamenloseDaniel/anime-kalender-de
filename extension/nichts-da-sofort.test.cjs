@@ -151,6 +151,7 @@ async function disneyDrinnen(fabrik) {
     vm.runInContext(lies('pruefstand-zeit.js'), k)
     vm.runInContext(lies('disney-weg.js'), k)
     k.AK_DISNEY_WEG = fabrik({ dauer: speicherKulisse(), jetzt: () => FEST })
+    vm.runInContext(lies('disney-offene-staffel.js'), k)
     k.AK_DISNEY_STAFFELN = { titelIdFuer: () => null }
     vm.runInContext(code, k)
     k.e = eintrag

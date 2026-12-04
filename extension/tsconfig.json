@@ -15,6 +15,8 @@
   "include": [
     "adn-senden.js",
     "disney-beantwortet.js",
+    "disney-anzeige.js",
+    "disney-offene-staffel.js",
     "disney-sammel.js",
     "disney-staffeln.js",
     "disney-stand-ziele.js",

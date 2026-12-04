@@ -259,6 +259,7 @@ pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts
+pipeline/check-disney-staffel-nein.ts
 pipeline/check-dub-abgeleitet-lauf.ts
 pipeline/check-dub-abgeleitet.ts
 pipeline/check-dub-anbieter-pille.ts

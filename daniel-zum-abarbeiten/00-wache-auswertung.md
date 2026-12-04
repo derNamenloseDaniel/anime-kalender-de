@@ -1202,3 +1202,13 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 **Was läuft komplett falsch?** Nichts am Code. Behoben durch Löschen des Entwurfs (deckungsgleich mit `gemerkte-titel-kommen-zurueck`).
 
 **Nachtrag Dirigent 02.12.2026:** Live gemessen, `assets/index-BYsSnEgx.js` enthält `favoritenAbgleichBasis`. Der Entwurf bleibt trotzdem: `gemerkte-titel-kommen-zurueck` meldet einen Fix (verschwundene Favoriten), den Abgleich selbst kündigt kein veröffentlichter Eintrag an. Offen ist die Gerätepaar-Messung (steht im `wartetAuf`).
+
+## 04.12.2026 — Wache meldet „1 Titel weniger“ (Yuna & Stitch Staffel 3, 8964) und „28 Termine weniger“ (Lauf 47370601583, Issue #5941)
+
+**Was läuft korrekt.** Die Wache hat beide Auffälligkeiten auf je einen Lauf eingegrenzt (Titel: Bau 00:26 UTC; Termine: Lauf 47361794403, Commit `fd51bfff`, 15:40 UTC). Der Titel 8964 ist die bekannte Quarantäne `folgen-vor-start` (Befund Q6bc in `docs/wissen/daten-detektiv.md`, PR 5908): Folgen 1–26 ohne Beleg, betroffen sind drei schon vergangene Termine vom 27.09. Briefkasten und alle Workflow-Fristen ✓; der Lauf ist absichtlich rot (`exit 1`), kein Fehlerschritt.
+
+**Wo ist Verbesserungspotenzial?** Die Wache nennt „Titel entfernt“, ohne zu sagen, dass es eine Quarantäne ist (steht in `meta.quarantaene`; gleiche Lücke wie am 22.11.). Bei den Terminen nennt sie nur die Zahl: Gemessen im Vergleich `8ff129d8` → `fd51bfff` fehlen TV-Sichtungen (`platform: tv`, `sichtung: true`) bei One Piece (Titel 21: 156 → 141), Dragon Ball (223: 81 → 73) und 5027 (21 → 16), Datumsspanne 21.09.–20.11.2026. Eine Zeile „Termine weniger bei Titel X (n)“ würde die Suche sparen.
+
+**Wo sind echte Risiken und Lücken?** `fd51bfff` („Sammler-Stand zurückgenommen“) hat `data/tv-programm.json` auf den Stand 13:03 UTC zurückgesetzt (vorher 15:02 UTC) und `stand`-Felder in `data/quellen-historie.json` von „vermutlich-ueberholt“ auf „aktuell“ gedreht. Dass die 28 Termine daher kommen, ist plausibel, aber **nicht nachgestellt**: Der Schlüsselvergleich zeigt 106 abweichende TV-Termine bei netto −28, die Zuordnung ist ungeklärt (`data/cache/` fehlt in diesem Lauf). Eine Rücknahme, die frischere Sammlerdaten verwirft, kann so still Termine kosten; gemeldet wird das nur durch diese Wache.
+
+**Was läuft komplett falsch?** Nichts am Code belegt. Kein Pull Request: Die Rücknahme ist der gewollte Zug-Mechanismus, der Titel 8964 eine bekannte Quarantäne. Zu prüfen bleibt, ob der nächste Bestandsbau die TV-Termine (One Piece, Dragon Ball) wieder trägt; sonst ist die Rücknahme die Ursache und braucht eine eigene Untersuchung.

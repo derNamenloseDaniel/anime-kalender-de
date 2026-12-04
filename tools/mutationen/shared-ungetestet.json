@@ -15,5 +15,6 @@
   { "name": "shared-ungetestet:85 Basisvergleich: > -> >=", "aenderungen": [{ "datei": "tools/shared-ungetestet.mjs", "suche": "grenze > basis[art]", "ersetze": "grenze >= basis[art]", "zeile": 85 }], "tests": ["node tools/shared-ungetestet.test.mjs"] },
   { "name": "shared-ungetestet:85 Basisvergleich entfällt", "aenderungen": [{ "datei": "tools/shared-ungetestet.mjs", "suche": "if (basis && Number.isInteger(basis[art]) && grenze > basis[art])", "ersetze": "if (false)", "zeile": 85 }], "tests": ["node tools/shared-ungetestet.test.mjs"] },
   { "name": "shared-ungetestet:95 Basis nie geladen (PR-Ereignis ignoriert)", "aenderungen": [{ "datei": "tools/shared-ungetestet.mjs", "suche": "env.GITHUB_EVENT_NAME !== 'pull_request'", "ersetze": "true", "zeile": 95 }], "tests": ["node tools/shared-ungetestet.test.mjs"] },
+  { "name": "commit-data:396 Festschreiben-Aufruf entfernt", "aenderungen": [{ "datei": "tools/commit-data.sh", "suche": "if node tools/shared-ungetestet.mjs --festschreiben > /dev/null 2>&1; then", "ersetze": "if false; then", "zeile": 396 }], "tests": ["bash tools/commit-data-test.sh"] },
   { "name": "shared-ungetestet:25 Art: unberuehrt aus der Prüfung", "aenderungen": [{ "datei": "tools/shared-ungetestet.mjs", "suche": "['gesamt', 'unberuehrt']", "ersetze": "['gesamt']", "zeile": 25 }], "tests": ["node tools/shared-ungetestet.test.mjs"] }
 ]

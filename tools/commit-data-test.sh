@@ -139,7 +139,8 @@ szenario() {
   mkdir -p "$d/start/tools" "$d/start/data"
   for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs kind-mit-limit.mjs zug-aktiv.mjs stempel-nur.mjs \
     pr-nachrechnen-zug.mjs zug-tor.mjs zug.mjs liegegut.mjs liegegut-nachpruefung.mjs liegegut-vorrat.mjs liegegut-warteschlange.mjs liegegut-wellen.mjs pruefer-urteil.cjs \
-    abnahme-freigabe.mjs bestand-rot-alarm.mjs nacht-merger.mjs nacht-merger-wahl.mjs nacht-merger-welt.mjs; do
+    abnahme-freigabe.mjs bestand-rot-alarm.mjs nacht-merger.mjs nacht-merger-wahl.mjs nacht-merger-welt.mjs \
+    shared-ungetestet.mjs pr-basis.mjs skript-aufrufer-wache.mjs; do
     cp "$WURZEL/tools/$datei" "$d/start/tools/$datei"
   done
   # js-yaml für dub-belege-vereinen: ohne scheitert quellen_aufsetzen jetzt laut.
@@ -347,6 +348,27 @@ pruefe "git add scheitert: Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || ech
 pruefe "git add scheitert: Fehler nennt den Pfad" ja "$(grep -q '^::error::git add fehlgeschlagen: data/kennungen.json$' "$ARBEIT/addfehler/log.txt" && echo ja || echo nein)"
 pruefe "git add scheitert: übrige Quelle trotzdem gepusht" ja "$(quelle_gepusht)"
 pruefe "grüner Lauf: kein git-add-Fehler" nein "$(grep -q 'git add fehlgeschlagen' "$ARBEIT/gruen/log.txt" && echo ja || echo nein)"
+
+# Festschreiben der Grenzen (nur Stunde 02 UTC): der Bestandsbau ruft tools/shared-ungetestet.mjs --festschreiben und sichert die Grenzdatei im Fernstand.
+# Die Attrappe ersetzt das Werkzeug im Lauf-Klon und schreibt nur, wenn sie mit --festschreiben aufgerufen wird.
+shared_festschreiben_attrappe() {
+  printf '%s\n' "#!/usr/bin/env node" "import { writeFileSync } from 'node:fs'" "if (process.argv.includes('--festschreiben')) writeFileSync('tools/shared-ungetestet-grenzen.json', '{\"festgeschrieben\":1}\n')" > "$1/tools/shared-ungetestet.mjs"
+}
+shared_festschreiben_scheitert() {
+  printf '%s\n' "#!/usr/bin/env node" "process.exit(1)" > "$1/tools/shared-ungetestet.mjs"
+  echo '{"alt":1}' > "$1/tools/shared-ungetestet-grenzen.json"
+}
+grenze_im_fernstand() { git -C "$ORIGIN" show main:tools/shared-ungetestet-grenzen.json 2>/dev/null | tr -d '\n'; }
+echo "Stunde 02: der Bestandsbau schreibt die Grenzen von shared-ungetestet fest und sichert die Datei im Fernstand"
+START_EXTRA=shared_festschreiben_attrappe szenario sharedfest UNBEWEGT=ja STUNDE_UTC=02 FAKE_BAU=ok FAKE_BESTAND=ok
+pruefe "Exit 0" 0 "$CODE"
+pruefe "Grenzdatei mit festgeschriebenem Wert im Fernstand" '{"festgeschrieben":1}' "$(grenze_im_fernstand)"
+echo "Stunde 02, Werkzeug scheitert: Lauf grün, Grenzdatei unverändert"
+START_EXTRA=shared_festschreiben_scheitert szenario sharedfehl UNBEWEGT=ja STUNDE_UTC=02 FAKE_BAU=ok FAKE_BESTAND=ok
+pruefe "Exit 0, Grenzdatei unverändert" '0 {"alt":1}' "$CODE $(grenze_im_fernstand)"
+echo "andere Stunde: kein Festschreiben"
+START_EXTRA=shared_festschreiben_attrappe szenario sharedstunde UNBEWEGT=ja STUNDE_UTC=05 FAKE_BAU=ok FAKE_BESTAND=ok
+pruefe "Grenzdatei nicht im Fernstand" "" "$(grenze_im_fernstand)"
 
 source "$WURZEL/tools/commit-data-test-quarantaene.sh"
 source "$WURZEL/tools/commit-data-test-verworfen.sh"

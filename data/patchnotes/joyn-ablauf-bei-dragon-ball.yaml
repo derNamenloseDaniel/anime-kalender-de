@@ -1,3 +1,5 @@
 kategorie: feature
-text: Joyn-Ablauf jetzt auch bei Dragon Ball
-untertitel: 'Im Detail-Panel: welche Folgen bei Joyn noch abrufbar sind'
+text: 'Dragon Ball: sehen, welche Folgen Joyn noch zeigt'
+highlight: true
+untertitel: Im Detail-Panel, samt Hinweis, wann Folgen verschwinden
+link: '#/datenbank?t=223'

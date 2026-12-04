@@ -1,6 +1,6 @@
 /**
- * Wächter: Die Joyn-Pille warnt vor Folgen, die bald herausfallen („Folge 1 nur noch bis ≈ 04.12.“), gerechnet gegen `jetzt`
- * (Yaiba, Joyn-Seite 01.12.2026: Folge 1 „Noch 3 Tage“, 2 „4“, 3 „7“). Fixtures und feste Uhr, kein Datensatz.
+ * Wächter: Die Joyn-Pille warnt vor Folgen, die bald herausfallen („Folge 1 nur noch bis 04.12.“), gerechnet gegen `jetzt`
+ * (Yaiba, Joyn-Seite 01.12.2026: Folge 1 „Noch 3 Tage“, 2 „4“, 3 „7“; 04.12.2026: Folge 1 „Noch bis 23:59“). Fixtures und feste Uhr, kein Datensatz.
  * Aufruf: npx tsx pipeline/check-joyn-ablauf.ts
  */
 import { createElement, Fragment } from 'react'
@@ -66,12 +66,12 @@ function pille(platform: string, fenster: FolgenFenster[], jetzt: string): strin
   return renderToStaticMarkup(createElement(Fragment, null, ...zeilen))
 }
 const joyn = pille('joyn', YAIBA, '2026-12-01T19:00')
-pruefe('Joyn-Pille nennt „Folge 1 nur noch bis ≈ 04.12.“', joyn.includes('data-joyn-ablauf') && joyn.includes('Folge 1 nur noch bis ≈ 04.12.'), joyn.slice(0, 400))
+pruefe('Joyn-Pille nennt „Folge 1 nur noch bis 04.12.“ ohne ≈', joyn.includes('data-joyn-ablauf') && joyn.includes('Folge 1 nur noch bis 04.12.'), joyn.slice(0, 400))
 pruefe('die Folgenangabe bleibt daneben stehen (nicht doppelt ersetzt)', joyn.includes('Fg. 1–20'), joyn.slice(0, 400))
-pruefe('Tooltip erklärt die Rechnung', joynAblaufZeile({ platform: 'joyn', fenster: YAIBA }, t, '2026-12-01T19:00')?.titel.includes('gut vier Wochen') === true)
+pruefe('Tooltip erklärt die Rechnung', joynAblaufZeile({ platform: 'joyn', fenster: YAIBA }, t, '2026-12-01T19:00')?.titel.includes('29. Tag') === true)
 pruefe('Zeile ohne Joyn-Plattform: leer', joynAblaufZeile({ platform: 'netflix', fenster: YAIBA }, t, '2026-12-01T19:00') === undefined)
-pruefe('Folgen-Mehrzahl in der Pille', pille('joyn', [f(1, '2026-11-05T18:50', '2026-12-04T23:59'), f(2, '2026-11-05T19:20', '2026-12-04T23:59')], '2026-12-01T19:00').includes('Folgen 1–2 nur noch bis ≈ 04.12.'))
-pruefe('am 05.12. 00:00 steht Folge 2 da, nicht mehr Folge 1', pille('joyn', YAIBA, '2026-12-05T00:00').includes('Folge 2 nur noch bis ≈ heute 23:59'))
+pruefe('Folgen-Mehrzahl in der Pille', pille('joyn', [f(1, '2026-11-05T18:50', '2026-12-04T23:59'), f(2, '2026-11-05T19:20', '2026-12-04T23:59')], '2026-12-01T19:00').includes('Folgen 1–2 nur noch bis 04.12.'))
+pruefe('am 05.12. 00:00 steht Folge 2 da, nicht mehr Folge 1', pille('joyn', YAIBA, '2026-12-05T00:00').includes('Folge 2 nur noch bis heute 23:59'))
 pruefe('anderer Anbieter mit Fenster: keine Warnung', !pille('netflix', YAIBA, '2026-12-01T19:00').includes('data-joyn-ablauf'))
 pruefe('Joyn ohne ablaufende Folge: keine Warnung', !pille('joyn', YAIBA, '2026-11-20T19:00').includes('data-joyn-ablauf'))
 

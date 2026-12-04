@@ -2,7 +2,8 @@
  * **Was die Joyn-Pille über die abrufbaren Folgen sagt** (22.09.2026).
  *
  * Die Fenster sind aus den ProSieben-MAXX-Terminen gerechnet; „≈“ steht nur bei einem geschätzten offenen Fenster
- * (Daniel, 26.11.2026: MAXX → Joyn nach der Sendung ist bestätigt).
+ * (Daniel, 26.11.2026: MAXX → Joyn nach der Sendung ist bestätigt). Die Ablaufwarnung nennt das errechnete Ende ohne „≈“:
+ * Sendetag + 29 um 23:59 stimmt mit der Joyn-Seite überein (Yaiba, 01.12. und 04.12.2026).
  * Gerechnet wird beim Anzeigen: Bei Dragon Ball Super kamen täglich zwei Folgen dazu und zwei fielen
  * heraus, der Datensatz ist bis zu einem Tag alt.
  */

@@ -2978,9 +2978,12 @@ Folgen, deren Erstausstrahlung vor dem Beginn unseres tv.de-Verlaufs (19.09.) la
 Joyn-Pille keine Folgenzahl mehr (vorher die des ganzen Titels, bei DBS „131 Fg.").
 **Messpunkt Yaiba, 01.12.2026 (Daniel, Bild der Joyn-Serienseite):** Folge 1 „Folge vom 05.11.2026“ noch 3 Tage, 2 (06.11.) noch 4, 3 (09.11.) noch 7:
 Ende = Sendetag + 29 (04.12., 05.12., 08.12.), deckt sich mit `fenster[].ende` im Bestand (24 Folgen). **Ablaufwarnung (gebaut 01.12.2026):**
-`joynAblauf()` (`web/src/lib/joyn.ts`) nennt unter der Joyn-Pille die offenen Folgen mit dem frühesten Endtag („Folge 1 nur noch bis ≈ 04.12.“), wenn der
+`joynAblauf()` (`web/src/lib/joyn.ts`) nennt unter der Joyn-Pille die offenen Folgen mit dem frühesten Endtag („Folge 1 nur noch bis 04.12.“, am Endtag „heute 23:59“), wenn der
 höchstens 7 Tage entfernt liegt; gerechnet beim Anzeigen gegen die Uhr, geschätzte Fenster (obere Grenze) zählen nicht. Die Frist `JOYN_FRIST_TAGE`
 (29) steht im Bau (`pipeline/bau/13-1-joyn-fenster.ts`); belegt nur für ProSieben MAXX (Dragon Ball Super, Yaiba), andere Sender der Gruppe erst nach Messung.
+**Messpunkt Yaiba, 04.12.2026 (Daniel, Bild der Joyn-Serienseite):** Folge 1 (05.11.) „Noch bis 23:59 online“, 2 (06.11.) „Noch 1 Tag“,
+3 (09.11.) „Noch 4 Tage“, 4 (10.11.) „Noch 5 Tage“ — wieder Sendetag + 29. Seitdem steht die Warnung ohne „≈“; „≈“ bleibt geschätzten
+Fenstern (vor der ersten verlässlichen Sichtung) vorbehalten. Das Muster gilt für jeden Titel mit ProSieben-MAXX-Ausstrahlung und Joyn-Weg, nicht nur Yaiba.
 
 **MOTN kennt für Deutschland 13 Dienste** (`/v4/countries/de`, gemessen 22.09.2026, 1 Anfrage; Kontingent
 456/1000 im September): netflix, prime (addon/buy/rent/free/subscription), disney, hbo, apple (addon/buy/

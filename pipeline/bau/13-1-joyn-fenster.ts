@@ -26,7 +26,8 @@ export function tageAusPlan(r: Release): Record<number, string> {
 
 /**
  * Frist einer Joyn-Folge in Tagen nach der Ausstrahlung (Ende 23:59). Gemessen bei ProSieben MAXX: Dragon Ball Super 16 von 16 (22.09.2026),
- * Yaiba (Joyn-Seite, Daniel 01.12.2026): Folgen 1–4 „Noch 3/4/7/… Tage“ = Sendetag + 29. Andere Sender der Gruppe ungemessen.
+ * Yaiba (Joyn-Seite, Daniel 01.12.2026): Folgen 1–4 „Noch 3/4/7/… Tage“ = Sendetag + 29; bestätigt 04.12.2026 (Daniel): Folge 1 (05.11.) „Noch bis 23:59“, 2 (06.11.) „Noch 1 Tag“,
+ * 3 (09.11.) „Noch 4 Tage“, 4 (10.11.) „Noch 5 Tage“. Andere Sender der Gruppe ungemessen.
  */
 export const JOYN_FRIST_TAGE = 29
 

@@ -136,12 +136,14 @@ try {
 
 // Jetzt-Zeilen: Kennung F<n>/E<n>; Form `- <Icon> **<Titel>** — [Text](Link)`, der Grund steht in der Jetzt-Datei (Daniel, 16.11.2026); 📅-Terminzeilen und Einrückungen zählen nicht
 const jetzt = (...zeilen) => ['### Jetzt', ...zeilen, '', '### Später', '- 🔵 **Spät** ohne Kennung', '## In Arbeit' + FRISCH].join('\n')
-const OK = '- 🔵 **F74 Filterleiste?** — [Anleitung](file:///C:/x/a.md)'
+const LINK = ' — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/x.md)'
+const OK = '- 🔵 **F74 Filterleiste?** — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/a.md)'
+const OHNE_LINK = (t) => `Jetzt: ${t} ohne Link auf seine Jetzt-Datei — Datei anlegen und als „ — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/<datei>.md)“ verlinken`
 const KENNUNG = 'Jetzt: 1 Zeile (Form?) ohne Kennung F<n>/E<n>'
 const FORM = 'Jetzt: 1 Zeile (Form?) mit Text zwischen Titel und „ — “ oder Grund im Titel — Grund gehört in die Jetzt-Datei, Abschnitt ‚Warum ich es nicht selbst tue‘'
-assert.equal(w.waechter(jetzt(OK, '- 🟠 **E28 Dai melden** — x {eigen · normal · - · 01.10.}', '- 🟠 **F3 X**', '- 🔴 [groß] **F4 Y** — z'), JETZT, () => true), '', 'korrekte Zeilen')
+assert.equal(w.waechter(jetzt(OK, `- 🟠 **E28 Dai melden**${LINK} {eigen · normal · - · 01.10.}`, `- 🟠 **F3 X**${LINK}`, `- 🔴 [groß] **F4 Y**${LINK}`), JETZT, () => true), '', 'korrekte Zeilen')
 assert.equal(w.waechter(jetzt('- 🟠 **Dai melden**'), JETZT), 'Jetzt: 1 Zeile (Dai melden) ohne Kennung F<n>/E<n>', 'ohne Kennung')
-assert.equal(w.waechter(jetzt('- 🔵 **F75 Form?** — drei Entwürfe'), JETZT), '', 'ohne Grund in der Zeile ist richtig')
+assert.equal(w.waechter(jetzt('- 🔵 **F75 Form?**' + LINK), JETZT, () => true), '', 'ohne Grund in der Zeile ist richtig')
 assert.equal(w.waechter(jetzt('- 🔵 **Form?** — x'), JETZT), KENNUNG, 'Kennung fehlt')
 assert.equal(w.waechter(jetzt(OK, '  - Detail ohne alles', '- 📅 **Do 05.11.** Termin'), JETZT, () => true), '', 'Unterzeile und Terminzeile')
 assert.equal(w.waechter(jetzt('- 🔵 **EF1 Form?**'), JETZT), KENNUNG.replace('Form?', 'EF1 Form?'), 'Kennung nur als ganzes Wort mit Ziffern')
@@ -149,16 +151,16 @@ assert.equal(w.waechter('### Jetzt\n- 🔵 **Form?**', JETZT), KENNUNG, 'letzter
 assert.equal(w.waechter(jetzt('- 🔵 **Form?**').replace('### Jetzt', '### Heute'), JETZT), '', 'anderer Abschnitt')
 assert.equal(w.waechter(jetzt('- 🔵 **Form?** (soll nicht: x) → [Datei](file:///C:/x/F74-x.md)'), JETZT, () => true), `${KENNUNG}; ${FORM}`, 'Kennung nur im Link-Ziel zählt nicht')
 // Der Anlass vom 16.11.2026: E90 mit Klammer zwischen Titel und Link
-const E90 = '- 🔵 **E90 Netflix: „Bericht laden“ klicken** (soll nicht ich: liegt nur in deiner angemeldeten Sitzung; kein „ja“ nötig, einfach klicken) — [Anleitung](file:///C:/x/e90.md)'
+const E90 = '- 🔵 **E90 Netflix: „Bericht laden“ klicken** (soll nicht ich: liegt nur in deiner angemeldeten Sitzung; kein „ja“ nötig, einfach klicken) — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/e90.md)'
 assert.equal(w.waechter(jetzt(E90), JETZT, () => true), FORM.replace('Form?', 'E90 Netflix: „Bericht laden“ klicken'), 'Text zwischen Titel und Gedankenstrich')
-const E90_KURZ = '- 🔵 **E90 Netflix: „Bericht laden“ klicken** — [Anleitung](file:///C:/x/e90.md)'
+const E90_KURZ = '- 🔵 **E90 Netflix: „Bericht laden“ klicken** — [Anleitung](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/e90.md)'
 assert.equal(w.waechter(jetzt(E90_KURZ), JETZT, () => true), '', 'E90 gekürzt: kein Grund in der Zeile ist richtig, keine Meldung „ohne Grund“')
-assert.equal(w.waechter(jetzt('- 🔵 **F7 Form? (kann nicht: x)** — y'), JETZT), FORM.replace('Form?', 'F7 Form? (kann nicht: x)'), 'Grund im Titel')
+assert.equal(w.waechter(jetzt('- 🔵 **F7 Form? (kann nicht: x)**' + LINK), JETZT, () => true), FORM.replace('Form?', 'F7 Form? (kann nicht: x)'), 'Grund im Titel')
 for (const grund of ['kann nicht', 'darf nicht', 'soll nicht', 'Kann nicht']) {
-  assert.match(w.waechter(jetzt(`- 🔵 **F7 Form ${grund}** — y`), JETZT), /Grund gehört in die Jetzt-Datei/, `Titel mit „${grund}“`)
+  assert.match(w.waechter(jetzt(`- 🔵 **F7 Form ${grund}**${LINK}`), JETZT, () => true), /Grund gehört in die Jetzt-Datei/, `Titel mit „${grund}“`)
 }
-assert.match(w.waechter(jetzt('- 🔵 **F7 Form?** kann nichts tun'), JETZT), /Grund gehört in die Jetzt-Datei/, 'Text ohne Gedankenstrich nach dem Titel')
-assert.equal(w.waechter(jetzt('- 🔵 F7 Form ohne Fett'), JETZT), '', 'ohne fetten Titel: keine Formmeldung (Kennung genügt)')
+assert.match(w.waechter(jetzt('- 🔵 **F7 Form?** kann nichts tun' + LINK), JETZT, () => true), /Grund gehört in die Jetzt-Datei/, 'Text ohne Gedankenstrich nach dem Titel')
+assert.equal(w.waechter(jetzt('- 🔵 F7 Form ohne Fett' + LINK), JETZT, () => true), '', 'ohne fetten Titel: keine Formmeldung (Kennung genügt)')
 // 📅-Zeilen: Zeit am Titelanfang (Daniel 12.11.2026 zu E57)
 for (const gut of ['- 📅 **23:30 E57 Git**', '- 📅 **13.11. 08:50 Steel Ball Run**', '- 📅 16.11. **Fristen**', '- 📅 [klein] **19.11. Probe**', '- 📅 **Do 05.11.** Termin']) {
   assert.equal(w.waechter(jetzt(gut), JETZT), '', gut)
@@ -218,8 +220,8 @@ if (process.platform === 'win32') {
 const STAND_ZEILE = '*Stand: 20.10.2026 11:30*'
 const GUT = '# F7 Titel\n' + STAND_ZEILE + '\n\n## Deine Aufgabe\nx\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n## Archiv\nx\n'
 const jetztStand = (zeile) => ['# Stand', '## Daniel-Todo', '### Jetzt', zeile, '### Später', '', `## In Arbeit${FRISCH}`, '', '## Als Nächstes', ...hand(40, '🔵 '), ''].join('\n')
-const ZEILE = '- 🟠 **F7 Frage** — [Datei](file:///C:/code/ai/jetzt-f7.md) {eigen · normal · - · 01.10.}'
-const mitDatei = (inhalt, mtime = null) => w.waechter(jetztStand(ZEILE), JETZT, () => true, (p) => (p === 'C:/code/ai/jetzt-f7.md' ? inhalt : null), (p) => (p === 'C:/code/ai/jetzt-f7.md' ? mtime : 123))
+const ZEILE = '- 🟠 **F7 Frage** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md) {eigen · normal · - · 01.10.}'
+const mitDatei = (inhalt, mtime = null) => w.waechter(jetztStand(ZEILE), JETZT, () => true, (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md' ? inhalt : null), (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md' ? mtime : 123))
 assert.equal(mitDatei(GUT), '', 'Jetzt-Datei gut')
 const OHNE_GRUND = 'Jetzt-Datei F7: Abschnitt „Warum ich es nicht selbst tue“ nennt kein „kann nicht“, „darf nicht“ oder „soll nicht“'
 assert.equal(mitDatei(GUT.replace('kann nicht: x', 'x')), OHNE_GRUND, 'Warum-Abschnitt ohne Grund')
@@ -300,29 +302,29 @@ assert.equal(mitDatei(MIT_BEFEHL.replace('## Worum', '⚠ **Verfallen:** ohne Zi
 }
 // Kennung nur im Link-Ziel und Zeilen ohne „- “ führen zu keiner Dateiprüfung
 const GUT_E8 = GUT.replace('# F7', '# E8')
-const lies2 = (p) => (p === 'C:/code/ai/jetzt-e8.md' ? GUT_E8 : 'kaputt')
-const E8 = '- 🟠 **E8 Handgriff** — [Datei](file:///C:/code/ai/jetzt-e8.md) {eigen · normal · - · 01.10.}'
+const lies2 = (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-e8.md' ? GUT_E8 : 'kaputt')
+const E8 = '- 🟠 **E8 Handgriff** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-e8.md) {eigen · normal · - · 01.10.}'
 assert.doesNotMatch(w.waechter(jetztStand('- 🟠 Frage, kann nicht ([Datei](file:///C:/code/ai/F57-x.md))'), JETZT, () => true, lies2), /Jetzt-Datei/, 'Kennung nur im Link-Ziel')
-assert.equal(w.waechter(jetztStand([E8, '  - **F7 Unterpunkt** — [Datei](file:///C:/code/ai/jetzt-f7.md)', E8].join('\n')), JETZT, () => true, lies2), '', 'eingerückte Zeile')
-assert.equal(w.waechter(jetztStand([E8, '**F7 lose Zeile** — [Datei](file:///C:/code/ai/jetzt-f7.md)', E8].join('\n')), JETZT, () => true, lies2), '', 'Nicht-Listenzeile')
-assert.equal(w.waechter(jetztStand('- 🟠 **F7 Frage**'), JETZT, () => true, () => 'kaputt'), '', 'Zeile ohne Link: keine Meldung')
+assert.equal(w.waechter(jetztStand([E8, '  - **F7 Unterpunkt** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md)', E8].join('\n')), JETZT, () => true, lies2), '', 'eingerückte Zeile')
+assert.equal(w.waechter(jetztStand([E8, '**F7 lose Zeile** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md)', E8].join('\n')), JETZT, () => true, lies2), '', 'Nicht-Listenzeile')
+assert.equal(w.waechter(jetztStand('- 🟠 **F7 Frage**'), JETZT, () => true, () => 'kaputt'), OHNE_LINK('F7 Frage'), 'Zeile ohne Link: nur die Linkmeldung, keine Dateimeldung')
 assert.equal(w.waechter(jetztStand(ZEILE), JETZT, () => true, () => null), '', 'Datei nicht lesbar: keine Meldung')
-assert.equal(w.waechter(jetztStand(ZEILE.replace('jetzt-f7.md', 'jetzt-f7.txt')), JETZT, () => true, () => 'kaputt'), '', 'kein .md-Link: keine Meldung')
+assert.equal(w.waechter(jetztStand(ZEILE.replace('jetzt-f7.md', 'jetzt-f7.txt')), JETZT, () => true, () => 'kaputt'), OHNE_LINK('F7 Frage'), 'kein .md-Link: Linkmeldung')
 // Daniel-Punkte ohne Jetzt-Zeile (Lehre 249): Marke unter „In Arbeit“/„Als Nächstes“ braucht eine Zeile unter Jetzt/Später
-const JETZT_F12 = '- 🟠 **F12 Frage** {eigen · normal · - · 01.10.}'
+const JETZT_F12 = '- 🟠 **F12 Frage** — [A](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/f12.md) {eigen · normal · - · 01.10.}'
 const SPAET_E14 = '- 🔵 **E14 Handgriff** {eigen · normal · - · 01.10.}'
 const mitPunkten = (arbeit, naechstes, todoZusatz = '') => ['# Stand', '## Daniel-Todo', '### Jetzt', JETZT_F12, todoZusatz, '### Später', SPAET_E14, '', `## In Arbeit${FRISCH}`, ...arbeit, '', '## Als Nächstes', ...naechstes, ...hand(3, '🔵 '), ''].join('\n')
 const OHNE_JETZT = (titel) => `Daniel-Punkt ohne Jetzt-Zeile: ${titel} — Jetzt-Zeile anlegen oder Marke streichen (kein Daniel-Punkt)`
-assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Alpha** wartet: Daniel', '- 🔵 **Beta** E-Zeile folgt', '- 🔵 **Gamma** läuft']), JETZT), [OHNE_JETZT('Alpha'), OHNE_JETZT('Beta')].join('; '), 'Marken ohne Kennung: immer melden')
-assert.equal(w.waechter(mitPunkten(['- 🔵 **Delta** wartet: Daniel'], ['- ⏳ **F13 Neu** offen']), JETZT), [OHNE_JETZT('Delta'), OHNE_JETZT('F13 Neu')].join('; '), 'In Arbeit und Als Nächstes, ⏳ mit unbekannter Kennung')
-assert.equal(w.waechter(mitPunkten([], ['- ⏳ **F12 Bekannt** offen', '- ⏳ E14 Später bekannt']), JETZT), '', '⏳ mit Kennung unter Jetzt oder Später: still')
-assert.equal(w.waechter(mitPunkten([], ['- ⏳ **E15 Fehlt** offen', '- ⏳ **F12 Bekannt** offen']), JETZT), OHNE_JETZT('E15 Fehlt'), 'nur die unbekannte Kennung')
-assert.equal(w.waechter(mitPunkten([], ['- ⏳ **F14 Falscher Buchstabe**']), JETZT), OHNE_JETZT('F14 Falscher Buchstabe'), 'E14 deckt F14 nicht')
-assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Eps** wartet auf Daniel nicht']), JETZT), '', 'ohne Marke: still')
-assert.equal(w.waechter(mitPunkten([], [], '- 🟠 **F20 Warten** — wartet: Daniel {eigen · normal · - · 01.10.}'), JETZT), '', 'Marke innerhalb Daniel-Todo zählt nicht')
-assert.equal(w.waechter(mitPunkten([AUF, '- PR #1 wartet: Daniel', ZU], []), JETZT), '', 'Auto-Block zählt nicht')
-assert.equal(w.waechter(mitPunkten(['  - eingerückt wartet: Daniel', 'Fließtext E-Zeile folgt'], []), JETZT), '', 'nur Listenzeilen')
-assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Alpha** wartet: Daniel']).split('\n').join('\r\n'), JETZT), OHNE_JETZT('Alpha'), 'CRLF')
+assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Alpha** wartet: Daniel', '- 🔵 **Beta** E-Zeile folgt', '- 🔵 **Gamma** läuft']), JETZT, () => true), [OHNE_JETZT('Alpha'), OHNE_JETZT('Beta')].join('; '), 'Marken ohne Kennung: immer melden')
+assert.equal(w.waechter(mitPunkten(['- 🔵 **Delta** wartet: Daniel'], ['- ⏳ **F13 Neu** offen']), JETZT, () => true), [OHNE_JETZT('Delta'), OHNE_JETZT('F13 Neu')].join('; '), 'In Arbeit und Als Nächstes, ⏳ mit unbekannter Kennung')
+assert.equal(w.waechter(mitPunkten([], ['- ⏳ **F12 Bekannt** offen', '- ⏳ E14 Später bekannt']), JETZT, () => true), '', '⏳ mit Kennung unter Jetzt oder Später: still')
+assert.equal(w.waechter(mitPunkten([], ['- ⏳ **E15 Fehlt** offen', '- ⏳ **F12 Bekannt** offen']), JETZT, () => true), OHNE_JETZT('E15 Fehlt'), 'nur die unbekannte Kennung')
+assert.equal(w.waechter(mitPunkten([], ['- ⏳ **F14 Falscher Buchstabe**']), JETZT, () => true), OHNE_JETZT('F14 Falscher Buchstabe'), 'E14 deckt F14 nicht')
+assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Eps** wartet auf Daniel nicht']), JETZT, () => true), '', 'ohne Marke: still')
+assert.equal(w.waechter(mitPunkten([], [], '- 🟠 **F20 Warten** — [A](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/f20.md) wartet: Daniel {eigen · normal · - · 01.10.}'), JETZT, () => true), '', 'Marke innerhalb Daniel-Todo zählt nicht')
+assert.equal(w.waechter(mitPunkten([AUF, '- PR #1 wartet: Daniel', ZU], []), JETZT, () => true), '', 'Auto-Block zählt nicht')
+assert.equal(w.waechter(mitPunkten(['  - eingerückt wartet: Daniel', 'Fließtext E-Zeile folgt'], []), JETZT, () => true), '', 'nur Listenzeilen')
+assert.equal(w.waechter(mitPunkten([], ['- 🔵 **Alpha** wartet: Daniel']).split('\n').join('\r\n'), JETZT, () => true), OHNE_JETZT('Alpha'), 'CRLF')
 assert.equal(w.waechter(['## In Arbeit' + FRISCH, '- 🔵 **Solo** E-Zeile folgt'].join('\n'), JETZT), OHNE_JETZT('Solo'), 'ohne Daniel-Todo-Abschnitt')
 // Jetzt-Dateien ohne Zeile in stand.md
 const JD = (n) => `Jetzt-Datei ohne Zeile in stand.md: ${n} — eintragen oder erledigt- voranstellen`
@@ -356,3 +358,16 @@ assert.equal(w.waechter(standMit, JETZT, () => true), '', 'ohne Ordnerliste: kei
   assert.equal(w.waechter(stand(FRISCH, `- **Bau X** wartet auf lokalen Platz, Lokal nötig:${KZ}`), JETZT), LOKAL('Bau X'), '„Lokal nötig:“ ohne Grund gilt nicht')
 }
 console.log('stand-waechter.test: ok (tote Datei-Links: tot/lebend, %20, Anker, Dubletten, http, Reihenfolge, echtes Dateisystem; Jetzt-Dateien: Kennung, Reihenfolge, Pflichtabschnitte je einmal, Archiv optional, ohne Link, Link-Ziel, Nicht-Listenzeile)')
+
+// Jetzt-Zeile braucht einen Link auf `jetzt/<datei>.md` (Daniel, 04.12.2026: E141 stand ohne Link)
+const JL = 'file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/'
+const z = (rest) => w.waechter(jetzt(`- 🟠 **F7 Frage**${rest}`), JETZT, () => true, () => null)
+assert.equal(z(''), OHNE_LINK('F7 Frage'), 'ohne Link: Meldung')
+assert.equal(z(` — [Anleitung](${JL}f7-frage.md)`), '', 'mit Link auf jetzt/*.md: keine Meldung')
+assert.equal(z(` — [Anleitung](${JL}f7%20frage.md#abschnitt) {eigen · normal · - · 01.10.}`), '', 'URL-kodierter Name, Anker, Kennzeichen')
+assert.equal(z(' — [PR](https://github.com/x/y/pull/7)'), OHNE_LINK('F7 Frage'), 'nur PR-Link: Meldung')
+assert.equal(z(' — [Bericht](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/berichte/f7.md)'), OHNE_LINK('F7 Frage'), 'nur Bericht: Meldung')
+assert.equal(z(` — [Ordner](${JL}f148-bilder/a.md)`), OHNE_LINK('F7 Frage'), 'Unterordner zählt nicht als Ziel')
+assert.equal(w.waechter(jetzt('- 📅 **16:15 E9 Prüfung** — x'), JETZT, () => true, () => null), '', '📅-Zeile ohne Link: keine Meldung')
+assert.equal(w.waechter(jetzt(`- 🟠 **F7 Frage** — [A](${JL}f7.md)`, '  - Unterzeile F8 ohne Link'), JETZT, () => true, () => null), '', 'Unterzeile ohne Link: keine Meldung')
+console.log('stand-waechter.test: ok (Jetzt-Zeile braucht Link auf jetzt/*.md)')

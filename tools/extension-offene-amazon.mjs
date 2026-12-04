@@ -37,6 +37,9 @@ import { fileURLToPath } from 'node:url'
 
 // AK_ROOT: Kulissentest (tools/pruefliste-asid.test.mjs) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
+import yaml from 'js-yaml'
+import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
+import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
 import { nachschlagVon } from './prime-nachschlag.mjs'
@@ -422,12 +425,23 @@ try {
   /* Ohne Datei gibt es keine abgelegten Suchen. */
 }
 
+const primeBelegeRoh = (yaml.load(belege) ?? []).filter((b) => b?.platform === 'primevideo' && Number.isFinite(b.anilistId))
+const belegeJeKennung = belegeJeTitel(primeBelegeRoh)
+const nurWegTitel = new Set([...belegeJeKennung].filter(([, b]) => nurWegOhneSeite(b)).map(([id]) => id))
+const wartendeBisTermin = wartendeTitel(belegeJeKennung, JSON.parse(readFileSync(resolve(wurzel, 'public/data/releases.json'), 'utf8')), todayIso())
+let wartetBisTerminZaehler = 0
 const suche = {}
 for (const t of titel) {
   for (const s of [...(t.streams ?? []), ...(abgelegteSuchen.get(t.id) ?? [])]) {
     if (s.platform !== 'primevideo' || !/\/s\?/.test(s.url ?? '')) continue
     if (s.dub !== undefined) continue
-    if (!verdaechtig.has(t.id) && (geprueftePrime.ids.has(t.id) || geprueftePrime.adressen.has(s.url))) {
+    /* Torregel (04.12.2026): Termin-Pille eines Titels mit nur „nicht bei Prime“ — bis zum Termin wartet er, danach gilt er nicht als geprüft und bleibt auf der Liste, bis eine Seite belegt ist. */
+    const nurWeg = s.termin && nurWegTitel.has(t.id)
+    if (nurWeg && wartendeBisTermin.has(t.id)) {
+      wartetBisTerminZaehler++
+      continue
+    }
+    if (!nurWeg && !verdaechtig.has(t.id) && (geprueftePrime.ids.has(t.id) || geprueftePrime.adressen.has(s.url))) {
       schonGeprueft++
       continue
     }
@@ -588,6 +602,7 @@ writeFileSync(
 */
 writeFileSync(resolve(wurzel, 'public/data/prime-suche.json'), JSON.stringify(suche) + '\n')
 console.log(`${Object.keys(suche).length} Prime-Suchadressen ohne Titelseite`)
+if (wartetBisTerminZaehler) console.log(`  ${wartetBisTerminZaehler} Auftrag/Aufträge warten bis zum Termin — nur „nicht bei Prime“ gemeldet, Termin noch nicht erreicht`)
 if (schonGeprueft) {
   console.log(`  ${schonGeprueft} Auftrag/Aufträge ausgelassen — schon geprüft, auch ohne Urteil`)
 }

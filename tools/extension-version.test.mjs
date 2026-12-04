@@ -22,6 +22,11 @@ assert.equal(zaehltAlsAuslieferung('extension/manifest.json'), true)
 assert.equal(zaehltAlsAuslieferung('extension/melder.test.cjs'), false)
 assert.equal(zaehltAlsAuslieferung('extension/x.fixture.json'), false)
 assert.equal(zaehltAlsAuslieferung('extension/README.md'), false)
+assert.equal(zaehltAlsAuslieferung('extension/offene-netflix.js'), false, 'erzeugte Liste des Bestandsbaus')
+assert.equal(zaehltAlsAuslieferung('extension/offene-amazon-stand.js'), false)
+assert.equal(zaehltAlsAuslieferung('extension/offene-amazon-suche.js'), false)
+assert.equal(zaehltAlsAuslieferung('extension/amazon.js'), true)
+assert.equal(zaehltAlsAuslieferung('extension/sub/offene-x.js'), true, 'nur die Listen direkt unter extension/')
 assert.equal(zaehltAlsAuslieferung('tools/melder.js'), false)
 assert.equal(zaehltAlsAuslieferung('web/extension/a.js'), false)
 const e = naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.32.9'), bisText: man('4.32.9'), aktuellText: man('4.32.9') })
@@ -32,12 +37,12 @@ assert.equal(naechsteVersion({ dateien: [], vorherText: man('4.0.1'), bisText: m
 assert.equal(naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.0.1'), bisText: man('4.0.5'), aktuellText: man('4.0.5') }).text, null, 'von Hand angehoben')
 const rennen = naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.32.2'), bisText: man('4.32.2'), aktuellText: man('4.32.3') })
 assert.equal(rennen.text, man('4.32.4'), 'früherer Zähler schon auf main: zählt auf der Arbeitskopie weiter, überspringt nicht')
-// Tageslimit: ein Zähler-Commit je Berliner Tag (30.11.2026: 35 Zähler-Commits an einem Tag)
-const tag = (zaehlerTag, heute) => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('4.0.1'), bisText: man('4.0.1'), aktuellText: man('4.0.1'), zaehlerTag, heute })
-assert.equal(tag('2026-11-30', '2026-11-30').text, null, 'heute schon gezählt: kein zweiter Commit')
-assert.match(tag('2026-11-30', '2026-11-30').grund, /heute schon gezählt/)
-assert.equal(tag('2026-11-29', '2026-11-30').text, man('4.0.2'), 'neuer Tag: zählt die ganze Spanne')
-assert.equal(tag(null, '2026-11-30').text, man('4.0.2'), 'noch kein Zähler: zählt')
+// Kein Tageslimit (04.12.2026): Code zählt; erzeugte Listen, Tests, Fixtures und Markdown zählen nicht
+const tab = (dateien) => naechsteVersion({ dateien, vorherText: man('4.0.1'), bisText: man('4.0.1'), aktuellText: man('4.0.1') }).text
+assert.equal(tab(['extension/a.js']), man('4.0.2'), 'Code zählt')
+assert.equal(tab(['extension/offene-netflix.js', 'extension/offene-amazon-stand.js']), null, 'nur erzeugte Listen: kein Zähler')
+assert.equal(tab(['extension/offene-netflix.js', 'extension/a.js']), man('4.0.2'), 'Liste und Code: Code zählt')
+assert.equal(tab(['extension/a.test.cjs', 'extension/x.fixture.json', 'extension/README.md', 'docs/x.md']), null, 'Test, Fixture, Markdown: kein Zähler')
 assert.throws(() => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('1.0.0'), bisText: '{}', aktuellText: '{}' }), /ohne lesbare Version/)
 assert.throws(() => naechsteVersion({ dateien: ['extension/a.js'], vorherText: man('1.0.0'), bisText: man('1.0.0'), aktuellText: '{}' }), /ohne lesbare Version/, 'Arbeitskopie ohne Version')
 assert.equal(anhebungRot(man('4.0.1'), '{}'), null, 'PR löscht die Version: kein Anhebungs-Befund')
@@ -158,31 +163,39 @@ try {
   assert.match(zaehle('--rueckfall', basisSha).stdout, hand, '(c) Betreff nur als Teilstück zählt nicht')
   assert.match(zaehle('--von', zaehlerSha).stdout, /Version schon angehoben \(4\.32\.3 -> 4\.32\.9\)/, '--von überschreibt die Suche')
 
-  // Tageslimit am Prozess: zweiter Push am selben Tag zählt nicht, am Tag danach die ganze Spanne
-  const t = repo('tageslimit')
-  const einmal = () => ruf(t, 'extension-version.mjs', '--einmal-je-tag', '--rueckfall', 'HEAD')
-  const zaehlerAm = (datum) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', ZAEHLER_BETREFF], { cwd: t, env: { ...process.env, GIT_COMMITTER_DATE: datum, GIT_AUTHOR_DATE: datum }, timeout: 30000 })
+  // Je Änderung (04.12.2026): Code zählt auch am selben Tag wie ein früherer Zähler; Listen, Tests, Markdown nicht
+  const t = repo('je-aenderung')
+  const lauf = () => ruf(t, 'extension-version.mjs', '--rueckfall', 'HEAD')
   writeFileSync(join(t, 'extension/manifest.json'), man('4.32.3'))
-  zaehlerAm(new Date().toISOString()) // uhr-echt: der Zähler-Commit von heute muss am echten Berliner Tag des Skripts liegen
+  git(t, 'commit', '-qam', ZAEHLER_BETREFF) // Zähler-Commit von heute
   writeFileSync(join(t, 'extension/a.js'), 'T1\n')
   git(t, 'commit', '-qam', 'code T1')
-  assert.match(einmal().stdout, /unverändert \(heute schon gezählt/, 'Zähler von heute, neuer Code: kein zweiter Zähler')
-  assert.equal(readFileSync(join(t, 'extension/manifest.json'), 'utf8'), man('4.32.3'))
-  git(t, 'reset', '-q', '--hard', 'HEAD~2')
-  writeFileSync(join(t, 'extension/manifest.json'), man('4.32.3'))
-  zaehlerAm('2026-11-29T10:00:00Z')
+  assert.match(lauf().stdout, /angehoben \(4\.32\.3 -> 4\.32\.4\)/, 'Zähler von heute, neuer Code: zählt sofort')
+  git(t, 'commit', '-qam', ZAEHLER_BETREFF)
+  writeFileSync(join(t, 'extension/offene-netflix.js'), 'L1\n')
+  writeFileSync(join(t, 'extension/offene-amazon-stand.js'), 'L2\n')
+  git(t, 'add', '.')
+  git(t, 'commit', '-qm', 'chore(data): Bestand neu gebaut')
+  assert.match(lauf().stdout, /unverändert \(kein ausgelieferter/, 'nur offene-*.js: kein Zähler')
+  writeFileSync(join(t, 'extension/a.test.cjs'), 'test\n')
+  writeFileSync(join(t, 'extension/README.md'), 'doku\n')
+  git(t, 'add', '.')
+  git(t, 'commit', '-qm', 'test und doku')
+  assert.match(lauf().stdout, /unverändert \(kein ausgelieferter/, 'Test und Markdown: kein Zähler')
+  assert.equal(readFileSync(join(t, 'extension/manifest.json'), 'utf8'), man('4.32.4'))
   writeFileSync(join(t, 'extension/a.js'), 'T2\n')
   git(t, 'commit', '-qam', 'code T2')
-  assert.match(einmal().stdout, /angehoben \(4\.32\.3 -> 4\.32\.4\)/, 'Zähler von gestern: zählt')
+  assert.match(lauf().stdout, /angehoben \(4\.32\.4 -> 4\.32\.5\)/, 'wieder Code am selben Tag: zählt wieder')
 
   // Workflow: Auslöser, Reihenfolge, Verdrahtung des Skripts und der Commit-Schritt gegen ein echtes „origin“
   const wf = parse(readFileSync(join(tools, '../.github/workflows/extension-version.yml'), 'utf8'))
-  assert.deepEqual(wf.on.push, { branches: ['main'], paths: ['extension/**'] })
+  assert.deepEqual(wf.on.push, { branches: ['main'], paths: ['extension/**', '!extension/offene-*.js'] })
   assert.deepEqual(wf.concurrency, { group: 'extension-version', 'cancel-in-progress': false })
   const schritte = wf.jobs.zaehlen.steps
   const zaehlen = schritte.find((s) => s.name === 'Version zählen')
   assert.deepEqual(zaehlen.env, { VOR_PUSH: '${{ github.event.before }}' })
-  assert.match(zaehlen.run, /node tools\/extension-version\.mjs --einmal-je-tag --rueckfall "\$VOR_PUSH"/)
+  assert.match(zaehlen.run, /node tools\/extension-version\.mjs --rueckfall "\$VOR_PUSH"/)
+  assert.ok(!JSON.stringify(wf).includes('einmal-je-tag'), 'Tageslimit entfernt')
   assert.ok(schritte.find((s) => s.name === 'Zähler committen').run.includes(`git commit -m "${ZAEHLER_BETREFF}"`), 'Betreff wie die Suche ihn liest')
   assert.ok(schritte.indexOf(zaehlen) < schritte.findIndex((s) => s.name === 'Zähler committen'), 'erst zählen, dann committen')
   const commitSchritt = schritte.find((s) => s.name === 'Zähler committen').run
@@ -213,8 +226,7 @@ try {
   const flachLauf = (name, rueckfall) => {
     const ziel = join(wurzel, name)
     git(wurzel, 'clone', '-q', '--depth=1', `file://${bare.split('\\').join('/')}`, ziel)
-    // Spannen-Fälle ohne Tageslimit (die Zähler-Commits dieses Tests entstehen heute); das Limit prüft der Fall „tageslimit“ oben
-    const r = spawnSync('bash', ['-e', '-c', zaehlen.run.replace(' --einmal-je-tag', '')], { cwd: ziel, encoding: 'utf8', env: { ...process.env, VOR_PUSH: rueckfall } })
+    const r = spawnSync('bash', ['-e', '-c', zaehlen.run], { cwd: ziel, encoding: 'utf8', env: { ...process.env, VOR_PUSH: rueckfall } })
     assert.equal(r.status, 0, `${name}: ${r.stderr}`)
     return { ziel, stdout: r.stdout }
   }

@@ -16,6 +16,7 @@ pipeline/check-adn-anisearch.ts
 pipeline/check-adn-ausreisser.ts
 pipeline/check-adn-block-durchgezaehlt.ts
 pipeline/check-adn-film.ts
+pipeline/check-adn-folgenliste.ts
 pipeline/check-adn-katalog-frist-lauf.ts
 pipeline/check-adn-katalog-frist.ts
 pipeline/check-adn-katalog-warteschlange.ts

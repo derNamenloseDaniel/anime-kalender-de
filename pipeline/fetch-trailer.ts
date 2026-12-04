@@ -496,6 +496,7 @@ async function ladeIndexMitLabel(
   schluessel: string | undefined,
   titles: Titel[],
   bestand: Record<string, TrailerEintrag>,
+  sperre: ReadonlySet<string>,
 ): Promise<Video[]> {
   if (!schluessel) {
     warn('Kein YOUTUBE_API_KEY — kein Kanalindex und keine Adressprüfung.')
@@ -513,7 +514,8 @@ async function ladeIndexMitLabel(
   if (aufgeloest.ausgefallen.length) warn(`Kanal-Abfrage ausgefallen (nicht gestempelt): ${aufgeloest.ausgefallen.join(', ')}`)
   const index = await kanalIndex(schluessel, aufgeloest.playlists)
   /* KinoCheck ist ein Kinokanal: seine Trailer gehören Filmen und bleiben bei Weg 1 (nur Filme); Label-Kanäle gelten für alle Formate. */
-  const label = uebernehmeLabel(titles, bestand, index.filter((v) => !v.kanal.startsWith('KinoCheck')), heute())
+  /* Gesperrte Videos (data/curated/trailer-sperre.yaml) kommen auch über den Label-Weg nicht zurück: er läuft nach dem Aufräumen (Issue 5880, Gintama-Realfilm). */
+  const label = uebernehmeLabel(titles, bestand, index.filter((v) => !v.kanal.startsWith('KinoCheck') && !sperre.has(v.video)), heute())
   log(
     `Label-Trailer: ${label.neu} neu, ${label.ersetzt} statt eines nicht deutschen · ${aufgeloest.playlists.length} von ${kanaele.length} ` +
       `Label-Kanälen · verworfen: ${verwerfungenText(label.verworfen)}`,
@@ -559,7 +561,7 @@ export async function main(opt: { riegel?: number; speichernAlle?: number } = {}
   const sperre = ladeTrailerSperre()
   const abgelehnt = neueAblehnungen()
   entferneNichtTrailer(bestand, titles, tmdb, sperre, abgelehnt)
-  const index = await ladeIndexMitLabel(schluessel, titles, bestand)
+  const index = await ladeIndexMitLabel(schluessel, titles, bestand, sperre)
 
   /*
     **Wiedervorlage:** Wer keinen **deutschen** Trailer hat, kommt wieder dran.

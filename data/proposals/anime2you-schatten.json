@@ -2334,6 +2334,24 @@
         "stichprobe": 0,
         "rest": 4
       }
+    },
+    {
+      "am": "2026-12-04",
+      "artikel": 1,
+      "ohneAntwort": 0,
+      "schattenFehler": 0,
+      "gleich": 0,
+      "nurRegel": 0,
+      "nurClaude": 0,
+      "ms": 2.667012999999997,
+      "faelle": [],
+      "router": {
+        "scharf": false,
+        "artikel": 1,
+        "erspart": 0,
+        "stichprobe": 0,
+        "rest": 1
+      }
     }
   ]
 }

@@ -2816,6 +2816,10 @@
     "1080465": {
       "am": "2026-12-03",
       "vorschlaege": 0
+    },
+    "1080480": {
+      "am": "2026-12-04",
+      "vorschlaege": 4
     }
   },
   "vorschlaege": [
@@ -8841,7 +8845,8 @@
       "unsicher": null,
       "wochentag": "Freitag",
       "warnungen": [
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -8886,7 +8891,8 @@
       "wochentag": "Samstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -10272,7 +10278,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 00:15 (Artikel 1080480) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -21228,6 +21235,100 @@
       "quelle": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
       "veroeffentlicht": "2026-12-03",
       "gelesenAm": "2026-12-03"
+    },
+    {
+      "titel": "Detektiv Conan: Das 1-Million-Dollar-Pentagram",
+      "zitat": "20:15 Uhr: »Detektiv Conan: Das 1-Million-Dollar-Pentagram« Laufzeit: 111 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080480",
+      "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1080480/prosieben-maxx-anime-night-kehrt-heute-zurueck/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Elainas Reise: The Wandering Witch",
+      "zitat": "22:25 Uhr: »Elainas Reise« Episoden: Folge 1 bis 3 Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": "1–3",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1080480",
+      "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1080480/prosieben-maxx-anime-night-kehrt-heute-zurueck/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Solo Leveling",
+      "zitat": "23:55 Uhr: »Solo Leveling« – Staffel 2 Episoden: Folge 12 Sprache: Deutsch",
+      "art": "folgen",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "23:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen"
+      ],
+      "artikelId": "1080480",
+      "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1080480/prosieben-maxx-anime-night-kehrt-heute-zurueck/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "The Eminence in Shadow",
+      "zitat": "00:15 Uhr: »The Eminence in Shadow« – Staffel 2 Episoden: Folge 6 und 7 Sprache: Deutsch",
+      "art": "folgen",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "00:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": "6 und 7",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 00:20 (Artikel 1065927) – gegenlesen"
+      ],
+      "artikelId": "1080480",
+      "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1080480/prosieben-maxx-anime-night-kehrt-heute-zurueck/",
+      "veroeffentlicht": "2026-12-04",
+      "gelesenAm": "2026-12-04"
     }
   ]
 }

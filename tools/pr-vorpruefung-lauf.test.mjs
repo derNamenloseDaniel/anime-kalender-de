@@ -132,6 +132,15 @@ try {
   assert.equal(ohneBeleg.status, 0, `der Hinweis bricht nicht ab: ${ohneBeleg.text}`)
   const mitBeleg = lauf('mitbeleg', SORTIERT, undefined, 0, { zusatz: '\nBasis: Fall 1 rot (✖)' })
   assert.doesNotMatch(mitBeleg.text, /kein Beleg „rot an der Basis“/, 'mit Beleg im Text kein Hinweis')
+  // Q7c: Mutantenbeleg ersetzt „rot an der Basis“ nur bei unverändertem Prüfling (tools/pruef.mjs, vom Test importiert)
+  const MBELEG = '\nMutationsprobe: Mutant „Grenze +1“ rot, Mutant „Weiche gedreht“ rot.'
+  const PRUEFTEST = "import { f } from './pruef.mjs'\nexport const x = f\n"
+  const mutantUnveraendert = lauf('mutunver', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' }, zusatz: MBELEG })
+  assert.doesNotMatch(mutantUnveraendert.text, /kein Beleg „rot an der Basis“/, 'Prüfling unverändert + Mutantenbeleg: kein Hinweis')
+  const mutantGeaendert = lauf('mutgeaend', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' }, extra: { 'tools/pruef.mjs': 'export const f = 2\n' }, zusatz: `${MBELEG} tools/pruef.mjs` })
+  assert.match(mutantGeaendert.text, /! Hinweis: Neuer Test tools\/zeit\.test\.mjs: kein Beleg „rot an der Basis“/, 'Prüfling geändert: Basisbeleg bleibt Pflicht')
+  const ohneMutant = lauf('ohnemut', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' } })
+  assert.match(ohneMutant.text, /! Hinweis: Neuer Test tools\/zeit\.test\.mjs: kein Beleg „rot an der Basis“/, 'Mutantenbeleg fehlt: Basisbeleg bleibt Pflicht')
   // Sammelzug: PR_BASIS=zug vergleicht gegen origin/zug (die Datei der Fahrt gehört nicht zum PR); ohne PR_BASIS gegen main, dort ist sie ungenannt
   // Die Fahrt hebt die Version der Erweiterung (Workflow auf main); gegen zug ist das keine Anhebung des PR, gegen main schon.
   const ZUG_DATEI = { 'docs/zug-nur.md': 'z\n', 'extension/manifest.json': '{\n  "version": "1.0.1"\n}\n' }

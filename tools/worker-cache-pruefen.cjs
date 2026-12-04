@@ -24,7 +24,8 @@ const { readFileSync, readdirSync } = require('node:fs')
 const { join } = require('node:path')
 
 /* Der ganze Worker als ein Text: `index.ts` zuerst, dann die Module (`pruefung.ts`, …). */
-const ordner = join(__dirname, '..', 'worker', 'src')
+/* Der Ordner ist ein Parameter, damit `worker-cache-pruefen.test.cjs` einen mutierten Worker vorlegen kann. */
+const ordner = process.argv[2] ?? join(__dirname, '..', 'worker', 'src')
 const dateien = ['index.ts', ...readdirSync(ordner).filter((f) => f.endsWith('.ts') && f !== 'index.ts').sort()]
 const quelle = dateien.map((f) => readFileSync(join(ordner, f), 'utf8')).join('\n')
 
@@ -73,9 +74,14 @@ pruefe(
 /* 11.10.2026: Der Stand hält fünf Minuten (vorher eine) — das Lesekontingent war an einem Massenlauftag aufgebraucht. */
 /* 04.12.2026: `?stand=1` läuft über `beantworteStand` (`pruefung-stand-fassung.ts`); alle drei Wege halten 300 Sekunden, nur der Schlüssel (mit/ohne `v`) unterscheidet sich. */
 pruefe(
-  quelle.includes("get('stand') === '1') return await beantworteStand(k)") &&
+  quelle.includes("get('stand') === '1') return await beantworteStand(k)"),
+  '?stand=1 läuft über beantworteStand',
+)
+/* Der Cache-Pfad bleibt so streng wie vor dem 04.12.2026: Rechnung samt Schlüssel der wartenden Meldungen, 300 s, und der Schlüssel mit `v` nur für `frisch`. */
+pruefe(
+  quelle.includes("const rechne = () => berechnePruefstand({ env, antwort, zwischen: { ausCache, schluessel: wartendSchluessel(request.url) } })") &&
     quelle.includes("await ausCache(rechne, 300, weg === 'frisch' ? request.url : weg === 'ungueltig' ? ohneV(request.url) : undefined)"),
-  '?stand=1 hält 300 Sekunden (auch mit v)',
+  '?stand=1 hält 300 Sekunden (auch mit v), wartende Meldungen unter eigenem Schlüssel',
 )
 
 /*

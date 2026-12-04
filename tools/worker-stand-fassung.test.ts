@@ -6,7 +6,7 @@
  * Aufruf: `npx tsx tools/worker-stand-fassung.test.ts`
  */
 import { Ereignisse } from '../worker/src/ereignisse.ts'
-import { alarmZeit, ENTPRELLEN_MS, HOECHSTFRIST_MS } from '../worker/src/ereignisse-buendeln.ts'
+import { alarmZeit, typDerNachricht } from '../worker/src/ereignisse-buendeln.ts'
 import { beantworteStand, standWege } from '../worker/src/pruefung-stand-fassung.ts'
 import { ausCacheFuer } from '../worker/src/cache-kurz.ts'
 import { type Env } from '../worker/src/env.ts'
@@ -40,8 +40,8 @@ const senden = (typ: string) =>
 const fassung = async () => (await (await objekt.fetch(new Request('https://ereignisse/fassung'))).text())
 
 console.log('Entprellen')
-pruefe(alarmZeit(1000, 1000) === 1000 + ENTPRELLEN_MS, 'einzelne Meldung: Alarm 2 s später')
-pruefe(alarmZeit(1000 + 14_000, 1000) === 1000 + HOECHSTFRIST_MS, 'spät in der Serie: Höchstfrist ab der ersten Meldung')
+pruefe(alarmZeit(1000, 1000) === 1000 + 2000, 'einzelne Meldung: Alarm 2 s später')
+pruefe(alarmZeit(1000 + 14_000, 1000) === 1000 + 15_000, 'spät in der Serie: Höchstfrist ab der ersten Meldung')
 
 const start = jetzt
 for (let i = 0; i < 30; i++) {
@@ -49,7 +49,7 @@ for (let i = 0; i < 30; i++) {
   jetzt += 1000 // 1 Meldung/s
 }
 pruefe(gesendet.length === 0, '30 Meldungen: noch nichts gesendet')
-pruefe(alarm === start + HOECHSTFRIST_MS, 'Dauerfeuer: Alarm bei der Höchstfrist (15 s nach der ersten), nicht weiter geschoben')
+pruefe(alarm === start + 15_000, 'Dauerfeuer: Alarm bei der Höchstfrist (15 s nach der ersten), nicht weiter geschoben')
 pruefe((await fassung()) === '', 'vor dem Alarm keine Fassung')
 
 jetzt = alarm!
@@ -62,14 +62,22 @@ pruefe(!speicher.has('serieBeginn'), 'Serie beendet')
 
 await senden('pruefung')
 const zweiteSerie = alarm
-pruefe(zweiteSerie === jetzt + ENTPRELLEN_MS, 'nächste Serie beginnt neu (2 s)')
+pruefe(zweiteSerie === jetzt + 2000, 'nächste Serie beginnt neu (2 s)')
 jetzt += 1500
 await senden('pruefung')
-pruefe(alarm === jetzt + ENTPRELLEN_MS, 'Meldung nach 1,5 s schiebt den Alarm weiter')
+pruefe(alarm === jetzt + 2000, 'Meldung nach 1,5 s schiebt den Alarm weiter')
 
 const vorher = gesendet.length
 await senden('lauf')
 pruefe(gesendet.length === vorher + 1 && JSON.parse(gesendet.at(-1)!).typ === 'lauf', 'Lauf-Ereignis geht sofort hinaus, ungebündelt')
+
+/* Kein gültiges JSON: nicht gebündelt, nicht verworfen — geht sofort hinaus (Prüfer-Befund 5). */
+const vorKaputt = gesendet.length
+const alarmVorher = alarm
+await objekt.fetch(new Request('https://ereignisse/senden', { method: 'POST', body: 'kein json' }))
+pruefe(gesendet.length === vorKaputt + 1 && gesendet.at(-1) === 'kein json', 'ungültiges JSON geht sofort hinaus')
+pruefe(alarm === alarmVorher, 'ungültiges JSON setzt keinen Alarm')
+pruefe(typDerNachricht('kein json') === null && typDerNachricht('{"typ":3}') === null && typDerNachricht('{"typ":"lauf"}') === 'lauf', 'typDerNachricht: JSON-Fehler und falscher Typ → null')
 
 // --- ?stand=1 mit und ohne v -------------------------------------------------------------------------------------
 const halde = new Map<string, Response>()
@@ -79,7 +87,8 @@ Object.assign(globalThis, {
 globalThis.fetch = (async () => new Response(JSON.stringify({ erzeugtAm: '2026-12-04T10:00:00.000Z', anbieter: [] }))) as typeof fetch
 
 let dbZugriffe = 0
-const stub = { fetch: (u: string, i?: RequestInit) => objekt.fetch(new Request(u, i)) }
+let objektFragen = 0
+const stub = { fetch: (u: string, i?: RequestInit) => (objektFragen++, objekt.fetch(new Request(u, i))) }
 const env = {
   DB: { prepare: () => (dbZugriffe++, { all: async () => ({ results: [] }), bind() { return this } }) },
   SITE_URL: 'https://attrappe.test/',
@@ -117,13 +126,20 @@ pruefe(dbZugriffe === nachFrisch, 'weitere Leser derselben Fassung teilen die Be
 
 console.log('?stand=1 mit ungültigem v')
 const vorUngueltig = dbZugriffe
+/* Ein v ohne Zeitstempel-Form fragt das Objekt gar nicht erst (spart den Aufruf je Müll-Anfrage). */
+const vorFormfehler = objektFragen
+await stand('&v=abc')
+await stand('&v=1')
+pruefe(objektFragen === vorFormfehler, 'v ohne Zeitstempel-Form: das Objekt wird nicht gefragt')
+await stand(`&v=${Number(aktuell) - 1}`)
+pruefe(objektFragen === vorFormfehler + 1, 'v in Zeitstempel-Form, aber veraltet: das Objekt wird gefragt')
 for (const v of ['1', 'abc', String(Number(aktuell) - 1), String(Number(aktuell) + 1), '99999999999999999999', '']) {
   const weg = await stand(`&v=${v}`)
   pruefe(weg === 'ungueltig', `v=${JSON.stringify(v)}: ungültig`)
 }
 pruefe(dbZugriffe === vorUngueltig, 'ungültige v lösen keine Berechnung aus (Antwort aus dem Cache ohne v)')
 pruefe(![...halde.keys()].some((k) => k.includes('v=1&') || k.endsWith('v=abc')), 'ungültiges v wird nicht als Schlüssel gehalten')
-pruefe(zaehle().ungueltig === 6, 'Weg ungueltig gezählt (6)')
+pruefe(zaehle().ungueltig === 9, 'Weg ungueltig gezählt (3 Formproben + 6 Fälle)')
 
 console.log('Objekt nicht erreichbar')
 const ohneObjekt = { ...env, EREIGNISSE: { get: () => ({ fetch: async () => { throw new Error('weg') } }), idFromName: () => 'x' } } as unknown as Env

@@ -64,7 +64,7 @@ assert.deepEqual(
   regelFunktionen(A, "export function ueber(b: number): Regel\nexport function ueber(b: string): Regel\nexport function ueber(b: any): Regel { return regel('DD-91', 'n', 'f', 1, []) }\nexport let leer: Regel\nexport const nurWert = regel('DD-92', 'n', 'f', 1, [])\n"),
   [{ name: 'ueber', id: 'DD-91' }],
 )
-assert.deepEqual(regelFunktionen(A, "export function x1(b) { return regel('XDD-91', 'n', 'f', 1, []) }\nexport function x2(b) { return regel('DD-91x', 'n', 'f', 1, []) }\nexport function x3(b) { return regel('dd-91', 'n', 'f', 1, []) }\nexport function x4(b) { return regel(kennung, 'n', 'f', 1, []) }\nexport function x5(b) { return andere('DD-91', 'n', 'f', 1, []) }\nexport function x6(b) { return regel() }\nexport default function (b) { return regel('DD-92', 'n', 'f', 1, []) }\nconst innen = (b) => regel('DD-93', 'n', 'f', 1, [])\n"), [])
+assert.deepEqual(regelFunktionen(A, "export function x1(b) { return regel('XDD-91', 'n', 'f', 1, []) }\nexport function x2(b) { return regel('DD-91x', 'n', 'f', 1, []) }\nexport function x3(b) { return regel('dd-91', 'n', 'f', 1, []) }\nexport function x4(b) { return regel(kennung, 'n', 'f', 1, []) }\nexport function x5(b) { return andere('DD-91', 'n', 'f', 1, []) }\nexport function x6(b) { return regel() }\nexport default function (b) { return regel('DD-92', 'n', 'f', 1, []) }\nconst innen = (b) => regel('DD-93', 'n', 'f', 1, [])\nasync function innenAsync(b) { return regel('DD-94', 'n', 'f', 1, []) }\nexport const keinePfeilRegel = (b) => []\n"), [])
 assert.deepEqual(regelFunktionen(A, 'export function vorlage(b) { return regel(`DD-94`, "n", "f", 1, []) }\n'), [{ name: 'vorlage', id: 'DD-94' }], 'Zeichenkette ohne Platzhalter in Backticks zählt')
 console.log('  ✓ Erkennung')
 

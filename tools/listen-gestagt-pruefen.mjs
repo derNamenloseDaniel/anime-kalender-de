@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pre-commit-Prüfung: gestagte Prüflisten (`tools/check-*-liste.txt`) müssen sortiert und ohne Doppelzeile sein.
+ * Pre-commit-Prüfung: gestagte Prüflisten (`tools/check-*-liste.txt`) müssen ohne Doppelzeile sein (Reihenfolge egal).
  * Dieselbe Regel wie `check:logic` und `pr-vorpruefung` (`tools/liste-pruefen.mjs`), nur über den Index: Eine Nachbesserung
  * am PR ging an der Sortierung vorbei und fiel erst in der CI auf (Fall 4857). Gelesen wird der gestagte Inhalt.
  * Eingebunden über `bash tools/quellen-commit-wache.sh --einrichten`.

@@ -1,5 +1,5 @@
 /**
- * Laufzeitprobe zu tools/pr-vorpruefung.mjs: `main()` meldet eine unsortierte Prüfliste (Verdrahtung von listenRot)
+ * Laufzeitprobe zu tools/pr-vorpruefung.mjs: `main()` meldet eine Prüfliste mit doppeltem Eintrag (Verdrahtung von listenRot)
  * und Tests mit echter Uhr über der Grenze von tools/uhr-in-tests-grenzen.json (Verdrahtung von uhrRot).
  * Baut in einem Wegwerf-Ordner unter os.tmpdir() ein Repo mit „origin“ und startet die Vorprüfung als eigenen Prozess.
  */
@@ -78,9 +78,11 @@ Patch Notes: keine – Technik${opt.zusatz ?? ''}`
 }
 
 try {
-  const rot = lauf('rot', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\n')
-  assert.equal(rot.status, 1, 'unsortierte Liste macht die Vorprüfung rot')
-  assert.match(rot.text, /Vorprüfung: tools\/check-logic-liste\.txt muss alphabetisch sortiert sein/, 'Meldung nennt die Liste')
+  const rot = lauf('rot', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\npipeline/check-a.ts\n')
+  assert.equal(rot.status, 1, 'Liste mit doppeltem Eintrag macht die Vorprüfung rot')
+  assert.match(rot.text, /Vorprüfung: pipeline\/check-a\.ts steht mehrfach in tools\/check-logic-liste\.txt/, 'Meldung nennt Eintrag und Liste')
+  const andereReihenfolge = lauf('reihenfolge', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\n')
+  assert.equal(andereReihenfolge.status, 0, `Reihenfolge ist egal (merge=union): ${andereReihenfolge.text}`)
   const gruen = lauf('gruen', SORTIERT)
   assert.equal(gruen.status, 0, `sortierte Liste bleibt grün: ${gruen.text}`)
   const jetzt = 'export const t = Date.now()\n'
@@ -152,7 +154,7 @@ try {
   assert.match(mainGewinnt.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
   const zugGewinnt = lauf('zuggewinnt', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: false, prBasis: 'zug', zusatz: '\nBasis: rot' })
   assert.equal(zugGewinnt.status, 0, `PR_BASIS=zug gilt auch bei aus: ${zugGewinnt.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  console.log('pr-vorpruefung-lauf.test: ok (doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

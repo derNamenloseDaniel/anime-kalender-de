@@ -26,7 +26,7 @@ import { leseZugAktiv, schalterDatei, ZUG } from './zug-aktiv.mjs'
 
 const PRUEFLISTEN = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
 
-/** Sortierung und Dubletten der Prüflisten, gleiche Regel wie check:logic (tools/liste-pruefen.mjs); `lies` liefert den Text oder null. */
+/** Dubletten der Prüflisten (Reihenfolge ist egal), gleiche Regel wie check:logic (tools/liste-pruefen.mjs); `lies` liefert den Text oder null. */
 export function listenRot(lies, listen = PRUEFLISTEN) {
   return listen.flatMap((name) => {
     const text = lies(name)

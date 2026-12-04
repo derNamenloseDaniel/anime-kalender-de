@@ -64,13 +64,13 @@ pruefe('pr-einreichen.sh führt kein gh pr merge aus', !/gh\s+pr\s+merge/.test(a
 pruefe('pr-einreichen.sh schaltet keinen Auto-Merge ein', !/--auto|enablePullRequestAutoMerge/.test(ausfuehrbar))
 
 const listeRot = (text, namen = ['l.txt']) => listenRot((n) => (n === 'l.txt' ? text : null), namen)
-pruefe('Liste: „-“ vor „.“ ist sortiert (Anlass 1613 R4)', listeRot('# k\na/x-y.ts\na/x.ts\n').length === 0)
-pruefe('Liste: „.“ vor „-“ → rot', listeRot('a/x.ts\na/x-y.ts\n').length === 1)
+pruefe('Liste: Reihenfolge „-“ vor „.“ ist in Ordnung', listeRot('# k\na/x-y.ts\na/x.ts\n').length === 0)
+pruefe('Liste: „.“ vor „-“ ist ebenfalls in Ordnung (merge=union, Q7b)', listeRot('a/x.ts\na/x-y.ts\n').length === 0)
 pruefe('Liste: Kommentar- und Leerzeilen zählen nicht', listeRot('# z\n\na/b.ts\n# a\na/c.ts\n').length === 0)
 pruefe('Liste: Dublette → rot, Meldung nennt Eintrag', listeRot('a/b.ts\na/b.ts\n').join().includes('a/b.ts steht mehrfach'))
-pruefe('Liste: Dublette und Unordnung ergeben zwei Meldungen', listeRot('b.ts\na.ts\na.ts\n').length === 2)
+pruefe('Liste: Dublette bei anderer Reihenfolge ergibt genau eine Meldung', listeRot('b.ts\na.ts\na.ts\n').length === 1)
 pruefe('Liste: fehlende Datei (null) ist kein Fehler', listenRot(() => null).length === 0)
-pruefe('Liste: zweite Liste wird auch geprüft', listenRot((n) => (n === 'zwei.txt' ? 'b\na\n' : 'a\nb\n'), ['eins.txt', 'zwei.txt']).join().includes('zwei.txt'))
+pruefe('Liste: zweite Liste wird auch geprüft', listenRot((n) => (n === 'zwei.txt' ? 'a\nb\na\n' : 'a\nb\n'), ['eins.txt', 'zwei.txt']).join().includes('zwei.txt'))
 pruefe('Liste: echte Listen im Repo sind in Ordnung', listenRot((n) => readFileSync(new URL(`../${n}`, import.meta.url), 'utf8')).length === 0)
 const funde = 'tools/a.test.mjs:3\ntools/b.test.mjs:7\ntools/b.test.mjs.bak:2\n'
 pruefe('Uhr: nur Fundstellen der Diff-Dateien, ganze Pfade', fundeImDiff(funde, ['tools/b.test.mjs']).join() === 'tools/b.test.mjs:7')

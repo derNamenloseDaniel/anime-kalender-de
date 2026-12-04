@@ -169,3 +169,9 @@ export function ausgabenart(text: string): 'OVA' | 'SPECIAL' | null {
  */
 export const istDisneyStaffelNein = (p: { plattform: string; befund: string; staffel: number | null; titel_id?: number | null }): boolean =>
   p.plattform === 'disneyplus' && p.befund === 'weg' && typeof p.staffel === 'number' && p.titel_id != null
+
+/** Der Gruppenschlüssel einer Meldung in `fetch-pruefungen.ts`: Anbieter, Adresse, Seitenkennung; bei Netflix und beim Disney+-Staffel-Nein zusätzlich die Staffel. */
+export function gruppenSchluessel(p: { plattform: string; url: string; seiten_kennung?: string | null; befund: string; staffel: number | null; titel_id?: number | null }): string {
+  const staffelTeil = (p.plattform === 'netflix' && typeof p.staffel === 'number') || istDisneyStaffelNein(p) ? `\u0000S${p.staffel}` : ''
+  return `${p.plattform}\u0000${p.url}\u0000${p.seiten_kennung ?? ''}${staffelTeil}`
+}

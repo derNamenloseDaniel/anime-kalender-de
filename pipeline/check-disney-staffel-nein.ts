@@ -4,7 +4,7 @@
  * trägt das Nein genau eine Kennung, und `wegGiltGanzerAdresse` lässt es für diesen einen Titel gelten. Läuft in `check:logic`.
  */
 import { wegGiltGanzerAdresse } from './lib/weg-entwerten.ts'
-import { istDisneyStaffelNein } from './lib/pruefungen-hilfen.ts'
+import { gruppenSchluessel, istDisneyStaffelNein } from './lib/pruefungen-hilfen.ts'
 
 let fehler = 0
 let faelle = 0
@@ -22,6 +22,14 @@ pruefe('ganzer Titel („nichts da?“, ohne Staffel): bleibt bei den übrigen',
 pruefe('Nein ohne Kennung: bleibt bei den übrigen', istDisneyStaffelNein({ ...nein, titel_id: null }), false)
 pruefe('Folgenmeldung (dub): keine eigene Gruppe', istDisneyStaffelNein({ ...nein, befund: 'dub', titel_id: 101 }), false)
 pruefe('Netflix: eigener Weg (Gruppe je Staffel besteht ohnehin)', istDisneyStaffelNein({ ...nein, plattform: 'netflix' }), false)
+
+/* Die Verdrahtung (`gruppenSchluessel`, von `fetch-pruefungen.ts` aufgerufen): ohne `istDisneyStaffelNein` im Schlüssel wären die ersten beiden Fälle gleich. */
+const adresse = 'https://www.disneyplus.com/browse/entity-x'
+const url = { url: adresse }
+const folge = { ...url, plattform: 'disneyplus', befund: 'dub', staffel: 1, titel_id: 101 }
+pruefe('Gruppe: Nein zu Staffel 2 liegt nicht bei den Folgen der Staffel 1', gruppenSchluessel({ ...url, ...nein }) !== gruppenSchluessel(folge), true)
+pruefe('Gruppe: Nein ohne Staffel (ganzer Titel) bleibt bei den Folgen', gruppenSchluessel({ ...url, ...nein, staffel: null, titel_id: null }) === gruppenSchluessel({ ...folge, staffel: null }), true)
+pruefe('Gruppe: Folgen verschiedener Staffeln derselben Adresse bleiben beisammen', gruppenSchluessel({ ...folge, staffel: 2 }) === gruppenSchluessel(folge), true)
 
 /* Die Wirkung: In der eigenen Gruppe (eine Kennung) gilt das Nein, in der gemischten (zwei Kennungen, Staffel 1 gemeldet) nicht. */
 const m = (befund: string, staffel: number) => ({ befund, staffel })

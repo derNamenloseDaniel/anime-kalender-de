@@ -5,7 +5,7 @@
  *
  * Still, solange alles stimmt. Prüft nur, was sich ohne Urteil messen lässt:
  *  1. stand.md ist deutlich älter als die jüngste Arbeit in agenten/ und berichte/. (index.html nicht:
- *     sie ändert sich nur bei Mockup-Ereignissen, die 3. und die OFFEN-Prüfung unten decken.)
+ *     sie ändert sich nur bei Mockup-Ereignissen, die 3. deckt.)
  *  2. stand.md: Zeitstempel „Aktualisiert“ älter als 60 Minuten; „wartet auf <Datum>“ liegt in der Vergangenheit;
  *     der Abschnitt „Daniel-Todo“ nennt Entschiedenes oder Erledigtes.
  *  3. mockups/: eine Mockup-Datei im Ordner, die index.html nicht kennt (landet bei Daniel nie).
@@ -161,12 +161,9 @@ export function sammleFunde() {
   const daniel_todo = /## Daniel-Todo([\s\S]*?)(?=\n## |$)/.exec(stand)
   if (daniel_todo && /entschieden|erledigt|gemergt|gebaut/i.test(daniel_todo[1])) funde.push('stand.md, „Daniel-Todo“ nennt Entschiedenes/Erledigtes — streichen, Ergebnis gehört in „In Arbeit“ oder die Release-Notes-Abschnitte')
 
-  const index = lies(dateien['mockups/index.html'])
-  const offeneMockups = /var OFFEN = \[(?!\s*\])([\s\S]*?)\n  \]/.exec(index)
-  // Seit 10.10.2026 ohne Nummern (`- 🟠 …`); alte Nummernzeilen zählen weiter.
-  const vonDirLeer = daniel_todo && !/^\s*(?:\d+\.|-) /m.test(daniel_todo[1])
-  if (offeneMockups && offeneMockups[1].trim() && vonDirLeer) funde.push('mockups/index.html hat Einträge unter OFFEN, aber „Daniel-Todo“ in stand.md ist leer — jede offene Wahl braucht eine Zeile mit Link')
-  // Keine Prüfung „nicht im Navigator“ mehr: der Navigator liest seit PR 1605 (19.10.2026) aus dem Board, nicht aus index.html.
+  // Keine Prüfung „nicht im Navigator“ und keine OFFEN-Prüfung mehr: der Navigator liest seit PR 1605
+  // (19.10.2026) aus dem Board. `var OFFEN` in index.html ist nur der eingefrorene Rückfall vom 11.10.2026
+  // und meldete deshalb bei jedem Prompt fünf längst entschiedene Einträge (04.12.2026).
 
   return funde
 }

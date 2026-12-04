@@ -10,10 +10,25 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
+  "auto-10012621-tv-super-rtl": {
+   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-03-04"
+  },
+  "auto-10012621-tv-toggo-plus": {
+   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-03-04"
+  },
   "auto-11499-primevideo": {
    "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "auto-118399-tv-prosieben-maxx": {
+   "grund": "TV-Folgenzahl aus den im TV-Programm gesichteten Sendungen (episodeCountNurGesichtet, Folgenzahl angenommen, jede Folge per observed belegt); der Titeleintrag zählt weniger Folgen als gesendet werden, das Werk hat mehrere Staffeln",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-03-04"
   },
   "auto-16592-primevideo": {
    "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
@@ -97,6 +112,11 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
+  "129610": {
+   "grund": "Deutsche Fassung der Folgen 53–78 per Handbeleg belegt (data/synchro-von-hand.yaml: Wikipedia, aniSearch 1013, 26.11.2026); die Regel liest Handbelege nicht; dubConfidence low, gekennzeichnet",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-03-04"
+  },
   "145850": {
    "grund": "dubConfidence low, gekennzeichnet; deutsche Fassung bei aniSearch nur geplant oder ohne Eintrag",
    "geprueft": "2026-12-03",
@@ -111,6 +131,11 @@
    "grund": "dubConfidence low, gekennzeichnet; deutsche Fassung bei aniSearch nur geplant oder ohne Eintrag",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "195153": {
+   "grund": "KSM hat die deutsche Synchro angekündigt (synchroAnkuendigung, Anime2You, Zeitraum 2027), aniSearch führt Deutsch nur als geplant; dubConfidence low, gekennzeichnet",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-03-04"
   },
   "195384": {
    "grund": "dubConfidence low, gekennzeichnet; deutsche Fassung bei aniSearch nur geplant oder ohne Eintrag",
@@ -260,11 +285,26 @@
    "ablauf": "2027-03-03"
   }
  },
- "DD-19": {
-  "auto-103631-primevideo": {
-   "grund": "Offen, nicht gewollt: Termin 15.10.2026 bei Prime ohne Weg (Trinity Seven Heavens Library); ein Weg entsteht nur aus einer Messung",
-   "geprueft": "2026-12-03",
-   "ablauf": "2026-12-17"
+ "DD-10": {
+  "auto-186541-primevideo": {
+   "grund": "Sendeplan aus belegter Quelle (Anime2You, Start 04.10.; Folgenzahl 13 ist als geschätzt gekennzeichnet); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-01-03"
+  },
+  "steel-ball-run-2nd-3rd-stage": {
+   "grund": "Sendeplan aus belegter Quelle (Anime2You-Sammelartikel nennt Start 25.09. und Staffelfinale 04.12.); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2026-12-11"
+  },
+  "tank-chair-primevideo": {
+   "grund": "Sendeplan aus belegter Quelle (Anime2You, „jeden Sonntag eine neue Episode\"; Folge 3 am 18.10. gesichtet (timeSighting)); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2026-12-27"
+  },
+  "tokyo-revengers-s3-disneyplus": {
+   "grund": "Sendeplan aus belegter Quelle (offizielle Serienseite und Disney+-Pressemeldung, 13 Folgen freitags); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-01-01"
   }
  }
 }

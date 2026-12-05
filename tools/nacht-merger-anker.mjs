@@ -61,11 +61,15 @@ function lieser(gh, repo, { basis, kopf, pfade }, speicher) {
   return { lies, listen: () => [...blob.keys()] }
 }
 
-/** Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung); `null`, wenn der Vergleich abgeschnitten sein kann. */
+/**
+ * `{ dateien, mergeBasis }`: Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung), und der gemeinsame Vorfahr
+ * (`undefined`, wenn die Antwort ihn nicht nennt); `null`, wenn der Vergleich abgeschnitten sein kann.
+ */
 function basisDateien(gh, repo, kopf, basis) {
-  const dateien = JSON.parse(gh(['api', `repos/${repo}/compare/${kopf}...${basis}`])).files ?? []
+  const vergleich = JSON.parse(gh(['api', `repos/${repo}/compare/${kopf}...${basis}`]))
+  const dateien = vergleich.files ?? []
   if (dateien.length >= VERGLEICH_GRENZE) return null
-  return new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean)))
+  return { dateien: new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean))), mergeBasis: vergleich.merge_base_commit?.sha }
 }
 
 /** Gemeinsame Dateien von Basis und PR, die für die Anker zählen: eine Mutationsliste oder ein Pfad, den eine Liste der Basis nennt. */
@@ -78,7 +82,7 @@ function ueberlagert(gh, repo, pr, basis, speicher) {
   const aus = basisDateien(gh, repo, pr.kopf, basis)
   if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [] }
   const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
-  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.has(p)), stand)
+  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
   if (relevant.length > 0) return { unklar: `Basis und PR ändern beide ${relevant.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
   return { unklar: null, fehler: ankerRot(pr.pfade, stand.lies, stand.listen) }
 }

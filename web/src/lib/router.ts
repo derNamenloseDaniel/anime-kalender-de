@@ -385,6 +385,11 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
     hist.pushState({ panel: true }, '', zielPfad(undefined, base) + ort.search + hash)
     return setRoute(merged)
   }
+  /*
+    Ein Chip im offenen Filterfenster (sein Eintrag trägt `state.filter`, `use-verlauf-eintrag.ts`) ersetzt die Adresse: Sonst
+    wäre jeder Klick ein eigener Eintrag und drei Klicks verlangten dreimal Zurück. Öffnen/Schließen und Seitenwechsel bleiben Einträge.
+  */
+  if (hist.state?.filter && Object.keys(next).every((k) => k === 'filters')) return ersetzeAdresse(merged, umg, setRoute)
   /* Der Pfad `/t/<ak>/` des offenen Titels schreibt das Panel selbst; hier nur das Zurücksetzen beim Schließen. */
   if (!merged.title) syncSharePath(undefined, umg)
   if (hash !== ort.hash) ort.hash = hash

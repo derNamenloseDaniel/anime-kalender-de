@@ -8,7 +8,8 @@ import { readJson } from './util.ts'
 
 export interface Bestand {
   /** Was der Kalender zu diesem Titel und Anbieter schon führt. */
-  status: 'neu' | 'bekannt' | 'abweichend' | 'ohne-zuordnung'
+  /** `nicht-abgeglichen`: Disc- und TV-Aussagen (noch) ohne Vergleich mit dem Bestand — kein „neu“, das wäre behauptet. */
+  status: 'neu' | 'bekannt' | 'abweichend' | 'ohne-zuordnung' | 'nicht-abgeglichen'
   release?: { slug: string; firstEpisodeDate?: string }
   ankuendigung?: { omuAb: string; synchro: string }
   hatSynchroBelege?: boolean
@@ -61,6 +62,7 @@ export function katalogLaden(): { katalog: Katalog; titel: Map<number, AusgabeTi
  */
 export function bestandZu(a: Aussage, z: Zuordnung | undefined, titel: Map<number, AusgabeTitel>, releases: { slug: string; titleId: number; platform: string; schedule?: { firstEpisodeDate?: string } }[]): Bestand {
   if (!z) return { status: 'ohne-zuordnung' }
+  if (a.art === 'disc' || a.art === 'disc-verschoben' || a.art === 'tv') return { status: 'nicht-abgeglichen' }
   const t = titel.get(z.anilistId)
   const passend = releases.filter((r) => r.titleId === z.anilistId && a.plattformen.includes(r.platform))
   const gleich = passend.find((r) => !a.datum || r.schedule?.firstEpisodeDate === a.datum)

@@ -51,6 +51,7 @@
     "check:folgen": "tsx pipeline/check-folgen-zuordnung.ts",
     "check:disc-uebersicht": "tsx pipeline/check-disc-uebersicht.ts",
     "check:sammelartikel": "tsx pipeline/check-sammelartikel.ts",
+    "check:sammelartikel-tabellen": "tsx pipeline/check-sammelartikel-tabellen.ts",
     "check:logic": "node tools/check-logic-alle.mjs",
     "check:logic-1": "node tools/check-logic-alle.mjs --teil 1/2",
     "check:logic-2": "node tools/check-logic-alle.mjs --teil 2/2",

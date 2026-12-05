@@ -17,8 +17,21 @@ export type AussageArt =
   | 'omu-start'
   /** Nur die Zusage einer Synchro, ohne Termin (Crunchyrolls Synchro-Artikel, „Hinweis: Synchronisation angekündigt"). */
   | 'synchro-angekuendigt'
+  /** Disc-Tabelle („Titel Termin Format"): Erscheinungstermin einer DVD/Blu-ray. Sagt nichts über die Sprache. */
+  | 'disc'
+  /** Verschiebungsliste („Titel Alt Neu"): `datum` ist der neue, `altDatum` der alte Termin. */
+  | 'disc-verschoben'
+  /** TV-Guide-Zeile („Sender · Folge 7-8 · Montag um 20:55 Uhr") oder `Sendezeit:` eines Blocks. */
+  | 'tv'
 
-export type Leser = 'anime2you-sammel' | 'crunchyroll-lineup' | 'crunchyroll-synchros'
+export type Leser = 'anime2you-sammel' | 'anime2you-tabelle' | 'crunchyroll-lineup' | 'crunchyroll-synchros'
+
+/** Gezählte Auslassungen eines Lesers: Grund → Anzahl. Nichts, was der Leser nicht übernimmt, verschwindet unbenannt. */
+export type Verwerfungen = Record<string, number>
+
+export function zaehle(z: Verwerfungen | undefined, grund: string): void {
+  if (z) z[grund] = (z[grund] ?? 0) + 1
+}
 
 export interface Aussage {
   quelle: { url: string; veroeffentlicht: string; aktualisiert?: string; leser: Leser }
@@ -33,12 +46,26 @@ export interface Aussage {
   kanal?: string
   /** ISO-Tag; „JJJJ-MM", wo der Artikel nur den Monat nennt (ankert dann keinen Japan-Start). */
   datum?: string
-  /** Woher der Tag stammt: ausdrücklich genannt, OmU-Start, oder „ab sofort" = Tag der Meldung. */
-  datumBedeutung?: 'genannt' | 'omu-start' | 'tag-der-meldung'
+  /** Woher der Tag stammt: ausdrücklich genannt, OmU-Start, „ab sofort" = Tag der Meldung, oder aus Kalenderwoche und Wochentag abgeleitet (TV-Guide). */
+  datumBedeutung?: 'genannt' | 'omu-start' | 'tag-der-meldung' | 'abgeleitet-kw'
   deutsch: Deutsch
   woechentlich?: boolean
-  /** „HH:MM", nur wenn der Artikel sie nennt — nie geraten. */
+  /** „HH:MM", nur wenn der Artikel sie nennt — nie geraten. Bei zwei Zeiten (OmU und Dub) die der deutschen Fassung. */
   zeit?: string
+  /** „HH:MM" der Untertitelfassung, wenn der Artikel OmU und Dub getrennt nennt („16:00 Uhr (OmU) und 17:00 Uhr (Dub)"). */
+  zeitOmu?: string
+  /** „Verfügbar bis:" — letzter Tag im Katalog. */
+  bis?: string
+  /** Vorheriger Termin einer Verschiebung (`disc-verschoben`). */
+  altDatum?: string
+  /** Disc: Verlag (Kopf der Tabelle) und Format („Blu-ray", „DVD"). */
+  verlag?: string
+  format?: string
+  /** TV: Sender und die Folgenangabe der Zeile, wörtlich („Folge 7-8", „Letzte Folge (1122)"). */
+  sender?: string
+  folge?: string
+  /** Anbieter, den der Artikel nennt und der keine `PlatformId` hat („JustWatch TV") — wörtlich, damit er nicht still fehlt. */
+  anbieterText?: string
   /** Alle Folgen an einem Tag („12 (komplett)"); eine Spanne („93 bis 206") steht in `zusatz`. */
   folgen?: number
   /** Handlungstext des Artikels, falls vorhanden (Crunchyroll: offizieller Text). */
@@ -100,6 +127,7 @@ const ANBIETER: Record<string, { platform: string; kanal?: string }> = {
   'rtl+': { platform: 'rtlplus' },
   wow: { platform: 'wow' },
   youtube: { platform: 'youtube' },
+  'pluto tv': { platform: 'plutotv' },
 }
 
 export function anbieterAus(name: string): { platform: string; kanal?: string } | undefined {
@@ -113,13 +141,26 @@ export function zeitAus(text: string): string | undefined {
 }
 
 /**
+ * Zeiten eines Textes: „16:00 Uhr (OmU) und 17:00 Uhr (Dub)" → Dub in `zeit`, OmU in `zeitOmu`; eine einzelne Zeit mit
+ * „(OmU)" gehört nur der Untertitelfassung, nie der deutschen. Ohne Fassungsvermerk gilt die erste Zeit wie bei `zeitAus`.
+ */
+export function zeitenAus(text: string): { zeit?: string; zeitOmu?: string } {
+  const norm = (m: RegExpExecArray) => `${m[1]!.padStart(2, '0')}:${m[2]}`
+  const omu = /\b(\d{1,2}):(\d{2})\s*Uhr\s*\((?:OmU|Sub)\)/i.exec(text)
+  const dub = /\b(\d{1,2}):(\d{2})\s*Uhr\s*\((?:Dub|Synchro)\w*\)/i.exec(text)
+  if (omu || dub) return { ...(dub ? { zeit: norm(dub) } : {}), ...(omu ? { zeitOmu: norm(omu) } : {}) }
+  const z = zeitAus(text)
+  return z ? { zeit: z } : {}
+}
+
+/**
  * Konfidenz = das schwächste Glied: Sprache, Tag, Anbieter. Jede Stufe steht hier mit Zahl, damit die
  * Schwelle im Bau (`docs/wissen/sammelartikel-poc.md`, Empfehlung) nachvollziehbar bleibt.
  */
 export function konfidenz(a: Pick<Aussage, 'deutsch' | 'datum' | 'datumBedeutung' | 'plattformen' | 'art'>, gruende: string[]): number {
   const sprache = a.deutsch === 'unklar' ? 0.5 : a.deutsch === 'angekuendigt' ? 0.9 : 0.95
   const tag =
-    a.art === 'synchro-angekuendigt' ? 1 : !a.datum ? 0.6 : a.datumBedeutung === 'tag-der-meldung' ? 0.8 : a.datum.length === 7 ? 0.7 : 0.95
+    a.art === 'synchro-angekuendigt' ? 1 : !a.datum ? 0.6 : a.datumBedeutung === 'tag-der-meldung' || a.datumBedeutung === 'abgeleitet-kw' ? 0.8 : a.datum.length === 7 ? 0.7 : 0.95
   const anbieter = a.plattformen.length ? 1 : 0.6
   if (a.deutsch === 'unklar') gruende.push('Sprache nicht genannt')
   if (a.art !== 'synchro-angekuendigt' && !a.datum) gruende.push('kein Tag genannt')

@@ -6,7 +6,9 @@
  * Pausen und die Schutzregel „nie in Handdaten schreiben". Nichts davon erreicht `data/curated/` oder die Seite.
  */
 import { createHash } from 'node:crypto'
+import { aussagenAusAnime2You } from './aussagen-anime2you.ts'
 import type { Ergebnis } from './aussagen-abgleich.ts'
+import { zaehle, type Aussage, type Verwerfungen } from './aussagen.ts'
 
 /** Die einzigen Dateien, die der Lauf schreibt. Alles andere verweigert `schreibeNurVorschlag`. */
 export const VORSCHLAG_DATEI = 'data/proposals/aussagen.json'
@@ -157,3 +159,35 @@ export function wachezeile(liste: Vorschlag[], heute: string, tage = 7): { neu: 
 
 /** Abgangsmeldungen („verlassen bald den Katalog", „entfernt …"): „Verfügbar bis" ist kein Start, der Leser kennt es nicht. */
 export const ABGANG = /\b(?:verlassen|verlässt|entfernt|entfernen|abgänge?|verschwinden|verschwindet|läuft aus)\b/i
+
+/** Auslassungen des laufenden Prozesses (Grund → Anzahl): Jeder Aufruf von `aussagenAusArtikel` ohne eigenen Zähler zählt hier hinein. */
+export const verwerfungenDesLaufs: Verwerfungen = {}
+
+/** Inhalt der Vorschlagsdatei: Kopf, die Auslassungen des Laufs (`verworfen`) und die Aussagen. */
+export function vorschlagsdatei(
+  kopf: { format: number; stand: string; hinweis: string },
+  aussagen: Vorschlag[],
+  verworfen: Verwerfungen = verwerfungenDesLaufs,
+): { format: number; stand: string; hinweis: string; verworfen: Verwerfungen; aussagen: Vorschlag[] } {
+  return { ...kopf, verworfen, aussagen }
+}
+
+/** Protokollzeile zu den Auslassungen. */
+export function verworfenZeile(verworfen: Verwerfungen = verwerfungenDesLaufs): string {
+  return `Nicht übernommen (Grund → Anzahl): ${Object.keys(verworfen).length ? JSON.stringify(verworfen) : 'nichts'}`
+}
+
+/** Ein Artikel → Aussagen. Nur Artikel in der Form eines Sammelartikels (mindestens zwei Aussagen) zählen; Abgangsmeldungen nie. */
+export function aussagenAusArtikel(
+  zeilenText: string,
+  kopf: { url: string; veroeffentlicht: string; aktualisiert?: string; ueberschrift: string },
+  zaehler: Verwerfungen = verwerfungenDesLaufs,
+): Aussage[] {
+  if (ABGANG.test(kopf.ueberschrift)) {
+    zaehle(zaehler, 'artikel-abgang-uebersprungen')
+    return []
+  }
+  const aussagen = aussagenAusAnime2You(zeilenText.split('\n').map((z) => z.trim()).filter(Boolean), kopf, zaehler)
+  if (aussagen.length === 1) zaehle(zaehler, 'artikel-mit-einer-aussage-verworfen')
+  return aussagen.length >= 2 ? aussagen : []
+}

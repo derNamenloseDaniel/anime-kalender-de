@@ -33,9 +33,21 @@ const SOLL_SCHRITTE = [
   { name: 'Arbeitslisten und Prüfstand neu erzeugen', run: 'npm run data:arbeitslisten' },
   // Gemessenes Ja ⇒ mindestens ein Weg, am frisch gebauten Datensatz (18.10.2026: Hazbin Hotel und fünf weitere Cartoons).
   { name: 'Gemessenes Ja hat einen Weg', run: 'npx tsx pipeline/check-ja-hat-weg-bestand.ts' },
+  // Datenbilanz (05.12.2026): Wirkung des PR auf den gebauten Datensatz je Kennung, rot bei unerklärtem Rest (tools/pr-datenbilanz.mjs). Vor den
+  // Bestandsprüfungen, weil deren Quarantäne-Bau `public/data` überschreibt; Token nur an diesem Schritt (ein PR-Kommentar).
+  {
+    name: 'Datenbilanz gegen die Basis',
+    id: 'bilanz',
+    env: { GH_TOKEN: '${{ github.token }}' },
+    run: 'node tools/pr-datenbilanz.mjs --basis-ref HEAD^1 --ereignis "$GITHUB_EVENT_PATH" --summary --kommentar --basis-bau',
+  },
   // Direkt nach dem Bau und als letzter Schritt: `check:bestand` liest die Bauausgabe (16.10.2026, vorher erst im Bestandsbau nach dem Merge).
-  // Jede Prüfung läuft; rot nur, was auf der Basis grün ist (17.10.2026, tools/pr-bestand-vergleich.mjs).
-  { name: 'Bestandsprüfungen auf der Bauausgabe', run: 'node tools/pr-bestand-vergleich.mjs HEAD^1' },
+  // Jede Prüfung läuft; rot nur, was auf der Basis grün ist (17.10.2026, tools/pr-bestand-vergleich.mjs). Läuft auch nach rotem Bilanzschritt.
+  {
+    if: "${{ !cancelled() && steps.bilanz.conclusion == 'failure' || success() }}",
+    name: 'Bestandsprüfungen auf der Bauausgabe',
+    run: 'node tools/pr-bestand-vergleich.mjs HEAD^1',
+  },
 ]
 
 export const SOLL_DATENBAU = {
@@ -44,6 +56,7 @@ export const SOLL_DATENBAU = {
   if: IF_VOLLE_KETTE,
   'runs-on': 'ubuntu-latest',
   'timeout-minutes': 20,
+  permissions: { contents: 'read', 'pull-requests': 'write' },
   steps: SOLL_SCHRITTE,
 }
 

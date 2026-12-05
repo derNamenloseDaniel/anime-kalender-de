@@ -14,7 +14,15 @@ assert.equal(DATENBAU_NAME, 'PR-Datenbau')
 assert.equal(SOLL_DATENBAU['timeout-minutes'], 20)
 assert.equal(SOLL_DATENBAU['runs-on'], 'ubuntu-latest')
 assert.deepEqual(SOLL_DATENBAU.needs, ['scope'])
-assert.equal(SOLL_DATENBAU.steps.length, 9)
+assert.equal(SOLL_DATENBAU.steps.length, 10)
+assert.deepEqual(SOLL_DATENBAU.permissions, { contents: 'read', 'pull-requests': 'write' }, 'Schreibrecht nur für den Bilanz-Kommentar')
+assert.equal(SOLL_DATENBAU.steps[8].id, 'bilanz')
+assert.ok(SOLL_DATENBAU.steps[8].run.startsWith('node tools/pr-datenbilanz.mjs --basis-ref HEAD^1'), 'Bilanz gegen HEAD^1')
+assert.ok(SOLL_DATENBAU.steps[8].run.includes('--basis-bau'), 'Gegenprobe mit gebauter Basis bei einem Rest')
+assert.ok(SOLL_DATENBAU.steps[8].run.includes('--kommentar'), 'ein PR-Kommentar')
+assert.equal(SOLL_DATENBAU.steps[8].env.GH_TOKEN, '${{ github.token }}', 'Token nur an diesem Schritt')
+assert.ok(SOLL_DATENBAU.steps.slice(0, 8).every((s) => !s.env), 'kein Token an Bau und Cache')
+assert.ok(SOLL_DATENBAU.steps.at(-1).if.includes("steps.bilanz.conclusion == 'failure'"), 'Bestandsprüfungen laufen auch nach rotem Bilanzschritt')
 assert.ok(SOLL_DATENBAU.steps.some((s) => s.run === 'npm run data:build'), 'Bau ohne Commit')
 assert.equal(SOLL_DATENBAU.steps[2].with.key, 'anilist-cache-${{ github.run_id }}')
 assert.equal(SOLL_DATENBAU.steps[2].with['restore-keys'], 'anilist-cache-')
@@ -41,7 +49,14 @@ const abweichungen = {
   'Cache-Schlüssel': (j) => { j.steps[2].with.key = 'anderer-schluessel' },
   'Abbruch bei Cache-Miss entfernt': (j) => { j.steps.splice(3, 1) },
   'Bau-Befehl': (j) => { j.steps[5].run = 'npm run data:build -- --commit' },
-  'Bestandsprüfung gegen main statt HEAD^1': (j) => { j.steps[8].run = 'node tools/pr-bestand-vergleich.mjs origin/main' },
+  'Bestandsprüfung gegen main statt HEAD^1': (j) => { j.steps[9].run = 'node tools/pr-bestand-vergleich.mjs origin/main' },
+  'Bilanzschritt entfernt': (j) => { j.steps.splice(8, 1) },
+  'Bilanz ohne Gegenprobe': (j) => { j.steps[8].run = j.steps[8].run.replace(' --basis-bau', '') },
+  'Bilanz gegen main': (j) => { j.steps[8].run = j.steps[8].run.replace('HEAD^1', 'origin/main') },
+  'Bilanz darf rot nicht verschlucken': (j) => { j.steps[8]['continue-on-error'] = true },
+  'Bestandsprüfung nach rotem Bilanzschritt übersprungen': (j) => { delete j.steps[9].if },
+  'Schreibrecht entfernt': (j) => { j.permissions = { contents: 'read' } },
+  'Schreibrecht auf den Inhalt': (j) => { j.permissions.contents = 'write' },
   'Schritt angehängt': (j) => { j.steps.push({ name: 'Extra', run: 'echo hi' }) },
   'Checkout-Tiefe': (j) => { j.steps[0].with['fetch-depth'] = 1 },
 }

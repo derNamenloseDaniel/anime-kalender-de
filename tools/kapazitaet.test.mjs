@@ -252,7 +252,7 @@ assert.ok(!erkl.zeilen.some((z) => z.includes('Cron-CPU-Median') && z.includes('
 assert.ok(erkl.zeilen.some((z) => z.startsWith('::error::Kapazität: 2 Aufrufe wegen CPU-Zeit abgebrochen')))
 const abgel = sammle()
 await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api().holen, ausgabe: abgel.ausgabe, erklaerte: [{ ...erklaertEintrag, ablauf: '2026-10-22' }] })
-assert.ok(abgel.zeilen.some((z) => z.startsWith('⚠ WARNUNG Kapazität: Cron-CPU-Median')),'abgelaufener Eintrag: Warnung kommt zurück')
+assert.ok(abgel.zeilen.some((z) => z.startsWith('⚠ WARNUNG Kapazität: Cron-CPU-Median')), 'abgelaufener Eintrag: Warnung kommt zurück')
 assert.ok(!abgel.zeilen.some((z) => z.startsWith('ℹ ')))
 /* ---- Stundenabfrage scheitert: nur Warnung, Exit-Code wie ohne sie ---- */
 const sf = sammle()

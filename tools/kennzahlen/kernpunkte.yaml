@@ -232,3 +232,37 @@
     - 'Notbetrieb-Simulation committete im VM-Git: Die Probe vergiftete Folgeläufe (voices-Dateien ohne Kennung brachen vite build); seitdem im fr…'
     - 'Disc-Bonus erbte die Tonspur nicht: Fix 5388 reichte nicht, Nachprüfung 5399 war nötig.'
     - 'Rote Läufe: Kennzahl 41; gh run list --status failure --created 2026-11-29 (UTC-Datum) liefert 42 in den Top-8-Gruppen: Mutationsprobe 18,…'
+'2026-11-30':
+  geschafft:
+    - 'Synchro, Sprache und Disc: aniSearch-Sprachblöcke im neuen langCode-Markup werden gelesen, 79 deutsche Titel sind zurück (5511); aniSearch-…'
+    - 'Zuordnung und Wege: JustWatch: Handzuordnung von Seite zu Titel (4 Titel) samt Wächter gegen falsches „anderes Werk“ (5506), 18 gleichnamig…'
+    - 'Termine: TV-Sendung mit Vorspann geht an das genannte Geschwister (5415), aniSearch-Ersatz mit belegtem Zählversatz, maskierter Sendungsbes…'
+    - 'Oberfläche und Texte: Slogan „Alle Anbieter. Auf Deutsch.“ unter dem Schriftzug, in Suche und Link-Vorschau (5526); Farbklassen StaticViews…'
+    - 'Spam-Vorsorge nach der Kontosperre: Versionszähler der Erweiterung höchstens ein Commit je Tag (5525); Notbremse bei markiertem Konto, PR-T…'
+    - 'Notbetrieb: Umzug auf den Server homestream (laut Auftrag; kein PR dazu in der Liste).'
+    - 'Umbau (Vorrat „zerlegen“): rund 40 Zerlegungen in Erweiterung, Worker und Web (u. a. 5421–5473, NewsletterView 5445, Worker-Route 5451), al…'
+    - 'Lehren und Kennzahlen: 5514.'
+  probleme:
+    - 'Zähler skaliert mit Merges (Lehre, 5525): 35 Zähler-Commits an einem Tag durch Umbau-PRs; jeder Workflow, der auf main committet, bekommt j…'
+    - 'Abnahme-Lauf fehlt im Rollup (Lehre, 5525): Ein Warter, der in statusCheckRollup nach „Abnahme“ suchte, meldete 5525 nie, obwohl die Freiga…'
+    - 'Prime-Handbeleg bei Kanal-Termin (Snowball Earth): Ein Handbeleg allein macht aus der Kanal-Pille keinen Direktlink; es braucht einen Weg m…'
+    - 'Film-Disc in der Stream-Reihe (Suzume, 5524): artDerMeldung prüfte das Werkformat vor „disc“; die Plattform entscheidet, Wächter discTermin…'
+    - 'Slogan-Wächter (5526): Wächter prüfte zuerst nur Dateiinhalte; der Prüfer verlangte je Stelle einen eigenen roten Fall.'
+    - 'Doppelarbeit an einer Mängelzeile (196144, 5000002): Prime-Wege per Edge gesucht, obwohl 5521 sie um 19:51 schon gemergt hatte; die Zählung…'
+    - 'Rote Läufe: Kennzahl 57; gh run list --status failure --created 2026-11-30 (UTC-Datum) liefert in den Top-12-Gruppen 56: PR-Prüfkette 18, N…'
+'2026-12-01':
+  geschafft:
+    - 'Panel und Anzeige: Joyn-Pille warnt, welche Folgen bald herausfallen (5637, Zug); geschätzter Starttag trägt ≈ in Panel und Kachelfahne (56…'
+    - 'Zuordnung und Wege: Amazon MX Player nie als eigener Weg neben Prime Video (5639, Zug); Erstveröffentlichung, wenn der deutsche Verlag der…'
+    - 'Daten: TMDB-Kennung für Sonic X und Cat''s Eye Staffel 2 (5575); Call of the Night Staffel 2 bei Prime zählt 12 statt 13 Folgen (5543); Lauf…'
+    - 'Texte: Patch Notes 01.12. (5546).'
+    - 'Sammelzug scharf: PRs auf zug, Abfahrt alle 2 h, Ausnahme-Tor (5628); Fahrt (5645).'
+    - 'Pipeline: cartoon-reihen meldet 0 Treffer ohne Fälliges als „nichts zu tun“ (5540).'
+    - 'Umbau (Vorrat): Farbklassen auf ak--Tokens in rund 35 Web-Dateien (u. a. 5553–5611), Zerlegungen in Erweiterung und Tests (u. a. 5549, 5552…'
+    - 'Doku und Lehren: Kontosperre-Ursache und Observability-Preise (5647, Zug); Lehren und Tageskennzahlen (5641, Zug); Mängelgruppierung bild-f…'
+  probleme:
+    - 'Tests am eingecheckten Schalter (5628, Lehren 01.12.): Beim Umlegen von tools/zug-aktiv.json auf „an“ kippten drei Tests, die den Standardw…'
+    - 'Verdeckte rote Tests und Importzyklus (5628): Ein neuer Import schloss einen Zyklus zu nacht-merger.mjs; weil tests-alle beim ersten Rot ab…'
+    - 'Routine ohne Zeitzone: Patch-Notes-Routine ohne CRON_TZ, die App warnte; Regel: jede Cloud-Routine trägt CRON_TZ=.'
+    - 'Rote Läufe: Kennzahl 28 (Berlin-Tag); gh run list --status failure --created 2026-12-01 (UTC-Datum) liefert 31: Mutationsprobe 21, PR-Prüfk…'
+    - 'Prüfkette deutlich langsamer: Median Kette 21,67 min gegen 5,25 min am Vortag, über dem Ziel von 10 min; Ursache nicht belegt (zeitlich zus…'

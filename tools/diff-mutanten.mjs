@@ -169,7 +169,7 @@ export function sondenFuer(fahrbar, lies) {
     // Anker = erste 20 Zeichen, nr 1: das erste Vorkommen liegt bei Index 0, also steht der throw vor allem anderen.
     const suche = lies(datei).slice(0, 20)
     const ersetze = `throw new Error('diff-mutanten-sonde')\n${suche}`
-    sonden.push({ name: `${datei} ${SONDE}`, aenderungen: [{ datei, suche, ersetze, nr: 1 }], tests: m.tests })
+    sonden.push({ name: `${datei} ${SONDE}`, aenderungen: [{ datei, suche, ersetze, zeile: 1, nr: 1 }], tests: m.tests })
   }
   return sonden
 }

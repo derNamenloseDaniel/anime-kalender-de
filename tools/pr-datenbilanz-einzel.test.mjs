@@ -89,6 +89,10 @@ assert.equal(einzeln(titel(1, { streams: [{ platform: 'p', dub: true }] }), tite
   // Termin ohne Titel im Bestand (Waise): eigene Kennung, ohne Slug, nur Termin
   const waise = messeBilanz(leer, mit([{ titleId: 77, id: 'w@2026-12-01' }]))
   assert.deepEqual(waise.map((r) => [r.id, r.slug, Object.keys(r.arten)]), [[77, undefined, ['termin']]])
+  assert.deepEqual(waise[0].namen, [], 'Waise: leere Namenliste, kein Absturz in der Erklärung')
+  assert.equal(erklaere(waise, { text: 'nichts' }).rest, 1)
+  assert.equal(momentaufnahme({ titles: [titel(1)] }).size, 1, 'events und releases dürfen fehlen')
+  assert.equal(momentaufnahme({}).size, 0)
   // ein weggefallener Titel nimmt seine Termine mit: nur `titel`
   const weg = messeBilanz(mit([{ titleId: 1, id: 'a@2026-12-01' }]), stand([]))
   assert.deepEqual(weg.map((r) => [r.id, r.slug, arten(r)]), [[1, 't-1', { titel: '-' }]])

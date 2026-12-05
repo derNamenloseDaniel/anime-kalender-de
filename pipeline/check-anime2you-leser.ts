@@ -26,13 +26,38 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 const QUELLE = 'https://www.anime2you.de/news/1068059/prime-video-devils-crest-und-mehr/'
 const aussage = (extra: Partial<Aussage> = {}): Aussage => ({
   quelle: { url: QUELLE, veroeffentlicht: '2026-11-06', leser: 'anime2you-sammel' },
-  titel: 'Pet', art: 'start', plattformen: ['primevideo'], datum: '2026-11-06', datumBedeutung: 'genannt', deutsch: 'ja', konfidenz: 0.9, gruende: [],
-  zitat: '»Pet«\nStart: 6. November 2026\nSprache: Deutsch\nStream: Prime Video', ...extra,
+  titel: 'Pet',
+  art: 'start',
+  plattformen: ['primevideo'],
+  datum: '2026-11-06',
+  datumBedeutung: 'genannt',
+  deutsch: 'ja',
+  konfidenz: 0.9,
+  gruende: [],
+  zitat: '»Pet«\nStart: 6. November 2026\nSprache: Deutsch\nStream: Prime Video',
+  ...extra,
 })
 const claude = (extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag => ({
-  titel: 'Pet', zitat: '»Pet« ab 6. November Sprache: Deutsch Prime Video', art: 'start', sprache: 'deutsch', plattform: 'primevideo', datum: '2026-11-06', uhrzeit: null,
-  anbieter: null, sender: null, wochentage: null, folgen: null, unsicher: null, wochentag: 'Freitag', warnungen: [], artikelId: '1068059', artikel: 'Prime Video', quelle: QUELLE,
-  veroeffentlicht: '2026-11-06', gelesenAm: '2026-11-07', ...extra,
+  titel: 'Pet',
+  zitat: '»Pet« ab 6. November Sprache: Deutsch Prime Video',
+  art: 'start',
+  sprache: 'deutsch',
+  plattform: 'primevideo',
+  datum: '2026-11-06',
+  uhrzeit: null,
+  anbieter: null,
+  sender: null,
+  wochentage: null,
+  folgen: null,
+  unsicher: null,
+  wochentag: 'Freitag',
+  warnungen: [],
+  artikelId: '1068059',
+  artikel: 'Prime Video',
+  quelle: QUELLE,
+  veroeffentlicht: '2026-11-06',
+  gelesenAm: '2026-11-07',
+  ...extra,
 })
 const titles = new Map<number, Title>([[101350, { id: 101350, titleDe: 'Pet', format: 'TV', jpYear: 2020 } as Title]])
 const lies = (daten: Record<string, unknown>): typeof readJson => ((pfad: string, leer: unknown) => Object.entries(daten).find(([k]) => pfad.includes(k))?.[1] ?? leer) as typeof readJson

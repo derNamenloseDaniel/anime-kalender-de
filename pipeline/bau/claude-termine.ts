@@ -45,7 +45,12 @@ export function termineAusClaude(
   const nichtZugeordnet = [
     ...erg.verluste.map(({ v, grund, text }) => ({ titel: v.titel, artikel: v.quelle, tag: v.datum!, anbieter: [v.plattform ?? ''], quelle: v.leser ? 'Leser' : 'Claude-Lesung', grund: `${grund}: ${text}` })),
     ...(bau?.widersprueche ?? []).map(({ leser: l, claude, felder }) => ({
-      titel: l.titel, artikel: l.quelle, tag: l.datum!, anbieter: [l.plattform ?? ''], quelle: 'Leser gegen Claude', grund: `widerspruch: Leser und Claude sagen Verschiedenes (${felder.join(', ')}; Claude ${claude.datum ?? 'ohne Tag'}): kein Termin`,
+      titel: l.titel,
+      artikel: l.quelle,
+      tag: l.datum!,
+      anbieter: [l.plattform ?? ''],
+      quelle: 'Leser gegen Claude',
+      grund: `widerspruch: Leser und Claude sagen Verschiedenes (${felder.join(', ')}; Claude ${claude.datum ?? 'ohne Tag'}): kein Termin`,
     })),
   ]
   return { releases: erg.releases, nichtZugeordnet, leser }

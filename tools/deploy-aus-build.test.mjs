@@ -88,9 +88,14 @@ assert.equal(yamlFall('jobs:\n  a:\n    steps:\n      - uses: ./.github/actions/
 assert.equal(yamlFall('jobs:\n  a:\n    steps:\n      - uses: ./tools/action\n'), 1, 'lokale Action außerhalb .github/actions/')
 // Lauf: je Aufruf genau eine Zeile „Treffer: …“ bzw. „kein Treffer: <Grund>“ im Log, Ausgang `treffer=1` nur bei Treffer (Kulisse mit drei Läufen, der richtige in der Mitte).
 const VERSION = JSON.stringify({ baum: BAUM })
+// GitHub liefert ohne per_page=100 nur 30 Jobs; die echte Kette hat 31, der Sammeljob steht als letzter (05.12.2026, Fahrt #6025).
+const jobSeite = (pfad) => {
+  const alle = [...Array.from({ length: 30 }, (_, i) => ({ name: `Kette – Teil ${i}`, conclusion: 'success' })), { name: 'PR-Prüfkette', conclusion: 'success' }]
+  return pfad.includes('per_page=100') ? alle : alle.slice(0, 30)
+}
 const kulisse = (zusatz = {}) => ({
   git: (a) => (a[0] === 'rev-parse' ? BAUM : a[0] === 'diff' ? '' : ''),
-  api: (pfad) => (pfad.includes('/jobs') ? { jobs: [{ name: 'PR-Prüfkette', conclusion: 'success' }] } : pfad.includes('/pulls') ? [pr()] : { workflow_runs: [1, 2, 3].map((id) => ({ id: 900 + id, event: 'pull_request', head_sha: 'c'.repeat(40), head_repository: { full_name: 'o/r' } })) }),
+  api: (pfad) => (pfad.includes('/jobs') ? { jobs: jobSeite(pfad) } : pfad.includes('/pulls') ? [pr()] : { workflow_runs: [1, 2, 3].map((id) => ({ id: 900 + id, event: 'pull_request', head_sha: 'c'.repeat(40), head_repository: { full_name: 'o/r' } })) }),
   laden: () => 'x.tar',
   version: () => VERSION,
   kopieren: () => {},

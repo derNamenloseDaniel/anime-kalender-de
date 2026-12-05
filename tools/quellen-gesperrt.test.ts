@@ -1,4 +1,4 @@
-// Zusicherung: gesperrte oder fehlerhafte Quelle ohne Erfolg seit über 7 Tagen wird Blocker (quellen-gesperrt.mjs, Verdrahtung in pipeline/check-sources.ts als Prozess).
+// Zusicherung (tools/quellen-gesperrt.mjs samt Typdatei quellen-gesperrt.d.mts): gesperrte oder fehlerhafte Quelle ohne Erfolg seit über 7 Tagen wird Blocker (quellen-gesperrt.mjs, Verdrahtung in pipeline/check-sources.ts als Prozess).
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -46,7 +46,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'gesperrt-'))
 try {
   mkdirSync(join(wurzel, 'data'), { recursive: true })
   mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
-  const tage = (n: number) => new Date(Date.now() - n * TAG).toISOString()
+  const tage = (n: number) => new Date(Date.now() - n * TAG).toISOString() // uhr-echt: der Kind-Prozess check-sources.ts liest die echte Uhr, die Kulisse muss relativ dazu altern
   const e = (n: number, extra: object = {}) => ({ lastOk: tage(n), lastRun: tage(0), lastCount: 5, ...extra })
   /* Frist-Namen aus FRISTEN: tv-de 30, adn-catalog 9, toggo 3, link-check 9 — die ersten beiden sind noch nicht „stumm“. */
   writeFileSync(

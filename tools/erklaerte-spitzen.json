@@ -4,7 +4,7 @@
     "von": "2026-11-25",
     "bis": "2026-11-26",
     "ursache": "Cron parste bei jedem Takt die 1,3-MB-events.json; behoben durch worker-termine.json (96 KB)",
-    "link": "docs/wissen/betrieb.md#cron-cpu-unter-8-ms-26112026",
+    "link": "docs/wissen/betrieb.md (Absatz „Cron-CPU unter 8 ms (26.11.2026)“)",
     "ablauf": "2026-12-12"
   }
 ]

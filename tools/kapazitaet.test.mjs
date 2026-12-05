@@ -211,6 +211,17 @@ assert.ok(!gut.zeilen.some((z) => z.startsWith('::error::Kapazität: Cron-CPU'))
 const fehlt = sammle()
 assert.equal(await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api({ ohne: ['workersInvocationsScheduled'] }).holen, ausgabe: fehlt.ausgabe }), 1, 'nicht lesbarer Datensatz = rot')
 assert.ok(fehlt.zeilen.some((z) => /^::error::Kapazität: Datensatz nicht lesbar \(cron: unknown field/.test(z)))
+/* ---- erklärte Spitze (tools/erklaerte-spitzen.json): lauf() zeigt „erklärt“ statt ⚠-Warnung, andere Befunde bleiben ---- */
+const erklaertEintrag = { metrik: 'cronP99Ms', von: '2026-10-22', bis: '2026-10-23', ursache: 'Ursache X', link: 'docs/x.md', ablauf: '2026-11-01' }
+const erkl = sammle()
+assert.equal(await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api().holen, ausgabe: erkl.ausgabe, erklaerte: [erklaertEintrag] }), 1, 'exceededCpu bleibt rot, auch bei erklärter Cron-Spitze')
+assert.ok(erkl.zeilen.some((z) => /^ℹ Kapazität: Cron-CPU p99 .* — erklärt: docs\/x\.md /.test(z)), 'erklärt-Zeile im Protokoll')
+assert.ok(!erkl.zeilen.some((z) => z.includes('Cron-CPU p99') && z.includes('WARNUNG')), 'keine ⚠-Warnung für die erklärte Spitze')
+assert.ok(erkl.zeilen.some((z) => z.startsWith('::error::Kapazität: 2 Aufrufe wegen CPU-Zeit abgebrochen')))
+const abgel = sammle()
+await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api().holen, ausgabe: abgel.ausgabe, erklaerte: [{ ...erklaertEintrag, ablauf: '2026-10-22' }] })
+assert.ok(abgel.zeilen.some((z) => z.startsWith('⚠ WARNUNG Kapazität: Cron-CPU p99')), 'abgelaufener Eintrag: Warnung kommt zurück')
+assert.ok(!abgel.zeilen.some((z) => z.startsWith('ℹ ')))
 /* ---- Stundenabfrage scheitert: nur Warnung, Exit-Code wie ohne sie ---- */
 const sf = sammle()
 const codeSf = await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api({ stundenFehlt: true }).holen, ausgabe: sf.ausgabe })

@@ -1,21 +1,17 @@
 name: Wochenmessung — Freigabe in Runde 1
 
 # Misst montags früh die Vorwoche (ISO-KW, Europe/Berlin): gemergte PRs mit Prüfer-Urteil, Anteil mit Freigabe in Runde 1 und Anteil ohne Mangel
-# (tools/wochen-pruefer-messen.mjs, Zählweise tools/tageskennzahlen-pruefung.mjs) und reicht tools/kennzahlen/wochen-pruefer.json als Pull Request auf `zug` ein.
-# Die Hauptsitzung überträgt die Zahl lokal in den Zielplan (tools/ziele-kennzahl-nachfuehren.mjs); der Plan liegt nicht im Repo.
-#
-# Ein Zweig, ein PR (`kennzahlen/wochen-pruefer`): Liegt noch ein offener PR dieses Zweigs, setzt der Lauf auf ihn auf, hängt die Woche an und schiebt nach (der PR
-# wächst, es gibt keinen zweiten und keinen Konflikt zweier Wochen in derselben Datei). Gleiche Woche, gleiche Daten = kein Unterschied = kein Push. Gibt es den Zweig, aber
-# keinen offenen PR (gemergt oder geschlossen), wird der Rest gelöscht und frisch von `zug` begonnen.
+# (tools/wochen-pruefer-messen.mjs, Zählweise tools/tageskennzahlen-pruefung.mjs) und reicht tools/kennzahlen/wochen-pruefer.json wie die Sammler ein
+# (Entscheidung Daniel, 05.12.2026, PR 6044: kein wöchentlicher Handgriff): `./.github/actions/einreichen` → tools/quellen-pr.sh legt einen PR auf `main` an und
+# mergt ihn mit dem App-Token selbst, wenn er sich konfliktfrei einfügt (Ruleset `main-pruefweg`); bei Konflikt übernimmt „Claude — Daten-PR zusammenführen“.
+# Die Datei steht dafür in tools/quellen-liste.sh. Die Hauptsitzung überträgt die Zahl lokal in den Zielplan (tools/ziele-kennzahl-nachfuehren.mjs).
 #
 # Abrufe: rund 60 je Vorwoche, gemessen am 05.12.2026: Suche 9 für eine Woche, Kommentare etwa 340 am Tag, 100 je Seite, seit einer Woche vor Wochenbeginn
-# (am Montag also 14 Tage, rund 48 Seiten). Das Skript nennt die Zahl am Ende des Protokolls. Kein Sammler: der Lauf schreibt nur diese eine Datei,
-# also kein Eintrag in tools/quellen-liste.sh.
+# (am Montag also 14 Tage, rund 48 Seiten). Das Skript nennt die Zahl am Ende des Protokolls. Gleiche Woche, gleiche Daten = gleiche Datei = kein PR.
 #
-# Rechte minimal und ohne App-Token: `contents: write` für den Zweig-Push (der Zweig enthält keine Workflow-Dateien), `pull-requests: write` für den PR,
-# `issues: read` für die Kommentarliste. Ein PR mit dem Workflow-Token startet keine Prüfkette; der Nacht-Merger verlangt sie am Kopf (nacht-merger-wahl.mjs, Punkt 4),
-# der PR wartet also auf einen Handgriff, bis die Frage F geklärt ist (App-Token wie die Sammler, oder Handmerge). Der Lauf mergt nie.
+# Rechte des Jobs nur lesend (Suche und Kommentare mit dem Workflow-Token); schreiben darf allein die Einreichen-Aktion mit dem App-Token.
 # Zeitplan: GitHubs Cron kommt gemessen Stunden zu spät (datenlaeufe-entwerfen); für eine Wochenzahl ohne Frist ist das gleichgültig.
+# Der Probebau (`bauprobe`) bleibt aus: die Datei fließt in keinen Datensatz.
 
 on:
   schedule:
@@ -28,51 +24,28 @@ on:
         default: ''
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
   issues: read
 
 concurrency:
   group: wochen-pruefer
   cancel-in-progress: false
 
-env:
-  ZWEIG: kennzahlen/wochen-pruefer
-  DATEI: tools/kennzahlen/wochen-pruefer.json
-
 jobs:
   messen:
     name: Messen und einreichen
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Messung ≤ 5 min, dann Datenprüfung (check:logic, bis 10 min) und Einreichen; Reserve nach `REST_SEKUNDEN` in tools/sammler-pruefschritt-waechter.mjs.
+    timeout-minutes: 30
     steps:
+      # Ohne `ref` holte checkout den Commit des Auslösers; gemessen und eingereicht wird auf dem Stand von main.
       - uses: actions/checkout@v4
         with:
-          ref: zug
+          ref: main
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      # Offener PR des Zweigs? Dann auf dessen Stand aufsetzen; Rest eines erledigten PR wegräumen.
-      - name: Zweig vorbereiten
-        id: zweig
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EIGNER: ${{ github.repository_owner }}
-        run: |
-          nummer="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=zug&head=$EIGNER:$ZWEIG" --jq '.[0].number // empty')"
-          echo "nummer=$nummer" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --heads origin "$ZWEIG" > /dev/null; then
-            if [ -n "$nummer" ]; then
-              git fetch --quiet origin "$ZWEIG"
-              git checkout --quiet -B "$ZWEIG" FETCH_HEAD
-              echo "Offener PR $nummer: aufgesetzt auf $(git rev-parse --short HEAD)"
-            else
-              echo "Zweig $ZWEIG ohne offenen PR: wird gelöscht und neu begonnen."
-              git push origin --delete "$ZWEIG"
-            fi
-          fi
+      - name: Einrichten
+        uses: ./.github/actions/einrichten
 
       - name: Woche messen
         env:
@@ -85,28 +58,10 @@ jobs:
             node tools/wochen-pruefer-messen.mjs
           fi
 
-      - name: Einreichen
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EIGNER: ${{ github.repository_owner }}
-          NUMMER: ${{ steps.zweig.outputs.nummer }}
-          LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -z "$(git status --porcelain -- "$DATEI")" ]; then
-            echo "Keine Änderung an $DATEI — nichts zu schieben."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$ZWEIG"
-          git add "$DATEI"
-          git commit -m "chore(kennzahlen): Wochenmessung Freigabe in Runde 1"
-          git push -u origin "$ZWEIG"
-          if [ -n "$NUMMER" ]; then
-            echo "PR $NUMMER aktualisiert."
-            exit 0
-          fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls" -f base=zug -f head="$ZWEIG" \
-            -f title="chore(kennzahlen): Wochenmessung Freigabe in Runde 1" \
-            -f body="Neue Zeile in $DATEI. Messung: $LAUF_ADRESSE (Zahl der Abrufe am Ende des Schritts „Woche messen“). Weitere Wochen kommen auf diesen Zweig, solange der PR offen ist." \
-            --jq '"PR \(.number) angelegt: \(.html_url)"'
+      - name: Quellen als Pull Request einreichen
+        uses: ./.github/actions/einreichen
+        with:
+          nachricht: 'chore(kennzahlen): Wochenmessung Runde 1'
+          fund: wochen-pruefer
+          app-id: ${{ secrets.DATEN_APP_ID }}
+          app-key: ${{ secrets.DATEN_APP_KEY }}

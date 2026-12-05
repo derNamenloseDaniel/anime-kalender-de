@@ -314,6 +314,7 @@
         "refresh-hourly.yml",
         "refresh-weekly.yml",
         "tonspuren-monatlich.yml",
+        "wochen-pruefer.yml",
         "zug-fahrt.yml"
       ],
       "gueltig": {
@@ -351,6 +352,7 @@
         "refresh-hourly.yml",
         "refresh-weekly.yml",
         "tonspuren-monatlich.yml",
+        "wochen-pruefer.yml",
         "zug-fahrt.yml"
       ],
       "gueltig": {

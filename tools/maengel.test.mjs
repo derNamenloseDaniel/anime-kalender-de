@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
@@ -142,8 +142,11 @@ try {
   const unbekannt = lauf({ AK_ROOT: wurzel }, '--gegen', 'gibt-es-nicht')
   assert.match(unbekannt.stdout, /^Trend: Vorstand gibt-es-nicht nicht lesbar/m, 'Fehler wird als Zeile gezeigt, Exit 0')
   assert.equal(unbekannt.status, 0)
-  const ohneWurzel = lauf({ AK_ROOT: '' })
-  assert.match(ohneWurzel.stdout, /^Mängel am /m, `ohne AK_ROOT: Standardwurzel ist das Repo des Werkzeugs (Exit ${ohneWurzel.status}, stderr: ${ohneWurzel.stderr.slice(0, 300)})`)
+  /* Standardwurzel: eine Kopie des Werkzeugs im Wegwerf-Repo (tools/), ohne AK_ROOT liest sie dessen data/ (der echte Bestand ist in Tests gesperrt). */
+  mkdirSync(join(wurzel, 'tools'), { recursive: true })
+  copyFileSync(join(import.meta.dirname, 'maengel.mjs'), join(wurzel, 'tools/maengel.mjs'))
+  const ohneWurzel = spawnSync('node', [join(wurzel, 'tools/maengel.mjs'), '--gegen', eins], { env: { ...process.env, AK_ROOT: '' }, encoding: 'utf8', timeout: 30_000 })
+  assert.match(ohneWurzel.stdout, new RegExp(`Trend gegen ${eins}`), `ohne AK_ROOT gilt das Elternverzeichnis von tools/ (Exit ${ohneWurzel.status}, stderr: ${ohneWurzel.stderr.slice(0, 300)})`)
   gitIn(einzel, 'init', '-q')
   schreibe(einzel, {}, 'nur')
   assert.match(vorstandLesen(einzel).fehler, /kein früherer Stand/, 'nur ein Commit der Datei: Hinweis auf flachen Klon')

@@ -16,6 +16,7 @@ import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
+import { ohneProduktzusatz } from './anime2you-produktzusatz.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 
 /**
@@ -75,6 +76,19 @@ export function unbelastbar(v: GespeicherterVorschlag): string | undefined {
 
 /** Der Titel, den der Vorschlag meint: genauer Name (Anime vor Cartoon), sonst `ohneTitel`; mehrere Treffer sind `mehrdeutig`. Nie geraten. */
 function zuordnen(name: string, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
+  const direkt = zuordnenGenau(name, tag, index)
+  if (direkt !== 'ohneTitel') return direkt
+  /* Ausgabe-Zusätze („– Vol. 1 (Limited Edition)“, „– Staffel 2 (Komplettbox)“) gehören nicht zum Namen des Werks (`anime2you-produktzusatz.ts`). */
+  const z = ohneProduktzusatz(name)
+  if (!z) return 'ohneTitel'
+  for (const f of z.staffel && z.staffel > 1 ? [`${z.kopf} Staffel ${z.staffel}`, `${z.kopf} Season ${z.staffel}`] : []) {
+    const r = zuordnenGenau(f, tag, index)
+    if (r !== 'ohneTitel') return r
+  }
+  return zuordnenGenau(z.kopf, tag, index)
+}
+
+function zuordnenGenau(name: string, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
   const alle = (index.get(glatt(name)) ?? []).filter((t) => t.id > 0 || cartoonPasstZumTermin(t, tag))
   const anime = alle.filter((t) => t.id > 0)
   const treffer = anime.length ? anime : alle

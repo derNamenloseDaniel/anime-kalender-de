@@ -25,9 +25,9 @@ export const MIN_WORT = 5
  */
 export const MAX_FRANCHISES = 5
 
-/** Erstes Wort einer Schreibweise mit mindestens `MIN_WORT` Buchstaben; Zeichen außerhalb a-z0-9äöüß fallen weg, CJK-Namen haben keins. */
+/** Erstes Wort einer Schreibweise mit mindestens `MIN_WORT` Buchstaben; Akzente und Makrons (é, ō) fallen auf den Grundbuchstaben (Pokémon -> pokemon), ä/ö/ü/ß bleiben, übrige Zeichen außerhalb a-z0-9 trennen, CJK-Namen haben keins. */
 export function erstesWort(name: string): string | null {
-  return name.toLowerCase().replace(/[^a-z0-9äöüß ]+/g, ' ').split(' ').find((w) => w.length >= MIN_WORT) ?? null
+  return name.toLowerCase().normalize('NFKD').replace(/(?<![aou])\u0308|[\u0300-\u0307\u0309-\u036f]/g, '').normalize('NFC').replace(/[^a-z0-9äöüß ]+/g, ' ').split(' ').find((w) => w.length >= MIN_WORT) ?? null
 }
 
 /** Erste Wörter, die im Bestand bei mehr als `MAX_FRANCHISES` Franchises vorkommen (ein Titel ohne franchiseId zählt als eigenes Franchise). */

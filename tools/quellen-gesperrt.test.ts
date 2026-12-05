@@ -13,6 +13,7 @@ const vor = (tage: number) => new Date(jetzt - tage * TAG).toISOString()
 const eintrag = (tage: number, extra: object = {}) => ({ lastOk: vor(tage), lastRun: vor(0), lastCount: 0, ...extra })
 
 assert.equal(GESPERRT_TAGE, 7, 'Schwelle laut Auftrag: 7 Tage')
+assert.match(readFileSync(resolve('tools/quellen-gesperrt.d.mts'), 'utf8'), /export function gesperrteQuellen\(/, 'Typdatei deklariert die Funktion')
 
 /* --- Rolle Blocker: Fehler/Sperre und älter als 7 Tage (je mehrere Glieder) --- */
 const blocker = gesperrteQuellen(

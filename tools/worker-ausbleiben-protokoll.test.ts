@@ -121,6 +121,7 @@ welt.wirft = ''
 pruefe(zeilen().length === 1 && welt.r2.get(STAND_SCHLUESSEL) === undefined, 'Protokoll steht, Stand fehlt')
 await takt(SLOT + 15 * MIN)
 pruefe(zeilen().length === 1, `erneute Lesung desselben Falls: weiter genau eine Zeile (${zeilen().length})`)
+pruefe(protokollPuts() === 1, `schon vorhandener Fall: das Protokoll wird nicht noch einmal geschrieben (${protokollPuts()} Schreiben)`)
 
 // 7. Grenze: nur die jüngsten PROTOKOLL_ZEILEN_MAX Zeilen bleiben, Doppelte zählen nicht
 const fall = (n: number): Fall => ({ k: `S:${n}:d`, slug: 'cr-S', folge: n, slot: `s${n}`, zustand: 'erschienen', verzugS: 1, ersteLesungS: 1, lesungen: 1, am: 'a' })
@@ -130,6 +131,7 @@ const zl = r.text.split('\n').filter(Boolean).map((x) => JSON.parse(x) as Fall)
 pruefe(zl.length === PROTOKOLL_ZEILEN_MAX && zl[0].folge === 5 && zl.at(-1)?.folge === PROTOKOLL_ZEILEN_MAX + 4, `Grenze ${PROTOKOLL_ZEILEN_MAX}: älteste fallen heraus (${zl.length}, erste ${zl[0]?.folge})`)
 const doppelt = anhaengen(r.text, [fall(PROTOKOLL_ZEILEN_MAX + 4), fall(99999)])
 pruefe(doppelt.neu === 1 && doppelt.text.split('\n').filter(Boolean).length === PROTOKOLL_ZEILEN_MAX, 'ein schon vorhandener Fall zählt nicht neu; die Grenze hält')
+pruefe(anhaengen(JSON.stringify(fall(1)) + '\n', [{ ...fall(1), slot: 'verschoben' }]).neu === 1, 'gleicher Schlüssel, anderer Slot (verschobener Termin) ist ein neuer Fall')
 pruefe(anhaengen('kaputt\n' + JSON.stringify(fall(1)) + '\n', [fall(2)]).neu === 1 && anhaengen('kaputt\n' + JSON.stringify(fall(1)) + '\n', [fall(2)]).text.split('\n').filter(Boolean).length === 2, 'eine beschädigte Zeile wird verworfen, der Rest bleibt')
 
 console.log(fehler ? `\n${fehler} Prüfung(en) rot` : '\nAlle Prüfungen grün.')

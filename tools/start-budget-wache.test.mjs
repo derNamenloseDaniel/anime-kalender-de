@@ -52,25 +52,35 @@ gleich('anderer Jobname mit Schritt Bauen: kein Bau-Job', istBauJob({ id: 1, nam
 const logNeu = []
 gleich(
   'Lauf mit Treffer (Bauen übersprungen) wird übersprungen, nächster Lauf mit Warnung',
-  startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs': jobs(bau(2, 'success', [{ name: 'Bauen', conclusion: 'skipped' }])), 'api repos/o/r/actions/runs/20/jobs': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [BUDGET] }, logNeu), REPO),
+  startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs(bau(2, 'success', [{ name: 'Bauen', conclusion: 'skipped' }])), 'api repos/o/r/actions/runs/20/jobs?per_page=100': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [BUDGET] }, logNeu), REPO),
   ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'],
 )
 gleich('Annotation des Jobs, der gebaut hat', logNeu.at(-1), 'api repos/o/r/check-runs/21/annotations')
 
 const log1 = []
-const zeilen = startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs': jobs({ id: 1, name: 'herkunft', conclusion: 'success' }, bau(2, 'skipped')), 'api repos/o/r/actions/runs/20/jobs': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [NODE20, BUDGET] }, log1), REPO)
+const zeilen = startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs({ id: 1, name: 'herkunft', conclusion: 'success' }, bau(2, 'skipped')), 'api repos/o/r/actions/runs/20/jobs?per_page=100': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [NODE20, BUDGET] }, log1), REPO)
 gleich('Warnzeile mit Luft und Lauf', zeilen, ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'])
 gleich('übersprungener build-Job: nächster Lauf, 4 Abrufe', log1.length, 4)
 gleich('Annotation des gefundenen Jobs, nicht des übersprungenen', log1.at(-1), 'api repos/o/r/check-runs/21/annotations')
 
 const log2 = []
-gleich('Lauf mit build-Job ohne Warnung: keine Zeile, kein weiterer Lauf', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs': jobs(bau(2)), 'api repos/o/r/actions/runs/20/jobs': jobs(bau(21)), 'api repos/o/r/check-runs/2/annotations': [NODE20], 'api repos/o/r/check-runs/21/annotations': [BUDGET] }, log2), REPO), [])
+gleich('Lauf mit build-Job ohne Warnung: keine Zeile, kein weiterer Lauf', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs(bau(2)), 'api repos/o/r/actions/runs/20/jobs?per_page=100': jobs(bau(21)), 'api repos/o/r/check-runs/2/annotations': [NODE20], 'api repos/o/r/check-runs/21/annotations': [BUDGET] }, log2), REPO), [])
 gleich('nur der jüngste Lauf wird gelesen', log2.length, 3)
-gleich('kein erfolgreicher build-Job: eigene Zeile', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }], 'api repos/o/r/actions/runs/10/jobs': jobs(bau(2, 'failure')) }), REPO), ['START-BUDGET? kein erfolgreicher build-Job in den letzten 6 Deploy-Läufen auf main'])
+gleich('kein erfolgreicher build-Job: eigene Zeile', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs(bau(2, 'failure')) }), REPO), ['START-BUDGET? kein erfolgreicher build-Job in den letzten 6 Deploy-Läufen auf main'])
 gleich('keine Läufe: eigene Zeile', startBudgetZeilen(gh({ [LISTE]: [] }), REPO)[0].startsWith('START-BUDGET? '), true)
 gleich('Abruffehler: nur die erste Fehlerzeile', startBudgetZeilen(gh({ [LISTE]: new Error('gh: HTTP 503\nzweite Zeile') }), REPO), ['START-BUDGET? Messung nicht lesbar: gh: HTTP 503'])
-gleich('Annotationen nicht abrufbar: eigene Zeile', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }], 'api repos/o/r/actions/runs/10/jobs': jobs(bau(2)) }), REPO)[0].startsWith('START-BUDGET? Messung nicht lesbar'), true)
+gleich('Annotationen nicht abrufbar: eigene Zeile', startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs(bau(2)) }), REPO)[0].startsWith('START-BUDGET? Messung nicht lesbar'), true)
 gleich('kaputtes JSON: eigene Zeile', startBudgetZeilen(() => 'kein json', REPO)[0].startsWith('START-BUDGET? '), true)
+
+// Job-Seite 2 (PR 6032): die API liefert ohne per_page nur 30 Jobs; steht der Bau-Job an Stelle 31, braucht der Abruf per_page=100.
+const seiteGh = (alle) => (a) => {
+  if (a[0] === 'run') return JSON.stringify([{ databaseId: 10 }])
+  if (a[1] === 'repos/o/r/actions/runs/10/jobs' || a[1] === 'repos/o/r/actions/runs/10/jobs?per_page=100') return JSON.stringify({ jobs: a[1].endsWith('per_page=100') ? alle : alle.slice(0, 30) })
+  if (a[1] === 'repos/o/r/check-runs/31/annotations') return JSON.stringify([BUDGET])
+  throw new Error(`HTTP 404: ${a.join(' ')}`)
+}
+const einunddreissig = [...Array.from({ length: 30 }, (_, i) => ({ id: 100 + i, name: `job-${i}`, conclusion: 'success', steps: [] })), bau(31)]
+gleich('31 Jobs, Bau-Job zuletzt: Warnung gefunden', startBudgetZeilen(seiteGh(einunddreissig), REPO), ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 10); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'])
 
 // Verdrahtung: die Wachphase ruft die Funktion wirklich auf (Prozess mit gh-Attrappe)
 const ordner = mkdtempSync(join(tmpdir(), 'start-budget-wache-'))
@@ -87,7 +97,7 @@ const starte = (daten) => {
 }
 const kette = (annotationen) => ({
   [`run list --repo ${ECHT} --workflow deploy.yml --branch main --status success --limit 6 --json databaseId`]: { aus: JSON.stringify([{ databaseId: 77 }]) },
-  [`api repos/${ECHT}/actions/runs/77/jobs`]: { aus: JSON.stringify(jobs(bau(78))) },
+  [`api repos/${ECHT}/actions/runs/77/jobs?per_page=100`]: { aus: JSON.stringify(jobs(bau(78))) },
   [`api repos/${ECHT}/check-runs/78/annotations`]: { aus: JSON.stringify(annotationen) },
 })
 const warnt = starte(kette([BUDGET]))

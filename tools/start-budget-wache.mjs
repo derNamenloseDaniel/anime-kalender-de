@@ -28,7 +28,7 @@ export function startBudgetZeilen(gh, repo) {
   try {
     const laeufe = JSON.parse(gh(['run', 'list', '--repo', repo, '--workflow', 'deploy.yml', '--branch', 'main', '--status', 'success', '--limit', String(ANZAHL_LAEUFE), '--json', 'databaseId']))
     for (const lauf of laeufe) {
-      const jobs = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${lauf.databaseId}/jobs`])).jobs
+      const jobs = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${lauf.databaseId}/jobs?per_page=100`])).jobs
       const bau = jobs.find(istBauJob)
       if (!bau) continue
       const luft = luftAusAnnotationen(JSON.parse(gh(['api', `repos/${repo}/check-runs/${bau.id}/annotations`])))

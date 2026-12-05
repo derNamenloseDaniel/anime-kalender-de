@@ -3,7 +3,7 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { VERGLEICH_GRENZE, ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)
@@ -31,20 +31,28 @@ const kennung = (pfad) => `blob-${pfad.split('/').pop()}`
 function ghAttrappe(o = {}) {
   const aufrufe = []
   const M = o.sha ?? TESTMERGE
+  const R = o.ref ?? M // Stand, von dem Verzeichnis und Dateien kommen (bei der Überlagerung die Basis)
   const gh = (args) => {
     const s = args.join(' ')
     aufrufe.push(s)
     if (s === 'api repos/o/r/pulls/7') return JSON.stringify({ merge_commit_sha: o.merge === undefined ? M : o.merge, base: o.base === undefined ? { ref: 'zug' } : o.base })
     if (s === `api repos/o/r/commits/${M} --jq .parents[0].sha`) return `${o.eltern ?? BASIS}\n`
     if (s.startsWith('api repos/o/r/git/ref/heads/zug ')) return `${BASIS}\n`
-    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${M}`)) {
+    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${R}`)) {
       // das Verzeichnis enthält auch Nicht-Listen (ein Unterordner, eine Markdown-Datei): sie dürfen nie als Liste gelesen werden
       const beiwerk = [{ type: 'dir', name: 'unter', path: 'tools/mutationen/unter', sha: 'blob-unter' }, { type: 'dir', name: 'ordner.json', path: 'tools/mutationen/ordner.json', sha: 'blob-ordner.json' }, { type: 'file', name: 'notiz.md', path: 'tools/mutationen/notiz.md', sha: 'blob-notiz.md' }]
       return JSON.stringify([...beiwerk, ...Object.keys(o.listen ?? LISTEN).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: kennung(pfad) }))])
     }
     const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
     if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
-    const datei = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${M} `).exec(s)
+    if (s === `api repos/o/r/compare/${KOPF}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [] })
+    const vomKopf = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${KOPF} `).exec(s)
+    if (vomKopf) {
+      const t = (o.dateienKopf ?? {})[vomKopf[1]]
+      if (t === undefined) throw new Error(`HTTP 404: Not Found (${vomKopf[1]})`)
+      return t
+    }
+    const datei = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${R} `).exec(s)
     if (datei) {
       if (o.datei500 === datei[1]) throw new Error('HTTP 500: Server Error')
       const text = (o.dateien ?? DATEIEN)[datei[1]]
@@ -55,7 +63,7 @@ function ghAttrappe(o = {}) {
   }
   return { gh, aufrufe }
 }
-const pr = { nummer: 7, pfade: ['a.ts'] }
+const pr = { nummer: 7, kopf: KOPF, pfade: ['a.ts'] }
 const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
 
 {
@@ -68,10 +76,58 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
   ankerRotAmTestMerge(gh, 'o/r', pr, speicher)
   pruefe('Speicher: die Listen werden je Lauf einmal gelesen (drei Blobs, zweite Prüfung liest keine neu)', vorher === 3 && zaehle(aufrufe, /git\/blobs\//) === 3, String(vorher))
 }
+// --- Test-Merge veraltet oder fehlt (Q8f): der Merger leitet Basis+PR selbst ab -------------------------------------------
+const BEWEGT = { eltern: 'd'.repeat(40), ref: BASIS } // GitHub rechnet nach der Basisbewegung nicht neu: Elternteil alt, Basis neu
+const TOT_ZWEI = { 'a.ts': 'eins drei\n' } // Kopf des PR: a.ts ohne „zwei“ und ohne „verschwunden“ -> x.json und y.json tot
 {
-  const { gh, aufrufe } = ghAttrappe({ eltern: 'd'.repeat(40) })
+  const { gh, aufrufe } = ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'neu1.md' }, { filename: 'neu2.md' }], dateienKopf: TOT_ZWEI })
+  const r = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['a.ts', 'c.md'] })
+  pruefe('Basis bewegt, Test-Merge alt: wird geprüft (nicht „unklar“); a.ts vom PR-Kopf, b.ts von der Basis: zwei tote Anker (x.json, y.json), z.json still', r.unklar === null && r.fehler.length === 2 && r.fehler.some((f) => f.includes('x.json')) && r.fehler.some((f) => f.includes('y.json')) && !r.fehler.some((f) => f.includes('z.json')), JSON.stringify(r))
+  pruefe('Überlagerung: a.ts nur vom PR-Kopf gelesen (nie vom veralteten Test-Merge), Vergleich Basis gegen Kopf einmal', zaehle(aufrufe, /contents\/a\.ts\?ref=a1b2c3d4/) === 1 && zaehle(aufrufe, /contents\/a\.ts\?ref=[bc]/) === 0 && zaehle(aufrufe, /\/compare\//) === 1, aufrufe)
+}
+{
+  const { gh } = ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'neu1.md' }, { filename: 'neu2.md' }], dateienKopf: { 'a.ts': 'eins zwei verschwunden\n' } })
+  const r = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['a.ts', 'c.md'] })
+  pruefe('Basis bewegt, Test-Merge alt, PR-Kopf hält beide Anker (zwei Wörter): sauber, kein „unklar“', r.unklar === null && r.fehler.length === 0, JSON.stringify(r))
+}
+{
+  const { gh } = ghAttrappe({ merge: null, ref: BASIS, vergleich: [], dateienKopf: TOT_ZWEI })
   const r = ankerRotAmTestMerge(gh, 'o/r', pr)
-  pruefe('Test-Merge liegt auf einer älteren Basis: unklar mit beiden Kurz-Hashes, keine Datei gelesen', r.unklar === 'Test-Merge liegt auf ddddddddd, die Basis zug auf bbbbbbbbb' && r.fehler.length === 0 && zaehle(aufrufe, /contents|blobs/) === 0, JSON.stringify(r))
+  pruefe('Test-Merge fehlt (merge_commit_sha null): Überlagerung statt „unklar“, zwei tote Anker', r.unklar === null && r.fehler.length === 2, JSON.stringify(r))
+}
+{
+  // Basis und PR ändern beide eine Datei, die für die Anker zählt (Ziel von Listen; eine Liste selbst): kein Merge-Stand ableitbar
+  const ziel = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'a.ts' }, { filename: 'neu1.md' }], dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
+  pruefe('Gemeinsame Zieldatei (a.ts) in Basis und PR: unklar mit Dateiname, nichts gemeldet', typeof ziel.unklar === 'string' && ziel.unklar.includes('a.ts') && ziel.fehler.length === 0, JSON.stringify(ziel))
+  const umbenannt = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'a2.ts', previous_filename: 'a.ts' }], dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
+  pruefe('Basis hat a.ts umbenannt (Ursprungsname zählt): unklar', typeof umbenannt.unklar === 'string' && umbenannt.unklar.includes('a.ts'))
+  const liste = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'tools/mutationen/y.json' }], dateienKopf: { 'tools/mutationen/y.json': LISTEN['tools/mutationen/y.json'] } }).gh, 'o/r', { ...pr, pfade: ['tools/mutationen/y.json'] })
+  pruefe('Gemeinsame Mutationsliste (y.json) in Basis und PR: unklar', typeof liste.unklar === 'string' && liste.unklar.includes('y.json'))
+}
+{
+  // gemeinsame Datei, die keine Liste nennt (zwei Markdown-Dateien): zählt nicht, der Merge-Stand ist ableitbar
+  const { gh } = ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'docs/eins.md' }, { filename: 'docs/zwei.md' }], dateienKopf: TOT_ZWEI })
+  const r = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['a.ts', 'docs/eins.md', 'docs/zwei.md'] })
+  pruefe('Gemeinsame Dateien ohne Bezug zu Listen (docs/eins.md, docs/zwei.md): kein „unklar“, die zwei toten Anker kommen', r.unklar === null && r.fehler.length === 2, JSON.stringify(r))
+}
+{
+  const viele = Array.from({ length: VERGLEICH_GRENZE }, (_, i) => ({ filename: `f${i}.md` }))
+  const { gh } = ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI })
+  const r = ankerRotAmTestMerge(gh, 'o/r', pr)
+  const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
+  pruefe('Vergleich mit 300 Dateien kann abgeschnitten sein: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
+}
+{
+  // Der PR löscht eine Liste der Basis (y.json: 404 am Kopf) und legt eine neue mit totem Anker an: nur die neue wird gemeldet
+  const neu = liste('a.ts', 'fehlt-ganz')
+  const { gh } = ghAttrappe({ ...BEWEGT, dateienKopf: { 'a.ts': 'eins zwei\n', 'tools/mutationen/neu.json': neu } })
+  const r = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['a.ts', 'tools/mutationen/y.json', 'tools/mutationen/neu.json'] })
+  pruefe('Überlagerung: gelöschte Liste (y.json) schweigt, neue Liste (neu.json) mit totem Anker wird gefunden, x.json lebt', r.unklar === null && r.fehler.length === 1 && r.fehler[0].includes('neu.json'), JSON.stringify(r))
+}
+{
+  const { gh } = ghAttrappe({ ...BEWEGT, vergleich: [], dateienKopf: {} })
+  const r = ankerRotAmTestMerge(gh, 'o/r', pr)
+  pruefe('Überlagerung: Datei am PR-Kopf gelöscht (404): die Listen mit Ziel melden „fehlt“ (zwei)', r.fehler.length === 2 && r.fehler.every((f) => f.includes('a.ts fehlt')), JSON.stringify(r))
 }
 {
   const { gh, aufrufe } = ghAttrappe({ base: null })
@@ -86,10 +142,6 @@ const zaehle = (aufrufe, muster) => aufrufe.filter((a) => muster.test(a)).length
   const ersterBefund = ankerRotAmTestMerge(alt.gh, 'o/r', pr, speicher).fehler.length
   const zweiterBefund = ankerRotAmTestMerge(neu.gh, 'o/r', pr, speicher).fehler.length
   pruefe('Speicher: Dateien gelten je Test-Merge (alt 1 toter Anker in y.json, neu 0, weil a.ts dort das Wort enthält)', ersterBefund === 1 && zweiterBefund === 0, `${ersterBefund} ${zweiterBefund}`)
-}
-{
-  const { gh } = ghAttrappe({ merge: null })
-  pruefe('Test-Merge fehlt (merge_commit_sha null): unklar', typeof ankerRotAmTestMerge(gh, 'o/r', pr).unklar === 'string')
 }
 {
   const { gh } = ghAttrappe({ dateien: { 'b.ts': 'drei vier\n' } })

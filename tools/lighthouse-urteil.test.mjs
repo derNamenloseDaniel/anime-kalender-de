@@ -1,7 +1,7 @@
 /** Test des Lighthouse-Urteils (`lighthouse-urteil.mjs`): Kennzahlen aus dem Bericht, Median, Grenzen in beide Richtungen, Ratsche samt Ausnahmeweg `LOCKERUNGEN`. */
 import assert from 'node:assert/strict'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { gelockert, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
+import { gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
 
 const bericht = {
   audits: { 'largest-contentful-paint': { numericValue: 923.4 }, 'cumulative-layout-shift': { numericValue: 0.00123 }, 'total-blocking-time': { numericValue: 93.2 }, 'total-byte-weight': { numericValue: 198145 } },
@@ -93,4 +93,41 @@ assert.equal(gelockert(GRENZEN, main2111, [], JETZT_FEST).length, 4, 'dieselbe L
 // Alarm 24.11.2026 (Nachlauf 45424597997): Titel TBT 1102 bei benchmark 2754 ist im Band mittel jetzt grün.
 assert.deepEqual(verstoesse('Titel', { ...db, lcp: 14000, bytes: 3459355, tbt: 1102, performance: 50, benchmark: 2754 }, GRENZEN.pr.Titel), [], 'Nachlauf 45424597997: grün')
 assert.match(tabelle({ Datenbank: { ...db, tbt: 1047, performance: 53, benchmark: 2483 } }, { Datenbank: dbGrenze }), /1047 \(≤ 1420\).* 53 \(≥ 48\).* 2483 \|$/m, 'Tabelle zeigt die Grenze des Bands und den benchmark')
+
+// Gemessener LCP und Bytes davor (Q9r, 06.12.2026): Ausschnitte echter Berichte `#/datenbank` (Build 5990a54eba, Lighthouse 13.6.0); Anfragen: [Datei, networkRequestTime, transferSize, resourceSize].
+const echt = (observed, anfragen) => ({
+  audits: {
+    ...(observed === undefined ? {} : { metrics: { details: { items: [{ observedLargestContentfulPaint: observed }] } } }),
+    'network-requests': { details: { items: anfragen.map(([url, networkRequestTime, transferSize, resourceSize]) => ({ url: `http://127.0.0.1:1/${url}`, networkRequestTime, transferSize, resourceSize })) } },
+  },
+})
+const JS = ['index-ewi7-cUX.js', 71.03, 140787, 431358]
+const CORE = ['titles-core.json?v=ca3afedc', 106.408, 235010, 1147314]
+const REL = ['releases.json?v=c8eaa713', 106.554, 130384, 980318]
+// a-0: alles übertragen (simulierter LCP 11823 ms), danach ein Lazy-Chunk mit transferSize 0 nach dem gemessenen LCP.
+const a0 = echt(600, [JS, CORE, REL, ['titles.json?v=34a94813', 295.127, 864261, 4048444], ['synonyme.json?v=a22bbb35', 296.189, 156078, 412787], ['cartoons.json?v=2873080c', 298.331, 339671, 1328652], ['DetailPanel-BQc_mnlf.js', 672.506, 0, 180448]])
+// a-1: Cache-Gipfel (simulierter LCP 5046 ms): die drei großen Dateien mit transferSize 0; der Lazy-Chunk mit 0 liegt vor dem LCP, ist aber kein JSON.
+const a1 = echt(782, [JS, CORE, REL, ['titles.json?v=34a94813', 322.924, 0, 4048444], ['synonyme.json?v=a22bbb35', 323.118, 0, 412787], ['cartoons.json?v=2873080c', 326.718, 0, 1328652], ['DetailPanel-BQc_mnlf.js', 419.366, 0, 180448]])
+// b-0: nur cartoons.json aus dem Cache, angefragt 688,03 ms nach Navigationsbeginn; gemessener LCP 693 ms.
+const b0 = (observed) => echt(observed, [['index-Bg2lfquM.js', 45.722, 140806, 431393], ['titles-core.json?v=ca3afedc', 89.422, 236765, 1161373], ['releases.json?v=c8eaa713', 89.56, 130546, 981124], ['titles.json?v=34a94813', 310.097, 878772, 4106510], ['synonyme.json?v=a22bbb35', 310.555, 158072, 416838], ['cartoons.json?v=2873080c', 688.032, 0, 1328652]])
+assert.deepEqual(gemessenerLcp(a0), { lcp: 600, bytesDavor: 1866191, cacheGipfel: false }, 'a-0: Bytes bis zum gemessenen LCP ohne den späteren Chunk, kein Cache-Gipfel')
+assert.deepEqual(gemessenerLcp(a1), { lcp: 782, bytesDavor: 506181, cacheGipfel: true }, 'a-1: drei große JSON-Dateien mit 0 Bytes = Cache-Gipfel; Chunk mit 0 allein nicht')
+assert.deepEqual(gemessenerLcp(b0(693)), { lcp: 693, bytesDavor: 1544961, cacheGipfel: true }, 'b-0: eine einzige große JSON-Datei mit 0 genügt')
+assert.equal(gemessenerLcp(b0(689)).cacheGipfel, true, 'b-0 knapp darüber: Anfrage bei 688,03 ms liegt vor dem LCP 689')
+assert.deepEqual(gemessenerLcp(b0(688)), { lcp: 688, bytesDavor: 1544961, cacheGipfel: false }, 'b-0 knapp darunter: Anfrage 688,03 ms liegt nach dem LCP 688, zählt nicht')
+assert.equal(gemessenerLcp(echt(600.4, [JS])).lcp, 600, 'gemessener LCP auf ms gerundet')
+assert.equal(gemessenerLcp(echt(600, [['a.json', 10, 0, 100000]])).cacheGipfel, true, 'Grenze 100 000 Byte: genau erreicht zählt')
+assert.equal(gemessenerLcp(echt(600, [['a.json', 10, 0, 99999]])).cacheGipfel, false, 'ein Byte darunter: kein Cache-Gipfel')
+assert.equal(gemessenerLcp(echt(600, [['bild.jpg?x=1', 10, 0, 500000]])).cacheGipfel, false, 'große Nicht-JSON-Datei mit 0: kein Cache-Gipfel')
+assert.equal(gemessenerLcp(echt(600, [['titles.json?v=1', 10, 1, 500000]])).cacheGipfel, false, 'übertragen (transferSize 1): kein Cache-Gipfel')
+// Ohne gemessenen Wert: nie 0 vortäuschen; der Cache-Gipfel wird über alle Anfragen gesucht.
+assert.deepEqual(gemessenerLcp(echt(undefined, [JS, CORE])), { lcp: undefined, bytesDavor: undefined, cacheGipfel: false }, 'ohne observed: lcp und Bytes leer')
+assert.deepEqual(gemessenerLcp(echt(undefined, a1.audits['network-requests'].details.items.map((i) => [i.url.split('/').pop(), i.networkRequestTime, i.transferSize, i.resourceSize]))), { lcp: undefined, bytesDavor: undefined, cacheGipfel: true }, 'ohne observed, Cache-Gipfel über alle Anfragen')
+assert.equal(gemessenerLcp(echt('x', [JS])).lcp, undefined, 'kein Zahlenwert: leer')
+assert.deepEqual(gemessenerLcp(bericht), { lcp: undefined, bytesDavor: undefined, cacheGipfel: false }, 'Bericht ganz ohne Metrik und Anfragen')
+assert.equal(gemessenZeile(gemessenerLcp(a0)), 'gemessener LCP 600 ms, davor angefragt 1822 KB', 'Zeile ohne Cache-Gipfel')
+assert.equal(gemessenZeile(gemessenerLcp(a1)), 'gemessener LCP 782 ms, davor angefragt 494 KB [Cache-Gipfel: große JSON-Datei mit transferSize 0]', 'Zeile mit Cache-Gipfel')
+assert.equal(gemessenZeile(gemessenerLcp(bericht)), 'gemessener LCP nicht gemessen, davor angefragt –', 'Zeile ohne gemessenen Wert')
+// Das Urteil bleibt am simulierten LCP: kennzahlen() liest nur largest-contentful-paint, nie den gemessenen Wert.
+assert.equal(kennzahlen({ ...bericht, audits: { ...bericht.audits, metrics: { details: { items: [{ observedLargestContentfulPaint: 5 }] } } } }).lcp, 923, 'Urteil unverändert am simulierten LCP')
 console.log('lighthouse-urteil ✓')

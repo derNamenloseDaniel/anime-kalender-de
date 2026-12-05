@@ -46,6 +46,31 @@ export function groessteAnfragen(bericht, anzahl = 20) {
     .slice(0, anzahl)
 }
 
+/** Datendatei im Sinn des Cache-Gipfels: JSON-Adresse (ohne Abfrageteil) mit unkomprimierter Größe ab dieser Grenze. */
+export const GROSSE_DATEI_BYTES = 100000
+
+/**
+ * Gemessener LCP und die Bytes der Anfragen davor (Lauf-Auswertung, kein Urteil: `GRENZEN` bleiben am simulierten `kennzahlen().lcp`).
+ * `lcp` ist `observedLargestContentfulPaint` (ms nach Navigationsbeginn); „davor“ heißt `networkRequestTime` ≤ `lcp`. Fehlt der gemessene
+ * Wert, bleiben `lcp` und `bytesDavor` leer (nie 0) und der Cache-Gipfel wird über alle Anfragen gesucht.
+ * `cacheGipfel`: eine große JSON-Datei kam mit `transferSize` 0 (Befund Q9k, `#/datenbank`: simulierter LCP dann ≈ 5 s, sonst ≈ 11,8 s; der gemessene LCP bleibt bei beiden unter 1,2 s).
+ */
+export function gemessenerLcp(bericht) {
+  const roh = bericht.audits?.metrics?.details?.items?.[0]?.observedLargestContentfulPaint
+  const lcp = typeof roh === 'number' ? Math.round(roh) : undefined
+  const items = (bericht.audits?.['network-requests']?.details?.items ?? []).filter((i) => typeof i.transferSize === 'number')
+  const davor = lcp === undefined ? items : items.filter((i) => i.networkRequestTime <= lcp)
+  const cacheGipfel = davor.some((i) => i.transferSize === 0 && i.resourceSize >= GROSSE_DATEI_BYTES && /\.json(\?|$)/.test(i.url))
+  return { lcp, bytesDavor: lcp === undefined ? undefined : davor.reduce((s, i) => s + i.transferSize, 0), cacheGipfel }
+}
+
+/** Eine Zeile je Lauf für das Protokoll: gemessener LCP, Bytes davor, Cache-Gipfel gekennzeichnet. */
+export function gemessenZeile(g) {
+  const lcp = g.lcp === undefined ? 'nicht gemessen' : `${g.lcp} ms`
+  const bytes = g.bytesDavor === undefined ? '–' : `${Math.round(g.bytesDavor / 1024)} KB`
+  return `gemessener LCP ${lcp}, davor angefragt ${bytes}${g.cacheGipfel ? ' [Cache-Gipfel: große JSON-Datei mit transferSize 0]' : ''}`
+}
+
 const median = (zahlen) => [...zahlen].sort((x, y) => x - y)[Math.floor(zahlen.length / 2)]
 
 /** Median je Kennzahl über die Läufe einer Seite; Bytes: Minimum, denn Nachlader kommen je nach Messende als feste Stufen obendrauf (Bericht 19.11.2026). */

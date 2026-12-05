@@ -1,8 +1,10 @@
 /**
  * Mängel-Register lesen (`data/maengel.json`, Entscheidung 16.11.2026, docs/wissen/maengel.md).
  *   node tools/maengel.mjs                          Übersicht je Art: offen, neu, behoben, Rückfall, Ausnahme, Wirkung, wer
+ *                                                   dazu Trend je Art (Δ offen, Δ Ausnahme, Δ behoben) gegen den Vorstand: `--gegen <ref>`, Standard der letzte Commit, der data/maengel.json vor dem aktuellen Stand änderte; ⚠ WARNUNG, wenn „offen“ nur durch Umbuchung in Ausnahmen fiel
  *   node tools/maengel.mjs --top 20 [--wer auto|hand|daniel]   die nächsten Titel nach Wirkung; gleiche Wirkung: Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor laufend vor Rang (`tr`)
  */
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -78,6 +80,45 @@ function main() {
   }
   const titel = lies('public/data/titles.json')
   for (const zeile of [...uebersicht(register), ...jahresZeilen(register, titel)]) console.log(zeile)
+  const vorstand = vorstandLesen(wurzel, wert('--gegen'))
+  const trend = vorstand.fehler ? [`Trend: ${vorstand.fehler}`] : [`Trend gegen ${vorstand.ref} (Stand ${vorstand.register.stand})`, ...trendZeilen(vorstand.register, register)]
+  for (const zeile of trend) console.log(zeile)
+}
+
+const git = (wurzel, ...argumente) => execFileSync('git', ['-C', wurzel, ...argumente], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] })
+
+/** Vorstand lesen (nur Git-Lesen, `git show <ref>:data/maengel.json`). Ohne `ref`: der letzte Commit, der die Datei vor dem aktuellen Stand änderte (stimmt die Arbeitsfassung mit HEAD überein, der zweite der Datei-Historie, sonst der erste). Kein Abbruch: Unlesbares gibt `{ fehler }`. */
+export function vorstandLesen(wurzel, ref) {
+  try {
+    if (!ref) {
+      const hashes = git(wurzel, 'log', '--format=%H', '-n', '2', '--', 'data/maengel.json').split('\n').filter(Boolean)
+      let gleich = false
+      try { gleich = git(wurzel, 'show', 'HEAD:data/maengel.json') === readFileSync(join(wurzel, 'data/maengel.json'), 'utf8') } catch { /* Datei nicht in HEAD */ }
+      ref = hashes[gleich ? 1 : 0]
+      if (!ref) return { fehler: 'kein früherer Stand von data/maengel.json im Klon (flach? `git fetch --deepen=50 origin zug`)' }
+    }
+    return { ref, register: JSON.parse(git(wurzel, 'show', `${ref}:data/maengel.json`)) }
+  } catch (e) {
+    return { fehler: `Vorstand ${ref ?? ''} nicht lesbar (${String(e.stderr || e.message).split('\n')[0]})` }
+  }
+}
+
+const mitVorzeichen = (n) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n)
+
+/** Reine Logik (Vorstand, Stand → Zeilen): je Art Δ offen, Δ Ausnahme, Δ behoben (Stand minus Vorstand); dazu eine Warnzeile, wenn „offen“ fiel, weil Ausnahmen stärker stiegen als behoben (Δ Ausnahme > 0 und > Δ behoben, Δ offen < 0). Arten ohne Änderung und Arten, die der Vorstand nicht kennt, fehlen. */
+export function trendZeilen(vorstand, stand) {
+  const zeilen = ['art'.padEnd(24) + 'Δoffen  Δausn  Δbeh']
+  const warnungen = []
+  for (const [art, z] of Object.entries(stand.zaehler)) {
+    const v = vorstand.zaehler?.[art]
+    if (!v) continue
+    const dOffen = z.offen - v.offen
+    const dAusnahme = z.ausnahme - v.ausnahme
+    const dBehoben = z.behoben - v.behoben
+    if (dOffen || dAusnahme || dBehoben) zeilen.push(art.padEnd(24) + [dOffen, dAusnahme, dBehoben].map((d) => mitVorzeichen(d).padStart(6)).join(' '))
+    if (dOffen < 0 && dAusnahme > 0 && dAusnahme > dBehoben) warnungen.push(`⚠ WARNUNG Mängel ${art}: offen −${-dOffen} durch Ausnahme (+${dAusnahme}), behoben ${mitVorzeichen(dBehoben)}`)
+  }
+  return [...zeilen, ...warnungen]
 }
 
 /** Weg-Mängel getrennt nach Erstausgabe: die Summe bleibt die der Übersicht, diese Zeilen zeigen nur, wie sie sich teilt. */

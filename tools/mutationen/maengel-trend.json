@@ -1,0 +1,14 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "trend: Vergleich umgedreht (Ausnahme < behoben)", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "dAusnahme > dBehoben", "ersetze": "dAusnahme < dBehoben" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Grenze Ausnahme >= behoben", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "dAusnahme > dBehoben", "ersetze": "dAusnahme >= dBehoben" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Δ-Ausnahme immer 0", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "const dAusnahme = z.ausnahme - v.ausnahme", "ersetze": "const dAusnahme = 0" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Δ-behoben immer 0", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "const dBehoben = z.behoben - v.behoben", "ersetze": "const dBehoben = 0" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Δ-offen umgedreht (Vorstand minus Stand)", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "const dOffen = z.offen - v.offen", "ersetze": "const dOffen = v.offen - z.offen" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Bedingung offen gefallen entfernt", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "dOffen < 0 && dAusnahme > 0 && ", "ersetze": "dAusnahme > 0 && " }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: Bedingung Ausnahme gestiegen entfernt", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "dOffen < 0 && dAusnahme > 0 && ", "ersetze": "dOffen < 0 && " }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "trend: unveränderte Art wird gezeigt", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "if (dOffen || dAusnahme || dBehoben) zeilen.push", "ersetze": "zeilen.push" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "vorstand: Standard immer erster Commit der Datei", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "ref = hashes[gleich ? 1 : 0]", "ersetze": "ref = hashes[0]" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "vorstand: Standard immer zweiter Commit der Datei", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "ref = hashes[gleich ? 1 : 0]", "ersetze": "ref = hashes[1]" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "vorstand: --gegen-Ref wird überschrieben (Standard greift immer)", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "if (!ref) {", "ersetze": "if (true) {" }], "tests": ["node tools/maengel.test.mjs"] }
+]

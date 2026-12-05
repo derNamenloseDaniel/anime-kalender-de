@@ -65,27 +65,28 @@ function nachmessungProben(pruefe: Pruefe): void {
 }
 
 /** Die Fälle vom 12.10.2026 (die ersten beiden, dann 16 mit Amazon-Suche aus AniList): Der Prime-Weg bleibt mit „🇩🇪 ?“ stehen, ein Nein zu einer anderen Adresse nimmt ihn nicht mit. */
-export function kanalWegeVorhanden(titles: Map<number, Title>): string[] {
-  const faelle: [number, string][] = [
-    [129188, 'B0D98PQ1FW'],
-    [21450, 'B0GXK7RJFW'],
-    [4155, 'B0DQM5BCFD'],
-    [18153, 'B0DNRB35F3'],
-    [20613, 'B0CVZYJVGK'],
-    [20629, 'B0H4R4DFWJ'],
-    [21256, 'B0CGXXZXLS'],
-    [21855, 'B0DNGCWNTR'],
-    [100010, '0L9N0LDY9E1X7N2OPZNAUBQLWP'],
-    [103871, '0JGAZGWGB8P5U7ATA79IKTYIF8'],
-    [107961, 'B0B6VQDB6D'],
-    [126791, '0FJOQHOAFIXXM8S33J6VVL4AHQ'],
-    [140439, 'B0CJRZY5ND'],
-    [178680, 'B0DZCJFGCL'],
-    [101316, 'B0CNPLLDZF'],
-    [1559, 'B0CBNSDCWH'],
-    [21676, 'B0FVF14Z73'],
-    [21851, 'B0CJPZFQ9H'],
-  ]
+export const KANAL_FAELLE: [number, string][] = [
+  [129188, 'B0D98PQ1FW'],
+  [21450, 'B0GXK7RJFW'],
+  [4155, 'B0DQM5BCFD'],
+  [18153, 'B0DNRB35F3'],
+  [20613, 'B0CVZYJVGK'],
+  [20629, 'B0H4R4DFWJ'],
+  [21256, 'B0CGXXZXLS'],
+  [21855, 'B0DNGCWNTR'],
+  [100010, '0L9N0LDY9E1X7N2OPZNAUBQLWP'],
+  [103871, '0JGAZGWGB8P5U7ATA79IKTYIF8'],
+  [107961, 'B0B6VQDB6D'],
+  [126791, '0FJOQHOAFIXXM8S33J6VVL4AHQ'],
+  [140439, 'B0CJRZY5ND'],
+  [178680, 'B0DZCJFGCL'],
+  [101316, 'B0CNPLLDZF'],
+  [1559, 'B0CBNSDCWH'],
+  [21676, 'B0FVF14Z73'],
+  [21851, 'B0CJPZFQ9H'],
+]
+
+export function kanalWegeVorhanden(titles: Map<number, Title>, faelle: [number, string][] = KANAL_FAELLE): string[] {
   return faelle
     .filter(([id, asin]) => !titles.get(id)?.streams?.some((s) => s.platform === 'primevideo' && s.url.includes(asin)))
     .map(([id, asin]) => `Titel ${id}: der Prime-Weg ${asin} (Kanal) fehlt im Bestand`)

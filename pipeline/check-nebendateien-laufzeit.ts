@@ -78,8 +78,17 @@ try {
   const quarantaeneDatei = join(tmp, 'quarantaene.json')
   writeFileSync(quarantaeneDatei, JSON.stringify([{ titleId: 900003, pruefung: 'probe', grund: 'x', releases: [] }]))
   process.env.BAU_QUARANTAENE = quarantaeneDatei
+  warnungen.length = 0
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
   pruefe('ein zurückgestellter Verschobener fehlt hinter dem Schalter, der andere bleibt', verschobenIds().join() === '900004', verschobenIds())
+  pruefe('der gestrichene Verschobene wird mit Zahl und Kennung gemeldet (kein stiller Ausfall)', warnungen.some((w) => w.includes('1 verschobene(r) Titel zurückgestellt') && w.includes('900003') && !w.includes('900004')), warnungen)
+  console.warn = echteWarnung
   delete process.env.BAU_QUARANTAENE
+  warnungen.length = 0
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
+  verschobenIds()
+  pruefe('ohne Quarantäne keine Meldung über gestrichene Verschobene', !warnungen.some((w) => w.includes('verschobene(r) Titel')), warnungen)
+  console.warn = echteWarnung
 
   /* 4. Kuratierte Quellen: kein `sagt` aus dem eigenen Termin. */
   const { quellenPflegen } = await import('./bau/nebendateien.ts')

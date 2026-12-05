@@ -310,6 +310,9 @@ export function schreibeOhneSynchro(
   const eintraege = ohneZurueckgestellte(ladeKatalogEintraege())
   /* Auch der aus dem Hauptbestand Verschobene: `stelleZurueck` findet ihn dort nicht mehr (Lauf 47477051846: 171630 kam so als „nachgetragen“ zurück). */
   const verschoben = ohneZurueckgestellte(verschobenRoh)
+  /* Spur statt stillem Ausfall: Diese Titel stehen weder hier noch in `meta.quarantaene` (die füllt nur `stelleZurueck`). */
+  const gestrichen = verschobenRoh.filter((t) => !verschoben.includes(t)).map((t) => t.id)
+  if (gestrichen.length) warn(`${gestrichen.length} verschobene(r) Titel zurückgestellt, auch nicht hinter dem Schalter: ${gestrichen.join(', ')}`)
   if (!eintraege.length) {
     /**
      * Kein Katalog — dann bleibt die zuletzt gebaute Datei **stehen**.

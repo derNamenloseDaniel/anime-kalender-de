@@ -1,0 +1,18 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[]},
+  {"name":"rubrikenAusHtml: nur Artikel mit Typ Article (NewsArticle fällt)","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"k['@type'] === 'Article' || k['@type'] === 'NewsArticle'","ersetze":"k['@type'] === 'Article'"}]},
+  {"name":"rubrikenAusHtml: nur NewsArticle (Article fällt)","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"k['@type'] === 'Article' || k['@type'] === 'NewsArticle'","ersetze":"k['@type'] === 'NewsArticle'"}]},
+  {"name":"rubrikenAusHtml: jeder Knoten statt Artikel","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"k['@type'] === 'Article' || k['@type'] === 'NewsArticle'","ersetze":"true"}]},
+  {"name":"rubrikenAusHtml: @graph ignoriert","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"(Array.isArray(wurzel['@graph']) ? wurzel['@graph'] : [wurzel])","ersetze":"[wurzel]"}]},
+  {"name":"rubrikenAusHtml: nur @graph (ohne Wurzelknoten)","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"(Array.isArray(wurzel['@graph']) ? wurzel['@graph'] : [wurzel])","ersetze":"(wurzel['@graph'] ?? [])"}]},
+  {"name":"rubrikenAusHtml: Zeichenkette fällt","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"typeof sektion === 'string' ? [sektion] : typeof","ersetze":"typeof sektion === 'string' ? [] : typeof"}]},
+  {"name":"rubrikenAusHtml: Liste/Objekt fällt","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"Object.values(sektion) : []","ersetze":"[] : []"}]},
+  {"name":"rubrikenAusHtml: nur Listen (Objekt fällt)","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"typeof sektion === 'object' && sektion !== null ? Object.values(sektion) : []","ersetze":"Array.isArray(sektion) ? sektion : []"}]},
+  {"name":"rubrikenAusHtml: kaputter Block beendet die Suche","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"      continue\n    }\n  }\n  return []","ersetze":"      return []\n    }\n  }\n  return []"}]},
+  {"name":"rubrikenAusHtml: Artikel ohne Rubrik beendet die Suche nicht (weitere Blöcke)","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":".map((s) => decodeEntities(s).trim()).filter(Boolean)","ersetze":".map((s) => decodeEntities(s).trim())"}]},
+  {"name":"rubrikenAusHtml: Entitäten bleiben","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":".map((s) => decodeEntities(s).trim())","ersetze":".map((s) => s.trim())"}]},
+  {"name":"rubrikenAusHtml: Leerraum bleibt","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":".map((s) => decodeEntities(s).trim())","ersetze":".map((s) => decodeEntities(s))"}]},
+  {"name":"rubrikenAusHtml: Nicht-Zeichenketten bleiben","aenderungen":[{"datei":"pipeline/lib/anime2you-artikel.ts","suche":"liste.filter((s): s is string => typeof s === 'string')","ersetze":"(liste as string[])"}]},
+  {"name":"--auswahl: Rubriken nicht aus der Seite gelesen","aenderungen":[{"datei":"pipeline/anime2you-extraktion.ts","suche":"aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html ?? '') })","ersetze":"aus.kandidaten.push(k)"}]},
+  {"name":"--auswahl: Rubriken leer","aenderungen":[{"datei":"pipeline/anime2you-extraktion.ts","suche":"rubriken: rubrikenAusHtml(html ?? '')","ersetze":"rubriken: []"}]}
+]

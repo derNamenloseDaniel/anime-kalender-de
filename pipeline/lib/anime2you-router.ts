@@ -15,7 +15,6 @@
  * Von den erklärten Artikeln liest Claude weiter jeden fünften (`istStichprobe`, nach Artikelkennung, damit die Auswahl nicht vom Lauf abhängt),
  * damit die Abweichung Regel gegen Claude weiter gemessen wird (Schattenschritt).
  */
-import { decodeEntities } from './feed.ts'
 import { leseBehauptungen, MONATE, type Behauptung } from './anime2you-regel.ts'
 import { norm } from './anime2you-schatten.ts'
 import { pruefeVorschlag } from './anime2you-vorschlag.ts'
@@ -25,24 +24,6 @@ export const STICHPROBE_ALLE = 5
 
 /** Streaming-Rubriken, in denen die Block-Familie vorkommt; gemessen an 232 Artikeln (Bericht 07.11.2026 und `anime2you-router-faelle.json`). */
 export const ERLAUBTE_RUBRIKEN = ['Crunchyroll', 'Netflix', 'Prime Video', 'Disney+', 'Paramount+', 'ADN', 'aniverse']
-
-/** Rubriken der Seite: `articleSection` des Artikel-Knotens im JSON-LD (Liste, Entitäten aufgelöst); leer, wenn die Seite keine nennt oder sie sich geändert hat. */
-export function rubrikenAusHtml(html: string): string[] {
-  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-    try {
-      const wurzel = JSON.parse(m[1]!) as { '@graph'?: unknown[] } & Record<string, unknown>
-      const knoten = (Array.isArray(wurzel['@graph']) ? wurzel['@graph'] : [wurzel]) as Record<string, unknown>[]
-      const artikel = knoten.find((k) => k['@type'] === 'Article' || k['@type'] === 'NewsArticle')
-      const sektion = artikel?.articleSection
-      // PHP schreibt eine Liste mit Lücke im Schlüssel als Objekt: {"1":"Netflix"} (Artikel 1062641).
-      const liste = typeof sektion === 'string' ? [sektion] : typeof sektion === 'object' && sektion !== null ? Object.values(sektion) : []
-      return liste.filter((s): s is string => typeof s === 'string').map((s) => decodeEntities(s).trim()).filter(Boolean)
-    } catch {
-      continue
-    }
-  }
-  return []
-}
 
 /** Der Vorschlag, wie ihn `pruefeVorschlag` aus einer Claude-Antwort liest. `art` ist „sprachfassung“: die Regel behauptet nur die deutsche Fassung auf dieser Plattform. */
 export function alsVorschlag(b: Behauptung): Record<string, unknown> {

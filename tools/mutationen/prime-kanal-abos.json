@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-termin-adressen.ts: Zweig primeSeiteMitKanalAbo weg",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-termin-adressen.ts", "suche": " ?? primeSeiteMitKanalAbo(r, titel, kanaele)", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-termin-adressen.ts: Karte am Aufrufort nicht durchgereicht",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-termin-adressen.ts", "suche": "adresseDesWegs(r, titelNachId.get(r.titleId), kanaele)", "ersetze": "adresseDesWegs(r, titelNachId.get(r.titleId))" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-anreichern.ts: Aufruf ohne Belegkarte",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-anreichern.ts", "suche": "kanaeleJeSeite(ladeHandbelege())", "ersetze": "new Map()" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Termin ohne Kanal nimmt jetzt auch Seiten",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "|| !r.kanal) return undefined", "ersetze": "|| false) return undefined" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Anbieter nicht mehr geprüft (Termin)",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "if (r.platform !== 'primevideo' || !r.kanal)", "ersetze": "if (!r.kanal)" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Wegkanal gleich → ungleich",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "kanalSchluessel(s.kanal) === kanal", "ersetze": "kanalSchluessel(s.kanal) !== kanal" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Wegkanal egal",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "(!s.kanal || kanalSchluessel(s.kanal) === kanal)", "ersetze": "true" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: genau ein Treffer → mindestens einer",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "treffer.length === 1 ?", "ersetze": "treffer.length >= 1 ?" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Seite des Weges (seite) nicht mehr gelesen",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "[s.url, s.seite].some", "ersetze": "[s.url].some" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Adresse des Weges (url) nicht mehr gelesen",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "[s.url, s.seite].some", "ersetze": "[s.seite].some" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Suchadresse als Weg erlaubt",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "      !istKeineTitelseite(s.url) &&\n", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Schlüssel ohne Titel",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "karte.get(`${titel.id}|${adressKern(a)}`)", "ersetze": "karte.get(`0|${adressKern(a)}`)" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: ADN-Alias weg",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "return k === 'adn' ? 'animedigital' : k", "ersetze": "return k" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: älterer Beleg gewinnt",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "(b.checkedAt ?? '').localeCompare(a.checkedAt ?? '')", "ersetze": "(a.checkedAt ?? '').localeCompare(b.checkedAt ?? '')" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: jeder Beleg überschreibt",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "if (!karte.has(`${c.anilistId}|${seite}`)) karte.set", "ersetze": "if (true) karte.set" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Seite aus der Notiz nicht mehr gelesen",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "new Set([adressKern(c.url), belegSeitenKern(c)])", "ersetze": "new Set([adressKern(c.url)])" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Beleg ohne Abos zählt mit",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "&& /Abos: /.test(c.note ?? '')", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  },
+  {
+    "name": "13-1-prime-kanal-abos.ts: Beleg anderer Anbieter zählt mit",
+    "aenderungen": [{ "datei": "pipeline/bau/13-1-prime-kanal-abos.ts", "suche": "c.platform === 'primevideo' && ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-prime-kanal-abos.ts"]
+  }
+]

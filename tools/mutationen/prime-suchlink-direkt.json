@@ -7,13 +7,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:22 === → !==",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:23 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "wege.length === 0",
         "ersetze": "wege.length !== 0",
-        "zeile": 22
+        "zeile": 23
       }
     ],
     "tests": [
@@ -21,13 +21,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:22 Zahl 0 → 1",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:23 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 22
+        "zeile": 23
       }
     ],
     "tests": [
@@ -35,13 +35,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:22 Argumente getauscht primeVerweisDesKanals",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:23 Argumente getauscht primeVerweisDesKanals",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(titel, r)",
-        "zeile": 22
+        "zeile": 23
       }
     ],
     "tests": [
@@ -49,13 +49,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:22 Parameter am Aufrufort entfernt primeVerweisDesKanals (1. von 2)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:23 Parameter am Aufrufort entfernt primeVerweisDesKanals (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(titel)",
-        "zeile": 22
+        "zeile": 23
       }
     ],
     "tests": [
@@ -63,13 +63,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:22 Parameter am Aufrufort entfernt primeVerweisDesKanals (2. von 2)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:23 Parameter am Aufrufort entfernt primeVerweisDesKanals (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(r)",
-        "zeile": 22
+        "zeile": 23
       }
     ],
     "tests": [
@@ -77,13 +77,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:31 || → &&",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:32 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "r.platform !== 'primevideo' || !r.kanal",
         "ersetze": "r.platform !== 'primevideo' && !r.kanal",
-        "zeile": 31
+        "zeile": 32
       }
     ],
     "tests": [
@@ -91,13 +91,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:31 !== → ===",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:32 !== → ===",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "r.platform !== 'primevideo'",
         "ersetze": "r.platform === 'primevideo'",
-        "zeile": 31
+        "zeile": 32
       }
     ],
     "tests": [
@@ -105,13 +105,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:33 Parameter am Aufrufort entfernt (titel.watchLinks ?? []).filter (1. von 1)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:34 Parameter am Aufrufort entfernt (titel.watchLinks ?? []).filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "(titel.watchLinks ?? []).filter(\n    (w) => w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) && w.name.toLowerCase().includes(marke),\n  )",
         "ersetze": "(titel.watchLinks ?? []).filter(\n    ,\n  )",
-        "zeile": 33
+        "zeile": 34
       }
     ],
     "tests": [
@@ -119,13 +119,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 && → ||",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) && w.name.toLowerCase().includes(marke)",
         "ersetze": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) || w.name.toLowerCase().includes(marke)",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -133,13 +133,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 && → ||",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url)",
         "ersetze": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) || !istKeineTitelseite(w.url)",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -147,13 +147,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 && → ||",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
         "ersetze": "w.kind === 'stream' || /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -161,13 +161,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 === → !==",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream'",
         "ersetze": "w.kind !== 'stream'",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -175,13 +175,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 Parameter am Aufrufort entfernt /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test (1. von 1)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 Parameter am Aufrufort entfernt /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "/^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
         "ersetze": "/^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test()",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -189,13 +189,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 Parameter am Aufrufort entfernt istKeineTitelseite (1. von 1)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 Parameter am Aufrufort entfernt istKeineTitelseite (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "istKeineTitelseite(w.url)",
         "ersetze": "istKeineTitelseite()",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -203,13 +203,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:34 Parameter am Aufrufort entfernt w.name.toLowerCase().includes (1. von 1)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:35 Parameter am Aufrufort entfernt w.name.toLowerCase().includes (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.name.toLowerCase().includes(marke)",
         "ersetze": "w.name.toLowerCase().includes()",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -217,13 +217,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:36 Anweisung → if (false)",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:37 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "return treffer.length === 1 ? treffer[0]!.url : undefined",
         "ersetze": "{ if (false) return treffer.length === 1 ? treffer[0]!.url : undefined }",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -231,13 +231,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:36 ?: Zweige vertauscht",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:37 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "treffer.length === 1 ? treffer[0]!.url : undefined",
         "ersetze": "treffer.length === 1 ? undefined : treffer[0]!.url",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -245,13 +245,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:36 === → !==",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:37 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "treffer.length === 1",
         "ersetze": "treffer.length !== 1",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -259,13 +259,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:36 Zahl 1 → 0",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:37 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -273,13 +273,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-1-termin-adressen.ts:36 Zahl 0 → 1",
+    "name": "pipeline/bau/13-1-termin-adressen.ts:37 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1260,20 +1260,6 @@
         "suche": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet', e)",
         "ersetze": "fehlerLog('[bau-anstoss] Läufe nicht lesbar, Bau wird trotzdem gestartet')",
         "zeile": 36
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
-    "name": "worker/src/bau-anstoss.ts:37 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "return null",
-        "ersetze": "{ if (false) return null }",
-        "zeile": 37
       }
     ],
     "tests": [

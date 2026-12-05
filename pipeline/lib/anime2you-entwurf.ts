@@ -29,6 +29,9 @@ const URTEILE: [(v: GespeicherterVorschlag) => boolean, string][] = [
   [(v) => v.warnungen.some((w) => TERMIN_WARNUNG.test(w)), 'Warnung zu Tag oder Uhrzeit'],
 ]
 
+/** Warum ein Vorschlag kein Termin ist (erste zutreffende Bedingung), sonst undefined; Entwurf und Übernahme (`anime2you-uebernahme.ts`) teilen sie. */
+export const unbelastbarGrund = (v: GespeicherterVorschlag): string | undefined => URTEILE.find(([trifft]) => trifft(v))?.[1]
+
 /** Der Slug, unter dem ein Handeintrag zu diesem Vorschlag stünde (Titel, bei Fernsehen der Sender). */
 export const entwurfSlug = (v: GespeicherterVorschlag): string => slugify(`${v.titel} ${v.plattform === 'tv' ? (v.sender ?? '') : ''}`)
 
@@ -79,8 +82,8 @@ function ohneTag(v: GespeicherterVorschlag, grund: string): string {
 /** Jeden Vorschlag einordnen; `bestand` sind die Einträge von `data/curated/`. */
 export function urteile(liste: GespeicherterVorschlag[], bestand: Bestandseintrag[]): Urteil[] {
   return liste.map((v) => {
-    const unbelastbar = URTEILE.find(([trifft]) => trifft(v))
-    if (unbelastbar) return { v, status: 'nicht belastbar', grund: ohneTag(v, unbelastbar[1]) }
+    const unbelastbar = unbelastbarGrund(v)
+    if (unbelastbar) return { v, status: 'nicht belastbar', grund: ohneTag(v, unbelastbar) }
     const treffer = bestandsTreffer(v, bestand)
     if (treffer) return { v, status: 'schon drin', grund: `Eintrag ${treffer.slug}: Titel, Weg und Starttag gleich` }
     const verwandt = verwandterEintrag(v, bestand)

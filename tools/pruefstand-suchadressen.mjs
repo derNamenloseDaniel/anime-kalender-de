@@ -12,15 +12,16 @@
 
 /**
  * @param {Array<{ url: string, titel?: string | null, plattform?: string }>} abgelegt Einträge aus `data/suchadressen-offen.json`
- * @param {Iterable<string>} vorgelegt Adressen der Erweiterungsliste (Schlüssel von `AK_PRIME_SUCHE`)
+ * @param {Iterable<string> | null} vorgelegt Adressen der Erweiterungsliste (Schlüssel von `AK_PRIME_SUCHE`); `null` = Liste nicht lesbar
  * @returns {{ ziele: Array<{ url: string, titel: string | null }>, ungeklaert: number }}
  */
 export function suchadressenFuerPille(abgelegt, vorgelegt) {
-  const vorgelegtSet = new Set(vorgelegt)
+  /* Ohne lesbare Erweiterungsliste (`null`) nicht still alles verwerfen: Dann gilt die Datei wie bisher ungefiltert. */
+  const vorgelegtSet = vorgelegt ? new Set(vorgelegt) : null
   const ziele = []
   let ungeklaert = 0
   for (const e of abgelegt) {
-    if (e.plattform === 'primevideo' && !vorgelegtSet.has(e.url)) {
+    if (vorgelegtSet && e.plattform === 'primevideo' && !vorgelegtSet.has(e.url)) {
       ungeklaert++
       continue
     }

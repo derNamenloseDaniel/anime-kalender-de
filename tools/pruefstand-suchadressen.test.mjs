@@ -29,6 +29,9 @@ pruefe(f.ziele.length === 1 && f.ziele[0].url === adresse(20) && f.ungeklaert ==
 const g = suchadressenFuerPille([...abgelegt.slice(0, 2), eintrag(99, 'crunchyroll')], [])
 pruefe(g.ziele.length === 1 && g.ziele[0].url === adresse(99) && g.ungeklaert === 2, 'andere Plattformen bleiben unverändert', g)
 
+const h = suchadressenFuerPille(abgelegt, null)
+pruefe(h.ziele.length === 20 && h.ungeklaert === 0, 'Liste nicht lesbar (null): nichts still verworfen', h)
+
 /* Erzeuger im Wegwerf-Ordner: Prüfstand-Anbieter und Erweiterungsliste tragen dieselbe Menge. */
 const wurzel = mkdtempSync(join(tmpdir(), 'suchadressen-pille-'))
 const schreibe = (pfad, inhalt) => {

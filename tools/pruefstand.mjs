@@ -354,7 +354,14 @@ let suchUngeklaert = 0
 try {
   const abgelegt = JSON.parse(readFileSync(resolve(wurzel, 'data/suchadressen-offen.json'), 'utf8'))
   /* Nur, was die Erweiterung auch vorlegt (05.12.2026): geprüfte Titel bleiben in der Datei, zählen hier nicht als Arbeit. */
-  const f = suchadressenFuerPille(abgelegt, Object.keys(listeLesen('extension/offene-amazon-suche.js', 'AK_PRIME_SUCHE')))
+  let vorgelegt = null // fehlt oder zerbricht die Liste, bleibt die Datei ungefiltert (kein stilles Verwerfen)
+  try {
+    const text = readFileSync(resolve(wurzel, 'extension/offene-amazon-suche.js'), 'utf8')
+    vorgelegt = Object.keys(JSON.parse(text.replace(/^globalThis.AK_PRIME_SUCHE = /, '')))
+  } catch {
+    console.log('Erweiterungsliste offene-amazon-suche.js nicht lesbar — Suchadressen ungefiltert')
+  }
+  const f = suchadressenFuerPille(abgelegt, vorgelegt)
   suchOffen = f.ziele
   suchUngeklaert = f.ungeklaert
 } catch {

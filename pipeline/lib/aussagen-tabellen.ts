@@ -69,8 +69,7 @@ export function titelUndZusatz(roh: string): { titel: string; zusatz?: string } 
   const titel = teile[0]!
   const zusatz = teile.slice(1)
   if (m) {
-    if (!zusatz.length && /^(?:Staffel|Season|Part|Teil|Cour)\b/i.test(m[2]!)) zusatz.push(m[2]!)
-    else if (zusatz.length) zusatz[zusatz.length - 1] += ` (${m[2]})`
+    if (zusatz.length) zusatz[zusatz.length - 1] += ` (${m[2]})`
     else zusatz.push(m[2]!)
   }
   return { titel, ...(zusatz.length ? { zusatz: zusatz.join(' – ') } : {}) }
@@ -178,8 +177,9 @@ export function aussagenAusTabellen(zeilen: string[], kopf: ArtikelKopf, z?: Ver
   let zellen = false
   for (let i = 0; i < zeilen.length; i++) {
     const zeile = zeilen[i]!
-    const dreiKopf = zeile === 'Titel' && /^(?:Termin|Alt)$/.test(zeilen[i + 1] ?? '') && /^(?:Format|Neu)$/.test(zeilen[i + 2] ?? '')
-    const fusioniert = dreiKopf ? `Titel ${zeilen[i + 1]} ${zeilen[i + 2]}` : zeile
+    const dreiZeilen = zeile === 'Titel' ? `Titel ${zeilen[i + 1] ?? ''} ${zeilen[i + 2] ?? ''}` : ''
+    const dreiKopf = DISC_KOPF.test(dreiZeilen) || VERSCHOBEN_KOPF.test(dreiZeilen)
+    const fusioniert = dreiKopf ? dreiZeilen : zeile
     if (DISC_KOPF.test(fusioniert) || VERSCHOBEN_KOPF.test(fusioniert)) {
       modus = DISC_KOPF.test(fusioniert) ? 'disc' : 'verschoben'
       zellen = dreiKopf

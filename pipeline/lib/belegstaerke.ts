@@ -90,7 +90,7 @@ export function ladeBelegsignale(releases: Release[]): Belegsignale {
     /* `nichtImBestand`: bewusst nicht geführter Titel, kein Beleg für den Bestand. */
     handbelegt: new Set(checks.filter((c) => c.dub === true && !c.nichtImBestand).map((c) => c.anilistId)),
     kartei: karteiTitel(),
-    tv: new Set(releases.filter((r) => r.platform === 'tv').map((r) => r.titleId)),
+    tv: new Set(releases.filter((r) => r.platform === 'tv' && !r.slug.startsWith('auto-a2y-')).map((r) => r.titleId)),
     forum: forumTitel(checks),
     justwatch: ladeJustwatchDeutschOhneAmazon(),
   }

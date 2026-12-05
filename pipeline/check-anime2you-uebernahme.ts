@@ -5,6 +5,7 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { alsMeldung, HOECHSTENS_JE_LAUF, unbelastbar, uebernahmeAus, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
+import { ladeBelegsignale } from './lib/belegstaerke.ts'
 import { autoReleaseWidersprueche } from './lib/auto-release-pruefung.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 
@@ -124,6 +125,11 @@ const cartoonPasst = lauf([basis], { titel: [], cartoons: [titel(-9, 'Prinzessin
 pruefe('Cartoon mit Start im Jahr des Termins ist ein Treffer', cartoonPasst.releases[0]?.titleId === -9, cartoonPasst.gezaehlt)
 const cartoonAlt = lauf([basis], { titel: [], cartoons: [titel(-9, 'Prinzessin Mononoke', { jpYear: 1990, format: 'MOVIE' })] })
 pruefe('Cartoon von 1990 ist nicht der Titel einer Meldung von 2026', cartoonAlt.releases.length === 0 && cartoonAlt.verluste[0]?.grund === 'ohneTitel', cartoonAlt.verluste)
+console.log('\nÜbernahme: Belegstärke (PR-Datenbau 6049: Digimon 97734 wurde „high“)')
+const tvSignal = ladeBelegsignale([...eins.releases, { ...handTermin(), titleId: 999 }]).tv
+pruefe('ein TV-Termin aus einer Claude-Lesung ist keine TV-Programmdaten', !tvSignal.has(164))
+pruefe('ein gepflegter TV-Termin zählt weiter', tvSignal.has(999))
+
 console.log('\nÜbernahme: Staffel, Film und Titel im Zitat (Stichprobe 05.12.2026)')
 const spy = (zitat: string, names: string[]) => lauf([discVon('Spy x Family', { zitat })], { titel: names.map((n, i) => titel(300 + i, n, { format: 'TV' })) })
 const s2 = 'Spy x Family – Staffel 2 (Gesamtausgabe) 11.12. DVD & Blu-ray'

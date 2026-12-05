@@ -42,5 +42,6 @@
   {"name":"Film im Zitat an der Serie erlaubt","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"if (FILM_IM_ZITAT.test(v.zitat) && t.format !== 'MOVIE') return false","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
   {"name":"Film im Zitat: auch ein Film-Titel wird abgewiesen","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"FILM_IM_ZITAT.test(v.zitat) && t.format !== 'MOVIE'","ersetze":"FILM_IM_ZITAT.test(v.zitat)"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
   {"name":"Titel muss nicht im Zitat stehen","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"if (!glatt(v.zitat).includes(glatt(v.titel))) return","ersetze":"if (false) return"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
+  {"name":"Belegstärke: Claude-TV-Termin zählt als TV-Programmdaten","aenderungen":[{"datei":"pipeline/lib/belegstaerke.ts","suche":" && !r.slug.startsWith('auto-a2y-')","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
   {"name":"Meldung für die Quellenprüfung ohne Sprachzusage","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"...(v.sprache.startsWith('deutsch') ? { dub: 'zugesagt' } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]}
 ]

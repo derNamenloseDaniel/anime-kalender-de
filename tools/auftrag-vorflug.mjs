@@ -13,6 +13,7 @@
 import { mitLimit } from './kind-mit-limit.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { todayIso } from '../shared/time.ts'
 
 export const BASIS = 'origin/zug'
 const TAGE_GEMERGT = 3
@@ -171,5 +172,5 @@ export function main(argv, text, abruf, heute, ausgabe = console.log) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const datei = process.argv.slice(2).find((a) => !a.startsWith('--'))
   const text = readFileSync(datei ?? 0, 'utf8')
-  process.exitCode = main(process.argv.slice(2), text, echterAbruf(), new Date().toISOString().slice(0, 10))
+  process.exitCode = main(process.argv.slice(2), text, echterAbruf(), todayIso())
 }

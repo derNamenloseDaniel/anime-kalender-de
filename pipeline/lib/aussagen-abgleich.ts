@@ -8,7 +8,8 @@ import { readJson } from './util.ts'
 
 export interface Bestand {
   /** Was der Kalender zu diesem Titel und Anbieter schon führt. */
-  status: 'neu' | 'bekannt' | 'abweichend' | 'ohne-zuordnung'
+  /** `nicht-abgeglichen`: Disc- und TV-Aussagen (noch) ohne Vergleich mit dem Bestand — kein „neu“, das wäre behauptet. */
+  status: 'neu' | 'bekannt' | 'abweichend' | 'ohne-zuordnung' | 'nicht-abgeglichen'
   release?: { slug: string; firstEpisodeDate?: string }
   ankuendigung?: { omuAb: string; synchro: string }
   hatSynchroBelege?: boolean

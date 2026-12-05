@@ -17,8 +17,21 @@ export type AussageArt =
   | 'omu-start'
   /** Nur die Zusage einer Synchro, ohne Termin (Crunchyrolls Synchro-Artikel, „Hinweis: Synchronisation angekündigt"). */
   | 'synchro-angekuendigt'
+  /** Disc-Tabelle („Titel Termin Format"): Erscheinungstermin einer DVD/Blu-ray. Sagt nichts über die Sprache. */
+  | 'disc'
+  /** Verschiebungsliste („Titel Alt Neu"): `datum` ist der neue, `altDatum` der alte Termin. */
+  | 'disc-verschoben'
+  /** TV-Guide-Zeile („Sender · Folge 7-8 · Montag um 20:55 Uhr") oder `Sendezeit:` eines Blocks. */
+  | 'tv'
 
-export type Leser = 'anime2you-sammel' | 'crunchyroll-lineup' | 'crunchyroll-synchros'
+export type Leser = 'anime2you-sammel' | 'anime2you-tabelle' | 'crunchyroll-lineup' | 'crunchyroll-synchros'
+
+/** Gezählte Auslassungen eines Lesers: Grund → Anzahl. Nichts, was der Leser nicht übernimmt, verschwindet unbenannt. */
+export type Verwerfungen = Record<string, number>
+
+export function zaehle(z: Verwerfungen | undefined, grund: string): void {
+  if (z) z[grund] = (z[grund] ?? 0) + 1
+}
 
 export interface Aussage {
   quelle: { url: string; veroeffentlicht: string; aktualisiert?: string; leser: Leser }
@@ -33,12 +46,26 @@ export interface Aussage {
   kanal?: string
   /** ISO-Tag; „JJJJ-MM", wo der Artikel nur den Monat nennt (ankert dann keinen Japan-Start). */
   datum?: string
-  /** Woher der Tag stammt: ausdrücklich genannt, OmU-Start, oder „ab sofort" = Tag der Meldung. */
-  datumBedeutung?: 'genannt' | 'omu-start' | 'tag-der-meldung'
+  /** Woher der Tag stammt: ausdrücklich genannt, OmU-Start, „ab sofort" = Tag der Meldung, oder aus Kalenderwoche und Wochentag abgeleitet (TV-Guide). */
+  datumBedeutung?: 'genannt' | 'omu-start' | 'tag-der-meldung' | 'abgeleitet-kw'
   deutsch: Deutsch
   woechentlich?: boolean
-  /** „HH:MM", nur wenn der Artikel sie nennt — nie geraten. */
+  /** „HH:MM", nur wenn der Artikel sie nennt — nie geraten. Bei zwei Zeiten (OmU und Dub) die der deutschen Fassung. */
   zeit?: string
+  /** „HH:MM" der Untertitelfassung, wenn der Artikel OmU und Dub getrennt nennt („16:00 Uhr (OmU) und 17:00 Uhr (Dub)"). */
+  zeitOmu?: string
+  /** „Verfügbar bis:" — letzter Tag im Katalog. */
+  bis?: string
+  /** Vorheriger Termin einer Verschiebung (`disc-verschoben`). */
+  altDatum?: string
+  /** Disc: Verlag (Kopf der Tabelle) und Format („Blu-ray", „DVD"). */
+  verlag?: string
+  format?: string
+  /** TV: Sender und die Folgenangabe der Zeile, wörtlich („Folge 7-8", „Letzte Folge (1122)"). */
+  sender?: string
+  folge?: string
+  /** Anbieter, den der Artikel nennt und der keine `PlatformId` hat („JustWatch TV") — wörtlich, damit er nicht still fehlt. */
+  anbieterText?: string
   /** Alle Folgen an einem Tag („12 (komplett)"); eine Spanne („93 bis 206") steht in `zusatz`. */
   folgen?: number
   /** Handlungstext des Artikels, falls vorhanden (Crunchyroll: offizieller Text). */

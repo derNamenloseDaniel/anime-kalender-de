@@ -151,6 +151,7 @@ try {
   const gruppenErg = await filter({ t1: new Map([[url, auswertung([1], [1, 2, 3, 4])]]), t2: new Map([[url, auswertung([2, 3], [1, 2, 3, 4])]]) }, gruppe)
   pruefe('Gruppe: Zeile 2 und 3 nur vom Gruppentest gedeckt: laufen und nennen den Test', gruppenErg.fahren.map((m) => m.name).join() === 'tools/x.mjs:2,tools/x.mjs:3,tools/x.mjs:1' && gruppenErg.gedecktVon.join() === 'tools/x.mjs:2 <- t2,tools/x.mjs:3 <- t2')
   pruefe('Gruppe: Zeile 4 von keinem Test gedeckt bleibt ungetestet, Zeile 1 (vom Namenstest) wird nicht als Gruppendeckung genannt', gruppenErg.ungetestet.join() === 'tools/x.mjs:4' && !gruppenErg.gedecktVon.some((e) => e.startsWith('tools/x.mjs:1 ') || e.startsWith('tools/x.mjs:4 ')))
+  pruefe('Gruppe: ein einzelner Test (Zeile 1 ausgeführt, Zeile 4 unbekannt) nennt keine Gruppendeckung', ergebnis.gedecktVon.length === 0)
   const gezaehlt = []
   await coverageVorfilter(fahrbar, w2, (befehl) => (gezaehlt.push(befehl), new Map()))
   pruefe('Vorfilter: jeder Testbefehl wird nur einmal gefahren', gezaehlt.join() === 't1')

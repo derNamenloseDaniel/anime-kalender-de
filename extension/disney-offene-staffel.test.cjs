@@ -140,7 +140,7 @@ async function main() {
       ergebnisse: [],
       melden: () => {},
     })
-    vm.runInContext(`${quelle.slice(von, bis)}\nthis.start = vielleichtPruefen`, ktx)
+    vm.runInContext(`const zeigeUebersicht = () => {}\n${quelle.slice(von, bis)}\nthis.start = vielleichtPruefen`, ktx)
     await ktx.start()
     return { ...protokoll, gesendet: kasten2.gesendet }
   }

@@ -47,7 +47,7 @@ pruefe('nur Zurückgestellte: 0 offen', nurRuhend.offen === 0 && nurRuhend.zurue
 
 pruefe('Pille: 2 offen und 6 zurückgestellt', kontext.akDisneyPilleText(2, z) === 'Anime-Kalender: 2 offen · 6 zurückgestellt bis 7.11.', kontext.akDisneyPilleText(2, z))
 pruefe('Pille: nur Zurückgestellte sagt nicht „alles gemeldet“', kontext.akDisneyPilleText(0, nurRuhend) === 'Anime-Kalender: 6 zurückgestellt bis 7.11.', kontext.akDisneyPilleText(0, nurRuhend))
-pruefe('Pille: ohne alles „alles gemeldet“', kontext.akDisneyPilleText(0, { offen: 0, zurueck: 0, bis: null }) === 'Anime-Kalender: alles gemeldet ✓')
+pruefe('Pille: ohne alles „Anime-Kalender ✓“ (wie Netflix)', kontext.akDisneyPilleText(0, { offen: 0, zurueck: 0, bis: null }) === 'Anime-Kalender ✓')
 pruefe('Kopf der Liste: Zurückgestellte stehen mit Datum da', kontext.akDisneyKopfText(nurRuhend) === '6 zurückgestellt bis 7.11.' && kontext.akDisneyKopfText(z) === '2 Titel zu prüfen')
 pruefe('Zeile: zurückgestellt mit Datum, ohne Grundbehauptung (Gebiet und Startseite sind verschiedene Gründe)', kontext.akDisneyZeilenText(alle[0], z.bis) === 'zurückgestellt bis 7.11.', kontext.akDisneyZeilenText(alle[0], z.bis))
 pruefe('Zeile: sonst Staffeln und ca. Folgen', kontext.akDisneyZeilenText(alle[7], null) === '1 Staffel, ca. 12 Folgen', kontext.akDisneyZeilenText(alle[7], null))

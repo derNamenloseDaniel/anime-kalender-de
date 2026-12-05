@@ -16,6 +16,7 @@ import { berlinToUtc } from '../../shared/time.ts'
 import { lesungFaellig, lesungAusFolgenliste, deutscheStaffel, nachLesung, serieAusSlug, staffelAbgeloest, standFuer, urteil, type Lesung, type ZielStand } from '../../shared/ausbleiben-messen.ts'
 import { imTagesfenster } from './push-fenster.ts'
 import { fehlerLog } from './werte.ts'
+import { protokolliere } from './ausbleiben-protokoll.ts'
 
 export const SCHALTER_SCHLUESSEL = 'ausbleiben/schalter'
 export const STAND_SCHLUESSEL = 'ausbleiben/stand.json'
@@ -145,7 +146,8 @@ export async function ausbleibenMessen(env: MessEnv, jetzt: Date, ladeTermine: (
   if (!ziele.some((z) => lesungFaellig({ slotMs: z.slotMs }, jetztMs))) return `ziele=${ziele.length} dran=0`
   const gespeichert = ((await leseJson(env, STAND_SCHLUESSEL)) as StandDatei | null) ?? {}
   const stand: StandDatei = {}
-  for (const [k, s] of Object.entries(gespeichert)) if (jetztMs - s.slotMs <= STAND_AUFBEWAHREN_MS) stand[k] = s
+  const abgelaufen: StandDatei = {} // fällt aus dem Stand, wird aber noch protokolliert, falls es dort fehlt
+  for (const [k, s] of Object.entries(gespeichert)) (jetztMs - s.slotMs <= STAND_AUFBEWAHREN_MS ? stand : abgelaufen)[k] = s
   const dran = waehleDran(ziele, stand, jetztMs)
   if (dran.length === 0) return `ziele=${ziele.length} dran=0`
   if (await gesperrt(env, jetztMs)) return `ziele=${ziele.length} dran=${dran.length} gesperrt`
@@ -164,8 +166,12 @@ export async function ausbleibenMessen(env: MessEnv, jetzt: Date, ladeTermine: (
     stand[z.schluessel] = { ...nachLesung(alt, r.lesung, jetztMs), ...(r.staffel ? { staffel: r.staffel } : {}) }
     zaehl[urteil(stand[z.schluessel])]++
   }
+  const alle: StandDatei = { ...abgelaufen, ...stand }
+  const fall = await protokolliere(env.BELEGE, alle, jetztMs)
+  for (const k of Object.keys(stand)) stand[k] = alle[k]
   await env.BELEGE.put(STAND_SCHLUESSEL, JSON.stringify(stand), { httpMetadata: { contentType: 'application/json' } })
-  return `ziele=${ziele.length} dran=${dran.length} ${JSON.stringify(zaehl)}${stopp ? ` gestoppt: ${stopp}` : ''}`
+  const protokoll = fall.fehler ? ' protokoll=FEHLER' : fall.neu > 0 ? ` protokoll=+${fall.neu}` : ''
+  return `ziele=${ziele.length} dran=${dran.length} ${JSON.stringify(zaehl)}${protokoll}${stopp ? ` gestoppt: ${stopp}` : ''}`
 }
 
 /** Wie `ausbleibenMessen`, mit Protokollzeile und aufgefangenem Fehler (ein Fehler hier darf den Push-Takt nicht stören). */

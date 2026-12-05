@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
+const wurzel = process.env.AK_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..')
 const lies = (p) => JSON.parse(readFileSync(join(wurzel, p), 'utf8'))
 
 /** Wer eine Zeile abbaut: `auto:…`, `hand:…` oder `daniel` → die Klasse davor. */

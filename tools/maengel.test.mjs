@@ -3,7 +3,7 @@
  * Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor späterem Termin vor keinem, dann laufend vor beendet, dann Titelrang `tr`; Filter `--wer`.
  */
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -127,6 +127,22 @@ try {
   writeFileSync(join(wurzel, 'data/maengel.json'), JSON.stringify(reg({ a: zaehler(1, 8, 0) })))
   assert.equal(vorstandLesen(wurzel).ref, vier, 'Arbeitsfassung weicht von HEAD ab: HEAD ist der Vorstand')
   assert.match(vorstandLesen(wurzel, 'gibt-es-nicht').fehler, /nicht lesbar/, 'unbekannter Ref: Fehler statt Abbruch')
+  /* main als Prozess (AK_ROOT = Wegwerf-Repo): --gegen wird durchgereicht, Trend und Warnung erscheinen auf stdout. */
+  const lauf = (umgebung, ...argumente) => spawnSync('node', [join(import.meta.dirname, 'maengel.mjs'), ...argumente], { env: { ...process.env, ...umgebung }, encoding: 'utf8', timeout: 30_000 })
+  mkdirSync(join(wurzel, 'public/data'), { recursive: true })
+  writeFileSync(join(wurzel, 'public/data/titles.json'), '[]')
+  schreibe(wurzel, { a: zaehler(5, 4, 0) }, 'fünf')
+  const gegenEins = lauf({ AK_ROOT: wurzel }, '--gegen', eins)
+  assert.equal(gegenEins.status, 0, gegenEins.stderr)
+  assert.match(gegenEins.stdout, new RegExp(`Trend gegen ${eins}`), '--gegen erreicht vorstandLesen')
+  assert.match(gegenEins.stdout, /⚠ WARNUNG Mängel a: offen −5 durch Ausnahme \(\+4\), behoben ±0/, 'Warnzeile auf stdout')
+  const standard = lauf({ AK_ROOT: wurzel })
+  assert.match(standard.stdout, /Trend gegen /, 'ohne --gegen: Standard-Vorstand, Trend steht da')
+  assert.ok(!standard.stdout.includes(`Trend gegen ${eins}`), 'ohne --gegen nicht der Ref von eben')
+  const unbekannt = lauf({ AK_ROOT: wurzel }, '--gegen', 'gibt-es-nicht')
+  assert.match(unbekannt.stdout, /^Trend: Vorstand gibt-es-nicht nicht lesbar/m, 'Fehler wird als Zeile gezeigt, Exit 0')
+  assert.equal(unbekannt.status, 0)
+  assert.match(lauf({}).stdout, /^Mängel am /m, 'ohne AK_ROOT: Standardwurzel ist das Repo des Werkzeugs')
   gitIn(einzel, 'init', '-q')
   schreibe(einzel, {}, 'nur')
   assert.match(vorstandLesen(einzel).fehler, /kein früherer Stand/, 'nur ein Commit der Datei: Hinweis auf flachen Klon')

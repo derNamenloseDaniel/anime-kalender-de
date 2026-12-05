@@ -10,5 +10,10 @@
   { "name": "trend: unveränderte Art wird gezeigt", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "if (dOffen || dAusnahme || dBehoben) zeilen.push", "ersetze": "zeilen.push" }], "tests": ["node tools/maengel.test.mjs"] },
   { "name": "vorstand: Standard immer erster Commit der Datei", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "ref = hashes[gleich ? 1 : 0]", "ersetze": "ref = hashes[0]" }], "tests": ["node tools/maengel.test.mjs"] },
   { "name": "vorstand: Standard immer zweiter Commit der Datei", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "ref = hashes[gleich ? 1 : 0]", "ersetze": "ref = hashes[1]" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "main: --gegen nicht durchgereicht", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "vorstandLesen(wurzel, wert('--gegen'))", "ersetze": "vorstandLesen(wurzel)" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "main: Trend wird nicht ausgegeben", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "for (const zeile of trend) console.log(zeile)", "ersetze": "void trend" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "main: Fehlerzweig vertauscht", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "const trend = vorstand.fehler ?", "ersetze": "const trend = !vorstand.fehler ?" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "main: Standardwurzel statt AK_ROOT immer", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "process.env.AK_ROOT || ", "ersetze": "" }], "tests": ["node tools/maengel.test.mjs"] },
+  { "name": "main: Standardwurzel falsch", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "import.meta.url)), '..')", "ersetze": "import.meta.url)), 'x')" }], "tests": ["node tools/maengel.test.mjs"] },
   { "name": "vorstand: --gegen-Ref wird überschrieben (Standard greift immer)", "aenderungen": [{ "datei": "tools/maengel.mjs", "suche": "if (!ref) {", "ersetze": "if (true) {" }], "tests": ["node tools/maengel.test.mjs"] }
 ]

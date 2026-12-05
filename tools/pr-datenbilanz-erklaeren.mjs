@@ -31,9 +31,12 @@ export function textNennt(text, rec, kennungen = genannteKennungen(text)) {
 }
 
 /** Nennt eine hinzugefügte Zeile einer Handdatei den Titel direkt (Slug oder `id: N`, `titleId: N`, `kennung: N`)? */
-export function handNennt(zeilen, rec) {
-  const idMuster = new RegExp(String.raw`(?:^|[^A-Za-z])(?:title_?id|id|kennung)\W{0,4}${rec.id}(?!\d)`, 'i')
-  return zeilen.some((z) => idMuster.test(z) || (rec.slug && nenntWort(z, rec.slug)))
+export function handNennt(zeilen, rec, klein) {
+  // Ein Text statt je Zeile ein Suchlauf, und `includes` vor dem Muster: bei großen Handdiffs (Replay: 36 s) wächst sonst Titel × Text.
+  const text = Array.isArray(zeilen) ? zeilen.join('\n') : zeilen
+  const k = klein ?? text.toLowerCase()
+  if (k.includes(String(rec.id)) && new RegExp(String.raw`(?:^|[^A-Za-z])(?:title_?id|id|kennung)\W{0,4}${rec.id}(?!\d)`, 'i').test(text)) return true
+  return Boolean(rec.slug && k.includes(rec.slug.toLowerCase()) && nenntWort(text, rec.slug))
 }
 
 const ART_WOERTER = [
@@ -69,8 +72,10 @@ const betrifft = (recs, art, r) => recs.filter((rec) => rec.arten[art] && (!r ||
 export function erklaere(recs, { text = '', handzeilen = [] }) {
   const kennungen = genannteKennungen(text)
   const grund = new Map(recs.map((rec) => [rec.id, {}]))
+  const handText = handzeilen.join('\n')
+  const handKlein = handText.toLowerCase()
   for (const rec of recs) {
-    const wie = textNennt(text, rec, kennungen) ? 'PR-Text' : handNennt(handzeilen, rec) ? 'Handdatei' : null
+    const wie = textNennt(text, rec, kennungen) ? 'PR-Text' : handNennt(handText, rec, handKlein) ? 'Handdatei' : null
     if (wie) for (const art of Object.keys(rec.arten)) grund.get(rec.id)[art] = wie
   }
   const sammel = sammelzeilen(text).map((s) => {

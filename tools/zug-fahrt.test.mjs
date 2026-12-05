@@ -316,7 +316,7 @@ const UMFANG = logZeile('Kette – Bau und Installation', '  pipeline: Überlän
   const r = probeWelt(UMFANG, 'success')
   pruefe('main grün, Ratsche gerissen, Basisgrenze (Zug vor main) hält → art ratsche, nichts zurücknehmen', /"art":"ratsche","ratsche":"umfang","fall":"ratsche"/.test(r.kommentar) && !/Revert-Plan/.test(r.kommentar), r.kommentar)
   pruefe('Ratschen-Zustand im Log: Wert, Grenze main, Basis, Deutung', /Ratsche umfang:pipeline:funktionen \(Kette – Bau und Installation\): Wert 8986, Grenze main 8964, Basis 8986 → Senkung auf main/.test(r.kommentar), r.kommentar)
-  pruefe('Probe-PR wird geschlossen und sein Zweig gelöscht', r.schreib.includes('pr close 8 --delete-branch'), r.schreib)
+  pruefe('Probe-PR wird geschlossen und sein Zweig gelöscht', r.schreib.includes('pr close 8'), r.schreib)
 }
 {
   const r = probeWelt(logZeile('Kette – Bau und Installation', '  pipeline: Überlänge der funktionen 8990 statt höchstens 8964'), 'success')
@@ -341,7 +341,7 @@ const UMFANG = logZeile('Kette – Bau und Installation', '  pipeline: Überlän
   const c = ctx(w, gh)
   urteil(c, 'zug-probe', '6')
   pruefe('Probe fertig, aber keine rote Fahrt (z. B. schon neu gefahren) → nichts zu tun', /keine rote Fahrt/.test(c.zeilen.join('\n')), c.zeilen)
-  pruefe('… und der Probe-PR wird trotzdem aufgeräumt', schreib.includes('pr close 8 --delete-branch'), schreib)
+  pruefe('… und der Probe-PR wird trotzdem aufgeräumt', schreib.includes('pr close 8'), schreib)
 }
 {
   const r = probeWelt(UMFANG, 'success')
@@ -431,9 +431,36 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
 }
 {
   const r = probeWelt(UMFANG, 'success', { 'zug-probe': 8 })
-  pruefe('kein Fahrt-PR offen → kein Kommentar, der Probe-PR wird trotzdem geschlossen', !r.schreib.some((s) => s.startsWith('pr comment')) && r.schreib.includes('pr close 8 --delete-branch'), r.schreib)
+  pruefe('kein Fahrt-PR offen → kein Kommentar, der Probe-PR wird trotzdem geschlossen', !r.schreib.some((s) => s.startsWith('pr comment')) && r.schreib.includes('pr close 8'), r.schreib)
   const q = probeWelt(UMFANG, 'success', { 'zug-fahrt': 7 })
   pruefe('kein Probe-PR offen → kein pr close', q.schreib.some((s) => s.startsWith('pr comment 7')) && !q.schreib.some((s) => s.startsWith('pr close')), q.schreib)
+  // Schließen der Probe: Das Workflow-Token (gh) darf keinen Zweig löschen (HTTP 403), das Löschen geht nur über den Push des Checkouts (App-Token).
+  const llb = (gh) => (args) => {
+    if (args.includes('--delete-branch')) throw new Error('failed to delete remote branch zug-probe: HTTP 403: Resource not accessible by integration')
+    return gh(args)
+  }
+  const mitZweigen = () => {
+    const f = weltMitFahrt()
+    const kopf = refOrigin(f.w, 'refs/heads/main')
+    for (const z of ['zug-probe', 'zug-probe-alt', 'zug-halt', 'feature/x']) f.w.git(['push', '-q', 'origin', `${kopf}:refs/heads/${z}`])
+    return f
+  }
+  const f1 = mitZweigen()
+  const r1 = probeWelt(UMFANG, 'success', undefined, f1, { huelle: llb })
+  pruefe('Probe fertig: Zweig zug-probe ist auf origin gelöscht, ohne dass gh ihn löscht', r1.exit === 0 && !hatRef(f1.w, 'refs/heads/zug-probe') && r1.schreib.includes('pr close 8'), { schreib: r1.schreib, zeilen: r1.c.zeilen })
+  pruefe('… Fahrt-Zweig, Halt-Zweig, Namensvetter, zug und fremder Zweig bleiben', ['zug-fahrt', 'zug-probe-alt', 'zug-halt', 'zug', 'feature/x'].every((z) => hatRef(f1.w, `refs/heads/${z}`)))
+  const f2 = mitZweigen()
+  const r2 = probeWelt(UMFANG, 'success', { 'zug-fahrt': 7 }, f2, { huelle: llb })
+  pruefe('kein Probe-PR (schon geschlossen), Zweig liegt noch → wird trotzdem gelöscht, andere bleiben', !hatRef(f2.w, 'refs/heads/zug-probe') && !r2.schreib.some((s) => s.startsWith('pr close')) && hatRef(f2.w, 'refs/heads/zug-probe-alt') && hatRef(f2.w, 'refs/heads/zug-fahrt'), r2.schreib)
+  const f3 = mitZweigen()
+  const r3 = probeWelt(UMFANG, 'success', undefined, f3, { huelle: llb, extra: { trocken: true } })
+  pruefe('trocken: zug-probe bleibt', hatRef(f3.w, 'refs/heads/zug-probe') && r3.schreib.length === 0)
+  const f4 = weltMitFahrt()
+  const r4 = probeWelt(UMFANG, 'success', undefined, f4, { huelle: llb })
+  pruefe('Zweig zug-probe fehlt schon → kein Fehler, keine Warnung', r4.exit === 0 && !r4.c.zeilen.some((z) => /WARNUNG/.test(z)), r4.c.zeilen)
+  const f5 = mitZweigen()
+  const r5 = probeWelt(UMFANG, 'success', undefined, f5, { huelle: llb, extra: { git: (a) => { if (a[0] === 'push' && a.includes('--delete')) throw new Error('abgelehnt'); return f5.w.git(a) } } })
+  pruefe('Löschen scheitert → Warnung im Log, Exit unverändert', r5.exit === 0 && r5.c.zeilen.some((z) => /WARNUNG Probe-Zweig zug-probe nicht gelöscht/.test(z)), r5.c.zeilen)
   const { w } = weltMitFahrt()
   const zu = { prs: { 'zug-fahrt': 7 }, lauf: { 9: { databaseId: 9, headSha: 'a'.repeat(40), status: 'completed', conclusion: 'failure' } } }
   const { gh } = fakeGh(zu)
@@ -714,7 +741,7 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
   pruefe('scharf, art main → Exit 1, Zweig zug-halt mit Grund in der Nachricht', r.exit === 1 && hatRef(r.w, 'refs/heads/zug-halt') && r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`, r.c.zeilen)
   pruefe('… Halt-Commit auf dem Fahrt-Kopf (Baum gleich), zug unverändert, kein Kommentar an einen Unter-PR', refOrigin(r.w, 'refs/heads/zug-halt^') === refOrigin(r.w, 'refs/heads/zug-fahrt') && refOrigin(r.w, 'refs/heads/zug') === zugVorher && !r.schreib.some((s) => /^pr comment 10[12] /.test(s)), r.schreib)
   pruefe('… Fahrt-Log trägt die ALARM-Zeile', r.kommentar.includes(`ALARM Sammelzug angehalten (Zweig zug-halt): rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`), r.kommentar)
-  pruefe('… Probe-PR wird trotzdem geschlossen', r.schreib.includes('pr close 8 --delete-branch'), r.schreib)
+  pruefe('… Probe-PR wird trotzdem geschlossen', r.schreib.includes('pr close 8'), r.schreib)
 }
 {
   const r = probeWelt(UMFANG, 'success', undefined, weltMitFahrt(), SCHARF)

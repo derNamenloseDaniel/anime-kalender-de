@@ -4,7 +4,10 @@
  * 1077491 RTL+-Klassiker); die Titel des Bestands sind nachgebaut, damit die Prüfung nicht von `public/data` abhängt.
  */
 import type { Release, Title } from '../shared/types.ts'
-import { alsMeldung, HOECHSTENS_JE_LAUF, unbelastbar, uebernahmeAus, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
+import { alsMeldung, HOECHSTENS_JE_LAUF, unbelastbar, uebernahmeAus, uebernahmeZeile, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
+import { istClaudeLesung } from './lib/claude-lesung.ts'
+import { unbelastbarGrund } from './lib/anime2you-entwurf.ts'
+import { autoKennung } from './lib/meldungen.ts'
 import { ladeBelegsignale } from './lib/belegstaerke.ts'
 import { autoReleaseWidersprueche } from './lib/auto-release-pruefung.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -129,6 +132,16 @@ console.log('\nÜbernahme: Belegstärke (PR-Datenbau 6049: Digimon 97734 wurde �
 const tvSignal = ladeBelegsignale([...eins.releases, { ...handTermin(), titleId: 999 }]).tv
 pruefe('ein TV-Termin aus einer Claude-Lesung ist keine TV-Programmdaten', !tvSignal.has(164))
 pruefe('ein gepflegter TV-Termin zählt weiter', tvSignal.has(999))
+const ohneSlug = { platform: 'tv', titleId: 777, schedule: { firstEpisodeDate: '2026-12-24' } } as unknown as Release
+pruefe('ein Termin ohne slug (Testdaten, ältere Einträge) wirft nicht und zählt als TV-Programmdaten', ladeBelegsignale([ohneSlug]).tv.has(777))
+pruefe('istClaudeLesung: Slug „auto-a2y-…“ ja, „auto-<Zahl>-tv-…“ nein, ohne slug nein', istClaudeLesung({ slug: 'auto-a2y-164-tv-x' }) && !istClaudeLesung({ slug: 'auto-164-tv-x' }) && !istClaudeLesung({}) && !istClaudeLesung(ohneSlug))
+pruefe('die gebauten Termine tragen den Slug, den istClaudeLesung erkennt', eins.releases.every(istClaudeLesung))
+
+console.log('\nÜbernahme: Hilfsfunktionen')
+pruefe('autoKennung: Anime-Kennung, Cartoon als c<Zahl>, übernommene aniSearch-Kennung', autoKennung(164) === '164' && autoKennung(-1433) === 'c1433' && autoKennung(206814) === '10021566', [autoKennung(164), autoKennung(-1433), autoKennung(206814)])
+pruefe('unbelastbarGrund: erste zutreffende Bedingung, sonst undefined', unbelastbarGrund(basis) === undefined && unbelastbarGrund({ ...basis, datum: null }) === 'kein Tag im Zitat')
+const zeile = uebernahmeZeile({ gelesen: 10, uebernommen: 3, schonBelegt: 5, riegel: 2 })
+pruefe('uebernahmeZeile nennt übernommen, nicht übernommen (7 von 10) und jeden Weg mit Zahl', zeile.startsWith('3 Termine aus Claude-Vorschlägen übernommen, 7 nicht (von 10 gelesen)') && zeile.includes('schonBelegt 5') && zeile.includes('riegel 2') && !zeile.includes('gelesen 10'), zeile)
 
 console.log('\nÜbernahme: Staffel, Film und Titel im Zitat (Stichprobe 05.12.2026)')
 const spy = (zitat: string, names: string[]) => lauf([discVon('Spy x Family', { zitat })], { titel: names.map((n, i) => titel(300 + i, n, { format: 'TV' })) })

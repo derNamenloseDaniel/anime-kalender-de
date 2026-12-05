@@ -15,6 +15,7 @@ import { cartoonPasstZumTermin, autoKennung, quellenName, zeitplanAusVorschlag, 
 import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
+import { CLAUDE_SLUG } from './claude-lesung.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 
 /**
@@ -111,7 +112,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
   /* Folgenzahl nur als Zahl aus dem Zitat („52“, „52 (komplett)“); Bereiche („780–877“) und Freitext bleiben ohne Zahl. */
   const folgen = /^(\d+)(?: \(komplett\))?$/.exec(v.folgen ?? '')?.[1]
   const plan = zeitplanAusVorschlag({ articleTitle: v.artikel, dates: [{ iso: tag, context: v.zitat }], folgen: folgen ? Number(folgen) : undefined }, art, tag, t, platform)
-  const grundSlug = `auto-a2y-${autoKennung(t.id)}-${platform}${platform === 'tv' ? `-${slugify(v.sender ?? '')}` : ''}`
+  const grundSlug = `${CLAUDE_SLUG}${autoKennung(t.id)}-${platform}${platform === 'tv' ? `-${slugify(v.sender ?? '')}` : ''}`
   return {
     slug: platform === 'disc' || belegteSlugs.has(grundSlug) ? `${grundSlug}-${tag}` : grundSlug,
     titleId: t.id,

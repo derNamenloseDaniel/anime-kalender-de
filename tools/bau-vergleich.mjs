@@ -9,6 +9,8 @@
  * schon ein Vergleich, reiht sich der Aufruf in eine Schlange ein (FIFO, Platz und Halter stehen in der Meldung) und wartet bis zu 45 min, bevor er mit Exit 3 aufgibt.
  * Ein gesperrter, aber auf der Platte fehlender `baum-*`-Worktree (Rest eines hart beendeten Laufs) wird nach der Sperre entfernt (`bau-vergleich-reste.mjs`).
  *
+ * `node_modules` im Vergleichsbaum: Link auf das des aufrufenden Arbeitsbaums oder des Hauptordners, erst ohne beide `npm ci --ignore-scripts` (`bau-vergleich-module.mjs`; vorher Exit 2 „Cannot find package 'tsx'“ aus Bauer-Worktrees).
+ *
  * `data/cache/` liegt nicht im Repo. Statt des echten Caches wird ein Ersatz aus
  * `public/data/titles.json` und `franchises.json` des Basis-Commits nachgebildet. Der ist nicht
  * echt, aber für beide Seiten derselbe — und mehr braucht ein Gleichheitsbeweis nicht. Beide
@@ -41,12 +43,13 @@
  * Hashes angeben, nicht gegen das wandernde `origin/main`. Die Sperre nennt wartenden Läufen PID, Hashes, Ort und Alter des Halters.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
 import { eigeneAenderungen, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
 import { logge } from './bau-vergleich-log.mjs'
+import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
 import { basisRotMeldung } from './bau-vergleich-protokoll.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
@@ -97,8 +100,9 @@ function baue(sha, basisSha) {
   git('worktree', 'add', '--quiet', '--detach', baum, sha)
   const imBaum = (...args) => execFileSync('git', ['-C', baum, ...args], { encoding: 'utf8', maxBuffer: 1 << 28 })
   try {
-    // `junction`: unter Windows ohne Administratorrechte möglich, anderswo ignoriert.
-    symlinkSync(join(WURZEL, 'node_modules'), join(baum, 'node_modules'), 'junction')
+    // Fehlt dem aufrufenden Arbeitsbaum `node_modules` (Bauer-Worktree), hinge ein Link darauf im Leeren (Exit 2, „Cannot find package 'tsx'“).
+    const modul = versorgeModule(baum, [WURZEL, HAUPTORDNER])
+    if (modul.art !== 'vorhanden') logge(`node_modules im Vergleichsbaum: ${modul.art}${modul.quelle ? ` (${modul.quelle})` : ''}`)
     setzeDatenstand(git, imBaum, basisSha, sha)
     imBaum('commit', '-q', '--allow-empty', '-m', 'Bestand der Basis', '--no-verify')
     ersatzCache(join(baum, 'data/cache'), basisSha)

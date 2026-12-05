@@ -1,78 +1,6 @@
 {
-  "geholtAm": "2026-12-05T02:51:10.208Z",
+  "geholtAm": "2026-12-05T04:10:28.661Z",
   "katalog": [
-    {
-      "id": "VSE123",
-      "uname": "mister-maker-vse123",
-      "titel": "Mister Maker",
-      "figuren": [
-        "mister-maker"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE14",
-      "uname": "chuggington--die-loks-sind-los",
-      "titel": "Chuggington - Die Loks sind los!",
-      "figuren": [
-        "chuggington"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE179",
-      "uname": "super-toy-club-vse179",
-      "titel": "Super Toy Club",
-      "figuren": [
-        "super-toy-club"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE323",
-      "uname": "zig--sharko--meerjungfrauen-frisst-man-nicht-vse323",
-      "titel": "Zig & Sharko - Meerjungfrauen frisst man nicht!",
-      "figuren": [
-        "zig--sharko"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE88",
-      "uname": "fragfinn-vse88",
-      "titel": "fragFINN",
-      "figuren": [
-        "fragfinn"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE85",
-      "uname": "moka--cherry--immer-unterwegs",
-      "titel": "Moka & Cherry - Immer unterwegs",
-      "figuren": [
-        "moka--cherry"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE83",
-      "uname": "go-jetters-vse83",
-      "titel": "Go Jetters",
-      "figuren": [
-        "go-jetters"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE405",
-      "uname": "inside-ninja-academy-vse405",
-      "titel": "Inside Ninja Academy",
-      "figuren": [
-        "ninja-warrior-germany-kids"
-      ],
-      "frei": true
-    },
     {
       "id": "VSE412",
       "uname": "ninja-warrior-germany-kids-academy-vse412",
@@ -1721,6 +1649,78 @@
       "frei": true
     },
     {
+      "id": "VSE323",
+      "uname": "zig--sharko--meerjungfrauen-frisst-man-nicht-vse323",
+      "titel": "Zig & Sharko - Meerjungfrauen frisst man nicht!",
+      "figuren": [
+        "zig--sharko"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE88",
+      "uname": "fragfinn-vse88",
+      "titel": "fragFINN",
+      "figuren": [
+        "fragfinn"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE85",
+      "uname": "moka--cherry--immer-unterwegs",
+      "titel": "Moka & Cherry - Immer unterwegs",
+      "figuren": [
+        "moka--cherry"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE83",
+      "uname": "go-jetters-vse83",
+      "titel": "Go Jetters",
+      "figuren": [
+        "go-jetters"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE405",
+      "uname": "inside-ninja-academy-vse405",
+      "titel": "Inside Ninja Academy",
+      "figuren": [
+        "ninja-warrior-germany-kids"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE123",
+      "uname": "mister-maker-vse123",
+      "titel": "Mister Maker",
+      "figuren": [
+        "mister-maker"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE14",
+      "uname": "chuggington--die-loks-sind-los",
+      "titel": "Chuggington - Die Loks sind los!",
+      "figuren": [
+        "chuggington"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE179",
+      "uname": "super-toy-club-vse179",
+      "titel": "Super Toy Club",
+      "figuren": [
+        "super-toy-club"
+      ],
+      "frei": true
+    },
+    {
       "id": "VSE372",
       "uname": "beyblade-burst-quadstrike-vse372",
       "titel": "BEYBLADE BURST QUADSTRIKE",
@@ -1757,15 +1757,6 @@
       "frei": true
     },
     {
-      "id": "VSE47",
-      "uname": "100-wolf--die-legende-des-mondsteins",
-      "titel": "100% Wolf",
-      "figuren": [
-        "100-wolf"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE371",
       "uname": "dora-vse371",
       "titel": "Dora",
@@ -1780,6 +1771,222 @@
       "titel": "TOGGO Adventskalender",
       "figuren": [
         "toggo-adventskalender-pty508"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE367",
+      "uname": "toggo-touchdown--being-a-falcon-vse367",
+      "titel": "Being a Falcon - Eine Saison mit den Cologne Falcons",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE365",
+      "uname": "toggo-touchdown-spotlights-vse365",
+      "titel": "TOGGO Touchdown - Das sind die Teams",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE264",
+      "uname": "toggo-touchdown-klasse-vse264",
+      "titel": "TOGGO Touchdown Klasse",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE384",
+      "uname": "toggo-touchdown-shorts-vse384",
+      "titel": "TOGGO Touchdown Shorts",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE2",
+      "uname": "toggo-touchdown-fun--more-dse2",
+      "titel": "Inside TOGGO Touchdown",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE3",
+      "uname": "toggo-touchdown-dse3",
+      "titel": "TOGGO Touchdown",
+      "figuren": [
+        "toggo-touchdown-pty534"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE47",
+      "uname": "100-wolf--die-legende-des-mondsteins",
+      "titel": "100% Wolf",
+      "figuren": [
+        "100-wolf"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE303",
+      "uname": "voll-zu-spaet-vse303",
+      "titel": "Voll zu spät!",
+      "figuren": [
+        "voll-zu-spaet"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE463",
+      "uname": "max--ruby-vse463",
+      "titel": "Max & Ruby",
+      "figuren": [
+        "max--ruby-pty683"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE270",
+      "uname": "baby-born-vse270",
+      "titel": "BABY born",
+      "figuren": [
+        "baby-born-pty537"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE410",
+      "uname": "ninja-warrior-academy-shorts-gg-vse410",
+      "titel": "Ninja Warrior Academy Shorts",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE395",
+      "uname": "toggo-gg--der-podcast-vse395",
+      "titel": "TOGGO GG - Der Podcast",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE13",
+      "uname": "cozy-corner-dse13",
+      "titel": "Cozy Corner",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE8",
+      "uname": "first-try-dse8",
+      "titel": "First Try",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE7",
+      "uname": "fortnite-dse7",
+      "titel": "Fortnite",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE16",
+      "uname": "gg-news-dse16",
+      "titel": "GG News",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE11",
+      "uname": "komplett-eskaliert-dse11",
+      "titel": "Komplett eskaliert",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE12",
+      "uname": "mario--friends-dse12",
+      "titel": "Mario & Friends",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE9",
+      "uname": "minecraft-dse9",
+      "titel": "Minecraft",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE6",
+      "uname": "roblox-dse6",
+      "titel": "Roblox",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE21",
+      "uname": "toggo-gg-livestreams-dse21",
+      "titel": "TOGGO GG Livestreams",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE17",
+      "uname": "story-game-dse17",
+      "titel": "TOGGO GG: Story Game",
+      "figuren": [
+        "toggo-gg-pty530"
+      ],
+      "frei": true
+    },
+    {
+      "id": "DSE5",
+      "uname": "toggo-hypezeit-dse5",
+      "titel": "TOGGO Hypezeit",
+      "figuren": [
+        "toggo-hypezeit-pty557"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE82",
+      "uname": "pokemon--die-tv-serie-xyz",
+      "titel": "Pokémon - Die TV Serie: XYZ",
+      "figuren": [
+        "pokemon"
       ],
       "frei": true
     },
@@ -2018,195 +2225,6 @@
       "frei": true
     },
     {
-      "id": "VSE410",
-      "uname": "ninja-warrior-academy-shorts-gg-vse410",
-      "titel": "Ninja Warrior Academy Shorts",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE395",
-      "uname": "toggo-gg--der-podcast-vse395",
-      "titel": "TOGGO GG - Der Podcast",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE13",
-      "uname": "cozy-corner-dse13",
-      "titel": "Cozy Corner",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE8",
-      "uname": "first-try-dse8",
-      "titel": "First Try",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE7",
-      "uname": "fortnite-dse7",
-      "titel": "Fortnite",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE16",
-      "uname": "gg-news-dse16",
-      "titel": "GG News",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE11",
-      "uname": "komplett-eskaliert-dse11",
-      "titel": "Komplett eskaliert",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE12",
-      "uname": "mario--friends-dse12",
-      "titel": "Mario & Friends",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE9",
-      "uname": "minecraft-dse9",
-      "titel": "Minecraft",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE6",
-      "uname": "roblox-dse6",
-      "titel": "Roblox",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE21",
-      "uname": "toggo-gg-livestreams-dse21",
-      "titel": "TOGGO GG Livestreams",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE17",
-      "uname": "story-game-dse17",
-      "titel": "TOGGO GG: Story Game",
-      "figuren": [
-        "toggo-gg-pty530"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE367",
-      "uname": "toggo-touchdown--being-a-falcon-vse367",
-      "titel": "Being a Falcon - Eine Saison mit den Cologne Falcons",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE365",
-      "uname": "toggo-touchdown-spotlights-vse365",
-      "titel": "TOGGO Touchdown - Das sind die Teams",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE264",
-      "uname": "toggo-touchdown-klasse-vse264",
-      "titel": "TOGGO Touchdown Klasse",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE384",
-      "uname": "toggo-touchdown-shorts-vse384",
-      "titel": "TOGGO Touchdown Shorts",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE2",
-      "uname": "toggo-touchdown-fun--more-dse2",
-      "titel": "Inside TOGGO Touchdown",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE3",
-      "uname": "toggo-touchdown-dse3",
-      "titel": "TOGGO Touchdown",
-      "figuren": [
-        "toggo-touchdown-pty534"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE320",
-      "uname": "grizzy--die-lemminge-vse320",
-      "titel": "Grizzy & die Lemminge",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE231",
-      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
-      "titel": "Grizzy & die Lemminge - Kurze Clips",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE303",
-      "uname": "voll-zu-spaet-vse303",
-      "titel": "Voll zu spät!",
-      "figuren": [
-        "voll-zu-spaet"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE439",
       "uname": "toggo-liga-songs-vse439",
       "titel": "TOGGO Liga Songs",
@@ -2234,38 +2252,20 @@
       "frei": false
     },
     {
-      "id": "VSE82",
-      "uname": "pokemon--die-tv-serie-xyz",
-      "titel": "Pokémon - Die TV Serie: XYZ",
+      "id": "VSE320",
+      "uname": "grizzy--die-lemminge-vse320",
+      "titel": "Grizzy & die Lemminge",
       "figuren": [
-        "pokemon"
+        "grizzy--die-lemminge"
       ],
       "frei": true
     },
     {
-      "id": "VSE270",
-      "uname": "baby-born-vse270",
-      "titel": "BABY born",
+      "id": "VSE231",
+      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
+      "titel": "Grizzy & die Lemminge - Kurze Clips",
       "figuren": [
-        "baby-born-pty537"
-      ],
-      "frei": true
-    },
-    {
-      "id": "DSE5",
-      "uname": "toggo-hypezeit-dse5",
-      "titel": "TOGGO Hypezeit",
-      "figuren": [
-        "toggo-hypezeit-pty557"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE463",
-      "uname": "max--ruby-vse463",
-      "titel": "Max & Ruby",
-      "figuren": [
-        "max--ruby-pty683"
+        "grizzy--die-lemminge"
       ],
       "frei": true
     }
@@ -2361,6 +2361,11 @@
       "minuten": 12,
       "staffeln": 1
     },
+    "VSE82": {
+      "folgen": 48,
+      "minuten": 21,
+      "staffeln": 1
+    },
     "VSE50": {
       "folgen": 43,
       "minuten": 20,
@@ -2382,11 +2387,6 @@
       "staffeln": 1
     },
     "VSE122": {
-      "folgen": 48,
-      "minuten": 21,
-      "staffeln": 1
-    },
-    "VSE82": {
       "folgen": 48,
       "minuten": 21,
       "staffeln": 1
@@ -5750,6 +5750,12 @@
       "adresse": "https://www.toggo.de/beyblade-x-pty605/serien/beyblade-x-vse359",
       "folgen": [
         {
+          "staffel": 1,
+          "folge": 1,
+          "ab": "2024-12-06T00:00",
+          "bis": "2027-12-31T23:59"
+        },
+        {
           "staffel": 2,
           "folge": 1,
           "ab": "2025-09-05T00:00",
@@ -5763,7 +5769,7 @@
         },
         {
           "staffel": 1,
-          "folge": 1,
+          "folge": 2,
           "ab": "2024-12-06T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5781,7 +5787,7 @@
         },
         {
           "staffel": 1,
-          "folge": 2,
+          "folge": 3,
           "ab": "2024-12-06T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5799,8 +5805,8 @@
         },
         {
           "staffel": 1,
-          "folge": 3,
-          "ab": "2024-12-06T00:00",
+          "folge": 4,
+          "ab": "2024-12-13T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -5817,7 +5823,7 @@
         },
         {
           "staffel": 1,
-          "folge": 4,
+          "folge": 5,
           "ab": "2024-12-13T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5835,7 +5841,7 @@
         },
         {
           "staffel": 1,
-          "folge": 5,
+          "folge": 6,
           "ab": "2024-12-13T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5853,7 +5859,7 @@
         },
         {
           "staffel": 1,
-          "folge": 6,
+          "folge": 7,
           "ab": "2024-12-13T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5871,8 +5877,8 @@
         },
         {
           "staffel": 1,
-          "folge": 7,
-          "ab": "2024-12-13T00:00",
+          "folge": 8,
+          "ab": "2025-01-03T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -5889,7 +5895,7 @@
         },
         {
           "staffel": 1,
-          "folge": 8,
+          "folge": 9,
           "ab": "2025-01-03T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5907,8 +5913,8 @@
         },
         {
           "staffel": 1,
-          "folge": 9,
-          "ab": "2025-01-03T00:00",
+          "folge": 10,
+          "ab": "2025-01-10T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -5925,7 +5931,7 @@
         },
         {
           "staffel": 1,
-          "folge": 10,
+          "folge": 11,
           "ab": "2025-01-10T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5943,8 +5949,8 @@
         },
         {
           "staffel": 1,
-          "folge": 11,
-          "ab": "2025-01-10T00:00",
+          "folge": 12,
+          "ab": "2025-01-17T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -5961,7 +5967,7 @@
         },
         {
           "staffel": 1,
-          "folge": 12,
+          "folge": 13,
           "ab": "2025-01-17T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -5979,8 +5985,8 @@
         },
         {
           "staffel": 1,
-          "folge": 13,
-          "ab": "2025-01-17T00:00",
+          "folge": 14,
+          "ab": "2025-01-24T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -5997,7 +6003,7 @@
         },
         {
           "staffel": 1,
-          "folge": 14,
+          "folge": 15,
           "ab": "2025-01-24T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -6015,7 +6021,7 @@
         },
         {
           "staffel": 1,
-          "folge": 15,
+          "folge": 16,
           "ab": "2025-01-24T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -6033,8 +6039,8 @@
         },
         {
           "staffel": 1,
-          "folge": 16,
-          "ab": "2025-01-24T00:00",
+          "folge": 17,
+          "ab": "2025-01-31T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -6051,7 +6057,7 @@
         },
         {
           "staffel": 1,
-          "folge": 17,
+          "folge": 18,
           "ab": "2025-01-31T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -6069,8 +6075,8 @@
         },
         {
           "staffel": 1,
-          "folge": 18,
-          "ab": "2025-01-31T00:00",
+          "folge": 19,
+          "ab": "2025-02-07T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -6087,7 +6093,7 @@
         },
         {
           "staffel": 1,
-          "folge": 19,
+          "folge": 20,
           "ab": "2025-02-07T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -6105,8 +6111,8 @@
         },
         {
           "staffel": 1,
-          "folge": 20,
-          "ab": "2025-02-07T00:00",
+          "folge": 21,
+          "ab": "2025-02-14T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -6123,7 +6129,7 @@
         },
         {
           "staffel": 1,
-          "folge": 21,
+          "folge": 22,
           "ab": "2025-02-14T00:00",
           "bis": "2027-12-31T23:59"
         },
@@ -6141,8 +6147,8 @@
         },
         {
           "staffel": 1,
-          "folge": 22,
-          "ab": "2025-02-14T00:00",
+          "folge": 23,
+          "ab": "2025-02-21T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -6159,8 +6165,8 @@
         },
         {
           "staffel": 1,
-          "folge": 23,
-          "ab": "2025-02-21T00:00",
+          "folge": 24,
+          "ab": "2025-02-28T00:00",
           "bis": "2027-12-31T23:59"
         },
         {
@@ -6173,12 +6179,6 @@
           "staffel": 3,
           "folge": 24,
           "ab": "2026-11-06T00:00",
-          "bis": "2027-12-31T23:59"
-        },
-        {
-          "staffel": 1,
-          "folge": 24,
-          "ab": "2025-02-28T00:00",
           "bis": "2027-12-31T23:59"
         },
         {

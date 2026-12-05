@@ -82,8 +82,14 @@ function faelle(m) {
   assert.match(ausgabe.join('\n'), /Vorflug: 7 Befunde$/, 'Schlusszeile mit Zahl')
   const json = []
   m.main(['--json'], AUFTRAG, attrappe(), HEUTE, (z) => json.push(z))
-  assert.equal(JSON.parse(json[0]).befunde, 7, '--json: Zahl der Befunde')
-  assert.equal(JSON.parse(json[0]).liste.length, 7, '--json: Liste')
+  let roh = null
+  try {
+    roh = JSON.parse(json[0])
+  } catch {
+    assert.fail('--json: Ausgabe ist kein JSON')
+  }
+  assert.equal(roh.befunde, 7, '--json: Zahl der Befunde')
+  assert.equal(roh.liste.length, 7, '--json: Liste')
   const kaputt = { ...attrappe(), prZustand: () => { throw new Error('gh hängt') } }
   const meldung = []
   assert.equal(m.main([], AUFTRAG, kaputt, HEUTE, () => {}, (z) => meldung.push(z)), 2, 'Abruffehler: Exit 2, nicht der Befund-Exit 1')
@@ -139,7 +145,7 @@ const MUTANTEN = [
   ['Platzhalter mit ".." zählt als Pfad', "if (pfad.includes('..')) continue", ''],
   ['MERGED nicht gemeldet', "pr.state === 'MERGED'", "pr.state === 'XMERGED'"],
   ['CLOSED nicht gemeldet', "pr.state === 'CLOSED'", "pr.state === 'XCLOSED'"],
-  ['Unbekannter PR nicht gemeldet', 'if (!pr) befunde.push', 'if (false) befunde.push'],
+  ['Unbekannter PR nicht gemeldet', 'if (!pr) befunde.push', 'if (!pr) void'],
   ['#-Nummer nicht erkannt', '/(?<![\\w&#])#(\\d{2,})\\b/g', '/(?<![\\w&#])#X(\\d{2,})\\b/g'],
   ['nur zwei Titelwörter', 'const WOERTER = 3', 'const WOERTER = 2'],
   ['Fenster 4 statt 3 Tage', 'const TAGE_GEMERGT = 3', 'const TAGE_GEMERGT = 4'],
@@ -170,8 +176,9 @@ try {
     const modul = await import(pathToFileURL(datei).href) // Importfehler (fehlender Pfad, Syntax) wirft hier und beweist nichts
     try {
       faelle(modul)
-    } catch {
-      rotGeworden = true // die Fälle liefen und fielen am Mutanten durch (Assertion oder Laufzeitfehler im Prüfling)
+    } catch (e) {
+      if (!(e instanceof assert.AssertionError)) throw e // ein Absturz im Prüfling ist kein Beleg, dass ein Fall die Änderung bemerkt
+      rotGeworden = true // ein Fall hat die Änderung per Assertion bemerkt
     }
     assert.ok(rotGeworden, `Mutant „${name}“ überlebt`)
     rot += 1

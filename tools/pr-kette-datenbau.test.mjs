@@ -14,13 +14,13 @@ assert.equal(DATENBAU_NAME, 'PR-Datenbau')
 assert.equal(SOLL_DATENBAU['timeout-minutes'], 20)
 assert.equal(SOLL_DATENBAU['runs-on'], 'ubuntu-latest')
 assert.deepEqual(SOLL_DATENBAU.needs, ['scope'])
-assert.equal(SOLL_DATENBAU.steps.length, 10)
+assert.equal(SOLL_DATENBAU.steps.length, 11)
 assert.deepEqual(SOLL_DATENBAU.permissions, { contents: 'read', 'pull-requests': 'write' }, 'Schreibrecht nur für den Bilanz-Kommentar')
-assert.equal(SOLL_DATENBAU.steps[8].id, 'bilanz')
-assert.ok(SOLL_DATENBAU.steps[8].run.startsWith('node tools/pr-datenbilanz.mjs --basis-ref HEAD^1'), 'Bilanz gegen HEAD^1')
-assert.ok(SOLL_DATENBAU.steps[8].run.includes('--basis-bau'), 'Gegenprobe mit gebauter Basis bei einem Rest')
-assert.ok(SOLL_DATENBAU.steps[8].run.includes('--kommentar'), 'ein PR-Kommentar')
-assert.equal(SOLL_DATENBAU.steps[8].env.GH_TOKEN, '${{ github.token }}', 'Token nur an diesem Schritt')
+assert.equal(SOLL_DATENBAU.steps[9].id, 'bilanz')
+assert.ok(SOLL_DATENBAU.steps[9].run.startsWith('node tools/pr-datenbilanz.mjs --basis-ref HEAD^1'), 'Bilanz gegen HEAD^1')
+assert.ok(SOLL_DATENBAU.steps[9].run.includes('--basis-bau'), 'Gegenprobe mit gebauter Basis bei einem Rest')
+assert.ok(SOLL_DATENBAU.steps[9].run.includes('--kommentar'), 'ein PR-Kommentar')
+assert.equal(SOLL_DATENBAU.steps[9].env.GH_TOKEN, '${{ github.token }}', 'Token nur an diesem Schritt')
 assert.ok(SOLL_DATENBAU.steps.slice(0, 8).every((s) => !s.env), 'kein Token an Bau und Cache')
 assert.equal(SOLL_DATENBAU.steps[0].with['persist-credentials'], false, 'Checkout lässt das Token nicht in der Git-Konfiguration (PR-Code im Bau)')
 assert.ok(SOLL_DATENBAU.steps.at(-1).if.includes("steps.bilanz.conclusion == 'failure'"), 'Bestandsprüfungen laufen auch nach rotem Bilanzschritt')
@@ -30,6 +30,9 @@ assert.equal(SOLL_DATENBAU.steps[2].with['restore-keys'], 'anilist-cache-')
 assert.equal(SOLL_DATENBAU.steps[3].if, "steps.cache.outputs.cache-matched-key == ''")
 assert.equal(SOLL_DATENBAU.steps[3].run, 'echo "::error::Kein anilist-cache gefunden"\nexit 1\n', 'Cache-Miss bricht ab')
 assert.equal(SOLL_DATENBAU.steps[0].with['fetch-depth'], 2)
+assert.equal(SOLL_DATENBAU.steps[8].name, 'Verlauf der Fahrt holen')
+assert.equal(SOLL_DATENBAU.steps[8].if, "${{ github.head_ref == 'zug-fahrt' }}", 'nur beim Fahrt-PR')
+assert.ok(SOLL_DATENBAU.steps[8].run.includes('fetch --no-tags --depth=300 origin') && !SOLL_DATENBAU.steps[8].run.includes('push'), 'nur lesend')
 assert.equal(SOLL_DATENBAU.steps[7].run, 'npx tsx pipeline/check-ja-hat-weg-bestand.ts')
 assert.equal(SOLL_DATENBAU.steps.at(-1).run, 'node tools/pr-bestand-vergleich.mjs HEAD^1', 'Bestandsprüfung zuletzt')
 assert.equal(SOLL_DATENBAU['continue-on-error'], undefined, 'kein continue-on-error')
@@ -50,18 +53,23 @@ const abweichungen = {
   'Cache-Schlüssel': (j) => { j.steps[2].with.key = 'anderer-schluessel' },
   'Abbruch bei Cache-Miss entfernt': (j) => { j.steps.splice(3, 1) },
   'Bau-Befehl': (j) => { j.steps[5].run = 'npm run data:build -- --commit' },
-  'Bestandsprüfung gegen main statt HEAD^1': (j) => { j.steps[9].run = 'node tools/pr-bestand-vergleich.mjs origin/main' },
+  'Bestandsprüfung gegen main statt HEAD^1': (j) => { j.steps[10].run = 'node tools/pr-bestand-vergleich.mjs origin/main' },
   'Bilanzschritt entfernt': (j) => { j.steps.splice(8, 1) },
-  'Bilanz ohne Gegenprobe': (j) => { j.steps[8].run = j.steps[8].run.replace(' --basis-bau', '') },
-  'Bilanz gegen main': (j) => { j.steps[8].run = j.steps[8].run.replace('HEAD^1', 'origin/main') },
-  'Bilanz darf rot nicht verschlucken': (j) => { j.steps[8]['continue-on-error'] = true },
-  'Bestandsprüfung nach rotem Bilanzschritt übersprungen': (j) => { delete j.steps[9].if },
+  'Bilanz ohne Gegenprobe': (j) => { j.steps[9].run = j.steps[9].run.replace(' --basis-bau', '') },
+  'Bilanz gegen main': (j) => { j.steps[9].run = j.steps[9].run.replace('HEAD^1', 'origin/main') },
+  'Bilanz darf rot nicht verschlucken': (j) => { j.steps[9]['continue-on-error'] = true },
+  'Bestandsprüfung nach rotem Bilanzschritt übersprungen': (j) => { delete j.steps[10].if },
   'Checkout behält das Token': (j) => { delete j.steps[0].with['persist-credentials'] },
   'Checkout behält das Token (true)': (j) => { j.steps[0].with['persist-credentials'] = true },
   'Schreibrecht entfernt': (j) => { j.permissions = { contents: 'read' } },
   'Schreibrecht auf den Inhalt': (j) => { j.permissions.contents = 'write' },
   'Schritt angehängt': (j) => { j.steps.push({ name: 'Extra', run: 'echo hi' }) },
   'Checkout-Tiefe': (j) => { j.steps[0].with['fetch-depth'] = 1 },
+  'Verlauf der Fahrt auch bei anderen PRs': (j) => { delete j.steps[8].if },
+  'Verlauf der Fahrt bei anderem Zweig': (j) => { j.steps[8].if = "${{ github.head_ref == 'zug' }}" },
+  'Verlauf der Fahrt ohne Token': (j) => { delete j.steps[8].env.GH_TOKEN },
+  'Verlauf der Fahrt ohne Warnung bei Fehler': (j) => { j.steps[8].run = j.steps[8].run.replace(/ \|\| echo .*$/, '') },
+  'Verlauf der Fahrt ohne main': (j) => { j.steps[8].run = j.steps[8].run.replace('"+refs/heads/main:refs/remotes/origin/main" ', '') },
 }
 for (const [name, aendere] of Object.entries(abweichungen)) {
   const job = kopie()

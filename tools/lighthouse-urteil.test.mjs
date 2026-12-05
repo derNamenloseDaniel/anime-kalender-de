@@ -115,6 +115,8 @@ assert.deepEqual(gemessenerLcp(a1), { lcp: 782, bytesDavor: 506181, cacheGipfel:
 assert.deepEqual(gemessenerLcp(b0(693)), { lcp: 693, bytesDavor: 1544961, cacheGipfel: true }, 'b-0: eine einzige große JSON-Datei mit 0 genügt')
 assert.equal(gemessenerLcp(b0(689)).cacheGipfel, true, 'b-0 knapp darüber: Anfrage bei 688,03 ms liegt vor dem LCP 689')
 assert.deepEqual(gemessenerLcp(b0(688)), { lcp: 688, bytesDavor: 1544961, cacheGipfel: false }, 'b-0 knapp darunter: Anfrage 688,03 ms liegt nach dem LCP 688, zählt nicht')
+assert.deepEqual(gemessenerLcp(echt(600, [['a.json', 600, 0, 100000]])), { lcp: 600, bytesDavor: 0, cacheGipfel: true }, 'Anfrage genau zum Zeitpunkt des LCP zählt als davor')
+assert.equal(gemessenerLcp(echt(600, [JS, ['unfertig.js', 100, undefined, 5]])).bytesDavor, 140787, 'Anfrage ohne transferSize (nie fertig) bleibt aus der Summe')
 assert.equal(gemessenerLcp(echt(600.4, [JS])).lcp, 600, 'gemessener LCP auf ms gerundet')
 assert.equal(gemessenerLcp(echt(600, [['a.json', 10, 0, 100000]])).cacheGipfel, true, 'Grenze 100 000 Byte: genau erreicht zählt')
 assert.equal(gemessenerLcp(echt(600, [['a.json', 10, 0, 99999]])).cacheGipfel, false, 'ein Byte darunter: kein Cache-Gipfel')

@@ -21,7 +21,7 @@ Die Datei `data/proposals/nicht-zugeordnet.json` im Repo hält nur die 3 Handein
 
 | Klasse | Einträge | davon |
 |---|---|---|
-| a | 56 | 30 durch den Bau gelöst (2 neue Termine, 28 schon belegt), 26 offen |
+| a | 56 | 30 durch den Bau gelöst (Nachrechnung: 2 neue Termine, 28 schon belegt; echter Bau laut Datenbilanz: 5 neue Termine, 25 schon belegt), 26 offen |
 | b | 29 | nicht gebaut (Titel fehlt) |
 | c | 28 | ohneTeil 20, mehrdeutig 5, tvSerie 2, handGewinnt 1; nicht gebaut |
 | gesamt | 113 | nachher 83 Verluste |
@@ -29,6 +29,8 @@ Die Datei `data/proposals/nicht-zugeordnet.json` im Repo hält nur die 3 Handein
 Verlustarten vorher (Spalte „Verlustart“): ohneTitel 85, ohneTeil 20, mehrdeutig 5, tvSerie 2, handGewinnt 1.
 
 Die Vermutung des Auftrags stimmt für 30 Einträge (Produktzusätze). Nicht stimmt: „Pokémon: XY (Staffel 17 bis 19)“ ist Klasse b, im Bestand gibt es keinen Titel „Pokémon XY“ (141855 „X&Y“ ist ein anderes Werk, 527 der Sammeltitel).
+
+**Korrektur nach dem echten Bau (Datenbilanz-Kommentar auf PR 6069, Bot `pr-datenbilanz`, Kommentar 7444958250):** Der frische Bau der Basis zeigt 5 Titel mit neuem Disc-Termin: Die Königin der tausend Jahre (1548), Infinite Stratos (9041), Infinite Dendrogram (107420), Bocchi the Rock! (130003), Sakamoto Days (177709). Die Nachrechnung fand nur die ersten zwei; bei den anderen drei kannte mein Nachbau Bestand oder Disc-Index mit einem Tag, den der echte Bau nicht hat. In der Tabelle steht deshalb bei diesen drei „Termin schon belegt“ (Nachrechnung); maßgeblich ist der echte Bau.
 
 ## Alle Einträge
 

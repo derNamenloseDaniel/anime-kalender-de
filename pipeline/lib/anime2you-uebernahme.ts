@@ -16,7 +16,8 @@ import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
-import { ohneProduktzusatz } from './anime2you-produktzusatz.ts'
+import { ohneProduktzusatz, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
+import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 
 /**
@@ -75,11 +76,24 @@ export function unbelastbar(v: GespeicherterVorschlag): string | undefined {
 }
 
 /** Der Titel, den der Vorschlag meint: genauer Name (Anime vor Cartoon), sonst `ohneTitel`; mehrere Treffer sind `mehrdeutig`. Nie geraten. */
-function zuordnen(name: string, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
+function zuordnen(name: string, tag: string, index: NamenIndex): Title | 'ohneTitel' | 'mehrdeutig' {
+  const z = ohneProduktzusatz(name)
+  const direkt = zuordnenMitZusatz(name, z, tag, index.genau)
+  if (direkt !== 'ohneTitel') return direkt
+  /* Zweite Stufe (`anime2you-weicher-name.ts`): nur wenn der genaue Name nichts fand; Filmnamen ohne Präfix oder „The Movie“. */
+  for (const n of z ? [name, z.kopf] : [name]) {
+    const weich = zuordnenGenau(n, tag, index.weich)
+    if (weich !== 'ohneTitel') return weich
+  }
+  const tu = titelUndUntertitel(name)
+  const kopfTreffer = tu ? zuordnenGenau(tu.kopf, tag, index.genau) : 'ohneTitel'
+  return tu && typeof kopfTreffer !== 'string' && untertitelBelegt(tu.untertitel, kopfTreffer) ? kopfTreffer : 'ohneTitel'
+}
+
+function zuordnenMitZusatz(name: string, z: OhneProduktzusatz | undefined, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
   const direkt = zuordnenGenau(name, tag, index)
   if (direkt !== 'ohneTitel') return direkt
   /* Ausgabe-Zusätze („– Vol. 1 (Limited Edition)“, „– Staffel 2 (Komplettbox)“) gehören nicht zum Namen des Werks (`anime2you-produktzusatz.ts`). */
-  const z = ohneProduktzusatz(name)
   if (!z) return 'ohneTitel'
   for (const f of z.staffel && z.staffel > 1 ? [`${z.kopf} Staffel ${z.staffel}`, `${z.kopf} Season ${z.staffel}`] : []) {
     const r = zuordnenGenau(f, tag, index)
@@ -112,11 +126,23 @@ function teilPasst(v: GespeicherterVorschlag, t: Title): boolean {
   return teilZahlen(`${v.titel} ${v.zitat}`).every((n) => imTitel.includes(n) || (n === 1 && !imTitel.length))
 }
 
-function nameIndex(titel: Title[], synonyme: Map<number, string[]>): Map<string, Title[]> {
-  const index = new Map<string, Title[]>()
-  for (const t of titel)
-    for (const n of new Set([...titelNamen(t), ...(synonyme.get(t.id) ?? [])].map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
-  return index
+/** Der genaue Namensindex und der schwächere der zweiten Stufe (nur Filme, `weicheNamen`). */
+interface NamenIndex {
+  genau: Map<string, Title[]>
+  weich: Map<string, Title[]>
+}
+
+function nameIndex(titel: Title[], synonyme: Map<number, string[]>): NamenIndex {
+  const genau = new Map<string, Title[]>()
+  const weich = new Map<string, Title[]>()
+  const trage = (index: Map<string, Title[]>, t: Title, namen: string[]): void => {
+    for (const n of new Set(namen.map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
+  }
+  for (const t of titel) {
+    trage(genau, t, [...titelNamen(t), ...(synonyme.get(t.id) ?? [])])
+    trage(weich, t, weicheNamen(t))
+  }
+  return { genau, weich }
 }
 
 const wegSchluessel = (titleId: number, platform: string, sender?: string): string => `${titleId}|${platform}|${platform === 'tv' ? glatt(sender ?? '') : ''}`

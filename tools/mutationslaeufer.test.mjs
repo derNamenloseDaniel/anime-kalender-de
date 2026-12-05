@@ -49,18 +49,19 @@ const urteilVon = (aus, name) => zeile(aus, name).split(/\s+/)[0]
 const mut = [
   { name: "plain", datei: "a.mjs", suche: "return 1\r\n}\r\nexport function g", ersetze: "return 2\r\n}\r\nexport function g" },
   { name: "mehrzeilig", datei: "a.mjs", suche: "export function g() {\n  return 1\n}", ersetze: "export function g() {\n  return 2\n}" },
-  { name: "zweites", datei: "a.mjs", suche: "return 1", ersetze: "return 2", nr: 2 },
+  { name: "zweites", datei: "a.mjs", suche: "return 1", ersetze: "return 2", zeile: 6, nr: 1 },
   { name: "zeile6", datei: "a.mjs", suche: "return 1", ersetze: "return 2", zeile: 6 },
   { name: "zeile3-g-egal", datei: "a.mjs", suche: "return 1", ersetze: "return 2", zeile: 3 },
   { name: "doppelt", datei: "a.mjs", suche: "return 1", ersetze: "return 2" },
   { name: "fehlt", datei: "a.mjs", suche: "gibt es nicht", ersetze: "x" },
-  { name: "nr3", datei: "a.mjs", suche: "return 1", ersetze: "return 2", nr: 3 },
-  { name: "nichts", datei: "a.mjs", suche: "return 1", ersetze: "return 1", nr: 1 },
+  { name: "nr3", datei: "a.mjs", suche: "return 1", ersetze: "return 2", zeile: 6, nr: 3 },
+  { name: "nichts", datei: "a.mjs", suche: "return 1", ersetze: "return 1", zeile: 3, nr: 1 },
   { name: "nur-A", datei: "a.mjs", suche: "A = 1", ersetze: "A = 0" },
   { name: "nur-B", datei: "b.mjs", suche: "B = 1", ersetze: "B = 0" },
   { name: "beide", aenderungen: [{ datei: "a.mjs", suche: "A = 1", ersetze: "A = 0" }, { datei: "b.mjs", suche: "B = 1", ersetze: "B = 0" }] },
   { name: "anhang", datei: "a.mjs", suche: "@ENDE", ersetze: "export const ENDE = 1" },
   { name: "Kontrolle", aenderungen: [] },
+  { name: "nr-ohne-zeile", datei: "a.mjs", suche: "return 1", ersetze: "return 2", nr: 2 },
 ]
 
 // 1. Urteile je Form; Exit 1, weil es Überlebende gibt.
@@ -81,9 +82,10 @@ const erwartet = {
   beide: "rot",
   anhang: "rot",
   Kontrolle: "GRÜN",
+  "nr-ohne-zeile": "mehrdeutig", // nr zählt nur mit zeile: ein verrutschtes Zählen träfe still die falsche Stelle
 }
 for (const [name, urteil] of Object.entries(erwartet)) assert.equal(urteilVon(r1.aus, name), urteil, `${name}: ${zeile(r1.aus, name)}`)
-assert.match(r1.aus, /mutationslaeufer: 5 rot, 4 überlebt, 2 Anker nicht gefunden, 1 mehrdeutig, 1 wirkungslos, 14 gesamt/)
+assert.match(r1.aus, /mutationslaeufer: 5 rot, 4 überlebt, 2 Anker nicht gefunden, 2 mehrdeutig, 1 wirkungslos, 15 gesamt/)
 assert.equal(schlusszeile([{ urteil: "nicht gefunden" }, { urteil: "GRÜN", kontrolle: true }, { urteil: "rot" }]), "mutationslaeufer: 1 rot, 0 überlebt, 1 Anker nicht gefunden, 0 mehrdeutig, 0 wirkungslos, 3 gesamt")
 const ungleich = [..."rrr"].map(() => ({ urteil: "rot" })).concat({ urteil: "GRÜN", kontrolle: true }, { urteil: "GRÜN" }, { urteil: "nicht gefunden" }, [1, 2, 3].map(() => ({ urteil: "mehrdeutig" })), [1, 2].map(() => ({ urteil: "wirkungslos" })))
 assert.equal(schlusszeile(ungleich.flat()), "mutationslaeufer: 3 rot, 1 überlebt, 1 Anker nicht gefunden, 3 mehrdeutig, 2 wirkungslos, 11 gesamt")
@@ -165,6 +167,23 @@ assert.equal(planeMutant({ aenderungen: [{ datei: "y", suche: "abc", ersetze: "d
 assert.equal(planeMutant({ aenderungen: [{ datei: "y", suche: "abc", ersetze: "d" }] }, zweimal, "/w").detail, "y: mehrdeutig (2-mal)")
 assert.equal([...planeMutant({ aenderungen: [{ datei: "y", suche: "abc", ersetze: "d", zeile: 2 }] }, zweimal, "/w").texte.values()][0], "abc\nd")
 assert.equal(planeMutant({ aenderungen: [{ datei: "y", suche: "xyz", ersetze: "d" }] }, ohneNl, "/w").detail, "y: nicht gefunden")
+
+// 8b. Q9d: Anker mit mehreren Fundstellen brauchen die Zeile; nr allein zählt global und rutscht still auf die falsche Stelle.
+// Je Rolle zwei Glieder: zwei Dateien (Anker 2x bzw. 3x), je Fundstelle eine Zeile, eindeutige Anker bleiben grün.
+const dreimal = new Map([[normalisierePfad("y", "/w"), Buffer.from("abc\nabc\nabc")]])
+const plane8b = (suche, extra, texte) => planeMutant({ aenderungen: [{ datei: "y", suche, ersetze: "d", ...extra }] }, texte, "/w")
+const text0 = (p) => [...p.texte.values()][0]
+for (const nr of [1, 2]) assert.match(plane8b("abc", { nr }, zweimal).detail, /^y: mehrdeutig \(2-mal, nr gilt nur mit zeile\)$/, `nr ${nr} ohne zeile in zwei Fundstellen`)
+for (const nr of [1, 3]) assert.equal(plane8b("abc", { nr }, dreimal).urteil, "mehrdeutig", `nr ${nr} ohne zeile in drei Fundstellen`)
+assert.equal(text0(plane8b("abc", { zeile: 2 }, zweimal)), "abc\nd", "zweite Fundstelle über die Zeile")
+assert.equal(text0(plane8b("abc", { zeile: 1 }, zweimal)), "d\nabc", "erste Fundstelle über die Zeile")
+assert.equal(text0(plane8b("abc", { zeile: 3, nr: 1 }, dreimal)), "abc\nabc\nd", "dritte von drei über zeile 3")
+assert.equal(text0(plane8b("abc", { zeile: 2 }, dreimal)), "abc\nd\nabc", "mittlere von drei über zeile 2")
+assert.equal(plane8b("abc", { zeile: 3 }, zweimal).detail, "y: nicht gefunden auf Zeile 3", "Zeile ohne Fundstelle bleibt Fehler")
+const zweiAufZeile = new Map([[normalisierePfad("y", "/w"), Buffer.from("abc abc\nx")]])
+assert.equal(plane8b("abc", { zeile: 1 }, zweiAufZeile).urteil, "mehrdeutig", "zwei Fundstellen auf der Zeile ohne nr")
+assert.equal(text0(plane8b("abc", { zeile: 1, nr: 2 }, zweiAufZeile)), "abc d\nx", "nr zählt innerhalb der Zeile")
+assert.equal(text0(plane8b("abc", { nr: 1 }, ohneNl)), "d", "eindeutiger Anker mit nr 1 bleibt grün")
 
 // 9. Laufzeit: Sicherungskopie liegt während des Mutanten da; Grundlauf prüft auch die Tests je Mutant; Zeitlimit tötet den Test;
 // leere suche und --timeout 0 sind Aufruffehler.

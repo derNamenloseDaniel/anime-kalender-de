@@ -58,6 +58,9 @@ assert.equal(senderAusUeberschrift('TOGGO plus zeigt neue Folgen'), 'TOGGO plus'
 assert.equal(senderAusUeberschrift('ProSieben MAXX kündigt an'), 'ProSieben MAXX')
 assert.equal(senderAusUeberschrift('Whisky und Anime'), undefined, 'ganzes Wort: „Sky“ in „Whisky“ ist kein Sender')
 assert.deepEqual(zeitenAus('um 18:00 Uhr (Sub)'), { zeitOmu: '18:00' })
+assert.deepEqual(zeitenAus('um 9:05 Uhr (Synchro) und 8:00 Uhr (OmU)'), { zeit: '09:05', zeitOmu: '08:00' }, 'Synchro gilt wie Dub')
+assert.equal(senderAusUeberschrift('Skyline Anime'), undefined, 'ganzes Wort: „Sky“ am Anfang von „Skyline“')
+assert.equal(senderAusUeberschrift('toggo plus zeigt neue Folgen'), 'TOGGO plus', 'Groß- und Kleinschreibung egal')
 assert.deepEqual(zeitenAus('Jeden Samstag um 16:00 Uhr (OmU) und 17:00 Uhr (Dub)'), { zeit: '17:00', zeitOmu: '16:00' })
 assert.deepEqual(zeitenAus('Jeden Samstag um 17:00 Uhr (Dub) und 16:00 Uhr (OmU)'), { zeit: '17:00', zeitOmu: '16:00' }, 'die Reihenfolge entscheidet nicht')
 assert.deepEqual(zeitenAus('Jeden Freitag um 18:00 Uhr (OmU)'), { zeitOmu: '18:00' }, 'eine einzelne OmU-Zeit ist keine deutsche Zeit')
@@ -75,6 +78,7 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   const eva = nach(disc, 'Neon Genesis Evangelion', 'Special Edition')
   assert.deepEqual([eva.art, eva.datum, eva.format, eva.verlag, eva.plattformen, eva.quelle.leser], ['disc', '2027-02-05', 'Blu-ray', 'LEONINE Anime', ['disc'], 'anime2you-tabelle'], 'Jahr 2027, weil der Artikel vom Oktober 2026 „05.02.“ nennt')
   assert.match(eva.gruende.join(' '), /Jahr aus dem Artikeltag ergänzt/)
+  assert.equal(eva.zitat, 'Neon Genesis Evangelion (Special Edition) 05.02. Blu-ray', 'das Zitat ist die Zeile des Artikels')
   const gold = nach(disc, 'Pokémon: Gold und Silber', 'Staffel 3 bis 5')
   assert.deepEqual([gold.datum, gold.format, gold.verlag, gold.datumBedeutung], ['2026-12-18', 'DVD', 'polyband anime', 'genannt'])
   assert.ok(disc.every((a) => a.deutsch === 'unklar' && a.zeit === undefined && a.folgen === undefined), 'eine Disc-Tabelle sagt nichts über Sprache, Uhrzeit oder Folgen')
@@ -100,6 +104,8 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   const bleach = nach(v, 'Bleach', 'Vol. 1 (Bankai Edition)')
   assert.deepEqual([bleach.datum, bleach.altDatum], [undefined, undefined])
   assert.match(bleach.gruende.join(' '), /kein Tag genannt/)
+  assert.match(bleach.gruende.join(' '), /alter Termin ohne belegten Tag/)
+  assert.equal(sailor.gruende.some((g) => /alter Termin/.test(g)), false, 'Sailor Moon nennt beide Termine')
   assert.deepEqual([z['disc-verschoben-nur-jahr'], z['disc-verschoben-alt-nur-jahr']], [4, 4], 'vier Bleach-Zeilen, je neuer und alter Wert')
   assert.equal(Object.values(z).reduce((s, n) => s + n, 0), 9, 'nur diese Auslassungen, sonst nichts')
 }
@@ -119,7 +125,11 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   assert.deepEqual([nach(tv, 'Pokémon Horizonte: Gute Aussichten').datum, nach(tv, 'Pokémon Horizonte: Gute Aussichten').sender], ['2026-10-31', 'TOGGO'], 'Samstag = Montag + 5')
   const letzte = nach(tv, 'One Piece')
   assert.deepEqual([letzte.folge, letzte.datum, letzte.zeit], ['Letzte Folge (1122)', '2026-10-29', '18:30'], '„… am Donnerstag um 18:30 Uhr“')
+  assert.equal(hell.zitat, 'Hell’s Paradise\nProSieben FUN · Folge 7-8 · Montag um 20:55 Uhr', 'Zitat: Titelzeile und Zeile des Artikels')
+  assert.equal(hell.konfidenz, 0.5, 'Sprache nicht genannt → 0,5')
   const log = nach(tv, 'One Piece Characters Log')
+  assert.match(log.gruende.join(' '), /Titel trägt „\(OmU\)“/)
+  assert.equal(log.konfidenz, 0.8, 'abgeleiteter Tag, aber Sprache belegt (nein): schwächstes Glied ist der abgeleitete Tag')
   assert.deepEqual([log.deutsch, log.folge, log.datum, log.zeit], ['nein', undefined, '2026-10-29', '18:55'], '„(OmU)“ im Titel: nicht deutsch; „Ab Donnerstag“ ohne Folgenangabe')
 }
 
@@ -173,13 +183,22 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
 
 // --- Zellen auf eigenen Zeilen (andere Darstellung derselben Tabelle) ----------------------------
 {
-  const zellen = kurz(['polyband anime:', 'Titel', 'Termin', 'Format', 'Eins (Staffel 3 bis 5)', '18.12.', 'DVD', 'Zwei', '19.12.', 'Blu-ray', '© polyband'], 'Disc', '2026-10-31')
+  const zz: Verwerfungen = {}
+  const zellen = kurz(['polyband anime:', 'Titel', 'Termin', 'Format', 'Eins (Staffel 3 bis 5)', '18.12.', 'DVD', 'Zwei', '19.12.', 'Blu-ray', '© polyband'], 'Disc', '2026-10-31', zz)
+  zaehlt(zz, {}, 'je drei Zellen eine Reihe, nichts bleibt übrig')
+  assert.equal(kurz(['Verlag:', 'Foo', 'Termin', 'Format', 'Eins 18.12. DVD'], 'Disc', '2026-10-31').length, 0, 'Dreizeilen-Kopf beginnt mit „Titel“')
   assert.deepEqual(zellen.map((a) => [a.titel, a.zusatz, a.datum, a.format, a.verlag]), [
     ['Eins', 'Staffel 3 bis 5', '2026-12-18', 'DVD', 'polyband anime'],
     ['Zwei', undefined, '2026-12-19', 'Blu-ray', 'polyband anime'],
   ])
-  const verschoben = kurz(['KSM:', 'Titel', 'Alt', 'Neu', 'Eins', '09.11.', '10.12.'], 'Disc', '2026-11-06')
-  assert.deepEqual([verschoben[0]!.altDatum, verschoben[0]!.datum], ['2026-11-09', '2026-12-10'])
+  const vz: Verwerfungen = {}
+  const verschoben = kurz(['KSM:', 'Titel', 'Alt', 'Neu', 'Eins', '09.11.', '10.12.', 'Zwei', '10.11.', '11.12.'], 'Disc', '2026-11-06', vz)
+  assert.deepEqual([verschoben[0]!.altDatum, verschoben[0]!.datum, verschoben[1]!.altDatum], ['2026-11-09', '2026-12-10', '2026-11-10'])
+  zaehlt(vz, {})
+  const trim = kurz(['polyband anime :', 'Titel Termin Format', 'Eins 18.12. DVD'], 'Disc', '2026-10-31')
+  assert.equal(trim[0]!.verlag, 'polyband anime', 'Leerzeichen vor dem Doppelpunkt gehört nicht zum Verlag')
+  const ende = kurz(['Verlag:', 'Titel Termin Format', 'Eins 18.12. DVD', 'Zusätzlich:', 'Drei 19.12. DVD'], 'Disc', '2026-10-31')
+  assert.deepEqual(ende.map((a) => a.titel), ['Eins'], 'eine neue Überschrift beendet die Tabelle')
 }
 
 // --- Felder: Sendezeit, Verfügbar ab, Verfügbar bis, Doppelzeit, Pluto TV, JustWatch TV -----------
@@ -231,6 +250,13 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   assert.equal(kurz(['A · Folge 1 · Montag um 10:00 Uhr', 'B · Folge 2 · Montag um 11:00 Uhr'], kw44, '2026-10-25', z).length, 0)
   zaehlt(z, { 'tv-zeile-ohne-titel': 4 })
   assert.equal(kurz(['Dororo', 'ProSieben FUN · Folge 7 · Montag um 9:05 Uhr'], kw44, '2026-10-25')[0]!.zeit, '09:05')
+  /* „Montag ab 20:55 Uhr“ nennt eine Uhrzeit (mit Vermerk), „Montag bis Donnerstag um 18:30 Uhr“ mehrere Tage: gezählt, nicht geraten. */
+  const mehrere: Verwerfungen = {}
+  const ab = kurz(['Akame ga KILL!', 'ProSieben FUN · Folge 2-3 · Montag ab 20:55 Uhr', 'YAIBA', 'ProSieben MAXX · Folge 3-6 · Montag bis Donnerstag um 18:30 Uhr'], kw44, '2026-10-25', mehrere)
+  assert.deepEqual(ab.map((a) => [a.titel, a.zeit, a.datum]), [['Akame ga KILL!', '20:55', '2026-10-26']])
+  assert.match(ab[0]!.gruende.join(' '), /Uhrzeit steht mit „ab“/)
+  zaehlt(mehrere, { 'tv-zeile-unlesbar': 1 })
+  assert.equal(kurz(['Dororo', 'ProSieben FUN · Folge 7 · Montag um 10:05 Uhr'], kw44, '2026-10-25')[0]!.gruende.some((g) => /„ab“/.test(g)), false)
   /* Jede Reihe, die Anime2You über den Titel setzt, ist kein Titel (je Eintrag der Tabelle ein Fall, auch kleingeschrieben). */
   const reihen = ['Pay-TV-Premiere', 'Free-TV-Premiere', 'Free-TV', 'Pay-TV', 'Neue Folge', 'Letzte Folge', 'Serienstart', 'Premiere', 'Highlight', 'Hinweis', 'Wiederholung']
   for (const r of [...reihen, 'neue folge']) assert.equal(kurz([r, 'ProSieben FUN · Folge 7 · Montag um 10:05 Uhr'], kw44, '2026-10-25').length, 0, r)
@@ -290,6 +316,10 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   assert.equal(aussagenAusArtikel('Verlag:\nTitel Termin Format\nEins 18.12. DVD\nZwei 19.12. DVD', kopf, z).length, 2)
   assert.equal(aussagenAusArtikel('»A«\nStart: 4. Oktober 2026\n»B«\nStart: 5. Oktober 2026', { ...kopf, ueberschrift: 'Netflix entfernt zwei Titel' }, z).length, 0, 'Abgangsmeldung')
   zaehlt(z, { 'artikel-mit-einer-aussage-verworfen': 1, 'artikel-abgang-uebersprungen': 1 })
+  /* Der Zähler reicht bis in die Tabellenleser: eine unlesbare Zeile im Artikel steht danach darin. */
+  const durch: Verwerfungen = {}
+  aussagenAusArtikel('Verlag:\nTitel Termin Format\nEins 18.12. DVD\nZeile ohne Datum\nZwei 19.12. DVD', kopf, durch)
+  zaehlt(durch, { 'disc-zeile-unlesbar': 1 })
 }
 
 // --- Gegenproben: die alten Formen lesen unverändert ---------------------------------------------

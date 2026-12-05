@@ -38,7 +38,7 @@ const VERLAG = /^([^»«·]{2,60}):$/
 const TABELLENENDE = /^(?:Hinweis:|©|i\s)/
 /** Eine Reihe, die der Anbieter im TV-Guide über den Titel setzt — kein Titel. */
 const KATEGORIE = /^(?:Pay-TV-Premiere|Free-TV-Premiere|Free-TV|Pay-TV|Neue Folge|Letzte Folge|Serienstart|Premiere|Highlight|Hinweis|Wiederholung)$/i
-const TV_ZEILE = new RegExp(String.raw`^([^·]+?) · (?:(.+?)\s*(?:·|am)\s*|Ab\s+)?(${TAGE})\s+um\s+(\d{1,2}:\d{2})\s*Uhr\s*$`)
+const TV_ZEILE = new RegExp(String.raw`^([^·]+?) · (?:(.+?)\s*(?:·|am)\s*|Ab\s+)?(${TAGE})\s+(um|ab)\s+(\d{1,2}:\d{2})\s*Uhr\s*$`)
 const KW = /\bKW\s*(\d{1,2})\s*\/\s*(\d{4})\b/
 /** Tageslimit: ein Tag ohne Jahr im Text, der mehr als so viele Tage vor dem Artikel läge, gilt als unsicher (Jahresprobe, Bericht 05.12.). */
 const JAHRESPROBE_TAGE = 60
@@ -135,6 +135,7 @@ function tvAussage(m: RegExpExecArray, titelZeile: string, zeile: string, kopf: 
   if (datum) gruende.push(`Tag abgeleitet: KW ${kw![1]}/${kw![2]} und ${m[3]}`)
   else gruende.push('Tag nicht ableitbar: keine Kalenderwoche in der Überschrift')
   gruende.push(omu ? 'Titel trägt „(OmU)“' : 'deutscher Sender, aber keine Fassung genannt')
+  if (m[4] === 'ab') gruende.push('Uhrzeit steht mit „ab“')
   const folge = m[2]?.trim() || undefined
   const a: Aussage = {
     quelle: { url: kopf.url, veroeffentlicht: kopf.veroeffentlicht, leser: 'anime2you-tabelle' },
@@ -145,7 +146,7 @@ function tvAussage(m: RegExpExecArray, titelZeile: string, zeile: string, kopf: 
     ...(folge ? { folge } : {}),
     ...(datum ? { datum, datumBedeutung: 'abgeleitet-kw' as const } : {}),
     deutsch: omu ? 'nein' : 'unklar',
-    zeit: m[4]!.padStart(5, '0'),
+    zeit: m[5]!.padStart(5, '0'),
     konfidenz: 0,
     gruende,
     zitat: `${titelZeile}\n${zeile}`,

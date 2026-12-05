@@ -45,5 +45,8 @@
   {"name":"wissen-pfade:106 Summenzeile überholt fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"console.log(`überholt vermerkt ${summe.ueberholt}`)","ersetze":"","zeile":106}],"tests":["node tools/wissen-pfade.test.mjs"]},
   {"name":"wissen-pfade:23 Vermerkwort gelöscht ohne Großschreibung","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"[gG]elöscht","ersetze":"gelöscht","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
   {"name":"wissen-pfade:23 Vermerkwort gelöscht fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[gG]elöscht","ersetze":"","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
-  {"name":"wissen-pfade:23 Vermerkwort gelöscht ohne Wortgrenze hinten","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[gG]elöscht)(?!\\p{L})","ersetze":"|[gG]elöscht)","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]}
+  {"name":"wissen-pfade:23 Vermerkwort noch nicht angelegt ohne Wortgrenze hinten","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[nN]och nicht angelegt)(?!\\p{L})","ersetze":"|[nN]och nicht angelegt)","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort noch nicht angelegt fehlt","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"|[nN]och nicht angelegt","ersetze":"","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort noch nicht angelegt ohne Großschreibung","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"[nN]och nicht angelegt","ersetze":"noch nicht angelegt","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]},
+  {"name":"wissen-pfade:23 Vermerkwort noch nicht angelegt ohne noch","aenderungen":[{"datei":"tools/wissen-pfade.mjs","suche":"[nN]och nicht angelegt","ersetze":"[nN]icht angelegt","zeile":23}],"tests":["node tools/wissen-pfade.test.mjs"]}
 ]

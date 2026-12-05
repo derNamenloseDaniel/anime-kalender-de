@@ -54,6 +54,19 @@ assert.equal(z(rv.ueberholt), '1:tools/alt1.mjs 1:tools/alt2.mjs 2:tools/alt3.mj
 assert.equal(z(rv.fehlend), '4:tools/normal1.mjs 4:tools/normal2.mjs 5:tools/flex.mjs 8:tools/vor.mjs 11:tools/gel4.mjs', 'ohne Vermerkwort (auch Flexion, ganz groß) bleibt fehlend')
 console.log('  ✓ Überholt-Vermerk: überholt und entfernt getrennt von fehlend, normale Zeile bleibt fehlend')
 
+// „noch nicht angelegt“ (geplante, nie angelegte Datei): derselbe Vermerk, ganze Wortfolge, klein oder mit großem Anfang.
+const geplant = [
+  'Geplant `tools/plan1.mjs` ist noch nicht angelegt, `tools/plan2.mjs` auch.', // 1: klein
+  'Noch nicht angelegt: `tools/plan3.mjs` und `tools/plan4.mjs`', // 2: großer Anfang
+  'Flexion `tools/pf1.mjs` die noch nicht angelegte Datei', // 3: Flexion, bleibt fehlend
+  'Teilwort `tools/pf2.mjs` ist nicht angelegt und noch nicht angelegtes', // 4: ohne „noch“ bzw. Flexion, bleibt fehlend
+  'Teilwort `tools/pf3.mjs` nochnicht angelegt, unnoch nicht angelegt', // 5: bleibt fehlend
+].join('\n')
+const rg = wissenPfade(geplant, repo, ausnahme)
+assert.equal(z(rg.ueberholt), '1:tools/plan1.mjs 1:tools/plan2.mjs 2:tools/plan3.mjs 2:tools/plan4.mjs', 'noch nicht angelegt: eigene Rolle überholt')
+assert.equal(z(rg.fehlend), '3:tools/pf1.mjs 4:tools/pf2.mjs 5:tools/pf3.mjs', 'Flexion und Teilwort bleiben fehlend')
+console.log('  ✓ „noch nicht angelegt“ zählt als Vermerk, Flexion und Teilwort nicht')
+
 // Ohne Prüfer ist ein ignorierter Pfad fehlend (der Prüfer macht den Unterschied).
 assert.equal(wissenPfade('`data/ign/a.json` `daniel-zum-abarbeiten/a.md`', repo).fehlend.length, 2)
 console.log('  ✓ ohne Ausnahme-Prüfer fehlen beide')

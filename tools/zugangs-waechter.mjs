@@ -85,7 +85,7 @@ export function claudeErholung(laeufe, ghAufruf = gh) {
     if (!s.claude) continue
     const erfolge = ghAufruf('run', 'list', '--repo', REPO, '--workflow', workflow, '--status', 'success', '--limit', String(ERHOLUNG_LAEUFE), '--json', 'databaseId,createdAt')
     for (const l of erfolge) {
-      const jobs = ghAufruf('api', `repos/${REPO}/actions/runs/${l.databaseId}/jobs`).jobs ?? []
+      const jobs = ghAufruf('api', `repos/${REPO}/actions/runs/${l.databaseId}/jobs?per_page=100`).jobs ?? []
       if (claudeSchrittGelang(jobs.flatMap((j) => j.steps ?? []))) {
         funde.push({ createdAt: l.createdAt, workflow, lauf: l.databaseId })
         break
@@ -111,7 +111,7 @@ export function pruefeLauf(workflow, spez, ghAufruf = gh, jetzt = Date.now(), er
     // Nur solange kein späterer Lauf mit gelungenem Claude-Schritt existiert (dieser oder ein anderer Workflow, gleiches Token) — danach ist das Kontingent wieder da.
     const spaeter = (x) => erholt && erholt.createdAt > x.createdAt
     for (const l of fertig.filter((x) => x.conclusion === 'failure' && stunden(x.createdAt) <= 24 * 7).slice(0, 5)) {
-      const jobs = ghAufruf('api', `repos/${REPO}/actions/runs/${l.databaseId}/jobs`).jobs ?? []
+      const jobs = ghAufruf('api', `repos/${REPO}/actions/runs/${l.databaseId}/jobs?per_page=100`).jobs ?? []
       const funde = kontingentFunde(jobs.flatMap((j) => j.steps ?? []))
       if (!funde.length) continue
       const befund = `${workflow}: Claude-Schritt „${funde[0].name}“ endete nach wenigen Sekunden (Lauf ${l.databaseId}, ${l.createdAt.slice(0, 16)}Z)`

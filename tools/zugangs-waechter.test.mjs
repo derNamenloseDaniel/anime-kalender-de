@@ -119,7 +119,7 @@ const stepsJe = {
 const erfolgeJe = { 'a.yml': [{ databaseId: 11, createdAt: vor(1) }, { databaseId: 13, createdAt: vor(3) }], 'b.yml': [{ databaseId: 14, createdAt: vor(5) }, { databaseId: 12, createdAt: vor(8) }] }
 // Die Attrappen prüfen Befehl und Argumente, nicht nur die Antwort (sonst überlebt ein Mutant am Aufrufort).
 const strikt = (a) => {
-  if (a[0] === 'api') return assert.match(a[1], /^repos\/[^/]+\/[^/]+\/actions\/(runs\/\d+\/jobs$|workflows\/refresh-hourly\.yml\/runs\?per_page=20&event=workflow_dispatch$)/)
+  if (a[0] === 'api') return assert.match(a[1], /^repos\/[^/]+\/[^/]+\/actions\/(runs\/\d+\/jobs\?per_page=100$|workflows\/refresh-hourly\.yml\/runs\?per_page=20&event=workflow_dispatch$)/)
   assert.deepEqual(a.slice(0, 2), ['run', 'list'])
   assert.match(a[a.indexOf('--repo') + 1], /^[^/]+\/[^/]+$/)
   assert.match(a[a.indexOf('--workflow') + 1], /\.yml$/)
@@ -141,6 +141,15 @@ assert.deepEqual(claudeErholung({}, reihenGh(je)), null)
 assert.deepEqual(claudeErholung({ 'a.yml': { claude: true }, 'b.yml': { claude: true }, 'c.yml': {} }, erholGh), { createdAt: vor(5), workflow: 'b.yml', lauf: 14 }, 'jüngster Lauf mit Claude-Erfolg; grüner Lauf ohne Claude-Schritt und Claude-Fehlschlag zählen nicht')
 assert.equal(claudeErholung({ 'a.yml': { claude: true } }, erholGh), null, 'nur Läufe ohne gelungenen Claude-Schritt: keine Erholung')
 assert.equal(claudeErholung({ 'c.yml': {} }, erholGh), null)
+
+// Job-Seite 2 (PR 6032): ohne per_page liefert die API nur 30 Jobs; der Claude-Schritt steht hier im 31. Job.
+const seite31 = (schritte) => (...a) => {
+  if (a[0] !== 'api') return a.includes('--status') ? [{ databaseId: 61, createdAt: vor(2) }] : [{ ...schnell, databaseId: 61 }]
+  const alle = [...Array.from({ length: 30 }, (_, i) => ({ id: i, steps: [] })), { id: 30, steps: schritte }]
+  return { jobs: a[1].endsWith('?per_page=100') ? alle : alle.slice(0, 30) }
+}
+assert.deepEqual(claudeErholung({ 'a.yml': { claude: true } }, seite31([{ name: 'Recherche', conclusion: 'success' }])), { createdAt: vor(2), workflow: 'a.yml', lauf: 61 }, '31 Jobs: Claude-Erfolg im letzten Job gefunden')
+assert.equal(pruefeLauf('a.yml', { claude: true, fristStunden: null }, seite31([claudeSchritt]), JETZT, null).filter((z) => z.kontingent).length, 1, '31 Jobs: Kontingent-Fund im letzten Job gefunden')
 
 // A3: wacheLauf (die Schleife aus main) mit gh-Attrappe: Abbruch von a.yml, danach Claude-Erfolg in b.yml → kein roter Befund; ohne echten Claude-Schritt bleibt er rot.
 const abbruch = { databaseId: 20, status: 'completed', conclusion: 'failure', createdAt: vor(6), event: 'workflow_run' }

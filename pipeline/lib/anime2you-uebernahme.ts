@@ -1,0 +1,233 @@
+/**
+ * **Belastbare Claude-Vorschläge als automatischer Termin** (Auftrag anime2you-uebernahme-0512, Daniel 05.12.2026: „Claude entlasten … Autonomie-Ziel“).
+ * Der Bestand der Claude-Extraktion (`data/proposals/anime2you-extraktion.json`) speiste bisher keinen Bau; ein Vorschlag wurde erst durch einen
+ * Handgriff zum Termin. Hier wird er es von selbst, gekennzeichnet (`automatisch`, `herkunft`, `sources: [Artikel]`) und mit Verlustliste.
+ *
+ * **Eigener Bauer statt Adapter auf `releasesAus`** (Entscheidung 05.12.2026): `releasesAus` liest Feed-Meldungen (`dates[]`, `dub`, `platforms[]`,
+ * Titel aus »Guillemets« der Überschrift), kennt weder Sender noch Uhrzeit noch Disc-Tag je Ausgabe und verwirft Fernsehtermine ausdrücklich. Ein
+ * Adapter hätte diese Felder hineinbiegen müssen; der eigene Bauer ist kleiner und nutzt die Bausteine (`zeitplanAusVorschlag`, `cartoonPasstZumTermin`).
+ *
+ * Jeder Weg ohne Termin wird gezählt (`gezaehlt`, Summe = gelesene Vorschläge) und, wo ein Mensch etwas tun könnte, benannt (`verluste`).
+ */
+import type { Release, Title } from '../../shared/types.ts'
+import { addDays } from '../../shared/time.ts'
+import { cartoonPasstZumTermin, autoKennung, quellenName, zeitplanAusVorschlag, type Vorschlag } from './meldungen.ts'
+import { unbelastbarGrund } from './anime2you-entwurf.ts'
+import { titelNamen } from './titel-name-trifft.ts'
+import { slugify } from './util.ts'
+import { CLAUDE_SLUG } from './claude-lesung.ts'
+import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+
+/**
+ * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
+ * hält 90 Tage; 60 deckt den Rückstand der ersten Übernahme (49 fehlende) und gut zwei Wochen Zufluss, verhindert aber, dass eine kaputte
+ * Extraktion den Kalender flutet (Vorbild: 10 Auto-Belege je Tag). Der Rest wird mit Grund `riegel` gelistet, nicht still gekappt.
+ */
+export const HOECHSTENS_JE_LAUF = 60
+/** Ein Tag, der mehr als so viele Tage vor dem Artikel liegt, braucht ein Jahr im Zitat (Kaiju No. 8: „07.05.“ im Oktober-Artikel, gemeint 2027). */
+export const JAHRESPROBE_TAGE = 60
+
+export type Verlustgrund = 'ohneTitel' | 'mehrdeutig' | 'ohneTeil' | 'tvSerie' | 'ohneAnbieter' | 'handGewinnt' | 'riegel'
+
+export interface Verlust {
+  v: GespeicherterVorschlag
+  grund: Verlustgrund
+  text: string
+}
+
+export interface UebernahmeEingabe {
+  vorschlaege: GespeicherterVorschlag[]
+  titel: Title[]
+  cartoons?: Title[]
+  vorhanden: Release[]
+  heute: string
+  /** aniSearch-Synonyme je Titel (`synonymeJeTitel`). */
+  synonyme?: Map<number, string[]>
+  /** `<titleId>|<tag>` der Ausgaben im Disc-Index: dort steht der Termin schon. */
+  discTage?: Set<string>
+  hoechstens?: number
+}
+
+export interface UebernahmeErgebnis {
+  releases: Release[]
+  /** Der Vorschlag hinter jedem Termin, gleiche Reihenfolge wie `releases` (Stichprobe gegen das Zitat). */
+  belege: GespeicherterVorschlag[]
+  verluste: Verlust[]
+  /** Jeder Weg mit Zahl; die Werte summieren sich zu `gelesen`. */
+  gezaehlt: Record<string, number>
+}
+
+const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
+const ohneSchraegstrich = (url: string): string => url.replace(/\/$/, '')
+
+/** Warum der Vorschlag kein Termin sein darf, bevor irgendein Titel gesucht wird (belastbar wie `anime2you-entwurf.ts`, plus `unsicher` und Jahresprobe). */
+export function unbelastbar(v: GespeicherterVorschlag): string | undefined {
+  /* Disc: die Ausgabe ist der Beleg, eine deutsche Fassung muss sie nicht nennen; nur reiner Originalton schließt aus. */
+  if (v.plattform === 'disc' && v.sprache === 'omu') return 'Disc nur Originalton'
+  const grund = unbelastbarGrund(v.plattform === 'disc' ? { ...v, sprache: 'deutsch' } : v)
+  if (grund) return grund
+  if (v.unsicher) return 'Vorschlag trägt einen Vorbehalt (unsicher)'
+  /* Titel und Tag müssen im selben Zitat stehen: „Ab dem 27. November erscheint diese …“ nennt den Titel nicht, er wäre aus dem Artikelumfeld erraten. */
+  if (!glatt(v.zitat).includes(glatt(v.titel))) return 'Titel steht nicht im Zitat'
+  if (v.datum! < addDays(v.veroeffentlicht, -JAHRESPROBE_TAGE) && !/\b20\d\d\b/.test(v.zitat)) return 'Jahresprobe: Tag liegt weit vor dem Artikel, Jahr nicht im Zitat'
+  return undefined
+}
+
+/** Der Titel, den der Vorschlag meint: genauer Name (Anime vor Cartoon), sonst `ohneTitel`; mehrere Treffer sind `mehrdeutig`. Nie geraten. */
+function zuordnen(name: string, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
+  const alle = (index.get(glatt(name)) ?? []).filter((t) => t.id > 0 || cartoonPasstZumTermin(t, tag))
+  const anime = alle.filter((t) => t.id > 0)
+  const treffer = anime.length ? anime : alle
+  return treffer.length === 1 ? treffer[0]! : treffer.length ? 'mehrdeutig' : 'ohneTitel'
+}
+
+/** Staffel-, Season-, Part-, Cour- und Teil-Nummern im Text („2. Staffel“, „Staffel 2“, „Part 2“, „2nd Season“). Vol. und Box sind Ausgaben, keine Teile des Werks. */
+const TEIL_ZAHL = /\b(\d{1,2})\.\s*(?:staffel|season)\b|\b(?:staffel|season|part|cour|teil)\s*0*(\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th)\s+season\b|\b(erste|zweite|dritte|vierte|fünfte|sechste|siebte|achte)[nrs]?\s+(?:staffel|season)\b/gi
+const ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
+const teilZahlen = (s: string): number[] => [...s.matchAll(TEIL_ZAHL)].map((m) => Number(m[1] ?? m[2] ?? m[3] ?? ORDINAL.indexOf(m[4]!.toLowerCase()) + 1))
+/** „Der 28. Film“, „Kinofilm“, „Movie“: ein Film ist ein eigener Titel, nicht die Serie gleichen Namens. */
+const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b/i
+
+/**
+ * Nennt das Zitat eine Staffel oder einen Teil, muss der gefundene Titel sie tragen („Spy x Family – Staffel 2“ gehört nicht an den Titel ohne Zahl): ein Termin an
+ * der falschen Staffel ist schlimmer als keiner (`reihenTeil`, 14.08.2026). Nur „Staffel 1“ darf an einen Titel ohne Zahl.
+ */
+function teilPasst(v: GespeicherterVorschlag, t: Title): boolean {
+  const imTitel = titelNamen(t).flatMap(teilZahlen)
+  if (FILM_IM_ZITAT.test(v.zitat) && t.format !== 'MOVIE') return false
+  return teilZahlen(`${v.titel} ${v.zitat}`).every((n) => imTitel.includes(n) || (n === 1 && !imTitel.length))
+}
+
+function nameIndex(titel: Title[], synonyme: Map<number, string[]>): Map<string, Title[]> {
+  const index = new Map<string, Title[]>()
+  for (const t of titel)
+    for (const n of new Set([...titelNamen(t), ...(synonyme.get(t.id) ?? [])].map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
+  return index
+}
+
+const wegSchluessel = (titleId: number, platform: string, sender?: string): string => `${titleId}|${platform}|${platform === 'tv' ? glatt(sender ?? '') : ''}`
+
+function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: string, heute: string, belegteSlugs: Set<string>): Release {
+  const art = platform === 'disc' ? 'disc' : platform === 'kino' || t.format === 'MOVIE' ? 'movie' : 'batch'
+  /* Folgenzahl nur als Zahl aus dem Zitat („52“, „52 (komplett)“); Bereiche („780–877“) und Freitext bleiben ohne Zahl. */
+  const folgen = /^(\d+)(?: \(komplett\))?$/.exec(v.folgen ?? '')?.[1]
+  const plan = zeitplanAusVorschlag({ articleTitle: v.artikel, dates: [{ iso: tag, context: v.zitat }], folgen: folgen ? Number(folgen) : undefined }, art, tag, t, platform)
+  const grundSlug = `${CLAUDE_SLUG}${autoKennung(t.id)}-${platform}${platform === 'tv' ? `-${slugify(v.sender ?? '')}` : ''}`
+  return {
+    slug: platform === 'disc' || belegteSlugs.has(grundSlug) ? `${grundSlug}-${tag}` : grundSlug,
+    titleId: t.id,
+    name: t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`,
+    platform: platform as Release['platform'],
+    ...(platform === 'tv' ? { sender: v.sender! } : {}),
+    ...plan,
+    /* Ein Stapel ohne Folgenzahl behauptet nie „alle Folgen an diesem Tag“, nur „im Angebot ab“. */
+    ...(plan.releaseType === 'batch' && !plan.dateMeaning && !plan.schedule.episodeCount ? { dateMeaning: 'available-from' as const } : {}),
+    /* Uhrzeit nur, wo das Zitat sie nennt (`pruefeUhrzeit` hat sie am Zitat geprüft); eine Disc hat keine. */
+    schedule: { ...plan.schedule, ...(v.uhrzeit && platform !== 'disc' ? { time: v.uhrzeit } : {}) },
+    year: Number(tag.slice(0, 4)),
+    herkunft: `Automatisch übernommen aus Claude-Lesung von „${v.artikel}“.`,
+    automatisch: true,
+    sources: [v.quelle],
+    quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell' }],
+  }
+}
+
+/** Die Abgleichs-Mengen gegen `vorhanden`: Weg → Releases, und die Titel, deren Artikeladresse ein Handeintrag schon nennt. */
+function bestandsSicht(vorhanden: Release[]) {
+  const jeWeg = new Map<string, Release[]>()
+  const handArtikel = new Set<string>()
+  for (const r of vorhanden) {
+    const k = wegSchluessel(r.titleId, r.platform, r.sender)
+    jeWeg.set(k, [...(jeWeg.get(k) ?? []), r])
+    for (const u of r.sources ?? []) handArtikel.add(`${r.titleId}|${ohneSchraegstrich(u)}`)
+  }
+  return { jeWeg, handArtikel, slugs: new Set(vorhanden.map((r) => r.slug)) }
+}
+
+const zaehle = (z: Record<string, number>, schluessel: string): void => void (z[schluessel] = (z[schluessel] ?? 0) + 1)
+
+export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
+  const gezaehlt: Record<string, number> = { gelesen: e.vorschlaege.length }
+  const verluste: Verlust[] = []
+  const index = nameIndex([...e.titel, ...(e.cartoons ?? [])], e.synonyme ?? new Map())
+  const sicht = bestandsSicht(e.vorhanden)
+  const neu = new Set<string>()
+  const kandidaten: { v: GespeicherterVorschlag; t: Title; platform: string }[] = []
+  /* Neueste Artikel zuerst, dann der frühere Tag: bei gleichem Weg gewinnt der frühere Termin, der spätere (Wiederholung) ist `doppelt`. */
+  const geordnet = [...e.vorschlaege].sort((a, b) => b.veroeffentlicht.localeCompare(a.veroeffentlicht) || a.artikelId.localeCompare(b.artikelId) || (a.datum ?? '').localeCompare(b.datum ?? ''))
+  for (const v of geordnet) {
+    const grund = unbelastbar(v)
+    if (grund) {
+      zaehle(gezaehlt, `unbelastbar: ${grund}`)
+      continue
+    }
+    const tag = v.datum!
+    const verlust = (g: Verlustgrund, text: string): void => void (zaehle(gezaehlt, g), verluste.push({ v, grund: g, text }))
+    const t = zuordnen(v.titel, tag, index)
+    if (typeof t === 'string') {
+      verlust(t, t === 'ohneTitel' ? 'Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)' : 'Der Name passt zu mehreren Titeln: keiner wird geraten')
+      continue
+    }
+    if (!teilPasst(v, t)) {
+      verlust('ohneTeil', 'Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten')
+      continue
+    }
+    const platform = v.plattform
+    if (!platform || platform === 'unbekannt') {
+      verlust('ohneAnbieter', 'Anbieter nicht im Datenmodell')
+      continue
+    }
+    if (platform === 'tv' && t.format !== 'MOVIE') {
+      verlust('tvSerie', 'Fernsehserie: Sendetakt nicht belegt, den Weg übernimmt das tv.de-Programm')
+      continue
+    }
+    const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
+    const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
+    const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
+    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform === 'disc' && e.discTage?.has(`${t.id}|${tag}`)) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
+      zaehle(gezaehlt, 'schonBelegt')
+      continue
+    }
+    if (handAndererTag) {
+      verlust('handGewinnt', `Handeintrag ${handAndererTag.slug} nennt ${handAndererTag.schedule.firstEpisodeDate}, die Lesung ${tag}: der Handeintrag gewinnt`)
+      continue
+    }
+    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${tag}` : ''}`
+    if (neu.has(k)) {
+      zaehle(gezaehlt, 'doppelt')
+      continue
+    }
+    neu.add(k)
+    kandidaten.push({ v, t, platform })
+  }
+  const releases: Release[] = []
+  for (const [i, { v, t, platform }] of kandidaten.entries()) {
+    if (i >= (e.hoechstens ?? HOECHSTENS_JE_LAUF)) {
+      zaehle(gezaehlt, 'riegel')
+      verluste.push({ v, grund: 'riegel', text: `Höchstens ${e.hoechstens ?? HOECHSTENS_JE_LAUF} neue Termine je Lauf aus dieser Quelle` })
+      continue
+    }
+    const r = releaseAus(v, t, platform, v.datum!, e.heute, sicht.slugs)
+    sicht.slugs.add(r.slug)
+    releases.push(r)
+  }
+  gezaehlt.uebernommen = releases.length
+  return { releases, belege: kandidaten.slice(0, releases.length).map((k) => k.v), verluste, gezaehlt }
+}
+
+/** Die Zusage der Lesung als Feed-Meldung, damit `autoReleaseWidersprueche` auch diese Termine gegen ihre Quelle prüft (Sprachzusage, Wochentakt). */
+export const alsMeldung = (v: GespeicherterVorschlag): Vorschlag => ({
+  articleTitle: v.artikel,
+  articleUrl: v.quelle,
+  publishedAt: v.veroeffentlicht,
+  dates: v.datum ? [{ iso: v.datum, context: v.zitat }] : [],
+  ...(v.sprache.startsWith('deutsch') ? { dub: 'zugesagt' } : {}),
+})
+
+/** Eine Zeile für das Bauprotokoll: Zahl der Termine und der Verluste mit Gründen. */
+export const uebernahmeZeile = (z: Record<string, number>): string =>
+  `${z.uebernommen ?? 0} Termine aus Claude-Vorschlägen übernommen, ${(z.gelesen ?? 0) - (z.uebernommen ?? 0)} nicht (von ${z.gelesen ?? 0} gelesen): ` +
+  Object.entries(z)
+    .filter(([k]) => k !== 'gelesen' && k !== 'uebernommen')
+    .map(([k, n]) => `${k} ${n}`)
+    .join(', ')

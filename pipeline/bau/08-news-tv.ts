@@ -29,6 +29,7 @@ import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
 import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
+import { termineAusClaude } from './claude-termine.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -57,13 +58,15 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (mehrdeutig) log(mehrdeutig)
   log(`${teilVerworfen.length} Anime2You-Meldungen mit Part-/Cour-/Box-Hinweis keinem Teil sicher zuzuordnen — verworfen${teilVerworfen.length ? `: ${teilVerworfen.join(' | ')}` : ''}`)
   releases.push(...ausMeldungen)
+  const ausClaude = termineAusClaude(titles, releases)
+  releases.push(...ausClaude.releases)
   releases.push(...termineAusEigenen(ladeEigeneTitel(), releases))
   /* Kein Termin aus einer Meldung, die nur Originalton nennt — gezählt und gelistet (`listen/23-nur-originalton.md`, Posteingang); über zehn (10.10.2026: 1) greift das Muster vermutlich zu weit. */
   const nurOmu = nurOriginaltonMeldungen(rohVorschlaege.proposals ?? [])
   const melde = nurOmu.length > 10 ? warn : log
   melde(`${nurOmu.length} Anime2You-Meldungen nennen nur Originalton mit Untertiteln — kein deutscher Termin daraus${nurOmu.length ? `: ${nurOmu.map((v) => v.articleTitle).join(' | ')}` : ''}`)
   schreibeNurOriginalton(nurOmu)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste)
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, ausClaude.nichtZugeordnet)
   const umgehaengt = discAufGeschwisterUmhaengen(releases, titles, discIndexLaden().ausgaben as Record<string, DiscAusgabe[]>)
   if (umgehaengt.length) log(`${umgehaengt.length} Disc-Termine an die Staffel umgehängt, deren Ausgabe sie führt: ${umgehaengt.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   const verschoben = verschiebungenAnwenden(releases, mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand()), todayIso(), titles, discIndexLaden())

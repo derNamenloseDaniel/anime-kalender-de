@@ -540,7 +540,7 @@ export interface Verluste {
 export const leereVerluste = (): Verluste => ({ ohneTitel: [], mehrdeutig: [], ohneTeil: [], ohneAnbieter: [], nurStart: [], schonBelegt: [] })
 
 /** Slug-Teil eines automatischen Releases; Cartoons (negative Kennung) als `c<Zahl>`, kein doppelter Strich. */
-const autoKennung = (id: number): string => (id < 0 ? `c${-id}` : String(ALTE_AUTO_KENNUNG[id] ?? id))
+export const autoKennung = (id: number): string => (id < 0 ? `c${-id}` : String(ALTE_AUTO_KENNUNG[id] ?? id))
 
 /**
  * Ein Cartoon kommt für einen Namenstreffer nur in Frage, wenn sein Start-Jahr (TMDB) höchstens ein Jahr vor oder nach dem Jahr des Termins

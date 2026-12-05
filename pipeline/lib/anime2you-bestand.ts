@@ -1,6 +1,6 @@
 /**
  * Der Bestand der Claude-Extraktion (`data/proposals/anime2you-extraktion.json`): welche Artikel gelesen sind und welche Vorschläge daraus kamen.
- * Er speist keinen Bau – ein Vorschlag wird erst durch einen Handeintrag zum Termin.
+ * Er speist den Bau über `anime2you-uebernahme.ts` (belastbare Vorschläge, seit 05.12.2026); alles andere wird erst durch einen Handeintrag zum Termin.
  */
 import { addDays } from '../../shared/time.ts'
 import type { GepruefterVorschlag } from './anime2you-vorschlag.ts'

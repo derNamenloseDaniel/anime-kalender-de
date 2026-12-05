@@ -17,6 +17,8 @@ export interface NichtZugeordnet {
   tag: string
   anbieter: string[]
   quelle: string
+  /** Gesetzt bei Verlusten der Claude-Lesung (`anime2you-uebernahme.ts`): warum kein Termin entstand. */
+  grund?: string
 }
 
 /** Deutsche Meldungen mit Tag, die keiner der neuen Termine nennt — vor der Frage, ob ein Handeintrag sie schon belegt. */
@@ -54,8 +56,8 @@ export function unzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Relea
 }
 
 /** Schreibt die Liste neben die übrigen Vorschläge und nennt sie im Log. */
-export function schreibeUnzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Release[], abgedeckt: Vorschlag[], verluste?: Verluste): void {
-  const liste = [...unzugeordnet(sammelVorschlaege, neueReleases, abgedeckt), ...(verluste ? einzelOhneRelease(verluste, sammelVorschlaege) : [])]
+export function schreibeUnzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Release[], abgedeckt: Vorschlag[], verluste?: Verluste, weitere: NichtZugeordnet[] = []): void {
+  const liste = [...unzugeordnet(sammelVorschlaege, neueReleases, abgedeckt), ...(verluste ? einzelOhneRelease(verluste, sammelVorschlaege) : []), ...weitere]
   const ausgenommen = ohneNeuenTermin(sammelVorschlaege, neueReleases).filter((v) => abgedeckt.includes(v)).map(eintrag)
   if (ausgenommen.length) log(`${ausgenommen.length} Sammelartikel-Meldungen belegt schon ein Termin des Titels beim Anbieter — nicht in der Liste: ${ausgenommen.map((e) => `${e.titel} (${e.anbieter.join('/')})`).join(' | ')}`)
   writeJsonStand('data/proposals/nicht-zugeordnet.json', { stand: todayIso(), eintraege: liste }, 'stand', true)

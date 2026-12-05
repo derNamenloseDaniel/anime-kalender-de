@@ -12,6 +12,8 @@ import { deutschNurAusSpracheTermin, releasesAusNurOriginalton } from '../lib/pr
 import { handJaSchluessel, ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { autoReleaseWidersprueche } from '../lib/auto-release-pruefung.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
+import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
+import type { GespeicherterVorschlag } from '../lib/anime2you-bestand.ts'
 import { baueNews, type NewsHistorie } from '../lib/news.ts'
 import { traegeAltbestandEin, vorigeWatchAdressen } from '../lib/news-altbestand.ts'
 import { omuTitelAusKatalog, ohneUntertitelMeldungen } from '../lib/news-omu.ts'
@@ -138,7 +140,8 @@ function nurOriginaltonAdressen(): Set<string> {
 }
 
 /** Automatische Termine gegen ihre Meldungen (Einzel- und Sammelartikel): Sprachzusage oder Kennzeichnung, kein Wochentakt als „alle Folgen". */
-function autoReleaseFehler(releases: Release[]): string[] {
-  const roh = readJson<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
-  return autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh)])
+export function autoReleaseFehler(releases: Release[], lies: typeof readJson = readJson): string[] {
+  const roh = lies<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
+  const claude = lies<{ vorschlaege?: GespeicherterVorschlag[] }>('data/proposals/anime2you-extraktion.json', {}).vorschlaege ?? []
+  return autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)])
 }

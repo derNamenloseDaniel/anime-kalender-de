@@ -11,8 +11,9 @@
  *   { "datei": "a.ts", "suche": "…", "ersetze": "…" }   // Kurzform mit einer Änderung
  *   { "name": "Kontrolle", "aenderungen": [] }          // unmutierter Kontrollmutant, muss grün bleiben;
  *     // ohne tests und ohne --test fährt er die tests aller Mutanten der Liste
- * suche darf mehrzeilig sein (\n); kommt sie mehrfach vor, wählt nr (n-tes Vorkommen, ab 1) und/oder zeile
- * (Vorkommen auf dieser Zeile) aus, sonst gilt der Mutant als mehrdeutig; ist suche eindeutig, wird zeile ignoriert. suche "@ENDE" hängt ersetze an.
+ * suche darf mehrzeilig sein (\n); kommt sie mehrfach vor, wählt zeile (Vorkommen auf dieser Zeile) aus, und nr
+ * (n-tes Vorkommen auf dieser Zeile, ab 1) nur, wenn suche dort mehrfach steht; nr ohne zeile und mehrere Fundstellen
+ * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Ist suche eindeutig, wird zeile ignoriert. suche "@ENDE" hängt ersetze an.
  * Mehrere Änderungen einer Datei beziehen sich alle auf das Original (kein Verschieben der Anker).
  * Sicherung: Kopie `<datei>.mutlauf-orig` neben jeder berührten Datei, Rückspiel bytegleich nach jedem
  * Mutanten, bei Abbruch (Signal) und beim Ende; Rest eines toten Laufs verweigert den Start.
@@ -60,6 +61,9 @@ export function findeStelle(text, a) {
     treffer = treffer.filter((i) => zeileVon(text, i) === a.zeile)
     if (treffer.length === 0) return { fehler: `nicht gefunden auf Zeile ${a.zeile}` }
   }
+  // Q9d: nr allein zählt global und rutscht still auf die falsche Stelle, sobald davor ein Vorkommen dazukommt oder wegfällt.
+  // Mehrere Fundstellen verlangen deshalb zeile; nr zählt dann nur innerhalb der Zeile.
+  if (a.zeile === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal${a.nr === undefined ? "" : ", nr gilt nur mit zeile"})` }
   if (a.nr === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal)` }
   const index = treffer[(a.nr ?? 1) - 1]
   if (index === undefined) return { fehler: `Vorkommen ${a.nr} fehlt (nur ${treffer.length})` }

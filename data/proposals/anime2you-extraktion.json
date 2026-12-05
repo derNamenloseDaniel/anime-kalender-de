@@ -2922,6 +2922,10 @@
       "am": "2026-12-05",
       "vorschlaege": 4
     },
+    "1081005": {
+      "am": "2026-12-05",
+      "vorschlaege": 3
+    },
     "1081013": {
       "am": "2026-12-05",
       "vorschlaege": 10
@@ -22231,6 +22235,51 @@
       "artikelId": "1080994",
       "artikel": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
       "quelle": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Banana Fish",
+      "zitat": "Die 24-teilige Action-Drama-Serie »Banana Fish«, die frisch von peppermint anime auf Blu-ray veröffentlicht wurde, steht ab dem 10. Dezember 2026 auf Netflix zur Verfügung. Welche Sprachfassungen angeboten werden, ist bislang nicht bekannt.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2026-12-10",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1081005",
+      "artikel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "quelle": "https://www.anime2you.de/news/1081005/netflix-banana-fish-und-mehr/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Akane-banashi",
+      "zitat": "Darüber hinaus ist die zweite Staffel der Drama-Serie »Akane-banashi« ab dem 10. Januar 2027 wöchentlich im Simulcast zu sehen. Die neuen Folgen erscheinen zunächst im japanischen Originalton mit deutschen Untertiteln, weitere Sprachfassungen sind allerdings bereits geplant.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081005",
+      "artikel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "quelle": "https://www.anime2you.de/news/1081005/netflix-banana-fish-und-mehr/",
       "veroeffentlicht": "2026-12-05",
       "gelesenAm": "2026-12-05"
     }

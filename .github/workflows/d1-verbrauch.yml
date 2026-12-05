@@ -67,7 +67,8 @@ jobs:
 
       # **Kapazität (23.10.2026, B1):** Worker-Anfragen, CPU, Fehler und D1-Schreibzeilen der letzten
       # 7 Tage (GraphQL-Analytics, derselbe Token). Rot ab 70 % von 100.000 Anfragen oder Schreibzeilen
-      # und bei Cron-CPU p99 über 8 ms. Schwellen: `tools/kapazitaet-bewertung.mjs`.
+      # und bei exceededCpu; Warnung bei Median des 5-Minuten-Cron-Triggers über 5 ms (je Trigger p50/p99/Maximum
+      # im Protokoll, 05.12.2026). Schwellen: `tools/kapazitaet-bewertung.mjs`.
       - name: Kapazität messen
         id: kapazitaet
         continue-on-error: true

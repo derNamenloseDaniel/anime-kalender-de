@@ -81,6 +81,7 @@ console.log('\nLäuft ohne Lebenszeichen: Prüfskript als Prozess')
     pruefe('die Ergebniszeile nennt Zahl der Treffer und VERSTÖSSE: 0', mit.ausgabe.includes('(Wochenreihen, 4 geprüft): 2') && mit.ausgabe.includes('VERSTÖSSE: 0'), mit.ausgabe)
     const ohne = fuehre([lang('frisch-eins', '2999'), lang('frisch-zwei', '2998')])
     pruefe('ohne Treffer: Exit 0, keine Warnzeile, Zahl 0', ohne.status === 0 && !ohne.ausgabe.includes('⚠ WARNUNG') && ohne.ausgabe.includes('(Wochenreihen, 2 geprüft): 0'), ohne.ausgabe)
+    pruefe('ohne Treffer: nur die Ergebnis- und die Schlusszeile, auch keine leere Zeile dazwischen', ohne.ausgabe.trimEnd().split('\n').length === 2, ohne.ausgabe)
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

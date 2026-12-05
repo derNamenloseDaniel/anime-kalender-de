@@ -20,7 +20,7 @@ export interface LebenszeichenStand {
  * eine Reihe ohne Beobachtung läuft oft wirklich (Anbieter ohne Abruf), darum stellt sie keinen Titel zurück.
  */
 export function lebenszeichenStand(releases: Release[], heute: string): LebenszeichenStand {
-  const regel = laeuftOhneLebenszeichen({ heute, releases, events: [], titles: [] } as unknown as Bestand)
+  const regel = laeuftOhneLebenszeichen({ heute, releases } as unknown as Bestand)
   const slugs = regel.treffer.map((t) => t.schluessel)
   const genannt = slugs.slice(0, WARNUNG_SLUGS).join(', ')
   const zeile = slugs.length ? `⚠ WARNUNG Läuft ohne Lebenszeichen: ${slugs.length} von ${regel.geprueft} laufenden Wochenreihen ohne beobachtete Folge seit 60 Tagen (${genannt}${slugs.length > WARNUNG_SLUGS ? ', …' : ''}) — DD-10, Liste: npm run detektiv -- --nur DD-10` : ''

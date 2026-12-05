@@ -302,12 +302,14 @@ function katalogTitelOhneSynchro(e: KatalogEintrag, anisearch: AnisearchTitel | 
 
 export function schreibeOhneSynchro(
   bekannt: Map<number, number>,
-  verschoben: Title[] = [],
+  verschobenRoh: Title[] = [],
   deutscheReihe: Map<number, string> = new Map(),
   geschuetzt: Set<number> = new Set(),
 ): void {
   // Zurückgestellt heißt: auch nicht hinter dem Schalter (`11-9-quarantaene.ts`).
   const eintraege = ohneZurueckgestellte(ladeKatalogEintraege())
+  /* Auch der aus dem Hauptbestand Verschobene: `stelleZurueck` findet ihn dort nicht mehr (Lauf 47477051846: 171630 kam so als „nachgetragen“ zurück). */
+  const verschoben = ohneZurueckgestellte(verschobenRoh)
   if (!eintraege.length) {
     /**
      * Kein Katalog — dann bleibt die zuletzt gebaute Datei **stehen**.

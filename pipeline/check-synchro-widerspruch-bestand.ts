@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
+import { todayIso } from '../shared/time.ts'
 import { ROOT } from './lib/util.ts'
 import { dubIdsNachAnisearch, dubsNachTitel } from './lib/anisearch-marke.ts'
 import { handJaSchluessel, ladeHandbelege } from './lib/dub-confirmed.ts'
@@ -17,7 +18,7 @@ import { widerspruechlich, widerspruchText } from './lib/synchro-widerspruch.ts'
 
 const hinten = JSON.parse(readFileSync(join(ROOT, 'public', 'data', 'ohne-synchro.json'), 'utf8')) as Title[]
 const handJa = new Set([...handJaSchluessel(ladeHandbelege())].map((s) => Number(s.split('|')[0])))
-const treffer = widerspruechlich(hinten, { nachAnisearch: dubIdsNachAnisearch(), nachTitel: dubsNachTitel(), handJa })
+const treffer = widerspruechlich(hinten, { nachAnisearch: dubIdsNachAnisearch(), nachTitel: dubsNachTitel(), handJa, heute: todayIso() })
 const ids = new Set(treffer.map((x) => x.titel.id))
 meldeVerletzte(hinten, 'synchro-widerspruch-bestand', 'Synchro-Beleg, steht aber ohne Synchro', (t) => ids.has(t.id))
 for (const { titel, grund } of treffer) console.error(`FEHLER: ${widerspruchText(titel, grund)}`)

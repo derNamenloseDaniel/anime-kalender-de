@@ -136,6 +136,8 @@ console.log('\nHarte Regeln des Daten-Detektivs:')
   pruefe('DD-06: der aniSearch-Zwilling im Hauptbestand genügt', hinter([titelMit({ id: 10_018_828 })]).length === 0)
   pruefe('DD-06: Handurteil „keine Synchro" nimmt den Titel aus', hinter([], { ...quellen, handKeine: new Set([170206]) }).length === 0)
   pruefe('DD-06: ein Start in der Zukunft bleibt hinter dem Toggle', hinter([], quellen, [{ ...scott, jpStart: '2026-12-01' } as Title]).length === 0)
+  pruefe('DD-06: ein Start in der Zukunft gilt auch als `jpStartTag` (aus dem Hauptbestand nachgetragen, ohne `jpStart`)', hinter([], quellen, [{ ...scott, jpStart: undefined, jpStartTag: '2026-12-01' } as Title]).length === 0)
+  pruefe('DD-06: ein Start in der Vergangenheit (jpStartTag) wird gemeldet', hinter([], quellen, [{ ...scott, jpStart: undefined, jpStartTag: '2026-10-07' } as Title]).length === 1)
   pruefe('DD-06: Handbeleg dub:true wird gemeldet, auch ohne aniSearch', hinter([], { ...quellen, dubIds: {}, handbelegteIds: new Set([170206]) }).length === 1)
   pruefe('DD-06: ohne jede Quelle bleibt ein Titel hinter dem Toggle', hinter([], { ...quellen, dubIds: {} }).length === 0)
 

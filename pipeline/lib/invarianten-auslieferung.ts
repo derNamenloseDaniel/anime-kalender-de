@@ -4,6 +4,7 @@
  * Gegenprobe je Regel: `pipeline/check-invarianten.ts`.
  */
 import type { Title } from '../../shared/types.ts'
+import { startAussteht } from './synchro-widerspruch.ts'
 
 /** Kennung eines Titels, der nur bei aniSearch steht: dieser Wert plus die aniSearch-Kennung (`bau/anisearch-titel.ts`). */
 const ANISEARCH_ID_BASIS = 10_000_000
@@ -39,7 +40,7 @@ export function synchroHinterToggle(a: Pick<Auslieferung, 'titles' | 'ohneSynchr
   const haupt = new Set(a.titles.map((t) => t.id))
   const treffer: { titel: Title; quellen: string[] }[] = []
   for (const o of a.ohneSynchro) {
-    if (haupt.has(o.id) || q.handKeine.has(o.id) || (o.jpStart && o.jpStart > q.heute)) continue
+    if (haupt.has(o.id) || q.handKeine.has(o.id) || startAussteht(o, q.heute)) continue
     if (o.anisearchId && haupt.has(ANISEARCH_ID_BASIS + o.anisearchId)) continue
     const quellen = [
       q.dubsAnilist[String(o.id)] === 'd' && 'aniSearch-Dub-Liste',

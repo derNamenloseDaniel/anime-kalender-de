@@ -266,6 +266,8 @@ Zweige ohne das Werkzeug überspringen es, der Hook liegt für alle Worktrees im
 `pipeline/check-leerzeichen-gleich.ts`, nur gestagte Quelldateien aus dem Index, ≈ 0,6 s); Test `tools/leerzeichen-gestagt.test.mjs`. Anlass: PR 2690.
 **Auch Prüflisten ohne Dubletten (26.11.2026, Sortierpflicht seit 04.12.2026 entfallen):** derselbe Hook ruft `tools/listen-gestagt-pruefen.mjs` (Regel `tools/liste-pruefen.mjs` wie `check:logic`, nur gestagte `tools/check-*-liste.txt`); Test `tools/listen-gestagt-pruefen.test.mjs`. Anlass: Fall 4857, eine Nachbesserung hängte einen Eintrag ans Listenende. Nach dem Merge einmal `bash tools/quellen-commit-wache.sh --einrichten` im Hauptordner.
 
+**Und Privates in `.claude/` (05.12.2026):** Sind `.claude/`-Dateien gestagt, ruft derselbe Hook `tools/claude-global-privat.test.mjs` (0,1 s; Kontoname im Skill-Pfad, private Projektnamen). Anlass: PR 5997, ein Log-Pfad mit Kontoname fiel erst in der CI auf. Prüfung der Hookzeile in `tools/listen-gestagt-pruefen.test.mjs`.
+
 **Vierter Fall, 21.09.2026 — ausgelöst von einem Commit, der gar keine Quelle anfasste.** Während
 `bestand-bauen` lief, ging eine Doku-Änderung auf `main`. Der Fernstand hatte sich bewegt, der Lauf
 nahm den Rettungsweg und spielte die Erweiterungslisten zurück (in `QUELLEN`), ihre ausgelieferte

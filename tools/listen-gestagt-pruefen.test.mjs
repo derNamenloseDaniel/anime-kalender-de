@@ -73,6 +73,7 @@ try {
   const hook = readFileSync(path.join(wurzel, '.git/hooks/pre-commit'), 'utf8')
   assert.match(hook, /node tools\/listen-gestagt-pruefen\.mjs/, 'Listen-Prüfung im Hook')
   assert.match(hook, /umfang-pruefen\.mjs/, 'bisherige Prüfung bleibt')
+  assert.match(hook, /git diff --cached --quiet -- \.claude \|\| .*node tools\/claude-global-privat\.test\.mjs/, 'Privat-Prüfung nur bei gestagtem .claude/')
   console.log('listen-gestagt: ok (Reihenfolge egal, doppelt, Bestandsliste, Ausnahmen/gelöscht außen, Hook)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

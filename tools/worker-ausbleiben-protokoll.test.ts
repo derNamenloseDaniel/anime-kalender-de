@@ -8,7 +8,7 @@
  */
 import { ausbleibenMessen, SCHALTER_SCHLUESSEL, STAND_SCHLUESSEL } from '../worker/src/ausbleiben-messer.ts'
 import { PROTOKOLL_SCHLUESSEL } from '../worker/src/ausbleiben-protokoll.ts'
-import { PROTOKOLL_ZEILEN_MAX, anhaengen, type Fall } from '../shared/ausbleiben-protokoll.ts'
+import { PROTOKOLL_ZEILEN_MAX, abgeschlossenerFall, anhaengen, type Fall } from '../shared/ausbleiben-protokoll.ts'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -88,18 +88,34 @@ welt.r2.set(STAND_SCHLUESSEL, JSON.stringify({
   'UNB:3:c': alt(lang, { ersteLesung: lang + 9 * MIN, lesungen: 2 }),
   'NIE:4:d': alt(lang, { letzteLesung: lang }),
   'SCHON:5:e': alt(lang, { ersteLesung: lang, lesungen: 3, ohneDeutschAm: lang + 40 * MIN, protokolliert: true }),
+  'NUR1:8:h': alt(lang, { lesungen: 2 }), // Lesungen ohne erste Lesung: unvollständig, nicht protokolliert
+  'NUR2:9:i': alt(lang, { ersteLesung: lang + MIN }), // erste Lesung ohne Zähler
+  'GENAU:10:j': alt(SLOT + 10 * MIN - TAG, { ersteLesung: SLOT + 10 * MIN - TAG, lesungen: 1 }), // genau 24 h: noch im Lesefenster
+  'GENAU1:11:k': alt(SLOT + 10 * MIN - TAG - 1, { ersteLesung: SLOT + 10 * MIN - TAG, lesungen: 1 }), // eine Millisekunde mehr: abgeschlossen
   'FRISCH:6:f': alt(SLOT - 5 * MIN, { ersteLesung: SLOT - 4 * MIN, lesungen: 1 }), // noch kein Slot erreicht, nicht abgeschlossen
   'ALT:7:g': alt(sehrLang, { ersteLesung: sehrLang + 12 * MIN, lesungen: 4, gesehenAm: sehrLang + 20 * MIN }),
 }))
 z = await takt(SLOT + 10 * MIN)
 const nach = Object.fromEntries(zeilen().map((x) => [x.k.split(':')[0], x]))
-pruefe(z.includes('protokoll=+4') && Object.keys(nach).sort().join() === 'ALT,AUS,OFF,UNB', `vier Fälle protokolliert: ausgeblieben, offen, unbekannt, erschienen aus abgelaufenem Stand (${z}; ${Object.keys(nach)})`)
+pruefe(z.includes('protokoll=+5') && Object.keys(nach).sort().join() === 'ALT,AUS,GENAU1,OFF,UNB', `fünf Fälle protokolliert: ausgeblieben, offen, unbekannt, erschienen aus abgelaufenem Stand (${z}; ${Object.keys(nach)})`)
 pruefe(nach.AUS?.zustand === 'ausgeblieben' && nach.AUS.verzugS === null && nach.AUS.lesungen === 6 && nach.AUS.ersteLesungS === 540, 'ausgeblieben: Verzug null, 6 Lesungen, erste Lesung 540 s')
 pruefe(nach.OFF?.zustand === 'offen' && nach.UNB?.zustand === 'unbekannt', 'offen und unbekannt als solche vermerkt')
 pruefe(nach.ALT?.zustand === 'erschienen' && nach.ALT.verzugS === 1200, 'aus dem Stand gefallener erschienener Fall: Verzug 1200 s')
 const standNach = JSON.parse(welt.r2.get(STAND_SCHLUESSEL) as string)
 pruefe(standNach['AUS:1:a']?.protokolliert === true && standNach['NIE:4:d']?.protokolliert === undefined && !('ALT:7:g' in standNach), 'Stand: Kennzeichen gesetzt, nie gelesener Fall ohne, über 3 Tage alter entfernt')
-pruefe(protokollPuts() === 1, `ein einziges Schreiben für alle vier (${protokollPuts()})`)
+pruefe(protokollPuts() === 1, `ein einziges Schreiben für alle fünf (${protokollPuts()})`)
+const roh = (schluessel: string, mehr: object) => abgeschlossenerFall(schluessel, { slotMs: SLOT, ersteLesung: SLOT, lesungen: 1, ...mehr }, SLOT + 2 * TAG)
+pruefe(roh('GT:1:d', {})?.verzugS === null, 'ohne Sichtung ist der Verzug null (nicht NaN)')
+pruefe(roh('GT:1:d', { gesehenAm: SLOT + 90 * 1000 })?.verzugS === 90, 'Verzug in Sekunden')
+
+// 4b. Zwei Lesungen: erst ohne Deutsch (offen), dann erschienen — erste Lesung bleibt die erste, Lesungen zählen beide
+zuruecksetzen()
+welt.de = false
+await takt(SLOT + 5 * MIN)
+welt.de = true
+await takt(SLOT + 20 * MIN)
+const zwei = zeilen()[0]
+pruefe(zeilen().length === 1 && zwei?.lesungen === 2 && zwei.ersteLesungS === 300 && zwei.verzugS === 1200, `zwei Lesungen: erste nach 300 s, Verzug 1200 s (${JSON.stringify(zwei)})`)
 
 // 5. Fehler beim Schreiben des Protokolls: Messer läuft weiter, Stand gespeichert ohne Kennzeichen, Fehler geloggt und gezählt
 zuruecksetzen()
@@ -129,6 +145,8 @@ const viele = Array.from({ length: PROTOKOLL_ZEILEN_MAX + 5 }, (_, i) => fall(i)
 const r = anhaengen('', viele)
 const zl = r.text.split('\n').filter(Boolean).map((x) => JSON.parse(x) as Fall)
 pruefe(zl.length === PROTOKOLL_ZEILEN_MAX && zl[0].folge === 5 && zl.at(-1)?.folge === PROTOKOLL_ZEILEN_MAX + 4, `Grenze ${PROTOKOLL_ZEILEN_MAX}: älteste fallen heraus (${zl.length}, erste ${zl[0]?.folge})`)
+pruefe(PROTOKOLL_ZEILEN_MAX === 2000, 'Grenze ist 2000 Zeilen (so steht sie in der Doku)')
+pruefe(r.text.endsWith('\n') && !r.text.includes('}{') && !r.text.includes('\n\n'), 'jede Zeile endet mit Zeilenumbruch, keine leeren Zeilen')
 const doppelt = anhaengen(r.text, [fall(PROTOKOLL_ZEILEN_MAX + 4), fall(99999)])
 pruefe(doppelt.neu === 1 && doppelt.text.split('\n').filter(Boolean).length === PROTOKOLL_ZEILEN_MAX, 'ein schon vorhandener Fall zählt nicht neu; die Grenze hält')
 pruefe(anhaengen(JSON.stringify(fall(1)) + '\n', [{ ...fall(1), slot: 'verschoben' }]).neu === 1, 'gleicher Schlüssel, anderer Slot (verschobener Termin) ist ein neuer Fall')

@@ -66,7 +66,6 @@ export function neueFaelle(stand: Record<string, ZielStand>, jetztMs: number): F
 const faelleVon = (text: string): Fall[] => {
   const faelle: Fall[] = []
   for (const zeile of text.split('\n')) {
-    if (!zeile) continue
     try {
       faelle.push(JSON.parse(zeile) as Fall)
     } catch {

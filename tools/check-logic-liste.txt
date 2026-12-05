@@ -452,6 +452,7 @@ pipeline/check-kachel-im-angebot.ts
 pipeline/check-kachel-katalog.ts
 pipeline/check-kachel-toggo.ts
 pipeline/check-kalender-filter.ts
+pipeline/check-kalender-listen-speicher.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
 pipeline/check-kanal-abgehakt.ts

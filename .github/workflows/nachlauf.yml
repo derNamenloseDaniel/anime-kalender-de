@@ -20,7 +20,6 @@ on:
       - 'data/anisearch-folgen-raw/**'
       - 'data/anisearch-sprecher-raw/**'
       - 'data/proposals/anime2you-schatten.json'
-      - 'data/proposals/aussagen.json'
       - 'data/proposals/offizielle-news.json'
       - 'data/source-health.json'
       - 'data/abruf-stempel.json'

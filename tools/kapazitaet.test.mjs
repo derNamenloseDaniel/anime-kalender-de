@@ -42,8 +42,8 @@ assert.match(befunde({ ueberCpu: 1 })[0], /1 Aufrufe wegen CPU-Zeit abgebrochen 
 assert.equal(bewerteKapazitaet([tag({ ueberCpu: 0 })]).warnungen.length, 0)
 assert.equal(befunde({ ueberCpu: 0 }).length, 0)
 /* ---- Nicht gemessen (null) ist weder rot noch 0 ---- */
-assert.deepEqual(bewerteKapazitaet([tag({ anfragen: null, geschrieben: null, cronP99Ms: null, ueberCpu: null })]), { befunde: [], warnungen: [] })
-assert.deepEqual(bewerteKapazitaet([]), { befunde: [], warnungen: [] })
+assert.deepEqual(bewerteKapazitaet([tag({ anfragen: null, geschrieben: null, cronP99Ms: null, ueberCpu: null })]), { befunde: [], warnungen: [], erklaert: [] })
+assert.deepEqual(bewerteKapazitaet([]), { befunde: [], warnungen: [], erklaert: [] })
 /* ---- Frische Tage: nur die letzten 2 UTC-Tage sind rot, ältere Überschreitungen eine Warnung mit Datum ---- */
 const tage3 = (a, b, c, extra = {}) => [
   tag({ datum: '2026-10-20', ...a }),

@@ -105,7 +105,8 @@ export function holeBau({ repo, sha, ziel }, w = ECHT) {
   const pr = waehlePR(w.api(`repos/${repo}/commits/${sha}/pulls`), sha)
   if (!pr) return { treffer: false, grund: 'kein gemergter PR mit diesem Squash-Commit' }
   const laeufe = w.api(`repos/${repo}/actions/workflows/${KETTE}/runs?head_sha=${pr.kopf}&event=pull_request&per_page=20`).workflow_runs
-  const lauf = waehleLauf(laeufe, pr.kopf, (id) => w.api(`repos/${repo}/actions/runs/${id}/jobs`).jobs, repo)
+  // per_page=100: ohne die Angabe liefert GitHub 30 Jobs; die Kette hat 31 und der Sammeljob steht zuletzt (05.12.2026: Fahrt #6025 ohne Treffer, ~10 min Prüfungen im Deploy).
+  const lauf = waehleLauf(laeufe, pr.kopf, (id) => w.api(`repos/${repo}/actions/runs/${id}/jobs?per_page=100`).jobs, repo)
   if (!lauf) return { treffer: false, grund: `kein grüner Lauf der PR-Prüfkette für ${pr.kopf.slice(0, 8)}` }
   let tar = ''
   try {

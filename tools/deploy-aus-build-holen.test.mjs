@@ -53,7 +53,7 @@ function kulisse(zusatz = {}) {
       aufrufe.api.push(pfad)
       if (pfad === `repos/${REPO}/commits/${SHA}/pulls`) return zusatz.prs ?? [anderer, pr]
       if (pfad.startsWith(`repos/${REPO}/actions/workflows/`) && pfad.includes(`head_sha=${KOPF}&`)) return { workflow_runs: zusatz.laeufe ?? [lauf(9), lauf(5)] }
-      const jobs = /\/actions\/runs\/(\d+)\/jobs$/.exec(pfad)
+      const jobs = /\/actions\/runs\/(\d+)\/jobs\?per_page=100$/.exec(pfad)
       if (jobs) return { jobs: zusatz.jobs ?? (jobs[1] === '5' ? gruen : rot) }
       throw new Error(`api: unbekannter Pfad ${pfad}`)
     },

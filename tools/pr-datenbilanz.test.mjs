@@ -152,7 +152,7 @@ const arten = (rec) => Object.fromEntries(Object.entries(rec.arten).map(([a, v])
   const skript = join(dirname(fileURLToPath(import.meta.url)), 'pr-datenbilanz.mjs')
   const wurzel = mkdtempSync(join(tmpdir(), 'datenbilanz-test-'))
   const git = (...a) => {
-    const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: wurzel, encoding: 'utf8' })
+    const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
     assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`)
   }
   const schreibe = (pfad, inhalt) => {
@@ -187,7 +187,7 @@ const arten = (rec) => Object.fromEntries(Object.entries(rec.arten).map(([a, v])
     assert.ok(text.aus.includes('PR-Text'))
     const sammel = lauf('Bilanz: 1 Titel verlieren Händler-Weg')
     assert.equal(sammel.status, 0, sammel.aus)
-    const fehlt = spawnSync(process.execPath, [skript], { cwd: wurzel, encoding: 'utf8' })
+    const fehlt = spawnSync(process.execPath, [skript], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
     assert.notEqual(fehlt.status, 0, 'ohne --basis-ref kein stilles Grün')
   } finally {
     rmSync(wurzel, { recursive: true, force: true })

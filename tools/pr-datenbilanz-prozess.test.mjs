@@ -26,7 +26,7 @@ const titel = (id, extra = {}) => ({
 const wurzel = mkdtempSync(join(tmpdir(), 'datenbilanz-prozess-'))
 const bin = join(wurzel, '..', `${wurzel.split(/[\\/]/).pop()}-bin`)
 const git = (...a) => {
-  const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: wurzel, encoding: 'utf8' })
+  const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
   assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`)
   return r.stdout.trim()
 }

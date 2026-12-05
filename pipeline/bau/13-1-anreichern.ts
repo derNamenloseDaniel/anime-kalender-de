@@ -90,7 +90,8 @@ export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdre
   gerichtet += amazon.gerichtet
   const kanalBenannt = amazon.kanalBenannt
   if (kanalBenannt) log(`${kanalBenannt} Kanal-Wege mit Amazon-Adresse als „Amazon Prime (Kanal)" benannt`)
-  gerichtet += richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()))
+  const terminAdressen = richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()))
+  gerichtet += terminAdressen
   if (gerichtet) log(`${gerichtet} Prime-Verweise auf die Video-Adresse gerichtet`)
   return { trenneQuelle, synopses, annKennungen, trailer }
 }

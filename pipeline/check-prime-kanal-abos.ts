@@ -3,7 +3,9 @@
  * dessen Seite laut Handbeleg („Abos: …“) genau diesen Kanal anbietet, auch wenn der Weg selbst keinen `kanal` trägt (mehrere Abos auf einer Seite).
  * Erfundene Titel, kein Netz. Läuft in `check:logic`.
  */
+import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
+import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
 import { kanaeleJeSeite } from './bau/13-1-prime-kanal-abos.ts'
 import { richteTerminAdressen } from './bau/13-1-termin-adressen.ts'
@@ -71,6 +73,45 @@ pruefe('Termin „ADN“ passt auf „animedigitalde“', (() => {
 })())
 const aufträge = offeneTerminSuchen(r, t).map((s) => s.id).join()
 pruefe('übernommene Pillen sind keine Suchaufträge mehr', aufträge === '2,3,4,5,8,9', aufträge)
+
+/* Gegenproben je Teilbedingung (Mutantenliste `tools/mutationen/prime-kanal-abos.json`). */
+const SUCHE = 'https://www.amazon.de/s?k=Testtitel%2011&i=instant-video'
+const beleg11 = beleg(11, SUCHE, 'aniversede')
+const beleg12 = { ...beleg(12, SEITE, 'aniversede'), note: beleg(12, ANDERE, 'aniversede').note } as DubCheck // Beleg liegt auf SEITE, die Notiz nennt die gelesene Seite ANDERE
+const beleg13 = [beleg(13, SEITE, 'aniversede', '2026-10-01'), { ...beleg(13, SEITE, 'x', '2026-11-20'), note: 'Tonspuren: Deutsch' } as DubCheck] // jüngerer Beleg ohne Abos
+const beleg14 = [beleg(14, SEITE, 'aniversede', '2026-10-01'), { ...beleg(14, SEITE, 'crunchyrollde', '2026-11-20'), platform: 'netflix' } as DubCheck] // jüngerer Beleg eines anderen Anbieters
+const beleg8 = beleg(8, SEITE, 'aniversede, crunchyrollde')
+const karte2 = kanaeleJeSeite([beleg11, beleg12, ...beleg13, ...beleg14, beleg8, beleg(15, SEITE, 'aniversede')])
+const t2 = [titel(8, [weg(SEITE, { kanal: 'Crunchyroll' })]), titel(10, []), titel(11, [weg(SUCHE)]), titel(12, [weg(ANDERE)]), titel(13, [weg(SEITE)]), titel(14, [weg(SEITE)]), titel(15, [weg(SEITE)])]
+const netflix = { ...termin(15, 'Aniverse'), platform: 'netflix' } as unknown as Release
+const r2 = [termin(8, 'Aniverse'), termin(10, undefined), termin(11, 'Aniverse'), termin(12, 'Aniverse'), termin(13, 'Aniverse'), termin(14, 'Aniverse'), netflix]
+richteTerminAdressen(r2, t2, karte2)
+pruefe('Weg mit anderem Kanal, Beleg nennt Aniverse: keine Übernahme', r2[0]!.platformUrl === undefined, r2[0]!.platformUrl)
+pruefe('Termin ohne Kanal und ohne Prime-Weg: kein Absturz, keine Adresse', r2[1]!.platformUrl === undefined, r2[1]!.platformUrl)
+pruefe('Suchadresse als Weg: keine Übernahme', r2[2]!.platformUrl === undefined, r2[2]!.platformUrl)
+pruefe('Seite aus der Notiz des Belegs findet den Weg', r2[3]!.platformUrl === ANDERE, r2[3]!.platformUrl)
+pruefe('jüngerer Beleg ohne Abos verdrängt den älteren nicht', r2[4]!.platformUrl === SEITE, r2[4]!.platformUrl)
+pruefe('jüngerer Beleg eines anderen Anbieters verdrängt den Prime-Beleg nicht', r2[5]!.platformUrl === SEITE, r2[5]!.platformUrl)
+pruefe('Termin eines anderen Anbieters nimmt keine Prime-Seite', r2[6]!.platformUrl === undefined, r2[6]!.platformUrl)
+
+/* Erzeugerformat: die Notizen der Erweiterung wörtlich aus `data/dub-confirmed.yaml` (13161 Aesthetica of a Rogue Hero, 20981 Der Junge und das Biest), mit gti- und Warnungsschwanz. */
+const ECHT = [
+  { anilistId: 13161, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0GVKRLHXX', checkedAt: '2026-11-09', note: 'Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GVKRLHXX: alle 12 Folgen geprüft, Abos: animedigitalde, aniversede, zugang=abo, gti=amzn1.dv.gti.b65abc7b-c33d-4fcf-a652-78dea8dce6a7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg' },
+  { anilistId: 20981, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0FX1PG426', checkedAt: '2026-11-01', note: 'Tonspuren: Deutsch — Amazon-Seite B0FX1PG426: Film geprüft, Abos: rtlde, Seitenadresse: B0FX1P3S7B, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg' },
+  { anilistId: 20981, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0FSXMD884', checkedAt: '2026-11-02', note: 'Tonspuren: Deutsch, 日本語 — Amazon-Seite B0FSXMD884: alle 1 Folge geprüft, Abos: aniversede, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.ce40960b-efa3-4020-a529-a3d7e2cfa9f7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg' },
+] as unknown as DubCheck[]
+const echt = kanaeleJeSeite(ECHT)
+pruefe('Erzeugerformat: zwei Abos auf einer Seite', [...(echt.get('13161|amazon:b0gvkrlhxx') ?? [])].sort().join() === 'animedigital,aniverse', [...echt.entries()])
+pruefe('Erzeugerformat: „Abos: rtlde, Seitenadresse: …“ endet vor der Seitenadresse', [...(echt.get('20981|amazon:b0fx1pg426') ?? [])].join() === 'rtl', [...echt.entries()])
+const wegEcht = { platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0GVKRLHXX', dub: true, zugang: 'abo' }
+const rEcht = [termin(13161, 'Aniverse')]
+richteTerminAdressen(rEcht, [titel(13161, [wegEcht])], echt)
+pruefe('Erzeugerformat: Termin „Aniverse“ nimmt die Seite', rEcht[0]!.platformUrl === wegEcht.url, rEcht[0]!.platformUrl)
+
+/* Verdrahtung: `schreibeSynopsenUndReichereAn` reicht die Belegkarte unbedingt an `richteTerminAdressen` (Mutant: Aufruf ohne Karte, `new Map()`). */
+const anreichern = unbedingteAufrufe(readFileSync(new URL('./bau/13-1-anreichern.ts', import.meta.url), 'utf8'), 'schreibeSynopsenUndReichereAn')
+const terminAufruf = anreichern.find((a) => a.name === 'richteTerminAdressen')
+pruefe('13-1-anreichern: richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()))', terminAufruf?.args.join('|') === 'releases|allTitles|kanaeleJeSeite(ladeHandbelege())', terminAufruf?.args)
 
 if (fehler) process.exit(1)
 console.log('check-prime-kanal-abos: ok')

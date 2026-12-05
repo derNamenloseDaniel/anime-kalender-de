@@ -15,9 +15,8 @@ assert.deepEqual(jobsOhnePerPage('`repos/x/actions/jobs/${id}/logs`'), [], 'Job-
 assert.deepEqual(jobsOhnePerPage('`repos/x/actions/runs/${id}/jobs/${j}/logs`'), [], 'einzelner Job ist kein Listenabruf')
 assert.deepEqual(jobsOhnePerPage('`repos/x/actions/runs/${id}/jobs`\n`repos/x/actions/runs/${id}/jobs`'), [1, 2], 'jede Zeile einzeln')
 
-// Repo: bekannte Altlasten (nur sinken lassen). Beide lesen Läufe mit wenigen Jobs; Folgepunkt aus PR „Job-Abrufe mit per_page=100“.
+// Repo: bekannte Altlasten (nur sinken lassen); `tools/deploy-aus-build.mjs` behob PR 6032.
 const BEKANNT_OFFEN = {
-  'tools/deploy-aus-build.mjs': 'liest die PR-Prüfkette (31 Jobs): eigener Fix mit Test, Folgepunkt',
   'tools/sammler-basis.sh': 'liest bestand-bauen.yml, wenige Jobs; Folgepunkt',
   'tools/lighthouse-laeufe-sammeln.ts': 'kein Fehler: `liste()` hängt per_page=100&page=N selbst an und blättert (Zeile 33–41)',
 }

@@ -51,7 +51,7 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 | `meineWoche` | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
-`web/src/lib/meine-woche.ts`: Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
+`web/src/lib/meine-woche.ts` (gelöscht mit #546): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
 Favoriten nur auf abgewählten Anbietern. Eingabe ist der volle `data.events`-Bestand, nicht die gefilterte
 Ansicht — die Schnellfilter („nur kostenlos", „TV aus") gelten hier bewusst nicht; die Plattformwahl ist der
 Filter. Keine neue Datei im Datensatz, kein neues Feld in `titles.json` (ARCHITEKTUR: nur, was die Mehrheit
@@ -132,7 +132,7 @@ Newsletter) — eine Zeile, kein neues Schema.
 ## Prototyp (dieser Zweig)
 
 - Die Vorschau-Schalter (`akVorschau`) und der Debug-Bereich sind seit 09.10.2026 entfernt; der Prototyp liegt in der Git-Historie (vor Commit "UI aufräumen").
-- Dateien: `web/src/lib/meine-woche.ts` (Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx`
+- Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546)
   (Ansicht, per `lazy()` als eigener Chunk — die Standardansicht lädt ihn nie), Schalter in
   `KalenderBereich.tsx`, Texte `mw.*` in `i18n-kalender.ts`.
 - Screenshots (Playwright aus `dist/`, ohne Server): `docs/meine-woche-{an,leer,aus}-{hell,dunkel}.png`,

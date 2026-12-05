@@ -5,7 +5,7 @@ Anlass: JoJo's Bizarre Adventure **Steel Ball Run**. AniList und aniSearch führ
 ## Die Regel
 
 - **Normalfall:** Wir halten uns an die Einordnung von aniSearch. Ein aniSearch-Eintrag ist ein Werk. Führt aniSearch **einen** Eintrag für mehrere AniList-Titel, ist das ein **Bündel** (Code Geass Akito = fünf Filme, Cat's Eye 73 Folgen, Gantz, Mardock Scramble).
-- **Sonderfall:** Trennt aniSearch ein Werk, das fachlich ein Paket ist, und MAL führt es als eines, folgt der Eintrag MAL. Jeder Sonderfall steht mit Begründung in `data/einordnung-sonderfaelle.yaml` — **von Hand und einzeln entschieden**, nie aus einer Regel abgeleitet.
+- **Sonderfall:** Trennt aniSearch ein Werk, das fachlich ein Paket ist, und MAL führt es als eines, folgt der Eintrag MAL. Jeder Sonderfall steht mit Begründung in data/einordnung-sonderfaelle.yaml (noch nicht angelegt) — **von Hand und einzeln entschieden**, nie aus einer Regel abgeleitet.
 
 ## Ein Mechanismus für beides: das Bündel
 
@@ -38,7 +38,7 @@ Ein Bündel hat einen **Kopf** und **aufgegangene** Titel. Es speist sich aus zw
 
 ## Umsetzung (Reihenfolge)
 
-1. `data/einordnung-sonderfaelle.yaml` anlegen und laden (`pipeline/lib/einordnung.ts`), Fehler brechen den Bau ab.
+1. data/einordnung-sonderfaelle.yaml anlegen und laden (pipeline/lib/einordnung.ts; beide noch nicht angelegt), Fehler brechen den Bau ab.
 2. Im Bau: aufgegangene Titel aus der Liste nehmen, ihre Releases, Verweise, Belege, Namen und Kennungen auf den Kopf umhängen; `aliasVon` am Kopf für Suche und Weiterleitung.
 3. Web: Suche über Aliase, Weiterleitung alter Adressen, mehrere aniSearch-Absprünge (`AniSearchVerweis`).
 4. **Zusicherungen:** Kein Release ohne Titel; jede aufgegangene Kennung führt auf genau einen Kopf; Suche „Steel Ball Run Phase 1" trifft den Kopf; `check:logic` mit dem JoJo-Fall.

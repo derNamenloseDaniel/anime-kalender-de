@@ -196,7 +196,7 @@ Amazon: Blu-ray B008UE8ICK / B00JCG4ZXG / B00JCG4ZZO, DVD B00A7W8WYC / (Teil 2: 
 die Zuordnung Teil 1/2/3 folgt seiner Reihenfolge.
 **Zweiter Befund — Trailer:** Die Seite zeigt für alle drei Filme **englische** Trailer (Warner Bros., vizmedia, Crunchyroll Store Australia; mit Hinweis „Trailer in Englisch"). Daniel fand deutsche:
 [I](https://www.youtube.com/watch?v=WcBrfOmBb7Q) „Deutscher Trailer" (Kanal BerserkFanVideo — Fan-Kanal), [II](https://www.youtube.com/watch?v=Yw_fs-O_-Ck) „Trailer (Deutsch | German)" (Movieport), [III](https://www.youtube.com/watch?v=mOPE5FpsfKA) „Niedergang – Deutscher Trailer" (BerserkFanVideo).
-Unser Trailer-Lauf (`pipeline/fetch-trailer.ts`: KinoCheck, TMDB-Videoliste, Label-Kanäle) findet Fan-Uploads nicht. **Offen/geparkt:** Handüberschreibung für Trailer (`data/trailer-von-hand.yaml`?) und Regel, ob Fan-Kanäle zulässig sind.
+Unser Trailer-Lauf (`pipeline/fetch-trailer.ts`: KinoCheck, TMDB-Videoliste, Label-Kanäle) findet Fan-Uploads nicht. **Offen/geparkt:** Handüberschreibung für Trailer (data/trailer-von-hand.yaml?, noch nicht angelegt) und Regel, ob Fan-Kanäle zulässig sind.
 **Lehre für das Zählwort:** Alle drei Filme sind belegt, aber **ohne** MyDubList und aniSearch; MyDubList hat sie nur zufällig richtig geführt. Zusammen mit Cat's Eye und Monsuno: kein einziger Fall, in dem MyDubList etwas wusste, was Wikipedia, Videobuster, fernsehserien.de oder Daniels Sichtung nicht auch lieferte — spricht für Streichen, sobald die Brücke steht.
 
 ## 7f. Neuer Befund 03.10.2026, 00:20 — Slime Staffel 4: Prime-Kanal „24 Folgen deutsch", Crunchyroll 22 (Aufgabe für morgen)

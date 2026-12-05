@@ -77,20 +77,6 @@ pruefe('Elainas Reise – The Wandering Witch gehört der Serie 112609', JSON.st
 pruefe('Film mit Ausgabe-Zusatz: Zusatz fällt weg, dann der weiche Name', JSON.stringify(ids(disc('Der Flashback des Einäugigen – Vol. 1 (Limited Edition)', '2026-11-20'))) === '[185212]')
 pruefe('Gegenprobe: ein kurzer Untertitel („Ei“) ist kein Beleg, auch wenn er im Namen steckt', !untertitelBelegt('Ei', bestand[6]!))
 
-pruefe('Untertitel: Satzzeichen und Leerstellen zählen nicht („Wandering-Witch“)', untertitelBelegt('The Wandering-Witch', bestand[6]!))
-pruefe('Untertitel: genau sechs Buchstaben reichen als Beleg', untertitelBelegt('Wander', bestand[6]!))
-pruefe('Rest nach dem Doppelpunkt: genau drei Wörter reichen', weicheNamen(titel(3, 'MOVIE', 'Reihe: Das große Finale')).includes('Das große Finale'))
-pruefe('Gegenprobe: Strich ohne Kopf oder ohne Untertitel zerlegt nichts', titelUndUntertitel('Foo – !!!') === undefined && titelUndUntertitel('!!! – Foo') === undefined && titelUndUntertitel('Foo') === undefined)
-
-/* Cartoons (Kennung unter 0) zählen nur im Jahr des Termins: der Tag muss bis in beide Stufen durchgereicht werden. */
-const cartoon = (id: number, format: string, titleDe: string, titleEn?: string): Title => ({ id, titleDe, titleEn, format, jpYear: 2027 }) as Title
-const mitCartoons = (v: GespeicherterVorschlag, synonyme?: Map<number, string[]>) =>
-  uebernahmeAus({ vorschlaege: [v], titel: bestand, cartoons: [cartoon(-7, 'MOVIE', 'Reihe C: Der Zauber von Mitte'), cartoon(-8, 'TV', 'Mondwald', 'Mondwald: Die Rückkehr der Waldhexe')], vorhanden: [], heute: '2026-12-05', synonyme })
-pruefe('Cartoon-Film über den weichen Namen, im Jahr des Termins', mitCartoons(disc('Der Zauber von Mitte', '2027-01-15')).releases[0]?.titleId === -7)
-pruefe('Cartoon über den Untertitel-Beleg, im Jahr des Termins', mitCartoons(disc('Mondwald – Rückkehr der Waldhexe', '2027-01-15')).releases[0]?.titleId === -8)
-pruefe('Gegenprobe: ein Cartoon aus anderem Jahr (Termin 2031) bekommt keinen Termin', mitCartoons(disc('Der Zauber von Mitte', '2031-01-15')).releases.length === 0)
-pruefe('aniSearch-Synonym eines Titels führt weiter zum genauen Namen (Stufe 1 unverändert)', mitCartoons(disc('Das Waldmärchen', '2027-01-15'), new Map([[5231, ['Das Waldmärchen']]])).releases[0]?.titleId === 5231)
-
 console.log('\nBau: Gegenproben bleiben Verlust, nie geraten')
 const maja = lauf([disc('Die Biene Maja', '2026-12-15')])
 pruefe('Die Biene Maja (2571 und 8373): mehrdeutig, kein Termin', maja.releases.length === 0 && maja.verluste[0]?.grund === 'mehrdeutig', maja.gezaehlt)

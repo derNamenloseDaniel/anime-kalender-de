@@ -7,6 +7,7 @@
  *  2. Jede genannte PR-Nummer („PR 1234“, „#1234“): gemergt oder geschlossen wird gemeldet, ein unbekannter PR auch.
  *  3. Mögliche Doppelarbeit: die drei längsten Wörter der ersten Zeile, offene PRs und PRs, die in den letzten 3 Tagen gemergt wurden.
  *  4. Jedes genannte `npm run <skript>` steht in der package.json auf origin/zug.
+ * Exit 2: ein Abruf (git, gh) ist selbst fehlgeschlagen, der Vorflug ist dann nicht gelaufen.
  * Alle Aufrufe von git und gh stehen hinter dem Parameter `abruf` (`echterAbruf`); der Test setzt eine Attrappe ein.
  * Anlass: Prüftisch Delegation 05.12.2026, 8 von 38 Lehren in 5 Tagen entstanden aus Aufträgen mit falschen Vorbedingungen.
  */
@@ -21,18 +22,22 @@ const WOERTER = 3
 const WURZELN = 'tools|pipeline|data|\\.claude|\\.github|docs|web|shared|worker|extension|public|mockups|daniel-zum-abarbeiten|scripts'
 // Datei mit Endung unter einer bekannten Wurzel; „...“ und Platzhalter wie `*` sind keine Pfadzeichen.
 const PFAD = new RegExp(`(?<![\\w/.-])((?:${WURZELN})/[\\w.-]+(?:/[\\w.-]+)*\\.[A-Za-z][A-Za-z0-9]*)(?![\\w/-])`, 'g')
-const NEU_HINWEIS = /\b(neu\w*|anlege\w*|anlegen|angelegt|baue|bauen)\b/i
+// Direkt vor dem Pfad (Füllwörter, Backticks und Satzzeichen übersprungen) steht „neu“/„anlegen“/„baue“.
+const FUELL_ENDE = /(?:[\s`'"(:–-]+|\b(?:datei|skript|test|werkzeug|modul|ordner|ein|eine|einen|die|das|den)\b)+$/i
+const NEU_HINWEIS = /\b(neu\w*|anlege\w*|anlegen|angelegt|baue|bauen)$/i
+// Zwischen zwei Pfaden einer Aufzählung („Baue a mit Test b“) erbt der zweite den Hinweis des ersten.
+const AUFZAEHLUNG = /^(?:[\s`'",;]|\b(?:und|mit|sowie|plus|test|datei|skript)\b)*$/i
 
 /** Alle Repo-Pfade des Textes (eindeutig, in Textreihenfolge) mit der Angabe, ob der Auftrag sie neu anlegen lässt. */
 export function pfadeAusText(text) {
   const gefunden = new Map()
+  let vorher = { ende: 0, neu: false }
   for (const m of text.matchAll(PFAD)) {
     const pfad = m[1]
     if (pfad.includes('..')) continue
-    // Fenster vor dem Pfad bis zum letzten Satzende oder Zeilenumbruch: dort steht „neu“/„anlegen“/„baue“.
-    const davor = text.slice(Math.max(0, m.index - 60), m.index)
-    const satz = davor.split(/[.!?:;]\s|\n/).pop()
-    const neu = NEU_HINWEIS.test(satz)
+    const davor = text.slice(Math.max(0, m.index - 60), m.index).replace(FUELL_ENDE, '')
+    const neu = NEU_HINWEIS.test(davor) || (vorher.neu && AUFZAEHLUNG.test(text.slice(vorher.ende, m.index)))
+    vorher = { ende: m.index + m[0].length, neu }
     if (!gefunden.has(pfad) || neu) gefunden.set(pfad, neu)
   }
   return [...gefunden].map(([pfad, neu]) => ({ pfad, neu }))
@@ -122,7 +127,7 @@ export function vorflug(text, abruf, heute) {
   return { befunde, neu }
 }
 
-/** Die echten Auskünfte: git (ls-tree/cat-file/show) und gh. Fehler von gh werden zu null bzw. leerer Liste, nie zu Stille: sie kommen als Hinweis auf stderr. */
+/** Die echten Auskünfte: git (cat-file/show) und gh. „Nicht gefunden“ (Pfad, PR) ist eine Antwort; jeder andere Fehler von gh oder git wirft, `main` macht daraus Exit 2. */
 export function echterAbruf({ cwd = process.cwd(), basis = BASIS } = {}) {
   const opt = { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
   const git = (args) => mitLimit('git', args, opt)
@@ -162,9 +167,15 @@ export function formatiere({ befunde, neu }, json) {
   return zeilen.join('\n')
 }
 
-/** Einstieg ohne Prozess: gibt den Exit-Code zurück (1 bei Befund). */
-export function main(argv, text, abruf, heute, ausgabe = console.log) {
-  const ergebnis = vorflug(text, abruf, heute)
+/** Einstieg ohne Prozess: gibt den Exit-Code zurück (1 bei Befund, 2 wenn ein Abruf selbst fehlschlug). */
+export function main(argv, text, abruf, heute, ausgabe = console.log, fehler = console.error) {
+  let ergebnis
+  try {
+    ergebnis = vorflug(text, abruf, heute)
+  } catch (e) {
+    fehler(`✖ Vorflug nicht möglich, Abruf fehlgeschlagen: ${e.message}`)
+    return 2
+  }
   ausgabe(formatiere(ergebnis, argv.includes('--json')))
   return ergebnis.befunde.length > 0 ? 1 : 0
 }

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const QUELLE = fileURLToPath(new URL('./auftrag-vorflug.mjs', import.meta.url))
@@ -16,7 +16,8 @@ const HEUTE = '2026-12-05'
 const AUFTRAG = [
   'Bauauftrag Mockup-Umbau Staffelreiter',
   'Lies mockups/index.html und tools/vorhanden.mjs. Baue neu tools/neue-datei.mjs.',
-  'Zum Schluss lies tools/neue-datei.mjs noch einmal.',
+  'Zum Schluss lies tools/neue-datei.mjs noch einmal. Lies den neuen Stand von mockups/alt.html.',
+  'Baue neu tools/zwei.mjs mit Test tools/zwei.test.mjs.',
   'Baut auf PR 5521 auf, siehe auch #5719, PR 5900 und PR 5999; Platzhalter pipeline/...ts bleiben außen vor.',
   'Danach npm run check:logic und npm run gibtsnicht, dann `npm run <ziel>`.',
 ].join('\n')
@@ -54,7 +55,8 @@ function faelle(m) {
   assert.ok(hat('mockups/index.html nicht versioniert'), 'Fall mockups/index.html: nicht versioniert gemeldet')
   assert.ok(!hat('tools/vorhanden.mjs'), 'versionierter Pfad wird nicht gemeldet')
   assert.ok(!hat('neue-datei'), 'neu angelegte Datei wird nicht gemeldet, auch bei späterer Erwähnung ohne Hinweis')
-  assert.deepEqual(neu, ['tools/neue-datei.mjs'], 'neue Datei wird als neu gezählt')
+  assert.deepEqual(neu, ['tools/neue-datei.mjs', 'tools/zwei.mjs', 'tools/zwei.test.mjs'], 'neue Dateien werden als neu gezählt, auch die zweite einer Aufzählung')
+  assert.ok(hat('mockups/alt.html nicht versioniert'), '„neuen Stand von <Pfad>“ ist kein Anlegen: der Pfad wird geprüft')
   assert.ok(!hat('pipeline/'), 'Platzhalter pipeline/...ts ist kein Pfad')
 
   assert.ok(hat('PR 5521 schon gemergt am 2026-12-01'), 'Fall PR 5521: gemergt mit Datum')
@@ -70,18 +72,22 @@ function faelle(m) {
   assert.ok(hat('npm run gibtsnicht fehlt'), 'unbekanntes npm-Skript')
   assert.ok(!hat('check:logic') && !hat('<ziel>'), 'bekanntes Skript und Platzhalter sind kein Befund')
   assert.deepEqual(m.npmSkripte('Dann npm run check:logic. Und `npm run a-b`, npm run x:y.z.'), ['check:logic', 'a-b', 'x:y.z'], 'Satzzeichen am Skriptnamen gehören nicht dazu')
-  assert.equal(befunde.length, 6, 'Befunde: Pfad, 5521, 5719, 5999, Doppelarbeit, Skript')
+  assert.equal(befunde.length, 7, 'Befunde: zwei Pfade, 5521, 5719, 5999, Doppelarbeit, Skript')
 
   const sauber = m.vorflug('Titelzeile\nLies tools/vorhanden.mjs', attrappe(), HEUTE)
   assert.equal(sauber.befunde.length, 0, 'sauberer Auftrag: kein Befund')
   assert.equal(m.main([], 'Titelzeile\nLies tools/vorhanden.mjs', attrappe(), HEUTE, () => {}), 0, 'Exit 0 ohne Befund')
   const ausgabe = []
   assert.equal(m.main([], AUFTRAG, attrappe(), HEUTE, (z) => ausgabe.push(z)), 1, 'Exit 1 bei Befund')
-  assert.match(ausgabe.join('\n'), /Vorflug: 6 Befunde$/, 'Schlusszeile mit Zahl')
+  assert.match(ausgabe.join('\n'), /Vorflug: 7 Befunde$/, 'Schlusszeile mit Zahl')
   const json = []
   m.main(['--json'], AUFTRAG, attrappe(), HEUTE, (z) => json.push(z))
-  assert.equal(JSON.parse(json[0]).befunde, 6, '--json: Zahl der Befunde')
-  assert.equal(JSON.parse(json[0]).liste.length, 6, '--json: Liste')
+  assert.equal(JSON.parse(json[0]).befunde, 7, '--json: Zahl der Befunde')
+  assert.equal(JSON.parse(json[0]).liste.length, 7, '--json: Liste')
+  const kaputt = { ...attrappe(), prZustand: () => { throw new Error('gh hängt') } }
+  const meldung = []
+  assert.equal(m.main([], AUFTRAG, kaputt, HEUTE, () => {}, (z) => meldung.push(z)), 2, 'Abruffehler: Exit 2, nicht der Befund-Exit 1')
+  assert.match(meldung.join(''), /Abruf fehlgeschlagen: gh hängt/, 'Abruffehler: Meldung mit Ursache')
 }
 
 // 1. Fälle gegen die echte Quelle
@@ -124,7 +130,10 @@ try {
 // 3. Mutanten: je Bedingung eine Änderung an einer Kopie; die Fälle müssen rot werden
 const quelle = readFileSync(QUELLE, 'utf8')
 const MUTANTEN = [
-  ['Neu-Hinweis wirkungslos', 'NEU_HINWEIS = /\\b(neu\\w*|anlege\\w*|anlegen|angelegt|baue|bauen)\\b/i', 'NEU_HINWEIS = /\\b(zzzz)\\b/i'],
+  ['Neu-Hinweis wirkungslos', 'NEU_HINWEIS = /\\b(neu\\w*|anlege\\w*|anlegen|angelegt|baue|bauen)$/i', 'NEU_HINWEIS = /\\b(zzzz)$/i'],
+  ['Neu-Hinweis gilt für jedes „neu“ im Umfeld', '|baue|bauen)$/i', '|baue|bauen)\\b/i'],
+  ['Aufzählung erbt „neu“ nicht', 'vorher.neu && AUFZAEHLUNG', 'false && AUFZAEHLUNG'],
+  ['Abruffehler gibt Exit 1', 'return 2', 'return 1'],
   ['Neu geht bei späterer Erwähnung verloren', 'if (!gefunden.has(pfad) || neu) gefunden.set(pfad, neu)', 'gefunden.set(pfad, neu)'],
   ['Versioniert-Prüfung umgekehrt', 'else if (!abruf.versioniert(pfad))', 'else if (abruf.versioniert(pfad))'],
   ['Platzhalter mit ".." zählt als Pfad', "if (pfad.includes('..')) continue", ''],
@@ -145,17 +154,24 @@ const MUTANTEN = [
   ['--json ignoriert', 'if (json) return', 'if (false) return'],
 ]
 const dir = mkdtempSync(join(tmpdir(), 'vorflug-mutant-'))
+// Die Kopie liegt im Temp-Ordner: relative Importe zeigen auf absolute Adressen, sonst wirft schon der Import (Prüfer 9698f7ce).
+const absolut = (text) => text.replace(/from '\.\/([^']+)'/g, (_, d) => `from '${pathToFileURL(join(dirname(QUELLE), d)).href}'`).replace(/from '\.\.\/([^']+)'/g, (_, d) => `from '${pathToFileURL(join(dirname(QUELLE), '..', d)).href}'`)
 let rot = 0
 try {
+  // Kontrollmutant ohne Änderung: muss grün sein, sonst beweist „rot“ unten nichts.
+  const kontrolle = join(dir, 'kontrolle.mjs')
+  writeFileSync(kontrolle, absolut(quelle))
+  faelle(await import(pathToFileURL(kontrolle).href))
   for (const [name, von, nach] of MUTANTEN) {
     assert.equal(quelle.split(von).length - 1, 1, `Mutant „${name}“: Anker genau einmal in der Quelle`)
     const datei = join(dir, `mutant-${rot}.mjs`)
-    writeFileSync(datei, quelle.replace(von, () => nach))
+    writeFileSync(datei, absolut(quelle.replace(von, () => nach)))
     let rotGeworden = false
+    const modul = await import(pathToFileURL(datei).href) // Importfehler (fehlender Pfad, Syntax) wirft hier und beweist nichts
     try {
-      faelle(await import(pathToFileURL(datei).href))
+      faelle(modul)
     } catch {
-      rotGeworden = true
+      rotGeworden = true // die Fälle liefen und fielen am Mutanten durch (Assertion oder Laufzeitfehler im Prüfling)
     }
     assert.ok(rotGeworden, `Mutant „${name}“ überlebt`)
     rot += 1

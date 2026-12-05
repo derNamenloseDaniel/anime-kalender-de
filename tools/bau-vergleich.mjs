@@ -48,6 +48,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
 import { eigeneAenderungen, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
+import { glatt } from './bau-vergleich-glatt.mjs'
 import { logge } from './bau-vergleich-log.mjs'
 import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
@@ -70,9 +71,7 @@ const TEXTDATEI = /\.(json|ics|xml|html|txt|md)$/
 const HAUPTORDNER = hauptordnerAus(git('rev-parse', '--git-common-dir'), WURZEL)
 const { positionen, katalog: KATALOG_CACHE } = liesOptionen(process.argv.slice(2), process.env, HAUPTORDNER)
 
-// Laufzeiten und Zeitstempel sind in jedem Lauf anders — sie gehören nicht zum Ergebnis.
-const glatt = (s) =>
-  s.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z/g, '<zeit>').replace(/\d+(\.\d+)?\s?(ms|s)\b/g, '<dauer>')
+// Laufzeiten und Zeitstempel sind in jedem Lauf anders: `glatt` in bau-vergleich-glatt.mjs.
 
 function ersatzCache(ort, basisSha) {
   schreibeErsatzCache(ort, git, basisSha, KATALOG_CACHE)

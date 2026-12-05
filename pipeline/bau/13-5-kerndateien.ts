@@ -140,8 +140,8 @@ function nurOriginaltonAdressen(): Set<string> {
 }
 
 /** Automatische Termine gegen ihre Meldungen (Einzel- und Sammelartikel): Sprachzusage oder Kennzeichnung, kein Wochentakt als „alle Folgen". */
-function autoReleaseFehler(releases: Release[]): string[] {
-  const roh = readJson<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
-  const claude = readJson<{ vorschlaege?: GespeicherterVorschlag[] }>('data/proposals/anime2you-extraktion.json', {}).vorschlaege ?? []
+export function autoReleaseFehler(releases: Release[], lies: typeof readJson = readJson): string[] {
+  const roh = lies<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
+  const claude = lies<{ vorschlaege?: GespeicherterVorschlag[] }>('data/proposals/anime2you-extraktion.json', {}).vorschlaege ?? []
   return autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)])
 }

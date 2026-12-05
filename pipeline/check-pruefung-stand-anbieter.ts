@@ -73,7 +73,7 @@ pruefe(
     gemeldet({ seitPruefstand: new Map([[P, new Set(['q1'])]]), unterwegs: new Map([[P, new Set(['q2'])]]) }),
   )
   pruefe('Suchadressen: hinter den Titelseiten, ohne Titel, erledigte fallen weg', r.ziele, [ziel('t'), { url: 'q3', titel: '' }])
-  pruefe('Suchadressen: ohneSeite gezählt statt übernommen, nicht in „titel“, offen abzüglich', [r.ohneSeite, r.titel, r.offen, r.ziel], [1, 1, 3, 't'])
+  pruefe('Suchadressen: ohneSeite gezählt statt übernommen, nicht in „titel“, offen = Titel + Suchen', [r.ohneSeite, r.titel, r.offen, r.ziel], [1, 1, 2, 't'])
 }
 
 pruefe('nur Suchadressen: erstes Ziel ist die erste offene Suche', rechneAnbieter(anbieter({ suchAdressen: ['q1', 'q2'] }), gemeldet({ seitPruefstand: new Map([[P, new Set(['q1'])]]) })).ziel, 'q2')
@@ -82,6 +82,15 @@ pruefe('nur Suchadressen: erstes Ziel ist die erste offene Suche', rechneAnbiete
   const viele = Array.from({ length: 40 }, (_, i) => ziel(`z${i}`))
   pruefe('alle Ziele, nicht die ersten 25', rechneAnbieter(anbieter({ ziele: viele }), gemeldet()).ziele.length, 40)
 }
+
+{
+  const g = gemeldet({ seitPruefstand: new Map([[P, new Set(['t1'])]]), erwartet: new Set(['q2']) })
+  const r = rechneAnbieter(anbieter({ offen: 40, ziele: [ziel('t1'), ziel('t2'), ziel('t3')], suchAdressen: ['q1', 'q2', 'q3', 'q4'] }), g)
+  pruefe('Suche mit bestätigter Auswahl zählt nicht (wie suchOffen() der Erweiterung), auch nicht als Ziel', [r.ohneSeite, r.ziele.map((z) => z.url)], [3, ['t2', 't3', 'q1', 'q3', 'q4']])
+  pruefe('mit Suchliste ist offen die Summe der Teile, unabhängig von der Staffelzahl des Prüfstands (40)', [r.offen, r.titel + r.ohneSeite], [5, 5])
+}
+pruefe('Summe der Teile auch ohne Meldungen', ((r) => r.offen === r.titel + r.ohneSeite)(rechneAnbieter(anbieter({ offen: 9, ziele: [ziel('a')], suchAdressen: ['q1', 'q2'] }), gemeldet())), true)
+pruefe('ohne Suchliste (Disney, Netflix) bleibt offen = Staffeln abzüglich erledigter Adressen', rechneAnbieter(anbieter({ offen: 9, ziele: [ziel('a')] }), gemeldet({ seitPruefstand: new Map([[P, new Set(['a'])]]) })).offen, 8)
 
 if (fehler) process.exit(1)
 console.log('check-pruefung-stand-anbieter: ok')

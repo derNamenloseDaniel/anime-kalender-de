@@ -29,6 +29,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bekannteFolgen } from './pruefstand-bekannt.mjs'
 import { ladeZusatz, zaehleZusatzZiele } from './netflix-zweite-kennung.mjs'
+import { unterscheideGleicheTitel } from './pruefstand-titel.mjs'
 import { ladeBestand, ladeCartoons, sortiereListe } from './pruef-bestand.mjs'
 
 // AK_ROOT: Kulissentest (pipeline/check-netflix-zweite-kennung.ts) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
@@ -186,7 +187,7 @@ function zaehleStreams(a) {
 
 /** Die Prüfziele eines Anbieters aus seiner sortierten Liste. */
 function zieleVon(a, liste) {
-  return liste
+  return unterscheideGleicheTitel(liste
     .filter(([, wert]) => a.offene(wert) > 0)
     /* Alle Ziele, nicht 25 (14.09.2026) — die Erweiterung liest ihr „offen" daraus. */
     .map(([schluessel, wert]) => {
@@ -202,7 +203,7 @@ function zieleVon(a, liste) {
           : []
       return zielVon(a.ziel(schluessel, wert), wert, staffeln)
     })
-    .filter((z) => z.url)
+    .filter((z) => z.url), a.kennung)
 }
 
 function standVon(a) {

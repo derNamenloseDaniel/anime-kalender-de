@@ -410,6 +410,7 @@ pipeline/check-ics-zweitanbieter.ts
 pipeline/check-import-meta-env.ts
 pipeline/check-install-stellen.ts
 pipeline/check-interne-angaben.ts
+pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
 pipeline/check-joyn-ablauf.ts

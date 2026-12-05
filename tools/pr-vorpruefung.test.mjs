@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { basisZweigVon, existiertIn, genanntePfade, istErwaehnt, fundeImDiff, listenRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, vorpruefe } from './pr-vorpruefung.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
@@ -64,13 +64,13 @@ pruefe('pr-einreichen.sh führt kein gh pr merge aus', !/gh\s+pr\s+merge/.test(a
 pruefe('pr-einreichen.sh schaltet keinen Auto-Merge ein', !/--auto|enablePullRequestAutoMerge/.test(ausfuehrbar))
 
 const listeRot = (text, namen = ['l.txt']) => listenRot((n) => (n === 'l.txt' ? text : null), namen)
-pruefe('Liste: „-“ vor „.“ ist sortiert (Anlass 1613 R4)', listeRot('# k\na/x-y.ts\na/x.ts\n').length === 0)
-pruefe('Liste: „.“ vor „-“ → rot', listeRot('a/x.ts\na/x-y.ts\n').length === 1)
+pruefe('Liste: Reihenfolge „-“ vor „.“ ist in Ordnung', listeRot('# k\na/x-y.ts\na/x.ts\n').length === 0)
+pruefe('Liste: „.“ vor „-“ ist ebenfalls in Ordnung (merge=union, Q7b)', listeRot('a/x.ts\na/x-y.ts\n').length === 0)
 pruefe('Liste: Kommentar- und Leerzeilen zählen nicht', listeRot('# z\n\na/b.ts\n# a\na/c.ts\n').length === 0)
 pruefe('Liste: Dublette → rot, Meldung nennt Eintrag', listeRot('a/b.ts\na/b.ts\n').join().includes('a/b.ts steht mehrfach'))
-pruefe('Liste: Dublette und Unordnung ergeben zwei Meldungen', listeRot('b.ts\na.ts\na.ts\n').length === 2)
+pruefe('Liste: Dublette bei anderer Reihenfolge ergibt genau eine Meldung', listeRot('b.ts\na.ts\na.ts\n').length === 1)
 pruefe('Liste: fehlende Datei (null) ist kein Fehler', listenRot(() => null).length === 0)
-pruefe('Liste: zweite Liste wird auch geprüft', listenRot((n) => (n === 'zwei.txt' ? 'b\na\n' : 'a\nb\n'), ['eins.txt', 'zwei.txt']).join().includes('zwei.txt'))
+pruefe('Liste: zweite Liste wird auch geprüft', listenRot((n) => (n === 'zwei.txt' ? 'a\nb\na\n' : 'a\nb\n'), ['eins.txt', 'zwei.txt']).join().includes('zwei.txt'))
 pruefe('Liste: echte Listen im Repo sind in Ordnung', listenRot((n) => readFileSync(new URL(`../${n}`, import.meta.url), 'utf8')).length === 0)
 const funde = 'tools/a.test.mjs:3\ntools/b.test.mjs:7\ntools/b.test.mjs.bak:2\n'
 pruefe('Uhr: nur Fundstellen der Diff-Dateien, ganze Pfade', fundeImDiff(funde, ['tools/b.test.mjs']).join() === 'tools/b.test.mjs:7')
@@ -101,6 +101,24 @@ pruefe('Basis: Schalter an → zug', basisZweigVon(umgebung(true)) === 'zug')
 pruefe('Basis: Schalter aus → main', basisZweigVon(umgebung(false)) === 'main')
 pruefe('Basis: PR_BASIS=main schlägt Schalter an', basisZweigVon(umgebung(true, { PR_BASIS: 'main' })) === 'main')
 pruefe('Basis: PR_BASIS=zug schlägt Schalter aus', basisZweigVon(umgebung(false, { PR_BASIS: 'zug' })) === 'zug')
+
+// hinweiseVon: Reihenfolge und Quellen (zwei Glieder je Rolle: Text-Hinweis, Mutant, neuer Test, Stempel)
+const hinweisLies = (n) => (n === 'tools/mutationen/x.json' ? JSON.stringify([{ name: 'm1', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'b' }] }, { name: 'm2', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'c' }], tests: ['t'] }]) : n === 'data/patchnotes/_ueberarbeitet-bis.txt' ? '2000-01-01\n' : n === 'tools/q.test.mjs' ? 'export const q = 1\n' : null)
+const h = hinweiseVon({
+  gelb: ['gelb1', 'gelb2'],
+  dateien: ['tools/mutationen/x.json', 'tools/q.test.mjs', 'data/patchnotes/a.yaml'],
+  nameStatus: 'A\ttools/mutationen/x.json\nA\ttools/q.test.mjs\nM\tdata/patchnotes/a.yaml',
+  text: 'Text',
+  lies: hinweisLies,
+  liesBasis: () => null,
+  heute: '2026-12-04',
+})
+pruefe('hinweiseVon: fünf Hinweise (zwei gelb, Mutant, neuer Test, Stempel)', h.length === 5)
+pruefe('hinweiseVon: gelbe zuerst, in Reihenfolge', h[0] === 'gelb1' && h[1] === 'gelb2')
+pruefe('hinweiseVon: Mutant m1 ohne tests, m2 mit tests nicht', /neuer Mutant „m1“ ohne Feld tests/.test(h[2] ?? '') && !h.some((x) => x.includes('m2')))
+pruefe('hinweiseVon: neuer Test ohne Basisbeleg', /Neuer Test tools\/q\.test\.mjs/.test(h[3] ?? ''))
+pruefe('hinweiseVon: alter Stempel gegen übergebenes heute', /2000-01-01 statt 2026-12-04/.test(h[4] ?? ''))
+pruefe('hinweiseVon: leerer Diff ohne Hinweise', hinweiseVon({ gelb: [], dateien: [], nameStatus: '', text: 't', lies: () => null, liesBasis: () => null, heute: '2026-12-04' }).length === 0)
 
 if (fehler.length) {
   console.error(`pr-vorpruefung.test: ${fehler.length} Fehler`)

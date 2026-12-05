@@ -35,6 +35,25 @@ console.log('  ✓ Fixture: fehlend, ignoriert, lokal, Platzhalter getrennt gez�
 assert.equal(r.fehlend.length + r.ignoriert.length + r.lokal.length + r.platzhalter.length, 12, 'vorhandene Datei, Ordner, Zaun, Befehle zählen nirgends')
 console.log('  ✓ vorhandene Dateien, Ordner, Codezaun und Befehlsreste fallen nicht in die Zähler')
 
+// Überholt-Vermerk: Wort in derselben Zeile (ganzes Wort, klein oder mit großem Anfang), dann nicht fehlend, sondern eigene Rolle.
+const vermerk = [
+  'Alt `tools/alt1.mjs` (überholt: gibt es nicht mehr) und `tools/alt2.mjs`.', // 1: überholt
+  '- Alt `tools/alt3.mjs` wurde entfernt, `tools/alt4.mjs` auch.', // 2: entfernt
+  'Überholt: `tools/alt5.mjs`', // 3: großer Anfang
+  'Normal `tools/normal1.mjs` und `tools/normal2.mjs` fehlen.', // 4: bleibt fehlend
+  'Flexion `tools/flex.mjs` überholte Annahme, entfernte Datei, ÜBERHOLT?', // 5: kein ganzes Wort, bleibt fehlend
+  '`tools/a.mjs` überholt', // 6: vorhandene Datei zählt nirgends
+  'Entfernt: `tools/alt6.mjs`', // 7: großer Anfang bei entfernt
+  'Vorsilbe `tools/vor.mjs` unüberholt und unentfernt', // 8: Buchstabe davor, kein ganzes Wort, bleibt fehlend
+  'Datei `tools/gel1.mjs` gelöscht mit PR 1, `tools/gel2.mjs` auch.', // 9: gelöscht
+  'Gelöscht: `tools/gel3.mjs`', // 10: großer Anfang bei gelöscht
+  'Flexion `tools/gel4.mjs` gelöschte Datei, ungelöscht', // 11: kein ganzes Wort, bleibt fehlend
+].join('\n')
+const rv = wissenPfade(vermerk, repo, ausnahme)
+assert.equal(z(rv.ueberholt), '1:tools/alt1.mjs 1:tools/alt2.mjs 2:tools/alt3.mjs 2:tools/alt4.mjs 3:tools/alt5.mjs 7:tools/alt6.mjs 9:tools/gel1.mjs 9:tools/gel2.mjs 10:tools/gel3.mjs', 'überholt/entfernt/gelöscht in derselben Zeile: eigene Rolle')
+assert.equal(z(rv.fehlend), '4:tools/normal1.mjs 4:tools/normal2.mjs 5:tools/flex.mjs 8:tools/vor.mjs 11:tools/gel4.mjs', 'ohne Vermerkwort (auch Flexion, ganz groß) bleibt fehlend')
+console.log('  ✓ Überholt-Vermerk: überholt und entfernt getrennt von fehlend, normale Zeile bleibt fehlend')
+
 // Ohne Prüfer ist ein ignorierter Pfad fehlend (der Prüfer macht den Unterschied).
 assert.equal(wissenPfade('`data/ign/a.json` `daniel-zum-abarbeiten/a.md`', repo).fehlend.length, 2)
 console.log('  ✓ ohne Ausnahme-Prüfer fehlen beide')
@@ -75,15 +94,17 @@ try {
     'tools/auch.mjs': 'x\n',
     'docs/wissen/a.md': 'Eins `tools/da.mjs` `tools/auch.mjs`\nZwei `tools/weg.mjs`\nDrei `data/ign/x.json` `data/ign/y.json`\nVier `docs/lokal-x/a.md` `daniel-zum-abarbeiten/l.md`\nFünf `tools/<n>.mjs` `tools/*.mjs`\nSechs `data/ign` `data/roh`\n',
     'docs/wissen/b.md': '`tools/weg2.mjs` und `tools/weg3.mjs`\n',
+    'docs/wissen/c.md': 'Alt `tools/alt1.mjs` überholt\nAlt `tools/alt2.mjs` und `tools/alt3.mjs` entfernt\n',
   }, '/docs/lokal-x\n')
   baue(sauber, { 'tools/da.mjs': 'x\n', 'docs/wissen/a.md': '`tools/da.mjs` `tools/`\n' }, '')
   const bericht = lauf(rot)
   assert.equal(bericht.status, 0, `Bericht ohne --streng: Exit 0 (${bericht.stderr})`)
   const zeilen = bericht.stdout.split('\n')
-  assert.ok(zeilen.includes('docs/wissen/a.md: fehlend 1, ausgenommen (ignoriert) 4, ausgenommen (lokal) 2, Platzhalter 2'), bericht.stdout)
-  assert.ok(zeilen.includes('docs/wissen/b.md: fehlend 2, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/a.md: fehlend 1, ausgenommen (ignoriert) 4, ausgenommen (lokal) 2, Platzhalter 2, überholt vermerkt 0'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/b.md: fehlend 2, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0, überholt vermerkt 0'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/c.md: fehlend 0, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0, überholt vermerkt 3'), bericht.stdout)
   assert.ok(zeilen.includes('  docs/wissen/a.md:2 tools/weg.mjs') && zeilen.includes('  docs/wissen/b.md:1 tools/weg2.mjs'), 'Datei:Zeile und Pfad')
-  assert.deepEqual(zeilen.slice(-5, -1), ['Summe: fehlend 3', 'ausgenommen (ignoriert) 4', 'ausgenommen (lokal) 2', 'Platzhalter 2'])
+  assert.deepEqual(zeilen.slice(-6, -1), ['Summe: fehlend 3', 'ausgenommen (ignoriert) 4', 'ausgenommen (lokal) 2', 'Platzhalter 2', 'überholt vermerkt 3'])
   assert.equal(lauf(rot, '--streng').status, 1, '--streng bei fehlend > 0: Exit 1')
   const gruen = lauf(sauber, '--streng')
   assert.equal(gruen.status, 0, `--streng ohne fehlende: Exit 0 (${gruen.stderr})`)

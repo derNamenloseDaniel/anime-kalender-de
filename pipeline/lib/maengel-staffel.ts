@@ -68,3 +68,14 @@ export function staffelZuordnung(titel: Title[], staffeln: AnbieterStaffeln, net
   }
   return aus
 }
+
+/**
+ * Passt zur Staffelliste des Anbieters nur die halbierte Zählweise (reine Kurzserien, Titipo: 26 + 26 gegen 13 + 13), nicht die des Katalogs?
+ * Dann zählt Netflix anders als wir, und ein Bereich in Netflix-Nummern stünde gegen unsere Folgenzahl.
+ */
+export function nurHalbierteZaehlweisePasst(ts: Title[], folgen: number[]): boolean {
+  if (!ts.length || ts.some((t) => !t.episodes) || !ts.every((t) => t.format === 'TV_SHORT')) return false
+  const katalog = ts.map((t) => t.episodes!)
+  const katalogPasst = befundVon([katalog], folgen) === undefined
+  return !katalogPasst && befundVon([katalog.map((n) => Math.ceil(n / 2))], folgen) === undefined // halbiert passt
+}

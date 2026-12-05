@@ -1,5 +1,5 @@
 /**
- * Laufzeitprobe zu tools/pr-vorpruefung.mjs: `main()` meldet eine unsortierte Prüfliste (Verdrahtung von listenRot)
+ * Laufzeitprobe zu tools/pr-vorpruefung.mjs: `main()` meldet eine Prüfliste mit doppeltem Eintrag (Verdrahtung von listenRot)
  * und Tests mit echter Uhr über der Grenze von tools/uhr-in-tests-grenzen.json (Verdrahtung von uhrRot).
  * Baut in einem Wegwerf-Ordner unter os.tmpdir() ein Repo mit „origin“ und startet die Vorprüfung als eigenen Prozess.
  */
@@ -78,9 +78,11 @@ Patch Notes: keine – Technik${opt.zusatz ?? ''}`
 }
 
 try {
-  const rot = lauf('rot', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\n')
-  assert.equal(rot.status, 1, 'unsortierte Liste macht die Vorprüfung rot')
-  assert.match(rot.text, /Vorprüfung: tools\/check-logic-liste\.txt muss alphabetisch sortiert sein/, 'Meldung nennt die Liste')
+  const rot = lauf('rot', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\npipeline/check-a.ts\n')
+  assert.equal(rot.status, 1, 'Liste mit doppeltem Eintrag macht die Vorprüfung rot')
+  assert.match(rot.text, /Vorprüfung: pipeline\/check-a\.ts steht mehrfach in tools\/check-logic-liste\.txt/, 'Meldung nennt Eintrag und Liste')
+  const andereReihenfolge = lauf('reihenfolge', '# k\npipeline/check-a.ts\npipeline/check-a-b.ts\n')
+  assert.equal(andereReihenfolge.status, 0, `Reihenfolge ist egal (merge=union): ${andereReihenfolge.text}`)
   const gruen = lauf('gruen', SORTIERT)
   assert.equal(gruen.status, 0, `sortierte Liste bleibt grün: ${gruen.text}`)
   const jetzt = 'export const t = Date.now()\n'
@@ -132,6 +134,15 @@ try {
   assert.equal(ohneBeleg.status, 0, `der Hinweis bricht nicht ab: ${ohneBeleg.text}`)
   const mitBeleg = lauf('mitbeleg', SORTIERT, undefined, 0, { zusatz: '\nBasis: Fall 1 rot (✖)' })
   assert.doesNotMatch(mitBeleg.text, /kein Beleg „rot an der Basis“/, 'mit Beleg im Text kein Hinweis')
+  // Q7c: Mutantenbeleg ersetzt „rot an der Basis“ nur bei unverändertem Prüfling (tools/pruef.mjs, vom Test importiert)
+  const MBELEG = '\nMutationsprobe: Mutant „Grenze +1“ rot, Mutant „Weiche gedreht“ rot.'
+  const PRUEFTEST = "import { f } from './pruef.mjs'\nexport const x = f\n"
+  const mutantUnveraendert = lauf('mutunver', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' }, zusatz: MBELEG })
+  assert.doesNotMatch(mutantUnveraendert.text, /kein Beleg „rot an der Basis“/, 'Prüfling unverändert + Mutantenbeleg: kein Hinweis')
+  const mutantGeaendert = lauf('mutgeaend', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' }, extra: { 'tools/pruef.mjs': 'export const f = 2\n' }, zusatz: `${MBELEG} tools/pruef.mjs` })
+  assert.match(mutantGeaendert.text, /! Hinweis: Neuer Test tools\/zeit\.test\.mjs: kein Beleg „rot an der Basis“/, 'Prüfling geändert: Basisbeleg bleibt Pflicht')
+  const ohneMutant = lauf('ohnemut', SORTIERT, PRUEFTEST, 0, { basis: { 'tools/pruef.mjs': 'export const f = 1\n' } })
+  assert.match(ohneMutant.text, /! Hinweis: Neuer Test tools\/zeit\.test\.mjs: kein Beleg „rot an der Basis“/, 'Mutantenbeleg fehlt: Basisbeleg bleibt Pflicht')
   // Sammelzug: PR_BASIS=zug vergleicht gegen origin/zug (die Datei der Fahrt gehört nicht zum PR); ohne PR_BASIS gegen main, dort ist sie ungenannt
   // Die Fahrt hebt die Version der Erweiterung (Workflow auf main); gegen zug ist das keine Anhebung des PR, gegen main schon.
   const ZUG_DATEI = { 'docs/zug-nur.md': 'z\n', 'extension/manifest.json': '{\n  "version": "1.0.1"\n}\n' }
@@ -152,7 +163,19 @@ try {
   assert.match(mainGewinnt.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
   const zugGewinnt = lauf('zuggewinnt', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: false, prBasis: 'zug', zusatz: '\nBasis: rot' })
   assert.equal(zugGewinnt.status, 0, `PR_BASIS=zug gilt auch bei aus: ${zugGewinnt.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (unsortiert rot, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // Q7u: neues Werkzeug unter tools/ ohne Test (Regel des Wächters werkzeug-ohne-test-wache) macht die Vorprüfung rot, wie die Kette.
+  const WERKZEUG = 'export const a = 1\n'
+  const neuOhne = lauf('wzohne', SORTIERT, undefined, 0, { extra: { 'tools/neu-a.mjs': WERKZEUG, 'tools/neu-b.mjs': WERKZEUG, 'tools/neu-b.test.mjs': "import { a } from './neu-b.mjs'\nexport const x = a\n" } })
+  assert.equal(neuOhne.status, 1, `neues Werkzeug ohne Test macht die Vorprüfung rot: ${neuOhne.text}`)
+  assert.match(neuOhne.text, /tools\/neu-a\.mjs hat keinen Test/, 'Meldung nennt das Werkzeug ohne Test')
+  assert.doesNotMatch(neuOhne.text, /tools\/neu-b\.mjs hat keinen Test/, 'das Werkzeug mit Test bleibt unbeanstandet')
+  const GRUND = 'tools/neu-c.mjs # braucht Chromium im Testjob'
+  const neuFrei = lauf('wzfrei', SORTIERT, undefined, 0, { extra: { 'tools/neu-c.mjs': WERKZEUG, 'tools/neu-d.mjs': WERKZEUG, 'tools/werkzeug-ohne-test-freigabe.txt': `# Freigaben\n${GRUND}\ntools/neu-d.mjs # braucht ebenfalls Chromium\n` } })
+  assert.equal(neuFrei.status, 0, `neue Werkzeuge auf der Freigabeliste bleiben grün: ${neuFrei.text}`)
+  const altWz = { 'tools/alt-e.mjs': WERKZEUG, 'tools/alt-f.mjs': WERKZEUG, 'tools/werkzeug-ohne-test-bekannt.txt': '# alt\ntools/alt-e.mjs # Altbestand\ntools/alt-f.mjs # Altbestand\n' }
+  const altGeaendert = lauf('wzalt', SORTIERT, undefined, 0, { basis: altWz, extra: { 'tools/alt-e.mjs': 'export const a = 2\n', 'tools/alt-f.mjs': 'export const a = 3\n' } })
+  assert.equal(altGeaendert.status, 0, `geändertes Altwerkzeug ohne Test bleibt grün (nur neue zählen): ${altGeaendert.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

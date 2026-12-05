@@ -1,6 +1,7 @@
 /**
  * Regel für tools/check-logic-liste.txt und tools/check-bestand-liste.txt: Einträge (ohne Leer- und
- * #-Kommentarzeilen) sind nach UTF-16-Code sortiert (`-` vor `.`, wie `LC_ALL=C sort`) und einmalig.
+ * #-Kommentarzeilen) sind einmalig. Eine Reihenfolge wird nicht verlangt (Q7b): `merge=union` (.gitattributes) hängt die
+ * Zeilen paralleler Zweige hintereinander und bricht jede Sortierung; die Reihenfolge hat keine Bedeutung.
  * Von check-logic-alle.mjs und pr-vorpruefung.mjs gemeinsam genutzt.
  */
 
@@ -12,11 +13,9 @@ export function listenEintraege(text) {
     .filter((z) => z && !z.startsWith('#'))
 }
 
-/** Fehltexte (leer = in Ordnung): erster zu früh stehender Eintrag, erster doppelter Eintrag. */
+/** Fehltexte (leer = in Ordnung): erster doppelter Eintrag. */
 export function listenFehler(dateien, name) {
   const fehler = []
-  const unsortiert = dateien.find((d, i) => i > 0 && d < dateien[i - 1])
-  if (unsortiert) fehler.push(`${name} muss alphabetisch sortiert sein (${unsortiert} steht zu früh; Code-Reihenfolge wie LC_ALL=C, „-“ vor „.“).`)
   const doppelt = dateien.find((d, i) => dateien.indexOf(d) !== i)
   if (doppelt) fehler.push(`${doppelt} steht mehrfach in ${name}: eine Zeile streichen.`)
   return fehler

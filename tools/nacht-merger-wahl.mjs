@@ -10,7 +10,7 @@
  *  3. kein Pfad unter `.github/workflows/` (auch kein Umbenennungs-Ursprung)
  *  4. die Prüfkette (`PR-Prüfkette`) ist am aktuellen Kopf grün, kein anderer Check rot, wartend oder abgebrochen
  *  5. Freigabe für genau diesen Kopf: jüngstes CI-Urteil „ok“ zu seinem Kurz-Hash, oder der Nachtrag des Inhabers
- *  6. GitHub meldet APPROVED und CLEAN oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
+ *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
  *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE
  */
 import { entscheide } from './abnahme-freigabe.mjs'
@@ -111,7 +111,8 @@ export function vorabGrund(pr) {
   // `zug` hat kein Ruleset (gemessen 01.12.2026: main-pruefweg gilt nur für den Standardzweig), dort gibt es kein APPROVED; die Freigabe kommt vom Prüfer-Urteil
   const ohneReview = pr.zugAktiv === true && pr.basis === ZUG
   if (pr.reviewDecision !== 'APPROVED' && !ohneReview) return `Review-Stand ${pr.reviewDecision || 'leer'}, nicht APPROVED`
-  if (pr.mergeStateStatus !== 'CLEAN' && pr.mergeStateStatus !== 'UNKNOWN') return `Mergestatus ${pr.mergeStateStatus}, nicht CLEAN`
+  // BEHIND (hinter der Basis) ist kein Mangel des PR: der Läufer zieht ihn per update-branch nach, bevor er mergt (`nacht-merger.mjs`, `nachzugFall`)
+  if (!['CLEAN', 'UNKNOWN', 'BEHIND'].includes(pr.mergeStateStatus)) return `Mergestatus ${pr.mergeStateStatus}, nicht CLEAN`
   return null
 }
 

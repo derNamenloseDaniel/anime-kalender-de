@@ -5,7 +5,10 @@
  * nennt „Staffel 2" im eigenen Namen, während die Position diese Nummer schon vergeben hat (Baki, Pokémon, Tokyo Ghoul, Berserk, Fate/Stay
  * Night, Bakemonogatari), eine Unterreihe zählt neu (Ghost in the Shell: SAC_2045, The King’s Avatar) oder die deutsche Staffelangabe
  * kollidiert mit der Position (Seven Deadly Sins, Bleach). Jeder Rest ist nur mit neuer Zählmechanik (Unterreihen) lösbar, nicht mit einer
- * belegten Datenkorrektur (Prüfung 11.11.2026 an `franchises.json`). Neue Schlüssel meldet `check-remake-zaehlung-bestand.ts` namentlich;
+ * belegten Datenkorrektur (Prüfung 11.11.2026 an `franchises.json`). Stand 04.12.2026 (Q7h, an `franchises.json` gemessen): Tokyo Ghoul (`data/staffel-von-hand.yaml`, PR 4459) und
+ * Seven Deadly Sins (dieselbe Datei, PR 4644) sind gelöst und gestrichen, The King’s Avatar ebenfalls (die drei Specials-Folgen 101410 stehen in `data/spinoff-von-hand.yaml`);
+ * neu stehen Pretty Cure 22 und 23 darin: zwei Fortsetzungs-Miniserien (162720 „Precure Full Bloom“, 162722 „Season 13 Sequel“, je 12 Folgen) verschieben die Position,
+ * „Pretty Cure Season 22“ nennt die Nummer im Namen (offen, 11 Schlüssel). Neue Schlüssel meldet `check-remake-zaehlung-bestand.ts` namentlich;
  * die Liste darf nur schrumpfen.
  */
 export const BEKANNT_DOPPELT_OHNE_REMAKE: readonly string[] = [
@@ -18,10 +21,9 @@ export const BEKANNT_DOPPELT_OHNE_REMAKE: readonly string[] = [
   'Ghost in the Shell: Stand Alone Complex|2/-',
   'Ghost in the Shell: Stand Alone Complex|3/-',
   'Pokémon|16/-',
-  'The King’s Avatar|3/-',
-  'The Seven Deadly Sins|4/-',
-  'Tokyo Ghoul|2/-',
+  'Pretty Cure|22/-',
+  'Pretty Cure|23/-',
 ]
 
 /** Obergrenze der Schlüsselliste (Stand 11.11.2026, nach Spin-offs und Urusei Yatsura 2022; vorher 37, 19): sie darf nur sinken; ein neuer Fall wird als Spin-off gekennzeichnet (data/spinoff-von-hand.yaml). */
-export const BEKANNT_HOECHSTENS = 12
+export const BEKANNT_HOECHSTENS = 11

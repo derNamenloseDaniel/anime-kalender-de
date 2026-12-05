@@ -5,7 +5,9 @@
  * Gemeldet wird je Datei `fehlend N` mit Datei:Zeile und Pfad. Nicht verschwiegen, sondern je in
  * einer eigenen Zählzeile ausgewiesen: `ausgenommen (ignoriert)` (gitignoriert), `ausgenommen (lokal)`
  * (`.git/info/exclude`, fest `daniel-zum-abarbeiten/`, siehe docs/wissen/projektregeln-im-detail.md
- * „Vor dem Commit“) und `Platzhalter` (`<…>`, `*`, `…`, `{`). Exit 0 immer, mit `--streng` Exit 1 bei fehlend > 0.
+ * „Vor dem Commit“), `Platzhalter` (`<…>`, `*`, `…`, `{`) und `überholt vermerkt` (fehlender Pfad in einer Zeile,
+ * die das Wort „überholt“, „entfernt“ oder „gelöscht“ trägt, klein oder mit großem Anfang, ganzes Wort; nur dieselbe Zeile,
+ * ein Absatzvermerk zählt nicht, weil Aufzählungspunkte hier je eine Zeile sind). Exit 0 immer, mit `--streng` Exit 1 bei fehlend > 0.
  *
  * Reine Logik: `wissenPfade(text, repoPfade, ausnahme)`. `ausnahme(pfad)` liefert 'lokal', 'ignoriert' oder null.
  */
@@ -17,6 +19,8 @@ import { fileURLToPath } from 'node:url'
 export const ANFAENGE = ['shared/', 'pipeline/', 'tools/', 'web/', 'worker/', 'data/', 'extension/', 'docs/', '.claude/']
 export const LOKAL_FEST = ['daniel-zum-abarbeiten/']
 const PLATZHALTER = /[<>*…{}]|\.\.\./
+// Vermerkwort in derselben Zeile: ganzes Wort, klein oder mit großem Anfang (nicht „überholte“, nicht „ÜBERHOLT?“).
+const UEBERHOLT = /(?<!\p{L})(?:[üÜ]berholt|[eE]ntfernt|[gG]elöscht)(?!\p{L})/u
 
 /** Pfad aus dem Inhalt eines Backtick-Stücks: erstes Wort, ohne `:Zeile`, Satzzeichen und Schrägstrich am Ende. */
 export function pfadAusStueck(stueck) {
@@ -29,7 +33,7 @@ export function pfadAusStueck(stueck) {
 export function wissenPfade(text, repoPfade, ausnahme = () => null) {
   const ordner = new Set()
   for (const p of repoPfade) for (let i = p.indexOf('/'); i > 0; i = p.indexOf('/', i + 1)) ordner.add(p.slice(0, i))
-  const aus = { fehlend: [], ignoriert: [], lokal: [], platzhalter: [] }
+  const aus = { fehlend: [], ignoriert: [], lokal: [], platzhalter: [], ueberholt: [] }
   let imZaun = false
   text.split('\n').forEach((zeile, i) => {
     if (/^\s*(```|~~~)/.test(zeile)) { imZaun = !imZaun; return }
@@ -44,6 +48,7 @@ export function wissenPfade(text, repoPfade, ausnahme = () => null) {
         const art = ausnahme(pfad)
         if (art === 'lokal') aus.lokal.push(eintrag)
         else if (art === 'ignoriert') aus.ignoriert.push(eintrag)
+        else if (UEBERHOLT.test(zeile)) aus.ueberholt.push(eintrag)
         else aus.fehlend.push(eintrag)
       }
     }
@@ -86,18 +91,19 @@ function main() {
     if (!zwischen.has(pfad)) zwischen.set(pfad, [pfad, `${pfad}/`].some((p) => git(wurzel, ['check-ignore', '-q', '--', p]).status === 0))
     return zwischen.get(pfad) ? 'ignoriert' : null
   }
-  const summe = { fehlend: 0, ignoriert: 0, lokal: 0, platzhalter: 0 }
+  const summe = { fehlend: 0, ignoriert: 0, lokal: 0, platzhalter: 0, ueberholt: 0 }
   const ordner = join(wurzel, 'docs', 'wissen')
   for (const name of dateien(ordner)) {
     const r = wissenPfade(readFileSync(join(ordner, name), 'utf8'), repoPfade, ausnahme)
     for (const k of Object.keys(summe)) summe[k] += r[k].length
-    console.log(`docs/wissen/${name}: fehlend ${r.fehlend.length}, ausgenommen (ignoriert) ${r.ignoriert.length}, ausgenommen (lokal) ${r.lokal.length}, Platzhalter ${r.platzhalter.length}`)
+    console.log(`docs/wissen/${name}: fehlend ${r.fehlend.length}, ausgenommen (ignoriert) ${r.ignoriert.length}, ausgenommen (lokal) ${r.lokal.length}, Platzhalter ${r.platzhalter.length}, überholt vermerkt ${r.ueberholt.length}`)
     for (const e of r.fehlend) console.log(`  docs/wissen/${name}:${e.zeile} ${e.pfad}`)
   }
   console.log(`Summe: fehlend ${summe.fehlend}`)
   console.log(`ausgenommen (ignoriert) ${summe.ignoriert}`)
   console.log(`ausgenommen (lokal) ${summe.lokal}`)
   console.log(`Platzhalter ${summe.platzhalter}`)
+  console.log(`überholt vermerkt ${summe.ueberholt}`)
   if (streng && summe.fehlend > 0) process.exit(1)
 }
 

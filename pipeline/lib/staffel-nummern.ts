@@ -22,7 +22,7 @@ export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<numbe
  *    SAC_2045 (Netflix 12/12; danach zählt „The Ghost in the Shell" 2026 als 3), Owarimonogatari (danach MONOGATARI OFF & MONSTER als 3),
  *    Bleach TYBW „The Conflict" (Disney+ führt drei Staffeln für 2022 bis 2024).
  * 3. Falsche aniSearch-Nummer gegen den Anbieter: Seven Deadly Sins „Urteil des Drachen" (aniSearch 4, Netflix 5, `data/staffel-von-hand.yaml`).
- * 4. Offen, kein Anbieterbeleg in `data/`: Fate/strange Fake (Zoku-hen), Bakemonogatari; The King's Avatar zählt die 3-Folgen-„Specials" mit.
+ * 4. Offen, kein Anbieterbeleg in `data/`: Fate/strange Fake (Zoku-hen), Bakemonogatari. (The King's Avatar: gelöst, die 3-Folgen-„Specials" stehen in `data/spinoff-von-hand.yaml`.)
  * Je Fall mit Beleg: PR zu Nr. 33. Neue Doppelungen gleicher `staffelQuelle` meldet `staffelquelle-widerspruch.ts`; Doppelungen nur aus
  * der Position oder dem Neuzählen nach einer Unterserien-Nummer meldet keine Prüfung, sie stehen hier.
  */

@@ -1,6 +1,6 @@
 /**
- * Gegenprobe zur Listenprüfung in `tools/check-logic-alle.mjs`: Die Liste muss sortiert sein und keine Zeile doppelt führen.
- * Doppelzeilen entstehen, wenn `.gitattributes` die Liste mit `merge=union` zusammenführt (13.10.2026).
+ * Gegenprobe zur Listenprüfung in `tools/check-logic-alle.mjs`: Die Liste darf keine Zeile doppelt führen; die Reihenfolge ist egal
+ * (Q7b: `merge=union` hängt parallele Zeilen hintereinander, jede Sortierpflicht brach daran, siehe tools/liste-union-merge.test.mjs).
  * Aufruf: node tools/check-logic-liste.test.mjs
  */
 import assert from 'node:assert/strict'
@@ -26,22 +26,18 @@ try {
   assert.match(doppelt.text, /mehrfach/, 'Doppelzeile wird als solche benannt')
   assert.match(doppelt.text, /pipeline\/check-b\.ts/, 'die Zeile wird genannt')
 
-  const unsortiert = lauf(['pipeline/check-b.ts', 'pipeline/check-a.ts'])
-  assert.equal(unsortiert.status, 1, 'Unsortierte Liste muss abbrechen')
-  assert.match(unsortiert.text, /alphabetisch sortiert/, 'Unsortiert wird als solches benannt')
-  const punktVorStrich = lauf(['pipeline/check-a.ts', 'pipeline/check-a-b.ts'])
-  assert.equal(punktVorStrich.status, 1, '„.“ vor „-“ ist unsortiert (Code-Reihenfolge)')
-  assert.match(punktVorStrich.text, /check-a-b\.ts steht zu früh/, 'der zu früh stehende Eintrag wird genannt')
+  const andereReihenfolge = lauf(['pipeline/check-b.ts', 'pipeline/check-a.ts'])
+  assert.doesNotMatch(andereReihenfolge.text, /alphabetisch|mehrfach/, 'Reihenfolge ist egal (merge=union)')
   const echt = ['pipeline/check-adn-kuratiert-ton.ts', 'pipeline/check-adn-kuratiert.ts']
   const mitKommentar = lauf([echt[0], '# Kommentar steht mitten in der Liste', echt[1]])
-  assert.doesNotMatch(mitKommentar.text, /alphabetisch|mehrfach/, 'Kommentarzeilen zählen nicht, „-“ vor „.“ ist sortiert (echte Zeilen der Liste)')
+  assert.doesNotMatch(mitKommentar.text, /alphabetisch|mehrfach/, 'Kommentarzeilen zählen nicht, echte Zeilen der Liste')
   const umgekehrt = lauf([...echt].reverse())
-  assert.match(umgekehrt.text, /check-adn-kuratiert-ton\.ts steht zu früh/, 'echte Zeilen in umgekehrter Reihenfolge sind unsortiert')
+  assert.doesNotMatch(umgekehrt.text, /alphabetisch|mehrfach/, 'echte Zeilen in umgekehrter Reihenfolge sind ebenfalls in Ordnung')
   const hilfe = spawnSync(process.execPath, [join(WURZEL, 'tools/check-logic-alle.mjs'), '--help'], { cwd: WURZEL, encoding: 'utf8', timeout: 20000 })
   assert.equal(hilfe.status, 0, '--help endet mit 0')
   assert.match(hilfe.stdout, /^Aufruf:/, '--help druckt nur die Hilfe')
   assert.doesNotMatch(`${hilfe.stdout}${hilfe.stderr}`, /check:logic: /, '--help startet keinen Lauf')
-  console.log('check-logic-liste.test: ok (Sortierfälle, --help)')
+  console.log('check-logic-liste.test: ok (Dublette rot, Reihenfolge egal, --help)')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

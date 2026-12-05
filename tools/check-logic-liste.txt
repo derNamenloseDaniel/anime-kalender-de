@@ -452,6 +452,7 @@ pipeline/check-kachel-im-angebot.ts
 pipeline/check-kachel-katalog.ts
 pipeline/check-kachel-toggo.ts
 pipeline/check-kalender-filter.ts
+pipeline/check-kalender-listen-speicher.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
 pipeline/check-kanal-abgehakt.ts
@@ -499,6 +500,7 @@ pipeline/check-leerzeichen-gleich.ts
 pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
+pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts
 pipeline/check-links-laufzeit.ts
 pipeline/check-links-sperre-laufzeit.ts
@@ -719,6 +721,7 @@ pipeline/check-shared-sichtbarkeit-0412.ts
 pipeline/check-shared-ungetestet-0412.ts
 pipeline/check-shared-ungetestet-c-0412.ts
 pipeline/check-shared-ungetestet-d-0412.ts
+pipeline/check-shared-ungetestet-sechs-0512.ts
 pipeline/check-sichtung-folge.ts
 pipeline/check-sichtungsfenster.ts
 pipeline/check-slogan.ts
@@ -859,6 +862,7 @@ pipeline/check-tote-adressen-lauf.ts
 pipeline/check-trailer-auswahl.ts
 pipeline/check-trailer-lauf.ts
 pipeline/check-trailer-leerer-name.ts
+pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-premiere-merker.ts

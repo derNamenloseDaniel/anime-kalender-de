@@ -1,4 +1,21 @@
 {
+ "DD-10": {
+  "auto-186541-primevideo": {
+   "grund": "Sendeplan aus belegter Quelle (Anime2You, Start 04.10.; Folgenzahl 13 ist als geschätzt gekennzeichnet); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-01-03"
+  },
+  "tank-chair-primevideo": {
+   "grund": "Sendeplan aus belegter Quelle (Anime2You, „jeden Sonntag eine neue Episode\"; Folge 3 am 18.10. gesichtet (timeSighting)); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2026-12-27"
+  },
+  "tokyo-revengers-s3-disneyplus": {
+   "grund": "Sendeplan aus belegter Quelle (offizielle Serienseite und Disney+-Pressemeldung, 13 Folgen freitags); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
+   "geprueft": "2026-12-04",
+   "ablauf": "2027-01-01"
+  }
+ },
  "DD-02": {
   "adn-1143": {
    "grund": "Folgenzahl der Quelle gilt (Anime2You, Handbeleg), AniList zählt anders oder fasst Serien zusammen; Doku 08.10.2026",
@@ -159,10 +176,30 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
+  "auto-176276-disc": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
   "auto-384-disc": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "auto-4224-disc": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
+  "auto-527-disc": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
+  "auto-9041-disc": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
   },
   "bocchi-the-rock-vol1": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -178,6 +215,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "der-koenig-der-affen-limited-deluxe-edition-2022-11-25": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
   },
   "fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -244,6 +286,21 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
+  "pikachus-ferien-pokemon-der-film-dvd-2001-11-08": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
+  "pokemon-die-anfaenge-staffel-1-2-dvd": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
+  "pokemon-schwarz-und-weiss-staffel-14-16-dvd": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
   "sakamoto-days-teil-2-vol-3-2026-11-13": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
@@ -253,6 +310,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "shaolin-wuzang-komplette-serie-rough-trade-dvd-2016-10-21": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
   },
   "sword-of-the-demon-hunter-vol1": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -269,6 +331,16 @@
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
   },
+  "voltron-verteidiger-des-universums-collection-6-dvd-2011-04-29": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
+  "wolfs-rain-ova-peppermint-classics-5-blu-ray-2017-07-28": {
+   "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet; keine EAN und kein Handlink in den Daten, die Quellseiten (Händler, Datenbanken) sind aus der Cloud nicht abrufbar",
+   "geprueft": "2026-12-05",
+   "ablauf": "2027-03-05"
+  },
   "yaiba-samurai-legend-vol-1-2026-12-04": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
@@ -278,28 +350,6 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
-  }
- },
- "DD-10": {
-  "auto-186541-primevideo": {
-   "grund": "Sendeplan aus belegter Quelle (Anime2You, Start 04.10.; Folgenzahl 13 ist als geschätzt gekennzeichnet); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-01-03"
-  },
-  "steel-ball-run-2nd-3rd-stage": {
-   "grund": "Sendeplan aus belegter Quelle (Anime2You-Sammelartikel nennt Start 25.09. und Staffelfinale 04.12.); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
-   "geprueft": "2026-12-04",
-   "ablauf": "2026-12-11"
-  },
-  "tank-chair-primevideo": {
-   "grund": "Sendeplan aus belegter Quelle (Anime2You, „jeden Sonntag eine neue Episode\"; Folge 3 am 18.10. gesichtet (timeSighting)); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
-   "geprueft": "2026-12-04",
-   "ablauf": "2026-12-27"
-  },
-  "tokyo-revengers-s3-disneyplus": {
-   "grund": "Sendeplan aus belegter Quelle (offizielle Serienseite und Disney+-Pressemeldung, 13 Folgen freitags); nur der Start ist beobachtet, keine Quelle widerlegt das Weiterlaufen; Ablauf kurz nach dem geplanten Finale",
-   "geprueft": "2026-12-04",
-   "ablauf": "2027-01-01"
   }
  }
 }

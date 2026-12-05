@@ -131,7 +131,9 @@ Anime2You-Parser das TV-Premierendatum (28.08., TOGGO plus) an RTL+, wo die Seri
   Folgentitel je Sendung. `sendungenAnhaengen()` hängt sie ab gestern an jeden TV-Termin, auch an
   von Hand gepflegte. Die Folgennummer kommt je Sendung über den Folgentitel aus der Folgenliste,
   auch wo der Termin sonst nur zählt, weil nicht jede Sendung in der Liste steht (One Piece: 12
-  von 14).
+  von 14). Rangfolge der Nummernquellen: führende Liste, aniSearch-Ersatz, zuletzt die ADN-Folgentitel
+  (`WikiListen[].adn`, Eyeshield 21 „Der Götterbote“ = 85; `pipeline/bau/08-news-tv.ts:144-148`,
+  Rückfall `pipeline/lib/tv-termine.ts:203`; Bedingungen in `maengel.md`, Abschnitt „ADN-Folgentitel als letzter Rückfall“).
 
 ## Ein Film hat Termine, keine Folgen
 

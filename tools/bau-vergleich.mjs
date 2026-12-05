@@ -9,6 +9,8 @@
  * schon ein Vergleich, reiht sich der Aufruf in eine Schlange ein (FIFO, Platz und Halter stehen in der Meldung) und wartet bis zu 45 min, bevor er mit Exit 3 aufgibt.
  * Ein gesperrter, aber auf der Platte fehlender `baum-*`-Worktree (Rest eines hart beendeten Laufs) wird nach der Sperre entfernt (`bau-vergleich-reste.mjs`).
  *
+ * `node_modules` im Vergleichsbaum: Link auf das des aufrufenden Arbeitsbaums oder des Hauptordners, erst ohne beide `npm ci --ignore-scripts` (`bau-vergleich-module.mjs`; vorher Exit 2 „Cannot find package 'tsx'“ aus Bauer-Worktrees).
+ *
  * `data/cache/` liegt nicht im Repo. Statt des echten Caches wird ein Ersatz aus
  * `public/data/titles.json` und `franchises.json` des Basis-Commits nachgebildet. Der ist nicht
  * echt, aber für beide Seiten derselbe — und mehr braucht ein Gleichheitsbeweis nicht. Beide
@@ -41,12 +43,14 @@
  * Hashes angeben, nicht gegen das wandernde `origin/main`. Die Sperre nennt wartenden Läufen PID, Hashes, Ort und Alter des Halters.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
 import { eigeneAenderungen, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
+import { glatt } from './bau-vergleich-glatt.mjs'
 import { logge } from './bau-vergleich-log.mjs'
+import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
 import { basisRotMeldung } from './bau-vergleich-protokoll.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
@@ -67,9 +71,7 @@ const TEXTDATEI = /\.(json|ics|xml|html|txt|md)$/
 const HAUPTORDNER = hauptordnerAus(git('rev-parse', '--git-common-dir'), WURZEL)
 const { positionen, katalog: KATALOG_CACHE } = liesOptionen(process.argv.slice(2), process.env, HAUPTORDNER)
 
-// Laufzeiten und Zeitstempel sind in jedem Lauf anders — sie gehören nicht zum Ergebnis.
-const glatt = (s) =>
-  s.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z/g, '<zeit>').replace(/\d+(\.\d+)?\s?(ms|s)\b/g, '<dauer>')
+// Laufzeiten und Zeitstempel (auch ICS-DTSTAMP) sind in jedem Lauf anders: `glatt` in bau-vergleich-glatt.mjs.
 
 function ersatzCache(ort, basisSha) {
   schreibeErsatzCache(ort, git, basisSha, KATALOG_CACHE)
@@ -97,8 +99,9 @@ function baue(sha, basisSha) {
   git('worktree', 'add', '--quiet', '--detach', baum, sha)
   const imBaum = (...args) => execFileSync('git', ['-C', baum, ...args], { encoding: 'utf8', maxBuffer: 1 << 28 })
   try {
-    // `junction`: unter Windows ohne Administratorrechte möglich, anderswo ignoriert.
-    symlinkSync(join(WURZEL, 'node_modules'), join(baum, 'node_modules'), 'junction')
+    // Fehlt dem aufrufenden Arbeitsbaum `node_modules` (Bauer-Worktree), hinge ein Link darauf im Leeren (Exit 2, „Cannot find package 'tsx'“).
+    const modul = versorgeModule(baum, [WURZEL, HAUPTORDNER])
+    if (modul.art !== 'vorhanden') logge(`node_modules im Vergleichsbaum: ${modul.art}${modul.quelle ? ` (${modul.quelle})` : ''}`)
     setzeDatenstand(git, imBaum, basisSha, sha)
     imBaum('commit', '-q', '--allow-empty', '-m', 'Bestand der Basis', '--no-verify')
     ersatzCache(join(baum, 'data/cache'), basisSha)

@@ -27,6 +27,16 @@ assert.deepEqual(
 )
 assert.deepEqual(festzuschreiben([{ ...regeln[0], treffer: [] }], bekannt, neue), {}, 'Regel ohne Treffer fällt aus der Liste')
 
+// --nur: nur DD-02 ist gelaufen (bekannt a, neu n); DD-16 und DD-10 sind nicht gelaufen und behalten ihre Einträge unverändert
+const nurDD02 = [{ id: 'DD-02', name: 'a', folge: 'f', geprueft: 2, treffer: [tr('a'), tr('n')] }]
+const bekanntNur = { 'DD-02': { a: e('ga'), weg: e('gw') }, 'DD-16': { x: e('gx'), y: e('gy') }, 'DD-10': { p: e('gp'), q: e('gq') } }
+assert.deepEqual(
+  festzuschreiben(nurDD02, bekanntNur, neue),
+  { 'DD-02': { a: e('ga'), n: { grund: 'gewollt', geprueft: '2026-12-03', ablauf: '2027-03-03' } }, 'DD-16': { x: e('gx'), y: e('gy') }, 'DD-10': { p: e('gp'), q: e('gq') } },
+  'nicht gelaufene weiche Regeln bleiben mit allen Schlüsseln, die gelaufene folgt ihren Treffern',
+)
+assert.deepEqual(festzuschreiben(nurDD02, bekanntNur, null)['DD-16'], { x: e('gx'), y: e('gy') }, 'auch ohne Aufnahme bleiben sie')
+
 // Wächter für die Liste selbst: tote, abgelaufene und unvollständige Schlüssel.
 const heute = '2026-12-03'
 const fall = (ablauf, grund = 'gewollt') => ({ grund, geprueft: '2026-09-01', ablauf })

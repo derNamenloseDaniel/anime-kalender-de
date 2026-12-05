@@ -155,7 +155,7 @@ pruefe('Zug aus: Basis main ohne Label wie vorher', vorabGrund(pr({ zugAktiv: fa
 pruefe('Zug aus: Basis zug braucht weiter APPROVED', vorabGrund(pr({ zugAktiv: false, basis: 'zug', reviewDecision: '' })) === 'Review-Stand leer, nicht APPROVED')
 pruefe('Zug unbekannt (Welt ohne Schalter): wie aus', vorabGrund(pr({ basis: 'main' })) === null && vorabGrund(pr({ zugAktiv: 'true', basis: 'main' })) === null)
 pruefe('Mergestatus UNKNOWN weist in der Vorauswahl nicht ab', vorabGrund(pr({ mergeStateStatus: 'UNKNOWN' })) === null && wahl({ mergeStateStatus: 'UNKNOWN' }).kandidat)
-pruefe('Mergestatus BEHIND, UNSTABLE, DRAFT, leer weisen weiter ab', ['BEHIND', 'UNSTABLE', 'DRAFT', '', undefined].every((s) => vorabGrund(pr({ mergeStateStatus: s })) !== null))
+pruefe('Mergestatus UNSTABLE, DRAFT, leer weisen weiter ab (BEHIND wird nachgezogen, siehe nacht-merger-vormerge.test)', ['UNSTABLE', 'DRAFT', '', undefined].every((s) => vorabGrund(pr({ mergeStateStatus: s })) !== null))
 
 // --- freigabeVerworfen (Main-Nachzug verwirft die Freigabe, Dirigent-Nachtrag 7218441221) ------------------------------
 const verworfen = (o) => freigabeVerworfen(pr({ reviewDecision: 'REVIEW_REQUIRED', kommentare: [urteil(ALTER_KOPF, 'ok')], ...o }))
@@ -219,6 +219,11 @@ function welt(prs, o = {}) {
       if (folge !== undefined && folge.length > 0) return folge.shift()
       return { exit: exits[n] ?? 0, text: `Exit ${exits[n] ?? 0}` }
     },
+    // Ankerprüfung gegen Basis+PR: hier immer sauber (die Fälle dazu stehen in nacht-merger-vormerge.test.mjs); der Aufruf steht im Protokoll
+    ankerRot: (p) => {
+      log.aufrufe.push(`anker ${p.nummer}`)
+      return { unklar: null, fehler: [] }
+    },
     bauCommittet: () => o.bau === true,
     bestandRot: () => o.rot === true,
     merge: (p) => {
@@ -246,7 +251,7 @@ const vier = () => [pr({ nummer: 11, erstellt: '2026-11-01T01:00:00Z' }), pr({ n
   pruefe('Riegel: genau zwei Merges', r.gemergt.join(',') === '11,12' && w.log.gemergt.join(',') === '11,12')
   pruefe('Riegel: Rest mit Grund zurückgestellt', w.log.zeilen.filter((z) => z.startsWith('ÜBERSPRUNGEN') && z.includes('Riegel: höchstens 2')).length === 2)
   pruefe('je Merge eine Protokollzeile mit Grund', w.log.zeilen.filter((z) => z.startsWith('GEMERGT #1') && z.includes('Prüfer-Urteil ok zum Kopf')).length === 2)
-  pruefe('nachrechnen läuft vor jedem Merge, nicht dahinter', w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,merge 11,nachrechnen 12,status 12,merge 12')
+  pruefe('nachrechnen läuft vor jedem Merge, nicht dahinter', w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11,nachrechnen 12,status 12,anker 12,merge 12')
   pruefe('Schlusszeile zählt', w.log.zeilen.at(-1) === 'Nacht-Merger: 2 gemergt, 0 Fehler, 4 Kandidaten')
 }
 {
@@ -260,7 +265,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   // UNKNOWN: nach kurzer Wartezeit genau eine zweite Abfrage; ist sie grün, wird gemergt
   const w = welt(vier(), { folge: { 11: [UNKNOWN, { exit: 0, text: 'aktuell' }] } })
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('UNKNOWN, dann aktuell: nach 20 s Wartezeit gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,warte 20000,nachrechnen 11,status 11,merge 11')
+  pruefe('UNKNOWN, dann aktuell: nach 20 s Wartezeit gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,warte 20000,nachrechnen 11,status 11,anker 11,merge 11')
 }
 {
   // Zweimal UNKNOWN: nur eine Wiederholung, dann übersprungen; der nächste Kandidat kommt dran
@@ -273,13 +278,13 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   const liste = vier().map((p) => ({ ...p, mergeStateStatus: 'UNKNOWN' }))
   const w = welt(liste)
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('Liste UNKNOWN, Einzelabfrage CLEAN: gemergt, Status erst nach nachrechnen', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,merge 11' && w.log.zeilen.every((z) => !z.startsWith('::warning')))
+  pruefe('Liste UNKNOWN, Einzelabfrage CLEAN: gemergt, Status erst nach nachrechnen', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11' && w.log.zeilen.every((z) => !z.startsWith('::warning')))
 }
 {
   // Einzelabfrage UNKNOWN, dann CLEAN: eine Wiederholung nach 20 s
   const w = welt(vier(), { status: { 11: ['UNKNOWN', 'CLEAN'] } })
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('Einzelabfrage UNKNOWN, dann CLEAN: nach 20 s gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,warte 20000,status 11,merge 11')
+  pruefe('Einzelabfrage UNKNOWN, dann CLEAN: nach 20 s gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,warte 20000,status 11,anker 11,merge 11')
 }
 {
   // Einzelabfrage DIRTY oder dauerhaft UNKNOWN: nie gemergt; die übrigen kommen dran
@@ -371,7 +376,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
 {
   const w = welt(vier(), { mergeFehler: 11 })
   const r = lauf(w)
-  pruefe('Merge scheitert: Fehler gezählt, Lauf stoppt, erste Zeile des Fehlers im Protokoll', r.fehler === 1 && r.gemergt.length === 0 && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,merge 11' && w.log.zeilen.some((z) => z === 'MERGE FEHLGESCHLAGEN #11: GraphQL: Fehler'))
+  pruefe('Merge scheitert: Fehler gezählt, Lauf stoppt, erste Zeile des Fehlers im Protokoll', r.fehler === 1 && r.gemergt.length === 0 && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11' && w.log.zeilen.some((z) => z === 'MERGE FEHLGESCHLAGEN #11: GraphQL: Fehler'))
 }
 {
   const p = [
@@ -424,7 +429,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
     main = 'b'.repeat(40)
   }
   const r = lauf(w)
-  pruefe('zweiter Kandidat: nach dem Merge von A (main weiter) wird B im selben Lauf gemergt', r.gemergt.join(',') === '41,42' && w.log.aufrufe.join(',') === 'nachrechnen 41,status 41,merge 41,nachrechnen 42,status 42,merge 42', { r, a: w.log.aufrufe, z: w.log.zeilen })
+  pruefe('zweiter Kandidat: nach dem Merge von A (main weiter) wird B im selben Lauf gemergt', r.gemergt.join(',') === '41,42' && w.log.aufrufe.join(',') === 'nachrechnen 41,status 41,anker 41,merge 41,nachrechnen 42,status 42,anker 42,merge 42', { r, a: w.log.aufrufe, z: w.log.zeilen })
   pruefe('zweiter Kandidat: nachrechnen liest nur PR und Ersatz-Liste, schreibt nie', ghAufrufe.every((s) => s.startsWith('pr view') || s.startsWith('pr list')) && ghAufrufe.length === 4, ghAufrufe)
 }
 

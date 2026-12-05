@@ -146,7 +146,7 @@ for (let i = 1; i < ABNAHME_TAGE; i++) p = ergaenzeProtokoll(p, lauf(`2026-12-${
 pruefe(`${ABNAHME_TAGE} Tage in Folge unter ${GRENZE_QUOTE * 100} %: Abnahme erfüllt`, p.tageUnterGrenze === ABNAHME_TAGE && p.abnahmeErfuellt, p.tageUnterGrenze)
 const dreizehn = Array.from({ length: ABNAHME_TAGE - 1 }, (_, i) => i).reduce((acc: ReturnType<typeof ergaenzeProtokoll> | null, i) => ergaenzeProtokoll(acc, lauf(`2026-11-${String(10 + i).padStart(2, '0')}`, 0.01)), null)!
 pruefe(`${ABNAHME_TAGE - 1} Tage in Folge reichen nicht`, dreizehn.tageUnterGrenze === ABNAHME_TAGE - 1 && !dreizehn.abnahmeErfuellt, dreizehn.tageUnterGrenze)
-const genau = ergaenzeProtokoll(p,lauf('2026-12-19', GRENZE_QUOTE))
+const genau = ergaenzeProtokoll(p, lauf('2026-12-19', GRENZE_QUOTE))
 pruefe('genau 3 % ist nicht darunter: Reihe bricht', genau.tageUnterGrenze === 0 && !genau.abnahmeErfuellt)
 const offen = ergaenzeProtokoll(p, lauf('2026-12-19', null))
 pruefe('ein Tag ohne Quote (zu wenige Paare) bricht die Reihe', offen.tageUnterGrenze === 0)

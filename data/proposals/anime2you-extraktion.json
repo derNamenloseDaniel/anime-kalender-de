@@ -2910,9 +2910,17 @@
       "am": "2026-12-04",
       "vorschlaege": 0
     },
+    "1080949": {
+      "am": "2026-12-05",
+      "vorschlaege": 0
+    },
     "1080967": {
       "am": "2026-12-05",
       "vorschlaege": 3
+    },
+    "1080994": {
+      "am": "2026-12-05",
+      "vorschlaege": 4
     },
     "1081013": {
       "am": "2026-12-05",
@@ -22202,6 +22210,27 @@
       "artikelId": "1080967",
       "artikel": "»Detektiv Conan«-Schöpfer zeichnet Maomao und Jinshi aus »Apothecary Diaries«",
       "quelle": "https://www.anime2you.de/news/1080967/detektiv-conan-schoepfer-zeichnet-apothecary-diaries/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Elainas Reise – The Wandering Witch",
+      "zitat": "»Elainas Reise – The Wandering Witch« Episoden: 3 von 12 Sprache: Deutsch Hinweis: Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags ab circa 22:25 Uhr)",
+      "art": "folgen",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "freitags",
+      "folgen": null,
+      "unsicher": "Artikel nennt die Uhrzeit nur als Richtwert („ab circa 22:25 Uhr“).",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080994",
+      "artikel": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
       "veroeffentlicht": "2026-12-05",
       "gelesenAm": "2026-12-05"
     }

@@ -14,6 +14,8 @@ export const GRENZE_ANFRAGEN = KONTINGENT_ANFRAGEN * ANTEIL_GRENZE
 export const GRENZE_D1_GESCHRIEBEN = KONTINGENT_D1_GESCHRIEBEN * ANTEIL_GRENZE
 export const GRENZE_CRON_P99_MS = 8
 
+import { erklaerung, erklaertZeile } from './erklaerte-spitzen.mjs'
+
 const zahl = (n) => n.toLocaleString('de-DE')
 
 /** Der Tag mit dem größten Wert von `feld` (der erste bei Gleichstand), oder `null` ohne Messwerte. */
@@ -62,12 +64,20 @@ function ueberschreitungen(tage) {
  * fremdes Skript wie `ak-adn-gw` nichts mitzählt) und D1-Schreiben sind nur in den letzten `FRISCHE_TAGE` Tagen
  * rot; eine abgeschlossene Spitze davor bleibt als Warnung mit Datum sichtbar, statt die Wache sieben Tage rot zu halten.
  */
-export function bewerteKapazitaet(tage) {
+export function bewerteKapazitaet(tage, { erklaerte = [], jetztMs = Date.now() } = {}) {
   const { frisch, alt } = ueberschreitungen(tage)
   const befunde = frisch.map((m) => `Kapazität: ${m}`)
   const warnungen = alt.map((m) => `Kapazität: ${m} (älter als ${FRISCHE_TAGE} Tage, nicht mehr rot)`)
   // Cloudflare bricht erst bei dauerhaftem Überschreiten ab: Cron p99 50–73 ms bei 0 exceededCpu (25./26.11.2026). Rot ist der Abbruch, p99 nur Vorwarnung.
-  const c = schlimmster(tage, 'cronP99Ms')
+  // Tage, deren Spitze erklärt ist (Ursache behoben und verlinkt, `erklaerte-spitzen.json`), werden „erklärt“ statt Warnung; jeder andere Tag meldet weiter.
+  const erklaertJeEintrag = new Map()
+  const offen = []
+  for (const t of tage) {
+    const e = t.cronP99Ms > GRENZE_CRON_P99_MS ? erklaerung(erklaerte, 'cronP99Ms', t.datum, jetztMs) : undefined
+    if (!e) offen.push(t)
+    else if (!(erklaertJeEintrag.get(e)?.cronP99Ms >= t.cronP99Ms)) erklaertJeEintrag.set(e, t)
+  }
+  const c = schlimmster(offen, 'cronP99Ms')
   if (c && c.cronP99Ms > GRENZE_CRON_P99_MS) {
     warnungen.push(`Kapazität: Cron-CPU p99 ${c.cronP99Ms.toFixed(1)} ms am ${c.datum} über ${GRENZE_CRON_P99_MS} ms (Free-Limit 10 ms, abgebrochen wird erst dauerhaft; gezählt wird nur exceededCpu, exceededResources nicht)`)
   }
@@ -75,5 +85,6 @@ export function bewerteKapazitaet(tage) {
   if (u && u.ueberCpu > 0) befunde.push(`Kapazität: ${zahl(u.ueberCpu)} Aufrufe wegen CPU-Zeit abgebrochen (exceededCpu) am ${u.datum}`)
   const uAlt = schlimmster(tage.slice(0, -FRISCHE_TAGE), 'ueberCpu')
   if (uAlt && uAlt.ueberCpu > 0) warnungen.push(`Kapazität: ${zahl(uAlt.ueberCpu)} Aufrufe wegen CPU-Zeit abgebrochen am ${uAlt.datum} (älter als ${FRISCHE_TAGE} Tage, nicht mehr rot)`)
-  return { befunde, warnungen }
+  const erklaert = [...erklaertJeEintrag].map(([e, t]) => erklaertZeile(e, `Kapazität: Cron-CPU p99 ${t.cronP99Ms.toFixed(1)} ms am ${t.datum}`))
+  return { befunde, warnungen, erklaert }
 }

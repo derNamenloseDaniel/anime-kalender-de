@@ -248,11 +248,16 @@ jobs:
     if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # pull-requests: write nur für den einen Bilanz-Kommentar (tools/pr-datenbilanz.mjs); der Bau führt PR-Code aus, darum legt der Checkout das Token nicht in die Git-Konfiguration (persist-credentials: false), und es steht nur dem Bilanzschritt in der Umgebung (env). Prüfer-Auflage PR 6034.
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      # Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 zum Vergleich.
+      # Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 zum Vergleich. Ohne Token in der Git-Konfiguration (Schreibrecht am Job, PR-Code im Bau).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          persist-credentials: false
       - uses: ./.github/actions/kette-einrichten
       - name: AniList-Cache lesen
         id: cache
@@ -278,9 +283,20 @@ jobs:
       # Gemessenes Ja ⇒ mindestens ein Weg, am frisch gebauten Datensatz (18.10.2026: Hazbin Hotel und fünf weitere Cartoons).
       - name: Gemessenes Ja hat einen Weg
         run: npx tsx pipeline/check-ja-hat-weg-bestand.ts
+      # Datenbilanz (05.12.2026, Prüfer-Mängel 13.11.: Prüfer rechneten die Wirkung eines Daten-PR nach, die Kette nur bestätigte): misst je Titel-Kennung,
+      # was der PR an Terminen, Wegen, Sprache und Titeln ändert (tools/pr-datenbilanz.mjs), und wird rot bei Änderungen, die weder der PR-Text noch eine
+      # geänderte Handdatei noch eine passende Sammelzeile „Bilanz: N Titel …“ nennt. Basis: der in HEAD^1 committete Stand, bei einem Rest einmal gebaut (≈ 45 s).
+      # Summary und PR-Kommentar (ein Kommentar, beim Neulauf ersetzt; Schreibrecht nur dafür, nicht für Fork-PRs: dort Warnung). Vor den Bestandsprüfungen,
+      # weil deren Quarantäne-Bau `public/data` überschreibt; deren Schritt läuft auch nach rotem Bilanzschritt (beide Roten stehen im selben Lauf).
+      - name: Datenbilanz gegen die Basis
+        id: bilanz
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/pr-datenbilanz.mjs --basis-ref HEAD^1 --ereignis "$GITHUB_EVENT_PATH" --summary --kommentar --basis-bau
       # Bestandsprüfungen (16.10.2026): `check:bestand` lief nur im Bestandsbau nach dem Merge; PR 1377 hätte dort `check-cartoon-wege-bestand` rot gemacht.
       # Hier auf der frisch gebauten Ausgabe, jede Prüfung ohne Abbruch; rot nur, was auf der Basis HEAD^1 (main im Merge-Ref) grün ist (17.10.2026).
-      - name: Bestandsprüfungen auf der Bauausgabe
+      - if: ${{ !cancelled() && steps.bilanz.conclusion == 'failure' || success() }}
+        name: Bestandsprüfungen auf der Bauausgabe
         run: node tools/pr-bestand-vergleich.mjs HEAD^1
 
   # Aussehen (wie aussehen-pruefen.yml), nur bei Änderungen an der Oberfläche; sonst endet jeder Teil nach der Pfadprüfung grün.

@@ -251,7 +251,7 @@ const vier = () => [pr({ nummer: 11, erstellt: '2026-11-01T01:00:00Z' }), pr({ n
   pruefe('Riegel: genau zwei Merges', r.gemergt.join(',') === '11,12' && w.log.gemergt.join(',') === '11,12')
   pruefe('Riegel: Rest mit Grund zurückgestellt', w.log.zeilen.filter((z) => z.startsWith('ÜBERSPRUNGEN') && z.includes('Riegel: höchstens 2')).length === 2)
   pruefe('je Merge eine Protokollzeile mit Grund', w.log.zeilen.filter((z) => z.startsWith('GEMERGT #1') && z.includes('Prüfer-Urteil ok zum Kopf')).length === 2)
-  pruefe('nachrechnen läuft vor jedem Merge, nicht dahinter', w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11,nachrechnen 12,status 12,anker 12,merge 12')
+  pruefe('nachrechnen läuft vor jedem Merge, nicht dahinter', w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11,label 11 nacht-merger,nachrechnen 12,status 12,anker 12,merge 12,label 12 nacht-merger')
   pruefe('Schlusszeile zählt', w.log.zeilen.at(-1) === 'Nacht-Merger: 2 gemergt, 0 Fehler, 4 Kandidaten')
 }
 {
@@ -265,7 +265,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   // UNKNOWN: nach kurzer Wartezeit genau eine zweite Abfrage; ist sie grün, wird gemergt
   const w = welt(vier(), { folge: { 11: [UNKNOWN, { exit: 0, text: 'aktuell' }] } })
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('UNKNOWN, dann aktuell: nach 20 s Wartezeit gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,warte 20000,nachrechnen 11,status 11,anker 11,merge 11')
+  pruefe('UNKNOWN, dann aktuell: nach 20 s Wartezeit gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,warte 20000,nachrechnen 11,status 11,anker 11,merge 11,label 11 nacht-merger')
 }
 {
   // Zweimal UNKNOWN: nur eine Wiederholung, dann übersprungen; der nächste Kandidat kommt dran
@@ -278,13 +278,13 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   const liste = vier().map((p) => ({ ...p, mergeStateStatus: 'UNKNOWN' }))
   const w = welt(liste)
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('Liste UNKNOWN, Einzelabfrage CLEAN: gemergt, Status erst nach nachrechnen', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11' && w.log.zeilen.every((z) => !z.startsWith('::warning')))
+  pruefe('Liste UNKNOWN, Einzelabfrage CLEAN: gemergt, Status erst nach nachrechnen', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11,label 11 nacht-merger' && w.log.zeilen.every((z) => !z.startsWith('::warning')))
 }
 {
   // Einzelabfrage UNKNOWN, dann CLEAN: eine Wiederholung nach 20 s
   const w = welt(vier(), { status: { 11: ['UNKNOWN', 'CLEAN'] } })
   const r = lauf(w, { hoechstens: 1 })
-  pruefe('Einzelabfrage UNKNOWN, dann CLEAN: nach 20 s gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,warte 20000,status 11,anker 11,merge 11')
+  pruefe('Einzelabfrage UNKNOWN, dann CLEAN: nach 20 s gemergt', r.gemergt.join(',') === '11' && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,warte 20000,status 11,anker 11,merge 11,label 11 nacht-merger')
 }
 {
   // Einzelabfrage DIRTY oder dauerhaft UNKNOWN: nie gemergt; die übrigen kommen dran
@@ -429,7 +429,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
     main = 'b'.repeat(40)
   }
   const r = lauf(w)
-  pruefe('zweiter Kandidat: nach dem Merge von A (main weiter) wird B im selben Lauf gemergt', r.gemergt.join(',') === '41,42' && w.log.aufrufe.join(',') === 'nachrechnen 41,status 41,anker 41,merge 41,nachrechnen 42,status 42,anker 42,merge 42', { r, a: w.log.aufrufe, z: w.log.zeilen })
+  pruefe('zweiter Kandidat: nach dem Merge von A (main weiter) wird B im selben Lauf gemergt', r.gemergt.join(',') === '41,42' && w.log.aufrufe.join(',') === 'nachrechnen 41,status 41,anker 41,merge 41,label 41 nacht-merger,nachrechnen 42,status 42,anker 42,merge 42,label 42 nacht-merger', { r, a: w.log.aufrufe, z: w.log.zeilen })
   pruefe('zweiter Kandidat: nachrechnen liest nur PR und Ersatz-Liste, schreibt nie', ghAufrufe.every((s) => s.startsWith('pr view') || s.startsWith('pr list')) && ghAufrufe.length === 4, ghAufrufe)
 }
 
@@ -615,11 +615,25 @@ pruefe('argumente: ungültig', argumente(['--hoechstens', '0']) === null && argu
   const stufen = () => [pr({ nummer: 41, stufe: 2 }), pr({ nummer: 42, stufe: 1 }), pr({ nummer: 43, stufe: 2 })]
   const w = welt(stufen())
   lauf(w, { hoechstens: 3 })
-  pruefe('Nachprüfung: Label nur an Stufe 2, je nach dem Merge', w.log.aufrufe.filter((a) => /^(merge|label)/.test(a)).join(',') === 'merge 41,label 41 nachpruefung-offen,merge 42,merge 43,label 43 nachpruefung-offen')
+  pruefe('Nachprüfung: Label nur an Stufe 2, je nach dem Merge', w.log.aufrufe.filter((a) => /^(merge|label)/.test(a)).join(',') === 'merge 41,label 41 nacht-merger,label 41 nachpruefung-offen,merge 42,label 42 nacht-merger,merge 43,label 43 nacht-merger,label 43 nachpruefung-offen')
   pruefe('Nachprüfung: Protokollzeile je Label', w.log.zeilen.filter((z) => z.startsWith('NACHPRÜFUNG OFFEN #')).join('|') === 'NACHPRÜFUNG OFFEN #41: Label nachpruefung-offen gesetzt|NACHPRÜFUNG OFFEN #43: Label nachpruefung-offen gesetzt')
   const t = welt(stufen())
   lauf(t, { trocken: true })
   pruefe('Nachprüfung: Trockenlauf setzt kein Label', !t.log.aufrufe.some((a) => a.startsWith('label')))
+  // Label nacht-merger (05.12.2026): genau nach GEMERGT, nie bei ÜBERSPRUNGEN, Fehler = Warnzeile ohne roten Lauf
+  const ml = (log) => log.aufrufe.filter((a) => a.endsWith(' nacht-merger')).join(',')
+  pruefe('Merger-Label: an jedem gemergten PR (Stufe 1 und 2), nach dem Merge', ml(w.log) === 'label 41 nacht-merger,label 42 nacht-merger,label 43 nacht-merger')
+  const ue = welt([pr({ nummer: 61 }), pr({ nummer: 62 })], { mergeFehler: 61 })
+  lauf(ue, { hoechstens: 3 })
+  pruefe('Merger-Label: nicht nach MERGE FEHLGESCHLAGEN', ml(ue.log) === '' && ue.log.zeilen.some((z) => z.startsWith('MERGE FEHLGESCHLAGEN #61')))
+  const rg = welt(vier())
+  lauf(rg, { hoechstens: 1 })
+  pruefe('Merger-Label: nicht an ÜBERSPRUNGENEN (Riegel), nur an #11', ml(rg.log) === 'label 11 nacht-merger' && rg.log.zeilen.filter((z) => z.startsWith('ÜBERSPRUNGEN')).length === 3)
+  pruefe('Merger-Label: Trockenlauf setzt es nie', ml(t.log) === '')
+  const mf = welt([pr({ nummer: 71 }), pr({ nummer: 72 })], { labelFehler: true })
+  const mr = lauf(mf, { hoechstens: 3 })
+  pruefe('Merger-Label: Fehler stoppt nichts, Warnzeile mit Grund, Exit 0', mr.gemergt.join(',') === '71,72' && exitCode(mr) === 0 && mf.log.zeilen.some((z) => z === 'MERGER-LABEL FEHLGESCHLAGEN #71: HTTP 403: Resource not accessible'))
+  pruefe('Merger-Label: Warnzeile steht nach GEMERGT', mf.log.zeilen.findIndex((z) => z.startsWith('GEMERGT #71')) < mf.log.zeilen.findIndex((z) => z.startsWith('MERGER-LABEL FEHLGESCHLAGEN #71')))
   const f = welt([pr({ nummer: 51, stufe: 2 }), pr({ nummer: 52, stufe: 1 })], { labelFehler: true })
   const r = lauf(f, { hoechstens: 3 })
   pruefe('Nachprüfung: Label-Fehler stoppt nichts, Zeile nennt Grund, Exit bleibt 0', r.gemergt.join(',') === '51,52' && exitCode(r) === 0 && f.log.zeilen.some((z) => z === 'NACHPRÜFUNG-LABEL FEHLGESCHLAGEN #51: HTTP 403: Resource not accessible'))

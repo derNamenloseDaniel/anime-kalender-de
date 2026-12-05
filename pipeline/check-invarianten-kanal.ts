@@ -86,9 +86,10 @@ export const KANAL_FAELLE: [number, string][] = [
   [21851, 'B0CJPZFQ9H'],
 ]
 
+/** Ein Prime-Weg trägt die Amazon-Seite in `url` oder, nach der gti-Umstellung (17.09.2026), in `seite` (`StreamLink.seite`). */
 export function kanalWegeVorhanden(titles: Map<number, Title>, faelle: [number, string][] = KANAL_FAELLE): string[] {
   return faelle
-    .filter(([id, asin]) => !titles.get(id)?.streams?.some((s) => s.platform === 'primevideo' && s.url.includes(asin)))
+    .filter(([id, asin]) => !titles.get(id)?.streams?.some((s) => s.platform === 'primevideo' && (s.url.includes(asin) || s.seite?.includes(asin))))
     .map(([id, asin]) => `Titel ${id}: der Prime-Weg ${asin} (Kanal) fehlt im Bestand`)
 }
 
@@ -101,6 +102,27 @@ export function kanalWegProben(pruefe: Pruefe): void {
   const echt = [{ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0AAAAAAAA' }] as StreamLink[]
   pruefe('Amazon-Suche: ein echter Prime-Weg bleibt', ersetztSucheUndMeldetWeg(echt, strongWorld) && echt[0]!.url.endsWith('B0AAAAAAAA'))
   pruefe('Amazon-Suche: ohne Prime-Weg legt der Aufruf nichts an', !ersetztSucheUndMeldetWeg([{ platform: 'adn', url: 'x' }] as StreamLink[], strongWorld))
+  kanalWegeVorhandenProben(pruefe)
+}
+
+/** Kanal-Fehler vom 05.12.2026 (4155, 100010): Nach der gti-Umstellung trägt `seite` die ASIN; der Weg ist da und darf nicht als fehlend gelten. */
+function kanalWegeVorhandenProben(pruefe: Pruefe): void {
+  const gti = (n: string) => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.${n}`
+  const prime = (url: string, seite?: string) => ({ platform: 'primevideo', url, ...(seite ? { seite } : {}) }) as StreamLink
+  const titel = (id: number, ...streams: StreamLink[]) => [id, { id, streams } as unknown as Title] as const
+  const faelle: [number, string][] = [[1, 'B0AAAAAAAA'], [2, 'B0BBBBBBBB'], [3, 'B0CCCCCCCC'], [4, 'B0DDDDDDDD'], [5, 'B0EEEEEEEE'], [6, 'B0FFFFFFFF'], [7, 'B0GGGGGGGG']]
+  const bestand = new Map([
+    titel(1, prime('https://www.amazon.de/dp/B0AAAAAAAA')),
+    titel(2, prime('https://www.amazon.de/gp/video/detail/B0BBBBBBBB')),
+    titel(3, prime(gti('aaa'), 'https://www.amazon.de/gp/video/detail/B0CCCCCCCC')),
+    titel(4, { platform: 'adn', url: 'https://animationdigitalnetwork.com/de/video/948' } as StreamLink, prime(gti('bbb'), 'https://www.amazon.de/dp/B0DDDDDDDD')),
+    titel(5, prime(gti('ccc'), 'https://www.amazon.de/dp/B0XXXXXXXX')),
+    titel(6, { platform: 'netflix', url: 'https://www.netflix.com/title/B0FFFFFFFF' } as StreamLink),
+  ])
+  const fehlt = kanalWegeVorhanden(bestand, faelle).map((m) => Number(m.match(/^Titel (\d+):/)![1]))
+  pruefe('Kanal-Weg: Adresse in url (zwei Titel) gilt als vorhanden', !fehlt.includes(1) && !fehlt.includes(2), fehlt)
+  pruefe('Kanal-Weg: Adresse in seite hinter gti-url (zwei Titel) gilt als vorhanden', !fehlt.includes(3) && !fehlt.includes(4), fehlt)
+  pruefe('Kanal-Weg: anderer Prime-Weg, fremde Plattform und fehlender Titel werden gemeldet', fehlt.join() === '5,6,7', fehlt)
 }
 
 /** Ragna Crimson (12.11.2026): Das Nein zu einer genannten Seite entfernt eine Amazon-Suchadresse nicht; ein Ja oder ein Nein ohne Adresse gilt weiter. */

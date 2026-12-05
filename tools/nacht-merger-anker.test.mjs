@@ -3,7 +3,7 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { VERGLEICH_GRENZE, ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)
@@ -31,6 +31,7 @@ const kennung = (pfad) => `blob-${pfad.split('/').pop()}`
 function ghAttrappe(o = {}) {
   const aufrufe = []
   const M = o.sha ?? TESTMERGE
+  const K = o.kopf ?? KOPF
   const R = o.ref ?? M // Stand, von dem Verzeichnis und Dateien kommen (bei der Überlagerung die Basis)
   const gh = (args) => {
     const s = args.join(' ')
@@ -45,8 +46,8 @@ function ghAttrappe(o = {}) {
     }
     const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
     if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
-    if (s === `api repos/o/r/compare/${KOPF}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [] })
-    const vomKopf = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${KOPF} `).exec(s)
+    if (s === `api repos/o/r/compare/${K}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [] })
+    const vomKopf = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${K} `).exec(s)
     if (vomKopf) {
       const t = (o.dateienKopf ?? {})[vomKopf[1]]
       if (t === undefined) throw new Error(`HTTP 404: Not Found (${vomKopf[1]})`)
@@ -111,7 +112,7 @@ const TOT_ZWEI = { 'a.ts': 'eins drei\n' } // Kopf des PR: a.ts ohne „zwei“ 
   pruefe('Gemeinsame Dateien ohne Bezug zu Listen (docs/eins.md, docs/zwei.md): kein „unklar“, die zwei toten Anker kommen', r.unklar === null && r.fehler.length === 2, JSON.stringify(r))
 }
 {
-  const viele = Array.from({ length: VERGLEICH_GRENZE }, (_, i) => ({ filename: `f${i}.md` }))
+  const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))
   const { gh } = ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI })
   const r = ankerRotAmTestMerge(gh, 'o/r', pr)
   const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
@@ -163,6 +164,17 @@ const TOT_ZWEI = { 'a.ts': 'eins drei\n' } // Kopf des PR: a.ts ohne „zwei“ 
   const { gh } = ghAttrappe({ listen: nur })
   const r = ankerRotAmTestMerge(gh, 'o/r', { nummer: 7, pfade: ['tools/mutationen/y.json'] })
   pruefe('Liste im Diff des PR: wird geprüft, auch ohne dass ihre Zieldatei im Diff steht', r.fehler.length === 1 && r.fehler[0].includes('y.json'), JSON.stringify(r))
+}
+
+{
+  // Zwei PR mit derselben Datei a.ts, aber verschiedenem Kopf, teilen den Speicher des Laufs: jeder sieht seinen eigenen Inhalt
+  const KOPF2 = '9'.repeat(40)
+  const speicher = new Map()
+  const eins = ghAttrappe({ ...BEWEGT, dateienKopf: TOT_ZWEI })
+  const zwei = ghAttrappe({ ...BEWEGT, kopf: KOPF2, dateienKopf: { 'a.ts': 'eins zwei verschwunden\n' } })
+  const a = ankerRotAmTestMerge(eins.gh, 'o/r', pr, speicher).fehler.length
+  const b = ankerRotAmTestMerge(zwei.gh, 'o/r', { ...pr, kopf: KOPF2 }, speicher).fehler.length
+  pruefe('Überlagerung: Speicher gilt je PR-Kopf (PR 1 zwei tote Anker, PR 2 mit anderem Kopf keiner)', a === 2 && b === 0, `${a} ${b}`)
 }
 
 // --- echteWelt: nachziehen und ankerRot ---------------------------------------------------------------------------------

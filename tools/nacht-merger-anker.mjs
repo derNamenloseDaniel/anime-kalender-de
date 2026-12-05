@@ -58,8 +58,7 @@ function lieser(gh, repo, { basis, kopf, pfade }, speicher) {
     speicher.set(schluessel, text)
     return text
   }
-  const neu = pfade.filter((p) => istMutationsliste(p) && !blob.has(p))
-  return { lies, listen: () => [...blob.keys(), ...neu] }
+  return { lies, listen: () => [...blob.keys()] }
 }
 
 /** Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung); `null`, wenn der Vergleich abgeschnitten sein kann. */

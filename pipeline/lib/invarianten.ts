@@ -150,6 +150,11 @@ export function discTerminIstDisc(releases: Release[], events: ReleaseEvent[]): 
   ]
 }
 
+/** Projektregel „Kein Termin ohne `sources`“ am fertigen Datensatz: Fehlt `sources` oder ist die Liste leer, wird der Slug gemeldet. */
+export function terminOhneQuelle(releases: Release[]): string[] {
+  return releases.filter((r) => !Array.isArray(r.sources) || r.sources.length === 0).map((r) => `"${r.slug}": Termin ohne Quelle (sources fehlt oder ist leer)`)
+}
+
 /** Alle Invarianten über Releases und Termine. */
 export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], titles: Map<number, Title>): Invarianten {
   const verweise = verweiseAufgeloest(releases, events, titles)
@@ -159,6 +164,7 @@ export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], t
       ...folgenDatumSteigt(releases, events), ...filmOhneMehrereFolgen(releases, titles), ...deutschNichtVorJapan(releases, titles),
       ...terminKennungenEindeutig(events), ...widerlegteOhneTermine(releases, events),
       ...sichtungAlsGesamtzahl(releases, events), ...discTerminIstDisc(releases, events),
+      ...terminOhneQuelle(releases),
     ],
     warnungen: verweise.warnungen,
   }

@@ -7,7 +7,7 @@ import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
   DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig,
-  terminKennungenEindeutig, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
+  terminKennungenEindeutig, terminOhneQuelle, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
 } from './lib/invarianten.ts'
 import { artDerMeldung } from './lib/meldungen.ts'
 import type { Vorschlag } from './lib/meldungen.ts'
@@ -72,6 +72,19 @@ console.log('\nInvarianten am Ergebnis:')
   pruefe('Zählwort ungleich Dateilänge wird gemeldet', z.length === 1 && z[0].includes('610') && z[0].includes('722'), z)
   pruefe('passende Zählworte gehen durch', zaehlworteStimmen({ titleCount: 1, belegtCount: 1, releaseCount: 2, eventCount: 3 }, { titles: 1, belegt: 1, releases: 2, events: 3 }).length === 0)
   pruefe('ungesetztes „belegt“ wird gemeldet', zaehlworteStimmen({ titleCount: 3, belegtCount: 0, releaseCount: 2, eventCount: 3 }, { titles: 3, belegt: 2, releases: 2, events: 3 }).length === 1)
+}
+
+/* Projektregel: kein Termin ohne Quelle, am fertigen Datensatz. */
+console.log('\nKein Termin ohne sources:')
+{
+  const ohneFeld = release('ohne-feld') as unknown as Record<string, unknown>
+  delete ohneFeld.sources
+  const leer = { ...release('leer'), sources: [] } as Release
+  const m = terminOhneQuelle([release('belegt-a'), ohneFeld as unknown as Release, leer, release('belegt-b')])
+  pruefe('sources fehlt und sources leer werden mit Slug gemeldet, belegte nicht', m.length === 2 && m[0].includes('"ohne-feld"') && m[1].includes('"leer"'), m)
+  pruefe('zwei belegte Releases bleiben still', terminOhneQuelle([release('belegt-a'), release('belegt-b')]).length === 0)
+  const g = pruefeInvarianten([release('belegt-a'), leer], [], titel)
+  pruefe('pruefeInvarianten bricht den Bau bei leerem sources ab (fehler, keine Warnung)', g.fehler.some((e) => e.includes('"leer"') && e.includes('ohne Quelle')) && g.warnungen.length === 0, g)
 }
 
 /* Die harten Regeln des Daten-Detektivs (DD-01, DD-13, DD-14, DD-21, DD-23 an Releases und Terminen; DD-06, DD-15 an den Dateien). */

@@ -108,14 +108,27 @@
     return briefkasten || Object.keys(ergebnis).length ? ergebnis : null
   }
 
+  /**
+   * Der Suchbegriff der Such-URL (`k=`): Ersatztitel für Wahlen, deren Suche der Bau schon abgeräumt hat
+   * und die noch keinen Merker haben (Wahlen vor v4.32; Daniel 05.12.2026 sah nur „Prime-Treffer“).
+   */
+  const titelAusSuche = (suchUrl) => {
+    try {
+      return text(new URL(suchUrl).searchParams.get('k')).trim()
+    } catch {
+      return ''
+    }
+  }
+
   /** Die Zeilen der Prüfliste: je gewählte Karte eine, mit dem Stand der Seite (`gemeldet(kennung)`). */
   globalThis.akPrimeAuswahlZeilen = (erwartungen, kopf, gemeldet) => {
     const zeilen = []
     for (const [suchUrl, kennungen] of Object.entries(erwartungen ?? {})) {
       if (!Array.isArray(kennungen)) continue
       const k = kopf(suchUrl) ?? {}
+      const titel = text(k.titel) || titelAusSuche(suchUrl) || 'Titel unbekannt'
       for (const kennung of kennungen.map(text)) {
-        zeilen.push({ kennung, suchUrl, titel: text(k.titel) || 'Prime-Treffer', folgen: k.folgen ?? null, gemeldet: Boolean(gemeldet(kennung)) })
+        zeilen.push({ kennung, suchUrl, titel, folgen: k.folgen ?? null, gemeldet: Boolean(gemeldet(kennung)) })
       }
     }
     return zeilen

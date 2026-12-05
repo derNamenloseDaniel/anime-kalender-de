@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url'
 import { bekannteFolgen } from './pruefstand-bekannt.mjs'
 import { ladeZusatz, zaehleZusatzZiele } from './netflix-zweite-kennung.mjs'
 import { unterscheideGleicheTitel } from './pruefstand-titel.mjs'
+import { suchadressenFuerPille } from './pruefstand-suchadressen.mjs'
 import { ladeBestand, ladeCartoons, sortiereListe } from './pruef-bestand.mjs'
 
 // AK_ROOT: Kulissentest (pipeline/check-netflix-zweite-kennung.ts) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
@@ -349,11 +350,20 @@ function nachtrag(name, plattform, ziele, { alsTitel = false, hinweis = null } =
   schreibt — dieselbe Quelle, damit Anzeige und Prüfliste nicht auseinanderlaufen.
 */
 let suchOffen = []
+let suchUngeklaert = 0
 try {
-  suchOffen = JSON.parse(readFileSync(resolve(wurzel, 'data/suchadressen-offen.json'), 'utf8')).map((e) => ({
-    url: e.url,
-    titel: e.titel ?? null,
-  }))
+  const abgelegt = JSON.parse(readFileSync(resolve(wurzel, 'data/suchadressen-offen.json'), 'utf8'))
+  /* Nur, was die Erweiterung auch vorlegt (05.12.2026): geprüfte Titel bleiben in der Datei, zählen hier nicht als Arbeit. */
+  let vorgelegt = null // fehlt oder zerbricht die Liste, bleibt die Datei ungefiltert (kein stilles Verwerfen)
+  try {
+    const text = readFileSync(resolve(wurzel, 'extension/offene-amazon-suche.js'), 'utf8')
+    vorgelegt = Object.keys(JSON.parse(text.replace(/^globalThis.AK_PRIME_SUCHE = /, '')))
+  } catch {
+    console.log('Erweiterungsliste offene-amazon-suche.js nicht lesbar — Suchadressen ungefiltert')
+  }
+  const f = suchadressenFuerPille(abgelegt, vorgelegt)
+  suchOffen = f.ziele
+  suchUngeklaert = f.ungeklaert
 } catch {
   /* Gibt es die Datei nicht, gibt es die Pille nicht — kein Grund abzubrechen. */
 }
@@ -361,8 +371,9 @@ try {
 stand.push(
   ...nachtrag('Suchadressen', 'suchadressen', suchOffen, {
     hinweis: 'Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen',
-  }),
+  }).map((a) => (suchUngeklaert ? { ...a, ungeklaert: suchUngeklaert } : a)),
 )
+if (suchUngeklaert) console.log(`${suchUngeklaert} Prime-Suchadressen geprüft, ohne Urteil (Datenlücke, nicht Erweiterungsarbeit)`)
 
 /** `erzeugtAm` nur erneuern, wenn sich die Anbieter ändern — sonst ändert jeder Lauf die Datei. */
 function schreibePruefstand(anbieter) {

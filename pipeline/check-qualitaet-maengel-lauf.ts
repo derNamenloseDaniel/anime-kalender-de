@@ -70,5 +70,28 @@ const e = lauf(auto, [{ gemessenAm: '2000-01-01', titel: 0, maengel: { fsk: 2 } 
 const zeilen = e.ausgabe.split('\n')
 pruefe('STILLSTAND: auto-Art ohne Abbau, Kurz- und Artenzeile in der Ausgabe', zeilen.includes('MAENGEL_STILLSTAND seit 2000-01-01: 1 auto-Arten ohne Abbau (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN)') && zeilen.includes('MAENGEL_STILLSTAND_ARTEN ohne Abbau: fsk 2→2 (auto:justwatch)'), e.ausgabe)
 
+/* Alterswache (Auflage zu PR 6080): offene Hand-Zeilen über 14 Tage kommen als eine ⚠-Logzeile je Art, ohne `MAENGEL_`-Marke (die Lauf-Meldung bleibt unberührt). */
+const handZeile = (t: number, art: string, seit: string, wer = `hand:${art}`) => ({ ...zeile(t, art), wer, seit })
+const handZaehler = (offen: number, wer: string) => ({ ...zaehler(offen), wer })
+const altReg: Register = {
+  stand: '2026-12-05',
+  zaehler: { folgenzahl: handZaehler(2, 'hand:folgenzahl'), studio: handZaehler(2, 'hand:studio'), fsk: handZaehler(1, 'auto:justwatch') },
+  zeilen: [
+    handZeile(31, 'folgenzahl', '2026-11-16'), handZeile(30, 'folgenzahl', '2026-11-20'),
+    handZeile(41, 'studio', '2026-11-10'), handZeile(42, 'studio', '2026-12-04'),
+    handZeile(51, 'fsk', '2026-11-01', 'auto:justwatch'),
+  ],
+}
+const f = lauf(altReg)
+const fZeilen = f.ausgabe.split('\n').filter((z) => z.includes('Mängel alt:'))
+pruefe('ALT: je Hand-Art eine Logzeile (zwei Arten, junge und auto-Zeilen zählen nicht)', fZeilen.length === 2, fZeilen)
+pruefe('ALT: Zeile folgenzahl mit Zahl, ältestem seit und sortierten IDs', fZeilen.includes('⚠ WARNUNG Mängel alt: folgenzahl (hand:folgenzahl) 2 offen seit mehr als 14 Tagen, älteste seit 2026-11-16, Titel 30, 31'), fZeilen)
+pruefe('ALT: Zeile studio zählt nur die alte Zeile', fZeilen.includes('⚠ WARNUNG Mängel alt: studio (hand:studio) 1 offen seit mehr als 14 Tagen, älteste seit 2026-11-10, Titel 41'), fZeilen)
+pruefe('ALT: keine MAENGEL_-Marke, damit die Lauf-Meldung stumm bleibt', !f.ausgabe.includes('MAENGEL_'), f.ausgabe)
+
+const jung = lauf({ ...altReg, zeilen: [handZeile(31, 'folgenzahl', '2026-11-21'), handZeile(32, 'folgenzahl', '2026-11-30'), handZeile(51, 'fsk', '2026-11-01', 'auto:justwatch')] })
+pruefe('ALT: nur junge Hand-Zeilen und alte auto-Zeilen: keine Logzeile', !jung.ausgabe.includes('Mängel alt'), jung.ausgabe)
+pruefe('ALT: ohne Register keine Logzeile', !d.ausgabe.includes('Mängel alt'), d.ausgabe)
+
 if (verletzt) process.exit(1)
-console.log('check-qualitaet-maengel-lauf: 7 Fälle grün')
+console.log('check-qualitaet-maengel-lauf: 13 Fälle grün')

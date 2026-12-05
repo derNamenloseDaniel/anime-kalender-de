@@ -1,0 +1,77 @@
+name: Wochenmessung — Freigabe in Runde 1
+
+# Misst montags früh die Vorwoche (ISO-KW, Europe/Berlin): gemergte PRs mit Prüfer-Urteil, Anteil mit Freigabe in Runde 1 und Anteil ohne Mangel
+# (tools/wochen-pruefer-messen.mjs, Zählweise tools/tageskennzahlen-pruefung.mjs) und reicht tools/kennzahlen/wochen-pruefer.json als Pull Request auf `zug` ein.
+# Die Hauptsitzung überträgt die Zahl lokal in den Zielplan (tools/ziele-kennzahl-nachfuehren.mjs); der Plan liegt nicht im Repo.
+#
+# Abrufe: rund 30 je Vorwoche (Suche der gemergten PRs in drei Fenstern, Prüfer-Kommentare seit einer Woche vor Wochenbeginn, je 100 je Seite). Das Skript nennt
+# die Zahl am Ende des Protokolls. Kein Sammler: der Lauf schreibt nur diese eine Datei, also kein Eintrag in tools/quellen-liste.sh.
+#
+# Rechte minimal und ohne App-Token: `contents: write` für den Zweig-Push (der Zweig `kennzahlen/…` enthält keine Workflow-Dateien), `pull-requests: write` für den PR,
+# `issues: read` für die Kommentarliste. Ein PR mit dem Workflow-Token startet keine Kette; auf `zug` prüft die Fahrt (zug-fahrt.yml) alles gemeinsam. Der Lauf mergt nie.
+# Zeitplan: GitHubs Cron kommt gemessen Stunden zu spät (datenlaeufe-entwerfen); für eine Wochenzahl ohne Frist ist das gleichgültig, und ein späterer Lauf
+# oder ein Neustart ändert nichts (gleiche Woche, gleiche Daten = gleiche Datei; kein Änderungsstand = kein PR).
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      woche:
+        description: 'Woche als 2026-W49; leer = Vorwoche'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+concurrency:
+  group: wochen-pruefer
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    name: Messen und einreichen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: zug
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Woche messen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WOCHE: ${{ inputs.woche }}
+        run: |
+          if [ -n "$WOCHE" ]; then
+            node tools/wochen-pruefer-messen.mjs "--woche=$WOCHE"
+          else
+            node tools/wochen-pruefer-messen.mjs
+          fi
+
+      - name: Als Pull Request auf zug einreichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUF: ${{ github.run_id }}
+          LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --porcelain -- tools/kennzahlen/wochen-pruefer.json)" ]; then
+            echo "Keine Änderung an tools/kennzahlen/wochen-pruefer.json — kein Pull Request."
+            exit 0
+          fi
+          zweig="kennzahlen/wochen-pruefer-$LAUF"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$zweig"
+          git add tools/kennzahlen/wochen-pruefer.json
+          git commit -m "chore(kennzahlen): Wochenmessung Freigabe in Runde 1"
+          git push -u origin "$zweig"
+          gh pr create --base zug --head "$zweig" --title "chore(kennzahlen): Wochenmessung Freigabe in Runde 1" \
+            --body "Neue Zeile in tools/kennzahlen/wochen-pruefer.json. Messung: $LAUF_ADRESSE (Zahl der Abrufe am Ende des Schritts „Woche messen“)."

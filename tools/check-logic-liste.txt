@@ -955,7 +955,6 @@ tools/adn-news-bilanz.test.ts
 tools/anime2you-luecken.test.ts
 tools/apt-fremdquelle.mjs
 tools/ausbleiben-cpu-messen.test.ts
-tools/ausbleiben-faelle.test.mjs
 tools/buehne-entwurf-render.test.ts
 tools/buehne-fall-optionen.test.ts
 tools/buehne-optionen-ort.test.tsx

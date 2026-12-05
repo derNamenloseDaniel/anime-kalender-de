@@ -8,7 +8,7 @@
 import { createHash } from 'node:crypto'
 import { aussagenAusAnime2You } from './aussagen-anime2you.ts'
 import type { Ergebnis } from './aussagen-abgleich.ts'
-import type { Aussage } from './aussagen.ts'
+import { zaehle, type Aussage, type Verwerfungen } from './aussagen.ts'
 
 /** Die einzigen Dateien, die der Lauf schreibt. Alles andere verweigert `schreibeNurVorschlag`. */
 export const VORSCHLAG_DATEI = 'data/proposals/aussagen.json'
@@ -161,8 +161,16 @@ export function wachezeile(liste: Vorschlag[], heute: string, tage = 7): { neu: 
 export const ABGANG = /\b(?:verlassen|verlässt|entfernt|entfernen|abgänge?|verschwinden|verschwindet|läuft aus)\b/i
 
 /** Ein Artikel → Aussagen. Nur Artikel in der Form eines Sammelartikels (mindestens zwei Aussagen) zählen; Abgangsmeldungen nie. */
-export function aussagenAusArtikel(zeilenText: string, kopf: { url: string; veroeffentlicht: string; aktualisiert?: string; ueberschrift: string }): Aussage[] {
-  if (ABGANG.test(kopf.ueberschrift)) return []
-  const aussagen = aussagenAusAnime2You(zeilenText.split('\n').map((z) => z.trim()).filter(Boolean), kopf)
+export function aussagenAusArtikel(
+  zeilenText: string,
+  kopf: { url: string; veroeffentlicht: string; aktualisiert?: string; ueberschrift: string },
+  zaehler?: Verwerfungen,
+): Aussage[] {
+  if (ABGANG.test(kopf.ueberschrift)) {
+    zaehle(zaehler, 'artikel-abgang-uebersprungen')
+    return []
+  }
+  const aussagen = aussagenAusAnime2You(zeilenText.split('\n').map((z) => z.trim()).filter(Boolean), kopf, zaehler)
+  if (aussagen.length === 1) zaehle(zaehler, 'artikel-mit-einer-aussage-verworfen')
   return aussagen.length >= 2 ? aussagen : []
 }

@@ -10,11 +10,14 @@
  * Ein Kopf ohne Felder zählt nur, wenn er einen Tag oder eine Sprachangabe in Klammern trägt (die
  * Kurzliste); die reine Namensliste am Anfang des Artikels wiederholt nur, was unten ausführlich steht.
  */
-import { anbieterAus, datumAus, konfidenz, zeitAus, type Aussage, type Deutsch } from './aussagen.ts'
+import { anbieterAus, datumAus, konfidenz, zaehle, zeitenAus, type Aussage, type Deutsch, type Verwerfungen } from './aussagen.ts'
+import { aussagenAusTabellen, senderAusUeberschrift } from './aussagen-tabellen.ts'
 
 const KOPF =
   /^(?:(?:Ab\s+)?(?:(\d{1,2}\.\s*(?:[A-Za-zÄÖÜäöü]+|\d{1,2}\.)(?:\s*\d{4})?)|Ab sofort|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)):\s*)?»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
-const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Laufzeit):\s*(.+)$/
+const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Laufzeit|Sendezeit|Verfügbar ab|Verfügbar bis):\s*(.+)$/
+/** Eine Zeile, die wie ein Feld aussieht („Folgen: 12"), aber keins der gelesenen ist — gezählt statt still übergangen. */
+const FREMDES_FELD = /^[A-ZÄÖÜ][\wäöüß ]{1,24}:\s+\S/
 /** Abschnittsüberschrift, unter der Köpfe ohne Tag den Tag der Meldung meinen. */
 const SOFORT = /^Ab sofort\b.*:$/i
 /** Eine Abschnittsüberschrift („Neue Katalogtitel:", „Bald auf AKIBA PASS TV:") — „Handlung:" ist keine. */
@@ -33,7 +36,7 @@ interface Block {
   unterSofort: boolean
 }
 
-function bloecke(zeilen: string[]): Block[] {
+function bloecke(zeilen: string[], zaehler?: Verwerfungen): Block[] {
   const raus: Block[] = []
   let unterSofort = false
   for (let i = 0; i < zeilen.length; i++) {
@@ -52,6 +55,7 @@ function bloecke(zeilen: string[]): Block[] {
       if (f) { b.felder.push([f[1]!, f[2]!]); inHandlung = false; continue }
       if (/^Handlung:?$/i.test(zeilen[j]!)) { inHandlung = true; continue }
       if (inHandlung && !/^©/.test(zeilen[j]!)) b.handlung.push(zeilen[j]!)
+      else if (!inHandlung && FREMDES_FELD.test(zeilen[j]!)) zaehle(zaehler, 'block-feld-nicht-gelesen')
     }
     raus.push(b)
   }
@@ -72,13 +76,38 @@ function deutschAus(b: Block): { deutsch: Deutsch; grund: string } {
   return { deutsch: 'unklar', grund: 'keine Sprachangabe' }
 }
 
-function aussageAus(b: Block, artikel: { url: string; veroeffentlicht: string; anbieter?: string; kanal?: string }): Aussage {
+interface ArtikelInfo { url: string; veroeffentlicht: string; anbieter?: string; kanal?: string; sender?: string }
+
+const feld = (b: Block, name: string) => b.felder.find(([f]) => f === name)?.[1]
+
+/** Die Stream-Zeile: bekannte Anbieter als `PlatformId`, unbekannte („JustWatch TV") wörtlich in `anbieterText` — nichts fällt still weg. */
+function streamAus(b: Block, artikel: ArtikelInfo, z?: Verwerfungen): { plattformen: string[]; kanal?: string; anbieterText?: string } {
+  const gelesen: NonNullable<ReturnType<typeof anbieterAus>>[] = []
+  const fremd: string[] = []
+  for (const s of (feld(b, 'Stream') ?? '').split(/,\s*/).map((x) => x.trim()).filter(Boolean)) {
+    if (/noch nicht verfügbar/i.test(s)) { zaehle(z, 'stream-noch-nicht-verfuegbar'); continue }
+    const x = anbieterAus(s)
+    if (x) gelesen.push(x)
+    else { fremd.push(s); zaehle(z, 'stream-anbieter-ohne-plattform') }
+  }
+  const kanal = gelesen.find((x) => x.kanal)?.kanal ?? artikel.kanal
+  return {
+    plattformen: [...new Set([...gelesen.map((x) => x.platform), artikel.anbieter].filter((p): p is string => Boolean(p)))],
+    ...(kanal ? { kanal } : {}),
+    ...(fremd.length ? { anbieterText: fremd.join(', ') } : {}),
+  }
+}
+
+function aussageAus(b: Block, artikel: ArtikelInfo, z?: Verwerfungen): Aussage {
   const gruende: string[] = []
   const { deutsch, grund } = deutschAus(b)
   gruende.push(grund)
-  const start = b.felder.find(([f]) => f === 'Start')?.[1]
-  const tagText = start ?? b.tagImKopf
+  const start = feld(b, 'Start')
+  const sendezeit = feld(b, 'Sendezeit')
+  const verfuegbarAb = feld(b, 'Verfügbar ab')
+  const tagText = start ?? sendezeit ?? verfuegbarAb ?? b.tagImKopf
   let datum = tagText ? datumAus(tagText, artikel.veroeffentlicht) : undefined
+  if (tagText && !datum) zaehle(z, 'block-datum-nicht-lesbar')
   /* „Start: 26. September 2026 (OmU)": der Tag gehört der Untertitelfassung, nicht der Synchro. */
   const omu = Boolean(start && /\(OmU\)/i.test(start))
   let datumBedeutung: Aussage['datumBedeutung'] = datum ? (omu ? 'omu-start' : 'genannt') : undefined
@@ -86,25 +115,35 @@ function aussageAus(b: Block, artikel: { url: string; veroeffentlicht: string; a
     datum = artikel.veroeffentlicht.slice(0, 10)
     datumBedeutung = 'tag-der-meldung'
   }
-  const stream = (b.felder.find(([f]) => f === 'Stream')?.[1] ?? '')
-    .split(/,\s*/).map((s) => s.trim()).filter((s) => s && !/noch nicht verfügbar/i.test(s))
-  const gelesen = stream.map(anbieterAus)
-  const plattformen = [...new Set([...gelesen.map((x) => x?.platform), artikel.anbieter].filter((p): p is string => Boolean(p)))]
-  const kanal = gelesen.find((x) => x?.kanal)?.kanal ?? artikel.kanal
-  const simulcast = b.felder.find(([f]) => f === 'Simulcast')?.[1]
-  const episoden = b.felder.find(([f]) => f === 'Episoden')?.[1]
+  const bisText = feld(b, 'Verfügbar bis')
+  const bis = bisText ? datumAus(bisText, artikel.veroeffentlicht) : undefined
+  if (bisText && !bis) zaehle(z, 'verfuegbar-bis-nicht-lesbar')
+  const stream = streamAus(b, artikel, z)
+  const simulcast = feld(b, 'Simulcast')
+  const episoden = feld(b, 'Episoden')
   const komplett = episoden ? /(\d+)\s*\(komplett\)/.exec(episoden) : null
-  const art: Aussage['art'] = deutsch === 'angekuendigt' && !datum ? 'synchro-angekuendigt' : omu ? 'omu-start' : 'start'
+  const fernsehen = Boolean(sendezeit)
+  if (fernsehen && !artikel.sender) zaehle(z, 'sendezeit-ohne-sender')
+  const art: Aussage['art'] = fernsehen ? 'tv' : deutsch === 'angekuendigt' && !datum ? 'synchro-angekuendigt' : omu ? 'omu-start' : 'start'
   if (omu) gruende.push('Tag ist der OmU-Start')
   const a: Aussage = {
     quelle: { url: artikel.url, veroeffentlicht: artikel.veroeffentlicht, leser: 'anime2you-sammel' },
-    titel: b.titel, ...(b.zusatz ? { zusatz: b.zusatz } : {}), art, plattformen, ...(kanal ? { kanal } : {}),
-    ...(datum ? { datum, datumBedeutung } : {}), deutsch,
+    titel: b.titel,
+    ...(b.zusatz ? { zusatz: b.zusatz } : {}),
+    art,
+    plattformen: fernsehen ? ['tv', ...stream.plattformen.filter((p) => p !== 'tv')] : stream.plattformen,
+    ...(stream.kanal ? { kanal: stream.kanal } : {}),
+    ...(stream.anbieterText ? { anbieterText: stream.anbieterText } : {}),
+    ...(fernsehen && artikel.sender ? { sender: artikel.sender } : {}),
+    ...(datum ? { datum, datumBedeutung } : {}),
+    ...(bis ? { bis } : {}),
+    deutsch,
     ...(simulcast || /simulcast|wöchentlich/i.test(b.klammer ?? '') ? { woechentlich: true } : {}),
-    ...(simulcast && zeitAus(simulcast) ? { zeit: zeitAus(simulcast) } : {}),
+    ...zeitenAus(simulcast ?? sendezeit ?? verfuegbarAb ?? ''),
     ...(komplett ? { folgen: Number(komplett[1]) } : {}),
     ...(b.handlung.length ? { inhalt: b.handlung.join(' ') } : {}),
-    konfidenz: 0, gruende,
+    konfidenz: 0,
+    gruende,
     zitat: [b.kopf, ...b.felder.map(([f, v]) => `${f}: ${v}`)].join('\n'),
   }
   a.konfidenz = konfidenz(a, gruende)
@@ -113,7 +152,7 @@ function aussageAus(b: Block, artikel: { url: string; veroeffentlicht: string; a
 
 /** Anbieter aus der Überschrift („aniverse kündigt …", „Netflix: Alle …"). */
 export function anbieterDerUeberschrift(ueberschrift: string): { anbieter?: string; kanal?: string } {
-  for (const name of ['prime video', 'aniverse', 'netflix', 'crunchyroll', 'disney+', 'adn', 'joyn', 'rtl+', 'wow']) {
+  for (const name of ['prime video', 'aniverse', 'netflix', 'crunchyroll', 'disney+', 'adn', 'joyn', 'rtl+', 'wow', 'pluto tv']) {
     if (ueberschrift.toLowerCase().includes(name)) {
       const x = anbieterAus(name)!
       return { anbieter: x.platform, ...(x.kanal ? { kanal: x.kanal } : {}) }
@@ -129,12 +168,13 @@ export function anbieterDerUeberschrift(ueberschrift: string): { anbieter?: stri
 export function aussagenAusAnime2You(
   zeilen: string[],
   artikel: { url: string; veroeffentlicht: string; ueberschrift: string },
+  z?: Verwerfungen,
 ): Aussage[] {
-  const kopf = anbieterDerUeberschrift(artikel.ueberschrift)
+  const kopf = { ...anbieterDerUeberschrift(artikel.ueberschrift), sender: senderAusUeberschrift(artikel.ueberschrift) }
   const nachTitel = new Map<string, { aussage: Aussage; felder: number }>()
-  for (const b of bloecke(zeilen)) {
-    if (!b.felder.length && !b.tagImKopf && !b.klammer && !b.sofortImKopf) continue
-    const a = aussageAus(b, { url: artikel.url, veroeffentlicht: artikel.veroeffentlicht, ...kopf })
+  for (const b of bloecke(zeilen, z)) {
+    if (!b.felder.length && !b.tagImKopf && !b.klammer && !b.sofortImKopf) { zaehle(z, 'block-ohne-felder-und-tag'); continue }
+    const a = aussageAus(b, { url: artikel.url, veroeffentlicht: artikel.veroeffentlicht, ...kopf }, z)
     const schluessel = `${a.titel.toLowerCase()}|${(a.zusatz ?? '').toLowerCase()}`
     const alt = nachTitel.get(schluessel)
     if (!alt) { nachTitel.set(schluessel, { aussage: a, felder: b.felder.length }); continue }
@@ -151,5 +191,5 @@ export function aussagenAusAnime2You(
     reich.konfidenz = konfidenz(reich, reich.gruende)
     nachTitel.set(schluessel, { aussage: reich, felder: Math.max(b.felder.length, alt.felder) })
   }
-  return [...nachTitel.values()].map((x) => x.aussage)
+  return [...[...nachTitel.values()].map((x) => x.aussage), ...aussagenAusTabellen(zeilen, artikel, z)]
 }

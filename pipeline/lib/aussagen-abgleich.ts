@@ -62,6 +62,7 @@ export function katalogLaden(): { katalog: Katalog; titel: Map<number, AusgabeTi
  */
 export function bestandZu(a: Aussage, z: Zuordnung | undefined, titel: Map<number, AusgabeTitel>, releases: { slug: string; titleId: number; platform: string; schedule?: { firstEpisodeDate?: string } }[]): Bestand {
   if (!z) return { status: 'ohne-zuordnung' }
+  if (a.art === 'disc' || a.art === 'disc-verschoben' || a.art === 'tv') return { status: 'nicht-abgeglichen' }
   const t = titel.get(z.anilistId)
   const passend = releases.filter((r) => r.titleId === z.anilistId && a.plattformen.includes(r.platform))
   const gleich = passend.find((r) => !a.datum || r.schedule?.firstEpisodeDate === a.datum)

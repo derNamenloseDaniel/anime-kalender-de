@@ -127,6 +127,7 @@ const ANBIETER: Record<string, { platform: string; kanal?: string }> = {
   'rtl+': { platform: 'rtlplus' },
   wow: { platform: 'wow' },
   youtube: { platform: 'youtube' },
+  'pluto tv': { platform: 'plutotv' },
 }
 
 export function anbieterAus(name: string): { platform: string; kanal?: string } | undefined {
@@ -140,13 +141,26 @@ export function zeitAus(text: string): string | undefined {
 }
 
 /**
+ * Zeiten eines Textes: „16:00 Uhr (OmU) und 17:00 Uhr (Dub)" → Dub in `zeit`, OmU in `zeitOmu`; eine einzelne Zeit mit
+ * „(OmU)" gehört nur der Untertitelfassung, nie der deutschen. Ohne Fassungsvermerk gilt die erste Zeit wie bei `zeitAus`.
+ */
+export function zeitenAus(text: string): { zeit?: string; zeitOmu?: string } {
+  const norm = (m: RegExpExecArray) => `${m[1]!.padStart(2, '0')}:${m[2]}`
+  const omu = /\b(\d{1,2}):(\d{2})\s*Uhr\s*\((?:OmU|Sub)\)/i.exec(text)
+  const dub = /\b(\d{1,2}):(\d{2})\s*Uhr\s*\((?:Dub|Synchro)\w*\)/i.exec(text)
+  if (omu || dub) return { ...(dub ? { zeit: norm(dub) } : {}), ...(omu ? { zeitOmu: norm(omu) } : {}) }
+  const z = zeitAus(text)
+  return z ? { zeit: z } : {}
+}
+
+/**
  * Konfidenz = das schwächste Glied: Sprache, Tag, Anbieter. Jede Stufe steht hier mit Zahl, damit die
  * Schwelle im Bau (`docs/wissen/sammelartikel-poc.md`, Empfehlung) nachvollziehbar bleibt.
  */
 export function konfidenz(a: Pick<Aussage, 'deutsch' | 'datum' | 'datumBedeutung' | 'plattformen' | 'art'>, gruende: string[]): number {
   const sprache = a.deutsch === 'unklar' ? 0.5 : a.deutsch === 'angekuendigt' ? 0.9 : 0.95
   const tag =
-    a.art === 'synchro-angekuendigt' ? 1 : !a.datum ? 0.6 : a.datumBedeutung === 'tag-der-meldung' ? 0.8 : a.datum.length === 7 ? 0.7 : 0.95
+    a.art === 'synchro-angekuendigt' ? 1 : !a.datum ? 0.6 : a.datumBedeutung === 'tag-der-meldung' || a.datumBedeutung === 'abgeleitet-kw' ? 0.8 : a.datum.length === 7 ? 0.7 : 0.95
   const anbieter = a.plattformen.length ? 1 : 0.6
   if (a.deutsch === 'unklar') gruende.push('Sprache nicht genannt')
   if (a.art !== 'synchro-angekuendigt' && !a.datum) gruende.push('kein Tag genannt')

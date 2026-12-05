@@ -71,7 +71,7 @@ const TEXTDATEI = /\.(json|ics|xml|html|txt|md)$/
 const HAUPTORDNER = hauptordnerAus(git('rev-parse', '--git-common-dir'), WURZEL)
 const { positionen, katalog: KATALOG_CACHE } = liesOptionen(process.argv.slice(2), process.env, HAUPTORDNER)
 
-// Laufzeiten und Zeitstempel sind in jedem Lauf anders: `glatt` in bau-vergleich-glatt.mjs.
+// Laufzeiten und Zeitstempel (auch ICS-DTSTAMP) sind in jedem Lauf anders: `glatt` in bau-vergleich-glatt.mjs.
 
 function ersatzCache(ort, basisSha) {
   schreibeErsatzCache(ort, git, basisSha, KATALOG_CACHE)

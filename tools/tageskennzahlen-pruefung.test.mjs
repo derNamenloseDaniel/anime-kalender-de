@@ -99,6 +99,8 @@ console.log('tageskennzahlen-pruefung: alle Zusicherungen grün (Urteile, Runden
 
 // Verdrahtung in tageszeile: Bot-PRs zählen nicht, Felder ohne Quelle fehlen (nicht 0), Lehren kommen vom Tag.
 const { pruefungsfelder, tageszeile, erzeugeZeilen, holeUrteile, leseLehren, leseLehrenAusArgumenten } = await import('./tageskennzahlen.mjs')
+// Auslagerung: tools/urteile-holen.mjs ist die einzige Fassung von holeUrteile; tageskennzahlen.mjs reicht sie unverändert weiter.
+assert.equal(holeUrteile, (await import('./urteile-holen.mjs')).holeUrteile, 'holeUrteile kommt aus urteile-holen.mjs')
 const tagPrs = [
   { number: 3920, bot: false, headSha: 'h1', mergedAt: '2026-11-15T13:09:14Z' },
   { number: 3911, bot: false, headSha: 'h9', mergedAt: '2026-11-15T13:09:14Z' },

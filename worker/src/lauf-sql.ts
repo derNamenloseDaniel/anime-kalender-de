@@ -88,6 +88,7 @@ export const LAUF_ARTEN = [
   'Nacht-Merger',
   'Zug — Fahrt',
   'Sammler-PRs neu prüfen',
+  'Wochenmessung — Freigabe in Runde 1',
   'Cloud-Abgabe',
 ]
 

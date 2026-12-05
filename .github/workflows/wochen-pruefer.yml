@@ -1,0 +1,67 @@
+name: Wochenmessung — Freigabe in Runde 1
+
+# Misst montags früh die Vorwoche (ISO-KW, Europe/Berlin): gemergte PRs mit Prüfer-Urteil, Anteil mit Freigabe in Runde 1 und Anteil ohne Mangel
+# (tools/wochen-pruefer-messen.mjs, Zählweise tools/tageskennzahlen-pruefung.mjs) und reicht tools/kennzahlen/wochen-pruefer.json wie die Sammler ein
+# (Entscheidung Daniel, 05.12.2026, PR 6044: kein wöchentlicher Handgriff): `./.github/actions/einreichen` → tools/quellen-pr.sh legt einen PR auf `main` an und
+# mergt ihn mit dem App-Token selbst, wenn er sich konfliktfrei einfügt (Ruleset `main-pruefweg`); bei Konflikt übernimmt „Claude — Daten-PR zusammenführen“.
+# Die Datei steht dafür in tools/quellen-liste.sh. Die Hauptsitzung überträgt die Zahl lokal in den Zielplan (tools/ziele-kennzahl-nachfuehren.mjs).
+#
+# Abrufe: rund 60 je Vorwoche, gemessen am 05.12.2026: Suche 9 für eine Woche, Kommentare etwa 340 am Tag, 100 je Seite, seit einer Woche vor Wochenbeginn
+# (am Montag also 14 Tage, rund 48 Seiten). Das Skript nennt die Zahl am Ende des Protokolls. Gleiche Woche, gleiche Daten = gleiche Datei = kein PR.
+#
+# Rechte des Jobs nur lesend (Suche und Kommentare mit dem Workflow-Token); schreiben darf allein die Einreichen-Aktion mit dem App-Token.
+# Zeitplan: GitHubs Cron kommt gemessen Stunden zu spät (datenlaeufe-entwerfen); für eine Wochenzahl ohne Frist ist das gleichgültig.
+# Der Probebau (`bauprobe`) bleibt aus: die Datei fließt in keinen Datensatz.
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      woche:
+        description: 'Woche als 2026-W49; leer = Vorwoche'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: wochen-pruefer
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    name: Messen und einreichen
+    runs-on: ubuntu-latest
+    # Messung ≤ 5 min, dann Datenprüfung (check:logic, bis 10 min) und Einreichen; Reserve nach `REST_SEKUNDEN` in tools/sammler-pruefschritt-waechter.mjs.
+    timeout-minutes: 30
+    steps:
+      # Ohne `ref` holte checkout den Commit des Auslösers; gemessen und eingereicht wird auf dem Stand von main.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Einrichten
+        uses: ./.github/actions/einrichten
+
+      - name: Woche messen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WOCHE: ${{ inputs.woche }}
+        run: |
+          if [ -n "$WOCHE" ]; then
+            node tools/wochen-pruefer-messen.mjs "--woche=$WOCHE"
+          else
+            node tools/wochen-pruefer-messen.mjs
+          fi
+
+      - name: Quellen als Pull Request einreichen
+        uses: ./.github/actions/einreichen
+        with:
+          nachricht: 'chore(kennzahlen): Wochenmessung Runde 1'
+          fund: wochen-pruefer
+          app-id: ${{ secrets.DATEN_APP_ID }}
+          app-key: ${{ secrets.DATEN_APP_KEY }}

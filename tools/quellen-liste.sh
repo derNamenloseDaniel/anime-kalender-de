@@ -438,4 +438,6 @@ QUELLEN=(
   daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md
   daniel-zum-abarbeiten/listen/23-nur-originalton.md
   daniel-zum-abarbeiten/00-START-HIER.md
+  # Wochenmessung „Freigabe in Runde 1“ (wochen-pruefer.yml, einziger Schreiber, montags)
+  tools/kennzahlen/wochen-pruefer.json
 )

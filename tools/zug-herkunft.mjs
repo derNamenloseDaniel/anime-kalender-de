@@ -1,7 +1,8 @@
 /**
  * Herkunft der Zug-Commits (Prüfer A3, PR 5628, 01.12.2026): `zug` und `zug-fahrt` haben kein Ruleset, also prüft die Fahrt vor dem
  * Schieben jeden Commit der ersten Elternlinie zwischen origin/main und dem Fahrt-Kopf. Angenommen wird nur:
- *   pr      Commit, den GitHub als Merge eines PR mit Basis `zug` führt (merge_commit_sha), Kette grün, jüngstes Prüfer-Urteil auf dem Kopf ok
+ *   pr      Commit, den GitHub als Merge eines PR mit Basis `zug` führt (merge_commit_sha), Kette grün, jüngstes Prüfer-Urteil auf dem Kopf ok;
+ *           vor dem Revert geprüft, denn ein gesquashter PR trägt die Revert-Zeilen innerer Commits in seinem Text
  *   main    Merge von main (zweiter Elternteil in origin/main) mit genau dem Baum, den `git merge-tree` dafür baut (Nachzug, Fahrt-Merge, Marke)
  *   revert  Revert eines schon angenommenen Commits dieser Linie mit genau dem Baum, den `git revert` baut (Rücknahme nach roter Fahrt)
  * Alles andere ist fremd (Halt). Ein Abruffehler ist keine Auskunft: unlesbar, keine Fahrt, kein Halt.
@@ -61,6 +62,18 @@ function alsZugPr(gh, c) {
   return gruende.length === 0 ? { art: 'pr', nr: pr.number } : { grund: `PR #${pr.number}: ${gruende.join(', ')}` }
 }
 
+/**
+ * Herkunft eines Commits: Merge von main, sonst gemergter Unter-PR (auch wenn sein Text die Revert-Zeile eines inneren Commits trägt,
+ * PR 5989 / 7be8501a7), sonst Revert eines angenommenen Commits, sonst der Grund aus dem PR-Weg. Ein unlesbares gh wirft (unlesbar).
+ */
+function herkunftVon({ git, gh }, c, angenommen) {
+  const main = alsMainMerge(git, c)
+  if (main) return main
+  const pr = alsZugPr(gh, c)
+  if (pr.art === 'pr') return pr
+  return (REVERT.test(c.text) ? alsRevert(git, c, angenommen) : null) ?? pr
+}
+
 /** Commits der ersten Elternlinie, ältester zuerst: { sha, eltern, baum, text }. */
 function linie(git, kopf) {
   const shas = git(['rev-list', '--first-parent', '--reverse', `origin/main..${kopf}`]).split('\n').filter(Boolean)
@@ -81,7 +94,7 @@ export function zugHerkunft({ git, gh }, kopf) {
   try {
     const commits = linie(git, kopf)
     for (const c of commits) {
-      const r = alsMainMerge(git, c) ?? alsRevert(git, c, angenommen) ?? alsZugPr(gh, c)
+      const r = herkunftVon({ git, gh }, c, angenommen)
       if (!r.art) return { art: 'fremd', sha: c.sha, grund: `fremder Commit ${kurz(c.sha)} im Zug: ${r.grund}` }
       angenommen.add(c.sha)
       je[r.art]++

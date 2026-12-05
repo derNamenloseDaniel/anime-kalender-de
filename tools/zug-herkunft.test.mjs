@@ -152,7 +152,7 @@ console.log('Reverts')
   const pulls = { [a]: gemergt(a, 101), [b]: gemergt(b, 102) }
   const f = fakeGh({ pulls })
   const r = zugHerkunft({ git: w.git, gh: f.gh }, w.kopf())
-  pruefe('Revert von #101 (angenommen) → ok, ohne Abruf für den Revert', r.art === 'ok' && r.je.revert === 1 && r.je.pr === 2 && !f.aufrufe.some((x) => x.includes(w.kopf())), { r, a: f.aufrufe })
+  pruefe('Revert von #101 (angenommen) → ok als revert; der Revert wird erst als PR gefragt (kein PR), dann angenommen', r.art === 'ok' && r.je.revert === 1 && r.je.pr === 2 && f.aufrufe.some((x) => x.includes(`commits/${w.kopf()}/pulls`)) && !f.aufrufe.some((x) => x.startsWith('pr view') && x.includes(w.kopf())), { r, a: f.aufrufe })
   w.git(['checkout', '-q', 'HEAD~1'])
   w.schreibe('x.txt', 'anders\n', `Revert "feat: Unter-PR (#101)"\n\nThis reverts commit ${a}.`)
   const falsch = pruefeWelt(w, { pulls })
@@ -162,6 +162,36 @@ console.log('Reverts')
   w.schreibe('z.txt', 'z\n', `Revert "Anfang"\n\nThis reverts commit ${start}.`)
   const fremdZiel = pruefeWelt(w, { pulls })
   pruefe('Revert eines Commits, der nicht aus dem Zug stammt (main) → fremd', fremdZiel.art === 'fremd' && new RegExp(`Revert von ${start.slice(0, 9)}, das nicht aus dem Zug stammt`).test(fremdZiel.grund), fremdZiel)
+}
+
+console.log('Revert-Zeile im Text eines gemergten PR (Squash-Form von PR 5989, 7be8501a7)')
+{
+  const w = welt()
+  const start = w.git(['rev-parse', 'origin/main']).trim()
+  const text = `fix: Unter-PR (#103)\n\n* fix: erster Commit\n\nRevert "Anfang"\n\nThis reverts commit ${start}.`
+  const s = w.schreibe('s.txt', 's\n', text)
+  const pulls = { [s]: gemergt(s, 103) }
+  const gut = pruefeWelt(w, { pulls })
+  pruefe('Squash mit Revert-Zeile, gemergter zug-PR, grün, Prüfer ok → pr (nicht als Revert fremd)', JSON.stringify(gut) === JSON.stringify({ art: 'ok', zahl: 1, je: { pr: 1, main: 0, revert: 0 } }), gut)
+  const ohne = pruefeWelt(w, {})
+  pruefe('gleicher Text ohne PR → fremd, Grund aus der Revert-Prüfung', ohne.art === 'fremd' && ohne.sha === s && new RegExp(`Revert von ${start.slice(0, 9)}, das nicht aus dem Zug stammt`).test(ohne.grund), ohne)
+  const rot = pruefeWelt(w, { pulls, prs: { 103: { statusCheckRollup: ROT } } })
+  pruefe('PR mit Revert-Zeile, aber Kette rot → fremd', rot.art === 'fremd' && rot.sha === s, rot)
+  const keinUrteil = pruefeWelt(w, { pulls, prs: { 103: { comments: [] } } })
+  pruefe('PR mit Revert-Zeile, aber ohne Prüfer-Urteil → fremd', keinUrteil.art === 'fremd' && keinUrteil.sha === s, keinUrteil)
+  const aendern = pruefeWelt(w, { pulls, prs: { 103: { comments: [urteil('aendern')] } } })
+  pruefe('PR mit Revert-Zeile, aber Prüfer: ändern → fremd', aendern.art === 'fremd' && aendern.sha === s, aendern)
+  const unlesbar = pruefeWelt(w, { wirft: 'HTTP 502: Bad Gateway\nmehr' })
+  pruefe('Revert-Zeile im Text, gh unlesbar → unlesbar (weder Halt noch Durchfall in die Revert-Prüfung)', unlesbar.art === 'unlesbar' && /Bad Gateway/.test(unlesbar.grund), unlesbar)
+}
+{
+  const w = welt()
+  const a = w.schreibe('x.txt', 'x\n', 'feat: Unter-PR (#101)')
+  w.git(['revert', '--no-edit', a])
+  const r = pruefeWelt(w, { pulls: { [a]: gemergt(a, 101) } })
+  pruefe('echter Revert eines angenommenen Commits ohne PR → ok als revert (Kontrolle zum Squash-Fall)', r.art === 'ok' && r.je.revert === 1 && r.je.pr === 1, r)
+  const u = pruefeWelt(w, { pulls: { [a]: gemergt(a, 101) }, wirft: 'HTTP 502: Bad Gateway' })
+  pruefe('echter Revert, gh unlesbar → unlesbar (keine Fahrt)', u.art === 'unlesbar', u)
 }
 
 console.log('Abruffehler')

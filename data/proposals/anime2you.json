@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-05T15:01:45.449Z",
+  "scrapedAt": "2026-12-05T16:01:47.066Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 9,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 7
   },
@@ -55,6 +55,24 @@
       "dates": [],
       "dub": "ja",
       "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "articleUrl": "https://www.anime2you.de/news/1081005/netflix-banana-fish-und-mehr/",
+      "publishedAt": "2026-12-05",
+      "category": "streaming",
+      "platforms": [
+        "netflix",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-10",
+          "context": "h von peppermint anime auf Blu-ray veröffentlicht wurde, steht ab dem 10. Dezember 2026 auf Netflix zur Verfügung. Welche Sprachfassungen an"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

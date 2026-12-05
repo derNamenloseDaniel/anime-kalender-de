@@ -204,7 +204,7 @@ async function gemeldeteSuchenUndSeiten(abfrage: (spalte: 'url' | 'such_url' | '
 }
 
 /** Die bestätigten Erwartungen je Suchadresse. */
-async function ladeErwartungen(env: Env): Promise<Record<string, string[]>> {
+export async function ladeErwartungen(env: Env): Promise<Record<string, string[]>> {
   const { results: erw } = await env.DB.prepare(
     'SELECT such_url, kennungen FROM such_erwartung',
   ).all<{ such_url: string; kennungen: string }>()

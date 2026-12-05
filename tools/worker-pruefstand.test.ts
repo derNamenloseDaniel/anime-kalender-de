@@ -113,5 +113,23 @@ pruefe(sucheAlt.ohneSeite === 2, 'such_url vor dem Prüfstand gemeldet: der Bau 
 const ohneUrl = (await rechnePruefstand([treffer(undefined, NACH_PRUEFSTAND)], [prime], ERZEUGT)).anbieter[0]
 pruefe(ohneUrl.ohneSeite === 2, 'Meldung ohne such_url: beide Suchen offen')
 
+console.log('Suchen mit Auswahl und Summe der Teile (05.12.2026: „22 offen · 3 Titel · 20 Suchen“)')
+const TITEL_A = 'https://www.amazon.de/gp/video/detail/B0TITELAAA'
+const TITEL_B = 'https://www.amazon.de/gp/video/detail/B0TITELBBB'
+const mitTiteln: Anbieter = {
+  ...prime,
+  offen: 28, // Staffeln der Paketliste: eine andere Einheit als Titel + Suchen
+  ziele: [{ url: TITEL_A, titel: 'A' }, { url: TITEL_B, titel: 'B' }],
+}
+const roh = (await rechnePruefstand([], [mitTiteln], ERZEUGT)).anbieter[0]
+pruefe(roh.titel === 2 && roh.ohneSeite === 2 && roh.offen === 4, 'ohne Auswahl und Meldung: 2 Titel + 2 Suchen = 4 offen')
+const ausgeblendet = (await rechnePruefstand([], [mitTiteln], ERZEUGT, [], [], undefined, [SUCHE_A])).anbieter[0]
+pruefe(ausgeblendet.ohneSeite === 1 && !ausgeblendet.ziele.some((z) => z.url === SUCHE_A), 'Suche mit bestätigter Auswahl: wie in der Erweiterung nicht offen, nicht als Ziel')
+const titelGemeldet: Zeile = { plattform: 'primevideo', url: TITEL_A, uebernommen: 0, gemeldet_am: NACH_PRUEFSTAND }
+const gemeldetUndAuswahl = (await rechnePruefstand([titelGemeldet], [mitTiteln], ERZEUGT, [], [], undefined, [SUCHE_A])).anbieter[0]
+pruefe(gemeldetUndAuswahl.titel === 1 && gemeldetUndAuswahl.ohneSeite === 1, 'Titel im Briefkasten gemeldet: nicht mehr offen')
+pruefe(gemeldetUndAuswahl.offen === gemeldetUndAuswahl.titel + gemeldetUndAuswahl.ohneSeite, 'Gesamt == Titel + Suchen (eine Rechnung)')
+pruefe(gemeldetUndAuswahl.offen === gemeldetUndAuswahl.ziele.length, '… und gleich der Zahl der Ziele, die die Erweiterung abarbeitet')
+
 console.log(fehler ? `\n${fehler} Fehler` : '\nalles ok')
 process.exit(fehler ? 1 : 0)

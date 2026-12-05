@@ -16,6 +16,11 @@ export type Gemeldet = {
   wartendeStaffeln: Map<string, Set<number>>
   /** Ziele, deren offene Staffeln der Briefkasten deckt (`pruefung-gedeckt.ts`, Netflix); fehlt in Tests. */
   gedeckt?: Set<string>
+  /**
+   * Suchadressen mit bestätigter Auswahl (`such_erwartung`): die Erweiterung blendet sie aus
+   * (`suchOffen()`: `!erwartungZu(u)`), ihre gewählten Treffer stehen dort als eigene Zeilen. Fehlt in Tests.
+   */
+  erwartet?: Set<string>
 }
 
 type Ziel = { url: string; titel: string; staffeln?: number[]; seit?: string }
@@ -63,14 +68,15 @@ function offeneTitelseiten(ziele: Ziel[], gemeldet: Gemeldet, adresseErledigt: E
   })
 }
 
-/* Die Adressen dieses Anbieters, die als erledigt zählen — nur solche, die auch in der Zahl `offen` stecken. */
+/*
+  Die Adressen dieses Anbieters, die als erledigt zählen — nur solche, die auch in der Zahl `offen` stecken.
+  Suchadressen stecken nicht darin (`offen` zählt Staffeln der Paketliste, die Suchen kommen aus einer eigenen Liste);
+  sie von `offen` abzuziehen mischte zwei Einheiten (Daniel, 05.12.2026: „22 offen · 3 Titel · 20 Suchen“).
+*/
 function erledigteAdressenVon(a: AnbieterRoh, adresseErledigt: ErledigtPruefung): Set<string> {
   const erledigteAdressen = new Set<string>()
   for (const z of a.ziele ?? []) {
     if (adresseErledigt(z.url, z.seit)) erledigteAdressen.add(z.url)
-  }
-  for (const u of a.suchAdressen ?? []) {
-    if (adresseErledigt(u)) erledigteAdressen.add(u)
   }
   return erledigteAdressen
 }
@@ -92,8 +98,18 @@ function erledigteAdressenVon(a: AnbieterRoh, adresseErledigt: ErledigtPruefung)
  * Titelseiten stehen davor: Dort liest die Erweiterung selbst, bei
  * einer Suche muss der Treffer erst herausgesucht werden.
  */
-function offeneSuchen(a: AnbieterRoh, adresseErledigt: ErledigtPruefung): Ziel[] {
-  return (a.suchAdressen ?? []).filter((u) => !adresseErledigt(u)).map((u) => ({ url: u, titel: '' }))
+function offeneSuchen(a: AnbieterRoh, gemeldet: Gemeldet, adresseErledigt: ErledigtPruefung): Ziel[] {
+  return suchenOffen(a.suchAdressen ?? [], gemeldet.erwartet, adresseErledigt).map((u) => ({ url: u, titel: '' }))
+}
+
+/**
+ * **Eine offene Suche ist, was die Erweiterung als offen zeigt** (`suchOffen()` in `extension/amazon.js`:
+ * `!erwartungZu(u) && !istGemeldet(u)`) — eine Rechnung für Zahl, Ziele und Pille (05.12.2026). Eine Suche mit
+ * bestätigter Auswahl ist erledigt, auch wenn ihre gewählten Treffer noch zu prüfen sind (die stehen dort als Karten
+ * in der Liste). Nur im Browser bekannt und hier unsichtbar: die eigene frische Wahl und lokal Abgehaktes.
+ */
+export function suchenOffen(suchAdressen: string[], erwartet: Set<string> | undefined, adresseErledigt: ErledigtPruefung): string[] {
+  return suchAdressen.filter((u) => !erwartet?.has(u) && !adresseErledigt(u))
 }
 
 export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
@@ -103,7 +119,9 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
   const adresseErledigt = adresseErledigtRegel(unterwegs, schonGemeldet)
   const offeneZiele = offeneTitelseiten(a.ziele ?? [], gemeldet, adresseErledigt)
   const erledigteAdressen = erledigteAdressenVon(a, adresseErledigt)
-  const alleZiele = [...offeneZiele, ...offeneSuchen(a, adresseErledigt)]
+  const offeneSuchAdressen = offeneSuchen(a, gemeldet, adresseErledigt)
+  const alleZiele = [...offeneZiele, ...offeneSuchAdressen]
+  const ohneSeite = a.suchAdressen ? offeneSuchAdressen.length : (a.ohneSeite ?? 0)
   return {
     name: a.name,
     plattform: a.plattform,
@@ -116,7 +134,8 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
      * die übernommenen Meldungen aus dem Briefkasten verschwinden, bevor
      * der nächste Datenbau sie einarbeitet (30.08.2026).
      */
-    offen: Math.max(0, a.offen - erledigteAdressen.size),
+    /* Mit Suchliste (Prime) ist `offen` die Summe der Teile: Titel + Suchen, eine Rechnung wie die Erweiterung. */
+    offen: a.suchAdressen ? offeneZiele.length + ohneSeite : Math.max(0, a.offen - erledigteAdressen.size),
     /** Adressen, die noch niemand gemeldet hat. */
     titel: offeneZiele.length,
     /** Was davon schon unterwegs ist. */
@@ -144,9 +163,7 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
 
       Beide sind behoben — `suchAdressen` trägt die Liste, `suchOffen()` ebenso.
     */
-    ohneSeite: a.suchAdressen
-      ? a.suchAdressen.filter((u) => !adresseErledigt(u)).length
-      : (a.ohneSeite ?? 0),
+    ohneSeite,
     ziel: alleZiele[0]?.url ?? null,
     /*
       **Alle Ziele, nicht die ersten 25** (19.09.2026). Die Erweiterung hält für erledigt, was

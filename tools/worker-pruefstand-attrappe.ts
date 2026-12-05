@@ -17,9 +17,10 @@ export type Titelzeile = { url: string; daten: string }
 
 /** Eine Zeile aus `pruefung_zurueck` (Migration 064); `Error` = Tabelle fehlt oder D1 antwortet nicht. */
 export type ZurueckZeile = { plattform: string; daten: string }
-type Quellen = { titelzeilen: Titelzeile[] | Error; zurueck: ZurueckZeile[] | Error }
+type Quellen = { titelzeilen: Titelzeile[] | Error; zurueck: ZurueckZeile[] | Error; erwartungen: string[] }
 
-function ergebnisFuer(zeilen: Zeile[], sql: string, arg: unknown[], { titelzeilen, zurueck }: Quellen) {
+function ergebnisFuer(zeilen: Zeile[], sql: string, arg: unknown[], { titelzeilen, zurueck, erwartungen }: Quellen) {
+  if (sql.includes('FROM such_erwartung')) return erwartungen.map((such_url) => ({ such_url, kennungen: JSON.stringify(['B0TREFFER01']) }))
   if (sql.includes('FROM pruefung_zurueck')) {
     if (zurueck instanceof Error) throw zurueck
     return zurueck
@@ -55,8 +56,10 @@ export async function rechnePruefstand(
   titelzeilen: Titelzeile[] | Error = [],
   zurueck: ZurueckZeile[] | Error = [],
   jetzt = Date.UTC(2026, 9, 11, 16),
+  /** Suchadressen mit bestätigter Auswahl (`such_erwartung`). */
+  erwartungen: string[] = [],
 ) {
-  const env = { DB: baueDb(zeilen, { titelzeilen, zurueck }), SITE_URL: 'https://attrappe.test/' } as unknown as Env
+  const env = { DB: baueDb(zeilen, { titelzeilen, zurueck, erwartungen }), SITE_URL: 'https://attrappe.test/' } as unknown as Env
   const echtesFetch = globalThis.fetch
   globalThis.fetch = (async () => new Response(JSON.stringify({ erzeugtAm, anbieter }))) as typeof fetch
   try {

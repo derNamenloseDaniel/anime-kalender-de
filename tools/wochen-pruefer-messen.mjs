@@ -7,8 +7,9 @@
  *   node tools/wochen-pruefer-messen.mjs --woche=2026-W49      diese Woche messen (auch die laufende; dann unvollständig, nur zum Probieren)
  *
  * Abrufe (nur lesend, REST mit per_page=100): Suche der gemergten PRs in 3-Tage-Fenstern (die Suche liefert höchstens 1000 Treffer je Anfrage, rund
- * 4 Seiten je Fenster) und die Prüfer-Kommentare seit einer Woche vor Wochenbeginn (rund 230 am Tag, 100 je Seite). Eine Vorwoche kostet etwa 30 Abrufe;
- * eine Woche weiter zurück etwa 23 mehr je Woche Abstand zu heute (die Kommentarliste kennt kein „bis“). Die Zahl steht am Ende im Protokoll.
+ * 3 Seiten je Fenster, gemessen am 05.12.2026: 9 Abrufe für 799 PRs) und die Prüfer-Kommentare seit einer Woche vor Wochenbeginn (gemessen rund 340 Kommentare
+ * am Tag, 100 je Seite). Eine Vorwoche kostet am Montag etwa 60 Abrufe; eine Woche weiter zurück etwa 24 mehr je Woche Abstand zu heute (die Kommentarliste
+ * kennt kein „bis“). Die Zahl steht am Ende im Protokoll.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'

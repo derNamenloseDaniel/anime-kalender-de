@@ -14,7 +14,7 @@ import { zeitenAus, type Aussage, type Verwerfungen } from './lib/aussagen.ts'
 import { aussageId } from './lib/sammelartikel-lauf.ts'
 import { montagDerKw, senderAusUeberschrift, titelUndZusatz } from './lib/aussagen-tabellen.ts'
 import { bestandZu } from './lib/aussagen-abgleich.ts'
-import { aussagenAusArtikel } from './lib/sammelartikel-lauf.ts'
+import { aussagenAusArtikel, verwerfungenDesLaufs, verworfenZeile, vorschlagsdatei } from './lib/sammelartikel-lauf.ts'
 
 interface Fixture { id: string; text: string }
 const FIXTURES = ['tools/anime2you-router-faelle.json', 'tools/anime2you-router-tv-disc-faelle.json', 'tools/anime2you-regel-faelle.json']
@@ -320,6 +320,22 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   const durch: Verwerfungen = {}
   aussagenAusArtikel('Verlag:\nTitel Termin Format\nEins 18.12. DVD\nZeile ohne Datum\nZwei 19.12. DVD', kopf, durch)
   zaehlt(durch, { 'disc-zeile-unlesbar': 1 })
+  /* Ohne eigenen Zähler zählt der Aufruf in den Zähler des Laufs; die Vorschlagsdatei trägt ihn als `verworfen`, das Protokoll nennt ihn. */
+  aussagenAusArtikel('Verlag:\nTitel Termin Format\nEins 18.12. DVD', kopf)
+  zaehlt(verwerfungenDesLaufs, { 'artikel-mit-einer-aussage-verworfen': 1 })
+  const datei = vorschlagsdatei({ format: 2, stand: '2026-12-05', hinweis: 'h' }, [])
+  assert.deepEqual(Object.keys(datei), ['format', 'stand', 'hinweis', 'verworfen', 'aussagen'])
+  assert.equal(datei.verworfen, verwerfungenDesLaufs, 'Standard: der Zähler des Laufs')
+  assert.deepEqual(vorschlagsdatei({ format: 2, stand: 's', hinweis: 'h' }, [], { x: 3 }).verworfen, { x: 3 })
+  assert.equal(verworfenZeile({}), 'Nicht übernommen (Grund → Anzahl): nichts')
+  assert.equal(verworfenZeile({ x: 3 }), 'Nicht übernommen (Grund → Anzahl): {"x":3}')
+  assert.match(verworfenZeile(), /artikel-mit-einer-aussage-verworfen/, 'Standard: der Zähler des Laufs')
+  /* Verdrahtung im Lauf (läuft nur mit Netz, darum als Quelltext-Wächter): Datei und Protokoll gehen über diese Funktionen, die Aufrufer übergeben keinen eigenen Zähler. */
+  const lauf = readFileSync('pipeline/fetch-sammelartikel.ts', 'utf8')
+  assert.ok(lauf.includes("schreibe(VORSCHLAG_DATEI, vorschlagsdatei({ format: FORMAT, stand: heute, hinweis }, liste), trocken)"), 'Vorschlagsdatei über vorschlagsdatei()')
+  assert.ok(lauf.includes('log(verworfenZeile())'), 'Protokollzeile über verworfenZeile()')
+  assert.equal(lauf.split('aussagenAusArtikel(artikelZeilen(').length - 1, 2, 'beide Wege (REST, Feed) lesen über aussagenAusArtikel')
+  assert.ok(!/aussagenAusArtikel\([^)]*\{\}\)/.test(lauf), 'kein Aufrufer bringt einen eigenen (verlorenen) Zähler mit')
 }
 
 // --- Gegenproben: die alten Formen lesen unverändert ---------------------------------------------

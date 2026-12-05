@@ -61,7 +61,13 @@ const suchliste = { [SUCHE]: { titel: 'Black Butler', folgen: 24 }, [SUCHE2]: { 
   const e = globalThis.akPrimeAuswahlEinheiten(z)
   pruefe('der Lauf bekommt nur die offenen Karten, mit ihrer Suchadresse', e.map((x) => x.kennung).join() === 'B0BUTLER001,B0BUTLER003' && e.every((x) => x.suchUrl === SUCHE), e)
   const ohneKopf = globalThis.akPrimeAuswahlZeilen(erwartungen, () => null, () => false)
-  pruefe('hat der Bau die Suche abgeräumt und fehlt der Merker: die Zeilen bleiben, mit Ersatztitel', ohneKopf.length === 3 && ohneKopf[0].titel === 'Prime-Treffer', ohneKopf)
+  pruefe('hat der Bau die Suche abgeräumt und fehlt der Merker: die Zeilen bleiben, mit dem Suchbegriff als Titel', ohneKopf.length === 3 && ohneKopf.every((x) => x.titel === 'Black Butler'), ohneKopf)
+  const kopfAnders = globalThis.akPrimeAuswahlZeilen(erwartungen, () => ({ titel: 'Kuroshitsuji', folgen: 24 }), () => false)
+  pruefe('Kopftitel geht vor dem Suchbegriff', kopfAnders.every((x) => x.titel === 'Kuroshitsuji'), kopfAnders[0])
+  const kopfLeer = globalThis.akPrimeAuswahlZeilen(erwartungen, () => ({ titel: '', folgen: 24 }), () => false)
+  pruefe('leerer Kopftitel: auch dann der Suchbegriff', kopfLeer[0].titel === 'Black Butler', kopfLeer[0])
+  const ohneBegriff = globalThis.akPrimeAuswahlZeilen({ 'https://www.amazon.de/s?i=instant-video': ['B0X'], 'kaputt': ['B0Y'] }, () => null, () => false)
+  pruefe('Such-URL ohne k= oder unlesbar: „Titel unbekannt“, nie „Prime-Treffer“', ohneBegriff.length === 2 && ohneBegriff.every((x) => x.titel === 'Titel unbekannt'), ohneBegriff)
   pruefe('eine Suche ohne gewählte Karten (leere Liste): keine Zeile', globalThis.akPrimeAuswahlZeilen({ [SUCHE2]: [] }, (u) => suchliste[u], () => false).length === 0)
 }
 

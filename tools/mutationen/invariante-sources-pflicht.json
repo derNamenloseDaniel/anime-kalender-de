@@ -1,0 +1,55 @@
+[
+ {
+  "name": "Kontrolle: unmutiert",
+  "aenderungen": [],
+  "tests": ["npx tsx pipeline/check-invarianten.ts"]
+ },
+ {
+  "name": "pipeline/lib/invarianten.ts:155 fehlendes sources-Feld nicht gemeldet (Array.isArray weg)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/invarianten.ts",
+    "suche": "filter((r) => !Array.isArray(r.sources) || r.sources.length === 0)",
+    "ersetze": "filter((r) => r.sources.length === 0)",
+    "zeile": 155
+   }
+  ],
+  "tests": ["npx tsx pipeline/check-invarianten.ts"]
+ },
+ {
+  "name": "pipeline/lib/invarianten.ts:155 leeres sources nicht gemeldet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/invarianten.ts",
+    "suche": "filter((r) => !Array.isArray(r.sources) || r.sources.length === 0)",
+    "ersetze": "filter((r) => !Array.isArray(r.sources))",
+    "zeile": 155
+   }
+  ],
+  "tests": ["npx tsx pipeline/check-invarianten.ts"]
+ },
+ {
+  "name": "pipeline/lib/invarianten.ts:155 Grenze === 0 zu === 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/invarianten.ts",
+    "suche": "|| r.sources.length === 0)",
+    "ersetze": "|| r.sources.length === 1)",
+    "zeile": 155
+   }
+  ],
+  "tests": ["npx tsx pipeline/check-invarianten.ts"]
+ },
+ {
+  "name": "pipeline/lib/invarianten.ts:167 Aufruf in pruefeInvarianten entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/invarianten.ts",
+    "suche": "      ...terminOhneQuelle(releases),\n",
+    "ersetze": "",
+    "zeile": 167
+   }
+  ],
+  "tests": ["npx tsx pipeline/check-invarianten.ts"]
+ }
+]

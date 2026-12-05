@@ -19,12 +19,11 @@
  *   --trocken      nichts schreiben, nur berichten
  */
 import { artikelZeilen } from './lib/sammelartikel.ts'
-import { aussagenAusAnime2You } from './lib/aussagen-anime2you.ts'
 import { ergebnisseZu, katalogLaden, releasesLaden } from './lib/aussagen-abgleich.ts'
 import { parseFeed } from './lib/feed.ts'
 import type { Aussage } from './lib/aussagen.ts'
 import {
-  ABGANG, STAND_DATEI, VORSCHLAG_DATEI, beschneide, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
+  STAND_DATEI, VORSCHLAG_DATEI, aussagenAusArtikel, beschneide, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
   type Stand, type Vorschlag,
 } from './lib/sammelartikel-lauf.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
@@ -86,13 +85,6 @@ async function robotsOk(): Promise<boolean | undefined> {
     if (err instanceof Gesperrt) throw err
     return undefined
   }
-}
-
-/** Ein Artikel → Aussagen. Nur Artikel in der Form eines Sammelartikels (mindestens zwei Köpfe mit Feldern) zählen. */
-function aussagenAusArtikel(zeilenText: string, kopf: { url: string; veroeffentlicht: string; aktualisiert?: string; ueberschrift: string }): Aussage[] {
-  if (ABGANG.test(kopf.ueberschrift)) return []
-  const aussagen = aussagenAusAnime2You(zeilenText.split('\n').map((z) => z.trim()).filter(Boolean), kopf)
-  return aussagen.length >= 2 ? aussagen : []
 }
 
 /** REST: alle Artikel, die seit `ab` neu oder geändert sind. Gibt die Aussagen und den jüngsten `modified_gmt` zurück. */

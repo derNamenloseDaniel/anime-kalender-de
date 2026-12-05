@@ -68,4 +68,4 @@ Befunde:
 - **Welche vier Aufrufe am Tag die p99 bestimmen, ist nicht gemessen.** p99 ist bei 314 Aufrufen der vierte Wert von oben (`rang`, `kapazitaet-messen.mjs:50-53`); ein einzelner Digest-Lauf genügt dafür nicht. Weitere Kandidaten: Stunden-Aufrufe mit fälligem Wecker-Lauf oder Push-Versand, und der Ausbleiben-Messer im 5-Minuten-Takt (Zustand des R2-Schalters nicht geprüft). Die Trigger-Zeilen aus (b) entscheiden das binnen eines Tages.
 - Der Betriebsfaktor 4–5 stammt aus einem einzigen Vergleich (25.11.).
 - 05.12. ist ein Teiltag (Lauf 16:37 UTC).
-- GitHub-REST-Abrufe in diesem Auftrag: 13 von 30 (Lauf-Liste 1, Jobs + Logs für drei Läufe 6, PR-Skript folgt unten).
+- GitHub-REST-Abrufe in diesem Auftrag: 7 für Recherche (Lauf-Liste 1, Jobs und Logs dreier Läufe 6) plus die des PR-Skripts (nicht gezählt, geschätzt unter 10); Budget 30 eingehalten.

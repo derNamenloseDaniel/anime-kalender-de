@@ -21,9 +21,9 @@
 import { artikelZeilen } from './lib/sammelartikel.ts'
 import { ergebnisseZu, katalogLaden, releasesLaden } from './lib/aussagen-abgleich.ts'
 import { parseFeed } from './lib/feed.ts'
-import type { Aussage, Verwerfungen } from './lib/aussagen.ts'
+import type { Aussage } from './lib/aussagen.ts'
 import {
-  STAND_DATEI, VORSCHLAG_DATEI, aussagenAusArtikel, beschneide, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
+  STAND_DATEI, VORSCHLAG_DATEI, aussagenAusArtikel, beschneide, verworfenZeile, vorschlagsdatei, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
   type Stand, type Vorschlag,
 } from './lib/sammelartikel-lauf.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
@@ -87,9 +87,6 @@ async function robotsOk(): Promise<boolean | undefined> {
   }
 }
 
-/** Was der Lauf gelesen, aber nicht zur Aussage gemacht hat (Grund → Anzahl); steht im Protokoll und in der Vorschlagsdatei. */
-const verwerfungen: Verwerfungen = {}
-
 /** REST: alle Artikel, die seit `ab` neu oder geändert sind. Gibt die Aussagen und den jüngsten `modified_gmt` zurück. */
 async function ueberRest(ab: string): Promise<{ aussagen: Aussage[]; artikel: number; sammel: number; jetzt?: string }> {
   const aussagen: Aussage[] = []
@@ -110,7 +107,7 @@ async function ueberRest(ab: string): Promise<{ aussagen: Aussage[]; artikel: nu
         veroeffentlicht: p.date.slice(0, 10),
         ...(p.modified.slice(0, 10) !== p.date.slice(0, 10) ? { aktualisiert: p.modified.slice(0, 10) } : {}),
         ueberschrift: entitaeten(p.title.rendered).replace(/[»«]/g, ''),
-      }, verwerfungen)
+      })
       if (a.length) { sammel++; aussagen.push(...a); log(`  Sammelartikel (${a.length}): ${entitaeten(p.title.rendered)}`) }
       const gmt = `${p.modified_gmt}Z`
       if (!jetzt || gmt > jetzt) jetzt = gmt
@@ -133,7 +130,7 @@ async function ueberFeed(ab: string): Promise<{ aussagen: Aussage[]; artikel: nu
     await sleep(PAUSE_ZWISCHEN_MS)
     const seite = await hole(i.link)
     if (!seite.ok) { warn(`${i.link}: HTTP ${seite.status}`); continue }
-    const a = aussagenAusArtikel(artikelZeilen(await seite.text()), { url: i.link, veroeffentlicht: i.publishedAt, ueberschrift: i.title }, verwerfungen)
+    const a = aussagenAusArtikel(artikelZeilen(await seite.text()), { url: i.link, veroeffentlicht: i.publishedAt, ueberschrift: i.title })
     if (a.length) { sammel++; aussagen.push(...a) }
   }
   return { aussagen, artikel: items.length, sammel }
@@ -185,14 +182,9 @@ async function main(): Promise<void> {
       const e = v.ergebnis
       log(`  offen/unklar: »${e.titel}«${e.zusatz ? ` – ${e.zusatz}` : ''} (${e.deutsch}, Konfidenz ${e.konfidenz}) ${e.offen?.grund ?? e.zuordnung?.vorbehalt ?? ''}`)
     }
-    schreibe(VORSCHLAG_DATEI, {
-      format: FORMAT,
-      stand: heute,
-      hinweis: 'Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf"). Schreiber: pipeline/fetch-sammelartikel.ts',
-      verworfen: verwerfungen,
-      aussagen: liste,
-    }, trocken)
-    log(`Nicht übernommen (Grund → Anzahl): ${Object.keys(verwerfungen).length ? JSON.stringify(verwerfungen) : 'nichts'}`)
+    const hinweis = 'Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf"). Schreiber: pipeline/fetch-sammelartikel.ts'
+    schreibe(VORSCHLAG_DATEI, vorschlagsdatei({ format: FORMAT, stand: heute, hinweis }, liste), trocken)
+    log(verworfenZeile())
     // Der Feed-Weg kennt kein Änderungsdatum: dort rückt der Stand nicht vor (erneutes Lesen ist wegen der Kennung unschädlich).
     const { pauseBis: _weg, ...ohnePause } = stand
     schreibe(STAND_DATEI, neuerStand({ ...ohnePause, ...(gelesen.jetzt ? { stand: gelesen.jetzt } : {}), letzterAusgang: ausgang }), trocken)

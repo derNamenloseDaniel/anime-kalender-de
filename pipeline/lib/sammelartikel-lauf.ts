@@ -160,11 +160,28 @@ export function wachezeile(liste: Vorschlag[], heute: string, tage = 7): { neu: 
 /** Abgangsmeldungen („verlassen bald den Katalog", „entfernt …"): „Verfügbar bis" ist kein Start, der Leser kennt es nicht. */
 export const ABGANG = /\b(?:verlassen|verlässt|entfernt|entfernen|abgänge?|verschwinden|verschwindet|läuft aus)\b/i
 
+/** Auslassungen des laufenden Prozesses (Grund → Anzahl): Jeder Aufruf von `aussagenAusArtikel` ohne eigenen Zähler zählt hier hinein. */
+export const verwerfungenDesLaufs: Verwerfungen = {}
+
+/** Inhalt der Vorschlagsdatei: Kopf, die Auslassungen des Laufs (`verworfen`) und die Aussagen. */
+export function vorschlagsdatei(
+  kopf: { format: number; stand: string; hinweis: string },
+  aussagen: Vorschlag[],
+  verworfen: Verwerfungen = verwerfungenDesLaufs,
+): { format: number; stand: string; hinweis: string; verworfen: Verwerfungen; aussagen: Vorschlag[] } {
+  return { ...kopf, verworfen, aussagen }
+}
+
+/** Protokollzeile zu den Auslassungen. */
+export function verworfenZeile(verworfen: Verwerfungen = verwerfungenDesLaufs): string {
+  return `Nicht übernommen (Grund → Anzahl): ${Object.keys(verworfen).length ? JSON.stringify(verworfen) : 'nichts'}`
+}
+
 /** Ein Artikel → Aussagen. Nur Artikel in der Form eines Sammelartikels (mindestens zwei Aussagen) zählen; Abgangsmeldungen nie. */
 export function aussagenAusArtikel(
   zeilenText: string,
   kopf: { url: string; veroeffentlicht: string; aktualisiert?: string; ueberschrift: string },
-  zaehler?: Verwerfungen,
+  zaehler: Verwerfungen = verwerfungenDesLaufs,
 ): Aussage[] {
   if (ABGANG.test(kopf.ueberschrift)) {
     zaehle(zaehler, 'artikel-abgang-uebersprungen')

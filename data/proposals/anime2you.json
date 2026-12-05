@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-05T10:01:59.935Z",
+  "scrapedAt": "2026-12-05T14:01:36.238Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "schon in einem Rubrik-Feed gelesen": 6,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
@@ -24,6 +24,21 @@
         {
           "month": "2026-12",
           "context": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX Der Free-TV-Sender ProSieben MAXX"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "articleUrl": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "publishedAt": "2026-12-05",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-06",
+          "context": "Wir fassen zusammen. Ghibli-Marathon am Sonntag Den Auftakt macht am 6. Dezember 2026 um 07:50 Uhr der Fantasy-Film »Das Schloss im Himmel«"
         }
       ],
       "dub": "unklar",

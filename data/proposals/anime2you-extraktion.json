@@ -2909,6 +2909,14 @@
     "1080841": {
       "am": "2026-12-04",
       "vorschlaege": 0
+    },
+    "1080967": {
+      "am": "2026-12-05",
+      "vorschlaege": 3
+    },
+    "1081013": {
+      "am": "2026-12-05",
+      "vorschlaege": 10
     }
   },
   "vorschlaege": [
@@ -19009,7 +19017,8 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -19057,7 +19066,8 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -19105,7 +19115,8 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 16:05 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 16:05 (Artikel 1079536), 16:45 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1077600",
       "artikel": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -19574,7 +19585,8 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1078075",
       "artikel": "ProSieben MAXX kündigt sechs Anime-Filmpremieren an",
@@ -20528,7 +20540,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -20578,7 +20591,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -20626,7 +20640,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen"
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:45 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -21880,7 +21895,8 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536), 18:35 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079563",
       "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -21928,11 +21944,264 @@
       "wochentag": "Donnerstag",
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536), 09:50 (Artikel 1081013) – gegenlesen"
       ],
       "artikelId": "1079563",
       "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
       "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Das Schloss im Himmel",
+      "zitat": "07:50 Uhr: »Das Schloss im Himmel« Laufzeit: 124 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "07:50",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "09:50 Uhr: »Tränen der Erinnerung« Laufzeit: 118 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "09:50",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 11:15 (Artikel 1079536), 12:55 (Artikel 1079563) – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Arrietty – Die wundersame Welt der Borger",
+      "zitat": "11:50 Uhr: »Arrietty – Die wundersame Welt der Borger« Laufzeit: 94 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "11:50",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Der Mohnblumenberg",
+      "zitat": "13:25 Uhr: »Der Mohnblumenberg« Laufzeit: 91 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "13:25",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Pom Poko",
+      "zitat": "14:50 Uhr: »Pom Poko« Laufzeit: 119 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "14:50",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "16:45 Uhr: »Stimme des Herzens« Laufzeit: 111 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "16:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 17:45 (Artikel 1077600), 16:05 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "18:35 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:35",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 07:30 (Artikel 1079536), 09:10 (Artikel 1079563) – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Das wandelnde Schloss",
+      "zitat": "20:15 Uhr: »Das wandelnde Schloss« Laufzeit: 119 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Wie der Wind sich hebt",
+      "zitat": "22:10 Uhr: »Wie der Wind sich hebt« Laufzeit: 126 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:10",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt als Sendetag Sonntag, 6. Dezember 2026; dieses Datum steht nicht im gewählten Zitat.",
+      "wochentag": null,
+      "warnungen": [
+        "sender „ProSieben FUN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081013",
+      "artikel": "Zehn Studio-Ghibli-Filme morgen im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "The Apothecary Diaries: The Late Consort’s Hidden Treasure",
+      "zitat": "Der rund 119-minütige Film mit dem Titel »The Apothecary Diaries: The Late Consort’s Hidden Treasure« startet am 11. Dezember 2026 in Japan und kommt zu einem noch unbekannten Termin durch Sony Pictures und Crunchyroll auch in die deutschen Kinos.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Sony Pictures und Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Deutscher Kinostart-Termin ist laut Artikel noch nicht bekannt; nur der japanische Starttermin (11. Dezember 2026) steht fest.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080967",
+      "artikel": "»Detektiv Conan«-Schöpfer zeichnet Maomao und Jinshi aus »Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1080967/detektiv-conan-schoepfer-zeichnet-apothecary-diaries/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel von »The Apothecary Diaries« läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat (April 2027) für den zweiten Cour genannt, kein genauer Tag.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080967",
+      "artikel": "»Detektiv Conan«-Schöpfer zeichnet Maomao und Jinshi aus »Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1080967/detektiv-conan-schoepfer-zeichnet-apothecary-diaries/",
       "veroeffentlicht": "2026-12-05",
       "gelesenAm": "2026-12-05"
     }

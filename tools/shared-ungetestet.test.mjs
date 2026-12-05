@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { bewerte, exportierteFunktionen, gegenGrenzen, istTestdatei, messe, woherFilter, woherZeilen } from './shared-ungetestet.mjs'
+import { LIB_ARTEN, bewerte, exportierteFunktionen, gegenGrenzen, istLibModul, istTestdatei, messe, messeAlle, woherFilter, woherZeilen } from './shared-ungetestet.mjs'
 
 const WERKZEUG = join(dirname(fileURLToPath(import.meta.url)), 'shared-ungetestet.mjs')
 const karte = (o) => new Map(Object.entries(o))
@@ -61,6 +61,44 @@ for (const p of ['tools/a.mjs', 'pipeline/a.ts', 'web/src/a.ts', 'shared/a.ts'])
 assert.equal(messe(karte({ 'pipeline/p.ts': 'export function p() {}\n', 'shared/sub/u.ts': 'export function u() {}\n', 'shared/t.test.ts': 'export function t() {}\n', 'shared/m.ts': 'export function m() {}\n' })).gesamt, 1)
 // Ein Modulname nur im Kommentar macht das Modul nicht „getestet“.
 assert.equal(messe(karte({ 'shared/m.ts': 'export function f() {}\n', 'tools/y.test.mjs': "// import '../shared/m.ts'\n1\n" })).unberuehrt, 1)
+
+// pipeline/lib/ als zweiter Bereich: je Rolle zwei Glieder (getestet, nur Modul genannt, unberührt), shared/ zählt dort nicht und umgekehrt.
+{
+  const dat = karte({
+    'pipeline/lib/g.ts': 'export function g1() {}\nexport function g2() {}\n',
+    'pipeline/lib/m.ts': 'export function m1() {}\nexport const m2 = () => 1\nexport function mgetestet() {}\n',
+    'pipeline/lib/u.ts': 'export function u1() {}\nexport function u2() {}\n',
+    'pipeline/lib/sub/x.ts': 'export function sub() {}\n',
+    'pipeline/lib/t.test.ts': 'export function imTest() {}\n',
+    'pipeline/p.ts': 'export function aussen() {}\n',
+    'shared/s.ts': 'export function sh() {}\n',
+    'pipeline/check-g.ts': "import { g1, g2 } from './lib/g.ts'\ng1(); g2()\n",
+    'pipeline/lib/m.test.ts': "import { mgetestet } from './m.ts'\nmgetestet()\n",
+  })
+  const lib = messe(dat, 'lib')
+  assert.equal(lib.funktionen, 7, 'g1 g2 m1 m2 mgetestet u1 u2; Unterordner, Testdatei, pipeline/ und shared/ zählen nicht')
+  assert.equal(lib.modulGetestet, 2, 'm1, m2 im Modul, das ein Test nennt')
+  assert.equal(lib.unberuehrt, 2, 'u1, u2')
+  assert.equal(lib.gesamt, 4)
+  assert.deepEqual(messe(dat).ungetestet.map((u) => u.name), ['sh'], 'shared-Zählung sieht pipeline/lib nicht')
+  const alle = messeAlle(dat)
+  assert.deepEqual([alle.libGesamt, alle.libUnberuehrt, alle.libModulGetestet, alle.libFunktionen, alle.gesamt], [4, 2, 2, 7, 1])
+  assert.equal(istLibModul('pipeline/lib/a.ts'), true)
+  for (const p of ['pipeline/lib/a.test.ts', 'pipeline/lib/a.d.ts', 'pipeline/lib/s/a.ts', 'pipeline/a.ts', 'shared/a.ts', 'pipeline/lib/a.mjs']) assert.equal(istLibModul(p), false, p)
+  // Grenzen je Bereich mit eigenen Schlüsseln: lib über der Grenze rot, gehalten grün, Basis höher rot, gesunken wird übernommen.
+  const s = { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 }
+  const arten = [...['gesamt', 'unberuehrt'], ...LIB_ARTEN]
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 }, null, arten).fehler.length, 0, 'gehalten')
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 3, libUnberuehrt: 2 }, null, arten).fehler.length, 1, 'libGesamt um eins zu hoch')
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 1 }, null, arten).fehler.length, 1, 'libUnberuehrt um eins zu hoch')
+  assert.match(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 3, libUnberuehrt: 2 }, null, arten).fehler[0], /^pipeline\/lib\/: Zähler „libGesamt“/)
+  assert.deepEqual(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 9, libUnberuehrt: 7 }, null, arten).neu, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 })
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 }, { gesamt: 1, unberuehrt: 0, libGesamt: 3, libUnberuehrt: 2 }, arten).fehler.length, 1, 'Grenze höher als Basis (libGesamt)')
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 }, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 1 }, arten).fehler.length, 1, 'Grenze höher als Basis (libUnberuehrt)')
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0, libGesamt: 4, libUnberuehrt: 2 }, { gesamt: 1, unberuehrt: 0 }, arten).fehler.length, 0, 'Basis ohne lib-Schlüssel (erste Einführung) hält nicht auf')
+  assert.equal(gegenGrenzen(s, { gesamt: 1, unberuehrt: 0 }, null, arten).fehler.length, 2, 'fehlende lib-Grenzen sind rot')
+  console.log('  ✓ pipeline/lib Zählung und Ratsche')
+}
 
 // Ratsche: gegen die Grenzdatei und gegen die Basis.
 const stand = { gesamt: 5, unberuehrt: 3 }
@@ -135,8 +173,10 @@ const lauf = (...a) => spawnSync(process.execPath, [WERKZEUG, wurzel, ...a], { e
 try {
   git('init', '-q')
   schreibe('shared/a.ts', 'export function alpha() {}\nexport function beta() {}\n')
-  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":0,"unberuehrt":0}\n')
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":0,"unberuehrt":0,"libGesamt":0,"libUnberuehrt":0}\n')
   schreibe('pipeline/check-a.ts', "// alpha beta\nimport '../shared/a.ts'\n")
+  schreibe('pipeline/lib/l.ts', 'export function lalpha() {}\nexport function lbeta() {}\n')
+  schreibe('pipeline/check-l.ts', "import { lalpha, lbeta } from './lib/l.ts'\nlalpha(); lbeta()\n")
   git('add', '-A')
   let r = lauf()
   assert.equal(r.status, 1, `Kommentar-Treffer muss rot sein: ${r.stdout}${r.stderr}`)
@@ -146,10 +186,10 @@ try {
   assert.equal(r.status, 0, `echter Treffer muss grün sein: ${r.stdout}${r.stderr}`)
   assert.match(r.stdout, /0 von 2 exportierten Funktionen/)
   // Festschreiben senkt, erhöht nie.
-  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":7,"unberuehrt":7}\n')
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":7,"unberuehrt":7,"libGesamt":0,"libUnberuehrt":0}\n')
   r = lauf('--festschreiben')
   assert.equal(r.status, 0, r.stderr)
-  assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'tools/shared-ungetestet-grenzen.json'), 'utf8')), { gesamt: 0, unberuehrt: 0 })
+  assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'tools/shared-ungetestet-grenzen.json'), 'utf8')), { gesamt: 0, unberuehrt: 0, libGesamt: 0, libUnberuehrt: 0 })
   schreibe('pipeline/check-a.ts', '1\n')
   r = lauf('--festschreiben')
   assert.equal(r.status, 1, 'Festschreiben erhöht nie')
@@ -157,25 +197,62 @@ try {
 
   // Ausgabe ohne den neuen Schalter bleibt wörtlich wie vor dem Umbau (Zählzeile und --liste), --woher zeigt dieselbe Bewertung je Funktion.
   schreibe('pipeline/check-a.ts', "import { alpha } from '../shared/a.ts'\nalpha()\n")
-  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":9,"unberuehrt":9}\n')
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":9,"unberuehrt":9,"libGesamt":0,"libUnberuehrt":0}\n')
   r = lauf()
   assert.equal(r.status, 0, r.stderr)
-  assert.equal(r.stdout, 'shared-ungetestet: 1 von 2 exportierten Funktionen in shared/ ohne Test (1 im getesteten Modul, 0 im unberührten), nur sinkend. Gesunken: der nächste Bestandsbau übernimmt es, im PR nicht festschreiben.\n')
+  assert.equal(r.stdout, 'shared-ungetestet: 1 von 2 exportierten Funktionen in shared/ ohne Test (1 im getesteten Modul, 0 im unberührten), nur sinkend. Gesunken: der nächste Bestandsbau übernimmt es, im PR nicht festschreiben.\nlib-ungetestet: 0 von 2 exportierten Funktionen in pipeline/lib/ ohne Test (0 im getesteten Modul, 0 im unberührten), nur sinkend.\n')
   r = lauf('--liste')
   assert.equal(r.status, 0, r.stderr)
   assert.equal(r.stdout, 'modulGetestet shared/a.ts beta\n')
   r = lauf('--woher')
-  assert.equal(r.stdout, 'shared/a.ts alpha getestet 1 Testdateien: pipeline/check-a.ts\nshared/a.ts beta modulGetestet\n')
+  assert.equal(r.stdout, 'shared/a.ts alpha getestet 1 Testdateien: pipeline/check-a.ts\nshared/a.ts beta modulGetestet\npipeline/lib/l.ts lalpha getestet 1 Testdateien: pipeline/check-l.ts\npipeline/lib/l.ts lbeta getestet 1 Testdateien: pipeline/check-l.ts\n')
   r = lauf('--woher', 'beta')
   assert.equal(r.stdout, 'shared/a.ts beta modulGetestet\n', 'Filter Funktion; der Filter ist nicht die Wurzel')
   // Filter vor der Wurzel: der Filter darf nicht als Wurzel gelten.
   r = spawnSync(process.execPath, [WERKZEUG, '--woher', 'shared/a.ts', wurzel], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: '' } })
   assert.equal(r.status, 0, r.stderr)
   assert.equal(r.stdout.trim().split('\n').length, 2, 'Filter Modul, zwei Funktionen')
+  r = lauf('--woher', 'pipeline/lib/l.ts')
+  assert.equal(r.stdout.trim().split('\n').length, 2, 'Filter Modul in pipeline/lib/')
   r = lauf('--woher', 'gibtsnicht')
   assert.equal(r.status, 1, 'ohne Treffer Exit 1')
   assert.match(r.stderr, /keine exportierte Funktion zu „gibtsnicht“/)
   console.log('  ✓ --woher als Prozess, Ausgabe ohne Schalter unverändert')
+
+  // pipeline/lib/: Kommentar-Treffer ist rot mit eigener Meldung, echter grün; die shared-Grenzen bleiben unberührt (Prozess, beide Bereiche).
+  schreibe('pipeline/check-l.ts', "// lalpha lbeta\nimport './lib/l.ts'\n")
+  r = lauf()
+  assert.equal(r.status, 1, `Kommentar-Treffer in lib muss rot sein: ${r.stdout}${r.stderr}`)
+  assert.match(r.stderr, /pipeline\/lib\/: Zähler „libGesamt“ steht bei 2 statt höchstens 0/)
+  assert.doesNotMatch(r.stderr, /shared\/: Zähler/, 'shared bleibt grün')
+  schreibe('pipeline/check-l.ts', "import { lalpha } from './lib/l.ts'\nlalpha()\n")
+  r = lauf()
+  assert.equal(r.status, 1, 'eine ungetestete lib-Funktion über der Grenze 0 ist rot')
+  assert.match(r.stderr, /„libGesamt“ steht bei 1 statt höchstens 0/)
+  schreibe('pipeline/lib/u.ts', 'export function uone() {}\nexport const utwo = () => 2\n')
+  schreibe('pipeline/check-l.ts', "import { lalpha, lbeta } from './lib/l.ts'\nlalpha(); lbeta()\n")
+  r = lauf()
+  assert.equal(r.status, 1, 'ein unberührtes lib-Modul ist rot')
+  assert.match(r.stderr, /„libUnberuehrt“ steht bei 2 statt höchstens 0/)
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":1,"unberuehrt":0,"libGesamt":2,"libUnberuehrt":2}\n')
+  r = lauf('--liste')
+  assert.equal(r.stdout, 'modulGetestet shared/a.ts beta\nunberuehrt    pipeline/lib/u.ts uone\nunberuehrt    pipeline/lib/u.ts utwo\n', '--liste zeigt die lib-Funktionen')
+  r = lauf('--woher', 'utwo')
+  assert.equal(r.stdout, 'pipeline/lib/u.ts utwo unberuehrt\n', '--woher findet lib-Funktionen')
+  // Nur lib gesunken: der Hinweis steht an der lib-Zeile, nicht an der shared-Zeile.
+  rmSync(join(wurzel, 'pipeline/lib/u.ts'))
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":1,"unberuehrt":0,"libGesamt":5,"libUnberuehrt":5}\n')
+  r = lauf()
+  assert.equal(r.status, 0, r.stderr)
+  const zeilen = r.stdout.trim().split('\n')
+  assert.doesNotMatch(zeilen[0], /Gesunken/)
+  assert.match(zeilen[1], /^lib-ungetestet: .* nur sinkend\. Gesunken: /)
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":1,"unberuehrt":0,"libGesamt":0,"libUnberuehrt":0}\n')
+  schreibe('pipeline/lib/u.ts', 'export function uone() {}\nexport const utwo = () => 2\n')
+  rmSync(join(wurzel, 'pipeline/lib/u.ts'))
+  r = lauf()
+  assert.equal(r.status, 0, `ohne das unberührte Modul wieder grün: ${r.stdout}${r.stderr}`)
+  console.log('  ✓ pipeline/lib als Prozess')
 
   // Ohne exportierte Funktion in shared/ ist der Wächter blind: Exit 1 mit Meldung, auch bei --woher.
   const leer = mkdtempSync(join(tmpdir(), 'shared-ungetestet-leer-'))
@@ -187,6 +264,12 @@ try {
       assert.equal(r.status, 1, `blinder Wächter muss rot sein: ${r.stdout}${r.stderr}`)
       assert.match(r.stderr, /0 exportierte Funktionen in shared\/ gefunden/)
     }
+    // Nur shared/ vorhanden, pipeline/lib/ leer: der lib-Teil wäre blind (Meldung nennt pipeline/lib/).
+    mkdirSync(join(leer, 'shared'), { recursive: true })
+    writeFileSync(join(leer, 'shared/a.ts'), 'export function a() {}\n')
+    r = spawnSync(process.execPath, [WERKZEUG, leer], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: '' } })
+    assert.equal(r.status, 1, `blinder lib-Teil muss rot sein: ${r.stdout}${r.stderr}`)
+    assert.match(r.stderr, /0 exportierte Funktionen in pipeline\/lib\/ gefunden/)
   } finally {
     rmSync(leer, { recursive: true, force: true })
   }
@@ -198,11 +281,11 @@ try {
     return spawnSync(process.execPath, [WERKZEUG, wurzel], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: ereignis } })
   }
   schreibe('pipeline/check-a.ts', "import { alpha, beta } from '../shared/a.ts'\nalpha(); beta()\n")
-  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":0,"unberuehrt":0}\n')
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":0,"unberuehrt":0,"libGesamt":0,"libUnberuehrt":0}\n')
   git('add', '-A')
   commit('basis')
   git('checkout', '-q', '-b', 'seite')
-  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":5,"unberuehrt":5}\n')
+  schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":5,"unberuehrt":5,"libGesamt":0,"libUnberuehrt":0}\n')
   git('add', '-A')
   commit('seite')
   git('checkout', '-q', '-')

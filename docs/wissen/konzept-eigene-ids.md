@@ -70,7 +70,7 @@ Wo die AniList-ID heute in `public/data/` und darum herum steht und beim Umstell
 - **Außerhalb des Webs:** `data/news-historie.json`, Favoriten im Browser (`localStorage`) und im Worker (D1), Erweiterung (Meldungen nennen Titel), `shared/ics.ts`, `worker/src/mail-abschnitte.ts`, `templates.ts`, `pruefung-stand.ts`, RSS.
 - **Web:** rund 140 Stellen lesen `.id` (`grep -rnE "\.(id|anilistId|titleId)\b" web/src`).
 
-**Vorgehen, damit kein Schritt die Seite bricht:** (1a) ein Modul `shared/kennung.ts` mit `akVon(anilist)`, beim Schreiben der Ausgabe an genau einer Stelle je Datei angewandt; (1b) `bau-vergleich` bis auf die Schlüssel gleich; (1c) Web, Worker, Erweiterung und Favoriten-Umschreibung in einem Zug, weil sie dieselbe Datei lesen; (1d) Adressen `/t/<ak>/` und `/r/` entfällt. 1a bis 1d gehören in **eine** zusammenhängende Sitzung mit Live-Prüfung; als Nachtlauf ohne Beobachter ist das Risiko zu hoch (Favoriten gehen sonst verloren).
+**Vorgehen, damit kein Schritt die Seite bricht:** (1a) ein Modul `pipeline/lib/ausgabe-kennung.ts` (so gebaut; der zuerst geplante Ort shared/kennung.ts wurde nie angelegt) mit `akVon(anilist)`, beim Schreiben der Ausgabe an genau einer Stelle je Datei angewandt; (1b) `bau-vergleich` bis auf die Schlüssel gleich; (1c) Web, Worker, Erweiterung und Favoriten-Umschreibung in einem Zug, weil sie dieselbe Datei lesen; (1d) Adressen `/t/<ak>/` und `/r/` entfällt. 1a bis 1d gehören in **eine** zusammenhängende Sitzung mit Live-Prüfung; als Nachtlauf ohne Beobachter ist das Risiko zu hoch (Favoriten gehen sonst verloren).
 
 ## Stufe 1 umgesetzt (05.10.2026, Daniel: „los", Favoriten nur befristet)
 

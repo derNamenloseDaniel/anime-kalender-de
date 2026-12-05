@@ -67,6 +67,29 @@ try {
   pruefe('ohne MAL-Kennung warnt der Bau', warnungen.some((w) => w.includes('Keine MAL-Kennung an 1 Titeln')), warnungen)
   console.warn = echteWarnung
 
+  /* 2b. Quarantäne: Wer aus dem Hauptbestand hinter den Schalter verschoben wurde, bleibt als zurückgestellter Titel auch dort draußen (Lauf 47477051846: The One Piece). */
+  const verschoben = (id: number) => ({ id, titleRomaji: `Verschoben ${id}`, format: 'TV', jpYear: 2026, episodes: 12 }) as never
+  const verschobenIds = (): number[] => {
+    writeFileSync(join(tmp, 'data/cache/anilist-katalog.json'), JSON.stringify({ eintraege: [eintrag(4242)] }))
+    schreibeOhneSynchro(new Map(), [verschoben(900003), verschoben(900004)])
+    return (JSON.parse(readFileSync(join(tmp, 'public/data/ohne-synchro.json'), 'utf8')) as { id: number }[]).map((t) => t.id).filter((id) => id >= 900003)
+  }
+  pruefe('ohne Quarantäne landen beide Verschobenen hinter dem Schalter', verschobenIds().join() === '900003,900004', verschobenIds())
+  const quarantaeneDatei = join(tmp, 'quarantaene.json')
+  writeFileSync(quarantaeneDatei, JSON.stringify([{ titleId: 900003, pruefung: 'probe', grund: 'x', releases: [] }]))
+  process.env.BAU_QUARANTAENE = quarantaeneDatei
+  warnungen.length = 0
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
+  pruefe('ein zurückgestellter Verschobener fehlt hinter dem Schalter, der andere bleibt', verschobenIds().join() === '900004', verschobenIds())
+  pruefe('der gestrichene Verschobene wird mit Zahl und Kennung gemeldet (kein stiller Ausfall)', warnungen.some((w) => w.includes('1 verschobene(r) Titel zurückgestellt') && w.includes('900003') && !w.includes('900004')), warnungen)
+  console.warn = echteWarnung
+  delete process.env.BAU_QUARANTAENE
+  warnungen.length = 0
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
+  verschobenIds()
+  pruefe('ohne Quarantäne keine Meldung über gestrichene Verschobene', !warnungen.some((w) => w.includes('verschobene(r) Titel')), warnungen)
+  console.warn = echteWarnung
+
   /* 4. Kuratierte Quellen: kein `sagt` aus dem eigenen Termin. */
   const { quellenPflegen } = await import('./bau/nebendateien.ts')
   const release = {

@@ -12,6 +12,19 @@ export interface SynchroBelege {
   handJa: ReadonlySet<number>
 }
 
+/** Die Belege samt Heute (`shared/time.ts`): Ein Titel, dessen japanischer Start noch aussteht, bleibt hinter dem Toggle (`startAussteht`). */
+export type WiderspruchBelege = SynchroBelege & { heute: string }
+
+/**
+ * Der japanische Start liegt noch vor uns: Die Ankündigung bleibt hinter dem Toggle „ohne deutsche Synchro“ (Daniel, 15.08.2026, `bau/hinter-toggle.ts`),
+ * auch wenn aniSearch schon `d` führt (The One Piece, Netflix 02.2027, 05.12.2026). Eine Regel für die Auslieferungs-Invariante DD-06 und die Bestandswache;
+ * `jpStart` trägt der Katalogtitel, `jpStartTag` der aus dem Hauptbestand nachgetragene.
+ */
+export function startAussteht(t: Pick<Title, 'jpStart' | 'jpStartTag'>, heute: string): boolean {
+  const start = t.jpStart ?? t.jpStartTag
+  return !!start && start > heute
+}
+
 /** Der Grund, warum der Titel Synchro haben müsste, oder `undefined`. */
 export function synchroBeleg(t: Pick<Title, 'id' | 'anisearchId'>, b: SynchroBelege): string | undefined {
   const marke = b.nachTitel[String(t.id)] ?? (t.anisearchId ? b.nachAnisearch[String(t.anisearchId)] : undefined)
@@ -20,9 +33,10 @@ export function synchroBeleg(t: Pick<Title, 'id' | 'anisearchId'>, b: SynchroBel
   return undefined
 }
 
-/** Titel hinter dem Toggle „ohne deutsche Synchro“, für die ein Beleg Synchro sagt. */
-export function widerspruechlich(ohneSynchro: Title[], b: SynchroBelege): { titel: Title; grund: string }[] {
+/** Titel hinter dem Toggle „ohne deutsche Synchro“, für die ein Beleg Synchro sagt (ausgenommen: der Start steht aus). */
+export function widerspruechlich(ohneSynchro: Title[], b: WiderspruchBelege): { titel: Title; grund: string }[] {
   return ohneSynchro.flatMap((titel) => {
+    if (startAussteht(titel, b.heute)) return []
     const grund = synchroBeleg(titel, b)
     return grund ? [{ titel, grund }] : []
   })

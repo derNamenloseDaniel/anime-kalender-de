@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
-import { widerspruechlich, widerspruchText, type SynchroBelege } from './lib/synchro-widerspruch.ts'
+import { startAussteht, widerspruechlich, widerspruchText, type WiderspruchBelege } from './lib/synchro-widerspruch.ts'
 
 let fehler = 0
 const pruefe = (ok: boolean, text: string) => {
@@ -16,9 +16,9 @@ const pruefe = (ok: boolean, text: string) => {
   fehler++
   console.error(`  ✖ ${text}`)
 }
-const titel = (id: number, anisearchId?: number) => ({ id, anisearchId, titleRomaji: `Probe ${id}` }) as unknown as Title
-const belege = (b: Partial<SynchroBelege>): SynchroBelege => ({ nachAnisearch: {}, nachTitel: {}, handJa: new Set(), ...b })
-const ids = (t: Title[], b: SynchroBelege) => widerspruechlich(t, b).map((x) => x.titel.id).join()
+const titel = (id: number, anisearchId?: number, extra: Partial<Title> = {}) => ({ id, anisearchId, titleRomaji: `Probe ${id}`, ...extra }) as unknown as Title
+const belege = (b: Partial<WiderspruchBelege>): WiderspruchBelege => ({ nachAnisearch: {}, nachTitel: {}, handJa: new Set(), heute: '2026-12-05', ...b })
+const ids = (t: Title[], b: WiderspruchBelege) => widerspruechlich(t, b).map((x) => x.titel.id).join()
 
 console.log('\nSynchro-Widerspruch: reine Regel')
 pruefe(ids([titel(900001, 800001)], belege({ nachAnisearch: { '800001': 'd' } })) === '900001', 'aniSearch-Marke d (Schlüssel aniSearch-Kennung) → Widerspruch')
@@ -29,6 +29,17 @@ pruefe(ids([titel(900005)], belege({ nachTitel: { '900005': 'd' } })) === '90000
 pruefe(ids([titel(900006)], belege({ nachTitel: { '900007': 'd' } })) === '', 'Marke eines anderen Titels → kein Widerspruch')
 pruefe(ids([titel(900008)], belege({ handJa: new Set([900008]) })) === '900008', 'Handbeleg dub: true → Widerspruch')
 pruefe(ids([titel(900009), titel(900010, 800010), titel(900011, 800011)], belege({ nachAnisearch: { '800011': 'd' } })) === '900011', 'nur der betroffene Titel unter mehreren')
+// The One Piece (WIT, Netflix 02.2027): aniSearch führt `d`, der Start steht aus -> bleibt hinter dem Toggle (wie DD-06 in der Auslieferung).
+const d = belege({ nachAnisearch: { '800020': 'd' }, nachTitel: { '900022': 'd' } })
+pruefe(ids([titel(900020, 800020, { jpStart: '2027-02-04' })], d) === '', 'Start steht aus (jpStart) + Marke d -> kein Widerspruch')
+pruefe(ids([titel(900021, 800020, { jpStartTag: '2027-02-04' })], d) === '', 'Start steht aus (jpStartTag, aus dem Hauptbestand nachgetragen) + Marke d -> kein Widerspruch')
+pruefe(ids([titel(900022, undefined, { jpStart: '2027-02-04' })], d) === '', 'Start steht aus + Marke über die Titel-Kennung -> kein Widerspruch')
+pruefe(ids([titel(900008, undefined, { jpStart: '2027-02-04' })], belege({ handJa: new Set([900008]) })) === '', 'Start steht aus + Handbeleg dub: true -> kein Widerspruch (wie DD-06)')
+pruefe(ids([titel(900023, 800020, { jpStart: '2026-12-04' })], d) === '900023', 'Start gestern + Marke d -> Widerspruch')
+pruefe(ids([titel(900024, 800020, { jpStart: '2026-12-05' })], d) === '900024', 'Start heute + Marke d -> Widerspruch (der Start ist erreicht)')
+pruefe(ids([titel(900025, 800020, { jpStart: '2026-12-06' })], d) === '', 'Start morgen + Marke d -> kein Widerspruch')
+pruefe(ids([titel(900026, 800020)], d) === '900026', 'ohne bekannten Start gilt kein Aufschub -> Widerspruch')
+pruefe(startAussteht({ jpStart: '2026-12-01', jpStartTag: '2027-01-01' }, '2026-12-05') === false, 'jpStart geht vor jpStartTag')
 const text = widerspruchText(titel(900012, 800012), 'aniSearch-Marke „d“')
 pruefe(['Probe 900012', '900012', '800012', 'aniSearch-Marke „d“', 'Zu tun'].every((s) => text.includes(s)), 'Meldung nennt Titel, beide Kennungen, Beleg und Handlung')
 
@@ -43,9 +54,11 @@ const lauf = (ohne: Title[]) => {
   writeFileSync(join(ordner, 'public', 'data', 'ohne-synchro.json'), JSON.stringify(ohne))
   return spawnSync(process.execPath, ['--import', 'tsx', join(wurzel, 'pipeline', 'check-synchro-widerspruch-bestand.ts')], { cwd: wurzel, encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: ordner } })
 }
-const rot = lauf([titel(900001, 800001), titel(900003, 800003)])
+const rot = lauf([titel(900001, 800001, { jpStart: '2000-01-01' }), titel(900003, 800003)])
 pruefe(rot.status === 1 && rot.stdout.includes('VERSTÖSSE: 1') && rot.stderr.includes('Titel 900001') && !rot.stderr.includes('Titel 900003'), `Prozess: Titel mit Marke d → Exit 1, nur dieser genannt — ${rot.stderr.trim().slice(0, 100)}`)
 pruefe(rot.stdout.includes('"titleId":900001') && rot.stdout.includes('QUARANTAENE'), 'Prozess: Titel wird zur Quarantäne gemeldet')
+const aussteht = lauf([titel(900001, 800001, { jpStart: '2999-01-01' })])
+pruefe(aussteht.status === 0 && aussteht.stdout.includes('VERSTÖSSE: 0'), `Prozess: Marke d, Start steht aus (2999) -> Exit 0 — ${aussteht.stderr.trim().slice(0, 100)}`)
 const gruen = lauf([titel(900003, 800003), titel(900099)])
 pruefe(gruen.status === 0 && gruen.stdout.includes('VERSTÖSSE: 0') && gruen.stdout.includes('keiner der 2 Titel'), `Prozess: nur p und ohne Marke → Exit 0 — ${gruen.stderr.trim().slice(0, 100)}`)
 pruefe(lauf([]).status === 0, 'Prozess: leere Datei → Exit 0')

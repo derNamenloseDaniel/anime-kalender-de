@@ -173,6 +173,7 @@ function mitProtokoll(f: () => void): string {
   )
   const ohne = unbedingteAufrufe(quelle('./bau/nebendateien.ts'), 'schreibeOhneSynchro')
   pruefe('nebendateien: ohne-synchro ohne zurückgestellte Titel', args(ohne, 'ohneZurueckgestellte') === 'ladeKatalogEintraege()', args(ohne, 'ohneZurueckgestellte'))
+  pruefe('nebendateien: auch die Verschobenen ohne zurückgestellte Titel (Laufzeitfall: check-nebendateien-laufzeit.ts)', ohne.some((x) => x.name === 'ohneZurueckgestellte' && x.args.join('|') === 'verschobenRoh'), ohne.filter((x) => x.name === 'ohneZurueckgestellte').map((x) => x.args))
   // check-handbelege ist ein Skript ohne Funktion: der Aufruf als Anweisung auf oberster Ebene, nur einmal.
   const hand = unbedingteAufrufe(`function datei() {\n${quelle('./check-handbelege.ts').replace(/^import .*$/gm, '')}\n}`, 'datei').filter((x) => x.name === 'pruefeVerwaiste')
   const sollHand = 'loadDubChecks()|mitZurueckgestellten(new Set([...titel, ...hinterToggle].map((t) => t.id)))'

@@ -149,3 +149,68 @@ Die Vermutung des Auftrags stimmt für 30 Einträge (Produktzusätze). Nicht sti
 | 111 | 2027-01-15 | disc | Jujutsu Kaisen: Hidden Inventory / Premature Death | ohneTitel | a | 192809 Jujutsu Kaisen: Hidden Inventory / Premature Death – The Movie (Schreibweise „+“ gegen „/“) | bleibt Verlust (ohneTitel) |
 | 112 | 2027-01-15 | disc | The Rising of the Shield Hero | ohneTeil | c | Titel im Bestand, Staffel oder Teil fehlt dort | unverändert (ohneTeil) |
 | 113 | 2026-12-18 | disc | Fate/stay night: Heaven’s Feel | ohneTitel | a | 20791 / 21718 / 21719 Heaven’s Feel I–III (drei Filme) | bleibt Verlust (ohneTitel) |
+
+## Belege (Rohausgaben, Prüfer-Auflagen A1 und A3)
+
+### A1: Test gegen die Fassung von origin/zug (Zusatz-Pfad fehlt), `npx tsx pipeline/check-anime2you-produktzusatz.ts`
+
+```
+  ✖ Sakamoto Days Vol. 1: Termin am Titel 177709 (nicht am „Teil 2“), Artikeladresse als sources — gefunden: {"releases":[],"belege":[],"verluste":[{"v":{"titel":
+  ✖ kein Verlust mehr
+  ✖ Horimiya Staffel 1 geht an den Titel ohne Zahl — gefunden: {"gelesen":1,"ohneTitel":1,"uebernommen":0}
+  ✖ Spy x Family Staffel 2 geht an den Titel „Staffel 2“, nicht an den ohne Zahl — gefunden: []
+  ✖ Mushoku Tensei: zwei Titel gleichen Namens bleiben mehrdeutig — gefunden: {"gelesen":1,"ohneTitel":1,"uebernommen":0}
+  ✖ Sakamoto Days – Staffel 2: der Titel trägt keine 2, also ohneTeil statt Termin an Staffel 1 — gefunden: {"gelesen":1,"ohneTitel":1,"uebernommen":0}
+6 Zusicherung(en) verletzt.
+```
+
+### A1: Mutation 1 (Rückfall auf den Kopf entfernt, in anime2you-uebernahme.ts: return zuordnenGenau(z.kopf, tag, index) wird return 'ohneTitel')
+
+```
+  ✖ Sakamoto Days Vol. 1: Termin am Titel 177709 (nicht am „Teil 2“), Artikeladresse als sources — gefunden: {"r
+  ✖ kein Verlust mehr
+  ✖ Horimiya Staffel 1 geht an den Titel ohne Zahl — gefunden: {"gelesen":1,"ohneTitel":1,"uebernommen":0}
+  ✖ Mushoku Tensei: zwei Titel gleichen Namens bleiben mehrdeutig — gefunden: {"gelesen":1,"ohneTitel":1,"uebernomme
+  ✖ Sakamoto Days – Staffel 2: der Titel trägt keine 2, also ohneTeil statt Termin an Staffel 1 — gefunden: {"gel
+5 Zusicherung(en) verletzt.
+```
+
+### A1: Mutation 2 (anime2you-produktzusatz.ts: 'bis' und 'und' unter die Ausgabewörter)
+
+```
+  ✖ Gegenprobe: Staffelbereich („Staffel 17 bis 19“) ist keine einzelne Staffel
+  ✖ Gegenprobe: „Staffel 1 und 2“ in einer Box
+2 Zusicherung(en) verletzt.
+```
+
+### A1: Mutation 3 (anime2you-produktzusatz.ts: 'eclipse' und 'the' unter die Ausgabewörter)
+
+```
+  ✖ Gegenprobe: fremdes Wort im Zusatz („The Eclipse Edition“)
+  ✖ Berserk – The Eclipse Edition: kein Termin, Verlust ohneTitel (fremdes Wort im Zusatz) — gefunden: {"gelesen":
+2 Zusicherung(en) verletzt.
+```
+
+### A3: Datenbilanz des echten Baus (Bot-Kommentar `pr-datenbilanz`, Kommentar 7444958250, Abruf 05.12.2026 21:00)
+
+```
+<!-- pr-datenbilanz -->
+## Datenbilanz gegen die Basis (frischer Bau der Basis)
+
+| Kennung | Titel | termin | weg | sprache | titel | Erklärt durch |
+|---|---|---|---|---|---|---|
+| 1548 | queen-millennia-1548 | + |  |  |  | PR-Text |
+| 9041 | infinite-stratos-9041 | + |  |  |  | PR-Text |
+| 107420 | infinite-dendrogram-107420 | + |  |  |  | PR-Text |
+| 130003 | bocchi-the-rock-130003 | + |  |  |  | PR-Text |
+| 177709 | sakamoto-days-177709 | + |  |  |  | PR-Text |
+
+**Summe:** 5 geänderte Titel (termin 5, weg 0, sprache 0, titel 0); erklärt 5, **unerklärt 0**.
+
+- „Bilanz: 5 Titel gewinnen Termin (Disc). Bilanz: 28 Lesungen werden `schonBelegt` statt Verlust (kein Terminwechsel). Zuordnung gegengelesen: je Lesung der gefundene Titel mit Kennung im Bericht und am Zitat (z. B. Sakamoto Days Vol. 1 → 177709, nicht „Teil 2“ 184237; Spy x Family Staffel 2 → 158927; Kaiju No.8 Staffel 2 → 178754; Mushoku Tensei bleibt mehrdeutig).“: passt zur Messung
+
+🟢 Jede Änderung ist erklärt.
+
+```
+
+Zählbasis „25 schon belegt“: 30 gelöste Lesungen minus 5 Titel mit neuem Termin (echter Bau). Die „28“ in der PR-Beschreibung (Abschnitt Datenbilanz, erste Fassung) ist der Wert der Nachrechnung (30 minus 2).

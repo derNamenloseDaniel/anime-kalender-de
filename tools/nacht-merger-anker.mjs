@@ -36,6 +36,24 @@ function testMerge(gh, repo, nummer) {
 }
 
 /**
+ * Text von `pfad` am Stand `ref` (404 = null: die Datei gibt es dort nicht), je Lauf im `speicher` gemerkt. Mit `kennung` (Blob einer Liste) wird der Blob
+ * gelesen und unter der Kennung gemerkt, sonst der Pfad am Stand.
+ */
+function liesAm(gh, repo, pfad, ref, speicher, kennung) {
+  const schluessel = kennung ?? `${ref}:${pfad}`
+  if (speicher.has(schluessel)) return speicher.get(schluessel)
+  let text
+  try {
+    text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${ref}`, '-H', ROH])
+  } catch (e) {
+    if (!/HTTP 404/.test(String(e.message))) throw e
+    text = null
+  }
+  speicher.set(schluessel, text)
+  return text
+}
+
+/**
  * Lesefunktion `lies(pfad)` und Listenverzeichnis `listen()` am Stand `{ basis, kopf, pfade }`: Pfade aus `pfade` vom `kopf`, alle anderen von `basis`
  * (beim Test-Merge sind beide gleich). Listen der Basis über ihre Blob-Kennung (gemerkt), alles andere über den Pfad; 404 = null (Datei gibt es dort nicht).
  */
@@ -45,18 +63,7 @@ function lieser(gh, repo, { basis, kopf, pfade }, speicher) {
   const geaendert = new Set(pfade)
   const lies = (pfad) => {
     const vomKopf = geaendert.has(pfad)
-    const kennung = vomKopf ? undefined : blob.get(pfad)
-    const schluessel = kennung ?? `${vomKopf ? kopf : basis}:${pfad}`
-    if (speicher.has(schluessel)) return speicher.get(schluessel)
-    let text
-    try {
-      text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${vomKopf ? kopf : basis}`, '-H', ROH])
-    } catch (e) {
-      if (!/HTTP 404/.test(String(e.message))) throw e
-      text = null
-    }
-    speicher.set(schluessel, text)
-    return text
+    return liesAm(gh, repo, pfad, vomKopf ? kopf : basis, speicher, vomKopf ? undefined : blob.get(pfad))
   }
   return { lies, listen: () => [...blob.keys()] }
 }

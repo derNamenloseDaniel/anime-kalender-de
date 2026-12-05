@@ -970,3 +970,8 @@ Zählbasis: `node tools/maengel.mjs --top 20` am Stand `origin/zug` vom 04.12.20
 - **Buschbabies (2913), Angriff der Dino Monster (4073), Infamomo (10019036), Bakugan: Evolutions (10020252/10020253):** Anime2You-Suche (`tools/anime2you-suche.mjs suche`) ohne Treffer zum Titel; Wikipedia-Suche ohne Seite zum Titel. Offen.
 - **Demon Slayer (10014215, 10016194, 10016195):** unverändert gegenüber 25.11. und 29.11.2026 (Prime-Seite nicht erreichbar). Offen.
 - **Wiedervorlage:** sobald `zeichentrickserien.de`, JustWatch oder `bluray-disc.de` erreichbar sind (Seitenabruf, Gegenprobe), oder eine Entscheidung zur Weg-Art „vergangene TV-Sendung“ vorliegt.
+
+## `seit` ist für ältere Mängel kein echtes Alter (05.12.2026)
+
+Das Register beginnt am 16.11.2026 (`seit` = erster Bau, der den Mangel sah, siehe „Datenform“). Gemessen an `data/maengel.json` (`zeilen`, `zug` `f190eedb2d`, 05.12.2026, 4.800 Zeilen): von 1.957 offenen Zeilen tragen 1.734 `seit` 2026-11-16, darunter 148 von 169 offenen Hand-Zeilen (`wer` `hand:…`), 328 von 348 offenen Zeilen von Daniel und 1.258 von 1.440 automatischen. Ein Mangel mit diesem Datum ist also höchstens 19 Tage alt gemessen, in Wahrheit unbekannt alt. Der Auftrag nannte „alle 150“ offenen Hand-Zeilen; die Zählung an `zug` ergibt 148 von 169, die Abweichung ist ungeklärt (anderer Datenstand oder andere Abgrenzung).
+- **Regel:** Aus `seit` kein „so lange offen“ ableiten und keine Alterswarnung darauf bauen, solange `seit` = 2026-11-16 ist; erst Zeilen mit späterem `seit` messen wirklich. Auswertungen nach Alter trennen „seit Registerbeginn“ von „seit dem Datum“.

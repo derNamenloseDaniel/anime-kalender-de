@@ -12,7 +12,7 @@
  */
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
-import { NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
 
 export const HOECHSTENS_VORGABE = 3
 /** Übernahme-Anstöße (Prüfer-Läufe) je Lauf: jeder ist ein Actions-Lauf, nicht mehr als beim Merge */
@@ -161,6 +161,15 @@ export function markiereNachpruefung(welt, nummer) {
   }
 }
 
+/** Jeder gemergte PR bekommt das Label `nacht-merger` (Erkennungsmerkmal eigener Merges); scheitert es, nur eine Warnzeile: der Merge gilt, der Lauf bleibt grün. */
+export function markiereMerger(welt, nummer) {
+  try {
+    welt.markiere(nummer, MERGER_LABEL)
+  } catch (e) {
+    welt.zeile(`MERGER-LABEL FEHLGESCHLAGEN #${nummer}: ${String(e.message).split('\n')[0]}`)
+  }
+}
+
 /**
  * REVIEW_REQUIRED nach einem Main-Nachzug (Ruleset `dismiss_stale`, Dirigent-Nachtrag 7218441221): Das Prüfer-Ok liegt am Vorgänger-Kopf, die Kette am neuen
  * ist grün. Dann startet der Merger den Prüfer-Lauf (`pr-pruefer.yml`, seine Übernahme schreibt bei gleichem eigenem Diff das Ok neu), sofern nicht schon
@@ -260,6 +269,7 @@ function mergeKandidat(welt, pr, z) {
   }
   z.gemergt.push(pr.nummer)
   welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
+  markiereMerger(welt, pr.nummer)
   if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
 }
 

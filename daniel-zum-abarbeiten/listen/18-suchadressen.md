@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-04 · 19 offen_
+_Stand 2026-12-05 · 11 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -10,20 +10,6 @@ der Titel beim Anbieter wirklich liegt.
 Bei Prime zählt nur eine Video-Adresse (/gp/video/detail/… oder primevideo.com/detail/…);
 hinter einem /dp/ kann eine DVD liegen.
 
-## Aesthetica of a Rogue Hero
-
-- Anbieter: **primevideo** · unser Titel 13161
-- war verlinkt als: <https://www.amazon.de/s?k=Aesthetica%20of%20a%20Rogue%20Hero&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0GVKRLHXX?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Ame & Yuki: Die Wolfskinder
-
-- Anbieter: **primevideo** · unser Titel 12355
-- war verlinkt als: <https://www.amazon.de/s?k=Ame%20%26%20Yuki%3A%20Die%20Wolfskinder&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0FGHMWPZF?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
 ## Angel’s Egg
 
 - Anbieter: **primevideo** · unser Titel 885
@@ -31,37 +17,10 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/dp/B0GYJGQQY5?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
-## Attack on Titan
-
-- Anbieter: **primevideo** · unser Titel 16498
-- war verlinkt als: <https://www.amazon.de/s?k=Attack%20on%20Titan&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/gp/video/detail/0OBFWER39MSK6AW8LH870ZI3IY?ref_=atv_dl_rdr> — passt das?
-- **Antwort:** 
-
-## Azumanga Daioh
-
-- Anbieter: **primevideo** · unser Titel 66
-- war verlinkt als: <https://www.amazon.de/s?k=Azumanga%20Daioh&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0F47C5999?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
 ## Chrono Crusade
 
 - Anbieter: **primevideo** · unser Titel 60
 - war verlinkt als: <https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video>
-- **Antwort:** 
-
-## Der Junge und das Biest
-
-- Anbieter: **primevideo** · unser Titel 20981
-- war verlinkt als: <https://www.amazon.de/s?k=Der%20Junge%20und%20das%20Biest&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0FSXMD884?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Gantz
-
-- Anbieter: **primevideo** · unser Titel 384
-- war verlinkt als: <https://www.amazon.de/s?k=Gantz&i=instant-video>
 - **Antwort:** 
 
 ## Gunslinger Girl
@@ -90,20 +49,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 1638
 - war verlinkt als: <https://www.amazon.de/s?k=Peter%20Pan&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0HKZH6CGM?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Samurai Girls
-
-- Anbieter: **primevideo** · unser Titel 8277
-- war verlinkt als: <https://www.amazon.de/s?k=Samurai%20Girls&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0DP5DZW86?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Summer Wars
-
-- Anbieter: **primevideo** · unser Titel 5681
-- war verlinkt als: <https://www.amazon.de/s?k=Summer%20Wars&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0FR3Z2WXC?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Trinity Blood

@@ -8,7 +8,7 @@ import type { Title } from '../shared/types.ts'
 import type { Aussage } from './lib/aussagen.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { termineAusClaude, schreibeLeserSchatten } from './bau/claude-termine.ts'
-import { ABNAHME_TAGE, abweichungen, ergaenzeProtokoll, FAELLE_JE_LAUF, gegenstueck, GRENZE_QUOTE, leserBelegAussagen, leserFuerBau, leserScharf, leserVorschlag, MIN_PAARE, schattenLauf, SCHALTER } from './lib/anime2you-leser.ts'
+import { ABNAHME_TAGE, abweichungen, ergaenzeProtokoll, FAELLE_JE_LAUF, gegenstueck, GRENZE_QUOTE, leserBelegAussagen, leserFuerAbgabe, leserFuerBau, leserScharf, leserVorschlag, MIN_PAARE, schattenLauf, SCHALTER } from './lib/anime2you-leser.ts'
 import { gibSynchroBelegeAb } from './lib/synchro-beleg-abgabe.ts'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -158,7 +158,11 @@ const quelltext08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url)
 pruefe('Phase 08 schreibt die Schattenzeile nach dem Aufruf von termineAusClaude', quelltext08.indexOf('schreibeLeserSchatten(ausClaude.leser)') > quelltext08.indexOf('termineAusClaude(titles, releases)') && quelltext08.indexOf('termineAusClaude(titles, releases)') > 0)
 
 const quelltextExtraktion = readFileSync(new URL('./anime2you-extraktion.ts', import.meta.url), 'utf8')
-pruefe('Die Abgabe der Synchro-Belege bekommt Leser-Aussagen und den Schalter (Aufrufer ist `main()`, daher am Quelltext)', quelltextExtraktion.includes('leser: {') && quelltextExtraktion.includes('scharf: leserScharf(),') && quelltextExtraktion.includes("'data/proposals/aussagen.json'"))
+pruefe('Die Abgabe der Synchro-Belege in `belegeAbgeben` bekommt Leser-Aussagen und Schalter über `leserFuerAbgabe` (Aufrufer hängt an `process.argv`, daher am Quelltext)', quelltextExtraktion.includes("leser: leserFuerAbgabe(readJson<{ aussagen?: LeserEintrag[] }>('data/proposals/aussagen.json', {}), frisch),") && quelltextExtraktion.indexOf('leser: leserFuerAbgabe(') > quelltextExtraktion.indexOf('gibSynchroBelegeAb({') && quelltextExtraktion.indexOf('leser: leserFuerAbgabe(') < quelltextExtraktion.indexOf('gibSynchroAnkuendigungenAb({'))
+const roh = { aussagen: [{ ergebnis: aussage({ quelle: { url: QUELLE, veroeffentlicht: '2026-11-01', leser: 'anime2you-sammel' } }) }, { ergebnis: aussage({ quelle: { url: QUELLE, veroeffentlicht: '2026-10-31', leser: 'anime2you-sammel' } }) }, {}, null] } as never
+const abgabe = leserFuerAbgabe(roh, '2026-11-01', false)
+pruefe('leserFuerAbgabe: genau die Aussagen ab dem Stichtag (Grenze eingeschlossen), Einträge ohne Ergebnis fallen weg, Schalter wird durchgereicht', abgabe.aussagen.length === 1 && abgabe.aussagen[0]!.quelle.veroeffentlicht === '2026-11-01' && abgabe.scharf === false && leserFuerAbgabe(roh, '2026-11-01', true).scharf === true && leserFuerAbgabe(roh, '2026-11-02', false).aussagen.length === 0)
+pruefe('leserFuerAbgabe: fehlende oder kaputte Datei ergibt keine Aussagen, Schalter aus der Umgebung ohne Angabe aus', leserFuerAbgabe(undefined, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe({ aussagen: 'x' as never }, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe(roh, '2026-11-01').scharf === leserScharf())
 
 console.log('\nSynchro-Beleg: nur scharf')
 const bau = leserFuerBau([aussage(), aussage({ titel: 'Pet', datum: '2026-11-13' })], [claude()])

@@ -223,6 +223,12 @@ export function leserBelegAussagen(aussagen: Aussage[], claude: GespeicherterVor
   return { vorschlaege: scharf ? kandidaten : [], anzahl: kandidaten.length }
 }
 
+/** Die Eingabe der Beleg-Abgabe (`gibSynchroBelegeAb`, Option `leser`): die Aussagen seit `frisch` (einschließlich) und der Schalter; Einträge ohne Ergebnis fallen weg. */
+export function leserFuerAbgabe(roh: { aussagen?: LeserEintrag[] } | undefined, frisch: string, scharf: boolean = leserScharf()): { aussagen: Aussage[]; scharf: boolean } {
+  const liste = Array.isArray(roh?.aussagen) ? roh!.aussagen : []
+  return { aussagen: liste.flatMap((e) => (e?.ergebnis?.quelle && e.ergebnis.quelle.veroeffentlicht >= frisch ? [e.ergebnis] : [])), scharf }
+}
+
 export interface LeserProtokoll {
   format: 1
   hinweis: string

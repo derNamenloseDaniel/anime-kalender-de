@@ -1,5 +1,5 @@
 {
-  "anzahl": 21,
+  "anzahl": 22,
   "serien": [
     {
       "showId": 444,
@@ -167,6 +167,13 @@
       "title": "Yakari",
       "originalTitle": "Yakari",
       "grund": "kein-kandidat",
+      "kandidaten": []
+    },
+    {
+      "showId": 1313,
+      "title": "Rascal Does Not Dream of Bunny Girl Senpai",
+      "originalTitle": "Seishun Buta Yarō wa Bunny Girl-senpai no Yume wo Minai",
+      "grund": "titelliste-fehlt",
       "kandidaten": []
     }
   ]

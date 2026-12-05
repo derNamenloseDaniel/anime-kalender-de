@@ -104,7 +104,7 @@ assert.equal(trendZeilen(reg({}), reg({ neu: zaehler(5, 0, 0) })).length, 1, 'Ar
 assert.equal(trendZeilen(reg({ a: zaehler(5, 1, 1) }), reg({ a: zaehler(5, 1, 1) })).length, 1, 'Art ohne Änderung: keine Zeile')
 
 /* Git-Lesen in Wegwerf-Repos (mkdtemp, nie unter data/): Standard-Vorstand und --gegen. */
-const gitIn = (ordner, ...a) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+const gitIn = (ordner, ...a) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const schreibe = (ordner, z, text) => {
   mkdirSync(join(ordner, 'data'), { recursive: true })
   writeFileSync(join(ordner, 'data/maengel.json'), JSON.stringify(reg(z)))

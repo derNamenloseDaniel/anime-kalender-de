@@ -40,7 +40,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.dub !== undefined) continue",
     "ersetze": "false) continue",
-    "nr": 1
+    "zeile": 24
    }
   ]
  },
@@ -51,7 +51,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.dub !== undefined) continue",
     "ersetze": "false) continue",
-    "nr": 2
+    "zeile": 73
    }
   ]
  },
@@ -62,7 +62,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.dub !== undefined) continue",
     "ersetze": "false) continue",
-    "nr": 3
+    "zeile": 110
    }
   ]
  },
@@ -73,7 +73,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.platform !== 'crunchyroll' || s.dub",
     "ersetze": "false || s.dub",
-    "nr": 1
+    "zeile": 24
    }
   ]
  },
@@ -84,7 +84,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.platform !== 'crunchyroll' || s.dub",
     "ersetze": "false || s.dub",
-    "nr": 2
+    "zeile": 73
    }
   ]
  },
@@ -95,7 +95,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "s.platform !== 'crunchyroll' || s.dub",
     "ersetze": "false || s.dub",
-    "nr": 3
+    "zeile": 110
    }
   ]
  },
@@ -206,7 +206,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "if (!passt) continue",
     "ersetze": "if (false) continue",
-    "nr": 1
+    "zeile": 38
    }
   ]
  },
@@ -697,7 +697,7 @@
     "datei": "pipeline/lib/cr-abruf-logik.ts",
     "suche": "(antwort?.data ?? []).flatMap((g: Lose) => g.items ?? []))",
     "ersetze": "(antwort?.data ?? []).flatMap((g: Lose) => g.items))",
-    "nr": 1
+    "zeile": 126
    }
   ]
  },

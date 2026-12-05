@@ -4,6 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { normalisierePfad, planeMutant } from './mutationslaeufer.mjs'
 import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, testsFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
 
 const fehler = []
@@ -56,6 +57,15 @@ pruefe('Name Aufruf entfernt', namen('weg(x)').includes('a.mjs:1 Aufruf entfernt
 pruefe('Name Argumente trägt den Aufruf', namen('x = foo(a, b)').includes('a.mjs:1 Argumente getauscht foo'))
 pruefe('Gleichstand ?: erzeugt genau einen Mutanten (Zahlen 5 und 7 dazu)', mutantenListe('a.mjs', 'x = c ? y : z', new Set([1])).length === 1)
 pruefe('.tsx-Datei mit JSX wird gelesen', mutantenListe('a.tsx', 'const x = <div>{a && b}</div>', new Set([1])).length === 1)
+// Q9d: der Läufer verlangt bei mehreren Fundstellen die Zeile; die Sonde (Dateianfang) und die erzeugten Mutanten lösen damit auf.
+const wiederholt = `${'x'.repeat(20)}\n${'x'.repeat(20)}\n`
+for (const [datei, text] of [['a.mjs', wiederholt], ['b.mjs', `${'y'.repeat(25)}\n${'y'.repeat(25)}\n`]]) {
+  const sonde = sondenFuer([{ aenderungen: [{ datei }] }], () => text)[0]
+  const geplant = planeMutant({ aenderungen: sonde.aenderungen }, new Map([[normalisierePfad(datei, '/w'), Buffer.from(text)]]), '/w')
+  pruefe(`Sonde ${datei}: Anfang doppelt in der Datei, Läufer trifft Zeile 1`, geplant.urteil === undefined && [...geplant.texte.values()][0].startsWith("throw new Error('diff-mutanten-sonde')\n"))
+}
+const ohneZeile = mutantenListe('a.mjs', 'f(a && b)\nf(a && b)', new Set([2])).filter((m) => m.name.includes('&&'))[0].aenderungen
+pruefe('erzeugter Mutant trägt zeile und löst gegen den Läufer auf', ohneZeile[0].zeile === 2 && planeMutant({ aenderungen: ohneZeile }, new Map([[normalisierePfad('a.mjs', '/w'), Buffer.from('f(a && b)\nf(a && b)')]]), '/w').urteil === undefined)
 pruefe('gleicher Text auf früherer Zeile zählt nicht mit', mutantenListe('a.mjs', 'f(a && b)\nf(a && b)', new Set([2]))[0].aenderungen[0].nr === undefined)
 const drei = mutantenListe('a.mjs', 'x = (a && b) + (a && b) + (a && b)', new Set([1])).filter((m) => m.name.includes('&&'))
 pruefe('drei gleiche Ausdrücke: nr 1, 2, 3', drei.length === 3 && drei[0].aenderungen[0].nr === 1 && drei[2].aenderungen[0].nr === 3)

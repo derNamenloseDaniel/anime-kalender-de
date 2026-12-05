@@ -2548,6 +2548,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1078010": {
+      "am": "2026-12-05",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1078057": {
       "am": "2026-11-29",
       "vorschlaege": 0
@@ -2696,6 +2701,10 @@
     "1079536": {
       "am": "2026-12-02",
       "vorschlaege": 7
+    },
+    "1079563": {
+      "am": "2026-12-05",
+      "vorschlaege": 6
     },
     "1079606": {
       "am": "2026-12-02",
@@ -20518,7 +20527,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen"
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 09:10 (Artikel 1077600), 09:10 (Artikel 1079563) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -20542,7 +20552,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen"
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600) – gegenlesen",
+        "Uhrzeit widerspricht 11:05 (Artikel 1077600), 11:05 (Artikel 1079563) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -20566,7 +20577,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen"
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075) – gegenlesen",
+        "Uhrzeit widerspricht 12:55 (Artikel 1077600), 12:55 (Artikel 1078075), 12:55 (Artikel 1079563) – gegenlesen"
       ],
       "artikelId": "1079536",
       "artikel": "ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026",
@@ -21782,6 +21794,147 @@
       "quelle": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
       "veroeffentlicht": "2026-12-04",
       "gelesenAm": "2026-12-04"
+    },
+    {
+      "titel": "Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram",
+      "zitat": "4. Dezember um 20:15 Uhr: »Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram« Laufzeit: 110 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-04",
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "My Hero Academia: Two Heroes",
+      "zitat": "11. Dezember um 20:15 Uhr: »My Hero Academia: Two Heroes« Laufzeit: 96 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-11",
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "My Hero Academia: Heroes Rising",
+      "zitat": "18. Dezember um 20:15 Uhr: »My Hero Academia: Heroes Rising« Laufzeit: 104 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-18",
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "24. Dezember um 09:10 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "09:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 07:30 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Ponyo – Das große Abenteuer am Meer",
+      "zitat": "24. Dezember um 11:05 Uhr: »Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "11:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 09:25 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "24. Dezember um 12:55 Uhr: »Tränen der Erinnerung« Laufzeit: 118 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 11:15 (Artikel 1079536) – gegenlesen"
+      ],
+      "artikelId": "1079563",
+      "artikel": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "quelle": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "veroeffentlicht": "2026-12-05",
+      "gelesenAm": "2026-12-05"
     }
   ]
 }

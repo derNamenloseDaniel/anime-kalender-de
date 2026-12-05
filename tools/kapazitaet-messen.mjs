@@ -17,6 +17,7 @@
  */
 import { pathToFileURL } from 'node:url'
 import { bewerteKapazitaet } from './kapazitaet-bewertung.mjs'
+import { ladeErklaerte } from './erklaerte-spitzen.mjs'
 import { STUNDEN_ABFRAGE, stundenTabelle, stundenZeilen } from './kapazitaet-stunden.mjs'
 
 const ENDPUNKT = 'https://api.cloudflare.com/client/v4/graphql'
@@ -139,13 +140,14 @@ export async function lauf({ token, konto, jetzt, tage = 7, holen = fetch, ausga
   const messung = await messe({ token, konto, jetzt, tage, holen })
   for (const z of [...berichtZeilen(messung), ...stundenZeilen(messung.stunden)]) ausgabe(z)
   if (messung.stundenFehler) ausgabe(`::warning::Kapazität: Stundenabfrage nicht lesbar (${messung.stundenFehler})`)
-  const { befunde, warnungen } = bewerteKapazitaet(messung.tage)
+  const { befunde, warnungen, erklaert } = bewerteKapazitaet(messung.tage, { erklaerte: ladeErklaerte(), jetztMs: jetzt.getTime() })
   for (const m of messung.nichtLesbar) befunde.push(`Kapazität: Datensatz nicht lesbar (${m}) — Messung unvollständig, Token-Rechte und Feldnamen prüfen`)
   // `::warning::` sieht nur die Lauf-Zusammenfassung; die Wachphase liest die ⚠-Zeile im Log.
   for (const w of warnungen) {
     ausgabe(`::warning::${w}`)
     ausgabe(`⚠ WARNUNG ${w}`)
   }
+  for (const z of erklaert) ausgabe(`ℹ ${z}`)
   for (const b of befunde) ausgabe(`::error::${b}`)
   ausgabe(befunde.length ? 'Kapazität: ÜBER einer Schwelle oder Messung unvollständig.' : 'Kapazität: alles im Rahmen.')
   return befunde.length ? 1 : 0

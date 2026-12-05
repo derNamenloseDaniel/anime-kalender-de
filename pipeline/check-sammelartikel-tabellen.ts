@@ -335,7 +335,10 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   assert.ok(lauf.includes("schreibe(VORSCHLAG_DATEI, vorschlagsdatei({ format: FORMAT, stand: heute, hinweis }, liste), trocken)"), 'Vorschlagsdatei über vorschlagsdatei()')
   assert.ok(lauf.includes('log(verworfenZeile())'), 'Protokollzeile über verworfenZeile()')
   assert.equal(lauf.split('aussagenAusArtikel(artikelZeilen(').length - 1, 2, 'beide Wege (REST, Feed) lesen über aussagenAusArtikel')
-  assert.ok(!/aussagenAusArtikel\([^)]*\{\}\)/.test(lauf), 'kein Aufrufer bringt einen eigenen (verlorenen) Zähler mit')
+  assert.ok(lauf.includes('ueberschrift: i.title })\n'), 'Feed-Weg übergibt keinen eigenen (verlorenen) Zähler')
+  assert.ok(lauf.includes("ueberschrift: entitaeten(p.title.rendered).replace(/[»«]/g, ''),\n      })\n"), 'REST-Weg übergibt keinen eigenen (verlorenen) Zähler')
+  const eintrag = [{ id: 'a' }] as unknown as Parameters<typeof vorschlagsdatei>[1]
+  assert.equal(vorschlagsdatei({ format: 2, stand: 's', hinweis: 'h' }, eintrag).aussagen, eintrag, 'die Aussagen kommen in die Datei')
 }
 
 // --- Gegenproben: die alten Formen lesen unverändert ---------------------------------------------

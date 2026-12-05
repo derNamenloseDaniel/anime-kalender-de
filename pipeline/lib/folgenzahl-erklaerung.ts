@@ -1,7 +1,7 @@
 import type { Release, Title } from '../../shared/types.ts'
 
 /** Folgenzahl und Format eines Titels aus demselben Franchise (Kontext der Regel `folgenzahl-widerspruch`). */
-export interface FranchiseTeil { format?: string; episodes?: number; hatBanner?: boolean }
+export interface FranchiseTeil { format?: string; episodes?: number; hatBanner?: boolean; jahr?: number }
 
 /** Alle Teile je Franchise-Kennung aus `titles.json`, damit die Regel ohne Titelliste auskommt. */
 export function franchiseTeile(titel: Title[]): Map<number, (FranchiseTeil & { id: number })[]> {
@@ -9,7 +9,7 @@ export function franchiseTeile(titel: Title[]): Map<number, (FranchiseTeil & { i
   for (const t of titel) {
     const k = t.franchiseId ?? t.id
     const liste = je.get(k) ?? []
-    liste.push({ id: t.id, format: t.format, episodes: t.episodes, hatBanner: Boolean(t.bannerImage) })
+    liste.push({ id: t.id, format: t.format, episodes: t.episodes, hatBanner: Boolean(t.bannerImage), jahr: t.jpYear })
     je.set(k, liste)
   }
   return je
@@ -27,16 +27,23 @@ function teilsummen(zahlen: number[], max: number): Set<number> {
   return aus
 }
 
+/** Abstand in Jahren, ab dem ein späterer Serien-Teil als Neuverfilmung (Remake) gilt, nicht als Fortsetzung (Cat’s Eye 1983 gegen 2025). */
+const REMAKE_ABSTAND = 15
+
 /**
- * Zu Recht größer als `episodes` (17.11.2026): Die Anbieterzahl führt die Serie des Anbieters, und die umfasst mehr als diesen AniList-Eintrag —
- * entweder alle Serien-Staffeln des Franchise (Gantz 13 + 13) oder Titel plus ein, zwei Zugaben (OVA/Special; Wolf’s Rain 26 + OVA 4).
- * Filme zählen nicht mit: ein Film ist keine Folge, die Summe träfe zu oft zufällig.
+ * Zu Recht größer als `episodes` (17.11.2026, erweitert 05.12.2026): Die Anbieterzahl führt die Serie des Anbieters, und die umfasst mehr als diesen
+ * AniList-Eintrag — entweder alle Serien-Staffeln des Franchise (Gantz 13 + 13), Titel plus ein, zwei Zugaben (OVA/Special; Wolf’s Rain 26 + OVA 4)
+ * oder Titel plus ein, zwei Filme desselben Franchise, die die Liste als „Folge“ mitführt (Overlord Movies 1, Liste 2). Filme zählen nur als Zugabe,
+ * nie als Serie, und höchstens zwei zusammen mit OVA/Special, damit die Summe nicht zufällig trifft. Ein Serien-Teil mehr als `REMAKE_ABSTAND` Jahre
+ * nach dem Titel ist eine Neuverfilmung und fehlt in der Serien-Summe: Cat’s Eye 36 + zweite Serie 37 = 73, das Remake von 2025 steht nicht in der Liste.
  */
 function ausFranchise(t: Title, wert: number, teile: FranchiseTeil[]): boolean {
   const n = t.episodes ?? 0
-  const serie = teile.filter((x) => x.format === 'TV' || x.format === 'ONA').reduce((s, x) => s + (x.episodes ?? 0), 0)
-  const zugaben = teile.filter((x) => x.format === 'OVA' || x.format === 'SPECIAL').map((x) => x.episodes ?? 0)
-  return wert - n === serie || teilsummen(zugaben, 2).has(wert - n)
+  const serien = teile.filter((x) => x.format === 'TV' || x.format === 'ONA')
+  const summe = (l: FranchiseTeil[]): number => l.reduce((s, x) => s + (x.episodes ?? 0), 0)
+  const remake = (x: FranchiseTeil): boolean => (x.jahr ?? -Infinity) - (t.jpYear ?? Infinity) >= REMAKE_ABSTAND
+  const zugaben = teile.filter((x) => x.format === 'OVA' || x.format === 'SPECIAL' || x.format === 'MOVIE').map((x) => x.episodes ?? 0)
+  return wert - n === summe(serien) || wert - n === summe(serien.filter((x) => !remake(x))) || teilsummen(zugaben, 2).has(wert - n)
 }
 
 /**

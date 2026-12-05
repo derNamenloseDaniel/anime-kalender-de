@@ -5,6 +5,7 @@
  *
  *   node tools/wochen-pruefer-messen.mjs                       Vorwoche messen und eintragen
  *   node tools/wochen-pruefer-messen.mjs --woche=2026-W49      diese Woche messen (auch die laufende; dann unvollständig, nur zum Probieren)
+ *   … --urteile-seit=2026-12-04 --datei=<temp>                 Probelauf mit wenigen Abrufen: Urteile erst ab diesem Tag (die Zahl ist dann unvollständig, nie in die echte Datei)
  *
  * Abrufe (nur lesend, REST mit per_page=100): Suche der gemergten PRs in 3-Tage-Fenstern (die Suche liefert höchstens 1000 Treffer je Anfrage, rund
  * 3 Seiten je Fenster, gemessen am 05.12.2026: 9 Abrufe für 799 PRs) und die Prüfer-Kommentare seit einer Woche vor Wochenbeginn (gemessen rund 340 Kommentare
@@ -41,11 +42,11 @@ export function holeGemergte(woche, abruf) {
 }
 
 /** Misst eine Woche; `abruf` ist austauschbar (Test). Gibt Eintrag und Zahl der Abrufe zurück. */
-export function messen(woche, heute, abruf = ausfuehren) {
+export function messen(woche, heute, abruf = ausfuehren, urteileSeit = tagPlus(woche.von, -URTEILE_VORLAUF_TAGE)) {
   let abrufe = 0
   const zaehlend = (...a) => { abrufe++; return abruf(...a) }
   const prs = holeGemergte(woche, zaehlend)
-  const urteile = urteileJePr(holeUrteile(tagPlus(woche.von, -URTEILE_VORLAUF_TAGE), zaehlend))
+  const urteile = urteileJePr(holeUrteile(urteileSeit, zaehlend))
   return { eintrag: messeWoche(woche, prs, urteile, heute), abrufe }
 }
 
@@ -58,7 +59,7 @@ function main(argv) {
   const heute = lies(argv, 'heute') ?? tagBerlin(Date.now())
   const kennung = lies(argv, 'woche')
   const woche = kennung ? wocheVonKennung(kennung) : vorwoche(heute)
-  const { eintrag, abrufe } = messen(woche, heute)
+  const { eintrag, abrufe } = messen(woche, heute, ausfuehren, lies(argv, 'urteile-seit'))
   const ziel = resolve(lies(argv, 'datei') ?? AUSGABE)
   const bestand = existsSync(ziel) ? JSON.parse(readFileSync(ziel, 'utf8')) : []
   mkdirSync(dirname(ziel), { recursive: true })

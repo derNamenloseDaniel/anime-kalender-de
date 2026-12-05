@@ -77,6 +77,11 @@ const gemessen = messen(woche, '2026-12-07', (_befehl, args) => antwort(args))
 assert.deepEqual(gemessen.eintrag, eintrag)
 assert.equal(gemessen.abrufe, 4, '3 Such-Fenster + 1 Kommentarseite')
 
+// Probelauf: `urteileSeit` ersetzt den Vorlauf von einer Woche.
+const seiten = []
+messen(woche, '2026-12-07', (_befehl, args) => { seiten.push(args[1]); return args[1].startsWith('search/') ? antwort(args) : JSON.stringify({ n: 0, e: [] }) }, '2026-12-04')
+assert.ok(seiten.some((s) => s.includes('issues/comments?since=2026-12-04T00:00:00Z')), 'urteileSeit gilt')
+
 // Suche über der Grenze von 1000 Treffern bricht ab statt still zu kürzen.
 assert.throws(() => messen(woche, '2026-12-07', () => JSON.stringify({ n: 100, gesamt: 1500, e: [] })), /über der Grenze/)
 

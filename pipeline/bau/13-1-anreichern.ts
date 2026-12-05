@@ -4,6 +4,8 @@ import { amazonAdresseRichten } from '../lib/amazon-adresse.ts'
 import { ladeTrailerHand } from '../lib/trailer-hand.ts'
 import { richtePrimeWege } from './13-1-prime-richten.ts'
 import { richteTerminAdressen } from './13-1-termin-adressen.ts'
+import { kanaeleJeSeite } from './13-1-prime-kanal-abos.ts'
+import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeJoynFenster } from './13-1-joyn-fenster.ts'
 import { setzeToggoFenster } from './13-1-toggo-fenster.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
@@ -88,7 +90,7 @@ export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdre
   gerichtet += amazon.gerichtet
   const kanalBenannt = amazon.kanalBenannt
   if (kanalBenannt) log(`${kanalBenannt} Kanal-Wege mit Amazon-Adresse als „Amazon Prime (Kanal)" benannt`)
-  gerichtet += richteTerminAdressen(releases, allTitles)
+  gerichtet += richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()))
   if (gerichtet) log(`${gerichtet} Prime-Verweise auf die Video-Adresse gerichtet`)
   return { trenneQuelle, synopses, annKennungen, trailer }
 }

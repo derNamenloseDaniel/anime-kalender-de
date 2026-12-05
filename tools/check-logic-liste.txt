@@ -638,6 +638,7 @@ pipeline/check-prime-seite-richten.ts
 pipeline/check-prime-seiten-sperre.ts
 pipeline/check-prime-suchadresse-tot.ts
 pipeline/check-prime-suchlink-bestand-prozess.ts
+pipeline/check-prime-kanal-abos.ts
 pipeline/check-prime-suchlink-direkt.ts
 pipeline/check-prime-teilseiten-kanal.ts
 pipeline/check-prime-teilseiten.ts

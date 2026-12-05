@@ -5,6 +5,7 @@ import { log } from '../lib/util.ts'
 import { type Ausloeser, ausloeserZeilen } from '../lib/ausloeser-zeilen.ts'
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { uebernehmeBezugswegAdressen } from './13-1-weg-adresse-bezugsweg.ts'
+import { type KanaeleJeSeite, primeSeiteMitKanalAbo } from './13-1-prime-kanal-abos.ts'
 
 /**
  * **Hat ein Termin keine eigene Adresse, nimmt seine Pille die des Weges desselben Titels** (11.10.2026, Reborn as a Space Mercenary:
@@ -13,13 +14,13 @@ import { uebernehmeBezugswegAdressen } from './13-1-weg-adresse-bezugsweg.ts'
  * `animationdigitalnetwork.com/de/search?q=…` als Ersatz, die Pille führte nicht zum Anbieter, obwohl der Weg die Titelseite kannte). Mehrdeutig (mehrere solche Wege, etwa zwei Staffeln auf zwei Prime-Seiten) → keine Übernahme,
  * das Panel führt dann zur Suche. Disc, Kino und Fernsehen haben eigene Ziele.
  */
-export function adresseDesWegs(r: Release, titel: Title | undefined): string | undefined {
+export function adresseDesWegs(r: Release, titel: Title | undefined, kanaele: KanaeleJeSeite = new Map()): string | undefined {
   if (!titel || r.buyUrl || r.releaseType === 'disc' || ['disc', 'tv', 'kino'].includes(r.platform)) return undefined
   if (r.platformUrl && !istKeineTitelseite(r.platformUrl)) return undefined
   const wege = (titel.streams ?? []).filter(
     (s) => s.platform === r.platform && s.url && !istKeineTitelseite(s.url) && (!r.kanal || s.kanal?.toLowerCase() === r.kanal.toLowerCase()),
   )
-  if (wege.length === 0) return primeVerweisDesKanals(r, titel)
+  if (wege.length === 0) return primeVerweisDesKanals(r, titel) ?? primeSeiteMitKanalAbo(r, titel, kanaele)
   return wege.length === 1 ? wege[0]!.url : undefined
 }
 
@@ -40,14 +41,14 @@ function primeVerweisDesKanals(r: Release, titel: Title): string | undefined {
  * Prime-Termine auf die Video-Adresse richten (`amazonAdresseRichten`) und Terminen ohne Adresse die ihres Weges geben.
  * Gibt zurück, wie viele Adressen gerichtet wurden; die übernommenen stehen im Protokoll.
  */
-export function richteTerminAdressen(releases: Release[], titles: Title[]): number {
+export function richteTerminAdressen(releases: Release[], titles: Title[], kanaele: KanaeleJeSeite = new Map()): number {
   uebernehmeBezugswegAdressen(titles)
   const titelNachId = new Map(titles.map((t) => [t.id, t]))
   let gerichtet = 0
   let uebernommen = 0
   const uebernahmen: Ausloeser[] = []
   for (const r of releases) {
-    const vomWeg = adresseDesWegs(r, titelNachId.get(r.titleId))
+    const vomWeg = adresseDesWegs(r, titelNachId.get(r.titleId), kanaele)
     if (vomWeg) {
       const titel = titelNachId.get(r.titleId)!
       const wege = (titel.streams ?? []).map((s) => s.url)

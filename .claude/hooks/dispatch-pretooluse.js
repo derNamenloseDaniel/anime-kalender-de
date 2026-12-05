@@ -39,6 +39,8 @@ const MODULE = [
   ['wrapup-sperre.js', 'grund'],
   // Routinen-Quellen-Sperre (22.11.2026, Lehre 220): RemoteTrigger create/update mit job_config.ccr nur mit model und sources.
   ['routine-quellen-sperre.js', 'grund'],
+  // Routinen-Budget-Tor (05.12.2026, Lehre „Mess-Auftrag leerte das GitHub-Kontingent“): RemoteTrigger create/update mit job_config.ccr.events nur mit Zeile „Anfragebudget: höchstens <n>“.
+  ['routine-budget-sperre.js', 'grund'],
   // Nachbesserungs-Sperre (23.11.2026, Lehre 233): RemoteTrigger run/update einer Nachbesserung nicht, wenn der PR nach dem Prüfer-Urteil schon nachgebessert wurde.
   ['nachbesserungs-sperre.js', 'grund'],
   // Urteilsformat-Tor (02.12.2026, PR 5708/5709): Prüferauftrag gibt kein eigenes Urteilsformat für den PR-Kommentar vor.

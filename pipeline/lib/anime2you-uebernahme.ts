@@ -125,7 +125,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
     /* Uhrzeit nur, wo das Zitat sie nennt (`pruefeUhrzeit` hat sie am Zitat geprüft); eine Disc hat keine. */
     schedule: { ...plan.schedule, ...(v.uhrzeit && platform !== 'disc' ? { time: v.uhrzeit } : {}) },
     year: Number(tag.slice(0, 4)),
-    herkunft: `Automatisch übernommen aus Claude-Lesung von „${v.artikel}“.`,
+    herkunft: v.leser ? `Automatisch übernommen aus dem Sammelartikel-Leser (${v.artikel}).` : `Automatisch übernommen aus Claude-Lesung von „${v.artikel}“.`,
     automatisch: true,
     sources: [v.quelle],
     quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell' }],

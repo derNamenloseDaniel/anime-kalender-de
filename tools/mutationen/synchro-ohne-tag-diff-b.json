@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:158 Objekt-Eigenschaft entfernt katalogDateien",
+    "name": "pipeline/anime2you-extraktion.ts:159 Objekt-Eigenschaft entfernt katalogDateien",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "katalogDateien",
         "ersetze": "...{}",
-        "zeile": 157
+        "zeile": 158
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:164 Objekt-Eigenschaft entfernt vorschlaege",
+    "name": "pipeline/anime2you-extraktion.ts:166 Objekt-Eigenschaft entfernt vorschlaege",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "vorschlaege: bestand.vorschlaege",
         "ersetze": "...{}",
-        "zeile": 163
+        "zeile": 165
       }
     ],
     "tests": [
@@ -216,20 +216,6 @@
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
         "ersetze": "writeFileSync(resolve(ordner, 'belege.md'), 'utf8')",
-        "zeile": 165
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-beleg-lauf.ts"
-    ]
-  },
-  {
-    "name": "pipeline/anime2you-extraktion.ts:166 Parameter am Aufrufort entfernt writeFileSync (3. von 3)",
-    "aenderungen": [
-      {
-        "datei": "pipeline/anime2you-extraktion.ts",
-        "suche": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag), 'utf8')",
-        "ersetze": "writeFileSync(resolve(ordner, 'belege.md'), belegBericht(erg, heute) + ohneTagBericht(ohneTag))",
         "zeile": 165
       }
     ],

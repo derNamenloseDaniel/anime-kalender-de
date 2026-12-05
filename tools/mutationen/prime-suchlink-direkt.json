@@ -1267,20 +1267,6 @@
     ]
   },
   {
-    "name": "worker/src/bau-anstoss.ts:37 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "worker/src/bau-anstoss.ts",
-        "suche": "return null",
-        "ersetze": "{ if (false) return null }",
-        "zeile": 37
-      }
-    ],
-    "tests": [
-      "npx tsx tools/worker-bau-anstoss.test.ts"
-    ]
-  },
-  {
     "name": "worker/src/bau-anstoss.ts:39 Parameter am Aufrufort entfernt laeufe?.some (1. von 1)",
     "aenderungen": [
       {

@@ -36,9 +36,12 @@ function istVorfahr(git, a, b) {
   }
 }
 
+/** Zweiter Elternteil in origin/main: ein Merge von main in die Linie. */
+export const istMainMerge = (git, c) => c.eltern.length === 2 && istVorfahr(git, c.eltern[1], 'origin/main')
+
 /** Merge von main? null = kein Merge von main, sonst { art: 'main' } oder { grund }. */
 function alsMainMerge(git, c) {
-  if (c.eltern.length !== 2 || !istVorfahr(git, c.eltern[1], 'origin/main')) return null
+  if (!istMainMerge(git, c)) return null
   const soll = mergeBaum(git, c.eltern)
   return soll === c.baum ? { art: 'main' } : { grund: `Merge von main mit anderem Baum als git merge-tree (${soll.startsWith('kein') ? soll : kurz(soll)})` }
 }
@@ -52,10 +55,15 @@ function alsRevert(git, c, angenommen) {
   return soll === c.baum ? { art: 'revert' } : { grund: `Revert von ${kurz(ziel)} mit anderem Baum als git revert` }
 }
 
+/** Der gemergte PR mit Basis zug, dessen Merge-Commit `sha` ist (Antwort von GitHub mit Text und Autor); sonst undefined. Abruffehler werfen. */
+export function zugPrVonCommit(gh, sha) {
+  const prs = JSON.parse(gh(['api', `repos/{owner}/{repo}/commits/${sha}/pulls`]))
+  return prs.find((p) => p.merge_commit_sha === sha && p.base?.ref === ZUG && p.merged_at)
+}
+
 /** Gemergter Unter-PR? { art: 'pr', nr } oder { grund }. Abruffehler werfen (unlesbar). */
 function alsZugPr(gh, c) {
-  const prs = JSON.parse(gh(['api', `repos/{owner}/{repo}/commits/${c.sha}/pulls`]))
-  const pr = prs.find((p) => p.merge_commit_sha === c.sha && p.base?.ref === ZUG && p.merged_at)
+  const pr = zugPrVonCommit(gh, c.sha)
   if (!pr) return { grund: 'kein gemergter PR mit Basis zug' }
   const daten = JSON.parse(gh(['pr', 'view', String(pr.number), '--json', PR_FELDER]))
   const gruende = sperrGruende({ ...daten, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
@@ -75,7 +83,7 @@ function herkunftVon({ git, gh }, c, angenommen) {
 }
 
 /** Commits der ersten Elternlinie, ältester zuerst: { sha, eltern, baum, text }. */
-function linie(git, kopf) {
+export function linie(git, kopf) {
   const shas = git(['rev-list', '--first-parent', '--reverse', `origin/main..${kopf}`]).split('\n').filter(Boolean)
   return shas.map((sha) => {
     const [kopfzeile, ...rest] = git(['show', '-s', '--format=%P%x09%T%n%B', sha]).split('\n')

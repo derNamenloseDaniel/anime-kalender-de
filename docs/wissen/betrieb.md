@@ -2827,6 +2827,10 @@ Bewusst ohne Regel, weil ein Programm den Wert zum Entscheiden liest: `geholtAm`
 
 **Offen:** Die Tagesmediane des Gesamt-Cron lagen am 29.11. bis 05.12. bei 6,2–7,5 ms und werden vom `*/5`-Trigger bestimmt (288 von 314 Aufrufen); die neue Warnung (> 5 ms) kann deshalb zunächst weiter erscheinen, jetzt aber mit der richtigen Größe. Ob 5 ms passt, zeigen die Trigger-Zeilen des nächsten Laufs von `d1-verbrauch.yml`. Tests: `node tools/kapazitaet.test.mjs`, `node tools/erklaerte-spitzen-wache.test.mjs`; Mutationsliste `tools/mutationen/kapazitaet-je-trigger.json` (21 rot, 0 überlebt).
 
+## Datenbilanz der Fahrt liest die Fracht-PRs (05.12.2026)
+
+Bei Kopf-Zweig `zug-fahrt` nimmt `tools/pr-datenbilanz.mjs` zusätzlich Beschreibung und vertraute Kommentare (Autor des Unter-PR, OWNER/MEMBER/COLLABORATOR, ohne Bilanz-Kommentar) jedes gemergten Unter-PR mit Basis `zug` auf (`tools/pr-datenbilanz-fracht.mjs`; Linie und Zuordnung über `tools/zug-herkunft.mjs`). „Erklärt durch“ nennt dann `PR <Nr>`. Nur die Nennung des Titels zählt; Sammelzeilen der Unter-PRs nie (ihre Zahl gilt für den Unter-PR, Zusammenspiel bleibt rot). Nicht lesbare Pfade (Linie, Zuordnung, Kommentare) stehen im Bericht und als `::warning::`, nie still. Der Schritt „Verlauf der Fahrt holen“ in `pr-pruefung.yml` (Job PR-Datenbau, nur Kopf `zug-fahrt`) holt main und den PR-Kopf mit `--depth=300`; das vorhandene Job-Token (`pull-requests: write` für den Bilanz-Kommentar, `contents: read`) genügt zum Lesen, kein neues Recht. Anlass: Fahrt PR 6058 rot mit 17 unerklärten Titeln, die PR 6049 alle erklärte.
+
 ## Ausbleiben-Fälle fortlaufend protokolliert (05.12.2026)
 **Anlass:** `ausbleiben/stand.json` behält einen Termin nur 3 Tage (`STAND_AUFBEWAHREN_MS`); am 05.12. ließen sich so nur 5 echte Fälle (dran > 0) zählen, alle sofort erschienen (36 s, 336 s). Die Entscheidung über Zweitlesung oder Takt-Lücke braucht ~20 Fälle über Wochen.
 

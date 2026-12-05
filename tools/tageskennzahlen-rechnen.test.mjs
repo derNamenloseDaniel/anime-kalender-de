@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  durchsatz, istBot, istRevert, median, medianDauerMin, rotStundenJeTag, stauAmTagesende, storyPoints,
+  durchsatz, istBot, istRevert, median, medianDauerMin, rotStundenJeTag, stauAmTagesende, storyPoints, vomNachtMerger,
   tagBerlin, tageZwischen, tagesBeginnMs, tagPlus,
 } from './tageskennzahlen-rechnen.mjs'
 
@@ -66,6 +66,24 @@ test('Hand/App-Zählung folgt den Autoren (Person, claude[bot], App, github-acti
   assert.equal(z.mergesBot, 3)
 })
 
+test('Label nacht-merger: Merger-Merge getrennt von Hand und Bot', () => {
+  const am = '2026-12-05T12:00:00Z'
+  const pr = (bot, labels, punkte) => ({ bot, labels, createdAt: am, mergedAt: am, punkte })
+  const z = durchsatz([
+    pr(false, ['nacht-merger', 'stufe-1'], 2), pr(false, ['nacht-merger'], 1), // Merger
+    pr(false, ['stufe-1'], 3), pr(false, [], 1), pr(false, undefined, 1), // Hand: ohne Label, leer, Feld fehlt (alte Zeilen)
+    pr(true, ['nacht-merger'], 1), pr(true, [], 1), // Bot bleibt Bot, auch mit Label
+  ])
+  assert.equal(z.mergesNachtMerger, 2)
+  assert.equal(z.mergesHand, 3)
+  assert.equal(z.mergesBot, 2)
+  assert.equal(z.merges, 7)
+  assert.equal(z.storyPoints, 5) // Punkte nur der Handmerges
+  assert.equal(vomNachtMerger(pr(false, ['nacht-merger'])), true)
+  assert.equal(vomNachtMerger(pr(false, ['nacht-merger-x'])), false)
+  assert.equal(vomNachtMerger(pr(true, ['nacht-merger'])), false)
+})
+
 test('Revert-Erkennung', () => {
   assert.equal(istRevert('Revert "feat: x"'), true)
   assert.equal(istRevert('chore(data): Sammler-Stand zurückgenommen (a, b)'), true)
@@ -84,7 +102,7 @@ test('Durchsatz: Hand/Bot, Punkte nur Hand, Median offen→Merge', () => {
     { bot: false, createdAt: '2026-11-14T10:00:00Z', mergedAt: '2026-11-14T13:00:00Z', punkte: 3 },
     { bot: true, createdAt: '2026-11-14T10:00:00Z', mergedAt: '2026-11-14T10:30:00Z', punkte: 1 },
   ]
-  assert.deepEqual(durchsatz(prs), { merges: 3, mergesHand: 2, mergesBot: 1, storyPoints: 5, medianOffenBisMergeHandH: 2, medianOffenBisMergeBotH: 0.5 })
+  assert.deepEqual(durchsatz(prs), { merges: 3, mergesHand: 2, mergesNachtMerger: 0, mergesBot: 1, storyPoints: 5, medianOffenBisMergeHandH: 2, medianOffenBisMergeBotH: 0.5 })
   assert.equal(durchsatz([]).medianOffenBisMergeHandH, undefined)
 })
 

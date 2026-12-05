@@ -65,7 +65,7 @@ function gh(pfad, jq) {
 
 /** Alle PRs (offen, gemergt, geschlossen) mit Zeitstempeln; `endeAt` = Merge oder Schließung. */
 function holePrs() {
-  const jq = '.[]|{number,author:.user.login,title,headSha:.head.sha,createdAt:.created_at,mergedAt:.merged_at,endeAt:(.merged_at // .closed_at)}|tojson'
+  const jq = '.[]|{number,author:.user.login,title,labels:[.labels[].name],headSha:.head.sha,createdAt:.created_at,mergedAt:.merged_at,endeAt:(.merged_at // .closed_at)}|tojson'
   return gh(`repos/${REPO}/pulls?state=all&sort=created&direction=desc&per_page=100`, jq).map((p) => ({ ...p, bot: istBot(p) }))
 }
 

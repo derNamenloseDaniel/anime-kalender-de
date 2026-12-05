@@ -159,7 +159,7 @@
   /* Adressen, zu denen die Ferne (`?gemeldet=`) Meldungen kennt, die die 30 Minuten alte Liste noch nicht führt. */
   let wartetAufUebernahme = globalThis.AK_DISNEY_NETZ.gemerktesSet()
   /* Für den Durchgang (`disney-durchgang.js`): Ergebnis von Prüfen und Melden als Ereignis. */
-  const signal = (art, detail) => document.dispatchEvent(new CustomEvent(`ak-disney-${art}`, { detail }))
+  const signal = (art, detail) => (document.dispatchEvent(new CustomEvent(`ak-disney-${art}`, { detail })), zeigeUebersicht()) // jedes Ergebnis ändert `istErledigt`: der Knopf zieht nach
 
   // --- Brücke zur Seitenwelt ------------------------------------------------
 
@@ -612,7 +612,7 @@
 
     /* Eine offene Staffel, die Disney+ nicht führt, wird mit Nein beantwortet; sonst nur die offenen, die es gibt (`disney-offene-staffel.js`). */
     const fehlend = globalThis.akDisneyFehlendeStaffeln(eintrag, anbieterStaffeln)
-    const nein = fehlend.length ? await globalThis.akDisneyFehlendeBeantworten(eintrag, fehlend, { worker: WORKER, anbieterStaffeln, weg: globalThis.AK_DISNEY_WEG }) : null
+    const nein = fehlend.length ? await globalThis.akDisneyFehlendeBeantworten(eintrag, fehlend, { worker: WORKER, anbieterStaffeln, weg: globalThis.AK_DISNEY_WEG }).finally(zeigeUebersicht) : null
     const offeneDa = new Set(eintrag.staffeln.filter((st) => st.offen && !fehlend.includes(st)).map((st) => st.nr))
 
     /* Nach Staffel und Folge, nicht in Ladereihenfolge. */

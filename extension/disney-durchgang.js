@@ -231,7 +231,7 @@
   globalThis.akDisneyPilleText = (offen, z) => {
     const ruhend = z.zurueck ? `${z.zurueck} zurückgestellt ${globalThis.akDisneyBisText(z.bis)}` : ''
     if (offen) return `Anime-Kalender: ${offen} offen${ruhend ? ` · ${ruhend}` : ''}`
-    return `Anime-Kalender: ${ruhend || 'alles gemeldet ✓'}`
+    return ruhend ? `Anime-Kalender: ${ruhend}` : 'Anime-Kalender ✓'
   }
   globalThis.akDisneyEndeText = endeText
   globalThis.akDisneyGebietGesperrt = gebietGesperrt

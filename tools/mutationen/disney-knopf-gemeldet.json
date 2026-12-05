@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node extension/disney-knopf-gemeldet.test.cjs","node extension/disney-zurueckgestellt.test.cjs"]},
+  {"name":"Knopf: gemeldete nicht ausgenommen (zählt alle Einträge)","aenderungen":[{"datei":"extension/disney.js","suche":"const nochOffen = akZaehler(null, zaehlung.offen, ","ersetze":"const nochOffen = akZaehler(null, offen.length, "}],"tests":["node extension/disney-knopf-gemeldet.test.cjs"]},
+  {"name":"Knopf: Zählung ohne istErledigt (gemeldet nicht ausgenommen)","aenderungen":[{"datei":"extension/disney.js","suche":"    const zaehlung = globalThis.akDisneyZaehlung(offen, istErledigt, zurueckBis)\n    const nochOffen","ersetze":"    const zaehlung = globalThis.akDisneyZaehlung(offen, () => false, zurueckBis)\n    const nochOffen"}],"tests":["node extension/disney-knopf-gemeldet.test.cjs"]},
+  {"name":"Knopf: signal zeichnet nicht neu","aenderungen":[{"datei":"extension/disney.js","suche":"), zeigeUebersicht()) // jedes Ergebnis","ersetze":"), 0) // jedes Ergebnis"}],"tests":["node extension/disney-knopf-gemeldet.test.cjs"]},
+  {"name":"Knopf: nach dem „nein“ nicht neu gezeichnet","aenderungen":[{"datei":"extension/disney.js","suche":".finally(zeigeUebersicht) : null","ersetze":" : null"}],"tests":["node extension/disney-knopf-gemeldet.test.cjs"]},
+  {"name":"Pille: bei 0 wieder „alles gemeldet ✓“ statt „Anime-Kalender ✓“","aenderungen":[{"datei":"extension/disney-durchgang.js","suche":"'Anime-Kalender ✓'","ersetze":"'Anime-Kalender: alles gemeldet ✓'"}],"tests":["node extension/disney-knopf-gemeldet.test.cjs","node extension/disney-zurueckgestellt.test.cjs"]}
+]

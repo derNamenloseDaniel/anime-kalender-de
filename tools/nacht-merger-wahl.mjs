@@ -20,6 +20,8 @@ import { AUSNAHME_LABEL } from './zug-tor.mjs'
 export const PFLICHT_CHECK = 'PR-Prüfkette'
 /** Steht hier, nicht im Läufer: `liegegut-nachpruefung` liest es, und der Läufer lädt über `pr-nachrechnen` → `zug.mjs` → `liegegut` sich sonst selbst (Exit 13). */
 export const NACHPRUEFUNG_LABEL = 'nachpruefung-offen'
+/** Kennzeichen eigener Merges: der Merger mergt mit Daniels PAT, `mergedBy` verrät ihn nicht (Bilanz 05.12.2026, PR 6030). */
+export const MERGER_LABEL = 'nacht-merger'
 const WORKFLOW_ORDNER = '.github/workflows/'
 /** Das CI-Urteil schreibt `github-actions[bot]` (REST-Name, gemessen 01.11.2026 an PR 2639; `gh pr view` zeigt ihn ohne `[bot]`); ein gleich lautender Kommentar anderer Nutzer zählt nie. */
 export const PRUEFER_LOGIN = 'github-actions[bot]'

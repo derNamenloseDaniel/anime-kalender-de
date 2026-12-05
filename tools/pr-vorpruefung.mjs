@@ -22,6 +22,8 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
+import { FREIGABE, leseDateien } from './werkzeug-ohne-test-wache.mjs'
 import { leseZugAktiv, schalterDatei, ZUG } from './zug-aktiv.mjs'
 
 const PRUEFLISTEN = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
@@ -110,6 +112,11 @@ export function existiertIn(bekannt, aufPlatte) {
   return (pfad) => bekannt.has(pfad) || aufPlatte(pfad) || [...bekannt].some((b) => b.endsWith(`/${pfad}`))
 }
 
+/** Alle gelben Hinweise: die der Text-Prüfung, neue Mutanten ohne `tests`, neuer Test ohne Basisbeleg, alter Patch-Notes-Stempel. */
+export function hinweiseVon({ gelb, dateien, nameStatus, text, lies, liesBasis, heute = heuteBerlin() }) {
+  return [...gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text, lies), ...stempelHinweise(nameStatus, lies('data/patchnotes/_ueberarbeitet-bis.txt'), heute)]
+}
+
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 })
 
 /** Fährt einen Wächter als eigenen Prozess im Repo-Wurzelordner; rot = Exit ≠ 0, samt Ausgabe. */
@@ -185,7 +192,8 @@ function main() {
   const leerraum = leerraumRot(git('diff', '-U0', '--no-renames', `${basisRef}...HEAD`), text)
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
-  const rot = [...urteil.rot, ...listenRot(lies), ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
+  const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)
@@ -195,7 +203,7 @@ function main() {
       throw e
     }
   }
-  const hinweise = [...urteil.gelb, ...mutantenOhneTestsHinweise(dateien, lies, liesBasis), ...neuerTestBasisHinweise(nameStatus, text, lies), ...stempelHinweise(nameStatus, lies('data/patchnotes/_ueberarbeitet-bis.txt'), heuteBerlin())]
+  const hinweise = hinweiseVon({ gelb: urteil.gelb, dateien, nameStatus, text, lies, liesBasis })
   for (const h of hinweise) console.log(`  ! Hinweis: ${h}`)
   for (const r of rot) console.error(`  ✖ Vorprüfung: ${r}`)
   if (rot.length) {

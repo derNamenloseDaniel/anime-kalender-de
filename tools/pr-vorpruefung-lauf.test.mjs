@@ -163,7 +163,19 @@ try {
   assert.match(mainGewinnt.text, /nicht erwähnt \(2\): .*docs\/zug-nur\.md/, 'Meldung nennt die Datei des Zugs')
   const zugGewinnt = lauf('zuggewinnt', SORTIERT, undefined, 0, { basis: MANIFEST_MAIN, zug: ZUG_DATEI, schalter: false, prBasis: 'zug', zusatz: '\nBasis: rot' })
   assert.equal(zugGewinnt.status, 0, `PR_BASIS=zug gilt auch bei aus: ${zugGewinnt.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // Q7u: neues Werkzeug unter tools/ ohne Test (Regel des Wächters werkzeug-ohne-test-wache) macht die Vorprüfung rot, wie die Kette.
+  const WERKZEUG = 'export const a = 1\n'
+  const neuOhne = lauf('wzohne', SORTIERT, undefined, 0, { extra: { 'tools/neu-a.mjs': WERKZEUG, 'tools/neu-b.mjs': WERKZEUG, 'tools/neu-b.test.mjs': "import { a } from './neu-b.mjs'\nexport const x = a\n" } })
+  assert.equal(neuOhne.status, 1, `neues Werkzeug ohne Test macht die Vorprüfung rot: ${neuOhne.text}`)
+  assert.match(neuOhne.text, /tools\/neu-a\.mjs hat keinen Test/, 'Meldung nennt das Werkzeug ohne Test')
+  assert.doesNotMatch(neuOhne.text, /tools\/neu-b\.mjs hat keinen Test/, 'das Werkzeug mit Test bleibt unbeanstandet')
+  const GRUND = 'tools/neu-c.mjs # braucht Chromium im Testjob'
+  const neuFrei = lauf('wzfrei', SORTIERT, undefined, 0, { extra: { 'tools/neu-c.mjs': WERKZEUG, 'tools/neu-d.mjs': WERKZEUG, 'tools/werkzeug-ohne-test-freigabe.txt': `# Freigaben\n${GRUND}\ntools/neu-d.mjs # braucht ebenfalls Chromium\n` } })
+  assert.equal(neuFrei.status, 0, `neue Werkzeuge auf der Freigabeliste bleiben grün: ${neuFrei.text}`)
+  const altWz = { 'tools/alt-e.mjs': WERKZEUG, 'tools/alt-f.mjs': WERKZEUG, 'tools/werkzeug-ohne-test-bekannt.txt': '# alt\ntools/alt-e.mjs # Altbestand\ntools/alt-f.mjs # Altbestand\n' }
+  const altGeaendert = lauf('wzalt', SORTIERT, undefined, 0, { basis: altWz, extra: { 'tools/alt-e.mjs': 'export const a = 2\n', 'tools/alt-f.mjs': 'export const a = 3\n' } })
+  assert.equal(altGeaendert.status, 0, `geändertes Altwerkzeug ohne Test bleibt grün (nur neue zählen): ${altGeaendert.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

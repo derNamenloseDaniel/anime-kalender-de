@@ -73,6 +73,15 @@ function gemeinsamRelevant(gemeinsam, { lies, listen }) {
   const texte = gemeinsam.some((p) => !istMutationsliste(p)) ? listen().map((n) => lies(n) ?? '') : []
   return gemeinsam.filter((p) => istMutationsliste(p) || texte.some((t) => t.includes(p)))
 }
+/** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
+function ueberlagert(gh, repo, pr, basis, speicher) {
+  const aus = basisDateien(gh, repo, pr.kopf, basis)
+  if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [] }
+  const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
+  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.has(p)), stand)
+  if (relevant.length > 0) return { unklar: `Basis und PR ändern beide ${relevant.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
+  return { unklar: null, fehler: ankerRot(pr.pfade, stand.lies, stand.listen) }
+}
 
 /**
  * `welt.ankerRot(pr)`: { unklar: null | Text, fehler: [Zeilen] }. `pr.pfade` sind die Dateien des PR (auch Umbenennungs-Ursprünge), `pr.kopf` sein Kopf.
@@ -81,14 +90,7 @@ function gemeinsamRelevant(gemeinsam, { lies, listen }) {
 export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map()) {
   const t = testMerge(gh, repo, pr.nummer)
   if (t.unklar) return { unklar: t.unklar, fehler: [] }
-  if (t.sha) {
-    const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher)
-    return { unklar: null, fehler: ankerRot(pr.pfade, lies, listen) }
-  }
-  const aus = basisDateien(gh, repo, pr.kopf, t.basis)
-  if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [] }
-  const stand = lieser(gh, repo, { basis: t.basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
-  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.has(p)), stand)
-  if (relevant.length > 0) return { unklar: `Basis und PR ändern beide ${relevant.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
-  return { unklar: null, fehler: ankerRot(pr.pfade, stand.lies, stand.listen) }
+  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher)
+  const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher)
+  return { unklar: null, fehler: ankerRot(pr.pfade, lies, listen) }
 }

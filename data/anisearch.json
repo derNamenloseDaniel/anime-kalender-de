@@ -835459,7 +835459,7 @@
           "title": "Ao no Hako 2",
           "titleNative": "アオのハコ 2",
           "status": "Laufend",
-          "released": "04.10.2026 - ?"
+          "released": "04.10.2026 - 27.12.2026"
         },
         {
           "language": "Englisch",
@@ -835512,12 +835512,8 @@
           ]
         }
       ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
       "format": "TV-Serie",
       "episodes": 12,
-      "episodesEstimated": true,
       "season": "Herbst 2026",
       "studios": [
         "Electric Circus Co., Ltd."
@@ -835556,7 +835552,7 @@
         "Blue Box 2"
       ]
     },
-    "fetchedAt": "2026-11-04T14:46:41.806Z"
+    "fetchedAt": "2026-12-05T06:01:22.995Z"
   },
   "189137": {
     "anisearchId": 20373,

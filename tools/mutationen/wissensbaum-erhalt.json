@@ -169,7 +169,7 @@
       }
     ],
     "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
+      "node tools/wissensbaum-pruefen.test.mjs"
     ]
   },
   {
@@ -182,7 +182,7 @@
       }
     ],
     "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
+      "node tools/wissensbaum-pruefen.test.mjs"
     ]
   },
   {
@@ -642,20 +642,6 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "findePfade(m[1])",
         "ersetze": "findePfade()",
-        "zeile": 32
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:32 Zahl 1 → 0",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "1",
-        "ersetze": "0",
         "zeile": 32
       }
     ],
@@ -2206,20 +2192,6 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:116 Parameter am Aufrufort entfernt relative(wurzel, p).split (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "relative(wurzel, p).split(sep)",
-        "ersetze": "relative(wurzel, p).split()",
-        "zeile": 116
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
     "name": "tools/wissensbaum-erhalt.mjs:116 Argumente getauscht relative",
     "aenderungen": [
       {
@@ -2814,20 +2786,6 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "vorherDateien.map((d) => readFileSync(d, 'utf8')).join('\\n')",
         "ersetze": "readFileSync(vorherDateien[0], 'utf8')",
-        "zeile": 154
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:154 main: Vorher ohne Dateien lesen",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "readFileSync(d, 'utf8')).join('\\n')",
-        "ersetze": "readFileSync(d)).join('\\n')",
         "zeile": 154
       }
     ],

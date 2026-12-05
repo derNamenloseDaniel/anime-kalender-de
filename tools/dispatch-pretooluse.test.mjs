@@ -29,6 +29,12 @@ assert.equal(rt({ action: 'create', body: { job_config: { ccr: { session_context
 assert.equal(rt({ action: 'update', body: { enabled: false } }), null, 'RemoteTrigger update nur enabled: frei')
 assert.ok(MODULE.some(([n, a]) => n === 'routine-quellen-sperre.js' && a === 'grund'), 'routine-quellen-sperre.js als Art grund eingetragen')
 
+// Verdrahtung Budget-Tor: Auftragstext ohne Anfragebudget-Zeile wird über den Dispatcher abgewiesen (Quellen vollständig, damit nur das Tor greift).
+const ccr = (content) => ({ session_context: { model: 'm', sources: [{ git_repository: { url: 'https://github.com/x/y' } }] }, events: [{ data: { message: { content } } }] })
+assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Mach etwas.') } } })?.permissionDecision, 'deny', 'RemoteTrigger create ohne Anfragebudget: deny')
+assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Anfragebudget: höchstens 60 GitHub-REST-Abrufe.') } } }), null, 'RemoteTrigger create mit Anfragebudget: frei')
+assert.ok(MODULE.some(([n, a]) => n === 'routine-budget-sperre.js' && a === 'grund'), 'routine-budget-sperre.js als Art grund eingetragen')
+
 // Matcher: der Eintrag in settings.json, der den Dispatcher ruft, muss wrap_up nennen (sonst läuft die Sperre nie).
 export function matcherNenntWrapUp(settings) {
   const eintraege = (settings.hooks?.PreToolUse ?? []).filter((e) => (e.hooks ?? []).some((h) => String(h.command).includes('dispatch-pretooluse')))

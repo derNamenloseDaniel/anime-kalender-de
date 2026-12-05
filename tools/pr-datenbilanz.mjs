@@ -72,7 +72,7 @@ function ladeAusBasisbau(ref) {
 }
 
 function holeKommentare(repo, nummer) {
-  const r = spawnSync('gh', ['api', '--paginate', '--slurp', `repos/${repo}/issues/${nummer}/comments`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  const r = spawnSync('gh', ['api', '--paginate', '--slurp', `repos/${repo}/issues/${nummer}/comments`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 60000 })
   if (r.status !== 0) {
     console.log(`::warning::PR-Kommentare nicht lesbar, es gilt nur die Beschreibung (${r.stderr.split('\n')[0]})`)
     return []
@@ -86,7 +86,7 @@ function postKommentar(repo, nummer, text, vorhandene) {
   const args = alt
     ? ['api', '-X', 'PATCH', `repos/${repo}/issues/comments/${alt.id}`, '-f', `body=${text}`]
     : ['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/comments`, '-f', `body=${text}`]
-  const r = spawnSync('gh', args, { encoding: 'utf8' })
+  const r = spawnSync('gh', args, { encoding: 'utf8', timeout: 60000 })
   if (r.status !== 0) console.log(`::warning::Bilanz-Kommentar nicht geschrieben (${r.stderr.split('\n')[0]})`)
 }
 

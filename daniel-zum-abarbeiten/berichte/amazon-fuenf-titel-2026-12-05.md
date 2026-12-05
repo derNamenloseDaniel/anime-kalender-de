@@ -1,0 +1,24 @@
+# Amazon: fünf Titel wieder offen (Analyse 05.12.2026, Stand Worker 11:01Z)
+
+**Ergebnis.** Die fünf Adressen waren nie aus dem Datenbau gefallen. Die Pille zeigte 0, weil der Worker alles abzog, was seit `pruefstandAm` gemeldet war (2026-12-04T18:32Z, Daniels Meldung ~06:50Z lag danach). `public/data/pruefstand.json` (Commit 66e0270801, PR 6020) hat `erzeugtAm` auf 2026-12-05T08:49:49Z gesetzt. Damit lag Daniels Meldung vor der Grenze und zählte nicht mehr. Die Datei ist im selben Zug um 91 Zeilen kürzer, das sind die Suchadressen. Die fünf Ziele standen schon in 6ff317fc0c (18:32Z) und in 1f08c05fa9 (erzeugtAm 07:56:55Z, Bestandsbau 08:05Z) und stehen in 66e0270801 unverändert.
+
+**Frage 1: Was ist aus den Meldungen geworden?**
+- Belegt: In `data/dub-confirmed.yaml` hat keiner der fünf einen Beleg mit `checkedAt` ab 2026-10-13 (jüngste Stände: Conan 2026-10-12, Call of the Night 2026-10-13, Kabaneri 2026-10-12, Railgun S 2026-08-30). Die Wiedervorlagen (`data/erneut-melden.yaml`, `seit` 2026-10-13 für 141391, 21196, 16049) fallen nur weg, wenn ein Beleg mit `checkedAt >= seit` vorliegt (`tools/verdacht.mjs:44-45`). Conan (235, `folgen: null`, „Folgenzahl fehlt“) bleibt, bis die Folgenzahl da ist. Daniels Meldungen haben also keinen Beleg erzeugt: nicht übernommen, verworfen oder nie im Briefkasten angekommen.
+- `data/meldungen-uebernahme.json` nennt `zuletzt` 2026-12-05T07:04:20Z mit 7 Meldungen. Welche das waren, ist nicht belegt.
+- Nicht belegt: Ob der Briefkasten Daniels Meldungen zu den fünf Adressen je enthielt. Die Meldungskopie `data/cache/meldungskopie/meldungen.sqlite` ist vom 20.11.2026 und deshalb unbrauchbar. Gegen die echte D1 darf ich kein SQL absetzen.
+- Mögliche Ursache, nicht belegt: `docs/wissen/erweiterung.md` (Abschnitt „Prime-Wiedervorlagen: der Worker-Stand entscheidet, der Frame meldet gesendet“, 04.12.2026) beschreibt für genau diese fünf, dass „gesendet wurde nichts“. Ob Daniels Erweiterung am 05.12. schon die Fassung mit `gesendet` lief, ist offen.
+- Falls Briefkasten und Übernahme sauber waren, bleibt die Kette Übernahme → Beleg → `erneut`. Das ist an Daniels Meldungen von heute zu prüfen, mit Zugriff auf die D1 oder auf eine frische Kopie.
+
+**Frage 2: Zählt die Erweiterung die fünf heute als offen?**
+Ja, mit demselben Stand wie der Worker. `fertig()` in `extension/amazon.js` (~Z. 4096) nimmt bei vorhandenem Worker-Stand `!standZiele.has(url) || frischGemeldet.has(url) || akPrimeBruecke(...)`. Die Brücke gilt nur 10 Minuten (`extension/prime-such-bruecke.js:16`). `wiedervorlage()` (~Z. 4049) fragt ebenfalls `fertig()`. Erweiterung und Worker weichen bei den fünf nicht ab. Abweichen können nur lokal Gemeldetes innerhalb der 10 Minuten und Suchadressen (`erwartet`). Beim lokalen Zähler `AK_OFFENE_AMAZON_ERZEUGT` ist die Auflösung ein Tag. Der Live-Worker liefert um 11:01Z: titel 5, offen 5, unterwegs 125, ohneSeite 0, `pruefstandAm` 08:49:49Z.
+
+**Frage 3: Dauerhaft 0 ohne 6020?**
+Nein, die fünf wären mit dem nächsten Deploy eines Prüfstands zurückgekommen. 1f08c05fa9 (08:05Z) hat `erzeugtAm` schon auf 07:56:55Z gesetzt, und Daniels Meldung ~06:50Z lag davor. Mein Lokalwert 0 um 07:5xZ galt nur, weil dieser Stand noch nicht ausgeliefert war. `schreibePruefstand` (`tools/pruefstand.mjs:379-390`) erneuert die Uhr bei jeder Änderung der Anbieter. Das gilt auch für ein Ziel, das dabei unverändert bleibt. Die Pille steht nur auf 0, solange die Meldung nach der Grenze liegt UND der Bau das Ziel noch führt. Geht die Wiedervorlage nicht weg, kommt sie mit jedem neuen `erzeugtAm` zurück. Das ist dieselbe Mechanik wie am 04.12. (Ursache 1 dort).
+
+**Frage 4: Vorschlag (nicht gebaut).**
+- Kleinste Korrektur: Meldungen nicht gegen die Uhr, sondern gegen den Beleg abziehen. Eine Meldung erledigt das Ziel erst, wenn die Übernahme einen Beleg mit `checkedAt >= seit` erzeugt hat; bis dahin zählt sie nur als Brücke („unterwegs“, `adresseErledigtRegel`: `!seit && unterwegs.has(url)`), nicht als „seit Prüfstand gemeldet“.
+- Für `erzeugtAm`: aus dem Datenstand ableiten statt aus `new Date()`, etwa aus dem Hash der Anbieter plus Zeitpunkt des letzten Bestandsbaus, damit eine handerzeugte Datei in einem PR die Grenze nicht verschiebt. Prüfung in der PR-Kette: Ändert ein PR `public/data/pruefstand.json` ohne Bestandsbau-Commit, soll der Wächter `erzeugtAm` gegen die Basis vergleichen und bei bloßer Suchadressen-Änderung nur die Anbieter ändern, nicht die Uhr. Die Stelle ist Vermutung; die Lesekette bis `pruefung-stand.ts` (`seit = stand.erzeugtAm`) ist belegt.
+
+**Offen.** Briefkasten-Inhalt zu den fünf Adressen von heute (nur mit D1-Zugriff, nicht belegt); Ausschluss, dass Daniels Erweiterung eine Version vor dem Fix `gesendet` lief. Suche im Netz nicht nötig (reiner Repo-Fall).
+
+**Abrufe.** Worker: 1 von 10 (`/pruefung?stand=1`). GitHub-REST: 0. Amazon: 0.

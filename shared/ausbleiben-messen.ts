@@ -25,6 +25,12 @@ export interface ZielStand {
   letzteLesung?: number
   /** Zeit der letzten erfolgreichen Lesung, die die Folge ohne `de-DE` zeigte. */
   ohneDeutschAm?: number
+  /** Zeit der ersten Lesung dieses Slots (für das Fall-Protokoll). */
+  ersteLesung?: number
+  /** Zahl der Lesungen dieses Slots, auch ohne Auskunft. */
+  lesungen?: number
+  /** Der Fall steht schon im Protokoll (`ausbleiben/protokoll.jsonl`); der Stand behält ihn, damit er nicht doppelt hineinkommt. */
+  protokolliert?: true
 }
 
 export type Urteil = 'erschienen' | 'ausgeblieben' | 'offen' | 'unbekannt'
@@ -85,7 +91,7 @@ export function standFuer(alt: ZielStand | undefined, slotMs: number): ZielStand
 
 /** Der neue Stand nach einer Lesung zur Zeit `jetztMs`; ändert den alten nie. */
 export function nachLesung(alt: ZielStand, lesung: Lesung, jetztMs: number): ZielStand {
-  const stand: ZielStand = { ...alt, letzteLesung: jetztMs }
+  const stand: ZielStand = { ...alt, letzteLesung: jetztMs, ersteLesung: alt.ersteLesung ?? jetztMs, lesungen: (alt.lesungen ?? 0) + 1 }
   if (stand.gesehenAm !== undefined || lesung.art === 'keine') return stand
   if (lesung.deutsch) return { ...stand, gesehenAm: jetztMs }
   return lesung.vorhanden ? { ...stand, ohneDeutschAm: jetztMs } : stand

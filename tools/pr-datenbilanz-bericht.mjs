@@ -5,8 +5,8 @@ const ARTEN = ['termin', 'weg', 'sprache', 'titel']
 const zelle = (rec, art) => (rec.arten[art] ? `${rec.arten[art].richtung}${rec.grund[art] ? '' : ' ⚠'}` : '')
 
 /** Tabelle und Summe aus dem Urteil von `erklaere`; `basisArt` sagt, gegen welche Basis gemessen wurde. */
-export function berichtText({ zeilen, sammel, rest }, { basisArt = 'Basis' } = {}) {
-  const kopf = [KOMMENTAR_MARKE, `## Datenbilanz gegen die Basis (${basisArt})`, '']
+export function berichtText({ zeilen, sammel, rest }, { basisArt = 'Basis', frachtZeilen = [] } = {}) {
+  const kopf = [KOMMENTAR_MARKE, `## Datenbilanz gegen die Basis (${basisArt})`, '', ...(frachtZeilen.length ? [...frachtZeilen, ''] : [])]
   if (zeilen.length === 0) return [...kopf, 'Keine Änderung an Terminen, Wegen, Sprache oder Titeln — nichts zu erklären.', ''].join('\n')
   const sortiert = [...zeilen].sort((a, b) => b.offen.length - a.offen.length || a.id - b.id)
   const zeigen = sortiert.slice(0, MAX_ZEILEN)

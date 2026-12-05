@@ -69,13 +69,19 @@ const betrifft = (recs, art, r) => recs.filter((rec) => rec.arten[art] && (!r ||
  * Urteil: je Kennung die Arten, die erklärt sind (Grund) und die offenen; dazu je Sammelzeile, ob sie passt.
  * Eine Sammelzeile passt, wenn ihre Zahl der Zahl aller betroffenen Titel entspricht oder der noch offenen (die übrigen nennt der Text einzeln).
  */
-export function erklaere(recs, { text = '', handzeilen = [] }) {
+export function erklaere(recs, { text = '', handzeilen = [], fracht = [] }) {
   const kennungen = genannteKennungen(text)
   const grund = new Map(recs.map((rec) => [rec.id, {}]))
   const handText = handzeilen.join('\n')
   const handKlein = handText.toLowerCase()
+  const frachtKennungen = fracht.map((f) => genannteKennungen(f.text))
+  /** Fracht-PR (Fahrt), dessen Text den Titel nennt: „PR <Nr>“. Sammelzeilen der Fracht zählen nie (ihre Zahl gilt für den Unter-PR, nicht für die Fahrt). */
+  const frachtNennt = (rec) => {
+    const i = fracht.findIndex((f, k) => textNennt(f.text, rec, frachtKennungen[k]))
+    return i < 0 ? null : `PR ${fracht[i].nr}`
+  }
   for (const rec of recs) {
-    const wie = textNennt(text, rec, kennungen) ? 'PR-Text' : handNennt(handText, rec, handKlein) ? 'Handdatei' : null
+    const wie = textNennt(text, rec, kennungen) ? 'PR-Text' : handNennt(handText, rec, handKlein) ? 'Handdatei' : frachtNennt(rec)
     if (wie) for (const art of Object.keys(rec.arten)) grund.get(rec.id)[art] = wie
   }
   const sammel = sammelzeilen(text).map((s) => {

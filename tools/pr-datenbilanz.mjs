@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url'
 import { erklaere } from './pr-datenbilanz-erklaeren.mjs'
 import { MESS_DATEIEN, messeBilanz, momentaufnahme } from './pr-datenbilanz-messen.mjs'
 import { berichtText, KOMMENTAR_MARKE } from './pr-datenbilanz-bericht.mjs'
+import { frachtZeilen, istFahrt, leseFracht } from './pr-datenbilanz-fracht.mjs'
 
 const GETEILT = ['node_modules', 'data/cache']
 const VERTRAUT = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
@@ -25,6 +26,13 @@ const VERTRAUT = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
 function gitText(args, cwd = process.cwd()) {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`)
+  return r.stdout
+}
+
+/** gh mit Frist; wirft bei Fehler (Exit ≠ 0 oder Frist), Text der Ausgabe sonst. */
+function ghLauf(args) {
+  const r = spawnSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 60000 })
+  if (r.status !== 0) throw new Error(r.stderr || `gh ${args[0]} Exit ${r.status}`)
   return r.stdout
 }
 
@@ -102,8 +110,20 @@ function optionen(argv) {
 }
 
 /** Urteil für eine Basis (Momentaufnahme) gegen den PR-Stand. */
-export function urteil(basis, pr, text, handzeilen) {
-  return erklaere(messeBilanz(basis, pr), { text, handzeilen })
+export function urteil(basis, pr, text, handzeilen, fracht = []) {
+  return erklaere(messeBilanz(basis, pr), { text, handzeilen, fracht })
+}
+
+/** Fahrt-PR: Texte der Fracht-PRs lesen (gh, git im Arbeitsordner); sonst null. Pfade, die nicht lesbar sind, stehen im Ergebnis und als Warnung. */
+function ladeFracht(ereignis, repo) {
+  if (!istFahrt(ereignis.head?.ref) || !ereignis.head?.sha || !repo) return null
+  const holeKommentare = (nr) => {
+    const aus = ghLauf(['api', '--paginate', '--slurp', `repos/${repo}/issues/${nr}/comments`])
+    return JSON.parse(aus).flat()
+  }
+  const fracht = leseFracht({ git: (a) => gitText(a), gh: ghLauf, sammleText, holeKommentare }, ereignis.head.sha)
+  for (const u of fracht.unlesbar) console.log(`::warning::Fracht der Fahrt nicht vollständig gelesen: ${u}`)
+  return fracht
 }
 
 async function main() {
@@ -116,14 +136,16 @@ async function main() {
   const handzeilen = hinzugefuegteHandzeilen(gitText(['diff', '-U0', o['basis-ref'], o['hand-bis'] ?? 'HEAD', '--', 'data', ':(exclude)data/cache']))
   // Nachspielen eines früheren PR: --pr-ref (Bau-Commit nach dem Merge) und --hand-bis (Merge-Commit) statt Arbeitsbaum und HEAD.
   const pr = o['pr-ref'] ? ladeAusGit(o['pr-ref']) : ladeAusOrdner(o['pr-dir'] ?? 'public/data')
+  const fracht = ladeFracht(ereignis, repo)
+  const frachtTexte = fracht?.prs ?? []
   let basisArt = 'committeter Stand der Basis'
-  let u = urteil(ladeAusGit(o['basis-ref']), pr, text, handzeilen)
+  let u = urteil(ladeAusGit(o['basis-ref']), pr, text, handzeilen, frachtTexte)
   if (u.rest > 0 && o.flags.has('basis-bau')) {
     console.log(`Rest ${u.rest} gegen den committeten Stand; Gegenprobe gegen einen Bau der Basis …`)
     basisArt = 'frischer Bau der Basis'
-    u = urteil(ladeAusBasisbau(o['basis-ref']), pr, text, handzeilen)
+    u = urteil(ladeAusBasisbau(o['basis-ref']), pr, text, handzeilen, frachtTexte)
   }
-  const bericht = berichtText(u, { basisArt })
+  const bericht = berichtText(u, { basisArt, frachtZeilen: frachtZeilen(fracht) })
   console.log(bericht)
   if (o.bericht) writeFileSync(o.bericht, bericht)
   if (o.flags.has('summary') && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${bericht}\n`)

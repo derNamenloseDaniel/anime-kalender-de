@@ -44,8 +44,26 @@ export interface Kandidat {
   url: string
   titel: string
   veroeffentlicht: string
-  /** Rubriken der Seite (JSON-LD `articleSection`); der Router (`anime2you-router.ts`) liest sie. */
+  /** Rubriken der Seite (JSON-LD `articleSection`), gelesen von `rubrikenAusHtml`. */
   rubriken?: string[]
+}
+
+/** Rubriken der Seite: `articleSection` des Artikel-Knotens im JSON-LD (Liste, Entitäten aufgelöst); leer, wenn die Seite keine nennt oder sie sich geändert hat. */
+export function rubrikenAusHtml(html: string): string[] {
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const wurzel = JSON.parse(m[1]!) as { '@graph'?: unknown[] } & Record<string, unknown>
+      const knoten = (Array.isArray(wurzel['@graph']) ? wurzel['@graph'] : [wurzel]) as Record<string, unknown>[]
+      const artikel = knoten.find((k) => k['@type'] === 'Article' || k['@type'] === 'NewsArticle')
+      const sektion = artikel?.articleSection
+      // PHP schreibt eine Liste mit Lücke im Schlüssel als Objekt: {"1":"Netflix"} (Artikel 1062641).
+      const liste = typeof sektion === 'string' ? [sektion] : typeof sektion === 'object' && sektion !== null ? Object.values(sektion) : []
+      return liste.filter((s): s is string => typeof s === 'string').map((s) => decodeEntities(s).trim()).filter(Boolean)
+    } catch {
+      continue
+    }
+  }
+  return []
 }
 
 /**

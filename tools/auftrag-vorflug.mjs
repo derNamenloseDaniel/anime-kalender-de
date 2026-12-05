@@ -10,7 +10,7 @@
  * Alle Aufrufe von git und gh stehen hinter dem Parameter `abruf` (`echterAbruf`); der Test setzt eine Attrappe ein.
  * Anlass: Prüftisch Delegation 05.12.2026, 8 von 38 Lehren in 5 Tagen entstanden aus Aufträgen mit falschen Vorbedingungen.
  */
-import { execFileSync } from 'node:child_process'
+import { mitLimit } from './kind-mit-limit.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -123,11 +123,13 @@ export function vorflug(text, abruf, heute) {
 
 /** Die echten Auskünfte: git (ls-tree/cat-file/show) und gh. Fehler von gh werden zu null bzw. leerer Liste, nie zu Stille: sie kommen als Hinweis auf stderr. */
 export function echterAbruf({ cwd = process.cwd(), basis = BASIS } = {}) {
-  const lauf = (befehl, args) => execFileSync(befehl, args, { cwd, encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'pipe'] })
+  const opt = { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  const git = (args) => mitLimit('git', args, opt)
+  const gh = (args) => mitLimit('gh', args, opt)
   return {
     versioniert(pfad) {
       try {
-        lauf('git', ['cat-file', '-e', `${basis}:${pfad}`])
+        git(['cat-file', '-e', `${basis}:${pfad}`])
         return true
       } catch {
         return false
@@ -135,7 +137,7 @@ export function echterAbruf({ cwd = process.cwd(), basis = BASIS } = {}) {
     },
     prZustand(nr) {
       try {
-        return JSON.parse(lauf('gh', ['pr', 'view', String(nr), '--json', 'state,mergedAt,title']))
+        return JSON.parse(gh(['pr', 'view', String(nr), '--json', 'state,mergedAt,title']))
       } catch (e) {
         if (/Could not resolve|no pull requests found|not found/i.test(String(e.stderr))) return null
         throw new Error(`gh pr view ${nr} fehlgeschlagen: ${String(e.stderr || e.message).trim()}`)
@@ -143,10 +145,10 @@ export function echterAbruf({ cwd = process.cwd(), basis = BASIS } = {}) {
     },
     prSuche(zustand, suche) {
       const state = zustand === 'offen' ? 'open' : 'merged'
-      return JSON.parse(lauf('gh', ['pr', 'list', '--state', state, '--search', suche, '--limit', '30', '--json', 'number,title']))
+      return JSON.parse(gh(['pr', 'list', '--state', state, '--search', suche, '--limit', '30', '--json', 'number,title']))
     },
     npmSkripte() {
-      return new Set(Object.keys(JSON.parse(lauf('git', ['show', `${basis}:package.json`])).scripts ?? {}))
+      return new Set(Object.keys(JSON.parse(git(['show', `${basis}:package.json`])).scripts ?? {}))
     },
   }
 }

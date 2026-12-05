@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//anime-kalender-de//Anime-Kalender DE//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Anime-Kalender DE – rtlplus
+X-WR-CALDESC:Alle Anbieter. Auf Deutsch. Daten von anime-kalender.de unter 
+ CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/a
+ bo
+X-WR-TIMEZONE:Europe/Berlin
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:auto-a2y-2225-rtlplus@2026-12-15@anime-kalender-de
+DTSTAMP:20261205T195300Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Heidi (neu bei RTL+)
+DESCRIPTION:Plattform: RTL+\nRelease-Art: Katalogtitel\nIm Angebot seit die
+ sem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch
+  nicht bestätigt.\nDetails: https://anime-kalender.de/t/1907/
+CATEGORIES:RTL+
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-2836-rtlplus@2026-12-15@anime-kalender-de
+DTSTAMP:20261205T195300Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Wickie und die starken Männer (neu bei RTL+)
+DESCRIPTION:Plattform: RTL+\nRelease-Art: Katalogtitel\nIm Angebot seit die
+ sem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch
+  nicht bestätigt.\nDetails: https://anime-kalender.de/t/2385/
+CATEGORIES:RTL+
+END:VEVENT
+END:VCALENDAR

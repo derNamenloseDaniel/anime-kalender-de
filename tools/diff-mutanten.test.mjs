@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
+import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, testsFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -129,6 +129,25 @@ const ohne = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () 
 pruefe('Datei ohne Test: Mutanten ohne tests, Datei gemeldet', ohne.liste.length === 1 && !ohne.liste[0].tests && ohne.ohneTest[0] === 'pipeline/x.ts')
 const global = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], () => false)
 pruefe('--test überschreibt die Zuordnung', global.liste[0].tests[0] === 'mein test' && global.ohneTest.length === 0)
+
+// Dateigruppe (Q9e): Namenstest zuerst, dann <name>-*.test.* im Ordner der Datei und unter tools/ (je zwei Dateien mit Gruppe, zwei ohne)
+const ordner = (inhalt) => (o) => inhalt[o] ?? []
+const alleDa = () => true
+const welt = ordner({
+  tools: ['a.mjs', 'a.test.mjs', 'a-lauf.test.mjs', 'a-zeit.test.cjs', 'ab-lauf.test.mjs', 'a-lauf.mjs', 'b.mjs', 'b.test.mjs', 'b-lauf.test.mjs', 'c.mjs', 'c.test.mjs', 'd-lauf.test.mjs'],
+  pipeline: ['e.ts', 'e-fix.test.ts'],
+})
+pruefe('Gruppe: Namenstest zuerst, danach -lauf und -zeit sortiert (a)', testsFuer('tools/a.mjs', alleDa, welt).join() === 'node tools/a.test.mjs,node tools/a-lauf.test.mjs,node tools/a-zeit.test.cjs')
+pruefe('Gruppe: Namenstest und -lauf (b)', testsFuer('tools/b.mjs', alleDa, welt).join() === 'node tools/b.test.mjs,node tools/b-lauf.test.mjs')
+pruefe('Gruppe: nur Namenstest, kein Treffer anderer Namen (c): ab-lauf und d-lauf gehören nicht dazu', testsFuer('tools/c.mjs', alleDa, welt).join() === 'node tools/c.test.mjs')
+pruefe('Gruppe: .ts-Gruppe läuft über tsx, Ordner der Datei zählt (e)', testsFuer('pipeline/e.ts', (p) => p === 'pipeline/e.test.ts', welt).join() === 'node node_modules/tsx/dist/cli.mjs pipeline/e.test.ts,node node_modules/tsx/dist/cli.mjs pipeline/e-fix.test.ts')
+pruefe('Gruppe: ohne Namenstest kann die Gruppe allein zuordnen (d)', testsFuer('tools/d.mjs', () => false, welt).join() === 'node tools/d-lauf.test.mjs')
+pruefe('Gruppe: weder Namenstest noch Gruppe: null', testsFuer('tools/z.mjs', () => false, welt) === null)
+const gruppenDiff = (datei) => listeAusDiff(`+++ b/${datei}\n@@ -1 +1 @@\n+x = a && b\n`, () => 'x = a && b', [], (p) => p === `${datei.replace('.mjs', '')}.test.mjs`, welt)
+pruefe('listeAusDiff trägt die ganze Gruppe als tests ein (a und b)', gruppenDiff('tools/a.mjs').liste.every((m) => m.tests.length === 3) && gruppenDiff('tools/b.mjs').liste.every((m) => m.tests.length === 2))
+const nurGruppe = listeAusDiff('+++ b/tools/d.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], () => false, welt)
+pruefe('listeAusDiff: Datei nur mit Gruppentest gilt nicht als „ohne Test“ (d)', nurGruppe.ohneTest.length === 0 && nurGruppe.liste[0].tests.join() === 'node tools/d-lauf.test.mjs')
+pruefe('listeAusDiff: --test überschreibt auch die Gruppe', listeAusDiff('+++ b/tools/a.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], alleDa, welt).liste[0].tests.join() === 'mein test')
 
 // Läuferausgabe
 const LAEUFER = 'rot            a (Exit 1)\nmehrdeutig     b:1 && → || (b: mehrdeutig (2-mal))\nwirkungslos    c:2 Zahl (x)\nnicht gefunden d:3 ?: (y)\nGRÜN           e:4 (alle Tests grün)\n'

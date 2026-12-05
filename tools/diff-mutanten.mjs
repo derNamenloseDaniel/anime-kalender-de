@@ -15,12 +15,15 @@
  * Auch --liste filtert (Ungetestet-Zeilen auf stderr, stdout bleibt JSON): die Liste ist der Standardweg zur Remote-Probe.
  * Je Datei läuft eine Sonde mit (wirft beim Laden): bleibt sie grün, lädt der Test die Datei nicht → Abbruch, Exit 2, kein „Überlebt“ (19.11.2026).
  * Test je Datei: `<name>.test.(mjs|cjs|ts|tsx)` neben der Datei, sonst `pipeline/check-<name>.ts`; ohne Test keine Läuferfahrt.
+ * Dazu die Prozesstests der Dateigruppe `<name>-*.test.(mjs|cjs|ts|tsx)` (Q9e, 05.12.2026, z. B. `<name>-lauf.test.mjs`) im Ordner der Datei
+ * und unter tools/: eine Zeile gilt als getestet, wenn irgendeiner dieser Tests sie ausführt; „. Gedeckt nur vom Gruppentest: Datei:Zeile <- Test“
+ * nennt den Test, wenn der Namenstest sie nicht ausführt. Der Läufer fährt jeden Mutanten gegen alle Tests der Gruppe.
  * Mutantenarten: Vergleich getauscht, Grenze ±1, && ↔ ||, ?:-Zweige vertauscht, Zahl 0/1, Aufruf entfernt, Argumente getauscht;
  * feste Klassen (21.11.2026, diff-mutanten-klassen.mjs): Objekt-Eigenschaft entfernt, Parameter-Vorgabe → 0, Zuweisung im Callback
  * entfernt, Parameter am Aufrufort entfernt, Argument → Nachbar gleichen Typs, throw → if (false).
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -130,17 +133,36 @@ export function testFuer(datei, existiert = existsSync) {
   // Kein `tools/${…}`-Literal: die Leserregel (pr-nachrechnen-leser.mjs) wertet es als Ordnerleser jeder Datei unter tools/.
   kandidaten.push(['tools', `${basename(basis)}.test.mjs`].join('/'), `pipeline/check-${basename(basis)}.ts`)
   const treffer = kandidaten.find(existiert)
-  if (!treffer) return null
-  return /\.[cm]js$/.test(treffer) ?`node ${treffer}` : `node node_modules/tsx/dist/cli.mjs ${treffer}`
+  return treffer ? befehlFuer(treffer) : null
+}
+
+const befehlFuer = (test) => (/\.[cm]js$/.test(test) ? `node ${test}` : `node node_modules/tsx/dist/cli.mjs ${test}`)
+
+/** Namen im Ordner `ordner`; leer, wenn es ihn nicht gibt. */
+const ordnerNamen = (ordner) => (existsSync(ordner) ? readdirSync(ordner) : [])
+
+/**
+ * Alle Tests einer Datei (Q9e, 05.12.2026): der Namenstest von `testFuer` zuerst, danach die Prozesstests der Dateigruppe
+ * `<name>-*.test.(mjs|cjs|ts|tsx)` (z. B. `<name>-lauf.test.mjs`) im Ordner der Datei und unter tools/. Ohne Namenstest
+ * kann die Gruppe allein die Zuordnung bilden; ohne beides null. `namen(ordner)` liefert die Dateinamen eines Ordners.
+ */
+export function testsFuer(datei, existiert = existsSync, namen = ordnerNamen) {
+  const eigener = testFuer(datei, existiert)
+  const name = basename(datei.replace(CODE, ''))
+  const gruppe = [...new Set([dirname(datei), 'tools'])]
+    .flatMap((ordner) => namen(ordner).filter((n) => n.startsWith(`${name}-`) && /\.test\.(mjs|cjs|ts|tsx)$/.test(n)).map((n) => `${ordner}/${n}`))
+    .sort()
+    .map(befehlFuer)
+  const alle = [...(eigener ? [eigener] : []), ...gruppe]
+  return alle.length ? alle : null
 }
 
 /** Gesamtliste aus Diff-Text; `lies(datei)` liefert den Quelltext. Mutanten ohne Test tragen kein `tests`; zweite Rückgabe: ihre Dateien. */
-export function listeAusDiff(diff, lies, globaleTests = [], existiert = existsSync) {
+export function listeAusDiff(diff, lies, globaleTests = [], existiert = existsSync, namen = ordnerNamen) {
   const liste = []
   const ohneTest = []
   for (const [datei, zeilen] of geaenderteZeilen(diff)) {
-    const eigener = testFuer(datei, existiert)
-    const tests = globaleTests.length ? globaleTests : eigener && [eigener]
+    const tests = globaleTests.length ? globaleTests : testsFuer(datei, existiert, namen)
     if (!tests) ohneTest.push(datei)
     liste.push(...mutantenListe(datei, lies(datei), zeilen, tests))
   }
@@ -187,14 +209,16 @@ async function main(argv) {
   const tests = argv.flatMap((a, i) => (a === '--test' ? [argv[i + 1]] : []))
   const diff = execFileSync('git', ['diff', '-U0', '--no-renames', `${basisAus(argv)}...HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
   const alle = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)
-  const { liste, ungetestet } = argv.includes('--ohne-coverage') ? { liste: alle.liste, ungetestet: [] } : await ohneUngetestete(alle.liste, process.cwd())
+  const { liste, ungetestet, gedecktVon } = argv.includes('--ohne-coverage') ? { liste: alle.liste, ungetestet: [], gedecktVon: [] } : await ohneUngetestete(alle.liste, process.cwd())
   if (argv.includes('--liste')) {
     // stdout bleibt reines JSON, die Ungetestet-Zeilen gehen nach stderr.
+    for (const z of gedecktVon) console.error(`  . Gedeckt nur vom Gruppentest: ${z}`)
     for (const z of ungetestet) console.error(`  ! Ungetestet: ${z}`)
     if (ungetestet.length) console.error(`diff-mutanten: Liste ohne ${alle.liste.length - liste.length} Mutanten auf ${ungetestet.length} ungetesteten Zeilen.`)
     return console.log(JSON.stringify(liste, null, 2))
   }
   for (const d of alle.ohneTest) console.log(`  ! Kein Test gefunden für ${d} (--test angeben), keine Mutanten gefahren.`)
+  for (const z of gedecktVon) console.log(`  . Gedeckt nur vom Gruppentest: ${z}`)
   for (const z of ungetestet) console.log(`  ! Ungetestet: ${z}`)
   const fahrbar = liste.filter((m) => m.tests)
   const ungetestetText = ungetestet.length ? `, ${ungetestet.length} ungetestet (${alle.liste.length - liste.length} Mutanten nicht gefahren)` : ''

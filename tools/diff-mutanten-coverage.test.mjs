@@ -146,6 +146,11 @@ try {
   pruefe('Vorfilter: zwei Tests, keiner führt aus: entfällt', (await filter({ t1: new Map([[url, auswertung([1], [1, 2])]]), t2: new Map([[url, auswertung([1], [1, 2])]]) }, zwei)).fahren.length === 0)
   pruefe('Vorfilter: ein Test ohne Aussage (null): Mutant läuft, auch wenn der andere die Zeile nicht ausführt', (await filter({ t1: null, t2: new Map([[url, auswertung([1], [1, 2])]]) }, zwei)).fahren.length === 1)
   pruefe('Vorfilter: ein Test mit unsicherer Datei (null), der andere mit Daten: Mutant läuft', (await filter({ t1: new Map([[url, null]]), t2: new Map([[url, auswertung([1], [1, 2])]]) }, zwei)).fahren.length === 1)
+  // Q9e: Gruppentest (zweiter Test) deckt, was der Namenstest (erster) nicht ausführt; je zwei Zeilen mit und ohne Deckung
+  const gruppe = [mutant(2, ['t1', 't2']), mutant(3, ['t1', 't2']), mutant(1, ['t1', 't2']), mutant(4, ['t1', 't2'])]
+  const gruppenErg = await filter({ t1: new Map([[url, auswertung([1], [1, 2, 3, 4])]]), t2: new Map([[url, auswertung([2, 3], [1, 2, 3, 4])]]) }, gruppe)
+  pruefe('Gruppe: Zeile 2 und 3 nur vom Gruppentest gedeckt: laufen und nennen den Test', gruppenErg.fahren.map((m) => m.name).join() === 'tools/x.mjs:2,tools/x.mjs:3,tools/x.mjs:1' && gruppenErg.gedecktVon.join() === 'tools/x.mjs:2 <- t2,tools/x.mjs:3 <- t2')
+  pruefe('Gruppe: Zeile 4 von keinem Test gedeckt bleibt ungetestet, Zeile 1 (vom Namenstest) wird nicht als Gruppendeckung genannt', gruppenErg.ungetestet.join() === 'tools/x.mjs:4' && !gruppenErg.gedecktVon.some((e) => e.startsWith('tools/x.mjs:1 ') || e.startsWith('tools/x.mjs:4 ')))
   const gezaehlt = []
   await coverageVorfilter(fahrbar, w2, (befehl) => (gezaehlt.push(befehl), new Map()))
   pruefe('Vorfilter: jeder Testbefehl wird nur einmal gefahren', gezaehlt.join() === 't1')

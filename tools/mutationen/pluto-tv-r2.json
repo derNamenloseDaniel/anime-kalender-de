@@ -40,9 +40,5 @@
   {"name":"A2 Rang: plutotv fehlt in PLATFORM_PRIORITY","aenderungen":[{"datei":"shared/plattform-rang.ts","suche":"  'plutotv',\n","ersetze":""}],"tests":["npx tsx pipeline/check-plattform-rang.ts"]},
   {"name":"A2 Rang: plutotv hinter youtube","aenderungen":[{"datei":"shared/plattform-rang.ts","suche":"  'plutotv',\n  'youtube',\n","ersetze":"  'youtube',\n  'plutotv',\n"}],"tests":["npx tsx pipeline/check-plattform-rang.ts"]},
   {"name":"A2 Rang: plutotv ganz vorn","aenderungen":[{"datei":"shared/plattform-rang.ts","suche":"  'plutotv',\n","ersetze":""},{"datei":"shared/plattform-rang.ts","suche":"  'crunchyroll',\n","ersetze":"  'plutotv',\n  'crunchyroll',\n"}],"tests":["npx tsx pipeline/check-plattform-rang.ts"]},
-  {"name":"A2 Marke: plutotv fehlt in MARKEN","aenderungen":[{"datei":"pipeline/lib/anime2you-regel.ts","suche":"['plutotv', /pluto\\s?tv/i], ","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-regel.ts"]},
-  {"name":"A2 Marke: Leerzeichen im Namen Pflicht","aenderungen":[{"datei":"pipeline/lib/anime2you-regel.ts","suche":"/pluto\\s?tv/i","ersetze":"/pluto\\stv/i"}],"tests":["npx tsx pipeline/check-anime2you-regel.ts"]},
-  {"name":"A2 Marke: Leerzeichen im Namen verboten","aenderungen":[{"datei":"pipeline/lib/anime2you-regel.ts","suche":"/pluto\\s?tv/i","ersetze":"/plutotv/i"}],"tests":["npx tsx pipeline/check-anime2you-regel.ts"]},
-  {"name":"A2 Marke: Großschreibung Pflicht","aenderungen":[{"datei":"pipeline/lib/anime2you-regel.ts","suche":"/pluto\\s?tv/i","ersetze":"/pluto\\s?tv/"}],"tests":["npx tsx pipeline/check-anime2you-regel.ts"]},
   {"name":"A2 Weg: plutotv fehlt in STREAMING","aenderungen":[{"datei":"pipeline/bau/11-7-wege-aus-terminen.ts","suche":"  'plutotv',\n  'youtube',\n])","ersetze":"  'youtube',\n])"}],"tests":["npx tsx pipeline/check-wege-aus-terminen.ts"]}
 ]

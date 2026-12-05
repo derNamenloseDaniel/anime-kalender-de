@@ -72,15 +72,12 @@ pipeline/check-anime2you-bleibt.ts
 pipeline/check-anime2you-blockkopf.ts
 pipeline/check-anime2you-entwurf.ts
 pipeline/check-anime2you-leicht.ts
-pipeline/check-anime2you-regel.ts
 pipeline/check-anime2you-rubriken.ts
 pipeline/check-anime2you-uebernahme-bau.ts
 pipeline/check-anime2you-uebernahme.ts
 pipeline/check-anime2you-rhythmus-grenzen.ts
 pipeline/check-anime2you-rhythmus.ts
-pipeline/check-anime2you-router.ts
 pipeline/check-anime2you-sammelartikel.ts
-pipeline/check-anime2you-schatten.ts
 pipeline/check-anime2you-vorschlag.ts
 pipeline/check-anisearch-archiv-text.ts
 pipeline/check-anisearch-archiv.ts

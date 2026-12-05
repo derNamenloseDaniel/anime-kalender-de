@@ -22,8 +22,6 @@
     "pipeline/lib/adn-sprachen.ts": 1,
     "pipeline/lib/adn-staffelzuordnung.ts": 1,
     "pipeline/lib/adn-vde-historie.ts": 1,
-    "pipeline/lib/anime2you-router-lauf.ts": 1,
-    "pipeline/lib/anime2you-schatten-lauf.ts": 1,
     "pipeline/lib/beleg-lauf.ts": 1,
     "pipeline/lib/bestand-link-abgang.ts": 1,
     "pipeline/lib/bestand-verschoben.ts": 1,

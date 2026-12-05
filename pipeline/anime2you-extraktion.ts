@@ -41,7 +41,7 @@ const BELEG_FENSTER_TAGE = 7
 
 interface Auswahl {
   kandidaten: Kandidat[]
-  /** Vom Router (`anime2you-router.ts --scharf`) der Regel überlassen: ihre Antwortdatei liegt schon in `ergebnis/`, Claude liest sie nicht. */
+  /** Der Regel überlassen: ihre Antwortdatei liegt schon in `ergebnis/`, Claude liest sie nicht. Zurzeit setzt niemand das Feld (Router abgebaut 05.12.2026, F173); die Weiche aus Scheibe 4 soll es wieder füllen. */
   regel?: Kandidat[]
   uebersprungen: { id: string; titel: string; grund: string }[]
 }

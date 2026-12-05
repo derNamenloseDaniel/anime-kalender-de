@@ -136,7 +136,7 @@ fs.writeFileSync('public/data/releases.json', '[]')
   // 6. Fehlt die Fracht ganz (kein Commit gehört zu einem Zug-PR): nur der eigene Text, im Bericht „ohne PR 2“
   const keine = lauf({ prs: {}, kommentare: {} }, opt)
   assert.equal(keine.status, 1, keine.aus)
-  assert.ok(keine.aus.includes('aus 0 Fracht-PRs gelesen (keine)') && keine.aus.includes('ohne PR 2'), keine.aus)
+  assert.ok(keine.aus.includes('aus 0 Fracht-PRs gelesen (keine)') && keine.aus.includes('ohne PR 2') && keine.aus.includes('nicht lesbar 0'), keine.aus)
   // PR mit anderer Basis oder ohne merged_at ist keine Fracht
   const fremdBasis = lauf({ prs: { [a]: pr(7001, 'Kennungen: 900001', { base: { ref: 'main' } }), [b]: pr(7002, 'Kennungen: 900002', { merged_at: null }) }, kommentare: {} }, opt)
   assert.equal(fremdBasis.status, 1, fremdBasis.aus)

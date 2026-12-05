@@ -288,6 +288,16 @@ jobs:
       # geänderte Handdatei noch eine passende Sammelzeile „Bilanz: N Titel …“ nennt. Basis: der in HEAD^1 committete Stand, bei einem Rest einmal gebaut (≈ 45 s).
       # Summary und PR-Kommentar (ein Kommentar, beim Neulauf ersetzt; Schreibrecht nur dafür, nicht für Fork-PRs: dort Warnung). Vor den Bestandsprüfungen,
       # weil deren Quarantäne-Bau `public/data` überschreibt; deren Schritt läuft auch nach rotem Bilanzschritt (beide Roten stehen im selben Lauf).
+      # Fahrt-PR (Kopf `zug-fahrt`, 05.12.2026): sein fester Text erklärt nichts, die Erklärungen stehen in den Unter-PRs (Fracht, tools/pr-datenbilanz-fracht.mjs).
+      # Der Checkout hat Tiefe 2, die Fracht liest die erste Elternlinie origin/main..Kopf: Verlauf von main und vom PR-Kopf nachholen, nur lesend (das Token nur
+      # für diesen Abruf in der Kopfzeile, nicht in der Git-Konfiguration). Scheitert er, meldet die Bilanz die Linie als nicht lesbar (Warnung, kein stilles Überspringen).
+      - name: Verlauf der Fahrt holen
+        if: ${{ github.head_ref == 'zug-fahrt' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NR: ${{ github.event.pull_request.number }}
+        run: |-
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=300 origin "+refs/heads/main:refs/remotes/origin/main" "+refs/pull/$PR_NR/head:refs/remotes/origin/fahrt-kopf" || echo "::warning::Verlauf der Fahrt nicht geholt, die Bilanz liest die Fracht-PRs dann nicht"
       - name: Datenbilanz gegen die Basis
         id: bilanz
         env:

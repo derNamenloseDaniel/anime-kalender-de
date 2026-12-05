@@ -34,6 +34,14 @@ const SOLL_SCHRITTE = [
   { name: 'Arbeitslisten und Prüfstand neu erzeugen', run: 'npm run data:arbeitslisten' },
   // Gemessenes Ja ⇒ mindestens ein Weg, am frisch gebauten Datensatz (18.10.2026: Hazbin Hotel und fünf weitere Cartoons).
   { name: 'Gemessenes Ja hat einen Weg', run: 'npx tsx pipeline/check-ja-hat-weg-bestand.ts' },
+  // Fahrt-PR (Kopf zug-fahrt, 05.12.2026): Verlauf nachholen, damit die Datenbilanz die Fracht-PRs (tools/pr-datenbilanz-fracht.mjs) über origin/main..Kopf findet; nur lesend,
+  // das Token nur in der Kopfzeile dieses Abrufs. Scheitert er: Warnung, die Bilanz meldet die Linie als nicht lesbar.
+  {
+    name: 'Verlauf der Fahrt holen',
+    if: "${{ github.head_ref == 'zug-fahrt' }}",
+    env: { GH_TOKEN: '${{ github.token }}', PR_NR: '${{ github.event.pull_request.number }}' },
+    run: 'git -c "http.extraheader=AUTHORIZATION: basic $(printf \'x-access-token:%s\' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=300 origin "+refs/heads/main:refs/remotes/origin/main" "+refs/pull/$PR_NR/head:refs/remotes/origin/fahrt-kopf" || echo "::warning::Verlauf der Fahrt nicht geholt, die Bilanz liest die Fracht-PRs dann nicht"',
+  },
   // Datenbilanz (05.12.2026): Wirkung des PR auf den gebauten Datensatz je Kennung, rot bei unerklärtem Rest (tools/pr-datenbilanz.mjs). Vor den
   // Bestandsprüfungen, weil deren Quarantäne-Bau `public/data` überschreibt; Token nur an diesem Schritt (ein PR-Kommentar).
   {

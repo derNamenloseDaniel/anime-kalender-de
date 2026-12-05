@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-05T16:01:47.066Z",
+  "scrapedAt": "2026-12-05T20:04:53.441Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 11,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -73,6 +72,39 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
+      "articleUrl": "https://www.anime2you.de/news/1081027/aniverse-entfernt-angels-of-death-und-mehr/",
+      "publishedAt": "2026-12-05",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-31",
+          "context": "Anime-Abgänge im Dezember 2026 Zu den Abgängen, die nur noch bis zum 31. Dezember 2026 auf Abruf zur Verfügung stehen, zählen unter anderem"
+        },
+        {
+          "month": "2026-12",
+          "context": "von insgesamt zwölf Titeln. Wir fassen zusammen. Zwölf Anime-Abgänge im Dezember 2026 Zu den Abgängen, die nur noch bis zum 31. Dezember 20"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Fortsetzungen ab sofort kostenlos bei Pluto TV",
+      "articleUrl": "https://www.anime2you.de/news/1080984/pluto-tv-fruits-basket-staffel-2-und-mehr/",
+      "publishedAt": "2026-12-05",
+      "category": "streaming",
+      "platforms": [],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

@@ -231,6 +231,23 @@ assert.deepEqual(zeitenAus('Jeden Mittwoch'), {})
   assert.equal(kurz(['A · Folge 1 · Montag um 10:00 Uhr', 'B · Folge 2 · Montag um 11:00 Uhr'], kw44, '2026-10-25', z).length, 0)
   zaehlt(z, { 'tv-zeile-ohne-titel': 4 })
   assert.equal(kurz(['Dororo', 'ProSieben FUN · Folge 7 · Montag um 9:05 Uhr'], kw44, '2026-10-25')[0]!.zeit, '09:05')
+  /* Jede Reihe, die Anime2You über den Titel setzt, ist kein Titel (je Eintrag der Tabelle ein Fall, auch kleingeschrieben). */
+  const reihen = ['Pay-TV-Premiere', 'Free-TV-Premiere', 'Free-TV', 'Pay-TV', 'Neue Folge', 'Letzte Folge', 'Serienstart', 'Premiere', 'Highlight', 'Hinweis', 'Wiederholung']
+  for (const r of [...reihen, 'neue folge']) assert.equal(kurz([r, 'ProSieben FUN · Folge 7 · Montag um 10:05 Uhr'], kw44, '2026-10-25').length, 0, r)
+  /* Eine „·“-Zeile ohne Uhrzeit und eine Uhrzeitzeile ohne „·“ sind keine TV-Zeilen und nicht unlesbar. */
+  const nebenbei: Verwerfungen = {}
+  assert.equal(kurz(['Dororo', 'ProSieben FUN · mehr dazu bald', '25. Oktober 2026 um 19:50 Uhr'], kw44, '2026-10-25', nebenbei).length, 0)
+  zaehlt(nebenbei, {})
+  /* Tabellenende: die Fußnote „i Dieser Artikel enthält …“ beendet die Tabelle auch ohne Urheberzeile davor. */
+  const ende = kurz(['Verlag:', 'Titel Termin Format', 'Eins 18.12. DVD', 'i Dieser Artikel enthält Affiliate-Links', 'Zwei 19.12. DVD'], 'Disc', '2026-10-02')
+  assert.deepEqual(ende.map((a) => a.titel), ['Eins'])
+  /* Grenzen: Format bis 29 Zeichen, Verlagskopf von 2 bis 60 Zeichen. */
+  const grenze: Verwerfungen = {}
+  assert.equal(kurz(['AB:', 'Titel Termin Format', `Eins 18.12. ${'f'.repeat(29)}`, `Zwei 18.12. ${'f'.repeat(30)}`], 'Disc', '2026-10-02', grenze).length, 1)
+  zaehlt(grenze, { 'disc-zeile-unlesbar': 1 })
+  assert.equal(kurz(['A:', 'Titel Termin Format', 'Eins 18.12. DVD'], 'Disc', '2026-10-02')[0]!.verlag, undefined, 'ein Zeichen vor dem Doppelpunkt ist kein Verlagskopf')
+  assert.equal(kurz(['V'.repeat(60) + ':', 'Titel Termin Format', 'Eins 18.12. DVD'], 'Disc', '2026-10-02')[0]!.verlag, 'V'.repeat(60))
+  assert.equal(kurz(['V'.repeat(61) + ':', 'Titel Termin Format', 'Eins 18.12. DVD'], 'Disc', '2026-10-02')[0]!.verlag, undefined)
   /* Dasselbe Wort als TV-Titel und Disc-Titel im selben Artikel sind zwei Aussagen. */
   const beide = kurz(['Dororo', 'ProSieben FUN · Folge 7 · Montag um 10:05 Uhr', 'Verlag:', 'Titel Termin Format', 'Dororo 18.12. DVD'], kw44, '2026-10-25')
   assert.deepEqual(beide.map((a) => a.art).sort(), ['disc', 'tv'])

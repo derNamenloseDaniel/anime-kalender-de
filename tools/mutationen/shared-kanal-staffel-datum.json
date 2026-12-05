@@ -111,7 +111,7 @@
         "datei": "shared/kanal-anbieter.ts",
         "suche": "(kanal ?? '').toLowerCase()",
         "ersetze": "(kanal ?? '')",
-        "zeile": 18
+        "zeile": 19
       }
     ],
     "tests": [

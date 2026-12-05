@@ -6,7 +6,7 @@
     "datei": "extension/melder.js",
     "suche": "akNetflixZurueckNeu(offeneTitel, fertig, { geaendert: () => uebersichtZeigen(), worker: WORKER, standDa:",
     "ersetze": "akNetflixZurueckNeu(fertig, offeneTitel, { geaendert: () => uebersichtZeigen(), worker: WORKER, standDa:",
-    "zeile": 2473
+    "zeile": 2301
    }
   ],
   "tests": [
@@ -67,7 +67,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "stand[k].bis > jetzt",
     "ersetze": "stand[k].bis >= jetzt",
-    "zeile": 104
+    "zeile": 178
    }
   ],
   "tests": [
@@ -82,7 +82,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "stand[k].bis > jetzt",
     "ersetze": "stand[k].bis <= jetzt",
-    "zeile": 104
+    "zeile": 178
    }
   ],
   "tests": [
@@ -97,7 +97,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "zurueckEintraege(o.stand(), o.jetzt())",
     "ersetze": "zurueckEintraege(o.jetzt(), o.stand())",
-    "zeile": 116
+    "zeile": 190
    }
   ],
   "tests": [
@@ -112,7 +112,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === inhalt || (letzte.inhalt === undefined && inhalt === '{}')",
     "ersetze": "letzte.inhalt === inhalt && (letzte.inhalt === undefined && inhalt === '{}')",
-    "zeile": 119
+    "zeile": 193
    }
   ],
   "tests": [
@@ -127,7 +127,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === inhalt",
     "ersetze": "letzte.inhalt !== inhalt",
-    "zeile": 119
+    "zeile": 193
    }
   ],
   "tests": [
@@ -142,7 +142,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === undefined && inhalt === '{}'",
     "ersetze": "letzte.inhalt === undefined || inhalt === '{}'",
-    "zeile": 119
+    "zeile": 193
    }
   ],
   "tests": [
@@ -157,7 +157,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === undefined",
     "ersetze": "letzte.inhalt !== undefined",
-    "zeile": 119
+    "zeile": 193
    }
   ],
   "tests": [
@@ -172,7 +172,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "inhalt === '{}'",
     "ersetze": "inhalt !== '{}'",
-    "zeile": 119
+    "zeile": 193
    }
   ],
   "tests": [
@@ -187,7 +187,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "rest > 0",
     "ersetze": "rest >= 0",
-    "zeile": 175
+    "zeile": 195
    }
   ],
   "tests": [
@@ -202,7 +202,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "rest > 0",
     "ersetze": "rest <= 0",
-    "zeile": 175
+    "zeile": 195
    }
   ],
   "tests": [
@@ -232,7 +232,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt: letzte.inhalt, versuch: o.jetzt() } })",
     "ersetze": "void 0",
-    "zeile": 124
+    "zeile": 198
    }
   ],
   "tests": [
@@ -247,7 +247,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "o.holen(`${o.worker}?zurueck=1`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    })",
     "ersetze": "o.holen({\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    }, `${o.worker}?zurueck=1`)",
-    "zeile": 126
+    "zeile": 200
    }
   ],
   "tests": [
@@ -262,7 +262,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt, versuch: o.jetzt() } })",
     "ersetze": "void 0",
-    "zeile": 135
+    "zeile": 209
    }
   ],
   "tests": [
@@ -277,7 +277,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "setTimeout(fn, ms)",
     "ersetze": "setTimeout(ms, fn)",
-    "zeile": 143
+    "zeile": 217
    }
   ],
   "tests": [
@@ -292,7 +292,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "globalThis.akKontext.lesen('token', 'sync')",
     "ersetze": "globalThis.akKontext.lesen('sync', 'token')",
-    "zeile": 149
+    "zeile": 223
    }
   ],
   "tests": [
@@ -307,7 +307,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "e.spaeter === undefined || wartet",
     "ersetze": "e.spaeter === undefined && wartet",
-    "zeile": 155
+    "zeile": 230
    }
   ],
   "tests": [
@@ -322,7 +322,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "e.spaeter === undefined",
     "ersetze": "e.spaeter !== undefined",
-    "zeile": 155
+    "zeile": 230
    }
   ],
   "tests": [
@@ -337,7 +337,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "warten(() => {\n      wartet = false\n      melde()\n    }, e.spaeter)",
     "ersetze": "void 0",
-    "zeile": 157
+    "zeile": 232
    }
   ],
   "tests": [
@@ -352,7 +352,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "warten(() => {\n      wartet = false\n      melde()\n    }, e.spaeter)",
     "ersetze": "warten(e.spaeter, () => {\n      wartet = false\n      melde()\n    })",
-    "zeile": 157
+    "zeile": 232
    }
   ],
   "tests": [
@@ -382,7 +382,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "roh.geaendert?.()",
     "ersetze": "void 0",
-    "zeile": 170
+    "zeile": 245
    }
   ],
   "tests": [
@@ -397,7 +397,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "zurueckMitMelden(roh, () => stand)",
     "ersetze": "zurueckMitMelden(() => stand, roh)",
-    "zeile": 186
+    "zeile": 318
    }
   ],
   "tests": [
@@ -412,7 +412,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "leseZurueck(env, jetzt)",
     "ersetze": "leseZurueck(jetzt, env)",
-    "zeile": 105
+    "zeile": 108
    }
   ],
   "tests": [
@@ -426,7 +426,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ohneZurueck(rechne(r), zurueck)",
     "ersetze": "ohneZurueck(zurueck, rechne(r))",
-    "zeile": 106
+    "zeile": 109
    }
   ],
   "tests": [
@@ -440,7 +440,7 @@
     "datei": "worker/src/pruefung-stand.ts",
     "suche": "rechneAnbieter(r, gemeldet)",
     "ersetze": "rechneAnbieter(gemeldet, r)",
-    "zeile": 113
+    "zeile": 116
    }
   ],
   "tests": [
@@ -454,7 +454,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "kontext.antwort({ error: 'Kein gültiges JSON' }, 400)",
     "ersetze": "kontext.antwort(400, { error: 'Kein gültiges JSON' })",
-    "zeile": 22
+    "zeile": 23
    }
   ],
   "tests": [
@@ -468,7 +468,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "400",
     "ersetze": "0",
-    "zeile": 22
+    "zeile": 23
    }
   ],
   "tests": [
@@ -482,7 +482,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "pruefeZurueck(roh, jetzt.getTime())",
     "ersetze": "pruefeZurueck(jetzt.getTime(), roh)",
-    "zeile": 25
+    "zeile": 26
    }
   ],
   "tests": [
@@ -496,7 +496,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "ablehnungLoggen('pruefung-zurueck', geprueft)",
     "ersetze": "void 0",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
@@ -510,7 +510,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "ablehnungLoggen('pruefung-zurueck', geprueft)",
     "ersetze": "ablehnungLoggen(geprueft, 'pruefung-zurueck')",
-    "zeile": 27
+    "zeile": 28
    }
   ],
   "tests": [
@@ -524,7 +524,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "kontext.antwort({ error: geprueft.grund }, geprueft.status)",
     "ersetze": "kontext.antwort(geprueft.status, { error: geprueft.grund })",
-    "zeile": 28
+    "zeile": 29
    }
   ],
   "tests": [
@@ -538,7 +538,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "mitTagesdeckel({ env: kontext.env, antwort: kontext.antwort }, async (k) => {\n    try {\n      await speichereZurueck(k.env, geprueft.plattform, geprueft.eintraege, jetzt, erweiterungVersion(roh as Record<string, unknown>))\n    } catch (e) {\n      if (!/no such table/i.test(String((e as Error)?.message ?? e))) throw e\n      const grund = 'Tabelle pruefung_zurueck fehlt (Migration 064)'\n      ablehnungLoggen('pruefung-zurueck', { status: 503, grund })\n      return k.antwort({ ok: false, error: grund }, 503)\n    }\n    return k.antwort({ ok: true, eintraege: Object.keys(geprueft.eintraege).length })\n  })",
     "ersetze": "mitTagesdeckel(async (k) => {\n    try {\n      await speichereZurueck(k.env, geprueft.plattform, geprueft.eintraege, jetzt, erweiterungVersion(roh as Record<string, unknown>))\n    } catch (e) {\n      if (!/no such table/i.test(String((e as Error)?.message ?? e))) throw e\n      const grund = 'Tabelle pruefung_zurueck fehlt (Migration 064)'\n      ablehnungLoggen('pruefung-zurueck', { status: 503, grund })\n      return k.antwort({ ok: false, error: grund }, 503)\n    }\n    return k.antwort({ ok: true, eintraege: Object.keys(geprueft.eintraege).length })\n  }, { env: kontext.env, antwort: kontext.antwort })",
-    "zeile": 30
+    "zeile": 31
    }
   ],
   "tests": [
@@ -552,7 +552,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "await speichereZurueck(k.env, geprueft.plattform, geprueft.eintraege, jetzt, erweiterungVersion(roh as Record<string, unknown>))",
     "ersetze": "void 0",
-    "zeile": 32
+    "zeile": 33
    }
   ],
   "tests": [
@@ -566,7 +566,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "speichereZurueck(k.env, geprueft.plattform, geprueft.eintraege, jetzt, erweiterungVersion(roh as Record<string, unknown>))",
     "ersetze": "speichereZurueck(geprueft.plattform, k.env, geprueft.eintraege, jetzt, erweiterungVersion(roh as Record<string, unknown>))",
-    "zeile": 32
+    "zeile": 33
    }
   ],
   "tests": [
@@ -580,7 +580,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "ablehnungLoggen('pruefung-zurueck', { status: 503, grund })",
     "ersetze": "void 0",
-    "zeile": 36
+    "zeile": 37
    }
   ],
   "tests": [
@@ -594,7 +594,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "ablehnungLoggen('pruefung-zurueck', { status: 503, grund })",
     "ersetze": "ablehnungLoggen({ status: 503, grund }, 'pruefung-zurueck')",
-    "zeile": 36
+    "zeile": 37
    }
   ],
   "tests": [
@@ -622,7 +622,7 @@
     "datei": "worker/src/pruefung-zurueck-route.ts",
     "suche": "k.antwort({ ok: false, error: grund }, 503)",
     "ersetze": "k.antwort(503, { ok: false, error: grund })",
-    "zeile": 37
+    "zeile": 38
    }
   ],
   "tests": [
@@ -1044,7 +1044,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "await env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(plattform, JSON.stringify(eintraege), jetzt.toISOString(), version)\n    .run()",
     "ersetze": "void 0",
-    "zeile": 50
+    "zeile": 53
    }
   ],
   "tests": [
@@ -1058,7 +1058,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(plattform, JSON.stringify(eintraege), jetzt.toISOString(), version)",
     "ersetze": "env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(JSON.stringify(eintraege), plattform, jetzt.toISOString())",
-    "zeile": 50
+    "zeile": 53
    }
   ],
   "tests": [
@@ -1072,7 +1072,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof z.daten !== 'string'",
     "ersetze": "typeof z.daten === 'string'",
-    "zeile": 70
+    "zeile": 73
    }
   ],
   "tests": [
@@ -1086,7 +1086,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof v?.bis === 'number' && v.bis > jetzt",
     "ersetze": "typeof v?.bis === 'number' || v.bis > jetzt",
-    "zeile": 77
+    "zeile": 80
    }
   ],
   "tests": [
@@ -1100,7 +1100,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof v?.bis === 'number'",
     "ersetze": "typeof v?.bis !== 'number'",
-    "zeile": 77
+    "zeile": 80
    }
   ],
   "tests": [
@@ -1114,7 +1114,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "v.bis > jetzt",
     "ersetze": "v.bis >= jetzt",
-    "zeile": 77
+    "zeile": 80
    }
   ],
   "tests": [
@@ -1128,7 +1128,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "v.bis > jetzt",
     "ersetze": "v.bis <= jetzt",
-    "zeile": 77
+    "zeile": 80
    }
   ],
   "tests": [
@@ -1142,7 +1142,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ergebnis.set(z.plattform, Object.fromEntries(aktiv))",
     "ersetze": "void 0",
-    "zeile": 78
+    "zeile": 81
    }
   ],
   "tests": [
@@ -1156,7 +1156,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ergebnis.set(z.plattform, Object.fromEntries(aktiv))",
     "ersetze": "ergebnis.set(Object.fromEntries(aktiv), z.plattform)",
-    "zeile": 78
+    "zeile": 81
    }
   ],
   "tests": [
@@ -1170,7 +1170,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "eintraege !== undefined && Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
     "ersetze": "eintraege !== undefined || Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
-    "zeile": 93
+    "zeile": 96
    }
   ],
   "tests": [
@@ -1184,7 +1184,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "eintraege !== undefined",
     "ersetze": "eintraege === undefined",
-    "zeile": 93
+    "zeile": 96
    }
   ],
   "tests": [
@@ -1198,7 +1198,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
     "ersetze": "Object.hasOwn(kennungAus(z.url) ?? '', eintraege)",
-    "zeile": 93
+    "zeile": 96
    }
   ],
   "tests": [
@@ -1212,7 +1212,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "a.ziele.slice(0, a.titel)",
     "ersetze": "a.ziele.slice(a.titel, 0)",
-    "zeile": 95
+    "zeile": 98
    }
   ],
   "tests": [
@@ -1226,7 +1226,7 @@
     "datei": "worker/src/pruefung.ts",
     "suche": "searchParams.get('zurueck') === '1'",
     "ersetze": "searchParams.get('zurueck') !== '1'",
-    "zeile": 96
+    "zeile": 16
    }
   ],
   "tests": [

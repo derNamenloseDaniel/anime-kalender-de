@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle: unmutiert","aenderungen":[]},
-  {"name":"Disney-Prüfliste: Umschalter erst ab zwei Gemeldeten","aenderungen":[{"datei":"extension/disney.js","suche":"    if (erledigte.length) {","ersetze":"    if (erledigte.length > 1) {","zeile":492}],"tests":["node extension/disney-dialog.test.cjs"]},
-  {"name":"Disney-Prüfliste: Fehlertext von „nichts da?“ verändert","aenderungen":[{"datei":"extension/disney.js","suche":"        wegKnopf.textContent = 'ging nicht'","ersetze":"        wegKnopf.textContent = 'ging nich'","zeile":553}],"tests":["node extension/disney-dialog.test.cjs"]},
+  {"name":"Disney-Prüfliste: Umschalter erst ab zwei Gemeldeten","aenderungen":[{"datei":"extension/disney.js","suche":"    if (erledigte.length) {","ersetze":"    if (erledigte.length > 1) {","zeile":443}],"tests":["node extension/disney-dialog.test.cjs"]},
+  {"name":"Disney-Prüfliste: Fehlertext von „nichts da?“ verändert","aenderungen":[{"datei":"extension/disney.js","suche":"        wegKnopf.textContent = 'ging nicht'","ersetze":"        wegKnopf.textContent = 'ging nich'","zeile":504}],"tests":["node extension/disney-dialog.test.cjs"]},
   {"name":"Disney-Prüfliste: Übernahme-Hinweis fehlt","aenderungen":[{"datei":"extension/disney.js","suche":"      kopf.appendChild(lauf)","ersetze":"      void lauf"}],"tests":["node extension/disney-dialog.test.cjs"]},
   {"name":"Disney-Prüfliste: Klick auf Titel merkt das Ziel nicht","aenderungen":[{"datei":"extension/disney.js","suche":"    verweis.onclick = () => merkeZiel(e.id)","ersetze":"    verweis.onclick = () => {}"}],"tests":["node extension/disney-dialog.test.cjs"]}
 ]

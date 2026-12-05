@@ -26,6 +26,7 @@ import { beschreibe, pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { zusammenfassung, type Verworfen } from './lib/anime2you-bericht.ts'
 import { belegBericht, gibSynchroBelegeAb, ladeKatalog, type AbgabeErgebnis } from './lib/synchro-beleg-abgabe.ts'
+import { leserScharf, type LeserEintrag } from './lib/anime2you-leser.ts'
 import { gibSynchroAnkuendigungenAb, ohneTagBericht } from './lib/synchro-ankuendigung-abgabe.ts'
 import { belegFlaute } from './lib/synchro-beleg-flaute.ts'
 
@@ -159,6 +160,10 @@ function belegeAbgeben(ordner: string, heute: string): void {
     heute,
     log,
     warn,
+    leser: {
+      aussagen: (readJson<{ aussagen?: LeserEintrag[] }>('data/proposals/aussagen.json', {}).aussagen ?? []).flatMap((e) => (e?.ergebnis?.quelle && e.ergebnis.quelle.veroeffentlicht >= frisch ? [e.ergebnis] : [])),
+      scharf: leserScharf(),
+    },
   })
   /* Alle Vorschläge, nicht nur die frischen: die Datei merkt sich jeden schon geführten, ein später Lauf holt nichts doppelt. */
   const ohneTag = gibSynchroAnkuendigungenAb({ vorschlaege: bestand.vorschlaege, wurzel: ROOT, katalog: ladeKatalog(katalogDateien) })

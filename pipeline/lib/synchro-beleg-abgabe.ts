@@ -7,6 +7,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { haengeBelegeAn } from './belege-anhaengen.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import type { Aussage } from './aussagen.ts'
+import { leserBelegAussagen } from './anime2you-leser.ts'
 import { belegZeilen, HOECHSTENS_AM_TAG, IMMER, NOTIZ_MARKE, waehleSynchroBelege, type AutoBeleg, type Belegstand, type KatalogTitel, type Zurueckgestellt } from './synchro-beleg-auswahl.ts'
 
 interface BelegZeile {
@@ -50,9 +52,13 @@ export function gibSynchroBelegeAb(o: {
   heute: string
   log: (text: string) => void
   warn: (text: string) => void
+  /** Leser-Aussagen (`aussagen.json`) der letzten Tage: nur mit `scharf` ein Beleg-Kandidat, sonst nur gezählt und im Log genannt. */
+  leser?: { aussagen: Aussage[]; scharf: boolean }
 }): AbgabeErgebnis {
   const { belegt, heuteAuto } = leseBelegStand(o.belegDatei, o.heute)
-  const erg = waehleSynchroBelege(o.vorschlaege, ladeKatalog(o.katalogDateien), belegt, o.heute, HOECHSTENS_AM_TAG - heuteAuto)
+  const leser = o.leser ? leserBelegAussagen(o.leser.aussagen, o.vorschlaege, o.leser.scharf) : undefined
+  if (leser) o.log(`Leser ${o.leser!.scharf ? 'scharf' : 'im Schatten'}: ${leser.anzahl} Aussagen mit deutscher Fassung ohne Gegenstück bei Claude${o.leser!.scharf ? ' gehen in die Auswahl' : ', nicht in die Auswahl'}`)
+  const erg = waehleSynchroBelege([...o.vorschlaege, ...(leser?.vorschlaege ?? [])], ladeKatalog(o.katalogDateien), belegt, o.heute, HOECHSTENS_AM_TAG - heuteAuto)
   if (erg.belege.length) {
     haengeBelegeAn({
       datei: o.belegDatei,

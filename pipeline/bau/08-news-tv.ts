@@ -29,7 +29,7 @@ import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
 import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
-import { termineAusClaude } from './claude-termine.ts'
+import { schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -60,6 +60,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   releases.push(...ausMeldungen)
   const ausClaude = termineAusClaude(titles, releases)
   releases.push(...ausClaude.releases)
+  schreibeLeserSchatten(ausClaude.leser)
   releases.push(...termineAusEigenen(ladeEigeneTitel(), releases))
   /* Kein Termin aus einer Meldung, die nur Originalton nennt — gezählt und gelistet (`listen/23-nur-originalton.md`, Posteingang); über zehn (10.10.2026: 1) greift das Muster vermutlich zu weit. */
   const nurOmu = nurOriginaltonMeldungen(rohVorschlaege.proposals ?? [])

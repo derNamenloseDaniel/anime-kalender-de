@@ -21,6 +21,8 @@ export interface GespeicherterVorschlag extends GepruefterVorschlag {
   quelle: string
   veroeffentlicht: string
   gelesenAm: string
+  /** Gesetzt, wo der Vorschlag aus einer Leser-Aussage (`anime2you-leser.ts`) stammt, nicht aus Claudes Lesung. */
+  leser?: true
 }
 
 export interface Bestand {

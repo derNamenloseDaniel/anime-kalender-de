@@ -248,15 +248,16 @@ jobs:
     if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # pull-requests: write nur für den einen Bilanz-Kommentar (tools/pr-datenbilanz.mjs); das Token liegt nur am Bilanzschritt (env), nicht am Bau.
+    # pull-requests: write nur für den einen Bilanz-Kommentar (tools/pr-datenbilanz.mjs); der Bau führt PR-Code aus, darum legt der Checkout das Token nicht in die Git-Konfiguration (persist-credentials: false), und es steht nur dem Bilanzschritt in der Umgebung (env). Prüfer-Auflage PR 6034.
     permissions:
       contents: read
       pull-requests: write
     steps:
-      # Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 zum Vergleich.
+      # Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 zum Vergleich. Ohne Token in der Git-Konfiguration (Schreibrecht am Job, PR-Code im Bau).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          persist-credentials: false
       - uses: ./.github/actions/kette-einrichten
       - name: AniList-Cache lesen
         id: cache

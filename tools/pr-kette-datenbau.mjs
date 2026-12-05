@@ -11,7 +11,8 @@ import { IF_VOLLE_KETTE, NEEDS_SCOPE } from './pr-kette-schnellweg.mjs'
 export const DATENBAU_NAME = 'PR-Datenbau'
 const SOLL_SCHRITTE = [
   // Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 (main im Merge-Ref) zum Vergleich.
-  { uses: 'actions/checkout@v4', with: { 'fetch-depth': 2 } },
+  // Ohne Token in der Git-Konfiguration: der Job hat Schreibrecht für den Bilanz-Kommentar, der Bau führt PR-Code aus (Prüfer-Auflage PR 6034).
+  { uses: 'actions/checkout@v4', with: { 'fetch-depth': 2, 'persist-credentials': false } },
   { uses: './.github/actions/kette-einrichten' },
   // Gleiches Präfix wie bestand-bauen.yml: der Bau liest den Cache nur.
   {

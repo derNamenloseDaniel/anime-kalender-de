@@ -141,6 +141,8 @@ function arten(rec) {
   assert.ok(!textNennt('Re:Zer neu', rec(1, 'x', ['Re:Zero?'])), 'Sonderzeichen sind kein Muster')
   assert.ok(!textNennt('ein Foo-Bar-Film', rec(1, 'x', ['Foo Bar'])))
   assert.ok(textNennt('Kennung 3', rec(3, undefined)), 'ohne Slug')
+  assert.ok(textNennt('IDs 3, 4', rec(4, undefined)) && textNennt('(ID 3)', rec(3, undefined)), 'ID als eigenes Wort')
+  assert.ok(!textNennt('valid 3 und paid 12', rec(3, undefined)) && !textNennt('valid 3 und paid 12', rec(12, undefined)), '„valid 3“ und „paid 12“ nennen keine Kennung (Prüfer-Hinweis PR 6034)')
   assert.ok(handNennt(['KENNUNG: 9'], rec(9, 'zz')), 'Groß-/Kleinschreibung')
   assert.ok(!handNennt(['titleid 9'], rec(19, 'zz')), '9 ist nicht 19')
   assert.ok(!handNennt(['xid: 9'], rec(9, 'zz')), 'id nur als eigenes Wort')

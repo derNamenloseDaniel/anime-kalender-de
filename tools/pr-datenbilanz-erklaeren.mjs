@@ -18,7 +18,7 @@ function nenntWort(text, wort) {
 /** Kennungen aus Listen wie „Kennungen: 12, 13 und 14“ oder „titleId 7“ (Bereiche „10–20“ zählen nicht, sie wären geraten). */
 export function genannteKennungen(text) {
   const ids = new Set()
-  const liste = /(?:Kennung(?:en)?|IDs?|titleIds?|Titel-?IDs?)\s*[:=#]?\s*((?:#?\d+(?:\s*(?:,|und|\/)\s*)?)+)/giu
+  const liste = /(?<![\p{L}\p{N}])(?:Kennung(?:en)?|IDs?|titleIds?|Titel-?IDs?)\s*[:=#]?\s*((?:#?\d+(?:\s*(?:,|und|\/)\s*)?)+)/giu
   for (const m of text.matchAll(liste)) for (const z of m[1].matchAll(/\d+/g)) ids.add(Number(z[0]))
   return ids
 }

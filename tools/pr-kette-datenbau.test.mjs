@@ -22,6 +22,7 @@ assert.ok(SOLL_DATENBAU.steps[8].run.includes('--basis-bau'), 'Gegenprobe mit ge
 assert.ok(SOLL_DATENBAU.steps[8].run.includes('--kommentar'), 'ein PR-Kommentar')
 assert.equal(SOLL_DATENBAU.steps[8].env.GH_TOKEN, '${{ github.token }}', 'Token nur an diesem Schritt')
 assert.ok(SOLL_DATENBAU.steps.slice(0, 8).every((s) => !s.env), 'kein Token an Bau und Cache')
+assert.equal(SOLL_DATENBAU.steps[0].with['persist-credentials'], false, 'Checkout lässt das Token nicht in der Git-Konfiguration (PR-Code im Bau)')
 assert.ok(SOLL_DATENBAU.steps.at(-1).if.includes("steps.bilanz.conclusion == 'failure'"), 'Bestandsprüfungen laufen auch nach rotem Bilanzschritt')
 assert.ok(SOLL_DATENBAU.steps.some((s) => s.run === 'npm run data:build'), 'Bau ohne Commit')
 assert.equal(SOLL_DATENBAU.steps[2].with.key, 'anilist-cache-${{ github.run_id }}')
@@ -55,6 +56,8 @@ const abweichungen = {
   'Bilanz gegen main': (j) => { j.steps[8].run = j.steps[8].run.replace('HEAD^1', 'origin/main') },
   'Bilanz darf rot nicht verschlucken': (j) => { j.steps[8]['continue-on-error'] = true },
   'Bestandsprüfung nach rotem Bilanzschritt übersprungen': (j) => { delete j.steps[9].if },
+  'Checkout behält das Token': (j) => { delete j.steps[0].with['persist-credentials'] },
+  'Checkout behält das Token (true)': (j) => { j.steps[0].with['persist-credentials'] = true },
   'Schreibrecht entfernt': (j) => { j.permissions = { contents: 'read' } },
   'Schreibrecht auf den Inhalt': (j) => { j.permissions.contents = 'write' },
   'Schritt angehängt': (j) => { j.steps.push({ name: 'Extra', run: 'echo hi' }) },

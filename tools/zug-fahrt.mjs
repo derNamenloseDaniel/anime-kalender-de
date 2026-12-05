@@ -256,6 +256,15 @@ function probeFertig(ctx, probe) {
   return { log, halt }
 }
 
+/**
+ * Probe-Zweig löschen, mit dem Push des Checkouts (App-Token, contents: write). `gh pr close --delete-branch` lief mit dem Workflow-Token (contents: read)
+ * und scheiterte mit HTTP 403, der Zweig blieb liegen. Nur `zug-probe`; fehlt er schon, passiert nichts; scheitert das Löschen, steht eine Warnung im Log.
+ */
+function loescheProbeZweig({ git, melde }) {
+  if (!versuche(() => git(['ls-remote', '--heads', 'origin', PROBE_ZWEIG]))?.trim()) return
+  if (versuche(() => git(['push', 'origin', '--delete', PROBE_ZWEIG])) === null) melde(`⚠ WARNUNG Probe-Zweig ${PROBE_ZWEIG} nicht gelöscht (Push --delete scheiterte)`)
+}
+
 /** Kette auf einem Fahrt- oder Probe-Zweig ist fertig. `lauf`: Nummer des Kettenlaufs (workflow_run.id). */
 export function urteil(ctx, zweig, laufNr) {
   const { gh, melde, trocken } = ctx
@@ -268,7 +277,8 @@ export function urteil(ctx, zweig, laufNr) {
     const { log, halt } = probeFertig(ctx, lauf)
     schreibeLog(log, { ...ctx, pr })
     const probePr = offenerPr(gh, PROBE_ZWEIG)
-    if (!trocken && probePr !== null) gh(['pr', 'close', String(probePr), '--delete-branch'])
+    if (!trocken && probePr !== null) gh(['pr', 'close', String(probePr)])
+    if (!trocken) loescheProbeZweig(ctx)
     return halt ? 1 : 0
   }
   if (kette === 'gruen') {

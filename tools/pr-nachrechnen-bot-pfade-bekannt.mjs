@@ -26,7 +26,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-kanal-aussortieren.ts': ['data/prime-kanal-aussortiert.json'],
   'pipeline/check-folgen-fremde-adressen-lauf.ts': ['data/folgen-zuordnung.json'],
   'pipeline/check-stumme-quellen.ts': ['data/source-health.json'],
-  'pipeline/check-sammelartikel.ts': ['data/proposals/aussagen.json', 'data/sammelartikel-stand.json'],
+  'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
   'pipeline/check-rtlplus-gattung.ts': ['data/rtlplus-katalog.json'],
   'pipeline/check-tmdb-von-hand-abgeleitet.ts': ['data/tmdb-poster-grund.json'],
   'pipeline/check-vorfaelle-ablauf.ts': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md'],

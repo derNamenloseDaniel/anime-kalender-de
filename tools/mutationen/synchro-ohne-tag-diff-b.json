@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:158 Objekt-Eigenschaft entfernt katalogDateien",
+    "name": "pipeline/anime2you-extraktion.ts:159 Objekt-Eigenschaft entfernt katalogDateien",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "katalogDateien",
         "ersetze": "...{}",
-        "zeile": 158
+        "zeile": 159
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "pipeline/anime2you-extraktion.ts:164 Objekt-Eigenschaft entfernt vorschlaege",
+    "name": "pipeline/anime2you-extraktion.ts:169 Objekt-Eigenschaft entfernt vorschlaege",
     "aenderungen": [
       {
         "datei": "pipeline/anime2you-extraktion.ts",
         "suche": "vorschlaege: bestand.vorschlaege",
         "ersetze": "...{}",
-        "zeile": 164
+        "zeile": 169
       }
     ],
     "tests": [

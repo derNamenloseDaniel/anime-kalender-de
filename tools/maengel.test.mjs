@@ -3,7 +3,11 @@
  * Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor späterem Termin vor keinem, dann laufend vor beendet, dann Titelrang `tr`; Filter `--wer`.
  */
 import assert from 'node:assert/strict'
-import { jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, uebersicht } from './maengel.mjs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
 
 const HEUTE = '2026-11-16'
 const zeile = (t, art, wirkung, wer, status = 'offen') => ({ t, art, wirkung, wer, status, seit: '2026-11-01' })
@@ -81,4 +85,73 @@ assert.deepEqual(['1998-05-01', '2020-12-31', '2021-01-01', '2024-04-04', undefi
 assert.deepEqual([{ zeitraum: '02.2003 - 03.2003' }, { zeitraum: '1998 - 1999' }, { zeitraum: '01.2002' }, { zeitraum: '2021' }, { zeitraum: '?' }, { von: '2022-01-01', zeitraum: '1990' }, { zeitraum: '12.2020 - 01.2021' }, { zeitraum: '? - 1987' }].map((deErstausgabe) => jahresGruppe({ deErstausgabe })), ['alt', 'alt', 'alt', 'neu', 'ohneJahr', 'neu', 'alt', 'alt'], 'ohne von zählt das erste Jahr aus zeitraum; von geht vor')
 assert.deepEqual(nextTop({ zeilen: [zeile(1, 'kein-weg', 3, 'daniel'), zeile(3, 'fsk', 1, 'auto:x')] }, jahrTitel, [], HEUTE, 10).map((e) => e.t), [1, 3], 'Wirkung bleibt vor dem Jahr: alt mit Wirkung 3 vor neu mit Wirkung 1')
 assert.deepEqual(jahresZeilen(jahrRegister, jahrTitel), ['kein-weg: ≤ 2020 2 · ab 2021 2 · ohne Jahr 2', 'erstausgabe-ohne-weg: ≤ 2020 1 · ab 2021 0 · ohne Jahr 0'], 'getrennte Zählung offener Weg-Mängel; behobene zählen nicht')
+
+/* Trend (05.12.2026): „offen“ fiel 337 → 156 nur durch Umbuchung in Ausnahmen (512 → 693), behoben blieb 0. */
+const zaehler = (offen, ausnahme, behoben) => ({ wirkung: 2, wer: 'auto:x', offen, neu: 0, behoben, rueckfall: 0, ausnahme })
+const reg = (z) => ({ stand: HEUTE, zaehler: z, zeilen: [] })
+const umgebucht = trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(200, 200, 0) }))
+assert.deepEqual(umgebucht.filter((z) => z.includes('WARNUNG')), ['⚠ WARNUNG Mängel a: offen −100 durch Ausnahme (+100), behoben ±0'], '−100 offen / +100 Ausnahme / 0 behoben: Warnung')
+assert.match(umgebucht.find((z) => z.startsWith('a ')), /a +−100 +\+100 +±0$/, 'Δ-Spalten je Art')
+const abgebaut = trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(200, 100, 100) }))
+assert.ok(!abgebaut.some((z) => z.includes('WARNUNG')), '−100 offen / 0 Ausnahme / +100 behoben: keine Warnung')
+assert.match(abgebaut.find((z) => z.startsWith('a ')), /a +−100 +±0 +\+100$/)
+assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(200, 150, 50) })).some((z) => z.includes('WARNUNG')), 'Ausnahme +50 gleich behoben +50: Grenze, keine Warnung')
+assert.ok(trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(200, 151, 50) })).some((z) => z.includes('WARNUNG')), 'Ausnahme +51 über behoben +50: Warnung')
+assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(300, 100, 0) })).some((z) => z.includes('WARNUNG')), 'nichts geändert: keine Warnung')
+assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 10) }), reg({ a: zaehler(250, 100, 0) })).some((z) => z.includes('WARNUNG')), 'Ausnahme unverändert, behoben gesunken: keine Warnung (Ausnahme muss steigen)')
+assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(400, 150, 0) })).some((z) => z.includes('WARNUNG')), 'offen gestiegen: nichts versteckt, keine Warnung')
+assert.equal(trendZeilen(reg({}), reg({ neu: zaehler(5, 0, 0) })).length, 1, 'Art, die der Vorstand nicht kennt: nur die Kopfzeile')
+assert.equal(trendZeilen(reg({ a: zaehler(5, 1, 1) }), reg({ a: zaehler(5, 1, 1) })).length, 1, 'Art ohne Änderung: keine Zeile')
+
+/* Git-Lesen in Wegwerf-Repos (mkdtemp, nie unter data/): Standard-Vorstand und --gegen. */
+const gitIn = (ordner, ...a) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+const schreibe = (ordner, z, text) => {
+  mkdirSync(join(ordner, 'data'), { recursive: true })
+  writeFileSync(join(ordner, 'data/maengel.json'), JSON.stringify(reg(z)))
+  writeFileSync(join(ordner, 'andere.txt'), text)
+  gitIn(ordner, 'add', '-A')
+  gitIn(ordner, 'commit', '-m', text)
+  return gitIn(ordner, 'rev-parse', 'HEAD')
+}
+const wurzel = mkdtempSync(join(tmpdir(), 'maengel-trend-'))
+const einzel = mkdtempSync(join(tmpdir(), 'maengel-trend-1-'))
+try {
+  gitIn(wurzel, 'init', '-q')
+  const eins = schreibe(wurzel, { a: zaehler(10, 0, 0) }, 'eins')
+  const zwei = schreibe(wurzel, { a: zaehler(9, 0, 0) }, 'zwei')
+  schreibe(wurzel, { a: zaehler(9, 0, 0) }, 'drei') // Register unverändert, nur andere Datei
+  const vier = schreibe(wurzel, { a: zaehler(5, 4, 0) }, 'vier')
+  assert.equal(vorstandLesen(wurzel).ref, zwei, 'Standard: der Commit, der die Datei vor dem letzten Stand änderte (nicht der Vorgänger-Commit überhaupt)')
+  assert.equal(vorstandLesen(wurzel).register.zaehler.a.offen, 9)
+  assert.equal(vorstandLesen(wurzel, eins).register.zaehler.a.offen, 10, '--gegen <ref>')
+  writeFileSync(join(wurzel, 'data/maengel.json'), JSON.stringify(reg({ a: zaehler(1, 8, 0) })))
+  assert.equal(vorstandLesen(wurzel).ref, vier, 'Arbeitsfassung weicht von HEAD ab: HEAD ist der Vorstand')
+  assert.match(vorstandLesen(wurzel, 'gibt-es-nicht').fehler, /nicht lesbar/, 'unbekannter Ref: Fehler statt Abbruch')
+  /* main als Prozess (AK_ROOT = Wegwerf-Repo): --gegen wird durchgereicht, Trend und Warnung erscheinen auf stdout. */
+  const lauf = (umgebung, ...argumente) => spawnSync('node', [join(import.meta.dirname, 'maengel.mjs'), ...argumente], { env: { ...process.env, ...umgebung }, encoding: 'utf8', timeout: 30_000 })
+  mkdirSync(join(wurzel, 'public/data'), { recursive: true })
+  writeFileSync(join(wurzel, 'public/data/titles.json'), '[]')
+  schreibe(wurzel, { a: zaehler(5, 4, 0) }, 'fünf')
+  const gegenEins = lauf({ AK_ROOT: wurzel }, '--gegen', eins)
+  assert.equal(gegenEins.status, 0, gegenEins.stderr)
+  assert.match(gegenEins.stdout, new RegExp(`Trend gegen ${eins}`), '--gegen erreicht vorstandLesen')
+  assert.match(gegenEins.stdout, /⚠ WARNUNG Mängel a: offen −5 durch Ausnahme \(\+4\), behoben ±0/, 'Warnzeile auf stdout')
+  const standard = lauf({ AK_ROOT: wurzel })
+  assert.match(standard.stdout, /Trend gegen /, 'ohne --gegen: Standard-Vorstand, Trend steht da')
+  assert.ok(!standard.stdout.includes(`Trend gegen ${eins}`), 'ohne --gegen nicht der Ref von eben')
+  const unbekannt = lauf({ AK_ROOT: wurzel }, '--gegen', 'gibt-es-nicht')
+  assert.match(unbekannt.stdout, /^Trend: Vorstand gibt-es-nicht nicht lesbar/m, 'Fehler wird als Zeile gezeigt, Exit 0')
+  assert.equal(unbekannt.status, 0)
+  /* Standardwurzel: eine Kopie des Werkzeugs im Wegwerf-Repo (tools/), ohne AK_ROOT liest sie dessen data/ (der echte Bestand ist in Tests gesperrt). */
+  mkdirSync(join(wurzel, 'tools'), { recursive: true })
+  copyFileSync(join(import.meta.dirname, 'maengel.mjs'), join(wurzel, 'tools/maengel.mjs'))
+  const ohneWurzel = spawnSync('node', [join(wurzel, 'tools/maengel.mjs'), '--gegen', eins], { env: { ...process.env, AK_ROOT: '' }, encoding: 'utf8', timeout: 30_000 })
+  assert.match(ohneWurzel.stdout, new RegExp(`Trend gegen ${eins}`), `ohne AK_ROOT gilt das Elternverzeichnis von tools/ (Exit ${ohneWurzel.status}, stderr: ${ohneWurzel.stderr.slice(0, 300)})`)
+  gitIn(einzel, 'init', '-q')
+  schreibe(einzel, {}, 'nur')
+  assert.match(vorstandLesen(einzel).fehler, /kein früherer Stand/, 'nur ein Commit der Datei: Hinweis auf flachen Klon')
+} finally {
+  rmSync(wurzel, { recursive: true, force: true })
+  rmSync(einzel, { recursive: true, force: true })
+}
 console.log('maengel: ok')

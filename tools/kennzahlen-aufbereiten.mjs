@@ -10,6 +10,7 @@ const logik = createRequire(import.meta.url)('./kennzahlen/kennzahlen-logik.cjs'
 export const KENNZAHLEN = [
   { pfad: 'merges', name: 'Merges gesamt', einheit: '' },
   { pfad: 'mergesHand', name: 'Merges von Hand', einheit: '' },
+  { pfad: 'mergesNachtMerger', name: 'Merges vom Nacht-Merger', einheit: '' },
   { pfad: 'mergesBot', name: 'Merges von Bots', einheit: '' },
   { pfad: 'storyPoints', name: 'Story Points', einheit: '' },
   { pfad: 'medianOffenBisMergeHandH', name: 'Offen bis Merge (Hand, Median)', einheit: 'h' },

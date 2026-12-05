@@ -6,7 +6,10 @@
  *   bis 30 = 1, bis 150 = 2, bis 400 = 3, darüber 5; dazu +1 bei Prüfstufe 2 laut tools/pr-stufe.mjs (bestimmeStufe).
  * Bot-Abgrenzung nach Autor (`istBot`): App = Autor endet auf „[bot]“ außer claude[bot]; alles andere zählt als „von Hand“
  *   (Person, claude[bot]). Der Titel zählt nicht.
+ * Merger-Abgrenzung nach Label (`vomNachtMerger`): Handautor mit Label `nacht-merger` zählt als „vom Nacht-Merger gemergt“, nicht als Handgriff.
  */
+
+import { MERGER_LABEL } from './nacht-merger-wahl.mjs'
 
 export const ZEITZONE = 'Europe/Berlin'
 const GRENZEN_PUNKTE = [[30, 1], [150, 2], [400, 3]]
@@ -85,17 +88,25 @@ export function stauAmTagesende(prs, endeMs) {
   return { offen: offen.length, ueber24h: alter.filter((a) => a > 24).length, aeltestesH: alter.length ? runde(Math.max(...alter), 1) : 0 }
 }
 
-/** Durchsatz und Geschwindigkeit der PRs, die am Tag gemergt wurden. `prs`: [{ bot, createdAt, mergedAt, punkte? }]. */
+/** Vom Nacht-Merger gemergt: Handautor (kein App-Konto) mit dem Label `nacht-merger`; das Label gibt es erst ab 05.12.2026. */
+export function vomNachtMerger(pr) {
+  return !pr.bot && Array.isArray(pr.labels) && pr.labels.includes(MERGER_LABEL)
+}
+
+/** Durchsatz und Geschwindigkeit der PRs, die am Tag gemergt wurden. `prs`: [{ bot, labels?, createdAt, mergedAt, punkte? }]. Hand = kein App-Autor und nicht vom Nacht-Merger gemergt. */
 export function durchsatz(prs) {
-  const hand = prs.filter((p) => !p.bot)
+  const hand = prs.filter((p) => !p.bot && !vomNachtMerger(p))
+  const merger = prs.filter(vomNachtMerger)
+  const bots = prs.filter((p) => p.bot)
   const wartezeit = (liste) => runde(median(liste.map((p) => stunden(Date.parse(p.mergedAt) - Date.parse(p.createdAt)))))
   return {
     merges: prs.length,
     mergesHand: hand.length,
-    mergesBot: prs.length - hand.length,
+    mergesNachtMerger: merger.length,
+    mergesBot: bots.length,
     storyPoints: hand.reduce((a, p) => a + (p.punkte ?? 0), 0),
     medianOffenBisMergeHandH: wartezeit(hand),
-    medianOffenBisMergeBotH: wartezeit(prs.filter((p) => p.bot)),
+    medianOffenBisMergeBotH: wartezeit(bots),
   }
 }
 

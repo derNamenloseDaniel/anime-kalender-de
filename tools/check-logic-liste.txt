@@ -503,6 +503,7 @@ pipeline/check-leerzeichen-gleich.ts
 pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
+pipeline/check-lib-belege-hinweis.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts
 pipeline/check-links-laufzeit.ts

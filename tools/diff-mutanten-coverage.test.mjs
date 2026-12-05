@@ -157,6 +157,9 @@ try {
   const ohneTests = { name: 'ohne', aenderungen: [{ datei: 'tools/x.mjs', zeile: 2 }] }
   const gemischt = await ohneUngetestete([mutant(1), mutant(2), ohneTests], w2, () => new Map([[url, auswertung([1], [1, 2])]]))
   pruefe('ohneUngetestete: Mutant ohne `tests` bleibt, ungetestete Zeile entfällt, Mutant auf ausgeführter Zeile bleibt', gemischt.liste.map((m) => m.name).join() === 'tools/x.mjs:1,ohne' && gemischt.ungetestet.join() === 'tools/x.mjs:2')
+  const gruppeMut = [mutant(2, ['t1', 't2']), mutant(3, ['t1', 't2'])]
+  const ueberOhne = await ohneUngetestete(gruppeMut, w2, (befehl) => new Map([[url, befehl === 't1' ? auswertung([1], [1, 2, 3]) : auswertung([2], [1, 2, 3])]]))
+  pruefe('ohneUngetestete reicht gedecktVon durch (Zeile 2 vom Gruppentest, Zeile 3 ungetestet)', ueberOhne.gedecktVon.join() === 'tools/x.mjs:2 <- t2' && ueberOhne.ungetestet.join() === 'tools/x.mjs:3' && ueberOhne.liste.length === 1)
 } finally {
   rmSync(w2, { recursive: true, force: true })
 }

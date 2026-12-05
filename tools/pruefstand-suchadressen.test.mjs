@@ -51,6 +51,7 @@ try {
   const lauf = spawnSync(process.execPath, [fileURLToPath(new URL('./pruefstand.mjs', import.meta.url))], {
     env: { ...process.env, AK_ROOT: wurzel },
     encoding: 'utf8',
+    timeout: 60000,
   })
   pruefe(lauf.status === 0, 'Prüfstand endet mit Exit 0', lauf.stderr.slice(0, 300))
   const stand = JSON.parse(readFileSync(join(wurzel, 'public/data/pruefstand.json'), 'utf8'))

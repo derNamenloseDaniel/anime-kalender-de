@@ -15,6 +15,7 @@ const gesperrt = (command, n) => {
   const g = lauf(command)
   assert.ok(g, `${command} gesperrt`)
   assert.ok(g.includes(`h=$(gh pr view ${n} --json headRefOid -q .headRefOid) && node tools/pr-nachrechnen.mjs ${n} && t=$(gh pr view ${n} --json title -q .title) && gh pr merge ${n} --squash --subject "$t (#${n})" --match-head-commit "$h"`), `${command}: erlaubter Befehl wörtlich`)
+  assert.ok(g.includes(`node tools/pr-mergen.mjs ${n}.`), `${command}: fester Weg mit Nummer`)
 }
 const frei = (command) => assert.equal(lauf(command), null, `${command} frei`)
 

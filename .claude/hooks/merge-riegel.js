@@ -97,7 +97,8 @@ function pruefe(eingabe) {
   if (eingabe.tool_name !== 'Bash') return null
   const ok = pruefeBefehl(String(eingabe.tool_input?.command ?? ''))
   if (!ok) return null
-  return `„gh pr merge“ ohne Nachrechnen oder ohne --match-head-commit gesperrt: Nachrechnen sieht Prüfer-Sperre, Ersatz-PR und Konflikt mit main, und ein Kopf nach der Prüfung würde mitgemergt. Erlaubter Befehl: ${ok}`
+  const nr = (ok.match(/pr-nachrechnen\.mjs (\S+)/) || [])[1] || 'N'
+  return `„gh pr merge“ ohne Nachrechnen oder ohne --match-head-commit gesperrt: Nachrechnen sieht Prüfer-Sperre, Ersatz-PR und Konflikt mit main, und ein Kopf nach der Prüfung würde mitgemergt. Fester Weg (E142, Freigabe eingetragen): node tools/pr-mergen.mjs ${nr}. Gleichwertig von Hand: ${ok}`
 }
 
 module.exports = { pruefe, pruefeBefehl }

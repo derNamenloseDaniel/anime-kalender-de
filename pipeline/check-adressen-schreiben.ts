@@ -92,6 +92,35 @@ t = umgebung('/t/15957/', '#/woche', { panel: true })
 schreiber(route(15957), (r) => void neueRoute.push(r), () => t.umg).navigate({ title: undefined })
 pruefe('navigate kennt das offene Panel: Schließen geht einen Schritt zurück', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'zurueck', t.aufrufe)
 
+console.log('\nFilterfenster: Chip-Klicks legen keinen Verlaufseintrag an:')
+const dbRoute = (filters = EMPTY_FILTERS, titel?: number): AppRoute => ({ ...route(titel), view: 'datenbank', filters }) as AppRoute
+const mitKw = (kw: string[]): typeof EMPTY_FILTERS => ({ ...EMPTY_FILTERS, keywords: kw })
+/* Zwei Chip-Arten (Liste, Schalter), je zwei Klicks nacheinander; nur die Datenbank schreibt ihre Filter in die Adresse. */
+const schnell = (n: number): typeof EMPTY_FILTERS => ({ ...EMPTY_FILTERS, minConfidence: n >= 2 ? 'high' : 'normal' })
+for (const [ansicht, f1, f2] of [['Liste', mitKw(['Cartoon']), mitKw(['Cartoon', 'Magie'])], ['Schalter', schnell(1), schnell(2)]] as const) {
+  const start = '#/datenbank'
+  const r0 = dbRoute()
+  const gesetzteRouten: AppRoute[] = []
+  t = umgebung('/', start, { filter: 1 })
+  schreiber(r0, (r) => void gesetzteRouten.push(r), () => t.umg).navigate({ filters: f1 })
+  schreiber({ ...r0, filters: f1 }, (r) => void gesetzteRouten.push(r), () => t.umg).navigate({ filters: f2 })
+  pruefe(`${ansicht}: zwei Chip-Klicks bei offenem Fenster → kein neuer Eintrag`, t.umg.ort.hash === start && t.aufrufe.length === 2 && t.aufrufe.every((a) => a[0] === 'ersetzt'), [t.aufrufe, t.umg.ort.hash])
+  pruefe(`${ansicht}: die Route wird bei jedem Klick gesetzt`, gesetzteRouten.length === 2 && JSON.stringify(gesetzteRouten[1]!.filters) === JSON.stringify(f2), gesetzteRouten.length)
+  pruefe(`${ansicht}: die Adresse trägt den Chip`, /[?&](kw|sicher|conf|frei|wo)=/.test(String(t.aufrufe[1]?.[1])), t.aufrufe)
+}
+t = umgebung('/', '#/datenbank', null)
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ filters: mitKw(['Cartoon']) })
+pruefe('ohne offenes Fenster bleibt ein Chip-Klick ein eigener Eintrag (Hash-Wechsel)', t.aufrufe.length === 0 && t.umg.ort.hash.includes('kw='), [t.aufrufe, t.umg.ort.hash])
+t = umgebung('/', '#/datenbank', { filter: 1 })
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ view: 'woche' })
+pruefe('echter Seitenwechsel bei offenem Fenster bleibt ein eigener Eintrag', t.aufrufe.length === 0 && t.umg.ort.hash.startsWith('#/woche'), [t.aufrufe, t.umg.ort.hash])
+t = umgebung('/', '#/datenbank', { filter: 1 })
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ title: 15957 })
+pruefe('Titel-Panel öffnen bei offenem Fenster: eigener Eintrag', t.aufrufe[0]?.[0] === 'neu', t.aufrufe)
+t = umgebung('/', '#/datenbank', { filter: 1 })
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ filters: mitKw(['Cartoon']), view: 'woche' })
+pruefe('Filter und Seitenwechsel zugleich: eigener Eintrag', t.aufrufe.length === 0 && t.umg.ort.hash.startsWith('#/woche'), [t.aufrufe, t.umg.ort.hash])
+
 /*
   Der Hook selbst läuft nicht ohne React und Vite; seine Zeilen reichen nur durch. Geprüft wird der Syntaxbaum von `useRoute`
   (kein Regex): `schreiber(route, setRoute, browser)` bekommt die Route unverändert, `onChange` ruft `liesAdresse` unmittelbar.

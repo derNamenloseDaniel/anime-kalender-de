@@ -80,7 +80,10 @@ const arten = (rec) => Object.fromEntries(Object.entries(rec.arten).map(([a, v])
   // Sammelzeilen
   assert.deepEqual(sammelzeilen('Bilanz: 60 Titel verlieren Händler-Weg').map((s) => [s.n, s.art, s.richtung]), [[60, 'weg', '-']])
   assert.deepEqual(sammelzeilen('Bilanz: 96 Titel verlieren die Synchro-Marke').map((s) => [s.n, s.art, s.richtung]), [[96, 'sprache', '-']])
-  assert.deepEqual(sammelzeilen('Bilanz: 5 Titel ändern Termin').map((s) => [s.n, s.art, s.richtung]), [[5, 'termin', '~']])
+  assert.deepEqual(sammelzeilen('Bilanz: 5 Titel ändern Termin').map((s) => [s.n, s.art, s.richtung]), [[5, 'termin', null]], '„ändern“ meint jede Richtung')
+  const gemischtTermine = [{ id: 1, slug: 'a', namen: [], arten: { termin: { richtung: '+' } } }, { id: 2, slug: 'b', namen: [], arten: { termin: { richtung: '-' } } }, { id: 3, slug: 'c', namen: [], arten: { termin: { richtung: '~' } } }]
+  assert.equal(erklaere(gemischtTermine, { text: 'Bilanz: 3 Titel ändern Termin' }).rest, 0, 'ändern erklärt +, - und ~')
+  assert.equal(erklaere(gemischtTermine, { text: 'Bilanz: 3 Titel verlieren Termin' }).rest, 3, 'verlieren trifft nur -')
   assert.equal(sammelzeilen('Bilanz: 5 Titel sind schöner').length, 0, 'ohne erkennbare Art keine Sammelzeile')
 
   const viele = Array.from({ length: 60 }, (_, i) => rec(1000 + i, `t-${1000 + i}`, [], { weg: { richtung: '-' } }))

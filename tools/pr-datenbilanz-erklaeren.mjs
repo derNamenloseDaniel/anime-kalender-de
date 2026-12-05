@@ -56,7 +56,7 @@ export function sammelzeilen(text) {
     const rest = m[2]
     const art = ART_WOERTER.find(([, muster]) => muster.test(`Titel ${rest}`))?.[0]
     if (!art) continue
-    const r = MINUS.test(rest) ? '-' : BEIDES.test(rest) ? '~' : PLUS.test(rest) ? '+' : null
+    const r = MINUS.test(rest) ? '-' : BEIDES.test(rest) ? null : PLUS.test(rest) ? '+' : null
     aus.push({ n: Number(m[1]), art, richtung: r, zeile: m[0].trim() })
   }
   return aus

@@ -15,7 +15,7 @@ const TAG_MS = 86_400_000
 const FELDER = ['metrik', 'von', 'bis', 'ursache', 'link', 'ablauf']
 
 /** Metriken, die die Bewertung kennt; ein Eintrag mit anderem Namen wäre wirkungslos und fiele nie auf. */
-export const METRIKEN = ['cronP99Ms']
+export const METRIKEN = ['cronP99Ms', 'cronMedian5Ms']
 
 /** Liest und prüft die Einträge: fehlendes Feld, unbekannte Metrik, ungültiges Datum oder `von` nach `bis` werfen. */
 export function ladeErklaerte(datei = DATEI) {

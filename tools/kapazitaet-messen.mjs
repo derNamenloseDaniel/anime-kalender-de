@@ -9,19 +9,22 @@
  * in Mikrosekunden, daher durch 1000) und `d1AnalyticsAdaptiveGroups` liefern; HTTP und Cron sind darin nicht
  * getrennt (keine Dimension `eventType`). Cron-CPU kommt aus den Einzelereignissen von `workersInvocationsScheduled`
  * (`cpuTimeUs`); dieser Datensatz war am 23.10.2026 leer, der Cron-Wert bleibt dann `n/a` und die 8-ms-Schwelle
- * stumm. Ein Datensatz, der
+ * stumm. Je Cron-Trigger (Feld `cron` der Einzelereignisse, ohne Zusatzabruf; 05.12.2026, Bericht
+ * `worker-cron-cpu-2026-12-05.md`) stehen p50, p99, Maximum und Aufrufe im Protokoll. Ein Datensatz, der
  * nicht lesbar ist, macht den Lauf rot (sonst bliebe die Messung täglich unbemerkt blind).
  *
  * Ohne `CLOUDFLARE_API_TOKEN` oder `CLOUDFLARE_ACCOUNT_ID` passiert nichts (Exit 0 mit Hinweis).
  * Aufruf: `node tools/kapazitaet-messen.mjs [--tage 7]`
  */
 import { pathToFileURL } from 'node:url'
-import { bewerteKapazitaet } from './kapazitaet-bewertung.mjs'
+import { bewerteKapazitaet, TRIGGER_5MIN } from './kapazitaet-bewertung.mjs'
 import { ladeErklaerte } from './erklaerte-spitzen.mjs'
 import { STUNDEN_ABFRAGE, stundenTabelle, stundenZeilen } from './kapazitaet-stunden.mjs'
 
 const ENDPUNKT = 'https://api.cloudflare.com/client/v4/graphql'
 const TAG_MS = 86_400_000
+/** Die Cron-Trigger aus `worker/wrangler.toml` (`crons`); jeder steht im Protokoll, auch ohne Aufrufe am Tag. */
+export const TRIGGER = [TRIGGER_5MIN, '0 * * * *', '0 5,6 * * *']
 
 const KOPF = 'query($konto:String!,$von:Time!,$bis:Time!,$tag:Date!){viewer{accounts(filter:{accountTag:$konto}){'
 const ENDE = '}}}'
@@ -51,6 +54,15 @@ const rang = (zeilen, q) => {
   const s = zeilen.map((z) => (z.cpuTimeUs ?? 0) / 1000).sort((a, b) => a - b)
   return s[Math.max(0, Math.ceil(q * s.length) - 1)]
 }
+/** Je Cron-Trigger Aufrufe, p50, p99 und Maximum (ms) eines Tages, aus dem Feld `cron` der Einzelereignisse (kein Zusatzabruf); ohne Ereignisse `n: 0`, Werte `null`. */
+export function jeTrigger(cron) {
+  const ereignisse = cron ?? []
+  const fremde = new Set(ereignisse.map((z) => z.cron).filter((c) => c && !TRIGGER.includes(c)))
+  return Object.fromEntries([...TRIGGER, ...fremde].map((name) => {
+    const z = ereignisse.filter((e) => e.cron === name)
+    return [name, { n: z.length, p50: z.length ? rang(z, 0.5) : null, p99: z.length ? rang(z, 0.99) : null, max: z.length ? rang(z, 1) : null }]
+  }))
+}
 const groesster = (zeilen, feld) => (zeilen.length ? Math.max(...zeilen.map((z) => (z.quantiles?.[feld] ?? 0) / 1000)) : null)
 
 /** Aus den Rohzeilen eines Tages die Kennzahlen; `null` heißt: nicht gemessen. */
@@ -70,6 +82,8 @@ export function tagesWerte(datum, { alle, cron, d1 }) {
     cpuP99Ms: groesster(alle ?? [], 'cpuTimeP99'),
     cronP50Ms: cron?.length ? rang(cron, 0.5) : null,
     cronP99Ms: cron?.length ? rang(cron, 0.99) : null,
+    cronJeTrigger: cron?.length ? jeTrigger(cron) : null,
+    cronMedian5Ms: cron?.length ? jeTrigger(cron)[TRIGGER_5MIN].p50 : null,
     gelesen: d1 ? summe(d1, 'rowsRead') : null,
     geschrieben: d1 ? summe(d1, 'rowsWritten') : null,
   }
@@ -122,6 +136,12 @@ export function berichtZeilen({ tage }) {
         `CPU p50/p99 ${de(t.cpuP50Ms)}/${de(t.cpuP99Ms)} ms (Cron ${de(t.cronP50Ms)}/${de(t.cronP99Ms)} ms)  ` +
         `D1 gelesen ${de(t.gelesen)}  geschrieben ${de(t.geschrieben)}`,
     )
+  }
+  zeilen.push('Cron-CPU je Trigger (UTC-Tag; p99 und Maximum nur als Zahl, ohne Warnung):')
+  for (const t of tage) {
+    for (const [name, w] of Object.entries(t.cronJeTrigger ?? {})) {
+      zeilen.push(`  ${t.datum}  Cron ${name}: ${de(w.n)} Aufrufe  p50 ${de(w.p50)}  p99 ${de(w.p99)}  max ${de(w.max)} ms`)
+    }
   }
   const letzter = tage.at(-1)
   for (const [name, n] of Object.entries(letzter?.jeSkript ?? {})) zeilen.push(`  Skript ${name}: ${de(n)} Anfragen am ${letzter.datum}`)

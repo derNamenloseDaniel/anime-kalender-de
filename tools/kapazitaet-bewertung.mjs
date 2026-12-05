@@ -4,7 +4,10 @@
  *
  * Free-Stufe: 100.000 Worker-Anfragen und 100.000 geschriebene D1-Zeilen je UTC-Tag und Konto. Rot ab
  * 70 % davon (Luft, bevor die Stufe wirklich sperrt) und bei Aufrufen, die Cloudflare wegen CPU-Zeit abbricht (`exceededCpu`).
- * Ein Cron-CPU-p99 über 8 ms (Free-Limit 10 ms je Aufruf) ist seit 27.11.2026 nur eine Warnung (Abbruch erst bei dauerhaftem Überschreiten).
+ * Warnung (05.12.2026, Bericht `daniel-zum-abarbeiten/berichte/worker-cron-cpu-2026-12-05.md`): Median des 5-Minuten-Triggers (`TRIGGER_5MIN`)
+ * über 5 ms (Free-Limit 10 ms je Aufruf). Der p99 aller Trigger warnt nicht mehr: bei 0 `exceededCpu` an allen Tagen
+ * bestimmten ihn wenige seltene Aufrufe (Digest, Stundenlauf), ohne dass etwas abgebrochen wurde. p99 und Maximum
+ * je Trigger stehen als Zahl im Protokoll (`kapazitaet-messen.mjs`).
  * Anfragen, D1-Schreiben und `exceededCpu` zählen nur in den letzten zwei Tagen als Befund (09.11.2026), älter als Warnung.
  */
 export const KONTINGENT_ANFRAGEN = 100_000
@@ -12,7 +15,9 @@ export const KONTINGENT_D1_GESCHRIEBEN = 100_000
 export const ANTEIL_GRENZE = 0.7
 export const GRENZE_ANFRAGEN = KONTINGENT_ANFRAGEN * ANTEIL_GRENZE
 export const GRENZE_D1_GESCHRIEBEN = KONTINGENT_D1_GESCHRIEBEN * ANTEIL_GRENZE
-export const GRENZE_CRON_P99_MS = 8
+/** Der 5-Minuten-Trigger macht 288 der 314 Aufrufe am Tag; sein Median ist der Normalfall (Free-Limit 10 ms). */
+export const TRIGGER_5MIN = '*/5 * * * *'
+export const GRENZE_CRON_MEDIAN_5MIN_MS = 5
 
 import { erklaerung, erklaertZeile } from './erklaerte-spitzen.mjs'
 
@@ -59,7 +64,7 @@ function ueberschreitungen(tage) {
 }
 
 /**
- * `tage`: `[{ datum, anfragen, jeSkript, geschrieben, cronP99Ms, ueberCpu }]` (älteste zuerst; fehlende Messung = `null`).
+ * `tage`: `[{ datum, anfragen, jeSkript, geschrieben, cronMedian5Ms, ueberCpu }]` (älteste zuerst; fehlende Messung = `null`).
  * Gibt Befunde (rot) und Warnungen (gelb) zurück. Anfragen (Grenze je Skript, nicht die Summe, damit ein kleines
  * fremdes Skript wie `ak-adn-gw` nichts mitzählt) und D1-Schreiben sind nur in den letzten `FRISCHE_TAGE` Tagen
  * rot; eine abgeschlossene Spitze davor bleibt als Warnung mit Datum sichtbar, statt die Wache sieben Tage rot zu halten.
@@ -68,23 +73,24 @@ export function bewerteKapazitaet(tage, { erklaerte = [], jetztMs = Date.now() }
   const { frisch, alt } = ueberschreitungen(tage)
   const befunde = frisch.map((m) => `Kapazität: ${m}`)
   const warnungen = alt.map((m) => `Kapazität: ${m} (älter als ${FRISCHE_TAGE} Tage, nicht mehr rot)`)
-  // Cloudflare bricht erst bei dauerhaftem Überschreiten ab: Cron p99 50–73 ms bei 0 exceededCpu (25./26.11.2026). Rot ist der Abbruch, p99 nur Vorwarnung.
-  // Tage, deren Spitze erklärt ist (Ursache behoben und verlinkt, `erklaerte-spitzen.json`), werden „erklärt“ statt Warnung; jeder andere Tag meldet weiter.
+  // Cloudflare bricht erst bei dauerhaftem Überschreiten ab: Cron p99 50–73 ms bei 0 exceededCpu (25./26.11.2026). Rot ist der Abbruch (exceededCpu),
+  // Vorwarnung ist der Median des */5-Triggers (Normalfall, 288 Aufrufe/Tag); p99 und Maximum je Trigger stehen nur als Zahl im Protokoll.
+  // Tage, deren Überschreitung erklärt ist (Ursache behoben und verlinkt, `erklaerte-spitzen.json`), werden „erklärt“ statt Warnung; jeder andere Tag meldet weiter.
   const erklaertJeEintrag = new Map()
   const offen = []
   for (const t of tage) {
-    const e = t.cronP99Ms > GRENZE_CRON_P99_MS ? erklaerung(erklaerte, 'cronP99Ms', t.datum, jetztMs) : undefined
+    const e = t.cronMedian5Ms > GRENZE_CRON_MEDIAN_5MIN_MS ? erklaerung(erklaerte, 'cronMedian5Ms', t.datum, jetztMs) : undefined
     if (!e) offen.push(t)
-    else if (!(erklaertJeEintrag.get(e)?.cronP99Ms >= t.cronP99Ms)) erklaertJeEintrag.set(e, t)
+    else if (!(erklaertJeEintrag.get(e)?.cronMedian5Ms >= t.cronMedian5Ms)) erklaertJeEintrag.set(e, t)
   }
-  const c = schlimmster(offen, 'cronP99Ms')
-  if (c && c.cronP99Ms > GRENZE_CRON_P99_MS) {
-    warnungen.push(`Kapazität: Cron-CPU p99 ${c.cronP99Ms.toFixed(1)} ms am ${c.datum} über ${GRENZE_CRON_P99_MS} ms (Free-Limit 10 ms, abgebrochen wird erst dauerhaft; gezählt wird nur exceededCpu, exceededResources nicht)`)
+  const c = schlimmster(offen, 'cronMedian5Ms')
+  if (c && c.cronMedian5Ms > GRENZE_CRON_MEDIAN_5MIN_MS) {
+    warnungen.push(`Kapazität: Cron-CPU-Median des ${TRIGGER_5MIN}-Triggers ${c.cronMedian5Ms.toFixed(1)} ms am ${c.datum} über ${GRENZE_CRON_MEDIAN_5MIN_MS} ms (Free-Limit 10 ms, abgebrochen wird erst dauerhaft; gezählt wird nur exceededCpu, exceededResources nicht)`)
   }
   const u = schlimmster(tage.slice(-FRISCHE_TAGE), 'ueberCpu')
   if (u && u.ueberCpu > 0) befunde.push(`Kapazität: ${zahl(u.ueberCpu)} Aufrufe wegen CPU-Zeit abgebrochen (exceededCpu) am ${u.datum}`)
   const uAlt = schlimmster(tage.slice(0, -FRISCHE_TAGE), 'ueberCpu')
   if (uAlt && uAlt.ueberCpu > 0) warnungen.push(`Kapazität: ${zahl(uAlt.ueberCpu)} Aufrufe wegen CPU-Zeit abgebrochen am ${uAlt.datum} (älter als ${FRISCHE_TAGE} Tage, nicht mehr rot)`)
-  const erklaert = [...erklaertJeEintrag].map(([e, t]) => erklaertZeile(e, `Kapazität: Cron-CPU p99 ${t.cronP99Ms.toFixed(1)} ms am ${t.datum}`))
+  const erklaert = [...erklaertJeEintrag].map(([e, t]) => erklaertZeile(e, `Kapazität: Cron-CPU-Median des ${TRIGGER_5MIN}-Triggers ${t.cronMedian5Ms.toFixed(1)} ms am ${t.datum}`))
   return { befunde, warnungen, erklaert }
 }

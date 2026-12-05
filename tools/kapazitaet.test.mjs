@@ -7,18 +7,19 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { GRENZE_ANFRAGEN, GRENZE_CRON_P99_MS, GRENZE_D1_GESCHRIEBEN, bewerteKapazitaet } from './kapazitaet-bewertung.mjs'
+import { GRENZE_ANFRAGEN, GRENZE_CRON_MEDIAN_5MIN_MS, GRENZE_D1_GESCHRIEBEN, TRIGGER_5MIN, bewerteKapazitaet } from './kapazitaet-bewertung.mjs'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
-import { berichtZeilen, lauf, messe } from './kapazitaet-messen.mjs'
+import { berichtZeilen, jeTrigger, lauf, messe } from './kapazitaet-messen.mjs'
 import { stundenTabelle, stundenZeilen } from './kapazitaet-stunden.mjs'
 
 /* Schwellen fest eingetragen, nicht aus dem Modul abgeleitet. */
 assert.equal(GRENZE_ANFRAGEN, 70_000)
 assert.equal(GRENZE_D1_GESCHRIEBEN, 70_000)
-assert.equal(GRENZE_CRON_P99_MS, 8)
+assert.equal(GRENZE_CRON_MEDIAN_5MIN_MS, 5)
+assert.equal(TRIGGER_5MIN, '*/5 * * * *')
 
-const tag = (felder) => ({ datum: '2026-10-22', anfragen: 0, geschrieben: 0, cronP99Ms: 0, ueberCpu: 0, ...felder })
+const tag = (felder) => ({ datum: '2026-10-22', anfragen: 0, geschrieben: 0, cronMedian5Ms: 0, ueberCpu: 0, ...felder })
 const befunde = (felder) => bewerteKapazitaet([tag(felder)]).befunde
 
 /* ---- Anfragen: 70.000 genau ist noch grün ---- */
@@ -30,19 +31,22 @@ assert.equal(befunde({ anfragen: 69_999 }).length, 0)
 assert.equal(befunde({ geschrieben: 70_000 }).length, 0)
 assert.equal(befunde({ geschrieben: 70_001 }).length, 1)
 assert.match(befunde({ geschrieben: 70_001 })[0], /D1-Zeilen geschrieben/)
-/* ---- Cron-CPU p99: nur Warnung (Cloudflare bricht erst dauerhaft ab; 27.11.2026: p99 72,8 ms bei 0 exceededCpu) ---- */
+/* ---- Cron-CPU: Warnung auf den Median des 5-Minuten-Triggers (05.12.2026; p99 aller Trigger war 50–73 ms bei 0 exceededCpu) ---- */
 const warnungen = (felder) => bewerteKapazitaet([tag(felder)]).warnungen
-assert.equal(warnungen({ cronP99Ms: 8 }).length, 0)
-assert.equal(warnungen({ cronP99Ms: 8.1 }).length, 1)
-assert.equal(befunde({ cronP99Ms: 72.8 }).length, 0, 'Lauf 45871569491: p99 72,8 ms allein ist nicht rot')
-assert.match(warnungen({ cronP99Ms: 8.1 })[0], /Cron-CPU p99 8\.1 ms/)
+assert.equal(warnungen({ cronMedian5Ms: 5 }).length, 0, 'genau 5 ms ist grün')
+assert.equal(warnungen({ cronMedian5Ms: 5.1 }).length, 1)
+assert.equal(befunde({ cronMedian5Ms: 9 }).length, 0, 'der Median allein ist nicht rot')
+assert.match(warnungen({ cronMedian5Ms: 5.1 })[0], /Cron-CPU-Median des \*\/5 \* \* \* \*-Triggers 5\.1 ms am 2026-10-22 über 5 ms/)
+/* die alte p99-Warnung kommt nicht mehr: auch p99 72,8 ms und Maximum 200 ms bei Median 3 ms bleiben ohne Warnung */
+const p99Tag = { cronMedian5Ms: 3, cronP99Ms: 72.8, cronJeTrigger: { [TRIGGER_5MIN]: { n: 288, p50: 3, p99: 72.8, max: 200 } } }
+assert.deepEqual(bewerteKapazitaet([tag(p99Tag)]), { befunde: [], warnungen: [], erklaert: [] })
 /* ---- exceededCpu: im frischen Fenster rot, genau 1 genügt; älter nur Warnung ---- */
 assert.equal(befunde({ ueberCpu: 1 }).length, 1)
 assert.match(befunde({ ueberCpu: 1 })[0], /1 Aufrufe wegen CPU-Zeit abgebrochen \(exceededCpu\) am 2026-10-22/)
 assert.equal(bewerteKapazitaet([tag({ ueberCpu: 0 })]).warnungen.length, 0)
 assert.equal(befunde({ ueberCpu: 0 }).length, 0)
 /* ---- Nicht gemessen (null) ist weder rot noch 0 ---- */
-assert.deepEqual(bewerteKapazitaet([tag({ anfragen: null, geschrieben: null, cronP99Ms: null, ueberCpu: null })]), { befunde: [], warnungen: [], erklaert: [] })
+assert.deepEqual(bewerteKapazitaet([tag({ anfragen: null, geschrieben: null, cronMedian5Ms: null, ueberCpu: null })]), { befunde: [], warnungen: [], erklaert: [] })
 assert.deepEqual(bewerteKapazitaet([]), { befunde: [], warnungen: [], erklaert: [] })
 /* ---- Frische Tage: nur die letzten 2 UTC-Tage sind rot, ältere Überschreitungen eine Warnung mit Datum ---- */
 const tage3 = (a, b, c, extra = {}) => [
@@ -63,8 +67,8 @@ assert.equal(bewerteKapazitaet(tage3({ geschrieben: 80_000 }, {}, {})).befunde.l
 assert.match(bewerteKapazitaet(tage3({ geschrieben: 80_000 }, {}, {})).warnungen[0], /D1-Zeilen geschrieben am 2026-10-20/)
 assert.equal(bewerteKapazitaet(tage3({}, {}, { geschrieben: 80_000 })).befunde.length, 1)
 /* Cron-CPU warnt über das ganze Fenster; exceededCpu vor 3 Tagen ist eine Warnung, am vorletzten Tag rot */
-assert.equal(bewerteKapazitaet(tage3({ cronP99Ms: 9 }, {}, {})).warnungen.length, 1)
-assert.equal(bewerteKapazitaet(tage3({ cronP99Ms: 9 }, {}, {})).befunde.length, 0)
+assert.equal(bewerteKapazitaet(tage3({ cronMedian5Ms: 9 }, {}, {})).warnungen.length, 1)
+assert.equal(bewerteKapazitaet(tage3({ cronMedian5Ms: 9 }, {}, {})).befunde.length, 0)
 const altCpu = bewerteKapazitaet(tage3({ ueberCpu: 3 }, {}, {}))
 assert.equal(altCpu.befunde.length, 0)
 assert.match(altCpu.warnungen[0], /3 Aufrufe wegen CPU-Zeit abgebrochen am 2026-10-20 \(älter als 2 Tage/)
@@ -123,7 +127,11 @@ function api({ ohne = [], stundenFehlt = false } = {}) {
         { dimensions: { scriptName: 'newsletter', status: 'exceededCpu' }, sum: { requests: 2, errors: 2 }, quantiles: { cpuTimeP50: 9000, cpuTimeP99: 12000 } },
         { dimensions: { scriptName: 'board', status: 'success' }, sum: { requests: 40, errors: 0 }, quantiles: { cpuTimeP50: 1000, cpuTimeP99: 3000 } },
       ],
-      workersInvocationsScheduled: [1000, 2000, 3000, 4000, 8200].map((us) => ({ scriptName: 'newsletter', cron: '0 * * * *', status: 'success', cpuTimeUs: us })),
+      workersInvocationsScheduled: [
+        ...[1000, 2000, 3000, 4000, 8200].map((us) => ({ scriptName: 'newsletter', cron: '0 * * * *', status: 'success', cpuTimeUs: us })),
+        ...[5000, 6000, 7000].map((us) => ({ scriptName: 'newsletter', cron: '*/5 * * * *', status: 'success', cpuTimeUs: us })),
+        { scriptName: 'newsletter', cron: '0 5,6 * * *', status: 'success', cpuTimeUs: 20_000 },
+      ],
       d1AnalyticsAdaptiveGroups: [{ dimensions: { databaseId: 'x' }, sum: { rowsRead: 5000, rowsWritten: 321 } }],
     }[name]
     return { ok: true, json: async () => ({ data: { viewer: { accounts: [{ [name]: daten }] } } }) }
@@ -152,13 +160,33 @@ assert.deepEqual(t.jeSkript, { newsletter: 1002, board: 40 })
 assert.equal(t.fehler, 5)
 assert.equal(t.ueberCpu, 2, 'nur die Gruppe mit Status exceededCpu')
 assert.equal(t.cpuP99Ms, 12, 'Mikrosekunden → Millisekunden, größter Gruppenwert')
-assert.equal(t.cronP50Ms, 3)
-assert.equal(t.cronP99Ms, 8.2, 'Cron getrennt von allen Aufrufen')
+assert.equal(t.cronP50Ms, 5, 'alle Trigger zusammen: 9 Ereignisse, mittlerer Wert')
+assert.equal(t.cronP99Ms, 20, 'Cron getrennt von allen Aufrufen')
+/* je Trigger aus dem Feld `cron` der Einzelereignisse: derselbe Abruf, kein Zusatzabruf (22 Abrufe, s. o.) */
+assert.deepEqual(Object.keys(t.cronJeTrigger), ['*/5 * * * *', '0 * * * *', '0 5,6 * * *'])
+assert.deepEqual(t.cronJeTrigger['*/5 * * * *'], { n: 3, p50: 6, p99: 7, max: 7 })
+assert.deepEqual(t.cronJeTrigger['0 * * * *'], { n: 5, p50: 3, p99: 8.2, max: 8.2 })
+assert.deepEqual(t.cronJeTrigger['0 5,6 * * *'], { n: 1, p50: 20, p99: 20, max: 20 })
+assert.equal(t.cronMedian5Ms, 6)
+/* direkt: 200 Ereignisse des 5-Minuten-Triggers, ein Ausreißer — p99 und Maximum sind verschieden; Trigger ohne Aufrufe bleiben mit n 0 gelistet */
+const viele = [...Array(199).fill(1000), 90_000].map((us) => ({ cron: '*/5 * * * *', cpuTimeUs: us }))
+const direkt = jeTrigger([...viele, { cron: '30 * * * *', cpuTimeUs: 2000 }])
+assert.deepEqual(direkt['*/5 * * * *'], { n: 200, p50: 1, p99: 1, max: 90 })
+assert.deepEqual(direkt['0 * * * *'], { n: 0, p50: null, p99: null, max: null })
+assert.deepEqual(direkt['0 5,6 * * *'], { n: 0, p50: null, p99: null, max: null })
+assert.deepEqual(direkt['30 * * * *'], { n: 1, p50: 2, p99: 2, max: 2 }, 'unbekannter Trigger wird mitgeführt')
+assert.ok(berichtZeilen({ tage: [{ datum: '2026-10-23', cronJeTrigger: direkt }] }).includes('  2026-10-23  Cron */5 * * * *: 200 Aufrufe  p50 1  p99 1  max 90 ms'), 'Protokollzeile trennt p99 und Maximum')
+assert.deepEqual(Object.keys(jeTrigger(null)), ['*/5 * * * *', '0 * * * *', '0 5,6 * * *'])
 assert.equal(t.gelesen, 5000)
 assert.equal(t.geschrieben, 321)
 assert.equal(m.nichtLesbar.length, 0)
 assert.equal(bewerteKapazitaet(m.tage).befunde.length, 1, 'nur exceededCpu (2) ist rot')
-assert.equal(bewerteKapazitaet(m.tage).warnungen.filter((w) => w.includes('Cron-CPU p99 8.2 ms')).length, 1, 'Cron p99 8,2 ms warnt')
+assert.equal(bewerteKapazitaet(m.tage).warnungen.filter((w) => w.includes('Cron-CPU-Median des */5 * * * *-Triggers 6.0 ms')).length, 1, 'Median 6 ms des */5-Triggers warnt')
+assert.ok(!bewerteKapazitaet(m.tage).warnungen.some((w) => w.includes('p99')), 'p99 aller Trigger (20 ms) warnt nicht')
+const zeilenJeTrigger = berichtZeilen(m).filter((z) => z.includes('  Cron '))
+assert.equal(zeilenJeTrigger.length, 21, 'sieben Tage mal drei Trigger, auch ohne Aufrufe')
+assert.ok(zeilenJeTrigger.includes('  2026-10-23  Cron */5 * * * *: 3 Aufrufe  p50 6  p99 7  max 7 ms'))
+assert.ok(zeilenJeTrigger.includes('  2026-10-23  Cron 0 5,6 * * *: 1 Aufrufe  p50 20  p99 20  max 20 ms'))
 assert.match(berichtZeilen(m).join('\n'), /Skript newsletter: 1\.002 Anfragen am 2026-10-23/)
 
 /* ---- Stundentabelle: Zeilen ohne Stunde/Skript übergangen, gleiche Stunde summiert, Zeilen nur bei Anfragen ---- */
@@ -182,6 +210,8 @@ assert.deepEqual(stundenTabelle(null), {})
 const b = api({ ohne: ['workersInvocationsScheduled'] })
 const n = await messe({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: b.holen })
 assert.equal(n.tage[1].cronP99Ms, null)
+assert.equal(n.tage[1].cronMedian5Ms, null)
+assert.equal(n.tage[1].cronJeTrigger, null)
 assert.equal(n.tage[1].anfragen, 1042)
 assert.equal(n.nichtLesbar.length, 1)
 assert.ok(!bewerteKapazitaet(n.tage).befunde.some((b) => b.includes('Cron')), 'fehlender Cron-Datensatz ergibt keinen Cron-Befund')
@@ -205,22 +235,24 @@ assert.equal(await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: 
 assert.ok(gut.zeilen.some((z) => z.startsWith('  Stunden newsletter 2026-10-22 (00–23 UTC, gesamt 7100): ')), 'Stundenzeilen stehen im Protokoll')
 assert.ok(!gut.zeilen.some((z) => z.startsWith('::warning::Kapazität: Stundenabfrage')))
 assert.ok(gut.zeilen.some((z) => z.startsWith('::error::Kapazität: 2 Aufrufe wegen CPU-Zeit abgebrochen')))
-assert.ok(gut.zeilen.some((z) => z.startsWith('::warning::Kapazität: Cron-CPU p99')))
-assert.ok(gut.zeilen.some((z) => /^⚠ WARNUNG Kapazität: Cron-CPU p99 .*exceededResources nicht\)$/.test(z)), 'p99-Warnung als sichtbare ⚠-Zeile samt Zählgrenze')
+assert.ok(gut.zeilen.some((z) => z.startsWith('::warning::Kapazität: Cron-CPU-Median')))
+assert.ok(gut.zeilen.some((z) => /^⚠ WARNUNG Kapazität: Cron-CPU-Median des \*\/5 \* \* \* \*-Triggers .*exceededResources nicht\)$/.test(z)), 'Median-Warnung als sichtbare ⚠-Zeile samt Zählgrenze')
+assert.ok(!gut.zeilen.some((z) => z.includes('WARNUNG') && z.includes('p99')), 'keine p99-Warnung mehr')
+assert.ok(gut.zeilen.some((z) => z.startsWith('  2026-10-23  Cron 0 * * * *: 5 Aufrufe  p50 3  p99 8,2  max 8,2 ms')), 'Zeilen je Trigger im Protokoll')
 assert.ok(!gut.zeilen.some((z) => z.startsWith('::error::Kapazität: Cron-CPU')))
 const fehlt = sammle()
 assert.equal(await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api({ ohne: ['workersInvocationsScheduled'] }).holen, ausgabe: fehlt.ausgabe }), 1, 'nicht lesbarer Datensatz = rot')
 assert.ok(fehlt.zeilen.some((z) => /^::error::Kapazität: Datensatz nicht lesbar \(cron: unknown field/.test(z)))
 /* ---- erklärte Spitze (tools/erklaerte-spitzen.json): lauf() zeigt „erklärt“ statt ⚠-Warnung, andere Befunde bleiben ---- */
-const erklaertEintrag = { metrik: 'cronP99Ms', von: '2026-10-22', bis: '2026-10-23', ursache: 'Ursache X', link: 'docs/x.md', ablauf: '2026-11-01' }
+const erklaertEintrag = { metrik: 'cronMedian5Ms', von: '2026-10-22', bis: '2026-10-23', ursache: 'Ursache X', link: 'docs/x.md', ablauf: '2026-11-01' }
 const erkl = sammle()
 assert.equal(await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api().holen, ausgabe: erkl.ausgabe, erklaerte: [erklaertEintrag] }), 1, 'exceededCpu bleibt rot, auch bei erklärter Cron-Spitze')
-assert.ok(erkl.zeilen.some((z) => /^ℹ Kapazität: Cron-CPU p99 .* — erklärt: docs\/x\.md /.test(z)), 'erklärt-Zeile im Protokoll')
-assert.ok(!erkl.zeilen.some((z) => z.includes('Cron-CPU p99') && z.includes('WARNUNG')), 'keine ⚠-Warnung für die erklärte Spitze')
+assert.ok(erkl.zeilen.some((z) => /^ℹ Kapazität: Cron-CPU-Median .* — erklärt: docs\/x\.md /.test(z)), 'erklärt-Zeile im Protokoll')
+assert.ok(!erkl.zeilen.some((z) => z.includes('Cron-CPU-Median') && z.includes('WARNUNG')), 'keine ⚠-Warnung für die erklärte Überschreitung')
 assert.ok(erkl.zeilen.some((z) => z.startsWith('::error::Kapazität: 2 Aufrufe wegen CPU-Zeit abgebrochen')))
 const abgel = sammle()
 await lauf({ token: 'T', konto: 'K', jetzt: JETZT, tage: 2, holen: api().holen, ausgabe: abgel.ausgabe, erklaerte: [{ ...erklaertEintrag, ablauf: '2026-10-22' }] })
-assert.ok(abgel.zeilen.some((z) => z.startsWith('⚠ WARNUNG Kapazität: Cron-CPU p99')), 'abgelaufener Eintrag: Warnung kommt zurück')
+assert.ok(abgel.zeilen.some((z) => z.startsWith('⚠ WARNUNG Kapazität: Cron-CPU-Median')), 'abgelaufener Eintrag: Warnung kommt zurück')
 assert.ok(!abgel.zeilen.some((z) => z.startsWith('ℹ ')))
 /* ---- Stundenabfrage scheitert: nur Warnung, Exit-Code wie ohne sie ---- */
 const sf = sammle()

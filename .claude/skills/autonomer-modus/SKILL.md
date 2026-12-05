@@ -87,6 +87,8 @@ Immer in dieser Reihenfolge:
      `prueftisch` an einen Analysten geben (Daniel, 16.10.2026).
    - **Tagesbericht des Vortags:** in der ersten Wachphase des Tages zuerst in einem eigenen Worktree (nie im Hauptordner, er wird nur gelesen; 19.11.2026 schrieb der Lauf dort drei Dateien) `node tools/tageskennzahlen.mjs --anhaengen --lehren=<lehren.md im Hauptordner>` mit `run_in_background`, Ergebnis als PR „chore(kennzahlen)“ (nur der Vortag; der Volllauf kostet ~5000 Abrufe und leert das geteilte Kontingent, 16.11.2026; schreibt `tools/kennzahlen/tage.jsonl` und `daten.js` für die Kennzahlen-Ansicht), dann `daniel-zum-abarbeiten/berichte/tagesbericht-JJJJ-MM-TT.md` schreiben (15.11.2026, PR 3932; Einzelheiten `docs/wissen/betrieb.md`, Abschnitt Tageskennzahlen).
 
+   - **Ziele (05.12.2026, Daniel 08:03: „ich sehe seit tagen keinen fortschritt im ziele-kasten“; die Pläne standen 14 Tage still):** in der ersten Wachphase des Tages die Kennzahl jedes Ziels aus `daniel-zum-abarbeiten/ziele/<n>-*/plan.md` messen und mit Datum eintragen (nach Rangfolge, zuletzt: Volle Daten > Autonomie > Fehlerfrei > Schnell live; Messweg `daniel-zum-abarbeiten/berichte/ziele-messung-2026-12-05.md`). Jede Aufgabe mit Status `[bald]`, die länger als 3 Tage so steht, in derselben Wachphase vergeben (Bauer/Analyst) oder mit Grund zurückstufen.
+
    **Ein roter Lauf wird bemerkt, nicht gemeldet.** Daniel am 07.09.2026: „wann immer ein
    lauf fehlschlägt musst du selbst mitbekommen, anschauen, und handeln, und im anschluss
    status app säubern. jeder überprüfte lauf in status app muss aus status app auch wieder

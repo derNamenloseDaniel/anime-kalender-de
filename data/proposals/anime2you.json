@@ -1,15 +1,34 @@
 {
-  "scrapedAt": "2026-12-04T23:01:47.105Z",
+  "scrapedAt": "2026-12-05T10:01:59.935Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 17,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "schon in einem Rubrik-Feed gelesen": 6,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
+      "articleUrl": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "publishedAt": "2026-12-05",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-18",
+          "context": "Uhr mit »Detektiv Conan: Das 1-Million-Dollar-Pentagram«. Am 11. und 18. Dezember 2026 […] Der Beitrag Alle Anime-Filme im Dezember 2026"
+        },
+        {
+          "month": "2026-12",
+          "context": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX Der Free-TV-Sender ProSieben MAXX"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Netflix zeigt zweite »Akane-banashi«-Staffel im Simulcast + Teaser",
       "articleUrl": "https://www.anime2you.de/news/1080596/netflix-zeigt-akane-banashi-staffel-2-im-simulcast/",

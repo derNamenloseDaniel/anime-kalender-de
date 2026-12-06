@@ -123,6 +123,8 @@ console.log('\nNews-Meldung:')
   const { newsSatz: mailSatz } = await import('../worker/src/mail-abschnitte.ts')
   pruefe('Mail: derselbe Satz mit Start, Anbieter und „deutsche Fassung noch nicht angekündigt“', mailSatz(meldung) === 'Start am 25.06.2027 bei Netflix, deutsche Fassung noch nicht angekündigt', mailSatz(meldung))
   pruefe('Mail: „Synchro angekündigt“ bleibt unverändert', mailSatz({ ...meldung, omu: 'synchro-angekuendigt' }) === 'Deutsche Synchro angekündigt bei Netflix', mailSatz({ ...meldung, omu: 'synchro-angekuendigt' }))
+  const neuerBeleg = { ...meldung, belege: [{ url: QUELLE, name: 'netflix.com', veroeffentlichtAm: '2026-12-05' }] }
+  pruefe('Satz: ein Beleg, der nicht älter ist als der Tag des Eintrags, bekommt kein „laut …“', !newsSatz(neuerBeleg, '2026-12-04').includes('laut'), newsSatz(neuerBeleg, '2026-12-04'))
   const alterBeleg = { ...meldung, belege: [{ url: QUELLE, name: 'netflix.com', veroeffentlichtAm: '2026-12-01' }] }
   pruefe('Satz mit älterem Quelldatum nennt es („— laut netflix.com vom …“)', newsSatz(alterBeleg, '2026-12-04').endsWith('deutsche Fassung noch nicht angekündigt — laut netflix.com vom 01.12.2026'), newsSatz(alterBeleg, '2026-12-04'))
   pruefe('Kurzform ist genau „ab 25.06.2027 · Netflix · deutsche Fassung offen“', newsKurz(meldung) === 'ab 25.06.2027 · Netflix · deutsche Fassung offen', newsKurz(meldung))

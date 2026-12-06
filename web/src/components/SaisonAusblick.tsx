@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { saisonText } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
 import { loadJson, type Dataset } from '../lib/data.ts'
+import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
 import { useLang } from '../lib/i18n.tsx'
 import type { SaisonDatei, SaisonKatalogTitel } from '../lib/saison.ts'
 import { ausblickGruppen, type AusblickGruppe } from '../lib/saison-ausblick.ts'
@@ -50,7 +51,7 @@ function OhneTermin({ g, oeffne }: { g: AusblickGruppe; oeffne: (id: number) => 
     <ul className="mt-2 flex flex-wrap gap-2 text-sm">
       {g.zeilen.map((z) => (
         <li key={z.id} className="min-w-0 max-w-full">
-          <button type="button" onClick={() => oeffne(z.id)} className="inline-flex min-h-10 max-w-full cursor-pointer items-center rounded-full border border-ak-rand px-3 text-left hover:border-ak-leise"><span className="line-clamp-2">{zeilenName(z)}</span></button>
+          <button type="button" onClick={() => oeffne(z.id)} className="inline-flex min-h-10 max-w-full cursor-pointer items-center rounded-full border border-ak-rand px-3 text-left hover:border-ak-leise"><span className="line-clamp-2" {...kuerzungsHover(zeilenName(z))}>{zeilenName(z)}</span></button>
         </li>
       ))}
     </ul>

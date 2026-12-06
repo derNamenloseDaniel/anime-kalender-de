@@ -2,6 +2,7 @@ import type { Title } from '@shared/types.ts'
 import { titleStatus } from '@shared/logic.ts'
 import { anzeigeName } from '@shared/titles.ts'
 import type { Dataset } from '../lib/data.ts'
+import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
 import type { FilterLists } from '../lib/filters.ts'
 import { kartenPlattform } from '../lib/wege-filter.ts'
 import { useLang } from '../lib/i18n.tsx'
@@ -42,7 +43,7 @@ interface AusgeblendeteKarteProps {
 function AusgeblendeteKarte({ main, onToggleHidden }: AusgeblendeteKarteProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ak-rand bg-ak-grund p-3 text-center">
-      <span className="line-clamp-3 text-xs italic text-ak-sehr-leise">{anzeigeName(main)}</span>
+      <span className="line-clamp-3 text-xs italic text-ak-sehr-leise" {...kuerzungsHover(anzeigeName(main))}>{anzeigeName(main)}</span>
       <HideEye hidden onToggle={() => onToggleHidden(main.id)} />
     </div>
   )

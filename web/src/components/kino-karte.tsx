@@ -1,4 +1,5 @@
 import { type Dataset } from '../lib/data.ts'
+import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
 import { type Translate } from '../lib/i18n.tsx'
 import { coverBild } from '../lib/cover.ts'
 import { type KinoFilm } from '../lib/kino-filme.ts'
@@ -43,7 +44,7 @@ export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKartePr
           )}
           <KinoPlakette kommt={kommt} text={zeile} />
         </span>
-        <span className="line-clamp-2 text-xs font-medium text-ak-text group-hover:underline">
+        <span className="line-clamp-2 text-xs font-medium text-ak-text group-hover:underline" {...kuerzungsHover(name)}>
           {name}
         </span>
       </button>

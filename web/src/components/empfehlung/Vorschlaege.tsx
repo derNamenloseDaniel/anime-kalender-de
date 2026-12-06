@@ -3,6 +3,7 @@ import type { Kandidat } from '@shared/empfehlung-pool.ts'
 import type { Kontext } from '@shared/empfehlung-vektor.ts'
 import type { Title } from '@shared/types.ts'
 import { artWort, type Stand } from '../../lib/empfehlung-reise.ts'
+import { kuerzungsHover } from '../../lib/titel-bei-kuerzung.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { anbieterName } from '@shared/types.ts'
 import type { PlatformId } from '@shared/types.ts'
@@ -20,7 +21,7 @@ function Vorschlag({ k, titel, istFavorit, aktionen }: { k: Kandidat; titel?: Ti
   return (
     <li className="empf-rein flex min-w-0 flex-col gap-2">
       <div className="flex flex-col gap-0.5">
-        <h3 className="m-0 line-clamp-2 min-h-[2.4em] text-sm font-bold leading-tight">{k.n}</h3>
+        <h3 className="m-0 line-clamp-2 min-h-[2.4em] text-sm font-bold leading-tight" {...kuerzungsHover(k.n)}>{k.n}</h3>
         <span className="truncate text-xs text-ak-leise">{[artWort(k), k.y, anbieter].filter(Boolean).join(' · ')}</span>
       </div>
       <button

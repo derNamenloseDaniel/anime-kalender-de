@@ -3,6 +3,7 @@ import { anzeigeName } from '@shared/titles.ts'
 import { todayIso } from '@shared/time.ts'
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { type Dataset } from '../lib/data.ts'
+import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
 import { coverBild } from '../lib/cover.ts'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import { anbieterChips, type SaisonZeile, type Stufe } from '../lib/saison.ts'
@@ -40,7 +41,7 @@ export function SaisonKarte({ z, data, favorit, oeffne, ausblick }: { z: SaisonZ
           <span className="h-[85px] w-[60px] shrink-0 rounded-md bg-ak-flaeche-2" />
         )}
         <span className="flex min-w-0 flex-col gap-1.5">
-          <b className="line-clamp-2 text-sm leading-snug">{name}</b>
+          <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHover(name)}>{name}</b>
           <span className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className={`rounded-full border px-2 py-px font-bold ${STUFE_FARBE[z.stufe]}`}>{t(`saison.stufe.${z.stufe}` as TranslationKey)}</span>
           </span>

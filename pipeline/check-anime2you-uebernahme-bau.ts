@@ -62,7 +62,23 @@ pruefe('ein vorhandener Handeintrag desselben Wegs und Tags wird berücksichtigt
 const ohneDatei = termineAusClaude(titles, [], lies({}))
 pruefe('fehlt der Bestand ganz, kommt nichts und es wird nicht geworfen', ohneDatei.releases.length === 0 && ohneDatei.nichtZugeordnet.length === 0)
 const disc = vorschlag('Prinzessin Mononoke', { plattform: 'disc', sender: null, sprache: 'unklar', zitat: 'Prinzessin Mononoke (Komplettbox) 24.12. Blu-ray', uhrzeit: null })
-pruefe('eine Disc-Ausgabe, die der Disc-Index (Disc-Index) schon führt, wird nicht doppelt', termineAusClaude(titles, [], lies({ [EXTRAKTION]: bestand([disc]), [DISC]: { '164': [{ datum: '2026-12-24' }] } })).releases.length === 0)
+const arte = { id: 110547, titleDe: 'Arte', format: 'TV', jpYear: 2020 } as Title
+const stratos = { id: 9041, titleDe: 'Infinite Stratos', format: 'TV', jpYear: 2011 } as Title
+const discTitel = new Map([[164, mononoke], [110547, arte], [9041, stratos]])
+const discLesung = (titel: string, id: string): GespeicherterVorschlag => vorschlag(titel, { plattform: 'disc', sender: null, sprache: 'unklar', zitat: `${titel} (Komplettbox) 29.01. Blu-ray`, uhrzeit: null, datum: '2027-01-29', anbieter: 'polyband', artikelId: id, quelle: `https://www.anime2you.de/news/${id}/disc-neuheiten/` })
+const arteLesung = discLesung('Arte', '1076257')
+const stratosLesung = discLesung('Infinite Stratos', '1076258')
+const discIndex = { '110547': [{ datum: '2027-01-29' }], '9041': [{ datum: '2027-01-29' }] }
+/* Fall 06.12.2026: der aniSearch-Index führte den Tag ab einem späteren Bau, danach fielen beide Termine aus releases.json (Arte, Infinite Stratos). Der Index ist kein Termin des Kalenders. */
+const mitIndex = termineAusClaude(discTitel, [], lies({ [EXTRAKTION]: bestand([arteLesung, stratosLesung]), [DISC]: discIndex }))
+const ohneIndex = termineAusClaude(discTitel, [], lies({ [EXTRAKTION]: bestand([arteLesung, stratosLesung]) }))
+pruefe('ein belegter Disc-Termin bleibt, auch wenn der Disc-Index (aniSearch) denselben Tag später führt: Arte und Infinite Stratos', mitIndex.releases.map((r) => `${r.titleId}|${r.schedule.firstEpisodeDate}`).sort().join() === '110547|2027-01-29,9041|2027-01-29', mitIndex.releases)
+pruefe('mit und ohne Disc-Index entstehen dieselben Termine, jeder mit Artikeladresse als Quelle', JSON.stringify(mitIndex.releases) === JSON.stringify(ohneIndex.releases) && mitIndex.releases.every((r) => r.sources?.some((s) => s.includes('anime2you.de/news/'))))
+const discDa = (id: number, name: string, tag = '2027-01-29') => ({ slug: `auto-${id}-disc`, titleId: id, name, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: tag }, year: 2027, automatisch: true, sources: ['https://x/'] }) as Release
+const schonDa = termineAusClaude(discTitel, [discDa(110547, 'Arte'), discDa(9041, 'Infinite Stratos')], lies({ [EXTRAKTION]: bestand([arteLesung, stratosLesung]), [DISC]: discIndex }))
+pruefe('steht der Disc-Termin desselben Tags schon als Termin im Kalender, wird er nicht doppelt: Arte und Infinite Stratos', schonDa.releases.length === 0 && schonDa.nichtZugeordnet.length === 0, schonDa)
+const andererTag = termineAusClaude(discTitel, [discDa(110547, 'Arte', '2027-01-22'), discDa(9041, 'Infinite Stratos', '2027-01-22')], lies({ [EXTRAKTION]: bestand([arteLesung, stratosLesung]) }))
+pruefe('ein Disc-Termin an anderem Tag desselben Titels (Verschiebung, Nachauflage) hindert die Lesung nicht: Arte und Infinite Stratos', andererTag.releases.length === 2, andererTag.releases)
 pruefe('ohne diesen Eintrag im Index wird sie Termin', termineAusClaude(titles, [], lies({ [EXTRAKTION]: bestand([disc]) })).releases.length === 1)
 const cartoon = { '-9': { id: -9, tmdbId: 9, titleDe: 'Cartoon Film', titleEn: 'Cartoon Film', jahr: 2026, start: '2026-01-01', episodes: 1, genres: [], anbieterDe: [] } }
 pruefe('Cartoons der Cartoon-Datei werden übergeben: der Namenstreffer ist gefunden (Verlust tvSerie, nicht ohneTitel)', termineAusClaude(new Map(), [], lies({ [EXTRAKTION]: bestand([vorschlag('Cartoon Film')]), [CARTOONS]: cartoon })).nichtZugeordnet[0]?.grund?.startsWith('tvSerie') === true)

@@ -442,6 +442,58 @@
     ]
   },
   {
+    "name": "Pillen: Termin erwartet gilt als Verfügbarkeit",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/wege-sichtbar.ts",
+        "suche": " && r.sprache !== 'erwartet'",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Pillen: Termin erwartet zählt als „seit“ des Anbieters",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/chips-regeln.ts",
+        "suche": " && r.sprache !== 'erwartet')",
+        "ersetze": ")"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Beschriftung: Meldung erwartet heißt „Angekündigt“",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/news-text.ts",
+        "suche": "m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Beschriftung: Text der Pille geändert",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/i18n-spaet.ts",
+        "suche": "'news.art.synchroErwartet': 'Synchro erwartet'",
+        "ersetze": "'news.art.synchroErwartet': 'Angekündigt'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
     "name": "Kontrolle (unmutiert, muss grün bleiben)",
     "aenderungen": [],
     "tests": [

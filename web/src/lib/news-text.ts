@@ -36,7 +36,7 @@ export function anbieterDerMeldung(m: NewsMeldung): string {
 
 /** Die Beschriftung der Art-Pille: „Angekündigt · neuer Anbieter", wo der Titel schon bei einem anderen Anbieter auf Deutsch läuft. */
 export const artLabel = (m: NewsMeldung): string =>
-  t(m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
+  t(m.omu === 'synchro-erwartet' ? 'news.art.synchroErwartet' : m.art === 'angekuendigt' && m.weiterer ? 'news.art.angekuendigtNeuerAnbieter' : (`news.art.${m.art}` as never))
 
 /**
  * **Beide Daten offen nennen** (Daniel, 05.10.2026): Der Eintrag trägt den Tag, an dem wir die Meldung veröffentlichen; war die Quelle älter, steht ihr Tag dabei —

@@ -28,6 +28,7 @@ export const TEXTE_SPAET = {
   'news.art.neu': 'Neu auf Deutsch',
   'news.art.folgen': 'Neue Folgen',
   'news.art.angekuendigt': 'Angekündigt',
+  'news.art.synchroErwartet': 'Synchro erwartet',
   'news.art.disc': 'Auf Disc',
   'news.art.kino': 'Im Kino',
   'news.art.verspaetet': 'Nicht erschienen',

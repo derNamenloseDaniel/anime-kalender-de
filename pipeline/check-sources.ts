@@ -19,6 +19,7 @@ import { log, warn, writeJson } from './lib/util.ts'
 import { meldeAnClaude } from './lib/meldung.ts'
 import { FRISTEN } from '../tools/quellen-fristen.mjs'
 import { leerZeilen } from '../tools/quellen-leer.mjs'
+import { gesperrteQuellen } from '../tools/quellen-gesperrt.mjs'
 
 const args = process.argv.slice(2)
 const index = args.indexOf('--max-age')
@@ -78,8 +79,10 @@ function main(): void {
     ausgeliefert, und die Statusanzeige zeigt daraus einen eigenen Bereich. Daniel: „solche
     kritischen blocker sind unbedingt dort anzuzeigen."
   */
+  /* Gesperrt oder fehlerhaft und seit über 7 Tagen ohne Erfolg: Blocker auch dann, wenn die Frist der Quelle (z. B. `tv-de` 30) noch läuft. */
+  const blockNamen = [...new Set([...stale, ...gesperrteQuellen(health, Date.now())])].sort()
   schreibeBlocker(
-    stale.map((name) => ({
+    blockNamen.map((name) => ({
       art: 'quelle-stumm' as const,
       titel: `${name} liefert nichts mehr`,
       text:
@@ -91,9 +94,9 @@ function main(): void {
     })),
   )
 
-  if (stale.length) {
+  if (blockNamen.length) {
     console.error(
-      `\nStumme Quellen: ${stale.join(', ')}. ` +
+      `\nStumme Quellen: ${blockNamen.join(', ')}. ` +
         'Sie stehen als Blocker in der Statusanzeige; der Lauf geht weiter.',
     )
   }

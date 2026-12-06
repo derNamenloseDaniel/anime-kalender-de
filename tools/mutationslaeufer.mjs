@@ -13,7 +13,7 @@
  *     // ohne tests und ohne --test fährt er die tests aller Mutanten der Liste
  * suche darf mehrzeilig sein (\n); kommt sie mehrfach vor, wählt zeile (Vorkommen auf dieser Zeile) aus, und nr
  * (n-tes Vorkommen auf dieser Zeile, ab 1) nur, wenn suche dort mehrfach steht; nr ohne zeile und mehrere Fundstellen
- * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Ist suche eindeutig, wird zeile ignoriert. suche "@ENDE" hängt ersetze an.
+ * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Eindeutige suche gilt auch auf anderer zeile, der Läufer meldet dann „Hinweis <datei>: zeile verrutscht: Liste sagt N, Anker steht auf M“ (Q9s, nur Hinweis). suche "@ENDE" hängt ersetze an.
  * Mehrere Änderungen einer Datei beziehen sich alle auf das Original (kein Verschieben der Anker).
  * Sicherung: Kopie `<datei>.mutlauf-orig` neben jeder berührten Datei, Rückspiel bytegleich nach jedem
  * Mutanten, bei Abbruch (Signal) und beim Ende; Rest eines toten Laufs verweigert den Start.
@@ -67,7 +67,9 @@ export function findeStelle(text, a) {
   if (a.nr === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal)` }
   const index = treffer[(a.nr ?? 1) - 1]
   if (index === undefined) return { fehler: `Vorkommen ${a.nr} fehlt (nur ${treffer.length})` }
-  return { index, laenge: suche.length, ersetze }
+  // Q9s: ein eindeutiger Anker gilt auch auf anderer Zeile, der Läufer meldet die Abweichung nur (kein Urteil, kein Exit-Code).
+  const ist = zeileVon(text, index)
+  return { index, laenge: suche.length, ersetze, ...(a.zeile !== undefined && ist !== a.zeile ? { verrutscht: { soll: a.zeile, ist } } : {}) }
 }
 
 // Listentext -> JSON; ein führendes BOM (Windows-Editoren) wird verworfen.
@@ -90,6 +92,7 @@ export function normalisiereListe(liste) {
 export function planeMutant(m, originale, cwd) {
   const jeDatei = new Map()
   const diff = []
+  const hinweise = []
   for (const a of m.aenderungen) {
     const pfad = normalisierePfad(a.datei, cwd)
     const orig = originale.get(pfad).toString("utf8")
@@ -97,6 +100,7 @@ export function planeMutant(m, originale, cwd) {
     if (s.fehler) return { urteil: s.fehler.startsWith("mehrdeutig") ? "mehrdeutig" : "nicht gefunden", detail: `${a.datei}: ${s.fehler}` }
     if (!jeDatei.has(pfad)) jeDatei.set(pfad, [])
     jeDatei.get(pfad).push(s)
+    if (s.verrutscht) hinweise.push(`Hinweis ${a.datei}: zeile verrutscht: Liste sagt ${s.verrutscht.soll}, Anker steht auf ${s.verrutscht.ist}`)
     const alt = orig.slice(s.index, s.index + s.laenge)
     diff.push(`@@ ${a.datei}:${zeileVon(orig, s.index)}`, ...alt.split("\n").map((z) => `- ${z}`), ...s.ersetze.split("\n").map((z) => `+ ${z}`))
   }
@@ -111,8 +115,8 @@ export function planeMutant(m, originale, cwd) {
     texte.set(pfad, text)
   }
   const gleich = [...texte].every(([pfad, t]) => t === originale.get(pfad).toString("utf8"))
-  if (m.aenderungen.length > 0 && gleich) return { urteil: "wirkungslos", detail: "Text nach der Änderung unverändert", diff }
-  return { texte, diff }
+  if (m.aenderungen.length > 0 && gleich) return { urteil: "wirkungslos", detail: "Text nach der Änderung unverändert", diff, hinweise }
+  return { texte, diff, hinweise }
 }
 
 // Laufende Testprozesse: ein Signal an den Läufer beendet sie vor dem Zurückspielen.
@@ -255,6 +259,7 @@ async function lauf(opt, mutanten, originale) {
     const tests = testsVon(m, opt)
     let z = { m, kontrolle: m.aenderungen.length === 0, ...plan }
     if (plan.diff) console.log(`--- ${m.name}\n${plan.diff.join("\n")}`)
+    for (const h of plan.hinweise ?? []) console.log(h)
     if (plan.texte && tests.length === 0) z = { ...z, texte: undefined, urteil: "unbrauchbar", detail: "kein Testbefehl" }
     if (z.texte) {
       for (const [pfad, text] of plan.texte) writeFileSync(pfad, text)

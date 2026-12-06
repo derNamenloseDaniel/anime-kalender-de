@@ -20,16 +20,23 @@ const npx = path.join(ordner, 'npx')
 writeFileSync(npx, '#!/bin/sh\necho "$*" >> "$LH_AUFRUFE"\nif [ -n "$LH_SCHEITERN" ]; then echo "kaputt" >&2; exit 3; fi\ncat "$LH_BERICHT"\n')
 chmodSync(npx, 0o755)
 
-const bericht = (lcp) => ({
-  audits: { 'largest-contentful-paint': { numericValue: lcp }, 'cumulative-layout-shift': { numericValue: 0.001 }, 'total-blocking-time': { numericValue: 50 }, 'total-byte-weight': { numericValue: 600000 }, 'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5 }, { url: 'http://x/gross.json', transferSize: 500000 }] } } },
+const bericht = (lcp, cache = false) => ({
+  audits: {
+    'largest-contentful-paint': { numericValue: lcp },
+    'cumulative-layout-shift': { numericValue: 0.001 },
+    'total-blocking-time': { numericValue: 50 },
+    'total-byte-weight': { numericValue: 600000 },
+    metrics: { details: { items: [{ observedLargestContentfulPaint: 400 }] } },
+    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }] } },
+  },
   categories: { performance: { score: 0.99 }, accessibility: { score: 1 }, 'best-practices': { score: 1 }, seo: { score: 1 } },
   environment: { benchmarkIndex: 2000 },
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
-  writeFileSync(datei, JSON.stringify(bericht(lcp)))
+  writeFileSync(datei, JSON.stringify(bericht(lcp, cache)))
   const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
   delete env.GITHUB_EVENT_NAME
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
@@ -71,6 +78,14 @@ try {
   assert.equal(json.laeufe.Titel.length, 2, 'Einzelläufe im Ausgabe-JSON')
   assert.deepEqual(json.anfragen.Titel[1], [{ url: 'http://x/gross.json', bytes: 500000 }, { url: 'http://x/klein.js', bytes: 5 }], 'Anfrageliste je Lauf im Ausgabe-JSON, größte zuerst')
 
+  // Gemessener LCP und Bytes davor je Lauf: im Protokoll und im Ausgabe-JSON; Cache-Gipfel gekennzeichnet, Grenzurteil unverändert (Exit 0).
+  assert.deepEqual(json.gemessen.Titel[1], { lcp: 400, bytesDavor: 500005, cacheGipfel: false }, 'gemessen je Lauf im Ausgabe-JSON')
+  assert.match(gut.stdout, /Titel Lauf 2: \{.*\}; gemessener LCP 400 ms, davor angefragt 488 KB\n/, 'Protokollzeile je Lauf mit gemessenem LCP, ohne Cache-Gipfel')
+  const mitCache = lauf('cache', 900, { cache: true })
+  assert.equal(mitCache.status, 0, 'Cache-Gipfel ändert das Urteil nicht')
+  assert.deepEqual(JSON.parse(readFileSync(mitCache.ausgabe, 'utf8')).gemessen.Titel[0], { lcp: 400, bytesDavor: 5, cacheGipfel: true }, 'große JSON-Datei mit transferSize 0: Cache-Gipfel im Ausgabe-JSON')
+  assert.match(mitCache.stdout, /Titel Lauf 1: .*davor angefragt 0 KB \[Cache-Gipfel: große JSON-Datei mit transferSize 0\]\n/, 'und im Protokoll gekennzeichnet')
+
   const rot = lauf('rot', 30000)
   assert.equal(rot.status, 1, 'LCP über der Grenze: Exit 1')
   assert.match(rot.stdout, /✖ Kalender: lcp 30000 > 2500/, 'Verstoß benannt')
@@ -105,4 +120,4 @@ try {
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('lighthouse-messen: 25 Zusicherungen ✓')
+console.log('lighthouse-messen: 31 Zusicherungen ✓')

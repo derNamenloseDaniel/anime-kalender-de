@@ -185,6 +185,26 @@ assert.equal(plane8b("abc", { zeile: 1 }, zweiAufZeile).urteil, "mehrdeutig", "z
 assert.equal(text0(plane8b("abc", { zeile: 1, nr: 2 }, zweiAufZeile)), "abc d\nx", "nr zählt innerhalb der Zeile")
 assert.equal(text0(plane8b("abc", { nr: 1 }, ohneNl)), "d", "eindeutiger Anker mit nr 1 bleibt grün")
 
+// 8c. Q9s: ein eindeutiger Anker auf verrutschter zeile gilt weiter, der Läufer meldet aber „zeile verrutscht: Liste sagt N, Anker steht auf M“.
+// Je Rolle zwei Glieder: zeile passt (zwei Dateien/Zeilen), zeile verrutscht (zwei Abstände), keine zeile; Mehrfachanker mit Zeile gelten als passend.
+const zweiZeilen = new Map([[normalisierePfad("y", "/w"), Buffer.from("abc\nxyz\nabc")]])
+const hinweiseVon = (suche, extra, texte) => plane8b(suche, extra, texte).hinweise
+assert.deepEqual(hinweiseVon("xyz", { zeile: 2 }, zweiZeilen), [], "zeile passt (eindeutig)")
+assert.deepEqual(hinweiseVon("abc", { zeile: 3 }, zweiZeilen), [], "zeile passt (mehrfach, Zeile wählt)")
+assert.deepEqual(hinweiseVon("xyz", {}, zweiZeilen), [], "keine zeile: kein Hinweis")
+assert.deepEqual(hinweiseVon("abc", { zeile: 1 }, ohneNl), [], "zeile passt (andere Datei)")
+assert.deepEqual(hinweiseVon("xyz", { zeile: 5 }, zweiZeilen), ["Hinweis y: zeile verrutscht: Liste sagt 5, Anker steht auf 2"], "zeile verrutscht nach hinten")
+assert.deepEqual(hinweiseVon("abc", { zeile: 99 }, ohneNl), ["Hinweis y: zeile verrutscht: Liste sagt 99, Anker steht auf 1"], "zeile verrutscht, andere Datei")
+assert.equal(text0(plane8b("xyz", { zeile: 5 }, zweiZeilen)), "abc\nd\nabc", "verrutschte zeile: Anker gilt weiter")
+const gleichGemacht = planeMutant({ aenderungen: [{ datei: "y", suche: "xyz", ersetze: "xyz", zeile: 5 }] }, zweiZeilen, "/w")
+assert.equal(gleichGemacht.urteil, "wirkungslos", "wirkungsloser Mutant bleibt wirkungslos")
+assert.deepEqual(gleichGemacht.hinweise, ["Hinweis y: zeile verrutscht: Liste sagt 5, Anker steht auf 2"], "Hinweis auch beim wirkungslosen Mutanten")
+const verrutschtLauf = lauf([{ name: "g-zeile-weg", datei: "a.mjs", suche: "export function g() {\n  return 1\n}", ersetze: "export function g() {\n  return 2\n}", zeile: 9 }, { name: "nur-B-zeile-passt", datei: "b.mjs", suche: "B = 1", ersetze: "B = 0", zeile: 1 }, { name: "nur-B-ohne-zeile", datei: "b.mjs", suche: "B = 1", ersetze: "B = 0" }])
+assert.equal(verrutschtLauf.aus.split("\n").filter((z) => z.startsWith("Hinweis ")).join("|"), "Hinweis a.mjs: zeile verrutscht: Liste sagt 9, Anker steht auf 5", verrutschtLauf.aus)
+assert.equal(urteilVon(verrutschtLauf.aus, "g-zeile-weg"), "rot", "Urteil unverändert")
+assert.match(verrutschtLauf.aus, /mutationslaeufer: 1 rot, 2 überlebt, 0 Anker nicht gefunden, 0 mehrdeutig, 0 wirkungslos, 3 gesamt/, verrutschtLauf.aus)
+unversehrt()
+
 // 9. Laufzeit: Sicherungskopie liegt während des Mutanten da; Grundlauf prüft auch die Tests je Mutant; Zeitlimit tötet den Test;
 // leere suche und --timeout 0 sind Aufruffehler.
 writeFileSync(join(ordner, "kopie-da.mjs"), `import { readFileSync } from "node:fs"\nif (readFileSync("a.mjs.mutlauf-orig", "utf8") !== ${JSON.stringify(A)}) process.exit(1)\n`)

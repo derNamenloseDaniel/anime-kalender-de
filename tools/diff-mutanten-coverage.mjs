@@ -209,15 +209,16 @@ export async function fahreMitCoverage(befehl, cwd, urls, timeoutSek) {
 
 /** Mutantenliste ohne die Mutanten auf nie ausgeführten Zeilen: { liste, ungetestet }; Mutanten ohne `tests` bleiben unberührt. */
 export async function ohneUngetestete(liste, cwd, abdeckung) {
-  const { fahren, ungetestet } = await coverageVorfilter(liste.filter((m) => m.tests), cwd, abdeckung)
+  const { fahren, ungetestet, gedecktVon } = await coverageVorfilter(liste.filter((m) => m.tests), cwd, abdeckung)
   const bleibt = new Set(fahren)
-  return { liste: liste.filter((m) => !m.tests || bleibt.has(m)), ungetestet }
+  return { liste: liste.filter((m) => !m.tests || bleibt.has(m)), ungetestet, gedecktVon }
 }
 
 const urlVon = (cwd, datei) => pathToFileURL(realpathSync(resolve(cwd, datei))).href
 
 /**
- * Teilt die fahrbaren Mutanten: { fahren, ungetestet (sortierte Einträge „Datei:Zeile“) }.
+ * Teilt die fahrbaren Mutanten: { fahren, ungetestet (sortierte Einträge „Datei:Zeile“), gedecktVon (Einträge „Datei:Zeile <- Test“) }.
+ * `gedecktVon` (Q9e): Zeilen, die der erste Test (Namenstest) nicht ausführt, ein späterer der Dateigruppe aber doch; der Eintrag nennt ihn.
  * `abdeckung(befehl, urls)` liefert Map url → Auswertung oder null; ein Mutant entfällt nur, wenn die Zeile in der Vereinigung seiner Tests
  * bekannt, aber nirgends ausgeführt ist.
  */
@@ -227,16 +228,21 @@ export async function coverageVorfilter(fahrbar, cwd, abdeckung = (befehl, urls)
   for (const m of fahrbar) for (const t of m.tests) if (!jeTest.has(t)) jeTest.set(t, await abdeckung(t, urls))
 
   const ungetestet = new Set()
+  const gedecktVon = new Set()
   const fahren = fahrbar.filter((m) => {
     const { datei, zeile } = m.aenderungen[0]
     const karten = m.tests.map((t) => jeTest.get(t))
     const proDatei = karten.map((k) => k?.get(urlVon(cwd, datei)))
     if (karten.includes(null) || proDatei.includes(null)) return true
     const z = proDatei.reduce(vereine)
-    if (!z || !z.bekannt.has(zeile) || z.ausgefuehrt.has(zeile)) return true
+    if (!z || !z.bekannt.has(zeile) || z.ausgefuehrt.has(zeile)) {
+      const deckt = z?.ausgefuehrt.has(zeile) ? m.tests.find((t) => jeTest.get(t).get(urlVon(cwd, datei))?.ausgefuehrt.has(zeile)) : null
+      if (deckt && deckt !== m.tests[0]) gedecktVon.add(`${datei}:${zeile} <- ${deckt}`)
+      return true
+    }
     ungetestet.add(`${datei}:${zeile}`)
     return false
   })
   const nachZeile = (a, b) => a.slice(0, a.lastIndexOf(':')).localeCompare(b.slice(0, b.lastIndexOf(':'))) || Number(a.split(':').pop()) - Number(b.split(':').pop())
-  return { fahren, ungetestet: [...ungetestet].sort(nachZeile) }
+  return { fahren, ungetestet: [...ungetestet].sort(nachZeile), gedecktVon: [...gedecktVon].sort() }
 }

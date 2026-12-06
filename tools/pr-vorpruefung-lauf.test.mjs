@@ -64,6 +64,7 @@ function lauf(name, liste, testText = 'export const x = 1\n', erlaubt = 0, opt =
   if (!opt.nurReadme) writeFileSync(join(arbeit, 'tools/zeit.test.mjs'), testText)
   if (opt.readme) writeFileSync(join(arbeit, 'README.md'), opt.readme)
   schreibeExtra(arbeit, opt.extra)
+  for (const pfad of opt.loesche ?? []) rmSync(join(arbeit, pfad))
   git(arbeit, 'add', '.')
   git(arbeit, 'commit', '-q', '-m', 'liste')
   const kopf = opt.nurReadme ? 'README.md geändert.' : 'tools/check-logic-liste.txt und tools/zeit.test.mjs neu (Prüfung der Liste).'
@@ -175,7 +176,14 @@ try {
   const altWz = { 'tools/alt-e.mjs': WERKZEUG, 'tools/alt-f.mjs': WERKZEUG, 'tools/werkzeug-ohne-test-bekannt.txt': '# alt\ntools/alt-e.mjs # Altbestand\ntools/alt-f.mjs # Altbestand\n' }
   const altGeaendert = lauf('wzalt', SORTIERT, undefined, 0, { basis: altWz, extra: { 'tools/alt-e.mjs': 'export const a = 2\n', 'tools/alt-f.mjs': 'export const a = 3\n' } })
   assert.equal(altGeaendert.status, 0, `geändertes Altwerkzeug ohne Test bleibt grün (nur neue zählen): ${altGeaendert.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // prtext/: angelegte Abgabe-Texte rot (Verdrahtung von prtextRot in main), Löschen eines vorhandenen grün
+  const BERICHT = { 'prtext/a/bericht.md': 'x\n' }
+  const prtextNeu = lauf('prtextneu', SORTIERT, undefined, 0, { extra: BERICHT, zusatz: ' prtext/a/bericht.md' })
+  assert.equal(prtextNeu.status, 1, `neue Datei unter prtext/ macht die Vorprüfung rot: ${prtextNeu.text}`)
+  assert.match(prtextNeu.text, /✖ Vorprüfung: Dateien unter prtext\/ gehören nicht in einen PR.*: prtext\/a\/bericht\.md/, 'Meldung nennt die Datei')
+  const prtextWeg = lauf('prtextweg', SORTIERT, undefined, 0, { basis: BERICHT, loesche: ['prtext/a/bericht.md'], zusatz: ' prtext/a/bericht.md' })
+  assert.equal(prtextWeg.status, 0, `Löschen unter prtext/ bleibt grün: ${prtextWeg.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

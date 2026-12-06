@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readFileSync as lies } from 'node:fs'
-import { istLokal, linkZiel, lokaleAusnahmen, neueGrenze, pfadAusStueck, pruefDateien, urteil, wissenPfade } from './wissen-pfade.mjs'
+import { basisFehler, istLokal, linkZiel, lokaleAusnahmen, neueGrenze, pfadAusStueck, pruefDateien, urteil, wissenPfade } from './wissen-pfade.mjs'
 
 const repo = new Set(['tools/a.mjs', 'tools/b.test.mjs', 'pipeline/lib/x.ts', 'pipeline/lib/y.ts', 'docs/wissen/karte.md'])
 const lokal = lokaleAusnahmen('# Kommentar\n**/.claude/worktrees/\n/docs/lokal-x\n')
@@ -130,11 +130,16 @@ assert.deepEqual(urteil(4, 3), { rot: true, senkbar: false })
 assert.deepEqual(urteil(2, 3), { rot: false, senkbar: true })
 assert.equal(neueGrenze(2, 3), 2)
 assert.equal(neueGrenze(4, 3), 3)
-console.log('  ✓ Ratsche: Urteil und Festschreiben')
+assert.equal(basisFehler(3, 2), 'tools/wissen-pfade-grenze.json: Grenze 3 ist höher als auf der Basis (2), sie darf nur sinken.')
+assert.equal(basisFehler(2, 2), null, 'gleiche Grenze wie die Basis: in Ordnung')
+assert.equal(basisFehler(1, 2), null, 'gesunkene Grenze: in Ordnung')
+assert.equal(basisFehler(5, null), null, 'ohne Basis (kein PR-Ereignis, neue Datei): kein Vergleich')
+console.log('  ✓ Ratsche: Urteil und Festschreiben, Vergleich mit der Basis')
 
 // Prozess: echtes git im Wegwerf-Repo (AK_ROOT); --bericht Exit 0, Gate gegen tools/wissen-pfade-grenze.json, --streng bei fehlend > 0.
 const werkzeug = join(dirname(fileURLToPath(import.meta.url)), 'wissen-pfade.mjs')
-const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel } })
+let ereignis = ''
+const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel, GITHUB_EVENT_NAME: ereignis } })
 const baue = (wurzel, dateien, exclude) => {
   for (const [name, inhalt] of Object.entries(dateien)) {
     mkdirSync(dirname(join(wurzel, name)), { recursive: true })
@@ -197,7 +202,48 @@ try {
   writeFileSync(grenzDatei, '{ "fehlend": "x" }\n')
   assert.notEqual(lauf(rot).status, 0, 'kaputte Grenze ist kein Grün')
   assert.ok(existsSync(grenzDatei))
-  console.log('  ✓ Prozess: Zählzeilen je Rolle, Datei:Zeile, Umfang, --bericht 0 / --streng 1 / --streng 0, Gate mit Ratsche')
+  // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
+  const pr = join(wegwerf, 'pr')
+  const g = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', pr, ...a], { timeout: 60000 }).status, 0, a.join(' '))
+  baue(pr, { 'docs/wissen/a.md': '`tools/weg.mjs`\n', 'tools/wissen-pfade-grenze.json': '{ "fehlend": 1 }\n' }, '')
+  g('commit', '-q', '-m', 'basis')
+  g('checkout', '-q', '-b', 'seite')
+  writeFileSync(join(pr, 'tools', 'wissen-pfade-grenze.json'), '{ "fehlend": 5 }\n')
+  g('commit', '-q', '-am', 'seite')
+  g('checkout', '-q', '-')
+  writeFileSync(join(pr, 'README.md'), 'x\n')
+  g('add', '-A')
+  g('commit', '-q', '-m', 'basis weiter')
+  g('merge', '-q', '--no-ff', '-m', 'merge', 'seite')
+  ereignis = 'pull_request'
+  const hoeher = lauf(pr)
+  assert.equal(hoeher.status, 1, `höhere Grenze als auf der Basis: rot (${hoeher.stdout}${hoeher.stderr})`)
+  assert.ok(hoeher.stderr.includes('Grenze 5 ist höher als auf der Basis (1)'), hoeher.stderr)
+  assert.equal(lauf(pr, '--festschreiben').status, 0, '--festschreiben vergleicht nicht mit der Basis')
+  const unlesbar = lauf(sauber)
+  assert.equal(unlesbar.status, 1, `ohne Merge-Commit im PR-Ereignis: kein Grün (sonst 0 fehlend, grün) (${unlesbar.stdout})`)
+  assert.ok(unlesbar.stderr.includes('Basis nicht lesbar'), unlesbar.stderr)
+  // Basis ohne Grenzdatei (der PR legt sie an): kein Vergleich, es gilt nur die Grenzdatei.
+  const neu = join(wegwerf, 'neu')
+  const gn = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', neu, ...a], { timeout: 60000 }).status, 0, a.join(' '))
+  baue(neu, { 'docs/wissen/a.md': '`tools/weg.mjs`\n' }, '')
+  gn('commit', '-q', '-m', 'basis')
+  gn('checkout', '-q', '-b', 'seite')
+  mkdirSync(join(neu, 'tools'), { recursive: true })
+  writeFileSync(join(neu, 'tools', 'wissen-pfade-grenze.json'), '{ "fehlend": 5 }\n')
+  gn('add', '-A')
+  gn('commit', '-q', '-m', 'seite')
+  gn('checkout', '-q', '-')
+  writeFileSync(join(neu, 'README.md'), 'x\n')
+  gn('add', '-A')
+  gn('commit', '-q', '-m', 'basis weiter')
+  gn('merge', '-q', '--no-ff', '-m', 'merge', 'seite')
+  const neueDatei = lauf(neu)
+  assert.equal(neueDatei.status, 0, `Basis ohne Grenzdatei: grün (${neueDatei.stderr})`)
+  ereignis = ''
+  const ohneEreignis = lauf(pr)
+  assert.equal(ohneEreignis.status, 0, `ohne PR-Ereignis gilt nur die Grenzdatei (${ohneEreignis.stderr})`)
+  console.log('  ✓ Prozess: Zählzeilen je Rolle, Datei:Zeile, Umfang, --bericht 0 / --streng 1 / --streng 0, Gate mit Ratsche, Basis im PR-Ereignis')
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })
 }

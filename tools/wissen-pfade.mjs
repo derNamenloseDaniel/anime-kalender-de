@@ -8,7 +8,8 @@
  *   node tools/wissen-pfade.mjs --streng         Exit 1 bei fehlend > 0
  *   node tools/wissen-pfade.mjs --festschreiben  Grenze auf den gesunkenen Stand setzen (erhöht nie)
  *
- * Die Grenze ist eine Ratsche: sie sinkt nur durch --festschreiben, nie von Hand nach oben. Ein neuer toter Verweis wird
+ * Die Grenze ist eine Ratsche: sie sinkt nur durch --festschreiben, nie von Hand nach oben; im PR-Ereignis ist eine höhere Grenze als
+ * auf der Basis (erster Elternteil des Merge-Commits) rot. Ein neuer toter Verweis wird
  * auf den heutigen Ort umgeschrieben oder in derselben Zeile vermerkt.
  *
  * Gemeldet wird je Datei `fehlend N` mit Datei:Zeile und Pfad. Nicht verschwiegen, sondern je in
@@ -27,6 +28,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ladeBasis } from './pr-basis.mjs'
 
 export const ANFAENGE = ['shared/', 'pipeline/', 'tools/', 'web/', 'worker/', 'data/', 'extension/', 'docs/', '.claude/']
 export const LOKAL_FEST = ['daniel-zum-abarbeiten/']
@@ -132,6 +134,24 @@ function leseGrenze(datei) {
   return wert
 }
 
+/** Grenze auf der Basis (PR-Ereignis: erster Elternteil des Merge-Commits, wie tools/shared-ungetestet.mjs); sonst null, ebenso ohne Datei dort. */
+export function basisGrenze(wurzel, env = process.env) {
+  if (env.GITHUB_EVENT_NAME !== 'pull_request') return null
+  const g = (...args) => {
+    const r = git(wurzel, args)
+    if (r.status !== 0) throw new Error(r.stderr || `git ${args[0]} Exit ${r.status}`)
+    return r.stdout
+  }
+  const sha = ladeBasis(g)
+  if (!g('ls-tree', '--name-only', sha, GRENZE_PFAD).trim()) return null
+  return JSON.parse(g('show', `${sha}:${GRENZE_PFAD}`)).fehlend
+}
+
+/** Fehlertext, wenn die Grenze höher steht als auf der Basis (die Ratsche darf nur sinken); sonst null. */
+export function basisFehler(grenze, basis) {
+  return Number.isInteger(basis) && grenze > basis ? `${GRENZE_PFAD}: Grenze ${grenze} ist höher als auf der Basis (${basis}), sie darf nur sinken.` : null
+}
+
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const streng = process.argv.includes('--streng')
@@ -170,6 +190,18 @@ function main() {
     if (neu < grenze) writeFileSync(grenzDatei, `${JSON.stringify({ _hinweis: HINWEIS, fehlend: neu }, null, 2)}\n`)
     console.log(`Grenze ${grenze} → ${neu}.`)
     return 0
+  }
+  let basis
+  try {
+    basis = basisGrenze(wurzel)
+  } catch (e) {
+    console.error(`wissen-pfade: Basis nicht lesbar (${String(e.message).split('\n')[0]}): kein Urteil möglich.`)
+    return 1
+  }
+  const gestiegen = basisFehler(grenze, basis)
+  if (gestiegen) {
+    console.error(gestiegen)
+    return 1
   }
   const u = urteil(summe.fehlend, grenze)
   if (u.rot) {

@@ -146,6 +146,37 @@ if (belegTitel(summeZweiTitel).length) fehler.push(`Staffelsumme bei zwei Titeln
 const summeOhneJw = summeIn('summe', false)
 if (belegTitel(summeOhneJw).length) fehler.push(`Staffelsumme ohne JustWatch: kein Beleg erwartet: ${summeOhneJw.slice(0, 300)}`)
 
+/*
+  7. Kanal-Nachmessung (06.12.2026, Railgun S): Ein Kanal-Ja mit zweiter Quelle zählt nicht als Kanal-Ja; die Meldung „kein Deutsch“ wurde ausgelassen und abgehakt.
+  Steht für den Titel eine offene Wiedervorlage `kanal: true` in `data/erneut-melden.yaml`, wird das Nein als `kanalMessung: nein` geschrieben; ohne sie bleibt es beim Auslassen.
+  Das läuft über den echten Aufruf in `fetch-pruefungen.ts` (`ladeKanalJa(loadDubChecks(), ROOT)`), nicht über die Teilfunktionen.
+*/
+function kanalNeinIn(mitWiedervorlage: boolean): string {
+  const wurzelTmp = mkdtempSync(join(tmpdir(), 'fetch-pruefungen-kanal-'))
+  try {
+    for (const ordner of ['data/curated', 'public/data', 'extension', 'daniel-zum-abarbeiten']) mkdirSync(join(wurzelTmp, ordner), { recursive: true })
+    const beleg = [
+      '- anilistId: 900001',
+      '  title: "Staffelreihe"',
+      '  platform: primevideo',
+      '  url: https://www.amazon.de/gp/video/detail/B0TESTSTAFF',
+      '  dub: true',
+      "  checkedAt: '2026-10-12'",
+      '  note: "Tonspuren: Deutsch — Amazon-Seite B0TESTSTAFF: alle 12 Folgen geprüft, Abos: crunchyrollde — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"',
+      '  zweiteQuelle: "Zitat über einen anderen Anbieter — https://example.org/"',
+    ]
+    writeFileSync(join(wurzelTmp, 'data/dub-confirmed.yaml'), beleg.join('\n') + '\n')
+    if (mitWiedervorlage) writeFileSync(join(wurzelTmp, 'data/erneut-melden.yaml'), "- { anilistId: 900001, platform: primevideo, seit: '2026-10-13', grund: 'Kanal-Nachmessung', kanal: true }\n")
+    return lauf('kanalnein', ['--trocken'], wurzelTmp).stdout
+  } finally {
+    rmSync(wurzelTmp, { recursive: true, force: true })
+  }
+}
+const kanalMit = kanalNeinIn(true)
+if (!kanalMit.includes('kanalMessung: nein')) fehler.push(`Kanal-Nachmessung: mit offener Wiedervorlage wird das Nein als kanalMessung: nein geschrieben: ${kanalMit.slice(0, 400)}`)
+const kanalOhne = kanalNeinIn(false)
+if (kanalOhne.includes('kanalMessung')) fehler.push(`Kanal-Nachmessung: ohne Wiedervorlage bleibt das Nein ausgelassen: ${kanalOhne.slice(0, 400)}`)
+
 const tmp = mkdtempSync(join(tmpdir(), 'fetch-pruefungen-laufzeit-'))
 try {
   for (const ordner of ['data/curated', 'public/data', 'extension', 'daniel-zum-abarbeiten']) mkdirSync(join(tmp, ordner), { recursive: true })

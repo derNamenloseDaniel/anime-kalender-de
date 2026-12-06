@@ -78,6 +78,10 @@ pruefe('Conan (235) mit Handgrund steht nicht in der Prüfliste', !vorher.has(23
 pruefe('Lücke ohne Handgrund (966) bleibt Wiedervorlage', vorher.get(966)?.folgenzahlFehlt === true, vorher.get(966))
 pruefe('Conans Handgrund nennt die Staffel-Meldung', JSON.parse(readFileSync(datei(LUECKEN), 'utf8')).find((l) => l.titleId === 235)?.handGrund?.includes('Staffel-Meldung'))
 
+const lueckenStand = JSON.parse(readFileSync(datei(LUECKEN), 'utf8'))
+const zweiterLauf = mitHandGrund(lueckenStand, belege().map((b) => ({ ...b })))
+pruefe('Folgelauf: handGrund wird aus dem Beleg neu abgeleitet, das Ergebnis bleibt gleich', JSON.stringify(zweiterLauf) === JSON.stringify(lueckenStand), zweiterLauf)
+
 console.log('Gleiche Meldung nach seit (a, b)')
 melde(
   zeilenVon(

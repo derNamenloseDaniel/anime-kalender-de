@@ -80,7 +80,7 @@ console.log('\nPanel (Auswahl der Zeile):')
   const t = { ankuendigung: ank('offen') }
   pruefe('ankuendigungOffen: nur bei Antwort „ohne“', ankuendigungOffen(t, 'ohne') !== undefined && ankuendigungOffen(t, 'laeuft') === undefined && ankuendigungOffen(t, undefined) === undefined)
   pruefe('ankuendigungOffen: hat der Verlag eine Synchro ohne Tag angekündigt, trägt der Kasten diese Zeile', ankuendigungOffen({ ...t, synchroAnkuendigung: { anbieter: 'KSM', zeitraum: '2027', zitat: 'x', quelle: 'https://x', stand: '2026-08-02' } as never }, 'ohne') === undefined)
-  pruefe('ankuendigungOffen: nur bei offener Fassung, nie bei westlich',ankuendigungOffen({ ankuendigung: ank('angekuendigt') }, 'ohne') === undefined && ankuendigungOffen({ ...t, westlich: true }, 'ohne') === undefined)
+  pruefe('ankuendigungOffen: nur bei offener Fassung, nie bei westlich', ankuendigungOffen({ ankuendigung: ank('angekuendigt') }, 'ohne') === undefined && ankuendigungOffen({ ...t, westlich: true }, 'ohne') === undefined)
 }
 
 /* ---------- (ii) News ---------- */

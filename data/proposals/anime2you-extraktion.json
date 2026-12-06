@@ -2686,6 +2686,11 @@
       "am": "2026-12-01",
       "vorschlaege": 1
     },
+    "1079400": {
+      "am": "2026-12-06",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1079432": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -2765,6 +2770,10 @@
     },
     "1079993": {
       "am": "2026-12-02",
+      "vorschlaege": 0
+    },
+    "1080003": {
+      "am": "2026-12-06",
       "vorschlaege": 0
     },
     "1080122": {
@@ -2954,6 +2963,10 @@
       "am": "2026-12-05",
       "vorschlaege": 0
     },
+    "1081167": {
+      "am": "2026-12-06",
+      "vorschlaege": 0
+    },
     "1081194": {
       "am": "2026-12-06",
       "vorschlaege": 0
@@ -2963,11 +2976,23 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1081286": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
     "1081292": {
       "am": "2026-12-06",
       "vorschlaege": 0
     },
     "1081321": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
+    "1081333": {
+      "am": "2026-12-06",
+      "vorschlaege": 0
+    },
+    "1081410": {
       "am": "2026-12-06",
       "vorschlaege": 1
     }
@@ -22717,6 +22742,48 @@
       "artikelId": "1079737",
       "artikel": "»Kagurabachi« verzichtet bewusst auf aktuelle Anime-Trends",
       "quelle": "https://www.anime2you.de/news/1079737/kagurabachi-verzichtet-auf-aktuelle-anime-trends/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "Wie verhext",
+      "zitat": "Während »Wie verhext« (Originaltitel: »Hexed«) am 4. Dezember 2026 seine Premiere in den japanischen Lichtspielhäusern feierte, läuft der Animationsfilm hierzulande bereits seit dem 26. November 2026 auf der großen Leinwand.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-26",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1081410",
+      "artikel": "»Jeanne, die Kamikaze-Diebin«-Schöpferin zeichnet neue Disney-Heldin",
+      "quelle": "https://www.anime2you.de/news/1081410/jeanne-die-kamikaze-diebin-schoepferin-zeichnet-disney-heldin/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "Demon Slayer: Infinity Castle",
+      "zitat": "Wie Crunchyroll nun bestätigte, soll der Kinohit demnächst auch hierzulande auf Blu-ray erscheinen.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Welcher Anbieter die Blu-ray in Deutschland veröffentlicht und wann, ist laut Artikel noch offen.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081286",
+      "artikel": "»Demon Slayer: Infinity Castle« erscheint in Deutschland auf Blu-ray",
+      "quelle": "https://www.anime2you.de/news/1081286/demon-slayer-infinity-castle-blu-ray-release-deutschland/",
       "veroeffentlicht": "2026-12-06",
       "gelesenAm": "2026-12-06"
     }

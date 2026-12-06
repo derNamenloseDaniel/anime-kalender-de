@@ -11,7 +11,7 @@ import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ladeGewerteteBefunde } from '../../pipeline/lib/netflix-404-gate.ts'
 
-export const WURZEL = resolve(fileURLToPath(new URL('../../', import.meta.url)))
+export const WURZEL = process.env.AK_ROOT ?? resolve(fileURLToPath(new URL('../../', import.meta.url)))
 
 function lies<T>(pfad: string, leer: T): T {
   const voll = resolve(WURZEL, pfad)

@@ -108,7 +108,7 @@ pruefe('Hauptserie: der Stichtag entscheidet, nicht die Uhr (Start 2027-06-25 is
 /* Nur der Starttermin liegt nach HEUTE (Status und Jahr sagen „künftig“ nicht): auch das ist noch nicht erschienen. */
 const teileStartet = teile.map((m) => (m.id === 1349 ? { ...m, jpStatus: undefined, jpYear: 2026, jpStart: '2026-12-20' } : m)) as FranchiseMember[]
 pruefe('Hauptserie: Starttermin nach dem Stichtag zählt als nochNichtErschienen', flags(reihenReiterVon(offen(483), teileStartet, 'Pokémon', titel, HEUTE)) === '1349:false/true', flags(reihenReiterVon(offen(483), teileStartet, 'Pokémon', titel, HEUTE)))
-const kuenftigSt ={ ...st2, jpStatus: 'NOT_YET_RELEASED', jpYear: 2027 } as Title
+const kuenftigSt = { ...st2, jpStatus: 'NOT_YET_RELEASED', jpYear: 2027 } as Title
 pruefe('Sammeltitel-Staffel: künftige trägt nochNichtErschienen, die andere nicht', reihenReiterVon(kuenftigSt, teile, 'Pokémon', [kuenftigSt, st1], HEUTE).map((r) => `${r.id}:${r.ohneSynchro}/${r.nochNichtErschienen}`).join() === '990101:false/false,990102:false/true')
 pruefe('Hauptserie zeigt nur Hauptserie, kein Film', reiter(483).every((r) => teile.find((m) => m.id === r.id)?.format === 'TV'), reiter(483))
 pruefe('ohne Reihe: keine Reiter', reihenReiterVon(offen(10852), [], 'Pokémon', titel, HEUTE).length === 0)

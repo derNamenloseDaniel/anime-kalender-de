@@ -15,14 +15,14 @@
  * (n-tes Vorkommen auf dieser Zeile, ab 1) nur, wenn suche dort mehrfach steht; nr ohne zeile und mehrere Fundstellen
  * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Eindeutige suche gilt auch auf anderer zeile, der Läufer meldet dann „Hinweis <datei>: zeile verrutscht: Liste sagt N, Anker steht auf M“ (Q9s, nur Hinweis). suche "@ENDE" hängt ersetze an.
  * Mehrere Änderungen einer Datei beziehen sich alle auf das Original (kein Verschieben der Anker).
- * Sicherung: atomare Kopie `<datei>.mutlauf-orig` je berührter Datei, Rückspiel nach jedem Mutanten, bei Signal und Ende;
- * SIGKILL ist nicht abfangbar: der nächste Start spielt eine liegengebliebene Sicherung zurück (Rest eines toten Laufs).
+ * Sicherung: atomare Kopie `<datei>.mutlauf-orig` plus Marke `.mutlauf-marke` (PID, Mutanten-Hash); Rückspiel bei Signal und Ende, nach SIGKILL beim nächsten Start nur, wenn kein Schreiber lebt und die Datei nachweislich der Mutant ist, sonst Exit 2.
  * Vor dem Testlauf druckt der Läufer je Mutant `@@ Datei:Zeile` mit `-`/`+`-Zeilen; ändert die Änderung den Text nicht
  * (suche == ersetze), gilt der Mutant als „wirkungslos“ (unbrauchbar, Exit 1) und die Tests laufen nicht.
  * Mutant ohne ausführbaren Testbefehl (fehlt, leer): „unbrauchbar“, wird nicht gefahren; Liste ganz ohne Test: Exit 1.
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn } from "node:child_process"
+import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
 import { join, resolve, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -262,7 +262,7 @@ async function lauf(opt, mutanten, originale) {
     for (const h of plan.hinweise ?? []) console.log(h)
     if (plan.texte && tests.length === 0) z = { ...z, texte: undefined, urteil: "unbrauchbar", detail: "kein Testbefehl" }
     if (z.texte) {
-      for (const [pfad, text] of plan.texte) writeFileSync(pfad, text)
+      for (const [pfad, text] of plan.texte) schreibeMutant(pfad, text)
       const start = Date.now()
       z = { ...z, ...(await probiereTests(tests, opt.cwd, opt.timeout)) }
       if (z.kontrolle && z.urteil === "GRÜN" && Date.now() - start < KONTROLLE_MIN_MS) {
@@ -298,7 +298,7 @@ export function spieleOriginaleZurueck(originale) {
     try {
       // Nur schreiben, wenn nötig: eine unveränderte, schreibgeschützte Datei darf den Rückweg nicht stoppen.
       if (!existsSync(pfad) || !readFileSync(pfad).equals(bytes)) writeFileSync(pfad, bytes)
-      if (existsSync(`${pfad}.mutlauf-orig`)) unlinkSync(`${pfad}.mutlauf-orig`)
+      for (const ende of [".mutlauf-orig", ".mutlauf-marke"]) if (existsSync(`${pfad}${ende}`)) unlinkSync(`${pfad}${ende}`)
     } catch (e) {
       fehler.push(`${pfad}: ${e.message}`)
     }
@@ -306,24 +306,83 @@ export function spieleOriginaleZurueck(originale) {
   return fehler
 }
 
-// Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, ist sie das Original (die Sicherung entsteht vor jeder
-// Mutation und atomar); die Datei kann mutiert oder abgeschnitten sein. Zurückspielen, Sicherung löschen, Rückgabe: Pfade.
-export function stelleRestWieder(pfade) {
+const sha = (bytes) => createHash("sha256").update(bytes).digest("hex")
+
+// Atomar schreiben: Kopie `<pfad>.mutlauf-tmp`, dann Umbenennen; ein Abbruch hinterlässt nie eine halbe Zieldatei.
+function schreibeAtomar(pfad, inhalt) {
+  writeFileSync(`${pfad}.mutlauf-tmp`, inhalt)
+  renameSync(`${pfad}.mutlauf-tmp`, pfad)
+}
+
+export function prozessLebt(pid) {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (e) {
+    return e.code === "EPERM"
+  }
+}
+
+// Vor jedem Mutanten: Marke `<datei>.mutlauf-marke` {pid, mutant: Hash des Mutantentexts}, dann Datei atomar schreiben.
+export function schreibeMutant(pfad, text) {
+  schreibeAtomar(`${pfad}.mutlauf-marke`, JSON.stringify({ pid: process.pid, mutant: sha(Buffer.from(text)) }))
+  schreibeAtomar(pfad, text)
+}
+
+// Sicherung atomar anlegen (Marke mit PID zuerst, dann `.mutlauf-orig`): nie eine halbe Sicherung.
+export function legeSicherungAn(pfad, bytes) {
+  schreibeAtomar(`${pfad}.mutlauf-marke`, JSON.stringify({ pid: process.pid, mutant: null }))
+  schreibeAtomar(`${pfad}.mutlauf-orig`, bytes)
+}
+
+// Entscheidung über eine liegengebliebene Sicherung (rein): "lebt" (Schreiber läuft noch), "ohne-marke", "gleich" (Datei ist das
+// Original), "mutant" (Datei ist nachweislich der zuletzt eingespielte Mutant), "fremd" (weder noch: neue Arbeit, nie überschreiben).
+export function beurteileRest({ marke, aktuell, original, lebt, eigenePid = process.pid }) {
+  if (!marke || typeof marke.pid !== "number") return "ohne-marke"
+  if (marke.pid !== eigenePid && lebt(marke.pid)) return "lebt"
+  if (aktuell.equals(original)) return "gleich"
+  if (marke.mutant && sha(aktuell) === marke.mutant) return "mutant"
+  return "fremd"
+}
+
+const RESTGRUND = {
+  lebt: "ein anderer Läufer (PID in der Marke) arbeitet noch an der Datei",
+  "ohne-marke": "keine lesbare Marke `.mutlauf-marke` (Sicherung stammt nicht von diesem Läufer)",
+  fremd: "die Datei ist weder das Original noch der zuletzt eingespielte Mutant (veraltete Sicherung, neue Arbeit?)",
+}
+
+// Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, entscheidet `beurteileRest`. Zurückgespielt wird nur bei
+// „gleich“ und „mutant“; sonst Fehler mit Grund, nichts wird überschrieben (Exit 2). Rückgabe: bereinigte Pfade.
+export function stelleRestWieder(pfade, lebt = prozessLebt) {
   const wieder = []
   for (const pfad of pfade) {
     const sicherung = `${pfad}.mutlauf-orig`
     if (!existsSync(sicherung)) continue
-    writeFileSync(pfad, readFileSync(sicherung))
-    unlinkSync(sicherung)
+    let marke = null
+    try {
+      marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
+    } catch {
+      // keine oder kaputte Marke: „ohne-marke“
+    }
+    let original
+    let art
+    try {
+      original = readFileSync(sicherung)
+      art = beurteileRest({ marke, aktuell: readFileSync(pfad), original, lebt })
+    } catch (e) {
+      throw new Error(`Rest eines abgebrochenen Laufs: Lesen von ${pfad} fehlgeschlagen: ${e.message}`)
+    }
+    if (RESTGRUND[art]) throw new Error(`Rest eines abgebrochenen Laufs: ${sicherung} bleibt liegen, ${RESTGRUND[art]} (Inhalt der Sicherung ist das Original, von Hand prüfen)`)
+    try {
+      if (art === "mutant") writeFileSync(pfad, original)
+      unlinkSync(sicherung)
+      if (existsSync(`${pfad}.mutlauf-marke`)) unlinkSync(`${pfad}.mutlauf-marke`)
+    } catch (e) {
+      throw new Error(`Rest eines abgebrochenen Laufs: Zurückspielen von ${pfad} fehlgeschlagen: ${e.message}`)
+    }
     wieder.push(pfad)
   }
   return wieder
-}
-
-// Sicherung atomar anlegen: nie eine halbe `.mutlauf-orig`, die der nächste Start fälschlich zurückspielen würde.
-export function legeSicherungAn(pfad, bytes) {
-  writeFileSync(`${pfad}.mutlauf-tmp`, bytes)
-  renameSync(`${pfad}.mutlauf-tmp`, `${pfad}.mutlauf-orig`)
 }
 
 // Kontrolle ohne eigenes tests und ohne --test fährt die tests aller echten Mutanten (wie der Grundlauf).
@@ -345,11 +404,13 @@ export async function main(argv) {
     return 1
   }
   const originale = new Map()
-  const beruehrt = [...new Set(mutanten.flatMap((m) => m.aenderungen.map((a) => normalisierePfad(a.datei, opt.cwd))))]
-  for (const pfad of stelleRestWieder(beruehrt.filter((p) => existsSync(p)))) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${pfad} aus der Sicherung zurückgespielt`)
-  for (const pfad of beruehrt) {
-    if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
-    originale.set(pfad, readFileSync(pfad))
+  for (const m of mutanten) {
+    for (const a of m.aenderungen) {
+      const pfad = normalisierePfad(a.datei, opt.cwd)
+      if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
+      for (const rest of stelleRestWieder([pfad])) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${rest} aus der Sicherung bereinigt`)
+      originale.set(pfad, readFileSync(pfad))
+    }
   }
   if (opt.log) mkdirSync(opt.log, { recursive: true })
   for (const [pfad, bytes] of originale) legeSicherungAn(pfad, bytes)

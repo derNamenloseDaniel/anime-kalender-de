@@ -4,9 +4,10 @@ import assert from "node:assert/strict"
 import { spawn, spawnSync } from "node:child_process"
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
+import { createHash } from "node:crypto"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, normalisiereListe, beiSignal, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, normalisiereListe, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -41,6 +42,7 @@ function unversehrt() {
   for (const [n, t] of Object.entries(dateien)) {
     assert.equal(readFileSync(join(ordner, n), "utf8"), t, `${n} nicht zurückgesetzt`)
     assert.ok(!existsSync(join(ordner, `${n}.mutlauf-orig`)), `${n}: Sicherungskopie übrig`)
+    assert.ok(!existsSync(join(ordner, `${n}.mutlauf-marke`)), `${n}: Marke übrig`)
   }
 }
 
@@ -119,22 +121,80 @@ const md = readFileSync(join(logOrdner, "tabelle.md"), "utf8")
 assert.match(md, /\| 2 \| beide \| a\.mjs, b\.mjs \| rot \(Exit 1\) \| .*test\.mjs/)
 unversehrt()
 
-// 4. Rest eines toten Laufs (SIGKILL): die Sicherung ist das Original. Der nächste Start spielt sie zurück (Datei mutiert),
-// meldet es und läuft normal weiter; ist die Datei unversehrt (Abbruch vor dem ersten Mutanten), bleibt sie, wie sie ist.
-writeFileSync(join(ordner, "b.mjs.mutlauf-orig"), B)
-writeFileSync(join(ordner, "b.mjs"), "export const B = 0 // Rest eines toten Laufs\n")
+// 4. Rest eines toten Laufs (SIGKILL): Sicherung = Original, Marke = {PID, Hash des Mutanten}. Der nächste Start spielt nur zurück, wenn
+// die Datei nachweislich der Mutant (oder das Original) ist; sonst verweigert er mit Exit 2 und überschreibt nichts.
+const toteP = spawnSync(process.execPath, ["-e", "0"], { timeout: 20_000 })
+const totePid = toteP.pid // beendet, PID lebt nicht mehr
+const sha = (t) => createHash("sha256").update(Buffer.from(t)).digest("hex")
+const rest4 = (name, original, aktuell, marke) => {
+  writeFileSync(join(ordner, `${name}.mutlauf-orig`), original)
+  writeFileSync(join(ordner, name), aktuell)
+  if (marke) writeFileSync(join(ordner, `${name}.mutlauf-marke`), JSON.stringify(marke))
+}
+const raeume = () => {
+  for (const [n, t] of Object.entries(dateien)) {
+    writeFileSync(join(ordner, n), t)
+    for (const ende of [".mutlauf-orig", ".mutlauf-marke"]) rmSync(join(ordner, n + ende), { force: true })
+  }
+}
+const BMUT = "export const B = 0 // Rest eines toten Laufs\n"
+// Mutant: Datei = Mutant laut Marke (b.mjs und a.mjs je ein Fall).
+rest4("b.mjs", B, BMUT, { pid: totePid, mutant: sha(BMUT) })
 const r4 = lauf([mut[10]])
 assert.equal(r4.exit, 1, r4.aus)
-assert.match(r4.aus, /Rest eines abgebrochenen Laufs, .*b\.mjs aus der Sicherung zurückgespielt/)
+assert.match(r4.aus, /Rest eines abgebrochenen Laufs, .*b\.mjs aus der Sicherung bereinigt/)
 assert.equal(urteilVon(r4.aus, "nur-B"), "GRÜN", "nach dem Zurückspielen läuft der Mutant gegen das Original")
 unversehrt()
-writeFileSync(join(ordner, "a.mjs.mutlauf-orig"), A)
+const AMUT = A.replace("A = 1", "A = 0")
+rest4("a.mjs", A, AMUT, { pid: totePid, mutant: sha(AMUT) })
+const r4a = lauf([mut[1]])
+assert.equal(r4a.exit, 0, r4a.aus)
+assert.match(r4a.aus, /a\.mjs aus der Sicherung bereinigt/)
+unversehrt()
+// Datei unversehrt (Abbruch vor dem ersten Mutanten): bleibt, wie sie ist; zweiter Fall mit anderer Datei.
+rest4("a.mjs", A, A, { pid: totePid, mutant: null })
 const r4b = lauf([mut[1]])
 assert.equal(r4b.exit, 0, r4b.aus)
-assert.match(r4b.aus, /a\.mjs aus der Sicherung zurückgespielt/)
+assert.match(r4b.aus, /a\.mjs aus der Sicherung bereinigt/)
+unversehrt()
+rest4("b.mjs", B, B, { pid: totePid, mutant: sha(BMUT) })
+assert.equal(lauf([mut[10]]).exit, 1)
 unversehrt()
 const r4c = lauf([mut[1]])
 assert.doesNotMatch(r4c.aus, /Rest eines abgebrochenen Laufs/, "normaler Lauf ohne Rest meldet nichts")
+unversehrt()
+
+// 4v. Veraltete Sicherung (nach git checkout/Handarbeit): Datei ist weder Original noch Mutant → Exit 2, nichts überschrieben, Sicherung bleibt.
+for (const [name, original, neu] of [["a.mjs", A, `${A}// neue Handarbeit\n`], ["b.mjs", B, "export const B = 7 // neue Handarbeit\n"]]) {
+  rest4(name, original, neu, { pid: totePid, mutant: sha("ganz anderer Mutant") })
+  const veraltet = lauf([name === "a.mjs" ? mut[1] : mut[10]])
+  assert.equal(veraltet.exit, 2, veraltet.aus)
+  assert.match(veraltet.aus, /weder das Original noch der zuletzt eingespielte Mutant/, veraltet.aus)
+  assert.equal(readFileSync(join(ordner, name), "utf8"), neu, `${name}: neue Arbeit wurde überschrieben`)
+  assert.equal(readFileSync(join(ordner, `${name}.mutlauf-orig`), "utf8"), original, `${name}: Sicherung muss bleiben`)
+  raeume()
+}
+// 4o. Sicherung ohne Marke (fremder Ursprung): verweigert, zwei Fälle.
+for (const [name, original, neu] of [["a.mjs", A, AMUT], ["b.mjs", B, BMUT]]) {
+  rest4(name, original, neu, null)
+  const ohne = lauf([name === "a.mjs" ? mut[1] : mut[10]])
+  assert.equal(ohne.exit, 2, ohne.aus)
+  assert.match(ohne.aus, /keine lesbare Marke/, ohne.aus)
+  assert.equal(readFileSync(join(ordner, name), "utf8"), neu)
+  raeume()
+}
+// 4l. Der Schreiber lebt noch (PID der Marke läuft): verweigert, auch wenn die Datei der Mutant ist, und auch wenn sie das Original ist.
+const lebender = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60000)"], { stdio: "ignore", timeout: 120_000 })
+for (const [name, original, aktuell] of [["a.mjs", A, AMUT], ["b.mjs", B, B]]) {
+  rest4(name, original, aktuell, { pid: lebender.pid, mutant: sha(aktuell) })
+  const lebt = lauf([name === "a.mjs" ? mut[1] : mut[10]])
+  assert.equal(lebt.exit, 2, lebt.aus)
+  assert.match(lebt.aus, /arbeitet noch an der Datei/, lebt.aus)
+  assert.equal(readFileSync(join(ordner, name), "utf8"), aktuell)
+  assert.ok(existsSync(join(ordner, `${name}.mutlauf-orig`)), `${name}: Sicherung des lebenden Schreibers muss bleiben`)
+  raeume()
+}
+lebender.kill("SIGKILL")
 unversehrt()
 
 // 5. Grundlauf rot: Exit 2; fehlender Testbefehl: Liste unbrauchbar, Exit 1 (Lehre 132); nichts verändert.
@@ -254,17 +314,52 @@ for (const fn of angemeldet.values()) {
   assert.deepEqual(spur, ["baum1", "baum2", "zurueck", "exit130"])
 }
 
-// 9c. stelleRestWieder einzeln: Rückgabe nennt nur Dateien mit Sicherung, Sicherung ist danach gelöscht, Datei bytegleich zum Original.
+// 9c. Entscheidung und stelleRestWieder einzeln. beurteileRest (rein): je Art zwei Fälle, mit festen Werten.
+const bu = (marke, aktuell, original, lebt = () => false) => beurteileRest({ marke, aktuell: Buffer.from(aktuell), original: Buffer.from(original), lebt, eigenePid: 1 })
+const hm = (t) => createHash("sha256").update(t).digest("hex")
+assert.equal(bu(null, "x", "x"), "ohne-marke")
+assert.equal(bu({ pid: "7" }, "x", "x"), "ohne-marke", "PID muss eine Zahl sein")
+assert.equal(bu({ pid: 7, mutant: hm("m") }, "m", "o", () => true), "lebt", "lebender Schreiber geht vor dem Mutantenabgleich")
+assert.equal(bu({ pid: 7, mutant: null }, "o", "o", () => true), "lebt", "auch bei unveränderter Datei")
+assert.equal(bu({ pid: 1, mutant: hm("m") }, "m", "o", () => true), "mutant", "eigene PID zählt nie als lebender Fremder")
+assert.equal(bu({ pid: 7, mutant: null }, "o", "o"), "gleich")
+assert.equal(bu({ pid: 7, mutant: hm("m") }, "o", "o"), "gleich", "Datei = Original gewinnt vor der Mutantenmarke")
+assert.equal(bu({ pid: 7, mutant: hm("m") }, "m", "o"), "mutant")
+assert.equal(bu({ pid: 7, mutant: hm("n") }, "n", "o"), "mutant", "zweiter Mutantentext")
+assert.equal(bu({ pid: 7, mutant: hm("m") }, "neu", "o"), "fremd")
+assert.equal(bu({ pid: 7, mutant: null }, "neu", "o"), "fremd", "ohne Mutantenhash ist jede abweichende Datei fremd")
 const rest = join(ordner, "rest.txt")
 const ohneRest = join(ordner, "ohne-rest.txt")
+const marke9 = (mutant, pid = 7) => writeFileSync(`${rest}.mutlauf-marke`, JSON.stringify({ pid, mutant }))
 writeFileSync(rest, "mutiert")
 writeFileSync(`${rest}.mutlauf-orig`, "Original")
+marke9(hm("mutiert"))
 writeFileSync(ohneRest, "bleibt")
-assert.deepEqual(stelleRestWieder([ohneRest, rest]), [rest])
+assert.deepEqual(stelleRestWieder([ohneRest, rest], () => false), [rest])
 assert.equal(readFileSync(rest, "utf8"), "Original")
 assert.equal(readFileSync(ohneRest, "utf8"), "bleibt")
 assert.ok(!existsSync(`${rest}.mutlauf-orig`), "Sicherung nach dem Zurückspielen gelöscht")
-assert.deepEqual(stelleRestWieder([ohneRest, rest]), [], "zweiter Aufruf findet nichts mehr")
+assert.ok(!existsSync(`${rest}.mutlauf-marke`), "Marke nach dem Zurückspielen gelöscht")
+assert.deepEqual(stelleRestWieder([ohneRest, rest], () => false), [], "zweiter Aufruf findet nichts mehr")
+// Verweigerung wirft und lässt Datei und Sicherung liegen: lebender Schreiber, fremde Datei.
+for (const [lebt, aktuell, muster] of [[() => true, "mutiert", /arbeitet noch/], [() => false, "Handarbeit", /weder das Original/]]) {
+  writeFileSync(rest, aktuell)
+  writeFileSync(`${rest}.mutlauf-orig`, "Original")
+  marke9(hm("mutiert"))
+  assert.throws(() => stelleRestWieder([rest], lebt), muster)
+  assert.equal(readFileSync(rest, "utf8"), aktuell)
+  assert.ok(existsSync(`${rest}.mutlauf-orig`))
+  rmSync(`${rest}.mutlauf-orig`)
+  rmSync(`${rest}.mutlauf-marke`)
+}
+// Lese-/Schreibfehler beim Zurückspielen: Meldung mit Pfad statt rohem Fehler (Zieldatei ist ein Ordner).
+mkdirSync(`${rest}.dir`)
+writeFileSync(`${rest}.dir.mutlauf-orig`, "Original")
+writeFileSync(`${rest}.dir.mutlauf-marke`, JSON.stringify({ pid: 7, mutant: null }))
+assert.throws(() => stelleRestWieder([`${rest}.dir`], () => false), /Lesen von .*rest\.txt\.dir fehlgeschlagen/)
+rmSync(`${rest}.dir`, { recursive: true })
+rmSync(`${rest}.dir.mutlauf-orig`)
+rmSync(`${rest}.dir.mutlauf-marke`)
 rmSync(rest)
 rmSync(ohneRest)
 
@@ -325,13 +420,13 @@ if (process.platform !== "win32") {
   await killeUndRaeume([mut[9]])
   const nach1 = lauf([mut[1]], [], [`${knoten} test.mjs`])
   assert.equal(nach1.exit, 0, nach1.aus)
-  assert.match(nach1.aus, /a\.mjs aus der Sicherung zurückgespielt/, nach1.aus)
+  assert.match(nach1.aus, /a\.mjs aus der Sicherung bereinigt/, nach1.aus)
   unversehrt()
   // Zeitpunkt 2: ein erster Mutant (b.mjs) lief schon durch, der zweite (a.mjs) hängt.
   await killeUndRaeume([mut[10], mut[9]])
   const nach2 = lauf([mut[1], mut[10]], [], [`${knoten} test.mjs`])
   assert.equal(nach2.exit, 1, nach2.aus)
-  assert.match(nach2.aus, /b\.mjs aus der Sicherung zurückgespielt/, nach2.aus)
+  assert.match(nach2.aus, /b\.mjs aus der Sicherung bereinigt/, nach2.aus)
   unversehrt()
   // Kontrolle: Lauf ohne Abbruch lässt nichts zurück und meldet keinen Rest.
   const normal = lauf([mut[1], mut[3]], [], [`${knoten} test.mjs`])
@@ -342,8 +437,37 @@ if (process.platform !== "win32") {
   writeFileSync(join(ordner, "a.mjs.mutlauf-tmp"), "halb")
   const tmp = lauf([mut[1]])
   assert.equal(tmp.exit, 0, tmp.aus)
-  assert.doesNotMatch(tmp.aus, /zurückgespielt/)
+  assert.doesNotMatch(tmp.aus, /bereinigt/)
   assert.ok(!existsSync(join(ordner, "a.mjs.mutlauf-tmp")), "alter Rest wurde überschrieben und umbenannt")
+  unversehrt()
+  // Zwei Schreiber auf derselben Datei: der zweite Läufer verweigert (Exit 2), der erste behält Mutant und Sicherung und räumt selbst auf.
+  rmSync(pidDatei, { force: true })
+  writeFileSync(join(ordner, "m-kill.json"), JSON.stringify([mut[9]]))
+  const erster = spawn(process.execPath, [laeufer, join(ordner, "m-kill.json"), "--cwd", ordner, "--timeout", "60", "--test", `${knoten} hang.mjs`], { stdio: "ignore", timeout: 120_000 })
+  const ersterEnde = new Promise((fertig) => erster.on("close", (code, signal) => fertig({ code, signal })))
+  for (let i = 0; i < 100 && !existsSync(pidDatei); i++) await warte(100)
+  assert.ok(existsSync(pidDatei), "erster Läufer: Mutant wurde nicht gestartet")
+  const mutiertA = readFileSync(join(ordner, "a.mjs"), "utf8")
+  const zweiter = lauf([mut[1]])
+  assert.equal(zweiter.exit, 2, zweiter.aus)
+  assert.match(zweiter.aus, /arbeitet noch an der Datei/, zweiter.aus)
+  assert.equal(readFileSync(join(ordner, "a.mjs"), "utf8"), mutiertA, "der zweite Läufer hat den Mutanten des ersten überschrieben")
+  assert.equal(readFileSync(join(ordner, "a.mjs.mutlauf-orig"), "utf8"), A, "Sicherung des ersten Läufers gelöscht")
+  erster.kill("SIGTERM")
+  assert.deepEqual(await ersterEnde, { code: 130, signal: null })
+  unversehrt()
+  // Zweiter Zeitpunkt: der erste Läufer steckt noch im Grundlauf (Sicherung und Anfangsmarke da, noch kein Mutant geschrieben).
+  rmSync(join(ordner, "grund.pid"), { force: true })
+  writeFileSync(join(ordner, "hang-grund.mjs"), 'import { writeFileSync } from "node:fs"\nwriteFileSync("grund.pid", String(process.pid))\nsetInterval(() => {}, 1000)\n')
+  const grundErster = spawn(process.execPath, [laeufer, join(ordner, "m-kill.json"), "--cwd", ordner, "--timeout", "60", "--test", `${knoten} hang-grund.mjs`], { stdio: "ignore", timeout: 120_000 })
+  const grundEnde = new Promise((fertig) => grundErster.on("close", (code, signal) => fertig({ code, signal })))
+  for (let i = 0; i < 100 && !existsSync(join(ordner, "grund.pid")); i++) await warte(100)
+  assert.ok(existsSync(join(ordner, "grund.pid")), "erster Läufer: Grundlauf wurde nicht gestartet")
+  const grundZweiter = lauf([mut[1]])
+  assert.equal(grundZweiter.exit, 2, grundZweiter.aus)
+  assert.match(grundZweiter.aus, /arbeitet noch an der Datei/, grundZweiter.aus)
+  grundErster.kill("SIGTERM")
+  assert.deepEqual(await grundEnde, { code: 130, signal: null })
   unversehrt()
 }
 

@@ -355,7 +355,7 @@ try {
   writeFileSync(dateiAllein, '## In Arbeit (Stand 08.11.2026 12:00)\n- Hand ohne Kennzeichen, Datei f2-genannt.md\n')
   const pj = spawnSync(process.execPath, [skript], { encoding: 'utf8', timeout: 20000, windowsHide: true, env: { ...process.env, LEER: leerAntwort, LAUF_ENV: JSON.stringify({ STAND_PRS_DATEI: dateiAllein, STAND_PRS_ZUSTAND: join(ordner, 'allein', 'z2.json') }) } })
   assert.equal(pj.status, 0, pj.stderr)
-  assert.equal(JSON.parse(pj.stdout).warnung, 'Jetzt-Datei ohne Zeile in stand.md: f1-offen.md — eintragen oder erledigt- voranstellen', 'Lauf meldet die Jetzt-Datei ohne Zeile')
+  assert.equal(JSON.parse(pj.stdout).warnung, 'Jetzt-Datei ohne Zeile in stand.md: f1-offen.md — eintragen oder, falls erledigt, nach archiv/jetzt/JJJJ-MM/ verschieben', 'Lauf meldet die Jetzt-Datei ohne Zeile')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

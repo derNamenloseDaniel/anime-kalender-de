@@ -8,6 +8,6 @@ trailer:
     beleg: "Daniel 26.11.2026 (Fehlermeldung): offizieller Kanal KSM Anime, Upload 13.08.2026, Inhalt deutsch vertont, geprüft."
   - id: 220622
     video: 13wjnh_3gx8
-    titel: "STEEL BALL RUN JoJo's Bizarre Adventure 4th STAGE | Official Teaser | Netflix Anime"
+    titel: "STEEL BALL RUN JoJo's Bizarre Adventure | 4th STAGE | Official Teaser | Netflix Anime"
     sprache: ja
-    beleg: "Auftrag 06.12.2026 (Dirigent, ak 26491): Kanal Netflix Anime, Titel wie angegeben; Sprache ja nach Angabe des Auftrags. Aus der Cloud nicht abgerufen, Kanal und Fassung ungeprüft in dieser Sitzung."
+    beleg: "Dirigent 06.12.2026 (ak 26491), lokal per YouTube-oEmbed geprüft: Video 13wjnh_3gx8, Kanal Netflix Anime, Titel „STEEL BALL RUN JoJo's Bizarre Adventure | 4th STAGE | Official Teaser | Netflix Anime“. Die Tonsprache des Teasers ist NICHT belegt. Das Schema kennt kein „unbekannt“: ohne `sprache` gälte der Trailer als deutsch (web/src/components/detail/kino.tsx, `deutsch = Boolean(trailer) && !fremd`), also steht `ja` (Original eines japanischen Werks, nur nicht-deutsch gesichert), bis jemand die Tonspur hört."

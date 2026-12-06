@@ -86,7 +86,7 @@ function ersatzCache(ort, basisSha) {
  */
 function entferneBaum(baum) {
   rmSync(baum, { recursive: true, force: true })
-  raeumeVerwaisteBaeume(git, ABLAGE)
+  raeumeVerwaisteBaeume(git, ABLAGE, Date.now())
 }
 
 /**
@@ -164,7 +164,7 @@ for (const zeile of [...warnung, ...einstellungsZeilen(KATALOG_CACHE, process.en
 logge(`Vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} gestartet, warte auf die Sperre`)
 await wartAufSperre('bau-vergleich', FRIST_MS, undefined, `bau-vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} in ${WURZEL}`)
 Object.assign(process.env, await wartAufSchwerenLauf(`bau-vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} in ${WURZEL}`))
-raeumeVerwaisteBaeume(git, ABLAGE)
+raeumeVerwaisteBaeume(git, ABLAGE, Date.now())
 raeumeAlteAblagen(ABLAGE, Date.now(), new Set([ablageName(basis, basis, KATALOG_CACHE, process.env), ablageName(kandidat, basis, KATALOG_CACHE, process.env)]))
 logge('Bau A (Basis) beginnt')
 const a = baue(basis, basis)

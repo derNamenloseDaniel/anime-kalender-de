@@ -86,7 +86,6 @@ tools/omu-blockname-bilanz.ts # Altbestand 12.11.2026, Test fehlt
 tools/panel-messen-browser.mjs # Altbestand 12.11.2026, Test fehlt
 tools/panel-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/panel-stichprobe.mjs # Altbestand 12.11.2026, Test fehlt
-tools/panel-vergleich.mjs # Altbestand 12.11.2026, Test fehlt
 tools/panel-zurueck.mjs # Altbestand 12.11.2026, Test fehlt
 tools/patchnotes-ausfall-bild.mjs # Altbestand 12.11.2026, Test fehlt
 tools/patchnotes-stempel-alter.d.mts # Altbestand 12.11.2026, Test fehlt

@@ -3,7 +3,7 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge, unionPfade, unionStand } from './nacht-merger-anker.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)
@@ -22,6 +22,7 @@ const KOPF = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
 const NEU = 'f00dfeedf00dfeedf00dfeedf00dfeedf00dfeed'
 const BASIS = 'b'.repeat(40)
 const TESTMERGE = 'c'.repeat(40)
+const VORFAHR = 'a'.repeat(40)
 const liste = (datei, suche) => JSON.stringify([{ name: 'm', datei, suche, ersetze: 'X' }])
 const LISTEN = { 'tools/mutationen/x.json': liste('a.ts', 'zwei'), 'tools/mutationen/y.json': liste('a.ts', 'verschwunden'), 'tools/mutationen/z.json': liste('b.ts', 'drei') }
 const DATEIEN = { 'a.ts': 'eins zwei\n', 'b.ts': 'drei vier\n' }
@@ -46,7 +47,13 @@ function ghAttrappe(o = {}) {
     }
     const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
     if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
-    if (s === `api repos/o/r/compare/${K}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [] })
+    if (s === `api repos/o/r/compare/${K}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [], ...(o.ohneVorfahr ? {} : { merge_base_commit: { sha: VORFAHR } }) })
+    const vorfahr = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${VORFAHR} `).exec(s)
+    if (vorfahr) {
+      const t = (o.dateienVorfahr ?? {})[vorfahr[1]]
+      if (t === undefined) throw new Error(`HTTP 404: Not Found (${vorfahr[1]})`)
+      return t
+    }
     const vomKopf = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${K} `).exec(s)
     if (vomKopf) {
       const t = (o.dateienKopf ?? {})[vomKopf[1]]
@@ -110,6 +117,60 @@ const TOT_ZWEI = { 'a.ts': 'eins drei\n' } // Kopf des PR: a.ts ohne „zwei“ 
   const { gh } = ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'docs/eins.md' }, { filename: 'docs/zwei.md' }], dateienKopf: TOT_ZWEI })
   const r = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['a.ts', 'docs/eins.md', 'docs/zwei.md'] })
   pruefe('Gemeinsame Dateien ohne Bezug zu Listen (docs/eins.md, docs/zwei.md): kein „unklar“, die zwei toten Anker kommen', r.unklar === null && r.fehler.length === 2, JSON.stringify(r))
+}
+// --- gemeinsame Dateien mit merge=union: der Merge-Stand ist ableitbar (Q9ad) ----------------------------------------------
+const ATTR = 'tools/u1.txt merge=union\ntools/u2.txt merge=union\ntools/n1.txt merge=text\n'
+const ziel = (datei, suche) => ({ name: `${datei}:${suche}`, datei, suche, ersetze: 'X' })
+const UNION_LISTEN = { 'tools/mutationen/u.json': JSON.stringify([ziel('tools/u1.txt', 'alpha'), ziel('tools/u1.txt', 'beta'), ziel('tools/u1.txt', 'gamma'), ziel('tools/u2.txt', 'delta')]) }
+const NICHT_UNION_LISTEN = { 'tools/mutationen/n.json': JSON.stringify([ziel('tools/n1.txt', 'eins'), ziel('tools/n2.txt', 'zwei')]) }
+const UNION_VORFAHR = { 'tools/u1.txt': 'alpha\n', 'tools/u2.txt': 'delta\n' }
+const UNION_BASIS = { '.gitattributes': ATTR, 'tools/u1.txt': 'alpha\nbeta\n', 'tools/u2.txt': 'delta\nbasis2\n' }
+const UNION_VERGLEICH = [{ filename: 'tools/u1.txt' }, { filename: 'tools/u2.txt' }]
+const unionPr = { ...pr, pfade: ['tools/u1.txt', 'tools/u2.txt'] }
+const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, listen: UNION_LISTEN, vergleich: UNION_VERGLEICH, dateien: UNION_BASIS, dateienVorfahr: UNION_VORFAHR, dateienKopf: kopf, ...extra }).gh, 'o/r', unionPr)
+{
+  // Basis hängt beta an u1 und basis2 an u2, der PR gamma an u1 und omega an u2: alle Anker (alpha, beta, gamma, delta) leben im Merge-Stand
+  const r = unionLauf({ 'tools/u1.txt': 'alpha\ngamma\n', 'tools/u2.txt': 'delta\nomega\n' })
+  pruefe('Union-Dateien u1 und u2 in Basis und PR geändert: abgeleitet (nicht unklar), alle vier Anker leben (beta kommt von der Basis, gamma vom PR)', r.unklar === null && r.fehler.length === 0, JSON.stringify(r))
+}
+{
+  // der PR entfernt alpha aus u1 und delta aus u2: im Merge-Stand fehlen sie, die Anker darauf sind tot (zwei Funde, beta und gamma leben)
+  const r = unionLauf({ 'tools/u1.txt': 'gamma\n', 'tools/u2.txt': 'omega\n' })
+  pruefe('Union-Dateien: der PR entfernt alpha (u1) und delta (u2): abgeleitet, genau zwei tote Anker', r.unklar === null && r.fehler.length === 2 && r.fehler.some((f) => f.includes('alpha')) && r.fehler.some((f) => f.includes('delta')), JSON.stringify(r))
+}
+{
+  // Nicht-Union beidseitig: n1 (merge=text) und n2 (kein Eintrag) bleiben unklar, je einzeln und zusammen mit einer Union-Datei
+  const basis = { '.gitattributes': ATTR, 'tools/n1.txt': 'eins\n', 'tools/n2.txt': 'zwei\n', 'tools/u1.txt': 'alpha\n' }
+  const lauf = (pfade, vergleich) => ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, listen: { ...NICHT_UNION_LISTEN, ...UNION_LISTEN }, vergleich: vergleich.map((filename) => ({ filename })), dateien: basis, dateienVorfahr: basis, dateienKopf: { 'tools/n1.txt': 'eins\n', 'tools/n2.txt': 'zwei\n', 'tools/u1.txt': 'alpha\n' } }).gh, 'o/r', { ...pr, pfade })
+  const a = lauf(['tools/n1.txt'], ['tools/n1.txt'])
+  const b = lauf(['tools/n2.txt'], ['tools/n2.txt'])
+  const c = lauf(['tools/u1.txt', 'tools/n2.txt'], ['tools/u1.txt', 'tools/n2.txt'])
+  pruefe('Nicht-Union-Dateien beidseitig geändert (n1 mit merge=text, n2 ohne Eintrag): unklar mit Dateiname', typeof a.unklar === 'string' && a.unklar.includes('n1.txt') && typeof b.unklar === 'string' && b.unklar.includes('n2.txt') && a.fehler.length + b.fehler.length === 0, JSON.stringify([a, b]))
+  pruefe('Union-Datei (u1) und Nicht-Union-Datei (n2) beidseitig: unklar nennt nur n2', typeof c.unklar === 'string' && c.unklar.includes('n2.txt') && !c.unklar.includes('u1.txt'), JSON.stringify(c))
+}
+{
+  const kopf = { 'tools/u1.txt': 'alpha\ngamma\n', 'tools/u2.txt': 'delta\nomega\n' }
+  const ohneVorfahr = unionLauf(kopf, { ohneVorfahr: true })
+  const ohneAttribute = unionLauf(kopf, { dateien: { ...UNION_BASIS, '.gitattributes': 'tools/u3.txt merge=union\n' } })
+  const geloescht = unionLauf({ 'tools/u2.txt': 'delta\n' })
+  const basisGeloescht = unionLauf({ 'tools/u1.txt': 'alpha\ngamma\n', 'tools/u2.txt': 'delta\n' }, { dateien: { '.gitattributes': ATTR, 'tools/u2.txt': 'delta\n' } })
+  pruefe('Union-Datei u1 auf der Basis gelöscht (404), im PR geändert: unklar', typeof basisGeloescht.unklar === 'string' && basisGeloescht.unklar.includes('tools/u1.txt') && basisGeloescht.fehler.length === 0, JSON.stringify(basisGeloescht))
+  // beide Seiten legen die Datei neu an (kein Vorfahr-Text): union führt beide Seiten zusammen, beta (Basis) und gamma (PR) leben, alpha ebenso
+  const beideNeu = unionLauf({ 'tools/u1.txt': 'alpha\ngamma\n', 'tools/u2.txt': 'delta\n' }, { dateienVorfahr: {} })
+  pruefe('Union-Datei auf beiden Seiten neu angelegt (Vorfahr ohne Datei): abgeleitet, alle Anker leben', beideNeu.unklar === null && beideNeu.fehler.length === 0, JSON.stringify(beideNeu))
+  // ohne gemeinsame Datei braucht der Merger den Vorfahr nicht
+  const ohneGemeinsam = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, ohneVorfahr: true, listen: UNION_LISTEN, dateien: UNION_BASIS, dateienKopf: { 'tools/u1.txt': 'alpha\nbeta\ngamma\n', 'tools/u2.txt': 'delta\n' } }).gh, 'o/r', unionPr)
+  pruefe('Keine gemeinsame Datei und kein Vorfahr im Vergleich: kein „unklar“, die Anker werden am Kopf des PR geprüft', ohneGemeinsam.unklar === null && ohneGemeinsam.fehler.length === 0, JSON.stringify(ohneGemeinsam))
+  pruefe('Union-Datei ohne Vorfahr im Vergleich: unklar (u1), nichts gemeldet', typeof ohneVorfahr.unklar === 'string' && ohneVorfahr.unklar.includes('tools/u1.txt') && ohneVorfahr.fehler.length === 0, JSON.stringify(ohneVorfahr))
+  pruefe('Basis ohne merge=union für u1/u2 in .gitattributes: wie bisher unklar', typeof ohneAttribute.unklar === 'string' && ohneAttribute.unklar.includes('tools/u1.txt'), JSON.stringify(ohneAttribute))
+  pruefe('Union-Datei u1 im PR-Kopf gelöscht (404): unklar, Löschen gegen Ändern löst union nicht auf', typeof geloescht.unklar === 'string' && geloescht.unklar.includes('tools/u1.txt') && geloescht.fehler.length === 0, JSON.stringify(geloescht))
+}
+{
+  const attr = 'tools/u1.txt merge=union\ntools/u2.txt merge=union\ntools/u2.txt -merge\ntools/*.txt merge=union\n'
+  const r = unionPfade(attr, ['tools/u1.txt', 'tools/u2.txt', 'tools/u3.txt'])
+  pruefe('unionPfade: nur ganze Pfade mit letztem Wort merge=union (u1); u2 durch -merge aufgehoben, u3 nur über Platzhalter: nicht union', r.length === 1 && r[0] === 'tools/u1.txt', JSON.stringify(r))
+  pruefe('unionPfade: ohne Attributtext oder mit merge=text keine Union', unionPfade('', ['a']).length === 0 && unionPfade('a merge=text\n', ['a']).length === 0)
+  pruefe('unionStand: Basis-Zeilen minus Entferntes des PR, plus Hinzugefügtes des PR, Zeilen einmal', unionStand('a\nb\nc\n', 'a\nb\n', 'a\nd\n') === 'a\nc\nd\n' && unionStand('a\nb\nx\n', 'a\nb\n', 'a\nb\nx\n') === 'a\nb\nx\n' && unionStand('a\n', 'a\nb\n', 'a\nb\nz\n') === 'a\nz\n', unionStand('a\nb\nc\n', 'a\nb\n', 'a\nd\n'))
 }
 {
   const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))

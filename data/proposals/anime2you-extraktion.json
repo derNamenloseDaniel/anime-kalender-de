@@ -2718,6 +2718,10 @@
       "am": "2026-12-02",
       "vorschlaege": 0
     },
+    "1079737": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
     "1079757": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -2938,9 +2942,34 @@
       "am": "2026-12-05",
       "vorschlaege": 12
     },
+    "1081059": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
+    "1081074": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
     "1081094": {
       "am": "2026-12-05",
       "vorschlaege": 0
+    },
+    "1081194": {
+      "am": "2026-12-06",
+      "vorschlaege": 0
+    },
+    "1081262": {
+      "am": "2026-12-06",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1081292": {
+      "am": "2026-12-06",
+      "vorschlaege": 0
+    },
+    "1081321": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -22627,6 +22656,69 @@
       "quelle": "https://www.anime2you.de/news/1080984/pluto-tv-fruits-basket-staffel-2-und-mehr/",
       "veroeffentlicht": "2026-12-05",
       "gelesenAm": "2026-12-05"
+    },
+    {
+      "titel": "Red Riding Hood: A Detective Story",
+      "zitat": "Crunchyroll zeigt die Mystery-Serie im Originalton mit Untertiteln im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081059",
+      "artikel": "Starttermin von »Red Riding Hood: A Detective Story« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1081059/red-riding-hood-a-detective-story-starttermin/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "Omniscient Reader’s Viewpoint",
+      "zitat": "Die TV-Serie soll hierzulande bei Crunchyroll im Simulcast zu sehen sein.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Starttermin steht laut Artikel noch nicht fest.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081074",
+      "artikel": "»Omniscient Reader’s Viewpoint« triumphiert bei World Webtoon Awards 2026",
+      "quelle": "https://www.anime2you.de/news/1081074/omniscient-readers-viewpoint-world-webtoon-awards-2026/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "Kagurabachi",
+      "zitat": "Hierzulande wird die Anime-Serie bei Crunchyroll im Simulcast zu sehen sein.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079737",
+      "artikel": "»Kagurabachi« verzichtet bewusst auf aktuelle Anime-Trends",
+      "quelle": "https://www.anime2you.de/news/1079737/kagurabachi-verzichtet-auf-aktuelle-anime-trends/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
     }
   ]
 }

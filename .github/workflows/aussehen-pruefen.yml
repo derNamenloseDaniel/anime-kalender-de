@@ -49,7 +49,8 @@ concurrency:
 jobs:
   ansehen:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 30 statt 20 (06.12.2026): Normallauf 18–22 min (Ansichten Desktop ≈ 9–10 min); 6 Läufe 29.11.–05.12. rissen die 20 min mitten in „Nachrichtenseite“ und ließen alle Schritte danach ungeprüft (betrieb.md).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

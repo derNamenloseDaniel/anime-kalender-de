@@ -50,6 +50,8 @@ export const OPTIONS_FAELLE: Record<string, { von: string; name: string; optione
   'pokemon-sammeltitel': { von: 'pokemon-horizonte', name: 'Pokémon (Staffel 1–5)', optionen: { titel: 483 } },
   /* Ein Reiter weit rechts in der Pokémon-Hauptserie (Mockup `staffel-abschnitt`, F157). */
   'pokemon-reisen': { von: 'pokemon-horizonte', name: 'Pokémon Reisen (Staffel 23–25)', optionen: { titel: 10852 } },
+  /* Katalogtitel mit Start ohne belegte Fassung (Mockup `ankuendigung-katalogtitel`, 06.12.2026): ak 26491 = AniList 220622, Netflix ab 25.06.2027; der Nachtrag der Daten steht in `tools/buehne-fall-nachtragen-jojo.ts`. */
+  'jojo-sbr-4-6': { von: 'fernsehtag-jojo', name: 'Steel Ball Run 4th–6th Stage (nur im Katalog, Netflix ab 25.06.2027)', optionen: { titel: 26491 } },
   'detektiv-conan-film': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: Der Magier des letzten Jahrhunderts', optionen: { titel: 690 } },
 }
 

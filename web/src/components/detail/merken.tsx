@@ -117,6 +117,8 @@ function MerkenMenue({ pos, ev, kuenftige, slug, schliessen }: MerkenMenueProps)
 
 interface MerkenKnopfProps {
   release?: Release
+  /** Termine ohne Bestandstermin (aniSearch-Artikel einer Disc, `disc-termine.ts`); gelten nur ohne `release`. */
+  termine?: ReleaseEvent[]
   today: string
   /**
    * Mit Farbe: Eckknopf unten rechts an der Pille, Rand und Symbol in der Markenfarbe
@@ -135,13 +137,13 @@ interface MerkenKnopfProps {
  * nichts mehr aus, erscheint er nicht — ein Kalendereintrag für etwas Heutiges
  * oder Vergangenes ist kein Angebot, sondern ein Fehlgriff (30.09.2026).
  */
-export function MerkenKnopf({ release, today, farbe, zeile }: MerkenKnopfProps) {
+export function MerkenKnopf({ release, termine, today, farbe, zeile }: MerkenKnopfProps) {
   const { t } = useLang()
   const menue = useMerkenMenue()
   /* Nur was noch aussteht: heute ist kein Zukunftstermin mehr. */
-  const kuenftige = release ? merkbareTermine(release, today) : []
+  const kuenftige = release ? merkbareTermine(release, today) : (termine ?? []).filter((e) => e.date > today)
   const ev = kuenftige[0]
-  if (!ev || !release) return null
+  if (!ev) return null
   return (
       <span className={zeile ? MERKEN_ZEILE_HUELLE : merkenHuelleKlasse(Boolean(farbe))}>
         <Tooltip text={t('detail.merkenTitel')} seite="oben">
@@ -169,7 +171,7 @@ export function MerkenKnopf({ release, today, farbe, zeile }: MerkenKnopfProps) 
           <MerkenSymbol klasse={zeile ? 'size-5' : merkenSymbolKlasse(Boolean(farbe))} />
         </button>
         </Tooltip>
-        {menue.offen && <MerkenMenue pos={menue.pos} ev={ev} kuenftige={kuenftige} slug={release.slug} schliessen={menue.schliessen} />}
+        {menue.offen && <MerkenMenue pos={menue.pos} ev={ev} kuenftige={kuenftige} slug={release?.slug ?? ev.releaseSlug} schliessen={menue.schliessen} />}
       </span>
   )
 }

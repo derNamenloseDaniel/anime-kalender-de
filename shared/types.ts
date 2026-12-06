@@ -707,6 +707,8 @@ export interface ReleaseEvent {
   staffelFolge?: [staffel: number, folge: number]
   /** An diesem Tag kostenlos schaubar — nur für Termine von heute gesetzt (`shared/kostenlos.ts`). */
   kostenlos?: boolean
+  /** Adresse der Quelle, wenn der Termin nur aus einem aniSearch-Artikel stammt (Disc-Variante ohne Bestandstermin); steht im Kalendereintrag. */
+  quelle?: string
   name: string
   estimated?: boolean; sprache?: Exclude<Release['sprache'], 'omu'>; nachLuecke?: boolean // hinter einer offenen Lücke: kann noch nicht erschienen sein (`shared/luecken.ts`)
   /**

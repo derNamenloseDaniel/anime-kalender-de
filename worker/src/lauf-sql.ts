@@ -55,6 +55,7 @@ export const LAUF_ARTEN = [
   'Wöchentlich — tiefer Durchlauf',
   'Wache — Delta und Briefkasten',
   'Wache — Datenbankverbrauch',
+  'D1-Migrationen einspielen',
   'Wache — Wecker',
   'Fund nachliefern',
   'ADN — laufende Serien',

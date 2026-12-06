@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { basisZweigVon, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, eingabeVon, LEER_MELDUNG, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
@@ -128,6 +128,15 @@ pruefe('hinweiseVon: Mutant m1 ohne tests, m2 mit tests nicht', /neuer Mutant �
 pruefe('hinweiseVon: neuer Test ohne Basisbeleg', /Neuer Test tools\/q\.test\.mjs/.test(h[3] ?? ''))
 pruefe('hinweiseVon: alter Stempel gegen übergebenes heute', /2000-01-01 statt 2026-12-04/.test(h[4] ?? ''))
 pruefe('hinweiseVon: leerer Diff ohne Hinweise', hinweiseVon({ gelb: [], dateien: [], nameStatus: '', text: 't', lies: () => null, liesBasis: () => null, heute: '2026-12-04' }).length === 0)
+
+// Eingabewege (Bericht Q9ag): --text vor PR_TEXT vor --titel; einzeln ohne alles leer mit Meldung, die die Wege nennt
+const wege = (argv, env) => eingabeVon(['node', 'x', ...argv], env)
+pruefe('eingabeVon: --text gewinnt vor PR_TEXT und Titel', wege(['--titel', 'T', '--text', 'A'], { PR_TEXT: 'E' }).text === 'A' && wege(['--titel', 'T', '--text', 'A'], { PR_TEXT: 'E' }).quelle === '--text')
+pruefe('eingabeVon: ohne --text gilt PR_TEXT (so ruft pr-einreichen.sh auf)', wege(['--titel', 'T'], { PR_TEXT: 'E' }).text === 'E' && wege(['--titel', 'T'], { PR_TEXT: 'E' }).quelle === 'PR_TEXT')
+pruefe('eingabeVon: leeres --text fällt auf PR_TEXT zurück', wege(['--text', ''], { PR_TEXT: 'E2' }).text === 'E2')
+pruefe('eingabeVon: ohne --text und PR_TEXT gilt der Titel', wege(['--titel', 'Nur Titel'], {}).text === 'Nur Titel' && wege(['--titel', 'Nur Titel'], {}).quelle === '--titel')
+pruefe('eingabeVon: einzeln ohne alles leer, Titel leer', wege([], {}).text === '' && wege([], {}).titel === '')
+pruefe('leerer Einzelaufruf: Meldung nennt die drei Wege', rot({ dateien: [], text: eingabeVon(['node', 'x'], {}).text }) && /--text.*PR_TEXT.*--titel/.test(LEER_MELDUNG) && lauf({ dateien: [], text: '' }).rot.includes(LEER_MELDUNG))
 
 if (fehler.length) {
   console.error(`pr-vorpruefung.test: ${fehler.length} Fehler`)

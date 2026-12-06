@@ -4,7 +4,9 @@
  *
  *   node tools/pr-vorpruefung.mjs [--titel "<Titel>"] [--text "<PR-Text>"]
  *
- * Der PR-Text kommt aus `--text` bzw. der Umgebungsvariable PR_TEXT; fehlt er, gilt der Titel (wie in pr-einreichen.sh).
+ * Der PR-Text kommt aus `--text`, sonst der Umgebungsvariable PR_TEXT, sonst gilt der Titel (`--titel`), siehe `eingabeVon`. pr-einreichen.sh gibt immer `--titel` mit und
+ * setzt PR_TEXT (Text des Aufrufs bzw. Beschreibung des offenen PR), deshalb ist der Text dort nie leer. Einzeln ohne alle drei Angaben meldet das Werkzeug „PR-Text ist leer“
+ * (Stand 06.12.2026: kein Lesen von stdin oder Datei, kein Rückgriff auf Commit-Betreffe); einzeln also `--text "<Text>"` oder `PR_TEXT=…` angeben.
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
  * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
@@ -67,11 +69,27 @@ export function istErwaehnt(datei, text) {
   })
 }
 
+/** Meldung bei leerem Text; nennt die drei Eingabewege, damit der Einzelaufruf nicht rätselt (Bericht Q9ag: einzeln „leer“, im Einreichen grün). */
+export const LEER_MELDUNG = 'PR-Text ist leer (Eingabe: --text, sonst Umgebung PR_TEXT, sonst --titel; pr-einreichen.sh liefert --titel und PR_TEXT).'
+
+/** Titel und Text aus Argumenten und Umgebung: Text = `--text` (nicht leer), sonst PR_TEXT, sonst Titel; `quelle` sagt, woher er kam. */
+export function eingabeVon(argv = process.argv, env = process.env) {
+  const wert = (name) => {
+    const i = argv.indexOf(name)
+    return i >= 0 ? argv[i + 1] : undefined
+  }
+  const titel = wert('--titel') ?? ''
+  const arg = wert('--text')
+  if (arg) return { titel, text: arg, quelle: '--text' }
+  if (env.PR_TEXT) return { titel, text: env.PR_TEXT, quelle: 'PR_TEXT' }
+  return { titel, text: titel, quelle: '--titel' }
+}
+
 /** Befunde zu Text und Diff: `rot` bricht das Einreichen ab, `gelb` ist ein Hinweis. */
 export function pruefeText({ dateien, text, existiert }) {
   const rot = []
   const gelb = []
-  if (!text.trim()) rot.push('PR-Text ist leer.')
+  if (!text.trim()) rot.push(LEER_MELDUNG)
   const ungenannt = dateien.filter((d) => !istErwaehnt(d, text))
   if (ungenannt.length) {
     const zeige = ungenannt.slice(0, 8).join(', ')
@@ -176,14 +194,8 @@ export function basisZweigVon(env = process.env, zugAktiv = leseZugAktiv(schalte
   return env.PR_BASIS || (zugAktiv ? ZUG : 'main')
 }
 
-function argWert(name) {
-  const i = process.argv.indexOf(name)
-  return i >= 0 ? process.argv[i + 1] : undefined
-}
-
 function main() {
-  const titel = argWert('--titel') ?? ''
-  const text = argWert('--text') || process.env.PR_TEXT || titel
+  const { titel, text } = eingabeVon()
   const basisZweig = basisZweigVon()
   const basisRef = `origin/${basisZweig}`
   git('fetch', '-q', 'origin', basisZweig)

@@ -1,7 +1,9 @@
 // Verhalten: gekürzte Kartentitel zeigen beim Darüberfahren den ganzen Namen als `title` (Daniel, 06.12.2026).
 // Ohne DOM: das Element ist ein Attrappe mit den Maßen, die der Helfer liest; die Karte läuft mit einem kleinen Hook-Verteiler.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import * as React from 'react'
+import ts from 'typescript'
 import type { ReleaseEvent } from '../shared/types.ts'
 import { kuerzungsHover, istGekuerzt, type KuerzbaresElement } from '../web/src/lib/titel-bei-kuerzung.ts'
 import { PosterKarte } from '../web/src/components/kalender/PosterKarte.tsx'
@@ -99,6 +101,40 @@ for (const hidden of [false, true]) {
   const beiHover = treffer[0].props!.onMouseEnter as (x: unknown) => void
   beiHover({ currentTarget: e.el })
   assert.equal(e.titel(), NAME, `PosterKarte (hidden=${hidden}): Handler setzt den vollen Namen`)
+}
+
+// Verdrahtung aller übrigen Stellen: jedes Element mit `line-clamp` trägt `{...kuerzungsHover(…)}` (Syntaxbaum, ohne Rendern).
+const STELLEN: Record<string, number> = {
+  'kalender/PosterKarte.tsx': 2,
+  'db-karte-teile.tsx': 1,
+  'db-karte.tsx': 1,
+  'MonthView.tsx': 1,
+  'SaisonKarte.tsx': 1,
+  'SaisonAusblick.tsx': 1,
+  'kino-karte.tsx': 1,
+  'detail/weitere.tsx': 1,
+  'empfehlung/Vorschlaege.tsx': 1,
+  'empfehlung/Fortsetzen.tsx': 1,
+}
+const wurzel = new URL('../web/src/components/', import.meta.url)
+for (const [datei, erwartet] of Object.entries(STELLEN)) {
+  const text = readFileSync(new URL(datei, wurzel), 'utf8')
+  const quelle = ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  let geklemmt = 0
+  let verdrahtet = 0
+  const gehe = (n: ts.Node): void => {
+    if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+      const klasse = n.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText() === 'className')
+      if (klasse?.getText().includes('line-clamp')) {
+        geklemmt++
+        if (n.attributes.properties.some((a) => ts.isJsxSpreadAttribute(a) && a.expression.getText().startsWith('kuerzungsHover('))) verdrahtet++
+      }
+    }
+    ts.forEachChild(n, gehe)
+  }
+  gehe(quelle)
+  assert.equal(geklemmt, erwartet, `${datei}: ${erwartet} gekürzte Elemente erwartet, ${geklemmt} gefunden`)
+  assert.equal(verdrahtet, geklemmt, `${datei}: jedes gekürzte Element braucht kuerzungsHover`)
 }
 
 console.log('titel-bei-kuerzung: ok')

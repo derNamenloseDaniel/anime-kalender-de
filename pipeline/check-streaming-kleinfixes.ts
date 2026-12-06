@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import type { StreamLink, Title } from '../shared/types.ts'
 import { neinHandbelege } from './lib/dub-confirmed.ts'
-import { amazonKanal, ergaenzeAboWege } from './bau/11-2-3-abo-wege.ts'
+import { amazonKanal, ergaenzeAboWege, handJaOhneAdresse } from './bau/11-2-3-abo-wege.ts'
 
 const GEORGIE = 'https://www.amazon.de/dp/B0DMHSFLGQ'
 const UTENA = 'https://animationdigitalnetwork.com/de/video/1338'
@@ -100,6 +100,20 @@ if (process.argv[2] === '--kind') {
   pruefe('Kanal mit Hand-Nein für Prime: kein Weg', abo(titel(900009), [kanalAngebot('Aniverse Amazon Channel')], new Set(['900009|primevideo'])).length === 0)
   pruefe('Kanal mit Hand-Nein an der Adresse: kein Weg', abo(titel(900010), [kanalAngebot('Aniverse Amazon Channel')], neinNurDort).length === 0)
   pruefe('Anbieter ohne Kanal bleibt wie bisher (Crunchyroll)', kurz(abo(titel(900011), [kanalAngebot('Crunchyroll', 'https://www.crunchyroll.com/de/watch/GTEST')])) === 'crunchyroll||abo')
+
+  console.log('\nHand-Ja ohne Adresse trägt der neu angelegte Abo-Weg (Suzume bei Disney+, 06.12.2026)')
+  const handJa = handJaOhneAdresse([
+    { anilistId: 900020, platform: 'disneyplus', dub: true, checkedAt: '2026-12-06' },
+    { anilistId: 900021, platform: 'disneyplus', dub: true, checkedAt: '2026-12-06', url: 'https://www.disneyplus.com/x' },
+  ])
+  const disney = (id: number, mitHand: boolean) => {
+    const t = titel(id)
+    ergaenzeAboWege({ titles: new Map([[id, t]]), jw: { [String(id)]: { angebote: [{ anbieter: 'Disney Plus', art: 'FLATRATE', audio: ['de', 'ja'], url: 'https://www.disneyplus.com/browse/entity-test' }] } }, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false, ...(mitHand ? { handJa } : {}) })
+    return t.streams[0]
+  }
+  pruefe('Rot-Probe: ohne handJa bleibt der Weg ohne Urteil', disney(900020, false)?.dub === undefined)
+  pruefe('mit Hand-Ja ohne Adresse trägt der Weg dub: true', disney(900020, true)?.dub === true)
+  pruefe('Hand-Ja mit eigener Adresse zählt hier nicht (09-1 legt den Weg an)', disney(900021, true)?.dub === undefined)
 
   console.log('\nPunkt 1: aniSearch-Anbieter')
   const wurzel = mkdtempSync(join(tmpdir(), 'streaming-kleinfixes-'))

@@ -8,7 +8,7 @@ import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { mitStaffelTreffer } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
-import { ergaenzeAboWege, type JwAbo } from './11-2-3-abo-wege.ts'
+import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
 import { ergaenzeKaufWege, primeNeinTitel, type JwKauf } from './11-2-4-kauf-wege.ts'
 
@@ -20,7 +20,8 @@ type Runde = {
 
 /* Ein Nein-Handbeleg gilt für alle Runden, die Wege anlegen (Titel ohne Weg, Abo-Weg mit deutschem Ton, Prime-Kauf). */
 function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
-  const handNein = neinHandbelege(loadDubChecks())
+  const handChecks = loadDubChecks()
+  const handNein = neinHandbelege(handChecks)
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles)
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
@@ -38,6 +39,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
     titles,
     jw: readJson<Record<string, JwAbo>>('data/justwatch-audio.json', {}),
     handNein,
+    handJa: handJaOhneAdresse(handChecks),
     tmdbMehrdeutig,
     istTot,
   })

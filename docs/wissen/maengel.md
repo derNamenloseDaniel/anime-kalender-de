@@ -971,6 +971,11 @@ Zählbasis: `node tools/maengel.mjs --top 20` am Stand `origin/zug` vom 04.12.20
 - **Demon Slayer (10014215, 10016194, 10016195):** unverändert gegenüber 25.11. und 29.11.2026 (Prime-Seite nicht erreichbar). Offen.
 - **Wiedervorlage:** sobald `zeichentrickserien.de`, JustWatch oder `bluray-disc.de` erreichbar sind (Seitenabruf, Gegenprobe), oder eine Entscheidung zur Weg-Art „vergangene TV-Sendung“ vorliegt.
 
+## `folgenzahl-widerspruch`: ein Film zählt nur mit Listeneintrag (05.12.2026, Auflage Prüfer zu PR 6086)
+
+- **Regel:** In `pipeline/lib/folgenzahl-erklaerung.ts` zählt ein Film des Franchise nur dann als Zugabe, wenn ein Eintrag der Folgenliste (`public/data/folgen/<id>.json`) seinen Titel trägt (ganzer Name oder Endteil nach „: “ / „ - “, mindestens 6 Zeichen, ein Eintrag belegt einen Film). Zählen allein belegt keine Zuordnung. Das Remake (Cat’s Eye 2043) ist davon nicht berührt.
+- **Abgleich am Bestand (05.12.2026):** belegt nur Overlord (Movies) 98873 (Folge 2 „The Dark Hero“ = Film 98874). Offen bleiben 99470 und 135255 und 154147 und 148149 (Listentitel leer), 146984 (die zwei Folgentitel sind echte Folgen des Specials, kein Filmtitel) und 188055 (Folge 27 „Hanas besonderer Tag“, Film 188057 steht nicht in der Liste).
+
 ## `seit` ist für ältere Mängel kein echtes Alter (05.12.2026)
 
 Das Register beginnt am 16.11.2026 (`seit` = erster Bau, der den Mangel sah, siehe „Datenform“). Gemessen an `data/maengel.json` (`zeilen`, `zug` `f190eedb2d`, 05.12.2026, 4.800 Zeilen): von 1.957 offenen Zeilen tragen 1.734 `seit` 2026-11-16, darunter 148 von 169 offenen Hand-Zeilen (`wer` `hand:…`), 328 von 348 offenen Zeilen von Daniel und 1.258 von 1.440 automatischen. Ein Mangel mit diesem Datum ist also höchstens 19 Tage alt gemessen, in Wahrheit unbekannt alt. Der Auftrag nannte „alle 150“ offenen Hand-Zeilen; die Zählung an `zug` ergibt 148 von 169, die Abweichung ist ungeklärt (anderer Datenstand oder andere Abgrenzung).

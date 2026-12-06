@@ -77,13 +77,22 @@ export function useFlaechenHinweis(selektor = '[data-hinweis]') {
 export function KuerzungsHinweisFlaeche() {
   const hinweis = useFlaechenHinweis('[data-hinweis-kuerzung]')
   useEffect(() => {
-    const an = (typ: string, name: keyof typeof hinweis.handler) => {
-      const f = (e: Event) => void (hinweis.handler[name] as (e: never) => unknown)(e as never)
-      document.addEventListener(typ, f, { passive: true })
-      return () => document.removeEventListener(typ, f)
+    /* Ereignisnamen als Literale (kein Parameter): der Wächter `check-escape-hoerer` löst nur Literale auf. */
+    const h = hinweis.handler
+    const over = (e: Event) => void h.onMouseOver(e as never)
+    const out = (e: Event) => void h.onMouseOut(e as never)
+    const touch = (e: Event) => void h.onTouchStart(e as never)
+    const klick = () => void h.onClick()
+    document.addEventListener('mouseover', over, { passive: true })
+    document.addEventListener('mouseout', out, { passive: true })
+    document.addEventListener('touchstart', touch, { passive: true })
+    document.addEventListener('click', klick, { passive: true })
+    return () => {
+      document.removeEventListener('mouseover', over)
+      document.removeEventListener('mouseout', out)
+      document.removeEventListener('touchstart', touch)
+      document.removeEventListener('click', klick)
     }
-    const weg = [an('mouseover', 'onMouseOver'), an('mouseout', 'onMouseOut'), an('touchstart', 'onTouchStart'), an('click', 'onClick')]
-    return () => weg.forEach((f) => f())
   })
   return hinweis.blase
 }

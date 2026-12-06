@@ -16,7 +16,7 @@ const GRUND_PYTHON =
 
 const GRUND =
   'Wartschleife (until/while ... do) ohne Grenze gesperrt: Sie läuft bei Marke, die nie kommt, stundenlang und frisst CPU (10.10.2026). ' +
-  'Stattdessen: ScheduleWakeup, Monitor mit Grenze, `timeout <s> bash -c "…"` oder `node C:/code/ai/__assets/tools/prozess-register.mjs start --zweck … --agent … --frist-min <N> -- <Befehl>`. ' +
+  'Stattdessen: einmaliger CronCreate-Wecker, Monitor mit Grenze, `timeout <s> bash -c "…"` oder `node C:/code/ai/__assets/tools/prozess-register.mjs start --zweck … --agent … --frist-min <N> -- <Befehl>`. ' +
   'Zähler (`for i in $(seq 1 60)`) oder `timeout` im Befehl erlaubt die Schleife. Skill hintergrundprozesse.'
 
 function pruefe(eingabe) {

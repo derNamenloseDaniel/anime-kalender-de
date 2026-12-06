@@ -430,7 +430,7 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   }
   const r = lauf(w)
   pruefe('zweiter Kandidat: nach dem Merge von A (main weiter) wird B im selben Lauf gemergt', r.gemergt.join(',') === '41,42' && w.log.aufrufe.join(',') === 'nachrechnen 41,status 41,anker 41,merge 41,label 41 nacht-merger,nachrechnen 42,status 42,anker 42,merge 42,label 42 nacht-merger', { r, a: w.log.aufrufe, z: w.log.zeilen })
-  pruefe('zweiter Kandidat: nachrechnen liest nur PR und Ersatz-Liste, schreibt nie', ghAufrufe.every((s) => s.startsWith('pr view') || s.startsWith('pr list')) && ghAufrufe.length === 4, ghAufrufe)
+  pruefe('zweiter Kandidat: nachrechnen liest nur PR und Ersatz-Liste (die Liste einmal je Lauf), schreibt nie', ghAufrufe.every((s) => s.startsWith('pr view') || s.startsWith('pr list')) && ghAufrufe.length === 3 && ghAufrufe.filter((s) => s.startsWith('pr list')).length === 1, ghAufrufe)
 }
 
 // --- Welt: gh-Anschluss ------------------------------------------------------------------------------------------

@@ -9,14 +9,26 @@ import { basename, dirname, resolve } from 'node:path'
 
 const gleich = (a, b) => resolve(a).toLowerCase() === resolve(b).toLowerCase()
 
-/** Pfade der gesperrten `baum-*`-Einträge in `ablage` aus der Ausgabe von `git worktree list --porcelain`, deren Ordner `existiert` nicht kennt. */
-export function verwaisteBaeume(porcelain, ablage, existiert = existsSync) {
+/** Einträge `{ pfad, gesperrt }` aus der Ausgabe von `git worktree list --porcelain`. */
+export function worktreeEintraege(porcelain) {
   return porcelain
     .split(/\r?\n\r?\n/)
     .map((block) => block.split(/\r?\n/))
-    .filter((zeilen) => zeilen.some((z) => z === 'locked' || z.startsWith('locked ')))
-    .map((zeilen) => zeilen.find((z) => z.startsWith('worktree '))?.slice('worktree '.length))
-    .filter((pfad) => pfad && basename(pfad).startsWith('baum-') && gleich(dirname(pfad), ablage) && !existiert(pfad))
+    .map((zeilen) => ({
+      pfad: zeilen.find((z) => z.startsWith('worktree '))?.slice('worktree '.length),
+      gesperrt: zeilen.some((z) => z === 'locked' || z.startsWith('locked ')),
+    }))
+    .filter((e) => e.pfad)
+}
+
+/** Ist `pfad` ein `baum-*` direkt unter `ablage`? */
+export const istAblageBaum = (pfad, ablage) => basename(pfad).startsWith('baum-') && gleich(dirname(pfad), ablage)
+
+/** Pfade der gesperrten `baum-*`-Einträge in `ablage` aus der Ausgabe von `git worktree list --porcelain`, deren Ordner `existiert` nicht kennt. */
+export function verwaisteBaeume(porcelain, ablage, existiert = existsSync) {
+  return worktreeEintraege(porcelain)
+    .filter((e) => e.gesperrt && istAblageBaum(e.pfad, ablage) && !existiert(e.pfad))
+    .map((e) => e.pfad)
 }
 
 /** Entsperrt die verwaisten Einträge (Meldung je Eintrag) und räumt mit `prune` auf; liefert die betroffenen Pfade. */

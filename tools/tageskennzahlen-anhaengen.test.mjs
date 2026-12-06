@@ -26,6 +26,12 @@ test('Kontingent: zu klein bricht ab, ausreichend nicht', () => {
   assert.doesNotThrow(() => pruefeKontingent(5000, 1))
 })
 
+test('Kontingent: je Tag 125 (110 plus höchstens 15 Jobs-Abrufe), fest 50', () => {
+  assert.equal(geschaetzterBedarf(0), 50)
+  assert.equal(geschaetzterBedarf(46), 50 + 125 * 46)
+  assert.throws(() => pruefeKontingent(5000 + 46 * 15, 46), /Kontingent zu klein/, 'der Volllauf mit 46 Tagen braucht mehr als 5000 + 15 je Tag')
+})
+
 test('Kontingent: Randwert uebrig == Bedarf reicht, einer weniger nicht', () => {
   assert.doesNotThrow(() => pruefeKontingent(geschaetzterBedarf(3), 3))
   assert.throws(() => pruefeKontingent(geschaetzterBedarf(3) - 1, 3), /Kontingent zu klein/)

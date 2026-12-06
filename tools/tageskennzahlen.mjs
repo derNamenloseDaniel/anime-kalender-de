@@ -2,7 +2,7 @@
  * Tageskennzahlen (Europe/Berlin) nach tools/kennzahlen/tage.jsonl: eine JSON-Zeile je Tag, damit Maßnahmen an Zahlen gemessen werden.
  * Quellen nur gh (REST; GraphQL ist in Cloud-Sitzungen gesperrt) und git, nie D1. Rechenregeln: tageskennzahlen-rechnen.mjs.
  *
- *   node tools/tageskennzahlen.mjs [--von=2026-10-01] [--bis=<gestern>] [--lehren=<lehren.md>|--ohne-lehren]   schreibt die Datei neu (idempotent, gleiche Eingabe = gleiche Zeilen); Volllauf ≈ 5000 Abrufe
+ *   node tools/tageskennzahlen.mjs [--von=2026-10-01] [--bis=<gestern>] [--lehren=<lehren.md>|--ohne-lehren]   schreibt die Datei neu (idempotent, gleiche Eingabe = gleiche Zeilen); Volllauf ≈ 5700 Abrufe (Kontingent-Tor: 50 + 125 je Tag)
  *   node tools/tageskennzahlen.mjs --schreiblast   Schreiblast je Identität für Vortag und heute auf die Konsole (≈ 50 Abrufe, schreibt nichts)
  *   node tools/tageskennzahlen.mjs --anhaengen [--von=…] [--bis=…]   Regelfall: nur diese Tage ersetzen/einsortieren, Rest bleibt; ohne --von ab dem Tag nach der letzten Zeile
  *

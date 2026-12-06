@@ -8,7 +8,8 @@ import { tagPlus } from './tageskennzahlen-rechnen.mjs'
 // Volllauf 01.10.–15.11. (46 Tage) ≈ 5000. Daraus Gerade: rund 50 feste (PR-Liste, Urteile) plus rund 110 je Tag
 // (Lauf-Fenster mit Seiten). Nur zum Abbruch vor dem sicheren Scheitern, nicht genau.
 const FEST = 50
-const JE_TAG = 110
+// Seit der Läufe-je-Workflow-Zahl (PR 6134): +15 Jobs-Abrufe je Tag (Obergrenze), gemessen 04.12.2026 ≈ 131 statt ≈ 116.
+const JE_TAG = 125
 
 /** Zeilen (JSON-Text) von `text` und `neu` nach Datum; ein Tag in `neu` ersetzt dieselbe Zeile in `text`. */
 export function mischeZeilen(text, neu) {

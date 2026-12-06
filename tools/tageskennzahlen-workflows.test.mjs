@@ -117,3 +117,25 @@ test('Verdrahtung: tageszeile trägt den Block, ohne rote Läufe fehlt er; Fehls
   assert.deepEqual(zeile.laeufeJeWorkflow[`${W}a.yml`].fehlschritte, [{ schritt: 'j / s', n: 2 }])
   assert.deepEqual(aufrufe, [1], 'die Quelle bekommt nur die Läufe des Tages')
 })
+
+test('fehlschritteJeTag: höchstens 15 Abrufe, Abruffehler lässt nur diesen Lauf weg, Zählung aus dem Abruf', async () => {
+  const { fehlschritteJeTag } = await import('./tageskennzahlen.mjs')
+  const rote = Array.from({ length: 20 }, (_, i) => lauf(100 + i, `${W}a.yml`, 'failure', `s${i}`, `2026-12-04T${String(i).padStart(2, '0')}:00:00Z`))
+  const ids = []
+  const holen = (id) => {
+    ids.push(id)
+    if (id === 119) throw new Error('Netz weg')
+    return [{ job: 'test', schritt: 'npm test' }]
+  }
+  const r = fehlschritteJeTag(rote, holen)
+  assert.equal(ids.length, 15, 'Obergrenze 15 Abrufe')
+  assert.deepEqual(r, { [`${W}a.yml`]: [{ schritt: 'test / npm test', n: 14 }] }, 'der fehlgeschlagene Abruf zählt nicht, die übrigen 14 schon')
+  assert.deepEqual(fehlschritteJeTag([lauf(1, `${W}a.yml`, 'success', 's', '2026-12-04T08:00:00Z')], holen), {}, 'ohne rote Läufe kein Abruf')
+  assert.equal(ids.length, 15)
+})
+
+test('main reicht fehlschritteJeTag als Quelle q.fehlschritte an erzeugeZeilen (Textprobe: main ist nicht aufrufbar ohne Netz)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const quelltext = readFileSync(new URL('./tageskennzahlen.mjs', import.meta.url), 'utf8')
+  assert.match(quelltext, /^\s+fehlschritte: fehlschritteJeTag,$/m)
+})

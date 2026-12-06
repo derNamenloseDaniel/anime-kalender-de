@@ -8,13 +8,14 @@
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Title } from '../shared/types.ts'
-import { addDays, todayIso } from '../shared/time.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import { ankuendigungOffen } from '../shared/ankuendigung.ts'
 import type { Ankuendigung } from './lib/ankuendigungen.ts'
 import { baueNews } from './lib/news.ts'
 import { fruehereStaffelMitDeutsch, ohneUntertitelMeldungen, omuMeldungen } from './lib/news-omu.ts'
+festeUhr('2026-12-06T10:00:00Z') // Sonntag 06.12.2026: baueNews und die Fenster der News rechnen mit diesem Tag, an keinem echten
 ignoriereCss()
 const { AntwortKasten } = await import('../web/src/components/detail/antwort-kasten.tsx')
 const { translate } = await import('../web/src/lib/i18n.tsx')
@@ -111,7 +112,7 @@ console.log('\nNews-Meldung:')
   pruefe('Titel ohne Ankündigung: nichts', omuMeldungen([alt(), neu()], [], leer).length === 0)
 
   /* Durch den echten Aufrufer und das Filter vor der Auslieferung. */
-  const laufend: Ankuendigung = { ...ank('offen', addDays(todayIso(), 100)), stand: addDays(todayIso(), -2) } // relativ zur Uhr: das 120-Tage-Fenster der News gilt am echten Tag
+  const laufend: Ankuendigung = { ...ank('offen', '2027-03-16'), stand: '2026-12-04' } // Start in 100 Tagen, Stand vor 2 Tagen, gemessen an der festen Uhr
   const news = baueNews([alt()], [], [], [], { zuerst: {} }, [], [neu({ ankuendigung: laufend })])
   const sichtbar = ohneUntertitelMeldungen(news).flatMap((e) => e.meldungen).filter((x) => x.omu === 'synchro-offen-reihe')
   pruefe('baueNews + Auslieferung: die Meldung erreicht news.json', sichtbar.length === 1, sichtbar.length)

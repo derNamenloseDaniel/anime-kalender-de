@@ -53,8 +53,9 @@ function laufe<P>(komponente: (p: P) => unknown, props: P) {
       return zellen[i]
     },
     useId: () => 'id',
-    useEffect: () => void stelle++,
-    useLayoutEffect: () => void stelle++,
+    /* Effekte laufen bei jedem Zeichnen (die Fläche setzt ihre Zuhörer so neu); Aufräumen entfällt, die letzte Anmeldung gilt. */
+    useEffect: (f: () => unknown) => void f(),
+    useLayoutEffect: () => {},
     useContext: (c: { _currentValue: unknown }) => c._currentValue,
     useMemo: (f: () => unknown) => f(),
     useCallback: (f: unknown) => f,
@@ -78,13 +79,19 @@ const ereignis = (el: unknown, gesehen: string[] = []) =>
   ({ target: { closest: (sel: string) => (gesehen.push(sel), sel === MARKE ? el : null) }, currentTarget: { contains: () => true }, relatedTarget: null }) as never
 const blasen = (baum: unknown) => alle(baum).filter((k) => k.type === TooltipBlase)
 
+/** Die Fläche lauscht am Dokument: ein Attrappe-Dokument sammelt die jüngste Anmeldung je Ereignisart. */
+Object.assign(globalThis, { window: { addEventListener: () => {}, removeEventListener: () => {}, clearTimeout: () => {}, setTimeout: () => 0 } })
+
 function fahre(m: KuerzbaresElement) {
-  const zeichne = laufe(KuerzungsHinweisFlaeche as unknown as (p: unknown) => unknown, { className: 'x', children: null })
+  const zuhoerer: Record<string, (e: never) => unknown> = {}
+  const dok = { addEventListener: (typ: string, f: (e: never) => unknown) => void (zuhoerer[typ] = f), removeEventListener: () => {} }
+  const zeichne0 = laufe(KuerzungsHinweisFlaeche as unknown as (p: unknown) => unknown, {})
+  const zeichne = () => (Object.assign(globalThis, { document: dok }), zeichne0())
   const gesehen: string[] = []
-  const wurzel = () => zeichne() as { props: { onMouseOver: (e: never) => unknown; onMouseOut: (e: never) => unknown } }
-  wurzel().props.onMouseOver(ereignis(anker(m), gesehen))
+  zeichne()
+  zuhoerer.mouseover(ereignis(anker(m), gesehen))
   const danach = zeichne()
-  return { gesehen, danach, wurzel }
+  return { gesehen, danach, wurzel: zeichne, zuhoerer }
 }
 
 const gekuerzt = fahre(mass({ sh: 80, ch: 40, sw: 100, cw: 100 }))
@@ -99,7 +106,7 @@ const ganz = fahre(mass({ sh: 40, ch: 40, sw: 100, cw: 100 }))
 assert.equal(blasen(ganz.danach).length, 0, 'nicht gekürzt: keine Blase')
 
 // Wegfahren schließt die Blase.
-gekuerzt.wurzel().props.onMouseOut(ereignis(null))
+gekuerzt.zuhoerer.mouseout(ereignis(null))
 assert.equal(blasen(gekuerzt.wurzel()).length, 0, 'Maus weg: Blase weg')
 
 // Komponente: der Titel der Poster-Karte trägt die Attribute, kein title (auch die ausgeblendete Karte).
@@ -165,7 +172,11 @@ for (const [datei, erwartet] of Object.entries(STELLEN)) {
   assert.equal(verdrahtet, geklemmt, `${datei}: jedes gekürzte Element braucht kuerzungsHinweis`)
 }
 
-// Die Fläche muss um die App liegen, sonst bleibt jeder Hinweis stumm.
-assert.match(readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8'), /<KuerzungsHinweisFlaeche\b/, 'App.tsx: Fläche eingebaut')
+// Die Fläche muss in der App stehen, sonst bleibt jeder Hinweis stumm; die Wurzel bleibt ein `div` (Issue 4072: eine
+// Komponentengrenze an der Wurzel nahm dem Suchfeld den Fokus, Check „PR-Aussehen – Ansichten“ 06.12.2026).
+const app = readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8')
+assert.match(app, /<KuerzungsHinweisFlaeche \/>/, 'App.tsx: Fläche eingebaut')
+assert.doesNotMatch(app, /<KuerzungsHinweisFlaeche[^/>]*>[^<]/, 'App.tsx: Fläche ist ein Blatt, kein Wrapper')
+assert.match(app, /return \(\n\s+<div className=\{`flex min-h-full flex-col/, 'App.tsx: Wurzel bleibt ein div')
 
 console.log('titel-bei-kuerzung: ok')

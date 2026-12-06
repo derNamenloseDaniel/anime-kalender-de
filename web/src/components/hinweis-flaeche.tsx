@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type MouseEvent, type TouchEvent } from 'react'
 import { TooltipBlase, useBlasenPosition } from './tooltip-blase.tsx'
 import { useEinzigeBlase } from './tooltip-einzeln.ts'
 import { istGekuerzt } from '../lib/titel-bei-kuerzung.ts'
@@ -69,15 +69,21 @@ export function useFlaechenHinweis(selektor = '[data-hinweis]') {
 }
 
 /**
- * Die eine gemeinsame Fläche für alle gekürzten Kartentitel der App (`kuerzungsHinweis`): umschließt die ganze Seite,
- * hält Zustand und Blase an einer Stelle. Die Kinder sind Props und rendern bei Hover nicht neu.
+ * Die eine gemeinsame Fläche für alle gekürzten Kartentitel der App (`kuerzungsHinweis`): ein Blatt ohne Kinder, das
+ * Zustand und Blase hält und am Dokument lauscht. Kein Wrapper um die App: eine Komponentengrenze an der Wurzel hängt den
+ * Kopf neu ein und nimmt den Fokus mit (Issue 4072, `tools/ansicht-such-icon-fokus.mjs`). Die Zuhörer werden mit jedem
+ * Zeichnen neu gesetzt (nur beim Zeigen und Schließen), damit sie den aktuellen Zustand sehen.
  */
-export function KuerzungsHinweisFlaeche({ className, children }: { className: string; children: ReactNode }) {
+export function KuerzungsHinweisFlaeche() {
   const hinweis = useFlaechenHinweis('[data-hinweis-kuerzung]')
-  return (
-    <div className={className} {...hinweis.handler}>
-      {children}
-      {hinweis.blase}
-    </div>
-  )
+  useEffect(() => {
+    const an = (typ: string, name: keyof typeof hinweis.handler) => {
+      const f = (e: Event) => void (hinweis.handler[name] as (e: never) => unknown)(e as never)
+      document.addEventListener(typ, f, { passive: true })
+      return () => document.removeEventListener(typ, f)
+    }
+    const weg = [an('mouseover', 'onMouseOver'), an('mouseout', 'onMouseOut'), an('touchstart', 'onTouchStart'), an('click', 'onClick')]
+    return () => weg.forEach((f) => f())
+  })
+  return hinweis.blase
 }

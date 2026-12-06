@@ -100,7 +100,7 @@ export default function App() {
   const merkliste = { favorites, hidden, onToggleFavorite: toggle, onToggleHidden: toggleHidden }
 
   return (
-    <KuerzungsHinweisFlaeche className={`flex min-h-full flex-col ${fussAbstand(route.view)}`}>
+    <div className={`flex min-h-full flex-col ${fussAbstand(route.view)}`}>
       {kopf}
       <EinstellungenLazy
         offen={einstellungenOffen}
@@ -126,9 +126,10 @@ export default function App() {
       <Footer meta={data.meta} />
 
       <InstallDialog />
+      <KuerzungsHinweisFlaeche />
 
       {!!route.title && voll && <AppDetail {...merkliste} data={data} route={route} navigate={navigate} titleId={route.title} />}
-    </KuerzungsHinweisFlaeche>
+    </div>
   )
 }
 

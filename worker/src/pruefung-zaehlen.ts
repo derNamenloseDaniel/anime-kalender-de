@@ -233,9 +233,15 @@ export async function gemeldeteKarten(env: Env, erwartungen: Record<string, stri
 export async function erwartungsFelder(env: Env): Promise<Pick<Gemeldet, 'erwartet' | 'karten'>> {
   try {
     const erwartungen = await ladeErwartungen(env)
-    const gemeldet = new Set(await gemeldeteKarten(env, erwartungen).catch(() => []))
+    const gemeldet = new Set(
+      await gemeldeteKarten(env, erwartungen).catch((fehler) => {
+        console.error('erwartungsFelder: gemeldeteKarten nicht lesbar, Karten zählen als offen', fehler)
+        return [] as string[]
+      }),
+    )
     return { erwartet: new Set(Object.keys(erwartungen)), karten: { erwartungen, gemeldet } }
-  } catch {
+  } catch (fehler) {
+    console.error('erwartungsFelder: Erwartungen nicht lesbar, alle Suchen zählen als offen, keine Karte', fehler)
     return {}
   }
 }

@@ -83,6 +83,32 @@ function main() {
   const vorstand = vorstandLesen(wurzel, wert('--gegen'))
   const trend = vorstand.fehler ? [`Trend: ${vorstand.fehler}`] : [`Trend gegen ${vorstand.ref} (Stand ${vorstand.register.stand})`, ...trendZeilen(vorstand.register, register)]
   for (const zeile of trend) console.log(zeile)
+  for (const zeile of alteHandZeilen(register)) console.log(zeile)
+}
+
+/** Eine offene Hand-Zeile (`wer: hand:…`), die länger als so viele Tage offen ist, gilt als liegengeblieben: Hand-Arbeit hat keinen täglichen Sammler, der sie abbaut (Befund 05.12.2026: 14 Folgenzahl-Widersprüche seit 16.11., in keiner Liste). */
+export const ALT_TAGE_HAND = 14
+const ALT_IDS_MAX = 8
+
+/**
+ * Reine Logik (Register → Zeilen): je Hand-Art eine ⚠-Zeile mit Zahl, ältestem `seit` und den ersten Titel-IDs, wenn mindestens eine offene Zeile älter als
+ * `tage` (Standard {@link ALT_TAGE_HAND}) Tage ist (Alter = `register.stand` minus `seit`, genau 14 Tage zählt noch nicht). `behoben`/`abwesend` und auto/daniel-Arten zählen nie.
+ */
+export function alteHandZeilen(register, tage = ALT_TAGE_HAND) {
+  const je = new Map()
+  for (const z of register.zeilen) {
+    if (z.status !== 'offen' || !z.wer.startsWith('hand:')) continue
+    if ((Date.parse(register.stand) - Date.parse(z.seit)) / 86_400_000 <= tage) continue
+    const e = je.get(z.art) ?? { wer: z.wer, ids: [], seit: z.seit }
+    e.ids.push(z.t)
+    if (z.seit < e.seit) e.seit = z.seit
+    je.set(z.art, e)
+  }
+  return [...je].map(([art, e]) => {
+    const ids = e.ids.sort((a, b) => a - b)
+    const rest = ids.length > ALT_IDS_MAX ? ` … +${ids.length - ALT_IDS_MAX}` : ''
+    return `⚠ WARNUNG Mängel alt: ${art} (${e.wer}) ${ids.length} offen seit mehr als ${tage} Tagen, älteste seit ${e.seit}, Titel ${ids.slice(0, ALT_IDS_MAX).join(', ')}${rest}`
+  })
 }
 
 const git = (wurzel, ...argumente) => execFileSync('git', ['-C', wurzel, ...argumente], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] })

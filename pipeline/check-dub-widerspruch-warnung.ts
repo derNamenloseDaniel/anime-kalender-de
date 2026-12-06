@@ -1,10 +1,13 @@
 /**
  * Zusicherungen zu `lib/dub-widerspruch-warnung.ts` (Regel DD-12 am Bestand) und zum Prüfskript `check-dub-widerspruch-bestand.ts`:
  * die Auswahl (MotN ganze Staffel, CR-Katalog „kein Deutsch“, Handbeleg und Urteil darüber, Teilbereiche), der Nenner, die Warnzeile samt Kürzung
- * und das Skript als Prozess am echten Bestand (nur die Form: Exit 0, Ergebniszeile, Schlusszeile, Warnzeile genau dann, wenn die Zahl über 0 liegt).
+ * und das Skript als Prozess in einer Wegwerf-Wurzel (`AK_ROOT`, liest nie den echten Bestand): Exit 0, Ergebniszeile, Schlusszeile, Warnzeile nur mit Treffer.
  * Fixture-Bestand, Kennungen ab 900000.
  */
 import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Bestand } from '../tools/daten-detektiv/laden.ts'
 import { dubWiderspruchStand, dubWiderspruchZeilen, WARNUNG_WEGE } from './lib/dub-widerspruch-warnung.ts'
@@ -80,16 +83,28 @@ console.log('\nDD-12 Warnung: Kürzung')
   pruefe('ohne Treffer: nur die Ergebniszeile', leer.length === 1 && leer[0] === 'Weg „deutsch“ gegen Zweitquelle (0 Wege geprüft): 0', leer)
 }
 
-console.log('\nDD-12 Warnung: Prüfskript als Prozess (echter Bestand, nur die Form)')
+console.log('\nDD-12 Warnung: Prüfskript als Prozess (Wegwerf-Wurzel)')
 {
   const repo = fileURLToPath(new URL('..', import.meta.url))
-  const r = spawnSync(process.execPath, [`${repo}node_modules/tsx/dist/cli.mjs`, `${repo}pipeline/check-dub-widerspruch-bestand.ts`], { cwd: repo, encoding: 'utf8', timeout: 120_000, windowsHide: true })
-  const zeilen = `${r.stdout}`.trimEnd().split('\n')
-  const erste = /^Weg „deutsch“ gegen Zweitquelle \((\d+) Wege geprüft\): (\d+)$/.exec(zeilen[0] ?? '')
-  pruefe('Exit 0, Schlusszeile VERSTÖSSE: 0', r.status === 0 && zeilen[zeilen.length - 1] === 'VERSTÖSSE: 0', `${r.stdout}${r.stderr}`)
-  pruefe('erste Zeile nennt die Zahl der geprüften Wege (über 0) und die der Treffer', !!erste && Number(erste[1]) > 0, zeilen[0])
-  const warnungen = zeilen.filter((z) => z.includes('⚠ WARNUNG')).length
-  pruefe('genau dann eine Warnzeile, wenn die Trefferzahl über 0 liegt', !!erste && warnungen === (Number(erste[2]) > 0 ? 1 : 0), zeilen)
+  const wurzel = mkdtempSync(join(tmpdir(), 'dub-widerspruch-'))
+  mkdirSync(join(wurzel, 'public/data'), { recursive: true })
+  mkdirSync(join(wurzel, 'data'), { recursive: true })
+  const fuehre = (deutsch: boolean): { status: number | null; ausgabe: string; zeilen: string[] } => {
+    writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify([titel(900301, [weg('netflix', NF(900301))]), titel(900302, [weg('netflix', NF(900302))])]))
+    writeFileSync(join(wurzel, 'data/motn-tonspur.json'), JSON.stringify([motn(900301, 'netflix', 1, 12, deutsch), motn(900302, 'netflix', 1, 12, deutsch)]))
+    const r = spawnSync(process.execPath, [join(repo, 'node_modules/tsx/dist/cli.mjs'), join(repo, 'pipeline/check-dub-widerspruch-bestand.ts')], { cwd: wurzel, env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8', timeout: 120_000, windowsHide: true })
+    return { status: r.status, ausgabe: `${r.stdout}${r.stderr}`, zeilen: `${r.stdout}`.trimEnd().split('\n') }
+  }
+  try {
+    const mit = fuehre(false)
+    pruefe('mit Treffern: Exit 0, Ergebniszeile „2 Wege geprüft“ und Zahl 2, genau eine Warnzeile mit beiden Wegen, Schlusszeile VERSTÖSSE: 0',
+      mit.status === 0 && mit.zeilen[0] === 'Weg „deutsch“ gegen Zweitquelle (2 Wege geprüft): 2' && mit.zeilen.filter((z) => z.includes('⚠ WARNUNG')).length === 1 && mit.ausgabe.includes('(900301|netflix, 900302|netflix)') && mit.zeilen[mit.zeilen.length - 1] === 'VERSTÖSSE: 0', mit.ausgabe)
+    const ohne = fuehre(true)
+    pruefe('ohne Treffer: Exit 0, Zahl 0, keine Warnzeile, nur Ergebnis- und Schlusszeile',
+      ohne.status === 0 && ohne.zeilen.length === 2 && ohne.zeilen[0] === 'Weg „deutsch“ gegen Zweitquelle (2 Wege geprüft): 0' && !ohne.ausgabe.includes('⚠ WARNUNG') && ohne.zeilen[1] === 'VERSTÖSSE: 0', ohne.ausgabe)
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
 }
 
 if (verletzt) {

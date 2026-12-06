@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { raeumeVerwaisteBaeume, verwaisteBaeume } from './bau-vergleich-reste.mjs'
@@ -107,6 +107,17 @@ try {
   assert.ok(existsSync(fremdName) && existsSync(lebend), 'Fremdname und frischer Baum bleiben')
   assert.ok(!eintraege().includes('baum-alt-reg'), 'Registrierung ist nach prune weg')
   git('worktree', 'add', '--quiet', '--detach', altReg, sha)
+  // Verdrahtung der Hauptskripte (Exit im Hauptteil, nicht importierbar): jeder Aufruf trägt Ablage und echte Zeit.
+  const aufruf = 'raeumeVerwaisteBaeume(git, ABLAGE, Date.now())'
+  const quelle = (name) => readFileSync(path.join(import.meta.dirname, name), 'utf8')
+  const zaehle = (text, muster) => text.split(muster).length - 1
+  const bau = quelle('bau-vergleich.mjs')
+  const panel = quelle('panel-vergleich.mjs')
+  assert.equal(zaehle(bau, aufruf), 2, 'bau-vergleich: Aufruf in entferneBaum und im Hauptablauf')
+  assert.equal(zaehle(bau, 'raeumeVerwaisteBaeume('), 2, 'bau-vergleich: kein Aufruf mit anderer Form')
+  assert.ok(bau.indexOf('await wartAufSchwerenLauf(') < bau.lastIndexOf(aufruf), 'bau-vergleich: Räumen erst nach der Sperre')
+  assert.equal(zaehle(panel, aufruf), 1, 'panel-vergleich: Aufruf in entferneBaum')
+  assert.equal(zaehle(panel, 'raeumeVerwaisteBaeume('), 1, 'panel-vergleich: kein Aufruf mit anderer Form')
   console.log('bau-vergleich-reste: ok')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

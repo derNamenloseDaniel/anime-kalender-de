@@ -11,7 +11,7 @@
  * **Ausnahme (Daniel, 06.12.2026, JoJo Steel Ball Run):** Hat eine frühere Staffel derselben Reihe deutschen Ton belegt und liegt der Start
  * höchstens 60 Tage zurück, gibt auch `offen` eine Meldung („deutsche Fassung noch nicht angekündigt“, `omu: 'synchro-offen-reihe'`).
  */
-import type { NewsEintrag, NewsMeldung, Release, Title } from '../../shared/types.ts'
+import { PLATFORMS, type NewsEintrag, type NewsMeldung, type Release, type Title } from '../../shared/types.ts'
 import { hostVon } from '../../shared/quelle.ts'
 import { hatDeutsch } from '../../shared/saison.ts'
 import { todayIso } from '../../shared/time.ts'
@@ -34,18 +34,18 @@ export function omuMeldungen(
     const a = t.ankuendigung ?? ankuendigungen.get(t.id)
     if (!a) continue
     /* „keine Synchro angekündigt“ allein ist eine Aussage über Untertitel: nicht für Besucher (26.11.2026) — außer die Reihe hat deutschen Ton belegt und der Start ist nicht länger als 60 Tage her (06.12.2026). */
-    const reihe = a.synchro === 'offen' && ankuendigungFrisch(a.omuAb, heute ?? todayIso()) && fruehereStaffelMitDeutsch(t, alle)
+    const reihe = a.synchro === 'offen' && ankuendigungFrisch(a.omuAb, heute ?? todayIso()) && (a.erwartet !== undefined || fruehereStaffelMitDeutsch(t, alle))
     if (a.synchro !== 'angekuendigt' && !reihe) continue
     raus.push({
-      schluessel: `omu:${t.id}:${a.platform}:${a.omuAb}${reihe ? ':reihe' : ''}`,
+      schluessel: `omu:${t.id}:${a.platform}:${a.omuAb}${reihe ? (a.erwartet ? ':erwartet' : ':reihe') : ''}`,
       fallback: a.stand,
       art: 'angekuendigt',
       titel: t,
       platform: a.platform,
       datum: a.omuAb,
       quelle: a.quellen[0],
-      belege: a.quellen.map((url) => ({ url, name: hostVon(url) })),
-      omu: reihe ? 'synchro-offen-reihe' : 'synchro-angekuendigt',
+      belege: [...a.quellen.map((url) => ({ url, name: hostVon(url) })), ...(reihe && a.erwartet ? [{ url: a.erwartet.beleg, name: `Vorstaffel bei ${PLATFORMS[a.platform]?.name ?? a.platform}` }] : [])],
+      omu: reihe ? (a.erwartet ? 'synchro-erwartet' : 'synchro-offen-reihe') : 'synchro-angekuendigt',
     })
   }
   return raus
@@ -55,7 +55,7 @@ type Start = Pick<Title, 'jpStart' | 'jpYear'>
 const startJahr = (t: Start): number | undefined => t.jpYear ?? (t.jpStart ? Number(t.jpStart.slice(0, 4)) : undefined)
 
 /** Begann `u` vor `t`? Mit beiden Starttagen zählt der Tag, sonst nur das Jahr (gleiches Jahr ohne Tage ist nicht früher); ohne Angabe nie. */
-function begannVor(u: Start, t: Start): boolean {
+export function begannVor(u: Start, t: Start): boolean {
   if (u.jpStart && t.jpStart) return u.jpStart < t.jpStart
   const [ju, jt] = [startJahr(u), startJahr(t)]
   return ju !== undefined && jt !== undefined && ju < jt

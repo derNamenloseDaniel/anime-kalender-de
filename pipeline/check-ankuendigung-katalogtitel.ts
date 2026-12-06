@@ -7,7 +7,7 @@
  */
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { Title } from '../shared/types.ts'
+import type { Release, Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
@@ -37,12 +37,12 @@ const titel = (id: number, extra: Partial<Title> = {}): Title =>
   ({ id, slug: `t-${id}`, titleEn: `Titel ${id}`, format: 'ONA', jpYear: 2027, streams: [], watchLinks: [], ...extra }) as unknown as Title
 
 /* ---------- (i) Panel: der echte Kasten ---------- */
-async function kasten(t: Title): Promise<{ text: string; links: string[] }> {
+async function kasten(t: Title, releases: Release[] = []): Promise<{ text: string; links: string[] }> {
   const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({ src: '', srcset: '', sizes: '', decode: () => Promise.resolve() }))
-  const antwort = berechneAntwort({ title: t, releases: [], today: '2026-12-06', jetzt: new Date('2026-12-06T10:00:00Z') })!
+  const antwort = berechneAntwort({ title: t, releases, today: '2026-12-06', jetzt: new Date('2026-12-06T10:00:00Z') })!
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   await act(async () => {
-    wurzel.render(h(AntwortKasten, { antwort, title: t, t: translate as never, today: '2026-12-06', releases: [] }))
+    wurzel.render(h(AntwortKasten, { antwort, title: t, t: translate as never, today: '2026-12-06', releases }))
   })
   await act(async () => {
     await Promise.resolve()

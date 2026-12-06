@@ -130,6 +130,7 @@ export function newsSatz(m: NewsMeldung): string {
         : `Folge ${m.von} auf Deutsch bei ${anbieter}`
     case 'angekuendigt':
       if (m.omu && !m.datum) return `Deutsche Synchro angekündigt: ${synchroOhneTagWas(m)}`
+      if (m.omu === 'synchro-erwartet') return `Start am ${datum}${anbieter ? ` bei ${anbieter}` : ''}, deutsche Synchro erwartet: die Vorstaffel lief dort auf Deutsch`
       if (m.omu === 'synchro-offen-reihe') return `Start am ${datum}${anbieter ? ` bei ${anbieter}` : ''}, deutsche Fassung noch nicht angekündigt`
       if (m.omu) return `Deutsche Synchro angekündigt${anbieter ? ` bei ${anbieter}` : ''}`
       if (m.platform === 'tv' && m.datum) return `${m.premiere ? 'Deutsche TV-Premiere' : 'Im TV'}${m.anbieter ? ` bei ${m.anbieter}` : ''} am ${['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][new Date(`${m.datum}T12:00:00Z`).getUTCDay()]}, den ${datum}`

@@ -69,9 +69,10 @@ export interface IcsOptions {
 }
 
 /** Kennzeichnung eines Termins ohne belegte Synchro (10.10.2026, wie `Marken.tsx`); gilt für ICS und Newsletter. */
-export const SPRACHE_MARKE = { offen: 'Synchro offen' } as const
+export const SPRACHE_MARKE = { offen: 'Synchro offen', erwartet: 'Synchro erwartet' } as const
 export const SPRACHE_HINWEIS = {
   offen: 'Synchro offen: Der Termin ist belegt, eine deutsche Synchro nicht.',
+  erwartet: 'Synchro erwartet: Der Termin ist belegt, eine deutsche Synchro nicht; die Vorstaffel lief beim selben Anbieter auf Deutsch.',
 } as const
 
 /** Ein Katalogdatum sagt, seit wann der Anbieter den Titel führt, nicht wann die deutsche Fassung erschien. */

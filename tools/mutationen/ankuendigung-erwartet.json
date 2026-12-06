@@ -1,0 +1,438 @@
+[
+  {
+    "name": "Ableitung: Angekündigt/andere Aussage wie offen behandelt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "a.synchro !== 'offen' ||",
+        "ersetze": "false ||"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: Nein-Beleg ignoriert",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": " || nein.has(neinSchluessel(t.id, a.platform))",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: Nein-Beleg einer anderen Staffel gilt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "nein.has(neinSchluessel(t.id, a.platform))",
+        "ersetze": "nein.has(neinSchluessel(190327, a.platform))"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: spätere Staffel zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "u.id !== t.id && begannVor(u, t))",
+        "ersetze": "u.id !== t.id)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: anderer Anbieter zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "s.platform === a.platform && s.dub === true && !s.dubAbgeleitet && https(s.url))",
+        "ersetze": "s.dub === true && !s.dubAbgeleitet && https(s.url))"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: Beleg ohne https",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": " && https(s.url))",
+        "ersetze": ")"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: abgeleiteter Ton am Weg zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "s.dub === true && !s.dubAbgeleitet && https(s.url))",
+        "ersetze": "s.dub === true && https(s.url))"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: früheste statt späteste Vorstaffel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "(y.jpStart ?? `${y.jpYear}`).localeCompare(x.jpStart ?? `${x.jpYear}`)",
+        "ersetze": "(x.jpStart ?? `${x.jpYear}`).localeCompare(y.jpStart ?? `${y.jpYear}`)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: Belegtag aus dem falschen Teil",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "dubBeleg?.split('@')[1]",
+        "ersetze": "dubBeleg?.split('@')[0]"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Nein-Belege: auch Einträge ohne Urteil",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "e.dub === false &&",
+        "ersetze": "e.dub !== true &&"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Erwartung braucht noch die Reihe in der Liste",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "(a.erwartet !== undefined || fruehereStaffelMitDeutsch(t, alle))",
+        "ersetze": "(a.erwartet === undefined || fruehereStaffelMitDeutsch(t, alle))"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Schlüssel ohne :erwartet",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "reihe ? (a.erwartet ? ':erwartet' : ':reihe') : ''",
+        "ersetze": "reihe ? ':reihe' : ''"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Kennzeichen immer offen-reihe",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "omu: reihe ? (a.erwartet ? 'synchro-erwartet' : 'synchro-offen-reihe') : 'synchro-angekuendigt'",
+        "ersetze": "omu: reihe ? 'synchro-offen-reihe' : 'synchro-angekuendigt'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Beleg der Vorstaffel fehlt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "...(reihe && a.erwartet ? [",
+        "ersetze": "...(false ? ["
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Meldung: Beleg der Vorstaffel falsch benannt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "`Vorstaffel bei ${",
+        "ersetze": "`Quelle bei ${"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kasten: Zeile „erwartet“ nie gewählt",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "a.erwartet ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen'",
+        "ersetze": "'antwort.ankuendigungOffen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kasten: Grundzeile fehlt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-offen-quelle.tsx",
+        "suche": "{a.erwartet && (",
+        "ersetze": "{false && ("
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kasten: Grundzeile verlinkt die Quelle statt des Belegs",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-offen-quelle.tsx",
+        "suche": "href={a.erwartet.beleg}",
+        "ersetze": "href={url}"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Antwort: Termin „erwartet“ zählt als deutscher Termin",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-berechnen.ts",
+        "suche": "r.sprache !== 'erwartet'",
+        "ersetze": "r.sprache !== 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Monat statt Tag erzeugt einen Termin",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": "a.omuAb.length !== 10",
+        "ersetze": "a.omuAb.length === 10"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Frist ignoriert",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": " || !ankuendigungFrisch(a.omuAb, heute)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Anbieter egal beim Vorrang",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": "vorhanden.some((r) => r.titleId === t.id && r.platform === a.platform)",
+        "ersetze": "vorhanden.some((r) => r.titleId === t.id)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Doppelte nicht abgefangen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": " || raus.some((r) => r.titleId === t.id && r.platform === a.platform)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Kennzeichen „offen“ statt „erwartet“",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": "sprache: 'erwartet',",
+        "ersetze": "sprache: 'offen',"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Quelle fehlt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": "sources: a.quellen,",
+        "ersetze": "sources: [],"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Termin: Folgenzahl nicht übernommen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-8-erwartet-termine.ts",
+        "suche": "...(t.episodes ? { episodeCount: t.episodes } : {})",
+        "ersetze": "...({})"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kalender: erwartet nicht bis in den Eintrag gereicht",
+    "aenderungen": [
+      {
+        "datei": "shared/logic.ts",
+        "suche": "release.sprache === 'offen' || release.sprache === 'erwartet'",
+        "ersetze": "release.sprache === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "ICS: Hinweistext erwartet fehlt",
+    "aenderungen": [
+      {
+        "datei": "shared/ics.ts",
+        "suche": "Synchro erwartet: Der Termin ist belegt, eine deutsche Synchro nicht; die Vorstaffel lief beim selben Anbieter auf Deutsch.",
+        "ersetze": "Synchro offen: Der Termin ist belegt, eine deutsche Synchro nicht."
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kachel: Marke sagt immer offen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/Marken.tsx",
+        "suche": "t(event.sprache === 'erwartet' ? 'kal.synchroErwartet' : 'kal.synchroOffen')",
+        "ersetze": "t('kal.synchroOffen')"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Texte: Satz „erwartet“ fehlt",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/news-text.ts",
+        "suche": "m.omu === 'synchro-erwartet') return t('news.omuErwartet'",
+        "ersetze": "m.omu === 'synchro-erwartetX') return t('news.omuErwartet'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Texte: Kurzform „erwartet“ fehlt",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/news-text.ts",
+        "suche": "m.omu === 'synchro-erwartet') return t('news.kurz.omuErwartet'",
+        "ersetze": "m.omu === 'synchro-erwartetX') return t('news.kurz.omuErwartet'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Texte: Mail „erwartet“ fehlt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/mail-abschnitte.ts",
+        "suche": "if (m.omu === 'synchro-erwartet') return",
+        "ersetze": "if (m.omu === 'synchro-erwartetX') return"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Texte: Grund fehlt im Satz",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/i18n-spaet.ts",
+        "suche": ", deutsche Synchro erwartet: die Vorstaffel lief dort auf Deutsch",
+        "ersetze": ", deutsche Synchro erwartet"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Kontrolle (unmutiert, muss grün bleiben)",
+    "aenderungen": [],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  }
+]

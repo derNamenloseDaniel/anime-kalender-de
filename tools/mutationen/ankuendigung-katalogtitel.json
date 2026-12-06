@@ -17,8 +17,8 @@
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
-        "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'offen'",
-        "ersetze": "antwortArt === 'ohne' && t.ankuendigung?.synchro === 'offen'"
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt === 'ohne' && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'"
       }
     ],
     "tests": [
@@ -30,8 +30,8 @@
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
-        "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'offen'",
-        "ersetze": "antwortArt !== undefined && !t.westlich && t.ankuendigung?.synchro === 'offen'"
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt !== undefined && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'"
       }
     ],
     "tests": [
@@ -225,8 +225,21 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ankuendigungOffen(title, 'ohne') ? ankuendigungOffenZeile(ankuendigung, T)",
-        "ersetze": "false ? ankuendigungOffenZeile(ankuendigung, T)"
+        "suche": "if (offen) [neben, nebenTitel]",
+        "ersetze": "if (false && offen) [neben, nebenTitel]"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigungOffen: Synchro ohne Tag nicht ausgenommen",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'offen'"
       }
     ],
     "tests": [

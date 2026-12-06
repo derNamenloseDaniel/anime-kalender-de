@@ -486,17 +486,17 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
   const ohneTag = ohneTagVon(title)
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? (ankuendigungOffen(title, 'ohne') ? ankuendigungOffenZeile(ankuendigung, T) : ankuendigungZeile(ankuendigung, T)) : deSeitZeile(title, T, true)
-  /* Bei offener Fassung steht Quelle und Stand als Link unter der Zeile (`KastenKopfblock`), nicht noch einmal als Hinweis. */
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
-    : ankuendigung && ankuendigungOffen(title, 'ohne')
-      ? undefined
-      : ankuendigung
+    : ankuendigung
       ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
+  /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
+  const offen = ankuendigungOffen(title, antwort.art)
+  if (offen) [neben, nebenTitel] = [ankuendigungOffenZeile(offen, T), undefined]
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */
   gedaempft = !titelSynchroAngekuendigt(title)
   zaehl = ''

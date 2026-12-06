@@ -65,6 +65,8 @@ console.log('\nPanel (Antwortkasten):')
   pruefe('Nur der Monat bekannt: „Netflix ab Januar 2027 · …“', monat.text.includes('Netflix ab Januar 2027 · deutsche Fassung noch offen'), monat.text)
   const angekuendigt = await kasten(titel(220624, { ohneSynchro: true, ankuendigung: ank('angekuendigt') } as Partial<Title>))
   pruefe('Gegenfall: angekündigte Synchro zeigt nicht „noch offen“ und keinen Offen-Link', !angekuendigt.text.includes('deutsche Fassung noch offen') && !angekuendigt.links.includes(QUELLE), angekuendigt)
+  const mitVerlag = await kasten({ ...katalog, id: 220627, synchroAnkuendigung: { anbieter: 'KSM', zeitraum: '2027', quelle: 'https://www.anime2you.de/x', stand: '2026-08-02' } } as unknown as Title)
+  pruefe('Gegenfall: Synchro ohne Tag vom Verlag trägt die Zeile, nicht „noch offen“, und kein zweiter Quellenlink', mitVerlag.text.includes('KSM · 2027') && !mitVerlag.text.includes('deutsche Fassung noch offen') && !mitVerlag.links.includes(QUELLE), mitVerlag)
   const ohne = await kasten(titel(220625, { ohneSynchro: true } as Partial<Title>))
   pruefe('Gegenfall: ohne Ankündigung keine Zeile, kein Link', !ohne.text.includes('noch offen') && ohne.links.length === 0, ohne)
   const westlich = await kasten({ ...katalog, id: 220626, westlich: true } as Title)
@@ -74,7 +76,8 @@ console.log('\nPanel (Auswahl der Zeile):')
 {
   const t = { ankuendigung: ank('offen') }
   pruefe('ankuendigungOffen: nur bei Antwort „ohne“', ankuendigungOffen(t, 'ohne') !== undefined && ankuendigungOffen(t, 'laeuft') === undefined && ankuendigungOffen(t, undefined) === undefined)
-  pruefe('ankuendigungOffen: nur bei offener Fassung, nie bei westlich', ankuendigungOffen({ ankuendigung: ank('angekuendigt') }, 'ohne') === undefined && ankuendigungOffen({ ...t, westlich: true }, 'ohne') === undefined)
+  pruefe('ankuendigungOffen: hat der Verlag eine Synchro ohne Tag angekündigt, trägt der Kasten diese Zeile', ankuendigungOffen({ ...t, synchroAnkuendigung: { anbieter: 'KSM', zeitraum: '2027', zitat: 'x', quelle: 'https://x', stand: '2026-08-02' } as never }, 'ohne') === undefined)
+  pruefe('ankuendigungOffen: nur bei offener Fassung, nie bei westlich',ankuendigungOffen({ ankuendigung: ank('angekuendigt') }, 'ohne') === undefined && ankuendigungOffen({ ...t, westlich: true }, 'ohne') === undefined)
 }
 
 /* ---------- (ii) News ---------- */

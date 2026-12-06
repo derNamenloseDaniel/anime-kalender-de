@@ -110,8 +110,8 @@ export const ankuendigungOhneTermin = (t: { westlich?: true; ankuendigung?: Anku
  * (Daniel, 06.12.2026, JoJo Steel Ball Run 4th–6th Stage: „es fehlt … belege für den 25.06.2027“). Kein Termin, kein Deutsch-Zeichen:
  * der Kasten nennt Anbieter und Start, sagt „deutsche Fassung noch offen“ und verlinkt die Quelle. Gilt auch für Titel nur im Katalog.
  */
-export const ankuendigungOffen = (t: { westlich?: true; ankuendigung?: Ankuendigung }, antwortArt: string | undefined): Ankuendigung | undefined =>
-  antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'offen' ? t.ankuendigung : undefined
+export const ankuendigungOffen = (t: { westlich?: true; ankuendigung?: Ankuendigung; synchroAnkuendigung?: SynchroAnkuendigung }, antwortArt: string | undefined): Ankuendigung | undefined =>
+  antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen' ? t.ankuendigung : undefined // eine Synchro ohne Tag (Verlag) hat die Zeile schon
 
 type Uebersetze = (k: string, v?: Record<string, string | number>) => string
 

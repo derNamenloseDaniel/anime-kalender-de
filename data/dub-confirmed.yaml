@@ -42555,3 +42555,26 @@
   kanalMessung: nein
   checkedAt: '2026-12-05'
   note: "Tonspuren: 日本語 — Amazon-Seite B0DJKGJQ7K: alle 12 Folgen geprüft, Abos: animedigitalde, zugang=abo_und_kauf, gti=amzn1.dv.gti.d0f07105-ea37-4e84-8cbf-e8197a865145 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# --- Anime2You-Automatik, 2026-12-06: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 142770
+  title: "Suzume"
+  platform: disneyplus
+  dub: true
+  checkedAt: '2026-12-06'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/ (2026-12-01): „»Suzume« Laufzeit: 121 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 133845
+  title: "Overlord: The Sacred Kingdom"
+  platform: aniverse
+  dub: true
+  checkedAt: '2026-12-06'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/ (2026-12-03): „»Overlord: The Sacred Kingdom« Laufzeit: 135 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 20701
+  title: "Wolf Girl & Black Prince"
+  platform: aniverse
+  dub: true
+  checkedAt: '2026-12-06'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/ (2026-12-03): „»Wolf Girl and Black Prince« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

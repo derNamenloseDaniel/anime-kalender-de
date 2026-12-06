@@ -7,6 +7,7 @@
  *   node tools/tageskennzahlen.mjs --anhaengen [--von=…] [--bis=…]   Regelfall: nur diese Tage ersetzen/einsortieren, Rest bleibt; ohne --von ab dem Tag nach der letzten Zeile
  *
  * Voraussetzung: git-Verlauf ab `--von` (bei flachem Klon: git fetch --shallow-since=<von minus 2 Tage> origin main).
+ * `laeufeJeWorkflow` je Tag (Rechnung in tageskennzahlen-workflows.mjs): aus den geholten Läufen, dazu höchstens 15 Jobs-Abrufe je Tag für die Top-Fehlschritte.
  * Fehlt eine Kennzahl (Datei am Tag nicht vorhanden, keine Läufe), fehlt das Feld; nie geschätzt.
  */
 import { spawnSync } from 'node:child_process'

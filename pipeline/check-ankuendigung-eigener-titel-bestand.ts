@@ -6,6 +6,7 @@
  * `--titles=<Datei>`, `--katalog=<Datei>` und `--releases=<Datei>` ersetzen die Dateien, nur für Prozesstests.
  * Aufruf: npx tsx pipeline/check-ankuendigung-eigener-titel-bestand.ts
  */
+import { melde } from './lib/quarantaene.ts'
 import { readJson } from './lib/util.ts'
 
 const ID = 220622
@@ -31,5 +32,7 @@ pruefe('220622 trägt die Ankündigung mit Starttag 2027-06-25', t?.ankuendigung
 pruefe('220622 hat einen Netflix-Termin am 2027-06-25', termine.some((r) => r.platform === 'netflix' && r.schedule?.firstEpisodeDate === '2027-06-25'), termine)
 pruefe('220622 steht nicht zusätzlich in ohne-synchro.json', !katalog.some((x) => x.id === ID))
 
+/* Titelmarke (`tools/bestand-marken.test.mjs`): der Bau stellt den einen benannten Titel zurück, statt dass die Prüfung den ganzen Bestandsbau sperrt. */
+if (verstoesse) melde(ID, 'ankuendigung-eigener-titel', 'angekündigter Titel fehlt im Hauptbestand oder steht doppelt als Katalogtitel')
 console.log(`VERSTÖSSE: ${verstoesse}`)
 process.exit(verstoesse ? 1 : 0)

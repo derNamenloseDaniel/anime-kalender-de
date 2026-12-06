@@ -308,7 +308,7 @@ if (process.platform !== "win32") {
     rmSync(pidDatei, { force: true })
     writeFileSync(join(ordner, "m-kill.json"), JSON.stringify(mutanten))
     const args = [laeufer, join(ordner, "m-kill.json"), "--cwd", ordner, "--timeout", "60", "--test", `${knoten} hang.mjs`]
-    const kind = spawn(process.execPath, args, { stdio: "ignore" })
+    const kind = spawn(process.execPath, args, { stdio: "ignore", timeout: 120_000 })
     const ende = new Promise((fertig) => kind.on("close", (code, signal) => fertig({ code, signal })))
     for (let i = 0; i < 100 && !existsSync(pidDatei); i++) await warte(100)
     assert.ok(existsSync(pidDatei), "Mutant wurde nicht gestartet")

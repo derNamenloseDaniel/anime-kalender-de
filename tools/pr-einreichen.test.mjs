@@ -87,7 +87,7 @@ const git = (ordner, ...args) => {
  * Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT und PR_BASIS, Zweige des Remotes, Label.
  * `zug`: 'an'/'aus' legt tools/zug-aktiv.mjs samt Schalterdatei ab (ohne: Werkzeug fehlt, gilt aus); `zweigeOrigin`, `prBasis`, `label` steuern die Attrappe.
  */
-function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', titel = 'Titel', text = 'Text', betreff = '' } = {}) {
+function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', titel = 'Titel', text = 'Text', betreff = [] } = {}) {
   const wurzel = mkdtempSync(join(tmpdir(), 'pr-einreichen-'))
   try {
     const remote = join(wurzel, 'remote.git')
@@ -111,13 +111,15 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     writeFileSync(join(arbeit, 'a.txt'), 'a\n')
     git(arbeit, 'add', '.')
     git(arbeit, 'commit', '-q', '-m', 'x')
-    if (betreff) {
-      // Basis auf origin (main und zug) = erster Commit; der Zweig trägt darüber einen Commit mit dem gewünschten Betreff
+    if (betreff.length) {
+      // Basis auf origin (main und zug) = erster Commit; der Zweig trägt darüber Commits mit den gewünschten Betreffen
       git(arbeit, 'push', '-q', 'origin', `${zweig}:main`, `${zweig}:zug`)
       git(arbeit, 'fetch', '-q', 'origin')
-      writeFileSync(join(arbeit, 'b.txt'), 'b\n')
-      git(arbeit, 'add', 'b.txt')
-      git(arbeit, 'commit', '-q', '-m', betreff)
+      for (const [i, b] of betreff.entries()) {
+        writeFileSync(join(arbeit, `b${i}.txt`), 'b\n')
+        git(arbeit, 'add', `b${i}.txt`)
+        git(arbeit, 'commit', '-q', '-m', b)
+      }
     }
     writeFileSync(join(bin, 'gh-attrappe.mjs'), ATTRAPPE)
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\nexec "${process.execPath}" "${join(bin, 'gh-attrappe.mjs')}" "$@"\n`)
@@ -279,7 +281,7 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   assert.equal(a.exit, 0, a.aus)
   assert.equal(titelAn(a), 'title=Mängel Filme: Zugabe', 'Zweigname als Titel: erste Textzeile gilt')
   assert.match(a.aus, /Titel „docs\/maengel-filme-zugabe-0712“ ist der Zweigname/, 'Ersetzung wird gesagt')
-  const b = szenario({ zweig, titel: zweig, text: zweig, betreff: 'Erster Betreff des Zweigs', zug: 'an' })
+  const b = szenario({ zweig, titel: zweig, text: zweig, betreff: ['Erster Betreff des Zweigs', 'Zweiter Betreff'], zug: 'an' })
   assert.equal(b.exit, 0, b.aus)
   assert.equal(titelAn(b), 'title=Erster Betreff des Zweigs', 'Text ist auch der Zweigname: erster Commit-Betreff gilt')
   assert.equal(b.prText, zweig, 'Vorprüfung bekommt den Text unverändert')
@@ -290,6 +292,12 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   assert.equal(anlegen(c.aufrufe).length, 0, 'nichts angelegt')
   const d = szenario({ zweig: 'fix/test', titel: 'fix/test', text: 'fix/test' })
   assert.equal(d.exit, 1, 'Titel und Text gleich dem Zweignamen: Abbruch')
+  // Zweigname ohne Schrägstrich: nur der Vergleich mit dem Zweig fängt ihn; ein anderes Pfad-Wort (fremder Zweigname) fängt nur die Form
+  const f = szenario({ zweig: 'meinzweig', titel: 'meinzweig', text: '' })
+  assert.equal(f.exit, 1, 'Zweigname ohne Schrägstrich als Titel: Abbruch')
+  const g = szenario({ zweig: 'fix/test', titel: 'docs/anderer-zweig-name', text: 'Echte Zeile' })
+  assert.equal(g.exit, 0, g.aus)
+  assert.equal(titelAn(g), 'title=Echte Zeile', 'Titel in Zweigform (auch fremder Name): ersetzt')
   for (const titel of ['Mängel Filme: Zugabe', 'tools/a.mjs: Titel mit Leerzeichen']) {
     const e = szenario({ zweig, titel, text: 'Anderer Text' })
     assert.equal(e.exit, 0, e.aus)

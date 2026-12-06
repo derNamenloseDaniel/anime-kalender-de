@@ -1,0 +1,18 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node tools/pr-einreichen.test.mjs", "node tools/pr-vorpruefung.test.mjs"], "aenderungen": [] },
+
+  { "name": "titel: Prüfung nie (Zweigname bleibt Titel)", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "if ! titel_taugt \"$TITEL\"; then", "ersetze": "if false; then" }] },
+  { "name": "titel: Vergleich mit dem Zweignamen fehlt", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "[ \"$1\" != \"$ZWEIG\" ] && ", "ersetze": "" }] },
+  { "name": "titel: Zweigform-Prüfung fehlt", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": " && ! printf '%s' \"$1\" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$'", "ersetze": "" }] },
+  { "name": "titel: erste Textzeile nie genommen", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "if titel_taugt \"$erste_zeile\"; then", "ersetze": "if false; then" }] },
+  { "name": "titel: Commit-Betreff nie genommen", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "if titel_taugt \"$betreff\"; then", "ersetze": "if false; then" }] },
+  { "name": "titel: letzter statt erster Commit-Betreff", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "git log --reverse --format=%s", "ersetze": "git log --format=%s" }] },
+  { "name": "titel: kein Abbruch ohne brauchbaren Titel", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "if [ -z \"$TITEL\" ]; then", "ersetze": "if false; then" }] },
+  { "name": "titel: Ersetzung nicht gemeldet", "tests": ["node tools/pr-einreichen.test.mjs"], "aenderungen": [{ "datei": "tools/pr-einreichen.sh", "suche": "echo \"⚠ Titel „$ALT_TITEL“ ist der Zweigname;", "ersetze": ": \"⚠ Titel „$ALT_TITEL“ ist der Zweigname;" }] },
+
+  { "name": "eingabe: --text nie gelesen", "tests": ["node tools/pr-vorpruefung.test.mjs"], "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (arg) return { titel, text: arg", "ersetze": "if (false) return { titel, text: arg" }] },
+  { "name": "eingabe: PR_TEXT nie gelesen", "tests": ["node tools/pr-vorpruefung.test.mjs"], "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (env.PR_TEXT) return", "ersetze": "if (false) return" }] },
+  { "name": "eingabe: Titel gilt nicht als Text", "tests": ["node tools/pr-vorpruefung.test.mjs"], "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "return { titel, text: titel, quelle: '--titel' }", "ersetze": "return { titel, text: '', quelle: '--titel' }" }] },
+  { "name": "eingabe: Meldung ohne die drei Wege", "tests": ["node tools/pr-vorpruefung.test.mjs"], "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (!text.trim()) rot.push(LEER_MELDUNG)", "ersetze": "if (!text.trim()) rot.push('PR-Text ist leer.')" }] },
+  { "name": "eingabe: main ignoriert die Eingabewege", "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"], "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "const { titel, text } = eingabeVon()", "ersetze": "const { titel, text } = eingabeVon([], {})" }] }
+]

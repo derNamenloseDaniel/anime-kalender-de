@@ -2,20 +2,22 @@ import { expandEvents, fruehesterTermin, releaseStatus, titleStatus, type LageMi
 import { anzeigeName, hauptstaffeln, staffelBeschriftungen, staffelStaende } from '@shared/titles.ts'
 import type { FranchiseMember, Release, Title } from '@shared/types.ts'
 import { fasseAnbieterStaffeln, type AnbieterTeil } from './anbieter-staffel.ts'
-import { ohneDeutscheSynchro } from './reihen-teil.ts'
+import { nochNichtErschienen, ohneDeutscheSynchro } from './reihen-teil.ts'
 import { kopfNameVon, kopfTextVon, reihenNameVon } from './reihen-namen.ts'
 import { staffelKurz } from './reihen-regeln.ts'
 
 /**
  * Ein Reihen-Reiter (F157): der Titel, den er öffnet, seine Kurzbeschriftung, eine Staffelnummer („4“, „1–5“, „3.2“), und der volle
- * Titel für Tooltip und Hilfsmittel; `ohneSynchro`, ob der Teil ohne deutsche Synchro erschienen ist (gestrichelter Rand; ein geplanter
- * Teil zählt nicht).
+ * Titel für Tooltip und Hilfsmittel. Zwei Gründe für den gestrichelten Rand, nie beide zugleich: `ohneSynchro` (der Teil ist ohne
+ * deutsche Synchro erschienen; ein geplanter Teil zählt nicht, er ist kein Befund) und `nochNichtErschienen` (der Teil kommt erst,
+ * gemessen an `today`; Daniel 06.12.2026, JoJo Staffel 8).
  */
 export interface ReihenReiter {
   id: number
   label: string
   name: string
   ohneSynchro: boolean
+  nochNichtErschienen: boolean
   /** Nur bei einer Staffel, die der Anbieter als eine führt: ihre Teile für den Umschalter (`anbieter-staffel.ts`). */
   teile?: AnbieterTeil[]
 }
@@ -25,7 +27,7 @@ function ausSammeltitel(sammel: number, titel: Title[], today: string): ReihenRe
   return titel
     .filter((t) => t.staffelTitel?.sammel === sammel)
     .sort((a, b) => a.staffelTitel!.nr - b.staffelTitel!.nr)
-    .map((t) => ({ id: t.id, label: String(t.staffelTitel!.nr), name: anzeigeName(t), ohneSynchro: ohneDeutscheSynchro(t, today) }))
+    .map((t) => ({ id: t.id, label: String(t.staffelTitel!.nr), name: anzeigeName(t), ohneSynchro: ohneDeutscheSynchro(t, today), nochNichtErschienen: nochNichtErschienen(t, today) }))
 }
 
 /** „Staffel 3 - Teil 2“ wird am Reiter „3.2“, „Staffel 1–5“ „1–5“; Reihenliste und Tooltip behalten den langen Namen. */
@@ -58,7 +60,7 @@ function ausHauptstaffeln(teile: FranchiseMember[], reihe: FranchiseMember[], re
   const reiter = haupt
     .filter((m) => beschriftung(m.id) !== undefined)
     .sort((a, b) => nummer(a.id) - nummer(b.id) || a.id - b.id)
-    .map((m) => ({ id: m.id, label: reiterKurzform(beschriftung(m.id)!), name: kopfText(m), ohneSynchro: ohneDeutscheSynchro(m, today) }))
+    .map((m) => ({ id: m.id, label: reiterKurzform(beschriftung(m.id)!), name: kopfText(m), ohneSynchro: ohneDeutscheSynchro(m, today), nochNichtErschienen: nochNichtErschienen(m, today) }))
   return fasseAnbieterStaffeln(reiter, reihe, offen)
 }
 

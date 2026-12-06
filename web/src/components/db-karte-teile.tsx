@@ -2,7 +2,7 @@
 
 import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
-import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
+import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { FskBadge, Tooltip, FavoriteStar, HideEye, ShareIcon, StatusBadge, PlatformBadge } from './ui.tsx'
 import { coverBild } from '../lib/cover.ts'
 import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
@@ -29,7 +29,7 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, g
   return (
     <>
       <span className="flex items-start gap-0.5">
-        <span className="line-clamp-2 text-[13px] font-medium leading-snug text-ak-text" {...kuerzungsHover(anzeigeName(main))}>
+        <span className="line-clamp-2 text-[13px] font-medium leading-snug text-ak-text" {...kuerzungsHinweis(anzeigeName(main))}>
           <TrefferName text={anzeigeName(main)} schluessel={String(main.id)} />
         </span>
         <FundstellenZeichen text={anzeigeName(main)} schluessel={String(main.id)} />

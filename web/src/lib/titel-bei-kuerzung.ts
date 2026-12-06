@@ -4,8 +4,6 @@ export interface KuerzbaresElement {
   clientHeight: number
   scrollWidth: number
   clientWidth: number
-  setAttribute(name: string, wert: string): void
-  removeAttribute(name: string): void
 }
 
 /** Ob der Inhalt mit Auslassungspunkten gekürzt ist (`line-clamp`, `truncate`); +1 fängt Rundung ab. */
@@ -14,15 +12,11 @@ export function istGekuerzt(el: KuerzbaresElement): boolean {
 }
 
 /**
- * `onMouseEnter` für einen gekürzten Titel: gemessen wird erst beim Darüberfahren (nicht beim Rendern,
- * kein Beobachter, kein Zustand). Gekürzt → `title` mit dem vollen Namen, sonst kein `title`.
+ * Attribute für einen gekürzten Titel: der volle Name als `data-hinweis`, dazu die Marke `data-hinweis-kuerzung`.
+ * Die gemeinsame Fläche (`KuerzungsHinweisFlaeche`, `hinweis-flaeche.tsx`) zeigt ihn in unserer Blase und misst erst beim
+ * Darüberfahren, ob wirklich gekürzt ist; ohne Kürzung bleibt die Blase aus. Nie das native `title` (Daniel, 06.12.2026).
  * Der Text kommt aus dem Namen, nicht aus innerText: `TrefferName` fügt Hervorhebungen ein.
  */
-export function kuerzungsHover(name: string): { onMouseEnter: (e: { currentTarget: KuerzbaresElement }) => void } {
-  return {
-    onMouseEnter: (e) => {
-      if (istGekuerzt(e.currentTarget)) e.currentTarget.setAttribute('title', name) // title-ok: nur bei Kürzung, Wunsch von Daniel 06.12.2026; Tooltip-Bauteil wäre je Karte ein Zusatzbaum
-      else e.currentTarget.removeAttribute('title')
-    },
-  }
+export function kuerzungsHinweis(name: string): { 'data-hinweis': string; 'data-hinweis-kuerzung': '' } {
+  return { 'data-hinweis': name, 'data-hinweis-kuerzung': '' }
 }

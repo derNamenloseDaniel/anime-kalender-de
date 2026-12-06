@@ -4,7 +4,7 @@ import type { KachelAngabe } from '@shared/laeuft-jetzt.ts'
 import { PLATFORMS } from '@shared/types.ts'
 import { istAusgeblieben } from '@shared/logic.ts'
 import { useLang } from '../../lib/i18n.tsx'
-import { kuerzungsHover } from '../../lib/titel-bei-kuerzung.ts'
+import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
 import { useShare } from '../../lib/share.ts'
 import { useAbSm } from '../../lib/use-breit.ts'
 import { teilenZiel } from '@shared/teilen.ts'
@@ -91,7 +91,7 @@ export function PosterKarte(p: PosterKarteProps) {
           ueberholt ? 'text-ak-sehr-leise line-through decoration-ak-fehler/60' : 'text-ak-text',
         ].join(' ')}
       >
-        <span className="line-clamp-2" {...kuerzungsHover(p.event.name)}>
+        <span className="line-clamp-2" {...kuerzungsHinweis(p.event.name)}>
           <TrefferName text={p.event.name} schluessel={p.event.releaseSlug} />
         </span>
         <FundstellenZeichen text={p.event.name} schluessel={p.event.releaseSlug} />
@@ -246,7 +246,7 @@ function ArtFahne({ art, termine, data }: { art: KartenArt; termine: ReleaseEven
 function AusgeblendeteKarte({ name, onToggleHidden }: { name: string; onToggleHidden?: () => void }) {
   return (
     <div className="flex min-w-0 items-start gap-1 rounded-xl border border-dashed border-ak-rand p-2">
-      <span className="line-clamp-3 min-w-0 flex-1 text-xs italic text-ak-sehr-leise" {...kuerzungsHover(name)}>{name}</span>
+      <span className="line-clamp-3 min-w-0 flex-1 text-xs italic text-ak-sehr-leise" {...kuerzungsHinweis(name)}>{name}</span>
       {onToggleHidden && <HideEye hidden onToggle={onToggleHidden} size="sm" />}
     </div>
   )

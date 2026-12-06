@@ -93,7 +93,10 @@ try {
 // Verdrahtung: bau-vergleich.mjs räumt vor Bau A und schützt beide Ablagen des Laufs.
 const quelle = readFileSync(path.join(import.meta.dirname, 'bau-vergleich.mjs'), 'utf8')
 const aufruf = quelle.indexOf('raeumeAlteAblagen(ABLAGE, Date.now(), new Set([ablageName(basis, basis, KATALOG_CACHE, process.env), ablageName(kandidat, basis, KATALOG_CACHE, process.env)]))')
-assert.ok(aufruf > quelle.indexOf('raeumeVerwaisteBaeume(git, ABLAGE)\n'), 'Aufruf mit Schutz beider Ablagen, nach der Sperre')
+// Nach der Sperre und nach `wartAufSchwerenLauf`: erst dann liest `ablageName(…, process.env)` dieselbe Umgebung wie `baue()`.
+const nachSperre = quelle.indexOf('Object.assign(process.env, await wartAufSchwerenLauf(')
+assert.ok(nachSperre > quelle.indexOf("await wartAufSperre('bau-vergleich'"), 'Ausgangslage: Umgebung nach der Sperre')
+assert.ok(aufruf > nachSperre, 'Aufruf mit Schutz beider Ablagen, nach Sperre und Umgebung')
 assert.ok(aufruf < quelle.indexOf('const a = baue(basis, basis)'), 'Aufruf vor Bau A')
 
 console.log('bau-vergleich-grenze: ok')

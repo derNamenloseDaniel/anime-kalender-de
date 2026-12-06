@@ -35,10 +35,13 @@ export function erwartetReleases(titel: readonly Title[], vorhanden: readonly Re
   return raus
 }
 
-/** Die Titel mit Ankündigung: Katalog und Hauptbestand, so wie der Bau sie eben geschrieben hat. */
-const titelAusDateien = (): Title[] => [...readJson<Title[]>(`${OUT}/ohne-synchro.json`, []), ...readJson<Title[]>(`${OUT}/titles.json`, [])]
+/**
+ * Die Titel des Hauptbestands, so wie der Bau `titles.json` eben geschrieben hat. **Nur sie:** Ein Termin gehört zu einem Titel im Bestand
+ * (`verweiseAufgeloest`, `pipeline/lib/invarianten.ts`); ein Katalogtitel (`ohne-synchro.json`, z. B. 220622) trägt Zeile und Meldung, aber keinen Termin.
+ */
+const titelAusDateien = (): Title[] => readJson<Title[]>(`${OUT}/titles.json`, [])
 
-/** Hängt die Termine „erwartet“ an `releases` und rechnet ihre Termine in `events` ein; ohne `titel` aus `ohne-synchro.json` und `titles.json`. */
+/** Hängt die Termine „erwartet“ an `releases` und rechnet ihre Termine in `events` ein; ohne `titel` aus `titles.json`. */
 export function ergaenzeErwartetTermine({ events, releases, heute, titel = titelAusDateien() }: { events: ReleaseEvent[]; releases: Release[]; heute: string; titel?: readonly Title[] }): number {
   const neue = erwartetReleases(titel, releases, heute)
   if (!neue.length) return 0

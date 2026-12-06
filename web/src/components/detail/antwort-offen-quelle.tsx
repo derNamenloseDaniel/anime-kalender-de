@@ -18,7 +18,7 @@ export function OffeneAnkuendigungQuelle({ title, antwort, T }: { title: Title; 
       {/* Der Grund der Erwartung steht mit Beleg-Link da: erwartet ist weder angekündigt noch belegt. */}
       {a.erwartet && (
         <p>
-          <a href={a.erwartet.beleg} target="_blank" rel="noopener noreferrer" title={a.erwartet.vorstaffel} className={LINK}>
+          <a href={a.erwartet.beleg} target="_blank" rel="noopener noreferrer" className={LINK}>
             {T('antwort.erwartetGrund', { anbieter })}
             <span aria-hidden="true">&nbsp;↗</span>
           </a>

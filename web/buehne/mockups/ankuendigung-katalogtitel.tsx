@@ -14,7 +14,7 @@ mockup({
   varianten: {
     A: {
       ersatz: {},
-      notiz: 'Gebaut: das echte Panel. Netflix-Start 25.06.2027 mit Quelle (Tudum, Stand 04.12.2026); die frühere Staffel (Stage 1–3) hat deutschen Ton, deshalb steht die Meldung in den News.',
+      notiz: 'Gebaut: das echte Panel. Netflix-Start 25.06.2027 mit Quelle (Tudum, Stand 04.12.2026); die Vorstaffel lief bei Netflix auf Deutsch (Beleg 25.09.2026), deshalb „deutsche Synchro erwartet“ samt Grund und die Meldung in den News.',
     },
   },
 })

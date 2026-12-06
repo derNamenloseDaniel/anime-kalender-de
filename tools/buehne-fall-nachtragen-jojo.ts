@@ -12,6 +12,10 @@ import { ladeAkVon, uebersetzeDatei } from '../pipeline/lib/ausgabe-kennung.ts'
 import { namensIndex } from '../pipeline/bau/ohne-synchro-namen.ts'
 import { ankuendigungenLaden } from '../pipeline/lib/ankuendigungen.ts'
 import { baueNews } from '../pipeline/lib/news.ts'
+import { ladeNeinBelege, mitErwartet, vorstaffelIndex } from '../pipeline/lib/ankuendigung-erwartet.ts'
+import { festeUhr } from './feste-uhr.ts'
+
+festeUhr('2026-12-06T10:00:00Z') // Sonntag 06.12.2026, wie der Bühnen-Fall des Mockups
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const ZIEL = process.argv[2] ?? resolve(WURZEL, 'web/buehne/faelle.json')
@@ -28,12 +32,16 @@ if (!ankuendigung) throw new Error(`Keine Zeile für ${ID} in data/ankuendigunge
 const katalog = lies('ohne-synchro.json').filter((t) => (t.franchiseId ?? t.id) === REIHE)
 const eigener = katalog.find((t) => t.id === ID)
 if (!eigener) throw new Error(`${ID} fehlt in public/data/ohne-synchro.json`)
-const katalogMit = katalog.map((t) => (t.id === ID ? { ...t, ankuendigung } : t))
 const bestand = lies('titles.json').filter((t) => (t.franchiseId ?? t.id) === REIHE)
+// Die Zeile samt Erwartung, wie der Bau sie an den Katalogtitel hängt (`mitAnkuendigung`, `mitErwartet`).
+const vorstaffeln = vorstaffelIndex(bestand as never)
+const nein = ladeNeinBelege()
+const katalogMit = katalog.map((t) => (t.id === ID ? mitErwartet({ ...t, ankuendigung } as never, vorstaffeln, nein) : t)) as Record<string, unknown>[]
+const mitZeile = katalogMit.find((t) => t.id === ID) as unknown as { ankuendigung: unknown }
 
 // Die Meldung, wie der Bau sie macht: Katalogtitel mit Zeile als `omuTitel`, die Bestandstitel der Reihe daneben.
-const eintraege = baueNews(bestand as never, [], [], [], { zuerst: {} }, [], [{ ...eigener, ankuendigung, streams: [] }] as never)
-const meine = eintraege.filter((e) => e.meldungen.some((m) => m.omu === 'synchro-offen-reihe'))
+const eintraege = baueNews(bestand as never, [], [], [], { zuerst: {} }, [], [{ ...eigener, ankuendigung: mitZeile.ankuendigung, streams: [] }] as never)
+const meine = eintraege.filter((e) => e.meldungen.some((m) => m.omu === 'synchro-erwartet'))
 if (meine.length !== 1) throw new Error(`Erwartet einen Eintrag mit der Meldung, gefunden ${meine.length}`)
 
 const datei = JSON.parse(readFileSync(ZIEL, 'utf8'))
@@ -44,5 +52,9 @@ fall['ohne-synchro.json'] = neueTitel
 fall['ohne-synchro-namen.json'] = uebersetzeDatei('ohne-synchro-namen.json', namensIndex(katalogMit.map(ohneBild) as never) as never, ak)
 const news = uebersetzeDatei('news.json', meine.map((e) => ({ ...e, cover: e.cover ? platzhalter(ID) : e.cover })) as never, ak) as unknown[]
 fall['news.json'] = [...fall['news.json'].filter((n: { titelId: number; am: string }) => !(n.titelId === akVon(meine[0]!.titelId) && n.am === meine[0]!.am)), ...news]
+// Ein Katalogtitel hat keinen Termin (Invariante `verweiseAufgeloest`): alte Termine „erwartet“ aus dem Fall nehmen.
+const ohneErwartet = (liste: { releaseSlug?: string; slug?: string }[]) => liste.filter((x) => (x.releaseSlug ?? x.slug) !== `erwartet-${ID}-netflix`)
+fall['releases.json'] = ohneErwartet(fall['releases.json'])
+fall['events.json'] = ohneErwartet(fall['events.json'])
 writeFileSync(ZIEL, `${JSON.stringify(datei)}\n`)
 console.log(`Fall fernsehtag-jojo: ${neueTitel.length} Katalogtitel (ak ${akVon(ID)} mit Zeile), Meldung: ${JSON.stringify(meine[0]!.meldungen.map((m) => [m.art, m.omu, m.datum]))}`)

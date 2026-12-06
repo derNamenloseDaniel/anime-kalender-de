@@ -12,12 +12,24 @@ export function OffeneAnkuendigungQuelle({ title, antwort, T }: { title: Title; 
   const url = a?.quellen[0]
   if (!a || !url) return null
   const anbieter = PLATFORMS[a.platform]?.name ?? a.platform
+  const LINK = 'inline-flex min-h-11 items-center underline decoration-dotted underline-offset-2 hover:text-ak-text'
   return (
-    <p className="text-t4 text-ak-leise">
-      <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline decoration-dotted underline-offset-2 hover:text-ak-text">
-        {T('antwort.ankuendigungQuelle', { anbieter, datum: formatDate(a.stand) })}
-        <span aria-hidden="true">&nbsp;↗</span>
-      </a>
-    </p>
+    <div className="text-t4 text-ak-leise">
+      {/* Der Grund der Erwartung steht mit Beleg-Link da: erwartet ist weder angekündigt noch belegt. */}
+      {a.erwartet && (
+        <p>
+          <a href={a.erwartet.beleg} target="_blank" rel="noopener noreferrer" className={LINK}>
+            {T('antwort.erwartetGrund', { anbieter })}
+            <span aria-hidden="true">&nbsp;↗</span>
+          </a>
+        </p>
+      )}
+      <p>
+        <a href={url} target="_blank" rel="noopener noreferrer" className={LINK}>
+          {T('antwort.ankuendigungQuelle', { anbieter, datum: formatDate(a.stand) })}
+          <span aria-hidden="true">&nbsp;↗</span>
+        </a>
+      </p>
+    </div>
   )
 }

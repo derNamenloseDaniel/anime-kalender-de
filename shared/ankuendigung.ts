@@ -115,9 +115,12 @@ export const ankuendigungOffen = (t: { westlich?: true; ankuendigung?: Ankuendig
 
 type Uebersetze = (k: string, v?: Record<string, string | number>) => string
 
-/** „Netflix ab 25.06.2027 · deutsche Fassung noch offen“ (bei nur genanntem Monat „ab Januar 2027“). */
+/**
+ * „Netflix ab 25.06.2027 · deutsche Fassung noch offen“ (bei nur genanntem Monat „ab Januar 2027“); hat die Vorstaffel beim selben Anbieter
+ * deutschen Ton belegt (`erwartet`, Daniel, 06.12.2026), steht „· deutsche Synchro erwartet“ — nie „angekündigt“.
+ */
 export const ankuendigungOffenZeile = (a: Ankuendigung, T: Uebersetze): string =>
-  T('antwort.ankuendigungOffen', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum: omuDatumText(a.omuAb) })
+  T(a.erwartet ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum: omuDatumText(a.omuAb) })
 
 /** Anbieter und Stand der Synchro; der Start mit Untertiteln steht nie da (`shared/nur-deutsch.ts`). */
 export function ankuendigungZeile(a: Ankuendigung, T: Uebersetze): string {

@@ -43,7 +43,7 @@ export function kanalTerminQuelle(release: Pick<Release, 'platform' | 'kanal' | 
  */
 export function seitDatumVon(platform: string, releases: Release[], kanal?: string): string | undefined {
   return releases
-    .filter((r) => r.platform === platform && (r.kanal ?? '').toLowerCase() === (kanal ?? '').toLowerCase() && r.releaseType !== 'disc' && !r.schedule?.estimated && r.sprache !== 'omu')
+    .filter((r) => r.platform === platform && (r.kanal ?? '').toLowerCase() === (kanal ?? '').toLowerCase() && r.releaseType !== 'disc' && !r.schedule?.estimated && r.sprache !== 'omu' && r.sprache !== 'erwartet')
     .map((r) => r.schedule?.firstEpisodeDate)
     .filter((d): d is string => Boolean(d))
     .sort()[0]

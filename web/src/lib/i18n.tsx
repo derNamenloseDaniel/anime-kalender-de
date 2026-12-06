@@ -335,6 +335,8 @@ const TEXTE = {
   'antwort.synchroTerminOffen': 'Synchro-Termin offen',
   'antwort.synchroOffen': 'Synchro offen',
   'antwort.ankuendigungOffen': '{anbieter} ab {datum} · deutsche Fassung noch offen',
+  'antwort.ankuendigungErwartet': '{anbieter} ab {datum} · deutsche Synchro erwartet',
+  'antwort.erwartetGrund': 'Vorstaffel bei {anbieter} auf Deutsch',
   // JustWatch gilt der Serie, nicht der Folge (Entscheidung 07.09.2026).
   // Die drei Angaben, die es zu einer Kaufausgabe wirklich gibt — an der
   // Stelle, an der bei einer Serie der Fortschrittsbalken steht.

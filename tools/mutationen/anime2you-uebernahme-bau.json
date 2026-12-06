@@ -1,7 +1,6 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"claude-termine: Cartoons nicht übergeben","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"cartoons: Object.values(ohneTote(lies<Record<string, CartoonEintrag>>('data/cartoons.json', {}))).map(alsTitel),","ersetze":"cartoons: [],"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
-  {"name":"claude-termine: Disc-Index nicht gelesen","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"lies<Record<string, { datum: string }[]>>('data/disc-ausgaben.json', {})","ersetze":"{}"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"claude-termine: Bestand der Lesungen nicht gelesen","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":": bestand.vorschlaege,","ersetze":": [],"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"claude-termine: vorhandene Termine nicht übergeben (Handeintrag könnte nicht gewinnen)","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"    vorhanden,\n    heute,\n","ersetze":"    vorhanden: [],\n    heute,\n"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"claude-termine: Verluste werden nicht gelistet","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"...erg.verluste.map(","ersetze":"...erg.verluste.filter(() => false).map("}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},

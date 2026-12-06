@@ -137,6 +137,7 @@ gleich('suchName: Namen ohne Zusatz bleiben unverändert', name('Sword Art Onlin
 gleich('suchName: Romaji, wenn Englisch leer', name('', 'Shingeki no Kyojin Season 3', 'Angriff'), 'Shingeki no Kyojin')
 gleich('suchName: Deutsch, wenn Englisch und Romaji leer', name('', '', 'Meine Heldenakademie Staffel 2'), 'Meine Heldenakademie')
 gleich('suchName: alles leer', name(''), '')
+gleich('suchName: alle Namen fehlen (undefined statt leer)', suchName({} as Parameters<typeof suchName>[0]), '')
 gleich('suchName: nur der Zusatz ergibt leeren Namen', name('Season 2'), '')
 
 // besterShow: Attrappe der Namensbewertung; Tür (passtZuSerie), Punkte, Volltreffer; Jahr +-1

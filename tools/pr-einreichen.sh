@@ -105,7 +105,11 @@ if ! titel_taugt "$TITEL"; then
     TITEL="$erste_zeile"
     herkunft='der ersten Zeile des PR-Texts'
   else
-    betreff="$(git log --reverse --format=%s "origin/$BASIS..HEAD" 2>/dev/null | sed -n 1p || true)"
+    betreff=''
+    # Schlägt git log fehl (origin/<Basis> unbekannt), bleibt der Betreff leer und der Abbruch unten nennt die Basis.
+    if commit_betreffe="$(git log --reverse --format=%s "origin/$BASIS..HEAD" 2>/dev/null)"; then
+      betreff="$(printf '%s\n' "$commit_betreffe" | sed -n 1p)"
+    fi
     if titel_taugt "$betreff"; then
       TITEL="$betreff"
       herkunft="dem ersten Commit-Betreff des Zweigs (gegen origin/$BASIS)"

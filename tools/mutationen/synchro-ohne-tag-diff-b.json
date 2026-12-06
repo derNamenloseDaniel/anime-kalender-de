@@ -384,7 +384,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso(), synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 118
+        "zeile": 119
       }
     ],
     "tests": [
@@ -398,7 +398,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso())",
-        "zeile": 118
+        "zeile": 119
       }
     ],
     "tests": [
@@ -412,7 +412,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 118
+        "zeile": 119
       }
     ],
     "tests": [
@@ -426,7 +426,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "synchroAnkuendigungenLaden(process.cwd())",
         "ersetze": "synchroAnkuendigungenLaden()",
-        "zeile": 118
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3182,13 +3182,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 && → ||",
+    "name": "web/src/lib/news-text.ts:119 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3196,13 +3196,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 Argumente getauscht t",
+    "name": "web/src/lib/news-text.ts:119 Argumente getauscht t",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) }, 'news.kurz.synchroOhneTag')",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3210,13 +3210,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 Parameter am Aufrufort entfernt t (1. von 2)",
+    "name": "web/src/lib/news-text.ts:119 Parameter am Aufrufort entfernt t (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t({ was: synchroOhneTagWas(m) })",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3224,13 +3224,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 Parameter am Aufrufort entfernt t (2. von 2)",
+    "name": "web/src/lib/news-text.ts:119 Parameter am Aufrufort entfernt t (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })",
         "ersetze": "t('news.kurz.synchroOhneTag')",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3238,13 +3238,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 Objekt-Eigenschaft entfernt was",
+    "name": "web/src/lib/news-text.ts:119 Objekt-Eigenschaft entfernt was",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "was: synchroOhneTagWas(m)",
         "ersetze": "...{}",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -3252,13 +3252,13 @@
     ]
   },
   {
-    "name": "web/src/lib/news-text.ts:117 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
+    "name": "web/src/lib/news-text.ts:119 Parameter am Aufrufort entfernt synchroOhneTagWas (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/news-text.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [

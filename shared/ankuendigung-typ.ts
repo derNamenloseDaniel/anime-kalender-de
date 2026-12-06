@@ -16,6 +16,19 @@ export interface TitelAnkuendigung {
   quellen: string[]
   /** Datum der Quelle. */
   stand: string
+  /**
+   * Nur bei `offen`, nur im Bau abgeleitet (`pipeline/lib/ankuendigung-erwartet.ts`, 06.12.2026): Eine frühere Staffel derselben Reihe hat beim selben
+   * Anbieter deutschen Ton belegt, also gilt die Fassung als **erwartet** — nie als angekündigt, nie als belegt. Der Grund steht dabei.
+   */
+  erwartet?: {
+    /** Name der Vorstaffel, wie der Datensatz ihn führt. */
+    vorstaffel: string
+    vorstaffelId: number
+    /** Adresse des Belegs der Vorstaffel (der Weg beim Anbieter). */
+    beleg: string
+    /** Tag, an dem der Beleg geprüft wurde; fehlt, wo der Weg keinen nennt. */
+    belegtAm?: string
+  }
 }
 
 /**

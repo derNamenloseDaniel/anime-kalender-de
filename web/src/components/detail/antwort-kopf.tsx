@@ -19,7 +19,7 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
-import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import { ankuendigungOhneTermin, ankuendigungOffen, ankuendigungOffenZeile, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
 import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
 import { hostVon } from '@shared/quelle.ts'
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
@@ -494,6 +494,9 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined
+  /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
+  const offen = ankuendigungOffen(title, antwort.art)
+  if (offen) [neben, nebenTitel] = [ankuendigungOffenZeile(offen, T), undefined]
   /* Eine angekündigte Synchro ist eine Nachricht, kein Nein — der Kasten steht dann nicht gedämpft. */
   gedaempft = !titelSynchroAngekuendigt(title)
   zaehl = ''

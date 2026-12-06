@@ -7,6 +7,7 @@ import { VermerkAuskunft } from './vermerk.tsx'
 import { Umschalter } from './umschalter.tsx'
 import { type Antwort } from './antwort-typ.ts'
 import { KastenSchnitt, KastenFakten } from './antwort-kasten-teile.tsx'
+import { OffeneAnkuendigungQuelle } from './antwort-offen-quelle.tsx'
 
 type Uebersetzer = (k: string, v?: Record<string, string | number>) => string
 
@@ -63,6 +64,7 @@ export function KastenKopfblock(p: KopfblockProps) {
           {mitHinweis(nebenTitel, 'unten', <MitFachwoertern text={neben} />)}
         </p>
       )}
+      <OffeneAnkuendigungQuelle title={title} antwort={antwort} T={T} />
 
       {nachleger?.map((z) => <p key={z} className="mt-1 text-t4 text-ak-leise">{z}</p>)}
       <KastenFakten fakten={fakten} anteil={anteil} />

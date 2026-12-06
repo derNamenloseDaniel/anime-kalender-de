@@ -1,7 +1,10 @@
 name: Mutationsprobe
 
 # Der Lauftitel nennt Liste und Kopf: der Prüfer (tools/mutationsprobe-pr.mjs) findet den Lauf zum Kopf daran.
-run-name: Mutationsprobe ${{ inputs.liste }} @ ${{ inputs.kopf }}
+#
+# Ohne kopf (Bauer von Hand) steht der Zweig im Titel: zwei Läufe mit gleichem Titel prüfen sonst verschiedene Stände und
+# täuschen in der Zählung einen Flake vor (Messung 29.11.–05.12.2026: 14 von 15 „rot, dann grün bei gleichem Namen“).
+run-name: Mutationsprobe ${{ inputs.liste }} @ ${{ inputs.kopf || inputs.zweig }}
 
 # Die Mutationsprobe läuft hier und nicht auf Daniels Rechner (F40, Schritt 2, 29.10.2026).
 # Start per Knopf (workflow_dispatch) mit Zweig, Mutantenliste und Testbefehl; Ergebnis im Job-Log,
@@ -133,7 +136,9 @@ jobs:
             if [ -f "$RUNNER_TEMP/mutation/log/tabelle.md" ]; then cat "$RUNNER_TEMP/mutation/log/tabelle.md"; else tail -n 40 "$RUNNER_TEMP/mutation/lauf.txt"; fi
           } > "$RUNNER_TEMP/mutation/ergebnis.md"
           cat "$RUNNER_TEMP/mutation/ergebnis.md" >> "$GITHUB_STEP_SUMMARY"
-          exit "$code"
+          # Der Schritt selbst bleibt grün: den Befund trägt der Name des roten Schritts „Befund: …“ (unten), damit ein roter Lauf
+          # ohne Log zählbar ist (Überlebende, Grundlauf rot, Läuferabsturz; ein roter Schritt davor oder ein Zeitablauf = Infrastruktur).
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Ergebnis anhängen
         if: always()
         uses: actions/upload-artifact@v4
@@ -142,6 +147,25 @@ jobs:
           path: ${{ runner.temp }}/mutation/
           retention-days: 14
           if-no-files-found: warn
+      # Befund-Schritte: genau einer läuft bei Läufer-Exit ≠ 0 und macht den Lauf rot (gleiche Wirkung wie vorher `exit "$code"`).
+      # Der Prüfer liest nur die Lauf-Schlussfolgerung (tools/mutationsprobe-pr.mjs), sie bleibt `failure`.
+      - name: 'Befund: Mutant überlebt oder Liste unbrauchbar (Exit 1)'
+        if: ${{ steps.lauf.outputs.code == '1' }}
+        run: |
+          echo "::error title=Mutant überlebt::Läufer Exit 1: Überlebende oder unbrauchbare Mutanten, Tabelle in der Zusammenfassung."
+          exit 1
+      - name: 'Befund: Grundlauf rot oder Aufruf falsch (Exit 2)'
+        if: ${{ steps.lauf.outputs.code == '2' }}
+        run: |
+          echo "::error title=Grundlauf rot::Läufer Exit 2: Aufruf falsch oder der unveränderte Code ist rot (kein Mutantenbefund)."
+          exit 1
+      - name: 'Befund: Läufer abgestürzt (anderer Exit)'
+        if: ${{ steps.lauf.outputs.code != '' && steps.lauf.outputs.code != '0' && steps.lauf.outputs.code != '1' && steps.lauf.outputs.code != '2' }}
+        env:
+          CODE: ${{ steps.lauf.outputs.code }}
+        run: |
+          echo "::error title=Läufer abgestürzt::Läufer-Exit $CODE (weder 0, 1 noch 2): Infrastruktur oder Absturz, kein Mutantenbefund."
+          exit 1
 
   kommentar:
     needs: mutation

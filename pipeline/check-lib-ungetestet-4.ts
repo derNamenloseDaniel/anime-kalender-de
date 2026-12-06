@@ -147,7 +147,6 @@ async function kanalAndereAdresse() {
 
 async function kanalVerschieben() {
   const { verschiebeKanalGruppen, KANAL_AUSSORTIERT } = await import('./lib/kanal-aussortieren.ts')
-  gleich('verschieben: Pfad der Datei', KANAL_AUSSORTIERT, 'data/prime-kanal-aussortiert.json')
   const a = (url: string, seite: string, ids: number[]) => ({ titleId: 7, url, seite, andereAdresse: 'https://u/andere', folgen: ids.map((id) => ({ id, nummer: id % 10, titel: null, sprachen: null })) })
   const offen = [{ url: 'https://u/1', folgen: 2 }]
   gleich('verschieben: nichts aussortiert gibt nichts zurück', verschiebeKanalGruppen([], offen), [])

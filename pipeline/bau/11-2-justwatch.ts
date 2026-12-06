@@ -9,6 +9,8 @@ import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2
 import { mitStaffelTreffer } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 import { ergaenzeAboWege, type JwAbo } from './11-2-3-abo-wege.ts'
+import { belegFuerAus, checksNachPlattform } from './09-1-1-beleg-index.ts'
+import { wendeHandJaAufNeueWegeAn } from './11-2-8-hand-ja-neue-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
 import { ergaenzeKaufWege, primeNeinTitel, type JwKauf } from './11-2-4-kauf-wege.ts'
 
@@ -24,6 +26,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles)
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
+  const wegeVorher = new Set([...titles.values()].flatMap((t) => t.streams ?? []))
   ergaenzeWegeOhneWeg({
     titles,
     jw,
@@ -51,6 +54,11 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
     istTot,
     heute: todayIso(),
   })
+
+  /* Ein Hand-Ja gilt auch den Wegen, die diese Runden ohne Urteil angelegt haben (`11-2-8`). */
+  const alleChecks = loadDubChecks()
+  const { checksJePlattform } = checksNachPlattform({ alleChecks })
+  wendeHandJaAufNeueWegeAn(titles.values(), wegeVorher, belegFuerAus({ checksJePlattform, alleChecks }).belegFuer)
 }
 
 type JwAnbieterAngebot = { anbieter: string; art?: string; url?: string; audio?: string[] }

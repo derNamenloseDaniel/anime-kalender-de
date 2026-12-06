@@ -1509,3 +1509,7 @@ Die Beispiele stützen keine einheitliche Änderung, die AniList-Marke trifft Ec
 - Duel Masters (1685): drei Teile mit `beiwerk` (1685, 10525, 98378) neben 13 ohne.
 
 Folge: ein pauschaler Fix (TV mit `beiwerk` nicht zählen) wäre falsch; sinnvoll wäre nur eine Einzelzuordnung (Ausnahmeliste) oder eine bessere Herkunft der Marke. Kein Code geändert. Offene Frage: gewollt? (Haupteinträge mit `beiwerk` und Fumoffu sprechen für „TV zählt immer“.) Die Messung ist ein Wegwerfskript über die Datei, kein Wächter.
+
+## Hand-Ja und JustWatch-Wege: das Ja muss auch den später angelegten Weg erreichen (06.12.2026, Ausfall Bestandsbau)
+
+Anime2You-Automat trug am 06.12.2026 ein Ja für Suzume (142770) bei Disney+ ein; den Disney+-Weg legt erst `ergaenzeAboWege` (11-2-3) aus JustWatch an (gleiche Adresse `entity-96c09556…`, JustWatch nennt `de` im Ton), ohne Urteil. Die Runde, die Handbelege anwendet (09-2), läuft früher; `check:handbelege` meldete „von Hand als deutsch geprüft, im Datensatz steht dub=undefined“ und jeder Bestandsbau wurde verworfen (Lauf 47611748891 u. a.). Fix: `wendeHandJaAufNeueWegeAn` (`pipeline/bau/11-2-8-hand-ja-neue-wege.ts`) am Ende von `legeWegeAn`; Test `pipeline/check-hand-ja-neue-wege.ts`. Wer künftig eine Runde baut, die Wege ohne Urteil anlegt, muss unten auch beurteilen. Nicht belegt: ein vollständiger Nachbau (Artefakt `bau-eingaben-*` war aus der Cloud-Sitzung nicht ladbar).

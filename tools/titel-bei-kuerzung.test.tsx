@@ -105,6 +105,37 @@ assert.equal(blasen(schmal.danach)[0]?.props!.text, NAME, 'in der Breite gekürz
 const ganz = fahre(mass({ sh: 40, ch: 40, sw: 100, cw: 100 }))
 assert.equal(blasen(ganz.danach).length, 0, 'nicht gekürzt: keine Blase')
 
+// Klick mit der Maus (die Karte öffnet sich) schließt die Blase; Klick nach einer Berührung nicht (dort schließt der Zeitgeber).
+const mitMaus = fahre(mass({ sh: 80, ch: 40, sw: 100, cw: 100 }))
+assert.equal(blasen(mitMaus.danach).length, 1)
+mitMaus.zuhoerer.click({} as never)
+assert.equal(blasen(mitMaus.wurzel()).length, 0, 'Mausklick: Blase weg')
+
+const mitTouch = (() => {
+  const zuhoerer: Record<string, (e: never) => unknown> = {}
+  const dok = { addEventListener: (typ: string, f: (e: never) => unknown) => void (zuhoerer[typ] = f), removeEventListener: () => {} }
+  const z0 = laufe(KuerzungsHinweisFlaeche as unknown as (p: unknown) => unknown, {})
+  const zeichne = () => (Object.assign(globalThis, { document: dok }), z0())
+  zeichne()
+  zuhoerer.touchstart(ereignis(anker(mass({ sh: 80, ch: 40, sw: 100, cw: 100 }))))
+  return { zuhoerer, zeichne }
+})()
+assert.equal(blasen(mitTouch.zeichne()).length, 1, 'Antippen eines gekürzten Titels: Blase')
+mitTouch.zuhoerer.click({} as never)
+assert.equal(blasen(mitTouch.zeichne()).length, 1, 'Klick nach Antippen schließt die Blase nicht')
+
+// Antippen ohne Kürzung zeigt nichts.
+const touchGanz = (() => {
+  const zuhoerer: Record<string, (e: never) => unknown> = {}
+  const dok = { addEventListener: (typ: string, f: (e: never) => unknown) => void (zuhoerer[typ] = f), removeEventListener: () => {} }
+  const z0 = laufe(KuerzungsHinweisFlaeche as unknown as (p: unknown) => unknown, {})
+  const zeichne = () => (Object.assign(globalThis, { document: dok }), z0())
+  zeichne()
+  zuhoerer.touchstart(ereignis(anker(mass({ sh: 40, ch: 40, sw: 100, cw: 100 }))))
+  return zeichne()
+})()
+assert.equal(blasen(touchGanz).length, 0, 'Antippen ohne Kürzung: keine Blase')
+
 // Wegfahren schließt die Blase.
 gekuerzt.zuhoerer.mouseout(ereignis(null))
 assert.equal(blasen(gekuerzt.wurzel()).length, 0, 'Maus weg: Blase weg')

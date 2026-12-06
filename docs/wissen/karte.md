@@ -41,7 +41,7 @@ Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bi
 | `web/src/` | React-App: `App.tsx`, `components/` (Kalender in `kalender/`, Panel in `detail/`), `lib/` | 94 Dateien, 19,6 k Zeilen |
 | `worker/` | Cloudflare Worker `src/index.ts` (Routen), D1-Migrationen, Mail, Push, Beleg-Ablage (R2) | 24 Dateien, 5,3 k Zeilen |
 | `extension/` | Chrome-Erweiterung (Manifest v3), `amazon.js` 11,2 k, `melder.js` 6,6 k Zeilen | 50 Dateien, 31,8 k Zeilen |
-| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Backtick-Pfade und relative Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo, zählt gitignorierte, lokal ausgeschlossene, Platzhalter und Pfade in Zeilen mit „überholt“/„entfernt“/„gelöscht“ je gesondert; seit 06.12.2026 Gate in `check:logic` mit Ratsche `tools/wissen-pfade-grenze.json`) | 337 Dateien, 40,8 k Zeilen (beide 13.10.2026, alles Getrackte samt `archiv/`, `testdaten/`) |
+| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` meldet Backtick-Pfade in `docs/wissen/` ohne Datei im Repo und zählt gitignorierte, lokal ausgeschlossene, Platzhalter und Pfade in Zeilen mit „überholt“/„entfernt“ je gesondert) | 337 Dateien, 40,8 k Zeilen (beide 13.10.2026, alles Getrackte samt `archiv/`, `testdaten/`) |
 | `data/` | Rohdaten, Gedächtnis, Handbelege (209 MB, 11 k Dateien) — nie ausgeliefert | |
 | `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 81 MB |
 | `docs/` | `wissen/*` (Chronik je Thema, 8 k Zeilen), `recherche-*`, `messung-*`, `archiv/` | |

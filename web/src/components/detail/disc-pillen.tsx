@@ -2,6 +2,7 @@ import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { DiscZeichen } from '../ui.tsx'
 import { kaufTextSchluessel } from './disc-ausgabe.ts'
 import { formateJeDatum, istKommend, kompaktDatum, zielVon, type Variante } from './disc-varianten.ts'
+import { aniSearchTermine } from './disc-termine.ts'
 import { MerkenKnopf } from './merken.tsx'
 import { Pille } from './pille.tsx'
 
@@ -58,7 +59,7 @@ function Name({ v }: { v: Variante }) {
 }
 
 /** Eine Pille je Variante, untereinander und gleich breit. */
-export function DiscPillen({ liste, today }: { liste: Variante[]; today: string }) {
+export function DiscPillen({ liste, today, titel }: { liste: Variante[]; today: string; titel: { id: number; name: string } }) {
   return (
     <ul className="flex flex-col gap-1.5">
       {liste.map((v) => (
@@ -73,7 +74,7 @@ export function DiscPillen({ liste, today }: { liste: Variante[]; today: string 
                 <DiscZeichen className="size-5" />
               </span>
             }
-            aktion={<MerkenKnopf release={v.release} today={today} zeile />}
+            aktion={<MerkenKnopf release={v.release} termine={aniSearchTermine(v, titel, today)} today={today} zeile />}
           />
         </li>
       ))}

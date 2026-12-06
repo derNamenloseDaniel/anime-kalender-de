@@ -266,3 +266,19 @@
     - 'Routine ohne Zeitzone: Patch-Notes-Routine ohne CRON_TZ, die App warnte; Regel: jede Cloud-Routine trägt CRON_TZ=.'
     - 'Rote Läufe: Kennzahl 28 (Berlin-Tag); gh run list --status failure --created 2026-12-01 (UTC-Datum) liefert 31: Mutationsprobe 21, PR-Prüfk…'
     - 'Prüfkette deutlich langsamer: Median Kette 21,67 min gegen 5,25 min am Vortag, über dem Ziel von 10 min; Ursache nicht belegt (zeitlich zus…'
+'2026-12-04':
+  geschafft:
+    - 'Panel und Anzeige: Filter-Punkt des Anbieters nutzt --ak-gut statt Hex (5830); Detailansicht lädt franchises.json erst nach titles.json bei…'
+    - 'Zuordnung und Daten: TMDB-Platzhalterliste überschreibt die aniSearch-Folgenliste nicht mehr (5821); deutscher Titel Sinbad Movie 2 (5836);…'
+    - 'Erweiterung: Prime-Wiedervorlagen erneut meldbar, keine Rückkehr nach Reload (5934); Disney+ beantwortet fehlende offene Staffel, gemeldete…'
+    - 'News: Patch Notes 04.12. (5835).'
+    - 'Daten-Detektiv: Bekannt-Liste mit Grund und Ablauf, Wächter für tote Schlüssel (5825); DD-19 nimmt Aniverse-Kanal-Termine mit belegter Fass…'
+    - 'Test-Ratsche für shared/: Etwa 30 PRs mit Tests und Mutationslisten für bisher ungetestete Exporte (u. a. 5840, 5843, 5846 bis 5848, 5852 b…'
+    - 'Werkzeuge und Wächter: Trailer-Prüfung meldet ein Video an Titeln verschiedener Werke (5827), Werk-Prüfung zählt Allerweltswörter nicht (58…'
+    - 'Regeln und Hooks: Jetzt-Dateien brauchen den Abschnitt „Permanent“ (5926); Jetzt-Zeile braucht Link (5946); OFFEN-Prüfung am Mockup-Rückfal…'
+  probleme:
+    - 'Bestandsbau 5,5 h rot (Vortag 1,08 h): Die Ursache ist nicht belegt. Belegt ist nur, dass PR 5940 („Bestandsbau rot 04.12. eintragen“, Aufg…'
+    - '5 Reverts, 5 Sammler-Rückstände: Belegt sind fünf Commits „chore(data): Sammler-Stand zurückgenommen“ auf origin/main im Fenster (30cdcd21…'
+    - 'Rote Läufe 41 (Vortag 30): Ursachen nicht aufgeschlüsselt. Rote Läufe aus gh run list im sichtbaren Ausschnitt: „Erweiterung — Version zähl…'
+    - 'Lehren des Tages (3, stimmt mit den drei Einträgen vom 04.12. in lehren.md überein): Wiedervorlage ließ sich nicht melden, lokale Brücke tä…'
+    - 'Kette langsamer: Median Bau 18,6 min (Vortag 14,94), Kette 8,56 min (7,5), grüne Kette bis Merge 0,78 h (0,11 h); Ursache nicht untersucht,…'

@@ -2,7 +2,7 @@
  * **Die Grenze zu den eigenen Kennungen** (Stufe 1, `docs/wissen/konzept-eigene-ids.md`).
  *
  * Die Pipeline und `public/data/` arbeiten intern mit der AniList-Kennung. Beim Bau der Seite
- * (`tools/ausgabe-uebersetzen.ts`, nach `vite build`) werden die Dateien in `dist/data/` auf unsere
+ * (Vite-Plugin `tools/vite-kennungen.ts` beim `vite build`) werden die Dateien in `dist/data/` auf unsere
  * Kennung `ak` umgeschrieben; Web, Worker und Erweiterung kennen nur noch `ak`.
  * Negative Kennungen (Cartoons aus TMDB) bleiben, wie sie sind.
  */

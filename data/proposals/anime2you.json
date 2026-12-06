@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-06T07:01:24.658Z",
+  "scrapedAt": "2026-12-06T04:16:44.620Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 29,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
+    "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
     {
@@ -304,7 +305,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": true,
+      "alreadyCurated": false,
       "sammel": [
         {
           "titel": "Call of the Night",
@@ -546,7 +547,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": true,
+      "alreadyCurated": false,
       "sammel": [
         {
           "titel": "Suzume",

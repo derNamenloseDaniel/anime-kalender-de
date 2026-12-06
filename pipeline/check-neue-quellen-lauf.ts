@@ -102,7 +102,7 @@ try {
   r = lauf()
   pruefe('Maximum 20 Abrufe', r.status === 0 && r.gefragt.length === 20 && r.ausgabe.includes('ungeprüft 5') && r.ausgabe.includes('::warning::check-neue-quellen: 5 neue Adressen ungeprüft'), { s: r.status, n: r.gefragt.length })
 
-  // 7. Netflix-Adresse: nie angefragt (robots Disallow, F97)
+  // 7. Netflix-Adresse: nie angefragt (robots Disallow, F97; Tudum-Artikel gibt F174 nur dem Lauf „Belege lesen“ frei)
   kopf(`- slug: a\n  sources: [https://x.test/alt, ${viele}, https://www.netflix.com/title/82012956]\n`, '- slug: d\n  quelle: https://x.test/dub-alt\n')
   r = lauf()
   pruefe('Netflix: Exit 0, keine Anfrage', r.status === 0 && r.gefragt.length === 0 && r.ausgabe.includes('ausgelassen 1'), { s: r.status, g: r.gefragt })

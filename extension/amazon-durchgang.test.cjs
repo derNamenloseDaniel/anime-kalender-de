@@ -615,6 +615,7 @@ for (const [text, teil, ort] of [
   const limitFuer = (limitSekunden) => {
     const k = { Date, Intl, setTimeout, console, Promise, Number, Math, JSON, String, fetch: async () => ({ status: 200 }) }
     k.globalThis = k
+    vm.runInNewContext(readFileSync(__dirname + '/kontext.js', 'utf8'), k)
     vm.runInNewContext(readFileSync(__dirname + '/tageslimit.js', 'utf8'), k)
     if (limitSekunden) k.AK_TAGESLIMIT.merken(limitSekunden)
     return k.AK_TAGESLIMIT

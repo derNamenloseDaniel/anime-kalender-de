@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T03:10:04.578Z",
-  "titleCount": 2926,
+  "generatedAt": "2026-12-06T11:36:19.614Z",
+  "titleCount": 2927,
   "belegtCount": 2644,
-  "releaseCount": 975,
-  "eventCount": 4744,
+  "releaseCount": 978,
+  "eventCount": 4747,
   "genres": [
     "Action",
     "Adventure",
@@ -178,7 +178,8 @@
     "primevideo",
     "joyn",
     "paramountplus",
-    "tv"
+    "tv",
+    "aniverse"
   ],
   "providers": [
     "aniSearch",
@@ -233,13 +234,13 @@
     "Kino On Demand",
     "Ard Plus Amazon Channel",
     "Buy Zoxs",
+    "Flimmerkistetv Amazon Channel",
     "ADN",
     "Amasia+ Amazon Channel",
     "Amazon (Blu-ray)",
     "Amazon (DVD)",
     "Amazon (Trilogie, 3 DVDs)",
     "Amazon Prime (ProSieben Fun)",
-    "Flimmerkistetv Amazon Channel",
     "Hbo Max",
     "Jpc",
     "Verleihshop (Leih-DVD)",

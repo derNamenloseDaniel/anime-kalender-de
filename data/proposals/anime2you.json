@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-06T01:01:38.902Z",
+  "scrapedAt": "2026-12-06T04:16:44.620Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 29,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
+    "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
     {
@@ -72,7 +73,30 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Banana Fish",
+          "datum": "2026-12-10",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Akane-banashi",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-10",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -281,7 +305,43 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Call of the Night",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 13,
+          "datum": "2026-12-03",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Overlord: The Sacred Kingdom",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "datum": "2026-12-03",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Wolf Girl and Black Prince",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 13,
+          "datum": "2026-12-03",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026",
@@ -487,7 +547,31 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Suzume",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Disney+"
+          ],
+          "datum": "2026-12-01",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Naruto Shippuden",
+          "zusatz": "Staffel 5",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Disney+"
+          ],
+          "datum": "2026-12-01",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -529,7 +613,7 @@
       "articleTitle": "Kostenloser 24-Stunden-Sender AKIBA ANIME kommt zu Vodafone",
       "articleUrl": "https://www.anime2you.de/news/1078666/akiba-anime-kommt-zu-vodafone/",
       "publishedAt": "2026-11-30",
-      "category": "streaming",
+      "category": "allgemein",
       "platforms": [],
       "dates": [
         {
@@ -557,7 +641,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -656,7 +740,7 @@
           "context": "her Sprachausgabe ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 Die erste Episode von »Oshi no Ko« ist demzufolge in"
         }
       ],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false
     },
     {
@@ -893,7 +977,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -1201,7 +1285,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-01"
+      "discGelesen": "2026-12-06"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -1303,7 +1387,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-06"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -1762,13 +1846,9 @@
       "platforms": [
         "primevideo"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-03",
-          "context": "-Klassikers »Eine fröhliche Familie« sind demzufolge nur noch bis zum 3. Dezember 2026 mit deutscher Synchronisation bei Prime Video abrufba"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -2107,8 +2187,8 @@
       ],
       "dates": [
         {
-          "iso": "2026-12-18",
-          "context": "zählen alle vier Filme der »Rebuild of Evangelion«-Reihe, die ab dem 18. Dezember 2026 weltweit auf Netflix […] Der Beitrag Netflix: Alle"
+          "iso": "2026-12-10",
+          "context": "me-Highlights im Dezember 2026 zählen die Serie »Banana Fish«, die am 10. Dezember 2026 erscheint, sowie alle vier Filme der […] Der Beitr"
         },
         {
           "month": "2026-12",
@@ -3084,18 +3164,6 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "zeiten": [
-        {
-          "tag": "samstag",
-          "zeit": "17:00",
-          "satz": "de der zweiten Staffel von »Black Clover« ab sofort zusätzlich zur japanischen Originalfassung mit Untertiteln auch mit deutscher Sprachausgabe verfügbar. Neue Episoden erscheinen samstags um 17:00 Uhr. Mehr Einzelheiten zu den Neuzugängen g"
-        },
-        {
-          "tag": "Samstag",
-          "zeit": "16:00",
-          "satz": "s stehen auch eigene Werke der Musiker auf dem Programm. »Black Clover Second Season« (Synchro) Episoden: 1 auf Deutsch verfügbar Sprache: Deutsch, Japanisch (UT) Simulcast: Jeden Samstag um 16:00 Uhr (OmU) und 17:00 Uhr (Dub) Stream: Crunc"
-        }
-      ],
       "alreadyCurated": false,
       "sammel": [
         {
@@ -3782,7 +3850,7 @@
         "disneyplus"
       ],
       "dates": [],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false,
       "sammel": [
         {

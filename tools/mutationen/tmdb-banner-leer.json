@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/tmdb-banner-leer.test.ts"] },
+  { "name": "tmdb-banner-abruf.ts:47 zuSuchen: offen.length + 1 (nichts abzufragen zählt als Arbeit)", "aenderungen": [{ "datei": "pipeline/lib/tmdb-banner-abruf.ts", "suche": "zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length)", "ersetze": "zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length + 1)" }], "tests": ["npx tsx tools/tmdb-banner-leer.test.ts"] },
+  { "name": "tmdb-banner-abruf.ts:47 zuSuchen: offen.length durch 0 (abgefragt, nichts gefunden zählt als nichts zu tun)", "aenderungen": [{ "datei": "pipeline/lib/tmdb-banner-abruf.ts", "suche": "zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length)", "ersetze": "zuSuchenMitBeleg(Object.keys(zuordnung).length, 0)" }], "tests": ["npx tsx tools/tmdb-banner-leer.test.ts"] },
+  { "name": "tmdb-banner-abruf.ts:47 zuSuchen: Eingabegröße durch 1 (leere Zuordnung zählt als geladen)", "aenderungen": [{ "datei": "pipeline/lib/tmdb-banner-abruf.ts", "suche": "zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length)", "ersetze": "zuSuchenMitBeleg(1, offen.length)" }], "tests": ["npx tsx tools/tmdb-banner-leer.test.ts"] },
+  { "name": "tmdb-banner-abruf.ts:47 zuSuchen weg (alter Stand)", "aenderungen": [{ "datei": "pipeline/lib/tmdb-banner-abruf.ts", "suche": "fehler === 0, undefined, zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length))", "ersetze": "fehler === 0)" }], "tests": ["npx tsx tools/tmdb-banner-leer.test.ts"] }
+]

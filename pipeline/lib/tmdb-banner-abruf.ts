@@ -1,5 +1,5 @@
 import { fetchJson, log, readJson, sleep, warn, writeJson } from './util.ts'
-import { recordSource } from './health.ts'
+import { recordSource, zuSuchenMitBeleg } from './health.ts'
 import { abrufTag, bilderAbzufragen, FRIST_TAGE, streicheBilderUeberFrist } from './tmdb-ablauf.ts'
 import type { TmdbBild } from './tmdb-plakat.ts'
 import { BANNER_DATEI, waehleBanner, type TmdbBanner } from './tmdb-banner.ts'
@@ -43,6 +43,6 @@ export async function holeBanner(apiKey: string, limit: number, alle: boolean): 
   if (zuAlt.length) warn(`${zuAlt.length} Hintergrundbilder über ${FRIST_TAGE} Tage, Erneuerung gescheitert: aus dem Bestand genommen`)
   writeJson(BANNER_DATEI, bestand)
   log(`${gefunden} von ${offen.length} Titeln mit Hintergrundbild, ${fehler} Fehler`)
-  /* Nichts abzufragen (alle Titel haben einen Eintrag) ist kein Ausfall. */
-  recordSource('tmdb-banner', gefunden, fehler ? `${fehler} Fehler` : undefined, undefined, fehler === 0)
+  /* Nichts abzufragen (alle Titel haben einen Eintrag) ist kein Ausfall und keine „grüne Leere“ (`zuSuchen`, Lauf 46441864589: 0 von 0, leerSeit seit 30.11.2026). */
+  recordSource('tmdb-banner', gefunden, fehler ? `${fehler} Fehler` : undefined, undefined, fehler === 0, undefined, zuSuchenMitBeleg(Object.keys(zuordnung).length, offen.length))
 }

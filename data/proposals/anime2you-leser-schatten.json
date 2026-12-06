@@ -1,11 +1,390 @@
 {
   "format": 1,
   "hinweis": "Schattenprotokoll der Leser-Aussagen gegen Claude (Schalter ANIME2YOU_LESER_SCHARF, Vorgabe aus). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < 3 % an 14 Tagen in Folge bei mindestens 20 Paaren. Ein Lauf je Tag, der letzte des Tages gilt.",
-  "tageUnterGrenze": 1,
+  "tageUnterGrenze": 2,
   "abnahmeErfuellt": false,
   "laeufe": [
     {
       "am": "2026-12-05",
+      "leser": 251,
+      "verglichen": 134,
+      "gleich": 132,
+      "abweichend": 2,
+      "nurLeser": 117,
+      "nurClaude": 30,
+      "quote": 0.0149,
+      "belastbar": 46,
+      "widerspruch": 1,
+      "deutschJa": 131,
+      "ausgelassen": {
+        "kein genauer Tag": 58,
+        "Tag nicht genannt (tag-der-meldung)": 130,
+        "Anbieter nicht eindeutig": 17
+      },
+      "faelle": [
+        {
+          "art": "nurLeser",
+          "titel": "A Returner’s Magic Should Be Special",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Battle Spirits [Re] ZEKKAI NO KU",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Dandivine",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Magic Knight Rayearth",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sasaki and Peeps",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Super Psychic Policeman Chojo",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Cold Sato-san is Only Sweet to Me",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Detective Is Already Dead",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The World’s Strongest Witch",
+          "artikel": "1058202",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Even the Student Council Has Its Holes!",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "My Girlfriend’s Friend",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Nia Liston: The Merciless Maiden",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Now That I Can Control Reality With A Mouse Cursor, I’m Gonna Click Away On The Girls!",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Reincarnated as a Sword",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Suikoden",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Tougen Anki",
+          "artikel": "1057665",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+          "artikel": "1057659",
+          "tag": "2026-10-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "So What’s Wrong with Getting Reborn as a Goblin?",
+          "artikel": "1057659",
+          "tag": "2026-10-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "PSYREN",
+          "artikel": "1057659",
+          "tag": "2026-10-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Gachiakuta",
+          "artikel": "1057649"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Spy x Family",
+          "artikel": "1057649"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "A Certain Dark Item",
+          "artikel": "1055344",
+          "tag": "2026-10-09"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "A Tale of the Secret Saint",
+          "artikel": "1055344",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Battle Spirits [Re]: Zekkai no Kuu",
+          "artikel": "1055344",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Blue Legend Welsh & Shedar",
+          "artikel": "1055344",
+          "tag": "2026-10-02"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Devils‘ Crest",
+          "artikel": "1055344",
+          "tag": "2026-11-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Dragon Ball Super: Beerus",
+          "artikel": "1055344",
+          "tag": "2026-10-11"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Dreamland",
+          "artikel": "1055344",
+          "tag": "2026-10-16"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "artikel": "1055344",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "From Far Away",
+          "artikel": "1055344",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Full Clearing Another World under a Goddess with Zero Believers",
+          "artikel": "1055344",
+          "tag": "2026-10-11"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",
+          "artikel": "1055344",
+          "tag": "2026-10-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "I’m Dating a Dark Summoner!",
+          "artikel": "1055344",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Magic Knight Rayearth",
+          "artikel": "1055344",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+          "artikel": "1055344",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Magical Explorer",
+          "artikel": "1055344",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Nia Liston: The Merciless Maiden",
+          "artikel": "1055344",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Overgeared",
+          "artikel": "1055344",
+          "tag": "2026-09-27"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "artikel": "1055344",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Romelia War Chronicle",
+          "artikel": "1055344",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "So What’s Wrong with Getting Reborn as a Goblin?",
+          "artikel": "1055344",
+          "tag": "2026-10-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Suikoden: The Anime",
+          "artikel": "1055344",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "artikel": "1055344",
+          "tag": "2026-10-06"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Vermilion Mask",
+          "artikel": "1055344",
+          "tag": "2026-10-10"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The World’s Strongest Witch",
+          "artikel": "1055344",
+          "tag": "2026-10-07"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Aoashi",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Even Though I’m a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "From Far Away",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Hotel Inhumans",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Uncle’s Obsession with Cute Things",
+          "artikel": "1057488",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Blue Box",
+          "artikel": "1057429",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Ranma 1/2",
+          "artikel": "1057429",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Tougen Anki",
+          "artikel": "1057429",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Die sieben Ritter des Königreichs der Marronniers",
+          "artikel": "1057464",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Tank Chair",
+          "artikel": "1057464",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sengoku Night Blood",
+          "artikel": "1057464",
+          "tag": "2026-10-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "#I’m Looking for a Zombie",
+          "artikel": "1057187",
+          "tag": "2026-10-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "A Tale of the Secret Saint",
+          "artikel": "1057187",
+          "tag": "2026-10-03"
+        }
+      ],
+      "faelleGekappt": 89
+    },
+    {
+      "am": "2026-12-06",
       "leser": 251,
       "verglichen": 134,
       "gleich": 132,

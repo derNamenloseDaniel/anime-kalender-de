@@ -17,6 +17,7 @@ import { dateiInhalt, pruefeKontingent, tagNachLetzterZeile } from './tageskennz
 import { gzipBytes } from './kennzahlen.mjs'
 import { bestimmeStufe } from './pr-stufe.mjs'
 import { leseKette } from './pr-stufe-kette.mjs'
+import { laeufeFuerJobs, laeufeJeWorkflow, zaehleFehlschritte } from './tageskennzahlen-workflows.mjs'
 import { aktualisiereAnsicht } from './kennzahlen-daten-erzeugen.mjs'
 import { lehrenAmTag, lehrenJeTag, unzugeordnet } from './kennzahlen-lehren.mjs'
 import { medianCiGruenBisMergeH, qualitaet, urteileJePr } from './tageskennzahlen-pruefung.mjs'
@@ -54,7 +55,7 @@ function holePrs() {
 /** Läufe aller Workflows in 3-Stunden-Fenstern (die API liefert je Abfrage höchstens 1000 Treffer). */
 function holeLaeufe(von, bis) {
   const laeufe = []
-  const jq = '.workflow_runs[]|{name,headSha:.head_sha,createdAt:.created_at,start:.run_started_at,ende:.updated_at,conclusion}|tojson'
+  const jq = '.workflow_runs[]|{id,path,name,headSha:.head_sha,createdAt:.created_at,start:.run_started_at,ende:.updated_at,conclusion}|tojson'
   for (let t = von; t <= bis; t = tagPlus(t, 1)) {
     for (const h of [0, 3, 6, 9, 12, 15, 18, 21]) {
       const f = (x) => `${t}T${String(x).padStart(2, '0')}:`
@@ -63,6 +64,12 @@ function holeLaeufe(von, bis) {
     }
   }
   return laeufe
+}
+
+/** Fehlgeschlagene Schritte eines Laufs als [{ job, schritt }] (ein Abruf). */
+function holeFehlschritte(laufId) {
+  const jq = '.jobs[]|select(.conclusion=="failure" or .conclusion=="timed_out")|.name as $j|(.steps[]?|select(.conclusion=="failure" or .conclusion=="timed_out")|{job:$j,schritt:.name})|tojson'
+  return gh(`repos/${REPO}/actions/runs/${laufId}/jobs?per_page=100`, jq)
 }
 
 /**
@@ -181,6 +188,8 @@ export function tageszeile(tag, daten) {
     ketteDauerMedianMin: dauer(KETTE),
   }
   for (const k of ['bauDauerMedianMin', 'ketteDauerMedianMin']) if (zeile[k] === undefined) delete zeile[k]
+  const jeWorkflow = laeufeJeWorkflow(laeufeTag, daten.laeufe, daten.fehlschritte?.[tag])
+  if (Object.keys(jeWorkflow).length > 0) zeile.laeufeJeWorkflow = jeWorkflow // nur Workflows mit rotem oder abgebrochenem Lauf
   if (daten.schreiblast?.[tag]) zeile.schreiblast = daten.schreiblast[tag] // nur für Vortag/heute abgefragt, sonst fehlt das Feld
   return zeile
 }
@@ -213,8 +222,22 @@ export function erzeugeZeilen(von, bis, jetzt, q) {
   const urteile = urteileJePr(q.urteile(tagPlus(von, -URTEILE_VORLAUF_TAGE)))
   const jungeTage = tageZwischen(von, bis).filter((t) => t >= tagPlus(tagBerlin(jetzt), -1))
   const schreiblast = Object.fromEntries(q.schreiblast ? jungeTage.map((t) => [t, q.schreiblast(t, prs)]) : [])
-  const daten = { prs, commits, laeufe, rotJeTag, urteile, lehren: lehrenJeTag(lehrenText), seite: q.seite, punkte: punkteJePr(commits, q.kette()), schreiblast }
+  const fehlschritte = q.fehlschritte ? Object.fromEntries(tageZwischen(von, bis).map((t) => [t, q.fehlschritte(laeufe.filter((l) => tagBerlin(l.createdAt) === t))])) : {}
+  const daten = { prs, commits, laeufe, rotJeTag, urteile, lehren: lehrenJeTag(lehrenText), seite: q.seite, punkte: punkteJePr(commits, q.kette()), schreiblast, fehlschritte }
   return { zeilen: tageZwischen(von, bis).map((tag) => JSON.stringify(tageszeile(tag, daten))), anzahl: [prs.length, laeufe.length, commits.length] }
+}
+
+/** Top-Fehlschritte je Workflow eines Tages: Jobs der roten Läufe der 3 schlimmsten Workflows (höchstens 15 Abrufe); ein Abruffehler lässt nur diesen Lauf weg. */
+function fehlschritteJeTag(laeufeTag) {
+  const jeLauf = laeufeFuerJobs(laeufeTag).flatMap(({ schluessel, id }) => {
+    try {
+      return [{ schluessel, schritte: holeFehlschritte(id) }]
+    } catch (fehler) {
+      console.error(`WARNUNG: Jobs von Lauf ${id} nicht abrufbar: ${String(fehler.message).slice(0, 120)}`)
+      return []
+    }
+  })
+  return zaehleFehlschritte(jeLauf)
 }
 
 function kontingentOderAbbruch(tage) {
@@ -254,6 +277,7 @@ function main(argv) {
     urteile: holeUrteile,
     seite: seitenGroesse,
     schreiblast: holeSchreiblast,
+    fehlschritte: fehlschritteJeTag,
     warne: console.error,
     kette: () => leseKette(process.cwd()),
     lehrenText: () => leseLehrenAusArgumenten(argv),

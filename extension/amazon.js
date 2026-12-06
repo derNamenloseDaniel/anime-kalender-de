@@ -7593,21 +7593,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   function primeFrameOeffnen(lauf, kennung) {
-    const el = document.createElement('iframe')
-    el.name = PRIME_FRAME_NAME
     if (lauf.suche) suchauftragMerken(globalThis.akPrimeZielAuftrag(lauf, kennung, auswahlKopf))
-    el.src = globalThis.akPrimeEintragAdresse(kennung, gtiSprungMerken)
-    /* Kein Vorschauvideo mit Ton aus einem Frame, den niemand sieht. */
-    el.allow = "autoplay 'none'"
-    el.tabIndex = -1
-    el.setAttribute('aria-hidden', 'true')
-    el.className = 'ak-durchgang-frame'
-    /*
-      Im Bild, aber unsichtbar und ohne Mausziel: Ein Frame außerhalb des Bildes kann Chrome im
-      Zeichnen drosseln, und die Seite darin soll laden wie eine geöffnete.
-    */
-    el.style.cssText =
-      'position:fixed;left:0;top:0;width:1280px;height:900px;opacity:0;pointer-events:none;border:0;z-index:-1'
+    const el = globalThis.akPrimeFrameBauen(PRIME_FRAME_NAME, globalThis.akPrimeEintragAdresse(kennung, gtiSprungMerken))
     document.body.appendChild(el)
     primeFrames.set(el, { kennung, start: Date.now() })
     lauf.laufend.push(kennung)

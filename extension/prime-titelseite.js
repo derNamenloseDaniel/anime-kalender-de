@@ -77,6 +77,24 @@ globalThis.akPrimeTitelErgebnis = (lauf, frameKennung, ok, url, frischGemeldet) 
   if (ok && url && frameKennung === lauf.titel) frischGemeldet.add(url)
 }
 
+/* Der unsichtbare Durchgangs-Frame (ohne ihn anzuhängen): Name, Adresse, kein Ton, nicht fokussierbar. */
+globalThis.akPrimeFrameBauen = (name, adresse) => {
+  const el = document.createElement('iframe')
+  el.name = name
+  el.src = adresse
+  /* Kein Vorschauvideo mit Ton aus einem Frame, den niemand sieht. */
+  el.allow = "autoplay 'none'"
+  el.tabIndex = -1
+  el.setAttribute('aria-hidden', 'true')
+  el.className = 'ak-durchgang-frame'
+  /*
+    Im Bild, aber unsichtbar und ohne Mausziel: Ein Frame außerhalb des Bildes kann Chrome im
+    Zeichnen drosseln, und die Seite darin soll laden wie eine geöffnete.
+  */
+  el.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:900px;opacity:0;pointer-events:none;border:0;z-index:-1'
+  return el
+}
+
 /*
   Der Frame fand die Seite ohne Melde-Angebot („gemeldet ✓“, kein Knopf) und sendete nichts, der Worker führt die Adresse aber
   weiter als Ziel: Der Titel ist nicht durchgegangen, sondern gehört mit Grund in die Handliste (Railgun S, 04.12.2026:

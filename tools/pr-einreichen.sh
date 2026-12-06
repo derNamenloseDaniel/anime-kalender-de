@@ -93,6 +93,31 @@ if [ -z "$ZUG_AN" ] && [ -z "$(pr_feld number)" ]; then
   esac
 fi
 
+# Titel (Anlass PR 6100, 06.12.2026: der PR hieß wie sein Zweig `docs/maengel-filme-zugabe-0712`): Der Titel ist das erste Argument (leer: Abbruch oben). Ist er der
+# Zweigname (oder ein einzelnes Pfad-Wort in Zweigform), gilt stattdessen die erste Zeile des PR-Texts, sonst der erste Commit-Betreff des Zweigs gegen origin/<Basis>.
+# Die Ersetzung steht auf stderr; findet sich nichts Brauchbares, bricht das Skript vor dem Push ab. Nie stillschweigend der Zweigname.
+titel_taugt() { [ -n "$1" ] && [ "$1" != "$ZWEIG" ] && ! printf '%s' "$1" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$'; }
+if ! titel_taugt "$TITEL"; then
+  ALT_TITEL="$TITEL"
+  TITEL=''
+  erste_zeile="$(printf '%s\n' "$TEXT" | sed -n '/[^[:space:]]/{s/^[[:space:]]*//;s/[[:space:]]*$//;p;q;}')"
+  if titel_taugt "$erste_zeile"; then
+    TITEL="$erste_zeile"
+    herkunft='der ersten Zeile des PR-Texts'
+  else
+    betreff="$(git log --reverse --format=%s "origin/$BASIS..HEAD" 2>/dev/null | sed -n 1p || true)"
+    if titel_taugt "$betreff"; then
+      TITEL="$betreff"
+      herkunft="dem ersten Commit-Betreff des Zweigs (gegen origin/$BASIS)"
+    fi
+  fi
+  if [ -z "$TITEL" ]; then
+    echo "✖ Der Titel ist der Zweigname („$ALT_TITEL“), und weder die erste Zeile des PR-Texts noch ein Commit-Betreff gegen origin/$BASIS taugt als Titel. Titel als erstes Argument angeben. Nichts gepusht." >&2
+    exit 1
+  fi
+  echo "⚠ Titel „$ALT_TITEL“ ist der Zweigname; übernommen aus $herkunft: $TITEL" >&2
+fi
+
 # Vorprüfung (tools/pr-vorpruefung.mjs): fängt vor dem Push, was der CI-Prüfer sonst mit „ändern“ zurückgibt. Rot bricht ab.
 # Gibt es den PR schon, gilt seine (unveränderliche) Beschreibung, sonst der Text dieses Aufrufs.
 if [ -n "$(pr_feld number)" ]; then

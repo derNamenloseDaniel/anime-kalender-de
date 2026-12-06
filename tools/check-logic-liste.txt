@@ -497,6 +497,7 @@ pipeline/check-lauf-fortschritt.ts
 pipeline/check-laufzeit-anilist.ts
 pipeline/check-laut-gleich.ts
 pipeline/check-lazy-rueckfall.ts
+pipeline/check-lebenszeichen-warnung.ts
 pipeline/check-leere-liste.ts
 pipeline/check-leerer-kasten.ts
 pipeline/check-leerzeichen-gleich.ts

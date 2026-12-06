@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-invarianten.ts"] },
+  { "name": "kanalWegeVorhanden (check-invarianten-kanal.ts:92): seite zählt nicht (alte Fehlerzeile)", "aenderungen": [{ "datei": "pipeline/check-invarianten-kanal.ts", "suche": "(s.url.includes(asin) || s.seite?.includes(asin))", "ersetze": "(s.url.includes(asin))" }], "tests": ["npx tsx pipeline/check-invarianten.ts"] },
+  { "name": "kanalWegeVorhanden (check-invarianten-kanal.ts:92): url zählt nicht", "aenderungen": [{ "datei": "pipeline/check-invarianten-kanal.ts", "suche": "(s.url.includes(asin) || s.seite?.includes(asin))", "ersetze": "(s.seite?.includes(asin))" }], "tests": ["npx tsx pipeline/check-invarianten.ts"] },
+  { "name": "kanalWegeVorhanden (check-invarianten-kanal.ts:92): Plattform egal", "aenderungen": [{ "datei": "pipeline/check-invarianten-kanal.ts", "suche": "s.platform === 'primevideo' && (s.url", "ersetze": "(s.url" }], "tests": ["npx tsx pipeline/check-invarianten.ts"] },
+  { "name": "kanalWegeVorhanden (check-invarianten-kanal.ts:92): jeder Titel mit Stream gilt als vorhanden", "aenderungen": [{ "datei": "pipeline/check-invarianten-kanal.ts", "suche": "(s.url.includes(asin) || s.seite?.includes(asin))", "ersetze": "(true)" }], "tests": ["npx tsx pipeline/check-invarianten.ts"] },
+  { "name": "kanalWegeVorhanden (check-invarianten-kanal.ts:92): Verneinung weg (meldet die vorhandenen)", "aenderungen": [{ "datei": "pipeline/check-invarianten-kanal.ts", "suche": ".filter(([id, asin]) => !titles.get(id)", "ersetze": ".filter(([id, asin]) => !!titles.get(id)" }], "tests": ["npx tsx pipeline/check-invarianten.ts"] }
+]

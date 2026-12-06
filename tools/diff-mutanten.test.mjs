@@ -4,7 +4,8 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
+import { normalisierePfad, planeMutant } from './mutationslaeufer.mjs'
+import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, testsFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -56,6 +57,15 @@ pruefe('Name Aufruf entfernt', namen('weg(x)').includes('a.mjs:1 Aufruf entfernt
 pruefe('Name Argumente trägt den Aufruf', namen('x = foo(a, b)').includes('a.mjs:1 Argumente getauscht foo'))
 pruefe('Gleichstand ?: erzeugt genau einen Mutanten (Zahlen 5 und 7 dazu)', mutantenListe('a.mjs', 'x = c ? y : z', new Set([1])).length === 1)
 pruefe('.tsx-Datei mit JSX wird gelesen', mutantenListe('a.tsx', 'const x = <div>{a && b}</div>', new Set([1])).length === 1)
+// Q9d: der Läufer verlangt bei mehreren Fundstellen die Zeile; die Sonde (Dateianfang) und die erzeugten Mutanten lösen damit auf.
+const wiederholt = `${'x'.repeat(20)}\n${'x'.repeat(20)}\n`
+for (const [datei, text] of [['a.mjs', wiederholt], ['b.mjs', `${'y'.repeat(25)}\n${'y'.repeat(25)}\n`]]) {
+  const sonde = sondenFuer([{ aenderungen: [{ datei }] }], () => text)[0]
+  const geplant = planeMutant({ aenderungen: sonde.aenderungen }, new Map([[normalisierePfad(datei, '/w'), Buffer.from(text)]]), '/w')
+  pruefe(`Sonde ${datei}: Anfang doppelt in der Datei, Läufer trifft Zeile 1`, geplant.urteil === undefined && [...geplant.texte.values()][0].startsWith("throw new Error('diff-mutanten-sonde')\n"))
+}
+const ohneZeile = mutantenListe('a.mjs', 'f(a && b)\nf(a && b)', new Set([2])).filter((m) => m.name.includes('&&'))[0].aenderungen
+pruefe('erzeugter Mutant trägt zeile und löst gegen den Läufer auf', ohneZeile[0].zeile === 2 && planeMutant({ aenderungen: ohneZeile }, new Map([[normalisierePfad('a.mjs', '/w'), Buffer.from('f(a && b)\nf(a && b)')]]), '/w').urteil === undefined)
 pruefe('gleicher Text auf früherer Zeile zählt nicht mit', mutantenListe('a.mjs', 'f(a && b)\nf(a && b)', new Set([2]))[0].aenderungen[0].nr === undefined)
 const drei = mutantenListe('a.mjs', 'x = (a && b) + (a && b) + (a && b)', new Set([1])).filter((m) => m.name.includes('&&'))
 pruefe('drei gleiche Ausdrücke: nr 1, 2, 3', drei.length === 3 && drei[0].aenderungen[0].nr === 1 && drei[2].aenderungen[0].nr === 3)
@@ -129,6 +139,40 @@ const ohne = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () 
 pruefe('Datei ohne Test: Mutanten ohne tests, Datei gemeldet', ohne.liste.length === 1 && !ohne.liste[0].tests && ohne.ohneTest[0] === 'pipeline/x.ts')
 const global = listeAusDiff('+++ b/pipeline/x.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], () => false)
 pruefe('--test überschreibt die Zuordnung', global.liste[0].tests[0] === 'mein test' && global.ohneTest.length === 0)
+
+// Dateigruppe (Q9e): Namenstest zuerst, dann <name>-*.test.* im Ordner der Datei und unter tools/ (je zwei Dateien mit Gruppe, zwei ohne)
+const ordner = (inhalt) => (o) => inhalt[o] ?? []
+const alleDa = () => true
+const welt = ordner({
+  tools: ['a.mjs', 'a.test.mjs', 'a-lauf.test.mjs', 'a-zeit.test.cjs', 'ab-lauf.test.mjs', 'a-lauf.mjs', 'b.mjs', 'b.test.mjs', 'b-lauf.test.mjs', 'c.mjs', 'c.test.mjs', 'd-lauf.test.mjs'],
+  pipeline: ['e.ts', 'e-fix.test.ts'],
+})
+pruefe('Gruppe: Namenstest zuerst, danach -lauf und -zeit sortiert (a)', testsFuer('tools/a.mjs', alleDa, welt).join() === 'node tools/a.test.mjs,node tools/a-lauf.test.mjs,node tools/a-zeit.test.cjs')
+pruefe('Gruppe: Namenstest und -lauf (b)', testsFuer('tools/b.mjs', alleDa, welt).join() === 'node tools/b.test.mjs,node tools/b-lauf.test.mjs')
+pruefe('Gruppe: nur Namenstest, kein Treffer anderer Namen (c): ab-lauf und d-lauf gehören nicht dazu', testsFuer('tools/c.mjs', alleDa, welt).join() === 'node tools/c.test.mjs')
+pruefe('Gruppe: .ts-Gruppe läuft über tsx, Ordner der Datei zählt (e)', testsFuer('pipeline/e.ts', (p) => p === 'pipeline/e.test.ts', welt).join() === 'node node_modules/tsx/dist/cli.mjs pipeline/e.test.ts,node node_modules/tsx/dist/cli.mjs pipeline/e-fix.test.ts')
+pruefe('Gruppe: ohne Namenstest kann die Gruppe allein zuordnen (d)', testsFuer('tools/d.mjs', () => false, welt).join() === 'node tools/d-lauf.test.mjs')
+pruefe('Gruppe: weder Namenstest noch Gruppe: null', testsFuer('tools/z.mjs', () => false, welt) === null)
+const gruppenDiff = (datei) => listeAusDiff(`+++ b/${datei}\n@@ -1 +1 @@\n+x = a && b\n`, () => 'x = a && b', [], (p) => p === `${datei.replace('.mjs', '')}.test.mjs`, welt)
+pruefe('listeAusDiff trägt die ganze Gruppe als tests ein (a und b)', gruppenDiff('tools/a.mjs').liste.every((m) => m.tests.length === 3) && gruppenDiff('tools/b.mjs').liste.every((m) => m.tests.length === 2))
+const nurGruppe = listeAusDiff('+++ b/tools/d.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], () => false, welt)
+pruefe('listeAusDiff: Datei nur mit Gruppentest gilt nicht als „ohne Test“ (d)', nurGruppe.ohneTest.length === 0 && nurGruppe.liste[0].tests.join() === 'node tools/d-lauf.test.mjs')
+pruefe('listeAusDiff: --test überschreibt auch die Gruppe', listeAusDiff('+++ b/tools/a.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], alleDa, welt).liste[0].tests.join() === 'mein test')
+// Vorgaben (echtes Dateisystem, Wegwerf-Ordner als Arbeitsordner): Namenstest, Gruppe und fehlender Ordner
+const vorgabe = mkdtempSync(join(tmpdir(), 'diff-mutanten-vorgabe-'))
+const vorher = process.cwd()
+try {
+  mkdirSync(join(vorgabe, 'tools'))
+  for (const n of ['k.test.mjs', 'k-lauf.test.mjs', 'k-zeit.test.mjs', 'k.mjs', 'q.mjs', 'q.test.mjs']) writeFileSync(join(vorgabe, 'tools', n), '\n')
+  process.chdir(vorgabe)
+  pruefe('Vorgaben: echte Ordner, Namenstest zuerst, Gruppe sortiert, fremde Namen und Nicht-Tests fehlen', testsFuer('tools/k.mjs').join() === 'node tools/k.test.mjs,node tools/k-lauf.test.mjs,node tools/k-zeit.test.mjs' && testsFuer('tools/q.mjs').join() === 'node tools/q.test.mjs')
+  pruefe('Vorgaben: Ordner der Datei fehlt (pipeline/), tools/ liefert trotzdem die Gruppe', testsFuer('pipeline/k.ts').join() === 'node tools/k.test.mjs,node tools/k-lauf.test.mjs,node tools/k-zeit.test.mjs' && testsFuer('pipeline/nix.ts') === null)
+  const echt = listeAusDiff('+++ b/tools/k.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b')
+  pruefe('Vorgaben: listeAusDiff ohne Hilfsfunktionen nutzt das Dateisystem, Mutanten tragen die Gruppe', echt.ohneTest.length === 0 && echt.liste.length > 0 && echt.liste.every((m) => m.tests.length === 3))
+} finally {
+  process.chdir(vorher)
+  rmSync(vorgabe, { recursive: true, force: true })
+}
 
 // Läuferausgabe
 const LAEUFER = 'rot            a (Exit 1)\nmehrdeutig     b:1 && → || (b: mehrdeutig (2-mal))\nwirkungslos    c:2 Zahl (x)\nnicht gefunden d:3 ?: (y)\nGRÜN           e:4 (alle Tests grün)\n'
@@ -215,6 +259,22 @@ try {
   pruefe('--liste meldet die ungetestete Zeile auf stderr und zählt die entfallenen Mutanten', listeCov.stderr.includes('  ! Ungetestet: tools/halb.mjs:6\n') && listeCov.stderr.includes('diff-mutanten: Liste ohne 3 Mutanten auf 1 ungetesteten Zeilen.') && listeCov.status === 0)
   const listeAlt = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1', '--liste', '--ohne-coverage'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
   pruefe('--liste --ohne-coverage: ungefiltert und still', JSON.parse(listeAlt.stdout).some((m) => m.name.startsWith('tools/halb.mjs:6 ')) && listeAlt.stderr === '')
+  // Dateigruppe (Q9e): Zeile 6 und 10 führt nur der Prozesstest halb2-lauf.test.mjs aus, Zeile 14 und 18 kein Test
+  writeFileSync(join(wurzel, 'tools/halb2.mjs'), ['benutzt', 'gruppe', 'gruppe2', 'nie', 'nie2'].map((n, i) => `export function ${n}(a) {\n  return a > 5 ? 1 : 2\n}\n${i < 4 ? '\n' : ''}`).join(''))
+  writeFileSync(join(wurzel, 'tools/halb2.test.mjs'), "import { benutzt } from './halb2.mjs'\nif (benutzt(9) !== 1) process.exit(1)\n")
+  writeFileSync(join(wurzel, 'tools/halb2-lauf.test.mjs'), "import { gruppe, gruppe2 } from './halb2.mjs'\nif (gruppe(9) !== 1 || gruppe2(9) !== 1) process.exit(1)\n")
+  git('add', '-A')
+  git('commit', '-q', '-m', 'gruppe')
+  const gruppeAus = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
+  const deckt = (zeile) => `  . Gedeckt nur vom Gruppentest: tools/halb2.mjs:${zeile} <- node tools/halb2-lauf.test.mjs\n`
+  pruefe('Gruppe: Zeile 6 und 10 gelten dank Prozesstest als getestet und nennen ihn', gruppeAus.stdout.includes(deckt(6)) && gruppeAus.stdout.includes(deckt(10)) && !gruppeAus.stdout.includes('Ungetestet: tools/halb2.mjs:6\n') && !gruppeAus.stdout.includes('Ungetestet: tools/halb2.mjs:10\n'))
+  pruefe('Gruppe: Zeile 14 und 18 (kein Test) bleiben ungetestet, Zeile 2 (Namenstest) wird nicht als Gruppendeckung genannt', gruppeAus.stdout.includes('! Ungetestet: tools/halb2.mjs:14\n') && gruppeAus.stdout.includes('! Ungetestet: tools/halb2.mjs:18\n') && !gruppeAus.stdout.includes('Gedeckt nur vom Gruppentest: tools/halb2.mjs:2 ') && !gruppeAus.stdout.includes('halb2.mjs:14 <-'))
+  const gruppeListe = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1', '--liste'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
+  pruefe('Gruppe: --liste nennt die Deckung auf stderr, stdout bleibt JSON mit Mutanten auf Zeile 6 und 10, nicht 14', gruppeListe.stderr.includes(deckt(6)) && gruppeListe.stderr.includes(deckt(10)) && JSON.parse(gruppeListe.stdout).some((m) => m.name.startsWith('tools/halb2.mjs:10 ')) && !JSON.parse(gruppeListe.stdout).some((m) => m.name.startsWith('tools/halb2.mjs:14 ')))
+  pruefe('Gruppe: der Mutant der Zeile 6 fährt gegen den Namenstest und den Prozesstest', JSON.parse(gruppeListe.stdout).find((m) => m.name.startsWith('tools/halb2.mjs:6 ')).tests.join() === 'node tools/halb2.test.mjs,node tools/halb2-lauf.test.mjs')
+  // Die Fixture wieder entfernen: spätere Fälle zählen Mutanten und Ungetestete des Gesamtdiffs gegen origin/main.
+  git('rm', '-q', 'tools/halb2.mjs', 'tools/halb2.test.mjs', 'tools/halb2-lauf.test.mjs')
+  git('commit', '-q', '-m', 'gruppe weg')
   // Nur nie ausgeführte Zeilen: kein Läuferlauf, eigene Meldung; Diff ohne Code: die alte Meldung
   writeFileSync(join(wurzel, 'tools/tot.mjs'), 'export function tot(a) {\n  return a && 3\n}\n')
   writeFileSync(join(wurzel, 'tools/tot.test.mjs'), "import './tot.mjs'\n")

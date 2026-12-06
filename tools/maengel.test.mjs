@@ -4,10 +4,13 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+import { ALT_TAGE_HAND, alteHandZeilen, jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+
+// Typdatei `tools/maengel.d.mts` für den Import aus `pipeline/check-qualitaet.ts`: sie muss die Wache benennen.
+assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), /^export function alteHandZeilen\(/m, 'maengel.d.mts deklariert alteHandZeilen')
 
 const HEUTE = '2026-11-16'
 const zeile = (t, art, wirkung, wer, status = 'offen') => ({ t, art, wirkung, wer, status, seit: '2026-11-01' })
@@ -103,6 +106,39 @@ assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(400, 1
 assert.equal(trendZeilen(reg({}), reg({ neu: zaehler(5, 0, 0) })).length, 1, 'Art, die der Vorstand nicht kennt: nur die Kopfzeile')
 assert.equal(trendZeilen(reg({ a: zaehler(5, 1, 1) }), reg({ a: zaehler(5, 1, 1) })).length, 1, 'Art ohne Änderung: keine Zeile')
 
+/* Alterswache für Hand-Mängel: je Hand-Art eine Zeile, wenn eine offene Zeile älter als 14 Tage ist (Stand minus seit). */
+const altZeile = (t, art, wer, seit, status = 'offen') => ({ t, art, wirkung: 2, wer, status, seit })
+const altReg = (zeilen) => ({ stand: '2026-12-05', zaehler: {}, zeilen })
+assert.equal(ALT_TAGE_HAND, 14, 'Schwelle 14 Tage')
+{
+  const alt = altReg([
+    altZeile(508, 'folgenzahl-widerspruch', 'hand:synchro-belegen', '2026-11-16'),
+    altZeile(2043, 'folgenzahl-widerspruch', 'hand:synchro-belegen', '2026-11-20'),
+    altZeile(99, 'studio', 'hand:studio-von-hand', '2026-11-18'),
+    altZeile(98, 'studio', 'hand:studio-von-hand', '2026-11-16'),
+  ])
+  assert.deepEqual(alteHandZeilen(alt), [
+    '⚠ WARNUNG Mängel alt: folgenzahl-widerspruch (hand:synchro-belegen) 2 offen seit mehr als 14 Tagen, älteste seit 2026-11-16, Titel 508, 2043',
+    '⚠ WARNUNG Mängel alt: studio (hand:studio-von-hand) 2 offen seit mehr als 14 Tagen, älteste seit 2026-11-16, Titel 98, 99',
+  ], 'zwei alte Arten mit je zwei alten Zeilen: eine Zeile je Art, IDs aufsteigend, ältestes seit')
+  const still = altReg([
+    altZeile(1, 'studio', 'hand:studio-von-hand', '2026-11-22'), // 13 Tage
+    altZeile(2, 'studio', 'hand:studio-von-hand', '2026-11-21'), // genau 14 Tage: noch nicht
+    altZeile(3, 'titel-de', 'hand:synchro-belegen', '2026-11-01', 'behoben'),
+    altZeile(4, 'titel-de', 'hand:synchro-belegen', '2026-11-01', 'abwesend'),
+    altZeile(5, 'fsk', 'auto:justwatch', '2026-11-01'),
+    altZeile(6, 'kein-weg', 'daniel', '2026-11-01'),
+  ])
+  assert.deepEqual(alteHandZeilen(still), [], 'junge, behobene, abwesende, auto- und daniel-Zeilen: still')
+  const gemischt = altReg([altZeile(7, 'studio', 'hand:studio-von-hand', '2026-11-20'), altZeile(8, 'studio', 'hand:studio-von-hand', '2026-12-01')])
+  assert.match(alteHandZeilen(gemischt).join('\n'), /studio \(hand:studio-von-hand\) 1 offen .* Titel 7$/, 'nur die alte der beiden Zeilen zählt, die junge nicht')
+  assert.equal(alteHandZeilen(altReg([altZeile(7, 'studio', 'hand:x', '2026-12-01')]), 3).length, 1, 'Schwelle als Parameter: 4 Tage alt, Grenze 3')
+  const acht = altReg(Array.from({ length: 8 }, (_, i) => altZeile(100 - i, 'handlung-de', 'hand:handlung-eigen', '2026-11-16')))
+  assert.match(alteHandZeilen(acht)[0], /8 offen .* Titel 93, 94, 95, 96, 97, 98, 99, 100$/, 'genau acht IDs: alle, kein Rest')
+  const viele = altReg(Array.from({ length: 12 }, (_, i) => altZeile(100 - i, 'handlung-de', 'hand:handlung-eigen', '2026-11-16')))
+  assert.match(alteHandZeilen(viele)[0], /12 offen .* Titel 89, 90, 91, 92, 93, 94, 95, 96 … \+4$/, 'mehr als acht IDs: die ersten acht, Rest als Zahl')
+}
+
 /* Git-Lesen in Wegwerf-Repos (mkdtemp, nie unter data/): Standard-Vorstand und --gegen. */
 const gitIn = (ordner, ...a) => execFileSync('git', ['-C', ordner, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const schreibe = (ordner, z, text) => {
@@ -142,6 +178,18 @@ try {
   const unbekannt = lauf({ AK_ROOT: wurzel }, '--gegen', 'gibt-es-nicht')
   assert.match(unbekannt.stdout, /^Trend: Vorstand gibt-es-nicht nicht lesbar/m, 'Fehler wird als Zeile gezeigt, Exit 0')
   assert.equal(unbekannt.status, 0)
+  /* Verdrahtung: main gibt die Alterswache aus (Wegwerf-Wurzel ohne Git, der Trend meldet dort nur den Fehler). */
+  const altWurzel = mkdtempSync(join(tmpdir(), 'maengel-alt-'))
+  try {
+    mkdirSync(join(altWurzel, 'data'), { recursive: true })
+    mkdirSync(join(altWurzel, 'public/data'), { recursive: true })
+    writeFileSync(join(altWurzel, 'public/data/titles.json'), '[]')
+    writeFileSync(join(altWurzel, 'data/maengel.json'), JSON.stringify(altReg([altZeile(508, 'folgenzahl-widerspruch', 'hand:synchro-belegen', '2026-11-16'), altZeile(2043, 'folgenzahl-widerspruch', 'hand:synchro-belegen', '2026-11-17')])))
+    const altLauf = lauf({ AK_ROOT: altWurzel })
+    assert.match(altLauf.stdout, /⚠ WARNUNG Mängel alt: folgenzahl-widerspruch \(hand:synchro-belegen\) 2 offen seit mehr als 14 Tagen, älteste seit 2026-11-16, Titel 508, 2043/, 'main gibt die Alterszeile aus')
+  } finally {
+    rmSync(altWurzel, { recursive: true, force: true })
+  }
   /* Standardwurzel: eine Kopie des Werkzeugs im Wegwerf-Repo (tools/), ohne AK_ROOT liest sie dessen data/ (der echte Bestand ist in Tests gesperrt). */
   mkdirSync(join(wurzel, 'tools'), { recursive: true })
   copyFileSync(join(import.meta.dirname, 'maengel.mjs'), join(wurzel, 'tools/maengel.mjs'))

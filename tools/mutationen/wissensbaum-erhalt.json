@@ -78,55 +78,55 @@
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 1
+        "zeile": 14
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 2
+        "zeile": 32
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 3
+        "zeile": 62
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 4
+        "zeile": 84
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 5
+        "zeile": 97
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 6
+        "zeile": 122
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlätter: ",
         "ersetze": "\nweg: ",
-        "nr": 7
+        "zeile": 133
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlatt: ",
         "ersetze": "\nweg: ",
-        "nr": 1
+        "zeile": 50
       },
       {
         "datei": ".claude/agents/bauer.md",
         "suche": "\nBlatt: ",
         "ersetze": "\nweg: ",
-        "nr": 2
+        "zeile": 74
       }
     ],
     "tests": [

@@ -73,6 +73,7 @@ pipeline/check-anime2you-blockkopf.ts
 pipeline/check-anime2you-entwurf.ts
 pipeline/check-anime2you-leicht.ts
 pipeline/check-anime2you-leser.ts
+pipeline/check-anime2you-namensfaelle.ts
 pipeline/check-anime2you-produktzusatz.ts
 pipeline/check-anime2you-rubriken.ts
 pipeline/check-anime2you-uebernahme-bau.ts
@@ -987,6 +988,7 @@ tools/neuigkeiten-ueberholt-klick.test.tsx
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts
+tools/quellen-gesperrt.test.ts
 tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts
 tools/quelltext-lesungen.mjs

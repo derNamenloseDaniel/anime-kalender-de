@@ -258,10 +258,12 @@ function probeFertig(ctx, probe) {
 
 /**
  * Probe-Zweig löschen, mit dem Push des Checkouts (App-Token, contents: write). `gh pr close --delete-branch` lief mit dem Workflow-Token (contents: read)
- * und scheiterte mit HTTP 403, der Zweig blieb liegen. Nur `zug-probe`; fehlt er schon, passiert nichts; scheitert das Löschen, steht eine Warnung im Log.
+ * und scheiterte mit HTTP 403, der Zweig blieb liegen. Nur `zug-probe`; fehlt er schon, passiert nichts; scheitert ls-remote oder das Löschen, steht eine Warnung im Log.
  */
 function loescheProbeZweig({ git, melde }) {
-  if (!versuche(() => git(['ls-remote', '--heads', 'origin', PROBE_ZWEIG]))?.trim()) return
+  const vorhanden = versuche(() => git(['ls-remote', '--heads', 'origin', PROBE_ZWEIG]))
+  if (vorhanden === null) return melde(`⚠ WARNUNG Probe-Zweig ${PROBE_ZWEIG} nicht geprüft (ls-remote scheiterte), er kann noch liegen`)
+  if (!vorhanden?.trim()) return
   if (versuche(() => git(['push', 'origin', '--delete', PROBE_ZWEIG])) === null) melde(`⚠ WARNUNG Probe-Zweig ${PROBE_ZWEIG} nicht gelöscht (Push --delete scheiterte)`)
 }
 

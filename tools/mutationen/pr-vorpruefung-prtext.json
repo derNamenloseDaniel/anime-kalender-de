@@ -1,0 +1,15 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/pr-vorpruefung.test.mjs", "node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Löschen auch rot (Status-Filter weg)", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "status !== 'D' && ", "ersetze": "" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "nur Status A rot", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "status !== 'D'", "ersetze": "status === 'A'" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Status-Weiche gedreht", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "status !== 'D'", "ersetze": "status === 'D'" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Präfix unverankert (includes)", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "pfad?.startsWith(PRTEXT)", "ersetze": "pfad?.includes(PRTEXT)" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Präfix ohne Schrägstrich", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "pfad?.startsWith(PRTEXT)", "ersetze": "pfad?.startsWith('prtext')" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "leerer Pfad nicht abgefangen", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "pfad?.startsWith(PRTEXT)", "ersetze": "pfad.startsWith(PRTEXT)" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "PRTEXT in cloud-abgabe verfälscht", "aenderungen": [{ "datei": "tools/cloud-abgabe.mjs", "suche": "export const PRTEXT = 'prtext/'", "ersetze": "export const PRTEXT = 'prtxt/'" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Meldung nennt nur erste Datei", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "pfade.join(', ')", "ersetze": "pfade[0]" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "frühe Rückgabe gedreht", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (!pfade.length) return []", "ersetze": "if (pfade.length) return []" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Meldung ohne Zweig-Hinweis", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "in den Zweig ${PRTEXT}<auftrag>", "ersetze": "woanders hin" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "main: Aufruf aus rot entfernt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus)]", "ersetze": "]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "main: nameStatus leer übergeben", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus)]", "ersetze": ", ...prtextRot('')]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] }
+]

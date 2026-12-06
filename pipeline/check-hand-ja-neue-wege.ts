@@ -79,6 +79,22 @@ console.log('\nHand-Ja am neu angelegten Abo-Weg (Fixture):')
   pruefe('ein Hand-Nein macht den Weg direkt nicht zum Ja', n === 0 && (t.streams as StreamLink[])[0]!.dub === undefined, t.streams)
 }
 
+{
+  /* Zwei Disney+-Ausgaben, das Ja gilt nur der Adresse des alten Wegs: der neue bleibt offen (ab zwei Wegen unterscheidet die Adresse). */
+  const ALT = 'https://www.disneyplus.com/browse/entity-alt'
+  const checks = [beleg({ dub: true, url: ALT })]
+  const alt = { platform: 'disneyplus', url: ALT, zugang: 'abo' } as StreamLink
+  const neu = { platform: 'disneyplus', url: DISNEY, zugang: 'abo' } as StreamLink
+  const t = neuerTitel([alt, neu])
+  const { checksJePlattform } = checksNachPlattform({ alleChecks: checks })
+  const n = wendeHandJaAufNeueWegeAn([t], new Set([alt]), belegFuerAus({ checksJePlattform, alleChecks: checks }).belegFuer)
+  pruefe('Ja an der Adresse des alten Wegs wandert nicht auf den neuen (zwei Wege)', n === 0 && neu.dub === undefined, neu)
+  const gleich = { platform: 'disneyplus', url: ALT, zugang: 'abo' } as StreamLink
+  const t2 = neuerTitel([{ ...neu } as StreamLink, gleich])
+  const n2 = wendeHandJaAufNeueWegeAn([t2], new Set([t2.streams![0]!]), belegFuerAus({ checksJePlattform, alleChecks: checks }).belegFuer)
+  pruefe('… der neue Weg mit genau der Adresse des Ja bekommt es (zwei Wege)', n2 === 1 && gleich.dub === true, gleich)
+}
+
 if (verletzt) {
   console.error(`\n${verletzt} Verstoß/Verstöße`)
   process.exit(1)

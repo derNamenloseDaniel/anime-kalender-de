@@ -1,5 +1,5 @@
 /**
- * Kernpunkte aus Tagesberichten (daniel-zum-abarbeiten/berichte/tagesbericht-JJJJ-MM-TT*.md) nach tools/kennzahlen/kernpunkte.yaml.
+ * Kernpunkte aus Tagesberichten (daniel-zum-abarbeiten/berichte/[JJJJ-MM/]tagesbericht-JJJJ-MM-TT*.md) nach tools/kennzahlen/kernpunkte.yaml.
  * Je Tag „geschafft“ (Was geschafft / Für Besucher sichtbar / Schneller zur Synchro) und „probleme“ (Wo es Probleme gab / Beim Prüfer / Mit Auflagen offen).
  *   node tools/kennzahlen-kernpunkte.mjs [berichte-ordner]   ergänzt/aktualisiert die Tage, für die ein Bericht vorliegt; andere Tage bleiben
  * Die Berichte sind lokal ausgeschlossen (nicht im Repo): die yaml ist die committete Fassung.
@@ -15,6 +15,7 @@ const GESCHAFFT = /^## (Was geschafft wurde|Für Besucher sichtbar|Schneller zur
 const PROBLEME = /^## (Wo es Probleme gab|Beim Prüfer|Mit Auflagen offen)/
 const MAX_JE_GRUPPE = 8
 const MAX_ZEICHEN = 140
+const MONATSORDNER = /^\d{4}-\d{2}$/
 
 function bereinige(zeile) {
   const text = zeile
@@ -53,15 +54,26 @@ export function tagAusDateiname(name) {
   return /^tagesbericht-(\d{4}-\d{2}-\d{2})/.exec(name)?.[1] ?? null
 }
 
+/** Tagesberichte im Ordner und in seinen Monatsordnern (JJJJ-MM) als [tag, pfad], nach Dateiname sortiert; [] ohne Ordner. */
+function tagesberichte(ordner) {
+  if (!existsSync(ordner)) return []
+  const monate = readdirSync(ordner, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && MONATSORDNER.test(e.name))
+    .map((e) => resolve(ordner, e.name))
+  // Schlüssel „Name, Zeilenumbruch, Pfad“: Standardsortierung ordnet nach Dateiname wie zuvor readdirSync().sort(), über Ordner hinweg.
+  return [ordner, ...monate]
+    .flatMap((o) => readdirSync(o)
+      .filter((name) => tagAusDateiname(name) && name.endsWith('.md'))
+      .map((name) => `${name}\n${resolve(o, name)}`))
+    .sort()
+    .map((schluessel) => schluessel.split('\n'))
+    .map(([name, pfad]) => [tagAusDateiname(name), pfad])
+}
+
 /** Bestand (yaml-Objekt) um alle Berichte im Ordner ergänzen; ein Bericht ersetzt den Eintrag seines Tags. */
 export function ergaenze(bestand, ordner) {
   const neu = { ...bestand }
-  if (!existsSync(ordner)) return neu
-  for (const name of readdirSync(ordner).sort()) {
-    const tag = tagAusDateiname(name)
-    if (!tag || !name.endsWith('.md')) continue
-    neu[tag] = kernpunkteAus(readFileSync(resolve(ordner, name), 'utf8'))
-  }
+  for (const [tag, pfad] of tagesberichte(ordner)) neu[tag] = kernpunkteAus(readFileSync(pfad, 'utf8'))
   return Object.fromEntries(Object.entries(neu).sort(([a], [b]) => (a < b ? -1 : 1)))
 }
 

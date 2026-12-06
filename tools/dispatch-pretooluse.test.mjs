@@ -35,6 +35,10 @@ assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Mach etwas.'
 assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Anfragebudget: höchstens 60 GitHub-REST-Abrufe.') } } }), null, 'RemoteTrigger create mit Anfragebudget: frei')
 assert.ok(MODULE.some(([n, a]) => n === 'routine-budget-sperre.js' && a === 'grund'), 'routine-budget-sperre.js als Art grund eingetragen')
 
+// Verdrahtung Abnahme-Auflagen-Tor (Bash): als Art grund eingetragen; ohne `gh pr comment` greift es über den Dispatcher nie (kein Netzzugriff).
+assert.ok(MODULE.some(([n, a]) => n === 'abnahme-auflagen-sperre.js' && a === 'grund'), 'abnahme-auflagen-sperre.js als Art grund eingetragen')
+assert.equal(entscheide({ tool_name: 'Bash', tool_input: { command: 'gh pr comment 1 --body "Danke"' } }), null, 'Kommentar ohne Abnahme-Überschrift: Dispatcher lässt durch')
+
 // Matcher: der Eintrag in settings.json, der den Dispatcher ruft, muss wrap_up nennen (sonst läuft die Sperre nie).
 export function matcherNenntWrapUp(settings) {
   const eintraege = (settings.hooks?.PreToolUse ?? []).filter((e) => (e.hooks ?? []).some((h) => String(h.command).includes('dispatch-pretooluse')))

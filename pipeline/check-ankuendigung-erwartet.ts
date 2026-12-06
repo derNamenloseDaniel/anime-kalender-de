@@ -8,7 +8,7 @@
  */
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { Release, Title } from '../shared/types.ts'
+import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
@@ -151,6 +151,37 @@ console.log('\nKalendertermin:')
   pruefe('Gegenfall: „offen“ zeigt weiter „Synchro offen“', markeOffen.includes('Synchro offen') && !markeOffen.includes('erwartet'), markeOffen)
   const offenTermin = expandEvents({ ...termin, sprache: 'offen' } as Release)
   pruefe('Gegenfall: „offen“ behält seine Kennzeichnung', eventSummary(offenTermin[0]!).endsWith('(Synchro offen)'))
+}
+
+console.log('\nEinzelheiten und Verdrahtung:')
+{
+  const { ergaenzeErwartetTermine } = await import('./bau/13-8-erwartet-termine.ts')
+  const { ladeNeinBelege } = await import('./lib/ankuendigung-erwartet.ts')
+  pruefe('Termin: Kennung, Name, Jahr und Folgenzahl stammen vom Titel und der Ankündigung', termin.slug === 'erwartet-220622-netflix' && termin.name === 'Steel Ball Run 4th-6th' && termin.year === 2027 && termin.schedule.episodeCount === 12, termin)
+  pruefe('Termin: ohne Namen der Sprachen fällt der Name auf die Kennung zurück', erwartetReleases([{ ...erwartet, titleEn: undefined } as Title], [], HEUTE)[0]!.name === '220622')
+  pruefe('Vorrang: ein gleicher Anbieter an einem anderen Titel blockiert nicht', erwartetReleases([erwartet], [{ ...termin, titleId: 1 } as Release], HEUTE).length === 1)
+  const ohneFolgen = erwartetReleases([{ ...erwartet, episodes: undefined } as Title], [], HEUTE)[0]!
+  pruefe('Termin: ohne Folgenzahl keine erfundene', ohneFolgen.schedule.episodeCount === undefined && !('episodeCount' in ohneFolgen.schedule), ohneFolgen.schedule)
+  const events: ReleaseEvent[] = []
+  const releases: Release[] = []
+  const n = ergaenzeErwartetTermine({ events, releases, heute: HEUTE, titel: [erwartet] })
+  pruefe('Schreiber: Termin in `releases`, Ereignisse in `events`, nach Tag sortiert', n === 1 && releases.length === 1 && events.length === 12 && events.every((e, i) => i === 0 || events[i - 1]!.date <= e.date) && events[0]!.sprache === 'erwartet', { n, releases: releases.length, events: events.length })
+  pruefe('Schreiber: ohne Erwartung nichts', ergaenzeErwartetTermine({ events: [], releases: [], heute: HEUTE, titel: [neu()] }) === 0)
+  pruefe('Schreiber: ein vorhandener Termin des Anbieters wird nicht verdoppelt', ergaenzeErwartetTermine({ events: [], releases: [{ ...termin, slug: 'hand', sprache: undefined } as Release], heute: HEUTE, titel: [erwartet] }) === 0)
+  pruefe('Index: Titel ohne Reihenkennung oder ohne Ja-Weg stehen nicht darin', vorstaffelIndex([vor({ franchiseId: undefined } as Partial<Title>), vor({ id: 5, streams: [{ platform: 'netflix', url: BELEG }] } as Partial<Title>)]).size === 0)
+  pruefe('Nein-Belege: Schlüssel „<Kennung>:<Anbieter>“', neinBelege([{ anilistId: 1, platform: 'netflix', dub: false }]).has('1:netflix'))
+  const ladefehler = { anilistId: 1, platform: 'netflix', dub: false, checkedAt: '2026-01-01', note: 'nur 0 von 8 Folgen geladen' }
+  const echt = { anilistId: 2, platform: 'netflix', dub: false, checkedAt: '2026-01-01', note: 'Folge 1 ohne deutsche Tonspur' }
+  const nein = ladeNeinBelege([ladefehler, echt] as never)
+  pruefe('Nein-Belege laden: ein Ladefehler ist kein Nein, ein echtes Nein schon', !nein.has('1:netflix') && nein.has('2:netflix'), [...nein])
+  const ungueltig = ableitung(neu(), [vor({ streams: [{ platform: 'netflix', url: BELEG, dub: true, dubBeleg: 'hand@gestern' }] } as Partial<Title>)])
+  pruefe('Belegtag nur als Datum JJJJ-MM-TT, sonst fehlt er', ungueltig !== undefined && ungueltig.belegtAm === undefined, ungueltig)
+  pruefe('Name der Vorstaffel: ohne Namen die Kennung', ableitung(neu(), [vor({ titleEn: undefined, titleRomaji: undefined } as Partial<Title>)])?.vorstaffel === '190327')
+  pruefe('mitErwartet beachtet die Nein-Belege', mitErwartet(neu(), vorstaffelIndex([vor()]), new Set(['220622:netflix'])).ankuendigung?.erwartet === undefined)
+  const belegBeiMeldung = omuMeldungen([erwartet], [], new Map(), HEUTE)[0]!
+  pruefe('Meldung: der Beleg der Quelle heißt nach ihrem Host', belegBeiMeldung.belege![0]!.name === 'netflix.com', belegBeiMeldung.belege)
+  const alterBeleg = { ...belegBeiMeldung, belege: [{ url: QUELLE, name: 'netflix.com', veroeffentlichtAm: '2026-12-01' }] }
+  pruefe('Satz mit älterem Quelldatum nennt es, auch bei „erwartet“', newsSatz(alterBeleg, '2026-12-04').endsWith('— laut netflix.com vom 01.12.2026'), newsSatz(alterBeleg, '2026-12-04'))
 }
 
 console.log(verletzt === 0 ? '\nSynchro erwartet: alle Zusicherungen halten.' : `\nSynchro erwartet: ${verletzt} Zusicherung(en) verletzt.`)

@@ -11,7 +11,7 @@
  */
 import type { Title } from '../../shared/types.ts'
 import { begannVor } from './news-omu.ts'
-import { ladefehlerNein, loadDubChecks } from './dub-confirmed.ts'
+import { ladefehlerNein, loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 
 export type Erwartet = NonNullable<NonNullable<Title['ankuendigung']>['erwartet']>
 type Kopf = Pick<Title, 'id' | 'franchiseId' | 'jpStart' | 'jpYear'>
@@ -35,7 +35,7 @@ export function neinBelege(eintraege: readonly { anilistId?: number; platform?: 
 }
 
 /** Die Nein-Belege der Handbelege (`data/dub-confirmed.yaml`); ein Ladefehler („nur 0 von n Folgen geladen“) ist kein Nein. */
-export const ladeNeinBelege = (): Set<string> => neinBelege(loadDubChecks().filter((c) => !ladefehlerNein(c)))
+export const ladeNeinBelege = (checks: readonly DubCheck[] = loadDubChecks()): Set<string> => neinBelege(checks.filter((c) => !ladefehlerNein(c)))
 
 const TAG = /^\d{4}-\d{2}-\d{2}$/
 const https = (url: string | undefined): url is string => typeof url === 'string' && /^https:\/\//.test(url)

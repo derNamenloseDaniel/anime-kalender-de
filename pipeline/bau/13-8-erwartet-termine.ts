@@ -35,9 +35,11 @@ export function erwartetReleases(titel: readonly Title[], vorhanden: readonly Re
   return raus
 }
 
-/** Hängt die Termine „erwartet“ an `releases` und rechnet ihre Termine in `events` ein; liest `ohne-synchro.json` und `titles.json`, die der Bau eben geschrieben hat. */
-export function ergaenzeErwartetTermine({ events, releases, heute }: { events: ReleaseEvent[]; releases: Release[]; heute: string }): number {
-  const titel = [...readJson<Title[]>(`${OUT}/ohne-synchro.json`, []), ...readJson<Title[]>(`${OUT}/titles.json`, [])]
+/** Die Titel mit Ankündigung: Katalog und Hauptbestand, so wie der Bau sie eben geschrieben hat. */
+const titelAusDateien = (): Title[] => [...readJson<Title[]>(`${OUT}/ohne-synchro.json`, []), ...readJson<Title[]>(`${OUT}/titles.json`, [])]
+
+/** Hängt die Termine „erwartet“ an `releases` und rechnet ihre Termine in `events` ein; ohne `titel` aus `ohne-synchro.json` und `titles.json`. */
+export function ergaenzeErwartetTermine({ events, releases, heute, titel = titelAusDateien() }: { events: ReleaseEvent[]; releases: Release[]; heute: string; titel?: readonly Title[] }): number {
   const neue = erwartetReleases(titel, releases, heute)
   if (!neue.length) return 0
   releases.push(...neue)

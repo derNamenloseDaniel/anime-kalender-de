@@ -220,12 +220,18 @@ function CoverAktionen(p: PosterKarteProps & { saal: boolean }) {
   )
 }
 
+/**
+ * „Neu bei {Anbieter}“ steht in Normalschrift: die einspaltige Karte ist 158 px (360 px Fenster) breit, die Fahne darf 150 px;
+ * „≈ NEU BEI CRUNCHYROLL“ braucht in Großbuchstaben 167 px und bräche um, in Normalschrift 139 px (Messung `tools/ansicht-fahne.mjs`, PR 6145).
+ */
+const FAHNE_SCHRIFT: Partial<Record<KartenArt, string>> = { imAngebot: 'normal-case' }
+
 function ArtFahne({ art, termine, data }: { art: KartenArt; termine: ReleaseEvent[]; data?: Dataset }) {
   const { t } = useLang()
   return (
     <Tooltip text={t(ART_STIL[art].hinweis)} seite="oben">
       <span
-        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold uppercase leading-tight tracking-[0.04em] text-ak-auf-akzent', ART_STIL[art].fahne].join(' ')}
+        className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold', FAHNE_SCHRIFT[art] ?? 'uppercase', 'leading-tight tracking-[0.04em] text-ak-auf-akzent', ART_STIL[art].fahne].join(' ')}
       >
         {artName(art, termine, t, data)}
       </span>

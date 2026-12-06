@@ -66,6 +66,20 @@ const ROT = 'Check rot: Kette – Logik'
   pruefe('B: Schlusszeile', b.alle.at(-1) === 'Nacht-Merger: 4 gemergt, 0 Fehler, 4 Kandidaten', b.alle.at(-1))
 }
 
+// --- Lauf C: #901 ersetzt #903 und wird als erster gemergt: danach ist #903 nicht mehr ersetzt (die Liste fragt den Stand ohne den gemergten PR) ---
+{
+  const c = fahre({ anzahl: 4, beschreibung: { 901: 'ersetzt #903' } }, { hoechstens: 5 })
+  pruefe('C: alle vier gemergt, auch #903 nach dem Merge von #901', JSON.stringify(c.ergebnis.gemergt) === '[901,902,903,904]', JSON.stringify(c.ergebnis.gemergt) + c.urteil.get(903))
+  pruefe('C: Schlusszeile ohne Ungeprüfte', c.alle.at(-1) === 'Nacht-Merger: 4 gemergt, 0 Fehler, 4 Kandidaten', c.alle.at(-1))
+}
+
+// --- Lauf D: vier grüne PR, Vorgabe 3: genau ein PR bleibt ungeprüft (Zahl 1 in der Schlusszeile) ------------------------
+{
+  const d = fahre({ anzahl: 4 })
+  pruefe('D: drei gemergt, #904 ungeprüft zurückgestellt', JSON.stringify(d.ergebnis.gemergt) === '[901,902,903]' && d.urteil.get(904) === 'ÜBERSPRUNGEN #904: Riegel: höchstens 3 Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran', String(d.urteil.get(904)))
+  pruefe('D: Schlusszeile zählt einen ungeprüften PR', d.alle.at(-1) === 'Nacht-Merger: 3 gemergt, 0 Fehler, 3 Kandidaten, 1 nach dem Riegel nicht geprüft', d.alle.at(-1))
+}
+
 // --- mitLaufSpeicher ---------------------------------------------------------------------------------------------------
 const LISTE = ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title,body']
 const SHA = 'a'.repeat(40)
@@ -88,6 +102,8 @@ function mitZaehler(antwort) {
   gemergt.add(8)
   pruefe('Speicher: ein in diesem Lauf gemergter PR fällt aus der Liste (ohne neuen Abruf)', JSON.stringify(JSON.parse(gh(LISTE)).map((p) => p.number)) === '[7,9]' && k.innen.length === 1, k.innen.join(' | '))
   pruefe('Speicher: Commit-Zeit zur vollen Kennung einmal geholt', gh(COMMIT) === '2026-12-05T09:00:00Z\n' && gh(COMMIT) === '2026-12-05T09:00:00Z\n' && k.innen.length === 2, k.innen.join(' | '))
+  const ohneSet = mitLaufSpeicher(mitZaehler(() => JSON.stringify([{ number: 7, title: 'a', body: '' }])).gh)
+  pruefe('Speicher: ohne Menge der gemergten PR gilt die ganze Liste', JSON.stringify(JSON.parse(ohneSet(LISTE)).map((p) => p.number)) === '[7]')
   const anderer = ['api', `repos/{owner}/{repo}/commits/${'b'.repeat(40)}`, '--jq', '.commit.committer.date']
   gh(anderer)
   pruefe('Speicher: eine andere Kennung ist ein eigener Abruf', k.innen.length === 3, k.innen.join(' | '))

@@ -22,11 +22,11 @@ export function aufrufArt(args) {
 }
 
 /**
- * `{ gh, stufeAus, aufrufe, merges, nummern }` für `anzahl` Kandidaten (PR 901…; alle auf `zug`, alle mergebar; die Nummern in `rotKette` haben einen roten Check). `aufrufe` ist die Liste der
+ * `{ gh, stufeAus, aufrufe, merges, nummern }` für `anzahl` Kandidaten (PR 901…; alle auf `zug`, alle mergebar; die Nummern in `rotKette` haben einen roten Check, `beschreibung` ist Nummer -> Text der PR-Beschreibung; gemergte PR fehlen danach in der Liste der offenen). `aufrufe` ist die Liste der
  * `gh`-Aufrufe in der Reihenfolge ihres Eintreffens (Argumentlisten), `stufeAus` zählt die `pr-stufe`-Aufrufe getrennt (`stufen`; jeder ist ein `gh pr diff`),
  * `zaehl` = { rest: REST-Anfragen samt Seiten und `pr-stufe`, graphql: Aufrufe `gh pr …` }.
  */
-export function zaehlerWelt({ anzahl = 15, rotKette = [] } = {}) {
+export function zaehlerWelt({ anzahl = 15, rotKette = [], beschreibung = {} } = {}) {
   const zaehl = { rest: 0, graphql: 0 }
   const nummern = Array.from({ length: anzahl }, (_, i) => ERSTE_NUMMER + i)
   const aufrufe = []
@@ -45,9 +45,9 @@ export function zaehlerWelt({ anzahl = 15, rotKette = [] } = {}) {
     const j = args.join(' ')
     const n = nummerAus(j)
     if (args[0] === 'pr' && args[1] === 'list' && j.includes('--limit 100')) {
-      return JSON.stringify(nummern.map((x, i) => ({ number: x, title: `Titel ${x}`, body: '', headRefOid: kopfVon(x), headRefName: `fix/t${x}`, baseRefName: 'zug', labels: [], isDraft: false, createdAt: `2026-12-05T08:${String(i).padStart(2, '0')}:00Z`, reviewDecision: '', mergeStateStatus: 'CLEAN', changedFiles: 1 })))
+      return JSON.stringify(nummern.map((x, i) => ({ number: x, title: `Titel ${x}`, body: beschreibung[x] ?? '', headRefOid: kopfVon(x), headRefName: `fix/t${x}`, baseRefName: 'zug', labels: [], isDraft: false, createdAt: `2026-12-05T08:${String(i).padStart(2, '0')}:00Z`, reviewDecision: '', mergeStateStatus: 'CLEAN', changedFiles: 1 })))
     }
-    if (args[0] === 'pr' && args[1] === 'list' && j.includes('--limit 200')) return JSON.stringify(nummern.map((x) => ({ number: x, title: `Titel ${x}`, body: '' })))
+    if (args[0] === 'pr' && args[1] === 'list' && j.includes('--limit 200')) return JSON.stringify(nummern.filter((x) => !merges.includes(x)).map((x) => ({ number: x, title: `Titel ${x}`, body: beschreibung[x] ?? '' })))
     if (args[0] === 'api' && /\/pulls\/\d+\/files/.test(j)) {
       zaehl.rest += seiten(args, DATEIEN_JE_PR)
       return `web/src/t${n}.tsx\n`

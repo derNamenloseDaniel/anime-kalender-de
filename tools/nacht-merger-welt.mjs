@@ -84,7 +84,7 @@ export function mitLaufSpeicher(gh, gemergt = new Set()) {
   }
   return (args) => {
     if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))
-    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(args.join(' '), () => gh(args))
+    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))
     return gh(args)
   }
 }
@@ -149,9 +149,8 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     bestandRot: () => bestandIstRot(JSON.parse(gh(['run', 'list', '--workflow', BAU, '--limit', '30', '--json', 'status,conclusion,createdAt'])), Date.now()),
     jetzt: () => Date.now(),
     merge: (pr) => {
-      const ergebnis = mergeMit5xxPruefung(gh, pr)
+      mergeMit5xxPruefung(gh, pr)
       gemergt.add(pr.nummer)
-      return ergebnis
     },
     // Das Label entsteht beim ersten Setzen von selbst (Labels-Schnittstelle legt Unbekanntes an)
     markiere: (nummer, label) => gh(['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/labels`, '-f', `labels[]=${label}`]),

@@ -120,5 +120,5 @@ eintraege:
 # Nachprüfen, sobald ein Abruf möglich ist; trägt die Tudum-Seite einen anderen Tag, gilt ihr Tag.
 # Quelle: Netflix Tudum, „Steel Ball Run JoJo's Bizarre Adventure 4th–6th Stage: Release Date News“ (Adresse unten;
 # Sucherergebnis: 12 Folgen, wöchentlich freitags ab 25.06.2027, angekündigt am 04.12.2026). Sprachen nennt die gesehene Fassung nicht; eine deutsche Fassung für 4th–6th ist nicht belegt → `offen`.
-# Die Stages 1–3 laufen bei Netflix mit deutschem Ton (data/dub-confirmed.yaml, 190327, Folgen 1–2 gemessen) — das belegt die Stage 4–6 nicht. `offen` gibt keine Meldung (Regel 26.11.2026).
+# Die Stages 1–3 laufen bei Netflix mit deutschem Ton (data/dub-confirmed.yaml, 190327, Folgen 1–2 gemessen) — das belegt die Stage 4–6 nicht. `offen` gibt keine Meldung (Regel 26.11.2026), außer eine frühere Staffel der Reihe hat deutschen Ton belegt (Ausnahme 06.12.2026, docs/wissen/news-plan.md): dann steht der Start als Meldung mit „deutsche Fassung noch nicht angekündigt“, und das Panel zeigt Start und Quelle.
   - { anilistId: 220622, titel: "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE", platform: netflix, omuAb: "2027-06-25", synchro: offen, stand: "2026-12-04", quellen: ["https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news"] }

@@ -65,6 +65,7 @@ export function newsSatz(m: NewsMeldung, am?: string): string {
       /* **Der Satz bleibt kurz**. Der Vermerk (`hinweis`) steht seitdem als
          eigene, leisere Zeile daneben — in der Übersicht kurz, im Aufgeklappten ausführlich. */
       if (m.omu && !m.datum) return t('news.synchroOhneTag', { was: synchroOhneTagWas(m) })
+      if (m.omu === 'synchro-offen-reihe') return t('news.omuOffenReihe', { datum, anbieter }) + lautQuelle(m, am)
       if (m.omu) return t('news.omuAngekuendigt', { anbieter }) + lautQuelle(m, am)
       if (m.platform === 'tv' && m.datum) return t(m.premiere ? 'news.angekuendigtTvPremiere' : 'news.angekuendigtTv', { sender: m.anbieter ? ` bei ${m.anbieter}` : '', tag: weekdayName(m.datum), datum }) + lautQuelle(m, am)
       if (m.schonKaufbar) return t('news.angekAbo', { datum, anbieter }) + lautQuelle(m, am)
@@ -115,6 +116,7 @@ export function newsKurz(m: NewsMeldung): string {
         : t('news.kurz.folge', { von: m.von ?? '', anbieter })
     case 'angekuendigt':
       if (m.omu && !m.datum) return t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })
+      if (m.omu === 'synchro-offen-reihe') return t('news.kurz.omuOffenReihe', { datum, anbieter })
       return t('news.kurz.angekuendigt', { datum, anbieter })
     case 'rhythmus':
       return t('news.kurz.angekRhythmus', { zahl: folgenProWoche(m.proWoche ?? [0, 0]), datum, anbieter })

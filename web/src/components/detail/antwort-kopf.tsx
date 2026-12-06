@@ -19,7 +19,7 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
-import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import { ankuendigungOhneTermin, ankuendigungOffen, ankuendigungOffenZeile, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
 import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
 import { hostVon } from '@shared/quelle.ts'
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
@@ -486,10 +486,13 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
   const ohneTag = ohneTagVon(title)
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? (ankuendigungOffen(title, 'ohne') ? ankuendigungOffenZeile(ankuendigung, T) : ankuendigungZeile(ankuendigung, T)) : deSeitZeile(title, T, true)
+  /* Bei offener Fassung steht Quelle und Stand als Link unter der Zeile (`KastenKopfblock`), nicht noch einmal als Hinweis. */
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
-    : ankuendigung
+    : ankuendigung && ankuendigungOffen(title, 'ohne')
+      ? undefined
+      : ankuendigung
       ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))

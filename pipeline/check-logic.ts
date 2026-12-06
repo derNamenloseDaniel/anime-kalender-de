@@ -7674,8 +7674,12 @@ pruefe(
   pruefe('Belege: Ankündigung vor dem OmU-Start wird gelesen, auch schon Gelesenes', adressenAusAnkuendigungen([ank('2027-06-25', 'https://x/alt', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/alt,https://x/neu')
   pruefe('Belege: Ankündigung nach dem Start: nur nie Gelesenes, einmal', adressenAusAnkuendigungen([ank('2026-10-03', 'https://x/alt', 'https://x/neu'), ank('2026-10-04', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/neu')
   pruefe('Belege: Monatsangabe gilt bis Monatsende', adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2026-12-31').length === 1 && adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2027-01-01').length === 0)
-  const echteAnk = adressenAusAnkuendigungen([...(await import('./lib/ankuendigungen.ts')).ankuendigungenLaden(process.cwd()).values()], {}, '2026-12-06')
+  const echteAnk = adressenAusAnkuendigungen([...(await import('./lib/ankuendigungen.ts')).ankuendigungenLaden((await import('./lib/util.ts')).ROOT).values()], {}, '2026-12-06')
   pruefe('Belege: der Tudum-Artikel zu Steel Ball Run (220622) kommt in die Leseliste und besteht `istArtikel`', echteAnk.includes(tudum) && istArtikel(tudum))
+  /* Reihenfolge: ein nie gelesener Artikel steht vor allen bekannten und kommt auch hinter 100 älteren Adressen durch ein knappes Limit (Prüfer 6167, Befund 2). */
+  const bekannt = Array.from({ length: 100 }, (_, i) => `https://www.anime2you.de/news/${i + 1}/a/`)
+  const altGed: BelegGedaechtnis = Object.fromEntries(bekannt.map((u) => [u, { zuletzt: '2026-11-01', lesungen: [{ am: '2026-11-01', hash: 'h' }] }]))
+  pruefe('Belege: der nie gelesene Tudum-Artikel kommt hinter 100 bekannten Adressen durch ein Limit von 5', warteschlange([...bekannt, tudum], altGed, '2026-12-06', 7, 5)[0] === tudum)
   pruefe('Belege: frischer Artikel täglich, älterer erst nach sieben Tagen',
     JSON.stringify(warteschlange(Object.keys(frisch), frisch, '2026-10-04', 7, 5)) === '["https://www.anime2you.de/news/5/f/"]')
 

@@ -13,6 +13,8 @@ import { log, readJson, writeJson } from './lib/util.ts'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
+import { loadDubChecks } from './lib/dub-confirmed.ts'
+import { mitHandGrund } from './lib/pillen-luecken-hand.ts'
 
 const ANBIETER = ['netflix', 'primevideo', 'disneyplus']
 const heute = todayIso()
@@ -46,6 +48,10 @@ function luecken(title: Title, releases: Release[]): PillenLuecke[] {
 
 const titel = readJson<Title[]>('public/data/titles.json', [])
 const je = releasesJeTitel()
-const alle = titel.flatMap((t) => luecken(t, je.get(t.id) ?? []))
+const alle = mitHandGrund(
+  titel.flatMap((t) => luecken(t, je.get(t.id) ?? [])),
+  loadDubChecks(),
+)
 writeJson('data/pillen-luecken.json', alle)
+log(`${alle.filter((l) => l.handGrund).length} davon auf der Handliste (eine Meldung ohne Folgennummern schließt sie nie)`)
 log(`${alle.length} Pillen mit Haken ohne Folgenzahl: ${ANBIETER.map((a) => `${a} ${alle.filter((l) => l.plattform === a).length}`).join(', ')}`)

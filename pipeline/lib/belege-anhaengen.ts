@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
 import { neueBelegBloecke, schreibeBelege } from './dub-confirmed.ts'
 import { erneuereNeinDatum } from './nein-datum-erneuern.ts'
+import { rueckeDatumVor, type WiedervorlageSeit } from './beleg-datum-vorruecken.ts'
 import { merkeNachmessung, type NachmessMeldung } from './nein-nachmessung.ts'
 import { blockIstEntfernt, ladeBelegeEntfernt } from './belege-entfernt.ts'
 
@@ -24,12 +25,17 @@ export function haengeBelegeAn(o: {
   warn: (text: string) => void
   /** Kommentarzeile über dem Block; ohne Angabe die der Browser-Meldungen. */
   kopf?: string
+  /** Offene Wiedervorlagen („Titel|Anbieter“ → `seit`, `ladeWiedervorlageSeit`): nur der Browser-Meldeweg (`fetch-pruefungen.ts`) reicht sie durch. Ohne Angabe rückt kein Datum vor, Automatik-Läufe (Anime2You, Netflix-Tonspur) schließen so keine Wiedervorlage, die eine Meldung erfragt. */
+  faellig?: WiedervorlageSeit
 }): void {
   const { datei: p, zeilen, heute, log, warn } = o
   /* Dasselbe Nein noch einmal gemessen: das Datum des vorhandenen Belegs rückt vor (`nein-datum-erneuern.ts`). */
   const { text: datiert, erneuert } = erneuereNeinDatum(readFileSync(p, 'utf8'), zeilen)
   if (erneuert) log(`${erneuert} Nein-Beleg(e) mit neuem Messdatum`)
-  const { text: alt, gemerkt } = merkeNachmessung(datiert, o.meldungen ?? [])
+  /* Dieselbe Meldung nach dem `seit` einer Wiedervorlage: das Datum des vorhandenen Belegs rückt vor, sonst schließt sie nie (`beleg-datum-vorruecken.ts`). */
+  const { text: vorn, vorgerueckt } = rueckeDatumVor(datiert, zeilen, o.faellig ?? new Map())
+  if (vorgerueckt) log(`${vorgerueckt} Beleg(e) mit neuem Messdatum, weil eine Wiedervorlage darauf wartet`)
+  const { text: alt, gemerkt } = merkeNachmessung(vorn, o.meldungen ?? [])
   if (gemerkt) log(`${gemerkt} Nein-Beleg(e) mit Nachmessung durch eine Kanal-Meldung (Frist läuft neu)`)
   const kopf = `\n${o.kopf ?? `# --- Aus dem Browser gemeldet, abgeholt am ${heute} ---`}`
   /* Ein Beleg, der schon dasteht, wird nicht noch einmal angehängt (Solo Leveling, 15.09.2026). */
@@ -61,5 +67,5 @@ export function haengeBelegeAn(o: {
       `Die erzeugten Zeilen ergeben kein gültiges YAML — nichts geschrieben. ${(e as Error).message}`,
     )
   }
-  if (erneuert || gemerkt || neueZeilen.some((z) => z.startsWith('- '))) schreibeBelege(p, neu, warn)
+  if (erneuert || vorgerueckt || gemerkt || neueZeilen.some((z) => z.startsWith('- '))) schreibeBelege(p, neu, warn)
 }

@@ -1,6 +1,8 @@
 # Titel, die Daniel ausdrücklich erneut melden will (nicht `wiedervorlage.json` — die erzeugt ein Lauf nach Alter) — sie kommen zurück auf die Prüfliste der
 # Erweiterung und fallen von selbst heraus, sobald eine Meldung nach `seit` angekommen ist
-# (`tools/verdacht.mjs`).
+# (`tools/verdacht.mjs`). Das gilt seit dem 06.12.2026 auch für eine Meldung, die den vorhandenen Beleg nur wiederholt
+# (`haengeBelegeAn` rückt dessen `checkedAt` vor, solange hier ein Eintrag mit späterem `seit` wartet). Was eine Meldung nicht
+# schließen kann (Lücke ohne Folgennummern), steht nicht hier, sondern mit `handGrund` in `data/pillen-luecken.json`.
 #
 # **Nicht von Hand eintragen**, sondern: node tools/erneut-melden.mjs <anilistId>[:anbieter] … --grund "…"
 # Cartoons stehen mit ihrer negativen Kennung aus `public/data/cartoons.json` hier (`anilistId: -124331`).

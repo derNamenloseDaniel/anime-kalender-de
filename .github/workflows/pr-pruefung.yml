@@ -1,6 +1,6 @@
 name: PR-Prüfkette
 
-# Pflicht-Check für Pull Requests auf main (Spezifikation: daniel-zum-abarbeiten/berichte/pruefweg-pr-spezifikation.md, 2a).
+# Pflicht-Check für Pull Requests auf main (Spezifikation: daniel-zum-abarbeiten/berichte/2026-10/pruefweg-pr-spezifikation.md, 2a).
 # Bis zum 10.10.2026 lief jede Prüfung erst nach dem Merge. Der Job `kette` heißt `PR-Prüfkette`; dieser Name ist der
 # Pflicht-Check im Ruleset. Berührt keinen Datenlauf: nur `pull_request`, nur lesen.
 #

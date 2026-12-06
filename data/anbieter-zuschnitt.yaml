@@ -1,4 +1,4 @@
-# Netflix führt als eine Staffel, was wir als mehrere Titel führen (Konzept: daniel-zum-abarbeiten/berichte/konzept-staffel-zuschnitt.md,
+# Netflix führt als eine Staffel, was wir als mehrere Titel führen (Konzept: daniel-zum-abarbeiten/berichte/2026-11/konzept-staffel-zuschnitt.md,
 # Ansatz A). Je Eintrag: `url` (Netflix-Adresse), `staffel` (Nummer im Netflix-Staffelmenü), `glieder` (unsere AniList-Kennungen in
 # Reihenfolge), `quelle` (Beleg in data/anbieter-staffeln.json mit Meldedatum), `datum` (Prüfung der Summe). Die Bau-Phase
 # `pipeline/bau/anbieter-zuschnitt.ts` setzt `anbieterStaffel` nur, wenn Folgen davor und Summe der Glieder genau aufgehen; sonst Warnung.

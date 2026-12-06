@@ -11,7 +11,7 @@ Wächter: `pipeline/check-gleiche-adresse-bestand.ts`, Grenze `data/gleiche-adre
 | B0D7N68Q5T | Beleg bleibt bei :re 2 (102351), 100240 entfernt | `prime_folge` Seite B0D7N68Q5T „Staffel 4“: „Und noch einmal – Place“ = `folgen/102351.json` |
 | B0CVG5M4FP | Beide Belege (Pokémon 527, Sonne & Mond 97634) entfernt | Die 13 Folgentitel „Pikachu in Not!“ bis „Pokémon-Eleganz“ stehen in `folgen/1564.json` = Advanced Generation |
 | B0DJ4FCM5H | Beleg bleibt bei Prinz Ribbit (10011569), Super Wings (10012621) entfernt | Eine Folge „Prinz Ribbit“, 5325 s (89 min), 2020 = Film, keine Serienfolge; `youtube-kauf.json` kennt den Film unter diesem Namen |
-| B0FX4Q35V2 | **erledigt**: Beleg bleibt bei 10019697 (Shinsei-ban 2024), Beleg an 130622 (Original 2023) entfernt | aniSearch 19697 belegt polyband (`dub` d, `pub` polyband, `dvon` 2025-11-18, 105 min); Bericht `berichte/kitaro-doppeladresse-2026-11-04.md`. Seite: eine Folge „The Birth of Kitaro: Das Geheimnis von GeGeGe“, 18.11.2025, 6324 s (105 min), Deutsch+Japanisch; `folgen-zuordnung.json` hängt die Episode an 130622; `datensatz.md` führt beide Fassungen als „unsicher“. |
+| B0FX4Q35V2 | **erledigt**: Beleg bleibt bei 10019697 (Shinsei-ban 2024), Beleg an 130622 (Original 2023) entfernt | aniSearch 19697 belegt polyband (`dub` d, `pub` polyband, `dvon` 2025-11-18, 105 min); Bericht `berichte/2026-11/kitaro-doppeladresse-2026-11-04.md`. Seite: eine Folge „The Birth of Kitaro: Das Geheimnis von GeGeGe“, 18.11.2025, 6324 s (105 min), Deutsch+Japanisch; `folgen-zuordnung.json` hängt die Episode an 130622; `datensatz.md` führt beide Fassungen als „unsicher“. |
 
 ## Seitenabruf nötig
 

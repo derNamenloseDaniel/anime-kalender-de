@@ -4,7 +4,7 @@
  *
  * Free-Stufe: 100.000 Worker-Anfragen und 100.000 geschriebene D1-Zeilen je UTC-Tag und Konto. Rot ab
  * 70 % davon (Luft, bevor die Stufe wirklich sperrt) und bei Aufrufen, die Cloudflare wegen CPU-Zeit abbricht (`exceededCpu`).
- * Warnung (05.12.2026, Bericht `daniel-zum-abarbeiten/berichte/worker-cron-cpu-2026-12-05.md`): Median des 5-Minuten-Triggers (`TRIGGER_5MIN`)
+ * Warnung (05.12.2026, Bericht `daniel-zum-abarbeiten/berichte/2026-12/worker-cron-cpu-2026-12-05.md`): Median des 5-Minuten-Triggers (`TRIGGER_5MIN`)
  * über 5 ms (Free-Limit 10 ms je Aufruf). Der p99 aller Trigger warnt nicht mehr: bei 0 `exceededCpu` an allen Tagen
  * bestimmten ihn wenige seltene Aufrufe (Digest, Stundenlauf), ohne dass etwas abgebrochen wurde. p99 und Maximum
  * je Trigger stehen als Zahl im Protokoll (`kapazitaet-messen.mjs`).

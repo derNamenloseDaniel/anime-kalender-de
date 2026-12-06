@@ -181,6 +181,16 @@ console.log('\nEinzelheiten und Verdrahtung:')
   const belegBeiMeldung = omuMeldungen([erwartet], [], new Map(), HEUTE)[0]!
   pruefe('Meldung: der Beleg der Quelle heißt nach ihrem Host', belegBeiMeldung.belege![0]!.name === 'netflix.com', belegBeiMeldung.belege)
   const alterBeleg = { ...belegBeiMeldung, belege: [{ url: QUELLE, name: 'netflix.com', veroeffentlichtAm: '2026-12-01' }] }
+  const jung = { ...belegBeiMeldung, belege: [{ url: QUELLE, name: 'netflix.com', veroeffentlichtAm: '2026-12-05' }] }
+  pruefe('Satz: ein Beleg, der nicht älter ist als der Eintrag, bekommt auch bei „erwartet“ kein „laut …“', !newsSatz(jung, '2026-12-04').includes('laut'), newsSatz(jung, '2026-12-04'))
+  const andererTitel = { ...erwartet, id: 220700 } as Title
+  pruefe('Zwei Titel mit gleichem Anbieter bekommen je einen Termin', erwartetReleases([erwartet, andererTitel], [], HEUTE).map((r) => r.titleId).join() === '220622,220700')
+  const drei = ableitung(neu(), [
+    vor({ id: 1, jpStart: '2026-01-01', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true, dubBeleg: 'hand@2026-02-01' }] } as Partial<Title>),
+    vor({ id: 2, jpStart: '2026-06-01', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/2', dub: true, dubBeleg: 'hand@2026-07-01' }] } as Partial<Title>),
+    vor({ id: 3, jpStart: '2026-03-01', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/3', dub: true, dubBeleg: 'hand@2026-04-01' }] } as Partial<Title>),
+  ])
+  pruefe('Von drei gleich gut belegten Vorstaffeln gilt die späteste nach Start', drei?.vorstaffelId === 2, drei)
   pruefe('Satz mit älterem Quelldatum nennt es, auch bei „erwartet“', newsSatz(alterBeleg, '2026-12-04').endsWith('— laut netflix.com vom 01.12.2026'), newsSatz(alterBeleg, '2026-12-04'))
 }
 

@@ -75,9 +75,9 @@ console.log('\nDD-12 Warnung: Kürzung')
   const fuenf = dubWiderspruchStand(viele(WARNUNG_WEGE))
   pruefe('genau fünf Treffer: kein „…“', fuenf.zeile.includes('900104|netflix)') && !fuenf.zeile.includes('…'), fuenf.zeile)
   const zeilen = dubWiderspruchZeilen(viele(2))
-  pruefe('Ausgabezeilen: Ergebnis, eingerückte Warnung, Schluss', zeilen.length === 3 && zeilen[0] === 'Weg „deutsch“ gegen Zweitquelle (2 Wege geprüft): 2' && zeilen[1]!.startsWith('  ⚠ WARNUNG ') && zeilen[2] === 'VERSTÖSSE: 0', zeilen)
+  pruefe('Ausgabezeilen: Ergebnis und eingerückte Warnung (die Schlusszeile druckt das Skript)', zeilen.length === 2 && zeilen[0] === 'Weg „deutsch“ gegen Zweitquelle (2 Wege geprüft): 2' && zeilen[1]!.startsWith('  ⚠ WARNUNG '), zeilen)
   const leer = dubWiderspruchZeilen(viele(0))
-  pruefe('ohne Treffer: nur Ergebnis- und Schlusszeile', leer.length === 2 && leer[0] === 'Weg „deutsch“ gegen Zweitquelle (0 Wege geprüft): 0', leer)
+  pruefe('ohne Treffer: nur die Ergebniszeile', leer.length === 1 && leer[0] === 'Weg „deutsch“ gegen Zweitquelle (0 Wege geprüft): 0', leer)
 }
 
 console.log('\nDD-12 Warnung: Prüfskript als Prozess (echter Bestand, nur die Form)')

@@ -26,8 +26,8 @@ export function dubWiderspruchStand(b: Bestand): DubWiderspruchStand {
   return { geprueft: regel.geprueft, wege, zeile }
 }
 
-/** Die Ausgabezeilen des Prüfskripts: Ergebniszeile, ohne Treffer keine Warnzeile, am Ende die Schlusszeile (immer 0 Verstöße, Exit 0). */
+/** Die Ausgabezeilen des Prüfskripts: Ergebniszeile, ohne Treffer keine Warnzeile; die Schlusszeile „VERSTÖSSE: 0“ druckt das Skript selbst (Exit immer 0). */
 export function dubWiderspruchZeilen(b: Bestand): string[] {
   const stand = dubWiderspruchStand(b)
-  return [`Weg „deutsch“ gegen Zweitquelle (${stand.geprueft} Wege geprüft): ${stand.wege.length}`, ...(stand.zeile ? [`  ${stand.zeile}`] : []), 'VERSTÖSSE: 0']
+  return [`Weg „deutsch“ gegen Zweitquelle (${stand.geprueft} Wege geprüft): ${stand.wege.length}`, ...(stand.zeile ? [`  ${stand.zeile}`] : [])]
 }

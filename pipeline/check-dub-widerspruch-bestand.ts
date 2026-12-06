@@ -8,3 +8,4 @@ import { ladeBestand } from '../tools/daten-detektiv/laden.ts'
 import { dubWiderspruchZeilen } from './lib/dub-widerspruch-warnung.ts'
 
 for (const zeile of dubWiderspruchZeilen(ladeBestand())) console.log(zeile)
+console.log('VERSTÖSSE: 0')

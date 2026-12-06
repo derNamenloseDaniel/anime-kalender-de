@@ -33,6 +33,8 @@ import { todayIso } from '../shared/time.ts'
  * **Vierte Quelle: von Hand erbetene Wiedervorlage** (`data/erneut-melden.yaml`, 21.09.2026).
  * Ein Eintrag gilt, bis eine Meldung nach seinem `seit` angekommen ist — dann trägt der neue
  * Beleg die Antwort, und der Titel fällt von selbst heraus. Trägt `raus` ein.
+ * Das gilt auch für eine Meldung, die den vorhandenen Beleg nur wiederholt: `haengeBelegeAn` rückt dessen `checkedAt` vor
+ * (`pipeline/lib/beleg-datum-vorruecken.ts`, 06.12.2026; vorher blieb sie wirkungslos, Kabaneri). Kreislauftest: `wiedervorlage-schliesst.test.mjs`.
  */
 function vonHandErbetene(wurzel, plattform, raus) {
   try {
@@ -59,8 +61,16 @@ function vonHandErbetene(wurzel, plattform, raus) {
 function ausTonspurVerdacht(wurzel, plattform, raus) {
   try {
     const roh = JSON.parse(readFileSync(resolve(wurzel, 'data/tonspur-verdacht.json'), 'utf8'))
+    let belege = []
+    try {
+      belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
+    } catch {
+      /* Ohne Belegdatei schließt nichts. */
+    }
     for (const v of Array.isArray(roh) ? roh : []) {
       if (v.erledigt || v.platform !== plattform) continue
+      /* Eine Meldung nach `seit` beantwortet den Verdacht, wie bei der erbetenen Wiedervorlage (06.12.2026): `erledigt` setzt sonst nur eine Quelle, die wieder Deutsch nennt. */
+      if (v.seit && belege.some((b) => b.anilistId === v.titleId && b.platform === plattform && String(b.checkedAt ?? '') >= v.seit)) continue
       raus.set(v.titleId, { von: v.von, bis: v.bis, vorherSeit: v.vorherSeit, seit: v.seit })
     }
   } catch {
@@ -359,7 +369,8 @@ export function verdachtsfaelle(wurzel, plattform) {
   if (!regeln(wurzel).erweitert) return raus
   try {
     for (const l of JSON.parse(readFileSync(resolve(wurzel, 'data/pillen-luecken.json'), 'utf8'))) {
-      if (l.plattform === plattform && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true })
+      /* Mit `handGrund` kann eine Meldung die Lücke nicht schließen (`pipeline/lib/pillen-luecken-hand.ts`): Handliste, keine Wiedervorlage. */
+      if (l.plattform === plattform && !l.handGrund && !raus.has(l.titleId)) raus.set(l.titleId, { folgenzahlFehlt: true })
     }
   } catch {
     /* Ohne die Messdatei gibt es keine Folgenzahl-Lücken. */

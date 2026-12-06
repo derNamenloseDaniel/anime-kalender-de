@@ -28,7 +28,7 @@ const WURZEL = resolve(import.meta.dirname, '..')
 const QUELLTEXT = /^web\/src\/.*\.(ts|tsx|js|jsx|mjs)$/
 const TESTNAME = /\.test\.[cm]?[jt]sx?$/
 const TAB_OBJEKTE = new Set(['document', 'dok'])
-const GRUND =/title-ok:\s*[^\s*/]/
+const GRUND = /title-ok:\s*[^\s*/]/
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 26.11.2026.'
 
 function quelldateien(quelle) {

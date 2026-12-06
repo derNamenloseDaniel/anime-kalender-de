@@ -120,4 +120,4 @@ if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)
 }
-console.log('check-shared-sichtbarkeit-0412: ok')
+console.log('check-shared-sichtbarkeit: ok')

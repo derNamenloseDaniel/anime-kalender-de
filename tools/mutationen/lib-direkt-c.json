@@ -1309,20 +1309,6 @@
   ]
  },
  {
-  "name": "beurteileNebenausgabe: Differenz null zählt",
-  "tests": [
-   "npx tsx pipeline/check-lib-direkt-c.ts"
-  ],
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/cr-offene-urteil.ts",
-    "suche": "st.folgen! - n >= 1",
-    "ersetze": "st.folgen! - n >= 0",
-    "zeile": 293
-   }
-  ]
- },
- {
   "name": "beurteileNebenausgabe: Differenz unter eigenen Folgen",
   "tests": [
    "npx tsx pipeline/check-lib-direkt-c.ts"

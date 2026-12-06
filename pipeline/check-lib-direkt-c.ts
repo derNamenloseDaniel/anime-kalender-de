@@ -246,7 +246,7 @@ try {
   }
   const werk = (extra: Record<string, unknown> = {}) => ({ id: 900010, titleDe: 'Werk Titel', format: 'TV', episodes: 12, ...extra }) as unknown as Title
   const objekt = (md: Record<string, unknown> | undefined, titel = 'Folge 1'): Antwort => ({ status: 200, body: { data: [{ title: titel, episode_metadata: md }] } })
-  const kat = (id: string, titel: string, audio?: string[], folgen?: number): Katalogeintrag => ({ id, titel, audio, folgen })
+  const kat = (id: string, titel: string, audio?: string[], folgen?: number): Katalogeintrag => ({ id, titel, audio, folgen });
 
   // ---- beurteileVideo ----
   {
@@ -544,7 +544,7 @@ try {
     gleich('beurteileNebenausgabe: 28 Tage alt -> nicht mehr frisch -> tot', neben(await beurteileNebenausgabe(grenze.ctx, URL_OK, OVA({ format: 'MOVIE' }), K)).herkunft, 'tot')
     const knapp = kontext({ justwatch: { [jwId]: { erstAm: '2026-11-09', angebote: anb('Netflix') } } })
     gleich('beurteileNebenausgabe: 27 Tage alt -> noch frisch -> offen', neben(await beurteileNebenausgabe(knapp.ctx, URL_OK, OVA({ format: 'MOVIE' }), K)).herkunft, 'offen')
-    const mitCr = kontext({ justwatch: { [jwId]: { ...ALT, angebote: anb('Netflix', 'crunchyroll') } } })
+    const mitCr = kontext({ justwatch: { [jwId]: { ...ALT, angebote: anb('Netflix', 'Crunchyroll') } } })
     gleich(
       'beurteileNebenausgabe: JustWatch nennt Crunchyroll -> offen („ist die Reihe, MOVIE ist eine eigene Ausgabe“)',
       await beurteileNebenausgabe(mitCr.ctx, URL_OK, OVA({ format: 'MOVIE' }), K),

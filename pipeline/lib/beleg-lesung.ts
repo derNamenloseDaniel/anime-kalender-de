@@ -37,6 +37,8 @@ const ARTIKEL = [
   /* Seit 05.10.2026 von Hand geprüft (robots.txt erlaubt alle Agenten; Bild angesehen, kein Banner): manime.de-News und Collectors-Junkies-Beiträge. */
   /^https:\/\/www\.manime\.de\/news\//,
   /^https:\/\/collectors-junkies\.com\/[a-z0-9-]{20,}\/?$/,
+  /* Netflix Tudum, nur Artikel (Daniel, F174, 06.12.2026 – gegen `robots.txt` `User-agent: *` / `Disallow: /`, wie F97 bei den Filmseiten): nur Artikel, die ein Termin oder eine Ankündigung als Quelle nennt; Einzelabrufe; einmal zum Anlegen, danach nur solange der Termin offen ist. Titelseiten `netflix.com/title/…` und jeder andere Netflix-Pfad bleiben draußen. */
+  /^https:\/\/www\.netflix\.com\/tudum\/articles\/[a-z0-9-]+\/?$/,
 ]
 
 export function istArtikel(url: string): boolean {

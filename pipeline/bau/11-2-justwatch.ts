@@ -3,7 +3,7 @@ import { readJson, log } from '../lib/util.ts'
 import { type Title, type WatchLink } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { stripAffiliate } from '../../shared/mappings.ts'
-import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
+import { loadDubChecks, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
 import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { mitStaffelTreffer } from './11-2-5-wege-nach-begrenzung.ts'
@@ -21,9 +21,11 @@ type Runde = {
 }
 
 /* Ein Nein-Handbeleg gilt für alle Runden, die Wege anlegen (Titel ohne Weg, Abo-Weg mit deutschem Ton, Prime-Kauf). */
-function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
-  const handNein = neinHandbelege(loadDubChecks())
-  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles)
+export function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, eingabe: { jw?: Record<string, any>; checks?: DubCheck[] } = {}) {
+  const alleChecks = eingabe.checks ?? loadDubChecks()
+  const jwDatei = eingabe.jw ?? readJson<Record<string, any>>('data/justwatch-audio.json', {})
+  const handNein = neinHandbelege(alleChecks)
+  const basis = mitStaffelTreffer(jwDatei as Record<string, JwEintrag>, titles)
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
   const wegeVorher = new Set([...titles.values()].flatMap((t) => t.streams ?? []))
@@ -39,7 +41,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
 
   ergaenzeAboWege({
     titles,
-    jw: readJson<Record<string, JwAbo>>('data/justwatch-audio.json', {}),
+    jw: jwDatei as Record<string, JwAbo>,
     handNein,
     tmdbMehrdeutig,
     istTot,
@@ -47,7 +49,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
 
   ergaenzeKaufWege({
     titles,
-    jw: readJson<Record<string, JwKauf>>('data/justwatch-audio.json', {}),
+    jw: jwDatei as Record<string, JwKauf>,
     handNein,
     primeNein: primeNeinTitel(),
     tmdbMehrdeutig,
@@ -56,7 +58,6 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
   })
 
   /* Ein Hand-Ja gilt auch den Wegen, die diese Runden ohne Urteil angelegt haben (`11-2-8`). */
-  const alleChecks = loadDubChecks()
   const { checksJePlattform } = checksNachPlattform({ alleChecks })
   wendeHandJaAufNeueWegeAn(titles.values(), wegeVorher, belegFuerAus({ checksJePlattform, alleChecks }).belegFuer)
 }

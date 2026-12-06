@@ -8,7 +8,7 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-hand-ja-neue-wege.ts`
  */
 import type { StreamLink, Title } from '../shared/types.ts'
-import { ergaenzeAboWege } from './bau/11-2-3-abo-wege.ts'
+import { legeWegeAn } from './bau/11-2-justwatch.ts'
 import { belegFuerAus, checksNachPlattform } from './bau/09-1-1-beleg-index.ts'
 import { wendeHandJaAufNeueWegeAn } from './bau/11-2-8-hand-ja-neue-wege.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
@@ -26,14 +26,12 @@ const angebot = { anbieter: 'Disney Plus', art: 'FLATRATE', audio: ['de', 'ja'],
 const neuerTitel = (vorhanden: StreamLink[] = []): Title => ({ id: ID, streams: vorhanden, keywords: [], genres: [] }) as unknown as Title
 const beleg = (c: Partial<DubCheck>): DubCheck => ({ anilistId: ID, title: 'Test', platform: 'disneyplus', checkedAt: '2026-12-06', ...c }) as DubCheck
 
-/** Die Runde wie `legeWegeAn`: Bestand merken, Abo-Weg anlegen, Handbelege anwenden. */
+/** Eine Runde über `legeWegeAn` mit den gegebenen Belegen (ein Abo-Angebot bei Disney+ als JustWatch-Eingabe). */
 function runde(checks: DubCheck[], vorhanden: StreamLink[] = []): StreamLink[] {
   const t = neuerTitel(vorhanden)
   const titles = new Map([[ID, t]])
-  const vorher = new Set(t.streams)
-  ergaenzeAboWege({ titles, jw: { [String(ID)]: { angebote: [angebot] } }, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
-  const { checksJePlattform } = checksNachPlattform({ alleChecks: checks })
-  wendeHandJaAufNeueWegeAn(titles.values(), vorher, belegFuerAus({ checksJePlattform, alleChecks: checks }).belegFuer)
+  /* Der echte Aufrufer, nur mit mitgegebenen Eingaben statt der Dateien: die Verdrahtung in `legeWegeAn` steht unter Test. */
+  legeWegeAn({ titles, tmdbMehrdeutig: new Set(), istTot: () => false }, { jw: { [String(ID)]: { angebote: [angebot] } }, checks })
   return t.streams as StreamLink[]
 }
 
@@ -71,6 +69,14 @@ console.log('\nHand-Ja am neu angelegten Abo-Weg (Fixture):')
   const { checksJePlattform } = checksNachPlattform({ alleChecks: checks })
   const n = wendeHandJaAufNeueWegeAn([t], new Set(), belegFuerAus({ checksJePlattform, alleChecks: checks }).belegFuer)
   pruefe('ein neuer Weg mit eigenem Urteil behält es', n === 0 && (t.streams as StreamLink[])[0]!.dub === false, t.streams)
+}
+
+{
+  const checks = [beleg({ dub: false })]
+  const t = neuerTitel([{ platform: 'disneyplus', url: DISNEY, zugang: 'abo' } as StreamLink])
+  const { checksJePlattform } = checksNachPlattform({ alleChecks: checks })
+  const n = wendeHandJaAufNeueWegeAn([t], new Set(), belegFuerAus({ checksJePlattform, alleChecks: checks }).belegFuer)
+  pruefe('ein Hand-Nein macht den Weg direkt nicht zum Ja', n === 0 && (t.streams as StreamLink[])[0]!.dub === undefined, t.streams)
 }
 
 if (verletzt) {

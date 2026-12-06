@@ -5,3 +5,12 @@ unter `### Jetzt` in `stand.md`, verlinkt auf eine eigene kleine Datei mit genau
 diesen einen Punkt braucht (Optionen und Empfehlung bzw. Klickanleitung, nie ein langer Bericht), Daniel
 beantwortet sie asynchron; ist er gerade da, frage ich zusätzlich direkt im Chat (14.10.2026); bis dahin arbeite ich mit der Empfehlung weiter, wo das umkehrbar ist,
 sonst an anderem. Fragen nur, wenn die Antwort sinnvoll „nein“ lauten könnte. Eine Antwort, die bei mehreren Optionen keine nennt, ist keine Entscheidung: zurückfragen, nicht deuten (F157, 26.11.2026).
+
+**Aufbau jeder neuen Jetzt-Datei (Daniel, 06.12.2026: „warum steht im .md kein permanent bereich“):** Die Datei beginnt mit `*Stand: …*` und hat diese Abschnitte in dieser Reihenfolge:
+- `## Deine Aufgabe`
+- `## Worum es geht`
+- `## Warum ich es nicht selbst tue`: nennt „kann nicht“, „darf nicht“ oder „soll nicht“.
+- `## Permanent`: die allgemeine Ursache und wie diese Art Frage dauerhaft verschwindet; Pflicht seit 04.12.2026.
+- `## Archiv`, wenn nötig.
+
+`.claude/hooks/stand-waechter.js` prüft das erst beim nächsten Prompt, deshalb vor dem Schreiben gegen diese Liste prüfen. Nie eine ältere Jetzt-Datei als Vorlage kopieren: F174 übernahm den Aufbau von F170 (03.12.), also von vor der Pflicht.

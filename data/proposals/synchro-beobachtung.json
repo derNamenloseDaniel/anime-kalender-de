@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-05",
+  "stand": "2026-12-06",
   "eintraege": [
     {
       "titel": "Battle Through The Heavens: Battle Of The Two Emperors",
@@ -13,6 +13,13 @@
       "id": 212539,
       "anbieter": "unbekannt",
       "start": "2026-11-27",
+      "seit": "2026-11-08"
+    },
+    {
+      "titel": "Bocchi the Rock!",
+      "id": 130003,
+      "anbieter": "disc",
+      "start": "2026-12-04",
       "seit": "2026-11-08"
     },
     {
@@ -42,13 +49,6 @@
       "anbieter": "unbekannt",
       "start": "2026-12-17",
       "seit": "2026-11-17"
-    },
-    {
-      "titel": "Bocchi the Rock!",
-      "id": 130003,
-      "anbieter": "disc",
-      "start": "2026-12-18",
-      "seit": "2026-11-08"
     },
     {
       "titel": "Bitte zieh dich an, Takamine!",
@@ -147,6 +147,27 @@
       "anbieter": "unbekannt",
       "start": "2027-01-04",
       "seit": "2026-12-05"
+    },
+    {
+      "titel": "MARRIAGETOXIN Staffel 2",
+      "id": 213752,
+      "anbieter": "unbekannt",
+      "start": "2027-01-05",
+      "seit": "2026-12-06"
+    },
+    {
+      "titel": "Shin Oishinbo",
+      "id": 217008,
+      "anbieter": "unbekannt",
+      "start": "2027-01-05",
+      "seit": "2026-12-06"
+    },
+    {
+      "titel": "Mera×Death: Shinigami to Boku no Ijou na Koi",
+      "id": 217433,
+      "anbieter": "unbekannt",
+      "start": "2027-01-05",
+      "seit": "2026-12-06"
     }
   ],
   "abgeloest": [

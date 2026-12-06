@@ -461,6 +461,15 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
   const f5 = mitZweigen()
   const r5 = probeWelt(UMFANG, 'success', undefined, f5, { huelle: llb, extra: { git: (a) => { if (a[0] === 'push' && a.includes('--delete')) throw new Error('abgelehnt'); return f5.w.git(a) } } })
   pruefe('Löschen scheitert → Warnung im Log, Exit unverändert', r5.exit === 0 && r5.c.zeilen.some((z) => /WARNUNG Probe-Zweig zug-probe nicht gelöscht/.test(z)), r5.c.zeilen)
+  pruefe('Zweig da und gelöscht → keine Warnung', !r1.c.zeilen.some((z) => /WARNUNG/.test(z)), r1.c.zeilen)
+  // ls-remote scheitert (Netz, Token): der Zweig könnte noch liegen, das darf nicht stumm bleiben; Exit unverändert.
+  const lsFehler = (f, text) => (a) => { if (a[0] === 'ls-remote') throw new Error(text); return f.w.git(a) }
+  const f6 = mitZweigen()
+  const r6 = probeWelt(UMFANG, 'success', undefined, f6, { huelle: llb, extra: { git: lsFehler(f6, 'Verbindung abgebrochen') } })
+  pruefe('ls-remote scheitert, Zweig liegt → Warnung im Log, Exit unverändert', r6.exit === 0 && r6.c.zeilen.some((z) => /WARNUNG Probe-Zweig zug-probe nicht geprüft \(ls-remote scheiterte\)/.test(z)), r6.c.zeilen)
+  const f7 = weltMitFahrt()
+  const r7 = probeWelt(UMFANG, 'success', undefined, f7, { huelle: llb, extra: { git: lsFehler(f7, 'HTTP 403') } })
+  pruefe('ls-remote scheitert, Zweig fehlt → ebenfalls Warnung, Exit unverändert', r7.exit === 0 && r7.c.zeilen.some((z) => /WARNUNG Probe-Zweig zug-probe nicht geprüft/.test(z)), r7.c.zeilen)
   const { w } = weltMitFahrt()
   const zu = { prs: { 'zug-fahrt': 7 }, lauf: { 9: { databaseId: 9, headSha: 'a'.repeat(40), status: 'completed', conclusion: 'failure' } } }
   const { gh } = fakeGh(zu)

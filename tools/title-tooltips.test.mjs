@@ -83,6 +83,18 @@ assert.deepEqual(funde('const a = <iframe title="x" /> // title-ok'), ['web/src/
 assert.deepEqual(funde('const a = <iframe title="title-ok: nein" />'), ['web/src/a.tsx:1'])
 assert.deepEqual(funde('// title-ok: Grund\nconst a = <iframe title="x" />'), ['web/src/a.tsx:2'])
 
+// `title-ok:` gilt nur für Tabtitel (`document.title`/`dok.title`) und `<iframe title>`; überall sonst zählt die Stelle trotz Kommentar (Daniel, 06.12.2026).
+assert.deepEqual(funde('document.title = tab // title-ok: Tabtitel', 'web/src/a.ts'), [])
+assert.deepEqual(funde('if (name) dok.title = name // title-ok: Tabtitel', 'web/src/a.ts'), [])
+assert.deepEqual(funde('el.title = x // title-ok: Tabtitel', 'web/src/a.ts'), ['web/src/a.ts:1'])
+assert.deepEqual(funde('const a = <button title="x" /> // title-ok: kein Tooltip'), ['web/src/a.tsx:1'])
+assert.deepEqual(funde('const a = <iframe title="x" /> // title-ok: Name des iframe\nconst b = <a title="y" /> // title-ok: Grund'), ['web/src/a.tsx:2'])
+// Genau die Zeile aus web/src/lib/titel-bei-kuerzung.ts vor dem Umbau.
+assert.deepEqual(
+  funde("if (istGekuerzt(e.currentTarget)) e.currentTarget.setAttribute('title', name) // title-ok: nur bei Kürzung, Wunsch von Daniel 06.12.2026", 'web/src/lib/titel-bei-kuerzung.ts'),
+  ['web/src/lib/titel-bei-kuerzung.ts:1'],
+)
+
 // Grenze: gleich ist grün, drüber rot; --festschreiben senkt, erhöht nie.
 const zwei = baum('grenze', { 'web/src/a.tsx': 'const a = <b title="x" />\nconst b = <i title="y" />' })
 assert.equal(lauf(zwei, grenzen(2)).status, 0)

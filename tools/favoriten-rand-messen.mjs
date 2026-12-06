@@ -14,7 +14,12 @@ import { distPruefen } from './dist-frisch.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const DIST = path.join(WURZEL, 'dist')
-const BILDER = path.join(WURZEL, 'daniel-zum-abarbeiten', 'berichte', 'bilder')
+/** Bilder liegen beim Bericht ihres Monats: berichte/JJJJ-MM/bilder/ (Berliner Zeit). */
+export function bilderOrdner(jetzt = new Date()) {
+  const monat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(jetzt).slice(0, 7)
+  return path.join(WURZEL, 'daniel-zum-abarbeiten', 'berichte', monat, 'bilder')
+}
+const BILDER = bilderOrdner()
 const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' }
 /** Fremde Bilder (Cover) werden durch einen Verlauf ersetzt, damit ein Rand gegen ein Bild und nicht gegen Weiß geprüft wird. */
 const COVER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7a99"/><stop offset="1" stop-color="#2c3550"/></linearGradient></defs><rect width="200" height="300" fill="url(#g)"/><circle cx="100" cy="120" r="50" fill="#b9c2d9" opacity=".5"/></svg>'

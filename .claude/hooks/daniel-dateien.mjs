@@ -28,12 +28,14 @@ const MAX_SITZUNGEN = 20
 function mtime(p) {
   try { return statSync(p).mtimeMs } catch { return 0 }
 }
-function neuesteIn(ordner) {
+/** Jüngste Änderungszeit im Ordner und eine Ebene tiefer: Berichte liegen in Monatsordnern (berichte/JJJJ-MM/). */
+function neuesteIn(ordner, tiefe = 1) {
   let m = 0
   try {
     for (const e of readdirSync(ordner, { withFileTypes: true })) {
       const p = join(ordner, e.name)
-      m = Math.max(m, e.isDirectory() ? 0 : mtime(p))
+      if (!e.isDirectory()) m = Math.max(m, mtime(p))
+      else if (tiefe > 0) m = Math.max(m, neuesteIn(p, tiefe - 1))
     }
   } catch { /* Ordner fehlt */ }
   return m

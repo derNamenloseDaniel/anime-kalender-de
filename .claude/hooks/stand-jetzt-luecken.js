@@ -62,7 +62,7 @@ function dateienOhneZeile(text, namen) {
   return namen
     .filter((n) => /\.md$/i.test(n) && !n.startsWith('erledigt-'))
     .filter((n) => !text.includes(n) && !text.includes(encodeURIComponent(n)))
-    .map((n) => `Jetzt-Datei ohne Zeile in stand.md: ${n} — eintragen oder erledigt- voranstellen`)
+    .map((n) => `Jetzt-Datei ohne Zeile in stand.md: ${n} — eintragen oder, falls erledigt, nach archiv/jetzt/JJJJ-MM/ verschieben`)
 }
 
 module.exports = { punkteOhneJetzt, dateienOhneZeile, jetztOrdnerDateien }

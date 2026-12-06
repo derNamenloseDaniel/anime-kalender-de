@@ -4,7 +4,8 @@
 aus `data/` (`link-check.json`, `anisearch-dubs.json`, `anisearch-dub-ids.json`, `anisearch-folgen.json`,
 `anisearch.json`, `justwatch-audio.json`, `motn-tonspur.json`, `crunchyroll-dub.json`, `dub-confirmed.yaml`,
 `urteile.json`, `tmdb-poster.json`, `anisearch-cover.json`), prüft 25 Regeln und schreibt
-`daniel-zum-abarbeiten/daten-detektiv.md` (lesbar) und `.json` (vollständig, mit Delta zum vorigen Lauf).
+`daniel-zum-abarbeiten/listen/daten-detektiv.md` (lesbar) und `.json` (vollständig, mit Delta zum vorigen Lauf;
+bis 06.12.2026 lag beides direkt in `daniel-zum-abarbeiten/`).
 Sortierung: **Hebel = Nutzerwirkung (1–3) × Sicherheit (1 − Fehlalarmquote der Handstichprobe)**, dann
 Trefferzahl. Nur lesen, Exit 0, nicht in den Bau eingehängt. Module: `tools/daten-detektiv/`
 (`laden.ts`, `regeln-termine.ts`, `regeln-titel.ts`, `regeln-quellen.ts`, `einstufung.ts`, `bericht.ts`).

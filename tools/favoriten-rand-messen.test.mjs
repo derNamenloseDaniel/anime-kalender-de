@@ -1,6 +1,12 @@
 /** Test für tools/favoriten-rand-messen.mjs: Berührung der Kachel-Ränder und Vergleich der Maße (reine Rechenfunktionen). */
 import assert from 'node:assert/strict'
-import { beruehrungen, gleicheMasse } from './favoriten-rand-messen.mjs'
+import path from 'node:path'
+import { beruehrungen, bilderOrdner, gleicheMasse } from './favoriten-rand-messen.mjs'
+
+// Bilder gehen in den Monatsordner des Berichts, Monat nach Berliner Zeit (23:30 UTC am 30.11. ist in Berlin schon Dezember).
+const BERICHTE = path.resolve(import.meta.dirname, '..', 'daniel-zum-abarbeiten', 'berichte')
+assert.equal(bilderOrdner(new Date('2026-11-30T23:30:00Z')), path.join(BERICHTE, '2026-12', 'bilder'), 'Monatswechsel in Berlin')
+assert.equal(bilderOrdner(new Date('2026-11-30T22:30:00Z')), path.join(BERICHTE, '2026-11', 'bilder'), 'vor Berliner Mitternacht noch November')
 
 const kachel = (i, x, aussen = 0) => ({ i, x, y: 0, w: 100, h: 100, aussen })
 assert.deepEqual(beruehrungen([kachel(0, 0), kachel(1, 110)]), [], 'Abstand 10 px, kein Außenmaß: keine Berührung')

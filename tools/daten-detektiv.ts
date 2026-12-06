@@ -3,7 +3,7 @@
  * gegen Zweitquellen aus `data/` auf Widersprüche, Unplausibles und Lücken durch und sortiert die
  * Funde nach Hebel (Nutzerwirkung × Sicherheit). Liest nur, schreibt nur den Bericht.
  *
- *   npx tsx tools/daten-detektiv.ts                      Bericht nach daniel-zum-abarbeiten/
+ *   npx tsx tools/daten-detektiv.ts                      Bericht nach daniel-zum-abarbeiten/listen/
  *   npx tsx tools/daten-detektiv.ts --aus <ordner>       anderer Zielordner
  *   npx tsx tools/daten-detektiv.ts --heute 2026-10-08   Stichtag festlegen (Vergleichbarkeit)
  *   npx tsx tools/daten-detektiv.ts --nur DD-01,DD-11      nur diese Regeln, Treffer vollständig auf stdout
@@ -32,7 +32,7 @@ function argument(name: string): string | undefined {
 
 function main(): void {
   const heute = argument('--heute') ?? todayIso()
-  const ziel = resolve(WURZEL, argument('--aus') ?? 'daniel-zum-abarbeiten')
+  const ziel = resolve(WURZEL, argument('--aus') ?? 'daniel-zum-abarbeiten/listen')
   const nur = argument('--nur')?.split(',')
   const b = ladeBestand(heute)
   let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), ...regelnQuellen(b)]

@@ -1,6 +1,8 @@
 /**
- * Woche-Fahne am Handy (360 und 375 px), gemessen in der gebauten App an einer echten Fahne der Wochenkacheln:
- * der Text „Neu bei Prime Video“ darf nicht umbrechen (Höhe wie bei einem kurzen Text; PR 4436, A3).
+ * Woche-Fahne am Handy (360 und 375 px), gemessen in der gebauten App an echten Fahnen der Wochenkacheln, je Breite an zwei Kartenarten
+ * (die Kartenbreite hängt nur vom Fenster ab, nie von Datum oder Datensatz; Lauf 06.12.2026: „erste Fahne der Woche“ wechselte von der breiten zur schmalen Karte):
+ * breite Karte (2 Spalten: Staffelstart, -finale, Katalog): Fahne mit „Neu bei Prime Video“ höchstens halbe Kartenbreite, Schrift 11–13 px (B9-V6);
+ * schmale Karte (1 Spalte, „Neu bei …“-Kachel): der Text darf nicht umbrechen (Höhe wie bei einem kurzen Text; PR 4436, A3).
  * Die Fahne wird vor Ort mit beiden Texten befüllt (gleiche Klassen, gleiche Spalte) und danach zurückgesetzt.
  * Regel als reine Funktion in `fahne-urteil.mjs`. Ohne Server: `page.route()` liefert `dist/`.
  * Aufruf allein: `node tools/ansicht-fahne.mjs [--dist <ordner>]`; in `ansicht-bild.mjs --handy` als Zusatzprüfung.
@@ -37,9 +39,9 @@ function antworter(dist) {
  */
 const REFERENZ_CSS = ":root{--ak-schrift-text:'Liberation Sans',Arial,sans-serif!important}"
 
-/** Setzt die erste Fahne auf die Texte, misst die Höhe je Text und stellt den Text wieder her. Läuft im Browser. */
-function messeFahne({ selektor, kurz, lang }) {
-  const fahne = document.querySelector(selektor)
+/** Setzt die erste Fahne einer breiten (`breit`) oder schmalen Karte auf die Texte, misst die Höhe je Text und stellt den Text wieder her. Läuft im Browser. */
+function messeFahne({ selektor, kurz, lang, breit }) {
+  const fahne = [...document.querySelectorAll(selektor)].find((f) => (f.closest('article')?.classList.contains('col-span-2') ?? false) === breit)
   if (!fahne) return null
   const breiteIn = (rest) => {
     const c = document.createElement('canvas').getContext('2d')
@@ -84,32 +86,43 @@ async function neueSeite(browser, breite, dist, thema) {
   return seite
 }
 
-/** Misst bei einer Breite in der ersten Woche mit Fahne; `null`, wenn keine Woche eine trägt. */
+/** Kartenarten, die je Breite gemessen werden: breit = zwei Spalten, schmal = eine Spalte. */
+export const KARTEN = ['breit', 'schmal']
+
+/** Sucht ab dem laufenden Montag Woche für Woche, bis beide Kartenarten eine Fahne gemessen haben; eine fehlende Art bleibt `null`. */
 async function messeBreite(browser, breite, dist, thema) {
   const seite = await neueSeite(browser, breite, dist, thema)
-  for (let n = 0; n < WOCHEN_SUCHE; n++) {
+  const gemessen = { breit: null, schmal: null }
+  for (let n = 0; n < WOCHEN_SUCHE && KARTEN.some((k) => !gemessen[k]); n++) {
     const datum = wocheAb(montagDerWoche(Date.now()), n)
     await lade(seite, datum)
-    const m = await seite.evaluate(messeFahne, { selektor: FAHNE, kurz: 'Neu', lang: 'Neu bei Prime Video' })
-    if (m) {
-      await seite.context().close()
-      return { breite, datum, ...m }
+    for (const karte of KARTEN.filter((k) => !gemessen[k])) {
+      const m = await seite.evaluate(messeFahne, { selektor: FAHNE, kurz: 'Neu', lang: 'Neu bei Prime Video', breit: karte === 'breit' })
+      if (m) gemessen[karte] = { breite, datum, karte, ...m }
     }
   }
   await seite.context().close()
-  return null
+  return gemessen
 }
 
-/** Prüft beide Breiten; gibt je Breite Messwerte und Fehler zurück (`fehler` leer = in Ordnung). */
+/** Urteil je Kartenart: die breite Karte gegen Anteil und Schrift, die schmale gegen Umbruch (an ihr füllt die Marke die Spalte, ein Anteil sagt dort nichts). */
+export function urteileKarte(karte, m) {
+  return karte === 'breit' ? [...urteilFahne(m), ...urteilFahneMass(m)] : urteilFahne(m)
+}
+
+/** Prüft beide Breiten und Themen; gibt je Breite, Thema und Kartenart Messwerte und Fehler zurück (`fehler` leer = in Ordnung). */
 export async function pruefeFahne(dist) {
   const browser = await chromium.launch()
   try {
     const ergebnisse = []
     for (const thema of THEMEN) {
       for (const breite of BREITEN) {
-        const m = await messeBreite(browser, breite, dist, thema)
-        if (!m) ergebnisse.push({ breite, thema, fehler: [`${breite} px (${thema}): keine Wochenkachel mit Fahne in ${WOCHEN_SUCHE} Wochen (Messung hätte nichts gemessen)`] })
-        else ergebnisse.push({ ...m, thema, fehler: [...urteilFahne({ ...m, breite }), ...urteilFahneMass({ ...m, breite })].map((f) => `${f} (${thema})`) })
+        const gemessen = await messeBreite(browser, breite, dist, thema)
+        for (const karte of KARTEN) {
+          const m = gemessen[karte]
+          if (!m) ergebnisse.push({ breite, thema, karte, fehler: [`${breite} px (${thema}): keine ${karte}e Wochenkachel mit Fahne in ${WOCHEN_SUCHE} Wochen (Messung hätte nichts gemessen)`] })
+          else ergebnisse.push({ ...m, thema, fehler: urteileKarte(karte, m).map((f) => `${f} (${thema}, ${karte}e Karte)`) })
+        }
       }
     }
     return ergebnisse
@@ -123,7 +136,7 @@ export function meldeFahne(ergebnisse) {
   const rot = ergebnisse.some((e) => e.fehler.length)
   console.log(`\nWoche-Fahne „Neu bei Prime Video“ einzeilig (360/375 px): ${rot ? '' : 'ok'}`)
   for (const e of ergebnisse) {
-    if (e.kurzHoehe !== undefined) console.log(`  ${e.breite} px ${e.thema}: Woche ${e.datum}, Spalte ${e.spalte} px, Höhe ${e.langHoehe} px (kurz ${e.kurzHoehe} px), Breite ${e.langBreite} von ${e.kartenBreite} px Karte, Schrift ${e.schriftPx} px`)
+    if (e.kurzHoehe !== undefined) console.log(`  ${e.breite} px ${e.thema} ${e.karte}e Karte: Woche ${e.datum}, Spalte ${e.spalte} px, Höhe ${e.langHoehe} px (kurz ${e.kurzHoehe} px), Breite ${e.langBreite} von ${e.kartenBreite} px Karte, Schrift ${e.schriftPx} px`)
     for (const f of e.fehler) console.log(`  ✕ ${f}`)
   }
   return rot

@@ -21,7 +21,7 @@ export function wocheAb(montag, n) {
 /** Spielraum für Rundung (px): einzeilig heißt Höhe des langen Texts <= Höhe des kurzen Texts + dieser Wert. */
 export const RUNDUNG = 1
 
-/** Sollspanne der Fahne: höchstens dieser Anteil der Kartenbreite (gemessen 0,43–0,44), Schrift zwischen Repo-Mindestschrift und Markengröße (px). */
+/** Sollspanne der Fahne: höchstens dieser Anteil der Kartenbreite (gemessen 0,43–0,44; gilt nur an der breiten Zwei-Spalten-Karte, 328/343 px, nicht an der schmalen mit 158/166 px, an der die Marke die Spalte füllt), Schrift zwischen Repo-Mindestschrift und Markengröße (px). */
 export const MAX_ANTEIL = 0.5
 export const SCHRIFT_MIN = 11
 export const SCHRIFT_MAX = 13

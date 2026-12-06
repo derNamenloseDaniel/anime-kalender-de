@@ -1,6 +1,6 @@
 /** Test für tools/fahne-urteil.mjs (die Browser-Messung dazu: tools/ansicht-fahne.mjs, Mutanten in tools/mutationen/fahne-handy.json):einzeilig bis kurzHoehe + Rundung, darüber Umbruch, ungültige Messung rot. Aufruf: node tools/fahne-urteil.test.mjs */
 import assert from 'node:assert/strict'
-import { BREITEN, THEMEN } from './ansicht-fahne.mjs'
+import { BREITEN, KARTEN, THEMEN, urteileKarte } from './ansicht-fahne.mjs'
 import { MAX_ANTEIL, montagDerWoche, RUNDUNG, SCHRIFT_MAX, SCHRIFT_MIN, urteilFahne, urteilFahneMass, wocheAb } from './fahne-urteil.mjs'
 
 assert.equal(RUNDUNG, 1)
@@ -33,6 +33,15 @@ for (const [breite, karte] of [[360, 328], [375, 343]]) {
   assert.equal(urteilFahneMass({ ...gut, kartenBreite: 0 }).length, 1, `${breite}: Karte ungemessen ist rot`)
   assert.equal(urteilFahneMass({ ...gut, langBreite: NaN }).length, 1, `${breite}: Fahne ungemessen ist rot`)
 }
+// Urteil je Kartenart (06.12.2026): der Anteil gilt nur an der breiten Karte (328/343 px), an der schmalen (158/166 px) füllt die Marke die Spalte; Umbruch gilt an beiden.
+assert.deepEqual(KARTEN, ['breit', 'schmal'], 'die Messung fährt beide Kartenarten')
+const schmal = { schriftDa: true, breite: 360, kurzHoehe: 17.8, langHoehe: 17.8, kartenBreite: 158, langBreite: 144, schriftPx: 11 }
+assert.deepEqual(urteileKarte('schmal', schmal), [], 'schmale Karte: 144 von 158 px ist in Ordnung (kein Anteil)')
+assert.equal(urteileKarte('breit', schmal).length, 1, 'breite Karte: derselbe Anteil (91 %) wäre rot')
+assert.deepEqual(urteileKarte('breit', { ...schmal, kartenBreite: 328 }), [], 'breite Karte: 144 von 328 px ist in Ordnung')
+assert.equal(urteileKarte('schmal', { ...schmal, langHoehe: 31.5 }).length, 1, 'schmale Karte: Umbruch ist rot')
+assert.equal(urteileKarte('breit', { ...schmal, kartenBreite: 328, langHoehe: 31.5 }).length, 1, 'breite Karte: Umbruch ist rot')
+assert.equal(urteileKarte('schmal', { ...schmal, schriftPx: 16 }).length, 0, 'schmale Karte: Schrift prüft nur die breite (eine Maßregel, ein Ort)')
 // Start der Wochensuche aus fester Uhr (Europe/Berlin; 23.11.2026 ist ein Montag, 01.01.2027 ein Freitag).
 const um = (jahr, monat, tag, std, min) => Date.UTC(jahr, monat - 1, tag, std, min)
 assert.equal(montagDerWoche(um(2026, 11, 23, 12, 0)), '2026-11-23', 'Montag selbst')

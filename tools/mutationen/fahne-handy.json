@@ -22,5 +22,9 @@
   { "name": "Fahne: Maß Anteil 0,7", "aenderungen": [{ "datei": "tools/fahne-urteil.mjs", "suche": "MAX_ANTEIL = 0.5", "ersetze": "MAX_ANTEIL = 0.7" }], "tests": ["node tools/fahne-urteil.test.mjs"] },
   { "name": "Fahne: Messung gibt Fahnenbreite 0 weiter", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "ergebnis.langBreite = Math.round(fahne.getBoundingClientRect().width)", "ersetze": "ergebnis.langBreite = 0" }], "tests": ["npx vite build && node tools/ansicht-fahne.mjs"] },
   { "name": "Fahne: Messung nur im dunklen Thema", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "THEMEN = ['dark', 'light']", "ersetze": "THEMEN = ['dark']" }], "tests": ["node tools/fahne-urteil.test.mjs"] },
+  { "name": "Fahne: Anteil auch an der schmalen Karte", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "return karte === 'breit' ? [", "ersetze": "return true ? [" }], "tests": ["node tools/fahne-urteil.test.mjs"] },
+  { "name": "Fahne: Anteil nirgends (breite Karte ohne Maß)", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "return karte === 'breit' ? [", "ersetze": "return false ? [" }], "tests": ["node tools/fahne-urteil.test.mjs"] },
+  { "name": "Fahne: nur die breite Karte gemessen", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "KARTEN = ['breit', 'schmal']", "ersetze": "KARTEN = ['breit']" }], "tests": ["node tools/fahne-urteil.test.mjs"] },
+  { "name": "Fahne: Messung verwechselt breite und schmale Karte", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "?? false) === breit)", "ersetze": "?? false) !== breit)" }], "tests": ["npx vite build && node tools/ansicht-fahne.mjs"] },
   { "name": "Fahne: Messung nur bei 360 px", "aenderungen": [{ "datei": "tools/ansicht-fahne.mjs", "suche": "BREITEN = [360, 375]", "ersetze": "BREITEN = [360]" }], "tests": ["node tools/fahne-urteil.test.mjs"] }
 ]

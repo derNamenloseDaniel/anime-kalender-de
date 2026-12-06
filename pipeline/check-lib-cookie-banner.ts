@@ -205,11 +205,26 @@ async function sperreWeichen() {
   gleich('sperre: relative mit z-index 99 bleibt', await ebene('relative', '99'), [])
 }
 
+/** Der Treffer an der ersten Rasterstelle (100, 160). */
+const erstePunkt = (k: Record<string, Knoten>, wen: string) => (_k: Record<string, Knoten>, x: number, y: number) => (x === 100 && y === 160 ? k[wen]! : null)
+
+/**
+ * Die Überschrift aus dem Artikel nehmen und dorthin hängen, wo `ziel` sie haben will (`undefined`: aus dem Dokument).
+ * Nötig, weil die Kette von Treffer nach oben bei jedem Element, das die Überschrift enthält, schon vorher abbricht (Zeile 65);
+ * ohne diesen Umbau käme kein Fall bis zu den Regeln dahinter.
+ */
+function h1Umhaengen(k: Record<string, Knoten>, ziel: Knoten | undefined) {
+  k.art!.kinder = k.art!.kinder.filter((x) => x !== k.h1)
+  if (ziel) ziel.add(k.h1!)
+  else k.h1!.entfernt = true
+}
+
 async function sperreText() {
   // Einwilligungstext außerhalb des Artikels, ohne Rolle und Ebene: nur der Text entscheidet
   const text = async (inhalt: string, imArtikel = false) => {
     const k: Record<string, Knoten> = {}
     const r = await sperre((body, art) => {
+      if (imArtikel) h1Umhaengen(k, body)
       k.feld = (imArtikel ? art : body).add(new Knoten('feld', 'div', { text: inhalt }))
     }, (_k, x, y) => (x === 100 && y === 300 ? k.feld! : null), k)
     return r.entfernt
@@ -223,7 +238,8 @@ async function sperreText() {
   gleich('sperre: langer Text ohne Stichwort bleibt', await text(`${'x'.repeat(80)} ohne jeden Hinweis`), [])
   gleich('sperre: Text mit Stichwort innerhalb des Artikels bleibt', await text(f('cookie'), true), [])
   const kM: Record<string, Knoten> = {}
-  const main = await sperre((_b, a) => {
+  const main = await sperre((b, a) => {
+    h1Umhaengen(kM, b)
     a.tag = 'main'
     kM.feld = a.add(new Knoten('feld', 'div', { text: f('cookie') }))
   }, (_k, x, y) => (x === 100 && y === 300 ? kM.feld! : null), kM)
@@ -232,13 +248,6 @@ async function sperreText() {
 }
 
 async function sperreSchutz() {
-  const erstePunkt = (k: Record<string, Knoten>, wen: string) => (_k: Record<string, Knoten>, x: number, y: number) => (x === 100 && y === 160 ? k[wen]! : null)
-  /** Die Überschrift aus dem Artikel nehmen und dorthin hängen, wo `ziel` sie haben will (`undefined`: aus dem Dokument). */
-  const h1Umhaengen = (k: Record<string, Knoten>, ziel: Knoten | undefined) => {
-    k.art!.kinder = k.art!.kinder.filter((x) => x !== k.h1)
-    if (ziel) ziel.add(k.h1!)
-    else k.h1!.entfernt = true
-  }
   // Der Artikel selbst als Sperre (fixed, z 50), die Überschrift steht außerhalb: bleibt
   const kA: Record<string, Knoten> = {}
   const art = await sperre((body, a) => {

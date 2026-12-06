@@ -114,29 +114,32 @@ async function kanalAndereAdresse() {
   const { sortiereKanalGruppenAus } = await import('./lib/kanal-aussortieren.ts')
   const kanalBeleg = beleg({ anilistId: 7, note: 'Kanal-Titel; Amazon-Seite B0KANAL007', url: `${AMAZON}B0KANAL007` })
   const gruppe = [[zeile(701, 'B0KANAL007', OHNE, 'https://u/7')]]
-  const andere = (belege: Beleg[], zugeordnet = {}) => sortiereKanalGruppenAus(gruppe, [kanalBeleg, ...belege], zugeordnet)[0]?.andereAdresse
+  const andere = (belege: Beleg[], zugeordnet = {}) => {
+    const r = sortiereKanalGruppenAus(gruppe, [kanalBeleg, ...belege], zugeordnet)
+    return r.length ? r[0]!.andereAdresse : 'bleibt offen'
+  }
   // (c) Handbeleg: Prime, dasselbe Titel, dub === true, eigene Adresse, andere Seite
-  gleich('andere Adresse (c): nichts vorhanden', andere([]), undefined)
+  gleich('andere Adresse (c): nichts vorhanden', andere([]), 'bleibt offen')
   gleich('andere Adresse (c): Handbeleg mit Ja', andere([beleg({ anilistId: 7, dub: true, url: `${AMAZON}B0DEUTSCH07` })]), `${AMAZON}B0DEUTSCH07`)
-  gleich('andere Adresse (c): Handbeleg mit Nein zählt nicht', andere([beleg({ anilistId: 7, dub: false, url: `${AMAZON}B0DEUTSCH07` })]), undefined)
-  gleich('andere Adresse (c): Handbeleg ohne Urteil zählt nicht', andere([beleg({ anilistId: 7, url: `${AMAZON}B0DEUTSCH07` })]), undefined)
-  gleich('andere Adresse (c): Handbeleg ohne Adresse zählt nicht', andere([beleg({ anilistId: 7, dub: true })]), undefined)
-  gleich('andere Adresse (c): Ja auf der Kanal-Seite selbst zählt nicht', andere([beleg({ anilistId: 7, dub: true, url: `${AMAZON}B0KANAL007` })]), undefined)
-  gleich('andere Adresse (c): Ja bei einem anderen Titel zählt nicht', andere([beleg({ anilistId: 8, dub: true, url: `${AMAZON}B0DEUTSCH08` })]), undefined)
-  gleich('andere Adresse (c): Ja bei einem anderen Anbieter zählt nicht', andere([beleg({ anilistId: 7, platform: 'netflix', dub: true, url: 'https://www.netflix.com/title/1' })]), undefined)
+  gleich('andere Adresse (c): Handbeleg mit Nein zählt nicht', andere([beleg({ anilistId: 7, dub: false, url: `${AMAZON}B0DEUTSCH07` })]), 'bleibt offen')
+  gleich('andere Adresse (c): Handbeleg ohne Urteil zählt nicht', andere([beleg({ anilistId: 7, url: `${AMAZON}B0DEUTSCH07` })]), 'bleibt offen')
+  gleich('andere Adresse (c): Handbeleg ohne Adresse zählt nicht', andere([beleg({ anilistId: 7, dub: true })]), 'bleibt offen')
+  gleich('andere Adresse (c): Ja auf der Kanal-Seite selbst zählt nicht', andere([beleg({ anilistId: 7, dub: true, url: `${AMAZON}B0KANAL007` })]), 'bleibt offen')
+  gleich('andere Adresse (c): Ja bei einem anderen Titel zählt nicht', andere([beleg({ anilistId: 8, dub: true, url: `${AMAZON}B0DEUTSCH08` })]), 'bleibt offen')
+  gleich('andere Adresse (c): Ja bei einem anderen Anbieter zählt nicht', andere([beleg({ anilistId: 7, platform: 'netflix', dub: true, url: 'https://www.netflix.com/title/1' })]), 'bleibt offen')
   // zugeordnete Rohfolgen
   const zu = (schluessel: string, z: Partial<{ titleId: number; seite: string | null; plattform: string; sprachen: string[] }> = {}) => ({
     [schluessel]: { titleId: z.titleId ?? 7, seite: z.seite, plattform: z.plattform ?? 'primevideo', folgen: [{ sprachen: z.sprachen ?? ['Deutsch'] }] },
   })
   gleich('andere Adresse (c): zugeordnete Rohfolgen mit Deutsch, Adresse aus dem Schlüssel vor dem „#“', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a')), 'https://www.amazon.de/dp/B0ZUGEORD7')
   gleich('andere Adresse (c): gelesene Seite hat Vorrang vor der Schlüsseladresse', andere([], zu('https://u/x#a', { seite: 'B0SEITE007' })), `${AMAZON}B0SEITE007`)
-  gleich('andere Adresse (c): Rohfolgen ohne Deutsch zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { sprachen: ['Englisch'] })), undefined)
-  gleich('andere Adresse (c): Rohfolgen eines anderen Titels zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { titleId: 8 })), undefined)
-  gleich('andere Adresse (c): Rohfolgen eines anderen Anbieters zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { plattform: 'netflix' })), undefined)
-  gleich('andere Adresse (c): Rohfolgen auf der Kanal-Seite selbst zählen nicht', andere([], zu('https://www.amazon.de/dp/B0KANAL007#a')), undefined)
-  gleich('andere Adresse (c): Rohfolgen mit gelesener Kanal-Seite zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { seite: 'B0KANAL007' })), undefined)
+  gleich('andere Adresse (c): Rohfolgen ohne Deutsch zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { sprachen: ['Englisch'] })), 'bleibt offen')
+  gleich('andere Adresse (c): Rohfolgen eines anderen Titels zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { titleId: 8 })), 'bleibt offen')
+  gleich('andere Adresse (c): Rohfolgen eines anderen Anbieters zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { plattform: 'netflix' })), 'bleibt offen')
+  gleich('andere Adresse (c): Rohfolgen auf der Kanal-Seite selbst zählen nicht', andere([], zu('https://www.amazon.de/dp/B0KANAL007#a')), 'bleibt offen')
+  gleich('andere Adresse (c): Rohfolgen mit gelesener Kanal-Seite zählen nicht', andere([], zu('https://www.amazon.de/dp/B0ZUGEORD7#a', { seite: 'B0KANAL007' })), 'bleibt offen')
   const selbstKanal = beleg({ anilistId: 7, note: 'Kanal-Titel; Amazon-Seite B0ZUGEORD7', url: `${AMAZON}B0ZUGEORD7`, kanalOhneBeleg: true })
-  gleich('andere Adresse (c): Rohfolgen auf einer anderen Kanal-Seite zählen nicht', andere([selbstKanal], zu('https://www.amazon.de/dp/B0ZUGEORD7#a')), undefined)
+  gleich('andere Adresse (c): Rohfolgen auf einer anderen Kanal-Seite zählen nicht', andere([selbstKanal], zu('https://www.amazon.de/dp/B0ZUGEORD7#a')), 'bleibt offen')
   gleich('andere Adresse (c): erst die erste nicht passende, dann die passende Zuordnung', andere([], { ...zu('https://www.amazon.de/dp/B0FALSCH07#a', { sprachen: ['Englisch'] }), ...zu('https://www.amazon.de/dp/B0RICHTIG7#b') }), 'https://www.amazon.de/dp/B0RICHTIG7')
   gleich('andere Adresse (c): Ja-Handbeleg ohne Adresse hält die Suche nicht an, die Rohfolgen entscheiden', andere([beleg({ anilistId: 7, dub: true })], zu('https://www.amazon.de/dp/B0ZUGEORD7#a')), 'https://www.amazon.de/dp/B0ZUGEORD7')
   gleich('andere Adresse (c): Handbeleg geht vor Rohfolgen', andere([beleg({ anilistId: 7, dub: true, url: `${AMAZON}B0DEUTSCH07` })], zu('https://www.amazon.de/dp/B0ZUGEORD7#a')), `${AMAZON}B0DEUTSCH07`)
@@ -406,8 +409,10 @@ async function ogKarte() {
 
   // Plakat: Rechteck x 800..1139, y 60..569 mit Radius 18; Rand in Weiß (0.14) über dem roten Cover
   const rotAn = (x: number, y: number) => mit.px(x, y)[0]! > 200 && mit.px(x, y)[1]! < 60
-  pruefe('plakat: innen rot an allen vier Seiten', rotAn(806, 300) && rotAn(1133, 300) && rotAn(970, 70) && rotAn(970, 558), [mit.px(806, 300), mit.px(1133, 300), mit.px(970, 70), mit.px(970, 558)])
-  pruefe('plakat: außen kein Rot, knapp vor jeder Seite', !rotAn(794, 300) && !rotAn(1146, 300) && !rotAn(970, 54) && !rotAn(970, 576), [mit.px(794, 300), mit.px(1146, 300), mit.px(970, 54), mit.px(970, 576)])
+  const innen = [[806, 300], [1133, 300], [970, 66], [970, 564]] as const
+  const aussen = [[794, 300], [1146, 300], [970, 54], [970, 576]] as const
+  pruefe('plakat: fünf Pixel hinter jeder Kante ist es rot', innen.every(([x, y]) => rotAn(x, y)), innen.map(([x, y]) => mit.px(x, y)))
+  pruefe('plakat: fünf Pixel vor jeder Kante ist es nicht rot', aussen.every(([x, y]) => !rotAn(x, y)), aussen.map(([x, y]) => mit.px(x, y)))
   pruefe('plakat: Ecken sind abgerundet (Pixel dicht an der Ecke nicht rot)', !rotAn(802, 62) && !rotAn(1137, 567), [mit.px(802, 62), mit.px(1137, 567)])
   pruefe('plakat: heller Rand an der Kante, innen reines Rot', mit.px(801, 300)[1]! > 15 && mit.px(970, 315)[1]! < 10, [mit.px(801, 300), mit.px(970, 315)])
 
@@ -459,10 +464,15 @@ async function ogKarteTeile() {
   }
   const frei = punkte(await lies(chip(viele), undefined, 'chips-frei'))
   const mitPlakat = punkte(await lies(chip(viele), rot, 'chips-plakat'))
-  const mitSchwanz = punkte(await lies(chip([...viele, { text: 'A', color: '#00ff00' }]), rot, 'chips-schwanz'))
+  // Fünf Chips (je 108 px breit plus 12 Abstand, Ende bei x 670), dann ein breiter, der nicht mehr passt, dann ein schmaler, der noch passen würde
+  const fuenf = viele.slice(0, 5)
+  const breit = { text: 'Läuft jetzt und noch lange weiter', color: '#00ff00' }
+  const mitBreit = punkte(await lies(chip([...fuenf, breit]), rot, 'chips-breit'))
+  const mitSchwanz = punkte(await lies(chip([...fuenf, breit, { text: 'A', color: '#00ff00' }]), rot, 'chips-schwanz'))
   pruefe('chips: ohne Cover reichen die Chips über x 800 hinaus', Math.max(...frei) > 800 && Math.max(...frei) < 1150, [Math.min(...frei), Math.max(...frei)])
   pruefe('chips: mit Cover bleiben alle Punkte links vom Plakat (x < 785)', mitPlakat.length > 0 && Math.max(...mitPlakat) < 785, [Math.min(...mitPlakat), Math.max(...mitPlakat)])
-  gleich('chips: ein kurzer Chip hinter dem ersten, der nicht mehr passt, wird nicht nachgeholt', mitSchwanz, mitPlakat)
+  pruefe('chips: der breite Chip passt nicht mehr, nur die fünf davor stehen (x < 700)', mitBreit.length > 0 && Math.max(...mitBreit) < 700, [Math.min(...mitBreit), Math.max(...mitBreit)])
+  gleich('chips: ein schmaler Chip hinter dem, der nicht mehr passt, wird nicht nachgeholt', mitSchwanz, mitBreit)
 }
 
 async function main() {

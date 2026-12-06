@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bewerte, neueEintraege, neueVorratEintraege } from './check-patchnotes-pflicht.mjs'
+import { PRTEXT } from './cloud-abgabe.mjs'
 import { anhebungRot } from './extension-version.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { leerraumRot } from './lib/leerraum-diff.mjs'
@@ -96,6 +97,17 @@ export function pruefeDateien({ dateien, text, zweig }) {
   const pruefungen = dateien.some((d) => /(^|\/)(check-[^/]+|pruefung\.ts)$/.test(d) || d === 'package.json')
   if (pruefungen && !/pr[uü]fung|check|package\.json/i.test(text)) rot.push('Prüfungen oder package.json geändert, der PR-Text benennt das nicht ausdrücklich.')
   return { rot }
+}
+
+/**
+ * Abgabe-Texte (pr.md, bericht.md) gehören in den eigenen Zweig `prtext/<auftrag>` der Cloud-Abgabe, nie als Ordner prtext/ in einen PR
+ * (drei bericht.md rutschten so bis 28.11.2026 in den Baum). Rot ist jede Datei unter prtext/, die der Diff anlegt oder ändert; Löschen bleibt frei.
+ */
+export function prtextRot(nameStatus) {
+  const zeilen = nameStatus.split('\n').map((z) => z.split('\t'))
+  const pfade = zeilen.filter(([status, pfad]) => status !== 'D' && pfad?.startsWith(PRTEXT)).map(([, pfad]) => pfad)
+  if (!pfade.length) return []
+  return [`Dateien unter ${PRTEXT} gehören nicht in einen PR, Abgabe-Texte nur in den Zweig ${PRTEXT}<auftrag>: ${pfade.join(', ')}`]
 }
 
 /** Gesamturteil über alle mechanischen Regeln (ohne Umfang, der läuft als eigener Prozess). */
@@ -193,7 +205,7 @@ function main() {
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
   const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum]
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum, ...prtextRot(nameStatus)]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)

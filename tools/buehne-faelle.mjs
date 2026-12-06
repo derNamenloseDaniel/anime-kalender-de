@@ -60,6 +60,8 @@ export const FAELLE = [
   { slug: 'akira', name: 'Akira (Film: Joyn im Abo, Prime und YouTube zum Kauf)', titel: 47 },
   /* Dieselbe Box einmal als aniSearch-Ausgabe, einmal als Termin ohne Artikelbezug (Mockup `disc-bereich-3`, 26.11.2026). */
   { slug: 'last-boss-queen', name: 'The Most Heretical Last Boss Queen (eine Box, zwei Quellen)', titel: 156040 },
+  /* Disc-Varianten nur aus aniSearch (Steelcase, Platinum VIP), teils mit zwei Tagen je Format (Mockup `disc-kalender-anisearch`, 06.12.2026). */
+  { slug: 'bocchi-the-rock', name: 'Bocchi the Rock! (Disc nur aus aniSearch, zwei Tage je Format)', titel: 130003 },
 ]
 
 /**

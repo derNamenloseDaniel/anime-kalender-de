@@ -116,6 +116,9 @@ console.log('\nNews-Meldung:')
   const news = baueNews([alt()], [], [], [], { zuerst: {} }, [], [neu({ ankuendigung: laufend })])
   const sichtbar = ohneUntertitelMeldungen(news).flatMap((e) => e.meldungen).filter((x) => x.omu === 'synchro-offen-reihe')
   pruefe('baueNews + Auslieferung: die Meldung erreicht news.json', sichtbar.length === 1, sichtbar.length)
+  const langher: Ankuendigung = { ...ank('offen', '2026-09-01'), stand: '2026-12-04' } // Start vor 96 Tagen
+  const alt96 = baueNews([alt()], [], [], [], { zuerst: {} }, [], [neu({ ankuendigung: langher })])
+  pruefe('baueNews reicht den Tag hinein: ein Start vor 96 Tagen gibt keine Meldung', ohneUntertitelMeldungen(alt96).flatMap((e) => e.meldungen).filter((x) => x.omu === 'synchro-offen-reihe').length === 0)
   const ohneReihe = baueNews([], [], [], [], { zuerst: {} }, [], [neu({ ankuendigung: laufend })])
   pruefe('baueNews: ohne belegte Reihe keine Meldung', ohneUntertitelMeldungen(ohneReihe).flatMap((e) => e.meldungen).filter((x) => x.omu !== undefined).length === 0)
 

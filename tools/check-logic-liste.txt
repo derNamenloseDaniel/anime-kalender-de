@@ -1,6 +1,6 @@
 # Prüfungen von npm run check:logic, bis zu 6 gleichzeitig (tools/arbeiterpool.mjs), erster Fehler bricht ab.
-# Alphabetisch sortiert (check-logic-alle.mjs verlangt es): ein neuer Check kommt an die passende Stelle, nicht ans Ende.
-# Zwei Zweige, die verschiedene Checks ergänzen, ändern dann verschiedene Stellen und kollidieren nicht. Die Reihenfolge ist sonst egal.
+# Reihenfolge wird nicht verlangt (Q7b; tools/liste-pruefen.mjs, tools/check-logic-alle.mjs): merge=union (.gitattributes) hängt die Zeilen paralleler Zweige hintereinander.
+# Nur Dubletten sind ein Fehler; ein neuer Check darf ans Ende. Zwei Zweige, die verschiedene Checks ergänzen, ändern so verschiedene Zeilen und kollidieren nicht.
 # Bestandsprüfungen (meist pipeline/check-*-bestand.ts, lesen public/data) stehen absichtlich nicht hier: sie laufen in npm run check:bestand
 # (package.json, samt tools/check-bestand-liste.txt) nach dem Bau in tools/commit-data.sh, im PR über tools/pr-bestand-vergleich.mjs.
 pipeline/check-09-2-linkpruefung-laufzeit.ts
@@ -411,6 +411,7 @@ pipeline/check-ics-zweitanbieter.ts
 pipeline/check-import-meta-env.ts
 pipeline/check-install-stellen.ts
 pipeline/check-interne-angaben.ts
+pipeline/check-invarianten-bestand-lauf.ts
 pipeline/check-invarianten.ts
 pipeline/check-ja-hat-weg.ts
 pipeline/check-joyn-ablauf.ts
@@ -498,12 +499,14 @@ pipeline/check-lauf-fortschritt.ts
 pipeline/check-laufzeit-anilist.ts
 pipeline/check-laut-gleich.ts
 pipeline/check-lazy-rueckfall.ts
+pipeline/check-lebenszeichen-warnung.ts
 pipeline/check-leere-liste.ts
 pipeline/check-leerer-kasten.ts
 pipeline/check-leerzeichen-gleich.ts
 pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
+pipeline/check-lib-reine-helfer.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts
 pipeline/check-links-laufzeit.ts
@@ -989,6 +992,7 @@ tools/neuigkeiten-ueberholt-klick.test.tsx
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts
+tools/quellen-gesperrt.test.ts
 tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts
 tools/quelltext-lesungen.mjs
@@ -1003,6 +1007,7 @@ tools/suchhinweis-filter.test.ts
 tools/suchhinweis-karten.test.ts
 tools/test-netz-wache.mjs
 tools/title-tooltips.mjs
+tools/tmdb-banner-leer.test.ts
 tools/uhr-in-tests.mjs
 tools/web-hosting.test.ts
 tools/web-push-voll.test.ts

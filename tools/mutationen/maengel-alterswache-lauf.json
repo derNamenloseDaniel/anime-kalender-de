@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] },
+  { "name": "main: Alterswache nicht aufgerufen", "aenderungen": [{ "datei": "pipeline/check-qualitaet.ts", "suche": "if (register) for (const zeile of alteHandZeilen(register)) console.log(zeile)", "ersetze": "void alteHandZeilen" }], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] },
+  { "name": "main: nur die erste Art der Alterswache ausgegeben", "aenderungen": [{ "datei": "pipeline/check-qualitaet.ts", "suche": "of alteHandZeilen(register)) console.log(zeile)", "ersetze": "of alteHandZeilen(register).slice(0, 1)) console.log(zeile)" }], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] },
+  { "name": "main: Alterswache ohne Register-Prüfung", "aenderungen": [{ "datei": "pipeline/check-qualitaet.ts", "suche": "if (register) for (const zeile of alteHandZeilen(register))", "ersetze": "for (const zeile of alteHandZeilen(register!))" }], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] },
+  { "name": "main: Alterswache mit Schwelle 0 Tage", "aenderungen": [{ "datei": "pipeline/check-qualitaet.ts", "suche": "of alteHandZeilen(register)) console.log(zeile)", "ersetze": "of alteHandZeilen(register, 0)) console.log(zeile)" }], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] },
+  { "name": "main: Alterswache mit MAENGEL_-Marke", "aenderungen": [{ "datei": "pipeline/check-qualitaet.ts", "suche": "of alteHandZeilen(register)) console.log(zeile)", "ersetze": "of alteHandZeilen(register)) console.log(`MAENGEL_ALT ${zeile}`)" }], "tests": ["npx tsx pipeline/check-qualitaet-maengel-lauf.ts"] }
+]

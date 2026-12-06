@@ -8,7 +8,9 @@
  *  2. Sonst (Q8f): GitHub rechnet den Test-Merge nach einer Basisbewegung ohne PR-Ereignis nicht neu (gemessen 05.12.2026: 35 min nach der Bewegung noch
  *     der alte Elternteil, der Merger mergte seit 02:35 UTC nichts). Dann liest der Merger selbst die Überlagerung: Dateien, die der PR ändert, vom Kopf des PR,
  *     alle anderen von der Basis. Das ist genau der Merge-Stand, solange Basis und PR keine gemeinsame Datei ändern, die für die Anker zählt (eine
- *     Mutationsliste oder ein Ziel einer Liste); sonst „unklar“ (kein Merge, im Zweifel nichts tun).
+ *     Mutationsliste oder ein Ziel einer Liste); sonst „unklar“ (kein Merge, im Zweifel nichts tun). Ausnahme (Q9ad): eine gemeinsame Datei, die die
+ *     `.gitattributes` der Basis mit `merge=union` führt (check-logic-liste.txt u. a.), ist ableitbar: Zeilen der Basis ohne die vom PR entfernten, plus die
+ *     vom PR hinzugefügten (`unionStand`); fehlt der gemeinsame Vorfahr oder die Datei auf einer Seite, bleibt es „unklar“.
  *
  * Kosten: Das Verzeichnis `tools/mutationen` wird je PR einmal gelistet (ein Aufruf); der Inhalt einer Liste wird über ihre Blob-Kennung gelesen und im
  * `speicher` (je Lauf) behalten: zwei PRs teilen sich fast alle Listen, die erste Prüfung eines Laufs liest sie einmal. Die Überlagerung braucht je PR einen
@@ -36,6 +38,24 @@ function testMerge(gh, repo, nummer) {
 }
 
 /**
+ * Text von `pfad` am Stand `ref` (404 = null: die Datei gibt es dort nicht), je Lauf im `speicher` gemerkt. Mit `kennung` (Blob einer Liste) wird der Blob
+ * gelesen und unter der Kennung gemerkt, sonst der Pfad am Stand.
+ */
+function liesAm(gh, repo, pfad, ref, speicher, kennung) {
+  const schluessel = kennung ?? `${ref}:${pfad}`
+  if (speicher.has(schluessel)) return speicher.get(schluessel)
+  let text
+  try {
+    text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${ref}`, '-H', ROH])
+  } catch (e) {
+    if (!/HTTP 404/.test(String(e.message))) throw e
+    text = null
+  }
+  speicher.set(schluessel, text)
+  return text
+}
+
+/**
  * Lesefunktion `lies(pfad)` und Listenverzeichnis `listen()` am Stand `{ basis, kopf, pfade }`: Pfade aus `pfade` vom `kopf`, alle anderen von `basis`
  * (beim Test-Merge sind beide gleich). Listen der Basis über ihre Blob-Kennung (gemerkt), alles andere über den Pfad; 404 = null (Datei gibt es dort nicht).
  */
@@ -45,27 +65,20 @@ function lieser(gh, repo, { basis, kopf, pfade }, speicher) {
   const geaendert = new Set(pfade)
   const lies = (pfad) => {
     const vomKopf = geaendert.has(pfad)
-    const kennung = vomKopf ? undefined : blob.get(pfad)
-    const schluessel = kennung ?? `${vomKopf ? kopf : basis}:${pfad}`
-    if (speicher.has(schluessel)) return speicher.get(schluessel)
-    let text
-    try {
-      text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${vomKopf ? kopf : basis}`, '-H', ROH])
-    } catch (e) {
-      if (!/HTTP 404/.test(String(e.message))) throw e
-      text = null
-    }
-    speicher.set(schluessel, text)
-    return text
+    return liesAm(gh, repo, pfad, vomKopf ? kopf : basis, speicher, vomKopf ? undefined : blob.get(pfad))
   }
   return { lies, listen: () => [...blob.keys()] }
 }
 
-/** Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung); `null`, wenn der Vergleich abgeschnitten sein kann. */
+/**
+ * `{ dateien, mergeBasis }`: Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung), und der gemeinsame Vorfahr
+ * (`undefined`, wenn die Antwort ihn nicht nennt); `null`, wenn der Vergleich abgeschnitten sein kann.
+ */
 function basisDateien(gh, repo, kopf, basis) {
-  const dateien = JSON.parse(gh(['api', `repos/${repo}/compare/${kopf}...${basis}`])).files ?? []
+  const vergleich = JSON.parse(gh(['api', `repos/${repo}/compare/${kopf}...${basis}`]))
+  const dateien = vergleich.files ?? []
   if (dateien.length >= VERGLEICH_GRENZE) return null
-  return new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean)))
+  return { dateien: new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean))), mergeBasis: vergleich.merge_base_commit?.sha }
 }
 
 /** Gemeinsame Dateien von Basis und PR, die für die Anker zählen: eine Mutationsliste oder ein Pfad, den eine Liste der Basis nennt. */
@@ -73,14 +86,62 @@ function gemeinsamRelevant(gemeinsam, { lies, listen }) {
   const texte = gemeinsam.some((p) => !istMutationsliste(p)) ? listen().map((n) => lies(n) ?? '') : []
   return gemeinsam.filter((p) => istMutationsliste(p) || texte.some((t) => t.includes(p)))
 }
+
+/**
+ * Pfade aus `pfade`, für die `.gitattributes` (Text) genau `merge=union` setzt. Nur ganze Pfade zählen (Muster mit Platzhaltern bleiben unbeachtet,
+ * also „nicht union“); die letzte Zeile zu einem Pfad gewinnt (`-merge`, `merge` und `merge=<anderes>` heben `union` auf).
+ */
+export function unionPfade(attribute, pfade) {
+  const union = new Map()
+  for (const zeile of attribute.split(/\r?\n/)) {
+    const [muster, ...felder] = zeile.trim().split(/\s+/)
+    if (!pfade.includes(muster)) continue
+    for (const f of felder) if (f === 'merge' || f === '-merge' || f === '!merge' || f.startsWith('merge=')) union.set(muster, f === 'merge=union')
+  }
+  return pfade.filter((p) => union.get(p) === true)
+}
+
+/**
+ * Merge-Stand einer `merge=union`-Datei: Zeilen der Basis ohne die, die der PR seit dem Vorfahr entfernt hat, danach die Zeilen, die der PR hinzugefügt hat
+ * und die die Basis noch nicht hat. Die Reihenfolge ist bei diesen Listen ohne Bedeutung (tools/liste-pruefen.mjs); Leerzeilen zählen nicht.
+ */
+export function unionStand(basis, vorfahr, kopf) {
+  const zeilen = (t) => t.split(/\r?\n/)
+  const echt = (z) => z.trim() !== ''
+  const alt = new Set(zeilen(vorfahr))
+  const neu = new Set(zeilen(kopf))
+  const jetzt = zeilen(basis).filter(echt)
+  const dazu = [...neu].filter((z) => echt(z) && !alt.has(z) && !jetzt.includes(z))
+  return [...jetzt.filter((z) => !(alt.has(z) && !neu.has(z))), ...dazu].join('\n') + '\n'
+}
+
+/**
+ * Merge-Stände der gemeinsamen `merge=union`-Dateien `pfade`: { texte: Map } oder { unklar }. Unklar, wenn der gemeinsame Vorfahr fehlt oder die Datei
+ * auf der Basis oder im PR nicht (mehr) da ist (Löschen gegen Ändern löst `union` nicht auf).
+ */
+function unionStaende(gh, repo, { basis, kopf, vorfahr }, pfade, speicher) {
+  if (!vorfahr) return { unklar: 'der gemeinsame Vorfahr von Basis und PR fehlt im Vergleich' }
+  const texte = new Map()
+  for (const p of pfade) {
+    const [b, k] = [liesAm(gh, repo, p, basis, speicher), liesAm(gh, repo, p, kopf, speicher)]
+    if (b === null || k === null) return { unklar: `${p} fehlt auf der Basis oder im PR-Kopf` }
+    texte.set(p, unionStand(b, liesAm(gh, repo, p, vorfahr, speicher) ?? '', k))
+  }
+  return { texte }
+}
+
 /** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
 function ueberlagert(gh, repo, pr, basis, speicher) {
   const aus = basisDateien(gh, repo, pr.kopf, basis)
   if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [] }
   const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
-  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.has(p)), stand)
-  if (relevant.length > 0) return { unklar: `Basis und PR ändern beide ${relevant.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
-  return { unklar: null, fehler: ankerRot(pr.pfade, stand.lies, stand.listen) }
+  const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
+  const union = relevant.length > 0 ? unionPfade(liesAm(gh, repo, '.gitattributes', basis, speicher) ?? '', relevant) : []
+  const unklar = relevant.filter((p) => !union.includes(p))
+  if (unklar.length > 0) return { unklar: `Basis und PR ändern beide ${unklar.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
+  const s = union.length > 0 ? unionStaende(gh, repo, { basis, kopf: pr.kopf, vorfahr: aus.mergeBasis }, union, speicher) : { texte: new Map() }
+  if (s.unklar) return { unklar: `Basis und PR ändern beide ${union.slice(0, 3).join(', ')} (merge=union): ${s.unklar}`, fehler: [] }
+  return { unklar: null, fehler: ankerRot(pr.pfade, (p) => (s.texte.has(p) ? s.texte.get(p) : stand.lies(p)), stand.listen) }
 }
 
 /**

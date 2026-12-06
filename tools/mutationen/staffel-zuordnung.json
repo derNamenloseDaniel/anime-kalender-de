@@ -22,7 +22,7 @@
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 48
+        "zeile": 116
       }
     ],
     "tests": [
@@ -150,7 +150,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "(je.get(id) ?? je.set(id, new Map()).get(id)!).set(t.id, t)",
         "ersetze": "void 0",
-        "zeile": 48
+        "zeile": 56
       }
     ],
     "tests": [
@@ -166,7 +166,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "(je.get(id) ?? je.set(id, new Map()).get(id)!).set(t.id, t)",
         "ersetze": "(je.get(id) ?? je.set(id, new Map()).get(id)!).set(t, t.id)",
-        "zeile": 48
+        "zeile": 56
       }
     ],
     "tests": [
@@ -182,7 +182,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "je.set(id, new Map())",
         "ersetze": "je.set(new Map(), id)",
-        "zeile": 48
+        "zeile": 56
       }
     ],
     "tests": [
@@ -198,7 +198,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "ts.length < 2 || new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1 || ts.some((t) => !t.episodes)",
         "ersetze": "ts.length < 2 || new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1 && ts.some((t) => !t.episodes)",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -214,7 +214,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "ts.length < 2 || new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1",
         "ersetze": "ts.length < 2 && new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -230,7 +230,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "ts.length < 2",
         "ersetze": "ts.length <= 2",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -246,7 +246,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "ts.length < 2",
         "ersetze": "ts.length >= 2",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -278,7 +278,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1",
         "ersetze": "new Set(ts.map((t) => t.franchiseId ?? t.id)).size >= 1",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -294,7 +294,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "new Set(ts.map((t) => t.franchiseId ?? t.id)).size > 1",
         "ersetze": "new Set(ts.map((t) => t.franchiseId ?? t.id)).size <= 1",
-        "zeile": 54
+        "zeile": 62
       }
     ],
     "tests": [
@@ -342,7 +342,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "!folgen.length ? 'ohne-bereich' : befundVon(zaehlweisen(ts), folgen)",
         "ersetze": "!folgen.length ? befundVon(zaehlweisen(ts), folgen) : 'ohne-bereich'",
-        "zeile": 56
+        "zeile": 64
       }
     ],
     "tests": [
@@ -634,7 +634,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "(netflixStart(t.id) ?? '') >= gemeldet",
         "ersetze": "(netflixStart(t.id) ?? '') > gemeldet",
-        "zeile": 58
+        "zeile": 66
       }
     ],
     "tests": [
@@ -650,7 +650,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "(netflixStart(t.id) ?? '') >= gemeldet",
         "ersetze": "(netflixStart(t.id) ?? '') < gemeldet",
-        "zeile": 58
+        "zeile": 66
       }
     ],
     "tests": [
@@ -666,7 +666,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "aus.set(t.id, veraltet ? 'liste-veraltet' : befund)",
         "ersetze": "void 0",
-        "zeile": 59
+        "zeile": 67
       }
     ],
     "tests": [
@@ -682,7 +682,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "aus.set(t.id, veraltet ? 'liste-veraltet' : befund)",
         "ersetze": "aus.set(veraltet ? 'liste-veraltet' : befund, t.id)",
-        "zeile": 59
+        "zeile": 67
       }
     ],
     "tests": [
@@ -698,7 +698,7 @@
         "datei": "pipeline/lib/maengel-staffel.ts",
         "suche": "veraltet ? 'liste-veraltet' : befund",
         "ersetze": "veraltet ? befund : 'liste-veraltet'",
-        "zeile": 59
+        "zeile": 67
       }
     ],
     "tests": [

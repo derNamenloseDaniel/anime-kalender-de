@@ -43,6 +43,8 @@ const MODULE = [
   ['routine-budget-sperre.js', 'grund'],
   // Nachbesserungs-Sperre (23.11.2026, Lehre 233): RemoteTrigger run/update einer Nachbesserung nicht, wenn der PR nach dem Prüfer-Urteil schon nachgebessert wurde.
   ['nachbesserungs-sperre.js', 'grund'],
+  // Abnahme-Auflagen-Tor (06.12.2026, PR 6162): gh pr comment „## Nachtrag (Abnahme Dirigent“ nennt jede Auflage des ersten Prüferurteils „ändern“ als A<n>.
+  ['abnahme-auflagen-sperre.js', 'grund'],
   // Urteilsformat-Tor (02.12.2026, PR 5708/5709): Prüferauftrag gibt kein eigenes Urteilsformat für den PR-Kommentar vor.
   ['urteilsformat-tor.js', 'grund'],
   // Befehls-Register (13.10.2026): protokolliert nur, ändert den Befehl nicht (seit 10.11.2026 ohne updatedInput) und entscheidet nie.

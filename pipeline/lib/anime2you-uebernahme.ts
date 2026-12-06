@@ -45,8 +45,6 @@ export interface UebernahmeEingabe {
   heute: string
   /** aniSearch-Synonyme je Titel (`synonymeJeTitel`). */
   synonyme?: Map<number, string[]>
-  /** `<titleId>|<tag>` der Ausgaben im Disc-Index: dort steht der Termin schon. */
-  discTage?: Set<string>
   hoechstens?: number
 }
 
@@ -224,7 +222,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
     const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
     const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
-    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform === 'disc' && e.discTage?.has(`${t.id}|${tag}`)) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
+    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
       continue
     }

@@ -172,8 +172,11 @@ const feed = lauf([basis], { vorhanden: [handTermin({ automatisch: true, tag: '2
 pruefe('schon ein automatischer Termin (Feed): keiner doppelt', feed.releases.length === 0 && feed.gezaehlt.schonBelegt === 1)
 const andererSender = lauf([basis], { vorhanden: [handTermin({ sender: 'ZDFneo' })] })
 pruefe('Termin desselben Titels bei anderem Sender zählt nicht', andererSender.releases.length === 1)
-const discDa = lauf([discVon('Prinzessin Mononoke')], { discTage: new Set(['164|2026-12-11']) })
-pruefe('Ausgabe schon im Disc-Index: nicht doppelt', discDa.releases.length === 0 && discDa.gezaehlt.schonBelegt === 1, discDa.gezaehlt)
+const discTermin = (tag: string): Release => handTermin({ slug: 'auto-164-disc', platform: 'disc', sender: undefined, releaseType: 'disc', automatisch: true, tag })
+const discDa = lauf([discVon('Prinzessin Mononoke')], { vorhanden: [discTermin('2026-12-11')] })
+pruefe('Disc-Termin desselben Tags schon im Kalender: nicht doppelt', discDa.releases.length === 0 && discDa.gezaehlt.schonBelegt === 1, discDa.gezaehlt)
+const discAnders = lauf([discVon('Prinzessin Mononoke')], { vorhanden: [discTermin('2026-12-04')] })
+pruefe('Disc-Termin desselben Titels an anderem Tag: die Lesung bleibt Termin', discAnders.releases.length === 1 && discAnders.gezaehlt.schonBelegt === undefined, discAnders.gezaehlt)
 
 console.log('\nÜbernahme: Doppelte, Riegel, Zählung')
 const wiederholung = lauf([basis, { ...basis, datum: '2026-12-25', uhrzeit: '03:05', zitat: `${basis.zitat} Wiederholung: 25. Dezember 2026 um 03:05 Uhr` }])

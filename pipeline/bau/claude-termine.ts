@@ -30,7 +30,6 @@ export function termineAusClaude(
   log(leserZeile(leser, scharf))
   const bau = scharf ? leserFuerBau(aussagen, bestand.vorschlaege) : undefined
   if (bau) log(`Leser scharf: ${Object.entries(bau.gezaehlt).map(([k, n]) => `${k} ${n}`).join(', ') || 'nichts'}`)
-  const discTage = new Set(Object.entries(lies<Record<string, { datum: string }[]>>('data/disc-ausgaben.json', {})).flatMap(([id, l]) => l.map((a) => `${id}|${a.datum}`)))
   const erg = uebernahmeAus({
     vorschlaege: bau ? [...bestand.vorschlaege.filter((v) => !bau.gesperrt.has(v)), ...bau.neu] : bestand.vorschlaege,
     titel: [...titles.values()],
@@ -38,7 +37,6 @@ export function termineAusClaude(
     vorhanden,
     heute,
     synonyme: synonymeJeTitel([...titles.keys()], lies),
-    discTage,
   })
   log(uebernahmeZeile(erg.gezaehlt))
   if (erg.releases.length) log(`Aus Claude-Vorschlägen übernommen: ${erg.releases.map((r) => `${r.name} (${r.sender ?? r.platform}, ${r.schedule.firstEpisodeDate})`).join(', ')}`)

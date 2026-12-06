@@ -43,9 +43,9 @@ function attrappe(porcelainEintraege, ordner) {
   const { git: g2, io: io2, geloescht: weg2 } = attrappe([eintrag('/t/fremd/baum-fremd', false)], [])
   assert.deepEqual(raeumeVerwaisteBaeume(g2, A, JETZT, io2), [], 'baum-* in fremder Ablage wird nie angefasst')
   assert.deepEqual(weg2, [])
-  const { git: g3, io: io3, geloescht: weg3 } = attrappe([eintrag(`${A}/baum-tot`, true)], [alter('baum-tot', 1)])
+  const { git: g3, io: io3, geloescht: weg3 } = attrappe([eintrag(`${A}/baum-tot`, true), eintrag(`${A}/baum-ungesperrt`, false)], [alter('baum-tot', 1)])
   io3.existiert = () => false
-  assert.deepEqual(raeumeVerwaisteBaeume(g3, A, JETZT, { ...io3, ordner: () => [] }), [`${A}/baum-tot`], 'gesperrt und Ordner fehlt: wie bisher')
+  assert.deepEqual(raeumeVerwaisteBaeume(g3, A, JETZT, { ...io3, ordner: () => [] }), [`${A}/baum-tot`], 'gesperrt und Ordner fehlt: wie bisher; ungesperrter fehlender Eintrag bleibt dem prune')
   assert.deepEqual(weg3, [], 'fehlender Ordner wird nur entsperrt, nichts gelöscht')
 }
 

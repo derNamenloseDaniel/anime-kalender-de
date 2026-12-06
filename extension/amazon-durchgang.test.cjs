@@ -199,7 +199,7 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   pruefe('der Plan hält die übrigen fünf', w.lauf().plan.length === 5, w.lauf().plan)
 
   w.ergebnis(w.offen()[1], { ok: false, grund: 'Knopf blieb bei: Staffel wechselt — einen Moment' })
-  pruefe('ein Fehlschlag wird mit Staffelnummer übersprungen', w.lauf().uebersprungen.join() === 'Naruto · Staffel 2 – Knopf blieb bei: Staffel wechselt — einen Moment', w.lauf().uebersprungen)
+  pruefe('ein Fehlschlag wird mit Staffelnummer übersprungen', w.lauf().uebersprungen.join() === 'Naruto · Staffel 2 – Knopf blieb bei: Staffel wechselt — einen Moment → https://www.amazon.de/gp/video/detail/B07VP6VPVR', w.lauf().uebersprungen)
   pruefe('… und sofort rückt die nächste Staffel nach', w.offen().length === 3 && w.offen().map(kennung).includes(NARUTO[3]))
 
   /* Ein Frame, der nie antwortet: nach 90 s entfernt. */
@@ -313,7 +313,7 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   pruefe('der Durchgangs-Hörer steht vor dem Warten auf die Kennung', zeileHoerer > 0 && zeileHoerer < zeileWarten, `${zeileHoerer} vor ${zeileWarten}`)
   /* Auf der Seite vor dem Warten; im Frame erst hinten, nach der Initialisierung — den Lauf prüft amazon-durchgang-takt.test.cjs. */
   pruefe('der Takt startet auf der Seite vor dem Warten, im Frame erst am Ende des Skripts', zeileTakt > 0 && zeileTakt < zeileWarten && /\n {2}if \(IM_FRAME\) setTimeout\(primeTakt, 500\)\n\}\)\(\)/.test(quelle), `${zeileTakt} vor ${zeileWarten}`)
-  pruefe('der Hauptlistener übergeht die Frame-Antwort', /if \(e\?\.data\?\.marke === 'ak-prime-frame'\) return/.test(quelle))
+  pruefe('der Hauptlistener übergeht Antwort und Lebenszeichen des Frames', /if \(\/\^ak-prime-frame\/\.test\(String\(e\?\.data\?\.marke \?\? ''\)\)\) return/.test(quelle))
   pruefe('der Bericht nennt „noch nicht angelegt“ statt eines Fehlers, solange die Seite wartet', /before initialization\/\.test\(e\?\.message\)/.test(quelle))
 }
 
@@ -466,7 +466,48 @@ for (const [text, teil, ort] of [
   w.zeige('Staffel wechselt — einen Moment', 59_500)
   pruefe('Frame: vor der Frist noch keine Antwort', !w.gepostet.length, w.gepostet)
   w.zeige('gemeldet ✓', 1500)
-  pruefe('Frame: Marke „gemeldet ✓" erst an der Frist → ok, nicht „Knopf blieb bei"', w.gepostet[0]?.ok === true && /schon gemeldet/.test(w.gepostet[0].grund), w.gepostet[0])
+  pruefe('Frame: Marke „gemeldet ✓" erst an der Frist → eigener Ausgang: kein Fehler, aber nichts gesendet, Grund nennt den Briefkasten', w.gepostet[0]?.ok === true && w.gepostet[0].gesendet === false && /kein neuer Versand — wartet auf Briefkasten/.test(w.gepostet[0].grund), w.gepostet[0])
+  pruefe('Frist mit „gemeldet“: Ausgang „ohne-versand“, nicht „frist“', w.kontext.akPrimeFristErgebnis('gemeldet ✓').ausgang === 'ohne-versand' && w.kontext.akPrimeFristErgebnis('Staffel wechselt').ausgang === 'frist')
+}
+
+/* B0B6S589JZ (06.12.2026): Frist mit „gemeldet“ ohne eigenen Versand zählt keine Seite und kommt, führt der Worker die Seite weiter offen, mit Grund in die Handliste. */
+{
+  const w = welt()
+  const k = w.kontext
+  vm.runInContext('primeLaufStarten()', k)
+  k.standZiele = new Set(['https://www.amazon.de/gp/video/detail/B07VP6VPVR'])
+  const [ok, grund] = k.akPrimeFrist('gemeldet ✓', null)
+  w.ergebnis(w.offen()[0], { ok, grund, gesendet: false })
+  pruefe('Frist „gemeldet“ ohne Versand: keine Seite gezählt', w.lauf().seiten === 0, w.lauf().seiten)
+  pruefe('… und die Handliste nennt Titel, Grund „kein neuer Versand“ und Link', /^Naruto – nichts gesendet \(Knopf zeigt gemeldet, kein neuer Versand — wartet auf Briefkasten.*→ https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR$/.test(w.lauf().uebersprungen[0] ?? ''), w.lauf().uebersprungen)
+}
+
+/* Frame stumm (06.12.2026): nach 90 s nennt die Handliste Frame-Adresse (und Lebenszeichen) statt nur „Frame antwortet nicht“, mit Titel und Link; der Titel bleibt, auch wenn er aus der Prüfliste fällt. */
+{
+  const w = welt()
+  const k = w.kontext
+  vm.runInContext('primeLaufStarten()', k)
+  const el = w.offen()[0]
+  el.contentWindow.location = { href: 'https://www.amazon.de/gp/video/detail/B07VP6VPVR?ref_=atv_dl_rdr' }
+  delete k.liste.B07VP6VPVR
+  w.takt(91_000)
+  const eintrag = w.lauf()?.uebersprungen?.[0] ?? ''
+  pruefe('Frame stumm: der Eintrag nennt den Titel statt „?“', /^Naruto – /.test(eintrag) && !/^\?/.test(eintrag), eintrag)
+  pruefe('Frame stumm: Grund mit Frame-Adresse, nicht nur „Frame antwortet nicht“', /Frame antwortet nicht .*Frame-Adresse https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR\?ref_=atv_dl_rdr/.test(eintrag), eintrag)
+  pruefe('Frame stumm: der Link der Seite steht dahinter', /→ https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR$/.test(eintrag), eintrag)
+  pruefe('Abschlussliste: kein „?“ als Titel', !/^• \?/m.test(k.akPrimeEndeText({ grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
+}
+
+/* Lebenszeichen des Frames: der Grund nach 90 s nennt dessen Adresse und Seitentitel. */
+{
+  const w = welt()
+  const k = w.kontext
+  vm.runInContext('primeLaufStarten()', k)
+  const el = w.offen()[0]
+  vm.runInContext('primeHoerer', k)({ data: { marke: 'ak-prime-frame-leben', href: 'https://www.amazon.de/ap/weiter', titel: 'Amazon-Weiterleitung' }, origin: 'https://www.amazon.de', source: el.contentWindow })
+  pruefe('Lebenszeichen: der Frame lebt weiter im Lauf (nicht abgeschlossen)', w.offen().length === 1 && w.lauf().seiten === 0)
+  w.takt(91_000)
+  pruefe('Frame mit Lebenszeichen, ohne Ergebnis: Grund nennt Adresse und Seitentitel des Lebenszeichens', /Skript lebte.*https:\/\/www\.amazon\.de\/ap\/weiter.*Amazon-Weiterleitung/.test(w.lauf()?.uebersprungen?.[0] ?? ''), w.lauf()?.uebersprungen)
 }
 
 /* Frist genau am Rand: nach 60 000 ms noch nicht, erst der nächste Takt (60 500 ms) beendet. */
@@ -507,7 +548,7 @@ for (const [text, teil, ort] of [
   const w = welt()
   vm.runInContext('primeLaufStarten()', w.kontext)
   w.ergebnis(w.offen()[0], { ok: false, grund: 'Knopf blieb bei: 75 Folgen gelesen (von 100 fehlen Folge 73–97)', abschnitte: ['73–97: 0/25, HTTP 200'], staffeln: [] })
-  pruefe('Steuerung: der Eintrag nennt den Grund', /^Naruto – Knopf blieb bei: 75 Folgen gelesen \(von 100 fehlen Folge 73–97\)$/.test(w.lauf().uebersprungen[0]), w.lauf().uebersprungen)
+  pruefe('Steuerung: der Eintrag nennt den Grund', /^Naruto – Knopf blieb bei: 75 Folgen gelesen \(von 100 fehlen Folge 73–97\) → https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR$/.test(w.lauf().uebersprungen[0]), w.lauf().uebersprungen)
   pruefe('Steuerung: die Spur trägt die Abschnitte', w.lauf().spur.some((s) => s.was === 'seite' && s.abschnitte?.[0] === '73–97: 0/25, HTTP 200'), w.lauf().spur)
   pruefe('Endanzeige: Titel und Grund stehen in der Liste, als „selbst prüfen“ benannt', /\n• Naruto – Knopf blieb bei: 75 Folgen/.test(w.kontext.akPrimeEndeText({ grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
 }

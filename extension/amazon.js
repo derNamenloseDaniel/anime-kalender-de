@@ -5044,6 +5044,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * einen Titel zu öffnen, braucht keinen Melder, und ein Takt, der ewig läuft,
    * gehört nicht auf eine Seite, die stundenlang offen sein kann.
    */
+  /* Frame ohne Kennung: Lebenszeichen sofort, nach 20 s der Grund (der Takt startet erst am Dateiende; prime-titelseite.js). */
+  if (IM_FRAME && !id) globalThis.akPrimeFrameFrueh(asin)
   if (!id) {
     id = await new Promise((fertig) => {
       const bis = Date.now() + 5 * 60 * 1000
@@ -5517,7 +5519,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   window.addEventListener('message', (e) => {
     /* Die Antwort eines Durchgangs-Frames beantwortet `primeHoerer()`, schon vor dem Warten auf eine Kennung. */
-    if (e?.data?.marke === 'ak-prime-frame') return
+    if (/^ak-prime-frame/.test(String(e?.data?.marke ?? ''))) return
     if (antwortUeberholt(e)) return
     // Ein Ereignis schlägt jede Frist: Was der Mitleser meldet, kann den Stand
     // der Seite geändert haben — dann wird der Quelltext sofort neu gelesen.
@@ -7568,6 +7570,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   function primeTitelBeginnen(lauf, schluessel) {
     lauf.titel = schluessel
+    /* Name und Link jetzt festhalten: Nach der Meldung fällt der Titel aus `liste`, die Endanzeige zeigte „?“ (06.12.2026). */
+    lauf.titelName = liste[schluessel]?.titel ?? null
+    lauf.titelUrl = liste[schluessel]?.url ?? null
     lauf.plan = [akPrimeStartKennung(liste[schluessel].url, kennungAus)].filter(Boolean)
     lauf.planBekannt = false
     lauf.staffelNr = {}
@@ -7576,14 +7581,18 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   /* Deklaration statt const: Hörer und Takt laufen auf der Startseite schon, während das Skript oben auf eine Kennung wartet (`id = await`). */
   function primeLaufName(lauf) {
-    return (liste[lauf.titel] ?? auswahlKopf(lauf.suche))?.titel ?? '?'
+    return lauf.titelName ?? (liste[lauf.titel] ?? auswahlKopf(lauf.suche))?.titel ?? lauf.titel ?? 'ohne Titel'
   }
+
+  /* Link der Seite für die Handliste; Deklaration, nicht const (früher Hörer, TDZ). */
+  function primeLaufUrl(lauf) { return lauf.titelUrl ?? liste[lauf.titel]?.url ?? lauf.suche ?? null }
 
   /** Titel sind durch: die gewählten Karten der Suchaufträge, eine nach der anderen. Suchseiten öffnet der Lauf nie. */
   function primeSucheBeginnen(lauf) {
     const schritt = globalThis.akPrimeSucheWeiter(lauf, () => globalThis.akPrimeAuswahlEinheiten(auswahlZeilen()))
     if (!schritt) return false
     lauf.titel = schritt.schluessel
+    lauf.titelName = lauf.titelUrl = null
     lauf.plan = [schritt.eintrag]
     lauf.planBekannt = false
     lauf.staffelNr = {}
@@ -7596,7 +7605,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (lauf.suche) suchauftragMerken(globalThis.akPrimeZielAuftrag(lauf, kennung, auswahlKopf))
     const el = globalThis.akPrimeFrameBauen(PRIME_FRAME_NAME, globalThis.akPrimeEintragAdresse(kennung, gtiSprungMerken))
     document.body.appendChild(el)
-    primeFrames.set(el, { kennung, start: Date.now() })
+    primeFrames.set(el, { kennung, start: Date.now(), leben: null })
     lauf.laufend.push(kennung)
     primeSpur(lauf, 'frame', { kennung })
   }
@@ -7633,7 +7642,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
     if (!daten.ok && !globalThis.AK_TAGESLIMIT?.zurueckstellen(lauf.plan, f.kennung)) {
       const nr = lauf.staffelNr[f.kennung]
-      globalThis.akPrimeUebersprungenDazu(lauf, f.kennung, globalThis.akPrimeUebersprungen(primeLaufName(lauf), nr, daten.grund))
+      globalThis.akPrimeUebersprungenDazu(lauf, f.kennung, globalThis.akPrimeUebersprungen(primeLaufName(lauf), nr, daten.grund, primeLaufUrl(lauf)))
     }
     primeLaufSchreiben(lauf)
     primeKoordinieren()
@@ -7641,9 +7650,13 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   function primeHoerer(e) {
-    if (e?.data?.marke !== 'ak-prime-frame' || e.origin !== location.origin || IM_FRAME) return
+    const marke = e?.data?.marke
+    if ((marke !== 'ak-prime-frame' && marke !== 'ak-prime-frame-leben') || e.origin !== location.origin || IM_FRAME) return
     const el = [...primeFrames.keys()].find((x) => x.contentWindow === e.source)
-    if (el) primeFrameErgebnis(el, globalThis.AK_TAGESLIMIT?.ausFrame(e.data) ?? e.data)
+    if (!el) return
+    /* Lebenszeichen: Adresse und Titel dienen dem Grund, falls der Frame nie fertig wird. */
+    if (marke === 'ak-prime-frame-leben') primeFrames.get(el).leben = { href: String(e.data.href ?? ''), titel: String(e.data.titel ?? '') }
+    else primeFrameErgebnis(el, globalThis.AK_TAGESLIMIT?.ausFrame(e.data) ?? e.data)
   }
 
   function primeKoordinieren() {
@@ -7655,7 +7668,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
     const jetzt = Date.now()
     const haengend = [...primeFrames].filter(([, f]) => jetzt - f.start > PRIME_FRAME_HOECHSTENS_MS)
-    for (const [el] of haengend) primeFrameErgebnis(el, { ok: false, grund: 'Frame antwortet nicht' })
+    for (const [el, f] of haengend) primeFrameErgebnis(el, { ok: false, grund: globalThis.akPrimeFrameStumm(f.leben, globalThis.akPrimeFrameFensterAdresse(el)) })
     if (haengend.length) return
     /* Nach einem Neuladen der sichtbaren Seite sind ihre Frames weg — deren Staffeln kommen zurück in den Plan. */
     const offen = new Set([...primeFrames.values()].map((f) => f.kennung))

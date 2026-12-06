@@ -117,7 +117,7 @@ globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbs
     }
   }
   const grund = globalThis.akPrimeNichtGesendet(lauf, kennung, daten, url, standZiele)
-  if (grund) globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund))
+  if (grund) globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund, url))
 }
 
 /* Startkennung eines Titels: die gti aus JustWatchs Adresse, sonst die Kennung der Titelseite. */
@@ -138,12 +138,15 @@ globalThis.akPrimeFrameAdresse = (kennung, gtiMerken) => {
 
 /*
   Der Frame hat die Frist erreicht. Zeigt der Knopf da „gemeldet“, kam die Marke erst in der letzten Sekunde
-  (langsame Seite): die Staffel ist gemeldet, nicht gescheitert (Fushigi Yûgi Staffel 1, 31.10.2026).
+  (langsame Seite, Fushigi Yûgi Staffel 1, 31.10.2026) oder die Seite war schon gemeldet. In beiden Fällen
+  hat dieser Frame **nichts gesendet**: eigener Ausgang `ohne-versand`, kein stilles „erledigt“
+  (B0B6S589JZ, 06.12.2026; wie `akPrimeNichtGesendet`, Railgun S 04.12.2026). `ok` bleibt wahr (kein Fehler
+  der Seite), `gesendet` falsch; Seitenzählung und Handliste folgen dem.
 */
 globalThis.akPrimeFristErgebnis = (text) =>
   /(?<!nicht )gemeldet/.test(String(text ?? ''))
-    ? { ok: true, grund: `schon gemeldet (${text})` }
-    : { ok: false, grund: `Knopf blieb bei: ${text || '(leer)'}` }
+    ? { ok: true, gesendet: false, ausgang: 'ohne-versand', grund: `Knopf zeigt gemeldet, kein neuer Versand — wartet auf Briefkasten (${text})` }
+    : { ok: false, gesendet: false, ausgang: 'frist', grund: `Knopf blieb bei: ${text || '(leer)'}` }
 
 /* „73–97, 99“: die Folgennummern von 1 bis `gesamt`, die nicht gelesen wurden. */
 globalThis.akPrimeFehlende = (gesamt, nummern) => {
@@ -168,8 +171,60 @@ globalThis.akPrimeGrundMitLuecke = (grund, gesamt, nummern) => {
 }
 
 /* Eintrag der Endanzeige für eine gescheiterte Seite: Titel, Staffel (oder nichts bei einer einzelnen Seite), Grund. */
-globalThis.akPrimeUebersprungen = (titel, staffelNr, grund) =>
-  `${titel}${staffelNr ? ` · Staffel ${staffelNr}` : ''} – ${grund || 'ohne Angabe'}`
+globalThis.akPrimeUebersprungen = (titel, staffelNr, grund, url) =>
+  `${titel || 'ohne Titel'}${staffelNr ? ` · Staffel ${staffelNr}` : ''} – ${grund || 'ohne Angabe'}${url ? ` → ${url}` : ''}`
+
+/*
+  Ein Frame ohne Titelkennung im Quelltext (Weiterleitung, Regionsseite, leere Seite): der lesbare Grund mit Endadresse,
+  Seitentitel und, falls die Seite eine Verfügbarkeitsmeldung zeigt, deren Wortlaut. `stand`: { href, titel, text }.
+  Vorher stand nur „Frame antwortet nicht“ (B0D3WCX3WH, B0DNGF3X4C, B0DFKJ2B99, 06.12.2026).
+*/
+globalThis.akPrimeFrameOhneKennung = (stand) => {
+  const teile = ['keine Titelkennung im Quelltext', `Endadresse ${stand?.href || '(unbekannt)'}`, `Seitentitel „${String(stand?.titel ?? '').trim() || '(leer)'}“`]
+  const region = /[^.\n]{0,60}(?:nicht verfügbar|in deiner Region|in Ihrer Region|in deinem Land|not available in)[^.\n]{0,80}/i.exec(String(stand?.text ?? ''))
+  if (region) teile.push(`Seite sagt: „${region[0].trim()}“`)
+  return teile.join(' · ')
+}
+
+/* Adresse des Frames aus dem Elternteil (gleiche Herkunft); leer, wenn sie nicht lesbar ist. */
+globalThis.akPrimeFrameFensterAdresse = (el) => {
+  try {
+    return String(el.contentWindow?.location?.href ?? '')
+  } catch {
+    return ''
+  }
+}
+
+/*
+  Im Frame ohne Titelkennung beim Start: sofort ein Lebenszeichen an den Elternteil, nach `dauerMs` ohne Kennung das Ergebnis mit
+  lesbarem Grund. Der Takt (`frameSchritt()`) startet erst am Dateiende von amazon.js und käme nie dazu. `asin`: liefert die Kennung
+  der Seite oder nichts. Der sichtbare Text wird einmal gelesen (`innerText`: `textContent` enthielte Skript- und Textbausteine).
+*/
+globalThis.akPrimeFrameFrueh = (asin, dauerMs = 20_000) => {
+  const start = Date.now()
+  const senden = (daten) => {
+    try {
+      window.parent.postMessage(daten, location.origin)
+    } catch {
+      /* Ohne Elternteil nichts zu melden. */
+    }
+  }
+  senden({ marke: 'ak-prime-frame-leben', href: String(location.href ?? ''), titel: String(document.title ?? '') })
+  const pruefen = () => {
+    if (asin()) return
+    if (Date.now() - start < dauerMs) return void setTimeout(pruefen, 1000)
+    const text = String(document.body?.innerText ?? '').slice(0, 20_000)
+    const grund = globalThis.akPrimeFrameOhneKennung({ href: String(location.href ?? ''), titel: String(document.title ?? ''), text })
+    senden({ marke: 'ak-prime-frame', ok: false, grund, gesendet: false, hier: '', staffeln: [], abschnitte: null, limit: null })
+  }
+  setTimeout(pruefen, 1000)
+}
+
+/* Der Elternteil hörte vom Frame nichts Abschließendes: mit Lebenszeichen (`leben`) oder ohne, dann mit der Adresse aus dem Frame-Fenster. */
+globalThis.akPrimeFrameStumm = (leben, adresse) =>
+  leben
+    ? `Frame antwortet nicht (Skript lebte, kein Ergebnis in 90 s) · Adresse ${leben.href || adresse || '(unbekannt)'} · Seitentitel „${String(leben.titel ?? '').trim() || '(leer)'}“`
+    : `Frame antwortet nicht (nichts empfangen: das Skript im Frame meldete sich nie) · ${adresse ? `Frame-Adresse ${adresse}` : 'Frame-Adresse nicht lesbar'}`
 
 /* Frist-Ergebnis als [ok, grund] für `frameFertig`; Gelesenes aus dem Stand (`gesehen`) benennt, was fehlt. */
 globalThis.akPrimeFrist = (text, gesehen) => {

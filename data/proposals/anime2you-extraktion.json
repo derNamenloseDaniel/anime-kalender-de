@@ -2963,6 +2963,10 @@
       "am": "2026-12-05",
       "vorschlaege": 0
     },
+    "1081124": {
+      "am": "2026-12-06",
+      "vorschlaege": 1
+    },
     "1081167": {
       "am": "2026-12-06",
       "vorschlaege": 0
@@ -22784,6 +22788,27 @@
       "artikelId": "1081286",
       "artikel": "»Demon Slayer: Infinity Castle« erscheint in Deutschland auf Blu-ray",
       "quelle": "https://www.anime2you.de/news/1081286/demon-slayer-infinity-castle-blu-ray-release-deutschland/",
+      "veroeffentlicht": "2026-12-06",
+      "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "One Piece",
+      "zitat": "Die Veröffentlichung soll im Laufe des Jahres 2027 exklusiv auf Netflix erfolgen. Ein konkreter Termin steht bislang noch aus.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081124",
+      "artikel": "Dritte Staffel der Netflix-Serie »One Piece« rührt Eiichiro Oda zu Tränen",
+      "quelle": "https://www.anime2you.de/news/1081124/one-piece-staffel-3-ruehrt-eiichiro-oda-zu-traenen/",
       "veroeffentlicht": "2026-12-06",
       "gelesenAm": "2026-12-06"
     }

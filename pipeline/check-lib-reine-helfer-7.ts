@@ -228,17 +228,17 @@ const speicher = (name: string, geholtAm: string) => {
 
 /** holeAnilistMerkmale, Teil 1: Auswertung der Antwort und Speicher ohne Anfrage. */
 async function pruefeAnilistAntwort(): Promise<void> {
-  attrappe([{ json: { data: { Page: { media: [medium(11, 24, 2026, 3, 7), medium(12, null, 2026, null, null), medium(14, 0, 2026, 12, 25), medium(15, null, 2026, 5, null), medium(16, null, 2026, null, 9)] } } } }])
+  attrappe([{ json: { data: { Page: { media: [medium(11, 24, 2026, 3, 7), medium(12, null, 2026, null, null), medium(14, 0, 2026, 12, 25), medium(15, null, 2026, 5, null), medium(16, null, 2026, null, 9), medium(17, null, null, 5, 9)] } } } }])
   const erst = zw('erst')
-  const m1 = await holeAnilistMerkmale([11, 12, 13, 14, 15, 16], erst)
+  const m1 = await holeAnilistMerkmale([11, 12, 13, 14, 15, 16, 17], erst)
   gleich('AniList: Länge und Endtag mit zweistelligem Monat und Tag', m1.get(11), { dauer: 24, ende: '2026-03-07' })
-  gleich('AniList: nur ein Teil des Endtags ergibt keinen Endtag, Länge null keine Dauer', [m1.get(12), m1.get(15), m1.get(16)], [{}, {}, {}])
+  gleich('AniList: nur ein Teil des Endtags ergibt keinen Endtag, Länge null keine Dauer', [m1.get(12), m1.get(15), m1.get(16), m1.get(17)], [{}, {}, {}, {}])
   gleich('AniList: Länge 0 gilt als unbekannt, Endtag bleibt', m1.get(14), { ende: '2026-12-25' })
-  gleich('AniList: nicht gelieferter Titel fehlt in der Antwort', [...m1.keys()], [11, 12, 14, 15, 16])
-  gleich('AniList: eine POST-Anfrage mit allen Kennungen', [anfragen.length, anfragen[0]!.methode, ids(anfragen[0]!)], [1, 'POST', [11, 12, 13, 14, 15, 16]])
+  gleich('AniList: nicht gelieferter Titel fehlt in der Antwort', [...m1.keys()], [11, 12, 14, 15, 16, 17])
+  gleich('AniList: eine POST-Anfrage mit allen Kennungen', [anfragen.length, anfragen[0]!.methode, ids(anfragen[0]!)], [1, 'POST', [11, 12, 13, 14, 15, 16, 17]])
   gleich('AniList: eine Sekunde Pause nach dem Block', schlaf, [1000])
   gleich('AniList: Zwischenspeicher mit Datum der festen Uhr', lies(erst).geholtAm, '2026-12-05T12:00:00.000Z')
-  gleich('AniList: Zwischenspeicher hält nur gelieferte Titel', Object.keys(lies(erst).werte).sort(), ['11', '12', '14', '15', '16'])
+  gleich('AniList: Zwischenspeicher hält nur gelieferte Titel', Object.keys(lies(erst).werte).sort(), ['11', '12', '14', '15', '16', '17'])
 
   attrappe([{ json: {} }])
   const m1b = await holeAnilistMerkmale([11, 12, 14], erst)

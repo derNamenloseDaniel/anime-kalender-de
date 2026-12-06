@@ -22,9 +22,10 @@ interface GruppeProps {
   kopf: boolean
   offen: boolean
   today: string
+  titel: { id: number; name: string }
 }
 
-function Gruppe({ art, liste, kopf, offen: start, today }: GruppeProps) {
+function Gruppe({ art, liste, kopf, offen: start, today, titel: reihe }: GruppeProps) {
   const { t } = useLang()
   const [offen, setOffen] = useState(start)
   const [alle, setAlle] = useState(false)
@@ -55,7 +56,7 @@ function Gruppe({ art, liste, kopf, offen: start, today }: GruppeProps) {
         </button>
       )}
       {kopf && !klappbar && <div className="px-1 pt-1">{titel}</div>}
-      {zeigt && <DiscPillen liste={sichtbar} today={today} />}
+      {zeigt && <DiscPillen liste={sichtbar} today={today} titel={reihe} />}
       {zeigt && sichtbar.length < liste.length && (
         <button type="button" onClick={() => setAlle(true)} className="inline-flex min-h-11 items-center gap-1 self-start rounded-full px-3 text-t4 font-semibold text-ak-akzent-text hover:bg-ak-flaeche-2">
           {t('disc.alleZeigen', { n: liste.length })} <span aria-hidden="true">▾</span>
@@ -85,7 +86,7 @@ export function DiscBereich({ title, today, discAusgaben, discReleases, kaufwege
       {kopf && <div data-disc-kopf className="text-t5 font-bold uppercase tracking-[.08em] text-ak-leise">{kopf}</div>}
       {gruppen.map((g) => (
         /* Die aniSearch-Ausgaben kommen nach den Terminen; mit dem Schlüssel greift der Startzustand auch dann. */
-        <Gruppe key={`${g.art}-${startOffen(alle, g.art)}`} art={g.art} liste={g.liste} kopf={gruppen.length > 1} offen={startOffen(alle, g.art)} today={today} />
+        <Gruppe key={`${g.art}-${startOffen(alle, g.art)}`} art={g.art} liste={g.liste} kopf={gruppen.length > 1} offen={startOffen(alle, g.art)} today={today} titel={{ id: title.id, name: anzeigeName(title) }} />
       ))}
       {kaufwege.length > 0 && <div className="flex flex-wrap items-start gap-x-2 gap-y-4 pt-1">{kaufwege}</div>}
     </div>

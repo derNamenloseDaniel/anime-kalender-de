@@ -132,6 +132,7 @@ export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): strin
   if (ev.zweitanbieter) lines.push(zweitanbieterHinweis(ev.zweitanbieter))
   if (ev.streamingVorher) lines.push(streamingVorherHinweis(ev.streamingVorher))
   if (ev.premiere || ev.tvPremiere) lines.push(premiereHinweis(ev.platform, ev.premiereVorher))
+  if (ev.quelle) lines.push(`Quelle: ${ev.quelle}`)
   if (!ev.time) lines.push('Uhrzeit noch nicht bestätigt.')
   if (ev.time && zeitGeschaetzt(ev)) lines.push(ev.timeEstimated && ev.platform === 'netflix' ? 'Uhrzeit voraussichtlich: Netflix veröffentlicht Anime meist um 17:00 japanischer Zeit.' : 'Uhrzeit voraussichtlich, nicht gemessen.')
   if (ev.estimated)

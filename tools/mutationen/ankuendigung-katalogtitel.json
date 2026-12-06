@@ -43,8 +43,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "&& fruehereStaffelMitDeutsch(t, alle)",
-        "ersetze": ""
+        "suche": "(a.erwartet !== undefined || fruehereStaffelMitDeutsch(t, alle))",
+        "ersetze": "true"
       }
     ],
     "tests": [
@@ -173,7 +173,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "omu: reihe ? 'synchro-offen-reihe' : 'synchro-angekuendigt'",
+        "suche": "omu: reihe ? (a.erwartet ? 'synchro-erwartet' : 'synchro-offen-reihe') : 'synchro-angekuendigt'",
         "ersetze": "omu: 'synchro-angekuendigt'"
       }
     ],
@@ -186,7 +186,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "${reihe ? ':reihe' : ''}",
+        "suche": "${reihe ? (a.erwartet ? ':erwartet' : ':reihe') : ''}",
         "ersetze": ""
       }
     ],

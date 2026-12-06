@@ -95,8 +95,21 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/ankuendigung-erwartet.ts",
-        "suche": "(y.jpStart ?? `${y.jpYear}`).localeCompare(x.jpStart ?? `${x.jpYear}`)",
-        "ersetze": "(x.jpStart ?? `${x.jpYear}`).localeCompare(y.jpStart ?? `${y.jpYear}`)"
+        "suche": "start(y.u).localeCompare(start(x.u))",
+        "ersetze": "start(x.u).localeCompare(start(y.u))"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-erwartet.ts"
+    ]
+  },
+  {
+    "name": "Ableitung: datierter Beleg nicht bevorzugt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/ankuendigung-erwartet.ts",
+        "suche": "Number(y.tag !== undefined) - Number(x.tag !== undefined) || ",
+        "ersetze": ""
       }
     ],
     "tests": [

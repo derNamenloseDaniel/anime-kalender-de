@@ -48,18 +48,19 @@ const belegTag = (dubBeleg: string | undefined): string | undefined => {
 
 /**
  * Die Erwartung für eine Ankündigung `offen`, oder `undefined`: keine frühere Staffel beim selben Anbieter, kein https-Beleg, oder ein
- * Nein-Beleg für diese Staffel bei diesem Anbieter. Bei mehreren Vorstaffeln gilt die späteste (die nächste vor dieser).
+ * Nein-Beleg für diese Staffel bei diesem Anbieter. Bei mehreren Vorstaffeln gilt die mit **datiertem Beleg** (`dubBeleg: hand@…`: ein Mensch hat
+ * nachgesehen, der Grund trägt dann den Tag), unter gleichen die späteste. Geteilte Netflix-Serien erben das Ja der Staffel mit dem Beleg.
  */
 export function leiteErwartetAb(t: Kopf, a: NonNullable<Title['ankuendigung']>, index: ReadonlyMap<number, readonly Title[]>, nein: ReadonlySet<string>): Erwartet | undefined {
   if (a.synchro !== 'offen' || t.franchiseId === undefined || nein.has(neinSchluessel(t.id, a.platform))) return undefined
-  const kandidaten = (index.get(t.franchiseId) ?? []).filter((u) => u.id !== t.id && begannVor(u, t))
-  for (const u of kandidaten.sort((x, y) => (y.jpStart ?? `${y.jpYear}`).localeCompare(x.jpStart ?? `${x.jpYear}`))) {
-    const weg = (u.streams ?? []).find((s) => s.platform === a.platform && s.dub === true && !s.dubAbgeleitet && https(s.url))
-    if (!weg) continue
-    const tag = belegTag(weg.dubBeleg)
-    return { vorstaffel: u.titleEn ?? u.titleRomaji ?? String(u.id), vorstaffelId: u.id, beleg: weg.url, ...(tag ? { belegtAm: tag } : {}) }
-  }
-  return undefined
+  const start = (u: Title): string => u.jpStart ?? `${u.jpYear}`
+  const treffer = (index.get(t.franchiseId) ?? [])
+    .filter((u) => u.id !== t.id && begannVor(u, t))
+    .flatMap((u) => (u.streams ?? []).filter((s) => s.platform === a.platform && s.dub === true && !s.dubAbgeleitet && https(s.url)).map((weg) => ({ u, weg, tag: belegTag(weg.dubBeleg) })))
+    .sort((x, y) => Number(y.tag !== undefined) - Number(x.tag !== undefined) || start(y.u).localeCompare(start(x.u)))[0]
+  if (!treffer) return undefined
+  const { u, weg, tag } = treffer
+  return { vorstaffel: u.titleEn ?? u.titleRomaji ?? String(u.id), vorstaffelId: u.id, beleg: weg.url, ...(tag ? { belegtAm: tag } : {}) }
 }
 
 /** Hängt `erwartet` an die Ankündigung des Titels, wo die Regel greift; sonst bleibt der Titel unverändert. */

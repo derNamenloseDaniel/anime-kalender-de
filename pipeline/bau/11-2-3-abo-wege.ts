@@ -17,6 +17,21 @@ export function amazonKanal(anbieter: string): string | undefined {
 export type JwAbo = { ohneTreffer?: boolean; angebote?: { anbieter: string; art: string; url?: string; audio?: string[] }[] }
 
 /**
+ * Die jüngsten Ja-Handbelege ohne eigene Adresse, je `anilistId|platform`. Ein Weg, den dieser Lauf erst anlegt, kam an der
+ * Beleg-Stufe (`09-2`) vorbei und trüge sonst kein Ja, das ein Handbeleg für den Anbieter längst gibt (Suzume bei Disney+,
+ * 06.12.2026: `check:handbelege` rot, der Bestandsbau committete nichts).
+ */
+export function handJaOhneAdresse(checks: DubCheck[]): Map<string, DubCheck> {
+  const jeSchluessel = new Map<string, DubCheck>()
+  for (const c of checks) {
+    if (c.dub !== true || c.url || c.kanalOhneBeleg || c.nichtImBestand) continue
+    const k = dubKey(c.anilistId, c.platform)
+    if ((c.checkedAt ?? '') >= (jeSchluessel.get(k)?.checkedAt ?? '')) jeSchluessel.set(k, c)
+  }
+  return jeSchluessel
+}
+
+/**
  * **Ein Abo-Angebot mit belegtem deutschem Ton kommt auch dazu, wenn der Titel schon Wege
  * hat**.
  *
@@ -33,24 +48,11 @@ export type JwAbo = { ohneTreffer?: boolean; angebote?: { anbieter: string; art:
  *    (CLAUDE.md: „Eine Zahl am Weg braucht einen Beleg an genau diesem Weg").
  * 3. Nur Anbieter, die wir als Plattform führen, und höchstens **zwei** je Titel.
  *
- * Der Weg trägt **kein** `dub` (11.10.2026): JustWatch ist kein Beleg. Bei Prime setzt `11-6-jw-vertrauen.ts`
- * danach den Umriss „Deutsch laut JustWatch", wo JustWatch an der Seite „de“ nennt (`lib/jw-seite.ts`).
+ * JustWatch allein ist kein Beleg (11.10.2026): Der Weg trägt `dub` nur, wenn ein Ja-Handbeleg ohne Adresse für
+ * Titel und Anbieter vorliegt (`handJaOhneAdresse`, 06.12.2026); dann übernimmt er dessen `dub` und `dubRanges`. Sonst
+ * bleibt `dub` leer, und bei Prime setzt `11-6-jw-vertrauen.ts` danach den Umriss „Deutsch laut JustWatch", wo
+ * JustWatch an der Seite „de“ nennt (`lib/jw-seite.ts`).
  */
-/**
- * Die jüngsten Ja-Handbelege ohne eigene Adresse, je `anilistId|platform`. Ein Weg, den dieser Lauf erst anlegt, kam an der
- * Beleg-Stufe (`09-2`) vorbei und trüge sonst kein Ja, das ein Handbeleg für den Anbieter längst gibt (Suzume bei Disney+,
- * 06.12.2026: `check:handbelege` rot, der Bestandsbau committete nichts).
- */
-export function handJaOhneAdresse(checks: DubCheck[]): Map<string, DubCheck> {
-  const jeSchluessel = new Map<string, DubCheck>()
-  for (const c of checks) {
-    if (c.dub !== true || c.url || c.kanalOhneBeleg || c.nichtImBestand) continue
-    const k = dubKey(c.anilistId, c.platform)
-    if ((c.checkedAt ?? '') >= (jeSchluessel.get(k)?.checkedAt ?? '')) jeSchluessel.set(k, c)
-  }
-  return jeSchluessel
-}
-
 export function ergaenzeAboWege({ titles, jw, handNein, tmdbMehrdeutig, istTot, handJa }: {
   titles: Map<number, Title>
   jw: Record<string, JwAbo>

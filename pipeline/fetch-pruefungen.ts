@@ -35,8 +35,7 @@ import { netflixTitelAdresse } from './lib/netflix-adresse.ts'
 import { bekannteNetflixStaffeln } from './lib/netflix-staffeln-bekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
-import { kanalJaAdressKerne, kanalOhneAussage, offeneKanalNachmessungen } from './lib/kanal-titel.ts'
-import yaml from 'js-yaml'
+import { kanalOhneAussage, ladeKanalJa } from './lib/kanal-nachmessung-laden.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
 import { ratePerName } from './lib/namens-zuordnung.ts'
 import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, widerspruchZumTitel, zaehlzeile } from './lib/unbekannte-seite.ts'
@@ -263,9 +262,7 @@ for (const t of liste) {
 }
 
 const heute = berlinDatum(new Date().toISOString())
-const dubChecks = loadDubChecks()
-const wiedervorlagen = (yaml.load(readFileSync(resolve(ROOT, 'data/erneut-melden.yaml'), 'utf8')) as never[] | null) ?? []
-const kanalJa = kanalJaAdressKerne(dubChecks, offeneKanalNachmessungen(wiedervorlagen, dubChecks))
+const kanalJa = ladeKanalJa(loadDubChecks(), ROOT)
 const zeilen: string[] = []
 /** Kanal-Meldungen ohne Urteil und ohne neue Adresse — sie würden nur verdecken. */
 let ausgelassenKanal = 0

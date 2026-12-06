@@ -33,6 +33,8 @@ import { todayIso } from '../shared/time.ts'
  * **Vierte Quelle: von Hand erbetene Wiedervorlage** (`data/erneut-melden.yaml`, 21.09.2026).
  * Ein Eintrag gilt, bis eine Meldung nach seinem `seit` angekommen ist — dann trägt der neue
  * Beleg die Antwort, und der Titel fällt von selbst heraus. Trägt `raus` ein.
+ * Das gilt auch für eine Meldung, die den vorhandenen Beleg nur wiederholt: `haengeBelegeAn` rückt dessen `checkedAt` vor
+ * (`pipeline/lib/beleg-datum-vorruecken.ts`, 06.12.2026; vorher blieb sie wirkungslos, Kabaneri). Kreislauftest: `wiedervorlage-schliesst.test.mjs`.
  */
 function vonHandErbetene(wurzel, plattform, raus) {
   try {

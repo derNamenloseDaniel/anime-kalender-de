@@ -53,15 +53,18 @@ export function tagAusDateiname(name) {
   return /^tagesbericht-(\d{4}-\d{2}-\d{2})/.exec(name)?.[1] ?? null
 }
 
+/** Tagesberichte im Ordner als [tag, pfad], nach Dateiname sortiert; [] ohne Ordner. */
+function tagesberichte(ordner) {
+  if (!existsSync(ordner)) return []
+  return readdirSync(ordner).sort()
+    .filter((name) => tagAusDateiname(name) && name.endsWith('.md'))
+    .map((name) => [tagAusDateiname(name), resolve(ordner, name)])
+}
+
 /** Bestand (yaml-Objekt) um alle Berichte im Ordner ergänzen; ein Bericht ersetzt den Eintrag seines Tags. */
 export function ergaenze(bestand, ordner) {
   const neu = { ...bestand }
-  if (!existsSync(ordner)) return neu
-  for (const name of readdirSync(ordner).sort()) {
-    const tag = tagAusDateiname(name)
-    if (!tag || !name.endsWith('.md')) continue
-    neu[tag] = kernpunkteAus(readFileSync(resolve(ordner, name), 'utf8'))
-  }
+  for (const [tag, pfad] of tagesberichte(ordner)) neu[tag] = kernpunkteAus(readFileSync(pfad, 'utf8'))
   return Object.fromEntries(Object.entries(neu).sort(([a], [b]) => (a < b ? -1 : 1)))
 }
 

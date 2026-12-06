@@ -20,7 +20,6 @@ mkdirSync(join(kulisse, 'data'), { recursive: true })
 const { verdachtsfaelle } = await import('./verdacht.mjs')
 const { haengeBelegeAn } = await import('../pipeline/lib/belege-anhaengen.ts')
 const { mitHandGrund } = await import('../pipeline/lib/pillen-luecken-hand.ts')
-const { ladeWiedervorlageSeit } = await import('../pipeline/lib/beleg-datum-vorruecken.ts')
 
 const fehler = []
 const pruefe = (name, ok, gefunden) => {
@@ -34,10 +33,8 @@ const kanalNote = (seite) => `Tonspuren: Deutsch — Amazon-Seite ${seite}: alle
 const block = (id, seite, datum, extra = '  dub: true\n') =>
   `- anilistId: ${id}\n  title: "Titel ${id}"\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/${seite}\n${extra}  checkedAt: '${datum}'\n  note: "${kanalNote(seite)}"\n`
 const zeilenVon = (text) => text.trimEnd().split('\n')
-/* Wie `fetch-pruefungen.ts`: der Meldeweg reicht die Wiedervorlagen durch. */
-const melde = (zeilen, faellig = ladeWiedervorlageSeit(join(kulisse, 'data'))) => haengeBelegeAn({ datei: datei('dub-confirmed.yaml'), zeilen, heute: '2026-12-06', log: () => {}, warn: () => {}, faellig })
-/* Wie `netflix-tonspur-schritt.ts` und `synchro-beleg-abgabe.ts`: Automatik ohne `faellig`. */
-const meldeAutomatik = (zeilen) => haengeBelegeAn({ datei: datei('dub-confirmed.yaml'), zeilen, heute: '2026-12-06', log: () => {}, warn: () => {} })
+/* Aufruf wie in `fetch-pruefungen.ts`, `netflix-tonspur-schritt.ts` und `synchro-beleg-abgabe.ts`: ohne `faellig`, die Wiedervorlagen liest `haengeBelegeAn` neben der Beleg-Datei. */
+const melde = (zeilen, faellig) => haengeBelegeAn({ datei: datei('dub-confirmed.yaml'), zeilen, heute: '2026-12-06', log: () => {}, warn: () => {}, ...(faellig ? { faellig } : {}) })
 const belege = () => yaml.load(readFileSync(datei('dub-confirmed.yaml'), 'utf8'))
 const datumVon = (id) => belege().filter((b) => b.anilistId === id).map((b) => b.checkedAt)
 
@@ -85,10 +82,6 @@ pruefe('Conans Handgrund nennt die Staffel-Meldung', JSON.parse(readFileSync(dat
 const lueckenStand = JSON.parse(readFileSync(datei(LUECKEN), 'utf8'))
 const zweiterLauf = mitHandGrund(lueckenStand, belege().map((b) => ({ ...b })))
 pruefe('Folgelauf: handGrund wird aus dem Beleg neu abgeleitet, das Ergebnis bleibt gleich', JSON.stringify(zweiterLauf) === JSON.stringify(lueckenStand), zweiterLauf)
-
-console.log('Automatik ohne Wiedervorlagen (Anime2You, Netflix-Tonspur)')
-meldeAutomatik(zeilenVon(block(21196, 'B0CHKG67BC', '2026-12-05', '  dub: true\n  kanalMessung: ja\n')))
-pruefe('Automatik-Läufe rücken kein Datum vor und schließen keine Wiedervorlage, die eine Meldung erfragt', datumVon(21196).join() === '2026-10-12' && verdachtsfaelle(kulisse, 'primevideo').has(21196), datumVon(21196))
 
 console.log('Gleiche Meldung nach seit (a, b)')
 melde(

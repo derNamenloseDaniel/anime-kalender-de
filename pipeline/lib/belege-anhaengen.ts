@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
 import { neueBelegBloecke, schreibeBelege } from './dub-confirmed.ts'
 import { erneuereNeinDatum } from './nein-datum-erneuern.ts'
-import { rueckeDatumVor, type WiedervorlageSeit } from './beleg-datum-vorruecken.ts'
+import { ladeWiedervorlageSeit, rueckeDatumVor, type WiedervorlageSeit } from './beleg-datum-vorruecken.ts'
 import { merkeNachmessung, type NachmessMeldung } from './nein-nachmessung.ts'
 import { blockIstEntfernt, ladeBelegeEntfernt } from './belege-entfernt.ts'
 
@@ -25,7 +25,7 @@ export function haengeBelegeAn(o: {
   warn: (text: string) => void
   /** Kommentarzeile über dem Block; ohne Angabe die der Browser-Meldungen. */
   kopf?: string
-  /** Offene Wiedervorlagen („Titel|Anbieter“ → `seit`, `ladeWiedervorlageSeit`): nur der Browser-Meldeweg (`fetch-pruefungen.ts`) reicht sie durch. Ohne Angabe rückt kein Datum vor, Automatik-Läufe (Anime2You, Netflix-Tonspur) schließen so keine Wiedervorlage, die eine Meldung erfragt. */
+  /** Offene Wiedervorlagen („Titel|Anbieter“ → `seit`); ohne Angabe aus `erneut-melden.yaml` und `tonspur-verdacht.json` neben der Beleg-Datei (Dirigent, 06.12.2026: Netflix-Tonspur und Claude-Belegabgabe sollen sie wie eine Browser-Meldung schließen). */
   faellig?: WiedervorlageSeit
 }): void {
   const { datei: p, zeilen, heute, log, warn } = o
@@ -33,7 +33,7 @@ export function haengeBelegeAn(o: {
   const { text: datiert, erneuert } = erneuereNeinDatum(readFileSync(p, 'utf8'), zeilen)
   if (erneuert) log(`${erneuert} Nein-Beleg(e) mit neuem Messdatum`)
   /* Dieselbe Meldung nach dem `seit` einer Wiedervorlage: das Datum des vorhandenen Belegs rückt vor, sonst schließt sie nie (`beleg-datum-vorruecken.ts`). */
-  const { text: vorn, vorgerueckt } = rueckeDatumVor(datiert, zeilen, o.faellig ?? new Map())
+  const { text: vorn, vorgerueckt } = rueckeDatumVor(datiert, zeilen, o.faellig ?? ladeWiedervorlageSeit(dirname(p)))
   if (vorgerueckt) log(`${vorgerueckt} Beleg(e) mit neuem Messdatum, weil eine Wiedervorlage darauf wartet`)
   const { text: alt, gemerkt } = merkeNachmessung(vorn, o.meldungen ?? [])
   if (gemerkt) log(`${gemerkt} Nein-Beleg(e) mit Nachmessung durch eine Kanal-Meldung (Frist läuft neu)`)

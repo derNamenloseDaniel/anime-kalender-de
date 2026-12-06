@@ -117,6 +117,9 @@ console.log('\nNews-Meldung:')
 
   const meldung = m[0]!
   pruefe('Satz nennt Start, Anbieter und „deutsche Fassung noch nicht angekündigt“', newsSatz(meldung) === 'Start am 25.06.2027 bei Netflix, deutsche Fassung noch nicht angekündigt', newsSatz(meldung))
+  const { newsSatz: mailSatz } = await import('../worker/src/mail-abschnitte.ts')
+  pruefe('Mail: derselbe Satz mit Start, Anbieter und „deutsche Fassung noch nicht angekündigt“', mailSatz(meldung) === 'Start am 25.06.2027 bei Netflix, deutsche Fassung noch nicht angekündigt', mailSatz(meldung))
+  pruefe('Mail: „Synchro angekündigt“ bleibt unverändert', mailSatz({ ...meldung, omu: 'synchro-angekuendigt' }) === 'Deutsche Synchro angekündigt bei Netflix', mailSatz({ ...meldung, omu: 'synchro-angekuendigt' }))
   pruefe('Kurzform nennt Start und „deutsche Fassung offen“, ohne „Synchro angekündigt“', newsKurz(meldung).includes('deutsche Fassung offen') && !newsKurz(meldung).includes('Synchro angekündigt'), newsKurz(meldung))
 }
 

@@ -338,6 +338,16 @@
     ]
   },
   {
+    "name": "Mail: Satz der Reihen-Meldung fehlt",
+    "aenderungen": [{ "datei": "worker/src/mail-abschnitte.ts", "suche": "if (m.omu === 'synchro-offen-reihe') return", "ersetze": "if (m.omu === 'synchro-offen-reiheX') return" }],
+    "tests": ["node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"]
+  },
+  {
+    "name": "Mail: Anbieter fehlt im Satz der Reihen-Meldung",
+    "aenderungen": [{ "datei": "worker/src/mail-abschnitte.ts", "suche": "Start am ${datum}${anbieter ? ` bei ${anbieter}` : ''}, deutsche Fassung", "ersetze": "Start am ${datum}, deutsche Fassung" }],
+    "tests": ["node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"]
+  },
+  {
     "name": "Kontrolle (unmutiert, muss grün bleiben)",
     "aenderungen": [],
     "tests": [

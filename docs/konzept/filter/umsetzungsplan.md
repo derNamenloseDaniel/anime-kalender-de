@@ -89,7 +89,7 @@ Vor dem ersten Bau-PR gemergt (Skill `mockups`).
 
 ### S6: Doku, Bilder, Beobachtung
 - `docs/wissen/datensatz.md` (Filterebenen), `docs/wissen/betrieb.md` (Lehre), `karte.md` (Speicher je Ansicht), Skill `stille-ausfaelle-verhindern` (Verwerfungspfad „Titel wegen Weg verworfen“), `.claude/agents/pruefer.md`/`bauer.md` und Skill `pruefen-und-belegen` (Frage „Welche Einheit entscheidet, welche trägt die Eigenschaft?“, Pflicht-Fixture mit mehreren Wegen); `status.md`/`stand.md`.
-- Nachher-Bilder `node tools/pr-bilder.mjs` nach `docs/konzept/filter/nachher/`.
+- Nachher-Bilder `node tools/pr-bilder.mjs` nach `docs/konzept/filter/nachher/` (noch nicht angelegt).
 - Nebenbefund in `status.md`: 2 Releases `auto-544-disc`, `auto-142770-disc` (`platform disc`, `releaseType movie`).
 
 ## 4. Wächter (fünf Stufen)

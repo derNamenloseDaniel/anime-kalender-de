@@ -34,23 +34,23 @@ export function wissenPfade(text, repoPfade, ausnahme = () => null) {
   const ordner = new Set()
   for (const p of repoPfade) for (let i = p.indexOf('/'); i > 0; i = p.indexOf('/', i + 1)) ordner.add(p.slice(0, i))
   const aus = { fehlend: [], ignoriert: [], lokal: [], platzhalter: [], ueberholt: [] }
+  const ordne = (zeile, i, pfad, platzhalter) => {
+    const eintrag = { zeile: i + 1, pfad }
+    if (platzhalter) return aus.platzhalter.push(eintrag)
+    if (repoPfade.has(pfad) || ordner.has(pfad)) return
+    const art = ausnahme(pfad)
+    if (art === 'lokal') aus.lokal.push(eintrag)
+    else if (art === 'ignoriert') aus.ignoriert.push(eintrag)
+    else if (UEBERHOLT.test(zeile)) aus.ueberholt.push(eintrag)
+    else aus.fehlend.push(eintrag)
+  }
   let imZaun = false
   text.split('\n').forEach((zeile, i) => {
     if (/^\s*(```|~~~)/.test(zeile)) { imZaun = !imZaun; return }
     if (imZaun) return
     for (const m of zeile.matchAll(/`([^`]+)`/g)) {
       const pfad = pfadAusStueck(m[1])
-      if (!pfad) continue
-      const eintrag = { zeile: i + 1, pfad }
-      if (PLATZHALTER.test(m[1].trim().split(/\s+/)[0])) aus.platzhalter.push(eintrag)
-      else if (repoPfade.has(pfad) || ordner.has(pfad)) continue
-      else {
-        const art = ausnahme(pfad)
-        if (art === 'lokal') aus.lokal.push(eintrag)
-        else if (art === 'ignoriert') aus.ignoriert.push(eintrag)
-        else if (UEBERHOLT.test(zeile)) aus.ueberholt.push(eintrag)
-        else aus.fehlend.push(eintrag)
-      }
+      if (pfad) ordne(zeile, i, pfad, PLATZHALTER.test(m[1].trim().split(/\s+/)[0]))
     }
   })
   return aus
@@ -104,7 +104,7 @@ function main() {
   console.log(`ausgenommen (lokal) ${summe.lokal}`)
   console.log(`Platzhalter ${summe.platzhalter}`)
   console.log(`überholt vermerkt ${summe.ueberholt}`)
-  if (streng && summe.fehlend > 0) process.exit(1)
+  return streng && summe.fehlend > 0 ? 1 : 0
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main()
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) process.exitCode = main()

@@ -15,15 +15,15 @@
  * (n-tes Vorkommen auf dieser Zeile, ab 1) nur, wenn suche dort mehrfach steht; nr ohne zeile und mehrere Fundstellen
  * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Eindeutige suche gilt auch auf anderer zeile, der Läufer meldet dann „Hinweis <datei>: zeile verrutscht: Liste sagt N, Anker steht auf M“ (Q9s, nur Hinweis). suche "@ENDE" hängt ersetze an.
  * Mehrere Änderungen einer Datei beziehen sich alle auf das Original (kein Verschieben der Anker).
- * Sicherung: Kopie `<datei>.mutlauf-orig` neben jeder berührten Datei, Rückspiel bytegleich nach jedem
- * Mutanten, bei Abbruch (Signal) und beim Ende; Rest eines toten Laufs verweigert den Start.
+ * Sicherung: atomare Kopie `<datei>.mutlauf-orig` je berührter Datei, Rückspiel nach jedem Mutanten, bei Signal und Ende;
+ * SIGKILL ist nicht abfangbar: der nächste Start spielt eine liegengebliebene Sicherung zurück (Rest eines toten Laufs).
  * Vor dem Testlauf druckt der Läufer je Mutant `@@ Datei:Zeile` mit `-`/`+`-Zeilen; ändert die Änderung den Text nicht
  * (suche == ersetze), gilt der Mutant als „wirkungslos“ (unbrauchbar, Exit 1) und die Tests laufen nicht.
  * Mutant ohne ausführbaren Testbefehl (fehlt, leer): „unbrauchbar“, wird nicht gefahren; Liste ganz ohne Test: Exit 1.
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
 import { join, resolve, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
 
@@ -306,6 +306,26 @@ export function spieleOriginaleZurueck(originale) {
   return fehler
 }
 
+// Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, ist sie das Original (die Sicherung entsteht vor jeder
+// Mutation und atomar); die Datei kann mutiert oder abgeschnitten sein. Zurückspielen, Sicherung löschen, Rückgabe: Pfade.
+export function stelleRestWieder(pfade) {
+  const wieder = []
+  for (const pfad of pfade) {
+    const sicherung = `${pfad}.mutlauf-orig`
+    if (!existsSync(sicherung)) continue
+    writeFileSync(pfad, readFileSync(sicherung))
+    unlinkSync(sicherung)
+    wieder.push(pfad)
+  }
+  return wieder
+}
+
+// Sicherung atomar anlegen: nie eine halbe `.mutlauf-orig`, die der nächste Start fälschlich zurückspielen würde.
+export function legeSicherungAn(pfad, bytes) {
+  writeFileSync(`${pfad}.mutlauf-tmp`, bytes)
+  renameSync(`${pfad}.mutlauf-tmp`, `${pfad}.mutlauf-orig`)
+}
+
 // Kontrolle ohne eigenes tests und ohne --test fährt die tests aller echten Mutanten (wie der Grundlauf).
 export function kontrollenMitTests(mutanten, global) {
   const alle = [...new Set(mutanten.filter((m) => m.aenderungen.length > 0).flatMap((m) => m.tests ?? global))]
@@ -325,16 +345,14 @@ export async function main(argv) {
     return 1
   }
   const originale = new Map()
-  for (const m of mutanten) {
-    for (const a of m.aenderungen) {
-      const pfad = normalisierePfad(a.datei, opt.cwd)
-      if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
-      if (existsSync(`${pfad}.mutlauf-orig`)) throw new Error(`Rest eines abgebrochenen Laufs: ${pfad}.mutlauf-orig (Inhalt ist das Original: zurückspielen, löschen)`)
-      originale.set(pfad, readFileSync(pfad))
-    }
+  const beruehrt = [...new Set(mutanten.flatMap((m) => m.aenderungen.map((a) => normalisierePfad(a.datei, opt.cwd))))]
+  for (const pfad of stelleRestWieder(beruehrt.filter((p) => existsSync(p)))) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${pfad} aus der Sicherung zurückgespielt`)
+  for (const pfad of beruehrt) {
+    if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
+    originale.set(pfad, readFileSync(pfad))
   }
   if (opt.log) mkdirSync(opt.log, { recursive: true })
-  for (const [pfad, bytes] of originale) writeFileSync(`${pfad}.mutlauf-orig`, bytes)
+  for (const [pfad, bytes] of originale) legeSicherungAn(pfad, bytes)
   const zuruecksetzen = () => {
     const fehler = spieleOriginaleZurueck(originale)
     if (fehler.length > 0) console.error(`Rückspiel fehlgeschlagen:\n${fehler.join("\n")}`)

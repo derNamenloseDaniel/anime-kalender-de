@@ -6,7 +6,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, normalisiereListe, beiSignal, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, normalisiereListe, beiSignal, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -119,12 +119,22 @@ const md = readFileSync(join(logOrdner, "tabelle.md"), "utf8")
 assert.match(md, /\| 2 \| beide \| a\.mjs, b\.mjs \| rot \(Exit 1\) \| .*test\.mjs/)
 unversehrt()
 
-// 4. Rest eines toten Laufs verweigert den Start und lässt die Dateien in Ruhe.
+// 4. Rest eines toten Laufs (SIGKILL): die Sicherung ist das Original. Der nächste Start spielt sie zurück (Datei mutiert),
+// meldet es und läuft normal weiter; ist die Datei unversehrt (Abbruch vor dem ersten Mutanten), bleibt sie, wie sie ist.
 writeFileSync(join(ordner, "b.mjs.mutlauf-orig"), B)
+writeFileSync(join(ordner, "b.mjs"), "export const B = 0 // Rest eines toten Laufs\n")
 const r4 = lauf([mut[10]])
-assert.equal(r4.exit, 2, r4.aus)
-assert.match(r4.aus, /Rest eines abgebrochenen Laufs/)
-rmSync(join(ordner, "b.mjs.mutlauf-orig"))
+assert.equal(r4.exit, 1, r4.aus)
+assert.match(r4.aus, /Rest eines abgebrochenen Laufs, .*b\.mjs aus der Sicherung zurückgespielt/)
+assert.equal(urteilVon(r4.aus, "nur-B"), "GRÜN", "nach dem Zurückspielen läuft der Mutant gegen das Original")
+unversehrt()
+writeFileSync(join(ordner, "a.mjs.mutlauf-orig"), A)
+const r4b = lauf([mut[1]])
+assert.equal(r4b.exit, 0, r4b.aus)
+assert.match(r4b.aus, /a\.mjs aus der Sicherung zurückgespielt/)
+unversehrt()
+const r4c = lauf([mut[1]])
+assert.doesNotMatch(r4c.aus, /Rest eines abgebrochenen Laufs/, "normaler Lauf ohne Rest meldet nichts")
 unversehrt()
 
 // 5. Grundlauf rot: Exit 2; fehlender Testbefehl: Liste unbrauchbar, Exit 1 (Lehre 132); nichts verändert.
@@ -244,6 +254,20 @@ for (const fn of angemeldet.values()) {
   assert.deepEqual(spur, ["baum1", "baum2", "zurueck", "exit130"])
 }
 
+// 9c. stelleRestWieder einzeln: Rückgabe nennt nur Dateien mit Sicherung, Sicherung ist danach gelöscht, Datei bytegleich zum Original.
+const rest = join(ordner, "rest.txt")
+const ohneRest = join(ordner, "ohne-rest.txt")
+writeFileSync(rest, "mutiert")
+writeFileSync(`${rest}.mutlauf-orig`, "Original")
+writeFileSync(ohneRest, "bleibt")
+assert.deepEqual(stelleRestWieder([ohneRest, rest]), [rest])
+assert.equal(readFileSync(rest, "utf8"), "Original")
+assert.equal(readFileSync(ohneRest, "utf8"), "bleibt")
+assert.ok(!existsSync(`${rest}.mutlauf-orig`), "Sicherung nach dem Zurückspielen gelöscht")
+assert.deepEqual(stelleRestWieder([ohneRest, rest]), [], "zweiter Aufruf findet nichts mehr")
+rmSync(rest)
+rmSync(ohneRest)
+
 // 10. SIGTERM mitten im Mutanten: Exit 130, Dateien bytegleich, keine Sicherungskopie, der Testprozess ist beendet.
 // Unter win32 gibt es kein abfangbares SIGTERM (Kind wird hart beendet), dort übersprungen.
 if (process.platform === "win32") {
@@ -273,6 +297,54 @@ if (process.platform === "win32") {
     }
   }
   assert.ok(!lebt, "Testprozess läuft nach dem Signal weiter")
+}
+
+// 10b. SIGKILL (nicht abfangbar, z. B. `timeout -k`) mitten im Mutanten: die Quelldatei bleibt mutiert zurück (Ursache R4, 06.12.2026),
+// der nächste Lauf auf derselben Datei muss sie byte-gleich zurückspielen. Zwei Abbruchzeitpunkte: im ersten und im zweiten Mutanten.
+if (process.platform !== "win32") {
+  const warte = (ms) => new Promise((fertig) => setTimeout(fertig, ms))
+  const pidDatei = join(ordner, "hang.pid")
+  const killeUndRaeume = async (mutanten) => {
+    rmSync(pidDatei, { force: true })
+    writeFileSync(join(ordner, "m-kill.json"), JSON.stringify(mutanten))
+    const args = [laeufer, join(ordner, "m-kill.json"), "--cwd", ordner, "--timeout", "60", "--test", `${knoten} hang.mjs`]
+    const kind = spawn(process.execPath, args, { stdio: "ignore" })
+    const ende = new Promise((fertig) => kind.on("close", (code, signal) => fertig({ code, signal })))
+    for (let i = 0; i < 100 && !existsSync(pidDatei); i++) await warte(100)
+    assert.ok(existsSync(pidDatei), "Mutant wurde nicht gestartet")
+    kind.kill("SIGKILL")
+    assert.deepEqual(await ende, { code: null, signal: "SIGKILL" })
+    try {
+      process.kill(Number(readFileSync(pidDatei, "utf8")), "SIGKILL")
+    } catch {
+      // Testprozess schon weg
+    }
+    assert.notEqual(readFileSync(join(ordner, "a.mjs"), "utf8"), A, "Vorbedingung: der Abbruch hat die Datei mutiert zurückgelassen")
+  }
+  // Zeitpunkt 1: der erste Mutant hängt.
+  await killeUndRaeume([mut[9]])
+  const nach1 = lauf([mut[1]], [], [`${knoten} test.mjs`])
+  assert.equal(nach1.exit, 0, nach1.aus)
+  assert.match(nach1.aus, /a\.mjs aus der Sicherung zurückgespielt/, nach1.aus)
+  unversehrt()
+  // Zeitpunkt 2: ein erster Mutant (b.mjs) lief schon durch, der zweite (a.mjs) hängt.
+  await killeUndRaeume([mut[10], mut[9]])
+  const nach2 = lauf([mut[1], mut[10]], [], [`${knoten} test.mjs`])
+  assert.equal(nach2.exit, 1, nach2.aus)
+  assert.match(nach2.aus, /b\.mjs aus der Sicherung zurückgespielt/, nach2.aus)
+  unversehrt()
+  // Kontrolle: Lauf ohne Abbruch lässt nichts zurück und meldet keinen Rest.
+  const normal = lauf([mut[1], mut[3]], [], [`${knoten} test.mjs`])
+  assert.equal(normal.exit, 0, normal.aus)
+  assert.doesNotMatch(normal.aus, /Rest eines abgebrochenen Laufs/)
+  unversehrt()
+  // Die Sicherung entsteht atomar: ein Rest `.mutlauf-tmp` (Abbruch beim Anlegen) wird nie als Original zurückgespielt.
+  writeFileSync(join(ordner, "a.mjs.mutlauf-tmp"), "halb")
+  const tmp = lauf([mut[1]])
+  assert.equal(tmp.exit, 0, tmp.aus)
+  assert.doesNotMatch(tmp.aus, /zurückgespielt/)
+  assert.ok(!existsSync(join(ordner, "a.mjs.mutlauf-tmp")), "alter Rest wurde überschrieben und umbenannt")
+  unversehrt()
 }
 
 // 6. Kontrolle ohne tests und ohne --test fährt die tests aller Mutanten; echter Mutant ohne Test bricht weiter ab.

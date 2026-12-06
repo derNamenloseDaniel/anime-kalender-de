@@ -158,8 +158,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(args.join(' '), () => gh(args))\n    return gh(args)\n  }",
-        "ersetze": "{ if (false) return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(args.join(' '), () => gh(args))\n    return gh(args)\n  } }",
+        "suche": "return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\n    return gh(args)\n  }",
+        "ersetze": "{ if (false) return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\n    return gh(args)\n  } }",
         "zeile": 85
       }
     ],
@@ -428,8 +428,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "gemerkt(args.join(' '), () => gh(args))",
-        "ersetze": "gemerkt(() => gh(args), args.join(' '))",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
+        "ersetze": "gemerkt(() => gh(args), JSON.stringify(args))",
         "zeile": 87
       }
     ],
@@ -443,7 +443,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "gemerkt(args.join(' '), () => gh(args))",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
         "ersetze": "gemerkt(() => gh(args))",
         "zeile": 87
       }
@@ -458,8 +458,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "gemerkt(args.join(' '), () => gh(args))",
-        "ersetze": "gemerkt(args.join(' '))",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
+        "ersetze": "gemerkt(JSON.stringify(args))",
         "zeile": 87
       }
     ],
@@ -469,12 +469,12 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt args.join (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "args.join(' ')",
-        "ersetze": "args.join()",
+        "suche": "JSON.stringify(args)",
+        "ersetze": "JSON.stringify()",
         "zeile": 87
       }
     ],
@@ -818,9 +818,24 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "merge: (pr) => {\n      const ergebnis = mergeMit5xxPruefung(gh, pr)\n      gemergt.add(pr.nummer)\n      return ergebnis\n    }",
+        "suche": "merge: (pr) => {\n      mergeMit5xxPruefung(gh, pr)\n      gemergt.add(pr.nummer)\n    }",
         "ersetze": "...{}",
         "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "void 0",
+        "zeile": 152
       }
     ],
     "tests": [
@@ -926,21 +941,6 @@
         "suche": "gemergt.add(pr.nummer)",
         "ersetze": "gemergt.add()",
         "zeile": 153
-      }
-    ],
-    "tests": [
-      "node tools/nacht-merger-aufrufe.test.mjs",
-      "node tools/nacht-merger.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/nacht-merger-welt.mjs:154 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "return ergebnis",
-        "ersetze": "{ if (false) return ergebnis }",
-        "zeile": 154
       }
     ],
     "tests": [

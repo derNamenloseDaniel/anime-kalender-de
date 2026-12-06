@@ -1,7 +1,7 @@
 import type { Kandidat } from '@shared/empfehlung-pool.ts'
 import type { Title } from '@shared/types.ts'
 import { useLang } from '../../lib/i18n.tsx'
-import { kuerzungsHover } from '../../lib/titel-bei-kuerzung.ts'
+import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
 import { Cover } from './bilder.tsx'
 import { MosaikHintergrund } from './MosaikHintergrund.tsx'
 
@@ -29,7 +29,7 @@ export function Fortsetzen({ vorschau, titel, mosaik, offenesDuell, fortfahren, 
           {vorschau.map((k) => (
             <li key={k.id} className="flex min-w-0 flex-col gap-1">
               <Cover titel={titel?.get(k.id)} breite={200} klasse="aspect-[2/3] w-full rounded-lg bg-ak-flaeche-2 object-cover" />
-              <span className="line-clamp-2 text-[11px] leading-tight min-[900px]:text-xs" {...kuerzungsHover(k.n)}>{k.n}</span>
+              <span className="line-clamp-2 text-[11px] leading-tight min-[900px]:text-xs" {...kuerzungsHinweis(k.n)}>{k.n}</span>
             </li>
           ))}
         </ul>

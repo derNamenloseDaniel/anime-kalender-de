@@ -132,8 +132,30 @@ export function kanalOhneAussage(
  * Eine jüngere Nein-Messung hat das Ja abgelöst (`verschmelze()` behält `kanalOhneBeleg` des älteren Eintrags): Die Adresse zählt dann
  * nicht mehr, sonst schriebe jede weitere Nein-Meldung einen neuen Block ohne neue Aussage (12.10.2026).
  */
-export function kanalJaAdressKerne(checks: DubCheck[]): Set<string> {
-  return new Set(checks.filter((c) => c.kanalOhneBeleg && c.url && c.kanalMessung !== 'nein').map((c) => adressKern(c.url)))
+export function kanalJaAdressKerne(checks: DubCheck[], nachmessung: ReadonlySet<string> = new Set()): Set<string> {
+  const ja = checks.filter((c) => c.kanalOhneBeleg && c.url && c.kanalMessung !== 'nein')
+  /*
+    **Eine offene Nachmessung (`kanal: true` in `erneut-melden.yaml`) zählt wie ein Kanal-Ja** (06.12.2026): Railgun S trug eine
+    `zweiteQuelle`, deshalb stand die Adresse nicht in der Menge, `kanalOhneAussage()` ließ das Nein aus, und die Meldung wurde
+    abgehakt, ohne die Wiedervorlage zu schließen. Die Wiedervorlage fragt ausdrücklich nach dieser Adresse; ihre Antwort, auch ein
+    Nein, wird geschrieben. Eine jüngere Nein-Messung löst sie ab wie oben.
+  */
+  const gefragt = checks.filter((c) => c.url && istKanalTitel(c) && c.kanalMessung !== 'nein' && nachmessung.has(nachmessungsSchluessel(c.anilistId, c.platform)))
+  return new Set([...ja, ...gefragt].map((c) => adressKern(c.url)))
+}
+
+/** Schlüssel „Titel|Anbieter“ einer offenen Kanal-Nachmessung. */
+export const nachmessungsSchluessel = (titelId: number, plattform: string | undefined): string => `${titelId}|${plattform}`
+
+/** Die offenen Kanal-Nachmessungen („Titel|Anbieter“) aus den Einträgen von `data/erneut-melden.yaml`: offen heißt, kein Beleg trägt `checkedAt >= seit` (wie in `tools/verdacht.mjs`). */
+export function offeneKanalNachmessungen(liste: { anilistId?: number; platform?: string; seit?: string; kanal?: boolean }[], checks: DubCheck[]): Set<string> {
+  const offen = liste.filter(
+    (w) =>
+      w.kanal &&
+      w.anilistId !== undefined &&
+      !checks.some((c) => c.anilistId === w.anilistId && c.platform === w.platform && String(c.checkedAt ?? '') >= String(w.seit ?? '')),
+  )
+  return new Set(offen.map((w) => nachmessungsSchluessel(w.anilistId!, w.platform)))
 }
 
 /**

@@ -2,7 +2,7 @@
 import type { StreamLink, Title } from '../shared/types.ts'
 import { adressKern, type DubCheck } from './lib/dub-confirmed.ts'
 import { kanalTitelOhneBeleg, kanalWegEntfernt } from './lib/invarianten-kanal.ts'
-import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg, kanalJaAdressKerne, kanalOhneAussage, ohneKanalSprache, belegOhneGenaueAdresse, rohDeutsch } from './lib/kanal-titel.ts'
+import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg, kanalJaAdressKerne, kanalOhneAussage, offeneKanalNachmessungen, ohneKanalSprache, belegOhneGenaueAdresse, rohDeutsch } from './lib/kanal-titel.ts'
 import { ersetztSucheUndMeldetWeg } from './lib/weg-aus-beleg.ts'
 
 type Pruefe = (name: string, ok: boolean, gefunden?: unknown) => void
@@ -60,6 +60,15 @@ function nachmessungProben(pruefe: Pruefe): void {
   pruefe('Nachmessung: Kanal-Nein auf bekannter Adresse ohne altes Ja wird ausgelassen', kanalOhneAussage(false, meldung, undefined, true, 0))
   pruefe('Nachmessung: Kanal-Nein mit Folgenbefund wird nicht ausgelassen', !kanalOhneAussage(false, meldung, undefined, true, 2))
   pruefe('Nachmessung: Kanal-Ja wird nie ausgelassen', !kanalOhneAussage(false, [{ befund: 'dub', notiz: note }], undefined, true, 0))
+  /* 06.12.2026, Railgun S: Kanal-Ja mit `zweiteQuelle` plus offene Nachmessung (`kanal: true`): das Nein wird geschrieben, nicht ausgelassen. */
+  const mitQuelle = { ...altesJa, zweiteQuelle: 'JustWatch' } as DubCheck
+  const wiedervorlage = [{ anilistId: 185262, platform: 'primevideo', seit: '2026-10-13', kanal: true }]
+  const offen = offeneKanalNachmessungen(wiedervorlage, [mitQuelle])
+  const mitNachmessung = kanalJaAdressKerne([ohneKanalSprache(mitQuelle)], offen)
+  pruefe('Nachmessung: offene Wiedervorlage mit kanal: true zählt die Adresse trotz zweiter Quelle', mitNachmessung.has(adressKern(url)))
+  pruefe('Nachmessung: das Kanal-Nein dort wird geschrieben, nicht ausgelassen', !kanalOhneAussage(false, meldung, undefined, !mitNachmessung.has(adressKern(url)), 0))
+  pruefe('Nachmessung: ohne kanal: true bleibt die zweite Quelle maßgeblich', !offeneKanalNachmessungen([{ ...wiedervorlage[0]!, kanal: false }], [mitQuelle]).has('185262|primevideo'))
+  pruefe('Nachmessung: eine geschlossene Wiedervorlage (Beleg ab seit) zählt nicht mehr', offeneKanalNachmessungen(wiedervorlage, [{ ...mitQuelle, checkedAt: '2026-12-05' } as DubCheck]).size === 0)
   const abgeloest = [{ ...ohneKanalSprache(altesJa), dub: false, kanalMessung: 'nein', checkedAt: '2026-10-13' } as DubCheck]
   pruefe('Nachmessung: ein Nein löst das Ja ab, die Adresse zählt nicht mehr als Kanal-Ja', kanalJaAdressKerne(abgeloest).size === 0)
 }

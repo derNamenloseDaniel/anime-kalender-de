@@ -15,12 +15,13 @@
  * Aufruf: npx tsx pipeline/belege-lesen.ts [--limit 25] [--abstand 7] [--adresse <url>]
  */
 import { chromium } from 'playwright'
-import { readJson, writeJson } from './lib/util.ts'
+import { ROOT, readJson, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { meldeAbbruch } from './lib/abbruch.ts'
 import { todayIso } from '../shared/time.ts'
 import type { NewsEintrag, Release } from '../shared/types.ts'
-import { adressenAusNews, adressenMitOffenemTermin, bildOhnePruefung, traegtArtikeldatum, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
+import { ankuendigungenLaden } from './lib/ankuendigungen.ts'
+import { adressenAusAnkuendigungen, adressenAusNews, adressenMitOffenemTermin, bildOhnePruefung, traegtArtikeldatum, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import type { Fehlschlaege } from './lib/beleg-fehlschlag.ts'
 import { schreibeOhneFundstelle } from './lib/beleg-ohne-fundstelle.ts'
 import { leseAdressen } from './lib/beleg-schlange.ts'
@@ -40,7 +41,7 @@ const zahl = (name: string, vorgabe: number) => (args.includes(name) ? Number(ar
 function belegAdressen(gedaechtnis: BelegGedaechtnis, heute: string): string[] {
   /* Dazu der Altbestand ohne Wand-Prüfung und entzogene Wände: Sie hängen oft an abgeschlossenen Terminen und kämen sonst nie wieder dran. */
   const nachzuholen = Object.keys(gedaechtnis).filter((u) => bildOhnePruefung(gedaechtnis[u]))
-  return [...adressenMitOffenemTermin(readJson<Release[]>('public/data/releases.json', []), gedaechtnis, heute), ...adressenAusNews(readJson<NewsEintrag[]>('public/data/news.json', [])), ...nachzuholen]
+  return [...adressenMitOffenemTermin(readJson<Release[]>('public/data/releases.json', []), gedaechtnis, heute), ...adressenAusNews(readJson<NewsEintrag[]>('public/data/news.json', [])), ...adressenAusAnkuendigungen(ankuendigungenLaden(ROOT).values(), gedaechtnis, heute), ...nachzuholen]
 }
 
 /** Zwei Seiten im Browser: Crunchyroll mit Desktop-UA, alle anderen mit dem Standard. */

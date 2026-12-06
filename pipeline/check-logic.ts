@@ -220,7 +220,7 @@ import { staffelNummern } from './lib/staffel-nummern.ts'
 import { deutscheFolgenTage, loeseGeteilteWegeVonWiderlegten, sammleWiderlegungen, widerlegtDurchWoche, widerlegungAusDateien, type Wochenprogramm, type WiderlegungsGedaechtnis } from './bau/widerlegung-woche.ts'
 import { istUnplausibel } from './lib/justwatch-plausibel.ts'
 import { kennungAusPfad, kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
-import { adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
+import { adressenAusAnkuendigungen, adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import { baldImTv, namensKern, sendungenAusSeite, titelZuordnen, tvDeSendungen } from './fetch-tv-programm.ts'
 
 const verletzt: string[] = []
@@ -7667,6 +7667,19 @@ pruefe(
     '2026-10-03',
   )
   pruefe('Belege: erledigte Termine beenden das Lesen, nie Gelesenes kommt einmal dran', erledigt.join() === 'https://x/neu,https://x/nie', erledigt)
+  /* Quellen der Ankündigungen (F174, 06.12.2026): offen bis zum OmU-Start (Monat bis Monatsende), danach nur einmal; die echte Datei führt den Tudum-Artikel zu 220622. */
+  const tudum = 'https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news'
+  const ank = (omuAb: string, ...quellen: string[]) => ({ omuAb, quellen })
+  const gelesen: BelegGedaechtnis = { 'https://x/alt': { zuletzt: '2026-09-02', lesungen: [] } }
+  pruefe('Belege: Ankündigung vor dem OmU-Start wird gelesen, auch schon Gelesenes', adressenAusAnkuendigungen([ank('2027-06-25', 'https://x/alt', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/alt,https://x/neu')
+  pruefe('Belege: Ankündigung nach dem Start: nur nie Gelesenes, einmal', adressenAusAnkuendigungen([ank('2026-10-03', 'https://x/alt', 'https://x/neu'), ank('2026-10-04', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/neu')
+  pruefe('Belege: Monatsangabe gilt bis Monatsende', adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2026-12-31').length === 1 && adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2027-01-01').length === 0)
+  const echteAnk = adressenAusAnkuendigungen([...(await import('./lib/ankuendigungen.ts')).ankuendigungenLaden((await import('./lib/util.ts')).ROOT).values()], {}, '2026-12-06')
+  pruefe('Belege: der Tudum-Artikel zu Steel Ball Run (220622) kommt in die Leseliste und besteht `istArtikel`', echteAnk.includes(tudum) && istArtikel(tudum))
+  /* Reihenfolge: ein nie gelesener Artikel steht vor allen bekannten und kommt auch hinter 100 älteren Adressen durch ein knappes Limit (Prüfer 6167, Befund 2). */
+  const bekannt = Array.from({ length: 100 }, (_, i) => `https://www.anime2you.de/news/${i + 1}/a/`)
+  const altGed: BelegGedaechtnis = Object.fromEntries(bekannt.map((u) => [u, { zuletzt: '2026-11-01', lesungen: [{ am: '2026-11-01', hash: 'h' }] }]))
+  pruefe('Belege: der nie gelesene Tudum-Artikel kommt hinter 100 bekannten Adressen durch ein Limit von 5', warteschlange([...bekannt, tudum], altGed, '2026-12-06', 7, 5)[0] === tudum)
   pruefe('Belege: frischer Artikel täglich, älterer erst nach sieben Tagen',
     JSON.stringify(warteschlange(Object.keys(frisch), frisch, '2026-10-04', 7, 5)) === '["https://www.anime2you.de/news/5/f/"]')
 
@@ -8224,6 +8237,9 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
   }
   pruefe('Folgenliste: bei „fertig" zählt raus (Ereignisse) nicht als Folgennummer (One Piece: 10)', erschieneneFuerFolgenliste({ art: 'fertig', raus: 10 }) === undefined && erschieneneFuerFolgenliste({ art: 'laeuft', raus: 5 }) === 5 && erschieneneFuerFolgenliste(undefined) === undefined)
   pruefe('manime.de-News und Collectors-Junkies-Beiträge werden gelesen, deren Startseiten nicht', istArtikel('https://www.manime.de/news/rtl-toggo-zensiert-dragon-ball-daima/0064225/') && istArtikel('https://collectors-junkies.com/code-geass-lelouch-of-the-rebellion-staffel-12-gesamtausgabe-auf-blu-ray-ab-september-2026/') && !istArtikel('https://collectors-junkies.com/') && !istArtikel('https://www.manime.de/'))
+  /* F174 (06.12.2026): nur Tudum-Artikel; Titelseiten und jeder andere Netflix-Pfad bleiben draußen (F97). */
+  pruefe('Netflix Tudum: Artikel werden gelesen', istArtikel('https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news') && istArtikel('https://www.netflix.com/tudum/articles/x-y/'))
+  pruefe('Netflix Gegentest: Titelseiten und andere Pfade bleiben draußen', ['https://www.netflix.com/title/82012956', 'https://www.netflix.com/de/title/82012956', 'https://www.netflix.com/tudum', 'https://www.netflix.com/tudum/', 'https://www.netflix.com/tudum/articles/', 'https://www.netflix.com/tudum/videos/x', 'https://www.netflix.com/browse', 'https://www.netflix.com/watch/1', 'https://netflix.com/tudum/articles/x', 'http://www.netflix.com/tudum/articles/x', 'https://www.netflix.com/tudum/articles/x/y', 'https://www.netflix.com.example.test/tudum/articles/x', 'https://www.netflix.com/title/1?next=/tudum/articles/x'].every((u) => !istArtikel(u)))
   pruefe('geprüfte Domains seit 05.10.2026 werden gelesen', istArtikel('https://www.joyn.de/serien/dr-stone') && istArtikel('https://www.disneyplus.com/de-de/browse/entity-0113d236') && istArtikel('https://www.whats-on-netflix.com/news/x/') && istArtikel('https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste') && istArtikel('https://www.kinoheld.de/film/sen-to-chihiro-no-kamikakushi'))
   pruefe('Kopfzeilen-Datum: nur mit Uhrzeit, nicht aus dem Fließtext', kopfzeilenDatum('Disc ab 16. April 2027\nDer Streaming-Dienst\n22. Juli 2026 um 19:20 Uhr') === '2026-07-22' && kopfzeilenDatum('Release ab 16. April 2027 im Handel') === undefined && kopfzeilenDatum('15. SEPT. 2026, 18:00 MESZ') === '2026-09-15')
   /* Beide Daten offen (Daniel, 05.10.2026): Der Eintrag bleibt am Fundtag, das ältere Quelldatum steht im Satz. */

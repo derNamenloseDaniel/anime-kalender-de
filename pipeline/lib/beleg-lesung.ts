@@ -37,6 +37,8 @@ const ARTIKEL = [
   /* Seit 05.10.2026 von Hand geprüft (robots.txt erlaubt alle Agenten; Bild angesehen, kein Banner): manime.de-News und Collectors-Junkies-Beiträge. */
   /^https:\/\/www\.manime\.de\/news\//,
   /^https:\/\/collectors-junkies\.com\/[a-z0-9-]{20,}\/?$/,
+  /* Netflix Tudum, nur Artikel (Daniel, F174, 06.12.2026 – gegen `robots.txt` `User-agent: *` / `Disallow: /`, wie F97 bei den Filmseiten): nur Artikel, die ein Termin oder eine Ankündigung als Quelle nennt; Einzelabrufe; einmal zum Anlegen, danach nur solange der Termin offen ist. Titelseiten `netflix.com/title/…` und jeder andere Netflix-Pfad bleiben draußen. */
+  /^https:\/\/www\.netflix\.com\/tudum\/articles\/[a-z0-9-]+\/?$/,
 ]
 
 export function istArtikel(url: string): boolean {
@@ -102,6 +104,20 @@ export function adressenMitOffenemTermin(releases: Release[], gedaechtnis: Beleg
     for (const u of [...(r.quellen ?? []).map((q) => q.url), ...(r.sources ?? [])]) offen.set(u, (offen.get(u) ?? false) || unerledigt)
   }
   return [...offen].filter(([u, o]) => o || !gedaechtnis[u]).map(([u]) => u)
+}
+
+/**
+ * **Quellen der Ankündigungen** (`data/ankuendigungen.yaml`, Tudum-Artikel zu 220622, Daniel 06.12.2026): Eine Ankündigung ohne Kalendertermin
+ * hängt an keinem Release, ihre Quelle käme sonst nie in die Leseliste. Gelesen wird, solange der OmU-Start (`JJJJ-MM` zählt bis Monatsende)
+ * nicht vorbei ist, und einmal, wenn die Adresse noch nie gelesen wurde.
+ */
+export function adressenAusAnkuendigungen(ankuendigungen: Iterable<{ omuAb: string; quellen: string[] }>, gedaechtnis: BelegGedaechtnis, heute: string): string[] {
+  const urls = new Set<string>()
+  for (const a of ankuendigungen) {
+    const offen = heute <= (a.omuAb.length === 7 ? `${a.omuAb}-31` : a.omuAb)
+    for (const u of a.quellen) if (offen || !gedaechtnis[u]) urls.add(u)
+  }
+  return [...urls]
 }
 
 /** Leerraum, unsichtbare Zeichen und relative Zeitangaben („vor 5 Tagen", Kommentare) zählen nicht als Änderung — sie wechseln täglich, ohne dass sich der Artikel ändert (Fassung 2, 05.10.2026). */

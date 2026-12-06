@@ -12,7 +12,7 @@ export type Urteil = 'ok' | 'tot' | 'nichtauskunft'
 
 const QUELL_SCHLUESSEL = new Set(['sources', 'source', 'quelle'])
 
-/** Hosts, die ohne Browser immer 403 liefern (Crunchyroll, ADN) oder nie aus der CI abgerufen werden (aniSearch; Netflix: robots Disallow, F97). */
+/** Hosts, die ohne Browser immer 403 liefern (Crunchyroll, ADN) oder nie aus der CI abgerufen werden (aniSearch; Netflix: robots Disallow, F97). Auch Tudum-Artikel (F174, 06.12.2026) holt nur der Lauf „Belege lesen“, nicht diese Prüfung: Daniels Ja gilt dem Lesen als Beleg. */
 const AUSGELASSEN = [/(^|\.)crunchyroll\.com$/, /(^|\.)animationdigitalnetwork\.(com|de)$/, /(^|\.)anisearch\.[a-z]+$/, /(^|\.)netflix\.com$/]
 
 /** Ob eine Adresse nicht abgerufen wird: Ausnahme-Host oder keine http(s)-Adresse. */

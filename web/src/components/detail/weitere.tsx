@@ -1,6 +1,7 @@
 import { type Title } from '@shared/types.ts'
 import { AufklappKopf } from './aufklapp-kopf.tsx'
 import { useLang } from '../../lib/i18n.tsx'
+import { kuerzungsHover } from '../../lib/titel-bei-kuerzung.ts'
 import { useState, Fragment, useEffect, useRef, useMemo } from 'react'
 import { eindeutschenStaffel, anzeigeName } from '@shared/titles.ts'
 import { type Voices, loadVoices, type Dataset, loadCartoons, loadAllTitles } from '../../lib/data.ts'
@@ -298,7 +299,7 @@ export function AehnlicheKachel({ v, onOpenTitle, merkmalName }: { v: ReturnType
         )}
         {/* Name oben, Chips darunter im Fluss; die Kachel wächst, statt dass Chips den Titel überdecken. */}
         <span className="flex min-w-0 flex-1 flex-col justify-between gap-1 py-0.5">
-          <span className="line-clamp-3 text-t3 font-semibold text-ak-text">
+          <span className="line-clamp-3 text-t3 font-semibold text-ak-text" {...kuerzungsHover(anzeigeName(v.title))}>
             {anzeigeName(v.title)}
           </span>
           <span className="flex flex-wrap gap-1">

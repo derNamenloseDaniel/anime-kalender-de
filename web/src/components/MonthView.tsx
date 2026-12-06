@@ -3,6 +3,7 @@ import { useMemo, type CSSProperties } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
 import { PLATFORMS } from '@shared/types.ts'
 import type { Dataset } from '../lib/data.ts'
+import { kuerzungsHover } from '../lib/titel-bei-kuerzung.ts'
 import { addDays, diffDays, formatDate, startOfMonth, startOfWeek, todayIso, weekdayName } from '@shared/time.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { useAbSm } from '../lib/use-breit.ts'
@@ -357,7 +358,7 @@ export function TerminZeile({ ev, p, gross }: { ev: ReleaseEvent; p: MonatProps;
           )}
           {ev.premiere && <PremiereMarke platform={ev.platform} vorher={ev.premiereVorher} className="px-1.5" />}
         </span>
-        <span className="line-clamp-2 text-[13px] font-bold leading-snug text-ak-text">{ev.name}</span>
+        <span className="line-clamp-2 text-[13px] font-bold leading-snug text-ak-text" {...kuerzungsHover(ev.name)}>{ev.name}</span>
         <span className="text-xs text-ak-leise">
           {kachel ? <AnbieterAngaben kachel={kachel} t={t} /> : anbieterZeile(ev, t, p.buendel?.get(ev.id), a)}
         </span>

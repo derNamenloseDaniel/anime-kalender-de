@@ -36,12 +36,12 @@
     "anzahl": 6
   },
   "https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e": {
-    "am": "2026-11-18",
-    "anzahl": 6
+    "am": "2026-12-06",
+    "anzahl": 7
   },
   "https://www.disneyplus.com/browse/entity-81a4b821-1dbe-4ecc-9e01-57a7941982c3": {
-    "am": "2026-11-18",
-    "anzahl": 8
+    "am": "2026-12-06",
+    "anzahl": 9
   },
   "https://www.disneyplus.com/de-de/browse/entity-5ecc8b00-79fd-4c1a-81ed-f44260ef38d4": {
     "am": "2026-11-23",
@@ -70,5 +70,9 @@
   "https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/": {
     "am": "2026-12-01",
     "anzahl": 12
+  },
+  "https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb": {
+    "am": "2026-12-06",
+    "anzahl": 1
   }
 }

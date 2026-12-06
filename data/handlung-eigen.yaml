@@ -249,6 +249,17 @@
     - name: aniSearch (Phase 1)
       url: https://www.anisearch.de/anime/20466
 
+- id: 220622 # STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE (2027, ONA, 12 Folgen, Netflix-Start 25.06.2027)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Etappen vier bis sechs der Netflix-Umsetzung von „Steel Ball Run“, der siebten Geschichte der JoJo-Reihe (david production). Zwölf Folgen erscheinen ab dem 25. Juni 2027 jeden Freitag. Schauplatz ist das Amerika des Jahres 1890, wo beim Steel Ball Run, einem Rennen über rund 4000 Meilen quer durch das Land, 50 Millionen Dollar Preisgeld winken. Mit dabei sind der gelähmte frühere Jockey Johnny Joestar und der undurchsichtige Gyro Zeppeli. Auf der vierten Etappe reiten die beiden über die Prärie in Richtung Kansas City. In einem unheimlichen Wald kommen sie trotz aller Mühe immer wieder an derselben Stelle heraus, und ein Fremder behauptet, nur sein Tod öffne ihnen den Weg. Ab dieser Etappe treten neue Figuren auf.
+  quellen:
+    - name: Netflix Tudum
+      url: https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news
+    - name: Crunchyroll News
+      url: https://www.crunchyroll.com/news/latest/2026/12/4/steel-ball-run-jojo-s-bizarre-adventure-4th-stage-anime-trailer
+
 - id: 199029 # Rent-a-Girlfriend: Staffel 5 (2026, ONA, 12 Folgen)
   umfang: reihe
   lizenz: CC BY-SA 4.0

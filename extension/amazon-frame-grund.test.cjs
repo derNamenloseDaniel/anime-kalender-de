@@ -81,7 +81,7 @@ function ladeFrame({ pfad, titel, text }) {
     clearInterval() {},
     setTimeout: (fn, ms) => { w.zeitgeber.push({ fn, ms }); return 0 },
     console: { log() {}, warn: (...a) => w.warnungen.push(a.join(' ')), error() {} },
-    performance: { now: () => Date.now() },
+    performance: { now: () => w.uhr },
     navigator: { clipboard: { writeText: () => Promise.resolve() } },
   }
   sandkasten.Date = class extends Date {

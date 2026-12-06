@@ -31,7 +31,7 @@ pruefe('die Ankündigung 220622 steht in data/ankuendigungen.yaml (offen, voller
 pruefe('genau ein kuratierter Eintrag führt 220622 (sonst bleibt er nur im Katalog oder erscheint doppelt)', eintraege.length === 1, eintraege.map((x) => x.slug))
 pruefe('Anbieter wie in der Ankündigung', !!e && e.platform === ank?.platform, e?.platform)
 pruefe('Starttag wie in der Ankündigung', !!e && e.schedule?.firstEpisodeDate === ank?.omuAb, e?.schedule?.firstEpisodeDate)
-pruefe('jede Quelle der Ankündigung steht am Eintrag', !!e && !!ank && ank.quellen.every((q) => e.sources.includes(q)), e?.sources)
+pruefe('jede Quelle der Ankündigung steht am Eintrag', !!e && !!ank && ank.quellen.every((q) => e.sources?.includes(q)), e?.sources)
 pruefe('Sprache bleibt offen (die Quelle nennt keine deutsche Fassung)', e?.sprache === 'offen', e?.sprache)
 pruefe('keine erfundene Uhrzeit', !!e && e.schedule?.time === undefined && !e.schedule?.timeSighting && !e.schedule?.zeiten, e?.schedule)
 pruefe('keine erfundene Folgennummer, Folgenzahl nur die belegten 12', !!e && e.schedule?.firstEpisodeNumber === undefined && (e.schedule?.episodeCount ?? 12) === 12, e?.schedule)

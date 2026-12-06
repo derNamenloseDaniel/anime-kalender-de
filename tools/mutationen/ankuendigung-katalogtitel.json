@@ -225,8 +225,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "if (offen) [neben, nebenTitel]",
-        "ersetze": "if (false && offen) [neben, nebenTitel]"
+        "suche": ": offen ? ankuendigungOffenZeile(offen, T) :",
+        "ersetze": ": false ? ankuendigungOffenZeile(offen, T) :"
       }
     ],
     "tests": [

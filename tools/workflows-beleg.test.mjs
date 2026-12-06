@@ -112,7 +112,7 @@ function repo() {
 {
   const kette = [...readFileSync(join(tools, '..', 'package.json'), 'utf8').matchAll(/check:wachen": "([^"]+)"/g)][0][1]
   const skripte = [...kette.matchAll(/node (tools\/[\w.-]+\.mjs)/g)].map((m) => m[1]).filter((s) => !s.endsWith('tests-alle.mjs'))
-  ok(skripte.length === 4, `check:wachen: 4 Skripte (check:workflows = Wachen + tests-alle) (${skripte.join(', ')})`)
+  ok(skripte.length === 5, `check:wachen: 5 Skripte (check:workflows = Wachen + tests-alle) (${skripte.join(', ')})`)
   // Meldungstext, keine Lesung (tools/check-workflows.mjs: Hinweis auf die Prüfliste).
   const NUR_GENANNT = new Set(['anbieter-vorschlaege.json', 'crunchyroll-woche.json'].map((n) => `tools/check-workflows.mjs|${['data', n].join('/')}`))
   const literal = new RegExp(`${['data', ''].join('/')}[\\w./-]+\\.(?:json|jsonl|yaml|md)`, 'g')

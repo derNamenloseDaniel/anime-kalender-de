@@ -9,6 +9,12 @@
   { "name": "PR-Prüfung weg", "datei": ".github/workflows/mutationsprobe.yml", "suche": "[ -z \"$PR\" ] || { echo \"pr muss eine Zahl sein: $PR\"; exit 2; }", "ersetze": "true" },
   { "name": "Pfadprüfung weg", "datei": ".github/workflows/mutationsprobe.yml", "suche": "*..*|/*)", "ersetze": "NIE)" },
   { "name": "Schreibrecht im Lauf-Job", "datei": ".github/workflows/mutationsprobe.yml", "suche": "    timeout-minutes: 50\n", "ersetze": "    timeout-minutes: 50\n    permissions:\n      pull-requests: write\n" },
-  { "name": "Exit verschluckt", "datei": ".github/workflows/mutationsprobe.yml", "suche": "exit \"$code\"", "ersetze": "exit 0" },
+  { "name": "Exit verschluckt", "datei": ".github/workflows/mutationsprobe.yml", "suche": "echo \"code=$code\" >> \"$GITHUB_OUTPUT\"", "ersetze": "true" },
+  { "name": "Befund Überlebende: falscher Code", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": "if: ${{ steps.lauf.outputs.code == '1' }}", "ersetze": "if: ${{ steps.lauf.outputs.code == '9' }}" },
+  { "name": "Befund Grundlauf: falscher Code", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": "if: ${{ steps.lauf.outputs.code == '2' }}", "ersetze": "if: ${{ steps.lauf.outputs.code == '9' }}" },
+  { "name": "Befund Absturz: Exit 2 doppelt", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": " && steps.lauf.outputs.code != '2' }}", "ersetze": " }}" },
+  { "name": "Befund Absturz: Schritt davor rot zählt mit", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": "steps.lauf.outputs.code != '' && ", "ersetze": "" },
+  { "name": "Befund-Schritt bleibt grün", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": "kein Mutantenbefund.\"\n          exit 1", "ersetze": "kein Mutantenbefund.\"\n          exit 0" },
+  { "name": "Lauftitel ohne Zweig", "tests": ["node tools/mutationsprobe-workflow.test.mjs"], "datei": ".github/workflows/mutationsprobe.yml", "suche": "@ ${{ inputs.kopf || inputs.zweig }}", "ersetze": "@ ${{ inputs.kopf }}" },
   { "name": "Fallback ohne Ergebnis weg", "datei": ".github/workflows/mutationsprobe.yml", "suche": "if [ ! -f ergebnis/ergebnis.md ]; then", "ersetze": "if false; then" }
 ]

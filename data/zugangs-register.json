@@ -99,6 +99,7 @@
         "claude-wache-urteil.yml",
         "claude-verpasst-recherche.yml",
         "crunchyroll-nachholen.yml",
+        "d1-migrationen.yml",
         "d1-verbrauch.yml",
         "daten-auf-abruf.yml",
         "delta-wache.yml",
@@ -387,6 +388,7 @@
       "ort": "github-secret",
       "wofuer": "Cloudflare-API-Token „anime-kalender-deploy“ (D1, Workers Scripts, Account Settings) für die Verbrauchswache und den D1-Export der Meldungskopie (der Export braucht D1-Schreibrecht).",
       "workflows": [
+        "d1-migrationen.yml",
         "d1-verbrauch.yml",
         "deploy.yml",
         "meldungskopie.yml"
@@ -407,6 +409,7 @@
       "ort": "github-secret",
       "wofuer": "Lese-Token für die D1-Analytics (wrangler d1 insights).",
       "workflows": [
+        "d1-migrationen.yml",
         "d1-verbrauch.yml"
       ],
       "gueltig": {

@@ -21,7 +21,7 @@ export function istGekuerzt(el: KuerzbaresElement): boolean {
 export function kuerzungsHover(name: string): { onMouseEnter: (e: { currentTarget: KuerzbaresElement }) => void } {
   return {
     onMouseEnter: (e) => {
-      if (istGekuerzt(e.currentTarget)) e.currentTarget.setAttribute('title', name)
+      if (istGekuerzt(e.currentTarget)) e.currentTarget.setAttribute('title', name) // title-ok: nur bei Kürzung, Wunsch von Daniel 06.12.2026; Tooltip-Bauteil wäre je Karte ein Zusatzbaum
       else e.currentTarget.removeAttribute('title')
     },
   }

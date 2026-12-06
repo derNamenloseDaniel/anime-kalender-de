@@ -12,12 +12,12 @@ import { mediaByMalIds, searchMedia, type AniListMedia, eintragNochOffen, istQue
 import { MANGEL_GRENZE_KENNUNG, stempeln, zuHolen } from './lib/anilist-mangel.ts'
 import { todayIso } from '../shared/time.ts'
 import { ausAnisearchDubs, ausAnisearchHand } from './lib/anisearch-synchro-ids.ts'
-import { kuratierteAbrufliste } from './lib/abrufliste.ts'
+import { ankuendigungsKennungen, kuratierteAbrufliste } from './lib/abrufliste.ts'
 import { holeAnisearchCover } from './lib/anisearch-cover.ts'
 import { loadCurated, loadSynchroVonHand } from './lib/curated.ts'
 import { lookupTmdb, type TmdbInfo } from './lib/tmdb.ts'
 import { FRIST_TAGE, streicheAbgelaufenes, tmdbJsonEintrag, tmdbJsonFaellig } from './lib/tmdb-ablauf.ts'
-import { loadEnv, fetchJson, log, readJson, warn, writeJson } from './lib/util.ts'
+import { loadEnv, fetchJson, log, readJson, ROOT, warn, writeJson } from './lib/util.ts'
 
 const args = process.argv.slice(2)
 const FORCE = args.includes('--force')
@@ -155,7 +155,7 @@ async function holeKuratierteNach(cached: Record<string, AniListMedia>, resolved
   const byAniId = readJson<Record<string, AniListMedia>>('data/cache/anilist-by-id.json', {})
   /* Titel mit Handbeleg (`data/synchro-von-hand.yaml`) kommen über denselben Weg in den Bestand. */
   const handIds = [...loadSynchroVonHand().map((e) => e.anilistId), ...ausAnisearchDubs(Object.values(cached)), ...ausAnisearchHand(Object.values(cached))]
-  const alleIds = kuratierteAbrufliste(resolved, handIds)
+  const alleIds = kuratierteAbrufliste(resolved, handIds, ankuendigungsKennungen(ROOT))
   const neededIds = FORCE ? alleIds : zuHolen(byAniId, alleIds, nochOffen, heute, MANGEL_GRENZE_KENNUNG)
   if (!SKIP_ANILIST && neededIds.length > 0) {
     log(`AniList: ${neededIds.length} kuratierte Titel nachladen`)

@@ -1,62 +1,35 @@
-// Verhalten: gekürzte Kartentitel zeigen beim Darüberfahren den ganzen Namen als `title` (Daniel, 06.12.2026).
-// Ohne DOM: das Element ist ein Attrappe mit den Maßen, die der Helfer liest; die Karte läuft mit einem kleinen Hook-Verteiler.
+// Verhalten: gekürzte Kartentitel zeigen beim Darüberfahren den ganzen Namen in unserer eigenen Blase, nie als natives `title`
+// (Daniel, 06.12.2026: „keine normale title tooltip erlaubt“). Ohne DOM: Elemente sind Attrappen mit den Maßen, die der Helfer
+// liest; die Bauteile laufen mit einem kleinen Hook-Verteiler, der Zustand hält und neu zeichnen lässt.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as React from 'react'
 import ts from 'typescript'
 import type { ReleaseEvent } from '../shared/types.ts'
-import { kuerzungsHover, istGekuerzt, type KuerzbaresElement } from '../web/src/lib/titel-bei-kuerzung.ts'
+import { kuerzungsHinweis, istGekuerzt, type KuerzbaresElement } from '../web/src/lib/titel-bei-kuerzung.ts'
+import { KuerzungsHinweisFlaeche } from '../web/src/components/hinweis-flaeche.tsx'
+import { TooltipBlase } from '../web/src/components/tooltip-blase.tsx'
 import { PosterKarte } from '../web/src/components/kalender/PosterKarte.tsx'
 
 const NAME = 'Rascal Does Not Dream of Bunny Girl Senpai'
+const MARKE = '[data-hinweis-kuerzung]'
 
-/** Ein Element mit setzbaren Maßen und einem `title`, das nur über set-/removeAttribute entsteht. */
-function element(m: { sh: number; ch: number; sw: number; cw: number }) {
-  const attr = new Map<string, string>()
-  const el = {
-    scrollHeight: m.sh,
-    clientHeight: m.ch,
-    scrollWidth: m.sw,
-    clientWidth: m.cw,
-    setAttribute: (n: string, w: string) => void attr.set(n, w),
-    removeAttribute: (n: string) => void attr.delete(n),
-  }
-  return { el: el as KuerzbaresElement & typeof el, titel: () => attr.get('title') }
-}
-const hover = (name: string, e: { el: KuerzbaresElement }) => kuerzungsHover(name).onMouseEnter({ currentTarget: e.el })
-
-// gekürzt in der Höhe (line-clamp) → voller Name
-const hoch = element({ sh: 80, ch: 40, sw: 100, cw: 100 })
-hover(NAME, hoch)
-assert.equal(hoch.titel(), NAME, 'in der Höhe gekürzt: title = voller Name')
-
-// gekürzt in der Breite (truncate) → voller Name
-const breit = element({ sh: 20, ch: 20, sw: 300, cw: 100 })
-hover(NAME, breit)
-assert.equal(breit.titel(), NAME, 'in der Breite gekürzt: title = voller Name')
-
-// nicht gekürzt → kein title
-const ganz = element({ sh: 40, ch: 40, sw: 100, cw: 100 })
-hover(NAME, ganz)
-assert.equal(ganz.titel(), undefined, 'nicht gekürzt: kein title')
+const mass = (m: { sh: number; ch: number; sw: number; cw: number }): KuerzbaresElement => ({ scrollHeight: m.sh, clientHeight: m.ch, scrollWidth: m.sw, clientWidth: m.cw })
 
 // Rundung: genau 1 px Überhang gilt noch nicht als gekürzt, 2 px schon
-assert.equal(istGekuerzt(element({ sh: 41, ch: 40, sw: 100, cw: 100 }).el), false, '1 px Überhang ist Rundung')
-assert.equal(istGekuerzt(element({ sh: 42, ch: 40, sw: 100, cw: 100 }).el), true, '2 px Überhang ist gekürzt')
-assert.equal(istGekuerzt(element({ sh: 20, ch: 20, sw: 101, cw: 100 }).el), false, '1 px Breite ist Rundung')
-assert.equal(istGekuerzt(element({ sh: 20, ch: 20, sw: 102, cw: 100 }).el), true, '2 px Breite ist gekürzt')
+assert.equal(istGekuerzt(mass({ sh: 41, ch: 40, sw: 100, cw: 100 })), false, '1 px Überhang ist Rundung')
+assert.equal(istGekuerzt(mass({ sh: 42, ch: 40, sw: 100, cw: 100 })), true, '2 px Überhang ist gekürzt')
+assert.equal(istGekuerzt(mass({ sh: 20, ch: 20, sw: 101, cw: 100 })), false, '1 px Breite ist Rundung')
+assert.equal(istGekuerzt(mass({ sh: 20, ch: 20, sw: 102, cw: 100 })), true, '2 px Breite ist gekürzt')
 
-// erst gekürzt, dann (breiteres Fenster) nicht mehr → title wieder weg
-const wechsel = element({ sh: 80, ch: 40, sw: 100, cw: 100 })
-hover(NAME, wechsel)
-assert.equal(wechsel.titel(), NAME)
-wechsel.el.scrollHeight = 40
-hover(NAME, wechsel)
-assert.equal(wechsel.titel(), undefined, 'nicht mehr gekürzt: title wieder weg')
+// Die Attribute: voller Name als data-hinweis, dazu die Marke; nie ein natives title.
+const attribute = kuerzungsHinweis(NAME)
+assert.deepEqual(attribute, { 'data-hinweis': NAME, 'data-hinweis-kuerzung': '' })
+assert.equal('title' in attribute, false, 'kein natives title')
 
-// Komponente: der Handler hängt am Titel der Poster-Karte (und an der ausgeblendeten Karte)
-type Knoten = { props?: { children?: unknown; [k: string]: unknown } }
+// Ein Verteiler für Hooks: Zustand je Aufruf-Reihenfolge, Neuzeichnen nach jeder Zustandsänderung.
 const INTERN = (React as unknown as Record<string, { H: unknown }>).__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
+type Knoten = { type?: unknown; props?: { children?: unknown; [k: string]: unknown } }
 function alle(baum: unknown, fund: Knoten[] = []): Knoten[] {
   if (Array.isArray(baum)) baum.forEach((k) => alle(k, fund))
   else if (baum && typeof baum === 'object') {
@@ -65,12 +38,76 @@ function alle(baum: unknown, fund: Knoten[] = []): Knoten[] {
   }
   return fund
 }
-function zeichne(p: Record<string, unknown>): unknown {
-  let platz = 0
+function laufe<P>(komponente: (p: P) => unknown, props: P) {
+  const zellen: unknown[] = []
+  let stelle = 0
+  const dispatcher = {
+    useState: (s: unknown) => {
+      const i = stelle++
+      if (!(i in zellen)) zellen[i] = typeof s === 'function' ? (s as () => unknown)() : s
+      return [zellen[i], (n: unknown) => void (zellen[i] = typeof n === 'function' ? (n as (v: unknown) => unknown)(zellen[i]) : n)]
+    },
+    useRef: (s: unknown) => {
+      const i = stelle++
+      if (!(i in zellen)) zellen[i] = { current: s }
+      return zellen[i]
+    },
+    useId: () => 'id',
+    useEffect: () => void stelle++,
+    useLayoutEffect: () => void stelle++,
+    useContext: (c: { _currentValue: unknown }) => c._currentValue,
+    useMemo: (f: () => unknown) => f(),
+    useCallback: (f: unknown) => f,
+    useSyncExternalStore: (_: unknown, g: () => unknown) => g(),
+  }
+  return () => {
+    stelle = 0
+    INTERN.H = dispatcher
+    try {
+      return komponente(props)
+    } finally {
+      INTERN.H = null
+    }
+  }
+}
+
+// Die gemeinsame Fläche: gekürzt → eigene Blase mit vollem Namen; nicht gekürzt → keine Blase; Wegfahren → Blase weg.
+const anker = (m: KuerzbaresElement) =>
+  ({ ...m, hasAttribute: (n: string) => n === 'data-hinweis-kuerzung', dataset: { hinweis: NAME }, contains: () => false }) as unknown
+const ereignis = (el: unknown, gesehen: string[] = []) =>
+  ({ target: { closest: (sel: string) => (gesehen.push(sel), sel === MARKE ? el : null) }, currentTarget: { contains: () => true }, relatedTarget: null }) as never
+const blasen = (baum: unknown) => alle(baum).filter((k) => k.type === TooltipBlase)
+
+function fahre(m: KuerzbaresElement) {
+  const zeichne = laufe(KuerzungsHinweisFlaeche as unknown as (p: unknown) => unknown, { className: 'x', children: null })
+  const gesehen: string[] = []
+  const wurzel = () => zeichne() as { props: { onMouseOver: (e: never) => unknown; onMouseOut: (e: never) => unknown } }
+  wurzel().props.onMouseOver(ereignis(anker(m), gesehen))
+  const danach = zeichne()
+  return { gesehen, danach, wurzel }
+}
+
+const gekuerzt = fahre(mass({ sh: 80, ch: 40, sw: 100, cw: 100 }))
+assert.ok(gekuerzt.gesehen.includes(MARKE), 'die Fläche sucht nur Anker mit der Kürzungs-Marke')
+assert.equal(blasen(gekuerzt.danach).length, 1, 'in der Höhe gekürzt: eigene Blase')
+assert.equal(blasen(gekuerzt.danach)[0].props!.text, NAME, 'die Blase zeigt den vollen Namen')
+
+const schmal = fahre(mass({ sh: 20, ch: 20, sw: 300, cw: 100 }))
+assert.equal(blasen(schmal.danach)[0]?.props!.text, NAME, 'in der Breite gekürzt: eigene Blase')
+
+const ganz = fahre(mass({ sh: 40, ch: 40, sw: 100, cw: 100 }))
+assert.equal(blasen(ganz.danach).length, 0, 'nicht gekürzt: keine Blase')
+
+// Wegfahren schließt die Blase.
+gekuerzt.wurzel().props.onMouseOut(ereignis(null))
+assert.equal(blasen(gekuerzt.wurzel()).length, 0, 'Maus weg: Blase weg')
+
+// Komponente: der Titel der Poster-Karte trägt die Attribute, kein title (auch die ausgeblendete Karte).
+function zeichnePoster(p: Record<string, unknown>): unknown {
   INTERN.H = {
     useState: (s: unknown) => [typeof s === 'function' ? (s as () => unknown)() : s, () => {}],
     useRef: (s: unknown) => ({ current: s }),
-    useEffect: () => void platz++,
+    useEffect: () => {},
     useContext: (c: { _currentValue: unknown }) => c._currentValue,
     useMemo: (f: () => unknown) => f(),
     useCallback: (f: unknown) => f,
@@ -84,26 +121,17 @@ function zeichne(p: Record<string, unknown>): unknown {
     INTERN.H = null
   }
 }
-const event = {
-  name: NAME,
-  titleId: 1,
-  platform: 'netflix',
-  releaseSlug: 's',
-  date: '2026-12-06',
-  sources: [],
-} as unknown as ReleaseEvent
-const mitHandler = (baum: unknown) => alle(baum).filter((k) => typeof k.props?.onMouseEnter === 'function' && String(k.props.className).includes('line-clamp'))
-
+const event = { name: NAME, titleId: 1, platform: 'netflix', releaseSlug: 's', date: '2026-12-06', sources: [] } as unknown as ReleaseEvent
 for (const hidden of [false, true]) {
-  const treffer = mitHandler(zeichne({ event, favorite: false, hidden, onOpen: () => {} }))
-  assert.equal(treffer.length, 1, `PosterKarte (hidden=${hidden}): genau ein gekürzter Titel mit Handler`)
-  const e = element({ sh: 80, ch: 40, sw: 100, cw: 100 })
-  const beiHover = treffer[0].props!.onMouseEnter as (x: unknown) => void
-  beiHover({ currentTarget: e.el })
-  assert.equal(e.titel(), NAME, `PosterKarte (hidden=${hidden}): Handler setzt den vollen Namen`)
+  const baum = zeichnePoster({ event, favorite: false, hidden, onOpen: () => {} })
+  const geklemmt = alle(baum).filter((k) => String(k.props?.className).includes('line-clamp'))
+  assert.equal(geklemmt.length, 1, `PosterKarte (hidden=${hidden}): genau ein gekürzter Titel`)
+  assert.equal(geklemmt[0].props!['data-hinweis'], NAME, `PosterKarte (hidden=${hidden}): voller Name als data-hinweis`)
+  assert.equal(geklemmt[0].props!['data-hinweis-kuerzung'], '', `PosterKarte (hidden=${hidden}): Kürzungs-Marke`)
+  assert.equal('title' in geklemmt[0].props!, false, `PosterKarte (hidden=${hidden}): kein natives title`)
 }
 
-// Verdrahtung aller übrigen Stellen: jedes Element mit `line-clamp` trägt `{...kuerzungsHover(…)}` (Syntaxbaum, ohne Rendern).
+// Verdrahtung aller übrigen Stellen: jedes Element mit `line-clamp` trägt `{...kuerzungsHinweis(…)}` (Syntaxbaum, ohne Rendern).
 const STELLEN: Record<string, number> = {
   'kalender/PosterKarte.tsx': 2,
   'db-karte-teile.tsx': 1,
@@ -116,9 +144,9 @@ const STELLEN: Record<string, number> = {
   'empfehlung/Vorschlaege.tsx': 1,
   'empfehlung/Fortsetzen.tsx': 1,
 }
-const wurzel = new URL('../web/src/components/', import.meta.url)
+const wurzelPfad = new URL('../web/src/components/', import.meta.url)
 for (const [datei, erwartet] of Object.entries(STELLEN)) {
-  const text = readFileSync(new URL(datei, wurzel), 'utf8')
+  const text = readFileSync(new URL(datei, wurzelPfad), 'utf8')
   const quelle = ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   let geklemmt = 0
   let verdrahtet = 0
@@ -127,14 +155,17 @@ for (const [datei, erwartet] of Object.entries(STELLEN)) {
       const klasse = n.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText() === 'className')
       if (klasse?.getText().includes('line-clamp')) {
         geklemmt++
-        if (n.attributes.properties.some((a) => ts.isJsxSpreadAttribute(a) && a.expression.getText().startsWith('kuerzungsHover('))) verdrahtet++
+        if (n.attributes.properties.some((a) => ts.isJsxSpreadAttribute(a) && a.expression.getText().startsWith('kuerzungsHinweis('))) verdrahtet++
       }
     }
     ts.forEachChild(n, gehe)
   }
   gehe(quelle)
   assert.equal(geklemmt, erwartet, `${datei}: ${erwartet} gekürzte Elemente erwartet, ${geklemmt} gefunden`)
-  assert.equal(verdrahtet, geklemmt, `${datei}: jedes gekürzte Element braucht kuerzungsHover`)
+  assert.equal(verdrahtet, geklemmt, `${datei}: jedes gekürzte Element braucht kuerzungsHinweis`)
 }
+
+// Die Fläche muss um die App liegen, sonst bleibt jeder Hinweis stumm.
+assert.match(readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8'), /<KuerzungsHinweisFlaeche\b/, 'App.tsx: Fläche eingebaut')
 
 console.log('titel-bei-kuerzung: ok')

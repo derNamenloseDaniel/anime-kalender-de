@@ -16,6 +16,7 @@ import { AppDetail, AppInhalt, appKopf } from './components/AppBereiche.tsx'
 import { InstallDialog } from './components/InstallPrompt.tsx'
 import { DatenFehler } from './components/DatenFehler.tsx'
 import { Footer } from './components/Footer.tsx'
+import { KuerzungsHinweisFlaeche } from './components/hinweis-flaeche.tsx'
 import { StartGeruest } from './components/StartGeruest.tsx'
 import { useErstesErgebnis } from './lib/erstes-ergebnis.ts'
 
@@ -99,7 +100,7 @@ export default function App() {
   const merkliste = { favorites, hidden, onToggleFavorite: toggle, onToggleHidden: toggleHidden }
 
   return (
-    <div className={`flex min-h-full flex-col ${fussAbstand(route.view)}`}>
+    <KuerzungsHinweisFlaeche className={`flex min-h-full flex-col ${fussAbstand(route.view)}`}>
       {kopf}
       <EinstellungenLazy
         offen={einstellungenOffen}
@@ -127,7 +128,7 @@ export default function App() {
       <InstallDialog />
 
       {!!route.title && voll && <AppDetail {...merkliste} data={data} route={route} navigate={navigate} titleId={route.title} />}
-    </div>
+    </KuerzungsHinweisFlaeche>
   )
 }
 

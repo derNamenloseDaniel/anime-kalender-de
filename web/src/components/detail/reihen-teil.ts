@@ -17,13 +17,18 @@ export function kuenftig(m: Pick<FranchiseMember, 'ohneSynchro' | 'jpStatus' | '
   )
 }
 
+/** Ein Teil, der gemessen an `today` (ISO-Tag, nie die Uhr) noch nicht erschienen ist: künftig oder mit Starttermin nach `today`. */
+export function nochNichtErschienen(m: Pick<FranchiseMember, 'ohneSynchro' | 'jpStart' | 'jpStatus' | 'jpYear'>, today: string): boolean {
+  return kuenftig(m, Number(today.slice(0, 4))) || erscheintErst(m, today)
+}
+
 /**
  * Ein Teil ohne belegte deutsche Synchro, der schon erschienen sein sollte: die Karte trägt „🇩🇪 ✕“, der Reiter einen gestrichelten Rand.
- * Ein künftiger oder geplanter Teil ist kein Befund, er trägt „Geplant“ (`SynchroMarke`; Daniel, 10.10.2026). Jahr und Starttermin
- * messen sich an `today` (ISO-Tag), nie an der Uhr.
+ * Ein künftiger oder geplanter Teil ist kein Befund, er trägt „Geplant“ (`SynchroMarke`; Daniel, 10.10.2026); sein Reiter ist aus
+ * einem anderen Grund gestrichelt (`nochNichtErschienen`). Jahr und Starttermin messen sich an `today` (ISO-Tag), nie an der Uhr.
  */
 export function ohneDeutscheSynchro(m: Pick<FranchiseMember, 'ohneSynchro' | 'jpStart' | 'jpStatus' | 'jpYear'>, today: string): boolean {
-  return Boolean(m.ohneSynchro) && !kuenftig(m, Number(today.slice(0, 4))) && !erscheintErst(m, today)
+  return Boolean(m.ohneSynchro) && !nochNichtErschienen(m, today)
 }
 
 /**

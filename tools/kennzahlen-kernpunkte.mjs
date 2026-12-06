@@ -5,7 +5,7 @@
  * Die Berichte sind lokal ausgeschlossen (nicht im Repo): die yaml ist die committete Fassung.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 
@@ -60,12 +60,14 @@ function tagesberichte(ordner) {
   const monate = readdirSync(ordner, { withFileTypes: true })
     .filter((e) => e.isDirectory() && MONATSORDNER.test(e.name))
     .map((e) => resolve(ordner, e.name))
-  const nachName = (a, b) => (basename(a[1]) < basename(b[1]) ? -1 : basename(a[1]) > basename(b[1]) ? 1 : 0)
+  // Schlüssel „Name, Zeilenumbruch, Pfad“: Standardsortierung ordnet nach Dateiname wie zuvor readdirSync().sort(), über Ordner hinweg.
   return [ordner, ...monate]
     .flatMap((o) => readdirSync(o)
       .filter((name) => tagAusDateiname(name) && name.endsWith('.md'))
-      .map((name) => [tagAusDateiname(name), resolve(o, name)]))
-    .sort(nachName)
+      .map((name) => `${name}\n${resolve(o, name)}`))
+    .sort()
+    .map((schluessel) => schluessel.split('\n'))
+    .map(([name, pfad]) => [tagAusDateiname(name), pfad])
 }
 
 /** Bestand (yaml-Objekt) um alle Berichte im Ordner ergänzen; ein Bericht ersetzt den Eintrag seines Tags. */

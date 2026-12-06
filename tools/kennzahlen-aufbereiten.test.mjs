@@ -118,6 +118,8 @@ assert.deepEqual(ergaenze(bestand, resolve(tmp, 'gibt-es-nicht')), bestand, 'feh
 // Monatsordner (berichte/JJJJ-MM/) zählen; andere Unterordner, tiefere Ebenen und eine Datei mit Monatsnamen nicht.
 mkdirSync(resolve(tmp, '2026-12', 'tief'), { recursive: true })
 mkdirSync(resolve(tmp, 'bilder'))
+mkdirSync(resolve(tmp, '2026-12-alt'))
+writeFileSync(resolve(tmp, '2026-12-alt', 'tagesbericht-2026-12-05.md'), '## Was geschafft wurde\n- Z\n')
 writeFileSync(resolve(tmp, '2026-11'), 'kein Ordner')
 writeFileSync(resolve(tmp, '2026-12', 'tagesbericht-2026-12-01.md'), '## Was geschafft wurde\n- M\n')
 writeFileSync(resolve(tmp, 'bilder', 'tagesbericht-2026-12-02.md'), '## Was geschafft wurde\n- X\n')
@@ -125,7 +127,7 @@ writeFileSync(resolve(tmp, '2026-12', 'tief', 'tagesbericht-2026-12-03.md'), '##
 writeFileSync(resolve(tmp, 'tagesbericht-2026-12-04-b.md'), '## Was geschafft wurde\n- spaet\n')
 writeFileSync(resolve(tmp, '2026-12', 'tagesbericht-2026-12-04-a.md'), '## Was geschafft wurde\n- frueh\n')
 const mitMonaten = ergaenze({}, tmp)
-assert.deepEqual(Object.keys(mitMonaten), ['2026-11-05', '2026-12-01', '2026-12-04'], 'Monatsordner zählt, bilder/ und tiefere Ebenen nicht')
+assert.deepEqual(Object.keys(mitMonaten), ['2026-11-05', '2026-12-01', '2026-12-04'], 'Monatsordner zählt; bilder/, 2026-12-alt/ und tiefere Ebenen nicht')
 assert.deepEqual(mitMonaten['2026-12-01'].geschafft, ['M'], 'Bericht aus dem Monatsordner')
 assert.deepEqual(mitMonaten['2026-12-04'].geschafft, ['spaet'], 'gleicher Tag: der im Namen spätere Bericht gilt, egal in welchem Ordner')
 for (const tag of ['2026-11-08', '2026-11-13', '2026-11-14']) {

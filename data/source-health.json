@@ -6,8 +6,8 @@
     "lastError": "keine Folge mit vde gefunden"
   },
   "anime2you": {
-    "lastOk": "2026-12-05T23:01:45.797Z",
-    "lastRun": "2026-12-05T23:01:45.797Z",
+    "lastOk": "2026-12-06T01:01:38.891Z",
+    "lastRun": "2026-12-06T01:01:38.891Z",
     "lastCount": 37
   },
   "anisearch": {
@@ -84,7 +84,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-04T18:24:20.445Z",
-    "lastRun": "2026-12-05T23:13:36.293Z",
+    "lastRun": "2026-12-06T03:04:57.340Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -113,14 +113,14 @@
     "lastCount": 7
   },
   "vorfaelle": {
-    "lastOk": "2026-12-05T23:13:32.543Z",
-    "lastRun": "2026-12-05T23:13:32.543Z",
+    "lastOk": "2026-12-06T03:04:52.781Z",
+    "lastRun": "2026-12-06T03:04:52.781Z",
     "lastCount": 0,
     "leerSeit": "2026-12-04T18:24:14.999Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-05T23:01:30.469Z",
-    "lastRun": "2026-12-05T23:01:30.469Z",
+    "lastOk": "2026-12-06T01:01:24.796Z",
+    "lastRun": "2026-12-06T01:01:24.796Z",
     "lastCount": 229
   },
   "cartoons": {
@@ -139,8 +139,8 @@
     "lastCount": 27
   },
   "tv-programm": {
-    "lastOk": "2026-12-05T23:01:50.845Z",
-    "lastRun": "2026-12-05T23:01:50.845Z",
+    "lastOk": "2026-12-06T01:01:42.882Z",
+    "lastRun": "2026-12-06T01:01:42.882Z",
     "lastCount": 234
   },
   "tv-de": {
@@ -150,8 +150,8 @@
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2026-12-05T04:11:12.872Z",
-    "lastRun": "2026-12-05T04:11:12.872Z",
+    "lastOk": "2026-12-06T02:13:36.444Z",
+    "lastRun": "2026-12-06T02:13:36.444Z",
     "lastCount": 24
   },
   "wikipedia-folgen": {
@@ -175,18 +175,18 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-05T23:01:28.907Z",
-    "lastRun": "2026-12-05T23:01:28.907Z",
+    "lastOk": "2026-12-06T01:01:23.266Z",
+    "lastRun": "2026-12-06T01:01:23.266Z",
     "lastCount": 65
   },
   "adn-news": {
-    "lastOk": "2026-12-05T02:01:06.557Z",
-    "lastRun": "2026-12-05T02:01:06.557Z",
-    "lastCount": 63
+    "lastOk": "2026-12-06T02:01:09.862Z",
+    "lastRun": "2026-12-06T02:01:09.862Z",
+    "lastCount": 62
   },
   "messbelege": {
-    "lastOk": "2026-12-05T23:01:48.757Z",
-    "lastRun": "2026-12-05T23:01:48.757Z",
+    "lastOk": "2026-12-06T01:01:41.688Z",
+    "lastRun": "2026-12-06T01:01:41.688Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

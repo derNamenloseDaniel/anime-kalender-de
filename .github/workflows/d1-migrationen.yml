@@ -1,0 +1,143 @@
+name: D1-Migrationen einspielen
+
+# **Additive Worker-Migrationen kommen ohne Daniel an die D1** (06.12.2026; Anlass: Daniel „e149 ja - permanent lösen“, E149 = Migration 067).
+#
+# Bis dahin spielte der Dirigent Migrationen lokal ein und brauchte dafür jedes Mal Daniels „ja“. Jetzt laufen Prüfung und Freigabe über
+# PR, Prüfer und Zug (die PR-Kette warnt bei nicht additiven Migrationen, `tools/d1-migration-tor.mjs pr`); eingespielt wird hier, nach dem Merge.
+#
+# **Reihenfolge:** Migration landet über die Fahrt auf `main` → dieser Workflow spielt sie ein → der Dirigent deployt den Worker.
+# Der Worker-Deploy gehört NICHT hierher (`deploy.yml`/Dirigent bleiben, wie sie sind): Ein Worker, der eine Spalte liest, die es noch
+# nicht gibt, ist schlimmer als eine Spalte, die noch niemand liest.
+#
+# **Auslöser nur `push` auf `main` mit Pfad** — kein PR (ein PR-Lauf hätte Schreibzugriff auf die echte D1), kein `workflow_dispatch`
+# (freies SQL oder ein freier Dateiname wäre ein Schreibzugriff ohne Prüfung). Die Tore (Urteilsstelle: `tools/d1-migration-tor.mjs`):
+#   1. Abgleich: offene Liste von `wrangler d1 migrations list` = die im Push neu hinzugekommenen Dateien; eine schon gebuchte Datei,
+#      die der Push ändert oder löscht, ist rot.
+#   2. Additiv-Tor: nur CREATE TABLE/INDEX IF NOT EXISTS, ALTER TABLE ADD COLUMN, Kommentare. Alles andere spielt Daniel ein.
+#   3. Budget: über 50 % des Gratis-Tageskontingents (Lesen oder Schreiben, `tools/d1-verbrauch.mjs`) wird nicht eingespielt.
+#   Danach `migrations apply` und eine zweite `migrations list`, die leer sein muss.
+# Rot zeigt sich in der Statusanzeige (Schritt „Befund melden“, wie `d1-verbrauch.yml`) und als Anmerkung im Lauf.
+#
+# **Grenze:** Folgen zwei Pushes dicht aufeinander, hält `concurrency` nur den jüngsten wartenden Lauf; dessen `before..after` kennt die
+# Migration des verworfenen nicht → Abgleich rot („offen, aber nicht im Push neu“). Das ist gewollt (lieber rot als raten): Daniel
+# oder der Dirigent spielt diese eine ein (`betrieb.md`, „D1-Migrationen über CI“).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/migrations/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-migrationen
+  cancel-in-progress: false
+
+jobs:
+  einspielen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # `CI=true`: `wrangler` fragt sonst vor `migrations apply` interaktiv nach.
+      CI: 'true'
+      # Der Token „anime-kalender-deploy“ hat D1-Schreibrecht (wie `meldungskopie.yml`); die Konto-Kennung ist kein Geheimnis (wie `d1-verbrauch.yml`).
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 567f5e28368c5bbcfeffad3e674b02ab
+    steps:
+      # Voller Verlauf: `before..after` des Push muss auflösbar sein.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Abhängigkeiten
+        run: npm ci --ignore-scripts
+
+      # `--no-renames`: eine Umbenennung erscheint als Löschen + Hinzufügen und fällt im Abgleich auf. Ein erster Push (before = 000…)
+      # oder ein nicht auflösbarer Stand lässt `git diff` scheitern → rot, nie „nichts geändert“.
+      - name: Dateien des Push lesen
+        shell: bash
+        env:
+          VORHER: ${{ github.event.before }}
+          NACHHER: ${{ github.sha }}
+        run: |
+          case "$VORHER" in ''|*[!0]*) ;; *) echo "::error::Push ohne Vorgänger-Stand (before = 000…): Abgleich nicht möglich — Daniel spielt ein (E-Zeile)"; exit 1 ;; esac
+          git diff --name-status --no-renames "$VORHER" "$NACHHER" -- worker/migrations > diff.txt
+          echo "Geändert unter worker/migrations:"; cat diff.txt
+
+      - name: Offene Migrationen lesen
+        shell: bash
+        working-directory: worker
+        run: npx wrangler d1 migrations list DB --remote --config wrangler.toml 2>&1 | tee ../liste.txt
+
+      - name: Abgleich
+        id: abgleich
+        shell: bash
+        run: |
+          node tools/d1-migration-tor.mjs abgleich diff.txt liste.txt offen.txt | tee -a protokoll.txt
+          if [ -s offen.txt ]; then echo "offen=ja" >> "$GITHUB_OUTPUT"; else echo "offen=nein" >> "$GITHUB_OUTPUT"; echo "Keine offene Migration — nichts zu tun." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Tor (nur additive Befehle)
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        run: node tools/d1-migration-tor.mjs tor worker/migrations offen.txt | tee -a protokoll.txt
+
+      # `d1-verbrauch.mjs` endet bei eigener Rot-Grenze mit Exit 1; die Zahlen stehen trotzdem in der Ausgabe. Das Urteil fällt das nächste
+      # Tor (Hälfte des Kontingents), und ohne Zahlen ist es rot — daher hier kein Abbruch.
+      - name: Verbrauch lesen
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if node tools/d1-verbrauch.mjs > verbrauch.txt 2>&1; then echo "d1-verbrauch.mjs: Exit 0"; else echo "d1-verbrauch.mjs: Exit $?"; fi
+          cat verbrauch.txt
+
+      - name: Budget (höchstens die Hälfte des Tageskontingents)
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        run: node tools/d1-migration-tor.mjs budget verbrauch.txt | tee -a protokoll.txt
+
+      - name: Einspielen
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        working-directory: worker
+        run: npx wrangler d1 migrations apply DB --remote --config wrangler.toml
+
+      - name: Nachprüfung (offene Liste muss leer sein)
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        working-directory: worker
+        run: |
+          npx wrangler d1 migrations list DB --remote --config wrangler.toml 2>&1 | tee ../nach.txt
+          cd .. && node tools/d1-migration-tor.mjs leer nach.txt | tee -a protokoll.txt
+
+      - name: Zusammenfassung
+        if: steps.abgleich.outputs.offen == 'ja'
+        shell: bash
+        run: |
+          echo "D1-Migrationen eingespielt: $(tr '\n' ' ' < offen.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      # Wie `d1-verbrauch.yml`: der Befund gehört in die Statusanzeige. `jq` baut das JSON (die Meldung kann Anführungszeichen tragen).
+      - name: Befund melden
+        if: failure()
+        shell: bash
+        env:
+          LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
+        run: |
+          ZAHL='Einspielen fehlgeschlagen (siehe Protokoll)'
+          if [ -f protokoll.txt ] && grep -q '^::error::' protokoll.txt; then ZAHL=$(grep -m1 '^::error::' protokoll.txt | sed 's/^::error:://'); fi
+          if [ -n "$LAUF_TOKEN" ]; then
+            jq -n --arg id "$GITHUB_RUN_ID" --arg repo "$GITHUB_REPOSITORY" --arg wf "$GITHUB_WORKFLOW" \
+              --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --arg zahl "$ZAHL" \
+              '{lauf_id:$id,repo:$repo,workflow:$wf,zustand:"fehler",url:$url,zweck:"Spielt additive Worker-Migrationen nach dem Merge in die Datenbank ein",ziel:"Offene Migrationen eingespielt und gebucht, nichts Nicht-Additives",notiz:($zahl + " — Einzelheiten im Protokoll")}' > /tmp/befund.json
+            curl -sS --max-time 10 -X POST "https://newsletter.animekalender.workers.dev/lauf" \
+              -H "Content-Type: application/json" -H "X-Lauf-Token: $LAUF_TOKEN" \
+              --data-binary @/tmp/befund.json > /dev/null \
+              || echo "Meldung an die Statusanzeige fehlgeschlagen — der rote Lauf bleibt trotzdem sichtbar." # stumm: Die Meldung ist Zugabe, der rote Lauf bleibt in Actions sichtbar
+          fi

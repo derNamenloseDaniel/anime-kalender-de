@@ -22,7 +22,7 @@ description: Einstieg in dieses Repo (anime-kalender-de) für Agenten — wo was
 4. **Live prüfen** ohne Server: Playwright (`node_modules/playwright`, Chromium installiert) gegen `https://anime-kalender.de/`, Service Worker
    blockieren (`serviceWorkers: 'block'`), Desktop 1440×900 **und** `devices['Pixel 7']`. Karten per `[aria-label^="Details zu …"]` oder
    Direktlink `/r/<slug>/` öffnen, nicht per Text (`text=` trifft zuerst Verstecktes). Auf Mobil sitzt die Suche hinter einem Symbol.
-5. **Zahlen immer messen:** `ARCHITEKTUR.md`, `TODO.md`, `ZIELE.md` sind Momentaufnahmen vom August; `meta.json` zählt Releases anders als die Datei (B-08);
+5. **Zahlen immer messen:** `ARCHITEKTUR.md`, `ZIELE.md` und das archivierte `docs/archiv/todo-quellenlage-2026-08.md` sind Momentaufnahmen vom August; `meta.json` zählt Releases anders als die Datei (B-08);
    „belegte Synchro" im Kopf der Datenbank ist keine Belegzahl (B-01).
 
 ## Werkzeugfallen (Daniels Rechner, gemessen 02.10.2026)

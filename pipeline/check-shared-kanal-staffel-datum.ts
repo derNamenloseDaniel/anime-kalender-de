@@ -5,7 +5,7 @@
  * - `erstesFreiesDatum`: der erste Tag, der nicht in einer Sendepause liegt (eine Woche weiter je Pause).
  * Sollwerte sind eigene Literale, nicht aus dem Prüfling gerechnet.
  *
- * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-shared-kanal-staffel-datum-0412.ts`
+ * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-shared-kanal-staffel-datum.ts`
  */
 import type { StreamLink, Title } from '../shared/types.ts'
 import { erstesFreiesDatum } from '../shared/synchro-original.ts'

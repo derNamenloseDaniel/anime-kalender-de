@@ -4,7 +4,7 @@
  * (`constructor`, `toString`, `__proto__`, `hasOwnProperty` …), sind kein Kanal und ergeben `undefined`,
  * nie eine eingebaute Funktion. Echte Kanäle bleiben in jeder Schreibweise gleich. Sollwerte sind eigene Literale.
  *
- * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-kanal-anbieter-eigen-0412.ts`
+ * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-kanal-anbieter-eigen.ts`
  */
 import { anbieterDesKanals, anbieterBelegtKanal } from '../shared/kanal-anbieter.ts'
 import type { StreamLink } from '../shared/types.ts'

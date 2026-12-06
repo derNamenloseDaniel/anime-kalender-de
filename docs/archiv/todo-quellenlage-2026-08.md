@@ -35,7 +35,7 @@ kann sich auf den Titel in der Überschrift beziehen oder auf einen aus dem drit
 Warum die Streaming Availability API nur für Netflix: Ihre Prime- und Disney-Daten liegen
 erfasst im Repo — **123 und 44 Serien mit deutscher Tonspur** —, aber niemand hat geprüft, ob
 sie stimmen. Für Netflix stehen 1.790 Handprüfungen als Maßstab bereit, für Prime Video dreizehn.
-Siehe [daniel-zum-abarbeiten/01-prime-video.md](daniel-zum-abarbeiten/01-prime-video.md).
+Siehe [daniel-zum-abarbeiten/archiv/listen/2026-08/01-prime-video.md](../../daniel-zum-abarbeiten/archiv/listen/2026-08/01-prime-video.md).
 
 ### Handarbeit — aber mit Werkzeug
 
@@ -96,7 +96,7 @@ erfasst ist. Die Liste in `data/curated/` übertragen; was keine belegte deutsch
 bleibt draußen. Kein Kästchen, weil sie nie „fertig" ist.
 
 **Was auf Daniel wartet**, steht vollständig in
-[daniel-zum-abarbeiten/00-START-HIER.md](daniel-zum-abarbeiten/00-START-HIER.md) — mit Umfang,
+[daniel-zum-abarbeiten/00-START-HIER.md](../../daniel-zum-abarbeiten/00-START-HIER.md) — mit Umfang,
 Zeitaufwand und dem, was jede Aufgabe löst.
 
 ## Offene Kästchen

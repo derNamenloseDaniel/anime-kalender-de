@@ -218,7 +218,7 @@ if (process.platform === 'win32') {
 }
 // Jetzt-Dateien: fester Aufbau (Kennung in der Überschrift, Abschnittsreihenfolge)
 const STAND_ZEILE = '*Stand: 20.10.2026 11:30*'
-const GUT = '# F7 Titel\n' + STAND_ZEILE + '\n\n## Deine Aufgabe\nx\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n## Archiv\nx\n'
+const GUT = '# F7 Titel\n' + STAND_ZEILE + '\n\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n## Archiv\nx\n'
 const jetztStand = (zeile) => ['# Stand', '## Daniel-Todo', '### Jetzt', zeile, '### Später', '', `## In Arbeit${FRISCH}`, '', '## Als Nächstes', ...hand(40, '🔵 '), ''].join('\n')
 const ZEILE = '- 🟠 **F7 Frage** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md) {eigen · normal · - · 01.10.}'
 const mitDatei = (inhalt, mtime = null) => w.waechter(jetztStand(ZEILE), JETZT, () => true, (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md' ? inhalt : null), (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-f7.md' ? mtime : 123))
@@ -231,19 +231,19 @@ assert.equal(mitDatei(GUT.replace('kann nicht: x', 'Das soll nicht ich entscheid
 assert.equal(mitDatei(GUT.replace('# F7 Titel', '# Titel')), 'Jetzt-Datei F7: Kennung fehlt in der Überschrift', 'Kennung fehlt')
 assert.equal(mitDatei(GUT.replace('# F7 Titel', '# F77 Titel')), 'Jetzt-Datei F7: Kennung fehlt in der Überschrift', 'F77 ist nicht F7')
 assert.equal(
-  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Worum es geht\nx\n## Deine Aufgabe\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'),
+  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Worum es geht\nx\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'),
   'Jetzt-Datei F7: Abschnitt „Deine Aufgabe“ nicht zuerst; Jetzt-Datei F7: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Permanent, Archiv',
   'falsche Reihenfolge',
 )
 assert.equal(
-  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\nx\n## Archiv\nx\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'),
+  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n## Archiv\nx\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'),
   'Jetzt-Datei F7: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Permanent, Archiv',
   'Archiv vor Worum',
 )
-assert.equal(mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\nx\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'), '', 'Archiv darf fehlen')
+assert.equal(mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n## Worum es geht\nx\n## Warum ich es nicht selbst tue\nkann nicht: x\n## Permanent\nx\n'), '', 'Archiv darf fehlen')
 // Pflichtabschnitte je genau einmal (nur Archiv darf fehlen)
 assert.equal(
-  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\nx\n'),
+  mitDatei('# F7 T\n*Stand: 20.10.2026 11:30*\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n'),
   'Jetzt-Datei F7: Abschnitt „Worum es geht“ fehlt; Jetzt-Datei F7: Abschnitt „Warum ich es nicht selbst tue“ fehlt; Jetzt-Datei F7: Abschnitt „Permanent“ fehlt',
   'nur Aufgabe',
 )
@@ -252,8 +252,18 @@ assert.equal(
   'Jetzt-Datei F7: Abschnitt „Deine Aufgabe“ fehlt; Jetzt-Datei F7: Abschnitt „Deine Aufgabe“ nicht zuerst',
   'Aufgabe fehlt',
 )
-assert.equal(mitDatei(GUT.replace('## Deine Aufgabe\nx\n', '## Deine Aufgabe\nx\n## Deine Aufgabe\nx\n')), 'Jetzt-Datei F7: Abschnitt „Deine Aufgabe“ doppelt', 'Aufgabe doppelt')
+assert.equal(mitDatei(GUT.replace('## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n', '## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n## Deine Aufgabe\n„F7 ja“, dauerhaft „F7 ja - permanent lösen“\n')), 'Jetzt-Datei F7: Abschnitt „Deine Aufgabe“ doppelt', 'Aufgabe doppelt')
 assert.equal(mitDatei(`${GUT}## Archiv\nx\n`), 'Jetzt-Datei F7: Abschnitt „Archiv“ doppelt', 'Archiv doppelt')
+// Kurzantwort unter „Deine Aufgabe“ (Daniel, 06.12.2026): eigene Kennung in „…“, eine davon mit „permanent“
+const KA = '„F7 ja“, dauerhaft „F7 ja - permanent lösen“'
+assert.equal(mitDatei(GUT.replace(KA, 'x')), 'Jetzt-Datei F7: „Deine Aufgabe“ ohne Kurzantwort — wörtlich „F7 ja“ und „F7 ja - permanent lösen“ nennen', 'Kurzantwort fehlt')
+assert.equal(mitDatei(GUT.replace(KA, 'Schreib F7 ja')), 'Jetzt-Datei F7: „Deine Aufgabe“ ohne Kurzantwort — wörtlich „F7 ja“ und „F7 ja - permanent lösen“ nennen', 'ohne Anführung zählt nicht')
+assert.equal(mitDatei(GUT.replace(KA, '„F8 ja“, „F8 ja - permanent lösen“')), 'Jetzt-Datei F7: „Deine Aufgabe“ ohne Kurzantwort — wörtlich „F7 ja“ und „F7 ja - permanent lösen“ nennen', 'fremde Kennung zählt nicht')
+assert.equal(mitDatei(GUT.replace(KA, '„F7 ja“')), 'Jetzt-Datei F7: „Deine Aufgabe“ ohne Kurzantwort für die Dauerlösung — z. B. „F7 ja - permanent lösen“', 'Dauerlösung fehlt')
+assert.equal(mitDatei(GUT.replace(KA, '„F7 ja“\n## Worum es geht\n„F7 ja - permanent lösen“')).includes('ohne Kurzantwort für die Dauerlösung'), true, 'Dauerlösung außerhalb des Abschnitts zählt nicht')
+assert.equal(mitDatei(GUT.replace(KA, '„f7 nein“ oder „f7 ja – Permanent“')), '', 'Groß/klein egal, beliebige Antwortform')
+assert.equal(mitDatei(GUT.replace(KA, '„F70 ja“, „F70 ja - permanent lösen“')).includes('ohne Kurzantwort —'), true, 'F70 ist nicht F7')
+
 // Abschnitt „Permanent“ (Daniel, 04.12.2026): Pflicht, nicht leer, vor Archiv
 assert.equal(mitDatei(GUT.replace('## Permanent\nx\n', '')), 'Jetzt-Datei F7: Abschnitt „Permanent“ fehlt', 'Permanent fehlt')
 assert.equal(mitDatei(GUT.replace('## Permanent\nx\n', '## Permanent\n\n')), 'Jetzt-Datei F7: Abschnitt „Permanent“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet', 'Permanent leer')
@@ -301,7 +311,7 @@ assert.equal(mitDatei(MIT_BEFEHL.replace('## Worum', '⚠ **Verfallen:** ohne Zi
   rmSync(dir, { recursive: true, force: true })
 }
 // Kennung nur im Link-Ziel und Zeilen ohne „- “ führen zu keiner Dateiprüfung
-const GUT_E8 = GUT.replace('# F7', '# E8')
+const GUT_E8 = GUT.replaceAll('F7', 'E8')
 const lies2 = (p) => (p === 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-e8.md' ? GUT_E8 : 'kaputt')
 const E8 = '- 🟠 **E8 Handgriff** — [Datei](file:///C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/jetzt/jetzt-e8.md) {eigen · normal · - · 01.10.}'
 assert.doesNotMatch(w.waechter(jetztStand('- 🟠 Frage, kann nicht ([Datei](file:///C:/code/ai/F57-x.md))'), JETZT, () => true, lies2), /Jetzt-Datei/, 'Kennung nur im Link-Ziel')

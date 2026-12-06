@@ -113,4 +113,4 @@ if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)
 }
-console.log('OK: check-shared-ungetestet-d-0412')
+console.log('OK: check-shared-ungetestet-d')

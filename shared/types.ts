@@ -633,7 +633,7 @@ export interface Release {
    * ist belegt (die Quelle steht daneben), aber niemand hat gegengelesen, ob
    * die Meldung den richtigen Titel meint. Wer es weiß, kann widersprechen.
    */
-  automatisch?: boolean; sprache?: 'omu' | 'offen' // Termin belegt, Synchro nicht (Beerus 10.10.2026): omu = Quelle nennt nur OmU, offen = keine/offene Sprachangabe; Karte kennzeichnet, belegt keine Synchro
+  automatisch?: boolean; sprache?: 'omu' | 'offen' | 'erwartet' // Termin belegt, Synchro nicht (Beerus 10.10.2026): omu = Quelle nennt nur OmU, offen = keine/offene Sprachangabe, erwartet = Vorstaffel lief beim selben Anbieter auf Deutsch (`bau/13-8-erwartet-termine.ts`, 06.12.2026); Karte kennzeichnet, belegt keine Synchro
   /**
    * Letzter Tag, an dem die Reihe im TV-Programm gesichtet wurde (`pipeline/lib/tv-termine.ts`)
    * — oder, bei einem RTL+-Wochentermin, der Tag der jüngsten Folge (`rtlplusWochentermine`).

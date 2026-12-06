@@ -1,6 +1,6 @@
 /**
  * **Leser-Aussagen (`data/proposals/aussagen.json`) neben den Claude-Vorschlägen** (Scheibe 3 des Auftrags „Anime2You automatisch lesen“, 05.12.2026,
- * `daniel-zum-abarbeiten/berichte/anime2you-automatisch-2026-12-05.md`). Der Leser (`aussagen-anime2you.ts`, `aussagen-tabellen.ts`) liest Sammelartikel
+ * `daniel-zum-abarbeiten/berichte/2026-12/anime2you-automatisch-2026-12-05.md`). Der Leser (`aussagen-anime2you.ts`, `aussagen-tabellen.ts`) liest Sammelartikel
  * ohne Claude. Bevor er Claude ersetzen darf, läuft er im Schatten: Jede Aussage wird gegen Claudes Vorschläge desselben Artikels, Titels und Tags
  * gestellt (`schattenLauf`), nichts geht in den Bau. Erst `ANIME2YOU_LESER_SCHARF=1` lässt belastbare Leser-Aussagen wie Claude-Vorschläge
  * in die Übernahme (`leserFuerBau`): gleiche Riegel, gleiche Kennzeichnung, `sources` mit der Artikeladresse.

@@ -20,7 +20,7 @@ Hand, in der Kurzform:
 | 2 | Dragon Ball Super | https://www.disneyplus.com/browse/entity-ceb1fd76-acbe-4269-a1f3-532614807772 |
 | 3 | Boku no Hero Academia | https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371 |
 
-Die vollständige Liste steht in [07-alle-anbieter.md](07-alle-anbieter.md), gefiltert auf
+Die vollständige Liste steht in [07-alle-anbieter.md](../../../listen/07-alle-anbieter.md), gefiltert auf
 Disney+.
 
 **Ablauf je Titel:** Seite öffnen, eine Folge starten, im Player auf die **Tonspur-Auswahl**

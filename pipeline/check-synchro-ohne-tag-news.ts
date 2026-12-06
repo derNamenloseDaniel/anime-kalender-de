@@ -84,7 +84,7 @@ function kasten(t: Title, releases: Release[] = []): { text: string; html: strin
 }
 const kopfVon = (t: Title) =>
   antwortKopf({ antwort: berechneAntwort({ title: t, releases: [], today: HEUTE, jetzt: new Date(`${HEUTE}T12:00:00Z`) })!, T: translate as never, relativImSatz: (d: string) => d, betont: (x: string) => x, ohneSprachbeleg: undefined, releases: [], folgenZahl: undefined, deSeitNeben: '', title: t })
-const SIMULCAST_OFFEN = 'Crunchyroll · Synchro offen'
+const SIMULCAST_OFFEN = 'Crunchyroll ab 10.01.2027 · deutsche Fassung noch offen' // seit 06.12.2026 mit Start (Daniel, JoJo Steel Ball Run); die Quelle steht als Link darunter (`check-ankuendigung-katalogtitel.ts`)
 const ERSTAUSGABE_FREMD = 'aniSearch nennt 01.05.2010 · Kazé'
 const mit = kasten(titel({ synchroAnkuendigung: ANK }))
 pruefe('Kasten: „Deutsche Synchro angekündigt“ und „KSM · 2027“', mit.text.includes('Deutsche Synchro angekündigt') && mit.text.includes('KSM · 2027'), mit.text)
@@ -118,7 +118,7 @@ const neben = (t: Title): string => String(kopfVon(t).neben)
 const SIMULCAST = { platform: 'crunchyroll', omuAb: '2027-01-10', synchro: 'offen', stand: '2026-11-01', quellen: [QUELLE] }
 const nurOffen = titel({ ankuendigung: SIMULCAST })
 pruefe('Simulcast mit offener Synchro allein: seine Zeile', neben(nurOffen) === SIMULCAST_OFFEN, neben(nurOffen))
-pruefe('Simulcast mit offener Synchro allein: Hinweis mit Anbieter und Stand', kopfVon(nurOffen).nebenTitel === 'Laut Crunchyroll, Stand 01.11.2026', kopfVon(nurOffen).nebenTitel)
+pruefe('Simulcast mit offener Synchro allein: kein Hinweis-Text, die Quelle steht als Link unter der Zeile', kopfVon(nurOffen).nebenTitel === undefined, kopfVon(nurOffen).nebenTitel)
 const offen = titel({ synchroAnkuendigung: ANK, ankuendigung: SIMULCAST })
 pruefe('Simulcast offen plus Ankündigung ohne Tag: die Zeile ohne Tag samt Quelle', neben(offen) === 'KSM · 2027' && String(kopfVon(offen).nebenTitel).includes('anime2you.de'), [neben(offen), kopfVon(offen).nebenTitel])
 pruefe('Karte „Termin offen“ nur bei angekündigtem Simulcast, nicht bei offenem neben einer Ankündigung ohne Tag', ankuendigungOhneTermin(offen as never, 'ohne') === undefined && ankuendigungOhneTermin(titel({ ankuendigung: { ...SIMULCAST, synchro: 'angekuendigt' } }) as never, 'ohne')?.platform === 'crunchyroll')

@@ -58,5 +58,5 @@ const sichtbareKanaele = (wege: Wege): Set<string> =>
  */
 export function sichtbareTermine(termine: Release[], wege: Wege): Release[] {
   const kanaele = sichtbareKanaele(wege)
-  return termine.filter((r) => r.platform === 'tv' || (r.sprache !== 'omu' && !(r.kanal && kanaele.has(r.kanal.toLowerCase()))))
+  return termine.filter((r) => r.platform === 'tv' || (r.sprache !== 'omu' && r.sprache !== 'erwartet' && !(r.kanal && kanaele.has(r.kanal.toLowerCase()))))
 }

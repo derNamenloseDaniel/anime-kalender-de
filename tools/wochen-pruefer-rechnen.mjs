@@ -2,7 +2,7 @@
  * Reine Rechenfunktionen der Wochenmessung „Freigabe in Runde 1“ (kein gh, kein Dateizugriff): `tools/wochen-pruefer-messen.mjs` holt und schreibt.
  *
  * Zählweise wie `tools/tageskennzahlen-pruefung.mjs` (Runde 1 = erstes Prüfer-Urteil ist ok, `qualitaet`) und wie der Bericht
- * `daniel-zum-abarbeiten/berichte/ziele-messung-2026-12-05.md`: nur gemergte PRs von Hand (Autor kein App-Konto, `istBot`) mit mindestens einem Urteil.
+ * `daniel-zum-abarbeiten/berichte/2026-12/ziele-messung-2026-12-05.md`: nur gemergte PRs von Hand (Autor kein App-Konto, `istBot`) mit mindestens einem Urteil.
  * Woche = ISO-Kalenderwoche (Montag bis Sonntag) nach dem Berlin-Tag von `mergedAt`.
  *
  * „Ohne Mangel“: im bestehenden Code gibt es dafür keine eigene Zahl (nur „Prüfer findet keinen Mangel“ im Zielplan). Hier: ALLE Urteile des PR sind ok,

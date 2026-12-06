@@ -4,7 +4,7 @@
  * nicht verändern: Bei freien Pfaden (`frei`) zählen nur Art und Name, außer der Bau liest sie (`BAU_EINGABEN`); alles andere zählt mit Inhalt.
  * Dazu kommt die Ausgabe des einzigen git-Aufrufs, dessen Ergebnis in die Seite eingeht (`PATCHNOTES_LOG`, Datum der Patch Notes).
  * Gleicher Abdruck heißt: gleiche Ausgabe bis auf `v`/`baum` in `version.json` (belegt an zwei Paaren echter Artefakte, Bericht
- * daniel-zum-abarbeiten/berichte/deploy-daten-schnellweg-2026-10-17.md). Der Deploy liefert dann den geprüften Bau aus (`tools/deploy-aus-build.mjs`).
+ * daniel-zum-abarbeiten/berichte/2026-10/deploy-daten-schnellweg-2026-10-17.md). Der Deploy liefert dann den geprüften Bau aus (`tools/deploy-aus-build.mjs`).
  *
  * Aufruf im Bau (`package.json`, letzter Schritt nach den Prüfungen): `node tools/bau-eingaben.mjs "<befehl>"` führt den Befehl mit der Spur (`tools/bau-eingaben-spur.cjs`) aus
  * und schreibt danach `abdruck` in `dist/version.json` — nur, wenn jeder gelesene freie Pfad in `BAU_EINGABEN` steht, jeder Programmstart

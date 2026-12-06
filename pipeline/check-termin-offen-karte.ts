@@ -137,7 +137,7 @@ console.log('\nOhne Karte bleibt der Kasten, wie er war')
     pruefe(`${name}`, !karteIn(w) && !w.textContent.includes('Bescheid bei Termin'), w.textContent)
     if (ohneAntwort) {
       pruefe('… die Pille des Anbieters entfällt: er führt dort nur Untertitel (nur deutsche Fassungen, 26.11.2026)', w.finde((k) => k.tagName === 'A' && k.getAttribute('href') === SERIE).length === 0)
-      pruefe('… die Nebenzeile nennt „Synchro offen“', w.textContent.includes('Synchro offen'), w.textContent)
+      pruefe('… die Nebenzeile nennt Anbieter und Start, „deutsche Fassung noch offen“ (Daniel, 06.12.2026), samt Quellenlink', w.textContent.includes('Crunchyroll ab 10.10.2026 · deutsche Fassung noch offen') && w.textContent.includes('Laut Crunchyroll, Stand'), w.textContent)
     }
   }
 }

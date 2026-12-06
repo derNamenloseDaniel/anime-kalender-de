@@ -320,7 +320,7 @@
       ],
       "gueltig": {
         "text": "Läuft nicht ab; gilt, solange die App installiert ist",
-        "beleg": "daniel-zum-abarbeiten/berichte/pruefweg-pr-spezifikation.md (11.10.2026)",
+        "beleg": "daniel-zum-abarbeiten/berichte/2026-10/pruefweg-pr-spezifikation.md (11.10.2026)",
         "gueltigBis": null
       },
       "erneuerung": {
@@ -358,7 +358,7 @@
       ],
       "gueltig": {
         "text": "Läuft nicht ab; gilt, bis er in den App-Einstellungen widerrufen wird",
-        "beleg": "daniel-zum-abarbeiten/berichte/pruefweg-pr-spezifikation.md (11.10.2026)",
+        "beleg": "daniel-zum-abarbeiten/berichte/2026-10/pruefweg-pr-spezifikation.md (11.10.2026)",
         "gueltigBis": null
       },
       "erneuerung": {

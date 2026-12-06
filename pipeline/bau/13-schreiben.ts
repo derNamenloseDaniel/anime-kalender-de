@@ -13,6 +13,8 @@ import { schreibeWorkerTermine } from './13-9-worker-termine.ts'
 import { schreibePatchnotes } from './13-9-patchnotes.ts'
 import { ergaenzeErstausgabeAngebot } from './13-7-erstausgabe-angebot.ts'
 import { ergaenzeAngebotTermine } from './13-7-angebot-termine.ts'
+import { ergaenzeErwartetTermine } from './13-8-erwartet-termine.ts'
+import { todayIso } from '../../shared/time.ts'
 import { schreibeZusatzdateien } from './13-4-zusatzdateien.ts'
 import { bereinigePruefliste } from './pruefliste-bereinigen.ts'
 import { schreibeLueckenTitel } from './luecken-titel.ts'
@@ -119,6 +121,7 @@ export function schreibeDatensatz({
   schreibeKinoZuletzt(titles, tmdbTitles)
 
   schreibeZusatzdateien({ titles, anisearch, slim, verschoben, releases, synopses, jpStartAnzeige, staffelSammel })
+  ergaenzeErwartetTermine({ events, releases, heute: todayIso() }) // nach `ohne-synchro.json` (liest die Ankündigungen mit `erwartet`), vor `events.json`
   bereinigePruefliste(slim)
   schreibeLueckenTitel(slim, synopses)
   ordneCartoonsZuAnime()

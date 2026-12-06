@@ -1,7 +1,7 @@
 /**
  * Zusicherung (Daniel, 26.10.2026, Magic Knight Rayearth): Jede Zeile `synchro: angekuendigt` in `data/ankuendigungen.yaml`
  * wird zu genau einer News-Meldung am Tag der Quelle (`stand`), mit Quelle — auch wenn der Anbieter schon ein Release hat.
- * Eine Zeile `offen` gibt nie eine Meldung (Untertitel allein sind nichts für Besucher, 26.11.2026).
+ * Eine Zeile `offen` gibt ohne belegte frühere Staffel der Reihe keine Meldung (Untertitel allein sind nichts für Besucher, 26.11.2026; Ausnahme 06.12.2026: `check-ankuendigung-katalogtitel.ts`).
  * Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'

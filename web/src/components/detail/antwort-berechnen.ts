@@ -185,8 +185,10 @@ function dubBelegung(
   return { vereint, vollstaendig, teilOhneZahl, belegteFolgen, restBelegt: restIstBelegt(mitUrteil, gesamt), abgeschlossenFuerKasten }
 }
 
-export function berechneAntwort({ title, releases, today, jetzt }: AntwortEingabe) {
+export function berechneAntwort({ title, releases: alleReleases, today, jetzt }: AntwortEingabe) {
   if (!title) return undefined
+  /* Ein Termin „erwartet“ (`bau/13-8-erwartet-termine.ts`) steht im Kalender, ist aber kein deutscher Termin: die Antwort bleibt „ohne“ und sagt es mit der Zeile „deutsche Synchro erwartet“ (Daniel, 06.12.2026). */
+  const releases = alleReleases.filter((r) => r.sprache !== 'erwartet')
 
   const hatSynchro = hatDeutscheSynchro(title)
   const ohneDisc = releasesOhneDisc(releases, today, hatSynchro)

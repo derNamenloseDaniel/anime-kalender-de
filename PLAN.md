@@ -215,7 +215,7 @@ normalisieren auf denselben Namen, und die Eindeutigkeitssperre greift, bevor es
   Handarbeit in Daniels angemeldeter Sitzung.
 - **287 Crunchyroll-Serien** führt der deutsche Katalog nicht. Gegenprobe am
   29.08. über die Katalogsuche mit allen Titelschreibweisen: 40 Fälle geprüft,
-  **null** doch gefunden (`tools/cr-entfernte-gegenpruefen.mjs`).
+  **null** doch gefunden (`tools/cr-entfernte-gegenpruefen.mjs`, gelöscht mit #2770).
 
 ---
 

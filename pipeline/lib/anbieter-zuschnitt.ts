@@ -1,5 +1,5 @@
 /**
- * **Der Zuschnitt des Anbieters als Anzeigefeld** (Konzept `daniel-zum-abarbeiten/berichte/konzept-staffel-zuschnitt.md`, Ansatz A).
+ * **Der Zuschnitt des Anbieters als Anzeigefeld** (Konzept `daniel-zum-abarbeiten/berichte/2026-11/konzept-staffel-zuschnitt.md`, Ansatz A).
  *
  * Netflix führt manchmal als eine Staffel, was wir als mehrere Titel führen (Stone Ocean: 12 + 26 Folgen gegen eine Staffel mit 38).
  * `data/anbieter-zuschnitt.yaml` nennt je Fall die Netflix-Staffel und unsere Glieder; hier wird jeder Eintrag gegen

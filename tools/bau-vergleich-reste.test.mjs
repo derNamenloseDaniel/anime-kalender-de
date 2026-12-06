@@ -70,6 +70,7 @@ try {
   const draussen = path.join(fremd, 'baum-draussen')
   for (const ort of [tot, lebend, draussen]) git('worktree', 'add', '--quiet', '--detach', ort, sha)
   for (const ort of [tot, lebend, draussen]) git('worktree', 'lock', '--reason', 'initializing', ort)
+  utimesSync(lebend, new Date(JETZT - STUNDE), new Date(JETZT - STUNDE)) // fester Zeitpunkt statt echter Uhr
   rmSync(tot, { recursive: true, force: true }) // Prozess starb mitten im Anlegen
   rmSync(draussen, { recursive: true, force: true })
 
@@ -80,15 +81,16 @@ try {
   assert.deepEqual(verwaisteBaeume(eintraege(), ablage).map((p) => path.basename(p)), ['baum-tot'], 'nur der gesperrte, fehlende Baum der Ablage')
   assert.deepEqual(verwaisteBaeume(eintraege(), path.join(wurzel, 'andere')), [], 'andere Ablage: nichts')
 
-  const entfernt = raeumeVerwaisteBaeume(git, ablage, Date.now())
+  const entfernt = raeumeVerwaisteBaeume(git, ablage, JETZT)
   assert.deepEqual(entfernt.map((p) => path.basename(p)), ['baum-tot'])
   const danach = eintraege()
   assert.ok(!danach.includes('baum-tot'), 'verwaister Eintrag ist weg')
   assert.ok(danach.includes('baum-lebend'), 'gesperrter Baum mit Ordner bleibt')
   assert.ok(danach.includes('baum-draussen'), 'gesperrter Fremdbaum außerhalb der Ablage bleibt, auch ohne Ordner')
   git('worktree', 'add', '--quiet', '--detach', tot, sha)
+  utimesSync(tot, new Date(JETZT - STUNDE), new Date(JETZT - STUNDE))
 
-  assert.deepEqual(raeumeVerwaisteBaeume(git, ablage, Date.now()), [], 'zweiter Lauf: nichts mehr zu tun')
+  assert.deepEqual(raeumeVerwaisteBaeume(git, ablage, JETZT), [], 'zweiter Lauf: nichts mehr zu tun')
   // Echtes Git und Dateisystem: alter registrierter (gesperrter) und alter nicht registrierter Baum gehen, frischer und Fremdname bleiben.
   const altReg = path.join(ablage, 'baum-alt-reg')
   const altLos = path.join(ablage, 'baum-alt-los')
@@ -97,9 +99,9 @@ try {
   git('worktree', 'lock', '--reason', 'initializing', altReg)
   mkdirSync(altLos)
   mkdirSync(fremdName)
-  const vorTagen = new Date(Date.now() - 25 * 3600 * 1000)
+  const vorTagen = new Date(JETZT - 25 * STUNDE)
   for (const ort of [altReg, altLos, fremdName]) utimesSync(ort, vorTagen, vorTagen)
-  const weg = raeumeVerwaisteBaeume(git, ablage, Date.now())
+  const weg = raeumeVerwaisteBaeume(git, ablage, JETZT)
   assert.deepEqual(weg.map((p) => path.basename(p)).sort(), ['baum-alt-los', 'baum-alt-reg'])
   assert.ok(!existsSync(altReg) && !existsSync(altLos), 'alte Ordner sind gelöscht')
   assert.ok(existsSync(fremdName) && existsSync(lebend), 'Fremdname und frischer Baum bleiben')

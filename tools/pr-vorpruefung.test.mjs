@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { basisZweigVon, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
@@ -52,6 +52,15 @@ pruefe('Prüfdatei, Pfad im Text nennt Check → grün', !rot({ dateien: ['pipel
 pruefe('package.json ohne Benennung → rot', rot({ dateien: ['package.json'], text: 'Skripte angepasst, package' }))
 pruefe('genanntePfade: Platzhalter und URLs ausgelassen', genanntePfade('data/patchnotes/<slug>.yaml, web/src/*.ts, https://github.com/a/b.md, `tools/x.mjs`').join() === 'tools/x.mjs')
 pruefe('istErwaehnt: kurzer Kernname zählt nicht', !istErwaehnt('tools/ab.test.mjs', 'ab'))
+
+// prtext/: Abgabe-Texte nie im Baum; Anlegen und Ändern rot, Löschen frei, Nachbarpfade unberührt
+const prtext = prtextRot('A\tprtext/a/bericht.md\nM\tprtext/b/pr.md\nT\tprtext/c/x\nA\tREADME.md')
+pruefe('prtext: A, M und T rot, eine Meldung mit allen drei Pfaden in Reihenfolge', prtext.length === 1 && prtext[0].endsWith(': prtext/a/bericht.md, prtext/b/pr.md, prtext/c/x'))
+pruefe('prtext: Meldung nennt den Zweig prtext/<auftrag>', /Zweig prtext\/<auftrag>/.test(prtext[0] ?? ''))
+pruefe('prtext: Löschen bleibt grün', prtextRot('D\tprtext/a/bericht.md\nD\tprtext/b/pr.md').length === 0)
+pruefe('prtext: Löschen neben Anlegen nennt nur das Angelegte', prtextRot('D\tprtext/a/bericht.md\nA\tprtext/b/pr.md')[0]?.endsWith(': prtext/b/pr.md'))
+pruefe('prtext: Nachbarpfade bleiben grün', prtextRot('A\tdocs/prtext/x.md\nA\tprtext-alt/x.md\nM\ttools/prtext.mjs\nA\tprtext').length === 0)
+pruefe('prtext: leerer Diff grün', prtextRot('').length === 0)
 
 const sh = readFileSync(new URL('./pr-einreichen.sh', import.meta.url), 'utf8')
 // Sammelzug: die Zeile setzt davor die Basis des PR (PR_BASIS="$BASIS")

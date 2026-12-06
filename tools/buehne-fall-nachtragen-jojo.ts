@@ -43,6 +43,6 @@ const neueTitel = uebersetzeDatei('ohne-synchro.json', katalogMit.map(ohneBild) 
 fall['ohne-synchro.json'] = neueTitel
 fall['ohne-synchro-namen.json'] = uebersetzeDatei('ohne-synchro-namen.json', namensIndex(katalogMit.map(ohneBild) as never) as never, ak)
 const news = uebersetzeDatei('news.json', meine.map((e) => ({ ...e, cover: e.cover ? platzhalter(ID) : e.cover })) as never, ak) as unknown[]
-fall['news.json'] = [...fall['news.json'].filter((n: { titelId: number }) => !(n.titelId === akVon(meine[0]!.titelId) && n.am === meine[0]!.am)), ...news]
+fall['news.json'] = [...fall['news.json'].filter((n: { titelId: number; am: string }) => !(n.titelId === akVon(meine[0]!.titelId) && n.am === meine[0]!.am)), ...news]
 writeFileSync(ZIEL, `${JSON.stringify(datei)}\n`)
 console.log(`Fall fernsehtag-jojo: ${neueTitel.length} Katalogtitel (ak ${akVon(ID)} mit Zeile), Meldung: ${JSON.stringify(meine[0]!.meldungen.map((m) => [m.art, m.omu, m.datum]))}`)

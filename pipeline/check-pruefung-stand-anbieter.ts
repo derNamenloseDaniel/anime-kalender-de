@@ -32,6 +32,7 @@ pruefe('ohne Ziele und Meldungen', rechneAnbieter(anbieter(), gemeldet()), {
   gesamt: 9,
   offen: 5,
   titel: 0,
+  karten: 0,
   unterwegs: 0,
   ohneSeite: 0,
   ziel: null,

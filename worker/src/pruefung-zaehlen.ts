@@ -1,4 +1,5 @@
 import { type Env } from './env.ts'
+import { type Gemeldet } from './pruefung-stand-anbieter.ts'
 import { gemeldeteAdressen, NICHT_VERDRAENGT, offeneZeilen } from './titelzeile-lesen.ts'
 
 /** Wie lange die Zählung im Cache der Edge hält: zwei Stunden (12.10.2026, vorher 30 Minuten; Begründung im Kopf von `holeWartende`). */
@@ -138,10 +139,12 @@ export async function zaehleOffenePruefungen({ request, env, antwort }: {
       const { gemeldeteSuchen, gemeldeteSeiten } = await gemeldeteSuchenUndSeiten(abfrage, results)
       /* Die bestätigten Erwartungen — siehe Migration 026. */
       const erwartungen = await ladeErwartungen(env)
+      /* Gewählte Karten, die je gemeldet wurden (ohne Zeitgrenze, anders als `gemeldeteSeiten`) — Begründung über der Funktion. */
+      const kartenGemeldet = await gemeldeteKarten(env, erwartungen)
       return antwort(
         mitNummern
-          ? { imBriefkasten: je, adressen, gemeldet, gemeldeteSuchen, gemeldeteSeiten, erwartungen, eintraege }
-          : { imBriefkasten: je, adressen, gemeldet, gemeldeteSuchen, gemeldeteSeiten, erwartungen },
+          ? { imBriefkasten: je, adressen, gemeldet, gemeldeteSuchen, gemeldeteSeiten, erwartungen, gemeldeteKarten: kartenGemeldet, eintraege }
+          : { imBriefkasten: je, adressen, gemeldet, gemeldeteSuchen, gemeldeteSeiten, erwartungen, gemeldeteKarten: kartenGemeldet },
       )
 }
 
@@ -201,6 +204,40 @@ async function gemeldeteSuchenUndSeiten(abfrage: (spalte: 'url' | 'such_url' | '
   const { results: seiten } = await abfrage('seiten_kennung').all<{ seiten_kennung: string }>()
   const gemeldeteSeiten = seitenMitOffenen((seiten ?? []).map((r) => r.seiten_kennung), results ?? [])
   return { gemeldeteSuchen, gemeldeteSeiten }
+}
+
+/**
+ * **Welche erwarteten Karten schon einmal gemeldet wurden — ohne Zeitgrenze** (06.12.2026).
+ *
+ * Eine gewählte Karte (`such_erwartung`) ist erledigt, sobald irgendeine Meldung ihre Kennung trägt, auch eine längst
+ * übernommene. `gemeldeteSeiten` darf das nicht leisten: seine Zeitgrenze ist Absicht (Touken Ranbu, `B0FQXKKXQW`:
+ * eine übernommene Meldung ohne Urteil sperrte ihre Seite für immer). Eine Karte hat dagegen keinen anderen Ausgang;
+ * am 05.12. gemeldete 31 standen nach dem nächsten Prüfstand wieder offen („ich hab gestern erst alles gemeldet").
+ *
+ * D1: `seiten_kennung` über `pruefung_seite` (Migration 067), je Kennung eine Indexsuche statt Vollabfrage; eine
+ * Bindung (`json_each`), weil D1 höchstens 100 Bindungen je Abfrage erlaubt. Ohne Erwartungen keine Abfrage.
+ */
+export async function gemeldeteKarten(env: Env, erwartungen: Record<string, string[]>): Promise<string[]> {
+  const kennungen = [...new Set(Object.values(erwartungen).flat().filter((k) => typeof k === 'string' && k))]
+  if (!kennungen.length) return []
+  const { results } = await env.DB.prepare(
+    'SELECT DISTINCT seiten_kennung FROM pruefung WHERE seiten_kennung IN (SELECT value FROM json_each(?1))',
+  ).bind(JSON.stringify(kennungen)).all<{ seiten_kennung: string }>()
+  return (results ?? []).map((r) => r.seiten_kennung)
+}
+
+/**
+ * Für `?stand=1`: die Suchen mit Auswahl (`erwartet`) und die Karten samt ihrem Meldestand (`karten`). Ohne Auskunft
+ * (Fehler beim Lesen) leer: dann zählen alle Suchen als offen und keine Karte (lieber eine Suche zu viel).
+ */
+export async function erwartungsFelder(env: Env): Promise<Pick<Gemeldet, 'erwartet' | 'karten'>> {
+  try {
+    const erwartungen = await ladeErwartungen(env)
+    const gemeldet = new Set(await gemeldeteKarten(env, erwartungen).catch(() => []))
+    return { erwartet: new Set(Object.keys(erwartungen)), karten: { erwartungen, gemeldet } }
+  } catch {
+    return {}
+  }
 }
 
 /** Die bestätigten Erwartungen je Suchadresse. */

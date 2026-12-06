@@ -34,6 +34,8 @@
         `sessionStorage` ab und war nach einem Neuladen weg (02.09.2026).
       */
       erwartungen: daten.erwartungen && typeof daten.erwartungen === 'object' ? daten.erwartungen : null,
+      /* Gewählte Karten, die je gemeldet wurden — ohne Zeitgrenze, anders als `seiten` (06.12.2026, `akPrimeKarteGemeldet`). */
+      karten: Array.isArray(daten.gemeldeteKarten) ? new Set(daten.gemeldeteKarten) : null,
     }
   }
 }

@@ -1,0 +1,2451 @@
+[
+ {
+  "name": "Kontrolle unmutiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": []
+ },
+ {
+  "name": "cr-offen.ts:8 Standard GITHUB_OUTPUT entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 8,
+    "suche": "ausgabeDatei = process.env.GITHUB_OUTPUT",
+    "ersetze": "ausgabeDatei = undefined"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:9 Zahl der Logzeile um eins",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 9,
+    "suche": "${anzahl} Serien",
+    "ersetze": "${anzahl + 1} Serien"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:9 Logzeile ohne Text Serien",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 9,
+    "suche": "Serien würden gelesen",
+    "ersetze": "Serien wuerden gelesen"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 Bedingung Ausgabedatei umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "if (ausgabeDatei) appendFileSync",
+    "ersetze": "if (!ausgabeDatei) appendFileSync"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 Ausgabedatei nie geschrieben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "if (ausgabeDatei) appendFileSync",
+    "ersetze": "if (false) appendFileSync"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 Zahl der Ausgabezeile um eins",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "`cr_offen=${anzahl}\\n`",
+    "ersetze": "`cr_offen=${anzahl + 1}\\n`"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 Zeilenende fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "cr_offen=${anzahl}\\n`",
+    "ersetze": "cr_offen=${anzahl}`"
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 Schlüssel umbenannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "`cr_offen=",
+    "ersetze": "`cr_offene="
+   }
+  ]
+ },
+ {
+  "name": "cr-offen.ts:10 überschreibt statt anzuhängen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 10,
+    "suche": "if (ausgabeDatei) appendFileSync(",
+    "ersetze": "if (ausgabeDatei) writeFileSync("
+   },
+   {
+    "datei": "pipeline/lib/cr-offen.ts",
+    "zeile": 1,
+    "suche": "import { appendFileSync }",
+    "ersetze": "import { writeFileSync }"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:13 Folgenzahl 0 nicht abgewiesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 13,
+    "suche": "if (!folgen) return false",
+    "ersetze": "if (false) return false"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:18 Kennung der Serie nicht verglichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 18,
+    "suche": "s.seriesId === kennung &&",
+    "ersetze": "true &&"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:19 Folgenzahl des Blocks nicht verglichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 19,
+    "suche": "b.folgen === folgen &&",
+    "ersetze": "true &&"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:19 deutsche Folgen nur größer null",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 19,
+    "suche": "b.deutsch === folgen &&",
+    "ersetze": "b.deutsch > 0 &&"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:19 Widerspruch ignoriert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 19,
+    "suche": "!widerspruch.has(",
+    "ersetze": "true || !widerspruch.has("
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:19 Widerspruch ohne Staffelkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 19,
+    "suche": "blockSchluessel(kennung, b.staffelId)",
+    "ersetze": "blockSchluessel(kennung, undefined)"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:30 Staffelzahl genau 2",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 30,
+    "suche": "!== 1) return false",
+    "ersetze": "!== 2) return false"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:30 Staffelzahl kleiner 1 statt ungleich 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 30,
+    "suche": "!== 1) return false",
+    "ersetze": "< 1) return false"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:30 fehlende Staffelzahl gilt als 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 30,
+    "suche": "(eintrag.staffeln ?? 0)",
+    "ersetze": "(eintrag.staffeln ?? 1)"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:33 Null-Block ignoriert (immer Ja)",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 33,
+    "suche": "!nullBlock.has(kennung) ||",
+    "ersetze": "true ||"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:33 Kennung ohne Null-Block abgewiesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 33,
+    "suche": "!nullBlock.has(kennung) ||",
+    "ersetze": "nullBlock.has(kennung) ||"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:33 deutscher Block zählt nie",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 33,
+    "suche": "|| deutscherBlockPasst(crDub, kennung, title.episodes)",
+    "ersetze": "|| false"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:33 deutscher Block zählt immer",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 33,
+    "suche": "|| deutscherBlockPasst(crDub, kennung, title.episodes)",
+    "ersetze": "|| true"
+   }
+  ]
+ },
+ {
+  "name": "cr-katalog-ein-werk.ts:33 Folgenzahl des Titels fest 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-katalog-ein-werk.ts",
+    "zeile": 33,
+    "suche": "kennung, title.episodes)",
+    "ersetze": "kennung, 1)"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:3 ältester statt jüngster Termin je Eintrag",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 3,
+    "suche": ".sort().at(-1)",
+    "ersetze": ".sort().at(0)"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:3 Termine nicht sortiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 3,
+    "suche": "[...(e.dates ?? [])].sort()",
+    "ersetze": "[...(e.dates ?? [])]"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:3 fehlender Termin gilt als jüngster",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 3,
+    "suche": "?? ''",
+    "ersetze": "?? 'z'"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:10 Start beim letzten Eintrag",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 10,
+    "suche": "eintraege[0]!",
+    "ersetze": "eintraege.at(-1)!"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:12 Terminvergleich vertauscht",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 12,
+    "suche": "juengsterTermin(e).localeCompare(juengsterTermin(beste))",
+    "ersetze": "juengsterTermin(beste).localeCompare(juengsterTermin(e))"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:13 fehlende Beobachtungen des neuen Eintrags zählen 5",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 13,
+    "suche": "(e.observations?.length ?? 0)",
+    "ersetze": "(e.observations?.length ?? 5)"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:13 fehlende Beobachtungen des bisherigen Eintrags zählen 5",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 13,
+    "suche": "(beste.observations?.length ?? 0)",
+    "ersetze": "(beste.observations?.length ?? 5)"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:13 Beobachtungen addiert statt verglichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 13,
+    "suche": "- (beste.observations",
+    "ersetze": "+ (beste.observations"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 Termin gleich oder später",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "termin > 0 ||",
+    "ersetze": "termin >= 0 ||"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 früherer Termin gewinnt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "termin > 0 ||",
+    "ersetze": "termin < 0 ||"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 Beobachtungen auch bei verschiedenem Termin",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "(termin === 0 && beobachtet >= 0)",
+    "ersetze": "(beobachtet >= 0)"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 Gleichstand: der erste bleibt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "beobachtet >= 0",
+    "ersetze": "beobachtet > 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 Beobachtungen zählen nie",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "beobachtet >= 0",
+    "ersetze": "false"
+   }
+  ]
+ },
+ {
+  "name": "cr-kalender-auswahl.ts:14 bei gleichem Termin immer der neue",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-kalender-auswahl.ts",
+    "zeile": 14,
+    "suche": "beobachtet >= 0",
+    "ersetze": "true"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:19 Zähler startet bei 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 19,
+    "suche": "let ohneDeutsch = 0",
+    "ersetze": "let ohneDeutsch = 1"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:21 nur https gekürzt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 21,
+    "suche": "https?:",
+    "ersetze": "https:"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:21 www Pflicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 21,
+    "suche": "(www\\.)?crunchyroll",
+    "ersetze": "(www\\.)crunchyroll"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:21 Sprache en auch gekürzt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 21,
+    "suche": "crunchyroll\\.com\\/de\\/",
+    "ersetze": "crunchyroll\\.com\\/(de|en)\\/"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:21 Kürzung entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 21,
+    "suche": "/^https?:\\/\\/(www\\.)?crunchyroll\\.com\\/de\\//, '')",
+    "ersetze": "/^zzz/, '')"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:23 Fehlschlag wird als Seite ohne Synchro gespeichert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 23,
+    "suche": "await k.lese(page, url)",
+    "ersetze": "await k.lese(page, url).catch(() => ({ url, deutschImAngebot: false }) as never)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:24 Seite nicht im Bestand abgelegt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 24,
+    "suche": "k.bestand.set(url, serie)",
+    "ersetze": "void serie"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:25 Zählbedingung umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 25,
+    "suche": "if (!serie.deutschImAngebot)",
+    "ersetze": "if (serie.deutschImAngebot)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:25 Zähler springt um 2",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 25,
+    "suche": "ohneDeutsch++",
+    "ersetze": "ohneDeutsch += 2"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:26 Seitenzähler um eins",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 26,
+    "suche": "k.melden(i, kurz, serie)",
+    "ersetze": "k.melden(i + 1, kurz, serie)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:26 Adresse statt Kurzform gemeldet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 26,
+    "suche": "k.melden(i, kurz, serie)",
+    "ersetze": "k.melden(i, url, serie)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:26 Meldung entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 26,
+    "suche": "k.melden(i, kurz, serie)",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:35 Fehlertext auf 99 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 35,
+    "suche": "slice(0, 100)",
+    "ersetze": "slice(0, 99)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:35 Fehlertext auf 101 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 35,
+    "suche": "slice(0, 100)",
+    "ersetze": "slice(0, 101)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:35 Warnung ohne Adresse",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 35,
+    "suche": "`${url}: ${(err",
+    "ersetze": "`${(err"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:37 Sicherung nach der neunten",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 37,
+    "suche": "i % 10 === 9",
+    "ersetze": "i % 10 === 8"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:37 Sicherung nach der ersten",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 37,
+    "suche": "i % 10 === 9",
+    "ersetze": "i % 10 === 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:37 Sicherung alle 9",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 37,
+    "suche": "i % 10 === 9",
+    "ersetze": "i % 9 === 9"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:37 Sicherung alle 11",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 37,
+    "suche": "i % 10 === 9",
+    "ersetze": "i % 11 === 9"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:37 Sicherung nie",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 37,
+    "suche": "if (i % 10 === 9) k.sichern()",
+    "ersetze": "if (false) k.sichern()"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:38 Fortschritt ohne Plus eins",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 38,
+    "suche": "k.melde(i + 1, kurz)",
+    "ersetze": "k.melde(i, kurz)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:38 Fortschritt entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 38,
+    "suche": "void k.melde(i + 1, kurz)",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:39 Pause entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 39,
+    "suche": "await sleep(1500)",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:39 Pause 1000 ms",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 39,
+    "suche": "sleep(1500)",
+    "ersetze": "sleep(1000)"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-seitenanzeige.ts:41 Rückgabe immer 0",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-seitenanzeige.ts",
+    "zeile": 41,
+    "suche": "return ohneDeutsch",
+    "ersetze": "return 0"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-kennungen.ts:45 Zieldatei umbenannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-kennungen.ts",
+    "zeile": 45,
+    "suche": "'data/crunchyroll-series-ids.json'",
+    "ersetze": "'data/crunchyroll-series-ids-x.json'"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-kennungen.ts:107 Stand aus dem Argument statt Jetztzeit",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-kennungen.ts",
+    "zeile": 107,
+    "suche": "new Date().toISOString()",
+    "ersetze": "kennungen.aufgeloestAm"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-kennungen.ts:107 Adressen leer geschrieben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-kennungen.ts",
+    "zeile": 107,
+    "suche": "adressen: kennungen.adressen }",
+    "ersetze": "adressen: {} }"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-kennungen.ts:107 Schlüssel aufgeloestAm umbenannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-kennungen.ts",
+    "zeile": 107,
+    "suche": "{ aufgeloestAm: new Date()",
+    "ersetze": "{ stand: new Date()"
+   }
+  ]
+ },
+ {
+  "name": "cr-dub-kennungen.ts:107 nicht eingerückt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-dub-kennungen.ts",
+    "zeile": 107,
+    "suche": "kennungen.adressen }, true)",
+    "ersetze": "kennungen.adressen })"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:12 Kleinschreibung nicht angeglichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 12,
+    "suche": ".toLowerCase()\n",
+    "ersetze": "\n"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:13 Zusatz (German Dub) bleibt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 13,
+    "suche": "(german dub|",
+    "ersetze": "(german dubx|"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:13 Zusatz (Dt. Opening) bleibt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 13,
+    "suche": "|dt\\. opening|",
+    "ersetze": "|dtx\\. opening|"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:13 Zusatz (Deutscher Dub) bleibt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 13,
+    "suche": "|deutscher dub)",
+    "ersetze": "|deutscher dubx)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:14 Ziffern fallen weg",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 14,
+    "suche": "[^a-z0-9]",
+    "ersetze": "[^a-z]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:41 ONA keine Serie",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 41,
+    "suche": " || t.format === 'ONA')",
+    "ersetze": ")"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:41 Film zählt als Serie",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 41,
+    "suche": "t.format === 'TV' ||",
+    "ersetze": "t.format === 'TV' || t.format === 'MOVIE' ||"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:42 einzige Serie ohne Prüfung auf Einzelfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 42,
+    "suche": "serien.length === 1 && unsere.length === 1",
+    "ersetze": "serien.length === 1"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:42 einzige Serie nur nach Anzahl der Titel",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 42,
+    "suche": "serien.length === 1 && unsere.length === 1",
+    "ersetze": "unsere.length === 1"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:43 Block ohne deutsche Folge zählt als deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 43,
+    "suche": "?? 0) > 0)",
+    "ersetze": "?? 0) >= 0)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:43 deutsche Folgen nur über das Feld deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 43,
+    "suche": "b.deutscheFolgen?.length ?? b.deutsch ?? 0",
+    "ersetze": "b.deutsch ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:43 deutsche Folgen nur über die Liste",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 43,
+    "suche": "b.deutscheFolgen?.length ?? b.deutsch ?? 0",
+    "ersetze": "b.deutscheFolgen?.length ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:44 kein deutscher Block verlangt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 44,
+    "suche": "if (deutscher &&",
+    "ersetze": "if (true &&"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:44 Folgen hinter dem Ende nicht beachtet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 44,
+    "suche": "!deutscheFolgenNachDemEnde(bloecke, serien[0]!.episodes)",
+    "ersetze": "true"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:44 Folgen hinter dem Ende immer",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 44,
+    "suche": "!deutscheFolgenNachDemEnde(bloecke, serien[0]!.episodes)",
+    "ersetze": "!deutscheFolgenNachDemEnde(bloecke, 0)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:48 einzige Serie als Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 48,
+    "suche": "dub: true,\n          grund: `einzige",
+    "ersetze": "dub: false,\n          grund: `einzige"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:82 Special kein Sonderfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 82,
+    "suche": " || t.format === 'SPECIAL')",
+    "ersetze": ")"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:82 OVA kein Sonderfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 82,
+    "suche": "t.format === 'OVA' ||",
+    "ersetze": "false ||"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:84 Groß-/Kleinschreibung zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 84,
+    "suche": "$/i.test",
+    "ersetze": "$/.test"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:84 Leerzeichen am Blocknamen bleiben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 84,
+    "suche": "(b.name ?? '').trim()",
+    "ersetze": "(b.name ?? '')"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:85 fehlende Folgenzahl der Sonderfolge zählt 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 85,
+    "suche": "(t.episodes ?? 0)",
+    "ersetze": "(t.episodes ?? 1)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:86 deutsche Folgen des OVA-Blocks nur über das Feld",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 86,
+    "suche": "sonderBlock.deutscheFolgen?.length ?? sonderBlock.deutsch ?? 0",
+    "ersetze": "sonderBlock.deutsch ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:86 deutsche Folgen des OVA-Blocks nur über die Liste",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 86,
+    "suche": "sonderBlock.deutscheFolgen?.length ?? sonderBlock.deutsch ?? 0",
+    "ersetze": "sonderBlock.deutscheFolgen?.length ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:87 Summe null genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 87,
+    "suche": "summe > 0 &&",
+    "ersetze": "summe >= 0 &&"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:87 Summe höchstens Blockzahl",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 87,
+    "suche": "summe === (sonderBlock.folgen",
+    "ersetze": "summe <= (sonderBlock.folgen"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:87 Summe mindestens Blockzahl",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 87,
+    "suche": "summe === (sonderBlock.folgen",
+    "ersetze": "summe >= (sonderBlock.folgen"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:87 OVA-Block ohne deutsche Folge",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 87,
+    "suche": "deutsch > 0) {",
+    "ersetze": "deutsch >= 0) {"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:87 OVA-Block ohne Prüfung auf Vorhandensein",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 87,
+    "suche": "if (sonderBlock &&",
+    "ersetze": "if (true &&"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:91 OVA-Block als Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 91,
+    "suche": "dub: true,\n          grund: `Block „${sonderBlock",
+    "ersetze": "dub: false,\n          grund: `Block „${sonderBlock"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:119 Filme auch ohne deutschen Katalog",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 119,
+    "suche": "if (serie.katalog === 'de') {",
+    "ersetze": "if (true) {"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:119 Filme nur ohne deutschen Katalog",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 119,
+    "suche": "if (serie.katalog === 'de') {",
+    "ersetze": "if (serie.katalog !== 'de') {"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:120 Filter auf Serien statt Filme",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 120,
+    "suche": "t.format === 'MOVIE'",
+    "ersetze": "t.format === 'TV'"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:122 Filmname ab 5 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 122,
+    "suche": "n.length >= 4)\n      const eigener",
+    "ersetze": "n.length > 4)\n      const eigener"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:122 Filmname ab 3 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 122,
+    "suche": "n.length >= 4)\n      const eigener",
+    "ersetze": "n.length >= 3)\n      const eigener"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:122 Filmname ohne Romaji",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 122,
+    "suche": "[film.titleRomaji, film.titleEn, film.titleDe]",
+    "ersetze": "[film.titleEn, film.titleDe]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:122 Filmname ohne Englisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 122,
+    "suche": "[film.titleRomaji, film.titleEn, film.titleDe]",
+    "ersetze": "[film.titleRomaji, film.titleDe]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:122 Filmname ohne Deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 122,
+    "suche": "[film.titleRomaji, film.titleEn, film.titleDe]",
+    "ersetze": "[film.titleRomaji, film.titleEn]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:124 mehrdeutiger Filmblock zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 124,
+    "suche": "eigener.length !== 1",
+    "ersetze": "eigener.length === 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:126 Film: deutsche Folgen nur über das Feld",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 126,
+    "suche": "const deutsch = block.deutscheFolgen?.length ?? block.deutsch ?? 0",
+    "ersetze": "const deutsch = block.deutsch ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:127 Film mit deutscher Folge bekommt Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 127,
+    "suche": "if (deutsch > 0) continue",
+    "ersetze": "if (false) continue"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:127 Film ohne deutsche Folge ausgelassen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 127,
+    "suche": "if (deutsch > 0) continue",
+    "ersetze": "if (deutsch >= 0) continue"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:130 Film-Nein als Ja",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 130,
+    "suche": "dub: false,\n        grund: `eigener",
+    "ersetze": "dub: true,\n        grund: `eigener"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:139 Titelname ab 5 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 139,
+    "suche": "n.length >= 4)\n  if (!namen",
+    "ersetze": "n.length > 4)\n  if (!namen"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:139 Titelname ohne Romaji",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 139,
+    "suche": "[titel.titleRomaji, titel.titleEn, titel.titleDe]",
+    "ersetze": "[titel.titleEn, titel.titleDe]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:139 Titelname ohne Englisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 139,
+    "suche": "[titel.titleRomaji, titel.titleEn, titel.titleDe]",
+    "ersetze": "[titel.titleRomaji, titel.titleDe]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:139 Titelname ohne Deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 139,
+    "suche": "[titel.titleRomaji, titel.titleEn, titel.titleDe]",
+    "ersetze": "[titel.titleRomaji, titel.titleEn]"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:150 Blockname ab 5 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 150,
+    "suche": "bn.length < 4",
+    "ersetze": "bn.length < 5"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:151 Block beginnt mit Titelname genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 151,
+    "suche": "bn === n",
+    "ersetze": "bn.startsWith(n)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:151 Titelname beginnt mit Blockname genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 151,
+    "suche": "bn === n",
+    "ersetze": "n.startsWith(bn)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:151 Titelname enthält Blockname genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 151,
+    "suche": "bn === n",
+    "ersetze": "n.includes(bn)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:151 Blockname enthält Titelname genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 151,
+    "suche": "bn === n",
+    "ersetze": "bn.includes(n)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:153 kein Treffer wird nicht abgefangen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 153,
+    "suche": "if (!treffer.length) return null",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:155 zwei Treffer gelten noch",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 155,
+    "suche": "treffer.length > 1",
+    "ersetze": "treffer.length > 2"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:155 schon ein Treffer ist mehrdeutig",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 155,
+    "suche": "treffer.length > 1",
+    "ersetze": "treffer.length >= 1"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:157 Name: deutsche Folgen nur über das Feld",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 157,
+    "suche": "const deutsch = block.deutscheFolgen?.length ?? block.deutsch ?? 0",
+    "ersetze": "const deutsch = block.deutsch ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:157 Name: deutsche Folgen nur über die Liste",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 157,
+    "suche": "const deutsch = block.deutscheFolgen?.length ?? block.deutsch ?? 0",
+    "ersetze": "const deutsch = block.deutscheFolgen?.length ?? 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:159 Folgen hinter dem Ende beim Namen nicht beachtet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 159,
+    "suche": "deutsch > 0 && deutscheFolgenNachDemEnde([block], titel.episodes)",
+    "ersetze": "false"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:160 Namens-Ja auch ohne deutsche Folge",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 160,
+    "suche": "if (deutsch > 0) {",
+    "ersetze": "if (deutsch >= 0) {"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:163 Namens-Ja als Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 163,
+    "suche": "dub: true,\n      grund: `Block „${block.name}“: ",
+    "ersetze": "dub: false,\n      grund: `Block „${block.name}“: "
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:181 Nein auch aus anderem Katalog",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 181,
+    "suche": "if (serie.katalog !== 'de') return null",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:181 Nein nur aus anderem Katalog",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 181,
+    "suche": "serie.katalog !== 'de'",
+    "ersetze": "serie.katalog === 'de'"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:182 Nein auch bei verschiedener Folgenzahl",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 182,
+    "suche": "titel.episodes !== block.folgen)",
+    "ersetze": "false)"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:185 Namens-Nein als Ja",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 185,
+    "suche": "dub: false,\n    grund:\n",
+    "ersetze": "dub: true,\n    grund:\n"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:193 fehlende Blöcke nicht abgefangen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 193,
+    "suche": "serie.staffeln ?? []",
+    "ersetze": "serie.staffeln!"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:197 einzige Serie nie zurückgegeben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 197,
+    "suche": "if (einzige) return einzige",
+    "ersetze": "if (false) return einzige"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:200 Filme nicht beurteilt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 200,
+    "suche": "raus.push(...urteileFilme(serie, bloecke, unsere, raus))",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:204 Sonderfolge wird zweimal gewertet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 204,
+    "suche": "if (raus.some((u) => u.titleId === titel.id)) continue",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "crunchyroll-dub-je-block.ts:206 Namensurteil nie übernommen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/crunchyroll-dub-je-block.ts",
+    "zeile": 206,
+    "suche": "if (urteil) raus.push(urteil)",
+    "ersetze": "if (false) raus.push(urteil)"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:19 Standardplattform nicht crunchyroll (meldeAbbruch)",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 19,
+    "suche": "plattform = 'crunchyroll',\n  url",
+    "ersetze": "plattform = 'prime',\n  url"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:22 Meldung immer als Text",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 22,
+    "suche": "fehler instanceof Error ? fehler.message : String(fehler)",
+    "ersetze": "String(fehler)"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:22 Meldung immer message",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 22,
+    "suche": "fehler instanceof Error ? fehler.message : String(fehler)",
+    "ersetze": "(fehler as Error).message"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:24 Token-Bedingung umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 24,
+    "suche": "if (!token) {",
+    "ersetze": "if (token) {"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:24 ohne Token wird gemeldet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 24,
+    "suche": "if (!token) {",
+    "ersetze": "if (false) {"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:25 Warnung ohne Art",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 25,
+    "suche": "Abbruch (${art}): ${meldung}",
+    "ersetze": "Abbruch: ${meldung}"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:25 Warnung ohne Meldung",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 25,
+    "suche": "): ${meldung} — ohne",
+    "ersetze": "): — ohne"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:25 ohne Token kein Rücksprung",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 25,
+    "suche": "gemeldet`)\n    return\n",
+    "ersetze": "gemeldet`)\n"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:28 Worker aus LAUF_WORKER ignoriert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 28,
+    "suche": "process.env.LAUF_WORKER ??",
+    "ersetze": "undefined ??"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:28 Standard-Worker verändert",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 28,
+    "suche": "?? 'https://newsletter.animekalender.workers.dev'",
+    "ersetze": "?? 'https://newsletter.animekalender.workers.dev.test'"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:30 Pfad des Vorfalls",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 30,
+    "suche": "/vorfall`",
+    "ersetze": "/vorfaelle`"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:31 Methode",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 31,
+    "suche": "method: 'POST'",
+    "ersetze": "method: 'PUT'"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:32 Inhaltstyp",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 32,
+    "suche": "'Content-Type': 'application/json'",
+    "ersetze": "'Content-Type': 'text/plain'"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:32 Token in der Kopfzeile fest",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 32,
+    "suche": "'X-Lauf-Token': token",
+    "ersetze": "'X-Lauf-Token': 'x'"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:32 Kopfzeile umbenannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 32,
+    "suche": "'X-Lauf-Token'",
+    "ersetze": "'X-Token'"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:33 Plattform fest crunchyroll",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 33,
+    "suche": "{ plattform, art,",
+    "ersetze": "{ plattform: 'crunchyroll', art,"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:33 Adresse nicht mitgegeben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 33,
+    "suche": "url: url ?? ''",
+    "ersetze": "url: ''"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:33 Art nicht mitgegeben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 33,
+    "suche": "plattform, art, url:",
+    "ersetze": "plattform, art: '', url:"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:33 Text ohne Vorspann",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 33,
+    "suche": "text: `Lauf abgebrochen: ${meldung}`",
+    "ersetze": "text: meldung"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:36 Netzfehler wird geworfen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 36,
+    "suche": "warn(`Vorfall nicht gemeldet: ${(err as Error).message}`)",
+    "ersetze": "throw err"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:36 Netzfehler ohne Meldung",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 36,
+    "suche": "Vorfall nicht gemeldet: ${(err as Error).message}",
+    "ersetze": "Vorfall nicht gemeldet"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:41 Standardplattform nicht crunchyroll (mitAbbruchMeldung)",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 41,
+    "suche": "lauf: () => Promise<void>, plattform = 'crunchyroll')",
+    "ersetze": "lauf: () => Promise<void>, plattform = 'prime')"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:43 Lauf wird nicht ausgeführt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 43,
+    "suche": "await lauf()",
+    "ersetze": "await Promise.resolve()"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:45 Plattform nicht weitergegeben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 45,
+    "suche": "meldeAbbruch(art, err, plattform)",
+    "ersetze": "meldeAbbruch(art, err)"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:45 Fehler nicht gemeldet",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 45,
+    "suche": "await meldeAbbruch(art, err, plattform)",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:45 Art nicht weitergegeben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 45,
+    "suche": "meldeAbbruch(art, err, plattform)",
+    "ersetze": "meldeAbbruch('', err, plattform)"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:46 Fehler wird verschluckt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 46,
+    "suche": "throw err",
+    "ersetze": "void 0"
+   }
+  ]
+ },
+ {
+  "name": "abbruch.ts:46 anderer Fehler geworfen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/abbruch.ts",
+    "zeile": 46,
+    "suche": "throw err",
+    "ersetze": "throw new Error('x')"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 adressKern nicht benutzt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "adressKern(url).replace",
+    "ersetze": "url.replace"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Anker am Anfang fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "/^(disneyplus",
+    "ersetze": "/(disneyplus"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Disney+ nicht mehr dabei",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "(disneyplus\\.com|",
+    "ersetze": "("
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Netflix nicht mehr dabei",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "|netflix\\.com|",
+    "ersetze": "|"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Crunchyroll nicht mehr dabei",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "|crunchyroll\\.com)",
+    "ersetze": ")"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Sprache mit drei Buchstaben",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "[a-z]{2}(?:",
+    "ersetze": "[a-z]{3}(?:"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Region bis 4 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "{2,3}",
+    "ersetze": "{2,4}"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Region ab 1 Zeichen",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "{2,3}",
+    "ersetze": "{1,3}"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Region Pflicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "{2,3})?\\/)+",
+    "ersetze": "{2,3})\\/)+"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 nur ein Segment",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": ")?\\/)+",
+    "ersetze": ")?\\/)"
+   }
+  ]
+ },
+ {
+  "name": "sperr-kern.ts:13 Host ohne Schrägstrich",
+  "tests": [
+   "npx tsx pipeline/check-lib-cr-abbruch-helfer.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sperr-kern.ts",
+    "zeile": 13,
+    "suche": "'$1/')",
+    "ersetze": "'$1')"
+   }
+  ]
+ }
+]

@@ -46,12 +46,16 @@ writeFileSync(
     block(777, 'B0000000777', '2026-10-12') +
     block(888, 'B0000000888', '2026-10-12') +
     block(888, 'B0000000889', '2026-11-01', '  dub: false\n') +
+    block(999, 'B0000000999', '2026-10-14') +
+    block(998, 'B0000000998', '2026-10-01') +
     `- anilistId: 235\n  title: "Detektiv Conan"\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/B09JLN6S1R\n  dub: true\n  checkedAt: '2026-10-11'\n  note: "${conanNote}"\n`,
 )
 writeFileSync(
   datei('erneut-melden.yaml'),
   `- { anilistId: 21196, platform: primevideo, seit: '2026-10-13', grund: 'Kanal-Nachmessung', kanal: true, vorrang: 1 }\n` +
-    `- { anilistId: 888, platform: primevideo, seit: '2026-10-13', grund: 'Gegenurteil', kanal: true }\n`,
+    `- { anilistId: 888, platform: primevideo, seit: '2026-10-13', grund: 'Gegenurteil', kanal: true }\n` +
+    `- { anilistId: 999, platform: primevideo, seit: '2026-10-13', grund: 'schon geschlossen' }\n` +
+    `- { anilistId: 998, platform: primevideo, seit: '2026-10-13', grund: 'Meldung vor seit', kanal: true }\n`,
 )
 writeFileSync(
   datei('tonspur-verdacht.json'),
@@ -79,7 +83,9 @@ melde(
     block(21196, 'B0CHKG67BC', '2026-12-05', '  dub: true\n  kanalMessung: ja\n') +
       block(141391, 'B0B6FVJXST', '2026-12-05', '  dub: true\n  kanalMessung: ja\n') +
       block(777, 'B0000000777', '2026-12-05') +
-      block(888, 'B0000000888', '2026-12-05'),
+      block(888, 'B0000000888', '2026-12-05') +
+      block(999, 'B0000000999', '2026-12-05') +
+      block(998, 'B0000000998', '2026-10-05'),
   ),
 )
 const nachher = verdachtsfaelle(kulisse, 'primevideo')
@@ -88,6 +94,9 @@ pruefe('(b) Call of the Night: gleiche Meldung schließt den Verdacht', !nachher
 pruefe('(a) es bleibt bei einem Block je Beleg (nichts angehängt)', belege().filter((b) => b.anilistId === 21196).length === 1 && belege().filter((b) => b.anilistId === 141391).length === 1)
 pruefe('(a2) ohne Wiedervorlage rückt das Datum nicht vor (keine Datenflut)', datumVon(777).join() === '2026-10-12', datumVon(777))
 pruefe('(a2) ein jüngeres Gegenurteil bleibt obenauf: das ältere Ja rückt nicht vor', datumVon(888).includes('2026-10-12') && nachher.has(888), datumVon(888))
+
+pruefe('(a2) ein schon geschlossener Fall (Beleg ab seit) behält sein Datum', datumVon(999).join() === '2026-10-14', datumVon(999))
+pruefe('(a2) eine Meldung vor seit schließt nichts und rückt nichts vor', datumVon(998).join() === '2026-10-01' && nachher.has(998), datumVon(998))
 
 console.log('Verdacht ab seit (b)')
 writeFileSync(datei('dub-confirmed.yaml'), block(141391, 'B0B6FVJXST', '2026-10-12') + block(141391, 'B0B6FVJXST', '2026-12-05', '  dub: false\n'))

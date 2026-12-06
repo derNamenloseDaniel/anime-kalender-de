@@ -16,13 +16,6 @@
       "seit": "2026-11-08"
     },
     {
-      "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
-      "id": 220663,
-      "anbieter": "unbekannt",
-      "start": "2026-12-03",
-      "seit": "2026-12-06"
-    },
-    {
       "titel": "Bocchi the Rock!",
       "id": 130003,
       "anbieter": "disc",
@@ -58,6 +51,13 @@
       "seit": "2026-11-17"
     },
     {
+      "titel": "Bitte zieh dich an, Takamine!",
+      "id": 179965,
+      "anbieter": "disc",
+      "start": "2026-12-18",
+      "seit": "2026-11-18"
+    },
+    {
       "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
       "id": 202282,
       "anbieter": "unbekannt",
@@ -65,7 +65,7 @@
       "seit": "2026-11-23"
     },
     {
-      "titel": "Three-Body Animated Anthology: Parallel Realms",
+      "titel": "Three Body: Parallel Realms",
       "id": 220211,
       "anbieter": "unbekannt",
       "start": "2026-12-23",
@@ -171,13 +171,6 @@
     }
   ],
   "abgeloest": [
-    {
-      "titel": "Bitte zieh dich an, Takamine!",
-      "id": 179965,
-      "anbieter": "disc",
-      "start": "2026-12-18",
-      "seit": "2026-11-18"
-    },
     {
       "titel": "Soukou Kihei Votoms: Haiiro no Hexe",
       "id": 206163,

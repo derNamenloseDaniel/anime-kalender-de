@@ -229,10 +229,10 @@ export function erzeugeZeilen(von, bis, jetzt, q) {
 }
 
 /** Top-Fehlschritte je Workflow eines Tages: Jobs der roten Läufe der 3 schlimmsten Workflows (höchstens 15 Abrufe); ein Abruffehler lässt nur diesen Lauf weg. */
-function fehlschritteJeTag(laeufeTag) {
+export function fehlschritteJeTag(laeufeTag, holen = holeFehlschritte) {
   const jeLauf = laeufeFuerJobs(laeufeTag).flatMap(({ schluessel, id }) => {
     try {
-      return [{ schluessel, schritte: holeFehlschritte(id) }]
+      return [{ schluessel, schritte: holen(id) }]
     } catch (fehler) {
       console.error(`WARNUNG: Jobs von Lauf ${id} nicht abrufbar: ${String(fehler.message).slice(0, 120)}`)
       return []

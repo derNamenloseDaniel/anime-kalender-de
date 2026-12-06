@@ -158,11 +158,18 @@ function dateiAufbau(kennung, text, mtime) {
 
 /** Der Abschnitt „Permanent“ enthält Text, nicht nur die Überschrift. Fehlt der Abschnitt, meldet das dateiAufbau. */
 function permanentLeer(kennung, zeilen) {
-  const von = zeilen.findIndex((z) => z.startsWith('## ') && z.slice(3).trim() === DATEI_ABSCHNITTE[3])
-  if (von < 0) return []
+  const inhalt = abschnittZeilen(zeilen, DATEI_ABSCHNITTE[3])
+  if (!inhalt) return []
+  return inhalt.some((z) => z.trim()) ? [] : [`Jetzt-Datei ${kennung}: Abschnitt „${DATEI_ABSCHNITTE[3]}“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet`]
+}
+
+/** Zeilen unter der `##`-Überschrift `name` bis zur nächsten `##`-Überschrift, oder null, wenn der Abschnitt fehlt. */
+function abschnittZeilen(zeilen, name) {
+  const von = zeilen.findIndex((z) => z.startsWith('## ') && z.slice(3).trim() === name)
+  if (von < 0) return null
   let bis = zeilen.findIndex((z, i) => i > von && z.startsWith('## '))
   if (bis < 0) bis = zeilen.length
-  return zeilen.slice(von + 1, bis).some((z) => z.trim()) ? [] : [`Jetzt-Datei ${kennung}: Abschnitt „${DATEI_ABSCHNITTE[3]}“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet`]
+  return zeilen.slice(von + 1, bis)
 }
 
 const DATEI_STAND = /^\*Stand: (\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)\*\s*$/

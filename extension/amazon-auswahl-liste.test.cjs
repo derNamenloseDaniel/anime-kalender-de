@@ -213,6 +213,34 @@ const suchliste = { [SUCHE]: { titel: 'Black Butler', folgen: 24 }, [SUCHE2]: { 
   pruefe('nr wächst nie über den Nenner, der Nenner nie unter 1', fortschritt({ titelGesamt: 5, fertig: ['a', 'b', 'c', 'd', 'e'] }).nr === 5 && fortschritt({ fertig: [] }).gesamt === 1)
 }
 
+/*
+  Daniel 06.12.2026 („ich hab gestern erst alles gemeldet, warum sind schon wieder soviele einträge auf der liste?"):
+  31 gewählte Karten, am 05.12. gemeldet und übernommen. Der nächste Prüfstand lässt sie aus `gemeldeteSeiten` fallen
+  (Zeitgrenze, Absicht), der eigene Haken hielt 24 h. Kreislauf: Meldung → Übernahme → neuer Prüfstand → Liste. Die echte
+  Zeile `auswahlZeilen` aus `amazon.js` läuft mit dem Briefkasten-Stand vor und nach dem Prüfstand.
+*/
+console.log('Karte gemeldet, übernommen, neuer Prüfstand → bleibt erledigt')
+{
+  new Function(readFileSync(__dirname + '/prime-stand.js', 'utf8'))()
+  const start = quelltext.indexOf('  const auswahlZeilen = () =>')
+  const kopfZeile = quelltext.slice(start, quelltext.indexOf('\n', quelltext.indexOf('\n', start) + 1))
+  const bauZeilen = new Function('briefkastenErwartungen', 'auswahlMerk', 'auswahlKopf', 'briefkastenSeiten', 'selbstGemeldeteSeiten', 'briefkastenKarten', `${kopfZeile}\nreturn auswahlZeilen`)
+  const erwartungen = { [SUCHE]: ['B0BUTLER001', 'B0BUTLER002', 'B0BUTLER003'] }
+  const offen = (briefkastenSeiten, selbst, karten) =>
+    bauZeilen(erwartungen, {}, (u) => suchliste[u], briefkastenSeiten, selbst, karten)().filter((z) => !z.gemeldet).length
+  /* Tag 1: gemeldet, noch vor dem Prüfstand — der Briefkasten kennt die Seiten. */
+  pruefe('Tag 1: gemeldet, Seiten vom Briefkasten → 0 offen', offen(new Set(Object.values(erwartungen)[0]), new Set(), new Set(Object.values(erwartungen)[0])) === 0)
+  /* Tag 2: übernommen, neuer Prüfstand, 24 h des eigenen Hakens um: `gemeldeteSeiten` ist leer, `gemeldeteKarten` nicht. */
+  const karten = new Set(['B0BUTLER001', 'B0BUTLER002', 'B0BUTLER003'])
+  pruefe('neuer Prüfstand: Seiten leer, eigener Haken abgelaufen, Karten gemeldet → 0 offen', offen(new Set(), new Set(), karten) === 0, offen(new Set(), new Set(), karten))
+  pruefe('Briefkasten ohne Feld (alter Worker): wie bisher offen', offen(new Set(), new Set(), null) === 3)
+  pruefe('nur eine Karte je gemeldet: die anderen zwei bleiben offen', offen(new Set(), new Set(), new Set(['B0BUTLER002'])) === 2)
+  pruefe('die Zeitgrenze von gemeldeteSeiten bleibt für Titelseiten: Seite ohne Karte ist nicht gemeldet', globalThis.akPrimeSeiteGemeldet('B0BUTLER001', new Set(), new Set()) === false)
+  new Function(readFileSync(__dirname + '/prime-briefkasten.js', 'utf8'))()
+  const gelesen = globalThis.akPrimeBriefkastenLesen({ gemeldet: [], gemeldeteKarten: ['B0BUTLER001'] })
+  pruefe('Briefkasten-Antwort: gemeldeteKarten wird gelesen', gelesen.karten instanceof Set && gelesen.karten.has('B0BUTLER001') && globalThis.akPrimeBriefkastenLesen({ gemeldet: [] }).karten === null)
+}
+
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) rot.`)
   process.exit(1)

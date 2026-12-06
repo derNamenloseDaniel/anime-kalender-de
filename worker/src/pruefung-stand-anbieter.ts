@@ -21,6 +21,28 @@ export type Gemeldet = {
    * (`suchOffen()`: `!erwartungZu(u)`), ihre gewählten Treffer stehen dort als eigene Zeilen. Fehlt in Tests.
    */
   erwartet?: Set<string>
+  /**
+   * Die gewählten Karten (`such_erwartung`: Suchadresse → Kennungen) und die Kennungen, die je gemeldet wurden
+   * (`gemeldeteKarten`, ohne Zeitgrenze). Daraus das Feld `karten` (06.12.2026). Fehlt in Tests.
+   */
+  karten?: { erwartungen: Record<string, string[]>; gemeldet: Set<string> }
+}
+
+/** Wessen Karten es gibt: Auswahlen kennt nur Prime. */
+const KARTEN_PLATTFORM = 'primevideo'
+
+/**
+ * **Offene gewählte Karten — eine Zeile je (Suche, Kennung), wie die Prüfliste der Erweiterung** (`akPrimeAuswahlZeilen`).
+ * Offen ist eine Karte, solange keine Meldung ihre Kennung trägt, gleich wie alt (Daniel, 06.12.2026: „laufstatus app sagt
+ * nur 5 offen für amazon, obwohl es 36 sind"). Nur im Browser bekannt und hier unsichtbar: die eigene frische Wahl.
+ */
+export function offeneKarten(karten: Gemeldet['karten']): number {
+  let offen = 0
+  for (const kennungen of Object.values(karten?.erwartungen ?? {})) {
+    if (!Array.isArray(kennungen)) continue
+    for (const k of kennungen) if (!karten?.gemeldet.has(k)) offen++
+  }
+  return offen
 }
 
 type Ziel = { url: string; titel: string; staffeln?: number[]; seit?: string }
@@ -107,6 +129,7 @@ function offeneSuchen(a: AnbieterRoh, gemeldet: Gemeldet, adresseErledigt: Erled
  * `!erwartungZu(u) && !istGemeldet(u)`) — eine Rechnung für Zahl, Ziele und Pille (05.12.2026). Eine Suche mit
  * bestätigter Auswahl ist erledigt, auch wenn ihre gewählten Treffer noch zu prüfen sind (die stehen dort als Karten
  * in der Liste). Nur im Browser bekannt und hier unsichtbar: die eigene frische Wahl und lokal Abgehaktes.
+ * Diese Karten stehen in keiner der Zahlen `offen`/`titel`/`ohneSeite`; sie liefert das eigene Feld `karten` (06.12.2026).
  */
 export function suchenOffen(suchAdressen: string[], erwartet: Set<string> | undefined, adresseErledigt: ErledigtPruefung): string[] {
   return suchAdressen.filter((u) => !erwartet?.has(u) && !adresseErledigt(u))
@@ -138,6 +161,11 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
     offen: a.suchAdressen ? offeneZiele.length + ohneSeite : Math.max(0, a.offen - erledigteAdressen.size),
     /** Adressen, die noch niemand gemeldet hat. */
     titel: offeneZiele.length,
+    /**
+     * Offene gewählte Karten (Prime): eigene Zahl neben `titel`, nicht in `offen` und nicht in `titel` (Einheit „Treffer").
+     * Die Statusanzeige addiert sie selbst: „5 Titel · 31 Treffer". 0 bei Anbietern ohne Auswahl.
+     */
+    karten: a.plattform === KARTEN_PLATTFORM ? offeneKarten(gemeldet.karten) : 0,
     /** Was davon schon unterwegs ist. */
     unterwegs: unterwegs.size,
     /**

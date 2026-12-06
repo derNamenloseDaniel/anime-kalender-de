@@ -95,6 +95,21 @@ const ohneSt = { ...st2, ohneSynchro: true, jpStatus: 'FINISHED' } as Title
 pruefe('Sammeltitel-Staffel ohne Synchro: Reiter trägt ohneSynchro, die andere nicht', reihenReiterVon(ohneSt, teile, 'Pokémon', [ohneSt, st1], HEUTE).map((r) => `${r.id}:${r.ohneSynchro}`).join() === '990101:false,990102:true')
 const teileOhne = teile.map((m) => (m.id === 1349 ? { ...m, ohneSynchro: true, jpStatus: 'FINISHED' } : m)) as FranchiseMember[]
 pruefe('Hauptserie: Staffel ohne Synchro trägt ohneSynchro, alle anderen nicht', reihenReiterVon(offen(483), teileOhne, 'Pokémon', titel, HEUTE).filter((r) => r.ohneSynchro).map((r) => r.id).join() === '1349')
+/* Reiter eines noch nicht erschienenen Teils (Daniel 06.12.2026, JoJo Staffel 8): gestrichelt wie ein erschienener ohne Synchro, aber
+   aus eigenem Grund; ein erschienener Teil ändert sich nicht. Gemessen an HEUTE, nie an der Uhr. */
+const teileKuenftig = teile.map((m) => (m.id === 1349 ? { ...m, ohneSynchro: true, jpStatus: 'NOT_YET_RELEASED', jpYear: 2027, jpStart: '2027-06-25' } : m)) as FranchiseMember[]
+const flags = (liste: { id: number; ohneSynchro: boolean; nochNichtErschienen: boolean }[]) => liste.filter((r) => r.ohneSynchro || r.nochNichtErschienen).map((r) => `${r.id}:${r.ohneSynchro}/${r.nochNichtErschienen}`).join()
+pruefe('Hauptserie: künftiger Teil trägt nochNichtErschienen, nicht ohneSynchro', flags(reihenReiterVon(offen(483), teileKuenftig, 'Pokémon', titel, HEUTE)) === '1349:false/true', flags(reihenReiterVon(offen(483), teileKuenftig, 'Pokémon', titel, HEUTE)))
+pruefe('Hauptserie: erschienener Teil ohne Synchro bleibt ohneSynchro, nicht nochNichtErschienen', flags(reihenReiterVon(offen(483), teileOhne, 'Pokémon', titel, HEUTE)) === '1349:true/false')
+pruefe('Hauptserie: erschienener Teil mit Synchro trägt keines von beiden', flags(reihenReiterVon(offen(483), teile, 'Pokémon', titel, HEUTE)) === '')
+const teileKommt = teile.map((m) => (m.id === 1349 ? { ...m, jpStatus: 'NOT_YET_RELEASED' } : m)) as FranchiseMember[]
+pruefe('Hauptserie: künftiger Teil mit Synchro-Eintrag ist ebenso nochNichtErschienen', flags(reihenReiterVon(offen(483), teileKommt, 'Pokémon', titel, HEUTE)) === '1349:false/true')
+pruefe('Hauptserie: der Stichtag entscheidet, nicht die Uhr (Start 2027-06-25 ist am 2027-07-01 erschienen)', flags(reihenReiterVon(offen(483), teileKuenftig.map((m) => (m.id === 1349 ? { ...m, jpStatus: 'FINISHED' } : m)), 'Pokémon', titel, '2027-07-01')) === '1349:true/false')
+/* Nur der Starttermin liegt nach HEUTE (Status und Jahr sagen „künftig“ nicht): auch das ist noch nicht erschienen. */
+const teileStartet = teile.map((m) => (m.id === 1349 ? { ...m, jpStatus: undefined, jpYear: 2026, jpStart: '2026-12-20' } : m)) as FranchiseMember[]
+pruefe('Hauptserie: Starttermin nach dem Stichtag zählt als nochNichtErschienen', flags(reihenReiterVon(offen(483), teileStartet, 'Pokémon', titel, HEUTE)) === '1349:false/true', flags(reihenReiterVon(offen(483), teileStartet, 'Pokémon', titel, HEUTE)))
+const kuenftigSt = { ...st2, jpStatus: 'NOT_YET_RELEASED', jpYear: 2027 } as Title
+pruefe('Sammeltitel-Staffel: künftige trägt nochNichtErschienen, die andere nicht', reihenReiterVon(kuenftigSt, teile, 'Pokémon', [kuenftigSt, st1], HEUTE).map((r) => `${r.id}:${r.ohneSynchro}/${r.nochNichtErschienen}`).join() === '990101:false/false,990102:false/true')
 pruefe('Hauptserie zeigt nur Hauptserie, kein Film', reiter(483).every((r) => teile.find((m) => m.id === r.id)?.format === 'TV'), reiter(483))
 pruefe('ohne Reihe: keine Reiter', reihenReiterVon(offen(10852), [], 'Pokémon', titel, HEUTE).length === 0)
 const aot = faelle['attack-on-titan']!
@@ -195,7 +210,7 @@ pruefe(`alle Bühnenfälle ohne Absturz (${gerechnet} Titel-Reihe-Paare)`, gerec
 pruefe('alle Bühnenfälle: Kurzform, kein Titel in Reiter und Reihenliste, keiner unerreichbar', nachtragFehler.length === 0, nachtragFehler.slice(0, 5))
 pruefe('alle Bühnenfälle: Reiter nur an Hauptstaffeln, jede nummerierte Hauptstaffel mit Reitern', meldungFehler.length === 0, meldungFehler.slice(0, 5))
 pruefe('alle Bühnenfälle: Reiter-Name ist der Name im Kopf (Reihe · Teil)', kopfnamenFehler.length === 0, kopfnamenFehler.slice(0, 5))
-const rohe = (labels: string[]) => labels.map((label, i) => ({ id: i + 1, label, name: `T${i + 1}`, ohneSynchro: false }))
+const rohe = (labels: string[]) => labels.map((label, i) => ({ id: i + 1, label, name: `T${i + 1}`, ohneSynchro: false, nochNichtErschienen: false }))
 pruefe('Eindeutigkeit: gleiche Beschriftung a, b in Listenreihenfolge; einmalige und Überlappung bleiben', eindeutigeBeschriftung(rohe(['14–15', '15–16', '16', '16', '25', '16'])).map((r) => r.label).join() === '14–15,15–16,16a,16b,25,16c')
 pruefe('Staffel in zwei Teilen ohne Staffelstand: Teil 1, Teil 2 nach Kennung', JSON.stringify(skReiter) === '[[15940,"Teil 1"],[16333,"Teil 2"]]', skReiter)
 
@@ -218,7 +233,7 @@ pruefe('Plan vorbei: mit bekannter Folgenzahl ruht, ohne läuft', reihenLageVon(
 /* Reihenliste mit Reitern am Kasten (statisch): Reiter-Titel zählen nicht am Schalter „ohne Synchro“, ohne übrige Teile keine Karte. */
 const glied = (id: number, mehr: Partial<FranchiseMember> = {}) => ({ id, name: `Reihe ${id}`, format: 'TV', jpYear: 2000 + (id % 100), episodes: 12, ...mehr }) as FranchiseMember
 function listeMitReitern(teileListe: FranchiseMember[], reiterIds: number[]): string {
-  const reiterListe = reiterIds.map((id) => ({ id, label: String(id), name: `Reihe ${id}`, ohneSynchro: false }))
+  const reiterListe = reiterIds.map((id) => ({ id, label: String(id), name: `Reihe ${id}`, ohneSynchro: false, nochNichtErschienen: false }))
   const liste = () => {
     const { t } = useLang()
     const eigenschaften = { reihenTeile: teileListe, t, reihenName: 'Reihe', title: { id: reiterIds[0] } as Title, favorites: new Set<number>(), wechselt: false, wechsleZu() {} }
@@ -234,7 +249,7 @@ pruefe('Übersicht: kein Schalter mehr', listeMitReitern(grosseReihe, [900001]).
 pruefe('alle Teile als Reiter: keine Reihen-Karte', listeMitReitern(kleineReihe, [900001, 900002, 900003, 900004]) === '' && listeMitReitern(kleineReihe, [900001, 900002]) !== '')
 
 /* Reiterzeile allein (statisch): 900101 läuft, 900102 ohne Synchro und gewählt, 900103 ohne Synchro; nur 900101 steht in `lagen`. */
-const zeileReiter = [900101, 900102, 900103].map((id) => ({ id, label: String(id - 900100), name: `Reihe ${id}`, ohneSynchro: id !== 900101 }))
+const zeileReiter = [900101, 900102, 900103].map((id) => ({ id, label: String(id - 900100), name: `Reihe ${id}`, ohneSynchro: id !== 900101, nochNichtErschienen: false }))
 const zeilenHtml = renderToStaticMarkup(h(ReihenReiterZeile, { reiter: zeileReiter, aktiv: 900102, lagen: new Map([[900101, { lage: 'laeuft' as const }]]), farbe: 'bg-ak-test-kasten border-ak-akzent', kennung: 'z', beiWahl() {} }))
 const knopf = (id: number) => new RegExp(`<button[^>]*id="z-reiter-${id}"[^>]*>(.*?)</button>`).exec(zeilenHtml)
 const klassenVon = (id: number) => (/class="([^"]*)"/.exec(knopf(id)?.[0] ?? '')?.[1] ?? '').split(' ')
@@ -376,6 +391,17 @@ await act(async () => wurzel.render(h(ReihenReiterZeile, { reiter: zeileReiter, 
 const zeilenTabs = dom.wurzel.finde((k) => k.getAttribute('role') === 'tab')
 const [mitBlase, ohneBlase] = [await blasenText(zeilenTabs[2]), await blasenText(zeilenTabs[0])]
 pruefe('Tooltip: Reiter ohne Synchro erklärt den gestrichelten Rand in der letzten Zeile', mitBlase.endsWith('\ngestrichelt = ohne deutsche Synchro') && !ohneBlase.includes('gestrichelt'), [mitBlase, ohneBlase])
+
+/* Tooltip und ARIA eines noch nicht erschienenen Teils, live: nur der Künftig-Zusatz, nie „ohne deutsche Synchro“; Reiter 900101 ist erschienen. */
+const kuenftigeReiter = [900101, 900102].map((id) => ({ id, label: String(id - 900100), name: `Reihe ${id}`, ohneSynchro: id === 900102, nochNichtErschienen: id === 900102 }))
+await act(async () => wurzel.render(h(ReihenReiterZeile, { reiter: kuenftigeReiter, aktiv: 900101, lagen: new Map(), farbe: '', kennung: 'k', beiWahl() {} })))
+const kuenftigTabs = dom.wurzel.finde((k) => k.getAttribute('role') === 'tab')
+const [kuenftigBlase, erschienenBlase] = [await blasenText(kuenftigTabs[1]), await blasenText(kuenftigTabs[0])]
+pruefe('Tooltip: künftiger Reiter nennt „gestrichelt = noch nicht erschienen“, nicht „ohne deutsche Synchro“', kuenftigBlase === 'Reihe 900102\ngestrichelt = noch nicht erschienen', kuenftigBlase)
+pruefe('Tooltip: erschienener Reiter trägt keinen gestrichelt-Zusatz', !erschienenBlase.includes('gestrichelt'), erschienenBlase)
+pruefe('ARIA: künftiger Reiter „, noch nicht erschienen“, erschienener ohne Zusatz', kuenftigTabs[1]?.getAttribute('aria-label') === 'Staffel 2: Reihe 900102, noch nicht erschienen' && kuenftigTabs[0]?.getAttribute('aria-label') === 'Staffel 1: Reihe 900101', [kuenftigTabs[1]?.getAttribute('aria-label'), kuenftigTabs[0]?.getAttribute('aria-label')])
+const kuenftigHtml = renderToStaticMarkup(h(ReihenReiterZeile, { reiter: kuenftigeReiter.map((r) => ({ ...r, ohneSynchro: false })), aktiv: 900101, lagen: new Map(), farbe: '', kennung: 'k', beiWahl() {} }))
+pruefe('Rand: künftiger Reiter (ohne Flag ohneSynchro) gestrichelt, erschienener nicht', /id="k-reiter-900102"[^>]*border-dashed/.test(kuenftigHtml) && !/id="k-reiter-900101"[^>]*border-dashed/.test(kuenftigHtml))
 
 await act(async () => wurzel.unmount())
 dom.entferne()

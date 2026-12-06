@@ -27,8 +27,8 @@ function attrappe(porcelainEintraege, ordner) {
   return { git, io, aufrufe, geloescht }
 }
 {
-  const o = [alter('baum-frisch', 23), alter('baum-knapp', 23.5), alter('baum-grenze', 24), alter('baum-alt', 25), alter('baum-reg', 30), alter('baum-sperre', 48), alter('baum-rein', 26),alter('cache-alt', 99), alter('abc-auf-def', 99)]
-  const { git, io, aufrufe, geloescht } = attrappe([eintrag('/t/repo', false), eintrag(`${A}/baum-reg`, false), eintrag(`${A}/baum-sperre`, true), eintrag(`${A}/baum-rein`, 'rein'), eintrag(`${A}/baum-knapp`, false),eintrag(`${A}/baum-frisch`, false), eintrag('/t/fremd/baum-fremd', false)], o)
+  const o = [alter('baum-frisch', 23), alter('baum-knapp', 23.5), alter('baum-grenze', 24), alter('baum-alt', 25), alter('baum-reg', 30), alter('baum-sperre', 48), alter('baum-rein', 26), alter('cache-alt', 99), alter('abc-auf-def', 99)]
+  const { git, io, aufrufe, geloescht } = attrappe([eintrag('/t/repo', false), eintrag(`${A}/baum-reg`, false), eintrag(`${A}/baum-sperre`, true), eintrag(`${A}/baum-rein`, 'rein'), eintrag(`${A}/baum-knapp`, false), eintrag(`${A}/baum-frisch`, false), eintrag('/t/fremd/baum-fremd', false)], o)
   const meldungen = []
   const log = console.log
   console.log = (z) => meldungen.push(z)

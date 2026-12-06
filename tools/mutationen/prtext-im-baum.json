@@ -1,0 +1,13 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Präfix unverankert (includes)", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "p.startsWith(PRTEXT)", "ersetze": "p.includes(PRTEXT)" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Präfix ohne Schrägstrich", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "p.startsWith(PRTEXT)", "ersetze": "p.startsWith('prtext')" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Auswahl gedreht", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "p.startsWith(PRTEXT)", "ersetze": "!p.startsWith(PRTEXT)" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Weiche gedreht", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "if (!funde.length)", "ersetze": "if (funde.length)" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Fund gibt Exit 0", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "return 1", "ersetze": "return 0" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Exit-Code nicht gesetzt", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "process.exitCode = main(", "ersetze": "main(" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "auch ungetrackte Dateien", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "'ls-files', '-z'", "ersetze": "'ls-files', '-z', '--cached', '--others'" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "--quelle ignoriert", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "i >= 0", "ersetze": "i < 0" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "Pfadzeilen fehlen", "aenderungen": [{ "datei": "tools/prtext-im-baum.mjs", "suche": "for (const f of funde) console.error", "ersetze": "for (const f of []) console.error" }], "tests": ["node tools/prtext-im-baum.test.mjs"] },
+  { "name": "PRTEXT in cloud-abgabe verfälscht", "aenderungen": [{ "datei": "tools/cloud-abgabe.mjs", "suche": "export const PRTEXT = 'prtext/'", "ersetze": "export const PRTEXT = 'prtxt/'" }], "tests": ["node tools/prtext-im-baum.test.mjs"] }
+]

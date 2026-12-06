@@ -252,7 +252,8 @@ const vier = () => [pr({ nummer: 11, erstellt: '2026-11-01T01:00:00Z' }), pr({ n
   pruefe('Riegel: Rest mit Grund zurückgestellt', w.log.zeilen.filter((z) => z.startsWith('ÜBERSPRUNGEN') && z.includes('Riegel: höchstens 2')).length === 2)
   pruefe('je Merge eine Protokollzeile mit Grund', w.log.zeilen.filter((z) => z.startsWith('GEMERGT #1') && z.includes('Prüfer-Urteil ok zum Kopf')).length === 2)
   pruefe('nachrechnen läuft vor jedem Merge, nicht dahinter', w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11,label 11 nacht-merger,nachrechnen 12,status 12,anker 12,merge 12,label 12 nacht-merger')
-  pruefe('Schlusszeile zählt', w.log.zeilen.at(-1) === 'Nacht-Merger: 2 gemergt, 0 Fehler, 4 Kandidaten')
+  pruefe('Schlusszeile zählt', w.log.zeilen.at(-1) === 'Nacht-Merger: 2 gemergt, 0 Fehler, 2 Kandidaten, 2 nach dem Riegel nicht geprüft')
+  pruefe('Riegel: die zwei übrigen PR werden nicht mehr einzeln geprüft (kein details-Aufruf für 13 und 14)', !w.log.aufrufe.some((a) => /13|14/.test(a)) && w.log.details.join(',') === '11,12', String(w.log.details))
 }
 {
   const w = welt(vier(), { exits: { 11: 1, 12: 2 } })

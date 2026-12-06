@@ -47,11 +47,14 @@ const ROT = 'Check rot: Kette – Logik'
   pruefe('A: genau drei gh-Merges, dieselben', JSON.stringify(a.z.merges) === '[901,903,904]', JSON.stringify(a.z.merges))
   for (const n of [901, 903, 904]) pruefe(`A: #${n} gemergt mit Grund`, a.urteil.get(n) === `GEMERGT #${n}: ${GEMERGT}`, a.urteil.get(n))
   pruefe('A: #902 wegen rotem Check abgewiesen, nicht gemergt', a.urteil.get(902) === `ÜBERSPRUNGEN #902: ${ROT}`, a.urteil.get(902))
-  pruefe('A: kein weiterer PR gemergt', a.urteil.size === 15 && [...a.urteil.values()].filter((t) => t.startsWith('GEMERGT')).length === 3, String(a.urteil.size))
-  pruefe('A: Anfragen REST höchstens 69 (vorher 99)', a.z.zaehl.rest <= 69, String(a.z.zaehl.rest))
-  pruefe('A: Anfragen GraphQL höchstens 29 (vorher 31)', a.z.zaehl.graphql <= 29, String(a.z.zaehl.graphql))
+  const riegel = 'Riegel: höchstens 3 Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran'
+  const rest = [905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915]
+  pruefe('A: alle elf PR nach dem dritten Merge (auch das rote #906) ohne Einzelprüfung zurückgestellt', rest.every((n) => a.urteil.get(n) === `ÜBERSPRUNGEN #${n}: ${riegel}`), JSON.stringify(rest.map((n) => a.urteil.get(n))))
+  pruefe('A: Schlusszeile zählt drei Kandidaten und elf ungeprüfte', a.alle.at(-1) === 'Nacht-Merger: 3 gemergt, 0 Fehler, 3 Kandidaten, 11 nach dem Riegel nicht geprüft', a.alle.at(-1))
+  pruefe('A: Anfragen REST höchstens 36 (vorher 99)', a.z.zaehl.rest <= 36, String(a.z.zaehl.rest))
+  pruefe('A: Anfragen GraphQL höchstens 18 (vorher 31)', a.z.zaehl.graphql <= 18, String(a.z.zaehl.graphql))
   const seiten = a.z.aufrufe.filter((x) => x[0] === 'api' && x.includes('--paginate'))
-  pruefe('A: Dateien und Kommentare mit 100 je Seite', seiten.length === 30 && seiten.every((x) => x[1].includes('?per_page=100')), String(seiten.length))
+  pruefe('A: Dateien und Kommentare mit 100 je Seite, nur für die vier geprüften PR (901 bis 904)', seiten.length === 8 && seiten.every((x) => x[1].includes('?per_page=100')), String(seiten.length))
 }
 
 // --- Lauf B: 6 PR, 902 und 905 rot, höchstens 5: alle Fälle werden geprüft, nichts bleibt für den Riegel übrig ---------

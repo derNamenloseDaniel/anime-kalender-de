@@ -1021,4 +1021,5 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-pfade.mjs
 tools/prtext-im-baum.mjs

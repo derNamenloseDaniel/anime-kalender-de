@@ -9,6 +9,7 @@ import type { DubCheck } from './dub-confirmed.ts'
 import { kanalJaAdressKerne, offeneKanalNachmessungen } from './kanal-titel.ts'
 
 export { kanalOhneAussage } from './kanal-titel.ts'
+export { ladeWiedervorlageSeit } from './beleg-datum-vorruecken.ts'
 
 /** Wie `kanalJaAdressKerne(checks)`, dazu die Adressen offener Kanal-Nachmessungen aus `<wurzel>/data/erneut-melden.yaml` (fehlt sie: nur das Übliche). */
 export function ladeKanalJa(checks: DubCheck[], wurzel: string): Set<string> {

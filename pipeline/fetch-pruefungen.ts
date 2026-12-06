@@ -35,7 +35,7 @@ import { netflixTitelAdresse } from './lib/netflix-adresse.ts'
 import { bekannteNetflixStaffeln } from './lib/netflix-staffeln-bekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
-import { kanalOhneAussage, ladeKanalJa } from './lib/kanal-nachmessung-laden.ts'
+import { kanalOhneAussage, ladeKanalJa, ladeWiedervorlageSeit } from './lib/kanal-nachmessung-laden.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
 import { ratePerName } from './lib/namens-zuordnung.ts'
 import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, widerspruchZumTitel, zaehlzeile } from './lib/unbekannte-seite.ts'
@@ -1022,7 +1022,7 @@ for (const gruppe of jeAdresse.values()) {
   else if (!erledigteIds.has(gruppe[0]!.id) && !besitz.gruppen.has(gruppe[0]!.id)) liegenGeblieben(offenGeblieben, ohneZuordnung, p, 'keine Folge der Meldung fällt in die Zielstaffeln', ids, 'Staffelaufteilung der Seite prüfen')
 }
 
-if (!TROCKEN) haengeBelegeAn({ datei: resolve(ROOT, 'data/dub-confirmed.yaml'), zeilen, meldungen: pruefungen, heute, log, warn })
+if (!TROCKEN) haengeBelegeAn({ datei: resolve(ROOT, 'data/dub-confirmed.yaml'), zeilen, meldungen: pruefungen, heute, log, warn, faellig: ladeWiedervorlageSeit(resolve(ROOT, 'data')) })
 
 if (!TROCKEN) schreibeMeldungenListe(ohneZuordnung, liste, heute)
 

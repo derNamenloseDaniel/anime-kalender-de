@@ -177,6 +177,28 @@ if (!kanalMit.includes('kanalMessung: nein')) fehler.push(`Kanal-Nachmessung: mi
 const kanalOhne = kanalNeinIn(false)
 if (kanalOhne.includes('kanalMessung')) fehler.push(`Kanal-Nachmessung: ohne Wiedervorlage bleibt das Nein ausgelassen: ${kanalOhne.slice(0, 400)}`)
 
+/*
+  8. Dieselbe Meldung nach dem `seit` einer Wiedervorlage (06.12.2026, Kabaneri): Der Beleg steht schon da (nur älteres Datum); `haengeBelegeAn` rückt sein
+  `checkedAt` vor, wenn der Meldeweg die Wiedervorlagen durchreicht (`faellig`). Ohne Wiedervorlage bleibt das Datum, und es entsteht nie ein zweiter Block.
+*/
+function datumNachMeldung(mitWiedervorlage: boolean): string {
+  const wurzelTmp = mkdtempSync(join(tmpdir(), 'fetch-pruefungen-datum-'))
+  try {
+    for (const ordner of ['data/curated', 'public/data', 'extension', 'daniel-zum-abarbeiten']) mkdirSync(join(wurzelTmp, ordner), { recursive: true })
+    const alt = ['- anilistId: 900003', '  title: "Staffelreihe 2"', '  platform: netflix', '  url: https://www.netflix.com/title/81152346', '  dub: true', "  checkedAt: '2026-10-01'", '  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch — Netflix-Seite: Staffeltest"']
+    writeFileSync(join(wurzelTmp, 'data/dub-confirmed.yaml'), alt.join('\n') + '\n')
+    if (mitWiedervorlage) writeFileSync(join(wurzelTmp, 'data/erneut-melden.yaml'), "- { anilistId: 900003, platform: netflix, seit: '2026-10-10', grund: 'erneut melden' }\n")
+    lauf('zwei', [], wurzelTmp)
+    return readFileSync(join(wurzelTmp, 'data/dub-confirmed.yaml'), 'utf8')
+  } finally {
+    rmSync(wurzelTmp, { recursive: true, force: true })
+  }
+}
+const datumMit = datumNachMeldung(true)
+if (!datumMit.includes("checkedAt: '2026-10-18'") || datumMit.includes("checkedAt: '2026-10-01'") || (datumMit.match(/^- anilistId: 900003$/gm) ?? []).length !== 1) fehler.push(`Datum vorrücken: mit Wiedervorlage steht ein Block mit checkedAt 2026-10-18 erwartet: ${datumMit.slice(0, 400)}`)
+const datumOhne = datumNachMeldung(false)
+if (!datumOhne.includes("checkedAt: '2026-10-01'") || datumOhne.includes('2026-10-18')) fehler.push(`Datum vorrücken: ohne Wiedervorlage bleibt das Datum 2026-10-01: ${datumOhne.slice(0, 400)}`)
+
 const tmp = mkdtempSync(join(tmpdir(), 'fetch-pruefungen-laufzeit-'))
 try {
   for (const ordner of ['data/curated', 'public/data', 'extension', 'daniel-zum-abarbeiten']) mkdirSync(join(tmp, ordner), { recursive: true })

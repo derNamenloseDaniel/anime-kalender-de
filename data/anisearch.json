@@ -132998,7 +132998,7 @@
         "Transformers: Der Kampf um Cybertron"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:05.433Z"
+    "fetchedAt": "2026-12-06T06:01:52.557Z"
   },
   "2267": {
     "anisearchId": 4198,
@@ -133153,7 +133153,7 @@
         "Transformers Generation 1 + 2"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:12.481Z"
+    "fetchedAt": "2026-12-06T06:01:59.696Z"
   },
   "2269": {
     "anisearchId": 6663,
@@ -173835,7 +173835,7 @@
         "Lexy weiß alles"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:19.523Z"
+    "fetchedAt": "2026-12-06T06:02:06.835Z"
   },
   "3437": {
     "anisearchId": 2853,
@@ -174005,7 +174005,7 @@
         "Das Erwachen der Polar Saurier"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:26.555Z"
+    "fetchedAt": "2026-12-06T06:02:13.957Z"
   },
   "3446": {
     "anisearchId": 5039,
@@ -178214,7 +178214,7 @@
         "Voltron I"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:33.595Z"
+    "fetchedAt": "2026-12-06T06:01:38.273Z"
   },
   "3613": {
     "anisearchId": 4623,
@@ -183895,7 +183895,7 @@
         "Prince of the Stars: Petit Prince"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:40.626Z"
+    "fetchedAt": "2026-12-06T06:02:21.121Z"
   },
   "3812": {
     "anisearchId": 1198,
@@ -184254,7 +184254,7 @@
         "Little Ruru to Chitchai Nakama"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:47.685Z"
+    "fetchedAt": "2026-12-06T06:02:28.256Z"
   },
   "3825": {
     "anisearchId": 787,
@@ -185629,7 +185629,7 @@
         "Micky l’abeille"
       ]
     },
-    "fetchedAt": "2026-11-06T04:02:54.710Z"
+    "fetchedAt": "2026-12-06T06:02:35.392Z"
   },
   "3859": {
     "anisearchId": 4691,
@@ -187170,7 +187170,7 @@
         "Timefighters in the Land of Fantasy"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:01.750Z"
+    "fetchedAt": "2026-12-06T06:02:42.509Z"
   },
   "3923": {
     "anisearchId": 8523,
@@ -190593,7 +190593,7 @@
         "I Zenborg"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:08.772Z"
+    "fetchedAt": "2026-12-06T06:02:49.660Z"
   },
   "4074": {
     "anisearchId": 1863,
@@ -542951,7 +542951,7 @@
         "Angels of Death (2018)"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:15.824Z"
+    "fetchedAt": "2026-12-06T06:02:56.793Z"
   },
   "104252": {
     "anisearchId": 13882,
@@ -553605,12 +553605,12 @@
     "descriptionDe": "Die Handlung dieser Folge knüpft direkt an die Geschehnisse der Serie an. Ren und seine Phantom Thieves stürzen sich in den entscheidenden Kampf mit Shidou, Akechi enthüllt sein wahres Motiv und das Schicksal Japans oder gar der ganzen Welt steht auf dem Spiel. \n\nQuelle: www.anisearch.de/anime/14058",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CH28ZWZ2?tag=anisearch.de-21"
-      },
-      {
         "provider": "crunchyroll",
         "url": "https://www.crunchyroll.com/persona5-the-animation/de-persona5-the-animation-dark-sun-849377"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CH28ZWZ2?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -553675,7 +553675,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-06T04:03:22.848Z"
+    "fetchedAt": "2026-12-06T06:03:03.941Z"
   },
   "106206": {
     "anisearchId": 14013,
@@ -573326,7 +573326,7 @@
       ],
       "adaptedFrom": "Videospiel"
     },
-    "fetchedAt": "2026-11-06T04:03:29.874Z"
+    "fetchedAt": "2026-12-06T06:03:11.053Z"
   },
   "109483": {
     "anisearchId": 15071,
@@ -584601,7 +584601,7 @@
         "Panda Cub: Rainy Day Circus"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:36.901Z"
+    "fetchedAt": "2026-12-06T06:03:18.193Z"
   },
   "111964": {
     "anisearchId": 14776,
@@ -714431,7 +714431,7 @@
         "Ranma ½ Nettouhen"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:43.964Z"
+    "fetchedAt": "2026-12-06T06:03:25.334Z"
   },
   "150009": {
     "anisearchId": 6398,
@@ -720413,7 +720413,7 @@
           "title": "Tantei wa Mou, Shinde Iru. Season 2",
           "titleNative": "Tantei wa Mō, Shinde Iru. Season 2",
           "status": "Laufend",
-          "released": "07.10.2026 - ?"
+          "released": "07.10.2026 - 30.12.2026"
         },
         {
           "language": "Englisch",
@@ -720467,11 +720467,11 @@
         }
       ],
       "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
+        "Laufzeit: nicht bestätigt"
       ],
       "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
+      "episodes": 13,
+      "runtimeMinutes": 23,
       "season": "Herbst 2026",
       "studios": [
         "ENGI Co.Ltd."
@@ -720514,7 +720514,7 @@
         "The Detective Is Already Dead: The Lost Memory Season 2"
       ]
     },
-    "fetchedAt": "2026-11-06T04:01:51.347Z"
+    "fetchedAt": "2026-12-06T06:01:23.983Z"
   },
   "152681": {
     "anisearchId": 17544,
@@ -763947,6 +763947,16 @@
           ]
         },
         {
+          "language": "Deutsch",
+          "title": "Lazarus",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "16.11.2026",
+          "publisher": [
+            "HBO Max"
+          ]
+        },
+        {
           "language": "Spanisch",
           "title": "Lazarus",
           "status": "Abgeschlossen",
@@ -763962,6 +763972,16 @@
           "status": "Abgeschlossen",
           "dubbed": true,
           "released": "06.04.2025 - 29.06.2025",
+          "publisher": [
+            "HBO Max"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Lazarus",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "16.11.2026",
           "publisher": [
             "HBO Max"
           ]
@@ -764004,7 +764024,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-10-09T09:18:21.546Z"
+    "fetchedAt": "2026-12-06T06:01:45.409Z"
   },
   "167404": {
     "anisearchId": 18567,
@@ -773825,7 +773845,7 @@
       ],
       "adaptedFrom": "Comic"
     },
-    "fetchedAt": "2026-11-06T04:03:51.002Z"
+    "fetchedAt": "2026-12-06T06:03:32.472Z"
   },
   "170220": {
     "anisearchId": 18934,
@@ -789920,7 +789940,7 @@
         "Blue Lock: Episode Nagi - La troisième mi-temps"
       ]
     },
-    "fetchedAt": "2026-11-06T04:03:58.028Z"
+    "fetchedAt": "2026-12-06T06:03:39.591Z"
   },
   "176319": {
     "anisearchId": 19149,
@@ -800661,7 +800681,7 @@
       ],
       "broadcast": "Mittwoch 23:45 (JST)"
     },
-    "fetchedAt": "2026-11-06T04:01:58.388Z"
+    "fetchedAt": "2026-12-06T06:01:31.120Z"
   },
   "178869": {
     "anisearchId": 19447,
@@ -833043,7 +833063,7 @@
         "Tayo the Little Bus: The Movie"
       ]
     },
-    "fetchedAt": "2026-11-06T04:04:05.052Z"
+    "fetchedAt": "2026-12-06T06:03:46.717Z"
   },
   "188058": {
     "anisearchId": 12296,
@@ -833303,7 +833323,7 @@
         "Tayo and the Little Wizards!"
       ]
     },
-    "fetchedAt": "2026-11-06T04:04:12.075Z"
+    "fetchedAt": "2026-12-06T06:03:53.832Z"
   },
   "188078": {
     "anisearchId": 15254,
@@ -881688,5 +881708,307 @@
       ]
     },
     "fetchedAt": "2026-11-30T07:46:27.150Z"
+  },
+  "220469": {
+    "anisearchId": 22131,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Koe ga Dasenai Shoujo wa ”Kanojo ga Yasashisugiru” to Omotteiru",
+          "titleNative": "Koe ga Dasenai Shōjo wa ”Kanojo ga Yasashisugiru” to Omotteiru",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "staff": [
+        {
+          "name": "Ichi YAMURA",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/koe_kano"
+        },
+        {
+          "name": "Koekano",
+          "url": "https://koekano.com/"
+        }
+      ],
+      "synonyms": [
+        "Koekano",
+        "A Girl Who Can’t Speak Thinks ”She Is Too Kind.”",
+        "The Mute Girl and Her New Friend"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:01.244Z"
+  },
+  "220470": {
+    "anisearchId": 22132,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Eikyuu Shimei Onegaishimasu!",
+          "titleNative": "Eikyū Shimei Onegaishimasu!",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "staff": [
+        {
+          "name": "Sato KANAE",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/eikyushimei_anm"
+        },
+        {
+          "name": "Eikyushimei Anm",
+          "url": "https://eikyushimei-anm.com/"
+        }
+      ],
+      "synonyms": [
+        "Make It an Eternity",
+        "You Are Permanently Appointed",
+        "Please!"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:08.369Z"
+  },
+  "220558": {
+    "anisearchId": 22138,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Koudo ni Hattatsu Shita Igaku wa Mahou to Kubetsu ga Tsukanai",
+          "titleNative": "Kōdo ni Hattatsu Shita Igaku wa Mahō to Kubetsu ga Tsukanai",
+          "status": "Zukünftig",
+          "released": "07.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Sommer 2027",
+      "studios": [
+        "domerica Inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/koimaho_anime"
+        },
+        {
+          "name": "Koimaho Anime",
+          "url": "https://www.koimaho-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "Koimaho",
+        "こいまほ",
+        "The Isekai Doctor",
+        "The Isekai Doctor: Any Sufficiently Advanced Medical Science Is Indistinguishable from Magic"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:15.510Z"
+  },
+  "220597": {
+    "anisearchId": 22136,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Jump+ Shorts",
+          "titleNative": "ジャンプ＋SHORTS",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "studios": [
+        "CONTRAIL Co., Ltd.",
+        "Production I.G., Inc.",
+        "WIT STUDIO, Inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/jumpplus_shorts"
+        },
+        {
+          "name": "Jumpplus Shorts",
+          "url": "https://jumpplus-shorts.com/"
+        }
+      ],
+      "synonyms": [
+        "Jump Plus Shorts"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:22.619Z"
+  },
+  "220599": {
+    "anisearchId": 22127,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Meitantei Conan: Futari no Sherlock",
+          "titleNative": "名探偵コナン ふたりの名探偵",
+          "status": "Zukünftig",
+          "released": "16.04.2027"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "season": "Frühling 2027",
+      "studios": [
+        "TMS Entertainment Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "Goushou AOYAMA",
+          "role": "Original Work"
+        },
+        {
+          "name": "Yuzuru TACHIKAWA",
+          "role": "Direction"
+        },
+        {
+          "name": "Yuugo KANNO",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/conan_movie"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/conan.official/"
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/detective.conan.movie"
+        },
+        {
+          "name": "Tiktok",
+          "url": "https://www.tiktok.com/@conan_pr_official"
+        },
+        {
+          "name": "Conan Movie",
+          "url": "https://www.conan-movie.jp/2027/"
+        }
+      ],
+      "synonyms": [
+        "Meitantei Conan: Futari no Meitantei",
+        "Detective Conan Movie 30",
+        "Detective Conan: The Two Great Detectives",
+        "Detective Conan: The Two Sherlocks",
+        "Detetctive Conan (2027)",
+        "Detektiv Conan Film 30"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:29.752Z"
+  },
+  "220612": {
+    "anisearchId": 22135,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Toushin Tenseiki",
+          "titleNative": "闘神転生記",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "Sublimation Inc."
+      ],
+      "adaptedFrom": "Webtoon",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/doombreaker_PR"
+        },
+        {
+          "name": "Bnfw",
+          "url": "https://www.bnfw.co.jp/eye/special/doombreaker/"
+        }
+      ],
+      "synonyms": [
+        "Tusinjeon Saenggi",
+        "투신전생기",
+        "Doom Breaker"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:36.861Z"
+  },
+  "220625": {
+    "anisearchId": 22139,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Sotsugyou Album no Kanojo-tachi",
+          "titleNative": "Sotsugyō Album no Kanojo-tachi",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "The Heroines in My Graduation Albums"
+      ]
+    },
+    "fetchedAt": "2026-12-06T06:04:43.986Z"
   }
 }

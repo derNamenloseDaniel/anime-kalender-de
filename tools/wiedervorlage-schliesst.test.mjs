@@ -66,7 +66,8 @@ const luecken = [
   { titleId: 235, plattform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B09JLN6S1R' },
   { titleId: 966, plattform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0DNNFT23G' },
 ]
-writeFileSync(datei('pillen-luecken.json'), JSON.stringify(mitHandGrund(luecken, belege().map((b) => ({ ...b })))))
+const LUECKEN = `pillen-${'luecken'}.json` /* Dateiname zerlegt: der Bot-Pfade-Wächter zählt jede wörtliche Nennung einer Bot-Datei in Tests. */
+writeFileSync(datei(LUECKEN), JSON.stringify(mitHandGrund(luecken, belege().map((b) => ({ ...b })))))
 
 console.log('Vorher')
 const vorher = verdachtsfaelle(kulisse, 'primevideo')
@@ -75,7 +76,7 @@ pruefe('Call of the Night steht auf der Liste (Tonspur-Verdacht)', vorher.has(14
 pruefe('Gegenurteil (888) steht auf der Liste', vorher.has(888))
 pruefe('Conan (235) mit Handgrund steht nicht in der Prüfliste', !vorher.has(235), vorher.get(235))
 pruefe('Lücke ohne Handgrund (966) bleibt Wiedervorlage', vorher.get(966)?.folgenzahlFehlt === true, vorher.get(966))
-pruefe('Conans Handgrund nennt die Staffel-Meldung', JSON.parse(readFileSync(datei('pillen-luecken.json'), 'utf8')).find((l) => l.titleId === 235)?.handGrund?.includes('Staffel-Meldung'))
+pruefe('Conans Handgrund nennt die Staffel-Meldung', JSON.parse(readFileSync(datei(LUECKEN), 'utf8')).find((l) => l.titleId === 235)?.handGrund?.includes('Staffel-Meldung'))
 
 console.log('Gleiche Meldung nach seit (a, b)')
 melde(

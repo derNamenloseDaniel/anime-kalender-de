@@ -19,9 +19,9 @@
   { "name": "Schreiben: bestehendes Feld wird nicht ersetzt", "aenderungen": [{ "datei": "pipeline/lib/nein-nachmessung.ts", "suche": "if (vorhanden >= 0) return", "ersetze": "if (false) return" }] },
   { "name": "Schreiben: Feld vor checkedAt statt dahinter", "aenderungen": [{ "datei": "pipeline/lib/nein-nachmessung.ts", "suche": "[...block.slice(0, nach + 1), zeile, ...block.slice(nach + 1)]", "ersetze": "[...block.slice(0, nach), zeile, ...block.slice(nach)]" }] },
   { "name": "Schreiben: Zähler zählt nichts", "aenderungen": [{ "datei": "pipeline/lib/nein-nachmessung.ts", "suche": "    gemerkt++", "ersetze": "    gemerkt += 0" }] },
-  { "name": "Verdrahtung: Aufruf in haengeBelegeAn entfernt", "aenderungen": [{ "datei": "pipeline/lib/belege-anhaengen.ts", "suche": "merkeNachmessung(datiert, o.meldungen ?? [])", "ersetze": "{ text: datiert, gemerkt: 0 }" }] },
+  { "name": "Verdrahtung: Aufruf in haengeBelegeAn entfernt", "aenderungen": [{ "datei": "pipeline/lib/belege-anhaengen.ts", "suche": "merkeNachmessung(vorn, o.meldungen ?? [])", "ersetze": "{ text: vorn, gemerkt: 0 }" }] },
   { "name": "Verdrahtung: Meldungen leer übergeben", "aenderungen": [{ "datei": "pipeline/lib/belege-anhaengen.ts", "suche": "o.meldungen ?? []", "ersetze": "[]" }] },
-  { "name": "Verdrahtung: Schreiben nur bei erneuert/neuen Zeilen (gemerkt vergessen)", "aenderungen": [{ "datei": "pipeline/lib/belege-anhaengen.ts", "suche": "if (erneuert || gemerkt || neueZeilen", "ersetze": "if (erneuert || neueZeilen" }] },
+  { "name": "Verdrahtung: Schreiben nur bei erneuert/neuen Zeilen (gemerkt vergessen)", "aenderungen": [{ "datei": "pipeline/lib/belege-anhaengen.ts", "suche": "if (erneuert || vorgerueckt || gemerkt || neueZeilen", "ersetze": "if (erneuert || vorgerueckt || neueZeilen" }] },
   { "name": "Verdrahtung: fetch-pruefungen ruft nur bei Zeilen auf", "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "if (!TROCKEN) haengeBelegeAn(", "ersetze": "if (zeilen.length && !TROCKEN) haengeBelegeAn(" }] },
   { "name": "Verdrahtung: fetch-pruefungen reicht keine Meldungen durch", "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "zeilen, meldungen: pruefungen, heute", "ersetze": "zeilen, heute" }] }
 ]

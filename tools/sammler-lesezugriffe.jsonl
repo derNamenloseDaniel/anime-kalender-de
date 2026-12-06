@@ -24,6 +24,8 @@
 {"datei":"pipeline/check-cr-offen.ts","liest":"data/crunchyroll-dub.json","grund":"Schreibt die Datei nur in einer Kulisse unter AK_ROOT (Wegwerf-Ordner) und prüft, dass die Zählung sie nicht verändert; kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-episodentitel.ts","liest":"data/anbieter-staffeln.json","grund":"ganze Datei als Eingabe der Listenprüfung, kein fester Schlüssel; fehlt sie, gilt {}"}
 {"datei":"pipeline/check-folge-ueber-anzahl-bau.ts","liest":"data/adn-vde-historie.json","grund":"nur existsSync unter der Schreibwurzel: belegt, dass Bauphase 9 die Historie in die Kulisse schreibt statt ins Repo; Inhalt wird nicht gelesen"}
+{"datei":"pipeline/check-lib-reine-helfer-7.ts","liest":"data/anisearch-dubs.json","grund":"Nur Soll-Text der Fälle zu findeHelferZugriffe (Ziel eines Fundes), die Prüfung liest die Datei nie"}
+{"datei":"pipeline/check-lib-reine-helfer-7.ts","liest":"data/anisearch-dub-ids.json","grund":"Nur Soll-Text der Fälle zu findeHelferZugriffe (Ziel eines Fundes), die Prüfung liest die Datei nie"}
 {"datei":"pipeline/check-logic.ts","liest":"data/prime-unzugeordnet.json","grund":"zählt nur Meldungen mit Kennung gegen die Zuordnung (Quote), kein fester Schlüssel"}
 {"datei":"pipeline/check-logic.ts","liest":"data/prime-zugeordnet.json","grund":"zählt nur die Größe der Zuordnung (mindestens eine), kein fester Schlüssel"}
 {"datei":"pipeline/check-logic.ts","liest":"data/anisearch.json","grund":"Quellen der Kurations-Dateien gegen die aniSearch-Kennung des Titels: Eigenschaft über alle Einträge"}

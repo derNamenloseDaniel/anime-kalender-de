@@ -50,6 +50,8 @@ export const OPTIONS_FAELLE: Record<string, { von: string; name: string; optione
   'pokemon-sammeltitel': { von: 'pokemon-horizonte', name: 'Pokémon (Staffel 1–5)', optionen: { titel: 483 } },
   /* Ein Reiter weit rechts in der Pokémon-Hauptserie (Mockup `staffel-abschnitt`, F157). */
   'pokemon-reisen': { von: 'pokemon-horizonte', name: 'Pokémon Reisen (Staffel 23–25)', optionen: { titel: 10852 } },
+  /* Reiter eines noch nicht erschienenen Teils (Mockup `probe-reiter-kuenftig`): das Panel öffnet Steel Ball Run Phase 1, Reiter 8 ist Teil 4–6 (erscheint 2027). */
+  'jojo-reiter': { von: 'fernsehtag-jojo', name: 'JoJo – Steel Ball Run Phase 1 (Reiter 8 noch nicht erschienen)', optionen: { titel: 17588 } },
   'detektiv-conan-film': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: Der Magier des letzten Jahrhunderts', optionen: { titel: 690 } },
 }
 

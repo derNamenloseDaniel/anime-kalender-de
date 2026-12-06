@@ -106,6 +106,20 @@ export function adressenMitOffenemTermin(releases: Release[], gedaechtnis: Beleg
   return [...offen].filter(([u, o]) => o || !gedaechtnis[u]).map(([u]) => u)
 }
 
+/**
+ * **Quellen der Ankündigungen** (`data/ankuendigungen.yaml`, Tudum-Artikel zu 220622, Daniel 06.12.2026): Eine Ankündigung ohne Kalendertermin
+ * hängt an keinem Release, ihre Quelle käme sonst nie in die Leseliste. Gelesen wird, solange der OmU-Start (`JJJJ-MM` zählt bis Monatsende)
+ * nicht vorbei ist, und einmal, wenn die Adresse noch nie gelesen wurde.
+ */
+export function adressenAusAnkuendigungen(ankuendigungen: Iterable<{ omuAb: string; quellen: string[] }>, gedaechtnis: BelegGedaechtnis, heute: string): string[] {
+  const urls = new Set<string>()
+  for (const a of ankuendigungen) {
+    const offen = heute <= (a.omuAb.length === 7 ? `${a.omuAb}-31` : a.omuAb)
+    for (const u of a.quellen) if (offen || !gedaechtnis[u]) urls.add(u)
+  }
+  return [...urls]
+}
+
 /** Leerraum, unsichtbare Zeichen und relative Zeitangaben („vor 5 Tagen", Kommentare) zählen nicht als Änderung — sie wechseln täglich, ohne dass sich der Artikel ändert (Fassung 2, 05.10.2026). */
 export function textHash(text: string): string {
   const norm = text

@@ -220,7 +220,7 @@ import { staffelNummern } from './lib/staffel-nummern.ts'
 import { deutscheFolgenTage, loeseGeteilteWegeVonWiderlegten, sammleWiderlegungen, widerlegtDurchWoche, widerlegungAusDateien, type Wochenprogramm, type WiderlegungsGedaechtnis } from './bau/widerlegung-woche.ts'
 import { istUnplausibel } from './lib/justwatch-plausibel.ts'
 import { kennungAusPfad, kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
-import { adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
+import { adressenAusAnkuendigungen, adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import { baldImTv, namensKern, sendungenAusSeite, titelZuordnen, tvDeSendungen } from './fetch-tv-programm.ts'
 
 const verletzt: string[] = []
@@ -7667,6 +7667,15 @@ pruefe(
     '2026-10-03',
   )
   pruefe('Belege: erledigte Termine beenden das Lesen, nie Gelesenes kommt einmal dran', erledigt.join() === 'https://x/neu,https://x/nie', erledigt)
+  /* Quellen der Ankündigungen (F174, 06.12.2026): offen bis zum OmU-Start (Monat bis Monatsende), danach nur einmal; die echte Datei führt den Tudum-Artikel zu 220622. */
+  const tudum = 'https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news'
+  const ank = (omuAb: string, ...quellen: string[]) => ({ omuAb, quellen })
+  const gelesen: BelegGedaechtnis = { 'https://x/alt': { zuletzt: '2026-09-02', lesungen: [] } }
+  pruefe('Belege: Ankündigung vor dem OmU-Start wird gelesen, auch schon Gelesenes', adressenAusAnkuendigungen([ank('2027-06-25', 'https://x/alt', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/alt,https://x/neu')
+  pruefe('Belege: Ankündigung nach dem Start: nur nie Gelesenes, einmal', adressenAusAnkuendigungen([ank('2026-10-03', 'https://x/alt', 'https://x/neu'), ank('2026-10-04', 'https://x/neu')], gelesen, '2026-12-06').join() === 'https://x/neu')
+  pruefe('Belege: Monatsangabe gilt bis Monatsende', adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2026-12-31').length === 1 && adressenAusAnkuendigungen([ank('2026-12', 'https://x/alt')], gelesen, '2027-01-01').length === 0)
+  const echteAnk = adressenAusAnkuendigungen([...(await import('./lib/ankuendigungen.ts')).ankuendigungenLaden(process.cwd()).values()], {}, '2026-12-06')
+  pruefe('Belege: der Tudum-Artikel zu Steel Ball Run (220622) kommt in die Leseliste und besteht `istArtikel`', echteAnk.includes(tudum) && istArtikel(tudum))
   pruefe('Belege: frischer Artikel täglich, älterer erst nach sieben Tagen',
     JSON.stringify(warteschlange(Object.keys(frisch), frisch, '2026-10-04', 7, 5)) === '["https://www.anime2you.de/news/5/f/"]')
 

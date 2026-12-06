@@ -3,7 +3,7 @@
     "name": "Kontrolle (unmutiert)",
     "aenderungen": [],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -17,7 +17,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -31,7 +31,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -45,7 +45,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -59,7 +59,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -73,7 +73,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -87,7 +87,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -101,7 +101,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -115,7 +115,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -129,7 +129,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -143,7 +143,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -157,7 +157,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -171,7 +171,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -185,7 +185,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -199,7 +199,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -213,7 +213,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -227,7 +227,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -241,7 +241,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -255,7 +255,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -269,7 +269,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -283,7 +283,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -297,7 +297,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -311,7 +311,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -325,7 +325,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -339,7 +339,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -353,7 +353,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   },
   {
@@ -367,7 +367,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-shared-kanal-staffel-datum.ts"
     ]
   }
 ]

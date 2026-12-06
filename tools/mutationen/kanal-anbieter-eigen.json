@@ -3,7 +3,7 @@
     "name": "Kontrolle (unmutiert)",
     "aenderungen": [],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -17,7 +17,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -31,7 +31,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -45,7 +45,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -59,7 +59,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -73,7 +73,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   },
   {
@@ -87,7 +87,7 @@
       }
     ],
     "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen-0412.ts"
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
   }
 ]

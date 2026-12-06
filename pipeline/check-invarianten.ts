@@ -3,6 +3,7 @@
  * der rot wird, und ein sauberer Fall, der es nicht wird. `--bestand` fährt sie zusätzlich über `public/data`.
  */
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
@@ -17,6 +18,7 @@ import { dubIdsNachAnisearch, dubsNachTitel } from './lib/anisearch-marke.ts'
 import { kanalProben, kanalWegProben, kanalWegeVorhanden } from './check-invarianten-kanal.ts'
 import { kanalFehler } from './bau/kanal-fehler.ts'
 import { todayIso } from '../shared/time.ts'
+import { ROOT } from './lib/util.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -165,7 +167,7 @@ console.log('\nHarte Regeln des Daten-Detektivs:')
 }
 
 if (process.argv.includes('--bestand')) {
-  const d = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`../public/data/${datei}`, import.meta.url), 'utf8')) as T
+  const d = <T>(datei: string): T => JSON.parse(readFileSync(join(ROOT, 'public', 'data', datei), 'utf8')) as T
   const titles = new Map([...d<Title[]>('titles.json')].map((t) => [t.id, t]))
   const releases = d<Release[]>('releases.json')
   const events = d<ReleaseEvent[]>('events.json')
@@ -176,8 +178,8 @@ if (process.argv.includes('--bestand')) {
   const z = zaehlworteStimmen(meta, { titles: titles.size, releases: releases.length, events: events.length })
   console.log(`Zählworte: ${z.length} Abweichung(en)`, z)
   verletzt += r.fehler.length
-  const handbelegt = new Set((yaml.load(readFileSync(new URL('../data/dub-confirmed.yaml', import.meta.url), 'utf8')) as { anilistId: number; dub?: boolean; nichtImBestand?: boolean }[]).filter((c) => c.dub === true && !c.nichtImBestand).map((c) => c.anilistId))
-  const handKeine = new Set((yaml.load(readFileSync(new URL('../data/ohne-synchro-von-hand.yaml', import.meta.url), 'utf8')) as { anilistId?: number; sources?: string[] }[]).filter((e) => e.anilistId && e.sources?.length).map((e) => e.anilistId!))
+  const handbelegt = new Set((yaml.load(readFileSync(join(ROOT, 'data', 'dub-confirmed.yaml'), 'utf8')) as { anilistId: number; dub?: boolean; nichtImBestand?: boolean }[]).filter((c) => c.dub === true && !c.nichtImBestand).map((c) => c.anilistId))
+  const handKeine = new Set((yaml.load(readFileSync(join(ROOT, 'data', 'ohne-synchro-von-hand.yaml'), 'utf8')) as { anilistId?: number; sources?: string[] }[]).filter((e) => e.anilistId && e.sources?.length).map((e) => e.anilistId!))
   const auslieferung = { titles: [...titles.values()], ohneSynchro: d<Title[]>('ohne-synchro.json'), cartoons: d<Title[]>('cartoons.json'), franchises: d<Record<string, { id: number; name: string }[]>>('franchises.json') }
   const a = [
     ...synchroNichtHinterToggle(auslieferung, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: handbelegt, handKeine, heute: todayIso() }),

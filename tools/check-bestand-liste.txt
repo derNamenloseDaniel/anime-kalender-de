@@ -63,6 +63,7 @@ pipeline/check-herkunftsland-bestand.ts
 pipeline/check-horizonte-staffeln-bestand.ts
 pipeline/check-ics-rfc-bestand.ts
 pipeline/check-interne-angaben-bestand.ts
+pipeline/check-invarianten-bestand.ts
 pipeline/check-ja-hat-weg-bestand.ts
 pipeline/check-joyn-block-bestand.ts
 pipeline/check-joyn-luecke-bestand.ts

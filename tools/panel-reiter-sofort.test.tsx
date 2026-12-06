@@ -20,7 +20,7 @@ assert.deepEqual(geoeffnet, [999_999], 'der offene Titel öffnet sich nicht noch
 
 /* 2. Platzhalter statt „keine Metadaten“, solange geladen wird; der gewählte Reiter ist markiert. */
 const t = (k: string) => (k === 'detail.noMeta' ? 'Zu diesem Eintrag liegen keine Metadaten vor.' : k === 'detail.seasonLoading' ? 'Wird geladen …' : k)
-const reiter = [1, 2, 3].map((id) => ({ id, label: `${id}`, name: `Staffel ${id}`, ohneSynchro: false }))
+const reiter = [1, 2, 3].map((id) => ({ id, label: `${id}`, name: `Staffel ${id}`, ohneSynchro: false, nochNichtErschienen: false }))
 const platzhalter = h(PanelPlatzhalter, { titleId: 3, reiter, mitglied: undefined, t, wechsleZu: () => {} })
 const laedt = renderToStaticMarkup(h(PanelLeer, { holt: true, t, onClose: () => {}, platzhalter }))
 assert.ok(laedt.includes('data-panel-platzhalter'), 'lädt: Platzhalter steht')

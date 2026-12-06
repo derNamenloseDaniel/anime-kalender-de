@@ -23,6 +23,7 @@ export interface ReihenReiterDaten {
 
 /** Hinter dem Namen im `aria-label`: Der gestrichelte Rand sagt es nur dem Auge. */
 export const OHNE_SYNCHRO_WORT = ', ohne deutsche Synchro'
+export const NOCH_NICHT_ERSCHIENEN_WORT = ', noch nicht erschienen'
 
 export const ReihenReiterKontext = createContext<ReihenReiterDaten | null>(null)
 
@@ -33,7 +34,7 @@ export function kastenFarbe(huelle: string): string {
 }
 
 /**
- * Reiter eines Teils ohne deutsche Synchro: gestrichelter Rand in `ak-sehr-leise` statt der Randfarbe (gewählt auch statt der des
+ * Reiter eines Teils ohne deutsche Synchro oder noch nicht erschienen: gestrichelter Rand in `ak-sehr-leise` statt der Randfarbe (gewählt auch statt der des
  * Kastens). Der Rand `ak-rand` hielt auf der Reiterfläche 1,27:1 (dunkel) bzw. 1,23:1 (hell), die Striche waren kaum zu sehen; so 4,6:1.
  */
 export function gestrichelt(klassen: string): string {
@@ -55,7 +56,7 @@ export function ReihenReiterZeile(p: { reiter: ReihenReiter[]; aktiv: number; la
   const lageVon = (id: number) => lagen.get(id) ?? { lage: 'ruht' as const }
   const blase = useReiterBlase((id) => {
     const r = reiter.find((x) => x.id === id)
-    return r ? reiterTitel(r.name, lageVon(id), t, r.ohneSynchro) : ''
+    return r ? reiterTitel(r.name, lageVon(id), t, r.ohneSynchro, r.nochNichtErschienen) : ''
   })
   const taste = (e: KeyboardEvent<HTMLDivElement>) => {
     const tabs = [...(zeile.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])]
@@ -81,10 +82,10 @@ export function ReihenReiterZeile(p: { reiter: ReihenReiter[]; aktiv: number; la
               aria-selected={gewaehlt}
               aria-controls={`${kennung}-kasten`}
               tabIndex={gewaehlt ? 0 : -1}
-              aria-label={`Staffel ${r.label}: ${r.name}${LAGE_WORT[l]}${r.ohneSynchro ? OHNE_SYNCHRO_WORT : ''}`}
+              aria-label={`Staffel ${r.label}: ${r.name}${LAGE_WORT[l]}${r.nochNichtErschienen ? NOCH_NICHT_ERSCHIENEN_WORT : r.ohneSynchro ? OHNE_SYNCHRO_WORT : ''}`}
               {...blase.an(r.id)}
               onClick={() => beiWahl(r.id)}
-              className={r.ohneSynchro ? gestrichelt(reiterKlassen(gewaehlt, farbe)) : reiterKlassen(gewaehlt, farbe)}
+              className={r.ohneSynchro || r.nochNichtErschienen ? gestrichelt(reiterKlassen(gewaehlt, farbe)) : reiterKlassen(gewaehlt, farbe)}
             >
               {gewaehlt && <Akzentstrich />}
               {r.label}

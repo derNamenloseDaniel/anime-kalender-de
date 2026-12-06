@@ -65,7 +65,7 @@ export interface NewsMeldung {
   /** Bei `angekuendigt` im TV: Handbeleg „erste deutsche Ausstrahlung“ (`premiereBelegtTv`) — der Satz sagt „Deutsche TV-Premiere“ (Daniel, 21.10.2026). */
   premiere?: boolean
   /** Bei `angekuendigt`: Start nur mit Untertiteln (OmU) — ob eine deutsche Synchro angekündigt ist (Daniel, 06.10.2026: beide Auskünfte sind interessant). */
-  omu?: 'synchro-angekuendigt' | 'synchro-offen'
+  omu?: 'synchro-angekuendigt' | 'synchro-offen' | 'synchro-offen-reihe' | 'synchro-erwartet' // -erwartet: wie -reihe, aber die Vorstaffel lief beim selben Anbieter auf Deutsch (`erwartet`, 06.12.2026); -reihe: Start bei einer Reihe mit belegtem deutschem Ton, Fassung dieser Staffel noch nicht angekündigt (06.12.2026)
   /** Bei `offiziell`: was die Meldung der offiziellen Website sagt (von Hand bei der Freigabe gewählt). */
   kategorie?: OffiziellKategorie
   /** Bei `rhythmus`: Folgen pro Woche bis `datum` laut Quelle (von, bis) — Satz „Bis … wöchentlich 3–4 neue Folgen“, kein Start. */

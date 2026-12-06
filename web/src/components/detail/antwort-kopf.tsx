@@ -19,10 +19,10 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
-import { ankuendigungOhneTermin, titelSynchroAngekuendigt, ankuendigungZeile, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
+import { ankuendigungOffen, ankuendigungOffenZeile, titelSynchroAngekuendigt, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
 import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
 import { hostVon } from '@shared/quelle.ts'
-import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
+import { type Release, type Title } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 
@@ -463,7 +463,6 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
     infos auf einen blick"). Ist eine Synchro angekündigt, ist das die Antwort auf die Frage des
     Kastens; der offene Termin steht darunter.
   */
-  const ankuendigung = title.westlich || ankuendigungOhneTermin(title, antwort.art) ? undefined : title.ankuendigung
   haupt = title.westlich
     ? T(title.dubHinweis ? 'antwort.westlichJw' : title.streams.length ? 'antwort.westlichVerfuegbar' : 'antwort.synchroOffen')
     : titelSynchroAngekuendigt(title)
@@ -484,13 +483,15 @@ function kopfOhne({ antwort, T, title }: Omit<KopfEingabe, 'antwort'> & { antwor
   */
   /* Synchro mit Zeitraum statt Tag angekündigt (Verlag, `synchroAnkuendigung`): Anbieter und Zeitraum stehen darunter, vor einem Simulcast mit offener Synchro. */
   const ohneTag = ohneTagVon(title)
+  /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“ bzw. „erwartet“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
+  const offen = ankuendigungOffen(title, antwort.art)
   neben = title.dubHinweis
     ? T('antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : ankuendigung ? ankuendigungZeile(ankuendigung, T) : deSeitZeile(title, T, true)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T) : deSeitZeile(title, T, true)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
-    : ankuendigung
-      ? T('antwort.ankuendigungQuelle', { anbieter: PLATFORMS[ankuendigung.platform]?.name ?? ankuendigung.platform, datum: formatDate(ankuendigung.stand) })
+    : offen
+      ? undefined
       : title.deErstausgabe
       ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))
       : undefined

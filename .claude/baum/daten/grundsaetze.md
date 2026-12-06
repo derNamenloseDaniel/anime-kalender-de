@@ -5,5 +5,6 @@
 - Plattform-Serienkennung = Franchise, keine Staffel (Zuordnung über Folgenzahl); ein Anime gehört genau einer Kennung. Namensabgleich: bester Treffer, nicht erster (`bewerteTreffer`).
 - Ein Vorfilter verschiebt, er löscht. „Früheste Beobachtung" ≠ erste Folge; „Im Angebot seit" ≠ „erschienen am". Anime auf AniList/aniSearch/MAL ist kein Cartoon (`cartoon-umzug.json`).
 - News-Meldung = Aussage zu ihrem Tag, nie umschreiben ([news-plan.md](../../../docs/wissen/news-plan.md)). Geteilte Staffelstarts: `schedule.firstEpisodeNumber`; bei Fortsetzungen AniList-ID prüfen (`npx tsx pipeline/qa-resolve.ts`).
+- **Fortschreibung beim selben Anbieter = erwartet** (Daniel, 06.12.2026): `offen` + frühere Staffel derselben Reihe beim selben Anbieter mit belegtem Deutsch → `ankuendigung.erwartet` mit Grund, im Bau abgeleitet (`pipeline/lib/ankuendigung-erwartet.ts`), gekennzeichnet „erwartet“, nie angekündigt, nie belegt; Nein-Beleg hebt es auf ([news-plan.md](../../../docs/wissen/news-plan.md)).
 - Der erzeugte Datensatz wird geprüft (`pipeline/lib/pruefung.ts`, `check:logic`, `check:handbelege`, `check:cr-zuordnung`, `check:quellen`); Handbelege (`data/dub-confirmed.yaml`) haben Vorrang (Reihenfolge in `build.ts`).
 - **Datenkorrektur gehört ins Repo (`data/…`), nie nach `data/cache/`**; fertig = nach Deploy live gemessen.

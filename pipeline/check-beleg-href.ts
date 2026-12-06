@@ -25,6 +25,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
   'web/src/components/detail/staffel-knoepfe.tsx': { 'z.url': 'tg der Folgenliste: TOGGO-Serienseite aus Katalog/Handliste (pipeline/bau/13-1-toggo-seiten.ts), keine API-Adresse' },
   'web/src/components/detail/antwort-kasten-teile.tsx': { q: 'Quellenliste einer Antwort: Wiki-/Katalogseiten' },
   'web/src/components/detail/termin-offen-karte.tsx': { url: 'Anbieter-Adresse des Titels (Weg in streams), keine Beleg-Quelle', quelle: 'Artikel der Ankündigung aus data/ankuendigungen.yaml (https-Seite)' },
+  'web/src/components/detail/antwort-offen-quelle.tsx': { url: 'erste Quelle der Ankündigung aus data/ankuendigungen.yaml (https-Seite, vom Lader geprüft)', 'a.erwartet.beleg': 'Weg der Vorstaffel beim selben Anbieter (nur https, `leiteErwartetAb`)' },
   'web/src/components/detail/flaggen.tsx': { 'verweis.ziel': 'Anbieterseite (Stream, Shop), aus den Wegen des Titels' },
   'web/src/components/detail/handlung-quelle.tsx': { 'q.url': 'Handlungsquelle (aniSearch, ANN, TMDB-Seite)', 'plot.quelle.url': 'aniSearch-/ANN-Handlungsseite', lizenzSeite: 'feste Lizenzseite' },
   'web/src/components/empfehlung/Leinwand.tsx': { 'belegLink(s)': 'Anbieterseite des Wegs (Seite, sonst Adresse), nie eine API-Adresse' },

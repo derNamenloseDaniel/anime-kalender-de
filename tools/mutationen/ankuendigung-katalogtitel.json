@@ -1,0 +1,386 @@
+[
+  {
+    "name": "ankuendigungOffen: synchro offen → angekuendigt",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "t.ankuendigung?.synchro === 'offen' ? t.ankuendigung : undefined",
+        "ersetze": "t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigungOffen: westlich nicht mehr ausgenommen",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt === 'ohne' && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigungOffen: Antwortart egal",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt !== undefined && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: offen braucht keine Reihe mehr",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "(a.erwartet !== undefined || fruehereStaffelMitDeutsch(t, alle))",
+        "ersetze": "true"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Frist des Starts (60 Tage) ignoriert",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "ankuendigungFrisch(a.omuAb, heute ?? todayIso()) && ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Frist rechnet mit dem Monat statt dem Starttag",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "ankuendigungFrisch(a.omuAb, heute ?? todayIso())",
+        "ersetze": "ankuendigungFrisch(a.omuAb.slice(0, 7), heute ?? todayIso())"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: angekuendigt fällt ohne Reihe weg",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "a.synchro !== 'angekuendigt' && !reihe",
+        "ersetze": "a.synchro !== 'angekuendigt' || !reihe"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: früher → früher oder gleich",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "u.jpStart < t.jpStart",
+        "ersetze": "u.jpStart <= t.jpStart"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: früher → später",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "u.jpStart < t.jpStart",
+        "ersetze": "u.jpStart > t.jpStart"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: andere Reihe zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "u.franchiseId === t.franchiseId",
+        "ersetze": "u.franchiseId !== t.franchiseId"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Deutsch wird nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "&& hatDeutsch(u)",
+        "ersetze": "&& u.streams !== undefined"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: der Titel selbst zählt als frühere Staffel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "u.id !== t.id &&",
+        "ersetze": "u.id === t.id &&"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: ohne Reihenkennung wird nicht abgebrochen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "t.franchiseId === undefined) return false",
+        "ersetze": "false) return false"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Kennzeichen immer angekündigt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "omu: reihe ? (a.erwartet ? 'synchro-erwartet' : 'synchro-offen-reihe') : 'synchro-angekuendigt'",
+        "ersetze": "omu: 'synchro-angekuendigt'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Schlüssel ohne Reihen-Zusatz",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "${reihe ? (a.erwartet ? ':erwartet' : ':reihe') : ''}",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Jahr aus der Angabe jpYear wird nicht gelesen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "t.jpYear ?? (t.jpStart",
+        "ersetze": "undefined ?? (t.jpStart"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: gleiches Jahr gilt als früher",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "ju !== undefined && jt !== undefined && ju < jt",
+        "ersetze": "ju !== undefined && jt !== undefined && ju <= jt"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Kopf: offene Zeile nie gewählt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kopf.tsx",
+        "suche": ": offen ? ankuendigungOffenZeile(offen, T) :",
+        "ersetze": ": false ? ankuendigungOffenZeile(offen, T) :"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigungOffen: Synchro ohne Tag nicht ausgenommen",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "antwortArt === 'ohne' && !t.westlich && !t.synchroAnkuendigung && t.ankuendigung?.synchro === 'offen'",
+        "ersetze": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'offen'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Kopfblock: Quellenlink entfernt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-kasten-kopfblock.tsx",
+        "suche": "<OffeneAnkuendigungQuelle title={title} antwort={antwort} T={T} />",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Quellenlink: Stand → Starttag",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-offen-quelle.tsx",
+        "suche": "formatDate(a.stand)",
+        "ersetze": "formatDate(a.omuAb)"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Quellenlink: zweite statt erster Quelle",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/antwort-offen-quelle.tsx",
+        "suche": "a?.quellen[0]",
+        "ersetze": "a?.quellen[1]"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-text Satz: Kennzeichen falsch geschrieben",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/news-text.ts",
+        "suche": "m.omu === 'synchro-offen-reihe') return t('news.omuOffenReihe'",
+        "ersetze": "m.omu === 'synchro-offen-reiheX') return t('news.omuOffenReihe'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-text Kurz: Kennzeichen falsch geschrieben",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/news-text.ts",
+        "suche": "m.omu === 'synchro-offen-reihe') return t('news.kurz.omuOffenReihe'",
+        "ersetze": "m.omu === 'synchro-offen-reiheX') return t('news.kurz.omuOffenReihe'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "i18n: Zusatz „noch nicht angekündigt“ fehlt",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/i18n-spaet.ts",
+        "suche": "bei {anbieter}, deutsche Fassung noch nicht angekündigt'",
+        "ersetze": "bei {anbieter}'"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Jahr statt Starttag auch bei beiden Starttagen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "if (u.jpStart && t.jpStart) return u.jpStart < t.jpStart",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Mail: Satz der Reihen-Meldung fehlt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/mail-abschnitte.ts",
+        "suche": "if (m.omu === 'synchro-offen-reihe') return",
+        "ersetze": "if (m.omu === 'synchro-offen-reiheX') return"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Mail: Anbieter fehlt im Satz der Reihen-Meldung",
+    "aenderungen": [
+      {
+        "datei": "worker/src/mail-abschnitte.ts",
+        "suche": "Start am ${datum}${anbieter ? ` bei ${anbieter}` : ''}, deutsche Fassung",
+        "ersetze": "Start am ${datum}, deutsche Fassung"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "news-omu: Frist ohne Tag gerechnet mit dem Starttag selbst (heute = Start)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/news-omu.ts",
+        "suche": "heute ?? todayIso()",
+        "ersetze": "a.omuAb"
+      }
+    ],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  },
+  {
+    "name": "Kontrolle (unmutiert, muss grün bleiben)",
+    "aenderungen": [],
+    "tests": [
+      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
+    ]
+  }
+]

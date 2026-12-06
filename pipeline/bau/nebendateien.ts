@@ -11,6 +11,7 @@ import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattf
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { type Title, type Release, type Quelle } from '../../shared/types.ts'
 import { OUT, kinoFeld, mitAnkuendigung } from './grundlagen.ts'
+import { ladeNeinBelege, mitErwartet, vorstaffelIndex } from '../lib/ankuendigung-erwartet.ts'
 import { mitLaufzeit } from '../lib/anisearch-felder.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
@@ -356,7 +357,10 @@ export function schreibeOhneSynchro(
   const nachgetragen = verschoben.filter((t) => !vorhanden.has(t.id) && !dubletten.zeilenWeg.has(t.id)).map((t) => mitProduktFeldern({ ...t, coverImage: coverFuer(t.id, t.coverImage) }, kennungen.get(t.id)))
   const alle = ohneWerkDubletten([...ohne, ...nachgetragen.map((t) => ({ ...t, ...(kennungen.has(t.id) ? { anisearchId: kennungen.get(t.id) } : {}), dubConfidence: 'low' as const, ohneSynchro: true, ...kinoFeld(t.id) }))], geschuetzt)
 
-  writeJson(`${OUT}/ohne-synchro.json`, alle.map((t) => mitLaufzeit(mitAnkuendigung(t))))
+  /* Die Vorstaffeln stehen im Hauptbestand: `13-3-listen.ts` hat `titles.json` kurz vorher geschrieben. */
+  const vorstaffeln = vorstaffelIndex(readJson<Title[]>(`${OUT}/titles.json`, []))
+  const nein = ladeNeinBelege()
+  writeJson(`${OUT}/ohne-synchro.json`, alle.map((t) => mitLaufzeit(mitErwartet(mitAnkuendigung(t), vorstaffeln, nein))))
   writeJson(`${OUT}/ohne-synchro-namen.json`, namensIndex(alle))
   meldeOhneSynchro(alle, eintraege.length, nachgetragen.length, bekannt)
 }

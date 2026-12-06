@@ -136,9 +136,9 @@ export function VerpasstMarke({ event, t }: { event: ReleaseEvent; t: Translate 
 export function SpracheMarke({ event, t }: { event: ReleaseEvent; t: Translate }) {
   if (!event.sprache) return null
   return (
-    <Tooltip text={t('kal.synchroOffenHinweis')} seite="oben">
+    <Tooltip text={t(event.sprache === 'erwartet' ? 'kal.synchroErwartetHinweis' : 'kal.synchroOffenHinweis')} seite="oben">
       <span className="rounded bg-ak-flaeche-2 px-1 text-[11px] font-semibold text-ak-leise">
-        {t('kal.synchroOffen')}
+        {t(event.sprache === 'erwartet' ? 'kal.synchroErwartet' : 'kal.synchroOffen')}
       </span>
     </Tooltip>
   )

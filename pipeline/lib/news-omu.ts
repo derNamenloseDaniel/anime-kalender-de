@@ -14,6 +14,7 @@
 import type { NewsEintrag, NewsMeldung, Release, Title } from '../../shared/types.ts'
 import { hostVon } from '../../shared/quelle.ts'
 import { hatDeutsch } from '../../shared/saison.ts'
+import { todayIso } from '../../shared/time.ts'
 import { ankuendigungFrisch } from '../../shared/ankuendigung.ts'
 import { ANILIST_COVER_BASIS } from '../../shared/mappings.ts'
 import { readJson, slugify } from './util.ts'
@@ -25,7 +26,7 @@ export function omuMeldungen(
   titles: Iterable<Title>,
   _releases: Release[],
   ankuendigungen: Map<number, Ankuendigung> = (geladen ??= ankuendigungenLaden(process.cwd())),
-  heute?: string, // der Tag der Frist (60 Tage nach Start, nur für „offen“ bei belegter Reihe); ohne ihn gilt keine Frist — der Bau reicht ihn immer hinein
+  heute?: string, // Tag der 60-Tage-Frist für „offen“ bei belegter Reihe; ohne Angabe der Tag der Uhr (wie in baueNews)
 ): (NewsMeldung & { schluessel: string; fallback: string; titel: Title })[] {
   const raus: (NewsMeldung & { schluessel: string; fallback: string; titel: Title })[] = []
   const alle = [...titles]
@@ -33,7 +34,7 @@ export function omuMeldungen(
     const a = t.ankuendigung ?? ankuendigungen.get(t.id)
     if (!a) continue
     /* „keine Synchro angekündigt“ allein ist eine Aussage über Untertitel: nicht für Besucher (26.11.2026) — außer die Reihe hat deutschen Ton belegt und der Start ist nicht länger als 60 Tage her (06.12.2026). */
-    const reihe = a.synchro === 'offen' && (heute === undefined || ankuendigungFrisch(a.omuAb, heute)) && fruehereStaffelMitDeutsch(t, alle)
+    const reihe = a.synchro === 'offen' && ankuendigungFrisch(a.omuAb, heute ?? todayIso()) && fruehereStaffelMitDeutsch(t, alle)
     if (a.synchro !== 'angekuendigt' && !reihe) continue
     raus.push({
       schluessel: `omu:${t.id}:${a.platform}:${a.omuAb}${reihe ? ':reihe' : ''}`,

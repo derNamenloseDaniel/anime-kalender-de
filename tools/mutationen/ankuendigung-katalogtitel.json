@@ -56,7 +56,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "(heute === undefined || ankuendigungFrisch(a.omuAb, heute)) && ",
+        "suche": "ankuendigungFrisch(a.omuAb, heute ?? todayIso()) && ",
         "ersetze": ""
       }
     ],
@@ -69,8 +69,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "ankuendigungFrisch(a.omuAb, heute)",
-        "ersetze": "ankuendigungFrisch(a.omuAb.slice(0, 7), heute)"
+        "suche": "ankuendigungFrisch(a.omuAb, heute ?? todayIso())",
+        "ersetze": "ankuendigungFrisch(a.omuAb.slice(0, 7), heute ?? todayIso())"
       }
     ],
     "tests": [
@@ -364,25 +364,12 @@
     ]
   },
   {
-    "name": "news: Tag der Frist nicht an omuMeldungen gereicht",
-    "aenderungen": [
-      {
-        "datei": "pipeline/lib/news.ts",
-        "suche": "releases, undefined, heute), ...offizielleMeldungen",
-        "ersetze": "releases), ...offizielleMeldungen"
-      }
-    ],
-    "tests": [
-      "node node_modules/tsx/dist/cli.mjs pipeline/check-ankuendigung-katalogtitel.ts"
-    ]
-  },
-  {
-    "name": "news-omu: Frist fehlt → alles gilt (Weiche umgedreht)",
+    "name": "news-omu: Frist ohne Tag gerechnet mit dem Starttag selbst (heute = Start)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/news-omu.ts",
-        "suche": "heute === undefined ||",
-        "ersetze": "heute !== undefined ||"
+        "suche": "heute ?? todayIso()",
+        "ersetze": "a.omuAb"
       }
     ],
     "tests": [

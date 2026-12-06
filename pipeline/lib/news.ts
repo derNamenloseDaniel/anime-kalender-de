@@ -570,7 +570,7 @@ export function baueNews(
   ]
 
   /* 3. Termine: angekündigt, auf Disc, im Kino — und die, die niemand eingehalten hat. */
-  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases, undefined, heute), ...offizielleMeldungen(titles, offizielle))
+  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle))
   roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))
   let datiert = datiereMeldungen(roh, historie, heute, grenze)
 

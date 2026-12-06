@@ -111,3 +111,14 @@ eintraege:
 # Ausgelassen: Go with the Clouds, North-by-Northwest (211538, Netflix): „im Laufe des nächsten Jahres“ — ohne Monat kein Eintrag (`omuAb` verlangt JJJJ-MM).
   - { anilistId: 209661, titel: "Magical Buffs", platform: crunchyroll, omuAb: "2027-01", synchro: offen, stand: "2026-10-09", quellen: ["https://www.anime2you.de/news/1058501/starttermin-von-magical-buffs/"] }
   - { anilistId: 214969, titel: "Red Riding Hood: A Detective Story", platform: crunchyroll, omuAb: "2027-01", synchro: offen, stand: "2026-10-05", quellen: ["https://www.anime2you.de/news/1057673/crunchyroll-zeigt-red-riding-hood/"] }
+
+# --- 06.12.2026 (Daniel, ak 26491): STEEL BALL RUN JoJo's Bizarre Adventure 4th–6th STAGE, Netflix, 25.06.2027. ---
+# Fundstellen (Websuche 06.12.2026, Titel der Treffer wörtlich; kein Seitenabruf möglich, netflix.com und die Nachrichtenseiten waren gesperrt, ein wörtliches Zitat aus dem Artikeltext fehlt):
+#   Netflix Tudum, Adresse unten (Treffer „STEEL BALL RUN JoJo’s Bizarre Adventure 4th“, Pfad „…-4th-6th-stage-release-date-news“);
+#   animecorner.me/steel-ball-run-jojos-bizarre-adventure-4th-stage-trailer-revealed-returns-june-25-2027-with-new-weekly-episodes/ („… Returns June 25, 2027 With New Weekly Episodes“);
+#   ppc.land/netflix-makes-jojo-fans-wait-until-june-25-2027-for-steel-ball-run/ („Netflix makes JoJo fans wait until June 25, 2027 for Steel Ball Run“).
+# Nachprüfen, sobald ein Abruf möglich ist; trägt die Tudum-Seite einen anderen Tag, gilt ihr Tag.
+# Quelle: Netflix Tudum, „Steel Ball Run JoJo's Bizarre Adventure 4th–6th Stage: Release Date News“ (Adresse unten;
+# Sucherergebnis: 12 Folgen, wöchentlich freitags ab 25.06.2027, angekündigt am 04.12.2026). Sprachen nennt die gesehene Fassung nicht; eine deutsche Fassung für 4th–6th ist nicht belegt → `offen`.
+# Die Stages 1–3 laufen bei Netflix mit deutschem Ton (data/dub-confirmed.yaml, 190327, Folgen 1–2 gemessen) — das belegt die Stage 4–6 nicht. `offen` gibt keine Meldung (Regel 26.11.2026).
+  - { anilistId: 220622, titel: "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE", platform: netflix, omuAb: "2027-06-25", synchro: offen, stand: "2026-12-04", quellen: ["https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news"] }

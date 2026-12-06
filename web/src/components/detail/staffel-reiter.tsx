@@ -58,8 +58,10 @@ export function lageZeile(m: LageMitGrund, t: Translate): string {
 }
 
 /** Tooltip eines Reiters: der Titel, darunter die Zeile zur Marke und bei gestricheltem Rand „gestrichelt = …“. */
-export function reiterTitel(titel: string, lage: LageMitGrund, t: Translate, ohneSynchro = false): string {
-  return [titel, lageZeile(lage, t), ohneSynchro ? t('detail.reiterOhneSynchro') : ''].filter(Boolean).join('\n')
+export function reiterTitel(titel: string, lage: LageMitGrund, t: Translate, ohneSynchro = false, nochNichtErschienen = false): string {
+  /* Ein noch nicht erschienener Teil trägt nur den Künftig-Zusatz, nie „ohne deutsche Synchro“. */
+  const zusatz = nochNichtErschienen ? t('detail.reiterNochNichtErschienen') : ohneSynchro ? t('detail.reiterOhneSynchro') : ''
+  return [titel, lageZeile(lage, t), zusatz].filter(Boolean).join('\n')
 }
 
 /** Pfeiltasten, Pos1 und Ende wählen den Nachbarn bzw. ersten/letzten Reiter (Muster „Tabs“ mit sofortiger Wahl). */

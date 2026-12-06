@@ -34,3 +34,12 @@ mockup({
 probe('filter', 'Filterfenster und Chips')
 probe('kachel', 'Kachelraster der Datenbank')
 probe('ganz', 'Ganze App')
+
+// Reiter eines noch nicht erschienenen Teils (JoJo Staffel 8, Steel Ball Run): gestrichelter Rand und Tooltip „noch nicht erschienen“.
+mockup({
+  name: 'probe-reiter-kuenftig',
+  titel: 'Probe – Reiter eines künftigen Teils',
+  ausschnitt: 'detailpanel',
+  faelle: ['jojo-reiter'],
+  varianten: { A: { ersatz: {}, notiz: 'Probe ohne Änderung: Reiter 8 (noch nicht erschienen) trägt den gestrichelten Rand.' } },
+})

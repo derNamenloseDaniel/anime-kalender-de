@@ -597,8 +597,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   let briefkastenSuchen = null
   /** Seiten-Kennungen, auf denen schon nachgesehen wurde. */
   let briefkastenSeiten = null
-  /** Je Suchadresse die bestätigten Ausgaben — vom Worker, nicht aus dem Browser. */
+  /** Je Suchadresse die bestätigten Ausgaben, dazu die je gemeldeten Karten (ohne Zeitgrenze, `gemeldeteKarten`) — vom Worker. */
   let briefkastenErwartungen = null
+  let briefkastenKarten = null
   /* Durchgangs-Zustand oben: der `message`-Hörer (Z. 6783) liest ihn schon vorher — sonst
      `Cannot access 'primeFrames' before initialization` (Prime-Startseite, 28.09.2026). */
   const PRIME_LAUF = 'ak-prime-lauf'
@@ -4418,6 +4419,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       briefkastenSuchen = lesung.suchen // erst mit standZiele: die Zählung ist bis 2 h alt
       briefkastenSeiten = lesung.seiten
       briefkastenErwartungen = lesung.erwartungen
+      briefkastenKarten = lesung.karten
       try {
         uebersichtZeichnen()
       } catch {
@@ -4641,7 +4643,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   /** Kopf einer Suche (Titel, Folgen): aus der Liste, sonst aus dem Merker der Auswahl, wenn der Bau sie schon abgeräumt hat. */
   const auswahlKopf = (suchUrl) => suchliste[suchUrl] ?? auswahlMerk[suchUrl] ?? null
   const auswahlZeilen = () =>
-    globalThis.akPrimeAuswahlZeilen(globalThis.akPrimeErwartungenMitEigenen(briefkastenErwartungen, auswahlMerk, Date.now()), auswahlKopf, (k) => globalThis.akPrimeSeiteGemeldet(k, briefkastenSeiten, selbstGemeldeteSeiten))
+    globalThis.akPrimeAuswahlZeilen(globalThis.akPrimeErwartungenMitEigenen(briefkastenErwartungen, auswahlMerk, Date.now()), auswahlKopf, (k) => globalThis.akPrimeKarteGemeldet(k, briefkastenSeiten, selbstGemeldeteSeiten, briefkastenKarten))
 
   /** Anlass, den Kasten neu zu zeichnen: der Briefkasten ist da, und die eigene Wahl (nach dem Neuladen kommt sie aus dem Speicher). */
   function erwartungsMarke() {
@@ -5252,7 +5254,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   document.body.appendChild(knopf)
 
-
   /**
    * Gesammelt wird über die Abschnitte hinweg, nicht je Ansicht.
    *
@@ -5855,7 +5856,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (!abschnitte && !gesamt) return gezaehlt > 0
     return false
   }
-
 
   /**
    * Setzt ein Attribut nur, wenn es sich unterscheidet.

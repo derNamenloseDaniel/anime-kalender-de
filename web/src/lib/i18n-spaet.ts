@@ -583,6 +583,7 @@ export const TEXTE_SPAET = {
   'detail.reiterKommtTermin': '○ = {was} am {datum}',
   'detail.reiterFolge': 'Folge {n} bei {anbieter}',
   'detail.reiterOhneSynchro': 'gestrichelt = ohne deutsche Synchro',
+  'detail.reiterNochNichtErschienen': 'gestrichelt = noch nicht erschienen',
   'detail.neuigkeiten': 'Neuigkeiten',
   'detail.neuigkeitenAlle': 'Alle {n} Meldungen',
   'detail.neuigkeitenAltEins': '1 überholte Meldung',

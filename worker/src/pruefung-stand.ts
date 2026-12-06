@@ -15,7 +15,7 @@ import { rechneAnbieter, type Gemeldet } from './pruefung-stand-anbieter.ts'
 import { holeWartende } from './pruefung-stand-briefkasten.ts'
 import { gedeckteZiele, netflixZiele } from './pruefung-gedeckt.ts'
 import { suchenSeit } from './pruefung-stand-suchen.ts'
-import { ladeErwartungen } from './pruefung-zaehlen.ts'
+import { erwartungsFelder } from './pruefung-zaehlen.ts'
 import { staffelnSeit } from './titelzeile-lesen.ts'
 import { rechneOhneZurueck } from './pruefung-zurueck.ts'
 
@@ -111,7 +111,7 @@ export async function berechnePruefstand({ env, antwort, zwischen, jetzt = Date.
         staffeln: staffelnGemeldet,
         gedeckt: await gedeckteZiele(env, netflixZiele(stand.anbieter)),
         /* Suchen mit bestätigter Auswahl blendet die Erweiterung aus; ohne Auskunft zählen alle Suchen (lieber eine zu viel). */
-        erwartet: await ladeErwartungen(env).then((e) => new Set(Object.keys(e)), () => undefined),
+        ...(await erwartungsFelder(env)),
       }
       const anbieter = await rechneOhneZurueck({ env, jetzt, roh: stand.anbieter ?? [], rechne: (r) => rechneAnbieter(r, gemeldet) })
       return antwort({ anbieter: bekanntDazu(anbieter, stand.anbieter), erzeugtAm: new Date().toISOString(), pruefstandAm: seit })

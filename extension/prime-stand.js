@@ -154,6 +154,15 @@ globalThis.akPrimeSeiteGemeldet = (kennung, briefkastenSeiten, selbst) => {
   return Boolean(briefkastenSeiten?.has(k) || selbst?.has(k))
 }
 
+/**
+ * **Eine gewählte Karte bleibt gemeldet, sobald je eine Meldung ihre Kennung trug** (06.12.2026). `briefkastenSeiten`
+ * zählt nur Meldungen seit dem Prüfstand (Absicht, Touken Ranbu); die 31 am Vortag gemeldeten und übernommenen Karten
+ * standen deshalb nach dem nächsten Prüfstand und den 24 h des eigenen Hakens wieder offen („ich hab gestern erst alles
+ * gemeldet"). `karten` ist die Antwort des Workers ohne Zeitgrenze (`gemeldeteKarten`); sie gilt nur für Karten.
+ */
+globalThis.akPrimeKarteGemeldet = (kennung, briefkastenSeiten, selbst, karten) =>
+  globalThis.akPrimeSeiteGemeldet(kennung, briefkastenSeiten, selbst) || Boolean(kennung && karten?.has(String(kennung)))
+
 const SEITEN_SCHLUESSEL = 'akPrimeSeitenGemeldet'
 const SEITEN_HALTE_MS = 24 * 3600 * 1000
 

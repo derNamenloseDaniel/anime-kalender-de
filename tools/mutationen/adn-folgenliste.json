@@ -1406,20 +1406,6 @@
   ]
  },
  {
-  "name": "pipeline/lib/adn-folgen-liste.ts:67 Argumente getauscht zaehlBeleg",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/adn-folgen-liste.ts",
-    "suche": "zaehlBeleg(adn, bestehend)",
-    "ersetze": "zaehlBeleg(bestehend, adn)",
-    "zeile": 67
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-adn-folgenliste.ts"
-  ]
- },
- {
   "name": "pipeline/lib/adn-folgen-liste.ts:67 Parameter am Aufrufort entfernt zaehlBeleg (1. von 2)",
   "aenderungen": [
    {
@@ -1988,21 +1974,6 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummernNachTitel(adn, false)",
     "ersetze": "nummernNachTitel(false)",
-    "zeile": 150
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-adn-folgenliste.ts",
-   "npx tsx pipeline/check-maengel-tv-folge.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummernNachTitel (2. von 2)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "nummernNachTitel(adn, false)",
-    "ersetze": "nummernNachTitel(adn)",
     "zeile": 150
    }
   ],

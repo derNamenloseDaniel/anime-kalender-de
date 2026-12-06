@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 54 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 55 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 14, Mehrteiler 15.
 
@@ -22,7 +22,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (815)
+### Kandidaten für neue Wege (816)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -136,6 +136,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Das Dschungelbuch: Die Serie (2569) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8cae65b1-a45d-4204-b89d-4da0103f1aca | ja |
 | Hanni und Nanni (2570) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.5ac0bd34-b6a7-43a9-a3fb-3ee4e0d39a79 | ja |
 | Alice im Wunderland (2572) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.3c42198b-fba4-44fd-bbdb-affbb8314fa7 | ja |
+| Um die Welt mit Willy Fog (2579) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.a93865e8-10ed-405c-822b-26800f37978c | ja |
 | Die Abenteuer des kleinen Panda (2611) | Amazon Prime Video | amazon:amzn1.dv.gti.39344d14-c9e5-4500-b27a-95ceb2c368a3 | ja |
 | Evangelion: 1.11 - You Are (Not) Alone. (2759) | Amazon Video | amazon:amzn1.dv.gti.e5518578-d70e-44f1-aca2-1858375be1cc | ja |
 | Sindbad (2825) | ZDF Schatzkiste Amazon channel | amazon:amzn1.dv.gti.a0f6d8fc-33d7-4fa3-9146-a5d1e0c07453 | ja |
@@ -614,14 +615,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Reign of the Seven Spellblades (142598) | Crunchyroll | crunchyroll:G0DUNDN8K | nein |
 | Reign of the Seven Spellblades (142598) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3a7a6c8e-8ca1-4393-8b16-10778bb9bc35 | nein |
 | Tunnel to Summer (142769) | Amazon Video | amazon:amzn1.dv.gti.6b0e8caf-3776-4e64-8d9e-8d54294b8d88 | ja |
-| Suzume (142770) | Crunchyroll | crunchyroll:GJWU29988 | nein |
+| Suzume (142770) | Crunchyroll | crunchyroll:G9DUE5537 | nein |
 | Suzume (142770) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.29328f26-ef83-4bfc-983e-2eb64a0696c8 | nein |
 | Ayakashi Triangle (142849) | Crunchyroll | crunchyroll:GD9UVXDVJ | nein |
 | Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | nein |
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
 | Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | nein |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
-| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GG1U2NN3G | nein |
+| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GD9UV33DP | nein |
 | Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
 | Bibliophile Princess (144533) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c440fb64-cb84-49ad-8134-eea3e6b13015 | ja |
 | Helck (145140) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.50380163-bcb9-491d-bdc9-68df8e239b30 | ja |
@@ -854,7 +855,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| disneyplus | 54 | 0 | 0.0 % | Flagge |
+| disneyplus | 55 | 0 | 0.0 % | Flagge |
 | primevideo | 13 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)

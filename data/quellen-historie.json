@@ -7922,8 +7922,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/887",
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-04",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-30",
       "bestaetigt": "2026-10-17"
     },
     {
@@ -7936,7 +7936,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-16",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-12-01",
       "bestaetigt": "2026-10-17"
     }
@@ -7986,8 +7986,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1321",
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-29",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-30",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -8000,7 +8000,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-17",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-12-01",
       "bestaetigt": "2026-10-29"
     }
@@ -8010,8 +8010,8 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/1318",
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
-      "stand": "vermutlich-ueberholt",
-      "gelesenAm": "2026-11-29",
+      "stand": "aktuell",
+      "gelesenAm": "2026-11-30",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -8024,7 +8024,7 @@
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",
       "name": "ADN API",
       "gesehenAm": "2026-10-17",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "gelesenAm": "2026-12-01",
       "bestaetigt": "2026-10-29"
     }
@@ -8186,11 +8186,19 @@
   ],
   "auto-20701-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2026-12-03",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-29",
       "sagt": "2026-11-19",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2026-12-03"
     }
   ],
   "auto-175914-primevideo": [
@@ -9488,11 +9496,18 @@
   ],
   "auto-133845-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2026-12-03",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-21",
       "sagt": "2026-12-03",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-60-primevideo": [
@@ -10144,6 +10159,33 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-01-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-142770-disneyplus": [
+    {
+      "url": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2026-12-01",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-133845-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2026-12-03",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-20701-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2026-11-19",
       "stand": "aktuell"
     }
   ]

@@ -7,8 +7,10 @@
  *   - `title=…` an einem Element mit kleingeschriebenem Namen (`<button>`, `<a>`, `<iframe>`); Props eigener Komponenten
  *     (`<Button title=…>`, `<Chip title=…>`) zählen nicht, sie laufen schon durch `Tooltip`,
  *   - `x.title = …` (auch `document.title`) und `setAttribute('title', …)`.
- * Ist `title` kein Tooltip (iframe-Name für Screenreader, Tabtitel), steht in einem Kommentar derselben Zeile
- * `title-ok: <Grund>` (ohne Grund oder in einem String gilt es nicht); die Stelle zählt dann nicht.
+ * Nur zwei Stellen dürfen sich mit einem Kommentar derselben Zeile `title-ok: <Grund>` befreien (ohne Grund oder in einem
+ * String gilt es nicht): Tabtitel (`document.title =`, `dok.title =`) und `<iframe title>` (Name für Screenreader).
+ * An `setAttribute('title', …)`, `x.title =` und `title=` an allen anderen nativen Elementen zählt die Stelle trotz
+ * Kommentar (06.12.2026: die Kürzungs-Titel hatten sich so befreit, Daniel: „nur unsere eigenen Tooltips“).
  * Grenze: tools/title-tooltips-grenzen.json. Sie sinkt nur durch --festschreiben, nie von Hand nach oben.
  *
  *   node tools/title-tooltips.mjs                  prüfen (Exit 1 bei mehr Vorkommen als erlaubt)
@@ -25,7 +27,8 @@ import ts from 'typescript'
 const WURZEL = resolve(import.meta.dirname, '..')
 const QUELLTEXT = /^web\/src\/.*\.(ts|tsx|js|jsx|mjs)$/
 const TESTNAME = /\.test\.[cm]?[jt]sx?$/
-const GRUND = /title-ok:\s*[^\s*/]/
+const TAB_OBJEKTE = new Set(['document', 'dok'])
+const GRUND =/title-ok:\s*[^\s*/]/
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 26.11.2026.'
 
 function quelldateien(quelle) {
@@ -83,6 +86,22 @@ function ausnahmeZeilen(sf, text) {
   return zeilen
 }
 
+/**
+ * Wofür `title-ok:` überhaupt gilt: Tabtitel (`document.title =`, `dok.title =`) und `<iframe title>` (Name für Screenreader).
+ * Alles andere, vor allem `setAttribute('title', …)` und `title=` an anderen Elementen, zählt trotz Kommentar
+ * (Daniel, 06.12.2026: „keine normalen title-Tooltips erlaubt“; die Kürzungs-Stelle hatte sich mit dem Kommentar befreit).
+ */
+function ausnahmeErlaubt(n) {
+  if (ts.isJsxAttribute(n)) return ts.isIdentifier(n.parent.parent.tagName) && n.parent.parent.tagName.text === 'iframe'
+  return (
+    ts.isBinaryExpression(n) &&
+    ts.isPropertyAccessExpression(n.left) &&
+    n.left.name.text === 'title' &&
+    ts.isIdentifier(n.left.expression) &&
+    TAB_OBJEKTE.has(n.left.expression.text)
+  )
+}
+
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen. */
 export function stellenInQuelle(pfad, text) {
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, pfad.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
@@ -90,7 +109,7 @@ export function stellenInQuelle(pfad, text) {
   const funde = []
   const besuche = (n) => {
     const zeile = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
-    if (istTitelTooltip(n) && !frei.has(zeile)) funde.push(`${pfad}:${zeile}`)
+    if (istTitelTooltip(n) && !(frei.has(zeile) && ausnahmeErlaubt(n))) funde.push(`${pfad}:${zeile}`)
     ts.forEachChild(n, besuche)
   }
   besuche(sf)
@@ -125,7 +144,7 @@ function argument(name, vorgabe) {
 function zuViel(funde, erlaubt) {
   console.error(
     `✖ Native title-Tooltips in web/src: ${funde.length} statt höchstens ${erlaubt}.\n` +
-      'Nimm <Tooltip> aus web/src/components/ui.tsx (lange Listen: data-hinweis, hinweis-flaeche.tsx); ist title kein Tooltip, steht „title-ok: Grund“ als Kommentar in der Zeile.\n' +
+      'Nimm <Tooltip> aus web/src/components/ui.tsx (lange Listen: data-hinweis, hinweis-flaeche.tsx); „title-ok: Grund“ gilt nur für Tabtitel (document.title) und <iframe title>.\n' +
       'Fundstellen: node tools/title-tooltips.mjs --liste. Die Grenze wird nicht angehoben.',
   )
   return 1

@@ -105,4 +105,4 @@ if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)
 }
-console.log('OK: check-shared-ungetestet-sechs-0512')
+console.log('OK: check-shared-ungetestet-sechs')

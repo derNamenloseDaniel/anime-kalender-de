@@ -6,7 +6,7 @@
  * - `anbieterDesKanals`: Prime-Kanal (Groß-/Kleinschreibung egal) → Plattform, sonst `undefined`.
  * Sollwerte sind eigene Literale, nicht aus dem Prüfling gerechnet.
  *
- * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-shared-part-prime-kanal-0412.ts`
+ * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-shared-part-prime-kanal.ts`
  */
 import { anbieterDesKanals } from '../shared/kanal-anbieter.ts'
 import { isUnusablePrimeLink } from '../shared/plattform-suche.ts'

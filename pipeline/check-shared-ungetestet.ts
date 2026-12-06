@@ -82,4 +82,4 @@ if (fehler > 0) {
   console.error(`${fehler} Fehler`)
   process.exit(1)
 }
-console.log('check-shared-ungetestet-0412: ok')
+console.log('check-shared-ungetestet: ok')

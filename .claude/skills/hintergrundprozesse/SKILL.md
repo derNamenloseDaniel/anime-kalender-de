@@ -11,7 +11,7 @@ description: "Vor jedem Skript oder Job im Hintergrund (run_in_background, Monit
 
 ## Verbote
 - **Kein `python`/`python3 -`, kein `node -` und kein Skript aus Heredoc/Pipe, das auf Eingabe wartet.** Skript als Datei ins Scratchpad schreiben (Write-Werkzeug) und ausführen; JSON mit `gh … --jq`, `node -e '…'` mit Datei oder `jq`.
-- **Keine Schleife ohne Frist** (`while`/`until`/Polling). Wer wartet, nutzt `ScheduleWakeup` oder Monitor mit Grenze, bei Befehlen `timeout <s>`; jede Schleife endet mit Marke „FERTIG“ oder „TIMEOUT“.
+- **Keine Schleife ohne Frist** (`while`/`until`/Polling). Wer wartet, nutzt einen einmaligen `CronCreate`-Wecker (nie `ScheduleWakeup`, Skill `zum-ende-kommen` Schritt 6) oder Monitor mit Grenze, bei Befehlen `timeout <s>`; jede Schleife endet mit Marke „FERTIG“ oder „TIMEOUT“.
 - **Nie in einer Schleife auf eine Logzeile warten** (`until grep -q Marke log; do sleep …; done`): der Hook `schleifen-sperre.js` blockiert `until`/`while ... do` ohne `timeout <s>` oder Zähler. Statt dessen `Monitor` mit Grenze, `ScheduleWakeup` oder `prozess-register.mjs start`; wer wartet, wartet auf echten Zustand (`gh pr view --json state`), nie auf Text, den ein anderer Job vielleicht nie ausgibt.
 - **Nie ein Skript ändern, das ein laufender Monitor ausführt:** Bash liest Skripte stückweise, die laufende Instanz bricht mit Syntaxfehler ab (28.10.2026, Wächter 2280). Erst die Monitore stoppen oder die neue Fassung unter neuem Namen anlegen.
 - **Bash-Shell ohne `ls`/`cat`/`head`/`rtk`?** Der Shell-Snapshot hat dann ein Windows-PATH (`C:\…;C:\…`) statt `/c/…:`; Abhilfe und Ursache unten.

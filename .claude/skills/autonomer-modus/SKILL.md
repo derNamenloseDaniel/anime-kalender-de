@@ -38,21 +38,22 @@ Noch vor jeder Recherche, jedem Werkzeugaufruf zur Sache, jeder Planung:
    wecken doppelt und arbeiten gegeneinander.
 3. **Marker schreiben:** Endzeit (ISO, mit Offset) in `~/.claude/autonomer-modus/<Sitzungs-ID>.txt` (Sitzungs-ID = Name des Scratchpad-Ordners bzw. der Transkript-Datei; je Sitzung ein Marker, damit Routinen und andere Sitzungen nicht mitlaufen — Daniel, 14.10.2026)
    (Anzeige im Mod `arbeitsliste`: grün, solange die Zeit in der Zukunft liegt; jedes Beenden löscht die Datei).
-4. **Schleife starten** — über den `loop`-Skill, ohne Intervall, damit die Taktung von der
-   Sache abhängt und nicht von einer Zahl:
+4. **Wecker stellen: ein einmaliger Sitzungs-Cron, nie `ScheduleWakeup` und nie der `loop`-Skill:**
 
    ```
-   Skill({ skill: "loop", args: "<Auftrag im Wortlaut> — autonomer Modus bis <HH:MM>" })
+   CronCreate({ cron: "<M> <H> <Tag> <Monat> *", recurring: false,
+                prompt: "Wachphase autonomer Modus (Wecker = einmaliger CronCreate, nie ScheduleWakeup): <Auftrag im Wortlaut> — autonomer Modus bis <HH:MM>" })
    ```
 
    Der Auftragstext muss die **Endzeit im Klartext** enthalten. Er wird bei jedem Wecken
    wörtlich zurückgereicht; steht die Endzeit nicht darin, weiß die nächste Wachphase nicht,
-   wann Schluss ist.
+   wann Schluss ist. Die Uhrzeit ist Ortszeit aus `date`; Minute 0 und 30 meiden (der Planer zieht sie bis 90 s vor).
 
-**Warum die Schleife und nicht ein fester Cron-Takt:** Ein Takt von fünfzehn Minuten weckt auch
+**Warum kein `ScheduleWakeup` (Beleg 05./06.12.2026, App-Code 18.35363.2 und `main.log`):** `ScheduleWakeup({ stop: true })` markiert den Wecker in der Claude-App nur als gestoppt (`/loop stopped by ScheduleWakeup`). Die Prüfung beim Schließen beachtet die Markierung nicht und zählt die Sitzung als „arbeitet noch“, solange der Termin des letzten Weckers oder die letzte Aktivität jünger als rund 16 min ist. Daniel bekam deshalb an vier Abenden in Folge die Warnung „Claude arbeitet noch“, zuletzt 05.12. 22:51, fünf Minuten nach der Ende-Antwort. Einen Sitzungs-Cron meldet die App dagegen sofort ab: Probe 06.12. 11:20, `cron 70432c5b confirmed (active: 1)`, nach `CronDelete` 5 s später `deleted (active: 0)`.
+
+**Warum einmalig und nicht ein fester Takt:** Ein Takt von fünfzehn Minuten weckt auch
 dann, wenn ein Lauf noch vierzig Minuten braucht — das sind drei Wachphasen, die nichts tun
-können. Die selbstgewählte Taktung setzt den nächsten Weckruf dorthin, wo er etwas
-vorfindet.
+können. Der einmalige Wecker wird je Wachphase neu dorthin gesetzt, wo er etwas vorfindet.
 
 ## Schritt 2 — was in jeder Wachphase passiert
 
@@ -99,34 +100,31 @@ Immer in dieser Reihenfolge:
    Wachphase ist kein Statusbericht, sie ist eine Arbeitseinheit: **Arbeit an Subagenten
    delegieren, Berichte auswerten und nachprüfen, entscheiden, committen, ausliefern**
    (Skill `delegieren-und-parallelisieren`); selbst nur kleine Handgriffe.
-4. **Erst dann den nächsten Weckruf setzen.** Der Turn endet, sobald `ScheduleWakeup`
-   zurückkommt — alles, was danach käme, passiert nicht mehr.
+4. **Erst dann den nächsten Weckruf setzen:** `CronList`, ein noch offener Wecker bleibt oder wird per `CronDelete` ersetzt (nie zwei), dann `CronCreate` wie in Schritt 1. Ein Cron feuert nur, wenn die Sitzung ruht; danach endet der Turn mit der Antwort.
 
 ## Schritt 3 — wann der nächste Weckruf sitzt
 
-**Dynamischer Wecker, nach JEDEM Turn neu gesetzt** (Daniel, 06.10.2026): Solange in der Todo-Liste mindestens ein Eintrag steht, an dem ich selbst arbeiten kann und der nicht schon an einen Subagenten delegiert ist, **pausiere ich nicht**: Der Turn arbeitet weiter, und endet er trotzdem (Kontext, Nachricht von Daniel), steht ein Wecker auf **60 Sekunden**. Gibt es nichts Aktives mehr (alles delegiert, wartet auf Läufe oder auf Daniel), steht er auf **10 Minuten**, um erneut zu prüfen. Anlass: Ein 25-Minuten-Wecker lief nie ab, weil Daniels Nachrichten die Turns füllten und danach kein neuer gestellt wurde — über 50 Minuten ohne eigene Arbeit. Auch ein Turn, der durch eine Nachricht von Daniel ausgelöst wurde, endet mit `ScheduleWakeup`. Die Tabelle unten gilt nur für Wartezeiten auf einen Lauf. Reihenfolge- und Vorgehensfragen entscheidet Claude selbst.
+**Dynamischer Wecker, nach JEDEM Turn neu gesetzt** (Daniel, 06.10.2026): Solange in der Todo-Liste mindestens ein Eintrag steht, an dem ich selbst arbeiten kann und der nicht schon an einen Subagenten delegiert ist, **pausiere ich nicht**: Der Turn arbeitet weiter, und endet er trotzdem (Kontext, Nachricht von Daniel), steht ein Wecker auf **60 Sekunden**. Gibt es nichts Aktives mehr (alles delegiert, wartet auf Läufe oder auf Daniel), steht er auf **10 Minuten**, um erneut zu prüfen. Anlass: Ein 25-Minuten-Wecker lief nie ab, weil Daniels Nachrichten die Turns füllten und danach kein neuer gestellt wurde — über 50 Minuten ohne eigene Arbeit. Auch ein Turn, der durch eine Nachricht von Daniel ausgelöst wurde, prüft vor dem Ende per `CronList`, ob ein Wecker steht. Die Tabelle unten gilt nur für Wartezeiten auf einen Lauf. Reihenfolge- und Vorgehensfragen entscheidet Claude selbst.
 
-**Antwort an Daniel steht nach dem Wecker, nie davor (Daniel, 24.10.2026 „wo?“):** Der Desktop-Client klappt Text vor dem letzten Werkzeugaufruf weg und zeigt nur, was danach kommt. Also erst `ScheduleWakeup`, dann die Antwort als letzter Text.
+**Antwort an Daniel steht nach dem Wecker, nie davor (Daniel, 24.10.2026 „wo?“):** Der Desktop-Client klappt Text vor dem letzten Werkzeugaufruf weg und zeigt nur, was danach kommt. Also erst `CronCreate`, dann die Antwort als letzter Text.
 
-`ScheduleWakeup` nimmt 60 bis 3600 Sekunden. Gewählt wird nach dem, worauf gewartet wird:
+Der Wecker hat Minutentakt. Gewählt wird nach dem, worauf gewartet wird:
 
 | Lage | Verzögerung |
 |---|---|
-| Ein Lauf braucht noch ~20 min, danach ist er auszuwerten | ~1200 s, passend zum Lauf |
-| Nichts läuft, Aufgaben sind da, aber der Kontext ist voll | 60–300 s, nur zum Weiterarbeiten |
-| Alles abgearbeitet, nichts läuft, es fehlt eine Idee | 1200–1800 s, dann neu suchen |
-| Warten auf Daniel (🙋) und sonst nichts offen | 1800 s, und im `reason` sagen, worauf |
+| Ein Lauf braucht noch ~20 min, danach ist er auszuwerten | ~20 min, passend zum Lauf |
+| Nichts läuft, Aufgaben sind da, aber der Kontext ist voll | 1–5 min, nur zum Weiterarbeiten |
+| Alles abgearbeitet, nichts läuft, es fehlt eine Idee | 20–30 min, dann neu suchen |
+| Warten auf Daniel (🙋) und sonst nichts offen | 30 min |
 
-`noop: true` für eine Wachphase, die nichts verändert hat (ein Lauf war noch nicht fertig) —
-`noop: false`, sobald etwas entstanden ist. Der `prompt` ist **immer** der ursprüngliche
-`/loop`-Text im Wortlaut, samt Endzeit.
+Der `prompt` ist **immer** derselbe Auftragstext im Wortlaut, samt Endzeit.
 
 **Hängt der nächste Schritt an einem Ereignis** — ein Lauf endet, eine Datei ändert sich —,
 gehört ein `Monitor` mit `persistent: true` dazu. Dann weckt das Ereignis, und der Weckruf ist
-nur noch die Rückfallebene (1200–1800 s).
+nur noch die Rückfallebene (20–30 min).
 **Monitore filtern (11.10.2026, Token-Messung):** Jede Monitor-Meldung kostet einen vollen Turn der Hauptsitzung (ganzer Kontext aus dem Cache). Nur Endzustände melden (MERGED, neues Prüfer-Urteil, Lauf fertig), nie Statusflattern wie DIRTY/UNKNOWN. Ein Urteil-Monitor sucht `Prüfer-Review[*]* für <Kopf>` — das CI schreibt es fett (Lehre 213, 22.11.2026: ok lag eine Stunde unbemerkt).
 
-**Plätze füllen, aber nur so weit sinnvoll (Daniel, 11.10.2026; Grenze seit 13.11.2026: „lokal max 2“, „nutze cloud sessions statt lokale dann kannst du 5 nutzen“, „nur wenn sinnvoll parallel“):** Die Plätze werden in jeder Wachphase gefüllt — **remote zuerst** (Daniel 13.11.2026 10:30: „lokal max 2 min 0, also wenn nicht nötig muss auch lokal nix laufen“; in einer Wachphase als Routine per `RemoteTrigger`, eine je Auftrag, deaktiviert angelegt und per `run` gestartet, Nachbesserung per `update` + `run` (startet eine neue Sitzung ohne Vorwissen: Auftrag vollständig, mit Zweig und PR; Lehre 214), weil die App dort keine Cloud-Sitzung startet; vorher Kontingent: bereite Code-PRs < 10, Cloud-Sitzungen < 5), lokal höchstens 2 Nicht-Prüfer und nur, was Daniels Rechner braucht, insgesamt bis 5, und nur so viele, wie sich nicht gegenseitig ausbremsen (zwei schwere Läufe nie gleichzeitig lokal; Cloud-Aufträge enden mit Auto-fix; Einzelheiten Skill `delegieren-und-parallelisieren`) —, in fester Reihenfolge: **zuerst Angefangenes** (liegende PRs aus `node tools/liegegut.mjs`, älteste zuerst; dann Vorhaben mit gemergten Teilen, z. B. Empfehlungen 2 von 4), erst danach „In Arbeit“ und „Als Nächstes“ — Ausnahme nur echt Kritisches (Daniel, 24.10.2026: 18 PRs lagen > 2 Tage, weil Neues immer oben einsortiert und zuerst vergeben wurde), ob gerade auf Läufe gewartet wird oder nicht. Prüffrage vor jedem `ScheduleWakeup`: Sind weniger Agenten aktiv als erlaubt, obwohl es eigenständige Punkte gibt? **Und nie mehr als erlaubt (Daniel, 11.10.2026 14:11: 8 statt 5):** vor jedem Start UND jeder Nachbesserung per SendMessage zählen — eine wieder aufgenommene Nachbesserung und ein wartender Agent (Polling auf einen Merge) belegen je einen Platz. Ist das Limit erreicht, Nachbesserung in die Warteschlange statt SendMessage.
+**Plätze füllen, aber nur so weit sinnvoll (Daniel, 11.10.2026; Grenze seit 13.11.2026: „lokal max 2“, „nutze cloud sessions statt lokale dann kannst du 5 nutzen“, „nur wenn sinnvoll parallel“):** Die Plätze werden in jeder Wachphase gefüllt — **remote zuerst** (Daniel 13.11.2026 10:30: „lokal max 2 min 0, also wenn nicht nötig muss auch lokal nix laufen“; in einer Wachphase als Routine per `RemoteTrigger`, eine je Auftrag, deaktiviert angelegt und per `run` gestartet, Nachbesserung per `update` + `run` (startet eine neue Sitzung ohne Vorwissen: Auftrag vollständig, mit Zweig und PR; Lehre 214), weil die App dort keine Cloud-Sitzung startet; vorher Kontingent: bereite Code-PRs < 10, Cloud-Sitzungen < 5), lokal höchstens 2 Nicht-Prüfer und nur, was Daniels Rechner braucht, insgesamt bis 5, und nur so viele, wie sich nicht gegenseitig ausbremsen (zwei schwere Läufe nie gleichzeitig lokal; Cloud-Aufträge enden mit Auto-fix; Einzelheiten Skill `delegieren-und-parallelisieren`) —, in fester Reihenfolge: **zuerst Angefangenes** (liegende PRs aus `node tools/liegegut.mjs`, älteste zuerst; dann Vorhaben mit gemergten Teilen, z. B. Empfehlungen 2 von 4), erst danach „In Arbeit“ und „Als Nächstes“ — Ausnahme nur echt Kritisches (Daniel, 24.10.2026: 18 PRs lagen > 2 Tage, weil Neues immer oben einsortiert und zuerst vergeben wurde), ob gerade auf Läufe gewartet wird oder nicht. Prüffrage vor jedem neuen Wecker: Sind weniger Agenten aktiv als erlaubt, obwohl es eigenständige Punkte gibt? **Und nie mehr als erlaubt (Daniel, 11.10.2026 14:11: 8 statt 5):** vor jedem Start UND jeder Nachbesserung per SendMessage zählen — eine wieder aufgenommene Nachbesserung und ein wartender Agent (Polling auf einen Merge) belegen je einen Platz. Ist das Limit erreicht, Nachbesserung in die Warteschlange statt SendMessage.
 
 ## Schritt 4 — woher die Arbeit kommt, wenn die Liste leer ist
 
@@ -166,7 +164,7 @@ weiter — sie hält nicht an.
 
 Es gilt weiter „während der Arbeit wird nicht erzählt": Gemeldet wird eine **Erkenntnis** oder
 ein **Fehler**, sonst nichts. Eine Wachphase ohne Ergebnis meldet gar nichts und setzt nur den
-nächsten Weckruf (`noop: true`).
+nächsten Weckruf.
 
 **Am Ende der Endzeit** steht eine Meldung, die zwei Fragen beantwortet: Was ist jetzt anders,
 und was soll Daniel damit tun. **Kein Footer** — nie, auch nicht in der Abschlussmeldung (Daniel,
@@ -176,7 +174,7 @@ und was soll Daniel damit tun. **Kein Footer** — nie, auch nicht in der Abschl
 
 Beim Beenden den eigenen Marker `autonomer-modus/<Sitzungs-ID>.txt` löschen (Mod zeigt dann grau). Die Schleife endet, wenn eine dieser Bedingungen eintritt:
 
-- **Die Endzeit ist erreicht** → Abschlussmeldung, dann `ScheduleWakeup({ stop: true })`.
+- **Die Endzeit ist erreicht** → Abschlussmeldung, dann `CronList` und jeden offenen Wecker per `CronDelete` löschen (danach `CronList` leer).
 - **Daniel sagt Stopp** oder gibt einen neuen Auftrag, der den alten ersetzt → Schleife
   beenden, das sagen.
 - **Es geht wirklich nicht weiter** — alles Offene hängt an Daniel oder an einem Lauf, der

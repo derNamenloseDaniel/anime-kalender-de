@@ -16,5 +16,5 @@ export function meldung(jetzt = Date.now(), lies = () => readFileSync(DATEI, 'ut
   if (isNaN(t)) return ''
   if (jetzt >= t.getTime()) return `[Ende fällig seit ${hhmm(t)}: Skill zum-ende-kommen jetzt ausführen (Schnitt), danach ${DATEI} löschen]`
   const min = Math.ceil((t.getTime() - jetzt) / 60000)
-  return `[Ende geplant ${hhmm(t)} (in ${min} min): Wecker höchstens bis dahin stellen, ScheduleWakeup delaySeconds ≤ ${min * 60}]`
+  return `[Ende geplant ${hhmm(t)} (in ${min} min): Wecker (einmaliger CronCreate) höchstens bis dahin stellen, also spätestens ${hhmm(t)}]`
 }

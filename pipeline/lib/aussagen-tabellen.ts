@@ -1,6 +1,6 @@
 /**
  * **Anime2You-Tabellen und TV-Guide → Aussagen** (Scheibe 2 des Auftrags „Anime2You automatisch lesen“, 05.12.2026,
- * `daniel-zum-abarbeiten/berichte/anime2you-automatisch-2026-12-05.md`). Drei Formen, die der Blockleser
+ * `daniel-zum-abarbeiten/berichte/2026-12/anime2you-automatisch-2026-12-05.md`). Drei Formen, die der Blockleser
  * (`aussagen-anime2you.ts`) nicht kennt:
  *
  *   LEONINE Anime:                                          ← Kopf mit Verlag

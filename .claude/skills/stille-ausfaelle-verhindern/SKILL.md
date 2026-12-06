@@ -45,7 +45,7 @@ Lautet die Antwort „niemand", ist der Zweig nicht fertig.
 | Was verworfen wird | Mindestens | Beispiel |
 |---|---|---|
 | Einzelfall ohne Folgen für die Anzeige | Zähler + eine Zeile im Protokoll | „12 Meldungen ohne Kennung übersprungen" |
-| Etwas, das jemand klären könnte | Eintrag in einer Arbeitsliste mit Grund und Adresse | `daniel-zum-abarbeiten/11-meldungen-ohne-zuordnung.md` |
+| Etwas, das jemand klären könnte | Eintrag in einer Arbeitsliste mit Grund und Adresse | `daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md` |
 | Etwas, das die Seite ärmer macht | zusätzlich eine Warnung, die den Lauf gelb macht | fehlende Termine einer laufenden Staffel |
 
 ## Was nicht zählt

@@ -17,7 +17,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { distAusliefern } from './dist-http.mjs'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { gelockert, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
+import { gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
 
 export const LIGHTHOUSE = 'lighthouse@13.6.0'
 const GRENZEN_PFAD = 'tools/lighthouse-grenzen.mjs'
@@ -48,7 +48,7 @@ async function einLauf(adresse, chrome) {
   if (code !== 0) throw new Error(`Lighthouse ${adresse}: Exit ${code ?? signal}\n${Buffer.concat(fehler).toString().slice(-2000)}`)
   const bericht = JSON.parse(Buffer.concat(aus).toString())
   if (bericht.runtimeError) throw new Error(`Lighthouse ${adresse}: ${bericht.runtimeError.message}`)
-  return { kennzahlen: kennzahlen(bericht), anfragen: groessteAnfragen(bericht) }
+  return { kennzahlen: kennzahlen(bericht), anfragen: groessteAnfragen(bericht), gemessen: gemessenerLcp(bericht) }
 }
 
 /**
@@ -71,15 +71,17 @@ async function grenzenAufMain() {
 async function messeAlle(basis, seiten, n, chrome) {
   const laeufe = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
   const anfragen = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
+  const gemessen = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
   for (let i = 0; i < n; i++) {
     for (const [seite, hash] of Object.entries(seiten)) {
       const lauf = await einLauf(basis + hash, chrome)
       laeufe[seite].push(lauf.kennzahlen)
       anfragen[seite].push(lauf.anfragen)
-      console.log(`${seite} Lauf ${i + 1}: ${JSON.stringify(lauf.kennzahlen)}`)
+      gemessen[seite].push(lauf.gemessen)
+      console.log(`${seite} Lauf ${i + 1}: ${JSON.stringify(lauf.kennzahlen)}; ${gemessenZeile(lauf.gemessen)}`)
     }
   }
-  return { laeufe, anfragen }
+  return { laeufe, anfragen, gemessen }
 }
 
 async function main() {
@@ -93,14 +95,14 @@ async function main() {
   } finally {
     await auslieferung?.schliessen()
   }
-  const { laeufe, anfragen } = gemessen
+  const { laeufe, anfragen, gemessen: gemessenJeLauf } = gemessen
   const ergebnis = Object.fromEntries(Object.entries(laeufe).map(([s, l]) => [s, mediane(l)]))
   const fehler = hat('nur-messen') ? [] : [...Object.entries(ergebnis).flatMap(([s, w]) => verstoesse(s, w, GRENZEN[profil]?.[s])), ...gelockert(GRENZEN, await grenzenAufMain(), LOCKERUNGEN).map((z) => `Ratsche gelockert: ${z}`)]
   const md = `### Lighthouse mobil (${profil}, Median aus ${n} Läufen, ${LIGHTHOUSE})\n\n${tabelle(ergebnis, GRENZEN[profil])}\n\n${fehler.length ? fehler.map((f) => `- ✖ ${f}`).join('\n') : '✓ alle Grenzen gehalten'}\n`
   console.log(md)
   if (hat('ausgabe')) {
     mkdirSync(path.dirname(arg('ausgabe')), { recursive: true })
-    writeFileSync(arg('ausgabe'), JSON.stringify({ profil, n, lighthouse: LIGHTHOUSE, ergebnis, laeufe, anfragen, fehler }, null, 2))
+    writeFileSync(arg('ausgabe'), JSON.stringify({ profil, n, lighthouse: LIGHTHOUSE, ergebnis, laeufe, anfragen, gemessen: gemessenJeLauf, fehler }, null, 2))
   }
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md)
   process.exit(fehler.length ? 1 : 0)

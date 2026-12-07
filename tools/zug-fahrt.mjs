@@ -1,6 +1,9 @@
 /**
  * Fahrt des Sammelzugs (P2b): Ablauf für .github/workflows/zug-fahrt.yml. Entscheidungen stehen als reine Funktionen in tools/zug.mjs, hier nur git und gh.
- *   start     Zug plus main als Schnappschuss `zug-fahrt` bauen, pushen, PR zug-fahrt → main öffnen (die Kette läuft auf dem PR-Kopf)
+ *   start     Zug plus main als Schnappschuss bauen und den Weg wählen (fahrtWeg in tools/zug.mjs, Begründung im Log):
+ *             schnell, wenn (a) der Baum der zug-Spitze gleich dem Kopf des dort gemergten PR ist und dessen Kette grün war und (b) main nur Pfade der
+ *             Datenläufe bringt: Abfahrt ohne Kette im selben Lauf (Vorlauf ≈ Laufzeit des Jobs, wenige Minuten), wie nach grüner Kette;
+ *             sonst Kettenweg: als `zug-fahrt` pushen, PR zug-fahrt → main öffnen (die Kette läuft auf dem PR-Kopf), Weg als PR-Kommentar
  *   urteil    Kette auf `zug-fahrt` fertig: grün → Herkunft jedes Zug-Commits prüfen (tools/zug-herkunft.mjs; fremd: keine Fahrt, scharf Halt), dann Fast-Forward
  *             nur `--dry-run`, mit `--schieben` echt (ohne --force, dann bau-deploy); rot → Probe „main allein“ (`zug-probe`) starten.
  *             Kette auf `zug-probe` fertig: Schuldsuche mit Ratschen gegen die Basisgrenzen, Ergebnis im Fahrt-Log. Scharf (Schalter an): genau ein PR → Revert auf
@@ -21,11 +24,10 @@ import { leseZugAktiv } from './zug-aktiv.mjs'
 import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { HALT_ZWEIG, haltGesetzt, nimmAusDemZug, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
-import { zugHerkunft } from './zug-herkunft.mjs'
-import { FAHRT_ZWEIG, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege } from './zug.mjs'
+import { zugHerkunft, zugPrVonCommit } from './zug-herkunft.mjs'
+import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
-const KETTE_NAME = 'PR-Prüfkette'
 const SCHALTER_PFAD = 'tools/zug-aktiv.json'
 const GIT_LIMIT_MS = 120_000
 const PR_TEXT = 'Sammelfahrt des Zugs, wird von zug-fahrt.yml verwaltet, nicht von Hand mergen.\n\nPatch Notes: keine – CI: Fahrt-PR, die Unter-PRs tragen ihre eigenen Patch Notes, 0 Titel/Termine/Meldungen/Wege/Zeilen.'
@@ -107,7 +109,8 @@ export function schreibeLog(zeilen, { gh, pr, trocken, melde, zusammenfassung = 
 }
 
 /** Fahrt starten: Schnappschuss bauen und PR öffnen. Eine laufende Fahrt wird nicht gestört. */
-export function start({ gh, git, melde, trocken, jetzt = new Date() }) {
+export function start(ctx) {
+  const { gh, git, melde, trocken, jetzt = new Date() } = ctx
   const pr = offenerPr(gh, FAHRT_ZWEIG)
   if (pr !== null && ketteLaeufe(gh, FAHRT_ZWEIG).some((l) => l.status !== 'completed')) {
     melde(`Fahrt läuft (PR #${pr}), keine neue`)
@@ -126,10 +129,54 @@ export function start({ gh, git, melde, trocken, jetzt = new Date() }) {
   melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
   melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
   if (heute >= TAGES_GRENZE) return ende(melde, `Tagesgrenze erreicht: keine Fahrt bis Mitternacht (Berlin)`)
+  const weg = waehleWeg(ctx, fahrt)
+  for (const z of weg.zeilen) melde(z)
+  if (weg.art === 'schnell') return schnelleFahrt(ctx, fahrt.kopf, weg, pr)
   if (trocken) return ende(melde, 'trocken: kein Push, kein PR')
   if (schonGefahren(git, fahrt.kopf)) return ende(melde, 'Zug und main unverändert seit der letzten Fahrt: keine neue (ein Push desselben Kopfs löste keine Kette aus)')
   pushMitPr({ gh, git }, FAHRT_ZWEIG, fahrt.kopf, 'chore(zug): Fahrt', pr)
+  schreibeLog([`## Fahrt ${fahrt.kopf.slice(0, 9)}: Kettenweg`, ...weg.zeilen], { gh, pr: offenerPr(gh, FAHRT_ZWEIG), trocken, melde: () => {} })
   return 0
+}
+
+/**
+ * Bedingung (a) lesen: PR, dessen Merge-Commit die zug-Spitze ist (zugPrVonCommit), Baum seines Kopfs (git fetch refs/pull/<N>/head),
+ * Kettenläufe auf genau dem Kopf (nur bei gleichem Baum). Jeder Lese- oder Abruffehler ist kein Beleg (fail closed): { ok: false, grund }.
+ */
+export function zugStandBeleg({ gh, git }, zugSpitze) {
+  try {
+    const pr = zugPrVonCommit(gh, zugSpitze) ?? null
+    const zugBaum = git(['rev-parse', `${zugSpitze}^{tree}`]).trim()
+    const kopf = pr?.head?.sha
+    if (!kopf) return zugStandGeprueft({ zugBaum, pr, kopfBaum: null, laeufe: [] })
+    git(['fetch', '--quiet', 'origin', `refs/pull/${pr.number}/head`])
+    const kopfBaum = git(['rev-parse', `${kopf}^{tree}`]).trim()
+    const laeufe = kopfBaum === zugBaum ? JSON.parse(gh(['run', 'list', '--workflow', KETTE, '--commit', kopf, '--event', 'pull_request', '--limit', '10', '--json', 'databaseId,headSha,status,conclusion,workflowName'])) : []
+    return zugStandGeprueft({ zugBaum, pr, kopfBaum, laeufe })
+  } catch (e) {
+    return { ok: false, grund: `Beleg nicht lesbar: ${String(e?.stderr || e?.message || e).trim().split('\n')[0]}` }
+  }
+}
+
+/** Weg der Fahrt (fahrtWeg in tools/zug.mjs): (a) aus zugStandBeleg, (b) was der Schnappschuss gegenüber der zug-Spitze ändert, also was main zusätzlich bringt. */
+function waehleWeg(ctx, fahrt) {
+  const geprueft = zugStandBeleg(ctx, fahrt.zugVorher)
+  const pfade = ctx.git(['diff', '--no-renames', '--name-only', fahrt.zugVorher, fahrt.kopf]).split('\n').filter(Boolean)
+  return fahrtWeg({ geprueft, pfade })
+}
+
+/**
+ * Schneller Weg: den Schnappschuss ohne Kette abfahren (abfahrt: Herkunft, Fast-Forward, Bot-Stand; danach nachAbfahrt), im selben Lauf wie der Start.
+ * Scharf nur bei gelegtem Schalter auf main und nicht trocken, sonst Dry-Run. Kein Push auf zug-fahrt (er startete die Kette); das Log geht in die
+ * Schrittzusammenfassung und, falls ein Fahrt-PR offen ist, als Kommentar an ihn.
+ */
+function schnelleFahrt(ctx, kopf, weg, pr) {
+  const scharf = { ...ctx, schieben: !ctx.trocken && zugAktivAufMain(ctx.git) }
+  const schritt = { art: 'ff-pruefen' }
+  const herkunft = abfahrt(scharf, kopf, schritt)
+  const log = [`## Fahrt ${kopf.slice(0, 9)}: schneller Weg, Schritt ${schritt.art}${schritt.grund ? ` (${schritt.grund})` : ''}`, ...weg.zeilen]
+  if (herkunft) log.push(herkunft.zeile)
+  return nachAbfahrt(scharf, { log, schritt, halt: herkunft?.halt === true, pr })
 }
 
 /**

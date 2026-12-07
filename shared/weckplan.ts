@@ -48,7 +48,8 @@ export const WECKPLAN: Weckplan[] = [
   { workflow: 'daten.yml', repo: 'derNamenloseDaniel/anime-kalender-nativ', abstandMin: 40 },
   // Monatskontingent der Streaming Availability API (Reset am Ersten). Vorher nur GitHubs Cron: ein abgebrochener Lauf blieb ohne Nachhol-Start (`motn` am 08.10.2026 36 Tage still).
   { workflow: 'tonspuren-monatlich.yml', stunden: [4], tagImMonat: 2, nachholen: true, abstandMin: 20160 },
-  // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein, die Abfahrt folgt nach grüner Kette (~30 min).
+  // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein. Abfahrt: auf dem schnellen Weg (Zug-Stand
+  // schon geprüft, main bringt nur Daten; ab 07.12.2026) im selben Lauf, Vorlauf wenige Minuten (Ziel ≤ 5); sonst nach grüner Kette auf dem Fahrt-PR (~30 min).
   // Der Wecker startet nur bei Fracht (zug vor main). Abstand 10: ein Urteilslauf (workflow_run) kurz vor dem Takt darf den Start nicht sperren.
   { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10 },
 ]

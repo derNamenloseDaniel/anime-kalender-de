@@ -16,7 +16,7 @@ export function gesehenLesen(): Record<string, number> {
   }
 }
 
-function gesehenSchreiben(titelId: number, n: number | undefined): void {
+export function gesehenSchreiben(titelId: number, n: number | undefined): void {
   const alle = gesehenLesen()
   if (n === undefined) delete alle[titelId]
   else alle[titelId] = n

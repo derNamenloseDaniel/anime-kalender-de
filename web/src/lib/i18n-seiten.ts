@@ -58,4 +58,5 @@ export const TEXTE_SEITEN = {
   // Datenbank-Vorgabe „Relevanz": Gruppenüberschriften und Startdatum auf der Kachel.
   // Entdecken (Spezifikation 18, Daniels Wortlaut)
   'view.entdecken': 'Entdecken',
+  'view.verpasst': 'Verpasst?',
 }

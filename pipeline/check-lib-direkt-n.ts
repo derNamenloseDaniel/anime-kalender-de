@@ -42,14 +42,15 @@ const schreibe = (teile: string[], inhalt: unknown): void => {
 // titelAnAdresse: Titel einer Netflix-Adresse in Ausstrahlungsreihenfolge, ohne Filme und Musik
 // ---------------------------------------------------------------------------------------------------------
 const netflix = (kennung: number, sprache = ''): { platform: 'netflix'; url: string } => ({ platform: 'netflix', url: `https://www.netflix.com/${sprache}title/${kennung}` })
-const zt = (id: number, rest: Partial<ZuschnittTitel>): ZuschnittTitel => ({ id, episodes: 12, format: 'TV', ...rest })
+const zt = (id: number, rest: Partial<ZuschnittTitel>): ZuschnittTitel => ({ id, episodes: 12, format: 'TV', streams: [], ...rest })
 const eingabe: ZuschnittTitel[] = [
   zt(9, { jpStart: '2024-03-03', streams: [netflix(111)] }),
   zt(20, { jpStart: '2022-01-01', streams: [netflix(111)] }),
   zt(40, { format: 'MOVIE', jpStart: '2021-01-01', streams: [netflix(111)] }),
   zt(41, { format: 'MUSIC', jpStart: '2021-02-01', streams: [netflix(111)] }),
   zt(50, { jpStart: '2020-01-01', streams: [netflix(222)] }),
-  zt(60, { jpStart: '2019-01-01' }),
+  zt(60, { jpStart: '2019-01-01', streams: undefined as never }), // der Bestand darf das Feld auslassen
+  zt(61, { jpStart: '2018-01-01' }), // streams leer
   zt(10, { jpStart: '2012-01-01', streams: [netflix(111, 'de/')] }),
   zt(30, { format: 'ONA', jpStart: '2023-01-01', streams: [{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0X/', seite: 'https://www.netflix.com/title/111' }] }),
   zt(8, { jpStart: '2024-03-03', streams: [netflix(111)] }),
@@ -58,11 +59,11 @@ const eingabe: ZuschnittTitel[] = [
 assert.deepEqual(
   titelAnAdresse('111', eingabe).map((t) => t.id),
   [10, 70, 20, 30, 8, 9],
-  'titelAnAdresse: Filme (40), Musik (41), andere Adresse (50) und fehlende Streams (60) fallen weg; Sprachpfad (10) und Netflix in `seite` (30) zählen; Jahr ohne Tag (70) steht vor dem Starttag 2022-01-01 (20); gleicher Start nach Kennung (8 vor 9)',
+  'titelAnAdresse: Filme (40), Musik (41), andere Adresse (50) und fehlende oder leere Streams (60, 61) fallen weg; Sprachpfad (10) und Netflix in `seite` (30) zählen; Jahr ohne Tag (70) steht vor dem Starttag 2022-01-01 (20); gleicher Start nach Kennung (8 vor 9)',
 )
 assert.deepEqual(titelAnAdresse('222', eingabe).map((t) => t.id), [50], 'titelAnAdresse: andere Kennung, anderer Titel')
 assert.deepEqual(titelAnAdresse('333', eingabe), [], 'titelAnAdresse: Adresse ohne Titel')
-assert.deepEqual(eingabe.map((t) => t.id), [9, 20, 40, 41, 50, 60, 10, 30, 8, 70], 'titelAnAdresse: die Eingabeliste bleibt unsortiert')
+assert.deepEqual(eingabe.map((t) => t.id), [9, 20, 40, 41, 50, 60, 61, 10, 30, 8, 70], 'titelAnAdresse: die Eingabeliste bleibt unsortiert')
 
 // ---------------------------------------------------------------------------------------------------------
 // reihennummer: Staffelnummer der Reihe; Text, wenn sie fehlt oder die Glieder verschieden zählen
@@ -227,7 +228,7 @@ assert.deepEqual(
   ['## Lineup Herbst', 'Einleitung mit Lücke', '## Magic Knight Rayearth', '## Sechs', 'OmU: 7. Oktober', 'DE: TBA', 'Fisch & Chips', '"zitiert" \'a’', 'Pfeil–Strich Ende', 'Eins', 'Zwei'],
   'crunchyrollZeilen: ab #app, ohne Skript, Menü und Fuß, Überschriften als „## “, Zeilenumbruch an Absatz und <br>, Entitäten gelesen, Leerraum zusammengefasst',
 )
-assert.deepEqual(crunchyrollZeilen('<h2>Alpha</h2><p>erste</p><hr><p>zweite</p>'), ['## Alpha', 'erste', 'zweite'], 'crunchyrollZeilen: ohne #app zählt die ganze Seite, <hr> trennt')
+assert.deepEqual(crunchyrollZeilen('<h2>Alpha</h2>erste<hr>zweite'), ['## Alpha', 'erste', 'zweite'], 'crunchyrollZeilen: ohne #app zählt die ganze Seite, <hr> trennt')
 assert.deepEqual(crunchyrollZeilen(''), [], 'crunchyrollZeilen: leere Seite')
 assert.deepEqual(crunchyrollZeilen('<div id="app"><p> </p><p>&nbsp;</p></div>'), [], 'crunchyrollZeilen: leere Zeilen fallen weg')
 
@@ -332,7 +333,7 @@ function fetchAttrappe(antwort: Antwort): Abruf[] {
   }) as typeof fetch
   return abrufe
 }
-const medium = (id: number, idMal: number, rest: Partial<AniListMedia> & { coverImage?: { extraLarge?: string; large?: string } }): AniListMedia => ({ id, idMal, isAdult: false, ...rest }) as AniListMedia
+const medium = (id: number, idMal: number, rest: { isAdult?: boolean; coverImage?: { extraLarge?: string; large?: string } }): AniListMedia => ({ id, idMal, isAdult: false, ...rest }) as unknown as AniListMedia
 const seite = (media: unknown[]): unknown => ({ data: { Page: { media } } })
 const eintraegeMit = (mal: number[], dub = 'd'): Record<string, unknown> => Object.fromEntries(mal.map((m, i) => [String(i + 1), { mal: m, dub }]))
 
@@ -341,8 +342,13 @@ try {
   rmSync(datei(...COVER), { force: true })
   schreibe(EINTRAEGE, eintraegeMit([101, 102]))
   let abrufe = fetchAttrappe(() => assert.fail('es darf nichts abgerufen werden'))
-  assert.equal(await holeAnisearchCover({ '101': 1 }, { '9': medium(9, 102, {}) }), false, 'holeAnisearchCover: alle MAL-Kennungen bekannt (Bestand und AniList-Bestand), AniList war nicht ausgefallen')
+  const meldungen: string[] = []
+  const echtesLog = console.log
+  console.log = (...teile: unknown[]) => void meldungen.push(teile.join(' '))
+  const keinAusfall = await holeAnisearchCover({ '101': 1 }, { '9': medium(9, 102, {}) }).finally(() => { console.log = echtesLog })
+  assert.equal(keinAusfall, false, 'holeAnisearchCover: alle MAL-Kennungen bekannt (Bestand und AniList-Bestand), AniList war nicht ausgefallen')
   assert.equal(abrufe.length, 0, 'holeAnisearchCover: dann kein Abruf')
+  assert.deepEqual(meldungen, [], 'holeAnisearchCover: und keine Zeile im Log (die Abkürzung greift vor jedem Schreiben und Melden)')
   assert.equal(existsSync(datei(...COVER)), false, 'holeAnisearchCover: und keine Cache-Datei')
 
   // Ein Block: nur jugendfreie Treffer mit Cover kommen in den Cache

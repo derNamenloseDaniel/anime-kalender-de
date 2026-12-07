@@ -162,6 +162,34 @@ export function zugStandVon(welt, gh, repo, pr) {
   return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr) }
 }
 
+/**
+ * Kopf-Stand eines Kandidaten ohne Prüfkette (Nachbesserung C, 07.12.2026; 2 REST-Abrufe): Committer-Datum des Kopfes und das jüngste Wiederöffnen
+ * des PR (Ereignis `reopened`, '' = nie). Abruffehler werden geworfen (beim Läufer „vielleicht unterwegs“).
+ */
+export function ketteFehltStandVon(gh, repo, pr) {
+  const kopfZeit = gh(['api', `repos/${repo}/commits/${pr.kopf}`, '--jq', '.commit.committer.date']).trim()
+  const auf = zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/events?per_page=100`, '--paginate', '--jq', '.[] | select(.event == "reopened") | .created_at']))
+  return { kopfZeit, angestossen: auf.sort().at(-1) ?? '' }
+}
+
+/**
+ * Prüfkette neu anstoßen, Kopf unverändert: PR per REST schließen und wieder öffnen (`reopened` ist in pr-pruefung.yml ein Auslöser; der Merger
+ * nutzt `NACHT_MERGER_TOKEN`, dessen Ereignisse Workflows starten). Scheitert das Öffnen, ein zweiter Versuch; dann Fehler mit „PR geschlossen“.
+ */
+export function neuAnstossenVon(gh, repo, n) {
+  const setze = (state) => gh(['api', '-X', 'PATCH', `repos/${repo}/pulls/${n}`, '-f', `state=${state}`, '--jq', '.state'])
+  setze('closed')
+  try {
+    setze('open')
+  } catch {
+    try {
+      setze('open')
+    } catch (e) {
+      throw new Error(`PR geschlossen, Wiederöffnen gescheitert: ${String(e?.message ?? e).split('\n')[0]}`)
+    }
+  }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -209,6 +237,8 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
     zugStand: (pr) => zugStandVon(welt, gh, repo, pr),
+    ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
+    neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),
     warte: schlafe,
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)

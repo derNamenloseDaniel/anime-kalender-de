@@ -151,11 +151,12 @@ export const warAbgenommen = (kommentare) =>
   kommentare.some((k) => (k.login === INHABER && k.assoc === 'OWNER' && String(k.body).startsWith(PRAEFIX)) || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
 
 /**
- * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf (`hinterZug` 0) und wartet auf seine Prüfkette (läuft, wartet, fehlt
- * noch) oder auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil)? Rote Kette, übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“
- * ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach, fail closed). Rückgabe { art: 'ja' | 'nein' | 'unklar', grund }.
+ * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf (`hinterZug` 0) und wartet auf seine Prüfkette (läuft, wartet) oder
+ * auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil, höchstens `URTEIL_FRIST_MS` nach dem Kettenende, gemessen an `jetzt`)? Rote Kette,
+ * übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“ ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach,
+ * fail closed). Fehlt die Kette am Kopf ganz: 'fehlt' (Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
  */
-export function unterwegs(pr) {
+export function unterwegs(pr, jetzt = Number.NaN) {
   const nein = (grund) => ({ art: 'nein', grund })
   const kommentare = pr.kommentare ?? []
   if (!warAbgenommen(kommentare)) return nein('nie abgenommen')
@@ -166,9 +167,42 @@ export function unterwegs(pr) {
   const roteChecks = checks.filter((c) => checkStand(c) === 'rot').map(checkName)
   if (roteChecks.length > 0) return nein(`Check rot: ${roteChecks.join(', ')}`)
   const erfolg = ketteErfolgGrund(checks)
-  if (erfolg === null) return eigen.urteilDa ? nein('Kette grün, Urteil zum Kopf da') : { art: 'ja', grund: 'wartet auf das Prüfer-Urteil' }
-  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK) || /läuft noch$/.test(erfolg)) return { art: 'ja', grund: 'wartet auf die Prüfkette' }
+  if (erfolg === null) return eigen.urteilDa ? nein('Kette grün, Urteil zum Kopf da') : urteilWartet(checks, jetzt, pr)
+  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK)) return { art: 'fehlt', grund: `Check „${PFLICHT_CHECK}“ fehlt am Kopf` }
+  if (/läuft noch$/.test(erfolg)) return { art: 'ja', grund: 'wartet auf die Prüfkette' }
   return nein(erfolg)
+}
+
+/**
+ * Fristen für „unterwegs“ (Nachbesserung zu Auftrag C, 07.12.2026). Anlass: PR 6219 um 19:15:11Z per Union nachgezogen (1d886a88f -> 429a72a47);
+ * am neuen Kopf entstand nie ein Lauf „PR-Prüfkette“, auch nicht nach Schließen und Wiederöffnen um 19:27Z (GitHub legte ab 19:14:51Z im Repo keine
+ * Läufe an). Ohne Frist bliebe er für immer unterwegs und kein PR käme mehr nach zug. Fail closed bleibt: ohne grüne Kette am Kopf kein Merge.
+ */
+export const KETTE_FEHLT_FRIST_MS = 15 * 60 * 1000
+export const URTEIL_FRIST_MS = 60 * 60 * 1000
+
+/** Kette grün, Urteil zum Kopf fehlt: unterwegs, außer die Kette endete vor mehr als `URTEIL_FRIST_MS` (Ende oder Uhr unlesbar: wartet wie bisher). */
+function urteilWartet(checks, jetzt, pr) {
+  const ende = Date.parse(checks.find((c) => checkName(c) === PFLICHT_CHECK)?.completedAt ?? '')
+  if (!(jetzt - ende > URTEIL_FRIST_MS)) return { art: 'ja', grund: 'wartet auf das Prüfer-Urteil' }
+  return { art: 'nein', grund: 'Urteil fehlt seit über 60 min', zeile: `URTEIL FEHLT #${pr.nummer} Kopf ${String(pr.kopf).slice(0, 9)}: Kette grün seit über 60 min, kein Prüfer-Urteil zum Kopf; nicht mehr unterwegs` }
+}
+
+/**
+ * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (`unterwegs` → art 'fehlt'). `kopfZeit` = Committer-Datum des Kopfes (der Nachzug-Commit), `angestossen` =
+ * jüngstes Wiederöffnen des PR (zählt nur ab `kopfZeit`). Kopf jünger als 15 min: 'ja'. Danach einmal 'anstossen' (der Läufer schließt und öffnet den
+ * PR, Typ reopened in pr-pruefung.yml); 15 min nach dem Anstoß ohne Lauf: 'nein' (der nächste Kandidat darf nachziehen, der PR bleibt offen und
+ * unvermergt). Kopf-Zeit unlesbar: 'unklar'.
+ */
+export function ketteFehltUrteil({ kopfZeit, angestossen } = {}, jetzt, nummer, kopf) {
+  const k = Date.parse(kopfZeit ?? '')
+  if (!Number.isFinite(k) || !Number.isFinite(jetzt)) return { art: 'unklar', grund: 'Commit-Zeit des Kopfes unlesbar' }
+  if (jetzt - k < KETTE_FEHLT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette fehlt, Kopf jünger als 15 min' }
+  const a = Date.parse(angestossen ?? '')
+  // `spaet`: scheitert der Anstoß, endet „unterwegs“ trotzdem 30 min nach dem Kopf-Commit (sonst hinge der Zug wieder, z. B. Token ohne Schreibrecht)
+  if (!Number.isFinite(a) || a < k) return { art: 'anstossen', grund: 'Prüfkette fehlt, neu angestoßen', spaet: jetzt - k >= 2 * KETTE_FEHLT_FRIST_MS }
+  if (jetzt - a < KETTE_FEHLT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette fehlt, neu angestoßen vor weniger als 15 min' }
+  return { art: 'nein', grund: 'Prüfkette fehlt nach dem Neuanstoß', zeile: `KETTE FEHLT #${nummer}: nicht mehr unterwegs (keine Prüfkette am Kopf ${String(kopf).slice(0, 9)}, 15 min nach dem Neuanstoß)` }
 }
 
 /**

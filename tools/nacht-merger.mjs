@@ -11,13 +11,13 @@
  * Abgenommene PRs mit Mergestatus DIRTY bekommen nach der Merge-Runde einen Union-Nachzug (`unionNachzugFall`, 07.12.2026), gemergt wird erst danach.
  * PRs auf zug, denen nur die zug-Spitze im Kopf fehlt (Tor am PR, 07.12.2026), bekommen nach der Merge-Runde einen update-branch-Nachzug (`zugNachzug`).
  * Auf zug gilt EIN Nachzug je Lauf für update-branch und Union zusammen, keiner, solange ein Kandidat unterwegs ist oder die Fahrt-Kette läuft
- * (`zugNachzugSperre`, Zeile `NACHZUG WARTET`; Auftrag C, 07.12.2026). Basis main: bis `NACHZUEGE_JE_LAUF` wie bisher.
+ * (`zugNachzugSperre`, Zeile `NACHZUG WARTET`; Auftrag C, 07.12.2026). Fristen für „unterwegs“ (Kette fehlt, Urteil fehlt): `ketteFehltFall`. Basis main: bis `NACHZUEGE_JE_LAUF` wie bisher.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
-import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -307,14 +307,41 @@ export function zugNachzugSperre(welt, z, ausser) {
   for (const pr of moeglichUnterwegs(z, ausser)) {
     let u
     try {
-      u = unterwegs(z.gelesen?.get(pr.nummer) ?? welt.zugStand(pr))
+      u = unterwegs(z.gelesen?.get(pr.nummer) ?? welt.zugStand(pr), welt.jetzt())
     } catch (e) {
       u = { art: 'unklar', grund: `Stand unlesbar (${ersteZeile(e)})` }
     }
+    if (u.art === 'fehlt') u = ketteFehltFall(welt, z, pr)
+    if (u.zeile !== undefined) welt.zeile(u.zeile)
     if (u.art === 'ja') return `Kandidat #${pr.nummer} unterwegs (${u.grund})`
     if (u.art === 'unklar') return `Kandidat #${pr.nummer} vielleicht unterwegs, ${u.grund}`
   }
   return null
+}
+
+/**
+ * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (Nachbesserung C, 07.12.2026, Anlass PR 6219): Commit-Zeit und Wiederöffnen lesen (2 Abrufe, nur in
+ * diesem Fall), `ketteFehltUrteil` entscheidet. 'anstossen': einmal schließen und wieder öffnen (Kopf unverändert), danach unterwegs; scheitert der
+ * Anstoß, unterwegs mit Zeile (fail closed, der nächste Lauf versucht es neu). Rückgabe wie `unterwegs`, ggf. mit `zeile`.
+ */
+function ketteFehltFall(welt, z, pr) {
+  let u
+  try {
+    u = ketteFehltUrteil(welt.ketteFehltStand(pr), welt.jetzt(), pr.nummer, pr.kopf)
+  } catch (e) {
+    return { art: 'unklar', grund: `Kopf-Stand unlesbar (${ersteZeile(e)})` }
+  }
+  if (u.art !== 'anstossen') return u
+  const wo = `KETTE FEHLT #${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}`
+  if (z.trocken) return { art: 'ja', grund: u.grund, zeile: `${wo}: wäre neu angestoßen (Trockenlauf)` }
+  try {
+    welt.neuAnstossen(pr.nummer)
+  } catch (e) {
+    const zeile = `${wo}: Neuanstoß gescheitert (${ersteZeile(e)})`
+    if (u.spaet) return { art: 'nein', grund: 'Prüfkette fehlt, Neuanstoß gescheitert', zeile: `${zeile}; KETTE FEHLT #${pr.nummer}: nicht mehr unterwegs (Kopf älter als 30 min)` }
+    return { art: 'ja', grund: 'Prüfkette fehlt, Neuanstoß gescheitert', zeile }
+  }
+  return { art: 'ja', grund: u.grund, zeile: `${wo}: neu angestoßen` }
 }
 
 /** update-branch-Nachzug eines PR hinter zug; jeder Versuch belegt den einen Platz je Lauf (auch abgewiesen oder unklar, wie bisher). */

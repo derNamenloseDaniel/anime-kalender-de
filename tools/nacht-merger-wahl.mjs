@@ -15,7 +15,7 @@
  *     (`nachzugGrund`), zieht der Läufer die Basis mit Union-Treiber nach (07.12.2026); die Freigabe zählt dann über den Vorgänger-Kopf (`freigabe`)
  *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze und die Prüfkette endete SUCCESS (`zugTorGruende`)
  */
-import { entscheide } from './abnahme-freigabe.mjs'
+import { INHABER, PRAEFIX, entscheide } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 
@@ -139,6 +139,44 @@ export const zugTorGruende = ({ hinter, rollup }) => [ketteErfolgGrund(rollup), 
 
 /** Fehlt nur Punkt 1 (Kopf hinter zug)? Dann genügt ein Nachzug. */
 export const nurHinterZug = (gruende) => gruende.length > 0 && gruende.every((g) => g.startsWith(HINTER_ZUG))
+
+/**
+ * Nachzug auf zug, immer nur ein Kandidat unterwegs (Auftrag C, Daniel 07.12.2026: „der zug darf nicht blockiert werden“, „zug wird nicht unnötig
+ * blockiert, und verspätet sich nicht“). Anlass: der Lauf vom 07.12. 17:10Z zog zug in 6215, 6216 und 6217 zugleich nach; nach dem ersten Merge
+ * lagen die anderen wieder hinter zug, ihre Ketten waren umsonst.
+ */
+
+/** War der PR schon einmal abgenommen (Prüfer-Urteil „ok“ oder Nachtrag des Inhabers, zu irgendeinem Kopf)? Frische PRs im Bau sind kein Kandidat. */
+export const warAbgenommen = (kommentare) =>
+  kommentare.some((k) => (k.login === INHABER && k.assoc === 'OWNER' && String(k.body).startsWith(PRAEFIX)) || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
+
+/**
+ * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf (`hinterZug` 0) und wartet auf seine Prüfkette (läuft, wartet, fehlt
+ * noch) oder auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil)? Rote Kette, übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“
+ * ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach, fail closed). Rückgabe { art: 'ja' | 'nein' | 'unklar', grund }.
+ */
+export function unterwegs(pr) {
+  const nein = (grund) => ({ art: 'nein', grund })
+  const kommentare = pr.kommentare ?? []
+  if (!warAbgenommen(kommentare)) return nein('nie abgenommen')
+  if (pr.hinterZug !== 0) return Number.isInteger(pr.hinterZug) && pr.hinterZug > 0 ? nein(HINTER_ZUG) : { art: 'unklar', grund: `${ZUG}-Stand am Kopf unlesbar` }
+  const eigen = freigabeKopf(kommentare, pr.kopf)
+  if (eigen.urteilDa && !eigen.frei) return nein(eigen.grund)
+  const checks = neuesteJeCheck(pr.checks ?? [])
+  const roteChecks = checks.filter((c) => checkStand(c) === 'rot').map(checkName)
+  if (roteChecks.length > 0) return nein(`Check rot: ${roteChecks.join(', ')}`)
+  const erfolg = ketteErfolgGrund(checks)
+  if (erfolg === null) return eigen.urteilDa ? nein('Kette grün, Urteil zum Kopf da') : { art: 'ja', grund: 'wartet auf das Prüfer-Urteil' }
+  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK) || /läuft noch$/.test(erfolg)) return { art: 'ja', grund: 'wartet auf die Prüfkette' }
+  return nein(erfolg)
+}
+
+/** Fahrt-PR (zug-fahrt → main): null = seine Prüfkette ist fertig (gleich wie); sonst der Grund, warum ein Nachzug auf zug wartet. */
+export function fahrtWartetGrund(rollup) {
+  const fahrtKette = neuesteJeCheck(rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
+  if (fahrtKette.length === 0) return `„${PFLICHT_CHECK}“ noch nicht gestartet`
+  return fahrtKette.some((c) => checkStand(c) === 'laeuft') ? `„${PFLICHT_CHECK}“ läuft oder wartet` : null
+}
 
 /**
  * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug` und Ausnahmen auf main (Label `ausnahme`);

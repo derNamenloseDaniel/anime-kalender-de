@@ -653,8 +653,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z))",
-        "ersetze": "...{}",
+        "suche": "kommentare: welt.kommentareVon(pr.nummer),",
+        "ersetze": "...{},",
         "zeile": 193
       }
     ],
@@ -664,12 +664,12 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z))",
-        "ersetze": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map()",
+        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z))",
+        "ersetze": "zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map()",
         "zeile": 193
       }
     ],
@@ -683,7 +683,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}']))",
+        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}']))",
         "ersetze": "zeilen()",
         "zeile": 193
       }
@@ -698,7 +698,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])",
+        "suche": "gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])",
         "ersetze": "gh()",
         "zeile": 193
       }

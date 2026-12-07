@@ -10,6 +10,7 @@ import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
+import { warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { hinterZugVon } from './pr-nachrechnen-zug.mjs'
@@ -151,6 +152,16 @@ export function hinterZugFeld(gh, repo, pr) {
   }
 }
 
+/**
+ * Stand eines offenen zug-PR für `unterwegs` (Auftrag C, 07.12.2026): erst die Kommentare (1 Abruf); Prüfkette und zug-Stand nur bei einem PR, der
+ * schon abgenommen war (2 weitere). Abruffehler bei Kommentaren oder Kette werden geworfen, der zug-Stand wird null (beides: „unklar“ beim Läufer).
+ */
+export function zugStandVon(welt, gh, repo, pr) {
+  const kommentare = welt.kommentareVon(pr.nummer)
+  if (!warAbgenommen(kommentare)) return { ...pr, kommentare }
+  return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr) }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -197,6 +208,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       kommentare: welt.kommentareVon(pr.nummer),
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
+    zugStand: (pr) => zugStandVon(welt, gh, repo, pr),
     warte: schlafe,
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)

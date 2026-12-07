@@ -230,13 +230,27 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:371 Ablauf: DIRTY-PRs nie nachgezogen",
+    "name": "tools/nacht-merger.mjs:371 Ablauf: DIRTY-PRs auf main nie nachgezogen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "for (const pr of dirty) unionNachzugFall(welt, pr, z)",
+        "suche": "for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)",
         "ersetze": "",
-        "zeile": 395
+        "zeile": 478
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs Ablauf: DIRTY-PRs auf zug nie nachgezogen (Auftrag C)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "zugNachzug(welt, z, dirty.filter(aufZug))",
+        "ersetze": "zugNachzug(welt, z)",
+        "zeile": 477
       }
     ],
     "tests": [

@@ -4,6 +4,17 @@
  */
 import { ghEcht, echteWelt as mergerWelt } from './nacht-merger-welt.mjs'
 import { kandidat, ketteStand } from './nacht-merger-wahl.mjs'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
+
+const { stempelPfad } = createRequire(import.meta.url)('../.claude/hooks/cloud-stillstand-tor.js')
+
+/** Stempel der Übersicht für das Cloud-Stillstand-Tor (Ordner wird angelegt). */
+export function schreibeStempel(pfad, daten) {
+  mkdirSync(dirname(pfad), { recursive: true })
+  writeFileSync(pfad, `${JSON.stringify(daten, null, 2)}\n`)
+}
 
 const REPO_STANDARD = 'derNamenloseDaniel/anime-kalender-de'
 const SEITE = 100
@@ -47,6 +58,7 @@ export function echteWelt({ gh = ghEcht, repo = process.env.GITHUB_REPOSITORY ||
     jetzt,
     zeile,
     prs: (seitMs) => listePrs(gh, repo, seitMs),
+    stempel: (daten) => schreibeStempel(stempelPfad(), daten),
     letzterCommit: (nummer) => gh(['api', `repos/${repo}/pulls/${nummer}/commits`, '--paginate', '--jq', '.[].commit.committer.date']).trim().split('\n').at(-1) || null,
     pruefstand: (nummer) => {
       offene ??= pruefWelt.offene()

@@ -298,7 +298,7 @@ function pruefe(eingabe, existiert) {
   if (eingabe.tool_name !== 'Bash') return null
   const grund = pruefeBefehl(String(eingabe.tool_input?.command ?? ''), eingabe.cwd)
   if (!grund) return CD.pruefe(eingabe, HAUPT, { zerlege, ohneHeredoc, loese, imHaupt })
-  if (grund.startsWith('git worktree add außerhalb')) return `„${grund}“ gesperrt. ${ORT.ZIEL_TEXT}`
+  if (grund.startsWith('git worktree add außerhalb')) return `„${grund}“ gesperrt. ${ORT.zielText()}`
   return `Hauptordner anime-kalender-de: „${grund}“ gesperrt (dort nur Lesen und git pull --ff-only). Arbeite in einem Worktree: git worktree add C:/code/_worktrees/anime-kalender-de/<thema> -b <zweig> origin/main, danach „cd C:/code/_worktrees/anime-kalender-de/<thema> && …“ mit && (nie mit ;, sonst läuft der Rest im Hauptordner, falls cd scheitert) oder git -C C:/code/_worktrees/anime-kalender-de/<thema> …`
 }
 

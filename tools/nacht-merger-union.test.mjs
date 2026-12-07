@@ -25,7 +25,7 @@ function pruefe(name, ok, info = '') {
 const wurzel = mkdtempSync(join(tmpdir(), 'nachzug-test-'))
 const ID = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_CONFIG_NOSYSTEM: '1', HOME: wurzel }
 const sh = (ordner, ...args) => {
-  const r = spawnSync('git', ['-C', ordner, ...args], { encoding: 'utf8', env: { ...process.env, ...ID } })
+  const r = spawnSync('git', ['-C', ordner, ...args], { encoding: 'utf8', timeout: 60_000, env: { ...process.env, ...ID } })
   if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`)
   return r.stdout.trim()
 }
@@ -126,7 +126,7 @@ const pr = (zweigName, kopf) => ({ zweig: zweigName, kopf, basis: 'zug' })
   // Merge mit eigener Änderung (Handauflösung mit Zusatzzeile)
   sh(bau, 'checkout', '-q', 'pr/union')
   sh(bau, 'reset', '-q', '--hard', kopfUnion)
-  spawnSync('git', ['-C', bau, 'merge', '-q', '--no-commit', 'zug'], { env: { ...process.env, ...ID } })
+  spawnSync('git', ['-C', bau, 'merge', '-q', '--no-commit', 'zug'], { timeout: 60_000, env: { ...process.env, ...ID } })
   schreibe(bau, 'code.txt', 'zug\nhand\n')
   sh(bau, 'commit', '-q', '-am', 'Merge mit Handänderung')
   const handMerge = sh(bau, 'rev-parse', 'HEAD')

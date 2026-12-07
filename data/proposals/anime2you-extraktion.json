@@ -2894,6 +2894,10 @@
       "am": "2026-12-04",
       "vorschlaege": 2
     },
+    "1080666": {
+      "am": "2026-12-07",
+      "vorschlaege": 2
+    },
     "1080711": {
       "am": "2026-12-04",
       "vorschlaege": 0
@@ -2967,6 +2971,10 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081149": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
     "1081167": {
       "am": "2026-12-06",
       "vorschlaege": 0
@@ -2979,6 +2987,10 @@
       "am": "2026-12-06",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1081266": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
     },
     "1081286": {
       "am": "2026-12-06",
@@ -3015,6 +3027,18 @@
     "1081807": {
       "am": "2026-12-06",
       "vorschlaege": 8
+    },
+    "1081852": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081868": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
+    "1081884": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -23400,6 +23424,132 @@
       "artikelId": "1081768",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "One Piece",
+      "zitat": "Die reguläre »One Piece«-Anime-Serie befindet sich unterdessen in einer Pause und wird im Laufe des Jahres 2027 mit weiteren Episoden des »Elbaph«-Arcs fortgesetzt. Das Reboot von WIT Studio startet am 4. Februar 2027 auf Netflix.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt keinen expliziten Deutschlandbezug für dieses Netflix-Datum; es betrifft das WIT-Studio-Reboot, nicht die laufende Originalserie.",
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1081266",
+      "artikel": "»One Piece«-Ableger über Chopper erhält zweite Staffel + Visual",
+      "quelle": "https://www.anime2you.de/news/1081266/one-piece-chopper-ableger-zweite-staffel/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Hirayasumi",
+      "zitat": "Der Streaming-Dienst Netflix gab heute bekannt, dass die Anime-Umsetzung von »Hirayasumi« hierzulande am 9. Januar 2027 um 17:15 Uhr im Simulcast startet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-09",
+      "uhrzeit": "17:15",
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1081884",
+      "artikel": "Starttermin der neuen Netflix-Serie »Hirayasumi« steht fest + Trailer",
+      "quelle": "https://www.anime2you.de/news/1081884/starttermin-von-hirayasumi/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Horizonte",
+      "zitat": "Die vierte Staffel von »Pokémon Horizonte« mit dem Titel »Wunder in Sicht« wird hierzulande seit Kurzem im TOGGO-Programm von SUPER RTL ausgestrahlt.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081149",
+      "artikel": "»Pokémon«-Anime begeistert Fans mit Pokémon in Mädchengestalt",
+      "quelle": "https://www.anime2you.de/news/1081149/pokemon-in-maedchengestalt/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Promised Neverland",
+      "zitat": "Durch einen Eintrag im Programmplan von ProSieben FUN wurde bekannt, dass der Pay-TV-Sender die Mystery-Serie »The Promised Neverland« in wenigen Wochen erneut mit deutscher Vertonung ausstrahlen wird.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080666",
+      "artikel": "ProSieben FUN wiederholt erste »The Promised Neverland«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Promised Neverland",
+      "zitat": "»The Promised Neverland« ist demzufolge ab dem 21. Dezember 2026 jeden Montag ab 22:35 Uhr in Doppelfolgen auf ProSieben FUN zu sehen.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-21",
+      "uhrzeit": "22:35",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1080666",
+      "artikel": "ProSieben FUN wiederholt erste »The Promised Neverland«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "A Certain Dark Item",
+      "zitat": "Die zehnte Episode von »A Certain Dark Item« wird demzufolge nicht wie ursprünglich geplant am 11. Dezember 2026, sondern erst am 18. Dezember 2026 im japanischen Fernsehen ausgestrahlt sowie bei Crunchyroll im Simulcast gezeigt.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "10",
+      "unsicher": "Ursprünglich für den 11. Dezember 2026 angesetzt, erscheint nun erst am 18. Dezember 2026.",
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081868",
+      "artikel": "Zehnte Episode von »A Certain Dark Item« erscheint später",
+      "quelle": "https://www.anime2you.de/news/1081868/a-certain-dark-item-episode-10-verschoben/",
       "veroeffentlicht": "2026-12-07",
       "gelesenAm": "2026-12-07"
     }

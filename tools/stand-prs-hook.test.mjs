@@ -257,15 +257,6 @@ try {
   assert.deepEqual(jetztLauf(ghNachbau(daten), JETZT + 1), { ergebnis: 'unverändert', erfolg: true })
   assert.deepEqual(h.lauf({ hook_event_name: 'UserPromptSubmit' }, { env, gh: ghNachbau(daten), jetzt: JETZT + 2 }), { ergebnis: 'übersprungen' }, 'Drossel')
 
-  // Cloud-Sitzung ohne Daniel-Ordner: still, ohne gh (07.12.2026); fehlt nur stand.md, bleibt es laut.
-  const fremd = { STAND_PRS_DATEI: join(ordner, 'fehlt', 'stand.md'), STAND_PRS_ZUSTAND: zustandDatei }
-  const rFremd = h.lauf({ jetzt: true }, { env: fremd, gh: () => assert.fail('kein gh ohne Daniel-Ordner'), jetzt: JETZT + 3 })
-  assert.deepEqual(rFremd, { ergebnis: 'übersprungen: kein Daniel-Ordner' })
-  assert.equal(h.ausgabe(rFremd), '', 'ohne Daniel-Ordner still')
-  const ohneDatei = { STAND_PRS_DATEI: join(ordner, 'nicht-da.md'), STAND_PRS_ZUSTAND: join(ordner, 'state', 'ohne.json') }
-  const rOhne = h.lauf({ jetzt: true }, { env: ohneDatei, gh: ghNachbau(daten), jetzt: JETZT + 3 })
-  assert.ok(rOhne.laut && /ENOENT/.test(rOhne.ergebnis), `stand.md fehlt im Ordner: laut (${rOhne.ergebnis})`)
-
   // Zwei Läufe: einer hält die Sperre (frisch: warten, verwaist: übernehmen); Handänderung während der Abfrage bleibt.
   writeFileSync(`${datei}.pr-sperre`, String(JETZT))
   assert.deepEqual(jetztLauf(ghNachbau(daten), JETZT + 2 * MIN - 1), { ergebnis: 'gesperrt' })

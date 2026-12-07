@@ -269,7 +269,7 @@ try {
   // schreibeAuffaelligkeiten: Momentaufnahme in eine Wegwerf-Datei; neue Befunde = vorher nicht in der Datei
   const ordner = join(wurzel, 'auff')
   mkdirSync(ordner)
-  const datei = join(ordner, 'meldungs-auffaelligkeiten.json')
+  const datei = join(ordner, 'befunde-kulisse.json')
   const erst = schreibeAuffaelligkeiten(datei, ['A', 'B', 'A'], '2026-12-01', () => true)
   gleich('schreibeAuffaelligkeiten: erster Lauf ohne Datei, Doppeltes nur einmal', erst, {
     jetzt: [{ am: '2026-12-01', text: 'A' }, { am: '2026-12-01', text: 'B' }],

@@ -9,6 +9,11 @@ name: Nacht-Merger
 # ein Merge löste weder Deploy noch Bestandsbau aus. Gemergt wird darum nur mit dem
 # Secret `NACHT_MERGER_TOKEN` (fine-grained PAT, dieses Repo: Contents, Pull requests, Actions je Read and write). Fehlt es, läuft der Lauf
 # als Trockenlauf mit dem GITHUB_TOKEN (nur lesen) und protokolliert, was er täte.
+#
+# **Union-Nachzug (07.12.2026):** Ein abgenommener PR mit Mergestatus DIRTY, dessen Konflikt nur in Union-Listen liegt (`.gitattributes` merge=union),
+# bekommt die Basis per `git merge-tree` mit den Attributen der Basis in seinen Zweig, gepusht mit demselben PAT ohne `--force`
+# (`tools/nacht-merger-union.mjs`; nötig, weil ein GITHUB_TOKEN-Push die PR-Prüfkette nicht auslöste). Das Arbeits-Repo legt das Skript selbst
+# im Temp-Ordner an (ohne Blobs), der Checkout unten bleibt flach und ohne Anmeldedaten. Belege: docs/wissen/betrieb.md, Abschnitt „Union-Nachzug bei DIRTY“.
 
 on:
   workflow_dispatch:

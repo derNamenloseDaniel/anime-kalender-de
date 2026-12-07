@@ -60,12 +60,12 @@ export function EinstellungenDialog({
   )
 }
 
-/** Hell/Dunkel — auf dem Handy nur hier, am Rechner zusätzlich als Knopf im Kopf. */
+/** Hell/Dunkel — unter `xl` nur hier, ab `xl` als Knopf im Kopf (`ThemaKnopf` in `Header.tsx`). */
 function ThemaZeile() {
   const { t } = useLang()
   const [dunkel, umschalten] = useThema()
   return (
-    <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-2xl border border-ak-rand p-3 transition hover:bg-ak-flaeche-2 md:hidden">
+    <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-2xl border border-ak-rand p-3 transition hover:bg-ak-flaeche-2 xl:hidden">
       <input type="checkbox" checked={!dunkel} onChange={umschalten} className="h-4 w-4 shrink-0 accent-ak-akzent" />
       <span className="text-sm font-semibold">{t('kopf.hell')}</span>
     </label>

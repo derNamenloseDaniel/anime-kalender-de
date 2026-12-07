@@ -51,10 +51,12 @@ export function schaetzungTrotzKatalog(releases: Release[], serien: CrSerie[], j
       return ersterTag !== undefined && tage(ersterTag, start) <= TOLERANZ_TAGE
     })
     if (bloecke.length !== 1) continue
+    const beobachtet = r.schedule.observed ?? {}
     const gefuehrt = new Set(
       (bloecke[0]!.deutscheFolgen ?? [])
         .filter((f) => f.verfuegbarAb && Date.parse(f.verfuegbarAb) <= jetzt.getTime())
-        .flatMap((f) => [f.nummer, f.laufend]),
+        /* Die laufende Zahl zählt nur für Folgen, die der Plan nicht schon unter Crunchyrolls Nummer führt: PSYREN (07.12.2026) trägt `nummer 5, laufend 6` als beobachtete Folge 5, die Wache hielt deshalb die fällige Folge 6 für geführt. */
+        .flatMap((f) => (String(f.nummer) in beobachtet ? [f.nummer] : [f.nummer, f.laufend])),
     )
     /* „Fällig ohne Sichtung“ zählt hier als verstrichen: Die Wache sucht gerade die Folgen, die der Katalog führt und die der Plan noch nicht als beobachtet trägt. */
     for (const e of expandEvents(r).map((x) => ({ ...x, ohneSichtung: false }))) {

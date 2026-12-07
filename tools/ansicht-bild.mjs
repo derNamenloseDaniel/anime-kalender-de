@@ -70,6 +70,7 @@ const ALLE = [
   'quellen',
   'impressum',
   'datenschutz',
+  'verpasst',
   'entdecken',
 ]
 

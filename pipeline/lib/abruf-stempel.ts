@@ -1,6 +1,6 @@
 /**
  * **Abgeleitete Dateien nicht bei jedem Bau neu vom Worker holen** (12.10.2026,
- * `daniel-zum-abarbeiten/berichte/d1-umbau-entwurf-2026-10-12.md`, Maßnahme 2).
+ * `daniel-zum-abarbeiten/berichte/2026-10/d1-umbau-entwurf-2026-10-12.md`, Maßnahme 2).
  *
  * `fetch-folgen-zuordnung.ts` und `fetch-urteile.ts` lesen jedes Mal alle Beobachtungen aus D1 (rund 72.000
  * Zeilen je Abruf, bis zu 40 Bauten am Tag). Beide Ergebnisse sind abgeleitet; der Bau braucht sie nur für den

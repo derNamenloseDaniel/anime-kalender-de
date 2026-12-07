@@ -16,6 +16,8 @@ Befehle, die ich selbst ausführe, und Belege gehören nicht hinein. Längeres a
 nur, wenn ich sie nicht selbst ausführen kann — dann Bash, absolute Pfade mit `/`, und wo
 (Skill `befehle-fuer-daniel`).
 
+**Ablage (07.12.2026):** Ort und Name jeder neuen Datei unter `daniel-zum-abarbeiten/` nach dessen `liesmich.md` (kebab, Datum hinten, Kennung vorn; Berichte in `berichte/JJJJ-MM/`, Erledigtes ins `archiv/`).
+
 **Links:** Dateien immer als `[Text](file:///C:/pfad%20mit%20leerzeichen.md)`, nie relativ —
 auch gegen die Client-Anweisung (Skill `links-im-windows-client`). **Ausnahme: in `.md`-Dateien, die
 Daniel in VS Code öffnet, relativ** (`../berichte/x.md`) — die Markdown-Vorschau rendert `file:`-Links

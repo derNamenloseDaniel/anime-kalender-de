@@ -470,7 +470,7 @@ pruefe(
   */
   const fertigBlock = (() => {
     const nl = String.fromCharCode(10)
-    const von = quelle.indexOf('function fertig(asinEintrag)')
+    const von = quelle.indexOf('function fertigSelbst(asinEintrag)')
     return von < 0 ? '' : quelle.slice(von, quelle.indexOf(nl + '  }' + nl, von))
   })()
   pruefe('fertig() fragt die Wiedervorlage ebenfalls', /wiedervorlage\(asinEintrag\)/.test(fertigBlock))

@@ -1,7 +1,7 @@
 /**
  * Welche Anker einer Adresse zur Verfügung stehen — und die Geschwister-Probe.
  *
- * Herkunft: `daniel-zum-abarbeiten/berichte/d1-rest-ursachen-2026-10-16.md`. Rohfolgen, die der
+ * Herkunft: `daniel-zum-abarbeiten/berichte/2026-10/d1-rest-ursachen-2026-10-16.md`. Rohfolgen, die der
  * Zuordner nicht zuordnet, werden nie abgehakt und bei jedem Lauf neu aus D1 gelesen (Kontingent).
  * Zwei Lücken waren schuld: TMDB wurde nie befragt, sobald aniSearch irgendwelche Folgen führt,
  * und die Meldung wurde nur gegen den einen gemeldeten Titel geprüft, nicht gegen seine Staffeln.

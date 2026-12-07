@@ -86,6 +86,9 @@ gleich('waehleSerien: Verweis in offener Klammer fällt weg', waehleSerien(`Neu:
 gleich('waehleSerien: nur Klammer-Verweise bleiben alle', waehleSerien(`Studio (${text(100)}, ${text(200)})`), { ids: [100, 200], verworfen: 0 })
 gleich('waehleSerien: geschlossene Klammer davor ist keine offene', waehleSerien(`${text(100)} (Hinweis) ${text(200)}`), { ids: [100, 200], verworfen: 0 })
 gleich('waehleSerien: Tags in der Klammer zählen nicht zum Text', waehleSerien(`${text(100)} Regie <b>(</b>Fremd: ${text(200)}`), { ids: [100], verworfen: 1 })
+gleich('waehleSerien: eine Klammer nur im Attribut eines Tags ist keine offene', waehleSerien(`${text(100)} <span title="(a">Hinweis</span> ${text(200)}`), { ids: [100, 200], verworfen: 0 })
+gleich('waehleSerien: derselbe Fließtext-Verweis zweimal gibt die Kennung einmal', waehleSerien(`${text(100)} und nochmal ${text(100)}`), { ids: [100], verworfen: 0 })
+gleich('waehleSerien: drei Knöpfe plus ein Vergleich: Sammelmeldung, alle vier bleiben', waehleSerien(`${knopf(100)} ${knopf(200)} ${knopf(300)} wie ${text(400)}`), { ids: [100, 200, 300, 400], verworfen: 0 })
 gleich('waehleSerien: offene Klammer weiter als 400 Zeichen zurück gilt nicht mehr', waehleSerien(`${text(100)} (${'x'.repeat(450)} ${text(200)}`), { ids: [100, 200], verworfen: 0 })
 gleich('waehleSerien: offene Klammer innerhalb von 400 Zeichen gilt', waehleSerien(`${text(100)} (${'x'.repeat(350)} ${text(200)}`), { ids: [100], verworfen: 1 })
 

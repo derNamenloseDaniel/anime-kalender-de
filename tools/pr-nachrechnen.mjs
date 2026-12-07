@@ -8,7 +8,11 @@
  *
  * Aufruf (Dirigent, vor jedem Merge): node tools/pr-nachrechnen.mjs [--trocken] <PR>
  *   Exit 5: Sammelzug-Schalter an (`tools/zug-aktiv.json`) und der PR ist nicht frei (`pr-nachrechnen-zug.mjs`): auf `zug` ohne grüne
- *           Kette oder Prüfer-ok auf dem Kopf, auf `main` ohne Tor-Freigabe (Fahrt, Daten-Bot, Label `ausnahme`): nicht mergen.
+ *           Kette oder Prüfer-ok auf dem Kopf (Prüfkette übersprungen zählt nicht als grün), auf `main` ohne Tor-Freigabe (Fahrt, Daten-Bot,
+ *           Label `ausnahme`): nicht mergen.
+ *   Exit 6 (07.12.2026): Basis `zug`, alles frei außer: der Kopf enthält die aktuelle zug-Spitze nicht (`compare/zug...<kopf>`, `behind_by` > 0).
+ *           Erst zug in den Zweig mergen, dann Kette und Prüfer-ok (bzw. Übernahme-Urteil) am neuen Kopf abwarten; nicht mergen.
+ *           Fehlt daneben noch etwas, bleibt es Exit 5 mit allen Gründen.
  *   Exit 4: der letzte Prüfer-Kommentar verlangt „ändern“, danach kam kein Commit (`pr-nachrechnen-pruefer.mjs`): nicht mergen.
  *   Exit 3: ein offener PR trägt „ersetzt PR <PR>“ (`pr-ersetzt.mjs`), vor allen anderen Urteilen, auch bei gemergtem <PR>: nicht mergen.
  *   Exit 2: nicht offen, Konflikt mit main („erst main hineinmergen“, GitHub `mergeable` CONFLICTING), Mergebarkeit noch nicht
@@ -80,11 +84,11 @@ export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv()) {
   if (exit !== undefined) return exit
   const sperre = zugAktiv === true ? zugSperre(pr, gh) : null
   if (sperre !== null) {
-    melde(`PR ${nummer}: ${sperre}`)
-    return 5
+    melde(`PR ${nummer}: ${sperre.grund}`)
+    return sperre.exit
   }
   if (istZugPr(pr, zugAktiv)) {
-    melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok)`)
+    melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok, enthält die ${ZUG}-Spitze)`)
     return 0
   }
   melde(`PR ${nummer}: mergebar, kein Konflikt mit main (Kopf ${kurz(pr.headRefOid)}); eine Bewegung auf main erzwingt keinen Nachzug`)

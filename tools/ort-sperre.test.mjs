@@ -12,6 +12,9 @@ const require = createRequire(import.meta.url)
 const { pruefe } = require(hookDatei)
 const ORT = require(join(import.meta.dirname, '..', '.claude', 'hooks', 'ort-sperre.js'))
 
+// Die lokalen Fälle gelten ohne Cloud-Kennung; die Cloud-Fälle setzen sie unten selbst (der Test läuft auch in Cloud-Sitzungen).
+const CLOUD_VORHER = process.env.CLAUDE_CODE_REMOTE
+delete process.env.CLAUDE_CODE_REMOTE
 const HAUPT = 'C:/code/ai/anime-kalender-de'
 const WT = 'C:/code/_worktrees/anime-kalender-de'
 const bash = (command, cwd = HAUPT) => pruefe({ tool_name: 'Bash', cwd, tool_input: { command } })
@@ -102,5 +105,22 @@ assert.match(JSON.parse(aus.stdout).hookSpecificOutput.permissionDecisionReason,
 const ok = lauf({ tool_name: 'Bash', cwd: HAUPT, tool_input: { command: `git worktree add ${WT}/foo -b y origin/main` } })
 assert.equal(ok.status, 0)
 assert.equal(ok.stdout, '', 'Ziel innerhalb: keine Ausgabe')
+
+// Cloud (CLAUDE_CODE_REMOTE=true, 07.12.2026): worktree add bleibt gesperrt, die Meldung nennt den Weg ohne Worktree.
+const CLOUD = 'In der Cloud kein Worktree: Zweig direkt im Klon (git switch -c <zweig> origin/zug).'
+assert.equal(ORT.zielText({ CLAUDE_CODE_REMOTE: 'true' }), CLOUD, 'zielText Cloud')
+assert.match(ORT.zielText({}), /^Worktrees liegen nur unter C:\/code\/_worktrees/, 'zielText lokal')
+assert.match(ORT.zielText({ CLAUDE_CODE_REMOTE: 'false' }), /^Worktrees liegen nur unter/, 'zielText bei false lokal')
+const KLON = '/home/user/anime-kalender-de'
+process.env.CLAUDE_CODE_REMOTE = 'true'
+try {
+  const cloudGrund = bash(`git worktree add ${KLON}/../wt -b fix/x origin/zug`, KLON) ?? ''
+  assert.match(cloudGrund, /^„git worktree add außerhalb von C:\/code\/_worktrees .*gesperrt\. In der Cloud kein Worktree: Zweig direkt im Klon \(git switch -c <zweig> origin\/zug\)\.$/, 'Cloud: gesperrt, Meldung mit Cloud-Weg')
+  const cloudProz = lauf({ tool_name: 'Bash', cwd: KLON, tool_input: { command: 'git worktree add /tmp/wt -b y origin/zug' } })
+  assert.match(JSON.parse(cloudProz.stdout).hookSpecificOutput.permissionDecisionReason, /In der Cloud kein Worktree/, 'Cloud als Prozess: Cloud-Weg')
+} finally {
+  if (CLOUD_VORHER === undefined) delete process.env.CLAUDE_CODE_REMOTE
+  else process.env.CLAUDE_CODE_REMOTE = CLOUD_VORHER
+}
 
 console.log('ort-sperre.test: ok (worktree add nur unter _worktrees/<repo>/<thema>, Wegwerfdateien in Repo-Wurzeln, Prozess)')

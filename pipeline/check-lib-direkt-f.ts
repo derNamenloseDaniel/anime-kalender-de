@@ -50,7 +50,7 @@ gleich('stripHtml: Skript in Großbuchstaben', stripHtml('vor<SCRIPT>x</SCRIPT>n
 gleich('stripHtml: zwei Skripte, der Text dazwischen bleibt', stripHtml('a<script>1</script>b<script>2</script>c'), 'a b c')
 gleich('stripHtml: Stil fällt samt Inhalt weg (als Leerraum)', stripHtml('vor<style>a{x:y}</style>nach'), 'vor nach')
 gleich('stripHtml: Stil in Großbuchstaben', stripHtml('vor<STYLE>x</STYLE>nach'), 'vor nach')
-gleich('stripHtml: Listen, Blöcke und Tabellenzeilen brechen die Zeile', stripHtml('<ul><li>a</li><li>b</li></ul><div>c</div><table><tr><td>d</td></tr></table>'), 'a\n b\n c\n d')
+gleich('stripHtml: Listen, Blöcke und Tabellenzeilen brechen die Zeile', stripHtml('<ul><li>a</li><li>b</li></ul><div>c</div><table><tr><td>d</td></tr><tr><td>e</td></tr></table>'), 'a\n b\n c\n d \n e')
 gleich('stripHtml: übrige Tags werden Leerraum, Leerraum wird zusammengezogen', stripHtml('<b>fett</b>  und\t\t<i>kursiv</i>'), 'fett und kursiv')
 gleich('stripHtml: drei und mehr Zeilenumbrüche werden zwei', stripHtml('a\n\n\n\nb'), 'a\n\nb')
 gleich('stripHtml: genau drei Zeilenumbrüche werden zwei', stripHtml('a\n\n\nb'), 'a\n\nb')
@@ -292,6 +292,9 @@ const woerterIndex = wortIndex([
   nt(54, 'foxtrot'),
 ])
 gleich('vorauswahl: höchstens sechs Wörter, die seltensten zuerst', vorauswahl(['alpha bravo charlie delta echo foxtrot golf'], woerterIndex), [51, 52, 53])
+// Sieben gleich seltene Wörter: genau die ersten sechs zählen (nicht fünf, nicht sieben)
+const siebenIndex = wortIndex(['alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf'].map((w, i) => nt(71 + i, w)))
+gleich('vorauswahl: genau sechs Wörter bei Gleichstand', vorauswahl(['alpha bravo charlie delta echo foxtrot golf'], siebenIndex), [71, 72, 73, 74, 75, 76])
 // Obergrenze 40 Kandidaten je Titel
 const viele = wortIndex(Array.from({ length: 45 }, (_, i) => nt(100 + i, 'gemeinsam')))
 const ausViele = vorauswahl(['Gemeinsam Werk'], viele)

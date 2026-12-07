@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-07T04:42:32.556Z",
+ "erzeugtAm": "2026-12-07T04:59:28.841Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -1080,18 +1080,22 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 1,
-   "offen": 1,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 1,
-   "ziel": "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
+   "ohneSeite": 2,
+   "ziel": "https://crunchyroll.com",
    "ziele": [
+    {
+     "url": "https://crunchyroll.com",
+     "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
+    },
     {
      "url": "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
      "titel": "The Detective Is Already Dead: Staffel 2"
     }
    ],
-   "naechster": "The Detective Is Already Dead: Staffel 2",
+   "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
    "ungeklaert": 11
   }

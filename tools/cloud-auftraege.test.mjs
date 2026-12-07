@@ -127,9 +127,10 @@ const wurzel = mkdtempSync(join(tmpdir(), 'cloud-auftraege-'))
 const pfad = (n) => join(wurzel, n)
 function welt(opts = {}) {
   const ausgabe = []
-  const aufrufe = { prs: [] }
+  const aufrufe = { prs: [], stempel: [] }
   const w = {
     jetzt: () => JETZT,
+    stempel: (d) => aufrufe.stempel.push(d),
     zeile: (t) => ausgabe.push(t),
     prs: (seit) => {
       aufrufe.prs.push(seit)
@@ -362,6 +363,89 @@ gleich('eintragen --pr abc → 2, Register unverändert', [ruf(['eintragen', 'x'
 gleich('eintragen --pr 0 → 2, Register unverändert', [ruf(['eintragen', 'x', '--routine', 't', '--pr', '0', '--register', regNb]).exit, lies(regNb).length], [2, 2])
 const uebNb = ruf(['uebersicht', '--register', regNb], { prs: alle(GEMERGT_A) })
 pruefe('uebersicht: Nachbesserung an gemergtem PR zählt als fertig', /Fertig \(PR gemergt\/geschlossen\): 1/.test(uebNb.ausgabe.join('\n')), uebNb.ausgabe.join('|'))
+
+// --- Ruhe und Stempel (07.12.2026, Cloud-Stillstand-Tor): ALARM zuerst, alte Einträge ohne PR gesammelt, Stempel, ende ------------
+const regRuhe = pfad('r-ruhe.json')
+const stunden = (h) => new Date(JETZT - h * 3600_000).toISOString()
+writeFileSync(regRuhe, JSON.stringify([
+  { id: 'cse_alt1', routine: 'cse_1', start: stunden(30) },
+  { id: 'cse_alt2', routine: 'cse_2', start: stunden(48) },
+  { id: 'genau24', routine: 'trig_24', start: stunden(24) },
+  { id: 'jung-ohne-lauf', routine: 'trig_J', start: start(60) },
+  { id: 'steht', routine: 'trig_S', start: start(50) },
+  { id: 'alt-idle', routine: 'trig_AI', start: stunden(80) },
+  { id: 'alt-idle-ende', routine: 'trig_AE', start: stunden(80), ende: stunden(1) },
+  { id: 'alt-idle-lauf-alt', routine: 'trig_AL', start: stunden(90) },
+  { id: 'alt-mit-lauf', routine: 'trig_ML', start: stunden(30) },
+  { id: 'alt-mit-pr', routine: 'trig_MP', start: stunden(30) },
+  { id: 'alt-running', routine: 'trig_AR', start: stunden(80) },
+  { id: 'alt-idle-72', routine: 'trig_A72', start: stunden(90) },
+  { id: 'fertig-r', routine: 'trig_FR', start: start(300) },
+]))
+const runsRuhe = pfad('runs-ruhe.json')
+writeFileSync(runsRuhe, JSON.stringify({
+  trig_S: { data: [{ worker_status: 'idle', last_event_at: vorMin(40) }] },
+  trig_AI: { data: [{ worker_status: 'idle', last_event_at: stunden(70) }] },
+  trig_AE: { data: [{ worker_status: 'idle', last_event_at: stunden(70) }] },
+  trig_AL: { data: [{ worker_status: 'idle', last_event_at: stunden(73) }] },
+  trig_ML: { data: [{ worker_status: 'running', last_event_at: vorMin(1) }] },
+  trig_AR: { data: [{ worker_status: 'running', last_event_at: vorMin(1) }] },
+  trig_A72: { data: [{ worker_status: 'idle', last_event_at: stunden(72) }] },
+}))
+const prsRuhe = [gemergtMit('fertig-r', 70), offenMit('alt-mit-pr', 71)]
+const ruhe = ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe], { prs: prsRuhe })
+const rz = ruhe.ausgabe
+gleich('Ruhe: Exit 0', ruhe.exit, 0)
+gleich('Ruhe: ALARM-Zeilen stehen zuerst', rz.slice(0, 3).map((z) => z.split(' ')[2]), ['steht', 'alt-idle', 'alt-idle-72'])
+gleich('Ruhe: genau drei ALARM-Zeilen (Lauf genau 72 h alt zählt noch)', rz.filter((z) => z.startsWith('ALARM')).length, 3)
+pruefe('Ruhe: keine Tabellenzeile vor einer ALARM-Zeile', rz.findIndex((z) => !z.startsWith('ALARM')) === 3, rz.join('|'))
+gleich('Ruhe: Sammelzeile für alte Einträge ohne PR und ohne Laufdaten', rz.filter((z) => /alte Einträge ohne PR/.test(z)), ['2 alte Einträge ohne PR (älter 24 h, ohne Laufdaten): cse_alt1, cse_alt2 — fertig? `ende <id>`'])
+pruefe('Ruhe: alte Einträge nicht einzeln', !rz.some((z) => /^cse_alt/.test(z)))
+pruefe('Ruhe: genau 24 h alt bleibt einzeln', rz.some((z) => z.startsWith('genau24 · ')))
+pruefe('Ruhe: alt, aber mit Laufdaten bleibt einzeln', rz.some((z) => z.startsWith('alt-mit-lauf · ')))
+pruefe('Ruhe: jung ohne Lauf bleibt einzeln', rz.some((z) => z.startsWith('jung-ohne-lauf · ')))
+pruefe('Ruhe: alt ohne Laufdaten, aber mit offenem PR bleibt einzeln', rz.some((z) => z.startsWith('alt-mit-pr · ')))
+pruefe('Ruhe: über 72 h ohne PR mit laufendem (nicht idle) Lauf bleibt fertig (Ausnahme nur für idle)', !rz.some((z) => /alt-running/.test(z)))
+pruefe('Ruhe: idle ohne PR über 72 h bleibt ALARM, bis ende gesetzt ist', rz.some((z) => z.startsWith('ALARM haengt: alt-idle ')))
+pruefe('Ruhe: idle ohne PR mit ende ist fertig', !rz.some((z) => /alt-idle-ende/.test(z)))
+pruefe('Ruhe: idle ohne PR über 72 h mit Lauf älter als das Fenster ist fertig', !rz.some((z) => /alt-idle-lauf-alt/.test(z)))
+gleich('Ruhe: Schlusszeile zählt fertige (alt-idle-ende, alt-idle-lauf-alt, alt-running, fertig-r)', rz.at(-1), 'Fertig (PR gemergt/geschlossen): 4')
+gleich('Ruhe: Stempel mit Zeit, Routinen aus runs und fertigen ids', ruhe.aufrufe.stempel, [{ zeit: '2026-11-14T09:15:00.000Z', routinen: ['trig_S', 'trig_AI', 'trig_AE', 'trig_AL', 'trig_ML', 'trig_AR', 'trig_A72'], fertig: ['alt-idle-ende', 'alt-idle-lauf-alt', 'alt-running', 'fertig-r'] }])
+const ruheJ = JSON.parse(ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe, '--json'], { prs: prsRuhe }).ausgabe.join('\n'))
+gleich('Ruhe --json: alteOhnePr', ruheJ.alteOhnePr, ['cse_alt1', 'cse_alt2'])
+gleich('Stempel ohne --runs: leere Routinenliste', ruf(['uebersicht', '--register', regRuhe], { prs: [] }).aufrufe.stempel[0].routinen, [])
+gleich('Stempel auch bei --json', ruf(['uebersicht', '--register', regRuhe, '--json'], { prs: [] }).aufrufe.stempel.length, 1)
+gleich('kein Stempel bei Fehler (runs fehlt)', ruf(['uebersicht', '--register', regRuhe, '--runs', pfad('weg2.json')]).aufrufe.stempel, [])
+
+// ende <id>
+const endeE = ruf(['ende', 'steht', '--register', regRuhe])
+gleich('ende: Exit 0, Zeit gesetzt, andere unverändert', [endeE.exit, lies(regRuhe).find((e) => e.id === 'steht').ende, lies(regRuhe).find((e) => e.id === 'jung-ohne-lauf').ende], [0, '2026-11-14T09:15:00.000Z', undefined])
+gleich('ende: Ausgabe', endeE.ausgabe, ['ende gesetzt: steht'])
+pruefe('ende: Register eingerückt mit 2 Leerzeichen und Zeilenende', readFileSync(regRuhe, 'utf8').startsWith('[\n  {\n    "id": "cse_alt1",') && readFileSync(regRuhe, 'utf8').endsWith(']\n'))
+gleich('ende: Fehlertext bei unbekannter id', ruf(['ende', 'nix', '--register', regRuhe]).ausgabe, ['Fehler: nix steht nicht im Register'])
+gleich('unbekannter Befehl nennt ende im Aufruftext', ruf(['quatsch']).ausgabe, ['Fehler: Aufruf: vorab|eintragen|uebersicht|kontingent|ende (siehe Kopf von tools/cloud-auftraege.mjs)'])
+pruefe('ende: danach kein ALARM mehr für den Eintrag', !ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe], { prs: [] }).ausgabe.some((z) => z.startsWith('ALARM haengt: steht ')))
+const vorEnde = readFileSync(regRuhe, 'utf8')
+gleich('ende: unbekannte id → Exit 2, Register unverändert', [ruf(['ende', 'gibtsnicht', '--register', regRuhe]).exit, readFileSync(regRuhe, 'utf8') === vorEnde], [2, true])
+gleich('ende ohne id → Exit 2', ruf(['ende', '--register', regRuhe]).exit, 2)
+gleich('ende ohne Registerdatei → Exit 2', ruf(['ende', 'x', '--register', pfad('weg3.json')]).exit, 2)
+
+// Echte Welt schreibt den Stempel in die Datei, die das Tor liest (Ordner wird angelegt).
+const { schreibeStempel } = await import('./cloud-auftraege-welt.mjs')
+const stempelDatei = join(wurzel, 'state', 'neu', 'cloud-uebersicht.json')
+schreibeStempel(stempelDatei, { zeit: 'z', routinen: ['a'], fertig: [] })
+gleich('schreibeStempel: Datei mit Inhalt, eingerückt', readFileSync(stempelDatei, 'utf8'), '{\n  "zeit": "z",\n  "routinen": [\n    "a"\n  ],\n  "fertig": []\n}\n')
+// Verdrahtung: die echte Welt schreibt über `stempel` in die Datei des Tors (Pfad aus der Umgebungsvariable des Tors).
+const torStempel = join(wurzel, 'tor', 'cloud-uebersicht.json')
+const envVorher = process.env.CLOUD_UEBERSICHT_STEMPEL
+process.env.CLOUD_UEBERSICHT_STEMPEL = torStempel
+try {
+  echteWelt({ gh: ghRest({}), repo: REPO, jetzt: () => JETZT, merger: {} }).stempel({ zeit: 'w', routinen: ['b'], fertig: ['c'] })
+} finally {
+  if (envVorher === undefined) delete process.env.CLOUD_UEBERSICHT_STEMPEL
+  else process.env.CLOUD_UEBERSICHT_STEMPEL = envVorher
+}
+gleich('echte Welt: stempel schreibt die Datei des Tors', JSON.parse(readFileSync(torStempel, 'utf8')), { zeit: 'w', routinen: ['b'], fertig: ['c'] })
 
 if (fehler > 0) {
   console.error(`${fehler} Fehler`)

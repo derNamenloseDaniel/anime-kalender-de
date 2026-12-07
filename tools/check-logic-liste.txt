@@ -113,6 +113,7 @@ pipeline/check-anisearch-traeger-geplant.ts
 pipeline/check-anisearch-warteschlange.ts
 pipeline/check-ankuendigung-frist.ts
 pipeline/check-ankuendigung-erwartet.ts
+pipeline/check-ankuendigung-eigener-titel.ts
 pipeline/check-ankuendigung-katalogtitel.ts
 pipeline/check-ankuendigung-news.ts
 pipeline/check-ankuendigung-sichtbar.ts

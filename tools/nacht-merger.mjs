@@ -8,11 +8,12 @@
  * Riegel: höchstens N Merges je Lauf (Vorgabe 3), danach werden die übrigen PR nicht mehr einzeln geprüft (R3, Ratenlimit); jeder Merge und jede Abweisung steht mit Grund im Protokoll. `pr-nachrechnen`
  * liest nur: ein bewegter main hält einen Kandidaten nicht auf (seit 21.11.2026), nur ein Konflikt; nach einem Merge kommen die übrigen
  * Kandidaten im selben Lauf dran; das Zusammenspiel zeigt der Lauf auf main (`deploy.yml`). Kein `--admin`. Im Trockenlauf wird nichts gemergt.
+ * Abgenommene PRs mit Mergestatus DIRTY bekommen nach der Merge-Runde einen Union-Nachzug (`unionNachzugFall`, 07.12.2026), gemergt wird erst danach.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
-import { MERGER_LABEL, NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, nachzugGrund, nurDirty, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
 
 export const HOECHSTENS_VORGABE = 3
 /** Übernahme-Anstöße (Prüfer-Läufe) je Lauf: jeder ist ein Actions-Lauf, nicht mehr als beim Merge */
@@ -210,13 +211,19 @@ export function stillstandWarnung(gemergt, unentschieden) {
 /**
  * Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
- * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3).
+ * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
+ * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Rückgabe { vorKandidaten, dirty }.
  */
 function sammleVorKandidaten(welt, trocken) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
+  const dirty = []
   let uebernahmen = 0
   for (const pr of welt.offene()) {
+    if (nurDirty(pr)) {
+      dirty.push(pr)
+      continue
+    }
     const vorab = vorabGrund(pr)
     if (vorab !== null) {
       const u = pr.reviewDecision === 'REVIEW_REQUIRED' ? uebernahmeFall(welt, pr, { trocken, frei: uebernahmen < UEBERNAHMEN_JE_LAUF }) : { fall: false }
@@ -226,13 +233,31 @@ function sammleVorKandidaten(welt, trocken) {
     }
     vorKandidaten.push(pr)
   }
-  return vorKandidaten
+  return { vorKandidaten, dirty }
+}
+
+/**
+ * Vorgänger-Köpfe, deren Freigabe weiter zählt (`vorgaengerKette` in `nacht-merger-union.mjs`, über `welt.vorgaenger`); nur gefragt, wenn die Freigabe zum Kopf
+ * fehlt und es überhaupt Urteile oder Nachträge gibt. Ein Fehler heißt: keine Vorgänger (bisherige Regel), mit Zeile im Protokoll.
+ */
+export function mitVorgaengern(welt, voll) {
+  if (voll.kommentare.length === 0) return voll
+  try {
+    return { ...voll, vorgaenger: welt.vorgaenger(voll) }
+  } catch (e) {
+    welt.zeile(`VORGÄNGER-PRÜFUNG FEHLGESCHLAGEN #${voll.nummer}: ${String(e.message).split('\n')[0]}`)
+    return voll
+  }
 }
 
 /** Einzelprüfung eines Vor-Kandidaten (4 bis 5 Abrufe): Kandidat mit Grund oder Abweisung mit Grund ins Protokoll; null bei Abweisung. */
 function pruefeKandidat(welt, pr) {
-  const voll = welt.details(pr)
-  const urteil = kandidat(voll)
+  let voll = welt.details(pr)
+  let urteil = kandidat(voll)
+  if (urteil.freigabeFehlt === true) {
+    voll = mitVorgaengern(welt, voll)
+    urteil = kandidat(voll)
+  }
   if (urteil.kandidat) return { ...voll, grund: urteil.grund }
   welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
   return null
@@ -279,15 +304,51 @@ function mergeKandidat(welt, pr, z) {
   if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
 }
 
+/** Ergebniszeile eines Union-Nachzugs (`welt.unionNachziehen`: art trocken oder nachgezogen). */
+function nachzugZeile(pr, r) {
+  const union = r.unionDateien.length > 0 ? `, Union-Konflikt in ${r.unionDateien.join(', ')}` : ''
+  if (r.art === 'trocken') return `WÜRDE NACHZIEHEN #${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}: Mergestatus DIRTY, ${pr.basis} per Union-Treiber konfliktfrei${union} (Trockenlauf)`
+  return `NACHGEZOGEN #${pr.nummer}: Kopf ${pr.kopf.slice(0, MIN_HASH)} -> ${r.neu.slice(0, MIN_HASH)}, ${pr.basis} per Union-Treiber gemergt${union}; nachgezogen, Kette läuft neu, kommt in einem späteren Lauf dran`
+}
+
+/**
+ * Union-Nachzug eines DIRTY-PR (Nachtbericht 07.12.2026: 11 abgenommene PRs hingen 02:36–10:00 UTC an Konflikten nur in Union-Listen). Ist er abgenommen
+ * (`nachzugGrund`), mergt `welt.unionNachziehen(pr, trocken)` die Basis mit dem Union-Treiber in den Zweig und pusht ohne `--force`; gemergt wird erst in
+ * einem späteren Lauf, wenn die Kette am neuen Kopf grün ist (die Freigabe zählt dort über die Vorgänger-Köpfe weiter). Ein echter Konflikt bleibt
+ * ÜBERSPRUNGEN, mit Dateiliste. Teilt sich den Riegel `NACHZUEGE_JE_LAUF` mit dem update-branch-Nachzug.
+ */
+export function unionNachzugFall(welt, pr, z) {
+  const wo = `#${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}`
+  const ueber = (grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: Mergestatus DIRTY, nicht CLEAN; ${grund}`)
+  if (welt.jetzt() - z.start > z.budgetMs) return ueber(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, Nachzug im nächsten Lauf`)
+  if (z.nachzuege >= NACHZUEGE_JE_LAUF) return welt.zeile(`NACHZUG RIEGEL ${wo}: Mergestatus DIRTY, höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
+  let voll = welt.leicht(pr)
+  if (nachzugGrund(voll)?.startsWith('nicht abgenommen')) voll = mitVorgaengern(welt, voll)
+  const grund = nachzugGrund(voll)
+  if (grund !== null) return ueber(grund)
+  let r
+  try {
+    r = welt.unionNachziehen(voll, z.trocken)
+  } catch (e) {
+    const text = String(e.message).split('\n')[0]
+    return welt.zeile(`NACHZUG FEHLGESCHLAGEN ${wo}: ${text}${/workflow/i.test(text) ? '; Token ohne Workflows-Recht?' : ''}`)
+  }
+  if (r.art === 'konflikt') return ueber(`echter Konflikt mit ${pr.basis}, auch mit Union-Treiber, in: ${r.dateien.join(', ')}`)
+  if (r.art === 'kopf') return ueber(`Kopf hat sich geändert (${pr.kopf.slice(0, MIN_HASH)} -> ${r.jetzt.slice(0, MIN_HASH)}), nächster Lauf`)
+  z.nachzuege += 1
+  welt.zeile(nachzugZeile(pr, r))
+}
+
 /**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
- *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text).
+ *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
+ *   vorgaenger(pr) -> [Köpfe]; unionNachziehen(pr, trocken) -> Ergebnis von `unionNachzug` (`nacht-merger-union.mjs`).
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS }
-  const vorKandidaten = sammleVorKandidaten(welt, trocken)
+  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken)
   let fehler = 0
   let kandidaten = 0
   let ungeprueft = 0
@@ -306,6 +367,8 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
       break
     }
   }
+  // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
+  for (const pr of dirty) unionNachzugFall(welt, pr, z)
   welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)
   const warnung = stillstandWarnung(z.gemergt.length, z.unentschieden)
   if (warnung !== null) welt.zeile(warnung)

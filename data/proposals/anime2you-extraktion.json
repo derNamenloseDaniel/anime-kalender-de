@@ -3008,6 +3008,11 @@
       "am": "2026-12-06",
       "vorschlaege": 0
     },
+    "1081351": {
+      "am": "2026-12-07",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081410": {
       "am": "2026-12-06",
       "vorschlaege": 1
@@ -3053,9 +3058,45 @@
       "am": "2026-12-07",
       "vorschlaege": 1
     },
+    "1081893": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081908": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
     "1081921": {
       "am": "2026-12-07",
       "vorschlaege": 0
+    },
+    "1081936": {
+      "am": "2026-12-07",
+      "vorschlaege": 4
+    },
+    "1081959": {
+      "am": "2026-12-07",
+      "vorschlaege": 2
+    },
+    "1081967": {
+      "am": "2026-12-07",
+      "vorschlaege": 10
+    },
+    "1082000": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082004": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082011": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082110": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -23588,6 +23629,399 @@
       "artikelId": "1081735",
       "artikel": "Neuer Trailer zu »The Guy She Was Interested In Wasn’t a Guy« + Visual",
       "quelle": "https://www.anime2you.de/news/1081735/the-guy-she-was-interested-in-wasnt-a-guy-neuer-trailer/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "A Few Moments of Cheers",
+      "zitat": "»A Few Moments of Cheers« Verfügbar bis: 31. Dezember 2026 Laufzeit: 68 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081959",
+      "artikel": "Prime Video entfernt zwei Anime-Filme aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1081959/prime-video-entfernt-a-few-moments-of-cheers-und-mehr/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Space Battleship Yamato 2199: Voyage of Remembrance",
+      "zitat": "Am 23. Januar 2027 verlässt außerdem der rund 130-minütige Science-Fiction-Film »Space Battleship Yamato 2199: Voyage of Remembrance« das reguläre Prime-Abo. Bis dahin steht der Streifen noch mit deutscher Synchronisation zur Verfügung.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-23",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081959",
+      "artikel": "Prime Video entfernt zwei Anime-Filme aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1081959/prime-video-entfernt-a-few-moments-of-cheers-und-mehr/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Arrietty – Die wundersame Welt der Borger",
+      "zitat": "»Arrietty – Die wundersame Welt der Borger« Laufzeit: 91 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Das Schloss im Himmel",
+      "zitat": "»Das Schloss im Himmel« Laufzeit: 120 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Das wandelnde Schloss",
+      "zitat": "»Das wandelnde Schloss« Laufzeit: 115 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Der Mohnblumenberg",
+      "zitat": "»Der Mohnblumenberg« Laufzeit: 88 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "»Kikis kleiner Lieferservice« Laufzeit: 99 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Nausicaä aus dem Tal der Winde",
+      "zitat": "»Nausicaä aus dem Tal der Winde« Laufzeit: 113 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pom Poko",
+      "zitat": "»Pom Poko« Laufzeit: 115 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "»Stimme des Herzens« Laufzeit: 107 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "»Tränen der Erinnerung« Laufzeit: 119 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Wie der Wind sich hebt",
+      "zitat": "»Wie der Wind sich hebt« Laufzeit: 122 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel des Mystery-Anime läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel des Mystery-Anime läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Das erste Blu-ray-Volume der zweiten Staffel ist seit Anfang Dezember 2026 erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries: The Late Consort’s Hidden Treasure",
+      "zitat": "Anlass ist der rund 119-minütige Kinofilm »The Apothecary Diaries: The Late Consort’s Hidden Treasure«, der am 11. Dezember 2026 in Japan startet und demnächst durch Sony Pictures und Crunchyroll auch in die deutschen Kinos kommt.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Godzilla Minus Zero",
+      "zitat": "Für die Regie, das Drehbuch und die visuellen Effekte des seit dem 5. November 2026 in den deutschen Kinos laufenden Films war erneut Takashi Yamazaki verantwortlich, dessen Vorgängerwerk »Godzilla Minus One« im Jahr 2024 mit einem Oscar für die besten visuellen Effekte ausgezeichnet wurde.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-05",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1082110",
+      "artikel": "»Godzilla Minus Zero« kämpft gegen Hollywood-Blockbuster um Golden Globe",
+      "quelle": "https://www.anime2you.de/news/1082110/godzilla-minus-zero-golden-globe-nominierung/",
       "veroeffentlicht": "2026-12-07",
       "gelesenAm": "2026-12-07"
     }

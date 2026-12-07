@@ -48,6 +48,7 @@ function katalogTagFaelle(): void {
   gleich('katalogTag: verfuegbarAb geht vor gesehenAm', katalogTag(f({ verfuegbarAb: '2026-11-20T10:00:00.000Z', gesehenAm: '2026-11-30' })), '2026-11-20')
   gleich('katalogTag: unlesbares verfuegbarAb fällt auf gesehenAm zurück', katalogTag(f({ verfuegbarAb: 'bald', gesehenAm: '2026-11-30' })), '2026-11-30')
   gleich('katalogTag: ohne verfuegbarAb gilt gesehenAm', katalogTag(f({ gesehenAm: '2026-12-01' })), '2026-12-01')
+  gleich('katalogTag: gesehenAm mit Text davor zählt nicht', katalogTag(f({ gesehenAm: 'am 2026-12-01' })), undefined)
   gleich('katalogTag: gesehenAm in anderer Schreibweise zählt nicht', katalogTag(f({ gesehenAm: '01.12.2026' })), undefined)
   gleich('katalogTag: gesehenAm mit Uhrzeit zählt nicht', katalogTag(f({ gesehenAm: '2026-12-01T10:00:00Z' })), undefined)
   gleich('katalogTag: unlesbar und ohne gesehenAm', katalogTag(f({ verfuegbarAb: 'bald' })), undefined)
@@ -132,15 +133,15 @@ function fuegeAnFaelle(eintrag: (t: Partial<SammelEintrag>) => SammelEintrag, ME
 
   const ohneBlock = fuegeErsteFolgenAn([eintrag({})], ['Episoden: Folge 1 bis 4 deutsch'], [undefined], MELDUNG, alle)
   gleich('fuegeErsteFolgenAn: Feldzeile ohne Titelblock tut nichts', ohneBlock, [eintrag({})])
-  const fliess = fuegeErsteFolgenAn([eintrag({})], ['Die ersten vier Folgen sind auf Deutsch da.', 'Die ersten vier Folgen sind auf Deutsch da.'], [undefined, { titel: 'Snowball Earth' }], MELDUNG, alle)
+  const fliess = fuegeErsteFolgenAn([eintrag({})], ['Snowball Earth', 'Die ersten vier Folgen sind auf Deutsch da.'], [{ titel: 'Snowball Earth' }, undefined], MELDUNG, alle)
   gleich('fuegeErsteFolgenAn: Fließtext ohne »Titel« tut nichts (auch nicht mit Kopf davor)', fliess, [eintrag({})])
   const zweiTitel = fuegeErsteFolgenAn([eintrag({})], ['Die ersten vier Folgen von »Snowball Earth« und »Zweiter« sind auf Deutsch da.'], [undefined], MELDUNG, alle)
   gleich('fuegeErsteFolgenAn: zwei verschiedene »Titel« in einer Zeile tun nichts', zweiTitel, [eintrag({})])
   const kein = fuegeErsteFolgenAn([eintrag({})], ['Die ersten vier Folgen von »Snowball Earth« folgen später auf Deutsch.', 'Die ersten vier Folgen von »Snowball Earth« sind auf Japanisch da.'], [undefined, undefined], MELDUNG, alle)
   gleich('fuegeErsteFolgenAn: verneinte und nicht deutsche Zeile tun nichts', kein, [eintrag({})])
 
-  const neu = fuegeErsteFolgenAn([fremd], ['Madness: Die ersten drei Folgen von »Neuer Titel« Staffel 3 gibt es ab sofort auf Deutsch bei Disney+.'], [undefined], MELDUNG, alle)
-  gleich('fuegeErsteFolgenAn: unbekannter Titel wird neuer Eintrag mit Anbieter als eigenem Wort („adn“ in „Madness“ nicht)', neu[1], { titel: 'Neuer Titel', deutsch: true, stream: ['disney+'], zusatz: 'Staffel 3', datum: '2026-09-24', datumGeschaetzt: true, erste: 3, woechentlich: false })
+  const neu = fuegeErsteFolgenAn([fremd], ['Madn: Die ersten drei Folgen von »Neuer Titel« Staffel 3 gibt es ab sofort auf Deutsch bei Disney+.'], [undefined], MELDUNG, alle)
+  gleich('fuegeErsteFolgenAn: unbekannter Titel wird neuer Eintrag mit Anbieter als eigenem Wort („adn“ in „Madn“ nicht)', neu[1], { titel: 'Neuer Titel', deutsch: true, stream: ['disney+'], zusatz: 'Staffel 3', datum: '2026-09-24', datumGeschaetzt: true, erste: 3, woechentlich: false })
   gleich('fuegeErsteFolgenAn: neuer Eintrag steht hinter dem vorhandenen', neu.map((e) => e.titel), ['Anderer Titel', 'Neuer Titel'])
   gleich('fuegeErsteFolgenAn: leere Eingaben', fuegeErsteFolgenAn([], [], [], MELDUNG, alle), [])
 }

@@ -1,15 +1,30 @@
 {
-  "scrapedAt": "2026-12-06T20:01:42.996Z",
+  "scrapedAt": "2026-12-07T04:16:52.729Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 28,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 48,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
+    "Sprachhinweis älter als 45 Tage": 8
   },
   "proposals": [
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "articleUrl": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "publishedAt": "2026-12-07",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-13",
+          "context": "damit ihr keine Sendung verpasst! Premieren und Highlights Vom 7. bis 13. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highl"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Start des Original-Anime »Maiden Blood« steht fest + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1081292/start-des-original-anime-maiden-blood/",
@@ -52,7 +67,52 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "Lord of Mysteries",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "Make It an Eternity",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": []
+        },
+        {
+          "titel": "Spy x Family",
+          "zusatz": "Staffel 4",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": []
+        }
+      ],
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -685,7 +745,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1522,7 +1582,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -1560,7 +1620,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",
@@ -2096,7 +2156,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-11-30"
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "Termin der fünften Blu-ray-Box von »Dragon Ball Z« + Vorbestellung",
@@ -2247,7 +2307,53 @@
           "zusatz": "Staffelfinale",
           "datum": "2026-12-04",
           "deutsch": true,
-          "woechentlich": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Banana Fish",
+          "datum": "2026-12-10",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
           "stream": [
             "Netflix"
           ]
@@ -2297,7 +2403,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-07"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",

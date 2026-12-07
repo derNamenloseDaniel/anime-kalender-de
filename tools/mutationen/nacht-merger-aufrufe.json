@@ -1,0 +1,1596 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": []
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:79 Parameter-Vorgabe → 0 gemergt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemergt = new Set()",
+        "ersetze": "gemergt = 0",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Parameter am Aufrufort entfernt speicher.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.has(schluessel)",
+        "ersetze": "speicher.has()",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "void 0",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Argumente getauscht speicher.set",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "speicher.set(hole(), schluessel)",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Parameter am Aufrufort entfernt speicher.set (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "speicher.set(hole())",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Parameter am Aufrufort entfernt speicher.set (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "speicher.set(schluessel)",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Argument → Nachbar speicher.set (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "speicher.set(hole(), hole())",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:82 Argument → Nachbar speicher.set (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.set(schluessel, hole())",
+        "ersetze": "speicher.set(schluessel, schluessel)",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:83 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "return speicher.get(schluessel)",
+        "ersetze": "{ if (false) return speicher.get(schluessel) }",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:83 Parameter am Aufrufort entfernt speicher.get (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "speicher.get(schluessel)",
+        "ersetze": "speicher.get()",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:85 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\n    return gh(args)\n  }",
+        "ersetze": "{ if (false) return (args) => {\n    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))\n    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\n    return gh(args)\n  } }",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args.join(' ') === ERSETZER_LISTE",
+        "ersetze": "args.join(' ') !== ERSETZER_LISTE",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt args.join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args.join(' ')",
+        "ersetze": "args.join()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))",
+        "ersetze": "JSON.stringify()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt JSON.parse(gemerkt('ersetzer', () => gh(args))).filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number))",
+        "ersetze": "JSON.parse(gemerkt('ersetzer', () => gh(args))).filter()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "JSON.parse(gemerkt('ersetzer', () => gh(args)))",
+        "ersetze": "JSON.parse()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Argumente getauscht gemerkt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt('ersetzer', () => gh(args))",
+        "ersetze": "gemerkt(() => gh(args), 'ersetzer')",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt('ersetzer', () => gh(args))",
+        "ersetze": "gemerkt(() => gh(args))",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt('ersetzer', () => gh(args))",
+        "ersetze": "gemerkt('ersetzer')",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gh(args)",
+        "ersetze": "gh()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:86 Parameter am Aufrufort entfernt gemergt.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemergt.has(p.number)",
+        "ersetze": "gemergt.has()",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 && → ||",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')",
+        "ersetze": "args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') || args.includes('--jq')",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 && → ||",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '')",
+        "ersetze": "args[0] === 'api' || FESTER_COMMIT.test(args[1] ?? '')",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args[0] === 'api'",
+        "ersetze": "args[0] !== 'api'",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt FESTER_COMMIT.test (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "FESTER_COMMIT.test(args[1] ?? '')",
+        "ersetze": "FESTER_COMMIT.test()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt args.includes (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "args.includes('--jq')",
+        "ersetze": "args.includes()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Argumente getauscht gemerkt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
+        "ersetze": "gemerkt(() => gh(args), JSON.stringify(args))",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
+        "ersetze": "gemerkt(() => gh(args))",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemerkt(JSON.stringify(args), () => gh(args))",
+        "ersetze": "gemerkt(JSON.stringify(args))",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "JSON.stringify(args)",
+        "ersetze": "JSON.stringify()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:87 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gh(args)",
+        "ersetze": "gh()",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:88 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "return gh(args)",
+        "ersetze": "{ if (false) return gh(args) }",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:88 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gh(args)",
+        "ersetze": "gh()",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:98 Argumente getauscht mitLaufSpeicher",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mitLaufSpeicher(gh, gemergt)",
+        "ersetze": "mitLaufSpeicher(gemergt, gh)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:98 Parameter am Aufrufort entfernt mitLaufSpeicher (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mitLaufSpeicher(gh, gemergt)",
+        "ersetze": "mitLaufSpeicher(gemergt)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:98 Parameter am Aufrufort entfernt mitLaufSpeicher (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mitLaufSpeicher(gh, gemergt)",
+        "ersetze": "mitLaufSpeicher(gh)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:98 Argument → Nachbar mitLaufSpeicher (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mitLaufSpeicher(gh, gemergt)",
+        "ersetze": "mitLaufSpeicher(gemergt, gemergt)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:98 Argument → Nachbar mitLaufSpeicher (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mitLaufSpeicher(gh, gemergt)",
+        "ersetze": "mitLaufSpeicher(gh, gh)",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:127 Objekt-Eigenschaft entfernt pfade",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)']))",
+        "ersetze": "...{}",
+        "zeile": 127
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:127 Parameter am Aufrufort entfernt zeilen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)']))",
+        "ersetze": "zeilen()",
+        "zeile": 127
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:127 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])",
+        "ersetze": "gh()",
+        "zeile": 127
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:129 Objekt-Eigenschaft entfernt kommentare",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z))",
+        "ersetze": "...{}",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z))",
+        "ersetze": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt zeilen (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}']))",
+        "ersetze": "zeilen()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])",
+        "ersetze": "gh()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:129 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "JSON.parse(z)",
+        "ersetze": "JSON.parse()",
+        "zeile": 129
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Argumente getauscht nachrechnenMain",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "ersetze": "nachrechnenMain(ghNachrechnen, [String(n)], (t) => meldungen.push(t))",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Parameter am Aufrufort entfernt nachrechnenMain (1. von 3)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "ersetze": "nachrechnenMain(ghNachrechnen, (t) => meldungen.push(t))",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Parameter am Aufrufort entfernt nachrechnenMain (2. von 3)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "ersetze": "nachrechnenMain([String(n)], (t) => meldungen.push(t))",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Parameter am Aufrufort entfernt nachrechnenMain (3. von 3)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "ersetze": "nachrechnenMain([String(n)], ghNachrechnen)",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Parameter am Aufrufort entfernt String (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "String(n)",
+        "ersetze": "String()",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:142 Parameter am Aufrufort entfernt meldungen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "meldungen.push(t)",
+        "ersetze": "meldungen.push()",
+        "zeile": 142
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:151 Objekt-Eigenschaft entfernt merge",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "merge: (pr) => {\n      mergeMit5xxPruefung(gh, pr)\n      gemergt.add(pr.nummer)\n    }",
+        "ersetze": "...{}",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "void 0",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Argumente getauscht mergeMit5xxPruefung",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "mergeMit5xxPruefung(pr, gh)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Parameter am Aufrufort entfernt mergeMit5xxPruefung (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "mergeMit5xxPruefung(pr)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Parameter am Aufrufort entfernt mergeMit5xxPruefung (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "mergeMit5xxPruefung(gh)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Argument → Nachbar mergeMit5xxPruefung (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "mergeMit5xxPruefung(pr, pr)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:152 Argument → Nachbar mergeMit5xxPruefung (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "mergeMit5xxPruefung(gh, pr)",
+        "ersetze": "mergeMit5xxPruefung(gh, gh)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:153 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemergt.add(pr.nummer)",
+        "ersetze": "void 0",
+        "zeile": 153
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-welt.mjs:153 Parameter am Aufrufort entfernt gemergt.add (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "gemergt.add(pr.nummer)",
+        "ersetze": "gemergt.add()",
+        "zeile": 153
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:227 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "vorKandidaten.push(pr)",
+        "ersetze": "void 0",
+        "zeile": 227
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:227 Parameter am Aufrufort entfernt vorKandidaten.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "vorKandidaten.push(pr)",
+        "ersetze": "vorKandidaten.push()",
+        "zeile": 227
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:229 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "return vorKandidaten",
+        "ersetze": "{ if (false) return vorKandidaten }",
+        "zeile": 229
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:234 Parameter am Aufrufort entfernt welt.details (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.details(pr)",
+        "ersetze": "welt.details()",
+        "zeile": 234
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:235 Parameter am Aufrufort entfernt kandidat (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "kandidat(voll)",
+        "ersetze": "kandidat()",
+        "zeile": 235
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:236 Objekt-Eigenschaft entfernt ...",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "...voll",
+        "ersetze": "...{}",
+        "zeile": 236
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:236 Objekt-Eigenschaft entfernt grund",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "grund: urteil.grund",
+        "ersetze": "...{}",
+        "zeile": 236
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:237 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)",
+        "ersetze": "void 0",
+        "zeile": 237
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:237 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)",
+        "ersetze": "welt.zeile()",
+        "zeile": 237
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:238 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "return null",
+        "ersetze": "{ if (false) return null }",
+        "zeile": 238
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:290 Argumente getauscht sammleVorKandidaten",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken)",
+        "ersetze": "sammleVorKandidaten(trocken, welt)",
+        "zeile": 290
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:290 Parameter am Aufrufort entfernt sammleVorKandidaten (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken)",
+        "ersetze": "sammleVorKandidaten(trocken)",
+        "zeile": 290
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:290 Parameter am Aufrufort entfernt sammleVorKandidaten (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken)",
+        "ersetze": "sammleVorKandidaten(welt)",
+        "zeile": 290
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:290 Argument → Nachbar sammleVorKandidaten (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken)",
+        "ersetze": "sammleVorKandidaten(trocken, trocken)",
+        "zeile": 290
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:290 Argument → Nachbar sammleVorKandidaten (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken)",
+        "ersetze": "sammleVorKandidaten(welt, welt)",
+        "zeile": 290
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:292 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 292
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:293 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 293
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:294 Argumente getauscht reihenfolge",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "ersetze": "reihenfolge(welt.bestandRot(), vorKandidaten)",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:294 Parameter am Aufrufort entfernt reihenfolge (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "ersetze": "reihenfolge(welt.bestandRot())",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:294 Parameter am Aufrufort entfernt reihenfolge (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "ersetze": "reihenfolge(vorKandidaten)",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:294 Argument → Nachbar reihenfolge (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "ersetze": "reihenfolge(welt.bestandRot(), welt.bestandRot())",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:294 Argument → Nachbar reihenfolge (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "ersetze": "reihenfolge(vorKandidaten, vorKandidaten)",
+        "zeile": 294
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:295 >= → >",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "z.gemergt.length >= z.hoechstens",
+        "ersetze": "z.gemergt.length > z.hoechstens",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:295 >= → <",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "z.gemergt.length >= z.hoechstens",
+        "ersetze": "z.gemergt.length < z.hoechstens",
+        "zeile": 295
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:297 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
+        "ersetze": "void 0",
+        "zeile": 297
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:297 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
+        "ersetze": "welt.zeile()",
+        "zeile": 297
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:298 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ungeprueft += 1",
+        "ersetze": "{ if (false) ungeprueft += 1 }",
+        "zeile": 298
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:298 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 298
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:301 Argumente getauscht pruefeKandidat",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pruefeKandidat(welt, vor)",
+        "ersetze": "pruefeKandidat(vor, welt)",
+        "zeile": 301
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:301 Parameter am Aufrufort entfernt pruefeKandidat (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pruefeKandidat(welt, vor)",
+        "ersetze": "pruefeKandidat(vor)",
+        "zeile": 301
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:301 Parameter am Aufrufort entfernt pruefeKandidat (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pruefeKandidat(welt, vor)",
+        "ersetze": "pruefeKandidat(welt)",
+        "zeile": 301
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:301 Argument → Nachbar pruefeKandidat (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pruefeKandidat(welt, vor)",
+        "ersetze": "pruefeKandidat(vor, vor)",
+        "zeile": 301
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:301 Argument → Nachbar pruefeKandidat (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pruefeKandidat(welt, vor)",
+        "ersetze": "pruefeKandidat(welt, welt)",
+        "zeile": 301
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:302 === → !==",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "pr === null",
+        "ersetze": "pr !== null",
+        "zeile": 302
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:303 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "kandidaten += 1",
+        "ersetze": "{ if (false) kandidaten += 1 }",
+        "zeile": 303
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:303 Zahl 1 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "1",
+        "ersetze": "0",
+        "zeile": 303
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
+        "ersetze": "void 0",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
+        "ersetze": "welt.zeile()",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "trocken ? 'wären gemergt' : 'gemergt'",
+        "ersetze": "trocken ? 'gemergt' : 'wären gemergt'",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 ?: Zweige vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''",
+        "ersetze": "ungeprueft > 0 ? '' : `, ${ungeprueft} nach dem Riegel nicht geprüft`",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 > → >=",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ungeprueft > 0",
+        "ersetze": "ungeprueft >= 0",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 > → <=",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ungeprueft > 0",
+        "ersetze": "ungeprueft <= 0",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:309 Zahl 0 → 1",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "0",
+        "ersetze": "1",
+        "zeile": 309
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-aufrufe.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  }
+]

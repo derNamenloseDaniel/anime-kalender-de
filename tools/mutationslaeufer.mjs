@@ -323,10 +323,10 @@ export function prozessLebt(pid) {
   }
 }
 
-// Vor jedem Mutanten: Marke `<datei>.mutlauf-marke` {pid, mutant: Hash des Mutantentexts}, dann Datei atomar schreiben.
+// Vor jedem Mutanten: Marke `<datei>.mutlauf-marke` {pid, mutant: Hash}, dann Datei direkt schreiben: gleicher Inode, Schreibschutz und Modus gelten (Umbenennen ginge daran vorbei); halber Mutant nach SIGKILL ist „fremd“, Start verweigert.
 export function schreibeMutant(pfad, text) {
   schreibeAtomar(`${pfad}.mutlauf-marke`, JSON.stringify({ pid: process.pid, mutant: sha(Buffer.from(text)) }))
-  schreibeAtomar(pfad, text)
+  writeFileSync(pfad, text)
 }
 
 // Sicherung atomar anlegen (Marke mit PID zuerst, dann `.mutlauf-orig`): nie eine halbe Sicherung.

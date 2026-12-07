@@ -2,7 +2,7 @@
 // Wegwerf-Dateien unter os.tmpdir(); der Läufer ist als eigener Prozess aufgerufen (Exit-Code, Zurücksetzen).
 import assert from "node:assert/strict"
 import { spawn, spawnSync } from "node:child_process"
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { dirname, join } from "node:path"
@@ -433,12 +433,12 @@ if (process.platform !== "win32") {
   assert.equal(normal.exit, 0, normal.aus)
   assert.doesNotMatch(normal.aus, /Rest eines abgebrochenen Laufs/)
   unversehrt()
-  // Die Sicherung entsteht atomar: ein Rest `.mutlauf-tmp` (Abbruch beim Anlegen) wird nie als Original zurückgespielt.
-  writeFileSync(join(ordner, "a.mjs.mutlauf-tmp"), "halb")
+  // Die Sicherung entsteht atomar: ein Rest ihres tmp `.mutlauf-orig.mutlauf-tmp` (Abbruch beim Anlegen) wird nie als Original zurückgespielt.
+  writeFileSync(join(ordner, "a.mjs.mutlauf-orig.mutlauf-tmp"), "halb")
   const tmp = lauf([mut[1]])
   assert.equal(tmp.exit, 0, tmp.aus)
   assert.doesNotMatch(tmp.aus, /bereinigt/)
-  assert.ok(!existsSync(join(ordner, "a.mjs.mutlauf-tmp")), "alter Rest wurde überschrieben und umbenannt")
+  assert.ok(!existsSync(join(ordner, "a.mjs.mutlauf-orig.mutlauf-tmp")), "alter Rest wurde überschrieben und umbenannt")
   unversehrt()
   // Zwei Schreiber auf derselben Datei: der zweite Läufer verweigert (Exit 2), der erste behält Mutant und Sicherung und räumt selbst auf.
   rmSync(pidDatei, { force: true })
@@ -544,6 +544,22 @@ chmodSync(join(ordner, "b.mjs"), 0o666)
 if (process.getuid?.() !== 0) {
   assert.equal(ausnahme.exit, 2, ausnahme.aus)
   assert.match(ausnahme.aus, /EPERM|EACCES/)
+}
+unversehrt()
+
+// 11b. Der Mutant wird in die Datei selbst geschrieben, nicht per tmp+Umbenennen (CI 07.12.2026: das Umbenennen ging am Schreibschutz
+// aus Fall 11 vorbei, Exit 1 statt 2). Unter root belegbar: Inode und Dateimodus (hier ausführbar) bleiben über den Lauf erhalten.
+{
+  const a = join(ordner, "a.mjs")
+  const modusVorher = statSync(a).mode & 0o777
+  chmodSync(a, 0o755)
+  const inodeVorher = statSync(a).ino
+  const r = lauf([mut[1]])
+  const nachher = statSync(a)
+  chmodSync(a, modusVorher)
+  assert.equal(r.exit, 0, r.aus)
+  assert.equal(nachher.ino, inodeVorher, "Mutant hat die Datei ersetzt statt hineingeschrieben (neuer Inode)")
+  if (process.platform !== "win32") assert.equal(nachher.mode & 0o777, 0o755, "Dateimodus ging beim Mutanten verloren")
 }
 unversehrt()
 

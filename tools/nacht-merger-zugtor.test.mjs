@@ -4,7 +4,7 @@
  * Erwartete Werte stehen fest im Test; Attrappen statt gh, kein Netz, kein echter Bestand.
  */
 import { lauf, zugNachzug } from './nacht-merger.mjs'
-import { hinterZugFeld } from './nacht-merger-welt.mjs'
+import { echteWelt, hinterZugFeld } from './nacht-merger-welt.mjs'
 import { HINTER_ZUG, kandidat, ketteErfolgGrund, nurHinterZug } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain } from './pr-nachrechnen.mjs'
 import { EXIT_HINTER_ZUG, EXIT_ZUG_SPERRE, hinterZugVon } from './pr-nachrechnen-zug.mjs'
@@ -98,7 +98,7 @@ function handweg(pr, hinter) {
   const r = handweg(ZUG_PR, new Error('HTTP 502: compare'))
   pruefe('Handweg: compare scheitert -> Exit 2 (FEHLER), nie still 0', r.code === 2 && /pr-nachrechnen: FEHLER HTTP 502/.test(r.text), r)
   const u = handweg(ZUG_PR, 'null\n')
-  pruefe('Handweg: compare ohne Zahl -> Exit 2', u.code === 2 && /behind_by „null“ unlesbar/.test(u.text), u)
+  pruefe('Handweg: compare ohne Zahl -> Exit 2', u.code === 2 && u.text.includes(`compare zug...${KOPF.slice(0, 9)}: behind_by „null“ unlesbar`), u)
 }
 {
   const r = handweg({ ...ZUG_PR, baseRefName: 'main', labels: [{ name: 'ausnahme' }] }, new Error('darf nicht gefragt werden'))
@@ -150,6 +150,10 @@ for (const unlesbar of [null, undefined, -1, 1.5]) {
 {
   const k = kandidat(pr(1, { checks: [kette('SKIPPED')] }))
   pruefe('kandidat: Prüfkette übersprungen -> nein (vorher Kandidat)', k.kandidat === false && k.hinterZug === false && /übersprungen/.test(k.grund), k)
+}
+{
+  const k = kandidat(pr(1, { checks: [kette('SKIPPED')], hinterZug: null }))
+  pruefe('kandidat: zwei Tor-Gründe mit „; “ getrennt', k.grund === 'Check „PR-Prüfkette“ übersprungen (SKIPPED), nicht grün; zug-Stand am Kopf unlesbar (compare zug...Kopf), nicht frei', k)
 }
 {
   const k = kandidat(pr(1, { hinterZug: 2, kommentare: [] }))
@@ -256,6 +260,22 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   const vorher = gefragt.length
   const leer = [hinterZugFeld(gh, 'o/r', pr(1, { basis: 'main' })), hinterZugFeld(gh, 'o/r', pr(1, { zugAktiv: false }))]
   pruefe('hinterZugFeld: main oder Schalter aus -> kein Feld, kein Abruf', leer.every((f) => !('hinterZug' in f)) && gefragt.length === vorher)
+}
+{
+  // Verdrahtung in der echten Welt: details liest Stufe und zug-Stand (Repo-Pfad, Kopf) für einen zug-PR
+  const aufrufe = []
+  const gh = (args) => {
+    const j = args.join(' ')
+    aufrufe.push(j)
+    if (j.includes('/files')) return 'tools/a.mjs\n'
+    if (j.includes('/comments')) return ''
+    if (j.includes('statusCheckRollup')) return JSON.stringify([kette('SUCCESS')])
+    if (j === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by`) return '3\n'
+    throw new Error(`unbekannt: ${j}`)
+  }
+  const w = echteWelt({ gh, stufeAus: (args) => (args.at(-1) === '31' ? '{"stufe":0}' : '{"stufe":1}'), repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
+  const d = w.details(pr(31, { checks: undefined, kommentare: undefined, hinterZug: undefined }))
+  pruefe('echteWelt details: zug-Stand aus compare und Stufe aus pr-stufe', d.hinterZug === 3 && d.stufe === 0 && aufrufe.includes(`api repos/o/r/compare/zug...${KOPF} --jq .behind_by`), { d: { h: d.hinterZug, s: d.stufe }, aufrufe })
 }
 
 console.log(fehler === 0 ? `nacht-merger-zugtor.test: ${anzahl} Fälle grün` : `nacht-merger-zugtor.test: ${fehler} von ${anzahl} rot`)

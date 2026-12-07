@@ -60,6 +60,14 @@ function zeige(favoriten: number[]): string {
   assert.ok(html.includes('Folge 2 · am 03.12.') && html.includes('TOGGO plus'), 'Fernsehen mit Sender')
   assert.ok(!html.includes('Heute Abend'), 'heute 19:00 ist um 18:00 noch nicht erschienen')
   assert.equal((html.match(/als gesehen eintragen/g) ?? []).length, 5, 'je Eintrag ein Knopf „Gesehen“')
+  /* Goldener Rand nur für „Zwei Termine“ (Folge 8 heute 17:30, jetzt 18:00); „Ein Neuer“ (05.12. ohne Uhrzeit) liegt über 24 h zurück. */
+  const karten = html.split('<li').slice(1)
+  const karte = (name: string) => karten.find((k) => k.includes(name)) ?? ''
+  assert.ok(karte('Zwei Termine').startsWith(' data-frisch="1"'), `frisch: Kennzeichen am Eintrag: ${karte('Zwei Termine').slice(0, 200)}`)
+  assert.ok(karte('Zwei Termine').includes('border-ak-favorit-rand ring-1 ring-ak-favorit-rand'), 'frisch: goldener Rand und Ring')
+  assert.ok(karte('Zwei Termine').includes('<span class="sr-only">Neu in den letzten 24 Stunden:</span>'), 'frisch: Vorlesetext')
+  assert.equal(karten.filter((k) => k.includes('data-frisch')).length, 1, 'nur eine Karte ist frisch')
+  assert.ok(!karte('Ein Neuer').includes('favorit-rand') && !karte('Ein Neuer').includes('sr-only'), 'nicht frisch: kein Goldrand, kein Vorlesetext')
 }
 {
   speicher.set('gesehenBis', JSON.stringify({ 900101: 1, 900102: 8, 900103: 1, 900104: 2 }))

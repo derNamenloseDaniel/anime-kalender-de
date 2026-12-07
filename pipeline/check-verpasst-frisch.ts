@@ -158,6 +158,24 @@ function welt(hidden = false) {
   assert.equal(ticks, 1, 'verborgen: kein Zeichnen')
 }
 {
+  /* Zweimal „sichtbar“ hintereinander (ohne Verbergen dazwischen): weiter genau ein Timer. */
+  const w = welt()
+  zeitpunktTakt(60_000, () => undefined, w.doc, w.uhr)
+  w.sicht(false)
+  w.sicht(false)
+  assert.equal(w.timer.size, 1, 'kein zweiter Timer neben dem alten')
+}
+{
+  /* Feuert der Timer genau am Ziel (Uhr sprang vor), gilt das Ziel als erreicht: zeichnen, nicht nachplanen. */
+  const w = welt()
+  let ticks = 0
+  zeitpunktTakt(60_000, () => ticks++, w.doc, w.uhr)
+  w.setzeJetzt(-1000) // feuere() rückt um 61 000 ms vor: danach ist jetzt == Ziel
+  w.feuere()
+  assert.equal(ticks, 1, 'genau am Ziel: gezeichnet')
+  assert.equal(w.timer.size, 0, 'genau am Ziel: nicht nachgeplant')
+}
+{
   /* Gekappte Wartezeit (Ziel in über 24 Tagen): der Timer feuert vor dem Ziel und plant nach, ohne zu zeichnen. */
   const w = welt()
   let ticks = 0

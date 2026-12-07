@@ -36,8 +36,9 @@ const events = [
   t(900104, '2026-12-03', 'tv', { episode: 2, sender: 'TOGGO plus' }),
   t(900105, '2026-12-07', 'crunchyroll', { episode: 1, time: '19:00' }),
   t(900106, '2026-12-01', 'disneyplus', { releaseType: 'movie' }),
+  t(900107, '2025-11-28', 'crunchyroll', { episode: 2 }),
 ]
-const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm')]
+const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr')]
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 function zeige(favoriten: number[]): string {
@@ -73,5 +74,12 @@ function zeige(favoriten: number[]): string {
   speicher.set('gesehenBis', JSON.stringify({ 900101: 1, 900102: 8, 900103: 1, 900104: 2 }))
   assert.ok(zeige([900101, 900102, 900103, 900104]).includes('Du hast nichts verpasst.'), 'alles gesehen: leerer Zustand')
   assert.ok(zeige([]).includes('Markiere Titel mit dem Stern'), 'ohne Favoriten: Hinweis auf den Stern')
+}
+{
+  /* Jahreszahl: im laufenden Jahr weggelassen, sonst angezeigt (`jahr` aus dem heutigen Tag). */
+  speicher.delete('gesehenBis')
+  const html = zeige([900101, 900107])
+  assert.ok(html.includes('Folge 1 · am 05.12.</span>'), `laufendes Jahr ohne Jahreszahl: ${html}`)
+  assert.ok(html.includes('Folge 2 · am 28.11.2025</span>'), 'Vorjahr mit Jahreszahl')
 }
 console.log('check-verpasst-ansicht: ok')

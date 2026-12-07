@@ -7,12 +7,18 @@ import assert from 'node:assert/strict'
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
 import type { ReleaseEvent, Title } from '../shared/types.ts'
 ignoriereCss()
 
 const speicher = new Map<string, string>()
-;(globalThis as Record<string, unknown>).localStorage = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, v: string) => void speicher.set(k, v), removeItem: (k: string) => void speicher.delete(k) }
+Object.assign(globalThis, {
+  localStorage: {
+    getItem: (k: string) => speicher.get(k) ?? null,
+    setItem: (k: string, v: string) => void speicher.set(k, v),
+    removeItem: (k: string) => void speicher.delete(k),
+  },
+})
 await import('../web/src/lib/i18n-spaet.ts')
 const { VerpasstView } = await import('../web/src/components/verpasst/VerpasstView.tsx')
 
@@ -28,7 +34,9 @@ const titles = [{ id: 900301, titleDe: 'Gleich Neu' }, { id: 900302, titleDe: 'S
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 const uhr = attrappeUhr()
-const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+let gesetzt = 0
+const setTimeoutGezaehlt = (f: () => void, ms: number) => (gesetzt++, uhr.setTimeout(f, ms))
+const dom = installiereMiniDom({ ...uhr, setTimeout: setTimeoutGezaehlt, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
 const dok = (globalThis as unknown as { document: MiniKnoten & { hidden?: boolean } }).document
 const sicht = async (verborgen: boolean) => {
   dok.hidden = verborgen
@@ -44,6 +52,14 @@ await act(async () => wurzel.render(h(VerpasstView, { data: data as never, favor
 assert.ok(text().includes('Schon Alt') && !text().includes('Gleich Neu'), `18:00: nur der alte Titel: ${text()}`)
 assert.equal(frische(), 0, '18:00: nichts frisch')
 assert.equal(uhr.offen(), 1, 'ein Timer auf 18:30, kein Takt')
+
+/* Neu zeichnen ohne neues Ziel („Gesehen“ beim alten Titel): kein neuer Timer. */
+const vorher = gesetzt
+const gesehenKnopf = dom.wurzel.finde((k: MiniKnoten) => (k.getAttribute('aria-label') ?? '').includes('Schon Alt'))[0]!
+await act(async () => klicke(dom.wurzel, gesehenKnopf))
+assert.ok(!text().includes('Folge 3'), 'neu gezeichnet: der alte Titel ist als gesehen eingetragen')
+assert.equal(gesetzt, vorher, 'gleiches Ziel: kein neuer Timer')
+assert.equal(uhr.offen(), 1, 'gleiches Ziel: der Timer auf 18:30 läuft weiter')
 
 /* Kurz vor dem Zeitpunkt passiert nichts, danach steht der neue Titel da, mit goldenem Rand. */
 stelleUhr('2026-12-07T17:29:00Z')

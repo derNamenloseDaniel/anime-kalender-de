@@ -1,13 +1,6 @@
 {
-  "stand": "2026-12-06",
+  "stand": "2026-12-07",
   "eintraege": [
-    {
-      "titel": "Battle Through The Heavens: Battle Of The Two Emperors",
-      "id": 219986,
-      "anbieter": "unbekannt",
-      "start": "2026-11-22",
-      "seit": "2026-11-18"
-    },
     {
       "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
       "id": 212539,
@@ -175,9 +168,51 @@
       "anbieter": "unbekannt",
       "start": "2027-01-05",
       "seit": "2026-12-06"
+    },
+    {
+      "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
+      "id": 169579,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-07"
+    },
+    {
+      "titel": "Wanpaku! Touken Ranbu",
+      "id": 173334,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-07"
+    },
+    {
+      "titel": "Medaka Kuroiwa Is Impervious to My Charms 2",
+      "id": 188892,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-07"
+    },
+    {
+      "titel": "Bride of the Barrier Master",
+      "id": 197619,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-07"
+    },
+    {
+      "titel": "Isekai Tensei Soudouki",
+      "id": 209221,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-07"
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Battle Through The Heavens: Battle Of The Two Emperors",
+      "id": 219986,
+      "anbieter": "unbekannt",
+      "start": "2026-11-22",
+      "seit": "2026-11-18"
+    },
     {
       "titel": "Bitte zieh dich an, Takamine!",
       "id": 179965,

@@ -5,7 +5,7 @@
  *   schuldsuche      rote Fahrt: main allein rot? Ratsche? sonst Job + Dateien, sonst Halbierung
  *   revertPlan       Befehle, um Unter-PRs aus dem Zug zu nehmen (neuester zuerst)
  * Trockenlauf gegen echte Daten: node tools/zug-trocken.mjs trocken [--basis main|zug] [--max N]  (liest gh/git, schreibt nichts)
- * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
+ * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
  */
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
 

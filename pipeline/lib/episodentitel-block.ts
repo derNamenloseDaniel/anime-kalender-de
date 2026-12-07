@@ -3,7 +3,7 @@
  *
  * Netflix teilt „Avatar – Der Herr der Elemente" in drei Bücher zu 20/20/21 Folgen, unser Cartoon ist eine Serie mit 61
  * (Daniel, 11.10.2026). Bei 48 von 110 Netflix-Adressen weicht die Einteilung des Anbieters von unserer ab. Der Folgentitel
- * hängt an keiner Einteilung; Spezifikation: `daniel-zum-abarbeiten/berichte/zuordnung-ueber-episodentitel.md`.
+ * hängt an keiner Einteilung; Spezifikation: `daniel-zum-abarbeiten/berichte/2026-10/zuordnung-ueber-episodentitel.md`.
  *
  * **Entschieden wird je Block, nicht je Folge.** Meldet der Anbieter einen Block (Buch 2), so gilt die Zuordnung, wenn
  * mindestens 80 % seiner Titel in **demselben** Block unserer Liste landen; daraus folgt der Versatz (Buch 2 → 20). Ein

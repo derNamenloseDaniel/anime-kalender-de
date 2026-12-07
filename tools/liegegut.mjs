@@ -2,7 +2,7 @@
  * Liegegut-Wächter: findet offene PRs, die liegen geblieben sind (Freigabe ohne Merge, Konflikt, rote Checks, Ändern-Urteil ohne Commit (eine Dirigenten-Abnahme „## Nachtrag (Abnahme Dirigent“ mit Kopf hebt es auf),
  * widersprüchliche Urteile, gleiche offene Entscheidung, überholt). Hinweisgeber, kein Tor: Exit 0 auch mit Funden, Exit 2 nur bei
  * Abruffehler (nie stilles „nichts gefunden“). Aufruf: node tools/liegegut.mjs
- * Signale und Anlass: daniel-zum-abarbeiten/berichte/liegegut-2026-10-21.md (PR 1676 lag freigegeben und grün 20.10. bis 21.10.).
+ * Signale und Anlass: daniel-zum-abarbeiten/berichte/2026-10/liegegut-2026-10-21.md (PR 1676 lag freigegeben und grün 20.10. bis 21.10.).
  */
 import { mitLimit } from './kind-mit-limit.mjs'
 import fs from 'node:fs'

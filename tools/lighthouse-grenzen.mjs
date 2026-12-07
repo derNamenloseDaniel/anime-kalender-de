@@ -37,7 +37,7 @@ const BASIS_18_11 = {
 }
 
 /**
- * Profil `pr` seit 19.11.2026: Bytes = Minimum der Läufe (Bericht daniel-zum-abarbeiten/berichte/lighthouse-bytes-streuung-2026-11-19.md),
+ * Profil `pr` seit 19.11.2026: Bytes = Minimum der Läufe (Bericht daniel-zum-abarbeiten/berichte/2026-11/lighthouse-bytes-streuung-2026-11-19.md),
  * Grenze = Minimum über 7 Jobs × ca. 1,1: Kalender 693 907 → 800 000, Datenbank 2 948 776 → 3 350 000, Titel 3 459 355 → 3 800 000.
  * `live` behält die alten Bytes-Grenzen (dort nicht nachgemessen).
  */

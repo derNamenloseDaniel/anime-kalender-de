@@ -1,5 +1,5 @@
 /**
- * Zuordnung über Episodentitel: Zusicherungen an echten Fällen (Spezifikation: `daniel-zum-abarbeiten/berichte/zuordnung-ueber-episodentitel.md`).
+ * Zuordnung über Episodentitel: Zusicherungen an echten Fällen (Spezifikation: `daniel-zum-abarbeiten/berichte/2026-10/zuordnung-ueber-episodentitel.md`).
  *
  * Fälle: Avatar (Cartoon -246, Netflix Buch 1–3 = 20/20/21 gegen 61 Folgen bei uns), Niko (Cartoon -72898, Prime 13 + 10) und zwei
  * Anime mit Netflix-Teilen (Great Pretender 14 + 9 je Teil ab 1, Carole & Tuesday 12 + 12 durchgezählt). Die Titel stammen aus

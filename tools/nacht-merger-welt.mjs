@@ -12,7 +12,8 @@ import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
-import { leseZugAktiv } from './zug-aktiv.mjs'
+import { hinterZugVon } from './pr-nachrechnen-zug.mjs'
+import { ZUG, leseZugAktiv } from './zug-aktiv.mjs'
 
 const BAU = 'bestand-bauen.yml'
 /** Frist für `pr-stufe` (lädt den Diff über gh): Messung steht beim Eintrag in der PR-Beschreibung. */
@@ -137,6 +138,19 @@ export function nachzugWelt(repo, token, anlegen = arbeitsRepoAnlegen) {
   }
 }
 
+/**
+ * Tor am PR nach zug (07.12.2026): `hinterZug` = Commits, die zug dem Kopf voraus hat (ein REST-Abruf je geprüftem Kandidaten), nur für Basis zug bei
+ * gelegtem Schalter; ein Abruffehler heißt `hinterZug: null` (unlesbar, `kandidat` weist ab).
+ */
+export function hinterZugFeld(gh, repo, pr) {
+  if (pr.zugAktiv !== true || pr.basis !== ZUG) return {}
+  try {
+    return { hinterZug: hinterZugVon(gh, repo, pr.kopf) }
+  } catch {
+    return { hinterZug: null }
+  }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -178,7 +192,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       checks: JSON.parse(gh(['pr', 'view', String(pr.nummer), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
       kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
     }),
-    details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript) }),
+    details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
     warte: schlafe,
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)

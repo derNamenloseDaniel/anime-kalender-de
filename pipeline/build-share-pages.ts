@@ -42,6 +42,7 @@ import { seitenQuelle, type SynopsenFuerSeiten } from './lib/handlung-eigen.ts'
 import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/ausgabe-kennung.ts'
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
+import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
 
 const DIST = resolve(ROOT, 'dist')
 /** Kennung des Standard-Vorschaubilds zum gebauten Bestand — dieselbe Rechnung wie `build-og.ts`, damit Bild und `?v=` zusammenpassen. */
@@ -119,6 +120,8 @@ function main(): void {
    */
   const volleTitel = new Map(ladeAlleTitel().map((t) => [t.id, t]))
   schreibeUebersicht(releases, titleById, belegteTermine(releases, volleTitel), today, before, after, ROOT_TAG, adresseVon)
+  /* Reiter mit eigener Vorschau (`/verpasst/`): Markenbild statt Tagesbild, Text ohne Nutzerdaten. */
+  log(`Reiter-Seiten: ${schreibeAnsichtSeiten(DIST, before, after, SITE, standardKennung).join(', ')}`)
   /* Zuerst die Titelseiten samt Verzeichnis: Die Startseite verlinkt dessen Buchstaben. */
   const buchstaben = schreibeAlleTitelSeiten(akVon, kennungsZeilen, { before, after, rootTag: ROOT_TAG, today, synopses, jeTitel, standardKennung, masse: ladeVorschauMasse() })
   const startVorlage = startseiteFuerTag(template, SITE, releases, volleTitel, today, DIST)

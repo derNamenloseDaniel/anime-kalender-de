@@ -110,6 +110,10 @@ assert.equal(ok.stdout, '', 'Ziel innerhalb: keine Ausgabe')
 const CLOUD = 'In der Cloud kein Worktree: Zweig direkt im Klon (git switch -c <zweig> origin/zug).'
 assert.equal(ORT.zielText({ CLAUDE_CODE_REMOTE: 'true' }), CLOUD, 'zielText Cloud')
 assert.match(ORT.zielText({}), /^Worktrees liegen nur unter C:\/code\/_worktrees/, 'zielText lokal')
+assert.equal(ORT.zielText({}), ORT.ZIEL_TEXT, 'zielText lokal ist der exportierte Ortstext')
+assert.equal(ORT.WURZEL, 'c:/code/_worktrees', 'Wurzel exportiert (klein, Schrägstriche)')
+assert.equal(ORT.istWegwerfName('_q.mjs'), true, 'istWegwerfName exportiert: Wegwerfname')
+assert.equal(ORT.istWegwerfName('robots.txt'), false, 'istWegwerfName exportiert: legitimer Name')
 assert.match(ORT.zielText({ CLAUDE_CODE_REMOTE: 'false' }), /^Worktrees liegen nur unter/, 'zielText bei false lokal')
 const KLON = '/home/user/anime-kalender-de'
 process.env.CLAUDE_CODE_REMOTE = 'true'

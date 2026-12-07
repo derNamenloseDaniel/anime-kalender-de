@@ -62,4 +62,4 @@ function schreibGrund(eingabe, existiert = fs.existsSync) {
   return `Wegwerfdatei „${path.posix.basename(datei)}“ direkt in der Repo-Wurzel ${ordner} (Daniel, 25.10.2026: unter C:/code bleibt es sauber). Logs, Probeskripte und PR-Texte gehören ins Scratchpad der Sitzung, nie in einen Repo- oder Projektordner.`
 }
 
-module.exports = { WURZEL, ZIEL_TEXT, CLOUD_TEXT, zielText, zielArgument, imWorktreeOrdner, worktreeZielGrund, istWegwerfName, schreibGrund }
+module.exports = { WURZEL, ZIEL_TEXT, zielText, zielArgument, imWorktreeOrdner, worktreeZielGrund, istWegwerfName, schreibGrund }

@@ -5,7 +5,7 @@
  *
  *   node tools/nacht-merger.mjs [--trocken] [--hoechstens N]      (GH_TOKEN und GITHUB_REPOSITORY aus der Umgebung)
  *
- * Riegel: höchstens N Merges je Lauf (Vorgabe 3); jeder Merge und jede Abweisung steht mit Grund im Protokoll. `pr-nachrechnen`
+ * Riegel: höchstens N Merges je Lauf (Vorgabe 3), danach werden die übrigen PR nicht mehr einzeln geprüft (R3, Ratenlimit); jeder Merge und jede Abweisung steht mit Grund im Protokoll. `pr-nachrechnen`
  * liest nur: ein bewegter main hält einen Kandidaten nicht auf (seit 21.11.2026), nur ein Konflikt; nach einem Merge kommen die übrigen
  * Kandidaten im selben Lauf dran; das Zusammenspiel zeigt der Lauf auf main (`deploy.yml`). Kein `--admin`. Im Trockenlauf wird nichts gemergt.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
@@ -207,10 +207,14 @@ export function stillstandWarnung(gemergt, unentschieden) {
   return `::warning::Nacht-Merger: 0 Merges, ${unentschieden.length} PR technisch nicht entschieden (${unentschieden.join(', ')})`
 }
 
-/** Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, Kandidaten sammeln; jede Abweisung steht mit Grund im Protokoll. */
-function sammleKandidaten(welt, trocken) {
+/**
+ * Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
+ * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
+ * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3).
+ */
+function sammleVorKandidaten(welt, trocken) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
-  const kandidaten = []
+  const vorKandidaten = []
   let uebernahmen = 0
   for (const pr of welt.offene()) {
     const vorab = vorabGrund(pr)
@@ -220,16 +224,22 @@ function sammleKandidaten(welt, trocken) {
       if (!u.fall) abgewiesen(pr, vorab)
       continue
     }
-    const voll = welt.details(pr)
-    const urteil = kandidat(voll)
-    if (urteil.kandidat) kandidaten.push({ ...voll, grund: urteil.grund })
-    else abgewiesen(pr, urteil.grund)
+    vorKandidaten.push(pr)
   }
-  return kandidaten
+  return vorKandidaten
+}
+
+/** Einzelprüfung eines Vor-Kandidaten (4 bis 5 Abrufe): Kandidat mit Grund oder Abweisung mit Grund ins Protokoll; null bei Abweisung. */
+function pruefeKandidat(welt, pr) {
+  const voll = welt.details(pr)
+  const urteil = kandidat(voll)
+  if (urteil.kandidat) return { ...voll, grund: urteil.grund }
+  welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
+  return null
 }
 
 /**
- * Ein Kandidat in der zweiten Runde: Zeitbudget, Riegel, Kopf, die Tore (`toreVorMerge`), dann Merge. `z` ist der Laufzustand
+ * Ein Kandidat in der zweiten Runde (der Riegel „höchstens N Merges“ steht davor in `lauf`): Zeitbudget, Kopf, die Tore (`toreVorMerge`), dann Merge. `z` ist der Laufzustand
  * { start, budgetMs, hoechstens, trocken, gemergt, unentschieden, nachzuege, bauWarteRest }. Rückgabe true, wenn der Merge scheiterte (der Lauf endet dann), sonst false oder nichts.
  */
 function mergeKandidat(welt, pr, z) {
@@ -237,10 +247,6 @@ function mergeKandidat(welt, pr, z) {
   if (welt.jetzt() - z.start > z.budgetMs) {
     z.unentschieden.push(`#${pr.nummer}`)
     abgewiesen(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, kommt im nächsten Lauf dran`)
-    return false
-  }
-  if (z.gemergt.length >= z.hoechstens) {
-    abgewiesen(`Riegel: höchstens ${z.hoechstens} Merges je Lauf, kommt im nächsten Lauf dran`)
     return false
   }
   const kopf = welt.kopfVon(pr.nummer)
@@ -281,15 +287,26 @@ function mergeKandidat(welt, pr, z) {
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS }
-  const kandidaten = sammleKandidaten(welt, trocken)
+  const vorKandidaten = sammleVorKandidaten(welt, trocken)
   let fehler = 0
-  for (const pr of reihenfolge(kandidaten, welt.bestandRot())) {
+  let kandidaten = 0
+  let ungeprueft = 0
+  for (const vor of reihenfolge(vorKandidaten, welt.bestandRot())) {
+    if (z.gemergt.length >= z.hoechstens) {
+      // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
+      welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)
+      ungeprueft += 1
+      continue
+    }
+    const pr = pruefeKandidat(welt, vor)
+    if (pr === null) continue
+    kandidaten += 1
     if (mergeKandidat(welt, pr, z) === true) {
       fehler += 1
       break
     }
   }
-  welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten.length} Kandidaten`)
+  welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)
   const warnung = stillstandWarnung(z.gemergt.length, z.unentschieden)
   if (warnung !== null) welt.zeile(warnung)
   return { gemergt: z.gemergt, fehler, stillstand: warnung !== null }

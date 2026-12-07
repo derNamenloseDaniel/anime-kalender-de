@@ -92,3 +92,7 @@
 {"datei":"pipeline/check-anisearch-folgen-kennung.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-lib-direkt-m.ts","liest":"data/cr-zeit-korrekturen.json","grund":"Wegwerf-Wurzel (AK_ROOT, Temp-Ordner): der Test legt die Datei selbst als Fixture an und liest nie den Bestand"}
+{"datei":"pipeline/check-lib-direkt-o.ts","liest":"data/adn-vde-historie.json","grund":"liest nur die selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie den Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-mal.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-ids-katalog.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-mal-verworfen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}

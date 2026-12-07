@@ -2,7 +2,7 @@
  * **Das Format der Titelzeile** (13.10.2026, Migration 055): Eine Folge ist ein Feld ohne Schlüsselnamen,
  * die Konstanten des Titels (Staffelstruktur, Titel, Serientitel) stehen einmal im Kopf. Rein, ohne Datenbank.
  *
- * Gemessen an den 45 Titeln der Stichprobe vom 13.10.2026 (`daniel-zum-abarbeiten/berichte/durchgaenge-2026-10-13.md`):
+ * Gemessen an den 45 Titeln der Stichprobe vom 13.10.2026 (`daniel-zum-abarbeiten/berichte/2026-10/durchgaenge-2026-10-13.md`):
  * die Konstanten je Folge waren der größte Posten (Staffelstruktur rund 750 Byte je Zeile). Komprimiert wird
  * nicht, weil D1 nach Zeilen rechnet und die Sicht `pruefung_titel` den Text mit `json_each` lesen können muss.
  */

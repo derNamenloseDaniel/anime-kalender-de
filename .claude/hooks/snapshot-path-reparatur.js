@@ -1,6 +1,6 @@
 // Repariert Shell-Snapshots, deren PATH-Zeile im rohen Windows-Format steht (`export PATH='C:\a;C:\b'`).
 // Bash trennt an ':', dann fehlen git/gh/node/head in jedem Bash-Aufruf der Sitzung (Ursache 10.10.2026,
-// Bericht daniel-zum-abarbeiten/berichte/bash-path.md). Wird vom Dispatcher bei Bash-Aufrufen gerufen.
+// Bericht daniel-zum-abarbeiten/berichte/2026-10/bash-path.md). Wird vom Dispatcher bei Bash-Aufrufen gerufen.
 // Idempotent, still bei jedem Fehler, nie blockierend.
 const fs = require('fs')
 const os = require('os')

@@ -51,7 +51,9 @@ const ROT = 'Check rot: Kette – Logik'
   const rest = [905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915]
   pruefe('A: alle elf PR nach dem dritten Merge (auch das rote #906) ohne Einzelprüfung zurückgestellt', rest.every((n) => a.urteil.get(n) === `ÜBERSPRUNGEN #${n}: ${riegel}`), JSON.stringify(rest.map((n) => a.urteil.get(n))))
   pruefe('A: Schlusszeile zählt drei Kandidaten und elf ungeprüfte', a.alle.at(-1) === 'Nacht-Merger: 3 gemergt, 0 Fehler, 3 Kandidaten, 11 nach dem Riegel nicht geprüft', a.alle.at(-1))
-  pruefe('A: Anfragen REST höchstens 36 (vorher 99)', a.z.zaehl.rest <= 36, String(a.z.zaehl.rest))
+  // 36 bis 07.12.2026; das Tor am PR nach zug liest `compare/zug...<kopf>` je geprüftem Kandidaten (4) und je Nachrechnen vor dem Merge (3)
+  pruefe('A: Anfragen REST höchstens 43 (vorher 99, ohne zug-Tor 36)', a.z.zaehl.rest <= 43, String(a.z.zaehl.rest))
+  pruefe('A: zug-Stand genau einmal je geprüftem Kandidaten und je Nachrechnen (4 + 3)', a.z.aufrufe.filter((x) => x[0] === 'api' && x[1].includes('/compare/zug...')).length === 7)
   pruefe('A: Anfragen GraphQL höchstens 18 (vorher 31)', a.z.zaehl.graphql <= 18, String(a.z.zaehl.graphql))
   const seiten = a.z.aufrufe.filter((x) => x[0] === 'api' && x.includes('--paginate'))
   pruefe('A: Dateien und Kommentare mit 100 je Seite, nur für die vier geprüften PR (901 bis 904)', seiten.length === 8 && seiten.every((x) => x[1].includes('?per_page=100')), String(seiten.length))

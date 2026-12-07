@@ -1,5 +1,5 @@
 # Offizielle Websites, deren News-Liste der Sammler liest (pipeline/fetch-offizielle-news.ts). Handliste: der Sammler liest sie nur.
-# Saat: Messlauf vom 13.10.2026 (daniel-zum-abarbeiten/berichte/offizielle-seiten-messlauf-2026-10-12.md), die 60 Hosts mit sicher lesbarem Muster:
+# Saat: Messlauf vom 13.10.2026 (daniel-zum-abarbeiten/berichte/2026-10/offizielle-seiten-messlauf-2026-10-12.md), die 60 Hosts mit sicher lesbarem Muster:
 #   feed = RSS/Atom, wp = WordPress-REST, json = JSON-Liste, html = HTML-Liste mit Datum (ein Leser für alle, pipeline/lib/offiziell-html.ts).
 # host    Hostname wie im Link der Seite (aniSearch-Website des Titels); daraus folgt der Titel (pipeline/lib/offiziell-seiten.ts).
 # url     Adresse der News-Liste, aus der Startseite des Hosts gelesen, nie geraten.

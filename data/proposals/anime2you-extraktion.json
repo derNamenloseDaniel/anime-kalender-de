@@ -3012,6 +3012,14 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081735": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
+    "1081748": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
     "1081768": {
       "am": "2026-12-07",
       "vorschlaege": 13
@@ -23550,6 +23558,27 @@
       "artikelId": "1081868",
       "artikel": "Zehnte Episode von »A Certain Dark Item« erscheint später",
       "quelle": "https://www.anime2you.de/news/1081868/a-certain-dark-item-episode-10-verschoben/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Guy She Was Interested In Wasn’t a Guy",
+      "zitat": "Die Serie startet am 8. Januar 2027 bei Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081735",
+      "artikel": "Neuer Trailer zu »The Guy She Was Interested In Wasn’t a Guy« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081735/the-guy-she-was-interested-in-wasnt-a-guy-neuer-trailer/",
       "veroeffentlicht": "2026-12-07",
       "gelesenAm": "2026-12-07"
     }

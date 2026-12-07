@@ -20,7 +20,7 @@ export const SEITEN = {
  * TBT (ms, Obergrenze) und Performance (Punkte, Untergrenze) je Runner-Band (benchmarkIndex; Urteil: `lighthouse-urteil.mjs`, `grenzeFuer`).
  * Grundgrenze = schnelle Runner (≥ 3250), `-mittel` 2750–3250, `-langsam` darunter; Herleitung: betrieb.md, „TBT auf den Runner normiert“.
  * TBT seit 24.11.2026: p99 des Bands × 1,15 (auf 10 aufgerundet) aus 557 Läufen vom 21.11. 01:37 bis 24.11. 15:21 UTC (n = 129–258 je Band;
- * Bericht daniel-zum-abarbeiten/berichte/tbt-baender-2026-11-24.md). Performance seit 21.11.2026: niedrigster Lauf-Median − 4 aus 68 Läufen.
+ * Bericht bericht.md in Commit 9d702386f2). Performance seit 21.11.2026: niedrigster Lauf-Median − 4 aus 68 Läufen.
  */
 const BAND_KALENDER = { tbt: 110, 'tbt-mittel': 170, 'tbt-langsam': 260, performance: 95, 'performance-mittel': 95, 'performance-langsam': 92 }
 const BAND_DATENBANK = { tbt: 680, 'tbt-mittel': 980, 'tbt-langsam': 1420, performance: 59, 'performance-mittel': 55, 'performance-langsam': 48 }
@@ -54,7 +54,7 @@ export const GRENZEN = {
 
 /** Lockerung der TBT-Bänder vom 24.11.2026 in beiden Profilen (sie teilen `BAND_*`). */
 const tbt2411 = (seite, grenze, von, auf) =>
-  ['pr', 'live'].map((profil) => ({ profil, seite, grenze, von, auf, datum: '2026-11-24', grund: '27 Fehlalarme in 557 Läufen, keine Regression; Grenze = p99 × 1,15 (Bericht tbt-baender-2026-11-24.md)' }))
+  ['pr', 'live'].map((profil) => ({ profil, seite, grenze, von, auf, datum: '2026-11-24', grund: '27 Fehlalarme in 557 Läufen, keine Regression; Grenze = p99 × 1,15 (Bericht in Commit 9d702386f2)' }))
 
 /**
  * Ausnahmeweg der Ratsche (`gelockert`): eine Grenze darf nur lockerer werden als auf main, wenn genau dieser Schritt

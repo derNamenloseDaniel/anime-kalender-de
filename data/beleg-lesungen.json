@@ -4000,7 +4000,7 @@
     ]
   },
   "https://www.anisearch.de/article/216797,miss-kobayashis-dragon-maid-gesamtausgabe-steelbook-blu-ray": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-05",
@@ -4050,6 +4050,24 @@
           0.34615384615384615,
           0.19164652526953263
         ]
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "e100f716a4c6f767",
+        "hf": 2,
+        "ausgabe": "2026-12-04",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.17221607484156523,
+          0.34615384615384615,
+          0.1774720853032894
+        ],
+        "bild": "www.anisearch.de/e1450fb8c546e8e5/2026-12-07-e100f716a4c6f767.webp",
+        "text": "www.anisearch.de/e1450fb8c546e8e5/2026-12-07-e100f716a4c6f767.txt.gz"
       }
     ]
   },
@@ -9768,7 +9786,7 @@
     ]
   },
   "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-anime-lineup-herbst-2026": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-05",
@@ -18828,7 +18846,7 @@
     ]
   },
   "https://www.anime2you.de/news/1053610/disney-plus-spy-x-family-und-mehr/": {
-    "zuletzt": "2026-11-26",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-06",
@@ -18969,6 +18987,52 @@
         },
         "bild": "www.anime2you.de/cffde5ea96485cb7/2026-11-26-97890a00d5591392.webp",
         "text": "www.anime2you.de/cffde5ea96485cb7/2026-11-26-97890a00d5591392.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "bcfe1b30808ce9d3",
+        "hf": 2,
+        "veroeffentlicht": "2026-09-24",
+        "aktualisiert": "2026-09-27",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.08311170212765957,
+          0.8942307692307693,
+          0.029205971575797872
+        ],
+        "markierungen": {
+          "1735": [
+            0.038461538461538464,
+            0.08311170212765957,
+            0.8942307692307693,
+            0.029205971575797872
+          ],
+          "140960": [
+            0.038461538461538464,
+            0.08311170212765957,
+            0.8942307692307693,
+            0.029205971575797872
+          ],
+          "142838": [
+            0.038461538461538464,
+            0.08311170212765957,
+            0.8942307692307693,
+            0.029205971575797872
+          ],
+          "158927": [
+            0.038461538461538464,
+            0.08311170212765957,
+            0.8942307692307693,
+            0.029205971575797872
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/cffde5ea96485cb7/2026-12-07-bcfe1b30808ce9d3.webp",
+        "text": "www.anime2you.de/cffde5ea96485cb7/2026-12-07-bcfe1b30808ce9d3.txt.gz"
       }
     ]
   },
@@ -20389,7 +20453,7 @@
     ]
   },
   "https://www.anime2you.de/news/1057649/disney-plus-gachiakuta-und-mehr/": {
-    "zuletzt": "2026-11-26",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-07",
@@ -20581,6 +20645,52 @@
         },
         "bild": "www.anime2you.de/286ae592b8149a40/2026-11-26-7f5d124bf01e6f7d.webp",
         "text": "www.anime2you.de/286ae592b8149a40/2026-11-26-7f5d124bf01e6f7d.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "9a3fd0fe4d41253b",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-05",
+        "aktualisiert": "2026-10-08",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.9311904684578518,
+          0.8942307692307693,
+          0.011376237026589402
+        ],
+        "markierungen": {
+          "140960": [
+            0.038461538461538464,
+            0.9311904684578518,
+            0.8942307692307693,
+            0.011376237026589402
+          ],
+          "142838": [
+            0.038461538461538464,
+            0.9311904684578518,
+            0.8942307692307693,
+            0.011376237026589402
+          ],
+          "158927": [
+            0.038461538461538464,
+            0.9311904684578518,
+            0.8942307692307693,
+            0.011376237026589402
+          ],
+          "178025": [
+            0.038461538461538464,
+            0.5840899706314925,
+            0.8942307692307693,
+            0.011376237026589402
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/286ae592b8149a40/2026-12-07-9a3fd0fe4d41253b.webp",
+        "text": "www.anime2you.de/286ae592b8149a40/2026-12-07-9a3fd0fe4d41253b.txt.gz"
       }
     ]
   },
@@ -22253,7 +22363,7 @@
     ]
   },
   "https://www.anime2you.de/news/1058349/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -22345,6 +22455,25 @@
         ],
         "bild": "www.anime2you.de/17cb2c5dfda63dfe/2026-11-27-013da711fafb44ab.webp",
         "text": "www.anime2you.de/17cb2c5dfda63dfe/2026-11-27-013da711fafb44ab.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "463d6b728d4300bb",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-10",
+        "aktualisiert": "2026-10-12",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.9846359511212367,
+          0.8942307692307693,
+          0.005723861346990266
+        ],
+        "bild": "www.anime2you.de/17cb2c5dfda63dfe/2026-12-07-463d6b728d4300bb.webp",
+        "text": "www.anime2you.de/17cb2c5dfda63dfe/2026-12-07-463d6b728d4300bb.txt.gz"
       }
     ]
   },
@@ -22822,7 +22951,7 @@
     ]
   },
   "https://www.anime2you.de/news/1058332/kaiju-no-8-staffel-1-steelbook-edition/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -22987,11 +23116,45 @@
         "ohneMarke": {},
         "bild": "www.anime2you.de/ca72f33bc6193412/2026-11-27-dbfdc4d510ad481d.webp",
         "text": "www.anime2you.de/ca72f33bc6193412/2026-11-27-dbfdc4d510ad481d.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "2df59ff4a2c2e9bd",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-11",
+        "aktualisiert": "2026-10-13",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.4503735325506937,
+          0.8942307692307693,
+          0.19673880714523156
+        ],
+        "markierungen": {
+          "153288": [
+            0.038461538461538464,
+            0.4503735325506937,
+            0.8942307692307693,
+            0.19673880714523156
+          ],
+          "178754": [
+            0.038461538461538464,
+            0.4503735325506937,
+            0.8942307692307693,
+            0.19673880714523156
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/ca72f33bc6193412/2026-12-07-2df59ff4a2c2e9bd.webp",
+        "text": "www.anime2you.de/ca72f33bc6193412/2026-12-07-2df59ff4a2c2e9bd.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1046924/as-a-reincarnated-aristocrat-staffel-2-disc-termin/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -23083,6 +23246,25 @@
         ],
         "bild": "www.anime2you.de/2c4b8be2de0b3165/2026-11-27-c98ed76e8cc16b8f.webp",
         "text": "www.anime2you.de/2c4b8be2de0b3165/2026-11-27-c98ed76e8cc16b8f.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "625905bbf6f435bd",
+        "hf": 2,
+        "veroeffentlicht": "2026-09-06",
+        "aktualisiert": "2026-09-09",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.9742924690706268,
+          0.8942307692307693,
+          0.013955516790231139
+        ],
+        "bild": "www.anime2you.de/2c4b8be2de0b3165/2026-12-07-625905bbf6f435bd.webp",
+        "text": "www.anime2you.de/2c4b8be2de0b3165/2026-12-07-625905bbf6f435bd.txt.gz"
       }
     ]
   },
@@ -23921,7 +24103,7 @@
     ]
   },
   "https://www.anime2you.de/news/1060073/apothecary-diaries-staffel-2-volume-2-termin/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -23983,11 +24165,29 @@
         "markenfassung": 2,
         "bild": "www.anime2you.de/a4723509339e29c0/2026-11-27-fc5c3d0db68fce7c.webp",
         "text": "www.anime2you.de/a4723509339e29c0/2026-11-27-fc5c3d0db68fce7c.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "356c9144a7a39d34",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-12",
+        "aktualisiert": "2026-12-04",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8658801356954391,
+          0.8942307692307693,
+          0.11868073878627969
+        ],
+        "bild": "www.anime2you.de/a4723509339e29c0/2026-12-07-356c9144a7a39d34.webp",
+        "text": "www.anime2you.de/a4723509339e29c0/2026-12-07-356c9144a7a39d34.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -25615,7 +25815,7 @@
     ]
   },
   "https://www.anime2you.de/news/1059480/yaiba-samurai-legend-prosieben-maxx-termin/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -25706,6 +25906,25 @@
         ],
         "bild": "www.anime2you.de/1d6c7b696641afa8/2026-11-27-e5f5657c67747a5e.webp",
         "text": "www.anime2you.de/1d6c7b696641afa8/2026-11-27-e5f5657c67747a5e.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "93fe0515f344ba42",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-09",
+        "aktualisiert": "2026-10-24",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.7623364084960309,
+          0.8942307692307693,
+          0.20104770077951797
+        ],
+        "bild": "www.anime2you.de/1d6c7b696641afa8/2026-12-07-93fe0515f344ba42.webp",
+        "text": "www.anime2you.de/1d6c7b696641afa8/2026-12-07-93fe0515f344ba42.txt.gz"
       }
     ]
   },
@@ -26064,7 +26283,7 @@
     ]
   },
   "https://www.anime2you.de/news/1057488/crunchyroll-reborn-as-a-space-mercenary-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -26150,11 +26369,30 @@
         ],
         "bild": "www.anime2you.de/6d3cb966b32c7c65/2026-11-20-ba936537fb56994b.webp",
         "text": "www.anime2you.de/6d3cb966b32c7c65/2026-11-20-ba936537fb56994b.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "dd21271f18b15274",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-04",
+        "aktualisiert": "2026-10-07",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.6248535499492307,
+          0.8942307692307693,
+          0.08326173553073499
+        ],
+        "bild": "www.anime2you.de/6d3cb966b32c7c65/2026-12-07-dd21271f18b15274.webp",
+        "text": "www.anime2you.de/6d3cb966b32c7c65/2026-12-07-dd21271f18b15274.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -26283,11 +26521,30 @@
         ],
         "bild": "www.anime2you.de/002aa5c3d82f5bff/2026-11-27-86175b0d352e240c.webp",
         "text": "www.anime2you.de/002aa5c3d82f5bff/2026-11-27-86175b0d352e240c.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "e08695ff6b8b16f7",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-04",
+        "aktualisiert": "2026-10-07",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8788410519939003,
+          0.8942307692307693,
+          0.017073663247756124
+        ],
+        "bild": "www.anime2you.de/002aa5c3d82f5bff/2026-12-07-e08695ff6b8b16f7.webp",
+        "text": "www.anime2you.de/002aa5c3d82f5bff/2026-12-07-e08695ff6b8b16f7.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1056287/netflix-yamada-kun-synchro-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -26519,6 +26776,40 @@
         "ohneMarke": {},
         "bild": "www.anime2you.de/fb43d6de44176106/2026-11-27-9127643643b53c47.webp",
         "text": "www.anime2you.de/fb43d6de44176106/2026-11-27-9127643643b53c47.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "e2aca8a9a09d08ff",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-01",
+        "aktualisiert": "2026-10-03",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.7656431806848404,
+          0.8942307692307693,
+          0.011074634308510639
+        ],
+        "markierungen": {
+          "154965": [
+            0.038461538461538464,
+            0.7656431806848404,
+            0.8942307692307693,
+            0.011074634308510639
+          ],
+          "213805": [
+            0.038461538461538464,
+            0.9872735206117021,
+            0.8942307692307693,
+            0.006368434175531915
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/fb43d6de44176106/2026-12-07-e2aca8a9a09d08ff.webp",
+        "text": "www.anime2you.de/fb43d6de44176106/2026-12-07-e2aca8a9a09d08ff.txt.gz"
       }
     ]
   },
@@ -27123,7 +27414,7 @@
     ]
   },
   "https://www.anime2you.de/news/1058090/suzume-4k-steelbook-edition-design/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -27215,11 +27506,30 @@
         ],
         "bild": "www.anime2you.de/29b46b861aa3a9c1/2026-11-27-fc43ce9acd3a8f37.webp",
         "text": "www.anime2you.de/29b46b861aa3a9c1/2026-11-27-fc43ce9acd3a8f37.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "d5de8443c868e1f7",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-07",
+        "aktualisiert": "2026-10-09",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.705593248386563,
+          0.8942307692307693,
+          0.26051629985106733
+        ],
+        "bild": "www.anime2you.de/29b46b861aa3a9c1/2026-12-07-d5de8443c868e1f7.webp",
+        "text": "www.anime2you.de/29b46b861aa3a9c1/2026-12-07-d5de8443c868e1f7.txt.gz"
       }
     ]
   },
   "https://de.wikipedia.org/wiki/Super_Wings": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -27257,11 +27567,22 @@
         "markenfassung": 2,
         "bild": "de.wikipedia.org/ea48a03c9a53dad4/2026-11-20-fdf1fb749889474f.webp",
         "text": "de.wikipedia.org/ea48a03c9a53dad4/2026-11-20-fdf1fb749889474f.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "9ab3e03e4d438f08",
+        "hf": 2,
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "de.wikipedia.org/ea48a03c9a53dad4/2026-12-07-9ab3e03e4d438f08.webp",
+        "text": "de.wikipedia.org/ea48a03c9a53dad4/2026-12-07-9ab3e03e4d438f08.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1059957/sss-class-revival-hunter-neuer-teaser/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -27378,6 +27699,19 @@
         ],
         "bild": "www.anime2you.de/c5d44ebafb4fb935/2026-11-27-457a72ff3a4c1e77.webp",
         "text": "www.anime2you.de/c5d44ebafb4fb935/2026-11-27-457a72ff3a4c1e77.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "1b17814ede881495",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-11",
+        "aktualisiert": "2026-10-13",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anime2you.de/c5d44ebafb4fb935/2026-12-07-1b17814ede881495.webp",
+        "text": "www.anime2you.de/c5d44ebafb4fb935/2026-12-07-1b17814ede881495.txt.gz"
       }
     ]
   },
@@ -27454,7 +27788,7 @@
     ]
   },
   "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -27552,6 +27886,19 @@
         ],
         "bild": "www.anime2you.de/7767c49e13a467eb/2026-11-20-41380f8c3badf7d8.webp",
         "text": "www.anime2you.de/7767c49e13a467eb/2026-11-20-41380f8c3badf7d8.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "80439c0dbdd5c77f",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-09",
+        "aktualisiert": "2026-10-12",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anime2you.de/7767c49e13a467eb/2026-12-07-80439c0dbdd5c77f.webp",
+        "text": "www.anime2you.de/7767c49e13a467eb/2026-12-07-80439c0dbdd5c77f.txt.gz"
       }
     ]
   },
@@ -27850,7 +28197,7 @@
     ]
   },
   "https://www.anime2you.de/news/1052617/netflix-bride-of-the-barrier-master-simulcast/": {
-    "zuletzt": "2026-11-06",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-14",
@@ -27910,6 +28257,19 @@
         ],
         "bild": "www.anime2you.de/7578d0eabb415ab9/2026-11-06-7f641e7f966116bd.webp",
         "text": "www.anime2you.de/7578d0eabb415ab9/2026-11-06-7f641e7f966116bd.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "0827ad40424a7667",
+        "hf": 2,
+        "veroeffentlicht": "2026-09-21",
+        "aktualisiert": "2026-09-24",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anime2you.de/7578d0eabb415ab9/2026-12-07-0827ad40424a7667.webp",
+        "text": "www.anime2you.de/7578d0eabb415ab9/2026-12-07-0827ad40424a7667.txt.gz"
       }
     ]
   },
@@ -28918,7 +29278,7 @@
     ]
   },
   "https://www.anime2you.de/news/1058501/starttermin-von-magical-buffs/": {
-    "zuletzt": "2026-11-23",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-15",
@@ -29028,11 +29388,24 @@
         ],
         "bild": "www.anime2you.de/cfc648711dba81d1/2026-11-23-67064d9ee5fafcee.webp",
         "text": "www.anime2you.de/cfc648711dba81d1/2026-11-23-67064d9ee5fafcee.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "90ef213f9821245a",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-08",
+        "aktualisiert": "2026-10-10",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anime2you.de/cfc648711dba81d1/2026-12-07-90ef213f9821245a.webp",
+        "text": "www.anime2you.de/cfc648711dba81d1/2026-12-07-90ef213f9821245a.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1057673/crunchyroll-zeigt-red-riding-hood/": {
-    "zuletzt": "2026-11-23",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-15",
@@ -29130,6 +29503,19 @@
         ],
         "bild": "www.anime2you.de/b930e37b54e9726d/2026-11-23-aa0a3193f6ca3ce2.webp",
         "text": "www.anime2you.de/b930e37b54e9726d/2026-11-23-aa0a3193f6ca3ce2.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "047f1426c76b8def",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-05",
+        "aktualisiert": "2026-10-08",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anime2you.de/b930e37b54e9726d/2026-12-07-047f1426c76b8def.webp",
+        "text": "www.anime2you.de/b930e37b54e9726d/2026-12-07-047f1426c76b8def.txt.gz"
       }
     ]
   },
@@ -29554,7 +29940,7 @@
     ]
   },
   "https://www.anime2you.de/news/1061704/eureka-seven-blu-ray-komplettbox/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-18",
@@ -29682,7 +30068,7 @@
     ]
   },
   "https://www.anime2you.de/news/1061686/isekai-onsen-paradise-blu-ray-komplettbox/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-19",
@@ -30475,7 +30861,7 @@
     ]
   },
   "https://www.anime2you.de/news/1065042/neon-genesis-evangelion-neue-blu-ray-komplettbox/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-29",
@@ -30510,6 +30896,25 @@
         ],
         "bild": "www.anime2you.de/d5d2af56783075e1/2026-11-05-51c3b024a9781b77.webp",
         "text": "www.anime2you.de/d5d2af56783075e1/2026-11-05-51c3b024a9781b77.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "f80521e636bbc010",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-28",
+        "aktualisiert": "2026-10-31",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8314279775514446,
+          0.8942307692307693,
+          0.08376636873830805
+        ],
+        "bild": "www.anime2you.de/d5d2af56783075e1/2026-12-07-f80521e636bbc010.webp",
+        "text": "www.anime2you.de/d5d2af56783075e1/2026-12-07-f80521e636bbc010.txt.gz"
       }
     ]
   },
@@ -30669,7 +31074,7 @@
     ]
   },
   "https://www.anisearch.de/article/201859,sakamoto-days-vol-1-4-limited-steelcase-edition-blu-ray-sammelschuber": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -30742,11 +31147,28 @@
         ],
         "bild": "www.anisearch.de/b0cf2d8faaa8def7/2026-11-27-7689f885b6a117da.webp",
         "text": "www.anisearch.de/b0cf2d8faaa8def7/2026-11-27-7689f885b6a117da.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "b78049ca9cd1ae64",
+        "hf": 2,
+        "ausgabe": "2026-12-18",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.34626080800930376,
+          0.34615384615384615,
+          0.35682863932851294
+        ],
+        "bild": "www.anisearch.de/b0cf2d8faaa8def7/2026-12-07-b78049ca9cd1ae64.webp",
+        "text": "www.anisearch.de/b0cf2d8faaa8def7/2026-12-07-b78049ca9cd1ae64.txt.gz"
       }
     ]
   },
   "https://www.anisearch.de/article/189533,nukitashi-welcome-to-love-island-vol-1-3-limited-mediabook-edition-blu-ray-sammelschuber": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -30785,11 +31207,22 @@
         ],
         "bild": "www.anisearch.de/413ab6cb6d8d468d/2026-11-27-78c701e3a9b2bf8b.webp",
         "text": "www.anisearch.de/413ab6cb6d8d468d/2026-11-27-78c701e3a9b2bf8b.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "123a41ef03aeb4db",
+        "hf": 2,
+        "ausgabe": "2026-11-27",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anisearch.de/413ab6cb6d8d468d/2026-12-07-123a41ef03aeb4db.webp",
+        "text": "www.anisearch.de/413ab6cb6d8d468d/2026-12-07-123a41ef03aeb4db.txt.gz"
       }
     ]
   },
   "https://www.anisearch.de/article/214968,bocchi-the-rock-staffel-1-vol-1-3-limited-platinum-vip-edition-blu-ray-sammelschuber": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -30869,6 +31302,24 @@
         ],
         "bild": "www.anisearch.de/a466d77020fa994a/2026-11-27-231f72c956206b0b.webp",
         "text": "www.anisearch.de/a466d77020fa994a/2026-11-27-231f72c956206b0b.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "776c98a29e9faff3",
+        "hf": 2,
+        "ausgabe": "2026-12-18",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.14104102197072288,
+          0.34615384615384615,
+          0.21729235427082635
+        ],
+        "bild": "www.anisearch.de/a466d77020fa994a/2026-12-07-776c98a29e9faff3.webp",
+        "text": "www.anisearch.de/a466d77020fa994a/2026-12-07-776c98a29e9faff3.txt.gz"
       }
     ]
   },
@@ -30904,7 +31355,7 @@
     ]
   },
   "https://www.anisearch.de/article/191392,spice-and-wolf-merchant-meets-the-wise-wolf-staffel-1-vol-3-4-limited-edition-blu-ray": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -30956,11 +31407,28 @@
         ],
         "bild": "www.anisearch.de/2d0025b813be6f1b/2026-11-20-5768361a09c34b6a.webp",
         "text": "www.anisearch.de/2d0025b813be6f1b/2026-11-20-5768361a09c34b6a.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "a4b7fb2cd4b6bc4e",
+        "hf": 2,
+        "ausgabe": "2027-02-19",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.171802382102246,
+          0.34615384615384615,
+          0.19510282929521636
+        ],
+        "bild": "www.anisearch.de/2d0025b813be6f1b/2026-12-07-a4b7fb2cd4b6bc4e.webp",
+        "text": "www.anisearch.de/2d0025b813be6f1b/2026-12-07-a4b7fb2cd4b6bc4e.txt.gz"
       }
     ]
   },
   "https://www.anisearch.de/article/191584,bocchi-the-rock-staffel-1-vol-3-3-limited-edition-blu-ray": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -31041,11 +31509,28 @@
         ],
         "bild": "www.anisearch.de/4f25005eef965c70/2026-11-27-9eb3fc936cf3e749.webp",
         "text": "www.anisearch.de/4f25005eef965c70/2026-11-27-9eb3fc936cf3e749.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "c42957cbd19fbe95",
+        "hf": 2,
+        "ausgabe": "2027-03-19",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.5115384615384615,
+          0.776379152014693,
+          0.3173076923076923,
+          0.10392635563419715
+        ],
+        "bild": "www.anisearch.de/4f25005eef965c70/2026-12-07-c42957cbd19fbe95.webp",
+        "text": "www.anisearch.de/4f25005eef965c70/2026-12-07-c42957cbd19fbe95.txt.gz"
       }
     ]
   },
   "https://www.anisearch.de/article/191393,spice-and-wolf-merchant-meets-the-wise-wolf-staffel-1-vol-4-4-limited-edition-blu-ray": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-10-30",
@@ -31096,6 +31581,23 @@
         ],
         "bild": "www.anisearch.de/e59e75d6c2c42023/2026-11-20-5a7d9ec3ec27af7a.webp",
         "text": "www.anisearch.de/e59e75d6c2c42023/2026-11-20-5a7d9ec3ec27af7a.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "467cebbbc11f0763",
+        "hf": 2,
+        "ausgabe": "2027-03-19",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.3341017478380719,
+          0.34615384615384615,
+          0.37941380950638515
+        ],
+        "bild": "www.anisearch.de/e59e75d6c2c42023/2026-12-07-467cebbbc11f0763.webp",
+        "text": "www.anisearch.de/e59e75d6c2c42023/2026-12-07-467cebbbc11f0763.txt.gz"
       }
     ]
   },
@@ -31651,7 +32153,7 @@
     ]
   },
   "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-02",
@@ -31762,7 +32264,7 @@
     ]
   },
   "https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-03",
@@ -31890,11 +32392,30 @@
         ],
         "bild": "www.anime2you.de/452007c1b604e9b1/2026-11-27-38d84ff36fec6567.webp",
         "text": "www.anime2you.de/452007c1b604e9b1/2026-11-27-38d84ff36fec6567.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "276a8bf1876ed307",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-01",
+        "aktualisiert": "2026-11-04",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8850502469178437,
+          0.8942307692307693,
+          0.029450564630313914
+        ],
+        "bild": "www.anime2you.de/452007c1b604e9b1/2026-12-07-276a8bf1876ed307.webp",
+        "text": "www.anime2you.de/452007c1b604e9b1/2026-12-07-276a8bf1876ed307.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1066653/prime-video-goblin-slayer-ii-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-03",
@@ -31986,11 +32507,30 @@
         ],
         "bild": "www.anime2you.de/d28da9527ee4e391/2026-11-27-f6475689669008fc.webp",
         "text": "www.anime2you.de/d28da9527ee4e391/2026-11-27-f6475689669008fc.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "95192e99367a1e55",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-01",
+        "aktualisiert": "2026-11-04",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8962671273597113,
+          0.8942307692307693,
+          0.017150091275975183
+        ],
+        "bild": "www.anime2you.de/d28da9527ee4e391/2026-12-07-95192e99367a1e55.webp",
+        "text": "www.anime2you.de/d28da9527ee4e391/2026-12-07-95192e99367a1e55.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1043257/netflix-bass-x-machina-angekuendigt/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-04",
@@ -32101,11 +32641,30 @@
         ],
         "bild": "www.anime2you.de/2ccb1c3f87a0e2b2/2026-11-27-5acca63b04ff4717.webp",
         "text": "www.anime2you.de/2ccb1c3f87a0e2b2/2026-11-27-5acca63b04ff4717.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "d0faa83bf0afc1a9",
+        "hf": 2,
+        "veroeffentlicht": "2026-08-21",
+        "aktualisiert": "2026-08-24",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.7623364084960309,
+          0.8942307692307693,
+          0.20104770077951797
+        ],
+        "bild": "www.anime2you.de/2ccb1c3f87a0e2b2/2026-12-07-d0faa83bf0afc1a9.webp",
+        "text": "www.anime2you.de/2ccb1c3f87a0e2b2/2026-12-07-d0faa83bf0afc1a9.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1067138/neue-evangelion-komplettbox-design/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-04",
@@ -32215,6 +32774,25 @@
         ],
         "bild": "www.anime2you.de/6ba382386727b1fc/2026-11-27-065c7d8824b5104a.webp",
         "text": "www.anime2you.de/6ba382386727b1fc/2026-11-27-065c7d8824b5104a.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "7cc3aa4da06ca32f",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-03",
+        "aktualisiert": "2026-11-06",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8314279775514446,
+          0.8942307692307693,
+          0.08376636873830805
+        ],
+        "bild": "www.anime2you.de/6ba382386727b1fc/2026-12-07-7cc3aa4da06ca32f.webp",
+        "text": "www.anime2you.de/6ba382386727b1fc/2026-12-07-7cc3aa4da06ca32f.txt.gz"
       }
     ]
   },
@@ -32790,7 +33368,7 @@
     ]
   },
   "https://www.anime2you.de/news/1044897/termin-von-dreamland-trailer/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-05",
@@ -32864,11 +33442,30 @@
         ],
         "bild": "www.anime2you.de/ccada905b934fdfa/2026-11-20-7668ea5ad5ceab3d.webp",
         "text": "www.anime2you.de/ccada905b934fdfa/2026-11-20-7668ea5ad5ceab3d.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "786b87d8e63e95f4",
+        "hf": 2,
+        "veroeffentlicht": "2026-08-28",
+        "aktualisiert": "2026-08-29",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.13827433628318583,
+          0.8942307692307693,
+          0.048590465984513276
+        ],
+        "bild": "www.anime2you.de/ccada905b934fdfa/2026-12-07-786b87d8e63e95f4.webp",
+        "text": "www.anime2you.de/ccada905b934fdfa/2026-12-07-786b87d8e63e95f4.txt.gz"
       }
     ]
   },
   "https://www.joyn.de/filme/star-blazers-2199-space-battleship-yamato-odyssey-of-the-celestial-arc": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-05",
@@ -33993,7 +34590,7 @@
     ]
   },
   "https://www.anime2you.de/news/1068059/prime-video-devils-crest-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-08",
@@ -34152,6 +34749,40 @@
         "ohneMarke": {},
         "bild": "www.anime2you.de/e8b64546e0dda2fd/2026-11-27-53dc19a85e6cd2b1.webp",
         "text": "www.anime2you.de/e8b64546e0dda2fd/2026-11-27-53dc19a85e6cd2b1.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "07ab1ffd9725c197",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-06",
+        "aktualisiert": "2026-11-09",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.5451338982602485,
+          0.8942307692307693,
+          0.01081062015572231
+        ],
+        "markierungen": {
+          "101350": [
+            0.038461538461538464,
+            0.9133695450898093,
+            0.8942307692307693,
+            0.01081062015572231
+          ],
+          "203275": [
+            0.038461538461538464,
+            0.5451338982602485,
+            0.8942307692307693,
+            0.01081062015572231
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/e8b64546e0dda2fd/2026-12-07-07ab1ffd9725c197.webp",
+        "text": "www.anime2you.de/e8b64546e0dda2fd/2026-12-07-07ab1ffd9725c197.txt.gz"
       }
     ]
   },
@@ -34270,7 +34901,7 @@
     ]
   },
   "https://www.joyn.de/serien/yaiba-samurai-legend": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-10",
@@ -34353,11 +34984,22 @@
         ],
         "bild": "www.joyn.de/17df3da595b79d78/2026-11-27-8edf59b82c380c8e.webp",
         "text": "www.joyn.de/17df3da595b79d78/2026-11-27-8edf59b82c380c8e.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "404b62a134cbecd9",
+        "hf": 2,
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.joyn.de/17df3da595b79d78/2026-12-07-404b62a134cbecd9.webp",
+        "text": "www.joyn.de/17df3da595b79d78/2026-12-07-404b62a134cbecd9.txt.gz"
       }
     ]
   },
   "https://www.anime2you.de/news/1069021/joyn-yaiba-samurai-legend-und-mehr/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-10",
@@ -34420,6 +35062,40 @@
         "ohneMarke": {},
         "bild": "www.anime2you.de/12c7207315b21620/2026-11-13-25e5d233cedfdd23.webp",
         "text": "www.anime2you.de/12c7207315b21620/2026-11-13-25e5d233cedfdd23.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "dfc4a59fbaab34f0",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-08",
+        "aktualisiert": "2026-11-09",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.9052001800928171,
+          0.8942307692307693,
+          0.010615086236752789
+        ],
+        "markierungen": {
+          "47": [
+            0.038461538461538464,
+            0.5644827526494424,
+            0.8942307692307693,
+            0.010615086236752789
+          ],
+          "177476": [
+            0.038461538461538464,
+            0.9052001800928171,
+            0.8942307692307693,
+            0.010615086236752789
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/12c7207315b21620/2026-12-07-dfc4a59fbaab34f0.webp",
+        "text": "www.anime2you.de/12c7207315b21620/2026-12-07-dfc4a59fbaab34f0.txt.gz"
       }
     ]
   },
@@ -34668,7 +35344,7 @@
     ]
   },
   "https://www.anime2you.de/news/1071466/angels-egg-neue-4k-blu-ray-edition/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-17",
@@ -36263,7 +36939,7 @@
     ]
   },
   "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-22",
@@ -36422,6 +37098,64 @@
         "ohneMarke": {},
         "bild": "www.anime2you.de/c225b75d1fcc136e/2026-11-24-d8396265152ce7c2.webp",
         "text": "www.anime2you.de/c225b75d1fcc136e/2026-11-24-d8396265152ce7c2.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "dfc9d333fe8298c5",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-20",
+        "aktualisiert": "2026-11-23",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.07884615384615384,
+          0.08311170212765957,
+          0.8538461538461538,
+          0.005841194315159575
+        ],
+        "markierungen": {
+          "27": [
+            0.07884615384615384,
+            0.11647325880984043,
+            0.8538461538461538,
+            0.005841194315159575
+          ],
+          "33": [
+            0.07884615384615384,
+            0.10312863613696809,
+            0.8538461538461538,
+            0.005841194315159575
+          ],
+          "60": [
+            0.07884615384615384,
+            0.08978401346409574,
+            0.8538461538461538,
+            0.005841194315159575
+          ],
+          "1638": [
+            0.07884615384615384,
+            0.10980094747340426,
+            0.8538461538461538,
+            0.005841194315159575
+          ],
+          "3231": [
+            0.07884615384615384,
+            0.09645632480053191,
+            0.8538461538461538,
+            0.005841194315159575
+          ],
+          "133845": [
+            0.07884615384615384,
+            0.08311170212765957,
+            0.8538461538461538,
+            0.005841194315159575
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/c225b75d1fcc136e/2026-12-07-dfc9d333fe8298c5.webp",
+        "text": "www.anime2you.de/c225b75d1fcc136e/2026-12-07-dfc9d333fe8298c5.txt.gz"
       }
     ]
   },
@@ -36704,7 +37438,7 @@
     ]
   },
   "https://www.anisearch.de/article/201861,sakamoto-days-vol-2-4-limited-steelcase-edition-blu-ray": {
-    "zuletzt": "2026-11-27",
+    "zuletzt": "2026-12-07",
     "lesungen": [
       {
         "am": "2026-11-24",
@@ -36740,6 +37474,24 @@
         ],
         "bild": "www.anisearch.de/e8ffe8cd67cbf342/2026-11-25-7e8e2435a989f34e.webp",
         "text": "www.anisearch.de/e8ffe8cd67cbf342/2026-11-25-7e8e2435a989f34e.txt.gz"
+      },
+      {
+        "am": "2026-12-07",
+        "hash": "7512b87a007d14bf",
+        "hf": 2,
+        "ausgabe": "2027-01-15",
+        "aenderungOhneDatum": true,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.3526488574187319,
+          0.34615384615384615,
+          0.344962986803991
+        ],
+        "bild": "www.anisearch.de/e8ffe8cd67cbf342/2026-12-07-7512b87a007d14bf.webp",
+        "text": "www.anisearch.de/e8ffe8cd67cbf342/2026-12-07-7512b87a007d14bf.txt.gz"
       }
     ]
   },
@@ -38138,6 +38890,343 @@
         },
         "bild": "www.anime2you.de/17375d1ef40ede99/2026-12-06-55989f4ab365da70.webp",
         "text": "www.anime2you.de/17375d1ef40ede99/2026-12-06-55989f4ab365da70.txt.gz"
+      }
+    ]
+  },
+  "https://www.anisearch.de/article/191369,bitte-zieh-dich-an-takamine-vol-1-3-limited-edition-blu-ray-sammelschuber": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "e3fbebe65ef65ad0",
+        "hf": 2,
+        "ausgabe": "2027-01-15",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.22465196869211926,
+          0.34615384615384615,
+          0.424508573818486
+        ],
+        "bild": "www.anisearch.de/4a8af0692975b595/2026-12-07-e3fbebe65ef65ad0.webp",
+        "text": "www.anisearch.de/4a8af0692975b595/2026-12-07-e3fbebe65ef65ad0.txt.gz"
+      }
+    ]
+  },
+  "https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "8bd226c4026b5b0d",
+        "hf": 2,
+        "ausgabe": "2027-03-19",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anisearch.de/ac2222eaf05c95e5/2026-12-07-8bd226c4026b5b0d.webp",
+        "text": "www.anisearch.de/ac2222eaf05c95e5/2026-12-07-8bd226c4026b5b0d.txt.gz"
+      }
+    ]
+  },
+  "https://www.anisearch.de/article/191583,bocchi-the-rock-staffel-1-vol-2-3-limited-steelcase-edition-blu-ray": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "110c95f34dce0204",
+        "hf": 2,
+        "ausgabe": "2027-02-05",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.15338096624633235,
+          0.34615384615384615,
+          0.17318072882836472
+        ],
+        "bild": "www.anisearch.de/b8deab3fb67f3ac0/2026-12-07-110c95f34dce0204.webp",
+        "text": "www.anisearch.de/b8deab3fb67f3ac0/2026-12-07-110c95f34dce0204.txt.gz"
+      }
+    ]
+  },
+  "https://www.anisearch.de/article/191391,spice-and-wolf-merchant-meets-the-wise-wolf-staffel-1-vol-2-4-limited-edition-blu-ray": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "7fea040c34319b9a",
+        "hf": 2,
+        "ausgabe": "2027-01-15",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.625,
+          0.3341017478380719,
+          0.34615384615384615,
+          0.37941380950638515
+        ],
+        "bild": "www.anisearch.de/6f4dd9b55506822f/2026-12-07-7fea040c34319b9a.webp",
+        "text": "www.anisearch.de/6f4dd9b55506822f/2026-12-07-7fea040c34319b9a.txt.gz"
+      }
+    ]
+  },
+  "https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "877ab780bee8ff47",
+        "hf": 2,
+        "ausgabe": "2027-02-26",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "bild": "www.anisearch.de/0d2ae4ddfd7bcfd1/2026-12-07-877ab780bee8ff47.webp",
+        "text": "www.anisearch.de/0d2ae4ddfd7bcfd1/2026-12-07-877ab780bee8ff47.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1080180/aniverse-overlord-film-und-mehr/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "64d2cfbefa706e1c",
+        "hf": 2,
+        "veroeffentlicht": "2026-12-03",
+        "aktualisiert": "2026-12-06",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.6989956078452062,
+          0.8942307692307693,
+          0.008085257923684662
+        ],
+        "markierungen": {
+          "20701": [
+            0.038461538461538464,
+            0.9510960602503397,
+            0.8942307692307693,
+            0.008085257923684662
+          ],
+          "133845": [
+            0.038461538461538464,
+            0.6989956078452062,
+            0.8942307692307693,
+            0.008085257923684662
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/d4e64dc19be53ade/2026-12-07-64d2cfbefa706e1c.webp",
+        "text": "www.anime2you.de/d4e64dc19be53ade/2026-12-07-64d2cfbefa706e1c.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "6e524dc2eb369df1",
+        "hf": 2,
+        "veroeffentlicht": "2026-12-01",
+        "aktualisiert": "2026-12-03",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.8962671273597113,
+          0.8942307692307693,
+          0.017150091275975183
+        ],
+        "bild": "www.anime2you.de/876c4e89fe06ab6e/2026-12-07-6e524dc2eb369df1.webp",
+        "text": "www.anime2you.de/876c4e89fe06ab6e/2026-12-07-6e524dc2eb369df1.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "7a6be1ed57098f71",
+        "hf": 2,
+        "veroeffentlicht": "2026-12-02",
+        "aktualisiert": "2026-12-04",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.04038461538461539,
+          0.9573722669488496,
+          0.8903846153846153,
+          0.027984727803120217
+        ],
+        "bild": "www.anime2you.de/047efcaa15c9d189/2026-12-07-7a6be1ed57098f71.webp",
+        "text": "www.anime2you.de/047efcaa15c9d189/2026-12-07-7a6be1ed57098f71.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1074225/mashle-staffel-1-blu-ray-gesamtausgabe/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "ba43da2b6a7e2a7b",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-23",
+        "aktualisiert": "2026-11-24",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.7328681184579158,
+          0.8942307692307693,
+          0.23193138653512316
+        ],
+        "bild": "www.anime2you.de/f448fe15ee3a1310/2026-12-07-ba43da2b6a7e2a7b.webp",
+        "text": "www.anime2you.de/f448fe15ee3a1310/2026-12-07-ba43da2b6a7e2a7b.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "d0e7acdd67d762c4",
+        "hf": 2,
+        "veroeffentlicht": "2026-11-19",
+        "aktualisiert": "2026-11-21",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.04038461538461539,
+          0.8370051780874952,
+          0.8903846153846153,
+          0.015128968253968254
+        ],
+        "markierungen": {
+          "124080": [
+            0.04038461538461539,
+            0.8758105884630275,
+            0.8903846153846153,
+            0.023676442121564074
+          ],
+          "128715": [
+            0.04038461538461539,
+            0.9639348625629114,
+            0.8903846153846153,
+            0.023676442121564074
+          ],
+          "178869": [
+            0.04038461538461539,
+            0.8370051780874952,
+            0.8903846153846153,
+            0.015128968253968254
+          ]
+        },
+        "ohneMarke": {},
+        "bild": "www.anime2you.de/c243c7c9fa19d716/2026-12-07-d0e7acdd67d762c4.webp",
+        "text": "www.anime2you.de/c243c7c9fa19d716/2026-12-07-d0e7acdd67d762c4.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "5f414c463e824e51",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-30",
+        "aktualisiert": "2026-11-01",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.6912435570827655,
+          0.8942307692307693,
+          0.08327655666804905
+        ],
+        "bild": "www.anime2you.de/0c9b670bbf42367f/2026-12-07-5f414c463e824e51.webp",
+        "text": "www.anime2you.de/0c9b670bbf42367f/2026-12-07-5f414c463e824e51.txt.gz"
+      }
+    ]
+  },
+  "https://www.anime2you.de/news/1062255/akiba-pass-isekai-onsen-paradise-und-mehr/": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "084c82691261af08",
+        "hf": 2,
+        "veroeffentlicht": "2026-10-19",
+        "aktualisiert": "2026-10-22",
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0.038461538461538464,
+          0.657960040080969,
+          0.8942307692307693,
+          0.07562256639251104
+        ],
+        "bild": "www.anime2you.de/314debd8747a6546/2026-12-07-084c82691261af08.webp",
+        "text": "www.anime2you.de/314debd8747a6546/2026-12-07-084c82691261af08.txt.gz"
+      }
+    ]
+  },
+  "https://www.joyn.de/serien/elainas-reise": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "2eb198287321ca68",
+        "hf": 2,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0,
+          0,
+          1,
+          0.045766465761382616
+        ],
+        "bild": "www.joyn.de/4e50d85701f2e8e5/2026-12-07-2eb198287321ca68.webp",
+        "text": "www.joyn.de/4e50d85701f2e8e5/2026-12-07-2eb198287321ca68.txt.gz"
+      }
+    ]
+  },
+  "https://www.joyn.de/serien/um-die-welt-mit-willy-fog": {
+    "zuletzt": "2026-12-07",
+    "lesungen": [
+      {
+        "am": "2026-12-07",
+        "hash": "615e07e97feaff36",
+        "hf": 2,
+        "qs": "ok",
+        "bildfassung": 3,
+        "markenfassung": 2,
+        "markierung": [
+          0,
+          0,
+          1,
+          0.04138214051214708
+        ],
+        "bild": "www.joyn.de/a01918d5570f2194/2026-12-07-615e07e97feaff36.webp",
+        "text": "www.joyn.de/a01918d5570f2194/2026-12-07-615e07e97feaff36.txt.gz"
       }
     ]
   }

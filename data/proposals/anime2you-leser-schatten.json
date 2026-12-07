@@ -771,83 +771,23 @@
     },
     {
       "am": "2026-12-07",
-      "leser": 222,
-      "verglichen": 155,
-      "gleich": 152,
+      "leser": 226,
+      "verglichen": 169,
+      "gleich": 166,
       "abweichend": 3,
-      "nurLeser": 67,
-      "nurClaude": 45,
-      "quote": 0.0194,
+      "nurLeser": 57,
+      "nurClaude": 46,
+      "quote": 0.0178,
       "belastbar": 50,
       "widerspruch": 1,
       "deutschJa": 141,
       "ausgelassen": {
-        "kein genauer Tag": 52,
-        "Tag nicht genannt (tag-der-meldung)": 109,
+        "kein genauer Tag": 57,
+        "Tag nicht genannt (tag-der-meldung)": 99,
         "Anbieter nicht eindeutig": 4,
-        "Tag nicht genannt (abgeleitet-kw)": 7
+        "Tag nicht genannt (abgeleitet-kw)": 16
       },
       "faelle": [
-        {
-          "art": "nurLeser",
-          "titel": "A Returner’s Magic Should Be Special",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Battle Spirits [Re] ZEKKAI NO KU",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Dandivine",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Magic Knight Rayearth",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Sasaki and Peeps",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Super Psychic Policeman Chojo",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "The Cold Sato-san is Only Sweet to Me",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "The Detective Is Already Dead",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "The World’s Strongest Witch",
-          "artikel": "1058202",
-          "tag": "2026-10-07"
-        },
         {
           "art": "nurLeser",
           "titel": "Girls und Panzer: Manöver – Mehr Love-Love!",
@@ -1151,9 +1091,72 @@
           "titel": "Miss Kobayashi’s Dragon Maid",
           "artikel": "1080740",
           "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "My Dress-Up Darling",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sailor Moon",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Suzume",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Call of the Night",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Call of the Night",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Overlord: The Sacred Kingdom",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Wolf Girl and Black Prince",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Naruto Shippuden",
+          "artikel": "1079509",
+          "tag": "2026-12-01"
+        },
+        {
+          "art": "abweichend",
+          "titel": "Pokémon Horizonte",
+          "artikel": "1078367",
+          "tag": "2026-12-03",
+          "felder": [
+            "uhrzeit"
+          ]
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Banana Fish",
+          "artikel": "1073600",
+          "tag": "2026-12-10"
         }
       ],
-      "faelleGekappt": 55
+      "faelleGekappt": 46
     }
   ]
 }

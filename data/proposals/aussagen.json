@@ -1,13 +1,15 @@
 {
   "format": 2,
-  "stand": "2026-12-06",
+  "stand": "2026-12-07",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "artikel-abgang-uebersprungen": 5,
-    "block-ohne-felder-und-tag": 32,
-    "stream-anbieter-ohne-plattform": 8,
-    "block-feld-nicht-gelesen": 16,
-    "tv-zeile-unlesbar": 2
+    "tv-zeile-unlesbar": 3,
+    "block-ohne-felder-und-tag": 25,
+    "block-datum-nicht-lesbar": 5,
+    "stream-noch-nicht-verfuegbar": 2,
+    "artikel-mit-einer-aussage-verworfen": 1,
+    "artikel-abgang-uebersprungen": 3,
+    "block-feld-nicht-gelesen": 16
   },
   "aussagen": [
     {
@@ -889,455 +891,6 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 297
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|A Returner’s Magic Should Be Special|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "a2c4408bfd4c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "A Returner’s Magic Should Be Special",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»A Returner’s Magic Should Be Special« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 19:15 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 172192,
-          "name": "A Returner’s Magic Should Be Special: Staffel 2",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 222
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|Battle Spirits [Re] ZEKKAI NO KU||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "a7bbf6f89e4f",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Battle Spirits [Re] ZEKKAI NO KU",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "16:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Battle Spirits [Re] ZEKKAI NO KU«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 16:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 187990,
-          "name": "Battle Spirits [Re] Zekkai No Ku",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 296
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|Dandivine||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "91eb84ab086e",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dandivine",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Dandivine«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 19:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 213068,
-          "name": "Dandivine",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 174
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|Magic Knight Rayearth||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "7495f8b80670",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Magic Knight Rayearth",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "angekuendigt",
-        "woechentlich": true,
-        "zeit": "17:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Hinweis: Synchronisation angekündigt",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Magic Knight Rayearth«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 17:15 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 178868,
-          "name": "Magic Knight Rayearth",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 295
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|Sasaki and Peeps|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "f307f4508de8",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Sasaki and Peeps",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "15:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Sasaki and Peeps« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 15:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 176314,
-          "name": "Sasaki and Peeps Staffel 2",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 319
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|Super Psychic Policeman Chojo||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "5324ea5d1d08",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Super Psychic Policeman Chojo",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "16:45",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Super Psychic Policeman Chojo«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 16:45 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 200294,
-          "name": "Super Psychic Policeman Chojo",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-06",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 291
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|The Cold Sato-san is Only Sweet to Me||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "ce92b5fbce88",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Cold Sato-san is Only Sweet to Me",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "15:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Cold Sato-san is Only Sweet to Me«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 15:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 209502,
-          "name": "The Cold Sato-san is Only Sweet to Me",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-06",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 250
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|The Detective Is Already Dead|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "f3289ade36ad",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Detective Is Already Dead",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "angekuendigt",
-        "woechentlich": true,
-        "zeit": "15:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Hinweis: Synchronisation angekündigt",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Detective Is Already Dead« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 15:30 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 152677,
-          "name": "The Detective Is Already Dead: Staffel 2",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 265
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "b7647864a8c4",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "17:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 17:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 207329,
-          "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-06",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 306
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/|The World’s Strongest Witch||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "815c2fff2f56",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058202/crunchyroll-cold-sato-san-und-mehr/",
-          "veroeffentlicht": "2026-10-07",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The World’s Strongest Witch",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-07",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "15:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The World’s Strongest Witch«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Mittwoch um 15:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 211778,
-          "name": "The World’s Strongest Witch",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-07",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 352
       }
     },
     {
@@ -8849,6 +8402,550 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 321
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Elainas Reise||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "2574d2bc0509",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Elainas Reise",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben MAXX",
+        "folge": "Folge 4-6",
+        "datum": "2026-12-11",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "22:10",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Freitag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Uhrzeit steht mit „ab“",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Elainas Reise\nProSieben MAXX · Folge 4-6 · Freitag ab 22:10 Uhr",
+        "zuordnung": {
+          "anilistId": 112609,
+          "name": "Elainas Reise",
+          "wie": "name-genau",
+          "abstandTage": 2261
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Akame ga KILL!||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "e0616200d0f6",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Akame ga KILL!",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben FUN",
+        "folge": "Folge 6-7",
+        "datum": "2026-12-07",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "20:55",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Montag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Uhrzeit steht mit „ab“",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Akame ga KILL!\nProSieben FUN · Folge 6-7 · Montag ab 20:55 Uhr",
+        "zuordnung": {
+          "anilistId": 20613,
+          "name": "Akame ga Kill: Schwerter der Assassinen",
+          "wie": "name-genau",
+          "abstandTage": 4536
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Dororo||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "b03f8e64a951",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Dororo",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben FUN",
+        "folge": "Folge 14-15",
+        "datum": "2026-12-07",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "21:45",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Montag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Uhrzeit steht mit „ab“",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Dororo\nProSieben FUN · Folge 14-15 · Montag ab 21:45 Uhr",
+        "offen": {
+          "grund": "2 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 101347,
+              "name": "Dororo",
+              "jpStart": "2019-01-07"
+            },
+            {
+              "id": 5760,
+              "name": "Dororo (1969)",
+              "jpStart": "1969-04-06"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "8a3b2080f172",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Pokémon Horizonte: Wunder in Sicht",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "SUPER RTL",
+        "folge": "Folge 3",
+        "datum": "2026-12-12",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "12:55",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Samstag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Pokémon Horizonte: Wunder in Sicht\nSUPER RTL · Folge 3 · Samstag um 12:55 Uhr",
+        "zuordnung": {
+          "anilistId": 158871,
+          "name": "Pokémon Horizonte",
+          "wie": "name-teil",
+          "abstandTage": 1338
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Beyblade X||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "b979adf86df1",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Beyblade X",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "TOGGO plus",
+        "folge": "Folge 128",
+        "datum": "2026-12-12",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "20:40",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Samstag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Beyblade X\nTOGGO plus · Folge 128 · Samstag um 20:40 Uhr",
+        "zuordnung": {
+          "anilistId": 165159,
+          "name": "Beyblade X",
+          "wie": "name-genau",
+          "abstandTage": 1163
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|My Hero Academia: Two Heroes||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "5992abee81ee",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "My Hero Academia: Two Heroes",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben MAXX",
+        "datum": "2026-12-11",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "20:15",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Freitag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "My Hero Academia: Two Heroes\nProSieben MAXX · Freitag um 20:15 Uhr",
+        "zuordnung": {
+          "anilistId": 100723,
+          "name": "My Hero Academia: Two Heroes",
+          "wie": "name-genau",
+          "abstandTage": 3052
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Tokyo Godfathers||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "4250d774bafa",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Tokyo Godfathers",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ZDFneo",
+        "datum": "2026-12-13",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "16:00",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Sonntag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Tokyo Godfathers\nZDFneo · Sonntag um 16:00 Uhr",
+        "zuordnung": {
+          "anilistId": 759,
+          "name": "Tokyo Godfathers",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|YAIBA: Samurai Legend||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "2b1e206e22f9",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "YAIBA: Samurai Legend",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben MAXX",
+        "folge": "Folge 24",
+        "datum": "2026-12-11",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "18:30",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Freitag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "YAIBA: Samurai Legend\nProSieben MAXX · Folge 24 · Freitag um 18:30 Uhr",
+        "zuordnung": {
+          "anilistId": 177476,
+          "name": "Yaiba: Samurai Legend",
+          "wie": "name-genau",
+          "abstandTage": 615
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Solo Leveling||tv|tv",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "e2b22043f408",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Solo Leveling",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben MAXX",
+        "folge": "Folge 25",
+        "datum": "2026-12-11",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "23:40",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 50/2026 und Freitag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Solo Leveling\nProSieben MAXX · Folge 25 · Freitag um 23:40 Uhr",
+        "zuordnung": {
+          "anilistId": 151807,
+          "name": "Solo Leveling",
+          "wie": "name-genau",
+          "abstandTage": 1069
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "4c52daeb1b19",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-06",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2\nStart: Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 209980,
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 374
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Lord of Mysteries|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "706672936d72",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-06",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Lord of Mysteries",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Chinesisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Lord of Mysteries« – Staffel 2\nStart: Januar 2027\nSprache: Chinesisch (UT)\nStream: Crunchyroll, Prime Video",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 374
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Make It an Eternity||start|crunchyroll",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "32f5dca9aa77",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-06",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Make It an Eternity",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Make It an Eternity«\nStart: 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 366
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Spy x Family|Staffel 4|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "cae9278070b6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-06",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spy x Family",
+        "zusatz": "Staffel 4",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Spy x Family« – Staffel 4\nStart: 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 219714,
+          "name": "SPY×FAMILY Season 4",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 401
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Tenkaichi: The Greatest Warrior Under the Rising Sun||start|crunchyroll",
+      "erstGesehen": "2026-12-07",
+      "fingerabdruck": "81092fa15a6b",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-06",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Tenkaichi: The Greatest Warrior Under the Rising Sun«\nStart: April 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 382
       }
     }
   ]

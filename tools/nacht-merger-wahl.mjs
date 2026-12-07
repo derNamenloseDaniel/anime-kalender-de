@@ -11,7 +11,8 @@
  *  4. die Prüfkette (`PR-Prüfkette`) ist am aktuellen Kopf grün, kein anderer Check rot, wartend oder abgebrochen
  *  5. Freigabe für genau diesen Kopf: jüngstes CI-Urteil „ok“ zu seinem Kurz-Hash, oder der Nachtrag des Inhabers
  *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
- *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE
+ *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE. DIRTY allein (`nurDirty`) ist ein Nachzug-Fall: abgenommen
+ *     (`nachzugGrund`), zieht der Läufer die Basis mit Union-Treiber nach (07.12.2026); die Freigabe zählt dann über den Vorgänger-Kopf (`freigabe`)
  */
 import { entscheide } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -53,10 +54,20 @@ function freigabeKopf(kommentare, kopf) {
 /**
  * Freigabe für `kopf` aus den Kommentaren (`{ login, assoc, at, body }`): { frei, weg, grund }.
  * Der Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) gibt frei; sonst entscheidet das jüngste CI-Urteil zu diesem Kopf.
+ * `vorgaenger` (Union-Nachzug, 07.12.2026): Köpfe, von denen `kopf` nur ein reiner Basis-Merge ist (nachgerechnet von `vorgaengerKette` in
+ * `nacht-merger-union.mjs`), der nächste zuerst. Hat `kopf` selbst weder Urteil noch Nachtrag, zählt der nächste Vorgänger, der eins hat;
+ * ist das nicht frei, bleibt es nicht frei.
  */
-export function freigabe(kommentare, kopf) {
+export function freigabe(kommentare, kopf, vorgaenger = []) {
   const eigen = freigabeKopf(kommentare, kopf)
-  return { frei: eigen.frei, weg: eigen.weg, grund: eigen.grund }
+  if (eigen.urteilDa) return { frei: eigen.frei, weg: eigen.weg, grund: eigen.grund }
+  for (const v of vorgaenger) {
+    const f = freigabeKopf(kommentare, v)
+    if (!f.urteilDa) continue
+    if (!f.frei) return { frei: false, weg: null, grund: `${f.grund} am Vorgänger-Kopf ${v.slice(0, 9)}` }
+    return { frei: true, weg: f.weg, grund: `${f.grund.replace(/ zum Kopf$/, '')} zum Vorgänger-Kopf ${v.slice(0, 9)}, Kopf ${kopf.slice(0, 9)} nur Basis-Merge` }
+  }
+  return { frei: false, weg: null, grund: eigen.grund }
 }
 
 const ERFOLG = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL'])
@@ -125,8 +136,8 @@ export function vorabGrund(pr) {
 }
 
 /**
- * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus }.
- * Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt.
+ * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus,
+ * vorgaenger? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt (der Läufer prüft dann Vorgänger-Köpfe).
  */
 export function kandidat(pr) {
   const nein = (grund) => ({ kandidat: false, grund })
@@ -137,9 +148,28 @@ export function kandidat(pr) {
   if (workflow !== undefined) return nein(`berührt ${workflow}: Workflow-PR nur von Hand`)
   const kette = ketteStand(pr.checks)
   if (!kette.gruen) return nein(kette.grund)
-  const frei = freigabe(pr.kommentare, pr.kopf)
-  if (!frei.frei) return nein(frei.grund)
+  const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
+  if (!frei.frei) return { ...nein(frei.grund), freigabeFehlt: true }
   return { kandidat: true, grund: `Stufe ${pr.stufe}, ${kette.grund}, ${frei.grund}`, weg: frei.weg }
+}
+
+/**
+ * DIRTY und sonst nichts, was die Liste schon abweist? Dann prüft der Läufer einen Union-Nachzug (`nachzugGrund`). Daten-PRs, Entwürfe, falsche Basis
+ * und fehlende Review bleiben Abweisungen wie bisher.
+ */
+export const nurDirty = (pr) => pr.mergeStateStatus === 'DIRTY' && vorabGrund({ ...pr, mergeStateStatus: 'CLEAN' }) === null
+
+/**
+ * Darf der Merger die Basis in einen DIRTY-PR mergen und pushen (Union-Nachzug, 07.12.2026)? null = ja, sonst der Grund. Nur abgenommene PRs
+ * (Freigabe zum Kopf oder zu einem Vorgänger, von dem der Kopf nur ein Basis-Merge ist): in einen Zweig, an dem noch gebaut wird, pusht er nie.
+ * Die Kette zählt hier nicht: ein PR mit Konflikt bekommt keine (pull_request-Läufe brauchen den Merge-Ref), sie läuft nach dem Nachzug neu.
+ */
+export function nachzugGrund(pr) {
+  if (pr.fremd === true) return 'Zweig aus einem Fork: nicht nachziehbar'
+  const workflow = pr.pfade.find((p) => p.startsWith(WORKFLOW_ORDNER))
+  if (workflow !== undefined) return `berührt ${workflow}: Workflow-PR nur von Hand`
+  const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
+  return frei.frei ? null : `nicht abgenommen (${frei.grund})`
 }
 
 /** Reihenfolge der Kandidaten: bei rotem Bestandsbau zuerst die, die ihn beheben wollen; sonst der älteste PR zuerst. */

@@ -53,9 +53,9 @@
     "gesperrt": false
   },
   "tmdb-titles": {
-    "lastOk": "2026-11-30T13:25:49.654Z",
-    "lastRun": "2026-11-30T13:25:49.654Z",
-    "lastCount": 358
+    "lastOk": "2026-12-07T05:02:33.460Z",
+    "lastRun": "2026-12-07T05:02:33.460Z",
+    "lastCount": 340
   },
   "motn-changes": {
     "lastOk": "2026-12-07T04:13:06.194Z",
@@ -68,8 +68,8 @@
     "lastCount": 2192
   },
   "tmdb-kino": {
-    "lastOk": "2026-11-30T13:20:58.437Z",
-    "lastRun": "2026-11-30T13:20:58.437Z",
+    "lastOk": "2026-12-07T05:01:06.545Z",
+    "lastRun": "2026-12-07T05:01:06.545Z",
     "lastCount": 2
   },
   "cinestar": {
@@ -78,9 +78,9 @@
     "lastCount": 0
   },
   "tmdb-folgen": {
-    "lastOk": "2026-11-30T13:26:11.848Z",
-    "lastRun": "2026-11-30T13:26:11.848Z",
-    "lastCount": 1040
+    "lastOk": "2026-12-07T05:03:35.391Z",
+    "lastRun": "2026-12-07T05:03:35.391Z",
+    "lastCount": 1043
   },
   "rohfolgen": {
     "lastOk": "2026-12-04T18:24:20.445Z",
@@ -103,14 +103,14 @@
     "lastCount": 1
   },
   "justwatch-audio": {
-    "lastOk": "2026-12-06T04:25:54.323Z",
-    "lastRun": "2026-12-06T04:25:54.323Z",
-    "lastCount": 50
+    "lastOk": "2026-12-07T05:31:17.075Z",
+    "lastRun": "2026-12-07T05:31:17.075Z",
+    "lastCount": 861
   },
   "crunchyroll-offene": {
-    "lastOk": "2026-11-30T13:37:26.533Z",
-    "lastRun": "2026-11-30T13:37:26.533Z",
-    "lastCount": 7
+    "lastOk": "2026-12-07T05:31:30.745Z",
+    "lastRun": "2026-12-07T05:31:30.745Z",
+    "lastCount": 10
   },
   "vorfaelle": {
     "lastOk": "2026-12-07T04:54:29.103Z",
@@ -201,8 +201,8 @@
     "lastCount": 11971
   },
   "anisearch-eintraege": {
-    "lastOk": "2026-11-30T13:35:30.712Z",
-    "lastRun": "2026-11-30T13:35:30.712Z",
+    "lastOk": "2026-12-07T05:11:32.426Z",
+    "lastRun": "2026-12-07T05:11:32.426Z",
     "lastCount": 400
   },
   "anisearch-zuordnung": {
@@ -216,9 +216,9 @@
     "lastCount": 1
   },
   "tmdb-poster": {
-    "lastOk": "2026-11-30T14:48:10.305Z",
-    "lastRun": "2026-11-30T14:48:10.305Z",
-    "lastCount": 350
+    "lastOk": "2026-12-07T05:07:34.980Z",
+    "lastRun": "2026-12-07T05:07:34.980Z",
+    "lastCount": 234
   },
   "anisearch-cover-eigen": {
     "lastOk": "2026-11-04T14:19:55.820Z",
@@ -226,20 +226,19 @@
     "lastCount": 138
   },
   "cartoon-folgen": {
-    "lastOk": "2026-11-30T13:26:12.618Z",
-    "lastRun": "2026-11-30T13:26:12.618Z",
+    "lastOk": "2026-12-07T05:03:43.600Z",
+    "lastRun": "2026-12-07T05:03:43.600Z",
     "lastCount": 368
   },
   "tmdb-banner": {
-    "lastOk": "2026-11-30T14:45:58.303Z",
-    "lastRun": "2026-11-30T14:45:58.303Z",
-    "lastCount": 0,
-    "leerSeit": "2026-11-30T14:45:58.303Z"
+    "lastOk": "2026-12-07T05:05:46.694Z",
+    "lastRun": "2026-12-07T05:05:46.694Z",
+    "lastCount": 3
   },
   "kitsu-folgen": {
-    "lastOk": "2026-11-29T00:38:01.061Z",
-    "lastRun": "2026-11-30T13:31:30.043Z",
-    "lastCount": 0
+    "lastOk": "2026-12-07T05:07:36.778Z",
+    "lastRun": "2026-12-07T05:07:36.778Z",
+    "lastCount": 1
   },
   "anisearch-slugs": {
     "lastOk": "2026-11-30T13:28:01.560Z",

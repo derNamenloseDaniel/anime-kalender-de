@@ -209,6 +209,12 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   pruefe('lauf: Exit 6 schreibt keine ÜBERSPRUNGEN-Zeile für den Nachgezogenen', !w.log.zeilen.some((z) => z.startsWith('ÜBERSPRUNGEN #11')), w.log.zeilen)
 }
 {
+  const sechs = (n) => ({ exit: 6, text: `PR ${n}: Sammelzug: nicht frei – Kopf enthält die zug-Spitze nicht (1 Commits dahinter)` })
+  const w = welt([pr(11), pr(12)], { nachrechnen: { 11: sechs(11), 12: sechs(12) } })
+  lauf(w)
+  pruefe('lauf: zwei Mal Exit 6 -> erster nachgezogen, zweiter wartet mit dem Text aus dem Nachrechnen', nachzuege(w).join() === `nachziehen 11 ${KOPF}` && w.log.zeilen.includes('ÜBERSPRUNGEN #12: nachrechnen Exit 6: PR 12: Sammelzug: nicht frei – Kopf enthält die zug-Spitze nicht (1 Commits dahinter); Nachzug je Lauf nur für den nächsten Kandidaten (#11)'), w.log.zeilen)
+}
+{
   const w = welt([pr(11, { hinterZug: 1 })])
   lauf(w, { trocken: true })
   pruefe('lauf: Trockenlauf zieht nicht nach und sagt es', nachzuege(w).length === 0 && w.log.zeilen.some((z) => z.startsWith('WÜRDE NACHZIEHEN #11')), w.log.zeilen)

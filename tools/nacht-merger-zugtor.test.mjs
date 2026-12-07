@@ -1,11 +1,12 @@
 /**
  * Test zum Tor am PR nach zug (Daniel 07.12.2026: „in zug darf nur gemerged werden, wenn alles grün ist“; Auftrag A): je Torbedingung ein Fall an
  * beiden Toren, Handweg (`pr-nachrechnen` → `zugSperre`, Exit 5/6) und Nacht-Merger (`kandidat`, `lauf` mit Nachzug je Lauf, `hinterZugFeld`).
+ * Auftrag C (07.12.2026, Fälle C1–C3): ein Nachzug je Lauf auf zug für update-branch und Union zusammen, keiner bei Kandidat unterwegs oder laufender Fahrt-Kette.
  * Erwartete Werte stehen fest im Test; Attrappen statt gh, kein Netz, kein echter Bestand.
  */
 import { lauf, zugNachzug } from './nacht-merger.mjs'
-import { echteWelt, hinterZugFeld } from './nacht-merger-welt.mjs'
-import { HINTER_ZUG, kandidat, ketteErfolgGrund, nurHinterZug } from './nacht-merger-wahl.mjs'
+import { echteWelt, hinterZugFeld, ketteFehltStandVon, neuAnstossenVon } from './nacht-merger-welt.mjs'
+import { HINTER_ZUG, fahrtWartetGrund, kandidat, ketteErfolgGrund, ketteFehltUrteil, nurHinterZug, unterwegs, warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain } from './pr-nachrechnen.mjs'
 import { EXIT_HINTER_ZUG, EXIT_ZUG_SPERRE, hinterZugVon } from './pr-nachrechnen-zug.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
@@ -171,7 +172,7 @@ function welt(prs, o = {}) {
     offene: () => prs,
     details: (p) => p,
     leicht: (p) => p,
-    jetzt: () => 1000,
+    jetzt: () => o.jetzt ?? 1000,
     warte: () => {},
     kopfVon: (n) => prs.find((p) => p.nummer === n).kopf,
     nachrechnen: (n) => {
@@ -185,11 +186,40 @@ function welt(prs, o = {}) {
     },
     ankerRot: () => ({ unklar: null, fehler: [] }),
     bauCommittet: () => false,
-    bestandRot: () => false,
+    bestandRot: () => o.bestandRot === true,
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),
     markiere: () => {},
     pruefungLaeuft: () => false,
     uebernahmeAnstossen: () => {},
+    // Auftrag C: `o.stand[n]` = Felder aus zugStand (Error wird geworfen), `o.checks[n]` = Rollup des Fahrt-PR (Error wird geworfen)
+    zugStand: (p) => {
+      log.aufrufe.push(`zugStand ${p.nummer}`)
+      const s = o.stand?.[p.nummer]
+      if (s instanceof Error) throw s
+      return { ...p, ...s }
+    },
+    checksVon: (n) => {
+      log.aufrufe.push(`checksVon ${n}`)
+      const c = o.checks?.[n]
+      if (c instanceof Error) throw c
+      return c ?? []
+    },
+    // Nachbesserung C (07.12.2026): `o.fehlt[n]` = { kopfZeit, angestossen } (Error wird geworfen), `o.anstoss[n]` = Error beim Neuanstoß
+    ketteFehltStand: (p) => {
+      log.aufrufe.push(`ketteFehltStand ${p.nummer}`)
+      const s = o.fehlt?.[p.nummer]
+      if (s instanceof Error) throw s
+      return s ?? {}
+    },
+    neuAnstossen: (n) => {
+      log.aufrufe.push(`neuAnstossen ${n}`)
+      if (o.anstoss?.[n] instanceof Error) throw o.anstoss[n]
+    },
+    vorgaenger: () => [],
+    unionNachziehen: (p, trocken) => {
+      log.aufrufe.push(`nachziehen ${p.nummer} union`)
+      return { art: trocken ? 'trocken' : 'nachgezogen', neu: NEU, unionDateien: [] }
+    },
   }
 }
 const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
@@ -248,6 +278,229 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   pruefe('zugNachzug: abgewiesen -> Zeile mit Tor-Grund und Abweisung', r.log.zeilen.join() === `ÜBERSPRUNGEN #21: ${HINTER_ZUG} (1 Commits dahinter); PR hinter der Basis, update-branch abgewiesen (nicht nachziehbar)`, r.log)
 }
 
+// --- Auftrag C (07.12.2026): ein Nachzug je Lauf auf zug, keiner bei Kandidat unterwegs oder laufender Fahrt-Kette ----------------
+{
+  // Punkt 1: update-branch und Union teilen sich EINEN Nachzug; der erste in der Merge-Reihenfolge (hier der DIRTY-PR, älter)
+  const w = welt([pr(41, { mergeStateStatus: 'DIRTY' }), pr(42, { hinterZug: 1 }), pr(43, { mergeStateStatus: 'DIRTY' })])
+  lauf(w)
+  pruefe('C1: DIRTY und hinter zug zusammen -> genau ein Nachzug, der älteste (#41 per Union)', nachzuege(w).join() === 'nachziehen 41 union', w.log)
+  pruefe('C1: PRs der Nachzug-Liste werden nicht auf „unterwegs“ abgefragt', !w.log.aufrufe.some((a) => a.startsWith('zugStand')), w.log.aufrufe)
+  pruefe('C1: der update-branch-Kandidat wartet mit Grund', w.log.zeilen.includes(`ÜBERSPRUNGEN #42: ${HINTER_ZUG} (1 Commits dahinter): zug nachziehen, dann Kette und Urteil am neuen Kopf; Nachzug je Lauf nur für den nächsten Kandidaten (#41)`), w.log.zeilen)
+  pruefe('C1: der zweite DIRTY-PR wartet mit Grund', w.log.zeilen.includes(`NACHZUG RIEGEL #43 Kopf ${KOPF.slice(0, 9)}: Mergestatus DIRTY, auf zug höchstens ein Nachzug je Lauf (#41), kommt im nächsten Lauf dran`), w.log.zeilen)
+  const v = welt([pr(44, { hinterZug: 1 }), pr(45, { mergeStateStatus: 'DIRTY' })])
+  lauf(v)
+  pruefe('C1: hinter zug älter -> update-branch, Union wartet', nachzuege(v).join() === `nachziehen 44 ${KOPF}` && v.log.zeilen.some((z) => z.startsWith('NACHZUG RIEGEL #45') && z.includes('(#44)')), v.log)
+  // Roter Bestandsbau: der PR, der ihn beheben will, kommt auch beim Nachzug zuerst (Merge-Reihenfolge)
+  const r = welt([pr(46, { hinterZug: 1 }), pr(47, { mergeStateStatus: 'DIRTY', beschreibung: 'Behebt den roten Bestandsbau' })], { bestandRot: true })
+  lauf(r)
+  pruefe('C1: Bestandsbau rot -> Vorrang-PR zuerst nachgezogen', nachzuege(r).join() === 'nachziehen 47 union', r.log)
+  const g = welt([pr(46, { hinterZug: 1 }), pr(47, { mergeStateStatus: 'DIRTY', beschreibung: 'Behebt den roten Bestandsbau' })])
+  lauf(g)
+  pruefe('C1: Bestandsbau grün -> Vorrang-Zeile zählt nicht, der ältere zuerst', nachzuege(g).join() === `nachziehen 46 ${KOPF}`, g.log)
+}
+// Punkt 2: Kandidat unterwegs. #15 war abgenommen (ok zum alten Kopf), hat die zug-Spitze im neuen Kopf und wartet; die Liste weist ihn vorab ab (UNSTABLE)
+const altesOk = { ...urteil, body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**` }
+const unterwegsPr = (o = {}) => pr(15, { kopf: NEU, mergeStateStatus: 'UNSTABLE', ...o })
+const unterwegsStand = (o = {}) => ({ kommentare: [altesOk], checks: [kette('', 'IN_PROGRESS')], hinterZug: 0, ...o })
+// Feste Uhr der Nachbesserung: 07.12.2026 19:45Z; `vor(m)` = ISO-Zeit m Minuten davor
+const T0 = Date.parse('2026-12-07T19:45:00Z')
+const vor = (m) => new Date(T0 - m * 60_000).toISOString()
+{
+  const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand() } })
+  lauf(w)
+  pruefe('C2: Kandidat unterwegs (Kette läuft) -> kein Nachzug', nachzuege(w).length === 0, w.log)
+  pruefe('C2: Zeile NACHZUG WARTET #11: Kandidat #15 unterwegs', w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (wartet auf die Prüfkette)'), w.log.zeilen)
+}
+{
+  const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand({ checks: [kette('SUCCESS')] }) } })
+  lauf(w)
+  pruefe('C2: Kette grün, Urteil zum Kopf fehlt -> unterwegs', nachzuege(w).length === 0 && w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (wartet auf das Prüfer-Urteil)'), w.log.zeilen)
+}
+{
+  // Seit der Nachbesserung (07.12.2026) nur, solange der Kopf jünger als 15 min ist (Fälle N1–N3 unten)
+  const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand({ checks: [] }) }, jetzt: T0, fehlt: { 15: { kopfZeit: vor(1) } } })
+  lauf(w)
+  pruefe('C2: Kette noch nicht gestartet -> unterwegs', nachzuege(w).length === 0 && w.log.zeilen.some((z) => z.startsWith('NACHZUG WARTET #11: Kandidat #15 unterwegs')), w.log.zeilen)
+}
+{
+  const aendern = { ...urteil, at: '2026-12-07T11:00:00Z', body: `**Prüfer-Review** für ${NEU.slice(0, 9)} - Urteil: **aendern**` }
+  const okNeu = { ...urteil, at: '2026-12-07T11:00:00Z', body: `**Prüfer-Review** für ${NEU.slice(0, 9)} - Urteil: **ok**` }
+  const faelle = [
+    ['Kette rot', unterwegsStand({ checks: [kette('FAILURE')] })],
+    ['Kette abgebrochen', unterwegsStand({ checks: [kette('CANCELLED')] })],
+    ['Kette übersprungen', unterwegsStand({ checks: [kette('SKIPPED')] })],
+    ['Urteil aendern zum Kopf', unterwegsStand({ kommentare: [altesOk, aendern] })],
+    ['Kette grün und ok zum Kopf', unterwegsStand({ checks: [kette('SUCCESS')], kommentare: [altesOk, okNeu] })],
+    ['1 Commit hinter zug', unterwegsStand({ hinterZug: 1 })],
+    ['nie abgenommen (PR im Bau)', unterwegsStand({ kommentare: [] })],
+  ]
+  for (const [name, stand] of faelle) {
+    const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: stand } })
+    lauf(w)
+    pruefe(`C2: ${name} -> nicht unterwegs, Nachzug für #11`, nachzuege(w).join() === `nachziehen 11 ${KOPF}` && !w.log.zeilen.some((z) => z.startsWith('NACHZUG WARTET')), w.log)
+  }
+  for (const p of [unterwegsPr({ entwurf: true }), unterwegsPr({ zweig: 'daten/x' }), unterwegsPr({ basis: 'main' }), unterwegsPr({ zugAktiv: false })]) {
+    const w = welt([pr(11, { hinterZug: 1 }), p], { stand: { 15: unterwegsStand() } })
+    lauf(w)
+    pruefe(`C2: Entwurf, Daten-PR, Basis main, Schalter aus zählen nie (${p.zweig}/${p.basis}/${p.entwurf}/${p.zugAktiv})`, nachzuege(w).length === 1 && !w.log.aufrufe.includes('zugStand 15'), w.log)
+  }
+}
+{
+  const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand({ hinterZug: null }) } })
+  lauf(w)
+  pruefe('C2: zug-Stand des Kandidaten unlesbar -> wartet (fail closed)', nachzuege(w).length === 0 && w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 vielleicht unterwegs, zug-Stand am Kopf unlesbar'), w.log.zeilen)
+  const v = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: new Error('HTTP 502: kaputt\nmehr') } })
+  lauf(v)
+  pruefe('C2: Abruf scheitert -> wartet mit erster Fehlerzeile', nachzuege(v).length === 0 && v.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 vielleicht unterwegs, Stand unlesbar (HTTP 502: kaputt)'), v.log.zeilen)
+}
+{
+  // Gelesener Kandidat (Liste ließ ihn durch, Kette läuft): Details aus der Merge-Runde, kein zweiter Abruf
+  // #14 (älter, ungelesen) steht vor #16 in der Liste; gelesene kommen zuerst dran, #14 wird gar nicht abgefragt
+  const w = welt([pr(11, { hinterZug: 1 }), pr(14, { mergeStateStatus: 'UNSTABLE' }), pr(16, { kopf: NEU, kommentare: [altesOk], checks: [kette('', 'IN_PROGRESS')] })])
+  lauf(w)
+  pruefe('C2: gelesener Kandidat unterwegs -> wartet, ohne zugStand-Abruf', nachzuege(w).length === 0 && w.log.zeilen.some((z) => z.startsWith('NACHZUG WARTET #11: Kandidat #16 unterwegs')) && !w.log.aufrufe.some((a) => a.startsWith('zugStand')), w.log)
+}
+{
+  // Nach einem Merge in diesem Lauf enthält kein offener PR die neue Spitze: kein Abruf, Nachzug läuft
+  const w = welt([pr(11, { hinterZug: 1 }), pr(12), unterwegsPr()], { stand: { 15: unterwegsStand() } })
+  lauf(w)
+  pruefe('C2: nach einem Merge im Lauf -> Nachzug ohne Unterwegs-Prüfung', w.log.aufrufe.join() === `nachrechnen 12,merge 12,nachziehen 11 ${KOPF}`, w.log.aufrufe)
+}
+{
+  // Union-Nachzug wartet ebenso
+  const w = welt([pr(41, { mergeStateStatus: 'DIRTY' }), unterwegsPr()], { stand: { 15: unterwegsStand() } })
+  lauf(w)
+  pruefe('C2: DIRTY-PR wartet auch auf den Kandidaten unterwegs', nachzuege(w).length === 0 && w.log.zeilen.includes('NACHZUG WARTET #41: Kandidat #15 unterwegs (wartet auf die Prüfkette)'), w.log.zeilen)
+}
+// Punkt 3: Fahrt-PR (zug-fahrt -> main) mit laufender Prüfkette
+const fahrt = (o = {}) => pr(90, { zweig: 'zug-fahrt', basis: 'main', ...o })
+{
+  const w = welt([pr(11, { hinterZug: 1 }), fahrt()], { checks: { 90: [kette('', 'QUEUED')] } })
+  lauf(w)
+  pruefe('C3: Fahrt-Kette wartet -> kein Nachzug auf zug', nachzuege(w).length === 0 && w.log.zeilen.includes('NACHZUG WARTET #11: Fahrt-PR #90: „PR-Prüfkette“ läuft oder wartet'), w.log.zeilen)
+  const v = welt([pr(11, { hinterZug: 1 }), fahrt()], { checks: { 90: [kette('', 'IN_PROGRESS')] } })
+  lauf(v)
+  pruefe('C3: Fahrt-Kette läuft -> kein Nachzug auf zug', nachzuege(v).length === 0, v.log.zeilen)
+  const n = welt([pr(11, { hinterZug: 1 }), fahrt()])
+  lauf(n)
+  pruefe('C3: Fahrt-PR ohne Kette (gerade geöffnet) -> wartet', nachzuege(n).length === 0 && n.log.zeilen.includes('NACHZUG WARTET #11: Fahrt-PR #90: „PR-Prüfkette“ noch nicht gestartet'), n.log.zeilen)
+  const f = welt([pr(11, { hinterZug: 1 }), fahrt()], { checks: { 90: new Error('HTTP 502') } })
+  lauf(f)
+  pruefe('C3: Fahrt-Kette unlesbar -> wartet', nachzuege(f).length === 0 && f.log.zeilen.includes('NACHZUG WARTET #11: Fahrt-PR #90: Prüfkette unlesbar (HTTP 502)'), f.log.zeilen)
+  for (const fertig of ['SUCCESS', 'FAILURE']) {
+    const g = welt([pr(11, { hinterZug: 1 }), fahrt()], { checks: { 90: [kette(fertig)] } })
+    lauf(g)
+    pruefe(`C3: Fahrt-Kette fertig (${fertig}) -> Nachzug`, nachzuege(g).join() === `nachziehen 11 ${KOPF}`, g.log)
+  }
+  const m = welt([pr(11, { hinterZug: 1 }), fahrt({ basis: 'zug' })], { checks: { 90: [kette('', 'IN_PROGRESS')] } })
+  lauf(m)
+  pruefe('C3: Zweig zug-fahrt mit anderer Basis ist kein Fahrt-PR', !m.log.aufrufe.includes('checksVon 90'), m.log)
+  const ohne = welt([pr(11, { hinterZug: 1 })], { checks: { 90: [kette('', 'IN_PROGRESS')] } })
+  lauf(ohne)
+  pruefe('C3: kein Fahrt-PR offen -> kein Abruf, Nachzug', nachzuege(ohne).length === 1 && !ohne.log.aufrufe.some((a) => a.startsWith('checksVon')), ohne.log)
+}
+{
+  // Basis main bleibt wie sie ist: DIRTY-Ausnahme-PRs auf main warten weder auf Fahrt noch auf Kandidaten
+  const aufMain = (n) => pr(n, { basis: 'main', labels: ['ausnahme'], reviewDecision: 'APPROVED', mergeStateStatus: 'DIRTY' })
+  const w = welt([aufMain(51), aufMain(52), fahrt(), unterwegsPr()], { checks: { 90: [kette('', 'IN_PROGRESS')] }, stand: { 15: unterwegsStand() } })
+  lauf(w)
+  pruefe('C: main-PRs unberührt (zwei Union-Nachzüge, keine Sperre)', nachzuege(w).join() === 'nachziehen 51 union,nachziehen 52 union' && !w.log.zeilen.some((z) => z.startsWith('NACHZUG WARTET')), w.log)
+  // Schalter aus: Basis zug wie vorher (kein Sammelzug-Riegel)
+  const aus = (n) => pr(n, { zugAktiv: false, reviewDecision: 'APPROVED', mergeStateStatus: 'DIRTY' })
+  const s = welt([aus(53), aus(54), fahrt()], { checks: { 90: [kette('', 'IN_PROGRESS')] } })
+  lauf(s)
+  pruefe('C: Schalter aus -> zwei Union-Nachzüge auf zug, keine Sperre', nachzuege(s).join() === 'nachziehen 53 union,nachziehen 54 union' && !s.log.zeilen.some((z) => z.startsWith('NACHZUG WARTET')), s.log)
+}
+
+// --- Nachbesserung C (07.12.2026): Fristen für „unterwegs“ ------------------------------------------------------------------------
+// Anlass: PR 6219 um 19:15:11Z per Union nachgezogen (1d886a88f -> 429a72a47), am neuen Kopf entstand nie ein Lauf „PR-Prüfkette“
+// (auch nicht nach Schließen/Wiederöffnen um 19:27Z). Ohne Frist bliebe 6219 für immer unterwegs: kein PR käme mehr nach zug.
+const ohneKette = (fehlt, o = {}) => welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand({ checks: [] }) }, jetzt: T0, fehlt: { 15: fehlt }, ...o })
+const kopfKurz = NEU.slice(0, 9)
+{
+  // N1: Kette fehlt, Kopf jünger als 15 min -> unterwegs, kein Neuanstoß
+  const w = ohneKette({ kopfZeit: vor(14) })
+  lauf(w)
+  pruefe('N1: Kette fehlt, Kopf 14 min alt -> wartet, kein Neuanstoß', nachzuege(w).length === 0 && !w.log.aufrufe.some((a) => a.startsWith('neuAnstossen')) && w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, Kopf jünger als 15 min)'), w.log)
+}
+{
+  // N1: Kette läuft -> der Kopf-Stand wird gar nicht erst gelesen
+  const w = welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand() }, jetzt: T0 })
+  lauf(w)
+  pruefe('N1: Kette läuft -> kein ketteFehltStand-Abruf', nachzuege(w).length === 0 && !w.log.aufrufe.some((a) => a.startsWith('ketteFehltStand')), w.log)
+}
+{
+  // N2a: Kette fehlt seit 16 min, nie angestoßen -> einmal neu anstoßen, wartet weiter
+  const w = ohneKette({ kopfZeit: vor(16), angestossen: null })
+  lauf(w)
+  pruefe('N2: Kette fehlt nach 16 min -> neu angestoßen, Zeile KETTE FEHLT', w.log.aufrufe.filter((a) => a.startsWith('neuAnstossen')).join() === 'neuAnstossen 15' && w.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: neu angestoßen`), w.log)
+  pruefe('N2: nach dem Neuanstoß wartet der Nachzug', nachzuege(w).length === 0 && w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, neu angestoßen)'), w.log.zeilen)
+  // ein Wiederöffnen vor dem Nachzug-Commit zählt nicht als Neuanstoß dieses Kopfes
+  const alt = ohneKette({ kopfZeit: vor(16), angestossen: vor(30) })
+  lauf(alt)
+  pruefe('N2: Wiederöffnen vor dem Kopf-Commit zählt nicht -> neu angestoßen', alt.log.aufrufe.includes('neuAnstossen 15'), alt.log)
+  const t = ohneKette({ kopfZeit: vor(16) })
+  lauf(t, { trocken: true })
+  pruefe('N2: Trockenlauf stößt nicht an', !t.log.aufrufe.some((a) => a.startsWith('neuAnstossen')) && t.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: wäre neu angestoßen (Trockenlauf)`), t.log)
+  pruefe('N2: Trockenlauf wartet wie der echte Lauf', t.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, neu angestoßen)'), t.log.zeilen)
+  const f = ohneKette({ kopfZeit: vor(16) }, { anstoss: { 15: new Error('HTTP 502: weg\nmehr') } })
+  lauf(f)
+  pruefe('N2: Neuanstoß scheitert -> Zeile, wartet (fail closed)', nachzuege(f).length === 0 && f.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: Neuanstoß gescheitert (HTTP 502: weg)`), f.log.zeilen)
+  pruefe('N2: Neuanstoß scheitert -> Wartegrund nennt es', f.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, Neuanstoß gescheitert)'), f.log.zeilen)
+  const k = ohneKette({ kopfZeit: 'kaputt' })
+  lauf(k)
+  pruefe('N1: Kopf-Zeit unlesbar -> wartet mit Grund', nachzuege(k).length === 0 && k.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 vielleicht unterwegs, Commit-Zeit des Kopfes unlesbar'), k.log.zeilen)
+  // scheitert der Anstoß immer (z. B. Token ohne Schreibrecht), endet „unterwegs“ 30 min nach dem Kopf-Commit; 29 min wartet noch
+  const g = ohneKette({ kopfZeit: vor(30) }, { anstoss: { 15: new Error('HTTP 403: Resource not accessible') } })
+  lauf(g)
+  pruefe('N2: Neuanstoß scheitert, Kopf 30 min alt -> nicht mehr unterwegs, Nachzug für #11', nachzuege(g).join() === `nachziehen 11 ${KOPF}` && g.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: Neuanstoß gescheitert (HTTP 403: Resource not accessible); KETTE FEHLT #15: nicht mehr unterwegs (Kopf älter als 30 min)`), g.log)
+  const h = ohneKette({ kopfZeit: vor(29) }, { anstoss: { 15: new Error('HTTP 403') } })
+  lauf(h)
+  pruefe('N2: Neuanstoß scheitert, Kopf 29 min alt -> wartet', nachzuege(h).length === 0, h.log)
+}
+{
+  // N2b: angestoßen vor 10 min -> wartet, kein zweiter Anstoß; vor 16 min -> nicht mehr unterwegs, #11 zieht nach, #15 bleibt unvermergt
+  const w = ohneKette({ kopfZeit: vor(30), angestossen: vor(10) })
+  lauf(w)
+  pruefe('N2: angestoßen vor 10 min -> wartet ohne zweiten Anstoß', nachzuege(w).length === 0 && !w.log.aufrufe.some((a) => a.startsWith('neuAnstossen')) && w.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, neu angestoßen vor weniger als 15 min)'), w.log)
+  const v = ohneKette({ kopfZeit: vor(31), angestossen: vor(16) })
+  lauf(v)
+  pruefe('N2: 15 min nach dem Neuanstoß ohne Kette -> nicht mehr unterwegs, Nachzug für #11', nachzuege(v).join() === `nachziehen 11 ${KOPF}` && v.log.zeilen.includes(`KETTE FEHLT #15: nicht mehr unterwegs (keine Prüfkette am Kopf ${kopfKurz}, 15 min nach dem Neuanstoß)`), v.log)
+  pruefe('N2: der hängende PR bleibt unvermergt und wird nicht erneut angestoßen', !v.log.aufrufe.some((a) => a === 'merge 15' || a.startsWith('neuAnstossen')), v.log.aufrufe)
+  const u = ohneKette(new Error('HTTP 500: x'))
+  lauf(u)
+  pruefe('N2: Kopf-Stand unlesbar -> wartet (fail closed)', nachzuege(u).length === 0 && u.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 vielleicht unterwegs, Kopf-Stand unlesbar (HTTP 500: x)'), u.log.zeilen)
+}
+{
+  // N3: Kette grün, Urteil fehlt seit über 60 min -> nicht mehr unterwegs
+  const gruen = (m) => welt([pr(11, { hinterZug: 1 }), unterwegsPr()], { stand: { 15: unterwegsStand({ checks: [{ ...kette('SUCCESS'), completedAt: vor(m) }] }) }, jetzt: T0 })
+  const w = gruen(61)
+  lauf(w)
+  pruefe('N3: Kette grün seit 61 min ohne Urteil -> nicht mehr unterwegs, Nachzug für #11', nachzuege(w).join() === `nachziehen 11 ${KOPF}` && w.log.zeilen.includes(`URTEIL FEHLT #15 Kopf ${kopfKurz}: Kette grün seit über 60 min, kein Prüfer-Urteil zum Kopf; nicht mehr unterwegs`), w.log)
+  const v = gruen(59)
+  lauf(v)
+  pruefe('N3: Kette grün seit 59 min ohne Urteil -> wartet', nachzuege(v).length === 0 && v.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (wartet auf das Prüfer-Urteil)'), v.log.zeilen)
+}
+{
+  // Grenzen als reine Funktion (Sekunde vor und nach der Frist)
+  const s = (sek) => new Date(T0 - sek * 1000).toISOString()
+  const kf = (stand) => unterwegs({ kopf: NEU, nummer: 15, kommentare: [altesOk], checks: [], hinterZug: 0, ...stand }, T0)
+  pruefe('Grenze: Kette fehlt ohne Kopf-Stand -> art fehlt', kf({}).art === 'fehlt', kf({}))
+  pruefe('Grenze Kopf: 14:59 jung, 15:00 nicht mehr', ketteFehltUrteil({ kopfZeit: s(899) }, T0, 15, NEU).art === 'ja' && ketteFehltUrteil({ kopfZeit: s(900) }, T0, 15, NEU).art === 'anstossen')
+  pruefe('Grenze Anstoß: 14:59 wartet, 15:00 nicht mehr unterwegs', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(899) }, T0, 15, NEU).art === 'ja' && ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(900) }, T0, 15, NEU).art === 'nein')
+  pruefe('Grenze Anstoß: Wiederöffnen genau zur Kopf-Zeit zählt', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(2000) }, T0, 15, NEU).art === 'nein')
+  pruefe('Kopf-Zeit unlesbar -> unklar', ketteFehltUrteil({ kopfZeit: 'x' }, T0, 15, NEU).art === 'unklar')
+  pruefe('Kette fehlt nach dem Anstoß: Grund', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(900) }, T0, 15, NEU).grund === 'Prüfkette fehlt nach dem Neuanstoß')
+  const gr = (sek) => unterwegs({ kopf: NEU, nummer: 15, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(sek) }], hinterZug: 0 }, T0).art
+  pruefe('Grenze Urteil: 60:00 wartet, 60:01 nicht mehr', gr(3600) === 'ja' && gr(3601) === 'nein')
+  const spaet = unterwegs({ kopf: NEU, nummer: 15, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(3601) }], hinterZug: 0 }, T0)
+  pruefe('Urteil fehlt: Grund', spaet.grund === 'Urteil fehlt seit über 60 min', spaet)
+  const okNeuKopf = { ...urteil, at: '2026-12-07T11:00:00Z', body: `**Prüfer-Review** für ${NEU.slice(0, 9)} - Urteil: **ok**` }
+  const da = unterwegs({ kopf: NEU, kommentare: [altesOk, okNeuKopf], checks: [kette('SUCCESS')], hinterZug: 0 }, T0)
+  pruefe('Kette grün, Urteil zum Kopf da: Grund', da.art === 'nein' && da.grund === 'Kette grün, Urteil zum Kopf da', da)
+  pruefe('Urteil: Ende unlesbar oder ohne Uhr -> wartet wie bisher', unterwegs({ kopf: NEU, kommentare: [altesOk], checks: [kette('SUCCESS')], hinterZug: 0 }, T0).art === 'ja' && unterwegs({ kopf: NEU, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(9999) }], hinterZug: 0 }).art === 'ja')
+}
+
 // --- Welt: hinterZugFeld --------------------------------------------------------------------------------------------------------------
 {
   const gefragt = []
@@ -276,6 +529,103 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   const w = echteWelt({ gh, stufeAus: (args) => (args.at(-1) === '31' ? '{"stufe":0}' : '{"stufe":1}'), repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
   const d = w.details(pr(31, { checks: undefined, kommentare: undefined, hinterZug: undefined }))
   pruefe('echteWelt details: zug-Stand aus compare und Stufe aus pr-stufe', d.hinterZug === 3 && d.stufe === 0 && aufrufe.includes(`api repos/o/r/compare/zug...${KOPF} --jq .behind_by`), { d: { h: d.hinterZug, s: d.stufe }, aufrufe })
+}
+
+{
+  // Verdrahtung zugStand (Auftrag C): Kommentare zuerst; Kette und zug-Stand nur, wenn der PR schon abgenommen war
+  const lauf2 = (kommentarZeilen) => {
+    const aufrufe = []
+    const gh = (args) => {
+      const j = args.join(' ')
+      aufrufe.push(j)
+      if (j.includes('/comments')) return kommentarZeilen
+      if (j.includes('statusCheckRollup')) return JSON.stringify([kette('', 'IN_PROGRESS')])
+      if (j === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by`) return '0\n'
+      throw new Error(`unbekannt: ${j}`)
+    }
+    const w = echteWelt({ gh, repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
+    return { s: w.zugStand(pr(32, { checks: undefined, kommentare: undefined, hinterZug: undefined })), aufrufe }
+  }
+  const frisch = lauf2('')
+  pruefe('echteWelt zugStand: nie abgenommen -> nur die Kommentare (1 Abruf)', frisch.aufrufe.length === 1 && frisch.s.kommentare.length === 0 && frisch.s.hinterZug === undefined, frisch)
+  const ab = lauf2(`${JSON.stringify(altesOk)}\n`)
+  pruefe('echteWelt zugStand: abgenommen -> Kette und zug-Stand dazu (3 Abrufe)', ab.aufrufe.length === 3 && ab.s.hinterZug === 0 && ab.s.checks.length === 1 && unterwegs(ab.s).art === 'ja', ab)
+}
+{
+  const nachtrag = { login: 'derNamenloseDaniel', assoc: 'OWNER', at: '2026-12-07T10:00:00Z', body: `## Nachtrag (Abnahme Dirigent) — Kopf ${KOPF.slice(0, 9)}` }
+  pruefe('warAbgenommen: Nachtrag des Inhabers zählt', warAbgenommen([nachtrag]) === true)
+  pruefe('warAbgenommen: Nachtrag eines anderen oder ohne OWNER zählt nicht', warAbgenommen([{ ...nachtrag, login: 'x' }]) === false && warAbgenommen([{ ...nachtrag, assoc: 'MEMBER' }]) === false)
+  pruefe('warAbgenommen: Urteil aendern zählt nicht, ok-Text eines anderen Nutzers nicht', warAbgenommen([{ ...altesOk, body: altesOk.body.replace('**ok**', '**aendern**') }]) === false && warAbgenommen([{ ...altesOk, login: 'jemand' }]) === false)
+  pruefe('warAbgenommen: „ok, Checks rot“ zählt nicht', warAbgenommen([{ ...altesOk, body: altesOk.body.replace('**ok**', '**ok, Checks rot**') }]) === false)
+  pruefe('unterwegs: Nachtrag als Abnahme, Kette läuft -> ja', unterwegs({ kopf: NEU, kommentare: [nachtrag], checks: [kette('', 'IN_PROGRESS')], hinterZug: 0 }).art === 'ja')
+  pruefe('unterwegs: anderer Check rot, Prüfkette läuft -> nein', unterwegs({ kopf: NEU, kommentare: [altesOk], checks: [kette('', 'IN_PROGRESS'), { __typename: 'CheckRun', name: 'Kette – Logik', workflowName: 'PR-Prüfung', status: 'COMPLETED', conclusion: 'FAILURE', startedAt: '2026-12-07T10:00:00Z' }], hinterZug: 0 }).art === 'nein')
+  pruefe('fahrtWartetGrund: fertig null, läuft Text', fahrtWartetGrund([kette('SUCCESS')]) === null && fahrtWartetGrund([kette('SUCCESS'), { ...kette('', 'IN_PROGRESS'), startedAt: '2026-12-07T11:00:00Z' }]) === '„PR-Prüfkette“ läuft oder wartet')
+}
+{
+  // Verdrahtung der Nachbesserung in der echten Welt: Kopf-Zeit und jüngstes Wiederöffnen (2 Abrufe), Neuanstoß = schließen, öffnen
+  const aufrufe = []
+  const gh = (args) => {
+    const j = args.join(' ')
+    aufrufe.push(j)
+    if (j === `api repos/o/r/commits/${NEU} --jq .commit.committer.date`) return '2026-12-07T19:15:11Z\n'
+    if (j.startsWith('api repos/o/r/issues/6219/events?per_page=100 --paginate --jq')) return '2026-12-07T19:27:40Z\n2026-12-01T08:00:00Z\n'
+    throw new Error(`unbekannt: ${j}`)
+  }
+  const s = ketteFehltStandVon(gh, 'o/r', { nummer: 6219, kopf: NEU })
+  pruefe('ketteFehltStandVon: Kopf-Zeit und jüngstes Wiederöffnen', s.kopfZeit === '2026-12-07T19:15:11Z' && s.angestossen === '2026-12-07T19:27:40Z' && aufrufe.length === 2 && aufrufe[1].includes('select(.event == "reopened")'), { s, aufrufe })
+  const nie = ketteFehltStandVon((a) => (a.join(' ').includes('/events') ? '' : '2026-12-07T19:15:11Z'), 'o/r', { nummer: 1, kopf: NEU })
+  pruefe('ketteFehltStandVon: nie wiedergeöffnet -> leer', nie.angestossen === '', nie)
+  // Anlassfall 6219 mit den echten Zeiten: 19:45 wartet (Anstoß 19:27 jünger als 15 min), 19:43 nicht mehr
+  pruefe('Anlass 6219: 19:40Z wartet, 19:43Z nicht mehr unterwegs', ketteFehltUrteil(s, Date.parse('2026-12-07T19:40:00Z'), 6219, NEU).art === 'ja' && ketteFehltUrteil(s, Date.parse('2026-12-07T19:43:00Z'), 6219, NEU).art === 'nein')
+  const patch = []
+  neuAnstossenVon((a) => patch.push(a.join(' ')), 'o/r', 6219)
+  pruefe('neuAnstossenVon: erst schließen, dann öffnen, Kopf unberührt', patch.join('|') === 'api -X PATCH repos/o/r/pulls/6219 -f state=closed --jq .state|api -X PATCH repos/o/r/pulls/6219 -f state=open --jq .state', patch)
+  let zaehler = 0
+  const zweiter = []
+  neuAnstossenVon((a) => {
+    zweiter.push(a.at(-3))
+    if (a.includes('state=open') && zaehler++ === 0) throw new Error('HTTP 502')
+  }, 'o/r', 6219)
+  pruefe('neuAnstossenVon: Öffnen scheitert einmal -> zweiter Versuch', zweiter.join() === 'state=closed,state=open,state=open', zweiter)
+  let meldung = ''
+  try {
+    neuAnstossenVon((a) => {
+      if (a.includes('state=open')) throw new Error('HTTP 502\nmehr')
+    }, 'o/r', 6219)
+  } catch (e) {
+    meldung = e.message
+  }
+  pruefe('neuAnstossenVon: Öffnen scheitert zweimal -> Fehler „PR geschlossen“', meldung === 'PR geschlossen, Wiederöffnen gescheitert: HTTP 502', meldung)
+  let geoeffnet = false
+  let schliessFehler = ''
+  try {
+    neuAnstossenVon((a) => {
+      if (a.includes('state=closed')) throw new Error('HTTP 403')
+      geoeffnet = true
+    }, 'o/r', 6219)
+  } catch (e) {
+    schliessFehler = e.message
+  }
+  pruefe('neuAnstossenVon: Schließen scheitert -> kein Öffnen, Fehler', geoeffnet === false && schliessFehler === 'HTTP 403', schliessFehler)
+  const echt = []
+  const w = echteWelt({
+    gh: (a) => {
+      const j = a.join(' ')
+      echt.push(j)
+      if (j === `api repos/o/r/commits/${NEU} --jq .commit.committer.date`) return '2026-12-07T19:15:11Z'
+      if (j.startsWith('api repos/o/r/issues/6219/events?')) return '2026-12-07T19:27:40Z\n'
+      if (j.startsWith('api -X PATCH repos/o/r/pulls/6219 ')) return 'open'
+      throw new Error(`unbekannt: ${j}`)
+    },
+    repo: 'o/r',
+    zeileAus: () => {},
+    zugAktiv: () => true,
+  })
+  const ws = w.ketteFehltStand({ nummer: 6219, kopf: NEU })
+  pruefe('echteWelt: ketteFehltStand mit Repo, Kopf und Nummer', ws.kopfZeit === '2026-12-07T19:15:11Z' && ws.angestossen === '2026-12-07T19:27:40Z', { ws, echt })
+  echt.length = 0
+  w.neuAnstossen(6219)
+  pruefe('echteWelt: neuAnstossen schließt und öffnet genau diesen PR', echt.join('|') === 'api -X PATCH repos/o/r/pulls/6219 -f state=closed --jq .state|api -X PATCH repos/o/r/pulls/6219 -f state=open --jq .state', echt)
 }
 
 console.log(fehler === 0 ? `nacht-merger-zugtor.test: ${anzahl} Fälle grün` : `nacht-merger-zugtor.test: ${fehler} von ${anzahl} rot`)

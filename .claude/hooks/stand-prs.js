@@ -304,6 +304,9 @@ function leseZustand(datei) {
 /** { ergebnis, laut? }; das Ergebnis steht auch im Zustand, samt Zeit des letzten Erfolgs (`erfolg`). */
 function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now() } = {}) {
   const p = pfade(env)
+  // Fremder Rechner (Cloud-Sitzung): ohne Daniel-Ordner keine stand.md zu pflegen, still wie daniel-dateien.mjs.
+  // Fehlt nur stand.md im vorhandenen Ordner, bleibt es ein lauter Fehler.
+  if (!fs.existsSync(path.dirname(p.stand))) return { ergebnis: 'übersprungen: kein Daniel-Ordner' }
   const vorher = leseZustand(p.zustand)
   const erfolg = Number(vorher.erfolg) || 0
   if (!input.jetzt && !sollLaufen(input, Number(vorher.t) || 0, jetzt)) return { ergebnis: 'übersprungen' }

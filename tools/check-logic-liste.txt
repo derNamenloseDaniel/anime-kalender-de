@@ -1048,3 +1048,4 @@ pipeline/check-lib-direkt-c.ts
 pipeline/check-lib-direkt-p.ts
 pipeline/check-verpasst.ts
 pipeline/check-verpasst-ansicht.ts
+pipeline/check-anbieter-aus.ts

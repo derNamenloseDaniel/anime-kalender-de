@@ -512,9 +512,14 @@ pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
 pipeline/check-lib-belege-hinweis.ts
+pipeline/check-lib-cr-abbruch-helfer.ts
 pipeline/check-lib-cr-und-trailer.ts
 pipeline/check-lib-direkt-k.ts
+pipeline/check-lib-direkt-j.ts
+pipeline/check-lib-direkt-f.ts
 pipeline/check-lib-direkt-motn-kanal.ts
+pipeline/check-lib-direkt-o.ts
+pipeline/check-lib-direkt-n.ts
 pipeline/check-lib-reine-helfer.ts
 pipeline/check-lib-ungetestet-5.ts
 pipeline/check-lighthouse-laeufe.ts
@@ -1030,3 +1035,4 @@ tools/titel-bei-kuerzung.test.tsx
 tools/wissen-pfade.mjs
 tools/prtext-im-baum.mjs
 pipeline/check-lib-direkt-c.ts
+pipeline/check-lib-direkt-p.ts

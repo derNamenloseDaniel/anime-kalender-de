@@ -924,3 +924,7 @@ Vor jedem Filter oder Ausschluss: Welche Einheit entscheidet (Titel oder Weg), w
 ## App-Zustand messen, nicht erklären (Lehre 02.12.2026)
 
 Vor jeder Erklärung eines App-Zustands („Claude arbeitet noch“) `prozess-register.mjs list` und die Aufgabenliste messen; die Erklärung „mitten in der Antwort“ war falsch, offen war nur ein Hook-Prozess.
+
+## „Gab es nie“ erst nach `git log --all` (Lehre 07.12.2026)
+
+Eine Aussage, eine Datei habe es nie gegeben oder sie liege nirgends im Repo, steht erst nach `git log --all --oneline -- <pfad>` (und bei einem Treffer `git branch -r --contains <commit>`), mit dieser Ausgabe im PR-Text. Ein Blick auf main und ein Commit-Fund belegen das nicht. Anlass: Ablage Schritt 5 (PR 6260) behauptete „tbt-baender-2026-11-24.md gab es nie“; die Datei lag auf Zweig `analyse/tbt-baender-2411` (Commit 404c945836), der Prüfer verlangte den Beleg.

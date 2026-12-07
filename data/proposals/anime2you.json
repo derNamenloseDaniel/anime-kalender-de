@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-07T04:16:52.729Z",
+  "scrapedAt": "2026-12-07T12:02:25.175Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 28,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 48,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
-    "Sprachhinweis älter als 45 Tage": 8
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -23,6 +23,42 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Starttermin der neuen Netflix-Serie »Hirayasumi« steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1081884/starttermin-von-hirayasumi/",
+      "publishedAt": "2026-12-07",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-09",
+          "context": "ute bekannt, dass die Anime-Umsetzung von »Hirayasumi« hierzulande am 9. Januar 2027 um 17:15 Uhr im Simulcast startet. Einen neuen Trailer"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben FUN wiederholt erste »The Promised Neverland«-Staffel",
+      "articleUrl": "https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/",
+      "publishedAt": "2026-12-07",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-21",
+          "context": "olung ab Dezember 2026 »The Promised Neverland« ist demzufolge ab dem 21. Dezember 2026 jeden Montag ab 22:35 Uhr in Doppelfolgen auf ProSie"
+        },
+        {
+          "month": "2026-12",
+          "context": "utscher Vertonung ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 »The Promised Neverland« ist demzufolge ab dem 21. De"
+        }
+      ],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

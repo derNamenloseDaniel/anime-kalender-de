@@ -42,7 +42,17 @@ export function neuSeitGesehen(bis: number | undefined, neueste: number): number
   return bis === undefined ? 0 : Math.max(0, neueste - bis)
 }
 
-type Termin = { titleId: number; date: string; time?: string; episode?: number; platform: string; sichtung?: unknown }
+export type Termin = {
+  titleId: number
+  date: string
+  time?: string
+  episode?: number
+  platform: string
+  sichtung?: unknown
+  releaseType?: string
+  episodeCount?: number
+  katalog?: string
+}
 
 /**
  * Die neueste erschienene Folge eines Titels — nur Streaming, nur schon Erschienenes. Fernsehen
@@ -52,16 +62,28 @@ export function neuesteErschienen(termine: Termin[], titelId: number, heute: str
   let max = 0
   for (const e of termine) {
     if (e.titleId !== titelId) continue
-    const bis = gezaehltBis(e)
+    const bis = gezaehlteFolgen(e)?.[1] ?? 0
     if (bis > max && istErschienen(e, heute, jetzt)) max = bis
   }
   return max
 }
 
-/** Die höchste Folge, die dieser Termin in der Zählung von „gesehen bis“ liefert; 0, wenn er dort nicht zählt. */
-export function gezaehltBis(e: Termin): number {
-  if (!e.episode || e.sichtung || e.platform === 'tv') return 0
-  return e.episode
+/** Fernsehen, Disc und Kino zählen eigene Folgen (oder keine); „gesehen bis“ ist die Nummer des Streams. */
+const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
+
+/**
+ * Die Folgen, die dieser Termin in der Zählung von „gesehen bis“ liefert, von–bis; `undefined`, wenn er dort nicht zählt.
+ * Ein Katalog-Release (`katalog`, ganze Staffel an einem Tag) liefert alle Folgen auf einmal, ein Film ist Folge 1
+ * (wie in `shared/zweitanbieter.ts`). „Im Angebot seit“ ohne Katalog-Urteil zählt nicht: das Datum sagt nicht, wann es erschien.
+ */
+export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefined {
+  if (e.sichtung || NICHT_GEZAEHLT.has(e.platform)) return undefined
+  if (e.releaseType === 'batch' && e.katalog && e.episodeCount) {
+    const von = e.episode ?? 1
+    return [von, von + e.episodeCount - 1]
+  }
+  if (e.releaseType === 'movie') return [1, 1]
+  return e.episode ? [e.episode, e.episode] : undefined
 }
 
 /** Erschienen ist ein Termin ab seinem Tag in Berlin, mit Uhrzeit erst ab dieser; ohne Uhrzeit zählt der ganze Tag. */

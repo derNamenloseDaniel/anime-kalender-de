@@ -314,7 +314,7 @@ export function zugNachzugSperre(welt, z, ausser) {
     if (u.art === 'fehlt') u = ketteFehltFall(welt, z, pr)
     if (u.zeile !== undefined) welt.zeile(u.zeile)
     if (u.art === 'ja') return `Kandidat #${pr.nummer} unterwegs (${u.grund})`
-    if (u.art === 'unklar') return `Kandidat #${pr.nummer} vielleicht unterwegs, ${u.grund}`
+    if (u.art !== 'nein') return `Kandidat #${pr.nummer} vielleicht unterwegs, ${u.grund}`
   }
   return null
 }
@@ -338,7 +338,7 @@ function ketteFehltFall(welt, z, pr) {
     welt.neuAnstossen(pr.nummer)
   } catch (e) {
     const zeile = `${wo}: Neuanstoß gescheitert (${ersteZeile(e)})`
-    if (u.spaet) return { art: 'nein', grund: 'Prüfkette fehlt, Neuanstoß gescheitert', zeile: `${zeile}; KETTE FEHLT #${pr.nummer}: nicht mehr unterwegs (Kopf älter als 30 min)` }
+    if (u.spaet) return { art: 'nein', zeile: `${zeile}; KETTE FEHLT #${pr.nummer}: nicht mehr unterwegs (Kopf älter als 30 min)` }
     return { art: 'ja', grund: 'Prüfkette fehlt, Neuanstoß gescheitert', zeile }
   }
   return { art: 'ja', grund: u.grund, zeile: `${wo}: neu angestoßen` }

@@ -442,9 +442,14 @@ const kopfKurz = NEU.slice(0, 9)
   const t = ohneKette({ kopfZeit: vor(16) })
   lauf(t, { trocken: true })
   pruefe('N2: Trockenlauf stößt nicht an', !t.log.aufrufe.some((a) => a.startsWith('neuAnstossen')) && t.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: wäre neu angestoßen (Trockenlauf)`), t.log)
+  pruefe('N2: Trockenlauf wartet wie der echte Lauf', t.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, neu angestoßen)'), t.log.zeilen)
   const f = ohneKette({ kopfZeit: vor(16) }, { anstoss: { 15: new Error('HTTP 502: weg\nmehr') } })
   lauf(f)
   pruefe('N2: Neuanstoß scheitert -> Zeile, wartet (fail closed)', nachzuege(f).length === 0 && f.log.zeilen.includes(`KETTE FEHLT #15 Kopf ${kopfKurz}: Neuanstoß gescheitert (HTTP 502: weg)`), f.log.zeilen)
+  pruefe('N2: Neuanstoß scheitert -> Wartegrund nennt es', f.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 unterwegs (Prüfkette fehlt, Neuanstoß gescheitert)'), f.log.zeilen)
+  const k = ohneKette({ kopfZeit: 'kaputt' })
+  lauf(k)
+  pruefe('N1: Kopf-Zeit unlesbar -> wartet mit Grund', nachzuege(k).length === 0 && k.log.zeilen.includes('NACHZUG WARTET #11: Kandidat #15 vielleicht unterwegs, Commit-Zeit des Kopfes unlesbar'), k.log.zeilen)
   // scheitert der Anstoß immer (z. B. Token ohne Schreibrecht), endet „unterwegs“ 30 min nach dem Kopf-Commit; 29 min wartet noch
   const g = ohneKette({ kopfZeit: vor(30) }, { anstoss: { 15: new Error('HTTP 403: Resource not accessible') } })
   lauf(g)
@@ -485,8 +490,14 @@ const kopfKurz = NEU.slice(0, 9)
   pruefe('Grenze Anstoß: 14:59 wartet, 15:00 nicht mehr unterwegs', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(899) }, T0, 15, NEU).art === 'ja' && ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(900) }, T0, 15, NEU).art === 'nein')
   pruefe('Grenze Anstoß: Wiederöffnen genau zur Kopf-Zeit zählt', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(2000) }, T0, 15, NEU).art === 'nein')
   pruefe('Kopf-Zeit unlesbar -> unklar', ketteFehltUrteil({ kopfZeit: 'x' }, T0, 15, NEU).art === 'unklar')
+  pruefe('Kette fehlt nach dem Anstoß: Grund', ketteFehltUrteil({ kopfZeit: s(2000), angestossen: s(900) }, T0, 15, NEU).grund === 'Prüfkette fehlt nach dem Neuanstoß')
   const gr = (sek) => unterwegs({ kopf: NEU, nummer: 15, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(sek) }], hinterZug: 0 }, T0).art
   pruefe('Grenze Urteil: 60:00 wartet, 60:01 nicht mehr', gr(3600) === 'ja' && gr(3601) === 'nein')
+  const spaet = unterwegs({ kopf: NEU, nummer: 15, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(3601) }], hinterZug: 0 }, T0)
+  pruefe('Urteil fehlt: Grund', spaet.grund === 'Urteil fehlt seit über 60 min', spaet)
+  const okNeuKopf = { ...urteil, at: '2026-12-07T11:00:00Z', body: `**Prüfer-Review** für ${NEU.slice(0, 9)} - Urteil: **ok**` }
+  const da = unterwegs({ kopf: NEU, kommentare: [altesOk, okNeuKopf], checks: [kette('SUCCESS')], hinterZug: 0 }, T0)
+  pruefe('Kette grün, Urteil zum Kopf da: Grund', da.art === 'nein' && da.grund === 'Kette grün, Urteil zum Kopf da', da)
   pruefe('Urteil: Ende unlesbar oder ohne Uhr -> wartet wie bisher', unterwegs({ kopf: NEU, kommentare: [altesOk], checks: [kette('SUCCESS')], hinterZug: 0 }, T0).art === 'ja' && unterwegs({ kopf: NEU, kommentare: [altesOk], checks: [{ ...kette('SUCCESS'), completedAt: s(9999) }], hinterZug: 0 }).art === 'ja')
 }
 
@@ -593,8 +604,25 @@ const kopfKurz = NEU.slice(0, 9)
     }, 'o/r', 6219)
   } catch {}
   pruefe('neuAnstossenVon: Schließen scheitert -> kein Öffnen, Fehler', geoeffnet === false)
-  const w = echteWelt({ gh: (a) => (a.join(' ').includes('/events') ? '' : '2026-12-07T19:15:11Z'), repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
-  pruefe('echteWelt: ketteFehltStand und neuAnstossen verdrahtet', w.ketteFehltStand({ nummer: 1, kopf: NEU }).kopfZeit === '2026-12-07T19:15:11Z' && typeof w.neuAnstossen === 'function')
+  const echt = []
+  const w = echteWelt({
+    gh: (a) => {
+      const j = a.join(' ')
+      echt.push(j)
+      if (j === `api repos/o/r/commits/${NEU} --jq .commit.committer.date`) return '2026-12-07T19:15:11Z'
+      if (j.startsWith('api repos/o/r/issues/6219/events?')) return '2026-12-07T19:27:40Z\n'
+      if (j.startsWith('api -X PATCH repos/o/r/pulls/6219 ')) return 'open'
+      throw new Error(`unbekannt: ${j}`)
+    },
+    repo: 'o/r',
+    zeileAus: () => {},
+    zugAktiv: () => true,
+  })
+  const ws = w.ketteFehltStand({ nummer: 6219, kopf: NEU })
+  pruefe('echteWelt: ketteFehltStand mit Repo, Kopf und Nummer', ws.kopfZeit === '2026-12-07T19:15:11Z' && ws.angestossen === '2026-12-07T19:27:40Z', { ws, echt })
+  echt.length = 0
+  w.neuAnstossen(6219)
+  pruefe('echteWelt: neuAnstossen schließt und öffnet genau diesen PR', echt.join('|') === 'api -X PATCH repos/o/r/pulls/6219 -f state=closed --jq .state|api -X PATCH repos/o/r/pulls/6219 -f state=open --jq .state', echt)
 }
 
 console.log(fehler === 0 ? `nacht-merger-zugtor.test: ${anzahl} Fälle grün` : `nacht-merger-zugtor.test: ${fehler} von ${anzahl} rot`)

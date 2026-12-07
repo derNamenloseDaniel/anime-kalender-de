@@ -156,7 +156,7 @@ export const warAbgenommen = (kommentare) =>
  * übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“ ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach,
  * fail closed). Fehlt die Kette am Kopf ganz: 'fehlt' (Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
  */
-export function unterwegs(pr, jetzt = Number.NaN) {
+export function unterwegs(pr, jetzt) {
   const nein = (grund) => ({ art: 'nein', grund })
   const kommentare = pr.kommentare ?? []
   if (!warAbgenommen(kommentare)) return nein('nie abgenommen')
@@ -168,7 +168,7 @@ export function unterwegs(pr, jetzt = Number.NaN) {
   if (roteChecks.length > 0) return nein(`Check rot: ${roteChecks.join(', ')}`)
   const erfolg = ketteErfolgGrund(checks)
   if (erfolg === null) return eigen.urteilDa ? nein('Kette grün, Urteil zum Kopf da') : urteilWartet(checks, jetzt, pr)
-  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK)) return { art: 'fehlt', grund: `Check „${PFLICHT_CHECK}“ fehlt am Kopf` }
+  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK)) return { art: 'fehlt' }
   if (/läuft noch$/.test(erfolg)) return { art: 'ja', grund: 'wartet auf die Prüfkette' }
   return nein(erfolg)
 }

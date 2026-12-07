@@ -194,7 +194,7 @@ function urteilWartet(checks, jetzt, pr) {
  * PR, Typ reopened in pr-pruefung.yml); 15 min nach dem Anstoß ohne Lauf: 'nein' (der nächste Kandidat darf nachziehen, der PR bleibt offen und
  * unvermergt). Kopf-Zeit unlesbar: 'unklar'.
  */
-export function ketteFehltUrteil({ kopfZeit, angestossen } = {}, jetzt, nummer, kopf) {
+export function ketteFehltUrteil({ kopfZeit, angestossen }, jetzt, nummer, kopf) {
   const k = Date.parse(kopfZeit ?? '')
   if (!Number.isFinite(k) || !Number.isFinite(jetzt)) return { art: 'unklar', grund: 'Commit-Zeit des Kopfes unlesbar' }
   if (jetzt - k < KETTE_FEHLT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette fehlt, Kopf jünger als 15 min' }

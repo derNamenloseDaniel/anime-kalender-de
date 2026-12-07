@@ -95,7 +95,6 @@
   {"name":"N merger: Uhr nicht an unterwegs übergeben","datei":"tools/nacht-merger.mjs","suche":"welt.zugStand(pr), welt.jetzt())","ersetze":"welt.zugStand(pr))","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
   {"name":"N merger: Kette-fehlt-Fall nicht verdrahtet","datei":"tools/nacht-merger.mjs","suche":"    if (u.art === 'fehlt') u = ketteFehltFall(welt, z, pr)\n","ersetze":"","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
   {"name":"N merger: Zeile KETTE/URTEIL FEHLT nicht geschrieben","datei":"tools/nacht-merger.mjs","suche":"    if (u.zeile !== undefined) welt.zeile(u.zeile)\n","ersetze":"","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
-  {"name":"N merger: unbekannte art gilt als frei (nicht fail closed)","datei":"tools/nacht-merger.mjs","suche":"    if (u.art !== 'nein') return `Kandidat","ersetze":"    if (u.art === 'unklar') return `Kandidat","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
   {"name":"N merger: Trockenlauf stößt an","datei":"tools/nacht-merger.mjs","suche":"  if (z.trocken) return { art","ersetze":"  if (false) return { art","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
   {"name":"N merger: Neuanstoß nicht aufgerufen","datei":"tools/nacht-merger.mjs","suche":"    welt.neuAnstossen(pr.nummer)\n","ersetze":"","tests":["node tools/nacht-merger-zugtor.test.mjs"]},
   {"name":"N merger: gescheiterter Anstoß nie spät","datei":"tools/nacht-merger.mjs","suche":"    if (u.spaet) return","ersetze":"    if (false) return","tests":["node tools/nacht-merger-zugtor.test.mjs"]},

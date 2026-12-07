@@ -65,7 +65,8 @@ export function antwortZeile(gefragt: number, ohneAntwort: number): string {
 
 export type LaufHilfen = {
   ladeSerie: (id: number) => Promise<{ videos: AdnVideo[]; abbruch?: string }>
-  archiviere: (id: number, videos: AdnVideo[]) => void
+  /** `false`: der Abzug wurde nicht abgelegt (nimmt der Serie alle `vde`, `verliertVde`); das alte Archiv bleibt. */
+  archiviere: (id: number, videos: AdnVideo[]) => boolean
   pause: () => Promise<void>
   jetzt: () => string
   log: (text: string) => void
@@ -104,8 +105,12 @@ export async function fragWarteschlange(
       auskunft.entschieden.add(eintrag.id)
       stand[String(eintrag.id)] = h.jetzt()
       const videos = antwort.videos
-      if (videos.length) h.archiviere(eintrag.id, videos)
-      else auskunft.leer?.add(eintrag.id)
+      if (!videos.length) auskunft.leer?.add(eintrag.id)
+      else if (!h.archiviere(eintrag.id, videos)) {
+        // Das Archiv behält den alten Stand, der Katalog muss dasselbe tun: wie eine leere Antwort zählt das für die Ablauffrist (zweiter Lauf in Folge streicht), sofort entfernt wird nichts.
+        auskunft.leer?.add(eintrag.id)
+        h.warn(`⚠ ADN-Katalog ${eintrag.id}: Antwort ohne deutsche Fassung, das Archiv hatte welche — Katalogeintrag bleibt, gestrichen wird erst bei Wiederholung.`)
+      }
       const mitTitel = mitTitelAusAntwort(eintrag, videos)
       const show = mitTitel.title ? katalogShowAus(mitTitel, videos) : undefined
       if (show) out.push(show)

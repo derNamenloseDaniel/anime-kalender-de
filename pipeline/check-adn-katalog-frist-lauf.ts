@@ -11,6 +11,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { gzipSync } from 'node:zlib'
 
 type Video = { id: number; shortNumber: string; languages: string[]; releaseDate: string }
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -36,9 +37,14 @@ const show = (showId: number) => ({
 })
 
 /** Fragt die ersten `gefragt` Serien (die übrigen tragen einen frischen Stempel); `status` setzt Antworten je Kennung, `zaehler` ist der Zählerstand davor. */
-function lauf(gefragt: number, status: string, zaehler?: Record<string, number>) {
+function lauf(gefragt: number, status: string, zaehler?: Record<string, number>, ohneVde = false) {
   const kulisse = mkdtempSync(join(tmpdir(), 'adn-frist-'))
   try {
+    // `ohneVde`: ADN antwortet auf jede Serie nur mit Untertiteln, das alte Archiv von 6001 hat `vde` (Sprachriegel `verliertVde` legt den Abzug nicht ab).
+    if (ohneVde) {
+      mkdirSync(join(kulisse, 'data', 'adn-raw'), { recursive: true })
+      writeFileSync(join(kulisse, 'data', 'adn-raw', '6001.json.gz'), gzipSync(JSON.stringify({ showId: 6001, videos: DEUTSCH })))
+    }
     mkdirSync(join(kulisse, 'data', 'curated'), { recursive: true })
     writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
     const katalog = join(kulisse, 'data', 'adn-catalog.json')
@@ -48,7 +54,7 @@ function lauf(gefragt: number, status: string, zaehler?: Record<string, number>)
     const zaehlerPfad = join(kulisse, 'data', 'adn-leer-folge.json')
     if (zaehler) writeFileSync(zaehlerPfad, JSON.stringify(zaehler))
     const antwort = join(kulisse, 'antwort.json')
-    writeFileSync(antwort, JSON.stringify(DEUTSCH))
+    writeFileSync(antwort, JSON.stringify(ohneVde ? DEUTSCH.map((v) => ({ ...v, languages: ['vostde'] })) : DEUTSCH))
     const l = spawnSync(process.execPath, [tsx, '--import', mock, join(wurzel, 'pipeline/fetch-adn.ts'), '--catalog', '--limit', String(gefragt)], {
       cwd: wurzel,
       encoding: 'utf8',
@@ -97,6 +103,15 @@ pruefe('bei rot läuft der Zähler weiter (2), nichts Neues gestrichen', JSON.st
 const alleLeer = lauf(20, ALLE.map((id) => `${id}:404`).join(','), Object.fromEntries(ALLE.map((id) => [String(id), 1])))
 pruefe('alle leer im zweiten Lauf: Katalog bleibt 20', alleLeer.ids.length === 20, alleLeer.ids.length)
 pruefe('alle leer im zweiten Lauf: Lauf rot', alleLeer.l.status === 1, alleLeer.l.status)
+
+// Abzug ohne vde bei altem Archiv mit vde (07.12.2026: sechs Serien fielen so sofort aus dem Katalog, das Archiv blieb): wie eine leere Antwort, erst die zweite in Folge streicht.
+const f = lauf(1, '', undefined, true)
+pruefe('Abzug ohne vde, Archiv mit vde: Lauf endet regulär', laeuft(f), f.ausgabe.slice(-400))
+pruefe('Abzug ohne vde: Serie bleibt im Katalog', f.ids.length === 20 && f.ids.includes(6001), f.ids)
+pruefe('Abzug ohne vde: Zähler 1', JSON.stringify(f.zaehlerNachher) === '{"6001":1}', f.zaehlerNachher)
+pruefe('Abzug ohne vde: Laufprotokoll warnt mit Kennung', f.ausgabe.includes('ADN-Katalog 6001: Antwort ohne deutsche Fassung'), f.ausgabe.slice(-600))
+const g = lauf(1, '', { '6001': 1 }, true)
+pruefe('zweiter Abzug ohne vde in Folge: Serie gestrichen (echter Rückzug)', g.ids.length === 19 && !g.ids.includes(6001), g.ids)
 
 console.log()
 if (fehler) {

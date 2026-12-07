@@ -10,6 +10,7 @@ import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
+import { warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { hinterZugVon } from './pr-nachrechnen-zug.mjs'
@@ -151,6 +152,44 @@ export function hinterZugFeld(gh, repo, pr) {
   }
 }
 
+/**
+ * Stand eines offenen zug-PR für `unterwegs` (Auftrag C, 07.12.2026): erst die Kommentare (1 Abruf); Prüfkette und zug-Stand nur bei einem PR, der
+ * schon abgenommen war (2 weitere). Abruffehler bei Kommentaren oder Kette werden geworfen, der zug-Stand wird null (beides: „unklar“ beim Läufer).
+ */
+export function zugStandVon(welt, gh, repo, pr) {
+  const kommentare = welt.kommentareVon(pr.nummer)
+  if (!warAbgenommen(kommentare)) return { ...pr, kommentare }
+  return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr) }
+}
+
+/**
+ * Kopf-Stand eines Kandidaten ohne Prüfkette (Nachbesserung C, 07.12.2026; 2 REST-Abrufe): Committer-Datum des Kopfes und das jüngste Wiederöffnen
+ * des PR (Ereignis `reopened`, '' = nie). Abruffehler werden geworfen (beim Läufer „vielleicht unterwegs“).
+ */
+export function ketteFehltStandVon(gh, repo, pr) {
+  const kopfZeit = gh(['api', `repos/${repo}/commits/${pr.kopf}`, '--jq', '.commit.committer.date']).trim()
+  const auf = zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/events?per_page=100`, '--paginate', '--jq', '.[] | select(.event == "reopened") | .created_at']))
+  return { kopfZeit, angestossen: auf.sort().at(-1) ?? '' }
+}
+
+/**
+ * Prüfkette neu anstoßen, Kopf unverändert: PR per REST schließen und wieder öffnen (`reopened` ist in pr-pruefung.yml ein Auslöser; der Merger
+ * nutzt `NACHT_MERGER_TOKEN`, dessen Ereignisse Workflows starten). Scheitert das Öffnen, ein zweiter Versuch; dann Fehler mit „PR geschlossen“.
+ */
+export function neuAnstossenVon(gh, repo, n) {
+  const setze = (state) => gh(['api', '-X', 'PATCH', `repos/${repo}/pulls/${n}`, '-f', `state=${state}`, '--jq', '.state'])
+  setze('closed')
+  try {
+    setze('open')
+  } catch {
+    try {
+      setze('open')
+    } catch (e) {
+      throw new Error(`PR geschlossen, Wiederöffnen gescheitert: ${String(e?.message ?? e).split('\n')[0]}`)
+    }
+  }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -185,14 +224,21 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       }))
     },
     ...nachzugWelt(repo, gitToken),
+    // `statusCheckRollup` eines PR (alle Läufe am Kopf)
+    checksVon: (n) => JSON.parse(gh(['pr', 'view', String(n), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
+    // Kommentare eines PR als { login, assoc, at, body }
+    kommentareVon: (n) => zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
     leicht: (pr) => ({
       ...pr,
       pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])),
-      checks: JSON.parse(gh(['pr', 'view', String(pr.nummer), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
-      kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
+      checks: welt.checksVon(pr.nummer),
+      kommentare: welt.kommentareVon(pr.nummer),
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
+    zugStand: (pr) => zugStandVon(welt, gh, repo, pr),
+    ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
+    neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),
     warte: schlafe,
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)

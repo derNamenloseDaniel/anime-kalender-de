@@ -1,7 +1,7 @@
 {
   "format": 1,
   "hinweis": "Schattenprotokoll der Leser-Aussagen gegen Claude (Schalter ANIME2YOU_LESER_SCHARF, Vorgabe aus). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < 3 % an 14 Tagen in Folge bei mindestens 20 Paaren. Ein Lauf je Tag, der letzte des Tages gilt.",
-  "tageUnterGrenze": 2,
+  "tageUnterGrenze": 3,
   "abnahmeErfuellt": false,
   "laeufe": [
     {
@@ -768,6 +768,395 @@
         }
       ],
       "faelleGekappt": 55
+    },
+    {
+      "am": "2026-12-07",
+      "leser": 226,
+      "verglichen": 169,
+      "gleich": 166,
+      "abweichend": 3,
+      "nurLeser": 57,
+      "nurClaude": 46,
+      "quote": 0.0178,
+      "belastbar": 50,
+      "widerspruch": 1,
+      "deutschJa": 141,
+      "ausgelassen": {
+        "kein genauer Tag": 57,
+        "Tag nicht genannt (tag-der-meldung)": 99,
+        "Anbieter nicht eindeutig": 4,
+        "Tag nicht genannt (abgeleitet-kw)": 16
+      },
+      "faelle": [
+        {
+          "art": "nurLeser",
+          "titel": "Girls und Panzer: Manöver – Mehr Love-Love!",
+          "artikel": "1060669",
+          "tag": "2026-10-13"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Magical Girl Raising Project Restart",
+          "artikel": "1060669",
+          "tag": "2026-10-13"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Dreamland",
+          "artikel": "1062283",
+          "tag": "2026-10-19"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "M.A.S.K.",
+          "artikel": "1065078",
+          "tag": "2026-11-01"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Forsaken Saintess and Her Foodie Road Trip in Another World",
+          "artikel": "1065078",
+          "tag": "2026-11-01"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Angel’s Egg",
+          "artikel": "1065078",
+          "tag": "2026-11-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Shaman King",
+          "artikel": "1065078",
+          "tag": "2026-11-12"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Wolf Girl and Black Prince",
+          "artikel": "1065078",
+          "tag": "2026-11-19"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Call of the Night",
+          "artikel": "1065078",
+          "tag": "2026-11-20"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "The Most Heretical Last Boss Queen",
+          "artikel": "1065078",
+          "tag": "2026-11-26"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Goblin Slayer II",
+          "artikel": "1066653",
+          "tag": "2026-11-01"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Shin-chan Spin-off: Alien vs. Shinnosuke",
+          "artikel": "1066653",
+          "tag": "2026-11-01"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 1",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 2",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 3",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 4",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 5",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "K: Seven Stories – Movie 6",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Kanon",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "No Game No Life Zero",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Star Blazers 2199 – Space Battleship Yamato – Odyssey of the Celestial Arc",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Tada Never Falls in Love",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Tico: Ein toller Freund",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "To Love Ru: Darkness",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Z wie Zorro – Der Film",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Z wie Zorro",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Zorros Geheimnis",
+          "artikel": "1066831",
+          "tag": "2026-11-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Devils‘ Crest",
+          "artikel": "1068059",
+          "tag": "2026-11-06"
+        },
+        {
+          "art": "abweichend",
+          "titel": "Black Clover Second Season",
+          "artikel": "1068951",
+          "felder": [
+            "uhrzeit"
+          ]
+        },
+        {
+          "art": "nurLeser",
+          "titel": "ANI-ROCK FES. 2024: My Hero Academia PLUS ULTRA LIVE",
+          "artikel": "1068951"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Detektiv Conan",
+          "artikel": "1070797",
+          "tag": "2026-11-12"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Fafner",
+          "artikel": "1070797",
+          "tag": "2026-11-12"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Overlord: The Sacred Kingdom",
+          "artikel": "1074092",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Chrono Crusade",
+          "artikel": "1074092",
+          "tag": "2026-12-10"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Gunslinger Girl: Il Teatrino",
+          "artikel": "1074092",
+          "tag": "2026-12-17"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Berserk",
+          "artikel": "1074092",
+          "tag": "2026-12-24"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Peter Pan",
+          "artikel": "1074092",
+          "tag": "2026-12-24"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Trinity Blood",
+          "artikel": "1074092",
+          "tag": "2026-12-31"
+        },
+        {
+          "art": "abweichend",
+          "titel": "Durarara!! x2",
+          "artikel": "1077624",
+          "tag": "2026-12-21",
+          "felder": [
+            "deutsch"
+          ]
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+          "artikel": "1073600",
+          "tag": "2026-12-18"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+          "artikel": "1073600",
+          "tag": "2026-12-18"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+          "artikel": "1073600",
+          "tag": "2026-12-18"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+          "artikel": "1073600",
+          "tag": "2026-12-18"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Detektiv Conan: Das 1-Million-Dollar-Pentagram",
+          "artikel": "1080994",
+          "tag": "2026-12-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Elainas Reise – The Wandering Witch",
+          "artikel": "1080994",
+          "tag": "2026-12-05"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "A Silent Voice",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Jujutsu Kaisen",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Kaiju No. 8",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Miss Kobayashi’s Dragon Maid",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Miss Kobayashi’s Dragon Maid",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "My Dress-Up Darling",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sailor Moon",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Suzume",
+          "artikel": "1080740",
+          "tag": "2026-12-04"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Call of the Night",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Call of the Night",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Overlord: The Sacred Kingdom",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Wolf Girl and Black Prince",
+          "artikel": "1080180",
+          "tag": "2026-12-03"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Naruto Shippuden",
+          "artikel": "1079509",
+          "tag": "2026-12-01"
+        },
+        {
+          "art": "abweichend",
+          "titel": "Pokémon Horizonte",
+          "artikel": "1078367",
+          "tag": "2026-12-03",
+          "felder": [
+            "uhrzeit"
+          ]
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Banana Fish",
+          "artikel": "1073600",
+          "tag": "2026-12-10"
+        }
+      ],
+      "faelleGekappt": 46
     }
   ]
 }

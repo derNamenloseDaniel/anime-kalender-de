@@ -2,10 +2,14 @@
  * Echte Seiteneffekte des Nacht-Mergers (`gh`, `pr-stufe`, `pr-nachrechnen`); die Regeln stehen in `nacht-merger-wahl.mjs`, der Ablauf in
  * `nacht-merger.mjs`. Nur Node-Bordmittel und Werkzeuge aus tools/: der Workflow läuft ohne `npm ci`.
  */
-import { appendFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { appendFileSync, mkdirSync, mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
@@ -89,7 +93,51 @@ export function mitLaufSpeicher(gh, gemergt = new Set()) {
   }
 }
 
-export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv } = {}) {
+/** Frist je git-Aufruf (Abruf ohne Blobs: 3 s für den ganzen zug-Verlauf, gemessen 07.12.2026 in der Cloud-Sitzung; der Rest ist Reserve). */
+export const GIT_LIMIT_MS = 120_000
+
+/** git in `ordner`; die Umgebung des Prozesses plus `grundEnv` (Token) plus die des Aufrufs. Rückgabe { status, stdout, stderr }, wirft nur, wenn git nicht startet. */
+export function gitIn(ordner, grundEnv = {}) {
+  return (args, { env = {} } = {}) => {
+    const r = spawnSync('git', ['-C', ordner, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: GIT_LIMIT_MS, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...grundEnv, ...env } })
+    if (r.error) throw r.error
+    return { status: r.status, stdout: r.stdout, stderr: r.stderr }
+  }
+}
+
+/** Leeres bare-Repo im Temp-Ordner mit `origin` = dieses Repo auf GitHub, ohne Blobs (Promisor: git lädt fehlende Blobs bei Bedarf nach). */
+export function arbeitsRepoAnlegen(repo, token, ordner = mkdtempSync(join(tmpdir(), 'nacht-merger-'))) {
+  mkdirSync(ordner, { recursive: true })
+  const git = gitIn(ordner, tokenEnv(token))
+  const schritte = [['init', '-q', '--bare'], ['remote', 'add', 'origin', `https://github.com/${repo}.git`], ['config', 'remote.origin.promisor', 'true'], ['config', 'remote.origin.partialclonefilter', 'blob:none']]
+  for (const args of schritte) {
+    const r = git(args)
+    if (r.status !== 0) throw new Error(`Arbeits-Repo: git ${args[0]} Exit ${r.status}: ${r.stderr.split('\n')[0]}`)
+  }
+  return git
+}
+
+/**
+ * Union-Nachzug und Vorgänger-Köpfe der echten Welt (`nacht-merger-union.mjs`): ein Arbeits-Repo je Lauf, erst beim ersten Bedarf angelegt.
+ * `vorgaenger(pr)`: [] auch, wenn der Zweig inzwischen einen anderen Kopf hat.
+ */
+export function nachzugWelt(repo, token, anlegen = arbeitsRepoAnlegen) {
+  let arbeitsRepo = null
+  const arbeitsGit = () => {
+    arbeitsRepo ??= anlegen(repo, token)
+    return arbeitsRepo
+  }
+  return {
+    vorgaenger: (pr) => {
+      const git = arbeitsGit()
+      const { kopf } = holen(git, { basis: pr.basis, zweig: pr.zweig })
+      return kopf === pr.kopf ? vorgaengerKette(git, kopf, `refs/remotes/origin/${pr.basis}`) : []
+    },
+    unionNachziehen: (pr, trocken) => unionNachzug(arbeitsGit(), pr, { trocken }),
+  }
+}
+
+export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
@@ -104,7 +152,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     offene: () => {
       // Schalter aus dem Checkout (der Merger läuft auf main): einmal je Liste, nicht je PR
       const aktiv = zugAktiv()
-      return JSON.parse(gh(['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'number,title,body,headRefOid,headRefName,baseRefName,labels,isDraft,createdAt,reviewDecision,mergeStateStatus,changedFiles'])).map((p) => ({
+      return JSON.parse(gh(['pr', 'list', '--state', 'open', '--limit', '100', '--json', 'number,title,body,headRefOid,headRefName,baseRefName,labels,isDraft,createdAt,reviewDecision,mergeStateStatus,changedFiles,isCrossRepository'])).map((p) => ({
         nummer: p.number,
         titel: p.title,
         beschreibung: p.body ?? '',
@@ -119,8 +167,10 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
         basis: p.baseRefName,
         labels: (p.labels ?? []).map((l) => l.name),
         zugAktiv: aktiv,
+        fremd: p.isCrossRepository === true,
       }))
     },
+    ...nachzugWelt(repo, gitToken),
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
     leicht: (pr) => ({
       ...pr,

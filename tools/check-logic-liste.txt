@@ -47,6 +47,7 @@ pipeline/check-adresse-kern.ts
 pipeline/check-adressen-schreiben.ts
 pipeline/check-adressen.ts
 pipeline/check-ak-umleitung-lauf.ts
+pipeline/check-ansicht-seiten.ts
 pipeline/check-ak-umleitung-versatz.ts
 pipeline/check-akibapass-sprache.ts
 pipeline/check-aktive-chips.ts

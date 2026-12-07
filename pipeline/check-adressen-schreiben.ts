@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
-import { ersetzeAdresse, liesAdresse, navigiere, schreiber, syncSharePath, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
+import { ersetzeAdresse, liesAdresse, navigiere, panelUnterlegen, schreiber, syncSharePath, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
 import { todayIso } from '../shared/time.ts'
 
 let verletzt = 0
@@ -91,6 +91,52 @@ pruefe('navigate behält den offenen Titel', neueRoute.length === 1 && neueRoute
 t = umgebung('/t/15957/', '#/woche', { panel: true })
 schreiber(route(15957), (r) => void neueRoute.push(r), () => t.umg).navigate({ title: undefined })
 pruefe('navigate kennt das offene Panel: Schließen geht einen Schritt zurück', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'zurueck', t.aufrufe)
+
+console.log('\nReiter mit eigener Seite: Verpasst steht unter /verpasst/, die übrigen unter / (07.12.2026):')
+const verpasst = (titel?: number): AppRoute => ({ ...route(titel), view: 'verpasst' }) as AppRoute
+t = umgebung('/', '#/verpasst')
+syncSharePath(undefined, t.umg, 'verpasst')
+pruefe('Wurzel mit #/verpasst → /verpasst/#/verpasst', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'ersetzt' && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
+t = umgebung('/verpasst/', '#/verpasst')
+syncSharePath(undefined, t.umg, 'verpasst')
+pruefe('… schon richtig: nichts geschrieben', t.aufrufe.length === 0, t.aufrufe)
+t = umgebung('/', '#/woche')
+schreiber(route(), () => {}, () => t.umg).navigate({ view: 'verpasst' })
+pruefe('Reiter Verpasst wählen: Pfad /verpasst/, dann Hash #/verpasst', t.aufrufe.at(-1)?.[1] === '/verpasst/#/woche' && t.umg.ort.hash === '#/verpasst', [t.aufrufe, t.umg.ort.hash])
+t = umgebung('/verpasst/', '#/verpasst')
+schreiber(verpasst(), () => {}, () => t.umg).navigate({ view: 'woche' })
+pruefe('Zurück zur Woche: Pfad wieder /', t.aufrufe.at(-1)?.[1] === '/#/verpasst' && t.umg.ort.hash === '#/woche', [t.aufrufe, t.umg.ort.hash])
+t = umgebung('/verpasst/', '#/verpasst')
+schreiber(verpasst(), () => {}, () => t.umg).navigate({ view: 'datenbank' })
+pruefe('… ebenso zur Datenbank', t.aufrufe.at(-1)?.[1] === '/#/verpasst' && t.umg.ort.hash.startsWith('#/datenbank'), [t.aufrufe, t.umg.ort.hash])
+t = umgebung('/verpasst/', '#/verpasst')
+navigiere(verpasst(), { title: 15957 }, verpasst(15957), t.umg, () => {})
+pruefe('Panel öffnen in Verpasst: Eintrag unter /verpasst/ (den Titel-Pfad schreibt das Panel)', t.aufrufe[0]?.[0] === 'neu' && t.aufrufe[0][1] === '/verpasst/#/verpasst?t=15957', t.aufrufe)
+t = umgebung('/t/15957/', '#/verpasst', { panel: true, tief: true })
+navigiere(verpasst(15957), { title: undefined }, verpasst(), t.umg, () => {})
+pruefe('Panel schließen (geteilter Titel-Link in Verpasst): zurück auf /verpasst/', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
+t = umgebung('/t/15957/', '#/verpasst')
+navigiere(verpasst(15957), { title: undefined }, verpasst(), t.umg, () => {})
+pruefe('Panel schließen ohne Verlaufseintrag: Pfad /verpasst/', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
+t = umgebung('/', '#/verpasst?t=15957')
+syncSharePath('15957', t.umg, 'verpasst')
+pruefe('Offener Titel gewinnt vor dem Reiter-Pfad', t.aufrufe[0]?.[1] === '/t/15957/#/verpasst', t.aufrufe)
+t = umgebung('/t/15957/', '#/verpasst')
+panelUnterlegen(verpasst(15957), t.umg)
+pruefe('Geteilter Titel-Link in Verpasst: darunter liegt /verpasst/, darüber der Link', t.aufrufe.length === 2 && t.aufrufe[0]![1] === '/verpasst/#/verpasst' && t.aufrufe[1]![0] === 'neu' && t.aufrufe[1]![1] === '/t/15957/#/verpasst', t.aufrufe)
+t = umgebung('/t/15957/', '#/woche')
+panelUnterlegen(route(15957), t.umg)
+pruefe('… in der Woche liegt / darunter', t.aufrufe[0]?.[1] === '/#/woche', t.aufrufe)
+t = umgebung('/t/15957/', '#/verpasst', { panel: true })
+panelUnterlegen(verpasst(15957), t.umg)
+pruefe('… mit eigenem Panel-Eintrag nichts unterlegen', t.aufrufe.length === 0, t.aufrufe)
+pruefe('useRoute unterlegt beim Laden', aufrufeIn('useRoute', 'panelUnterlegen').length === 1)
+const effekt = aufrufeIn('useRoute', 'syncSharePath')
+pruefe('useRoute gibt die Ansicht an syncSharePath (Laden, Zurück)', effekt.length === 1 && effekt[0]!.arguments.at(-1)?.getText() === 'route.view', effekt.map((a) => a.getText()))
+/* Der Effekt muss auch beim reinen Reiterwechsel (Zurück per popstate) laufen: route.view gehört ins Abhängigkeitsfeld. */
+const syncEffekt = aufrufeIn('useRoute', 'useEffect').find((e) => e.arguments[0]?.getText().includes('syncSharePath('))
+const felder = syncEffekt?.arguments[1] && ts.isArrayLiteralExpression(syncEffekt.arguments[1]) ? syncEffekt.arguments[1].elements.map((e) => e.getText()) : []
+pruefe('… und läuft bei Wechsel von Titel oder Ansicht', felder.includes('route.title') && felder.includes('route.view'), felder)
 
 console.log('\nFilterfenster: Chip-Klicks legen keinen Verlaufseintrag an:')
 const dbRoute = (filters = EMPTY_FILTERS, titel?: number): AppRoute => ({ ...route(titel), view: 'datenbank', filters }) as AppRoute

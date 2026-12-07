@@ -15,6 +15,8 @@ import { SITE } from './lib/titel-seite.ts'
 import { plakatMasse, vorschauMaengel } from './lib/titel-vorschau.ts'
 import { plakatVorschauMaengel, standardTrotzCover, standardTrotzCoverMaengel } from './lib/plakat-vorschau-wache.ts'
 import { iconSeitenMaengel } from '../tools/icon-kennung.mjs'
+import { ANSICHT_SEITEN } from '../shared/ansicht-seiten.ts'
+import { ansichtSeitenMaengel } from './lib/ansicht-seiten.ts'
 
 const MAX_KLICKS = 3
 
@@ -156,9 +158,16 @@ function coverVorschauMaengel(titel: Title[]): string[] {
   return standardTrotzCoverMaengel(seiten, SITE, STANDARD_TROTZ_COVER_HOECHSTENS)
 }
 
+/** Jeder Reiter mit eigener Seite (`/verpasst/`): Vorschau vollständig, Markenbild im dist, Weiterleitung auf seinen Hash. */
+function reiterSeitenMaengel(): string[] {
+  const mangel = ansichtSeitenMaengel(DIST, SITE)
+  console.log(`[teilseiten] Reiter-Seiten: ${ANSICHT_SEITEN.length} geprüft, ${mangel.length} mit Mangel`)
+  return mangel
+}
+
 function main(): void {
   const alle = lies<Title[]>('titles.json')
-  const fehler: string[] = [...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle)]
+  const fehler: string[] = [...reiterSeitenMaengel(), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle)]
   for (const [art, titel] of quellen()) {
     const teilbar = new Map(titel.map((t) => [t.id, teilbarerSlug(t)]))
     const mitSlug = [...teilbar.values()].filter((s): s is string => s !== undefined)

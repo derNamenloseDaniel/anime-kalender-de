@@ -1,6 +1,6 @@
 /**
  * Zusicherung (F157, 24.11.2026): **Fernsehtermine bekommen `staffelFolge` nur über den eindeutigen Folgentitel** (`pipeline/bau/staffel-folge-tv.ts`).
- * Kulisse mit drei Staffeln und drei Sendungen; dazu am echten Stand (`data/wikipedia-folgen.json`, `data/tv-programm.json`, Horizonte-Yaml):
+ * Kulisse mit drei Staffeln und drei Sendungen; dazu am eingefrorenen Auszug des echten Stands (`pipeline/fixtures/horizonte-*.json` aus `data/wikipedia-folgen.json` und `data/tv-programm.json`, dazu die Horizonte-Yaml):
  * jede gesehene Horizonte-Sendung mit Wikipedia-Treffer bekommt Staffel und Folge, die zu ihrer Position in der Liste passt. Läuft in `check:logic`.
  */
 import { readFileSync } from 'node:fs'
@@ -80,6 +80,7 @@ pruefe('Logzeile: ohne Ausfall als log, mit Ausfall als Warnung samt Zahlen', ze
   (Yaml-Grenzen). Ohne Treffer ist hier kein Fehler (ein Sammler-PR bringt neue Sendungen), das zählt der Bau als Warnung.
 */
 const lies = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`../${datei}`, import.meta.url), 'utf8')) as T
+const liesFest = <T>(datei: string): T => JSON.parse(readFileSync(new URL(`./fixtures/${datei}`, import.meta.url), 'utf8')) as T
 const echt = {
   grenzen: ladeTvStaffelEingaben().grenzen,
   sendungen: Object.values(lies<{ sendungen: Record<string, TvSendung> }>('data/tv-programm.json').sendungen),
@@ -87,12 +88,19 @@ const echt = {
 }
 const geladen = ladeTvStaffelEingaben()
 pruefe('Lader: nur die Horizonte-Yaml, alle Sendungen und Wikipedia-Listen', geladen.grenzen.map((g) => g.anilistId).join() === '158871' && geladen.sendungen.length === echt.sendungen.length && Object.keys(geladen.wiki).length === Object.keys(echt.wiki).length && echt.sendungen.length > 0)
-const h = echt.grenzen.find((g) => g.anilistId === 158871)
-const liste = echt.wiki['158871']?.folgen ?? []
-const termine = echt.sendungen
+// Die Zählung läuft auf dem eingefrorenen Auszug (`pipeline/fixtures/horizonte-*.json`, Stand von `data/tv-programm.json` und `data/wikipedia-folgen.json`):
+// ein Sammlerlauf, der die Kennung oder die Sendungen entfernt, macht den Wächter nicht rot. Nur der Lader oben liest den Bestand.
+const fest = {
+  grenzen: echt.grenzen,
+  sendungen: Object.values(liesFest<{ sendungen: Record<string, TvSendung> }>('horizonte-tv-programm.json').sendungen),
+  wiki: liesFest<{ titel: WikiListen }>('horizonte-wikipedia-folgen.json').titel,
+}
+const h = fest.grenzen.find((g) => g.anilistId === 158871)
+const liste = fest.wiki['158871']?.folgen ?? []
+const termine = fest.sendungen
   .filter((s) => s.titleId === 158871)
   .map((s, i) => ev(s.start.slice(0, 10), { id: `e${i}`, titleId: 158871, time: s.start.slice(11, 16), sender: s.sender }))
-const ze = schreibeTvStaffelFolgen(termine, echt)
+const ze = schreibeTvStaffelFolgen(termine, fest)
 pruefe('echter Stand: Sendungen und Treffer gelesen', termine.length > 0 && ze.mit > 0, termine.length, ze)
 let falsch = 0
 for (const t of termine.filter((x) => x.staffelFolge)) {

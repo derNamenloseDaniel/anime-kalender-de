@@ -11,6 +11,7 @@ pipeline/check-09-4-4-1-katalog-wege-laufzeit.ts
 pipeline/check-abbruch-folgen-urteile.ts
 pipeline/check-abruf-stempel.ts
 pipeline/check-abruf-stoerung-lauf.ts
+pipeline/check-abrufliste.ts
 pipeline/check-abstand.ts
 pipeline/check-adn-anisearch.ts
 pipeline/check-adn-ausreisser.ts
@@ -63,6 +64,7 @@ pipeline/check-angebot-seit.ts
 pipeline/check-angebot-stichtag.ts
 pipeline/check-angebot-termine.ts
 pipeline/check-anilist-cover-vorschau.ts
+pipeline/check-anilist-ankuendigungen-lauf.ts
 pipeline/check-anilist-mangel-lauf.ts
 pipeline/check-anilist-mangel.ts
 pipeline/check-anilist-produkt.ts
@@ -511,7 +513,15 @@ pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
 pipeline/check-lib-belege-hinweis.ts
+pipeline/check-lib-cr-abbruch-helfer.ts
+pipeline/check-lib-cr-und-trailer.ts
+pipeline/check-lib-direkt-j.ts
+pipeline/check-lib-direkt-f.ts
+pipeline/check-lib-direkt-motn-kanal.ts
+pipeline/check-lib-direkt-o.ts
+pipeline/check-lib-direkt-n.ts
 pipeline/check-lib-reine-helfer.ts
+pipeline/check-lib-ungetestet-5.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts
 pipeline/check-links-laufzeit.ts
@@ -1022,4 +1032,7 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-pfade.mjs
 tools/prtext-im-baum.mjs
+pipeline/check-lib-direkt-c.ts
+pipeline/check-lib-direkt-p.ts

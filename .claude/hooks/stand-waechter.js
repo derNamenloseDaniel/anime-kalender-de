@@ -152,17 +152,38 @@ function dateiAufbau(kennung, text, mtime) {
   if (bekannt.some((r, i) => i > 0 && r < bekannt[i - 1])) {
     meldungen.push(`Jetzt-Datei ${kennung}: Abschnitte nicht in der Reihenfolge Aufgabe, Worum, Warum, Permanent, Archiv`)
   }
-  meldungen.push(...warumGrund(kennung, zeilen), ...permanentLeer(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
+  meldungen.push(...warumGrund(kennung, zeilen), ...permanentLeer(kennung, zeilen), ...aufgabeKurzantwort(kennung, zeilen), ...standUndWarnung(kennung, text, mtime))
   return meldungen
 }
 
 /** Der Abschnitt „Permanent“ enthält Text, nicht nur die Überschrift. Fehlt der Abschnitt, meldet das dateiAufbau. */
 function permanentLeer(kennung, zeilen) {
-  const von = zeilen.findIndex((z) => z.startsWith('## ') && z.slice(3).trim() === DATEI_ABSCHNITTE[3])
-  if (von < 0) return []
+  const inhalt = abschnittZeilen(zeilen, DATEI_ABSCHNITTE[3])
+  if (!inhalt) return []
+  return inhalt.some((z) => z.trim()) ? [] : [`Jetzt-Datei ${kennung}: Abschnitt „${DATEI_ABSCHNITTE[3]}“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet`]
+}
+
+/**
+ * „Deine Aufgabe“ nennt die Kurzantwort wörtlich (`„<Kennung> …“`) und die Kurzantwort für die Dauerlösung (eine davon mit
+ * „permanent“), damit Daniel nur abschreiben muss (Daniel, 06.12.2026: „inkl der kurzantwort für die permanente Lösung“).
+ * Fehlt der Abschnitt, meldet das dateiAufbau.
+ */
+function aufgabeKurzantwort(kennung, zeilen) {
+  const inhalt = abschnittZeilen(zeilen, DATEI_ABSCHNITTE[0])
+  if (!inhalt) return []
+  const eigene = (inhalt.join('\n').match(/„[^“]*“/g) || []).filter((a) => new RegExp(`^„${kennung}\\b`, 'i').test(a))
+  if (!eigene.length) return [`Jetzt-Datei ${kennung}: „Deine Aufgabe“ ohne Kurzantwort — wörtlich „${kennung} ja“ und „${kennung} ja - permanent lösen“ nennen`]
+  if (!eigene.some((a) => /permanent/i.test(a))) return [`Jetzt-Datei ${kennung}: „Deine Aufgabe“ ohne Kurzantwort für die Dauerlösung — z. B. „${kennung} ja - permanent lösen“`]
+  return []
+}
+
+/** Zeilen unter der `##`-Überschrift `name` bis zur nächsten `##`-Überschrift, oder null, wenn der Abschnitt fehlt. */
+function abschnittZeilen(zeilen, name) {
+  const von = zeilen.findIndex((z) => z.startsWith('## ') && z.slice(3).trim() === name)
+  if (von < 0) return null
   let bis = zeilen.findIndex((z, i) => i > von && z.startsWith('## '))
   if (bis < 0) bis = zeilen.length
-  return zeilen.slice(von + 1, bis).some((z) => z.trim()) ? [] : [`Jetzt-Datei ${kennung}: Abschnitt „${DATEI_ABSCHNITTE[3]}“ ist leer — Vorschlag, wie das Problem dauerhaft verschwindet`]
+  return zeilen.slice(von + 1, bis)
 }
 
 const DATEI_STAND = /^\*Stand: (\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)\*\s*$/

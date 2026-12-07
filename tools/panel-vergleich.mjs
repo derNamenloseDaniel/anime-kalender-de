@@ -45,7 +45,7 @@ const TYPEN = {
  */
 function entferneBaum(baum) {
   rmSync(baum, { recursive: true, force: true })
-  raeumeVerwaisteBaeume(git, ABLAGE)
+  raeumeVerwaisteBaeume(git, ABLAGE, Date.now())
 }
 
 /** Baut `sha` mit dem Datenbestand von `basisSha`; liefert das `dist/`-Verzeichnis. */

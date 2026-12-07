@@ -13,6 +13,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'ak-anilist-mangel-'))
 mkdirSync(join(wurzel, 'data', 'cache'), { recursive: true })
 mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 for (const y of ['kino-ankuendigungen.yaml', 'anisearch-ids-hand.yaml']) writeFileSync(join(wurzel, 'data', y), '[]') // der Lauf liest sie beim Auflösen der Handwege
+writeFileSync(join(wurzel, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n') // und die der angekündigten Titel (`pipeline/lib/abrufliste.ts`)
 const kennungen = [900021, 900022, 900023, 900024, 900025, ...Array.from({ length: 11 }, (_, i) => 900031 + i)]
 writeFileSync(join(wurzel, 'data', 'curated', 'kulisse.yaml'), kennungen.map((id) => `- { slug: kulisse-${id}, anilistId: ${id} }\n`).join(''))
 const protokoll = join(wurzel, 'abgefragt.json')

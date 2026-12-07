@@ -1,0 +1,2473 @@
+[
+ {
+  "name": "Kontrolle unmutiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": []
+ },
+ {
+  "name": "beurteileVideo: 404 nicht erkannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "status === 404",
+    "ersetze": "status === 403",
+    "zeile": 34
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: eigene Kennung nicht unterschieden",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "return eigeneVideoId",
+    "ersetze": "return !eigeneVideoId",
+    "zeile": 35
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: 404 eigene Kennung -> offen statt tot",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'tot'",
+    "ersetze": "herkunft: 'offen'",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: 404 geliehene Kennung -> tot statt offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'offen'",
+    "ersetze": "herkunft: 'tot'",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: zweites Objekt statt erstes",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "?.data?.[0]",
+    "ersetze": "?.data?.[1]",
+    "zeile": 43
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Deutsch-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "md?.audio_locale === 'de-DE'",
+    "ersetze": "md?.audio_locale !== 'de-DE'",
+    "zeile": 45
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: deutsche Folge dub false",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: true",
+    "ersetze": "dub: false",
+    "zeile": 46
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: deutsche Folge ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: md.series_id, ",
+    "ersetze": "",
+    "zeile": 46
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungen ohne filter(Boolean)",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ".filter(Boolean)",
+    "ersetze": "",
+    "zeile": 75
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungen ohne Set (Dubletten)",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "[...new Set(",
+    "ersetze": "[...Array.from(",
+    "zeile": 75
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsliste ohne length-Bedingung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "fassungen.length && ",
+    "ersetze": "",
+    "zeile": 76
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsliste mit de-DE zählt als Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "!fassungen.includes('de-DE')",
+    "ersetze": "true",
+    "zeile": 76
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsurteil dub true",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: false",
+    "ersetze": "dub: true",
+    "zeile": 79
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsurteil ohne Titel",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "titel: o?.title",
+    "ersetze": "titel: undefined",
+    "zeile": 80
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsurteil ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: md?.series_id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 81
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsurteil ohne audio",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "audio: fassungen as string[]",
+    "ersetze": "audio: []",
+    "zeile": 82
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Fassungsgrund Trenner",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "fassungen.join(', ')",
+    "ersetze": "fassungen.join(',')",
+    "zeile": 84
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie aus Slug-Katalog",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "ctx.katalogNachId.get(md.series_id)",
+    "ersetze": "ctx.katalogNachSlug.get(md.series_id)",
+    "zeile": 93
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie mit de-DE gilt als Nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "!(serie.audio ?? []).includes('de-DE')",
+    "ersetze": "(serie.audio ?? []).includes('de-DE')",
+    "zeile": 94
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie ohne Tonangabe gilt als deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "(serie.audio ?? [])",
+    "ersetze": "(serie.audio ?? ['de-DE'])",
+    "zeile": 94
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Katalogurteil dub true",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: false",
+    "ersetze": "dub: true",
+    "zeile": 97
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Katalogurteil ohne audio",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "audio: serie.audio",
+    "ersetze": "audio: undefined",
+    "zeile": 100
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Katalogurteil Herkunft video",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'katalog'",
+    "ersetze": "herkunft: 'video'",
+    "zeile": 96
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Katalogurteil Grund ohne Fallback",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "md?.audio_locale ?? '—'",
+    "ersetze": "md?.audio_locale ?? '-'",
+    "zeile": 102
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: offen -> tot",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'offen'",
+    "ersetze": "herkunft: 'tot'",
+    "zeile": 106
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: offen ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: md?.series_id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 107
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie-führt-Deutsch-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "grund: serie",
+    "ersetze": "grund: !serie",
+    "zeile": 109
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie führt Deutsch, Fallback audio_locale",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "md?.audio_locale ?? '—'",
+    "ersetze": "md?.audio_locale ?? '-'",
+    "zeile": 110
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie unbekannt, Fallback audio_locale",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "md?.audio_locale ?? '—'",
+    "ersetze": "md?.audio_locale ?? '-'",
+    "zeile": 111
+   }
+  ]
+ },
+ {
+  "name": "beurteileVideo: Serie unbekannt, Fallback Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "md?.series_id ?? '?'",
+    "ersetze": "md?.series_id ?? '-'",
+    "zeile": 111
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: JustWatch-Eintrag eines anderen Titels",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "String(werk.id)",
+    "ersetze": "String(werk.id + 1)",
+    "zeile": 136
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Angebote ignoriert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "(jwEintrag?.angebote ?? [])",
+    "ersetze": "[]",
+    "zeile": 137
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: leere Angebote zählen als Beleg",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "anbieter.length && ",
+    "ersetze": "",
+    "zeile": 138
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Crunchyroll-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "!anbieter.some(",
+    "ersetze": "anbieter.some(",
+    "zeile": 138
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Crunchyroll nur kleingeschrieben",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/crunchyroll/i",
+    "ersetze": "/crunchyroll/",
+    "zeile": 138
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: nie frisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (jwFrisch(jwEintrag, ctx.heuteIso))",
+    "ersetze": "if (false)",
+    "zeile": 139
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: immer frisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (jwFrisch(jwEintrag, ctx.heuteIso))",
+    "ersetze": "if (true)",
+    "zeile": 139
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Handprüfung ohne Pfad",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "jwEintrag?.jwPfad",
+    "ersetze": "undefined",
+    "zeile": 140
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: tot -> offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'tot'",
+    "ersetze": "herkunft: 'offen'",
+    "zeile": 142
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Anbieterzahl ohne Dubletten",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "${anbieter.length} Anbieter",
+    "ersetze": "${[...new Set(anbieter)].length} Anbieter",
+    "zeile": 145
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: nur zwei Anbieter genannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ".slice(0, 3)",
+    "ersetze": ".slice(0, 2)",
+    "zeile": 146
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: vier Anbieter genannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ".slice(0, 3)",
+    "ersetze": ".slice(0, 4)",
+    "zeile": 146
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Anbieter mit Dubletten genannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "[...new Set(anbieter)]",
+    "ersetze": "anbieter",
+    "zeile": 146
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Ziffernpflicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d*(?:[/?#]|$)/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Ende-Zweig",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+(?:[/?#])/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Endanker",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse nur kleingeschrieben",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+(?:[/?#]|$)/",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse Bindestriche optional",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-?unbekannt-?\\d+(?:[/?#]|$)/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Schrägstrich-Ende",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+(?:[?#]|$)/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Fragezeichen-Ende",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+(?:[/#]|$)/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse ohne Rauten-Ende",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/-unbekannt-\\d+(?:[/?#]|$)/i",
+    "ersetze": "/-unbekannt-\\d+(?:[/?]|$)/i",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse nie tot",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (/-unbekannt-",
+    "ersetze": "if (false && /-unbekannt-",
+    "zeile": 158
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Altadresse -> offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'tot'",
+    "ersetze": "herkunft: 'offen'",
+    "zeile": 160
+   }
+  ]
+ },
+ {
+  "name": "beurteileOhneKandidat: Rückfall -> tot",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'offen'",
+    "ersetze": "herkunft: 'tot'",
+    "zeile": 165
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: Deutsch-Suche nach anderer Sprache",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ".includes('de-DE')",
+    "ersetze": ".includes('en-US')",
+    "zeile": 170
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: ohne Tonangabe gilt als deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "(kandidat.audio ?? [])",
+    "ersetze": "(kandidat.audio ?? ['de-DE'])",
+    "zeile": 170
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: Herkunft video",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'katalog'",
+    "ersetze": "herkunft: 'video'",
+    "zeile": 172
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: dub immer true",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: deutschImFilm",
+    "ersetze": "dub: true",
+    "zeile": 173
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: kandidat.id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 174
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: ohne Titel",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "titel: kandidat.titel",
+    "ersetze": "titel: undefined",
+    "zeile": 175
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: audio ohne Rückfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "audio: kandidat.audio ?? []",
+    "ersetze": "audio: kandidat.audio",
+    "zeile": 176
+   }
+  ]
+ },
+ {
+  "name": "filmUrteil: Grund mit/ohne vertauscht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "deutschImFilm ? ' mit' : ' ohne'",
+    "ersetze": "deutschImFilm ? ' ohne' : ' mit'",
+    "zeile": 178
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: OVA-Muster ohne Wortgrenze",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/\\bOVA\\b/i",
+    "ersetze": "/OVA/i",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: OVA-Muster nur Großschrift",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/\\bOVA\\b/i",
+    "ersetze": "/\\bOVA\\b/",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Special-Muster nur Singular",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/\\bspecials?\\b/i",
+    "ersetze": "/\\bspecial\\b/i",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Special-Muster nur Plural",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/\\bspecials?\\b/i",
+    "ersetze": "/\\bspecials\\b/i",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: SPECIAL-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "werk.format === 'SPECIAL'",
+    "ersetze": "werk.format !== 'SPECIAL'",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: OVA-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "werk.format === 'OVA'",
+    "ersetze": "werk.format !== 'OVA'",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: andere Formate suchen nach OVA",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ": undefined",
+    "ersetze": ": /\\bOVA\\b/i",
+    "zeile": 225
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffelsuche aus",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (ausgabenMuster)",
+    "ersetze": "if (false)",
+    "zeile": 226
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: eigene Staffel verworfen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (eigene) return eigene",
+    "ersetze": "if (false) return eigene",
+    "zeile": 228
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Reihe-führt-es-nicht verworfen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (nichtDabei)",
+    "ersetze": "if (false)",
+    "zeile": 231
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Reihe-führt-es-nicht umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (nichtDabei)",
+    "ersetze": "if (!nichtDabei)",
+    "zeile": 231
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Reihe führt es nicht -> offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'tot'",
+    "ersetze": "herkunft: 'offen'",
+    "zeile": 232
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: JustWatch-Eintrag eines anderen Titels",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "String(werk.id)",
+    "ersetze": "String(werk.id + 1)",
+    "zeile": 234
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: leere Angebote zählen als Beleg",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "anbieter2.length && ",
+    "ersetze": "",
+    "zeile": 236
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Crunchyroll-Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "!anbieter2.some(",
+    "ersetze": "anbieter2.some(",
+    "zeile": 236
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Crunchyroll nur kleingeschrieben",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "/crunchyroll/i",
+    "ersetze": "/crunchyroll/",
+    "zeile": 236
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: nie frisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (jwFrisch(jwEintrag2, ctx.heuteIso))",
+    "ersetze": "if (false)",
+    "zeile": 237
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: immer frisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "if (jwFrisch(jwEintrag2, ctx.heuteIso))",
+    "ersetze": "if (true)",
+    "zeile": 237
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Handprüfung ohne Pfad",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "jwEintrag2?.jwPfad",
+    "ersetze": "undefined",
+    "zeile": 238
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: JustWatch-tot -> offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'tot'",
+    "ersetze": "herkunft: 'offen'",
+    "zeile": 240
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: JustWatch-tot ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: kandidat.id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 241
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Anbieterzahl ohne Dubletten",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "${anbieter2.length} Anbieter",
+    "ersetze": "${[...new Set(anbieter2)].length} Anbieter",
+    "zeile": 246
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: nur zwei Anbieter genannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ".slice(0, 3)",
+    "ersetze": ".slice(0, 2)",
+    "zeile": 246
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Anbieter mit Dubletten genannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "[...new Set(anbieter2)]",
+    "ersetze": "anbieter2",
+    "zeile": 246
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Rückfall -> tot",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'offen'",
+    "ersetze": "herkunft: 'tot'",
+    "zeile": 250
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Rückfall ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: kandidat.id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 251
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Werk ohne Folgenzahl zählt als null Folgen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ": 1",
+    "ersetze": ": 0",
+    "zeile": 281
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Werk ohne Folgenzahl zählt als zwei Folgen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": ": 1",
+    "ersetze": ": 2",
+    "zeile": 281
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Block ohne Deutsch trägt mit",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "st.audio.includes('de-DE') &&",
+    "ersetze": "true &&",
+    "zeile": 284
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Block gleich Hauptserie trägt mit",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "!haupt.includes(st.folgen)",
+    "ersetze": "true",
+    "zeile": 292
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Differenz ab zwei",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "st.folgen! - n >= 1",
+    "ersetze": "st.folgen! - n > 1",
+    "zeile": 293
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Differenz unter eigenen Folgen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "st.folgen! - n <= eigene",
+    "ersetze": "st.folgen! - n < eigene",
+    "zeile": 293
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Differenz bis eigene + 1",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "st.folgen! - n <= eigene",
+    "ersetze": "st.folgen! - n <= eigene + 1",
+    "zeile": 293
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: alle Hauptserien müssen passen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "haupt.some(",
+    "ersetze": "haupt.every(",
+    "zeile": 293
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: mehrere Blöcke genügen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "mitgefuehrt.length === 1",
+    "ersetze": "mitgefuehrt.length >= 1",
+    "zeile": 295
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: kein Block genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "mitgefuehrt.length === 1",
+    "ersetze": "mitgefuehrt.length === 0",
+    "zeile": 295
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Block-Urteil dub false",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: true",
+    "ersetze": "dub: false",
+    "zeile": 299
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Block-Urteil Herkunft video",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "herkunft: 'katalog'",
+    "ersetze": "herkunft: 'video'",
+    "zeile": 298
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffeltitel egal",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "ausgabenMuster.test(st.titel)",
+    "ersetze": "true",
+    "zeile": 307
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: mehrere passende Staffeln genügen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "passend.length === 1",
+    "ersetze": "passend.length >= 1",
+    "zeile": 308
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: leere Fassungsliste genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": " && passend[0]!.audio.length",
+    "ersetze": "",
+    "zeile": 308
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffel immer deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "st.audio.includes('de-DE')",
+    "ersetze": "true",
+    "zeile": 310
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffel-Urteil dub immer true",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "dub: deutsch",
+    "ersetze": "dub: true",
+    "zeile": 313
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffel-Urteil ohne Serienkennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "seriesId: st.id",
+    "ersetze": "seriesId: undefined",
+    "zeile": 314
+   }
+  ]
+ },
+ {
+  "name": "beurteileNebenausgabe: Staffel-Grund mit/ohne vertauscht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/cr-offene-urteil.ts",
+    "suche": "deutsch ? ' mit' : ' ohne'",
+    "ersetze": "deutsch ? ' ohne' : ' mit'",
+    "zeile": 318
+   }
+  ]
+ },
+ {
+  "name": "schreibtTonspurUrteil: weg schreibt ein Urteil",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "befund !== 'weg'",
+    "ersetze": "befund === 'weg'",
+    "zeile": 55
+   }
+  ]
+ },
+ {
+  "name": "schreibtTonspurUrteil: immer ja",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "befund !== 'weg'",
+    "ersetze": "true",
+    "zeile": 55
+   }
+  ]
+ },
+ {
+  "name": "schreibtTonspurUrteil: kein_dub schreibt kein Urteil",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "befund !== 'weg'",
+    "ersetze": "befund === 'dub'",
+    "zeile": 55
+   }
+  ]
+ },
+ {
+  "name": "mitWegVermerk: Vermerk bei Gegenfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "if (!teilWegOhneUrteil)",
+    "ersetze": "if (teilWegOhneUrteil)",
+    "zeile": 60
+   }
+  ]
+ },
+ {
+  "name": "mitWegVermerk: nie Vermerk",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "if (!teilWegOhneUrteil) return notiz",
+    "ersetze": "if (true) return notiz",
+    "zeile": 60
+   }
+  ]
+ },
+ {
+  "name": "mitWegVermerk: leere Notiz mit Doppelpunkt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "notiz ?",
+    "ersetze": "!notiz ?",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "mitWegVermerk: Doppelpunkt fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "${WEG_VERMERK}: ${notiz}",
+    "ersetze": "${WEG_VERMERK} ${notiz}",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "mitWegVermerk: Notiz geht verloren",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "${WEG_VERMERK}: ${notiz}",
+    "ersetze": "${WEG_VERMERK}",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: leere Gruppe wirft",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "!letzte || ",
+    "ersetze": "",
+    "zeile": 71
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: letzte Meldung ohne weg nicht genommen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "schreibtTonspurUrteil(letzte.befund)",
+    "ersetze": "!schreibtTonspurUrteil(letzte.befund)",
+    "zeile": 71
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: nur weg-Meldungen in der Auswahl",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "gruppe.filter((m) => schreibtTonspurUrteil(m.befund))",
+    "ersetze": "gruppe.filter((m) => !schreibtTonspurUrteil(m.befund))",
+    "zeile": 72
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: Auswahl ohne Filter",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "gruppe.filter((m) => schreibtTonspurUrteil(m.befund))",
+    "ersetze": "gruppe",
+    "zeile": 72
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: Start ohne neueste wirft",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "!neueste || ",
+    "ersetze": "",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: älteres Datum gewinnt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "m.gemeldet_am > neueste.gemeldet_am",
+    "ersetze": "m.gemeldet_am < neueste.gemeldet_am",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: gleiches Datum, spätere Zeile gewinnt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "m.gemeldet_am > neueste.gemeldet_am",
+    "ersetze": "m.gemeldet_am >= neueste.gemeldet_am",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: gleiches Datum nicht beachtet",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "m.gemeldet_am === neueste.gemeldet_am",
+    "ersetze": "m.gemeldet_am !== neueste.gemeldet_am",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: gleiches Datum, niedrigere ID gewinnt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "m.id > neueste.id",
+    "ersetze": "m.id < neueste.id",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: Auswahl vertauscht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "? m : neueste",
+    "ersetze": "? neueste : m",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsMeldung: Teilbedingung Datum entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "(m.gemeldet_am === neueste.gemeldet_am && m.id > neueste.id)",
+    "ersetze": "false",
+    "zeile": 73
+   }
+  ]
+ },
+ {
+  "name": "urteilsZeilen: Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "urteil ?",
+    "ersetze": "!urteil ?",
+    "zeile": 79
+   }
+  ]
+ },
+ {
+  "name": "urteilsZeilen: nie eine Zeile",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "return urteil ? [",
+    "ersetze": "return false ? [",
+    "zeile": 79
+   }
+  ]
+ },
+ {
+  "name": "urteilsZeilen: dub-Wert umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "urteil.befund === 'dub'",
+    "ersetze": "urteil.befund !== 'dub'",
+    "zeile": 79
+   }
+  ]
+ },
+ {
+  "name": "urteilsZeilen: Zeilenform",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-entwerten.ts",
+    "suche": "`  dub: ${",
+    "ersetze": "`dub: ${",
+    "zeile": 79
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: Disc-Filter umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.platform !== 'disc'",
+    "ersetze": "e.platform === 'disc'",
+    "zeile": 37
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: Disc zählt mit",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.platform !== 'disc'",
+    "ersetze": "true",
+    "zeile": 37
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: Stichtag zählt als erschienen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.date < heute",
+    "ersetze": "e.date <= heute",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: Zukunft zählt als erschienen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.date < heute",
+    "ersetze": "e.date > heute",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: alle müssen erschienen sein",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "stream.some(",
+    "ersetze": "stream.every(",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: ohne Sortierung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": ".sort()",
+    "ersetze": "",
+    "zeile": 39
+   }
+  ]
+ },
+ {
+  "name": "ersterStart: spätester statt erster Tag",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "[0]",
+    "ersetze": ".at(-1)",
+    "zeile": 39
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Anime zählt auch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "!t.westlich || ",
+    "ersetze": "",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Datumsform ohne Anfangsanker",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "/^\\d{4}-\\d\\d-\\d\\d$/",
+    "ersetze": "/\\d{4}-\\d\\d-\\d\\d$/",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Datumsform ohne Endanker",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "/^\\d{4}-\\d\\d-\\d\\d$/",
+    "ersetze": "/^\\d{4}-\\d\\d-\\d\\d/",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Datumsform ohne Tag",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "/^\\d{4}-\\d\\d-\\d\\d$/",
+    "ersetze": "/^\\d{4}-\\d\\d/",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Stichtag zählt als vergangen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "jpStart < heute",
+    "ersetze": "jpStart <= heute",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Zukunft zählt als vergangen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "jpStart < heute",
+    "ersetze": "jpStart > heute",
+    "zeile": 48
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Disc-Filter umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.platform !== 'disc'",
+    "ersetze": "e.platform === 'disc'",
+    "zeile": 49
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Disc zählt als Stream",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "e.platform !== 'disc'",
+    "ersetze": "true",
+    "zeile": 49
+   }
+  ]
+ },
+ {
+  "name": "startOhneTermin: Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "? undefined : jpStart",
+    "ersetze": "? jpStart : undefined",
+    "zeile": 49
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: deutscher Beleg nicht beachtet",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "urteilVon(c) === 'ja'",
+    "ersetze": "urteilVon(c) === 'nein'",
+    "zeile": 57
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: ein deutscher Beleg genügt nicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "checks.some(",
+    "ersetze": "checks.every(",
+    "zeile": 57
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: Nein ohne dub:false zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "c.dub === false &&",
+    "ersetze": "true &&",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: nicht verfügbar zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "c.available !== false &&",
+    "ersetze": "true &&",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: unentschiedenes Urteil zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "urteilVon(c) === 'nein' &&",
+    "ersetze": "true &&",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: Datum nicht sortiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": ".sort()",
+    "ersetze": "",
+    "zeile": 64
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: ältester Tag",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": ".at(-1)",
+    "ersetze": "[0]",
+    "zeile": 64
+   }
+  ]
+ },
+ {
+  "name": "originaltonAm: Zeile ohne Datum zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": ".filter(Boolean)",
+    "ersetze": "",
+    "zeile": 63
+   }
+  ]
+ },
+ {
+  "name": "jwZugeordnet: Befund-Prüfung entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "befundGilt(b, heute) && ",
+    "ersetze": "",
+    "zeile": 72
+   }
+  ]
+ },
+ {
+  "name": "jwZugeordnet: geteilte Kennung entfällt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "!geteilt.has(b.jwId!)",
+    "ersetze": "true",
+    "zeile": 72
+   }
+  ]
+ },
+ {
+  "name": "jwZugeordnet: geteilte Kennung umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/ohne-weg.ts",
+    "suche": "!geteilt.has(b.jwId!)",
+    "ersetze": "geteilt.has(b.jwId!)",
+    "zeile": 72
+   }
+  ]
+ },
+ {
+  "name": "titelName: englisch vor deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t.titleDe ?? t.titleEn",
+    "ersetze": "t.titleEn ?? t.titleDe",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "titelName: leerer deutscher Titel übersprungen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t.titleDe ?? t.titleEn",
+    "ersetze": "t.titleDe || t.titleEn",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "titelName: Romaji vor englisch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t.titleEn ?? t.titleRomaji",
+    "ersetze": "t.titleRomaji ?? t.titleEn",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "titelName: kein Slug-Rückfall",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "?? t.slug",
+    "ersetze": "?? ''",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "termineUeberschrift: ohne Titel-Prüfung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "synchroBelegt(t!)",
+    "zeile": 57
+   }
+  ]
+ },
+ {
+  "name": "termineUeberschrift: Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "!(t && synchroBelegt(t))",
+    "zeile": 57
+   }
+  ]
+ },
+ {
+  "name": "termineUeberschrift: immer mit Synchro",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "true",
+    "zeile": 57
+   }
+  ]
+ },
+ {
+  "name": "sprachFeld: ohne Titel-Prüfung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "synchroBelegt(t!)",
+    "zeile": 62
+   }
+  ]
+ },
+ {
+  "name": "sprachFeld: Weiche umgekehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "!(t && synchroBelegt(t))",
+    "zeile": 62
+   }
+  ]
+ },
+ {
+  "name": "sprachFeld: immer de",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "t && synchroBelegt(t)",
+    "ersetze": "true",
+    "zeile": 62
+   }
+  ]
+ },
+ {
+  "name": "sprachFeld: falsche Sprache",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "inLanguage: 'de'",
+    "ersetze": "inLanguage: 'en'",
+    "zeile": 62
+   }
+  ]
+ },
+ {
+  "name": "namenZeile: immer eine Zeile",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "andere.length ?",
+    "ersetze": "true ?",
+    "zeile": 89
+   }
+  ]
+ },
+ {
+  "name": "namenZeile: Namen unmaskiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "andere.map(esc)",
+    "ersetze": "andere",
+    "zeile": 89
+   }
+  ]
+ },
+ {
+  "name": "namenZeile: Trenner",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "join(' · ')",
+    "ersetze": "join(', ')",
+    "zeile": 89
+   }
+  ]
+ },
+ {
+  "name": "namenZeile: Beschriftung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "Auch bekannt als: ",
+    "ersetze": "Auch bekannt: ",
+    "zeile": 89
+   }
+  ]
+ },
+ {
+  "name": "synopsenAbsatz: immer ein Absatz",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "synopsis ?",
+    "ersetze": "true ?",
+    "zeile": 126
+   }
+  ]
+ },
+ {
+  "name": "synopsenAbsatz: Text unmaskiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "esc(synopsis.text)",
+    "ersetze": "synopsis.text",
+    "zeile": 126
+   }
+  ]
+ },
+ {
+  "name": "synopsenAbsatz: Quelle maskiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "${synopsis.quelle}",
+    "ersetze": "${esc(synopsis.quelle)}",
+    "zeile": 126
+   }
+  ]
+ },
+ {
+  "name": "synopsenAbsatz: Quelle fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-c.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/titel-seite.ts",
+    "suche": "${synopsis.quelle}",
+    "ersetze": "",
+    "zeile": 126
+   }
+  ]
+ }
+]

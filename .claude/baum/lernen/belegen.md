@@ -24,3 +24,4 @@ Ziel kennt, und jeder volle Lauf einen Probelauf mit Hochrechnung** (Daniel, 14.
 vorher jeden berührten Codeweg lokal in Produktionsgröße gemessen, einen harten Riegel je Anfrage
 im Dienst und den ersten Messpunkt nach einem Titel** (Daniel, 15.10.2026, D1-Tageslimit).
 **Erst der schnelle Beweis, dann der lange Weg (Daniel, 25.10.2026):** Bevor ein Fix in einen langen Weg geht (Bau, CI, Deploy, Lauf) oder ich „ist bald live“ sage, zeigt ein Schnellweg in Sekunden das Endergebnis — die betroffenen Funktionen direkt auf echten Daten aufrufen und die Ausgabe gegen die Erwartung halten, vorher rot, nachher grün; fehlt so ein Weg, baue ich ihn zuerst (Skill `pruefen-und-belegen`, „Schnellweg vor dem langen Weg“).
+**Kreislauf-Nachweis an jeder Adresse (07.12.2026):** Steht ein Titel unter zwei Adressen, wird die Meldung an jeder nachgestellt (Call of the Night, PR 6158).

@@ -90,7 +90,7 @@ export function Header({
   )
 }
 
-/** Auf dem Handy steht der Schalter in den Einstellungen — sonst passt der Name nicht mehr in die Leiste. */
+/** Unter `xl` steht der Schalter in den Einstellungen — sonst passt der Name nicht mehr in die Leiste (ab sechs Reitern, 07.12.2026). */
 function ThemaKnopf() {
   const { t } = useLang()
   const [dunkel, umschalten] = useThema()
@@ -101,7 +101,7 @@ function ThemaKnopf() {
     öffnet.
   */
   return (
-    <span className="hidden md:contents">
+    <span className="hidden xl:contents">
       <Tooltip text={label} seite="unten">
         <button type="button" onClick={umschalten} aria-label={label} className={RUND}>
           <span className={dunkel ? 'text-ak-favorit' : 'text-ak-info'}>

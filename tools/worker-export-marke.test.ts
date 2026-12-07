@@ -1,6 +1,6 @@
 /**
  * **Die Marke der Bau-Auszüge (R2) wird nur nach echten Änderungen gesetzt** (12.10.2026,
- * `daniel-zum-abarbeiten/berichte/d1-umbau-entwurf-2026-10-12.md`, Maßnahme 1).
+ * `daniel-zum-abarbeiten/berichte/2026-10/d1-umbau-entwurf-2026-10-12.md`, Maßnahme 1).
  *
  * Gegen eine echte SQLite-Datenbank (`node:sqlite`) mit den Migrationen des Workers und ein R2 mit
  * steuerbarer Uhr. Nie gegen den echten Briefkasten.

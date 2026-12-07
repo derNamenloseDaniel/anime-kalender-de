@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-06T23:11:56.956Z",
+  "stand": "2026-12-07T04:55:10.712Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -7746,6 +7746,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 159042,
+      "titel": "Reincarnated as a Sword: Season 2",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/970-reincarnated-as-a-sword?s=2",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-07",
+      "letzterWeg": false
+    },
+    {
       "titleId": 174188,
       "titel": "Nukitashi: Welcome to Love Island!",
       "plattform": "primevideo",
@@ -7761,6 +7772,28 @@
       "titel": "2.5 Dimensional Seduction",
       "plattform": "primevideo",
       "url": "https://www.amazon.de/dp/B0D84DKFSH",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-07",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 204650,
+      "titel": "Tougen Anki: Nikko Kegon Falls Arc",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/1311-tougen-anki",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-07",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 206774,
+      "titel": "Now That I Can Control Reality with a Mouse Cursor, I’m Gonna Click Away on the Girls!",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/1429-now-that-i-can-control-reality-with-a-mouse-cursor-im-gonna-click-away-on-the-girls",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

@@ -1,4 +1,4 @@
-// PreToolUse-Bündel (Edit|Write|NotebookEdit|MultiEdit|Bash|preview_start|mcp__ccd_turn__wrap_up|RemoteTrigger|Agent|Task): alle Sperren in einem Prozess.
+// PreToolUse-Bündel (Edit|Write|NotebookEdit|MultiEdit|Bash|preview_start|mcp__ccd_turn__wrap_up|RemoteTrigger|ScheduleWakeup|Agent|Task): alle Sperren in einem Prozess.
 // Jedes Modul prüft das Werkzeug selbst. Ausgabe: deny eines Moduls gewinnt (mehrere Gründe untereinander), sonst die Eskalation
 // von guard; sonst nichts. `rtk hook claude`, agenten-grenze.js und pruefrunden.js (Matcher Agent) bleiben eigene Einträge in settings.json.
 // Module, die nur lokal liegen (nicht im öffentlichen Repo), sind über require erreichbar; fehlt eine Datei, wird sie mit einer
@@ -45,6 +45,8 @@ const MODULE = [
   ['nachbesserungs-sperre.js', 'grund'],
   // Abnahme-Auflagen-Tor (06.12.2026, PR 6162): gh pr comment „## Nachtrag (Abnahme Dirigent“ nennt jede Auflage des ersten Prüferurteils „ändern“ als A<n>.
   ['abnahme-auflagen-sperre.js', 'grund'],
+  // Cloud-Stillstand-Tor (07.12.2026, Auftrag cloud-stillstand-tor-0712): ScheduleWakeup im autonomen Modus erst nach frischer Cloud-Übersicht.
+  ['cloud-stillstand-tor.js', 'grund'],
   // Urteilsformat-Tor (02.12.2026, PR 5708/5709): Prüferauftrag gibt kein eigenes Urteilsformat für den PR-Kommentar vor.
   ['urteilsformat-tor.js', 'grund'],
   // Befehls-Register (13.10.2026): protokolliert nur, ändert den Befehl nicht (seit 10.11.2026 ohne updatedInput) und entscheidet nie.

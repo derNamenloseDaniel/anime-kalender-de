@@ -51,9 +51,20 @@ type Termin = { titleId: number; date: string; time?: string; episode?: number; 
 export function neuesteErschienen(termine: Termin[], titelId: number, heute: string, jetzt: string): number {
   let max = 0
   for (const e of termine) {
-    if (e.titleId !== titelId || !e.episode || e.sichtung || e.platform === 'tv') continue
-    const erschienen = e.date < heute || (e.date === heute && (!e.time || e.time <= jetzt))
-    if (erschienen && e.episode > max) max = e.episode
+    if (e.titleId !== titelId) continue
+    const bis = gezaehltBis(e)
+    if (bis > max && istErschienen(e, heute, jetzt)) max = bis
   }
   return max
+}
+
+/** Die höchste Folge, die dieser Termin in der Zählung von „gesehen bis“ liefert; 0, wenn er dort nicht zählt. */
+export function gezaehltBis(e: Termin): number {
+  if (!e.episode || e.sichtung || e.platform === 'tv') return 0
+  return e.episode
+}
+
+/** Erschienen ist ein Termin ab seinem Tag in Berlin, mit Uhrzeit erst ab dieser; ohne Uhrzeit zählt der ganze Tag. */
+export function istErschienen(e: Pick<Termin, 'date' | 'time'>, heute: string, jetzt: string): boolean {
+  return e.date < heute || (e.date === heute && (!e.time || e.time <= jetzt))
 }

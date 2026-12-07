@@ -3,7 +3,7 @@
  * Ratschen-Zeilen wörtlich aus den roten Läufen vom 05./06.11.2026 (daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md).
  * Kreislauf: Fahrt rot → Schuldsuche → Revert → nächste Fahrt, mit einem Orakel statt echter Ketten.
  */
-import { basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, ketteArt, ratschenZustand, ffEntscheidung, halbierungVersuch, halbierungWeiter, ratschenFall, ratschenMeldung, revertPlan, schuldsuche, sperrGruende, verdaechtige, zugEintraege, zugPlan, zurueckholen } from './zug.mjs'
+import { DATEN_APP_DATEIEN, DATEN_APP_ORDNER, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, istDatenAppPfad, ketteArt, zugStandGeprueft, ratschenZustand, ffEntscheidung, halbierungVersuch, halbierungWeiter, ratschenFall, ratschenMeldung, revertPlan, schuldsuche, sperrGruende, verdaechtige, zugEintraege, zugPlan, zurueckholen } from './zug.mjs'
 import { logJobs, trocken } from './zug-trocken.mjs'
 import { standardTrotzCoverMaengel } from '../pipeline/lib/plakat-vorschau-wache.ts'
 import { coverVorschauBestandMangel } from '../pipeline/lib/cover-vorschau-bestand.ts'
@@ -337,6 +337,45 @@ const FLOG = fahrtLog({ kopf: 'abcdef0123456789', kette: 'rot', schritt: { art: 
 pruefe('fahrtLog: Kopf, Urteil, Ratschen-Stand und je Ratsche eine Zeile', FLOG[0] === '## Fahrt abcdef012: Kette rot, Schritt schuldsuche' && FLOG[1] === 'Schuldsuche: {"art":"main"}' && FLOG[2] === 'Ratschen am Basisstand: start-budget=240' && FLOG.length === 5 && /Wert 8986, Grenze main 8964, Basis 8986 → Senkung auf main/.test(FLOG[3]) && /→ vom Zug gerissen/.test(FLOG[4]), FLOG)
 pruefe('fahrtLog: ohne Grenzen und Ratschen sagt es beides', fahrtLog({ kopf: 'a', kette: 'grün', schritt: { art: 'ff-pruefen', grund: 'ok' } }).join('|') === '## Fahrt a: Kette grün, Schritt ff-pruefen (ok)|Ratschen am Basisstand: keine gelesen|Ratschen im Fehlschlag: keine gemeldet')
 pruefe('bauUndDeployBefehle: erst Bau, dann Deploy, beide auf main', gleich(bauUndDeployBefehle(), [['workflow', 'run', 'bestand-bauen.yml', '--ref', 'main'], ['workflow', 'run', 'deploy.yml', '--ref', 'main']]))
+
+console.log('Schneller Weg: Pfadliste der Datenläufe, Bedingung (a), Wahl des Wegs')
+for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarbeiten/listen/x.md', 'data/proposals/a.json', 'data/adn-raw/1.json', 'data/adn-raw/a/b.json', 'data/youtube-kauf.json', 'data/meldungen-an-claude.jsonl', 'data/youtube-kauf.json', 'daniel-zum-abarbeiten/00-wache.md']) {
+  pruefe(`istDatenAppPfad: ${p} → ja`, istDatenAppPfad(p) === true)
+}
+for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/workflows/zug-fahrt.yml', 'tools/umfang-grenzen.json', 'tools/design-klassen-grenzen.json', 'extension/manifest.json', 'extension/offene-amazon.js', 'data/dub-confirmed.yaml', 'data/synchro-ankuendigungen.yaml', 'data/curated/a.yaml', 'data/patchnotes/a.yaml', 'data/kanal-seiten.json', 'data/curated-ids.json', 'data/justwatch-handpruefung.json', 'data/youtube-kauf.json.bak', 'data/adn-raw.json', 'data/neu-sammler.json', 'xdata/youtube-kauf.json', 'daniel-zum-abarbeiten/stand.md', 'public/data', 'data/x-raw', 'pipeline/data/x-raw/a.ts']) {
+  pruefe(`istDatenAppPfad: ${p} → nein`, istDatenAppPfad(p) === false)
+}
+pruefe('DATEN_APP_DATEIEN: 108 Dateien unter data/ und 3 Wache-Dateien, keine außerhalb', DATEN_APP_DATEIEN.size === 111 && [...DATEN_APP_DATEIEN].filter((d) => d.startsWith('data/')).length === 108 && [...DATEN_APP_DATEIEN].every((d) => /^(data\/[a-z0-9-]+\.jsonl?|daniel-zum-abarbeiten\/00-[A-Za-z-]+\.md)$/.test(d)), DATEN_APP_DATEIEN.size)
+pruefe('DATEN_APP_ORDNER: genau die vier Ordner', gleich(DATEN_APP_ORDNER, ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'data/proposals/']))
+
+const KOPF = 'k'.repeat(40)
+const PR = { number: 101, head: { sha: KOPF } }
+const LAUF = (id, conclusion, extra = {}) => ({ databaseId: id, headSha: KOPF, status: 'completed', conclusion, workflowName: 'PR-Prüfkette', ...extra })
+const A = (x) => zugStandGeprueft({ zugBaum: 'T', pr: PR, kopfBaum: 'T', laeufe: [LAUF(77, 'success')], ...x })
+pruefe('zugStandGeprueft: gleicher Baum, jüngster Lauf grün → ok mit Nummer und Lauf', gleich(A({}), { ok: true, grund: 'Baum der zug-Spitze = Kopf kkkkkkkkk von #101, PR-Prüfkette grün (Lauf 77)', nr: 101, lauf: 77 }), A({}))
+pruefe('zugStandGeprueft: kein PR → nicht belegt', gleich(A({ pr: null }), { ok: false, grund: 'zug-Spitze ist kein Merge-Commit eines PR mit Basis zug' }))
+pruefe('zugStandGeprueft: anderer Baum → nicht belegt', A({ kopfBaum: 'U' }).ok === false && /^Baum der zug-Spitze ungleich Kopf kkkkkkkkk von #101/.test(A({ kopfBaum: 'U' }).grund))
+pruefe('zugStandGeprueft: Kopfbaum unbekannt (null) → nicht belegt, auch bei zugBaum null', A({ kopfBaum: null, zugBaum: null }).ok === false)
+pruefe('zugStandGeprueft: PR ohne Kopf → nicht belegt', A({ pr: { number: 101 }, kopfBaum: null }).ok === false)
+pruefe('zugStandGeprueft: keine Läufe → nicht belegt', A({ laeufe: [] }).grund === 'kein Lauf PR-Prüfkette auf dem Kopf kkkkkkkkk von #101')
+pruefe('zugStandGeprueft: Lauf auf anderem Kopf zählt nicht', A({ laeufe: [LAUF(77, 'success', { headSha: 'x'.repeat(40) })] }).ok === false)
+pruefe('zugStandGeprueft: Lauf eines anderen Workflows zählt nicht', A({ laeufe: [LAUF(77, 'success', { workflowName: 'PR-Aussehen' })] }).ok === false)
+pruefe('zugStandGeprueft: jüngster Lauf rot, älterer grün → nicht belegt', A({ laeufe: [LAUF(78, 'failure'), LAUF(77, 'success')] }).grund === 'jüngster Lauf 78 auf dem Kopf kkkkkkkkk von #101: completed/failure')
+pruefe('zugStandGeprueft: jüngster Lauf läuft noch → nicht belegt', A({ laeufe: [LAUF(78, '', { status: 'in_progress' }), LAUF(77, 'success')] }).grund === 'jüngster Lauf 78 auf dem Kopf kkkkkkkkk von #101: in_progress/-')
+pruefe('zugStandGeprueft: jüngster Lauf abgebrochen → nicht belegt', A({ laeufe: [LAUF(78, 'cancelled')] }).ok === false)
+pruefe('zugStandGeprueft: fremder Lauf vorn, eigener grüner danach → ok', A({ laeufe: [LAUF(79, 'failure', { workflowName: 'PR-Aussehen' }), LAUF(77, 'success')] }).ok === true)
+
+const JA = { ok: true, grund: 'g' }
+const NEIN = { ok: false, grund: 'n' }
+const pfade = (n) => Array.from({ length: n }, (_, i) => `public/data/f${i}.json`)
+const W = (geprueft, p) => fahrtWeg({ geprueft, pfade: p })
+pruefe('fahrtWeg: (a) und (b) → schnell, drei Zeilen', gleich(W(JA, ['data/youtube-kauf.json']), { art: 'schnell', zeilen: ['Weg: schnell, ohne Kette (Zug-Stand geprüft, main bringt nur Daten)', '(a) Zug-Stand geprüft: g', '(b) main bringt 1 Pfade, nur Pfade der Datenläufe: data/youtube-kauf.json'] }), W(JA, ['data/youtube-kauf.json']))
+pruefe('fahrtWeg: main bringt nichts → schnell', W(JA, []).art === 'schnell' && W(JA, []).zeilen[2] === '(b) main bringt 0 Pfade, nichts')
+pruefe('fahrtWeg: nur (a) fehlt → kette', W(NEIN, ['data/youtube-kauf.json']).art === 'kette' && W(NEIN, []).zeilen[0] === 'Weg: Kette (volle PR-Prüfkette auf dem Fahrt-PR)' && W(NEIN, []).zeilen[1] === '(a) Zug-Stand nicht belegt: n')
+pruefe('fahrtWeg: nur (b) fehlt (ein Code-Pfad unter Daten) → kette, nennt nur die fremden Pfade', gleich(W(JA, ['data/youtube-kauf.json', 'web/src/x.ts']).zeilen.slice(2), ['(b) main bringt 2 Pfade, nicht nur Datenläufe, 1 andere Pfade: web/src/x.ts']) && W(JA, ['web/src/x.ts']).art === 'kette')
+pruefe('fahrtWeg: 20 Pfade stehen ganz im Log', W(JA, pfade(20)).zeilen[2].endsWith('public/data/f19.json'))
+pruefe('fahrtWeg: 21 Pfade → 20 und „… und 1 weitere“', W(JA, pfade(21)).zeilen[2].endsWith('public/data/f19.json … und 1 weitere') && !W(JA, pfade(21)).zeilen[2].includes('f20'))
+pruefe('fahrtWeg: 21 fremde Pfade → ebenso gekürzt', W(JA, pfade(21).map((p) => `web/${p}`)).zeilen[2].endsWith('web/public/data/f19.json … und 1 weitere'))
 
 if (fehler.length > 0) {
   console.error(`zug.test: ${fehler.length} Fehler`)

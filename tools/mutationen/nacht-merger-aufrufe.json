@@ -535,7 +535,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mitLaufSpeicher(gh, gemergt)",
         "ersetze": "mitLaufSpeicher(gemergt, gh)",
-        "zeile": 171
+        "zeile": 199
       }
     ],
     "tests": [
@@ -550,7 +550,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mitLaufSpeicher(gh, gemergt)",
         "ersetze": "mitLaufSpeicher(gemergt)",
-        "zeile": 171
+        "zeile": 199
       }
     ],
     "tests": [
@@ -565,7 +565,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mitLaufSpeicher(gh, gemergt)",
         "ersetze": "mitLaufSpeicher(gh)",
-        "zeile": 171
+        "zeile": 199
       }
     ],
     "tests": [
@@ -580,7 +580,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mitLaufSpeicher(gh, gemergt)",
         "ersetze": "mitLaufSpeicher(gemergt, gemergt)",
-        "zeile": 171
+        "zeile": 199
       }
     ],
     "tests": [
@@ -595,7 +595,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mitLaufSpeicher(gh, gemergt)",
         "ersetze": "mitLaufSpeicher(gh, gh)",
-        "zeile": 171
+        "zeile": 199
       }
     ],
     "tests": [
@@ -610,7 +610,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)']))",
         "ersetze": "...{}",
-        "zeile": 206
+        "zeile": 234
       }
     ],
     "tests": [
@@ -625,7 +625,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)']))",
         "ersetze": "zeilen()",
-        "zeile": 206
+        "zeile": 234
       }
     ],
     "tests": [
@@ -640,7 +640,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])",
         "ersetze": "gh()",
-        "zeile": 206
+        "zeile": 234
       }
     ],
     "tests": [
@@ -730,7 +730,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
         "ersetze": "nachrechnenMain(ghNachrechnen, [String(n)], (t) => meldungen.push(t))",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -745,7 +745,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
         "ersetze": "nachrechnenMain(ghNachrechnen, (t) => meldungen.push(t))",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -760,7 +760,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
         "ersetze": "nachrechnenMain([String(n)], (t) => meldungen.push(t))",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -775,7 +775,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
         "ersetze": "nachrechnenMain([String(n)], ghNachrechnen)",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -790,7 +790,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "String(n)",
         "ersetze": "String()",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -805,7 +805,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "meldungen.push(t)",
         "ersetze": "meldungen.push()",
-        "zeile": 222
+        "zeile": 252
       }
     ],
     "tests": [
@@ -820,7 +820,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "merge: (pr) => {\n      mergeMit5xxPruefung(gh, pr)\n      gemergt.add(pr.nummer)\n    }",
         "ersetze": "...{}",
-        "zeile": 231
+        "zeile": 261
       }
     ],
     "tests": [
@@ -835,7 +835,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "void 0",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -850,7 +850,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr, gh)",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -865,7 +865,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr)",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -880,7 +880,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(gh)",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -895,7 +895,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr, pr)",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -910,7 +910,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(gh, gh)",
-        "zeile": 232
+        "zeile": 262
       }
     ],
     "tests": [
@@ -925,7 +925,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gemergt.add(pr.nummer)",
         "ersetze": "void 0",
-        "zeile": 233
+        "zeile": 263
       }
     ],
     "tests": [
@@ -940,7 +940,7 @@
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gemergt.add(pr.nummer)",
         "ersetze": "gemergt.add()",
-        "zeile": 233
+        "zeile": 263
       }
     ],
     "tests": [
@@ -1105,7 +1105,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken)",
         "ersetze": "sammleVorKandidaten(trocken, welt)",
-        "zeile": 444
+        "zeile": 471
       }
     ],
     "tests": [
@@ -1120,7 +1120,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken)",
         "ersetze": "sammleVorKandidaten(trocken)",
-        "zeile": 444
+        "zeile": 471
       }
     ],
     "tests": [
@@ -1135,7 +1135,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken)",
         "ersetze": "sammleVorKandidaten(welt)",
-        "zeile": 444
+        "zeile": 471
       }
     ],
     "tests": [
@@ -1150,7 +1150,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken)",
         "ersetze": "sammleVorKandidaten(trocken, trocken)",
-        "zeile": 444
+        "zeile": 471
       }
     ],
     "tests": [
@@ -1165,7 +1165,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken)",
         "ersetze": "sammleVorKandidaten(welt, welt)",
-        "zeile": 444
+        "zeile": 471
       }
     ],
     "tests": [
@@ -1180,7 +1180,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 448
+        "zeile": 475
       }
     ],
     "tests": [
@@ -1195,7 +1195,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 449
+        "zeile": 476
       }
     ],
     "tests": [
@@ -1285,7 +1285,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "z.gemergt.length >= z.hoechstens",
         "ersetze": "z.gemergt.length > z.hoechstens",
-        "zeile": 451
+        "zeile": 478
       }
     ],
     "tests": [
@@ -1300,7 +1300,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "z.gemergt.length >= z.hoechstens",
         "ersetze": "z.gemergt.length < z.hoechstens",
-        "zeile": 451
+        "zeile": 478
       }
     ],
     "tests": [
@@ -1315,7 +1315,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
         "ersetze": "void 0",
-        "zeile": 453
+        "zeile": 480
       }
     ],
     "tests": [
@@ -1330,7 +1330,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
         "ersetze": "welt.zeile()",
-        "zeile": 453
+        "zeile": 480
       }
     ],
     "tests": [
@@ -1345,7 +1345,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft += 1",
         "ersetze": "{ if (false) ungeprueft += 1 }",
-        "zeile": 454
+        "zeile": 481
       }
     ],
     "tests": [
@@ -1360,7 +1360,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 454
+        "zeile": 481
       }
     ],
     "tests": [
@@ -1375,7 +1375,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pruefeKandidat(welt, vor, z)",
         "ersetze": "pruefeKandidat(vor, welt, z)",
-        "zeile": 457
+        "zeile": 484
       }
     ],
     "tests": [
@@ -1390,7 +1390,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pruefeKandidat(welt, vor, z)",
         "ersetze": "pruefeKandidat(vor, z)",
-        "zeile": 457
+        "zeile": 484
       }
     ],
     "tests": [
@@ -1405,7 +1405,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pruefeKandidat(welt, vor, z)",
         "ersetze": "pruefeKandidat(welt, z)",
-        "zeile": 457
+        "zeile": 484
       }
     ],
     "tests": [
@@ -1420,7 +1420,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pruefeKandidat(welt, vor, z)",
         "ersetze": "pruefeKandidat(vor, vor, z)",
-        "zeile": 457
+        "zeile": 484
       }
     ],
     "tests": [
@@ -1435,7 +1435,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pruefeKandidat(welt, vor, z)",
         "ersetze": "pruefeKandidat(welt, welt, z)",
-        "zeile": 457
+        "zeile": 484
       }
     ],
     "tests": [
@@ -1450,7 +1450,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "pr === null",
         "ersetze": "pr !== null",
-        "zeile": 458
+        "zeile": 485
       }
     ],
     "tests": [
@@ -1465,7 +1465,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "kandidaten += 1",
         "ersetze": "{ if (false) kandidaten += 1 }",
-        "zeile": 459
+        "zeile": 486
       }
     ],
     "tests": [
@@ -1480,7 +1480,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 459
+        "zeile": 486
       }
     ],
     "tests": [
@@ -1495,7 +1495,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
         "ersetze": "void 0",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [
@@ -1510,7 +1510,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
         "ersetze": "welt.zeile()",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [
@@ -1525,7 +1525,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "trocken ? 'wären gemergt' : 'gemergt'",
         "ersetze": "trocken ? 'gemergt' : 'wären gemergt'",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [
@@ -1555,7 +1555,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft > 0",
         "ersetze": "ungeprueft >= 0",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [
@@ -1570,7 +1570,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft > 0",
         "ersetze": "ungeprueft <= 0",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [
@@ -1585,7 +1585,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 469
+        "zeile": 496
       }
     ],
     "tests": [

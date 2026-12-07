@@ -9,10 +9,12 @@
  * liest nur: ein bewegter main hält einen Kandidaten nicht auf (seit 21.11.2026), nur ein Konflikt; nach einem Merge kommen die übrigen
  * Kandidaten im selben Lauf dran; das Zusammenspiel zeigt der Lauf auf main (`deploy.yml`). Kein `--admin`. Im Trockenlauf wird nichts gemergt.
  * Abgenommene PRs mit Mergestatus DIRTY bekommen nach der Merge-Runde einen Union-Nachzug (`unionNachzugFall`, 07.12.2026), gemergt wird erst danach.
+ * PRs auf zug, denen nur die zug-Spitze im Kopf fehlt (Tor am PR, 07.12.2026), bekommen nach der Merge-Runde einen update-branch-Nachzug, höchstens einer je Lauf (`zugNachzug`).
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
+import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, freigabeVerworfen, kandidat, nachzugGrund, nurDirty, reihenfolge, vorabGrund } from './nacht-merger-wahl.mjs'
 
 export const HOECHSTENS_VORGABE = 3
@@ -138,6 +140,8 @@ function bauBlockiert(welt, z) {
  */
 function toreVorMerge(welt, pr, z) {
   const r = nachrechnenMitWiederholung(welt, pr.nummer)
+  // Exit 6: zug ist seit der Einzelprüfung weitergerückt, nur der Nachzug fehlt (`zugNachzug`)
+  if (r.exit === EXIT_HINTER_ZUG) return { grund: `nachrechnen Exit ${r.exit}: ${r.text}`, hinterZug: true }
   if (r.exit !== 0) {
     return { grund: `nicht als mergebar bestätigt (nachrechnen Exit ${r.exit}): ${r.text}`, unentschieden: r.exit === 2 && NOCH_NICHT_BERECHNET.test(r.text) }
   }
@@ -250,8 +254,11 @@ export function mitVorgaengern(welt, voll) {
   }
 }
 
-/** Einzelprüfung eines Vor-Kandidaten (4 bis 5 Abrufe): Kandidat mit Grund oder Abweisung mit Grund ins Protokoll; null bei Abweisung. */
-function pruefeKandidat(welt, pr) {
+/**
+ * Einzelprüfung eines Vor-Kandidaten (4 bis 6 Abrufe): Kandidat mit Grund oder Abweisung mit Grund ins Protokoll; null bei Abweisung. Fehlt nur die
+ * zug-Spitze im Kopf (`hinterZug`), kommt der PR ohne Zeile in `z.hinterZug`: `zugNachzug` zieht nach der Merge-Runde den ersten nach und meldet alle.
+ */
+function pruefeKandidat(welt, pr, z) {
   let voll = welt.details(pr)
   let urteil = kandidat(voll)
   if (urteil.freigabeFehlt === true) {
@@ -259,8 +266,23 @@ function pruefeKandidat(welt, pr) {
     urteil = kandidat(voll)
   }
   if (urteil.kandidat) return { ...voll, grund: urteil.grund }
-  welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
+  if (urteil.hinterZug === true) z.hinterZug.push({ pr: voll, grund: urteil.grund })
+  else welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
   return null
+}
+
+/**
+ * Tor am PR nach zug (Daniel 07.12.2026): PRs, denen nur die zug-Spitze im Kopf fehlt, bekommen den Nachzug sparsam: nur der erste in der
+ * Merge-Reihenfolge (jeder Nachzug startet eine volle Kette am neuen Kopf; alle wartenden nachzuziehen blockierte die Runner und
+ * veraltete nach dem nächsten Merge ohnehin). Läuft nach der Merge-Runde, damit der Nachzug die Merges dieses Laufs schon enthält; gemergt
+ * wird erst in einem späteren Lauf mit grüner Kette und Urteil (bzw. Übernahme-Urteil) am neuen Kopf. Die übrigen warten, mit Grund im Protokoll.
+ */
+export function zugNachzug(welt, z) {
+  const [erster, ...rest] = z.hinterZug
+  if (erster === undefined) return
+  const fall = nachzugFall(welt, erster.pr, z)
+  if (fall.erledigt !== true) welt.zeile(`ÜBERSPRUNGEN #${erster.pr.nummer}: ${erster.grund}; ${fall.grund}`)
+  for (const w of rest) welt.zeile(`ÜBERSPRUNGEN #${w.pr.nummer}: ${w.grund}; Nachzug je Lauf nur für den nächsten Kandidaten (#${erster.pr.nummer})`)
 }
 
 /**
@@ -281,7 +303,8 @@ function mergeKandidat(welt, pr, z) {
   }
   const tor = toreVorMerge(welt, pr, z)
   if (tor !== null) {
-    if (tor.erledigt !== true) {
+    if (tor.hinterZug === true) z.hinterZug.push({ pr, grund: tor.grund })
+    else if (tor.erledigt !== true) {
       if (tor.unentschieden) z.unentschieden.push(`#${pr.nummer}`)
       abgewiesen(tor.grund)
     }
@@ -347,7 +370,7 @@ export function unionNachzugFall(welt, pr, z) {
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
-  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS }
+  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [] }
   const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken)
   let fehler = 0
   let kandidaten = 0
@@ -359,7 +382,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
       ungeprueft += 1
       continue
     }
-    const pr = pruefeKandidat(welt, vor)
+    const pr = pruefeKandidat(welt, vor, z)
     if (pr === null) continue
     kandidaten += 1
     if (mergeKandidat(welt, pr, z) === true) {
@@ -368,6 +391,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
     }
   }
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
+  zugNachzug(welt, z)
   for (const pr of dirty) unionNachzugFall(welt, pr, z)
   welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)
   const warnung = stillstandWarnung(z.gemergt.length, z.unentschieden)

@@ -714,6 +714,24 @@ export const TEXTE_SPAET = {
   'filter.anilist': 'Favoriten aus AniList übernehmen',
   'filter.weitere': 'Weitere Filter: Release-Art, Jahr, FSK, Status, Keywords',
   'filter.weitereZu': 'Weitere Filter ausblenden',
+  // „Verpasst?“ (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist.
+  'verpasst.einleitung': 'Was von deinen Favoriten schon erschienen ist und du noch nicht gesehen hast. Deinen Stand trägst du im Titel bei „gesehen bis“ ein; leer heißt: noch nichts gesehen.',
+  'verpasst.einmal': 'Ein Termin verpasst',
+  'verpasst.mehrmals': 'Mehrere Termine verpasst',
+  'verpasst.kino': 'Im Kino',
+  'verpasst.tvHandel': 'Im Fernsehen und im Handel',
+  'verpasst.folge': 'Folge {n}',
+  'verpasst.folgen': 'Folgen {von}–{bis}',
+  'verpasst.film': 'Film',
+  'verpasst.am': 'am {d}',
+  'verpasst.termineSeit': '{n} Termine seit {d}',
+  'verpasst.kinostart': 'Kinostart {d}',
+  'verpasst.gesehen': 'Gesehen',
+  'verpasst.gesehenLabel': '„{name}“ als gesehen eintragen',
+  'verpasst.eingetragen': '„{name}“ als gesehen eingetragen.',
+  'verpasst.rueckgaengig': 'Rückgängig',
+  'verpasst.leer': 'Du hast nichts verpasst.',
+  'verpasst.keineFavoriten': 'Markiere Titel mit dem Stern, dann steht hier, was davon erschienen ist.',
 }
 
 registriereSpaeteTexte(TEXTE_SPAET)

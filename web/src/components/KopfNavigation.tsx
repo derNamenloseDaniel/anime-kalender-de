@@ -12,7 +12,10 @@ export function einfacherKlick(e: React.MouseEvent): boolean {
   return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
 }
 
-/** Die Bereiche als Reiter (ab `md`); auf dem Handy stehen sie unten in `HandyNavigation`. */
+/**
+ * Die Bereiche als Reiter (ab `md`); auf dem Handy stehen sie unten in `HandyNavigation`. Unter `xl` enger gesetzt: Mit sechs Reitern
+ * lief die Kopfleiste (iPad, Install-Knopf, gefüllte Suche) bei 768–1024 px sonst über (PR „Verpasst?“, 07.12.2026).
+ */
 export function KopfNavigation({ view, aktiv, onView, hrefFuer }: {
   view: ViewId
   aktiv: ReturnType<typeof bereichVon>
@@ -21,7 +24,7 @@ export function KopfNavigation({ view, aktiv, onView, hrefFuer }: {
 }) {
   const { t } = useLang()
   return (
-    <nav aria-label={t('nav.bereich')} className="hidden gap-2 text-[15px] font-semibold md:flex lg:gap-4 xl:gap-6">
+    <nav aria-label={t('nav.bereich')} className="hidden gap-1 text-[14px] font-semibold md:flex lg:gap-2 xl:gap-6 xl:text-[15px]">
       {BEREICHE.map((b) => {
         const ziel = b.id === 'kalender' && aktiv === 'kalender' ? view : b.ziel
         return (

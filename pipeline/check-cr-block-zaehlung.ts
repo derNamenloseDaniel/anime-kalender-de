@@ -136,6 +136,12 @@ pruefe('Wache: abgeschlossener Termin (letzte Folge belegt): nichts offen', offe
 const nummerNeuStelleAnders = { url: APO, seriesId: 'G3KHEVDJ7', katalog: 'de', staffeln: [block('S1', folge(2, 7, '2026-04-11T10:00:00Z'), folge(3, 8, '2026-04-18T10:00:00Z'), folge(4, 9, '2026-04-25T10:00:00Z'))] } as unknown as Serie
 const nummerRelease = () => wochenRelease('nummer-vor-stelle', APO, { 2: '2026-04-11' }, '2026-04-11', { time: '12:00', episodeCount: 4 })
 pruefe('Wache: der Block zählt nach Crunchyrolls Nummer (2–4), nicht nach der Stelle (7–9): Folge 3 und 4 gemeldet', offen(nummerRelease(), [nummerNeuStelleAnders], new Date('2026-05-01T12:00:00Z')).join() === '3,4', offen(nummerRelease(), [nummerNeuStelleAnders], new Date('2026-05-01T12:00:00Z')))
+/* PSYREN (07.12.2026, Issue 6263): Crunchyroll führt Folge 5 als `nummer 5, laufend 6`; die Wache hielt deshalb die fällige Folge 6 für geführt. */
+const PSY = 'https://www.crunchyroll.com/de/series/GT00371866/psyren'
+const psyren = { url: PSY, seriesId: 'GT00371866', katalog: 'de', staffeln: [block('Staffel 1', folge(1, 1, '2026-10-26T14:30:00Z'), folge(2, 2, '2026-11-02T15:30:00Z'), folge(3, 3, '2026-11-09T15:30:00Z'), folge(4, 4, '2026-11-16T15:30:00Z'), folge(5, 6, '2026-11-30T14:30:00Z'))] } as unknown as Serie
+const psyRelease = () => wochenRelease('cr-GT00371866', PSY, { 1: '2026-10-26', 2: '2026-11-02', 3: '2026-11-09', 4: '2026-11-16', 5: '2026-11-30' }, '2026-10-26', { time: '15:30' })
+const psyJetzt = new Date('2026-12-07T15:00:00Z')
+pruefe('Wache: `laufend 6` an der beobachteten Folge 5 führt Folge 6 nicht', offen(psyRelease(), [psyren], psyJetzt).length === 0, offen(psyRelease(), [psyren], psyJetzt))
 
 /* Paarung: Weichen, die ein einzelner Fall nicht zeigt. */
 const tagGleich = '2026-04-11T10:00:00Z'

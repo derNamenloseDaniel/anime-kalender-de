@@ -4073,7 +4073,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
   }
 
-  function fertig(asinEintrag) {
+  function fertig(a) { return fertigSelbst(a) }
+  function fertigSelbst(asinEintrag) {
     /*
       **Erledigt ist, was der Worker nicht mehr als Ziel führt.**
 
@@ -4098,10 +4099,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     /*
       **Auch hier entscheidet der Briefkasten, nicht der Rechner.**
 
-      Führt er die Adresse dieses Eintrags nicht mehr, ist nichts gemeldet — egal
-      was lokal steht. Das ist die Richtung, an der am 28.08.2026 zwei Titel
-      hängen blieben: lokal abgehakt, im Briefkasten nie angekommen (oder längst
-      übernommen), und damit für immer unsichtbar.
+      Führt er die Adresse dieses Eintrags nicht mehr, ist nichts gemeldet — egal was lokal steht. Daran hingen
+      am 28.08.2026 zwei Titel: lokal abgehakt, im Briefkasten nie angekommen (oder längst übernommen), unsichtbar.
     */
     if (nichtAngekommen(asinEintrag)) return false
     /*

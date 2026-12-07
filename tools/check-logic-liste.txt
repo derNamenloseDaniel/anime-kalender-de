@@ -513,6 +513,7 @@ pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
 pipeline/check-lib-belege-hinweis.ts
 pipeline/check-lib-cr-und-trailer.ts
+pipeline/check-lib-direkt-g.ts
 pipeline/check-lib-reine-helfer.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts

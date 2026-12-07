@@ -56,6 +56,8 @@ function zielVon(url, wert, staffeln) {
     ...(wert?.hinweis ? { hinweis: wert.hinweis } : {}),
     /* Wiedervorlage: erst eine Meldung nach `seit` erledigt sie — der Worker rechnet damit wie die Erweiterung. */
     ...(wert?.seit ? { seit: wert.seit } : {}),
+    /* Der Grund einer Wiedervorlage reist mit: kennt das Paket der Erweiterung den Eintrag noch nicht, stand er ohne Grund da (07.12.2026). */
+    ...(wert?.erneut ? { erneut: wert.erneut } : {}),
     ...(staffeln.length ? { staffeln } : {}),
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Zusicherungen zum Einstieg in „Entdecken“: Reiter ab `md` in jeder Breite, fünf feste Plätze am Handy (Entdecken statt Optionen),
+ * Zusicherungen zum Einstieg in „Entdecken“: Reiter ab `md` in jeder Breite, sechs feste Plätze am Handy (Entdecken statt Optionen, „Verpasst?“ davor seit 07.12.2026),
  * kein Knopf mehr in der Datenbank.
  * Die Handler werden aus dem gerenderten Baum geholt und ausgeführt.
  */
@@ -45,21 +45,24 @@ function baumVon(komponente: () => ReactNode): ReactNode {
 const reiter = renderToStaticMarkup(h(KopfNavigation, { view: 'woche', aktiv: 'kalender', onView: () => {}, hrefFuer: (z: string) => `#/${z}` }))
 pruefe('Reiterliste fest', JSON.stringify(BEREICHE) === JSON.stringify([
   { id: 'kalender', ziel: 'woche' }, { id: 'datenbank', ziel: 'datenbank' }, { id: 'news', ziel: 'news' },
-  { id: 'saison', ziel: 'saison' }, { id: 'entdecken', ziel: 'entdecken' },
+  { id: 'saison', ziel: 'saison' }, { id: 'verpasst', ziel: 'verpasst' }, { id: 'entdecken', ziel: 'entdecken' },
 ]), BEREICHE)
-pruefe('fünf Reiter', (reiter.match(/<a /g) ?? []).length === 5, reiter)
+pruefe('sechs Reiter', (reiter.match(/<a /g) ?? []).length === 6, reiter)
+pruefe('Reiter „Verpasst?“ direkt vor „Entdecken“', /href="#\/verpasst"[^>]*>Verpasst\?<\/a><a [^>]*href="#\/entdecken"/.test(reiter), reiter)
 pruefe('Reiter „Entdecken“ mit Ziel', reiter.includes('href="#/entdecken"') && reiter.includes('Entdecken'))
 pruefe('Reiter nur ab md', /<nav[^>]*class="hidden [^"]*md:flex[ "]/.test(reiter), reiter.slice(0, 120))
 const wasGucken = /<a [^>]*class="([^"]*)"[^>]*>Entdecken<\/a>/.exec(reiter)
 pruefe('Reiter „Entdecken“ in jeder Breite ab md (nicht versteckt)', wasGucken !== null && !wasGucken[1].includes('hidden'), reiter)
 pruefe('kein Reiter ist ab xl beschränkt', !reiter.includes('xl:block'), reiter)
 pruefe('bereichVon(entdecken)', bereichVon('entdecken') === 'entdecken')
+pruefe('bereichVon(verpasst)', bereichVon('verpasst') === 'verpasst')
 pruefe('bereichVon(impressum) leer', bereichVon('impressum') === undefined)
 
 const handyZiele: unknown[] = []
 const handyBaum = baumVon(() => HandyNavigation({ aktiv: 'entdecken', onView: (v) => handyZiele.push(v), kalender: 'woche' }))
 const handy = renderToStaticMarkup(h(HandyNavigation, { aktiv: 'entdecken', onView: () => {}, kalender: 'woche' }))
-pruefe('Handy-Leiste: genau fünf Plätze', (handy.match(/<button/g) ?? []).length === 5, handy)
+pruefe('Handy-Leiste: genau sechs Plätze', (handy.match(/<button/g) ?? []).length === 6, handy)
+pruefe('Handy-Leiste: Plätze nach Inhalt verteilt', handy.includes('flex justify-between') && (handy.match(/flex-auto/g) ?? []).length === 6, handy)
 pruefe('Handy-Leiste: „Entdecken“ ist der aktive Platz', /aria-current="page"[^>]*>.*?Entdecken/.test(handy), handy)
 pruefe('Handy-Leiste: keine „Optionen“', !handy.includes('Optionen'), handy)
 finde(handyBaum, (e) => e.type === 'button' && JSON.stringify(e.props.children).includes('Entdecken'))?.props.onClick?.()
@@ -100,6 +103,7 @@ pruefe('Datenbank-Bereich hat keinen Knopf, der nach entdecken führt', !fuehrtN
 
 const { parseHash, hashAufraeumen } = await import('../web/src/lib/router.ts')
 pruefe('#/entdecken öffnet die Ansicht', parseHash('#/entdecken').view === 'entdecken')
+pruefe('#/verpasst öffnet die Ansicht', parseHash('#/verpasst').view === 'verpasst')
 pruefe('alter geteilter Link #/empfehlung führt dorthin', parseHash('#/empfehlung').view === 'entdecken')
 const ersetzt: string[] = []
 hashAufraeumen(parseHash('#/empfehlung'), {

@@ -63,7 +63,7 @@ Vorschläge steigen, die Daniel-Funde sinken.
 ## Rhythmus (fest, nicht nach Gefühl)
 
 - **Täglich, erste Wachphase des autonomen Modus:** ein Bereich aus der Rotation unten an einen
-  Analysten (Sonnet, Bericht nach `daniel-zum-abarbeiten/berichte/prueftisch-<bereich>-<datum>.md`).
+  Analysten (Sonnet, Bericht nach `daniel-zum-abarbeiten/berichte/JJJJ-MM/prueftisch-<bereich>-<datum>.md`).
   Welcher Bereich dran ist, steht im Protokoll unten (ältester zuerst).
 - **Täglich, Testlauf (seit 10.11.2026):** `node C:/code/ai/__assets/tools/alle-tests.mjs` fährt alle Tests unter
   `__assets/tools`; Rot bekommt einen Besitzer (Bauer-Auftrag oder Eintrag in `stand.md`).

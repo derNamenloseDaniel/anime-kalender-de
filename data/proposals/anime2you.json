@@ -1,15 +1,30 @@
 {
-  "scrapedAt": "2026-12-06T20:01:42.996Z",
+  "scrapedAt": "2026-12-07T00:01:49.552Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "articleUrl": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "publishedAt": "2026-12-07",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-13",
+          "context": "damit ihr keine Sendung verpasst! Premieren und Highlights Vom 7. bis 13. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highl"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Start des Original-Anime »Maiden Blood« steht fest + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1081292/start-des-original-anime-maiden-blood/",

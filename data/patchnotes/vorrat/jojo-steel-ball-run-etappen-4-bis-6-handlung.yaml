@@ -1,0 +1,5 @@
+kategorie: feature
+text: "JoJo Steel Ball Run: Etappen 4–6 mit Handlung"
+untertitel: Bisher stand dort die Handlung der Etappen 2 und 3
+wartetAuf: "Bestandsbau, der eigene Handlungstexte auch für Titel ohne belegte deutsche Fassung einbindet. Probe: public/data/synopses/ trägt für 220622 einen Eintrag mit dem Feld eigen (Text beginnt mit „Etappen vier bis sechs“). Stand 06.12.2026: kein Eintrag, 0 von 17806 Titeln aus ohne-synchro.json haben einen. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-06'

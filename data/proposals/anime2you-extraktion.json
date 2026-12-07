@@ -3000,6 +3000,10 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081768": {
+      "am": "2026-12-07",
+      "vorschlaege": 13
+    },
     "1081781": {
       "am": "2026-12-06",
       "vorschlaege": 2
@@ -3222,7 +3226,8 @@
       "unsicher": "Kein eigener Wochentag für YAIBA genannt, nur die Übernahme des 18:30-Sendeplatzes ab diesem Zeitpunkt.",
       "wochentag": "Donnerstag",
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059541",
       "artikel": "ProSieben MAXX wiederholt »Whole Cake Island«-Arc von »One Piece«",
@@ -3576,7 +3581,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
@@ -5075,7 +5081,8 @@
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059480",
       "artikel": "Starttermin von »YAIBA: Samurai Legend« auf ProSieben MAXX",
@@ -7123,7 +7130,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
@@ -8967,7 +8975,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
@@ -9037,7 +9046,8 @@
       "wochentag": "Freitag",
       "warnungen": [
         "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -9083,7 +9093,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -10422,7 +10433,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -10446,7 +10458,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen"
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -11100,7 +11113,8 @@
       "wochentag": null,
       "warnungen": [
         "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
@@ -13048,7 +13062,8 @@
         "Uhrzeit widerspricht 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:25 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1068887",
       "artikel": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
@@ -13139,7 +13154,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1069021",
       "artikel": "Zwei weitere Anime-Neuzugänge ab sofort auf Joyn verfügbar",
@@ -13207,7 +13223,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1069143",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 46/2026",
@@ -19816,7 +19833,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -19838,7 +19856,9 @@
       "folgen": "1-3",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21499,7 +21519,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen"
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23096,6 +23117,291 @@
       "quelle": "https://www.anime2you.de/news/1081781/undead-unluck-staffel-2-startet-2028/",
       "veroeffentlicht": "2026-12-06",
       "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 20-24 · Montag bis Mittwoch und Freitag um 18:30 Uhr, Donnerstag um 18:25 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Montag bis Mittwoch und Freitag",
+      "folgen": "20-24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 20-24 · Montag bis Mittwoch und Freitag um 18:30 Uhr, Donnerstag um 18:25 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Donnerstag",
+      "folgen": "20-24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 06:15 (Artikel 1068887), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Elainas Reise",
+      "zitat": "Elainas Reise ProSieben MAXX · Folge 4-6 · Freitag ab 22:10 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "4-6",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 22:25 (Artikel 1065927), 22:25 (Artikel 1078367) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Akame ga KILL!",
+      "zitat": "Akame ga KILL! ProSieben FUN · Folge 6-7 · Montag ab 20:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:55",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "6-7",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Dororo",
+      "zitat": "Dororo ProSieben FUN · Folge 14-15 · Montag ab 21:45 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "14-15",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Horizonte: Wunder in Sicht",
+      "zitat": "Pokémon Horizonte: Wunder in Sicht SUPER RTL · Folge 3 · Samstag um 12:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": "Samstag",
+      "folgen": "3",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Beyblade X",
+      "zitat": "Beyblade X TOGGO plus · Folge 128 · Samstag um 20:40 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:40",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "Samstag",
+      "folgen": "128",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "My Hero Academia: Two Heroes",
+      "zitat": "My Hero Academia: Two Heroes ProSieben MAXX · Freitag um 20:15 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": null,
+      "unsicher": "TV-Ausstrahlung eines Films als Filmhighlight, keine passende Art-Kategorie im Schema; als 'start' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Tokyo Godfathers",
+      "zitat": "Tokyo Godfathers ZDFneo · Sonntag um 16:00 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "16:00",
+      "anbieter": null,
+      "sender": "ZDFneo",
+      "wochentage": "Sonntag",
+      "folgen": null,
+      "unsicher": "TV-Ausstrahlung eines Films als Filmhighlight, keine passende Art-Kategorie im Schema; als 'start' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Dragon Ball DAIMA",
+      "zitat": "Dragon Ball DAIMA TOGGO plus · Wiederholung ab Montag, werktags um 21:15 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "ab Montag, werktags",
+      "folgen": null,
+      "unsicher": "Artikel nennt es 'Serienstart', laut Zitat handelt es sich aber um eine Wiederholung.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 24 · Freitag um 18:30 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "24",
+      "unsicher": "Artikel nennt es Staffelfinale; ob danach eine Pause folgt, wird nicht gesagt.",
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Solo Leveling",
+      "zitat": "Solo Leveling ProSieben MAXX · Folge 25 · Freitag um 23:40 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "23:40",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "25",
+      "unsicher": "Artikel nennt es Letzte Folge; ob die Serie damit endet, wird nicht gesagt.",
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Meister-Reisen",
+      "zitat": "Pokémon Meister-Reisen TOGGO plus · Ab dieser Woche nur noch samstags und sonntags um 21:15 Uhr.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "samstags und sonntags",
+      "folgen": null,
+      "unsicher": "Hinweis auf reduzierten Sendetakt, keine passende Art-Kategorie im Schema vorhanden; als 'folgen' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
     }
   ]
 }

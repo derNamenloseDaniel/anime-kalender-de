@@ -46,6 +46,16 @@ Crawler sehen bei Hash-Routing nur `index.html`; `#/woche` und `#/heute` teilen 
 
 Daniel: „share btn fehlt bei titel ohne synchro“. `teilbarerSlug` blendete den Knopf aus, weil der Katalog ohne Synchro (17.791 Titel, `ohne-synchro.json`) keine `/t/<ak>/`-Seite hat; die 404 führt dort zur Startseite. Seit 27.11.2026 nennt der Knopf `teilenZiel(titel)`: Teilen-Seite, sonst `#/woche?t=<ak>`; diese Adresse öffnet das Panel, das den Titel über `ladeTitelBestand` nachlädt. Ohne Vorschaubild (alles hinter `#` erreicht keinen Crawler), dafür ohne 17.791 zusätzliche Seiten im Bau. Panel, Datenbank-Karte und Kalender-Poster zeigen den Knopf immer. Wächter: `pipeline/check-teilen-knopf.ts`.
 
+## Link-Vorschau für den Reiter Verpasst (07.12.2026)
+
+Daniel: „verpasst link preview ist falsch“. Geteilt hatte er `https://anime-kalender.de/#/verpasst` (Adressleiste; Reiter haben keinen Teilen-Knopf), Discord zeigte die Startseite samt Release des Tages. Ursache: Hash-Routing, der Crawler ruft nur `/` ab.
+
+- **Seite:** `pipeline/lib/ansicht-seiten.ts` legt im Bau `dist/verpasst/index.html` an (Kopie der App wie die Titelseiten): eigener Titel und Text, `og:url`/`canonical` auf `/verpasst/`, Markenbild `og/default.jpg?v=…` (nie das Tagesbild), `noindex` (kein Inhalt für die Suche, nicht in der Sitemap). Ein Skript setzt `#/verpasst`, wenn der Aufruf keinen Hash mitbringt. Der Text ist allgemein, weil die Favoriten nur im Browser liegen.
+- **Adressleiste:** Der Router schreibt beim Reiter Verpasst ohne offenen Titel `/verpasst/` in den Pfad (`zielPfad`, Liste in `shared/ansicht-seiten.ts`), beim Wechsel zu einem anderen Reiter wieder `/`; ein offener Titel (`/t/<ak>/`) gewinnt. Assets laufen über absolute Pfade (`base: '/'`), der Service Worker liefert Navigationen pfadunabhängig (offline Rückfall auf `/`, der Hash bleibt).
+- **Weitere Reiter:** ein Eintrag in `ANSICHT_SEITEN` plus Text in `TEXTE`. Woche/Heute brauchen keine eigene Seite (Startseite mit Tagesbild passt).
+- **Discord cacht je URL:** Die alte Vorschau von `https://anime-kalender.de/#/verpasst` bleibt alt (Discord sieht dort `/`); neu teilen mit `https://anime-kalender.de/verpasst/`.
+- Prüfung: `check-teilseiten.ts` (nach dem Bau), `check-ansicht-seiten.ts` und `check-adressen-schreiben.ts` (check:logic), Mutanten `tools/mutationen/verpasst-vorschau.json`.
+
 ## Prüfungen
 
 - `check:logic` → `pipeline/check-seiten-seo.ts` (Ähnliche Titel, Startseite, Verzeichnis, Brotkrumen, Seitentitel, `lastmod`; Gegenproben).

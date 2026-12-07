@@ -377,6 +377,8 @@ writeFileSync(regRuhe, JSON.stringify([
   { id: 'alt-idle-ende', routine: 'trig_AE', start: stunden(80), ende: stunden(1) },
   { id: 'alt-idle-lauf-alt', routine: 'trig_AL', start: stunden(90) },
   { id: 'alt-mit-lauf', routine: 'trig_ML', start: stunden(30) },
+  { id: 'alt-mit-pr', routine: 'trig_MP', start: stunden(30) },
+  { id: 'alt-running', routine: 'trig_AR', start: stunden(80) },
   { id: 'fertig-r', routine: 'trig_FR', start: start(300) },
 ]))
 const runsRuhe = pfad('runs-ruhe.json')
@@ -386,8 +388,10 @@ writeFileSync(runsRuhe, JSON.stringify({
   trig_AE: { data: [{ worker_status: 'idle', last_event_at: stunden(70) }] },
   trig_AL: { data: [{ worker_status: 'idle', last_event_at: stunden(73) }] },
   trig_ML: { data: [{ worker_status: 'running', last_event_at: vorMin(1) }] },
+  trig_AR: { data: [{ worker_status: 'running', last_event_at: vorMin(1) }] },
 }))
-const ruhe = ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe], { prs: [gemergtMit('fertig-r', 70)] })
+const prsRuhe = [gemergtMit('fertig-r', 70), offenMit('alt-mit-pr', 71)]
+const ruhe = ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe], { prs: prsRuhe })
 const rz = ruhe.ausgabe
 gleich('Ruhe: Exit 0', ruhe.exit, 0)
 gleich('Ruhe: ALARM-Zeilen stehen zuerst', rz.slice(0, 2).map((z) => z.split(' ')[2]), ['steht', 'alt-idle'])
@@ -398,12 +402,14 @@ pruefe('Ruhe: alte Einträge nicht einzeln', !rz.some((z) => /^cse_alt/.test(z))
 pruefe('Ruhe: genau 24 h alt bleibt einzeln', rz.some((z) => z.startsWith('genau24 · ')))
 pruefe('Ruhe: alt, aber mit Laufdaten bleibt einzeln', rz.some((z) => z.startsWith('alt-mit-lauf · ')))
 pruefe('Ruhe: jung ohne Lauf bleibt einzeln', rz.some((z) => z.startsWith('jung-ohne-lauf · ')))
+pruefe('Ruhe: alt ohne Laufdaten, aber mit offenem PR bleibt einzeln', rz.some((z) => z.startsWith('alt-mit-pr · ')))
+pruefe('Ruhe: über 72 h ohne PR mit laufendem (nicht idle) Lauf bleibt fertig (Ausnahme nur für idle)', !rz.some((z) => /alt-running/.test(z)))
 pruefe('Ruhe: idle ohne PR über 72 h bleibt ALARM, bis ende gesetzt ist', rz.some((z) => z.startsWith('ALARM haengt: alt-idle ')))
 pruefe('Ruhe: idle ohne PR mit ende ist fertig', !rz.some((z) => /alt-idle-ende/.test(z)))
 pruefe('Ruhe: idle ohne PR über 72 h mit Lauf älter als das Fenster ist fertig', !rz.some((z) => /alt-idle-lauf-alt/.test(z)))
-gleich('Ruhe: Schlusszeile zählt fertige (fertig-r, alt-idle-ende, alt-idle-lauf-alt)', rz.at(-1), 'Fertig (PR gemergt/geschlossen): 3')
-gleich('Ruhe: Stempel mit Zeit, Routinen aus runs und fertigen ids', ruhe.aufrufe.stempel, [{ zeit: '2026-11-14T09:15:00.000Z', routinen: ['trig_S', 'trig_AI', 'trig_AE', 'trig_AL', 'trig_ML'], fertig: ['alt-idle-ende', 'alt-idle-lauf-alt', 'fertig-r'] }])
-const ruheJ = JSON.parse(ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe, '--json'], { prs: [gemergtMit('fertig-r', 70)] }).ausgabe.join('\n'))
+gleich('Ruhe: Schlusszeile zählt fertige (alt-idle-ende, alt-idle-lauf-alt, alt-running, fertig-r)', rz.at(-1), 'Fertig (PR gemergt/geschlossen): 4')
+gleich('Ruhe: Stempel mit Zeit, Routinen aus runs und fertigen ids', ruhe.aufrufe.stempel, [{ zeit: '2026-11-14T09:15:00.000Z', routinen: ['trig_S', 'trig_AI', 'trig_AE', 'trig_AL', 'trig_ML', 'trig_AR'], fertig: ['alt-idle-ende', 'alt-idle-lauf-alt', 'alt-running', 'fertig-r'] }])
+const ruheJ = JSON.parse(ruf(['uebersicht', '--register', regRuhe, '--runs', runsRuhe, '--json'], { prs: prsRuhe }).ausgabe.join('\n'))
 gleich('Ruhe --json: alteOhnePr', ruheJ.alteOhnePr, ['cse_alt1', 'cse_alt2'])
 gleich('Stempel ohne --runs: leere Routinenliste', ruf(['uebersicht', '--register', regRuhe], { prs: [] }).aufrufe.stempel[0].routinen, [])
 gleich('Stempel auch bei --json', ruf(['uebersicht', '--register', regRuhe, '--json'], { prs: [] }).aufrufe.stempel.length, 1)

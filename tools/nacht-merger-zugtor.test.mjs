@@ -597,13 +597,16 @@ const kopfKurz = NEU.slice(0, 9)
   }
   pruefe('neuAnstossenVon: Öffnen scheitert zweimal -> Fehler „PR geschlossen“', meldung === 'PR geschlossen, Wiederöffnen gescheitert: HTTP 502', meldung)
   let geoeffnet = false
+  let schliessFehler = ''
   try {
     neuAnstossenVon((a) => {
       if (a.includes('state=closed')) throw new Error('HTTP 403')
       geoeffnet = true
     }, 'o/r', 6219)
-  } catch {}
-  pruefe('neuAnstossenVon: Schließen scheitert -> kein Öffnen, Fehler', geoeffnet === false)
+  } catch (e) {
+    schliessFehler = e.message
+  }
+  pruefe('neuAnstossenVon: Schließen scheitert -> kein Öffnen, Fehler', geoeffnet === false && schliessFehler === 'HTTP 403', schliessFehler)
   const echt = []
   const w = echteWelt({
     gh: (a) => {

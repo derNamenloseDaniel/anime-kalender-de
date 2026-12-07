@@ -61,6 +61,8 @@ export function zaehlerWelt({ anzahl = 15, rotKette = [], beschreibung = {} } = 
     if (args[0] === 'api' && j.includes('/git/ref/heads/zug')) return `${BASIS}\n`
     if (args[0] === 'api' && j.includes('/contents/tools/mutationen')) return JSON.stringify(['a', 'b'].map((x) => ({ type: 'file', name: `${x}.json`, path: `tools/mutationen/${x}.json`, sha: x.repeat(40) })))
     if (args[0] === 'api' && j.includes('/git/blobs/')) return '[]'
+    // Tor am PR nach zug (07.12.2026): jeder Kopf enthält hier die zug-Spitze
+    if (/^api repos\/\S+\/compare\/zug\.\.\./.test(j)) return '0\n'
     if (args[0] === 'api' && /\/commits\/[0-9a]{40}/.test(j)) return '2026-12-05T09:00:00Z\n'
     if (args[0] === 'api' && args.includes('POST')) return '[]'
     if (args[0] === 'pr' && args[1] === 'view' && j.includes('statusCheckRollup') && !j.includes('headRefOid')) return JSON.stringify(kette(n))

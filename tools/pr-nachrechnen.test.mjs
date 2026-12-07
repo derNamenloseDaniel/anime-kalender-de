@@ -152,13 +152,14 @@ const zugDaten = (pr) => ({
   ...antworten(),
   [`pr view 7 --json ${ZUG_FELDER_TEST}`]: { aus: JSON.stringify(pr) },
   [`api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`]: { aus: `${ZEIT(-60)}\n` },
+  [`api repos/{owner}/{repo}/compare/zug...${KOPF} --jq .behind_by`]: { aus: '0\n' },
 })
 function zugFall(name, pr, soll, muster) {
   const k = kulisse(zugDaten(pr))
   const code = nachrechnen(7, k.gh, k.melde, true)
   pruefe(name, code === soll && muster.test(k.meldungen.join(' | ')) && schreibend(k.aufrufe).length === 0, { code, m: k.meldungen })
 }
-zugFall('Zug-PR grün und ok -> 0 mit Zug-Meldung', ZUG_PR, 0, /^PR 7: Basis zug, kein Nachrechnen gegen main .*; frei \(Kette grün, Prüfer-ok\)$/)
+zugFall('Zug-PR grün und ok -> 0 mit Zug-Meldung', ZUG_PR, 0, /^PR 7: Basis zug, kein Nachrechnen gegen main .*; frei \(Kette grün, Prüfer-ok, enthält die zug-Spitze\)$/)
 zugFall('Zug-PR mit roter Kette -> 5', { ...ZUG_PR, statusCheckRollup: rollup('FAILURE') }, 5, /^PR 7: Sammelzug: nicht frei – Kette rot$/)
 zugFall('Zug-PR mit laufender Kette -> 5', { ...ZUG_PR, statusCheckRollup: [{ name: 'PR-Prüfkette', status: 'IN_PROGRESS', conclusion: '', completedAt: '0001-01-01T00:00:00Z', startedAt: ZEIT(0) }] }, 5, /nicht frei – Kette offen$/)
 zugFall('Zug-PR ohne Prüfer-Urteil -> 5', { ...ZUG_PR, comments: [] }, 5, /^PR 7: Sammelzug: nicht frei – kein Urteil auf dem Kopf$/)

@@ -1,0 +1,73 @@
+import { anzeigeName } from '@shared/titles.ts'
+import { formatDate } from '@shared/time.ts'
+import type { Dataset } from '../../lib/data.ts'
+import { coverBild } from '../../lib/cover.ts'
+import { useLang, type Translate } from '../../lib/i18n.tsx'
+import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
+import type { VerpasstEintrag } from '../../lib/verpasst.ts'
+
+/** „05.12.“ im laufenden Jahr, sonst „05.12.2025“. */
+function tagText(iso: string, jahr: string): string {
+  const voll = formatDate(iso)
+  return iso.startsWith(jahr) ? voll.slice(0, 6) : voll
+}
+
+/** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“. */
+export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): string {
+  const erster = tagText(e.tage[0]!.date, jahr)
+  const letzter = e.tage.at(-1)!
+  if (e.bereich === 'kino') return t('verpasst.kinostart', { d: erster })
+  /* Ein Film zählt in „gesehen bis“ als Folge 1; angezeigt wird er als Film. */
+  const folgen = e.tage.every((x) => x.releaseType === 'movie')
+    ? t('verpasst.film')
+    : e.folgen
+      ? folgenText(e.folgen, t)
+      : letzter.episode && letzter.platform === 'tv' ? t('verpasst.folge', { n: letzter.episode }) : undefined
+  const wann = e.tage.length > 1 ? t('verpasst.termineSeit', { n: e.tage.length, d: erster }) : t('verpasst.am', { d: tagText(letzter.date, jahr) })
+  return folgen ? `${folgen} · ${wann}` : wann
+}
+
+const folgenText = ([von, bis]: [number, number], t: Translate): string =>
+  von === bis ? t('verpasst.folge', { n: von }) : t('verpasst.folgen', { von, bis })
+
+/** Eine Zeile der Liste: öffnet den Titel; daneben „Gesehen“, das „gesehen bis“ auf den Stand von heute setzt. */
+export function VerpasstKarte({ e, data, jahr, oeffne, gesehen }: {
+  e: VerpasstEintrag
+  data: Dataset
+  jahr: string
+  oeffne: (id: number) => void
+  gesehen: (e: VerpasstEintrag, name: string) => void
+}) {
+  const { t } = useLang()
+  const titel = data.titleById.get(e.titelId)
+  const name = titel ? anzeigeName(titel) : e.tage[0]!.name
+  const cover = titel?.coverImage
+  return (
+    <li className="flex items-stretch gap-1 rounded-xl border border-ak-rand bg-ak-flaeche transition hover:border-ak-leise">
+      <button type="button" onClick={() => oeffne(e.titelId)} className="flex min-w-0 flex-1 cursor-pointer gap-2.5 p-2 text-left">
+        {cover ? (
+          <img {...coverBild(cover, 60)} alt="" width={60} height={85} loading="lazy" decoding="async" className="h-[85px] w-[60px] shrink-0 rounded-md object-cover" />
+        ) : (
+          <span className="h-[85px] w-[60px] shrink-0 rounded-md bg-ak-flaeche-2" />
+        )}
+        <span className="flex min-w-0 flex-col gap-1.5">
+          <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHinweis(name)}>{name}</b>
+          <span className="text-xs text-ak-text">{wasUndWann(e, jahr, t)}</span>
+          <span className="flex flex-wrap gap-1 text-xs">
+            {e.wo.map((w) => (
+              <span key={w} className="rounded-md border border-ak-rand px-1.5">{w}</span>
+            ))}
+          </span>
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => gesehen(e, name)}
+        aria-label={t('verpasst.gesehenLabel', { name })}
+        className="my-2 mr-2 min-h-11 shrink-0 cursor-pointer self-center rounded-full border border-ak-rand px-3 text-xs font-bold text-ak-leise transition hover:border-ak-leise hover:text-ak-text"
+      >
+        ✓ {t('verpasst.gesehen')}
+      </button>
+    </li>
+  )
+}

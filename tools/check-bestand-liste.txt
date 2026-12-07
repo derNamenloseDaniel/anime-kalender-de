@@ -127,3 +127,4 @@ tools/pruefliste-asid-bestand.mjs
 tools/reihen-synchro-zuerst-bestand.ts
 tools/sprache-netz-bestand-pruefen.mjs
 tools/tmdb-bilddatum-bestand.mjs
+pipeline/check-ankuendigung-eigener-titel-bestand.ts

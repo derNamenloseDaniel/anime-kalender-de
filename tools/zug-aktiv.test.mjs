@@ -93,6 +93,7 @@ function lauf(aktiv, prJson) {
     if (args[0] === 'pr' && args[1] === 'view') return JSON.stringify(prJson)
     if (args[0] === 'pr' && args[1] === 'list') return '[]'
     if (args.join(' ') === `api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`) return '2026-12-01T09:00:00Z\n'
+    if (args.join(' ') === `api repos/{owner}/{repo}/compare/zug...${KOPF} --jq .behind_by`) return '0\n'
     throw new Error('STOPP nach pr view')
   }
   let code
@@ -110,7 +111,7 @@ function lauf(aktiv, prJson) {
   pruefe('aus: PR mit Basis zug läuft wie jeder andere (mergebar, Exit 0, nur PR und Ersatz-Liste gelesen)', aus.code === 0 && aus.aufrufe.length === 2 && /mergebar/.test(aus.meldungen.join()) && !/Basis zug/.test(aus.meldungen.join()), aus)
   const an = lauf(true, zugPr)
   pruefe('an: pr view fragt zusätzlich die Zug-Felder', an.aufrufe[0] === `pr view 7 --json ${FELDER_ALT},baseRefName,isDraft,statusCheckRollup,labels,author,isCrossRepository`, an.aufrufe)
-  pruefe('an + Basis zug, frei: Exit 0, nur Kopfzeit dazu gelesen, Meldung nennt zug', an.code === 0 && an.aufrufe.length === 3 && /Basis zug, kein Nachrechnen/.test(an.meldungen.join()), an)
+  pruefe('an + Basis zug, frei: Exit 0, nur Kopfzeit und zug-Stand dazu gelesen, Meldung nennt zug', an.code === 0 && an.aufrufe.length === 4 && /Basis zug, kein Nachrechnen/.test(an.meldungen.join()), an)
   const main = lauf(true, { ...zugPr, baseRefName: 'main' })
   pruefe('an + Basis main ohne ausnahme: Tor hält an (Exit 5, keine Zug-Meldung)', main.code === 5 && /Sammelzug-Tor/.test(main.meldungen.join()) && !/Basis zug/.test(main.meldungen.join()), main)
   const ausnahme = lauf(true, { ...zugPr, baseRefName: 'main', labels: [{ name: 'ausnahme' }] })

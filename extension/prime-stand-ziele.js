@@ -15,16 +15,26 @@ const primeKennungAusAdresse = (url) =>
   /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1] ??
   url
 
-/** Trägt die Titel-Ziele des Workers nach, die das Paket nicht kennt; gibt die Adressen des Stands zurück. */
+/**
+ * Trägt die Titel-Ziele des Workers nach, die das Paket nicht kennt; gibt die Adressen des Stands zurück.
+ * Der Grund einer Wiedervorlage (`erneut`) kommt aus dem Stand, auch für Paket-Einträge: der Stand ist der neuere. Ohne ihn
+ * zeigten 19 Einträge nur die alte Meldung („S1 E1-13 gemeldet“) und keinen Grund (Daniel, 07.12.2026, 4.32.267).
+ */
 globalThis.akPrimeStandEinarbeiten = (ziele, liste, frischGemeldet) => {
   for (const k of Object.keys(liste)) if (liste[k]?.ausStand) delete liste[k]
   const stand = new Set(ziele.map((z) => z.url))
-  const bekannt = new Set(Object.values(liste).map((e) => e?.url))
+  const jeAdresse = new Map(Object.values(liste).map((e) => [e?.url, e]))
   for (const z of ziele) {
-    if (!z.titel || bekannt.has(z.url)) continue
+    if (!z.titel) continue
+    const da = jeAdresse.get(z.url)
+    if (da) {
+      if (z.erneut) da.erneut = z.erneut
+      continue
+    }
     const kennung = primeKennungAusAdresse(z.url)
-    liste[kennung in liste ? z.url : kennung] = { titel: z.titel, url: z.url, ausStand: true, eintraege: [] }
-    bekannt.add(z.url)
+    const neu = { titel: z.titel, url: z.url, ausStand: true, eintraege: [], ...(z.erneut ? { erneut: z.erneut } : {}) }
+    liste[kennung in liste ? z.url : kennung] = neu
+    jeAdresse.set(z.url, neu)
   }
   for (const u of [...frischGemeldet]) if (!stand.has(u)) frischGemeldet.delete(u)
   return stand

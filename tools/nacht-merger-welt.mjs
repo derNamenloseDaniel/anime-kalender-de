@@ -185,12 +185,16 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       }))
     },
     ...nachzugWelt(repo, gitToken),
+    // `statusCheckRollup` eines PR (alle Läufe am Kopf)
+    checksVon: (n) => JSON.parse(gh(['pr', 'view', String(n), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
+    // Kommentare eines PR als { login, assoc, at, body }
+    kommentareVon: (n) => zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
     leicht: (pr) => ({
       ...pr,
       pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])),
-      checks: JSON.parse(gh(['pr', 'view', String(pr.nummer), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
-      kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
+      checks: welt.checksVon(pr.nummer),
+      kommentare: welt.kommentareVon(pr.nummer),
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
     warte: schlafe,

@@ -983,8 +983,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "return { vorKandidaten, dirty }",
-        "ersetze": "{ if (false) return { vorKandidaten, dirty } }",
+        "suche": "return { vorKandidaten, dirty, offene }",
+        "ersetze": "{ if (false) return { vorKandidaten, dirty, offene } }",
         "zeile": 240
       }
     ],
@@ -1208,8 +1208,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
-        "ersetze": "reihenfolge(welt.bestandRot(), vorKandidaten)",
+        "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
+        "ersetze": "reihenfolge(z.bestandRot, vorKandidaten)",
         "zeile": 378
       }
     ],
@@ -1223,8 +1223,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
-        "ersetze": "reihenfolge(welt.bestandRot())",
+        "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
+        "ersetze": "reihenfolge(z.bestandRot)",
         "zeile": 378
       }
     ],
@@ -1238,7 +1238,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(vorKandidaten)",
         "zeile": 378
       }
@@ -1253,8 +1253,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
-        "ersetze": "reihenfolge(welt.bestandRot(), welt.bestandRot())",
+        "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
+        "ersetze": "reihenfolge(z.bestandRot, z.bestandRot)",
         "zeile": 378
       }
     ],
@@ -1268,7 +1268,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "reihenfolge(vorKandidaten, welt.bestandRot())",
+        "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(vorKandidaten, vorKandidaten)",
         "zeile": 378
       }

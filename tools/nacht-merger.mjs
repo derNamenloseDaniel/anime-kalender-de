@@ -223,7 +223,8 @@ function sammleVorKandidaten(welt, trocken) {
   const vorKandidaten = []
   const dirty = []
   let uebernahmen = 0
-  for (const pr of welt.offene()) {
+  const offene = welt.offene()
+  for (const pr of offene) {
     if (nurDirty(pr)) {
       dirty.push(pr)
       continue
@@ -237,7 +238,7 @@ function sammleVorKandidaten(welt, trocken) {
     }
     vorKandidaten.push(pr)
   }
-  return { vorKandidaten, dirty }
+  return { vorKandidaten, dirty, offene }
 }
 
 /**
@@ -265,6 +266,7 @@ function pruefeKandidat(welt, pr, z) {
     voll = mitVorgaengern(welt, voll)
     urteil = kandidat(voll)
   }
+  z.gelesen.set(pr.nummer, voll)
   if (urteil.kandidat) return { ...voll, grund: urteil.grund }
   if (urteil.hinterZug === true) z.hinterZug.push({ pr: voll, grund: urteil.grund })
   else welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
@@ -342,9 +344,15 @@ function nachzugZeile(pr, r) {
  */
 export function unionNachzugFall(welt, pr, z) {
   const wo = `#${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}`
-  const ueber = (grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: Mergestatus DIRTY, nicht CLEAN; ${grund}`)
+  const ueber = (grund) => {
+    welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: Mergestatus DIRTY, nicht CLEAN; ${grund}`)
+    return false
+  }
   if (welt.jetzt() - z.start > z.budgetMs) return ueber(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, Nachzug im nächsten Lauf`)
-  if (z.nachzuege >= NACHZUEGE_JE_LAUF) return welt.zeile(`NACHZUG RIEGEL ${wo}: Mergestatus DIRTY, höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
+  if (z.nachzuege >= NACHZUEGE_JE_LAUF) {
+    welt.zeile(`NACHZUG RIEGEL ${wo}: Mergestatus DIRTY, höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
+    return false
+  }
   let voll = welt.leicht(pr)
   if (nachzugGrund(voll)?.startsWith('nicht abgenommen')) voll = mitVorgaengern(welt, voll)
   const grund = nachzugGrund(voll)
@@ -354,12 +362,14 @@ export function unionNachzugFall(welt, pr, z) {
     r = welt.unionNachziehen(voll, z.trocken)
   } catch (e) {
     const text = String(e.message).split('\n')[0]
-    return welt.zeile(`NACHZUG FEHLGESCHLAGEN ${wo}: ${text}${/workflow/i.test(text) ? '; Token ohne Workflows-Recht?' : ''}`)
+    welt.zeile(`NACHZUG FEHLGESCHLAGEN ${wo}: ${text}${/workflow/i.test(text) ? '; Token ohne Workflows-Recht?' : ''}`)
+    return true
   }
   if (r.art === 'konflikt') return ueber(`echter Konflikt mit ${pr.basis}, auch mit Union-Treiber, in: ${r.dateien.join(', ')}`)
   if (r.art === 'kopf') return ueber(`Kopf hat sich geändert (${pr.kopf.slice(0, MIN_HASH)} -> ${r.jetzt.slice(0, MIN_HASH)}), nächster Lauf`)
   z.nachzuege += 1
   welt.zeile(nachzugZeile(pr, r))
+  return true
 }
 
 /**
@@ -370,12 +380,14 @@ export function unionNachzugFall(welt, pr, z) {
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
-  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [] }
-  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken)
+  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
+  const { vorKandidaten, dirty, offene } = sammleVorKandidaten(welt, trocken)
+  z.offene = offene
+  z.bestandRot = welt.bestandRot()
   let fehler = 0
   let kandidaten = 0
   let ungeprueft = 0
-  for (const vor of reihenfolge(vorKandidaten, welt.bestandRot())) {
+  for (const vor of reihenfolge(vorKandidaten, z.bestandRot)) {
     if (z.gemergt.length >= z.hoechstens) {
       // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
       welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)

@@ -90,4 +90,4 @@ function pruefe(input, o = {}) {
   return `ScheduleWakeup gesperrt (Cloud-Stillstand-Tor, 07.12.2026): ${funde.length} offene Cloud-Aufträge ohne frische Übersicht: ${liste}. ${WEG}`
 }
 
-module.exports = { pruefe, ungepruefte, stempelPfad, ALT_OHNE_LAUF_MS }
+module.exports = { pruefe, stempelPfad, ALT_OHNE_LAUF_MS }

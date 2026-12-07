@@ -434,7 +434,18 @@ gleich('ende ohne Registerdatei → Exit 2', ruf(['ende', 'x', '--register', pfa
 const { schreibeStempel } = await import('./cloud-auftraege-welt.mjs')
 const stempelDatei = join(wurzel, 'state', 'neu', 'cloud-uebersicht.json')
 schreibeStempel(stempelDatei, { zeit: 'z', routinen: ['a'], fertig: [] })
-gleich('schreibeStempel: Datei mit Inhalt', JSON.parse(readFileSync(stempelDatei, 'utf8')), { zeit: 'z', routinen: ['a'], fertig: [] })
+gleich('schreibeStempel: Datei mit Inhalt, eingerückt', readFileSync(stempelDatei, 'utf8'), '{\n  "zeit": "z",\n  "routinen": [\n    "a"\n  ],\n  "fertig": []\n}\n')
+// Verdrahtung: die echte Welt schreibt über `stempel` in die Datei des Tors (Pfad aus der Umgebungsvariable des Tors).
+const torStempel = join(wurzel, 'tor', 'cloud-uebersicht.json')
+const envVorher = process.env.CLOUD_UEBERSICHT_STEMPEL
+process.env.CLOUD_UEBERSICHT_STEMPEL = torStempel
+try {
+  echteWelt({ gh: ghRest({}), repo: REPO, jetzt: () => JETZT, merger: {} }).stempel({ zeit: 'w', routinen: ['b'], fertig: ['c'] })
+} finally {
+  if (envVorher === undefined) delete process.env.CLOUD_UEBERSICHT_STEMPEL
+  else process.env.CLOUD_UEBERSICHT_STEMPEL = envVorher
+}
+gleich('echte Welt: stempel schreibt die Datei des Tors', JSON.parse(readFileSync(torStempel, 'utf8')), { zeit: 'w', routinen: ['b'], fertig: ['c'] })
 
 if (fehler > 0) {
   console.error(`${fehler} Fehler`)

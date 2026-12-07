@@ -93,18 +93,44 @@ assert.match(wecker() ?? '', /keine Übersicht/, 'ohne Stempel: gesperrt')
 fs.writeFileSync(STEMPEL, '{kaputt')
 assert.match(wecker() ?? '', /keine Übersicht/, 'kaputter Stempel gilt als fehlend: gesperrt')
 
+// Zwei ungeprüfte Einträge: Zahl und Trenner „, “.
+register([HAENGT, { id: 'zweiter', routine: 'trig_Z', start: vor(40) }])
+assert.match(wecker() ?? '', /: 2 offene Cloud-Aufträge ohne frische Übersicht: verpasst-vorschau-0712 \(trig_V, Start vor 50 min; keine Übersicht\), zweiter \(trig_Z, Start vor 40 min; keine Übersicht\)\. Weg:/, 'zwei Funde mit „, “ getrennt')
+register([HAENGT])
+
+// Standardpfad des Stempels ohne Umgebungsvariable (fester Wert, nicht aus dem Modul).
+delete process.env.CLOUD_UEBERSICHT_STEMPEL
+assert.equal(stempelPfad().replace(/\\/g, '/'), `${os.homedir().replace(/\\/g, '/')}/.claude/hooks/state/cloud-uebersicht.json`, 'Standardpfad unter ~/.claude/hooks/state')
+process.env.CLOUD_UEBERSICHT_STEMPEL = STEMPEL
+
 // Kein Marker oder abgelaufener Marker: frei.
 assert.equal(wecker(undefined, { marker: path.join(tmp, 'gibtsnicht.txt') }), null, 'ohne Marker: frei')
 const alt = path.join(tmp, 'alt.txt')
 fs.writeFileSync(alt, '2026-12-07T18:00:00Z')
 assert.equal(wecker(undefined, { marker: alt }), null, 'abgelaufener Marker: frei')
+fs.writeFileSync(alt, '2026-12-07T19:47:00Z')
+assert.equal(wecker(undefined, { marker: alt }), null, 'Marker endet genau jetzt: frei')
+fs.writeFileSync(alt, '2026-12-07T19:47:01Z')
+assert.notEqual(wecker(undefined, { marker: alt }), null, 'Marker endet in 1 s: gesperrt')
+fs.writeFileSync(alt, 'bis heute abend')
+assert.notEqual(wecker(undefined, { marker: alt }), null, 'Marker mit unlesbarer Zeit gilt als aktiv: gesperrt')
 assert.equal(pruefe({ tool_name: 'ScheduleWakeup', cwd: projekt, tool_input: {} }, { jetzt: JETZT, marker: MARKER }), null, 'ohne Sitzungs-ID: frei')
 
 // Kaputtes Register: fail open (kein deny), Hinweis auf stderr.
-register('{kaputt')
-assert.equal(wecker(), null, 'kaputtes Register: frei')
-register('{"a":1}')
-assert.equal(wecker(), null, 'Register keine Liste: frei')
+const hinweise = []
+const schreibVorher = process.stderr.write
+process.stderr.write = (t) => { hinweise.push(String(t)); return true }
+try {
+  register('{kaputt')
+  assert.equal(wecker(), null, 'kaputtes Register: frei')
+  register('{"a":1}')
+  assert.equal(wecker(), null, 'Register keine Liste: frei')
+} finally {
+  process.stderr.write = schreibVorher
+}
+assert.equal(hinweise.length, 2, 'je kaputtem Register ein Hinweis')
+assert.match(hinweise[0], /^cloud-stillstand-tor: Register .*cloud-register\.json unlesbar \(.+\), Wecker frei; Register reparieren\.\n$/, 'Hinweis bei kaputtem JSON')
+assert.match(hinweise[1], /unlesbar \(keine Liste\), Wecker frei/, 'Hinweis nennt „keine Liste“')
 // Kein Register im Pfad: frei.
 assert.equal(pruefe({ tool_name: 'ScheduleWakeup', session_id: 's1', cwd: tmp, tool_input: {} }, { jetzt: JETZT, marker: MARKER }), null, 'ohne Register: frei')
 

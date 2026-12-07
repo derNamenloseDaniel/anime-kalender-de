@@ -1,5 +1,5 @@
 {
-  "anzahl": 22,
+  "anzahl": 23,
   "serien": [
     {
       "showId": 444,
@@ -31,6 +31,13 @@
       ]
     },
     {
+      "showId": 617,
+      "title": "Prison School",
+      "originalTitle": "Prison School",
+      "grund": "titelliste-fehlt",
+      "kandidaten": []
+    },
+    {
       "showId": 663,
       "title": "Bob Morane",
       "originalTitle": "Bob Morane",
@@ -48,6 +55,13 @@
       "showId": 729,
       "title": "Spirou",
       "grund": "kein-kandidat",
+      "kandidaten": []
+    },
+    {
+      "showId": 731,
+      "title": "Titeuf",
+      "originalTitle": "Titeuf",
+      "grund": "titelliste-fehlt",
       "kandidaten": []
     },
     {
@@ -82,13 +96,6 @@
       "showId": 817,
       "title": "Martin Morgen",
       "originalTitle": "Martin Matin",
-      "grund": "kein-kandidat",
-      "kandidaten": []
-    },
-    {
-      "showId": 887,
-      "title": "Dreamland",
-      "originalTitle": "Dreamland",
       "grund": "kein-kandidat",
       "kandidaten": []
     },

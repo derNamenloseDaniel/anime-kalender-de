@@ -13,6 +13,7 @@
  *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
  *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE. DIRTY allein (`nurDirty`) ist ein Nachzug-Fall: abgenommen
  *     (`nachzugGrund`), zieht der Läufer die Basis mit Union-Treiber nach (07.12.2026); die Freigabe zählt dann über den Vorgänger-Kopf (`freigabe`)
+ *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze und die Prüfkette endete SUCCESS (`zugTorGruende`)
  */
 import { entscheide } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -109,6 +110,37 @@ export function ketteStand(rollup) {
 }
 
 /**
+ * Tor am PR nach `zug` (Daniel 07.12.2026: „in zug darf nur gemerged werden, wenn alles grün ist“, „aktuellen stand vom zug mergen dann alle
+ * checks grün, erst dann ist merge in zug erlaubt“). Eine Regel für beide Tore: `kandidat` hier (Nacht-Merger) und `zugSperre` in
+ * `pr-nachrechnen-zug.mjs` (Handweg). Fail closed: (1) der Kopf enthält die zug-Spitze (`compare/zug...<kopf>`: `behind_by` 0, unlesbar = nicht frei);
+ * (2) der neueste Lauf der Prüfkette auf genau diesem Kopf endete SUCCESS (übersprungen, fehlend, laufend, rot = nicht grün).
+ * Prüfer-ok bzw. Übernahme-Urteil zum Kopf prüfen die Tore wie bisher.
+ */
+export const HINTER_ZUG = `Kopf enthält die ${ZUG}-Spitze nicht`
+
+/** null = der neueste Lauf der Prüfkette auf dem Kopf ist SUCCESS; sonst der Grund. */
+export function ketteErfolgGrund(rollup) {
+  const pflicht = neuesteJeCheck(rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
+  if (pflicht.length === 0) return `Check „${PFLICHT_CHECK}“ fehlt am Kopf`
+  const nicht = pflicht.find((c) => c.status !== 'COMPLETED' || c.conclusion !== 'SUCCESS')
+  if (nicht === undefined) return null
+  if (nicht.status !== 'COMPLETED') return `Check „${PFLICHT_CHECK}“ läuft noch`
+  return `Check „${PFLICHT_CHECK}“ ${nicht.conclusion === 'SKIPPED' ? 'übersprungen (SKIPPED), nicht grün' : `endete ${nicht.conclusion || 'ohne Ergebnis'}`}`
+}
+
+/** Grund zu `hinter` (Commits, die zug dem Kopf voraus hat; keine ganze Zahl = unlesbar); null = Kopf enthält die zug-Spitze. */
+export function hinterZugGrund(hinter) {
+  if (!Number.isInteger(hinter) || hinter < 0) return `${ZUG}-Stand am Kopf unlesbar (compare ${ZUG}...Kopf), nicht frei`
+  return hinter === 0 ? null : `${HINTER_ZUG} (${hinter} Commits dahinter): ${ZUG} nachziehen, dann Kette und Urteil am neuen Kopf`
+}
+
+/** Alle Gründe des Tors, Prüfkette zuerst (leer = frei). */
+export const zugTorGruende = ({ hinter, rollup }) => [ketteErfolgGrund(rollup), hinterZugGrund(hinter)].filter((g) => g !== null)
+
+/** Fehlt nur Punkt 1 (Kopf hinter zug)? Dann genügt ein Nachzug. */
+export const nurHinterZug = (gruende) => gruende.length > 0 && gruende.every((g) => g.startsWith(HINTER_ZUG))
+
+/**
  * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug` und Ausnahmen auf main (Label `ausnahme`);
  * die Fahrt selbst (`zug-fahrt` auf main) mergt `zug-fahrt.yml`. Schalter aus: null (wie vorher). null = Basis in Ordnung.
  */
@@ -137,7 +169,9 @@ export function vorabGrund(pr) {
 
 /**
  * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus,
- * vorgaenger? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt (der Läufer prüft dann Vorgänger-Köpfe).
+ * vorgaenger?, hinterZug? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt (der Läufer prüft dann Vorgänger-Köpfe).
+ * Basis zug bei gelegtem Schalter: zuletzt das Tor am PR (`zugTorGruende`, `hinterZug` = behind_by aus `compare/zug...<kopf>`); `hinterZug: true` im
+ * Ergebnis heißt, nur der zug-Stand fehlt (der Läufer zieht dann zug nach, höchstens einen PR je Lauf).
  */
 export function kandidat(pr) {
   const nein = (grund) => ({ kandidat: false, grund })
@@ -150,6 +184,10 @@ export function kandidat(pr) {
   if (!kette.gruen) return nein(kette.grund)
   const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
   if (!frei.frei) return { ...nein(frei.grund), freigabeFehlt: true }
+  if (pr.zugAktiv === true && pr.basis === ZUG) {
+    const tor = zugTorGruende({ hinter: pr.hinterZug, rollup: pr.checks })
+    if (tor.length > 0) return { ...nein(tor.join('; ')), hinterZug: nurHinterZug(tor) }
+  }
   return { kandidat: true, grund: `Stufe ${pr.stufe}, ${kette.grund}, ${frei.grund}`, weg: frei.weg }
 }
 

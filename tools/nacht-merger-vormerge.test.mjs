@@ -43,6 +43,7 @@ const pr = (nummer, o = {}) => ({
   checks: gruen,
   kommentare: [urteil],
   zugAktiv: true,
+  hinterZug: 0,
   ...o,
 })
 const drei = () => [pr(11), pr(12), pr(13)]

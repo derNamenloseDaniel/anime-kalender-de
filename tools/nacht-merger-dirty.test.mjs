@@ -40,6 +40,7 @@ const pr = (nummer, o = {}) => ({
   checks: [],
   kommentare: [nachtrag(ALT)],
   zugAktiv: true,
+  hinterZug: 0,
   fremd: false,
   ...o,
 })

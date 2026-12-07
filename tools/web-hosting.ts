@@ -1,5 +1,5 @@
 /**
- * Grenzen des Website-Hostings auf Cloudflare Workers Static Assets (Plan `daniel-zum-abarbeiten/berichte/plan-cloudflare-hosting-2026-10-16.md`).
+ * Grenzen des Website-Hostings auf Cloudflare Workers Static Assets (Plan `daniel-zum-abarbeiten/berichte/2026-10/plan-cloudflare-hosting-2026-10-16.md`).
  *
  * - **Dateibudget:** Eine Worker-Version trägt höchstens 20.000 Dateien (Free, Doku workers/platform/limits, 17.10.2026).
  *   Über 15.000 wird gebündelt (`voices/`, `folgen/`), bevor die Grenze den Deploy bricht.

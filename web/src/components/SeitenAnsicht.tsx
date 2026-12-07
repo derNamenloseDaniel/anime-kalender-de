@@ -3,6 +3,7 @@ import type { AppRoute } from '../lib/router.ts'
 import type { Dataset } from '../lib/data.ts'
 import { NewsView } from './NewsView.tsx'
 import { SaisonView } from './SaisonView.tsx'
+import { VerpasstView } from './verpasst/VerpasstView.tsx'
 import { DatenschutzView } from './Datenschutz.tsx'
 import { ImpressumView, NewsletterView, SourcesView, SubscribeView } from './StaticViews.tsx'
 
@@ -19,6 +20,8 @@ export function SeitenAnsicht({ route, ersetze, data, favorites, oeffne }: {
       return <NewsView data={data} oeffne={oeffne} />
     case 'saison':
       return <SaisonView data={data} favorites={favorites} oeffne={oeffne} reiter={route.saison ?? 'jetzt'} setReiter={(saison) => ersetze({ saison })} />
+    case 'verpasst':
+      return <VerpasstView data={data} favorites={favorites} oeffne={oeffne} />
     case 'abo':
       return <SubscribeView meta={data.meta} />
     case 'newsletter':

@@ -1,5 +1,5 @@
 /**
- * Lücken des Zuordners (Bericht `daniel-zum-abarbeiten/berichte/d1-rest-ursachen-2026-10-16.md`).
+ * Lücken des Zuordners (Bericht `daniel-zum-abarbeiten/berichte/2026-10/d1-rest-ursachen-2026-10-16.md`).
  * Unzugeordnete Rohfolgen werden nie abgehakt und bei jedem Lauf neu aus D1 gelesen; hier steht je
  * Ursache ein Fall im Format der Erzeuger (aniSearch `{nr,de,en,datum}`, TMDB `{s,e,titel,datum}`,
  * Prime-Rohfolge nach `AnbieterFolge`). Läuft in `check:logic`.

@@ -10,8 +10,9 @@
  * eine offene Wiedervorlage `seit` über dem alten Datum hat und das neue Datum sie erreicht. Sonst bliebe jede Wiederholmeldung
  * eine Datumsänderung in der Datei und ein Daten-PR ohne Aussage.
  *
- * Nur der jüngste Beleg seines Titels und Anbieters rückt vor: ein jüngerer Beleg mit anderem Urteil darf durch eine
- * Datumsänderung nicht wieder obenauf liegen.
+ * Ein jüngerer Beleg mit anderem Urteil (`dub`, `available`, Folgenbereiche) darf durch eine Datumsänderung nicht wieder obenauf
+ * liegen; ein jüngerer mit gleichem Urteil hindert nicht. Bis 07.12.2026 rückte nur der jüngste Beleg des Titels vor: Call of the Night
+ * hat zwei Adressen derselben Seite (12.10. und 13.10., beide Deutsch), eine Meldung an der älteren schloss den Verdacht nie.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -25,6 +26,8 @@ type Beleg = Record<string, unknown>
 export type WiedervorlageSeit = ReadonlyMap<string, string>
 
 const tag = (b: Beleg) => String(b.checkedAt ?? '').slice(0, 10)
+/** Was ein Beleg aussagt, ohne Datum und Adresse: zwei Belege mit gleichem Urteil widersprechen einander nicht. */
+const urteil = (b: Beleg) => JSON.stringify([b.dub ?? null, b.available ?? null, b.dubRanges ?? null])
 const paar = (id: unknown, plattform: unknown) => `${id}|${plattform}`
 
 /** `seit` der offenen Wiedervorlagen aus `erneut-melden.yaml` und `tonspur-verdacht.json` im Datenordner; ohne Dateien leer. */
@@ -70,15 +73,16 @@ export function rueckeDatumVor(alt: string, zeilen: string[], faellig: Wiedervor
   const von = anfaenge(text)
   const bloecke = von.map((start, n) => ({ start, ende: von[n + 1] ?? text.length }))
   const gelesen = bloecke.map((b) => lies(text.slice(b.start, b.ende)))
-  const juengster = new Map<string, string>()
-  for (const b of gelesen) if (b && tag(b) > (juengster.get(paar(b.anilistId, b.platform)) ?? '')) juengster.set(paar(b.anilistId, b.platform), tag(b))
+  /** Ein jüngerer Beleg desselben Titels und Anbieters mit anderem Urteil: dann bleibt das Datum. */
+  const widersprochen = (b: Beleg) =>
+    gelesen.some((x) => x && paar(x.anilistId, x.platform) === paar(b.anilistId, b.platform) && tag(x) > tag(b) && urteil(x) !== urteil(b))
   let vorgerueckt = 0
   gelesen.forEach((b, n) => {
     if (!b) return
     const k = paar(b.anilistId, b.platform)
     const datum = neu.get(belegSchluessel(b))
     const seit = faellig.get(k)
-    if (!datum || !seit || datum <= tag(b) || tag(b) >= seit || datum < seit || tag(b) < (juengster.get(k) ?? '')) return
+    if (!datum || !seit || datum <= tag(b) || tag(b) >= seit || datum < seit || widersprochen(b)) return
     const { start, ende } = bloecke[n]!
     text.splice(start, ende - start, ...ersetzeDatum(text.slice(start, ende), datum))
     vorgerueckt++

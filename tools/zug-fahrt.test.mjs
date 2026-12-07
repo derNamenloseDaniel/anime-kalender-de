@@ -206,7 +206,7 @@ console.log('start: Push, PR, laufende Fahrt, Trockenlauf')
 {
   const w = weltMitZug()
   const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, laeufe: { 'zug-fahrt': [{ databaseId: 1, status: 'completed', conclusion: 'success' }] } })
-  pruefe('fertige Fahrt, PR offen → neuer Kopf gepusht, kein zweiter PR', start(ctx(w, gh)) === 0 && hatRef(w, 'refs/heads/zug-fahrt') && schreib.length === 0)
+  pruefe('fertige Fahrt, PR offen → neuer Kopf gepusht, kein zweiter PR, nur der Weg-Kommentar', start(ctx(w, gh)) === 0 && hatRef(w, 'refs/heads/zug-fahrt') && schreib.length === 1 && /^pr comment 7 --body ## Fahrt [0-9a-f]{9}: Kettenweg\n/.test(schreib[0]), schreib)
 }
 {
   const w = weltMitZug()

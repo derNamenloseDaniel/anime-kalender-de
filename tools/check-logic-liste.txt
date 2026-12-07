@@ -517,6 +517,7 @@ pipeline/check-lib-cr-und-trailer.ts
 pipeline/check-lib-direkt-j.ts
 pipeline/check-lib-direkt-f.ts
 pipeline/check-lib-direkt-motn-kanal.ts
+pipeline/check-lib-direkt-o.ts
 pipeline/check-lib-direkt-n.ts
 pipeline/check-lib-reine-helfer.ts
 pipeline/check-lib-ungetestet-5.ts

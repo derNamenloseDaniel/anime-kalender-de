@@ -339,7 +339,7 @@ pruefe('fahrtLog: ohne Grenzen und Ratschen sagt es beides', fahrtLog({ kopf: 'a
 pruefe('bauUndDeployBefehle: erst Bau, dann Deploy, beide auf main', gleich(bauUndDeployBefehle(), [['workflow', 'run', 'bestand-bauen.yml', '--ref', 'main'], ['workflow', 'run', 'deploy.yml', '--ref', 'main']]))
 
 console.log('Schneller Weg: Pfadliste der Datenläufe, Bedingung (a), Wahl des Wegs')
-for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarbeiten/listen/07-adn.md', 'data/proposals/a.json', 'data/anisearch-raw/1.json', 'data/crunchyroll-raw/a/b.json', 'data/tv-programm.json', 'data/bestand-historie.jsonl', 'data/youtube-kauf.json', 'data/abruf-stempel.json', 'daniel-zum-abarbeiten/00-START-HIER.md']) {
+for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarbeiten/listen/x.md', 'data/proposals/a.json', 'data/anisearch-raw/1.json', 'data/crunchyroll-raw/a/b.json', 'data/tv-programm.json', 'data/meldungen-an-claude.jsonl', 'data/youtube-kauf.json', 'daniel-zum-abarbeiten/00-wache.md']) {
   pruefe(`istDatenAppPfad: ${p} → ja`, istDatenAppPfad(p) === true)
 }
 for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/workflows/zug-fahrt.yml', 'tools/umfang-grenzen.json', 'tools/design-klassen-grenzen.json', 'extension/manifest.json', 'extension/offene-amazon.js', 'data/dub-confirmed.yaml', 'data/synchro-ankuendigungen.yaml', 'data/curated/a.yaml', 'data/patchnotes/a.yaml', 'data/kanal-seiten.json', 'data/curated-ids.json', 'data/justwatch-handpruefung.json', 'data/tv-programm.json.bak', 'data/anisearch-raw.json', 'data/neu-sammler.json', 'xdata/tv-programm.json', 'daniel-zum-abarbeiten/stand.md', 'public/data', 'data/x-raw', 'pipeline/data/x-raw/a.ts']) {

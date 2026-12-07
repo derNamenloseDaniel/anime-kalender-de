@@ -20,6 +20,7 @@ export const AUSNAHMEN: Record<string, string> = {
   'tools/urteile-aus-kopie.mjs': 'kopiert die Datei nur in die Wegwerf-Wurzel; gelesen wird sie vom Baum über leseZugeordnet',
   'tools/pr-nachrechnen-bot-erzeugt.mjs': 'nennt den Namen nur in der Positivliste bot-erzeugter Pfade, liest die Datei nicht',
   'tools/worker-rohfolgen-rettung.ts': 'kopiert die Datei als Ganzes aus dem Briefkasten-Zweig, liest keine Meldungen',
+  'tools/zug.mjs': 'nennt den Namen nur in der festen Pfadliste der Datenläufe (DATEN_APP_DATEIEN, schneller Weg der Zug-Fahrt), liest die Datei nicht',
 }
 
 const CODE = /\.(ts|tsx|mjs|cjs|js)$/

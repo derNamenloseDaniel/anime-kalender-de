@@ -43,6 +43,9 @@ export interface NeinFall {
   kachelAm?: string
   /** Adresse aus dem Beleg, falls er eine nennt. */
   url?: string
+  /** Nur wenn eine Nachmessung die Frist neu startete: ihr Tag und wie lange sie her ist (der Satz nennt sonst nur das alte Messdatum). */
+  zuletztAm?: string
+  zuletztTage?: number
 }
 
 const tag = (b: NeinBeleg): string => String(b.checkedAt ?? '').slice(0, 10)
@@ -103,6 +106,7 @@ export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetz
       grund: kachelAm ? 'kachel' : 'frist',
       ...(kachelAm ? { kachelAm } : {}),
       ...(b.url ? { url: b.url } : {}),
+      ...(fristAb(b) > messAm ? { zuletztAm: fristAb(b), zuletztTage: diffDays(fristAb(b), heute) } : {}),
     })
   }
   return faelle.sort((a, b) => b.alterTage - a.alterTage || a.titleId - b.titleId)

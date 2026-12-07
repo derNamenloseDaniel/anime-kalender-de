@@ -1,0 +1,34 @@
+{
+  "scrapedAt": "2026-11-30T14:05:08.899Z",
+  "window": {
+    "from": "",
+    "to": ""
+  },
+  "shows": [
+    {
+      "showId": 1125,
+      "title": "Demon Slave",
+      "originalTitle": "魔都精兵のスレイブ",
+      "age": "16+",
+      "url": "https://animationdigitalnetwork.com/de/video/1125",
+      "episodes": [
+        {
+          "date": "2024-02-08",
+          "time": "16:00",
+          "episode": 6,
+          "url": "https://animationdigitalnetwork.com/de/video/1125-demon-slave/24139-folge-6",
+          "season": "1",
+          "seasonReference": "chainedsoldier_tv",
+          "order": 6,
+          "type": "EPS",
+          "duration": 1421,
+          "title": "Gemeinsamer Kampf, Tenka, Fliegen",
+          "image": "https://media.animationdigitalnetwork.com/images/video/6def331c-58e1-4539-9074-2cf9d68dfb9c/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true,
+      "anisearchId": 16798
+    }
+  ]
+}

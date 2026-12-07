@@ -80,8 +80,8 @@ export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv()) {
   if (exit !== undefined) return exit
   const sperre = zugAktiv === true ? zugSperre(pr, gh) : null
   if (sperre !== null) {
-    melde(`PR ${nummer}: ${sperre}`)
-    return 5
+    melde(`PR ${nummer}: ${sperre.grund}`)
+    return sperre.exit
   }
   if (istZugPr(pr, zugAktiv)) {
     melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok)`)

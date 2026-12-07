@@ -17,11 +17,14 @@ export function autorLogin(author) {
   return author?.is_bot && login.startsWith('app/') ? `${login.slice(4)}[bot]` : login
 }
 
-/** null = frei, sonst Grund. Abruffehler (Kopfzeit) schlagen durch. */
+/** Exit-Code einer Zug-Sperre (siehe Kopf von `pr-nachrechnen.mjs`). */
+export const EXIT_ZUG_SPERRE = 5
+
+/** null = frei, sonst { exit, grund }. Abruffehler (Kopfzeit) schlagen durch. */
 export function zugSperre(pr, gh) {
   if (pr.baseRefName === ZUG) {
     const gruende = sperrGruende({ ...pr, kopfZeit: kopfZeitVon(gh, pr, new Map()) })
-    return gruende.length === 0 ? null : `Sammelzug: nicht frei – ${gruende.join('; ')}`
+    return gruende.length === 0 ? null : { exit: EXIT_ZUG_SPERRE, grund: `Sammelzug: nicht frei – ${gruende.join('; ')}` }
   }
   const tor = torUrteil({
     basis: pr.baseRefName,
@@ -32,5 +35,5 @@ export function zugSperre(pr, gh) {
     aktiv: () => true,
     labels: () => (pr.labels ?? []).map((l) => l.name),
   })
-  return tor.frei ? null : `Sammelzug-Tor: ${tor.grund}`
+  return tor.frei ? null : { exit: EXIT_ZUG_SPERRE, grund: `Sammelzug-Tor: ${tor.grund}` }
 }

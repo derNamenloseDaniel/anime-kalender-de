@@ -6,8 +6,8 @@
     "lastError": "keine Folge mit vde gefunden"
   },
   "anime2you": {
-    "lastOk": "2026-12-07T04:16:41.748Z",
-    "lastRun": "2026-12-07T04:16:41.748Z",
+    "lastOk": "2026-12-07T05:02:41.394Z",
+    "lastRun": "2026-12-07T05:02:41.394Z",
     "lastCount": 93
   },
   "anisearch": {
@@ -36,10 +36,9 @@
     "lastCount": 8876
   },
   "youtube-check": {
-    "lastOk": "2026-11-30T13:22:16.352Z",
-    "lastRun": "2026-11-30T13:22:16.352Z",
-    "lastCount": 0,
-    "leerSeit": "2026-11-30T13:22:16.352Z"
+    "lastOk": "2026-12-07T05:02:03.523Z",
+    "lastRun": "2026-12-07T05:02:03.523Z",
+    "lastCount": 1
   },
   "anilist-voices": {
     "lastOk": "2026-11-30T13:27:20.903Z",
@@ -74,7 +73,7 @@
   },
   "cinestar": {
     "lastOk": "2026-11-23T05:02:15.435Z",
-    "lastRun": "2026-11-30T13:21:52.947Z",
+    "lastRun": "2026-12-07T05:01:48.957Z",
     "lastCount": 0
   },
   "tmdb-folgen": {
@@ -134,9 +133,9 @@
     "lastCount": 2
   },
   "wikidata-titel": {
-    "lastOk": "2026-11-30T13:21:53.958Z",
-    "lastRun": "2026-11-30T13:21:53.958Z",
-    "lastCount": 27
+    "lastOk": "2026-12-07T05:01:49.962Z",
+    "lastRun": "2026-12-07T05:01:49.962Z",
+    "lastCount": 2
   },
   "tv-programm": {
     "lastOk": "2026-12-07T00:01:54.476Z",
@@ -160,14 +159,14 @@
     "lastCount": 10
   },
   "kinoheld": {
-    "lastOk": "2026-11-30T13:22:11.883Z",
-    "lastRun": "2026-11-30T13:22:11.883Z",
+    "lastOk": "2026-12-07T05:01:55.687Z",
+    "lastRun": "2026-12-07T05:01:55.687Z",
     "lastCount": 0
   },
   "wikidata-imdb": {
-    "lastOk": "2026-11-30T13:22:11.200Z",
-    "lastRun": "2026-11-30T13:22:11.200Z",
-    "lastCount": 5382
+    "lastOk": "2026-12-07T05:01:55.104Z",
+    "lastRun": "2026-12-07T05:01:55.104Z",
+    "lastCount": 5384
   },
   "rtlplus-folgen": {
     "lastOk": "2026-11-30T13:30:07.134Z",

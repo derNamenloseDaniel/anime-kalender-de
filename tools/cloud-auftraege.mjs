@@ -7,13 +7,22 @@
  *   vorab <id> --register <pfad>
  *   eintragen <id> --routine <trig_id> --register <pfad> [--vorrat <datei.md>] [--pr <n>]  (--pr: Nachbesserung an bestehendem PR; gilt als fertig, sobald er gemergt/geschlossen ist)
  *   uebersicht --register <pfad> [--runs <runs.json>] [--json]
+ *     Ausgabe: ALARM-Zeilen zuerst, dann je offenem Eintrag eine Zeile, dann eine Sammelzeile für Einträge ohne PR, älter als 24 h und
+ *     ohne Laufdaten, zuletzt die Zahl der fertigen. Schreibt den Stempel { zeit, routinen (Schlüssel aus runs), fertig } für das
+ *     Cloud-Stillstand-Tor (.claude/hooks/cloud-stillstand-tor.js), das ScheduleWakeup im autonomen Modus ohne frische Übersicht sperrt.
+ *     Ein Eintrag ohne PR, dessen jüngster Lauf idle ist, bleibt ALARM, bis `ende` gesetzt ist (auch über das 72-h-Fenster hinaus,
+ *     solange der Lauf jünger als das Fenster ist).
+ *   ende <id> --register <pfad>   setzt `ende` (jetzt) an einem Eintrag ohne eigenen PR (Analyse, Orchester, abgebrochene Routine)
  *   PR-Fenster fest 72 h (offene PRs immer vollständig); ein Eintrag älter als das Fenster ohne PR darin gilt als fertig.
  *   Langlaufende Aufträge ohne PR (Analyse, Orchester) fallen nach 72 h aus der Sicht (samt Sitzungsalarm); sie brauchen `ende` nur, um früher als fertig zu gelten.
  *   Ein Eintrag mit `ende` (ISO-Zeit) gilt als fertig, auch ohne PR.
  *   kontingent
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
+
+const { ALT_OHNE_LAUF_MS } = createRequire(import.meta.url)('../.claude/hooks/cloud-stillstand-tor.js')
 
 const MIN = 60_000
 const STUNDE = 60 * MIN
@@ -120,8 +129,9 @@ export function sitzungVon(lauf, hatPr, startMs, jetztMs) {
 /** Eine Zeile je Eintrag als Objekt; `pruefstand(nummer)` liefert { kette, kandidat, grund } oder wirft. */
 export function eintragStand(eintrag, prs, runs, pruefstand, jetztMs, letzterCommit) {
   const pr = prDesEintrags(prs, eintrag)
-  if (eintragFertig(prs, eintrag, jetztMs)) return { id: eintrag.id, fertig: true, pr: pr?.nummer ?? null }
-  const sitzung = sitzungVon(letzterEvent(runs?.[eintrag.routine]), pr !== undefined, Date.parse(eintrag.start), jetztMs)
+  const juengster = letzterEvent(runs?.[eintrag.routine])
+  if (eintragFertig(prs, eintrag, jetztMs) && !idleOhneEnde(eintrag, prs, pr, juengster, jetztMs)) return { id: eintrag.id, fertig: true, pr: pr?.nummer ?? null }
+  const sitzung = sitzungVon(juengster, pr !== undefined, Date.parse(eintrag.start), jetztMs)
   const stand = { id: eintrag.id, fertig: false, start: eintrag.start, pr: pr?.nummer ?? null, commit: null, kette: null, kandidat: null, grund: null, sitzung: sitzung.zustand, alarm: sitzung.alarm }
   if (pr === undefined) return stand
   stand.commit = letzterCommit(pr.nummer)
@@ -133,6 +143,13 @@ export function eintragStand(eintrag, prs, runs, pruefstand, jetztMs, letzterCom
   return stand
 }
 
+/** Nur das Alter machte den Eintrag fertig, aber sein jüngster Lauf (im Fenster) ist idle ohne PR: bleibt offen, bis `ende` gesetzt ist. */
+const idleOhneEnde = (e, prs, pr, lauf, jetztMs) =>
+  e.ende === undefined && pr === undefined && vermutetFertig(prs, e, jetztMs) && lauf?.worker_status === 'idle' && jetztMs - lauf.ms <= FENSTER_MS
+
+/** Offener Eintrag ohne PR, älter als 24 h, ohne Laufdaten: in der Textausgabe nur gezählt (Sammelzeile). */
+export const altOhnePr = (s, jetztMs) => !s.fertig && s.pr === null && s.sitzung === 'unbekannt' && jetztMs - Date.parse(s.start) > ALT_OHNE_LAUF_MS
+
 export function standZeile(s) {
   const pr = s.pr === null ? 'kein PR' : `PR #${s.pr}`
   const commit = s.commit ? `letzter Commit ${s.commit}` : 'kein Commit'
@@ -143,7 +160,24 @@ export function standZeile(s) {
 function uebersicht(register, prs, runs, welt, jetztMs) {
   const staende = register.map((e) => eintragStand(e, prs, runs, welt.pruefstand, jetztMs, welt.letzterCommit))
   const offene = staende.filter((s) => !s.fertig)
-  return { eintraege: offene, fertig: staende.length - offene.length, alarme: offene.filter((s) => s.alarm).map((s) => `ALARM haengt: ${s.id} ${s.alarm}`) }
+  return {
+    eintraege: offene,
+    fertig: staende.length - offene.length,
+    fertigIds: staende.filter((s) => s.fertig).map((s) => s.id),
+    alteOhnePr: offene.filter((s) => altOhnePr(s, jetztMs)).map((s) => s.id),
+    alarme: offene.filter((s) => s.alarm).map((s) => `ALARM haengt: ${s.id} ${s.alarm}`),
+  }
+}
+
+/** Textausgabe: ALARM zuerst, dann die Tabelle ohne die alten Einträge, dann deren Sammelzeile, zuletzt die Zahl der fertigen. */
+export function uebersichtZeilen(u) {
+  const alt = new Set(u.alteOhnePr)
+  return [
+    ...u.alarme,
+    ...u.eintraege.filter((s) => !alt.has(s.id)).map(standZeile),
+    ...(alt.size ? [`${alt.size} alte Einträge ohne PR (älter 24 h, ohne Laufdaten): ${[...alt].join(', ')} — fertig? \`ende <id>\``] : []),
+    `Fertig (PR gemergt/geschlossen): ${u.fertig}`,
+  ]
 }
 
 function optionen(args) {
@@ -163,7 +197,7 @@ export function lauf(argv, welt) {
   const jetzt = welt.jetzt()
   const registerPfad = o.register
   const braucheRegister = befehl !== 'kontingent'
-  if (!['vorab', 'eintragen', 'uebersicht', 'kontingent'].includes(befehl)) return fehler(welt, 'Aufruf: vorab|eintragen|uebersicht|kontingent (siehe Kopf von tools/cloud-auftraege.mjs)')
+  if (!['vorab', 'eintragen', 'uebersicht', 'kontingent', 'ende'].includes(befehl)) return fehler(welt, 'Aufruf: vorab|eintragen|uebersicht|kontingent|ende (siehe Kopf von tools/cloud-auftraege.mjs)')
   if (braucheRegister && !registerPfad) return fehler(welt, '--register <pfad.json> fehlt')
   if (braucheRegister && befehl !== 'eintragen' && !existsSync(registerPfad)) return fehler(welt, `Register ${registerPfad} fehlt (falscher Pfad? nur eintragen legt es an)`)
   const register = braucheRegister ? leseRegister(registerPfad) : []
@@ -175,6 +209,7 @@ export function lauf(argv, welt) {
   if (befehl === 'uebersicht') return befehlUebersicht(o, register, welt, jetzt)
   const id = o._[0]
   if (!id) return fehler(welt, 'Auftrags-id fehlt')
+  if (befehl === 'ende') return befehlEnde(id, registerPfad, register, welt, jetzt)
   if (befehl === 'vorab') {
     const prs = welt.prs(jetzt - FENSTER_MS)
     const u = vorabUrteil(id, register, prs, kontingentVon(prs, jetzt))
@@ -207,6 +242,14 @@ function befehlEintragen(id, o, register, welt, jetzt) {
   return 0
 }
 
+function befehlEnde(id, pfad, register, welt, jetzt) {
+  if (!register.some((e) => e.id === id)) return fehler(welt, `${id} steht nicht im Register`)
+  const neu = register.map((e) => (e.id === id ? { ...e, ende: new Date(jetzt).toISOString() } : e))
+  writeFileSync(pfad, `${JSON.stringify(neu, null, 2)}\n`)
+  welt.zeile(`ende gesetzt: ${id}`)
+  return 0
+}
+
 function befehlUebersicht(o, register, welt, jetzt) {
   let runs = {}
   if (o.runs) {
@@ -214,12 +257,9 @@ function befehlUebersicht(o, register, welt, jetzt) {
     runs = JSON.parse(readFileSync(o.runs, 'utf8'))
   }
   const u = uebersicht(register, welt.prs(jetzt - FENSTER_MS), runs, welt, jetzt)
+  welt.stempel({ zeit: new Date(jetzt).toISOString(), routinen: Object.keys(runs), fertig: u.fertigIds })
   if (o.json) welt.zeile(JSON.stringify(u, null, 2))
-  else {
-    for (const s of u.eintraege) welt.zeile(standZeile(s))
-    for (const a of u.alarme) welt.zeile(a)
-    welt.zeile(`Fertig (PR gemergt/geschlossen): ${u.fertig}`)
-  }
+  else for (const z of uebersichtZeilen(u)) welt.zeile(z)
   return 0
 }
 

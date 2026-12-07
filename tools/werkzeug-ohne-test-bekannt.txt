@@ -16,7 +16,6 @@ tools/angebot-wellen-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/anilist-links-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/ansicht-duell.mjs # Altbestand 12.11.2026, Test fehlt
 tools/ansicht-filterfenster.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-hover-cover.mjs # Altbestand 12.11.2026, Test fehlt
 tools/ansicht-hover-weitere.mjs # Altbestand 12.11.2026, Test fehlt
 tools/ansicht-saison-chip.mjs # Altbestand 12.11.2026, Test fehlt
 tools/ansicht-trefferprobe.mjs # Altbestand 12.11.2026, Test fehlt

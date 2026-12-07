@@ -30,20 +30,38 @@ function bilderZaehler(seite) {
   return urls
 }
 
-/** Messung im Browser: wartet auf die Vorschau nach dem nächsten `pointerover` und gibt Dauer, Bild und Lage der Zeile zurück. */
-function beobachteVorschau() {
+/**
+ * Messung im Browser: wartet auf die Vorschau nach dem nächsten `pointerover` und gibt Dauer, Bild und Verspätung zurück.
+ * Die Dauer läuft im Seitenkontext ab dem Zeigerereignis (`performance.now()`), nicht außen. Zusätzlich läuft beim Zeigerereignis
+ * ein Vergleichstimer mit derselben Frist; seine Verspätung (`verspaetung`) ist die Läuferlast, die auch den Timer der Vorschau
+ * trifft. Eine absichtlich späte Vorschau verspätet den Vergleichstimer nicht und bleibt über der Grenze.
+ */
+export function beobachteVorschau(fristMs) {
   return new Promise((fertig) => {
-    const t0 = { v: 0 }
-    addEventListener('pointerover', () => (t0.v ||= performance.now()), { capture: true, once: true })
+    const t0 = { v: 0, verspaetung: 0 }
+    addEventListener(
+      'pointerover',
+      () => {
+        t0.v ||= performance.now()
+        const gesetzt = t0.v
+        setTimeout(() => (t0.verspaetung = Math.max(0, performance.now() - gesetzt - fristMs)), fristMs)
+      },
+      { capture: true, once: true },
+    )
     const ende = setTimeout(() => fertig(null), 1500)
     new MutationObserver((_, o) => {
       const karte = document.querySelector('[data-hover-cover]')
       if (!karte) return
       o.disconnect()
       clearTimeout(ende)
-      fertig({ nach: performance.now() - t0.v, bild: karte.querySelector('img')?.currentSrc ?? '' })
+      fertig({ nach: performance.now() - t0.v, verspaetung: t0.verspaetung, bild: karte.querySelector('img')?.currentSrc ?? '' })
     }).observe(document.body, { childList: true, subtree: true })
   })
+}
+
+/** Dauer bis zur Vorschau ohne die Läuferlast (Verspätung des Vergleichstimers); ohne Messwert unverändert. */
+export function bereinigteDauer(nach, verspaetung) {
+  return nach - (Number.isFinite(verspaetung) ? Math.max(0, verspaetung) : 0)
 }
 
 /** Rechteck der Zeile und ihrer Liste; ändert sich beim Zeigen etwas, ist es ein Layout-Sprung. Läuft im Browser. */
@@ -66,7 +84,7 @@ async function messeMaus(seite, urls) {
     const box = await zeile.boundingBox()
     const verdeckt = await verdeckung(zeile, box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
     if (verdeckt) throw new Error(verdeckt)
-    const messung = seite.evaluate(beobachteVorschau)
+    const messung = seite.evaluate(beobachteVorschau, FRIST_MS)
     await seite.mouse.move(box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
     const m = await messung
     if (!m) continue
@@ -209,7 +227,8 @@ export function hoverCoverAbweichungen(maus, touch, abbruch, aufraeumen, wechsel
   if (!maus) return ['keine der ersten 8 Zeilen (Im Handel, Im Fernsehen) bekam mit der Maus eine Cover-Vorschau']
   const a = []
   if (maus.nach < FRIST_MIN_MS) a.push(`Vorschau schon nach ${Math.round(maus.nach)} ms (mindestens ${FRIST_MIN_MS} ms Ruhe des Zeigers)`)
-  if (maus.nach > FRIST_MAX_MS) a.push(`Vorschau erst nach ${Math.round(maus.nach)} ms (spätestens ${FRIST_MAX_MS} ms)`)
+  const bereinigt = bereinigteDauer(maus.nach, maus.verspaetung)
+  if (bereinigt > FRIST_MAX_MS) a.push(`Vorschau erst nach ${Math.round(bereinigt)} ms (spätestens ${FRIST_MAX_MS} ms; gemessen ${Math.round(maus.nach)} ms, Läuferlast ${Math.round(maus.verspaetung ?? 0)} ms)`)
   if (!maus.bildAngefordert) a.push('das Bild der Vorschau wurde nicht erst beim Zeigen angefordert')
   if (maus.sprung) a.push('Zeile oder Liste hat sich beim Zeigen bewegt (Layout-Sprung)')
   if (maus.bleibt) a.push('Vorschau bleibt nach dem Verlassen der Zeile stehen')

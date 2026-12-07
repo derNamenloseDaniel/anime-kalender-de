@@ -23,7 +23,7 @@ delete process.env.GITHUB_STEP_SUMMARY
  * Welt: main mit Schalter (`schalter`), PR #101 (Kopf auf refs/pull/101/head) als Squash-Commit auf zug, danach main mit einem Bot-Datencommit weiter.
  * `zugExtra`: zusätzliche Datei nur in der Squash-Spitze (Baum ≠ PR-Kopf); `mainDateien`: was main nach dem Zug bekommt.
  */
-function welt({ schalter = true, zugExtra = false, basisDateien = {}, mainDateien = { 'data/tv-programm.json': '{}\n', 'public/data/x.json': '[]\n' } } = {}) {
+function welt({ schalter = true, zugExtra = false, basisDateien = {}, mainDateien = { 'data/youtube-kauf.json': '{}\n', 'public/data/x.json': '[]\n' } } = {}) {
   const ordner = path.join(wurzel, `w${++zaehler}`)
   mkdirSync(ordner)
   const origin = path.join(ordner, 'origin.git')
@@ -114,7 +114,7 @@ console.log('schneller Weg: (a) und (b) erfüllt')
   const exit = start(c)
   const mainNeu = w.ref('refs/heads/main')
   pruefe('Exit 0', exit === 0, c.zeilen)
-  pruefe('Weg schnell, mit Baum-Beleg (PR-Nummer, Lauf-ID) und Pfadliste im Log', /^Weg: schnell, ohne Kette/m.test(text(c)) && text(c).includes(`(a) Zug-Stand geprüft: Baum der zug-Spitze = Kopf ${w.kopf.slice(0, 9)} von #101, PR-Prüfkette grün (Lauf 77)`) && text(c).includes('(b) main bringt 2 Pfade, nur Pfade der Datenläufe: data/tv-programm.json, public/data/x.json'), c.zeilen)
+  pruefe('Weg schnell, mit Baum-Beleg (PR-Nummer, Lauf-ID) und Pfadliste im Log', /^Weg: schnell, ohne Kette/m.test(text(c)) && text(c).includes(`(a) Zug-Stand geprüft: Baum der zug-Spitze = Kopf ${w.kopf.slice(0, 9)} von #101, PR-Prüfkette grün (Lauf 77)`) && text(c).includes('(b) main bringt 2 Pfade, nur Pfade der Datenläufe: data/youtube-kauf.json, public/data/x.json'), c.zeilen)
   pruefe('main per Fast-Forward auf dem Schnappschuss: enthält Zug-Spitze und Bot-Commit, erster Elternteil = zug-Spitze', w.git(['rev-parse', `${mainNeu}^1`]).trim() === w.spitze && w.git(['log', '-1', '--format=%s', mainNeu]).trim() === "Merge branch 'main' into zug", mainNeu)
   pruefe('kein Push auf zug-fahrt, kein PR (also keine Kette)', w.ref('refs/heads/zug-fahrt') === '' && !schreib.some((s) => s.startsWith('pr create')), schreib)
   pruefe('danach Bau und Deploy, Nachzug: zug steht auf main', schreib.join('|') === 'workflow run bestand-bauen.yml --ref main|workflow run deploy.yml --ref main' && w.ref('refs/heads/zug') === mainNeu, { schreib, zeilen: c.zeilen })
@@ -176,7 +176,7 @@ function kettenweg(name, w, ghOpt, grund) {
   kettenweg('(a) Abruffehler beim PR der Spitze (fail closed)', w, { pullsWirft: true }, /^\(a\) Zug-Stand nicht belegt: Beleg nicht lesbar: HTTP 502: commits\/pulls$/m)
 }
 {
-  const w = welt({ mainDateien: { 'data/tv-programm.json': '{}\n', 'web/src/y.ts': 'y\n' } })
+  const w = welt({ mainDateien: { 'data/youtube-kauf.json': '{}\n', 'web/src/y.ts': 'y\n' } })
   kettenweg('(b) Code-Pfad auf main (web/src/y.ts)', w, {}, /^\(b\) main bringt 2 Pfade, nicht nur Datenläufe, 1 andere Pfade: web\/src\/y\.ts$/m)
 }
 {

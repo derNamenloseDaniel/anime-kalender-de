@@ -339,10 +339,10 @@ pruefe('fahrtLog: ohne Grenzen und Ratschen sagt es beides', fahrtLog({ kopf: 'a
 pruefe('bauUndDeployBefehle: erst Bau, dann Deploy, beide auf main', gleich(bauUndDeployBefehle(), [['workflow', 'run', 'bestand-bauen.yml', '--ref', 'main'], ['workflow', 'run', 'deploy.yml', '--ref', 'main']]))
 
 console.log('Schneller Weg: Pfadliste der Datenläufe, Bedingung (a), Wahl des Wegs')
-for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarbeiten/listen/x.md', 'data/proposals/a.json', 'data/anisearch-raw/1.json', 'data/crunchyroll-raw/a/b.json', 'data/tv-programm.json', 'data/meldungen-an-claude.jsonl', 'data/youtube-kauf.json', 'daniel-zum-abarbeiten/00-wache.md']) {
+for (const p of ['public/data/titles.json', 'public/og/x.png', 'daniel-zum-abarbeiten/listen/x.md', 'data/proposals/a.json', 'data/adn-raw/1.json', 'data/adn-raw/a/b.json', 'data/youtube-kauf.json', 'data/meldungen-an-claude.jsonl', 'data/youtube-kauf.json', 'daniel-zum-abarbeiten/00-wache.md']) {
   pruefe(`istDatenAppPfad: ${p} → ja`, istDatenAppPfad(p) === true)
 }
-for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/workflows/zug-fahrt.yml', 'tools/umfang-grenzen.json', 'tools/design-klassen-grenzen.json', 'extension/manifest.json', 'extension/offene-amazon.js', 'data/dub-confirmed.yaml', 'data/synchro-ankuendigungen.yaml', 'data/curated/a.yaml', 'data/patchnotes/a.yaml', 'data/kanal-seiten.json', 'data/curated-ids.json', 'data/justwatch-handpruefung.json', 'data/tv-programm.json.bak', 'data/anisearch-raw.json', 'data/neu-sammler.json', 'xdata/tv-programm.json', 'daniel-zum-abarbeiten/stand.md', 'public/data', 'data/x-raw', 'pipeline/data/x-raw/a.ts']) {
+for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/workflows/zug-fahrt.yml', 'tools/umfang-grenzen.json', 'tools/design-klassen-grenzen.json', 'extension/manifest.json', 'extension/offene-amazon.js', 'data/dub-confirmed.yaml', 'data/synchro-ankuendigungen.yaml', 'data/curated/a.yaml', 'data/patchnotes/a.yaml', 'data/kanal-seiten.json', 'data/curated-ids.json', 'data/justwatch-handpruefung.json', 'data/youtube-kauf.json.bak', 'data/adn-raw.json', 'data/neu-sammler.json', 'xdata/youtube-kauf.json', 'daniel-zum-abarbeiten/stand.md', 'public/data', 'data/x-raw', 'pipeline/data/x-raw/a.ts']) {
   pruefe(`istDatenAppPfad: ${p} → nein`, istDatenAppPfad(p) === false)
 }
 pruefe('DATEN_APP_DATEIEN: 108 Dateien unter data/ und 3 Wache-Dateien, keine außerhalb', DATEN_APP_DATEIEN.size === 111 && [...DATEN_APP_DATEIEN].filter((d) => d.startsWith('data/')).length === 108 && [...DATEN_APP_DATEIEN].every((d) => /^(data\/[a-z0-9-]+\.jsonl?|daniel-zum-abarbeiten\/00-[A-Za-z-]+\.md)$/.test(d)), DATEN_APP_DATEIEN.size)
@@ -369,10 +369,10 @@ const JA = { ok: true, grund: 'g' }
 const NEIN = { ok: false, grund: 'n' }
 const pfade = (n) => Array.from({ length: n }, (_, i) => `public/data/f${i}.json`)
 const W = (geprueft, p) => fahrtWeg({ geprueft, pfade: p })
-pruefe('fahrtWeg: (a) und (b) → schnell, drei Zeilen', gleich(W(JA, ['data/tv-programm.json']), { art: 'schnell', zeilen: ['Weg: schnell, ohne Kette (Zug-Stand geprüft, main bringt nur Daten)', '(a) Zug-Stand geprüft: g', '(b) main bringt 1 Pfade, nur Pfade der Datenläufe: data/tv-programm.json'] }), W(JA, ['data/tv-programm.json']))
+pruefe('fahrtWeg: (a) und (b) → schnell, drei Zeilen', gleich(W(JA, ['data/youtube-kauf.json']), { art: 'schnell', zeilen: ['Weg: schnell, ohne Kette (Zug-Stand geprüft, main bringt nur Daten)', '(a) Zug-Stand geprüft: g', '(b) main bringt 1 Pfade, nur Pfade der Datenläufe: data/youtube-kauf.json'] }), W(JA, ['data/youtube-kauf.json']))
 pruefe('fahrtWeg: main bringt nichts → schnell', W(JA, []).art === 'schnell' && W(JA, []).zeilen[2] === '(b) main bringt 0 Pfade, nichts')
-pruefe('fahrtWeg: nur (a) fehlt → kette', W(NEIN, ['data/tv-programm.json']).art === 'kette' && W(NEIN, []).zeilen[0] === 'Weg: Kette (volle PR-Prüfkette auf dem Fahrt-PR)' && W(NEIN, []).zeilen[1] === '(a) Zug-Stand nicht belegt: n')
-pruefe('fahrtWeg: nur (b) fehlt (ein Code-Pfad unter Daten) → kette, nennt nur die fremden Pfade', gleich(W(JA, ['data/tv-programm.json', 'web/src/x.ts']).zeilen.slice(2), ['(b) main bringt 2 Pfade, nicht nur Datenläufe, 1 andere Pfade: web/src/x.ts']) && W(JA, ['web/src/x.ts']).art === 'kette')
+pruefe('fahrtWeg: nur (a) fehlt → kette', W(NEIN, ['data/youtube-kauf.json']).art === 'kette' && W(NEIN, []).zeilen[0] === 'Weg: Kette (volle PR-Prüfkette auf dem Fahrt-PR)' && W(NEIN, []).zeilen[1] === '(a) Zug-Stand nicht belegt: n')
+pruefe('fahrtWeg: nur (b) fehlt (ein Code-Pfad unter Daten) → kette, nennt nur die fremden Pfade', gleich(W(JA, ['data/youtube-kauf.json', 'web/src/x.ts']).zeilen.slice(2), ['(b) main bringt 2 Pfade, nicht nur Datenläufe, 1 andere Pfade: web/src/x.ts']) && W(JA, ['web/src/x.ts']).art === 'kette')
 pruefe('fahrtWeg: 20 Pfade stehen ganz im Log', W(JA, pfade(20)).zeilen[2].endsWith('public/data/f19.json'))
 pruefe('fahrtWeg: 21 Pfade → 20 und „… und 1 weitere“', W(JA, pfade(21)).zeilen[2].endsWith('public/data/f19.json … und 1 weitere') && !W(JA, pfade(21)).zeilen[2].includes('f20'))
 pruefe('fahrtWeg: 21 fremde Pfade → ebenso gekürzt', W(JA, pfade(21).map((p) => `web/${p}`)).zeilen[2].endsWith('web/public/data/f19.json … und 1 weitere'))

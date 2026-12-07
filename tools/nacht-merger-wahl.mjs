@@ -171,9 +171,12 @@ export function unterwegs(pr) {
   return nein(erfolg)
 }
 
-/** Fahrt-PR (zug-fahrt → main): null = seine Prüfkette ist fertig (gleich wie); sonst der Grund, warum ein Nachzug auf zug wartet. */
+/**
+ * Fahrt-PR (zug-fahrt → main): null = seine Prüfkette ist fertig (gleich wie); sonst der Grund, warum ein Nachzug auf zug wartet. Ohne `neuesteJeCheck`:
+ * ein laufender Lauf ist dort immer der neueste, „irgendeiner läuft“ ist also dieselbe Frage.
+ */
 export function fahrtWartetGrund(rollup) {
-  const fahrtKette = neuesteJeCheck(rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
+  const fahrtKette = (rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
   if (fahrtKette.length === 0) return `„${PFLICHT_CHECK}“ noch nicht gestartet`
   return fahrtKette.some((c) => checkStand(c) === 'laeuft') ? `„${PFLICHT_CHECK}“ läuft oder wartet` : null
 }

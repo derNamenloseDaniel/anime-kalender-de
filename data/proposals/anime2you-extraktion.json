@@ -3040,6 +3040,11 @@
       "am": "2026-12-07",
       "vorschlaege": 0
     },
+    "1081861": {
+      "am": "2026-12-07",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081868": {
       "am": "2026-12-07",
       "vorschlaege": 1
@@ -3047,6 +3052,10 @@
     "1081884": {
       "am": "2026-12-07",
       "vorschlaege": 1
+    },
+    "1081921": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [

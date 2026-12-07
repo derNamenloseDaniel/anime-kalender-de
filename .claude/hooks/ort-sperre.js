@@ -42,6 +42,13 @@ function worktreeZielGrund(args, cwds, loese) {
 
 const ZIEL_TEXT = 'Worktrees liegen nur unter C:/code/_worktrees/<repo>/<thema> (Daniel, 25.10.2026): git worktree add C:/code/_worktrees/<repo>/<thema> -b <zweig> origin/main, danach „cd C:/code/_worktrees/<repo>/<thema> && …“.'
 
+// In der Cloud (Claude Code setzt CLAUDE_CODE_REMOTE=true, belegt 07.12.2026 mit `env` in einer Cloud-Sitzung) gibt es C:/code/_worktrees
+// nicht; die Sperre bleibt, die Meldung nennt den Cloud-Weg (Anlass: Routine verpasst-vorschau-0712 hielt am 07.12.2026 18:57Z an).
+const CLOUD_TEXT = 'In der Cloud kein Worktree: Zweig direkt im Klon (git switch -c <zweig> origin/zug).'
+
+/** Hinweistext zur Sperre von `git worktree add`: lokal der Worktree-Ort, in der Cloud der Weg ohne Worktree. */
+const zielText = (env = process.env) => (env.CLAUDE_CODE_REMOTE === 'true' ? CLOUD_TEXT : ZIEL_TEXT)
+
 /** Ist `name` ein Wegwerf-Name im Sinn der Grenze oben? */
 const istWegwerfName = (name) => WEGWERF.some((r) => r.test(name))
 
@@ -55,4 +62,4 @@ function schreibGrund(eingabe, existiert = fs.existsSync) {
   return `Wegwerfdatei „${path.posix.basename(datei)}“ direkt in der Repo-Wurzel ${ordner} (Daniel, 25.10.2026: unter C:/code bleibt es sauber). Logs, Probeskripte und PR-Texte gehören ins Scratchpad der Sitzung, nie in einen Repo- oder Projektordner.`
 }
 
-module.exports = { WURZEL, ZIEL_TEXT, zielArgument, imWorktreeOrdner, worktreeZielGrund, istWegwerfName, schreibGrund }
+module.exports = { WURZEL, ZIEL_TEXT, zielText, zielArgument, imWorktreeOrdner, worktreeZielGrund, istWegwerfName, schreibGrund }

@@ -252,5 +252,5 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   pruefe('hinterZugFeld: main oder Schalter aus -> kein Feld, kein Abruf', leer.every((f) => !('hinterZug' in f)) && gefragt.length === vorher)
 }
 
-console.log(fehler === 0 ? `zug-pr-tor.test: ${anzahl} Fälle grün` : `zug-pr-tor.test: ${fehler} von ${anzahl} rot`)
+console.log(fehler === 0 ? `nacht-merger-zugtor.test: ${anzahl} Fälle grün` : `nacht-merger-zugtor.test: ${fehler} von ${anzahl} rot`)
 process.exit(fehler === 0 ? 0 : 1)

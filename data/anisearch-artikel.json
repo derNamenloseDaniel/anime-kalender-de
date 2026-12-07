@@ -29853,7 +29853,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:06.870Z",
+    "fetchedAt": "2026-12-07T06:44:29.721Z",
     "stand": 1
   },
   "9975": {
@@ -36781,7 +36781,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:01.435Z",
+    "fetchedAt": "2026-12-07T06:43:30.868Z",
     "stand": 1
   },
   "14255": {
@@ -37251,7 +37251,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:48.097Z",
+    "fetchedAt": "2026-12-07T06:43:17.670Z",
     "stand": 1
   },
   "14322": {
@@ -37457,6 +37457,28 @@
     "fetchedAt": "2026-11-09T05:38:24.026Z",
     "stand": 1
   },
+  "14351": {
+    "ean": "4260497797012",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "DVD",
+    "enthalten": [
+      {
+        "anisearchId": 15111,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:42:57.853Z",
+    "stand": 1
+  },
   "14372": {
     "ean": "0886979943292",
     "audio": [
@@ -37620,7 +37642,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:21.467Z",
+    "fetchedAt": "2026-12-07T06:42:31.439Z",
     "stand": 1
   },
   "14393": {
@@ -41430,6 +41452,48 @@
       }
     ],
     "fetchedAt": "2026-10-06T06:46:18.027Z",
+    "stand": 1
+  },
+  "17197": {
+    "ean": "7630017547781",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "peppermint anime GmbH",
+    "umfang": "Bundle / Komplettset",
+    "medium": "DVD",
+    "enthalten": [
+      {
+        "anisearchId": 13083,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 10409,
+        "typ": "TV-Serie",
+        "folgen": 11
+      },
+      {
+        "anisearchId": 12390,
+        "typ": "Web",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 9551,
+        "typ": "TV-Serie",
+        "folgen": 12
+      },
+      {
+        "anisearchId": 11387,
+        "typ": "TV-Spezial",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:45.485Z",
     "stand": 1
   },
   "17201": {
@@ -197507,7 +197571,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:44.444Z",
+    "fetchedAt": "2026-12-07T06:37:09.856Z",
     "stand": 1
   },
   "190268": {
@@ -198133,7 +198197,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:36.377Z",
+    "fetchedAt": "2026-12-07T06:37:48.535Z",
     "stand": 1
   },
   "191370": {
@@ -198155,7 +198219,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:29.890Z",
+    "fetchedAt": "2026-12-07T06:37:42.089Z",
     "stand": 1
   },
   "191371": {
@@ -198177,7 +198241,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:23.403Z",
+    "fetchedAt": "2026-12-07T06:37:35.647Z",
     "stand": 1
   },
   "191390": {
@@ -198221,7 +198285,7 @@
         "folgen": 25
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:00.262Z",
+    "fetchedAt": "2026-12-07T06:44:23.139Z",
     "stand": 1
   },
   "191392": {
@@ -198243,7 +198307,7 @@
         "folgen": 25
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:53.649Z",
+    "fetchedAt": "2026-12-07T06:44:16.529Z",
     "stand": 1
   },
   "191393": {
@@ -198265,7 +198329,7 @@
         "folgen": 25
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:47.005Z",
+    "fetchedAt": "2026-12-07T06:44:09.910Z",
     "stand": 1
   },
   "191412": {
@@ -198331,7 +198395,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:26.492Z",
+    "fetchedAt": "2026-12-07T06:44:42.776Z",
     "stand": 1
   },
   "191415": {
@@ -198463,7 +198527,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:45.952Z",
+    "fetchedAt": "2026-12-07T06:45:02.184Z",
     "stand": 1
   },
   "191581": {
@@ -198485,7 +198549,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:32.979Z",
+    "fetchedAt": "2026-12-07T06:44:49.252Z",
     "stand": 1
   },
   "191582": {
@@ -198507,7 +198571,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:18.425Z",
+    "fetchedAt": "2026-12-07T06:36:44.057Z",
     "stand": 1
   },
   "191583": {
@@ -198529,7 +198593,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:58.935Z",
+    "fetchedAt": "2026-12-07T06:36:24.688Z",
     "stand": 1
   },
   "191584": {
@@ -198551,7 +198615,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:45.940Z",
+    "fetchedAt": "2026-12-07T06:36:18.227Z",
     "stand": 1
   },
   "191717": {
@@ -200175,7 +200239,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:08.328Z",
+    "fetchedAt": "2026-12-07T06:40:39.471Z",
     "stand": 1
   },
   "197487": {
@@ -200197,7 +200261,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:45:55.025Z",
+    "fetchedAt": "2026-12-07T06:40:26.271Z",
     "stand": 1
   },
   "197488": {
@@ -200241,7 +200305,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:14.969Z",
+    "fetchedAt": "2026-12-07T06:40:46.056Z",
     "stand": 1
   },
   "197491": {
@@ -200263,7 +200327,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:01.664Z",
+    "fetchedAt": "2026-12-07T06:40:32.851Z",
     "stand": 1
   },
   "197521": {
@@ -200497,7 +200561,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:28.114Z",
+    "fetchedAt": "2026-12-07T06:42:38.064Z",
     "stand": 1
   },
   "197792": {
@@ -200794,7 +200858,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:27.385Z",
+    "fetchedAt": "2026-12-07T06:44:03.280Z",
     "stand": 1
   },
   "198026": {
@@ -200816,7 +200880,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:20.901Z",
+    "fetchedAt": "2026-12-07T06:43:56.837Z",
     "stand": 1
   },
   "198423": {
@@ -201566,7 +201630,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:30.843Z",
+    "fetchedAt": "2026-12-07T06:46:20.372Z",
     "stand": 1
   },
   "201860": {
@@ -201598,7 +201662,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:24.341Z",
+    "fetchedAt": "2026-12-07T06:46:13.909Z",
     "stand": 1
   },
   "201862": {
@@ -201641,7 +201705,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:55.667Z",
+    "fetchedAt": "2026-12-07T06:47:25.164Z",
     "stand": 1
   },
   "201865": {
@@ -201679,7 +201743,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:49.180Z",
+    "fetchedAt": "2026-12-07T06:47:18.696Z",
     "stand": 1
   },
   "202455": {
@@ -202617,7 +202681,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:07.920Z",
+    "fetchedAt": "2026-12-07T06:43:37.312Z",
     "stand": 1
   },
   "204634": {
@@ -204187,7 +204251,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:12.058Z",
+    "fetchedAt": "2026-12-07T06:45:28.202Z",
     "stand": 1
   },
   "209375": {
@@ -204315,7 +204379,7 @@
         "folgen": 127
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:13.330Z",
+    "fetchedAt": "2026-12-07T06:35:39.340Z",
     "stand": 1
   },
   "209948": {
@@ -204364,7 +204428,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:19.821Z",
+    "fetchedAt": "2026-12-07T06:35:45.788Z",
     "stand": 1
   },
   "210121": {
@@ -204470,7 +204534,7 @@
         "folgen": 38
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:42.629Z",
+    "fetchedAt": "2026-12-07T06:38:47.845Z",
     "stand": 1
   },
   "210267": {
@@ -204492,7 +204556,7 @@
         "folgen": 38
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:49.295Z",
+    "fetchedAt": "2026-12-07T06:38:54.477Z",
     "stand": 1
   },
   "210269": {
@@ -204514,7 +204578,7 @@
         "folgen": 39
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:55.523Z",
+    "fetchedAt": "2026-12-07T06:39:53.525Z",
     "stand": 1
   },
   "210270": {
@@ -204536,7 +204600,7 @@
         "folgen": 38
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:35.975Z",
+    "fetchedAt": "2026-12-07T06:38:41.256Z",
     "stand": 1
   },
   "210291": {
@@ -204558,7 +204622,7 @@
         "folgen": 34
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:28.974Z",
+    "fetchedAt": "2026-12-07T06:39:33.876Z",
     "stand": 1
   },
   "210292": {
@@ -204580,7 +204644,7 @@
         "folgen": 34
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:35.664Z",
+    "fetchedAt": "2026-12-07T06:39:40.460Z",
     "stand": 1
   },
   "210501": {
@@ -205310,7 +205374,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:52.438Z",
+    "fetchedAt": "2026-12-07T06:45:08.650Z",
     "stand": 1
   },
   "213786": {
@@ -205332,7 +205396,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:39.468Z",
+    "fetchedAt": "2026-12-07T06:44:55.719Z",
     "stand": 1
   },
   "213787": {
@@ -205376,7 +205440,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:11.934Z",
+    "fetchedAt": "2026-12-07T06:36:37.596Z",
     "stand": 1
   },
   "213789": {
@@ -205398,7 +205462,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:05.438Z",
+    "fetchedAt": "2026-12-07T06:36:31.141Z",
     "stand": 1
   },
   "213790": {
@@ -205420,7 +205484,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:52.443Z",
+    "fetchedAt": "2026-12-07T06:36:11.749Z",
     "stand": 1
   },
   "213889": {
@@ -205708,7 +205772,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:57.451Z",
+    "fetchedAt": "2026-12-07T06:37:22.750Z",
     "stand": 1
   },
   "214951": {
@@ -205722,7 +205786,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:50.934Z",
+    "fetchedAt": "2026-12-07T06:37:16.301Z",
     "stand": 1
   },
   "214968": {
@@ -205743,7 +205807,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:24.917Z",
+    "fetchedAt": "2026-12-07T06:36:50.514Z",
     "stand": 1
   },
   "214969": {
@@ -205757,7 +205821,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:36.209Z",
+    "fetchedAt": "2026-12-07T06:47:12.249Z",
     "stand": 1
   },
   "214970": {
@@ -205771,7 +205835,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:29.719Z",
+    "fetchedAt": "2026-12-07T06:47:05.783Z",
     "stand": 1
   },
   "214971": {
@@ -205873,7 +205937,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:31.434Z",
+    "fetchedAt": "2026-12-07T06:36:56.966Z",
     "stand": 1
   },
   "216204": {
@@ -206028,7 +206092,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:32.945Z",
+    "fetchedAt": "2026-12-07T06:35:58.821Z",
     "stand": 1
   },
   "216285": {
@@ -206050,7 +206114,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:26.451Z",
+    "fetchedAt": "2026-12-07T06:35:52.372Z",
     "stand": 1
   },
   "216286": {
@@ -206121,7 +206185,7 @@
         "folgen": 1300
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:56.013Z",
+    "fetchedAt": "2026-12-07T06:38:01.586Z",
     "stand": 1
   },
   "216719": {
@@ -206139,7 +206203,7 @@
         "folgen": 1300
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:02.681Z",
+    "fetchedAt": "2026-12-07T06:38:08.192Z",
     "stand": 1
   },
   "216720": {
@@ -206661,7 +206725,7 @@
         "folgen": 5
       }
     ],
-    "fetchedAt": "2026-12-01T14:45:02.203Z",
+    "fetchedAt": "2026-12-07T06:40:00.145Z",
     "stand": 1
   },
   "216802": {
@@ -206754,7 +206818,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:50.474Z",
+    "fetchedAt": "2026-12-07T06:46:39.917Z",
     "stand": 1
   },
   "217031": {
@@ -206824,7 +206888,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:31.548Z",
+    "fetchedAt": "2026-12-07T06:45:41.133Z",
     "stand": 1
   },
   "218710": {
@@ -206858,7 +206922,7 @@
         "folgen": 84
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:21.647Z",
+    "fetchedAt": "2026-12-07T06:41:05.866Z",
     "stand": 1
   },
   "218712": {
@@ -206877,7 +206941,7 @@
         "folgen": 276
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:29.308Z",
+    "fetchedAt": "2026-12-07T06:38:34.629Z",
     "stand": 1
   },
   "218713": {
@@ -206917,7 +206981,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:37.330Z",
+    "fetchedAt": "2026-12-07T06:46:26.840Z",
     "stand": 1
   },
   "218815": {
@@ -206939,7 +207003,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:05.573Z",
+    "fetchedAt": "2026-12-07T06:45:21.735Z",
     "stand": 1
   },
   "220003": {
@@ -206996,7 +207060,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:39.448Z",
+    "fetchedAt": "2026-12-07T06:36:05.296Z",
     "stand": 1
   },
   "220079": {
@@ -207014,7 +207078,7 @@
         "folgen": 50
       }
     ],
-    "fetchedAt": "2026-12-01T14:45:08.869Z",
+    "fetchedAt": "2026-12-07T06:40:06.727Z",
     "stand": 1
   },
   "220080": {
@@ -207036,7 +207100,7 @@
         "folgen": 42
       }
     ],
-    "fetchedAt": "2026-12-01T14:45:15.382Z",
+    "fetchedAt": "2026-12-07T06:40:13.204Z",
     "stand": 1
   },
   "220081": {
@@ -207054,7 +207118,7 @@
         "folgen": 41
       }
     ],
-    "fetchedAt": "2026-12-01T14:45:21.885Z",
+    "fetchedAt": "2026-12-07T06:40:19.648Z",
     "stand": 1
   },
   "220111": {
@@ -207149,7 +207213,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:17.838Z",
+    "fetchedAt": "2026-12-07T06:46:07.438Z",
     "stand": 1
   },
   "220794": {
@@ -207167,7 +207231,7 @@
         "folgen": 1200
       }
     ],
-    "fetchedAt": "2026-12-01T14:40:06.840Z",
+    "fetchedAt": "2026-12-07T06:35:32.868Z",
     "stand": 1
   },
   "220986": {
@@ -207189,7 +207253,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:43.833Z",
+    "fetchedAt": "2026-12-07T06:46:33.304Z",
     "stand": 1
   },
   "220987": {
@@ -207211,7 +207275,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:58.012Z",
+    "fetchedAt": "2026-12-07T06:46:00.976Z",
     "stand": 1
   },
   "220988": {
@@ -207233,7 +207297,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:51.349Z",
+    "fetchedAt": "2026-12-07T06:45:54.362Z",
     "stand": 1
   },
   "221046": {
@@ -207277,7 +207341,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:44.708Z",
+    "fetchedAt": "2026-12-07T06:45:47.752Z",
     "stand": 1
   },
   "221048": {
@@ -207299,7 +207363,7 @@
         "folgen": 16
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:59.080Z",
+    "fetchedAt": "2026-12-07T06:45:15.271Z",
     "stand": 1
   },
   "221052": {
@@ -207321,7 +207385,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:53:08.821Z",
+    "fetchedAt": "2026-12-07T06:47:31.747Z",
     "stand": 1
   },
   "221053": {
@@ -207343,7 +207407,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:53:15.487Z",
+    "fetchedAt": "2026-12-07T06:47:38.358Z",
     "stand": 1
   },
   "221058": {
@@ -207380,7 +207444,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:22.312Z",
+    "fetchedAt": "2026-12-07T06:39:27.248Z",
     "stand": 1
   },
   "221059": {
@@ -207535,7 +207599,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:16.742Z",
+    "fetchedAt": "2026-12-07T06:46:52.850Z",
     "stand": 1
   },
   "221130": {
@@ -207550,7 +207614,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:52:23.230Z",
+    "fetchedAt": "2026-12-07T06:46:59.313Z",
     "stand": 1
   },
   "221211": {
@@ -207572,7 +207636,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:16.918Z",
+    "fetchedAt": "2026-12-07T06:37:29.190Z",
     "stand": 1
   },
   "221212": {
@@ -207594,7 +207658,7 @@
         "folgen": 40
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:15.987Z",
+    "fetchedAt": "2026-12-07T06:38:21.402Z",
     "stand": 1
   },
   "221213": {
@@ -207616,7 +207680,7 @@
         "folgen": 50
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:09.345Z",
+    "fetchedAt": "2026-12-07T06:38:14.813Z",
     "stand": 1
   },
   "221214": {
@@ -207638,7 +207702,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:41:37.928Z",
+    "fetchedAt": "2026-12-07T06:37:03.407Z",
     "stand": 1
   },
   "221336": {
@@ -207858,7 +207922,7 @@
         "folgen": 276
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:22.658Z",
+    "fetchedAt": "2026-12-07T06:38:28.036Z",
     "stand": 1
   },
   "221645": {
@@ -207877,7 +207941,7 @@
         "folgen": 146
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:41.610Z",
+    "fetchedAt": "2026-12-07T06:41:58.701Z",
     "stand": 1
   },
   "221646": {
@@ -207944,7 +208008,7 @@
         "folgen": 93
       }
     ],
-    "fetchedAt": "2026-12-01T14:46:28.303Z",
+    "fetchedAt": "2026-12-07T06:41:32.284Z",
     "stand": 1
   },
   "221649": {
@@ -207973,7 +208037,7 @@
         "folgen": 136
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:08.183Z",
+    "fetchedAt": "2026-12-07T06:42:18.226Z",
     "stand": 1
   },
   "221675": {
@@ -208010,7 +208074,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:43:55.786Z",
+    "fetchedAt": "2026-12-07T06:39:00.918Z",
     "stand": 1
   },
   "222127": {
@@ -208057,6 +208121,75 @@
       }
     ],
     "fetchedAt": "2026-12-05T06:22:05.146Z",
+    "stand": 1
+  },
+  "222660": {
+    "ean": "7630017547743",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "peppermint anime GmbH",
+    "umfang": "Film",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 16397,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 13775,
+        "typ": "Film",
+        "folgen": 2
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:42:51.274Z",
+    "stand": 1
+  },
+  "222661": {
+    "ean": "7630017547774",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "peppermint anime GmbH",
+    "umfang": "Film + Bundle / Komplettset",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 13083,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 10409,
+        "typ": "TV-Serie",
+        "folgen": 11
+      },
+      {
+        "anisearchId": 12390,
+        "typ": "Web",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 9551,
+        "typ": "TV-Serie",
+        "folgen": 12
+      },
+      {
+        "anisearchId": 11387,
+        "typ": "TV-Spezial",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:38.863Z",
     "stand": 1
   },
   "222662": {
@@ -208121,6 +208254,21 @@
       }
     ],
     "fetchedAt": "2026-12-02T20:25:22.751Z",
+    "stand": 1
+  },
+  "222887": {
+    "ean": "5037899094396",
+    "publisher": "Anime Limited (US)",
+    "umfang": "Film",
+    "medium": "DVD + Blu-ray + 4K UHD",
+    "enthalten": [
+      {
+        "anisearchId": 14279,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:42:05.141Z",
     "stand": 1
   },
   "223176": {
@@ -208198,7 +208346,7 @@
         "folgen": 1
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:15.645Z",
+    "fetchedAt": "2026-12-07T06:39:20.641Z",
     "stand": 1
   },
   "223182": {
@@ -208238,7 +208386,7 @@
         "folgen": 50
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:42.166Z",
+    "fetchedAt": "2026-12-07T06:39:46.930Z",
     "stand": 1
   },
   "223185": {
@@ -208260,7 +208408,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:42:42.868Z",
+    "fetchedAt": "2026-12-07T06:37:54.976Z",
     "stand": 1
   },
   "223308": {
@@ -208276,6 +208424,65 @@
       }
     ],
     "fetchedAt": "2026-12-02T20:25:03.451Z",
+    "stand": 1
+  },
+  "223311": {
+    "ean": "4006448368852",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 7249,
+        "typ": "OVA",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 6289,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:40:59.230Z",
+    "stand": 1
+  },
+  "223312": {
+    "ean": "4006448368869",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 9410,
+        "typ": "OVA",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 9070,
+        "typ": "Bonus",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 8572,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:25.653Z",
     "stand": 1
   },
   "223313": {
@@ -208319,7 +208526,7 @@
         "folgen": 291
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:09.142Z",
+    "fetchedAt": "2026-12-07T06:39:14.169Z",
     "stand": 1
   },
   "223315": {
@@ -208341,7 +208548,7 @@
         "folgen": 291
       }
     ],
-    "fetchedAt": "2026-12-01T14:44:02.473Z",
+    "fetchedAt": "2026-12-07T06:39:07.564Z",
     "stand": 1
   },
   "223316": {
@@ -208407,7 +208614,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:50:18.552Z",
+    "fetchedAt": "2026-12-07T06:45:34.670Z",
     "stand": 1
   },
   "223319": {
@@ -208429,7 +208636,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:51:56.961Z",
+    "fetchedAt": "2026-12-07T06:46:46.381Z",
     "stand": 1
   },
   "223343": {
@@ -208483,7 +208690,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:54.738Z",
+    "fetchedAt": "2026-12-07T06:43:24.248Z",
     "stand": 1
   },
   "223345": {
@@ -208505,7 +208712,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-01T14:48:14.406Z",
+    "fetchedAt": "2026-12-07T06:43:43.783Z",
     "stand": 1
   },
   "223346": {
@@ -208527,7 +208734,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:49:13.514Z",
+    "fetchedAt": "2026-12-07T06:44:36.310Z",
     "stand": 1
   },
   "223347": {
@@ -208549,7 +208756,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:41.398Z",
+    "fetchedAt": "2026-12-07T06:43:11.052Z",
     "stand": 1
   },
   "223348": {
@@ -208571,7 +208778,110 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-01T14:47:14.825Z",
+    "fetchedAt": "2026-12-07T06:42:24.845Z",
+    "stand": 1
+  },
+  "223349": {
+    "ean": "4260497797029",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 15111,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:43:04.473Z",
+    "stand": 1
+  },
+  "223378": {
+    "ean": "4260497796879",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 7141,
+        "typ": "OVA",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 6343,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:40:52.678Z",
+    "stand": 1
+  },
+  "223379": {
+    "ean": "4260497796558",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 9477,
+        "typ": "Bonus",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 8267,
+        "typ": "TV-Serie",
+        "folgen": 25
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:12.456Z",
+    "stand": 1
+  },
+  "223380": {
+    "ean": "4260497796565",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 10895,
+        "typ": "Bonus",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 9677,
+        "typ": "TV-Serie",
+        "folgen": 25
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:52.071Z",
     "stand": 1
   },
   "223381": {
@@ -208645,6 +208955,50 @@
     "fetchedAt": "2026-11-29T05:56:40.532Z",
     "stand": 1
   },
+  "223384": {
+    "ean": "4260497796596",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 15080,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:42:44.654Z",
+    "stand": 1
+  },
+  "223385": {
+    "ean": "4260497796855",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "AniMoon Publishing GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 15928,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:43:50.366Z",
+    "stand": 1
+  },
   "223386": {
     "ean": "4260497796862",
     "audio": [
@@ -208670,6 +209024,50 @@
       }
     ],
     "fetchedAt": "2026-12-01T14:45:41.877Z",
+    "stand": 1
+  },
+  "223483": {
+    "ean": "4260039673798",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Anime House GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 10047,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:41:19.074Z",
+    "stand": 1
+  },
+  "223600": {
+    "ean": "4006448368760",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "polyband Medien GmbH",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 14508,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-07T06:42:11.627Z",
     "stand": 1
   }
 }

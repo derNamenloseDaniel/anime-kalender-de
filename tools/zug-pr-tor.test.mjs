@@ -3,7 +3,7 @@
  * beiden Toren, Handweg (`pr-nachrechnen` → `zugSperre`, Exit 5/6) und Nacht-Merger (`kandidat`, `lauf` mit Nachzug je Lauf, `hinterZugFeld`).
  * Erwartete Werte stehen fest im Test; Attrappen statt gh, kein Netz, kein echter Bestand.
  */
-import { lauf } from './nacht-merger.mjs'
+import { lauf, zugNachzug } from './nacht-merger.mjs'
 import { hinterZugFeld } from './nacht-merger-welt.mjs'
 import { HINTER_ZUG, kandidat, ketteErfolgGrund, nurHinterZug } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain } from './pr-nachrechnen.mjs'
@@ -222,6 +222,20 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   const w = welt([pr(11, { hinterZug: null })])
   lauf(w)
   pruefe('lauf: zug-Stand unlesbar -> ÜBERSPRUNGEN, kein Nachzug', nachzuege(w).length === 0 && w.log.zeilen.some((z) => z.startsWith('ÜBERSPRUNGEN #11: zug-Stand am Kopf unlesbar')), w.log.zeilen)
+}
+
+// --- zugNachzug direkt ------------------------------------------------------------------------------------------------------------------
+{
+  const w = welt([])
+  zugNachzug(w, { hinterZug: [], nachzuege: 0, trocken: false })
+  pruefe('zugNachzug: niemand wartet -> kein Nachzug, keine Zeile', w.log.aufrufe.length === 0 && w.log.zeilen.length === 0, w.log)
+  const z = { hinterZug: [{ pr: pr(21), grund: `${HINTER_ZUG} (1 Commits dahinter)` }, { pr: pr(22), grund: `${HINTER_ZUG} (2 Commits dahinter)` }], nachzuege: 0, trocken: false }
+  const v = welt([])
+  zugNachzug(v, z)
+  pruefe('zugNachzug: erster nachgezogen, zweiter wartet, Riegelzähler +1', v.log.aufrufe.join() === `nachziehen 21 ${KOPF}` && z.nachzuege === 1 && v.log.zeilen.at(-1) === `ÜBERSPRUNGEN #22: ${HINTER_ZUG} (2 Commits dahinter); Nachzug je Lauf nur für den nächsten Kandidaten (#21)`, v.log)
+  const r = welt([], { nachzug: { 21: null } })
+  zugNachzug(r, { hinterZug: [z.hinterZug[0]], nachzuege: 0, trocken: false })
+  pruefe('zugNachzug: abgewiesen -> Zeile mit Tor-Grund und Abweisung', r.log.zeilen.join() === `ÜBERSPRUNGEN #21: ${HINTER_ZUG} (1 Commits dahinter); PR hinter der Basis, update-branch abgewiesen (nicht nachziehbar)`, r.log)
 }
 
 // --- Welt: hinterZugFeld --------------------------------------------------------------------------------------------------------------

@@ -351,11 +351,12 @@ function panelVerlauf(route: AppRoute, next: Partial<AppRoute>, merged: AppRoute
 }
 
 /** Ein geteilter Link öffnet direkt ein Panel: darunter liegt die Ansicht ohne Panel, damit Zurück erst das Panel schließt. */
-function panelUnterlegen(route: AppRoute): void {
-  if (!panelOffen(route) || history.state?.panel) return
-  const url = window.location.pathname + window.location.search + window.location.hash
-  history.replaceState(null, '', zielPfad(undefined, undefined, route.view) + window.location.search + buildHash({ ...route, title: undefined, disc: undefined }))
-  history.pushState({ panel: true, tief: true }, '', url)
+export function panelUnterlegen(route: AppRoute, umg: Umgebung = browser()): void {
+  const { ort, verlauf, base } = umg
+  if (!panelOffen(route) || verlauf.state?.panel) return
+  const url = ort.pathname + ort.search + ort.hash
+  verlauf.replaceState(null, '', zielPfad(undefined, base, route.view) + ort.search + buildHash({ ...route, title: undefined, disc: undefined }))
+  verlauf.pushState({ panel: true, tief: true }, '', url)
 }
 
 let tabTitelFuer: ((id: number) => string | undefined) | undefined

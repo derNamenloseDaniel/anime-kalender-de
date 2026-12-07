@@ -21,6 +21,7 @@ const { merkeGeteilteFilme } = await import('./lib/tmdb-eindeutig.ts')
 const { neinUeberholtMitLog, juengstePruefungJeKennung } = await import('./lib/cr-nein-ueberholt.ts')
 const { crPositionen, stelleVon } = await import('./lib/cr-teilseiten.ts')
 const { ladeZeitBelege, merkeZeitKorrekturen } = await import('./lib/cr-zeit-merkliste.ts')
+const { BELEGE_DATEI } = await import('./lib/woche-beleg.ts')
 const { istSendeende, beginntAm } = await import('./lib/joyn-schaetzung-pruefung.ts')
 type CrSerie = import('./lib/crunchyroll-dub.ts').CrSerie
 type CrPosition = import('./lib/cr-teilseiten.ts').CrPosition
@@ -327,7 +328,7 @@ gleich('stelleVon: leeres Fenster', stelleVon({ positionen: [], quelle: 'zahl' }
 gleich('stelleVon: leere Seite', stelleVon({ positionen: [0], quelle: 'zahl' }, []), 'hinter dem Ende der Seite')
 
 // ---- cr-zeit-merkliste.ts: ladeZeitBelege — frische Belege plus gemerkte Tage, die kein frischer Beleg mehr deckt
-const BELEGE = 'data/crunchyroll-woche-belege.json'
+const BELEGE = BELEGE_DATEI
 const MERKLISTE = 'data/cr-zeit-korrekturen.json'
 const belegEintrag = (seriesId: string, datum: string, zeit: string | null) => ({ seriesId, datum, zeit, artikel: 'https://example.test/frisch' })
 const merkEintrag = (seriesId: string, datum: string, zeit: string) => ({ seriesId, datum, zeit, artikel: 'https://example.test/gemerkt' })

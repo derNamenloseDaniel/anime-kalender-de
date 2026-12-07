@@ -283,6 +283,9 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   const r = welt([pr(46, { hinterZug: 1 }), pr(47, { mergeStateStatus: 'DIRTY', beschreibung: 'Behebt den roten Bestandsbau' })], { bestandRot: true })
   lauf(r)
   pruefe('C1: Bestandsbau rot -> Vorrang-PR zuerst nachgezogen', nachzuege(r).join() === 'nachziehen 47 union', r.log)
+  const g = welt([pr(46, { hinterZug: 1 }), pr(47, { mergeStateStatus: 'DIRTY', beschreibung: 'Behebt den roten Bestandsbau' })])
+  lauf(g)
+  pruefe('C1: Bestandsbau grün -> Vorrang-Zeile zählt nicht, der ältere zuerst', nachzuege(g).join() === `nachziehen 46 ${KOPF}`, g.log)
 }
 // Punkt 2: Kandidat unterwegs. #15 war abgenommen (ok zum alten Kopf), hat die zug-Spitze im neuen Kopf und wartet; die Liste weist ihn vorab ab (UNSTABLE)
 const altesOk = { ...urteil, body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**` }

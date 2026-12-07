@@ -1,6 +1,6 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-06. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-07. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
@@ -22,10 +22,8 @@ Stand: 2026-12-06. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-04, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere](https://www.anime2you.de/news/1066039/prosieben-maxx-zeigt-wandering-witch-elainas-reise/) |
 | 2026-12-23, 2026-12 (Monat) | disneyplus | – unklar | [Starttermin der zweiten »Disney Twisted-Wonderland«-Staffel + Visual](https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/) |
 | 2026-12-13, 2026-12 (Monat) | kino | – unklar | [»Umamusume: Pretty Derby – Beginning of a New Era« kommt ins Kino](https://www.anime2you.de/news/1064556/umamusume-pretty-derby-film-im-kino/) |
-| 2026-12-06 | ? | – unklar | [Zehn Ghibli-Filme am Sonntag im deutschen Fernsehen](https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/) |
-| 2026-12-06 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 49/2026](https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/) |
-| 2026-12-06 | ? | – unklar | [ProSieben FUN zeigt zehn Anime-Filme am Nikolaustag 2026](https://www.anime2you.de/news/1071510/prosieben-fun-nikolaustag-2026-filme/) |
 | 2026-12-10 | netflix, disc | – unklar | [Netflix kündigt zwei weitere Anime-Neuzugänge an](https://www.anime2you.de/news/1081005/netflix-banana-fish-und-mehr/) |
+| 2026-12-13 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 50/2026](https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/) |
 | 2026-12-15 | rtlplus | ✅ zugesagt | [RTL+ nimmt drei beliebte Anime-Klassiker in sein Programm auf](https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/) |
 | 2026-12-19 | netflix | ✅ zugesagt | [Netflix entfernt zwei Anime-Serien aus seinem Katalog](https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/) |
 | 2026-12-24 | ? | – unklar | [RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026](https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/) |
@@ -48,6 +46,8 @@ Stand: 2026-12-06. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »BLESS« im Simulcast + Teaser](https://www.anime2you.de/news/1062951/crunchyroll-zeigt-bless-im-simulcast/) |
 | 2027-01 (Monat) | ? | – unklar | [Start von »The True Saint Was Banished« steht fest + Teaser](https://www.anime2you.de/news/1056952/start-von-the-true-saint-was-banished/) |
 | 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Crunchyroll bringt »Witch on the Holy Night« ins Kino + Trailer](https://www.anime2you.de/news/1048494/crunchyroll-witch-on-the-holy-night-kinostart/) |
+| 2027-01 (Monat) | ? | – unklar | [»SSS-Class Revival Hunter« erhält eine Anime-Adaption + Simulcast](https://www.anime2you.de/news/1048438/sss-class-revival-hunter-erhaelt-anime/) |
+| 2027-01 (Monat) | netflix | – unklar | [Neuer Netflix-Teaser zur zweiten »Sakamoto Days«-Staffel + Visual](https://www.anime2you.de/news/1043270/sakamoto-days-staffel-2-neuer-teaser/) |
 
 … und 48 weitere.
 
@@ -57,52 +57,52 @@ Dazu 53 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 4.0 Tage her | 0 |
-| adn-catalog | 5.6 Tage her | 119 |
+| adn | 5.0 Tage her | 0 |
+| adn-catalog | 6.6 Tage her | 119 |
 | adn-news | 0.1 Tage her | 62 |
-| anilist-voices | 5.6 Tage her | 3018 |
-| anime-offline-database | 5.6 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 98 |
-| anisearch | 0.9 Tage her | 4 |
-| anisearch-cover-eigen | 31.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 11970 |
-| anisearch-eintraege | 5.6 Tage her | 400 |
-| anisearch-folgen | 5.2 Tage her | 11878 |
-| anisearch-slugs | 5.6 Tage her | 14932 |
-| anisearch-zuordnung | 1.0 Tage her | 18542 |
-| ann-voices | 5.6 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 57 |
-| cartoon-folgen | 5.6 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 18 |
-| cartoons | 1.0 Tage her | 5 |
-| cinestar | 13.0 Tage her | 0 |
-| cr-einzelwerke | 22.5 Tage her | 1 |
-| cr-filmbloecke | 22.5 Tage her | 1 |
-| crunchyroll-dub | 0.5 Tage her | 1165 |
-| crunchyroll-neu | 0.0 Tage her | 229 |
-| crunchyroll-offene | 5.6 Tage her | 7 |
-| crunchyroll-woche | 0.1 Tage her | 65 |
-| justwatch-audio | 1.0 Tage her | 42 |
-| kinoheld | 5.6 Tage her | 0 |
-| kitsu-folgen | 7.2 Tage her | 0 |
-| link-check | 5.6 Tage her | 26 |
-| messbelege | 0.1 Tage her | 0 |
-| motn | 7.2 Tage her | 2192 |
-| motn-changes | 0.0 Tage her | 43 |
-| rohfolgen | 1.4 Tage her | 0 |
-| rtlplus-folgen | 5.6 Tage her | 3 |
-| tmdb-banner | 5.6 Tage her | 0 |
-| tmdb-folgen | 5.6 Tage her | 1040 |
-| tmdb-kino | 5.6 Tage her | 2 |
-| tmdb-poster | 5.6 Tage her | 350 |
-| tmdb-titles | 5.6 Tage her | 358 |
+| anilist-voices | 6.6 Tage her | 3018 |
+| anime-offline-database | 6.6 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 93 |
+| anisearch | 0.0 Tage her | 34 |
+| anisearch-cover-eigen | 32.6 Tage her | 138 |
+| anisearch-dubs | 0.0 Tage her | 11971 |
+| anisearch-eintraege | 6.6 Tage her | 400 |
+| anisearch-folgen | 6.2 Tage her | 11878 |
+| anisearch-slugs | 6.6 Tage her | 14932 |
+| anisearch-zuordnung | 0.0 Tage her | 18548 |
+| ann-voices | 6.6 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 56 |
+| cartoon-folgen | 6.7 Tage her | 368 |
+| cartoon-reihen | 0.0 Tage her | 1 |
+| cartoons | 0.0 Tage her | 4 |
+| cinestar | 14.0 Tage her | 0 |
+| cr-einzelwerke | 23.5 Tage her | 1 |
+| cr-filmbloecke | 23.5 Tage her | 1 |
+| crunchyroll-dub | 0.6 Tage her | 1165 |
+| crunchyroll-neu | 0.0 Tage her | 233 |
+| crunchyroll-offene | 6.6 Tage her | 7 |
+| crunchyroll-woche | 0.2 Tage her | 65 |
+| justwatch-audio | 1.0 Tage her | 50 |
+| kinoheld | 0.0 Tage her | 0 |
+| kitsu-folgen | 8.2 Tage her | 0 |
+| link-check | 6.6 Tage her | 26 |
+| messbelege | 0.2 Tage her | 0 |
+| motn | 8.2 Tage her | 2192 |
+| motn-changes | 0.0 Tage her | 19 |
+| rohfolgen | 2.4 Tage her | 0 |
+| rtlplus-folgen | 6.6 Tage her | 3 |
+| tmdb-banner | 6.6 Tage her | 0 |
+| tmdb-folgen | 6.7 Tage her | 1040 |
+| tmdb-kino | 6.7 Tage her | 2 |
+| tmdb-poster | 6.6 Tage her | 350 |
+| tmdb-titles | 6.7 Tage her | 358 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 11 |
-| tv-de | 30.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 234 |
+| trailer | 0.0 Tage her | 2 |
+| tv-de | 31.2 Tage her | 0 |
+| tv-programm | 0.2 Tage her | 252 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 5.6 Tage her | 5382 |
-| wikidata-titel | 5.6 Tage her | 27 |
+| wikidata-imdb | 0.0 Tage her | 5384 |
+| wikidata-titel | 0.0 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 5.6 Tage her | 0 |
+| youtube-check | 0.0 Tage her | 1 |

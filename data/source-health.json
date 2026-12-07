@@ -84,7 +84,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-04T18:24:20.445Z",
-    "lastRun": "2026-12-07T20:13:18.125Z",
+    "lastRun": "2026-12-07T20:42:17.842Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -113,8 +113,8 @@
     "lastCount": 10
   },
   "vorfaelle": {
-    "lastOk": "2026-12-07T20:13:13.809Z",
-    "lastRun": "2026-12-07T20:13:13.809Z",
+    "lastOk": "2026-12-07T20:42:13.160Z",
+    "lastRun": "2026-12-07T20:42:13.160Z",
     "lastCount": 0,
     "leerSeit": "2026-12-04T18:24:14.999Z"
   },

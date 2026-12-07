@@ -187,19 +187,28 @@ function pruefeHerkunft(ctx, zugKopf, schritt) {
   Object.assign(schritt, { art: r.art === 'fremd' ? 'halt' : 'herkunft-offen', grund: r.grund })
   if (r.art !== 'fremd') return { zeile: 'Keine Fahrt: die nächste Fahrt prüft die Herkunft neu', halt: false }
   if (ctx.schieben !== true || ctx.trocken) return { zeile: 'Halt nicht gesetzt (nur scharf: Schalter an oder --schieben)', halt: false }
-  return { zeile: setzeHalt(ctx.git, `origin/${FAHRT_ZWEIG}`, r.grund), halt: true }
+  return { zeile: setzeHalt(ctx.git, zugKopf, r.grund), halt: true }
 }
 
-/** Kette der Fahrt grün: Herkunft prüfen, Fast-Forward prüfen und, nur mit `--schieben`, main wirklich auf den Zug-Kopf setzen. */
+/**
+ * Abfahrt eines geprüften Kopfs: Herkunft prüfen, Fast-Forward prüfen und, nur mit `schieben`, main wirklich auf `zugKopf` setzen
+ * (ist main weitergelaufen: Bot-Stand nachholen). Ändert `schritt`; Rückgabe: Ergebnis von pruefeHerkunft oder null (bei 'neu-fahren').
+ */
+function abfahrt(ctx, zugKopf, schritt) {
+  const herkunft = schritt.art === 'neu-fahren' ? null : pruefeHerkunft(ctx, zugKopf, schritt)
+  if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)
+  if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(ctx.git, zugKopf, schritt)
+  return herkunft
+}
+
+/** Kette der Fahrt grün: Abfahrt des Fahrt-Kopfs (abfahrt), Log mit Ratschen-Stand. */
 function fahrtGruen(ctx, lauf) {
   const { git } = ctx
   git(['fetch', '--quiet', 'origin', 'main', FAHRT_ZWEIG])
   const zugKopf = git(['rev-parse', `origin/${FAHRT_ZWEIG}`]).trim()
   const ff = ffEntscheidung({ mainImZug: istVorfahr(git, 'origin/main', `origin/${FAHRT_ZWEIG}`), kettenKopf: lauf.headSha, zugKopf })
   const schritt = fahrtSchritt({ kette: 'gruen', ff })
-  const herkunft = schritt.art === 'neu-fahren' ? null : pruefeHerkunft(ctx, zugKopf, schritt)
-  if (schritt.art === 'ff-pruefen') schiebeMain(ctx, zugKopf, schritt)
-  if (schritt.art === 'main-holen' && ctx.schieben === true && !ctx.trocken) holeBotStandIn(git, zugKopf, schritt)
+  const herkunft = abfahrt(ctx, zugKopf, schritt)
   const log = fahrtLog({ kopf: zugKopf, kette: 'grün', schritt, grenzeBasis: grenzenDerFahrt(git) })
   if (herkunft) log.push(herkunft.zeile)
   return { log, schritt, halt: herkunft?.halt === true }
@@ -267,6 +276,28 @@ function loescheProbeZweig({ git, melde }) {
   if (versuche(() => git(['push', 'origin', '--delete', PROBE_ZWEIG])) === null) melde(`⚠ WARNUNG Probe-Zweig ${PROBE_ZWEIG} nicht gelöscht (Push --delete scheiterte)`)
 }
 
+/**
+ * Nach der Abfahrt: Log schreiben (Schrittzusammenfassung, Kommentar an `pr`), nach dem echten Push Bau/Deploy und Nachzug.
+ * Rückgabe: Exit-Code (1 bei Halt aus der Herkunft oder gescheitertem Nachzug).
+ */
+function nachAbfahrt(ctx, { log, schritt, halt, pr }) {
+  const { melde } = ctx
+  let kommentarFehler = null
+  try {
+    schreibeLog(log, { ...ctx, pr })
+  } catch (e) {
+    kommentarFehler = e
+  }
+  // Nach dem echten Push startet Bau/Deploy auch, wenn der Kommentar scheitert.
+  const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0
+  const nach = schritt.art === 'geschoben' ? nachzug(ctx.git) : null
+  if (nach) melde(nach.zeile)
+  // Nachzug gescheitert: die nächste Fahrt hätte denselben Konflikt, darum steht der Zug, bis jemand ihn löst.
+  if (nach?.alarm) melde(setzeHalt(ctx.git, 'origin/main', `Nachzug gescheitert: ${nach.zeile}`))
+  if (kommentarFehler) throw kommentarFehler
+  return nach?.alarm || halt ? 1 : exit
+}
+
 /** Kette auf einem Fahrt- oder Probe-Zweig ist fertig. `lauf`: Nummer des Kettenlaufs (workflow_run.id). */
 export function urteil(ctx, zweig, laufNr) {
   const { gh, melde, trocken } = ctx
@@ -283,23 +314,7 @@ export function urteil(ctx, zweig, laufNr) {
     if (!trocken) loescheProbeZweig(ctx)
     return halt ? 1 : 0
   }
-  if (kette === 'gruen') {
-    const { log, schritt, halt } = fahrtGruen(ctx, lauf)
-    let kommentarFehler = null
-    try {
-      schreibeLog(log, { ...ctx, pr })
-    } catch (e) {
-      kommentarFehler = e
-    }
-    // Nach dem echten Push startet Bau/Deploy auch, wenn der Kommentar scheitert.
-    const exit = schritt.art === 'geschoben' ? bauDeploy(ctx) : 0
-    const nach = schritt.art === 'geschoben' ? nachzug(ctx.git) : null
-    if (nach) melde(nach.zeile)
-    // Nachzug gescheitert: die nächste Fahrt hätte denselben Konflikt, darum steht der Zug, bis jemand ihn löst.
-    if (nach?.alarm) melde(setzeHalt(ctx.git, 'origin/main', `Nachzug gescheitert: ${nach.zeile}`))
-    if (kommentarFehler) throw kommentarFehler
-    return nach?.alarm || halt ? 1 : exit
-  }
+  if (kette === 'gruen') return nachAbfahrt(ctx, { ...fahrtGruen(ctx, lauf), pr })
   schreibeLog(fahrtLog({ kopf: lauf.headSha, kette: 'rot', schritt: fahrtSchritt({ kette: 'rot' }) }), { ...ctx, pr })
   return starteProbe(ctx)
 }

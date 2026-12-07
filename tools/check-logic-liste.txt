@@ -517,6 +517,7 @@ pipeline/check-lib-reine-helfer-7.ts
 pipeline/check-lib-cr-abbruch-helfer.ts
 pipeline/check-lib-cr-und-trailer.ts
 pipeline/check-lib-direkt-k.ts
+pipeline/check-lib-direkt-d.ts
 pipeline/check-lib-direkt-h.ts
 pipeline/check-lib-direkt-e.ts
 pipeline/check-lib-direkt-j.ts

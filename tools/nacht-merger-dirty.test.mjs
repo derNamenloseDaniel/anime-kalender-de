@@ -141,17 +141,33 @@ const aufrufe = (w, muster) => w.log.aufrufe.filter((a) => muster.test(a))
   pruefe('Entwurf/Daten-PR: alte Abweisung, kein leicht()', zeilen(w, /^ÜBERSPRUNGEN #8: Entwurf$/).length === 1 && zeilen(w, /^ÜBERSPRUNGEN #9: Daten-PR/).length === 1 && aufrufe(w, /^leicht/).length === 0)
 }
 
-// --- Riegel: höchstens NACHZUEGE_JE_LAUF je Lauf ------------------------------------------------------------------------------
+// --- Riegel: höchstens NACHZUEGE_JE_LAUF je Lauf auf main (Ausnahme-PRs); auf zug nur einer (Auftrag C, 07.12.2026) -------------
 {
-  const prs = [11, 12, 13, 14, 15].map((n) => pr(n))
-  const w = welt(prs)
+  const aufMain = (n) => pr(n, { basis: 'main', labels: ['ausnahme'], reviewDecision: 'APPROVED' })
+  const w = welt([11, 12, 13, 14, 15].map(aufMain))
   lauf(w)
-  pruefe(`Riegel: genau ${NACHZUEGE_JE_LAUF} Nachzüge`, aufrufe(w, /^nachziehen/).length === NACHZUEGE_JE_LAUF, JSON.stringify(w.log.aufrufe))
-  pruefe('Riegel: Rest mit NACHZUG RIEGEL', zeilen(w, /^NACHZUG RIEGEL #1[45] Kopf a1b2c3d4e: Mergestatus DIRTY, höchstens 3 Nachzüge je Lauf/).length === 2, JSON.stringify(w.log.zeilen))
+  pruefe(`Riegel main: genau ${NACHZUEGE_JE_LAUF} Nachzüge`, aufrufe(w, /^nachziehen/).length === NACHZUEGE_JE_LAUF, JSON.stringify(w.log.aufrufe))
+  pruefe('Riegel main: Rest mit NACHZUG RIEGEL', zeilen(w, /^NACHZUG RIEGEL #1[45] Kopf a1b2c3d4e: Mergestatus DIRTY, höchstens 3 Nachzüge je Lauf/).length === 2, JSON.stringify(w.log.zeilen))
   // Ein echter Konflikt verbraucht keinen Platz im Riegel
-  const w2 = welt([pr(21), pr(22), pr(23), pr(24)], { nachzug: { 21: { art: 'konflikt', dateien: ['a'] } } })
+  const w2 = welt([21, 22, 23, 24].map(aufMain), { nachzug: { 21: { art: 'konflikt', dateien: ['a'] } } })
   lauf(w2)
-  pruefe('Riegel: Konflikt zählt nicht mit', aufrufe(w2, /^nachziehen/).length === 4)
+  pruefe('Riegel main: Konflikt zählt nicht mit', aufrufe(w2, /^nachziehen/).length === 4)
+}
+{
+  // Anlass: Lauf 07.12.2026 17:10:38Z zog zug zugleich in 6215, 6216 und 6217 nach; drei volle Ketten, zwei davon umsonst
+  const w = welt([pr(6215), pr(6216), pr(6217)])
+  lauf(w)
+  pruefe('Riegel zug: genau ein Union-Nachzug je Lauf (der älteste)', aufrufe(w, /^nachziehen/).join() === 'nachziehen 6215', JSON.stringify(w.log.aufrufe))
+  pruefe('Riegel zug: die übrigen mit NACHZUG RIEGEL und dem Nachgezogenen',
+    zeilen(w, /^NACHZUG RIEGEL #621[67] Kopf a1b2c3d4e: Mergestatus DIRTY, auf zug höchstens ein Nachzug je Lauf \(#6215\), kommt im nächsten Lauf dran$/).length === 2, JSON.stringify(w.log.zeilen))
+  // Ein echter Konflikt oder ein nicht abgenommener PR belegt den Platz nicht: der nächste kommt dran
+  const w2 = welt([pr(21, { kommentare: [] }), pr(22), pr(23), pr(24)], { nachzug: { 22: { art: 'konflikt', dateien: ['a'] } } })
+  lauf(w2)
+  pruefe('Riegel zug: Konflikt und fehlende Abnahme belegen den Platz nicht', aufrufe(w2, /^nachziehen/).join() === 'nachziehen 22,nachziehen 23' && zeilen(w2, /^NACHZUG RIEGEL #24 .*\(#23\)/).length === 1, JSON.stringify(w2.log))
+  // Ein Nachzug mit unklarem Ausgang (Push-Fehler) belegt ihn (vielleicht ist er durch)
+  const w3 = welt([pr(31), pr(32)], { nachzug: { 31: new Error('git push Exit 128: timeout') } })
+  lauf(w3)
+  pruefe('Riegel zug: Push-Fehler belegt den Platz', aufrufe(w3, /^nachziehen/).join() === 'nachziehen 31' && zeilen(w3, /^NACHZUG RIEGEL #32 .*\(#31\)/).length === 1, JSON.stringify(w3.log))
 }
 
 // --- Freigabe über Vorgänger-Köpfe (Punkt 3) -----------------------------------------------------------------------------------

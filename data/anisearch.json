@@ -238148,7 +238148,7 @@
         "Mock & Sweet"
       ]
     },
-    "fetchedAt": "2026-12-07T06:17:16.014Z"
+    "fetchedAt": "2026-11-07T04:01:20.479Z"
   },
   "6772": {
     "anisearchId": 5475,
@@ -254623,7 +254623,7 @@
         "ICHI Corporation"
       ]
     },
-    "fetchedAt": "2026-12-07T06:17:23.077Z"
+    "fetchedAt": "2026-11-07T04:01:27.503Z"
   },
   "7960": {
     "anisearchId": 3816,
@@ -282584,7 +282584,7 @@
         "Dinosaur Exploration Team Born Free"
       ]
     },
-    "fetchedAt": "2026-12-07T06:17:30.144Z"
+    "fetchedAt": "2026-11-07T04:01:34.534Z"
   },
   "9979": {
     "anisearchId": 6603,
@@ -288270,7 +288270,7 @@
         "Manga Nihon Mukashi Banashi"
       ]
     },
-    "fetchedAt": "2026-12-07T06:17:37.217Z"
+    "fetchedAt": "2026-11-07T04:01:41.557Z"
   },
   "10285": {
     "anisearchId": 547,
@@ -302671,7 +302671,7 @@
         "Zoom the White Dolphin"
       ]
     },
-    "fetchedAt": "2026-12-07T06:17:44.249Z"
+    "fetchedAt": "2026-11-07T04:01:48.580Z"
   },
   "11433": {
     "anisearchId": 7266,
@@ -881672,53 +881672,6 @@
     },
     "fetchedAt": "2026-11-30T07:46:20.320Z"
   },
-  "220422": {
-    "anisearchId": 22133,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Mobgao Reijou: Otomegee Sekai no Akuyaku Reijou ni Tensei Shita no ni Doushite Kou Natta",
-          "titleNative": "Mobgao Reijō: Otomegee Sekai no Akuyaku Reijō ni Tensei Shita no ni Dōshite Kō Natta",
-          "status": "Zukünftig",
-          "released": "07.01.2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "season": "Winter 2026/27",
-      "studios": [
-        "Imagica Infos Co., Ltd."
-      ],
-      "staff": [
-        {
-          "name": "Shirokuro",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/AnimationID_PJ"
-        },
-        {
-          "name": "Mobugao Reijo Aniplex",
-          "url": "https://mobugao-reijo.aniplex.co.jp/"
-        }
-      ],
-      "synonyms": [
-        "Noble’s DaughterwWith an Unremarkable Face: Even Tough I Reincarnated into the World of an Otome Game",
-        "Why Did It Turn Out Like This"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:17:51.324Z"
-  },
   "220426": {
     "anisearchId": 22116,
     "streams": [],
@@ -881758,421 +881711,5 @@
       ]
     },
     "fetchedAt": "2026-11-30T07:46:27.150Z"
-  },
-  "220469": {
-    "anisearchId": 22131,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Koe ga Dasenai Shoujo wa ”Kanojo ga Yasashisugiru” to Omotteiru",
-          "titleNative": "Koe ga Dasenai Shōjo wa ”Kanojo ga Yasashisugiru” to Omotteiru",
-          "status": "Zukünftig",
-          "released": "2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "staff": [
-        {
-          "name": "Ichi YAMURA",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/koe_kano"
-        },
-        {
-          "name": "Koekano",
-          "url": "https://koekano.com/"
-        }
-      ],
-      "synonyms": [
-        "Koekano",
-        "A Girl Who Can’t Speak Thinks ”She Is Too Kind.”",
-        "The Mute Girl and Her New Friend"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:17:58.382Z"
-  },
-  "220470": {
-    "anisearchId": 22132,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Eikyuu Shimei Onegaishimasu!",
-          "titleNative": "Eikyū Shimei Onegaishimasu!",
-          "status": "Zukünftig",
-          "released": "2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "staff": [
-        {
-          "name": "Sato KANAE",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/eikyushimei_anm"
-        },
-        {
-          "name": "Eikyushimei Anm",
-          "url": "https://eikyushimei-anm.com/"
-        }
-      ],
-      "synonyms": [
-        "Make It an Eternity",
-        "You Are Permanently Appointed",
-        "Please!"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:05.442Z"
-  },
-  "220558": {
-    "anisearchId": 22138,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Koudo ni Hattatsu Shita Igaku wa Mahou to Kubetsu ga Tsukanai",
-          "titleNative": "Kōdo ni Hattatsu Shita Igaku wa Mahō to Kubetsu ga Tsukanai",
-          "status": "Zukünftig",
-          "released": "07.2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "season": "Sommer 2027",
-      "studios": [
-        "domerica Inc."
-      ],
-      "staff": [
-        {
-          "name": "Houkou TSUDA"
-        },
-        {
-          "name": "Nobuhide TAKISHITA",
-          "role": "Original Work"
-        },
-        {
-          "name": "Kazuya ICHIKAWA",
-          "role": "Direction"
-        },
-        {
-          "name": "Mari TAKADA",
-          "role": "Character Design"
-        },
-        {
-          "name": "Masahiro TOKUDA",
-          "role": "Music"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/koimaho_anime"
-        },
-        {
-          "name": "Koimaho Anime",
-          "url": "https://www.koimaho-anime.com/"
-        }
-      ],
-      "synonyms": [
-        "Koimaho",
-        "こいまほ",
-        "The Isekai Doctor",
-        "The Isekai Doctor: Any Sufficiently Advanced Medical Science Is Indistinguishable from Magic"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:12.489Z"
-  },
-  "220559": {
-    "anisearchId": 22140,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Esper Mami (2027)",
-          "titleNative": "エスパー魔美 (2027)",
-          "status": "Zukünftig",
-          "released": "10.2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "season": "Herbst 2027",
-      "staff": [
-        {
-          "name": "Fujiko F. Fujio",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga"
-    },
-    "fetchedAt": "2026-12-07T06:18:19.547Z"
-  },
-  "220597": {
-    "anisearchId": 22136,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Jump+ Shorts",
-          "titleNative": "ジャンプ＋SHORTS",
-          "status": "Zukünftig",
-          "released": "2027 - ?"
-        }
-      ],
-      "format": "Film",
-      "episodes": 1,
-      "studios": [
-        "CONTRAIL Co., Ltd.",
-        "Production I.G., Inc.",
-        "WIT STUDIO, Inc."
-      ],
-      "staff": [
-        {
-          "name": "Taizan 5"
-        },
-        {
-          "name": "Yuusuke OOTORI",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/jumpplus_shorts"
-        },
-        {
-          "name": "Jumpplus Shorts",
-          "url": "https://jumpplus-shorts.com/"
-        }
-      ],
-      "synonyms": [
-        "Jump Plus Shorts"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:26.599Z"
-  },
-  "220599": {
-    "anisearchId": 22127,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Meitantei Conan: Futari no Sherlock",
-          "titleNative": "名探偵コナン ふたりの名探偵",
-          "status": "Zukünftig",
-          "released": "16.04.2027"
-        }
-      ],
-      "format": "Film",
-      "episodes": 1,
-      "season": "Frühling 2027",
-      "studios": [
-        "TMS Entertainment Co., Ltd."
-      ],
-      "staff": [
-        {
-          "name": "Goushou AOYAMA",
-          "role": "Original Work"
-        },
-        {
-          "name": "Yuzuru TACHIKAWA",
-          "role": "Direction"
-        },
-        {
-          "name": "Yuugo KANNO",
-          "role": "Music"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/conan_movie"
-        },
-        {
-          "name": "Instagram",
-          "url": "https://www.instagram.com/conan.official/"
-        },
-        {
-          "name": "Facebook",
-          "url": "https://www.facebook.com/detective.conan.movie"
-        },
-        {
-          "name": "Tiktok",
-          "url": "https://www.tiktok.com/@conan_pr_official"
-        },
-        {
-          "name": "Conan Movie",
-          "url": "https://www.conan-movie.jp/2027/"
-        }
-      ],
-      "synonyms": [
-        "Meitantei Conan: Futari no Meitantei",
-        "Detective Conan Movie 30",
-        "Detective Conan: The Two Great Detectives",
-        "Detective Conan: The Two Sherlocks",
-        "Detetctive Conan (2027)",
-        "Detektiv Conan Film 30"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:33.660Z"
-  },
-  "220612": {
-    "anisearchId": 22135,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Toushin Tenseiki",
-          "titleNative": "闘神転生記",
-          "status": "Zukünftig",
-          "released": "2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "studios": [
-        "Sublimation Inc."
-      ],
-      "staff": [
-        {
-          "name": "Blue-Deep",
-          "role": "Original Work"
-        },
-        {
-          "name": "Gou KUROSAKI",
-          "role": "Direction"
-        },
-        {
-          "name": "Yuki KAJIURA",
-          "role": "Music"
-        }
-      ],
-      "adaptedFrom": "Webtoon",
-      "websites": [
-        {
-          "name": "X",
-          "url": "https://x.com/doombreaker_PR"
-        },
-        {
-          "name": "Bnfw",
-          "url": "https://www.bnfw.co.jp/eye/special/doombreaker/"
-        }
-      ],
-      "synonyms": [
-        "Tusinjeon Saenggi",
-        "투신전생기",
-        "Doom Breaker"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:40.709Z"
-  },
-  "220625": {
-    "anisearchId": 22139,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Sotsugyou Album no Kanojo-tachi",
-          "titleNative": "Sotsugyō Album no Kanojo-tachi",
-          "status": "Zukünftig",
-          "released": "?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "staff": [
-        {
-          "name": "Ghost MIKAWA",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "synonyms": [
-        "The Heroines in My Graduation Albums"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:47.772Z"
-  },
-  "220722": {
-    "anisearchId": 22141,
-    "streams": [],
-    "info": {
-      "languages": [
-        {
-          "language": "Japanisch",
-          "title": "Kuru Hi mo Neko Meewaku",
-          "titleNative": "Kuru Hi mo Neko Mēwaku",
-          "status": "Zukünftig",
-          "released": "04.2027 - ?"
-        }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
-      "format": "TV-Serie",
-      "episodes": 12,
-      "episodesEstimated": true,
-      "season": "Frühling 2027",
-      "staff": [
-        {
-          "name": "Izumi TAKEMOTO",
-          "role": "Original Work"
-        }
-      ],
-      "adaptedFrom": "Manga",
-      "synonyms": [
-        "Annoying Cats Day After Day",
-        "Yuriko in Cat’s Planet"
-      ]
-    },
-    "fetchedAt": "2026-12-07T06:18:54.810Z"
   }
 }

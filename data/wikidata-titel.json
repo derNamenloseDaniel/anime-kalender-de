@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-07T05:01:49.961Z",
+  "geholtAm": "2026-11-30T13:21:53.957Z",
   "titel": {
     "495": {
       "malId": 495,
@@ -9,6 +9,129 @@
       "malId": 2108,
       "label": "MegaMan NT Warrior/Staffel 2",
       "verworfen": "Wikipedia-Unterseite, kein Werktitel"
+    },
+    "2759": {
+      "malId": 2759,
+      "label": "Evangelion: 1.11 – You Are (Not) Alone.",
+      "artikel": "Evangelion: 1.11 – You Are (Not) Alone."
+    },
+    "2783": {
+      "malId": 2783,
+      "label": "Däumelinchens Reise"
+    },
+    "2789": {
+      "malId": 2789,
+      "label": "B-Daman",
+      "verworfen": "Reihenkopf oder Name ohne seine Reihe"
+    },
+    "2814": {
+      "malId": 2814,
+      "label": "Cubitus, der Wuschelhund"
+    },
+    "2823": {
+      "malId": 2823,
+      "label": "Barbapapa",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "20513": {
+      "malId": 23281,
+      "label": "Psycho-Pass 2/Episodenliste",
+      "verworfen": "Wikipedia-Unterseite, kein Werktitel"
+    },
+    "20605": {
+      "malId": 22319,
+      "label": "Tokyo Ghoul",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "20923": {
+      "malId": 28171,
+      "label": "Food Wars! Shokugeki no Soma/Staffel 1",
+      "verworfen": "Wikipedia-Unterseite, kein Werktitel"
+    },
+    "21158": {
+      "malId": 30415,
+      "label": "High Speed!: Free! Starting Days",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "21221": {
+      "malId": 30911,
+      "label": "Tales of Zestiria the X",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "21275": {
+      "malId": 31318,
+      "label": "Comet Lucifer",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "21335": {
+      "malId": 31490,
+      "label": "One Piece Gold",
+      "artikel": "One Piece Gold"
+    },
+    "21355": {
+      "malId": 31240,
+      "label": "Re:ZERO – Starting Life in Another World/Staffel 1",
+      "verworfen": "Wikipedia-Unterseite, kein Werktitel"
+    },
+    "21516": {
+      "malId": 32245,
+      "label": "Kuromukuro",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "98497": {
+      "malId": 35198,
+      "label": "Free! Take Your Marks",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "100977": {
+      "malId": 37141,
+      "label": "Hataraku Saibou",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "102427": {
+      "malId": 36040,
+      "label": "Saint Seiya: Die Krieger des Zodiac",
+      "artikel": "Saint Seiya: Die Krieger des Zodiac"
+    },
+    "105143": {
+      "malId": 38234,
+      "label": "One Piece Stampede",
+      "artikel": "One Piece: Stampede",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "108478": {
+      "malId": 39539,
+      "label": "No Guns Life",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "113717": {
+      "malId": 40834,
+      "label": "Ranking of Kings",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "115113": {
+      "malId": 41226,
+      "label": "Uzaki-chan wa Asobitai!",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "116566": {
+      "malId": 41433,
+      "label": "Akudama Drive",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "120608": {
+      "malId": 42340,
+      "label": "The Dungeon of Black Company",
+      "verworfen": "gleich dem vorhandenen Namen"
+    },
+    "120697": {
+      "malId": 42361,
+      "label": "Heist: Who Stole the American Dream?"
+    },
+    "128034": {
+      "malId": 45560,
+      "label": "Orient",
+      "verworfen": "gleich dem vorhandenen Namen"
     }
   }
 }

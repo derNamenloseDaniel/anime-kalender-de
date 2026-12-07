@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-07T05:06:05.640Z",
+  "geholtAm": "2026-11-30T13:26:17.006Z",
   "titel": {
     "16870": {
       "programm": "the-last-naruto-the-movie-p_226250",
@@ -27,25 +27,18 @@
       "programm": "beyblade-x-p_9519",
       "videos": [
         {
-          "video": "cross-taktiken-c_2223392",
-          "titel": "Cross Taktiken",
-          "ab": "2026-11-27",
-          "staffel": 3,
-          "folge": 27
-        },
-        {
-          "video": "beschutzerin-des-x-c_2234506",
-          "titel": "Beschützerin des X",
-          "ab": "2026-12-04",
-          "staffel": 3,
-          "folge": 28
-        },
-        {
           "video": "der-verrater-verrat-c_2211267",
           "titel": "Der Verräter verrät",
           "ab": "2026-11-20",
           "staffel": 3,
           "folge": 26
+        },
+        {
+          "video": "cross-taktiken-c_2223392",
+          "titel": "Cross Taktiken",
+          "ab": "2026-11-27",
+          "staffel": 3,
+          "folge": 27
         },
         {
           "video": "kraft-ohne-motiv-c_2205074",
@@ -1784,13 +1777,6 @@
           "staffel": 3,
           "dt": "Cross Taktiken",
           "ab": "2026-11-27"
-        },
-        {
-          "nr": 128,
-          "st": 28,
-          "staffel": 3,
-          "dt": "Beschützerin des X",
-          "ab": "2026-12-04"
         }
       ]
     }

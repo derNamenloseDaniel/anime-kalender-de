@@ -512,6 +512,7 @@ pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
 pipeline/check-lib-belege-hinweis.ts
+pipeline/check-lib-reine-helfer-7.ts
 pipeline/check-lib-cr-abbruch-helfer.ts
 pipeline/check-lib-cr-und-trailer.ts
 pipeline/check-lib-direkt-j.ts

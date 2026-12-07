@@ -174,7 +174,23 @@ function aufgabeKurzantwort(kennung, zeilen) {
   const eigene = (inhalt.join('\n').match(/„[^“]*“/g) || []).filter((a) => new RegExp(`^„${kennung}\\b`, 'i').test(a))
   if (!eigene.length) return [`Jetzt-Datei ${kennung}: „Deine Aufgabe“ ohne Kurzantwort — wörtlich „${kennung} ja“ und „${kennung} ja - permanent lösen“ nennen`]
   if (!eigene.some((a) => /permanent/i.test(a))) return [`Jetzt-Datei ${kennung}: „Deine Aufgabe“ ohne Kurzantwort für die Dauerlösung — z. B. „${kennung} ja - permanent lösen“`]
+  if (!kurzantwortZeilen(kennung, inhalt)) return [`Jetzt-Datei ${kennung}: Kurzantworten unter „Deine Aufgabe“ je in eigener Zeile — „Kurzantwort „${kennung} ja“:“ und „Kurzantwort mit Dauerlösung „${kennung} ja - permanent lösen“:“, Text darunter`]
   return []
+}
+
+/**
+ * Jede Kurzantwort steht in einer Zeile für sich, die mit „Kurzantwort“ beginnt und mit „:“ endet; der Text folgt darunter
+ * (Daniel, 07.12.2026: „sodass sie in einer zeile für sich stehen“). Fett (`**…**`) ist erlaubt. Verlangt eine solche Zeile
+ * ohne und eine mit „permanent“.
+ */
+function kurzantwortZeilen(kennung, inhalt) {
+  const eigen = new RegExp(`^„${kennung}\\b`, 'i')
+  const antworten = inhalt
+    .map((z) => z.replace(/\*\*/g, '').trim())
+    .filter((z) => /^Kurzantwort\b[^„]*„[^“]*“:$/i.test(z))
+    .map((z) => z.match(/„[^“]*“/)[0])
+    .filter((a) => eigen.test(a))
+  return antworten.some((a) => !/permanent/i.test(a)) && antworten.some((a) => /permanent/i.test(a))
 }
 
 /** Zeilen unter der `##`-Überschrift `name` bis zur nächsten `##`-Überschrift, oder null, wenn der Abschnitt fehlt. */

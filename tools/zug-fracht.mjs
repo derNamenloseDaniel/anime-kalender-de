@@ -1,7 +1,10 @@
 // Wache „Fracht ohne Fahrt“ (Prüfer A7, PR 5628): liegt ein Commit auf `zug` länger als FRACHT_GRENZE_MS, ohne dass eine Fahrt ihn auf main gebracht hat,
 // steht der Zug still (Takt aus, Fahrt bleibt trocken, Kette hängt, Halt gesetzt). Gemessen wird „Fahrt gemergt“: Fracht zählt, bis sie auf main ist.
 
-/** Züge starten zu jeder geraden UTC-Stunde, die Kette braucht rund 30 min: Fracht kurz nach einer Abfahrt ist spätestens 2 h 30 min später auf main. */
+/**
+ * Züge starten zu jeder geraden UTC-Stunde, die Kette braucht rund 30 min: Fracht kurz nach einer Abfahrt ist spätestens 2 h 30 min später auf main.
+ * Der schnelle Weg ohne Kette (ab 07.12.2026, tools/zug-fahrt.mjs) ist nach wenigen Minuten da; die Grenze bleibt beim Kettenweg, er ist der langsamere.
+ */
 export const FRACHT_GRENZE_MS = (2 * 60 + 30) * 60_000
 export const FRACHT_LESEFEHLER = 'ALARM? Sammelzug-Fracht nicht lesbar: '
 

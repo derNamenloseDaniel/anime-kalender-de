@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-07T13:03:33.175Z",
+  "scrapedAt": "2026-12-07T17:01:57.561Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 19,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "schon in einem Rubrik-Feed gelesen": 6,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "schon in einem Rubrik-Feed gelesen": 9,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
   },
@@ -71,6 +71,27 @@
         {
           "iso": "2027-01-04",
           "context": "(jap.: »Sudachi no Maoujou«) wurde heute verkündet, dass die Serie am 4. Januar 2027 im japanischen Fernsehen startet. Einen neuen Trailer f"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Prime Video entfernt zwei Anime-Filme aus seinem Programm",
+      "articleUrl": "https://www.anime2you.de/news/1081959/prime-video-entfernt-a-few-moments-of-cheers-und-mehr/",
+      "publishedAt": "2026-12-07",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-31",
+          "context": "68-minütige Musikfilm »A Few Moments of Cheers«, der nur noch bis zum 31. Dezember 2026 ohne Mehrkosten mit deutscher und japanischer Sprach"
+        },
+        {
+          "iso": "2027-01-23",
+          "context": "mit deutscher und japanischer Sprachausgabe angesehen werden kann. Am 23. Januar […] Der Beitrag Prime Video entfernt zwei Anime-Filme aus"
         }
       ],
       "dub": "unklar",

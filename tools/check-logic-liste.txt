@@ -513,10 +513,12 @@ pipeline/check-leerzeichen-workflow.ts
 pipeline/check-leinwand-escape.ts
 pipeline/check-lesestelle.ts
 pipeline/check-lib-belege-hinweis.ts
+pipeline/check-lib-cookie-banner.ts
 pipeline/check-lib-reine-helfer-7.ts
 pipeline/check-lib-cr-abbruch-helfer.ts
 pipeline/check-lib-cr-und-trailer.ts
 pipeline/check-lib-direkt-m.ts
+pipeline/check-lib-direkt-a.ts
 pipeline/check-lib-direkt-d.ts
 pipeline/check-lib-direkt-h.ts
 pipeline/check-lib-direkt-e.ts
@@ -526,6 +528,7 @@ pipeline/check-lib-direkt-motn-kanal.ts
 pipeline/check-lib-direkt-o.ts
 pipeline/check-lib-direkt-n.ts
 pipeline/check-lib-reine-helfer.ts
+pipeline/check-lib-ungetestet-4.ts
 pipeline/check-lib-ungetestet-5.ts
 pipeline/check-lighthouse-laeufe.ts
 pipeline/check-link-leere-adresse.ts

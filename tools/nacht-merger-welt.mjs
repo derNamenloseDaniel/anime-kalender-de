@@ -66,11 +66,36 @@ export function stufeVon(nummer, ausfuehren) {
   }
 }
 
+const ERSETZER_LISTE = 'pr list --state open --limit 200 --json number,title,body'
+const FESTER_COMMIT = /^repos\/\{owner\}\/\{repo\}\/commits\/[0-9a-f]{40}$/
+
+/**
+ * `gh` mit Speicher je Lauf für die Abrufe, die `pr-nachrechnen` je PR wiederholt und die sich im Lauf nicht ändern (R3, Ratenlimit des Merger-Kontos):
+ *  - die Liste der offenen PR für den Ersetzt-Wächter (`ersetzer`): einmal je Lauf gelesen, danach ohne die in diesem Lauf gemergten PR (`gemergt`: Set der Nummern);
+ *    ein PR, der erst während des Laufs geöffnet wird, fehlt darin (der Stand der Liste ist der Stand des Laufbeginns, wie `offene()`);
+ *  - die Commit-Zeit eines Kopfs über seine volle Kennung (`kopfZeitVon`): ein Commit ändert sich nie.
+ * Alles andere, auch jeder Fehler, geht unverändert an `gh`; Fehler werden nicht gemerkt.
+ */
+export function mitLaufSpeicher(gh, gemergt = new Set()) {
+  const speicher = new Map()
+  const gemerkt = (schluessel, hole) => {
+    if (!speicher.has(schluessel)) speicher.set(schluessel, hole())
+    return speicher.get(schluessel)
+  }
+  return (args) => {
+    if (args.join(' ') === ERSETZER_LISTE) return JSON.stringify(JSON.parse(gemerkt('ersetzer', () => gh(args))).filter((p) => !gemergt.has(p.number)))
+    if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))
+    return gh(args)
+  }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
   const ankerSpeicher = new Map()
+  const gemergt = new Set()
+  const ghNachrechnen = mitLaufSpeicher(gh, gemergt)
   const welt = {
     zeile: (t) => {
       zeileAus(t)
@@ -99,9 +124,9 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
     leicht: (pr) => ({
       ...pr,
-      pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])),
+      pfade: zeilen(gh(['api', `repos/${repo}/pulls/${pr.nummer}/files?per_page=100`, '--paginate', '--jq', '.[] | .filename, (.previous_filename // empty)'])),
       checks: JSON.parse(gh(['pr', 'view', String(pr.nummer), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
-      kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
+      kommentare: zeilen(gh(['api', `repos/${repo}/issues/${pr.nummer}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript) }),
     warte: schlafe,
@@ -114,7 +139,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     // nachrechnen liest nur (seit 21.11.2026 kein Nachzug bei bewegtem main), darum auch im Trockenlauf ohne Riegel
     nachrechnen: (n) => {
       const meldungen = []
-      const exit = nachrechnenMain([String(n)], gh, (t) => meldungen.push(t))
+      const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))
       return { exit, text: meldungen.join(' | ') }
     },
     bauCommittet: () => {
@@ -123,7 +148,10 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     },
     bestandRot: () => bestandIstRot(JSON.parse(gh(['run', 'list', '--workflow', BAU, '--limit', '30', '--json', 'status,conclusion,createdAt'])), Date.now()),
     jetzt: () => Date.now(),
-    merge: (pr) => mergeMit5xxPruefung(gh, pr),
+    merge: (pr) => {
+      mergeMit5xxPruefung(gh, pr)
+      gemergt.add(pr.nummer)
+    },
     // Das Label entsteht beim ersten Setzen von selbst (Labels-Schnittstelle legt Unbekanntes an)
     markiere: (nummer, label) => gh(['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/labels`, '-f', `labels[]=${label}`]),
     // Der Lauf `PR-Prüfer #<PR> <sha>` (run-name in pr-pruefer.yml) steht schon in der Warteschlange oder läuft: ein zweiter Start bräche ihn ab (concurrency)

@@ -35,22 +35,28 @@ export const urteilIstOk = (titel) => /^ok(,|$)/.test(titel) && !/rot/i.test(tit
 /** Gibt es einen Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) zu genau diesem Kopf? Eine Regel für Nacht-Merger und liegegut. */
 export const hatNachtrag = (kommentare, kopf) => kommentare.some((k) => entscheide({ autor: k.login, assoziation: k.assoc, text: k.body, kopf }).art === 'frei')
 
-/**
- * Freigabe für `kopf` aus den Kommentaren (`{ login, assoc, at, body }`): { frei, weg, grund }.
- * Der Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) gibt frei; sonst entscheidet das jüngste CI-Urteil zu diesem Kopf.
- */
-export function freigabe(kommentare, kopf) {
-  if (hatNachtrag(kommentare, kopf)) return { frei: true, weg: 'nachtrag', grund: 'Nachtrag des Dirigenten zum Kopf' }
+/** Freigabe genau für `kopf` wie `freigabe`, dazu `urteilDa`: es gibt ein Urteil oder einen Nachtrag zu diesem Kopf (dann entscheidet er, kein Vorgänger). */
+function freigabeKopf(kommentare, kopf) {
+  if (hatNachtrag(kommentare, kopf)) return { frei: true, urteilDa: true, weg: 'nachtrag', grund: 'Nachtrag des Dirigenten zum Kopf' }
   const urteile = kommentare
     .filter((k) => k.login === PRUEFER_LOGIN)
     .map((k) => ({ at: k.at, treffer: URTEIL.exec(k.body) }))
     .filter((u) => u.treffer !== null && kopf.startsWith(u.treffer[1]))
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
   const letztes = urteile.at(-1)
-  if (letztes === undefined) return { frei: false, weg: null, grund: 'kein Prüfer-Urteil zu diesem Kopf (alter Kopf oder noch nicht geprüft)' }
+  if (letztes === undefined) return { frei: false, urteilDa: false, weg: null, grund: 'kein Prüfer-Urteil zu diesem Kopf (alter Kopf oder noch nicht geprüft)' }
   const titel = letztes.treffer[2].trim()
-  if (!urteilIstOk(titel)) return { frei: false, weg: null, grund: `Prüfer-Urteil „${titel}“` }
-  return { frei: true, weg: 'pruefer', grund: 'Prüfer-Urteil ok zum Kopf' }
+  if (!urteilIstOk(titel)) return { frei: false, urteilDa: true, weg: null, grund: `Prüfer-Urteil „${titel}“` }
+  return { frei: true, urteilDa: true, weg: 'pruefer', grund: 'Prüfer-Urteil ok zum Kopf' }
+}
+
+/**
+ * Freigabe für `kopf` aus den Kommentaren (`{ login, assoc, at, body }`): { frei, weg, grund }.
+ * Der Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) gibt frei; sonst entscheidet das jüngste CI-Urteil zu diesem Kopf.
+ */
+export function freigabe(kommentare, kopf) {
+  const eigen = freigabeKopf(kommentare, kopf)
+  return { frei: eigen.frei, weg: eigen.weg, grund: eigen.grund }
 }
 
 const ERFOLG = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL'])

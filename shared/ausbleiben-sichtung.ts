@@ -33,7 +33,7 @@ export function messSchluessel(e: SichtungsTermin): string | null {
   return serie && e.episode != null ? `${serie}:${e.episode}:${e.date}` : null
 }
 
-const zahl = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
+const zahl = (x: unknown): x is number => typeof x === 'number' // JSON kennt weder NaN noch Infinity
 
 /**
  * Der öffentliche Auszug aus `stand.json`: nur Termine mit Sichtung, nur `slot` und `gesehen`. Staffel, Lesungen und
@@ -64,6 +64,5 @@ export function bestaetigtAm(e: SichtungsTermin, sichtungen: Sichtungen | null |
 /** Uhrzeit einer Sichtung in Berlin, „hh:mm“. */
 export function sichtungsZeit(ms: number): string {
   const d = new Date(ms)
-  const hhmm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
-  return utcZeitInBerlin(d.toISOString().slice(0, 10), hhmm)
+  return utcZeitInBerlin(d.toISOString().slice(0, 10), `${d.getUTCHours()}:${d.getUTCMinutes()}`) // füllt selbst auf zwei Stellen auf
 }

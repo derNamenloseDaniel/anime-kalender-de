@@ -12,12 +12,14 @@ import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { bestaetigtAm, sichtungsZeit } from '../shared/ausbleiben-sichtung.ts'
+import { bestaetigtAm, messSchluessel, sichtungsZeit } from '../shared/ausbleiben-sichtung.ts'
+import { expandEvents } from '../shared/logic.ts'
 festeUhr('2026-11-15T14:05:00Z')
 ignoriereCss()
 const { AntwortKasten } = await import('../web/src/components/detail/antwort-kasten.tsx')
 const { translate } = await import('../web/src/lib/i18n.tsx')
-const { sichtungsWorker, sichtungenVergessen } = await import('../web/src/lib/messer-sichtung.ts')
+const { holeSichtungen, sichtungsWorker, sichtungenVergessen } = await import('../web/src/lib/messer-sichtung.ts')
+const { MesserBestaetigt } = await import('../web/src/components/detail/messer-bestaetigt.tsx')
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -43,6 +45,7 @@ function release(observed: Record<number, string>): Release {
     schedule: { firstEpisodeDate: '2026-10-04', time: '15:00', episodeCount: 13, episodeCountAssumed: false, estimated: false, observed },
   } as unknown as Release
 }
+const folgeEvent = (n: number) => expandEvents(release(BIS_6)).find((e) => e.episode === n)!
 const BIS_6 = { 1: '2026-10-04', 2: '2026-10-11', 3: '2026-10-18', 4: '2026-10-25', 5: '2026-11-01', 6: '2026-11-08' }
 const titel = (bis: number): Title => ({
   id: 186541,
@@ -52,12 +55,18 @@ const titel = (bis: number): Title => ({
   streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/GT00384006/x', dub: true, dubRanges: [{ from: 1, to: bis, dub: true }] }] }) as unknown as Title
 
 /** Was die fetch-Attrappe liefert: ein Rumpf (JSON), ein Status, oder sie wirft. */
-let antwortDerRoute: { rumpf?: string; status?: number; wirft?: boolean } = {}
+let antwortDerRoute: { rumpf?: string; status?: number; wirft?: boolean; warte?: Promise<void> } = {}
 const abrufe: string[] = []
-globalThis.fetch = (async (eingabe: RequestInfo | URL) => {
+let letzteInit: RequestInit | undefined
+const fristen: number[] = []
+const echteFrist = AbortSignal.timeout.bind(AbortSignal)
+AbortSignal.timeout = (ms: number) => (fristen.push(ms), echteFrist(ms))
+globalThis.fetch = (async (eingabe: RequestInfo | URL, init?: RequestInit) => {
   const url = String(eingabe)
   if (!url.includes('/ausbleiben/')) return new Response('{}') // Folgen-Daten des Panels, hier ohne Belang
   abrufe.push(url)
+  letzteInit = init
+  if (antwortDerRoute.warte) await antwortDerRoute.warte
   if (antwortDerRoute.wirft) throw new TypeError('Failed to fetch')
   return new Response(antwortDerRoute.rumpf ?? '{}', { status: antwortDerRoute.status ?? 200 })
 }) as typeof fetch
@@ -99,6 +108,64 @@ pruefe('bestaetigtAm: ohne Sichtungen nichts', bestaetigtAm(f7, null) === null)
 pruefe('sichtungsZeit: Berliner Uhrzeit (Winter, +1 h)', sichtungsZeit(UM_15_19) === '15:19', sichtungsZeit(UM_15_19))
 pruefe('sichtungsZeit: Sommerzeit (+2 h)', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)) === '15:05', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)))
 pruefe('sichtungsZeit: über Mitternacht', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)) === '00:30', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)))
+
+pruefe('messSchluessel: Serie, Folge, Datum', messSchluessel(f7) === SCHLUESSEL, messSchluessel(f7))
+pruefe('messSchluessel: ohne Folge keiner', messSchluessel({ ...f7, episode: null }) === null)
+pruefe('messSchluessel: ohne Crunchyroll-Serie keiner', messSchluessel({ ...f7, releaseSlug: 'aoashi-staffel-2' }) === null)
+pruefe('sichtungsZeit: einstellige Stunde und Minute aufgefüllt', sichtungsZeit(Date.UTC(2026, 10, 15, 6, 5)) === '07:05', sichtungsZeit(Date.UTC(2026, 10, 15, 6, 5)))
+
+console.log('\nAbruf:')
+pruefe('ohne Vite ist die Worker-Adresse leer (nie fragen)', sichtungsWorker.adresse === '', sichtungsWorker.adresse)
+abrufe.length = 0
+pruefe('ohne Adresse: genau null, kein Abruf', (await holeSichtungen(0)) === null && abrufe.length === 0)
+sichtungsWorker.adresse = 'https://w.example.invalid'
+sichtungenVergessen()
+antwortDerRoute = { wirft: true }
+pruefe('Netzfehler: genau null', (await holeSichtungen(0)) === null)
+pruefe('Abruf mit Zeitlimit 5 s am Signal', fristen.at(-1) === 5000 && letzteInit?.signal instanceof AbortSignal, [fristen, typeof letzteInit?.signal])
+sichtungenVergessen()
+abrufe.length = 0
+antwortDerRoute = { rumpf: '{"sichtungen":{}}' }
+await holeSichtungen(1_000_000)
+await holeSichtungen(1_059_999)
+pruefe('59,999 s später: kein zweiter Abruf', abrufe.length === 1, abrufe.length)
+await holeSichtungen(1_060_000)
+pruefe('genau 60 s später: neuer Abruf', abrufe.length === 2, abrufe.length)
+
+console.log('\nWechsel der Folge:')
+{
+  const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  const nachweis = () => dom.wurzel.finde((k) => k.getAttribute?.('data-messer-bestaetigt') != null).map((k) => k.textContent)
+  const T = translate as never
+  const f8 = { ...folgeEvent(7), episode: 8 }
+  const ruhe = async () => { for (let i = 0; i < 3; i++) await act(async () => { await new Promise((f) => setTimeout(f, 0)) }) }
+  sichtungenVergessen()
+  antwortDerRoute = { rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }
+  await act(async () => wurzel.render(h(MesserBestaetigt, { e: folgeEvent(7), T })))
+  await ruhe()
+  pruefe('Folge 7: bestätigt', JSON.stringify(nachweis()) === '["bestätigt 15:19"]', nachweis())
+  let frei!: () => void
+  sichtungenVergessen()
+  antwortDerRoute = { rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19), warte: new Promise<void>((f) => (frei = f)) }
+  await act(async () => wurzel.render(h(MesserBestaetigt, { e: f8, T })))
+  pruefe('Wechsel auf Folge 8, Antwort steht aus: alter Nachweis sofort weg', nachweis().length === 0, nachweis())
+  frei()
+  await ruhe()
+  pruefe('Folge 8 ohne eigene Sichtung: nichts', nachweis().length === 0, nachweis())
+  sichtungenVergessen()
+  antwortDerRoute = { rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19), warte: new Promise<void>((f) => (frei = f)) }
+  await act(async () => wurzel.render(h(MesserBestaetigt, { e: folgeEvent(7), T })))
+  sichtungenVergessen() // Folge 8 bekommt ihre eigene, sofortige Antwort; die von Folge 7 kommt danach
+  antwortDerRoute = { rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }
+  await act(async () => wurzel.render(h(MesserBestaetigt, { e: f8, T })))
+  await ruhe()
+  frei()
+  await ruhe()
+  pruefe('späte Antwort für Folge 7 landet nicht bei Folge 8', nachweis().length === 0, nachweis())
+  await act(async () => wurzel.unmount())
+  dom.entferne()
+}
 
 console.log('\nPanel:')
 sichtungsWorker.adresse = 'https://w.example.invalid'

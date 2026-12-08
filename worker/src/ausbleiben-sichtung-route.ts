@@ -32,7 +32,7 @@ export async function sichtungenAntwort(env: Pick<Env, 'BELEGE' | 'ALLOWED_ORIGI
   try {
     stand = o ? JSON.parse(await o.text()) : null
   } catch {
-    stand = null // kaputter Stand: leer, nicht 500 (der Messer schreibt ihn beim nächsten Takt neu)
+    // kaputter Stand: bleibt null, also leer statt 500 (der Messer schreibt ihn beim nächsten Takt neu)
   }
   return antwort(e, { sichtungen: sichtungenAusStand(stand) }, 200)
 }

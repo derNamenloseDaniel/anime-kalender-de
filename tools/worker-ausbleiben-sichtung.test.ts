@@ -49,6 +49,9 @@ r2Daten.set(STAND_SCHLUESSEL, JSON.stringify({
   'G1:9:2026-11-22': { slotMs: SLOT, staffel: 'GS', gesehenAm: GESEHEN, letzteLesung: GESEHEN, lesungen: 1, protokolliert: true },
   'G2:3:2026-11-22': { slotMs: SLOT, staffel: 'GS', letzteLesung: SLOT + 6e5, lesungen: 2 }, // gelesen, nicht gesehen
   'G3:1:2026-11-22': { slotMs: SLOT, gesehenAm: 'kaputt' },
+  'G4:1:2026-11-22': null, // in der Mitte: ein leerer Eintrag darf den Auszug nicht abbrechen
+  'G5:1:2026-11-22': 5,
+  'G6:2:2026-11-22': { slotMs: SLOT, gesehenAm: GESEHEN + 1 },
 }))
 
 console.log('Sichtungen-Route:')
@@ -56,7 +59,8 @@ zaehlerZurueck()
 neu()
 let a = await frage('/ausbleiben/sichtungen')
 pruefe(a.status === 200, 'Status 200', a.status)
-pruefe(JSON.stringify(a.body) === JSON.stringify({ sichtungen: { 'G1:9:2026-11-22': { slot: SLOT, gesehen: GESEHEN } } }), 'nur die gesehene Folge, nur slot und gesehen', a.body)
+pruefe(JSON.stringify(a.body) === JSON.stringify({ sichtungen: { 'G1:9:2026-11-22': { slot: SLOT, gesehen: GESEHEN }, 'G6:2:2026-11-22': { slot: SLOT, gesehen: GESEHEN + 1 } } }), 'nur die gesehenen Folgen, nur slot und gesehen (null, Zahl, Text übersprungen)', a.body)
+pruefe(a.kopf.get('Content-Type') === 'application/json', 'Content-Type JSON', a.kopf.get('Content-Type'))
 pruefe(zaehler.d1 === 0, 'kein D1', zaehler.d1)
 pruefe(a.kopf.get('Cache-Control') === 'public, max-age=60', 'Browser darf 60 s halten', a.kopf.get('Cache-Control'))
 pruefe(a.kopf.get('Access-Control-Allow-Origin') === 'https://anime-kalender.de', 'CORS für die Seite', a.kopf.get('Access-Control-Allow-Origin'))
@@ -78,13 +82,20 @@ pruefe(a.status === 200 && JSON.stringify(a.body) === '{"sichtungen":{}}', 'kein
 
 neu()
 a = await frage('/ausbleiben/sichtungen', false)
-pruefe(a.status === 503, 'ohne Ablage 503', a.status)
+pruefe(a.status === 503 && a.body?.error === 'Ablage nicht eingerichtet', 'ohne Ablage 503 mit Grund', [a.status, a.body])
 pruefe(gehalten.size === 0, 'ein 503 wird nicht gehalten', [...gehalten.keys()])
 pruefe(a.kopf.get('Cache-Control') === null, '503 ohne Cache-Control', a.kopf.get('Cache-Control'))
 
 neu()
 a = await frage('/ausbleiben/sichtungen', true, 'POST')
-pruefe(a.status === 405 && r2Lesungen === 0, 'POST: 405, keine R2-Lesung', [a.status, r2Lesungen])
+pruefe(a.status === 405 && r2Lesungen === 0 && a.body?.error === 'GET erwartet', 'POST: 405 mit Grund, keine R2-Lesung', [a.status, a.body, r2Lesungen])
+
+for (const [name, roh] of [['Zahl', '5'], ['Text', '"x"'], ['null', 'null']] as const) {
+  neu()
+  r2Daten.set(STAND_SCHLUESSEL, roh)
+  a = await frage('/ausbleiben/sichtungen')
+  pruefe(a.status === 200 && JSON.stringify(a.body) === '{"sichtungen":{}}', `Stand ist ${name}: leer`, a)
+}
 
 if (fehler) {
   console.log(`${fehler} Prüfung(en) rot.`)

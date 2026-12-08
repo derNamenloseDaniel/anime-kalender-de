@@ -8,6 +8,7 @@ import type { StreamLink, Title } from '../shared/types.ts'
 import { schliesseWegeAb } from './bau/11-wege-abschluss.ts'
 import { vermerkeGeteilteAdressen } from './bau/geteilte-adressen.ts'
 import { suchadressenInTemp } from './lib/suchadressen-temp.ts'
+import { geteilteAdressen } from './lib/teilseiten.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -35,6 +36,30 @@ console.log('Regel:')
   const einmalig = [titel(4, [weg(DISNEY)]), titel(5, [weg(DISNEY)])]
   const gen = (function* () { yield* einmalig })()
   pruefe('ein Iterator (titles.values()) genügt, er wird nur einmal gelesen', vermerkeGeteilteAdressen(gen) === 2)
+}
+
+console.log('\nPrime: Schreibweisen derselben Seite (Nachtfund S9, B0F5HDQBTM an 184591 und 199112):')
+{
+  const VIDEO = 'https://www.amazon.de/gp/video/detail/B0F5HDQBTM'
+  const DP = 'https://www.amazon.de/dp/B0F5HDQBTM?tag=anisearch.de-21'
+  const grund = titel(900184, [weg(VIDEO, 'primevideo')])
+  const teil = titel(900199, [weg(DP, 'primevideo')])
+  const fremd = titel(900200, [weg('https://www.amazon.de/dp/B0F39ZGHQ8', 'primevideo')])
+  const n = vermerkeGeteilteAdressen([grund, teil, fremd])
+  pruefe('Video-Adresse und /dp/ mit tag an zwei Titeln: beide sharedWith 2', n === 2 && grund.streams[0]!.sharedWith === 2 && teil.streams[0]!.sharedWith === 2, { n, a: grund.streams[0], b: teil.streams[0] })
+  pruefe('andere ASIN dazwischen bleibt ohne sharedWith', fremd.streams[0]!.sharedWith === undefined, fremd.streams[0])
+  pruefe('die Adressen selbst bleiben ungerichtet (das macht Phase 13-1)', teil.streams[0]!.url === DP, teil.streams[0]!.url)
+  const gruppen = geteilteAdressen(new Map([grund, fremd, teil].map((t) => [t.id, t])), 'primevideo')
+  pruefe('Teilseiten (geteilteAdressen) sehen beide Titel unter der gerichteten Adresse', gruppen.size === 1 && gruppen.get(VIDEO)?.map((e) => e.title.id).join() === '900184,900199', [...gruppen].map(([k, v]) => [k, v.map((e) => e.title.id)]))
+  const doppelt = titel(900201, [weg(VIDEO, 'primevideo'), weg(DP, 'primevideo')])
+  vermerkeGeteilteAdressen([doppelt])
+  pruefe('beide Schreibweisen an einem Titel: kein sharedWith (ein Eintrag)', doppelt.streams.every((s) => s.sharedWith === undefined), doppelt.streams)
+  const gleich = titel(900204, [weg(DISNEY), weg(DISNEY)])
+  vermerkeGeteilteAdressen([gleich, titel(900205, [weg(DISNEY)])])
+  pruefe('zwei gleiche Wege an einem Titel und einer an einem zweiten: sharedWith 2 (Einträge, nicht Wege)', gleich.streams.every((s) => s.sharedWith === 2), gleich.streams)
+  const kauf = [titel(900202, [weg(VIDEO, 'amazon')]), titel(900203, [weg(DP, 'amazon')])]
+  vermerkeGeteilteAdressen(kauf)
+  pruefe('nur Prime wird gerichtet: andere Plattform mit /dp/ bleibt getrennt', kauf.every((t) => t.streams[0]!.sharedWith === undefined), kauf.map((t) => t.streams[0]))
 }
 
 console.log('\nVerdrahtung (schliesseWegeAb):')

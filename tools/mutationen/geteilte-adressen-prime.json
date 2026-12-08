@@ -1,0 +1,10 @@
+[
+ { "name": "geteilteAdresse ohne Richten (alte Fehlerzeile)", "datei": "pipeline/lib/teilseiten.ts", "suche": "return s.platform === 'primevideo' ? amazonAdresseRichten(s.url) : s.url", "ersetze": "return s.url", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "geteilteAdresse richtet jede Plattform", "datei": "pipeline/lib/teilseiten.ts", "suche": "return s.platform === 'primevideo' ? amazonAdresseRichten(s.url) : s.url", "ersetze": "return amazonAdresseRichten(s.url)", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "geteilteAdresse: falsche Plattform", "datei": "pipeline/lib/teilseiten.ts", "suche": "s.platform === 'primevideo' ?", "ersetze": "s.platform === 'amazon' ?", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "Teilseiten gruppieren nach roher Adresse", "datei": "pipeline/lib/teilseiten.ts", "suche": "const adresse = geteilteAdresse(stream)", "ersetze": "const adresse = stream.url", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "Vermerk zählt rohe Adresse", "datei": "pipeline/bau/geteilte-adressen.ts", "suche": "`${s.platform}|${geteilteAdresse(s)}`", "ersetze": "`${s.platform}|${s.url}`", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "Vermerk zählt Wege statt Einträge", "datei": "pipeline/bau/geteilte-adressen.ts", "suche": ".add(title))", "ersetze": ".add(stream as unknown as Title))", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "Vermerk: Schwelle 1 statt 2", "datei": "pipeline/bau/geteilte-adressen.ts", "suche": "if (anzahl > 1) {", "ersetze": "if (anzahl > 0) {", "tests": ["npx tsx pipeline/check-geteilte-adressen.ts"] },
+ { "name": "Kontrolle", "aenderungen": [], "tests": ["npx tsx pipeline/check-geteilte-adressen.ts", "npx tsx pipeline/check-prime-teilseiten.ts"] }
+]

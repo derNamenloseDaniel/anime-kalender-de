@@ -3005,6 +3005,10 @@
       "am": "2026-12-07",
       "vorschlaege": 1
     },
+    "1081277": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
     "1081286": {
       "am": "2026-12-06",
       "vorschlaege": 1
@@ -3155,6 +3159,18 @@
       "vorschlaege": 2
     },
     "1082439": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082461": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
+    "1082489": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082758": {
       "am": "2026-12-08",
       "vorschlaege": 0
     }
@@ -24358,6 +24374,90 @@
       "artikelId": "1082382",
       "artikel": "Start des Films »Pokémon: Wild Card« steht fest + Teaser",
       "quelle": "https://www.anime2you.de/news/1082382/start-von-pokemon-wild-card/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Sailor Moon",
+      "zitat": "Hierzulande steht der 200 Episoden umfassende Anime-Klassiker mit deutscher und japanischer Sprachfassung beim Streaming-Dienst ADN auf Abruf zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "adn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "200",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081277",
+      "artikel": "»Sailor Moon« erhält eine eigene internationale Modemarke + Teaser",
+      "quelle": "https://www.anime2you.de/news/1081277/sailor-moon-erhaelt-eigene-modemarke/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Sailor Moon",
+      "zitat": "Crunchyroll veröffentlicht die Serie seit Oktober 2026 in limitierten Steelbook-Staffelboxen auf DVD und Blu-ray.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081277",
+      "artikel": "»Sailor Moon« erhält eine eigene internationale Modemarke + Teaser",
+      "quelle": "https://www.anime2you.de/news/1081277/sailor-moon-erhaelt-eigene-modemarke/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Blood-C",
+      "zitat": "»Blood-C« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082461",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Hanasaku Iroha: Home Sweet Home",
+      "zitat": "»Hanasaku Iroha: Home Sweet Home« Laufzeit: 67 Minuten Sprache: Deutsch Stream: aniverse",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082461",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
       "veroeffentlicht": "2026-12-08",
       "gelesenAm": "2026-12-08"
     }

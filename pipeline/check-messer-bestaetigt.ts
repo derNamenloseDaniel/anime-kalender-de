@@ -33,13 +33,22 @@ const HEUTE = '2026-11-15'
 
 function release(observed: Record<number, string>): Release {
   return {
-    slug: 'cr-GT00384006', titleId: 186541, name: 'Reborn as a Space Mercenary Staffel 1', platform: 'crunchyroll',
-    platformUrl: 'https://www.crunchyroll.com/de/series/GT00384006/x', releaseType: 'weekly', year: 2026,
+    slug: 'cr-GT00384006',
+    titleId: 186541,
+    name: 'Reborn as a Space Mercenary Staffel 1',
+    platform: 'crunchyroll',
+    platformUrl: 'https://www.crunchyroll.com/de/series/GT00384006/x',
+    releaseType: 'weekly',
+    year: 2026,
     schedule: { firstEpisodeDate: '2026-10-04', time: '15:00', episodeCount: 13, episodeCountAssumed: false, estimated: false, observed },
   } as unknown as Release
 }
 const BIS_6 = { 1: '2026-10-04', 2: '2026-10-11', 3: '2026-10-18', 4: '2026-10-25', 5: '2026-11-01', 6: '2026-11-08' }
-const titel = (bis: number): Title => ({ id: 186541, format: 'TV', episodes: 13, titleEn: 'Reborn as a Space Mercenary',
+const titel = (bis: number): Title => ({
+  id: 186541,
+  format: 'TV',
+  episodes: 13,
+  titleEn: 'Reborn as a Space Mercenary',
   streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/GT00384006/x', dub: true, dubRanges: [{ from: 1, to: bis, dub: true }] }] }) as unknown as Title
 
 /** Was die fetch-Attrappe liefert: ein Rumpf (JSON), ein Status, oder sie wirft. */

@@ -147,12 +147,15 @@ export function basisGrenzen(cwd, env = process.env) {
   return JSON.parse(git(['show', `${sha}:${GRENZEN}`], cwd))
 }
 
+/** Gehört der Pfad zu den gelesenen Quelldateien (Module und Tests der Zählung)? */
+export const istQuelle = (pfad) => /^(tools|pipeline|web|worker|extension|shared)\//.test(pfad) && QUELLEN.test(pfad)
+
 /** Alle versionierten Quelldateien unter `wurzel` als Map Pfad → Text. */
 export function liesDateien(wurzel) {
   const ls = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], wurzel)
   const dateien = new Map()
   for (const pfad of ls.split('\0')) {
-    if (!/^(tools|pipeline|web|worker|extension|shared)\//.test(pfad) || !QUELLEN.test(pfad)) continue
+    if (!istQuelle(pfad)) continue
     // Datei im Index, aber nicht im Arbeitsbaum (gelöscht): zählt nicht.
     if (existsSync(join(wurzel, pfad))) dateien.set(pfad, readFileSync(join(wurzel, pfad), 'utf8'))
   }

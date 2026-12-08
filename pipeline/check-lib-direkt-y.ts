@@ -223,7 +223,7 @@ function pruefeNachtraeglichesZuAk(): void {
   pruefe('zuAk: ohne titelWeg dasselbe Ereignis', mitNachtraeglichemZuAk(keinFeld, KENNUNGEN) === keinFeld)
   const keinFeldListe = zeile(['1 Titel weniger'], [], '101')
   pruefe('zuAk: titelWeg als Text statt Liste dasselbe Ereignis', mitNachtraeglichemZuAk(keinFeldListe, KENNUNGEN) === keinFeldListe)
-  const andereMeldung = zeile(['1 Titel weniger gesamt', 'x 1 Titel weniger', '1 Termine weniger'], [], [101])
+  const andereMeldung = zeile(['1 Titel weniger gesamt', ' 1 Titel weniger', '1 Termine weniger'], [], [101])
   pruefe('zuAk: nur die ganze Meldung „N Titel weniger“ zählt (Anker vorn und hinten)', mitNachtraeglichemZuAk(andereMeldung, KENNUNGEN) === andereMeldung)
 }
 
@@ -363,13 +363,15 @@ function pruefeErgaenze(): void {
     new Map<string, number[]>([
       [SCHLUESSEL_X, [1, 2]],
       [SCHLUESSEL_Y, [3]],
+      ['', [1]],
     ])
   schreibe(pfad, JSON.stringify({ verweise }))
   const karte = nachUrl()
   const hinzu = ergaenzeUmEntfernte(karte, pfad)
-  gleich('ergaenze: nur belegtes Nein an bekannter Adresse kommt dazu, neue Kennung hinten', [...karte], [
+  gleich('ergaenze: nur belegtes Nein an bekannter Adresse kommt dazu, neue Kennung hinten, leere Adresse bleibt', [...karte], [
     [SCHLUESSEL_X, [1, 2, 4]],
     [SCHLUESSEL_Y, [3]],
+    ['', [1]],
   ])
   gleich('ergaenze: Rückgabe nennt je Adresse die neu angehängten Titel (auch leer)', [...hinzu], [
     [SCHLUESSEL_X, [4]],

@@ -1,15 +1,160 @@
 {
-  "scrapedAt": "2026-12-07T19:01:51.481Z",
+  "scrapedAt": "2026-12-08T20:02:12.441Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 19,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 17,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "schon in einem Rubrik-Feed gelesen": 9,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1082439/akiba-pass-shop-banana-fish-aktion/",
+      "publishedAt": "2026-12-08",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "articleUrl": "https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-27",
+          "context": "ber 2026 Die ersten sieben Episoden von »Spirit Circle« stehen ab dem 27. Dezember 2026 bei Crunchyroll im japanischen Originalton mit deuts"
+        },
+        {
+          "month": "2026-12",
+          "context": ". Einen neuen Trailer sowie ein Visual findet ihr weiter unten. Start im Dezember 2026 Die ersten sieben Episoden von »Spirit Circle« stehen"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Design der fünften Blu-ray-Box von »Dragon Ball Z« + Extras",
+      "articleUrl": "https://www.anime2you.de/news/1080380/dragon-ball-z-blu-ray-box-5-design/",
+      "publishedAt": "2026-12-08",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-02-19",
+          "context": "Das fünfte »Dragon Ball Z«-Volume erscheint nach aktueller Planung am 19. Februar 2027 durch Crunchyroll und beinhaltet […] Der Beitrag De"
+        },
+        {
+          "month": "2027-02",
+          "context": "Ein Produktbild findet ihr weiter unten in diesem Artikel. Fünfte Box im Februar 2027 Das fünfte »Dragon Ball Z«-Volume erscheint nach aktue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX wiederholt vierte »Black Clover«-Staffel",
+      "articleUrl": "https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/",
+      "publishedAt": "2026-12-08",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-28",
+          "context": "ersten »Black Clover«-Serie, die mit Episode 155 beginnt, ist ab dem 28. Dezember 2026 jeweils von Montag […] Der Beitrag ProSieben MAXX"
+        },
+        {
+          "month": "2026-12",
+          "context": "her Sprachfassung ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 Die vierte Staffel der ersten »Black Clover«-Serie, d"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "articleUrl": "https://www.anime2you.de/news/1082364/spirit-circle-crunchyroll-simulcast/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-27",
+          "context": "ber 2026 Die ersten sieben Episoden von »Spirit Circle« stehen ab dem 27. Dezember 2026 bei Crunchyroll im japanischen Originalton mit deuts"
+        },
+        {
+          "month": "2026-12",
+          "context": ". Einen neuen Trailer sowie ein Visual findet ihr weiter unten. Start im Dezember 2026 Die ersten sieben Episoden von »Spirit Circle« stehen"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll lässt eigenen Hime-Anime von P.A.WORKS produzieren",
+      "articleUrl": "https://www.anime2you.de/news/1082758/crunchyroll-laesst-eigenen-hime-anime-produzieren/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-10",
+          "context": ".A.WORKS Wie Crunchyroll heute bekanntgab, soll das neue Video ab dem 10. Dezember 2026 an Bord der Flugzeuge von Delta Air Lines zum Einsat"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse",
+        "kino"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
+      "articleUrl": "https://www.anime2you.de/news/1082489/amazon-vergroessert-anime-rabattaktion-mit-crunchyroll/",
+      "publishedAt": "2026-12-08",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "hts für euch zusammengestellt. Anime-Angebote bis Januar Noch bis zum 7. Januar 2027 können sich Anime-Fans unter anderem die Blu-ray-Boxen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "articleUrl": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -817,7 +962,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2530,7 +2675,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -2928,7 +3073,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-30"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Black Friday 2026: Erste große Anime-Rabattaktionen gestartet",
@@ -3010,7 +3155,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "AniMoon startet große Black-Weeks-Aktion mit 26 % Rabatt",
@@ -3126,7 +3271,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Neun Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -3235,7 +3380,7 @@
           "folgen": 25
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Große Anime-Rabattaktion mit Serien und Filmen bei Amazon gestartet",

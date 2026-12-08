@@ -10,6 +10,14 @@ import { type KatalogAuskunft, mitUngepruftenAlten } from './adn-sprachriegel.ts
 export const LEERE_LAEUFE_BIS_STREICHUNG = 2
 /** Größter erlaubter Schwund des Katalogs je Lauf (Anteil der alten Serienzahl). */
 export const SCHWUND_GRENZE = 0.05
+/**
+ * Größter erlaubter Schwund je Lauf in Serien, unabhängig von der Katalogröße (der Anteil allein erlaubte bei 540 Serien 27 auf einmal).
+ * Abgeleitet aus den 32 Katalogwechseln in `data/adn-catalog.json` vom 11.08. bis 05.12.2026 (Bestand 35 bis 121 Serien): normale Läufe
+ * verloren 0 bis 3 Serien (03.11. 3, 29.11. 2); die beiden größeren Sprünge waren 9 am 05.10. (Kennungen 1177 bis 1185 als Block, ungeklärt)
+ * und 11 am 09.11. (leere Antworten, als Fehler belegt und mit 5721a8f7 zurückgeholt). 5 lässt den größten normalen Lauf mit Abstand durch
+ * und fängt beide Sprünge; bei 120 Serien liegt sie knapp unter dem Anteil (6).
+ */
+export const SCHWUND_GRENZE_ABSOLUT = 5
 
 export type LeerZaehler = Record<string, number>
 
@@ -32,9 +40,9 @@ export function zaehleLeereLaeufe(
   return { zaehler: neu, gestrichen }
 }
 
-/** Schwund über der Grenze: rot. Genau 5 % ist noch grün; ein leerer alter Katalog kann nicht schrumpfen. */
+/** Schwund über einer der Grenzen: rot. Genau 5 % und genau 5 Serien sind noch grün; ein leerer alter Katalog kann nicht schrumpfen. */
 export function schrumpftZuStark(alt: number, neu: number): boolean {
-  return alt > 0 && (alt - neu) / alt > SCHWUND_GRENZE
+  return alt > 0 && ((alt - neu) / alt > SCHWUND_GRENZE || alt - neu > SCHWUND_GRENZE_ABSOLUT)
 }
 
 /** Wie viele Serien des alten Katalogs im neuen fehlen (brutto: Zugänge verdecken nichts). */
@@ -44,7 +52,7 @@ function verloren<T extends { showId: number }>(alt: T[], shows: T[]): number {
 }
 
 /**
- * Der neue Katalog mit Ablauffrist, der fortgeschriebene Zähler und die Zeilen für das Laufprotokoll. Verlöre er brutto mehr als `SCHWUND_GRENZE`
+ * Der neue Katalog mit Ablauffrist, der fortgeschriebene Zähler und die Zeilen für das Laufprotokoll. Verlöre er brutto mehr als `SCHWUND_GRENZE` oder mehr als `SCHWUND_GRENZE_ABSOLUT` Serien
  * (`rot`), wird nichts gestrichen: der Katalog bleibt ungekürzt (Nichtauskunft, etwa ein ausgefallenes Gateway, ist kein Befund), der Zähler läuft weiter.
  */
 export function katalogMitFrist<T extends { showId: number }>(
@@ -63,6 +71,6 @@ export function katalogMitFrist<T extends { showId: number }>(
   const neuerZaehler = { ...fortschritt.zaehler }
   if (rot) for (const id of fortschritt.gestrichen) neuerZaehler[String(id)] = (zaehler[String(id)] ?? 0) + 1
   const zeilen = [`ADN-Katalog: ${gestrichen.length} Serien nach ${LEERE_LAEUFE_BIS_STREICHUNG} leeren Antworten in Folge gestrichen${gestrichen.length ? ` (${gestrichen.join(', ')})` : ''}, ${Object.keys(neuerZaehler).length} mit leerer Antwort vorgemerkt`]
-  if (rot) zeilen.push(`⚠ ADN-Katalog verlöre ${fehlt} von ${alt.length} Serien (mehr als ${SCHWUND_GRENZE * 100} %) — nichts gestrichen, Lauf rot.`)
+  if (rot) zeilen.push(`⚠ ADN-Katalog verlöre ${fehlt} von ${alt.length} Serien (mehr als ${SCHWUND_GRENZE * 100} % oder mehr als ${SCHWUND_GRENZE_ABSOLUT} Serien) — nichts gestrichen, Lauf rot.`)
   return { ...ergebnis, zaehler: neuerZaehler, gestrichen: gestrichen.length, zeilen, rot }
 }

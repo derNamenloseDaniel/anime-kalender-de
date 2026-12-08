@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-08T12:02:00.353Z",
+  "scrapedAt": "2026-12-08T16:03:37.927Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 19,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 10,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -21,6 +20,68 @@
       "dates": [],
       "dub": "ja",
       "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "articleUrl": "https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-27",
+          "context": "ber 2026 Die ersten sieben Episoden von »Spirit Circle« stehen ab dem 27. Dezember 2026 bei Crunchyroll im japanischen Originalton mit deuts"
+        },
+        {
+          "month": "2026-12",
+          "context": ". Einen neuen Trailer sowie ein Visual findet ihr weiter unten. Start im Dezember 2026 Die ersten sieben Episoden von »Spirit Circle« stehen"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Design der fünften Blu-ray-Box von »Dragon Ball Z« + Extras",
+      "articleUrl": "https://www.anime2you.de/news/1080380/dragon-ball-z-blu-ray-box-5-design/",
+      "publishedAt": "2026-12-08",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-02-19",
+          "context": "Das fünfte »Dragon Ball Z«-Volume erscheint nach aktueller Planung am 19. Februar 2027 durch Crunchyroll und beinhaltet […] Der Beitrag De"
+        },
+        {
+          "month": "2027-02",
+          "context": "Ein Produktbild findet ihr weiter unten in diesem Artikel. Fünfte Box im Februar 2027 Das fünfte »Dragon Ball Z«-Volume erscheint nach aktue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX wiederholt vierte »Black Clover«-Staffel",
+      "articleUrl": "https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/",
+      "publishedAt": "2026-12-08",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-28",
+          "context": "ersten »Black Clover«-Serie, die mit Episode 155 beginnt, ist ab dem 28. Dezember 2026 jeweils von Montag […] Der Beitrag ProSieben MAXX"
+        },
+        {
+          "month": "2026-12",
+          "context": "her Sprachfassung ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 Die vierte Staffel der ersten »Black Clover«-Serie, d"
+        }
+      ],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

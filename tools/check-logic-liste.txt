@@ -1056,3 +1056,4 @@ pipeline/check-verpasst-ansicht.ts
 pipeline/check-anbieter-aus.ts
 pipeline/check-verpasst-frisch.ts
 pipeline/check-verpasst-live.ts
+pipeline/check-lib-direkt-ab.ts

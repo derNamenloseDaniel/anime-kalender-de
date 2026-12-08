@@ -31,35 +31,47 @@ function bilderZaehler(seite) {
 }
 
 /**
- * Messung im Browser: wartet auf die Vorschau nach dem nächsten `pointerover` und gibt Dauer, Bild und Verspätung zurück.
- * Die Dauer läuft im Seitenkontext ab dem Zeigerereignis (`performance.now()`), nicht außen. Zusätzlich läuft beim Zeigerereignis
- * ein Vergleichstimer mit derselben Frist; seine Verspätung (`verspaetung`) ist die Läuferlast, die auch den Timer der Vorschau
- * trifft. Eine absichtlich späte Vorschau verspätet den Vergleichstimer nicht und bleibt über der Grenze.
+ * Quelltext des Vergleichs-Workers: stellt beim Eintreffen der Frist einen Timer und meldet dessen Verspätung zurück.
+ * Er läuft in einem eigenen Faden derselben Seite: Last des Läufers (CPU) verspätet ihn, eine Blockade des Seitenfadens nicht.
  */
-export function beobachteVorschau(fristMs) {
+export const VERGLEICHS_WORKER =
+  'onmessage = (e) => { const t = performance.now(); setTimeout(() => postMessage(Math.max(0, performance.now() - t - e.data)), e.data) }'
+
+/**
+ * Messung im Browser: wartet auf die Vorschau nach dem nächsten `pointerover` und gibt Dauer, Bild und Verspätung zurück.
+ * Die Dauer läuft im Seitenkontext ab dem Zeigerereignis (`performance.now()`), nicht außen. Beim Zeigerereignis stellt ein
+ * dedizierter Worker (`workerQuelle`) einen Vergleichstimer mit derselben Frist; nur dessen Verspätung (`verspaetung`) gilt als
+ * Läuferlast. Blockiert die App den Seitenfaden, bleibt der Worker pünktlich und die Vorschau über der Grenze. Ohne Worker
+ * (Fehler, keine Antwort binnen 1500 ms) bleibt `verspaetung` leer, es wird nichts abgezogen.
+ */
+export function beobachteVorschau({ fristMs, workerQuelle }) {
   return new Promise((fertig) => {
-    const t0 = { v: 0, verspaetung: 0 }
-    addEventListener(
-      'pointerover',
-      () => {
-        t0.v ||= performance.now()
-        const gesetzt = t0.v
-        setTimeout(() => (t0.verspaetung = Math.max(0, performance.now() - gesetzt - fristMs)), fristMs)
-      },
-      { capture: true, once: true },
-    )
-    const ende = setTimeout(() => fertig(null), 1500)
+    const t0 = { v: 0, verspaetung: undefined, antwort: () => {} }
+    let worker = null
+    try {
+      worker = new Worker(URL.createObjectURL(new Blob([workerQuelle], { type: 'text/javascript' })))
+      worker.onmessage = (e) => ((t0.verspaetung = e.data), t0.antwort())
+      worker.onerror = () => ((worker = null), t0.antwort())
+    } catch {
+      worker = null
+    }
+    addEventListener('pointerover', () => ((t0.v ||= performance.now()), worker?.postMessage(fristMs)), { capture: true, once: true })
+    const ende = setTimeout(() => (worker?.terminate(), fertig(null)), 1500)
     new MutationObserver((_, o) => {
       const karte = document.querySelector('[data-hover-cover]')
       if (!karte) return
       o.disconnect()
       clearTimeout(ende)
-      fertig({ nach: performance.now() - t0.v, verspaetung: t0.verspaetung, bild: karte.querySelector('img')?.currentSrc ?? '' })
+      const messung = { nach: performance.now() - t0.v, bild: karte.querySelector('img')?.currentSrc ?? '' }
+      const abschluss = () => (worker?.terminate(), fertig({ ...messung, verspaetung: t0.verspaetung }))
+      if (!worker || t0.verspaetung !== undefined) return abschluss()
+      t0.antwort = abschluss
+      setTimeout(abschluss, 1500)
     }).observe(document.body, { childList: true, subtree: true })
   })
 }
 
-/** Dauer bis zur Vorschau ohne die Läuferlast (Verspätung des Vergleichstimers); ohne Messwert unverändert. */
+/** Dauer bis zur Vorschau ohne die Läuferlast (Verspätung des Worker-Vergleichstimers); ohne Messwert unverändert. */
 export function bereinigteDauer(nach, verspaetung) {
   return nach - (Number.isFinite(verspaetung) ? Math.max(0, verspaetung) : 0)
 }
@@ -84,7 +96,7 @@ async function messeMaus(seite, urls) {
     const box = await zeile.boundingBox()
     const verdeckt = await verdeckung(zeile, box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
     if (verdeckt) throw new Error(verdeckt)
-    const messung = seite.evaluate(beobachteVorschau, FRIST_MS)
+    const messung = seite.evaluate(beobachteVorschau, { fristMs: FRIST_MS, workerQuelle: VERGLEICHS_WORKER })
     await seite.mouse.move(box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
     const m = await messung
     if (!m) continue

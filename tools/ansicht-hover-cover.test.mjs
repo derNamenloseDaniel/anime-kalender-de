@@ -1,13 +1,15 @@
 /**
  * Test für die Zeitmessung in tools/ansicht-hover-cover.mjs: die Frist (600 ms) bleibt, aber Läuferlast verfälscht sie nicht.
  * Echter Browser auf einer Kleinseite (kein Netz): ein Zeigerereignis löst nach `verzoegerung` ms eine Vorschau aus,
- * optional blockiert danach der Seitenfaden `last` ms (Läuferlast). Normal: grün. Unter Last: grün. Absichtlich späte Vorschau: rot.
+ * optional blockiert danach der Seitenfaden `last` ms. Die Läuferlast misst ein Vergleichstimer im Worker; simuliert wird sie,
+ * indem der Worker vor seinem Timer `workerLast` ms rechnet. Normal: grün. Blockade nur des Seitenfadens (App): rot.
+ * Gleichmäßige Läuferlast (Seite und Worker gleich spät): grün. Absichtlich späte Vorschau: rot. Worker fällt aus: kein Abzug.
  */
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { sperreNetz } from './netz-sperre.mjs'
-import { beobachteVorschau, bereinigteDauer, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
+import { VERGLEICHS_WORKER, beobachteVorschau, bereinigteDauer, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
 
 const FRIST = 150
 
@@ -39,8 +41,18 @@ assert.equal(zuSpaet(urteil({ nach: 601, verspaetung: 0 })).length, 1, 'knapp ü
 assert.equal(zuSpaet(urteil({ nach: 600, verspaetung: 0 })).length, 0, 'genau an der Frist: grün')
 assert.equal(urteil({ nach: 90, verspaetung: 0 }).length, 1, 'zu früh bleibt rot')
 
-/** Misst auf einer Kleinseite: Zeigerereignis, Vorschau nach `verzoegerung` ms, danach `last` ms Blockade. */
-async function miss(seite, verzoegerung, last) {
+/** Worker-Quelle mit simulierter Läuferlast: der Worker rechnet nach dem Eintreffen `ms` ms, bevor er seinen Timer stellt. */
+function workerMitLast(ms) {
+  const anker = 'const t = performance.now();'
+  assert.equal(VERGLEICHS_WORKER.split(anker).length, 2, 'Anker im Worker genau einmal')
+  return VERGLEICHS_WORKER.replace(anker, `${anker} const b = t + ${ms}; while (performance.now() < b) {}`)
+}
+
+/**
+ * Misst auf einer Kleinseite: Zeigerereignis, Vorschau nach `verzoegerung` ms, danach `last` ms Blockade des Seitenfadens.
+ * `workerQuelle` ersetzt den Vergleichs-Worker (simulierte Läuferlast oder Ausfall).
+ */
+async function miss(seite, verzoegerung, last, workerQuelle = VERGLEICHS_WORKER) {
   await seite.setContent(`<body><div id="z" style="width:200px;height:100px">Zeile</div><script>
     document.getElementById('z').addEventListener('pointerover', () => {
       setTimeout(() => {
@@ -51,7 +63,7 @@ async function miss(seite, verzoegerung, last) {
     })
   </script></body>`)
   await seite.mouse.move(2, 2)
-  const messung = seite.evaluate(beobachteVorschau, FRIST)
+  const messung = seite.evaluate(beobachteVorschau, { fristMs: FRIST, workerQuelle })
   await seite.mouse.move(50, 50)
   return messung
 }
@@ -66,20 +78,42 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
     assert.ok(normal.nach >= 100 && normal.nach < 600, `normal ${normal.nach}`)
     assert.equal(zuSpaet(urteil(normal)).length, 0, 'normaler Fall grün')
 
-    // Läuferlast: der Seitenfaden steht 800 ms still, Timer der Vorschau und Vergleichstimer kommen gleich spät.
-    const last = await miss(seite, FRIST, 800)
-    assert.ok(last.nach > 600, `Last hebt die rohe Dauer über die Frist: ${last.nach}`)
-    assert.ok(last.verspaetung > 500, `Vergleichstimer meldet die Last: ${last.verspaetung}`)
-    assert.equal(zuSpaet(urteil(last)).length, 0, 'Last allein macht nicht rot')
+    // (a) App blockiert den Seitenfaden 800 ms nach dem Zeigerereignis: der Worker bleibt pünktlich, nichts wird abgezogen.
+    const blockade = await miss(seite, FRIST, 800)
+    assert.ok(blockade.nach > 600, `Blockade hebt die Dauer über die Frist: ${blockade.nach}`)
+    assert.ok(Number.isFinite(blockade.verspaetung) && blockade.verspaetung < 100, `Worker pünktlich: ${blockade.verspaetung}`)
+    assert.equal(zuSpaet(urteil(blockade)).length, 1, 'Blockade des Seitenfadens rot')
 
-    // Absichtlich späte Vorschau ohne Last bleibt rot.
+    // (b) Gleichmäßige Läuferlast: Timer der Seite (Blockade bis Frist + 500 ms) und des Workers kommen beide 500 ms zu spät;
+    // abgezogen bleibt die Vorschau in der Frist.
+    const last = await miss(seite, FRIST, FRIST + 500, workerMitLast(500))
+    assert.ok(last.nach > 600, `Last hebt die rohe Dauer über die Frist: ${last.nach}`)
+    assert.ok(last.verspaetung > 400, `Worker meldet die Last: ${last.verspaetung}`)
+    assert.equal(zuSpaet(urteil(last)).length, 0, 'gleichmäßige Läuferlast grün')
+
+    // (c) Absichtlich späte Vorschau ohne Last bleibt rot.
     const spaet = await miss(seite, 900, 0)
-    assert.ok(spaet.verspaetung < 100, `Vergleichstimer pünktlich: ${spaet.verspaetung}`)
+    assert.ok(Number.isFinite(spaet.verspaetung) && spaet.verspaetung < 100, `Worker pünktlich: ${spaet.verspaetung}`)
     assert.equal(zuSpaet(urteil(spaet)).length, 1, 'zu späte Vorschau rot')
 
-    // Späte Vorschau trotz Last: Last wird abgezogen, der Rest bleibt über der Frist.
-    const beides = await miss(seite, 1000, 300)
+    // (c) Späte Vorschau trotz Läuferlast: die Last wird abgezogen, der Rest bleibt über der Frist.
+    const beides = await miss(seite, 1000, 300, workerMitLast(300))
+    assert.ok(beides.verspaetung > 200, `Worker meldet die Last: ${beides.verspaetung}`)
     assert.equal(zuSpaet(urteil(beides)).length, 1, 'zu späte Vorschau unter Last rot')
+
+    // Worker fällt aus (Skriptfehler): keine Verspätung, kein Abzug, die Blockade bleibt rot.
+    // Der Fehler beendet das Warten sofort, nicht erst nach der Ausweichfrist von 1500 ms.
+    const start = Date.now()
+    const ohneWorker = await miss(seite, FRIST, 800, '}{')
+    assert.ok(Date.now() - start < 1800, `Worker-Fehler beendet das Warten: ${Date.now() - start} ms`)
+    assert.equal(ohneWorker.verspaetung, undefined, 'ohne Worker keine Verspätung')
+    assert.equal(zuSpaet(urteil(ohneWorker)).length, 1, 'ohne Worker Blockade rot')
+
+    // Worker antwortet nie: die Ausweichfrist liefert trotzdem eine Messung, ohne Abzug.
+    const stumm = await miss(seite, FRIST, 800, 'onmessage = () => {}')
+    assert.ok(stumm, 'Messung trotz stummem Worker')
+    assert.equal(stumm.verspaetung, undefined, 'stummer Worker: keine Verspätung')
+    assert.equal(zuSpaet(urteil(stumm)).length, 1, 'stummer Worker: Blockade rot')
   } finally {
     await browser.close()
   }

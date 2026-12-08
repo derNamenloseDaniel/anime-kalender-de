@@ -36,8 +36,9 @@ const events = [
   t(900104, '2026-12-03', 'tv', { episode: 2, sender: 'TOGGO plus' }),
   t(900105, '2026-12-07', 'crunchyroll', { episode: 1, time: '19:00' }),
   t(900106, '2026-12-01', 'disneyplus', { releaseType: 'movie' }),
+  t(900107, '2025-11-28', 'crunchyroll', { episode: 2 }),
 ]
-const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm')]
+const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr')]
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 function zeige(favoriten: number[]): string {
@@ -60,10 +61,25 @@ function zeige(favoriten: number[]): string {
   assert.ok(html.includes('Folge 2 · am 03.12.') && html.includes('TOGGO plus'), 'Fernsehen mit Sender')
   assert.ok(!html.includes('Heute Abend'), 'heute 19:00 ist um 18:00 noch nicht erschienen')
   assert.equal((html.match(/als gesehen eintragen/g) ?? []).length, 5, 'je Eintrag ein Knopf „Gesehen“')
+  /* Goldener Rand nur für „Zwei Termine“ (Folge 8 heute 17:30, jetzt 18:00); „Ein Neuer“ (05.12. ohne Uhrzeit) liegt über 24 h zurück. */
+  const karten = html.split('<li').slice(1)
+  const karte = (name: string) => karten.find((k) => k.includes(name)) ?? ''
+  assert.ok(karte('Zwei Termine').startsWith(' data-frisch="1"'), `frisch: Kennzeichen am Eintrag: ${karte('Zwei Termine').slice(0, 200)}`)
+  assert.ok(karte('Zwei Termine').includes('border-ak-favorit-rand ring-1 ring-ak-favorit-rand'), 'frisch: goldener Rand und Ring')
+  assert.ok(karte('Zwei Termine').includes('<span class="sr-only">Neu in den letzten 24 Stunden:</span>'), 'frisch: Vorlesetext')
+  assert.equal(karten.filter((k) => k.includes('data-frisch')).length, 1, 'nur eine Karte ist frisch')
+  assert.ok(!karte('Ein Neuer').includes('favorit-rand') && !karte('Ein Neuer').includes('sr-only'), 'nicht frisch: kein Goldrand, kein Vorlesetext')
 }
 {
   speicher.set('gesehenBis', JSON.stringify({ 900101: 1, 900102: 8, 900103: 1, 900104: 2 }))
   assert.ok(zeige([900101, 900102, 900103, 900104]).includes('Du hast nichts verpasst.'), 'alles gesehen: leerer Zustand')
   assert.ok(zeige([]).includes('Markiere Titel mit dem Stern'), 'ohne Favoriten: Hinweis auf den Stern')
+}
+{
+  /* Jahreszahl: im laufenden Jahr weggelassen, sonst angezeigt (`jahr` aus dem heutigen Tag). */
+  speicher.delete('gesehenBis')
+  const html = zeige([900101, 900107])
+  assert.ok(html.includes('Folge 1 · am 05.12.</span>'), `laufendes Jahr ohne Jahreszahl: ${html}`)
+  assert.ok(html.includes('Folge 2 · am 28.11.2025</span>'), 'Vorjahr mit Jahreszahl')
 }
 console.log('check-verpasst-ansicht: ok')

@@ -190,6 +190,17 @@ export function neuAnstossenVon(gh, repo, n) {
   }
 }
 
+/** Labels und Kommentare am PR (Issues-Schnittstelle): Merger-Label, Nachprüfung, Konflikt-Alarm (`nacht-merger-konflikt.mjs`). */
+export function labelWelt(gh, repo) {
+  return {
+    // Das Label entsteht beim ersten Setzen von selbst (Labels-Schnittstelle legt Unbekanntes an)
+    markiere: (nummer, label) => gh(['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/labels`, '-f', `labels[]=${label}`]),
+    // Text nur über -f (kein Shell), Label-Name ohne Sonderzeichen
+    kommentiere: (nummer, text) => gh(['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/comments`, '-f', `body=${text}`, '--jq', '.id']),
+    labelEntfernen: (nummer, label) => gh(['api', '-X', 'DELETE', `repos/${repo}/issues/${nummer}/labels/${label}`]),
+  }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -262,8 +273,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       mergeMit5xxPruefung(gh, pr)
       gemergt.add(pr.nummer)
     },
-    // Das Label entsteht beim ersten Setzen von selbst (Labels-Schnittstelle legt Unbekanntes an)
-    markiere: (nummer, label) => gh(['api', '-X', 'POST', `repos/${repo}/issues/${nummer}/labels`, '-f', `labels[]=${label}`]),
+    ...labelWelt(gh, repo),
     // Der Lauf `PR-Prüfer #<PR> <sha>` (run-name in pr-pruefer.yml) steht schon in der Warteschlange oder läuft: ein zweiter Start bräche ihn ab (concurrency)
     pruefungLaeuft: (nummer) => laeuftSchon(JSON.parse(gh(['run', 'list', '--workflow', 'pr-pruefer.yml', '--limit', '100', '--json', 'displayTitle,status'])), nummer),
     uebernahmeAnstossen: (nummer, kopf) => gh(['workflow', 'run', 'pr-pruefer.yml', '--ref', 'main', '-f', `pr=${nummer}`, '-f', `sha=${kopf}`]),

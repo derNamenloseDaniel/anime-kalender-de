@@ -97,7 +97,9 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
     assert.equal(zuSpaet(urteil(spaet)).length, 1, 'zu späte Vorschau rot')
 
     // (c) Späte Vorschau trotz Läuferlast: die Last wird abgezogen, der Rest bleibt über der Frist.
-    const beides = await miss(seite, 1000, 300, workerMitLast(300))
+    // 1250 ms: bleibt unter der Abbruchgrenze von 1500 ms und lässt 350 ms Spielraum für echte Läuferlast, die der Worker
+    // zusätzlich misst (bei 1000 ms waren es nur 100 ms: Kette 6320 am 08.12.2026 rot, bereinigt unter 600 ms).
+    const beides = await miss(seite, 1250, 300, workerMitLast(300))
     assert.ok(beides.verspaetung > 200, `Worker meldet die Last: ${beides.verspaetung}`)
     assert.equal(zuSpaet(urteil(beides)).length, 1, 'zu späte Vorschau unter Last rot')
 

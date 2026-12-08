@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url'
 
 const WURZEL = process.argv[2] ?? tmpdir()
 const REPO = resolve(import.meta.dirname, '..')
-const KOPIEN = ['check-logic-alle.mjs', 'arbeiterpool.mjs', 'bau-umgebung.mjs', 'liste-pruefen.mjs', 'sperre-umgebung.mjs', 'check-logic-vollstaendig.mjs', 'bestand-sperre.cjs', 'git-stand-wache.mjs', 'pr-basis.mjs', 'check-logic-historie.mjs', 'pruefung-ort.mjs', 'tests-teil.mjs']
+const KOPIEN = ['check-logic-alle.mjs', 'arbeiterpool.mjs', 'bau-umgebung.mjs', 'liste-pruefen.mjs', 'sperre-umgebung.mjs', 'check-logic-vollstaendig.mjs', 'bestand-sperre.cjs', 'git-stand-wache.mjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'check-logic-historie.mjs', 'pruefung-ort.mjs', 'tests-teil.mjs']
 
 const gitIn = (ordner) => (...args) =>
   execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: ordner, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
@@ -31,6 +31,13 @@ function waechter(erwartet) {
   ].join('\n')
 }
 
+/** Prüfung für PR nach zug: main liegt schon da (origin/main nach dem Holen der Historie oder refs/ratsche/main aus vorladeMain), bevor sie startet. */
+const MAIN_WAECHTER = [
+  "import { execFileSync } from 'node:child_process'",
+  "try { const ok = ['refs/remotes/origin/main', 'refs/ratsche/main'].some((r) => { try { execFileSync('git', ['rev-parse', '--verify', '--quiet', r + '^{commit}'], { stdio: 'ignore' }); return true } catch { return false } }); if (!ok) throw 0 } catch { console.error('main nicht vorgeladen'); process.exit(1) }",
+  '',
+].join('\n')
+
 /** Ursprung mit Läufer-Kopien und Wächtern; `linear`: HEAD ohne Merge. Gibt den Ursprungsordner zurück. */
 function baueUrsprung(erwartet, linear) {
   const ordner = mkdtempSync(join(WURZEL, 'basis-vorab-ursprung-'))
@@ -43,6 +50,10 @@ function baueUrsprung(erwartet, linear) {
   writeFileSync(join(ordner, 'w1.mjs'), waechter(erwartet))
   writeFileSync(join(ordner, 'w2.mjs'), waechter(erwartet))
   writeFileSync(join(ordner, 'liste.txt'), 'w1.mjs\nw2.mjs\n')
+  // PR nach zug (tools/ratsche-main.mjs): zwei parallele Prüfungen verlangen das vorgeladene main im eigenen Ref.
+  writeFileSync(join(ordner, 'm1.mjs'), MAIN_WAECHTER)
+  writeFileSync(join(ordner, 'm2.mjs'), MAIN_WAECHTER)
+  writeFileSync(join(ordner, 'liste-zug.txt'), 'm1.mjs\nm2.mjs\n')
   git('add', '-A')
   git('commit', '-q', '-m', 'basis')
   git('checkout', '-q', '-b', 'pr')
@@ -60,29 +71,32 @@ function baueUrsprung(erwartet, linear) {
 }
 
 /** Flacher Klon (Tiefe 1) des Ursprungs; `ursprungKaputt` biegt `origin` auf einen Pfad, den es nicht gibt. */
-function klone(ursprung, ursprungKaputt) {
+function klone(ursprung, ursprungKaputt, ohneMain = false) {
   const klon = mkdtempSync(join(WURZEL, 'basis-vorab-klon-'))
   execFileSync('git', ['clone', '-q', '--depth=1', pathToFileURL(ursprung).href, klon], { windowsHide: true })
   symlinkSync(join(REPO, 'node_modules'), join(klon, 'node_modules'), 'junction')
   if (ursprungKaputt) gitIn(klon)('remote', 'set-url', 'origin', pathToFileURL(join(klon, 'gibt-es-nicht')).href)
+  // Wie der Checkout der Kette (nur der Merge-Ref): kein origin/main im Klon.
+  if (ohneMain) gitIn(klon)('update-ref', '-d', 'refs/remotes/origin/main')
   return klon
 }
 
-function lauf(klon, ereignis) {
+function lauf(klon, ereignis, basisRef = '', liste = 'liste.txt') {
   const env = { ...process.env }
   delete env.CI
   delete env.GITHUB_EVENT_NAME
   if (ereignis) env.GITHUB_EVENT_NAME = ereignis
-  const r = spawnSync(process.execPath, [join(klon, 'tools/check-logic-alle.mjs'), 'liste.txt', 'wegwerf'], { cwd: klon, encoding: 'utf8', env, windowsHide: true })
+  env.GITHUB_BASE_REF = basisRef
+  const r = spawnSync(process.execPath, [join(klon, 'tools/check-logic-alle.mjs'), liste, 'wegwerf'], { cwd: klon, encoding: 'utf8', env, windowsHide: true })
   return { status: r.status, text: `${r.stdout}\n${r.stderr}` }
 }
 
-function fall(titel, { erwartet, linear = false, ereignis, ursprungKaputt = false, zweimal = false }, pruefe) {
+function fall(titel, { erwartet, linear = false, ereignis, ursprungKaputt = false, zweimal = false, basisRef = '', liste = 'liste.txt', ohneMain = false }, pruefe) {
   const ursprung = baueUrsprung(erwartet, linear)
-  const klon = klone(ursprung, ursprungKaputt)
+  const klon = klone(ursprung, ursprungKaputt, ohneMain)
   try {
-    let ergebnis = lauf(klon, ereignis)
-    if (zweimal) ergebnis = lauf(klon, ereignis)
+    let ergebnis = lauf(klon, ereignis, basisRef, liste)
+    if (zweimal) ergebnis = lauf(klon, ereignis, basisRef, liste)
     pruefe(ergebnis)
   } catch (fehler) {
     fehler.message = `${titel}: ${fehler.message}`
@@ -127,4 +141,17 @@ fall('Abruffehler: der Läufer bricht nicht ab, die Prüfung sieht die fehlende 
   assert.doesNotMatch(r.text, GELADEN)
 })
 
+const MAIN_GELADEN = /main für die Ratschen-Grenzen geladen/
+
+fall('PR nach zug ohne origin/main: main vor den parallelen Prüfungen geladen', { erwartet: 'da', ereignis: 'pull_request', basisRef: 'zug', liste: 'liste-zug.txt', ohneMain: true }, (r) => {
+  assert.equal(r.status, 0, r.text)
+  assert.match(r.text, MAIN_GELADEN)
+})
+
+fall('PR nach main: main wird nicht vorgeladen', { erwartet: 'da', ereignis: 'pull_request', basisRef: 'main', ohneMain: true }, (r) => {
+  assert.equal(r.status, 0, r.text)
+  assert.doesNotMatch(r.text, MAIN_GELADEN)
+})
+
+console.log('  ✓ PR nach zug: main vorgeladen (origin/main oder refs/ratsche/main), PR nach main nicht')
 console.log('  ✓ Basis vorab: im PR-Ereignis vor den parallelen Prüfungen geladen; ohne Ereignis, linear und bei Abruffehler stumm')

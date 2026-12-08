@@ -3,7 +3,8 @@ import { nowHhMm, todayIso } from '@shared/time.ts'
 import type { Dataset } from '../../lib/data.ts'
 import { gesehenLesen, gesehenSchreiben } from '../../lib/gesehen.ts'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
-import { VERPASST_BEREICHE, ordneVerpasst, type VerpasstBereich, type VerpasstEintrag } from '../../lib/verpasst.ts'
+import { VERPASST_BEREICHE, frischVerpasst, naechsterWechsel, ordneVerpasst, type VerpasstBereich, type VerpasstEintrag } from '../../lib/verpasst.ts'
+import { useNeuZeichnenUm } from '../../lib/zeitpunkt-takt.ts'
 import { VerpasstKarte } from './VerpasstKarte.tsx'
 
 const UEBERSCHRIFT: Record<VerpasstBereich, TranslationKey> = {
@@ -16,13 +17,17 @@ const UEBERSCHRIFT: Record<VerpasstBereich, TranslationKey> = {
 /**
  * **„Verpasst?“** (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist, in vier Bereichen
  * (`ordneVerpasst`). Gelesen wird bei jedem Zeichnen, damit ein im Panel geänderter Stand nach dem Schließen gilt.
+ * Bleibt der Reiter offen, zeichnet er neu, sobald ein Termin eines Favoriten erscheint oder ein goldener Rand abläuft (`naechsterWechsel`).
  */
 export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favorites: Set<number>; oeffne: (id: number) => void }) {
   const { t } = useLang()
   const [, neuZeichnen] = useState(0)
   const [zuletzt, setZuletzt] = useState<{ id: number; name: string; vorher?: number }>()
   const heute = todayIso()
-  const eintraege = ordneVerpasst(data.events, favorites, gesehenLesen(), heute, nowHhMm())
+  const jetzt = nowHhMm()
+  const jetztMs = Date.now()
+  const eintraege = ordneVerpasst(data.events, favorites, gesehenLesen(), heute, jetzt)
+  useNeuZeichnenUm(naechsterWechsel(data.events, favorites, eintraege, heute, jetzt, jetztMs), () => neuZeichnen((n) => n + 1))
   const setze = (id: number, bis: number | undefined) => {
     gesehenSchreiben(id, bis)
     neuZeichnen((n) => n + 1)
@@ -61,7 +66,7 @@ export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favor
               </h2>
               <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {liste.map((e) => (
-                  <VerpasstKarte key={e.titelId} e={e} data={data} jahr={heute.slice(0, 4)} oeffne={oeffne} gesehen={gesehen} />
+                  <VerpasstKarte key={e.titelId} e={e} frisch={frischVerpasst(e, jetztMs)} data={data} jahr={heute.slice(0, 4)} oeffne={oeffne} gesehen={gesehen} />
                 ))}
               </ul>
             </div>

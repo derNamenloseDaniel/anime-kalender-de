@@ -1,3 +1,4 @@
+import { berlinToUtc } from '@shared/time.ts'
 import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
 import { gezaehlteFolgen, istErschienen } from './gesehen.ts'
 
@@ -107,4 +108,39 @@ function jeTag(termine: ReleaseEvent[]): ReleaseEvent[] {
 
 function anbieterVon(termine: ReleaseEvent[]): string[] {
   return [...new Set(termine.map((e) => anbieterName(e.releaseType === 'disc' ? 'disc' : e.platform, e.sender)))]
+}
+
+/** Wie lange eine Karte als frisch verpasst gilt (goldener Rand, Daniel 07.12.2026): höchstens 24 Stunden. */
+export const FRISCH_MS = 24 * 60 * 60 * 1000
+
+/** Ab wann ein Termin als erschienen gilt, in ms: mit Uhrzeit diese, ohne den Tagesbeginn in Berlin (wie `istErschienen`). */
+const erscheintMs = (e: Pick<ReleaseEvent, 'date' | 'time'>): number => berlinToUtc(e.date, e.time ?? '00:00').getTime()
+
+/** Frisch verpasst: der neueste verpasste Termin erschien höchstens `FRISCH_MS` vor `jetztMs`. */
+export function frischVerpasst(e: VerpasstEintrag, jetztMs: number): boolean {
+  return jetztMs - erscheintMs(e.tage.at(-1)!) <= FRISCH_MS
+}
+
+/**
+ * Nächster Zeitpunkt in ms, an dem sich „Verpasst?“ ändert: ein Termin eines Favoriten erscheint, oder eine Karte ist nicht mehr
+ * frisch. `undefined`, wenn nichts mehr ansteht. Der Reiter plant genau darauf einen Timer statt eines Dauertakts (Mobile Performance).
+ */
+export function naechsterWechsel(
+  termine: readonly ReleaseEvent[],
+  favoriten: ReadonlySet<number>,
+  eintraege: readonly VerpasstEintrag[],
+  heute: string,
+  jetzt: string,
+  jetztMs: number,
+): number | undefined {
+  /* Erst den frühesten per Zeichenkette suchen, nur ihn in ms umrechnen („datum “ ohne Uhrzeit ordnet vor „datum 00:00“, beides Tagesbeginn). */
+  let erster: ReleaseEvent | undefined
+  for (const e of termine) {
+    if (favoriten.has(e.titleId) && !istErschienen(e, heute, jetzt) && (!erster || zeitpunkt(e) < zeitpunkt(erster))) erster = e
+  }
+  let naechster = erster ? erscheintMs(erster) : Infinity
+  for (const e of eintraege) {
+    if (frischVerpasst(e, jetztMs)) naechster = Math.min(naechster, erscheintMs(e.tage.at(-1)!) + FRISCH_MS + 1)
+  }
+  return naechster === Infinity ? undefined : naechster
 }

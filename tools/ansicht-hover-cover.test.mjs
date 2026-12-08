@@ -103,9 +103,9 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
 
     // Worker fällt aus (Skriptfehler): keine Verspätung, kein Abzug, die Blockade bleibt rot.
     // Der Fehler beendet das Warten sofort, nicht erst nach der Ausweichfrist von 1500 ms.
-    const start = Date.now()
+    const start = Date.now() // uhr-echt: misst, dass ein Worker-Fehler das Warten sofort beendet (Wanduhr, keine feste Zeit möglich)
     const ohneWorker = await miss(seite, FRIST, 800, '}{')
-    assert.ok(Date.now() - start < 1800, `Worker-Fehler beendet das Warten: ${Date.now() - start} ms`)
+    assert.ok(Date.now() - start < 1800, `Worker-Fehler beendet das Warten: ${Date.now() - start} ms`) // uhr-echt: Dauer des Wartens im echten Browser
     assert.equal(ohneWorker.verspaetung, undefined, 'ohne Worker keine Verspätung')
     assert.equal(zuSpaet(urteil(ohneWorker)).length, 1, 'ohne Worker Blockade rot')
 

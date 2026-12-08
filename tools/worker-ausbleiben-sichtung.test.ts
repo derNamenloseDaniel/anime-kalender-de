@@ -36,7 +36,7 @@ async function frage(pfad: string, mitBelege = true, methode = 'GET'): Promise<{
   const env = { ...testEnv(neueDatenbank(), 7), ...(mitBelege ? { BELEGE: r2 } : {}) } as unknown as Env
   const r = await worker.fetch(new Request(`https://w.example.invalid${pfad}`, { method: methode }), env, ctx)
   await Promise.all(warten.splice(0))
-  return { status: r.status, body: await r.json().catch(() => null), kopf: r.headers }
+  return { status: r.status, body: await r.json(), kopf: r.headers }
 }
 const neu = () => {
   gehalten.clear()

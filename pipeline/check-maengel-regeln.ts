@@ -1,7 +1,7 @@
 /** Test der Regeltabelle des Mängel-Registers: je Regel Treffer, Ausnahme und Grenzfälle. Die Fortschreibung testet `check-maengel-register.ts`. */
 import type { Release, Title } from '../shared/types.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { WERTUNG_OHNE_ANILIST_EINTRAG } from './lib/maengel-wertung.ts'
+import { WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
 import { alsLookup, bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
 import { franchiseTeile, type FranchiseTeil } from './lib/folgenzahl-erklaerung.ts'
@@ -161,6 +161,11 @@ const ohneWertung = (id: number, ueber: Partial<Title> = {}) => wertungArt(gut(i
 pruefe('wertung: Handliste ohne AniList-Eintrag — 2265 und 2268 sind Ausnahme kein-anilist-eintrag', ohneWertung(2265) === 'wertung:kein-anilist-eintrag' && ohneWertung(2268, { jpYear: 1984 }) === 'wertung:kein-anilist-eintrag')
 pruefe('wertung: Handliste — Nachbarkennungen 2264, 2266, 2267, 2269 bleiben offen', [2264, 2266, 2267, 2269].every((id) => ohneWertung(id) === 'wertung'))
 pruefe('wertung: Handliste — ein Titel der Liste mit Wertung zählt nie (Ausnahme nur bei Lücke)', arten(gut(2265, { score: 70 })).filter((a) => a.startsWith('wertung')).length === 0)
+/* wertungAusnahme direkt: Handliste vor Ankündigung, sonst die Ankündigungs-Ausnahme, sonst keine */
+const begonnen = mitReleases(startAm('2026-01-01', { platform: 'tv', releaseType: 'weekly' }))
+pruefe('wertungAusnahme: Handliste gewinnt auch bei begonnenem Termin und altem Jahr', wertungAusnahme(gut(2265, { score: undefined, jpYear: 1986 }), begonnen) === 'kein-anilist-eintrag')
+pruefe('wertungAusnahme: ohne Handliste fällt sie auf die Ankündigung zurück (eigener Titel, Start in der Zukunft)', wertungAusnahme(gut(5_000_001, { score: undefined }), kontext()) === 'keine-quelle-mit-stimmen' && wertungAusnahme(gut(1, { score: undefined, jpYear: 2026, jpEnd: '2026-11-26' }), mitReleases(startAm('2026-11-26'))) === 'noch-ohne-start')
+pruefe('wertungAusnahme: Nachbarkennung mit begonnenem Termin hat keine Ausnahme', wertungAusnahme(gut(2266, { score: undefined, jpYear: 1986 }), begonnen) === undefined)
 pruefe('wertung: Ratsche — die Handliste hat genau 2 Einträge mit Grund und darf nur sinken', Object.keys(WERTUNG_OHNE_ANILIST_EINTRAG).join() === '2265,2268' && Object.values(WERTUNG_OHNE_ANILIST_EINTRAG).every((g) => g.length > 20))
 pruefe('studio: Treffer', arten(gut(1, { studios: [] })).join() === 'studio')
 /* aniSearch-Zeile (Kennung ab 10 Mio.) wird aus einem Eintrag gebaut: leeres Studio heißt `st` des Eintrags leer. */

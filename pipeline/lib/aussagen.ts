@@ -131,7 +131,8 @@ const ANBIETER: Record<string, { platform: string; kanal?: string }> = {
 }
 
 export function anbieterAus(name: string): { platform: string; kanal?: string } | undefined {
-  return ANBIETER[name.trim().toLowerCase()]
+  const schluessel = name.trim().toLowerCase()
+  return Object.hasOwn(ANBIETER, schluessel) ? ANBIETER[schluessel] : undefined
 }
 
 /** „Jeden Mittwoch um 19:15 Uhr" → „19:15"; ohne Uhrzeit undefined. */

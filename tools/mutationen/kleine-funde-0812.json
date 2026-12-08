@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle unmutiert", "tests": ["npx tsx pipeline/check-crunchyroll-zuordnung.ts", "npx tsx pipeline/check-anbieter-aus.ts"], "aenderungen": [] },
+  { "name": "crunchyroll-dub-je-block.ts:84 altes wörtliches s vorn", "tests": ["npx tsx pipeline/check-crunchyroll-zuordnung.ts"], "aenderungen": [{ "datei": "pipeline/lib/crunchyroll-dub-je-block.ts", "zeile": 84, "suche": "/^\\s*(ovas?|specials?)\\s*$/i", "ersetze": "/^s*(ovas?|specials?)\\s*$/i" }] },
+  { "name": "crunchyroll-dub-je-block.ts:84 altes wörtliches s hinten", "tests": ["npx tsx pipeline/check-crunchyroll-zuordnung.ts"], "aenderungen": [{ "datei": "pipeline/lib/crunchyroll-dub-je-block.ts", "zeile": 84, "suche": "/^\\s*(ovas?|specials?)\\s*$/i", "ersetze": "/^\\s*(ovas?|specials?)s*$/i" }] },
+  { "name": "crunchyroll-dub-je-block.ts:84 Special-Zweig entfernt", "tests": ["npx tsx pipeline/check-crunchyroll-zuordnung.ts"], "aenderungen": [{ "datei": "pipeline/lib/crunchyroll-dub-je-block.ts", "zeile": 84, "suche": "(ovas?|specials?)", "ersetze": "(ovas?)" }] },
+  { "name": "aussagen.ts:135 Prototyp-Nachschlag wie vorher", "tests": ["npx tsx pipeline/check-anbieter-aus.ts"], "aenderungen": [{ "datei": "pipeline/lib/aussagen.ts", "zeile": 135, "suche": "Object.hasOwn(ANBIETER, schluessel) ? ANBIETER[schluessel] : undefined", "ersetze": "ANBIETER[schluessel]" }] },
+  { "name": "aussagen.ts:135 echte Anbieter nie gefunden", "tests": ["npx tsx pipeline/check-anbieter-aus.ts"], "aenderungen": [{ "datei": "pipeline/lib/aussagen.ts", "zeile": 135, "suche": "Object.hasOwn(ANBIETER, schluessel) ? ANBIETER[schluessel] : undefined", "ersetze": "Object.hasOwn(ANBIETER, schluessel) ? undefined : ANBIETER[schluessel]" }] },
+  { "name": "aussagen.ts:134 ohne trim", "tests": ["npx tsx pipeline/check-anbieter-aus.ts"], "aenderungen": [{ "datei": "pipeline/lib/aussagen.ts", "zeile": 134, "suche": "name.trim().toLowerCase()", "ersetze": "name.toLowerCase()" }] }
+]

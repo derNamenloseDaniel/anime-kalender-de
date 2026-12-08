@@ -4,7 +4,10 @@
  */
 import { aelteste, baueWarteschlange, fragWarteschlange, type LaufHilfen, mitTitelAusAntwort, standOhneKopf, warteschlangeZeile } from './lib/adn-katalog-warteschlange.ts'
 import type { AdnListenEintrag, AdnVideo } from './lib/adn-folgen.ts'
-import { mitUngepruftenAlten } from './lib/adn-sprachriegel.ts'
+import { mitUngepruftenAlten, schreibeArchiv } from './lib/adn-sprachriegel.ts'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -59,7 +62,7 @@ pruefe('Reihenfolge bei Limit 600 gleich dem alten Sortieraufruf', JSON.stringif
 function hilfen(antworten: Record<number, { videos: AdnVideo[]; abbruch?: string }>, zeiten: string[], archiviert: number[]): LaufHilfen {
   return {
     ladeSerie: async (id) => antworten[id] ?? { videos: [] },
-    archiviere: (id) => void archiviert.push(id),
+    archiviere: (id) => (archiviert.push(id), true),
     pause: async () => {},
     jetzt: () => zeiten.shift() ?? 'Z',
     log: () => {},
@@ -186,5 +189,38 @@ pruefe('Logzeile „N gefragt, davon M ohne Antwort“', zeilen.includes('ADN-Ka
   pruefe('leere Antwort: der Eintrag 655 ist der alte (Metadaten aus dem Vorstand)', b.shows.find((s) => s.showId === 655)?.title === 'Alt 655')
 }
 
-console.log(verletzt ? `✖ ${verletzt} Zusicherung(en) verletzt` : '✓ adn-katalog-warteschlange: 47 Zusicherungen erfüllt')
+// Antwort ohne ein einziges vde, obwohl das alte Archiv welche hatte (07.12.2026: 1125, 307, 887, 1319, 1320, 1355 fielen so aus dem Katalog, das Archiv blieb
+// durch `verliertVde` stehen): `archiviere` meldet false. Das ist keine Auskunft über den Rückzug von ADN, sondern zählt wie eine leere Antwort (Ablauffrist).
+{
+  const alt = [1125, 1355, 1400].map((showId) => ({ showId, title: `Alt ${showId}` }))
+  const ohneVde = (id: number): AdnVideo => ({ id, languages: ['vostde'], releaseDate: '2026-10-01T10:00:00Z', show: { id, title: `Alt ${id}` } }) as unknown as AdnVideo
+  const antworten = { 1125: { videos: [ohneVde(1)] }, 1355: { videos: [ohneVde(2), ohneVde(3)] }, 1400: { videos: [ep(9, { id: 1400, title: 'Alt 1400' })] } }
+  const zeilen: string[] = []
+  const h = { ...hilfen(antworten, [], []), archiviere: (id: number) => id === 1400, warn: (t: string) => void zeilen.push(t) }
+  const lauf = await fragWarteschlange(alt.map((a) => ({ id: a.showId, title: a.title })), {}, h)
+  const b = mitUngepruftenAlten(alt, lauf.shows, lauf.auskunft)
+  pruefe('verworfener Abzug ohne vde (1125, 1355): alter Katalogeintrag bleibt', b.shows.map((s) => s.showId).sort().join() === '1125,1355,1400', b.shows.map((s) => s.showId))
+  pruefe('verworfener Abzug: als Abbruch behalten, nichts entfernt', b.entfernt === 0 && b.abbruch === 2, b)
+  pruefe('verworfener Abzug zählt wie eine leere Antwort (Ablauffrist)', [...(lauf.auskunft.leer ?? [])].sort().join() === '1125,1355', [...(lauf.auskunft.leer ?? [])])
+  pruefe('verworfener Abzug wird je Serie gemeldet', zeilen.filter((z) => z.includes('1125') || z.includes('1355')).length === 2 && !zeilen.some((z) => z.includes('1400')), zeilen)
+}
+
+// Dasselbe mit der echten Ablage (`schreibeArchiv`, Wegwerf-Ordner): altes Archiv mit vde, Antwort nur mit Untertiteln, danach Frist statt Streichung; Archiv bleibt unverändert.
+{
+  const ordner = mkdtempSync(join(tmpdir(), 'adn-warteschlange-'))
+  try {
+    const alteVideos = [{ id: 1, languages: ['vostde', 'vde'], releaseDate: '2026-10-01T10:00:00Z', show: { id: 1125, title: 'Demon Slave' } }]
+    schreibeArchiv(ordner, 1125, alteVideos)
+    const vorher = readFileSync(join(ordner, '1125.json.gz'))
+    const nurUntertitel = [{ ...alteVideos[0], languages: ['vostde'] }] as unknown as AdnVideo[]
+    const h = { ...hilfen({ 1125: { videos: nurUntertitel } }, [], []), archiviere: (id: number, v: AdnVideo[]) => schreibeArchiv(ordner, id, v), warn: () => {} }
+    const lauf = await fragWarteschlange([{ id: 1125, title: 'Demon Slave' }], {}, h)
+    pruefe('echte Ablage: Abzug ohne vde zählt als leer (Frist)', [...(lauf.auskunft.leer ?? [])].join() === '1125', [...(lauf.auskunft.leer ?? [])])
+    pruefe('echte Ablage: das alte Archiv mit vde bleibt unverändert', readFileSync(join(ordner, '1125.json.gz')).equals(vorher))
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
+}
+
+console.log(verletzt ? `✖ ${verletzt} Zusicherung(en) verletzt` : '✓ adn-katalog-warteschlange: 53 Zusicherungen erfüllt')
 process.exit(verletzt ? 1 : 0)

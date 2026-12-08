@@ -3025,6 +3025,11 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081601": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081735": {
       "am": "2026-12-07",
       "vorschlaege": 1
@@ -3124,9 +3129,17 @@
       "am": "2026-12-08",
       "vorschlaege": 2
     },
+    "1082382": {
+      "am": "2026-12-08",
+      "vorschlaege": 1
+    },
     "1082389": {
       "am": "2026-12-08",
       "vorschlaege": 1
+    },
+    "1082404": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
     },
     "1082439": {
       "am": "2026-12-08",
@@ -24269,6 +24282,69 @@
       "artikelId": "1082364",
       "artikel": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
       "quelle": "https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "Die zweite Staffel von »Gachiakuta« wird nach aktueller Planung im Laufe des Jahres 2027 im japanischen Fernsehen ausgestrahlt und bei Crunchyroll im Simulcast gezeigt. Ein konkreter Starttermin steht bislang noch aus.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082404",
+      "artikel": "Zweite Staffel von »Gachiakuta« startet 2027 im Simulcast + Trailer",
+      "quelle": "https://www.anime2you.de/news/1082404/gachiakuta-staffel-2-startet-2027/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "Die 24-teilige erste Staffel der Actionserie steht bereits mit deutscher Sprachausgabe sowie im japanischen Originalton mit deutschen Untertiteln bei Crunchyroll zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082404",
+      "artikel": "Zweite Staffel von »Gachiakuta« startet 2027 im Simulcast + Trailer",
+      "quelle": "https://www.anime2you.de/news/1082404/gachiakuta-staffel-2-startet-2027/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Pokémon: Wild Card",
+      "zitat": "Der neue Kinofilm »Pokémon: Wild Card« startet nach aktueller Planung im Sommer 2027 in den japanischen Lichtspielhäusern. Eine weltweite Veröffentlichung ist ebenfalls geplant, wobei ein Termin für Deutschland noch aussteht.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082382",
+      "artikel": "Start des Films »Pokémon: Wild Card« steht fest + Teaser",
+      "quelle": "https://www.anime2you.de/news/1082382/start-von-pokemon-wild-card/",
       "veroeffentlicht": "2026-12-08",
       "gelesenAm": "2026-12-08"
     }

@@ -1,6 +1,6 @@
 /**
  * Wächter: Wiederholpfad von `fetchJson` (pipeline/lib/util.ts), den `lookupTmdb` für jede TMDB-Anfrage nutzt.
- * 429 und 5xx werden wiederholt (Retry-After in Sekunden, sonst 2^Versuch Sekunden), nach 5 Wiederholungen (6 Anfragen) wird aufgegeben,
+ * 429 und 5xx werden wiederholt (Retry-After in Sekunden, sonst 2^Versuch Sekunden), nach 5 Wiederholungen (6 Anfragen, die Meldung sagt „nach 6 Versuchen“) wird aufgegeben, Retry-After höchstens RETRY_AFTER_GRENZE_S (60 s),
  * 404/401/403 nie wiederholt. Kein Netz, kein Schlüssel, kein echtes Warten: Fake-fetch und eingespeiste Schlaf-Funktion. Aufruf: `check:logic`.
  */
 import { fetchJson } from './lib/util.ts'
@@ -59,6 +59,16 @@ try {
     gleich(`retry-after "${ra}" gilt als fehlend (Wartezeit 1000)`, waren, [1000])
   }
 
+  // Obergrenze für Retry-After (60 s): knapp darunter, genau, knapp darüber, weit darüber; gekappt wird gewartet, nicht aufgegeben
+  for (const [ra, soll] of [['59', 59000], ['60', 60000], ['61', 60000], ['3600', 60000], ['59.5', 59500]] as const) {
+    spiele([{ status: 429, retryAfter: ra }, { status: 200, json: { ra } }])
+    r = await lauf()
+    gleich(`retry-after "${ra}": Wartezeit ${soll}, dann Erfolg`, [r.wert, anfragen, waren], [{ ra }, 2, [soll]])
+  }
+  spiele([{ status: 503, retryAfter: '86400' }])
+  r = await lauf()
+  gleich('503 mit retry-after 86400 ohne Ende: fünfmal 60 s, 6 Anfragen', [anfragen, waren], [6, [60000, 60000, 60000, 60000, 60000]])
+
   // 5xx werden wiederholt, jede mit eigenem Fall
   for (const code of [500, 502, 503]) {
     spiele([{ status: code }, { status: 200, json: { code } }])
@@ -78,11 +88,11 @@ try {
   spiele([{ status: 429 }])
   r = await lauf()
   gleich('429 ohne Ende: 6 Anfragen, Wartezeiten 1, 2, 4, 8, 16 s', [anfragen, waren], [6, [1000, 2000, 4000, 8000, 16000]])
-  pruefe('Aufgeben: Fehler nennt 429 und 5 Versuche, ohne Schlüssel', (r.fehler ?? '').startsWith('429 nach 5 Versuchen') && !(r.fehler ?? '').includes('ATTRAPPE123'), r.fehler)
+  pruefe('Aufgeben: Fehler nennt 429 und 6 Versuche (Anfragen), ohne Schlüssel', (r.fehler ?? '').startsWith('429 nach 6 Versuchen') && !(r.fehler ?? '').includes('ATTRAPPE123'), r.fehler)
   spiele([{ status: 502 }])
   r = await lauf()
   gleich('502 ohne Ende: ebenfalls 6 Anfragen', [anfragen, waren.length], [6, 5])
-  pruefe('Aufgeben bei 502 nennt 502', (r.fehler ?? '').startsWith('502 nach 5 Versuchen'), r.fehler)
+  pruefe('Aufgeben bei 502 nennt 502', (r.fehler ?? '').startsWith('502 nach 6 Versuchen'), r.fehler)
 
   // Kein Wiederholen bei Client-Fehlern
   for (const code of [400, 401, 403, 404]) {

@@ -25,6 +25,7 @@ import {
 } from './templates.ts'
 import { Ereignisse } from './ereignisse.ts'
 import { ausbleibenMitLog, einmal } from './ausbleiben-messer.ts'
+import { handleSichtungen, SICHTUNGEN_PFAD } from './ausbleiben-sichtung-route.ts'
 import { PUSH_CRON, pushSchnellMitLog, pushStuendlich } from './push-takt.ts'
 import { handlePushAbo, handlePushTest } from './push-abo.ts'
 import { type Env } from './env.ts'
@@ -609,6 +610,8 @@ function routeAbo(request: Request, env: Env, ctx: ExecutionContext, url: URL): 
       return handlePrefsPost(request, env)
     case '/beleg':
       return handleBeleg(request, env, url)
+    case SICHTUNGEN_PFAD:
+      return handleSichtungen(request, env, ctx)
     case '/favorites':
       // GET holt, POST schreibt.
       if (request.method === 'GET') return handleFavoritesGet(request, env)

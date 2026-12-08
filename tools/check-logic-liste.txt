@@ -205,6 +205,7 @@ pipeline/check-cr-doppelt-weg.ts
 pipeline/check-cr-dub-katalog.ts
 pipeline/check-cr-einzelwerk-urteil.ts
 pipeline/check-cr-faellig.ts
+pipeline/check-messer-bestaetigt.ts
 pipeline/check-cr-film-wege.ts
 pipeline/check-cr-folgenzahl-untergrenze.ts
 pipeline/check-cr-folgestaffel.ts

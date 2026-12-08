@@ -1,6 +1,6 @@
 /**
  * Zusicherungen zum Herkunftsland (`land`) im Hauptbestand: nur ≠ JP, nur aus AniList, nie bei synthetischer Kennung.
- * Hintergrund: daniel-zum-abarbeiten/berichte/herkunftsland-messung.md (09.10.2026). Läuft in `check:logic`; der Bestandsteil steht in `check-herkunftsland-bestand.ts`.
+ * Hintergrund: daniel-zum-abarbeiten/berichte/2026-10/herkunftsland-messung.md (09.10.2026). Läuft in `check:logic`; der Bestandsteil steht in `check-herkunftsland-bestand.ts`.
  */
 import { landAusAnilist, titleFromMedia } from './bau/titel-hilfen.ts'
 import { landFehler } from './lib/pruefung.ts'

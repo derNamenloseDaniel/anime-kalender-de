@@ -1,0 +1,316 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": []
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:31 Attribute: ohne GIT_ATTR_SOURCE",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "{ env: { GIT_ATTR_SOURCE: attrQuelle } }",
+        "ersetze": "{ env: {} }",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:43 Attribute: die des PR statt der Basis",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "mergeBaum(git, kopf, basisSha, basisSha)",
+        "ersetze": "mergeBaum(git, kopf, basisSha, kopf)",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:68 Vorgänger: Baumvergleich entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "m.sauber && m.baum ===",
+        "ersetze": "m.sauber || m.baum ===",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:16 Vorgänger: Tiefe 0",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "export const VORGAENGER_TIEFE = 3",
+        "ersetze": "export const VORGAENGER_TIEFE = 0",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs",
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:109 Trockenlauf pusht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "if (trocken) return { art: 'trocken', unionDateien: p.unionDateien }",
+        "ersetze": "if (false) return null",
+        "zeile": 109
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-union.mjs:106 Kopfprüfung entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-union.mjs",
+        "suche": "if (kopf !== pr.kopf) return { art: 'kopf', jetzt: kopf }",
+        "ersetze": "if (false) return null",
+        "zeile": 106
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-union.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:63 Freigabe: Urteil am Kopf entscheidet nicht mehr",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "if (eigen.urteilDa) return",
+        "ersetze": "if (eigen.frei) return",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:66 Freigabe: Vorgänger ohne Urteil bricht ab",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "if (!f.urteilDa) continue",
+        "ersetze": "if (!f.urteilDa) break",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:67 Freigabe: aendern am Vorgänger übersprungen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "if (!f.frei) return { frei: false, weg: null, grund: `${f.grund} am Vorgänger-Kopf ${v.slice(0, 9)}` }",
+        "ersetze": "if (!f.frei) continue",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:168 Nachzug: Fork zugelassen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "if (pr.fremd === true) return 'Zweig aus einem Fork: nicht nachziehbar'",
+        "ersetze": "if (false) return null",
+        "zeile": 206
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:170 Nachzug: Workflow-PR zugelassen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "if (workflow !== undefined) return `berührt ${workflow}: Workflow-PR nur von Hand`",
+        "ersetze": "if (false) return null",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:172 Nachzug: ohne Freigabe",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "return frei.frei ? null : `nicht abgenommen (${frei.grund})`",
+        "ersetze": "return null",
+        "zeile": 210
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger-wahl.mjs:160 nurDirty: auch BLOCKED",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-wahl.mjs",
+        "suche": "pr.mergeStateStatus === 'DIRTY' && vorabGrund",
+        "ersetze": "pr.mergeStateStatus !== 'CLEAN' && vorabGrund",
+        "zeile": 198
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:338 Ablauf: Riegel zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "  z.nachzuege += 1\n  welt.zeile(nachzugZeile(pr, r))",
+        "ersetze": "  welt.zeile(nachzugZeile(pr, r))",
+        "zeile": 361
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:326 Ablauf: Vorgänger nie gefragt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "if (nachzugGrund(voll)?.startsWith('nicht abgenommen'))",
+        "ersetze": "if (false)",
+        "zeile": 349
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:257 Ablauf: Kandidat ohne Vorgänger-Prüfung",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "if (urteil.freigabeFehlt === true) {",
+        "ersetze": "if (false) {",
+        "zeile": 264
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs:371 Ablauf: DIRTY-PRs auf main nie nachgezogen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)",
+        "ersetze": "",
+        "zeile": 468
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/nacht-merger.mjs Ablauf: DIRTY-PRs auf zug nie nachgezogen (Auftrag C)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "zugNachzug(welt, z, dirty.filter(aufZug))",
+        "ersetze": "zugNachzug(welt, z)",
+        "zeile": 467
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-dirty.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/orchester-monitor.mjs:82 Monitor: Grenze ohne Check-Lauf um eins zu spät",
+    "aenderungen": [
+      {
+        "datei": "tools/orchester-monitor.mjs",
+        "suche": "minuten >= OHNE_CHECK_MIN",
+        "ersetze": "minuten > OHNE_CHECK_MIN",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/orchester-monitor.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/orchester-monitor.mjs:18 Monitor: 9 statt 10 min",
+    "aenderungen": [
+      {
+        "datei": "tools/orchester-monitor.mjs",
+        "suche": "export const OHNE_CHECK_MIN = 10",
+        "ersetze": "export const OHNE_CHECK_MIN = 9",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/orchester-monitor.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/orchester-monitor.mjs:35 Monitor: Klartext als Antwort durchgereicht",
+    "aenderungen": [
+      {
+        "datei": "tools/orchester-monitor.mjs",
+        "suche": "throw new Error(`gh ${args.slice(0, 2).join(' ')}: Antwort ist kein JSON",
+        "ersetze": "return text; throw new Error(`gh ${args.slice(0, 2).join(' ')}: Antwort ist kein JSON",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/orchester-monitor.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/orchester-monitor.mjs:77 Monitor: DIRTY nicht gemeldet",
+    "aenderungen": [
+      {
+        "datei": "tools/orchester-monitor.mjs",
+        "suche": "if (p.mergeable_state === 'dirty') {",
+        "ersetze": "if (false) {",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node tools/orchester-monitor.test.mjs"
+    ]
+  }
+]

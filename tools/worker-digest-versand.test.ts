@@ -1,7 +1,7 @@
 /**
  * **Digest und Cron unter 50 Unteraufrufen** (15.10.2026): Die Free-Stufe erlaubt 50 Unteraufrufe je Worker-Aufruf,
  * D1 zählt mit. Vorher kostete jeder Abonnent drei; ab 15 brach der Versand ab und schrieb kein `send_log`
- * (daniel-zum-abarbeiten/berichte/digest-subrequest-grenze.md). Geprüft: Versand per Resend-Stapel, gebündelte
+ * (daniel-zum-abarbeiten/berichte/2026-10/digest-subrequest-grenze.md). Geprüft: Versand per Resend-Stapel, gebündelte
  * Schreibabfragen, eigener Cron-Trigger für den Digest, Abmeldelink und List-Unsubscribe in jeder Mail.
  *
  * Aufruf: `npx tsx tools/worker-digest-versand.test.ts`

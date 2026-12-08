@@ -11,9 +11,11 @@
  *  4. die Prüfkette (`PR-Prüfkette`) ist am aktuellen Kopf grün, kein anderer Check rot, wartend oder abgebrochen
  *  5. Freigabe für genau diesen Kopf: jüngstes CI-Urteil „ok“ zu seinem Kurz-Hash, oder der Nachtrag des Inhabers
  *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
- *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE
+ *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE. DIRTY allein (`nurDirty`) ist ein Nachzug-Fall: abgenommen
+ *     (`nachzugGrund`), zieht der Läufer die Basis mit Union-Treiber nach (07.12.2026); die Freigabe zählt dann über den Vorgänger-Kopf (`freigabe`)
+ *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze und die Prüfkette endete SUCCESS (`zugTorGruende`)
  */
-import { entscheide } from './abnahme-freigabe.mjs'
+import { INHABER, PRAEFIX, entscheide } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 
@@ -35,22 +37,38 @@ export const urteilIstOk = (titel) => /^ok(,|$)/.test(titel) && !/rot/i.test(tit
 /** Gibt es einen Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) zu genau diesem Kopf? Eine Regel für Nacht-Merger und liegegut. */
 export const hatNachtrag = (kommentare, kopf) => kommentare.some((k) => entscheide({ autor: k.login, assoziation: k.assoc, text: k.body, kopf }).art === 'frei')
 
-/**
- * Freigabe für `kopf` aus den Kommentaren (`{ login, assoc, at, body }`): { frei, weg, grund }.
- * Der Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) gibt frei; sonst entscheidet das jüngste CI-Urteil zu diesem Kopf.
- */
-export function freigabe(kommentare, kopf) {
-  if (hatNachtrag(kommentare, kopf)) return { frei: true, weg: 'nachtrag', grund: 'Nachtrag des Dirigenten zum Kopf' }
+/** Freigabe genau für `kopf` wie `freigabe`, dazu `urteilDa`: es gibt ein Urteil oder einen Nachtrag zu diesem Kopf (dann entscheidet er, kein Vorgänger). */
+function freigabeKopf(kommentare, kopf) {
+  if (hatNachtrag(kommentare, kopf)) return { frei: true, urteilDa: true, weg: 'nachtrag', grund: 'Nachtrag des Dirigenten zum Kopf' }
   const urteile = kommentare
     .filter((k) => k.login === PRUEFER_LOGIN)
     .map((k) => ({ at: k.at, treffer: URTEIL.exec(k.body) }))
     .filter((u) => u.treffer !== null && kopf.startsWith(u.treffer[1]))
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
   const letztes = urteile.at(-1)
-  if (letztes === undefined) return { frei: false, weg: null, grund: 'kein Prüfer-Urteil zu diesem Kopf (alter Kopf oder noch nicht geprüft)' }
+  if (letztes === undefined) return { frei: false, urteilDa: false, weg: null, grund: 'kein Prüfer-Urteil zu diesem Kopf (alter Kopf oder noch nicht geprüft)' }
   const titel = letztes.treffer[2].trim()
-  if (!urteilIstOk(titel)) return { frei: false, weg: null, grund: `Prüfer-Urteil „${titel}“` }
-  return { frei: true, weg: 'pruefer', grund: 'Prüfer-Urteil ok zum Kopf' }
+  if (!urteilIstOk(titel)) return { frei: false, urteilDa: true, weg: null, grund: `Prüfer-Urteil „${titel}“` }
+  return { frei: true, urteilDa: true, weg: 'pruefer', grund: 'Prüfer-Urteil ok zum Kopf' }
+}
+
+/**
+ * Freigabe für `kopf` aus den Kommentaren (`{ login, assoc, at, body }`): { frei, weg, grund }.
+ * Der Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) gibt frei; sonst entscheidet das jüngste CI-Urteil zu diesem Kopf.
+ * `vorgaenger` (Union-Nachzug, 07.12.2026): Köpfe, von denen `kopf` nur ein reiner Basis-Merge ist (nachgerechnet von `vorgaengerKette` in
+ * `nacht-merger-union.mjs`), der nächste zuerst. Hat `kopf` selbst weder Urteil noch Nachtrag, zählt der nächste Vorgänger, der eins hat;
+ * ist das nicht frei, bleibt es nicht frei.
+ */
+export function freigabe(kommentare, kopf, vorgaenger = []) {
+  const eigen = freigabeKopf(kommentare, kopf)
+  if (eigen.urteilDa) return { frei: eigen.frei, weg: eigen.weg, grund: eigen.grund }
+  for (const v of vorgaenger) {
+    const f = freigabeKopf(kommentare, v)
+    if (!f.urteilDa) continue
+    if (!f.frei) return { frei: false, weg: null, grund: `${f.grund} am Vorgänger-Kopf ${v.slice(0, 9)}` }
+    return { frei: true, weg: f.weg, grund: `${f.grund.replace(/ zum Kopf$/, '')} zum Vorgänger-Kopf ${v.slice(0, 9)}, Kopf ${kopf.slice(0, 9)} nur Basis-Merge` }
+  }
+  return { frei: false, weg: null, grund: eigen.grund }
 }
 
 const ERFOLG = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL'])
@@ -92,6 +110,112 @@ export function ketteStand(rollup) {
 }
 
 /**
+ * Tor am PR nach `zug` (Daniel 07.12.2026: „in zug darf nur gemerged werden, wenn alles grün ist“, „aktuellen stand vom zug mergen dann alle
+ * checks grün, erst dann ist merge in zug erlaubt“). Eine Regel für beide Tore: `kandidat` hier (Nacht-Merger) und `zugSperre` in
+ * `pr-nachrechnen-zug.mjs` (Handweg). Fail closed: (1) der Kopf enthält die zug-Spitze (`compare/zug...<kopf>`: `behind_by` 0, unlesbar = nicht frei);
+ * (2) der neueste Lauf der Prüfkette auf genau diesem Kopf endete SUCCESS (übersprungen, fehlend, laufend, rot = nicht grün).
+ * Prüfer-ok bzw. Übernahme-Urteil zum Kopf prüfen die Tore wie bisher.
+ */
+export const HINTER_ZUG = `Kopf enthält die ${ZUG}-Spitze nicht`
+
+/** null = der neueste Lauf der Prüfkette auf dem Kopf ist SUCCESS; sonst der Grund. */
+export function ketteErfolgGrund(rollup) {
+  const pflicht = neuesteJeCheck(rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
+  if (pflicht.length === 0) return `Check „${PFLICHT_CHECK}“ fehlt am Kopf`
+  const nicht = pflicht.find((c) => c.status !== 'COMPLETED' || c.conclusion !== 'SUCCESS')
+  if (nicht === undefined) return null
+  if (nicht.status !== 'COMPLETED') return `Check „${PFLICHT_CHECK}“ läuft noch`
+  return `Check „${PFLICHT_CHECK}“ ${nicht.conclusion === 'SKIPPED' ? 'übersprungen (SKIPPED), nicht grün' : `endete ${nicht.conclusion || 'ohne Ergebnis'}`}`
+}
+
+/** Grund zu `hinter` (Commits, die zug dem Kopf voraus hat; keine ganze Zahl = unlesbar); null = Kopf enthält die zug-Spitze. */
+export function hinterZugGrund(hinter) {
+  if (!Number.isInteger(hinter) || hinter < 0) return `${ZUG}-Stand am Kopf unlesbar (compare ${ZUG}...Kopf), nicht frei`
+  return hinter === 0 ? null : `${HINTER_ZUG} (${hinter} Commits dahinter): ${ZUG} nachziehen, dann Kette und Urteil am neuen Kopf`
+}
+
+/** Alle Gründe des Tors, Prüfkette zuerst (leer = frei). */
+export const zugTorGruende = ({ hinter, rollup }) => [ketteErfolgGrund(rollup), hinterZugGrund(hinter)].filter((g) => g !== null)
+
+/** Fehlt nur Punkt 1 (Kopf hinter zug)? Dann genügt ein Nachzug. */
+export const nurHinterZug = (gruende) => gruende.length > 0 && gruende.every((g) => g.startsWith(HINTER_ZUG))
+
+/**
+ * Nachzug auf zug, immer nur ein Kandidat unterwegs (Auftrag C, Daniel 07.12.2026: „der zug darf nicht blockiert werden“, „zug wird nicht unnötig
+ * blockiert, und verspätet sich nicht“). Anlass: der Lauf vom 07.12. 17:10Z zog zug in 6215, 6216 und 6217 zugleich nach; nach dem ersten Merge
+ * lagen die anderen wieder hinter zug, ihre Ketten waren umsonst.
+ */
+
+/** War der PR schon einmal abgenommen (Prüfer-Urteil „ok“ oder Nachtrag des Inhabers, zu irgendeinem Kopf)? Frische PRs im Bau sind kein Kandidat. */
+export const warAbgenommen = (kommentare) =>
+  kommentare.some((k) => (k.login === INHABER && k.assoc === 'OWNER' && String(k.body).startsWith(PRAEFIX)) || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
+
+/**
+ * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf (`hinterZug` 0) und wartet auf seine Prüfkette (läuft, wartet) oder
+ * auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil, höchstens `URTEIL_FRIST_MS` nach dem Kettenende, gemessen an `jetzt`)? Rote Kette,
+ * übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“ ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach,
+ * fail closed). Fehlt die Kette am Kopf ganz: 'fehlt' (Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
+ */
+export function unterwegs(pr, jetzt) {
+  const nein = (grund) => ({ art: 'nein', grund })
+  const kommentare = pr.kommentare ?? []
+  if (!warAbgenommen(kommentare)) return nein('nie abgenommen')
+  if (pr.hinterZug !== 0) return Number.isInteger(pr.hinterZug) && pr.hinterZug > 0 ? nein(HINTER_ZUG) : { art: 'unklar', grund: `${ZUG}-Stand am Kopf unlesbar` }
+  const eigen = freigabeKopf(kommentare, pr.kopf)
+  if (eigen.urteilDa && !eigen.frei) return nein(eigen.grund)
+  const checks = neuesteJeCheck(pr.checks ?? [])
+  const roteChecks = checks.filter((c) => checkStand(c) === 'rot').map(checkName)
+  if (roteChecks.length > 0) return nein(`Check rot: ${roteChecks.join(', ')}`)
+  const erfolg = ketteErfolgGrund(checks)
+  if (erfolg === null) return eigen.urteilDa ? nein('Kette grün, Urteil zum Kopf da') : urteilWartet(checks, jetzt, pr)
+  if (checks.every((c) => checkName(c) !== PFLICHT_CHECK)) return { art: 'fehlt' }
+  if (/läuft noch$/.test(erfolg)) return { art: 'ja', grund: 'wartet auf die Prüfkette' }
+  return nein(erfolg)
+}
+
+/**
+ * Fristen für „unterwegs“ (Nachbesserung zu Auftrag C, 07.12.2026). Anlass: PR 6219 um 19:15:11Z per Union nachgezogen (1d886a88f -> 429a72a47);
+ * am neuen Kopf entstand nie ein Lauf „PR-Prüfkette“, auch nicht nach Schließen und Wiederöffnen um 19:27Z (GitHub legte ab 19:14:51Z im Repo keine
+ * Läufe an). Ohne Frist bliebe er für immer unterwegs und kein PR käme mehr nach zug. Fail closed bleibt: ohne grüne Kette am Kopf kein Merge.
+ */
+export const KETTE_FEHLT_FRIST_MS = 15 * 60 * 1000
+export const URTEIL_FRIST_MS = 60 * 60 * 1000
+
+/** Kette grün, Urteil zum Kopf fehlt: unterwegs, außer die Kette endete vor mehr als `URTEIL_FRIST_MS` (Ende oder Uhr unlesbar: wartet wie bisher). */
+function urteilWartet(checks, jetzt, pr) {
+  const ende = Date.parse(checks.find((c) => checkName(c) === PFLICHT_CHECK)?.completedAt ?? '')
+  if (!(jetzt - ende > URTEIL_FRIST_MS)) return { art: 'ja', grund: 'wartet auf das Prüfer-Urteil' }
+  return { art: 'nein', grund: 'Urteil fehlt seit über 60 min', zeile: `URTEIL FEHLT #${pr.nummer} Kopf ${String(pr.kopf).slice(0, 9)}: Kette grün seit über 60 min, kein Prüfer-Urteil zum Kopf; nicht mehr unterwegs` }
+}
+
+/**
+ * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (`unterwegs` → art 'fehlt'). `kopfZeit` = Committer-Datum des Kopfes (der Nachzug-Commit), `angestossen` =
+ * jüngstes Wiederöffnen des PR (zählt nur ab `kopfZeit`). Kopf jünger als 15 min: 'ja'. Danach einmal 'anstossen' (der Läufer schließt und öffnet den
+ * PR, Typ reopened in pr-pruefung.yml); 15 min nach dem Anstoß ohne Lauf: 'nein' (der nächste Kandidat darf nachziehen, der PR bleibt offen und
+ * unvermergt). Kopf-Zeit unlesbar: 'unklar'.
+ */
+export function ketteFehltUrteil({ kopfZeit, angestossen }, jetzt, nummer, kopf) {
+  const k = Date.parse(kopfZeit ?? '')
+  if (!Number.isFinite(k) || !Number.isFinite(jetzt)) return { art: 'unklar', grund: 'Commit-Zeit des Kopfes unlesbar' }
+  if (jetzt - k < KETTE_FEHLT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette fehlt, Kopf jünger als 15 min' }
+  const a = Date.parse(angestossen ?? '')
+  // `spaet`: scheitert der Anstoß, endet „unterwegs“ trotzdem 30 min nach dem Kopf-Commit (sonst hinge der Zug wieder, z. B. Token ohne Schreibrecht)
+  if (!Number.isFinite(a) || a < k) return { art: 'anstossen', grund: 'Prüfkette fehlt, neu angestoßen', spaet: jetzt - k >= 2 * KETTE_FEHLT_FRIST_MS }
+  if (jetzt - a < KETTE_FEHLT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette fehlt, neu angestoßen vor weniger als 15 min' }
+  return { art: 'nein', grund: 'Prüfkette fehlt nach dem Neuanstoß', zeile: `KETTE FEHLT #${nummer}: nicht mehr unterwegs (keine Prüfkette am Kopf ${String(kopf).slice(0, 9)}, 15 min nach dem Neuanstoß)` }
+}
+
+/**
+ * Fahrt-PR (zug-fahrt → main): null = seine Prüfkette ist fertig (gleich wie); sonst der Grund, warum ein Nachzug auf zug wartet. Ohne `neuesteJeCheck`:
+ * ein laufender Lauf ist dort immer der neueste, „irgendeiner läuft“ ist also dieselbe Frage.
+ */
+export function fahrtWartetGrund(rollup) {
+  const fahrtKette = (rollup ?? []).filter((c) => checkName(c) === PFLICHT_CHECK)
+  if (fahrtKette.length === 0) return `„${PFLICHT_CHECK}“ noch nicht gestartet`
+  return fahrtKette.some((c) => checkStand(c) === 'laeuft') ? `„${PFLICHT_CHECK}“ läuft oder wartet` : null
+}
+
+/**
  * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug` und Ausnahmen auf main (Label `ausnahme`);
  * die Fahrt selbst (`zug-fahrt` auf main) mergt `zug-fahrt.yml`. Schalter aus: null (wie vorher). null = Basis in Ordnung.
  */
@@ -119,8 +243,10 @@ export function vorabGrund(pr) {
 }
 
 /**
- * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus }.
- * Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt.
+ * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus,
+ * vorgaenger?, hinterZug? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt (der Läufer prüft dann Vorgänger-Köpfe).
+ * Basis zug bei gelegtem Schalter: zuletzt das Tor am PR (`zugTorGruende`, `hinterZug` = behind_by aus `compare/zug...<kopf>`); `hinterZug: true` im
+ * Ergebnis heißt, nur der zug-Stand fehlt (der Läufer zieht dann zug nach, höchstens einen PR je Lauf).
  */
 export function kandidat(pr) {
   const nein = (grund) => ({ kandidat: false, grund })
@@ -131,9 +257,32 @@ export function kandidat(pr) {
   if (workflow !== undefined) return nein(`berührt ${workflow}: Workflow-PR nur von Hand`)
   const kette = ketteStand(pr.checks)
   if (!kette.gruen) return nein(kette.grund)
-  const frei = freigabe(pr.kommentare, pr.kopf)
-  if (!frei.frei) return nein(frei.grund)
+  const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
+  if (!frei.frei) return { ...nein(frei.grund), freigabeFehlt: true }
+  if (pr.zugAktiv === true && pr.basis === ZUG) {
+    const tor = zugTorGruende({ hinter: pr.hinterZug, rollup: pr.checks })
+    if (tor.length > 0) return { ...nein(tor.join('; ')), hinterZug: nurHinterZug(tor) }
+  }
   return { kandidat: true, grund: `Stufe ${pr.stufe}, ${kette.grund}, ${frei.grund}`, weg: frei.weg }
+}
+
+/**
+ * DIRTY und sonst nichts, was die Liste schon abweist? Dann prüft der Läufer einen Union-Nachzug (`nachzugGrund`). Daten-PRs, Entwürfe, falsche Basis
+ * und fehlende Review bleiben Abweisungen wie bisher.
+ */
+export const nurDirty = (pr) => pr.mergeStateStatus === 'DIRTY' && vorabGrund({ ...pr, mergeStateStatus: 'CLEAN' }) === null
+
+/**
+ * Darf der Merger die Basis in einen DIRTY-PR mergen und pushen (Union-Nachzug, 07.12.2026)? null = ja, sonst der Grund. Nur abgenommene PRs
+ * (Freigabe zum Kopf oder zu einem Vorgänger, von dem der Kopf nur ein Basis-Merge ist): in einen Zweig, an dem noch gebaut wird, pusht er nie.
+ * Die Kette zählt hier nicht: ein PR mit Konflikt bekommt keine (pull_request-Läufe brauchen den Merge-Ref), sie läuft nach dem Nachzug neu.
+ */
+export function nachzugGrund(pr) {
+  if (pr.fremd === true) return 'Zweig aus einem Fork: nicht nachziehbar'
+  const workflow = pr.pfade.find((p) => p.startsWith(WORKFLOW_ORDNER))
+  if (workflow !== undefined) return `berührt ${workflow}: Workflow-PR nur von Hand`
+  const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
+  return frei.frei ? null : `nicht abgenommen (${frei.grund})`
 }
 
 /** Reihenfolge der Kandidaten: bei rotem Bestandsbau zuerst die, die ihn beheben wollen; sonst der älteste PR zuerst. */

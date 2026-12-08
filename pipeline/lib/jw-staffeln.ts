@@ -5,7 +5,7 @@
  * in der Serie" — daran scheiterte die Vertrauensregel bei Mehrteilern (95,5 %, `lib/jw-vertrauen.ts`).
  *
  * Hier werden die Staffeln nur gesammelt. Eine Regel für Mehrteiler gibt es erst, wenn eine Messung wie im Bericht
- * `daniel-zum-abarbeiten/berichte/justwatch-vertrauen-2026-10-11.md` mindestens 98 % bei n ≥ 50 zeigt.
+ * `daniel-zum-abarbeiten/berichte/2026-10/justwatch-vertrauen-2026-10-11.md` mindestens 98 % bei n ≥ 50 zeigt.
  */
 
 /** Teil der Suchanfrage (innerhalb des Titelknotens); Filme haben keine Staffeln und bleiben leer. */

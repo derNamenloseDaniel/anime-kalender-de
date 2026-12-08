@@ -12,7 +12,11 @@ export function jahrRang(t: Title): number {
   return (t.jpYear ?? 0) * 100 + ({ WINTER: 1, SPRING: 2, SUMMER: 3, FALL: 4 }[t.jpSeason ?? ''] ?? 0)
 }
 
-/** Alle Titel je Adresse eines Anbieters, die sie mit mindestens einem anderen teilen, in der Reihenfolge der Ausstrahlung. */
+/**
+ * Alle Wege je Adresse eines Anbieters, die `sharedWith` tragen, in der Reihenfolge der Ausstrahlung.
+ * Gewollte Quelle ist allein `sharedWith`: `vermerkeGeteilteAdressen` (bau/geteilte-adressen.ts) setzt es, wenn mindestens zwei Wege
+ * derselben Plattform und Adresse existieren, und läuft in 09-7 unmittelbar vor den Teilseiten. Die Adresse selbst wird hier nicht gezählt.
+ */
 export function geteilteAdressen(
   titles: Map<number, Title>,
   plattform: PlatformId,

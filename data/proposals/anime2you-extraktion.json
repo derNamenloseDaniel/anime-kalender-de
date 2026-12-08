@@ -2894,6 +2894,10 @@
       "am": "2026-12-04",
       "vorschlaege": 2
     },
+    "1080666": {
+      "am": "2026-12-07",
+      "vorschlaege": 2
+    },
     "1080711": {
       "am": "2026-12-04",
       "vorschlaege": 0
@@ -2967,6 +2971,10 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081149": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
     "1081167": {
       "am": "2026-12-06",
       "vorschlaege": 0
@@ -2979,6 +2987,10 @@
       "am": "2026-12-06",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1081266": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
     },
     "1081286": {
       "am": "2026-12-06",
@@ -2996,9 +3008,26 @@
       "am": "2026-12-06",
       "vorschlaege": 0
     },
+    "1081351": {
+      "am": "2026-12-07",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081410": {
       "am": "2026-12-06",
       "vorschlaege": 1
+    },
+    "1081735": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
+    "1081748": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081768": {
+      "am": "2026-12-07",
+      "vorschlaege": 13
     },
     "1081781": {
       "am": "2026-12-06",
@@ -3011,6 +3040,63 @@
     "1081807": {
       "am": "2026-12-06",
       "vorschlaege": 8
+    },
+    "1081852": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081861": {
+      "am": "2026-12-07",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1081868": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
+    "1081884": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
+    },
+    "1081893": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081908": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081921": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1081936": {
+      "am": "2026-12-07",
+      "vorschlaege": 4
+    },
+    "1081959": {
+      "am": "2026-12-07",
+      "vorschlaege": 2
+    },
+    "1081967": {
+      "am": "2026-12-07",
+      "vorschlaege": 10
+    },
+    "1082000": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082004": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082011": {
+      "am": "2026-12-07",
+      "vorschlaege": 0
+    },
+    "1082110": {
+      "am": "2026-12-07",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -3222,7 +3308,8 @@
       "unsicher": "Kein eigener Wochentag für YAIBA genannt, nur die Übernahme des 18:30-Sendeplatzes ab diesem Zeitpunkt.",
       "wochentag": "Donnerstag",
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059541",
       "artikel": "ProSieben MAXX wiederholt »Whole Cake Island«-Arc von »One Piece«",
@@ -3576,7 +3663,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1060030",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 42/2026",
@@ -5075,7 +5163,8 @@
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1059480",
       "artikel": "Starttermin von »YAIBA: Samurai Legend« auf ProSieben MAXX",
@@ -7123,7 +7212,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1062070",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 43/2026",
@@ -8967,7 +9057,8 @@
       "warnungen": [
         "Uhrzeit widerspricht 20:40 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001) – gegenlesen",
-        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 20:40 (Artikel 1066723), 20:40 (Artikel 1075001), 20:40 (Artikel 1078367), 20:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063795",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 44/2026",
@@ -9037,7 +9128,8 @@
       "wochentag": "Freitag",
       "warnungen": [
         "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -9083,7 +9175,8 @@
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
         "Uhrzeit widerspricht 23:55 (Artikel 1065927) – gegenlesen",
-        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen",
+        "Uhrzeit widerspricht 23:55 (Artikel 1065927), 23:55 (Artikel 1080480), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1063716",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt verkürzt zurück",
@@ -10422,7 +10515,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -10446,7 +10540,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen"
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1065927",
       "artikel": "»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück",
@@ -11100,7 +11195,8 @@
       "wochentag": null,
       "warnungen": [
         "Uhrzeit widerspricht 18:25 (Artikel 1059480) – gegenlesen",
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1066723",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 45/2026",
@@ -13048,7 +13144,8 @@
         "Uhrzeit widerspricht 18:30 (Artikel 1066723) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021) – gegenlesen",
         "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143) – gegenlesen",
-        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen",
+        "Uhrzeit widerspricht 18:30 (Artikel 1066723), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367), 18:30 (Artikel 1081768), 18:25 (Artikel 1081768), 18:30 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1068887",
       "artikel": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",
@@ -13139,7 +13236,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1069021",
       "artikel": "Zwei weitere Anime-Neuzugänge ab sofort auf Joyn verfügbar",
@@ -13207,7 +13305,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1069143",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 46/2026",
@@ -19816,7 +19915,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887), 18:25 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -19838,7 +19938,9 @@
       "folgen": "1-3",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:10 (Artikel 1081768) – gegenlesen"
+      ],
       "artikelId": "1078367",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
       "quelle": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -21499,7 +21601,8 @@
       "wochentag": null,
       "warnungen": [
         "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen"
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716) – gegenlesen",
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:40 (Artikel 1081768) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23096,6 +23199,831 @@
       "quelle": "https://www.anime2you.de/news/1081781/undead-unluck-staffel-2-startet-2028/",
       "veroeffentlicht": "2026-12-06",
       "gelesenAm": "2026-12-06"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 20-24 · Montag bis Mittwoch und Freitag um 18:30 Uhr, Donnerstag um 18:25 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Montag bis Mittwoch und Freitag",
+      "folgen": "20-24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 20-24 · Montag bis Mittwoch und Freitag um 18:30 Uhr, Donnerstag um 18:25 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:25",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Donnerstag",
+      "folgen": "20-24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:30 (Artikel 1059541), 18:30 (Artikel 1066723), 06:15 (Artikel 1068887), 18:30 (Artikel 1069021), 18:30 (Artikel 1069143), 18:30 (Artikel 1078367) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Elainas Reise",
+      "zitat": "Elainas Reise ProSieben MAXX · Folge 4-6 · Freitag ab 22:10 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "22:10",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "4-6",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 22:25 (Artikel 1065927), 22:25 (Artikel 1078367) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Akame ga KILL!",
+      "zitat": "Akame ga KILL! ProSieben FUN · Folge 6-7 · Montag ab 20:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:55",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "6-7",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Dororo",
+      "zitat": "Dororo ProSieben FUN · Folge 14-15 · Montag ab 21:45 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": "14-15",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Horizonte: Wunder in Sicht",
+      "zitat": "Pokémon Horizonte: Wunder in Sicht SUPER RTL · Folge 3 · Samstag um 12:55 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "12:55",
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": "Samstag",
+      "folgen": "3",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Beyblade X",
+      "zitat": "Beyblade X TOGGO plus · Folge 128 · Samstag um 20:40 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:40",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "Samstag",
+      "folgen": "128",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 20:45 (Artikel 1060030), 20:45 (Artikel 1062070), 20:45 (Artikel 1063795) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "My Hero Academia: Two Heroes",
+      "zitat": "My Hero Academia: Two Heroes ProSieben MAXX · Freitag um 20:15 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": null,
+      "unsicher": "TV-Ausstrahlung eines Films als Filmhighlight, keine passende Art-Kategorie im Schema; als 'start' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Tokyo Godfathers",
+      "zitat": "Tokyo Godfathers ZDFneo · Sonntag um 16:00 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "16:00",
+      "anbieter": null,
+      "sender": "ZDFneo",
+      "wochentage": "Sonntag",
+      "folgen": null,
+      "unsicher": "TV-Ausstrahlung eines Films als Filmhighlight, keine passende Art-Kategorie im Schema; als 'start' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Dragon Ball DAIMA",
+      "zitat": "Dragon Ball DAIMA TOGGO plus · Wiederholung ab Montag, werktags um 21:15 Uhr",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "ab Montag, werktags",
+      "folgen": null,
+      "unsicher": "Artikel nennt es 'Serienstart', laut Zitat handelt es sich aber um eine Wiederholung.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "YAIBA: Samurai Legend ProSieben MAXX · Folge 24 · Freitag um 18:30 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "18:30",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "24",
+      "unsicher": "Artikel nennt es Staffelfinale; ob danach eine Pause folgt, wird nicht gesagt.",
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 18:25 (Artikel 1059480), 06:15 (Artikel 1068887) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Solo Leveling",
+      "zitat": "Solo Leveling ProSieben MAXX · Folge 25 · Freitag um 23:40 Uhr",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "23:40",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Freitag",
+      "folgen": "25",
+      "unsicher": "Artikel nennt es Letzte Folge; ob die Serie damit endet, wird nicht gesagt.",
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 23:25 (Artikel 1063716), 23:20 (Artikel 1063716), 23:55 (Artikel 1065927), 23:55 (Artikel 1080480) – gegenlesen"
+      ],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Meister-Reisen",
+      "zitat": "Pokémon Meister-Reisen TOGGO plus · Ab dieser Woche nur noch samstags und sonntags um 21:15 Uhr.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "21:15",
+      "anbieter": null,
+      "sender": "TOGGO plus",
+      "wochentage": "samstags und sonntags",
+      "folgen": null,
+      "unsicher": "Hinweis auf reduzierten Sendetakt, keine passende Art-Kategorie im Schema vorhanden; als 'folgen' eingeordnet.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081768",
+      "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
+      "quelle": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "One Piece",
+      "zitat": "Die reguläre »One Piece«-Anime-Serie befindet sich unterdessen in einer Pause und wird im Laufe des Jahres 2027 mit weiteren Episoden des »Elbaph«-Arcs fortgesetzt. Das Reboot von WIT Studio startet am 4. Februar 2027 auf Netflix.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt keinen expliziten Deutschlandbezug für dieses Netflix-Datum; es betrifft das WIT-Studio-Reboot, nicht die laufende Originalserie.",
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1081266",
+      "artikel": "»One Piece«-Ableger über Chopper erhält zweite Staffel + Visual",
+      "quelle": "https://www.anime2you.de/news/1081266/one-piece-chopper-ableger-zweite-staffel/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Hirayasumi",
+      "zitat": "Der Streaming-Dienst Netflix gab heute bekannt, dass die Anime-Umsetzung von »Hirayasumi« hierzulande am 9. Januar 2027 um 17:15 Uhr im Simulcast startet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-09",
+      "uhrzeit": "17:15",
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1081884",
+      "artikel": "Starttermin der neuen Netflix-Serie »Hirayasumi« steht fest + Trailer",
+      "quelle": "https://www.anime2you.de/news/1081884/starttermin-von-hirayasumi/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pokémon Horizonte",
+      "zitat": "Die vierte Staffel von »Pokémon Horizonte« mit dem Titel »Wunder in Sicht« wird hierzulande seit Kurzem im TOGGO-Programm von SUPER RTL ausgestrahlt.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "SUPER RTL",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081149",
+      "artikel": "»Pokémon«-Anime begeistert Fans mit Pokémon in Mädchengestalt",
+      "quelle": "https://www.anime2you.de/news/1081149/pokemon-in-maedchengestalt/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Promised Neverland",
+      "zitat": "Durch einen Eintrag im Programmplan von ProSieben FUN wurde bekannt, dass der Pay-TV-Sender die Mystery-Serie »The Promised Neverland« in wenigen Wochen erneut mit deutscher Vertonung ausstrahlen wird.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080666",
+      "artikel": "ProSieben FUN wiederholt erste »The Promised Neverland«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Promised Neverland",
+      "zitat": "»The Promised Neverland« ist demzufolge ab dem 21. Dezember 2026 jeden Montag ab 22:35 Uhr in Doppelfolgen auf ProSieben FUN zu sehen.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-21",
+      "uhrzeit": "22:35",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1080666",
+      "artikel": "ProSieben FUN wiederholt erste »The Promised Neverland«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "A Certain Dark Item",
+      "zitat": "Die zehnte Episode von »A Certain Dark Item« wird demzufolge nicht wie ursprünglich geplant am 11. Dezember 2026, sondern erst am 18. Dezember 2026 im japanischen Fernsehen ausgestrahlt sowie bei Crunchyroll im Simulcast gezeigt.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "10",
+      "unsicher": "Ursprünglich für den 11. Dezember 2026 angesetzt, erscheint nun erst am 18. Dezember 2026.",
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081868",
+      "artikel": "Zehnte Episode von »A Certain Dark Item« erscheint später",
+      "quelle": "https://www.anime2you.de/news/1081868/a-certain-dark-item-episode-10-verschoben/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Guy She Was Interested In Wasn’t a Guy",
+      "zitat": "Die Serie startet am 8. Januar 2027 bei Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081735",
+      "artikel": "Neuer Trailer zu »The Guy She Was Interested In Wasn’t a Guy« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081735/the-guy-she-was-interested-in-wasnt-a-guy-neuer-trailer/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "A Few Moments of Cheers",
+      "zitat": "»A Few Moments of Cheers« Verfügbar bis: 31. Dezember 2026 Laufzeit: 68 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081959",
+      "artikel": "Prime Video entfernt zwei Anime-Filme aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1081959/prime-video-entfernt-a-few-moments-of-cheers-und-mehr/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Space Battleship Yamato 2199: Voyage of Remembrance",
+      "zitat": "Am 23. Januar 2027 verlässt außerdem der rund 130-minütige Science-Fiction-Film »Space Battleship Yamato 2199: Voyage of Remembrance« das reguläre Prime-Abo. Bis dahin steht der Streifen noch mit deutscher Synchronisation zur Verfügung.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-23",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081959",
+      "artikel": "Prime Video entfernt zwei Anime-Filme aus seinem Programm",
+      "quelle": "https://www.anime2you.de/news/1081959/prime-video-entfernt-a-few-moments-of-cheers-und-mehr/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Arrietty – Die wundersame Welt der Borger",
+      "zitat": "»Arrietty – Die wundersame Welt der Borger« Laufzeit: 91 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Das Schloss im Himmel",
+      "zitat": "»Das Schloss im Himmel« Laufzeit: 120 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Das wandelnde Schloss",
+      "zitat": "»Das wandelnde Schloss« Laufzeit: 115 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Der Mohnblumenberg",
+      "zitat": "»Der Mohnblumenberg« Laufzeit: 88 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "»Kikis kleiner Lieferservice« Laufzeit: 99 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Nausicaä aus dem Tal der Winde",
+      "zitat": "»Nausicaä aus dem Tal der Winde« Laufzeit: 113 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Pom Poko",
+      "zitat": "»Pom Poko« Laufzeit: 115 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "»Stimme des Herzens« Laufzeit: 107 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Tränen der Erinnerung",
+      "zitat": "»Tränen der Erinnerung« Laufzeit: 119 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Wie der Wind sich hebt",
+      "zitat": "»Wie der Wind sich hebt« Laufzeit: 122 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1081967",
+      "artikel": "Zehn Ghibli-Filmklassiker ab sofort werbefrei auf Joyn+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel des Mystery-Anime läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel des Mystery-Anime läuft seit dem 2. Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Das erste Blu-ray-Volume der zweiten Staffel ist seit Anfang Dezember 2026 erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "The Apothecary Diaries: The Late Consort’s Hidden Treasure",
+      "zitat": "Anlass ist der rund 119-minütige Kinofilm »The Apothecary Diaries: The Late Consort’s Hidden Treasure«, der am 11. Dezember 2026 in Japan startet und demnächst durch Sony Pictures und Crunchyroll auch in die deutschen Kinos kommt.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081936",
+      "artikel": "»Frieren«-Mangaka zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1081936/frieren-mangaka-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Godzilla Minus Zero",
+      "zitat": "Für die Regie, das Drehbuch und die visuellen Effekte des seit dem 5. November 2026 in den deutschen Kinos laufenden Films war erneut Takashi Yamazaki verantwortlich, dessen Vorgängerwerk »Godzilla Minus One« im Jahr 2024 mit einem Oscar für die besten visuellen Effekte ausgezeichnet wurde.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-05",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1082110",
+      "artikel": "»Godzilla Minus Zero« kämpft gegen Hollywood-Blockbuster um Golden Globe",
+      "quelle": "https://www.anime2you.de/news/1082110/godzilla-minus-zero-golden-globe-nominierung/",
+      "veroeffentlicht": "2026-12-07",
+      "gelesenAm": "2026-12-07"
     }
   ]
 }

@@ -90,20 +90,29 @@ export function maskiereSchluessel(url: string): string {
   return url.replace(/([?&](?:api_?key|key|(?:access_)?token|client_secret)=)[^&\s]+/gi, '$1***')
 }
 
-/** fetch mit Retry und exponentiellem Backoff; respektiert Retry-After. */
+/**
+ * Obergrenze für Retry-After in Sekunden. Ohne sie hielte ein Kopf wie `Retry-After: 3600` eine einzige Anfrage länger fest als den ganzen
+ * Abrufjob (`refresh-data.yml`, Job mit `timeout-minutes: 60`). Mit 60 s wartet eine Anfrage höchstens 5 × 60 s = 5 Minuten; das ist fast
+ * das Vierfache der längsten eigenen Pause (2^4 = 16 s) und reicht für Ratenfenster, die in Sekunden zählen.
+ */
+export const RETRY_AFTER_GRENZE_S = 60
+
+/** fetch mit Retry und exponentiellem Backoff; respektiert Retry-After bis `RETRY_AFTER_GRENZE_S`. `schlafen` ist die Einspeisestelle für Tests (Standard: echtes Warten). */
 export async function fetchJson<T>(
   url: string,
   init: RequestInit = {},
   attempt = 0,
+  schlafen: (ms: number) => Promise<void> = sleep,
 ): Promise<T> {
   const res = await fetch(url, init)
   if (res.status === 429 || res.status >= 500) {
-    if (attempt >= 5) throw new Error(`${res.status} nach ${attempt} Versuchen: ${maskiereSchluessel(url)}`)
-    const retryAfter = Number(res.headers.get('retry-after') ?? 0)
+    // `attempt` zählt die Wiederholungen; beim Aufgeben sind es 5, gesendet wurden 6 Anfragen (Versuche).
+    if (attempt >= 5) throw new Error(`${res.status} nach ${attempt + 1} Versuchen: ${maskiereSchluessel(url)}`)
+    const retryAfter = Math.min(Number(res.headers.get('retry-after') ?? 0), RETRY_AFTER_GRENZE_S)
     const waitMs = retryAfter > 0 ? retryAfter * 1000 : 2 ** attempt * 1000
     warn(`${res.status} — warte ${waitMs} ms und versuche erneut (${maskiereSchluessel(url).slice(0, 60)})`)
-    await sleep(waitMs)
-    return fetchJson<T>(url, init, attempt + 1)
+    await schlafen(waitMs)
+    return fetchJson<T>(url, init, attempt + 1, schlafen)
   }
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${maskiereSchluessel(url)}`)
   return (await res.json()) as T

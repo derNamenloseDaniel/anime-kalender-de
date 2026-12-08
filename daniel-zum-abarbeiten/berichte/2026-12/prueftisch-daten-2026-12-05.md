@@ -23,7 +23,7 @@ Stand der Messung: 05.12.2026 ~06:10 UTC, Zweig `origin/zug` (f2dcdd7e), Klon is
 
 ## Wächter zu den Funden vom 01.12.
 
-`daniel-zum-abarbeiten/berichte/prueftisch-daniel-funde-2026-12-01.md` ist im Repo **nicht vorhanden** (Ordner ignoriert, im Klon nicht ausgecheckt). Die elf Daten-Funde sind damit **nicht gemessen**, eine Wächter-Zuordnung je Fund war nicht möglich.
+`daniel-zum-abarbeiten/berichte/2026-12/prueftisch-daniel-funde-2026-12-01.md` ist im Repo **nicht vorhanden** (Ordner ignoriert, im Klon nicht ausgecheckt). Die elf Daten-Funde sind damit **nicht gemessen**, eine Wächter-Zuordnung je Fund war nicht möglich.
 Ersatz: Funde aus dem Protokoll 05.11.2026 (Daten):
 - „Releases mit `sources: []`“: heute 0 von 951 (`public/data/releases.json`). Ein Wächter am fertigen Datensatz ist nicht eindeutig gefunden: `grep` nach „ohne sources“ in `pipeline/lib/invarianten*.ts` liefert keinen Treffer; `pipeline/bau/eigene-titel.ts:78` prüft nur Handeinträge. Der Wert 0 ist also gemessen, aber nicht belegt abgesichert.
 - „ADN 8 Tage ohne Erfolg“: Wächter vorhanden und wirksam, `public/data/blocker.json` führt `adn` (seit 02.12.04:07 UTC, „keine Folge mit vde gefunden“).

@@ -453,7 +453,7 @@
     {
       "id": "NACHT_MERGER_TOKEN",
       "ort": "github-secret",
-      "wofuer": "Fine-grained PAT (nur dieses Repo: Contents, Pull requests, Actions je Read and write); der Nacht-Merger mergt damit freigegebene PRs und stößt veraltete Ketten neu an (das GITHUB_TOKEN löst keine Folgeläufe aus).",
+      "wofuer": "Fine-grained PAT (nur dieses Repo: Contents, Pull requests, Actions je Read and write); der Nacht-Merger mergt damit freigegebene PRs, stößt veraltete Ketten neu an und pusht seit 07.12.2026 Union-Nachzüge (Basis-Merge) in die Zweige abgenommener DIRTY-PRs (das GITHUB_TOKEN löst keine Folgeläufe aus).",
       "workflows": [
         "nacht-merger.yml",
         "pr-pruefer-nachtrag.yml"

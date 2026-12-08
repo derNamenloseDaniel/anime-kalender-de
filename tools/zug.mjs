@@ -5,7 +5,7 @@
  *   schuldsuche      rote Fahrt: main allein rot? Ratsche? sonst Job + Dateien, sonst Halbierung
  *   revertPlan       Befehle, um Unter-PRs aus dem Zug zu nehmen (neuester zuerst)
  * Trockenlauf gegen echte Daten: node tools/zug-trocken.mjs trocken [--basis main|zug] [--max N]  (liest gh/git, schreibt nichts)
- * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
+ * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
  */
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
 
@@ -258,6 +258,83 @@ export function fahrtLog({ kopf, kette, schritt, ratschen = [], grenzeBasis = {}
   if (ratschen.length === 0) zeilen.push('Ratschen im Fehlschlag: keine gemeldet')
   for (const r of ratschen) zeilen.push(`Ratsche ${r.name} (${r.job}): Wert ${r.wert}, Grenze main ${r.grenze}, Basis ${r.basis ?? '?'} → ${FALL_TEXT[r.fall] ?? r.fall}`)
   return zeilen
+}
+
+// ── Schneller Weg ohne Kette (Daniel 07.12.2026: „der zug selbst soll nicht unnötig jedes mal die checks ausführen“). Die I/O liegt in tools/zug-fahrt.mjs. ──
+
+export const KETTE_NAME = 'PR-Prüfkette'
+
+/**
+ * Pfade, die die Datenläufe auf main schreiben, gemessen 25.11.–07.12.2026 (git log origin/main, Konten anime-kalender-daten[bot], github-actions[bot],
+ * anime-kalender-bot, Betreff chore(data|extension|wache): 114 Dateien direkt unter data/, davon 108 hier, dazu Rohordner, public/, Arbeitslisten). Bewusst nicht dabei, obwohl
+ * Bots sie schreiben: tools/*-grenzen.json (Ratschen, die Kette liest sie), extension/manifest.json und extension/offene-*.js (Erweiterungstests lesen sie),
+ * YAML und Markdown unter data/ (Belege, Handpflege) und die Handlisten data/kanal-seiten.json, data/curated-ids.json, data/justwatch-handpruefung.json.
+ * Nie Code. Eine neue Sammlerdatei fehlt hier und führt auf den Kettenweg (fail closed), bis sie nachgetragen ist.
+ */
+export const DATEN_APP_ORDNER = ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'data/proposals/']
+const ROH_ORDNER = /^data\/[a-z0-9-]+-raw\//
+export const DATEN_APP_DATEIEN = new Set([
+  'daniel-zum-abarbeiten/00-START-HIER.md', 'daniel-zum-abarbeiten/00-wache-auswertung.md', 'daniel-zum-abarbeiten/00-wache.md',
+  ...[
+    'abruf-stempel.json', 'adn-anisearch-offen.json', 'adn-catalog.json', 'adn-katalog-stand.json', 'adn-leer-folge.json', 'adn-news.json', 'adn-offen-seit.json',
+    'adn-vde-historie.json', 'adn.json', 'akibapass-sprache.json', 'amazon-gti-belegt.json', 'anbieter-staffeln.json', 'anbieter-vorschlaege.json',
+    'anilist-cover-masse.json', 'anime-ids.json', 'anisearch-abweichungen.json', 'anisearch-artikel.json', 'anisearch-cover.json', 'anisearch-dub-ids.json',
+    'anisearch-dubs.json', 'anisearch-eintraege.json', 'anisearch-folgen.json', 'anisearch-mal.json', 'anisearch-offen.json', 'anisearch-reihen-abweichungen.json',
+    'anisearch-reihen-rein-pruefliste.json', 'anisearch-slugs.json', 'anisearch-sprecher.json', 'anisearch-titel.json', 'anisearch.json', 'ann-holstand.json',
+    'ann-ids.json', 'beleg-fehlschlaege.json', 'beleg-lesungen.json', 'bestand-historie.jsonl', 'cartoon-cover-masse.json', 'cartoon-folgen.json',
+    'cartoon-reihen.json', 'cartoon-staffeln-pruefliste.json', 'cartoon-umzug.json', 'cartoons.json', 'cinestar.json', 'cover-eigen-masse.json', 'cover-klein.json',
+    'cover-luecken.json', 'cr-teilseiten-pruefliste.json', 'crunchyroll-dub.json', 'crunchyroll-neu.json', 'crunchyroll-offene.json', 'crunchyroll-series-ids.json',
+    'crunchyroll-woche-belege.json', 'crunchyroll-woche.json', 'disc-ausgaben.json', 'folgen-zuordnung.json', 'freenet-sprache.json', 'imdb-ids.json',
+    'justwatch-audio.json', 'kanal-widerspruch.json', 'kennungen.json', 'kitsu-folgen.json', 'link-check.json', 'luecken-titel.json', 'maengel.json',
+    'meldungen-an-claude.jsonl', 'meldungen-uebernahme.json', 'meldungs-auffaelligkeiten.json', 'motn-changes.json', 'motn-links.json', 'motn-tonspur.json',
+    'motn.json', 'news-historie.json', 'pillen-luecken.json', 'prime-teilseiten-pruefliste.json', 'prime-unzugeordnet.json', 'prime-zugeordnet.json',
+    'qualitaet-verlauf.json', 'quellen-historie.json', 'rtlplus-folgen.json', 'rtlplus-katalog.json', 'sammelartikel-stand.json', 'source-health.json',
+    'sprecher-quellen.json', 'suchadressen-offen.json', 'synchro-historie.json', 'termine-ausgelassen.json', 'termine-verpasst.json', 'tmdb-banner.json',
+    'tmdb-folgen-404.json', 'tmdb-folgen.json', 'tmdb-kino.json', 'tmdb-poster-grund.json', 'tmdb-poster.json', 'tmdb-staffel0.json', 'tmdb-titles.json',
+    'tmdb.json', 'toggo.json', 'trailer-label-kanaele.json', 'trailer-versuche.json', 'trailer.json', 'tv-programm.json', 'urteile.json', 'verweise-entfernt.json',
+    'wiedervorlage.json', 'wikidata-titel.json', 'wikipedia-folgen.json', 'wikipedia-sprecher.json', 'youtube-check.json', 'youtube-kauf.json',
+  ].map((d) => `data/${d}`),
+])
+
+/** Schreibt ein Datenlauf diesen Pfad auf main (DATEN_APP_ORDNER, Rohordner data/<name>-raw/, DATEN_APP_DATEIEN)? */
+export const istDatenAppPfad = (pfad) => DATEN_APP_DATEIEN.has(pfad) || ROH_ORDNER.test(pfad) || DATEN_APP_ORDNER.some((o) => pfad.startsWith(o))
+
+const kurz = (sha) => String(sha).slice(0, 9)
+
+/**
+ * Bedingung (a): Ist der Stand der zug-Spitze selbst geprüft? `pr`: gemergter PR mit Basis zug, dessen Merge-Commit die zug-Spitze ist (null = keiner);
+ * `kopfBaum`: Baum seines Kopfs; `laeufe`: Kettenläufe (pull_request) für diesen Kopf, neueste zuerst. Verlangt gleichen Baum und als jüngsten Lauf der
+ * PR-Prüfkette genau auf dem Kopf conclusion success. Rückgabe { ok, grund, nr?, lauf? }.
+ */
+export function zugStandGeprueft({ zugBaum, pr, kopfBaum, laeufe }) {
+  if (!pr) return { ok: false, grund: 'zug-Spitze ist kein Merge-Commit eines PR mit Basis zug' }
+  const kopf = pr.head?.sha ?? ''
+  if (!kopfBaum || kopfBaum !== zugBaum) return { ok: false, grund: `Baum der zug-Spitze ungleich Kopf ${kurz(kopf)} von #${pr.number} (der PR enthielt die zug-Spitze nicht)` }
+  const lauf = laeufe.find((l) => l.headSha === kopf && l.workflowName === KETTE_NAME)
+  if (!lauf) return { ok: false, grund: `kein Lauf ${KETTE_NAME} auf dem Kopf ${kurz(kopf)} von #${pr.number}` }
+  if (ketteArt(lauf) !== 'gruen') return { ok: false, grund: `jüngster Lauf ${lauf.databaseId} auf dem Kopf ${kurz(kopf)} von #${pr.number}: ${lauf.status}/${lauf.conclusion || '-'}` }
+  return { ok: true, grund: `Baum der zug-Spitze = Kopf ${kurz(kopf)} von #${pr.number}, ${KETTE_NAME} grün (Lauf ${lauf.databaseId})`, nr: pr.number, lauf: lauf.databaseId }
+}
+
+const PFADE_IM_LOG = 20
+
+/**
+ * Welcher Weg? 'schnell' (ohne Kette) nur, wenn (a) `geprueft.ok` und (b) jeder Pfad, den main zusätzlich bringt (`pfade`: git diff zug-Spitze → Schnappschuss),
+ * ein Daten-App-Pfad ist; sonst 'kette'. Rückgabe { art, zeilen } mit Begründung und Pfadliste (höchstens PFADE_IM_LOG Pfade, dazu die Zahl) für das Fahrt-Log.
+ */
+export function fahrtWeg({ geprueft, pfade }) {
+  const fremd = pfade.filter((p) => !istDatenAppPfad(p))
+  const art = geprueft.ok && fremd.length === 0 ? 'schnell' : 'kette'
+  const liste = (l) => `${l.slice(0, PFADE_IM_LOG).join(', ')}${l.length > PFADE_IM_LOG ? ` … und ${l.length - PFADE_IM_LOG} weitere` : ''}`
+  const b = fremd.length > 0 ? `nicht nur Datenläufe, ${fremd.length} andere Pfade: ${liste(fremd)}` : pfade.length === 0 ? 'nichts' : `nur Pfade der Datenläufe: ${liste(pfade)}`
+  return {
+    art,
+    zeilen: [
+      `Weg: ${art === 'schnell' ? 'schnell, ohne Kette (Zug-Stand geprüft, main bringt nur Daten)' : 'Kette (volle PR-Prüfkette auf dem Fahrt-PR)'}`,
+      `(a) Zug-Stand ${geprueft.ok ? 'geprüft' : 'nicht belegt'}: ${geprueft.grund}`,
+      `(b) main bringt ${pfade.length} Pfade, ${b}`,
+    ],
+  }
 }
 
 /** Nach dem Schieben: Bau und Deploy starten, weil bestand-bauen.yml und deploy.yml push-Läufe des Daten-App-Akteurs überspringen (Befund P0). Bau zuerst: sein Ende startet über workflow_run schon den nächsten Deploy; der eigene deckt den Fall, dass der Bau rot endet. */

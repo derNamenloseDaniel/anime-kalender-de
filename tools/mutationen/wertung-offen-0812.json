@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle unmutiert","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[]},
+  {"name":"maengel-wertung.ts:26 Handliste ignoriert","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":26,"suche":"Object.hasOwn(WERTUNG_OHNE_ANILIST_EINTRAG, t.id)","ersetze":"false"}]},
+  {"name":"maengel-wertung.ts:26 jede Kennung ist Ausnahme","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":26,"suche":"Object.hasOwn(WERTUNG_OHNE_ANILIST_EINTRAG, t.id)","ersetze":"true"}]},
+  {"name":"maengel-wertung.ts:26 Ankündigungs-Ausnahme entfällt","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":26,"suche":": wertungNochOhneStart(t, k)","ersetze":": undefined"}]},
+  {"name":"maengel-wertung.ts:26 Grundtext geändert","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":26,"suche":"'kein-anilist-eintrag'","ersetze":"'noch-ohne-start'"}]},
+  {"name":"maengel-wertung.ts:20 Kennung 2265 um 1 verschoben","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":20,"suche":"2265: 'Transformers","ersetze":"2266: 'Transformers"}]},
+  {"name":"maengel-wertung.ts:21 Kennung 2268 um 1 verschoben","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":21,"suche":"2268: 'Transformers","ersetze":"2269: 'Transformers"}]},
+  {"name":"maengel-regeln.ts:192 Regel nutzt wieder nur die Ankündigungs-Ausnahme","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-regeln.ts","zeile":192,"suche":"ausnahme: wertungAusnahme","ersetze":"ausnahme: undefined"}]}
+]

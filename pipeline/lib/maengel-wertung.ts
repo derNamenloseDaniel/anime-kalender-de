@@ -9,3 +9,18 @@ export const wertungNochOhneStart = (t: Title, k: Kontext): string | undefined =
   const begonnen = (k.releases.get(t.id) ?? []).some((r) => r.platform !== 'disc' && r.schedule.firstEpisodeDate <= k.heute)
   return jungOderOhneJahr && !begonnen && (!t.jpEnd || t.jpEnd >= k.heute) ? 'noch-ohne-start' : undefined
 }
+
+/**
+ * Zu Recht ohne Wertung (07.12.2026): Titel, für die AniList keinen Anime-Eintrag führt und die aniSearch-Seite keine Stimme hat. Beleg: AniList-GraphQL am 07.12.2026,
+ * `idMal` 2265 und 2268 gehören dort zu Manga-Einträgen (32265, 32268), die Suche nach dem Titel und die Kennungen 2265/2268 als `id` liefern keinen Anime;
+ * aniSearch 3360 und 112 zeigen 0 Stimmen (`parseStimmen`). Ohne Quelle gibt es nichts zu füllen; gibt es später eine, füllt der Bau `score` und die Zeile entfällt von selbst.
+ * Ratsche: Die Liste darf nur kleiner werden (`check-maengel-regeln.ts`).
+ */
+export const WERTUNG_OHNE_ANILIST_EINTRAG: Readonly<Record<number, string>> = {
+  2265: 'Transformers: Der Film (1986), AniList ohne Anime-Eintrag, aniSearch 3360 ohne Stimmen',
+  2268: 'Transformers Generation 1 (1984), AniList ohne Anime-Eintrag, aniSearch 112 ohne Stimmen',
+}
+
+/** Ausnahme der Regel `wertung`: ein Titel der Handliste ({@link WERTUNG_OHNE_ANILIST_EINTRAG}) oder eine Ankündigung ({@link wertungNochOhneStart}). */
+export const wertungAusnahme = (t: Title, k: Kontext): string | undefined =>
+  Object.hasOwn(WERTUNG_OHNE_ANILIST_EINTRAG, t.id) ? 'kein-anilist-eintrag' : wertungNochOhneStart(t, k)

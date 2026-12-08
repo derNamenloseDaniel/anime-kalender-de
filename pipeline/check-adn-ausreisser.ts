@@ -67,7 +67,9 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adn-ausreisser-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'adn-raw'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
-const katalog = JSON.parse(readFileSync(join(REPO, 'data', 'adn-catalog.json'), 'utf8'))
+/* Die Katalogzeile von Demon Slave kommt aus dem Fixture, nie aus `data/adn-catalog.json`: Der Katalog ändert sich mit jedem Sammlerlauf,
+   und fehlt die Serie dort (Daten-PR 6235: 116 statt 120 Serien, ohne 1125), kippt die Kulisse mit einem TypeError statt einer Zusicherung. */
+const katalog = JSON.parse(readFileSync(join(REPO, 'pipeline', 'fixtures', 'adn-ausreisser-katalogshow.json'), 'utf8'))
 const demon = katalog.shows.find((s: { showId: number }) => s.showId === 1125)
 writeFileSync(join(wurzel, 'data', 'adn-catalog.json'), JSON.stringify({ ...katalog, shows: [{ ...demon, title: 'Demon Slave Probe', anisearchId: undefined }] }))
 const { ergaenzeAdnTitel } = await import('./bau/07-adn.ts')

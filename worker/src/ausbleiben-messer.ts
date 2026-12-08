@@ -14,6 +14,7 @@
 import type { ReleaseEvent } from '../../shared/types.ts'
 import { berlinToUtc } from '../../shared/time.ts'
 import { lesungFaellig, lesungAusFolgenliste, deutscheStaffel, nachLesung, serieAusSlug, staffelAbgeloest, standFuer, urteil, type Lesung, type ZielStand } from '../../shared/ausbleiben-messen.ts'
+import { messSchluessel } from '../../shared/ausbleiben-sichtung.ts'
 import { imTagesfenster } from './push-fenster.ts'
 import { fehlerLog } from './werte.ts'
 import { protokolliere } from './ausbleiben-protokoll.ts'
@@ -61,7 +62,7 @@ export function waehleZiele(termine: ReleaseEvent[], jetzt: Date): MessZiel[] {
     const serie = serieAusSlug(e.releaseSlug)
     if (!e.ohneSichtung || e.platform !== 'crunchyroll' || !e.time || e.episode == null || !serie) continue
     const slotMs = berlinToUtc(e.date, e.time).getTime()
-    ziele.push({ schluessel: `${serie}:${e.episode}:${e.date}`, serie, folge: e.episode, slotMs })
+    ziele.push({ schluessel: messSchluessel(e)!, serie, folge: e.episode, slotMs }) // derselbe Schlüssel, den die Seite sucht
   }
   return ziele.sort((a, b) => a.slotMs - b.slotMs)
 }

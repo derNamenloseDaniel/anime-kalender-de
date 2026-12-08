@@ -1,4 +1,8 @@
-import { type Title } from '../../shared/types.ts'
+import { type StreamLink, type Title } from '../../shared/types.ts'
+import { geteilteAdresse } from '../lib/teilseiten.ts'
+
+/** Plattform und Adresse, wie sie ausgeliefert wird (Prime gerichtet, `geteilteAdresse`). */
+const adressSchluessel = (s: StreamLink): string => `${s.platform}|${geteilteAdresse(s)}`
 
 /**
  * Adressen vermerken, die mehrere unserer Einträge bedienen (`sharedWith` = Anzahl der Einträge).
@@ -12,14 +16,18 @@ import { type Title } from '../../shared/types.ts'
  */
 export function vermerkeGeteilteAdressen(titles: Iterable<Title>): number {
   const liste = [...titles]
-  const proAdresse = new Map<string, number>()
+  // Je Adresse die Einträge, nicht die Wege: zwei Schreibweisen derselben Seite an einem Titel (`/dp/X` und `/gp/video/detail/X`) teilen nichts.
+  const proAdresse = new Map<string, Set<Title>>()
   for (const title of liste) {
-    for (const stream of title.streams.filter((s) => s.url)) proAdresse.set(`${stream.platform}|${stream.url}`, (proAdresse.get(`${stream.platform}|${stream.url}`) ?? 0) + 1)
+    for (const stream of title.streams.filter((s) => s.url)) {
+      const schluessel = adressSchluessel(stream)
+      proAdresse.set(schluessel, (proAdresse.get(schluessel) ?? new Set()).add(title))
+    }
   }
   let geteilt = 0
   for (const title of liste) {
     for (const stream of title.streams.filter((s) => s.url)) {
-      const anzahl = proAdresse.get(`${stream.platform}|${stream.url}`) ?? 1
+      const anzahl = proAdresse.get(adressSchluessel(stream))?.size ?? 1
       if (anzahl > 1) {
         stream.sharedWith = anzahl
         geteilt++

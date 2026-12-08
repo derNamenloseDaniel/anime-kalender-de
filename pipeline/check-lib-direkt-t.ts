@@ -184,7 +184,7 @@ function pruefeMehrereTeile(): void {
 
 function pruefeJahrUndAuftrag(): void {
   // Das Jahr kommt aus der jüngsten Beobachtung; fehlt es dort, aus einer älteren.
-  const m = korrigiere([einziger('m1', 'TM', null, { aelter: '2017' }), einziger('m2', 'TM', '2017')], beide, reihe())
+  const m = korrigiere([einziger('m1', 'TM', null, { aelter: '2017' }), einziger('m2', 'TM', null, { aelter: '2017' })], beide, reihe())
   gleich('Jahr fehlt an der jüngsten Beobachtung: die ältere liefert es, Teil wandert', [seit(m, 'm1'), seit(m, 'm2')], [
     '{"titel":2,"grund":"jahr","gesehen":"2026-11-02"}',
     '{"titel":2,"grund":"jahr","gesehen":"2026-11-02"}',
@@ -293,6 +293,7 @@ function pruefeFolgenzahlAusnahme(): void {
   // Remake: Cat’s Eye, 36 + zweite Serie 37 = 73; das Remake 15 Jahre später fehlt in der Summe.
   const katze = serie(36, 2000)
   gleich('folgenzahlAusnahme: Remake genau 15 Jahre später fehlt in der Summe', ausnahme(katze, [termin(73)], 36, [teil('TV', 37, { jahr: 2001 }), teil('TV', 24, { jahr: 2015 })]), 'anbieter-franchise')
+  gleich('folgenzahlAusnahme: die Anbieterzahl darf auch das Remake mitzählen (36 + 37 + 24 = 97)', ausnahme(katze, [termin(97)], 36, [teil('TV', 37, { jahr: 2001 }), teil('TV', 24, { jahr: 2015 })]), 'anbieter-franchise')
   gleich('folgenzahlAusnahme: 14 Jahre später ist noch eine Fortsetzung, die Summe passt nicht', ausnahme(katze, [termin(73)], 36, [teil('TV', 37, { jahr: 2001 }), teil('TV', 24, { jahr: 2014 })]), undefined)
   gleich('folgenzahlAusnahme: ohne Jahr gilt ein Teil nie als Remake', ausnahme(katze, [termin(73)], 36, [teil('TV', 37, { jahr: 2001 }), teil('TV', 24)]), undefined)
   // Zugaben: OVA und Special, höchstens zwei zusammen.

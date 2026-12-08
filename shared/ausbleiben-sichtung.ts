@@ -56,7 +56,7 @@ export function sichtungenAusStand(stand: unknown): Sichtungen {
  */
 export function bestaetigtAm(e: SichtungsTermin, sichtungen: Sichtungen | null | undefined): number | null {
   const k = messSchluessel(e)
-  const s = k && e.time ? sichtungen?.[k] : undefined
+  const s = k ? sichtungen?.[k] : undefined
   if (!s || !e.time || s.slot !== berlinToUtc(e.date, e.time).getTime()) return null
   return s.gesehen
 }

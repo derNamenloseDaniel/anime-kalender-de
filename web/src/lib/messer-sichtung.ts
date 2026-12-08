@@ -24,9 +24,8 @@ async function lade(basis: string): Promise<Sichtungen | null> {
   try {
     const r = await fetch(`${basis}${SICHTUNGEN_PFAD}`, { signal: AbortSignal.timeout(ZEITLIMIT_MS) })
     if (!r.ok) return null
-    const body = (await r.json()) as { sichtungen?: unknown }
-    const s = body?.sichtungen
-    return typeof s === 'object' && s !== null && !Array.isArray(s) ? (s as Sichtungen) : null
+    // Ungeprüft weiter: `bestaetigtAm` findet in einer fremden Form (Liste, Text, falsche Felder) nichts und bleibt still
+    return ((await r.json()) as { sichtungen?: Sichtungen } | null)?.sichtungen ?? null
   } catch {
     return null
   }

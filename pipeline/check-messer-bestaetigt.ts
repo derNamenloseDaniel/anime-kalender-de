@@ -82,6 +82,9 @@ const f7 = { releaseSlug: 'cr-GT00384006', episode: 7, date: HEUTE, time: '15:00
 pruefe('bestaetigtAm: genau dieser Termin', bestaetigtAm(f7, { [SCHLUESSEL]: { slot: SLOT, gesehen: UM_15_19 } }) === UM_15_19)
 pruefe('bestaetigtAm: anderer Slot (verschoben) zählt nicht', bestaetigtAm(f7, { [SCHLUESSEL]: { slot: SLOT + 36e5, gesehen: UM_15_19 } }) === null)
 pruefe('bestaetigtAm: ohne Uhrzeit nichts', bestaetigtAm({ ...f7, time: undefined }, { [SCHLUESSEL]: { slot: SLOT, gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: ohne Uhrzeit nichts, auch bei Slot 00:00 Berlin', bestaetigtAm({ ...f7, time: undefined }, { [SCHLUESSEL]: { slot: Date.UTC(2026, 10, 14, 23, 0), gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: Folge 8 am selben Tag findet die Sichtung von Folge 7 nicht', bestaetigtAm({ ...f7, episode: 8 }, { [SCHLUESSEL]: { slot: SLOT, gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: Folge 8 findet ihre eigene', bestaetigtAm({ ...f7, episode: 8 }, { 'GT00384006:8:2026-11-15': { slot: SLOT, gesehen: UM_15_19 } }) === UM_15_19)
 pruefe('bestaetigtAm: kein Crunchyroll-Schlüssel nichts', bestaetigtAm({ ...f7, releaseSlug: 'netflix-x' }, { 'netflix-x:7:2026-11-15': { slot: SLOT, gesehen: UM_15_19 } }) === null)
 pruefe('bestaetigtAm: ohne Sichtungen nichts', bestaetigtAm(f7, null) === null)
 pruefe('sichtungsZeit: Berliner Uhrzeit (Winter, +1 h)', sichtungsZeit(UM_15_19) === '15:19', sichtungsZeit(UM_15_19))
@@ -104,7 +107,7 @@ pruefe('Sichtung einer anderen Folge: kein Nachweis', k.nachweis.length === 0, k
 k = await fall({ rumpf: sichtung(SCHLUESSEL, SLOT - 30 * 6e4, UM_15_19) })
 pruefe('Sichtung desselben Schlüssels mit anderem Slot: kein Nachweis', k.nachweis.length === 0, k.nachweis)
 
-for (const [name, a] of [['Route wirft', { wirft: true }], ['Route 503', { status: 503, rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }], ['kaputtes JSON', { rumpf: 'kein json' }], ['Liste statt Objekt', { rumpf: '{"sichtungen":[1]}' }]] as const) {
+for (const [name, a] of [['Route wirft', { wirft: true }], ['Route 503', { status: 503, rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }], ['kaputtes JSON', { rumpf: 'kein json' }], ['Liste statt Objekt', { rumpf: '{"sichtungen":[1]}' }], ['Text statt Objekt', { rumpf: '{"sichtungen":"GT00384006:7:2026-11-15"}' }], ['Eintrag ohne Zahlen', { rumpf: '{"sichtungen":{"GT00384006:7:2026-11-15":"x"}}' }], ['null', { rumpf: 'null' }]] as const) {
   k = await fall(a)
   pruefe(`Ausfall (${name}): still kein Nachweis, Panel steht`, k.nachweis.length === 0 && k.haupt.startsWith(HAUPT) && abrufe.length === 1, [k.nachweis, k.haupt, abrufe])
 }

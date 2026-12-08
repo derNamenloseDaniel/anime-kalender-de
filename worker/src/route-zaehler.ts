@@ -11,6 +11,7 @@
  * Ein Fehler beim Buchen bricht nie die Anfrage ab.
  */
 import { type Env } from './env.ts'
+import { SICHTUNGEN_PFAD } from '../../shared/ausbleiben-sichtung.ts'
 
 export const BUCHEN_AB = 500
 export const BUCHEN_NACH_MS = 10 * 60_000
@@ -79,8 +80,15 @@ async function buecheStand(env: Env, s: RouteSammler, stand: Stand): Promise<voi
   }
 }
 
+/**
+ * Website-Routen ohne Zählung: Was jeder Besucher auslöst, darf D1 nicht berühren (Daniel 14.10.2026, Auflage PR 6323).
+ * Ihre Anfragezahl zeigen die Cloudflare-Analytics des Skripts (`tools/kapazitaet-messen.mjs`).
+ */
+export const OHNE_ZAEHLER = new Set([SICHTUNGEN_PFAD])
+
 /** Zählt eine Anfrage unter ihrer Route. Wirft nie: die Anfrage hat Vorrang vor der Zählung. */
 export async function zaehleRoute(env: Env, pfad: string, jetzt: Date, s: RouteSammler = standard): Promise<void> {
+  if (OHNE_ZAEHLER.has(pfad)) return
   try {
     const tag = utcTag(jetzt)
     const ms = jetzt.getTime()

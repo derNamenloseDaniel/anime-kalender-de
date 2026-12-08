@@ -6,7 +6,7 @@ import globals from 'globals'
  * `norm` in pipeline/fetch-cr-katalog.mjs stehen, ReferenceError erst im Lauf.
  *
  * Playwright-`evaluate`-Funktionen laufen im Browser: erlaubt sind nur die dort
- * genutzten Browser-Namen (21, gemessen 28.10.2026), nicht ganz globals.browser
+ * genutzten Browser-Namen (21, gemessen 28.10.2026; seit 08.12.2026 auch Worker für tools/ansicht-hover-cover.mjs), nicht ganz globals.browser
  * (703 Namen wie name, status, close). Jeder andere unbekannte Name wird rot.
  */
 const BROWSER = Object.fromEntries(
@@ -14,7 +14,7 @@ const BROWSER = Object.fromEntries(
     'Image', 'MutationObserver', 'NodeFilter', 'OffscreenCanvas', 'PointerEvent',
     'addEventListener', 'caches', 'createImageBitmap', 'document', 'getComputedStyle',
     'history', 'innerHeight', 'innerWidth', 'localStorage', 'location', 'navigator',
-    'requestAnimationFrame', 'scrollTo', 'scrollX', 'scrollY', 'window',
+    'requestAnimationFrame', 'scrollTo', 'scrollX', 'scrollY', 'window', 'Worker',
   ].map((name) => [name, 'readonly']),
 )
 

@@ -2,8 +2,11 @@
  * Zusicherungen zu `lib/prime-gleiche-gti.ts` (09.11.2026, Anlass Goblin Slayer 2: B0D98PQ1FW und B0CFL5Y7XN tragen dieselbe gti,
  * der Termin verlor mit zwei Wegen seine Adresse): die Regel, ihr Aufruf im Wege-Abschluss und der Bestandswächter als Prozess.
  *
+ * Der Abschluss-Lauf liest die Belegdatei aus einer Kulisse (`lib/kulisse-prime-gti.ts`, eingefrorener Auszug unter `fixtures/`), nie aus `data/`.
+ *
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-prime-gleiche-gti.ts`
  */
+import { GTI_AUSZUG } from './lib/kulisse-prime-gti.ts'
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -99,9 +102,9 @@ console.log('\nWege-Abschluss ruft die Zusammenführung (Termin behält die Adre
 {
   suchadressenInTemp()
   const ID = 9000030
-  // Die zweite Adresse trägt nur die ASIN; ihre gti kennt `data/amazon-gti-belegt.json` (Goblin Slayer 2, B0D98PQ1FW).
-  const echteBelege = JSON.parse(readFileSync('data/amazon-gti-belegt.json', 'utf8')) as GtiBelegt
-  pruefe('Vorbedingung: die Belegdatei kennt B0D98PQ1FW mit der gti der Brücken-Adresse', echteBelege['amazon:b0d98pq1fw'] === GTI_A, echteBelege['amazon:b0d98pq1fw'])
+  // Die zweite Adresse trägt nur die ASIN; ihre gti kennt der Auszug der Belegdatei in der Kulisse (Goblin Slayer 2, B0D98PQ1FW).
+  const echteBelege = JSON.parse(readFileSync(GTI_AUSZUG, 'utf8')) as GtiBelegt
+  pruefe('Vorbedingung: der Auszug der Belegdatei kennt B0D98PQ1FW mit der gti der Brücken-Adresse', echteBelege['amazon:b0d98pq1fw'] === GTI_A, echteBelege['amazon:b0d98pq1fw'])
   const titel = {
     id: ID,
     jpYear: 2023,

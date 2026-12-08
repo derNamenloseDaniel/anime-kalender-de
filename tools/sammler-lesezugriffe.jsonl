@@ -64,7 +64,6 @@
 {"datei":"tools/lueckenlisten.test.mjs","liest":"data/tmdb-staffel0.json","grund":"nur nicht leer und Schlüssel gleich denen von ladeStaffel0, kein fester Schlüssel"}
 {"datei":"tools/pruef-bestand.test.mjs","liest":"data/cartoon-jw-stichprobe.json","grund":"nimmt den ersten Eintrag der festen Stichprobe (100 Einträge, per Seed erzeugt, nur von Hand neu gezogen)"}
 {"datei":"pipeline/check-anilist-produkt.ts","liest":"data/tmdb-titles.json","grund":"nur im Bestandsmodus (check:anilist-bestand): Rückfall für die Menge der geteilten Filme, wenn der Bau sie nicht geschrieben hat; liest keine Sammlerdaten für Entscheidungen"}
-{"datei":"pipeline/check-prime-gleiche-gti.ts","liest":"data/amazon-gti-belegt.json","grund":"Abschluss-Lauf: die ASIN-Adresse B0D98PQ1FW muss ihre gti aus der echten Belegdatei bekommen (Vorbedingung im Test prüft den Eintrag), sonst läuft die Zusammenführung im Bau nie"}
 {"datei":"tools/zugangs-secret-wache.test.mjs","liest":"data/zugangs-register.json","grund":"--secrets-Prozess: Gleichstand-Fall braucht die Namen der github-secret-Einträge des echten Registers als Attrappen-Antwort"}
 {"datei":"pipeline/check-cartoon-umzug-bau.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-fsk-franchise.ts","liest":"data/tmdb-titles.json","grund":"Verdrahtungsfall: sucht im echten Bestand einen Titel mit TMDB-Freigabe, um zu prüfen, dass er offen für die Handzeile bleibt"}

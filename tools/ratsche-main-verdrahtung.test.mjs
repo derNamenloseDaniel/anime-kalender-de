@@ -84,7 +84,7 @@ try {
   {
     // Fail closed im Wächter: PR nach zug, Grenzdatei im Repo, origin/main fehlt und ist nicht holbar → rot statt still grün.
     const w = kulisse('ohne-main', { 'pipeline/a.ts': 'export const t = 1\n' }, 'tools/heute-utc-grenzen.json', { erlaubt: 1 }, { erlaubt: 2 })
-    spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { windowsHide: true })
+    spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { timeout: 30000, windowsHide: true })
     const r = lauf('heute-utc.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/heute-utc-grenzen.json')], ZUG)
     assert.equal(r.status, 1, `ohne main: rot: ${r.stdout}${r.stderr}`)
     assert.match(r.stderr, /Grenze auf origin\/main nicht lesbar/)

@@ -112,7 +112,7 @@ try {
   commit('zug weiter')
   git('merge', '-q', '--no-ff', '-m', 'Merge pull request #6283', 'pr-6283') // HEAD wie refs/pull/6283/merge: erster Elternteil = zug
   // Fernes Repo als origin: main liegt dort, im Klon fehlt origin/main (Kette checkt flach nur den Merge-Commit aus).
-  spawnSync('git', ['init', '-q', '--bare', fern], { encoding: 'utf8', windowsHide: true })
+  spawnSync('git', ['init', '-q', '--bare', fern], { encoding: 'utf8', timeout: 30000, windowsHide: true })
   git('remote', 'add', 'origin', fern)
   git('push', '-q', 'origin', 'main')
   git('update-ref', '-d', 'refs/remotes/origin/main') // der Push legt den Ref an; die Kette hat ihn nicht
@@ -124,7 +124,7 @@ try {
   assert.match(r.stderr, /Zähler „libGesamt“ steht bei 1 statt höchstens 0/)
   assert.match(r.stderr, /Minimum aus eigener Grenzdatei und origin\/main/)
   assert.ok(git('rev-parse', '--verify', 'refs/ratsche/main'), 'main wurde in den eigenen Ref nachgeholt')
-  assert.equal(spawnSync('git', ['-C', wurzel, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main']).status, 1, 'origin/main bleibt unberührt (andere Wächter)')
+  assert.equal(spawnSync('git', ['-C', wurzel, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main'], { timeout: 30000, windowsHide: true }).status, 1, 'origin/main bleibt unberührt (andere Wächter)')
   assert.ok(r.stderr.includes(`${NEU_ZEILE} pipeline/lib/maengel-wertung.ts wertungAusnahme`), r.stderr)
   console.log('  ✓ Nachbau 6283 rot (main nachgeholt)')
   // Ende zu Ende: genau dieses Log in der Schuldsuche der Fahrt → der PR, der das Modul änderte.

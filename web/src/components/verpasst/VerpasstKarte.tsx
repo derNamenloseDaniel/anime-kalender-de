@@ -30,9 +30,13 @@ export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): stri
 const folgenText = ([von, bis]: [number, number], t: Translate): string =>
   von === bis ? t('verpasst.folge', { n: von }) : t('verpasst.folgen', { von, bis })
 
-/** Eine Zeile der Liste: öffnet den Titel; daneben „Gesehen“, das „gesehen bis“ auf den Stand von heute setzt. */
-export function VerpasstKarte({ e, data, jahr, oeffne, gesehen }: {
+/**
+ * Eine Zeile der Liste: öffnet den Titel; daneben „Gesehen“, das „gesehen bis“ auf den Stand von heute setzt.
+ * `frisch` (Daniel, 07.12.2026): in den letzten 24 Stunden verpasst, goldener Rand plus Ring (nicht nur Farbe) und Vorlesetext.
+ */
+export function VerpasstKarte({ e, frisch, data, jahr, oeffne, gesehen }: {
   e: VerpasstEintrag
+  frisch: boolean
   data: Dataset
   jahr: string
   oeffne: (id: number) => void
@@ -43,8 +47,12 @@ export function VerpasstKarte({ e, data, jahr, oeffne, gesehen }: {
   const name = titel ? anzeigeName(titel) : e.tage[0]!.name
   const cover = titel?.coverImage
   return (
-    <li className="flex items-stretch gap-1 rounded-xl border border-ak-rand bg-ak-flaeche transition hover:border-ak-leise">
+    <li
+      data-frisch={frisch ? '1' : undefined}
+      className={`flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${frisch ? 'border-ak-favorit-rand ring-1 ring-ak-favorit-rand' : 'border-ak-rand hover:border-ak-leise'}`}
+    >
       <button type="button" onClick={() => oeffne(e.titelId)} className="flex min-w-0 flex-1 cursor-pointer gap-2.5 p-2 text-left">
+        {frisch && <span className="sr-only">{t('verpasst.frisch')}</span>}
         {cover ? (
           <img {...coverBild(cover, 60)} alt="" width={60} height={85} loading="lazy" decoding="async" className="h-[85px] w-[60px] shrink-0 rounded-md object-cover" />
         ) : (

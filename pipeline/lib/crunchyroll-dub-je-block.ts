@@ -81,7 +81,7 @@ function urteileSonderblock(bloecke: CrStaffel[], unsere: Title[]): Urteil[] {
   */
   const sonderTitel = unsere.filter((t) => t.format === 'OVA' || t.format === 'SPECIAL')
   if (sonderTitel.length) {
-    const sonderBlock = bloecke.find((b) => /^s*(ovas?|specials?)s*$/i.test((b.name ?? '').trim()))
+    const sonderBlock = bloecke.find((b) => /^\s*(ovas?|specials?)\s*$/i.test((b.name ?? '').trim()))
     const summe = sonderTitel.reduce((n, t) => n + (t.episodes ?? 0), 0)
     const deutsch = sonderBlock ? (sonderBlock.deutscheFolgen?.length ?? sonderBlock.deutsch ?? 0) : 0
     if (sonderBlock && summe > 0 && summe === (sonderBlock.folgen ?? -1) && deutsch > 0) {

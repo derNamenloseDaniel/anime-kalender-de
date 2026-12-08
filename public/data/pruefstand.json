@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-07T23:17:18.862Z",
+ "erzeugtAm": "2026-12-08T04:47:06.629Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1027,
+   "gemeldet": 1025,
    "gesamt": 1072,
-   "offen": 45,
+   "offen": 47,
    "ohneSeite": 3,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
@@ -45,6 +45,10 @@
      "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (That Time I Got Reincarnated as a Slime Season 4)",
      "erneut": "Synchro läuft noch: am 2026-09-17 deutsch bis Folge 19 — bitte erneut melden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425",
+     "titel": "Lazarus"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0DMKS6Y12",
@@ -100,6 +104,10 @@
      "url": "https://www.amazon.de/gp/video/detail/B09MDQX4CW",
      "titel": "Appare-Ranman!",
      "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 29 Tage alt — bitte erneut melden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d",
+     "titel": "Attack on Titan: Staffel 2 (Attack on Titan Season 2)"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
@@ -840,9 +848,9 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 188,
-   "gesamt": 350,
-   "offen": 162,
-   "ohneSeite": 13,
+   "gesamt": 351,
+   "offen": 163,
+   "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
     {
@@ -917,6 +925,10 @@
      "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
      "titel": "RoboGobo",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-4aa89dae-24a1-464d-9421-234065660dfb",
+     "titel": "Moon Girl and Devil Dinosaur: Moon Girl's Lab"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-8dc91ed4-cdca-4fab-9723-d3d42f382d34",

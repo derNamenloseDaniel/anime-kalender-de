@@ -301,6 +301,7 @@ function pruefeTitelKern(): void {
     titelKern('vol volume staffel season teil part box komplettbox komplettset gesamtausgabe edition ultimate limited collectors film the movie der die das und bundle sammelschuber blu ray dvd 4k uhd steelbook serie komplett'),
     [],
   )
+  gleich('titelKern: mehrstellige Zahl fällt weg', titelKern('Mob Psycho 100'), ['mob', 'psycho'])
   gleich('titelKern: leer', titelKern(''), [])
 }
 
@@ -377,6 +378,7 @@ function schreibeKulisse(): void {
       '900305': [ausgabe('305', '2026-12-10')],
       '900306': [ausgabe('306', '2026-12-10')],
       '900307': [ausgabe('307', '2026-12-10')],
+      '900308': [ausgabe('308', '2026-12-10')],
     }),
   )
   const artikel = (ean: string, audio: string[], enthalten: { anisearchId: number; typ: string }[] = []) => ({ ean, publisher: 'Kazé Deutschland', umfang: '2 Discs', audio, enthalten })
@@ -390,6 +392,7 @@ function schreibeKulisse(): void {
       '305': artikel('4020628000305', ['Deutsch (DTS-HD 2.0)'], [{ anisearchId: 8, typ: 'Bonus' }, { anisearchId: 9, typ: 'TV-Serie' }]),
       '306': artikel('4020628000306', ['Deutsch (DTS-HD 2.0)'], [{ anisearchId: 8, typ: 'Bonus' }, { anisearchId: 9, typ: 'TV-Serie' }]),
       '307': artikel('4020628000307', ['Deutsch (DTS-HD 2.0)'], [{ anisearchId: 8, typ: 'Bonus' }, { anisearchId: 9, typ: 'TV-Serie' }]),
+      '308': artikel('4020628000308', ['Deutsch (DTS-HD 2.0)']),
     }),
   )
 }
@@ -406,6 +409,7 @@ function pruefeBaueEanHaendlerWege(): void {
   const bonus = nurAniSearch(900304, { anisearchId: 8 })
   const bonusEigen = nurAniSearch(900306, { anisearchId: 8 })
   const bonus2 = nurAniSearch(900307, { anisearchId: 8 })
+  const mitEan2 = nurAniSearch(900308)
   const ohneWeg = nurAniSearch(900305, { watchLinks: [] })
   const titel = new Map<number, Title>([
     [900301, mitEan],
@@ -415,6 +419,7 @@ function pruefeBaueEanHaendlerWege(): void {
     [900304, bonus],
     [900306, bonusEigen],
     [900307, bonus2],
+    [900308, mitEan2],
     [3, ohneWeg],
   ])
   const zeilen = leise(() => baueEanHaendlerWege(titel))
@@ -426,9 +431,9 @@ function pruefeBaueEanHaendlerWege(): void {
   gleich('baueEanHaendlerWege: Bonus mit eigener Synchro-Marke erbt sie', bonusEigen.watchLinks, [aniSearchWeg, amazonWeg('4020628000306')])
   gleich('baueEanHaendlerWege: Titel ohne Weg bleibt ohne Weg', ohneWeg.watchLinks, [])
   gleich(
-    'baueEanHaendlerWege: Meldung zählt zwei gesetzte, zwei Bonus-Titel als „nicht“',
+    'baueEanHaendlerWege: Meldung zählt drei gesetzte, zwei Bonus-Titel als „nicht“',
     zeilen,
-    ['[pipeline] 2 Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (2 nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: 900304, 900307)'],
+    ['[pipeline] 3 Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (2 nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: 900304, 900307)'],
   )
   gleich('baueEanHaendlerWege: leere Sammlung meldet null', leise(() => baueEanHaendlerWege(new Map())), [
     '[pipeline] 0 Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (0 nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: –)',

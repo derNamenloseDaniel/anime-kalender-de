@@ -9,6 +9,7 @@ import worker from '../worker/src/index.ts'
 import type { Env } from '../worker/src/env.ts'
 import { STAND_SCHLUESSEL } from '../worker/src/ausbleiben-messer.ts'
 import { neueDatenbank, testEnv, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { neuerRouteSammler, zaehleRoute } from '../worker/src/route-zaehler.ts'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string, info: unknown = '') => {
@@ -95,6 +96,24 @@ for (const [name, roh] of [['Zahl', '5'], ['Text', '"x"'], ['null', 'null']] as 
   r2Daten.set(STAND_SCHLUESSEL, roh)
   a = await frage('/ausbleiben/sichtungen')
   pruefe(a.status === 200 && JSON.stringify(a.body) === '{"sichtungen":{}}', `Stand ist ${name}: leer`, a)
+}
+
+// Auflage PR 6323: der Sichtungen-Abruf nimmt nicht am Routenzähler teil, schreibt also auch gebündelt nichts nach D1.
+// Eigene Sammler und Uhr: 501 Anfragen, dann 11 min später eine weitere (Schwellen BUCHEN_AB 500, BUCHEN_NACH_MS 10 min).
+console.log('Routenzähler:')
+{
+  const d1Aufrufe: string[] = []
+  const anweisung = (sql: string) => ({ bind: () => anweisung(sql), run: async () => void d1Aufrufe.push(sql), all: async () => (d1Aufrufe.push(sql), { results: [] }), first: async () => (d1Aufrufe.push(sql), null) })
+  const db = { prepare: (sql: string) => anweisung(sql), batch: async (l: unknown[]) => (d1Aufrufe.push(`batch ${l.length}`), []) }
+  const env = { DB: db } as unknown as Env
+  const T0 = Date.UTC(2026, 11, 9, 13, 0)
+  for (const [pfad, sollD1] of [['/ausbleiben/sichtungen', false], ['/health', true]] as const) {
+    d1Aufrufe.length = 0
+    const s = neuerRouteSammler()
+    for (let i = 0; i <= 500; i++) await zaehleRoute(env, pfad, new Date(T0 + i), s)
+    await zaehleRoute(env, pfad, new Date(T0 + 11 * 6e4), s)
+    pruefe(sollD1 ? d1Aufrufe.length > 0 : d1Aufrufe.length === 0, sollD1 ? `Gegenprobe ${pfad}: bucht nach D1` : `${pfad}: kein D1-Aufruf, auch nach 501 Anfragen und 11 min`, d1Aufrufe)
+  }
 }
 
 if (fehler) {

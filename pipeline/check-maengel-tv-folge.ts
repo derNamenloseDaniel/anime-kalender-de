@@ -1,6 +1,7 @@
 /**
  * Test der Mängelart `tv-sichtung-ohne-folge` an der Sichtung vom 13.11.2026 (Pokémon Horizonte, „Ein Lied im Nebel“).
- * Die Folgenliste ist die echte aus `data/wikipedia-folgen.json`; die Nummer wird aus ihr gelesen, nicht gesetzt.
+ * Die Folgenliste ist der eingefrorene Auszug der echten (`pipeline/fixtures/horizonte-wikipedia-folgen.json`, Stand von `data/wikipedia-folgen.json`);
+ * die Nummer wird aus ihr gelesen, nicht gesetzt. Der Auszug schützt vor dem Sammlerlauf: fehlt die Kennung später im Bestand, bleibt der Wächter grün.
  */
 import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
@@ -20,7 +21,7 @@ function pruefe(name: string, ok: boolean): void {
 const ID = 158871
 const UNBEKANNT = 'Ein Lied im Sturm'
 const titelMap = new Map([[ID, { id: ID, franchiseId: ID }]]) as unknown as Map<number, Title>
-const wiki: WikiListen = { [ID]: JSON.parse(readFileSync('data/wikipedia-folgen.json', 'utf8')).titel[ID] }
+const wiki: WikiListen = { [ID]: JSON.parse(readFileSync(new URL('./fixtures/horizonte-wikipedia-folgen.json', import.meta.url), 'utf8')).titel[ID] }
 const zeile = wiki[ID].folgen.find((f) => f.dt === 'Lied im Nebel')
 pruefe('echte Liste führt „Lied im Nebel“ mit Nummer', zeile?.nr !== undefined)
 

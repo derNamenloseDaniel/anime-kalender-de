@@ -24,7 +24,7 @@
  */
 import { beurteile, beurteileNachFolgennummern, type CrSerie, type CrDubData } from './lib/crunchyroll-dub.ts'
 import { pruefe, fehlerZahl } from './lib/cr-zuordnung-pruefe.ts'
-import { fallDritteStufe, fallEinzigeSerie, fallOvaUndFilmBlock, fallZweiOffeneUndNein } from './lib/cr-zuordnung-faelle-je-block.ts'
+import { fallDritteStufe, fallEinzigeSerie, fallOvaBlockName, fallOvaUndFilmBlock, fallZweiOffeneUndNein } from './lib/cr-zuordnung-faelle-je-block.ts'
 import { fallBlockketten, fallTermineAusFolgen, fallTermineMehrereAdressen, fallTeilblock, fallTeilblockGegenproben } from './lib/cr-zuordnung-faelle-ketten-termine.ts'
 import { ordneCrSerienZu } from './bau/09-4-1-serien.ts'
 import { ergaenzeWegeAusTmdbUndMotn } from './bau/13-3-1-tmdb-wege.ts'
@@ -459,6 +459,7 @@ const von = (start: number, n: number) => Array.from({ length: n }, (_, i) => st
 fallDritteStufe()
 fallEinzigeSerie()
 fallOvaUndFilmBlock()
+fallOvaBlockName()
 fallZweiOffeneUndNein()
 fallBlockketten()
 fallTermineAusFolgen()

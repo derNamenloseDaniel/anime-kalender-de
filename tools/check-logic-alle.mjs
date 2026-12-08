@@ -29,6 +29,7 @@ import { historieErgebnis } from './check-logic-historie.mjs'
 import { pruefeVollstaendig } from './check-logic-vollstaendig.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { vorladeBasis } from './pr-basis.mjs'
+import { vorladeMain } from './ratsche-main.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
 import { leseTeil, waehleTeil } from './tests-teil.mjs'
@@ -132,6 +133,8 @@ const auftraege = dateien.map((datei, i) => {
 const gitInWurzel = (...args) => execFileSync('git', args, { cwd: wurzel, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
 const geladeneBasis = vorladeBasis(gitInWurzel, process.env)
 if (geladeneBasis) console.log(`${name}: PR-Basis ${geladeneBasis.slice(0, 7)} vor den parallelen Prüfungen geladen.`)
+// PR nach zug: die Ratschen messen zusätzlich gegen die Grenzdateien auf origin/main (tools/ratsche-main.mjs); einmal laden statt sechsmal parallel.
+if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${name}: origin/main für die Ratschen-Grenzen geladen.`)
 
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,

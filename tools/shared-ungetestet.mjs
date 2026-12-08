@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ladeBasis } from './pr-basis.mjs'
+import { mitMainFehlern, wirksameGrenzen } from './ratsche-main.mjs'
 import { nenntSkript, ohneKommentar } from './skript-aufrufer-wache.mjs'
 
 export const GRENZEN = 'tools/shared-ungetestet-grenzen.json'
@@ -183,13 +184,18 @@ function main(wurzel) {
   const erlaubt = JSON.parse(readFileSync(pfad, 'utf8'))
   const festschreiben = process.argv.includes('--festschreiben')
   let basis = null
+  let wirksam = erlaubt
   try {
     basis = festschreiben ? null : basisGrenzen(wurzel)
+    wirksam = festschreiben ? erlaubt : wirksameGrenzen(erlaubt, GRENZEN, { cwd: wurzel })
   } catch (e) {
     console.error(`check:logic: Basis nicht lesbar (${e.message.split('\n')[0]}): kein Urteil möglich.`)
     return 1
   }
-  const { fehler, neu } = gegenGrenzen(stand, erlaubt, basis, [...ARTEN, ...LIB_ARTEN])
+  const arten = [...ARTEN, ...LIB_ARTEN]
+  const { fehler: eigene, neu } = gegenGrenzen(stand, erlaubt, basis, arten)
+  // Der Stand zusätzlich gegen die wirksame Grenze (bei Basis zug das Minimum mit main); „Datei angehoben“ prüft weiter die eigene Datei.
+  const fehler = mitMainFehlern(eigene, gegenGrenzen(stand, wirksam, null, arten).fehler)
   for (const f of fehler) console.error(`check:logic: ${f}`)
   if (fehler.length) return 1
   if (festschreiben) {

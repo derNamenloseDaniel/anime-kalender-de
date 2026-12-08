@@ -205,7 +205,7 @@ try {
   // fehlt die Datei auf der Basis, gilt nur die Grenzdatei; ohne Merge-Commit ist kein Urteil möglich (rot).
   const ID = ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid']
   const mitWurzel = (w) => (...a) => execFileSync('git', a, { cwd: w, windowsHide: true, timeout: 60000, stdio: 'ignore' })
-  const prLauf = (w, ereignis) => spawnSync(process.execPath, [WERKZEUG, w], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: ereignis } })
+  const prLauf = (w, ereignis) => spawnSync(process.execPath, [WERKZEUG, w], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: ereignis, GITHUB_BASE_REF: '' } })
   /** Wegwerf-Repo mit Basis (Grenze `basisText`, null = keine Datei), Seitenzweig (Grenze `seiteText`) und Merge-Commit; `merge: false` lässt es bei der Basis. */
   function prRepo(basisText, seiteText, merge = true) {
     const w = mkdtempSync(join(tmpdir(), 'detektiv-ungetestet-pr-'))

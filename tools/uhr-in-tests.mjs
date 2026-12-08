@@ -29,6 +29,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
+import { wirksamOderNull } from './ratsche-main.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
@@ -281,8 +282,11 @@ export function main() {
     console.log([...funde, ...indirekt, ...vorgabe].join('\n'))
     return 0
   }
-  const grenzen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
-  if (!zahlDa(grenzen, 'erlaubt') || !zahlDa(grenzen, 'erlaubtIndirekt') || !zahlDa(grenzen, 'erlaubtVorgabe')) return 1
+  const eigen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
+  if (!zahlDa(eigen, 'erlaubt') || !zahlDa(eigen, 'erlaubtIndirekt') || !zahlDa(eigen, 'erlaubtVorgabe')) return 1
+  // Bei Basis zug gilt je Zahl das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
+  const grenzen = wirksamOderNull(eigen, grenzDatei, { cwd: WURZEL })
+  if (!grenzen) return 1
   if (funde.length > grenzen.erlaubt) return zuViel(funde, grenzen.erlaubt)
   if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
   if (vorgabe.length > grenzen.erlaubtVorgabe) return zuVielVorgabe(vorgabe, grenzen.erlaubtVorgabe)

@@ -17,7 +17,7 @@ const git = (...args) => execFileSync('git', ['-C', R, '-c', 'user.name=t', '-c'
 const datei = (zeilen, name = 'a.js') => writeFileSync(join(R, 'extension', name), Array.from({ length: zeilen - 1 }, (_, i) => `x${i}()`).join('\n') + '\n')
 const festeGrenze = () => JSON.parse(readFileSync(join(R, 'tools/umfang-grenzen.json'), 'utf8')).ueberlaenge.extension.dateien
 const lauf = (...args) => {
-  const r = spawnSync(process.execPath, [join(R, 'tools/umfang-pruefen.mjs'), ...args], { cwd: R, encoding: 'utf8', timeout: 60_000 })
+  const r = spawnSync(process.execPath, [join(R, 'tools/umfang-pruefen.mjs'), ...args], { cwd: R, encoding: 'utf8', timeout: 60_000, env: { ...process.env, GITHUB_BASE_REF: '' } })
   return { exit: r.status, text: r.stdout + r.stderr }
 }
 const commit = (m) => {
@@ -27,7 +27,7 @@ const commit = (m) => {
 try {
   mkdirSync(join(R, 'tools'))
   mkdirSync(join(R, 'extension'))
-  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
+  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs', 'ratsche-main.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
   symlinkSync(join(tools, '..', 'node_modules'), join(R, 'node_modules'), 'dir')
   const grenzen = { ueberlaenge: { extension: { funktionen: 0, dateien: 100, ketten: 0 }, tools: { funktionen: 9999, dateien: 9999, ketten: 9999 } } }
   writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))

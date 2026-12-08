@@ -246,6 +246,7 @@ async function pruefeKeineKennung(): Promise<void> {
   gleich('bearbeiteAdresse: nichts gefunden → neuAufgeloest 1 und ohneKennung 1', zaehler(eb), [1, 1, 0, 0, 0])
   gleich('bearbeiteAdresse: nichts gefunden → Fehler statt Befund', JSON.stringify(b.k.bestand.get(weg)), JSON.stringify({ url: weg, quelle: 'api', geprueftAm: '2026-12-08', fehler: 'keine Serienkennung hinter dieser Adresse' }))
   gleich('bearbeiteAdresse: nichts gefunden bei i=9 → nur der Bestand wird gesichert', [b.ruf.sichern, b.ruf.kennungenSichern, b.ruf.melde.map((m) => m.jetzt)], [1, 0, [10]])
+  gleich('bearbeiteAdresse: nichts gefunden → gemeldet mit Nummer und Kurzadresse', b.ruf.melden.map((m) => [m.i, m.kurz]), [[9, 'slug-weg']])
   const c = adressKontext({ befunde: { [weg]: { zeile: 'Zeile der Seite', ziel: weg } } })
   await bearbeiteAdresse(0, weg, c.k)
   gleich('bearbeiteAdresse: Zeile der Seite ohne Art wird Fehlertext', c.k.bestand.get(weg)?.fehler, 'Zeile der Seite')
@@ -413,6 +414,7 @@ function auswahlDateien(u: Record<string, string>): void {
       { serieId: 'GALT', guid: 'g5' },
       { serieId: 'GKACHEL', gesehenAm: '2026-11-25', guid: 'g6' },
       { serieId: 'GNEU', gesehenAm: '2026-12-04', guid: 'g7' },
+      { serieId: 'GMITTELALT', gesehenAm: '2026-11-05', guid: 'g8' }, // vor dem letzten Blick (09.11.): Frist abgelaufen, aber nichts Neues
     ],
   })
   // Ein Nein vom 01.11. und ein erschienener Termin am 20.11. beim selben Anbieter: die Kachel macht die Serie sofort fällig.
@@ -448,7 +450,7 @@ async function pruefeWaehleAdressen(): Promise<void> {
   gleich('waehleAdressen: nachgefasst zählt fällige Nichtauskünfte mit Fehler (fehlerAlt)', r.nachgefasst, 1)
   gleich('waehleAdressen: fehlerGrenze ist heute minus fehlerTage', r.fehlerGrenze, '2026-12-01')
   gleich('waehleAdressen: Bestand enthält die gelesenen Serien (20 Einträge), fortgeschrieben', r.bestand.size, 20)
-  gleich('waehleAdressen: neuFolgen je Serie, ohne Einträge ohne Kennung (guid reicht, Tag nicht)', [...r.neuFolgen.entries()], [['GJUNG', ['g0', 'g1', 'g2']], ['GMITTEL', ['g4']], ['GALT', ['g5']], ['GKACHEL', ['g6']], ['GNEU', ['g7']]])
+  gleich('waehleAdressen: neuFolgen je Serie, ohne Einträge ohne Kennung (guid reicht, Tag nicht)', [...r.neuFolgen.entries()], [['GJUNG', ['g0', 'g1', 'g2']], ['GMITTEL', ['g4']], ['GALT', ['g5']], ['GKACHEL', ['g6']], ['GNEU', ['g7']], ['GMITTELALT', ['g8']]])
   // Region des Zugangs: ein Befund aus anderem Katalog gilt nie als frisch; ohne Zugangsregion nicht.
   const ohneRegion = (await lauf(undefined, schalter())).wert!
   gleich('waehleAdressen: ohne Katalogregion bleibt die junge US-Serie frisch', ohneRegion.adressen.includes(u.us!), false)
@@ -477,7 +479,7 @@ async function pruefeWaehleAdressen(): Promise<void> {
   )
   const nurNeu = await lauf('de', schalter({ nurNeu: true }))
   gleich('waehleAdressen: --nur-neu → nur Serien mit neuer deutscher Folge (jüngster Fundtag zählt; Kennung aus Bestand oder Adresse)', ohnePraefix(nurNeu.wert!), ['GJUNG/jung', 'GKACHEL/kachel', 'GKACHEL2/kachel2', 'GNEU/neu', SLUG])
-  gleich('waehleAdressen: --nur-neu meldet die Zahl der Neuzugänge von allen Adressen', nurNeu.zeilen.some((z) => z.includes('nur die Neuzugänge — 6 von 22 Adressen')), true)
+  gleich('waehleAdressen: --nur-neu meldet die Zahl der Neuzugänge von allen Adressen', nurNeu.zeilen.some((z) => z.includes('nur die Neuzugänge — 7 von 22 Adressen')), true)
 }
 
 // ---------- cr-neu-stuendlich: zeitbudgetBefunde ----------

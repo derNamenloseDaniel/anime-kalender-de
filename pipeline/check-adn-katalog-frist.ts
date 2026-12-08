@@ -37,6 +37,7 @@ pruefe('genau 5 %: grün', !schrumpftZuStark(100, 95))
 pruefe('5,1 %: rot', schrumpftZuStark(1000, 949))
 pruefe('Wachstum: grün', !schrumpftZuStark(100, 120))
 pruefe('leerer alter Katalog: grün', !schrumpftZuStark(0, 0))
+pruefe('Katalog von 1 verliert seine einzige Serie: rot (Grenzfall der Leer-Bedingung)', schrumpftZuStark(1, 0))
 // Absolute Grenze (5 Serien): Fälle, in denen nur sie entscheidet (Anteil unter 5 %), und einer, in dem nur der Anteil entscheidet
 pruefe('6 von 200 (3 %): rot über die absolute Grenze', schrumpftZuStark(200, 194))
 pruefe('genau 5 von 200 (2,5 %): grün', !schrumpftZuStark(200, 195))

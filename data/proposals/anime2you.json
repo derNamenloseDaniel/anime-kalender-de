@@ -1,15 +1,28 @@
 {
-  "scrapedAt": "2026-12-08T04:17:37.387Z",
+  "scrapedAt": "2026-12-08T12:02:00.353Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 43,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 19,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
-    "schon in einem Rubrik-Feed gelesen": 31,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 9,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1082439/akiba-pass-shop-banana-fish-aktion/",
+      "publishedAt": "2026-12-08",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 50/2026",
       "articleUrl": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",

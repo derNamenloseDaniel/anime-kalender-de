@@ -301,7 +301,8 @@ function pruefeEintrag(): void {
   gleich('katalogEintragAus: Eltern sind nur ANIME-Knoten mit PARENT (zwei Eltern = Crossover bleibt sichtbar)', voll.eltern, [1, 8])
   gleich('katalogEintragAus: Reihenkanten: Franchise-Arten und OTHER mit passendem Namen, nur ANIME; ADAPTATION und fremder OTHER-Name nicht', voll.rel, [1, 2, 6, 8])
 
-  const leer = katalogEintragAus(medium({}))
+  // `genres` fehlt hier ganz (AniList liefert es mitunter nicht): die Vorgabe von `medium` soll nicht einspringen.
+  const leer = katalogEintragAus(medium({ genres: undefined }))
   gleich('katalogEintragAus: Minimaleintrag: Kennung, ohne MAL-Kennung, Titel alle null', [leer.id, leer.mal, leer.t], [101, undefined, [null, null, null]])
   gleich('katalogEintragAus: Minimaleintrag: Jahr, Start, Status, Cover null; Genres, Eltern, Reihe leer', [leer.jahr, leer.start, leer.status, leer.cover, leer.genres, leer.eltern, leer.rel], [null, null, null, null, [], [], []])
   gleich('katalogEintragAus: Minimaleintrag: kein Land, kein Zweitname, keine Synonyme', [leer.land, leer.latein, leer.synonyme], [undefined, null, undefined])

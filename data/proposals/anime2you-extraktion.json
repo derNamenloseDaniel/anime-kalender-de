@@ -2756,6 +2756,11 @@
       "am": "2026-12-02",
       "vorschlaege": 1
     },
+    "1079874": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1079883": {
       "am": "2026-12-02",
       "vorschlaege": 15
@@ -3115,6 +3120,10 @@
       "am": "2026-12-07",
       "vorschlaege": 1
     },
+    "1082129": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
     "1082261": {
       "am": "2026-12-08",
       "vorschlaege": 0,
@@ -3124,6 +3133,10 @@
       "am": "2026-12-08",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1082332": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
     },
     "1082364": {
       "am": "2026-12-08",

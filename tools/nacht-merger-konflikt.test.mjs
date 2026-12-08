@@ -218,6 +218,12 @@ for (const status of ['CLEAN', 'BEHIND', 'BLOCKED']) {
   lauf(w)
   pruefe(`Label weg bei ${status}`, alarmAufrufe(w).join() === `labelEntfernen 43 ${KONFLIKT_LABEL}` && w.log.zeilen.includes(`KONFLIKT-ALARM ENDE #43: Mergestatus ${status}, Label zug-konflikt entfernt`), w.log)
 }
+{
+  // Der Trockenlauf-Schalter kommt aus `lauf` an (Verdrahtung, nicht nur die Funktion)
+  const w = welt([pr(43, { labels: [KONFLIKT_LABEL], kommentare: [] })])
+  lauf(w, { trocken: true })
+  pruefe('lauf im Trockenlauf: Label bleibt, nur Zeile', alarmAufrufe(w).length === 0 && w.log.zeilen.includes('KONFLIKT-ALARM ENDE #43: Mergestatus CLEAN, Label zug-konflikt fiele weg (Trockenlauf)'), w.log)
+}
 for (const status of ['DIRTY', 'UNKNOWN']) {
   const w = welt([])
   konfliktLabelAufraeumen(w, [pr(43, { mergeStateStatus: status, labels: [KONFLIKT_LABEL] })], { trocken: false })

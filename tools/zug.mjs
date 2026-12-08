@@ -8,6 +8,7 @@
  * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
  */
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
+import { NEU_ZEILE } from './ratsche-main.mjs'
 
 export const MAX_ZUG = 16 // Messung 06.11.2026: Kette Median 10 min, Maximum 16 min; 16 PRs je Fahrt ≈ 96 je Stunde bei zwei Läufen im Takt.
 
@@ -93,15 +94,35 @@ const RATSCHEN = [
   { name: 'umfang', suche: /([\w/.-]+): Überlänge der (funktionen|dateien) (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[3]), grenze: (m) => Number(m[4]), schluessel: (m) => `umfang:${m[1]}:${m[2]}` },
   { name: 'umfang', suche: /([\w/.-]+): Ketten \([^)]*\) (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[2]), grenze: (m) => Number(m[3]), schluessel: (m) => `umfang:${m[1]}:ketten` },
   { name: 'start-budget', suche: /start-budget: ([\d.]+) KB[^\n]*?über der Grenze von ([\d.]+) KB/, wert: (m) => Number(m[1]), grenze: (m) => Number(m[2]) },
+  // tools/shared-ungetestet.mjs (08.12.2026, Fahrt 6293): „pipeline/lib/: Zähler „libGesamt“ steht bei 140 statt höchstens 139“. Die Module der
+  // neuen Einträge stehen als NEU_ZEILE im selben Log (meldeNeueGegenMain) und ordnen die Meldung einem Zug-PR zu (`ratschenPr`).
+  { name: 'shared-ungetestet', suche: /Zähler „(\w+)“ steht bei (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[2]), grenze: (m) => Number(m[3]), schluessel: (m) => `shared-ungetestet:${m[1]}`, module: (text) => neueUngetestetModule(text) },
 ]
 
-/** Erste Ratschen-Meldung im Text oder null: { name, wert, grenze } (Umfang zusätzlich `schluessel`). */
+/** Module aus den NEU_ZEILE-Zeilen eines Logs (eindeutig, in Reihenfolge); Präfixe wie Zeitstempel vor der Zeile stören nicht. */
+export function neueUngetestetModule(text) {
+  const module = []
+  for (const zeile of text.split('\n')) {
+    const i = zeile.indexOf(NEU_ZEILE)
+    const modul = i < 0 ? null : zeile.slice(i + NEU_ZEILE.length).trim().split(/\s+/)[0]
+    if (modul && /\.(?:ts|mts|mjs|tsx)$/.test(modul) && !module.includes(modul)) module.push(modul)
+  }
+  return module
+}
+
+/** Erste Ratschen-Meldung im Text oder null: { name, wert, grenze } (Umfang, Cover und shared-ungetestet zusätzlich `schluessel`, shared-ungetestet `module`). */
 export function ratschenMeldung(text) {
   for (const r of RATSCHEN) {
     const m = r.suche.exec(text)
-    if (m) return { name: r.name, wert: r.wert(m), grenze: r.grenze(m), ...(r.schluessel ? { schluessel: r.schluessel(m) } : {}) }
+    if (m) return { name: r.name, wert: r.wert(m), grenze: r.grenze(m), ...(r.schluessel ? { schluessel: r.schluessel(m) } : {}), ...(r.module ? { module: r.module(text) } : {}) }
   }
   return null
+}
+
+/** Zug-PRs, die eines der Module der Meldung ändern (Nummern); ohne Module leer. Genau einer ist der Schuldige, mehrere oder keiner: keine Zuordnung. */
+export function ratschenPr(prs, module = []) {
+  if (!module.length) return []
+  return prs.filter((p) => p.dateien.some((d) => module.includes(d))).map((p) => p.nr)
 }
 
 /**
@@ -124,6 +145,8 @@ export function basisGrenzen(lies) {
   for (const [bereich, werte] of Object.entries(umfang ? JSON.parse(umfang).ueberlaenge ?? {} : {})) {
     for (const [art, wert] of Object.entries(werte)) grenzen[`umfang:${bereich}:${art}`] = wert
   }
+  const ungetestet = lies('tools/shared-ungetestet-grenzen.json')
+  for (const [art, wert] of Object.entries(ungetestet ? JSON.parse(ungetestet) : {})) if (typeof wert === 'number') grenzen[`shared-ungetestet:${art}`] = wert
   return grenzen
 }
 
@@ -156,20 +179,25 @@ export function verdaechtige(zugPrs, jobs) {
 /**
  * Schuldsuche für eine rote Fahrt, in dieser Reihenfolge:
  *  1. main allein (Zug ohne Unter-PRs) rot → { art: 'main' }, nichts zurücknehmen
- *  2. eine Ratsche gerissen und nicht vom Zug selbst → { art: 'ratsche', ... }, nichts zurücknehmen
+ *  2a. eine Ratsche nennt ihre neuen Module (shared-ungetestet) und genau ein Zug-PR ändert sie → { art: 'pr', nr, wie: 'ratsche-liste' }
+ *  2b. eine Ratsche gerissen und nicht vom Zug selbst → { art: 'ratsche', ... }, nichts zurücknehmen
  *  3. Job + Dateien nennen genau einen Unter-PR → { art: 'pr', nr } (die nächste Fahrt bestätigt; bleibt sie rot, kommt er in `ausgeschlossen`)
  *  4. sonst Halbierung über die Verdächtigen (`halbierungStart`)
  * `fehlschlag.jobs`: [{ name, meldung }]; `grenzeBasis`: je Ratschen-Name die Grenze des Basisstands; `ausgeschlossen`: schon vergeblich zurückgenommen.
  */
 export function schuldsuche({ zugPrs, fehlschlag, mainAllein, grenzeBasis = {}, ausgeschlossen = [] }) {
   if (mainAllein === 'rot') return { art: 'main' }
+  const offen = zugPrs.filter((p) => !ausgeschlossen.includes(p.nr))
   for (const job of fehlschlag.jobs) {
     const r = ratschenMeldung(job.meldung ?? '')
     if (!r) continue
+    // Nennt die Meldung die neuen Einträge (shared-ungetestet), zählt die Zuordnung Modul → Zug-PR vor dem Basisvergleich: eine Senkung auf main
+    // macht den Zug-PR nicht unschuldig, er brachte den Export ohne Test (6283). Genau ein PR → Revert-Weg; sonst wie bisher.
+    const taeter = ratschenPr(offen, r.module)
+    if (r.wert > r.grenze && taeter.length === 1) return { art: 'pr', nr: taeter[0], wie: 'ratsche-liste', ratsche: r.name, job: job.name }
     const fall = ratschenFall(r, grenzeBasis[r.schluessel] ?? grenzeBasis[r.name])
     if (fall !== 'zug' && fall !== 'ok') return { art: 'ratsche', ratsche: r.name, fall, job: job.name }
   }
-  const offen = zugPrs.filter((p) => !ausgeschlossen.includes(p.nr))
   const gefiltert = ausgeschlossen.length === 0 ? verdaechtige(offen, fehlschlag.jobs) : []
   const eng = gefiltert.length > 0 ? gefiltert : offen.map((p) => p.nr) // nichts passt zum Job: Eingrenzung war falsch, also alle
   if (eng.length === 1) return { art: 'pr', nr: eng[0], wie: 'job+dateien' }

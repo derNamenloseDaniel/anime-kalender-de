@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
+import { wirksamOderNull } from './ratsche-main.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const ORDNER = /^(pipeline|tools|shared|worker|web)\//
@@ -177,11 +178,15 @@ export function main() {
     console.log(funde.join('\n'))
     return 0
   }
-  const erlaubt = JSON.parse(readFileSync(grenzDatei, 'utf8')).erlaubt
-  if (!Number.isInteger(erlaubt)) {
+  const eigen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
+  if (!Number.isInteger(eigen.erlaubt)) {
     console.error(`✖ ${grenzDatei}: Feld „erlaubt“ fehlt oder ist keine Zahl.`)
     return 1
   }
+  // Bei Basis zug gilt das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
+  const wirksam = wirksamOderNull(eigen, grenzDatei, { cwd: WURZEL })
+  if (!wirksam) return 1
+  const erlaubt = wirksam.erlaubt
   if (funde.length > erlaubt) return zuViel(funde, erlaubt)
   if (process.argv.includes('--festschreiben')) {
     writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length }, null, 2) + '\n')

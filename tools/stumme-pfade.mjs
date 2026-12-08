@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { wirksamOderNull } from './ratsche-main.mjs'
 
 const REPO = resolve(import.meta.dirname, '..')
 const HINWEIS =
@@ -171,7 +172,10 @@ function main() {
   }
 
   const erlaubt = JSON.parse(readFileSync(grenzDatei, 'utf8'))
-  const zuhoch = { code: zuViel(ist.code, erlaubt.code ?? {}), workflows: zuViel(ist.workflows, erlaubt.workflows ?? {}) }
+  // Bei Basis zug gilt je Pfad das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); „angehoben“ prüft weiter die eigene Datei.
+  const wirksam = wirksamOderNull(erlaubt, grenzDatei, { cwd: REPO })
+  if (!wirksam) return 1
+  const zuhoch = { code: zuViel(ist.code, wirksam.code ?? {}), workflows: zuViel(ist.workflows, wirksam.workflows ?? {}) }
   const hoch = angehobeneGrenzen(erlaubt)
   const ueber = hoch.length || zuhoch.code.length || zuhoch.workflows.length
 

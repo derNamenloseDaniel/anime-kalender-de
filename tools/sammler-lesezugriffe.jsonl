@@ -92,6 +92,7 @@
 {"datei":"pipeline/check-adn-folgenliste.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-anisearch-folgen-kennung.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-lib-direkt-m.ts","liest":"data/cr-zeit-korrekturen.json","grund":"Wegwerf-Wurzel (AK_ROOT, Temp-Ordner): der Test legt die Datei selbst als Fixture an und liest nie den Bestand"}
 {"datei":"pipeline/check-lib-ungetestet-4.ts","liest":"data/tmdb-staffel0.json","grund":"Wegwerf-Wurzel (AK_ROOT, Temp-Ordner): der Test legt die Datei selbst als Fixture an und liest nie den Bestand"}
 {"datei":"pipeline/check-ankuendigung-eigener-titel.ts","liest":"data/curated-ids.json","grund":"fester Schlüssel: nur der Slug steel-ball-run-4th-6th-stage (220622), der Eintrag steht von Hand im Repo; der Datenlauf ergänzt nur andere Schlüssel"}
 {"datei":"pipeline/check-lib-direkt-o.ts","liest":"data/adn-vde-historie.json","grund":"liest nur die selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie den Bestand im Repo"}

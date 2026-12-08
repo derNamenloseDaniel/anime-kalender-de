@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-07",
+  "stand": "2026-12-08",
   "eintraege": [
     {
       "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
@@ -217,6 +217,34 @@
       "anbieter": "unbekannt",
       "start": "2027-01-06",
       "seit": "2026-12-07"
+    },
+    {
+      "titel": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+      "id": 194030,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Charisma",
+      "id": 203116,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Toratsugumi: Tsugumi Project",
+      "id": 214055,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Mob-gao Reijou: Otomege Sekai no Akuyaku Reijou ni Tensei Shita noni Doushite Kou Natta",
+      "id": 220422,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
     }
   ],
   "abgeloest": [

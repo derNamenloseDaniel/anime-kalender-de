@@ -8,6 +8,7 @@ import { Umschalter } from './umschalter.tsx'
 import { type Antwort } from './antwort-typ.ts'
 import { KastenSchnitt, KastenFakten } from './antwort-kasten-teile.tsx'
 import { OffeneAnkuendigungQuelle } from './antwort-offen-quelle.tsx'
+import { MesserBestaetigt } from './messer-bestaetigt.tsx'
 
 type Uebersetzer = (k: string, v?: Record<string, string | number>) => string
 
@@ -59,6 +60,7 @@ export function KastenKopfblock(p: KopfblockProps) {
         T={T}
       />
       </div>
+      {antwort.art === 'laeuft' && antwort.faellig && <MesserBestaetigt e={antwort.haupt} T={T} />}
       {neben && (
         <p className="mt-0.5 text-t4 text-ak-leise">
           {mitHinweis(nebenTitel, 'unten', <MitFachwoertern text={neben} />)}

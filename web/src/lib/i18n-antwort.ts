@@ -11,6 +11,8 @@ export const TEXTE_ANTWORT = {
   // Die Auskunft unter einer ausgebliebenen Folge. {anbieter} wird im Panel zum Verweis.
   'antwort.vermerkPruefen': 'Wir sehen mehrmals täglich bei {anbieter} nach und tragen die Folge ein, sobald sie da ist.',
   'antwort.vermerkZuletzt': 'Zuletzt nachgesehen: {wann}.',
+  // Nachweis klein unter „Folge 9 seit 15:30 Uhr“: der Ausbleiben-Messer hat die deutsche Fassung gesehen (nie in der Hauptzeile, design-regeln §14).
+  'antwort.bestaetigt': 'bestätigt {zeit}',
   'antwort.vermerkNews': '{quelle} am {datum}:',
   'antwort.vermerkNewsLeer': 'Anime2You meldet bisher keine Verschiebung.',
   'antwort.vermerkQuelle': 'Quelle',

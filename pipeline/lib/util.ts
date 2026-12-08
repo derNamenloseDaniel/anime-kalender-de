@@ -90,11 +90,12 @@ export function maskiereSchluessel(url: string): string {
   return url.replace(/([?&](?:api_?key|key|(?:access_)?token|client_secret)=)[^&\s]+/gi, '$1***')
 }
 
-/** fetch mit Retry und exponentiellem Backoff; respektiert Retry-After. */
+/** fetch mit Retry und exponentiellem Backoff; respektiert Retry-After. `schlafen` ist die Einspeisestelle für Tests (Standard: echtes Warten). */
 export async function fetchJson<T>(
   url: string,
   init: RequestInit = {},
   attempt = 0,
+  schlafen: (ms: number) => Promise<void> = sleep,
 ): Promise<T> {
   const res = await fetch(url, init)
   if (res.status === 429 || res.status >= 500) {
@@ -102,8 +103,8 @@ export async function fetchJson<T>(
     const retryAfter = Number(res.headers.get('retry-after') ?? 0)
     const waitMs = retryAfter > 0 ? retryAfter * 1000 : 2 ** attempt * 1000
     warn(`${res.status} — warte ${waitMs} ms und versuche erneut (${maskiereSchluessel(url).slice(0, 60)})`)
-    await sleep(waitMs)
-    return fetchJson<T>(url, init, attempt + 1)
+    await schlafen(waitMs)
+    return fetchJson<T>(url, init, attempt + 1, schlafen)
   }
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${maskiereSchluessel(url)}`)
   return (await res.json()) as T

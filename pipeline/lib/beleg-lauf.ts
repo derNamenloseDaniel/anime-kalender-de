@@ -110,6 +110,8 @@ export async function leseUndMerke(seite: Page, url: string, k: Lesekontext, les
   }
   /* Derselbe Text hat dasselbe Bild — eine Lesung mit neuem Datum verweist darauf, statt es neu zu erzeugen. */
   if (letzte?.hash === hash) Object.assign(lesung, { bild: letzte.bild, text: letzte.text, html: letzte.html, markierung: letzte.markierung, markierungen: letzte.markierungen, bildfassung: letzte.bildfassung })
+  /* Mit Bild und Text gilt auch deren Wand-Prüfung: ohne `qs` fiele die Lesung beim nächsten Lauf aus dem Gedächtnis und würde jedes Mal neu angehängt. */
+  if (letzte?.hash === hash) lesung.qs = letzte.qs
   if (letzte?.hash === hash) lesung.ohneMarke = letzte.ohneMarke
   if (letzte?.hash === hash) lesung.markenfassung = letzte.markenfassung
   /* Ein neuer Stand bekommt sein Bild; fehlt es einem alten (Ablage war nicht erreichbar), wird es nachgeholt. */

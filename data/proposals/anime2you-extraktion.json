@@ -3041,6 +3041,10 @@
       "am": "2026-12-06",
       "vorschlaege": 8
     },
+    "1081826": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
     "1081852": {
       "am": "2026-12-07",
       "vorschlaege": 0
@@ -3097,6 +3101,15 @@
     "1082110": {
       "am": "2026-12-07",
       "vorschlaege": 1
+    },
+    "1082261": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1082439": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -24024,6 +24037,48 @@
       "quelle": "https://www.anime2you.de/news/1082110/godzilla-minus-zero-golden-globe-nominierung/",
       "veroeffentlicht": "2026-12-07",
       "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Die neuen Episoden werden im Laufe des Jahres 2027 im japanischen Fernsehen ausgestrahlt und bei Crunchyroll im Simulcast gezeigt.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081826",
+      "artikel": "Erster Teaser zur vierten Staffel von »Spy x Family« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081826/spy-x-family-staffel-4-teaser-und-visual/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Darüber hinaus befindet sich ein zweiter Kinofilm in Arbeit, der ebenfalls im nächsten Jahr erscheinen soll.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081826",
+      "artikel": "Erster Teaser zur vierten Staffel von »Spy x Family« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081826/spy-x-family-staffel-4-teaser-und-visual/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
     }
   ]
 }

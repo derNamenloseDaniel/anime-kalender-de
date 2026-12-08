@@ -8,7 +8,7 @@ import type { StreamLink, Title } from '../shared/types.ts'
 import { schliesseWegeAb } from './bau/11-wege-abschluss.ts'
 import { vermerkeGeteilteAdressen } from './bau/geteilte-adressen.ts'
 import { suchadressenInTemp } from './lib/suchadressen-temp.ts'
-import { geteilteAdressen } from './lib/teilseiten.ts'
+import { geteilteAdresse, geteilteAdressen } from './lib/teilseiten.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -42,6 +42,8 @@ console.log('\nPrime: Schreibweisen derselben Seite (Nachtfund S9, B0F5HDQBTM an
 {
   const VIDEO = 'https://www.amazon.de/gp/video/detail/B0F5HDQBTM'
   const DP = 'https://www.amazon.de/dp/B0F5HDQBTM?tag=anisearch.de-21'
+  pruefe('geteilteAdresse: Prime-/dp/ mit tag wird zur Video-Adresse', geteilteAdresse({ platform: 'primevideo', url: DP }) === VIDEO, geteilteAdresse({ platform: 'primevideo', url: DP }))
+  pruefe('geteilteAdresse: andere Plattform bleibt wörtlich', geteilteAdresse({ platform: 'netflix', url: DP }) === DP && geteilteAdresse({ platform: 'disneyplus', url: DISNEY }) === DISNEY)
   const grund = titel(900184, [weg(VIDEO, 'primevideo')])
   const teil = titel(900199, [weg(DP, 'primevideo')])
   const fremd = titel(900200, [weg('https://www.amazon.de/dp/B0F39ZGHQ8', 'primevideo')])

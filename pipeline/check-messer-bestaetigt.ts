@@ -12,7 +12,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { bestaetigtAm, messSchluessel, sichtungsZeit } from '../shared/ausbleiben-sichtung.ts'
+import { bestaetigtAm, messSchluessel, sichtungenAusStand, sichtungsZeit } from '../shared/ausbleiben-sichtung.ts'
 import { expandEvents } from '../shared/logic.ts'
 festeUhr('2026-11-15T14:05:00Z')
 ignoriereCss()
@@ -109,6 +109,9 @@ pruefe('sichtungsZeit: Berliner Uhrzeit (Winter, +1 h)', sichtungsZeit(UM_15_19)
 pruefe('sichtungsZeit: Sommerzeit (+2 h)', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)) === '15:05', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)))
 pruefe('sichtungsZeit: über Mitternacht', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)) === '00:30', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)))
 
+const auszug = sichtungenAusStand({ a: { slotMs: SLOT, gesehenAm: UM_15_19, staffel: 'GS', lesungen: 2 }, b: null, c: { slotMs: SLOT, letzteLesung: UM_15_19 }, d: 5 })
+pruefe('sichtungenAusStand: nur Gesehenes, nur slot und gesehen', JSON.stringify(auszug) === JSON.stringify({ a: { slot: SLOT, gesehen: UM_15_19 } }), auszug)
+pruefe('sichtungenAusStand: kein Objekt → leer', JSON.stringify(sichtungenAusStand(null)) === '{}' && JSON.stringify(sichtungenAusStand('x')) === '{}')
 pruefe('messSchluessel: Serie, Folge, Datum', messSchluessel(f7) === SCHLUESSEL, messSchluessel(f7))
 pruefe('messSchluessel: ohne Folge keiner', messSchluessel({ ...f7, episode: null }) === null)
 pruefe('messSchluessel: ohne Crunchyroll-Serie keiner', messSchluessel({ ...f7, releaseSlug: 'aoashi-staffel-2' }) === null)

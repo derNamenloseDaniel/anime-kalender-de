@@ -7,13 +7,13 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 54 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 55 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 14, Mehrteiler 15.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 14, Mehrteiler 18.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| crunchyroll | 6 | 0 | 0.0 % | Flagge |
+| crunchyroll | 5 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
 | primevideo | 142 | 0 | 0.0 % | Flagge |
 
@@ -22,7 +22,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (812)
+### Kandidaten für neue Wege (813)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -54,8 +54,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Naruto: The Movie - Geheimmission im Land des ewigen Schnees (442) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.8dc8b879-f1d6-4ff8-ad4f-fa4157cb2c3c | nein |
 | InuYasha: Der Film - Die Insel Hourai im Flammenmeer (449) | Crunchyroll | crunchyroll:GEVUWZEEJ | ja |
 | InuYasha: Der Film - Die Insel Hourai im Flammenmeer (449) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7cbc0a1d-a049-ea34-0225-962753f7970e | nein |
-| InuYasha: Der Film - Das Traumschloss im Inneren der Spiegel (450) | Crunchyroll | crunchyroll:GG1UX2G8N | ja |
-| InuYasha: Der Film - Die Schwerter, die die Welt unterwerfen (451) | Crunchyroll | crunchyroll:G0DUMN872 | ja |
+| InuYasha: Der Film - Das Traumschloss im Inneren der Spiegel (450) | Crunchyroll | crunchyroll:G6XJG2V5R | ja |
+| InuYasha: Der Film - Die Schwerter, die die Welt unterwerfen (451) | Crunchyroll | crunchyroll:GRNVN37Z6 | ja |
 | InuYasha: Der Film - Gefühle, die die Zeit überwinden (452) | Crunchyroll | crunchyroll:GY1XWJ1KY | ja |
 | One Piece: Abenteuer auf der Spiralinsel (460) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.ae277ef9-aede-4dfd-9eab-9e642bff30f8 | nein |
 | One Piece: Chopper auf der Insel der seltsamen Tiere (461) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.47a90461-03cf-4250-a114-99f6764a8110 | nein |
@@ -93,7 +93,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Pokémon 6: Jirachi Wishmaker - Der Film (1121) | Amazon Video | amazon:amzn1.dv.gti.3c69a026-80a9-4a6f-bc4b-aff339887771 | ja |
 | Pokémon 7: Destiny Deoxys - Der Film (1122) | Amazon Video | amazon:amzn1.dv.gti.9d34254e-c539-46b6-b62e-c5f39a9c5dfb | ja |
 | Welcome to the N.H.K. (1210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b5e19a7f-b2f2-4269-aa84-801b868e1264 | ja |
-| Detektiv Conan: Der Killer in ihren Augen (1363) | Crunchyroll | crunchyroll:GG1U2D54G | ja |
+| Detektiv Conan: Der Killer in ihren Augen (1363) | Crunchyroll | crunchyroll:GK9U382EW | ja |
 | Detektiv Conan: Countdown zum Himmel (1364) | Crunchyroll | crunchyroll:GVWU0PXM3 | ja |
 | Detektiv Conan: Das Phantom der Baker Street (1365) | Crunchyroll | crunchyroll:GZ7UVP3EJ | ja |
 | Detektiv Conan: Die Kreuzung des Labyrinths (1366) | Amazon Video | amazon:amzn1.dv.gti.6b7bd1d2-ddb7-4baa-9087-f9b74a706fc2 | ja |
@@ -425,7 +425,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Doreiku: The Animation (100251) | Crunchyroll | crunchyroll:G9DUEPEE7 | ja |
 | Doreiku: The Animation (100251) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.06d12f02-0973-423a-afad-92331c22d4fb | ja |
 | Attack on Titan Movie Teil 3: Gebrüll des Erwachens (100465) | Crunchyroll | crunchyroll:GX9UQK0MQ | ja |
-| My Hero Academia: Two Heroes (100723) | Crunchyroll | crunchyroll:GQJUGVWQ1 | nein |
+| My Hero Academia: Two Heroes (100723) | Crunchyroll | crunchyroll:G7PU4VPZ5 | nein |
 | Pokémon: Der Film - Die Macht in uns (100744) | Amazon Video | amazon:amzn1.dv.gti.58b902ad-efa7-d5f9-51b7-d9d23025bdf8 | ja |
 | Mirai: Das Mädchen aus der Zukunft (100749) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.76b88c3d-f4d1-abdd-ae9c-89d347661e46 | ja |
 | Dragon Ball Super: Broly (101302) | Crunchyroll | crunchyroll:G4VUQ85VV | nein |
@@ -514,7 +514,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Yes, No, or Maybe? (112930) | Amazon Video | amazon:amzn1.dv.gti.fdee804a-898b-49b8-b7c8-d10665f30371 | ja |
 | Monster Girl Doctor (113286) | Crunchyroll | crunchyroll:GWDU8D9ZK | ja |
 | Monster Girl Doctor (113286) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7738eec0-dc61-49db-a6eb-03da87f75076 | nein |
-| Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:G0DUN145V | ja |
+| Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:GEVUZ2K45 | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0ee3a766-c9d4-4545-8533-200068427531 | nein |
 | Mein Freund Tyrano: Für immer zusammen (111015) | Amazon Prime Video | amazon:amzn1.dv.gti.17b9832e-b798-4ebe-8eb2-c0d71c373160 | ja |
@@ -550,6 +550,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The House of the Lost on the Cape (125838) | Amazon Video | amazon:amzn1.dv.gti.86066a13-12a8-47c5-8172-2a2f32e1403c | ja |
 | Battle Game in 5 Seconds (126047) | Crunchyroll | crunchyroll:G31UX79ZJ | nein |
 | Battle Game in 5 Seconds (126047) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f620af24-923d-400a-9e74-786160a09af3 | nein |
+| My Hero Academia: World Heroes’ Mission (126659) | Crunchyroll | crunchyroll:GWDU8JVX5 | nein |
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll | crunchyroll:G4VUQ5W12 | ja |
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3b5910d-e59e-4a08-852b-b31574a0fad2 | ja |
 | Chainsaw Man (127230) | Crunchyroll | crunchyroll:GE00199446PLPL | nein |
@@ -597,7 +598,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Crunchyroll | crunchyroll:GEVUZN090 | ja |
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.649263c6-ed5d-4ac8-9be2-1474746c6848 | ja |
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Amazon Video | amazon:amzn1.dv.gti.c38ba568-4a91-4796-ac66-2577e5c97b8a | ja |
-| Meine Wiedergeburt als Schleim in einer anderen Welt: Der Film - Feuerrote Bande (139498) | Crunchyroll | crunchyroll:GEVUZNWPM | nein |
+| Meine Wiedergeburt als Schleim in einer anderen Welt: Der Film - Feuerrote Bande (139498) | Crunchyroll | crunchyroll:GK9U3DGZ8 | nein |
 | Tribe Nine (139804) | Crunchyroll | crunchyroll:G50UZ0M02 | ja |
 | Disney Twisted-Wonderland: Die Serie - Episode of Heartslabyul (140291) | Disney Plus | disney:entity-83e74fdb-91c4-49d2-99b7-cb89d545fe97 | nein |
 | I’m Quitting Heroing (140457) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.17b17486-76a6-4c4c-9c39-95434fe994af | ja |
@@ -718,7 +719,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Sand Land: The Series (175642) | Disney Plus | disney:entity-ede9d04a-8330-4524-8976-40b1520d4633 | nein |
 | A Journey through Another World: Raising Kids While Adventuring (171031) | Crunchyroll | crunchyroll:GN7UDME3W | nein |
 | A Journey through Another World: Raising Kids While Adventuring (171031) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3030278-8c5f-4641-bcf8-c3fc069b5c1a | nein |
-| Chainsaw Man: The Movie - Reze Arc (171627) | Crunchyroll | crunchyroll:GMEE00351495FRFR | nein |
+| Chainsaw Man: The Movie - Reze Arc (171627) | Crunchyroll | crunchyroll:GMEE00351495DEDE | nein |
 | Plus-Sized Elf (173388) | Amazon Prime Video | amazon:amzn1.dv.gti.9925c815-aad9-478a-870f-de9dae893efe | ja |
 | Loner Life in Another World (173693) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.5a749de2-9862-4630-a0e9-9e64dc4fc731 | nein |
 | Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells (173694) | Crunchyroll | crunchyroll:GJWUQ7J7P | nein |
@@ -845,7 +846,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 3 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 145, Mehrteiler 1.
 

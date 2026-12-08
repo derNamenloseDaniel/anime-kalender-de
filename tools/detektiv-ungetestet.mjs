@@ -21,6 +21,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ladeBasis } from './pr-basis.mjs'
+import { mitMainFehlern, wirksameGrenzen } from './ratsche-main.mjs'
 import { istTestdatei, liesDateien, woherFilter } from './shared-ungetestet.mjs'
 import { ohneKommentar } from './skript-aufrufer-wache.mjs'
 
@@ -165,13 +166,17 @@ function main(wurzel) {
   const erlaubt = JSON.parse(readFileSync(pfad, 'utf8'))
   const festschreiben = process.argv.includes('--festschreiben')
   let basis = null
+  let wirksam = erlaubt
   try {
     basis = festschreiben ? null : basisGrenze(wurzel)
+    wirksam = festschreiben ? erlaubt : wirksameGrenzen(erlaubt, GRENZE, { cwd: wurzel })
   } catch (e) {
     console.error(`check:logic: Basis nicht lesbar (${e.message.split('\n')[0]}): kein Urteil möglich.`)
     return 1
   }
-  const { fehler, neu } = gegenGrenze(stand, erlaubt, basis)
+  const { fehler: eigene, neu } = gegenGrenze(stand, erlaubt, basis)
+  // Der Stand zusätzlich gegen die wirksame Grenze (bei Basis zug das Minimum mit main, tools/ratsche-main.mjs).
+  const fehler = mitMainFehlern(eigene, gegenGrenze(stand, wirksam).fehler)
   for (const f of fehler) console.error(`check:logic: ${f}`)
   if (fehler.length) return 1
   if (festschreiben) {

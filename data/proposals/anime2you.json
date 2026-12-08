@@ -1,11 +1,12 @@
 {
-  "scrapedAt": "2026-12-08T16:03:37.927Z",
+  "scrapedAt": "2026-12-08T17:03:24.061Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 18,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 9,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -82,6 +83,27 @@
         }
       ],
       "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "articleUrl": "https://www.anime2you.de/news/1082364/spirit-circle-crunchyroll-simulcast/",
+      "publishedAt": "2026-12-08",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-27",
+          "context": "ber 2026 Die ersten sieben Episoden von »Spirit Circle« stehen ab dem 27. Dezember 2026 bei Crunchyroll im japanischen Originalton mit deuts"
+        },
+        {
+          "month": "2026-12",
+          "context": ". Einen neuen Trailer sowie ein Visual findet ihr weiter unten. Start im Dezember 2026 Die ersten sieben Episoden von »Spirit Circle« stehen"
+        }
+      ],
+      "dub": "nein",
       "alreadyCurated": false
     },
     {

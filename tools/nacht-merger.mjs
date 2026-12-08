@@ -9,6 +9,7 @@
  * liest nur: ein bewegter main hält einen Kandidaten nicht auf (seit 21.11.2026), nur ein Konflikt; nach einem Merge kommen die übrigen
  * Kandidaten im selben Lauf dran; das Zusammenspiel zeigt der Lauf auf main (`deploy.yml`). Kein `--admin`. Im Trockenlauf wird nichts gemergt.
  * Abgenommene PRs mit Mergestatus DIRTY bekommen nach der Merge-Runde einen Union-Nachzug (`unionNachzugFall`, 07.12.2026), gemergt wird erst danach.
+ * Geht auch der nicht (echter Konflikt, Basis zug), meldet `konfliktAlarm` einmal (Label `zug-konflikt`, ein Kommentar); `konfliktLabelAufraeumen` nimmt es ab.
  * PRs auf zug, denen nur die zug-Spitze im Kopf fehlt (Tor am PR, 07.12.2026), bekommen nach der Merge-Runde einen update-branch-Nachzug (`zugNachzug`).
  * Auf zug gilt EIN Nachzug je Lauf für update-branch und Union zusammen, keiner, solange ein Kandidat unterwegs ist oder die Fahrt-Kette läuft
  * (`zugNachzugSperre`, Zeile `NACHZUG WARTET`; Auftrag C, 07.12.2026). Fristen für „unterwegs“ (Kette fehlt, Urteil fehlt): `ketteFehltFall`. Basis main: bis `NACHZUEGE_JE_LAUF` wie bisher.
@@ -17,6 +18,7 @@
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
+import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -452,7 +454,11 @@ export function unionNachzugFall(welt, pr, z) {
     welt.zeile(`NACHZUG FEHLGESCHLAGEN ${wo}: ${text}${/workflow/i.test(text) ? '; Token ohne Workflows-Recht?' : ''}`)
     return true
   }
-  if (r.art === 'konflikt') return ueber(`echter Konflikt mit ${pr.basis}, auch mit Union-Treiber, in: ${r.dateien.join(', ')}`)
+  if (r.art === 'konflikt') {
+    ueber(`echter Konflikt mit ${pr.basis}, auch mit Union-Treiber, in: ${r.dateien.join(', ')}`)
+    konfliktAlarm(welt, voll, z)
+    return false
+  }
   if (r.art === 'kopf') return ueber(`Kopf hat sich geändert (${pr.kopf.slice(0, MIN_HASH)} -> ${r.jetzt.slice(0, MIN_HASH)}), nächster Lauf`)
   z.nachzuege += 1
   welt.zeile(nachzugZeile(pr, r))
@@ -463,13 +469,15 @@ export function unionNachzugFall(welt, pr, z) {
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
  *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
- *   vorgaenger(pr) -> [Köpfe]; unionNachziehen(pr, trocken) -> Ergebnis von `unionNachzug` (`nacht-merger-union.mjs`).
+ *   vorgaenger(pr) -> [Köpfe]; unionNachziehen(pr, trocken) -> Ergebnis von `unionNachzug` (`nacht-merger-union.mjs`);
+ *   kommentiere(n, text), markiere(n, label), labelEntfernen(n, label) (Konflikt-Alarm, `nacht-merger-konflikt.mjs`).
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
   const { vorKandidaten, dirty, offene } = sammleVorKandidaten(welt, trocken)
   z.offene = offene
+  konfliktLabelAufraeumen(welt, offene, z)
   z.bestandRot = welt.bestandRot()
   let fehler = 0
   let kandidaten = 0

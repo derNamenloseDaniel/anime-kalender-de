@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-07T19:01:51.481Z",
+  "scrapedAt": "2026-12-08T04:17:37.387Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 43,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 19,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
+    "schon in einem Rubrik-Feed gelesen": 31,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -817,7 +817,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2530,7 +2530,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -2928,7 +2928,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-30"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Black Friday 2026: Erste große Anime-Rabattaktionen gestartet",
@@ -3010,7 +3010,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "AniMoon startet große Black-Weeks-Aktion mit 26 % Rabatt",
@@ -3126,7 +3126,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Neun Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -3235,7 +3235,7 @@
           "folgen": 25
         }
       ],
-      "sammelGelesen": "2026-12-01"
+      "sammelGelesen": "2026-12-08"
     },
     {
       "articleTitle": "Große Anime-Rabattaktion mit Serien und Filmen bei Amazon gestartet",

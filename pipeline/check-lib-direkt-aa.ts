@@ -641,17 +641,17 @@ function pruefeKatalogVonHand(): void {
   const e1 = [tag('a', '2026-12-05')]
   gleich('schreibeKatalogReleaseVonHand: ohne Handdatei → ein Termin, „abgeleitet“', [lauf(e1, [release('a')]), e1[0]!.katalog], [1, 'abgeleitet'])
   // komplett belegt; teil wird übersprungen; ein Slug ohne Eintrag bleibt abgeleitet.
-  schreibe('data/katalog-release-von-hand.yaml', eintrag('a', 'komplett', 'Episoden: 12 (komplett)') + eintrag('b', 'teil', 'Episoden: 12 von 24'))
+  schreibe(join('data', 'katalog-release-von-hand.yaml'), eintrag('a', 'komplett', 'Episoden: 12 (komplett)') + eintrag('b', 'teil', 'Episoden: 12 von 24'))
   const e2 = [tag('a', '2026-12-05'), tag('b', '2026-12-05'), tag('c', '2026-12-05')]
   gleich('schreibeKatalogReleaseVonHand: komplett → belegt, teil → übersprungen, ohne Eintrag → abgeleitet; Zahl der Termine 2', [lauf(e2, [release('a'), release('b'), release('c')]), e2.map((e) => e.katalog)], [2, ['belegt', undefined, 'abgeleitet']])
   // Beobachtung am Starttag mit letzter Folge → belegt.
-  schreibe('data/katalog-release-von-hand.yaml', `${eintrag('a', 'beobachtet', 'Alle Folgen sichtbar')}  gesehenAm: "2026-12-05"\n  bisFolge: 12\n`)
+  schreibe(join('data', 'katalog-release-von-hand.yaml'), `${eintrag('a', 'beobachtet', 'Alle Folgen sichtbar')}  gesehenAm: "2026-12-05"\n  bisFolge: 12\n`)
   const e3 = [tag('a', '2026-12-05')]
   gleich('schreibeKatalogReleaseVonHand: Beobachtung am Starttag mit letzter Folge → belegt', [lauf(e3, [release('a')]), e3[0]!.katalog], [1, 'belegt'])
   const e3b = [tag('a', '2026-12-04')]
   gleich('schreibeKatalogReleaseVonHand: Beobachtung nach dem Starttag → nur abgeleitet', [lauf(e3b, [release('a')]), e3b[0]!.katalog], [1, 'abgeleitet'])
   // Strukturfehler brechen ab, Meldung nennt Datei und Fehler.
-  schreibe('data/katalog-release-von-hand.yaml', eintrag('a', 'komplett', 'Episoden: 12'))
+  schreibe(join('data', 'katalog-release-von-hand.yaml'), eintrag('a', 'komplett', 'Episoden: 12'))
   const e4 = [tag('a', '2026-12-05')]
   let wurf = ''
   try {
@@ -661,14 +661,14 @@ function pruefeKatalogVonHand(): void {
   }
   gleich('schreibeKatalogReleaseVonHand: Strukturfehler wirft mit Dateiname und Fehlertext', [wurf.split(':\n')[0]!.endsWith('/katalog-release-von-hand.yaml'), wurf.split(':\n')[1]], [true, 'Katalog-Release von Hand a: „komplett“ braucht ein Zitat mit „(komplett)“'])
   gleich('schreibeKatalogReleaseVonHand: bei Strukturfehler wird nichts geschrieben', e4[0]!.katalog, undefined)
-  loesche('data/katalog-release-von-hand.yaml')
+  loesche(join('data', 'katalog-release-von-hand.yaml'))
 }
 
 // ---------- luecken-kontext + luecken-schreiben ----------
 function kontextDateien(): void {
   const html = '<div id="rating-stats"><span aria-label="30 Mitglieder haben mit 5 Sternen"></span><span aria-label="12 Mitglieder haben mit 4 Sternen"></span></div><div id="ratingstats"></div>'
-  mkdirSync(pfad('data/anisearch-raw'), { recursive: true })
-  writeFileSync(pfad('data/anisearch-raw/100.html.gz'), gzipSync(html))
+  mkdirSync(join(wurzel, 'data', 'anisearch-raw'), { recursive: true })
+  writeFileSync(join(wurzel, 'data', 'anisearch-raw', '100.html.gz'), gzipSync(html))
   schreibe('public/data/titles.json', [{ id: 1, anisearchId: 100 }, { id: 2, anisearchId: 999 }, { id: 3 }])
   schreibe('public/data/releases.json', [
     { titleId: 1, slug: 'r1', schedule: { firstEpisodeDate: '2026-12-10' }, sources: ['u1', 'u2'] },

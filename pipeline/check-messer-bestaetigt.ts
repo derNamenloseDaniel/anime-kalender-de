@@ -1,0 +1,131 @@
+/**
+ * **„bestätigt hh:mm“ unter der Fälligkeit** (`web/src/components/detail/messer-bestaetigt.tsx`, 08.12.2026): gerendert über den echten
+ * Aufrufer (`AntwortKasten` → `KastenKopfblock`) mit Mini-DOM und fetch-Attrappe. Fall: Space Mercenary Folge 7, 15.11.2026 15:00 Berlin
+ * (= 14:00Z), Uhr 15:05; deutsche Fassung kam 15:19 (Anlass von `check-cr-faellig.ts`).
+ * Belegt: Hauptzeile unverändert und ohne Nachweis-Wort; Nachweis nur bei Sichtung genau dieses Termins (Folge, Datum, Slot);
+ * Ausfall, leere Antwort, kaputtes JSON: still nichts; keine Abfrage ohne fällige Folge oder ohne Worker-Adresse; 60 s eine Abfrage.
+ * Aufruf: `npx tsx pipeline/check-messer-bestaetigt.ts` (in `check:logic`).
+ */
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import type { Release, Title } from '../shared/types.ts'
+import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+import { bestaetigtAm, sichtungsZeit } from '../shared/ausbleiben-sichtung.ts'
+festeUhr('2026-11-15T14:05:00Z')
+ignoriereCss()
+const { AntwortKasten } = await import('../web/src/components/detail/antwort-kasten.tsx')
+const { translate } = await import('../web/src/lib/i18n.tsx')
+const { sichtungsWorker, sichtungenVergessen } = await import('../web/src/lib/messer-sichtung.ts')
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const SLOT = Date.UTC(2026, 10, 15, 14, 0) // 15:00 Berlin
+const UM_15_19 = Date.UTC(2026, 10, 15, 14, 19)
+const SCHLUESSEL = 'GT00384006:7:2026-11-15'
+const HEUTE = '2026-11-15'
+
+function release(observed: Record<number, string>): Release {
+  return {
+    slug: 'cr-GT00384006', titleId: 186541, name: 'Reborn as a Space Mercenary Staffel 1', platform: 'crunchyroll',
+    platformUrl: 'https://www.crunchyroll.com/de/series/GT00384006/x', releaseType: 'weekly', year: 2026,
+    schedule: { firstEpisodeDate: '2026-10-04', time: '15:00', episodeCount: 13, episodeCountAssumed: false, estimated: false, observed },
+  } as unknown as Release
+}
+const BIS_6 = { 1: '2026-10-04', 2: '2026-10-11', 3: '2026-10-18', 4: '2026-10-25', 5: '2026-11-01', 6: '2026-11-08' }
+const titel = (bis: number): Title => ({ id: 186541, format: 'TV', episodes: 13, titleEn: 'Reborn as a Space Mercenary',
+  streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/GT00384006/x', dub: true, dubRanges: [{ from: 1, to: bis, dub: true }] }] }) as unknown as Title
+
+/** Was die fetch-Attrappe liefert: ein Rumpf (JSON), ein Status, oder sie wirft. */
+let antwortDerRoute: { rumpf?: string; status?: number; wirft?: boolean } = {}
+const abrufe: string[] = []
+globalThis.fetch = (async (eingabe: RequestInfo | URL) => {
+  const url = String(eingabe)
+  if (!url.includes('/ausbleiben/')) return new Response('{}') // Folgen-Daten des Panels, hier ohne Belang
+  abrufe.push(url)
+  if (antwortDerRoute.wirft) throw new TypeError('Failed to fetch')
+  return new Response(antwortDerRoute.rumpf ?? '{}', { status: antwortDerRoute.status ?? 200 })
+}) as typeof fetch
+const sichtung = (k: string, slot: number, gesehen: number) => JSON.stringify({ sichtungen: { [k]: { slot, gesehen } } })
+
+async function kasten(bisBeobachtet: Record<number, string>, bis: number): Promise<{ haupt: string; nachweis: string[]; text: string }> {
+  const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({ src: '', srcset: '', sizes: '', decode: () => Promise.resolve() }))
+  const r = release(bisBeobachtet)
+  const t = titel(bis)
+  const antwort = berechneAntwort({ title: t, releases: [r], today: HEUTE, jetzt: new Date('2026-11-15T14:05:00Z') })!
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => wurzel.render(h(AntwortKasten, { antwort, title: t, t: translate as never, today: HEUTE, releases: [r] })))
+  for (let i = 0; i < 3; i++) await act(async () => { await new Promise((f) => setTimeout(f, 0)) })
+  const text = (k: MiniKnoten): string => (k.textContent ?? '').replace(/\s+/g, ' ').trim()
+  const haupt = dom.wurzel.finde((k) => k.tagName === 'P' && /\bfont-bold\b/.test(k.getAttribute('class') ?? '')).map(text)[0] ?? ''
+  const nachweis = dom.wurzel.finde((k) => k.getAttribute?.('data-messer-bestaetigt') !== null && k.getAttribute?.('data-messer-bestaetigt') !== undefined).map(text)
+  const ergebnis = { haupt, nachweis, text: text(dom.wurzel) }
+  await act(async () => wurzel.unmount())
+  dom.entferne()
+  return ergebnis
+}
+async function fall(antwort: typeof antwortDerRoute, beobachtet: Record<number, string> = BIS_6, bis = 6) {
+  sichtungenVergessen()
+  abrufe.length = 0
+  antwortDerRoute = antwort
+  return kasten(beobachtet, bis)
+}
+
+console.log('Regeln (rein):')
+const f7 = { releaseSlug: 'cr-GT00384006', episode: 7, date: HEUTE, time: '15:00' }
+pruefe('bestaetigtAm: genau dieser Termin', bestaetigtAm(f7, { [SCHLUESSEL]: { slot: SLOT, gesehen: UM_15_19 } }) === UM_15_19)
+pruefe('bestaetigtAm: anderer Slot (verschoben) zählt nicht', bestaetigtAm(f7, { [SCHLUESSEL]: { slot: SLOT + 36e5, gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: ohne Uhrzeit nichts', bestaetigtAm({ ...f7, time: undefined }, { [SCHLUESSEL]: { slot: SLOT, gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: kein Crunchyroll-Schlüssel nichts', bestaetigtAm({ ...f7, releaseSlug: 'netflix-x' }, { 'netflix-x:7:2026-11-15': { slot: SLOT, gesehen: UM_15_19 } }) === null)
+pruefe('bestaetigtAm: ohne Sichtungen nichts', bestaetigtAm(f7, null) === null)
+pruefe('sichtungsZeit: Berliner Uhrzeit (Winter, +1 h)', sichtungsZeit(UM_15_19) === '15:19', sichtungsZeit(UM_15_19))
+pruefe('sichtungsZeit: Sommerzeit (+2 h)', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)) === '15:05', sichtungsZeit(Date.UTC(2026, 6, 1, 13, 5)))
+pruefe('sichtungsZeit: über Mitternacht', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)) === '00:30', sichtungsZeit(Date.UTC(2026, 10, 15, 23, 30)))
+
+console.log('\nPanel:')
+sichtungsWorker.adresse = 'https://w.example.invalid'
+const HAUPT = 'Folge 7 seit 15:00 Uhr'
+
+let k = await fall({ rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) })
+pruefe('Sichtung: Hauptzeile unverändert', k.haupt.startsWith(HAUPT) && !/bestätigt|gesehen|geprüft/i.test(k.haupt), k.haupt)
+pruefe('Sichtung: klein darunter „bestätigt 15:19“', JSON.stringify(k.nachweis) === '["bestätigt 15:19"]', k.nachweis)
+pruefe('Sichtung: genau eine Abfrage an die Route', JSON.stringify(abrufe) === '["https://w.example.invalid/ausbleiben/sichtungen"]', abrufe)
+
+k = await fall({ rumpf: '{"sichtungen":{}}' })
+pruefe('keine Sichtung: kein Nachweis, Hauptzeile gleich', k.nachweis.length === 0 && k.haupt.startsWith(HAUPT), k)
+k = await fall({ rumpf: sichtung('GT00384006:6:2026-11-08', Date.UTC(2026, 10, 8, 14, 0), UM_15_19) })
+pruefe('Sichtung einer anderen Folge: kein Nachweis', k.nachweis.length === 0, k.nachweis)
+k = await fall({ rumpf: sichtung(SCHLUESSEL, SLOT - 30 * 6e4, UM_15_19) })
+pruefe('Sichtung desselben Schlüssels mit anderem Slot: kein Nachweis', k.nachweis.length === 0, k.nachweis)
+
+for (const [name, a] of [['Route wirft', { wirft: true }], ['Route 503', { status: 503, rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }], ['kaputtes JSON', { rumpf: 'kein json' }], ['Liste statt Objekt', { rumpf: '{"sichtungen":[1]}' }]] as const) {
+  k = await fall(a)
+  pruefe(`Ausfall (${name}): still kein Nachweis, Panel steht`, k.nachweis.length === 0 && k.haupt.startsWith(HAUPT) && abrufe.length === 1, [k.nachweis, k.haupt, abrufe])
+}
+
+k = await fall({ rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }, { ...BIS_6, 7: HEUTE }, 7)
+pruefe('Folge schon beobachtet (nicht fällig): keine Abfrage, kein Nachweis', abrufe.length === 0 && k.nachweis.length === 0, [abrufe, k.nachweis, k.haupt])
+
+sichtungsWorker.adresse = ''
+k = await fall({ rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) })
+pruefe('ohne Worker-Adresse: keine Abfrage', abrufe.length === 0 && k.nachweis.length === 0, abrufe)
+sichtungsWorker.adresse = 'https://w.example.invalid'
+
+sichtungenVergessen()
+abrufe.length = 0
+antwortDerRoute = { rumpf: sichtung(SCHLUESSEL, SLOT, UM_15_19) }
+await kasten(BIS_6, 6)
+await kasten(BIS_6, 6)
+pruefe('zwei Panels in derselben Minute: eine Abfrage', abrufe.length === 1, abrufe)
+
+if (verletzt) {
+  console.error(`\ncheck-messer-bestaetigt: ${verletzt} Verletzung(en).`)
+  process.exit(1)
+}
+console.log('\ncheck-messer-bestaetigt: alle Zusicherungen halten.')

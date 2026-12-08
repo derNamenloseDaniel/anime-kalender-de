@@ -16,6 +16,9 @@ export interface Sichtung {
 
 export type Sichtungen = Record<string, Sichtung>
 
+/** Die Worker-Route mit dem Auszug (`worker/src/ausbleiben-sichtung-route.ts`), gelesen vom Panel. */
+export const SICHTUNGEN_PFAD = '/ausbleiben/sichtungen'
+
 /** Was ein Termin dafür mitbringt (Teil von `ReleaseEvent`). */
 export interface SichtungsTermin {
   releaseSlug: string

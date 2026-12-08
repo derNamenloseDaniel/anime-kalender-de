@@ -1,15 +1,15 @@
 {
   "format": 2,
-  "stand": "2026-12-07",
+  "stand": "2026-12-08",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
+    "block-ohne-felder-und-tag": 28,
+    "artikel-abgang-uebersprungen": 2,
+    "stream-anbieter-ohne-plattform": 12,
     "tv-zeile-unlesbar": 3,
-    "block-ohne-felder-und-tag": 25,
     "block-datum-nicht-lesbar": 5,
     "stream-noch-nicht-verfuegbar": 2,
-    "artikel-mit-einer-aussage-verworfen": 1,
-    "artikel-abgang-uebersprungen": 3,
-    "block-feld-nicht-gelesen": 16
+    "artikel-mit-einer-aussage-verworfen": 1
   },
   "aussagen": [
     {
@@ -8848,8 +8848,8 @@
     {
       "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Make It an Eternity||start|crunchyroll",
       "erstGesehen": "2026-12-07",
-      "fingerabdruck": "32f5dca9aa77",
-      "offenOderUnklar": true,
+      "fingerabdruck": "94a172be6bb9",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
@@ -8868,20 +8868,23 @@
           "kein Tag genannt"
         ],
         "zitat": "»Make It an Eternity«\nStart: 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 220470,
+          "name": "Make It An Eternity",
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 366
-      }
+      },
+      "geaendert": "2026-12-08"
     },
     {
       "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Spy x Family|Staffel 4|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-07",
-      "fingerabdruck": "cae9278070b6",
+      "fingerabdruck": "faf5653aa045",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -8905,21 +8908,22 @@
         "zitat": "»Spy x Family« – Staffel 4\nStart: 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 219714,
-          "name": "SPY×FAMILY Season 4",
-          "wie": "name-teil"
+          "name": "SPY x FAMILY Season 4",
+          "wie": "name-genau"
         },
         "bestand": {
           "status": "neu",
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 401
-      }
+      },
+      "geaendert": "2026-12-08"
     },
     {
       "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Tenkaichi: The Greatest Warrior Under the Rising Sun||start|crunchyroll",
       "erstGesehen": "2026-12-07",
-      "fingerabdruck": "81092fa15a6b",
-      "offenOderUnklar": true,
+      "fingerabdruck": "2707536609a5",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
@@ -8938,14 +8942,408 @@
           "kein Tag genannt"
         ],
         "zitat": "»Tenkaichi: The Greatest Warrior Under the Rising Sun«\nStart: April 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 193296,
+          "name": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 382
+      },
+      "geaendert": "2026-12-08"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Arrietty – Die wundersame Welt der Borger||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "859974368160",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Arrietty – Die wundersame Welt der Borger",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Arrietty – Die wundersame Welt der Borger«\nLaufzeit: 91 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 7711,
+          "name": "Arrietty: Die wundersame Welt der Borger",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 302
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Das Schloss im Himmel||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "4923d177cc63",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Das Schloss im Himmel",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Das Schloss im Himmel«\nLaufzeit: 120 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 513,
+          "name": "Das Schloss im Himmel",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 327
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Das wandelnde Schloss||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "a5738e9813d1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Das wandelnde Schloss",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Das wandelnde Schloss«\nLaufzeit: 115 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 431,
+          "name": "Das wandelnde Schloss",
+          "wie": "name-genau",
+          "abstandTage": 8052
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 316
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Der Mohnblumenberg||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "548682e2bb90",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Der Mohnblumenberg",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Der Mohnblumenberg«\nLaufzeit: 88 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 10029,
+          "name": "Der Mohnblumenberg",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Kikis kleiner Lieferservice||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "6f7ed42ab547",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Kikis kleiner Lieferservice",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Kikis kleiner Lieferservice«\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 512,
+          "name": "Kikis kleiner Lieferservice",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 324
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Nausicaä aus dem Tal der Winde||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "5d93502e861c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Nausicaä aus dem Tal der Winde",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Nausicaä aus dem Tal der Winde«\nLaufzeit: 113 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 572,
+          "name": "Nausicaä aus dem Tal der Winde",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 326
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Pom Poko||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "a9f6e5d8c835",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Pom Poko",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Pom Poko«\nLaufzeit: 115 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 1030,
+          "name": "Pom Poko",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 332
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Stimme des Herzens||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "7c5fa17843fd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Stimme des Herzens",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Stimme des Herzens«\nLaufzeit: 107 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 585,
+          "name": "Stimme des Herzens: Whisper of the Heart",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 337
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Tränen der Erinnerung||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "0739ce7597dd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tränen der Erinnerung",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tränen der Erinnerung«\nLaufzeit: 119 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 1029,
+          "name": "Tränen der Erinnerung: Only Yesterday",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 340
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/|Wie der Wind sich hebt||start|joyn+primevideo",
+      "erstGesehen": "2026-12-08",
+      "fingerabdruck": "8c5b97001475",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wie der Wind sich hebt",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Wie der Wind sich hebt«\nLaufzeit: 122 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 16662,
+          "name": "Wie der Wind sich hebt",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 346
       }
     }
   ]

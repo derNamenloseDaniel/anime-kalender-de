@@ -69,7 +69,9 @@ async function miss(seite, verzoegerung, last, workerQuelle = VERGLEICHS_WORKER,
   if (beschaeftigt) {
     seite.evaluate((ms) => {
       const e = performance.now() + ms
-      while (performance.now() < e) {}
+      let schritte = 0
+      while (performance.now() < e) schritte++
+      return schritte
     }, beschaeftigt)
   }
   return messeVorschau(seite, { fristMs: FRIST, workerQuelle }, () => seite.mouse.move(50, 50))

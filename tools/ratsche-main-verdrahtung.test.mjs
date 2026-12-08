@@ -1,0 +1,96 @@
+/**
+ * Verdrahtung von tools/ratsche-main.mjs in den Wächtern, deren Grenzdatei der Bestandsbau auf main senkt (08.12.2026, Fahrt-PR 6293):
+ * heute-utc, uhr-in-tests, design-klassen, stumme-pfade. Kulisse je Wächter wie im Fall 6283: Zug-Stand (HEAD) mit eigener, höherer Grenze,
+ * origin/main danach per Festschreiben gesenkt. PR nach zug → rot; ohne Basis zug → grün wie vorher. shared- und detektiv-ungetestet prüfen
+ * tools/ratsche-main.test.mjs bzw. ihre eigenen Tests, umfang-pruefen tools/umfang-pruefen-lauf.test.mjs.
+ * Aufruf: node tools/ratsche-main-verdrahtung.test.mjs
+ */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const TOOLS = dirname(fileURLToPath(import.meta.url))
+const ZUG = { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' }
+const OHNE = { GITHUB_EVENT_NAME: '', GITHUB_BASE_REF: '' }
+const ordner = mkdtempSync(join(tmpdir(), 'ratsche-verdrahtung-'))
+
+/** Wegwerf-Repo: `dateien` und die eigene Grenzdatei im Zug-Stand; origin/main trägt `mainGrenzen` (Commit nach dem Zug-Stand, HEAD bleibt dort). */
+function kulisse(name, dateien, grenzPfad, eigen, mainGrenzen) {
+  const w = join(ordner, name)
+  const git = (...a) => {
+    const r = spawnSync('git', ['-C', w, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { encoding: 'utf8', timeout: 30000, windowsHide: true })
+    assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`)
+  }
+  const schreibe = (pfad, text) => {
+    mkdirSync(dirname(join(w, pfad)), { recursive: true })
+    writeFileSync(join(w, pfad), text)
+  }
+  mkdirSync(w, { recursive: true })
+  git('init', '-q', '-b', 'zug')
+  for (const [pfad, text] of Object.entries(dateien)) schreibe(pfad, text)
+  schreibe(grenzPfad, JSON.stringify(eigen))
+  git('add', '-A')
+  git('commit', '-q', '-m', 'zug')
+  git('checkout', '-q', '-b', 'main')
+  schreibe(grenzPfad, JSON.stringify(mainGrenzen))
+  git('commit', '-q', '-am', 'Bestand neu gebaut (festschreiben)')
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+  git('checkout', '-q', 'zug')
+  return w
+}
+
+const lauf = (werkzeug, args, env) => spawnSync(process.execPath, [join(TOOLS, werkzeug), ...args], { encoding: 'utf8', timeout: 120000, windowsHide: true, env: { ...process.env, ...env } })
+
+function beide(name, werkzeug, args, muster) {
+  const gruen = lauf(werkzeug, args, OHNE)
+  assert.equal(gruen.status, 0, `${name}: ohne Basis zug gilt die eigene Datei (grün): ${gruen.stdout}${gruen.stderr}`)
+  const rot = lauf(werkzeug, args, ZUG)
+  assert.equal(rot.status, 1, `${name}: PR nach zug, main erlaubt weniger: rot: ${rot.stdout}${rot.stderr}`)
+  assert.match(rot.stdout + rot.stderr, muster, name)
+  console.log(`  ✓ ${name}: grün ohne zug, rot mit Basis zug`)
+}
+
+try {
+  {
+    const w = kulisse('heute', { 'pipeline/a.ts': 'export const t = new Date().toISOString().slice(0, 10)\n' }, 'tools/heute-utc-grenzen.json', { erlaubt: 1 }, { erlaubt: 0 })
+    beide('heute-utc', 'heute-utc.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/heute-utc-grenzen.json')], /UTC-Tag .*: 1 statt höchstens 0/)
+  }
+  {
+    const g = (n) => ({ erlaubt: n, erlaubtIndirekt: 9, erlaubtVorgabe: 9 })
+    const w = kulisse('uhr', { 'tools/a.test.mjs': 'const jetzt = Date.now()\nconsole.log(jetzt)\n' }, 'tools/uhr-in-tests-grenzen.json', g(1), g(0))
+    beide('uhr-in-tests', 'uhr-in-tests.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/uhr-in-tests-grenzen.json')], /echter Uhr .*: 1 statt höchstens 0/)
+  }
+  {
+    const w = kulisse('design', { 'web/src/Knopf.tsx': '<b className="text-slate-500">y</b>\n' }, 'tools/design-klassen-grenzen.json', { vorkommen: { 'slate-': 1 } }, { vorkommen: { 'slate-': 0 } })
+    beide('design-klassen', 'design-klassen.mjs', ['--quelle', join(w, 'web/src'), '--grenzen', join(w, 'tools/design-klassen-grenzen.json')], /slate-: 1 statt höchstens 0/)
+  }
+  {
+    const code = { 'pipeline/leer.ts': 'export function f() { try { g() } catch {} }\ndeclare function g(): void\n' }
+    // Ausgangswerte vom Werkzeug selbst (Schlüsselform der Grenzdatei), main senkt jeden Eintrag um eins.
+    const probe = join(ordner, 'stumm-probe')
+    mkdirSync(join(probe, 'pipeline'), { recursive: true })
+    writeFileSync(join(probe, 'pipeline/leer.ts'), code['pipeline/leer.ts'])
+    const aus = join(ordner, 'stumm-aus.json')
+    assert.equal(lauf('stumme-pfade.mjs', ['--wurzel', probe, '--grenzen', aus, '--ausgangswerte'], OHNE).status, 0)
+    const eigen = JSON.parse(readFileSync(aus, 'utf8'))
+    assert.ok(Object.values(eigen.code).some((n) => n > 0), `Kulisse ohne stummen catch: ${JSON.stringify(eigen)}`)
+    const gesenkt = { ...eigen, code: Object.fromEntries(Object.entries(eigen.code).map(([p, n]) => [p, n - 1])) }
+    const w = kulisse('stumm', code, 'grenzen/stumme-pfade-grenzen.json', eigen, gesenkt) // nicht unter tools/: eslint fände dort keine Quelldatei
+    beide('stumme-pfade', 'stumme-pfade.mjs', ['--wurzel', w, '--grenzen', join(w, 'grenzen/stumme-pfade-grenzen.json'), '--git', w], /Neue stumme catch-Blöcke/)
+  }
+  {
+    // Fail closed im Wächter: PR nach zug, Grenzdatei im Repo, origin/main fehlt und ist nicht holbar → rot statt still grün.
+    const w = kulisse('ohne-main', { 'pipeline/a.ts': 'export const t = 1\n' }, 'tools/heute-utc-grenzen.json', { erlaubt: 1 }, { erlaubt: 2 })
+    spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { windowsHide: true })
+    const r = lauf('heute-utc.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/heute-utc-grenzen.json')], ZUG)
+    assert.equal(r.status, 1, `ohne main: rot: ${r.stdout}${r.stderr}`)
+    assert.match(r.stderr, /Grenze auf origin\/main nicht lesbar/)
+    console.log('  ✓ ohne holbares main: rot (fail closed)')
+  }
+} finally {
+  rmSync(ordner, { recursive: true, force: true })
+}
+console.log('ratsche-main-verdrahtung.test: ok')

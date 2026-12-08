@@ -254,6 +254,27 @@ try {
   assert.equal(f.pr.status, 1, `ohne Merge-Commit ist kein Urteil möglich: ${f.pr.stdout}${f.pr.stderr}`)
   assert.match(f.pr.stderr, /Basis nicht lesbar/)
   console.log('  ✓ Basis im PR-Ereignis')
+
+  // PR nach zug (tools/ratsche-main.mjs, Fahrt 6293): Basis und eigene Datei erlauben 5, origin/main wurde auf 0 gesenkt → rot.
+  {
+    const w = prRepo('{"gesamt":5}\n', '{"gesamt":5}\n')
+    try {
+      const g = mitWurzel(w)
+      g('checkout', '-q', '-b', 'main-gesenkt')
+      writeFileSync(join(w, GRENZDATEI), '{"gesamt":0}\n')
+      g(...ID, 'commit', '-q', '-am', 'festschreiben')
+      g('update-ref', 'refs/remotes/origin/main', 'HEAD')
+      g('checkout', '-q', '-')
+      rmSync(join(w, 'tools/z.test.mjs')) // ohne diesen Test sind Regeln ungetestet (Stand > 0, ≤ 5)
+      const zug = spawnSync(process.execPath, [WERKZEUG, w], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' } })
+      assert.equal(zug.status, 1, `Basis zug, main erlaubt 0: rot: ${zug.stdout}${zug.stderr}`)
+      assert.match(zug.stderr, /Detektiv-Regeln ohne Test: \d+ statt höchstens 0/)
+      assert.equal(prLauf(w, 'pull_request').status, 0, 'PR nach main (ohne GITHUB_BASE_REF zug): nur eigene Datei und Basis')
+    } finally {
+      rmSync(w, { recursive: true, force: true })
+    }
+    console.log('  ✓ PR nach zug misst auch gegen main')
+  }
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

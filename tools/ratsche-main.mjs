@@ -5,7 +5,8 @@
  * Fehlt origin/main im Checkout (flacher Klon der Kette), wird main nachgeholt; gelingt das nicht, wirft der Helfer (fail closed, nie still grün).
  */
 import { execFileSync } from 'node:child_process'
-import { isAbsolute, relative, sep } from 'node:path'
+import { existsSync } from 'node:fs'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 const FRIST_MS = 60000
 const MAIN = 'origin/main'
@@ -27,42 +28,60 @@ export function minimumGrenzen(eigen, main) {
   return neu
 }
 
-/** origin/main als Commit; fehlt er, einmal flach nachholen. Wirft, wenn main danach noch fehlt. */
+/**
+ * Eigener Ref für das nachgeholte main. Nicht `refs/remotes/origin/main`: Andere Wächter der Kette (z. B. tools/stumme-pfade.mjs) prüfen anders,
+ * sobald origin/main im Checkout steht; das Nachholen hier darf ihr Verhalten nicht ändern.
+ */
+export const EIGENER_REF = 'refs/ratsche/main'
+
+/** Ref von main: origin/main, sonst der eigene Ref; fehlen beide, einmal flach in den eigenen Ref holen. Wirft, wenn main danach noch fehlt. */
 export function holeMain(git) {
-  const da = () => {
+  const da = (ref) => {
     try {
-      git(['rev-parse', '--verify', '--quiet', `${MAIN}^{commit}`])
+      git(['rev-parse', '--verify', '--quiet', `${ref}^{commit}`])
       return true
     } catch {
       return false
     }
   }
-  if (da()) return
+  for (const ref of [`refs/remotes/${MAIN}`, EIGENER_REF]) if (da(ref)) return ref
   try {
-    git(['fetch', '--no-tags', '--depth=1', 'origin', `main:refs/remotes/${MAIN}`])
+    // --refmap= (leer): sonst legt git beim Holen eines benannten Zweigs nebenbei refs/remotes/origin/main an.
+    git(['fetch', '--no-tags', '--depth=1', '--refmap=', 'origin', `main:${EIGENER_REF}`])
   } catch (e) {
     throw new Error(`${MAIN} fehlt und ließ sich nicht holen (${String(e?.message ?? e).split('\n')[0]})`)
   }
-  if (!da()) throw new Error(`${MAIN} fehlt auch nach dem Holen`)
+  if (!da(EIGENER_REF)) throw new Error(`${MAIN} fehlt auch nach dem Holen`)
+  return EIGENER_REF
 }
 
-/** Grenzdatei `pfad` auf origin/main (geholt, falls nötig); null nur, wenn die Datei dort fehlt (neue Ratsche). Jeder andere Fehler wirft. */
+/** Grenzdatei `pfad` auf main (geholt, falls nötig); null nur, wenn die Datei dort fehlt (neue Ratsche). Jeder andere Fehler wirft. */
 export function grenzenAufMain(git, pfad) {
-  holeMain(git)
-  if (!git(['ls-tree', '--name-only', MAIN, '--', pfad]).trim()) return null
-  return JSON.parse(git(['show', `${MAIN}:${pfad}`]))
+  const ref = holeMain(git)
+  if (!git(['ls-tree', '--name-only', ref, '--', pfad]).trim()) return null
+  return JSON.parse(git(['show', `${ref}:${pfad}`]))
 }
 
 /**
  * Grenzen, gegen die ein Stand gemessen wird: bei Basis zug das Minimum aus `eigen` und der Datei auf origin/main, sonst `eigen`.
  * `pfad` ist relativ zur Repo-Wurzel `cwd`. Wirft (fail closed), wenn main gebraucht wird und nicht lesbar ist.
  */
-export function wirksameGrenzen(eigen, pfad, { cwd, env = process.env, git = gitIn(cwd) } = {}) {
+export function wirksameGrenzen(eigen, pfad, { cwd, env = process.env, git } = {}) {
   if (!basisIstZug(env)) return eigen
-  const imRepo = isAbsolute(pfad) ? relative(cwd, pfad).split(sep).join('/') : pfad
-  // Grenzdatei außerhalb des Repos (Testkulisse über `--grenzen`): es gibt keine Fassung auf main. Die CI ruft die Wächter ohne `--grenzen`.
-  if (imRepo.startsWith('../') || isAbsolute(imRepo)) return eigen
-  return minimumGrenzen(eigen, grenzenAufMain(git, imRepo))
+  const datei = isAbsolute(pfad) ? pfad : join(cwd, pfad)
+  // Das Repo der Grenzdatei, nicht das des Werkzeugs: so prüft ein Test mit `--grenzen` in einem Wegwerf-Repo denselben Weg wie die CI.
+  // Liegt die Datei in keinem Repo (Testkulisse im Temp-Ordner), gibt es keine Fassung auf main. Die CI ruft die Wächter ohne `--grenzen`.
+  const wurzel = gitWurzel(dirname(datei))
+  if (!wurzel) return eigen
+  return minimumGrenzen(eigen, grenzenAufMain(git ?? gitIn(wurzel), relative(wurzel, datei).split(sep).join('/')))
+}
+
+/** Nächster Ordner ab `start` aufwärts mit `.git` (Ordner oder Datei bei Worktrees); null ohne Repo. */
+export function gitWurzel(start) {
+  for (let d = resolve(start); ; d = dirname(d)) {
+    if (existsSync(join(d, '.git'))) return d
+    if (dirname(d) === d) return null
+  }
 }
 
 /** Wie wirksameGrenzen, aber für Wächter mit Exit-Code: null und eine rote Zeile statt Wurf (fail closed). */
@@ -85,6 +104,12 @@ export function vorladeMain(git, env) {
     return false
   }
 }
+
+/**
+ * Präfix der Logzeilen „neue ungetestete Funktion gegenüber main“ (tools/shared-ungetestet.mjs schreibt, tools/zug.mjs liest in der Schuldsuche).
+ * Steht hier, weil zug.mjs ohne `npm ci` läuft und shared-ungetestet.mjs typescript lädt.
+ */
+export const NEU_ZEILE = 'shared-ungetestet neu gegenüber main:'
 
 export const MAIN_HINWEIS = 'PR nach zug: die Grenze ist das Minimum aus eigener Grenzdatei und origin/main (der Bestandsbau senkt nur dort, tools/ratsche-main.mjs).'
 

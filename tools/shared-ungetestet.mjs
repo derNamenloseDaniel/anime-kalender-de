@@ -23,7 +23,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ladeBasis } from './pr-basis.mjs'
-import { mitMainFehlern, wirksameGrenzen } from './ratsche-main.mjs'
+import { NEU_ZEILE, holeMain, mitMainFehlern, wirksameGrenzen } from './ratsche-main.mjs'
+import { liesAusCommit } from './umfang-basis.mjs'
 import { nenntSkript, ohneKommentar } from './skript-aufrufer-wache.mjs'
 
 export const GRENZEN = 'tools/shared-ungetestet-grenzen.json'
@@ -147,6 +148,36 @@ export function basisGrenzen(cwd, env = process.env) {
   return JSON.parse(git(['show', `${sha}:${GRENZEN}`], cwd))
 }
 
+/** Quelldateien im Commit `ref` als Map Pfad → Text, aus dem Objektspeicher (ein `cat-file`-Prozess, kein Arbeitsbaum). */
+export function dateienAm(wurzel, ref) {
+  const pfade = git(['ls-tree', '-r', '-z', '--name-only', ref], wurzel).split('\0').filter((p) => p && istQuelle(p))
+  const lies = liesAusCommit(wurzel, ref, pfade)
+  return new Map(pfade.map((p) => [p, lies(p)]))
+}
+
+/** Ungetestete Funktionen in `jetzt`, die in `vorher` noch nicht ungetestet waren (Schlüssel Modul und Name). */
+export function neueUngetestete(jetzt, vorher) {
+  const alt = new Set(vorher.map((u) => `${u.modul} ${u.name}`))
+  return jetzt.filter((u) => !alt.has(`${u.modul} ${u.name}`))
+}
+
+const alleUngetestet = (stand) => [...stand.ungetestet, ...stand.libUngetestet]
+
+/**
+ * Roter Zähler im PR-Ereignis: die neuen Einträge der `--liste` gegenüber origin/main ins Log, eine Zeile je Funktion (`NEU_ZEILE modul name`).
+ * In der Fahrt (PR zug-fahrt → main) ordnet die Schuldsuche damit das Modul einem Zug-PR zu. Scheitert es, steht eine Warnung da (kein stilles Weglassen).
+ */
+export function meldeNeueGegenMain(wurzel, stand, melde = (t) => console.error(t)) {
+  try {
+    const main = holeMain((a) => git(a, wurzel))
+    const neu = neueUngetestete(alleUngetestet(stand), alleUngetestet(messeAlle(dateienAm(wurzel, main))))
+    for (const u of neu) melde(`${NEU_ZEILE} ${u.modul} ${u.name}`)
+    if (!neu.length) melde(`${NEU_ZEILE} keine (der Stand von main selbst liegt über der Grenze)`)
+  } catch (e) {
+    melde(`⚠ WARNUNG shared-ungetestet: neue Einträge gegenüber main nicht ermittelt (${String(e?.message ?? e).split('\n')[0]}); die Schuldsuche des Zugs fällt auf Job und Dateien zurück.`)
+  }
+}
+
 /** Gehört der Pfad zu den gelesenen Quelldateien (Module und Tests der Zählung)? */
 export const istQuelle = (pfad) => /^(tools|pipeline|web|worker|extension|shared)\//.test(pfad) && QUELLEN.test(pfad)
 
@@ -200,6 +231,7 @@ function main(wurzel) {
   // Der Stand zusätzlich gegen die wirksame Grenze (bei Basis zug das Minimum mit main); „Datei angehoben“ prüft weiter die eigene Datei.
   const fehler = mitMainFehlern(eigene, gegenGrenzen(stand, wirksam, null, arten).fehler)
   for (const f of fehler) console.error(`check:logic: ${f}`)
+  if (fehler.length && process.env.GITHUB_EVENT_NAME === 'pull_request' && fehler.some((f) => f.includes('Zähler'))) meldeNeueGegenMain(wurzel, stand)
   if (fehler.length) return 1
   if (festschreiben) {
     writeFileSync(pfad, JSON.stringify(neu, null, 2) + '\n')

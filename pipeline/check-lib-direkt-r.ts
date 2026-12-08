@@ -369,7 +369,7 @@ function schreibeKulisse(): void {
   mkdirSync(join(wurzel, 'data'), { recursive: true })
   const ausgabe = (artikel: string, datum: string) => ({ datum, url: `https://www.anisearch.de/article/${artikel}`, kurz: `K${artikel}`, format: 'Blu-ray' })
   writeFileSync(
-    join(wurzel, 'data/disc-ausgaben.json'),
+    join(wurzel, 'data', 'disc-ausgaben.json'),
     JSON.stringify({
       '900301': [ausgabe('301', '2026-12-10')],
       '900302': [ausgabe('302', '2026-12-10')],
@@ -383,7 +383,7 @@ function schreibeKulisse(): void {
   )
   const artikel = (ean: string, audio: string[], enthalten: { anisearchId: number; typ: string }[] = []) => ({ ean, publisher: 'Kazé Deutschland', umfang: '2 Discs', audio, enthalten })
   writeFileSync(
-    join(wurzel, 'data/anisearch-artikel.json'),
+    join(wurzel, 'data', 'anisearch-artikel.json'),
     JSON.stringify({
       '301': artikel('4020628000301', ['Deutsch (DTS-HD 2.0)', 'Japanisch (DTS-HD 2.0)']),
       '302': artikel('4020628000302', ['Japanisch (DTS-HD 2.0)']),
@@ -446,7 +446,7 @@ try {
   setzeMarkenFuerPruefung({})
   mkdirSync(join(wurzel, 'data'), { recursive: true })
   writeFileSync(
-    join(wurzel, 'data/ankuendigungen.yaml'),
+    join(wurzel, 'data', 'ankuendigungen.yaml'),
     [
       'quellen: {}',
       'eintraege:',

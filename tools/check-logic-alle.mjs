@@ -134,7 +134,7 @@ const gitInWurzel = (...args) => execFileSync('git', args, { cwd: wurzel, encodi
 const geladeneBasis = vorladeBasis(gitInWurzel, process.env)
 if (geladeneBasis) console.log(`${name}: PR-Basis ${geladeneBasis.slice(0, 7)} vor den parallelen Prüfungen geladen.`)
 // PR nach zug: die Ratschen messen zusätzlich gegen die Grenzdateien auf origin/main (tools/ratsche-main.mjs); einmal laden statt sechsmal parallel.
-if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${name}: origin/main für die Ratschen-Grenzen geladen.`)
+if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${name}: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).`)
 
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,

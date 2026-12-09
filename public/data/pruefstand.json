@@ -1,14 +1,15 @@
 {
- "erzeugtAm": "2026-12-09T22:10:22.187Z",
+ "erzeugtAm": "2026-12-09T23:18:32.390Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1022,
+   "gemeldet": 1020,
    "gesamt": 1074,
-   "offen": 52,
-   "ohneSeite": 4,
+   "offen": 54,
+   "ohneSeite": 5,
    "suchAdressen": [
+    "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
     "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
     "https://www.amazon.de/s?k=TOUGEN%20ANKI%3A%20Nikko%20Kegon%20Falls%20Arc&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -20,13 +21,19 @@
      "url": "https://www.amazon.de/gp/video/detail/B09FRLPFK4",
      "titel": "Do, Re & Mi",
      "hinweis": "Staffeln unklar: TMDB zählt 23 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 31 Tage alt — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0B1N7L61W",
+     "titel": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
+     "hinweis": "Staffeln unklar: TMDB zählt 179 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-12 ist 28 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CWZF962L",
      "titel": "King Julien (All Hail King Julien)",
      "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 28 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 29 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
@@ -36,7 +43,7 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
      "titel": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 91 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 92 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0H7YCRTJN",
@@ -46,7 +53,7 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GVN98MKW",
      "titel": "Petals of Reincarnation",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
@@ -60,32 +67,37 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0DMKS6Y12",
      "titel": "From Bureaucrat to Villainess: Dad’s Been Reincarnated! (From Bureaucrat to Villainess: Dad's Been Reincarnated!)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0DX1Y1FFR",
      "titel": "Yaiba: Samurai Legend",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0FP4BJZFG",
      "titel": "Dusk Beyond the End of the World",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.234d22cb-bca3-4855-b0f7-04a79eecdbcd?tag=justat1218-21&token=491B3E20E8D6C755745FD7E34BCE779F25003CB2",
+     "titel": "Nukitashi: Welcome to Love Island! (Nukitashi THE ANIMATION)",
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-15, zuletzt 2026-11-12) ist 28 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CYQJ79R8",
      "titel": "Girls Band Cry",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0FD47PJBZ",
      "titel": "Edens Zero: Season 2 (EDENS ZERO Season 2)",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVLJNLWJ",
      "titel": "Management of a Novice Alchemist",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJRZY5ND",
@@ -110,7 +122,7 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B09MDQX4CW",
      "titel": "Appare-Ranman!",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d",
@@ -119,12 +131,12 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
      "titel": "Beyblade Burst",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 ist 46 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 ist 47 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/0O59G87GV5BELGUFJKLQQAGHP4",
      "titel": "Granblue Fantasy: The Animation",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-08-25, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-08-25, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHKG67BC",
@@ -134,7 +146,7 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5482d2e9-157c-411c-b5c3-7f3210286c90",
      "titel": "A Silent Voice",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-22, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-22, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVBLNC3X",
@@ -144,12 +156,12 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0FWXSTJ3K",
      "titel": "Psycho-Pass: The Movie",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CGYJ482P",
      "titel": "Saekano: How to Raise a Boring Girlfriend",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
@@ -159,17 +171,17 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP76DFK",
      "titel": "Shomin Sample",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D169XWP1",
      "titel": "A Certain Magical Index: The Miracle of Endymion",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 28 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 29 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GMY84XLR",
      "titel": "Wanna Be the Strongest in the World!",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -184,7 +196,7 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHN14W48",
      "titel": "Free! Iwatobi Swim Club (Free! -Iwatobi Swim Club-)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-21, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-21, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0C7M3RLSF",
@@ -194,17 +206,17 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHMH8ZJS",
      "titel": "Strike Witches 2",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-31 ist 39 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-31 ist 40 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0DMWSJ7B9",
      "titel": "Maid-sama (Maid-Sama!)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0FRB2TRSF",
      "titel": "Bakemonogatari",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
@@ -218,23 +230,23 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
      "titel": "Cardcaptor Sakura",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 91 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 92 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJYMLW6W",
      "titel": "Fushigi Yûgi New OVA: The Mysterious Play (Mysterious Play OVA 2)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 30 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 31 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0F3GCF61R",
      "titel": "Future Boy Conan",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 ist 57 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 ist 58 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D7NMNK24",
      "titel": "Madagascar – Die kleine Wildnis (Madagascar: A Little Wild)",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 28 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 29 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
@@ -433,8 +445,8 @@
    "name": "Netflix",
    "plattform": "netflix",
    "gemeldet": 782,
-   "gesamt": 922,
-   "offen": 140,
+   "gesamt": 923,
+   "offen": 141,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -549,6 +561,10 @@
      "staffeln": [
       1
      ]
+    },
+    {
+     "url": "https://www.netflix.com/title/26588007",
+     "titel": "Sailor Moon R Movie: Gefährliche Blumen"
     },
     {
      "url": "https://www.netflix.com/title/81306317",
@@ -1164,15 +1180,19 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 3,
-   "offen": 3,
+   "gesamt": 4,
+   "offen": 4,
    "titel": 0,
-   "ohneSeite": 3,
+   "ohneSeite": 4,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
      "url": "https://crunchyroll.com",
      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
+     "titel": "Chrono Crusade"
     },
     {
      "url": "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
@@ -1185,7 +1205,7 @@
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 11
+   "ungeklaert": 10
   }
  ]
 }

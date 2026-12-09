@@ -189,6 +189,14 @@ console.log('\nSuchadressen behaupten kein Angebot:')
     zugangsart('primevideo', undefined, 'https://www.amazon.de/gp/video/detail/B0F2HPCC5Q'),
   )
 
+  // Akibapass-Dub-Vorschau: ohne Login und Zahlung („Jetzt kostenlos schauen!“, Daniel 09.12.2026, Banana Fish).
+  const vorschau = 'https://www.akibapass.tv/exklusive-dub-previews/videos/banana-fish-s1e01-ein-idealer-tag-fur-bananenfische-de'
+  pruefe('Akibapass-Dub-Vorschau ist kostenlos', zugangsart('Akibapass', 'stream', vorschau) === 'kostenlos', zugangsart('Akibapass', 'stream', vorschau))
+  pruefe('Akibapass-Produktseite bleibt Abo', zugangsart('Akibapass', 'stream', 'https://www.akibapass.tv/products/call-of-the-night-de-season-1') === 'abo')
+  pruefe('Akibapass ohne Adresse bleibt Abo', zugangsart('Akibapass', 'stream') === 'abo')
+  pruefe('anderer Anbietername an einer Vorschau-Adresse: der Name entscheidet, nicht die Adresse', zugangsart('Crunchyroll', 'stream', vorschau) === 'abo')
+  pruefe('fremder Host unter /exklusive-dub-previews/ ist keine Akibapass-Vorschau', zugangsart('Akibapass', 'stream', 'https://akibapassshop.de/exklusive-dub-previews/x-de') === 'abo')
+
   const suchadressen = titles.flatMap((t) =>
     (t.streams ?? []).filter((s) => /amazon\.[a-z.]+\/s\?/i.test(s.url ?? '')),
   )

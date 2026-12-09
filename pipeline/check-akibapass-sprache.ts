@@ -2,7 +2,9 @@
  * Zusicherungen: Die Sprache eines Akibapass-Wegs kommt aus der Produktseite (Daniel, 28.11.2026, Call of the Night S1: „Sprache offen“,
  * die Seite sagt „mit deutscher Synchronisation. Sprache: Deutsch / Untertitel: keine“; S2 ist OmU und bleibt es). Läuft in `check:logic`, kein Netz.
  */
-import type { Release, Title } from '../shared/types.ts'
+import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
+import { todayIso } from '../shared/time.ts'
+import { schreibeKostenlosAuskunft } from './bau/10-termine.ts'
 import { kostenloseFolgen, kostenlosEtikett } from '../shared/kostenlos.ts'
 import { istDeutschBelegt } from './lib/deutsch-belegt.ts'
 import { dubVorschauDeutsch, istAkibapassDubVorschau } from '../shared/akibapass-vorschau.ts'
@@ -183,6 +185,18 @@ pruefe('Vorschau ohne Befund in der Datei: nichts gesetzt (Seite nie geholt)', s
 /* Der Netflix-Termin (Synchro offen) wird durch den Akibapass-Vorschauweg nicht geklärt: belegt wird nur am Weg desselben Anbieters. */
 const netflix = { slug: 'banana-fish-netflix', titleId: 100388, platform: 'netflix', releaseType: 'batch', sprache: 'offen', sources: ['https://x'] } as unknown as Release
 pruefe('Netflix-Termin bleibt „Synchro offen“ trotz deutscher Vorschau bei Akibapass', !istDeutschBelegt(netflix, bf), netflix)
+
+/* Newsletter-Abzeichen „heute kostenlos“: die Vorschau setzt es nicht an den Netflix-Termin desselben Tages; ein anderer freier Weg weiter schon. */
+const heute = todayIso()
+const termin = () => ({ id: 'bf', releaseSlug: 'banana-fish-netflix', titleId: 100388, date: heute, releaseType: 'batch', platform: 'netflix', name: 'BANANA FISH' }) as unknown as ReleaseEvent
+const nurVorschau = termin()
+schreibeKostenlosAuskunft([nurVorschau], new Map([[100388, bf]]))
+pruefe('Netflix-Termin heute: Vorschau allein setzt kein „heute kostenlos“', nurVorschau.kostenlos === undefined, nurVorschau)
+const mitFrei = termin()
+const bfMitYoutube = { ...bf, watchLinks: [...bf.watchLinks!, { name: 'YouTube', url: 'https://www.youtube.com/watch?v=abc', kind: 'stream', zugang: 'kostenlos' }] } as unknown as Title
+schreibeKostenlosAuskunft([mitFrei], new Map([[100388, bfMitYoutube]]))
+pruefe('Gegenfall: weiterer freier Weg setzt „heute kostenlos“ weiter', mitFrei.kostenlos === true, mitFrei)
+pruefe('Filter der Oberfläche zählt die Vorschau weiter als freie Folge', bf.watchLinks!.length === 1 && kostenloseFolgen(bf, `${heute}T12:00`)?.frei === 1)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

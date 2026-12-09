@@ -12,5 +12,7 @@
   {"name":"Pfad ungeprüft","aenderungen":[{"datei":"shared/akibapass-vorschau.ts","suche":" && pathname.toLowerCase().startsWith('/exklusive-dub-previews/')","ersetze":""}],"tests":["npx tsx pipeline/check-akibapass-sprache.ts"]},
   {"name":"Zugang: Vorschau-Zeile entfernt","aenderungen":[{"datei":"shared/zugangsart.ts","suche":"if (kern === 'akibapass' && istAkibapassDubVorschau(url)) return 'kostenlos'","ersetze":""}],"tests":["npx tsx pipeline/check-zugangsart.ts"]},
   {"name":"Zugang: Anbietername ungeprüft","aenderungen":[{"datei":"shared/zugangsart.ts","suche":"if (kern === 'akibapass' && istAkibapassDubVorschau(url))","ersetze":"if (istAkibapassDubVorschau(url))"}],"tests":["npx tsx pipeline/check-zugangsart.ts"]},
+  {"name":"heute kostenlos: Vorschau zählt wieder","aenderungen":[{"datei":"pipeline/bau/10-termine.ts","suche":"kostenloseFolgen({ ...title, watchLinks: title.watchLinks?.filter((w) => !istAkibapassDubVorschau(w.url)) })","ersetze":"kostenloseFolgen(title)"}],"tests":["npx tsx pipeline/check-akibapass-sprache.ts"]},
+  {"name":"heute kostenlos: alle Wege verworfen","aenderungen":[{"datei":"pipeline/bau/10-termine.ts","suche":"!istAkibapassDubVorschau(w.url)","ersetze":"false"}],"tests":["npx tsx pipeline/check-akibapass-sprache.ts"]},
   {"name":"Kontrolle: Kommentar geändert","aenderungen":[{"datei":"shared/zugangsart.ts","suche":"// Akibapass-Dub-Vorschauen sind ohne Login","ersetze":"// Akibapass-Dub-Vorschauen sind ohne Anmeldung"}],"tests":["npx tsx pipeline/check-zugangsart.ts"]}
 ]

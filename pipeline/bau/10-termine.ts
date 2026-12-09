@@ -12,6 +12,7 @@ import { schreibePremiereMitMeldung } from '../lib/premiere.ts'
 import { premiereBelegtTv } from '../../shared/premiere.ts'
 import { todayIso } from '../../shared/time.ts'
 import { kostenloseFolgen } from '../../shared/kostenlos.ts'
+import { istAkibapassDubVorschau } from '../../shared/akibapass-vorschau.ts'
 import { sprecherRollen } from './sprecher-anisearch.ts'
 import { leiteJoynAusTv } from './13-1-joyn-aus-tv.ts'
 import { widerlegeDeutscheTermine } from './widerlegung-woche.ts'
@@ -151,6 +152,9 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
  * ist, rechnet `shared/kostenlos.ts` (dieselbe Rechnung wie der Filter der Oberfläche). Geschrieben
  * wird es **nur an Termine von heute**: Die offenen TOGGO-Fenster sind das, was *jetzt* offen ist;
  * für einen Termin in drei Wochen wäre dieselbe Auskunft geraten.
+ *
+ * Eine Akibapass-Dub-Vorschau (eine Folge zum Reinschauen) zählt dafür nicht (Daniel, 09.12.2026: „preview folgen sollen nicht
+ * zählen als bereits im stream“): sonst trüge der Netflix-Start von Banana Fish das Abzeichen „heute kostenlos“.
  */
 export function schreibeKostenlosAuskunft(events: ReleaseEvent[], titles: Map<number, Title>): void {
   const heute = todayIso()
@@ -158,7 +162,7 @@ export function schreibeKostenlosAuskunft(events: ReleaseEvent[], titles: Map<nu
   for (const ev of events) {
     if (ev.date !== heute) continue
     const title = titles.get(ev.titleId)
-    if (!title || !kostenloseFolgen(title)) continue
+    if (!title || !kostenloseFolgen({ ...title, watchLinks: title.watchLinks?.filter((w) => !istAkibapassDubVorschau(w.url)) })) continue
     ev.kostenlos = true
     frei++
   }

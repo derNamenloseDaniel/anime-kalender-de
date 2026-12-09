@@ -10,7 +10,7 @@ import { useZielTag } from '../lib/ziel-tag.ts'
 import { buendeleKacheln } from '../lib/buendel.ts'
 import { kartenArt } from '../lib/kachel-folgen.ts'
 import { eigenstaendigBeiAnbietern, kanalAnbieterVon, kanalStartVon, vereineAnbieter } from '../lib/anbieter-kachel.ts'
-import { gesehenLesen, neuesteErschienen, neuSeitGesehen } from '../lib/gesehen.ts'
+import { gesehenLesen, neuAnKarte } from '../lib/gesehen.ts'
 import { PosterKarte } from './kalender/PosterKarte.tsx'
 import { useHoverCover } from './kalender/HoverCover.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
@@ -235,7 +235,7 @@ export function PosterRaster({
             hidden={p.hidden.has(ev.titleId)}
             vorbei={heute && kachel.every((b) => !!b[0]!.time && b[0]!.time < now)}
             zeitAngabe={heute ? kachelAngabe(ev, tag.date, now, fruehste) : undefined}
-            neu={neuAnKarte(p, bis, ev.titleId, weitere.at(-1)?.episode ?? ev.episode)}
+            neu={neuAnKarte(p.data.events, ev.titleId, bis, [ev, ...weitere], todayIso(), nowHhMm())}
             anker={kachel.flat().some((e) => e.id === landingId) ? (landingRef as React.Ref<HTMLElement>) : undefined}
             onToggleFavorite={ev.titleId > 0 ? () => p.onToggleFavorite(ev.titleId) : undefined}
             onToggleHidden={ev.titleId > 0 ? () => p.onToggleHidden(ev.titleId) : undefined}
@@ -321,14 +321,4 @@ function DiscZeile({
       {vorschau}
     </li>
   )
-}
-
-/**
- * „N neu" steht nur an der Karte der neuesten erschienenen Folge — dieselbe Zahl wie im Panel.
- * Künftige Folgen tragen keine Marke: Was nicht erschienen ist, ist nicht neu.
- */
-function neuAnKarte(p: WocheProps, bis: number | undefined, titelId: number, folge: number | undefined): number {
-  if (bis === undefined || !folge) return 0
-  const neueste = neuesteErschienen(p.data.events, titelId, todayIso(), nowHhMm())
-  return folge === neueste ? neuSeitGesehen(bis, neueste) : 0
 }

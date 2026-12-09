@@ -18,10 +18,11 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
 
 /**
  * **Ein Anbieter, eine Pille** (Daniel, 12.10.2026, Panel V2 nachgeschärft): Zeichen in Markenfarbe, Name, darunter Folgen und
- * nächster Termin; der Sprachzustand sitzt als Blase oben rechts (`status`). Der Kalenderknopf (`aktion`) steht neben der Pille.
+ * nächster Termin; der Sprachzustand sitzt als Blase oben rechts (`status`). Der Kalenderknopf sitzt als `eckKnopf` unten rechts in der
+ * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, fuss, breit }: {
+export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
   url?: string
@@ -32,6 +33,8 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   durchgestrichen?: boolean
   status?: ReactNode
   aktion?: ReactNode
+  /** Eigener Knopf in der Ecke unten rechts (`MerkenKnopf` mit `farbe`); die Pille lässt ihm rechts Platz. */
+  eckKnopf?: ReactNode
   /** Knöpfe als Fußzeile in derselben Fläche; die Chip nimmt die ganze Breite, `aktion` entfällt. */
   fuss?: ReactNode
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
@@ -46,7 +49,7 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
       target="_blank"
       rel="noreferrer noopener"
       style={fuss ? undefined : marke}
-      className={`relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 pr-4 transition hover:bg-ak-pille-hover ${form}`}
+      className={`relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} transition hover:bg-ak-pille-hover ${form}`}
     >
       {icon && (
         <span className="flex shrink-0 items-center" style={farbe ? { color: farbe } : undefined}>
@@ -76,8 +79,10 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
     )
   }
   return (
-    <div className={`flex max-w-full items-center gap-1 ${durchgestrichen ? 'opacity-70' : ''}`}>
+    /* Mit Eckknopf so breit wie die Pille (`w-fit`): in einem Block-Elternteil säße der Knopf sonst am Rand des Bereichs (`tools/pille-eckknopf-messen.ts`). */
+    <div className={`relative flex max-w-full items-center gap-1 ${eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
+      {eckKnopf}
       {aktion}
     </div>
   )
@@ -105,6 +110,14 @@ const STATUS_KLASSE: Record<Exclude<DubStatusArt, 'omu'>, string> = {
 }
 const STATUS_TEXT = { belegt: 'detail.statusDeutsch', jwDeutsch: 'detail.statusDeutsch', justwatch: 'detail.statusJustwatch', schwester: 'detail.statusSchwester', annahme: 'detail.statusAnnahme', anbieter: 'detail.statusAnbieter', offen: 'detail.statusOffen' } as const
 
+/** Form der Blase oben rechts an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
+const BLASE = 'absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)]'
+
+/* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
+function BlasenZwilling({ text }: { text: string }) {
+  return <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
+}
+
 /** Wahr, wenn der Kopf des Kastens „Sprache offen“ schon sagt (`kasten-marke.tsx`). */
 export const KopfSagtOffen = createContext(false)
 
@@ -116,19 +129,33 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
   const text = t(STATUS_TEXT[art])
   /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
   const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
-  /* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
   return (
     <>
-      <span
-        data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined}
-        className={`absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)] ${STATUS_KLASSE[art]}`}
-      >
+      <span data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined} className={`${BLASE} ${STATUS_KLASSE[art]}`}>
         {sichtbar}
       </span>
-      <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
+      <BlasenZwilling text={text} />
     </>
   )
 }
+
+/**
+ * **Ab wann, an der Stelle des Deutsch-Zeichens** (Daniel, 09.12.2026, Banana Fish auf Netflix: „das datum in grau, ist zu unscheinbar
+ * … beides kann nie gleichzeitig existieren"). Gleiche Form wie `DubStatus`, in der Akzentfarbe; vorgelesen wird das volle Datum.
+ */
+export function AbBlase({ ab }: { ab: AbAngabe }) {
+  return (
+    <>
+      <span data-ab-blase role="img" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>
+        <span aria-hidden>{ab.text}</span>
+      </span>
+      <BlasenZwilling text={ab.text} />
+    </>
+  )
+}
+
+/** Sichtbarer Kurztext („ab ≈ 10.12.“) und Vorlesetext („ab etwa 10.12.2026“) des Abzeichens. */
+export type AbAngabe = { text: string; vorlesen: string }
 
 /** Die Legende unter den Pillen: nur, was dort wirklich vorkommt — ein belegtes „✓ Deutsch“ braucht keine. */
 export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate): string | undefined {

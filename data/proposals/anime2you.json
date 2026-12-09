@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-09T17:02:33.536Z",
+  "scrapedAt": "2026-12-09T18:02:27.315Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "schon in einem Rubrik-Feed gelesen": 13,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -164,6 +163,40 @@
         {
           "month": "2027-03",
           "context": "es heute veröffentlicht. Das Video findet ihr weiter unten. Kinostart im März 2027 Der vierte »Sonic the Hedgehog«-Film startet nach aktuell"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "articleUrl": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "publishedAt": "2026-12-09",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "zeiten": [
+        {
+          "tag": "mittwoch",
+          "zeit": "11:00",
+          "satz": "in der sie sich mit ihrer Zukunft abseits des Schlachtfelds beschäftigen. »Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
+      "articleUrl": "https://www.anime2you.de/news/1082785/disney-tv-streicht-teleshopping/",
+      "publishedAt": "2026-12-09",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-02",
+          "context": ", wird die bisherige Teleshopping-Schiene in der Nacht vom 1. auf den 2. Januar 2027 durch […] Der Beitrag Disney TV streicht nächtliches"
         }
       ],
       "dub": "unklar",

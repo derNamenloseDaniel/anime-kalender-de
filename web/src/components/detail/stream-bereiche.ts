@@ -4,8 +4,8 @@ import type { WegMitHerkunft } from './folgen-spanne.ts'
 import { streamsMitKanalBestand } from './prime-kanal.ts'
 
 /** Ergänzt die belegten Bereiche eines Wegs um den Wochenplan und merkt sich, welche Folgen ergänzt (nicht belegt) sind. */
-function wegMitTermin(s: StreamLink, releases: Release[]): WegMitHerkunft {
-  const neu = ergaenzteFolgen(s.dubRanges, releases, s.platform)
+function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | undefined): WegMitHerkunft {
+  const neu = ergaenzteFolgen(s.dubRanges, releases, s.platform, new Date(), titelFolgen)
   if (!neu.length || !s.dubRanges) return s
   return { ...s, dubRanges: bereicheMitFolgen(s.dubRanges, neu), ergaenzteFolgen: neu }
 }
@@ -21,7 +21,7 @@ function wegMitTermin(s: StreamLink, releases: Release[]): WegMitHerkunft {
 export function titelMitTerminBereichen(titel: Title | undefined, releases: Release[]): Title | undefined {
   if (!titel?.streams?.length) return titel
   const mitTermin = releases.some((r) => r.releaseType === 'weekly')
-    ? titel.streams.map((s) => wegMitTermin(s, releases))
+    ? titel.streams.map((s) => wegMitTermin(s, releases, titel.episodes))
     : titel.streams
   return { ...titel, streams: streamsMitKanalBestand(mitTermin, releases) }
 }

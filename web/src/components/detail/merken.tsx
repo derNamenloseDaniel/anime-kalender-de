@@ -127,6 +127,8 @@ interface MerkenKnopfProps {
   farbe?: string
   /** In einer Anbieterzeile: größerer Knopf, ohne Rand und Eckplatz. */
   zeile?: boolean
+  /** Name des Anbieters für den Vorlesetext („In den Kalender: Netflix“): mehrere Eckknöpfe im Kasten bleiben unterscheidbar. */
+  anbieter?: string
 }
 
 /**
@@ -137,7 +139,7 @@ interface MerkenKnopfProps {
  * nichts mehr aus, erscheint er nicht — ein Kalendereintrag für etwas Heutiges
  * oder Vergangenes ist kein Angebot, sondern ein Fehlgriff (30.09.2026).
  */
-export function MerkenKnopf({ release, termine, today, farbe, zeile }: MerkenKnopfProps) {
+export function MerkenKnopf({ release, termine, today, farbe, zeile, anbieter }: MerkenKnopfProps) {
   const { t } = useLang()
   const menue = useMerkenMenue()
   /* Nur was noch aussteht: heute ist kein Zukunftstermin mehr. */
@@ -164,9 +166,10 @@ export function MerkenKnopf({ release, termine, today, farbe, zeile }: MerkenKno
           }}
           aria-expanded={menue.offen}
           /* Nur das Symbol, rund (Daniel, 19.09.2026, Entwurf K3) — ~24 px statt ~80 px, gut tippbar. */
-          aria-label={t('detail.merkenTitel')}
+          aria-label={anbieter ? t('detail.merkenAnbieter', { anbieter }) : t('detail.merkenTitel')}
           className={zeile ? MERKEN_ZEILE_KNOPF : merkenKnopfKlasse(Boolean(farbe))}
-          style={farbe ? { color: farbe, boxShadow: `0 0 0 1px ${farbe}` } : undefined}
+          /* Rand und Tönung in Markenfarbe, das Symbol in Textfarbe: Disney+ und Aniverse kamen als Symbolfarbe im Dunkeln unter 3:1 (`tools/pille-eckknopf-messen.ts`). */
+          style={farbe ? { boxShadow: `0 0 0 1.5px ${farbe}`, backgroundColor: `${farbe}26` } : undefined}
         >
           <MerkenSymbol klasse={zeile ? 'size-5' : merkenSymbolKlasse(Boolean(farbe))} />
         </button>

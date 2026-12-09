@@ -20,6 +20,7 @@ import { herkunftVon, type Herkunft } from './herkunft.ts'
 import { passtWertung, wertungGesetzt } from './filter-wertung.ts'
 import { passtAmTermin, tvSichtbar } from '@shared/push-filter.ts'
 import { passtWege } from './wege-filter.ts'
+import { istVorschauFolge } from '@shared/vorschau-folge.ts'
 
 /**
  * Die Listen, die es sowohl als Einschluss als auch als Ausschluss gibt.
@@ -456,7 +457,7 @@ function passtTitel(t: Title, data: Dataset, f: FilterState, today: string, favo
   if (f.availableOnly || f.availableExcluded) {
     const stream =
       t.streams.length > 0 ||
-      (t.watchLinks ?? []).some((w) => w.kind === 'stream') ||
+      (t.watchLinks ?? []).some((w) => w.kind === 'stream' && !istVorschauFolge(w)) ||
       (data.releasesByTitle.get(t.id) ?? []).some(
         (r) => r.platform !== 'disc' && r.platform !== 'kino',
       )

@@ -317,9 +317,11 @@
     episodeCount: 13
     episodeCountAssumed: true
     wochentage: [6]
+    # 24: Netflix „Folge 24 – Verfügbar ab 12. Dezember“, Folge 23 schon da (Daniels Bild, 09.12.2026).
     observed:
       12: "2026-09-19"
       15: "2026-10-10"
+      24: "2026-12-12"
   hinweis: "Gesamtzahl 24 durch Crunchyroll belegt (Finale am 10.10.), von Netflix nicht genannt."
   sources:
     - https://www.netflix.com/title/82719204

@@ -6,6 +6,8 @@ export const TEXTE_ANTWORT = {
   'antwort.fertigUngefaehr': 'Auf Deutsch, {count} Folgen',
   // Katalogstart ohne Uhrzeit am Starttag: die Folgen sind da, die Kopfzeile nennt keine Uhrzeit.
   'antwort.heuteDa': 'Alle {count} Folgen da',
+  // Kein Stream mit Deutsch, aber ein künftiger Stream-Termin, und die Disc liegt schon auf Deutsch vor (Banana Fish, 09.12.2026).
+  'antwort.streamAbDiscDeutsch': 'Im Stream ab {datum} · auf Disc schon auf Deutsch',
   // Nebenzeile unter „26 von 41 Folgen auf Deutsch“: woher die deutsche Zahl stammt.
   'antwort.deFolgenQuelle': 'Laut {quelle}: „{zitat}“',
   // Die Auskunft unter einer ausgebliebenen Folge. {anbieter} wird im Panel zum Verweis.

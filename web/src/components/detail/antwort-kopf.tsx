@@ -16,6 +16,7 @@ import { ausgebliebenTerminText, faelligText, widerlegtTexte } from './kasten-te
 import { Countdown } from './hilfen.tsx'
 import { vorstartSatz } from './antwort-vorstart.ts'
 import { discKopf } from './antwort-disc-kopf.ts'
+import { streamAbDiscDeutsch } from './antwort-stream-disc.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
 import { formatDate } from '@shared/time.ts'
@@ -103,7 +104,10 @@ export function antwortKopf(eingabe: KopfEingabe): KopfTeile {
     antwort.art === 'widerlegt' ? kopfWiderlegt({ ...eingabe, antwort }) :
     kopfOhne({ ...eingabe, antwort })
   /* Keine Zeile mit Sprachbeleg: „Auf Deutsch …“ wäre eine Behauptung, die keine Zeile darunter trägt. */
-  if (ohneSprachbeleg && (antwort.art === 'fertig' || antwort.art === 'film')) teile.haupt = T(kopfSchluesselOhneBeleg(ohneSprachbeleg))
+  if (ohneSprachbeleg && (antwort.art === 'fertig' || antwort.art === 'film')) {
+    const beides = ohneSprachbeleg === true && eingabe.today ? streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T) : undefined
+    teile.haupt = beides ?? T(kopfSchluesselOhneBeleg(ohneSprachbeleg))
+  }
   return teile
 }
 
@@ -120,6 +124,8 @@ type KopfEingabe = {
   staffeln?: StaffelZeile[]
   deSeitNeben: string
   title: Title
+  /** Heute (Berlin); ohne ihn entfällt „Im Stream ab … · auf Disc schon auf Deutsch“ (`streamAbDiscDeutsch`). */
+  today?: string
   /** Folgenbereich in der Zählung des Anbieters, wenn er nicht bei Folge 1 beginnt (`anbieter-staffel.ts`). */
   anbieterSpanne?: { von: number; bis: number }
 }

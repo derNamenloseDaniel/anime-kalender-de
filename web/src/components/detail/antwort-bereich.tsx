@@ -1,5 +1,5 @@
 import { KastenMitFolgenKarte } from './kasten-folgen.tsx'
-import { FolgenMitNachlegern, nachlegerZeilen } from './nachleger-zeilen.tsx'
+import { FolgenMitNachlegern } from './nachleger-zeilen.tsx'
 import { deutscheBereicheDerWege } from './stream-bereiche.ts'
 import { synchroBelegt } from '@shared/titles.ts'
 import type { StreamLink, Release, Title, DiscAusgabe } from '@shared/types.ts'
@@ -10,7 +10,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import type { NewsletterVerbindung } from '../../lib/newsletterSync.ts'
 import { type berechneAntwort } from './antwort-berechnen.ts'
 import { terminPillen, streamZeilen, discZeilen } from './wege-zeilen.tsx'
-import { angebotSeitZeileVon } from './kasten-hinweise.ts'
+import { angebotSeitZeileVon, kastenNotizText } from './kasten-hinweise.ts'
 import { KinoZuletzt } from './kino-zuletzt.tsx'
 import type { sortiereNachZugang } from './wege-sortieren.ts'
 import { ankuendigungOhneTermin } from '@shared/ankuendigung.ts'
@@ -110,8 +110,7 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
           t={t}
           today={today}
           wegeHinweis={wegeHinweis}
-          notiz={kastenNotiz?.hinweis}
-          nachleger={nachlegerZeilen(antwort, releases, today)}
+          notiz={kastenNotizText(kastenNotiz, new Set(sortiertNachZugang.flatMap((g) => g.plattformen.filter((s) => !s.kanal).map((s) => s.platform))))}
           folgen={<FolgenMitNachlegern titleId={title.id} wege={deutscheBereicheDerWege(title)} antwort={antwort} releases={releases} today={today} laufzeitImKopf={Boolean(title.runtimeMin)} serieBelegt={synchroBelegt(title)} />}
           schnitt={kastenNotiz?.schnitt}
           angebotSeit={angebotSeitZeileVon(title, t)}

@@ -4,6 +4,7 @@ import { markiereNachLuecke, verpasstAnVorhandenes } from './luecken.ts'
 import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, terminZustand, type TerminFelder } from './termin-zustand.ts'
 import { erstesFreiesDatum, folgeNachOriginal } from './synchro-original.ts'
 import { istNurUntertitel } from './nur-deutsch.ts'
+import { staffelVersatz } from './staffel-versatz.ts'
 
 /** Berliner Kalendertag eines Vermerk-Zeitpunkts (`erwartetAm`, `neuErwartet` sind UTC). */
 const vermerkTag = (zeitpunkt: string): string => toIsoDate(new Date(zeitpunkt))
@@ -739,21 +740,22 @@ export function bereicheMitTermin(
 
 type DubBereich = { from: number; to: number; dub: boolean }
 
-/** Die erschienenen Wochenplan-Folgen dieses Anbieters, die kein belegter Bereich deckt (aufsteigend). */
+/** Die erschienenen Wochenplan-Folgen dieses Anbieters in Staffelzählung (`staffelVersatz`), die kein belegter Bereich deckt (aufsteigend). */
 export function ergaenzteFolgen(
   bereiche: DubBereich[] | undefined,
   releases: Release[],
   plattform: string,
   jetzt: Date = new Date(),
+  titelFolgen?: number,
 ): number[] {
   if (!bereiche?.some((b) => b.dub)) return []
   const gedeckt = new Set<number>()
   for (const b of bereiche) for (let n = b.from; n <= b.to; n++) gedeckt.add(n)
   const erschienen = releases
     .filter((r) => r.platform === plattform && r.releaseType === 'weekly')
-    .flatMap((r) => expandEvents(r))
-    .filter((e) => typeof e.episode === 'number' && istErschienen(e, jetzt))
-    .map((e) => e.episode as number)
+    .flatMap((r) => expandEvents(r).map((e) => ({ e, versatz: staffelVersatz(r.schedule, titelFolgen) })))
+    .filter(({ e }) => typeof e.episode === 'number' && istErschienen(e, jetzt))
+    .map(({ e, versatz }) => (e.episode as number) - versatz)
   return [...new Set(erschienen.filter((n) => !gedeckt.has(n)))].sort((a, b) => a - b)
 }
 

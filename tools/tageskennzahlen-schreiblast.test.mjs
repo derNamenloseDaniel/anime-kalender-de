@@ -40,13 +40,13 @@ test('Zählung je Identität: Berlin-Tag, nicht UTC-Tag; Läufe und Dispatches j
 })
 
 test('Urteil: unter Budget still, ab Budget WARNUNG, über dem Doppelten ALARM (Grenzen genau)', () => {
-  const unter = { commits: 29, prs: 19, kommentare: 79, laeufe: 499 }
+  const unter = { commits: 29, prs: 79, kommentare: 79, laeufe: 499 }
   assert.deepEqual(urteilZeilen(unter), [])
   assert.deepEqual(urteilZeilen({ ...unter, commits: 30 }), ['WARNUNG Schreiblast: Commits 30/30'])
   assert.deepEqual(urteilZeilen({ ...unter, commits: 60 }), ['WARNUNG Schreiblast: Commits 60/30'])
   assert.deepEqual(urteilZeilen({ ...unter, commits: 61 }), ['ALARM Schreiblast: Commits 61/30'])
-  assert.deepEqual(urteilZeilen({ ...unter, laeufe: 1001, prs: 20 }), ['WARNUNG Schreiblast: PRs 20/20', 'ALARM Schreiblast: Läufe 1001/500'])
-  assert.deepEqual(BUDGET, { commits: 30, prs: 20, kommentare: 80, laeufe: 500 })
+  assert.deepEqual(urteilZeilen({ ...unter, laeufe: 1001, prs: 80 }), ['WARNUNG Schreiblast: PRs 80/80', 'ALARM Schreiblast: Läufe 1001/500'])
+  assert.deepEqual(BUDGET, { commits: 30, prs: 80, kommentare: 80, laeufe: 500 })
 })
 
 test('Antwort: Seitenzahl aus rel="last", sonst Länge bzw. total_count', () => {

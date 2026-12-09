@@ -6,8 +6,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tagBerlin, tagesBeginnMs, tagPlus } from './tageskennzahlen-rechnen.mjs'
 
-/** Tagesbudget (Daniel, Auftrag tagesbudget-3011, 30.11.2026); Schlüssel = Feldnamen in `zaehleJeIdentitaet`. */
-export const BUDGET = { commits: 30, prs: 20, kommentare: 80, laeufe: 500 }
+/** Tagesbudget (Daniel, Auftrag tagesbudget-3011, 30.11.2026; PRs seit 09.12.2026 80 = ~20 Daten-Bot + 60 Orchester-Nachtgrenze, Daniel „e156 ja 60“ + „und permanent lösen“); Schlüssel = Feldnamen in `zaehleJeIdentitaet`. */
+export const BUDGET = { commits: 30, prs: 80, kommentare: 80, laeufe: 500 }
 export const NAMEN = { commits: 'Commits', prs: 'PRs', kommentare: 'Kommentare', laeufe: 'Läufe' }
 export const IDENTITAETEN = ['person', 'app-bot', 'github-actions[bot]', 'claude[bot]']
 /** Konten, nach denen Läufe gefragt werden (`actor`); das Personenkonto ist der Eigner des Repos. */

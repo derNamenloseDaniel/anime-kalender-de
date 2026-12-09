@@ -1,5 +1,5 @@
 {
-  "anzahl": 23,
+  "anzahl": 24,
   "serien": [
     {
       "showId": 444,
@@ -96,6 +96,13 @@
       "showId": 817,
       "title": "Martin Morgen",
       "originalTitle": "Martin Matin",
+      "grund": "kein-kandidat",
+      "kandidaten": []
+    },
+    {
+      "showId": 887,
+      "title": "Dreamland",
+      "originalTitle": "Dreamland",
       "grund": "kein-kandidat",
       "kandidaten": []
     },

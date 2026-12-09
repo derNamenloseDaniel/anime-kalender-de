@@ -58434,6 +58434,31 @@
       "fromCatalog": true
     },
     {
+      "showId": 307,
+      "title": "GTO",
+      "originalTitle": "Great Teacher Onizuka",
+      "age": "12+",
+      "url": "https://animationdigitalnetwork.com/de/video/307",
+      "episodes": [
+        {
+          "date": "2024-09-12",
+          "time": "09:00",
+          "episode": 20,
+          "url": "https://animationdigitalnetwork.com/de/video/307-gto/4822-folge-20",
+          "season": "1",
+          "seasonReference": "gto_tv",
+          "order": 20,
+          "type": "EPS",
+          "duration": 1427,
+          "title": "Lektion 20",
+          "image": "https://media.animationdigitalnetwork.com/images/video/12110a91-ec5a-4f37-b4c2-7e66b4269cf6/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true,
+      "anisearchId": 2735
+    },
+    {
       "showId": 663,
       "title": "Bob Morane",
       "originalTitle": "Bob Morane",
@@ -59816,6 +59841,31 @@
       ],
       "batch": true,
       "fromCatalog": true
+    },
+    {
+      "showId": 1125,
+      "title": "Demon Slave",
+      "originalTitle": "魔都精兵のスレイブ",
+      "age": "16+",
+      "url": "https://animationdigitalnetwork.com/de/video/1125",
+      "episodes": [
+        {
+          "date": "2024-02-08",
+          "time": "16:00",
+          "episode": 6,
+          "url": "https://animationdigitalnetwork.com/de/video/1125-demon-slave/24139-folge-6",
+          "season": "1",
+          "seasonReference": "chainedsoldier_tv",
+          "order": 6,
+          "type": "EPS",
+          "duration": 1421,
+          "title": "Gemeinsamer Kampf, Tenka, Fliegen",
+          "image": "https://media.animationdigitalnetwork.com/images/video/6def331c-58e1-4539-9074-2cf9d68dfb9c/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true,
+      "anisearchId": 16798
     },
     {
       "showId": 1144,
@@ -61395,6 +61445,272 @@
       ],
       "batch": true,
       "fromCatalog": true
+    },
+    {
+      "showId": 1355,
+      "title": "Kids on the Slope",
+      "originalTitle": "Sakamichi no Apollon",
+      "age": "10+",
+      "url": "https://animationdigitalnetwork.com/de/video/1355",
+      "episodes": [
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 1,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30605-folge-1",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 1,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Moanin`",
+          "image": "https://media.animationdigitalnetwork.com/images/video/173f7fd2-b6b6-4fa5-8190-7bcdc1a33fcf/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 2,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30606-folge-2",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 2,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Summertime",
+          "image": "https://media.animationdigitalnetwork.com/images/video/1f410274-d4e5-4ae3-b001-0892328c6460/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 3,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30607-folge-3",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 3,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Someday My Prince Will Come",
+          "image": "https://media.animationdigitalnetwork.com/images/video/3b0c369f-0a46-49bd-ae8c-2d95a032611a/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 4,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30608-folge-4",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 4,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "But Not For Me",
+          "image": "https://media.animationdigitalnetwork.com/images/video/d02771b3-aa2e-4f9c-a040-86ff343168da/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 5,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30609-folge-5",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 5,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Lullabys of Birdland",
+          "image": "https://media.animationdigitalnetwork.com/images/video/cbdc0ba2-d161-4a8f-a191-ad4c50a299c2/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 6,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30610-folge-6",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 6,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "You Don`t Know What Love Is",
+          "image": "https://media.animationdigitalnetwork.com/images/video/fb6bc643-b452-4b90-a72f-a5146bf90aaf/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 7,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30611-folge-7",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 7,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Now`s the Time",
+          "image": "https://media.animationdigitalnetwork.com/images/video/3cd173d6-31ce-47d1-9a89-9012a2161106/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 8,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30612-folge-8",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 8,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "These Foolish Things",
+          "image": "https://media.animationdigitalnetwork.com/images/video/f9db7751-1309-4ac3-a1c3-a6d98369b814/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 9,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30613-folge-9",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 9,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Love Me or Leave Me",
+          "image": "https://media.animationdigitalnetwork.com/images/video/08731c21-be3c-4b8b-8281-36a7e1984d27/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 10,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30614-folge-10",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 10,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "In a Sentimental Mood",
+          "image": "https://media.animationdigitalnetwork.com/images/video/50fbc7fb-97ca-4606-a64c-7741f0242084/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 11,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30615-folge-11",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 11,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "Left Alone",
+          "image": "https://media.animationdigitalnetwork.com/images/video/b9521e4b-c54b-4909-9d82-320494cf8f74/thumbnail.de"
+        },
+        {
+          "date": "2026-01-23",
+          "time": "09:00",
+          "episode": 12,
+          "url": "https://animationdigitalnetwork.com/de/video/1355-kids-on-the-slope/30616-folge-12",
+          "season": "1",
+          "seasonReference": "kidsontheslope_tv",
+          "order": 12,
+          "type": "EPS",
+          "duration": 1377,
+          "title": "All Blues",
+          "image": "https://media.animationdigitalnetwork.com/images/video/0053a16b-1dc1-401c-813f-70bb09cfb612/thumbnail.de"
+        }
+      ],
+      "batch": true,
+      "fromCatalog": true,
+      "anisearchId": 7502
+    },
+    {
+      "showId": 887,
+      "title": "Dreamland",
+      "originalTitle": "Dreamland",
+      "age": "12+",
+      "url": "https://animationdigitalnetwork.com/de/video/887",
+      "episodes": [
+        {
+          "date": "2026-10-17",
+          "time": "19:00",
+          "episode": 1,
+          "url": "https://animationdigitalnetwork.com/de/video/887-dreamland/32720-folge-1",
+          "season": "1",
+          "seasonReference": "dreamland_tv",
+          "order": 6,
+          "type": "EPS",
+          "duration": 1380,
+          "title": "Terrence",
+          "image": "https://media.animationdigitalnetwork.com/images/video/e6d25d0c-073d-472f-b8eb-c7f53e6b9a7f/thumbnail.de"
+        },
+        {
+          "date": "2026-10-24",
+          "time": "19:00",
+          "episode": 2,
+          "url": "https://animationdigitalnetwork.com/de/video/887-dreamland/32721-folge-2",
+          "season": "1",
+          "seasonReference": "dreamland_tv",
+          "order": 7,
+          "type": "EPS",
+          "duration": 1380,
+          "title": "Reisender",
+          "image": "https://media.animationdigitalnetwork.com/images/video/2987ab07-fa8c-4c5d-8a86-c363679f4fcb/thumbnail.de"
+        },
+        {
+          "date": "2026-10-31",
+          "time": "18:00",
+          "episode": 3,
+          "url": "https://animationdigitalnetwork.com/de/video/887-dreamland/32722-folge-3",
+          "season": "1",
+          "seasonReference": "dreamland_tv",
+          "order": 8,
+          "type": "EPS",
+          "duration": 1380,
+          "title": "Savane",
+          "image": "https://media.animationdigitalnetwork.com/images/video/1afdc0e5-6771-4439-88ef-6b3e37a00809/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true
+    },
+    {
+      "showId": 1319,
+      "title": "Puella Magi Madoka Magica – Film 1: Beginnings",
+      "originalTitle": "Mahô Shôjo Madoka Magica the Movie Part I : Hajimari no Monogatari",
+      "age": "12+",
+      "url": "https://animationdigitalnetwork.com/de/video/1319",
+      "episodes": [
+        {
+          "date": "2026-10-29",
+          "time": "09:00",
+          "episode": 1,
+          "url": "https://animationdigitalnetwork.com/de/video/1319-puella-magi-madoka-magica-the-movie-part1-beginnings/29577-film-1",
+          "seasonReference": "puellamagimadokamagica_film",
+          "order": 1,
+          "type": "MOV",
+          "duration": 7881,
+          "title": "Wie alles begann",
+          "image": "https://media.animationdigitalnetwork.com/images/video/a969c502-8e54-4faa-8448-fef7358ce614/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true,
+      "anisearchId": 7409
+    },
+    {
+      "showId": 1320,
+      "title": "Puella Magi Madoka Magica – Film 2: Eternal",
+      "originalTitle": "Mahô Shôjo Madoka Magica the Movie Part II : Eien no Monogatari",
+      "age": "12+",
+      "url": "https://animationdigitalnetwork.com/de/video/1320",
+      "episodes": [
+        {
+          "date": "2026-10-29",
+          "time": "09:00",
+          "episode": 2,
+          "url": "https://animationdigitalnetwork.com/de/video/1320-puella-magi-madoka-magica-the-movie-part2-eternal/29578-film-2",
+          "seasonReference": "puellamagimadokamagica_film",
+          "order": 1,
+          "type": "MOV",
+          "duration": 6586,
+          "title": "Bis in die Ewigkeit",
+          "image": "https://media.animationdigitalnetwork.com/images/video/b644628a-a7c3-47af-b4ca-9177a0f92425/thumbnail.de"
+        }
+      ],
+      "batch": false,
+      "fromCatalog": true,
+      "anisearchId": 7882
     }
   ]
 }

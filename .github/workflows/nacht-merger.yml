@@ -9,6 +9,11 @@ name: Nacht-Merger
 # ein Merge löste weder Deploy noch Bestandsbau aus. Gemergt wird darum nur mit dem
 # Secret `NACHT_MERGER_TOKEN` (fine-grained PAT, dieses Repo: Contents, Pull requests, Actions je Read and write). Fehlt es, läuft der Lauf
 # als Trockenlauf mit dem GITHUB_TOKEN (nur lesen) und protokolliert, was er täte.
+#
+# **Union-Nachzug (07.12.2026):** Ein abgenommener PR mit Mergestatus DIRTY, dessen Konflikt nur in Union-Listen liegt (`.gitattributes` merge=union),
+# bekommt die Basis per `git merge-tree` mit den Attributen der Basis in seinen Zweig, gepusht mit demselben PAT ohne `--force`
+# (`tools/nacht-merger-union.mjs`; nötig, weil ein GITHUB_TOKEN-Push die PR-Prüfkette nicht auslöste). Das Arbeits-Repo legt das Skript selbst
+# im Temp-Ordner an (ohne Blobs), der Checkout unten bleibt flach und ohne Anmeldedaten. Belege: docs/wissen/betrieb.md, Abschnitt „Union-Nachzug bei DIRTY“.
 
 on:
   workflow_dispatch:
@@ -21,20 +26,40 @@ on:
         description: 'Höchstens so viele Merges je Lauf'
         type: string
         default: '3'
+  # **Ereignisgesteuert (Auftrag merger-ereignis-0812, 08.12.2026):** gemessen 07./08.12. wartete ein PR 87,5 % der Zeit zwischen erstem
+  # Prüfer-ok und Merge mit ok und grüner Kette auf den nächsten Wecker-Lauf (10–31 min). Jetzt startet auch das Ende von Kette, Prüfer
+  # und Nachtrag-Neustart den Merger; der Wecker (alle 20 min, `worker/src/wecker.ts`) bleibt als Rückfall. Gearbeitet wird nur nach
+  # `success` (Job-`if` unten). Doku (github/docs, events-that-trigger-workflows.md, Abschnitt workflow_run, gelesen 08.12.2026):
+  # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run
+  #  - „This event will only trigger a workflow run if the workflow file exists on the default branch.“ → wirkt erst, wenn diese Fassung auf main ist.
+  #  - „You can't use workflow_run to chain together more than three levels of workflows.“ Tiefe hier: Kette (pull_request) 1 → Nachtrag 2 →
+  #    Merger 3, also gerade noch erlaubt; Kette → Merger ist 2. Der Prüfer startet per workflow_dispatch (eigener Anfang), Prüfer → Merger ist 2.
+  #  - GITHUB_TOKEN: „events triggered by the GITHUB_TOKEN will not create a new workflow run“, Ausnahme workflow_dispatch und repository_dispatch
+  #    (https://docs.github.com/en/actions/concepts/security/github_token). Der Prüfer-Lauf entsteht per Dispatch mit GITHUB_TOKEN (Ausnahme, er läuft).
+  #    Ob sein *Ende* ein workflow_run-Ereignis erzeugt, sagt die Doku nicht ausdrücklich: UNBELEGT, nach dem ersten Lauf auf main messen
+  #    (Merger-Läufe mit event=workflow_run nach einem PR-Prüfer-Lauf). Fällt es aus, fängt der Wecker den Fall wie bisher.
+  workflow_run:
+    workflows: ['PR-Prüfkette', 'PR-Prüfer', 'PR-Prüfer — Neustart bei Nachtrag']
+    types: [completed]
 
+# Konflikt-Alarm (Label `zug-konflikt`, ein Kommentar; 08.12.2026) schreibt wie Merge und Label `nacht-merger` mit dem PAT; ohne PAT ist es ein
+# Trockenlauf. Das GITHUB_TOKEN braucht darum weiter kein Schreibrecht.
 permissions:
   contents: read
   pull-requests: read
   actions: read
 
 # Seit 21.11.2026 stößt der Merger keine Ketten mehr an (`tools/pr-nachrechnen.mjs` liest nur); die Sperre hält nur noch den Merge-Riegel je Lauf ein: zwei gleichzeitige Läufe mergten zusammen mehr als N.
+# Seit 08.12.2026: nur Läufe, die arbeiten (Dispatch oder workflow_run mit success), stehen in der Gruppe `nacht-merger`. Ein Lauf, dessen Job
+# übersprungen wird, bekommt eine eigene Gruppe: sonst verdrängte er einen wartenden arbeitenden Lauf (GitHub hält je Gruppe nur einen wartenden).
 concurrency:
-  group: nacht-merger
+  group: ${{ (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') && 'nacht-merger' || format('nacht-merger-leer-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   mergen:
     name: PRs mergen
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

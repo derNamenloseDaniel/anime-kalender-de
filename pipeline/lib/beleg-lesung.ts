@@ -12,6 +12,7 @@ import { hostVon } from '../../shared/quelle.ts'
 import { apiBelegMitInhalt } from './beleg-api.ts'
 import { releaseStatus } from '../../shared/logic.ts'
 import { inPause, type Fehlschlaege } from './beleg-fehlschlag.ts'
+import { istKalenderTag } from './kalender-tag.ts'
 import { markenLuecken, markenVeraltet, type OhneMarkeGrund } from './beleg-marken.ts'
 import type { Gruppe } from './beleg-suche.ts'
 
@@ -134,11 +135,11 @@ const MONATE: Record<string, number> = {
   jan: 1, feb: 2, 'mär': 3, mar: 3, apr: 4, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, nov: 11, dez: 12,
 }
 
-/** „15. SEPT. 2026, 18:00 MESZ" → „2026-09-15" (Crunchyrolls Kopfzeile). */
+/** „15. SEPT. 2026, 18:00 MESZ" → „2026-09-15" (Crunchyrolls Kopfzeile); ein Tag, den es im Kalender nicht gibt („30. FEB. 2026"), ergibt `undefined`. */
 export function crunchyrollDatum(text: string | undefined): string | undefined {
   const m = /(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]{3,5})\.?\s*(\d{4})/.exec(text ?? '')
   const monat = m && MONATE[m[2]!.toLowerCase().slice(0, 3)]
-  return m && monat ? `${m[3]}-${String(monat).padStart(2, '0')}-${m[1]!.padStart(2, '0')}` : undefined
+  return m && monat && istKalenderTag(Number(m[3]), monat, Number(m[1])) ? `${m[3]}-${String(monat).padStart(2, '0')}-${m[1]!.padStart(2, '0')}` : undefined
 }
 
 /** Das Datum der Kopfzeile mit Uhrzeit („22. Juli 2026 um 19:20 Uhr“, „15. SEPT. 2026, 18:00 MESZ“) — ein Datum im Fließtext („ab 16. April 2027“) zählt nicht. */

@@ -12,6 +12,7 @@
  * Hier steht nur das Zerlegen, ohne Netz — `fetch-wikipedia-folgen.ts` holt, und
  * `check-logic.ts` prüft es an einem Ausschnitt.
  */
+import { istKalenderTag } from './kalender-tag.ts'
 
 export type WikiFolge = { nr: number; st?: number; dt: string; ead?: string }
 
@@ -30,12 +31,13 @@ const MONATE: Record<string, number> = {
   dez: 12, dezember: 12,
 }
 
-/** „4. Sep. 2017", „4. September 2017" → „2017-09-04"; sonst undefined. */
+/** „4. Sep. 2017", „4. September 2017" → „2017-09-04"; sonst undefined — auch für einen Tag, den es im Kalender nicht gibt („30. Februar 2016"). */
 export function wikiDatum(roh: string): string | undefined {
   const m = /(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)\.?\s+(\d{4})/.exec(bereinigen(roh))
   if (!m) return undefined
   const monat = MONATE[m[2]!.toLowerCase()]
   if (!monat) return undefined
+  if (!istKalenderTag(Number(m[3]), monat, Number(m[1]))) return undefined
   return `${m[3]}-${String(monat).padStart(2, '0')}-${m[1]!.padStart(2, '0')}`
 }
 

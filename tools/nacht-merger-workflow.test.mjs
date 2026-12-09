@@ -3,7 +3,7 @@
  * richtigen Argumenten startet. Der run-Block läuft in bash mit einem Ersatz-`node`, der nur seine Argumente aufschreibt.
  */
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,11 +24,47 @@ const wf = parse(readFileSync(join(wurzel, '.github/workflows/nacht-merger.yml')
 const job = wf.jobs.mergen
 const schritt = job.steps.find((s) => s.name === 'Freigegebene PRs mergen')
 
-pruefe('Auslöser nur workflow_dispatch (Wecker)', JSON.stringify(Object.keys(wf.on)) === '["workflow_dispatch"]')
+pruefe('Auslöser workflow_dispatch (Wecker) und workflow_run (Ereignis, 08.12.2026)', JSON.stringify(Object.keys(wf.on)) === '["workflow_dispatch","workflow_run"]')
 pruefe('Eingaben trocken und hoechstens, Vorgabe 3', wf.on.workflow_dispatch.inputs.trocken.default === false && wf.on.workflow_dispatch.inputs.hoechstens.default === '3')
+pruefe('workflow_run: genau Kette, Prüfer, Nachtrag-Neustart, nur completed', JSON.stringify(wf.on.workflow_run) === '{"workflows":["PR-Prüfkette","PR-Prüfer","PR-Prüfer — Neustart bei Nachtrag"],"types":["completed"]}', JSON.stringify(wf.on.workflow_run))
+// Die Namen müssen die echten `name:` der Workflow-Dateien sein, sonst löst GitHub still nie aus
+const namen = new Set(readdirSync(join(wurzel, '.github/workflows')).filter((d) => /\.ya?ml$/.test(d)).map((d) => parse(readFileSync(join(wurzel, '.github/workflows', d), 'utf8'))?.name))
+for (const n of wf.on.workflow_run.workflows) pruefe(`workflow_run: „${n}“ ist ein echter Workflow-Name`, namen.has(n))
+const BEDINGUNG = "github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'"
+pruefe('Job läuft nur bei Dispatch oder success', job.if === BEDINGUNG, job.if)
 pruefe('GITHUB_TOKEN nur lesend', JSON.stringify(wf.permissions) === '{"contents":"read","pull-requests":"read","actions":"read"}')
 pruefe('genau ein Job mit Frist unter 30 Minuten', Object.keys(wf.jobs).join() === 'mergen' && job['timeout-minutes'] > 0 && job['timeout-minutes'] <= 20)
-pruefe('Läufe stoßen sich nicht an', wf.concurrency.group === 'nacht-merger' && wf.concurrency['cancel-in-progress'] === false)
+pruefe('Läufe stoßen sich nicht an', wf.concurrency.group === `\${{ (${BEDINGUNG}) && 'nacht-merger' || format('nacht-merger-leer-{0}', github.run_id) }}` && wf.concurrency['cancel-in-progress'] === false, wf.concurrency.group)
+
+/**
+ * Kleiner Auswerter für genau die Ausdrücke oben (GitHub-Ausdruckssprache: `==` auf Zeichenketten, `||`, `&&`, Klammern, format) gegen ein Ereignis:
+ * belegt die Bedeutung, nicht nur den Wortlaut. Unbekannte Bausteine werfen.
+ */
+function werte(ausdruck, ereignis) {
+  const kontext = { 'github.event_name': ereignis.name, 'github.event.workflow_run.conclusion': ereignis.conclusion ?? null, 'github.run_id': '4711' }
+  const js = ausdruck
+    .replace(/^\$\{\{\s*|\s*\}\}$/g, '')
+    .replace(/format\('nacht-merger-leer-\{0\}', github\.run_id\)/g, "'nacht-merger-leer-4711'")
+    .replace(/github(\.[a-z_]+)+/g, (m) => {
+      if (!(m in kontext)) throw new Error(`unbekannt: ${m}`)
+      return JSON.stringify(kontext[m])
+    })
+  if (/[^'\w\s=|&()".-]/.test(js.replace(/'[^']*'/g, ''))) throw new Error(`unerwartet: ${js}`)
+  return Function(`return (${js.replaceAll('==', '===')})`)()
+}
+const FAELLE = [
+  { e: { name: 'workflow_dispatch' }, laeuft: true },
+  { e: { name: 'workflow_run', conclusion: 'success' }, laeuft: true },
+  { e: { name: 'workflow_run', conclusion: 'failure' }, laeuft: false },
+  { e: { name: 'workflow_run', conclusion: 'cancelled' }, laeuft: false },
+  { e: { name: 'workflow_run', conclusion: 'skipped' }, laeuft: false },
+]
+for (const { e, laeuft } of FAELLE) {
+  const name = `${e.name}${e.conclusion ? `/${e.conclusion}` : ''}`
+  pruefe(`Bedingung ${name}: Job ${laeuft ? 'läuft' : 'übersprungen'}`, werte(job.if, e) === laeuft)
+  // Wer nicht arbeitet, darf keinen wartenden Lauf der Gruppe verdrängen (GitHub hält je Gruppe nur einen wartenden)
+  pruefe(`Gruppe ${name}: ${laeuft ? 'nacht-merger' : 'eigene'}`, werte(wf.concurrency.group, e) === (laeuft ? 'nacht-merger' : 'nacht-merger-leer-4711'))
+}
 pruefe('Schritte: Checkout ohne gespeichertes Token, dann der Merge-Schritt', job.steps.length === 2 && job.steps[0].uses === 'actions/checkout@v4' && job.steps[0].with['persist-credentials'] === false && job.steps[0].with['fetch-depth'] === undefined)
 pruefe('Token: Secret, sonst GITHUB_TOKEN', schritt.env.GH_TOKEN === '${{ secrets.NACHT_MERGER_TOKEN || secrets.GITHUB_TOKEN }}')
 pruefe('Merge-Token-Weiche liest das Secret', schritt.env.MERGER_TOKEN_DA === "${{ secrets.NACHT_MERGER_TOKEN != '' }}")
@@ -58,6 +94,9 @@ function fahre(env) {
 
 const mitToken = fahre({ MERGER_TOKEN_DA: 'true', TROCKEN: 'false', HOECHSTENS: '3' })
 pruefe('mit Token: echter Lauf mit Riegel 3', mitToken.exit === 0 && mitToken.gestartet === 'tools/nacht-merger.mjs --hoechstens 3', mitToken.gestartet)
+// workflow_run hat keine Eingaben: TROCKEN leer, HOECHSTENS aus der Vorgabe im Ausdruck -> echter Lauf wie beim Wecker
+const ereignis = fahre({ MERGER_TOKEN_DA: 'true', TROCKEN: '', HOECHSTENS: '3' })
+pruefe('workflow_run (ohne Eingaben): echter Lauf mit Riegel 3', ereignis.exit === 0 && ereignis.gestartet === 'tools/nacht-merger.mjs --hoechstens 3', ereignis.gestartet)
 const handTrocken = fahre({ MERGER_TOKEN_DA: 'true', TROCKEN: 'true', HOECHSTENS: '5' })
 pruefe('mit Token, Eingabe trocken: Trockenlauf, Riegel 5', handTrocken.gestartet === 'tools/nacht-merger.mjs --hoechstens 5 --trocken', handTrocken.gestartet)
 const ohneToken = fahre({ MERGER_TOKEN_DA: 'false', TROCKEN: '', HOECHSTENS: '3' })

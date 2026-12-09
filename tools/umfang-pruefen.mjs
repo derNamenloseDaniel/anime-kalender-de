@@ -26,6 +26,7 @@ import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { findeKetten } from './umfang-ketten.mjs'
 import { basisCommit, dateienAusCommit, grenzenAusBasis, liesAusCommit } from './umfang-basis.mjs'
+import { wirksamOderNull } from './ratsche-main.mjs'
 
 export const GRENZE_FUNKTION = 80
 export const GRENZE_DATEI = 800
@@ -147,7 +148,10 @@ function main() {
   const festschreiben = process.argv.includes('--festschreiben')
   const basis = festschreiben ? null : basisCommit(WURZEL)
   const { neu } = gegenGrenzen(stand, erlaubt)
-  const { zuViel } = gegenGrenzen(stand, basis ? grenzenAusBasis(erlaubt, basisStand(basis)) : erlaubt)
+  // Bei Basis zug gilt je Zahl das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
+  const wirksam = festschreiben ? erlaubt : wirksamOderNull(erlaubt, GRENZEN, { cwd: WURZEL })
+  if (!wirksam) process.exit(1)
+  const { zuViel } = gegenGrenzen(stand, basis ? grenzenAusBasis(wirksam, basisStand(basis)) : wirksam)
 
   if (festschreiben) {
     if (zuViel.length) {

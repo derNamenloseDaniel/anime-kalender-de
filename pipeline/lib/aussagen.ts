@@ -7,6 +7,8 @@
  * (`aussagen-zuordnung.ts`) — getrennt, damit eine falsche Zuordnung nie die Lesung verfälscht.
  */
 
+import { istKalenderTag } from './kalender-tag.ts'
+
 /** Was der Artikel zur deutschen Fassung sagt. `nein` = ausdrücklich nur Untertitel. */
 export type Deutsch = 'ja' | 'nein' | 'angekuendigt' | 'unklar'
 
@@ -96,6 +98,7 @@ export function datumAus(text: string, veroeffentlicht: string): string | undefi
   const jahrPub = Number(veroeffentlicht.slice(0, 4))
   const monatPub = Number(veroeffentlicht.slice(5, 7))
   const jahr = m[4] ? Number(m[4]) : monat < monatPub - 6 ? jahrPub + 1 : jahrPub
+  if (!istKalenderTag(jahr, monat, tag)) return undefined
   return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`
 }
 
@@ -131,7 +134,8 @@ const ANBIETER: Record<string, { platform: string; kanal?: string }> = {
 }
 
 export function anbieterAus(name: string): { platform: string; kanal?: string } | undefined {
-  return ANBIETER[name.trim().toLowerCase()]
+  const schluessel = name.trim().toLowerCase()
+  return Object.hasOwn(ANBIETER, schluessel) ? ANBIETER[schluessel] : undefined
 }
 
 /** „Jeden Mittwoch um 19:15 Uhr" → „19:15"; ohne Uhrzeit undefined. */

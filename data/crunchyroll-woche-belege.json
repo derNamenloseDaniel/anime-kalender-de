@@ -1,22 +1,4 @@
 {
-  "GT00371866|4|4|2026-11-16|15:30": {
-    "seriesId": "GT00371866",
-    "titel": "PSYREN",
-    "von": 4,
-    "bis": 4,
-    "datum": "2026-11-16",
-    "zeit": "15:30",
-    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
-    "erstmalsAm": "2026-11-17T17:01:14.077Z",
-    "bild": "www.crunchyroll.com/wochenprogramm/gt00371866/2026-11-16-f4-2026-11-17-17-01.webp",
-    "bildAm": "2026-11-17T17:01:14.077Z",
-    "markierung": [
-      0.5138888888888888,
-      0.6697459584295612,
-      0.21861111111111112,
-      0.302540415704388
-    ]
-  },
   "G24H1N334|4|4|2026-11-18|14:30": {
     "seriesId": "G24H1N334",
     "titel": "The Detective Is Already Dead Staffel 2",
@@ -658,6 +640,240 @@
     "erstmalsAm": "2026-11-30T16:02:00.420Z",
     "bild": "www.crunchyroll.com/wochenprogramm/gg5h5xqmd/2026-12-06-f8-2026-11-30-16-02.webp",
     "bildAm": "2026-11-30T16:02:00.420Z",
+    "markierung": [
+      0.2675,
+      0.8710550045085663,
+      0.21861111111111112,
+      0.11812443642921551
+    ]
+  },
+  "GT00371866|7|7|2026-12-07|15:30": {
+    "seriesId": "GT00371866",
+    "titel": "PSYREN",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-07",
+    "zeit": "15:30",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00371866/2026-12-07-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.5138888888888888,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "G24H1N334|7|7|2026-12-09|14:30": {
+    "seriesId": "G24H1N334",
+    "titel": "The Detective Is Already Dead Staffel 2",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-09",
+    "zeit": "14:30",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/g24h1n334/2026-12-09-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.5138888888888888,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "GT00383994|7|7|2026-12-09|16:15": {
+    "seriesId": "GT00383994",
+    "titel": "Magic Knight Rayearth",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-09",
+    "zeit": "16:15",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00383994/2026-12-09-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.021111111111111112,
+      0.814526588845655,
+      0.21861111111111112,
+      0.16990920881971466
+    ]
+  },
+  "GDKHZEP21|7|7|2026-12-10|18:00": {
+    "seriesId": "GDKHZEP21",
+    "titel": "The Iceblade Sorcerer Shall Rule the World II",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-10",
+    "zeit": "18:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gdkhzep21/2026-12-10-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.5138888888888888,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "G3KHEVDJ7|56|56|2026-12-11|16:00": {
+    "seriesId": "G3KHEVDJ7",
+    "titel": "Die Tagebücher der Apothekerin (Staffel 3)",
+    "von": 56,
+    "bis": 56,
+    "datum": "2026-12-11",
+    "zeit": "16:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/g3khevdj7/2026-12-11-f56-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.021111111111111112,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "GT00383999|7|7|2026-12-11|17:00": {
+    "seriesId": "GT00383999",
+    "titel": "Firefly Wedding",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-11",
+    "zeit": "17:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00383999/2026-12-11-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.7602777777777778,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "GT00384015|7|7|2026-12-12|10:30": {
+    "seriesId": "GT00384015",
+    "titel": "The Vermilion Mask",
+    "von": 7,
+    "bis": 7,
+    "datum": "2026-12-12",
+    "zeit": "10:30",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00384015/2026-12-12-f7-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.5138888888888888,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "GT00361955|9|9|2026-12-12|14:30": {
+    "seriesId": "GT00361955",
+    "titel": "A Wild Last Boss Appeared! Staffel 2",
+    "von": 9,
+    "bis": 9,
+    "datum": "2026-12-12",
+    "zeit": "14:30",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00361955/2026-12-12-f9-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.5138888888888888,
+      0.814526588845655,
+      0.21861111111111112,
+      0.16990920881971466
+    ]
+  },
+  "GRE50KV36|176|176|2026-12-12|17:00": {
+    "seriesId": "GRE50KV36",
+    "titel": "Black Clover (Staffel 2)",
+    "von": 176,
+    "bis": 176,
+    "datum": "2026-12-12",
+    "zeit": "17:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gre50kv36/2026-12-12-f176-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.021111111111111112,
+      0.8710550045085663,
+      0.21861111111111112,
+      0.11812443642921551
+    ]
+  },
+  "G4PH0WX5J|8|8|2026-12-13|11:00": {
+    "seriesId": "G4PH0WX5J",
+    "titel": "Aoashi Staffel 2",
+    "von": 8,
+    "bis": 8,
+    "datum": "2026-12-13",
+    "zeit": "11:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/g4ph0wx5j/2026-12-13-f8-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.2675,
+      0.6697459584295612,
+      0.21861111111111112,
+      0.302540415704388
+    ]
+  },
+  "GT00384006|11|11|2026-12-13|15:00": {
+    "seriesId": "GT00384006",
+    "titel": "Reborn as a Space Mercenary",
+    "von": 11,
+    "bis": 11,
+    "datum": "2026-12-13",
+    "zeit": "15:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00384006/2026-12-13-f11-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.021111111111111112,
+      0.814526588845655,
+      0.21861111111111112,
+      0.16990920881971466
+    ]
+  },
+  "GT00384004|12|12|2026-12-13|15:30": {
+    "seriesId": "GT00384004",
+    "titel": "Overgeared",
+    "von": 12,
+    "bis": 12,
+    "datum": "2026-12-13",
+    "zeit": "15:30",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gt00384004/2026-12-13-f12-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
+    "markierung": [
+      0.2675,
+      0.814526588845655,
+      0.21861111111111112,
+      0.16990920881971466
+    ]
+  },
+  "GG5H5XQMD|9|9|2026-12-13|17:00": {
+    "seriesId": "GG5H5XQMD",
+    "titel": "As a Reincarnated Aristocrat Staffel 3",
+    "von": 9,
+    "bis": 9,
+    "datum": "2026-12-13",
+    "zeit": "17:00",
+    "artikel": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/10/5/crunchyroll-wochenprogramm-herbst-2026",
+    "erstmalsAm": "2026-12-08T16:02:59.435Z",
+    "bild": "www.crunchyroll.com/wochenprogramm/gg5h5xqmd/2026-12-13-f9-2026-12-08-16-02.webp",
+    "bildAm": "2026-12-08T16:02:59.435Z",
     "markierung": [
       0.2675,
       0.8710550045085663,

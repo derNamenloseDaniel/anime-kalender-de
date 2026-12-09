@@ -116,7 +116,7 @@ Disney+-Katalogaufnahmen als „Premiere" (DD-11); (5) acht News-Meldungen ohne 
 
 **Ursache der größten Klasse:** Der Bau setzt für jede Disc ohne `buyUrl` die Amazon-Suche ein (`05-releases.ts`); Anime2You verlinkt die Produktseiten aber in der Übersichtstabelle der Artikel, und die Handeinträge übernahmen sie nicht. `tools/amazon-tabelle.mjs` liest die Tabelle (Name und Termin müssen übereinstimmen, Sonderausgaben bleiben außen, der Partner-Tag fällt weg); `tools/amazon-tabelle.test.mjs` prüft auch, dass keine `buyUrl` der Handdateien eine Abfrage trägt.
 
-**DD-16 am 01.11.2026:** 194 Discs: 113 EAN-Suche, 35 Namenssuche, 25 Produktseite, 3 anderer Shop, 18 ohne Link. Ursache der 18: Disc-Termine aus den News (`automatisch`) liefen nicht durch `discKaufUrl`; `kaufwegFuerDiscs` (Schritt 11-1, #2627) gibt ihnen EAN- oder Namenssuche (13 davon hätten eine eindeutige EAN). Rest mit Grund je Disc: `daniel-zum-abarbeiten/listen/disc-kaufwege-ohne-beleg.md`.
+**DD-16 am 01.11.2026:** 194 Discs: 113 EAN-Suche, 35 Namenssuche, 25 Produktseite, 3 anderer Shop, 18 ohne Link. Ursache der 18: Disc-Termine aus den News (`automatisch`) liefen nicht durch `discKaufUrl`; `kaufwegFuerDiscs` (Schritt 11-1, #2627) gibt ihnen EAN- oder Namenssuche (13 davon hätten eine eindeutige EAN). Rest mit Grund je Disc: `daniel-zum-abarbeiten/archiv/listen/2026-11/disc-kaufwege-ohne-beleg.md`.
 
 ## Grenzen
 
@@ -153,3 +153,9 @@ Treffern je Regel und sind beim nächsten Lauf mit Daniels Urteil nachzuführen 
 
 Der Bestandslauf der Invarianten (`node pipeline/check-invarianten.ts --bestand`, Zweig `if (process.argv.includes('--bestand'))` in `pipeline/check-invarianten.ts`) ist in keinem Workflow und in keinem npm-Skript verdrahtet. Beleg an `zug` (05.12.2026): `grep -rn "--bestand" .github package.json tools/*.mjs tools/*.sh tools/*.txt` mit Filter auf „invar“ ohne Treffer; `tools/check-logic-liste.txt` führt `pipeline/check-invarianten.ts` nur ohne Schalter (die Gegenproben mit Fixtures). Die Regeln über `public/data` (auch die Kanal-Fehler D-25 bis D-27) laufen daher nur, wenn jemand sie von Hand startet; ein Fehler im ausgelieferten Bestand blieb dadurch unbemerkt. Laut Messung Bauer Q9x blieben so Kanal-Fehler stehen (der einzelne Fall wurde hier nicht nachgestellt).
 - **Folge:** „Invarianten sind geprüft“ gilt nur für die Gegenproben, nicht für den Bestand. Ein Aufruf mit `--bestand` gehört in die Bestandsprüfungen (`check-bestand-liste.txt`) und braucht eine Ausgabe-Zeile je Regel; nicht umgesetzt (eigener Auftrag).
+
+### Nachtrag 09.12.2026 (Bauer N-AI): Bestandslauf der Invarianten ist umgesetzt
+
+Der Punkt „nicht umgesetzt (eigener Auftrag)“ oben ist erledigt: `tools/check-bestand-liste.txt:67` führt `pipeline/check-invarianten-bestand.ts`, das `pipeline/check-invarianten.ts --bestand` als Kind fährt, die Ausgabe durchreicht, die Schlusszeile `VERSTÖSSE: <n>` schreibt und je genanntem Titel eine Marke setzt (Exit 1 bei Verstoß, Absturz, Zeitüberschreitung). Der Prozess-Test `pipeline/check-invarianten-bestand-lauf.ts` steht in `tools/check-logic-liste.txt:422`. Eingeführt mit #6094 (Commit 0f092e4990, Q9aa; Beleg `git log origin/zug -S"check-invarianten-bestand" -- tools/check-bestand-liste.txt`). Der Absatz oben bleibt als Stand vom 05.12.2026 stehen.
+
+Übrige „offen“-Stellen des Dokuments (Stand origin/zug 09.12.2026): Stitch 8964 (Beleg für Folge 1–26, Entscheidung Daniel) ist ein Datenbeleg-Fall, kein Prüfungsfall und hier nicht nachgeprüft (kein Bau, kein Netz); `Grenzen` (Sicherheitswerte nachführen) ist eine Dauerbemerkung. Eine offene, automatisch prüfbare Fehlerart fand der Abgleich nicht.

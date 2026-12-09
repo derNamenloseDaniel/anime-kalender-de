@@ -37,14 +37,17 @@
    * Fortschritt und Sendezustand einer Zeile. Lokal abgehakt, beim Worker nichts, muss dastehen („nur auf diesem
    * Rechner", 30.08.2026): die Marke zeigt den lokal gemerkten Befund, die Zeile bleibt, weil keine Meldung liegt.
    */
-  function fortschrittMarken(welt, asinEintrag, stand, zeile) {
+  function fortschrittMarken(welt, asinEintrag, stand, zeile, grundZeile = false) {
     const { fertig, nichtAngekommen, staffelUebersicht } = welt
     const marke = document.createElement('span')
     const verloren = nichtAngekommen(asinEintrag)
     marke.className = fertig(asinEintrag) ? 'ak-folge ak-fertig' : 'ak-folge ak-angefasst'
-    /* Steht der Titel als Wiedervorlage offen, nennt die Pille den Grund; „gemeldet“ wäre die Aussage von vorher (04.12.2026). */
+    /*
+      Steht der Titel als Wiedervorlage offen, nennt die Pille den Grund; „gemeldet“ wäre die Aussage von vorher (04.12.2026).
+      Im Bereich „Erneut melden“ steht der Grund in einer eigenen Zeile, die Pille sagt nur „offen“ (07.12.2026).
+    */
     const grund = welt.wiedervorlage?.(asinEintrag)
-    marke.textContent = grund ? `offen: ${grund.replace(/^Wiedervorlage: /, '')}` : fortschrittText(welt, asinEintrag, stand)
+    marke.textContent = grund ? (grundZeile ? 'offen' : `offen: ${grund.replace(/^Wiedervorlage: /, '')}`) : fortschrittText(welt, asinEintrag, stand)
     // Beim Überfahren steht da, welche Staffeln durch sind.
     marke.title = staffelUebersicht(asinEintrag)
     zeile.appendChild(marke)
@@ -69,8 +72,8 @@
     kasten.appendChild(zeile)
   }
 
-  /** Eine Titelzeile der Liste: Verweis, „nicht da", Zahl der Einträge, Fortschritt. */
-  function listenZeileBauen(welt, asinEintrag, e, listenIdJetzt) {
+  /** Eine Titelzeile der Liste: Verweis, „nicht da", Zahl der Einträge, Fortschritt; `grundZeile`: Pille nur „offen“ (Bereich „Erneut melden“). */
+  function listenZeileBauen(welt, asinEintrag, e, listenIdJetzt, grundZeile = false) {
     const { fertig, fortschritt, gtiSprungMerken } = welt
     const zeile = document.createElement('div')
     zeile.className = 'ak-zeile'
@@ -106,7 +109,7 @@
 
     // Der Fortschritt gehört sichtbar in die Zeile: „1/5" sagt, dass hier noch vier Staffeln warten.
     const stand = fortschritt(asinEintrag)
-    if (stand) fortschrittMarken(welt, asinEintrag, stand, zeile)
+    if (stand) fortschrittMarken(welt, asinEintrag, stand, zeile, grundZeile)
     return zeile
   }
 
@@ -178,9 +181,96 @@
     }
   }
 
+  /*
+    **Bereich „Erneut melden“** (Daniel, 07.12.2026: „wenn die erneut gemeldet werden sollen, dann soll das sichtbar sein in der liste,
+    auch der grund muss da stehen, also bereich erneute meldung, kategorisiert nach grund der wiedermeldung“). Einträge mit `erneut`
+    stehen getrennt von neuen Aufträgen, je Grundart gruppiert, der Grund ganz in einer eigenen Zeile. Die Muster folgen den Sätzen von
+    `verdachtHinweis()` (`tools/verdacht.mjs`); `tools/prime-erneut-bereich.test.mjs` legt jede Satzart hindurch.
+  */
+  const ARTEN = [
+    { art: 'quelle', titel: 'Zweite Quelle schweigt', muster: /zweite Quelle nannte/ },
+    { art: 'kanal', titel: 'Kanal-Nachmessung', muster: /Kanal-Nachmessung/ },
+    { art: 'nein', titel: 'Altes Nein', muster: /„nein“/ },
+    { art: 'laufend', titel: 'Synchro läuft noch', muster: /^Synchro läuft noch/ },
+    { art: 'folgen', titel: 'Folgenzahl fehlt', muster: /^Folgenzahl fehlt/ },
+    { art: 'zuordnung', titel: 'Zuordnung', muster: /^Zuordnung/ },
+    { art: 'justwatch', titel: 'JustWatch widerspricht', muster: /nennt hier seit|findet deutschen Ton/ },
+    { art: 'sonst', titel: 'Sonstiger Grund', muster: /(?:)/ },
+  ]
+
+  /** Die Grundart eines `erneut`-Satzes: `{ art, titel }`. */
+  globalThis.akPrimeErneutArt = (grund) => {
+    const { art, titel } = ARTEN.find((a) => a.muster.test(String(grund ?? ''))) ?? ARTEN[ARTEN.length - 1]
+    return { art, titel }
+  }
+
+  /** Der Grund ohne die Wörter, die Überschrift und Bereich schon sagen. */
+  globalThis.akPrimeErneutText = (grund) => String(grund ?? '').replace(/^Wiedervorlage: /, '').replace(/ — bitte erneut melden$/, '')
+
+  /*
+    **Dieselbe Seite unter zwei Adressen ist ein Auftrag** (Call of the Night: `B0B6FVJXST` und `0HGZCX1WR9YH6FJX0HXEO8182Y`, dieselbe gti).
+    Zwillinge: gleicher Grund, gleicher Titel (ohne den Adress-Zusatz „ · …XXXXXX“, den der Prüfstand gleichnamigen Zielen anhängt) und, wo
+    beide Einträge Kennungen tragen, dieselben. Nur Wiedervorlagen: ihr Grund gilt dem Titel, nicht der Adresse.
+  */
+  const titelKern = (e) => String(e?.titel ?? '').replace(/ · …[A-Za-z0-9]{6}$/, '')
+  const kennungen = (e) => (e?.eintraege ?? []).map((x) => x?.id).filter((id) => id != null).sort().join()
+  const zwillinge = (a, b) =>
+    Boolean(a?.erneut) && a.erneut === b?.erneut && titelKern(a) === titelKern(b) && (!kennungen(a) || !kennungen(b) || kennungen(a) === kennungen(b))
+
+  /** Die anderen Schlüssel der Liste, die dieselbe Seite meinen wie `k`. */
+  globalThis.akPrimeZwillinge = (liste, k) => Object.keys(liste).filter((j) => j !== k && zwillinge(liste[k], liste[j]))
+
+  /** Schlüssel ohne Zwillinge: je Seite der erste. */
+  globalThis.akPrimeOhneZwillinge = (liste, schluessel) => schluessel.filter((k, i) => !schluessel.slice(0, i).some((j) => zwillinge(liste[k], liste[j])))
+
+  function erneutUeberschrift(text, offen, klasse) {
+    const kopf = document.createElement('div')
+    kopf.className = `ak-abschnitt ${klasse}${offen ? '' : ' ak-leer'}`
+    kopf.textContent = `${text} · ${offen}`
+    return kopf
+  }
+
+  /** Neue Aufträge wie bisher, darunter der Bereich „Erneut melden“ je Grundart. `eintraege`: `[schlüssel, eintrag]`, schon sortiert. */
+  function listenAbschnitte(welt, inhalt, eintraege, listenIdJetzt) {
+    const liste = Object.fromEntries(eintraege)
+    for (const [k, e] of eintraege) if (!e.erneut) inhalt.appendChild(listenZeileBauen(welt, k, e, listenIdJetzt))
+    const erneut = globalThis.akPrimeOhneZwillinge(liste, eintraege.filter(([, e]) => e.erneut).map(([k]) => k))
+    if (!erneut.length) return
+    const offen = (ks) => ks.filter((k) => !welt.fertig(k)).length
+    const kopf = erneutUeberschrift('Erneut melden', offen(erneut), 'ak-erneut-kopf')
+    kopf.title = 'Schon einmal gemeldet; ein neuer Grund verlangt eine neue Meldung.'
+    inhalt.appendChild(kopf)
+    for (const { art, titel } of ARTEN) {
+      const gruppe = erneut.filter((k) => globalThis.akPrimeErneutArt(liste[k].erneut).art === art)
+      if (!gruppe.length) continue
+      inhalt.appendChild(erneutUeberschrift(titel, offen(gruppe), 'ak-erneut-art'))
+      for (const k of gruppe) inhalt.appendChild(erneutZeile(welt, liste, k, listenIdJetzt))
+    }
+  }
+
+  /** Eine Zeile im Bereich „Erneut melden“: die gewohnte Titelzeile, der ganze Grund darunter, Zwillinge als „2 Adressen“. */
+  function erneutZeile(welt, liste, k, listenIdJetzt) {
+    const e = liste[k]
+    const zeile = listenZeileBauen(welt, k, e, listenIdJetzt, true)
+    const auch = globalThis.akPrimeZwillinge(liste, k).map((j) => liste[j].url)
+    if (auch.length) {
+      const marke = document.createElement('span')
+      marke.className = 'ak-folge'
+      marke.textContent = `${auch.length + 1} Adressen`
+      marke.title = `Dieselbe Seite: ${[e.url, ...auch].join(' · ')}`
+      zeile.appendChild(marke)
+    }
+    const grund = document.createElement('div')
+    grund.className = 'ak-grund'
+    grund.textContent = globalThis.akPrimeErneutText(e.erneut)
+    zeile.appendChild(grund)
+    return zeile
+  }
+
   globalThis.akPrimeListenZeilen = (welt) => ({
     durchgangEndeZeile: (kasten) => durchgangEndeZeile(welt, kasten),
     listenZeileBauen: (asinEintrag, e, listenIdJetzt) => listenZeileBauen(welt, asinEintrag, e, listenIdJetzt),
+    listenAbschnitte: (inhalt, eintraege, listenIdJetzt) => listenAbschnitte(welt, inhalt, eintraege, listenIdJetzt),
     suchZeilenSortiert: (suchZeilen) => suchZeilenSortiert(welt, suchZeilen),
     suchZeileBauen: (url, e) => suchZeileBauen(welt, url, e),
     listenFilter,

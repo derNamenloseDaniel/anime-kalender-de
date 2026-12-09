@@ -1,5 +1,5 @@
 import { type KatalogEintrag, type AniListMedia } from '../lib/anilist.ts'
-import { type Fsk, type Title, type StreamLink, type DubConfidence, type PlatformId } from '../../shared/types.ts'
+import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../../shared/types.ts'
 import { type AdnBlock } from '../lib/adn.ts'
 import {
   TAG_AS_GENRE_MIN_RANK,
@@ -468,23 +468,10 @@ export function titleFromMedia(media: AniListMedia, confidence: DubConfidence): 
 }
 
 /**
- * TMDB-Anbietername → unsere Plattform. Dieselbe Zuordnung wie im Abrufskript,
- * hier noch einmal gebraucht, weil der Build entscheidet, was als Plattform
- * und was als schlichter Verweis erscheint.
+ * TMDB-Anbietername → unsere Plattform. Die Zuordnung steht an einer Stelle (`lib/tmdb.ts`) und wird hier
+ * unter dem alten Namen durchgereicht, weil der Build entscheidet, was als Plattform und was als schlichter Verweis erscheint.
  */
-export function providerToPlatform(name: string): PlatformId | undefined {
-  const n = name.toLowerCase()
-  if (n.includes('crunchyroll')) return 'crunchyroll'
-  if (n.includes('netflix')) return 'netflix'
-  if (n.includes('disney')) return 'disneyplus'
-  if (n.includes('amazon') || n.includes('prime video')) return 'primevideo'
-  if (n.includes('animation digital network') || n === 'adn') return 'adn'
-  if (n.includes('wow')) return 'wow'
-  if (n.includes('joyn')) return 'joyn'
-  if (n.includes('rtl')) return 'rtlplus'
-  if (n.includes('aniverse')) return 'aniverse'
-  return undefined
-}
+export { providerToPlatform } from '../lib/tmdb.ts'
 
 /**
  * Müsste diese Serie im abgesuchten Crunchyroll-Zeitraum laufen?

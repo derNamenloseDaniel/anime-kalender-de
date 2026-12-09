@@ -3,7 +3,7 @@ import { readJson } from './util.ts'
 
 /**
  * Die Stammdaten der Katalog-Titel, die nur AniList kennt (11.10.2026, Daniel: nicht streichen, selbst pflegen).
- * Eingefroren, damit der Bau nicht mehr vom AniList-Abruf abhängt; Plan: daniel-zum-abarbeiten/berichte/eigene-stammdaten-plan-2026-10-11.md.
+ * Eingefroren, damit der Bau nicht mehr vom AniList-Abruf abhängt; Plan: daniel-zum-abarbeiten/berichte/2026-10/eigene-stammdaten-plan-2026-10-11.md.
  */
 export const EINGEFROREN_DATEI = 'data/stammdaten/anilist-eingefroren.json'
 

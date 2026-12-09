@@ -1,0 +1,146 @@
+import { berlinToUtc } from '@shared/time.ts'
+import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
+import { gezaehlteFolgen, istErschienen } from './gesehen.ts'
+
+/**
+ * **Einordnung des Reiters „Verpasst?“** (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist.
+ *
+ * - Gezählt wird wie bei „gesehen bis“ (`gezaehlteFolgen`, `istErschienen`): Stream-Folgen ab ihrem Termin in Berlin.
+ *   Ein leeres „gesehen bis“ heißt hier 0 gesehen; vor Folge 1 lässt sich nichts eintragen.
+ * - `einmal`: alle ungesehenen Folgen kamen an einem Tag (eine Folge, eine Doppelfolge, ein Katalog-Release);
+ *   `mehrmals`: an mehreren Tagen. Je Folge zählt ihr erster Tag, ein zweiter Anbieter macht keinen zweiten Termin.
+ * - Hat ein Titel Ungesehenes im Stream, steht er dort, auch wenn er zugleich im Fernsehen läuft: Nur der Stream hat
+ *   die Folgennummern von „gesehen bis“. Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel`
+ *   (Fernsehen oder Disc, nur für Titel ohne Stream-Folge; deren Nummer ist dann die Folge im Fernsehen, ohne Nummer 1).
+ */
+export type VerpasstBereich = 'einmal' | 'mehrmals' | 'kino' | 'tvHandel'
+
+export const VERPASST_BEREICHE: readonly VerpasstBereich[] = ['einmal', 'mehrmals', 'kino', 'tvHandel']
+
+export interface VerpasstEintrag {
+  titelId: number
+  bereich: VerpasstBereich
+  /** Ungesehene Stream-Folgen von–bis; fehlt bei Kino, Fernsehen und Handel. */
+  folgen?: [von: number, bis: number]
+  /** Je Erscheinungstag ein Termin, ältester zuerst. */
+  tage: ReleaseEvent[]
+  /** Wo das Ungesehene erschien (Anbieter, Sender, „DVD / Blu-ray“). */
+  wo: string[]
+  /** Dieser Stand von „gesehen bis“ heißt: alles gesehen. */
+  allesGesehen: number
+}
+
+interface Sammlung {
+  /** Folge → erster Termin, an dem sie im Stream erschien. */
+  ersterTermin: Map<number, ReleaseEvent>
+  stream: ReleaseEvent[]
+  kino: ReleaseEvent[]
+  tvHandel: ReleaseEvent[]
+}
+
+const zeitpunkt = (e: ReleaseEvent): string => `${e.date} ${e.time ?? ''}`
+const tvHandelNummer = (e: ReleaseEvent): number => e.episode ?? 1
+
+/** Alle Favoriten mit erschienenem, ungesehenem Inhalt, je Bereich, neuester Erscheinungstag zuerst. */
+export function ordneVerpasst(
+  termine: readonly ReleaseEvent[],
+  favoriten: ReadonlySet<number>,
+  gesehenBis: Readonly<Record<string, number>>,
+  heute: string,
+  jetzt: string,
+): VerpasstEintrag[] {
+  const je = new Map<number, Sammlung>()
+  for (const e of termine) {
+    if (!favoriten.has(e.titleId) || !istErschienen(e, heute, jetzt)) continue
+    let s = je.get(e.titleId)
+    if (!s) je.set(e.titleId, (s = { ersterTermin: new Map(), stream: [], kino: [], tvHandel: [] }))
+    sammle(s, e)
+  }
+  const liste: VerpasstEintrag[] = []
+  for (const [titelId, s] of je) {
+    const eintrag = einordnen(titelId, s, gesehenBis[titelId] ?? 0)
+    if (eintrag) liste.push(eintrag)
+  }
+  return liste.sort((a, b) => zeitpunkt(b.tage.at(-1)!).localeCompare(zeitpunkt(a.tage.at(-1)!)))
+}
+
+function sammle(s: Sammlung, e: ReleaseEvent): void {
+  const folgen = gezaehlteFolgen(e)
+  if (folgen) {
+    s.stream.push(e)
+    for (let n = folgen[0]; n <= folgen[1]; n++) {
+      const alt = s.ersterTermin.get(n)
+      if (!alt || zeitpunkt(e) < zeitpunkt(alt)) s.ersterTermin.set(n, e)
+    }
+  } else if (e.platform === 'kino') s.kino.push(e)
+  else if (e.platform === 'tv' || e.platform === 'disc' || e.releaseType === 'disc') s.tvHandel.push(e)
+}
+
+function einordnen(titelId: number, s: Sammlung, bis: number): VerpasstEintrag | undefined {
+  let neueste = 0
+  const offen: number[] = []
+  for (const n of s.ersterTermin.keys()) {
+    neueste = Math.max(neueste, n)
+    if (n > bis) offen.push(n)
+  }
+  if (offen.length) {
+    offen.sort((a, b) => a - b)
+    const tage = jeTag(offen.map((n) => s.ersterTermin.get(n)!))
+    const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
+    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], tage, wo, allesGesehen: neueste }
+  }
+  if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1 }
+  const tvHandel = s.tvHandel.filter((e) => tvHandelNummer(e) > bis)
+  if (neueste > 0 || !tvHandel.length) return undefined
+  const allesGesehen = Math.max(...tvHandel.map(tvHandelNummer))
+  return { titelId, bereich: 'tvHandel', tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen }
+}
+
+/** Je Tag der späteste Termin, ältester Tag zuerst. */
+function jeTag(termine: ReleaseEvent[]): ReleaseEvent[] {
+  const tage = new Map<string, ReleaseEvent>()
+  for (const e of termine) {
+    const alt = tage.get(e.date)
+    if (!alt || zeitpunkt(e) > zeitpunkt(alt)) tage.set(e.date, e)
+  }
+  return [...tage.values()].sort((a, b) => zeitpunkt(a).localeCompare(zeitpunkt(b)))
+}
+
+function anbieterVon(termine: ReleaseEvent[]): string[] {
+  return [...new Set(termine.map((e) => anbieterName(e.releaseType === 'disc' ? 'disc' : e.platform, e.sender)))]
+}
+
+/** Wie lange eine Karte als frisch verpasst gilt (goldener Rand, Daniel 07.12.2026): höchstens 24 Stunden. */
+export const FRISCH_MS = 24 * 60 * 60 * 1000
+
+/** Ab wann ein Termin als erschienen gilt, in ms: mit Uhrzeit diese, ohne den Tagesbeginn in Berlin (wie `istErschienen`). */
+const erscheintMs = (e: Pick<ReleaseEvent, 'date' | 'time'>): number => berlinToUtc(e.date, e.time ?? '00:00').getTime()
+
+/** Frisch verpasst: der neueste verpasste Termin erschien höchstens `FRISCH_MS` vor `jetztMs`. */
+export function frischVerpasst(e: VerpasstEintrag, jetztMs: number): boolean {
+  return jetztMs - erscheintMs(e.tage.at(-1)!) <= FRISCH_MS
+}
+
+/**
+ * Nächster Zeitpunkt in ms, an dem sich „Verpasst?“ ändert: ein Termin eines Favoriten erscheint, oder eine Karte ist nicht mehr
+ * frisch. `undefined`, wenn nichts mehr ansteht. Der Reiter plant genau darauf einen Timer statt eines Dauertakts (Mobile Performance).
+ */
+export function naechsterWechsel(
+  termine: readonly ReleaseEvent[],
+  favoriten: ReadonlySet<number>,
+  eintraege: readonly VerpasstEintrag[],
+  heute: string,
+  jetzt: string,
+  jetztMs: number,
+): number | undefined {
+  /* Erst den frühesten per Zeichenkette suchen, nur ihn in ms umrechnen („datum “ ohne Uhrzeit ordnet vor „datum 00:00“, beides Tagesbeginn). */
+  let erster: ReleaseEvent | undefined
+  for (const e of termine) {
+    if (favoriten.has(e.titleId) && !istErschienen(e, heute, jetzt) && (!erster || zeitpunkt(e) < zeitpunkt(erster))) erster = e
+  }
+  let naechster = erster ? erscheintMs(erster) : Infinity
+  for (const e of eintraege) {
+    if (frischVerpasst(e, jetztMs)) naechster = Math.min(naechster, erscheintMs(e.tage.at(-1)!) + FRISCH_MS + 1)
+  }
+  return naechster === Infinity ? undefined : naechster
+}

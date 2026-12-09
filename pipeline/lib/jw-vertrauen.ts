@@ -1,7 +1,7 @@
 /**
  * **Der JustWatch-Befund je Titel** (`data/justwatch-audio.json`) und seine Frist. Die Regel „Deutsch laut JustWatch“ steht seit
  * 16.10.2026 in `jw-seite.ts` (je Seite, alle Anbieter); bis dahin galt hier eine Prime-Regel (Bericht
- * `daniel-zum-abarbeiten/berichte/justwatch-vertrauen-2026-10-11.md`: 465 von 468 richtig bei einzeln geführten Serien und Filmen,
+ * `daniel-zum-abarbeiten/berichte/2026-10/justwatch-vertrauen-2026-10-11.md`: 465 von 468 richtig bei einzeln geführten Serien und Filmen,
  * Mehrteiler nur 95,5 %, weil der Ton am Serien-Angebot alle Staffeln zusammenfasst).
  */
 import type { JwAngebot } from './amazon-gti.ts'

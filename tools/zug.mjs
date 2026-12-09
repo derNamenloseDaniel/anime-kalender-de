@@ -5,9 +5,10 @@
  *   schuldsuche      rote Fahrt: main allein rot? Ratsche? sonst Job + Dateien, sonst Halbierung
  *   revertPlan       Befehle, um Unter-PRs aus dem Zug zu nehmen (neuester zuerst)
  * Trockenlauf gegen echte Daten: node tools/zug-trocken.mjs trocken [--basis main|zug] [--max N]  (liest gh/git, schreibt nichts)
- * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
+ * Anlass der Ratschen-Regel: daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md (7 von 249 Köpfen erst grün, dann rot, 4 davon Ratschen).
  */
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
+import { NEU_ZEILE } from './ratsche-main.mjs'
 
 export const MAX_ZUG = 16 // Messung 06.11.2026: Kette Median 10 min, Maximum 16 min; 16 PRs je Fahrt ≈ 96 je Stunde bei zwei Läufen im Takt.
 
@@ -93,15 +94,35 @@ const RATSCHEN = [
   { name: 'umfang', suche: /([\w/.-]+): Überlänge der (funktionen|dateien) (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[3]), grenze: (m) => Number(m[4]), schluessel: (m) => `umfang:${m[1]}:${m[2]}` },
   { name: 'umfang', suche: /([\w/.-]+): Ketten \([^)]*\) (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[2]), grenze: (m) => Number(m[3]), schluessel: (m) => `umfang:${m[1]}:ketten` },
   { name: 'start-budget', suche: /start-budget: ([\d.]+) KB[^\n]*?über der Grenze von ([\d.]+) KB/, wert: (m) => Number(m[1]), grenze: (m) => Number(m[2]) },
+  // tools/shared-ungetestet.mjs (08.12.2026, Fahrt 6293): „pipeline/lib/: Zähler „libGesamt“ steht bei 140 statt höchstens 139“. Die Module der
+  // neuen Einträge stehen als NEU_ZEILE im selben Log (meldeNeueGegenMain) und ordnen die Meldung einem Zug-PR zu (`ratschenPr`).
+  { name: 'shared-ungetestet', suche: /Zähler „(\w+)“ steht bei (\d+) statt höchstens (\d+)/, wert: (m) => Number(m[2]), grenze: (m) => Number(m[3]), schluessel: (m) => `shared-ungetestet:${m[1]}`, module: (text) => neueUngetestetModule(text) },
 ]
 
-/** Erste Ratschen-Meldung im Text oder null: { name, wert, grenze } (Umfang zusätzlich `schluessel`). */
+/** Module aus den NEU_ZEILE-Zeilen eines Logs (eindeutig, in Reihenfolge); Präfixe wie Zeitstempel vor der Zeile stören nicht. */
+export function neueUngetestetModule(text) {
+  const module = []
+  for (const zeile of text.split('\n')) {
+    const i = zeile.indexOf(NEU_ZEILE)
+    const modul = i < 0 ? null : zeile.slice(i + NEU_ZEILE.length).trim().split(/\s+/)[0]
+    if (modul && /\.(?:ts|mts|mjs|tsx)$/.test(modul) && !module.includes(modul)) module.push(modul)
+  }
+  return module
+}
+
+/** Erste Ratschen-Meldung im Text oder null: { name, wert, grenze } (Umfang, Cover und shared-ungetestet zusätzlich `schluessel`, shared-ungetestet `module`). */
 export function ratschenMeldung(text) {
   for (const r of RATSCHEN) {
     const m = r.suche.exec(text)
-    if (m) return { name: r.name, wert: r.wert(m), grenze: r.grenze(m), ...(r.schluessel ? { schluessel: r.schluessel(m) } : {}) }
+    if (m) return { name: r.name, wert: r.wert(m), grenze: r.grenze(m), ...(r.schluessel ? { schluessel: r.schluessel(m) } : {}), ...(r.module ? { module: r.module(text) } : {}) }
   }
   return null
+}
+
+/** Zug-PRs, die eines der Module der Meldung ändern (Nummern); ohne Module leer. Genau einer ist der Schuldige, mehrere oder keiner: keine Zuordnung. */
+export function ratschenPr(prs, module = []) {
+  if (!module.length) return []
+  return prs.filter((p) => p.dateien.some((d) => module.includes(d))).map((p) => p.nr)
 }
 
 /**
@@ -124,6 +145,8 @@ export function basisGrenzen(lies) {
   for (const [bereich, werte] of Object.entries(umfang ? JSON.parse(umfang).ueberlaenge ?? {} : {})) {
     for (const [art, wert] of Object.entries(werte)) grenzen[`umfang:${bereich}:${art}`] = wert
   }
+  const ungetestet = lies('tools/shared-ungetestet-grenzen.json')
+  for (const [art, wert] of Object.entries(ungetestet ? JSON.parse(ungetestet) : {})) if (typeof wert === 'number') grenzen[`shared-ungetestet:${art}`] = wert
   return grenzen
 }
 
@@ -156,20 +179,25 @@ export function verdaechtige(zugPrs, jobs) {
 /**
  * Schuldsuche für eine rote Fahrt, in dieser Reihenfolge:
  *  1. main allein (Zug ohne Unter-PRs) rot → { art: 'main' }, nichts zurücknehmen
- *  2. eine Ratsche gerissen und nicht vom Zug selbst → { art: 'ratsche', ... }, nichts zurücknehmen
+ *  2a. eine Ratsche nennt ihre neuen Module (shared-ungetestet) und genau ein Zug-PR ändert sie → { art: 'pr', nr, wie: 'ratsche-liste' }
+ *  2b. eine Ratsche gerissen und nicht vom Zug selbst → { art: 'ratsche', ... }, nichts zurücknehmen
  *  3. Job + Dateien nennen genau einen Unter-PR → { art: 'pr', nr } (die nächste Fahrt bestätigt; bleibt sie rot, kommt er in `ausgeschlossen`)
  *  4. sonst Halbierung über die Verdächtigen (`halbierungStart`)
  * `fehlschlag.jobs`: [{ name, meldung }]; `grenzeBasis`: je Ratschen-Name die Grenze des Basisstands; `ausgeschlossen`: schon vergeblich zurückgenommen.
  */
 export function schuldsuche({ zugPrs, fehlschlag, mainAllein, grenzeBasis = {}, ausgeschlossen = [] }) {
   if (mainAllein === 'rot') return { art: 'main' }
+  const offen = zugPrs.filter((p) => !ausgeschlossen.includes(p.nr))
   for (const job of fehlschlag.jobs) {
     const r = ratschenMeldung(job.meldung ?? '')
     if (!r) continue
+    // Nennt die Meldung die neuen Einträge (shared-ungetestet), zählt die Zuordnung Modul → Zug-PR vor dem Basisvergleich: eine Senkung auf main
+    // macht den Zug-PR nicht unschuldig, er brachte den Export ohne Test (6283). Genau ein PR → Revert-Weg; sonst wie bisher.
+    const taeter = ratschenPr(offen, r.module)
+    if (r.wert > r.grenze && taeter.length === 1) return { art: 'pr', nr: taeter[0], wie: 'ratsche-liste', ratsche: r.name, job: job.name }
     const fall = ratschenFall(r, grenzeBasis[r.schluessel] ?? grenzeBasis[r.name])
     if (fall !== 'zug' && fall !== 'ok') return { art: 'ratsche', ratsche: r.name, fall, job: job.name }
   }
-  const offen = zugPrs.filter((p) => !ausgeschlossen.includes(p.nr))
   const gefiltert = ausgeschlossen.length === 0 ? verdaechtige(offen, fehlschlag.jobs) : []
   const eng = gefiltert.length > 0 ? gefiltert : offen.map((p) => p.nr) // nichts passt zum Job: Eingrenzung war falsch, also alle
   if (eng.length === 1) return { art: 'pr', nr: eng[0], wie: 'job+dateien' }
@@ -258,6 +286,83 @@ export function fahrtLog({ kopf, kette, schritt, ratschen = [], grenzeBasis = {}
   if (ratschen.length === 0) zeilen.push('Ratschen im Fehlschlag: keine gemeldet')
   for (const r of ratschen) zeilen.push(`Ratsche ${r.name} (${r.job}): Wert ${r.wert}, Grenze main ${r.grenze}, Basis ${r.basis ?? '?'} → ${FALL_TEXT[r.fall] ?? r.fall}`)
   return zeilen
+}
+
+// ── Schneller Weg ohne Kette (Daniel 07.12.2026: „der zug selbst soll nicht unnötig jedes mal die checks ausführen“). Die I/O liegt in tools/zug-fahrt.mjs. ──
+
+export const KETTE_NAME = 'PR-Prüfkette'
+
+/**
+ * Pfade, die die Datenläufe auf main schreiben, gemessen 25.11.–07.12.2026 (git log origin/main, Konten anime-kalender-daten[bot], github-actions[bot],
+ * anime-kalender-bot, Betreff chore(data|extension|wache): 114 Dateien direkt unter data/, davon 108 hier, dazu Rohordner, public/, Arbeitslisten). Bewusst nicht dabei, obwohl
+ * Bots sie schreiben: tools/*-grenzen.json (Ratschen, die Kette liest sie), extension/manifest.json und extension/offene-*.js (Erweiterungstests lesen sie),
+ * YAML und Markdown unter data/ (Belege, Handpflege) und die Handlisten data/kanal-seiten.json, data/curated-ids.json, data/justwatch-handpruefung.json.
+ * Nie Code. Eine neue Sammlerdatei fehlt hier und führt auf den Kettenweg (fail closed), bis sie nachgetragen ist.
+ */
+export const DATEN_APP_ORDNER = ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'data/proposals/']
+const ROH_ORDNER = /^data\/[a-z0-9-]+-raw\//
+export const DATEN_APP_DATEIEN = new Set([
+  'daniel-zum-abarbeiten/00-START-HIER.md', 'daniel-zum-abarbeiten/00-wache-auswertung.md', 'daniel-zum-abarbeiten/00-wache.md',
+  ...[
+    'abruf-stempel.json', 'adn-anisearch-offen.json', 'adn-catalog.json', 'adn-katalog-stand.json', 'adn-leer-folge.json', 'adn-news.json', 'adn-offen-seit.json',
+    'adn-vde-historie.json', 'adn.json', 'akibapass-sprache.json', 'amazon-gti-belegt.json', 'anbieter-staffeln.json', 'anbieter-vorschlaege.json',
+    'anilist-cover-masse.json', 'anime-ids.json', 'anisearch-abweichungen.json', 'anisearch-artikel.json', 'anisearch-cover.json', 'anisearch-dub-ids.json',
+    'anisearch-dubs.json', 'anisearch-eintraege.json', 'anisearch-folgen.json', 'anisearch-mal.json', 'anisearch-offen.json', 'anisearch-reihen-abweichungen.json',
+    'anisearch-reihen-rein-pruefliste.json', 'anisearch-slugs.json', 'anisearch-sprecher.json', 'anisearch-titel.json', 'anisearch.json', 'ann-holstand.json',
+    'ann-ids.json', 'beleg-fehlschlaege.json', 'beleg-lesungen.json', 'bestand-historie.jsonl', 'cartoon-cover-masse.json', 'cartoon-folgen.json',
+    'cartoon-reihen.json', 'cartoon-staffeln-pruefliste.json', 'cartoon-umzug.json', 'cartoons.json', 'cinestar.json', 'cover-eigen-masse.json', 'cover-klein.json',
+    'cover-luecken.json', 'cr-teilseiten-pruefliste.json', 'crunchyroll-dub.json', 'crunchyroll-neu.json', 'crunchyroll-offene.json', 'crunchyroll-series-ids.json',
+    'crunchyroll-woche-belege.json', 'crunchyroll-woche.json', 'disc-ausgaben.json', 'folgen-zuordnung.json', 'freenet-sprache.json', 'imdb-ids.json',
+    'justwatch-audio.json', 'kanal-widerspruch.json', 'kennungen.json', 'kitsu-folgen.json', 'link-check.json', 'luecken-titel.json', 'maengel.json',
+    'meldungen-an-claude.jsonl', 'meldungen-uebernahme.json', 'meldungs-auffaelligkeiten.json', 'motn-changes.json', 'motn-links.json', 'motn-tonspur.json',
+    'motn.json', 'news-historie.json', 'pillen-luecken.json', 'prime-teilseiten-pruefliste.json', 'prime-unzugeordnet.json', 'prime-zugeordnet.json',
+    'qualitaet-verlauf.json', 'quellen-historie.json', 'rtlplus-folgen.json', 'rtlplus-katalog.json', 'sammelartikel-stand.json', 'source-health.json',
+    'sprecher-quellen.json', 'suchadressen-offen.json', 'synchro-historie.json', 'termine-ausgelassen.json', 'termine-verpasst.json', 'tmdb-banner.json',
+    'tmdb-folgen-404.json', 'tmdb-folgen.json', 'tmdb-kino.json', 'tmdb-poster-grund.json', 'tmdb-poster.json', 'tmdb-staffel0.json', 'tmdb-titles.json',
+    'tmdb.json', 'toggo.json', 'trailer-label-kanaele.json', 'trailer-versuche.json', 'trailer.json', 'tv-programm.json', 'urteile.json', 'verweise-entfernt.json',
+    'wiedervorlage.json', 'wikidata-titel.json', 'wikipedia-folgen.json', 'wikipedia-sprecher.json', 'youtube-check.json', 'youtube-kauf.json',
+  ].map((d) => `data/${d}`),
+])
+
+/** Schreibt ein Datenlauf diesen Pfad auf main (DATEN_APP_ORDNER, Rohordner data/<name>-raw/, DATEN_APP_DATEIEN)? */
+export const istDatenAppPfad = (pfad) => DATEN_APP_DATEIEN.has(pfad) || ROH_ORDNER.test(pfad) || DATEN_APP_ORDNER.some((o) => pfad.startsWith(o))
+
+const kurz = (sha) => String(sha).slice(0, 9)
+
+/**
+ * Bedingung (a): Ist der Stand der zug-Spitze selbst geprüft? `pr`: gemergter PR mit Basis zug, dessen Merge-Commit die zug-Spitze ist (null = keiner);
+ * `kopfBaum`: Baum seines Kopfs; `laeufe`: Kettenläufe (pull_request) für diesen Kopf, neueste zuerst. Verlangt gleichen Baum und als jüngsten Lauf der
+ * PR-Prüfkette genau auf dem Kopf conclusion success. Rückgabe { ok, grund, nr?, lauf? }.
+ */
+export function zugStandGeprueft({ zugBaum, pr, kopfBaum, laeufe }) {
+  if (!pr) return { ok: false, grund: 'zug-Spitze ist kein Merge-Commit eines PR mit Basis zug' }
+  const kopf = pr.head?.sha ?? ''
+  if (!kopfBaum || kopfBaum !== zugBaum) return { ok: false, grund: `Baum der zug-Spitze ungleich Kopf ${kurz(kopf)} von #${pr.number} (der PR enthielt die zug-Spitze nicht)` }
+  const lauf = laeufe.find((l) => l.headSha === kopf && l.workflowName === KETTE_NAME)
+  if (!lauf) return { ok: false, grund: `kein Lauf ${KETTE_NAME} auf dem Kopf ${kurz(kopf)} von #${pr.number}` }
+  if (ketteArt(lauf) !== 'gruen') return { ok: false, grund: `jüngster Lauf ${lauf.databaseId} auf dem Kopf ${kurz(kopf)} von #${pr.number}: ${lauf.status}/${lauf.conclusion || '-'}` }
+  return { ok: true, grund: `Baum der zug-Spitze = Kopf ${kurz(kopf)} von #${pr.number}, ${KETTE_NAME} grün (Lauf ${lauf.databaseId})`, nr: pr.number, lauf: lauf.databaseId }
+}
+
+const PFADE_IM_LOG = 20
+
+/**
+ * Welcher Weg? 'schnell' (ohne Kette) nur, wenn (a) `geprueft.ok` und (b) jeder Pfad, den main zusätzlich bringt (`pfade`: git diff zug-Spitze → Schnappschuss),
+ * ein Daten-App-Pfad ist; sonst 'kette'. Rückgabe { art, zeilen } mit Begründung und Pfadliste (höchstens PFADE_IM_LOG Pfade, dazu die Zahl) für das Fahrt-Log.
+ */
+export function fahrtWeg({ geprueft, pfade }) {
+  const fremd = pfade.filter((p) => !istDatenAppPfad(p))
+  const art = geprueft.ok && fremd.length === 0 ? 'schnell' : 'kette'
+  const liste = (l) => `${l.slice(0, PFADE_IM_LOG).join(', ')}${l.length > PFADE_IM_LOG ? ` … und ${l.length - PFADE_IM_LOG} weitere` : ''}`
+  const b = fremd.length > 0 ? `nicht nur Datenläufe, ${fremd.length} andere Pfade: ${liste(fremd)}` : pfade.length === 0 ? 'nichts' : `nur Pfade der Datenläufe: ${liste(pfade)}`
+  return {
+    art,
+    zeilen: [
+      `Weg: ${art === 'schnell' ? 'schnell, ohne Kette (Zug-Stand geprüft, main bringt nur Daten)' : 'Kette (volle PR-Prüfkette auf dem Fahrt-PR)'}`,
+      `(a) Zug-Stand ${geprueft.ok ? 'geprüft' : 'nicht belegt'}: ${geprueft.grund}`,
+      `(b) main bringt ${pfade.length} Pfade, ${b}`,
+    ],
+  }
 }
 
 /** Nach dem Schieben: Bau und Deploy starten, weil bestand-bauen.yml und deploy.yml push-Läufe des Daten-App-Akteurs überspringen (Befund P0). Bau zuerst: sein Ende startet über workflow_run schon den nächsten Deploy; der eigene deckt den Fall, dass der Bau rot endet. */

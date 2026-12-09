@@ -10,6 +10,7 @@ import {
 } from './filters.ts'
 import { FSK_COLORS, PLATFORMS, RELEASE_TYPES, STATUS_LABEL } from '@shared/types.ts'
 import { todayIso } from '@shared/time.ts'
+import { ansichtPfad } from '@shared/ansicht-seiten.ts'
 import { filterAusVorlieben, vorliebenLesen, vorliebenNachfuehren, type Ansicht } from './vorlieben.ts'
 import { kalenderBasis } from './kalender-filter.ts'
 import { HERKUENFTE } from './herkunft.ts'
@@ -32,6 +33,7 @@ export type ViewId =
   | 'quellen'
   | 'impressum'
   | 'datenschutz'
+  | 'verpasst'
   | 'entdecken'
 
 /** Alle Ansichten; die Navigation (Kalender · Datenbank · News) steht in `Header.tsx`. */
@@ -46,6 +48,7 @@ export const VIEWS: { id: ViewId; label: string }[] = [
   { id: 'quellen', label: 'Quellen' },
   { id: 'impressum', label: 'Impressum' },
   { id: 'datenschutz', label: 'Datenschutz' },
+  { id: 'verpasst', label: 'Verpasst?' },
   { id: 'entdecken', label: 'Entdecken' },
 ]
 
@@ -279,9 +282,10 @@ export function hashAufraeumen(neu: AppRoute, umg: Umgebung): void {
  * eigenem Titel, Text und Bild. Sobald eine Karte offen ist, schreiben wir
  * genau diesen Pfad in die Adresse — ohne Neuladen, die App läuft weiter.
  * Wer die Adresse dann kopiert, teilt automatisch die Fassung mit Vorschau.
+ * Ohne offenen Titel gilt dasselbe für Reiter mit eigener Seite (`/verpasst/`, `shared/ansicht-seiten.ts`), sonst `/`.
  */
-export function syncSharePath(titelSlug?: string, umg: Umgebung = browser()): void {
-  const ziel = seitenAdresseFuer(umg.base, umg.ort, titelSlug)
+export function syncSharePath(titelSlug?: string, umg: Umgebung = browser(), ansicht?: ViewId): void {
+  const ziel = seitenAdresseFuer(umg.base, umg.ort, titelSlug, ansicht)
   if (ziel) umg.verlauf.replaceState(umg.verlauf.state, '', ziel)
 }
 
@@ -295,11 +299,11 @@ export interface Umgebung {
 const browser = (): Umgebung => ({ ort: window.location, verlauf: history, base: (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '') })
 
 /** Die Adresse, die in die Leiste soll — oder nichts, wenn sie schon stimmt oder die Seite nicht zum Muster passt. */
-export function seitenAdresseFuer(base: string, ort: { pathname: string; search: string; hash: string }, titelSlug?: string): string | undefined {
+export function seitenAdresseFuer(base: string, ort: { pathname: string; search: string; hash: string }, titelSlug?: string, ansicht?: ViewId): string | undefined {
   // Nur innerhalb der eigenen Seite umschreiben. Läuft die App aus einem
   // Unterverzeichnis, das nicht zum Muster passt, bleibt der Pfad unangetastet.
   if (!ort.pathname.startsWith(`${base}/`)) return undefined
-  const ziel = titelAdresseNeu(zielPfad(titelSlug, base), ort.search, ort.hash, titelSlug)
+  const ziel = titelAdresseNeu(zielPfad(titelSlug, base, ansicht), ort.search, ort.hash, titelSlug)
   return ort.pathname + ort.search + ort.hash === ziel ? undefined : ziel
 }
 
@@ -324,9 +328,11 @@ export function adressHash(route: AppRoute, pathname = window.location.pathname)
   return route.title && titelAusPfad(pathname) === route.title ? hashOhneTitel(hash) : hash
 }
 
-/** Der Pfad zum geöffneten Titel: `/t/<ak>/`. */
-function zielPfad(titelSlug?: string, base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '')): string {
-  return titelSlug ? `${base}/t/${encodeURIComponent(titelSlug)}/` : `${base}/`
+/** Der Pfad zum geöffneten Titel (`/t/<ak>/`), ohne Titel der Seite des Reiters (`/verpasst/`) oder `/`. */
+function zielPfad(titelSlug?: string, base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, ''), ansicht?: ViewId): string {
+  if (titelSlug) return `${base}/t/${encodeURIComponent(titelSlug)}/`
+  const seite = ansichtPfad(ansicht)
+  return seite ? `${base}/${seite}/` : `${base}/`
 }
 
 const panelOffen = (r: Pick<AppRoute, 'title'>) => Boolean(r.title)
@@ -345,11 +351,12 @@ function panelVerlauf(route: AppRoute, next: Partial<AppRoute>, merged: AppRoute
 }
 
 /** Ein geteilter Link öffnet direkt ein Panel: darunter liegt die Ansicht ohne Panel, damit Zurück erst das Panel schließt. */
-function panelUnterlegen(route: AppRoute): void {
-  if (!panelOffen(route) || history.state?.panel) return
-  const url = window.location.pathname + window.location.search + window.location.hash
-  history.replaceState(null, '', zielPfad(undefined) + window.location.search + buildHash({ ...route, title: undefined, disc: undefined }))
-  history.pushState({ panel: true, tief: true }, '', url)
+export function panelUnterlegen(route: AppRoute, umg: Umgebung = browser()): void {
+  const { ort, verlauf, base } = umg
+  if (!panelOffen(route) || verlauf.state?.panel) return
+  const url = ort.pathname + ort.search + ort.hash
+  verlauf.replaceState(null, '', zielPfad(undefined, base, route.view) + ort.search + buildHash({ ...route, title: undefined, disc: undefined }))
+  verlauf.pushState({ panel: true, tief: true }, '', url)
 }
 
 let tabTitelFuer: ((id: number) => string | undefined) | undefined
@@ -376,13 +383,13 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
   const art = panelVerlauf(route, next, merged, hist.state)
   /* Ein geteilter Link (Newsletter) hat kein Vorher in der App: ✕ und Klick daneben ersetzen die Adresse, statt zurückzugehen (Daniel, 07.10.2026). */
   if (art === 'zurueck' && hist.state?.tief) {
-    hist.replaceState(null, '', zielPfad(undefined, base) + ort.search + adressHash(merged, ort.pathname))
+    hist.replaceState(null, '', zielPfad(undefined, base, merged.view) + ort.search + adressHash(merged, ort.pathname))
     return setRoute(merged)
   }
   if (art === 'zurueck') return hist.back()
   const hash = adressHash(merged, ort.pathname)
   if (art === 'eintrag') {
-    hist.pushState({ panel: true }, '', zielPfad(undefined, base) + ort.search + hash)
+    hist.pushState({ panel: true }, '', zielPfad(undefined, base, merged.view) + ort.search + hash)
     return setRoute(merged)
   }
   /*
@@ -391,7 +398,7 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
   */
   if (hist.state?.filter && Object.keys(next).every((k) => k === 'filters')) return ersetzeAdresse(merged, umg, setRoute)
   /* Der Pfad `/t/<ak>/` des offenen Titels schreibt das Panel selbst; hier nur das Zurücksetzen beim Schließen. */
-  if (!merged.title) syncSharePath(undefined, umg)
+  if (!merged.title) syncSharePath(undefined, umg, merged.view)
   if (hash !== ort.hash) ort.hash = hash
   else setRoute(merged)
 }
@@ -434,8 +441,8 @@ export function useRoute(): [AppRoute, (next: Partial<AppRoute>) => void, (next:
   }, [setRoute])
 
   useEffect(() => {
-    if (!route.title) syncSharePath()
-  }, [route.title])
+    if (!route.title) syncSharePath(undefined, undefined, route.view)
+  }, [route.title, route.view])
 
   const { navigate, ersetze } = schreiber(route, setRoute, browser)
   return [route, navigate, ersetze]

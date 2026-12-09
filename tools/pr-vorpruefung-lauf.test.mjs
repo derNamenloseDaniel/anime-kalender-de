@@ -37,6 +37,7 @@ function lauf(name, liste, testText = 'export const x = 1\n', erlaubt = 0, opt =
   mkdirSync(join(arbeit, 'tools'))
   writeFileSync(join(arbeit, 'tools/umfang-pruefen.mjs'), "console.log('Umfang in Ordnung.')\n")
   copyFileSync(UHR, join(arbeit, 'tools/uhr-in-tests.mjs'))
+  copyFileSync(resolve(import.meta.dirname, 'ratsche-main.mjs'), join(arbeit, 'tools/ratsche-main.mjs')) // Import von uhr-in-tests.mjs
   copyFileSync(KIND_FRIST, join(arbeit, 'tools/test-kind-frist.mjs'))
   writeFileSync(join(arbeit, 'tools/test-kind-frist-stand.json'), '{}\n')
   writeFileSync(join(arbeit, 'tools/uhr-in-tests-grenzen.json'), JSON.stringify({ erlaubt, erlaubtIndirekt: 99, erlaubtVorgabe: 99 }))

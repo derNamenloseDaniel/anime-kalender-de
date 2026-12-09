@@ -225,6 +225,22 @@
     - https://www.anime2you.de/news/1052324/netflix-fuenf-herbst-2026-simulcasts/
     - https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/
 
+# Angekündigt am 04.12.2026 (Netflix Tudum): „Starting from June 25, 2027, new episodes (12 total) of … 4th – 6th STAGE will drop every Friday on Netflix.“
+# Sprachen nennt die Quelle nicht: `sprache: offen` (Start belegt, deutsche Fassung nicht; `data/ankuendigungen.yaml` führt dieselbe Zeile mit `synchro: offen`).
+# Ob „erwartet“ gilt (Vorstaffel bei Netflix auf Deutsch), leitet der Bau ab (`pipeline/lib/ankuendigung-erwartet.ts`), nie diese Zeile. Keine Uhrzeit, keine Folgennummer.
+- slug: steel-ball-run-4th-6th-stage
+  anilistId: 220622
+  titleDe: "JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE"
+  platform: netflix
+  releaseType: weekly
+  sprache: offen
+  hinweis: "Die Stages 1 bis 3 sind eigene Titel (190327, 210482)."
+  schedule:
+    firstEpisodeDate: "2027-06-25"
+    episodeCount: 12
+  sources:
+    - https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news
+
 # Netflix nennt die Sprachfassungen im Teaser-Artikel: deutsche Synchro und OmU. Zehn Folgen:
 # „der ebenfalls zehnteilige erste" (Anime2You, 22.09.2026).
 - slug: cyberpunk-edgerunners-2-netflix

@@ -3,6 +3,9 @@ name: Zug — Fahrt
 # Sammelzug (F105 = B, Daniel 06.11.2026), Phase P2b. Unter-PRs gehen auf den Zweig `zug`; eine Fahrt holt main in einen Schnappschuss `zug-fahrt`, lässt die
 # PR-Prüfkette einmal darüber laufen (PR zug-fahrt → main) und schiebt bei Grün main per Fast-Forward darauf. Der Ablauf steht in tools/zug-fahrt.mjs
 # (Entscheidungen als reine Funktionen in tools/zug.mjs), dieser Workflow reicht nur die Zugänge und das Ereignis durch.
+# Schneller Weg (Daniel 07.12.2026): `start` fährt ohne Kette ab, wenn der Baum der zug-Spitze gleich dem Kopf des dort gemergten PR ist, dessen PR-Prüfkette
+# grün war, und main nur Pfade der Datenläufe bringt (fahrtWeg in tools/zug.mjs). Dann gibt es keinen Push auf `zug-fahrt` und keinen Fahrt-PR: Herkunft, Fast-Forward
+# (nur bei gelegtem Schalter), Bau, Deploy und Nachzug laufen im selben Job, Vorlauf ≈ Laufzeit des Jobs (Ziel ≤ 5 min statt ~30 min Kette). Weg und Beleg stehen im Log.
 #
 # Auslöser:
 #  - workflow_run der PR-Prüfkette auf `zug-fahrt` oder `zug-probe`: Urteil mit `--auto`. Grün → Abfahrt (main schieben, Bot-Stand nachholen, Bau, Deploy,

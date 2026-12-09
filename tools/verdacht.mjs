@@ -237,8 +237,9 @@ export function neinFaelleJeTitel(faelle, plattform) {
   const raus = new Map()
   for (const f of faelle) {
     if (f.platform !== plattform || raus.has(f.titleId)) continue
-    const { messAm, alterTage, grund, kachelAm, url } = f
-    raus.set(f.titleId, { neinFrist: { messAm, alterTage, grund, ...(kachelAm ? { kachelAm } : {}) }, seit: messAm, ...(url ? { url } : {}) })
+    const { messAm, alterTage, grund, kachelAm, url, zuletztAm, zuletztTage } = f
+    const zuletzt = zuletztAm ? { zuletztAm, zuletztTage } : {}
+    raus.set(f.titleId, { neinFrist: { messAm, alterTage, grund, ...(kachelAm ? { kachelAm } : {}), ...zuletzt }, seit: messAm, ...(url ? { url } : {}) })
   }
   return raus
 }
@@ -338,9 +339,11 @@ export function verdachtHinweis(v) {
     )
   }
   if (v.neinFrist) {
-    const { messAm, alterTage, grund, kachelAm } = v.neinFrist
-    return grund === 'kachel'
-      ? `Wiedervorlage: Unser Beleg vom ${messAm} sagt „nein“, seit ${kachelAm} nennt der Kalender hier einen Termin — bitte erneut melden`
+    const { messAm, alterTage, grund, kachelAm, zuletztAm, zuletztTage } = v.neinFrist
+    if (grund === 'kachel') return `Wiedervorlage: Unser Beleg vom ${messAm} sagt „nein“, seit ${kachelAm} nennt der Kalender hier einen Termin — bitte erneut melden`
+    /* Nach einer Nachmessung zählt die Frist von dort (07.12.2026: „vom 2026-09-09 ist 89 Tage alt“ verschwieg die Meldung vom 09.11.). */
+    return zuletztAm
+      ? `Wiedervorlage: Das „nein“ (zuerst ${messAm}, zuletzt ${zuletztAm}) ist ${zuletztTage} Tage alt — bitte erneut melden`
       : `Wiedervorlage: Das „nein“ vom ${messAm} ist ${alterTage} Tage alt — bitte erneut melden`
   }
   if (v.gegenauskunft) return `Wiedervorlage: Unser Beleg sagt „nicht da", ${v.gegenauskunft} nennt hier seit ${v.seit} deutschen Ton — bitte erneut melden`

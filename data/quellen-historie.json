@@ -5512,11 +5512,18 @@
   ],
   "auto-813-disc": [
     {
+      "url": "https://www.anime2you.de/news/1080380/dragon-ball-z-blu-ray-box-5-design/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-08",
+      "sagt": "2027-02-19",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1073232/dragon-ball-z-blu-ray-box-5-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-19",
       "sagt": "2027-02-19",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://www.anime2you.de/news/1044034/dragon-ball-z-box-4-termin/",
@@ -10294,6 +10301,41 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2026-12-11",
+      "stand": "aktuell"
+    }
+  ],
+  "steel-ball-run-4th-6th-stage": [
+    {
+      "url": "https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-4th-6th-stage-release-date-news",
+      "name": "netflix.com",
+      "gesehenAm": "2026-12-07",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-813-disc-2027-01-15": [
+    {
+      "url": "https://www.anime2you.de/news/1073232/dragon-ball-z-blu-ray-box-5-termin/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-08",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-10490-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2026-12-08",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-14175-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2026-12-08",
       "stand": "aktuell"
     }
   ]

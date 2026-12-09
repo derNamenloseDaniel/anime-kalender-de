@@ -18,14 +18,22 @@ export const fehlende = (erreicht, kopiert, ausnahmen = []) => erreicht.filter((
 
 const wacheKopien = () => [...lies('tools/wache-verdrahtung.test.mjs').match(/^const KOPIEN = \[(.*)\]$/m)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
 const commitKopien = () => lies('tools/commit-data-test.sh').match(/for datei in ([^;]+); do/)[1].trim().split(/\s+/)
+/** `const <name> = [...]` aus einer Datei; `endung` ergänzt Namen ohne Endung (Liste RUNNER in check-patchnotes-stempel-flach.ts). */
+const listeIn = (pfad, name, endung = '') => [...lies(pfad).match(new RegExp(`^const ${name} = \\[(.*)\\]$`, 'm'))[1].matchAll(/'([^']+)'/g)].map((m) => (/\.\w+$/.test(m[1]) ? m[1] : m[1] + endung))
+// Weitere Kulissen von check-logic-alle.mjs (08.12.2026, PR 6314: neuer Import tools/ratsche-main.mjs fehlte in zwei davon, Kette rot).
+const RUNNER_KULISSEN = [
+  ['tools/pruefung-ort.test.mjs', 'KOPIEN', ''],
+  ['tools/pr-basis-vorab.test.mjs', 'KOPIEN', ''],
+  ['pipeline/check-patchnotes-stempel-flach.ts', 'RUNNER', '.mjs'],
+]
 const quellenPrKopien = () => [...lies('tools/quellen-pr-pruefung.test.mjs').match(/^const KOPIEN = \[(.*)\]$/m)[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
 
 // daten-pr-mergen.sh steht in quellen-pr.sh nur im Text des PR-Hinweises, nie als Aufruf.
 const QUELLEN_PR_AUSNAHMEN = ['daten-pr-mergen.sh']
 
 // `if node tools/<x>.mjs --festschreiben` in commit-data.sh ist ein Ratschen-Aufruf, der im Wegwerf-Repo bewusst ins Leere läuft;
-// kopiert, würde er dort Grenzdateien festschreiben. umfang-ketten.mjs und umfang-basis.mjs kommen nur über umfang-pruefen.mjs.
-const COMMIT_AUSNAHMEN = ['design-klassen.mjs', 'heute-utc.mjs', 'uhr-in-tests.mjs', 'umfang-pruefen.mjs', 'umfang-ketten.mjs', 'umfang-basis.mjs', 'stumme-pfade.mjs']
+// kopiert, würde er dort Grenzdateien festschreiben. umfang-ketten.mjs kommt nur über umfang-pruefen.mjs (umfang-basis.mjs auch über shared-ungetestet.mjs, darum kopiert).
+const COMMIT_AUSNAHMEN = ['design-klassen.mjs', 'heute-utc.mjs', 'uhr-in-tests.mjs', 'umfang-pruefen.mjs', 'umfang-ketten.mjs', 'stumme-pfade.mjs']
 
 function prueffaelleGraph() {
   assert.deepEqual(direkteNachbarn('a.mjs', "import { x } from './b.mjs'\nconst c = require('./c.cjs')\nawait import('./d.mjs')\nimport y from 'node:fs'\nimport z from '../pipeline/z.ts'\n"), ['b.mjs', 'c.cjs', 'd.mjs'])
@@ -56,4 +64,7 @@ const quellenPr = abschluss(['quellen-pr.sh'], WURZEL)
 assert.ok(quellenPr.length >= 7, `quellen-pr-pruefung: Importgraph leer (${quellenPr.length})`)
 assert.ok(quellenPr.includes('rote-sammler-prs.mjs') && quellenPr.includes('kind-mit-limit.mjs'), 'quellen-pr-pruefung: der Graph findet den node-Aufruf über BASH_SOURCE nicht')
 assert.deepEqual(fehlende(quellenPr, quellenPrKopien(), QUELLEN_PR_AUSNAHMEN), [], 'KOPIEN in tools/quellen-pr-pruefung.test.mjs: erreichte Dateien fehlen')
+const runner = abschluss(['check-logic-alle.mjs'], WURZEL)
+assert.ok(runner.includes('ratsche-main.mjs') && runner.includes('pr-basis.mjs'), `check-logic-alle: Importgraph unvollständig (${runner.join(' ')})`)
+for (const [pfad, name, endung] of RUNNER_KULISSEN) assert.deepEqual(fehlende(runner, listeIn(pfad, name, endung)), [], `${name} in ${pfad}: von check-logic-alle.mjs erreichte Dateien fehlen`)
 console.log(`kopierlisten-importgraph.test: ok (wache-verdrahtung ${wache.length} erreicht, commit-data-test ${commit.length} erreicht, ${COMMIT_AUSNAHMEN.length} ausgenommen, quellen-pr-pruefung ${quellenPr.length} erreicht)`)

@@ -132,6 +132,31 @@ export function fallEinzigeSerie(): void {
   pruefe('ohne laufende Nummern bleibt die Einzelserien-Regel wie bisher', ohneLaufend.length === 1, ohneLaufend)
 }
 
+/** Der Blockname „OVAs"/„Specials" gilt als ganzes Wort (Fund 07.12.2026: wörtliches `s` statt `\s` in der Regex). */
+export function fallOvaBlockName(): void {
+  const fremdName = {
+    staffeln: [
+      { name: 'Mob Psycho 100', folgen: 12, deutsch: 12 },
+      { name: 'sOVAs', folgen: 2, deutsch: 2 },
+    ],
+  }
+  const keinOva = beurteileJeBlock(fremdName as never, [
+    mach(14, 'Mob Psycho 100 Reigen', 1, 'OVA'),
+    mach(15, 'Mob Psycho 100 II OVA', 1, 'OVA'),
+  ])
+  pruefe('ein Block „sOVAs" ist kein OVA-Block', keinOva.length === 0, keinOva)
+  const keinOvaHinten = beurteileJeBlock(
+    { staffeln: [{ name: 'OVAss', folgen: 2, deutsch: 2 }] } as never,
+    [mach(18, 'Irgendwas C', 1, 'OVA'), mach(19, 'Irgendwas D', 1, 'OVA')],
+  )
+  pruefe('ein Block „OVAss" ist kein OVA-Block', keinOvaHinten.length === 0, keinOvaHinten)
+  const mitRand = beurteileJeBlock(
+    { staffeln: [{ name: ' Specials ', folgen: 2, deutsch: 2 }] } as never,
+    [mach(16, 'Irgendwas A', 1, 'SPECIAL'), mach(17, 'Irgendwas B', 1, 'SPECIAL')],
+  )
+  pruefe('ein Block „ Specials " mit Rand bleibt ein OVA-Block', mitRand.length === 2, mitRand)
+}
+
 /** Ein OVA-Block mit exakter Summe und ein Film mit eigenem Block. */
 export function fallOvaUndFilmBlock(): void {
   /*

@@ -1,7 +1,7 @@
 /**
  * Versand des Digests mit fester Zahl an Unteraufrufen. Die Free-Stufe erlaubt 50 je Worker-Aufruf, D1-Abfragen
  * zählen mit; bisher kostete jeder Abonnent drei (Mail + zwei UPDATE), ab 15 brach der Lauf ohne `send_log` ab
- * (daniel-zum-abarbeiten/berichte/digest-subrequest-grenze.md, 14.10.2026). Jetzt: ein UPDATE für alle
+ * (daniel-zum-abarbeiten/berichte/2026-10/digest-subrequest-grenze.md, 14.10.2026). Jetzt: ein UPDATE für alle
  * Sync-Schlüssel, ein Resend-Aufruf je 100 Mails, ein UPDATE für `last_sent_at`.
  */
 import type { Env } from './env.ts'

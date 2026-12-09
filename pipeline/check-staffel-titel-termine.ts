@@ -1,21 +1,20 @@
 /**
  * Zusicherung: **Termine eines Sammeltitels landen in der Staffel, die ihre Folge zeigt** (`pipeline/lib/staffel-termine.ts`).
  * Fernsehen nach Folgentitel (tv.de nennt keine Nummer; die Sender wiederholen quer durch die Staffeln, Tor-Befund PR 4579), alles andere
- * nach durchlaufender Folge; `ev.id` bleibt (ICS-UID). Fixtures plus echter Fall: jede Horizonte-Sichtung aus `data/tv-programm.json` mit
- * Treffer in `data/wikipedia-folgen.json` liegt in der Staffel ihres Titels (unabhängig nachgezählt). Läuft in `check:logic`.
+ * nach durchlaufender Folge; `ev.id` bleibt (ICS-UID). Fixtures plus echter Fall: jede Horizonte-Sichtung aus dem eingefrorenen Auszug von
+ * `data/tv-programm.json` mit Treffer im Auszug von `data/wikipedia-folgen.json` (`pipeline/fixtures/horizonte-*.json`) liegt in der Staffel ihres Titels (unabhängig nachgezählt). Läuft in `check:logic`.
  */
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { folgenKern } from '../shared/folgen-zuordnung.ts'
 import type { TvSendung } from './fetch-tv-programm.ts'
 import { staffelPlaene, type StaffelPlan } from './lib/staffel-titel.ts'
 import { folgentitelJeSendeplatz, staffelJeFolgentitel, teileTermine, trefferFuer, zielDesTermins } from './lib/staffel-termine.ts'
 import { teileEinenSammeltitel, teileStaffelTitel } from './bau/staffel-titel.ts'
-import { ROOT } from './lib/util.ts'
 import { unbedingteAufrufe, type Aufruf } from './lib/unbedingte-aufrufe.ts'
 
 let fehler = 0
@@ -259,10 +258,12 @@ pruefe('teileStaffelTitel: fährt jeden Plan und gibt seinen Sammeltitel zurück
 }
 
 // Echter Fall: jede Horizonte-Sichtung mit Wikipedia-Treffer liegt in der Staffel ihres Titels (unabhängig gezählt: Position in der Liste).
-const lies = (p: string) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'))
-const echteWiki = lies('data/wikipedia-folgen.json').titel[String(SAMMEL)].folgen as { nr: number; st?: number; dt: string }[]
+// Die Quellen sind eingefroren (`pipeline/fixtures/horizonte-*.json`, Auszug von `data/wikipedia-folgen.json` und `data/tv-programm.json`):
+// ein Sammlerlauf, der die Kennung oder die Sendungen entfernt oder umsortiert, macht den Wächter nicht rot.
+const lies = (p: string) => JSON.parse(readFileSync(new URL(`./fixtures/${p}`, import.meta.url), 'utf8'))
+const echteWiki = lies('horizonte-wikipedia-folgen.json').titel[String(SAMMEL)].folgen as { nr: number; st?: number; dt: string }[]
 const [echt] = staffelPlaene([{ anilistId: SAMMEL, titel: 'Pokémon Horizonte', basis: 4, staffeln: [{ nr: 1, von: 1, bis: 45, kennung: 7_000_001 }, { nr: 2, von: 46, bis: 89, kennung: 7_000_002 }, { nr: 3, von: 90, bis: 136, kennung: 7_000_003 }, { nr: 4, von: 137 }] }]) as [StaffelPlan]
-const echteSendungen = (Object.values(lies('data/tv-programm.json').sendungen) as TvSendung[]).filter((x) => x.titleId === SAMMEL)
+const echteSendungen = (Object.values(lies('horizonte-tv-programm.json').sendungen) as TvSendung[]).filter((x) => x.titleId === SAMMEL)
 const echtJeTitel = staffelJeFolgentitel(echteWiki, echt)
 const echtPlatz = folgentitelJeSendeplatz(echteSendungen, SAMMEL)
 let getroffen = 0

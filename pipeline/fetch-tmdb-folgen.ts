@@ -35,7 +35,7 @@ import { recordSource } from './lib/health.ts'
 import type { Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { abrufLuecke, streicheFremdeKennungen, waehleAbrufe, type FolgenDatei } from './lib/tmdb-folgen-luecke.ts'
-import { FORMATE } from './bau/folgentitel-tmdb.ts'
+import { tmdbFolgenNutzbar } from './bau/folgentitel-tmdb-gegenprobe.ts'
 import { istSerie404, type Vermerk404 } from './lib/tmdb-folgen-404.ts'
 
 const args = process.argv.slice(2)
@@ -143,8 +143,8 @@ async function main(): Promise<void> {
     .map((t) => ({ t, id: String(t.id), tmdb: tmdbTitles[String(t.id)] }))
     .filter((x) => x.tmdb?.tmdbId && x.tmdb.kind !== 'movie')
 
-  // Die Folgenzahl zählt nur dort, wo der Bau TMDB-Titel verwenden darf (`tmdbFolgentitel`: Serienformat, ab sechs Folgen); OVA und Specials kosteten nur Abrufe.
-  const episoden = new Map(alle.map((x) => [x.id, FORMATE.has(x.t.format ?? '') && (x.t.episodes ?? 0) >= 6 ? (x.t.episodes as number) : 0]))
+  // Die Folgenzahl zählt nur dort, wo der Bau TMDB-Titel verwenden darf (`tmdbFolgentitel`: Serienformat, ab sechs Folgen; `tmdbKurzeSerie`: OVA und Kurzserien mit 2 bis 5 Folgen); Specials kosteten nur Abrufe.
+  const episoden = new Map(alle.map((x) => [x.id, tmdbFolgenNutzbar(x.t.format, x.t.episodes) ? (x.t.episodes as number) : 0]))
   const luecke = (id: string): number => abrufLuecke(readJson<FolgenDatei | undefined>(`public/data/folgen/${id}.json`, undefined), episoden.get(id) ?? 0)
   const fehlt = readJson<Record<string, Vermerk404>>('data/tmdb-folgen-404.json', {})
   const offen = waehleAbrufe({ alle, bestand, heute: todayIso(), alterTage: ALTER_TAGE, limit: LIMIT, nurLuecke: NUR_LUECKE, luecke, fehlt })

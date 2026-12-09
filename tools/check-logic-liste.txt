@@ -1066,3 +1066,4 @@ pipeline/check-lib-direkt-r.ts
 pipeline/check-lib-direkt-z.ts
 pipeline/check-lib-direkt-t.ts
 pipeline/check-lib-direkt-q.ts
+pipeline/check-tmdb-anbieter-wortgrenze.ts

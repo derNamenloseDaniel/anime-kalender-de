@@ -10071,29 +10071,50 @@
   ],
   "auto-a2y-110547-disc-2027-01-29": [
     {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-01-29",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2027-01-29",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-198113-disc-2027-01-29": [
     {
-      "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-12-05",
+      "gesehenAm": "2026-12-09",
       "sagt": "2027-01-29",
       "stand": "aktuell"
-    }
-  ],
-  "auto-a2y-180746-disc-2027-01-29": [
+    },
     {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2027-01-29",
+      "stand": "vermutlich-ueberholt"
+    }
+  ],
+  "auto-a2y-180746-disc-2027-01-29": [
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-01-29",
       "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-05",
+      "sagt": "2027-01-29",
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-170695-primevideo": [
@@ -10125,11 +10146,18 @@
   ],
   "auto-a2y-9041-disc-2027-01-29": [
     {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-01-29",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2027-01-29",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-107420-disc-2026-11-20": [
@@ -10441,6 +10469,33 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-01-22",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-109-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-179950-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-196144-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-03-25",
       "stand": "aktuell"
     }
   ]

@@ -3043,6 +3043,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1081668": {
+      "am": "2026-12-09",
+      "vorschlaege": 2
+    },
     "1081735": {
       "am": "2026-12-07",
       "vorschlaege": 1
@@ -3187,6 +3191,14 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082785": {
+      "am": "2026-12-09",
+      "vorschlaege": 0
+    },
+    "1082809": {
+      "am": "2026-12-09",
+      "vorschlaege": 0
+    },
     "1082811": {
       "am": "2026-12-09",
       "vorschlaege": 1
@@ -3222,6 +3234,14 @@
     "1082946": {
       "am": "2026-12-09",
       "vorschlaege": 2
+    },
+    "1082972": {
+      "am": "2026-12-09",
+      "vorschlaege": 10
+    },
+    "1082980": {
+      "am": "2026-12-09",
+      "vorschlaege": 5
     },
     "1082988": {
       "am": "2026-12-09",
@@ -25026,6 +25046,356 @@
       "artikelId": "1082814",
       "artikel": "»Seven Deadly Sins«-Fortsetzung geht nach fast sechs Jahren ins Finale",
       "quelle": "https://www.anime2you.de/news/1082814/seven-deadly-sins-fortsetzung-geht-ins-finale/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Prinzessin Mononoke (Limited Mediabook Edition)",
+      "zitat": "Prinzessin Mononoke (Limited Mediabook Edition) 19.02. 4K-Blu-ray & Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-02-19",
+      "uhrzeit": null,
+      "anbieter": "LEONINE Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „LEONINE Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Burst Angel (Komplettbox)",
+      "zitat": "Burst Angel (Komplettbox) 25.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Cyborg 009: Call of Justice (inklusive Film)",
+      "zitat": "Cyborg 009: Call of Justice (inklusive Film) 25.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Petals of Reincarnation (Komplettbox)",
+      "zitat": "Petals of Reincarnation (Komplettbox) 25.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Snowball Earth – Staffel 1 (Komplettbox)",
+      "zitat": "Snowball Earth – Staffel 1 (Komplettbox) 25.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Arte (Komplettbox)",
+      "zitat": "Arte (Komplettbox) 29.01. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Infinite Stratos – Staffel 1 (Komplettbox)",
+      "zitat": "Infinite Stratos – Staffel 1 (Komplettbox) 29.01. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Infinite Stratos – Staffel 2 (Komplettbox)",
+      "zitat": "Infinite Stratos – Staffel 2 (Komplettbox) 29.01. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Kill Blue – Vol. 1 (Limited Edition mit Sammelschuber)",
+      "zitat": "Kill Blue – Vol. 1 (Limited Edition mit Sammelschuber) 29.01. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes – Vol. 1 (Limited Edition mit Sammelschuber)",
+      "zitat": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes – Vol. 1 (Limited Edition mit Sammelschuber) 29.01. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082972",
+      "artikel": "Zehn Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Detektiv Conan",
+      "zitat": "»Detektiv Conan« – Episode 151 bis 235 (OmU) Episoden: 151 bis 235 Sprache: Deutsch, Japanisch (UT)",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "151 bis 235",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082980",
+      "artikel": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Fafner",
+      "zitat": "»Fafner« – Special und Spin-off Episoden: jeweils 1 (komplett) Sprache: Japanisch mit englischen Untertiteln",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "jeweils 1 (komplett)",
+      "unsicher": "Sprache ist nur als Japanisch mit englischen (nicht deutschen) Untertiteln angegeben.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082980",
+      "artikel": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Huo Wang",
+      "zitat": "»Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": "11:00",
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": "mittwochs",
+      "folgen": "18 (laufend)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082980",
+      "artikel": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Spirit Circle",
+      "zitat": "»Spirit Circle« (Simulcast) Start: 27. Dezember 2026 Episoden: 18 Sprache: Japanisch (UT) Hinweis: Zum Start erscheinen die ersten sieben Episoden. Ab dem 8. Januar 2027 wird der Simulcast mit der achten Episode fortgesetzt.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2026-12-27",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "sieben Episoden",
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082980",
+      "artikel": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Spirit Circle",
+      "zitat": "»Spirit Circle« (Simulcast) Start: 27. Dezember 2026 Episoden: 18 Sprache: Japanisch (UT) Hinweis: Zum Start erscheinen die ersten sieben Episoden. Ab dem 8. Januar 2027 wird der Simulcast mit der achten Episode fortgesetzt.",
+      "art": "folgen",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "achte Episode",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082980",
+      "artikel": "Crunchyroll ergänzt zwei Katalogtitel und zwei Simulcasts",
+      "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
       "veroeffentlicht": "2026-12-09",
       "gelesenAm": "2026-12-09"
     }

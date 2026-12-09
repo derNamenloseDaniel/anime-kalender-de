@@ -3170,8 +3170,28 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082711": {
+      "am": "2026-12-09",
+      "vorschlaege": 2
+    },
     "1082758": {
       "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082813": {
+      "am": "2026-12-09",
+      "vorschlaege": 1
+    },
+    "1082834": {
+      "am": "2026-12-09",
+      "vorschlaege": 0
+    },
+    "1082842": {
+      "am": "2026-12-09",
+      "vorschlaege": 2
+    },
+    "1082862": {
+      "am": "2026-12-09",
       "vorschlaege": 0
     }
   },
@@ -24460,6 +24480,111 @@
       "quelle": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
       "veroeffentlicht": "2026-12-08",
       "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Das erste Volume der zweiten Staffel erscheint nach aktueller Planung am 19. März 2027 als Blu-ray und umfasst die ersten sechs Folgen mit deutscher und japanischer Sprachausgabe.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": "1–6",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1082711",
+      "artikel": "Limitierte Blu-ray-Edition der zweiten »Demon Slave«-Staffel vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1082711/demon-slave-staffel-2-limited-edition-vorgestellt/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Am 21. Mai 2027 folgt das zweite Volume mit den Episoden 7 bis 12.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-05-21",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": "7–12",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1082711",
+      "artikel": "Limitierte Blu-ray-Edition der zweiten »Demon Slave«-Staffel vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1082711/demon-slave-staffel-2-limited-edition-vorgestellt/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Shirobako",
+      "zitat": "Zudem steht diese bei Prime Video und aniverse auf Deutsch zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082842",
+      "artikel": "»Shirobako« bringt die Welt der Anime-Produktion als Realfilm ins Kino",
+      "quelle": "https://www.anime2you.de/news/1082842/shirobako-erhaelt-live-action-film/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Shirobako",
+      "zitat": "Zudem steht diese bei Prime Video und aniverse auf Deutsch zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082842",
+      "artikel": "»Shirobako« bringt die Welt der Anime-Produktion als Realfilm ins Kino",
+      "quelle": "https://www.anime2you.de/news/1082842/shirobako-erhaelt-live-action-film/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Ghost of Tsushima: Legends",
+      "zitat": "Der Anime erscheint im Laufe des Jahres 2028 exklusiv auf Crunchyroll.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082813",
+      "artikel": "Crunchyroll zeigt erste Einblicke in den »Ghost of Tsushima«-Anime",
+      "quelle": "https://www.anime2you.de/news/1082813/ghost-of-tsushima-anime-erster-teaser/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
     }
   ]
 }

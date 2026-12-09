@@ -20,7 +20,7 @@
  * einmal, auch wenn zwei Anbieter sie führen. Nur ein Einzelvideo ohne Nummer zählt blind als eine
  * Folge — dort ist die Nummer unbekannt, aber die Menge ist es nicht.
  */
-import type { StreamLink, WatchLink } from './types.ts'
+import { anbieterName, type PlatformId, type StreamLink, type WatchLink } from './types.ts'
 import { nowHhMm, todayIso } from './time.ts'
 import { fensterOffen } from './toggo-fenster.ts'
 
@@ -81,6 +81,34 @@ export function kostenloseFolgen(title: FreierTitel, jetzt = jetztBerlin()): Kos
   }
   const frei = nummern.size + ohneNummer
   return frei || unbekannt ? { ...(frei ? { frei } : {}), unbekannt } : undefined
+}
+
+type FreierTermin = { platform: PlatformId; sender?: string; episode?: number; staffelFolge?: [number, number] }
+
+/** Liegt die Folge des Termins in den Folgen des Weges? TOGGO mit mehreren Staffeln zählt Staffel × 1.000.000 + Folge (`toggoFolgen`). */
+function folgeFrei(folgen: number[] | 'eine', ev: FreierTermin): boolean {
+  if (folgen === 'eine') return ev.episode == null
+  if (ev.episode == null) return false
+  const sf = ev.staffelFolge
+  return folgen.includes(ev.episode) || (sf != null && folgen.includes(sf[0] * 1_000_000 + sf[1]))
+}
+
+/**
+ * **Ist dieser Termin kostenlos zu sehen?** (Prüfer-Auflage PR 6371, Dirigent 09.12.2026)
+ *
+ * Nur, wenn ein freier Weg **desselben Anbieters** die **Folge des Termins** abdeckt. Die Akibapass-Vorschau
+ * von Banana Fish (nur Folge 1) macht den Netflix-Termin nicht frei, und Folge 2 nicht. Ein freier Weg ohne
+ * Folgenangabe deckt alle Folgen seines Anbieters; ein Einzelvideo ohne Nummer nur einen Termin ohne Nummer.
+ */
+export function terminKostenlos(title: FreierTitel, ev: FreierTermin, jetzt = jetztBerlin()): boolean {
+  const anbieter = anbieterName(ev.platform, ev.sender).toLowerCase()
+  for (const w of kostenloseWege(title)) {
+    const name = w.name ?? (w.platform ? anbieterName(w.platform) : '')
+    if (name.toLowerCase() !== anbieter) continue
+    const f = folgenFuer(w, jetzt)
+    if (f === undefined || folgeFrei(f, ev)) return true
+  }
+  return false
 }
 
 /**

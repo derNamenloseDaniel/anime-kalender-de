@@ -2,8 +2,10 @@
  * Zusicherungen: Die Sprache eines Akibapass-Wegs kommt aus der Produktseite (Daniel, 28.11.2026, Call of the Night S1: „Sprache offen“,
  * die Seite sagt „mit deutscher Synchronisation. Sprache: Deutsch / Untertitel: keine“; S2 ist OmU und bleibt es). Läuft in `check:logic`, kein Netz.
  */
-import type { Release, Title } from '../shared/types.ts'
-import { kostenloseFolgen, kostenlosEtikett } from '../shared/kostenlos.ts'
+import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
+import { todayIso } from '../shared/time.ts'
+import { schreibeKostenlosAuskunft } from './bau/10-termine.ts'
+import { kostenloseFolgen, kostenlosEtikett, terminKostenlos } from '../shared/kostenlos.ts'
 import { istDeutschBelegt } from './lib/deutsch-belegt.ts'
 import { dubVorschauDeutsch, istAkibapassDubVorschau } from '../shared/akibapass-vorschau.ts'
 import { type Abruf, folgenAusSeite, holeAkibapassSeiten, robotsAusAntwort, robotsErlaubt, setzeAkibapassSprache, spracheAusSeite, spracheAusWeg } from './lib/akibapass-sprache.ts'
@@ -183,6 +185,34 @@ pruefe('Vorschau ohne Befund in der Datei: nichts gesetzt (Seite nie geholt)', s
 /* Der Netflix-Termin (Synchro offen) wird durch den Akibapass-Vorschauweg nicht geklärt: belegt wird nur am Weg desselben Anbieters. */
 const netflix = { slug: 'banana-fish-netflix', titleId: 100388, platform: 'netflix', releaseType: 'batch', sprache: 'offen', sources: ['https://x'] } as unknown as Release
 pruefe('Netflix-Termin bleibt „Synchro offen“ trotz deutscher Vorschau bei Akibapass', !istDeutschBelegt(netflix, bf), netflix)
+
+/* „Heute kostenlos“ nur am Termin, dessen Anbieter und Folge der freie Weg selbst abdeckt (Prüfer-Auflage PR 6371, Dirigent 09.12.2026). */
+const termin = (platform: string, episode?: number, sender?: string): ReleaseEvent =>
+  ({ id: `e-${platform}-${episode}`, releaseSlug: 'r', titleId: 1, date: todayIso(), releaseType: 'weekly', platform, sender, episode, name: 'X' }) as unknown as ReleaseEvent
+const nfHeute = { ...termin('netflix', 1), titleId: 100388 }
+schreibeKostenlosAuskunft([nfHeute], new Map([[100388, bf]]))
+pruefe('Netflix-Abo-Termin heute bekommt kein „kostenlos“ durch die Akibapass-Vorschau (Folge 1)', nfHeute.kostenlos === undefined, nfHeute)
+const yaiba = { id: 1, streams: [{ platform: 'joyn', url: 'https://www.joyn.de/serien/y', zugang: 'kostenlos', dub: true, dubRanges: [{ from: 1, to: 24, dub: true }] }] } as unknown as Title
+const joyn23 = termin('joyn', 23)
+const tv23 = termin('tv', 23, 'ProSieben MAXX')
+const joyn25 = termin('joyn', 25)
+schreibeKostenlosAuskunft([joyn23, tv23, joyn25], new Map([[1, yaiba]]))
+pruefe('Termin des freien Weges im freien Bereich behält „kostenlos“', joyn23.kostenlos === true, joyn23)
+pruefe('Termin eines anderen Anbieters (TV) bekommt kein „kostenlos“', tv23.kostenlos === undefined, tv23)
+pruefe('Folge außerhalb des freien Bereichs bekommt kein „kostenlos“', joyn25.kostenlos === undefined, joyn25)
+const ytEins = { id: 1, streams: [{ platform: 'youtube', url: 'https://www.youtube.com/watch?v=a', zugang: 'kostenlos', nurFolge: 1 }] } as unknown as Title
+const yt1 = termin('youtube', 1)
+const yt2 = termin('youtube', 2)
+const ytOhne = termin('youtube')
+schreibeKostenlosAuskunft([yt1, yt2, ytOhne], new Map([[1, ytEins]]))
+pruefe('nurFolge 1: Folge 1 desselben Anbieters ist kostenlos', yt1.kostenlos === true, yt1)
+pruefe('nurFolge 1: Folge 2 desselben Anbieters nicht', yt2.kostenlos === undefined, yt2)
+pruefe('nurFolge 1: Termin ohne Folgennummer nicht (nicht belegt)', ytOhne.kostenlos === undefined, ytOhne)
+const toggoZwei = { id: 1, watchLinks: [{ name: 'TOGGO', url: 'https://www.toggo.de/x', kind: 'stream', zugang: 'kostenlos', toggo: [{ staffel: 1, von: 1, bis: 2, ab: '2000-01-01T00:00', ende: '2100-01-01T00:00' }, { staffel: 2, von: 1, bis: 1, ab: '2000-01-01T00:00', ende: '2100-01-01T00:00' }] }] } as unknown as Title
+pruefe('TOGGO mit zwei Staffeln: Staffel 2 Folge 1 (durchgezählt 137) ist frei', terminKostenlos(toggoZwei, { ...termin('tv', 137, 'TOGGO'), staffelFolge: [2, 1] }))
+pruefe('TOGGO mit zwei Staffeln: Staffel 2 Folge 2 nicht', !terminKostenlos(toggoZwei, { ...termin('tv', 138, 'TOGGO'), staffelFolge: [2, 2] }))
+const ytVideo = { id: 1, streams: [{ platform: 'youtube', url: 'https://www.youtube.com/watch?v=b', zugang: 'kostenlos' }] } as unknown as Title
+pruefe('Einzelvideo ohne Nummer: Termin ohne Nummer ist frei, Folge 3 nicht', terminKostenlos(ytVideo, termin('youtube')) && !terminKostenlos(ytVideo, termin('youtube', 3)))
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

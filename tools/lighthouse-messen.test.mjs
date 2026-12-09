@@ -76,6 +76,9 @@ try {
   const json = JSON.parse(readFileSync(gut.ausgabe, 'utf8'))
   assert.equal(json.ergebnis.Kalender.lcp, 900, 'Median im Ausgabe-JSON')
   assert.equal(json.laeufe.Titel.length, 2, 'Einzelläufe im Ausgabe-JSON')
+  assert.deepEqual([json.profil, json.n, json.fehler], ['pr', 2, []], 'Kopffelder des Ausgabe-JSON: Profil, Läufe, keine Fehler')
+  assert.match(json.lighthouse, /^lighthouse@\d+\.\d+\.\d+$/, 'Lighthouse-Fassung im Ausgabe-JSON')
+  assert.match(readFileSync(gut.ausgabe, 'utf8'), /^\{\n  "profil": "pr",\n/, 'Ausgabe-JSON eingerückt (2 Leerzeichen)')
   assert.deepEqual(json.anfragen.Titel[1], [{ url: 'http://x/gross.json', bytes: 500000 }, { url: 'http://x/klein.js', bytes: 5 }], 'Anfrageliste je Lauf im Ausgabe-JSON, größte zuerst')
 
   // Gemessener LCP und Bytes davor je Lauf: im Protokoll und im Ausgabe-JSON; Cache-Gipfel gekennzeichnet, Grenzurteil unverändert (Exit 0).

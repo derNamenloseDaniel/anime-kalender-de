@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Deutsche Folgentitel für Baki, Bakugan und Oni
+untertitel: Wo TMDB sie führt und die Folgenzahl stimmt
+wartetAuf: "Bestandsbau nach PR zu fix/tmdb-banner-folgentitel-0912 (10009632 erst nach dem nächsten Wochenabruf der TMDB-Folgen). Probe: Baki (2) (551) trägt in public/data/folgen/551.json für alle 24 Folgen einen Titel, Oni (10020607) für alle 4, Strike Witches: Operation Victory Arrow (20650) für alle 3. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-09'

@@ -1,4 +1,5 @@
 import { addDays } from '../../shared/time.ts'
+import type { Release, Title } from '../../shared/types.ts'
 import type { NichtZugeordnet } from './sammel-unzugeordnet.ts'
 
 /** Ab wie vielen Tagen nach der Meldung ein Termin mit deutschem Ton im Kalender stehen muss. */
@@ -11,13 +12,62 @@ export interface OhneReleaseBefund {
 }
 
 /**
+ * Wege der Claude-Lesung, die kein Streaming sind: ihr Verlust ist kein fehlender Streaming-Termin (Disc, Fernsehen, Kino; `quellen.md`, 04.11.2026).
+ * Anlass 09.12.2026: 54 der 64 neuen Einträge waren Disc- und Fernsehmeldungen aus `bau/claude-termine.ts`, das jeden Verlust mit seinem Weg schreibt.
+ */
+const KEIN_STREAMING = new Set(['disc', 'tv', 'kino'])
+
+/** Streaming-Meldung? Ein Eintrag ohne Anbieter oder mit einem Anbieter außerhalb von Disc, Fernsehen und Kino zählt (fail closed). */
+export const istStreamingMeldung = (e: NichtZugeordnet): boolean => e.anbieter.length === 0 || e.anbieter.some((a) => !KEIN_STREAMING.has(a))
+
+/** Ein Termin des gebauten Kalenders, so weit der Wächter ihn braucht: Namen (Termin und Titel), Plattform, Starttag, Belege. */
+export interface KalenderTermin {
+  namen: string[]
+  platform: string
+  tag?: string
+  sources: string[]
+}
+
+/** Die Termine aus `public/data/releases.json` mit den Namen ihres Titels aus `public/data/titles.json`. */
+export function kalenderTermine(releases: Release[], titel: Title[]): KalenderTermin[] {
+  const jeId = new Map(titel.map((t) => [t.id, [t.titleDe, t.titleEn, t.titleRomaji]]))
+  return releases.map((r) => ({
+    namen: [r.name, ...(jeId.get(r.titleId) ?? [])].filter((n): n is string => Boolean(n)),
+    platform: r.platform,
+    tag: r.schedule?.firstEpisodeDate,
+    sources: r.sources ?? [],
+  }))
+}
+
+const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
+/** Kern des gemeldeten Namens ohne Staffel- oder Teilzusatz hinter einem Gedankenstrich („Berserk – Part 2“ → „berserk“). */
+const kernName = (titel: string): string => glatt(titel.split(/\s[–-]\s/)[0]!)
+
+/**
+ * **Steht die Meldung schon als Termin im Kalender?** Die Claude-Lesung zählt eine Meldung als Verlust, wenn sie den Staffelzusatz keinem Titel
+ * zuordnet; der Termin steht oft trotzdem da (Shaman King – Staffel 4, Berserk – Part 2: Handeintrag mit diesem Artikel als Beleg; Goblin Slayer
+ * Staffel 2: Termin aus einem anderen Artikel am selben Tag). Belegt heißt: ein Name des Termins oder seines Titels beginnt mit dem Kern der
+ * Meldung, und der Termin nennt den Artikel als Beleg oder startet am gemeldeten Tag beim gemeldeten Anbieter. Ein Einzelartikel trägt statt
+ * eines Titels die Überschrift („RTL+ nimmt drei beliebte Anime-Klassiker …“): ihn belegt jeder Termin mit dem Artikel als Beleg; was davon
+ * fehlt, steht mit eigenem Titel aus der Claude-Lesung auf der Liste (Die Biene Maja).
+ */
+export function belegtDurchTermin(e: NichtZugeordnet, termine: KalenderTermin[]): boolean {
+  if (e.quelle === 'Einzelartikel' && termine.some((t) => t.sources.includes(e.artikel))) return true
+  const kern = kernName(e.titel)
+  if (kern.length < 3) return false
+  return termine.some((t) => t.namen.some((n) => glatt(n).startsWith(kern)) && (t.sources.includes(e.artikel) || (t.tag === e.tag && e.anbieter.includes(t.platform))))
+}
+
+/**
  * **Meldungen mit Termin und deutschem Ton, die nach `FRIST_TAGE` Tagen noch kein Release haben** (Bass X Machina: Anime2You meldete den
  * 03.11. am 21.08., der Bau verwarf die Meldung 74 Tage lang still). `liste` ist `data/proposals/nicht-zugeordnet.json`, `gemeldetAm`
- * liefert den Meldetag je Artikeladresse (`anime2you.json`, `publishedAt`), `heute` der Stand der Liste.
+ * liefert den Meldetag je Artikeladresse (`anime2you.json`, `publishedAt`), `heute` der Stand der Liste, `termine` der gebaute Kalender.
+ * Es zählen nur Streaming-Meldungen, die kein Termin belegt.
  */
-export function ueberfaelligOhneRelease(liste: NichtZugeordnet[], gemeldetAm: Map<string, string>, heute: string): OhneReleaseBefund[] {
+export function ueberfaelligOhneRelease(liste: NichtZugeordnet[], gemeldetAm: Map<string, string>, heute: string, termine: KalenderTermin[]): OhneReleaseBefund[] {
   const grenze = addDays(heute, -FRIST_TAGE)
   return liste
+    .filter((eintrag) => istStreamingMeldung(eintrag) && !belegtDurchTermin(eintrag, termine))
     .map((eintrag) => ({ eintrag, gemeldetAm: gemeldetAm.get(eintrag.artikel) }))
     .filter((b) => b.gemeldetAm === undefined || b.gemeldetAm < grenze)
 }

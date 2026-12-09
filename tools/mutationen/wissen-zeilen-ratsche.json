@@ -1,0 +1,19 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:82 Dateiende: > zu >=", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "bis > zeilen.length", "ersetze": "bis >= zeilen.length" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:82 Dateiende: Zeile +1 erlaubt", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "bis > zeilen.length", "ersetze": "bis > zeilen.length + 1" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:82 Zeile 0 nicht tot", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "von < 1 || ", "ersetze": "" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:82 umgekehrter Bereich nicht tot", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "bis < von || ", "ersetze": "" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:34 Spielraum +1", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "SPIELRAUM = 2", "ersetze": "SPIELRAUM = 3" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:34 Spielraum -1", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "SPIELRAUM = 2", "ersetze": "SPIELRAUM = 1" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:60 beidseitiger Bezeichner wird gewertet", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "a && b ? null : (a ?? b)", "ersetze": "a ?? b" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:64 ganzes Wort entfällt", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "(?<![\\\\w$])${name", "ersetze": "${name" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:74 Codezaun wird mitgezählt", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "if (imZaun) return", "ersetze": "if (false) return" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:77 Repo-Ordner-Filter entfällt", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "!b || !ANFAENGE.some((a) => b[1].startsWith(a))", "ersetze": "!b" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:80 fehlende Datei zählt als tot", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "aus.fehlt.push(eintrag); continue", "ersetze": "aus.tot.push(eintrag); continue" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:84 Liste: nur ein Teil muss passen", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "br.every(", "ersetze": "br.some(" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:93 Ratsche: rot erst über Grenze+1", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "rot: k.some((n) => stand[n] > grenze[n])", "ersetze": "rot: k.some((n) => stand[n] > grenze[n] + 1)" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:92 Ratsche: nur tot geprüft", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "const k = ['tot', 'verrutscht']\n  return { rot", "ersetze": "const k = ['tot']\n  return { rot" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:97 Festschreiben hebt (max)", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "tot: Math.min(", "ersetze": "tot: Math.max(" }], "tests": ["tools/wissen-zeilen.test.mjs"] },
+  { "name": "wissen-zeilen.mjs:102 Basisvergleich >=", "aenderungen": [{ "datei": "tools/wissen-zeilen.mjs", "suche": "grenze[n] > basis[n]", "ersetze": "grenze[n] >= basis[n]" }], "tests": ["tools/wissen-zeilen.test.mjs"] }
+]

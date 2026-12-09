@@ -1,5 +1,6 @@
 import type { Title, WatchLink } from '../../shared/types.ts'
 import { adresseIstOmu } from '../../shared/omu-adresse.ts'
+import { dubVorschauDeutsch } from '../../shared/akibapass-vorschau.ts'
 
 /**
  * **Die Sprache eines Akibapass-Wegs steht auf der Produktseite** (Daniel, 28.11.2026, Call of the Night S1:
@@ -69,6 +70,16 @@ export function spracheAusSeite(html: string): AkibapassSprache {
   return 'offen'
 }
 
+/**
+ * Sprache eines Wegs aus Seite und Adresse: zuerst die Seite (`spracheAusSeite`); bleibt sie offen, belegt eine Dub-Vorschau
+ * (`/exklusive-dub-previews/…-de` oder „(DE)“ im Seitentitel) Deutsch. Banana Fish S1E01 stand am 28.11.2026 so auf „offen“:
+ * Die Vorschauseite hat keine Zeile „Sprache: … / Untertitel: …“ (Daniel, 09.12.2026).
+ */
+export function spracheAusWeg(url: string, html: string): AkibapassSprache {
+  const seite = spracheAusSeite(html)
+  return seite === 'offen' && dubVorschauDeutsch(url, html) ? 'de' : seite
+}
+
 /** „Enthält alle 13 Episoden der Season 1“ → 13; ohne diesen Satz undefined. */
 export function folgenAusSeite(html: string): number | undefined {
   const n = Number(/Enthält alle (\d{1,4}) Episoden?/i.exec(seitenText(html))?.[1])
@@ -78,7 +89,7 @@ export function folgenAusSeite(html: string): number | undefined {
 export type Anwendung = { gesetzt: number; ohneFolgenzahl: number; abweichend: number }
 
 /**
- * Trägt belegtes Deutsch als `dubRanges` ein: Folgen 1 bis zur Zahl, die die Produktseite nennt („Enthält alle N Episoden“), sonst bis `episodes` des Titels.
+ * Trägt belegtes Deutsch als `dubRanges` ein: ein Weg mit `nurFolge` nur diese Folge; sonst Folgen 1 bis zur Zahl, die die Produktseite nennt („Enthält alle N Episoden“), sonst bis `episodes` des Titels.
  * Fehlt beides, bleibt der Weg offen (`ohneFolgenzahl`); nennt die Seite eine andere Zahl als der Titel (etwa ein Teil einer Staffel), ebenso (`abweichend`).
  * Ein Weg mit eigener Angabe und ein OmU-Pfad bleiben unberührt.
  */
@@ -88,7 +99,15 @@ export function setzeAkibapassSprache(titles: Iterable<Title>, datei: AkibapassD
     for (const w of t.watchLinks ?? []) {
       if (!istAkibapassWeg(w) || w.dubRanges?.length || adresseIstOmu(w.url)) continue
       const e = datei.seiten[w.url]
-      if (e?.sprache !== 'de') continue
+      // Ein schon geholter Befund „offen“ an einer Dub-Vorschau mit `-de` gilt nach derselben Regel wie im Sammler (`spracheAusWeg`).
+      const sprache = e?.sprache === 'offen' && dubVorschauDeutsch(w.url) ? 'de' : e?.sprache
+      if (sprache !== 'de') continue
+      // Ein Weg zu einer einzelnen Folge (Dub-Vorschau) belegt nur diese Folge, nie die ganze Staffel.
+      if (w.nurFolge != null) {
+        w.dubRanges = [{ from: w.nurFolge, to: w.nurFolge, dub: true }]
+        z.gesetzt++
+        continue
+      }
       const zahl = e.episoden ?? t.episodes
       if (!zahl) { z.ohneFolgenzahl++; continue } // keine erfundene Folgenzahl
       if (e.episoden && t.episodes && e.episoden !== t.episodes) { z.abweichend++; continue }
@@ -133,7 +152,7 @@ export async function holeAkibapassSeiten(urls: string[], abruf: Abruf, heute: s
       if (antwort.status !== 200) { warn(`${url}: HTTP ${antwort.status}`); continue }
       const html = await antwort.text()
       const episoden = folgenAusSeite(html)
-      seiten[url] = { sprache: spracheAusSeite(html), am: heute, ...(episoden ? { episoden } : {}) }
+      seiten[url] = { sprache: spracheAusWeg(url, html), am: heute, ...(episoden ? { episoden } : {}) }
       z.geholt++
     } catch (fehler) {
       warn(`${url}: ${(fehler as Error).message}`)

@@ -10,6 +10,7 @@
  * Netflix-Eintrag nichts; wer die Folge bei ZDF frei sehen kann, will das oben
  * stehen haben.
  */
+import { istAkibapassDubVorschau } from './akibapass-vorschau.ts'
 
 /** Streaming, unterteilt nach dem, was es kostet. */
 /**
@@ -168,6 +169,8 @@ export function zugangsart(
    */
   if (url && /amazon\.[a-z.]+\/s\?/i.test(url)) return 'unbekannt'
 
+  // Akibapass-Dub-Vorschauen sind ohne Login und Zahlung spielbar („Jetzt kostenlos schauen!“, Daniel 09.12.2026, Banana Fish).
+  if (kern === 'akibapass' && istAkibapassDubVorschau(url)) return 'kostenlos'
   if (KOSTENLOS.has(kern)) return 'kostenlos'
   if (ABO.has(kern)) return 'abo'
   return 'abo'

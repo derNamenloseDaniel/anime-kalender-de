@@ -3,7 +3,7 @@
  * die Seite sagt „mit deutscher Synchronisation. Sprache: Deutsch / Untertitel: keine“; S2 ist OmU und bleibt es). Läuft in `check:logic`, kein Netz.
  */
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
-import { todayIso } from '../shared/time.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { schreibeKostenlosAuskunft } from './bau/10-termine.ts'
 import { kostenloseFolgen, kostenlosEtikett, terminKostenlos } from '../shared/kostenlos.ts'
 import { istDeutschBelegt } from './lib/deutsch-belegt.ts'
@@ -187,8 +187,10 @@ const netflix = { slug: 'banana-fish-netflix', titleId: 100388, platform: 'netfl
 pruefe('Netflix-Termin bleibt „Synchro offen“ trotz deutscher Vorschau bei Akibapass', !istDeutschBelegt(netflix, bf), netflix)
 
 /* „Heute kostenlos“ nur am Termin, dessen Anbieter und Folge der freie Weg selbst abdeckt (Prüfer-Auflage PR 6371, Dirigent 09.12.2026). */
+const HEUTE = '2026-12-10'
+const echteUhr = festeUhr(`${HEUTE}T10:00:00Z`)
 const termin = (platform: string, episode?: number, sender?: string): ReleaseEvent =>
-  ({ id: `e-${platform}-${episode}`, releaseSlug: 'r', titleId: 1, date: todayIso(), releaseType: 'weekly', platform, sender, episode, name: 'X' }) as unknown as ReleaseEvent
+  ({ id: `e-${platform}-${episode}`, releaseSlug: 'r', titleId: 1, date: HEUTE, releaseType: 'weekly', platform, sender, episode, name: 'X' }) as unknown as ReleaseEvent
 const nfHeute = { ...termin('netflix', 1), titleId: 100388 }
 schreibeKostenlosAuskunft([nfHeute], new Map([[100388, bf]]))
 pruefe('Netflix-Abo-Termin heute bekommt kein „kostenlos“ durch die Akibapass-Vorschau (Folge 1)', nfHeute.kostenlos === undefined, nfHeute)
@@ -218,7 +220,8 @@ const bfMitYoutube = { ...bf, watchLinks: [...bf.watchLinks!, { name: 'YouTube',
 const nfMitYoutube = { ...termin('netflix', 1), titleId: 100388 }
 schreibeKostenlosAuskunft([nfMitYoutube], new Map([[100388, bfMitYoutube]]))
 pruefe('Netflix-Termin heute: auch ein freier Weg eines anderen Anbieters setzt kein „kostenlos“', nfMitYoutube.kostenlos === undefined, nfMitYoutube)
-pruefe('Filter der Oberfläche zählt die Vorschau weiter als freie Folge', bf.watchLinks!.length === 1 && kostenloseFolgen(bf, `${todayIso()}T12:00`)?.frei === 1)
+echteUhr()
+pruefe('Filter der Oberfläche zählt die Vorschau weiter als freie Folge', bf.watchLinks!.length === 1 && kostenloseFolgen(bf, `${HEUTE}T12:00`)?.frei === 1)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

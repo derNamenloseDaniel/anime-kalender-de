@@ -17,16 +17,18 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
 }
 
 export function providerToPlatform(name: string): PlatformId | undefined {
-  const n = name.toLowerCase()
-  if (n.includes('crunchyroll')) return 'crunchyroll'
-  if (n.includes('netflix')) return 'netflix'
-  if (n.includes('disney')) return 'disneyplus'
-  if (n.includes('amazon') || n.includes('prime video')) return 'primevideo'
-  if (n.includes('animation digital network') || n === 'adn') return 'adn'
-  if (n.includes('wow')) return 'wow'
-  if (n.includes('joyn')) return 'joyn'
-  if (n.includes('rtl')) return 'rtlplus'
-  if (n.includes('aniverse')) return 'aniverse'
+  const n = name.toLowerCase().trim()
+  // Nur ganze Wörter: „Artlife“, „RTL2 Pop“, „Rejoyn TV“ sind keine Plattform; „WOW Presents Plus“ ist nicht Sky WOW.
+  const wort = (w: string) => new RegExp(`(?<![a-z0-9])${w}(?![a-z0-9])`).test(n)
+  if (wort('crunchyroll')) return 'crunchyroll'
+  if (wort('netflix')) return 'netflix'
+  if (wort('disney')) return 'disneyplus'
+  if (wort('amazon') || wort('prime video')) return 'primevideo'
+  if (wort('animation digital network') || n === 'adn') return 'adn'
+  if (n === 'wow') return 'wow'
+  if (wort('joyn')) return 'joyn'
+  if (wort('rtl')) return 'rtlplus'
+  if (wort('aniverse')) return 'aniverse'
   return undefined
 }
 

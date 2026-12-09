@@ -56,6 +56,9 @@ const schreibe = (w, quelle, grenze, zeilen) => {
   writeFileSync(join(w, 'q.ts'), quelle)
   writeFileSync(join(w, 'tools', 'mutationen', 'l.json'), text([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: zeilen[0] }, { name: 'f', datei: 'q.ts', suche: 'eins', ersetze: 'X', zeile: zeilen[1] }]))
   writeFileSync(join(w, VERRUTSCHT_PFAD), text(grenze))
+  // Zwei Listen auf eine fehlende Quelldatei: kein Wurf, kein Treffer (die tote Datei meldet ankerFehler).
+  writeFileSync(join(w, 'tools', 'mutationen', 'weg1.json'), text([{ name: 'w', datei: 'fehlt.ts', suche: 'eins', ersetze: 'X', zeile: 5 }]))
+  writeFileSync(join(w, 'tools', 'mutationen', 'weg2.json'), text([{ name: 'w', datei: 'fehlt2.ts', suche: 'eins', ersetze: 'X', zeile: 7 }]))
 }
 try {
   const quelle = join(wurzelOrdner, 'quelle')
@@ -67,7 +70,7 @@ try {
   gitT(['commit', '-q', '-m', 'x'], quelle)
   git(['clone', '-q', pathToFileURL(quelle).href, klon], wurzelOrdner)
   const sauber = verrutschtBestand(klon, {})
-  pruefe('Wegwerf-Repo: Anker passen, Ist 0, Basis main = grün', sauber.rot.length === 0 && sauber.ist['l.json'] === 0 && sauber.basis !== null)
+  pruefe('Wegwerf-Repo: Anker passen, Ist 0, Basis main = grün', sauber.rot.length === 0 && sauber.ist['l.json'] === 0 && sauber.ist['weg1.json'] === 0 && sauber.ist['weg2.json'] === 0 && sauber.basis !== null)
   schreibe(klon, 'neu\neins\nzwei\ndrei\n', {}, [3, 1])
   const schief = verrutschtBestand(klon, {})
   pruefe('Wegwerf-Repo: Zeile in die Quelle eingefügt, Liste nicht nachgezogen = rot (beide Anker verrutscht)', schief.ist['l.json'] === 2 && schief.rot.length === 1)

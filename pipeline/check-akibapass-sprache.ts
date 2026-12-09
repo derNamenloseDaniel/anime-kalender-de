@@ -153,7 +153,12 @@ pruefe('Seite sagt OmU, Vorschau-Adresse mit „-de“: Seite gewinnt', spracheA
 pruefe('istAkibapassDubVorschau: Vorschau-Pfad ja, Produktseite nein, kaputte Adresse nein', istAkibapassDubVorschau(BF) && !istAkibapassDubVorschau('https://www.akibapass.tv/products/x-de') && !istAkibapassDubVorschau('kein url') && !istAkibapassDubVorschau(undefined))
 pruefe('dubVorschauDeutsch: „-de“ mit Schrägstrich am Ende, ohne Seite', dubVorschauDeutsch(`${BF}/`) && !dubVorschauDeutsch('https://www.akibapass.tv/exklusive-dub-previews/videos/x-omu'))
 const geholtBF = await holeAkibapassSeiten([BF], { holeRobots: async () => '', holeSeite: async () => ({ status: 200, text: async () => BF_SEITE }), pause: async () => {} }, '2026-12-09', () => {})
-pruefe('Sammler: Vorschauseite landet als de in der Datei', geholtBF.seiten[BF]?.sprache === 'de', geholtBF.seiten)
+pruefe('Sammler: Vorschauseite landet als de in der Datei, mit Abrufdatum', geholtBF.seiten[BF]?.sprache === 'de' && geholtBF.seiten[BF]?.am === '2026-12-09' && !('episoden' in geholtBF.seiten[BF]), geholtBF.seiten)
+const OHNE_DE = 'https://www.akibapass.tv/exklusive-dub-previews/videos/x-s1e01'
+const geholtTitel = await holeAkibapassSeiten([OHNE_DE], { holeRobots: async () => '', holeSeite: async () => ({ status: 200, text: async () => `${BF_SEITE}<p>Enthält alle 24 Episoden</p>` }), pause: async () => {} }, '2026-12-09', () => {})
+pruefe('Sammler: Vorschau ohne „-de“, „(DE)“ im Seitentitel → de, Folgenzahl der Seite bleibt', geholtTitel.seiten[OHNE_DE]?.sprache === 'de' && geholtTitel.seiten[OHNE_DE]?.episoden === 24, geholtTitel.seiten)
+pruefe('„(DE)“ nur in einer <h1> → de', spracheAusWeg(OHNE_DE, '<h1 class="t"><span>X (DE)</span></h1>') === 'de')
+pruefe('Vorschau ohne „-de“ und ohne Seite: nein, ohne Absturz', !dubVorschauDeutsch(OHNE_DE))
 
 /* Vorschau zählt nicht als Stream: nurFolge 1 belegt Deutsch nur für Folge 1, nicht für die 24 Folgen des Titels. */
 const banana = (): Title => ({ id: 100388, episodes: 24, streams: [], watchLinks: [{ name: 'Akibapass', url: BF, kind: 'stream', nurFolge: 1, zugang: 'kostenlos' }] }) as unknown as Title

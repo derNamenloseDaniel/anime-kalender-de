@@ -1074,3 +1074,4 @@ pipeline/check-lib-direkt-q.ts
 pipeline/check-tmdb-anbieter-wortgrenze.ts
 pipeline/check-lib-direkt-ad.ts
 pipeline/check-lib-direkt-ae.ts
+pipeline/check-folgentitel-gegenprobe.ts

@@ -11,16 +11,6 @@ tools/amazon-diagnose.js # Altbestand 12.11.2026, Test fehlt
 tools/amazon-gti-trocken.ts # Altbestand 12.11.2026, Test fehlt
 tools/amazon-kennungen-messen.js # Altbestand 12.11.2026, Test fehlt
 tools/amazon-regex-kosten.js # Altbestand 12.11.2026, Test fehlt
-tools/amazon-startseite-pruefen.cjs # Altbestand 12.11.2026, Test fehlt
-tools/angebot-wellen-messen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/anilist-links-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-duell.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-filterfenster.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-hover-weitere.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-saison-chip.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-trefferprobe.mjs # Altbestand 12.11.2026, Test fehlt
-tools/ansicht-tv-reihe.mjs # Altbestand 12.11.2026, Test fehlt
-tools/apple-tonspur-gegenprobe.mjs # Altbestand 12.11.2026, Test fehlt
 tools/arbeiterpool-pruefung.mjs # Altbestand 12.11.2026, Test fehlt
 tools/bereich-auge-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/bestand-db.mjs # Altbestand 12.11.2026, Test fehlt

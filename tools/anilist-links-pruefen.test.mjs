@@ -1,0 +1,74 @@
+/**
+ * Test für tools/anilist-links-pruefen.mjs (Messung: passt die Crunchyroll-Adresse zum Titel; überbelegte einstufige Serien): Kindprozess mit
+ * Wegwerf-Wurzel als Arbeitsordner, denn das Werkzeug liest feste relative Pfade (`public/data/titles.json`, `data/cr-katalog-de.json`).
+ * Fixture mit erfundenen Titeln; Soll-Zeilen von Hand gezählt (Ähnlichkeit = gemeinsame Wörter / größere Wortmenge, Grenze: unter 0,6 verdächtig).
+ */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const WERKZEUG = new URL('./anilist-links-pruefen.mjs', import.meta.url).pathname
+const cr = (serie) => ({ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${serie}/slug` })
+
+function lauf(titles, eintraege) {
+  const wurzel = mkdtempSync(join(tmpdir(), 'anilist-links-'))
+  try {
+    mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
+    mkdirSync(join(wurzel, 'data'))
+    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify(titles))
+    writeFileSync(join(wurzel, 'data', 'cr-katalog-de.json'), JSON.stringify({ eintraege }))
+    const r = spawnSync(process.execPath, [WERKZEUG], { cwd: wurzel, encoding: 'utf8', timeout: 30_000, windowsHide: true })
+    return { status: r.status, zeilen: r.stdout.split('\n'), fehler: r.stderr }
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
+const katalog = [
+  { id: 'GAAA1', titel: 'Tokyo Revengers', staffeln: 1, folgen: 24 },
+  { id: 'GBBB2', titel: 'Totally Other', staffeln: 1, folgen: 12 },
+  { id: 'GCCC3', titel: 'Overfull Show', staffeln: 1, folgen: 24 },
+  { id: 'GDDD4', titel: 'Spice and Wolf', staffeln: 1, folgen: 25 },
+  { id: 'GEEE5', titel: 'One Two', staffeln: 1, folgen: 12 },
+  { id: 'GFFF6', titel: 'The Rock Show', staffeln: 1, folgen: 12 },
+  { id: 'GGGG7', titel: 'Beta Show', staffeln: 2, folgen: 24 },
+  { id: 'GHHH8', titel: 'Beta Show', staffeln: 1, folgen: 24 },
+]
+const titles = [
+  { id: 1, titleEn: 'Tokyo Revengers', streams: [cr('GAAA1')], episodes: 24 },
+  { id: 2, titleEn: 'Foo Bar Baz', titleDe: 'Quux', streams: [cr('GBBB2')] },
+  { id: 3, titleEn: 'Spice and Wolf Merchant Meets', streams: [cr('GDDD4')] }, // 3 von 5 Wörtern = 0,6: genau auf der Grenze, nicht verdächtig
+  { id: 4, titleEn: 'One Two Three Four', streams: [cr('GEEE5')] }, // 2 von 4 = 0,5: verdächtig
+  { id: 5, titleEn: 'Zzz Yyy', titleDe: 'Season Rock Show', streams: [cr('GFFF6')] }, // titleEn passt nicht, titleDe schon („Season“ und „The“ zählen nicht)
+  { id: 6, titleEn: 'Nur Netflix', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }] },
+  { id: 7, titleEn: 'Ohne Serienkennung', streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/watch/xyz' }] },
+  { id: 8, titleEn: 'Nicht im Katalog', streams: [cr('GZZZ9')] },
+  { id: 10, titleEn: 'Overfull Show', streams: [cr('GCCC3')], episodes: 24 },
+  { id: 11, titleEn: 'Overfull Show', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/2' }, cr('GCCC3')], episodes: 12 }, // erster Stream ist Netflix
+  { id: 12, titleEn: 'Beta Show', streams: [cr('GGGG7')], episodes: 60 }, // zwei Staffeln: nie überbelegt
+  { id: 13, titleEn: 'Beta Show', streams: [cr('GGGG7')], episodes: 40 },
+  { id: 14, titleEn: 'Beta Show', streams: [cr('GHHH8')], episodes: 12 }, // Summe 24 = Katalog: nicht überbelegt
+  { id: 15, titleEn: 'Beta Show', streams: [cr('GHHH8')], episodes: 12 },
+]
+
+const r = lauf({ titles }, katalog)
+assert.equal(r.status, 0, `Exit 0 (stderr: ${r.fehler.slice(0, 200)})`)
+assert.deepEqual(r.zeilen, [
+  'Crunchyroll-Wege mit Katalogeintrag: 11 | ohne Katalogeintrag: 1 | verdächtig: 2',
+  '2 | Foo Bar Baz | → | Totally Other | GBBB2 | 0.00',
+  '4 | One Two Three Four | → | One Two | GEEE5 | 0.50',
+  'ÜBERBELEGT GCCC3 Overfull Show | Katalog 24 | Summe 36 | 10, 11',
+  'Überbelegte Serien: 1',
+  '',
+])
+
+// Eingabe als nackte Liste (statt { titles }); 61 Verdächtige: die Ausgabe zeigt nur 60 Zeilen, die Zahl nennt alle.
+const viele = Array.from({ length: 61 }, (_, i) => ({ id: 100 + i, titleEn: 'Foo Bar Baz', streams: [cr('GBBB2')] }))
+const r61 = lauf(viele, katalog)
+assert.equal(r61.status, 0)
+assert.equal(r61.zeilen[0], 'Crunchyroll-Wege mit Katalogeintrag: 61 | ohne Katalogeintrag: 0 | verdächtig: 61')
+assert.equal(r61.zeilen.filter((z) => z.includes('| GBBB2 |')).length, 60, 'höchstens 60 Verdachtszeilen')
+assert.equal(r61.zeilen.at(-2), 'Überbelegte Serien: 0')
+console.log('anilist-links-pruefen.test: ok')

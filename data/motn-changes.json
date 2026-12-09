@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 15
+    "2026-12": 18
   },
   "gesehen": {
     "26341901:netflix": {
@@ -3651,8 +3651,9 @@
       "imdbId": "tt4156586",
       "tmdbId": "tv/64068",
       "dienst": "prime",
-      "am": "2026-09-07",
-      "deutsch": false
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:1537:prime": {
       "art": "removed",
@@ -4901,8 +4902,9 @@
       "imdbId": "tt26749347",
       "tmdbId": "tv/222913",
       "dienst": "prime",
-      "am": "2026-09-26",
-      "deutsch": false
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:31341:prime": {
       "art": "removed",
@@ -8117,8 +8119,9 @@
       "imdbId": "tt8083424",
       "tmdbId": "tv/220602",
       "dienst": "prime",
-      "am": "2026-10-11",
-      "deutsch": false
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "new:5461252:prime": {
       "art": "new",
@@ -11144,8 +11147,8 @@
       "imdbId": "tt10569934",
       "tmdbId": "tv/218589",
       "dienst": "prime",
-      "am": "2026-11-26",
-      "deutsch": false,
+      "am": "2026-12-08",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:19909462:prime": {
@@ -13949,7 +13952,7 @@
       "imdbId": "tt15135662",
       "tmdbId": "tv/154076",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-08",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -18658,7 +18661,7 @@
       "tmdbId": "tv/211675",
       "dienst": "prime",
       "am": "2026-12-08",
-      "deutsch": false,
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:2777:prime": {
@@ -18770,7 +18773,205 @@
       "am": "2026-12-07",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:8237828:prime": {
+      "art": "new",
+      "titel": "Sphinx",
+      "originalTitel": "Sphinx",
+      "imdbId": "tt26474663",
+      "tmdbId": "tv/242953",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:19978644:prime": {
+      "art": "new",
+      "titel": "Angels",
+      "originalTitel": "Angels",
+      "imdbId": "tt12930666",
+      "tmdbId": "tv/251607",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:40413:prime": {
+      "art": "new",
+      "titel": "Shadowlands",
+      "originalTitel": "Shadowlands",
+      "imdbId": "tt6240094",
+      "tmdbId": "tv/81299",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27520030:prime": {
+      "art": "removed",
+      "titel": "Final Table",
+      "originalTitel": "파이널 테이블",
+      "imdbId": "tt49692512",
+      "tmdbId": "tv/316702",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19773:prime": {
+      "art": "removed",
+      "titel": "Pretty Little Liars",
+      "originalTitel": "Tatlı Küçük Yalancılar",
+      "imdbId": "tt4901120",
+      "tmdbId": "tv/64000",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:18101182:prime": {
+      "art": "removed",
+      "titel": "Tokyo Salad Bowl",
+      "originalTitel": "東京サラダボウル",
+      "imdbId": "tt35435312",
+      "tmdbId": "tv/274008",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:29438:prime": {
+      "art": "removed",
+      "titel": "Life's Punchline",
+      "originalTitel": "コントが始まる",
+      "imdbId": "tt15073094",
+      "tmdbId": "tv/121854",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:38835:prime": {
+      "art": "removed",
+      "titel": "Thus Spoke Kishibe Rohan",
+      "originalTitel": "岸辺露伴は動かない",
+      "imdbId": "tt13280486",
+      "tmdbId": "tv/112752",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:25868359:prime": {
+      "art": "removed",
+      "titel": "Deleting [Me] – Chain of Revenge",
+      "originalTitel": "Kesenai Watashi - fukushû no rensa -",
+      "imdbId": "tt30803477",
+      "tmdbId": "tv/241743",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27759115:prime": {
+      "art": "removed",
+      "titel": "10 PM",
+      "originalTitel": "10 PM",
+      "imdbId": "tt38624810",
+      "tmdbId": "tv/276138",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:25928004:prime": {
+      "art": "removed",
+      "titel": "Die Bülent Ceylan Show",
+      "originalTitel": "Die Bülent Ceylan Show",
+      "imdbId": "tt1842025",
+      "tmdbId": "tv/108504",
+      "dienst": "prime",
+      "am": "2026-12-09",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:13241:prime": {
+      "art": "removed",
+      "titel": "Blue Murder",
+      "originalTitel": "Blue Murder",
+      "imdbId": "tt0364797",
+      "tmdbId": "tv/13955",
+      "dienst": "prime",
+      "am": "2026-12-08",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:25879900:netflix": {
+      "art": "removed",
+      "titel": "PrAsecutor",
+      "originalTitel": "ПрAкурор",
+      "imdbId": "tt21997132",
+      "tmdbId": "tv/309653",
+      "dienst": "netflix",
+      "am": "2026-12-08",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:332:disney": {
+      "art": "removed",
+      "titel": "This Is Us",
+      "originalTitel": "This Is Us",
+      "imdbId": "tt5555260",
+      "tmdbId": "tv/67136",
+      "dienst": "disney",
+      "am": "2026-12-08",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:386:disney": {
+      "art": "removed",
+      "titel": "American Dad!",
+      "originalTitel": "American Dad!",
+      "imdbId": "tt0397306",
+      "tmdbId": "tv/1433",
+      "dienst": "disney",
+      "am": "2026-12-08",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:591:disney": {
+      "art": "removed",
+      "titel": "The Orville",
+      "originalTitel": "The Orville",
+      "imdbId": "tt5691552",
+      "tmdbId": "tv/71738",
+      "dienst": "disney",
+      "am": "2026-12-08",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:103:disney": {
+      "art": "removed",
+      "titel": "The Simpsons",
+      "originalTitel": "The Simpsons",
+      "imdbId": "tt0096697",
+      "tmdbId": "tv/456",
+      "dienst": "disney",
+      "am": "2026-12-08",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:2208:disney": {
+      "art": "removed",
+      "titel": "Chip 'n' Dale Rescue Rangers",
+      "originalTitel": "Chip 'n' Dale Rescue Rangers",
+      "imdbId": "tt0096557",
+      "tmdbId": "tv/1615",
+      "dienst": "disney",
+      "am": "2026-12-08",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-08T04:13:43.427Z"
+  "fetchedAt": "2026-12-09T04:12:56.798Z"
 }

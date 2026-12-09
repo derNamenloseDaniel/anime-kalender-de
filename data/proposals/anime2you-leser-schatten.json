@@ -1549,19 +1549,19 @@
     },
     {
       "am": "2026-12-09",
-      "leser": 236,
-      "verglichen": 179,
-      "gleich": 176,
+      "leser": 242,
+      "verglichen": 183,
+      "gleich": 180,
       "abweichend": 3,
-      "nurLeser": 57,
-      "nurClaude": 46,
-      "quote": 0.0168,
+      "nurLeser": 59,
+      "nurClaude": 48,
+      "quote": 0.0164,
       "belastbar": 50,
       "widerspruch": 1,
-      "deutschJa": 151,
+      "deutschJa": 163,
       "ausgelassen": {
-        "kein genauer Tag": 57,
-        "Tag nicht genannt (tag-der-meldung)": 109,
+        "kein genauer Tag": 51,
+        "Tag nicht genannt (tag-der-meldung)": 121,
         "Anbieter nicht eindeutig": 4,
         "Tag nicht genannt (abgeleitet-kw)": 16
       },
@@ -1934,7 +1934,7 @@
           "tag": "2026-12-10"
         }
       ],
-      "faelleGekappt": 46
+      "faelleGekappt": 50
     }
   ]
 }

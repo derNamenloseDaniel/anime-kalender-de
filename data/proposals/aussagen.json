@@ -1,15 +1,11 @@
 {
   "format": 2,
-  "stand": "2026-12-08",
+  "stand": "2026-12-09",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 28,
-    "artikel-abgang-uebersprungen": 2,
-    "stream-anbieter-ohne-plattform": 12,
-    "tv-zeile-unlesbar": 3,
-    "block-datum-nicht-lesbar": 5,
-    "stream-noch-nicht-verfuegbar": 2,
-    "artikel-mit-einer-aussage-verworfen": 1
+    "block-ohne-felder-und-tag": 22,
+    "artikel-abgang-uebersprungen": 1,
+    "stream-anbieter-ohne-plattform": 10
   },
   "aussagen": [
     {
@@ -675,222 +671,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 293
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|Berserk of Gluttony|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "340a790a5dd3",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Berserk of Gluttony",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Berserk of Gluttony« – Staffel 2\nStart: 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
-        "zuordnung": {
-          "anilistId": 211495,
-          "name": "Berserk of Gluttony Season 2",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 246
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|EAT-MAN||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "ae9b97f576a2",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "EAT-MAN",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»EAT-MAN«\nStart: unbekannt\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 1704,
-          "name": "EAT-MAN",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 316
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|Everyone’s Darling Has a Secret||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "2404f1c477ac",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Everyone’s Darling Has a Secret",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Everyone’s Darling Has a Secret«\nStart: April 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 217457,
-          "name": "Everyone’s Darling Has a Secret",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2027-04",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 231
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|Teenage Mercenary||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "8edc06db5111",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Teenage Mercenary",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Teenage Mercenary«\nStart: 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 194724,
-          "name": "Teenage Mercenary",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 278
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|The Boxer||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "93309fa69f1c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Boxer",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»The Boxer«\nStart: unbekannt\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 163794,
-          "name": "The Boxer",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 261
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/|The Remarried Empress||start|crunchyroll",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "47e0cd2e1392",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/",
-          "veroeffentlicht": "2026-10-09",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Remarried Empress",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll"
-        ],
-        "deutsch": "nein",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»The Remarried Empress«\nStart: 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "zuordnung": {
-          "anilistId": 218025,
-          "name": "The Remarried Empress",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 297
       }
     },
     {
@@ -9315,6 +9095,476 @@
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-filme-werbefrei-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wie der Wind sich hebt",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Wie der Wind sich hebt«\nLaufzeit: 122 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 16662,
+          "name": "Wie der Wind sich hebt",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 346
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/|Blood-C||start|primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "98b6b0cbd161",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+          "veroeffentlicht": "2026-12-08",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Blood-C",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-08",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Blood-C«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 10490,
+          "name": "Blood-C: Die Serie",
+          "wie": "name-genau",
+          "abstandTage": 5632
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 375
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/|Hanasaku Iroha: Home Sweet Home||start|primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "88657c0ec421",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+          "veroeffentlicht": "2026-12-08",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Hanasaku Iroha: Home Sweet Home",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-08",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Hanasaku Iroha: Home Sweet Home«\nLaufzeit: 67 Minuten\nSprache: Deutsch\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 14175,
+          "name": "Hanasaku Iroha the Movie: Home Sweet Home",
+          "wie": "name-genau",
+          "abstandTage": 5022
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 378
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Arrietty – Die wundersame Welt der Borger||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "56d16c401a81",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Arrietty – Die wundersame Welt der Borger",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Arrietty – Die wundersame Welt der Borger«\nLaufzeit: 91 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 7711,
+          "name": "Arrietty: Die wundersame Welt der Borger",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 302
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Das Schloss im Himmel||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "0f1822ff0186",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Das Schloss im Himmel",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Das Schloss im Himmel«\nLaufzeit: 120 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 513,
+          "name": "Das Schloss im Himmel",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 327
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Das wandelnde Schloss||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "82475943fc3c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Das wandelnde Schloss",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Das wandelnde Schloss«\nLaufzeit: 115 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 431,
+          "name": "Das wandelnde Schloss",
+          "wie": "name-genau",
+          "abstandTage": 8052
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 316
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Der Mohnblumenberg||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "0ff53696cdf4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Der Mohnblumenberg",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Der Mohnblumenberg«\nLaufzeit: 88 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 10029,
+          "name": "Der Mohnblumenberg",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Kikis kleiner Lieferservice||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "180c347eaefa",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Kikis kleiner Lieferservice",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Kikis kleiner Lieferservice«\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 512,
+          "name": "Kikis kleiner Lieferservice",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 324
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Nausicaä aus dem Tal der Winde||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "fcebdef4d36f",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Nausicaä aus dem Tal der Winde",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Nausicaä aus dem Tal der Winde«\nLaufzeit: 113 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 572,
+          "name": "Nausicaä aus dem Tal der Winde",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 326
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Pom Poko||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "e40a988b3572",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Pom Poko",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Pom Poko«\nLaufzeit: 115 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 1030,
+          "name": "Pom Poko",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 332
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Stimme des Herzens||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "490d65ef6a39",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Stimme des Herzens",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Stimme des Herzens«\nLaufzeit: 107 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 585,
+          "name": "Stimme des Herzens: Whisper of the Heart",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 337
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Tränen der Erinnerung||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "634df30d5666",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-07",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tränen der Erinnerung",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "joyn"
+        ],
+        "anbieterText": "Joyn+",
+        "datum": "2026-12-07",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tränen der Erinnerung«\nLaufzeit: 119 Minuten\nSprache: Deutsch\nStream: Joyn+, Prime Video",
+        "zuordnung": {
+          "anilistId": 1029,
+          "name": "Tränen der Erinnerung: Only Yesterday",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 340
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/|Wie der Wind sich hebt||start|joyn+primevideo",
+      "erstGesehen": "2026-12-09",
+      "fingerabdruck": "21a06057f317",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081967/zehn-ghibli-anime-filme-auf-joyn/",
           "veroeffentlicht": "2026-12-07",
           "leser": "anime2you-sammel"
         },

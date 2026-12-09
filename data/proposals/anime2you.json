@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-08T20:02:12.441Z",
+  "scrapedAt": "2026-12-09T04:17:04.830Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 17,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 32,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 47,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
@@ -135,7 +135,31 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Blood-C",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 12,
+          "datum": "2026-12-08",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Hanasaku Iroha: Home Sweet Home",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "datum": "2026-12-08",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -417,7 +441,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -662,7 +686,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026",
@@ -892,7 +916,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -962,7 +986,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1298,7 +1322,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-09"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -1606,7 +1630,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-06"
+      "discGelesen": "2026-12-09"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",

@@ -2294,7 +2294,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "antwort.hatSynchro ? undefined : ohneTagVon(title)",
         "ersetze": "antwort.hatSynchro ? ohneTagVon(title) : undefined",
-        "zeile": 405
+        "zeile": 411
       }
     ],
     "tests": [
@@ -2311,7 +2311,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 405
+        "zeile": 411
       }
     ],
     "tests": [
@@ -2328,7 +2328,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "haupt = T('antwort.synchroAngekuendigt')",
         "ersetze": "{ if (false) haupt = T('antwort.synchroAngekuendigt') }",
-        "zeile": 407
+        "zeile": 413
       }
     ],
     "tests": [
@@ -2345,7 +2345,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.synchroAngekuendigt')",
         "ersetze": "T()",
-        "zeile": 407
+        "zeile": 413
       }
     ],
     "tests": [
@@ -2362,7 +2362,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "neben = synchroOhneTagZeile(ohneTag)",
         "ersetze": "{ if (false) neben = synchroOhneTagZeile(ohneTag) }",
-        "zeile": 408
+        "zeile": 414
       }
     ],
     "tests": [
@@ -2379,7 +2379,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 408
+        "zeile": 414
       }
     ],
     "tests": [
@@ -2396,7 +2396,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "nebenTitel = ohneTagQuelle(ohneTag, T)",
         "ersetze": "{ if (false) nebenTitel = ohneTagQuelle(ohneTag, T) }",
-        "zeile": 409
+        "zeile": 415
       }
     ],
     "tests": [
@@ -2413,7 +2413,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 409
+        "zeile": 415
       }
     ],
     "tests": [
@@ -2430,7 +2430,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 409
+        "zeile": 415
       }
     ],
     "tests": [
@@ -2447,7 +2447,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 409
+        "zeile": 415
       }
     ],
     "tests": [
@@ -2464,7 +2464,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "gedaempft = false",
         "ersetze": "{ if (false) gedaempft = false }",
-        "zeile": 410
+        "zeile": 416
       }
     ],
     "tests": [
@@ -2481,7 +2481,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? undefined : title.synchroAnkuendigung",
         "ersetze": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt' ? title.synchroAnkuendigung : undefined",
-        "zeile": 439
+        "zeile": 445
       }
     ],
     "tests": [
@@ -2498,7 +2498,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.westlich || title.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "title.westlich && title.ankuendigung?.synchro === 'angekuendigt'",
-        "zeile": 439
+        "zeile": 445
       }
     ],
     "tests": [
@@ -2515,7 +2515,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "title.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 439
+        "zeile": 445
       }
     ],
     "tests": [
@@ -2532,7 +2532,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "{ if (false) return T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }) }",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2549,7 +2549,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) }, 'antwort.ankuendigungQuelle')",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2566,7 +2566,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T({ anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2583,7 +2583,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.ankuendigungQuelle', { anbieter: hostVon(ohneTag.quelle), datum: formatDate(ohneTag.stand) })",
         "ersetze": "T('antwort.ankuendigungQuelle')",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2600,7 +2600,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "anbieter: hostVon(ohneTag.quelle)",
         "ersetze": "...{}",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2617,7 +2617,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "hostVon(ohneTag.quelle)",
         "ersetze": "hostVon()",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2634,7 +2634,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "datum: formatDate(ohneTag.stand)",
         "ersetze": "...{}",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2651,7 +2651,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "formatDate(ohneTag.stand)",
         "ersetze": "formatDate()",
-        "zeile": 443
+        "zeile": 449
       }
     ],
     "tests": [
@@ -2668,7 +2668,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 485
+        "zeile": 491
       }
     ],
     "tests": [
@@ -2685,7 +2685,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 490
+        "zeile": 496
       }
     ],
     "tests": [
@@ -2702,7 +2702,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, true)",
         "ersetze": "deSeitZeile(T, title, true)",
-        "zeile": 490
+        "zeile": 496
       }
     ],
     "tests": [
@@ -2719,7 +2719,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, true)",
         "ersetze": "deSeitZeile(T, true)",
-        "zeile": 490
+        "zeile": 496
       }
     ],
     "tests": [
@@ -2736,7 +2736,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, true)",
         "ersetze": "deSeitZeile(title, true)",
-        "zeile": 490
+        "zeile": 496
       }
     ],
     "tests": [
@@ -2753,7 +2753,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "deSeitZeile(title, T, true)",
         "ersetze": "deSeitZeile(title, T)",
-        "zeile": 490
+        "zeile": 496
       }
     ],
     "tests": [
@@ -2770,7 +2770,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 492
+        "zeile": 498
       }
     ],
     "tests": [
@@ -2787,7 +2787,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 492
+        "zeile": 498
       }
     ],
     "tests": [
@@ -2804,7 +2804,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 492
+        "zeile": 498
       }
     ],
     "tests": [
@@ -2821,7 +2821,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "title.deErstausgabe\n      ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))\n      : undefined",
         "ersetze": "title.deErstausgabe ? undefined : T(deSeitQuelleSchluessel(title.deErstausgabe.quelle))",
-        "zeile": 495
+        "zeile": 501
       }
     ],
     "tests": [

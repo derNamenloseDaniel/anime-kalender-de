@@ -671158,7 +671158,7 @@
         "BeyWheelz: Powered by Beyblade"
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:15.942Z"
+    "fetchedAt": "2026-12-09T06:01:26.358Z"
   },
   "136706": {
     "anisearchId": 16398,
@@ -714937,7 +714937,7 @@
         "Rick and Morty: The Anime Series"
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:22.801Z"
+    "fetchedAt": "2026-12-09T06:01:33.124Z"
   },
   "150117": {
     "anisearchId": 17418,
@@ -754309,6 +754309,16 @@
           "publisher": [
             "Splendid Animation"
           ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Spycies: Dos espías rebeldes",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "?",
+          "publisher": [
+            "Selecta Visión S.L.U."
+          ]
         }
       ],
       "format": "Film",
@@ -754319,10 +754329,14 @@
         {
           "name": "Splendid Animation",
           "url": "https://splendid-animation.de/spycies-zwei-tierisch-coole-agenten"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/spycies-dos-espias-rebeldes/"
         }
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:29.663Z"
+    "fetchedAt": "2026-12-09T06:01:39.882Z"
   },
   "163785": {
     "anisearchId": 19496,
@@ -821878,7 +821892,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:36.527Z"
+    "fetchedAt": "2026-12-09T06:01:46.654Z"
   },
   "185643": {
     "anisearchId": 20041,
@@ -833265,7 +833279,7 @@
       "episodes": 26,
       "season": "Sommer 2019"
     },
-    "fetchedAt": "2026-11-09T04:01:43.386Z"
+    "fetchedAt": "2026-12-09T06:01:53.400Z"
   },
   "188068": {
     "anisearchId": 17361,
@@ -882228,5 +882242,26 @@
       ]
     },
     "fetchedAt": "2026-12-08T06:02:54.001Z"
+  },
+  "220733": {
+    "anisearchId": 22144,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hinekure Kishi to Fuwafuwa Hime-sama: Kojou Gurashi to Chiisana Ouchi",
+          "titleNative": "Hinekure Kishi to Fuwafuwa Hime-sama: Kojō Gurashi to Chīsana Ōchi",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "TV-Serie",
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "The Cynical Knight and Gentle Princess: Building Fairy Homes and a Life Together"
+      ]
+    },
+    "fetchedAt": "2026-12-09T06:02:00.148Z"
   }
 }

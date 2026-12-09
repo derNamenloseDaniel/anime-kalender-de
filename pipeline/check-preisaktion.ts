@@ -11,9 +11,9 @@
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { DiscAusgabe, Release, Title } from '../shared/types.ts'
-import { aktionFehler, aktionLaeuft, ohneAffiliate, type Preisaktion } from '../shared/preisaktion.ts'
+import { aktionFehler, aktionLaeuft, berlinMs, bisZumEnde, endeKurz, laufendeAktionen, ohneAffiliate, produktPasst, type Preisaktion } from '../shared/preisaktion.ts'
 import { pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
-import { aktionsSignal } from './lib/anime2you-aktion.ts'
+import { aktionsSignal, leseAktion, pruefeAktion } from './lib/anime2you-aktion.ts'
 import { ohneVorschlagZeilen } from './lib/anime2you-bericht.ts'
 import { aktionenFuerSeite, aktionenLaden, aktionMeldungen } from './lib/preisaktion-laden.ts'
 import { ROOT } from './lib/util.ts'
@@ -169,6 +169,28 @@ async function zeige(jetzt: string) {
   dom.entferne()
   zurueck()
   return ergebnis
+}
+
+console.log('\nHelfer direkt')
+{
+  pruefe('berlinMs: 08.12. 23:59 Berlin = 22:59 UTC', berlinMs('2026-12-08 23:59') === Date.UTC(2026, 11, 8, 22, 59), berlinMs('2026-12-08 23:59'))
+  pruefe('berlinMs: ohne Uhrzeit Tagesbeginn, Sommerzeit +2', berlinMs('2026-07-01') === Date.UTC(2026, 5, 30, 22, 0), berlinMs('2026-07-01'))
+  const andere: Preisaktion = { ...AKTION, id: 'x', titleIds: [900001] }
+  pruefe('laufendeAktionen: nur der eigene Titel und nur laufend', laufendeAktionen([AKTION, andere], 100388, ms('2026-12-08T18:00:00+01:00')).map((a) => a.id).join() === AKTION.id && laufendeAktionen([AKTION], 100388, ms('2026-12-09T00:00:00+01:00')).length === 0)
+  pruefe('bisZumEnde: 18:00 → 6 Stunden bis 00:00', bisZumEnde([AKTION], ms('2026-12-08T18:00:00+01:00')) === 6 * 3600_000, bisZumEnde([AKTION], ms('2026-12-08T18:00:00+01:00')))
+  pruefe('bisZumEnde: ohne laufende undefined', bisZumEnde([AKTION], ms('2026-12-09T00:00:00+01:00')) === undefined)
+  pruefe('endeKurz', endeKurz('2026-12-08 23:59') === '08.12. 23:59' && endeKurz('2026-12-08') === '08.12.', [endeKurz('2026-12-08 23:59'), endeKurz('2026-12-08')])
+  const vol1 = { art: 'vol', nummer: 1 }
+  pruefe('produktPasst: Standard', produktPasst({ art: 'vol', nummer: 1, limited: false }, { ...vol1, edition: '' }) && !produktPasst({ art: 'vol', nummer: 1, limited: false }, { ...vol1, edition: 'Limited + Schuber' }))
+  pruefe('produktPasst: Limited, aber nicht die Sammelangabe', produktPasst({ art: 'vol', nummer: 1, limited: true }, { ...vol1, edition: 'Limited + Schuber' }) && !produktPasst({ art: 'vol', nummer: 1, limited: true }, { ...vol1, edition: 'Standard Limited' }))
+  pruefe('produktPasst: andere Nummer nie, ohne limited jede Edition', !produktPasst({ art: 'vol', nummer: 2 }, { ...vol1, edition: '' }) && produktPasst({ art: 'vol', nummer: 1 }, { ...vol1, edition: 'Standard Limited' }))
+  const gelesen = leseAktion({ beginn: null, produkte: [' Blu-ray '] })
+  pruefe('leseAktion: Produkte getrimmt, beginn null', typeof gelesen === 'object' && gelesen.produkte[0] === 'Blu-ray' && gelesen.beginn === null, gelesen)
+  pruefe('leseAktion: kaputter Beginn und leere Produkte sind Gründe', typeof leseAktion({ beginn: '8.12.', produkte: ['x y'] }) === 'string' && typeof leseAktion({ produkte: [] }) === 'string')
+  const basis = { zitat: 'Nur heute zum Sonderpreis im Akiba Pass Shop.', datum: '2026-12-08', anbieter: 'Akiba Pass Shop' }
+  pruefe('pruefeAktion: heute am Artikeltag gilt', pruefeAktion(basis, '2026-12-08') === undefined, pruefeAktion(basis, '2026-12-08'))
+  pruefe('pruefeAktion: ohne Shop oder Ende verworfen', /anbieter/.test(pruefeAktion({ ...basis, anbieter: null }, '2026-12-08') ?? '') && /Ende/.test(pruefeAktion({ ...basis, datum: null }, '2026-12-08') ?? ''))
+  pruefe('pruefeAktion: genanntes Ende im Zitat', pruefeAktion({ ...basis, zitat: 'Rabatt im Akiba Pass Shop bis 12. Dezember 2026.', datum: '2026-12-12' }, '2026-12-08') === undefined)
 }
 
 console.log('\nAnzeige: Disc-Bereich von Banana Fish')

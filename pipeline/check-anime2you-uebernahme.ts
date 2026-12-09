@@ -228,6 +228,10 @@ pruefe('ohne „(komplett)“ („104“ kann eine Teilmenge sein): mehrdeutig',
 pruefe('ohne Folgenzahl: mehrdeutig', mehrdeutig(mitMaja([{ ...maja, folgen: null }])))
 pruefe('ein Titel ohne bekannte Folgenzahl: mehrdeutig', mehrdeutig(mitMaja([maja], [tv(2571, 'Die Biene Maja', 1975, 52), tv(8373, 'Die Biene Maja', 1982)])))
 pruefe('ein dritter gleichnamiger Titel (Summe 130 ≠ 104): mehrdeutig', mehrdeutig(mitMaja([maja], [...majaTitel, tv(9, 'Die Biene Maja', 2013, 26)])))
+pruefe('Zitat nennt mehr als die Summe („130 (komplett)“ bei 52 + 52): mehrdeutig', mehrdeutig(mitMaja([{ ...maja, folgen: '130 (komplett)' }])))
+pruefe('ein Titel mit 0 Folgen zählt nicht als bekannt (52 + 52 + 0): mehrdeutig', mehrdeutig(mitMaja([maja], [...majaTitel, tv(9, 'Die Biene Maja', 2013)].map((t) => (t.id === 9 ? { ...t, episodes: 0 } : t)))))
+const mitCartoon2 = mitMaja([maja], majaTitel, { cartoons: [titel(-5, 'Die Biene Maja', { jpYear: 2026, format: 'TV', episodes: 26 })] })
+pruefe('ein gleichnamiger Cartoon ändert die Summe nicht (nur Anime zählen)', ids(mitCartoon2).join() === '2571,8373', mitCartoon2.gezaehlt)
 const handMaja = { ...handTermin({ titleId: 2571, platform: 'rtlplus', sender: undefined, releaseType: 'batch', name: 'Die Biene Maja' }), schedule: { firstEpisodeDate: '2026-12-15' } } as Release
 const mitHand = mitMaja([maja], majaTitel, { vorhanden: [handMaja] })
 pruefe('Handeintrag zu einem der beiden Titel: nur der andere kommt dazu', ids(mitHand).join() === '8373' && mitHand.gezaehlt.schonBelegt === 1, mitHand.gezaehlt)

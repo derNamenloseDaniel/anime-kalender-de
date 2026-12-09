@@ -7,6 +7,19 @@ import type { berechneAntwort } from './antwort-berechnen.ts'
 
 type Antwort = ReturnType<typeof berechneAntwort>
 
+/**
+ * **Der Hinweis eines Anbieter-Termins gehört an dessen Pille** (Daniel, 09.12.2026, Daemons: „oben in der roten box darf nur allgemeine
+ * info stehen, keine für einen spezifischen anbieter“): „Gesamtzahl 24 durch Crunchyroll belegt …“ steht im Tooltip der Netflix-Pille.
+ */
+export function pillenHinweis(releases: Release[], platform: string): string {
+  return releases.find((r) => r.platform === platform && r.hinweis)?.hinweis ?? ''
+}
+
+/** Die Notiz im Kasten: nur, wo keine Anbieter-Pille sie trägt (`pillenHinweis`); ein Termin ohne eigene Pille behält sie dort. */
+export function kastenNotizText(notiz: Release | undefined, pillenAnbieter: ReadonlySet<string>): string | undefined {
+  return notiz && !pillenAnbieter.has(notiz.platform) ? notiz.hinweis : undefined
+}
+
 /* Nennt die Erstausgabe denselben Anbieter früher, ist das spätere Angebot keine
    Auskunft mehr („Auf Deutsch seit 28.12.2023 · Netflix, Inc." über „Bei Netflix im
    Angebot seit 08.03.2024", Pokémon-Concierge, Stichprobe 16.09.2026). */

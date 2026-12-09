@@ -12,7 +12,7 @@ export function seitOhneDoppelung(datum: string | undefined, folgenAngabe: strin
   return datum && datum > today && folgenAngabe.includes(`ab ${formatDate(datum).slice(0, 6)}`) ? undefined : datum
 }
 
-type PilleEingabe = {
+export type PilleEingabe = {
   title: Title
   s: StreamLink
   releases: Release[]
@@ -20,12 +20,14 @@ type PilleEingabe = {
   today: string
   t: Translate
   staffelAngabe?: string
+  /** Text des Abzeichens „Fg. 4 ab 28.11.“ (`pille-naechste-folge.tsx`): nennt es den Tag, entfällt das „ab …“ der Zeile. */
+  abzeichen?: string
 }
 
 /** Seit wann der Anbieter den Weg führt (belegter Termin), sofern weder Kasten noch Folgenangabe den Tag schon nennen. */
-function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe }: PilleEingabe): string | undefined {
+function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe, abzeichen }: PilleEingabe): string | undefined {
   const seitReleases = staffelAngabe ? releases.filter((r) => (r.schedule?.firstEpisodeNumber ?? 1) <= 1) : releases
-  return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)
+  return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)
 }
 
 /** Ein Weg ohne deutsche Fassung mit künftigem Beginn trägt „ab …“ als Abzeichen oben rechts statt in der Zeile (`AbBlase`). */

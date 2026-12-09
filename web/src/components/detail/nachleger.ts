@@ -18,6 +18,8 @@ export interface Nachleger {
   geschaetzt: boolean
   /** Nur die Uhrzeit ist geschätzt; eine belegte Uhrzeit bleibt am fortgeschriebenen Tag ohne „≈“. */
   timeEstimated?: boolean
+  /** Der Tag selbst ist fortgeschrieben (`estimated`), nicht vom Anbieter genannt. */
+  tagGeschaetzt?: boolean
 }
 
 /**
@@ -53,6 +55,7 @@ function naechster(termine: ReleaseEvent[]): Nachleger {
     time: erster.time,
     geschaetzt: !!erster.estimated || zeitGeschaetzt(erster),
     timeEstimated: zeitGeschaetzt(erster),
+    tagGeschaetzt: !!erster.estimated,
   }
 }
 

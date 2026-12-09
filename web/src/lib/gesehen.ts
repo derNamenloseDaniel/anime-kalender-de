@@ -4,7 +4,7 @@ import { useState } from 'react'
  * **„Gesehen bis Folge n" — was der Nutzer selbst einträgt** (18.09.2026, Feature-Vergleich:
  * animeschedule.net, Simkl). Die Seite schätzt nichts: Wer mag, trägt seine Folge ein, und es wird
  * gezählt, wie viele deutsche Folgen seither erschienen sind. Nur im Browser gespeichert; die Zahl
- * ist die Folgennummer des Kalenders — derselbe Anbieter, dieselbe Zählung.
+ * ist die Folge der Staffel (`folgeInStaffel`: Crunchyroll-Folge 13 von Wistoria Staffel 2 zählt als 1), sonst die des Kalenders.
  */
 const GESEHEN = 'gesehenBis'
 
@@ -52,6 +52,12 @@ export type Termin = {
   releaseType?: string
   episodeCount?: number
   katalog?: string
+  staffelVersatz?: number
+}
+
+/** Die Folge eines Termins in Staffelzählung: Crunchyroll-Folge 24 von Wistoria Staffel 2 ist Folge 12 (`staffelVersatz`, vom Bau gesetzt). */
+export function folgeInStaffel(e: Pick<Termin, 'episode' | 'staffelVersatz'>): number | undefined {
+  return e.episode ? e.episode - (e.staffelVersatz ?? 0) : undefined
 }
 
 /**
@@ -68,6 +74,18 @@ export function neuesteErschienen(termine: Termin[], titelId: number, heute: str
   return max
 }
 
+/**
+ * „N neu" an einer Kalenderkarte (`WeekView`): nur an der Karte der neuesten erschienenen Folge — dieselbe Zahl wie im Panel.
+ * Die Karte bündelt `karte` (erster Termin zuerst); gezählt wird ihre letzte Folge in Staffelzählung (`folgeInStaffel`).
+ * Künftige Folgen tragen keine Marke: Was nicht erschienen ist, ist nicht neu.
+ */
+export function neuAnKarte(termine: Termin[], titelId: number, bis: number | undefined, karte: Termin[], heute: string, jetzt: string): number {
+  const folge = folgeInStaffel(karte.at(-1) ?? {}) ?? (karte[0] ? folgeInStaffel(karte[0]) : undefined)
+  if (!folge) return 0 // ohne Eintrag (bis fehlt) liefert neuSeitGesehen selbst 0
+  const neueste = neuesteErschienen(termine, titelId, heute, jetzt)
+  return folge === neueste ? neuSeitGesehen(bis, neueste) : 0
+}
+
 /** Fernsehen, Disc und Kino zählen eigene Folgen (oder keine); „gesehen bis“ ist die Nummer des Streams. */
 const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
 
@@ -79,11 +97,12 @@ const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
 export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefined {
   if (e.sichtung || NICHT_GEZAEHLT.has(e.platform)) return undefined
   if (e.releaseType === 'batch' && e.katalog && e.episodeCount) {
-    const von = e.episode ?? 1
+    const von = folgeInStaffel(e) ?? 1
     return [von, von + e.episodeCount - 1]
   }
   if (e.releaseType === 'movie') return [1, 1]
-  return e.episode ? [e.episode, e.episode] : undefined
+  const folge = folgeInStaffel(e)
+  return folge ? [folge, folge] : undefined
 }
 
 /** Erschienen ist ein Termin ab seinem Tag in Berlin, mit Uhrzeit erst ab dieser; ohne Uhrzeit zählt der ganze Tag. */

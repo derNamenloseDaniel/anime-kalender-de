@@ -705,6 +705,8 @@ export interface ReleaseEvent {
   staffelstart?: boolean
   /** `episode` in deutscher Staffelzählung, wo der Titel Staffelgrenzen hat (Horizonte 137 = Staffel 4 Folge 1; `bau/staffel-folge-termine.ts`). */
   staffelFolge?: [staffel: number, folge: number]
+  /** Zählt der Anbieter durch (Crunchyroll E13–E24 bei 12 Folgen): so viel liegt `episode` über der Staffelzählung, für „gesehen bis“ (`shared/staffel-versatz.ts`). */
+  staffelVersatz?: number
   /** An diesem Tag kostenlos schaubar — nur für Termine von heute gesetzt (`shared/kostenlos.ts`). */
   kostenlos?: boolean
   /** Adresse der Quelle, wenn der Termin nur aus einem aniSearch-Artikel stammt (Disc-Variante ohne Bestandstermin); steht im Kalendereintrag. */

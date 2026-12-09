@@ -5838,7 +5838,7 @@ pruefe(
     streams: [{ platform: 'youtube', url: 'https://x/1', zugang: 'kostenlos', nurFolge: 5 }],
   } as unknown as Title
   const ev = (datum: string): ReleaseEvent =>
-    ({ id: `e-${datum}`, releaseSlug: 'r', titleId: 1, date: datum, releaseType: 'batch', platform: 'youtube', name: 'Frei' }) as unknown as ReleaseEvent
+    ({ id: `e-${datum}`, releaseSlug: 'r', titleId: 1, date: datum, releaseType: 'batch', platform: 'youtube', episode: 5, name: 'Frei' }) as unknown as ReleaseEvent
   const heuteEv = ev(heute)
   const spaeterEv = ev(addDays(heute, 21))
   schreibeKostenlosAuskunft([heuteEv, spaeterEv], new Map([[1, frei]]))

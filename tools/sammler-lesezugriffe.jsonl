@@ -96,3 +96,4 @@
 {"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-ids-katalog.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-mal-verworfen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-lib-direkt-x.ts","liest":"data/anisearch-dubs.json","grund":"Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()): der Test ruft nur zieheMarkeNach mit eingespeisten Daten und ausAnisearchHand mit selbst angelegten Dateien auf, nie liest er den Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-r.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}

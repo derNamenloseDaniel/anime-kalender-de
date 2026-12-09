@@ -1,6 +1,6 @@
 /**
  * Zusicherungen zu `lib/adn-katalog-frist.ts` (Vorschlag Bauer 3296, 09.11.2026): Ablauffrist für leere ADN-Antworten (zwei Läufe in Folge) und
- * Schwund-Wache (mehr als 5 % weniger Serien als im Stand auf main). Der Ablauf durch `fetch-adn.ts` steht in `check-adn-katalog-frist-lauf.ts`.
+ * Schwund-Wache (mehr als 5 % oder mehr als 5 Serien weniger als im Stand auf main). Der Ablauf durch `fetch-adn.ts` steht in `check-adn-katalog-frist-lauf.ts`.
  */
 import { katalogMitFrist, LEERE_LAEUFE_BIS_STREICHUNG, schrumpftZuStark, zaehleLeereLaeufe } from './lib/adn-katalog-frist.ts'
 
@@ -37,6 +37,14 @@ pruefe('genau 5 %: grün', !schrumpftZuStark(100, 95))
 pruefe('5,1 %: rot', schrumpftZuStark(1000, 949))
 pruefe('Wachstum: grün', !schrumpftZuStark(100, 120))
 pruefe('leerer alter Katalog: grün', !schrumpftZuStark(0, 0))
+pruefe('Katalog von 1 verliert seine einzige Serie: rot (Grenzfall der Leer-Bedingung)', schrumpftZuStark(1, 0))
+// Absolute Grenze (5 Serien): Fälle, in denen nur sie entscheidet (Anteil unter 5 %), und einer, in dem nur der Anteil entscheidet
+pruefe('6 von 200 (3 %): rot über die absolute Grenze', schrumpftZuStark(200, 194))
+pruefe('genau 5 von 200 (2,5 %): grün', !schrumpftZuStark(200, 195))
+pruefe('6 von 1000 (0,6 %): rot', schrumpftZuStark(1000, 994))
+pruefe('4 von 1000: grün', !schrumpftZuStark(1000, 996))
+pruefe('2 von 20 (10 %, unter der absoluten Grenze): rot über den Anteil', schrumpftZuStark(20, 18))
+pruefe('5 von 90 (5,6 %, genau an der absoluten Grenze): rot über den Anteil', schrumpftZuStark(90, 85))
 
 // Zusammenspiel: Katalog von 20, `rot` nur über die Wache
 const eintrag = (showId: number) => ({ showId, titel: `S${showId}` })
@@ -59,6 +67,16 @@ pruefe('Logzeile: erste leere Antwort wird als vorgemerkt gezählt', erste.zeile
 const echt = katalogMitFrist(alt, [eintrag(1)], auskunft([1], []), { '1': 1 })
 pruefe('frische Antwort mit Deutsch ersetzt den alten Eintrag, Zähler leer', echt.shows.length === 20 && Object.keys(echt.zaehler).length === 0, echt)
 pruefe('frisch ohne Deutsch (vollständig, nicht leer): fällt wie bisher heraus, zählt als entfernt', katalogMitFrist(alt, [], auskunft([3], []), {}).entfernt === 1)
+
+// Absolute Grenze im Zusammenspiel: Katalog von 200, Anteil bleibt unter 5 %
+const gross = Array.from({ length: 200 }, (_, i) => eintrag(i + 1))
+const vorgemerkt = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i + 1), 1]))
+const leerIds = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
+const sechs = katalogMitFrist(gross, [], auskunft(leerIds(6), leerIds(6)), vorgemerkt(6))
+pruefe('6 Streichungen aus 200: nichts gestrichen, Katalog bleibt 200, rot', sechs.shows.length === 200 && sechs.rot && sechs.gestrichen === 0, { n: sechs.shows.length, rot: sechs.rot, g: sechs.gestrichen })
+pruefe('6 aus 200: laute Zeile nennt Zahl und beide Grenzen, Zähler läuft weiter (2)', sechs.zeilen.some((z) => z.startsWith('⚠ ADN-Katalog verlöre 6 von 200 Serien (mehr als 5 % oder mehr als 5 Serien)')) && sechs.zaehler['6'] === 2, sechs.zeilen)
+const fuenf = katalogMitFrist(gross, [], auskunft(leerIds(5), leerIds(5)), vorgemerkt(5))
+pruefe('5 Streichungen aus 200: normal gestrichen, Katalog 195, grün, keine laute Zeile', fuenf.shows.length === 195 && !fuenf.rot && fuenf.gestrichen === 5 && !fuenf.zeilen.some((z) => z.startsWith('⚠')), { n: fuenf.shows.length, rot: fuenf.rot, z: fuenf.zeilen })
 
 console.log()
 if (verletzt) {

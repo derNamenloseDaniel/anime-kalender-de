@@ -433,14 +433,18 @@ async function pruefeLeseUndMerkeText(): Promise<void> {
   gleich('leseUndMerke: gleicher Text, anderes Veröffentlichungsdatum → true, zweite Lesung, kein neues Bild', [neuesDatum.wert, g1[url]!.lesungen.length, s1.bilder], [true, 2, 1])
   gleich('leseUndMerke: die zweite Lesung übernimmt Bild, Text, Fundstelle und Bildfassung der ersten', [e2.bild, e2.text, e2.markierung, e2.bildfassung, e2.veroeffentlicht], [e1.bild, e1.text, [0, 0.1, 1, 0.1], 3, '2026-10-02'])
   // Ein Eintrag mit html und Marken-Angaben: alles wandert in die Lesung mit neuem Datum.
-  e1.html = 'seite.html'
-  e1.markenfassung = 2
-  e1.ohneMarke = { 4: 'ausserhalb' }
-  e1.markierungen = { 3: MARKE }
+  e2.html = 'seite.html'
+  e2.markenfassung = 2
+  e2.ohneMarke = { 4: 'ausserhalb' }
+  e2.markierungen = { 3: MARKE }
   await leise(() => leseUndMerke(SEITE, url, kontext(g1, url, [], '2026-12-08'), leserMit({ text: TEXT('a', 400), veroeffentlicht: '2026-10-03', aktualisiert: '22. Okt. 2026' }, OK_BELEG(), s1)))
   const e3 = g1[url]!.lesungen.at(-1)!
   gleich('leseUndMerke: html, Marken je Titel, Gründe und Markenfassung der letzten gültigen Lesung kommen mit', [e3.html, e3.markierungen, e3.ohneMarke, e3.markenfassung], ['seite.html', { 3: MARKE }, { 4: 'ausserhalb' }, 2])
-  gleich('leseUndMerke: eine Lesung ohne Wand-Prüfung (die zweite) fällt beim nächsten Lesen aus dem Gedächtnis', g1[url]!.lesungen.map((l) => l.veroeffentlicht), ['2026-10-01', '2026-10-03'])
+  gleich('leseUndMerke: die Lesung mit neuem Datum übernimmt die Wand-Prüfung der Vorlage und bleibt beim nächsten Lesen im Gedächtnis', [g1[url]!.lesungen.map((l) => l.veroeffentlicht), e2.qs, e3.qs], [['2026-10-01', '2026-10-02', '2026-10-03'], 'ok', 'ok'])
+  // Idempotenz: dieselbe Eingabe ein zweites Mal ändert nichts mehr (Zustand vorher == nachher).
+  const vorher = JSON.stringify(g1[url]!.lesungen)
+  const nochmal = await leise(() => leseUndMerke(SEITE, url, kontext(g1, url, [], '2026-12-09'), leserMit({ text: TEXT('a', 400), veroeffentlicht: '2026-10-03', aktualisiert: '22. Okt. 2026' }, OK_BELEG(), s1)))
+  gleich('leseUndMerke: gleiche Eingabe zweimal hintereinander → zweite Ausgabe false und Lesungen unverändert', [nochmal.wert, JSON.stringify(g1[url]!.lesungen) === vorher, g1[url]!.lesungen.length], [false, true, 3])
 }
 
 async function pruefeLeseUndMerkeDaten(): Promise<void> {
@@ -555,11 +559,11 @@ async function pruefeLeseUndMerkeNachholen(): Promise<void> {
   gleich('leseUndMerke: Bild nachgeholt → true, Schlüssel mit dem Tag der ersten Lesung, ein Bild', [nachgeholt.wert, /^www\.example\.org\/[0-9a-f]{16}\/2026-12-05-[0-9a-f]{16}\.webp$/.test(erste.bild ?? ''), spur.bilder], [true, true, 1])
   gleich('leseUndMerke: die erste Lesung bekommt Wand-Prüfung, Fassungen und Marken', [erste.qs, erste.bildfassung, erste.markenfassung, erste.markierung, erste.markierungen, erste.ohneMarke], ['ok', 3, 2, [0, 0.1, 1, 0.1], { 1: MARKE }, { 2: 'ausserhalb' }])
   gleich('leseUndMerke: die neue Lesung trägt dieselben Marken und Fassungen', [zweite.markenfassung, zweite.markierung, zweite.markierungen, zweite.ohneMarke, zweite.bild], [2, [0, 0.1, 1, 0.1], { 1: MARKE }, { 2: 'ausserhalb' }, erste.bild])
-  // Ältere Markenfassung an der ersten Lesung, wieder ohne Fundstelle: die neue Aufnahme hebt Ziel und neue Lesung auf Fassung 2.
-  erste.markenfassung = 1
-  delete erste.markierung
+  // Ältere Markenfassung an der letzten gültigen Lesung, wieder ohne Fundstelle: die neue Aufnahme hebt Ziel und neue Lesung auf Fassung 2.
+  zweite.markenfassung = 1
+  delete zweite.markierung
   await leise(() => leseUndMerke(SEITE, url, kontext(g, url, einzeln, '2026-12-07'), leserMit({ text: TEXT('a'), veroeffentlicht: '2026-10-03' }, beleg, neueSpur())))
-  gleich('leseUndMerke: neue Aufnahme setzt die Markenfassung 2 an der gültigen und an der neuen Lesung', [erste.markenfassung, g[url]!.lesungen.at(-1)!.markenfassung, g[url]!.lesungen.at(-1)!.veroeffentlicht], [2, 2, '2026-10-03'])
+  gleich('leseUndMerke: neue Aufnahme setzt die Markenfassung 2 an der gültigen und an der neuen Lesung', [zweite.markenfassung, g[url]!.lesungen.at(-1)!.markenfassung, g[url]!.lesungen.at(-1)!.veroeffentlicht], [2, 2, '2026-10-03'])
 
   // Lesungen ohne Wand-Prüfung im Gedächtnis (Altbestand) fallen beim Lesen heraus; nur die qs-ok-Lesung bleibt neben der neuen.
   const gAlt: BelegGedaechtnis = {

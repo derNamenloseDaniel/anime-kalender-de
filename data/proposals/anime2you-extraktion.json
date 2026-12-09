@@ -2756,6 +2756,11 @@
       "am": "2026-12-02",
       "vorschlaege": 1
     },
+    "1079874": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1079883": {
       "am": "2026-12-02",
       "vorschlaege": 15
@@ -2834,6 +2839,10 @@
       "am": "2026-12-05",
       "vorschlaege": 0
     },
+    "1080380": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
     "1080398": {
       "am": "2026-12-03",
       "vorschlaege": 1
@@ -2893,6 +2902,10 @@
     "1080628": {
       "am": "2026-12-04",
       "vorschlaege": 2
+    },
+    "1080642": {
+      "am": "2026-12-08",
+      "vorschlaege": 3
     },
     "1080666": {
       "am": "2026-12-07",
@@ -2992,6 +3005,10 @@
       "am": "2026-12-07",
       "vorschlaege": 1
     },
+    "1081277": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
     "1081286": {
       "am": "2026-12-06",
       "vorschlaege": 1
@@ -3017,6 +3034,11 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081601": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081735": {
       "am": "2026-12-07",
       "vorschlaege": 1
@@ -3040,6 +3062,10 @@
     "1081807": {
       "am": "2026-12-06",
       "vorschlaege": 8
+    },
+    "1081826": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
     },
     "1081852": {
       "am": "2026-12-07",
@@ -3097,6 +3123,56 @@
     "1082110": {
       "am": "2026-12-07",
       "vorschlaege": 1
+    },
+    "1082129": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082261": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1082328": {
+      "am": "2026-12-08",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1082332": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082364": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
+    "1082382": {
+      "am": "2026-12-08",
+      "vorschlaege": 1
+    },
+    "1082389": {
+      "am": "2026-12-08",
+      "vorschlaege": 1
+    },
+    "1082404": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
+    "1082439": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082461": {
+      "am": "2026-12-08",
+      "vorschlaege": 2
+    },
+    "1082489": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
+    },
+    "1082758": {
+      "am": "2026-12-08",
+      "vorschlaege": 0
     }
   },
   "vorschlaege": [
@@ -24024,6 +24100,366 @@
       "quelle": "https://www.anime2you.de/news/1082110/godzilla-minus-zero-golden-globe-nominierung/",
       "veroeffentlicht": "2026-12-07",
       "gelesenAm": "2026-12-07"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Die neuen Episoden werden im Laufe des Jahres 2027 im japanischen Fernsehen ausgestrahlt und bei Crunchyroll im Simulcast gezeigt.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081826",
+      "artikel": "Erster Teaser zur vierten Staffel von »Spy x Family« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081826/spy-x-family-staffel-4-teaser-und-visual/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Darüber hinaus befindet sich ein zweiter Kinofilm in Arbeit, der ebenfalls im nächsten Jahr erscheinen soll.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081826",
+      "artikel": "Erster Teaser zur vierten Staffel von »Spy x Family« + Visual",
+      "quelle": "https://www.anime2you.de/news/1081826/spy-x-family-staffel-4-teaser-und-visual/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Shangri-La Frontier",
+      "zitat": "Die dritte Staffel startet am 10. Januar 2027 im japanischen Fernsehen und läuft sechs Monate (zwei Cours) am Stück bei Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1082389",
+      "artikel": "Neuer Trailer zur dritten »Shangri-La Frontier«-Staffel + Visual",
+      "quelle": "https://www.anime2you.de/news/1082389/shangri-la-frontier-staffel-3-neuer-trailer/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Black Clover",
+      "zitat": "Durch einen Eintrag im Programmplan von ProSieben MAXX wurde bekannt, dass der Free-TV-Sender die vierte Staffel von »Black Clover« in wenigen Wochen erneut mit deutscher Sprachfassung ausstrahlen wird.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080642",
+      "artikel": "ProSieben MAXX wiederholt vierte »Black Clover«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Black Clover",
+      "zitat": "Die vierte Staffel der ersten »Black Clover«-Serie, die mit Episode 155 beginnt, ist ab dem 28. Dezember 2026 jeweils von Montag bis Freitag um 16:50 Uhr auf ProSieben MAXX zu sehen.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-28",
+      "uhrzeit": "16:50",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "Montag bis Freitag",
+      "folgen": "155",
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1080642",
+      "artikel": "ProSieben MAXX wiederholt vierte »Black Clover«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Black Clover",
+      "zitat": "Danach stehen die Folgen kostenlos bei Joyn zur Verfügung.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1080642",
+      "artikel": "ProSieben MAXX wiederholt vierte »Black Clover«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Das fünfte »Dragon Ball Z«-Volume erscheint nach aktueller Planung am 19. Februar 2027 durch Crunchyroll und beinhaltet die Episoden 139 bis 164 mit deutscher und japanischer Sprachausgabe auf drei Blu-rays beziehungsweise vier DVDs.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-02-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "139 bis 164",
+      "unsicher": "Termin laut Artikel vorläufig (\"nach aktueller Planung\").",
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080380",
+      "artikel": "Design der fünften Blu-ray-Box von »Dragon Ball Z« + Extras",
+      "quelle": "https://www.anime2you.de/news/1080380/dragon-ball-z-blu-ray-box-5-design/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Noch vor der Fortsetzung des Serien-Releases bringt Crunchyroll voraussichtlich am 15. Januar 2027 das zweite Volume der Filmkollektion, das die Kinofilme 5 bis 8 umfasst, erneut als DVD und Blu-ray in den Handel.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-15",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "Kinofilme 5 bis 8",
+      "unsicher": "Termin laut Artikel vorläufig (\"voraussichtlich\").",
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080380",
+      "artikel": "Design der fünften Blu-ray-Box von »Dragon Ball Z« + Extras",
+      "quelle": "https://www.anime2you.de/news/1080380/dragon-ball-z-blu-ray-box-5-design/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Spirit Circle",
+      "zitat": "Die ersten sieben Episoden von »Spirit Circle« stehen ab dem 27. Dezember 2026 bei Crunchyroll im japanischen Originalton mit deutschen Untertiteln auf Abruf bereit.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2026-12-27",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "1–7",
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1082364",
+      "artikel": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "quelle": "https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Spirit Circle",
+      "zitat": "Ab dem 8. Januar 2027 wird der Simulcast regulär mit der achten Folge fortgesetzt.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "8",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082364",
+      "artikel": "Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast",
+      "quelle": "https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "Die zweite Staffel von »Gachiakuta« wird nach aktueller Planung im Laufe des Jahres 2027 im japanischen Fernsehen ausgestrahlt und bei Crunchyroll im Simulcast gezeigt. Ein konkreter Starttermin steht bislang noch aus.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082404",
+      "artikel": "Zweite Staffel von »Gachiakuta« startet 2027 im Simulcast + Trailer",
+      "quelle": "https://www.anime2you.de/news/1082404/gachiakuta-staffel-2-startet-2027/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Gachiakuta",
+      "zitat": "Die 24-teilige erste Staffel der Actionserie steht bereits mit deutscher Sprachausgabe sowie im japanischen Originalton mit deutschen Untertiteln bei Crunchyroll zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082404",
+      "artikel": "Zweite Staffel von »Gachiakuta« startet 2027 im Simulcast + Trailer",
+      "quelle": "https://www.anime2you.de/news/1082404/gachiakuta-staffel-2-startet-2027/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Pokémon: Wild Card",
+      "zitat": "Der neue Kinofilm »Pokémon: Wild Card« startet nach aktueller Planung im Sommer 2027 in den japanischen Lichtspielhäusern. Eine weltweite Veröffentlichung ist ebenfalls geplant, wobei ein Termin für Deutschland noch aussteht.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082382",
+      "artikel": "Start des Films »Pokémon: Wild Card« steht fest + Teaser",
+      "quelle": "https://www.anime2you.de/news/1082382/start-von-pokemon-wild-card/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Sailor Moon",
+      "zitat": "Hierzulande steht der 200 Episoden umfassende Anime-Klassiker mit deutscher und japanischer Sprachfassung beim Streaming-Dienst ADN auf Abruf zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "adn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "200",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081277",
+      "artikel": "»Sailor Moon« erhält eine eigene internationale Modemarke + Teaser",
+      "quelle": "https://www.anime2you.de/news/1081277/sailor-moon-erhaelt-eigene-modemarke/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Sailor Moon",
+      "zitat": "Crunchyroll veröffentlicht die Serie seit Oktober 2026 in limitierten Steelbook-Staffelboxen auf DVD und Blu-ray.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1081277",
+      "artikel": "»Sailor Moon« erhält eine eigene internationale Modemarke + Teaser",
+      "quelle": "https://www.anime2you.de/news/1081277/sailor-moon-erhaelt-eigene-modemarke/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Blood-C",
+      "zitat": "»Blood-C« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082461",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
+    },
+    {
+      "titel": "Hanasaku Iroha: Home Sweet Home",
+      "zitat": "»Hanasaku Iroha: Home Sweet Home« Laufzeit: 67 Minuten Sprache: Deutsch Stream: aniverse",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082461",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1082461/aniverse-blood-c-und-mehr/",
+      "veroeffentlicht": "2026-12-08",
+      "gelesenAm": "2026-12-08"
     }
   ]
 }

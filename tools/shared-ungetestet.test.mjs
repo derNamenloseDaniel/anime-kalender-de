@@ -278,7 +278,7 @@ try {
   const commit = (nachricht) => git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', nachricht)
   const pr = () => lauf_mit('pull_request')
   function lauf_mit(ereignis) {
-    return spawnSync(process.execPath, [WERKZEUG, wurzel], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: ereignis } })
+    return spawnSync(process.execPath, [WERKZEUG, wurzel], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: ereignis, GITHUB_BASE_REF: '' } })
   }
   schreibe('pipeline/check-a.ts', "import { alpha, beta } from '../shared/a.ts'\nalpha(); beta()\n")
   schreibe('tools/shared-ungetestet-grenzen.json', '{"gesamt":0,"unberuehrt":0,"libGesamt":0,"libUnberuehrt":0}\n')

@@ -6,6 +6,8 @@
  * unserer Quellen, bis jemand die Übersicht von Hand gelesen hat. Hier wird nur gelesen; der Abgleich mit dem Kalender steht in
  * `pipeline/check-disc-uebersicht.ts`.
  */
+import { istKalenderTag } from './kalender-tag.ts'
+
 export interface DiscZeile {
   /** ISO-Tag. */
   datum: string
@@ -41,7 +43,7 @@ export function leseDiscUebersicht(html: string): DiscZeile[] {
     const kopf = /<h3[^>]*class="disc-day-card__title"[^>]*>([\s\S]*?)<\/h3>/.exec(karte)?.[1]
     const d = kopf ? /(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\s+(\d{4})/.exec(klartext(kopf)) : null
     const monat = d ? MONATE[d[2]!.toLowerCase()] : undefined
-    if (!d || !monat) continue
+    if (!d || !monat || !istKalenderTag(Number(d[3]), Number(monat), Number(d[1]))) continue
     const datum = `${d[3]}-${monat}-${d[1]!.padStart(2, '0')}`
     for (const zeile of karte.split('<li class="disc-title-row"').slice(1)) {
       const attr = (n: string) => new RegExp(`data-disc-${n}="([^"]*)"`).exec(zeile)?.[1] ?? ''

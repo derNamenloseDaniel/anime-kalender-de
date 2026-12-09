@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "katalog:49 alter Fehler (Name nicht verlangt)", "aenderungen": [{ "datei": "pipeline/lib/verpasst-katalog.ts", "suche": "f.staffel && f.staffel === f.serie ? 1", "ersetze": "f.staffel === f.serie ? 1", "zeile": 49 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "katalog:49 nie Staffel 1 bei gleichem Namen", "aenderungen": [{ "datei": "pipeline/lib/verpasst-katalog.ts", "suche": "f.staffel && f.staffel === f.serie ? 1", "ersetze": "f.staffel && f.staffel !== f.serie ? 1", "zeile": 49 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "katalog:49 gleicher Name zählt als Staffel 2", "aenderungen": [{ "datei": "pipeline/lib/verpasst-katalog.ts", "suche": "f.serie ? 1 :", "ersetze": "f.serie ? 2 :", "zeile": 49 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "katalog:49 Zahl im Namen ignoriert (immer 1)", "aenderungen": [{ "datei": "pipeline/lib/verpasst-katalog.ts", "suche": "? 1 : Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])", "ersetze": "? 1 : 1", "zeile": 49 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "katalog:49 Name ohne Zahl zählt als 0", "aenderungen": [{ "datei": "pipeline/lib/verpasst-katalog.ts", "suche": "Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])", "ersetze": "Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1] ?? 0)", "zeile": 49 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "ankuendigung:75 leere Serie gilt als im Katalog", "aenderungen": [{ "datei": "pipeline/lib/verpasst-ankuendigung.ts", "suche": "derSerie.length > 0 && derSerie.every", "ersetze": "derSerie.every", "zeile": 75 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] },
+  { "name": "ankuendigung:75 eine passende Folge genügt", "aenderungen": [{ "datei": "pipeline/lib/verpasst-ankuendigung.ts", "suche": "derSerie.every((f) =>", "ersetze": "derSerie.some((f) =>", "zeile": 75 }], "tests": ["npx tsx pipeline/check-verpasst-katalog.ts"] }
+]

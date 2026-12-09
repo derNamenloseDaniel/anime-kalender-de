@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "eintraege": [
     {
       "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
@@ -70,6 +70,13 @@
       "anbieter": "unbekannt",
       "start": "2026-12-23",
       "seit": "2026-11-24"
+    },
+    {
+      "titel": "Spirit Circle",
+      "id": 219548,
+      "anbieter": "unbekannt",
+      "start": "2026-12-27",
+      "seit": "2026-12-09"
     },
     {
       "titel": "MONOGATARI Series: OFF & MONSTER Season Wazamonogatari: Karen Ogre",
@@ -217,6 +224,83 @@
       "anbieter": "unbekannt",
       "start": "2027-01-06",
       "seit": "2026-12-07"
+    },
+    {
+      "titel": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+      "id": 194030,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Charisma",
+      "id": 203116,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Toratsugumi: Tsugumi Project",
+      "id": 214055,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Mob-gao Reijou: Otomege Sekai no Akuyaku Reijou ni Tensei Shita noni Doushite Kou Natta",
+      "id": 220422,
+      "anbieter": "unbekannt",
+      "start": "2027-01-07",
+      "seit": "2026-12-08"
+    },
+    {
+      "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+      "id": 183960,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "The Guy She Was Interested in Wasn’t a Guy at All",
+      "id": 186822,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "id": 189121,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "Jirai nan desu ka? Chihara-san",
+      "id": 204579,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "Enjoy New Life with My Daughter",
+      "id": 205430,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "Bless",
+      "id": 208766,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
+    },
+    {
+      "titel": "Isekai Douraku ni Akitara",
+      "id": 219866,
+      "anbieter": "unbekannt",
+      "start": "2027-01-08",
+      "seit": "2026-12-09"
     }
   ],
   "abgeloest": [

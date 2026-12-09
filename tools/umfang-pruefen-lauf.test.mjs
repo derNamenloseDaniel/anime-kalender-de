@@ -16,10 +16,11 @@ const R = mkdtempSync(join(tmpdir(), 'umfang-lauf-'))
 const git = (...args) => execFileSync('git', ['-C', R, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8', timeout: 30_000 }).trim()
 const datei = (zeilen, name = 'a.js') => writeFileSync(join(R, 'extension', name), Array.from({ length: zeilen - 1 }, (_, i) => `x${i}()`).join('\n') + '\n')
 const festeGrenze = () => JSON.parse(readFileSync(join(R, 'tools/umfang-grenzen.json'), 'utf8')).ueberlaenge.extension.dateien
-const lauf = (...args) => {
-  const r = spawnSync(process.execPath, [join(R, 'tools/umfang-pruefen.mjs'), ...args], { cwd: R, encoding: 'utf8', timeout: 60_000 })
+const laufMit = (env, ...args) => {
+  const r = spawnSync(process.execPath, [join(R, 'tools/umfang-pruefen.mjs'), ...args], { cwd: R, encoding: 'utf8', timeout: 60_000, env: { ...process.env, GITHUB_BASE_REF: '', ...env } })
   return { exit: r.status, text: r.stdout + r.stderr }
 }
+const lauf = (...args) => laufMit({}, ...args)
 const commit = (m) => {
   git('add', '-A')
   git('commit', '-q', '-m', m)
@@ -27,7 +28,7 @@ const commit = (m) => {
 try {
   mkdirSync(join(R, 'tools'))
   mkdirSync(join(R, 'extension'))
-  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
+  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs', 'ratsche-main.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
   symlinkSync(join(tools, '..', 'node_modules'), join(R, 'node_modules'), 'dir')
   const grenzen = { ueberlaenge: { extension: { funktionen: 0, dateien: 100, ketten: 0 }, tools: { funktionen: 9999, dateien: 9999, ketten: 9999 } } }
   writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
@@ -73,6 +74,14 @@ try {
   assert.equal(lauf().exit, 1, 'rotes main, Zweig wächst')
   git('checkout', '-q', '-f', 'main')
   assert.equal(lauf().exit, 1, 'rotes main selbst bleibt rot (feste Zahl)')
+
+  // PR nach zug (tools/ratsche-main.mjs): eigene Datei erlaubt 250, origin/main nur 100 → es gilt das Minimum (ohne Basis-Commit die feste Zahl).
+  writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify({ ueberlaenge: { ...grenzen.ueberlaenge, extension: { funktionen: 0, dateien: 250, ketten: 0 } } }))
+  assert.equal(lauf().exit, 0, 'ohne Basis zug: eigene Datei 250 hält Überlänge 200')
+  const zug = laufMit({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' })
+  assert.equal(zug.exit, 1, `Basis zug: main erlaubt 100, rot: ${zug.text}`)
+  assert.match(zug.text, /200 statt höchstens 100/)
+  writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
 
   // Konvexität: a.js 790 Zeilen (ohne Überlänge), b.js 900 (Überlänge 100 = Grenze); zwei PR je +10 in a.js
   const zeilen = (n) => Array.from({ length: n - 1 }, (_, i) => `x${i}()`).join('\n') + '\n'

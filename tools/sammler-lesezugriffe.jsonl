@@ -64,16 +64,11 @@
 {"datei":"tools/lueckenlisten.test.mjs","liest":"data/tmdb-staffel0.json","grund":"nur nicht leer und Schlüssel gleich denen von ladeStaffel0, kein fester Schlüssel"}
 {"datei":"tools/pruef-bestand.test.mjs","liest":"data/cartoon-jw-stichprobe.json","grund":"nimmt den ersten Eintrag der festen Stichprobe (100 Einträge, per Seed erzeugt, nur von Hand neu gezogen)"}
 {"datei":"pipeline/check-anilist-produkt.ts","liest":"data/tmdb-titles.json","grund":"nur im Bestandsmodus (check:anilist-bestand): Rückfall für die Menge der geteilten Filme, wenn der Bau sie nicht geschrieben hat; liest keine Sammlerdaten für Entscheidungen"}
-{"datei":"pipeline/check-prime-gleiche-gti.ts","liest":"data/amazon-gti-belegt.json","grund":"Abschluss-Lauf: die ASIN-Adresse B0D98PQ1FW muss ihre gti aus der echten Belegdatei bekommen (Vorbedingung im Test prüft den Eintrag), sonst läuft die Zusammenführung im Bau nie"}
-{"datei":"pipeline/check-adn-ausreisser.ts","liest":"data/adn-catalog.json","grund":"Verdrahtungsfall: die echte Serie Demon Slave (showId 1125) wird als Kulisse in eine Wegwerf-Wurzel kopiert; der Lauf braucht genau diesen Katalogeintrag"}
 {"datei":"tools/zugangs-secret-wache.test.mjs","liest":"data/zugangs-register.json","grund":"--secrets-Prozess: Gleichstand-Fall braucht die Namen der github-secret-Einträge des echten Registers als Attrappen-Antwort"}
 {"datei":"pipeline/check-cartoon-umzug-bau.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
-{"datei":"pipeline/check-staffel-titel-termine.ts","liest":"data/tv-programm.json","grund":"echter Fall: jede Horizonte-Sichtung mit Wikipedia-Treffer liegt in der Staffel ihres Folgentitels (Zuordnung nach Titel, nicht nach Zählnummer)"}
-{"datei":"pipeline/check-staffel-titel-termine.ts","liest":"data/wikipedia-folgen.json","grund":"echter Fall: Staffel des Folgentitels unabhängig über die Position in der Episodenliste nachgezählt"}
 {"datei":"pipeline/check-fsk-franchise.ts","liest":"data/tmdb-titles.json","grund":"Verdrahtungsfall: sucht im echten Bestand einen Titel mit TMDB-Freigabe, um zu prüfen, dass er offen für die Handzeile bleibt"}
 {"datei":"pipeline/check-tmdb-angebote-kopie.ts","liest":"data/justwatch-audio.json","grund":"Wächter: prüft am echten Bestand, dass keine TMDB-Anbieterliste die Kopie der Liste eines Namensvetters ist (Stargazer 120892)"}
 {"datei":"pipeline/check-tmdb-angebote-kopie.ts","liest":"data/tmdb-titles.json","grund":"Wächter: prüft am echten Bestand, dass keine TMDB-Anbieterliste die Kopie der Liste eines Namensvetters ist (Stargazer 120892)"}
-{"datei":"pipeline/check-maengel-tv-folge.ts","liest":"data/wikipedia-folgen.json","grund":"Fixture-Quelle: liest die echte Horizonte-Liste, damit „Lied im Nebel“ mit Nummer belegt ist (Prüfer A2/A4, 22.11.2026)"}
 {"datei":"pipeline/check-tmdb-von-hand-abgeleitet.ts","liest":"data/tmdb-titles.json","grund":"Eigenschaft über den ganzen Bestand: jede Handzeile mit tmdbId steht mit dieser Kennung im Cache nach dem Handvorrang, kein fester Schlüssel"}
 {"datei":"pipeline/check-staffel-folge-tv.ts","liest":"data/tv-programm.json","grund":"echter Fall: jede Horizonte-Sendung bekommt Staffel und Folge über ihren Folgentitel (F157), keine ohne Treffer"}
 {"datei":"pipeline/check-staffel-folge-tv.ts","liest":"data/wikipedia-folgen.json","grund":"echter Fall: Staffel/Folge der Sendung liegt an ihrer Stelle der Episodenliste (Folge in der Staffel)"}
@@ -93,9 +88,16 @@
 {"datei":"pipeline/check-adn-folgenliste.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-anisearch-folgen-kennung.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/adn-catalog.json","grund":"Attrappe lies() im Test liefert für den Pfad den Standardwert, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-lib-direkt-m.ts","liest":"data/cr-zeit-korrekturen.json","grund":"Wegwerf-Wurzel (AK_ROOT, Temp-Ordner): der Test legt die Datei selbst als Fixture an und liest nie den Bestand"}
 {"datei":"pipeline/check-lib-ungetestet-4.ts","liest":"data/tmdb-staffel0.json","grund":"Wegwerf-Wurzel (AK_ROOT, Temp-Ordner): der Test legt die Datei selbst als Fixture an und liest nie den Bestand"}
 {"datei":"pipeline/check-ankuendigung-eigener-titel.ts","liest":"data/curated-ids.json","grund":"fester Schlüssel: nur der Slug steel-ball-run-4th-6th-stage (220622), der Eintrag steht von Hand im Repo; der Datenlauf ergänzt nur andere Schlüssel"}
 {"datei":"pipeline/check-lib-direkt-o.ts","liest":"data/adn-vde-historie.json","grund":"liest nur die selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie den Bestand im Repo"}
 {"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-mal.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-ids-katalog.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-lib-direkt-n.ts","liest":"data/anisearch-mal-verworfen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
+{"datei":"pipeline/check-lib-direkt-x.ts","liest":"data/anisearch-dubs.json","grund":"Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()): der Test ruft nur zieheMarkeNach mit eingespeisten Daten und ausAnisearchHand mit selbst angelegten Dateien auf, nie liest er den Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/adn.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/toggo.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/motn.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/luecken-titel.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-r.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}

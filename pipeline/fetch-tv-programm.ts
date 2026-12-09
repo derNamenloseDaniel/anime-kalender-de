@@ -31,6 +31,7 @@ import { log, readJson, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { todayIso } from '../shared/time.ts'
 import { stilleSenderZeilen } from './lib/tv-sender-wache.ts'
+import { istKalenderTag } from './lib/kalender-tag.ts'
 
 const DATEI = 'data/tv-programm.json'
 const UA =
@@ -216,6 +217,7 @@ export function baldImTv(
     else if (zeit[1] === 'Übermorgen') tag = tagDanach(tagDanach(heute))
     else if (zeit[2]) {
       const jahr = Number(heute.slice(0, 4)) + (Number(zeit[3]) < Number(heute.slice(5, 7)) - 6 ? 1 : 0)
+      if (!istKalenderTag(jahr, Number(zeit[3]), Number(zeit[2]))) continue
       tag = `${jahr}-${zeit[3]}-${zeit[2]}`
     }
     const endTag = `${zeit[6]}${zeit[7]}` < `${zeit[4]}${zeit[5]}` ? tagDanach(tag) : tag

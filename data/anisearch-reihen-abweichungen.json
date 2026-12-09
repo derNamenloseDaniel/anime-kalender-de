@@ -1,18 +1,18 @@
 {
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "deckung": {
-    "titel": 20737,
-    "mitSeite": 16346,
-    "ohneSeite": 18,
-    "ohneAnisearchKennung": 3101,
+    "titel": 20739,
+    "mitSeite": 16357,
+    "ohneSeite": 8,
+    "ohneAnisearchKennung": 3102,
     "ohneReferenz": 1272,
-    "seitenImArchiv": 17554,
-    "kanten": 18620
+    "seitenImArchiv": 17565,
+    "kanten": 18622
   },
   "gesamt": {
-    "titel": 16346,
-    "gleich": 13982,
-    "fehlen": 947,
+    "titel": 16357,
+    "gleich": 13992,
+    "fehlen": 948,
     "zusaetzlich": 1300,
     "gemischt": 117
   },
@@ -24,21 +24,21 @@
     "gemischt": 16
   },
   "haelfteA": {
-    "titel": 7448,
-    "gleich": 6329,
+    "titel": 7453,
+    "gleich": 6334,
     "fehlen": 314,
     "zusaetzlich": 695,
     "gemischt": 110
   },
   "haelfteB": {
-    "titel": 8898,
-    "gleich": 7653,
-    "fehlen": 633,
+    "titel": 8904,
+    "gleich": 7658,
+    "fehlen": 634,
     "zusaetzlich": 605,
     "gemischt": 7
   },
   "cluster": {
-    "einzel": 5763,
+    "einzel": 5772,
     "gleich": 2443,
     "zerlegt": 103,
     "verschmilzt": 104,
@@ -56,7 +56,7 @@
       {
         "id": 235,
         "name": "Meitantei Conan",
-        "titel": 83,
+        "titel": 84,
         "referenz": 1,
         "anisearch": 2
       },

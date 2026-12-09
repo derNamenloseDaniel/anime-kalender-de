@@ -10,7 +10,7 @@ import { useZielTag } from '../lib/ziel-tag.ts'
 import { buendeleKacheln } from '../lib/buendel.ts'
 import { kartenArt } from '../lib/kachel-folgen.ts'
 import { eigenstaendigBeiAnbietern, kanalAnbieterVon, kanalStartVon, vereineAnbieter } from '../lib/anbieter-kachel.ts'
-import { gesehenLesen, neuesteErschienen, neuSeitGesehen } from '../lib/gesehen.ts'
+import { folgeInStaffel, gesehenLesen, neuesteErschienen, neuSeitGesehen } from '../lib/gesehen.ts'
 import { PosterKarte } from './kalender/PosterKarte.tsx'
 import { useHoverCover } from './kalender/HoverCover.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
@@ -235,7 +235,7 @@ export function PosterRaster({
             hidden={p.hidden.has(ev.titleId)}
             vorbei={heute && kachel.every((b) => !!b[0]!.time && b[0]!.time < now)}
             zeitAngabe={heute ? kachelAngabe(ev, tag.date, now, fruehste) : undefined}
-            neu={neuAnKarte(p, bis, ev.titleId, weitere.at(-1)?.episode ?? ev.episode)}
+            neu={neuAnKarte(p, bis, ev.titleId, folgeInStaffel(weitere.at(-1) ?? ev) ?? folgeInStaffel(ev))}
             anker={kachel.flat().some((e) => e.id === landingId) ? (landingRef as React.Ref<HTMLElement>) : undefined}
             onToggleFavorite={ev.titleId > 0 ? () => p.onToggleFavorite(ev.titleId) : undefined}
             onToggleHidden={ev.titleId > 0 ? () => p.onToggleHidden(ev.titleId) : undefined}

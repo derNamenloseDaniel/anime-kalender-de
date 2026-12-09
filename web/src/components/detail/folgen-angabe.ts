@@ -3,6 +3,7 @@ import { joynAngabe } from '../../lib/joyn.ts'
 import { dubBild, bereicheGekuerzt, dubLuecken, dubGrenze, bereicheKurz } from '@shared/dub-grenze.ts'
 import { releaseStatus, expandEvents } from '@shared/logic.ts'
 import { formatDate } from '@shared/time.ts'
+import { staffelVersatz } from '@shared/staffel-versatz.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { abgeleiteteFolgen, reichtBis, ungefaehr, zaehleErschienen } from './antwort-regeln.ts'
 import { zaehlPlattform } from './prime-kanal.ts'
@@ -64,6 +65,9 @@ function angabeAusDub(s: Weg | undefined, title: Title, t: Translate, deutsch: B
   return undefined
 }
 
+const inStaffel = <T extends { episode?: number }>(events: T[], versatz: number): T[] =>
+  versatz ? events.map((ev) => (ev.episode ? { ...ev, episode: ev.episode - versatz } : ev)) : events
+
 /** Die Angabe aus den Releases des Anbieters (laufende Sichtung, Wochenserie, belegte Bereiche); `undefined`, wenn sie nichts entscheiden. */
 function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: string | undefined, anbieterReleases: Release[], deutsch: Bereiche): string | undefined {
   const { t, today } = e
@@ -77,7 +81,8 @@ function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: st
   /* Wochenserie, oder mehrere Releases mit einer Wochenserie: gezählt wird, was bei diesem Anbieter schon da ist (Abwurf Folge 1–11 plus Wochentakt ab 12 ergibt 15). */
   const wochenlauf = release?.releaseType === 'weekly' && releaseStatus(release, today) === 'airing'
   if (wochenlauf || (anbieterReleases.length > 1 && anbieterReleases.some((r) => r.releaseType === 'weekly'))) {
-    const events = anbieterReleases.flatMap((r) => expandEvents(r))
+    /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
+    const events = anbieterReleases.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
     const spanne = erschieneneSpanne(events)
     const raus = zaehleErschienen(events)
     const text = spanne ? t('detail.folgenBereich', { bereich: spanne }) : raus ? t('detail.folgenKurz', { n: raus }) : ''

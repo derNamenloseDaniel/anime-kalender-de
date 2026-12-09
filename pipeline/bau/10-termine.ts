@@ -20,6 +20,7 @@ import { urteilSchliesstLuecken } from './urteil-schliesst-luecken.ts'
 import { hinweiseAnVerworfenen } from './omu-ohne-termin.ts'
 import { veralteteSynchroHinweise } from '../lib/veraltete-hinweise.ts'
 import { schreibeStaffelFolgen } from './staffel-folge-termine.ts'
+import { schreibeStaffelVersatz } from './staffel-versatz-termine.ts'
 import { ladeTvStaffelEingaben, meldeTvStaffelFolgen, schreibeTvStaffelFolgen } from './staffel-folge-tv.ts'
 import { ladeStaffelGrenzen, staffelListen } from '../lib/pokemon-staffeln.ts'
 
@@ -140,6 +141,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   schreibeKostenlosAuskunft(events, titles)
   log(`Staffel und Folge: ${schreibeStaffelFolgen(events, staffelListen(ladeStaffelGrenzen()))} Termine`)
   meldeTvStaffelFolgen(schreibeTvStaffelFolgen(events, ladeTvStaffelEingaben()))
+  log(`Staffelversatz (Anbieter zählt durch): ${schreibeStaffelVersatz(events, new Map(releases.map((r) => [r.slug, r])), titles)} Termine`)
   return { events: ohneVerschobene(events, verschoben), mitStimmen, verschoben }
 }
 

@@ -6,6 +6,7 @@ import { zugangsart } from '../../shared/zugangsart.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { type AnisearchEintrag } from './01-quellen.ts'
 import { anisearchSeite } from '../lib/anisearch-seite.ts'
+import { istKalenderTag } from '../lib/kalender-tag.ts'
 
 export function ergaenzeDiscUndZugang({ titles, anisearch, releases, zugangJeAdresse }: {
   titles: Map<number, Title>
@@ -85,7 +86,8 @@ function ergaenzeAusgabeWege(
       Liegt das Datum des Blocks auf einem Kinotermin desselben Titels (±3 Tage), ist es keine.
     */
     const blockTag = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(block.released ?? ''))
-    const blockIso = blockTag ? `${blockTag[3]}-${blockTag[2]}-${blockTag[1]}` : undefined
+    /* `Date.parse('2026-02-30')` ist der 2. März: ein Blockdatum, das es nicht gibt, ist kein Kinotermin. */
+    const blockIso = blockTag && istKalenderTag(Number(blockTag[3]), Number(blockTag[2]), Number(blockTag[1])) ? `${blockTag[3]}-${blockTag[2]}-${blockTag[1]}` : undefined
     const imKino =
       blockIso &&
       releases.some(

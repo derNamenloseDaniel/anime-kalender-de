@@ -18,6 +18,7 @@
 import type { Vorschlag } from './meldungen.ts'
 import { addDays, weekdayIndex } from '../../shared/time.ts'
 import { fuegeErsteFolgenAn } from './sammel-erste-folgen.ts'
+import { istKalenderTag } from './kalender-tag.ts'
 
 export interface SammelEintrag {
   titel: string
@@ -66,10 +67,11 @@ const KOPF =
   /^\s*(?:Ab\s+)?(?:(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|sofort):\s*»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
 
 /** Jahr zum Monat: Ein Artikel vom Dezember, der Januar nennt, meint das nächste Jahr. */
-function iso(tag: number, monat: number, veroeffentlicht: string): string {
+function iso(tag: number, monat: number, veroeffentlicht: string): string | undefined {
   const jahrPub = Number(veroeffentlicht.slice(0, 4))
   const monatPub = Number(veroeffentlicht.slice(5, 7))
   const jahr = monat < monatPub - 6 ? jahrPub + 1 : jahrPub
+  if (!istKalenderTag(jahr, monat, tag)) return undefined
   return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`
 }
 
@@ -119,7 +121,12 @@ function startOhneKopfTag(feld: { start?: string; simulcast?: string; episoden?:
   const d = feld.start ? /^(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)(?:\s+(\d{4}))?/.exec(feld.start) : null
   const monat = d ? MONATE[d[2]!.toLowerCase()] : undefined
   /* „Start: 3. Oktober“ ohne Jahr: das Jahr der Meldung (`iso`), als geschätzt. */
-  if (d && monat) return d[3] ? { datum: `${d[3]}-${pad(monat)}-${pad(d[1]!)}` } : { datum: iso(Number(d[1]), monat, veroeffentlicht), datumGeschaetzt: true }
+  if (d && monat) {
+    /* Ein Starttag, den es im Kalender nicht gibt („Start: 31. April“), ist kein Starttag: nichts geraten, auch nicht der Meldetag. */
+    if (d[3]) return istKalenderTag(Number(d[3]), monat, Number(d[1])) ? { datum: `${d[3]}-${pad(monat)}-${pad(d[1]!)}` } : {}
+    const datum = iso(Number(d[1]), monat, veroeffentlicht)
+    return datum ? { datum, datumGeschaetzt: true } : {}
+  }
   /* „Serie sollte am 30. September entfernt werden“: sie war schon da, der Meldetag wäre kein Start. */
   if (!abSofortListe || feld.bleibt) return {}
   const tag = veroeffentlicht.slice(0, 10)
@@ -137,10 +144,11 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
   for (let i = 0; i < zeilen.length; i++) {
     const k = liesKopf(zeilen, i)
     if (!k) continue
+    const kopfDatum = k.tag && k.monat ? iso(k.tag, k.monat, veroeffentlicht) : undefined
     const e: SammelEintrag & { felder: number } = {
       titel: k.titel,
       ...(k.zusatz ? { zusatz: k.zusatz } : {}),
-      ...(k.tag && k.monat ? { datum: iso(k.tag, k.monat, veroeffentlicht) } : {}),
+      ...(kopfDatum ? { datum: kopfDatum } : {}),
       /* „Ab sofort: »Tokyo Revengers …«" (Disney+, 02.10.2026): der Tag der Meldung. */
       ...(k.abSofort ? { datum: veroeffentlicht.slice(0, 10) } : {}),
       deutsch: /\b(Dub|Synchro)\b/i.test(k.klammer ?? ''),

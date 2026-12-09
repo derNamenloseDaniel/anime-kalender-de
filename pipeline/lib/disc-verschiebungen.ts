@@ -11,6 +11,7 @@
  */
 import type { Quelle, Release, Title } from '../../shared/types.ts'
 import { addDays } from '../../shared/time.ts'
+import { istKalenderTag } from './kalender-tag.ts'
 import { quellenName } from './meldungen.ts'
 import { reihenIndex, staffelKette } from './disc-verschiebungen-staffel.ts'
 import { buyUrlNachVerschiebung, type DiscIndex } from './disc-ean.ts'
@@ -51,7 +52,9 @@ function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefin
   const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
   if (!m) return undefined
   const iso = `${am.slice(0, 4)}-${m[2]}-${m[1]}`
-  return iso < addDays(am, -spielraum) ? `${Number(am.slice(0, 4)) + 1}${iso.slice(4)}` : iso
+  const tag = iso < addDays(am, -spielraum) ? `${Number(am.slice(0, 4)) + 1}${iso.slice(4)}` : iso
+  /* Erst nach dem Jahreswechsel prüfen: Ein 29.02. gilt im Folgejahr oder gar nicht. */
+  return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }
 
 /** Liest alle Tabellenzeilen „Titel | Alt | Neu" eines Sammelartikels. */

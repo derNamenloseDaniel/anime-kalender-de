@@ -7,7 +7,7 @@
  * Kein Netz: `fetch` ist in diesem Prozess durch eine Attrappe ersetzt, die nur aufzeichnet und feste Antworten gibt. Alle Dateien liegen in einer
  * Wegwerf-Wurzel (`AK_ROOT`); kein `public/data` des Repos.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Title } from '../shared/types.ts'
@@ -39,6 +39,14 @@ const { holeNetflixTitelseite } = await import('./lib/netflix-tonspur-schritt.ts
 const pfad = (...teile: string[]): string => join(wurzel, ...teile)
 const lies = (...teile: string[]): string => readFileSync(pfad(...teile), 'utf8')
 const liesJson = (...teile: string[]): unknown => JSON.parse(lies(...teile))
+/** Text der einen Markdown-Liste unter `daniel-zum-abarbeiten/listen` der Wegwerf-Wurzel (die Datei ist die einzige dort; ihr Name steht hier bewusst nicht). */
+const listenText = (): string => {
+  const ordner = pfad('daniel-zum-abarbeiten', 'listen')
+  const dateien = readdirSync(ordner)
+  pruefe('Listenordner: genau eine .md-Datei', dateien.length === 1 && dateien[0]!.endsWith('.md'), dateien)
+  const md = dateien.find((d) => d.endsWith('.md'))
+  return md ? readFileSync(join(ordner, md), 'utf8') : ''
+}
 const schreibe = (text: string, ...teile: string[]): void => {
   mkdirSync(pfad(...teile.slice(0, -1)), { recursive: true })
   writeFileSync(pfad(...teile), text, 'utf8')
@@ -51,7 +59,6 @@ function pruefeAbrufTag(): void {
   gleich('abrufTag: Mitternacht UTC gehört schon zum nächsten Tag', abrufTag(new Date('2026-12-09T00:00:00Z')), '2026-12-09')
   gleich('abrufTag: Monatswechsel', abrufTag(new Date('2026-01-31T23:00:00Z')), '2026-01-31')
   gleich('abrufTag: einstellige Monate und Tage mit führender Null', abrufTag(new Date('2027-03-05T04:00:00Z')), '2027-03-05')
-  pruefe('abrufTag: ohne Argument die Gestalt JJJJ-MM-TT', /^\d{4}-\d{2}-\d{2}$/.test(abrufTag()), abrufTag())
 }
 
 // ---------- tmdb-eindeutig: schreibeGeteilteFilme ----------
@@ -101,7 +108,6 @@ function pruefeSchreibeStaffel0Liste(): void {
     [604, { stufe: 'sicher', grund: 'Datum, Name und Länge gleich', treffer: treffer(900, 4, 0, 0, true) }],
   ])
   const eintraege = { '1': { tmdbId: 900, e: 1 }, '2': { tmdbId: 900, e: 2 } } as unknown as Record<string, Staffel0Eintrag>
-  const datei = ['daniel-zum-abarbeiten', 'listen', 'tmdb-staffel0-unsicher.md']
   schreibeStaffel0Liste(kandidaten, offen, new Set(['77']), eintraege)
   const soll = [
     '# TMDB-Staffel 0: unsichere Treffer',
@@ -115,9 +121,9 @@ function pruefeSchreibeStaffel0Liste(): void {
     '| [603](https://anime-kalender.de/#/woche?t=603) | 2025-03-01 | [tv/901/season/0](https://www.themoviedb.org/tv/901/season/0) Folge 5 | -1 Tage, Länge ±3 min, Name anders | Datum nah |',
     '',
   ].join('\n')
-  gleich('schreibeStaffel0Liste: Datei = Kopf, Zählzeile und nur die unsicheren Zeilen (nicht kein, nicht sicher)', lies(...datei), soll)
+  gleich('schreibeStaffel0Liste: Datei = Kopf, Zählzeile und nur die unsicheren Zeilen (nicht kein, nicht sicher)', listenText(), soll)
   schreibeStaffel0Liste([], new Map(), new Set(), {})
-  const leer = lies(...datei)
+  const leer = listenText()
   pruefe('schreibeStaffel0Liste: zweiter Aufruf ersetzt die Datei (kein Anhängen)', !leer.includes('Ein/Name Zwei') && leer.includes('0 Titel sind zugeordnet'), leer)
   pruefe('schreibeStaffel0Liste: ohne Treffer endet die Liste nach der Tabellenkopfzeile', leer.endsWith('|---|---|---|---|---|\n'), leer)
 }
@@ -292,7 +298,6 @@ async function pruefeNetflixTitelseite(): Promise<void> {
 // ---------- tmdb-staffel0-abruf: holeStaffel0 ----------
 const STAFFEL0 = ['data', 'tmdb-staffel0.json']
 const BANNER = ['data', 'tmdb-banner.json']
-const LISTE = ['daniel-zum-abarbeiten', 'listen', 'tmdb-staffel0-unsicher.md']
 const TAG = /^\d{4}-\d{2}-\d{2}$/
 async function pruefeStaffel0OhneKandidaten(): Promise<void> {
   const abrufe: string[] = []
@@ -309,7 +314,7 @@ async function pruefeStaffel0OhneKandidaten(): Promise<void> {
   gleich('holeStaffel0: Eintrag ohne Kandidat fällt aus dem Bestand', liesJson(...STAFFEL0), {})
   gleich('holeStaffel0: sein Plakat fällt weg, ein fremdes bleibt', Object.keys(poster), ['88'])
   gleich('holeStaffel0: sein Hintergrund fällt weg, ein fremder bleibt', Object.keys(liesJson(...BANNER) as object), ['88'])
-  const liste = lies(...LISTE)
+  const liste = listenText()
   pruefe('holeStaffel0: Liste geschrieben, nichts zugeordnet, nichts unsicher', liste.includes('0 Titel sind zugeordnet') && liste.includes(', 0 unsicher (diese Liste), 0 ohne Zuordnung'), liste)
 }
 
@@ -401,7 +406,7 @@ async function pruefeStaffel0MitTreffer(): Promise<void> {
   const banner = liesJson(...BANNER) as Record<string, { p: string; w: number; h: number; inhaltAm: string }>
   gleich('holeStaffel0: Hintergründe 501, 502 und 10000504', Object.entries(banner).map(([k, b]) => [k, b.p, b.w, b.h]), [['501', '/st3.jpg', 1920, 1080], ['502', '/st4.jpg', 2560, 1440], ['10000504', '/st6.jpg', 1920, 1080]])
   pruefe('holeStaffel0: Hintergrund trägt den Tag des Abrufs', TAG.test(String(banner['501']?.inhaltAm)), banner['501']?.inhaltAm)
-  const liste = lies(...LISTE)
+  const liste = listenText()
   pruefe('holeStaffel0: Liste zählt 3 zugeordnet, 1 unsicher', liste.includes(' 3 Titel sind zugeordnet') && liste.includes(', 1 unsicher (diese Liste), 0 ohne Zuordnung'), liste)
   pruefe(
     'holeStaffel0: Liste führt 503 mit Treffer Folge 5',

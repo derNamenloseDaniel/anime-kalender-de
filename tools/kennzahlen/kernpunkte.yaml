@@ -282,3 +282,49 @@
     - 'Rote Läufe 41 (Vortag 30): Ursachen nicht aufgeschlüsselt. Rote Läufe aus gh run list im sichtbaren Ausschnitt: „Erweiterung — Version zähl…'
     - 'Lehren des Tages (3, stimmt mit den drei Einträgen vom 04.12. in lehren.md überein): Wiedervorlage ließ sich nicht melden, lokale Brücke tä…'
     - 'Kette langsamer: Median Bau 18,6 min (Vortag 14,94), Kette 8,56 min (7,5), grüne Kette bis Merge 0,78 h (0,11 h); Ursache nicht untersucht,…'
+'2026-12-05':
+  geschafft:
+    - 'Anzeige und Filter: Listenfilter bleibt nach dem Neuladen erhalten (5967); Chip-Klicks im Filterfenster sind kein eigener Verlaufseintrag m…'
+    - 'Daten und Zuordnung: Titipo Netflix mit unserer Zählung 1–26 (5966); The King’s Avatar Specials zählen nicht als Staffel (5969); Werk-Prüfu…'
+    - 'Erweiterung: Disney+-Knopf zählt Gemeldete nicht als offen (6013); gewählte Treffer zeigen den Titel statt „Prime-Treffer“ (6045).'
+    - 'News: Patch Notes 05.12. (5973).'
+    - 'Anime2You (F173): Belastbare Claude-Vorschläge werden automatisch als Termin übernommen (6049); der Sammelartikel-Leser liest Disc-Tabellen…'
+    - 'Nacht-Merger und Kette: Nacht-Merger zieht einen PR hinter der Basis nach, prüft den Mutationsanker vor dem Merge und wartet bei Bestandsba…'
+    - 'Wache und Messung: Detektiv-Wache 05.12., 11 DD-16-Funde bekannt, toter DD-10-Schlüssel entfernt (5980); --bekannt-schreiben --nur erhält E…'
+    - 'Test-Ratsche und Werkzeuge: Ratsche für ungetestete Exporte in pipeline/lib (5982); direkte Tests für sechs ungetestete Funktionen (5988);…'
+  probleme:
+    - 'Bestandsbau 0,45 h rot (Vortag 5,5 h): Besser. Belegt ist ein roter Lauf „Bestand — zusammenführen und bauen“ (Lauf 47477051846, 04:08Z bis…'
+    - '1 Revert, 1 Sammler-Rückstand (Vortag 5 und 5): Belegt ist ein Commit „chore(data): Sammler-Stand zurückgenommen (9c4d3c65, b548e1b7)“, c16…'
+    - 'Rote Läufe 30 (Vortag 41): Die Abfrage mit gh run list --created (Limit 1000) lieferte genau 1000 Läufe und reicht nur von 03:21Z bis 22:59…'
+    - 'Prüfer Runde 1 sank von 83,1 % auf 71,2 %, Nachbesserungen je PR stiegen von 0,18 auf 0,38: Basis 66 geprüfte PRs (Vortag 89). Die Ursache…'
+    - 'Bau-Median stieg von 18,6 auf 23,8 min: Die Ursache ist nicht belegt. Die Kette wurde dagegen schneller (6,57 min, Vortag 8,56), ebenso die…'
+    - 'Lehren stiegen von 3 auf 8: Acht Einträge vom 05.12. in lehren.md (Zeilen 49 bis 56), die Zählung stimmt mit der Kennzahl überein. Der Anst…'
+    - 'Nacht-Merger rot: 3 Läufe „Nacht-Merger“ endeten rot (Ausschnitt 03:21Z bis 22:59Z). Grund nicht belegt. Mehrere PRs des Tages betreffen de…'
+'2026-12-06':
+  geschafft:
+    - 'Anzeige: Gekürzte Kartentitel zeigen den ganzen Namen beim Darüberfahren (6138, eigener Tooltip 6161); Fahne „Neu bei …“ bleibt auf der sch…'
+    - 'Daten: JoJo Steel Ball Run 4th–6th Stage mit Netflix-Start 25.06.2027 als Ankündigung und eigener Handlung (6159, 6163, 6180); belegter Dis…'
+    - 'Erweiterung: Prime-Karten bleiben nach Übernahme erledigt (6156); Frame-Ausfall mit Grund statt „?“ (6173).'
+    - 'News: Patch Notes 05.12. (6141).'
+    - 'Zug und Nacht-Merger: Probe-Zweig mit App-Token löschen (6073), Warnung bei gescheitertem ls-remote (6085); Nacht-Merger leitet merge=union…'
+    - 'Tests und Mutationsprobe: Tests für ungetestete pipeline/lib-Helfer (6090, 6092), Mutationsläufer-Anker (6074, 6089, 6091, 6105), diff-muta…'
+    - 'Wächter: Blocker für Quellen ohne Erfolg seit 7 Tagen (6077), Alterswache für Hand-Mängel (6080), DD-10 und DD-12 als Bestandswarnungen (60…'
+    - 'Ablage und Doku: Berichte in Monatsordner (6174, 6175, 6185), prtext/ entfernt und gesperrt (6183, 6184), tote Pfade (6097, 6181), Prüftisc…'
+  probleme:
+    - 'Bestandsbau 6,99 h rot (Vortag 0,45 h): 8 von 36 Läufen von bestand-bauen.yml rot (laeufeJeWorkflow). Die Ursache ist nicht belegt; die Feh…'
+    - '5 Reverts, 5 Sammler-Rückstände (Vortag 1 und 1): Belegt sind fünf Commits „chore(data): Sammler-Stand zurückgenommen“ auf origin/main am 0…'
+    - 'Rote Läufe 31 (Vortag 30): Am häufigsten pr-pruefung.yml (11 von 151), bestand-bauen.yml (8), mutationsprobe.yml (5), nacht-merger.yml (4).'
+    - 'Story-Punkte 29 (Vortag 182): Die Kennzahl zählt nur Hand-Merges (7); dass sie fällt, folgt aus dem Wechsel zum Nacht-Merger, nicht aus wen…'
+'2026-12-07':
+  geschafft:
+    - 'Neuer Reiter „Verpasst?“: ungesehene Favoriten in vier Bereichen (6256), mit eigener Seite /verpasst/ für die Link-Vorschau (6276).'
+    - 'Daten: JoJo Steel Ball Run 4th–6th Stage als eigener Titel mit Teaser (6186); AniList-Kennungen angekündigter Titel vorab holen (6194); CR-…'
+    - 'Erweiterung: Prime-Liste lässt gemeldete Titel weg, Bereich „Erneut melden“ mit Grund (6224).'
+    - 'Test-Ratsche: 20 PRs mit direkten Tests für ungetestete Funktionen in pipeline/lib (R5 bis R28, z. B. 6196, 6200, 6205, 6208, 6213, 6223).'
+    - 'Zug und Nacht-Merger: Abrufverbrauch je Lauf gesenkt (6197); Union-Nachzug bei DIRTY (6255); auf zug nur ein Nachzug je Lauf (6273); Tor am…'
+    - 'Doku und Ablage: Berichtspfade auf Monatsordner (6252, 6253, 6260), Pfad-Wächter-Grenze 2 → 0 (6251), pr-einreichen setzt den Titel nie sti…'
+  probleme:
+    - 'Bestandsbau 2,91 h rot (Vortag 6,99 h): 5 von 36 Läufen rot; Fehlschritt laut laeufeJeWorkflow: „bauen / Änderungen committen“ (2 Läufe). D…'
+    - '1 Revert, 1 Sammler-Rückstand: Commit e346213e7 „chore(data): Sammler-Stand zurückgenommen“ (8 Commits), 07.12. 06:59Z.'
+    - 'Stau 14 offene PRs, ältester 23,5 h (Vortag 4, 1,7 h): Höchster Stand der vier Tage; keiner über 24 h. Der Median offen bis Merge (Hand) st…'
+    - 'Rote Läufe 26: pr-pruefung.yml 7 von 145 (Fehlschritt „Alle Teiljobs grün?“ 7, Logik 1 und 2 je 2), mutationsprobe.yml 6, bestand-bauen.yml…'

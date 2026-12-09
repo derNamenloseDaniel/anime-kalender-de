@@ -762,3 +762,13 @@
   grund: >-
     Die Suche nach dem Staffelnamen findet nichts (`miss`). TMDB führt „Ein Supertrio - Cat's Eye“ (34114, 1983) mit zwei Staffeln zu 36 und 37 Folgen;
     Staffel 2 hat 37 Folgen wie unser Titel; dieselbe Serie trägt Staffel 1 (AniList 2043). Abruf search/tv und tv/34114, 01.12.2026.
+
+# Banner 09.12.2026: letzter offener Titel der Mängelart `banner` (Nachtbericht: 1 offen). Netflix-Ankündigung für Sommer 2027, TMDB führt sie nicht.
+- anilistId: 220622
+  ohne: true
+  kind: tv
+  titel: STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE
+  geprueftAm: '2026-12-09'
+  grund: >-
+    Abruf search/tv und search/movie mit „STEEL BALL RUN JoJo“, „Steel Ball Run“, „スティール・ボール・ラン“ und „JoJo no Kimyou na Bouken: Steel Ball Run“ (TMDB-API, 09.12.2026):
+    je Suche nur die Serie „JoJo's Bizarre Adventure“ (45790, Start 2012, Handlung ab 1880 mit Jonathan und Dio), ein anderes Werk als Steel Ball Run; kein Treffer in Filmen.

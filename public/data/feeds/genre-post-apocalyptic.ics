@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-27-primevideo@2026-12-31@anime-kalender-de
-DTSTAMP:20261209T171829Z
+DTSTAMP:20261209T192700Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Trinity Blood (neu bei Prime Video)
@@ -23,7 +23,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:dr-stone-science-future-part2@2027-01-15@anime-kalender-de
-DTSTAMP:20261209T171829Z
+DTSTAMP:20261209T192700Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dr. STONE: Science Future – Teil 2 (Disc)
@@ -35,7 +35,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-30-disc@2027-02-05@anime-kalender-de
-DTSTAMP:20261209T171829Z
+DTSTAMP:20261209T192700Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Neon Genesis Evangelion (Disc)
@@ -45,13 +45,24 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-885-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261209T171829Z
+DTSTAMP:20261209T192700Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Angel’s Egg (Disc)
 DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
  ch vor der Disc bei Prime Video im Streaming (ab 05.11.2026).\nUhrzeit noc
  h nicht bestätigt.\nDetails: https://anime-kalender.de/t/775/
+CATEGORIES:DVD / Blu-ray
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-196144-disc-2027-03-25@2027-03-25@anime-kalender-de
+DTSTAMP:20261209T192700Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Snowball Earth (Disc)
+DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
+ ch vor der Disc bei Crunchyroll im Streaming (ab 12.10.2026).\nUhrzeit noc
+ h nicht bestätigt.\nDetails: https://anime-kalender.de/t/16948/
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 END:VCALENDAR

@@ -1,5 +1,5 @@
 import type { Title } from '../../shared/types.ts'
-import { FORMATE, echterTitel, passtZu, serieHeisstGleich, type TmdbEintrag, type TmdbFolge } from './folgentitel-tmdb.ts'
+import { FORMATE, PLATZHALTER, echterTitel, passtZu, serieHeisstGleich, tmdbName, type TmdbEintrag, type TmdbFolge } from './folgentitel-tmdb.ts'
 
 /**
  * **Zwei Wege zu deutschen TMDB-Folgentiteln, die `tmdbFolgentitel` bewusst ablehnt** (Messung 09.12.2026 an den 273 offenen
@@ -45,11 +45,35 @@ function jahrDerStaffel(fs: TmdbFolge[]): number | undefined {
   return jahre.length ? Math.min(...jahre) : undefined
 }
 
+/**
+ * Ein deutscher Titel, den TMDB an zwei Nummern derselben Staffel führt, sagt über eine Lücke nichts: Nukitashi (174188) trägt
+ * „Keine Liebe, kein Sex“ an Folge 9 **und** 11, englisch heißt die 9 bei TMDB „Ahh, Tying the Knot“ und bei aniSearch ebenso
+ * („んほぉ -絆-“, Abgleich 09.12.2026) — der deutsche Titel der 9 ist dort verrutscht. Solche Doppler bleiben draußen; lieber bleibt
+ * die Lücke offen als eine plausible Falschangabe darin (Messung 09.12.2026: 6 Staffeln mit Doppler, nur diese eine offene Nummer betroffen).
+ */
+function ohneDoppler(fs: TmdbFolge[]): Set<string> {
+  const wieOft = new Map<string, number>()
+  for (const f of fs) {
+    const t = echterTitel(f)?.toLowerCase()
+    if (t) wieOft.set(t, (wieOft.get(t) ?? 0) + 1)
+  }
+  return new Set([...wieOft].filter(([, n]) => n === 1).map(([t]) => t))
+}
+
+/**
+ * Deutsch, das bis auf Schreibweise der englische Titel ist, ist keine Übersetzung. `echterTitel` vergleicht Zeichen für Zeichen und ließ
+ * Burn the Witch (116673) durch: „If a lion could speak, we couldn’t understand“ gegen englisch „If a Lion Could Speak, We Couldn't Understand“
+ * (Groß-/Kleinschreibung und Apostroph, Messung 09.12.2026). `tmdbName` räumt beides weg und vergleicht dann genau — nicht `aehnlich`,
+ * das zwei kurze Titel schon wegen derselben Zahl für gleich hielte.
+ */
+const nurEnglisch = (f: TmdbFolge): boolean => Boolean(f.titel && f.en) && tmdbName(f.titel as string) === tmdbName(f.en as string)
+
 function titelAus(fs: TmdbFolge[], nummern: number[]): Map<number, string> | undefined {
+  const einmalig = ohneDoppler(fs)
   const aus = new Map<number, string>()
   for (const f of fs) {
     const t = echterTitel(f)
-    if (t && nummern.includes(f.e)) aus.set(f.e, t)
+    if (t && nummern.includes(f.e) && einmalig.has(t.toLowerCase()) && !nurEnglisch(f)) aus.set(f.e, t)
   }
   return aus.size ? aus : undefined
 }
@@ -71,6 +95,11 @@ export function staffelStimmtMitVorhandenem(staffel: TmdbFolge[], vorhanden: Map
 /**
  * Serie ab sechs Folgen: die eine TMDB-Staffel mit unserer Folgenzahl und (±1) unserem Beginnjahr, deren Titel an den Nummern der schon
  * benannten Folgen stimmen. Der Serienname bleibt unbeachtet, die Gegenprobe ist die schärfere Bedingung. Zwei Staffeln, die bestehen, oder keine: `undefined`.
+ *
+ * **Warum ±1 und nicht genau** (Messung 09.12.2026 über alle Titel mit TMDB-Folgenliste): Genau ein Titel kommt allein durch das ±1 herein,
+ * Monster Rancher (13201, TMDB 15130): unser Beginnjahr 2000, die einzige 25-Folgen-Staffel (S3) datiert TMDB auf 2001 — und trägt an allen
+ * 25 Nummern denselben deutschen Titel wie die aniSearch-Liste (25 von 25, „Rückkehr“, „Mocchis großes Ziel“ …). Kein Fall, in dem ±1 eine
+ * sonst eindeutige Zuordnung verhindert. Die Toleranz ist hier gedeckt, weil die Titel selbst entscheiden; in `tmdbKurzeSerie` tun sie es nicht.
  */
 export function tmdbStaffelMitGegenprobe(titel: Title, eintrag: TmdbEintrag | undefined, nummern: number[], vorhanden: Map<number, string>): Map<number, string> | undefined {
   if (!FORMATE.has(titel.format ?? '') || !titel.episodes || titel.episodes < 6 || !titel.jpYear) return undefined
@@ -82,8 +111,21 @@ export function tmdbStaffelMitGegenprobe(titel: Title, eintrag: TmdbEintrag | un
 }
 
 /**
- * OVA oder Kurzserie mit 2 bis 5 Folgen: TMDB führt unter unserem Namen genau eine Staffel ab 1 mit unserer Folgenzahl und (±1) unserem Beginnjahr.
- * Ohne benannte Folge gibt es keine Gegenprobe der Nummern, darum muss hier alles andere stimmen.
+ * Ohne echten englischen Titel bei TMDB bleibt die Folge draußen. Die Kurzserie hat keine Gegenprobe an benannten Folgen; ein Eintrag,
+ * der nur deutsche Titel und englisch „Episode 1“ führt, ist einseitig und von keiner zweiten Quelle zu bestätigen — Manga Love Story
+ * (10009632, TMDB 330593) ist genau dieser Fall, aniSearch und de.wikipedia kennen dort keine Folgentitel (Abgleich 09.12.2026).
+ * Bei den zehn übrigen angenommenen Kurzserien trägt jede übernommene Folge einen echten englischen Titel, die Bedingung kostet sie nichts.
+ */
+const englischBenannt = (f: TmdbFolge): boolean => {
+  const en = f.en?.trim()
+  return Boolean(en) && !PLATZHALTER.test(en as string)
+}
+
+/**
+ * OVA oder Kurzserie mit 2 bis 5 Folgen: TMDB führt unter unserem Namen genau eine Staffel ab 1 mit unserer Folgenzahl und unserem Beginnjahr.
+ * Ohne benannte Folge gibt es keine Gegenprobe der Nummern, darum muss hier alles andere stimmen — **auch das Jahr genau**: unter allen
+ * 63 Kurzserien mit TMDB-Kennung (frischer Abruf 09.12.2026) nimmt dieser Weg 11 an, jede mit demselben Jahr; die Toleranz ±1 brachte hier
+ * keinen einzigen Fall und fällt darum weg (anders als in `tmdbStaffelMitGegenprobe`, wo die Titel selbst gegenprüfen).
  */
 export function tmdbKurzeSerie(titel: Title, tmdbNameDe: string | undefined, eintrag: TmdbEintrag | undefined, nummern: number[]): Map<number, string> | undefined {
   if (!istKurzeSerie(titel.format, titel.episodes) || !titel.jpYear || !serieHeisstGleich(titel, eintrag?.nameDe ?? tmdbNameDe)) return undefined
@@ -91,6 +133,7 @@ export function tmdbKurzeSerie(titel: Title, tmdbNameDe: string | undefined, ein
   const nurEine = new Set((eintrag?.folgen ?? []).filter((f) => f.s >= 1).map((f) => f.s)).size === 1
   const fs = staffeln[0]
   const jahr = fs && jahrDerStaffel(fs)
-  if (!nurEine || !fs || fs.length !== titel.episodes || jahr === undefined || Math.abs(jahr - titel.jpYear) > 1) return undefined
-  return titelAus(fs, nummern)
+  if (!nurEine || !fs || fs.length !== titel.episodes || jahr !== titel.jpYear) return undefined
+  const aus = new Map([...(titelAus(fs, nummern) ?? [])].filter(([nr]) => fs.some((f) => f.e === nr && englischBenannt(f))))
+  return aus.size ? aus : undefined
 }

@@ -1,13 +1,16 @@
 /**
  * Zusicherungen zu `bau/folgentitel-tmdb-gegenprobe.ts`: deutsche TMDB-Folgentitel dort, wo der Serienname sie nicht trägt (Gegenprobe an den
  * schon benannten Folgen) und für OVA und Kurzserien mit 2 bis 5 Folgen. Fälle aus dem Bestand vom 09.12.2026: Baki (2), Bakugan Mechtanium Surge,
- * Strike Witches: Operation Victory Arrow. Aufruf: `npm run check:logic`.
+ * Strike Witches: Operation Victory Arrow. Dazu die drei Riegel, die der Abgleich am 09.12.2026 nötig machte — doppelter deutscher TMDB-Titel
+ * (Nukitashi 174188), englischer Titel in deutscher Schreibweise (Burn the Witch 116673), Kurzserie ohne echten englischen Titel
+ * (Manga Love Story 10009632) — und die Abrufreihenfolge des Sammlers. Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
 import type { Title } from '../shared/types.ts'
 import type { TmdbEintrag, TmdbFolge } from './bau/folgentitel-tmdb.ts'
 import { istKurzeSerie, tmdbFolgenNutzbar, tmdbKurzeSerie, tmdbStaffelMitGegenprobe } from './bau/folgentitel-tmdb-gegenprobe.ts'
 import { mitFremdTiteln, type TitelQuellen } from './bau/folgentitel-stufen.ts'
+import { waehleAbrufe, waehleLuecke } from './lib/tmdb-folgen-luecke.ts'
 import { bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
 import { REGELN, type Kontext } from './lib/maengel-regeln.ts'
 import { ohneKennungen } from './lib/tmdb-von-hand.ts'
@@ -61,12 +64,43 @@ pruefe('ONA mit vier und TV mit zwei Folgen gelten ebenso', kurzAus(kurz({ forma
 pruefe('der Name aus tmdb-titles.json genügt, wenn der Abruf keinen mitschrieb', kurzAus(kurz(), kurzEintrag({ nameDe: undefined }), 'Kurze Beispiel-Serie')?.size === 3)
 pruefe('zwei TMDB-Staffeln: nichts (welche gemeint ist, sagt keine Gegenprobe)', kurzAus(kurz(), kurzEintrag({ folgen: [...staffel(1, 3, 2014), ...staffel(2, 3, 2015)] })) === undefined)
 pruefe('Staffel mit anderer Länge: nichts', kurzAus(kurz(), kurzEintrag({ folgen: staffel(1, 4, 2014) })) === undefined)
-pruefe('Jahr zwei Jahre daneben: nichts, eins daneben: gilt', kurzAus(kurz({ jpYear: 2016 })) === undefined && kurzAus(kurz({ jpYear: 2015 }))?.size === 3)
+/* Anders als bei der Gegenprobe (dort entscheiden die Titel) muss das Jahr hier genau stimmen: die Messung vom 09.12.2026 fand unter allen 63 Kurzserien keinen Fall, den ±1 brachte. */
+pruefe('Jahr genau: ein Jahr daneben gibt nichts', kurzAus(kurz({ jpYear: 2015 })) === undefined && kurzAus(kurz({ jpYear: 2013 })) === undefined && kurzAus(kurz({ jpYear: 2014 }))?.size === 3)
 pruefe('anderer TMDB-Name: nichts', kurzAus(kurz(), kurzEintrag({ nameDe: 'Ganz Anderes Werk' })) === undefined)
 pruefe('Special, Film, Musik und Serie ab sechs Folgen gelten hier nicht', ['SPECIAL', 'MOVIE', 'MUSIC'].every((format) => kurzAus(kurz({ format })) === undefined) && kurzAus(kurz({ episodes: 6 }), kurzEintrag({ folgen: staffel(1, 6, 2014) })) === undefined)
 pruefe('eine Folge allein ist keine Serie', kurzAus(kurz({ episodes: 1 }), kurzEintrag({ folgen: staffel(1, 1, 2014) })) === undefined)
 pruefe('nur Staffel 0 (Specials) gibt nichts', kurzAus(kurz(), kurzEintrag({ folgen: staffel(0, 3, 2014) })) === undefined)
 pruefe('Folgen ohne deutschen Titel (englischer Rückfall) fehlen im Ergebnis', kurzAus(kurz(), kurzEintrag({ folgen: staffel(1, 3, 2014, (e) => (e === 2 ? 'English 1-2' : `Deutsch 1-${e}`)) }))?.size === 2)
+
+console.log('\nRiegel aus dem Abgleich vom 09.12.2026')
+/* Nukitashi 174188: TMDB führt „Keine Liebe, kein Sex“ an Folge 9 und 11, die 9 heißt englisch und bei aniSearch anders. */
+const mitDoppler = (s: number, n: number, jahr: number, doppelt: [number, number]) =>
+  staffel(s, n, jahr, (e) => `Deutsch ${s}-${e === doppelt[0] ? doppelt[1] : e}`)
+const dopplerEintrag: TmdbEintrag = { nameDe: 'Beispiel', folgen: [...staffel(1, 24, 2001), ...mitDoppler(2, 24, 2001, [24, 22])] }
+const dopplerAus = tmdbStaffelMitGegenprobe(titel(), dopplerEintrag, bis(24), vorhandenAus(2, fast))
+pruefe('doppelter deutscher TMDB-Titel in derselben Staffel: beide Nummern bleiben leer, die Lücke bleibt offen', dopplerAus?.has(24) === false && dopplerAus?.has(22) === false && dopplerAus?.size === 22, dopplerAus?.get(24))
+pruefe('die Kurzserie hält denselben Riegel', kurzAus(kurz(), kurzEintrag({ folgen: mitDoppler(1, 3, 2014, [3, 2]) }))?.size === 1)
+/* Burn the Witch 116673: deutsch „If a lion could speak, we couldn’t understand“ gegen englisch „If a Lion Could Speak, We Couldn't Understand“. */
+const nurEnglischEintrag = kurzEintrag({ folgen: staffel(1, 3, 2014).map((f) => (f.e === 2 ? { ...f, titel: 'ENGLISH 1-2!' } : f)) })
+pruefe('deutscher Titel, der bis auf Schreibweise der englische ist: bleibt draußen', kurzAus(kurz(), nurEnglischEintrag)?.has(2) === false && kurzAus(kurz(), nurEnglischEintrag)?.size === 2)
+pruefe('die Gegenprobe hält denselben Riegel', tmdbStaffelMitGegenprobe(titel(), { nameDe: 'B', folgen: staffel(2, 24, 2001).map((f) => (f.e === 24 ? { ...f, titel: 'ENGLISH 2-24' } : f)) }, bis(24), vorhandenAus(2, fast))?.has(24) === false)
+/* Manga Love Story 10009632: TMDB führt drei deutsche Titel, englisch nur „Episode 1“ bis „Episode 3“ — keine zweite Quelle kann das bestätigen. */
+pruefe('Kurzserie: Folge ohne echten englischen TMDB-Titel wird nicht übernommen', kurzAus(kurz(), kurzEintrag({ folgen: staffel(1, 3, 2014).map((f) => ({ ...f, en: `Episode ${f.e}` })) })) === undefined)
+pruefe('eine einzelne Folge ohne englischen Titel fehlt, die übrigen bleiben', kurzAus(kurz(), kurzEintrag({ folgen: staffel(1, 3, 2014).map((f) => (f.e === 1 ? { ...f, en: 'Folge 1' } : f)) }))?.size === 2)
+
+console.log('\nAbrufreihenfolge des Sammlers (Kurzserien stehen nicht dauerhaft vorn)')
+const abruf = (id: string, episodes: number) => ({ id, t: { streams: [], episodes }, tmdb: { tmdbId: Number(id) } })
+const ova3 = abruf('1', 3)
+const serie50 = abruf('2', 50)
+const lueckeJe = (id: string) => (id === '1' ? 3 : 40)
+pruefe('Lückentitel nach Größe: die Kurzserie steht hinter der langen Serie', waehleLuecke([ova3, serie50], {}, lueckeJe, 10).map((k) => k.id).join(',') === '2,1')
+/* Der Riegel gegen „dauerhaft vorn": `waehleLuecke` nimmt nur Titel ohne Eintrag. Nach dem ersten Abruf hat die Kurzserie einen — auch wenn TMDB dort nur englische Titel führt. */
+const nachAbruf = { 1: { geholtAm: '2026-12-09', folgen: [{ s: 1, e: 1, titel: 'Episode 1', en: 'Episode 1', datum: '2014-01-01' }] } }
+pruefe('nach dem Abruf ist die Kurzserie kein Lückentitel mehr, obwohl die Lücke bleibt', waehleLuecke([ova3, serie50], nachAbruf, lueckeJe, 10).map((k) => k.id).join(',') === '2')
+pruefe('und sie kommt ohne Anbieter im Folgelauf nicht über die regulär Fälligen zurück', waehleAbrufe({ alle: [ova3], bestand: nachAbruf, heute: '2026-12-16', alterTage: 30, limit: 300, nurLuecke: false, luecke: lueckeJe }).length === 0)
+const ovaMitAnbieter = { id: '1', t: { streams: [{}], episodes: 3 }, tmdb: { tmdbId: 1 } }
+const lauf = (heute: string) => waehleAbrufe({ alle: [ovaMitAnbieter, serie50], bestand: nachAbruf, heute, alterTage: 30, limit: 300, nurLuecke: false, luecke: lueckeJe }).map((k) => k.id).join(',')
+pruefe('mit Anbieter kommt sie erst nach der Altersgrenze wieder — und dann hinter dem Lückentitel', lauf('2026-12-16') === '2' && lauf('2027-02-09') === '2,1', [lauf('2026-12-16'), lauf('2027-02-09')])
 
 console.log('\nWelche Titel der Sammler abruft')
 pruefe('Serienformat ab sechs Folgen und Kurzserie ja, Special, Film, eine Folge und unbekannte Zahl nein', tmdbFolgenNutzbar('TV', 12) && tmdbFolgenNutzbar('OVA', 3) && tmdbFolgenNutzbar('ONA', 2) && !tmdbFolgenNutzbar('SPECIAL', 3) && !tmdbFolgenNutzbar('MOVIE', 3) && !tmdbFolgenNutzbar('OVA', 1) && !tmdbFolgenNutzbar('TV', null) && !tmdbFolgenNutzbar('OVA', 8))

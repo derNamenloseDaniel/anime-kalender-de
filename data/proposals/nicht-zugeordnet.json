@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "eintraege": [
     {
       "titel": "Naruto Shippuden",
@@ -36,6 +36,16 @@
         "rtlplus"
       ],
       "quelle": "Einzelartikel"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
+      "artikel": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "tag": "2027-03-30",
+      "anbieter": [
+        "kino"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram",

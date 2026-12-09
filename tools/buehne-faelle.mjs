@@ -16,6 +16,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ladeAkVon, uebersetzeDatei } from '../pipeline/lib/ausgabe-kennung.ts'
 import { namensIndex } from '../pipeline/bau/ohne-synchro-namen.ts'
+import yaml from 'js-yaml'
 import { leseOptionen, uebernimmFall } from './buehne-faelle-nur.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
@@ -62,6 +63,8 @@ export const FAELLE = [
   { slug: 'last-boss-queen', name: 'The Most Heretical Last Boss Queen (eine Box, zwei Quellen)', titel: 156040 },
   /* Disc-Varianten nur aus aniSearch (Steelcase, Platinum VIP), teils mit zwei Tagen je Format (Mockup `disc-kalender-anisearch`, 06.12.2026). */
   { slug: 'bocchi-the-rock', name: 'Bocchi the Rock! (Disc nur aus aniSearch, zwei Tage je Format)', titel: 130003 },
+  /* Preisaktion des Akiba Pass Shops, 08.12.2026 bis 23:59 (Mockup `preisaktion`, 09.12.2026); die Aktion kommt aus `data/aktionen.yaml`, auch abgelaufen. */
+  { slug: 'banana-fish', name: 'Banana Fish (Preisaktion Akiba Pass Shop)', titel: 100388 },
 ]
 
 /**
@@ -81,6 +84,9 @@ export const FERNSEHTAG = [
 const lies = (name) => JSON.parse(readFileSync(resolve(DATEN, name), 'utf8'))
 const liesWennDa = (name, rueckfall) => (existsSync(resolve(DATEN, name)) ? lies(name) : rueckfall)
 const gruppe = (id) => id % 32
+/** Alle Preisaktionen der Handdatei, auch abgelaufene (die Bühne stellt die Uhr zurück); geprüft wird die Datei im Bau (`aktionenLaden`). */
+const AKTIONEN = resolve(WURZEL, 'data/aktionen.yaml')
+const aktionenAusHanddatei = () => (existsSync(AKTIONEN) ? (yaml.load(readFileSync(AKTIONEN, 'utf8'))?.eintraege ?? []) : [])
 
 /** Bilder werden zu einem von sechs Platzhaltern (Dateien in `web/buehne/public/cover/`), stabil je Kennung; der Trailer entfällt (die Einbettung wäre ein fremder Abruf). */
 function ohneBilder(daten) {
@@ -124,6 +130,9 @@ function schneide(fall, ak) {
     // Die App fragt cartoons.json ab; der Katalog hat noch keinen Cartoon-Fall.
     'cartoons.json': [],
   }
+  /* Nur Fälle mit Aktion tragen die Datei (die übrigen bleiben byteweise gleich); die Seite fragt sie ab, ohne Datei gibt es keine Aktion. */
+  const aktionen = aktionenAusHanddatei().filter((a) => a.titleIds.some((id) => ids.has(id)))
+  if (aktionen.length) roh['aktionen.json'] = aktionen
   const fertig = Object.fromEntries(Object.entries(roh).map(([name, daten]) => [name, uebersetzeDatei(name, daten, ak)]))
   return { ...fertig, ...folgenVerzeichnis(ids, ak), ...teildateien(ids, ak) }
 }

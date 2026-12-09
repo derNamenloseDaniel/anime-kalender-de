@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { git } from './ratsche-basis.mjs'
+import { basisZeile, git } from './ratsche-basis.mjs'
 import { VERRUTSCHT_PFAD, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
 
 const fehler = []
@@ -82,6 +82,7 @@ try {
 // Bestand: keine echte Liste über dem Stand von origin/main (ohne erreichbares main: über der eigenen Datei).
 const wurzelRepo = fileURLToPath(new URL('../', import.meta.url))
 const bestand = verrutschtBestand(wurzelRepo)
+console.log(basisZeile(bestand.basis))
 const summe = Object.values(bestand.ist).reduce((x, y) => x + y, 0)
 pruefe(`Bestand: verrutschte Anker nur sinkend (${bestand.rot.join('; ') || 'ok'})`, bestand.rot.length === 0)
 pruefe('Bestand: bekannte Liste enthält nur Listen, die es noch mit Treffern gibt', Object.keys(bestand.eigen).every((n) => n in bestand.ist))

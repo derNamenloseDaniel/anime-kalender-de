@@ -384,7 +384,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso(), synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 119
+        "zeile": 118
       }
     ],
     "tests": [
@@ -398,7 +398,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(todayIso())",
-        "zeile": 119
+        "zeile": 118
       }
     ],
     "tests": [
@@ -412,7 +412,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege, todayIso())",
         "ersetze": "geltendeJeTitel(synchroAnkuendigungenLaden(process.cwd()).eintraege)",
-        "zeile": 119
+        "zeile": 118
       }
     ],
     "tests": [
@@ -426,7 +426,7 @@
         "datei": "pipeline/bau/grundlagen.ts",
         "suche": "synchroAnkuendigungenLaden(process.cwd())",
         "ersetze": "synchroAnkuendigungenLaden()",
-        "zeile": 119
+        "zeile": 118
       }
     ],
     "tests": [
@@ -2838,7 +2838,7 @@
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.synchroOhneTag': 'Deutsche Synchro angekündigt: {was}'",
         "ersetze": "...{}",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -2852,7 +2852,7 @@
         "datei": "web/src/lib/i18n-spaet.ts",
         "suche": "'news.kurz.synchroOhneTag': 'Synchro angekündigt · {was}'",
         "ersetze": "...{}",
-        "zeile": 64
+        "zeile": 67
       }
     ],
     "tests": [

@@ -213,6 +213,12 @@ pruefe('TOGGO mit zwei Staffeln: Staffel 2 Folge 1 (durchgezählt 137) ist frei'
 pruefe('TOGGO mit zwei Staffeln: Staffel 2 Folge 2 nicht', !terminKostenlos(toggoZwei, { ...termin('tv', 138, 'TOGGO'), staffelFolge: [2, 2] }))
 const ytVideo = { id: 1, streams: [{ platform: 'youtube', url: 'https://www.youtube.com/watch?v=b', zugang: 'kostenlos' }] } as unknown as Title
 pruefe('Einzelvideo ohne Nummer: Termin ohne Nummer ist frei, Folge 3 nicht', terminKostenlos(ytVideo, termin('youtube')) && !terminKostenlos(ytVideo, termin('youtube', 3)))
+/* Aus 17f35e7, an die Regel des Dirigenten angepasst: ein freier YouTube-Weg macht den Netflix-Termin ebenso wenig frei. */
+const bfMitYoutube = { ...bf, watchLinks: [...bf.watchLinks!, { name: 'YouTube', url: 'https://www.youtube.com/watch?v=abc', kind: 'stream', zugang: 'kostenlos' }] } as unknown as Title
+const nfMitYoutube = { ...termin('netflix', 1), titleId: 100388 }
+schreibeKostenlosAuskunft([nfMitYoutube], new Map([[100388, bfMitYoutube]]))
+pruefe('Netflix-Termin heute: auch ein freier Weg eines anderen Anbieters setzt kein „kostenlos“', nfMitYoutube.kostenlos === undefined, nfMitYoutube)
+pruefe('Filter der Oberfläche zählt die Vorschau weiter als freie Folge', bf.watchLinks!.length === 1 && kostenloseFolgen(bf, `${todayIso()}T12:00`)?.frei === 1)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

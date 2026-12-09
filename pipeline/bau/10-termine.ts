@@ -152,7 +152,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
  * wird es **nur an Termine von heute**: Die offenen TOGGO-Fenster sind das, was *jetzt* offen ist;
  * für einen Termin in drei Wochen wäre dieselbe Auskunft geraten. Und **nur an Termine, deren Anbieter
  * und Folge der freie Weg selbst abdeckt** (`terminKostenlos`, PR 6371): Die Akibapass-Vorschau von
- * Folge 1 macht keinen Netflix-Abo-Termin frei.
+ * Folge 1 macht keinen Netflix-Abo-Termin frei (Daniel, 09.12.2026: „preview folgen sollen nicht zählen
+ * als bereits im stream“).
  */
 export function schreibeKostenlosAuskunft(events: ReleaseEvent[], titles: Map<number, Title>): void {
   const heute = todayIso()

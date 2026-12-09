@@ -1,0 +1,1367 @@
+[
+ {
+  "name": "Kontrolle unmutiert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": []
+ },
+ {
+  "name": "vorschlagSchluessel: Titel vor Quelle",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+    "suche": "`${v.quelle}|${v.titel}`",
+    "ersetze": "`${v.titel}|${v.quelle}`",
+    "zeile": 44
+   }
+  ]
+ },
+ {
+  "name": "vorschlagSchluessel: Doppelpunkt statt Strich",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-ankuendigungen.ts",
+    "suche": "}|${",
+    "ersetze": "}:${",
+    "zeile": 44
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Zitat mit mindestens einer Plattform entscheidet",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "imZitat.length === 1",
+    "ersetze": "imZitat.length >= 1",
+    "zeile": 129
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Zitat-Plattform ungleich statt gleich",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "imZitat[0] === v.plattform",
+    "ersetze": "imZitat[0] !== v.plattform",
+    "zeile": 129
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Zitat aus dem Artikeltitel gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "plattformenIn(v.zitat)",
+    "ersetze": "plattformenIn(v.artikel)",
+    "zeile": 128
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Titel aus dem Zitat gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "plattformenIn(v.artikel)",
+    "ersetze": "plattformenIn(v.zitat)",
+    "zeile": 130
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Titel mit mindestens einer Plattform genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "imTitel.length === 1",
+    "ersetze": "imTitel.length >= 1",
+    "zeile": 131
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Titel-Plattform ungleich statt gleich",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "imTitel[0] === v.plattform",
+    "ersetze": "imTitel[0] !== v.plattform",
+    "zeile": 131
+   }
+  ]
+ },
+ {
+  "name": "plattformGebunden: Titel ODER gleiche Plattform",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
+    "suche": "imTitel.length === 1 && imTitel[0]",
+    "ersetze": "imTitel.length === 1 || imTitel[0]",
+    "zeile": 131
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: aniSearch-Kennung ungeprüft gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "t.anisearchId ? b",
+    "ersetze": "true ? b",
+    "zeile": 30
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Titel-Marke nie gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "b.nachTitel[String(t.id)] ?? ",
+    "ersetze": "",
+    "zeile": 30
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: aniSearch-Marke nie gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "b.nachAnisearch[String(t.anisearchId)]",
+    "ersetze": "undefined",
+    "zeile": 30
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: jede Marke zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": " && DEUTSCH_MARKEN.has(marke)",
+    "ersetze": "",
+    "zeile": 31
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Handbeleg verneint",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "b.handJa.has(t.id)",
+    "ersetze": "!b.handJa.has(t.id)",
+    "zeile": 32
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Marke c fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "['d', 'c']",
+    "ersetze": "['d']",
+    "zeile": 4
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Marke p zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "['d', 'c']",
+    "ersetze": "['d', 'c', 'p']",
+    "zeile": 4
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Marke d fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "['d', 'c']",
+    "ersetze": "['c']",
+    "zeile": 4
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Handbeleg-Text",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "'Handbeleg dub: true'",
+    "ersetze": "'Handbeleg'",
+    "zeile": 32
+   }
+  ]
+ },
+ {
+  "name": "synchroBeleg: Marken-Text",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/synchro-widerspruch.ts",
+    "suche": "aniSearch-Marke",
+    "ersetze": "Marke",
+    "zeile": 31
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Befund ignoriert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "dub !== 'unklar' ||",
+    "ersetze": "false ||",
+    "zeile": 95
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Befund nur unklar",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "dub !== 'unklar'",
+    "ersetze": "dub === 'unklar'",
+    "zeile": 95
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Text ignoriert",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|| DEUTSCHLAND_BEZUG.test(text)",
+    "ersetze": "|| false",
+    "zeile": 95
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: UND statt ODER",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "'unklar' || DEUTSCHLAND",
+    "ersetze": "'unklar' && DEUTSCHLAND",
+    "zeile": 95
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: prosieben fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "/prosieben|",
+    "ersetze": "/",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: rtl zwei fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "rtl zwei|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: toggo fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "toggo|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: sky ohne Wortgrenze",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "\\bsky\\b",
+    "ersetze": "sky",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: sky fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "\\bsky\\b|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: free-tv fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "free-tv|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: pay-tv fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "pay-tv|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: fernseh fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "fernseh|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: tv-guide fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "tv-guide|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: paramount+ fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "paramount\\+|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: deutschland fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "deutschland|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: deutsche Kinos fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "kinos?|",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Kino nur im Plural",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "kinos?",
+    "ersetze": "kinos",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: deutsche Synchro fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|synchro",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: deutsche Sprachfassung fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|sprach",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: deutsche Fassung fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|fassung)",
+    "ersetze": ")",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Endung -r/-n fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "deutsche[rn]?",
+    "ersetze": "deutsche",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: auf deutsch fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|auf deutsch",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: polyband fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|polyband",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: peppermint fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|peppermint",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: animoon fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|animoon",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: kazé fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|kazé",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: akiba fehlt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "|akiba",
+    "ersetze": "",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "deutschlandBezug: Groß-/Kleinschreibung zählt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/sprachbefund.ts",
+    "suche": "akiba/i",
+    "ersetze": "akiba/",
+    "zeile": 91
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: leere Bereichsliste zählt als Bereich",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "check.dubRanges?.length ?",
+    "ersetze": "check.dubRanges ?",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: Bereiche nie übernommen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "check.dubRanges?.length ?",
+    "ersetze": "false ?",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: bis aus von",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "to: r.to",
+    "ersetze": "to: r.from",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: von aus bis",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "from: r.from",
+    "ersetze": "from: r.to",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: Bereichsurteil immer ja",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "dub: r.dub }",
+    "ersetze": "dub: true }",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: Bereiche ohne Kopie",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "check.dubRanges.map((r) => ({ from: r.from, to: r.to, dub: r.dub }))",
+    "ersetze": "check.dubRanges",
+    "zeile": 6
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: Urteil verkehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": "dub: check.dub",
+    "ersetze": "dub: !check.dub",
+    "zeile": 7
+   }
+  ]
+ },
+ {
+  "name": "urteilAmWeg: Bereiche vor dem Urteil verworfen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/weg-aus-beleg.ts",
+    "suche": ", ...bereiche",
+    "ersetze": "",
+    "zeile": 7
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: Videoload nicht erkannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "|videoload\\.de\\/",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: MagentaTV nicht erkannt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "magenta\\.tv\\/|",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: fremde Adresse mit Kennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "return undefined",
+    "ersetze": "return ''",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: Groß-/Kleinschreibung der Adresse",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": ")/i.exec",
+    "ersetze": ")/.exec",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: Kennung nicht in Großbuchstaben",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "?.toUpperCase()",
+    "ersetze": "",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: ohne Schrägstrich davor",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "/\\/(GN_",
+    "ersetze": "/(GN_",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: kein Unterstrich in der Kennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "[A-Z0-9_]+",
+    "ersetze": "[A-Z0-9]+",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "gnKennung: nur der erste Buchstabe",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/telekom-annahme.ts",
+    "suche": "[A-Z0-9_]+",
+    "ersetze": "[A-Z0-9_]",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: fehlender Weg deckt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "!weg || ",
+    "ersetze": "",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: keine deutsche Folge deckt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "!deutsch.length || ",
+    "ersetze": "",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Folge ohne Nummer stört nicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "deutsch.some((f) => f.unsere === null)",
+    "ersetze": "false",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Folge mit Nummer null verneint",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "f.unsere === null",
+    "ersetze": "f.unsere !== null",
+    "zeile": 36
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Sprache Englisch statt Deutsch",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "includes('Deutsch')",
+    "ersetze": "includes('Englisch')",
+    "zeile": 35
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: leere Bereichsliste als Haken-Weg",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "!weg.dubRanges)",
+    "ersetze": "!weg.dubRanges?.length)",
+    "zeile": 37
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Haken-Weg auch ohne Urteil",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "weg.dub === true",
+    "ersetze": "weg.dub !== false",
+    "zeile": 37
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Haken-Weg nie gedeckt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "weg.dub === true",
+    "ersetze": "false",
+    "zeile": 37
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Bereich ohne Urteil deckt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "r.dub === true",
+    "ersetze": "r.dub !== false",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Untergrenze offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "f.unsere! >= r.from",
+    "ersetze": "f.unsere! > r.from",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: Obergrenze offen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "f.unsere! <= r.to",
+    "ersetze": "f.unsere! < r.to",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: eine Folge genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "deutsch.every(",
+    "ersetze": "deutsch.some(",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "ablageDeckt: nur ein Bereich muss jede Folge tragen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "weg.dubRanges!.some(",
+    "ersetze": "weg.dubRanges!.every(",
+    "zeile": 38
+   }
+  ]
+ },
+ {
+  "name": "primeWegMit: Plattform ungeprüft",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "s.platform === 'primevideo' && ",
+    "ersetze": "",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "primeWegMit: Seite nicht gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": ", ...asinsAus(s.seite)",
+    "ersetze": "",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "primeWegMit: Adresse nicht gelesen",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/prime-seite-ohne-weg.ts",
+    "suche": "...asinsAus(s.url), ",
+    "ersetze": "",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Anfangswert nein",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "?? true",
+    "ersetze": "?? false",
+    "zeile": 323
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: ein Termin genügt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": ") && Boolean(r.sprache)",
+    "ersetze": ") || Boolean(r.sprache)",
+    "zeile": 323
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Kennzeichnung verkehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "Boolean(r.sprache)",
+    "ersetze": "!r.sprache",
+    "zeile": 323
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Kennzeichnung immer",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "Boolean(r.sprache)",
+    "ersetze": "true",
+    "zeile": 323
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Plattform nicht im Schlüssel",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "`${r.titleId}|${r.platform}`",
+    "ersetze": "`${r.titleId}`",
+    "zeile": 322
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Titel nicht im Schlüssel",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "`${r.titleId}|${r.platform}`",
+    "ersetze": "`${r.platform}`",
+    "zeile": 322
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: nicht gekennzeichnete statt gekennzeichnete",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "=> gekennzeichnet)",
+    "ersetze": "=> !gekennzeichnet)",
+    "zeile": 325
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Wert statt Schlüssel",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": ".map(([k]) => k)",
+    "ersetze": ".map(([, g]) => String(g))",
+    "zeile": 325
+   }
+  ]
+ },
+ {
+  "name": "ankuendigungOffenZeile: erwartet verkehrt",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ankuendigung.ts",
+    "suche": "a.erwartet ? 'antwort.ankuendigungErwartet'",
+    "ersetze": "!a.erwartet ? 'antwort.ankuendigungErwartet'",
+    "zeile": 123
+   }
+  ]
+ },
+ {
+  "name": "ankuendigungOffenZeile: erwartet nie",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ankuendigung.ts",
+    "suche": "a.erwartet ? 'antwort.ankuendigungErwartet'",
+    "ersetze": "false ? 'antwort.ankuendigungErwartet'",
+    "zeile": 123
+   }
+  ]
+ },
+ {
+  "name": "ankuendigungOffenZeile: Anbieter als Kennung",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ankuendigung.ts",
+    "suche": "PLATFORMS[a.platform]?.name ?? a.platform",
+    "ersetze": "a.platform",
+    "zeile": 123
+   }
+  ]
+ },
+ {
+  "name": "ankuendigungOffenZeile: unbekannte Plattform leer",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ankuendigung.ts",
+    "suche": "?? a.platform",
+    "ersetze": "?? ''",
+    "zeile": 123
+   }
+  ]
+ },
+ {
+  "name": "ankuendigungOffenZeile: Datum roh",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ankuendigung.ts",
+    "suche": "omuDatumText(a.omuAb)",
+    "ersetze": "a.omuAb",
+    "zeile": 123
+   }
+  ]
+ },
+ {
+  "name": "neueFaelle: Leerstellen als Fall",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ausbleiben-protokoll.ts",
+    "suche": "if (fall)",
+    "ersetze": "if (true)",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "neueFaelle: Fälle in umgekehrter Reihenfolge",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ausbleiben-protokoll.ts",
+    "suche": "faelle.push(fall)",
+    "ersetze": "faelle.unshift(fall)",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "neueFaelle: nur der erste Fall",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ausbleiben-protokoll.ts",
+    "suche": "faelle.push(fall)",
+    "ersetze": "faelle.splice(0, 1, fall)",
+    "zeile": 61
+   }
+  ]
+ },
+ {
+  "name": "neueFaelle: Zeitpunkt nicht durchgereicht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ausbleiben-protokoll.ts",
+    "suche": "abgeschlossenerFall(k, s, jetztMs)",
+    "ersetze": "abgeschlossenerFall(k, s, 0)",
+    "zeile": 60
+   }
+  ]
+ },
+ {
+  "name": "neueFaelle: Schlüssel vertauscht",
+  "tests": [
+   "npx tsx pipeline/check-lib-direkt-z.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "shared/ausbleiben-protokoll.ts",
+    "suche": "abgeschlossenerFall(k, s, jetztMs)",
+    "ersetze": "abgeschlossenerFall('GTX:1:x', s, jetztMs)",
+    "zeile": 60
+   }
+  ]
+ }
+]

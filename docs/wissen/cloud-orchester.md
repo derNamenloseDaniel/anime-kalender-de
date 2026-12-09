@@ -11,6 +11,14 @@ Stand 22.11.2026, 02:00 UTC (erste und zweite Nacht, Auftrag Issue 4420). Alle Z
 - **Wecken:** Ereignis-Monitor (Bash-Schleife, 120 s, Frist 30 min, bei jedem Wecken neu starten), dazu `ScheduleWakeup` 30 min als Rückfall und die stündliche Routine. Die Schleife ruft je Runde `node tools/orchester-monitor.mjs --stand <datei>` (seit 07.12.2026): neue Kommentare (`KOMMENTAR …`), PRs mit `mergeable_state=dirty` (`PR-DIRTY …`) und Köpfe ohne Check-Lauf nach 10 min (`PR-OHNE-CHECK …`), jede Zeile einmal; bei Exit 2 (gh-Fehler) steht der Fehler nur auf stderr, nie als Ereignis (Nachtbericht 07.12.: „Server Error“ wurde als Bot-Kommentar an 6202 gemeldet, die DIRTY-Sperre von 11 PRs blieb 02:36–10:00 unbemerkt).
 - **Schalter:** Label `orchester-aktiv` am Issue, geprüft vor jedem Schreiben.
 
+## Tagbetrieb (09.12.2026)
+
+- **Anlass:** In der Woche 02.–09.12.2026 lagen von 94 h Cloud-Fenster nur 30,4 h unter Arbeit. Nach dem Selbst-Ende des Orchesters (~10:00 UTC) blieb es bis zum Morgenstart des Dirigenten 2,1 h, 5,6 h und 3,5 h still. Daniel gab den Vorschlag am 09.12.2026 um 17:38 mit „machen“ frei.
+- **Regel:** Das Orchester vergibt, solange das Label `orchester-aktiv` gesetzt ist, auch tagsüber. Den Nachtbericht schreibt es beim ersten Wecken ab 10:45 UTC, einmal je Nacht, und arbeitet danach weiter. Was danach geschieht, steht in der Lage unter `### Tag`. Beim Morgenstart („start“) entfernt der Dirigent das Label; erst dann endet das Orchester (Schritt 1 des Auftrags).
+- **Sparbetrieb:** Liegt der Wochenverbrauch beim Abend-Ende über 85 %, setzt der Dirigent zusätzlich das Label `orchester-sparen`. Dann gilt das alte Ende: ab 10:00 UTC keine Vergabe, nach dem Nachtbericht nimmt das Orchester `orchester-aktiv` selbst weg.
+- **Routine:** Cron seit 09.12.2026 `CRON_TZ=UTC 25 22,23,0-16 * * *` (vorher `0-7`); der Auftrag steht in der Routine (`trig_01WVBpUWZpqoJmP382XJoGdY`), Schritte 4 und 7.
+- **Messung:** `node tools/nacht-stillstand.mjs` (in Bau) misst je Fenster Arbeit und Stillstand (Lücke ab 30 min); die Zeile kommt in den Tagesbericht.
+
 ## Ergebnis der ersten Nacht (bis 03:40)
 
 - 22 Aufgaben: 1 lokal übersprungen, 1 übersprungen (Vorbedingung fehlt), 4 ohne Netz nicht machbar bzw. nur am Datenstand, 3 ohne PR erledigt (Messung/Prüfung), 15 PRs eröffnet.

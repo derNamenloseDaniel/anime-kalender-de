@@ -145,6 +145,13 @@ try {
   const anders = laufe({ bestand, antworten, args: ['--n', '2'] })
   assert.deepEqual(anders.protokoll.abrufe.map((a) => a.url), vier.protokoll.abrufe.map((a) => a.url).slice(0, 2), 'die Stichprobe von 2 sind die ersten 2 der Stichprobe von 4')
 
+  // 3b. Anteile: Basis ist die Stichprobe (7), gerundet (2/7 = 28,6 → 29; 3/7 = 42,9 → 43). Die sieben: 106 (ohne Antwort), 101, 104, 102, 110, 108, 105.
+  const sieben = laufe({ bestand, antworten, args: ['--n', '7'] })
+  const zeilenSieben = sieben.bericht.split('\n')
+  assert.ok(zeilenSieben.includes('| **mit Termin für die nächste Folge** | **2 (29 %)** |'), 'Termin: 101 und 108 von 7')
+  assert.ok(zeilenSieben.includes('| mit Anbieter in Deutschland | 3 (43 %) |'), 'Anbieter: 101, 102, 104 von 7')
+  assert.ok(zeilenSieben.includes('Stichprobe: 7 zufällige Titel aus 9 im Bestand.'))
+
   // 4. Höchstens zwölf Beispiele.
   const viele = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [String(300 + i), eintrag(300 + i)]))
   const mitFolge = laufe({ bestand: viele, antworten: { standard: { status: 'Returning Series', next_episode_to_air: { air_date: '2026-12-05', episode_number: 1 } } } })

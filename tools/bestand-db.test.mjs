@@ -51,14 +51,15 @@ try {
   schreibe(['public', 'data', 'titles.json'], {
     titles: [
       { id: 1, titleDe: 'Alpha', titleEn: 'Alpha EN', jpStart: '2026-01-01', streams: [cr('S1', '', true), { platform: 'netflix', dub: false }] },
-      { id: 2, titleEn: 'Beta' },
+      { id: 2, titleEn: 'Beta', titleRomaji: 'Betaro' },
       { id: 3, titleRomaji: 'Gamma', streams: [{ platform: 'prime', url: 'https://prime.test/S2-dub', dub: true }, { platform: 'prime', url: 'https://prime.test/h', dub: 'ja' }] },
       { id: 4, ohneSynchro: true },
     ],
   })
   schreibe(['public', 'data', 'ohne-synchro.json'], [
-    { id: 10, titleDe: 'Ohne Eins', jpStart: '2026-04-01', streams: [cr('S3', '', 'ja')] },
+    { id: 10, titleDe: 'Ohne Eins', titleEn: 'Without One', jpStart: '2026-04-01', streams: [cr('S3', '', 'ja')] },
     { id: 11, titleEn: 'Ohne Zwei' },
+    { id: 12 },
   ])
   const loecher = Array.from({ length: 6 }, (_, i) => ({ slug: `loch-${i}`, titleId: 900 + i, platform: 'x', releaseType: 'series' }))
   schreibe(['public', 'data', 'releases.json'], {
@@ -77,15 +78,17 @@ try {
       k4: { seriesId: 'S3', rawTitle: 'Ohne Eins (Deutsch)', earliest: { date: '2026-03-02', episode: 7 }, time: '09:30' },
       k5: {},
       k6: { seriesId: 'S4', rawTitle: 'Allein (Deutsch)', earliest: { date: '2026-03-20', episode: 1 } },
+      k7: { seriesId: 'S0', rawTitle: 'Null (Deutsch)', earliest: { date: '2026-03-25', episode: 1 } },
+      k8: { seriesId: 'S4', rawTitle: 'Allein (Deutsch)', earliest: { date: '2026-03-28', episode: 2 } },
     },
   })
   schreibe(['data', 'synchro-historie.json'], { seit: { 1: '2026-02-01', 3: '2026-02-03', 10: '2026-02-04', 777: '2026-02-05' } })
 
-  // 1. Bauen und zählen: 4 + 2 Titel, 5 Wege, 2 Releases (1 doppelt, 6 Löcher), 6 Slots, 3 Historien (777 gibt es nicht).
+  // 1. Bauen und zählen: 4 + 3 Titel, 5 Wege, 2 Releases (1 doppelt, 6 Löcher), 8 Slots, 3 Historien (777 gibt es nicht).
   const gebaut = laufe()
   assert.equal(
     gebaut,
-    'bestand.sqlite gebaut: titel 6 · streams 5 · releases 2 · deutsche Slots 6 · Historien 3\n' +
+    'bestand.sqlite gebaut: titel 7 · streams 5 · releases 2 · deutsche Slots 8 · Historien 3\n' +
       'Löcher (Release ohne Titel): 6 → loch-0 → Titel 900, loch-1 → Titel 901, loch-2 → Titel 902, loch-3 → Titel 903, loch-4 → Titel 904\n' +
       'doppelte Release-Kennungen: 1\n' +
       'Fragen: --frage slots | --frage ohne-stream | --frage dub\n',
@@ -100,6 +103,7 @@ try {
     { id: 4, name: '4', jp_start: null, ohne_synchro: 1 },
     { id: 10, name: 'Ohne Eins', jp_start: '2026-04-01', ohne_synchro: 1 },
     { id: 11, name: 'Ohne Zwei', jp_start: null, ohne_synchro: 1 },
+    { id: 12, name: '12', jp_start: null, ohne_synchro: 1 },
   ], 'Name: deutsch vor englisch vor romaji vor Kennung; Titel ohne Synchro tragen das Kennzeichen')
   assert.deepEqual(abfrage('select titel_id, platform, url, dub from stream order by titel_id, platform, url'), [
     { titel_id: 1, platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/S1/x', dub: 1 },
@@ -119,6 +123,8 @@ try {
     { key: 'k4', serie_id: 'S3', titel: 'Ohne Eins', datum: '2026-03-02', zeit: '09:30', episode: 7, german: 1 },
     { key: 'k5', serie_id: null, titel: '', datum: null, zeit: null, episode: null, german: 1 },
     { key: 'k6', serie_id: 'S4', titel: 'Allein', datum: '2026-03-20', zeit: null, episode: 1, german: 1 },
+    { key: 'k7', serie_id: 'S0', titel: 'Null', datum: '2026-03-25', zeit: null, episode: 1, german: 1 },
+    { key: 'k8', serie_id: 'S4', titel: 'Allein', datum: '2026-03-28', zeit: null, episode: 2, german: 1 },
   ], 'nur das Anhängsel „(Deutsch)“ am Ende fällt (Groß-/Kleinschreibung und Leerraum egal), fehlende Angaben werden null, fehlender Titel leer')
   assert.deepEqual(abfrage('select titel_id, seit from historie order by titel_id'), [
     { titel_id: 1, seit: '2026-02-01' },
@@ -129,19 +135,21 @@ try {
   // 3. Fragen.
   assert.equal(
     laufe('--frage', 'slots'),
-    'deutsche Crunchyroll-Slots, deren Serie im Bestand keinen deutschen Weg hat: 4\n' +
+    'deutsche Crunchyroll-Slots, deren Serie im Bestand keinen deutschen Weg hat: 5\n' +
       '  null    (null, 1 Folgen)\n' +
       '  2026-03-02  Ohne Eins  (S3, 1 Folgen)\n' +
       '  2026-03-05  Neu  (S2, 2 Folgen)\n' +
-      '  2026-03-20  Allein  (S4, 1 Folgen)\n' +
-      '\n… darunter ganz ohne Weg (kein Stream, der die Serie nennt): 2\n' +
+      '  2026-03-20  Allein  (S4, 2 Folgen)\n' +
+      '  2026-03-25  Null  (S0, 1 Folgen)\n' +
+      '\n… darunter ganz ohne Weg (kein Stream, der die Serie nennt): 3\n' +
       '  null    (null, 1 Folgen)\n' +
-      '  2026-03-20  Allein  (S4, 1 Folgen)\n',
+      '  2026-03-20  Allein  (S4, 2 Folgen)\n' +
+      '  2026-03-25  Null  (S0, 1 Folgen)\n',
     'S1 hat einen deutschen Crunchyroll-Weg; S3 nur einen ohne Synchro, S2 nur einen deutschen bei Prime (zählt nicht), S4 und der Slot ohne Kennung gar keinen; Sortierung nach frühestem Datum (S3 vor S2), Zahl der Folgen je Serie',
   )
   assert.equal(
     laufe('--frage', 'ohne-stream'),
-    'Titel ohne jeden Weg (erste 20 von …): 4\n  1  Alpha\n  2  Beta\n  4  4\n  11  Ohne Zwei\n',
+    'Titel ohne jeden Weg (erste 20 von …): 5\n  1  Alpha\n  2  Beta\n  4  4\n  11  Ohne Zwei\n  12  12\n',
     'Titel, bei denen irgendein Weg ohne Adresse oder gar keiner da ist (Alpha wegen des Netflix-Wegs ohne Adresse)',
   )
   assert.equal(laufe('--frage', 'dub'), 'deutsche Streams: 2\n', 'zwei Wege mit dub = 1')

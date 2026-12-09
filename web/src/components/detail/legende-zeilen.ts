@@ -2,6 +2,7 @@ import type { Release, StreamLink, Title } from '@shared/types.ts'
 import { streamNurOmu } from '@shared/ankuendigung.ts'
 import { istLautAnbieter } from '@shared/saison.ts'
 import { adresseIstOmu } from '@shared/omu-adresse.ts'
+import { istVorschauFolge } from '@shared/vorschau-folge.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
@@ -66,12 +67,18 @@ export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[])
   })
 }
 
-/** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen. */
+/** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen; eine Vorschaufolge belegt dort nichts (`istVorschauFolge`). */
 function zeilenArten(sortiert: Wege, title: Title, releases: Release[]): DubStatusArt[] {
   return [
     ...sortiert.flatMap((x) => x.plattformen.map((s) => streamStatus(title, s, releases))),
-    ...sortiert.flatMap((x) => x.streamWege.map((g) => streamWegStatus(g, title))),
+    ...sortiert.flatMap((x) => x.streamWege.map((g) => wegOhneVorschauStatus(g, title))),
   ]
+}
+
+/** Sprachzustand eines Wegs nach seinem ersten Eintrag, der keine Vorschaufolge ist (Gruppen je Host: Vorschau und ganzer Weg können sich eine teilen); nur Vorschau: offen. */
+function wegOhneVorschauStatus(g: Kaufweg, title: Title): DubStatusArt {
+  const ganz = g.eintraege.find((e) => !istVorschauFolge(e))
+  return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'
 }
 
 /** Gibt es Stream-Zeilen, und trägt keine einen Sprachbeleg? Dann steht kein „Auf Deutsch …“ über ihnen. */

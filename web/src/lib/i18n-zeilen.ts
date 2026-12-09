@@ -16,6 +16,8 @@ export const TEXTE_ZEILEN = {
   'detail.statusAnbieter': 'Deutsch laut Anbieter',
   'detail.statusOffen': 'Sprache offen',
   'detail.stand': 'Stand {datum}',
+  'detail.abVorlesen': 'ab {d}',
+  'detail.abEtwaVorlesen': 'ab etwa {d}',
   'detail.joynAblauf': 'Folge {bereich} nur noch bis {bis}',
   'detail.joynAblaufMehrere': 'Folgen {bereich} nur noch bis {bis}',
   'detail.joynAblaufTitel': 'Joyn nimmt eine Folge heraus, sobald die Folge 20 Nummern später gesendet ist, spätestens am 29. Tag nach der Ausstrahlung um 23:59.',

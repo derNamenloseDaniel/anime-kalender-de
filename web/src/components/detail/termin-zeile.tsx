@@ -9,11 +9,11 @@ import type { tvAngabe } from '../../lib/tv-angabe.ts'
 import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
 import { PremiereFaehnchen, zeigtPremiere } from './premiere-faehnchen.tsx'
 import { MerkenKnopf } from './merken.tsx'
-import { DubStatus, Pille } from './pille.tsx'
+import { AbBlase, DubStatus, Pille, type AbAngabe } from './pille.tsx'
 import { erschieneneSpanne } from './folgen-spanne.ts'
 import { PROSIEBEN_MAXX_ROT, TOGGO_ORANGE } from './pillen.tsx'
 import { pillenZiel } from './pillen-ziel.ts'
-import { seitAbText } from './seit-datum.ts'
+import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import { kaufTextSchluessel, kurzeAusgabe } from './disc-ausgabe.ts'
 import { tvQuelle } from './tv-quelle.ts'
 import { liveAdresse } from '../../lib/live-adresse.ts'
@@ -161,6 +161,15 @@ export function terminTeil(release: Release, tvText: TvText | undefined, today: 
   return seitAbText(release.schedule?.firstEpisodeDate, today, t, release.schedule?.estimated)
 }
 
+/**
+ * Das Abzeichen „ab ≈ 10.12.“ statt der grauen Zeile: ein künftiger Stream-Termin ohne deutsche Blase. TV-Termine (eigene Sendezeile)
+ * und Discs (Datum in der Zeile hervorgehoben) bleiben, wie sie sind.
+ */
+export function terminAbBlase(release: Release, tvText: TvText | undefined, today: string, t: Translate, deutsch: boolean): AbAngabe | undefined {
+  if (deutsch || tvText || release.tvLetzteSichtung || release.platform === 'tv' || release.releaseType === 'disc') return undefined
+  return abBlasenAngabe(release.schedule?.firstEpisodeDate, today, t, release.schedule?.estimated)
+}
+
 /** Tag und Uhrzeit farbig, der Rest bleibt grau; ohne Zeit trennt der Platzhalter nichts. */
 function Unterzeile({ text, zeit }: { text: string; zeit?: string }) {
   return (
@@ -255,7 +264,8 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   /* Eine Prime-Zeile ohne Adresse führt zur Suche; der Hinweis sagt es (#842). */
   const ziel = pillenZiel(release, titel, t)
   const zweite = [release.publisher, kurzeAusgabe(release.edition)].filter(Boolean).join(' · ')
-  const text = [zweite, deutsch?.folgen || fortschrittVon(release, t), terminTeil(release, tvText, today, t)].filter(Boolean).join(' · ')
+  const ab = terminAbBlase(release, tvText, today, t, Boolean(deutsch))
+  const text = [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join(' · ')
   const tvLink = tv ? programmZiel(release, tvText, t) : undefined
   const live = tv ? liveAdresse(release.sender) : undefined
   const unten = (
@@ -285,7 +295,7 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
       titel={ziel.hinweis}
       icon={release.releaseType !== 'disc' ? <AnbieterIcon was={tv ? (release.sender ?? '') : release.platform} groesse={18} /> : undefined}
       unten={unten}
-      status={deutsch ? <DubStatus art="belegt" /> : undefined}
+      status={deutsch ? <DubStatus art="belegt" /> : ab ? <AbBlase ab={ab} /> : undefined}
       aktion={fuss ? undefined : knoepfe}
       fuss={fuss ? knoepfe : undefined}
     />

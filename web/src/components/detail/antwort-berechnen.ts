@@ -2,7 +2,8 @@ import { addDays } from '@shared/time.ts'
 import { expandEvents, istErschienen, istAusgeblieben, titleStatus } from '@shared/logic.ts'
 import { titelSynchroAngekuendigt, widerlegterTermin } from '@shared/ankuendigung.ts'
 import { dubAbdeckung } from '@shared/dub-grenze.ts'
-import { type Title, type Release, type ReleaseEvent } from '@shared/types.ts'
+import { type Title, type Release, type ReleaseEvent, type WatchLink } from '@shared/types.ts'
+import { istVorschauFolge } from '@shared/vorschau-folge.ts'
 import { belegteBereiche, zaehleErschienenJeAnbieter, ohneSchonErschienene, angekuendigteLaenge, fertigAntwort, gesamtIstBelegt, kopfReleases } from './antwort-regeln.ts'
 import { filmAntwort, kuenftigeAntwort } from './antwort-zweige.ts'
 import { folgenVorDemStart } from './antwort-davor.ts'
@@ -35,6 +36,12 @@ const hatDeutscheSynchro = (title: Title): boolean =>
   Boolean(title.hasVoices) ||
   Boolean(title.deErstausgabe?.synchro) ||
   (title.watchLinks ?? []).some((w) => belegteBereiche(w).some((r) => r.dub))
+
+/*
+  Gezählt („N von M Folgen“, „Alle N“) wird nur, was im Angebot liegt: Eine Vorschaufolge (`nurFolge`, Banana Fish Folge 1 auf
+  Akibapass, 09.12.2026) belegt die Synchro oben, ist aber kein Angebot der Serie.
+*/
+const angebotsBereiche = (w: WatchLink): ReturnType<typeof belegteBereiche> => (istVorschauFolge(w) ? [] : belegteBereiche(w))
 
 /*
   **Was der Kino-Banner zeigt, ist für den Kasten erledigt** (17.09.2026). Sonst liest
@@ -154,7 +161,7 @@ export function vereinteFolgen(title: Title, belegen: NonNullable<Title['streams
   const vereint = new Set<number>()
   for (const r of [
     ...belegen.flatMap((s) => s.dubRanges ?? []),
-    ...(title.watchLinks ?? []).flatMap(belegteBereiche),
+    ...(title.watchLinks ?? []).flatMap(angebotsBereiche),
   ]) {
     if (!r.dub) continue
     for (let n = r.from; n <= Math.min(r.to, gesamt ?? r.to); n++) vereint.add(n)
@@ -174,8 +181,8 @@ function dubBelegung(
   const abdeckung = [
     ...belegen.map((s) => dubAbdeckung(s.dubRanges, gesamt)),
     ...(title.watchLinks ?? [])
-      .filter((w) => belegteBereiche(w).some((r) => r.dub))
-      .map((w) => dubAbdeckung(belegteBereiche(w), gesamt)),
+      .filter((w) => angebotsBereiche(w).some((r) => r.dub))
+      .map((w) => dubAbdeckung(angebotsBereiche(w), gesamt)),
   ]
   if (!abdeckung.length && hatSynchro) abdeckung.push(dubAbdeckung(undefined, gesamt))
   const vereint = vereinteFolgen(title, belegen, gesamt)

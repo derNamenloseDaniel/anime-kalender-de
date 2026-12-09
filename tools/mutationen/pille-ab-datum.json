@@ -2977,7 +2977,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" />",
         "ersetze": "{ if (false) return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" /> }",
-        "zeile": 117
+        "zeile": 118
       }
     ],
     "tests": [
@@ -2995,7 +2995,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3013,7 +3013,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3031,7 +3031,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3049,7 +3049,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3067,7 +3067,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3085,7 +3085,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3103,7 +3103,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3121,7 +3121,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3139,7 +3139,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 133
+        "zeile": 134
       }
     ],
     "tests": [
@@ -3157,7 +3157,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
         "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
-        "zeile": 146
+        "zeile": 147
       }
     ],
     "tests": [

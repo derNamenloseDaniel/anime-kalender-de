@@ -1,0 +1,32 @@
+[
+  {
+    "name": "staffel: Namensprüfung ohne Staffelname (alter Fehler)",
+    "aenderungen": [{ "datei": "pipeline/bau/widerlegung-woche.ts", "suche": "f.staffel && f.staffel === f.serie ? 1", "ersetze": "f.staffel === f.serie ? 1", "zeile": 158 }],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  },
+  {
+    "name": "staffel: Gleichheit umgekehrt",
+    "aenderungen": [{ "datei": "pipeline/bau/widerlegung-woche.ts", "suche": "f.staffel && f.staffel === f.serie ? 1", "ersetze": "f.staffel && f.staffel !== f.serie ? 1", "zeile": 158 }],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  },
+  {
+    "name": "staffel: Namensgleichheit zählt als Staffel 2",
+    "aenderungen": [{ "datei": "pipeline/bau/widerlegung-woche.ts", "suche": "f.staffel && f.staffel === f.serie ? 1", "ersetze": "f.staffel && f.staffel === f.serie ? 2", "zeile": 158 }],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  },
+  {
+    "name": "staffel: fehlender Name fällt auf „Staffel 1“ zurück",
+    "aenderungen": [{ "datei": "pipeline/bau/widerlegung-woche.ts", "suche": "exec(f.staffel ?? '')", "ersetze": "exec(f.staffel ?? 'Staffel 1')", "zeile": 158 }],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  },
+  {
+    "name": "staffel: Folge ohne Staffelzahl wird eingetragen",
+    "aenderungen": [{ "datei": "pipeline/bau/widerlegung-woche.ts", "suche": "if (f.serieId && f.verfuegbarAb && staffel) tage.add", "ersetze": "if (f.serieId && f.verfuegbarAb) tage.add", "zeile": 159 }],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  },
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": ["npx tsx pipeline/check-widerlegung-eigene-serie.ts"]
+  }
+]

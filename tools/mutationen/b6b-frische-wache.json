@@ -15,6 +15,6 @@
   { "name": "l47 lokale statt UTC-Stunde", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 47, "suche": "getUTCHours()", "ersetze": "getHours()" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
   { "name": "l47 jede Stunde Mail", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 47, "suche": "jetzt.getUTCHours() % MAIL_ALLE_STUNDEN !== 0", "ersetze": "false" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
   { "name": "l50 Mail nicht gesendet", "aenderungen": [{ "datei": "worker/src/frische-wache.ts", "zeile": 50, "suche": "await sendeUndZaehle(env, mail)", "ersetze": "await Promise.resolve(mail)" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
-  { "name": "index l718 Wache nicht aufgerufen", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 718, "suche": "frischeWache(env, now)", "ersetze": "Promise.resolve()" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
-  { "name": "index l718 Uhr statt scheduledTime", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 718, "suche": "frischeWache(env, now)", "ersetze": "frischeWache(env, new Date())" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] }
+  { "name": "index l718 Wache nicht aufgerufen", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 721, "suche": "frischeWache(env, now)", "ersetze": "Promise.resolve()" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] },
+  { "name": "index l718 Uhr statt scheduledTime", "aenderungen": [{ "datei": "worker/src/index.ts", "zeile": 721, "suche": "frischeWache(env, now)", "ersetze": "frischeWache(env, new Date())" }], "tests": ["npx tsx tools/worker-frische-wache.test.ts"] }
 ]

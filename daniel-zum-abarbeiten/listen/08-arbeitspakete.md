@@ -1,6 +1,6 @@
 # Arbeitspakete: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-09 · **15 offene Verweise** in **13 Zeilen**,
+Stand 2026-12-09 · **16 offene Verweise** in **14 Zeilen**,
 aufgeteilt in **1 Pakete** zu je 20.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Derselbe Bestand wie in
@@ -31,7 +31,7 @@ Mehrere Einträge in einer Zeile werden mit Punkt getrennt in derselben Reihenfo
 beantwortet (`1.0` = erster ja, zweiter nein). Eine einzelne Angabe gilt für alle Einträge
 der Zeile. Beispiel für ein ganzes Paket: `1-x 2-1 3-1.0 4-x`.
 
-## Paket 1 — Zeilen 1 bis 13
+## Paket 1 — Zeilen 1 bis 14
 
 | # | Anbieter | Reihe | Noch zu bestätigen |
 |---|---|---|---|
@@ -46,5 +46,6 @@ der Zeile. Beispiel für ein ganzes Paket: `1-x 2-1 3-1.0 4-x`.
 | 9 | ADN | Rascal Does Not Dream of Bunny Girl Senpai | [Hauptserie](https://animationdigitalnetwork.com/de/video/1313-rascal-does-not-dream-of-bunny-girl-senpai) |
 | 10 | Netflix | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
 | 11 | Prime Video | Lazarus | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425) |
-| 12 | Disney+ | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
-| 13 | Prime Video | There’s No Freaking Way I’ll Be Your Lover! Unless… | [Episoden 13-17](https://www.amazon.de/gp/video/detail/B0F5HDQBTM) |
+| 12 | Netflix | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
+| 13 | Disney+ | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
+| 14 | Prime Video | There’s No Freaking Way I’ll Be Your Lover! Unless… | [Episoden 13-17](https://www.amazon.de/gp/video/detail/B0F5HDQBTM) |

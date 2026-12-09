@@ -6,7 +6,7 @@
  */
 import type { PlatformId } from './types.ts'
 import type { TaktArt } from './takt.ts'
-export type NewsArt = 'neu' | 'folgen' | 'angekuendigt' | 'disc' | 'kino' | 'verspaetet' | 'nachgereicht' | 'nachgetragen' | 'rhythmus' | 'takt' | 'offiziell'
+export type NewsArt = 'neu' | 'folgen' | 'angekuendigt' | 'disc' | 'kino' | 'verspaetet' | 'nachgereicht' | 'nachgetragen' | 'rhythmus' | 'takt' | 'offiziell' | 'aktion'
 
 /** Worum es einer freigegebenen Meldung der offiziellen Website geht (Art `offiziell`). */
 export type OffiziellKategorie = 'staffel' | 'film' | 'synchro' | 'termin'
@@ -81,6 +81,8 @@ export interface NewsMeldung {
   datum?: string
   /** Uhrzeit des Termins ("HH:MM", Berlin), wo die Quelle sie nennt — bei `nachgetragen` im Satz. */
   zeit?: string
+  /** Bei `aktion`: Ende der Preisaktion, „JJJJ-MM-TT HH:MM“ Berliner Ortszeit (`data/aktionen.yaml`); `ausgabe` nennt die reduzierten Produkte. */
+  bisZeit?: string
   /** Erste betroffene Folge — bei `folgen` der Anfang des Bereichs. */
   von?: number
   /** Letzte betroffene Folge. */

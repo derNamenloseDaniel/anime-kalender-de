@@ -5,6 +5,7 @@ import { ankuendigungsWort } from '@shared/news-typen.ts'
 import { omuDatumText, synchroOhneTagWas } from '@shared/ankuendigung.ts'
 import { folgenProWoche } from '@shared/folgenrhythmus.ts'
 import { taktKurz, taktSatz } from '@shared/takt-text.ts'
+import { endeKurz } from '@shared/preisaktion.ts'
 
 /**
  * **Der Satz zu einer Meldung — für die Nachrichtenseite und den RSS-Feed.**
@@ -78,6 +79,8 @@ export function newsSatz(m: NewsMeldung, am?: string): string {
       return taktSatz(m)
     case 'offiziell':
       return t(`news.offiziell.${m.kategorie ?? 'termin'}` as never)
+    case 'aktion':
+      return t('news.aktion', { anbieter: m.anbieter ?? '', bis: m.bisZeit ? endeKurz(m.bisZeit) : '', ausgabe: m.ausgabe ?? '' })
     case 'disc':
       return t(m.ausgabe ? 'news.discAusgabe' : 'news.disc', { datum, ausgabe: m.ausgabe ?? '' }) + lautQuelle(m, am)
     case 'kino':
@@ -126,6 +129,8 @@ export function newsKurz(m: NewsMeldung): string {
       return taktKurz(m)
     case 'offiziell':
       return t(`news.offiziell.${m.kategorie ?? 'termin'}` as never)
+    case 'aktion':
+      return t('news.kurz.aktion', { anbieter: m.anbieter ?? '', bis: m.bisZeit ? endeKurz(m.bisZeit) : '' })
     case 'disc':
       return t(m.ausgabe ? 'news.kurz.discAusgabe' : 'news.kurz.disc', { datum, ausgabe: m.ausgabe ?? '' })
     case 'kino':

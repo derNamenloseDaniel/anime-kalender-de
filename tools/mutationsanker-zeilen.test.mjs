@@ -31,7 +31,16 @@ pruefe('mehrdeutig mit passender zeile (zwei Anker): nicht gezählt', verrutscht
 pruefe('mehrdeutig mit falscher zeile: toter Anker, den ankerFehler meldet, nicht diese Zählung', verrutschteAnker(text([a('z9', 'zwei', 9)]), lies).length === 0)
 pruefe('Datei fehlt oder Anker nicht gefunden (zwei Fälle): nicht gezählt', verrutschteAnker(text([a('weg', 'eins', 4, 'c.ts'), a('nix', 'gibtsnicht', 1)]), lies).length === 0)
 pruefe('mehrere Änderungen in einem Mutanten: nur die verrutschte zählt', verrutschteAnker(text([{ name: 'm', aenderungen: [{ datei: 'a.ts', suche: 'drei', ersetze: 'Q', zeile: 3 }, { datei: 'a.ts', suche: 'eins', ersetze: 'Q', zeile: 2 }, { datei: 'b.ts', suche: 'y', ersetze: 'Q', zeile: 1 }] }]), lies).length === 2)
-pruefe('Paar-Liste und kaputtes JSON (zwei Fälle): 0', verrutschteAnker(text([['a', 'b']]), lies).length === 0 && verrutschteAnker('{ kaputt', lies).length === 0)
+const wirft = (f) => {
+  try {
+    f()
+    return false
+  } catch {
+    return true
+  }
+}
+pruefe('Paar-Listen (zwei Fälle): 0, ohne Wurf', verrutschteAnker(text([['a', 'b']]), lies).length === 0 && verrutschteAnker(text([['a', 'b'], ['c', 'd']]), lies).length === 0)
+pruefe('kaputtes JSON und Mutant ohne suche (zwei Fälle): wirft statt still 0', wirft(() => verrutschteAnker('{ kaputt', lies)) && wirft(() => verrutschteAnker(text([{ name: 'x', datei: 'a.ts' }]), lies)))
 pruefe('Kontrollmutant ohne Änderungen: 0', verrutschteAnker(text([{ name: 'Kontrolle', aenderungen: [] }]), lies).length === 0)
 
 const listen = { 'tools/mutationen/gut.json': text([a('e1', 'eins', 1), a('d3', 'drei', 3)]), 'tools/mutationen/schief.json': text([a('e4', 'eins', 4), a('d2', 'drei', 2), a('d3', 'drei', 3)]), 'tools/mutationen/auch.json': text([a('b2', 'x', 2, 'b.ts')]) }

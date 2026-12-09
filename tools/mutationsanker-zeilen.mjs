@@ -15,12 +15,9 @@ export const VERRUTSCHT_PFAD = 'tools/mutationsanker-verrutscht-bekannt.json'
 
 /** Zeilen „Mutant: Datei: zeile N, Anker steht auf M“ je Anker der Liste, dessen Suchtext eindeutig gefunden wird, aber nicht auf `zeile` steht. `lies(datei)` liefert Text oder null. */
 export function verrutschteAnker(listeText, lies) {
-  let liste
-  try {
-    liste = normalisiereListe(parseListeText(listeText))
-  } catch {
-    return [] // kaputte Listen und Paar-Listen (mutationsprobe.mjs) meldet ankerFehler bzw. betrifft den Läufer nicht
-  }
+  const roh = parseListeText(listeText) // kaputtes JSON oder ungültiger Mutant wirft: laut statt still (ankerFehler meldet es ebenfalls)
+  if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return [] // Paar-Listen gehören zu mutationsprobe.mjs, nicht zum Läufer
+  const liste = normalisiereListe(roh)
   const zeilen = []
   for (const m of liste) {
     for (const a of m.aenderungen) {

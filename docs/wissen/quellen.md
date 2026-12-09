@@ -4668,7 +4668,7 @@ Der Tiefendurchlauf vom 30.11.2026 (PR 5504) lieferte Seiten, auf denen die Spra
 
 ## ADN-Katalog als Nummernquelle für TV-Sendungen (04.12.2026, PR 5838)
 
-Anlass: Eyeshield 21 (Titel 15) trug 39 TV-Sichtungen ohne Folgennummer; nur `data/adn-catalog.json` (Show 329) kennt den deutschen Titel samt Nummer. `folgenListen` (`pipeline/bau/08-news-tv.ts:150-152`) ordnet die Shows über `loeseAdnTitelIds` zu und hängt `adnFolgenListe` (`pipeline/lib/adn-folgen-liste.ts`) als letzte Quelle an: führende Liste (aniSearch, TMDB, RTL+, Wikipedia), dann aniSearch-Ersatz, dann ADN; die Nummer vergibt `sendungenAnhaengen` (`pipeline/lib/tv-termine.ts:203`). Kein neuer Abruf, nur eine Lesestelle der vorhandenen Datei. Bedingungen und gemessene Wirkung: `maengel.md`, Abschnitt „ADN-Folgentitel als letzter Rückfall“.
+Anlass: Eyeshield 21 (Titel 15) trug 39 TV-Sichtungen ohne Folgennummer; nur `data/adn-catalog.json` (Show 329) kennt den deutschen Titel samt Nummer. `folgenListen` (`pipeline/bau/08-news-tv.ts:116`) ordnet die Shows über `loeseAdnTitelIds` zu und hängt `adnFolgenListe` (`pipeline/lib/adn-folgen-liste.ts`) als letzte Quelle an: führende Liste (aniSearch, TMDB, RTL+, Wikipedia), dann aniSearch-Ersatz, dann ADN; die Nummer vergibt `sendungenAnhaengen` (`pipeline/lib/tv-termine.ts:180`). Kein neuer Abruf, nur eine Lesestelle der vorhandenen Datei. Bedingungen und gemessene Wirkung: `maengel.md`, Abschnitt „ADN-Folgentitel als letzter Rückfall“.
 
 ## Prime-Termin-Pillen ohne Titelseite: Seite über das „Abos:“ des Handbelegs (05.12.2026)
 

@@ -44,6 +44,8 @@ const katalog = [
   { id: 'GNNN5', titel: '???', staffeln: 1, folgen: 12 },
   { id: 'GOOO6', titel: 'Single Show', staffeln: 1, folgen: 12 },
   { id: 'GPPP7', titel: 'Plain Show', folgen: 10 }, // ohne Staffelzahl: gilt nicht als einstufig
+  { id: 'GQQQ8', titel: 'Seg', staffeln: 1, folgen: 12 },
+  { id: 'GRRR9', titel: 'Ory', staffeln: 1, folgen: 12 },
 ]
 const titles = [
   { id: 1, titleEn: 'TOKYO REVENGERS', streams: [cr('GAAA1')], episodes: 24 }, // Großschreibung zählt nicht
@@ -73,17 +75,21 @@ const titles = [
   { id: 25, titleEn: 'Plain Show', streams: [cr('GPPP7')], episodes: 8 }, // Katalog ohne Staffelzahl, Summe 16 > 10: trotzdem nicht „überbelegt“
   { id: 26, titleEn: 'Plain Show', streams: [cr('GPPP7')], episodes: 8 },
   { id: 27, titleEn: 'Ohne Streams' }, // Feld streams fehlt ganz
+  { id: 28, titleEn: 'Sega', streams: [cr('GQQQ8')] }, // „a“ am Wortende ist kein Füllwort (verdächtig, 0,00)
+  { id: 29, titleEn: 'Theory', streams: [cr('GRRR9')] }, // „the“ am Wortanfang ist kein Füllwort
 ]
 
 const r = lauf({ titles }, katalog)
 assert.equal(r.status, 0, `Exit 0 (stderr: ${r.fehler.slice(0, 200)})`)
 assert.deepEqual(r.zeilen, [
-  'Crunchyroll-Wege mit Katalogeintrag: 23 | ohne Katalogeintrag: 1 | verdächtig: 5',
+  'Crunchyroll-Wege mit Katalogeintrag: 25 | ohne Katalogeintrag: 1 | verdächtig: 7',
   '2 | Foo Bar Baz | → | Totally Other | GBBB2 | 0.00',
   '4 | One Two Three Four | → | One Two | GEEE5 | 0.50',
   '18 | Go Rock | → | Rock | GMMM4 | 0.50',
   '19 | !!! | → | ??? | GNNN5 | 0.00',
   '22 | Zzz Qqq | → | Totally Other | GBBB2 | 0.00',
+  '28 | Sega | → | Seg | GQQQ8 | 0.00',
+  '29 | Theory | → | Ory | GRRR9 | 0.00',
   'ÜBERBELEGT GCCC3 Overfull Show | Katalog 24 | Summe 36 | 10, 11',
   'Überbelegte Serien: 1',
   '',

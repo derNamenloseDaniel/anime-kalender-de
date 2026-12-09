@@ -66,6 +66,7 @@ const titles = [
   { id: 10, format: 'MOVIE', titleDe: 'Ohne Links' },
   { id: 11, format: 'MOVIE', titleDe: 'Kanal', watchLinks: [link('kanal', true, 'Amazon Apple TV Channel')] }, // Name beginnt nicht mit „Apple TV“
   { id: 12, format: 'MOVIE', titleDe: 'Klein', watchLinks: [link('klein', true, 'apple tv')] }, // Schreibweise egal
+  { id: 13, format: 'MOVIE', titleDe: lang('Film Dreizehn'), watchLinks: [link('dreizehn')] }, // lange Titelzeile ohne Sprachliste
 ]
 const antworten = {
   [A('eins')]: { status: 200, body: seite('Ein Film über Schwerter', 'Deutsch (Deutschland) (AAC), Japanisch (Japan) (AAC)') },
@@ -74,35 +75,37 @@ const antworten = {
   [A('vier')]: { status: 200, body: seite('Nur ein Klappentext ohne Tonformat, Deutsch erwähnt') },
   [A('fuenf')]: { wurf: WURF },
   [A('klein')]: { status: 200, body: seite('Deutsch (Deutschland) (Stereo)') },
+  [A('dreizehn')]: { status: 200, body: seite('Nur Klappentext') },
 }
 
 // Alle sechs Belege (Standardanzahl 30 deckt sie ab); Abruf ohne ?-Teil, mit deutschem Sprach- und Browserkopf; zwischen den Abrufen wird gewartet.
 const voll = lauf(titles, antworten)
 assert.equal(voll.status, 0)
-assert.deepEqual(voll.abrufe, ['eins', 'zwei', 'drei', 'vier', 'fuenf', 'klein'].map((n) => `FETCH ${A(n)} de-DE Mozilla/5.0`), 'nur Filme mit Apple-Beleg und Synchron, ohne ?-Teil')
+assert.deepEqual(voll.abrufe, ['eins', 'zwei', 'drei', 'vier', 'fuenf', 'klein', 'dreizehn'].map((n) => `FETCH ${A(n)} de-DE Mozilla/5.0`), 'nur Filme mit Apple-Beleg und Synchron, ohne ?-Teil')
 assert.equal(
   voll.aus,
   [
-    '6 Apple-TV-Belege, 6 werden geprüft.',
+    '7 Apple-TV-Belege, 7 werden geprüft.',
     '',
     `  ✕  2 ${lang('Film Zwei').slice(0, 40)} — Apple nennt: ${LANG_TON.slice(0, 70)}`,
     `  ?  3 ${lang('Film Drei').slice(0, 40)} — HTTP 404`,
     '  ?  4 4 — keine Sprachliste gefunden',
     `  ?  5 ${lang('Film Fünf').slice(0, 40)} — ${`Error: ${WURF}`.slice(0, 60)}`,
+    `  ?  13 ${lang('Film Dreizehn').slice(0, 40)} — keine Sprachliste gefunden`,
     '',
-    'bestätigt 2 · widersprochen 1 · ohne Auskunft 3',
+    'bestätigt 2 · widersprochen 1 · ohne Auskunft 4',
     'Jeder Widerspruch gehört einzeln angesehen, bevor die Regel bleibt.',
     '',
   ].join('\n'),
 )
 assert.ok(voll.dauer >= 1100, `drei Proben mit Ergebnis, je 400 ms Pause (${voll.dauer} ms)`)
 
-// Stichprobe gleichmäßig über den Bestand: Anzahl 2 von 6 → Schritt 3 → erster und vierter Beleg, nicht die ersten beiden.
+// Stichprobe gleichmäßig über den Bestand: Anzahl 2 von 7 → Schritt 3 → erster und vierter Beleg, nicht die ersten beiden.
 const stich = lauf(titles, antworten, ['2'])
 assert.deepEqual(stich.abrufe, [`FETCH ${A('eins')} de-DE Mozilla/5.0`, `FETCH ${A('vier')} de-DE Mozilla/5.0`])
-assert.match(stich.aus, /^6 Apple-TV-Belege, 2 werden geprüft\.\n/)
+assert.match(stich.aus, /^7 Apple-TV-Belege, 2 werden geprüft\.\n/)
 assert.match(stich.aus, /bestätigt 1 · widersprochen 0 · ohne Auskunft 1\n$/, 'ohne Widerspruch fehlt der Hinweis')
-// Anzahl 4 von 6 → Schritt 1 → die ersten vier (abgeschnitten, nicht alle sechs).
+// Anzahl 4 von 7 → Schritt 1 → die ersten vier (abgeschnitten, nicht alle sieben).
 assert.equal(lauf(titles, antworten, ['4']).abrufe.length, 4)
 
 // Tonformate der Sprachzeile: jedes zählt; Wörter, die nur ein Format enthalten, und Zeilen ohne Format nicht.

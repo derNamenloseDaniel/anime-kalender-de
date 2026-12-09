@@ -106,6 +106,7 @@ const einzeln = async (m, k, s5w, chipsW) => {
 }
 const WO = 'datenbank 375 px'
 assert.deepEqual(await einzeln({ links: 0.5, rechts: -0.5 }), [], 'bündig bis 0,5 px')
+assert.deepEqual(await einzeln({ links: -0.6 }), [`${WO}: Fenster nicht bündig (links -0.6, rechts 0)`], 'links zählt im Betrag')
 assert.deepEqual(await einzeln({ links: 0.6 }), [`${WO}: Fenster nicht bündig (links 0.6, rechts 0)`])
 assert.deepEqual(await einzeln({ rechts: -0.6 }), [`${WO}: Fenster nicht bündig (links 0, rechts -0.6)`], 'rechts zählt im Betrag')
 assert.deepEqual(await einzeln({ kasten: 2 }), [`${WO}: 2 verschachtelte Rahmen im Fenster`])

@@ -55,6 +55,7 @@ const KAPUTT = [
     /⚠ Auf der Prime-Video-Seite fehlt der Kasten — die Prüfliste ist nicht erreichbar\./,
   ],
   ['Suchseite baut keinen Suchhinweis', [['amazon.js', 'function zeigeSuchhinweis() {', 'function zeigeSuchhinweis() { return false']], /⚠ Auf der Suchseite bleibt der Kasten leer/],
+  ['Kasten ohne Inhaltsbereich', [['amazon.js', 'ak-z-inhalt', 'ak-z-innen']], /⚠ Auf der Suchseite bleibt der Kasten leer/],
   ['Melde-Zeile fehlt', [['amazon.js', "kastenKnopf('Nicht bei Prime — melden'", "kastenKnopf('Melden'"]], /⚠ Auf der leeren Suche fehlt „Nicht bei Prime — melden“\./],
   [
     'Geduldsfrist beginnt beim Skriptstart',

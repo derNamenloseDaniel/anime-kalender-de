@@ -112507,7 +112507,7 @@
         "Zero no Tsukaima: Ritter der Zwillingsmonde"
       ]
     },
-    "fetchedAt": "2026-11-30T06:15:18.786Z"
+    "fetchedAt": "2026-12-09T04:02:11.359Z"
   },
   "1841": {
     "anisearchId": 10331,
@@ -114688,7 +114688,7 @@
         "When They Cry II: Solutions"
       ]
     },
-    "fetchedAt": "2026-11-30T06:15:47.163Z"
+    "fetchedAt": "2026-12-09T04:02:18.585Z"
   },
   "1891": {
     "anisearchId": 2819,
@@ -140390,7 +140390,7 @@
         "School Days TV"
       ]
     },
-    "fetchedAt": "2026-11-30T06:23:13.995Z"
+    "fetchedAt": "2026-12-09T04:02:25.838Z"
   },
   "2482": {
     "anisearchId": 3146,
@@ -171610,7 +171610,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-30T13:27:31.962Z"
+    "fetchedAt": "2026-12-09T04:02:33.048Z"
   },
   "3332": {
     "anisearchId": 558,
@@ -517041,7 +517041,7 @@
         "Yakuneba"
       ]
     },
-    "fetchedAt": "2026-11-30T04:10:04.167Z"
+    "fetchedAt": "2026-12-09T04:01:35.011Z"
   },
   "101773": {
     "anisearchId": 13638,
@@ -565984,7 +565984,7 @@
         "Jobless Reincarnation"
       ]
     },
-    "fetchedAt": "2026-11-30T04:11:45.988Z"
+    "fetchedAt": "2026-12-09T04:01:42.408Z"
   },
   "108478": {
     "anisearchId": 14255,
@@ -630959,7 +630959,7 @@
         "Hori-san to Miyamura-kun (堀さんと宮村くん)"
       ]
     },
-    "fetchedAt": "2026-11-30T04:14:28.785Z"
+    "fetchedAt": "2026-12-09T04:01:49.644Z"
   },
   "124114": {
     "anisearchId": 15738,
@@ -634071,7 +634071,7 @@
         "Tsukimichi: Moonlight Fantasy"
       ]
     },
-    "fetchedAt": "2026-11-30T04:14:35.554Z"
+    "fetchedAt": "2026-12-09T04:01:56.894Z"
   },
   "125208": {
     "anisearchId": 15514,
@@ -646922,7 +646922,7 @@
         "Sacrificial Princess & the King of Beasts"
       ]
     },
-    "fetchedAt": "2026-11-30T04:15:09.637Z"
+    "fetchedAt": "2026-12-09T04:02:04.118Z"
   },
   "128737": {
     "anisearchId": 15954,
@@ -671158,7 +671158,7 @@
         "BeyWheelz: Powered by Beyblade"
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:15.942Z"
+    "fetchedAt": "2026-12-09T06:01:26.358Z"
   },
   "136706": {
     "anisearchId": 16398,
@@ -714937,7 +714937,7 @@
         "Rick and Morty: The Anime Series"
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:22.801Z"
+    "fetchedAt": "2026-12-09T06:01:33.124Z"
   },
   "150117": {
     "anisearchId": 17418,
@@ -754309,6 +754309,16 @@
           "publisher": [
             "Splendid Animation"
           ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Spycies: Dos espías rebeldes",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "?",
+          "publisher": [
+            "Selecta Visión S.L.U."
+          ]
         }
       ],
       "format": "Film",
@@ -754319,10 +754329,14 @@
         {
           "name": "Splendid Animation",
           "url": "https://splendid-animation.de/spycies-zwei-tierisch-coole-agenten"
+        },
+        {
+          "name": "Selecta Vision",
+          "url": "https://www.selecta-vision.com/catalogos/spycies-dos-espias-rebeldes/"
         }
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:29.663Z"
+    "fetchedAt": "2026-12-09T06:01:39.882Z"
   },
   "163785": {
     "anisearchId": 19496,
@@ -821878,7 +821892,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:36.527Z"
+    "fetchedAt": "2026-12-09T06:01:46.654Z"
   },
   "185643": {
     "anisearchId": 20041,
@@ -833265,7 +833279,7 @@
       "episodes": 26,
       "season": "Sommer 2019"
     },
-    "fetchedAt": "2026-11-09T04:01:43.386Z"
+    "fetchedAt": "2026-12-09T06:01:53.400Z"
   },
   "188068": {
     "anisearchId": 17361,
@@ -844345,7 +844359,7 @@
       ],
       "broadcast": "Samstag 17:30 (JST)"
     },
-    "fetchedAt": "2026-11-09T04:00:55.286Z"
+    "fetchedAt": "2026-12-09T04:02:40.268Z"
   },
   "195600": {
     "anisearchId": 20717,
@@ -861784,7 +861798,7 @@
           "title": "Hotaru no Yomeiri",
           "titleNative": "ホタルの嫁入り",
           "status": "Laufend",
-          "released": "09.10.2026 - ?"
+          "released": "09.10.2026 - 25.12.2026"
         },
         {
           "language": "Englisch",
@@ -861875,7 +861889,7 @@
       ],
       "broadcast": "Freitag 23:30 (JST)"
     },
-    "fetchedAt": "2026-11-09T04:01:02.188Z"
+    "fetchedAt": "2026-12-09T04:02:47.479Z"
   },
   "205962": {
     "anisearchId": 21191,
@@ -872887,21 +872901,27 @@
   },
   "213457": {
     "anisearchId": 21751,
-    "streams": [],
+    "streams": [
+      {
+        "provider": "netflix",
+        "url": "https://www.netflix.com/title/81991076"
+      }
+    ],
     "info": {
       "languages": [
         {
           "language": "Japanisch",
           "title": "Fool Night",
           "titleNative": "フールナイト",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?"
+          "status": "Abgeschlossen",
+          "released": "26.11.2026"
         },
         {
           "language": "Englisch",
           "title": "Fool Night",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "26.11.2026",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -872909,8 +872929,9 @@
         {
           "language": "Deutsch",
           "title": "Fool Night",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "26.11.2026",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -872918,8 +872939,9 @@
         {
           "language": "Spanisch",
           "title": "Fool Night",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "26.11.2026",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -872927,8 +872949,9 @@
         {
           "language": "Französisch",
           "title": "Fool Night",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "26.11.2026",
           "publisher": [
             "Netflix, Inc."
           ]
@@ -872936,19 +872959,16 @@
         {
           "language": "Italienisch",
           "title": "Fool Night",
-          "status": "Zukünftig",
-          "released": "26.11.2026 - ?",
+          "status": "Abgeschlossen",
+          "dubbed": true,
+          "released": "26.11.2026",
           "publisher": [
             "Netflix, Inc."
           ]
         }
       ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
-      ],
       "format": "Web",
       "episodes": 12,
-      "episodesEstimated": true,
       "season": "Herbst 2026",
       "studios": [
         "SHAFT Inc.",
@@ -872984,7 +873004,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-09T04:01:09.058Z"
+    "fetchedAt": "2026-12-09T04:02:54.697Z"
   },
   "213458": {
     "anisearchId": 20159,
@@ -882222,5 +882242,26 @@
       ]
     },
     "fetchedAt": "2026-12-08T06:02:54.001Z"
+  },
+  "220733": {
+    "anisearchId": 22144,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hinekure Kishi to Fuwafuwa Hime-sama: Kojou Gurashi to Chiisana Ouchi",
+          "titleNative": "Hinekure Kishi to Fuwafuwa Hime-sama: Kojō Gurashi to Chīsana Ōchi",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "TV-Serie",
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "The Cynical Knight and Gentle Princess: Building Fairy Homes and a Life Together"
+      ]
+    },
+    "fetchedAt": "2026-12-09T06:02:00.148Z"
   }
 }

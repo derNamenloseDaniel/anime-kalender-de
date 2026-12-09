@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-08T23:15:14.586Z",
+ "erzeugtAm": "2026-12-09T04:55:15.068Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1023,
+   "gemeldet": 1022,
    "gesamt": 1074,
-   "offen": 51,
+   "offen": 52,
    "ohneSeite": 3,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Detective%20Is%20Already%20Dead%3A%20Staffel%202&i=instant-video",
@@ -870,8 +870,8 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 188,
-   "gesamt": 352,
-   "offen": 164,
+   "gesamt": 354,
+   "offen": 166,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -920,9 +920,8 @@
      "seit": "2026-11-09"
     },
     {
-     "url": "https://www.disneyplus.com/de-de/series/the-rising-of-the-shield-hero-aka-tate-no-yuusha-no/4lgHH2jdAefe",
-     "titel": "The Rising of the Shield Hero: Staffel 2",
-     "seit": "2026-11-09"
+     "url": "https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc",
+     "titel": "The Rising of the Shield Hero"
     },
     {
      "url": "https://www.disneyplus.com/de-de/series/chainsaw-man/2gMK1kC3JIEh",
@@ -933,6 +932,11 @@
      "url": "https://www.disneyplus.com/de-de/series/aoashi/27OVvACG0ySD",
      "titel": "Aoashi",
      "seit": "2026-11-09"
+    },
+    {
+     "url": "https://www.disneyplus.com/de-de/series/the-rising-of-the-shield-hero-aka-tate-no-yuusha-no/4lgHH2jdAefe",
+     "titel": "The Rising of the Shield Hero: Staffel 2",
+     "seit": "2026-12-09"
     },
     {
      "url": "https://www.disneyplus.com/de-de/movies/children-of-the-sea/PPmmokvapG3T",
@@ -1131,7 +1135,6 @@
     "ef04e263-4751-486c-9001-616f2adf09ba": 59,
     "ceb1fd76-acbe-4269-a1f3-532614807772": 131,
     "484054dc-6486-477a-a31a-87163fbbb65a": 51,
-    "1b84d641-1bb3-422d-be4c-8e24c7b547cc": 25,
     "be391742-6617-42ad-b53a-be368ee73335": 24,
     "3AHbeFV7Lqvn": 25,
     "5AiiTRJ7OaKg": 9,

@@ -3,7 +3,7 @@ import { anzeigeName } from '@shared/titles.ts'
 import { farbeZuAnbieter, istToggo } from './pillen.tsx'
 import { DiscBereich } from './disc-bereich.tsx'
 import { TerminZeile } from './termin-zeile.tsx'
-import { Pille, DubStatus } from './pille.tsx'
+import { Pille, DubStatus, AbBlase } from './pille.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
 import { DiscZeichen } from '../ui.tsx'
 import { AnbieterIcon, anbieterDatei } from '../../lib/anbieter-icon.tsx'
@@ -15,7 +15,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { pillenSchluessel, type sortiereNachZugang } from './wege-sortieren.ts'
 import { tvAngabe } from '../../lib/tv-angabe.ts'
 import { teilAngaben } from './wege-falten.ts'
-import { pilleUnten } from './pille-unten.ts'
+import { pillenAngaben } from './pille-unten.ts'
 import { joynAblaufZeile } from './joyn-ablauf.ts'
 import { staffelAngabe } from './staffel-angabe.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
@@ -135,7 +135,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
       /* Regeln an `folgenAngabeFuer()` — Film, Bereiche, laufend, abgeschlossen. */
       const folgenAngabe = folgenAngabeFuer(s)
       const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())
-      const unten = pilleUnten({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })
+      const { unten, ab } = pillenAngaben({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })
       return (
         <Pille
           /*
@@ -171,7 +171,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
               .filter(Boolean)
               .join('\n') || undefined
           }
-          status={<DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />}
+          status={ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />}
           aktion={<MerkenKnopf release={releaseJePlattform.get(s.platform)} today={today} zeile />}
         />
       )

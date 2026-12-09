@@ -134,6 +134,24 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
   )
 }
 
+/**
+ * **Ab wann, an der Stelle des Deutsch-Zeichens** (Daniel, 09.12.2026, Banana Fish auf Netflix: „das datum in grau, ist zu unscheinbar
+ * … beides kann nie gleichzeitig existieren"). Gleiche Form wie `DubStatus`, in der Akzentfarbe; vorgelesen wird das volle Datum.
+ */
+export function AbBlase({ ab }: { ab: AbAngabe }) {
+  return (
+    <>
+      <span data-ab-blase role="img" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>
+        <span aria-hidden>{ab.text}</span>
+      </span>
+      <BlasenZwilling text={ab.text} />
+    </>
+  )
+}
+
+/** Sichtbarer Kurztext („ab ≈ 10.12.“) und Vorlesetext („ab etwa 10.12.2026“) des Abzeichens. */
+export type AbAngabe = { text: string; vorlesen: string }
+
 /** Die Legende unter den Pillen: nur, was dort wirklich vorkommt — ein belegtes „✓ Deutsch“ braucht keine. */
 export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate): string | undefined {
   const da = new Set(arten)

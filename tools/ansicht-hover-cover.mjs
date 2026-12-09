@@ -44,7 +44,7 @@ export const VERGLEICHS_WORKER =
  * Läuferlast. Blockiert die App den Seitenfaden, bleibt der Worker pünktlich und die Vorschau über der Grenze. Ohne Worker
  * (Fehler, keine Antwort binnen 1500 ms) bleibt `verspaetung` leer, es wird nichts abgezogen.
  */
-export function beobachteVorschau({ fristMs, workerQuelle }) {
+export function beobachteVorschau({ fristMs, workerQuelle, marke }) {
   return new Promise((fertig) => {
     const t0 = { v: 0, verspaetung: undefined, antwort: () => {} }
     let worker = null
@@ -56,7 +56,8 @@ export function beobachteVorschau({ fristMs, workerQuelle }) {
       worker = null
     }
     addEventListener('pointerover', () => ((t0.v ||= performance.now()), worker?.postMessage(fristMs)), { capture: true, once: true })
-    const ende = setTimeout(() => (worker?.terminate(), fertig(null)), 1500)
+    window.__hoverBereit = marke
+    const ende = setTimeout(() => (worker?.terminate(), fertig(null)), 3000)
     new MutationObserver((_, o) => {
       const karte = document.querySelector('[data-hover-cover]')
       if (!karte) return
@@ -69,6 +70,21 @@ export function beobachteVorschau({ fristMs, workerQuelle }) {
       setTimeout(abschluss, 1500)
     }).observe(document.body, { childList: true, subtree: true })
   })
+}
+
+let messLauf = 0
+
+/**
+ * Startet `beobachteVorschau` und wartet, bis ihr Zeigerereignis-Listener steht (`window.__hoverBereit`), erst dann läuft `bewege`.
+ * Ohne das Warten kann die Mausbewegung den Messstart überholen (Seitenfaden beschäftigt): das Ereignis ginge verloren und
+ * der Worker bekäme nie die Frist, `verspaetung` bliebe `undefined` (Wackeln der Kette 48161688854, 08.12.2026).
+ */
+export async function messeVorschau(seite, optionen, bewege) {
+  const marke = ++messLauf // je Lauf eine Marke: kein Zurücksetzen nötig, ein früherer Lauf auf derselben Seite täuscht keine Bereitschaft vor
+  const messung = seite.evaluate(beobachteVorschau, { ...optionen, marke })
+  await seite.waitForFunction((m) => window.__hoverBereit === m, marke)
+  await bewege()
+  return messung
 }
 
 /** Dauer bis zur Vorschau ohne die Läuferlast (Verspätung des Worker-Vergleichstimers); ohne Messwert unverändert. */
@@ -96,9 +112,9 @@ async function messeMaus(seite, urls) {
     const box = await zeile.boundingBox()
     const verdeckt = await verdeckung(zeile, box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
     if (verdeckt) throw new Error(verdeckt)
-    const messung = seite.evaluate(beobachteVorschau, { fristMs: FRIST_MS, workerQuelle: VERGLEICHS_WORKER })
-    await seite.mouse.move(box.x + Math.min(box.width / 2, 60), box.y + box.height / 2)
-    const m = await messung
+    const m = await messeVorschau(seite, { fristMs: FRIST_MS, workerQuelle: VERGLEICHS_WORKER }, () =>
+      seite.mouse.move(box.x + Math.min(box.width / 2, 60), box.y + box.height / 2),
+    )
     if (!m) continue
     const danach = await zeile.evaluate(lage)
     await seite.waitForTimeout(300)

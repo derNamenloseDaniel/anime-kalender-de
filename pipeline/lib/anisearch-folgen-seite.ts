@@ -3,7 +3,6 @@
  * Ohne Netz und Dateizugriff, damit Tests die Seite als Fixture einspeisen können.
  */
 import { istKalenderTag } from './kalender-tag.ts'
-
 /** Eine Folge, wie aniSearch sie führt. */
 export interface AsFolge {
   /** Die Nummer **innerhalb dieses Eintrags** — bei uns wie dort ab 1. */
@@ -21,8 +20,7 @@ export interface AsFolge {
  * „14. Jul 2016" → „2016-07-14".
  *
  * aniSearch schreibt deutsche Monatskürzel. Ein Datum ohne Tag („Jul 2016")
- * kommt vor und wird verworfen — ein halbes Datum ist als Anker wertlos. Ebenso ein Tag, den es im Kalender nicht gibt
- * („32. Jan 2016", „30. Feb 2016", „29. Feb 2015"): Nichtauskunft statt eines falschen Ankers.
+ * kommt vor und wird verworfen — ein halbes Datum ist als Anker wertlos. Ein Tag, den es im Kalender nicht gibt („32. Jan 2016", „30. Feb 2016"): ebenso undefined.
  */
 const MONATE: Record<string, string> = {
   jan: '01', feb: '02', mär: '03', mar: '03', apr: '04', mai: '05', jun: '06',
@@ -34,8 +32,7 @@ export function alsIso(text: string): string | undefined {
   if (!m) return undefined
   const monat = MONATE[m[2].slice(0, 3).toLowerCase()]
   if (!monat) return undefined
-  if (!istKalenderTag(Number(m[3]), Number(monat), Number(m[1]))) return undefined
-  return `${m[3]}-${monat}-${m[1].padStart(2, '0')}`
+  return istKalenderTag(Number(m[3]), Number(monat), Number(m[1])) ? `${m[3]}-${monat}-${m[1].padStart(2, '0')}` : undefined
 }
 
 /* Nur diese beiden, wie im Bestand seit 29.08.2026 (`&quot;` bleibt stehen); eine andere Entitäten-Behandlung wäre eine eigene Verhaltensänderung. */

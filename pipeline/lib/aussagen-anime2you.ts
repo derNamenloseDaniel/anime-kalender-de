@@ -153,7 +153,8 @@ function aussageAus(b: Block, artikel: ArtikelInfo, z?: Verwerfungen): Aussage {
 /** Anbieter aus der Überschrift („aniverse kündigt …", „Netflix: Alle …"). */
 export function anbieterDerUeberschrift(ueberschrift: string): { anbieter?: string; kanal?: string } {
   for (const name of ['prime video', 'aniverse', 'netflix', 'crunchyroll', 'disney+', 'adn', 'joyn', 'rtl+', 'wow', 'pluto tv']) {
-    if (ueberschrift.toLowerCase().includes(name)) {
+    /* Nur als ganzes Wort: „adn" steckt auch in „Madness", „wow" in „Wowow". Buchstaben und Ziffern davor oder dahinter sperren, das Pluszeichen gehört zum Namen. */
+    if (new RegExp(`(?<![\\p{L}\\p{N}])${name.replace('+', '\\+')}(?![\\p{L}\\p{N}])`, 'iu').test(ueberschrift)) {
       const x = anbieterAus(name)!
       return { anbieter: x.platform, ...(x.kanal ? { kanal: x.kanal } : {}) }
     }

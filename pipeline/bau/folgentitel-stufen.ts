@@ -6,7 +6,7 @@ import { crFolgentitel, ladeCrArchiv, mitCrTiteln, type CrSerie } from './folgen
 import { crFolgentitelGeteilt } from './folgentitel-cr-geteilt.ts'
 import { tmdbFolgentitel, type TmdbEintrag } from './folgentitel-tmdb.ts'
 import { tmdbKurzeSerie, tmdbStaffelMitGegenprobe } from './folgentitel-tmdb-gegenprobe.ts'
-import { alleinInhaber,tmdbAlleinStaffel } from './folgentitel-tmdb-allein.ts'
+import { alleinInhaber, tmdbAlleinStaffel } from './folgentitel-tmdb-allein.ts'
 import { verlaengereBisFolgenzahl } from './folgentitel-verlaengern.ts'
 import { tmdbStaffelFolgentitel } from './folgentitel-tmdb-staffel.ts'
 import { tmdbTitelNachDatum } from './folgentitel-tmdb-datum.ts'
@@ -86,12 +86,11 @@ export function mitFremdTiteln(t: Title, ausAsRoh: Folge[] | undefined, q: Titel
   const tmdbNummern = (mitRtl?.length ?? 0) >= (t.episodes ?? 0) ? nummern : Array.from({ length: t.episodes ?? 0 }, (_, i) => i + 1)
   const tmdbName = q.tmdbNamen[String(t.id)]?.nameDe
   const tmdbVorhanden = vorhandeneTitel(mitRtl)
-  const tmdbEintrag = q.tmdbFolgen[String(t.id)]
   /* Zuletzt die Wege, die der Name nicht trägt: Gegenprobe an den schon benannten Folgen, Kurzserie mit Name, Länge und Jahr (`folgentitel-tmdb-gegenprobe.ts`). */
-  const tmdbEigen = tmdbFolgentitel(t, tmdbName, tmdbEintrag, tmdbNummern, tmdbVorhanden)
-    ?? (q.tmdbAllein?.has(t.id) ? tmdbAlleinStaffel(t, tmdbName, tmdbEintrag, tmdbNummern, tmdbVorhanden) : undefined)
-    ?? tmdbStaffelMitGegenprobe(t, tmdbEintrag, tmdbNummern, tmdbVorhanden)
-    ?? tmdbKurzeSerie(t, tmdbName, tmdbEintrag, tmdbNummern)
+  const tmdbEigen = tmdbFolgentitel(t, tmdbName, q.tmdbFolgen[String(t.id)], tmdbNummern, tmdbVorhanden)
+    ?? (q.tmdbAllein?.has(t.id) ? tmdbAlleinStaffel(t, tmdbName, q.tmdbFolgen[String(t.id)], tmdbNummern, tmdbVorhanden) : undefined)
+    ?? tmdbStaffelMitGegenprobe(t, q.tmdbFolgen[String(t.id)], tmdbNummern, tmdbVorhanden)
+    ?? tmdbKurzeSerie(t, tmdbName, q.tmdbFolgen[String(t.id)], tmdbNummern)
   // Container-Staffel nur ohne jeden vorhandenen Titel: ohne Reihenfolge-Gegenprobe (vgl. `reihenfolgeStimmt`) füllt sie keine Teillisten.
   const containerStaffel = vorhandeneTitel(mitRtl).size ? undefined : tmdbStaffelFolgentitel(t, q.tmdbFolgen[String(t.franchiseId)], nummern)
   const mitTmdbStaffel = verlaengereBisFolgenzahl(t, mitCrTiteln(mitRtl, tmdbEigen ?? containerStaffel), tmdbEigen, deutscheTitel(mitRtl))

@@ -73,7 +73,7 @@ export function aehnlich(a: string, b: string): boolean {
   return gemeinsam > 0 && gemeinsam / Math.min(wa.size, wb.size) >= 0.5
 }
 
-function passtZu(v: string, f: TmdbFolge | undefined): boolean {
+export function passtZu(v: string, f: TmdbFolge | undefined): boolean {
   return [f?.titel, f?.en].some((x) => Boolean(x) && aehnlich(v, x as string))
 }
 

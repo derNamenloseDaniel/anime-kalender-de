@@ -6,8 +6,8 @@
     "lastError": "keine Folge mit vde gefunden"
   },
   "anime2you": {
-    "lastOk": "2026-12-08T20:02:12.430Z",
-    "lastRun": "2026-12-08T20:02:12.430Z",
+    "lastOk": "2026-12-08T23:01:28.887Z",
+    "lastRun": "2026-12-08T23:01:28.887Z",
     "lastCount": 35
   },
   "anisearch": {
@@ -84,7 +84,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-04T18:24:20.445Z",
-    "lastRun": "2026-12-08T21:05:00.702Z",
+    "lastRun": "2026-12-08T23:10:51.711Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -113,14 +113,14 @@
     "lastCount": 10
   },
   "vorfaelle": {
-    "lastOk": "2026-12-08T21:04:56.483Z",
-    "lastRun": "2026-12-08T21:04:56.483Z",
+    "lastOk": "2026-12-08T23:10:48.276Z",
+    "lastRun": "2026-12-08T23:10:48.276Z",
     "lastCount": 0,
     "leerSeit": "2026-12-08T17:14:09.359Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-08T20:01:53.622Z",
-    "lastRun": "2026-12-08T20:01:53.622Z",
+    "lastOk": "2026-12-08T23:01:13.696Z",
+    "lastRun": "2026-12-08T23:01:13.696Z",
     "lastCount": 234
   },
   "cartoons": {
@@ -139,13 +139,13 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-08T20:02:17.942Z",
-    "lastRun": "2026-12-08T20:02:17.942Z",
+    "lastOk": "2026-12-08T23:01:33.578Z",
+    "lastRun": "2026-12-08T23:01:33.578Z",
     "lastCount": 285
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
-    "lastRun": "2026-12-07T23:02:38.755Z",
+    "lastRun": "2026-12-08T23:01:33.579Z",
     "lastCount": 0,
     "lastError": "gesperrt (HTTP 403)"
   },
@@ -175,8 +175,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-08T20:01:51.878Z",
-    "lastRun": "2026-12-08T20:01:51.878Z",
+    "lastOk": "2026-12-08T23:01:11.723Z",
+    "lastRun": "2026-12-08T23:01:11.723Z",
     "lastCount": 65
   },
   "adn-news": {
@@ -185,8 +185,8 @@
     "lastCount": 63
   },
   "messbelege": {
-    "lastOk": "2026-12-08T20:02:15.943Z",
-    "lastRun": "2026-12-08T20:02:15.943Z",
+    "lastOk": "2026-12-08T23:01:31.565Z",
+    "lastRun": "2026-12-08T23:01:31.565Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

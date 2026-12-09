@@ -2689,7 +2689,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "sortiert.flatMap((x) => x.streamWege.map((g) => (istVorschauFolge(g.eintraege[0]) ? 'offen' : streamWegStatus(g, title))))",
+        "suche": "sortiert.flatMap((x) => x.streamWege.map((g) => wegOhneVorschauStatus(g, title)))",
         "ersetze": "sortiert.flatMap()",
         "zeile": 74
       }
@@ -2707,7 +2707,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "x.streamWege.map((g) => (istVorschauFolge(g.eintraege[0]) ? 'offen' : streamWegStatus(g, title)))",
+        "suche": "x.streamWege.map((g) => wegOhneVorschauStatus(g, title))",
         "ersetze": "x.streamWege.map()",
         "zeile": 74
       }
@@ -2721,12 +2721,12 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/legende-zeilen.ts:74 Argumente getauscht wegOhneVorschauStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "istVorschauFolge(g.eintraege[0]) ? 'offen' : streamWegStatus(g, title)",
-        "ersetze": "istVorschauFolge(g.eintraege[0]) ? streamWegStatus(g, title) : 'offen'",
+        "suche": "wegOhneVorschauStatus(g, title)",
+        "ersetze": "wegOhneVorschauStatus(title, g)",
         "zeile": 74
       }
     ],
@@ -2739,13 +2739,103 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt wegOhneVorschauStatus (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "istVorschauFolge(g.eintraege[0])",
+        "suche": "wegOhneVorschauStatus(g, title)",
+        "ersetze": "wegOhneVorschauStatus(title)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt wegOhneVorschauStatus (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "wegOhneVorschauStatus(g, title)",
+        "ersetze": "wegOhneVorschauStatus(g)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar wegOhneVorschauStatus (1. durch 2.)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "wegOhneVorschauStatus(g, title)",
+        "ersetze": "wegOhneVorschauStatus(title, title)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar wegOhneVorschauStatus (2. durch 1.)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "wegOhneVorschauStatus(g, title)",
+        "ersetze": "wegOhneVorschauStatus(g, g)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt g.eintraege.find (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "g.eintraege.find((e) => !istVorschauFolge(e))",
+        "ersetze": "g.eintraege.find()",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "istVorschauFolge(e)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 74
+        "zeile": 80
       }
     ],
     "tests": [
@@ -2757,13 +2847,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Zahl 0 → 1",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "0",
-        "ersetze": "1",
-        "zeile": 74
+        "suche": "return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
+        "ersetze": "{ if (false) return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen' }",
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2775,13 +2865,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argumente getauscht streamWegStatus",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "streamWegStatus(g, title)",
-        "ersetze": "streamWegStatus(title, g)",
-        "zeile": 74
+        "suche": "ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
+        "ersetze": "ganz ? 'offen' : streamWegStatus({ ...g, eintraege: [ganz] }, title)",
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2793,13 +2883,31 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Argumente getauscht streamWegStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "streamWegStatus(g, title)",
+        "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
+        "ersetze": "streamWegStatus(title, { ...g, eintraege: [ganz] })",
+        "zeile": 81
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ab-blase.ts",
+      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
+      "npx tsx pipeline/check-panel-chips.ts",
+      "npx tsx pipeline/check-termin-pille.ts",
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus(title)",
-        "zeile": 74
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2811,13 +2919,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "streamWegStatus(g, title)",
-        "ersetze": "streamWegStatus(g)",
-        "zeile": 74
+        "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
+        "ersetze": "streamWegStatus({ ...g, eintraege: [ganz] })",
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2829,13 +2937,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar streamWegStatus (1. durch 2.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "streamWegStatus(g, title)",
-        "ersetze": "streamWegStatus(title, title)",
-        "zeile": 74
+        "suche": "...g",
+        "ersetze": "...{}",
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2847,13 +2955,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar streamWegStatus (2. durch 1.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Objekt-Eigenschaft entfernt eintraege",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "streamWegStatus(g, title)",
-        "ersetze": "streamWegStatus(g, g)",
-        "zeile": 74
+        "suche": "eintraege: [ganz]",
+        "ersetze": "...{}",
+        "zeile": 81
       }
     ],
     "tests": [

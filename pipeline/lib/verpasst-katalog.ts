@@ -41,9 +41,12 @@ export function katalogOhneTag(folgen: NeueFolge[]): NeueFolge[] {
   return folgen.filter((f) => !katalogTag(f))
 }
 
-/** Die Staffel, unter der der Katalog die Folge führt: 1, wenn sie wie die Serie heißt, sonst die Zahl im Namen (`NaN` ohne Zahl). */
+/**
+ * Die Staffel, unter der der Katalog die Folge führt: 1, wenn der Staffelname da ist und wie die Serie heißt, sonst die Zahl im
+ * Namen (`NaN` ohne Zahl). Ohne Staffelnamen keine Staffel: fehlen `staffel` und `serie`, ist „gleich“ keine Auskunft (`NaN`).
+ */
 export function staffelDerFolge(f: NeueFolge): number {
-  return f.staffel === f.serie ? 1 : Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])
+  return f.staffel && f.staffel === f.serie ? 1 : Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])
 }
 
 /** Zähler der Verwerfungspfade von `katalogBeobachtungen` (Skill stille-ausfaelle-verhindern). */

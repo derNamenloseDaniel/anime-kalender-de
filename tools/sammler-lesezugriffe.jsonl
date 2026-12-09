@@ -99,3 +99,4 @@
 {"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/toggo.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
 {"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/motn.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
 {"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/luecken-titel.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
+{"datei":"pipeline/check-lib-direkt-r.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}

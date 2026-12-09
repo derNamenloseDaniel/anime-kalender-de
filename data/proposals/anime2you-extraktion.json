@@ -3120,6 +3120,11 @@
       "am": "2026-12-07",
       "vorschlaege": 0
     },
+    "1082008": {
+      "am": "2026-12-09",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1082011": {
       "am": "2026-12-07",
       "vorschlaege": 0
@@ -3182,7 +3187,15 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082811": {
+      "am": "2026-12-09",
+      "vorschlaege": 1
+    },
     "1082813": {
+      "am": "2026-12-09",
+      "vorschlaege": 1
+    },
+    "1082814": {
       "am": "2026-12-09",
       "vorschlaege": 1
     },
@@ -3217,6 +3230,10 @@
     "1083003": {
       "am": "2026-12-09",
       "vorschlaege": 3
+    },
+    "1083096": {
+      "am": "2026-12-09",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -24943,6 +24960,72 @@
       "artikelId": "1083003",
       "artikel": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
       "quelle": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "One Piece: Die Schlacht von Alabasta",
+      "zitat": "Die dritte Staffel mit dem Titel »One Piece: Die Schlacht von Alabasta« (One Piece: The Battle of Alabasta), deren Dreharbeiten bereits abgeschlossen sind, soll im Laufe des Jahres 2027 erscheinen. Ein konkreter Termin steht bislang noch aus.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Kein konkreter Termin genannt, nur das Jahr 2027.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082811",
+      "artikel": "Netflix-Serie »One Piece« führt Emmy-Rennen mit 17 Nominierungen an",
+      "quelle": "https://www.anime2you.de/news/1082811/one-piece-fuehrt-emmy-rennen-mit-17-nominierungen-an/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Sonic the Hedgehog 4",
+      "zitat": "Der vierte »Sonic the Hedgehog«-Film startet nach aktuellem Stand am 18. März 2027 in den deutschen Kinos und damit einen Tag vor dem US-amerikanischen Kinostart, der für den 19. März 2027 angesetzt ist.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2027-03-18",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Termin laut Artikel vorläufig (»nach aktuellem Stand«).",
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1083096",
+      "artikel": "»Sonic the Hedgehog 4« erhält IMAX-Fassung + Termin und Trailer",
+      "quelle": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Seven Deadly Sins: Four Knights of the Apocalypse",
+      "zitat": "Beide Staffeln stehen beim Streaming-Dienst Netflix mit deutscher Sprachfassung sowie im japanischen Originalton mit deutschen Untertiteln zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082814",
+      "artikel": "»Seven Deadly Sins«-Fortsetzung geht nach fast sechs Jahren ins Finale",
+      "quelle": "https://www.anime2you.de/news/1082814/seven-deadly-sins-fortsetzung-geht-ins-finale/",
       "veroeffentlicht": "2026-12-09",
       "gelesenAm": "2026-12-09"
     }

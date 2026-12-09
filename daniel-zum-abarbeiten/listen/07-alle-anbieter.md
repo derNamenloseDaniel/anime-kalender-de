@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-08 · **12 offene Verweise** in **12 Zeilen**.
+Stand 2026-12-09 · **15 offene Verweise** in **13 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,9 +33,9 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Prime Video](07-primevideo.md) | 5 |
+| [Prime Video](07-primevideo.md) | 6 |
+| [Disney+](07-disneyplus.md) | 4 |
 | [Netflix](07-netflix.md) | 3 |
-| [Disney+](07-disneyplus.md) | 2 |
 | [ADN](07-adn.md) | 1 |
 | [Pluto TV](07-plutotv.md) | 1 |
 
@@ -48,13 +48,14 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 3 | 2026-09-26 | Welcome to Demon School! Iruma-kun | [Staffel 4](https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51) |
 | 4 | 2026-01-01 | There’s No Freaking Way I’ll Be Your Lover! Unless… | [Episoden 13-17](https://www.amazon.de/gp/video/detail/B0F5HDQBTM) |
 | 5 | 2025-06-29 | Lazarus | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425) |
-| 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
-| 7 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
-| 8 | 2020-04-04 | My Hero Academia | [4](https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371) |
-| 9 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 10 | 2017-06-17 | Attack on Titan | [Staffel 2](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d) |
-| 11 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 12 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
+| 6 | 2023-12-22 | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
+| 7 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
+| 8 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
+| 9 | 2020-04-04 | My Hero Academia | [3](https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371) · [4](https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371) |
+| 10 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 11 | 2018-10-15 | Attack on Titan | [Staffel 2](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d) · [Staffel 3](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d) |
+| 12 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 13 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

@@ -1,7 +1,7 @@
 /** Abruf eines Titels bei TMDB (Suche, Detail, Freigaben, Anbieter); `holen` und `pause` sind einspeisbar, damit ein Test ohne Netz läuft. */
 import type { Fsk, PlatformId, Title } from '../../shared/types.ts'
 import { fetchJson, sleep, warn } from './util.ts'
-import { readOffers } from './tmdb.ts'
+import { providerToPlatform, readOffers } from './tmdb.ts'
 import { waehleBesten, type Bester, type SearchHit } from './tmdb-titel-treffer.ts'
 import { kinostartsDe, type ReleaseDatesAntwort } from './tmdb-kino-zuletzt.ts'
 import type { TmdbTitle } from '../fetch-tmdb-titles.ts'
@@ -16,19 +16,8 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
   return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
 }
 
-function providerToPlatform(name: string): PlatformId | undefined {
-  const n = name.toLowerCase()
-  if (n.includes('crunchyroll')) return 'crunchyroll'
-  if (n.includes('netflix')) return 'netflix'
-  if (n.includes('disney')) return 'disneyplus'
-  if (n.includes('amazon') || n.includes('prime video')) return 'primevideo'
-  if (n.includes('animation digital network') || n === 'adn') return 'adn'
-  if (n.includes('wow')) return 'wow'
-  if (n.includes('joyn')) return 'joyn'
-  if (n.includes('rtl')) return 'rtlplus'
-  if (n.includes('aniverse')) return 'aniverse'
-  return undefined
-}
+/** Die Anbieter-Zuordnung steht an einer Stelle (`lib/tmdb.ts`); hier nur durchgereicht. */
+export { providerToPlatform }
 
 /** Seit diesem Tag sucht `lookup` nach einem Fehlschlag auch den Film; ältere Fehlschläge solcher Titel wurden nie so gesucht. */
 export const FILMSUCHE_SEIT = '2026-11-04'

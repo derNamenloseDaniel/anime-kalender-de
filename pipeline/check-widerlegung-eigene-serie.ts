@@ -76,6 +76,22 @@ console.log('\nWiderlegung: Neustart mit eigener Crunchyroll-Serie:')
   pruefe('geteilte Serie: Katalog „Staffel 3“ hebt die Widerlegung auf', dritte.anzahl === 0, dritte)
   const andereSerie = sammleWiderlegungen([release], reihe(ALT), woche, {}, katalog('Staffel 1'))
   pruefe('älterer Titel an einer anderen Serie: wie eigene Serie, Folge bleibt', andereSerie.anzahl === 0, andereSerie)
+  /* Ohne Staffelnamen keine Staffel: fehlen `staffel` und `serie`, zählt die Folge nicht als Staffel 1. */
+  const ohneNamen = deutscheFolgenTage({
+    folgen: [
+      { serieId: 'GOHNE1', verfuegbarAb: '2026-10-28T15:15:00.000Z' },
+      { serieId: 'GOHNE2', verfuegbarAb: '2026-10-28T15:15:00.000Z' },
+    ],
+  })
+  pruefe('Folgen ohne Serien- und Staffelnamen (zwei Serien): kein Eintrag', ohneNamen.size === 0, [...ohneNamen])
+  const mitNamen = deutscheFolgenTage({
+    folgen: [
+      { serieId: 'GA', serie: 'Reihe A', staffel: 'Reihe A', verfuegbarAb: '2026-10-28T15:15:00.000Z' },
+      { serieId: 'GB', serie: 'Reihe B', staffel: 'Staffel 2', verfuegbarAb: '2026-10-28T15:15:00.000Z' },
+      { serieId: 'GC', serie: 'Reihe C', staffel: 'Arc ohne Zahl', verfuegbarAb: '2026-10-28T15:15:00.000Z' },
+    ],
+  })
+  pruefe('Staffelname gleich Serienname = 1, „Staffel 2“ = 2, Name ohne Zahl: kein Eintrag', [...mitNamen].sort().join() === 'GA|2026-10-28|1,GB|2026-10-28|2', [...mitNamen])
 }
 
 if (verletzt) {

@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-09T15:03:04.168Z",
+  "scrapedAt": "2026-12-09T17:02:33.536Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "schon in einem Rubrik-Feed gelesen": 11,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 6
@@ -49,7 +49,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "»Der Junge und das Biest« ab sofort bei MUBI auf Abruf verfügbar",
+      "articleTitle": "»Der Junge und das Biest« findet überraschendes Streaming-Zuhause",
       "articleUrl": "https://www.anime2you.de/news/1082849/der-junge-und-das-biest-ab-sofort-bei-mubi/",
       "publishedAt": "2026-12-09",
       "category": "streaming",
@@ -143,6 +143,27 @@
         {
           "month": "2027-07",
           "context": "ve in Deutschland zu hören. Wir fassen alle Details zusammen. Konzert im Juli 2027 Das »Frieren: Beyond Journey’s End Film Concert« findet a"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Sonic the Hedgehog 4« erhält IMAX-Fassung + Termin und Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
+      "publishedAt": "2026-12-09",
+      "category": "kino",
+      "platforms": [
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-18",
+          "context": "Der vierte »Sonic the Hedgehog«-Film startet nach aktuellem Stand am 18. März 2027 in den deutschen Kinos und […] Der Beitrag »Sonic the"
+        },
+        {
+          "month": "2027-03",
+          "context": "es heute veröffentlicht. Das Video findet ihr weiter unten. Kinostart im März 2027 Der vierte »Sonic the Hedgehog«-Film startet nach aktuell"
         }
       ],
       "dub": "unklar",

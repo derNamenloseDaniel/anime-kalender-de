@@ -173,6 +173,8 @@ pruefe('kostenlos-Etikett bei 24 Folgen: „teilweise“, nicht „ganz“', kos
 const bfSeite = banana()
 setzeAkibapassSprache([bfSeite], { seiten: { [BF]: { sprache: 'de', am: '2026-12-09', episoden: 24 } } })
 pruefe('nurFolge schlägt eine Folgenzahl der Seite', JSON.stringify(bfSeite.watchLinks![0].dubRanges) === JSON.stringify([{ from: 1, to: 1, dub: true }]), bfSeite.watchLinks![0])
+const bfOmu = banana()
+pruefe('Befund „omu“ an „-de“-Vorschau: Bau übernimmt die Seite, kein Deutsch', setzeAkibapassSprache([bfOmu], { seiten: { [BF]: { sprache: 'omu', am: '2026-12-09' } } }).gesetzt === 0 && !bfOmu.watchLinks![0].dubRanges)
 const andereOffen = cotn(10, 'https://www.akibapass.tv/products/v-de-season-1')
 pruefe('Befund „offen“ an Produktseite mit „-de“: bleibt offen', setzeAkibapassSprache([andereOffen], { seiten: { [andereOffen.watchLinks![0].url]: { sprache: 'offen', am: '2026-11-28' } } }).gesetzt === 0 && !andereOffen.watchLinks![0].dubRanges)
 const ohneBefundBF = banana()

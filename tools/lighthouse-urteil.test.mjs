@@ -133,7 +133,7 @@ assert.equal(gemessenZeile(gemessenerLcp(bericht)), 'gemessener LCP nicht gemess
 // Das Urteil bleibt am simulierten LCP: kennzahlen() liest nur largest-contentful-paint, nie den gemessenen Wert.
 assert.equal(kennzahlen({ ...bericht, audits: { ...bericht.audits, metrics: { details: { items: [{ observedLargestContentfulPaint: 5 }] } } } }).lcp, 923, 'Urteil unverändert am simulierten LCP')
 // Angeforderte Dateien unter data/ (N-14): zwei Seiten, mehrere Anfragen, eine außerhalb data/ (Skript) und Fälle an den Grenzen.
-const lh = (anfragen) => ({ audits: { 'network-requests': { details: { items: anfragen.map(([url, transferSize]) => ({ url, transferSize })) } } } })
+const lh = (anfragen) => ({ audits: { 'network-requests': { details: { items: anfragen.map(([url, transferSize]) => ({ url, transferSize, resourceSize: 999999 })) } } } })
 const kalender = lh([['http://127.0.0.1:1/assets/index.js', 140000], ['http://127.0.0.1:1/data/titles-core.json?v=ca3', 235010], ['http://127.0.0.1:1/data/meta.json?v=ca3', 700], ['http://127.0.0.1:1/data/releases.json?v=c8e', 130384]])
 const datenbank = lh([['http://127.0.0.1:1/data/ohne-synchro.json?v=x1', 1790000], ['http://127.0.0.1:1/data/titles.json?v=34a', 0], ['http://127.0.0.1:1/data/unfertig.json?v=1', undefined], ['http://127.0.0.1:1/index.html', 900000], ['http://127.0.0.1:1/data/serien/a.json#x', 50]])
 assert.deepEqual(datenAnfragen(kalender), [{ pfad: 'data/titles-core.json', bytes: 235010 }, { pfad: 'data/releases.json', bytes: 130384 }, { pfad: 'data/meta.json', bytes: 700 }], 'Kalender: nur data/, größte zuerst, Skript draußen, ohne Abfrageteil')

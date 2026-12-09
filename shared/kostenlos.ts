@@ -57,15 +57,19 @@ function folgenFuer(w: Partial<WatchLink & StreamLink>, jetzt: string): number[]
   return undefined
 }
 
-/** `undefined`, wenn es keinen kostenlosen Weg gibt — oder nur TOGGO mit gerade geschlossenem Fenster. */
-export function kostenloseFolgen(
-  title: { streams?: StreamLink[]; watchLinks?: WatchLink[] },
-  jetzt = jetztBerlin(),
-): Kostenlos | undefined {
-  const wege: Partial<WatchLink & StreamLink>[] = [
+type FreierTitel = { streams?: StreamLink[]; watchLinks?: WatchLink[] }
+
+/** Die kostenlosen Wege eines Titels: Stream-Verweise mit `zugang: 'kostenlos'` und freie Streams, die nicht ausdrücklich ohne Deutsch sind. */
+function kostenloseWege(title: FreierTitel): Partial<WatchLink & StreamLink>[] {
+  return [
     ...(title.watchLinks ?? []).filter((w) => w.kind === 'stream' && w.zugang === 'kostenlos'),
     ...(title.streams ?? []).filter((s) => s.zugang === 'kostenlos' && s.dub !== false),
   ]
+}
+
+/** `undefined`, wenn es keinen kostenlosen Weg gibt — oder nur TOGGO mit gerade geschlossenem Fenster. */
+export function kostenloseFolgen(title: FreierTitel, jetzt = jetztBerlin()): Kostenlos | undefined {
+  const wege = kostenloseWege(title)
   const nummern = new Set<number>()
   let ohneNummer = 0
   let unbekannt = false

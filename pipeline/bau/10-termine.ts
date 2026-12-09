@@ -11,7 +11,7 @@ import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 import { schreibePremiereMitMeldung } from '../lib/premiere.ts'
 import { premiereBelegtTv } from '../../shared/premiere.ts'
 import { todayIso } from '../../shared/time.ts'
-import { kostenloseFolgen } from '../../shared/kostenlos.ts'
+import { terminKostenlos } from '../../shared/kostenlos.ts'
 import { sprecherRollen } from './sprecher-anisearch.ts'
 import { leiteJoynAusTv } from './13-1-joyn-aus-tv.ts'
 import { widerlegeDeutscheTermine } from './widerlegung-woche.ts'
@@ -150,7 +150,10 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
  * Der Worker hat den Datensatz nicht — er sieht nur die Termine. Ob ein Titel gerade frei zu sehen
  * ist, rechnet `shared/kostenlos.ts` (dieselbe Rechnung wie der Filter der Oberfläche). Geschrieben
  * wird es **nur an Termine von heute**: Die offenen TOGGO-Fenster sind das, was *jetzt* offen ist;
- * für einen Termin in drei Wochen wäre dieselbe Auskunft geraten.
+ * für einen Termin in drei Wochen wäre dieselbe Auskunft geraten. Und **nur an Termine, deren Anbieter
+ * und Folge der freie Weg selbst abdeckt** (`terminKostenlos`, PR 6371): Die Akibapass-Vorschau von
+ * Folge 1 macht keinen Netflix-Abo-Termin frei (Daniel, 09.12.2026: „preview folgen sollen nicht zählen
+ * als bereits im stream“).
  */
 export function schreibeKostenlosAuskunft(events: ReleaseEvent[], titles: Map<number, Title>): void {
   const heute = todayIso()
@@ -158,7 +161,7 @@ export function schreibeKostenlosAuskunft(events: ReleaseEvent[], titles: Map<nu
   for (const ev of events) {
     if (ev.date !== heute) continue
     const title = titles.get(ev.titleId)
-    if (!title || !kostenloseFolgen(title)) continue
+    if (!title || !terminKostenlos(title, ev)) continue
     ev.kostenlos = true
     frei++
   }

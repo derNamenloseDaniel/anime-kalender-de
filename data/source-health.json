@@ -6,9 +6,9 @@
     "lastError": "keine Folge mit vde gefunden"
   },
   "anime2you": {
-    "lastOk": "2026-12-09T04:16:50.500Z",
-    "lastRun": "2026-12-09T04:16:50.500Z",
-    "lastCount": 90
+    "lastOk": "2026-12-09T05:03:38.467Z",
+    "lastRun": "2026-12-09T05:03:38.467Z",
+    "lastCount": 35
   },
   "anisearch": {
     "lastOk": "2026-12-09T04:03:00.923Z",
@@ -119,8 +119,8 @@
     "leerSeit": "2026-12-08T17:14:09.359Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-09T04:06:29.617Z",
-    "lastRun": "2026-12-09T04:06:29.617Z",
+    "lastOk": "2026-12-09T05:03:14.925Z",
+    "lastRun": "2026-12-09T05:03:14.925Z",
     "lastCount": 234
   },
   "cartoons": {
@@ -139,9 +139,9 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-08T23:01:33.578Z",
-    "lastRun": "2026-12-08T23:01:33.578Z",
-    "lastCount": 285
+    "lastOk": "2026-12-09T05:03:43.099Z",
+    "lastRun": "2026-12-09T05:03:43.099Z",
+    "lastCount": 279
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
@@ -176,8 +176,9 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-08T23:01:11.723Z",
-    "lastRun": "2026-12-08T23:01:11.723Z",
-    "lastCount": 65
+    "lastRun": "2026-12-09T05:03:12.699Z",
+    "lastCount": 0,
+    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
   },
   "adn-news": {
     "lastOk": "2026-12-09T02:01:13.182Z",
@@ -185,8 +186,8 @@
     "lastCount": 62
   },
   "messbelege": {
-    "lastOk": "2026-12-08T23:01:31.565Z",
-    "lastRun": "2026-12-08T23:01:31.565Z",
+    "lastOk": "2026-12-09T05:03:40.882Z",
+    "lastRun": "2026-12-09T05:03:40.882Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

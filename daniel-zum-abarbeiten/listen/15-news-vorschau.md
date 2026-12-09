@@ -1,14 +1,17 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-08. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-09. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-92 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+96 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
 | 2026-12 (Monat), 2026-11 (Monat) | ? | – unklar | [»Anime Night« auf ProSieben MAXX kehrt mit Film und TV-Premiere zurück](https://www.anime2you.de/news/1065927/prosieben-maxx-anime-night-rueckkehr/) |
+| 2026-12-27, 2026-12 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast](https://www.anime2you.de/news/1082364/crunchyroll-spirit-circle-simulcast/) |
+| 2026-12-28, 2026-12 (Monat) | ? | ✅ zugesagt | [ProSieben MAXX wiederholt vierte »Black Clover«-Staffel](https://www.anime2you.de/news/1080642/prosieben-maxx-black-clover-staffel-4-wiederholung/) |
+| 2026-12-27, 2026-12 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »Spirit Circle« mit 7-Episoden-Premiere im Simulcast](https://www.anime2you.de/news/1082364/spirit-circle-crunchyroll-simulcast/) |
 | 2026-12-21, 2026-12 (Monat) | ? | ✅ zugesagt | [»The Promised Neverland« kehrt ins deutsche Fernsehen zurück](https://www.anime2you.de/news/1080666/prosieben-fun-wiederholt-the-promised-neverland/) |
 | 2026-12-18, 2026-12 (Monat) | ? | – unklar | [Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX](https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/) |
 | 2026-12-31, 2026-12 (Monat) | primevideo, aniverse | – unklar | [aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende](https://www.anime2you.de/news/1081027/aniverse-entfernt-angels-of-death-und-mehr/) |
@@ -23,6 +26,7 @@ Stand: 2026-12-08. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-04, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere](https://www.anime2you.de/news/1066039/prosieben-maxx-zeigt-wandering-witch-elainas-reise/) |
 | 2026-12-23, 2026-12 (Monat) | disneyplus | – unklar | [Starttermin der zweiten »Disney Twisted-Wonderland«-Staffel + Visual](https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/) |
 | 2026-12-13, 2026-12 (Monat) | kino | – unklar | [»Umamusume: Pretty Derby – Beginning of a New Era« kommt ins Kino](https://www.anime2you.de/news/1064556/umamusume-pretty-derby-film-im-kino/) |
+| 2026-12-10 | crunchyroll | – unklar | [Crunchyroll lässt eigenen Hime-Anime von P.A.WORKS produzieren](https://www.anime2you.de/news/1082758/crunchyroll-laesst-eigenen-hime-anime-produzieren/) |
 | 2026-12-10 | netflix, disc | – unklar | [Netflix kündigt zwei weitere Anime-Neuzugänge an](https://www.anime2you.de/news/1081005/netflix-banana-fish-und-mehr/) |
 | 2026-12-13 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 50/2026](https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/) |
 | 2026-12-15 | rtlplus | ✅ zugesagt | [RTL+ nimmt drei beliebte Anime-Klassiker in sein Programm auf](https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/) |
@@ -44,65 +48,61 @@ Stand: 2026-12-08. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt zweite »Medaka Kuroiwa«-Staffel im Simulcast](https://www.anime2you.de/news/1070341/medaka-kuroiwa-staffel-2-crunchyroll/) |
 | 2027-01 (Monat) | netflix | ❌ nur Originalton | [Netflix zeigt Slice-of-Life-Anime »Hirayasumi« im Simulcast + Teaser](https://www.anime2you.de/news/1069203/netflix-zeigt-hirayasumi-im-simulcast/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt dritte »Mashle«-Staffel im Simulcast](https://www.anime2you.de/news/1064990/crunchyroll-dritte-mashle-staffel/) |
-| 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Neuer Teaser zum deutschen Kinostart von »Witch on the Holy Night«](https://www.anime2you.de/news/1064788/witch-on-the-holy-night-kinostart-neuer-teaser/) |
-| 2027-01 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll zeigt »BLESS« im Simulcast + Teaser](https://www.anime2you.de/news/1062951/crunchyroll-zeigt-bless-im-simulcast/) |
-| 2027-01 (Monat) | ? | – unklar | [Start von »The True Saint Was Banished« steht fest + Teaser](https://www.anime2you.de/news/1056952/start-von-the-true-saint-was-banished/) |
-| 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Crunchyroll bringt »Witch on the Holy Night« ins Kino + Trailer](https://www.anime2you.de/news/1048494/crunchyroll-witch-on-the-holy-night-kinostart/) |
 
-… und 52 weitere.
+… und 56 weitere.
 
-Dazu 53 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 55 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 6.0 Tage her | 0 |
-| adn-catalog | 7.6 Tage her | 119 |
-| adn-news | 0.1 Tage her | 63 |
-| anilist-voices | 1.0 Tage her | 0 |
-| anime-offline-database | 1.0 Tage her | 8876 |
+| adn | 7.0 Tage her | 0 |
+| adn-catalog | 8.6 Tage her | 119 |
+| adn-news | 0.1 Tage her | 62 |
+| anilist-voices | 2.0 Tage her | 0 |
+| anime-offline-database | 2.0 Tage her | 8876 |
 | anime2you | 0.0 Tage her | 90 |
-| anisearch | 0.9 Tage her | 18 |
-| anisearch-cover-eigen | 33.6 Tage her | 138 |
+| anisearch | 0.9 Tage her | 17 |
+| anisearch-cover-eigen | 34.6 Tage her | 138 |
 | anisearch-dubs | 1.0 Tage her | 11971 |
-| anisearch-eintraege | 1.0 Tage her | 400 |
-| anisearch-folgen | 1.0 Tage her | 1827 |
-| anisearch-slugs | 1.0 Tage her | 14933 |
+| anisearch-eintraege | 2.0 Tage her | 400 |
+| anisearch-folgen | 2.0 Tage her | 1827 |
+| anisearch-slugs | 2.0 Tage her | 14933 |
 | anisearch-zuordnung | 1.0 Tage her | 18548 |
-| ann-voices | 1.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 56 |
-| cartoon-folgen | 1.0 Tage her | 368 |
+| ann-voices | 2.0 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 58 |
+| cartoon-folgen | 2.0 Tage her | 368 |
 | cartoon-reihen | 1.0 Tage her | 1 |
-| cartoons | 1.0 Tage her | 4 |
-| cinestar | 15.0 Tage her | 0 |
-| cr-einzelwerke | 24.5 Tage her | 1 |
-| cr-filmbloecke | 24.5 Tage her | 1 |
-| crunchyroll-dub | 0.6 Tage her | 1165 |
+| cartoons | 1.0 Tage her | 1 |
+| cinestar | 16.0 Tage her | 0 |
+| cr-einzelwerke | 25.5 Tage her | 1 |
+| cr-filmbloecke | 25.5 Tage her | 1 |
+| crunchyroll-dub | 1.6 Tage her | 1165 |
 | crunchyroll-neu | 0.0 Tage her | 234 |
-| crunchyroll-offene | 0.9 Tage her | 10 |
+| crunchyroll-offene | 1.9 Tage her | 10 |
 | crunchyroll-woche | 0.2 Tage her | 65 |
-| justwatch-audio | 0.9 Tage her | 861 |
-| kinoheld | 1.0 Tage her | 0 |
-| kitsu-folgen | 1.0 Tage her | 1 |
-| link-check | 1.0 Tage her | 352 |
+| justwatch-audio | 1.0 Tage her | 39 |
+| kinoheld | 2.0 Tage her | 0 |
+| kitsu-folgen | 2.0 Tage her | 1 |
+| link-check | 2.0 Tage her | 352 |
 | messbelege | 0.2 Tage her | 0 |
-| motn | 9.2 Tage her | 2192 |
-| motn-changes | 0.0 Tage her | 19 |
-| rohfolgen | 3.4 Tage her | 0 |
-| rtlplus-folgen | 1.0 Tage her | 3 |
-| tmdb-banner | 1.0 Tage her | 3 |
-| tmdb-folgen | 1.0 Tage her | 1043 |
-| tmdb-kino | 1.0 Tage her | 2 |
-| tmdb-poster | 1.0 Tage her | 234 |
-| tmdb-titles | 1.0 Tage her | 340 |
+| motn | 10.2 Tage her | 2192 |
+| motn-changes | 0.0 Tage her | 18 |
+| rohfolgen | 4.4 Tage her | 0 |
+| rtlplus-folgen | 2.0 Tage her | 3 |
+| tmdb-banner | 2.0 Tage her | 3 |
+| tmdb-folgen | 2.0 Tage her | 1043 |
+| tmdb-kino | 2.0 Tage her | 2 |
+| tmdb-poster | 2.0 Tage her | 234 |
+| tmdb-titles | 2.0 Tage her | 340 |
 | toggo | 0.0 Tage her | 24 |
 | trailer | 1.0 Tage her | 2 |
-| tv-de | 32.2 Tage her | 0 |
-| tv-programm | 0.2 Tage her | 275 |
+| tv-de | 33.2 Tage her | 0 |
+| tv-programm | 0.2 Tage her | 285 |
 | vorfaelle | 0.1 Tage her | 0 |
-| wikidata-imdb | 1.0 Tage her | 5384 |
-| wikidata-titel | 1.0 Tage her | 2 |
+| wikidata-imdb | 2.0 Tage her | 5384 |
+| wikidata-titel | 2.0 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 1.0 Tage her | 1 |
+| youtube-check | 2.0 Tage her | 1 |

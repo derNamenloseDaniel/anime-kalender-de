@@ -16,6 +16,7 @@ import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { folgenProWoche } from '../../shared/folgenrhythmus.ts'
 import { taktSatz } from '../../shared/takt-text.ts'
 import { OFFIZIELL_SATZ } from '../../shared/news-offiziell-satz.ts'
+import { endeKurz } from '../../shared/preisaktion.ts'
 import type { NewsEintrag, NewsMeldung, ReleaseEvent } from '../../shared/types.ts'
 import { PLATFORMS, anbieterName } from '../../shared/types.ts'
 import { abzeichen } from './mail-sorten.ts'
@@ -143,6 +144,8 @@ export function newsSatz(m: NewsMeldung): string {
       return taktSatz(m)
     case 'offiziell':
       return `Offizielle Website: ${OFFIZIELL_SATZ[m.kategorie ?? 'termin']}`
+    case 'aktion':
+      return `Sonderpreise bei ${anbieter} bis ${m.bisZeit ? endeKurz(m.bisZeit) : ''}: ${m.ausgabe ?? ''}${m.hinweis ? ` (${m.hinweis})` : ''}`
     case 'disc':
       return m.ausgabe ? `${m.ausgabe} erscheint am ${datum} auf Disc` : `Erscheint am ${datum} auf Disc`
     case 'kino':

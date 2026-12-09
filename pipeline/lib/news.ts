@@ -39,6 +39,8 @@ import { omuMeldungen } from './news-omu.ts'
 import { synchroOhneTagMeldungen } from './news-synchro-ohne-tag.ts'
 import { synchroOhneTagGilt } from '../../shared/ankuendigung.ts'
 import { fensterBeginn, offizielleMeldungen, type OffizielleMeldung } from './news-offiziell.ts'
+import { aktionenLaden, aktionMeldungen } from './preisaktion-laden.ts'
+import type { Preisaktion } from '../../shared/preisaktion.ts'
 import { kappeNews } from './news-obergrenze.ts'
 import { titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
 import { rhythmusMeldung } from './news-rhythmus.ts'
@@ -343,6 +345,7 @@ const rang: Record<NewsArt, number> = {
   rhythmus: 2,
   takt: 2,
   offiziell: 3,
+  aktion: 3,
   kino: 3,
   disc: 4,
   folgen: 5,
@@ -559,6 +562,7 @@ export function baueNews(
   crNeu: CrNeueFolge[],
   historie: NewsHistorie,
   vorherige: NewsEintrag[] = [], omuTitel: Title[] = [], nurOriginalton: ReadonlySet<string> = new Set(), offizielle?: OffizielleMeldung[],
+  aktionen: readonly Preisaktion[] = aktionenLaden(process.cwd()),
 ): NewsEintrag[] {
   const heute = todayIso()
   const grenze = addDays(heute, -FENSTER_TAGE)
@@ -570,7 +574,7 @@ export function baueNews(
   ]
 
   /* 3. Termine: angekündigt, auf Disc, im Kino — und die, die niemand eingehalten hat. */
-  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle))
+  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle), ...aktionMeldungen(titles, aktionen))
   roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))
   let datiert = datiereMeldungen(roh, historie, heute, grenze)
 

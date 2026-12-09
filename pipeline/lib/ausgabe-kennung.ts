@@ -90,6 +90,9 @@ export function uebersetzeDatei(name: string, daten: unknown, ak: AkVon): unknow
     }
     case 'meldungen.json':
       return liste(daten, (m) => ({ ...m, titleId: num(m.titleId, ak) }))
+    /* Preisaktionen (`shared/preisaktion.ts`): ohne Übersetzung fände das Panel die Aktion seines Titels nicht. */
+    case 'aktionen.json':
+      return liste(daten, (a) => ({ ...a, titleIds: Array.isArray(a.titleIds) ? a.titleIds.map((n) => num(n, ak)) : a.titleIds }))
     /* Pool für „Was gucke ich als Nächstes?“: Einstiege tragen die Titelkennung, `reihe` führt Kennung → Kennung des Einstiegs. */
     case 'empfehlung.json': {
       const e = daten as { einstiege: unknown; reihe: Record<string, number> }

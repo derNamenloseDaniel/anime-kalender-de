@@ -38,6 +38,7 @@ const SOLL = {
   nachgereicht: 'gut',
   angekuendigt: 'info',
   offiziell: 'info',
+  aktion: 'warnung',
   kino: 'akzent',
   rhythmus: 'akzent',
   takt: 'leise',

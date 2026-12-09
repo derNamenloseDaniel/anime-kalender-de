@@ -1,7 +1,7 @@
 /** Test des Lighthouse-Urteils (`lighthouse-urteil.mjs`): Kennzahlen aus dem Bericht, Median, Grenzen in beide Richtungen, Ratsche samt Ausnahmeweg `LOCKERUNGEN`. */
 import assert from 'node:assert/strict'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
+import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
 
 const bericht = {
   audits: { 'largest-contentful-paint': { numericValue: 923.4 }, 'cumulative-layout-shift': { numericValue: 0.00123 }, 'total-blocking-time': { numericValue: 93.2 }, 'total-byte-weight': { numericValue: 198145 } },
@@ -132,4 +132,21 @@ assert.equal(gemessenZeile(gemessenerLcp(a1)), 'gemessener LCP 782 ms, davor ang
 assert.equal(gemessenZeile(gemessenerLcp(bericht)), 'gemessener LCP nicht gemessen, davor angefragt –', 'Zeile ohne gemessenen Wert')
 // Das Urteil bleibt am simulierten LCP: kennzahlen() liest nur largest-contentful-paint, nie den gemessenen Wert.
 assert.equal(kennzahlen({ ...bericht, audits: { ...bericht.audits, metrics: { details: { items: [{ observedLargestContentfulPaint: 5 }] } } } }).lcp, 923, 'Urteil unverändert am simulierten LCP')
+// Angeforderte Dateien unter data/ (N-14): zwei Seiten, mehrere Anfragen, eine außerhalb data/ (Skript) und Fälle an den Grenzen.
+const lh = (anfragen) => ({ audits: { 'network-requests': { details: { items: anfragen.map(([url, transferSize]) => ({ url, transferSize })) } } } })
+const kalender = lh([['http://127.0.0.1:1/assets/index.js', 140000], ['http://127.0.0.1:1/data/titles-core.json?v=ca3', 235010], ['http://127.0.0.1:1/data/meta.json?v=ca3', 700], ['http://127.0.0.1:1/data/releases.json?v=c8e', 130384]])
+const datenbank = lh([['http://127.0.0.1:1/data/ohne-synchro.json?v=x1', 1790000], ['http://127.0.0.1:1/data/titles.json?v=34a', 0], ['http://127.0.0.1:1/data/unfertig.json?v=1', undefined], ['http://127.0.0.1:1/index.html', 900000], ['http://127.0.0.1:1/data/serien/a.json#x', 50]])
+assert.deepEqual(datenAnfragen(kalender), [{ pfad: 'data/titles-core.json', bytes: 235010 }, { pfad: 'data/releases.json', bytes: 130384 }, { pfad: 'data/meta.json', bytes: 700 }], 'Kalender: nur data/, größte zuerst, Skript draußen, ohne Abfrageteil')
+assert.deepEqual(datenAnfragen(datenbank), [{ pfad: 'data/ohne-synchro.json', bytes: 1790000 }, { pfad: 'data/serien/a.json', bytes: 50 }, { pfad: 'data/titles.json', bytes: 0 }], 'Datenbank: Cache-Treffer (0 Byte) bleibt, ohne Größe und HTML draußen, Unterordner mit Pfad')
+assert.deepEqual(datenAnfragen(bericht), [], 'ohne Anfrageliste: leer')
+const viele = lh(Array.from({ length: 17 }, (_, n) => [`http://h/data/d${n}.json`, 100 + n]))
+assert.equal(datenAnfragen(viele).length, 15, 'höchstens 15 Zeilen')
+assert.equal(datenAnfragen(viele)[14].pfad, 'data/d2.json', 'die kleinsten zwei fallen weg (Rang 15 bleibt)')
+assert.equal(datenAnfragen(viele, 3).length, 3, 'Anzahl einstellbar')
+// groessteAnfragen schneidet bei 20 über alle Anfragen: eine Datei hinter 20 größeren Nicht-Daten-Anfragen wäre dort unsichtbar, hier nicht.
+const hinten = lh([...Array.from({ length: 21 }, (_, n) => [`http://h/assets/a${n}.js`, 5000 + n]), ['http://h/data/ohne-synchro.json', 10]])
+assert.deepEqual(datenAnfragen(hinten), [{ pfad: 'data/ohne-synchro.json', bytes: 10 }], 'Datendatei wird nicht von den 20 größten Anfragen verdrängt')
+assert.equal(datenZeilen('Kalender', 1, datenAnfragen(kalender)), 'Kalender Lauf 1 data/: 3 Anfragen\n  data/titles-core.json: 235010 B\n  data/releases.json: 130384 B\n  data/meta.json: 700 B', 'Protokollzeilen Kalender')
+assert.equal(datenZeilen('Datenbank', 2, datenAnfragen(datenbank)), 'Datenbank Lauf 2 data/: 3 Anfragen\n  data/ohne-synchro.json: 1790000 B\n  data/serien/a.json: 50 B\n  data/titles.json: 0 B', 'Protokollzeilen Datenbank')
+assert.equal(datenZeilen('Titel', 3, []), 'Titel Lauf 3 data/: keine Anfrage', 'ohne Anfrage unter data/ steht das im Protokoll')
 console.log('lighthouse-urteil ✓')

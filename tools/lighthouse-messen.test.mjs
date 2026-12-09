@@ -20,23 +20,23 @@ const npx = path.join(ordner, 'npx')
 writeFileSync(npx, '#!/bin/sh\necho "$*" >> "$LH_AUFRUFE"\nif [ -n "$LH_SCHEITERN" ]; then echo "kaputt" >&2; exit 3; fi\ncat "$LH_BERICHT"\n')
 chmodSync(npx, 0o755)
 
-const bericht = (lcp, cache = false) => ({
+const bericht = (lcp, cache = false, daten = false) => ({
   audits: {
     'largest-contentful-paint': { numericValue: lcp },
     'cumulative-layout-shift': { numericValue: 0.001 },
     'total-blocking-time': { numericValue: 50 },
     'total-byte-weight': { numericValue: 600000 },
     metrics: { details: { items: [{ observedLargestContentfulPaint: 400 }] } },
-    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }] } },
+    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }, ...(daten ? [{ url: 'http://x/data/titles.json?v=abc', transferSize: 800000, networkRequestTime: 30, resourceSize: 4000000 }, { url: 'http://x/data/meta.json?v=abc', transferSize: 700, networkRequestTime: 30, resourceSize: 900 }] : [])] } },
   },
   categories: { performance: { score: 0.99 }, accessibility: { score: 1 }, 'best-practices': { score: 1 }, seo: { score: 1 } },
   environment: { benchmarkIndex: 2000 },
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
-  writeFileSync(datei, JSON.stringify(bericht(lcp, cache)))
+  writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten)))
   const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
   delete env.GITHUB_EVENT_NAME
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
@@ -85,6 +85,16 @@ try {
   assert.equal(mitCache.status, 0, 'Cache-Gipfel ändert das Urteil nicht')
   assert.deepEqual(JSON.parse(readFileSync(mitCache.ausgabe, 'utf8')).gemessen.Titel[0], { lcp: 400, bytesDavor: 5, cacheGipfel: true }, 'große JSON-Datei mit transferSize 0: Cache-Gipfel im Ausgabe-JSON')
   assert.match(mitCache.stdout, /Titel Lauf 1: .*davor angefragt 0 KB \[Cache-Gipfel: große JSON-Datei mit transferSize 0\]\n/, 'und im Protokoll gekennzeichnet')
+
+  // Angeforderte Dateien unter data/ je Seite und Lauf (N-14): ohne Anfrage „keine Anfrage“ (die Abwesenheit steht im Protokoll), sonst Pfad und Bytes, größte zuerst.
+  assert.deepEqual(json.daten.Titel, [[], []], 'ohne data/-Anfrage: leere Liste je Lauf im Ausgabe-JSON')
+  assert.match(gut.stdout, /Titel Lauf 2 data\/: keine Anfrage\n/, 'und im Protokoll benannt')
+  const mitDaten = lauf('daten', 900, { daten: true })
+  assert.equal(mitDaten.status, 0, 'das Datenprotokoll ändert das Urteil nicht')
+  const dj = JSON.parse(readFileSync(mitDaten.ausgabe, 'utf8'))
+  assert.deepEqual(dj.daten.Datenbank[1], [{ pfad: 'data/titles.json', bytes: 800000 }, { pfad: 'data/meta.json', bytes: 700 }], 'Ausgabe-JSON: nur data/, nach Bytes absteigend, ohne Abfrageteil')
+  assert.deepEqual(Object.keys(dj.daten), Object.keys(SEITEN), 'jede Seite hat ihr Protokoll')
+  assert.match(mitDaten.stdout, /Datenbank Lauf 1 data\/: 2 Anfragen\n  data\/titles\.json: 800000 B\n  data\/meta\.json: 700 B\n/, 'Protokoll: Kopf, dann je Datei eine Zeile')
 
   const rot = lauf('rot', 30000)
   assert.equal(rot.status, 1, 'LCP über der Grenze: Exit 1')

@@ -99,6 +99,31 @@ try {
   rmSync(gitW, { recursive: true, force: true })
 }
 
+// Fallback: origin/zug ohne Listen im Baum sagt nichts über „neu“, dann gilt origin/main (sonst gälten alle Listen als neu und nichts würde geschoben).
+const gitF = mkdtempSync(join(tmpdir(), 'mutschieb-fallback-'))
+try {
+  mkdirSync(join(gitF, 'tools', 'mutationen'), { recursive: true })
+  gitT(['init', '-q', '-b', 'zweig'], gitF)
+  writeFileSync(join(gitF, 'LIESMICH.txt'), 'leer\n')
+  gitT(['add', 'LIESMICH.txt'], gitF)
+  gitT(['commit', '-q', '-m', 'ohne Listen'], gitF)
+  gitT(['update-ref', 'refs/remotes/origin/zug', 'HEAD'], gitF)
+  writeFileSync(join(gitF, 'a.ts'), 'foo\nfoo\nfoo\nbar\nfoo\n')
+  writeFileSync(join(gitF, 'tools', 'mutationen', 'x.json'), alt)
+  writeFileSync(join(gitF, 'tools', 'mutationen', 'y.json'), alt)
+  gitT(['add', '.'], gitF)
+  gitT(['commit', '-q', '-m', 'mit Listen'], gitF)
+  gitT(['update-ref', 'refs/remotes/origin/main', 'HEAD'], gitF)
+  writeFileSync(join(gitF, 'a.ts'), NEU)
+  writeFileSync(join(gitF, 'tools', 'mutationen', 'n1.json'), soll)
+  const skript = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
+  const h = spawnSync(process.execPath, [skript, '--schieben', 'a.ts', '3', '2'], { cwd: gitF, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  const lese = (n) => readFileSync(join(gitF, 'tools', 'mutationen', n), 'utf8')
+  pruefe('Fallback origin/main: x und y geschoben, n1 (neu gegenüber main) byte-gleich, eine neue Liste ausgelassen', h.status === 0 && lese('x.json') === soll && lese('y.json') === soll && lese('n1.json') === soll && /10 Anker.*1 neue Listen ausgelassen/.test(h.stdout))
+} finally {
+  rmSync(gitF, { recursive: true, force: true })
+}
+
 // Prozess: CLI im Wegwerf-Ordner.
 const wurzel = mkdtempSync(join(tmpdir(), 'mutschieb-'))
 try {

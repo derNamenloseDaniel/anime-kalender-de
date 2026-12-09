@@ -8,6 +8,9 @@ import type { Title } from '../shared/types.ts'
 import type { TmdbEintrag, TmdbFolge } from './bau/folgentitel-tmdb.ts'
 import { istKurzeSerie, tmdbFolgenNutzbar, tmdbKurzeSerie, tmdbStaffelMitGegenprobe } from './bau/folgentitel-tmdb-gegenprobe.ts'
 import { mitFremdTiteln, type TitelQuellen } from './bau/folgentitel-stufen.ts'
+import { bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
+import { REGELN, type Kontext } from './lib/maengel-regeln.ts'
+import { ohneKennungen } from './lib/tmdb-von-hand.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -73,7 +76,12 @@ pruefe('der Sammler wählt die Lückentitel mit `tmdbFolgenNutzbar`, nicht mehr 
 
 console.log('\nIm Bau (mitFremdTiteln)')
 const quellen = (id: number, e: TmdbEintrag | undefined, name?: string): TitelQuellen => ({
-  crSerien: new Map(), tmdbFolgen: e ? { [id]: e } : {}, tmdbNamen: { [id]: { nameDe: name } }, kitsu: {}, rtlplus: {}, hand: {},
+  crSerien: new Map(),
+  tmdbFolgen: e ? { [id]: e } : {},
+  tmdbNamen: { [id]: { nameDe: name } },
+  kitsu: {},
+  rtlplus: {},
+  hand: {},
 })
 const leer = (n: number) => bis(n).map((nr) => ({ nr }))
 const baukurz = mitFremdTiteln(kurz(), leer(3), quellen(900102, kurzEintrag()))
@@ -83,6 +91,13 @@ const aniSearchListe = bis(23).map((nr) => ({ nr, de: `Deutsch 2-${nr}` }))
 const baubaki = mitFremdTiteln(titel(), aniSearchListe, quellen(900101, baki, 'Beispiel'))
 pruefe('Baki-Fall: aniSearch führt 23 von 24, die 24. kommt aus der passenden TMDB-Staffel (Staffel 1 würde ihr falsche Titel geben)', baubaki?.length === 24 && baubaki[23]?.de === 'Deutsch 2-24' && baubaki[0]?.de === 'Deutsch 2-1', baubaki?.[23])
 pruefe('die vorhandenen Titel bleiben unangetastet', baubaki?.slice(0, 23).every((f, i) => f.de === `Deutsch 2-${i + 1}`) === true)
+
+console.log('\nBanner 220622 (Handzeile „ohne“ in data/tmdb-von-hand.yaml)')
+const bannerRegel = REGELN.find((r) => r.art === 'banner')
+const bannerKontext = { banner: bannerOhneTmdbSerie(() => undefined, ohneKennungen()), franchiseTeile: () => [] } as unknown as Kontext
+const steelBallRun = { id: 220622, streams: [] } as unknown as Title
+pruefe('Steel Ball Run 4th–6th: ohne Banner und von Hand als „TMDB führt es nicht“ belegt, gilt der Mangel als Ausnahme', bannerRegel?.ausnahme?.(steelBallRun, bannerKontext) === 'kein-banner-bekannt', bannerRegel?.ausnahme?.(steelBallRun, bannerKontext))
+pruefe('ein Titel ohne Handzeile bleibt offen (kein Schluss aus „nie gesucht“)', bannerRegel?.ausnahme?.({ id: 1, streams: [] } as unknown as Title, bannerKontext) === undefined)
 
 console.log(`\ncheck-folgentitel-gegenprobe: ${verletzt ? `${verletzt} Fehler` : 'alle Zusicherungen halten.'}`)
 process.exit(verletzt ? 1 : 0)

@@ -37,7 +37,7 @@ function lauf(titles, antworten, args = []) {
     copyFileSync(ORIGINAL, join(wurzel, 'tools', 'apple-tonspur-gegenprobe.mjs'))
     writeFileSync(join(wurzel, 'attrappe.mjs'), ATTRAPPE)
     writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify({ titles }))
-    const start = Date.now()
+    const start = Date.now() // uhr-echt: gemessen wird die echte Pause zwischen den Abrufen
     const r = spawnSync(process.execPath, ['--import', pathToFileURL(join(wurzel, 'attrappe.mjs')).href, join(wurzel, 'tools', 'apple-tonspur-gegenprobe.mjs'), ...args], {
       cwd: wurzel,
       encoding: 'utf8',
@@ -45,7 +45,7 @@ function lauf(titles, antworten, args = []) {
       windowsHide: true,
       env: { ...process.env, AK_ANTWORTEN: JSON.stringify(antworten) },
     })
-    return { status: r.status, aus: r.stdout, dauer: Date.now() - start, abrufe: r.stderr.split('\n').filter((z) => z.startsWith('FETCH ')) }
+    return { status: r.status, aus: r.stdout, dauer: Date.now() - start, abrufe: r.stderr.split('\n').filter((z) => z.startsWith('FETCH ')) } // uhr-echt: Ende der Pausenmessung
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

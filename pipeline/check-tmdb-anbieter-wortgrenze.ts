@@ -38,6 +38,10 @@ const FAELLE: { rolle: string; name: string; soll: PlatformId | undefined }[] = 
   { rolle: 'richtig', name: 'RTL+', soll: 'rtlplus' },
   { rolle: 'richtig', name: 'RTL Plus', soll: 'rtlplus' },
   { rolle: 'richtig', name: 'Aniverse', soll: 'aniverse' },
+  { rolle: 'richtig', name: 'Prime Video', soll: 'primevideo' },
+  { rolle: 'richtig', name: 'Amazon Prime Video Free with Ads', soll: 'primevideo' },
+  { rolle: 'richtig', name: 'WOW ', soll: 'wow' },
+  { rolle: 'richtig', name: 'ZDF Select Amazon Channel ', soll: 'primevideo' },
   // Falsche Treffer (Teilwort mitten in einem anderen Namen): keine Plattform.
   { rolle: 'falsch', name: 'WOW Presents Plus', soll: undefined },
   { rolle: 'falsch', name: 'Wowow Kino', soll: undefined },
@@ -55,6 +59,8 @@ const FAELLE: { rolle: string; name: string; soll: PlatformId | undefined }[] = 
   { rolle: 'falsch', name: 'Daniverse', soll: undefined },
   { rolle: 'falsch', name: 'Aniverse2 TV', soll: undefined },
   { rolle: 'falsch', name: 'Imprime Videos', soll: undefined },
+  { rolle: 'falsch', name: 'Reanimation Digital Network', soll: undefined },
+  { rolle: 'falsch', name: 'Animation Digital Networks', soll: undefined },
   // Unbekannte Namen (Bestand): keine Plattform.
   { rolle: 'unbekannt', name: 'Apple TV Store', soll: undefined },
   { rolle: 'unbekannt', name: 'Sky Go', soll: undefined },

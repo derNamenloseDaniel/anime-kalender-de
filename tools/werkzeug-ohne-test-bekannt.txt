@@ -2,15 +2,9 @@
 # Format: `pfad # Grund`. Ein Eintrag, der nicht mehr nötig ist (Test da oder Datei weg), macht check:logic rot: streichen.
 # Neues Werkzeug ohne Test: nicht hier, sondern mit Grund in tools/werkzeug-ohne-test-freigabe.txt.
 tools/a11y-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/abschnitt-schnittstelle.mjs # Altbestand 12.11.2026, Test fehlt
-tools/adn-ausschnitte-erzeugen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/adress-schalter-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/aehnlich-kacheln-bild.mjs # Altbestand 12.11.2026, Test fehlt
 tools/agent-lauf.cjs # Altbestand 12.11.2026, Test fehlt
-tools/amazon-diagnose.js # Altbestand 12.11.2026, Test fehlt
-tools/amazon-gti-trocken.ts # Altbestand 12.11.2026, Test fehlt
-tools/amazon-kennungen-messen.js # Altbestand 12.11.2026, Test fehlt
-tools/amazon-regex-kosten.js # Altbestand 12.11.2026, Test fehlt
 tools/amazon-startseite-pruefen.cjs # Altbestand 12.11.2026, Test fehlt
 tools/angebot-wellen-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/anilist-links-pruefen.mjs # Altbestand 12.11.2026, Test fehlt

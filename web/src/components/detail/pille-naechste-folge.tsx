@@ -1,5 +1,6 @@
 import { expandEvents } from '@shared/logic.ts'
 import { formatDate } from '@shared/time.ts'
+import { zeitGeschaetzt } from '@shared/zeit-text.ts'
 import type { Release } from '@shared/types.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { nachlegerJeAnbieter, type Nachleger } from './nachleger.ts'
@@ -24,7 +25,7 @@ export function naechsteFolgeAngabe(n: Nachleger | undefined, t: Translate): AbA
   if (!n) return undefined
   const folge = n.bis > n.von ? `${n.von}–${n.bis}` : String(n.von)
   const voll = formatDate(n.date)
-  const zeit = n.time && !n.timeEstimated ? ` ${n.time}` : ''
+  const zeit = n.time && !zeitGeschaetzt(n) ? ` ${n.time}` : ''
   return {
     text: t('detail.folgeAb', { n: folge, d: `${n.tagGeschaetzt ? '≈ ' : ''}${voll.slice(0, 6)}${zeit}` }),
     vorlesen: t(n.tagGeschaetzt ? 'detail.folgeAbEtwaVorlesen' : 'detail.folgeAbVorlesen', { n: folge, d: `${voll}${zeit}` }),

@@ -88,6 +88,25 @@ function belegtImKalender(): void {
   pruefe('ohne Termine zählt jede Streaming-Meldung', zaehlt([...belegt, ...offen]).length === belegt.length + offen.length)
 }
 
+/**
+ * Anlass 09.12.2026 (N-6): Naruto Shippuden „Staffel 5“ (1079509) hat nun einen Handtermin mit dem Artikel als Quelle, Die Biene Maja (1077491) je einen
+ * Auto-Termin für die Serien von 1975 und 1982. Beides belegt die Meldung; die zweite „Staffel 4“ (1075866, 25.11.) bleibt offen, ihr Tag und ihr Artikel stehen an keinem Termin.
+ */
+function nachBehebung(): void {
+  const termine = [
+    t(['Naruto Shippuden – Staffel 4', 'Naruto Shippuden'], 'disneyplus', '2026-11-04', ['https://a2y/1067193']),
+    t(['Naruto Shippuden – Staffel 5', 'Naruto Shippuden'], 'disneyplus', '2026-12-01', ['https://a2y/1079509']),
+    t(['Die Biene Maja', 'Maya the Bee'], 'rtlplus', '2026-12-15', ['https://a2y/1077491']),
+    t(['Die Biene Maja', 'The New Adventures of Maya the Honey Bee'], 'rtlplus', '2026-12-15', ['https://a2y/1077491']),
+  ]
+  const belegt = [v('https://a2y/1079509', 'Naruto Shippuden', ['disneyplus'], '2026-12-01', 'Sammelartikel'), v('https://a2y/1077491', 'Die Biene Maja', ['rtlplus'], '2026-12-15')]
+  const offen = [v('https://a2y/1075866', 'Naruto Shippuden', ['disneyplus'], '2026-11-25', 'Sammelartikel')]
+  const z = zaehlt([...belegt, ...offen], termine)
+  for (const x of belegt) pruefe(`behoben, zählt nicht: ${x.titel} (${x.tag})`, !z.includes(`${x.artikel} | ${x.titel}`), z)
+  pruefe('Naruto Shippuden vom 25.11. (zweite „Staffel 4“) bleibt offen und zählt', z.join() === 'https://a2y/1075866 | Naruto Shippuden', z)
+  pruefe('ohne die neuen Termine zählen beide Meldungen wieder', zaehlt(belegt, termine.slice(0, 1)).length === 2)
+}
+
 function vergleich(): void {
   const x = alt('u1', 'X')
   const y = alt('u1', 'Y')
@@ -155,6 +174,7 @@ function main(): number {
   ueberfaelligkeit()
   nurStreaming()
   belegtImKalender()
+  nachBehebung()
   vergleich()
   prozess()
   console.log(fehler ? `✖ ${fehler} Fehler` : '✓ check-meldungen-ohne-release (Überfälligkeit, Vergleich mit der Liste, Zeilen, Prozess gegen Wegwerf-Ordner)')

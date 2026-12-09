@@ -27,6 +27,10 @@ Object.assign(globalThis, { IntersectionObserver: Beobachter, history: { replace
 Object.assign(globalThis, { fetch: async () => ({ ok: false, status: 404, json: async () => ({}) }) })
 ignoriereCss()
 const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
+const { naechsterStreamStart, discSchonDeutsch } = await import('../web/src/components/detail/antwort-stream-disc.ts')
+const { antwortKopf } = await import('../web/src/components/detail/antwort-kopf.tsx')
+const { berechneAntwort } = await import('../web/src/components/detail/antwort-berechnen.ts')
+const { translate } = await import('../web/src/lib/i18n.tsx')
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -151,6 +155,48 @@ console.log('\nFilter „verfügbar“: eine Vorschaufolge macht einen Titel nic
   pruefe('nur der Titel mit ganzem Stream-Weg ist „verfügbar“', ids.join() === '900390', ids)
   const aus = filterTitles([nurVorschau, mitStream], data, { ...EMPTY_FILTERS, availableExcluded: true }, '2026-12-09', new Set()).map((t) => t.id)
   pruefe('„nicht verfügbar“ zeigt den Titel mit Vorschau allein', aus.join() === '900389', aus)
+}
+
+console.log('\nAnbieter-Pille im Panel: Netflix-Verweis ohne Urteil, belegter Start morgen')
+{
+  const NF = 'https://www.netflix.com/title/81218604'
+  const titel = bananaFish({ streams: [{ platform: 'netflix', url: NF, kind: 'stream', zugang: 'abo' }] } as unknown as Partial<Title>)
+  const { w } = await kopfVon(titel, [netflix({ estimated: false })])
+  const blase = w.finde((k) => k.getAttribute?.('data-ab-blase') != null)
+  pruefe('die Anbieter-Pille trägt „ab 10.12.“ als Abzeichen', blase.length === 1 && blase[0]!.textContent === 'ab 10.12.', blase.map((b) => b.textContent))
+  const titelDe = bananaFish({ streams: [{ platform: 'netflix', url: NF, kind: 'stream', zugang: 'abo', dub: true }] } as unknown as Partial<Title>)
+  const de = await kopfVon(titelDe, [netflix({ estimated: false })])
+  pruefe('mit belegtem Deutsch: kein Abzeichen, „✓ Deutsch“', !de.w.finde((k) => k.getAttribute?.('data-ab-blase') != null).length && de.text.includes('✓ Deutsch'), de.text.slice(0, 300))
+}
+
+console.log('\nGanzer Stream-Weg mit Beleg zählt weiter (nur die Vorschau fällt heraus)')
+{
+  const ganz = bananaFish({ watchLinks: [{ name: 'Akibapass', url: `${AKIBA}-ganz`, kind: 'stream', zugang: 'abo', dubRanges: [{ from: 1, to: 24, dub: true }] }] } as Partial<Title>)
+  const { kopf } = await kopfVon(ganz, [netflix()])
+  pruefe('kein „Sprache offen“ und kein Disc-Satz, wenn ein ganzer Weg Deutsch belegt', !kopf.includes('Sprache offen') && !kopf.includes('auf Disc schon'), kopf)
+}
+
+console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf ohne Datum oder „laut Anbieter“')
+{
+  const r = (platform: string, datum: string, extra: object = {}): Release => ({ ...netflix({ firstEpisodeDate: datum }), slug: `${platform}-${datum}`, platform, ...extra }) as Release
+  const start = naechsterStreamStart([r('tv', '2026-12-10'), r('kino', '2026-12-10'), r('disc', '2026-12-10', { releaseType: 'disc' }), r('crunchyroll', '2026-12-11', { sprache: 'omu' }), r('crunchyroll', '2026-12-11', { sprache: 'erwartet' }), r('netflix', '2026-12-20'), r('prime', '2026-12-15'), r('joyn', '2026-12-09')], '2026-12-09')
+  pruefe('frühester künftiger Stream-Termin ohne TV, Kino, Disc, OmU, erwartet und heute', start?.slug === 'prime-2026-12-15', start?.slug)
+  pruefe('Disc am heutigen Tag erschienen zählt', discSchonDeutsch(bananaFish({ deErstausgabe: { von: '2026-12-09', publisher: 'peppermint anime', synchro: true } }), '2026-12-09'))
+  const kauf = (kind: string) => bananaFish({ deErstausgabe: undefined, watchLinks: [{ name: 'Amazon', url: 'https://www.amazon.de/dp/B0H26RZXLW', kind, zugang: 'kauf', dubRanges: [{ from: 1, to: 12, dub: true }] }] } as Partial<Title>)
+  pruefe('Kaufweg mit deutscher Spanne belegt die Disc', discSchonDeutsch(kauf('buy'), '2026-12-09'))
+  pruefe('Stream-Weg mit deutscher Spanne ist keine Disc', !discSchonDeutsch(kauf('stream'), '2026-12-09'))
+  const T = translate as never
+  const eingabe = { antwort: { art: 'fertig', gesamt: 24 } as never, relativImSatz: (d: string) => d, T, betont: (x: string) => x, releases: [netflix()], folgenZahl: undefined, deSeitNeben: '', title: bananaFish() }
+  pruefe('mit heute: der Kopf nennt beides', antwortKopf({ ...eingabe, ohneSprachbeleg: true, today: '2026-12-09' }).haupt === BEIDES)
+  pruefe('ohne heute: alte Überschrift', antwortKopf({ ...eingabe, ohneSprachbeleg: true }).haupt === 'Anbieter, Sprache offen')
+  pruefe('„Deutsch laut Anbieter“ bleibt', antwortKopf({ ...eingabe, ohneSprachbeleg: 'anbieter', today: '2026-12-09' }).haupt === 'Deutsch laut Anbieter')
+}
+
+console.log('\nAntwortrechnung: die Vorschau mit Beleg ändert Art und Zählung nicht')
+{
+  const ohne = berechneAntwort({ title: bananaFish(), releases: [netflix()], today: '2026-12-09', jetzt: new Date('2026-12-09T11:00:00Z') })
+  const mit = berechneAntwort({ title: mitVorschauBeleg(bananaFish()), releases: [netflix()], today: '2026-12-09', jetzt: new Date('2026-12-09T11:00:00Z') })
+  pruefe('gleiche Antwort mit und ohne Beleg an der Vorschau', JSON.stringify(mit) === JSON.stringify(ohne), [mit?.art, ohne?.art])
 }
 
 await act(async () => wurzel.unmount())

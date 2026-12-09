@@ -62,6 +62,15 @@ console.log('\nTermin-Pille: Banana Fish auf Netflix, Sprache offen, Start gesch
   pruefe('die graue Zeile nennt das Datum nicht mehr', !ohneTags(html).includes('10.12.2026'), ohneTags(html))
   pruefe('Abzeichen in der Akzentfarbe, nicht grau', /data-ab-blase[^>]*bg-ak-akzent text-ak-auf-akzent/.test(html), html)
   pruefe('kein „✓ Deutsch“ daneben', !html.includes('✓ Deutsch'))
+  pruefe('unsichtbarer Zwilling gibt der Pille die Breite des Abzeichens', html.includes('data-blase-zwilling="ab ≈ 10.12."'), html)
+}
+{
+  const html = zeile(netflix({ tvLetzteSichtung: '2026-12-01' }))
+  pruefe('Anbieter-Termin aus TV-Sichtung: kein Abzeichen', !html.includes('data-ab-blase'), html)
+}
+{
+  const html = renderToStaticMarkup(createElement(TerminZeile, { release: netflix(), today: HEUTE, tvText: { text: 'Fg. 1 · morgen 20:15' } as never }))
+  pruefe('mit Sendezeile (tvText): kein Abzeichen', !html.includes('data-ab-blase'), html)
 }
 {
   const html = zeile(netflix({}, { estimated: false }))

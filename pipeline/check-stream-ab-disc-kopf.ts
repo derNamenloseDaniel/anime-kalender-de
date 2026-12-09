@@ -180,16 +180,26 @@ console.log('\nGanzer Stream-Weg mit Beleg zählt weiter (nur die Vorschau fäll
 console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf ohne Datum oder „laut Anbieter“')
 {
   const r = (platform: string, datum: string, extra: object = {}): Release => ({ ...netflix({ firstEpisodeDate: datum }), slug: `${platform}-${datum}`, platform, ...extra }) as Release
-  const start = naechsterStreamStart([r('tv', '2026-12-10'), r('kino', '2026-12-10'), r('disc', '2026-12-10', { releaseType: 'disc' }), r('crunchyroll', '2026-12-11', { sprache: 'omu' }), r('crunchyroll', '2026-12-11', { sprache: 'erwartet' }), r('prime', '2026-12-15'), r('netflix', '2026-12-20'), r('joyn', '2026-12-09'), r('crunchyroll', '2026-12-31')], '2026-12-09')
+  const start = naechsterStreamStart([r('tv', '2026-12-10'), r('kino', '2026-12-10'), r('disc', '2026-12-10', { releaseType: 'disc' }), r('crunchyroll', '2026-12-11', { sprache: 'omu' }), r('crunchyroll', '2026-12-11', { sprache: 'erwartet' }), r('netflix', '2026-12-20'), r('prime', '2026-12-15'), r('joyn', '2026-12-09'), r('crunchyroll', '2026-12-31')], '2026-12-09')
   pruefe('frühester künftiger Stream-Termin ohne TV, Kino, Disc, OmU, erwartet und heute', start?.slug === 'prime-2026-12-15', start?.slug)
   pruefe('Disc am heutigen Tag erschienen zählt', discSchonDeutsch(bananaFish({ deErstausgabe: { von: '2026-12-09', publisher: 'peppermint anime', synchro: true } }), '2026-12-09'))
   const kauf = (kind: string) => bananaFish({ deErstausgabe: undefined, watchLinks: [{ name: 'Amazon', url: 'https://www.amazon.de/dp/B0H26RZXLW', kind, zugang: 'kauf', dubRanges: [{ from: 1, to: 12, dub: true }] }] } as Partial<Title>)
   pruefe('Kaufweg mit deutscher Spanne belegt die Disc', discSchonDeutsch(kauf('buy'), '2026-12-09'))
   pruefe('Stream-Weg mit deutscher Spanne ist keine Disc', !discSchonDeutsch(kauf('stream'), '2026-12-09'))
+  const band = (datum: string, adresse: 'buyUrl' | 'platformUrl') => ({ ...r('disc', datum, { releaseType: 'disc' }), [adresse]: 'https://www.amazon.de/dp/B0H26RZXLW' }) as Release
+  pruefe('Kaufweg, dessen Band erst morgen erscheint: noch nicht „schon auf Deutsch“', !discSchonDeutsch(kauf('buy'), '2026-12-09', [band('2026-12-10', 'buyUrl')]))
+  pruefe('dasselbe über platformUrl', !discSchonDeutsch(kauf('buy'), '2026-12-09', [band('2026-12-10', 'platformUrl')]))
+  pruefe('Band heute erschienen: zählt', discSchonDeutsch(kauf('buy'), '2026-12-09', [band('2026-12-09', 'buyUrl')]))
+  pruefe('künftiger Band unter anderer Adresse hält den Kaufweg nicht auf', discSchonDeutsch(kauf('buy'), '2026-12-09', [{ ...band('2026-12-10', 'buyUrl'), buyUrl: 'https://www.amazon.de/dp/ANDERS' } as Release]))
+  const kopfMitBand = await kopfVon(kauf('buy'), [netflix(), band('2026-12-20', 'buyUrl')])
+  pruefe('Kasten: Kaufweg mit künftigem Band sagt nicht „auf Disc schon“', !kopfMitBand.kopf.includes('auf Disc schon'), kopfMitBand.kopf)
   const T = translate as never
   const eingabe = { antwort: { art: 'fertig', gesamt: 24 } as never, relativImSatz: (d: string) => d, T, betont: (x: string) => x, releases: [netflix()], folgenZahl: undefined, deSeitNeben: '', title: bananaFish() }
   pruefe('mit heute: der Kopf nennt beides', antwortKopf({ ...eingabe, ohneSprachbeleg: true, today: '2026-12-09' }).haupt === BEIDES)
   pruefe('ohne heute: alte Überschrift', antwortKopf({ ...eingabe, ohneSprachbeleg: true }).haupt === 'Anbieter, Sprache offen')
+  const mitKauf = { ...eingabe, title: kauf('buy'), ohneSprachbeleg: true as const, today: '2026-12-09' }
+  pruefe('Kopf: Kaufweg mit erschienenem Band nennt beides', antwortKopf({ ...mitKauf, releases: [netflix(), band('2026-12-01', 'buyUrl')] }).haupt === BEIDES)
+  pruefe('Kopf: Kaufweg mit künftigem Band bleibt „Sprache offen“', antwortKopf({ ...mitKauf, releases: [netflix(), band('2026-12-20', 'buyUrl')] }).haupt === 'Anbieter, Sprache offen')
   pruefe('„Deutsch laut Anbieter“ bleibt', antwortKopf({ ...eingabe, ohneSprachbeleg: 'anbieter', today: '2026-12-09' }).haupt === 'Deutsch laut Anbieter')
 }
 
@@ -203,6 +213,10 @@ console.log('\nAntwortrechnung: die Vorschau mit Beleg ändert Art und Zählung 
   const ohne = berechneAntwort({ title: bananaFish(), releases: [netflix()], today: '2026-12-09', jetzt: new Date('2026-12-09T11:00:00Z') })
   const mit = berechneAntwort({ title: mitVorschauBeleg(bananaFish()), releases: [netflix()], today: '2026-12-09', jetzt: new Date('2026-12-09T11:00:00Z') })
   pruefe('gleiche Antwort mit und ohne Beleg an der Vorschau', JSON.stringify(mit) === JSON.stringify(ohne), [mit?.art, ohne?.art])
+  /* Ein ganzer Weg mit Teilbereich zählt weiter: 12 von 24 (Gegenfall zu einem zu breiten Ausschluss). */
+  const teil = bananaFish({ watchLinks: [{ name: 'Akibapass', url: `${AKIBA}-ganz`, kind: 'stream', zugang: 'abo', dubRanges: [{ from: 1, to: 12, dub: true }] }] } as Partial<Title>)
+  const a = berechneAntwort({ title: teil, releases: [], today: '2026-12-09', jetzt: new Date('2026-12-09T11:00:00Z') }) as { art: string; raus?: number; gesamt?: number }
+  pruefe('ganzer Weg Folge 1–12: „teilweise“, 12 von 24', a?.art === 'teilweise' && a.raus === 12 && a.gesamt === 24, a)
 }
 
 await act(async () => wurzel.unmount())

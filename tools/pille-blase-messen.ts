@@ -8,15 +8,18 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { chromium } from 'playwright'
-import { DubStatus, Pille, type DubStatusArt } from '../web/src/components/detail/pille.tsx'
+import { AbBlase, DubStatus, Pille, type DubStatusArt } from '../web/src/components/detail/pille.tsx'
 
 const ARTEN: DubStatusArt[] = ['belegt', 'justwatch', 'schwester', 'annahme', 'anbieter', 'offen']
+/* Das Abzeichen „ab …“ an derselben Stelle (09.12.2026, PR 6377): längster Text mit „≈“, kürzester ohne. */
+const AB = [{ text: 'ab ≈ 10.12.', vorlesen: 'ab etwa 10.12.2026' }, { text: 'ab 10.12.', vorlesen: 'ab 10.12.2026' }]
+const BLASEN = [...ARTEN.map((art) => ({ key: art, status: createElement(DubStatus, { art }) })), ...AB.map((ab) => ({ key: ab.text, status: createElement(AbBlase, { ab }) }))]
 const NAMEN = ['Joyn', 'ADN', 'RTL+', 'Arte']
 const BREITEN = [375, 480]
 
 const css = readdirSync('dist/assets').filter((f) => f.endsWith('.css')).map((f) => readFileSync(`dist/assets/${f}`, 'utf8')).join('\n')
-const zeilen = ARTEN.flatMap((art) => NAMEN.map((name) => createElement('div', { key: `${art}-${name}`, className: 'pille-test mt-6' },
-  createElement(Pille, { name, url: 'https://x', status: createElement(DubStatus, { art }) }))))
+const zeilen = BLASEN.flatMap(({ key, status }) => NAMEN.map((name) => createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },
+  createElement(Pille, { name, url: 'https://x', status }))))
 const html = renderToStaticMarkup(createElement('div', { id: 'bereich', className: 'p-0' }, zeilen))
 
 const browser = await chromium.launch(process.env.AK_CHROME ? { executablePath: process.env.AK_CHROME } : {})
@@ -35,7 +38,7 @@ try {
         return b.left < 0 || b.right > window.innerWidth ? [`${pille.innerText.trim().split('\n')[0]}/${blase.textContent}: Blase ${b.left | 0}…${b.right | 0}, Pille ${p.left | 0}…${p.right | 0}`] : []
       }))
       for (const r of raus) { verletzt++; console.error(`  ✖ ${thema} ${breite}px: ${r}`) }
-      console.log(`  ${raus.length ? '✖' : '✓'} ${thema} ${breite}px: ${ARTEN.length * NAMEN.length} Blasen gemessen`)
+      console.log(`  ${raus.length ? '✖' : '✓'} ${thema} ${breite}px: ${BLASEN.length * NAMEN.length} Blasen gemessen`)
       if (breite === 375 && process.env.PILLE_BILD) await seite.screenshot({ path: `${process.env.PILLE_BILD}-${thema}-${breite}.png`, fullPage: true })
       await seite.close()
     }

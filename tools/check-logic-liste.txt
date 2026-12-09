@@ -1051,6 +1051,7 @@ tools/wissen-pfade.mjs
 tools/prtext-im-baum.mjs
 pipeline/check-lib-direkt-c.ts
 pipeline/check-lib-direkt-p.ts
+pipeline/check-lib-direkt-w.ts
 pipeline/check-lib-direkt-s.ts
 pipeline/check-lib-direkt-aa.ts
 pipeline/check-lib-direkt-v.ts

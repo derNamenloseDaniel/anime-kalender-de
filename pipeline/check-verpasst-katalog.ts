@@ -3,7 +3,8 @@
  * Nummer, die bis heute (Berliner Tag) erschienen sind. Der Prozess-Fall steht in `check-termine-observed-lauf.ts`.
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-verpasst-katalog.ts`
  */
-import { katalogBeobachtungen, katalogOhneTag, keinVerworfen } from './lib/verpasst-katalog.ts'
+import { katalogBeobachtungen, katalogOhneTag, keinVerworfen, staffelDerFolge } from './lib/verpasst-katalog.ts'
+import { staffelImKatalog } from './lib/verpasst-ankuendigung.ts'
 import type { NeueFolge } from './lib/cr-neu-wache.ts'
 
 let verletzt = 0
@@ -76,6 +77,23 @@ pruefe('Rückfall hebt die Serien-Prüfung nicht auf', fremdOhneAb.length === 0,
 const ohneTag = katalogOhneTag([ohneAb('2026-09-12'), ohneAb('x', 3), { serieId: 'GA', nummer: 4 }, folge('GA', 5, '2026-10-25T15:00:00.000Z')])
 pruefe('katalogOhneTag nennt genau die Folgen ohne jeden Tag', ohneTag.length === 2 && ohneTag[0]!.nummer === 3 && ohneTag[1]!.nummer === 4, ohneTag)
 pruefe('katalogOhneTag: leere Liste', katalogOhneTag([]).length === 0, katalogOhneTag([]))
+
+/* Staffel der Folge (Befund 09.12.2026): ohne Staffelnamen keine Staffel, auch nicht „gleich dem Seriennamen“ (undefined === undefined). */
+const mitNamen = (serieId: string, serie: string | undefined, staffel: string | undefined, nummer: number) => ({ serieId, serie, staffel, nummer })
+pruefe('Staffelname gleich Seriennamen: Staffel 1', staffelDerFolge(mitNamen('GA', 'S', 'S', 1)) === 1 && staffelDerFolge(mitNamen('GB', 'T', 'T', 2)) === 1, staffelDerFolge(mitNamen('GA', 'S', 'S', 1)))
+pruefe('„Staffel 4“ ist Staffel 4, „Season 2“ ist Staffel 2', staffelDerFolge(mitNamen('GA', 'S', 'Staffel 4', 1)) === 4 && staffelDerFolge(mitNamen('GA', 'S', 'Season 2', 1)) === 2, staffelDerFolge(mitNamen('GA', 'S', 'Staffel 4', 1)))
+pruefe('Staffelname ohne Zahl ist keine Staffel (NaN)', Number.isNaN(staffelDerFolge(mitNamen('GA', 'S', 'Finale Bogen', 1))) && Number.isNaN(staffelDerFolge(mitNamen('GA', 'S', 'Specials', 2))), staffelDerFolge(mitNamen('GA', 'S', 'Specials', 2)))
+pruefe('ohne Serien- und Staffelnamen keine Staffel 1 (NaN)', Number.isNaN(staffelDerFolge(mitNamen('GA', undefined, undefined, 1))) && Number.isNaN(staffelDerFolge(mitNamen('GB', undefined, undefined, 2))), staffelDerFolge(mitNamen('GA', undefined, undefined, 1)))
+pruefe('leere Namen sind keine Namen (NaN)', Number.isNaN(staffelDerFolge(mitNamen('GA', '', '', 1))), staffelDerFolge(mitNamen('GA', '', '', 1)))
+pruefe('Staffelname ohne Seriennamen: Zahl im Namen gilt', staffelDerFolge(mitNamen('GA', undefined, 'Staffel 3', 1)) === 3, staffelDerFolge(mitNamen('GA', undefined, 'Staffel 3', 1)))
+const namenlos = [mitNamen('GA', undefined, undefined, 1), mitNamen('GA', undefined, undefined, 2)]
+pruefe('Serie nur aus Folgen ohne beide Namen: staffelImKatalog false für Staffel 1', !staffelImKatalog(namenlos, 'GA', 1), staffelImKatalog(namenlos, 'GA', 1))
+pruefe('Serie nur aus Folgen ohne beide Namen: auch für Staffel 3 false', !staffelImKatalog(namenlos, 'GA', 3), staffelImKatalog(namenlos, 'GA', 3))
+const benannt = [mitNamen('GA', 'S', 'S', 1), mitNamen('GA', 'S', 'S', 2), mitNamen('GB', 'T', 'Staffel 4', 1), mitNamen('GB', 'T', 'Staffel 4', 2)]
+pruefe('Serie mit Namen: staffelImKatalog unverändert (1 bzw. 4)', staffelImKatalog(benannt, 'GA', 1) && staffelImKatalog(benannt, 'GB', 4) && !staffelImKatalog(benannt, 'GB', 1), benannt)
+pruefe('eine namenlose Folge unter benannten: Serie nicht eindeutig', !staffelImKatalog([...benannt.slice(0, 2), mitNamen('GA', undefined, undefined, 3)], 'GA', 1), 'gemischt')
+const ohneNamenBeob = katalogBeobachtungen(namenlos.map((f) => ({ ...f, verfuegbarAb: '2026-10-25T15:00:00.000Z' })), 'GA', 1, heute)
+pruefe('namenlose Folgen sind keine Sichtung der Staffel 1', ohneNamenBeob.length === 0, ohneNamenBeob)
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

@@ -1056,6 +1056,7 @@ pipeline/check-lib-direkt-aa.ts
 pipeline/check-lib-direkt-v.ts
 pipeline/check-lib-direkt-u.ts
 pipeline/check-verpasst.ts
+pipeline/check-datum-kalenderprobe.ts
 pipeline/check-verpasst-ansicht.ts
 pipeline/check-anbieter-aus.ts
 pipeline/check-verpasst-frisch.ts

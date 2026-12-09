@@ -1052,6 +1052,7 @@ tools/prtext-im-baum.mjs
 pipeline/check-lib-direkt-c.ts
 pipeline/check-lib-direkt-p.ts
 pipeline/check-lib-direkt-w.ts
+pipeline/check-lib-direkt-s.ts
 pipeline/check-lib-direkt-aa.ts
 pipeline/check-lib-direkt-v.ts
 pipeline/check-lib-direkt-u.ts
@@ -1060,6 +1061,7 @@ pipeline/check-verpasst-ansicht.ts
 pipeline/check-anbieter-aus.ts
 pipeline/check-verpasst-frisch.ts
 pipeline/check-verpasst-live.ts
+pipeline/check-lib-direkt-x.ts
 pipeline/check-lib-direkt-r.ts
 pipeline/check-lib-direkt-z.ts
 pipeline/check-lib-direkt-t.ts

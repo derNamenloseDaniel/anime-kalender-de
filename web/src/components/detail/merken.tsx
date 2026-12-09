@@ -168,7 +168,8 @@ export function MerkenKnopf({ release, termine, today, farbe, zeile, anbieter }:
           /* Nur das Symbol, rund (Daniel, 19.09.2026, Entwurf K3) — ~24 px statt ~80 px, gut tippbar. */
           aria-label={anbieter ? t('detail.merkenAnbieter', { anbieter }) : t('detail.merkenTitel')}
           className={zeile ? MERKEN_ZEILE_KNOPF : merkenKnopfKlasse(Boolean(farbe))}
-          style={farbe ? { color: farbe, boxShadow: `0 0 0 1px ${farbe}` } : undefined}
+          /* Rand und Tönung in Markenfarbe, das Symbol in Textfarbe: Disney+ und Aniverse kamen als Symbolfarbe im Dunkeln unter 3:1 (`tools/pille-eckknopf-messen.ts`). */
+          style={farbe ? { boxShadow: `0 0 0 1.5px ${farbe}`, backgroundColor: `${farbe}26` } : undefined}
         >
           <MerkenSymbol klasse={zeile ? 'size-5' : merkenSymbolKlasse(Boolean(farbe))} />
         </button>

@@ -79,7 +79,8 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
     )
   }
   return (
-    <div className={`relative flex max-w-full items-center gap-1 ${durchgestrichen ? 'opacity-70' : ''}`}>
+    /* Mit Eckknopf so breit wie die Pille (`w-fit`): in einem Block-Elternteil säße der Knopf sonst am Rand des Bereichs (`tools/pille-eckknopf-messen.ts`). */
+    <div className={`relative flex max-w-full items-center gap-1 ${eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
       {eckKnopf}
       {aktion}

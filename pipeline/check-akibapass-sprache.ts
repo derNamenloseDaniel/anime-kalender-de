@@ -2,8 +2,11 @@
  * Zusicherungen: Die Sprache eines Akibapass-Wegs kommt aus der Produktseite (Daniel, 28.11.2026, Call of the Night S1: „Sprache offen“,
  * die Seite sagt „mit deutscher Synchronisation. Sprache: Deutsch / Untertitel: keine“; S2 ist OmU und bleibt es). Läuft in `check:logic`, kein Netz.
  */
-import type { Title } from '../shared/types.ts'
-import { type Abruf, folgenAusSeite, holeAkibapassSeiten, robotsAusAntwort, robotsErlaubt, setzeAkibapassSprache, spracheAusSeite } from './lib/akibapass-sprache.ts'
+import type { Release, Title } from '../shared/types.ts'
+import { kostenloseFolgen, kostenlosEtikett } from '../shared/kostenlos.ts'
+import { istDeutschBelegt } from './lib/deutsch-belegt.ts'
+import { dubVorschauDeutsch, istAkibapassDubVorschau } from '../shared/akibapass-vorschau.ts'
+import { type Abruf, folgenAusSeite, holeAkibapassSeiten, robotsAusAntwort, robotsErlaubt, setzeAkibapassSprache, spracheAusSeite, spracheAusWeg } from './lib/akibapass-sprache.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
@@ -135,6 +138,44 @@ pruefe('404 auf Host: eigene Zählung geo-gesperrt, Host läuft weiter (alle Adr
 pruefe('404-Seiten landen nicht in den Befunden', Object.keys(geo.seiten).join() === 'https://tv.example/c', geo.seiten)
 pruefe('Host nur mit 404: eine Sammelwarnung „geo-gesperrt“ statt stiller Einzelwarnung', warnG.filter((w) => w.includes('geo-gesperrt') && w.includes('geo.example')).length === 1, warnG)
 pruefe('Host mit Treffern: keine Geo-Warnung', !warnG.some((w) => w.includes('tv.example') && w.includes('geo-gesperrt')), warnG)
+
+/* Dub-Vorschau (Daniel, 09.12.2026, Banana Fish): Titel „Banana Fish - S1E01 - Ein idealer Tag für Bananenfische (DE)“, „Exklusive Dub-Previews –
+   Jetzt kostenlos schauen!“; keine Zeile „Sprache: … / Untertitel: …“. Am 28.11.2026 stand der Befund deshalb auf „offen“. */
+const BF = 'https://www.akibapass.tv/exklusive-dub-previews/videos/banana-fish-s1e01-ein-idealer-tag-fur-bananenfische-de'
+const BF_SEITE = '<html><head><title>Banana Fish - S1E01 - Ein idealer Tag für Bananenfische (DE)</title></head><body><p>Exklusive Dub-Previews – Jetzt kostenlos schauen!</p><p>22 min</p></body></html>'
+pruefe('Vorschauseite allein (ohne Sprachzeile) bleibt offen', spracheAusSeite(BF_SEITE) === 'offen')
+pruefe('Dub-Vorschau mit „-de“ am Adressende → de', spracheAusWeg(BF, BF_SEITE) === 'de', spracheAusWeg(BF, BF_SEITE))
+pruefe('Dub-Vorschau ohne „-de“, aber „(DE)“ im Seitentitel → de', spracheAusWeg('https://www.akibapass.tv/exklusive-dub-previews/videos/x-s1e01', BF_SEITE) === 'de')
+pruefe('Dub-Vorschau ohne „-de“ und ohne „(DE)“ → offen', spracheAusWeg('https://www.akibapass.tv/exklusive-dub-previews/videos/x-s1e01', '<title>X - S1E01</title>') === 'offen')
+pruefe('„(DE)“ nur im Fließtext, nicht im Titel → offen', spracheAusWeg('https://www.akibapass.tv/exklusive-dub-previews/videos/x-s1e01', '<title>X</title><p>(DE)</p>') === 'offen')
+pruefe('Produktseite mit „-de“ ohne Sprachzeile bleibt offen (Regel gilt nur für Dub-Vorschauen)', spracheAusWeg('https://www.akibapass.tv/products/x-de', '<title>X (DE)</title>') === 'offen')
+pruefe('Seite sagt OmU, Vorschau-Adresse mit „-de“: Seite gewinnt', spracheAusWeg(BF, SEITE_OMU) === 'omu')
+pruefe('istAkibapassDubVorschau: Vorschau-Pfad ja, Produktseite nein, kaputte Adresse nein', istAkibapassDubVorschau(BF) && !istAkibapassDubVorschau('https://www.akibapass.tv/products/x-de') && !istAkibapassDubVorschau('kein url') && !istAkibapassDubVorschau(undefined))
+pruefe('dubVorschauDeutsch: „-de“ mit Schrägstrich am Ende, ohne Seite', dubVorschauDeutsch(`${BF}/`) && !dubVorschauDeutsch('https://www.akibapass.tv/exklusive-dub-previews/videos/x-omu'))
+const geholtBF = await holeAkibapassSeiten([BF], { holeRobots: async () => '', holeSeite: async () => ({ status: 200, text: async () => BF_SEITE }), pause: async () => {} }, '2026-12-09', () => {})
+pruefe('Sammler: Vorschauseite landet als de in der Datei', geholtBF.seiten[BF]?.sprache === 'de', geholtBF.seiten)
+
+/* Vorschau zählt nicht als Stream: nurFolge 1 belegt Deutsch nur für Folge 1, nicht für die 24 Folgen des Titels. */
+const banana = (): Title => ({ id: 100388, episodes: 24, streams: [], watchLinks: [{ name: 'Akibapass', url: BF, kind: 'stream', nurFolge: 1, zugang: 'kostenlos' }] }) as unknown as Title
+const bf = banana()
+const zBF = setzeAkibapassSprache([bf], { seiten: { [BF]: { sprache: 'offen', am: '2026-11-28' } } })
+pruefe('alter Befund „offen“ an „-de“-Vorschau: Bau setzt Deutsch', zBF.gesetzt === 1, zBF)
+pruefe('nurFolge 1: Deutsch nur für Folge 1, nicht 1–24', JSON.stringify(bf.watchLinks![0].dubRanges) === JSON.stringify([{ from: 1, to: 1, dub: true }]), bf.watchLinks![0])
+pruefe('nurFolge: keine Stream-Angabe am Titel entsteht', bf.streams.length === 0, bf.streams)
+const kf = kostenloseFolgen(bf, '2026-12-09T12:00')
+pruefe('kostenlos: genau 1 freie Folge', kf?.frei === 1 && !kf.unbekannt, kf)
+pruefe('kostenlos-Etikett bei 24 Folgen: „teilweise“, nicht „ganz“', kostenlosEtikett(kf, 24) === 'teil', kostenlosEtikett(kf, 24))
+const bfSeite = banana()
+setzeAkibapassSprache([bfSeite], { seiten: { [BF]: { sprache: 'de', am: '2026-12-09', episoden: 24 } } })
+pruefe('nurFolge schlägt eine Folgenzahl der Seite', JSON.stringify(bfSeite.watchLinks![0].dubRanges) === JSON.stringify([{ from: 1, to: 1, dub: true }]), bfSeite.watchLinks![0])
+const andereOffen = cotn(10, 'https://www.akibapass.tv/products/v-de-season-1')
+pruefe('Befund „offen“ an Produktseite mit „-de“: bleibt offen', setzeAkibapassSprache([andereOffen], { seiten: { [andereOffen.watchLinks![0].url]: { sprache: 'offen', am: '2026-11-28' } } }).gesetzt === 0 && !andereOffen.watchLinks![0].dubRanges)
+const ohneBefundBF = banana()
+pruefe('Vorschau ohne Befund in der Datei: nichts gesetzt (Seite nie geholt)', setzeAkibapassSprache([ohneBefundBF], { seiten: {} }).gesetzt === 0 && !ohneBefundBF.watchLinks![0].dubRanges)
+
+/* Der Netflix-Termin (Synchro offen) wird durch den Akibapass-Vorschauweg nicht geklärt: belegt wird nur am Weg desselben Anbieters. */
+const netflix = { slug: 'banana-fish-netflix', titleId: 100388, platform: 'netflix', releaseType: 'batch', sprache: 'offen', sources: ['https://x'] } as unknown as Release
+pruefe('Netflix-Termin bleibt „Synchro offen“ trotz deutscher Vorschau bei Akibapass', !istDeutschBelegt(netflix, bf), netflix)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

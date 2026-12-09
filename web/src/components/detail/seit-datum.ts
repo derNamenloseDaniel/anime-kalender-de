@@ -4,6 +4,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 /**
  * Das Abzeichen „ab ≈ 10.12.“ einer Pille ohne deutsche Fassung: nur ein künftiger Tag, kurz ohne Jahr (das Abzeichen ist schmal),
  * vorgelesen mit Jahr und „etwa“ statt „≈“.
+ * Die Vorgabe `geschaetzt = false` ist nur Wahrheitswert-Vorgabe (`geschaetzt ?` liest sie); jeder andere falsche Wert gäbe dieselbe Ausgabe.
  */
 export function abBlasenAngabe(datum: string | undefined, today: string, t: Translate, geschaetzt = false): { text: string; vorlesen: string } | undefined {
   if (!datum || datum <= today) return undefined

@@ -12,6 +12,8 @@ export interface GelesenerArtikel {
   uebersprungen?: string
   /** `regel`, wenn der Router den Artikel der Regel überlassen hat und Claude ihn nicht gelesen hat. */
   durch?: 'regel'
+  /** Bei 0 Vorschlägen: warum, wie Claude es nennt (`grund` der Antwortdatei); fehlt er, nennt der Bericht den Artikel „ohne Grund“. */
+  grund?: string
 }
 
 export interface GespeicherterVorschlag extends GepruefterVorschlag {

@@ -56,6 +56,10 @@ try {
   writeFileSync(join(wurzel, PRUEFLISTE), JSON.stringify(liste))
   mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
   for (const d of STUBS) writeFileSync(join(wurzel, 'data', d), '')
+  /* Preisaktionen (09.12.2026): eine längst abgelaufene und eine, die bis 2099 läuft — Phase 13 gibt nur die laufende aus. */
+  const aktion = (id: string, titleId: number, ende: string) =>
+    `  - { id: ${id}, anbieter: Testshop, titleIds: [${titleId}], ende: "${ende}", produkte: [{ name: Blu-ray, url: "https://shop.example.test/p/${id}" }], quelle: "https://news.example.test/a/${id}", gemeldetAm: "2020-01-01", zitat: Sonderpreis }\n`
+  writeFileSync(join(wurzel, 'data', 'aktionen.yaml'), `eintraege:\n${aktion('alt', 900010, '2020-01-02 23:59')}${aktion('laeuft', 900011, '2099-12-31 23:59')}`)
 
   const { schreibeDatensatz } = await import('./bau/13-schreiben.ts')
   const { motnTonSchluessel } = await import('./lib/belegstaerke.ts')
@@ -89,6 +93,8 @@ try {
   /* Suchadressen-Liste (05.11.2026): 900012 hat die Seite schon, 900015 bekommt sie erst in Phase 13 (MOTN), 900013 (kein Prime-Weg) und 900014 (tote Adresse) bleiben offen. */
   const offen = (JSON.parse(readFileSync(join(wurzel, 'data', 'suchadressen-offen.json'), 'utf8')) as { id: number; plattform: string }[]).map((e) => `${e.id}|${e.plattform}`)
   pruefe('Phase 13 schreibt die Suchadressen-Liste aus dem Endzustand: nur Titel ohne Seite beim Anbieter', JSON.stringify(offen.sort()) === JSON.stringify(['900013|primevideo', '900014|netflix']), offen)
+  const aktionen = (JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'aktionen.json'), 'utf8')) as { id: string; titleIds: number[] }[]).map((a) => `${a.id}|${a.titleIds.join()}`)
+  pruefe('Phase 13 schreibt aktionen.json aus data/aktionen.yaml: nur die laufende Aktion', JSON.stringify(aktionen) === JSON.stringify(['laeuft|900011']), aktionen)
 } finally {
   process.chdir(start)
   rmSync(wurzel, { recursive: true, force: true })

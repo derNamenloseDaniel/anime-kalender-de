@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { DiscZeichen } from '../ui.tsx'
 import { kaufTextSchluessel } from './disc-ausgabe.ts'
@@ -58,20 +59,22 @@ function Name({ v }: { v: Variante }) {
   )
 }
 
-/** Eine Pille je Variante, untereinander und gleich breit. */
-export function DiscPillen({ liste, today, titel }: { liste: Variante[]; today: string; titel: { id: number; name: string } }) {
+/** Eine Pille je Variante, untereinander und gleich breit; im Aktionsbereich mit Preisschild und Hinweis (`aktion`). */
+export function DiscPillen({ liste, today, titel, aktion }: { liste: Variante[]; today: string; titel: { id: number; name: string }; aktion?: { hinweis: string; zeichen: ReactNode } }) {
   return (
     <ul className="flex flex-col gap-1.5">
       {liste.map((v) => (
-        <li key={v.schluessel} data-disc-variante>
+        <li key={v.schluessel} data-disc-variante {...(aktion ? { 'data-aktion-pille': '' } : {})}>
           <Pille
             breit
             name={<Name v={v} />}
             url={zielVon(v)?.url}
+            titel={aktion?.hinweis}
             unten={<Unten v={v} today={today} />}
             icon={
-              <span className="text-ak-leise">
+              <span className="flex items-center gap-1 text-ak-leise">
                 <DiscZeichen className="size-5" />
+                {aktion && <span className="text-ak-warnung-text">{aktion.zeichen}</span>}
               </span>
             }
             aktion={<MerkenKnopf release={v.release} termine={aniSearchTermine(v, titel, today)} today={today} zeile />}

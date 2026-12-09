@@ -22,6 +22,7 @@ import { ordneCartoonsZuAnime } from './cartoon-zu-anime.ts'
 import { schreibeSprecherIndex } from './sprecher-index.ts'
 import { schreibeListen } from './13-3-listen.ts'
 import { schreibeKinoZuletzt } from './kino-zuletzt.ts'
+import { schreibeAktionen } from './aktionen.ts'
 import { schreibeSuchadressenImEndzustand, type OffeneSuche } from './13-3-suchadressen-endzustand.ts'
 import { offeneTerminSuchen } from './13-3-termin-suchen.ts'
 import { baueAuslieferung } from './13-2-auslieferung.ts'
@@ -119,6 +120,7 @@ export function schreibeDatensatz({
   schreibeSuchadressenImEndzustand(suchOffen, slim, offeneTerminSuchen(releases, allTitles))
   ergaenzeAngebotTermine({ events, releases, ab: releasesVorAngebot, slim, titles })
   schreibeKinoZuletzt(titles, tmdbTitles)
+  schreibeAktionen()
 
   schreibeZusatzdateien({ titles, anisearch, slim, verschoben, releases, synopses, jpStartAnzeige, staffelSammel })
   ergaenzeErwartetTermine({ events, releases, heute: todayIso() }) // nach `ohne-synchro.json` (liest die Ankündigungen mit `erwartet`), vor `events.json`

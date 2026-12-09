@@ -1,0 +1,204 @@
+/**
+ * Zusicherungen zu Preisaktionen (Daniel, 09.12.2026: Akiba Pass Shop, Banana Fish, Anime2You 1082439 „nur heute zu Sonderpreisen“,
+ * Ende 08.12.2026 23:59; der Extraktionslauf las den Artikel und lieferte 0 Vorschläge ohne Grund):
+ * - Extraktion: der Artikeltext ergibt einen Vorschlag der Art `aktion` (Ende „nur heute“ = Artikeltag, 23:59); ein Artikel mit
+ *   Aktionswörtern, aber ohne Vorschlag, und jeder ohne Grund stehen namentlich im Bericht;
+ * - Ablauf: läuft bis einschließlich 23:59 Berliner Zeit, um 00:00 nicht mehr; der Bau gibt Abgelaufenes nicht aus;
+ * - Anzeige (echter Disc-Bereich auf dem Mini-DOM, Banana-Fish-Daten aus `public/data`, Kopie): eigener Bereich mit Kopfzeile, die
+ *   Disc-Pillen führen zum Shop-Produkt ohne `ref=`, der Artikel steht nicht an der Pille; nach dem Ende ist der Bereich weg;
+ * - News: eine Meldung der Art `aktion` am Tag des Artikels mit dem Artikel als Quelle.
+ */
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import type { DiscAusgabe, Release, Title } from '../shared/types.ts'
+import { aktionFehler, aktionLaeuft, ohneAffiliate, type Preisaktion } from '../shared/preisaktion.ts'
+import { pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
+import { aktionsSignal } from './lib/anime2you-aktion.ts'
+import { ohneVorschlagZeilen } from './lib/anime2you-bericht.ts'
+import { aktionenFuerSeite, aktionenLaden, aktionMeldungen } from './lib/preisaktion-laden.ts'
+import { ROOT } from './lib/util.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
+ignoriereCss()
+const { DiscBereich } = await import('../web/src/components/detail/disc-bereich.tsx')
+const { newsSatz } = await import('../web/src/lib/news-text.ts')
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+/** Ein Artikeltext mit den Erkennungswörtern aus dem Befund zu 1082439 (der Wortlaut des Artikels ist in der Cloud nicht erreichbar). */
+const ARTIKEL = [
+  '»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen',
+  'Veröffentlicht: 2026-12-08',
+  '',
+  'Hinter Türchen 8 des Adventskalenders im Akiba Pass Shop stecken heute »Banana Fish«-Produkte zum Sonderpreis.',
+  'Die Rabattaktion läuft noch bis heute um 23:59 Uhr.',
+].join('\n')
+
+const VORSCHLAG = {
+  titel: 'Banana Fish',
+  art: 'aktion',
+  plattform: 'disc',
+  anbieter: 'Akiba Pass Shop',
+  sender: null,
+  datum: '2026-12-08',
+  uhrzeit: '23:59',
+  wochentage: null,
+  sprache: 'unklar',
+  folgen: null,
+  beginn: null,
+  produkte: ['Blu-ray Band 1', 'Limited Edition mit Sammelschuber'],
+  zitat: 'Hinter Türchen 8 des Adventskalenders im Akiba Pass Shop stecken heute »Banana Fish«-Produkte zum Sonderpreis. Die Rabattaktion läuft noch bis heute um 23:59 Uhr.',
+  unsicher: null,
+}
+const bezug = { text: ARTIKEL, titel: '»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen', veroeffentlicht: '2026-12-08' }
+
+console.log('\nExtraktion: Art aktion')
+{
+  const r = pruefeVorschlag(VORSCHLAG, bezug)
+  pruefe('der Artikel ergibt einen Vorschlag der Art aktion', 'ok' in r && r.ok.art === 'aktion', r)
+  pruefe('… mit Ende 08.12. 23:59 und beiden Produkten', 'ok' in r && r.ok.datum === '2026-12-08' && r.ok.uhrzeit === '23:59' && r.ok.produkte?.length === 2, r)
+  const tagDanach = pruefeVorschlag({ ...VORSCHLAG, datum: '2026-12-09' }, bezug)
+  pruefe('„nur heute“ trägt nur den Artikeltag, nicht den Tag danach', 'grund' in tagDanach, tagDanach)
+  const ohneWort = pruefeVorschlag({ ...VORSCHLAG, zitat: 'Die läuft noch bis heute um 23:59 Uhr im Akiba Pass Shop mit »Banana Fish«.' }, { ...bezug, text: `${ARTIKEL}\nDie läuft noch bis heute um 23:59 Uhr im Akiba Pass Shop mit »Banana Fish«.` })
+  pruefe('ohne Aktionswort im Zitat kein Vorschlag', 'grund' in ohneWort && /Aktionswort/.test(ohneWort.grund), ohneWort)
+  const mitAdresse = pruefeVorschlag({ ...VORSCHLAG, produkte: ['https://akibapassshop.de/products/x?ref=ANIME2YOU'] }, bezug)
+  pruefe('Produkte mit Adresse werden verworfen', 'grund' in mitAdresse, mitAdresse)
+  pruefe('aktionsSignal findet Sonderpreis, Türchen, Adventskalender, Rabatt', ['sonderpreis', 'türchen', 'adventskalender', 'rabatt'].every((w) => aktionsSignal(ARTIKEL).includes(w)), aktionsSignal(ARTIKEL))
+  pruefe('aktionsSignal: „im Angebot von Netflix“ ist keine Aktion', aktionsSignal('Die Serie ist ab sofort im Angebot von Netflix.').length === 0, aktionsSignal('Die Serie ist ab sofort im Angebot von Netflix.'))
+}
+
+console.log('\nBericht: kein Artikel verschwindet still')
+{
+  const zeilen = ohneVorschlagZeilen([
+    { artikelId: '1082439', titel: bezug.titel, signal: aktionsSignal(ARTIKEL) },
+    { artikelId: '900001', titel: 'Trailer', grund: 'Trailer ohne Deutschland-Bezug', signal: [] },
+    { artikelId: '900002', titel: 'Trailer 2', grund: 'Trailer ohne Deutschland-Bezug', signal: [] },
+  ]).join('\n')
+  pruefe('Zahl der Artikel ohne Vorschlag', zeilen.includes('Ohne Vorschlag: 3'), zeilen)
+  pruefe('nach Grund gezählt', zeilen.includes('Trailer ohne Deutschland-Bezug: 2'), zeilen)
+  pruefe('ohne Grund mit Kennung benannt', /ohne Grund: 1\*\* \(1082439\)/.test(zeilen), zeilen)
+  pruefe('Aktionswörter ohne Vorschlag namentlich', /Aktionswörter ohne Vorschlag: 1082439/.test(zeilen), zeilen)
+  pruefe('leer ohne Artikel', ohneVorschlagZeilen([]).length === 0)
+}
+
+const AKTION: Preisaktion = {
+  id: 'akiba-pass-shop-banana-fish-2026-12-08',
+  anbieter: 'Akiba Pass Shop',
+  titleIds: [100388],
+  beginn: '2026-12-08',
+  ende: '2026-12-08 23:59',
+  produkte: [
+    { name: 'Blu-ray Band 1', url: 'https://akibapassshop.de/products/26p06-01-banana-fish-bluray', disc: { art: 'vol', nummer: 1, limited: false } },
+    { name: 'Limited Edition mit Sammelschuber', url: 'https://akibapassshop.de/products/26p06-01-le-banana-fish-limited-edition-bluray', disc: { art: 'vol', nummer: 1, limited: true } },
+    { name: 'Acrylplatte' },
+  ],
+  quelle: 'https://www.anime2you.de/news/1082439/akiba-pass-shop-banana-fish-aktion/',
+  gemeldetAm: '2026-12-08',
+  zitat: '»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen',
+}
+/** Berliner Ortszeit im Dezember: UTC+1. */
+const ms = (iso: string): number => new Date(iso).getTime()
+
+console.log('\nAblauf und Adressen')
+{
+  pruefe('läuft am 08.12. um 18:00', aktionLaeuft(AKTION, ms('2026-12-08T18:00:00+01:00')))
+  pruefe('läuft am 08.12. um 23:59:59', aktionLaeuft(AKTION, ms('2026-12-08T23:59:59+01:00')))
+  pruefe('läuft nicht mehr am 09.12. um 00:00:00', !aktionLaeuft(AKTION, ms('2026-12-09T00:00:00+01:00')))
+  pruefe('läuft nicht vor dem Beginn (07.12. 23:59)', !aktionLaeuft(AKTION, ms('2026-12-07T23:59:00+01:00')))
+  pruefe('Bau gibt Abgelaufenes nicht aus', aktionenFuerSeite([AKTION], ms('2026-12-09T00:00:00+01:00')).length === 0 && aktionenFuerSeite([AKTION], ms('2026-12-08T23:00:00+01:00')).length === 1)
+  pruefe('ohneAffiliate entfernt ref=', ohneAffiliate('https://akibapassshop.de/products/x?ref=ANIME2YOU') === 'https://akibapassshop.de/products/x', ohneAffiliate('https://akibapassshop.de/products/x?ref=ANIME2YOU'))
+  pruefe('ohneAffiliate lässt andere Parameter stehen', ohneAffiliate('https://shop.de/p?variant=3&utm_source=x') === 'https://shop.de/p?variant=3')
+  const mitRef = aktionFehler({ ...AKTION, produkte: [{ name: 'x', url: 'https://akibapassshop.de/products/x?ref=ANIME2YOU' }] } as unknown as Record<string, unknown>)
+  pruefe('Handeintrag mit ref= ist ein Fehler', mitRef.some((f) => /Partner/.test(f)), mitRef)
+  const echt = aktionenLaden(ROOT)
+  pruefe('data/aktionen.yaml lädt, Banana Fish ist der erste Eintrag', echt[0]?.id === AKTION.id, echt.map((a) => a.id))
+  pruefe('keine Adresse in data/aktionen.yaml trägt ref=', echt.every((a) => a.produkte.every((p) => !p.url || !/[?&]ref=/i.test(p.url))))
+}
+
+/* Kopie aus `public/data/disc/4.json` (Kennung 100388) und `public/data/releases.json`, 09.12.2026. */
+const AUSGABEN = [
+  ['Vol. 2/2: Limited Edition', 'b', 't', '2026-11-06', 204654],
+  ['Vol. 2/2', 'b', 't', '2026-11-06', 204652],
+  ['Vol. 1/2: Limited Edition + Sammelschuber', 'b', 't', '2026-08-21', 204653],
+  ['Vol. 1/2', 'b', 't', '2026-08-21', 204651],
+] as unknown as DiscAusgabe[]
+const RELEASES = [
+  { slug: 'banana-fish-vol1', titleId: 100388, name: 'Banana Fish – Vol. 1', platform: 'disc', platformUrl: 'https://www.amazon.de/s?k=Banana%20Fish%20Anime%20Blu-ray', buyUrl: 'https://www.amazon.de/Banana-Fish-Staffel-Vol-1-Blu-ray/dp/B0H26RZXLW', releaseType: 'disc', publisher: 'peppermint anime', edition: 'Standard & Limited Edition, Blu-ray', schedule: { firstEpisodeDate: '2026-08-21' }, year: 2026, sources: ['https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/'] },
+  { slug: 'banana-fish-vol2', titleId: 100388, name: 'Banana Fish – Vol. 2', platform: 'disc', platformUrl: 'https://www.amazon.de/s?k=Banana%20Fish%20Anime%20Blu-ray', buyUrl: 'https://www.amazon.de/Banana-Fish-Staffel-Vol-2-Blu-ray/dp/B0H8T2VB68', releaseType: 'disc', publisher: 'peppermint anime', edition: 'Blu-ray', schedule: { firstEpisodeDate: '2026-11-06' }, year: 2026, sources: ['https://www.anime2you.de/news/1035826/amazon-22-blu-ray-neuheiten-vorbestellbar/'] },
+] as unknown as Release[]
+const TITEL = { id: 100388, slug: 'banana-fish-100388', titleDe: 'Banana Fish', titleRomaji: 'BANANA FISH', titleEn: 'BANANA FISH', format: 'TV' } as unknown as Title
+
+/* Die Seite lädt `aktionen.json` über fetch; hier aus der Kopie. */
+const fenster = globalThis as { fetch: unknown }
+fenster.fetch = async (adresse: string) => {
+  const aktionen = /aktionen\.json/.test(String(adresse))
+  return new Response(aktionen ? JSON.stringify([AKTION]) : '{}', {
+    status: aktionen ? 200 : 404,
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+
+async function zeige(jetzt: string) {
+  const zurueck = festeUhr(jetzt)
+  const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => {
+    wurzel.render(h(DiscBereich, { title: TITEL, today: jetzt.slice(0, 10), discAusgaben: AUSGABEN, discReleases: RELEASES, kaufwege: [] }))
+  })
+  await act(async () => {
+    await new Promise((r) => setImmediate(r))
+  })
+  const bereich = dom.wurzel.finde((k) => k.getAttribute('data-preisaktion') !== null)[0]
+  const links = (k: typeof bereich) => (k ? k.finde((a) => a.tagName === 'A').map((a) => a.getAttribute('href') ?? '') : [])
+  const ergebnis = {
+    bereich,
+    kopf: bereich?.finde((k) => k.getAttribute('data-aktion-kopf') !== null)[0]?.textContent ?? '',
+    text: bereich?.textContent ?? '',
+    aktionLinks: links(bereich),
+    aktionPillen: bereich?.finde((k) => k.getAttribute('data-aktion-pille') !== null).length ?? 0,
+    allePillen: dom.wurzel.finde((k) => k.getAttribute('data-disc-variante') !== null).length,
+    alleLinks: links(dom.wurzel as unknown as typeof bereich),
+  }
+  act(() => wurzel.unmount())
+  dom.entferne()
+  zurueck()
+  return ergebnis
+}
+
+console.log('\nAnzeige: Disc-Bereich von Banana Fish')
+{
+  const laeuft = await zeige('2026-12-08T18:00:00+01:00')
+  pruefe('08.12. 18:00: eigener Aktionsbereich', Boolean(laeuft.bereich))
+  pruefe('Kopfzeile nennt Shop und Ende', laeuft.kopf === 'Aktion bei Akiba Pass Shop bis 08.12. 23:59', laeuft.kopf)
+  pruefe('der Bereich sagt, was reduziert ist', laeuft.text.includes('Blu-ray Band 1, Limited Edition mit Sammelschuber, Acrylplatte'), laeuft.text)
+  pruefe('beide Vol.-1-Varianten stehen im Bereich und tragen die Marke', laeuft.aktionPillen === 2, laeuft.aktionPillen)
+  pruefe('Disc-Pillen führen zum Shop-Produkt', laeuft.aktionLinks.includes(AKTION.produkte[0]!.url!) && laeuft.aktionLinks.includes(AKTION.produkte[1]!.url!), laeuft.aktionLinks)
+  pruefe('keine Adresse im Disc-Bereich trägt ref=', laeuft.alleLinks.every((u) => !/[?&]ref=/i.test(u)), laeuft.alleLinks)
+  pruefe('der Artikel steht nicht an der Pille', laeuft.alleLinks.every((u) => !u.includes('anime2you.de/news/1082439')), laeuft.alleLinks)
+  pruefe('Vol. 2 bleibt außerhalb des Bereichs bei Amazon', laeuft.alleLinks.some((u) => u.includes('B0H8T2VB68')) && !laeuft.aktionLinks.some((u) => u.includes('B0H8T2VB68')), laeuft.alleLinks)
+  const vorbei = await zeige('2026-12-09T00:00:30+01:00')
+  pruefe('09.12. 00:00: kein Aktionsbereich mehr', !vorbei.bereich)
+  pruefe('… und keine Pille führt mehr zum Shop', vorbei.alleLinks.every((u) => !u.includes('akibapassshop.de')), vorbei.alleLinks)
+  pruefe('die Aktionspillen wandern, sie stehen nicht doppelt (gleich viele Pillen mit und ohne Aktion)', laeuft.allePillen === vorbei.allePillen, [laeuft.allePillen, vorbei.allePillen])
+}
+
+console.log('\nNews')
+{
+  const m = aktionMeldungen([TITEL], [AKTION])
+  pruefe('eine Meldung der Art aktion zum Titel', m.length === 1 && m[0]!.art === 'aktion' && m[0]!.titel.id === 100388, m.length)
+  pruefe('am Tag des Artikels, mit dem Artikel als Quelle', m[0]?.fallback === '2026-12-08' && m[0]?.quelle === AKTION.quelle && m[0]?.belege?.[0]?.url === AKTION.quelle)
+  pruefe('ohne Titel im Bestand keine Meldung', aktionMeldungen([], [AKTION]).length === 0)
+  const satz = m[0] ? newsSatz(m[0]) : ''
+  pruefe('Satz nennt Shop, Ende und Produkte', satz === 'Sonderpreise bei Akiba Pass Shop bis 08.12. 23:59: Blu-ray Band 1, Limited Edition mit Sammelschuber, Acrylplatte', satz)
+}
+
+if (verletzt) {
+  console.error(`\n${verletzt} Zusicherung(en) verletzt`)
+  process.exit(1)
+}
+console.log('\nPreisaktion: alle Zusicherungen erfüllt')

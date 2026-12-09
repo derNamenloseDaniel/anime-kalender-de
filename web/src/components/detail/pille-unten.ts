@@ -11,12 +11,7 @@ export function seitOhneDoppelung(datum: string | undefined, folgenAngabe: strin
   return datum && datum > today && folgenAngabe.includes(`ab ${formatDate(datum).slice(0, 6)}`) ? undefined : datum
 }
 
-/**
- * Die zweite Zeile einer Stream-Pille: Folgen, Stand der JustWatch-Angabe, Teilbereich, seit wann der Anbieter es führt; leer, wenn nichts davon gilt.
- * Mit `staffelAngabe` zählt die Zeile in Staffeln; ein Termin, der mitten im Titel beginnt (Horizonte Staffel 4 ab Folge 137), ist dann kein
- * „seit“ des ganzen Wegs — er steht schon als „Staffel 4 Fg. 1“ da.
- */
-export function pilleUnten({ title, s, releases, folgenAngabe, today, t, staffelAngabe }: {
+type PilleEingabe = {
   title: Title
   s: StreamLink
   releases: Release[]
@@ -24,15 +19,27 @@ export function pilleUnten({ title, s, releases, folgenAngabe, today, t, staffel
   today: string
   t: Translate
   staffelAngabe?: string
-}): string | undefined {
-  const folgen = staffelAngabe ?? folgenAngabe
+}
+
+/** Seit wann der Anbieter den Weg führt (belegter Termin), sofern weder Kasten noch Folgenangabe den Tag schon nennen. */
+function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe }: PilleEingabe): string | undefined {
   const seitReleases = staffelAngabe ? releases.filter((r) => (r.schedule?.firstEpisodeNumber ?? 1) <= 1) : releases
+  return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)
+}
+
+/**
+ * Die zweite Zeile einer Stream-Pille: Folgen, Stand der JustWatch-Angabe, Teilbereich, seit wann der Anbieter es führt; leer, wenn nichts davon gilt.
+ * Mit `staffelAngabe` zählt die Zeile in Staffeln; ein Termin, der mitten im Titel beginnt (Horizonte Staffel 4 ab Folge 137), ist dann kein
+ * „seit“ des ganzen Wegs — er steht schon als „Staffel 4 Fg. 1“ da.
+ */
+export function pilleUnten(e: PilleEingabe): string | undefined {
+  const { title, s, releases, folgenAngabe, today, t, staffelAngabe } = e
   return (
     [
-      folgen,
+      staffelAngabe ?? folgenAngabe,
       streamStatus(title, s, releases) === 'justwatch' ? t('detail.stand', { datum: formatDate(s.dubStand!) }) : '',
       s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).unten : '',
-      seitAbText(seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), folgen, today), today, t),
+      seitAbText(seitDerPille(e), today, t),
     ]
       .filter(Boolean)
       .join(' · ') || undefined

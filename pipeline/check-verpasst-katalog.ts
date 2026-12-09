@@ -92,6 +92,7 @@ pruefe('Serie nur aus Folgen ohne beide Namen: auch für Staffel 3 false', !staf
 const benannt = [mitNamen('GA', 'S', 'S', 1), mitNamen('GA', 'S', 'S', 2), mitNamen('GB', 'T', 'Staffel 4', 1), mitNamen('GB', 'T', 'Staffel 4', 2)]
 pruefe('Serie mit Namen: staffelImKatalog unverändert (1 bzw. 4)', staffelImKatalog(benannt, 'GA', 1) && staffelImKatalog(benannt, 'GB', 4) && !staffelImKatalog(benannt, 'GB', 1), benannt)
 pruefe('eine namenlose Folge unter benannten: Serie nicht eindeutig', !staffelImKatalog([...benannt.slice(0, 2), mitNamen('GA', undefined, undefined, 3)], 'GA', 1), 'gemischt')
+pruefe('Serie ohne jede Folge im Katalog: staffelImKatalog false', !staffelImKatalog(benannt, 'GZ', 1) && !staffelImKatalog([], 'GA', 1), 'leer')
 const ohneNamenBeob = katalogBeobachtungen(namenlos.map((f) => ({ ...f, verfuegbarAb: '2026-10-25T15:00:00.000Z' })), 'GA', 1, heute)
 pruefe('namenlose Folgen sind keine Sichtung der Staffel 1', ohneNamenBeob.length === 0, ohneNamenBeob)
 

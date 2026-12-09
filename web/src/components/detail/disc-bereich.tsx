@@ -4,6 +4,9 @@ import { anzeigeName } from '@shared/titles.ts'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { discAusgabenVon } from './disc-ausgaben.ts'
 import { DiscPillen } from './disc-pillen.tsx'
+import { useLaufendeAktionen } from '../../lib/aktionen-laden.ts'
+import { PreisaktionBereich } from './preisaktion-bereich.tsx'
+import { teileNachAktion } from './preisaktion-teilen.ts'
 import { gruppenVon, jahre, startOffen, variantenVon, type Art, type Variante } from './disc-varianten.ts'
 
 /*
@@ -77,13 +80,17 @@ export interface DiscBereichProps {
 
 export function DiscBereich({ title, today, discAusgaben, discReleases, kaufwege }: DiscBereichProps) {
   const { t } = useLang()
-  const alle = useMemo(() => variantenVon(discAusgabenVon(discAusgaben, discReleases, title), anzeigeName(title)), [discAusgaben, discReleases, title])
+  const varianten = useMemo(() => variantenVon(discAusgabenVon(discAusgaben, discReleases, title), anzeigeName(title)), [discAusgaben, discReleases, title])
+  const { teile, rest: alle } = teileNachAktion(varianten, useLaufendeAktionen(title.id))
   const gruppen = gruppenVon(alle)
   /* Die Zahl erst ab zwei Varianten: „1 Variante“ über einer Pille sagt nichts. */
-  const kopf = [alle.length > 1 ? t('disc.varianten', { n: alle.length }) : '', discReleases.map((r) => r.publisher).find(Boolean) ?? ''].filter(Boolean).join(' · ')
+  const kopf = [varianten.length > 1 ? t('disc.varianten', { n: varianten.length }) : '', discReleases.map((r) => r.publisher).find(Boolean) ?? ''].filter(Boolean).join(' · ')
   return (
     <div className="flex w-full flex-col gap-2">
       {kopf && <div data-disc-kopf className="text-t5 font-bold uppercase tracking-[.08em] text-ak-leise">{kopf}</div>}
+      {teile.map((teil) => (
+        <PreisaktionBereich key={teil.aktion.id} teil={teil} today={today} titel={{ id: title.id, name: anzeigeName(title) }} />
+      ))}
       {gruppen.map((g) => (
         /* Die aniSearch-Ausgaben kommen nach den Terminen; mit dem Schlüssel greift der Startzustand auch dann. */
         <Gruppe key={`${g.art}-${startOffen(alle, g.art)}`} art={g.art} liste={g.liste} kopf={gruppen.length > 1} offen={startOffen(alle, g.art)} today={today} titel={{ id: title.id, name: anzeigeName(title) }} />

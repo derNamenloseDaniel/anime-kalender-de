@@ -1,15 +1,53 @@
 {
-  "scrapedAt": "2026-12-09T04:17:04.830Z",
+  "scrapedAt": "2026-12-09T12:01:37.685Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 41,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 17,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 16,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 32,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 47,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "schon in einem Rubrik-Feed gelesen": 8,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
+      "articleUrl": "https://www.anime2you.de/news/1082862/akiba-pass-shop-acrion-fantasy-rabattaktion/",
+      "publishedAt": "2026-12-09",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-09",
+          "context": "zahlreiche Angebote zu Action- und Fantasy-Anime – allerdings nur am 9. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 50 Produkte zu So"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Limitierte Blu-ray-Edition der zweiten »Demon Slave«-Staffel vorgestellt",
+      "articleUrl": "https://www.anime2you.de/news/1082711/demon-slave-staffel-2-limited-edition-vorgestellt/",
+      "publishedAt": "2026-12-09",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-19",
+          "context": "erste Volume der zweiten Staffel erscheint nach aktueller Planung am 19. März 2027 als Blu-ray und umfasst die […] Der Beitrag Limitierte"
+        },
+        {
+          "month": "2027-03",
+          "context": "Produktbilder findet ihr weiter unten in diesem Artikel. Disc-Release ab März 2027 Das erste Volume der zweiten Staffel erscheint nach aktue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "»Banana Fish«-Blu-rays und -Merchandise nur heute zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1082439/akiba-pass-shop-banana-fish-aktion/",

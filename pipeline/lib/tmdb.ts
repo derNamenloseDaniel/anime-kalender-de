@@ -53,7 +53,7 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
   return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
 }
 
-/** TMDB-Anbieternamen → interne Plattform-ID. */
+/** TMDB-Anbieternamen → interne Plattform-ID. Die einzige Fassung; `bau/titel-hilfen.ts` und `lib/tmdb-titel-lookup.ts` reichen sie nur durch. */
 export function providerToPlatform(name: string): PlatformId | undefined {
   const n = name.toLowerCase().trim()
   // Nur ganze Wörter: „Artlife“, „RTL2 Pop“, „Rejoyn TV“ sind keine Plattform; „WOW Presents Plus“ ist nicht Sky WOW.

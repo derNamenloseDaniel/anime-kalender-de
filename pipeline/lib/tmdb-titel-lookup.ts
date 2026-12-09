@@ -1,7 +1,7 @@
 /** Abruf eines Titels bei TMDB (Suche, Detail, Freigaben, Anbieter); `holen` und `pause` sind einspeisbar, damit ein Test ohne Netz läuft. */
 import type { Fsk, PlatformId, Title } from '../../shared/types.ts'
 import { fetchJson, sleep, warn } from './util.ts'
-import { readOffers } from './tmdb.ts'
+import { providerToPlatform, readOffers } from './tmdb.ts'
 import { waehleBesten, type Bester, type SearchHit } from './tmdb-titel-treffer.ts'
 import { kinostartsDe, type ReleaseDatesAntwort } from './tmdb-kino-zuletzt.ts'
 import type { TmdbTitle } from '../fetch-tmdb-titles.ts'
@@ -16,21 +16,8 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
   return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
 }
 
-export function providerToPlatform(name: string): PlatformId | undefined {
-  const n = name.toLowerCase().trim()
-  // Nur ganze Wörter: „Artlife“, „RTL2 Pop“, „Rejoyn TV“ sind keine Plattform; „WOW Presents Plus“ ist nicht Sky WOW.
-  const wort = (w: string) => new RegExp(`(?<![a-z0-9])${w}(?![a-z0-9])`).test(n)
-  if (wort('crunchyroll')) return 'crunchyroll'
-  if (wort('netflix')) return 'netflix'
-  if (wort('disney')) return 'disneyplus'
-  if (wort('amazon') || wort('prime video')) return 'primevideo'
-  if (wort('animation digital network') || n === 'adn') return 'adn'
-  if (n === 'wow') return 'wow'
-  if (wort('joyn')) return 'joyn'
-  if (wort('rtl')) return 'rtlplus'
-  if (wort('aniverse')) return 'aniverse'
-  return undefined
-}
+/** Die Anbieter-Zuordnung steht an einer Stelle (`lib/tmdb.ts`); hier nur durchgereicht. */
+export { providerToPlatform }
 
 /** Seit diesem Tag sucht `lookup` nach einem Fehlschlag auch den Film; ältere Fehlschläge solcher Titel wurden nie so gesucht. */
 export const FILMSUCHE_SEIT = '2026-11-04'

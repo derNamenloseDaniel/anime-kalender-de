@@ -105,6 +105,14 @@ const STATUS_KLASSE: Record<Exclude<DubStatusArt, 'omu'>, string> = {
 }
 const STATUS_TEXT = { belegt: 'detail.statusDeutsch', jwDeutsch: 'detail.statusDeutsch', justwatch: 'detail.statusJustwatch', schwester: 'detail.statusSchwester', annahme: 'detail.statusAnnahme', anbieter: 'detail.statusAnbieter', offen: 'detail.statusOffen' } as const
 
+/** Form der Blase oben rechts an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
+const BLASE = 'absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)]'
+
+/* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
+function BlasenZwilling({ text }: { text: string }) {
+  return <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
+}
+
 /** Wahr, wenn der Kopf des Kastens „Sprache offen“ schon sagt (`kasten-marke.tsx`). */
 export const KopfSagtOffen = createContext(false)
 
@@ -116,16 +124,12 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
   const text = t(STATUS_TEXT[art])
   /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
   const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
-  /* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
   return (
     <>
-      <span
-        data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined}
-        className={`absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)] ${STATUS_KLASSE[art]}`}
-      >
+      <span data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined} className={`${BLASE} ${STATUS_KLASSE[art]}`}>
         {sichtbar}
       </span>
-      <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
+      <BlasenZwilling text={text} />
     </>
   )
 }

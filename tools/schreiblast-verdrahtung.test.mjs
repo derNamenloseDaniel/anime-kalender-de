@@ -40,7 +40,7 @@ test('Wachphase druckt die Schreiblast-Zeilen (Aufruf in laeufe-aufraeumen)', un
   mitFalschemGh((ordner, env) => {
     const r = lauf('laeufe-aufraeumen.mjs', ['--trocken', '--gesundheit', join(ordner, 'g.json'), '--schreiblast-speicher', join(ordner, 's.json')], env)
     assert.match(r.stdout, /^ALARM Schreiblast: Commits 70\/30$/m, r.stdout + r.stderr)
-    assert.match(r.stdout, /^ALARM Schreiblast: PRs 70\/20$/m)
+    assert.doesNotMatch(r.stdout, /Schreiblast: PRs/, '70 von 80 PRs sind unter dem Budget')
     assert.doesNotMatch(r.stdout, /Schreiblast: Läufe/, "70 von 500 Läufen sind unter dem Budget")
   })
 })

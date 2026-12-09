@@ -656,6 +656,7 @@ pipeline/check-patchnotes-vorrat.ts
 pipeline/check-patchnotes.ts
 pipeline/check-phasen-zustand.ts
 pipeline/check-phasenfolge.ts
+pipeline/check-pille-ab-blase.ts
 pipeline/check-pille-fuss-rand.ts
 pipeline/check-pille-nur-untertitel.ts
 pipeline/check-plattform-rang.ts
@@ -808,6 +809,7 @@ pipeline/check-staffelzaehlung.ts
 pipeline/check-staffelzitat.ts
 pipeline/check-stand-halten.ts
 pipeline/check-start-texte.ts
+pipeline/check-stream-ab-disc-kopf.ts
 pipeline/check-stream-pillen-sichtbar.ts
 pipeline/check-streaming-kleinfixes.ts
 pipeline/check-streaming-luecke-klassen.ts

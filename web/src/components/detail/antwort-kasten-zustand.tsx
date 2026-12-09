@@ -97,7 +97,7 @@ export function kastenKopfVon(w: KopfWunsch) {
   */
   /* „Auf Deutsch seit …“ der Zustände fertig und Film: Neuigkeit, Zukunft oder eine frühere Pille ersetzen die Zeile (`de-seit.ts`). */
   const deSeitNeben = !erstausgabeAlsNeuigkeit(title, today, releases) && deSeitZeigen(title, releases, today) ? deSeitZeile(title, T) : ''
-  return antwortKopf({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releases, folgenZahl, staffeln, deSeitNeben, title, anbieterSpanne })
+  return antwortKopf({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releases, folgenZahl, staffeln, deSeitNeben, title, anbieterSpanne, today })
 }
 
 /** Die Klassen der Kastenhülle: Mindesthöhe und Farbe (aus `AntwortKasten` herausgelöst). */

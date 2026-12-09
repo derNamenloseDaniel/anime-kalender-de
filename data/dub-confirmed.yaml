@@ -21978,6 +21978,29 @@
       checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   checkedAt: '2026-10-10'
   note: "Folgen 1–10 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, ar|Arabisch, hi|Hindi, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), ta|Tamil, te|Telugu, th|Thailändisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Tenaga und Ashinaga"
+# --- Daniel, 09.12.2026 (Bilder der Netflix-Seite): Folge 23 da, „Folge 24 – Verfügbar ab 12. Dezember“; Disney+ „wie Netflix auch 23 Folgen“ ---
+- anilistId: 195600
+  title: "Das Band der Unterwelt"
+  platform: netflix
+  url: https://www.netflix.com/title/82719204
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 23
+      dub: true
+  checkedAt: '2026-12-09'
+  note: "Folgen 1–23 im Angebot (Daniel, 09.12.2026, Bild der Netflix-Seite), Folge 24 ab 12.12.2026. Deutscher Ton gemessen bis Folge 15 (Meldung 10.10.2026); 16–23 wie die laufende deutsche Wochenserie."
+- anilistId: 195600
+  title: "Das Band der Unterwelt"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/browse/entity-8cc06990-0faf-4a7e-ac1f-fb74cb4b9286
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 23
+      dub: true
+  checkedAt: '2026-12-09'
+  note: "Disney+ führt 23 Folgen (Daniel, 09.12.2026: „disney+ hat wie netflix auch 23 folgen“). Deutscher Ton gemessen bis Folge 15 (Meldung 10.10.2026). Der Stand 1–15 war veraltet: Für Disney+ gibt es keinen Wochenplan und keinen Sammler, der den Beleg nachzieht."
 # --- Cartoon: Handbeleg Avatar: Die sieben Häfen, Daniel 11.10.2026 ---
 - anilistId: -284833
   title: "Avatar: Die sieben Häfen"

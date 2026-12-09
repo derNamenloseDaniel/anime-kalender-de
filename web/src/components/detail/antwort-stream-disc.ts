@@ -10,7 +10,7 @@ import { belegteBereiche, ungefaehr } from './antwort-regeln.ts'
  */
 export function streamAbDiscDeutsch(title: Title, releases: Release[], today: string, T: (k: string, v?: Record<string, string | number>) => string): string | undefined {
   const start = naechsterStreamStart(releases, today)
-  if (!start || !discSchonDeutsch(title, today)) return undefined
+  if (!start || !discSchonDeutsch(title, today, releases)) return undefined
   return T('antwort.streamAbDiscDeutsch', { datum: ungefaehr(formatDate(start.schedule!.firstEpisodeDate!), start.schedule?.estimated) })
 }
 
@@ -24,10 +24,12 @@ export function naechsterStreamStart(releases: Release[], today: string): Releas
 
 /**
  * Liegt die deutsche Fassung auf Disc schon vor? Belegt durch die aniSearch-Erstausgabe mit Marke „Synchronisiert“ bei einem Disc-Verlag
- * (erschienen, nicht erst angekündigt) oder durch einen Kaufweg mit deutscher Folgenspanne.
+ * (erschienen, nicht erst angekündigt) oder durch einen Kaufweg mit deutscher Folgenspanne, dessen Disc-Termin (gleiche Adresse) nicht in
+ * der Zukunft liegt — eine Vorbestellung ist noch nicht „schon auf Deutsch“ (Prüfer, PR 6377).
  */
-export function discSchonDeutsch(title: Title, today: string): boolean {
+export function discSchonDeutsch(title: Title, today: string, releases: Release[] = []): boolean {
   const e = title.deErstausgabe
   const erstausgabe = Boolean(e?.synchro && erstausgabeIstDiscWeg(e) && (!e.von || e.von <= today))
-  return erstausgabe || (title.watchLinks ?? []).some((w) => w.kind === 'buy' && belegteBereiche(w).some((r) => r.dub))
+  const kuenftig = (url: string) => releases.some((r) => r.releaseType === 'disc' && (r.buyUrl === url || r.platformUrl === url) && (r.schedule?.firstEpisodeDate ?? '') > today)
+  return erstausgabe || (title.watchLinks ?? []).some((w) => w.kind === 'buy' && belegteBereiche(w).some((r) => r.dub) && !kuenftig(w.url))
 }

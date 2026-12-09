@@ -1967,9 +1967,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "{ if (false) return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today) }",
-        "zeile": 28
+        "suche": "return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "{ if (false) return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today) }",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1985,9 +1985,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "seitOhneDoppelung(staffelAngabe ?? folgenAngabe, seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), today)",
-        "zeile": 28
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "seitOhneDoppelung(`${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), today)",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2003,9 +2003,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "seitOhneDoppelung(staffelAngabe ?? folgenAngabe, today)",
-        "zeile": 28
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "seitOhneDoppelung(`${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2021,9 +2021,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
         "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), today)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2039,9 +2039,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe)",
-        "zeile": 28
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`)",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2057,9 +2057,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "seitOhneDoppelung(staffelAngabe ?? folgenAngabe, staffelAngabe ?? folgenAngabe, today)",
-        "zeile": 28
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "seitOhneDoppelung(`${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2075,9 +2075,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
         "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), today)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2093,9 +2093,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
         "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), today, today)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2111,9 +2111,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, today)",
-        "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), staffelAngabe ?? folgenAngabe, staffelAngabe ?? folgenAngabe)",
-        "zeile": 28
+        "suche": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)",
+        "ersetze": "seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`)",
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2131,7 +2131,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(s.platform, title, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2149,7 +2149,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(s.platform, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2167,7 +2167,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2185,7 +2185,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, s.platform, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2203,7 +2203,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, s.platform, seitReleases)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2221,7 +2221,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(s.platform, s.platform, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2239,7 +2239,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, title, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2257,7 +2257,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, seitReleases, seitReleases, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2275,7 +2275,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, s.platform, s.platform, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2293,7 +2293,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, s.platform, s.kanal, s.kanal)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2311,7 +2311,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDatumFuerPille(title, s.platform, seitReleases, s.kanal)",
         "ersetze": "seitDatumFuerPille(title, s.platform, seitReleases, seitReleases)",
-        "zeile": 28
+        "zeile": 30
       }
     ],
     "tests": [
@@ -2329,7 +2329,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "return streamStatus(e.title, e.s, e.releases) === 'offen' ? abBlasenAngabe(seitDerPille(e), e.today, e.t) : undefined",
         "ersetze": "{ if (false) return streamStatus(e.title, e.s, e.releases) === 'offen' ? abBlasenAngabe(seitDerPille(e), e.today, e.t) : undefined }",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2347,7 +2347,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases) === 'offen' ? abBlasenAngabe(seitDerPille(e), e.today, e.t) : undefined",
         "ersetze": "streamStatus(e.title, e.s, e.releases) === 'offen' ? undefined : abBlasenAngabe(seitDerPille(e), e.today, e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2365,7 +2365,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases) === 'offen'",
         "ersetze": "streamStatus(e.title, e.s, e.releases) !== 'offen'",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2383,7 +2383,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.s, e.title, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2401,7 +2401,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.s, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2419,7 +2419,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.title, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2437,7 +2437,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.title, e.s)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2455,7 +2455,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.s, e.s, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2473,7 +2473,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.title, e.title, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2491,7 +2491,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.title, e.releases, e.releases)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2509,7 +2509,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "streamStatus(e.title, e.s, e.releases)",
         "ersetze": "streamStatus(e.title, e.s, e.s)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2527,7 +2527,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(e.today, seitDerPille(e), e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2545,7 +2545,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(e.today, e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2563,7 +2563,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(seitDerPille(e), e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2581,7 +2581,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(seitDerPille(e), e.today)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2599,7 +2599,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(e.today, e.today, e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2617,7 +2617,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(seitDerPille(e), seitDerPille(e), e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2635,7 +2635,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(seitDerPille(e), e.t, e.t)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2653,7 +2653,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "abBlasenAngabe(seitDerPille(e), e.today, e.t)",
         "ersetze": "abBlasenAngabe(seitDerPille(e), e.today, e.today)",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2671,7 +2671,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDerPille(e)",
         "ersetze": "seitDerPille()",
-        "zeile": 33
+        "zeile": 35
       }
     ],
     "tests": [
@@ -2689,7 +2689,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleAb(e) ? '' : seitAbText(seitDerPille(e), today, t)",
         "ersetze": "pilleAb(e) ? seitAbText(seitDerPille(e), today, t) : ''",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2707,7 +2707,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleAb(e)",
         "ersetze": "pilleAb()",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2725,7 +2725,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(today, seitDerPille(e), t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2743,7 +2743,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(today, t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2761,7 +2761,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(seitDerPille(e), t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2779,7 +2779,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(seitDerPille(e), today)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2797,7 +2797,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(today, today, t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2815,7 +2815,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(seitDerPille(e), seitDerPille(e), t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2833,7 +2833,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(seitDerPille(e), t, t)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2851,7 +2851,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitAbText(seitDerPille(e), today, t)",
         "ersetze": "seitAbText(seitDerPille(e), today, today)",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2869,7 +2869,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "seitDerPille(e)",
         "ersetze": "seitDerPille()",
-        "zeile": 48
+        "zeile": 50
       }
     ],
     "tests": [
@@ -2887,7 +2887,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "return { unten: pilleUnten(e), ab: pilleAb(e) }",
         "ersetze": "{ if (false) return { unten: pilleUnten(e), ab: pilleAb(e) } }",
-        "zeile": 57
+        "zeile": 59
       }
     ],
     "tests": [
@@ -2905,7 +2905,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "unten: pilleUnten(e)",
         "ersetze": "...{}",
-        "zeile": 57
+        "zeile": 59
       }
     ],
     "tests": [
@@ -2923,7 +2923,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleUnten(e)",
         "ersetze": "pilleUnten()",
-        "zeile": 57
+        "zeile": 59
       }
     ],
     "tests": [
@@ -2941,7 +2941,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "ab: pilleAb(e)",
         "ersetze": "...{}",
-        "zeile": 57
+        "zeile": 59
       }
     ],
     "tests": [
@@ -2959,7 +2959,7 @@
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleAb(e)",
         "ersetze": "pilleAb()",
-        "zeile": 57
+        "zeile": 59
       }
     ],
     "tests": [
@@ -2977,7 +2977,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" />",
         "ersetze": "{ if (false) return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" /> }",
-        "zeile": 113
+        "zeile": 117
       }
     ],
     "tests": [
@@ -2995,7 +2995,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3013,7 +3013,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3031,7 +3031,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3049,7 +3049,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3067,7 +3067,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3085,7 +3085,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3103,7 +3103,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3121,7 +3121,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3139,7 +3139,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 129
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3157,7 +3157,7 @@
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
         "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
-        "zeile": 142
+        "zeile": 146
       }
     ],
     "tests": [
@@ -4613,9 +4613,9 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "pillenAngaben({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })",
-        "ersetze": "pillenAngaben()",
-        "zeile": 138
+        "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })",
+        "ersetze": "pillenAngabenMitFolge()",
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4633,7 +4633,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "title",
         "ersetze": "...{}",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4651,7 +4651,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s",
         "ersetze": "...{}",
-        "zeile": 138,
+        "zeile": 139,
         "nr": 2
       }
     ],
@@ -4670,7 +4670,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "releases",
         "ersetze": "...{}",
-        "zeile": 138,
+        "zeile": 139,
         "nr": 1
       }
     ],
@@ -4689,7 +4689,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe",
         "ersetze": "...{}",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4707,7 +4707,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today",
         "ersetze": "...{}",
-        "zeile": 138,
+        "zeile": 139,
         "nr": 1
       }
     ],
@@ -4726,7 +4726,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "t",
         "ersetze": "...{}",
-        "zeile": 138,
+        "zeile": 139,
         "nr": 6
       }
     ],
@@ -4745,7 +4745,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe: staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "...{}",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4763,7 +4763,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, staffeln, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4781,7 +4781,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4799,7 +4799,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4817,7 +4817,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4835,7 +4835,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4853,7 +4853,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4871,7 +4871,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, s, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4889,7 +4889,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, staffeln, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4907,7 +4907,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, releases, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4925,7 +4925,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, s, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4943,7 +4943,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, today, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4961,7 +4961,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, releases, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4979,7 +4979,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t, t)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -4997,7 +4997,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today, today)",
-        "zeile": 138
+        "zeile": 139
       }
     ],
     "tests": [
@@ -5015,7 +5015,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />",
         "ersetze": "ab ? <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} /> : <AbBlase ab={ab} />",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5033,7 +5033,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, title, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5051,7 +5051,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5069,7 +5069,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5087,7 +5087,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5105,7 +5105,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, s, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5123,7 +5123,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, title, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5141,7 +5141,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases, releases)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5159,7 +5159,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s, s)",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5177,7 +5177,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "herkunft: s.herkunft",
         "ersetze": "...{}",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5195,7 +5195,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "...{}",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5213,7 +5213,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "s.dubQuelle === 'justwatch' ? undefined : s.dubStand",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5231,7 +5231,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch'",
         "ersetze": "s.dubQuelle !== 'justwatch'",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [
@@ -5249,7 +5249,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "beleg: s.dubBeleg",
         "ersetze": "...{}",
-        "zeile": 174
+        "zeile": 176
       }
     ],
     "tests": [

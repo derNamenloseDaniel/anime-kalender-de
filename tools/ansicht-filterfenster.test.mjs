@@ -24,7 +24,7 @@ const fenster = () => ({
   mehrHit: [44],
   fussUnten: 0,
 })
-const kleben = () => ({ fussUnten: 0 })
+const kleben = () => ({ fussUnten: 0.5 })
 const s5 = () => ({ hintergruende: ['rgba(0, 0, 0, 0)'], grund: 'rgb(1, 1, 1)', datenbank: true, streambarDa: true, streambarHoehe: 44, plattformZahlSichtbar: true, plattformName: 'Crunchyroll 12 Titel', schalterImFenster: false })
 const chips = () => ({ da: true, anzahl: 2, namen: ['Netflix ausgeschlossen, entfernen', 'Suche zurücksetzen'], flaeche: [44, 44], seitenUeberbreite: 0, reihen: 1, scrollbar: true, mobil: true })
 
@@ -39,7 +39,7 @@ function baueSeite(werte = () => ({})) {
       protokoll.push(`viewport ${g.width}x${g.height}`)
     },
     goto: async (url, opt) => {
-      if (url === 'about:blank') return
+      if (url === 'about:blank') return void protokoll.push('goto about:blank')
       route = url.startsWith('http://ak.test/#/woche') ? 'woche' : 'datenbank'
       protokoll.push(`goto ${url} ${opt?.waitUntil}`)
     },
@@ -47,7 +47,7 @@ function baueSeite(werte = () => ({})) {
       first: () => ({ click: async () => protokoll.push(`klick ${wahl}`) }),
       waitFor: async (o) => protokoll.push(`warte auf ${wahl} ${o.state}`),
     }),
-    waitForTimeout: async () => {},
+    waitForTimeout: async (ms) => protokoll.push(`warte ${ms}`),
     evaluate: async (fn, arg) => {
       const w = werte({ breite, route })
       protokoll.push(`messung ${fn.name} ${route} ${breite}${arg === undefined ? '' : ' arg=' + arg}`)
@@ -68,25 +68,35 @@ assert.deepEqual(r.abweichungen, [], 'heil: keine Abweichung')
 assert.equal(r.messungen.length, 8, '4 Breiten × 2 Routen')
 assert.deepEqual(r.messungen.map((m) => `${m.breite} ${m.route}`), BREITEN.flatMap((b) => [`${b} woche`, `${b} datenbank`]))
 assert.equal(r.messungen[0].hoehe, 800, 'Messung enthält die Fensterwerte')
-assert.equal(r.messungen[0].fussUnten, 0, 'und den Kleben-Wert (überschreibt den Fensterwert)')
+assert.equal(r.messungen[0].fussUnten, 0.5, 'und den Kleben-Wert (überschreibt den Fensterwert 0)')
 assert.deepEqual(heil.protokoll.filter((z) => z.startsWith('viewport')), BREITEN.map((b) => `viewport ${b}x800`))
 assert.deepEqual(
-  heil.protokoll.slice(0, 9),
+  heil.protokoll.slice(0, 18),
   [
     'viewport 320x800',
+    'goto about:blank',
     'goto http://ak.test/#/woche networkidle',
     'klick button[aria-controls="ak-filter"]',
     'warte auf #ak-filter visible',
+    'warte 1500',
     'messung messeFenster woche 320',
     'messung messeKleben woche 320',
     'messung messeS5 woche 320 arg=false',
+    'goto about:blank',
     'goto http://ak.test/#/datenbank networkidle',
     'klick button[aria-controls="ak-filter"]',
+    'warte auf #ak-filter visible',
+    'warte 1500',
+    'messung messeFenster datenbank 320',
+    'messung messeKleben datenbank 320',
+    'messung messeS5 datenbank 320 arg=true',
+    'goto about:blank',
   ],
   'Reihenfolge je Route; S5 bekommt „Datenbank?“',
 )
 assert.ok(heil.protokoll.includes('messung messeS5 datenbank 320 arg=true'))
 assert.equal(heil.protokoll.filter((z) => z === `goto ${VIELE} networkidle`).length, 4, 'zehn Filter auf einmal: je Breite einmal, mit genau dieser Adresse')
+assert.deepEqual(heil.protokoll.slice(18, 22), [`goto ${VIELE} networkidle`, 'warte 1500', 'messung messeChips datenbank 320', 'viewport 375x800'], 'danach die Chipzeile mit zehn Filtern, dann die nächste Breite')
 assert.equal(heil.protokoll.filter((z) => z.startsWith('messung messeChips')).length, 4)
 
 // Jede Zusicherung einzeln, an der Grenze und knapp darüber; je Aufruf nur eine Breite/Route weicht ab.
@@ -113,10 +123,13 @@ assert.deepEqual(await einzeln({ mehrHit: [44, 43] }), [`${WO}: „mehr Filter" 
 assert.deepEqual(await einzeln({}, { fussUnten: 1 }), [], 'Fuß 1 px über dem Rand ok')
 assert.deepEqual(await einzeln({}, { fussUnten: 1.5 }), [`${WO}: Fuß nicht am Fensterrand (2 / 0 px)`], 'Fuß nach dem Scrollen zu hoch')
 assert.deepEqual(await einzeln({ fussUnten: -1 }), [], 'Fuß ohne Scrollen 1 px unter dem Rand ok')
-assert.deepEqual(await einzeln({ fussUnten: -1.5 }), [`${WO}: Fuß nicht am Fensterrand (0 / -1 px)`], 'Fuß ohne Scrollen zu tief')
+assert.deepEqual(await einzeln({ fussUnten: -1.5 }), [`${WO}: Fuß nicht am Fensterrand (1 / -1 px)`], 'Fuß ohne Scrollen zu tief')
 assert.deepEqual(await einzeln({ ueberbreite: 2 }), [`${WO}: Fenster scrollt waagerecht (2 px)`])
 assert.deepEqual(await einzeln({}, {}, { hintergruende: ['rgb(9, 9, 9)'] }), [`${WO}: Schnellfläche hat eigene Farbe (rgb(9, 9, 9)), soll einfarbig wie das Fenster sein`], 'S5-Regel angeschlossen')
 assert.deepEqual(await einzeln({}, {}, {}, { da: false }), [`datenbank 375 px, viele Filter: keine Chipzeile für die gesetzten Filter`], 'Chipregel angeschlossen, Schlimmstfall-Adresse')
+
+// Reihenfolge innerhalb einer Route: Fenster-Abweichung vor S5-Abweichung.
+assert.deepEqual(await einzeln({ suche: 30 }, {}, { hintergruende: ['rgb(9, 9, 9)'] }), [`${WO}: Suchfeld unter 40 px (30)`, `${WO}: Schnellfläche hat eigene Farbe (rgb(9, 9, 9)), soll einfarbig wie das Fenster sein`])
 
 // Reihenfolge: je Breite erst Woche, dann Datenbank, dann die Chipzeile; Abweichungen in zwei Breiten landen unter ihrer Breite.
 const zwei = baueSeite(({ breite, route }) => (route === 'woche' && breite === 320 ? { m: { suche: 30 } } : breite === 440 && route === 'datenbank' ? { m: { ueberbreite: 1 } } : {}))

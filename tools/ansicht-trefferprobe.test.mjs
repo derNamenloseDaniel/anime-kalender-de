@@ -20,23 +20,23 @@ function baueSeite(messung) {
       protokoll.push(`medien ${o.colorScheme}`)
     },
     goto: async (url, opt) => {
-      if (url === 'about:blank') return
+      if (url === 'about:blank') return void protokoll.push('goto about:blank')
       route = url.replace('http://ak.test/#/', '')
       filter = false
       protokoll.push(`goto ${route} ${opt?.waitUntil}`)
     },
     locator: (wahl) => ({
       first: () => ({
-        waitFor: async (o) => protokoll.push(`warte auf ${wahl} ${o.state ?? ''}`.trim()),
+        waitFor: async (o) => protokoll.push(`warte auf ${wahl} ${JSON.stringify(o)}`),
         click: async () => {
           assert.equal(wahl, 'button[aria-controls="ak-filter"]')
           filter = true
           protokoll.push('klick Filter')
         },
       }),
-      waitFor: async (o) => protokoll.push(`warte auf ${wahl} ${o.state}`),
+      waitFor: async (o) => protokoll.push(`warte auf ${wahl} ${JSON.stringify(o)}`),
     }),
-    waitForTimeout: async () => {},
+    waitForTimeout: async (ms) => protokoll.push(`warte ${ms}`),
     evaluate: async (fn, arg) => {
       assert.equal(typeof fn, 'function')
       assert.equal(arg.ausnahmen, AUSNAHMEN, 'die benannten Ausnahmen gehen mit in die Messung')
@@ -61,7 +61,7 @@ assert.deepEqual(
   ['medien light', 'medien dark'],
   'hell = light, dunkel = dark',
 )
-const wege = heil.protokoll.filter((z) => z.startsWith('goto'))
+const wege = heil.protokoll.filter((z) => z.startsWith('goto') && z !== 'goto about:blank')
 assert.equal(wege.length, 14)
 assert.deepEqual(wege.slice(0, 7).map((z) => z.split(' ')[1]), ['woche', 'datenbank', 'monat', 'news', 'quellen', 'woche', 'datenbank'], 'Routen der sieben Zustände')
 assert.ok(wege.every((z) => z.endsWith(' networkidle')))
@@ -76,8 +76,35 @@ assert.deepEqual(messungen.slice(0, 7), [
   'messung woche light filter wurzel=#ak-filter',
   'messung datenbank light filter wurzel=#ak-filter',
 ])
-assert.ok(heil.protokoll.includes('warte auf #ak-filter visible'), 'wartet auf das offene Filterfenster')
-assert.ok(heil.protokoll.includes('warte auf header visible'), 'wartet auf den Kopf der Seite')
+assert.deepEqual(
+  heil.protokoll.slice(2, 19),
+  [
+    'goto about:blank',
+    'goto woche networkidle',
+    'warte auf header {"state":"visible","timeout":20000}',
+    'warte 2500',
+    'messung woche light wurzel=undefined',
+    'goto about:blank',
+    'goto datenbank networkidle',
+    'warte auf header {"state":"visible","timeout":20000}',
+    'warte 2500',
+    'messung datenbank light wurzel=undefined',
+    'goto about:blank',
+    'goto monat networkidle',
+    'warte auf header {"state":"visible","timeout":20000}',
+    'warte 2500',
+    'messung monat light wurzel=undefined',
+    'goto about:blank',
+    'goto news networkidle',
+  ],
+  'Ablauf je Zustand: leere Seite, Route, Kopf abwarten, 2,5 s Ruhe, Messung',
+)
+const filterAblauf = heil.protokoll.indexOf('messung woche light filter wurzel=#ak-filter')
+assert.deepEqual(
+  heil.protokoll.slice(filterAblauf - 4, filterAblauf + 1),
+  ['warte 2500', 'klick Filter', 'warte auf #ak-filter {"state":"visible"}', 'warte 1000', 'messung woche light filter wurzel=#ak-filter'],
+  'Filter-Zustand: nach der Ruhe öffnen, auf das Fenster warten, 1 s Ruhe, messen',
+)
 
 // Befunde und Leerlauf tragen Zustand und Thema; verschiedene Zahlen je Zustand landen unter dem richtigen Schlüssel.
 const faelle = baueSeite(({ route, thema, filter }) => {

@@ -49,6 +49,12 @@ assert.ok(!/⚠/.test(heil.aus), 'heil: keine Warnzeile')
 const KAPUTT = [
   ['Frame-Antworten werden ignoriert', [['amazon.js', "marke !== 'ak-prime-frame' && marke !== 'ak-prime-frame-leben'", 'true']], /Durchgang \(nachricht\): Ergebnis NICHT verbucht/],
   ['Kasten wird nie gebaut', [['amazon.js', 'ak-amazon-suchhinweis', 'ak-amazon-xx']], /⚠ Auf der Suchseite bleibt der Kasten leer/],
+  [
+    'Prime-Video-Seite ohne Titel baut keine Hülle',
+    [['amazon.js', "else if (!document.querySelector('.ak-amazon-suchhinweis') && seiteGehtUnsAn()) {", 'else if (false) {']],
+    /⚠ Auf der Prime-Video-Seite fehlt der Kasten — die Prüfliste ist nicht erreichbar\./,
+  ],
+  ['Suchseite baut keinen Suchhinweis', [['amazon.js', 'function zeigeSuchhinweis() {', 'function zeigeSuchhinweis() { return false']], /⚠ Auf der Suchseite bleibt der Kasten leer/],
   ['Melde-Zeile fehlt', [['amazon.js', "kastenKnopf('Nicht bei Prime — melden'", "kastenKnopf('Melden'"]], /⚠ Auf der leeren Suche fehlt „Nicht bei Prime — melden“\./],
   [
     'Geduldsfrist beginnt beim Skriptstart',

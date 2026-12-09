@@ -24,78 +24,91 @@ const ohne = { steht: false, zuFrueh: false, bleibt: false }
 const gut = { steht: true, zuFrueh: false, bleibt: false }
 const nZeilen = (n, ab = {}) => Array.from({ length: n }, (_, i) => ab[i] ?? ohne)
 
-/**
- * Attrappe. `saison`: Karten-Modelle der Zeilen auf der Saison-Seite; `panels`: id → Modelle der Kacheln im Panel (fehlt = kein Panel);
- * `verdeckt`: Zeilen (Name:Index), deren Zeigerpunkt der Kopf verdeckt.
- */
-function baueSeite({ saison = [], panels = {}, verdeckt = [] }) {
-  const protokoll = []
-  let ort = ''
-  let stufe = 'weg'
-  let aktiv = null // Modell der Zeile unter dem Zeiger
-  let liste = []
-  let verlassen = null // Modell der Zeile, die der Zeiger zuletzt verlassen hat
-  const zeilenVon = () => (ort === 'saison' ? saison : (panels[ort.replace('datenbank?t=', '')] ?? []))
-  const zeile = (i) => ({
+/** Die Orte der Attrappe: Zeigerzustand (`z.stufe`: drauf, frueh, weg), Zeile unter und zuletzt verlassen vom Zeiger, Modelle je Seite. */
+function baueZeile(z, i) {
+  return {
     boundingBox: async () => ({ x: 10, y: 100 + i * 50, width: 200, height: 40 }),
     evaluate: async (fn, p) => {
       if ('ruhe' in p) return undefined
-      return !verdeckt.includes(`${ort}:${i}`)
+      z.protokoll.push(`prüfe ${z.ort} ${i} ${p.x},${p.y}`)
+      return !z.verdeckt.includes(`${z.ort}:${i}`)
     },
-  })
+  }
+}
+
+const warteMitTimeout = (z, text) => async (o) => {
+  z.protokoll.push(`${text} ${JSON.stringify(o)}`)
+  if (z.timeoutsFehlen) throw new Error('Timeout')
+}
+
+/** `seite.locator(wahl)` der Attrappe: Karte, Zeilenlisten (Saison, Panel) und das Panel. */
+function baueLocator(z, wahl) {
+  if (wahl === KARTE) {
+    return {
+      count: async () => (z.stufe === 'frueh' ? Number(z.aktiv.zuFrueh) : z.stufe === 'weg' ? Number(Boolean(z.verlassen?.bleibt)) : 0),
+      first: () => ({
+        waitFor: async (o) => {
+          assert.deepEqual(o, { state: 'visible', timeout: 600 }, 'Frist 600 ms')
+          if (!z.aktiv.steht) throw new Error('Timeout')
+        },
+      }),
+    }
+  }
+  if (wahl === SAISON || wahl === PANEL_ZEILEN) {
+    return {
+      count: async () => z.zeilenVon().length,
+      nth: (i) => baueZeile(z, i),
+      first: () => ({ waitFor: warteMitTimeout(z, 'warte auf Kachel') }),
+    }
+  }
+  if (wahl === '[data-panel]') {
+    return {
+      count: async () => (z.panels[z.ort.replace('datenbank?t=', '')] ? 1 : 0),
+      getByText: () => ({ first: () => ({ scrollIntoViewIfNeeded: warteMitTimeout(z, `scroll ${z.ort}`) }) }),
+      locator: (s) => {
+        assert.equal(s, 'button[data-hover-zeile]')
+        return { count: async () => z.zeilenVon().length }
+      },
+    }
+  }
+  throw new Error(`unerwartete Wahl ${wahl}`)
+}
+
+/**
+ * Attrappe. `saison`: Karten-Modelle der Zeilen auf der Saison-Seite; `panels`: id → Modelle der Kacheln im Panel (fehlt = kein Panel);
+ * `verdeckt`: Zeilen (Name:Index), deren Zeigerpunkt der Kopf verdeckt; `timeoutsFehlen`: Scrollen und Warten auf Kacheln laufen in ein Timeout.
+ */
+function baueSeite({ saison = [], panels = {}, verdeckt = [], timeoutsFehlen = false }) {
+  const z = { protokoll: [], ort: '', stufe: 'weg', aktiv: null, verlassen: null, panels, verdeckt, timeoutsFehlen }
+  z.zeilenVon = () => (z.ort === 'saison' ? saison : (panels[z.ort.replace('datenbank?t=', '')] ?? []))
   const seite = {
     goto: async (url, opt) => {
-      if (url === 'about:blank') return
-      ort = url.replace('http://ak.test/#/', '')
-      protokoll.push(`goto ${ort} ${opt?.waitUntil}`)
+      if (url === 'about:blank') return void z.protokoll.push('goto about:blank')
+      z.ort = url.replace('http://ak.test/#/', '')
+      z.protokoll.push(`goto ${z.ort} ${opt?.waitUntil}`)
     },
     waitForTimeout: async (ms) => {
-      if (ms === 40) stufe = 'frueh'
+      z.protokoll.push(`warte ${ms}`)
+      if (ms === 40) z.stufe = 'frueh'
     },
     mouse: {
       move: async (x, y) => {
+        z.protokoll.push(`maus ${x},${y}`)
         if (x === 2) {
-          verlassen = aktiv
-          aktiv = null
-          stufe = 'weg'
+          z.verlassen = z.aktiv
+          z.aktiv = null
+          z.stufe = 'weg'
           return
         }
         const i = Math.round((y - 120) / 50)
-        liste = zeilenVon()
-        aktiv = liste[i]
-        protokoll.push(`zeiger ${ort} zeile ${i} bei ${x},${y}`)
-        stufe = 'drauf'
+        z.aktiv = z.zeilenVon()[i]
+        z.protokoll.push(`zeiger ${z.ort} zeile ${i} bei ${x},${y}`)
+        z.stufe = 'drauf'
       },
     },
-    locator: (wahl) => {
-      if (wahl === KARTE) {
-        return {
-          count: async () => (stufe === 'frueh' ? Number(aktiv.zuFrueh) : stufe === 'weg' ? Number(Boolean(verlassen?.bleibt)) : 0),
-          first: () => ({
-            waitFor: async (o) => {
-              assert.deepEqual(o, { state: 'visible', timeout: 600 }, 'Frist 600 ms')
-              if (!aktiv.steht) throw new Error('Timeout')
-            },
-          }),
-        }
-      }
-      if (wahl === SAISON || wahl === PANEL_ZEILEN) {
-        return { count: async () => zeilenVon().length, nth: (i) => zeile(i), first: () => ({ waitFor: async () => {} }) }
-      }
-      if (wahl === '[data-panel]') {
-        return {
-          count: async () => (panels[ort.replace('datenbank?t=', '')] ? 1 : 0),
-          getByText: () => ({ first: () => ({ scrollIntoViewIfNeeded: async () => {} }) }),
-          locator: (s) => {
-            assert.equal(s, 'button[data-hover-zeile]')
-            return { count: async () => zeilenVon().length }
-          },
-        }
-      }
-      throw new Error(`unerwartete Wahl ${wahl}`)
-    },
+    locator: (wahl) => baueLocator(z, wahl),
   }
-  return { seite, protokoll }
+  return { seite, protokoll: z.protokoll }
 }
 
 const woche = (...ids) => writeFileSync(join(wurzel, 'dist', 'data', 'woche.json'), JSON.stringify({ titles: ids.map((id) => (typeof id === 'object' ? id : { id, coverImage: 'c.jpg' })) }))
@@ -109,8 +122,30 @@ try {
   // Heil: erste Zeile der Saison hat die Karte, Panel von Titel 3 zeigt Kacheln mit Karte → keine Befunde; Reihenfolge und Adressen.
   const heil = await lauf({ saison: nZeilen(3, { 0: gut }), panels: { 3: nZeilen(2, { 1: gut }) } }, { id: 1 }, 2, 3, 4)
   assert.deepEqual(heil.befunde, [])
-  assert.deepEqual(heil.protokoll.filter((z) => z.startsWith('goto')), ['goto saison networkidle', 'goto datenbank?t=2 networkidle', 'goto datenbank?t=3 networkidle'], 'Titel ohne Cover entfallen, bei der ersten Kachel-Seite ist Schluss')
-  assert.ok(heil.protokoll.includes('zeiger saison zeile 0 bei 50,120'), 'Zeiger 40 px in die Zeile (Mitte, höchstens 40), mittig in der Höhe')
+  assert.deepEqual(heil.protokoll.filter((z) => z.startsWith('goto') && z !== 'goto about:blank'), ['goto saison networkidle', 'goto datenbank?t=2 networkidle', 'goto datenbank?t=3 networkidle'], 'Titel ohne Cover entfallen, bei der ersten Kachel-Seite ist Schluss')
+  assert.deepEqual(
+    heil.protokoll.slice(0, 10),
+    [
+      'goto about:blank',
+      'goto saison networkidle',
+      'warte 2500',
+      'maus 2,2',
+      'warte 200',
+      'prüfe saison 0 50,120',
+      'maus 50,120',
+      'zeiger saison zeile 0 bei 50,120',
+      'warte 40',
+      'maus 2,2',
+    ],
+    'Ablauf an der ersten Saison-Zeile: 2,5 s Ruhe, Zeiger weg, 200 ms, Verdeckung am Zeigerpunkt prüfen, Zeiger drauf, 40 ms, Zeiger weg',
+  )
+  assert.equal(heil.protokoll[10], 'warte 200', 'nach dem Verlassen 200 ms')
+  assert.deepEqual(
+    heil.protokoll.filter((z) => z.startsWith('scroll') || z.startsWith('warte auf Kachel')),
+    ['scroll datenbank?t=3 {"timeout":4000}', 'warte auf Kachel {"state":"attached","timeout":4000}'],
+    'nur Panels bekommen Scroll und Warten (Titel 2 hat keins), mit 4 s',
+  )
+  assert.ok(heil.protokoll.includes('warte 800'), 'nach dem Öffnen eines Panels 800 ms')
   assert.ok(heil.protokoll.includes('zeiger datenbank?t=3 zeile 0 bei 50,120'), 'erste Panel-Zeile ohne Karte, zweite mit')
   assert.ok(heil.protokoll.includes('zeiger datenbank?t=3 zeile 1 bei 50,170'))
 
@@ -148,6 +183,18 @@ try {
   assert.deepEqual(dreizehnter.befunde, ['Ähnliche Titel: kein Panel der Stichprobe zeigte Kacheln mit Cover'])
   const zwoelfter = await lauf({ saison: nZeilen(1, { 0: gut }), panels: { 12: nZeilen(1, { 0: gut }) } }, ...ids)
   assert.deepEqual(zwoelfter.befunde, [], 'der zwölfte Titel zählt noch')
+
+  // Laufen Scrollen und Warten auf Kacheln in ein Timeout, geht die Probe trotzdem weiter (die Zählung danach entscheidet).
+  const egal = await lauf({ saison: nZeilen(1, { 0: gut }), panels: { 3: nZeilen(1, { 0: gut }) }, timeoutsFehlen: true }, 3)
+  assert.deepEqual(egal.befunde, [])
+  assert.equal(egal.protokoll.filter((z) => z.startsWith('scroll') || z.startsWith('warte auf Kachel')).length, 2, 'beide Timeouts wurden ausgelöst und abgefangen')
+
+  // Beide Teilproben schlagen an: erst die Saison-Karte, dann „Ähnliche Titel“.
+  const beide = await lauf({ saison: nZeilen(1), panels: {} }, 3)
+  assert.deepEqual(beide.befunde, ['Saison-Karte: keine der ersten 1 Zeilen bekam bei Mausbewegung eine Karte', 'Ähnliche Titel: kein Panel der Stichprobe zeigte Kacheln mit Cover'])
+
+  // Ein Titel ohne Panel bekommt weder Scroll noch Warten.
+  assert.deepEqual(keinPanel.protokoll.filter((z) => z.startsWith('scroll') || z.startsWith('warte auf Kachel')), [], 'ohne Panel kein Scrollen')
 
   // Eine vom Kopf verdeckte Zeile bricht ab (Fehler, kein stilles Grün).
   woche(3)

@@ -77,6 +77,11 @@ assert.deepEqual(await messeDuell(eckigO.seite, eckigO.lesePixel), ['ohne: unter
 const verschoben = baueSeite({ farben: gut, rechteck: (z) => (z === 'verliert' ? { ...RECHTECK, height: 81.4 } : RECHTECK) })
 assert.deepEqual(await messeDuell(verschoben.seite, verschoben.lesePixel), ['verliert: Unterkante der Karte verschiebt sich (181 → 182)'])
 
+// Gerundet wird zur nächsten ganzen Zahl, nicht nach unten oder oben: 180,3 → 180 und 181,3 → 181 (hier oben/unten wären 181 → 182), 180,7 → 181 steht oben.
+const kante = { ...RECHTECK, height: 80 }
+const verschoben2 = baueSeite({ farben: gut, rechteck: (z) => (z === 'verliert' ? { ...kante, height: 81 } : kante) })
+assert.deepEqual(await messeDuell(verschoben2.seite, verschoben2.lesePixel), ['verliert: Unterkante der Karte verschiebt sich (180 → 181)'])
+
 // Fehlt die Karte, wirft das Warten: der Fehler dringt durch (kein stilles „keine Fehler“).
 const keine = baueSeite({ farben: gut })
 keine.seite.locator = () => ({ waitFor: async () => Promise.reject(new Error('Timeout 10000ms')), evaluate: async () => {} })

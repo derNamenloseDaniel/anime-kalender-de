@@ -11,16 +11,20 @@
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { DiscAusgabe, Release, Title } from '../shared/types.ts'
-import { aktionFehler, aktionLaeuft, berlinMs, bisZumEnde, endeKurz, laufendeAktionen, ohneAffiliate, produktPasst, type Preisaktion } from '../shared/preisaktion.ts'
+import { AKTION_UNGEPRUEFT, aktionFehler, aktionLaeuft, berlinMs, bisZumEnde, endeKurz, laufendeAktionen, ohneAffiliate, produktPasst, type Preisaktion } from '../shared/preisaktion.ts'
 import { pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
 import { aktionsSignal, leseAktion, pruefeAktion } from './lib/anime2you-aktion.ts'
 import { ohneVorschlagZeilen } from './lib/anime2you-bericht.ts'
 import { aktionenFuerSeite, aktionenLaden, aktionMeldungen } from './lib/preisaktion-laden.ts'
 import { ROOT } from './lib/util.ts'
+import { baueNews, type NewsHistorie } from './lib/news.ts'
+import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { newsSatz as mailSatz } from '../worker/src/mail-abschnitte.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
 ignoriereCss()
 const { DiscBereich } = await import('../web/src/components/detail/disc-bereich.tsx')
+const { PreisaktionBereich } = await import('../web/src/components/detail/preisaktion-bereich.tsx')
 const { newsSatz } = await import('../web/src/lib/news-text.ts')
 
 let verletzt = 0
@@ -248,6 +252,42 @@ console.log('\nNews')
   pruefe('ohne Titel im Bestand keine Meldung', aktionMeldungen([], [AKTION]).length === 0)
   const satz = m[0] ? newsSatz(m[0]) : ''
   pruefe('Satz nennt Shop, Ende und Produkte', satz === 'Sonderpreise bei Akiba Pass Shop bis 08.12. 23:59: Blu-ray Band 1, Limited Edition mit Sammelschuber, Acrylplatte', satz)
+  pruefe('ohne unsicher kein Hinweis', m[0]?.hinweis === undefined, m[0]?.hinweis)
+  const mail = m[0] ? mailSatz(m[0]) : ''
+  pruefe('Mail: derselbe Satz wie die Seite', mail === satz, mail)
+  const unsicher = aktionMeldungen([TITEL], [{ ...AKTION, unsicher: 'nicht gegengelesen' }])[0]
+  pruefe('unsicher: die Meldung trägt den Hinweis (News und Panel zeigen hinweis)', unsicher?.hinweis === AKTION_UNGEPRUEFT, unsicher?.hinweis)
+  pruefe('unsicher: die Mail nennt den Hinweis', unsicher ? mailSatz(unsicher).endsWith(`(${AKTION_UNGEPRUEFT})`) : false, unsicher && mailSatz(unsicher))
+}
+
+console.log('\nVerdrahtung: baueNews und Kennungs-Übersetzung')
+{
+  const zurueck = festeUhr('2026-12-09T12:00:00+01:00')
+  const news = baueNews([{ ...TITEL, streams: [] }], [], [], [], { zuerst: {} } as NewsHistorie, [], [], new Set(), [], [{ ...AKTION, unsicher: 'x' }])
+  zurueck()
+  const eintrag = news.find((e) => e.titelId === 100388 && e.meldungen.some((x) => x.art === 'aktion'))
+  pruefe('baueNews: Meldung der Art aktion am 08.12. für Banana Fish', eintrag?.am === '2026-12-08', news.map((e) => [e.am, e.titelId, e.meldungen.map((x) => x.art)]))
+  pruefe('baueNews: Hinweis bleibt an der Meldung', eintrag?.meldungen.find((x) => x.art === 'aktion')?.hinweis === AKTION_UNGEPRUEFT)
+  const uebersetzt = uebersetzeDatei('aktionen.json', [{ ...AKTION, titleIds: [100388, 900001] }], (id) => id + 1000) as Preisaktion[]
+  pruefe('aktionen.json: titleIds werden in die Ausgabe-Kennung übersetzt', JSON.stringify(uebersetzt[0]?.titleIds) === '[101388,901001]', uebersetzt[0]?.titleIds)
+  pruefe('aktionen.json: übrige Felder bleiben', uebersetzt[0]?.ende === AKTION.ende && uebersetzt[0]?.produkte.length === AKTION.produkte.length)
+}
+
+console.log('\nAnzeige: unsichere Aktion gekennzeichnet')
+{
+  const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  const teil = (unsicher?: string) => ({ aktion: { ...AKTION, ...(unsicher ? { unsicher } : {}) }, varianten: [], ohneVariante: [] })
+  const zaehle = async (unsicher?: string) => {
+    await act(async () => wurzel.render(h(PreisaktionBereich, { teil: teil(unsicher), today: '2026-12-08', titel: { id: 100388, name: 'Banana Fish' } })))
+    return dom.wurzel.finde((k) => k.getAttribute('data-aktion-ungeprueft') !== null).map((k) => k.textContent)
+  }
+  const mit = await zaehle('nicht gegengelesen')
+  pruefe('mit unsicher: Zeile „nicht gegengelesen“ im Bereich', mit.length === 1 && /gegengelesen/.test(mit[0]!), mit)
+  const ohne = await zaehle()
+  pruefe('ohne unsicher: keine solche Zeile', ohne.length === 0, ohne)
+  act(() => wurzel.unmount())
+  dom.entferne()
 }
 
 if (verletzt) {

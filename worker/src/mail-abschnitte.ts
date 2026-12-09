@@ -145,7 +145,7 @@ export function newsSatz(m: NewsMeldung): string {
     case 'offiziell':
       return `Offizielle Website: ${OFFIZIELL_SATZ[m.kategorie ?? 'termin']}`
     case 'aktion':
-      return `Sonderpreise bei ${anbieter} bis ${m.bisZeit ? endeKurz(m.bisZeit) : ''}: ${m.ausgabe ?? ''}`
+      return `Sonderpreise bei ${anbieter} bis ${m.bisZeit ? endeKurz(m.bisZeit) : ''}: ${m.ausgabe ?? ''}${m.hinweis ? ` (${m.hinweis})` : ''}`
     case 'disc':
       return m.ausgabe ? `${m.ausgabe} erscheint am ${datum} auf Disc` : `Erscheint am ${datum} auf Disc`
     case 'kino':

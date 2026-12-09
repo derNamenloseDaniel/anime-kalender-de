@@ -35,6 +35,11 @@ export function PreisaktionBereich({ teil, today, titel }: { teil: AktionsTeil; 
             {t('aktion.kopf', werte)}
           </span>
           <span className="text-t4 text-ak-text">{reduziertText(aktion)}</span>
+          {aktion.unsicher && (
+            <span data-aktion-ungeprueft className="text-t5 text-ak-leise">
+              {t('aktion.ungeprueft')}
+            </span>
+          )}
         </div>
       </div>
       {teil.varianten.length > 0 && <DiscPillen liste={teil.varianten} today={today} titel={titel} aktion={{ hinweis, zeichen: <AktionZeichen /> }} />}

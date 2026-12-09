@@ -401,6 +401,7 @@ export const TEXTE_SPAET = {
   'news.kurz.aktion': 'Aktion bei {anbieter} bis {bis}',
   'aktion.kopf': 'Aktion bei {anbieter} bis {bis}',
   'aktion.pille': 'Aktion bei {anbieter} bis {bis}, Preis im Shop',
+  'aktion.ungeprueft': 'Einzelheiten noch nicht an der Quelle gegengelesen',
   'news.angekRhythmus': 'Bis {datum} wöchentlich {zahl} neue Folgen bei {anbieter}',
   'news.kurz.angekRhythmus': '{zahl} Fg. pro Woche bis {datum} · {anbieter}',
   'news.nachgetragen': 'Folge {von} erschien am {datum} bei {anbieter} mit deutscher Synchro',

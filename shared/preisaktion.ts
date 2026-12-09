@@ -48,6 +48,9 @@ export interface Preisaktion {
   unsicher?: string
 }
 
+/** Kennzeichnung einer Aktion mit `unsicher` in News und Mail (Prüfer 09.12.2026: Unsicheres kennzeichnen, nicht als Tatsache zeigen). */
+export const AKTION_UNGEPRUEFT = 'Einzelheiten (Produkte, Uhrzeit) noch nicht an der Quelle gegengelesen.'
+
 /** Partner- und Werbe-Zusätze, die nie in eine Adresse der Seite gehören. */
 const PARTNER = /^(?:ref|tag|aff|affiliate|partner|utm_[a-z]+|campaign|ascsubtag)$/i
 

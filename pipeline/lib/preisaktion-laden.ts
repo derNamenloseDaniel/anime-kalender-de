@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import type { NewsMeldung, Title } from '../../shared/types.ts'
 import { hostVon } from '../../shared/quelle.ts'
-import { aktionFehler, aktionLaeuft, berlinMs, type Preisaktion } from '../../shared/preisaktion.ts'
+import { AKTION_UNGEPRUEFT, aktionFehler, aktionLaeuft, berlinMs, type Preisaktion } from '../../shared/preisaktion.ts'
 
 export const AKTIONEN_DATEI = 'data/aktionen.yaml'
 
@@ -49,6 +49,7 @@ export function aktionMeldungen(
           bisZeit: a.ende,
           ausgabe: a.produkte.map((p) => p.name).join(', '),
           quelle: a.quelle,
+          ...(a.unsicher ? { hinweis: AKTION_UNGEPRUEFT } : {}),
           belege: [{ url: a.quelle, name: hostVon(a.quelle), veroeffentlichtAm: a.gemeldetAm }],
         },
       ]

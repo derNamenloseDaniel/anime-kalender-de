@@ -1,5 +1,5 @@
 import { type KatalogEintrag, type AniListMedia } from '../lib/anilist.ts'
-import { type Fsk, type Title, type StreamLink, type DubConfidence, type PlatformId } from '../../shared/types.ts'
+import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../../shared/types.ts'
 import { type AdnBlock } from '../lib/adn.ts'
 import {
   TAG_AS_GENRE_MIN_RANK,
@@ -468,25 +468,10 @@ export function titleFromMedia(media: AniListMedia, confidence: DubConfidence): 
 }
 
 /**
- * TMDB-Anbietername → unsere Plattform. Dieselbe Zuordnung wie im Abrufskript,
- * hier noch einmal gebraucht, weil der Build entscheidet, was als Plattform
- * und was als schlichter Verweis erscheint.
+ * TMDB-Anbietername → unsere Plattform. Die Zuordnung steht an einer Stelle (`lib/tmdb.ts`) und wird hier
+ * unter dem alten Namen durchgereicht, weil der Build entscheidet, was als Plattform und was als schlichter Verweis erscheint.
  */
-export function providerToPlatform(name: string): PlatformId | undefined {
-  const n = name.toLowerCase().trim()
-  // Nur ganze Wörter: „Artlife“, „RTL2 Pop“, „Rejoyn TV“ sind keine Plattform; „WOW Presents Plus“ ist nicht Sky WOW.
-  const wort = (w: string) => new RegExp(`(?<![a-z0-9])${w}(?![a-z0-9])`).test(n)
-  if (wort('crunchyroll')) return 'crunchyroll'
-  if (wort('netflix')) return 'netflix'
-  if (wort('disney')) return 'disneyplus'
-  if (wort('amazon') || wort('prime video')) return 'primevideo'
-  if (wort('animation digital network') || n === 'adn') return 'adn'
-  if (n === 'wow') return 'wow'
-  if (wort('joyn')) return 'joyn'
-  if (wort('rtl')) return 'rtlplus'
-  if (wort('aniverse')) return 'aniverse'
-  return undefined
-}
+export { providerToPlatform } from '../lib/tmdb.ts'
 
 /**
  * Müsste diese Serie im abgesuchten Crunchyroll-Zeitraum laufen?

@@ -2,8 +2,9 @@
  * TMDB-/JustWatch-Anbietername → unsere Plattform (`providerToPlatform`, 09.12.2026): Die Zuordnung sah nur nach einem Teilwort
  * („includes('rtl')“, „includes('wow')“) und ordnete so fremde Anbieter einer Plattform zu. Sie gilt jetzt nur für ein ganzes Wort
  * (Buchstaben oder Ziffern davor oder dahinter sperren, wie bei `anbieterDerUeberschrift`); „WOW“ gilt nur als ganzer Name, weil
- * „WOW Presents Plus“ ein anderer Dienst ist. Dreimal im Code: `bau/titel-hilfen.ts` (der Bau), `lib/tmdb-titel-lookup.ts`
- * und `lib/tmdb.ts`; alle drei müssen dieselbe Antwort geben. Läuft in `check:logic`, kein Netz, kein Bestand.
+ * „WOW Presents Plus“ ein anderer Dienst ist. Eine Fassung in `lib/tmdb.ts`; `bau/titel-hilfen.ts` (der Bau) und `lib/tmdb-titel-lookup.ts`
+ * reichen sie unter dem alten Namen durch (Umbau 09.12.2026: vorher drei Kopien). Die Fälle laufen an allen drei Einstiegen, dazu muss
+ * jeder Einstieg dieselbe Funktion sein (eine eigene Kopie fiele hier auf, auch wenn sie dieselben Fälle träfe). Läuft in `check:logic`, kein Netz, kein Bestand.
  *
  * Die richtigen Namen und ihre Zuordnung stammen aus dem Bestand (`data/tmdb-titles.json`, `data/justwatch-audio.json`, Stand 09.12.2026)
  * und sind die Antwort des Codes vor der Änderung: nichts davon darf sich ändern.
@@ -81,8 +82,17 @@ for (const [quelle, f] of [
   }
 }
 
+for (const [quelle, f] of [
+  ['bau/titel-hilfen', ausBau],
+  ['lib/tmdb-titel-lookup', ausLookup],
+] as const) {
+  if (f === ausTmdb) continue
+  fehler++
+  console.error(`FEHLER: ${quelle} reicht providerToPlatform aus lib/tmdb nicht durch (eigene Kopie)`)
+}
+
 if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)
 }
-console.log(`check-tmdb-anbieter-wortgrenze: ${FAELLE.length} Fälle × 3 Kopien ok`)
+console.log(`check-tmdb-anbieter-wortgrenze: ${FAELLE.length} Fälle × 3 Einstiege ok, eine Fassung`)

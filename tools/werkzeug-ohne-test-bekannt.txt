@@ -31,16 +31,6 @@ tools/buehne-zeit-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-zustand-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/cartoon-termine-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/check-logic-historie.d.mts # Altbestand 12.11.2026, Test fehlt
-tools/cr-blockwahl.d.mts # Altbestand 12.11.2026, Test fehlt
-tools/cr-katalogblock.d.mts # Altbestand 12.11.2026, Test fehlt
-tools/cr-kennungen-suchen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/cr-vorschlaege-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/crunchyroll-woche-poc.mjs # Altbestand 12.11.2026, Test fehlt
-tools/daten-adressen-browser.mjs # Altbestand 12.11.2026, Test fehlt
-tools/daten-befund.mjs # Altbestand 12.11.2026, Test fehlt
-tools/daten-detektiv.ts # Altbestand 12.11.2026, Test fehlt
-tools/datum-sprung-bild.mjs # Altbestand 12.11.2026, Test fehlt
-tools/deploy-aus-build-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/design-klassen.d.mts # Altbestand 12.11.2026, Test fehlt
 tools/disney-gegenprobe.js # Altbestand 12.11.2026, Test fehlt
 tools/disney-kasten-bild.mjs # Altbestand 12.11.2026, Test fehlt

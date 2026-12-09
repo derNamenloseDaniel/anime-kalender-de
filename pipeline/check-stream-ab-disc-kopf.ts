@@ -179,7 +179,7 @@ console.log('\nGanzer Stream-Weg mit Beleg zählt weiter (nur die Vorschau fäll
 console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf ohne Datum oder „laut Anbieter“')
 {
   const r = (platform: string, datum: string, extra: object = {}): Release => ({ ...netflix({ firstEpisodeDate: datum }), slug: `${platform}-${datum}`, platform, ...extra }) as Release
-  const start = naechsterStreamStart([r('tv', '2026-12-10'), r('kino', '2026-12-10'), r('disc', '2026-12-10', { releaseType: 'disc' }), r('crunchyroll', '2026-12-11', { sprache: 'omu' }), r('crunchyroll', '2026-12-11', { sprache: 'erwartet' }), r('netflix', '2026-12-20'), r('prime', '2026-12-15'), r('joyn', '2026-12-09')], '2026-12-09')
+  const start = naechsterStreamStart([r('tv', '2026-12-10'), r('kino', '2026-12-10'), r('disc', '2026-12-10', { releaseType: 'disc' }), r('crunchyroll', '2026-12-11', { sprache: 'omu' }), r('crunchyroll', '2026-12-11', { sprache: 'erwartet' }), r('prime', '2026-12-15'), r('netflix', '2026-12-20'), r('joyn', '2026-12-09'), r('crunchyroll', '2026-12-31')], '2026-12-09')
   pruefe('frühester künftiger Stream-Termin ohne TV, Kino, Disc, OmU, erwartet und heute', start?.slug === 'prime-2026-12-15', start?.slug)
   pruefe('Disc am heutigen Tag erschienen zählt', discSchonDeutsch(bananaFish({ deErstausgabe: { von: '2026-12-09', publisher: 'peppermint anime', synchro: true } }), '2026-12-09'))
   const kauf = (kind: string) => bananaFish({ deErstausgabe: undefined, watchLinks: [{ name: 'Amazon', url: 'https://www.amazon.de/dp/B0H26RZXLW', kind, zugang: 'kauf', dubRanges: [{ from: 1, to: 12, dub: true }] }] } as Partial<Title>)

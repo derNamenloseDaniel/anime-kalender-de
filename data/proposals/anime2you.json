@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-09T18:02:27.315Z",
+  "scrapedAt": "2026-12-09T20:02:00.149Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
@@ -197,6 +197,23 @@
         {
           "iso": "2027-01-02",
           "context": ", wird die bisherige Teleshopping-Schiene in der Nacht vom 1. auf den 2. Januar 2027 durch […] Der Beitrag Disney TV streicht nächtliches"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
+      "articleUrl": "https://www.anime2you.de/news/1082862/akiba-pass-shop-action-fantasy-rabattaktion/",
+      "publishedAt": "2026-12-09",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-09",
+          "context": "zahlreiche Angebote zu Action- und Fantasy-Anime – allerdings nur am 9. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 50 Produkte zu So"
         }
       ],
       "dub": "unklar",

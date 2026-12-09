@@ -12,7 +12,7 @@ import { PLATFORMS, type Release, type ReleaseEvent, type StreamLink, type Title
 import { expandEvents, ergaenzteFolgen } from '../shared/logic.ts'
 import { staffelVersatz } from '../shared/staffel-versatz.ts'
 import { schreibeStaffelVersatz } from './bau/staffel-versatz-termine.ts'
-import { gezaehlteFolgen, neuesteErschienen } from '../web/src/lib/gesehen.ts'
+import { gezaehlteFolgen, neuAnKarte, neuesteErschienen } from '../web/src/lib/gesehen.ts'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 import { pillenAngaben } from '../web/src/components/detail/pille-unten.ts'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
@@ -78,6 +78,13 @@ pruefe('der Bau setzt den Versatz an alle 12 Termine', gesetzt === 12 && events.
 pruefe('der Kalender behält Folge 13–24', events[0]?.episode === 13 && events.at(-1)?.episode === 24)
 pruefe('neueste erschienene Folge: 12', neuesteErschienen(events, 182300, HEUTE, '14:00') === 12, neuesteErschienen(events, 182300, HEUTE, '14:00'))
 pruefe('Crunchyroll-Folge 17 zählt als Folge 5', JSON.stringify(gezaehlteFolgen(events.find((e) => e.episode === 17)!)) === '[5,5]')
+const letzte = events.at(-1)!
+pruefe('„N neu“ an der Karte von Folge 24 (= 12) nach „gesehen bis 5“: 7', neuAnKarte(events, 182300, 5, [letzte], HEUTE, '14:00') === 7, neuAnKarte(events, 182300, 5, [letzte], HEUTE, '14:00'))
+pruefe('„N neu“: gebündelte Karte zählt ihre letzte Folge', neuAnKarte(events, 182300, 5, [events.at(-2)!, letzte], HEUTE, '14:00') === 7)
+pruefe('„N neu“: letzter Termin der Karte ohne Folgennummer → der erste zählt', neuAnKarte(events, 182300, 5, [letzte, { ...letzte, episode: undefined }], HEUTE, '14:00') === 7)
+pruefe('„N neu“: Karte einer älteren Folge trägt keine Marke', neuAnKarte(events, 182300, 5, [events[3]!], HEUTE, '14:00') === 0)
+pruefe('„N neu“: ohne Eintrag keine Marke', neuAnKarte(events, 182300, undefined, [letzte], HEUTE, '14:00') === 0)
+pruefe('… und die Wochenansicht ruft es mit der ganzen Karte auf', readFileSync('web/src/components/WeekView.tsx', 'utf8').includes('neu={neuAnKarte(p.data.events, ev.titleId, bis, [ev, ...weitere], todayIso(), nowHhMm())}'))
 const tvTermin = { ...events[0]!, platform: 'tv', releaseSlug: 'tv' } as ReleaseEvent
 delete tvTermin.staffelVersatz
 pruefe('TV-Termin bekommt keinen Versatz', schreibeStaffelVersatz([tvTermin], new Map([['tv', { ...wistoria, slug: 'tv', platform: 'tv' } as Release]]), new Map([[182300, wistoriaTitel]])) === 0)
@@ -193,12 +200,15 @@ const kanal = pillenAngabenMitFolge({ title: daemonsTitel, s: kanalWeg, releases
 pruefe('Kanal-Weg desselben Anbieters trägt kein Abzeichen', !renderToStaticMarkup(createElement(Fragment, null, kanal.unten)).includes('data-folge-ab'))
 /* Der Tooltip rendert erst beim Öffnen; geprüft werden die Auswahl und ihr Aufruf an der Pille. */
 pruefe('Netflix-Hinweis für den Tooltip der Netflix-Pille', pillenHinweis(releases, 'netflix') === NETFLIX_HINWEIS && pillenHinweis(releases, 'crunchyroll') === '')
-pruefe('… und die Anbieterpille ruft ihn auf', readFileSync('web/src/components/detail/wege-zeilen.tsx', 'utf8').includes("s.kanal ? '' : pillenHinweis(releases, s.platform)"))
+/* Die Pille bekommt den Hinweis als `titel` (Tooltip): an den Props der gerenderten Elemente nachgesehen, nicht am Quelltext. */
+const titelVon = (name: string) => (zeilen as { props: { name?: string; titel?: string } }[]).find((z) => z.props.name === name)?.props.titel ?? ''
+pruefe('… die Netflix-Pille trägt ihn im Tooltip', titelVon('Netflix').includes(NETFLIX_HINWEIS), titelVon('Netflix'))
+pruefe('… die Crunchyroll-Pille nicht', !titelVon('Crunchyroll').includes('Gesamtzahl'), titelVon('Crunchyroll'))
 
 console.log('\nKalenderknopf in der Ecke der Pille')
 pruefe('Knopf steht in der Hülle der Netflix-Pille', /<button[^>]*aria-label="In den Kalender: Netflix"/.test(netflix), netflix.slice(-900))
 pruefe('Eckplatz unten rechts', netflix.includes('absolute -bottom-1.5 -right-1.5'), netflix.slice(-900))
-pruefe('Knopf in Netflix-Rot', netflix.includes(`color:${PLATFORMS.netflix.color}`), netflix.slice(-900))
+pruefe('Knopf: Rand und Tönung in Netflix-Rot', netflix.includes(`box-shadow:0 0 0 1.5px ${PLATFORMS.netflix.color};background-color:${PLATFORMS.netflix.color}26`), netflix.slice(-900))
 pruefe('sichtbar 24 px (size-6), Trefferfläche über TIPPFLAECHE', /<button[^>]*class="grid size-6 /.test(netflix), netflix.slice(-900))
 pruefe("kein Kalenderknopf neben der Pille (`size-11`)", !netflix.includes("grid size-11"))
 pruefe('die Pille lässt dem Eckknopf Platz (pr-7)', netflix.includes('pr-7'))

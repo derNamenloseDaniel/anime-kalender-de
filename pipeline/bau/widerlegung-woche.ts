@@ -149,13 +149,13 @@ type KatalogNeu = { folgen?: { serieId?: string; serie?: string; staffel?: strin
 
 /**
  * Serienkennung|Tag (Berlin)|Staffel jeder deutschen Folge, die der Katalog neu führt (`data/crunchyroll-neu.json`).
- * Staffel aus „Staffel/Season N“, ein Staffelname gleich dem Seriennamen ist Staffel 1; Specials und
- * Bogennamen ohne Nummer zählen nicht.
+ * Staffel aus „Staffel/Season N“, ein vorhandener Staffelname gleich dem Seriennamen ist Staffel 1; fehlt der
+ * Staffelname (auch ohne Serienname), Specials und Bogennamen ohne Nummer zählen nicht.
  */
 export function deutscheFolgenTage(neu: KatalogNeu): Set<string> {
   const tage = new Set<string>()
   for (const f of neu.folgen ?? []) {
-    const staffel = f.staffel === f.serie ? 1 : Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])
+    const staffel = f.staffel && f.staffel === f.serie ? 1 : Number(STAFFEL_IM_NAMEN.exec(f.staffel ?? '')?.[1])
     if (f.serieId && f.verfuegbarAb && staffel) tage.add(`${f.serieId}|${toIsoDate(new Date(f.verfuegbarAb))}|${staffel}`)
   }
   return tage

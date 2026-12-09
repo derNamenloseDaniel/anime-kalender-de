@@ -3209,6 +3209,14 @@
     "1082946": {
       "am": "2026-12-09",
       "vorschlaege": 2
+    },
+    "1082988": {
+      "am": "2026-12-09",
+      "vorschlaege": 0
+    },
+    "1083003": {
+      "am": "2026-12-09",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -24872,6 +24880,69 @@
       "artikelId": "1080696",
       "artikel": "»Kill Blue« erscheint als Limited Edition auf Blu-ray + Design",
       "quelle": "https://www.anime2you.de/news/1080696/kill-blue-limited-edition-blu-ray/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
+      "zitat": "Der rund 119-minütige Film mit dem Titel »Die Tagebücher der Apothekerin: The Late Lady’s Treasure« kommt demzufolge am 30. März 2027 im Verleih von Crunchyroll und Sony Pictures Entertainment in die deutschen Kinos. Der Streifen wird hierzulande sowohl mit deutscher Synchronisation als auch im japanischen Originalton mit deutschen Untertiteln gezeigt.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll und Sony Pictures Entertainment",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083003",
+      "artikel": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "quelle": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel von »The Apothecary Diaries« läuft seit Oktober 2026 bei Crunchyroll im Simulcast und erhält im April 2027 einen zweiten Cour.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083003",
+      "artikel": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "quelle": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "veroeffentlicht": "2026-12-09",
+      "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin",
+      "zitat": "Die zweite Staffel erscheint seit Dezember 2026 auf DVD und Blu-ray.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083003",
+      "artikel": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "quelle": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
       "veroeffentlicht": "2026-12-09",
       "gelesenAm": "2026-12-09"
     }

@@ -28,6 +28,6 @@
   { "name": "termin-offen-karte.tsx: Hinweis-Texte vertauscht", "datei": "web/src/components/detail/termin-offen-karte.tsx", "suche": "verbindung.verbunden ? 'termin.bescheidMail' : 'termin.bescheidOffen'", "ersetze": "verbindung.verbunden ? 'termin.bescheidOffen' : 'termin.bescheidMail'" },
   { "name": "termin-offen-karte.tsx: Klick schaltet falschen Titel", "datei": "web/src/components/detail/termin-offen-karte.tsx", "suche": "onToggle={() => onToggleFavorite(title.id)}", "ersetze": "onToggle={() => onToggleFavorite(0)}" },
   { "name": "termin-offen-karte.tsx: Klick ruft nichts", "datei": "web/src/components/detail/termin-offen-karte.tsx", "suche": "onClick={onToggle}", "ersetze": "onClick={() => undefined}" },
-  { "name": "antwort-berechnen.ts widerlegt: terminOffen immer falsch (Ankündigung ohne Tag)", "datei": "web/src/components/detail/antwort-berechnen.ts", "suche": "terminOffen: titelSynchroAngekuendigt(title)", "ersetze": "terminOffen: false", "zeile": 207, "tests": ["npx tsx pipeline/check-synchro-termin-offen.ts"] },
+  { "name": "antwort-berechnen.ts widerlegt: terminOffen immer falsch (Ankündigung ohne Tag)", "datei": "web/src/components/detail/antwort-berechnen.ts", "suche": "terminOffen: titelSynchroAngekuendigt(title)", "ersetze": "terminOffen: false", "zeile": 209, "tests": ["npx tsx pipeline/check-synchro-termin-offen.ts"] },
   { "name": "i18n-zeilen.ts: Kartentitel anders", "datei": "web/src/lib/i18n-zeilen.ts", "suche": "'termin.titel': 'Termin offen'", "ersetze": "'termin.titel': 'Offen'" }
 ]

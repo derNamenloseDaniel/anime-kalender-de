@@ -17,11 +17,9 @@ export const VERRUTSCHT_PFAD = 'tools/mutationsanker-verrutscht-bekannt.json'
 export function verrutschteAnker(listeText, lies) {
   let liste
   try {
-    const roh = parseListeText(listeText)
-    if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return []
-    liste = normalisiereListe(roh)
+    liste = normalisiereListe(parseListeText(listeText))
   } catch {
-    return [] // kaputte Listen meldet ankerFehler
+    return [] // kaputte Listen und Paar-Listen (mutationsprobe.mjs) meldet ankerFehler bzw. betrifft den Läufer nicht
   }
   const zeilen = []
   for (const m of liste) {

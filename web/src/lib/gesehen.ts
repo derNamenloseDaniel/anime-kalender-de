@@ -74,6 +74,18 @@ export function neuesteErschienen(termine: Termin[], titelId: number, heute: str
   return max
 }
 
+/**
+ * „N neu" an einer Kalenderkarte (`WeekView`): nur an der Karte der neuesten erschienenen Folge — dieselbe Zahl wie im Panel.
+ * Die Karte bündelt `karte` (erster Termin zuerst); gezählt wird ihre letzte Folge in Staffelzählung (`folgeInStaffel`).
+ * Künftige Folgen tragen keine Marke: Was nicht erschienen ist, ist nicht neu.
+ */
+export function neuAnKarte(termine: Termin[], titelId: number, bis: number | undefined, karte: Termin[], heute: string, jetzt: string): number {
+  const folge = folgeInStaffel(karte.at(-1) ?? {}) ?? (karte[0] ? folgeInStaffel(karte[0]) : undefined)
+  if (!folge) return 0 // ohne Eintrag (bis fehlt) liefert neuSeitGesehen selbst 0
+  const neueste = neuesteErschienen(termine, titelId, heute, jetzt)
+  return folge === neueste ? neuSeitGesehen(bis, neueste) : 0
+}
+
 /** Fernsehen, Disc und Kino zählen eigene Folgen (oder keine); „gesehen bis“ ist die Nummer des Streams. */
 const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
 

@@ -71,8 +71,14 @@ export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[])
 function zeilenArten(sortiert: Wege, title: Title, releases: Release[]): DubStatusArt[] {
   return [
     ...sortiert.flatMap((x) => x.plattformen.map((s) => streamStatus(title, s, releases))),
-    ...sortiert.flatMap((x) => x.streamWege.map((g) => (istVorschauFolge(g.eintraege[0]) ? 'offen' : streamWegStatus(g, title)))),
+    ...sortiert.flatMap((x) => x.streamWege.map((g) => wegOhneVorschauStatus(g, title))),
   ]
+}
+
+/** Sprachzustand eines Wegs nach seinem ersten Eintrag, der keine Vorschaufolge ist (Gruppen je Host: Vorschau und ganzer Weg können sich eine teilen); nur Vorschau: offen. */
+function wegOhneVorschauStatus(g: Kaufweg, title: Title): DubStatusArt {
+  const ganz = g.eintraege.find((e) => !istVorschauFolge(e))
+  return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'
 }
 
 /** Gibt es Stream-Zeilen, und trägt keine einen Sprachbeleg? Dann steht kein „Auf Deutsch …“ über ihnen. */

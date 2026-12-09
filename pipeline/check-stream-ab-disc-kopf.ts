@@ -177,6 +177,27 @@ console.log('\nGanzer Stream-Weg mit Beleg zählt weiter (nur die Vorschau fäll
   pruefe('kein „Sprache offen“ und kein Disc-Satz, wenn ein ganzer Weg Deutsch belegt', !kopf.includes('Sprache offen') && !kopf.includes('auf Disc schon'), kopf)
 }
 
+console.log('\nVorschau und ganzer Weg beim selben Anbieter (eine Gruppe je Host), beide Reihenfolgen')
+{
+  const vorschau = { name: 'Akibapass', url: AKIBA, kind: 'stream', zugang: 'abo', nurFolge: 1, dubRanges: [{ from: 1, to: 1, dub: true }] }
+  const ganzOffen = { name: 'Akibapass', url: `${AKIBA}-ganz`, kind: 'stream', zugang: 'abo' }
+  const ganzDe = { ...ganzOffen, dubRanges: [{ from: 1, to: 24, dub: true }] }
+  for (const [name, links, offen] of [
+    ['Vorschau zuerst, ganzer Weg belegt', [vorschau, ganzDe], false],
+    ['ganzer Weg zuerst, belegt', [ganzDe, vorschau], false],
+    ['Vorschau zuerst, ganzer Weg ohne Urteil', [vorschau, ganzOffen], true],
+    ['ganzer Weg zuerst, ohne Urteil', [ganzOffen, vorschau], true],
+  ] as const) {
+    const { kopf } = await kopfVon(bananaFish({ watchLinks: links } as unknown as Partial<Title>), [netflix()])
+    pruefe(`${name}: ${offen ? 'Kopf sagt Stream ab … · Disc' : 'kein „Sprache offen“'}`, offen ? kopf.startsWith(BEIDES) : !kopf.includes('Sprache offen') && !kopf.includes('auf Disc schon'), kopf)
+  }
+  /* Ein Weg, dessen Deutsch nur über den Verweis mit derselben Adresse (`title.streams`) kommt, Kanal-Pille daneben. */
+  const kanal = 'https://www.amazon.de/gp/video/detail/B0KANAL'
+  const ueberVerweis = bananaFish({ streams: [{ platform: 'primevideo', url: kanal, kind: 'stream', zugang: 'abo', dub: true, kanal: 'Crunchyroll' }], watchLinks: [{ name: 'Amazon Prime (Crunchyroll)', url: kanal, kind: 'stream', zugang: 'abo' }] } as unknown as Partial<Title>)
+  const k = await kopfVon(ueberVerweis, [netflix()])
+  pruefe('Weg mit Deutsch über den Verweis derselben Adresse: kein „Sprache offen“', !k.kopf.includes('Sprache offen') && !k.kopf.includes('auf Disc schon'), k.kopf)
+}
+
 console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf ohne Datum oder „laut Anbieter“')
 {
   const r = (platform: string, datum: string, extra: object = {}): Release => ({ ...netflix({ firstEpisodeDate: datum }), slug: `${platform}-${datum}`, platform, ...extra }) as Release

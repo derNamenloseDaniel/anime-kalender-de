@@ -2,6 +2,7 @@ import type { Release, StreamLink, Title } from '@shared/types.ts'
 import { streamNurOmu } from '@shared/ankuendigung.ts'
 import { istLautAnbieter } from '@shared/saison.ts'
 import { adresseIstOmu } from '@shared/omu-adresse.ts'
+import { istVorschauFolge } from '@shared/vorschau-folge.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
@@ -66,11 +67,11 @@ export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[])
   })
 }
 
-/** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen. */
+/** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen; eine Vorschaufolge belegt dort nichts (`istVorschauFolge`). */
 function zeilenArten(sortiert: Wege, title: Title, releases: Release[]): DubStatusArt[] {
   return [
     ...sortiert.flatMap((x) => x.plattformen.map((s) => streamStatus(title, s, releases))),
-    ...sortiert.flatMap((x) => x.streamWege.map((g) => streamWegStatus(g, title))),
+    ...sortiert.flatMap((x) => x.streamWege.map((g) => (istVorschauFolge(g.eintraege[0]) ? 'offen' : streamWegStatus(g, title)))),
   ]
 }
 

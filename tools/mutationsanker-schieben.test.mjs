@@ -1,10 +1,10 @@
 /** Tests für tools/mutationsanker-schieben.mjs (Option --schieben von tools/mutationsanker.mjs). */
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
+import { neueListen, schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -66,6 +66,38 @@ pruefe('maskiertes "zeile": im ersetze-Text bleibt, nur der Schlüssel wandert',
 const geschrieben = {}
 const ganz = schiebeAlle(['l1.json', 'l2.json', 'weg.json'], 'a.ts', 3, 2, (p) => ({ 'l1.json': alt, 'l2.json': '[{"name":"x","datei":"b.ts","suche":"foo","ersetze":"X","zeile":9}]' })[p] ?? lies(p), (n, t) => { geschrieben[n] = t })
 pruefe('schiebeAlle: nur l1 geschrieben, fünf Anker, kein Fehler', JSON.stringify(Object.keys(geschrieben)) === '["l1.json"]' && geschrieben['l1.json'] === soll && ganz.geschoben === 5 && ganz.fehler.length === 0)
+
+// N-3: Listen, die der Zweig neu anlegt, stehen schon im Endstand (Zeilen nach der Einfügung geschrieben) und bleiben beim Schieben byte-gleich.
+const geschriebenNeu = {}
+const mitNeuen = schiebeAlle(['l1.json', 'neu1.json', 'neu2.json'], 'a.ts', 3, 2, (p) => ({ 'l1.json': alt, 'neu1.json': soll, 'neu2.json': soll })[p] ?? lies(p), (n, t) => { geschriebenNeu[n] = t }, new Set(['neu1.json', 'neu2.json']))
+pruefe('schiebeAlle mit zwei neuen Listen: nur l1 geschrieben, nur ihre fünf Anker gezählt, kein Fehler', JSON.stringify(Object.keys(geschriebenNeu)) === '["l1.json"]' && mitNeuen.geschoben === 5 && mitNeuen.fehler.length === 0)
+pruefe('neueListen: Liste im Basisbaum ist alt, Liste außerhalb ist neu (zwei Fälle je Rolle)', [...neueListen(['tools/mutationen/a.json', 'tools/mutationen/b.json', 'tools/mutationen/n1.json', 'tools/mutationen/n2.json'], ['tools/mutationen/a.json', 'tools/mutationen/b.json', 'README.md'])].join() === 'tools/mutationen/n1.json,tools/mutationen/n2.json')
+pruefe('neueListen: leerer Basisbaum = alle neu', neueListen(['tools/mutationen/a.json', 'tools/mutationen/b.json'], []).size === 2)
+
+// Prozess mit echtem git (K20): Basis origin/zug hat x.json; der Zweig legt n1.json (committet) und n2.json (unversioniert) im Endstand an.
+const gitW = mkdtempSync(join(tmpdir(), 'mutschieb-git-'))
+const gitT = (args, cwd) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8', timeout: 60000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+try {
+  mkdirSync(join(gitW, 'tools', 'mutationen'), { recursive: true })
+  gitT(['init', '-q', '-b', 'zweig'], gitW)
+  writeFileSync(join(gitW, 'a.ts'), 'foo\nfoo\nfoo\nbar\nfoo\n')
+  writeFileSync(join(gitW, 'tools', 'mutationen', 'x.json'), alt)
+  gitT(['add', '.'], gitW)
+  gitT(['commit', '-q', '-m', 'basis'], gitW)
+  gitT(['update-ref', 'refs/remotes/origin/zug', 'HEAD'], gitW)
+  writeFileSync(join(gitW, 'a.ts'), NEU)
+  writeFileSync(join(gitW, 'tools', 'mutationen', 'n1.json'), soll)
+  gitT(['add', 'a.ts', 'tools/mutationen/n1.json'], gitW)
+  gitT(['commit', '-q', '-m', 'zweig'], gitW)
+  writeFileSync(join(gitW, 'tools', 'mutationen', 'n2.json'), soll)
+  const skript = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
+  const g = spawnSync(process.execPath, [skript, '--schieben', 'a.ts', '3', '2'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  const lese = (n) => readFileSync(join(gitW, 'tools', 'mutationen', n), 'utf8')
+  pruefe('Prozess mit git: alte Liste x geschoben, Exit 0, Zeile nennt zwei ausgelassene neue Listen', g.status === 0 && lese('x.json') === soll && /5 Anker in a\.ts ab Zeile 3 um 2 verschoben, 0 treffen nicht, 2 neue Listen ausgelassen/.test(g.stdout))
+  pruefe('Prozess mit git: neue Listen n1 (committet) und n2 (unversioniert) byte-gleich', lese('n1.json') === soll && lese('n2.json') === soll)
+} finally {
+  rmSync(gitW, { recursive: true, force: true })
+}
 
 // Prozess: CLI im Wegwerf-Ordner.
 const wurzel = mkdtempSync(join(tmpdir(), 'mutschieb-'))

@@ -11,14 +11,15 @@ import { dubBefund } from './sprachbefund.ts'
 import { maskiert, PLATTFORM_NAMEN, pruefeName, titelPasst, zeichenfolge } from './anime2you-abgleich.ts'
 import { titelzeilePasst, titelzeilenUeber } from './anime2you-blockkopf.ts'
 import { leseRhythmus, pruefeRhythmus, type Rhythmus } from './anime2you-rhythmus.ts'
+import { leseAktion, pruefeAktion, type AktionsFelder } from './anime2you-aktion.ts'
 
-export const ARTEN = ['start', 'folgen', 'disc', 'kino', 'ankuendigung', 'sprachfassung', 'pause', 'abgang', 'rhythmus'] as const
+export const ARTEN = ['start', 'folgen', 'disc', 'kino', 'ankuendigung', 'sprachfassung', 'pause', 'abgang', 'rhythmus', 'aktion'] as const
 export const SPRACHEN = ['deutsch', 'omu', 'deutsch+omu', 'unklar'] as const
 /** Plattformen des Datenmodells (`PLATFORMS`); was dort fehlt (z. B. Apple TV+), steht als `null` und in `anbieter`. */
 const PLATTFORMEN = Object.keys(PLATFORMS).filter((p) => p !== 'unbekannt') as PlatformId[]
 
-/** `proWoche` und `bis` gibt es nur bei der Art `rhythmus`. */
-export interface Vorschlag extends Partial<Rhythmus> {
+/** `proWoche` und `bis` gibt es nur bei der Art `rhythmus`, `beginn` und `produkte` nur bei `aktion`. */
+export interface Vorschlag extends Partial<Rhythmus>, Partial<AktionsFelder> {
   titel: string
   art: (typeof ARTEN)[number]
   plattform: PlatformId | null
@@ -133,8 +134,11 @@ export function leseVorschlag(roh: unknown): Vorschlag | string {
   if (r.uhrzeit !== null && typeof r.uhrzeit !== 'string') return 'uhrzeit weder Text noch null'
   const rhythmus = r.art === 'rhythmus' ? leseRhythmus(r) : {}
   if (typeof rhythmus === 'string') return rhythmus
+  const aktion = r.art === 'aktion' ? leseAktion(r) : {}
+  if (typeof aktion === 'string') return aktion
   return {
     ...rhythmus,
+    ...aktion,
     titel,
     zitat,
     art: r.art as Vorschlag['art'],
@@ -180,7 +184,7 @@ export function pruefeVorschlag(roh: unknown, bezug: Artikelbezug): { ok: Geprue
   const v = leseVorschlag(roh)
   if (typeof v === 'string') return { grund: v }
   if (!zeichenfolge(bezug.text).includes(zeichenfolge(v.zitat))) return { grund: 'Zitat steht nicht wörtlich im Artikel' }
-  const grund = pruefeDatum(v, bezug) ?? pruefeUhrzeit(v) ?? pruefeSprache(v) ?? (v.art === 'rhythmus' ? pruefeRhythmus(v as Rhythmus, v.zitat, bezug.veroeffentlicht) : undefined)
+  const grund = (v.art === 'aktion' ? pruefeAktion(v, bezug.veroeffentlicht) : pruefeDatum(v, bezug)) ?? pruefeUhrzeit(v) ?? pruefeSprache(v) ?? (v.art === 'rhythmus' ? pruefeRhythmus(v as Rhythmus, v.zitat, bezug.veroeffentlicht) : undefined)
   if (grund) return { grund }
   if (v.plattform === 'tv' && !v.sender) return { grund: 'plattform tv ohne sender' }
   const namen = pruefeNamen(v, bezug)

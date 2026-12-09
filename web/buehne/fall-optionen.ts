@@ -27,6 +27,7 @@ const DISC_FAELLE: Record<string, { von: string; name: string; optionen: FallOpt
     ['one-piece', 'One Piece'],
     ['last-boss-queen', 'The Most Heretical Last Boss Queen'],
     ['bocchi-the-rock', 'Bocchi the Rock!'],
+    ['banana-fish', 'Banana Fish'],
   ].map(([von, name]) => [`${von}-disc`, { von, name: `${name} – Panel auf „Disc“`, optionen: { start: 'disc' } }]),
 )
 

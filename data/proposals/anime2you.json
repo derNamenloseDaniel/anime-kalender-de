@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-09T12:01:37.685Z",
+  "scrapedAt": "2026-12-09T15:03:04.168Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 16,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
-    "Sprachhinweis älter als 45 Tage": 7
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -43,6 +43,106 @@
         {
           "month": "2027-03",
           "context": "Produktbilder findet ihr weiter unten in diesem Artikel. Disc-Release ab März 2027 Das erste Volume der zweiten Staffel erscheint nach aktue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Der Junge und das Biest« ab sofort bei MUBI auf Abruf verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1082849/der-junge-und-das-biest-ab-sofort-bei-mubi/",
+      "publishedAt": "2026-12-09",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Synchro-Trailer zu »Kubo Won’t Let Me Be Invisible«",
+      "articleUrl": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
+      "publishedAt": "2026-12-09",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-10",
+          "context": "»Kubo Won’t Let Me Be Invisible« erscheint nach einer Verschiebung am 10. Dezember 2026 in einer Blu-ray-Komplettbox, die alle […] Der Bei"
+        },
+        {
+          "month": "2026-12",
+          "context": "veröffentlicht, den ihr euch weiter unten ansehen könnt. Disc-Release im Dezember 2026 »Kubo Won’t Let Me Be Invisible« erscheint nach einer"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Kill Blue« erscheint als Limited Edition auf Blu-ray + Design",
+      "articleUrl": "https://www.anime2you.de/news/1080696/kill-blue-limited-edition-blu-ray/",
+      "publishedAt": "2026-12-09",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-22",
+          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulär"
+        },
+        {
+          "iso": "2027-01-29",
+          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag »Kill Blue« erscheint a"
+        },
+        {
+          "month": "2027-01",
+          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episoden"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "articleUrl": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "publishedAt": "2026-12-09",
+      "category": "kino",
+      "platforms": [
+        "crunchyroll",
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-30",
+          "context": "bücher der Apothekerin: The Late Lady’s Treasure« kommt demzufolge am 30. März 2027 im Verleih von Crunchyroll und Sony […] Der Beitrag De"
+        },
+        {
+          "month": "2027-03",
+          "context": "Tagebücher der Apothekerin) verkündet. Wir fassen zusammen. Kinostart im März 2027 Der rund 119-minütige Film mit dem Titel »Die Tagebücher"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Offizielles »Frieren«-Konzert kommt nach Deutschland + Tickets",
+      "articleUrl": "https://www.anime2you.de/news/1082988/frieren-konzert-in-deutschland/",
+      "publishedAt": "2026-12-09",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-07-10",
+          "context": "Juli 2027 Das »Frieren: Beyond Journey’s End Film Concert« findet am 10. Juli 2027 um 20:00 Uhr in der Mitsubishi Electric HALLE in […] D"
+        },
+        {
+          "month": "2027-07",
+          "context": "ve in Deutschland zu hören. Wir fassen alle Details zusammen. Konzert im Juli 2027 Das »Frieren: Beyond Journey’s End Film Concert« findet a"
         }
       ],
       "dub": "unklar",

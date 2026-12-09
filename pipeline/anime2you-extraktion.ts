@@ -21,9 +21,10 @@ import { parseFeed } from './lib/feed.ts'
 import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { artikelText, lohntLesung, neueKandidaten, rubrikenAusHtml, type Kandidat } from './lib/anime2you-artikel.ts'
-import { beschreibe, pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
+import { beschreibe, pruefeVorschlag, sauber } from './lib/anime2you-vorschlag.ts'
+import { aktionsSignal } from './lib/anime2you-aktion.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
-import { zusammenfassung, type Verworfen } from './lib/anime2you-bericht.ts'
+import { zusammenfassung, type OhneVorschlag, type Verworfen } from './lib/anime2you-bericht.ts'
 import { belegBericht, gibSynchroBelegeAb, ladeKatalog, type AbgabeErgebnis } from './lib/synchro-beleg-abgabe.ts'
 import { leserFuerAbgabe, type LeserEintrag } from './lib/anime2you-leser.ts'
 import { gibSynchroAnkuendigungenAb, ohneTagBericht } from './lib/synchro-ankuendigung-abgabe.ts'
@@ -101,14 +102,17 @@ async function auswahl(ordner: string): Promise<void> {
 interface Antwort {
   gelesen?: unknown
   vorschlaege?: unknown
+  grund?: unknown
 }
 
-/** Eine Antwortdatei lesen; undefined, wenn sie fehlt, kaputt ist oder Claude den Artikel nicht als gelesen gemeldet hat. */
-function leseAntwort(pfad: string): unknown[] | undefined {
+/** Eine Antwortdatei lesen; undefined, wenn sie fehlt, kaputt ist oder Claude den Artikel nicht als gelesen gemeldet hat. `grund` nur bei 0 Vorschlägen. */
+function leseAntwort(pfad: string): { vorschlaege: unknown[]; grund?: string } | undefined {
   if (!existsSync(pfad)) return undefined
   try {
     const a = JSON.parse(readFileSync(pfad, 'utf8')) as Antwort
-    return a.gelesen === true && Array.isArray(a.vorschlaege) ? a.vorschlaege.slice(0, HOECHSTENS_JE_ARTIKEL) : undefined
+    if (a.gelesen !== true || !Array.isArray(a.vorschlaege)) return undefined
+    const grund = a.vorschlaege.length ? undefined : (sauber(a.grund, 80) ?? undefined)
+    return { vorschlaege: a.vorschlaege.slice(0, HOECHSTENS_JE_ARTIKEL), ...(grund ? { grund } : {}) }
   } catch {
     return undefined
   }
@@ -122,25 +126,28 @@ function uebernehmen(ordner: string): void {
   const neu: GespeicherterVorschlag[] = []
   const verworfen: Verworfen[] = []
   const ungelesen: string[] = []
+  const ohneVorschlag: OhneVorschlag[] = []
   for (const u of plan.uebersprungen) gelesen[u.id] = { am: heute, vorschlaege: 0, uebersprungen: u.grund }
   const regelIds = new Set((plan.regel ?? []).map((k) => k.id))
   for (const k of [...plan.kandidaten, ...(plan.regel ?? [])]) {
-    const antwort = leseAntwort(resolve(ordner, 'ergebnis', `${k.id}.json`))
-    if (!antwort) {
+    const gelesenAntwort = leseAntwort(resolve(ordner, 'ergebnis', `${k.id}.json`))
+    if (!gelesenAntwort) {
       ungelesen.push(k.id)
       continue
     }
+    const { vorschlaege: antwort, grund } = gelesenAntwort
     const text = readFileSync(resolve(ordner, 'artikel', `${k.id}.txt`), 'utf8')
+    if (!antwort.length) ohneVorschlag.push({ artikelId: k.id, titel: k.titel, grund, signal: aktionsSignal(text) })
     for (const roh of antwort) {
       const geprueft = pruefeVorschlag(roh, { text, titel: k.titel, veroeffentlicht: k.veroeffentlicht })
       if ('grund' in geprueft) verworfen.push({ artikelId: k.id, titel: k.titel, vorschlag: beschreibe(roh), grund: geprueft.grund })
       else neu.push({ ...geprueft.ok, artikelId: k.id, artikel: k.titel, quelle: k.url, veroeffentlicht: k.veroeffentlicht, gelesenAm: heute })
     }
-    gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(regelIds.has(k.id) ? { durch: 'regel' as const } : {}) }
+    gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(regelIds.has(k.id) ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
   }
   const neuer = ergaenzeBestand(bestand, neu, gelesen, heute)
   writeJson(DATEI, { ...neuer, vorschlaege: mitWiderspruechen(neuer.vorschlaege) }, true)
-  const md = zusammenfassung({ neu, verworfen, ungelesen, uebersprungen: plan.uebersprungen.length, regel: [...regelIds].filter((id) => !ungelesen.includes(id)) }, heute)
+  const md = zusammenfassung({ neu, verworfen, ungelesen, ohneVorschlag, uebersprungen: plan.uebersprungen.length, regel: [...regelIds].filter((id) => !ungelesen.includes(id)) }, heute)
   writeFileSync(resolve(ordner, 'zusammenfassung.md'), md, 'utf8')
   log(md)
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`)

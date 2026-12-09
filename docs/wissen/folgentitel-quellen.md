@@ -106,3 +106,65 @@ Auftrag: die 20 Titel „kein TMDB-Eintrag (Abruf ausstehend …)“ und die 10 
 ## TMDB-Suchfehler getrennt von „kein Treffer“ (26.11.2026)
 
 `sucheBesten` (`pipeline/lib/tmdb-titel-lookup.ts`) verschluckte eine gescheiterte Suche (Netz, 5xx, 429) mit `warn` und `continue`; `lookup` speicherte danach `{ miss: true }`, ununterscheidbar von „TMDB kennt den Titel nicht“, und der Titel wartete 7 Tage. Jetzt trägt der Eintrag `suchfehler: true`, wenn mindestens eine Suche scheiterte und keine traf; `faelligeTitel` legt ihn im nächsten Lauf wieder vor. Wächter `check-tmdb-suchfehler.ts`. Stand 26.11.2026: 18 Titel mit 133 Dub-Lückenfolgen ohne `tmdbId` (Messung an `public/data`, Liste im PR); alle `miss`-Einträge stammen aus der Zeit vor dem Vermerk, ob ein Suchfehler darunter ist, zeigt erst der nächste Lauf.
+
+## Was TMDB an den 273 offenen Folgentiteln schließen kann (09.12.2026)
+
+Messung am Stand `origin/zug` f2e3da49 (Register: `folgentitel` 273 offen, `banner` 1 offen), alle 136 Titel mit TMDB-Kennung und alle 99 Kurzserien frisch abgerufen (`tv/{id}`, `season/{n}` mit `language=de-DE` und `en-US`, Schlüssel aus env; nichts nach `data/cache/`). „Deutsch“ heißt hier `echterTitel`: nicht leer, kein „Folge N“, nicht gleich dem englischen Titel.
+
+| Klasse | Titel | Grund |
+|---|---|---|
+| keine TMDB-Kennung | 89 | Namenssuche fand nichts (`miss`) oder Kurzserie nie gesucht; meist spätere Staffeln, 2026er-Ankündigungen ohne Folgen |
+| TMDB hat nur englische oder leere Titel | 125 | z. B. Chibi Maruko-chan, Hamtaro, Macross: TMDB führt die Folgen, aber nicht auf Deutsch |
+| TMDB hat Deutsches, keine fehlende Nummer sicher zuzuordnen | 42 | Folgenzahl oder Jahr weichen ab (Pokémon, Miraculous, Youkai Watch), Anthologien |
+| teilweise gedeckt (Lücke bleibt) | 8 | TMDB kennt nur einen Teil der fehlenden Titel; 6 davon schon mit den alten Regeln, sobald der Wochenabruf frische Daten holt |
+| **neu geschlossen** | **6** | Baki (2) 551, Bakugan Mechtanium Surge 10330, Nukitashi 174188, Strike Witches Operation Victory Arrow 20650, Manga Love Story 10009632, Oni 10020607 |
+| Film bei TMDB / 404 | 3 | 4138; 185874, 195539 |
+
+**Ursache der sechs:** `tmdbFolgentitel` verlangt Serienname, genau eine passende Staffel und mindestens sechs Folgen. Baki hat bei TMDB zwei Staffeln zu 24 Folgen im selben Jahr, Bakugan und Nukitashi heißen bei TMDB anders als bei uns, drei OVA/ONA haben 3 bis 4 Folgen. Neu (`bau/folgentitel-tmdb-gegenprobe.ts`, im Bau hinter den alten Wegen): (1) genau **eine** Staffel gleicher Länge und Jahr (±1) muss an mindestens 5 schon benannten Folgen zu 90 % dieselben Titel tragen, der Name zählt dann nicht; (2) Kurzserien (OVA, ONA, TV, 2 bis 5 Folgen) nehmen die eine TMDB-Staffel bei gleichem Namen, gleicher Länge und gleichem Jahr (±1). Gegenprobe an der Gesamtheit (alle Titel mit Folgenliste): 60 Titel, die der alte Bau ablehnt, nehmen die neuen Wege an; bei 52 ändert sich nichts (sie tragen schon alle Titel, die neuen Wege füllen nur Lücken), 8 gewinnen Titel, und alle 8 sind offene Mängel. Der Sammler holt Kurzserien mit (`tmdbFolgenNutzbar`), vorher kamen sie nur bei Dub-Lücke dran (10009632 hatte nie einen Eintrag).
+
+**Offen bleibt:** Die 125 ohne deutschen Titel bei TMDB sind kein Bauproblem; sie schließen nur aniSearch, Crunchyroll, RTL+ oder `folgentitel-hand.yaml`. Fünf Einträge (918, 20657, 174188, 195153, 20905) stammen vom 28./29.08.2026 ohne `en` und tragen dem Bau nichts, obwohl der Wochenabruf sie zuerst wählen müsste (Auswahlsimulation: Plätze 38 bis 233 von 240); ob der Abruf in der Cloud sie erreicht, zeigt `data/tmdb-folgen.json` nach dem nächsten Lauf.
+
+**Banner:** Der eine offene Titel (220622, Steel Ball Run 4th–6th, Netflix 2027) hat bei TMDB keinen Eintrag (Suche tv/movie mit vier Namen: nur „JoJo's Bizarre Adventure“ 45790). Handzeile `ohne: true` in `data/tmdb-von-hand.yaml`; die Regel `banner` nimmt ihn damit als Ausnahme `kein-banner-bekannt` (`check-folgentitel-gegenprobe.ts`, rot ohne die Zeile). Der Datenbau lief lokal nicht (`data/cache/` fehlt), die Zählung ändert der nächste Bau in der Cloud.
+
+## Welche TMDB-Folgentitel den Abgleich bestehen — und welche nicht (09.12.2026, Prüferrunde 2 zu PR 6380)
+
+Messung am Zweig `fix/tmdb-banner-folgentitel-0912` über **alle** Titel mit TMDB-Folgenliste: Bestand `data/tmdb-folgen.json` plus Frischabruf für die 42 Kurzserien ohne Eintrag und die 38 Einträge ohne `en` (`tv/{id}`, `season/{n}` in `de-DE` und `en-US`, Schlüssel aus env, nichts nach `data/cache/`). Als „schon benannte Folgen" (`vorhanden`) gelten zwei Grenzen: die aniSearch-Liste `data/anisearch-folgen.json` (so fängt der Bau an) und die gebaute Datei `public/data/folgen/<id>.json` (Obergrenze, enthält schon TMDB-Titel und bestätigt sich dadurch selbst).
+
+### Jahrestoleranz ±1: in der Gegenprobe gedeckt, in der Kurzserie nicht
+
+| Weg | Fälle, die **nur** durch ±1 angenommen werden | Entscheidung |
+|---|---|---|
+| `tmdbStaffelMitGegenprobe` | 1 (aniSearch-Grenze) bzw. 4 (Dateigrenze) | ±1 bleibt |
+| `tmdbKurzeSerie` | 0 von 63 Kurzserien mit TMDB-Kennung; alle 9 angenommenen haben dasselbe Jahr | Toleranz auf 0 |
+
+Der eine Fall mit aniSearch als Grundlage: **Monster Rancher** (13201, TMDB 15130). Unser Beginnjahr 2000, TMDB führt drei Staffeln (26 F/1999, 22 F/2000, 25 F/2001); nur die von 2001 hat unsere 25 Folgen — und trägt an **allen 25 Nummern** denselben deutschen Titel wie die aniSearch-Liste („Rückkehr", „Mocchis großes Ziel", „Kampf um Tiger" …). Dasselbe Werk, dasselbe Deutsch, ein Jahr Unterschied im TMDB-Datum.
+
+Die drei weiteren Fälle der Dateigrenze — Shaolin Wuzang (102501, TMDB 58394, 2006 gegen 2007, 26 von 26 gleich), Es war einmal … Amerika (10004750, TMDB 5065, 1992 gegen 1991, 26 von 26; derselbe Titel steht schon im ±1-Kommentar von `tmdbFolgentitel`) und Miraculous Staffel 2 (10013153, TMDB 65334, 2017 gegen 2018, 15 von 15) — haben **keine** aniSearch-Folgenliste. Im Bau ist ihr `vorhanden` damit leer, die Gegenprobe läuft wegen `MIN_VERGLICHEN = 5` nicht an; ihre Titel kommen aus anderen Wegen. Kein Fall, in dem das ±1 eine sonst eindeutige Zuordnung verhindert (0 von allen).
+
+### Abgleich je Ziel: vier von sechs bestehen
+
+| Ziel | TMDB | Lücke | zweite Quelle | Abgleich | Ergebnis |
+|---|---|---|---|---|---|
+| 551 Baki (2) | 56425, S2 (24 F, 2001) | Nr 24 | aniSearch 1652 | 23 von 23 deutschen Titeln gleich; die gleich lange S1 desselben Jahres trägt andere | geschlossen (Nr 24 „Staatsfeind Nummer 1") |
+| 10330 Bakugan: Mechtanium Surge | 34109, S4 (46 F, 2011) | 45, 46 | aniSearch 7042 | 42 von 42 deutsch gleich; Nr 45 „Der Anfang vom Ende" gegen aniSearch en „The Beginning of the End", Nr 46 „Das Ende" gegen „End of the Line" | geschlossen |
+| 20650 Strike Witches: Operation Victory Arrow | 67020, S1 (3 F, 2014) | 1–3 | aniSearch 9092 (en/ja) | 3 von 3: „Saint-Trond's Thunder" → „Die Donner von Sint-Truiden", „Goddess of the Aegean Sea" → „Die Göttin der Ägäis", „Arnhem Bridge" → „Die Brücken von Arnheim" | geschlossen |
+| 10020607 Oni | 201213, S1 (4 F, 2022) | 1–4 | en.wikipedia „Oni: Thunder God's Tale", aniSearch-Eintrag 20607 | 4 von 4 englische Titel gleich (Onari's Kushi Power, The Mighty Storm Gods, The Truth, The Demon Moon Rises), das TMDB-Deutsch ist deren Übersetzung an derselben Nummer; aniSearch bestätigt 4 Folgen, 21.10.2022, Netflix | geschlossen |
+| 174188 Nukitashi | 244808, S1 (11 F, 2025) | Nr 9 | aniSearch 19045 | TMDB trägt „Keine Liebe, kein Sex" an Folge 9 **und** 11; englisch heißt die 9 „Ahh, Tying the Knot", bei aniSearch „んほぉ -絆-" | **bleibt offen** (Doppler-Riegel) |
+| 10009632 Manga Love Story | 330593, S1 (3 F, 2014) | 1–3 | aniSearch-Eintrag 9632, de.wikipedia „Manga Love Story" | keine Folgentitel in einer zweiten Quelle; der deutsche TMDB-Text zu den drei Folgen **ist** die aniSearch-Beschreibung (Abruf `tv/330593?language=de-DE`), also keine unabhängige Bestätigung. Englisch führt TMDB nur „Episode 1" bis „Episode 3" | **bleibt offen** (Riegel „ohne echten englischen Titel") |
+
+Beifang: **Burn the Witch** (116673) gewann durch die Kurzserie den Titel „If a lion could speak, we couldn't understand" — das ist der **englische** TMDB-Titel in anderer Groß-/Kleinschreibung. `echterTitel` vergleicht Zeichen für Zeichen und sah den Unterschied; jetzt vergleicht `nurEnglisch` über `tmdbName` (Schreibweise weg, dann genau) und der Titel bleibt draußen. Bei Pokémon Horizonte (158871) fallen damit englische Titel aus derselben Staffel weg.
+
+Bilanz nach den drei Riegeln (aniSearch-Grenze): 57 Titel, die der alte Bau ablehnt, nehmen die neuen Wege an (48 Gegenprobe, 9 Kurzserie); **4 davon gewinnen Titel** (551 +1, 10330 +2, 20650 +3, 10020607 +4). Mit der Dateigrenze sind es 62 angenommene und 5 gewinnende: dazu Pokémon Horizonte (158871) mit +48 Nummern — in den Bau kommt das nicht, weil die aniSearch-Liste dort 122 Einträge hat, 33 davon ohne deutschen Titel, und die Quote damit auf 93 von 122 (76 %) unter die 90 % fällt.
+
+### Wirkung auf die Abrufreihenfolge: keine Verdrängung
+
+`LUECKE_LIMIT = 128` (`lib/tmdb-folgen-luecke.ts`), der Wochenlauf ruft mit `--limit 300` (`refresh-weekly.yml`). Von den 119 Kurzserien im Katalog haben 63 eine TMDB-Kennung und sind kein Film, 42 davon keinen Eintrag, und **23** haben eine offene Lücke und keinen gültigen 404-Vermerk — nur diese 23 sind Lückentitel (die Zahl 99 der ersten Fassung zählte Kurzserien ohne diese Bedingungen).
+
+| Lauf | Lückentitel alt → neu | Gesamtwahl alt → neu | verdrängt |
+|---|---|---|---|
+| Tag 1 (09.12.2026) | 0 → 23 (Plätze 1 bis 23, Lücke 2 bis 5) | 240 → 263 | 0 |
+| Tag 2 (nächster Wochenlauf, 16.12.2026) | 0 → 0 | 15 → 15 | 0 |
+
+Beide Zahlen bleiben weit unter 128 und 300, darum verdrängt keine Kurzserie einen bisherigen Lückentitel. „Dauerhaft vorn" kann keine stehen: `waehleLuecke` nimmt nur Titel **ohne** Eintrag (`.filter((k) => !bestand[k.id])`); nach dem ersten Abruf hat die Kurzserie einen, auch wenn TMDB dort nur englische Titel führt. Ohne Anbieter kommt sie danach gar nicht wieder dran, mit Anbieter erst nach der Altersgrenze und dann hinter den Lückentiteln. Eine zusätzliche Sperre braucht es dafür nicht; vier Zusicherungen in `check-folgentitel-gegenprobe.ts` halten das Verhalten fest, ein Mutant („Lückentitel mit Eintrag kommen wieder vorn dran") fängt den Rückfall.
+
+**Lehre für den nächsten Zuordnungsweg:** Ein neuer Weg wird je neu geschlossenem Ziel **inhaltlich** belegt (zwei Angaben gegen eine zweite Quelle), nicht nur gezählt; jede Toleranz (Jahr, Länge, Anteil) nennt die Fälle, die allein durch sie hereinkommen, sonst gilt 0. Fehlt der Beleg, bleibt die Lücke offen — über einen Riegel im Weg, nicht über eine Ausnahmeliste. Dieser Satz gehört als Punkt in `.claude/baum/daten/grundsaetze.md`; in diesem Lauf war die Regeldatei schreibgeschützt (Zustimmung fehlte), der Punkt ist also noch nachzutragen.

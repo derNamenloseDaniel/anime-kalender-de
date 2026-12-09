@@ -200,6 +200,38 @@ const disc = lauf([discVon('Prinzessin Mononoke', { uhrzeit: '12:00' })]).releas
 pruefe('Disc: Typ disc, ohne Uhrzeit, Tag im Slug', disc?.releaseType === 'disc' && disc.schedule.time === undefined && disc.slug.endsWith('-2026-12-11'), disc)
 pruefe('Prüfung der Quelle (autoReleaseWidersprueche) findet an übernommenen Terminen nichts', autoReleaseWidersprueche([...eins.releases, katalog!], [basis, heidi].map(alsMeldung)).length === 0)
 
+console.log('\nÜbernahme: gleichnamige Titel, deren Folgensumme das „(komplett)“ des Zitats ist (Die Biene Maja, 1077491)')
+const MAJA_QUELLE = 'https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/'
+const maja: GespeicherterVorschlag = {
+  ...heidi,
+  titel: 'Die Biene Maja',
+  zitat: '»Die Biene Maja« Verfügbar ab: 15. Dezember 2026 Episoden: 104 (komplett) Sprache: Deutsch',
+  folgen: '104 (komplett)',
+  quelle: MAJA_QUELLE,
+}
+const tv = (id: number, name: string, jahr: number, folgen?: number): Title => titel(id, name, { format: 'TV', jpYear: jahr, ...(folgen ? { episodes: folgen } : {}) })
+const majaTitel = [tv(2571, 'Die Biene Maja', 1975, 52), tv(8373, 'Die Biene Maja', 1982, 52)]
+const mitMaja = (v: GespeicherterVorschlag[], t: Title[] = majaTitel, rest: Partial<UebernahmeEingabe> = {}) => lauf(v, { titel: t, ...rest })
+const ids = (e: ReturnType<typeof lauf>): number[] => e.releases.map((x) => x.titleId).sort((a, b) => a - b)
+const beide = mitMaja([maja])
+pruefe('Maja: 52 + 52 Folgen = „104 (komplett)“ → ein Termin je Titel', ids(beide).join() === '2571,8373' && beide.verluste.length === 0, beide.gezaehlt)
+pruefe('Maja: jeder Termin trägt die Folgenzahl seines Titels (52), nicht die der Meldung (104)', beide.releases.length === 2 && beide.releases.every((x) => x.schedule.episodeCount === 52), beide.releases.map((x) => x.schedule))
+pruefe('Maja: Tag, Anbieter und Quelle bleiben, eigener Slug je Titel', beide.releases.length === 2 && beide.releases.every((x) => x.platform === 'rtlplus' && x.schedule.firstEpisodeDate === '2026-12-15' && x.sources[0] === MAJA_QUELLE) && new Set(beide.releases.map((x) => x.slug)).size === 2, beide.releases.map((x) => x.slug))
+pruefe('Maja: die Zählung geht auf (gelesen = je gemeintem Titel einer, übernommen 2)', beide.gezaehlt.gelesen === 2 && beide.gezaehlt.uebernommen === 2 && summe(beide.gezaehlt) === beide.gezaehlt.gelesen, beide.gezaehlt)
+const zwei = mitMaja([maja, { ...maja, plattform: 'primevideo' }])
+pruefe('Maja: RTL+ und Prime je Titel (4 Termine)', zwei.releases.length === 4 && zwei.releases.filter((x) => x.platform === 'primevideo').length === 2, zwei.gezaehlt)
+const heidiZwei = mitMaja([{ ...maja, titel: 'Heidi', zitat: '»Heidi« Verfügbar ab: 15. Dezember 2026 Episoden: 78 (komplett) Sprache: Deutsch', folgen: '78 (komplett)' }], [tv(10, 'Heidi', 1974, 52), tv(11, 'Heidi', 1978, 26)])
+pruefe('zweites Paar (52 + 26 = 78): Termine mit 52 und 26 Folgen', ids(heidiZwei).join() === '10,11' && heidiZwei.releases.map((x) => x.schedule.episodeCount).sort().join() === '26,52', heidiZwei.releases.map((x) => x.schedule))
+const mehrdeutig = (e: ReturnType<typeof lauf>): boolean => e.releases.length === 0 && e.verluste[0]?.grund === 'mehrdeutig'
+pruefe('Summe passt nicht („52 (komplett)“ bei 52 + 52): mehrdeutig', mehrdeutig(mitMaja([{ ...maja, folgen: '52 (komplett)' }])))
+pruefe('ohne „(komplett)“ („104“ kann eine Teilmenge sein): mehrdeutig', mehrdeutig(mitMaja([{ ...maja, folgen: '104' }])))
+pruefe('ohne Folgenzahl: mehrdeutig', mehrdeutig(mitMaja([{ ...maja, folgen: null }])))
+pruefe('ein Titel ohne bekannte Folgenzahl: mehrdeutig', mehrdeutig(mitMaja([maja], [tv(2571, 'Die Biene Maja', 1975, 52), tv(8373, 'Die Biene Maja', 1982)])))
+pruefe('ein dritter gleichnamiger Titel (Summe 130 ≠ 104): mehrdeutig', mehrdeutig(mitMaja([maja], [...majaTitel, tv(9, 'Die Biene Maja', 2013, 26)])))
+const handMaja = { ...handTermin({ titleId: 2571, platform: 'rtlplus', sender: undefined, releaseType: 'batch', name: 'Die Biene Maja' }), schedule: { firstEpisodeDate: '2026-12-15' } } as Release
+const mitHand = mitMaja([maja], majaTitel, { vorhanden: [handMaja] })
+pruefe('Handeintrag zu einem der beiden Titel: nur der andere kommt dazu', ids(mitHand).join() === '8373' && mitHand.gezaehlt.schonBelegt === 1, mitHand.gezaehlt)
+
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)
   process.exit(1)

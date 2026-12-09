@@ -88,6 +88,25 @@ function zuordnen(name: string, tag: string, index: NamenIndex): Title | 'ohneTi
   return tu && typeof kopfTreffer !== 'string' && untertitelBelegt(tu.untertitel, kopfTreffer) ? kopfTreffer : 'ohneTitel'
 }
 
+/**
+ * **Ein Name, den mehrere Titel tragen, meint sie alle, wenn die Zahl „N (komplett)“ im Zitat genau ihre Folgensumme ist** (Die Biene Maja, Artikel 1077491
+ * am 09.12.2026: „104 (komplett)“ = 52 der Serie von 1975 + 52 der von 1982, beide AniList-Titel heißen „Die Biene Maja“). Das ist keine Wahl zwischen den
+ * Titeln, sondern eine Aussage über beide; nichts wird geraten. Jeder Treffer bekommt seine eigene Folgenzahl. Nur Anime (wie `zuordnenGenau`), jede Folgenzahl
+ * muss bekannt sein, und die Summe muss stimmen — sonst bleibt es `mehrdeutig`.
+ */
+function gleichnamigeKomplett(v: GespeicherterVorschlag, index: NamenIndex): Title[] | undefined {
+  const komplett = /^(\d+) \(komplett\)$/.exec(v.folgen ?? '')?.[1]
+  const anime = (index.genau.get(glatt(v.titel)) ?? []).filter((t) => t.id > 0)
+  if (!komplett || anime.length < 2 || anime.some((t) => !t.episodes)) return undefined
+  return anime.reduce((s, t) => s + t.episodes!, 0) === Number(komplett) ? anime : undefined
+}
+
+/** Ein Vorschlag, der mehrere gleichnamige Titel meint, wird je Titel einer (mit dessen Folgenzahl); sonst bleibt er wie er ist und `zuordnen` entscheidet. */
+function faelleJeTitel(v: GespeicherterVorschlag, index: NamenIndex): { v: GespeicherterVorschlag; vorab?: Title }[] {
+  const titel = gleichnamigeKomplett(v, index)
+  return titel ? titel.map((t) => ({ v: { ...v, folgen: String(t.episodes) }, vorab: t })) : [{ v }]
+}
+
 function zuordnenMitZusatz(name: string, z: OhneProduktzusatz | undefined, tag: string, index: Map<string, Title[]>): Title | 'ohneTitel' | 'mehrdeutig' {
   const direkt = zuordnenGenau(name, tag, index)
   if (direkt !== 'ohneTitel') return direkt
@@ -185,7 +204,6 @@ function bestandsSicht(vorhanden: Release[]) {
 const zaehle = (z: Record<string, number>, schluessel: string): void => void (z[schluessel] = (z[schluessel] ?? 0) + 1)
 
 export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
-  const gezaehlt: Record<string, number> = { gelesen: e.vorschlaege.length }
   const verluste: Verlust[] = []
   const index = nameIndex([...e.titel, ...(e.cartoons ?? [])], e.synonyme ?? new Map())
   const sicht = bestandsSicht(e.vorhanden)
@@ -193,7 +211,10 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
   const kandidaten: { v: GespeicherterVorschlag; t: Title; platform: string }[] = []
   /* Neueste Artikel zuerst, dann der frühere Tag: bei gleichem Weg gewinnt der frühere Termin, der spätere (Wiederholung) ist `doppelt`. */
   const geordnet = [...e.vorschlaege].sort((a, b) => b.veroeffentlicht.localeCompare(a.veroeffentlicht) || a.artikelId.localeCompare(b.artikelId) || (a.datum ?? '').localeCompare(b.datum ?? ''))
-  for (const v of geordnet) {
+  /* „gelesen“ zählt die Fälle: ein Vorschlag, der mehrere gleichnamige Titel meint, ist je Titel einer (`faelleJeTitel`). */
+  const faelle = geordnet.flatMap((v) => faelleJeTitel(v, index))
+  const gezaehlt: Record<string, number> = { gelesen: faelle.length }
+  for (const { v, vorab } of faelle) {
     const grund = unbelastbar(v)
     if (grund) {
       zaehle(gezaehlt, `unbelastbar: ${grund}`)
@@ -201,7 +222,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     }
     const tag = v.datum!
     const verlust = (g: Verlustgrund, text: string): void => void (zaehle(gezaehlt, g), verluste.push({ v, grund: g, text }))
-    const t = zuordnen(v.titel, tag, index)
+    const t = vorab ?? zuordnen(v.titel, tag, index)
     if (typeof t === 'string') {
       verlust(t, t === 'ohneTitel' ? 'Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)' : 'Der Name passt zu mehreren Titeln: keiner wird geraten')
       continue

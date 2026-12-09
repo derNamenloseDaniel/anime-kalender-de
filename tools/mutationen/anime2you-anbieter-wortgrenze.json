@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Wortgrenze: Sperre davor entfällt","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"`(?<![\\\\p{L}\\\\p{N}])${name","ersetze":"`${name"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Wortgrenze: Sperre dahinter entfällt","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"(?![\\\\p{L}\\\\p{N}])`","ersetze":"`"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Wortgrenze: Ziffern sperren nicht","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"(?![\\\\p{L}\\\\p{N}])`","ersetze":"(?![\\\\p{L}])`"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Pluszeichen nicht maskiert (Disney ohne Plus gilt)","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"${name.replace('+', '\\\\+')}","ersetze":"${name}"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Groß-/Kleinschreibung zählt","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"'iu').test(ueberschrift)","ersetze":"'u').test(ueberschrift)"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Reihenfolge: ADN vor Prime Video","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":155,"suche":"['prime video', 'aniverse', 'netflix', 'crunchyroll', 'disney+', 'adn',","ersetze":"['adn', 'prime video', 'aniverse', 'netflix', 'crunchyroll', 'disney+',"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]},
+  {"name":"Alte Fehlerzeile: Teilwort-Suche statt Wortgrenze","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","zeile":157,"suche":"new RegExp(`(?<![\\\\p{L}\\\\p{N}])${name.replace('+', '\\\\+')}(?![\\\\p{L}\\\\p{N}])`, 'iu').test(ueberschrift)","ersetze":"ueberschrift.toLowerCase().includes(name)"}],"tests":["npx tsx pipeline/check-anime2you-anbieter-wortgrenze.ts"]}
+]

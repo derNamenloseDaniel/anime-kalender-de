@@ -283,6 +283,22 @@
     episodeCount: 52
   sources: [https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/]
 
+# 09.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Naruto Shippuden ist ein AniList-Titel mit 500 Folgen, die Disney+ staffelweise freischaltet. Der Bau
+# ordnet „Staffel N“ keinem Titel zu (`reihenTeil`: über 26 Folgen nur Staffel 1; `teilPasst` der Übernahme), je Titel und Anbieter gibt es nur einen Auto-Termin, also
+# steht jede Staffel hier von Hand (s1–s4 ebenso). Anime2You 1079509 (Artikel vom 01.12.): „Staffel 5“, ab sofort, Disney+, Deutsch/Japanisch (UT), ohne Tag und ohne Folgenzahl
+# (Tag = Meldetag, estimated; keine Folgenzahl erfunden). Der Artikel 1075866 (25.11.) nennt wieder „Staffel 4“ mit 52 Folgen wie der vom 04.11.: Widerspruch, offen.
+- slug: naruto-shippuden-s5-disneyplus
+  anilistId: 1735
+  search: "Naruto: Shippuuden"
+  titleDe: "Naruto Shippuden – Staffel 5"
+  platform: disneyplus
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-12-01"
+    estimated: true
+  sources: [https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/]
+
 - slug: yu-gi-oh-s5-disneyplus
   anilistId: 481
   platformUrl: https://www.disneyplus.com/de-de/browse/entity-870b9187-690d-4a9e-8704-b48564b31322

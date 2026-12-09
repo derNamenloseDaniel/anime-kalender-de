@@ -54,7 +54,7 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
 }
 
 /** TMDB-Anbieternamen → interne Plattform-ID. */
-function providerToPlatform(name: string): PlatformId | undefined {
+export function providerToPlatform(name: string): PlatformId | undefined {
   const n = name.toLowerCase()
   if (n.includes('crunchyroll')) return 'crunchyroll'
   if (n.includes('netflix')) return 'netflix'

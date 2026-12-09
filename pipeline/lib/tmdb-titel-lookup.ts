@@ -16,7 +16,7 @@ function parseFsk(raw: string | undefined): Fsk | undefined {
   return FSK_VALUES.includes(n as Fsk) ? (n as Fsk) : undefined
 }
 
-function providerToPlatform(name: string): PlatformId | undefined {
+export function providerToPlatform(name: string): PlatformId | undefined {
   const n = name.toLowerCase()
   if (n.includes('crunchyroll')) return 'crunchyroll'
   if (n.includes('netflix')) return 'netflix'

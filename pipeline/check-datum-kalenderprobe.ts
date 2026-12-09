@@ -20,6 +20,23 @@ process.env.AK_ROOT = wurzel
 const { alsIso } = await import('./lib/anisearch-folgen-seite.ts')
 const { crunchyrollDatum, kopfzeilenDatum } = await import('./lib/beleg-lesung.ts')
 const { wikiDatum } = await import('./lib/wikipedia-folgen.ts')
+const { istKalenderTag } = await import('./lib/kalender-tag.ts')
+
+// ---------- kalender-tag: istKalenderTag (die gemeinsame Probe) ----------
+gleich('istKalenderTag: 1. Januar', istKalenderTag(2026, 1, 1), true)
+gleich('istKalenderTag: 31. Dezember', istKalenderTag(2026, 12, 31), true)
+gleich('istKalenderTag: Tag 0', istKalenderTag(2026, 5, 0), false)
+gleich('istKalenderTag: Tag 32', istKalenderTag(2026, 1, 32), false)
+gleich('istKalenderTag: Monat 0', istKalenderTag(2026, 0, 10), false)
+gleich('istKalenderTag: Monat 13', istKalenderTag(2026, 13, 10), false)
+gleich('istKalenderTag: 31. April', istKalenderTag(2026, 4, 31), false)
+gleich('istKalenderTag: 30. April', istKalenderTag(2026, 4, 30), true)
+gleich('istKalenderTag: 29. Februar 2024', istKalenderTag(2024, 2, 29), true)
+gleich('istKalenderTag: 29. Februar 2025', istKalenderTag(2025, 2, 29), false)
+gleich('istKalenderTag: 29. Februar 2100 (Jahrhundert, kein Schaltjahr)', istKalenderTag(2100, 2, 29), false)
+gleich('istKalenderTag: 29. Februar 2000', istKalenderTag(2000, 2, 29), true)
+// `Date.UTC` bildet die Jahre 0–99 auf 1900–1999 ab; ein Jahr unter 100 ist kein Termin und darf nicht als 19xx durchgehen.
+gleich('istKalenderTag: Jahr 50 (nicht auf 1950 abbilden)', istKalenderTag(50, 3, 15), false)
 
 // ---------- anisearch-folgen-seite: alsIso ----------
 gleich('alsIso: normaler Tag', alsIso('14. Jul 2016'), '2016-07-14')

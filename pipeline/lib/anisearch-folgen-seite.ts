@@ -2,6 +2,7 @@
  * Die Folgen aus der Episodenseite von aniSearch lesen (`/anime/<id>/episodes`).
  * Ohne Netz und Dateizugriff, damit Tests die Seite als Fixture einspeisen können.
  */
+import { istKalenderTag } from './kalender-tag.ts'
 
 /** Eine Folge, wie aniSearch sie führt. */
 export interface AsFolge {
@@ -20,7 +21,8 @@ export interface AsFolge {
  * „14. Jul 2016" → „2016-07-14".
  *
  * aniSearch schreibt deutsche Monatskürzel. Ein Datum ohne Tag („Jul 2016")
- * kommt vor und wird verworfen — ein halbes Datum ist als Anker wertlos.
+ * kommt vor und wird verworfen — ein halbes Datum ist als Anker wertlos. Ebenso ein Tag, den es im Kalender nicht gibt
+ * („32. Jan 2016", „30. Feb 2016", „29. Feb 2015"): Nichtauskunft statt eines falschen Ankers.
  */
 const MONATE: Record<string, string> = {
   jan: '01', feb: '02', mär: '03', mar: '03', apr: '04', mai: '05', jun: '06',
@@ -32,6 +34,7 @@ export function alsIso(text: string): string | undefined {
   if (!m) return undefined
   const monat = MONATE[m[2].slice(0, 3).toLowerCase()]
   if (!monat) return undefined
+  if (!istKalenderTag(Number(m[3]), Number(monat), Number(m[1]))) return undefined
   return `${m[3]}-${monat}-${m[1].padStart(2, '0')}`
 }
 

@@ -193,6 +193,36 @@ console.log('\nHelfer direkt')
   pruefe('pruefeAktion: genanntes Ende im Zitat', pruefeAktion({ ...basis, zitat: 'Rabatt im Akiba Pass Shop bis 12. Dezember 2026.', datum: '2026-12-12' }, '2026-12-08') === undefined)
 }
 
+console.log('\nHelfer: Grenzfälle')
+{
+  pruefe('berlinMs: nach der Umstellung auf Sommerzeit (29.03. 03:00) = 01:00 UTC', berlinMs('2026-03-29 03:00') === Date.UTC(2026, 2, 29, 1, 0), berlinMs('2026-03-29 03:00'))
+  const spaeter: Preisaktion = { ...AKTION, id: 'spaeter', beginn: '2026-12-10', ende: '2026-12-12 23:59' }
+  pruefe('laufendeAktionen: Beginn in der Zukunft zählt nicht', laufendeAktionen([spaeter], 100388, ms('2026-12-09T23:59:00+01:00')).length === 0 && laufendeAktionen([spaeter], 100388, ms('2026-12-10T00:00:00+01:00')).length === 1)
+  const lang: Preisaktion = { ...AKTION, id: 'lang', ende: '2026-12-09 05:59' }
+  const um18 = ms('2026-12-08T18:00:00+01:00')
+  pruefe('bisZumEnde: das nächste Ende zählt (6 h, nicht 12 h)', bisZumEnde([lang, AKTION], um18) === 6 * 3600_000 && bisZumEnde([AKTION, lang], um18) === 6 * 3600_000, bisZumEnde([lang, AKTION], um18))
+  pruefe('bisZumEnde: Abgelaufenes zählt nicht mit', bisZumEnde([AKTION, lang], ms('2026-12-09T01:00:00+01:00')) === 5 * 3600_000, bisZumEnde([AKTION, lang], ms('2026-12-09T01:00:00+01:00')))
+  pruefe('endeKurz: Tag vor Monat, führende Null bleibt', endeKurz('2026-01-05 09:00') === '05.01. 09:00', endeKurz('2026-01-05 09:00'))
+  pruefe('produktPasst: andere Art nie', !produktPasst({ art: 'box', nummer: 1 }, { art: 'vol', nummer: 1, edition: '' }))
+  pruefe('produktPasst: Film ohne Nummer passt', produktPasst({ art: 'film' }, { art: 'film', edition: 'Standard' }) && !produktPasst({ art: 'film' }, { art: 'film', nummer: 1, edition: '' }))
+  pruefe('produktPasst: Edition ohne Rücksicht auf Groß/Klein', produktPasst({ art: 'vol', nummer: 1, limited: true }, { art: 'vol', nummer: 1, edition: 'LIMITED EDITION' }) && !produktPasst({ art: 'vol', nummer: 1, limited: false }, { art: 'vol', nummer: 1, edition: 'LIMITED EDITION' }))
+  const namen = (n: number) => Array.from({ length: n }, (_, i) => `Band ${i + 1}`)
+  pruefe('leseAktion: 12 Produkte ja, 13 nein', typeof leseAktion({ produkte: namen(12) }) === 'object' && typeof leseAktion({ produkte: namen(13) }) === 'string')
+  pruefe('leseAktion: Name mit 80 Zeichen ja, 81 nein', typeof leseAktion({ produkte: ['x'.repeat(80)] }) === 'object' && typeof leseAktion({ produkte: ['x'.repeat(81)] }) === 'string')
+  pruefe('leseAktion: Name kürzer als 2 Zeichen (nach Trimmen) nein', typeof leseAktion({ produkte: ['ab'] }) === 'object' && typeof leseAktion({ produkte: [' a '] }) === 'string')
+  pruefe('leseAktion: Adresse im Namen nein (http und www.)', typeof leseAktion({ produkte: ['https://shop.de/x'] }) === 'string' && typeof leseAktion({ produkte: ['www.shop.de'] }) === 'string')
+  pruefe('leseAktion: keine Liste oder Nicht-Text nein', typeof leseAktion({ produkte: 'Blu-ray' }) === 'string' && typeof leseAktion({ produkte: ['Blu-ray', 7] }) === 'string')
+  const mitBeginn = leseAktion({ beginn: '2026-12-08', produkte: ['Blu-ray'] })
+  pruefe('leseAktion: Beginn als Tag bleibt, als Zahl ist Grund', typeof mitBeginn === 'object' && mitBeginn.beginn === '2026-12-08' && typeof leseAktion({ beginn: 20261208, produkte: ['Blu-ray'] }) === 'string', mitBeginn)
+  const basis = { zitat: 'Nur heute zum Sonderpreis im Akiba Pass Shop.', datum: '2026-12-08', anbieter: 'Akiba Pass Shop' }
+  pruefe('pruefeAktion: Zitat ohne Aktionswort verworfen', /Aktionswort/.test(pruefeAktion({ ...basis, zitat: 'Nur heute im Akiba Pass Shop.' }, '2026-12-08') ?? ''))
+  pruefe('pruefeAktion: Datum nicht als JJJJ-MM-TT verworfen', /JJJJ-MM-TT/.test(pruefeAktion({ ...basis, datum: '08.12.2026' }, '2026-12-08') ?? ''))
+  pruefe('pruefeAktion: „heute“ gilt nur am Artikeltag', /steht nicht im Zitat/.test(pruefeAktion({ ...basis, datum: '2026-12-09' }, '2026-12-08') ?? ''))
+  pruefe('pruefeAktion: Ende fehlt im Zitat (kein heute)', /steht nicht im Zitat/.test(pruefeAktion({ ...basis, zitat: 'Rabatt im Akiba Pass Shop.' }, '2026-12-08') ?? ''))
+  const frueh = pruefeAktion({ ...basis, zitat: 'Rabatt im Akiba Pass Shop bis 1. Dezember 2026.', datum: '2026-12-01' }, '2026-12-08')
+  pruefe('pruefeAktion: Ende vor dem Artikeldatum verworfen', /vor dem Artikeldatum/.test(frueh ?? ''), frueh)
+}
+
 console.log('\nAnzeige: Disc-Bereich von Banana Fish')
 {
   const laeuft = await zeige('2026-12-08T18:00:00+01:00')

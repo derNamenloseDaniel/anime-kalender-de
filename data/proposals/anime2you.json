@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-09T14:02:06.964Z",
+  "scrapedAt": "2026-12-09T15:03:04.168Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
-    "Sprachhinweis älter als 45 Tage": 7
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -105,6 +105,47 @@
         }
       ],
       "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "articleUrl": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "publishedAt": "2026-12-09",
+      "category": "kino",
+      "platforms": [
+        "crunchyroll",
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-30",
+          "context": "bücher der Apothekerin: The Late Lady’s Treasure« kommt demzufolge am 30. März 2027 im Verleih von Crunchyroll und Sony […] Der Beitrag De"
+        },
+        {
+          "month": "2027-03",
+          "context": "Tagebücher der Apothekerin) verkündet. Wir fassen zusammen. Kinostart im März 2027 Der rund 119-minütige Film mit dem Titel »Die Tagebücher"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Offizielles »Frieren«-Konzert kommt nach Deutschland + Tickets",
+      "articleUrl": "https://www.anime2you.de/news/1082988/frieren-konzert-in-deutschland/",
+      "publishedAt": "2026-12-09",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-07-10",
+          "context": "Juli 2027 Das »Frieren: Beyond Journey’s End Film Concert« findet am 10. Juli 2027 um 20:00 Uhr in der Mitsubishi Electric HALLE in […] D"
+        },
+        {
+          "month": "2027-07",
+          "context": "ve in Deutschland zu hören. Wir fassen alle Details zusammen. Konzert im Juli 2027 Das »Frieren: Beyond Journey’s End Film Concert« findet a"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

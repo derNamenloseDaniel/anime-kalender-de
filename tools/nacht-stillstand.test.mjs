@@ -1,8 +1,20 @@
 /** Test für `tools/nacht-stillstand.mjs` mit Fixtures und injiziertem gh (kein Netz, feste Uhr). */
 import assert from 'node:assert/strict'
-import {
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { legeGhAttrappe } from './gh-attrappe.mjs'
+
+// gh-Attrappe vor dem Import: sie kennt nur die erste Ereignisseite (leer). Auch ein versehentlich startendes Hauptmodul erreicht so nie das Netz.
+const REPO = 'derNamenloseDaniel/anime-kalender-de'
+const ORDNER = mkdtempSync(join(tmpdir(), 'nacht-stillstand-'))
+writeFileSync(join(ORDNER, 'leer.json'), '[]')
+const GH_ENV = { ...legeGhAttrappe(ORDNER, { befehl: `api repos/${REPO}/issues/4420/events?per_page=100&page=1`, antwortDatei: join(ORDNER, 'leer.json') }), GITHUB_REPOSITORY: REPO }
+Object.assign(process.env, GH_ENV)
+const {
   ausfuehren, fensterAusEreignissen, fensterWaehlen, istWorkflowPr, lueckenBerechnen, nachtAuswerten, nachtName, optionenLesen, tabelleFormatieren, zeileFormatieren,
-} from './nacht-stillstand.mjs'
+} = await import('./nacht-stillstand.mjs')
 
 const t = (iso) => Date.parse(iso)
 const min = (n) => n * 60_000
@@ -38,6 +50,8 @@ const PRS = [
   pr(906, '2026-12-08T02:00:00Z', { merged_at: '2026-12-08T08:00:00Z', updated_at: '2026-12-08T08:00:00Z' }),
   pr(907, '2026-12-07T12:00:00Z', { merged_at: '2026-12-08T03:00:00Z', updated_at: '2026-12-08T03:00:00Z' }),
   pr(908, '2026-12-08T15:00:00Z', { updated_at: '2026-12-08T16:00:00Z' }), // zwischen den Fenstern: kein Ereignis, Commits nur für Nacht 2 nötig
+  pr(910, '2026-12-08T10:00:00Z'), // Grenze: genau am Fensterende eröffnet zählt
+  pr(911, '2026-12-07T20:00:00Z', { merged_at: '2026-12-07T22:00:00Z', updated_at: '2026-12-07T22:00:00Z' }), // Grenze: genau am Fensterbeginn gemergt und zuletzt bewegt
 ]
 const COMMITS = {
   901: ['2026-12-07T23:09:00Z'],
@@ -78,8 +92,8 @@ assert.deepEqual(lueckenBerechnen(min(10), min(50), [min(5), min(55)]), [{ von: 
   assert.equal(n.arbeitMs, min(44))
   assert.equal(n.laengste.von, t('2026-12-08T05:00:00Z'))
   assert.equal(n.orchesterEnde, t('2026-12-08T09:00:00Z'))
-  assert.equal(n.ereignisse, 8) // 3 Kommentare, 2 Eröffnungen (901, 906), 3 Commits im Fenster
-  assert.deepEqual([n.prsEroeffnet, n.prsGemergt], [2, 2]) // gemergt: 906 und der alte 907; 901 erst nach dem Fenster, 902 ist Workflow
+  assert.equal(n.ereignisse, 9) // 3 Kommentare, 3 Eröffnungen (901, 906, 910), 3 Commits im Fenster
+  assert.deepEqual([n.prsEroeffnet, n.prsGemergt], [3, 3]) // gemergt: 906, der alte 907 und 911 am Beginn; 901 erst nach dem Fenster, 902 ist Workflow
   assert.equal(zeileFormatieren(n), 'Nacht 07./08.12.: Arbeit 0,7 h / Stillstand 11,3 h (94 %), längste Lücke 06:00–10:00')
 }
 
@@ -118,6 +132,7 @@ assert.equal(istWorkflowPr(pr(1, 'x', { head: { ref: 'fix/zug-ratsche' }, title:
 assert.equal(nachtName(t('2026-11-30T21:00:00Z')), '30.11./01.12.')
 assert.equal(nachtName(t('2026-11-21T01:20:00Z')), '20./21.11.')
 assert.equal(nachtName(t('2026-12-08T21:59:00Z')), '08./09.12.')
+assert.equal(nachtName(t('2026-12-09T11:30:00Z')), '09./10.12.') // 12:30 Berlin: in UTC wäre es noch die Vornacht
 
 // Fensterwahl: die letzten n; nur abgeschlossene lässt das offene weg.
 assert.deepEqual(fensterWaehlen(FENSTER, { naechte: 1, nurAbgeschlossen: false }), [FENSTER[1]])
@@ -127,6 +142,7 @@ assert.deepEqual(fensterWaehlen(FENSTER, { naechte: 7, nurAbgeschlossen: false }
 // Optionen: Standard 7, Fehler bei Unsinn.
 assert.deepEqual(optionenLesen([]), { naechte: 7, json: false, zeile: false })
 assert.deepEqual(optionenLesen(['--naechte', '3', '--json']), { naechte: 3, json: true, zeile: false })
+assert.equal(optionenLesen(['--naechte', '1']).naechte, 1)
 assert.throws(() => optionenLesen(['--naechte', '0']), /ganze Zahl/)
 assert.throws(() => optionenLesen(['--naechte', 'x']), /ganze Zahl/)
 assert.throws(() => optionenLesen(['--nacht']), /unbekannte Option/)
@@ -145,8 +161,8 @@ function attrappe() {
     else if (pfad.includes('/comments')) antwort = KOMMENTARE
     else if (/\/pulls\/\d+\/commits/.test(pfad)) antwort = (COMMITS[/pulls\/(\d+)/.exec(pfad)[1]] ?? []).map((date) => ({ commit: { committer: { date } } }))
     else if (pfad.includes('/pulls?')) {
-      // Seite 1: 93 frische Workflow-PRs plus die Fixture (100 Stück, letzte frisch) → Seite 2 wird gelesen; Seite 2 endet alt → Schluss.
-      const frisch = fuell(93, pr(800, '2026-12-08T23:00:00Z', { head: { ref: 'daten/x' } }))
+      // Seite 1: 90 frische Workflow-PRs plus die Fixture (100 Stück, die letzte genau am Fensterbeginn bewegt) → Seite 2 wird gelesen.
+      const frisch = fuell(90, pr(800, '2026-12-08T23:00:00Z', { head: { ref: 'daten/x' } }))
       // Seite 2: volle 100, die letzte alt → Schluss ohne Seite 3.
       antwort = seite === 1 ? [...frisch, ...PRS] : seite === 2 ? [...fuell(99, frisch[0]), pr(700, '2026-11-01T00:00:00Z')] : fuell(1, pr(999, '2026-12-08T23:00:00Z'))
     }
@@ -161,19 +177,40 @@ function attrappe() {
   assert.equal(aufrufe.filter((p) => p.includes('/events')).length, 2)
   assert.equal(aufrufe.filter((p) => p.includes('/pulls?')).length, 2) // Seite 3 nie gelesen
   assert.match(aufrufe.find((p) => p.includes('/comments')), /since=2026-12-07T22:00:00\.000Z/)
+  assert.ok(aufrufe.filter((p) => p.includes('/issues/')).every((p) => p.startsWith(`repos/${REPO}/issues/4420/`)))
+  assert.ok(aufrufe.every((p) => p.split('?').length === 2), 'genau ein ? je Pfad') // per_page hängt sich mit & an vorhandene Abfragen
   const commitAbrufe = aufrufe.filter((p) => p.includes('/commits')).map((p) => /pulls\/(\d+)/.exec(p)[1]).sort()
-  assert.deepEqual(commitAbrufe, ['901', '906', '907']) // keine Workflow-PRs; 700 vor dem Fenster zuletzt bewegt, 908 erst nach Fensterende eröffnet
+  // keine Workflow-PRs; 700 vor dem Fenster zuletzt bewegt, 908 erst nach Fensterende eröffnet; 910 und 911 liegen genau auf den Grenzen
+  assert.deepEqual(commitAbrufe, ['901', '906', '907', '910', '911'])
+}
+// Ohne Ereignisse: keine Nacht, kein weiterer Abruf.
+{
+  const leer = async () => ({ code: 0, out: '[]' })
+  assert.equal(await ausfuehren(['--zeile'], { gh: leer, jetzt: JETZT }), 'Nacht: kein abgeschlossenes Fenster gefunden')
+  assert.deepEqual(JSON.parse(await ausfuehren(['--json'], { gh: leer, jetzt: JETZT })), { naechte: [], abrufe: 1 })
 }
 {
   const { gh } = attrappe()
-  const json = JSON.parse(await ausfuehren(['--json', '--naechte', '2'], { gh, jetzt: JETZT }))
+  const text = await ausfuehren(['--json', '--naechte', '2'], { gh, jetzt: JETZT })
+  assert.match(text, /^\{\n {2}"naechte": \[\n {4}\{\n {6}"beginn"/) // eingerückt, lesbar
+  const json = JSON.parse(text)
   assert.equal(json.naechte.length, 2)
-  assert.equal(json.naechte[1].offen, true)
-  assert.equal(json.abrufe, 8) // 2 Ereignisse, 1 Kommentare, 2 PR-Seiten, 3 Commit-Listen
+  assert.deepEqual([json.naechte[1].offen, json.naechte[1].ende], [true, JETZT])
+  assert.equal(json.abrufe, 10) // 2 Ereignisse, 1 Kommentare, 2 PR-Seiten, 5 Commit-Listen
   const tabelle = await ausfuehren([], { gh: attrappe().gh, jetzt: JETZT })
-  assert.match(tabelle, /Nacht 07\.\/08\.12\.[^\n]*\n {2}längste Lücke 06:00–10:00 {2}Orchester-Ende 10:00 {2}PRs eröffnet 2 \/ gemergt 2/)
-  assert.match(tabelle, /Lücken: 23:10–23:40 \(0:30\), 00:09–02:55 \(2:46\)/)
+  assert.match(tabelle, /Nacht 07\.\/08\.12\.[^\n]*\n {2}längste Lücke 06:00–10:00 {2}Orchester-Ende 10:00 {2}PRs eröffnet 3 \/ gemergt 3/)
+  assert.match(tabelle, /\n {2}Lücken: 23:10–23:40 \(0:30\), 00:09–02:55 \(2:46\), 03:00–06:00 \(3:00\), 06:00–10:00 \(4:00\), 10:00–11:00 \(1:00\)\n/)
+  assert.match(tabelle, /Fenster 23:00–jetzt 02:00, offen/)
 }
+// Hauptmodul als Prozess (gh-Attrappe, leere Ereignisliste): Ausgabe und Exit 0; falsche Option: Meldung und Exit 1.
+{
+  const lauf = (args) => execFileSync(process.execPath, ['tools/nacht-stillstand.mjs', ...args], { env: { ...process.env, ...GH_ENV }, encoding: 'utf8', timeout: 30_000, stdio: 'pipe' })
+  assert.equal(lauf(['--zeile']), 'Nacht: kein abgeschlossenes Fenster gefunden\n')
+  let fehler
+  try { lauf(['--nacht']) } catch (e) { fehler = e }
+  assert.deepEqual([fehler?.status, fehler?.stderr], [1, 'unbekannte Option: --nacht\n'])
+}
+rmSync(ORDNER, { recursive: true, force: true })
 // Fehler im Abruf bricht ab, statt still leer zu rechnen.
 await assert.rejects(ausfuehren([], { gh: async () => ({ code: 1, out: 'HTTP 403' }), jetzt: JETZT }), /fehlgeschlagen: HTTP 403/)
 

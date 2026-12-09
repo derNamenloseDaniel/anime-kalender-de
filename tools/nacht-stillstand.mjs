@@ -143,7 +143,7 @@ async function seiten(gh, pfad, zaehler, genug = () => false) {
 }
 
 /** Abruf für die gewählten Fenster. Commits nur von Arbeits-PRs, die vor Fensterende eröffnet und danach noch bewegt wurden. */
-export async function abrufen({ gh = echtesGh, naechte = 7, nurAbgeschlossen = false, jetzt }) {
+export async function abrufen({ gh = echtesGh, naechte, nurAbgeschlossen = false, jetzt }) {
   const zaehler = { abrufe: 0 }
   const ereignisse = await seiten(gh, `repos/${REPO}/issues/${ISSUE}/events`, zaehler)
   const fenster = fensterWaehlen(fensterAusEreignissen(ereignisse, jetzt), { naechte, nurAbgeschlossen })

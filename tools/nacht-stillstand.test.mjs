@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
 
 // gh-Attrappe vor dem Import: sie kennt nur die erste Ereignisseite (leer). Auch ein versehentlich startendes Hauptmodul erreicht so nie das Netz.
@@ -201,10 +202,11 @@ function attrappe() {
   assert.match(tabelle, /Nacht 07\.\/08\.12\.[^\n]*\n {2}längste Lücke 06:00–10:00 {2}Orchester-Ende 10:00 {2}PRs eröffnet 3 \/ gemergt 3/)
   assert.match(tabelle, /\n {2}Lücken: 23:10–23:40 \(0:30\), 00:09–02:55 \(2:46\), 03:00–06:00 \(3:00\), 06:00–10:00 \(4:00\), 10:00–11:00 \(1:00\)\n/)
   assert.match(tabelle, /Fenster 23:00–jetzt 02:00, offen/)
+  assert.match(tabelle, /^Nacht 06\.\/07\.12\. {2}Fenster 23:00–07:00 \(8,0 h\)/)
 }
 // Hauptmodul als Prozess (gh-Attrappe, leere Ereignisliste): Ausgabe und Exit 0; falsche Option: Meldung und Exit 1.
 {
-  const lauf = (args) => execFileSync(process.execPath, ['tools/nacht-stillstand.mjs', ...args], { env: { ...process.env, ...GH_ENV }, encoding: 'utf8', timeout: 30_000, stdio: 'pipe' })
+  const lauf = (args) => execFileSync(process.execPath, [fileURLToPath(new URL('./nacht-stillstand.mjs', import.meta.url)), ...args], { env: { ...process.env, ...GH_ENV }, encoding: 'utf8', timeout: 30_000, stdio: 'pipe' })
   assert.equal(lauf(['--zeile']), 'Nacht: kein abgeschlossenes Fenster gefunden\n')
   let fehler
   try { lauf(['--nacht']) } catch (e) { fehler = e }
@@ -213,5 +215,7 @@ function attrappe() {
 rmSync(ORDNER, { recursive: true, force: true })
 // Fehler im Abruf bricht ab, statt still leer zu rechnen.
 await assert.rejects(ausfuehren([], { gh: async () => ({ code: 1, out: 'HTTP 403' }), jetzt: JETZT }), /fehlgeschlagen: HTTP 403/)
+// Lange Fehlerantwort wird auf 200 Zeichen gekürzt.
+await assert.rejects(ausfuehren([], { gh: async () => ({ code: 1, out: 'x'.repeat(300) }), jetzt: JETZT }), (e) => e.message.endsWith(`: ${'x'.repeat(200)}`))
 
 console.log('nacht-stillstand: alle Fälle grün')

@@ -10,6 +10,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Release, Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
+import { istVorschauFolge } from '../shared/vorschau-folge.ts'
 import { ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { EMPTY_FILTERS, filterTitles } from '../web/src/lib/filters.ts'
@@ -191,6 +192,11 @@ console.log('\nRegeln einzeln: nächster Stream-Start, Disc schon deutsch, Kopf 
   pruefe('ohne heute: alte Überschrift', antwortKopf({ ...eingabe, ohneSprachbeleg: true }).haupt === 'Anbieter, Sprache offen')
   pruefe('„Deutsch laut Anbieter“ bleibt', antwortKopf({ ...eingabe, ohneSprachbeleg: 'anbieter', today: '2026-12-09' }).haupt === 'Deutsch laut Anbieter')
 }
+
+console.log('\nistVorschauFolge: genau die Wege mit nurFolge')
+pruefe('nurFolge 1 ist Vorschau', istVorschauFolge({ nurFolge: 1 }))
+pruefe('nurFolge 0 ist auch eine gesetzte Angabe', istVorschauFolge({ nurFolge: 0 }))
+pruefe('ohne nurFolge keine Vorschau', !istVorschauFolge({}))
 
 console.log('\nAntwortrechnung: die Vorschau mit Beleg ändert Art und Zählung nicht')
 {

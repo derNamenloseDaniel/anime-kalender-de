@@ -635,5 +635,131 @@
     "tests": [
       "node tools/wissen-npm-skripte.test.mjs"
     ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: Nicht-Zahl gilt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "!Number.isInteger(wert) || wert < 0",
+        "ersetze": "wert < 0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: negative gilt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "!Number.isInteger(wert) || wert < 0",
+        "ersetze": "!Number.isInteger(wert)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: 0 ungültig",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "wert < 0",
+        "ersetze": "wert <= 0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: kaputte wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "throw new Error(`${GRENZE_PFAD}: „fehlend“",
+        "ersetze": "void new Error(`${GRENZE_PFAD}: „fehlend“",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:83 git-Fehler wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (r.status !== 0) throw",
+        "ersetze": "if (false) throw",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:83 git-Fehler ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "r.stderr || ",
+        "ersetze": "",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben ohne Hinweis",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "_hinweis: HINWEIS, ",
+        "ersetze": "",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben ohne Einrückung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "null, 2)",
+        "ersetze": "null, 0)",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:116 Festschreiben ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "console.log(`Grenze ${grenze} → ${neu}.`)",
+        "ersetze": "void 0",
+        "zeile": 116
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
   }
 ]

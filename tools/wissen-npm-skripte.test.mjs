@@ -120,8 +120,31 @@ try {
   assert.equal(readFileSync(grenzDatei, 'utf8'), '{ "fehlend": 4 }\n', 'festschreiben ohne Senkung lässt die Datei unberührt')
   writeFileSync(grenzDatei, '{ "fehlend": 7 }\n')
   assert.ok(lauf(rot).stdout.includes('Die Grenze kann sinken'), 'unter der Grenze: Hinweis')
-  assert.equal(lauf(rot, '--festschreiben').status, 0)
+  const senkung = lauf(rot, '--festschreiben')
+  assert.equal(senkung.status, 0)
+  assert.ok(senkung.stdout.includes('Grenze 7 → 5.'), senkung.stdout)
   assert.equal(JSON.parse(readFileSync(grenzDatei, 'utf8')).fehlend, 5, 'festschreiben senkt auf den Stand')
+  const roh = readFileSync(grenzDatei, 'utf8')
+  assert.ok(roh.startsWith('{\n  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht.') && roh.endsWith('  "fehlend": 5\n}\n'), roh)
+  // Kaputte Grenze (keine ganze Zahl ≥ 0) ist kein Grün.
+  for (const kaputt of ['{ "fehlend": "x" }', '{ "fehlend": -1 }', '{ "fehlend": 1.5 }']) {
+    writeFileSync(grenzDatei, `${kaputt}\n`)
+    const k = lauf(rot)
+    assert.notEqual(k.status, 0, `kaputte Grenze ${kaputt}`)
+    assert.ok(k.stderr.includes('keine ganze Zahl ≥ 0'), `${kaputt}: ${k.stderr}`)
+  }
+  writeFileSync(grenzDatei, '{ "fehlend": 0 }\n')
+  const nullGrenze = lauf(rot)
+  assert.ok(nullGrenze.stderr.includes('5 fehlend, höchstens 0 erlaubt'), `Grenze 0 ist gültig: ${nullGrenze.stderr}`)
+  // PR-Ereignis in einem Verzeichnis ohne git: der git-Fehler selbst wird gemeldet.
+  const ohneGit = join(wegwerf, 'ohne-git')
+  mkdirSync(ohneGit)
+  writeFileSync(join(ohneGit, 'package.json'), paket)
+  ereignis = 'pull_request'
+  const keinGit = lauf(ohneGit)
+  assert.equal(keinGit.status, 1)
+  assert.ok(/Basis nicht lesbar \(.*(fatal|not a git)/i.test(keinGit.stderr), keinGit.stderr)
+  ereignis = ''
   // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
   const pr = join(wegwerf, 'pr')
   const g = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', pr, ...a], { timeout: 60000 }).status, 0, a.join(' '))

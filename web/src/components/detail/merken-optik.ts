@@ -16,7 +16,7 @@ export const MERKEN_ZEILE_KNOPF =
 
 export function merkenKnopfKlasse(mitFarbe: boolean): string {
   const basis = mitFarbe
-    ? 'grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-full bg-ak-pille transition hover:bg-ak-pille-hover'
+    ? 'grid size-6 shrink-0 cursor-pointer place-items-center rounded-full bg-ak-pille transition hover:bg-ak-pille-hover'
     : 'grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-ak-flaeche-2 text-ak-text transition hover:bg-ak-flaeche-3'
   return `${basis} ${TIPPFLAECHE}`
 }

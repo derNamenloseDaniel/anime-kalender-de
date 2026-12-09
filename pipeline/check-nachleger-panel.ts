@@ -1,7 +1,8 @@
 /**
- * Verdrahtung im echten Panel (Prüfer-Auflage PR 5208, 27.11.2026): `AntwortBereich` reicht die Nachleger-Zeile an den roten Kasten.
+ * Verdrahtung im echten Panel (Prüfer-Auflage PR 5208, 27.11.2026; seit 09.12.2026 an der Pille, Daniel: „oben in der roten box darf nur
+ * allgemeine info stehen“): Der Nachleger steht als Abzeichen „Fg. 4 ab 01.01. 17:00“ an der Crunchyroll-Pille, nicht als Zeile im Kasten.
  * Gerendert wird das echte `DetailPanel`; Netflix hat Folge 1–8 längst gebracht, Crunchyroll legt ab Folge 4 nach (mit Uhrzeit).
- * Fehlt der Prop `nachleger` im Kasten, fehlt die Zeile. Aufruf: npx tsx pipeline/check-nachleger-panel.ts (läuft in `check:logic`).
+ * Fehlt das Abzeichen in `anbieterPillen`, fehlt der Text. Aufruf: npx tsx pipeline/check-nachleger-panel.ts (läuft in `check:logic`).
  */
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -47,7 +48,7 @@ const plan = (platform: string, schedule: object): Release =>
   ({ slug: `probe-${platform}`, titleId: ID, name: 'Probe', platform, platformUrl: `https://${platform}.com/probe`, releaseType: 'weekly', sources: ['https://example.org/a'], schedule }) as unknown as Release
 const releases = [
   plan('netflix', { firstEpisodeDate: '2020-01-01', firstEpisodeNumber: 1, episodeCount: 8 }),
-  plan('crunchyroll', { firstEpisodeDate: '2999-01-01', firstEpisodeNumber: 4, episodeCount: 3, time: '17:00' }),
+  { ...plan('crunchyroll', { firstEpisodeDate: '2999-01-01', firstEpisodeNumber: 4, episodeCount: 3, time: '17:00' }), hinweis: 'Probehinweis zum Termin.' },
 ]
 
 const dom = installiereMiniDom(
@@ -60,7 +61,10 @@ const data = { titles: [titel], titleById: new Map([[ID, titel]]), releases, rel
 const e = { data, titleId: ID, favorites: new Set(), hidden: new Set(), onToggleFavorite() {}, onToggleHidden() {}, onClose() {}, onFilterBy() {}, onOpenTitle() {} }
 await act(async () => wurzel.render(h(DetailPanel as never, e as never)))
 const text = (dom.wurzel.textContent ?? '').replace(/\s+/g, ' ')
-pruefe('Panel: Nachleger-Zeile mit Anbieter, Folge und Uhrzeit steht im Kasten', /Crunchyroll: Folge 4 am .* um 17:00 Uhr/.test(text), text.slice(0, 600))
+pruefe('Panel: Abzeichen mit Folge, Tag und Uhrzeit an der Crunchyroll-Pille', /Crunchyroll(?:(?!Netflix).)*Fg\. 4 ab 01\.01\. 17:00/.test(text), text.slice(0, 600))
+pruefe('Panel: keine Nachleger-Zeile im Kasten', !/Crunchyroll: Folge 4/.test(text), text.slice(0, 600))
+pruefe('Panel: Hinweis des Crunchyroll-Termins steht nicht im Kasten (Tooltip der Pille)', !text.includes('Probehinweis'), text.slice(0, 600))
+pruefe('Panel: das „ab“-Datum steht nur einmal (Abzeichen), nicht auch in der Zeile', !text.includes('ab 01.01.2999'), text.slice(0, 600))
 
 await act(async () => wurzel.unmount())
 dom.entferne()
@@ -68,4 +72,4 @@ if (verletzt) {
   console.error(`${verletzt} Verletzung(en).`)
   process.exit(1)
 }
-console.log('check-nachleger-panel: ok (echtes Panel reicht die Nachleger-Zeile an den roten Kasten)')
+console.log('check-nachleger-panel: ok (Nachleger als Abzeichen an der Pille)')

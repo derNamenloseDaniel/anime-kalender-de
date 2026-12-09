@@ -18,10 +18,11 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
 
 /**
  * **Ein Anbieter, eine Pille** (Daniel, 12.10.2026, Panel V2 nachgeschärft): Zeichen in Markenfarbe, Name, darunter Folgen und
- * nächster Termin; der Sprachzustand sitzt als Blase oben rechts (`status`). Der Kalenderknopf (`aktion`) steht neben der Pille.
+ * nächster Termin; der Sprachzustand sitzt als Blase oben rechts (`status`). Der Kalenderknopf sitzt als `eckKnopf` unten rechts in der
+ * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, fuss, breit }: {
+export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
   url?: string
@@ -32,6 +33,8 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   durchgestrichen?: boolean
   status?: ReactNode
   aktion?: ReactNode
+  /** Eigener Knopf in der Ecke unten rechts (`MerkenKnopf` mit `farbe`); die Pille lässt ihm rechts Platz. */
+  eckKnopf?: ReactNode
   /** Knöpfe als Fußzeile in derselben Fläche; die Chip nimmt die ganze Breite, `aktion` entfällt. */
   fuss?: ReactNode
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
@@ -46,7 +49,7 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
       target="_blank"
       rel="noreferrer noopener"
       style={fuss ? undefined : marke}
-      className={`relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 pr-4 transition hover:bg-ak-pille-hover ${form}`}
+      className={`relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} transition hover:bg-ak-pille-hover ${form}`}
     >
       {icon && (
         <span className="flex shrink-0 items-center" style={farbe ? { color: farbe } : undefined}>
@@ -76,8 +79,9 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
     )
   }
   return (
-    <div className={`flex max-w-full items-center gap-1 ${durchgestrichen ? 'opacity-70' : ''}`}>
+    <div className={`relative flex max-w-full items-center gap-1 ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
+      {eckKnopf}
       {aktion}
     </div>
   )

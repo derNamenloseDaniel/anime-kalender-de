@@ -187,7 +187,7 @@ pruefe('gleiche Zeit: kleinere Nummer zuerst', nr(reihenfolge([pr({ nummer: 9, e
 
 // --- lauf (Attrappe-Welt) ----------------------------------------------------------------------------------------
 function welt(prs, o = {}) {
-  const log = { zeilen: [], aufrufe: [], gemergt: [], details: [] }
+  const log = { zeilen: [], aufrufe: [], gemergt: [], details: [], kontingent: 0 }
   const exits = o.exits ?? {}
   let uhr = 5000
   const w = {
@@ -232,6 +232,9 @@ function welt(prs, o = {}) {
       log.gemergt.push(p.nummer)
     },
     leicht: (p) => p,
+    abrufe: () => ({ rest: 7, graphql: 2 }),
+    // jede Abfrage 10 weniger: vor und nach dem Lauf unterscheidbar
+    kontingent: () => ({ rest: 4000 - 10 * log.kontingent++, graphql: 4900 }),
     pruefungLaeuft: (n) => o.laeuft?.includes(n) === true,
     uebernahmeAnstossen: (n, kopf) => {
       if (o.anstossFehler === n) throw new Error('HTTP 403: Resource not accessible\nZweite Zeile')
@@ -609,6 +612,43 @@ pruefe('argumente: ungültig', argumente(['--hoechstens', '0']) === null && argu
   pruefe('starte ungültig: Exit 2, die Welt wird nie geholt', starte(['--hoechstens', '0'], () => { geholt++; return welt(vier()) }) === 2 && geholt === 0)
   const w4 = welt([pr({ nummer: 11, mergeStateStatus: 'UNKNOWN' })], { folge: { 11: [UNKNOWN, UNKNOWN] } })
   pruefe('starte: Stillstand (0 Merges, PR unentschieden) -> Exit 1 aus exitCode', starte([], () => w4) === 1)
+}
+
+// Ereignis-Lauf (10.12.2026, REST-Kontingent): workflow_run liest nur den PR des auslösenden Laufs, Wecker und Dispatch alle
+{
+  const kopfVon = (n) => String(n).repeat(40).slice(0, 40)
+  const zugVier = () => [11, 12, 13, 14].map((n) => pr({ nummer: n, basis: 'zug', kopf: kopfVon(n), zweig: `fix/z${n}`, erstellt: `2026-11-01T0${n - 10}:00:00Z`, kommentare: [urteil(kopfVon(n), 'ok')] }))
+  const lauf13 = { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: kopfVon(13), EREIGNIS_ZWEIG: 'fix/z13', EREIGNIS_TITEL: 'Titel' }
+  const w = welt(zugVier())
+  pruefe('Ereignis-Lauf liest nur einen PR: Details nur für #13, nur #13 gemergt', starte([], () => w, lauf13) === 0 && w.log.details.join(',') === '13' && w.log.gemergt.join(',') === '13', `${w.log.details} ${w.log.gemergt}`)
+  pruefe('Ereignis-Lauf: Zeile nennt den PR und die Zahl der übrigen', w.log.zeilen.includes('EREIGNIS: nur #13 geprüft (Lauf „Titel“, Zweig fix/z13, Kopf 131313131), die übrigen 3 offenen PRs prüft der Wecker-Lauf'), w.log.zeilen.join(' | '))
+  const pruefer = welt(zugVier())
+  starte([], () => pruefer, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: 'f'.repeat(40), EREIGNIS_ZWEIG: 'main', EREIGNIS_TITEL: 'PR-Prüfer #12 abc' })
+  pruefe('Ereignis-Lauf PR-Prüfer (SHA und Zweig von main): PR über den Laufnamen, nur #12', pruefer.log.details.join(',') === '12' && pruefer.log.gemergt.join(',') === '12', `${pruefer.log.details}`)
+  const ohne = welt(zugVier(), { rot: true })
+  let bestandGefragt = false
+  ohne.bestandRot = () => (bestandGefragt = true)
+  const ohneExit = starte([], () => ohne, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: 'e'.repeat(40), EREIGNIS_ZWEIG: 'main', EREIGNIS_TITEL: 'PR-Prüfkette' })
+  pruefe('Ereignis ohne passenden PR: kein Scan (keine Details, kein Bestandsabruf, kein Merge), Exit 0', ohneExit === 0 && ohne.log.details.length === 0 && !bestandGefragt && ohne.log.gemergt.length === 0 && ohne.log.zeilen[0].startsWith('EREIGNIS ohne offenen PR'), ohne.log.zeilen.join(' | '))
+  const aufMain = welt([...zugVier(), pr({ nummer: 15, basis: 'main', kopf: kopfVon(15), kommentare: [urteil(kopfVon(15), 'ok')] })])
+  starte([], () => aufMain, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: kopfVon(15), EREIGNIS_ZWEIG: 'fix/etwas', EREIGNIS_TITEL: '' })
+  pruefe('Ereignis zu PR mit Basis main: kein Scan', aufMain.log.details.length === 0 && aufMain.log.gemergt.length === 0 && aufMain.log.zeilen[0].startsWith('EREIGNIS #15 hat Basis main'), aufMain.log.zeilen.join(' | '))
+  for (const [name, env] of [['Wecker (Dispatch)', { MERGER_EREIGNIS: 'workflow_dispatch', EREIGNIS_SHA: kopfVon(13) }], ['ohne Umgebung', {}]]) {
+    const voll = welt(zugVier())
+    starte(['--hoechstens', '9'], () => voll, env)
+    pruefe(`${name}: Vollscan, alle vier gelesen und gemergt`, voll.log.details.join(',') === '11,12,13,14' && voll.log.gemergt.length === 4 && !voll.log.zeilen.some((z) => z.startsWith('EREIGNIS')), `${voll.log.details}`)
+  }
+  const zeile = w.log.zeilen.at(-1)
+  pruefe('starte: Abrufzeile mit Zähler und Rest vor/nach am Ende des Protokolls', zeile === 'GitHub-Abrufe dieses Laufs: REST 7, GraphQL 2 (ohne pr-stufe); x-ratelimit-remaining REST 4000 -> 3990 (-10), GraphQL 4900 -> 4900 (0)', zeile)
+  // Konflikt-Label: ein Ereignis-Lauf räumt nur am Ziel-PR auf, das Label von #11 bleibt dem Wecker-Lauf
+  const label = (n) => ({ labels: ['zug-konflikt'], nummer: n })
+  const mitLabel = welt(zugVier().map((p) => (p.nummer === 11 || p.nummer === 13 ? { ...p, ...label(p.nummer) } : p)))
+  starte([], () => mitLabel, lauf13)
+  const enden = mitLabel.log.zeilen.filter((z) => z.startsWith('KONFLIKT-ALARM ENDE')).map((z) => z.split(':')[0])
+  pruefe('Ereignis-Lauf: Konflikt-Label nur am Ziel-PR aufgeräumt', enden.join(',') === 'KONFLIKT-ALARM ENDE #13', enden.join(','))
+  const kein = welt(zugVier())
+  starte([], () => kein, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: 'e'.repeat(40), EREIGNIS_ZWEIG: 'main', EREIGNIS_TITEL: 'x' })
+  pruefe('starte: Abrufzeile auch nach einem Lauf ohne Scan', kein.log.zeilen.at(-1).startsWith('GitHub-Abrufe dieses Laufs: REST 7'))
 }
 
 {

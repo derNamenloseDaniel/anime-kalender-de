@@ -91,6 +91,7 @@ export const LAUF_ARTEN = [
   'Sammler-PRs neu prüfen',
   'Wochenmessung — Freigabe in Runde 1',
   'Cloud-Abgabe',
+  'Zweige aufräumen',
 ]
 
 /** Alle Abfragen dieses Moduls — für den Prüflauf. */

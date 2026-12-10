@@ -1,6 +1,6 @@
 # Arbeitspakete: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-10 · **23 offene Verweise** in **16 Zeilen**,
+Stand 2026-12-10 · **21 offene Verweise** in **14 Zeilen**,
 aufgeteilt in **1 Pakete** zu je 20.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Derselbe Bestand wie in
@@ -31,7 +31,7 @@ Mehrere Einträge in einer Zeile werden mit Punkt getrennt in derselben Reihenfo
 beantwortet (`1.0` = erster ja, zweiter nein). Eine einzelne Angabe gilt für alle Einträge
 der Zeile. Beispiel für ein ganzes Paket: `1-x 2-1 3-1.0 4-x`.
 
-## Paket 1 — Zeilen 1 bis 16
+## Paket 1 — Zeilen 1 bis 14
 
 | # | Anbieter | Reihe | Noch zu bestätigen |
 |---|---|---|---|
@@ -44,10 +44,8 @@ der Zeile. Beispiel für ein ganzes Paket: `1-x 2-1 3-1.0 4-x`.
 | 7 | Pluto TV | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
 | 8 | Prime Video | Attack on Titan | [Staffel 2](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d) · [Staffel 3](https://watch.amazon.de/detail?gti=amzn1.dv.gti.8c56b814-28e4-4c6f-b33d-5e443750d14d) |
 | 9 | Prime Video | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 10 | ADN | Angel Beats! | [Hauptserie](https://animationdigitalnetwork.com/de/video/1304-angel-beats) |
-| 11 | ADN | Rascal Does Not Dream of Bunny Girl Senpai | [Hauptserie](https://animationdigitalnetwork.com/de/video/1313-rascal-does-not-dream-of-bunny-girl-senpai) |
-| 12 | Netflix | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
-| 13 | Prime Video | Lazarus | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425) |
-| 14 | Netflix | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
-| 15 | Disney+ | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
-| 16 | Prime Video | There’s No Freaking Way I’ll Be Your Lover! Unless… | [Episoden 13-17](https://www.amazon.de/gp/video/detail/B0F5HDQBTM) |
+| 10 | Netflix | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
+| 11 | Prime Video | Lazarus | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425) |
+| 12 | Netflix | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
+| 13 | Disney+ | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
+| 14 | Prime Video | There’s No Freaking Way I’ll Be Your Lover! Unless… | [Episoden 13-17](https://www.amazon.de/gp/video/detail/B0F5HDQBTM) |

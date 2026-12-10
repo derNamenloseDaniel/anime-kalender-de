@@ -4,12 +4,14 @@
  * Läuft mit `node tools/cloud-abgabe.test.mjs`, Exit ≠ 0 bei Fehlern.
  */
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
-import { ENDZEILE, abgabe, codeZweigKandidaten, hatNachtrag, lauf, liesPrText, nachtragKopf } from './cloud-abgabe.mjs'
-import { echteWelt } from './cloud-abgabe-welt.mjs'
+import { ENDZEILE, abgabe, codeZweig, codeZweigKandidaten, hatNachtrag, lauf, liesPrText, nachtragKopf, uebergabeLoeschen } from './cloud-abgabe.mjs'
+import { BAUER_KATEGORIEN } from './zweig-kategorien.mjs'
+import { echteWelt, ausgabeSchreiben } from './cloud-abgabe-welt.mjs'
 
 let fehler = 0
 let anzahl = 0
@@ -24,13 +26,13 @@ const gleich = (name, ist, soll) => pruefe(name, JSON.stringify(ist) === JSON.st
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 // --- Attrappe-Welt ---------------------------------------------------------------------------------------------------
-const SHA_A = 'aaaaaaa1111111111111111111111111111111111'
-const SHA_B = 'bbbbbbb2222222222222222222222222222222222'
+const SHA_A = 'aaaaaaa'.padEnd(40, '1') // 40 Zeichen wie echte Commit-sha
+const SHA_B = 'bbbbbbb'.padEnd(40, '2')
 const PR_MD = '<!-- titel: fix(x): Beispiel -->\n## Ursache\nText mit $(rm -rf /) und `cmd` und "Anführungszeichen"\n'
 const BERICHT = 'Bericht: fertig.\nRückblick: gut.\n'
 
 /** Welt mit Zweigen (Name → sha), Dateien je prtext-Zweig, offenen PRs und Kommentaren; jede Mutation wird in `log` festgehalten. */
-function welt({ zweige = {}, dateien = {}, prs = {}, kommentare = {}, labels = {}, stufe = 1, anlegenSchlaegtFehl = false, aenderungen = 'M\tdocs/x.md\n' } = {}) {
+function welt({ zweige = {}, dateien = {}, prs = {}, kommentare = {}, labels = {}, stufe = 1, anlegenSchlaegtFehl = false, aenderungen = 'M\tdocs/x.md\n', loeschenSchlaegtFehl = false } = {}) {
   const log = []
   const w = {
     log,
@@ -57,6 +59,12 @@ function welt({ zweige = {}, dateien = {}, prs = {}, kommentare = {}, labels = {
     stufe: (nr) => ([50, 61, 77].includes(nr) ? stufe : 9),
     labels: (nr) => [...(labels[nr] ?? [])],
     labelAnlegen: (n) => log.push(['labelAnlegen', n]),
+    ausgabe: (name, wert) => log.push(['ausgabe', name, wert]),
+    zweigLoeschen: (z) => {
+      log.push(['loeschen', z])
+      if (loeschenSchlaegtFehl) throw new Error('HTTP 403')
+      delete zweige[z]
+    },
     labelSetzen: (nr, n) => {
       log.push(['labelSetzen', nr, n])
       labels[nr] = [...(labels[nr] ?? []), n]
@@ -165,6 +173,15 @@ exit2('Zeile zweig: ohne Zweig', welt({ zweige: { 'fix/foo': SHA_A }, dateien: {
 for (const z of ['main', 'prtext/anderer', 'daten/x', 'a..b', 'x y', 'x;rm']) {
   exit2(`Zeile zweig: ${z} abgewiesen`, welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /unzulässigen Zweig/)
 }
+// Kategorien (10.12.2026): jede Bauer-Kategorie gilt, Automatik und Fremdes nicht; ohne Zeile bleibt der Standard fix/<auftrag> gültig (oben)
+for (const k of Object.keys(BAUER_KATEGORIEN)) {
+  const w = welt({ zweige: { [`${k}/x`]: SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- titel: ${k}: x -->\n<!-- zweig: ${k}/x -->\nText\n`, 'bericht.md': BERICHT } } })
+  gleich(`Zeile zweig: ${k}/x gilt`, codeZweig('foo', `${k}/x`, w), `${k}/x`)
+}
+for (const z of ['bilder/x', 'patchnotes/x', 'notbetrieb/x', 'wip/x', 'plan/x', 'task/x', 'doku/x', 'meinzweig', 'feat/']) {
+  const w = welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } })
+  exit2(`Zeile zweig: ${z} → Liste und Beispiel`, w, ['prtext/foo'], /abgelehnt.*Erlaubt ist <kategorie>\/<thema>.*feat, fix, data, pipeline, ci, config, docs, test, refactor, chore.*git branch -m config\//)
+}
 exit2('pr.md fehlt', welt({ zweige: { 'fix/foo': SHA_A } }), ['prtext/foo'], /pr\.md fehlt/)
 exit2('kein Titel und kein PR', standard({ dateien: { 'prtext/foo': { 'pr.md': 'nur Text', 'bericht.md': BERICHT } } }), ['prtext/foo'], /keine erste Zeile <!-- titel/)
 exit2('kein prtext-Zweig', welt(), ['fix/foo'], /kein prtext-Zweig/)
@@ -173,7 +190,7 @@ exit2('kein Argument', welt(), [], /Aufruf/)
 {
   const w = welt()
   lauf([], w)
-  gleich('kein Argument: genau die Aufruf-Zeile, nichts weiter', aufrufe(w, 'zeile').map((e) => e[1]), ['Aufruf: node tools/cloud-abgabe.mjs <prtext/auftrag>'])
+  gleich('kein Argument: genau die Aufruf-Zeile, nichts weiter', aufrufe(w, 'zeile').map((e) => e[1]), ['Aufruf: node tools/cloud-abgabe.mjs <prtext/auftrag> | --loeschen <prtext/auftrag> <sha>'])
 }
 exit2('Zeichen im Zweignamen', welt(), ['prtext/a b'], /kein prtext-Zweig/)
 exit2('Code-Zweig fehlt: beide Kandidaten genannt', welt({ dateien: { 'prtext/foo-r1': { 'pr.md': PR_MD, 'bericht.md': BERICHT } } }), ['prtext/foo-r1'], /gesucht: fix\/foo-r1, fix\/foo\)/)
@@ -465,6 +482,131 @@ basisFall('Schalter kaputtes JSON → wirft, kein POST', { antwort: '{ aktiv' },
   pruefe('stufe: Fehler gilt als 2', w.stufe(13) === 2)
 }
 
+// --- Übergabezweig löschen (E158, 10.12.2026): Abgabe meldet den Stand, `--loeschen` löscht nur auf diesem Stand --------------------------------
+const mitUebergabe = (extra = {}) => standard({ ...extra, zweige: { 'fix/foo': SHA_A, 'prtext/foo': SHA_B, ...(extra.zweige ?? {}) } })
+const meldungen = (w) => aufrufe(w, 'zeile').map((e) => e[1]).join(' | ')
+{
+  const w = mitUebergabe()
+  gleich('Abgabe (neuer PR): Exit 0, Ausgabe uebergabe-sha = gelesener Stand, selbst kein Löschen', [lauf(['prtext/foo'], w), aufrufe(w, 'ausgabe'), aufrufe(w, 'loeschen').length], [0, [['ausgabe', 'uebergabe-sha', SHA_B]], 0])
+}
+{
+  const w = mitUebergabe({ prs: { 'fix/foo': 50 } })
+  gleich('Abgabe (Nachtrag am offenen PR): Ausgabe gesetzt', [lauf(['prtext/foo'], w), aufrufe(w, 'kommentar').length, aufrufe(w, 'ausgabe')], [0, 1, [['ausgabe', 'uebergabe-sha', SHA_B]]])
+  const w2 = mitUebergabe({ prs: { 'fix/foo': 50 }, kommentare: { 50: [`${nachtragKopf(SHA_A)}\nx`] } })
+  gleich('Abgabe (Nachtrag lag schon vor): Ausgabe gesetzt', [lauf(['prtext/foo'], w2), aufrufe(w2, 'kommentar').length, aufrufe(w2, 'ausgabe').length], [0, 0, 1])
+  const w3 = mitUebergabe({ dateien: { 'prtext/foo': { 'pr.md': PR_MD } } })
+  gleich('Abgabe (ohne bericht.md): Ausgabe gesetzt', [lauf(['prtext/foo'], w3), aufrufe(w3, 'ausgabe').length], [0, 1])
+}
+{
+  // jeder Exit 2 meldet keine Ausgabe: der Folge-Job läuft nicht, der Zweig bleibt
+  const faelle = [
+    ['Code-Zweig fehlt', welt({ zweige: { 'prtext/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': PR_MD } } })],
+    ['pr.md fehlt', welt({ zweige: { 'fix/foo': SHA_A, 'prtext/foo': SHA_B } })],
+    ['Patch-Notes-Pflicht verletzt', mitUebergabe({ aenderungen: 'A\tdata/curated/x/teil-01.yaml\n' })],
+    ['PR nicht anlegbar', mitUebergabe({ anlegenSchlaegtFehl: true })],
+    ['Welt wirft', new Proxy(mitUebergabe(), { get: (z, n) => (n === 'offenerPr' ? () => { throw new Error('HTTP 500') } : z[n]) })],
+  ]
+  for (const [name, w] of faelle) gleich(`Exit 2 (${name}): keine Ausgabe, kein Löschen`, [lauf(['prtext/foo'], w), w.log.filter((e) => ['ausgabe', 'loeschen'].includes(e[0])).length], [2, 0])
+}
+{
+  // Nachbesserung während der Abgabe: gemeldet wird der Stand von VOR der Abgabe (der Löschlauf sieht dann den neuen Stand und lässt den Zweig stehen)
+  const w = mitUebergabe()
+  let gelesen = 0
+  w.zweigSha = ((echt) => (z) => (z === 'prtext/foo' ? (++gelesen === 1 ? SHA_B : SHA_A) : echt(z)))(w.zweigSha)
+  lauf(['prtext/foo'], w)
+  gleich('Ausgabe: Stand von vor der Abgabe, nicht der von danach', aufrufe(w, 'ausgabe'), [['ausgabe', 'uebergabe-sha', SHA_B]])
+}
+{
+  const w = standard()
+  lauf(['prtext/foo'], w)
+  gleich('Zweig nicht lesbar (Attrappe: null): Ausgabe leer, der Folge-Job läuft nicht', aufrufe(w, 'ausgabe'), [['ausgabe', 'uebergabe-sha', '']])
+}
+{
+  const w = mitUebergabe()
+  gleich('--loeschen mit gleichem Stand: Exit 0, Zweig gelöscht', [lauf(['--loeschen', 'prtext/foo', SHA_B], w), aufrufe(w, 'loeschen'), w.zweigSha('prtext/foo')], [0, [['loeschen', 'prtext/foo']], null])
+  pruefe('--loeschen: Protokollzeile', /Übergabezweig gelöscht$/.test(meldungen(w)), meldungen(w))
+  pruefe('--loeschen: Code-Zweig bleibt', w.zweigSha('fix/foo') === SHA_A)
+}
+{
+  const w = mitUebergabe()
+  gleich('--loeschen: Zweig inzwischen bewegt (Nachbesserung) → Exit 0, bleibt, Meldung', [lauf(['--loeschen', 'prtext/foo', SHA_A], w), aufrufe(w, 'loeschen').length, /hat sich bewegt .*bleibt stehen/.test(meldungen(w)), w.zweigSha('prtext/foo')], [0, 0, true, SHA_B])
+}
+{
+  const w = standard()
+  gleich('--loeschen: Zweig schon weg → Exit 0, kein Löschaufruf', [lauf(['--loeschen', 'prtext/foo', SHA_B], w), aufrufe(w, 'loeschen').length, /war schon weg/.test(meldungen(w))], [0, 0, true])
+}
+{
+  const w = mitUebergabe({ loeschenSchlaegtFehl: true })
+  gleich('--loeschen scheitert (HTTP 403): Exit 0, gelbe Meldung, Zweig bleibt', [lauf(['--loeschen', 'prtext/foo', SHA_B], w), /^::warning title=Übergabezweig bleibt stehen::prtext\/foo nicht gelöscht: HTTP 403/m.test(meldungen(w)), w.zweigSha('prtext/foo')], [0, true, SHA_B])
+}
+for (const [name, args] of [
+  ['fremder Zweig', ['--loeschen', 'fix/foo', SHA_A]],
+  ['main', ['--loeschen', 'main', SHA_A]],
+  ['nur prtext/', ['--loeschen', 'prtext/', SHA_A]],
+  ['Zweig mit ..', ['--loeschen', 'prtext/a..b', SHA_A]],
+  ['Zeichen im Namen', ['--loeschen', 'prtext/a b', SHA_A]],
+  ['sha zu kurz', ['--loeschen', 'prtext/foo', 'abc']],
+  ['sha leer', ['--loeschen', 'prtext/foo', '']],
+  ['sha mit Zusatz', ['--loeschen', 'prtext/foo', `${SHA_B} --force`]],
+  ['ohne sha', ['--loeschen', 'prtext/foo']],
+  ['zu viele Argumente', ['--loeschen', 'prtext/foo', SHA_B, 'x']],
+]) {
+  const w = mitUebergabe()
+  gleich(`--loeschen ${name}: Exit 2, nichts gelöscht, nichts gelesen`, [lauf(args, w), w.log.filter((e) => e[0] === 'loeschen').length, w.zweigSha('prtext/foo')], [2, 0, SHA_B])
+}
+{
+  // Nachbesserung: derselbe Zweigname kommt mit neuem Kopf zurück und wird wieder abgegeben und gelöscht
+  const w = mitUebergabe()
+  lauf(['prtext/foo'], w)
+  lauf(['--loeschen', 'prtext/foo', SHA_B], w)
+  gleich('Nachbesserung: Zweig nach der ersten Abgabe gelöscht', w.zweigSha('prtext/foo'), null)
+  const SHA_C = 'ccccccc'.padEnd(40, '3')
+  w.zweigSha = ((alt) => (z) => (z === 'prtext/foo' || z === 'fix/foo' ? SHA_C : alt(z)))(w.zweigSha)
+  w.zweigLoeschen = (z) => w.log.push(['loeschen', z])
+  gleich('Nachbesserung: zweite Abgabe Exit 0, Nachtrag mit neuem Kopf, neue Ausgabe', [lauf(['prtext/foo'], w), aufrufe(w, 'kommentar').at(-1)[2].startsWith('## Nachtrag (Cloud-Bericht, Kopf ccccccc)'), aufrufe(w, 'ausgabe').at(-1)], [0, true, ['ausgabe', 'uebergabe-sha', SHA_C]])
+  gleich('Nachbesserung: zweiter Löschlauf löscht den neu angelegten Zweig', [lauf(['--loeschen', 'prtext/foo', SHA_C], w), aufrufe(w, 'loeschen').length], [0, 2])
+}
+gleich('uebergabeLoeschen: gleicher Stand → löscht', (() => { const w = mitUebergabe(); return [uebergabeLoeschen('prtext/foo', SHA_B, w), aufrufe(w, 'loeschen').length] })(), ['Übergabezweig gelöscht', 1])
+gleich('uebergabeLoeschen: anderer Stand → bleibt', (() => { const w = mitUebergabe(); return [uebergabeLoeschen('prtext/foo', SHA_A, w), aufrufe(w, 'loeschen').length] })(), ['Übergabezweig hat sich bewegt (Nachbesserung), bleibt stehen', 0])
+
+// --- gh-Anschluss: Löschen und Ausgabe ------------------------------------------------------------------------------------------
+{
+  const aufruf = []
+  const antworten = new Map()
+  const ausfuehren = (befehl, args, opt) => {
+    aufruf.push({ befehl, args, opt })
+    const a = antworten.get(args.join(' '))
+    if (a instanceof Error) throw a
+    return a ?? ''
+  }
+  const wirft = (f) => {
+    try {
+      f()
+      return false
+    } catch {
+      return true
+    }
+  }
+  const w = echteWelt({ ausfuehren, repo: R })
+  w.zweigLoeschen('prtext/foo-r1')
+  gleich('zweigLoeschen: DELETE git/refs/heads/<zweig>', [aufruf.at(-1).befehl, aufruf.at(-1).args], ['gh', ['api', '-X', 'DELETE', `repos/${R}/git/refs/heads/prtext/foo-r1`]])
+  const vorher = aufruf.length
+  pruefe('zweigLoeschen: fremder Zweig (fix/foo, main, zug, daten/x, claude/x) wirft, kein gh-Aufruf', ['fix/foo', 'main', 'zug', 'daten/x', 'claude/x', 'prtext'].every((z) => wirft(() => w.zweigLoeschen(z))) && aufruf.length === vorher)
+  antworten.set(`api -X DELETE repos/${R}/git/refs/heads/prtext/weg`, Object.assign(new Error('gh: Not Found (HTTP 404)'), { stderr: 'HTTP 404' }))
+  pruefe('zweigLoeschen: 404 (schon weg) still', !wirft(() => w.zweigLoeschen('prtext/weg')))
+  antworten.set(`api -X DELETE repos/${R}/git/refs/heads/prtext/gesperrt`, Object.assign(new Error('gh: Forbidden (HTTP 403)'), { stderr: 'HTTP 403' }))
+  pruefe('zweigLoeschen: 403 wirft', wirft(() => w.zweigLoeschen('prtext/gesperrt')))
+  const datei = join(tmpdir(), `cloud-abgabe-ausgabe-${process.pid}.txt`)
+  rmSync(datei, { force: true })
+  const mitDatei = echteWelt({ ausfuehren, repo: R, ausgabeDatei: datei })
+  mitDatei.ausgabe('uebergabe-sha', SHA_B)
+  mitDatei.ausgabe('zweite', 'x')
+  gleich('ausgabe: Zeile name=wert je Aufruf, angehängt', readFileSync(datei, 'utf8'), `uebergabe-sha=${SHA_B}\nzweite=x\n`)
+  pruefe('ausgabe: Wert mit Zeilenumbruch wirft (keine eingeschleusten Ausgaben)', wirft(() => mitDatei.ausgabe('a', 'x\nb=1')) && readFileSync(datei, 'utf8').split('\n').length === 3)
+  rmSync(datei, { force: true })
+  pruefe('ausgabe: ohne Datei (undefined, leer) still, wirft nicht', !wirft(() => ausgabeSchreiben(undefined, 'a', 'b')) && !wirft(() => ausgabeSchreiben('', 'a', 'b')))
+}
+
 // --- Prozess: Exit-Code und Meldung -----------------------------------------------------------------------------------
 for (const [args, muster] of [[[], /Aufruf/], [['fix/foo'], /kein prtext-Zweig/]]) {
   const p = spawnSync(process.execPath, [join(wurzel, 'tools/cloud-abgabe.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, GITHUB_REPOSITORY: 'a/b', GH_TOKEN: '' }, timeout: 30000, windowsHide: true })
@@ -483,7 +625,15 @@ for (const [args, muster] of [[[], /Aufruf/], [['fix/foo'], /kein prtext-Zweig/]
   const job = wf.jobs.abgeben
   gleich('Workflow: Auslöser push prtext/** und workflow_dispatch', [wf.on.push, Object.keys(wf.on)], [{ branches: ['prtext/**'] }, ['push', 'workflow_dispatch']])
   gleich('Workflow: GITHUB_TOKEN nur lesend', wf.permissions, { contents: 'read' })
-  gleich('Workflow: ein Job', Object.keys(wf.jobs), ['abgeben'])
+  gleich('Workflow: zwei Jobs, abgeben und loeschen', Object.keys(wf.jobs), ['abgeben', 'loeschen'])
+  gleich('Workflow: Abgabe-Job ohne eigene Rechte (erbt contents: read), meldet die Ausgabe sha', [job.permissions, job.outputs], [undefined, { sha: '${{ steps.abgabe.outputs.uebergabe-sha }}' }])
+  const lj = wf.jobs.loeschen
+  gleich('Workflow: loeschen: braucht abgeben, nur bei Erfolg und nicht leerer sha', [lj.needs, lj.if], ['abgeben', "${{ needs.abgeben.result == 'success' && needs.abgeben.outputs.sha != '' }}"])
+  gleich('Workflow: loeschen darf schreiben (contents: write), nur dort', [lj.permissions, job.permissions], [{ contents: 'write' }, undefined])
+  const ls = lj.steps.find((s) => s.name === 'Übergabezweig löschen')
+  gleich('Workflow: loeschen: run ohne Ausdruck, Zweig und sha über env, Token des Laufs', [ls.run, ls.env.ZWEIG, ls.env.SHA, ls.env.GH_TOKEN], ['node tools/cloud-abgabe.mjs --loeschen "$ZWEIG" "$SHA"', '${{ github.event.inputs.zweig || github.ref_name }}', '${{ needs.abgeben.outputs.sha }}', '${{ github.token }}'])
+  pruefe('Workflow: loeschen sieht weder App-Token noch Secrets', !JSON.stringify(lj).includes('steps.app') && !JSON.stringify(lj).includes('secrets.') && !lj.steps.some((s) => String(s.uses ?? '').includes('create-github-app-token')))
+  pruefe('Workflow: Abgabe-Schritt hat die id abgabe (Ausgabe), Zweig nur über env', job.steps.find((s) => s.name === 'Abgabe verarbeiten').id === 'abgabe')
   const checkout = job.steps[0]
   pruefe('Workflow: Checkout von main ohne gespeicherte Anmeldung', checkout.uses === 'actions/checkout@v4' && checkout.with.ref === 'main' && checkout.with['persist-credentials'] === false)
   const app = job.steps.find((s) => s.id === 'app')
@@ -520,8 +670,9 @@ for (const [args, muster] of [[[], /Aufruf/], [['fix/foo'], /kein prtext-Zweig/]
   pruefe('Patch Notes: nur Doku und Werkzeug → keine Zeile nötig', unsichtbar.code === 0 && aufrufe(unsichtbar.w, 'prAnlegen').length === 1, unsichtbar.meldung)
   const offen = lauft({ aenderungen: SICHTBAR, prs: { 'fix/foo': 50 } })
   pruefe('Patch Notes: bei offenem PR kein Anlegen und keine Prüfung (nur Nachtrag)', offen.code === 0 && aufrufe(offen.w, 'prAnlegen').length === 0, offen.meldung)
+  // Seit 10.12.2026 nimmt die Abgabe keinen Zweig claude/… mehr an (Vorsatz nicht in tools/zweig-kategorien.mjs): kein stilles Anlegen, nie raten.
   const ausgenommen = lauft({ aenderungen: SICHTBAR, zweige: { 'claude/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- titel: fix(x): Beispiel -->\n<!-- zweig: claude/foo -->\nText\n`, 'bericht.md': BERICHT } } })
-  pruefe('Patch Notes: Zweig claude/… ist ausgenommen wie in der Kette → PR angelegt ohne Zeile', ausgenommen.code === 0 && aufrufe(ausgenommen.w, 'prAnlegen').length === 1, ausgenommen.meldung)
+  pruefe('Zweig claude/… (nicht in der Kategorienliste) → Exit 2, kein PR', ausgenommen.code === 2 && aufrufe(ausgenommen.w, 'prAnlegen').length === 0 && /Zweig „claude\/foo“ abgelehnt/.test(ausgenommen.meldung), ausgenommen.meldung)
   const mehrere = lauft({ aenderungen: `M\tdocs/a.md\nM\ttools/b.mjs\n${SICHTBAR}` })
   pruefe('Patch Notes: sichtbare Datei in der dritten Zeile wird erkannt (alle Zeilen zählen)', mehrere.code === 2 && aufrufe(mehrere.w, 'prAnlegen').length === 0, mehrere.meldung)
   const datenTitel = (zeile) => ({ 'prtext/foo': { 'pr.md': `<!-- titel: fix(data): Beispiel -->\nText\n${zeile}\n`, 'bericht.md': BERICHT } })

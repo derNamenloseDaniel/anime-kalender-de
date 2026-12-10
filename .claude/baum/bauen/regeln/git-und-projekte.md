@@ -4,6 +4,8 @@
 anders. Kein Force-Push auf main, kein `--no-verify`, kleine Commits, vorher `git status` und
 Diff ansehen.
 
+**Zweigname = `<kategorie>/<thema>`** (Daniel, 10.12.2026, „machen“): Vorsatz aus den Wörtern, die Commits tragen, nie Planungsbegriffe (task, story). Die Liste steht allein in `tools/zweig-kategorien.mjs` (Bauer und Dirigent: feat, fix, data, pipeline, ci, config, docs, test, refactor, chore; Automatik nur von Werkzeugen und Bots: prtext, patchnotes, daten, bilder, notbetrieb). `tools/pr-einreichen.sh` lehnt jeden anderen Vorsatz ab, `tools/cloud-abgabe.mjs` ebenso die Zeile `zweig:` in `pr.md` (Exit 2); Standard-Code-Zweig der Abgabe bleibt `fix/<auftrag>`. Falscher Name: `git branch -m <kategorie>/<thema>`. Kategorie ergänzen = nur die Quelle ändern, nie hier eine zweite Liste führen.
+
 **Neues Repo mit mehr als ~1 h echter Arbeit** → `TODO.md` mit dem Hinweis, es ins Portfolio
 einzutragen (Projects-Daten des Portfolio-Projekts); kein Sofort-Eintrag.
 

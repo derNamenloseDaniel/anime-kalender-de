@@ -74,7 +74,8 @@ function fakeGh({ pulls = {}, prs = {}, wirft = null } = {}) {
   }
   return { gh, aufrufe }
 }
-const pruefeWelt = (w, zustand) => zugHerkunft({ git: w.git, gh: fakeGh(zustand).gh }, w.kopf())
+const MERGE_ZEIT = Date.parse('2026-12-01T09:00:00Z')
+const pruefeWelt = (w, zustand, jetzt) => zugHerkunft({ git: w.git, gh: fakeGh(zustand).gh, jetzt }, w.kopf())
 
 console.log('PR-Merges')
 {
@@ -96,6 +97,35 @@ console.log('PR-Merges')
   nur({ pulls, prs: { 102: { comments: [] } } }, 'kein Prüfer-Urteil → fremd', /PR #102: kein Urteil auf dem Kopf$/)
   nur({ pulls, prs: { 102: { comments: [urteil('aendern')] } } }, 'Prüfer: ändern → fremd', /PR #102: Prüfer: ändern$/)
   nur({ pulls, prs: { 102: { isDraft: true } } }, 'Entwurf → fremd', /PR #102: Entwurf$/)
+  const OFFEN = [{ name: 'PR-Prüfkette', status: 'IN_PROGRESS', conclusion: '', completedAt: null }]
+  const wartet = (name, zustand, erwartet) => {
+    const r = pruefeWelt(w, zustand, MERGE_ZEIT + 10 * 60000)
+    pruefe(name, erwartet(r), r)
+  }
+  wartet('nur „Kette offen“ → unlesbar mit PR-Nummer und Grund, kein fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'unlesbar' && /PR #102: Kette offen$/.test(r.grund))
+  wartet('„Kette offen“ + „Prüfer: ändern“ → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, comments: [urteil('aendern')] } } }, (r) => r.art === 'fremd' && r.sha === b && /Kette offen, Prüfer: ändern$/.test(r.grund))
+  wartet('„Kette offen“ + „kein Urteil auf dem Kopf“ → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, comments: [] } } }, (r) => r.art === 'fremd' && /Kette offen, kein Urteil auf dem Kopf$/.test(r.grund))
+  wartet('„Kette rot“ (frisch gemergt) → fremd, wartet nicht', { pulls, prs: { 102: { statusCheckRollup: ROT } } }, (r) => r.art === 'fremd' && /PR #102: Kette rot$/.test(r.grund))
+  wartet('„Kette offen“ + Entwurf → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, isDraft: true } } }, (r) => r.art === 'fremd')
+  wartet('Commit ohne PR vor wartendem PR → fremd', { pulls: { [b]: pulls[b] }, prs: { 102: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'fremd' && r.sha === a)
+  wartet('wartender PR zuerst, später Commit ohne PR → fremd (Halt gewinnt)', { pulls: { [a]: pulls[a] }, prs: { 101: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'fremd' && r.sha === b)
+  {
+    const w2 = welt()
+    const c = w2.schreibe('z.txt', 'z\n', `feat: Unter-PR (#103)\n\nThis reverts commit ${'e'.repeat(40)}.`)
+    const r = pruefeWelt(w2, { pulls: { [c]: gemergt(c, 103) }, prs: { 103: { statusCheckRollup: OFFEN } } }, MERGE_ZEIT + 10 * 60000)
+    pruefe('wartender PR mit Revert-Zeile im Text → unlesbar (wartet), nicht fremd über den Revert-Weg', r.art === 'unlesbar' && /PR #103: Kette offen$/.test(r.grund), r)
+  }
+  const offen102 = { pulls, prs: { 102: { statusCheckRollup: OFFEN } } }
+  const spaet = pruefeWelt(w, offen102, MERGE_ZEIT + 61 * 60000)
+  pruefe('Kette bleibt offen: 61 min nach dem Merge → fremd (Halt), Grund nennt „Kette offen“', spaet.art === 'fremd' && spaet.sha === b && /PR #102: Kette offen$/.test(spaet.grund), spaet)
+  pruefe('Kette offen: 59 min nach dem Merge → noch unlesbar (wartet)', pruefeWelt(w, offen102, MERGE_ZEIT + 59 * 60000).art === 'unlesbar')
+  {
+    const w3 = welt()
+    const c = w3.schreibe('z.txt', 'z\n', 'feat: Unter-PR (#104)')
+    w3.git(['revert', '--no-edit', c])
+    const r = pruefeWelt(w3, { pulls: { [c]: gemergt(c, 104) }, prs: { 104: { statusCheckRollup: OFFEN } } }, MERGE_ZEIT + 10 * 60000)
+    pruefe('Revert eines noch wartenden Commits → fremd (wartender Commit ist nicht angenommen)', r.art === 'fremd' && r.sha !== c && /nicht aus dem Zug/.test(r.grund), r)
+  }
   const f = fakeGh({ pulls: { [a]: pulls[a], [b]: [{ number: 7, merge_commit_sha: 'f'.repeat(40), merged_at: 'x', base: { ref: 'zug' } }, ...pulls[b]] } })
   pruefe('mehrere PRs am Commit: der mit passendem merge_commit_sha zählt (nicht der erste)', zugHerkunft({ git: w.git, gh: f.gh }, w.kopf()).art === 'ok' && f.aufrufe.includes('pr view 102 --json number,isDraft,headRefOid,statusCheckRollup,comments'), f.aufrufe)
 }

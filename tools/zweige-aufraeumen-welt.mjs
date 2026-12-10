@@ -64,7 +64,7 @@ export function echteWelt({ ausfuehren = execFileSync, repo = process.env.GITHUB
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY ungültig')
   const lauf = (befehl, args, limitMs, optionen = {}) => mitLimit(befehl, args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'],...optionen }, { limitMs, ausfuehren })
   const git = (args, limitMs = LIMIT_GIT_MS, optionen) => lauf('git', args, limitMs, optionen)
-  const gh = (args) => JSON.parse(lauf('gh', args, LIMIT_GH_MS))
+  const gh = (args) => JSON.parse(mitLimit('gh', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }, { limitMs: LIMIT_GH_MS, ausfuehren }))
   return {
     repo,
     zeile,

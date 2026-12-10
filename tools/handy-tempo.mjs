@@ -13,7 +13,7 @@
  * Mit Zeitgrenzen und Ladezeit: `tools/ladezeiten-messen.mjs`.
  */
 import { chromium, devices } from 'playwright'
-import { BASIS, messhaken, ergebnis, aktionen, median, ausDistLiefern } from './tempo-kern.mjs'
+import { BASIS, messhaken, ergebnis, aktionen, median, ausDistLiefern, fehlendUrteil } from './tempo-kern.mjs'
 
 const arg = (name, vorgabe) => process.argv[process.argv.indexOf(`--${name}`) + 1] ?? vorgabe
 const hat = (name) => process.argv.includes(`--${name}`)
@@ -24,7 +24,7 @@ const DROSSEL = Number(hat('drossel') ? arg('drossel') : 4)
 async function main() {
   const browser = await chromium.launch()
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' })
-  if (DIST) await ausDistLiefern(ctx, DIST)
+  const fehlend = DIST ? await ausDistLiefern(ctx, DIST) : []
   const seite = await ctx.newPage()
   await seite.addInitScript(messhaken)
   const cdp = await ctx.newCDPSession(seite)
@@ -50,6 +50,9 @@ async function main() {
     )
   }
   await browser.close()
+  const f = fehlendUrteil(fehlend)
+  if (DIST) console.log(f.zeile)
+  process.exit(f.ok ? 0 : 1)
 }
 
 main().catch((e) => {

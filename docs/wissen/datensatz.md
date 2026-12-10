@@ -837,7 +837,7 @@ den bei uns gesichteten Terminen (`schedule.observed`, `sendungen`).
 Quelle ist `countryOfOrigin` aus AniList (Produktionsland, nicht die Vorlage); `titles.json` und
 `titles-core.json` tragen `land` (zwei Buchstaben) nur, wenn es nicht JP ist, Kennungen ab
 10.000.000 nie (Unbekannt, nichts raten). Zusicherung: `landFehler()` in `pruefung.ts` und
-`pipeline/check-herkunftsland.ts` (in `check:logic`; ein npm-Skript `check:herkunftsland` gibt es nicht). Alt-Einträge ohne das Feld holt `nochOffen` in `fetch.ts` einmal neu
+`pipeline/check-herkunftsland.ts` (Eintrag in `tools/check-logic-liste.txt`; ein npm-Skript `check:herkunftsland` gibt es nicht). Alt-Einträge ohne das Feld holt `nochOffen` in `fetch.ts` einmal neu
 (Backfill im ersten CI-Datenlauf). Simulation auf dem Stand 09.10.2026: Hauptbestand KR 31,
 CN 27 (Kern: CN 3, KR 1); gzip +431 B bzw. +38 B. Oberfläche folgt separat.
 
@@ -849,7 +849,7 @@ Nachtrag 09.10.2026: Der Bau (`schreibeTvAuskunft`, `pipeline/bau/10-termine.ts`
 
 ## Fußzeile: „belegt“ heißt Stufe stark (09.10.2026)
 
-Die Fußzeile nannte `titleCount` (alle Titel des Hauptbestands) „Anime mit belegter deutscher Synchro“, obwohl 786 von 2.926 nur auf einer mittleren oder schwachen Quelle stehen (Bestand 09.10.2026: very-high 1.529, high 611, normal 412, low 374). Jetzt: `meta.belegtCount` = Titel mit `dubConfidence` high oder very-high (= Belegstärke-Filter „≥ stark“; `zaehleBelegte`, `pipeline/lib/belegstaerke.ts`), der Rest „angekündigt oder wahrscheinlich“. Auf diesem Bestand: 2.140 belegt, 786 angekündigt oder wahrscheinlich. `belegtCount` wird wie die Release-Zahl erst in `13-5-kerndateien.ts` aus `titles.json` gesetzt; `zaehlworteStimmen` prüft es gegen die Datei (`pipeline/check-invarianten.ts` in `check:logic`; ein npm-Skript `check:invarianten` gibt es nicht). Bekannte Grenze: „high“ umfasst auch zwei mittlere Quellen (aniSearch-Marke plus TV), nicht nur Handbeleg und Anbieter-Tonspur.
+Die Fußzeile nannte `titleCount` (alle Titel des Hauptbestands) „Anime mit belegter deutscher Synchro“, obwohl 786 von 2.926 nur auf einer mittleren oder schwachen Quelle stehen (Bestand 09.10.2026: very-high 1.529, high 611, normal 412, low 374). Jetzt: `meta.belegtCount` = Titel mit `dubConfidence` high oder very-high (= Belegstärke-Filter „≥ stark“; `zaehleBelegte`, `pipeline/lib/belegstaerke.ts`), der Rest „angekündigt oder wahrscheinlich“. Auf diesem Bestand: 2.140 belegt, 786 angekündigt oder wahrscheinlich. `belegtCount` wird wie die Release-Zahl erst in `13-5-kerndateien.ts` aus `titles.json` gesetzt; `zaehlworteStimmen` prüft es gegen die Datei (`pipeline/check-invarianten.ts`, Eintrag in `tools/check-logic-liste.txt`; ein npm-Skript `check:invarianten` gibt es nicht). Bekannte Grenze: „high“ umfasst auch zwei mittlere Quellen (aniSearch-Marke plus TV), nicht nur Handbeleg und Anbieter-Tonspur.
 
 **Tonspur nur aus der Streaming-Availability-API (25.10.2026):** `dub: true`, das allein `data/motn.json` gesetzt hat (Netflix, `09-5-weitere-quellen.ts`; Vermerk `motnTon`, nicht in `titles.json`), zählt in `belegstaerke()` als mittlere Quelle statt als starke. Allein: normal; mit aniSearch-Marke, TV-Termin oder Forum: high; mit Handbeleg, Kartei oder anderer Anbieter-Tonspur wie bisher. Die 113 „Handbeleg ohne very-high“ des Analysten sind kein Fehler: keiner hat einen Handbeleg mit `dub: true`, es sind Adressbelege ohne Urteil (213 von 251 Titeln mit Beleg ohne Ton-Stream) oder ein `dub: false`.
 

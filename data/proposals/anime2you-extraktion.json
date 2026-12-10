@@ -3304,6 +3304,22 @@
     "1083265": {
       "am": "2026-12-10",
       "vorschlaege": 1
+    },
+    "1083309": {
+      "am": "2026-12-10",
+      "vorschlaege": 15
+    },
+    "1083344": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
+    },
+    "1083496": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
+    },
+    "1083544": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -25572,6 +25588,69 @@
       "artikelId": "1083265",
       "artikel": "Dritte »One Punch Man«-Staffel erhält sechs Bonusepisoden + Teaser",
       "quelle": "https://www.anime2you.de/news/1083265/dritte-one-punch-man-staffel-erhaelt-bonusepisoden/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Fool Night",
+      "zitat": "»Fool Night« steht seit dem 26. November 2026 sowohl mit deutscher Synchronisation als auch im japanischen Originalton mit deutschen Untertiteln weltweit auf Netflix zur Verfügung.",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-11-26",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1083344",
+      "artikel": "Über 2,6 Millionen Aufrufe: »Fool Night« feiert große Erfolge auf Netflix",
+      "quelle": "https://www.anime2you.de/news/1083344/fool-night-feiert-grosse-erfolge-auf-netflix/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "GROTESQQQUE",
+      "zitat": "Der rund 104-minütige Anthologie-Film steht voraussichtlich ab dem 24. Dezember 2026 als dreiteilige Miniserie weltweit exklusiv bei Netflix auf Abruf zur Verfügung. Details zu den angebotenen Sprachfassungen sind bislang noch offen.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2026-12-24",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Termin laut Artikel vorläufig (\"voraussichtlich\"), Sprachfassungen noch offen.",
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1083496",
+      "artikel": "Neuer Original-Anime »GROTESQQQUE« erscheint auf Netflix + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Hierzulande kommt der Streifen am 30. März 2027 unter dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« ins Kino.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083544",
+      "artikel": "»Chainsaw Man«-Musiker zeichnet Maomao aus »The Apothecary Diaries«",
+      "quelle": "https://www.anime2you.de/news/1083544/chainsaw-man-musiker-zeichnet-maomao/",
       "veroeffentlicht": "2026-12-10",
       "gelesenAm": "2026-12-10"
     }

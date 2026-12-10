@@ -54,6 +54,7 @@ if (a[0] === 'pr' && a[1] === 'view' && j.includes('mergeable')) aus({ number: N
 if (a[0] === 'pr' && a[1] === 'view' && j.includes('mergeStateStatus')) aus((process.env.PR_STATUS || 'UNKNOWN') + '\\n')
 if (a[0] === 'pr' && a[1] === 'merge') { require('node:fs').appendFileSync(process.env.MERGE_LOG, j + '\\n'); aus('') }
 if (a[0] === 'run' && a[1] === 'list') aus(j.includes('--jq') ? '' : '[]')
+if (j === 'api rate_limit') aus({ resources: { core: { remaining: 4800 }, graphql: { remaining: 4900 } } })
 console.error('Ersatz-gh kennt den Aufruf nicht: ' + j)
 process.exit(1)
 `
@@ -62,13 +63,13 @@ const ordner = mkdtempSync(join(tmpdir(), 'nacht-merger-prozess-'))
 writeFileSync(join(ordner, 'gh'), gh)
 chmodSync(join(ordner, 'gh'), 0o755)
 const mergeLog = join(ordner, 'merge.log')
-function fahre(mergeable, args = ['--trocken'], status = 'UNKNOWN', anzahl = 1) {
+function fahre(mergeable, args = ['--trocken'], status = 'UNKNOWN', anzahl = 1, ereignis = { MERGER_EREIGNIS: '' }) {
   rmSync(mergeLog, { force: true })
   const r = spawnSync(process.execPath, ['tools/nacht-merger.mjs', ...args], {
     cwd: wurzel,
     encoding: 'utf8',
     timeout: 60_000,
-    env: { ...process.env, PATH: `${ordner}:${process.env.PATH}`, GITHUB_REPOSITORY: 'o/r', GITHUB_STEP_SUMMARY: '', NACHT_MERGER_WARTE_MS: '20', PR_ANZAHL: String(anzahl), PR_MERGEABLE: mergeable, PR_STATUS: status, MERGE_LOG: mergeLog },
+    env: { ...process.env, PATH: `${ordner}:${process.env.PATH}`, GITHUB_REPOSITORY: 'o/r', GITHUB_STEP_SUMMARY: '', NACHT_MERGER_WARTE_MS: '20', PR_ANZAHL: String(anzahl), PR_MERGEABLE: mergeable, PR_STATUS: status, MERGE_LOG: mergeLog, ...ereignis },
   })
   return { exit: r.status, aus: `${r.stdout}${r.stderr}`, merges: existsSync(mergeLog) ? readFileSync(mergeLog, 'utf8') : '' }
 }
@@ -87,6 +88,12 @@ const eins = fahre('MERGEABLE', ['--hoechstens', '1'], 'CLEAN', 2)
 pruefe('Prozess: --hoechstens 1 bei zwei mergebaren PR -> ein GEMERGT, ein Riegel-Hinweis, genau ein gh-Merge (#7), Exit 0', eins.exit === 0 && eins.aus.split('GEMERGT #').length === 2 && eins.aus.includes('GEMERGT #7') && eins.aus.includes('Riegel: höchstens 1 Merges je Lauf') && eins.merges.split('\n').filter(Boolean).length === 1 && eins.merges.includes('pr merge 7 '), `${eins.exit} ${eins.aus} ${eins.merges}`)
 const zwei = fahre('MERGEABLE', [], 'CLEAN', 2)
 pruefe('Prozess: ohne --hoechstens (Vorgabe 3) bei zwei mergebaren PR -> beide gemergt', zwei.exit === 0 && zwei.merges.split('\n').filter(Boolean).length === 2 && !zwei.aus.includes('Riegel: höchstens'), `${zwei.exit} ${zwei.aus} ${zwei.merges}`)
+// Ereignis aus der Umgebung erreicht lauf() (10.12.2026): zwei mergebare PR, der Laufname des Prüfers nennt #8 -> nur #8 gelesen und gemergt
+const ereignis = fahre('MERGEABLE', [], 'CLEAN', 2, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: 'f'.repeat(40), EREIGNIS_ZWEIG: 'main', EREIGNIS_TITEL: 'PR-Prüfer #8 x' })
+pruefe('Prozess: Ereignis-Lauf zum Prüfer von #8 -> nur #8 gemergt, Zeile EREIGNIS', ereignis.exit === 0 && ereignis.aus.includes('EREIGNIS: nur #8 geprüft') && ereignis.merges.split('\n').filter(Boolean).length === 1 && ereignis.merges.includes('pr merge 8 '), `${ereignis.exit} ${ereignis.aus} ${ereignis.merges}`)
+pruefe('Prozess: Abrufzeile mit gezählten Aufrufen und Rest vor/nach aus rate_limit', /GitHub-Abrufe dieses Laufs: REST [1-9]\d*, GraphQL [1-9]\d* \(ohne pr-stufe\); x-ratelimit-remaining REST 4800 -> 4800 \(0\), GraphQL 4900 -> 4900 \(0\)/.test(ereignis.aus), ereignis.aus)
+const ohnePr = fahre('MERGEABLE', [], 'CLEAN', 2, { MERGER_EREIGNIS: 'workflow_run', EREIGNIS_SHA: 'f'.repeat(40), EREIGNIS_ZWEIG: 'main', EREIGNIS_TITEL: 'PR-Prüfkette' })
+pruefe('Prozess: Ereignis ohne PR -> kein Merge, kein Scan, Exit 0', ohnePr.exit === 0 && ohnePr.merges === '' && ohnePr.aus.includes('EREIGNIS ohne offenen PR') && ohnePr.aus.includes('GitHub-Abrufe dieses Laufs: REST 0, GraphQL 1'), `${ohnePr.exit} ${ohnePr.aus}`)
 rmSync(ordner, { recursive: true, force: true })
 
 if (fehler > 0) {

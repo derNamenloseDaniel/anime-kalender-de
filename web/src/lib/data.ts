@@ -3,7 +3,8 @@ import { datenAdresse } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
-import { SYNOPSIS_GROUPS, type DiscAusgabe } from '@shared/types.ts'
+import type { DiscAusgabe } from '@shared/types.ts'
+import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
@@ -334,7 +335,9 @@ const synopsisGroups = new Map<number, Promise<Record<number, Synopsis>>>()
  * auffällig voll war).
  */
 export async function loadSynopsis(titleId: number): Promise<Synopsis | undefined> {
-  const gruppe = titleId % SYNOPSIS_GROUPS
+  const gruppe = gruppeVon(titleId)
+  /* Cartoons (negative Kennung) haben keine Gruppendatei: nichts abrufen (U-07). */
+  if (gruppe === undefined) return undefined
   let geladen = synopsisGroups.get(gruppe)
   if (!geladen) {
     geladen = loadJson<Record<number, Synopsis>>(`synopses/${gruppe}.json`).catch(() => ({}))
@@ -444,7 +447,8 @@ const discGruppen = new Map<number, Promise<Record<number, DiscAusgabe[]>>>()
 
 /** Die deutschen Disc-Ausgaben eines Titels — dieselben Gruppen wie die Handlung. */
 export async function loadDiscAusgaben(titleId: number): Promise<DiscAusgabe[]> {
-  const gruppe = titleId % SYNOPSIS_GROUPS
+  const gruppe = gruppeVon(titleId)
+  if (gruppe === undefined) return []
   let geladen = discGruppen.get(gruppe)
   if (!geladen) {
     geladen = loadJson<Record<number, DiscAusgabe[]>>(`disc/${gruppe}.json`).catch(() => ({}))

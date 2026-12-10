@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, normalisiereListe, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, normalisiereListe, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -381,6 +381,7 @@ if (process.platform === "win32") {
   const erg = await ende
   assert.deepEqual(erg, { code: 130, signal: null })
   unversehrt()
+  assert.deepEqual(readdirSync(tmpdir()).filter((n) => n.startsWith(`mutlauf-tmp-${kind.pid}-`)), [], "Wegwerf-Ordner nach SIGTERM übrig")
   const pid = Number(readFileSync(join(ordner, "hang.pid"), "utf8"))
   let lebt = true
   for (let i = 0; i < 30 && lebt; i++) {
@@ -578,6 +579,7 @@ for (const [befehl, cwd] of [["x\0y", ordner], [`${knoten} test.mjs`, join(ordne
   assert.equal(r.gruen, false)
   assert.equal(r.code, -1)
 }
+assert.deepEqual(readdirSync(tmpdir()).filter((n) => n.startsWith(`mutlauf-tmp-${process.pid}-`)), [], "Startfehler: Wegwerf-Ordner übrig")
 
 // Lehre 132: "tests" als String statt Liste wird abgewiesen, nicht still als Zeichenliste behandelt
 assert.throws(() => normalisiereListe([{ datei: "a", suche: "x", ersetze: "y", tests: "node test.mjs" }]), /"tests" muss eine Liste/)
@@ -593,6 +595,83 @@ assert.equal(normalisiereListe([{ datei: "a", suche: "x", ersetze: "y", tests: [
   assert.match(schnell, /^0[\s\S]*GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell/, "Kontrolle unter 1 s: Warnung, Exit bleibt 0")
   const langsam = lauf("kontr-langsam", `${knoten} -e "setTimeout(()=>{},1200)"`)
   assert.ok(!langsam.includes("Warnung"), "Kontrolle über 1 s: keine Warnung")
+}
+
+// 14. Aufräumen (N-17, 10.12.2026): Zeitlimit reißt den Test ab; sein TMPDIR (samt Datei eines Kindprozesses) ist danach weg,
+// das Neben-Verzeichnis unverändert, die Prüflingsdatei bytegleich. Zwei Mutanten: beide Läufe räumen.
+{
+  const schreiber = `import { spawn } from "node:child_process"
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+const d = mkdtempSync(join(tmpdir(), "einstellungen-bild-"))
+writeFileSync(join(d, "rest.txt"), "x")
+if (readFileSync("a.mjs", "utf8").includes("A = 0")) {
+  // Wegwerf-Ordner des vorigen Laufs müssen schon während des Laufens weg sein, nicht erst am Ende.
+  for (const alt of existsSync("tmp-pfade.txt") ? readFileSync("tmp-pfade.txt", "utf8").trim().split("\\n") : []) {
+    if (existsSync(join(alt, ".."))) appendFileSync("tmp-noch-da.txt", alt + "\\n")
+  }
+  appendFileSync("tmp-pfade.txt", d + "\\n")
+  spawn(process.execPath, ["-e", "require('fs').writeFileSync(process.argv[1], 'k'); setTimeout(() => {}, 60000)", join(d, "kind.txt")], { stdio: "ignore" })
+  setTimeout(() => {}, 60000)
+}
+`
+  writeFileSync(join(ordner, "tmp-schreiber.mjs"), schreiber)
+  const vorher = readdirSync(ordner).sort()
+  const r = lauf([{ ...mut[9], name: "tmp-1" }, { ...mut[9], name: "tmp-2", tests: [`${knoten} tmp-schreiber.mjs`] }], ["--timeout", "3"], [`${knoten} tmp-schreiber.mjs`])
+  assert.match(zeile(r.aus, "tmp-1"), /^rot\s+tmp-1 \(Zeitlimit\)/, r.aus)
+  assert.match(zeile(r.aus, "tmp-2"), /^rot\s+tmp-2 \(Zeitlimit\)/, r.aus)
+  const pfade = readFileSync(join(ordner, "tmp-pfade.txt"), "utf8").trim().split("\n")
+  assert.equal(pfade.length, 2, "Fixture hat nicht beide TMPDIR-Pfade festgehalten")
+  for (const d of pfade) {
+    const tmp = dirname(d)
+    assert.match(tmp, /mutlauf-tmp-/, "Test lief nicht in einem eigenen TMPDIR des Läufers")
+    assert.ok(!existsSync(tmp), `Wegwerf-Ordner nach dem Zeitlimit noch da: ${tmp}`)
+  }
+  assert.notEqual(dirname(pfade[0]), dirname(pfade[1]), "je Lauf ein eigener TMPDIR")
+  unversehrt()
+  assert.ok(!existsSync(join(ordner, "tmp-noch-da.txt")), "Wegwerf-Ordner des vorigen Mutanten lag noch da, als der nächste lief")
+  rmSync(join(ordner, "tmp-pfade.txt"))
+  assert.deepEqual(readdirSync(ordner).filter((n) => !vorher.includes(n)), [], "Neben dem Prüfling bleibt nichts liegen")
+}
+
+// 14b. Fragment eines abgebrochenen Atomar-Schreibens (SIGKILL zwischen Schreiben und Umbenennen) wird beim Start entfernt,
+// solange kein anderer Schreiber lebt; lebt einer (PID in der Marke), bleibt es.
+{
+  const datei = join(ordner, "frag.json")
+  const fragmente = [".mutlauf-marke.mutlauf-tmp", ".mutlauf-orig.mutlauf-tmp", ".mutlauf-tmp"].map((e) => `${datei}${e}`)
+  writeFileSync(datei, "{}\n")
+  for (const f of fragmente) writeFileSync(f, "{\"halb")
+  writeFileSync(`${datei}.mutlauf-marke`, JSON.stringify({ pid: 2147483646, mutant: null }))
+  assert.deepEqual(raeumeFragmente(datei, () => true), [], "lebender Schreiber: Fragmente bleiben")
+  assert.ok(fragmente.every((f) => existsSync(f)))
+  assert.deepEqual(stelleRestWieder([datei], () => false), [], "ohne Sicherung kein Rückspiel")
+  assert.ok(fragmente.every((f) => !existsSync(f)), "Fragment nach dem Start noch da")
+  assert.equal(readFileSync(datei, "utf8"), "{}\n")
+  writeFileSync(fragmente[0], "{\"halb")
+  writeFileSync(`${datei}.mutlauf-marke`, JSON.stringify({ pid: process.pid, mutant: null }))
+  assert.equal(raeumeFragmente(datei, () => true).length, 1, "Marke mit eigener PID ist kein fremder Schreiber")
+  writeFileSync(fragmente[0], "{\"halb")
+  rmSync(`${datei}.mutlauf-marke`)
+  assert.equal(raeumeFragmente(datei, () => true).length, 1, "ohne Marke ist kein Schreiber nachweisbar")
+  rmSync(datei)
+}
+
+// 14c. Wegwerf-Ordner eines mit SIGKILL beendeten Läufers (tote PID im Namen) wird beim nächsten Start entfernt, der eines lebenden nicht.
+{
+  const wurzel = join(ordner, "tmp-wurzel")
+  mkdirSync(wurzel)
+  const eigener = `mutlauf-tmp-${process.pid}-abc`
+  for (const n of ["mutlauf-tmp-2147483646-abc", "mutlauf-tmp-4242-abc", "anderer-ordner", "mutlauf-tmp-abc", eigener]) mkdirSync(join(wurzel, n))
+  assert.deepEqual(raeumeVerwaisteTmp(wurzel, (pid) => pid === 4242), ["mutlauf-tmp-2147483646-abc"])
+  assert.deepEqual(readdirSync(wurzel).sort(), ["anderer-ordner", "mutlauf-tmp-4242-abc", "mutlauf-tmp-abc", eigener].sort())
+  rmSync(wurzel, { recursive: true })
+  // Der echte Start räumt: ein Ordner mit toter PID unter os.tmpdir() ist nach einem Lauf weg.
+  const verwaist = join(tmpdir(), "mutlauf-tmp-2147483646-mutlaeufer-test")
+  mkdirSync(verwaist, { recursive: true })
+  lauf([mut[9]])
+  assert.ok(!existsSync(verwaist), "Start hat den verwaisten Wegwerf-Ordner nicht entfernt")
+  rmSync(verwaist, { recursive: true, force: true })
 }
 
 rmSync(ordner, { recursive: true, force: true })

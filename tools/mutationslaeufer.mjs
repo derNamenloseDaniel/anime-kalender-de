@@ -23,7 +23,8 @@
  */
 import { execFileSync, spawn } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { join, resolve, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
 
@@ -121,6 +122,31 @@ export function planeMutant(m, originale, cwd) {
 
 // Laufende Testprozesse: ein Signal an den Läufer beendet sie vor dem Zurückspielen.
 const laufendeKinder = new Set()
+// Wegwerf-Ordner (TMPDIR) der laufenden Tests: Reste abgebrochener Tests bleiben nie unter /tmp liegen.
+const laufendeTmp = new Set()
+
+export const TMP_VORSILBE = "mutlauf-tmp-"
+
+// Nach SIGKILL des Läufers bleibt sein Wegwerf-Ordner (`mutlauf-tmp-<PID>-…`) liegen: beim nächsten Start entfernen, wenn die PID tot ist.
+export function raeumeVerwaisteTmp(wurzel = tmpdir(), lebt = prozessLebt) {
+  const entfernt = []
+  for (const name of readdirSync(wurzel)) {
+    const m = new RegExp(`^${TMP_VORSILBE}(\\d+)-`).exec(name)
+    if (!m || Number(m[1]) === process.pid || lebt(Number(m[1]))) continue
+    raeumeTmp(join(wurzel, name))
+    entfernt.push(name)
+  }
+  return entfernt
+}
+
+export function raeumeTmp(ordner) {
+  laufendeTmp.delete(ordner)
+  try {
+    rmSync(ordner, { recursive: true, force: true, maxRetries: 3 })
+  } catch (e) {
+    console.error(`mutationslaeufer: Wegwerf-Ordner ${ordner} nicht entfernt: ${e.message}`)
+  }
+}
 
 function beendeBaum(kind) {
   if (process.platform !== "win32") {
@@ -142,10 +168,14 @@ export function laufTest(befehl, cwd, timeoutSek) {
   return new Promise((fertig) => {
     let ausgabe = ""
     let kind
+    // Eigener TMPDIR je Testlauf: was der Test (auch nach Zeitlimit) dort anlegt, wird nach dem Lauf entfernt.
+    const tmp = mkdtempSync(join(tmpdir(), `${TMP_VORSILBE}${process.pid}-`))
+    laufendeTmp.add(tmp)
     try {
-      kind = spawn(befehl, { cwd, shell: true, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"], windowsHide: true })
+      kind = spawn(befehl, { cwd, env: { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp }, shell: true, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"], windowsHide: true })
     } catch (e) {
       // Startfehler (z. B. ungültiges Argument) wirft synchron: als roter Test werten, nicht den Lauf abbrechen.
+      raeumeTmp(tmp)
       fertig({ gruen: false, abgelaufen: false, code: -1, ausgabe: String(e) })
       return
     }
@@ -163,11 +193,13 @@ export function laufTest(befehl, cwd, timeoutSek) {
     kind.on("close", (code) => {
       laufendeKinder.delete(kind)
       clearTimeout(uhr)
+      raeumeTmp(tmp)
       fertig({ gruen: !abgelaufen && code === 0, abgelaufen, code, ausgabe })
     })
     kind.on("error", (e) => {
       laufendeKinder.delete(kind)
       clearTimeout(uhr)
+      raeumeTmp(tmp)
       fertig({ gruen: false, abgelaufen: false, code: -1, ausgabe: String(e) })
     })
   })
@@ -351,11 +383,30 @@ const RESTGRUND = {
   fremd: "die Datei ist weder das Original noch der zuletzt eingespielte Mutant (veraltete Sicherung, neue Arbeit?)",
 }
 
+// Ein SIGKILL zwischen Schreiben und Umbenennen in `schreibeAtomar` lässt `<datei>.mutlauf-marke.mutlauf-tmp` neben der Datei liegen
+// (N-13, 09.12.2026: Fragment mit JSON-Namen im Worktree-Wurzelverzeichnis). Entfernt wird nur, wenn kein anderer Schreiber lebt.
+export const FRAGMENT_ENDEN = [".mutlauf-marke.mutlauf-tmp", ".mutlauf-orig.mutlauf-tmp", ".mutlauf-tmp"]
+
+export function raeumeFragmente(pfad, lebt = prozessLebt) {
+  const fragmente = FRAGMENT_ENDEN.map((ende) => `${pfad}${ende}`).filter((f) => existsSync(f))
+  if (fragmente.length === 0) return []
+  let marke = null
+  try {
+    marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
+  } catch {
+    // keine oder kaputte Marke: kein lebender Schreiber nachweisbar
+  }
+  if (marke && typeof marke.pid === "number" && marke.pid !== process.pid && lebt(marke.pid)) return []
+  for (const f of fragmente) unlinkSync(f)
+  return fragmente
+}
+
 // Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, entscheidet `beurteileRest`. Zurückgespielt wird nur bei
 // „gleich“ und „mutant“; sonst Fehler mit Grund, nichts wird überschrieben (Exit 2). Rückgabe: bereinigte Pfade.
 export function stelleRestWieder(pfade, lebt = prozessLebt) {
   const wieder = []
   for (const pfad of pfade) {
+    raeumeFragmente(pfad, lebt)
     const sicherung = `${pfad}.mutlauf-orig`
     if (!existsSync(sicherung)) continue
     let marke = null
@@ -413,8 +464,10 @@ export async function main(argv) {
     }
   }
   if (opt.log) mkdirSync(opt.log, { recursive: true })
+  raeumeVerwaisteTmp()
   for (const [pfad, bytes] of originale) legeSicherungAn(pfad, bytes)
   const zuruecksetzen = () => {
+    for (const tmp of [...laufendeTmp]) raeumeTmp(tmp)
     const fehler = spieleOriginaleZurueck(originale)
     if (fehler.length > 0) console.error(`Rückspiel fehlgeschlagen:\n${fehler.join("\n")}`)
     return fehler

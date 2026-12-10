@@ -148,8 +148,8 @@ const ordnerNamen = (ordner) => (existsSync(ordner) ? readdirSync(ordner) : [])
  * `<name>-*.test.(mjs|cjs|ts|tsx)` (z. B. `<name>-lauf.test.mjs`) im Ordner der Datei und unter tools/. Ohne Namenstest
  * kann die Gruppe allein die Zuordnung bilden; ohne beides null. `namen(ordner)` liefert die Dateinamen eines Ordners.
  */
-export function testsFuer(datei, existiert = existsSync, namen = ordnerNamen, importierer = importiererImDateisystem) {
-  return testsMitHinweis(datei, existiert, namen, importierer).tests
+export function testsFuer(datei, existiert = existsSync, namen = ordnerNamen) {
+  return testsMitHinweis(datei, existiert, namen).tests
 }
 
 /** Ein Bestandslauf (`pipeline/check-<name>-bestand.ts`) liest den echten Datensatz und bleibt grün: er fängt keinen Mutanten. */
@@ -192,7 +192,7 @@ export function listeAusDiff(diff, lies, globaleTests = [], existiert = existsSy
   const ohneTest = []
   const nurBestand = []
   for (const [datei, zeilen] of geaenderteZeilen(diff)) {
-    const gefunden = globaleTests.length ? { tests: globaleTests, nurBestand: false } : testsMitHinweis(datei, existiert, namen, importierer)
+    const gefunden = globaleTests.length ? { tests: globaleTests } : testsMitHinweis(datei, existiert, namen, importierer)
     if (!gefunden.tests) ohneTest.push(datei)
     if (gefunden.nurBestand) nurBestand.push(datei)
     liste.push(...mutantenListe(datei, lies(datei), zeilen, gefunden.tests))

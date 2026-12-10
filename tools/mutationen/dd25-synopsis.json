@@ -7,84 +7,84 @@
   {
     "name": "DD-25:137 Synopsen-Bedingung entfernt (alle Titel im Nenner)",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "b.titles.filter((t) => !b.synopsen.has(t.id))", "ersetze": "b.titles.filter(() => true)", "zeile": 139 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "b.titles.filter((t) => !b.synopsen.has(t.id))", "ersetze": "b.titles.filter(() => true)", "zeile": 141 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:137 Synopsen-Bedingung verneint (nur Titel mit Handlung)",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "b.titles.filter((t) => !b.synopsen.has(t.id))", "ersetze": "b.titles.filter((t) => b.synopsen.has(t.id))", "zeile": 139 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "b.titles.filter((t) => !b.synopsen.has(t.id))", "ersetze": "b.titles.filter((t) => b.synopsen.has(t.id))", "zeile": 141 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:138 aniSearch-Bedingung entfernt (jeder Titel ohne Handlung ist Treffer)",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ohne.filter((t) => b.anisearchBeschreibung.has(t.id))", "ersetze": "ohne.filter(() => true)", "zeile": 140 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ohne.filter((t) => b.anisearchBeschreibung.has(t.id))", "ersetze": "ohne.filter(() => true)", "zeile": 142 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:138 aniSearch-Bedingung verneint",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ohne.filter((t) => b.anisearchBeschreibung.has(t.id))", "ersetze": "ohne.filter((t) => !b.anisearchBeschreibung.has(t.id))", "zeile": 140 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ohne.filter((t) => b.anisearchBeschreibung.has(t.id))", "ersetze": "ohne.filter((t) => !b.anisearchBeschreibung.has(t.id))", "zeile": 142 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:138 Schlüssel statt String(id) die Slug",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "schluessel: String(t.id), text: `${titelName(t)}: keine Handlung", "ersetze": "schluessel: t.slug, text: `${titelName(t)}: keine Handlung", "zeile": 140 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "schluessel: String(t.id), text: `${titelName(t)}: keine Handlung", "ersetze": "schluessel: t.slug, text: `${titelName(t)}: keine Handlung", "zeile": 142 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:138 Text ohne Titelname",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "text: `${titelName(t)}: keine Handlung ausgeliefert", "ersetze": "text: `${t.id}: keine Handlung ausgeliefert", "zeile": 140 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "text: `${titelName(t)}: keine Handlung ausgeliefert", "ersetze": "text: `${t.id}: keine Handlung ausgeliefert", "zeile": 142 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:138 ort ohne Slug-Pfad",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ort: `/t/${t.slug}/` }))\n  const r = regel('DD-25'", "ersetze": "ort: `/t/${t.id}/` }))\n  const r = regel('DD-25'", "zeile": 140 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "ort: `/t/${t.slug}/` }))\n  const r = regel('DD-25'", "ersetze": "ort: `/t/${t.id}/` }))\n  const r = regel('DD-25'", "zeile": 142 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:139 Nenner = Treffer statt Titel ohne Handlung",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "'Panel ohne Beschreibung, obwohl eine vorliegt', ohne.length, treffer)", "ersetze": "'Panel ohne Beschreibung, obwohl eine vorliegt', treffer.length, treffer)", "zeile": 141 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "'Panel ohne Beschreibung, obwohl eine vorliegt', ohne.length, treffer)", "ersetze": "'Panel ohne Beschreibung, obwohl eine vorliegt', treffer.length, treffer)", "zeile": 143 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:139 Nenner = alle Titel",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "'Panel ohne Beschreibung, obwohl eine vorliegt', ohne.length, treffer)", "ersetze": "'Panel ohne Beschreibung, obwohl eine vorliegt', b.titles.length, treffer)", "zeile": 141 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "'Panel ohne Beschreibung, obwohl eine vorliegt', ohne.length, treffer)", "ersetze": "'Panel ohne Beschreibung, obwohl eine vorliegt', b.titles.length, treffer)", "zeile": 143 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:139 falsche Regelkennung",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "regel('DD-25',", "ersetze": "regel('DD-24',", "zeile": 141 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "regel('DD-25',", "ersetze": "regel('DD-24',", "zeile": 143 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:140 Namenszusatz entfernt",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "r.name += ` (${ohne.length} ohne Handlung)`", "ersetze": "r.name += ''", "zeile": 142 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "r.name += ` (${ohne.length} ohne Handlung)`", "ersetze": "r.name += ''", "zeile": 144 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   },
   {
     "name": "DD-25:140 Namenszusatz zählt Treffer statt Titel ohne Handlung",
     "aenderungen": [
-      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "r.name += ` (${ohne.length} ohne Handlung)`", "ersetze": "r.name += ` (${treffer.length} ohne Handlung)`", "zeile": 142 }
+      { "datei": "tools/daten-detektiv/regeln-titel.ts", "suche": "r.name += ` (${ohne.length} ohne Handlung)`", "ersetze": "r.name += ` (${treffer.length} ohne Handlung)`", "zeile": 144 }
     ],
     "tests": ["node tools/daten-detektiv-dd25-synopsis.test.mjs"]
   }

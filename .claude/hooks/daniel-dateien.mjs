@@ -161,7 +161,8 @@ export function sammleFunde() {
     if (t < heute.getTime()) funde.push(`stand.md: „${m[0].slice(0, 60)}“ liegt in der Vergangenheit — messen und Zeile erledigen oder fortschreiben`)
   }
   const daniel_todo = /## Daniel-Todo([\s\S]*?)(?=\n## |$)/.exec(stand)
-  if (daniel_todo && /entschieden|erledigt|gemergt|gebaut/i.test(daniel_todo[1])) funde.push('stand.md, „Daniel-Todo“ nennt Entschiedenes/Erledigtes — streichen, Ergebnis gehört in „In Arbeit“ oder die Release-Notes-Abschnitte')
+  // Nur ganze Wörter: „gemergter“ in einem Fragetitel ist keine Erledigung (Fehlalarm 10.12.2026, E157).
+  if (daniel_todo && /(?<!\p{L})(entschieden|erledigt|gemergt|gebaut)(?!\p{L})/iu.test(daniel_todo[1])) funde.push('stand.md, „Daniel-Todo“ nennt Entschiedenes/Erledigtes — streichen, Ergebnis gehört in „In Arbeit“ oder die Release-Notes-Abschnitte')
 
   // Keine Prüfung „nicht im Navigator“ und keine OFFEN-Prüfung mehr: der Navigator liest seit PR 1605
   // (19.10.2026) aus dem Board. `var OFFEN` in index.html ist nur der eingefrorene Rückfall vom 11.10.2026

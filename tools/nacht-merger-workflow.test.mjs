@@ -70,6 +70,14 @@ pruefe('Token: Secret, sonst GITHUB_TOKEN', schritt.env.GH_TOKEN === '${{ secret
 pruefe('Merge-Token-Weiche liest das Secret', schritt.env.MERGER_TOKEN_DA === "${{ secrets.NACHT_MERGER_TOKEN != '' }}")
 pruefe('gh löst {owner}/{repo} über GH_REPO auf (Checkout-unabhängig)', schritt.env.GH_REPO === '${{ github.repository }}' && schritt.env.GITHUB_REPOSITORY === '${{ github.repository }}')
 pruefe('Eingaben kommen nur über env', schritt.env.TROCKEN === '${{ inputs.trocken }}' && schritt.env.HOECHSTENS === "${{ inputs.hoechstens || '3' }}" && !schritt.run.includes('${{'))
+// Ereignis-Lauf (10.12.2026): `ereignisAus` in nacht-merger-ereignis.mjs liest genau diese vier Namen; Prüfer über display_title (run-name „PR-Prüfer #<PR> <sha>“)
+pruefe('Ereignis: Art, Kopf-SHA, Zweig und Laufname des auslösenden Laufs über env', schritt.env.MERGER_EREIGNIS === '${{ github.event_name }}' && schritt.env.EREIGNIS_SHA === '${{ github.event.workflow_run.head_sha }}' && schritt.env.EREIGNIS_ZWEIG === '${{ github.event.workflow_run.head_branch }}' && schritt.env.EREIGNIS_TITEL === '${{ github.event.workflow_run.display_title }}')
+{
+  const quelle = readFileSync(join(wurzel, 'tools/nacht-merger-ereignis.mjs'), 'utf8')
+  pruefe('Ereignis: die Namen stehen so im Werkzeug', ['MERGER_EREIGNIS', 'EREIGNIS_SHA', 'EREIGNIS_ZWEIG', 'EREIGNIS_TITEL'].every((n) => quelle.includes(`env.${n}`)) && quelle.includes("!== 'workflow_run'"))
+  const pruefer = readFileSync(join(wurzel, '.github/workflows/pr-pruefer.yml'), 'utf8')
+  pruefe('Ereignis: der Laufname des Prüfers hat die Form, die zielPr liest', pruefer.includes("run-name: 'PR-Prüfer #${{ inputs.pr }} ${{ inputs.sha }}'"))
+}
 
 const ordner = mkdtempSync(join(tmpdir(), 'nacht-merger-wf-'))
 const aufruf = join(ordner, 'aufruf.txt')

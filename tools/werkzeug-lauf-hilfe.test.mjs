@@ -3,10 +3,18 @@
  * Alles unter `os.tmpdir()`; das `node_modules` des Repos darf das Aufräumen nie anfassen.
  */
 import assert from 'node:assert/strict'
-import { existsSync, lstatSync, readFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { REPO, kalenderSeite, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
+
+// Arbeitsverzeichnis im Temp-Ordner: ein Fehler im Prüfling, der relative Pfade schreibt, landet nicht im Repo (Mutationsprobe, 10.12.2026).
+const ARBEIT = mkdtempSync(join(tmpdir(), 'werkzeug-hilfe-cwd-'))
+process.chdir(ARBEIT)
+process.on('exit', () => {
+  process.chdir(tmpdir())
+  rmSync(ARBEIT, { recursive: true, force: true })
+})
 
 const QUELLE = 'tools/werkzeug-lauf-hilfe.mjs'
 const quelltext = readFileSync(join(REPO, QUELLE), 'utf8')
@@ -54,9 +62,13 @@ try {
   assert.equal(anzahl(alle, 'export async function'), vieleFunktionen)
   assert.equal(anzahl(alle, 'export function'), 0)
 
-  // Ordner werden samt Inhalt kopiert.
+  // Ordner werden samt Inhalt kopiert, Dateien mit Unterordnern.
   kopiere(wurzel, 'extension/manifest.json')
   assert.ok(JSON.parse(readFileSync(join(wurzel, 'extension/manifest.json'), 'utf8')).manifest_version)
+  const archiv = 'tools/archiv/analyse-2026-10-02'
+  kopiere(wurzel, archiv)
+  assert.deepEqual(readdirSync(join(wurzel, archiv)).sort(), readdirSync(join(REPO, archiv)).sort())
+  assert.equal(readFileSync(join(wurzel, archiv, 'README.md'), 'utf8'), readFileSync(join(REPO, archiv, 'README.md'), 'utf8'))
 
   // laufe: Exit-Code, getrennte Ausgaben, Zusammenfassung, Arbeitsverzeichnis und Umgebung.
   const skript = schreibe(wurzel, 'k/lauf.mjs', "import { basename } from 'node:path'\nconsole.log(process.env.KULISSE, basename(process.cwd()), process.argv[2])\nconsole.error('fehl')\nprocess.exit(3)")
@@ -65,9 +77,13 @@ try {
   assert.equal(r.stdout.trim(), `ja ${basename(wurzel)} arg1`)
   assert.equal(r.stderr.trim(), 'fehl')
   assert.equal(r.aus, `${r.stdout}${r.stderr}`)
-  const ok = laufe(schreibe(wurzel, 'k/ok.mjs', "console.log('fertig')"), [], { cwd: wurzel })
+  // Ohne Argumente und Optionen; die Umgebung des Aufrufers kommt mit (nicht nur `env`), große Ausgaben (2 MiB) gehen durch.
+  const ok = laufe(schreibe(wurzel, 'k/ok.mjs', "console.log('fertig', Object.keys(process.env).length > 1)"))
   assert.equal(ok.code, 0)
-  assert.equal(ok.stdout, 'fertig\n')
+  assert.equal(ok.stdout, 'fertig true\n')
+  const gross = laufe(schreibe(wurzel, 'k/gross.mjs', "process.stdout.write('x'.repeat(2 << 20))"), [], { cwd: wurzel })
+  assert.equal(gross.code, 0)
+  assert.equal(gross.stdout.length, 2 << 20)
 
   // laufe: Frist überschritten wirft mit dem Namen des Skripts.
   const haengt = schreibe(wurzel, 'k/haengt.mjs', 'setTimeout(() => {}, 20000)')
@@ -82,6 +98,8 @@ try {
   const eigen = kalenderSeite({ verzoegerungMs: 1234, arbeit: 777, fremd: true })
   assert.ok(eigen.includes('i < 777;') && eigen.includes('if (true) {') && eigen.includes('setTimeout(zeige, 1234)') && eigen.includes('innerWidth === 412'))
 } finally {
+  raeumeAuf(wurzel)
+  // Ein zweites Aufräumen (nichts mehr da) wirft nicht.
   raeumeAuf(wurzel)
 }
 assert.ok(!existsSync(wurzel), 'die Wurzel ist aufgeräumt')

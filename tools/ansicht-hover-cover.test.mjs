@@ -12,6 +12,10 @@ import { sperreNetz } from './netz-sperre.mjs'
 import { VERGLEICHS_WORKER, bereinigteDauer, messeVorschau, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
 
 const FRIST = 150
+// Abbruchgrenze der Messung: so hoch, dass Läuferlast sie nie reißt (sonst lieferte eine späte Vorschau `null`, PR 6455, Lauf 48566007350).
+const ABBRUCH = 60_000
+// Verzögerung der absichtlich späten Vorschau: weit über der Frist (600 ms), damit Läuferlast sie nicht unter die Frist abzieht.
+const SPAET = 2500
 
 // Reine Funktion mit festen Werten.
 assert.equal(bereinigteDauer(700, 550), 150)
@@ -52,7 +56,7 @@ function workerMitLast(ms) {
  * Misst auf einer Kleinseite: Zeigerereignis, Vorschau nach `verzoegerung` ms, danach `last` ms Blockade des Seitenfadens.
  * `workerQuelle` ersetzt den Vergleichs-Worker (simulierte Läuferlast oder Ausfall).
  */
-async function miss(seite, verzoegerung, last, workerQuelle = VERGLEICHS_WORKER, beschaeftigt = 0) {
+async function miss(seite, verzoegerung, last, workerQuelle = VERGLEICHS_WORKER, beschaeftigt = 0, abbruchMs = ABBRUCH) {
   // Zeiger vor dem Neuaufbau aus der Zeile nehmen: sonst löst Chromium nach dem Aufbau ein künstliches Zeigerereignis aus.
   await seite.mouse.move(380, 280)
   await seite.setContent(`<body><div id="z" style="width:200px;height:100px">Zeile</div><script>
@@ -74,7 +78,7 @@ async function miss(seite, verzoegerung, last, workerQuelle = VERGLEICHS_WORKER,
       return schritte
     }, beschaeftigt)
   }
-  return messeVorschau(seite, { fristMs: FRIST, workerQuelle }, () => seite.mouse.move(50, 50))
+  return messeVorschau(seite, { fristMs: FRIST, workerQuelle, abbruchMs }, () => seite.mouse.move(50, 50))
 }
 
 if (browserDa('ansicht-hover-cover.test', chromium)) {
@@ -84,13 +88,13 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
     await sperreNetz(seite)
 
     const normal = await miss(seite, FRIST, 0)
-    assert.ok(normal.nach >= 100 && normal.nach < 600, `normal ${normal.nach}`)
+    assert.ok(normal.nach >= 100, `normal ${normal.nach}`) // nur die Untergrenze: die Verzögerung ist ein Mindestwert, die Obergrenze hinge an der Läuferlast
     assert.equal(zuSpaet(urteil(normal)).length, 0, 'normaler Fall grün')
 
-    // (a) App blockiert den Seitenfaden 800 ms nach dem Zeigerereignis: der Worker bleibt pünktlich, nichts wird abgezogen.
-    const blockade = await miss(seite, FRIST, 800)
+    // (a) App blockiert den Seitenfaden 1500 ms nach dem Zeigerereignis: der Worker bleibt pünktlich, nichts wird abgezogen.
+    const blockade = await miss(seite, FRIST, 1500)
     assert.ok(blockade.nach > 600, `Blockade hebt die Dauer über die Frist: ${blockade.nach}`)
-    assert.ok(Number.isFinite(blockade.verspaetung) && blockade.verspaetung < 100, `Worker pünktlich: ${blockade.verspaetung}`)
+    assert.ok(Number.isFinite(blockade.verspaetung) && blockade.verspaetung < 400, `Worker pünktlich: ${blockade.verspaetung}`)
     assert.equal(zuSpaet(urteil(blockade)).length, 1, 'Blockade des Seitenfadens rot')
 
     // (b) Gleichmäßige Läuferlast: Timer der Seite (Blockade bis Frist + 500 ms) und des Workers kommen beide 500 ms zu spät;
@@ -106,22 +110,29 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
       const busy = await miss(seite, FRIST, FRIST + 500, workerMitLast(500), 600)
       assert.ok(busy.verspaetung > 400, `beschäftigte Seite, Worker meldet die Last: ${busy.verspaetung}`)
       assert.equal(zuSpaet(urteil(busy)).length, 0, 'beschäftigte Seite, gleichmäßige Läuferlast grün')
-      const busySpaet = await miss(seite, 2000, 300, workerMitLast(300), 600)
+      const busySpaet = await miss(seite, SPAET, 300, workerMitLast(300), 600)
       assert.ok(busySpaet.verspaetung > 200, `beschäftigte Seite, späte Vorschau: Worker meldet die Last: ${busySpaet.verspaetung}`)
       assert.equal(zuSpaet(urteil(busySpaet)).length, 1, `beschäftigte Seite, zu späte Vorschau rot`)
     }
 
     // (c) Absichtlich späte Vorschau ohne Last bleibt rot.
-    const spaet = await miss(seite, 900, 0)
-    assert.ok(Number.isFinite(spaet.verspaetung) && spaet.verspaetung < 100, `Worker pünktlich: ${spaet.verspaetung}`)
+    const spaet = await miss(seite, SPAET, 0)
+    assert.ok(Number.isFinite(spaet.verspaetung) && spaet.verspaetung < 400, `Worker pünktlich: ${spaet.verspaetung}`)
     assert.equal(zuSpaet(urteil(spaet)).length, 1, 'zu späte Vorschau rot')
 
     // (c) Späte Vorschau trotz Läuferlast: die Last wird abgezogen, der Rest bleibt über der Frist.
-    // 2000 ms (Abbruchgrenze 3000 ms): 1100 ms Spielraum für echte Läuferlast, die der Worker zusätzlich misst. Bei 1000 ms (Kette 6320)
+    // SPAET (2500 ms): 1900 ms Spielraum für echte Läuferlast, die der Worker zusätzlich misst; die Abbruchgrenze (60 s) reißt sie nicht. Bei 1000 ms (Kette 6320)
     // und 1250 ms (Kette 48184416757, 08.12.2026) lag die Last der Kette darüber, bereinigt unter 600 ms: der rote Fall wurde grün.
-    const beides = await miss(seite, 2000, 300, workerMitLast(300))
+    const beides = await miss(seite, SPAET, 300, workerMitLast(300))
     assert.ok(beides.verspaetung > 200, `Worker meldet die Last: ${beides.verspaetung}`)
     assert.equal(zuSpaet(urteil(beides)).length, 1, 'zu späte Vorschau unter Last rot')
+
+    // Ohne Vorschau endet die Messung an der Abbruchgrenze mit null. Reihenfolge statt Wandzeit: die Grenze (200 ms) liegt vor der
+    // Vorschau (30 s nach dem ersten Zeigerereignis der Kleinseite), auch unter Last. Mit angehobener Grenze (20 s) kommt eine Vorschau nach 4 s an;
+    // die feste Vorgabe von 3 s hätte sie abgebrochen.
+    assert.equal(await miss(seite, 30_000, 0, VERGLEICHS_WORKER, 0, 200), null, 'Abbruchgrenze vor der Vorschau: keine Messung')
+    const knapp = await miss(seite, 4000, 0, VERGLEICHS_WORKER, 0, 20_000)
+    assert.ok(knapp, `Abbruchgrenze hinter der Vorschau: Messung kommt`)
 
     // Worker fällt aus (Skriptfehler): keine Verspätung, kein Abzug, die Blockade bleibt rot.
     // Der Fehler beendet das Warten sofort, nicht erst nach der Ausweichfrist von 1500 ms.

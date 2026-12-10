@@ -2,8 +2,8 @@
  * Test für tools/filter-tempo.mjs (misst die Reaktion auf Schnellfilter-Tipps im echten Browser, Messtor `check:filter-tempo`).
  * Der Test fährt das Werkzeug als Kindprozess mit `--dist` auf Fixture-Seiten in einer Wegwerf-Wurzel unter `os.tmpdir()`; die Seite kommt unter
  * der Live-Adresse aus der Fixture (`ausDistLiefern`), nie aus dem Netz. Fixture: Werkzeugleiste mit „Filter“-Knopf, der die Chips „TV“ und
- * „Disc“ ein- und ausblendet. Der TV-Chip rechnet je Tipp eine feste Schleife (1×, 2×, 3× einer Grundmenge, reihum; Rechenlast, die die
- * CPU-Drosselung streckt), aber nur, wenn der Tipp die erwartete Art hat (Touch auf dem Handy, Maus am Desktop); jeder Tipp hängt außerdem einen
+ * „Disc“ ein- und ausblendet. Der TV-Chip blockiert je Tipp den Seitenfaden bis zu einem festen Zeitpunkt (400, 800, 1200 ms, reihum; eine
+ * Wartegrenze statt Rechenmenge: die Untergrenze ist garantiert, das Verhältnis 1:2:3 hängt nicht an der Rechenzeit des Läufers), aber nur, wenn der Tipp die erwartete Art hat (Touch auf dem Handy, Maus am Desktop); jeder Tipp hängt außerdem einen
  * Knoten an die Seite, darüber sind Zahl der Tipps und Gerätegröße (Desktop-Fassung trägt fünf Knoten mehr) im Ergebnis ablesbar.
  * Fälle: Handy-Vorgabe mit Standard-Rundenzahl (Kopfzeile, Chip-Reihenfolge, Spaltenbreite, Knotenzahlen aus dem Tipp-Modell, lange Tasks nur beim
  * TV-Chip, Maximum über Median); Desktop mit hoher Grenze (Exit 0, ✓); die übergebene CDP-Drosselrate wird über einen Vorlauf im Kindprozess abgelesen (Handy 4, Desktop 1, `--drossel 4` → 4; kein Laufzeitvergleich, die Drosselung wirkt auf dem CI-Läufer nur grob);
@@ -47,7 +47,7 @@ function baueDist(modus) {
   writeFileSync(
     join(dist, 'app.js'),
     `const MODUS = ${JSON.stringify(modus)}
-const rechne = (n) => { let x = 0; for (let i = 0; i < n; i++) x += Math.sqrt(i); return x }
+const rechne = (ms) => { const bis = performance.now() + ms; while (performance.now() < bis); }
 const ZUSTAND = ['false', 'true', 'mixed']
 const desktop = innerWidth === 1280
 const erwartet = desktop ? 'mouse' : 'touch'
@@ -65,7 +65,7 @@ if (MODUS !== 'leer') {
       else document.body.appendChild(document.createElement('i'))
       if (name === 'TV') {
         const k = (tvTipps++ % 3) + 1
-        if (e.pointerType === erwartet) rechne(4e7 * k)
+        if (e.pointerType === erwartet) rechne(400 * k)
       }
       b.setAttribute('aria-pressed', ZUSTAND[(ZUSTAND.indexOf(b.getAttribute('aria-pressed')) + 1) % 3])
     })
@@ -153,7 +153,7 @@ assert.ok(handy.tv.reaktion > handy.disc.reaktion + 100, `TV träger als Disc ($
 assert.ok(handy.tv.maximum >= handy.tv.reaktion * 1.2, `Maximum liegt über dem Median (${handy.tv.maximum} vs ${handy.tv.reaktion})`)
 assert.equal(handy.tv.lange, 1, 'ein langer Task je TV-Tipp')
 assert.ok(handy.tv.langeMax >= handy.tv.reaktion * 0.5, `größter langer Task (${handy.tv.langeMax}) gehört zur Reaktion (${handy.tv.reaktion})`)
-assert.ok(handy.disc.reaktion < 100, `Disc reagiert sofort (${handy.disc.reaktion})`)
+assert.ok(handy.disc.reaktion < 400, `Disc reagiert sofort, unter dem kleinsten TV-Block von 400 ms (${handy.disc.reaktion})`)
 assert.ok(handy.disc.stabil >= 250, `Disc: die Seite beruhigt sich erst nach der späten Änderung (${handy.disc.stabil})`)
 assert.ok(handy.tv.stabil >= handy.tv.reaktion * 0.8, `TV: stabil (${handy.tv.stabil}) folgt der Rechenzeit (${handy.tv.reaktion})`)
 assert.equal(handy.disc.lange, 0, 'Disc-Tipps erzeugen keinen langen Task')

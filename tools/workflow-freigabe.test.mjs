@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { entscheiden, kommentarForm } from './workflow-freigabe.mjs'
+import { entscheiden, kommentarForm, lauf } from './workflow-freigabe.mjs'
 import { WORKFLOW_FREIGABE_PRAEFIX, workflowFreigabe } from './nacht-merger-wahl.mjs'
 
 const KOPF = '33c569ba9aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
@@ -28,4 +28,34 @@ assert.equal(entscheiden(pr(WF), [nachtrag], 1).ok, false, 'ein eigener Nachtrag
 
 assert.deepEqual(kommentarForm({ user: { login: 'a' }, author_association: 'OWNER', created_at: 't', body: 'b' }), { login: 'a', assoc: 'OWNER', at: 't', body: 'b' }, 'REST-Form')
 
-console.log('workflow-freigabe.test: ok (12 Fälle)')
+// Ablauf (Prüfer 6472 Befund 2): Exit-Codes, --trocken schreibt nicht, Ablehnung schreibt nicht, Dateien über mehrere Seiten
+function fakeGh({ dateienSeiten, kommentare, state = 'open' }) {
+  const aufrufe = []
+  const gh = (args) => {
+    aufrufe.push(args)
+    const pfad = args.find((a) => a.startsWith('repos/')) ?? ''
+    if (args[0] === 'pr' && args[1] === 'comment') return ''
+    if (pfad.includes('/files')) return JSON.stringify(dateienSeiten.map((s) => s.map((filename) => ({ filename }))))
+    if (pfad.includes('/comments')) return JSON.stringify([kommentare.map((k) => ({ user: { login: k.login }, author_association: k.assoc, created_at: k.at, body: k.body }))])
+    return JSON.stringify({ head: { sha: KOPF }, state })
+  }
+  return { gh, aufrufe, schrieb: () => aufrufe.some((a) => a[0] === 'pr' && a[1] === 'comment') }
+}
+const still = { log: () => {}, fehler: () => {} }
+const VIELE = Array.from({ length: 100 }, (_, i) => `tools/f${i}.mjs`)
+let f = fakeGh({ dateienSeiten: [VIELE, ['.github/workflows/a.yml']], kommentare: [urteil('33c569ba9', 'ok')] })
+assert.equal(lauf(['6460'], { gh: f.gh, ...still }), 0, 'Freigabe: Exit 0')
+assert.equal(f.schrieb(), true, 'ohne --trocken wird geschrieben (Workflow-Datei auf Seite 2 gefunden)')
+assert.ok(f.aufrufe.find((a) => a[1] === 'comment').at(-1).startsWith(WORKFLOW_FREIGABE_PRAEFIX), 'geschrieben wird der Freigabe-Text')
+assert.ok(f.aufrufe.find((a) => a.some((x) => x.includes('/files'))).includes('--paginate'), 'Dateiliste wird über alle Seiten gelesen')
+f = fakeGh({ dateienSeiten: [WF], kommentare: [urteil('33c569ba9', 'ok')] })
+assert.equal(lauf(['6460', '--trocken'], { gh: f.gh, ...still }), 0, 'trocken: Exit 0')
+assert.equal(f.schrieb(), false, '--trocken schreibt nichts')
+f = fakeGh({ dateienSeiten: [WF], kommentare: [urteil('33c569ba9', 'aendern')] })
+assert.equal(lauf(['6460'], { gh: f.gh, ...still }), 1, 'Ablehnung: Exit 1')
+assert.equal(f.schrieb(), false, 'Ablehnung schreibt nichts')
+f = fakeGh({ dateienSeiten: [WF], kommentare: [urteil('33c569ba9', 'ok')], state: 'closed' })
+assert.equal(lauf(['6460'], { gh: f.gh, ...still }), 1, 'geschlossener PR (REST state) wird abgelehnt')
+assert.equal(lauf(['abc'], { gh: () => { throw new Error('darf nicht lesen') }, ...still }), 2, 'ungültige Nummer: Exit 2 ohne Abruf')
+
+console.log('workflow-freigabe.test: ok (22 Fälle)')

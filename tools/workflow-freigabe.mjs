@@ -3,8 +3,8 @@
 // (1) der PR Dateien unter `.github/workflows/` ändert und (2) das jüngste Prüfer-Urteil am aktuellen Kopf „ok“ ist.
 // Anlass (E160, Daniel 10.12.2026 „E160 ja - permanent lösen“): Der Sicherheitsfilter sperrte den freien `gh pr comment`; eine enge
 // Erlaubnisregel gilt nur für dieses Werkzeug, das die Bedingungen selbst prüft. Aufruf: node tools/workflow-freigabe.mjs <pr> [--trocken]
-import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { mitLimit } from './kind-mit-limit.mjs'
 import { WORKFLOW_FREIGABE_PRAEFIX, freigabe } from './nacht-merger-wahl.mjs'
 
 const REPO = 'derNamenloseDaniel/anime-kalender-de'
@@ -26,32 +26,37 @@ export function entscheiden(pr, kommentare, nr) {
   return { ok: true, grund: `Prüfer-ok am Kopf ${kurz}`, text: `${WORKFLOW_FREIGABE_PRAEFIX}${kurz}\n\nPrüfer-ok am Kopf ${kurz}; Freigabe über \`tools/workflow-freigabe.mjs\` (E160).` }
 }
 
-function gh(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+/** gh mit Frist (Fristenprüfung der Kette). */
+const echtesGh = (args) => mitLimit('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 })
+
+/** PR und Kommentare lesen; Dateien über die REST-Liste mit Blättern (gh pr view --json files endet bei 100). */
+export function lesen(nr, gh = echtesGh) {
+  const pr = JSON.parse(gh(['api', `repos/${REPO}/pulls/${nr}`]))
+  const dateien = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${REPO}/pulls/${nr}/files?per_page=100`])).flat().map((f) => f.filename)
+  const kommentare = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${REPO}/issues/${nr}/comments?per_page=100`])).flat().map(kommentarForm)
+  return { pr: { kopf: pr.head.sha, offen: pr.state === 'open', dateien }, kommentare }
 }
 
-function lesen(nr) {
-  const pr = JSON.parse(gh(['pr', 'view', String(nr), '-R', REPO, '--json', 'headRefOid,state,files']))
-  const roh = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${REPO}/issues/${nr}/comments?per_page=100`]))
-  return { pr: { kopf: pr.headRefOid, offen: pr.state === 'OPEN', dateien: pr.files.map((f) => f.path) }, kommentare: roh.flat().map(kommentarForm) }
-}
-
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const nr = Number(process.argv[2])
+/** Ablauf ohne process.exit: liefert den Exit-Code; `gh` und `log` sind für den Test austauschbar. */
+export function lauf(argv, { gh = echtesGh, log = console.log, fehler = console.error } = {}) {
+  const nr = Number(argv[0])
   if (!Number.isInteger(nr) || nr <= 0) {
-    console.error('Aufruf: node tools/workflow-freigabe.mjs <pr> [--trocken]')
-    process.exit(2)
+    fehler('Aufruf: node tools/workflow-freigabe.mjs <pr> [--trocken]')
+    return 2
   }
-  const { pr, kommentare } = lesen(nr)
+  const { pr, kommentare } = lesen(nr, gh)
   const e = entscheiden(pr, kommentare, nr)
   if (!e.ok) {
-    console.error(`✖ keine Freigabe: ${e.grund}`)
-    process.exit(1)
+    fehler(`✖ keine Freigabe: ${e.grund}`)
+    return 1
   }
-  if (process.argv.includes('--trocken')) {
-    console.log(`(trocken) würde schreiben:\n${e.text}`)
-  } else {
-    gh(['pr', 'comment', String(nr), '-R', REPO, '--body', e.text])
-    console.log(`Workflow-Freigabe an PR ${nr} geschrieben (${e.grund}).`)
+  if (argv.includes('--trocken')) {
+    log(`(trocken) würde schreiben:\n${e.text}`)
+    return 0
   }
+  gh(['pr', 'comment', String(nr), '-R', REPO, '--body', e.text])
+  log(`Workflow-Freigabe an PR ${nr} geschrieben (${e.grund}).`)
+  return 0
 }
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exitCode = lauf(process.argv.slice(2))

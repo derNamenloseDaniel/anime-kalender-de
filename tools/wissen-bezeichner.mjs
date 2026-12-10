@@ -1,6 +1,6 @@
 /**
  * Wächter „Bezeichner in der Doku, die es im Code nicht mehr gibt“: `docs/wissen/*.md` nennt Funktionen und Konstanten in Backticks.
- * Wird eine umbenannt, bleibt der alte Name in der Doku stehen (Beleg 10.12.2026: `folgeNachTakt` hieß seit langem anders).
+ * Wird eine umbenannt, bleibt der alte Name in der Doku stehen (Beleg 10.12.2026: eine Funktion hieß seit langem anders, die Doku nannte den alten Namen).
  * `tools/wissen-namen.mjs` urteilt nur, wenn im selben Satz genau ein Name UND genau ein Pfad stehen; dieser Wächter braucht keinen Pfad.
  *
  * Regel: Ein Backtick-Inhalt, der eindeutig ein Code-Name ist (`bezeichnerVon`: ein Name mit mindestens einem Großbuchstaben nach einem

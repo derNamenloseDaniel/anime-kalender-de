@@ -26,6 +26,9 @@ if [ "$ZWEIG" = HEAD ] || [ "$ZWEIG" = main ]; then
   exit 1
 fi
 
+# Zweigname = <kategorie>/<thema> (Daniel, 10.12.2026); die Liste der Kategorien steht allein in tools/zweig-kategorien.mjs. Vor jedem Netzzugriff.
+node "$(dirname "${BASH_SOURCE[0]}")/zweig-kategorien.mjs" "$ZWEIG" || exit 1
+
 # Offener PR dieses Zweigs: Feld (number, body, html_url) oder leer. Das Repo kommt aus GH_REPO oder GITHUB_REPOSITORY (Cloud-Sitzungen, Actions); sonst löst gh
 # `{owner}/{repo}` aus dem Git-Remote auf (in der Cloud ein Proxy, dort ohne GH_REPO nicht verlässlich).
 PLATZHALTER="{owner}/{repo}"

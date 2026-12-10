@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
-import { ENDZEILE, abgabe, codeZweigKandidaten, hatNachtrag, lauf, liesPrText, nachtragKopf } from './cloud-abgabe.mjs'
+import { ENDZEILE, abgabe, codeZweig, codeZweigKandidaten, hatNachtrag, lauf, liesPrText, nachtragKopf } from './cloud-abgabe.mjs'
+import { BAUER_KATEGORIEN } from './zweig-kategorien.mjs'
 import { echteWelt } from './cloud-abgabe-welt.mjs'
 
 let fehler = 0
@@ -164,6 +165,15 @@ exit2('Code-Zweig mehrdeutig', welt({ zweige: { 'fix/foo': SHA_A, 'fix/foo-r1': 
 exit2('Zeile zweig: ohne Zweig', welt({ zweige: { 'fix/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: feat/weg -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /feat\/weg.*existiert nicht/)
 for (const z of ['main', 'prtext/anderer', 'daten/x', 'a..b', 'x y', 'x;rm']) {
   exit2(`Zeile zweig: ${z} abgewiesen`, welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /unzulässigen Zweig/)
+}
+// Kategorien (10.12.2026): jede Bauer-Kategorie gilt, Automatik und Fremdes nicht; ohne Zeile bleibt der Standard fix/<auftrag> gültig (oben)
+for (const k of Object.keys(BAUER_KATEGORIEN)) {
+  const w = welt({ zweige: { [`${k}/x`]: SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- titel: ${k}: x -->\n<!-- zweig: ${k}/x -->\nText\n`, 'bericht.md': BERICHT } } })
+  gleich(`Zeile zweig: ${k}/x gilt`, codeZweig('foo', `${k}/x`, w), `${k}/x`)
+}
+for (const z of ['bilder/x', 'patchnotes/x', 'notbetrieb/x', 'wip/x', 'plan/x', 'task/x', 'doku/x', 'meinzweig', 'feat/']) {
+  const w = welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } })
+  exit2(`Zeile zweig: ${z} → Liste und Beispiel`, w, ['prtext/foo'], /abgelehnt.*Erlaubt ist <kategorie>\/<thema>.*feat, fix, data, pipeline, ci, config, docs, test, refactor, chore.*git branch -m config\//)
 }
 exit2('pr.md fehlt', welt({ zweige: { 'fix/foo': SHA_A } }), ['prtext/foo'], /pr\.md fehlt/)
 exit2('kein Titel und kein PR', standard({ dateien: { 'prtext/foo': { 'pr.md': 'nur Text', 'bericht.md': BERICHT } } }), ['prtext/foo'], /keine erste Zeile <!-- titel/)
@@ -520,8 +530,9 @@ for (const [args, muster] of [[[], /Aufruf/], [['fix/foo'], /kein prtext-Zweig/]
   pruefe('Patch Notes: nur Doku und Werkzeug → keine Zeile nötig', unsichtbar.code === 0 && aufrufe(unsichtbar.w, 'prAnlegen').length === 1, unsichtbar.meldung)
   const offen = lauft({ aenderungen: SICHTBAR, prs: { 'fix/foo': 50 } })
   pruefe('Patch Notes: bei offenem PR kein Anlegen und keine Prüfung (nur Nachtrag)', offen.code === 0 && aufrufe(offen.w, 'prAnlegen').length === 0, offen.meldung)
+  // Seit 10.12.2026 nimmt die Abgabe keinen Zweig claude/… mehr an (Vorsatz nicht in tools/zweig-kategorien.mjs): kein stilles Anlegen, nie raten.
   const ausgenommen = lauft({ aenderungen: SICHTBAR, zweige: { 'claude/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- titel: fix(x): Beispiel -->\n<!-- zweig: claude/foo -->\nText\n`, 'bericht.md': BERICHT } } })
-  pruefe('Patch Notes: Zweig claude/… ist ausgenommen wie in der Kette → PR angelegt ohne Zeile', ausgenommen.code === 0 && aufrufe(ausgenommen.w, 'prAnlegen').length === 1, ausgenommen.meldung)
+  pruefe('Zweig claude/… (nicht in der Kategorienliste) → Exit 2, kein PR', ausgenommen.code === 2 && aufrufe(ausgenommen.w, 'prAnlegen').length === 0 && /Zweig „claude\/foo“ abgelehnt/.test(ausgenommen.meldung), ausgenommen.meldung)
   const mehrere = lauft({ aenderungen: `M\tdocs/a.md\nM\ttools/b.mjs\n${SICHTBAR}` })
   pruefe('Patch Notes: sichtbare Datei in der dritten Zeile wird erkannt (alle Zeilen zählen)', mehrere.code === 2 && aufrufe(mehrere.w, 'prAnlegen').length === 0, mehrere.meldung)
   const datenTitel = (zeile) => ({ 'prtext/foo': { 'pr.md': `<!-- titel: fix(data): Beispiel -->\nText\n${zeile}\n`, 'bericht.md': BERICHT } })

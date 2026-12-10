@@ -20,6 +20,8 @@ const pruefe = (name, ok) => {
 }
 
 const wurzel = mkdtempSync(join(tmpdir(), 'cr-suchwerkzeuge-'))
+// Pfad der Vorschlagsliste (Bot-Datei): Kulisse, in tools/pr-nachrechnen-bot-pfade-bekannt.mjs eingetragen.
+const ANBIETER = 'data/anbieter-vorschlaege.json'
 const UHR = `2026-12-01T10:00:00Z`
 const BASIC = Buffer.from('noaihdevm_6iyg0a8l0q:').toString('base64')
 
@@ -196,7 +198,7 @@ const vTitel = [
   { id: 908, titleDe: 'Zeta' },
 ]
 const vDateien = () => ({
-  'data/anbieter-vorschlaege.json': vorschlaege,
+  [ANBIETER]: vorschlaege,
   'public/data/titles.json': vTitel,
   'data/cr-vorschlaege.json': { 904: { titel: 'Delta', gefunden: true, seriesId: 'ALT' } },
 })
@@ -222,7 +224,7 @@ pruefe('Vorschläge: Schlusszeilen mit Zählung 1 / 2 / 2 (Titel ohne Titelsatz 
 pruefe('Vorschläge: Suchreihenfolge je Titel deutsch, englisch, romaji, Originalschrift; Abbruch beim ersten Treffer', JSON.stringify(v.netz.filter((z) => z.startsWith('SUCHE')).map((z) => z.split(' n=')[0])) === JSON.stringify(['SUCHE Alpha', 'SUCHE Beta Show', 'SUCHE Gamma', 'SUCHE Ganma', 'SUCHE ガンマ', 'SUCHE Zeta']))
 pruefe('Vorschläge: Zusätze „(Deutscher Dub)“ und „(dt. Opening)“ fallen im Vergleich weg, Groß-/Kleinschreibung zählt nicht', vd?.['902']?.seriesId === 'S2' && vd['908']?.seriesId === 'S5' && vd['908'].deutsch === false)
 pruefe('Vorschläge: Bestandsdatei mit zwei Leerzeichen Einrückung und Zeilenende', v.roh('data/cr-vorschlaege.json').startsWith('{\n  "901": {') && v.roh('data/cr-vorschlaege.json').endsWith('}\n'))
-const vMap = lauf('cr-vorschlaege-pruefen.mjs', { 'data/anbieter-vorschlaege.json': [vorschlaege[0]], 'public/data/titles.json': { a: vTitel[0] } }, vKonfig)
+const vMap = lauf('cr-vorschlaege-pruefen.mjs', { [ANBIETER]: [vorschlaege[0]], 'public/data/titles.json': { a: vTitel[0] } }, vKonfig)
 pruefe('Vorschläge: titles.json als Objekt ohne titles-Feld (Werte) wird gelesen', vMap.lies('data/cr-vorschlaege.json')?.['901']?.deutsch === true)
 pruefe('Vorschläge: Token mit Basic-Kennung, Suche mit n=6, type=series, locale=de-DE, Bearer', v.netz[0] === `TOKEN POST Basic ${BASIC} grant_type=client_id` && v.netz[1] === 'SUCHE Alpha n=6 series de-DE Bearer tok')
 
@@ -238,7 +240,7 @@ pruefe('Vorschläge: alles geprüft meldet „Nichts offen“, Exit 0, kein Netz
 const vFehler = lauf('cr-vorschlaege-pruefen.mjs', vDateien(), { ...vKonfig, fehler: { Alpha: 500 } }, ['--limit', '1'])
 pruefe('Vorschläge: Suchfehler (HTTP 500) zählt als nicht gefunden, kein Absturz', vFehler.exit === 0 && vFehler.lies('data/cr-vorschlaege.json')['901'].gefunden === false)
 
-const vOhneBestand = lauf('cr-vorschlaege-pruefen.mjs', { 'data/anbieter-vorschlaege.json': [vorschlaege[0]], 'public/data/titles.json': { titles: [vTitel[0]] } }, vKonfig)
+const vOhneBestand = lauf('cr-vorschlaege-pruefen.mjs', { [ANBIETER]: [vorschlaege[0]], 'public/data/titles.json': { titles: [vTitel[0]] } }, vKonfig)
 pruefe('Vorschläge: ohne Bestandsdatei beginnt ein leerer, titles.json als Objekt wird gelesen', vOhneBestand.exit === 0 && vOhneBestand.lies('data/cr-vorschlaege.json')['901'].deutsch === true)
 
 const vKaputt = lauf('cr-vorschlaege-pruefen.mjs', { ...vDateien(), 'data/cr-vorschlaege.json': 'kaputt{' }, vKonfig)

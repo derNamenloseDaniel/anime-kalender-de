@@ -968,6 +968,7 @@ pipeline/check-widerlegung-de-folgen-bau.ts
 pipeline/check-widerlegung-de-folgen.ts
 pipeline/check-widerlegung-eigene-serie.ts
 pipeline/check-wikibis-wegbereiche.ts
+pipeline/check-wikipedia-laufnummer.ts
 pipeline/check-wikipedia-sprecher-sammeln.ts
 pipeline/check-wikipedia-sprecher.ts
 pipeline/check-woche-beleg.ts

@@ -1,8 +1,8 @@
 {
-  "scrapedAt": "2026-12-09T20:02:00.149Z",
+  "scrapedAt": "2026-12-10T00:03:11.872Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 16,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
     "schon in einem Rubrik-Feed gelesen": 13,
@@ -107,7 +107,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Deutscher Kinostart von »Die Tagebücher der Apothekerin: Late Lady’s Treasure«",
+      "articleTitle": "Deutscher Kinostart des »Die Tagebücher der Apothekerin«-Films + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
       "publishedAt": "2026-12-09",
       "category": "kino",
@@ -117,12 +117,8 @@
       ],
       "dates": [
         {
-          "iso": "2027-03-30",
-          "context": "bücher der Apothekerin: The Late Lady’s Treasure« kommt demzufolge am 30. März 2027 im Verleih von Crunchyroll und Sony […] Der Beitrag De"
-        },
-        {
           "month": "2027-03",
-          "context": "Tagebücher der Apothekerin) verkündet. Wir fassen zusammen. Kinostart im März 2027 Der rund 119-minütige Film mit dem Titel »Die Tagebücher"
+          "context": "n« (The Apothecary Diaries) verkündet. Wir fassen zusammen. Kinostart im März 2027 Der ungefähr 119-minütige Film mit dem Titel »Die Tagebüc"
         }
       ],
       "dub": "unklar",
@@ -4987,19 +4983,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Neue »My Happy Marriage«-Folgen ab sofort auf Netflix verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1063685/my-happy-marriage-special-ab-sofort-auf-netflix/",
-      "publishedAt": "2026-10-25",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

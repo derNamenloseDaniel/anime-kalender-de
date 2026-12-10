@@ -469,7 +469,7 @@ Erwartet: ~301 von 307.
 
 | Rang | Maßnahme | Art | schließt (gemessen) | Aufwand | Stand |
 |---|---|---|---|---|---|
-| 1 | aniSearch-Zeilen: `min` → `runtimeMin` | laufzeit | 155 | S | erledigt (PR 4508; `runtimeMin` in `pipeline/bau/anisearch-titel.ts:204`) |
+| 1 | aniSearch-Zeilen: `min` → `runtimeMin` | laufzeit | 155 | S | erledigt (PR 4508; `runtimeMin` in `pipeline/bau/anisearch-titel.ts:207`) |
 | 2 | AniList `duration` als Laufzeit-Rückfall | laufzeit | ~146 | S | erledigt (PR 4512) |
 | 3 | Banner aus dem Franchise | banner | 242 | S | erledigt (PR 4566) |
 | 4 | aniSearch-Zeilen: `g` → Genres (Zuordnungstabelle) | genre | 131 | S | erledigt (PR 4515, 4692) |

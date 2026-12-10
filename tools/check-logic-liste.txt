@@ -1052,6 +1052,7 @@ tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
 tools/wissen-pfade.mjs
+tools/wissen-zeilen.mjs
 tools/prtext-im-baum.mjs
 pipeline/check-lib-direkt-c.ts
 pipeline/check-lib-direkt-p.ts

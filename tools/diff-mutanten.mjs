@@ -15,6 +15,8 @@
  * Auch --liste filtert (Ungetestet-Zeilen auf stderr, stdout bleibt JSON): die Liste ist der Standardweg zur Remote-Probe.
  * Je Datei läuft eine Sonde mit (wirft beim Laden): bleibt sie grün, lädt der Test die Datei nicht → Abbruch, Exit 2, kein „Überlebt“ (19.11.2026).
  * Test je Datei: `<name>.test.(mjs|cjs|ts|tsx)` neben der Datei, sonst `pipeline/check-<name>.ts`; ohne Test keine Läuferfahrt.
+ * Bestandslauf (N-24, 10.12.2026): ist der Namenstest `pipeline/check-<name>-bestand.ts`, tritt der Fixture-Test an seine Stelle (`pipeline/check-<name>.ts`,
+ * sonst ein Test, der das Modul importiert); gibt es keinen, meldet „! Nur Bestandslauf für <Datei>“ (stdout, bei --liste stderr) und fährt nichts.
  * Dazu die Prozesstests der Dateigruppe `<name>-*.test.(mjs|cjs|ts|tsx)` (Q9e, 05.12.2026, z. B. `<name>-lauf.test.mjs`) im Ordner der Datei
  * und unter tools/: eine Zeile gilt als getestet, wenn irgendeiner dieser Tests sie ausführt; „. Gedeckt nur vom Gruppentest: Datei:Zeile <- Test“
  * nennt den Test, wenn der Namenstest sie nicht ausführt. Der Läufer fährt jeden Mutanten gegen alle Tests der Gruppe.
@@ -146,28 +148,60 @@ const ordnerNamen = (ordner) => (existsSync(ordner) ? readdirSync(ordner) : [])
  * `<name>-*.test.(mjs|cjs|ts|tsx)` (z. B. `<name>-lauf.test.mjs`) im Ordner der Datei und unter tools/. Ohne Namenstest
  * kann die Gruppe allein die Zuordnung bilden; ohne beides null. `namen(ordner)` liefert die Dateinamen eines Ordners.
  */
-export function testsFuer(datei, existiert = existsSync, namen = ordnerNamen) {
+export function testsFuer(datei, existiert = existsSync, namen = ordnerNamen, importierer = importiererImDateisystem) {
+  return testsMitHinweis(datei, existiert, namen, importierer).tests
+}
+
+/** Ein Bestandslauf (`pipeline/check-<name>-bestand.ts`) liest den echten Datensatz und bleibt grün: er fängt keinen Mutanten. */
+const istBestandslauf = (befehl) => /-bestand\.ts$/.test(befehl)
+
+/** Tests, die `pipeline/` und `tools/` für `name` führen und die Datei `name` importieren (Fixture-Tests, keine Bestandsläufe). */
+function importiererImDateisystem(name) {
+  return ['pipeline', 'tools']
+    .flatMap((ordner) => ordnerNamen(ordner).filter((n) => /(^check-.*\.ts$|\.test\.(mjs|cjs|ts|tsx)$)/.test(n) && !/-bestand(-lauf)?\.ts$/.test(n)).map((n) => `${ordner}/${n}`))
+    .sort()
+    .filter((t) => new RegExp(`/${name}(\\.[cm]?[jt]sx?)?['"]`).test(readFileSync(t, 'utf8')))
+}
+
+/**
+ * Wie `testsFuer`, dazu `nurBestand` (N-24, 10.12.2026): Ist der Namenstest ein Bestandslauf, ersetzt ihn der Fixture-Test
+ * (gleicher Stamm ohne `-bestand`, sonst ein Test, den `importierer(name)` als Importeur des Moduls nennt). Gibt es keinen,
+ * entfällt der Bestandslauf trotzdem (er bleibt an echten Daten immer grün, also fängt er nichts) und `nurBestand` ist wahr:
+ * der Aufrufer meldet den Hinweis, statt still zu schweigen. Gruppentests bleiben unberührt.
+ */
+export function testsMitHinweis(datei, existiert = existsSync, namen = ordnerNamen, importierer = importiererImDateisystem) {
   const eigener = testFuer(datei, existiert)
   const name = basename(datei.replace(CODE, ''))
   const gruppe = [...new Set([dirname(datei), 'tools'])]
     .flatMap((ordner) => namen(ordner).filter((n) => n.startsWith(`${name}-`) && /\.test\.(mjs|cjs|ts|tsx)$/.test(n)).map((n) => `${ordner}/${n}`))
     .sort()
     .map(befehlFuer)
-  const alle = [...(eigener ? [eigener] : []), ...gruppe]
-  return alle.length ? alle : null
+  const nurBestand = Boolean(eigener && istBestandslauf(eigener))
+  let ersatz = []
+  if (nurBestand) {
+    const stamm = `pipeline/check-${name.replace(/-bestand$/, '')}.ts`
+    ersatz = existiert(stamm) ? [befehlFuer(stamm)] : importierer(name).map(befehlFuer)
+  }
+  const alle = [...new Set([...(eigener && !nurBestand ? [eigener] : []), ...ersatz, ...gruppe])]
+  return { tests: alle.length ? alle : null, nurBestand: nurBestand && !ersatz.length }
 }
 
 /** Gesamtliste aus Diff-Text; `lies(datei)` liefert den Quelltext. Mutanten ohne Test tragen kein `tests`; zweite Rückgabe: ihre Dateien. */
-export function listeAusDiff(diff, lies, globaleTests = [], existiert = existsSync, namen = ordnerNamen) {
+export function listeAusDiff(diff, lies, globaleTests = [], existiert = existsSync, namen = ordnerNamen, importierer = importiererImDateisystem) {
   const liste = []
   const ohneTest = []
+  const nurBestand = []
   for (const [datei, zeilen] of geaenderteZeilen(diff)) {
-    const tests = globaleTests.length ? globaleTests : testsFuer(datei, existiert, namen)
-    if (!tests) ohneTest.push(datei)
-    liste.push(...mutantenListe(datei, lies(datei), zeilen, tests))
+    const gefunden = globaleTests.length ? { tests: globaleTests, nurBestand: false } : testsMitHinweis(datei, existiert, namen, importierer)
+    if (!gefunden.tests) ohneTest.push(datei)
+    if (gefunden.nurBestand) nurBestand.push(datei)
+    liste.push(...mutantenListe(datei, lies(datei), zeilen, gefunden.tests))
   }
-  return { liste, ohneTest }
+  return { liste, ohneTest, nurBestand }
 }
+
+/** Hinweiszeile für eine Datei, deren einziger Namenstest ein Bestandslauf war (N-24). */
+export const bestandHinweis = (datei) => `  ! Nur Bestandslauf für ${datei}: Bestandslauf fängt keine Mutanten – Fixture-Test nötig (--test angeben).`
 
 /** Namen der Überlebenden aus der Läuferausgabe (Zeilen `GRÜN  <name>`). */
 export function ueberlebende(ausgabe) {
@@ -212,11 +246,13 @@ async function main(argv) {
   const { liste, ungetestet, gedecktVon } = argv.includes('--ohne-coverage') ? { liste: alle.liste, ungetestet: [], gedecktVon: [] } : await ohneUngetestete(alle.liste, process.cwd())
   if (argv.includes('--liste')) {
     // stdout bleibt reines JSON, die Ungetestet-Zeilen gehen nach stderr.
+    for (const d of alle.nurBestand) console.error(bestandHinweis(d))
     for (const z of gedecktVon) console.error(`  . Gedeckt nur vom Gruppentest: ${z}`)
     for (const z of ungetestet) console.error(`  ! Ungetestet: ${z}`)
     if (ungetestet.length) console.error(`diff-mutanten: Liste ohne ${alle.liste.length - liste.length} Mutanten auf ${ungetestet.length} ungetesteten Zeilen.`)
     return console.log(JSON.stringify(liste, null, 2))
   }
+  for (const d of alle.nurBestand) console.log(bestandHinweis(d))
   for (const d of alle.ohneTest) console.log(`  ! Kein Test gefunden für ${d} (--test angeben), keine Mutanten gefahren.`)
   for (const z of gedecktVon) console.log(`  . Gedeckt nur vom Gruppentest: ${z}`)
   for (const z of ungetestet) console.log(`  ! Ungetestet: ${z}`)

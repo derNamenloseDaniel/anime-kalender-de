@@ -40,9 +40,9 @@ pruefe('nur ein Datum je Zeile: kein ead erfunden', sw.every((f) => f.ead === un
 
 console.log('T1b Kopfzeile: „Gesamt…“ zählt, Zelle ohne Zahl lässt die Zeile weg')
 const gesamt = folgenAusTabellen(
-  ['{| class="wikitable"', '! Gesamt !! Folge !! Deutscher Titel', '|-', '| 7 || 1 || Titel A', '|-', '| 8 || 2 || Titel B', '|}'].join('\n'),
+  ['{| class="wikitable"', '! Folge !! Gesamtnummer !! Deutscher Titel', '|-', '| 1 || 7 || Titel A', '|-', '| 2 || 8 || Titel B', '|}'].join('\n'),
 )
-pruefe('Gesamtnummer vorn: nr = Gesamt, st = Folge', JSON.stringify(gesamt) === '[{"nr":7,"st":1,"dt":"Titel A"},{"nr":8,"st":2,"dt":"Titel B"}]', gesamt)
+pruefe('Gesamtnummer hinter der Folge: nr = Gesamt, st = Folge', JSON.stringify(gesamt) === '[{"nr":7,"st":1,"dt":"Titel A"},{"nr":8,"st":2,"dt":"Titel B"}]', gesamt)
 const ohneZahl = folgenAusTabellen(
   ['{| class="wikitable"', '! Folge !! Deutscher Titel !! Laufnummer', '|-', '| 1 || Titel A || 5', '|-', '| 2 || Titel B || –', '|-', '| 3 || Titel C || 7', '|}'].join('\n'),
 )
@@ -82,6 +82,10 @@ pruefe(
 )
 pruefe('Wiederholung von Folge 1 am 16.11. ersetzt die erste Sichtung nicht', sc?.observed?.[1] === '2026-11-02', sc?.observed?.[1])
 pruefe('episodeCount reicht bis zur höchsten gesichteten Folge (58)', sc?.episodeCount === 58, sc?.episodeCount)
+
+/* Die echte Folgenzahl des Titels ist 52: Nummern über 52 gehören in eine spätere Staffel, ohne passende Folgestaffel wird gezählt statt geraten (`nummeriereGruppe`). */
+const kurz = releasesAusTvProgramm([...s1, ...s2], new Map<number, Title>([[SW, { id: SW, titleDe: 'Super Wings', episodes: 52 } as Title]]), [], wiki)[0]
+pruefe('T3b Titel mit 52 Folgen: Laufnummer 58 liegt darüber, die Liste gilt nicht, es wird gezählt (1-12)', kurz?.folgenBelegt !== true && Object.keys(kurz?.schedule.observed ?? {}).join(',') === '1,2,3,4,5,6,7,8,9,10,11,12', kurz?.schedule.observed)
 
 console.log('T4/T5 Sendung: Nummer aus der Liste')
 const gesamtSendungen = [sendung('Jett, der Surfer', '2026-11-20'), sendung('Chaos in Hong Kong', '2026-11-21'), sendung('Verschwunden im Bermuda-Dreieck', '2026-11-22')]

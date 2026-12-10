@@ -71,6 +71,30 @@ export function gemessenZeile(g) {
   return `gemessener LCP ${lcp}, davor angefragt ${bytes}${g.cacheGipfel ? ' [Cache-Gipfel: große JSON-Datei mit transferSize 0]' : ''}`
 }
 
+/** Höchstzahl der Zeilen je Seite und Lauf im Protokoll der angeforderten Datendateien. */
+export const DATEN_ZEILEN = 15
+
+/**
+ * Die Anfragen eines Berichts an `data/` (Pfad ab `data/` ohne Abfrageteil, übertragene Bytes), absteigend, höchstens `anzahl`.
+ * Ohne Größe (nie fertig) weggelassen; `transferSize` 0 (aus dem Cache) bleibt drin. So steht im Protokoll, ob eine Datei überhaupt angefordert wurde
+ * (Befund N-12: `ohne-synchro.json` wurde in der Datenbank-Ansicht gar nicht angefordert, die Summen allein ließen das offen).
+ */
+export function datenAnfragen(bericht, anzahl = DATEN_ZEILEN) {
+  const items = bericht.audits?.['network-requests']?.details?.items ?? []
+  return items
+    .filter((i) => typeof i.transferSize === 'number')
+    .map((i) => ({ pfad: /\/(data\/[^?#]*)/.exec(i.url ?? '')?.[1], bytes: i.transferSize }))
+    .filter((i) => i.pfad)
+    .sort((x, y) => y.bytes - x.bytes)
+    .slice(0, anzahl)
+}
+
+/** Protokollzeilen eines Laufs: Kopf mit Seite, Lauf und Anzahl, je Datei eine Zeile; ohne Anfrage unter `data/` sagt der Kopf es. */
+export function datenZeilen(seite, lauf, daten) {
+  const kopf = daten.length ? `${seite} Lauf ${lauf} data/: ${daten.length} Anfragen` : `${seite} Lauf ${lauf} data/: keine Anfrage`
+  return [kopf, ...daten.map((d) => `  ${d.pfad}: ${d.bytes} B`)].join('\n')
+}
+
 const median = (zahlen) => [...zahlen].sort((x, y) => x - y)[Math.floor(zahlen.length / 2)]
 
 /** Median je Kennzahl über die Läufe einer Seite; Bytes: Minimum, denn Nachlader kommen je nach Messende als feste Stufen obendrauf (Bericht 19.11.2026). */

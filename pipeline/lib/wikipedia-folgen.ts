@@ -76,6 +76,12 @@ export function folgenAusWikitext(text: string): WikiFolge[] {
   return aus
 }
 
+/** Eine Tabellenzelle: die Attribute vor dem `|` (`rowspan`, `style`) getrennt vom bereinigten Inhalt. */
+function tabellenZelle(roh: string): { inhalt: string; attribute: string } {
+  const m = /^([^|[{]*=[^|[{]*)\|(?!\|)(.*)$/s.exec(roh)
+  return { inhalt: bereinigen(m ? m[2]! : roh), attribute: m?.[1] ?? '' }
+}
+
 /**
  * **Episodenlisten als Tabelle** (Detektiv Conan, 19.09.2026): je Zeile japanische und
  * deutsche Nummer, deutscher Titel, Originaltitel, Erstausstrahlung Japan und deutschsprachig.
@@ -107,9 +113,8 @@ export function folgenAusTabellen(text: string): WikiFolge[] {
       }
       for (const r of roh) {
         uebernehmen()
-        const m = /^([^|[{]*=[^|[{]*)\|(?!\|)(.*)$/s.exec(r)
-        const inhalt = bereinigen(m ? m[2]! : r)
-        const spannt = Number(/rowspan\s*=\s*"?(\d+)/i.exec(m?.[1] ?? '')?.[1] ?? 1)
+        const { inhalt, attribute } = tabellenZelle(r)
+        const spannt = Number(/rowspan\s*=\s*"?(\d+)/i.exec(attribute)?.[1] ?? 1)
         if (spannt > 1) offen.set(zellen.length, { inhalt, rest: spannt - 1 })
         zellen.push(inhalt)
       }

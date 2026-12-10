@@ -32,7 +32,8 @@ assert.ok(MODULE.some(([n, a]) => n === 'routine-quellen-sperre.js' && a === 'gr
 // Verdrahtung Budget-Tor: Auftragstext ohne Anfragebudget-Zeile wird über den Dispatcher abgewiesen (Quellen vollständig, damit nur das Tor greift).
 const ccr = (content) => ({ session_context: { model: 'm', sources: [{ git_repository: { url: 'https://github.com/x/y' } }] }, events: [{ data: { message: { content } } }] })
 assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Mach etwas.') } } })?.permissionDecision, 'deny', 'RemoteTrigger create ohne Anfragebudget: deny')
-assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Anfragebudget: höchstens 60 GitHub-REST-Abrufe.') } } }), null, 'RemoteTrigger create mit Anfragebudget: frei')
+assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Anfragebudget: höchstens 60 GitHub-REST-Abrufe.\nKeine Fragen im Chat.') } } }), null, 'RemoteTrigger create mit Anfragebudget und Fragen-Satz: frei')
+assert.equal(rt({ action: 'create', body: { job_config: { ccr: ccr('Anfragebudget: höchstens 60 GitHub-REST-Abrufe.') } } })?.permissionDecision, 'deny', 'RemoteTrigger create ohne Fragen-Satz: deny')
 assert.ok(MODULE.some(([n, a]) => n === 'routine-budget-sperre.js' && a === 'grund'), 'routine-budget-sperre.js als Art grund eingetragen')
 
 // Verdrahtung Abnahme-Auflagen-Tor (Bash): als Art grund eingetragen; ohne `gh pr comment` greift es über den Dispatcher nie (kein Netzzugriff).

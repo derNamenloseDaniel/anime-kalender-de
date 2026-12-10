@@ -65,6 +65,8 @@ assert.equal(fall('Wirft `HTTP 503` (`tools/d.ts:4`).'), '1/1', 'Treffer: Zitat 
 assert.equal(fall('`tools/d.ts:4` wirft `HTTP 503`.'), '1/1', 'Treffer: Zitat danach')
 assert.equal(fall('`tools/d.ts:2` wirft `HTTP 503`.'), '1/0', 'Nicht-Treffer: Zitat steht in der Zeile')
 assert.equal(fall('`tools/d.ts:3` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 3')
+assert.equal(fall('`tools/d.ts:1` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 1')
+assert.equal(fall('`tools/d.ts:4` zeigt `HTTP 503` und `foo/d.ts:2`.'), '1/1', 'ein Pfad ohne Repo-Ordner ist kein Beleg auf der anderen Seite')
 assert.equal(fall('`tools/d.ts:1-3` wirft `HTTP 503`.'), '1/0', 'Bereich: Zitat irgendwo im Bereich')
 assert.equal(fall('`tools/d.ts:3-5` wirft `HTTP 503`.'), '1/1', 'Bereich: Zitat nicht im Bereich')
 assert.equal(fall('`tools/d.ts:2,4` kennt `Fehler 404`.'), '1/0', 'Liste: Zitat in einem Teil')

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T23:17:54.460Z",
-  "titleCount": 2929,
+  "generatedAt": "2026-12-10T21:07:26.908Z",
+  "titleCount": 2930,
   "belegtCount": 2643,
-  "releaseCount": 1001,
-  "eventCount": 4792,
+  "releaseCount": 1008,
+  "eventCount": 4803,
   "genres": [
     "Action",
     "Adventure",
@@ -217,9 +217,9 @@
     "filmfriend",
     "Chili",
     "Wow Fiction Amazon Channel",
+    "Anime Digital Network Amazon Channel",
     "Kixi Select Amazon Channel",
     "Amazon Prime (ADN)",
-    "Anime Digital Network Amazon Channel",
     "Kixi",
     "Shahid VIP",
     "Amazon Prime (Pokémon TV)",
@@ -305,7 +305,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-09",
+  "patchnotesStand": "2026-12-10",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",

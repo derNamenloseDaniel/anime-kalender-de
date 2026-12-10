@@ -5,6 +5,7 @@ pipeline/check-adn-film-bestand.ts
 pipeline/check-adn-kennung-bestand.ts
 pipeline/check-adn-offen-bestand.ts
 pipeline/check-adn-staffel-luecken-bestand.ts
+pipeline/check-akibapass-vorschau-bestand.ts
 pipeline/check-amazon-mx-doppelweg-bestand.ts
 pipeline/check-anbieter-eintraege-bestand.ts
 pipeline/check-anbieter-zuschnitt-bestand.ts
@@ -128,3 +129,4 @@ tools/reihen-synchro-zuerst-bestand.ts
 tools/sprache-netz-bestand-pruefen.mjs
 tools/tmdb-bilddatum-bestand.mjs
 pipeline/check-ankuendigung-eigener-titel-bestand.ts
+pipeline/check-bereich-folgenzahl-bestand.ts

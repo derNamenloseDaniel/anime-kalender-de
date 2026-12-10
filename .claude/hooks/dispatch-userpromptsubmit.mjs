@@ -1,5 +1,5 @@
 // UserPromptSubmit-Bündel: führt die bisher einzeln gestarteten Hooks in einem Node-Prozess aus
-// (Systemzeit, watch, posteingang, kontext-stand, daniel-dateien, prozess-waechter) und gibt EINEN
+// (Systemzeit, watch, posteingang, kontext-stand, daniel-dateien, prozess-waechter, zug-halt) und gibt EINEN
 // additionalContext aus. Ein Fehler in einem Modul stoppt die anderen nicht. Rückfall: settings.json.bak-hooks-bundle.
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
@@ -25,6 +25,7 @@ const MODULE = [
   ['ende-termin.mjs', async () => (await import('./ende-termin.mjs')).meldung()],
   ['wartet-auf.mjs', async () => (await import('./wartet-auf.mjs')).meldung('prompt')],
   ['software-updates.js', async () => (await import('./software-updates.mjs')).meldung()],
+  ['zug-halt-meldung.mjs', async () => (await import('./zug-halt-meldung.mjs')).meldung()],
 ]
 
 async function main(roh) {

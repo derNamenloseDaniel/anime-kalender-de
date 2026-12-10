@@ -4,6 +4,7 @@
 import type { Title } from '../../shared/types.ts'
 import type { Bestand } from './laden.ts'
 import { titelName } from './laden.ts'
+import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 
 /** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). */
@@ -41,7 +42,9 @@ function dublettenNach(titles: Title[], schluessel: (t: Title) => string | undef
     const k = schluessel(t)
     if (k) (gruppen.get(k) ?? gruppen.set(k, []).get(k)!).push(t)
   }
-  return [...gruppen].filter(([, g]) => g.length > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${titelName(t)} [${t.id}]`).join(' / ')}` }))
+  /* Staffeln einer Reihe sind kein Doppel: AniList verbindet sie per PREQUEL/SEQUEL, der Bau macht daraus dieselbe `franchiseId` (`pipeline/bau/03-1-reihen-bilden.ts`, Kanten `FRANCHISE_RELATIONS` in `shared/mappings.ts`); aniSearch teilt die Kennung nur (Gantz 384/395, `data/anisearch-ids-hand.yaml`). Ein Doppel braucht zwei verschiedene Reihen. */
+  const reihen = (g: Title[]): number => new Set(g.map((t) => t.franchiseId ?? -t.id)).size
+  return [...gruppen].filter(([, g]) => reihen(g) > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${titelName(t)} [${t.id}]`).join(' / ')}` }))
 }
 
 /** DD-07: Dasselbe Werk zweimal — gleiche MAL-/aniSearch-Kennung oder gleicher Name und Jahr; oder gleichzeitig im Bestand und hinter dem Toggle. */
@@ -98,8 +101,9 @@ export function wegFelder(b: Bestand): Regel {
   const treffer: Treffer[] = []
   for (const t of b.titles) for (const s of t.streams) {
     if (s.entferntAm) treffer.push({ schluessel: `${t.id}|${s.url}|entfernt`, text: `${titelName(t)}: Weg ${s.platform} trägt entferntAm ${s.entferntAm}, steht aber unter streams` })
-    const ueber = (s.dubRanges ?? []).filter((r) => t.episodes && r.to > t.episodes)
-    if (ueber.length) treffer.push({ schluessel: `${t.id}|${s.url}|bereich`, text: `${titelName(t)}: ${s.platform}-Bereich bis Folge ${Math.max(...ueber.map((r) => r.to))} bei ${t.episodes} Folgen` })
+    /* Bereiche über der Folgenzahl: gleiche Lesart wie `check-bereich-folgenzahl-bestand.ts`, belegte `sonderfolgen` (Oshi no Ko Folge 12) zählen nicht. */
+    const ueber = bereicheUeberFolgenzahl([{ ...t, streams: [s] }], b.belegeSonder ?? []).treffer[0]
+    if (ueber) treffer.push({ schluessel: `${t.id}|${s.url}|bereich`, text: `${titelName(t)}: ${s.platform}-Bereich bis Folge ${ueber.bis} bei ${t.episodes} Folgen` })
     const ist = nutzer.get(s.url) ?? 1
     if ((s.sharedWith ?? 1) !== ist && ist > 1) treffer.push({ schluessel: `${t.id}|${s.url}|shared`, text: `${titelName(t)}: ${s.platform}-Adresse bedient ${ist} Titel, sharedWith sagt ${s.sharedWith ?? 'nichts'}` })
   }

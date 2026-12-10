@@ -36,9 +36,9 @@ function baum(name, dateien, ungetrackt = {}) {
   return wurzel
 }
 
-const grenzen = (n, indirekt = 99, vorgabe = 99) => {
-  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}.json`)
-  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe }))
+const grenzen = (n, indirekt = 99, vorgabe = 99, laufzeit = 99) => {
+  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}-${laufzeit}.json`)
+  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe, erlaubtLaufzeit: laufzeit }))
   return datei
 }
 
@@ -330,6 +330,89 @@ try {
   const hochIndirekt = baum('hoch-indirekt', { 'a.test.ts': 'todayIso()\ntodayIso()\n' })
   assert.equal(lauf(hochIndirekt, datei, '--festschreiben').status, 1, '--festschreiben erhöht die indirekte Grenze nie')
   assert.equal(JSON.parse(readFileSync(datei, 'utf8')).erlaubtIndirekt, 0)
+
+  // Laufzeitmessung (10.12.2026, PR 6420): performance.now/process.hrtime, eigene Grenze `erlaubtLaufzeit`, Ausnahme nur mit `laufzeit-echt:`.
+  for (const form of [
+    'performance.now()',
+    "performance['now']()",
+    'globalThis.performance.now()',
+    "globalThis['performance'].now()",
+    '(performance as any).now()',
+    'process.hrtime()',
+    'process.hrtime.bigint()',
+    "process['hrtime']()",
+    'globalThis.process.hrtime([0, 0])',
+    'const f = performance.now',
+    'const p = performance',
+    'const { now } = performance',
+    'const { now: jetzt } = performance',
+    'const { hrtime } = process',
+  ]) {
+    assert.deepEqual(funde(`const x = 1\nconst t = ${form}\n`), ['a.test.ts:2'], `Laufzeit zählt: ${JSON.stringify(form)}`)
+  }
+  for (const imp of ["import { hrtime } from 'node:process'", "import { hrtime as h } from 'process'"]) {
+    assert.deepEqual(funde(`const x = 1\n${imp}\nconst t = h\n`, 'a.test.mts'), ['a.test.mts:2'], `Laufzeit-Import zählt: ${JSON.stringify(imp)}`)
+  }
+  assert.deepEqual(funde('const d = performance.now() - process.hrtime.bigint()\n'), ['a.test.ts:1', 'a.test.ts:1'], 'zwei Messungen in einer Zeile zählen zweimal')
+  assert.deepEqual(funde('const t =\n  performance.now()\n'), ['a.test.ts:2'], 'gezählt wird die Zeile der Stelle')
+  for (const form of [
+    "'performance.now()'",
+    '`${1} process.hrtime()`',
+    '// performance.now()',
+    '/* process.hrtime() */ 1',
+    'performance.mark("x")',
+    'performance.timeOrigin',
+    'process.env.HOME',
+    'process.argv.includes("--x")',
+    'const { env } = process',
+    'const { mark } = performance',
+    'neu.performance.now()',
+    'zeit.hrtime()',
+    'Foo.now()',
+    'perf.now()',
+    "'globalThis'.performance.now()",
+  ]) {
+    assert.deepEqual(funde(`const t = ${form}\n`), [], `Laufzeit zählt nicht: ${JSON.stringify(form)}`)
+  }
+  assert.deepEqual(funde("import { hrtime } from './eigen.mjs'\nimport { x } from 'node:process'\n", 'a.test.mjs'), [], 'hrtime aus fremdem Modul und anderer Name aus process zählen nicht')
+  // Ausnahme nur als Kommentar `laufzeit-echt: <Grund>`; `uhr-echt:` befreit die Laufzeit nicht, `laufzeit-echt:` nicht die Uhr.
+  assert.deepEqual(funde('const t = performance.now() // laufzeit-echt: Tempo-Tor misst Zeit\n'), [], 'Kommentar mit Grund am Zeilenende')
+  assert.deepEqual(funde('const t = process.hrtime.bigint() /* laufzeit-echt: Wartezeit */\n'), [], 'Blockkommentar mit Grund')
+  assert.deepEqual(funde('const t = /* laufzeit-echt: Grund */ performance.now()\n'), [], 'Blockkommentar vor der Stelle')
+  assert.deepEqual(funde('const t = performance.now() // laufzeit-echt:\n'), ['a.test.ts:1'], 'ohne Grund zählt die Stelle')
+  assert.deepEqual(funde('const t = performance.now() // uhr-echt: Grund\n'), ['a.test.ts:1'], 'uhr-echt befreit die Laufzeit nicht')
+  assert.deepEqual(funde('const t = Date.now() // laufzeit-echt: Grund\n'), ['a.test.ts:1'], 'laufzeit-echt befreit die Uhr nicht')
+  assert.deepEqual(funde('const t = [performance.now(), "laufzeit-echt: Grund"]\n'), ['a.test.ts:1'], 'im String gilt es nicht')
+  assert.deepEqual(funde('// laufzeit-echt: Grund\nconst t = performance.now()\n'), ['a.test.ts:2'], 'Kommentar in der Zeile davor befreit nicht')
+  assert.deepEqual(funde('const t = performance.now() // laufzeit-echt: Grund\nconst u = process.hrtime()\n'), ['a.test.ts:2'], 'die Ausnahme gilt nur für ihre Zeile')
+
+  // Grenze `erlaubtLaufzeit`: zwei Treffer, zwei Ausnahmen, zwei saubere Dateien.
+  const laufBaum = {
+    'a.test.ts': 'const t0 = performance.now()\nconst dauer = performance.now() - t0\n',
+    'b.test.mjs': 'const n = process.hrtime.bigint()\n',
+    'c.test.mjs': 'const t = performance.now() // laufzeit-echt: Tempo-Tor misst Zeit\n',
+    'd.test.ts': 'const t = process.hrtime() /* laufzeit-echt: echtes Warten */\n',
+    'e.test.ts': "const x = 'performance.now()'\n",
+    'f.test.mjs': 'const x = 1\n',
+  }
+  assert.equal(lauf(baum('laufzeit', laufBaum), grenzen(0, 0, 0, 3)).status, 0, 'Laufzeit genau an der Grenze grün (3 Treffer)')
+  assert.equal(lauf(baum('laufzeit', laufBaum), grenzen(0, 0, 0, 4)).status, 0, 'Laufzeit unter der Grenze grün')
+  const laufRot = lauf(baum('laufzeit', laufBaum), grenzen(0, 0, 0, 2))
+  assert.equal(laufRot.status, 1, 'ein Laufzeit-Vorkommen über der Grenze rot')
+  assert.match(laufRot.stderr, /Laufzeitmessung.*3 statt höchstens 2/s, 'Meldung nennt die Laufzeit-Grenze')
+  assert.match(laufRot.stderr, /laufzeit-echt: Grund/, 'Meldung nennt die Ausnahme')
+  assert.equal(lauf(baum('laufzeit', laufBaum), grenzen(0, 0, 0, 3), '--liste').stdout.split('\n').filter(Boolean).length, 3, '--liste nennt die Laufzeit-Funde')
+  assert.equal(lauf(baum('laufzeit', laufBaum), grenzen(0, 99, 99, 0)).status, 1, 'direkte, indirekte und Vorgabe-Grenze 99 verdecken die Laufzeit nicht')
+  const ohneLaufzeit = join(ordner, 'ohne-laufzeit.json')
+  writeFileSync(ohneLaufzeit, JSON.stringify({ erlaubt: 5, erlaubtIndirekt: 5, erlaubtVorgabe: 5 }))
+  const laufFehlt = lauf(baum('laufzeit', laufBaum), ohneLaufzeit)
+  assert.equal(laufFehlt.status, 1, 'ohne erlaubtLaufzeit: rot statt stillschweigend ungeprüft')
+  assert.match(laufFehlt.stderr, /erlaubtLaufzeit/)
+  const laufDatei = grenzen(5, 5, 5, 9)
+  assert.equal(lauf(baum('laufzeit', laufBaum), laufDatei, '--festschreiben').status, 0)
+  assert.equal(JSON.parse(readFileSync(laufDatei, 'utf8')).erlaubtLaufzeit, 3, '--festschreiben senkt die Laufzeit-Grenze auf den Bestand')
+  assert.equal(lauf(baum('laufzeit', { ...laufBaum, 'g.test.ts': 'performance.now()\n' }), laufDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Laufzeit-Grenze nie')
+  assert.equal(JSON.parse(readFileSync(laufDatei, 'utf8')).erlaubtLaufzeit, 3)
 
   // Der Wächter in tools/commit-data.sh (läuft auf main): Zeilenpaar „festschreiben → hinzu“.
   const zeilen = readFileSync(join(tools, 'commit-data.sh'), 'utf8').split('\n').map((z) => z.trim())

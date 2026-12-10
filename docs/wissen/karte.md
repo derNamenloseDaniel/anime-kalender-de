@@ -46,7 +46,7 @@ Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bi
 | `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 81 MB |
 | `docs/` | `wissen/*` (Chronik je Thema, 8 k Zeilen), `recherche-*`, `messung-*`, `archiv/` | |
 | `daniel-zum-abarbeiten/` | Maschinell erzeugte Arbeitslisten für Daniel (Wache, Prüflisten) | 34 Dateien |
-| `.github/workflows/` | 18 Workflows (3,9 k Zeilen YAML) | |
+| `.github/workflows/` | 18 Workflows (3,9 k Zeilen YAML; Stand 10.12.2026: 43 Dateien in `.github/workflows/`) | |
 
 Wurzel-Altlasten: `.anisearch*.log`, `crdub-lauf2.log`, `katalog-lauf*.log`, `.tmdb.log`, `weiche-vercel/`, `worker-cr/` (leer),
 `dist/` und `.wrangler/` — nicht versioniert oder reiner Müll, siehe Befund B-20.
@@ -87,7 +87,7 @@ Auslieferungsdateien (`public/data/`), gzip auf der Leitung, gemessen 02.10.2026
 Hash-Router (`web/src/lib/router.ts`): `#/woche`, `#/monat`, `#/datenbank`, `#/news`, `#/abo`, `#/newsletter`, `#/quellen`,
 `#/impressum`, `#/datenschutz`; Filter-Pillen als Query (`p`, `anb`, `rt`, `st`, `fsk`, `y`, `g`, `kw`, `x…` = Ausschluss, `q`, `conf`, `d`, `t`, `sort`).
 **Die fünf Schnellfilter** (Nur Favoriten, Kostenlos, Nur bestätigte, Disc ausblenden, Nur verfügbar) sind seit 02.10.2026 **Vorlieben in
-`localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben`; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `sicher=1`, `wo=1` werden nur noch gelesen
+`localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben.kalender` und `vorlieben.datenbank`, der alte Schlüssel `vorlieben` wird nur noch als Kopie gelesen, siehe weiter unten; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `sicher=1`, `wo=1` werden nur noch gelesen
 (einmalige Aktivierung, z. B. Push-Link), nie geschrieben. Der offene Titel steht **im Pfad**: `/r/<release-slug>/` (vorgerenderte Teilen-Seite mit
 OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agenda|favoriten|wo` leiten um (`ALTE_ANSICHTEN`).
 
@@ -99,7 +99,7 @@ OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agend
 | Datenbank-Ansicht, Suche | `DatabaseView.tsx`, `lib/search.ts`, `lib/filter-suche.ts`, `Suchfeld.tsx` |
 | Detail-Panel (Kopf, Antwortkasten, Anbieterzeilen, Reihen, Neuigkeiten) | `DetailPanel.tsx` (11.10.2026: 678 Z. nach dem Auslagern von Reihen-, Hinweis- und Hüllen-Code in `detail/reihen-daten.ts`, `reihen-namen.ts`, `kasten-hinweise.ts`, `ersatz-handlung.ts`, `panel-huellen.tsx`; Limit 80/800, Überlänge nur sinkend per `check:umfang`) + `detail/*` — Kopf Variante B (12.10.2026: Banner 200/240 px, Posterkarte, ✕, Flaggen; ohne Banner unscharfes Cover) `buehne.tsx`, `kopf-bild.tsx`, `flaggen.tsx`, `aktionen.tsx`, `kopf-texte.ts`; Antwort-Logik `detail/antwort-berechnen.ts`, `antwort-regeln.ts`, `antwort-kasten.tsx`; Anbieter als Pillen mit Sprach-Blase (V2 nachgeschärft, 12.10.2026) `pille.tsx` (Pille, Blase „✓ Deutsch“ / „laut JustWatch“ / „Sprache offen“, Legende), `wege-zeilen.tsx` (Stream- und Disc-Zeilen des Kastens); fünf Schriftstufen `text-t1` bis `text-t5` in `styles.css`, `termin-zeile.tsx` (Termine, TV), `legende-zeilen.ts`, `folgen-spanne.ts` („Fg. 1–15“); Wege `detail/pillen.tsx` (Disc, Farben), `wege-sortieren.ts`, `verweise.ts`; Tippziele im Panel sind echte 44-px-Flächen, kein `::after`; Reihe seit 09.10.2026 als Karte unter dem Kasten (seit 20.11.2026 steht die Handlung direkt davor, Ort `detail/unter-der-antwort.tsx`, Wächter `pipeline/check-panel-reihenfolge.ts`), seit 20.10.2026 als Cover-Karussell (`reihen-karte.tsx` Hülle, `reihen-liste.tsx` Gruppen, `reihen-spur.tsx` eine Zeile je Gruppe mit Pfeilen, `reihen-cover.tsx` Karte 120 × 180, `reihen-spur-regeln.ts` Sprungweite/Pfeile/Start, `reihen-teil.ts` Namen und Angaben; Staffelnummer `staffelStaende()` in `shared/titles.ts`; Start nur über `scrollLeft` der Spur — nie `scrollIntoView`, das scrollt das Panel; Klick auf ein Cover setzt das Panel (`data-panel="titel"`) nach oben); leise Überschrift `aufklapp-kopf.tsx` |
 | News-Seite | `NewsView.tsx`, `news-belege.tsx`, `lib/news-text.ts`; Daten `pipeline/lib/news.ts` |
-| Statische Seiten, Newsletter-Formular, Abo | `StaticViews.tsx` (1.282 Z.) |
+| Statische Seiten, Newsletter-Formular, Abo | `StaticViews.tsx` (487 Z., Stand 10.12.2026) |
 | Texte (i18n de/en) | `lib/i18n.tsx`, `i18n-kalender.ts`, `i18n-seiten.ts` |
 | Favoriten, Push, Newsletter-Abgleich | `lib/favorites.ts`, `push.ts`, `push-nachfuehren.ts`, `newsletterSync.ts` |
 | Laden der Daten, Caches | `lib/data.ts`; Service Worker `public/sw.js`; `__DATEI_KENNUNGEN__` (Inhalts-Hash je Datei, `tools/daten-kennungen.ts`) und `__BUILD_ID__` (Ersatz) aus `vite.config.ts` |
@@ -123,7 +123,7 @@ Oberflächenregeln, die man kennt, bevor man Text schreibt: keine Information zw
 | TV (tv.de, plus.rtl.de), TOGGO, RTL+, Joyn(via JW) | `fetch-tv-programm.ts`, `fetch-toggo.ts`, `check-rtlplus.mjs` | stündlich/täglich | Sendungen, Fenster |
 | Kino | `fetch-cinestar.ts`, `fetch-kinoheld.ts`, `fetch-tmdb-kino.ts` | täglich | Kinostarts |
 | Wikipedia/ANN/RTL+ Folgenlisten | `fetch-wikipedia-folgen.ts`, `fetch-ann-*.ts` | wöchentlich | Folgentitel, Sprecher |
-| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:145`) | mit dem Bau | nur Folgennummer der Sendung |
+| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:116`) | mit dem Bau | nur Folgennummer der Sendung |
 | Erweiterung (Netflix/Prime/Disney+) | `extension/*` → Worker → `fetch-pruefungen.ts` | von Hand | Tonspuren je Folge |
 
 Wache/Überwachung: `check-sources.ts` (Frist je Quelle), `delta-wache.yml` (07:20 UTC, Verluste im Bestand),
@@ -134,9 +134,9 @@ Claude-Läufe in Actions: `claude-verpasst-recherche.yml` (täglich 11:17 UTC, d
 ## 7. Worker (`worker/src/index.ts`)
 
 Routen: `/subscribe /confirm /unsubscribe /prefs /favorites /push/*` (öffentlich, Newsletter/Push), `/lauf /pruefung /netzfund /vorfall /beleg`
-(Header `X-Lauf-Token` = ein gemeinsames Geheimnis `LAUF_TOKEN`, GET teils auch `?token=`), `/status /ereignisse` (Statusanzeige per
+(Header `X-Lauf-Token` = ein gemeinsames Geheimnis `LAUF_TOKEN`, GET teils auch `?token=`), `/status /ereignisse /verlauf /health` (Statusanzeige per
 Durable Object `EREIGNISSE`), `/cr-zugang`, `/land`, `/debug/*` (eigenes `DEBUG_TOKEN`, ebenfalls als Query), `/restore`, `/sync`, `/rhythmus`,
-`/feed/favoriten.ics`. Cron stündlich (`0 * * * *`: Monitor, Wecker, Push) und eigener Digest-Trigger `0 5,6 * * *` (`DIGEST_CRON`); ob versendet wird, entscheidet die Berliner Ortszeit (`SEND_HOUR_BERLIN=7`).
+`/feed/favoriten.ics`. Cron stündlich (`0 * * * *`: Monitor, Wecker, Push), eigener Digest-Trigger `0 5,6 * * *` (`DIGEST_CRON`) und alle fünf Minuten `*/5 * * * *` (`PUSH_CRON`, `worker/src/push-takt.ts:14`; `worker/wrangler.toml:12`); ob versendet wird, entscheidet die Berliner Ortszeit (`SEND_HOUR_BERLIN=7`).
 Bindings: D1 `DB`, R2 `BELEGE`, DO `EREIGNISSE`. Migrationen in `worker/migrations`; ausliefern **nur** mit
 `cd worker && npx wrangler deploy --config wrangler.toml`. Der Worker (`newsletter`) ist von der Wurzel-`wrangler.web.jsonc`
 (Website `anime-kalender-web`, nur Assets, seit 17.10.2026; mit `--config` in `npm run preview`/`deploy`) getrennt — zwei Cloudflare-Konfigurationen im selben Repo.

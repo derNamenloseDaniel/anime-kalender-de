@@ -135,5 +135,19 @@ function mitZaehler(antwort) {
   }
 }
 
+// --- Lauf E: Ereignis-Lauf (10.12.2026, REST-Kontingent): 15 PR wie in Lauf A, Vergleich mit dem Vollscan ---------------------------------------
+{
+  const kopf = (n) => String(n).padStart(40, 'a')
+  const kette = (n) => ({ sha: kopf(n), zweig: 'x', titel: 'PR-Prüfkette' })
+  const voll = fahre({ anzahl: 15, rotKette: Array.from({ length: 15 }, (_, i) => 901 + i) })
+  pruefe('Vollscan, 15 PR, keiner mergebar: 61 REST, 16 GraphQL (Vergleichswert)', voll.z.zaehl.rest === 61 && voll.z.zaehl.graphql === 16, JSON.stringify(voll.z.zaehl))
+  const rot = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(906) })
+  pruefe('Ereignis zu #906 (roter Check): 5 REST, 2 GraphQL, kein Merge', rot.z.zaehl.rest === 5 && rot.z.zaehl.graphql === 2 && rot.ergebnis.gemergt.length === 0, JSON.stringify(rot.z.zaehl))
+  const gut = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(905) })
+  pruefe('Ereignis zu #905 (mergebar): genau #905 gemergt, 15 REST, 7 GraphQL', gut.ergebnis.gemergt.join(',') === '905' && gut.z.zaehl.rest === 15 && gut.z.zaehl.graphql === 7, JSON.stringify(gut.z.zaehl))
+  const leer = fahre({ anzahl: 15 }, { ereignis: { sha: 'f'.repeat(40), zweig: 'main', titel: 'x' } })
+  pruefe('Ereignis ohne PR: 0 REST, 1 GraphQL (nur die Liste)', leer.z.zaehl.rest === 0 && leer.z.zaehl.graphql === 1, JSON.stringify(leer.z.zaehl))
+}
+
 console.log(`nacht-merger-aufrufe.test: ${anzahl} Fälle, ${fehler} Fehler`)
 if (fehler > 0) process.exit(1)

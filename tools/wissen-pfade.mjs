@@ -36,7 +36,7 @@ export const GRENZE_PFAD = 'tools/wissen-pfade-grenze.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 06.12.2026 (nach dem Doku-PR „tote Pfade und Links“).'
 const PLATZHALTER = /[<>*…{}]|\.\.\./
 // Vermerkwort in derselben Zeile: ganzes Wort bzw. ganze Wortfolge „noch nicht angelegt“, klein oder mit großem Anfang (nicht „überholte“, nicht „ÜBERHOLT?“).
-const UEBERHOLT = /(?<!\p{L})(?:[üÜ]berholt|[eE]ntfernt|[gG]elöscht|[nN]och nicht angelegt)(?!\p{L})/u
+export const UEBERHOLT = /(?<!\p{L})(?:[üÜ]berholt|[eE]ntfernt|[gG]elöscht|[nN]och nicht angelegt)(?!\p{L})/u
 const LINK = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g
 const SCHEMA = /^[a-z][\w+.-]*:/i
 

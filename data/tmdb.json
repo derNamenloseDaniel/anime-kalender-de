@@ -4813,5 +4813,52 @@
     "inhaltAm": "2026-12-01"
   },
   "auto-185756-primevideo": {},
-  "steel-ball-run-4th-6th-stage": {}
+  "steel-ball-run-4th-6th-stage": {},
+  "naruto-shippuden-s5-disneyplus": {
+    "tmdbId": 31910,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/tv/31910-naruto-ji-feng-yun/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Disney Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "RTL+",
+        "kind": "flatrate"
+      },
+      {
+        "name": "RTL+ Max Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Aniverse Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "disneyplus",
+      "crunchyroll",
+      "rtlplus",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-10"
+  }
 }

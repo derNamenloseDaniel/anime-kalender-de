@@ -5941,11 +5941,18 @@
   ],
   "auto-1638-disc": [
     {
+      "url": "https://www.anime2you.de/news/1082947/peter-pan-deutscher-hd-trailer/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1052215/peter-pan-erscheint-als-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
       "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-8964-tv-disney-channel": [
@@ -10496,6 +10503,59 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "naruto-shippuden-s5-disneyplus": [
+    {
+      "url": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-2571-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-8373-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-2571-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-8373-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-110547-disc": [
+    {
+      "url": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2027-01-22",
       "stand": "aktuell"
     }
   ]

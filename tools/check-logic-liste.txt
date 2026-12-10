@@ -50,6 +50,7 @@ pipeline/check-ak-umleitung-lauf.ts
 pipeline/check-ansicht-seiten.ts
 pipeline/check-ak-umleitung-versatz.ts
 pipeline/check-akibapass-sprache.ts
+pipeline/check-akibapass-vorschau.ts
 pipeline/check-aktive-chips.ts
 pipeline/check-aktualisierung-verborgen.ts
 pipeline/check-amazon-mx-doppelweg.ts
@@ -384,6 +385,8 @@ pipeline/check-handbeleg-anbieter-zaehlung.ts
 pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
+pipeline/check-handbeleg-hinter-toggle.ts
+pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
 pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts
@@ -909,6 +912,7 @@ pipeline/check-trailer-leerer-name.ts
 pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
+pipeline/check-tv-luecken-spanne.ts
 pipeline/check-tv-premiere-merker.ts
 pipeline/check-tv-rtl-main.ts
 pipeline/check-tv-rtl-maskierung.ts
@@ -1051,6 +1055,7 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-namen.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs
 tools/prtext-im-baum.mjs
@@ -1080,3 +1085,10 @@ pipeline/check-lib-direkt-ae.ts
 pipeline/check-lib-direkt-af.ts
 pipeline/check-pille-folgen-kalender.ts
 pipeline/check-folgentitel-gegenprobe.ts
+tools/wissen-npm-skripte.mjs
+pipeline/check-pille-ab-luecken.ts
+pipeline/check-digest-betreff.ts
+pipeline/check-wikipedia-folgen-grenzen.ts
+pipeline/check-titles-eindeutschen.ts
+pipeline/check-ics-folgen-zusammen.ts
+pipeline/check-sammel-staffel-unklar.ts

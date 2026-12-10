@@ -83,10 +83,39 @@ function tabellenZelle(roh: string): { inhalt: string; attribute: string } {
 }
 
 /**
+ * Die Spalte „Laufnummer“ (oder „Gesamt…“) aus der Kopfzeile, ab 0; -1 ohne sie (Conan, One Piece: „Nr.“).
+ * Kopfzeile ist die erste Zeile mit Zellen unter den ersten drei: `!`-Zellen oder, wie bei Super Wings, fett gesetzte `|`-Zellen.
+ */
+function laufnummerSpalte(koerper: string): number {
+  for (const teil of koerper.split(/^\|-.*$/m).slice(0, 3)) {
+    const kopf = teil
+      .split('\n')
+      .filter((l) => /^[!|]/.test(l) && !/^\|[+}]/.test(l))
+      .flatMap((l) => l.slice(1).split(/\|\||!!/))
+      .map((z) => tabellenZelle(z).inhalt)
+    if (kopf.length) return kopf.findIndex((z) => /^(laufnummer|gesamt)/i.test(z))
+  }
+  return -1
+}
+
+/**
+ * Nummer und Nummer in der Staffel einer Zeile. Ohne Laufnummer-Spalte: die erste Zelle ist `nr`, eine zweite Zahl davor `st`
+ * (Conan: japanische und deutsche Nummer). Mit Laufnummer-Spalte (Super Wings, 10.12.2026): deren Wert ist `nr`, die erste andere
+ * Zahlenzelle vor dem Titel `st`; ohne Zahl in der Laufnummer fällt die Zeile weg (`undefined`) statt eine Staffelnummer zu raten.
+ */
+function zeilenNummern(zellen: string[], zahlen: number, lauf: number): { nr: number; st?: number } | undefined {
+  if (lauf < 0) return { nr: Number(zellen[0]), ...(zahlen > 1 ? { st: Number(zellen[1]) } : {}) }
+  if (!/^\d+$/.test(zellen[lauf] ?? '')) return undefined
+  const vorn = Array.from({ length: zahlen }, (_, i) => i).find((i) => i !== lauf)
+  return { nr: Number(zellen[lauf]), ...(vorn !== undefined ? { st: Number(zellen[vorn]) } : {}) }
+}
+
+/**
  * **Episodenlisten als Tabelle** (Detektiv Conan, 19.09.2026): je Zeile japanische und
  * deutsche Nummer, deutscher Titel, Originaltitel, Erstausstrahlung Japan und deutschsprachig.
  * Gelesen werden nur Tabellen mit einer Spalte „Deutscher Titel". Die Nummer ist die erste
- * Zahlenzelle (japanische Zählung, wie AniList), der Titel die erste Zelle danach, die
+ * Zahlenzelle (japanische Zählung, wie AniList) — hat die Tabelle eine Spalte „Laufnummer“
+ * (Super Wings: je Staffel eine Tabelle, „Folge“ zählt ab 1), gilt deren Wert (`zeilenNummern`); der Titel die erste Zelle danach, die
  * deutsche Erstausstrahlung die letzte Datumszelle — nur wenn es zwei gibt, sonst ist
  * unklar, welches Land sie meint. Eine Zelle mit `rowspan` gilt für die folgenden Zeilen
  * mit (Conan teilt japanische Doppelfolgen in zwei deutsche).
@@ -96,6 +125,7 @@ export function folgenAusTabellen(text: string): WikiFolge[] {
   for (const tabelle of text.split(/^\{\|/m).slice(1)) {
     const koerper = tabelle.split(/^\|\}/m)[0]!
     if (!/Deutscher Titel/i.test(koerper.split(/^\|-/m).slice(0, 3).join(''))) continue
+    const lauf = laufnummerSpalte(koerper)
     const offen = new Map<number, { inhalt: string; rest: number }>()
     for (const zeile of koerper.split(/^\|-.*$/m).slice(1)) {
       const roh = zeile
@@ -121,11 +151,11 @@ export function folgenAusTabellen(text: string): WikiFolge[] {
       uebernehmen()
       const zahlen = zellen.findIndex((z) => !/^\d+$/.test(z))
       if (zahlen < 1) continue
-      const nr = Number(zellen[0])
+      const nummern = zeilenNummern(zellen, zahlen, lauf)
       const dt = zellen[zahlen]!
       const daten = zellen.slice(zahlen + 1).map(wikiDatum).filter((d): d is string => Boolean(d))
-      if (!dt) continue
-      aus.push({ nr, ...(zahlen > 1 ? { st: Number(zellen[1]) } : {}), dt, ...(daten.length >= 2 ? { ead: daten.at(-1)! } : {}) })
+      if (!dt || !nummern) continue
+      aus.push({ ...nummern, dt, ...(daten.length >= 2 ? { ead: daten.at(-1)! } : {}) })
     }
   }
   return aus

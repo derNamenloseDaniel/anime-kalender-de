@@ -19,6 +19,7 @@ writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]')
 /* Erst nach dem Setzen von AK_ROOT laden: Statische Importe liefen davor, und der Bau schriebe ins Repo. */
 const { staffelUnklarVerworfen } = await import('./lib/sammel-unzugeordnet.ts')
 const { ergaenzeTermineAusNewsUndTv } = await import('./bau/08-news-tv.ts')
+const { anbieterDesSammelartikels, sammelAnbieter } = await import('./lib/sammelartikel.ts')
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -72,6 +73,18 @@ function funktionsFaelle(): void {
   pruefe('Artikel ohne Sammelzeilen: leer', staffelUnklarVerworfen([{ ...artikel, sammel: undefined } as unknown as Vorschlag]).length === 0)
 }
 
+function anbieterFaelle(): void {
+  pruefe('Überschrift mit einem Anbieter: er gilt', anbieterDesSammelartikels({ platforms: ['disneyplus'] }) === 'disneyplus')
+  pruefe('Überschrift Aniverse zählt als Prime Video', anbieterDesSammelartikels({ platforms: ['aniverse'] }) === 'primevideo')
+  pruefe('Aniverse und Prime zusammen sind ein Anbieter', anbieterDesSammelartikels({ platforms: ['aniverse', 'primevideo'] }) === 'primevideo')
+  pruefe('Zwei Anbieter in der Überschrift: keiner gilt', anbieterDesSammelartikels({ platforms: ['netflix', 'joyn'] }) === undefined)
+  pruefe('Ohne Anbieter in der Überschrift: keiner', anbieterDesSammelartikels({}) === undefined)
+  const z = (stream: string[]) => zeile('X', undefined, true, stream) as never
+  pruefe('Zeilen-Stream und Überschrift: beide, ohne Dublette', sammelAnbieter(z(['Disney+', 'Joyn']), 'disneyplus').join() === 'disneyplus,joyn')
+  pruefe('Ohne Stream in der Zeile gilt die Überschrift', sammelAnbieter(z([]), 'primevideo').join() === 'primevideo')
+  pruefe('Ohne beides: kein Anbieter', sammelAnbieter(z([])).length === 0)
+}
+
 function bauFall(): void {
   writeFileSync(join(wurzel, 'data', 'proposals', 'anime2you.json'), JSON.stringify({ proposals: [artikel] }))
   const releases: Release[] = []
@@ -94,6 +107,7 @@ function bauFall(): void {
 
 try {
   funktionsFaelle()
+  anbieterFaelle()
   bauFall()
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

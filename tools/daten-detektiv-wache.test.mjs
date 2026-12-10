@@ -13,6 +13,18 @@ const regeln = [
 ]
 assert.ok(WEICHE_REGELN.includes('DD-02') && !WEICHE_REGELN.includes('DD-01'))
 
+// DD-07 (doppelte Werke) läuft wöchentlich mit: ein neuer Fund meldet sich, ein bekannter bleibt still, ein Fund einer Nachbarregel ohne Eintrag (DD-04) nicht.
+const dd07 = [
+  { id: 'DD-07', name: 'Doppelte Werke', folge: 'f', geprueft: 9, treffer: [tr('aniSearch:902|13|2004'), tr('MAL:501|TV|13|2004')] },
+  { id: 'DD-04', name: 'Kennzahl', folge: 'f', geprueft: 9, treffer: [tr('k')] },
+]
+assert.ok(WEICHE_REGELN.includes('DD-07'))
+assert.deepEqual(
+  neueFunde(dd07, { 'DD-07': { 'MAL:501|TV|13|2004': { grund: 'gewollt', geprueft: '2026-12-10', ablauf: '2027-03-10' } } }),
+  [{ id: 'DD-07', schluessel: 'aniSearch:902|13|2004', text: 'Text aniSearch:902|13|2004' }],
+  'DD-07: nur der unbekannte Schlüssel wird gemeldet, DD-04 bleibt unbeachtet',
+)
+
 const e = (grund) => ({ grund, geprueft: '2026-11-01', ablauf: '2027-02-01' })
 const bekannt = { 'DD-02': { a: e('ga'), b: e('gb') } }
 assert.deepEqual(neueFunde(regeln, bekannt), [{ id: 'DD-02', schluessel: 'neu', text: 'Text neu' }], 'nur der unbekannte Schlüssel einer weichen Regel')

@@ -1,9 +1,32 @@
-/** Test für tools/daten-detektiv/regeln-titel.ts, Regeln DD-08 (`ohneWegTrotzJustwatch`) und DD-15 (`reihenVerweise`): Fixture-Bestand, kein Datensatz-Zugriff. */
+/** Test für tools/daten-detektiv/regeln-titel.ts, Regeln DD-07 (`dubletten`), DD-08 (`ohneWegTrotzJustwatch`) und DD-15 (`reihenVerweise`): Fixture-Bestand, kein Datensatz-Zugriff. */
 import assert from 'node:assert/strict'
-import { ohneWegTrotzJustwatch, reihenVerweise } from './daten-detektiv/regeln-titel.ts'
+import { dubletten, ohneWegTrotzJustwatch, reihenVerweise } from './daten-detektiv/regeln-titel.ts'
 
 const titel = (id, extra = {}) => ({ id, slug: `t${id}`, titleDe: `Titel ${id}`, jpYear: 2020, episodes: 12, streams: [], ...extra })
 const jw = (...audios) => ({ angebote: audios.map((audio, i) => ({ anbieter: `Anbieter${i}`, art: 'flatrate', audio, untertitel: [], url: `https://x/${i}` })) })
+
+/* ---------- DD-07 ---------- */
+/* Die Reihe (`franchiseId`) kommt aus den AniList-Kanten PREQUEL/SEQUEL (`pipeline/bau/03-1-reihen-bilden.ts`); Staffeln einer Reihe teilen oft eine aniSearch- oder MAL-Kennung (Gantz 384/395). */
+const dd = (id, extra) => titel(id, { format: 'TV', jpYear: 2004, episodes: 13, ...extra })
+const b7 = {
+  titles: [
+    dd(1, { anisearchId: 900, franchiseId: 1 }), dd(2, { anisearchId: 900, franchiseId: 1 }), // Staffelpaar derselben Reihe: kein Doppel
+    dd(3, { anisearchId: 901, franchiseId: 2 }), dd(4, { anisearchId: 901, franchiseId: 2 }), // zweites Staffelpaar
+    dd(5, { anisearchId: 902, franchiseId: 3 }), dd(6, { anisearchId: 902, franchiseId: 4 }), // zwei Reihen, eine Kennung: Doppel
+    dd(7, { anisearchId: 903 }), dd(8, { anisearchId: 903 }), // beide ohne Reihe: Doppel
+    dd(9, { anisearchId: 904, franchiseId: 5 }), dd(10, { anisearchId: 905, franchiseId: 5 }), // verschiedene Kennungen: kein Doppel
+    dd(11, { anisearchId: 906, franchiseId: 6 }), dd(12, { anisearchId: 906, franchiseId: 6 }), dd(13, { anisearchId: 906, franchiseId: 7 }), // Staffelpaar plus Fremder: Doppel
+    dd(14, { malId: 500, franchiseId: 8 }), dd(15, { malId: 500, franchiseId: 8 }), // MAL: Staffelpaar
+    dd(16, { malId: 501, franchiseId: 9 }), dd(17, { malId: 501, franchiseId: 10 }), // MAL: Doppel
+  ],
+  ohneSynchro: [],
+}
+const r7 = dubletten(b7)
+assert.equal(r7.id, 'DD-07')
+assert.deepEqual(r7.treffer.map((t) => t.schluessel), ['MAL:501|TV|13|2004', 'aniSearch:902|13|2004', 'aniSearch:903|13|2004', 'aniSearch:906|13|2004'], 'nur Gruppen aus mindestens zwei Reihen')
+assert.match(r7.treffer[2].text, /\[7\] \/ .*\[8\]$/)
+assert.equal(r7.geprueft, 17)
+assert.deepEqual(dubletten({ titles: b7.titles.slice(0, 4), ohneSynchro: [] }).treffer, [], 'zwei Staffelpaare je Reihe: grün')
 
 /* ---------- DD-08 ---------- */
 const stream = { platform: 'Prime', url: 'https://p/1', dub: true }

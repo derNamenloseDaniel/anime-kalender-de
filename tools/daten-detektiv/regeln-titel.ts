@@ -42,7 +42,9 @@ function dublettenNach(titles: Title[], schluessel: (t: Title) => string | undef
     const k = schluessel(t)
     if (k) (gruppen.get(k) ?? gruppen.set(k, []).get(k)!).push(t)
   }
-  return [...gruppen].filter(([, g]) => g.length > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${titelName(t)} [${t.id}]`).join(' / ')}` }))
+  /* Staffeln einer Reihe sind kein Doppel: AniList verbindet sie per PREQUEL/SEQUEL, der Bau macht daraus dieselbe `franchiseId` (`pipeline/bau/03-1-reihen-bilden.ts`, Kanten `FRANCHISE_RELATIONS` in `shared/mappings.ts`); aniSearch teilt die Kennung nur (Gantz 384/395, `data/anisearch-ids-hand.yaml`). Ein Doppel braucht zwei verschiedene Reihen. */
+  const reihen = (g: Title[]): number => new Set(g.map((t) => t.franchiseId ?? -t.id)).size
+  return [...gruppen].filter(([, g]) => reihen(g) > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${titelName(t)} [${t.id}]`).join(' / ')}` }))
 }
 
 /** DD-07: Dasselbe Werk zweimal — gleiche MAL-/aniSearch-Kennung oder gleicher Name und Jahr; oder gleichzeitig im Bestand und hinter dem Toggle. */

@@ -1080,4 +1080,5 @@ pipeline/check-lib-direkt-ae.ts
 pipeline/check-lib-direkt-af.ts
 pipeline/check-pille-folgen-kalender.ts
 pipeline/check-folgentitel-gegenprobe.ts
+tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts

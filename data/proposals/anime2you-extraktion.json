@@ -3301,6 +3301,11 @@
       "am": "2026-12-10",
       "vorschlaege": 2
     },
+    "1083259": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "grund": "Google-Suchtrends in Japan, kein Deutschland-Bezug"
+    },
     "1083265": {
       "am": "2026-12-10",
       "vorschlaege": 1
@@ -3330,6 +3335,10 @@
     "1083452": {
       "am": "2026-12-10",
       "vorschlaege": 1
+    },
+    "1083454": {
+      "am": "2026-12-10",
+      "vorschlaege": 4
     },
     "1083496": {
       "am": "2026-12-10",
@@ -25795,6 +25804,102 @@
       "artikelId": "1083544",
       "artikel": "»Chainsaw Man«-Musiker zeichnet Maomao aus »The Apothecary Diaries«",
       "quelle": "https://www.anime2you.de/news/1083544/chainsaw-man-musiker-zeichnet-maomao/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Banana Fish",
+      "zitat": "Ab sofort: »Banana Fish« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1083454",
+      "artikel": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "quelle": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Sonic the Hedgehog",
+      "zitat": "Ab sofort: »Sonic the Hedgehog« Laufzeit: 99 Minuten Sprache: Deutsch, Englisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1083454",
+      "artikel": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "quelle": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "GROTESQQQUE",
+      "zitat": "24. Dezember: »GROTESQQQUE« Episoden: 3 (komplett) Sprache: unbekannt",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2026-12-24",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "3",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1083454",
+      "artikel": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "quelle": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Sonic the Hedgehog 2",
+      "zitat": "31. Dezember: »Sonic the Hedgehog 2« Laufzeit: 122 Minuten Sprache: Deutsch, Englisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1083454",
+      "artikel": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "quelle": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
       "veroeffentlicht": "2026-12-10",
       "gelesenAm": "2026-12-10"
     }

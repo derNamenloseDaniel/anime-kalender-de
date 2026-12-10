@@ -447,7 +447,7 @@ type BelegFolgen = {
 }
 
 /** Die höchste Folge einer Spanne, die keine Sonderfolge ist (0, wenn nur Sonderfolgen am oberen Ende stehen). */
-function hoechsteEchteFolge(r: { from?: number; to?: number }, sonder: number[]): number {
+export function hoechsteEchteFolge(r: { from?: number; to?: number }, sonder: number[]): number {
   let bis = r.to ?? 0
   while (bis >= (r.from ?? 1) && sonder.includes(bis)) bis--
   return bis >= (r.from ?? 1) ? bis : 0

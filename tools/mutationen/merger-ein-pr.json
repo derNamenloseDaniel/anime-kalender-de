@@ -1,0 +1,617 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": []
+  },
+  {
+    "name": "ereignisAus: Vergleich umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "env.MERGER_EREIGNIS !== 'workflow_run'",
+        "ersetze": "env.MERGER_EREIGNIS === 'workflow_run'"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "ereignisAus: SHA-Vorgabe nicht leer",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "sha: env.EREIGNIS_SHA ?? ''",
+        "ersetze": "sha: env.EREIGNIS_SHA ?? 'x'"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "ereignisAus: Titel-Vorgabe nicht leer",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "titel: env.EREIGNIS_TITEL ?? ''",
+        "ersetze": "titel: env.EREIGNIS_TITEL ?? 'x'"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Prüfer-Laufname ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (nummer !== undefined) return",
+        "ersetze": "if (false) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Prüfer-Nummer verglichen mit !==",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "p.nummer === Number(nummer)",
+        "ersetze": "p.nummer !== Number(nummer)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: geschlossener Prüfer-PR fällt auf SHA zurück",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "offene.find((p) => p.nummer === Number(nummer)) ?? null",
+        "ersetze": "(offene.find((p) => p.nummer === Number(nummer)) ?? offene.find((p) => p.kopf === ereignis.sha) ?? null)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Laufname ohne Anfangsanker",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "/^PR-Prüfer #(\\d+) /",
+        "ersetze": "/PR-Prüfer #(\\d+) /"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Laufname ohne Leerzeichen danach",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "/^PR-Prüfer #(\\d+) /",
+        "ersetze": "/^PR-Prüfer #(\\d+)/"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: SHA-Treffer verworfen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (amKopf !== undefined) return amKopf",
+        "ersetze": "if (false) return amKopf"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: SHA-Vergleich umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "p.kopf === ereignis.sha",
+        "ersetze": "p.kopf !== ereignis.sha"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: main/zug-Sperre entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (KEIN_PR_ZWEIG.has(ereignis.zweig)) return null",
+        "ersetze": "if (false) return null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: main fehlt in der Sperre",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "new Set(['main', ZUG])",
+        "ersetze": "new Set([ZUG])"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: zug fehlt in der Sperre",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "new Set(['main', ZUG])",
+        "ersetze": "new Set(['main'])"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Zweig-Vergleich umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "offene.find((p) => p.zweig === ereignis.zweig) ?? null",
+        "ersetze": "offene.find((p) => p.zweig !== ereignis.zweig) ?? null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zielPr: Zweig-Rückfall entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "return offene.find((p) => p.zweig === ereignis.zweig) ?? null",
+        "ersetze": "return null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: immer Vollscan",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (ereignis === null) return",
+        "ersetze": "if (true) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: nie Vollscan",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (ereignis === null) return",
+        "ersetze": "if (false) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: kein Ziel ohne Abbruch",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (ziel === null) return",
+        "ersetze": "if (false) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: Basis-Prüfung entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (ziel.basis !== ZUG) return",
+        "ersetze": "if (false) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: Zahl der übrigen falsch",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "offene.length - 1",
+        "ersetze": "offene.length"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "auswahl: Zweig-Fragezeichen entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "e.zweig || '?'",
+        "ersetze": "e.zweig"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "abrufArt: gh pr als REST",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "args[0] === 'pr' ||",
+        "ersetze": "false ||"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "abrufArt: gh api graphql als REST",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "args[1] === 'graphql')",
+        "ersetze": "false)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "mitZaehler: rate_limit zählt mit",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (!(args[0] === 'api' && args[1] === 'rate_limit'))",
+        "ersetze": "if (true)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "mitZaehler: jedes api zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "if (!(args[0] === 'api' && args[1] === 'rate_limit'))",
+        "ersetze": "if (!(args[0] === 'api'))"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "mitZaehler: Zähler steigt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "zaehler[abrufArt(args)] += 1",
+        "ersetze": "zaehler[abrufArt(args)] += 0"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "mitZaehler: Fehlschlag zählt nicht (Zählung nach dem Aufruf)",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "zaehler[abrufArt(args)] += 1\n    return gh(args)",
+        "ersetze": "const r = gh(args)\n    zaehler[abrufArt(args)] += 1\n    return r"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "kontingentVon: Limit statt Rest",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "rest: r.core.remaining",
+        "ersetze": "rest: r.core.limit"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "kontingentVon: Fehler als 0",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "  } catch {\n    return null",
+        "ersetze": "  } catch {\n    return { rest: 0, graphql: 0 }"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "zaehlTeil: lebender Verweis statt Kopie",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "({ ...gh.zaehler })",
+        "ersetze": "gh.zaehler"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "restText: vor unlesbar übersehen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "vor === null || nach === null",
+        "ersetze": "nach === null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "restText: nach unlesbar übersehen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "vor === null || nach === null",
+        "ersetze": "vor === null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs"
+    ]
+  },
+  {
+    "name": "restText: Verbrauch mit falschem Vorzeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-ereignis.mjs",
+        "suche": "nach[art] - vor[art]",
+        "ersetze": "vor[art] - nach[art]"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: Ereignis-Zeile nie geschrieben",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "if (zeile !== null) welt.zeile(zeile)",
+        "ersetze": "if (false) welt.zeile(zeile)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: leere Auswahl läuft weiter",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "if (prs.length === 0) return",
+        "ersetze": "if (false) return"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: Vor-Kandidaten aus allen offenen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "sammleVorKandidaten(welt, trocken, prs)",
+        "ersetze": "sammleVorKandidaten(welt, trocken, offene)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: Konflikt-Label an allen offenen",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "konfliktLabelAufraeumen(welt, prs, z)",
+        "ersetze": "konfliktLabelAufraeumen(welt, offene, z)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "starte: Ereignis nicht durchgereicht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ereignis: ereignisAus(env)",
+        "ersetze": "ereignis: null"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "starte: env nicht durchgereicht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "ereignisAus(env)",
+        "ersetze": "ereignisAus(process.env)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "starte: Abrufzeile entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "  welt.zeile(abrufZeile(welt.abrufe(), vor, welt.kontingent()))\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "starte: vor und nach vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger.mjs",
+        "suche": "abrufZeile(welt.abrufe(), vor, welt.kontingent())",
+        "ersetze": "abrufZeile(welt.abrufe(), welt.kontingent(), vor)"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger.test.mjs"
+    ]
+  },
+  {
+    "name": "welt: Zähl-Teil fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "    ...zaehlTeil(gh),\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-ereignis.test.mjs",
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "welt: ghEcht mit leerem Zähler",
+    "aenderungen": [
+      {
+        "datei": "tools/nacht-merger-welt.mjs",
+        "suche": "{ zaehler: ghGezaehlt.zaehler }",
+        "ersetze": "{ zaehler: { rest: 0, graphql: 0 } }"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-prozess.test.mjs"
+    ]
+  },
+  {
+    "name": "workflow: Ereignis-Art fest",
+    "aenderungen": [
+      {
+        "datei": ".github/workflows/nacht-merger.yml",
+        "suche": "MERGER_EREIGNIS: ${{ github.event_name }}",
+        "ersetze": "MERGER_EREIGNIS: 'workflow_dispatch'"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-workflow.test.mjs"
+    ]
+  },
+  {
+    "name": "workflow: Laufname fehlt",
+    "aenderungen": [
+      {
+        "datei": ".github/workflows/nacht-merger.yml",
+        "suche": "EREIGNIS_TITEL: ${{ github.event.workflow_run.display_title }}",
+        "ersetze": "EREIGNIS_TITEL: ''"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-workflow.test.mjs"
+    ]
+  },
+  {
+    "name": "workflow: SHA aus dem eigenen Lauf",
+    "aenderungen": [
+      {
+        "datei": ".github/workflows/nacht-merger.yml",
+        "suche": "EREIGNIS_SHA: ${{ github.event.workflow_run.head_sha }}",
+        "ersetze": "EREIGNIS_SHA: ${{ github.sha }}"
+      }
+    ],
+    "tests": [
+      "node tools/nacht-merger-workflow.test.mjs"
+    ]
+  }
+]

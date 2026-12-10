@@ -647,7 +647,7 @@ process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
   assert.equal(lies("data/neu.json"), null, "neue Datei gelöscht")
   assert.equal(lies("data/sub/n.json"), null, "neue Datei im neuen Ordner gelöscht")
   assert.equal(lies("data/vor.json"), "schon vorher geändert\n", "vorher geänderte Datei auf ihren Stand von vorher zurück")
-  assert.equal(spawnSync("git", ["status", "--porcelain", "-uall", "--", "data/"], { cwd: repo, encoding: "utf8", windowsHide: true }).stdout.trimEnd(), " M data/vor.json", "git status wie vor dem Lauf")
+  assert.equal(spawnSync("git", ["status", "--porcelain", "-uall", "--", "data/"], { cwd: repo, encoding: "utf8", windowsHide: true, timeout: 60000 }).stdout.trimEnd(), " M data/vor.json", "git status wie vor dem Lauf")
 
   // Schreiber, der rot gefangen wird, aber der einzige Fehler ist: der Lauf endet trotzdem mit Exit 1 (nicht nur über Überlebende).
   const nurRot = fahre([m("nur schreibt rot", "() => 2"), m("sauber 3", "() => 3")])

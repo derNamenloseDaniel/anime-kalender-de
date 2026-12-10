@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { adminAnfrage } from '../lib/admin-aufruf.ts'
+import { speicherLesen, speicherSchreiben } from '../lib/speicher.ts'
 import { Button, SectionTitle } from './ui.tsx'
 
 const WORKER_URL = import.meta.env.VITE_NEWSLETTER_API ?? ''
@@ -15,8 +16,8 @@ const STORAGE_KEY = 'adminToken'
  */
 export function readAdminToken(): string | undefined {
   const fromUrl = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('admin')
-  if (fromUrl) sessionStorage.setItem(STORAGE_KEY, fromUrl)
-  return sessionStorage.getItem(STORAGE_KEY) ?? undefined
+  if (fromUrl) speicherSchreiben(STORAGE_KEY, fromUrl, 'sitzung')
+  return speicherLesen(STORAGE_KEY, 'sitzung') ?? fromUrl ?? undefined
 }
 
 interface Action {

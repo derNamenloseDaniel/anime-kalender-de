@@ -25,7 +25,7 @@ Auftrag `horizonte-staffeln-plan-2211` (Dirigent). Nur Plan, nichts gebaut. Alle
 
 - `eigenesWerk` (`pipeline/bau/cartoon-reihen.ts:48,76–83`, `reihenteil-markierung.ts:13–32`) ist nur eine Marke an einem Reihenmitglied, keine eigene Kennung.
 - Eigene Titel (`data/eigene-titel.yaml`, `shared/eigene-titel.ts`: `EIGENE_ID_BASIS` 5.000.000 + `nr`, `bau/eigene-titel.ts`) haben **keinen** AniList-Eintrag und tragen Stammdaten, Termine und Cover von Hand; ihre Kennung hängt nicht an einem Elterntitel. aniSearch-Zeilen (ab 10.000.000 + aniSearch-ID, `docs/wissen/datensatz.md` „Teilung“ ab Zeile 1103) sind Titel einer **eigenen aniSearch-Seite**; die Teilung (`pipeline/bau/mal-teilung.ts`, `pipeline/lib/mal-teilung.ts`) lässt dort den AniList-Sammeltitel weichen. Horizonte hat bei aniSearch nur **eine** Seite (17947), also gibt es keine Seiten, die „gewinnen“ könnten.
-- Geteilte Anbieterseiten gibt es: `Title.streams[].sharedWith` und `teilBereich` (`shared/types.ts:221–232`; `pipeline/bau/09-7-teilseiten.ts`, `pipeline/lib/teilseiten.ts`) lassen eine Plattformserie mehrere unserer Einträge bedienen, jeder mit seinem Folgenbereich in den Nummern des Anbieters (344 Adressen für 655 Einträge laut Kommentar an `sharedWith`). Das ist die Stelle, auf die der Plan aufbaut.
+- Geteilte Anbieterseiten gibt es: `Title.streams[].sharedWith` und `teilBereich` (`shared/types.ts:230–248`; `pipeline/bau/09-7-teilseiten.ts`, `pipeline/lib/teilseiten.ts`) lassen eine Plattformserie mehrere unserer Einträge bedienen, jeder mit seinem Folgenbereich in den Nummern des Anbieters (344 Adressen für 655 Einträge laut Kommentar an `sharedWith`). Das ist die Stelle, auf die der Plan aufbaut.
 - `ak`-Umleitung (`zuAk` in `data/kennungen.json`, `pipeline/bau/eigene-titel-umhaengen.ts:34–61`, `ak-umleitung.json`) kennt **nur 1:1** (alt → ein Nachfolger). Bei Teilungen ohne eindeutigen Nachfolger bleibt die alte Kennung ohne `zuAk` (Durarara!!/Kimagure Orange Road, `datensatz.md` Zeile 1118).
 
 **Kein bestehender Titel ist aus einem fremden Eintrag mit eigenen Stammdaten abgeleitet** (Suche `eigenesWerk`, `EIGENE_ID_BASIS`, `10019539`/`10012621`: Treffer sind Marke, Handtitel ohne AniList oder aniSearch-Zeilen). Das Bauteil „abgeleiteter Titel“ ist neu; Vorlage für Datei, Kennungsraum und Wächter ist `eigene-titel`.
@@ -108,7 +108,7 @@ Die Phase wandelt je Staffel [von, bis] (durchlaufend) in die Staffelzählung um
 
 ### e) Folgenzählung
 
-- **Termin `pokemon-horizonte-s4-rtlplus`** (`firstEpisodeNumber` 137, `episodeCount` 1): in der Phase auf `firstEpisodeNumber` 1 umgerechnet (Staffel 4, `von` 137), `staffelFolge` ist dann überflüssig. Heute: `pipeline/bau/staffel-folge-termine.ts:11–21` (`schreibeStaffelFolgen`, TV ausgenommen) mit `shared/staffel-folge.ts`.
+- **Termin `pokemon-horizonte-s4-rtlplus`** (`firstEpisodeNumber` 137, `episodeCount` 1): in der Phase auf `firstEpisodeNumber` 1 umgerechnet (Staffel 4, `von` 137), `staffelFolge` ist dann überflüssig. Heute: `pipeline/bau/staffel-folge-termine.ts:8–18` (`schreibeStaffelFolgen`, TV ausgenommen) mit `shared/staffel-folge.ts`.
 - **Stellen, die heute durchlaufend zählen** und danach je Titel zählen müssen:
   - `pipeline/bau/folgen-dateien.ts` (Folgenliste `f`/`de`/`s`, `zaehleFolgen`, `offeneStaffeln`, `mitStapelFolgen`; Abschnitt „Pokémon Horizonte“ in `datensatz.md:1343 ff.`);
   - `pipeline/lib/pokemon-staffeln.ts` (`ladeStaffelGrenzen`, `staffelListen`, `staffelEnden`, `letzteFolgen`);

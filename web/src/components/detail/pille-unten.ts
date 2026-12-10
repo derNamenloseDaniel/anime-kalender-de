@@ -30,7 +30,7 @@ function seitDerPille({ title, s, releases, folgenAngabe, today, staffelAngabe, 
   return seitOhneDoppelung(seitDatumFuerPille(title, s.platform, seitReleases, s.kanal), `${staffelAngabe ?? folgenAngabe} ${(abzeichen ?? '').replace('≈ ', '')}`, today)
 }
 
-/** Ein Weg ohne deutsche Fassung mit künftigem Beginn trägt „ab …“ als Abzeichen oben rechts statt in der Zeile (`AbBlase`). */
+/** Ein Weg ohne deutsche Fassung mit künftigem Beginn trägt „ab …“ als Abzeichen oben rechts statt in der Zeile (`AbBlase`). Termine nur im Originalton liefern kein Datum (`seitDatumVon`), darum ändert der Termine-Parameter von `streamStatus` hier die Ausgabe nie. */
 export function pilleAb(e: PilleEingabe): AbAngabe | undefined {
   return streamStatus(e.title, e.s, e.releases) === 'offen' ? abBlasenAngabe(seitDerPille(e), e.today, e.t) : undefined
 }

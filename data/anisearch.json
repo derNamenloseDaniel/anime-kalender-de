@@ -179179,7 +179179,7 @@
         "When They Cry 3"
       ]
     },
-    "fetchedAt": "2026-12-01T04:05:14.529Z"
+    "fetchedAt": "2026-12-10T04:01:32.414Z"
   },
   "3653": {
     "anisearchId": 4654,
@@ -266414,7 +266414,7 @@
         "Koreha Zombie Desuka?"
       ]
     },
-    "fetchedAt": "2026-12-01T06:23:46.129Z"
+    "fetchedAt": "2026-12-10T04:01:39.475Z"
   },
   "8842": {
     "anisearchId": 4940,
@@ -268957,7 +268957,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-01T06:08:35.551Z"
+    "fetchedAt": "2026-12-10T04:01:25.467Z"
   },
   "9043": {
     "anisearchId": 1813,
@@ -296698,7 +296698,7 @@
         "Infinitie Stratos Encore: A Sextet Yearning for Love"
       ]
     },
-    "fetchedAt": "2026-12-01T06:29:16.419Z"
+    "fetchedAt": "2026-12-10T04:01:46.708Z"
   },
   "10796": {
     "anisearchId": 8368,
@@ -882263,5 +882263,52 @@
       ]
     },
     "fetchedAt": "2026-12-09T06:02:00.148Z"
+  },
+  "220760": {
+    "anisearchId": 22147,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Sekigan Sekiwan Sekkyaku no Majutsushi",
+          "titleNative": "隻眼・隻腕・隻脚の魔術師",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Light Novel",
+      "synonyms": [
+        "The One-Eyed",
+        "One-Armed",
+        "One-Legged Sorcerer"
+      ]
+    },
+    "fetchedAt": "2026-12-10T06:02:24.215Z"
+  },
+  "220817": {
+    "anisearchId": 22146,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Yancha Gal no Anjou-san",
+          "titleNative": "Yancha Gal no Anjō-san",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "Yancha Gyaru no Anjou-san",
+        "Mischievous Gal Anjou-san",
+        "Anjo",
+        "la Chica Traviesa"
+      ]
+    },
+    "fetchedAt": "2026-12-10T06:02:31.366Z"
   }
 }

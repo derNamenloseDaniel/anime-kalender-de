@@ -1254,7 +1254,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze) && !synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "zuerst < fensterBeginn(r.art, heute, grenze) || !synchroOhneTagGilt(r, zuerst, heute)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1270,7 +1270,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze)",
         "ersetze": "zuerst <= fensterBeginn(r.art, heute, grenze)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1286,7 +1286,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "zuerst < fensterBeginn(r.art, heute, grenze)",
         "ersetze": "zuerst >= fensterBeginn(r.art, heute, grenze)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1302,7 +1302,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(heute, r.art, grenze)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1318,7 +1318,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(heute, grenze)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1334,7 +1334,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(r.art, grenze)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1350,7 +1350,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "fensterBeginn(r.art, heute, grenze)",
         "ersetze": "fensterBeginn(r.art, heute)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1366,7 +1366,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(zuerst, r, heute)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1382,7 +1382,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(zuerst, heute)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1398,7 +1398,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(r, heute)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1414,7 +1414,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagGilt(r, zuerst, heute)",
         "ersetze": "synchroOhneTagGilt(r, zuerst)",
-        "zeile": 485
+        "zeile": 488
       }
     ],
     "tests": [
@@ -1430,7 +1430,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))",
         "ersetze": "void 0",
-        "zeile": 574
+        "zeile": 578
       }
     ],
     "tests": [
@@ -1446,7 +1446,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))",
         "ersetze": "roh.push()",
-        "zeile": 574
+        "zeile": 578
       }
     ],
     "tests": [
@@ -1462,7 +1462,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "synchroOhneTagMeldungen([...titles, ...omuTitel])",
         "ersetze": "synchroOhneTagMeldungen()",
-        "zeile": 574
+        "zeile": 578
       }
     ],
     "tests": [
@@ -1478,7 +1478,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "return kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "{ if (false) return kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  ) }",
-        "zeile": 594
+        "zeile": 598
       }
     ],
     "tests": [
@@ -1494,7 +1494,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    heute, eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    HOECHSTENS,\n  )",
-        "zeile": 594
+        "zeile": 598
       }
     ],
     "tests": [
@@ -1510,7 +1510,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    heute,\n    HOECHSTENS,\n  )",
-        "zeile": 594
+        "zeile": 598
       }
     ],
     "tests": [
@@ -1526,7 +1526,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    HOECHSTENS,\n  )",
-        "zeile": 594
+        "zeile": 598
       }
     ],
     "tests": [
@@ -1542,7 +1542,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n    HOECHSTENS,\n  )",
         "ersetze": "kappeNews(\n    eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    ),\n    heute,\n  )",
-        "zeile": 594
+        "zeile": 598
       }
     ],
     "tests": [
@@ -1558,7 +1558,7 @@
         "datei": "pipeline/lib/news.ts",
         "suche": "eintraege.sort(\n      (a, b) =>\n        b.am.localeCompare(a.am) ||\n        rang[a.meldungen[0]!.art] - rang[b.meldungen[0]!.art] ||\n        a.titel.localeCompare(b.titel, 'de'),\n    )",
         "ersetze": "eintraege.sort(\n      ,\n    )",
-        "zeile": 595
+        "zeile": 599
       }
     ],
     "tests": [
@@ -3034,7 +3034,7 @@
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "m.omu && !m.datum",
         "ersetze": "m.omu || !m.datum",
-        "zeile": 132
+        "zeile": 133
       }
     ],
     "tests": [
@@ -3048,7 +3048,7 @@
         "datei": "worker/src/mail-abschnitte.ts",
         "suche": "synchroOhneTagWas(m)",
         "ersetze": "synchroOhneTagWas()",
-        "zeile": 132
+        "zeile": 133
       }
     ],
     "tests": [

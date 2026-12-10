@@ -32,7 +32,7 @@ function zeige(t, antwortHtml) {
     w.innerHTML = gut
       ? '<div role="dialog"><h2>Testfilm</h2><p>Thema: ' + thema + '</p><div data-kasten><section><h3>Kino</h3><p>' + SAETZE[t] + '</p></section></div>' + extra + '</div>'
       : '<div role="dialog"><h2>Schlechtfilm</h2><p>Thema: ' + thema + '</p><p>Noch keine deutsche Fassung</p><h3>Keine deutsche Synchro bekannt</h3><div data-kasten><section><h3>Nur Überschrift</h3></section></div></div>'
-  }, 300)
+  }, 1000)
 }
 // Eine unbekannte Adresse muss die Startseite liefern (Rückfall wie bei einer Einzelseiten-App).
 fetch('/irgendwo/anders').then((r) => r.text()).then((h) => zeige(new URLSearchParams(location.hash.split('?')[1] ?? '').get('t'), h))

@@ -21,6 +21,7 @@ const ANTWORTEN = {
   '/payment/x': auffuellen('nichts', 512), // kb 0,5, gesperrt
   '/user/y': auffuellen('nichts', 512), // kb 0,5, gesperrt
   '/xajax/z': auffuellen('nichts', 512), // kb 0,5, nicht gesperrt (nur Pfade, die damit beginnen)
+  '/film/ajax/z': auffuellen('nichts', 512), // kb 0,5, „/ajax/“ mitten im Pfad: nicht gesperrt
   '/req/b': auffuellen('Synchron', 512), // über ein Request-Objekt geholt, deutsch über „synchron“
   '/klein': 'kurz', // kb 0
   '/s/de': auffuellen('Die de neue Fassung läuft', 300),
@@ -75,6 +76,7 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
     await xhr(a.s, '/payment/x')
     await xhr(a.s, '/user/y')
     await holen(a.s, '/xajax/z')
+    await holen(a.s, '/film/ajax/z')
     await holenAlsRequest(a.s, '/req/b')
     await holen(a.s, '/klein')
     await holen(a.s, '/grenze/unten')
@@ -89,6 +91,7 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
       { art: 'xhr', pfad: '/payment/x  ⛔', kb: 0.5, OmU: '', deutsch: '', zeiten: 0, conan: '' },
       { art: 'xhr', pfad: '/user/y  ⛔', kb: 0.5, OmU: '', deutsch: '', zeiten: 0, conan: '' },
       { art: 'fetch', pfad: '/xajax/z', kb: 0.5, OmU: '', deutsch: '', zeiten: 0, conan: '' },
+      { art: 'fetch', pfad: '/film/ajax/z', kb: 0.5, OmU: '', deutsch: '', zeiten: 0, conan: '' },
       { art: 'fetch', pfad: '/req/b', kb: 0.5, OmU: '', deutsch: 'ja', zeiten: 0, conan: '' },
       { art: 'fetch', pfad: '/grenze/oben', kb: 0.3, OmU: '', deutsch: '', zeiten: 0, conan: '' },
       { art: 'fetch', pfad: '/drei', kb: 0.3, OmU: '', deutsch: '', zeiten: 3, conan: '' },
@@ -96,7 +99,7 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
     ]
     assert.deepEqual(mitInhalt, soll, 'Abrufe mit Inhalt, in der Reihenfolge der Antworten')
     const bericht = a.logs.at(-2)
-    assert.equal(bericht, '11 Abrufe seit dem Start, 9 mit Inhalt.\n⛔ = liegt unter einem in robots.txt gesperrten Pfad.', 'Kopfzeile: alle Abrufe und die mit Inhalt')
+    assert.equal(bericht, '12 Abrufe seit dem Start, 10 mit Inhalt.\n⛔ = liegt unter einem in robots.txt gesperrten Pfad.', 'Kopfzeile: alle Abrufe und die mit Inhalt')
     assert.equal(a.logs.at(-1), 'Diese Antworten tragen Uhrzeiten — hier liegen die Vorstellungen:', 'Träger mit mehr als drei Uhrzeiten')
     await a.schliessen()
 

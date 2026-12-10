@@ -30,7 +30,8 @@ const SEITE = `<!doctype html><html><head><meta charset="utf-8"><meta name="view
 <script>
 const $ = (id) => document.getElementById(id)
 if (innerWidth !== 412) $('rest').innerHTML = '<b></b>'.repeat(5)
-$('vor').onclick = () => { $('rest').appendChild(document.createElement('s')) }
+let vorN = 0
+$('vor').onclick = () => { setTimeout(() => $('rest').appendChild(document.createElement('s')), vorN++ * 100) }
 $('monat').onclick = () => { $('raum').innerHTML = '<i></i>'.repeat(10) }
 $('woche').onclick = () => { $('raum').innerHTML = '' }
 $('fb').onclick = () => {
@@ -93,6 +94,8 @@ if (browserDa('handy-tempo.test', chromium)) {
     assert.equal(zweiter.kopf, `${dist} · Pixel 7 · 4× CPU · 5 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
     assert.deepEqual(zweiter.zeilen.map((m) => Number(m[6])), [0, 0, 0, 0, 1, 0, 0, 0], 'bei fünf Läufen derselbe Median der langen Tasks')
     assert.deepEqual(zweiter.zeilen.map((m) => Number(m[9])), [basis + 12, basis + 2, ...Array(6).fill(basis + 3)], 'Median über fünf Läufe (angehängte Knoten 0 bis 4 bzw. 1 bis 5)')
+    const vor = zweiter.zeilen[2]
+    assert.ok(Number(vor[5]) - Number(vor[4]) >= 300, `Streuung der Stabil-Zeit von „Woche vor“ (je Lauf 100 ms später): ${vor[4]}–${vor[5]}`)
 
     // 3. Die Drosselung wirkt: dieselbe Rechenarbeit (Panel öffnen) dauert bei 20× CPU deutlich länger als bei 1× (Stabil-Zeit der Zeile „Panel auf“).
     const stabil = (drossel) => {

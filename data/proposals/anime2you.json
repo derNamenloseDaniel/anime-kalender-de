@@ -1,15 +1,54 @@
 {
-  "scrapedAt": "2026-12-10T04:16:28.066Z",
+  "scrapedAt": "2026-12-10T10:01:48.644Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 39,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 16,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
-    "schon in einem Rubrik-Feed gelesen": 39,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
+      "articleUrl": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-10",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-22",
+          "context": "Untertiteln auf drei Blu-rays beinhaltet, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und […] Der Beitrag »Arte« erschein"
+        },
+        {
+          "month": "2027-01",
+          "context": "ttbox in den Handel. Ein Produktbild findet ihr weiter unten. Release im Januar 2027 Die Komplettbox, die alle zwölf Episoden auf Deutsch un"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Higurashi«-Fortsetzung bald wieder im deutschen Fernsehen",
+      "articleUrl": "https://www.anime2you.de/news/1082964/prosieben-fun-wiederholt-higurashi-gou/",
+      "publishedAt": "2026-12-10",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-28",
+          "context": ". Wiederholung ab Dezember 2026 »Higurashi GOU« startet demzufolge am 28. Dezember 2026 und läuft fortan jeden Montag ab 21:45 Uhr in Doppel"
+        },
+        {
+          "month": "2026-12",
+          "context": "utscher Vertonung ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 »Higurashi GOU« startet demzufolge am 28. Dezember 20"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1082862/akiba-pass-shop-acrion-fantasy-rabattaktion/",

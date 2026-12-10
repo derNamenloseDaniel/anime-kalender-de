@@ -350,7 +350,12 @@ function handStart(vorhanden: Release[]): Map<string, string> {
   return je
 }
 
-/** n ist die höchste gesichtete Folge, kein Ende (tv.de kennt keine Gesamtzahl): keine Gesamtzahl an den Terminen. */
+/**
+ * n ist die höchste gesichtete Folge, kein Ende (tv.de kennt keine Gesamtzahl): keine Gesamtzahl an den Terminen.
+ * `episodeCount` ist hier die Spanne bis zur höchsten gesichteten Nummer (`ab + n − 1` = Endnummer), keine Zahl der Sichtungen:
+ * Lücken (Folge 4–52 nie gesichtet) füllt `folgenTermine` nicht auf (`shared/logic.ts`, Überspringen ohne `observed`).
+ * Auf „Zahl der Sichtungen“ gekürzt verlöre `expandEvents` die letzten Folgen (`pipeline/check-tv-luecken-spanne.ts`).
+ */
 function sichtungsZahl(n: number): { episodeCount: number; episodeCountAssumed: true; episodeCountNurGesichtet: true } {
   return { episodeCount: n, episodeCountAssumed: true, episodeCountNurGesichtet: true }
 }

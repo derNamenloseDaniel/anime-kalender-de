@@ -12,6 +12,9 @@
  * des Uhr-Parameters nicht erreicht. Bewusst nur nach Namen (kein Typchecker, ein Lauf ~6 s): ein Name zählt nur, wenn alle seine Definitionen
  * in Nicht-Test-Quellen die Vorgabe an derselben Position tragen; definiert die Testdatei den Namen selbst, zählt er dort nicht; Aufrufe mit Spread
  * zählen nicht. Nicht erfasst: Optionen-Objekte (`{ jetzt = Date.now() } = {}`), Funktionen als Wert (`.map(f)`).
+ * Eigene Grenze `erlaubtLaufzeit` (10.12.2026, PR 6420 rot an einem Laufzeitverhältnis): `performance.now`, `process.hrtime` (auch `.bigint`,
+ * `globalThis.performance`, Bindung `const { now } = performance`, `import { hrtime } from 'node:process'`) messen Zeit, die mit der Last des Läufers schwankt.
+ * Ausnahme nur mit Kommentar `laufzeit-echt: <Grund>` in der Zeile (`uhr-echt:` befreit hier nicht); nur Syntaxbaum, Browser-Code in Strings zählt nicht.
  * Nicht erfasst: Date als Objektwert, Parameter-Vorgabe an Funktionen als Argument, `window.Date`/`self.Date`, `{ Date: D } = globalThis`,
  * `let D; D = Date`, `(0, Date)()`, `Date.call()`.
  * Gezählt wird im Syntaxbaum aller getrackten `*.test.*`-Dateien und aller Einträge von tools/check-logic-liste.txt.
@@ -35,7 +38,8 @@ const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
 const LISTE = 'tools/check-logic-liste.txt'
 const GRUND = /uhr-echt:\s*[^\s*/]/
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026.'
+const GRUND_LAUFZEIT = /laufzeit-echt:\s*[^\s*/]/
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026.'
 
 /** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
 function testdateien(quelle) {
@@ -106,14 +110,52 @@ function liestUhrIndirekt(n) {
   return ts.isImportSpecifier(n) && n.propertyName !== undefined && ZEIT_HELFER.has(n.propertyName.text) && n.propertyName.text !== n.name.text
 }
 
-/** Zeilen (1-basiert) mit einem Kommentar `uhr-echt: <Grund>`: Kommentare hängen als Trivia an einem Token, nie in einem String. */
-function ausnahmeZeilen(sf, text) {
+/** Ist der Ausdruck der globale Name `name` (`performance`, `globalThis.performance`, `globalThis['performance']`)? */
+function istGlobal(roh, name) {
+  const n = auspacken(roh)
+  if (ts.isIdentifier(n)) return n.text === name
+  if (ts.isPropertyAccessExpression(n)) return n.name.text === name && istGlobalThis(n.expression)
+  return ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && n.argumentExpression.text === name && istGlobalThis(n.expression)
+}
+
+/** `ziel.name` oder `ziel['name']` mit `ziel` als globalem Namen. */
+function greiftZu(n, ziel, name) {
+  if (ts.isPropertyAccessExpression(n)) return n.name.text === name && istGlobal(n.expression, ziel)
+  return ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && n.argumentExpression.text === name && istGlobal(n.expression, ziel)
+}
+
+const LAUFZEIT_MODULE = new Set(['process', 'node:process'])
+
+/** Bindung `const p = performance` / `const { now } = performance` / `const { hrtime } = process`: die Messung liegt dann unter anderem Namen. */
+function istLaufzeitBindung(n) {
+  if (!ts.isVariableDeclaration(n) || n.initializer === undefined) return false
+  const wert = auspacken(n.initializer)
+  const perf = istGlobal(wert, 'performance')
+  if (!perf && !istGlobal(wert, 'process')) return false
+  if (!ts.isObjectBindingPattern(n.name)) return perf
+  const gesucht = perf ? 'now' : 'hrtime'
+  return n.name.elements.some((e) => ts.isIdentifier(e.propertyName ?? e.name) && (e.propertyName ?? e.name).text === gesucht)
+}
+
+/**
+ * Misst die Laufzeit: `performance.now`, `process.hrtime` (auch `.bigint`), auch als `globalThis.performance`/`['now']`,
+ * als Bindung unter anderem Namen und als `import { hrtime } from 'node:process'`. Ein Fund je Stelle, nicht je Aufruf davon.
+ * Nicht erfasst: `performance.timeOrigin`/`mark`/`measure`, `Date`-Differenzen (zählt `liestUhr`), `performance` als Argument.
+ */
+function misstLaufzeit(n) {
+  if (greiftZu(n, 'performance', 'now') || greiftZu(n, 'process', 'hrtime')) return true
+  if (istLaufzeitBindung(n)) return true
+  return ts.isImportSpecifier(n) && (n.propertyName ?? n.name).text === 'hrtime' && ts.isImportDeclaration(n.parent.parent.parent) && LAUFZEIT_MODULE.has(n.parent.parent.parent.moduleSpecifier.text)
+}
+
+/** Zeilen (1-basiert) mit einem Kommentar nach dem Muster `grund` (Vorgabe `uhr-echt: <Grund>`): Kommentare hängen als Trivia an einem Token, nie in einem String. */
+function ausnahmeZeilen(sf, text, grund) {
   const zeilen = new Set()
   // Hinter dem Ende von Knoten und Token: ein Kommentar derselben Zeile ist immer Trailing-Trivia des Tokens davor.
   const kommentare = (pos) => ts.getTrailingCommentRanges(text, pos) ?? []
   const besuche = (n) => {
     for (const k of [...kommentare(n.pos), ...kommentare(n.end)]) {
-      if (!GRUND.test(text.slice(k.pos, k.end))) continue
+      if (!grund.test(text.slice(k.pos, k.end))) continue
       const von = sf.getLineAndCharacterOfPosition(k.pos).line + 1
       const bis = sf.getLineAndCharacterOfPosition(k.end).line + 1
       for (let z = von; z <= bis; z++) zeilen.add(z)
@@ -125,9 +167,9 @@ function ausnahmeZeilen(sf, text) {
 }
 
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
-export function stellenInQuelle(pfad, text, liest = liestUhr) {
+export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
-  const frei = ausnahmeZeilen(sf, text)
+  const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
   const besuche = (n) => {
     const zeile = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
@@ -138,12 +180,15 @@ export function stellenInQuelle(pfad, text, liest = liestUhr) {
   return funde
 }
 
-export function fundstellen(quelle, liest = liestUhr) {
-  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8'), liest))
+export function fundstellen(quelle, liest = liestUhr, grund = GRUND) {
+  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8'), liest, grund))
 }
 
 /** Die Uhr über shared/time.ts: eigene Grenze `erlaubtIndirekt`, sonst hätte jede Zeile die direkte Grenze gehoben. */
 export const fundstellenIndirekt = (quelle) => fundstellen(quelle, liestUhrIndirekt)
+
+/** Laufzeitmessung (`performance.now`, `process.hrtime`): eigene Grenze `erlaubtLaufzeit`, Ausnahme nur mit `laufzeit-echt: <Grund>`. */
+export const fundstellenLaufzeit = (quelle) => fundstellen(quelle, misstLaufzeit, GRUND_LAUFZEIT)
 
 const QUELLNAME = /\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
 const FUNKTION = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n)
@@ -266,6 +311,16 @@ function zuVielVorgabe(funde, erlaubt) {
   return 1
 }
 
+function zuVielLaufzeit(funde, erlaubt) {
+  console.error(
+    `✖ Tests mit Laufzeitmessung (performance.now / process.hrtime): ${funde.length} statt höchstens ${erlaubt}.\n` +
+      'Gemessene Zeiten schwanken mit der Last des Läufers (PR 6420 war so rot). Neue Tests prüfen Zählwerte (Schleifendurchläufe, übergebene Drossel, Aufrufzahl) oder eine feste Uhr (tools/feste-uhr.ts);\n' +
+      'ein Verhältnis oder eine Obergrenze aus Messzeit ist keine Prüfung. Misst der Test die Zeit ausdrücklich (Tempo-Tor, echtes Warten), steht „laufzeit-echt: Grund“ als Kommentar in der Zeile.\n' +
+      'Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
+  )
+  return 1
+}
+
 function zahlDa(grenzen, feld) {
   if (Number.isInteger(grenzen[feld])) return true
   console.error(`✖ Grenzdatei: Feld „${feld}“ fehlt oder ist keine Zahl.`)
@@ -278,26 +333,30 @@ export function main() {
   const funde = fundstellen(quelle)
   const indirekt = fundstellenIndirekt(quelle)
   const vorgabe = fundstellenVorgabe(quelle)
+  const laufzeit = fundstellenLaufzeit(quelle)
   if (process.argv.includes('--liste')) {
-    console.log([...funde, ...indirekt, ...vorgabe].join('\n'))
+    console.log([...funde, ...indirekt, ...vorgabe, ...laufzeit].join('\n'))
     return 0
   }
   let grenzen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
-  if (!zahlDa(grenzen, 'erlaubt') || !zahlDa(grenzen, 'erlaubtIndirekt') || !zahlDa(grenzen, 'erlaubtVorgabe')) return 1
+  if (!['erlaubt', 'erlaubtIndirekt', 'erlaubtVorgabe', 'erlaubtLaufzeit'].every((feld) => zahlDa(grenzen, feld))) return 1
   // Bei Basis zug gilt je Zahl das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
   grenzen = wirksamOderNull(grenzen, grenzDatei, { cwd: WURZEL })
   if (!grenzen) return 1
   if (funde.length > grenzen.erlaubt) return zuViel(funde, grenzen.erlaubt)
   if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
   if (vorgabe.length > grenzen.erlaubtVorgabe) return zuVielVorgabe(vorgabe, grenzen.erlaubtVorgabe)
+  if (laufzeit.length > grenzen.erlaubtLaufzeit) return zuVielLaufzeit(laufzeit, grenzen.erlaubtLaufzeit)
   if (process.argv.includes('--festschreiben')) {
-    writeFileSync(grenzDatei, JSON.stringify({ _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length, erlaubtVorgabe: vorgabe.length }, null, 2) + '\n')
-    console.log(`Grenze auf ${funde.length}, indirekt ${indirekt.length} und Vorgabe ${vorgabe.length} gesetzt.`)
+    const neu = { _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length, erlaubtVorgabe: vorgabe.length, erlaubtLaufzeit: laufzeit.length }
+    writeFileSync(grenzDatei, JSON.stringify(neu, null, 2) + '\n')
+    console.log(`Grenze auf ${funde.length}, indirekt ${indirekt.length}, Vorgabe ${vorgabe.length} und Laufzeit ${laufzeit.length} gesetzt.`)
     return 0
   }
   console.log(`Uhr in Tests in Ordnung: ${funde.length} Vorkommen, höchstens ${grenzen.erlaubt} erlaubt.`)
   console.log(`Uhr über shared/time.ts in Ordnung: ${indirekt.length} Vorkommen, höchstens ${grenzen.erlaubtIndirekt} erlaubt.`)
   console.log(`Uhr-Vorgabe ohne Argument in Ordnung: ${vorgabe.length} Vorkommen, höchstens ${grenzen.erlaubtVorgabe} erlaubt.`)
+  console.log(`Laufzeitmessung in Tests in Ordnung: ${laufzeit.length} Vorkommen, höchstens ${grenzen.erlaubtLaufzeit} erlaubt.`)
   return 0
 }
 

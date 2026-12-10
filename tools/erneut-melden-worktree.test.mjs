@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { legeWorktreeAn, restzweigHinweis, worktreePfad } from './erneut-melden-worktree.mjs'
+import { bauerZweigAbweisung } from './zweig-kategorien.mjs'
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const wurzel = mkdtempSync(join(tmpdir(), 'erneut-wt-'))
@@ -51,7 +52,8 @@ assert.equal(readFileSync(join(w.pfad, 'node_modules', 'x.txt'), 'utf8'), 'x', '
 writeFileSync(join(w.pfad, 'neu.txt'), 'n')
 git(w.pfad, 'add', 'neu.txt')
 git(w.pfad, ...persoenlich, 'commit', '-q', '-m', 'im Arbeitsbaum')
-assert.equal(git(w.pfad, 'rev-parse', '--abbrev-ref', 'HEAD'), 'erneut-melden/20990101000000', 'Zweig im Arbeitsbaum')
+assert.equal(git(w.pfad, 'rev-parse', '--abbrev-ref', 'HEAD'), 'data/erneut-melden-20990101000000', 'Zweig im Arbeitsbaum')
+assert.equal(bauerZweigAbweisung(git(w.pfad, 'rev-parse', '--abbrev-ref', 'HEAD')), null, 'Zweig besteht die Prüfung von pr-einreichen.sh (tools/zweig-kategorien.mjs)')
 assert.equal(git(haupt, 'rev-parse', '--abbrev-ref', 'HEAD'), 'main', 'Hauptordner bleibt auf main')
 assert.equal(git(haupt, 'rev-parse', 'HEAD'), kopf, 'Hauptordner: kein neuer Commit')
 assert.deepEqual(stand(), [], 'Hauptordner: keine Änderung')
@@ -60,7 +62,7 @@ w.aufraeumen()
 w.aufraeumen()
 assert.ok(!existsSync(w.pfad), 'Arbeitsbaum entfernt')
 assert.equal(readFileSync(join(haupt, 'node_modules', 'x.txt'), 'utf8'), 'x', 'node_modules des Hauptordners bleibt voll')
-assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', 'Zweig entfernt')
+assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', 'Zweig entfernt')
 assert.deepEqual(stand(), [], 'Hauptordner nach dem Aufräumen unverändert')
 
 /* Zweiter Lauf mit demselben Stempel (Abbruch davor hat aufgeräumt) und Abbruch per process.exit. */
@@ -78,7 +80,7 @@ try {
   assert.equal(e.status, 1)
 }
 assert.ok(!existsSync(wtOrt('20990101000000')), 'nach process.exit aufgeräumt')
-assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', 'Zweig nach process.exit entfernt')
+assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', 'Zweig nach process.exit entfernt')
 assert.deepEqual(stand(), [], 'Hauptordner nach Abbruch unverändert')
 
 /* Junction scheitert (node_modules ist verknüpft, data/cache existiert im Arbeitsbaum schon): Wurf, aber nichts bleibt liegen. */
@@ -90,24 +92,24 @@ git(zweiter, 'push', '-q', 'origin', 'HEAD:main')
 mkdirSync(join(haupt, 'data', 'cache'), { recursive: true })
 assert.throws(() => legeWorktreeAn(haupt, '20990101000001'), /EEXIST/, 'Junction-Fehlschlag wirft weiter')
 assert.ok(!existsSync(wtOrt('20990101000001')), 'Junction-Fehlschlag: Arbeitsbaum entfernt')
-assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', 'Junction-Fehlschlag: Zweig entfernt')
+assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', 'Junction-Fehlschlag: Zweig entfernt')
 assert.equal(git(haupt, 'worktree', 'list', '--porcelain').split('\n').filter((z) => z.startsWith('worktree ')).length, 1, 'Junction-Fehlschlag: kein Arbeitsbaum registriert')
 assert.equal(readFileSync(join(haupt, 'node_modules', 'x.txt'), 'utf8'), 'x', 'Junction-Fehlschlag: node_modules des Hauptordners bleibt voll')
 assert.deepEqual(stand(), [], 'Junction-Fehlschlag: Hauptordner unverändert')
 
 /* Restzweig: gemeldet, nie gelöscht. */
-assert.equal(restzweigHinweis(haupt, 'erneut-melden/20990101000002'), null, 'Restzweig: nichts auf origin, kein Hinweis')
-git(haupt, 'push', '-q', 'origin', 'HEAD:refs/heads/erneut-melden/20990101000002')
-const hinweis = restzweigHinweis(haupt, 'erneut-melden/20990101000002')
-assert.match(hinweis, /^Zweig erneut-melden\/20990101000002 liegt auf origin/, 'Restzweig: Hinweis nennt den Zweig')
-assert.ok(hinweis.includes('git push origin --delete erneut-melden/20990101000002'), 'Restzweig: Löschbefehl steht im Hinweis')
-assert.ok(hinweis.includes('gh pr list --head erneut-melden/20990101000002'), 'Restzweig: Prüfbefehl steht im Hinweis')
-assert.match(git(haupt, 'ls-remote', '--heads', 'origin', 'erneut-melden/20990101000002'), /refs\/heads\/erneut-melden\/20990101000002/, 'Restzweig: nach dem Hinweis nicht gelöscht')
-assert.equal(restzweigHinweis(haupt, 'erneut-melden/20990101000003'), null, 'Restzweig: anderer Zweig daneben zählt nicht')
+assert.equal(restzweigHinweis(haupt, 'data/erneut-melden-20990101000002'), null, 'Restzweig: nichts auf origin, kein Hinweis')
+git(haupt, 'push', '-q', 'origin', 'HEAD:refs/heads/data/erneut-melden-20990101000002')
+const hinweis = restzweigHinweis(haupt, 'data/erneut-melden-20990101000002')
+assert.match(hinweis, /^Zweig data\/erneut-melden-20990101000002 liegt auf origin/, 'Restzweig: Hinweis nennt den Zweig')
+assert.ok(hinweis.includes('git push origin --delete data/erneut-melden-20990101000002'), 'Restzweig: Löschbefehl steht im Hinweis')
+assert.ok(hinweis.includes('gh pr list --head data/erneut-melden-20990101000002'), 'Restzweig: Prüfbefehl steht im Hinweis')
+assert.match(git(haupt, 'ls-remote', '--heads', 'origin', 'data/erneut-melden-20990101000002'), /refs\/heads\/data\/erneut-melden-20990101000002/, 'Restzweig: nach dem Hinweis nicht gelöscht')
+assert.equal(restzweigHinweis(haupt, 'data/erneut-melden-20990101000003'), null, 'Restzweig: anderer Zweig daneben zählt nicht')
 const ohneOrigin = join(wurzel, 'ohne-origin')
 mkdirSync(ohneOrigin)
 git(ohneOrigin, 'init', '-q')
-assert.match(restzweigHinweis(ohneOrigin, 'erneut-melden/x'), /ließ sich nicht prüfen/, 'Restzweig: Abruffehler wird gemeldet, nicht verschwiegen')
+assert.match(restzweigHinweis(ohneOrigin, 'data/erneut-melden-x'), /ließ sich nicht prüfen/, 'Restzweig: Abruffehler wird gemeldet, nicht verschwiegen')
 
 rmSync(wurzel, { recursive: true, force: true })
 console.log('erneut-melden-worktree: alle Fälle grün (Stand origin/main, Hauptordner unberührt, Aufräumen bei Abbruch, zweiter Lauf, Junction-Fehlschlag, Restzweig)')

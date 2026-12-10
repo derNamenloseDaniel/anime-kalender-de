@@ -3,6 +3,9 @@
  * auch an der schmalsten Pille. Rendert die echte `Pille` mit jeder Blasenart samt dem gebauten CSS (`dist/`) in Chromium
  * und misst linken Rand der Blase gegen den des Bereichs, bei 375 px (Handy) und 480 px (Panel), hell und dunkel.
  * Aufruf (nach `npx vite build`): npx tsx tools/pille-blase-messen.ts   (Exit 1 bei Verletzung)
+ * Nicht in der Mutationsliste (`tools/mutationen/pille-ab-datum.json`): Messwerkzeug ohne Anteil an der Auslieferung. Es braucht `dist/` und
+ * Chromium und läuft in keinem Test der Kette; seine Zeilen sind Beispieldaten (Blasentexte, Namen, Breiten), Reihenschlüssel und Konsolenausgabe,
+ * die nur ändern, was gemessen oder gemeldet wird, nie Produktverhalten.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'

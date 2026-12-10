@@ -1,15 +1,6 @@
 {
-  "stand": "2026-12-09",
+  "stand": "2026-12-10",
   "eintraege": [
-    {
-      "titel": "Naruto Shippuden",
-      "artikel": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
-      "tag": "2026-12-01",
-      "anbieter": [
-        "disneyplus"
-      ],
-      "quelle": "Sammelartikel"
-    },
     {
       "titel": "Naruto Shippuden",
       "artikel": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
@@ -156,26 +147,6 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "Die Biene Maja",
-      "artikel": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
-      "tag": "2026-12-15",
-      "anbieter": [
-        "rtlplus"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "Die Biene Maja",
-      "artikel": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
-      "tag": "2026-12-15",
-      "anbieter": [
-        "primevideo"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
     },
     {
       "titel": "Infinite Stratos – Staffel 2",

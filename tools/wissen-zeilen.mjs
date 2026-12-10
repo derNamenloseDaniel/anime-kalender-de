@@ -1,16 +1,19 @@
 /**
  * Wächter „veraltete Zeilenbelege in der Doku“: `docs/wissen/*.md` nennt Stellen als `<pfad>:<zeile>`, `<pfad>:<von>-<bis>` oder
  * `<pfad>:<a>,<b>` (in Backticks, Pfad mit Repo-Ordner am Anfang). `tools/wissen-pfade.mjs` prüft nur, ob die Datei existiert;
- * wandert Code, veralten die Zeilen still. Dieser Wächter zählt zwei Klassen:
+ * wandert Code, veralten die Zeilen still. Dieser Wächter zählt drei Klassen:
  *
  *   tot         die Datei gibt es, die genannte Zeile liegt aber hinter ihrem Ende (sicher falsch)
  *   verrutscht  direkt neben dem Beleg steht ein Bezeichner in Backticks, der in der genannten Zeile (±2) nicht vorkommt
+ *   zitat       im selben Satz steht ein in Backticks zitierter Wortlaut (mit Leer- oder Sonderzeichen, kein Bezeichner, Pfad,
+ *               `datei:zeile` oder Befehl), der in der genannten Zeile bzw. dem Bereich (±0) nicht vorkommt. Das Zitat gehört zu den
+ *               Belegen, die unmittelbar davor oder danach stehen (Span an Span); steht auf beiden Seiten ein Beleg: kein Urteil.
  *
  * Der Bezeichner gilt nur in zwei eindeutigen Mustern: davor `name` (`pfad:zeile`…) oder `name` in `pfad:zeile`, danach
  * `pfad:zeile` `name` (jeweils ein reiner Bezeichner, kein Punkt, keine Klammer). Steht davor und danach einer, ist es nicht
  * eindeutig: kein Urteil. Fehlt die Datei, meldet das `wissen-pfade`, hier nur als eigene Zählzeile `Datei fehlt`.
  *
- *   node tools/wissen-zeilen.mjs                  Gate: Exit 1, wenn tot oder verrutscht über tools/wissen-zeilen-grenze.json liegt (fehlt die Datei: 0/0)
+ *   node tools/wissen-zeilen.mjs                  Gate: Exit 1, wenn tot, verrutscht oder zitat über tools/wissen-zeilen-grenze.json liegt (fehlt die Datei: 0/0)
  *   node tools/wissen-zeilen.mjs --bericht        nur melden, Exit 0
  *   node tools/wissen-zeilen.mjs --festschreiben  Grenzen auf den gesunkenen Stand setzen (erhöht nie)
  *
@@ -32,6 +35,8 @@ const SPANNE = '\\d+(?:[-–]\\d+)?'
 const BELEG = new RegExp(`^([^\\s:]+):(${SPANNE}(?:,\\s*${SPANNE})*)(?=$|[\\s,;)])`)
 const BEZEICHNER = /^[A-Za-z_$][\w$]*(?:\(\))?$/
 const SPIELRAUM = 2
+/** Gezählte Klassen der Ratsche (Reihenfolge = Ausgabe). */
+export const KLASSEN = ['tot', 'verrutscht', 'zitat']
 
 /** Zeilenbereiche (`[von, bis]`) aus `12`, `12-15`, `260,362`. */
 export function bereiche(spec) {
@@ -65,13 +70,51 @@ const kommtVor = (zeilen, name, von, bis) => {
   return zeilen.slice(Math.max(0, von - 1 - SPIELRAUM), bis + SPIELRAUM).some((z) => wort.test(z))
 }
 
-/** Befund je Beleg: tot, verrutscht, fehlt (Datei) oder in Ordnung (kein Eintrag). */
+const BEFEHL = /^(?:npm|npx|node|git|gh|jq|tick|bash|tsx|sh|grep|rg|curl|wrangler)$/
+
+/** Zitat im Sinn der Klasse `zitat`: ein Wortlaut mit Leer- oder Sonderzeichen. Kein Bezeichner (das prüft `verrutscht`), kein Pfad, kein `datei:zeile`, kein Befehl. */
+export function istZitat(text) {
+  const t = text.trim()
+  if (!t || /^[\w$.\[\]()?-]+$/.test(t)) return false
+  const erstes = t.split(/\s+/)[0]
+  return !(BEFEHL.test(erstes) || erstes.includes('/') || /\.[a-z]{1,5}$/i.test(erstes) || /^[^\s:]*:\d/.test(erstes))
+}
+
+/** Satznummer je Zeichenposition: Satzende `. ` `! ` `? ` vor Großbuchstabe oder `; ` außerhalb von Backticks. */
+function satzNummer(zeile) {
+  const maske = zeile.replace(/`[^`]*`/g, (s) => '#'.repeat(s.length))
+  const enden = [...maske.matchAll(/[.!?](?=\s+[A-ZÄÖÜ(„])|;(?=\s)/g)].map((g) => g.index)
+  return (pos) => enden.filter((e) => e < pos).length
+}
+
+/** Zitate je Beleg einer Zeile: Map Startposition des Beleg-Spans → Zitate. Ein Zitat gehört zu den Belegen, die unmittelbar (Span an Span, im selben Satz) davor oder danach stehen; steht auf beiden Seiten ein Beleg, kein Urteil. */
+export function zitateJeBeleg(zeile) {
+  const spans = [...zeile.matchAll(/`([^`]+)`/g)].map((m) => ({ start: m.index, text: m[1] }))
+  const satz = satzNummer(zeile)
+  const istBeleg = (s) => { const b = BELEG.exec(s.text.trim()); return Boolean(b) && ANFAENGE.some((a) => b[1].startsWith(a)) }
+  const lauf = (k, schritt) => {
+    const aus = []
+    for (let j = k + schritt; spans[j] && istBeleg(spans[j]) && satz(spans[j].start) === satz(spans[k].start); j += schritt) aus.push(spans[j])
+    return aus
+  }
+  const je = new Map()
+  spans.forEach((s, k) => {
+    if (!istZitat(s.text)) return
+    const [davor, danach] = [lauf(k, -1), lauf(k, 1)]
+    if (Boolean(davor.length) === Boolean(danach.length)) return
+    for (const b of davor.length ? davor : danach) je.set(b.start, [...(je.get(b.start) ?? []), s.text.trim()])
+  })
+  return je
+}
+
+/** Befund je Beleg: tot, verrutscht, zitat, fehlt (Datei) oder in Ordnung (kein Eintrag); `zitiert` = Belege mit eindeutig zugeordnetem Zitat. */
 export function wissenZeilen(text, zeilenVon) {
-  const aus = { tot: [], verrutscht: [], fehlt: [] }
+  const aus = { tot: [], verrutscht: [], zitat: [], zitiert: [], fehlt: [] }
   let imZaun = false
   text.split('\n').forEach((zeile, i) => {
     if (/^\s*(```|~~~)/.test(zeile)) { imZaun = !imZaun; return }
     if (imZaun) return
+    const zitate = zitateJeBeleg(zeile)
     for (const m of zeile.matchAll(/`([^`]+)`/g)) {
       const b = BELEG.exec(m[1].trim())
       if (!b || !ANFAENGE.some((a) => b[1].startsWith(a))) continue
@@ -82,6 +125,12 @@ export function wissenZeilen(text, zeilenVon) {
       if (br.some(([von, bis]) => von < 1 || bis < von || bis > zeilen.length)) { aus.tot.push(eintrag); continue }
       const name = nachbar(zeile, m.index, m.index + m[0].length)
       if (name && !br.every(([von, bis]) => kommtVor(zeilen, name, von, bis))) aus.verrutscht.push({ ...eintrag, name })
+      const gesucht = zitate.get(m.index) ?? []
+      if (!gesucht.length) continue
+      aus.zitiert.push(eintrag)
+      const belegt = br.flatMap(([von, bis]) => zeilen.slice(von - 1, bis)).join('\n')
+      const fehlend = gesucht.filter((t) => !belegt.includes(t))
+      if (fehlend.length) aus.zitat.push({ ...eintrag, fehlend })
     }
   })
   return aus
@@ -89,17 +138,17 @@ export function wissenZeilen(text, zeilenVon) {
 
 /** Urteil der Ratsche: rot, wenn eine Klasse über ihrer Grenze liegt; `senkbar`, wenn eine darunter liegt. */
 export function urteil(stand, grenze) {
-  const k = ['tot', 'verrutscht']
+  const k = KLASSEN
   return { rot: k.some((n) => stand[n] > grenze[n]), senkbar: !k.some((n) => stand[n] > grenze[n]) && k.some((n) => stand[n] < grenze[n]) }
 }
 
 /** Neue Grenze nach --festschreiben: je Klasse das kleinere. */
-export const neueGrenze = (stand, grenze) => ({ tot: Math.min(stand.tot, grenze.tot), verrutscht: Math.min(stand.verrutscht, grenze.verrutscht) })
+export const neueGrenze = (stand, grenze) => Object.fromEntries(KLASSEN.map((n) => [n, Math.min(stand[n], grenze[n])]))
 
 /** Fehlertext, wenn eine Grenze höher steht als auf der Basis; sonst null. */
 export function basisFehler(grenze, basis) {
   if (!basis) return null
-  const h = ['tot', 'verrutscht'].filter((n) => Number.isInteger(basis[n]) && grenze[n] > basis[n])
+  const h = KLASSEN.filter((n) => Number.isInteger(basis[n]) && grenze[n] > basis[n])
   return h.length ? `${GRENZE_PFAD}: ${h.map((n) => `${n} ${grenze[n]} > Basis ${basis[n]}`).join(', ')}, die Grenze darf nur sinken.` : null
 }
 
@@ -109,10 +158,10 @@ export const pruefDateien = (repoPfade) => [...repoPfade].filter((p) => /^docs\/
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
 function leseGrenze(datei) {
-  if (!existsSync(datei)) return { tot: 0, verrutscht: 0 }
+  if (!existsSync(datei)) return Object.fromEntries(KLASSEN.map((n) => [n, 0]))
   const j = JSON.parse(readFileSync(datei, 'utf8'))
-  for (const n of ['tot', 'verrutscht']) if (!Number.isInteger(j[n]) || j[n] < 0) throw new Error(`${GRENZE_PFAD}: „${n}“ ist keine ganze Zahl ≥ 0`)
-  return { tot: j.tot, verrutscht: j.verrutscht }
+  for (const n of KLASSEN) if (!Number.isInteger(j[n]) || j[n] < 0) throw new Error(`${GRENZE_PFAD}: „${n}“ ist keine ganze Zahl ≥ 0`)
+  return Object.fromEntries(KLASSEN.map((n) => [n, j[n]]))
 }
 
 /** Grenze auf der Basis (PR-Ereignis: erster Elternteil des Merge-Commits); sonst null, ebenso ohne Datei dort. */
@@ -139,13 +188,14 @@ function messen(wurzel) {
     }
     return cache.get(pfad)
   }
-  const summe = { tot: 0, verrutscht: 0, fehlt: 0 }
+  const summe = { tot: 0, verrutscht: 0, zitat: 0, fehlt: 0, zitiert: 0 }
   for (const datei of pruefDateien(repoPfade)) {
     const r = wissenZeilen(readFileSync(join(wurzel, datei), 'utf8'), zeilenVon)
     for (const k of Object.keys(summe)) summe[k] += r[k].length
-    if (r.tot.length || r.verrutscht.length) console.log(`${datei}: tot ${r.tot.length}, verrutscht ${r.verrutscht.length}`)
+    if (KLASSEN.some((k) => r[k].length)) console.log(`${datei}: ${KLASSEN.map((k) => `${k} ${r[k].length}`).join(', ')}`)
     for (const e of r.tot) console.log(`  ${datei}:${e.zeile} tot ${e.beleg}`)
     for (const e of r.verrutscht) console.log(`  ${datei}:${e.zeile} verrutscht ${e.beleg} (${e.name})`)
+    for (const e of r.zitat) console.log(`  ${datei}:${e.zeile} zitat ${e.beleg} (${e.fehlend.join(' | ')})`)
   }
   return summe
 }
@@ -153,14 +203,14 @@ function messen(wurzel) {
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const summe = messen(wurzel)
-  console.log(`Summe: tot ${summe.tot}, verrutscht ${summe.verrutscht}, Datei fehlt ${summe.fehlt} (nicht gezählt, das meldet wissen-pfade)`)
+  console.log(`Summe: tot ${summe.tot}, verrutscht ${summe.verrutscht}, zitat ${summe.zitat} (von ${summe.zitiert} Belegen mit Zitat), Datei fehlt ${summe.fehlt} (nicht gezählt, das meldet wissen-pfade)`)
   if (process.argv.includes('--bericht')) return 0
   const grenzDatei = join(wurzel, GRENZE_PFAD)
   const grenze = leseGrenze(grenzDatei)
   if (process.argv.includes('--festschreiben')) {
     const neu = neueGrenze(summe, grenze)
-    if (neu.tot < grenze.tot || neu.verrutscht < grenze.verrutscht) writeFileSync(grenzDatei, `${JSON.stringify({ _hinweis: HINWEIS, ...neu }, null, 2)}\n`)
-    console.log(`Grenze tot ${grenze.tot} → ${neu.tot}, verrutscht ${grenze.verrutscht} → ${neu.verrutscht}.`)
+    if (KLASSEN.some((n) => neu[n] < grenze[n])) writeFileSync(grenzDatei, `${JSON.stringify({ _hinweis: HINWEIS, ...neu }, null, 2)}\n`)
+    console.log(`Grenze ${KLASSEN.map((n) => `${n} ${grenze[n]} → ${neu[n]}`).join(', ')}.`)
     return 0
   }
   let basis
@@ -177,10 +227,10 @@ function main() {
   }
   const u = urteil(summe, grenze)
   if (u.rot) {
-    console.error(`Veraltete Zeilenbelege: tot ${summe.tot} (erlaubt ${grenze.tot}), verrutscht ${summe.verrutscht} (erlaubt ${grenze.verrutscht}). Die Zeile auf den heutigen Stand setzen oder den Beleg auf den Bezeichner kürzen.`)
+    console.error(`Veraltete Zeilenbelege: ${KLASSEN.map((n) => `${n} ${summe[n]} (erlaubt ${grenze[n]})`).join(', ')}. Die Zeile auf den heutigen Stand setzen oder den Beleg auf den Bezeichner bzw. das Zitat kürzen.`)
     return 1
   }
-  console.log(`Zeilenbelege in Ordnung: tot ${summe.tot}/${grenze.tot}, verrutscht ${summe.verrutscht}/${grenze.verrutscht}.${u.senkbar ? ' Die Grenze kann sinken: node tools/wissen-zeilen.mjs --festschreiben' : ''}`)
+  console.log(`Zeilenbelege in Ordnung: ${KLASSEN.map((n) => `${n} ${summe[n]}/${grenze[n]}`).join(', ')}.${u.senkbar ? ' Die Grenze kann sinken: node tools/wissen-zeilen.mjs --festschreiben' : ''}`)
   return 0
 }
 

@@ -1,11 +1,13 @@
 {
   "format": 2,
-  "stand": "2026-12-09",
+  "stand": "2026-12-10",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 22,
+    "stream-noch-nicht-verfuegbar": 3,
+    "block-ohne-felder-und-tag": 21,
     "artikel-abgang-uebersprungen": 1,
-    "stream-anbieter-ohne-plattform": 10
+    "tv-zeile-unlesbar": 3,
+    "block-datum-nicht-lesbar": 5
   },
   "aussagen": [
     {
@@ -80,597 +82,6 @@
           "status": "ohne-zuordnung"
         },
         "inhaltZeichen": 294
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/|Demon Slayer: Entertainment District Arc||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "607f293f71c8",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Demon Slayer: Entertainment District Arc",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 11,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Demon Slayer: Entertainment District Arc«\nEpisoden: 11 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 142329,
-          "name": "Demon Slayer: Kimetsu no Yaiba - Entertainment District Arc",
-          "wie": "name-teil"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "demon-slayer-entertainment-district-arc-primevideo",
-            "firstEpisodeDate": "2026-10-10"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 261
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/|Demon Slayer: Hashira Training Arc||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "96f7447c5d8d",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Demon Slayer: Hashira Training Arc",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 8,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Demon Slayer: Hashira Training Arc«\nEpisoden: 8 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 166240,
-          "name": "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc",
-          "wie": "name-teil"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "demon-slayer-hashira-training-arc-primevideo",
-            "firstEpisodeDate": "2026-10-10"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 313
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/|Demon Slayer: Mugen Train Arc||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "8a43e8289c42",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Demon Slayer: Mugen Train Arc",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 7,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Demon Slayer: Mugen Train Arc«\nEpisoden: 7 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 129874,
-          "name": "Demon Slayer: Kimetsu no Yaiba - Mugen Train Arc",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "demon-slayer-mugen-train-arc-primevideo",
-            "firstEpisodeDate": "2026-10-10"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 300
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/|Demon Slayer: Swordsmith Village Arc||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "bcabf384ae89",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Demon Slayer: Swordsmith Village Arc",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "folgen": 11,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Demon Slayer: Swordsmith Village Arc«\nEpisoden: 11 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 145139,
-          "name": "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc",
-          "wie": "name-teil"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "demon-slayer-swordsmith-village-arc-primevideo",
-            "firstEpisodeDate": "2026-10-10"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 285
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/|The Sky Crawlers||start|primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "ea6de6d8fb18",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059642/prime-video-weitere-demon-slayer-staffeln/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Sky Crawlers",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "deutsch": "ja",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»The Sky Crawlers«\nLaufzeit: 122 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 3089,
-          "name": "The Sky Crawlers",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 353
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|A Certain Dark Item||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "828fa4637600",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "A Certain Dark Item",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "17:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»A Certain Dark Item«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Freitag um 17:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 186742,
-          "name": "A Certain Dark Item",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-09",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 338
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|Firefly Wedding||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "868a5b43dd79",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Firefly Wedding",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "angekuendigt",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Hinweis: Synchronisation angekündigt",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Firefly Wedding«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Freitag um 18:00 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 205909,
-          "name": "Firefly Wedding",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-09",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 305
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|Horror Collector||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "e4007854e82d",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Horror Collector",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Horror Collector«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 19:15 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 203473,
-          "name": "HORROR COLLECTOR",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-10",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 258
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|Paw & Palaces||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "cd1fbd870361",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Paw & Palaces",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "13:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Paw & Palaces«\nEpisoden: 4 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 13:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-10 (Paw & Palaces: 2025-12-03)",
-          "kandidaten": [
-            {
-              "id": 166443,
-              "name": "Paw & Palaces",
-              "jpStart": "2025-12-03"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 197
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|The Iceblade Sorcerer Shall Rule the World|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "085a3fbdb3d1",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Iceblade Sorcerer Shall Rule the World",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "angekuendigt",
-        "woechentlich": true,
-        "zeit": "19:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Hinweis: Synchronisation angekündigt",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Iceblade Sorcerer Shall Rule the World« – Staffel 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Donnerstag um 19:00 Uhr\nHinweis: Deutsche Synchronisation angekündigt\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 212503,
-          "name": "The Iceblade Sorcerer Shall Rule the World Staffel 2",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-08",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 211
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/|The Vermilion Mask||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "44a3ae892a6d",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Vermilion Mask",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "11:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Vermilion Mask«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Samstag um 11:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 195571,
-          "name": "The Vermilion Mask",
-          "wie": "name+start",
-          "abstandTage": 0
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-10",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 295
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/|My Hero Academia: Vigilantes|Staffel 1 und 2|start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "5518ae5bd229",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "My Hero Academia: Vigilantes",
-        "zusatz": "Staffel 1 und 2",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "folgen": 26,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»My Hero Academia: Vigilantes« – Staffel 1 und 2\nEpisoden: 26 (komplett)\nSprache: Japanisch (UT)\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 185736,
-          "name": "My Hero Academia: Vigilantes",
-          "wie": "name-genau",
-          "abstandTage": 551,
-          "vorbehalt": "Zusatz „Staffel 1 und 2\" nicht aufgelöst"
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "my-hero-academia-vigilantes-s1-netflix",
-            "firstEpisodeDate": "2026-10-06"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 375
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/|Rooster Fighter||start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "94eb653f57b4",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Rooster Fighter",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 12,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Rooster Fighter«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 179813,
-          "name": "Rooster Fighter",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-179813-netflix",
-            "firstEpisodeDate": "2026-10-10"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 275
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/|Snowball Earth||start|netflix",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "fe56f450c93e",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1059441/netflix-snowball-earth-und-mehr/",
-          "veroeffentlicht": "2026-10-10",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Snowball Earth",
-        "art": "start",
-        "plattformen": [
-          "netflix"
-        ],
-        "datum": "2026-10-10",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Snowball Earth«\nEpisoden: 13 (komplett)\nSprache: Japanisch (UT)\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 196144,
-          "name": "Snowball Earth",
-          "wie": "name-genau",
-          "abstandTage": 190
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 293
       }
     },
     {
@@ -9594,6 +9005,750 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 346
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Prinzessin Mononoke|Limited Mediabook Edition|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "e064a623a13d",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Prinzessin Mononoke",
+        "zusatz": "Limited Mediabook Edition",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "LEONINE Anime",
+        "datum": "2027-02-19",
+        "datumBedeutung": "genannt",
+        "format": "4K-Blu-ray & Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Prinzessin Mononoke (Limited Mediabook Edition) 19.02. 4K-Blu-ray & Blu-ray",
+        "zuordnung": {
+          "anilistId": 164,
+          "name": "Prinzessin Mononoke",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Limited Mediabook Edition\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Burst Angel|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "9ad402cd0130",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Burst Angel",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Burst Angel (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 109,
+          "name": "Burst Angel",
+          "wie": "name-genau",
+          "abstandTage": 8358,
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "5b5c6c6c142f",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Cyborg 009: Call of Justice",
+        "zusatz": "inklusive Film",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Cyborg 009: Call of Justice (inklusive Film) 25.03. Blu-ray",
+        "offen": {
+          "grund": "3 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 87481,
+              "name": "Cyborg 009: Call of Justice 1",
+              "jpStart": "2016-11-25"
+            },
+            {
+              "id": 87482,
+              "name": "Cyborg 009: Call of Justice 2",
+              "jpStart": "2016-12-02"
+            },
+            {
+              "id": 87483,
+              "name": "Cyborg 009: Call of Justice 3",
+              "jpStart": "2016-12-09"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "288cc95bb17e",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Petals of Reincarnation",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Petals of Reincarnation (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 179950,
+          "name": "Petals of Reincarnation",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Snowball Earth|Staffel 1 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "8aed02458e6d",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Snowball Earth",
+        "zusatz": "Staffel 1 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Snowball Earth – Staffel 1 (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 196144,
+          "name": "Snowball Earth",
+          "wie": "name-genau",
+          "abstandTage": 356,
+          "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Arte|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "c2be6f066f67",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Arte",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Arte (Komplettbox) 29.01. Blu-ray",
+        "zuordnung": {
+          "anilistId": 110547,
+          "name": "Arte",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 1 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "cf9116bc216e",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Infinite Stratos",
+        "zusatz": "Staffel 1 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Infinite Stratos – Staffel 1 (Komplettbox) 29.01. Blu-ray",
+        "zuordnung": {
+          "anilistId": 9041,
+          "name": "Infinite Stratos",
+          "wie": "name-genau",
+          "abstandTage": 5866,
+          "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 2 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "209b0ce31c7b",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Infinite Stratos",
+        "zusatz": "Staffel 2 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Infinite Stratos – Staffel 2 (Komplettbox) 29.01. Blu-ray",
+        "zuordnung": {
+          "anilistId": 9041,
+          "name": "Infinite Stratos",
+          "wie": "name-genau",
+          "abstandTage": 5866,
+          "vorbehalt": "Zusatz „Staffel 2 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Kill Blue|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "d598daa32006",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Kill Blue",
+        "zusatz": "Vol. 1 (Limited Edition mit Sammelschuber)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Kill Blue – Vol. 1 (Limited Edition mit Sammelschuber) 29.01. Blu-ray",
+        "zuordnung": {
+          "anilistId": 198113,
+          "name": "Kill Blue",
+          "wie": "name-genau",
+          "abstandTage": 293,
+          "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "67a213072408",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes",
+        "zusatz": "Vol. 1 (Limited Edition mit Sammelschuber)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes – Vol. 1 (Limited Edition mit Sammelschuber) 29.01. Blu-ray",
+        "zuordnung": {
+          "anilistId": 180746,
+          "name": "Shiboyugi: Das Phantom-Mädchen im Spiel des Todes",
+          "wie": "name-genau",
+          "abstandTage": 387,
+          "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Detektiv Conan|Episode 151 bis 235|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "ae4c0dd9a103",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Detektiv Conan",
+        "zusatz": "Episode 151 bis 235",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Detektiv Conan« – Episode 151 bis 235 (OmU)\n»Detektiv Conan« – Episode 151 bis 235 (OmU)\nEpisoden: 151 bis 235\nSprache: Deutsch, Japanisch (UT)\nHinweis: Die Episoden waren zuvor nur mit deutscher Synchronisation verfügbar.\nStream: Crunchyroll, Prime Video",
+        "datum": "2026-12-09",
+        "datumBedeutung": "tag-der-meldung",
+        "zuordnung": {
+          "anilistId": 235,
+          "name": "Detektiv Conan",
+          "wie": "name-genau",
+          "abstandTage": 11293,
+          "vorbehalt": "Zusatz „Episode 151 bis 235\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 413
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Fafner|Special und Spin-off|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "7fbfaa50b814",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Fafner",
+        "zusatz": "Special und Spin-off",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "folgen": 1,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Fafner« – Special und Spin-off\n»Fafner« – Special und Spin-off\nEpisoden: jeweils 1 (komplett)\nSprache: Japanisch mit englischen Untertiteln\nStream: Crunchyroll, Prime Video",
+        "datum": "2026-12-09",
+        "datumBedeutung": "tag-der-meldung",
+        "zuordnung": {
+          "anilistId": 75,
+          "name": "Fafner",
+          "wie": "name-genau",
+          "abstandTage": 8192,
+          "vorbehalt": "Zusatz „Special und Spin-off\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 382
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Huo Wang||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "2c40248253c7",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Huo Wang",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Huo Wang« (Simulcast)\n»Huo Wang« (Simulcast)\nEpisoden: 18 (laufend)\nSprache: Chinesisch (UT)\nHinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr.\nStream: Crunchyroll, Prime Video",
+        "datum": "2026-12-09",
+        "datumBedeutung": "tag-der-meldung",
+        "offen": {
+          "grund": "Japan-Start passt nicht zum genannten Tag 2026-12-09 (Dao of the Bizarre Immortal: 2026)",
+          "kandidaten": [
+            {
+              "id": 205907,
+              "name": "Dao of the Bizarre Immortal",
+              "jpStart": "2026"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 388
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Spirit Circle||start|crunchyroll",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "551ae398d113",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spirit Circle",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-27",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 27.Dezember: »Spirit Circle« (Simulcast)\n»Spirit Circle« (Simulcast)\nStart: 27. Dezember 2026\nEpisoden: 18\nSprache: Japanisch (UT)\nHinweis: Zum Start erscheinen die ersten sieben Episoden. Ab dem 8. Januar 2027 wird der Simulcast mit der achten Episode fortgesetzt.\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 219548,
+          "name": "Spirit Circle",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 423
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|I Got A Cheat Skill||start|",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "299e8484d2a5",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Got A Cheat Skill",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»I Got A Cheat Skill« (Prime Video | Crunchyroll)",
+        "zuordnung": {
+          "anilistId": 170110,
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too: Legendärer Drache – Erwachen",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|World’s Finest Assassin||start|",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "dd3b5bd65d63",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "World’s Finest Assassin",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»World’s Finest Assassin« (Prime Video | Crunchyroll)",
+        "offen": {
+          "grund": "2 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 129898,
+              "name": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+              "jpStart": "2021-10-06"
+            },
+            {
+              "id": 169579,
+              "name": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
+              "jpStart": "2027-01-06"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog||start|",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "b803f82072a4",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Sonic the Hedgehog« (Amazon | MediaMarkt | JPC | Thalia)",
+        "zuordnung": {
+          "anilistId": 2263,
+          "name": "Sonic the Hedgehog: The Movie",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 2||start|",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "d64c761877de",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog 2",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Sonic the Hedgehog 2« (Amazon | MediaMarkt | JPC | Thalia)",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 3||start|",
+      "erstGesehen": "2026-12-10",
+      "fingerabdruck": "e2f05b5a593c",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
+          "veroeffentlicht": "2026-12-09",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog 3",
+        "art": "start",
+        "plattformen": [],
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Tag genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Sonic the Hedgehog 3« (Amazon | MediaMarkt | JPC | Thalia)",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
       }
     }
   ]

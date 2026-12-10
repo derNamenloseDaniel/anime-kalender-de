@@ -95,7 +95,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (eigen.urteilDa) return",
         "ersetze": "if (eigen.frei) return",
-        "zeile": 64
+        "zeile": 81
       }
     ],
     "tests": [
@@ -110,7 +110,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (!f.urteilDa) continue",
         "ersetze": "if (!f.urteilDa) break",
-        "zeile": 67
+        "zeile": 84
       }
     ],
     "tests": [
@@ -124,7 +124,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (!f.frei) return { frei: false, weg: null, grund: `${f.grund} am Vorgänger-Kopf ${v.slice(0, 9)}` }",
         "ersetze": "if (!f.frei) continue",
-        "zeile": 68
+        "zeile": 85
       }
     ],
     "tests": [
@@ -138,7 +138,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (pr.fremd === true) return 'Zweig aus einem Fork: nicht nachziehbar'",
         "ersetze": "if (false) return null",
-        "zeile": 281
+        "zeile": 301
       }
     ],
     "tests": [
@@ -152,7 +152,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (workflow !== undefined) return `berührt ${workflow}: Workflow-PR nur von Hand`",
         "ersetze": "if (false) return null",
-        "zeile": 283
+        "zeile": 303
       }
     ],
     "tests": [
@@ -166,7 +166,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "return frei.frei ? null : `nicht abgenommen (${frei.grund})`",
         "ersetze": "return null",
-        "zeile": 285
+        "zeile": 305
       }
     ],
     "tests": [
@@ -180,7 +180,7 @@
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "pr.mergeStateStatus === 'DIRTY' && vorabGrund",
         "ersetze": "pr.mergeStateStatus !== 'CLEAN' && vorabGrund",
-        "zeile": 273
+        "zeile": 293
       }
     ],
     "tests": [

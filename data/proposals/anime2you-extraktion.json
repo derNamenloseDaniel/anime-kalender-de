@@ -2719,6 +2719,11 @@
       "am": "2026-12-03",
       "vorschlaege": 0
     },
+    "1079672": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1079724": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -2944,6 +2949,10 @@
       "am": "2026-12-04",
       "vorschlaege": 0
     },
+    "1080935": {
+      "am": "2026-12-10",
+      "vorschlaege": 2
+    },
     "1080949": {
       "am": "2026-12-05",
       "vorschlaege": 0
@@ -2999,6 +3008,11 @@
     "1081194": {
       "am": "2026-12-06",
       "vorschlaege": 0
+    },
+    "1081227": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1081262": {
       "am": "2026-12-06",
@@ -3231,9 +3245,22 @@
       "am": "2026-12-09",
       "vorschlaege": 0
     },
+    "1082873": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
+    },
     "1082946": {
       "am": "2026-12-09",
       "vorschlaege": 2
+    },
+    "1082947": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1082964": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
     },
     "1082972": {
       "am": "2026-12-09",
@@ -3253,6 +3280,29 @@
     },
     "1083096": {
       "am": "2026-12-09",
+      "vorschlaege": 1
+    },
+    "1083148": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083193": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083217": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083239": {
+      "am": "2026-12-10",
+      "vorschlaege": 2
+    },
+    "1083265": {
+      "am": "2026-12-10",
       "vorschlaege": 1
     }
   },
@@ -25398,6 +25448,132 @@
       "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
       "veroeffentlicht": "2026-12-09",
       "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Higurashi GOU",
+      "zitat": "»Higurashi GOU« startet demzufolge am 28. Dezember 2026 und läuft fortan jeden Montag ab 21:45 Uhr in Doppelfolgen auf ProSieben FUN.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-28",
+      "uhrzeit": "21:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "jeden Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1082964",
+      "artikel": "»Higurashi«-Fortsetzung bald wieder im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1082964/prosieben-fun-wiederholt-higurashi-gou/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Arte",
+      "zitat": "Die Komplettbox, die alle zwölf Episoden auf Deutsch und Japanisch mit Untertiteln auf drei Blu-rays beinhaltet, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären Handel erhältlich.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-01-22",
+      "uhrzeit": null,
+      "anbieter": "polyband-Shop",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080935",
+      "artikel": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
+      "quelle": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Arte",
+      "zitat": "Die Komplettbox, die alle zwölf Episoden auf Deutsch und Japanisch mit Untertiteln auf drei Blu-rays beinhaltet, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären Handel erhältlich.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "regulären Handel",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080935",
+      "artikel": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
+      "quelle": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "Die beiden Streaming-Dienste Crunchyroll und Disney+ zeigen die Fortsetzung im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der Artikel nennt den 10. Januar 2027 nur für die japanische TV-Ausstrahlung, nicht ausdrücklich für den Simulcast bei Crunchyroll.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083239",
+      "artikel": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "Die beiden Streaming-Dienste Crunchyroll und Disney+ zeigen die Fortsetzung im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der Artikel nennt den 10. Januar 2027 nur für die japanische TV-Ausstrahlung, nicht ausdrücklich für den Simulcast bei Disney+.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083239",
+      "artikel": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "One Punch Man",
+      "zitat": "Die ersten zwölf Folgen wurden im Herbst 2025 ausgestrahlt und sind bei Crunchyroll bereits auf Deutsch und Japanisch verfügbar. Die restlichen 13 Episoden werden ab dem 9. Januar 2027 im Simulcast gezeigt.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Deutsche Sprachfassung für die Fortsetzung nicht ausdrücklich bestätigt, nur für die ersten 12 Folgen genannt.",
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1083265",
+      "artikel": "Dritte »One Punch Man«-Staffel erhält sechs Bonusepisoden + Teaser",
+      "quelle": "https://www.anime2you.de/news/1083265/dritte-one-punch-man-staffel-erhaelt-bonusepisoden/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
     }
   ]
 }

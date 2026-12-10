@@ -38,5 +38,7 @@ erwarte('Bereich 1 bis 3 an der Vorschau zu Folge 3 (Anfang falsch, Ende gleich)
 erwarte('Vorschau ohne -de: Zugang Abo bleibt ein Befund', gruende([titel(900018, heil({ url: OHNE_DE, zugang: 'abo', dubRanges: undefined }))]), ['900018: Zugang „abo“ statt kostenlos'])
 erwarte('zwei Fehler an einem Weg, einer am Nachbartitel: drei Zeilen in Reihenfolge', gruende([titel(900019, heil({ zugang: 'abo', dubRanges: undefined }), heil()), titel(900020, heil({ zugang: 'abo' }))]), ['900019: Zugang „abo“ statt kostenlos', '900019: Adresse endet auf -de, aber kein deutscher Bereich (Sprache bliebe offen)', '900020: Zugang „abo“ statt kostenlos'])
 
+erwarte('der Befund nennt die Adresse des Wegs, nicht die des Nachbarwegs', vorschauBefunde([titel(900022, heil(), heil({ url: `${VORSCHAU}2`, zugang: 'abo' }))]).map((b) => b.url), [`${VORSCHAU}2`])
+
 console.log(verletzt ? `\nVERSTÖSSE: ${verletzt}` : '\nalle Fälle ok')
 process.exit(verletzt ? 1 : 0)

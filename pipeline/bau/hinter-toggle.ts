@@ -1,5 +1,6 @@
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { log } from '../lib/util.ts'
+import { loadSynchroVonHand } from '../lib/curated.ts'
 import { nurOmuTitel } from './omu-ohne-termin.ts'
 import { anisearchNurKatalog } from './anisearch-titel.ts'
 import { ausgestrahltOhneBeleg, keineSynchroGilt, ohneSynchroVonHand } from './ohne-beleg.ts'
@@ -32,6 +33,10 @@ import { ausgestrahltOhneBeleg, keineSynchroGilt, ohneSynchroVonHand } from './o
  *
  * Ein Titel mit Terminen, die alle nur Originalton nennen (`nurOmuTitel`), wandert ebenfalls und nimmt seine Termine mit
  * (Daniel, 26.10.2026): Nächste Folge und Folgenzähler liefen sonst, als gäbe es eine deutsche Fassung. Deutsche Sprechrollen halten ihn drin.
+ *
+ * **Ein Handbeleg (`data/synchro-von-hand.yaml`, zwei Quellen) hält ihn ebenfalls drin, gegen jede Ableitung** (N-48, 162314: ein Sonderteil 2023
+ * ohne Weg mit belegter Synchro wanderte trotz Handbeleg hinter den Toggle). Nur ein Hand-Nein (`ohne-synchro-von-hand.yaml`) schlägt ihn; dann
+ * nennt der Bau die Kennung (`ueberstimmteHandbelege`), damit der Widerspruch zweier Handdateien nicht still bleibt.
  */
 export function verschiebeHinterToggle({ titles, releases, jpStart, mitStimmen, heuteIso }: {
   titles: Map<number, Title>
@@ -44,7 +49,9 @@ export function verschiebeHinterToggle({ titles, releases, jpStart, mitStimmen, 
   const verschoben: Title[] = []
   const handNein = new Set([...ohneSynchroVonHand(), ...anisearchNurKatalog()])
   const nurOmu = nurOmuTitel(titles, releases)
+  const handBelegt = new Set(loadSynchroVonHand().map((e) => e.anilistId))
   for (const id of [...titles.keys()]) {
+    if (handBelegt.has(id) && !handNein.has(id)) continue
     if (nurOmu.has(id) && !mitStimmen.has(id)) {
       verschoben.push(titles.get(id)!)
       titles.delete(id)
@@ -68,8 +75,15 @@ export function verschiebeHinterToggle({ titles, releases, jpStart, mitStimmen, 
     titles.delete(id)
   }
   entferneTermineVon(new Set(verschoben.map((t) => t.id)), releases)
+  const ueberstimmt = ueberstimmteHandbelege(verschoben, handBelegt)
+  if (ueberstimmt.length) log(`${ueberstimmt.length} Handbeleg(e) von einem Hand-Nein überstimmt, Titel hinter dem Toggle: ${ueberstimmt.join(', ')}`)
   if (verschoben.length) log(`${verschoben.length} Titel hinter den Toggle verschoben: japanische Ausstrahlung steht noch aus oder keine deutsche Fassung belegt`)
   return verschoben
+}
+
+/** Kennungen der verschobenen Titel mit Handbeleg; das kann nur ein Hand-Nein bewirkt haben (der Handbeleg hält sie sonst drin). Aufsteigend. */
+export function ueberstimmteHandbelege(verschoben: Title[], handBelegt: Set<number>): number[] {
+  return verschoben.map((t) => t.id).filter((id) => handBelegt.has(id)).sort((a, b) => a - b)
 }
 
 /** Nimmt die Releases der verschobenen Titel aus der Liste selbst; sonst verweist ein Release auf einen Titel, den es im Hauptbestand nicht mehr gibt. */

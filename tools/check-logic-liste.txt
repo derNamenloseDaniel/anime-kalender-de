@@ -385,6 +385,8 @@ pipeline/check-handbeleg-anbieter-zaehlung.ts
 pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
+pipeline/check-handbeleg-hinter-toggle.ts
+pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
 pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts
@@ -1052,6 +1054,7 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-namen.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs
 tools/prtext-im-baum.mjs
@@ -1084,3 +1087,4 @@ pipeline/check-folgentitel-gegenprobe.ts
 tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts
 pipeline/check-digest-betreff.ts
+pipeline/check-sammel-staffel-unklar.ts

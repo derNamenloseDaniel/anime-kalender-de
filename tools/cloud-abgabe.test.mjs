@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 import { ENDZEILE, abgabe, codeZweigKandidaten, hatNachtrag, lauf, liesPrText, nachtragKopf, uebergabeLoeschen } from './cloud-abgabe.mjs'
-import { echteWelt } from './cloud-abgabe-welt.mjs'
+import { echteWelt, ausgabeSchreiben } from './cloud-abgabe-welt.mjs'
 
 let fehler = 0
 let anzahl = 0
@@ -594,7 +594,7 @@ gleich('uebergabeLoeschen: anderer Stand → bleibt', (() => { const w = mitUebe
   gleich('ausgabe: Zeile name=wert je Aufruf, angehängt', readFileSync(datei, 'utf8'), `uebergabe-sha=${SHA_B}\nzweite=x\n`)
   pruefe('ausgabe: Wert mit Zeilenumbruch wirft (keine eingeschleusten Ausgaben)', wirft(() => mitDatei.ausgabe('a', 'x\nb=1')) && readFileSync(datei, 'utf8').split('\n').length === 3)
   rmSync(datei, { force: true })
-  pruefe('ausgabe: ohne GITHUB_OUTPUT still, keine Datei', !wirft(() => echteWelt({ ausfuehren, repo: R, ausgabeDatei: undefined }).ausgabe('a', 'b')))
+  pruefe('ausgabe: ohne Datei (undefined, leer) still, wirft nicht', !wirft(() => ausgabeSchreiben(undefined, 'a', 'b')) && !wirft(() => ausgabeSchreiben('', 'a', 'b')))
 }
 
 // --- Prozess: Exit-Code und Meldung -----------------------------------------------------------------------------------

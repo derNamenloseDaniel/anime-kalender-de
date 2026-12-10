@@ -219,17 +219,16 @@ export function stillstandWarnung(gemergt, unentschieden) {
 }
 
 /**
- * Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
+ * Erste Runde eines Laufs über die offenen PRs (`offene`, von `lauf` gelesen): Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
  * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
  * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Rückgabe { vorKandidaten, dirty }.
  */
-function sammleVorKandidaten(welt, trocken) {
+function sammleVorKandidaten(welt, trocken, offene) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
   const dirty = []
   let uebernahmen = 0
-  const offene = welt.offene()
   for (const pr of offene) {
     if (nurDirty(pr)) {
       dirty.push(pr)
@@ -244,7 +243,7 @@ function sammleVorKandidaten(welt, trocken) {
     }
     vorKandidaten.push(pr)
   }
-  return { vorKandidaten, dirty, offene }
+  return { vorKandidaten, dirty }
 }
 
 /**
@@ -475,7 +474,8 @@ export function unionNachzugFall(welt, pr, z) {
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
-  const { vorKandidaten, dirty, offene } = sammleVorKandidaten(welt, trocken)
+  const offene = welt.offene()
+  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, offene)
   z.offene = offene
   konfliktLabelAufraeumen(welt, offene, z)
   z.bestandRot = welt.bestandRot()

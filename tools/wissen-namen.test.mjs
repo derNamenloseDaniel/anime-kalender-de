@@ -14,6 +14,7 @@ const dateien = {
   'tools/d.ts': 'export const gammaDrei = 3\nconst $deltaX = 4\n',
 }
 const inhaltVon = (p) => dateien[p] ?? null
+assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.pfad}(${e.name})${e.datiert ? '*' : ''}`).join(' ')
 
 assert.equal(istCodeName('alphaEins'), true)
@@ -40,6 +41,7 @@ console.log('  ✓ Code-Name: camelCase, snake_case, KONSTANTE, mit Klammern; ke
 assert.deepEqual(saetze('Eins `a.b` zwei. Zwei `c`. Drei.'), ['Eins `a.b` zwei.', 'Zwei `c`.', 'Drei.'], 'Punkt im Backtick trennt nicht')
 assert.deepEqual(saetze('Das gilt z. B. für `x` und bzw. `y`. Ende.'), ['Das gilt z. B. für `x` und bzw. `y`.', 'Ende.'], 'Abkürzungen trennen nicht')
 assert.deepEqual(saetze('Wie `a`? Dann `b`! Ende.'), ['Wie `a`?', 'Dann `b`!', 'Ende.'], 'Fragezeichen und Ausrufezeichen')
+assert.deepEqual(saetze('Das `x. Y` bleibt. Dann `z`.'), ['Das `x. Y` bleibt.', 'Dann `z`.'], 'Satzende im Backtick trennt nicht')
 assert.deepEqual(saetze('Eins `a.b`. `c` zwei.'), ['Eins `a.b`.', '`c` zwei.'], 'Satzende vor einem Backtick')
 for (const k of ['bzw', 'ggf', 'vgl', 'ca', 'Nr', 'usw', 'inkl', 'evtl', 'bspw', 'Abb']) assert.equal(saetze(`Das ${k}. \`x\` gilt.`).length, 1, `Abkürzung ${k}.`)
 assert.deepEqual(saetze('| `alphaEins` | `tools/a.ts` | a | b |'), ['`alphaEins`', '`tools/a.ts`', 'a', 'b'], 'Tabellenzeile: je Zelle')
@@ -115,6 +117,7 @@ const text = [
   'Kurz `gammaDrei` in `tools/a.ts`.', // 29: datiert
   '## Version 3.12 ohne Datum',
   'Version `gammaDrei` in `tools/a.ts`.', // 31: nicht datiert
+  '## Überschrift mit `gammaDrei` in `tools/a.ts`', // 32: eine Überschrift ist kein Satz
 ].join('\n')
 assert.equal(
   z(wissenNamen(text, inhaltVon)),
@@ -167,6 +170,9 @@ try {
   const zeilen = bericht.stdout.split('\n')
   assert.ok(zeilen.includes('  docs/wissen/x.md:1 veraltet tools/a.ts (gammaDrei)'), bericht.stdout)
   assert.ok(zeilen.includes('  docs/wissen/x.md:4 veraltet tools/a.ts (deltaVier) [datierter Abschnitt]'), bericht.stdout)
+  assert.ok(zeilen.includes('  docs/wissen/x.md:6 veraltet c.ts (gammaDrei) [datierter Abschnitt]'), `reiner Dateiname, genau eine Datei: ${bericht.stdout}`)
+  assert.ok(zeilen.includes('docs/wissen/x.md: veraltet 3'), bericht.stdout)
+  assert.ok(!bericht.stdout.includes('z.ts') && !bericht.stdout.includes('d.ts') && !bericht.stdout.includes('lokal'), `kein Urteil: mehrdeutiger Name, fremder Ordner, nicht versioniert (${bericht.stdout})`)
   assert.ok(zeilen.includes('Summe: veraltet 3, davon in datierten Abschnitten 2'), bericht.stdout)
   assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   const grenzDatei = join(wegwerf, 'tools', 'wissen-namen-grenze.json')
@@ -181,9 +187,22 @@ try {
   assert.ok(lauf(wegwerf).stdout.includes('Die Grenze kann sinken'), 'darunter: Hinweis')
   assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
   assert.equal(JSON.parse(lies(grenzDatei, 'utf8')).veraltet, 3, 'festschreiben senkt auf den Stand')
+  assert.match(lies(grenzDatei, 'utf8'), /^\{\n {2}"_hinweis": "Nur durch --festschreiben gesenkt[^"]*",\n {2}"veraltet": 3\n\}\n$/, 'Format der Grenzdatei')
   writeFileSync(join(wegwerf, 'docs/wissen/x.md'), lies(join(wegwerf, 'docs/wissen/x.md'), 'utf8') + 'Noch `epsilonFuenf` in `tools/a.ts`.\n')
-  assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
-  assert.equal(JSON.parse(lies(grenzDatei, 'utf8')).veraltet, 3, 'festschreiben hebt nie')
+  writeFileSync(grenzDatei, '{ "veraltet": 3 }\n')
+  const nie = lauf(wegwerf, '--festschreiben')
+  assert.equal(nie.status, 0)
+  assert.equal(lies(grenzDatei, 'utf8'), '{ "veraltet": 3 }\n', 'festschreiben hebt nie und schreibt bei gleichem Stand nichts')
+  assert.ok(nie.stdout.includes('Grenze veraltet 3 → 3.'), nie.stdout)
+  for (const kaputt of ['{ "veraltet": "x" }', '{ "veraltet": -1 }', '{ "veraltet": 1.5 }']) {
+    writeFileSync(grenzDatei, `${kaputt}\n`)
+    const k = lauf(wegwerf)
+    assert.notEqual(k.status, 0, `kaputte Grenze ${kaputt} ist kein Grün`)
+    assert.ok(k.stderr.includes('„veraltet“ ist keine ganze Zahl ≥ 0'), k.stderr)
+  }
+  const standard = spawnSync('node', [werkzeug, '--bericht'], { encoding: 'utf8', timeout: 60000, env: Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'AK_ROOT')) })
+  assert.equal(standard.status, 0, `ohne AK_ROOT: die Wurzel des Werkzeugs (${standard.stderr})`)
+  assert.ok(standard.stdout.includes('Summe: veraltet '), standard.stdout)
   console.log('  ✓ Prozess: Bericht, Gate gegen die Grenzdatei, Festschreiben')
   // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
   const pr = join(wegwerf, 'pr')
@@ -207,10 +226,63 @@ try {
   const hoeher = lauf(pr)
   assert.equal(hoeher.status, 1, `höhere Grenze als auf der Basis: rot (${hoeher.stdout}${hoeher.stderr})`)
   assert.ok(hoeher.stderr.includes('veraltet 5 > Basis 1'), hoeher.stderr)
-  const unlesbar = lauf(wegwerf)
-  assert.equal(unlesbar.status, 1, `ohne Merge-Commit im PR-Ereignis: kein Grün (${unlesbar.stdout})`)
-  assert.ok(unlesbar.stderr.includes('Basis nicht lesbar'), unlesbar.stderr)
+  // Ohne Merge-Commit (kein Treffer, Grenze 0): kein Grün, weil die Basis fehlt.
+  const leer = join(wegwerf, 'leer')
+  for (const [n, inhalt] of Object.entries({ 'docs/wissen/x.md': 'Nichts.\n', 'tools/wissen-namen-grenze.json': '{ "veraltet": 0 }\n' })) {
+    mkdirSync(dirname(join(leer, n)), { recursive: true })
+    writeFileSync(join(leer, n), inhalt)
+  }
+  assert.equal(spawnSync('git', ['-C', leer, 'init', '-q'], { timeout: 60000 }).status, 0)
+  assert.equal(spawnSync('git', ['-C', leer, 'add', '-A'], { timeout: 60000 }).status, 0)
+  assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', leer, 'commit', '-q', '-m', 'eins'], { timeout: 60000 }).status, 0)
   ereignis = ''
+  assert.equal(lauf(leer).status, 0, 'Grenze 0 ohne Treffer ist grün')
+  ereignis = 'pull_request'
+  const unlesbar = lauf(leer)
+  assert.equal(unlesbar.status, 1, `ohne Merge-Commit im PR-Ereignis: kein Grün (${unlesbar.stdout})`)
+  assert.ok(unlesbar.stderr.includes('Basis nicht lesbar (PR-Basis: HEAD ist kein Merge-Commit (0 Elternteil(e)); das PR-Ereignis prüft den Merge-Commit.): kein Urteil möglich.'), unlesbar.stderr)
+  // Kein Git-Verzeichnis: der Fehler von git steht in der Meldung.
+  const kein = mkdtempSync(join(tmpdir(), 'wissen-namen-kein-'))
+  try {
+    const ohneGit = spawnSync('node', [werkzeug], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: kein, GITHUB_EVENT_NAME: 'pull_request', LC_ALL: 'C', GIT_CEILING_DIRECTORIES: tmpdir() } })
+    assert.equal(ohneGit.status, 1)
+    assert.ok(ohneGit.stderr.includes('not a git repository'), ohneGit.stderr)
+  } finally {
+    rmSync(kein, { recursive: true, force: true })
+  }
+  // Die Basis hat keine Grenzdatei (der PR legt sie an): kein Vergleich, es gilt nur die Grenzdatei.
+  const neu = join(wegwerf, 'neu')
+  const gn = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', neu, ...a], { timeout: 60000 }).status, 0, a.join(' '))
+  mkdirSync(join(neu, 'docs/wissen'), { recursive: true })
+  writeFileSync(join(neu, 'docs/wissen/x.md'), 'Nichts.\n')
+  assert.equal(spawnSync('git', ['-C', neu, 'init', '-q'], { timeout: 60000 }).status, 0)
+  gn('add', '-A')
+  gn('commit', '-q', '-m', 'basis')
+  gn('checkout', '-q', '-b', 'seite')
+  mkdirSync(join(neu, 'tools'), { recursive: true })
+  writeFileSync(join(neu, 'tools', 'wissen-namen-grenze.json'), '{ "veraltet": 5 }\n')
+  gn('add', '-A')
+  gn('commit', '-q', '-m', 'seite')
+  gn('checkout', '-q', '-')
+  writeFileSync(join(neu, 'README.md'), 'x\n')
+  gn('add', '-A')
+  gn('commit', '-q', '-m', 'basis weiter')
+  gn('merge', '-q', '--no-ff', '-m', 'merge', 'seite')
+  const neueDatei = lauf(neu)
+  assert.equal(neueDatei.status, 0, `Basis ohne Grenzdatei: grün (${neueDatei.stderr})`)
+  ereignis = ''
+  // Versioniert, aber von der Platte gelöscht: kein Absturz, kein Urteil.
+  const weg = join(wegwerf, 'weg')
+  for (const [n, inhalt] of Object.entries({ 'tools/a.ts': dat['tools/a.ts'], 'docs/wissen/x.md': 'Weg `gammaDrei` in `tools/a.ts`.\n' })) {
+    mkdirSync(dirname(join(weg, n)), { recursive: true })
+    writeFileSync(join(weg, n), inhalt)
+  }
+  assert.equal(spawnSync('git', ['-C', weg, 'init', '-q'], { timeout: 60000 }).status, 0)
+  assert.equal(spawnSync('git', ['-C', weg, 'add', '-A'], { timeout: 60000 }).status, 0)
+  rmSync(join(weg, 'tools/a.ts'))
+  const geloescht = lauf(weg, '--bericht')
+  assert.equal(geloescht.status, 0, geloescht.stderr)
+  assert.ok(geloescht.stdout.includes('Summe: veraltet 0,'), geloescht.stdout)
   assert.equal(lauf(pr).status, 0, 'ohne PR-Ereignis gilt nur die Grenzdatei')
   console.log('  ✓ Prozess: Basisvergleich im PR-Ereignis')
 } finally {

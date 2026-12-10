@@ -58,8 +58,7 @@ export function saetze(zeile) {
   const maske = zeile.replace(/`[^`]*`/g, (m) => `\`${'x'.repeat(m.length - 2)}\``)
   const grenzen = [0]
   for (const m of maske.matchAll(SATZENDE)) grenzen.push(m.index + 1)
-  grenzen.push(zeile.length)
-  return grenzen.slice(0, -1).map((g, i) => zeile.slice(g, grenzen[i + 1]).trim()).filter(Boolean)
+  return grenzen.map((g, i) => zeile.slice(g, grenzen[i + 1]).trim()).filter(Boolean)
 }
 
 /** Urteil zu einem Satz: `{ name, pfad }` oder null, wenn der Satz nicht eindeutig genug ist. */
@@ -87,7 +86,7 @@ export function wissenNamen(text, inhaltVon) {
     if (imZaun) return
     const h = /^(#{1,6})\s+(.*)$/.exec(zeile)
     if (h) {
-      ueberschriften = [...ueberschriften.filter((u) => u.stufe < h[1].length), { stufe: h[1].length, datum: DATUM.test(h[2]) }]
+      ueberschriften = [...ueberschriften.filter((u) => u.stufe < h[1].length), { stufe: h[1].length, datum: DATUM.test(zeile) }]
       return
     }
     const datiert = ueberschriften.some((u) => u.datum && u.stufe >= 2)
@@ -196,4 +195,4 @@ function main() {
   return 0
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) process.exitCode = main()
+if (fileURLToPath(import.meta.url) === process.argv[1]) process.exitCode = main()

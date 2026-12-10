@@ -1640,3 +1640,273 @@
       url: https://de.wikipedia.org/wiki/Girls_und_Panzer
     - name: AniList
       url: https://anilist.co/anime/202390
+
+# --- Runde 10.12.2026 (Auftrag handlung-de-1112): Cloud ohne Wikipedia/AniList-Abruf; Fakten aus der gespeicherten AniList-Beschreibung (public/data/synopses) und Websuche-Treffern, nur was zwei Quellen tragen ---
+
+- id: 204650 # Tougen Anki: Nikko Kegon Falls Arc (2026, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung von „Tougen Anki“ (2026, Studio Hibari). Seit den Kämpfen in Kyoto und Nerima sind die Schüler der Rasetsu-Akademie stärker. Yaoroshi verlässt die Schule und geht zur Oni-Brigade, die sämtliche Momotaro ausrotten will. Als Shiki erkennt, dass die Brigade auch Unbeteiligte angreift, macht er sich auf, Yaoroshi zurückzuholen. Oberhalb der Kegon-Fälle in Nikko liegt derweil ein Forschungslabor, in dem grausame Versuche laufen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/204650
+    - name: Anime Corner
+      url: https://animecorner.me/db/anime/tougen-anki-nikko-kegon-falls-arc
+
+- id: 162314 # Attack on Titan Final Season THE FINAL CHAPTERS Special 2 (2023, Special)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweiter und letzter Teil von „The Final Chapters“, dem Abschluss von „Attack on Titan“ (2023, MAPPA). Eren zieht als Urtitan mit einem riesigen Heer von Titanen auf Fort Salta zu, wo die Geflüchteten am Verzweifeln sind. Mikasa, Armin, Jean, Connie, Reiner, Pieck und Levi, die dem Vormarsch nur knapp entkommen sind, stellen sich ihm dort entgegen. Mit diesem Kampf zwischen Eren und seinen einstigen Gefährten endet die Serie.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/162314
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Attack_on_Titan_season_4
+
+- id: 146310 # Cat’s Eye – Ein Supertrio (Staffel 2, 1984–1985, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel der Serie nach dem Manga von Tsukasa Hōjō (bis 1985, Tokyo Movie Shinsha). Die Schwestern Hitomi, Rui und Ai stehlen als Cat’s Eye Kunstwerke, weil sie so ihren verschollenen Vater, einen Maler, finden wollen. Während sie in Europa nach ihm suchen, stiehlt in Tokio eine fremde Diebin unter ihrem Namen alles, was sie kriegen kann, und gefährdet mit ihrer Brutalität die Polizisten. Die echten Cat’s Eye kehren nach Japan zurück, um ihr das Handwerk zu legen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/146310
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Cat%27s_Eye_(manga)
+
+- id: 129610 # Sonic X: The Metarex Saga (2005, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Handlungsabschnitt um die Metarex aus der Serie „Sonic X“ (TMS Entertainment). Im Kampf gegen Dark Oak, den Anführer der Roboter-Rasse Metarex, löst Sonic Chaos Control aus und verteilt die Chaos Emeralds dadurch über die ganze Galaxie. Zur selben Zeit finden Tails, Amy und Cream nach einem Meteoritenschauer ein Raumschiff, das auf ihrem Planeten abgestürzt ist. An Bord der Blue Typhoon beginnt die Suche nach den Emeralds.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/129610
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Sonic_X
+
+- id: 199112 # There’s No Freaking Way I’ll Be Your Lover! Unless… ~Next Shine~ (Folgen 13–17, 2026)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung der Serie im Anschluss an Folge 12 (studio MOTHER): im November 2025 zuerst als Kinofilm in Japan, danach im Fernsehen in fünf Teilen als Folgen 13 bis 17. Renako Amaori hat sich zur Oberschule neu erfunden und gehört zur beliebtesten Clique, doch nun haben ihr Mai Oduka und Ajisai Sena ihre Liebe gestanden. Statt zu antworten, hilft sie ihrer Freundin Kaho bei einer Cosplay-Veranstaltung. Kahos Begeisterung lässt Renako fragen, was sie selbst eigentlich will.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/199112
+    - name: AniHK
+      url: https://anihk.com/en/blogs/anime-news/watanare-next-shine-theatrical-trailer-release-date
+
+- id: 129759 # Princess Principal: Crown Handler 2 (2021, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweiter Film der Reihe „Crown Handler“ (2021, Actas), der Fortsetzung von „Princess Principal“. Das Agentinnen-Team White Pigeon soll drei Cavorite-Bomben aufspüren, die aus dem Commonwealth ins Königreich geschmuggelt wurden und einen Krieg auslösen könnten. Nach einem Anschlag auf Prinz Richard nehmen Attentäter Prinzessin Mary ins Visier, die als Nächste auf den Thron folgen soll. Das Team muss sie schützen und zugleich weiter nach den Bomben suchen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/129759
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Princess_Principal:_Crown_Handler
+
+- id: 177166 # Bakugan (2023, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Neuauflage der Reihe „Bakugan“ (2023, TMS Entertainment), in den USA zuerst bei Netflix erschienen. Im Sternsystem Vestroia gibt es sechs Planeten, auf denen jeweils eine eigene Art von Bakugan lebt. Experimentelle Waffen befördern die Bakugan auf die Erde, wo die Menschen sie zunächst willkommen heißen. Als sich Jugendliche mit ihnen zusammentun, greift Angst um sich, und es kommt zur sogenannten Katastrophe.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/177166
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Bakugan_(2023)
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/233783
+
+- id: 115794 # Dino Girl Gauko Staffel 2 (2020, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel der japanischen Kinder-Comedy „Dino Girl Gauko“ (Ascension), im März 2020 bei Netflix erschienen. Außerirdische, Roboter und das Dinosauriermädchen Gauko sorgen dafür, dass Naoko und ihre Freunde in ihrer an sich normalen Stadt weiter Merkwürdiges erleben.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/115794
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Dino_Girl_Gauko
+
+- id: 170535 # Meisterdetektiv Pikachu und der verschwundene Pudding (2023, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Animierter Kurzfilm (2023, rund sechs Minuten, Polygon Pictures), veröffentlicht auf den offiziellen YouTube-Kanälen von Pokémon. Tims Pudding ist aus dem Kühlschrank verschwunden, und Tim hat Pikachu im Verdacht. Der Meisterdetektiv übernimmt den Fall, befragt unter anderem Mampfaxo und sieht sich die Aufnahmen an, die er beim Filmen seiner Morgenroutine gemacht hat.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/170535
+    - name: Bulbapedia
+      url: https://bulbapedia.bulbagarden.net/wiki/Detective_Pikachu_%26_the_Mystery_of_the_Missing_Flan
+
+- id: 188057 # Tayo Mission Ace (2016, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Kinofilm zur südkoreanischen Animationsserie um den kleinen Bus Tayo (2016). Duri verliert beim Rennen sein liebstes Spielzeugauto Ace auf der Straße. Rubby, der gerade die Straße reinigt, hält es für Abfall und wirft es auf die Müllkippe. Bis Duri, Hana und Tayo dort ankommen, ist Ace schon ins Spielzeugland gebracht worden, wo ausrangierte Spielsachen ohne Menschen zusammenleben, und die drei machen sich auf den Weg, es zurückzuholen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188057
+    - name: TMDB
+      url: https://www.themoviedb.org/movie/422032
+
+- id: 188055 # Tayo: Der Kleine Bus 2 (2011, TV-Kurzserie; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel (2011) der südkoreanischen Animationsserie um den kleinen blauen Bus Tayo. Die Serie spielt in einer an Seoul angelehnten Stadt, in der Fahrzeuge die Bewohner sind; im Mittelpunkt stehen neben Tayo die Busse Rogi, Lani und Gani.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188055
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
+
+- id: 188056 # Tayo: Der Kleine Bus 3 (2014, TV-Kurzserie; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Dritte Staffel (2014) der südkoreanischen Animationsserie um den kleinen blauen Bus Tayo. Schauplatz ist eine Stadt nach dem Vorbild von Seoul, deren Bewohner Fahrzeuge sind; Tayo erlebt seine Abenteuer zusammen mit den Bussen Rogi, Lani und Gani.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188056
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
+
+- id: 188058 # Tayo: Der kleine Bus 4 (2016, TV-Kurzserie; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Vierte Staffel (2016) der südkoreanischen Animationsserie um den kleinen blauen Bus Tayo. Sie spielt wie die früheren Staffeln in einer Stadt nach dem Vorbild von Seoul, in der Fahrzeuge leben; zu Tayos Freunden gehören die Busse Rogi, Lani und Gani.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188058
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
+
+- id: 188059 # Tayo: Der kleine Bus 5 (2018, TV-Kurzserie; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fünfte Staffel (2018) der südkoreanischen Animationsserie um den kleinen blauen Bus Tayo. Die Stadt, in der die Serie spielt, ist Seoul nachempfunden und wird von Fahrzeugen bewohnt; Tayo ist dort mit den Bussen Rogi, Lani und Gani unterwegs.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188059
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
+
+- id: 16678 # Pokémon: Evoli & seine Freunde (2013, Special)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Pikachu-Kurzfilm (2013, OLM), der in Japan zusammen mit dem 16. Pokémon-Kinofilm lief. Feelinara lädt Pikachu und seine Freunde zu einer Übernachtungsparty in sein Baumhaus ein, zu der auch Evoli und seine anderen Entwicklungen kommen. Auf dem Weg dorthin geraten die Gäste mit Folipurba und Glaziola aneinander.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/16678
+    - name: Bulbapedia
+      url: https://bulbapedia.bulbagarden.net/wiki/PK25
+
+- id: 21271 # Was ist das für ein Schlüssel, Pikachu? (2014, Special)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Pikachu-Kurzfilm (2014, OLM), der in Japan zusammen mit dem Kinofilm „Diancie und der Kokon der Zerstörung“ lief. Pikachu und Dedenne finden in einem Keller einen goldenen Schlüssel, den ihnen ein wildes Clavion abjagt. Später stecken sie den Schlüssel in ein Schlüsselloch und stürzen durch die Öffnung in eine andere Welt.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/21271
+    - name: Bulbapedia
+      url: https://bulbapedia.bulbagarden.net/wiki/PK26
+
+- id: 21270 # Pokémon: Pikachu und die Pokémon-Musiktruppe (2015, Special)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Pikachu-Kurzfilm (2015, OLM). Pikachu und andere Pokémon proben für einen gemeinsamen Musikauftritt, bei dem sie mit ihren eigenen Stimmen singen. Immer wieder kommt bei den Proben etwas dazwischen, und es bleibt fraglich, ob die Truppe rechtzeitig bereit ist.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/21270
+    - name: Bulbapedia
+      url: https://bulbapedia.bulbagarden.net/wiki/PK27
+
+- id: 10018944 # Hero Inside (2023, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Computeranimierte Serie (2023, Million Volt). Der Zeichner Scott ist verschwunden und hat in ganz San Francisco 100 Comichefte mit je einem Helden hinterlassen; wer ein Heft besitzt, kann dessen Helden herbeirufen. Der Junge Mike stößt auf das Heft „Crying Man“. Gleichzeitig gründet der Sammler Dirk O den „Council of Comics“ und bringt die Stadt in Aufruhr.
+  quellen:
+    - name: TV Tropes
+      url: https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/HeroInside
+    - name: Apple TV
+      url: https://tv.apple.com/show/umc.cmc.3mpil484b5s7xcbn7fb320akf
+
+- id: 10020252 # Bakugan: Evolutions - Elementarkämpfen entfesselt! (2022, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweiteilige Sonderfolge der Serie „Bakugan: Evolutions“ (2022, TMS Entertainment). In Los Volmos häufen sich seltsame Erscheinungen, weil Elementarenergie aus Vestroia auf die Erde dringt. Drago sieht den Ursprung in Vestroia, Dan dagegen hält die Elemental Brawlers für die Auslöser.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Bakugan:_Evolutions
+    - name: NOW
+      url: https://www.nowtv.com/watch/bakugan-evolutions/iYEQYZ6ymh22EGzx314ZZs/seasons/4/episodes/elemental-brawling-unleased-part-1-episode-41/A5EK3JYiLcaCfQqCnNZeb
+
+- id: 10020253 # Bakugan: Evolutions - Wraths Zorn (2023, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweiteilige Sonderfolge der Serie „Bakugan: Evolutions“ (2023, TMS Entertainment). Dan und seine Freunde feiern ihren Sieg und werden als Helden gefeiert, bis ein unsichtbarer Feind zuschlägt. Die Verwüstung, die er anrichtet, wird ihnen angelastet.
+  quellen:
+    - name: Bakugan Wiki
+      url: https://bakugan.fandom.com/wiki/The_Wrath_Of_Wrath
+    - name: NOW
+      url: https://www.nowtv.com/watch/bakugan-evolutions/iYEQYZ6ymh22EGzx314ZZs/seasons/4/episodes/the-wrath-of-wrath-part-1-episode-55/A5EK3JYiLcaCfQDggkXd5
+
+- id: 10014545 # Wheely: Voll durchgedreht! (2018, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Malaysischer Computeranimationsfilm (2018, Regie: Yusry Abd Halim), in dem Fahrzeuge die Bewohner einer Welt sind. Nach einem Unfall ist es mit der Rennkarriere von Wheely vorbei; ein Jahr später fährt er in Gasket City Taxi. Er verliebt sich in Bella, einen italienischen Luxuswagen, und muss sie vor einem gewaltigen Sattelschlepper retten, der eine Bande von Luxusauto-Entführern anführt.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Wheely_(film)
+    - name: IMDb
+      url: https://www.imdb.com/title/tt6157970/
+
+- id: 215520 # Die kleinen Angler (1952, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Chinesischer Kurz-Animationsfilm für Kinder (1952, rund 14 Minuten). Miaomiao und Mimi sind Katzengeschwister, aber grundverschieden: Miaomiao ist fleißig, Mimi bequem und verspielt. Als die Mutter mit beiden am Fluss angeln geht, bleibt Miaomiao bei der Sache, während Mimi Schmetterlingen und Libellen hinterherläuft.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/215520
+    - name: MyAnimeList
+      url: https://myanimelist.net/anime/43342
+    - name: AnimeOshi
+      url: https://www.animeoshi.com/series/xiaomao-diaoyu
+
+- id: 10016095 # Hyperventilation (2017, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Südkoreanische Kurz-Animation (2017, sechs Folgen von etwa zwei Minuten) nach dem gleichnamigen Manhwa. Lee Myeongyi ist wegen seiner kranken Lunge in der Schule ein Außenseiter; nur Klassensprecher Han Seonho behandelt ihn freundlich. Neun Jahre danach geht Myeongyi zum Klassentreffen, vor allem in der Hoffnung, Seonho dort wiederzusehen.
+  quellen:
+    - name: MyAnimeList
+      url: https://myanimelist.net/anime/40491
+    - name: Yaoi Wiki
+      url: https://yaoi.fandom.com/wiki/Hyperventilation
+
+- id: 10017352 # Super Wings: Staffel 6 (2022, TV; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Sechste Staffel (2022) der Animationsserie „Super Wings“. Das Düsenflugzeug Jett bringt Kindern überall auf der Welt Pakete und holt andere Super Wings dazu, wenn es unterwegs Schwierigkeiten gibt.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Super_Wings
+    - name: Rotten Tomatoes
+      url: https://www.rottentomatoes.com/tv/super_wings/s06

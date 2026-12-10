@@ -72,6 +72,12 @@ try {
   assert.match(r.stdout, /^OK   900002 /)
   assert.ok(!r.stdout.includes('PRÜFEN'))
 
+  // 4b. Eine Zahl, die nur im Quelltext steht (nicht in der Karte), ist belegt.
+  karte(900005, { quellen: [{ name: 'Quelle Z', text: 'Es gibt 13 Folgen und viele Wege.' }] })
+  r = lauf('900005', text('h.txt', 'Die Serie umfasst 13 Folgen auf ihrem Weg durch das Land.'))
+  assert.match(r.stdout, /^OK   900005 /, r.stdout)
+  assert.ok(!r.stdout.includes('PRÜFEN'))
+
   // 5. Folgenzahl, der eine Quelle widerspricht: die Zahl darf nicht stehen, auch wenn die Karte sie nennt.
   karte(900003, { md: 'Katalog: 24 Folgen.', quellen: [QUELLE_FERN], widerspruch: { katalog: 24, quellen: [{ name: 'AniList', wert: 26 }, { name: 'Wikipedia', wert: 25 }] } })
   r = lauf('900003', text('e.txt', 'Die Serie umfasst 24 Folgen voller Abenteuer in der Ferne.'))

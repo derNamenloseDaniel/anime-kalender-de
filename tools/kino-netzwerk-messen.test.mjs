@@ -23,7 +23,7 @@ const ANTWORTEN = {
   '/xajax/z': auffuellen('nichts', 512), // kb 0,5, nicht gesperrt (nur Pfade, die damit beginnen)
   '/req/b': auffuellen('Synchron', 512), // über ein Request-Objekt geholt, deutsch über „synchron“
   '/klein': 'kurz', // kb 0
-  '/s/de': auffuellen('Die de Fassung läuft', 300),
+  '/s/de': auffuellen('Die de neue Fassung läuft', 300),
   '/s/subtitled': auffuellen('Film subtitled', 300),
   '/s/wort': auffuellen('verde Fassung und code fassung', 300),
   '/grenze/unten': 'u'.repeat(250), // 250 / 102,4 = 2,44 → 0,2: nicht über 0,2
@@ -120,6 +120,13 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
       x.addEventListener('load', () => ok(x.responseText))
       x.send()
     })), 'kurz', 'XMLHttpRequest liefert den Text unverändert')
+    // Zusätzliche Parameter von open() (hier: synchron) bleiben erhalten; die Antwort liegt sofort vor.
+    assert.equal(await c.s.evaluate(() => {
+      const x = new XMLHttpRequest()
+      x.open('GET', '/klein', false)
+      x.send()
+      return x.responseText
+    }), 'kurz', 'synchroner XMLHttpRequest')
     await c.schliessen()
 
     // 4. Eine Antwort, deren Text nicht lesbar ist (der Strom bricht ab): sie zählt als Abruf, taucht aber nicht unter „mit Inhalt“ auf, die Seite bekommt die Antwort trotzdem.

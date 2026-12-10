@@ -11,7 +11,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium, devices } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 
 const skript = join(dirname(fileURLToPath(import.meta.url)), 'handy-tempo.mjs')
@@ -20,15 +20,17 @@ const SEITE = `<!doctype html><html><head><meta charset="utf-8"><meta name="view
 <body>
 <div role="toolbar">
   <button id="monat">Monat</button><button id="woche">Woche</button>
-  <button aria-label="Nächster Zeitraum">&gt;</button><button aria-label="Voriger Zeitraum">&lt;</button>
+  <button aria-label="Nächster Zeitraum" id="vor">&gt;</button><button aria-label="Voriger Zeitraum">&lt;</button>
   <button aria-controls="ak-filter" id="fb">Filter</button>
 </div>
 <div id="ak-filter" hidden>Filter</div>
-<div id="raum"></div>
+<div id="raum"></div><div id="rest"></div>
 <div class="karte" style="padding:20px"><span class="ak-oeffnen">Titel</span></div>
 <div id="panel" hidden><button>Schließen</button></div>
 <script>
 const $ = (id) => document.getElementById(id)
+if (innerWidth !== 412) $('rest').innerHTML = '<b></b>'.repeat(5)
+$('vor').onclick = () => { $('rest').appendChild(document.createElement('s')) }
 $('monat').onclick = () => { $('raum').innerHTML = '<i></i>'.repeat(10) }
 $('woche').onclick = () => { $('raum').innerHTML = '' }
 $('fb').onclick = () => {
@@ -36,10 +38,12 @@ $('fb').onclick = () => {
   if (f.hidden) { const t = performance.now(); while (performance.now() - t < 120); }
   f.hidden = !f.hidden
 }
-document.querySelector('.karte').onclick = () => { $('panel').hidden = false }
+document.querySelector('.karte').onclick = () => { /*CPU*/ $('panel').hidden = false }
 document.querySelector('#panel button').onclick = () => { $('panel').hidden = true }
 </script></body></html>`
 
+const CPU_LAST = 'let x = 0; for (let i = 0; i < 3e6; i++) x += Math.sqrt(i); window.__x = x;'
+const SEITE_CPU = SEITE.replace('/*CPU*/', CPU_LAST)
 const ZEILEN = ['Woche → Monat', 'Monat → Woche', 'Woche vor', 'Woche zurück', 'Filter auf', 'Filter zu', 'Panel auf', 'Panel zu']
 const ZEILE = /^(.{14}) Reaktion +(\d+) ms · stabil +(\d+) ms \((\d+)–(\d+)\) · lange Tasks (\d+) \(Σ (\d+), max (\d+) ms\) · Knoten (\d+)$/
 
@@ -49,11 +53,14 @@ if (browserDa('handy-tempo.test', chromium)) {
     const dist = join(wurzel, 'dist')
     mkdirSync(dist)
     writeFileSync(join(dist, 'index.html'), SEITE)
+    const distCpu = join(wurzel, 'dist-cpu')
+    mkdirSync(distCpu)
+    writeFileSync(join(distCpu, 'index.html'), SEITE_CPU)
     const lauf = (...args) => spawnSync(process.execPath, [skript, ...args], { cwd: wurzel, encoding: 'utf8', timeout: 240000 })
 
     // Fest: Knotenzahl der Seite ohne Aktion (gezählt im Browser, nicht aus dem Werkzeug).
     const browser = await chromium.launch()
-    const probe = await browser.newPage()
+    const probe = await (await browser.newContext({ ...devices['Pixel 7'] })).newPage()
     await probe.setContent(SEITE)
     const basis = await probe.evaluate(() => document.getElementsByTagName('*').length)
     await browser.close()
@@ -70,7 +77,7 @@ if (browserDa('handy-tempo.test', chromium)) {
     assert.equal(kopf, `${dist} · Pixel 7 · 2× CPU · 1 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
     assert.deepEqual(zeilen.map((m) => m[1].trim()), ZEILEN, 'acht Aktionen in fester Reihenfolge')
     const knoten = zeilen.map((m) => Number(m[9]))
-    assert.deepEqual(knoten, [basis + 10, basis, basis, basis, basis, basis, basis, basis], 'Knoten nach jeder Aktion: nur der Monat legt zehn an')
+    assert.deepEqual(knoten, [basis + 10, basis, ...Array(6).fill(basis + 1)], 'Knoten nach jeder Aktion: der Monat legt zehn an, „Woche vor“ hängt je Lauf einen an')
     const lange = zeilen.map((m) => Number(m[6]))
     assert.deepEqual(lange, [0, 0, 0, 0, 1, 0, 0, 0], 'nur „Filter auf“ hat einen langen Task')
     const f = zeilen[4]
@@ -85,7 +92,17 @@ if (browserDa('handy-tempo.test', chromium)) {
     const zweiter = auswerten(r.stdout)
     assert.equal(zweiter.kopf, `${dist} · Pixel 7 · 4× CPU · 5 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
     assert.deepEqual(zweiter.zeilen.map((m) => Number(m[6])), [0, 0, 0, 0, 1, 0, 0, 0], 'bei fünf Läufen derselbe Median der langen Tasks')
-    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[9])), [basis + 10, basis, basis, basis, basis, basis, basis, basis])
+    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[9])), [basis + 12, basis + 2, ...Array(6).fill(basis + 3)], 'Median über fünf Läufe (angehängte Knoten 0 bis 4 bzw. 1 bis 5)')
+
+    // 3. Die Drosselung wirkt: dieselbe Rechenarbeit (Panel öffnen) dauert bei 20× CPU deutlich länger als bei 1× (Stabil-Zeit der Zeile „Panel auf“).
+    const stabil = (drossel) => {
+      const lauf3 = lauf('--dist', join(wurzel, 'dist-cpu'), '--n', '1', '--drossel', String(drossel))
+      assert.equal(lauf3.status, 0, lauf3.stderr)
+      return Number(auswerten(lauf3.stdout).zeilen[6][3])
+    }
+    const ohneDrossel = stabil(1)
+    const mitDrossel = stabil(20)
+    assert.ok(mitDrossel >= 2 * ohneDrossel, `Stabil-Zeit bei 20× (${mitDrossel} ms) mindestens doppelt so lang wie bei 1× (${ohneDrossel} ms)`)
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

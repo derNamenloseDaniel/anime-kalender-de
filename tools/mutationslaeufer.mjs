@@ -23,7 +23,7 @@
  * Stand davor; Neues oder Geändertes wird zurückgesetzt (nur diese Pfade) und gilt als Fehler des Laufs (Exit 1, Zeile „schreibt in data/“).
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
-import { execFileSync, spawn } from "node:child_process"
+import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
 import { join, resolve, win32 } from "node:path"
@@ -250,16 +250,15 @@ export function ueberlebendeZeile(zeilen) {
 // Datenwache (N-38, 10.12.2026): ein Mutant, der Pfad-Wurzeln (AK_ROOT o. ä.) verändert, ließ den Test in die echte `data/` schreiben
 // (PR 6423: `data/cr-vorschlaege.json`). Nach jedem Mutanten vergleicht der Läufer `git status` von `data/` mit dem Stand davor.
 // Kleinere Lösung als eine Wegwerf-Wurzel je Testlauf (die der Test selbst setzen müsste): wirkt für jede Liste, braucht nur git.
-const gitStatusDaten = (cwd) => execFileSync("git", ["status", "--porcelain", "-z", "-uall", "--", "data/"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 60000 })
+const gitStatusDaten = (cwd) => {
+  const r = spawnSync("git", ["status", "--porcelain", "-z", "-uall", "--", "data/"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 60000 })
+  return r.status === 0 ? r.stdout : null
+}
 
 // Pfad -> { xy, bytes } der geänderten oder neuen Dateien unter data/; null, wenn cwd kein git-Arbeitsverzeichnis ist (dann keine Wache).
 export function leseDatenStand(cwd, git = gitStatusDaten) {
-  let roh
-  try {
-    roh = git(cwd)
-  } catch {
-    return null
-  }
+  const roh = git(cwd)
+  if (roh === null) return null
   const stand = new Map()
   const eintraege = roh.split("\0").filter((e) => e !== "")
   for (let i = 0; i < eintraege.length; i++) {

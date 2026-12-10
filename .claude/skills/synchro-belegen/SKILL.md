@@ -20,6 +20,7 @@ description: "Deutsche Synchro eines Titels belegen: Quellenreihenfolge, Suche �
 **Berichtsmuster je Titel:** Quellen mit URL, Zitat ≤ 12 Wörter, Abrufdatum, Gegenprobe, **Liste der nicht erreichten Quellen**.
 
 **Wann ein Lauf zählt (Daniel, 09.10.2026)**
+- **Erster Schritt in der Cloud (10.12.2026):** Erreichbarkeit von `www.anime2you.de` bzw. `api.anisearch.de` per curl messen; beide 403 → Lauf endet mit Befund „nicht erreichbar“, Zusammenfassungen der Websuche sind nur Spur (`docs/wissen/maengel.md`, Abschnitt vom 10.12.2026).
 - Sauberer Lauf ohne Beleg und ohne Widerlegung = verwertbarer Befund „geprüft, nichts gefunden": Stufe bleibt, Wiedervorlage mit Datum.
 - Lauf mit blockierten oder fehlgeschlagenen Aufrufen (Cloudflare, 429, Timeout) = nicht verwertbar: Nichtauskunft ist kein Befund, Wiederholung auf anderem Weg.
 

@@ -95,7 +95,7 @@ const quelle08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), '
 const stelle = (s: string): number => quelle08.indexOf(s)
 pruefe('der Aufruf steht hinter den Feed-Meldungen und vor den Eigenen Titeln', stelle('releases.push(...ausMeldungen)') >= 0 && stelle('termineAusClaude(titles, releases)') > stelle('releases.push(...ausMeldungen)') && stelle('termineAusClaude(titles, releases)') < stelle('termineAusEigenen(ladeEigeneTitel(), releases)'))
 pruefe('die Termine werden in `releases` aufgenommen', quelle08.includes('releases.push(...ausClaude.releases)'))
-pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, ausClaude.nichtZugeordnet)'))
+pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklar])'))
 
 console.log('\nFolgeläufe („Tag 2“): der Bau rechnet bei jedem Lauf neu')
 const lauf = (v: GespeicherterVorschlag[], vorhanden: Release[] = [], hoechstens?: number) => uebernahmeAus({ vorschlaege: v, titel: [mononoke], vorhanden, heute: '2026-12-05', hoechstens })

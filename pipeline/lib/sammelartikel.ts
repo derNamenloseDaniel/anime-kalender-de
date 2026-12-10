@@ -234,7 +234,7 @@ export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | und
   return anbieter.includes('prime video') && anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
 }
 
-const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
+export const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
   [...new Set([...e.stream.map((s) => ANBIETER[s.toLowerCase()]), anbieterDesArtikels].filter((p): p is string => Boolean(p)))]
 
 /** Zählt je Grund, wie viele Einträge eines Sammelartikels nicht übernommen werden (fürs Laufprotokoll). */

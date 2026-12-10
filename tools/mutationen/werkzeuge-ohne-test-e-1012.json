@@ -507,8 +507,8 @@
  {"name":"filter-tempo: Spitze nicht an das Urteil gegeben","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":66,"suche":"urteil(zeilen, GRENZE, SPITZE)","ersetze":"urteil(zeilen, GRENZE)"}],"tests":["node tools/filter-tempo.test.mjs"]},
  {"name":"filter-tempo: Grenze nicht an das Urteil gegeben","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":66,"suche":"urteil(zeilen, GRENZE, SPITZE)","ersetze":"urteil(zeilen, undefined, SPITZE)"}],"tests":["node tools/filter-tempo.test.mjs"]},
  {"name":"filter-tempo: Urteilszeile fehlt","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":67,"suche":"console.log(u.zeile)","ersetze":""}],"tests":["node tools/filter-tempo.test.mjs"]},
- {"name":"filter-tempo: Exit immer 0","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":68,"suche":"u.ok ? 0 : 1","ersetze":"0"}],"tests":["node tools/filter-tempo.test.mjs"]},
- {"name":"filter-tempo: Exit immer 1","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":68,"suche":"u.ok ? 0 : 1","ersetze":"1"}],"tests":["node tools/filter-tempo.test.mjs"]},
- {"name":"filter-tempo: Fehler wird nicht gemeldet","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":72,"suche":"console.error(e)","ersetze":""}],"tests":["node tools/filter-tempo.test.mjs"]},
- {"name":"filter-tempo: Fehler endet mit Exit 0","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":73,"suche":"process.exit(1)","ersetze":"process.exit(0)"}],"tests":["node tools/filter-tempo.test.mjs"]}
+ {"name":"filter-tempo: Exit immer 0","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":70,"suche":"u.ok && f.ok ? 0 : 1","ersetze":"0"}],"tests":["node tools/filter-tempo.test.mjs"]},
+ {"name":"filter-tempo: Exit immer 1","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":70,"suche":"u.ok && f.ok ? 0 : 1","ersetze":"1"}],"tests":["node tools/filter-tempo.test.mjs"]},
+ {"name":"filter-tempo: Fehler wird nicht gemeldet","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":74,"suche":"console.error(e)","ersetze":""}],"tests":["node tools/filter-tempo.test.mjs"]},
+ {"name":"filter-tempo: Fehler endet mit Exit 0","aenderungen":[{"datei":"tools/filter-tempo.mjs","zeile":75,"suche":"process.exit(1)","ersetze":"process.exit(0)"}],"tests":["node tools/filter-tempo.test.mjs"]}
 ]

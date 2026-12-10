@@ -1,0 +1,1014 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": []
+  },
+  {
+    "name": "shared/titles.ts:26 Regel „The Final Season“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bThe Final Season\\b/gi",
+        "ersetze": "/\\bThe Final Seasonx\\b/gi",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:26 Ersatz „Die finale Staffel“ → „Die Staffel“",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'Die finale Staffel'",
+        "ersetze": "'Die Staffel'",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:26 Flag i entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bThe Final Season\\b/gi",
+        "ersetze": "/\\bThe Final Season\\b/g",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:27 Regel „Final Season“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bFinal Season\\b/gi",
+        "ersetze": "/\\bFinal Seasonx\\b/gi",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:27 Ersatz „Finale Staffel“ → „Finale Season“",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'Finale Staffel'",
+        "ersetze": "'Finale Season'",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:27 Flag i entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bFinal Season\\b/gi",
+        "ersetze": "/\\bFinal Season\\b/g",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Regel „Seasons N & M“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bSeasons\\s+",
+        "ersetze": "/\\bSeasonsx\\s+",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Trennzeichen „and“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:&|and|\\+|–|-)",
+        "ersetze": "(?:&|\\+|–|-)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Trennzeichen „+“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:&|and|\\+|–|-)",
+        "ersetze": "(?:&|and|–|-)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Trennzeichen „–“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:&|and|\\+|–|-)",
+        "ersetze": "(?:&|and|\\+|-)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Trennzeichen „-“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:&|and|\\+|–|-)",
+        "ersetze": "(?:&|and|\\+|–)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Trennzeichen „&“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:&|and|\\+|–|-)",
+        "ersetze": "(?:and|\\+|–|-)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Leerraum vor Trennzeichen Pflicht",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(\\d+)\\s*(?:&",
+        "ersetze": "(\\d+)\\s+(?:&",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:30 Ersatz „Staffeln $1 & $2“ → „-“",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'Staffeln $1 & $2'",
+        "ersetze": "'Staffeln $1 - $2'",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:31 Regel „2nd Season“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\b(\\d+)(?:st|nd|rd|th)",
+        "ersetze": "/\\b(\\d+)x(?:st|nd|rd|th)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:31 Endung „st“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:st|nd|rd|th)",
+        "ersetze": "(?:nd|rd|th)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:31 Endung „nd“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:st|nd|rd|th)",
+        "ersetze": "(?:st|rd|th)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:31 Endung „rd“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:st|nd|rd|th)",
+        "ersetze": "(?:st|nd|th)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:31 Endung „th“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(?:st|nd|rd|th)",
+        "ersetze": "(?:st|nd|rd)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:32 Regel „Season N“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bSeason\\s+(\\d+)",
+        "ersetze": "/\\bSeasonx\\s+(\\d+)",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:32 Zahl nur einstellig",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "Season\\s+(\\d+)\\b",
+        "ersetze": "Season\\s+(\\d)\\b",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:32 Flag i entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bSeason\\s+(\\d+)\\b/gi",
+        "ersetze": "/\\bSeason\\s+(\\d+)\\b/g",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:35 Regel „Part N“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bPart\\.?",
+        "ersetze": "/\\bPartx\\.?",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:35 Punkt-Variante „Part.2“ entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "Part\\.?\\s*(\\d+)",
+        "ersetze": "Part\\s*(\\d+)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:35 Leerraum Pflicht („Part2“)",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "Part\\.?\\s*(\\d+)",
+        "ersetze": "Part\\.?\\s+(\\d+)",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:35 Ersatz „Teil“ → „Part“",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'Teil $1'",
+        "ersetze": "'Part $1'",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:53 Regel „Cour N“ wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\bCour\\s+",
+        "ersetze": "/\\bCourx\\s+",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:53 Ersatz „Teil“ → „Cour“",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'Teil $1'",
+        "ersetze": "'Cour $1'",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Regel Staffel–Teil wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\b(Staffel\\s+\\d+)",
+        "ersetze": "/\\b(Staffelx\\s+\\d+)",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Bindestrich „-“ nicht erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "[-–—]?",
+        "ersetze": "[–—]?",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Gedankenstrich „–“ nicht erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "[-–—]?",
+        "ersetze": "[-—]?",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Geviertstrich „—“ nicht erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "[-–—]?",
+        "ersetze": "[-–]?",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Ersatz ohne Strich",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "'$1 - $2'",
+        "ersetze": "'$1 $2'",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:63 Teil-Zahl nicht erfasst",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(Teil\\s+\\d+)",
+        "ersetze": "(Teil)",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:64 Leerraum-Regel wirkungslos",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\s{2,}/g",
+        "ersetze": "/\\s{2,}x/g",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:64 erst ab drei Leerzeichen",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "/\\s{2,}/g",
+        "ersetze": "/\\s{3,}/g",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:65 trim entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": ".trim()",
+        "ersetze": "",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 Wort „Season“ nicht mehr erkannt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "(Staffel|Season)",
+        "ersetze": "(Staffel)",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 schließende Klammer nicht mehr erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "1\\)?\\s*$",
+        "ersetze": "1\\s*$",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 öffnende Klammer nicht mehr erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "\\(?(Staffel",
+        "ersetze": "(Staffel",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 Strich nicht mehr erlaubt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "[–—-]?",
+        "ersetze": "[–—]?",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 Ende nicht mehr verankert („Season 10“)",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "1\\)?\\s*$",
+        "ersetze": "1\\)?\\s*",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/titles.ts:600 Staffel 1 → Staffel 2 entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/titles.ts",
+        "suche": "Season)\\s*1",
+        "ersetze": "Season)\\s*2",
+        "zeile": 600
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-titles-eindeutschen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Release",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "[e.releaseSlug, e.date,",
+        "ersetze": "[e.date,",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Datum",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "e.releaseSlug, e.date,",
+        "ersetze": "e.releaseSlug,",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Uhrzeit",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "e.time ?? '', ",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Sprache",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "e.sprache ?? '', ",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Zweitanbieter",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "e.zweitanbieter ? `${e.zweitanbieter.erster}${e.zweitanbieter.seit}` : '', ",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne erster Anbieter",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "`${e.zweitanbieter.erster}${e.zweitanbieter.seit}`",
+        "ersetze": "`${e.zweitanbieter.seit}`",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Erstdatum",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "`${e.zweitanbieter.erster}${e.zweitanbieter.seit}`",
+        "ersetze": "`${e.zweitanbieter.erster}`",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Premiere",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "!!e.premiere, ",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Schätzung des Datums",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "!!e.estimated, ",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:12 Schlüssel ohne Schätzung der Uhrzeit",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": ", !!e.timeEstimated",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:14 zusammenfassbar: Release-Art nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "e.releaseType === 'weekly' && ",
+        "ersetze": "",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:14 zusammenfassbar: Release-Art „weekly“ → „batch“",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "'weekly'",
+        "ersetze": "'batch'",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:14 zusammenfassbar: Folgennummer nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "!!e.episode && ",
+        "ersetze": "",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:14 zusammenfassbar: Sichtung nicht ausgeschlossen",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": " && !e.sichtung",
+        "ersetze": "",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:14 zusammenfassbar: Ausgebliebenes nicht ausgeschlossen",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": " && !istAusgeblieben(e)",
+        "ersetze": "",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:24 Sortierung nach Folge entfernt",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "[...events].sort((a, b) => (a.episode ?? 0) - (b.episode ?? 0))",
+        "ersetze": "[...events]",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:24 Sortierung absteigend",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "(a.episode ?? 0) - (b.episode ?? 0)",
+        "ersetze": "(b.episode ?? 0) - (a.episode ?? 0)",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:24 Eingabe wird in place sortiert",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "[...events].sort(",
+        "ersetze": "events.sort(",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:26 laufender Eintrag auch für nicht zusammenfassbare Termine",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "zusammenfassbar(ev) ? offen.get(schluessel) : undefined",
+        "ersetze": "offen.get(schluessel)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:27 Folgenabstand +1 → +2",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "+ 1) {",
+        "ersetze": "+ 2) {",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:27 Folgenabstand +1 → +0",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "+ 1) {",
+        "ersetze": "+ 0) {",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:27 Ende der Kette nur aus erster Folge",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "laufend.bis ?? laufend.ev.episode!",
+        "ersetze": "laufend.ev.episode!",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:27 Vergleich === → !==",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "ev.episode === (",
+        "ersetze": "ev.episode !== (",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:28 bis = Folge − 1",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "laufend.bis = ev.episode",
+        "ersetze": "laufend.bis = ev.episode! - 1",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:29 zusammengefasste Folge zusätzlich als eigener Eintrag",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "      continue\n",
+        "ersetze": "",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:33 Eintrag wird nie als offen gemerkt",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "if (zusammenfassbar(ev)) offen.set(schluessel, neu)",
+        "ersetze": "if (false) offen.set(schluessel, neu)",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:33 auch Nicht-Zusammenfassbares als offen gemerkt",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "if (zusammenfassbar(ev)) offen.set(schluessel, neu)",
+        "ersetze": "offen.set(schluessel, neu)",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:37 Ausgabe nicht in Eingabereihenfolge",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "return eintraege.sort((a, b) => position.get(a.ev.id)! - position.get(b.ev.id)!)",
+        "ersetze": "return eintraege",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  },
+  {
+    "name": "shared/ics-folgen.ts:37 Ausgabe in umgekehrter Eingabereihenfolge",
+    "aenderungen": [
+      {
+        "datei": "shared/ics-folgen.ts",
+        "suche": "position.get(a.ev.id)! - position.get(b.ev.id)!",
+        "ersetze": "position.get(b.ev.id)! - position.get(a.ev.id)!",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-ics-folgen-zusammen.ts"
+    ]
+  }
+]

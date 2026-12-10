@@ -1,0 +1,967 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": [],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 47: <ref/>-Regel entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/<ref[^>]*\\/>/gi, '')",
+    "ersetze": "",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 48: <ref>..</ref>-Regel entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/<ref[^>]*>[\\s\\S]*?<\\/ref>/gi, '')",
+    "ersetze": "",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 48: lazy -> gierig",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "[\\s\\S]*?<",
+    "ersetze": "[\\s\\S]*<",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 49: <br> -> leer statt Leerzeichen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/<br\\s*\\/?>/gi, ' ')",
+    "ersetze": ".replace(/<br\\s*\\/?>/gi, '')",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 49: <br> ohne i-Flag",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/<br\\s*\\/?>/gi",
+    "ersetze": "/<br\\s*\\/?>/g",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 50: allgemeine Tags bleiben",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/<[^>]+>/g, '')",
+    "ersetze": "",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 52: Obergrenze 5 -> 4",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "i < 5",
+    "ersetze": "i < 4",
+    "zeile": 52
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 52: Obergrenze 5 -> 6",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "i < 5",
+    "ersetze": "i < 6",
+    "zeile": 52
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 52: Schleife nie",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "i < 5 && t.includes('{{')",
+    "ersetze": "false",
+    "zeile": 52
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 53: lang-Regel entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/\\{\\{\\s*lang\\s*\\|[^|{}]*\\|([^{}]*)\\}\\}/gi, '$1')",
+    "ersetze": "",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 53: lang ohne i-Flag",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "\\}\\}/gi, '$1')",
+    "ersetze": "\\}\\}/g, '$1')",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 53: Vorlagen-entfernen-Regel entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/\\{\\{[^{}]*\\}\\}/g, '')",
+    "ersetze": "",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 55: Verweis behält Ziel statt Anzeige",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "(?:[^\\]|]*\\|)?",
+    "ersetze": "(?:[^\\]|]*\\|)??",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 55: Verweisregel entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/\\[\\[(?:[^\\]|]*\\|)?([^\\]]*)\\]\\]/g, '$1')",
+    "ersetze": "",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 56: Apostroph {2,} -> {1,}",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "'{2,}",
+    "ersetze": "'{1,}",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 56: Apostroph {2,} -> {3,}",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "'{2,}",
+    "ersetze": "'{3,}",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 57: &nbsp; bleibt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".replace(/&nbsp;/g, ' ')",
+    "ersetze": "",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 58: Leerraum nicht zusammengezogen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/\\s+/g",
+    "ersetze": "/\\s/g",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "bereinigen 59: trim entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".trim()",
+    "ersetze": "",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 65: Vorlage ohne 2 nicht gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "2?",
+    "ersetze": "2",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 65: slice(1) -> slice(0)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".slice(1)",
+    "ersetze": ".slice(0)",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 65: Lookahead auf Zeilenumbruch entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "(?=\\n|\\|)",
+    "ersetze": "(?=\\|)",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 68: ??= -> = (letztes Feld gilt)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "??=",
+    "ersetze": "=",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 69: NR_GES nicht bereinigt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "Number(bereinigen(felder.NR_GES ?? ''))",
+    "ersetze": "Number(felder.NR_GES ?? '')",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 71: Ganzzahl-Prüfung entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "!Number.isInteger(nr) || ",
+    "ersetze": "",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 71: nr < 1 -> nr < 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "nr < 1",
+    "ersetze": "nr < 0",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 71: nr < 1 -> nr < 2",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "nr < 1",
+    "ersetze": "nr < 2",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 71: !dt entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": " || !dt",
+    "ersetze": "",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 72: NR_ST nicht bereinigt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "Number(bereinigen(felder.NR_ST ?? ''))",
+    "ersetze": "Number(felder.NR_ST ?? '')",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 73: EAD nicht gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "wikiDatum(felder.EAD ?? '')",
+    "ersetze": "undefined",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 74: st > 0 -> st >= 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "st > 0",
+    "ersetze": "st >= 0",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 74: Ganzzahl-Prüfung st entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "Number.isInteger(st) && ",
+    "ersetze": "",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 74: st immer weg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "Number.isInteger(st) && st > 0 ?",
+    "ersetze": "false ?",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 74: ead immer weg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "...(ead ? { ead } : {})",
+    "ersetze": "",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Wikitext 74: ead als undefined-Feld statt weglassen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "(ead ? { ead } : {})",
+    "ersetze": "({ ead })",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 90: Tabellenanfang ^ entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/^\\{\\|/m",
+    "ersetze": "/\\{\\|/m",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 90: slice(1) -> slice(0)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".slice(1)",
+    "ersetze": ".slice(0)",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 91: Tabellenende ignoriert",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "tabelle.split(/^\\|\\}/m)[0]!",
+    "ersetze": "tabelle",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 92: Kopfprüfung entfernt (jede Tabelle)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "!/Deutscher Titel/i.test(koerper.split(/^\\|-/m).slice(0, 3).join(''))",
+    "ersetze": "false",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 92: ohne i-Flag",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/Deutscher Titel/i",
+    "ersetze": "/Deutscher Titel/",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 92: slice(0, 3) -> slice(0, 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "slice(0, 3)",
+    "ersetze": "slice(0, 2)",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 92: slice(0, 3) -> slice(0, 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "slice(0, 3)",
+    "ersetze": "slice(0, 4)",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 97: Überschriftszeile |+ zählt als Zelle",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": " && !l.startsWith('|+')",
+    "ersetze": "",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 97: Zeilen ohne | zählen als Zelle",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "l.startsWith('|') && ",
+    "ersetze": "",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 98: || trennt nicht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "split('||')",
+    "ersetze": "split('|||')",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 104: rest <= 0 -> < 0 (rowspan eine Zeile länger)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "<= 0",
+    "ersetze": "< 0",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 104: rowspan endet nie",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "if (--o.rest <= 0) offen.delete(zellen.length)",
+    "ersetze": "--o.rest",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 105: übernommene Zelle leer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zellen.push(o.inhalt)",
+    "ersetze": "zellen.push('')",
+    "zeile": 105
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 110: Attributzelle nicht erkannt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/^([^|[{]*=[^|[{]*)\\|(?!\\|)(.*)$/s",
+    "ersetze": "/^(\\0)\\|(?!\\|)(.*)$/s",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 112: rowspan ohne i-Flag",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "/rowspan\\s*=\\s*\"?(\\d+)/i",
+    "ersetze": "/rowspan\\s*=\\s*\"?(\\d+)/",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 112: Anführungszeichen Pflicht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "\"?(\\d+)",
+    "ersetze": "\"(\\d+)",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 113: spannt > 1 -> > 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "spannt > 1",
+    "ersetze": "spannt > 0",
+    "zeile": 113
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 113: spannt > 1 -> > 2",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "spannt > 1",
+    "ersetze": "spannt > 2",
+    "zeile": 113
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 113: rest spannt - 1 -> spannt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "rest: spannt - 1",
+    "ersetze": "rest: spannt",
+    "zeile": 113
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 116: uebernehmen am Zeilenende entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "uebernehmen()",
+    "ersetze": "void 0",
+    "zeile": 116
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 117: erste Nicht-Zahl -> letzte",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "findIndex",
+    "ersetze": "findLastIndex",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 118: zahlen < 1 -> zahlen < 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zahlen < 1",
+    "ersetze": "zahlen < 0",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 118: zahlen < 1 -> zahlen < 2",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zahlen < 1",
+    "ersetze": "zahlen < 2",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 120: Titel eine Zelle weiter",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zellen[zahlen]!",
+    "ersetze": "zellen[zahlen + 1]!",
+    "zeile": 120
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 121: Nicht-Daten bleiben in der Liste",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": ".filter((d): d is string => Boolean(d))",
+    "ersetze": "",
+    "zeile": 121
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 122: !dt entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "if (!dt) continue",
+    "ersetze": "",
+    "zeile": 122
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: st-Spalte nie",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zahlen > 1 ?",
+    "ersetze": "false ?",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: zahlen > 1 -> > 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zahlen > 1",
+    "ersetze": "zahlen > 0",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: st aus der falschen Zelle",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "Number(zellen[1])",
+    "ersetze": "Number(zellen[0])",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: daten.length >= 2 -> >= 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "daten.length >= 2",
+    "ersetze": "daten.length >= 1",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: daten.length >= 2 -> >= 3",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "daten.length >= 2",
+    "ersetze": "daten.length >= 3",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 123: letzte Datumszelle -> erste",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "daten.at(-1)!",
+    "ersetze": "daten[0]!",
+    "zeile": 123
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 93: offen gilt über Tabellen hinweg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "const aus: WikiFolge[] = []",
+    "ersetze": "const aus: WikiFolge[] = []; const offen = new Map<number, { inhalt: string; rest: number }>()",
+    "zeile": 89
+   },
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "const offen = new Map<number, { inhalt: string; rest: number }>()",
+    "ersetze": "void 0",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ }
+]

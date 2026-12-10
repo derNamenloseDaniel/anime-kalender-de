@@ -882263,5 +882263,52 @@
       ]
     },
     "fetchedAt": "2026-12-09T06:02:00.148Z"
+  },
+  "220760": {
+    "anisearchId": 22147,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Sekigan Sekiwan Sekkyaku no Majutsushi",
+          "titleNative": "隻眼・隻腕・隻脚の魔術師",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Light Novel",
+      "synonyms": [
+        "The One-Eyed",
+        "One-Armed",
+        "One-Legged Sorcerer"
+      ]
+    },
+    "fetchedAt": "2026-12-10T06:02:24.215Z"
+  },
+  "220817": {
+    "anisearchId": 22146,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Yancha Gal no Anjou-san",
+          "titleNative": "Yancha Gal no Anjō-san",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Manga",
+      "synonyms": [
+        "Yancha Gyaru no Anjou-san",
+        "Mischievous Gal Anjou-san",
+        "Anjo",
+        "la Chica Traviesa"
+      ]
+    },
+    "fetchedAt": "2026-12-10T06:02:31.366Z"
   }
 }

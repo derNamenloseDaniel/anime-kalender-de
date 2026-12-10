@@ -41,7 +41,7 @@ console.log('  ✓ Code-Name: camelCase, snake_case, KONSTANTE, mit Klammern; ke
 assert.deepEqual(saetze('Eins `a.b` zwei. Zwei `c`. Drei.'), ['Eins `a.b` zwei.', 'Zwei `c`.', 'Drei.'], 'Punkt im Backtick trennt nicht')
 assert.deepEqual(saetze('Das gilt z. B. für `x` und bzw. `y`. Ende.'), ['Das gilt z. B. für `x` und bzw. `y`.', 'Ende.'], 'Abkürzungen trennen nicht')
 assert.deepEqual(saetze('Wie `a`? Dann `b`! Ende.'), ['Wie `a`?', 'Dann `b`!', 'Ende.'], 'Fragezeichen und Ausrufezeichen')
-assert.deepEqual(saetze('Das `x. Y` bleibt. Dann `z`.'), ['Das `x. Y` bleibt.', 'Dann `z`.'], 'Satzende im Backtick trennt nicht')
+assert.deepEqual(saetze('Das `ab. Cd` bleibt. Dann `z`.'), ['Das `ab. Cd` bleibt.', 'Dann `z`.'], 'Satzende im Backtick trennt nicht')
 assert.deepEqual(saetze('Eins `a.b`. `c` zwei.'), ['Eins `a.b`.', '`c` zwei.'], 'Satzende vor einem Backtick')
 for (const k of ['bzw', 'ggf', 'vgl', 'ca', 'Nr', 'usw', 'inkl', 'evtl', 'bspw', 'Abb']) assert.equal(saetze(`Das ${k}. \`x\` gilt.`).length, 1, `Abkürzung ${k}.`)
 assert.deepEqual(saetze('| `alphaEins` | `tools/a.ts` | a | b |'), ['`alphaEins`', '`tools/a.ts`', 'a', 'b'], 'Tabellenzeile: je Zelle')
@@ -200,9 +200,10 @@ try {
     assert.notEqual(k.status, 0, `kaputte Grenze ${kaputt} ist kein Grün`)
     assert.ok(k.stderr.includes('„veraltet“ ist keine ganze Zahl ≥ 0'), k.stderr)
   }
-  const standard = spawnSync('node', [werkzeug, '--bericht'], { encoding: 'utf8', timeout: 60000, env: Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'AK_ROOT')) })
-  assert.equal(standard.status, 0, `ohne AK_ROOT: die Wurzel des Werkzeugs (${standard.stderr})`)
-  assert.ok(standard.stdout.includes('Summe: veraltet '), standard.stdout)
+  // Ohne AK_ROOT gilt die Wurzel des Werkzeugs: ihre Grenzdatei wird gelesen (der Stand selbst gehört dem Wächter in der Kette).
+  const echt = JSON.parse(lies(join(dirname(werkzeug), 'wissen-namen-grenze.json'), 'utf8')).veraltet
+  const standard = spawnSync('node', [werkzeug], { encoding: 'utf8', timeout: 60000, env: Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'AK_ROOT')) })
+  assert.match(standard.stdout + standard.stderr, new RegExp(`(?:/${echt}\\.|erlaubt ${echt}\\))`), `ohne AK_ROOT: die Grenze des Werkzeugs (${standard.stdout}${standard.stderr})`)
   console.log('  ✓ Prozess: Bericht, Gate gegen die Grenzdatei, Festschreiben')
   // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
   const pr = join(wegwerf, 'pr')
@@ -247,6 +248,7 @@ try {
     const ohneGit = spawnSync('node', [werkzeug], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: kein, GITHUB_EVENT_NAME: 'pull_request', LC_ALL: 'C', GIT_CEILING_DIRECTORIES: tmpdir() } })
     assert.equal(ohneGit.status, 1)
     assert.ok(ohneGit.stderr.includes('not a git repository'), ohneGit.stderr)
+    assert.equal(ohneGit.stderr.trim().split('\n').length, 1, `nur die erste Zeile des Git-Fehlers: ${ohneGit.stderr}`)
   } finally {
     rmSync(kein, { recursive: true, force: true })
   }

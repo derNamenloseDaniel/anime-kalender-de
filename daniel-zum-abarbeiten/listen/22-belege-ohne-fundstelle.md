@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (43)
+# Belege ohne Fundstelle (45)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -8,7 +8,8 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://www.anisearch.de/article/201866,sakamoto-days-vol-4-4-limited-steelcase-edition-blu-ray (gelesen 2026-12-08) — Sakamoto Days: Teil 2 – Vol. 4 (184237)
 - https://www.anime2you.de/news/1052708/netflix-anime-neu-im-oktober-2026/ (gelesen 2026-12-06) — Watashi no Shiawase na Kekkon Tokubetsu-hen (190054)
 - https://www.anisearch.de/news/anime/58458,simulcast-uebersicht-sommer-2026 (gelesen 2026-11-12) — Hanazakari no Kimitachi e 2nd Season (209669), Mushoku Tensei: Jobless Reincarnation – Staffel 3 (178789), Saga of Tanya the Evil – Staffel 2 (135865), Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den (188139), Tomb Raider King (184356), Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs Staffel 2 (159309), You and I Are Polar Opposites – Staffel 2 (210031)
-- https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/ (gelesen 2026-12-06) — Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660)
+- https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/ (gelesen 2026-12-06) — Dragon Ball Super (21175), Dan Da Dan: Staffel 2 (185660)
+- https://news.animationdigitalnetwork.com/de/2026/09/30/tougen-anki-start-von-staffel-2-im-simulcast-bei-adn/ (gelesen 2026-12-10) — Tougen Anki (177474)
 - https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/ (gelesen 2026-11-30) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239)
 - https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte (gelesen 2026-12-09) — Pokémon Horizonte – Staffel 4 (158871)
 - https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste (gelesen 2026-11-16) — Detective Conan (235)
@@ -45,3 +46,4 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/ (gelesen 2026-12-06) — Girls und Panzer: Saishuushou 5 (202390)
 - https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray (gelesen 2026-12-07) — Bitte zieh dich an, Takamine! – Vol. 2 (179965)
 - https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray (gelesen 2026-12-07) — Virgin Road: Die Henkerin und ihre Art zu leben (129193)
+- https://www.joyn.de/serien/fairy-fails (gelesen 2026-12-10) — Fairy Tail (6702)

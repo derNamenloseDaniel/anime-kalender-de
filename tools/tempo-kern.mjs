@@ -79,14 +79,28 @@ export function aktionen(seite) {
 
 export const median = (zahlen) => [...zahlen].sort((a, b) => a - b)[Math.floor(zahlen.length / 2)]
 
-/** Liefert Dateien aus dem Build-Ordner unter der Live-Adresse aus; Unbekanntes (Cover) geht weiter ins Netz. */
-export async function ausDistLiefern(ctx, dist) {
+/**
+ * Liefert Dateien aus dem Build-Ordner unter der Live-Adresse aus. Was der Build nicht hat, geht nie ins Netz (N-38: ein Mutant
+ * lud die Live-Seite, der Proxy blockte 20 Bildabrufe): die Anfrage wird abgebrochen und in `fehlend` (Pfade) gezählt.
+ * Cover und Fremdhosts liegen nicht unter `BASIS` und sind davon nicht berührt. Mehrere Kontexte teilen sich eine Liste.
+ */
+export async function ausDistLiefern(ctx, dist, fehlend = []) {
   await ctx.route(`${BASIS}**`, async (route) => {
     const pfad = new URL(route.request().url()).pathname
     const datei = path.join(dist, pfad === '/' ? 'index.html' : pfad)
-    if (!existsSync(datei) || !path.extname(datei)) return route.continue()
+    if (!existsSync(datei) || !path.extname(datei)) {
+      fehlend.push(pfad)
+      return route.abort()
+    }
     return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body: readFileSync(datei) })
   })
+  return fehlend
+}
+
+/** Urteil über die Liste der abgebrochenen Anfragen: jede ist ein Fehler der Messung (Datei fehlt im Build). */
+export function fehlendUrteil(fehlend) {
+  const beispiele = [...new Set(fehlend)].slice(0, 5).join(', ')
+  return { ok: fehlend.length === 0, zeile: `Fehlend im Build (abgebrochen, nicht ins Netz): ${fehlend.length}${beispiele ? ` (${beispiele})` : ''}` }
 }
 
 /** Läuft in der Seite: führt Buch über jedes `setInterval` (Takt, Anlage, Ende, Aufrufer), damit der Leerlauf-Test Dauertakte findet. */

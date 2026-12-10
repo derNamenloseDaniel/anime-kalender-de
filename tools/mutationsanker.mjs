@@ -13,6 +13,8 @@
  *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
  *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
  *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand
+ *         --ankern [<datei>]                            je verrutschtem Anker die Ist-Zeile aus derselben Suche (findeStelle) eintragen, nur `zeile` ändert sich (tools/mutationsanker-ankern.mjs);
+ *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene oder mehrdeutige Anker bleiben, je eine Meldung, Exit 1; neue Listen des Zweigs bleiben unberührt
  * Verrutschte Anker (eindeutig gefunden, aber nicht auf `zeile`) zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
  * tests-alle fährt dasselbe über tools/mutationsanker-alle.test.mjs für jeden PR (Merge-Ref = Stand von main):
  * so fallen Rennen paralleler PRs auf, die der Diff-Filter unten nicht sieht.
@@ -25,6 +27,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ankerVorschlaege, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
+import { ankereAlle } from './mutationsanker-ankern.mjs'
 import { neueListen, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
@@ -181,6 +184,18 @@ function basisListen() {
   return null
 }
 
+/** --ankern [<datei>]: `zeile` jedes verrutschten Ankers auf die Ist-Zeile der Suche setzen (nicht verankerbare Anker bleiben, je eine Meldung, Exit 1); neue Listen des Zweigs bleiben unberührt. */
+function ankernMain([ziel]) {
+  const listen = listenAufPlatte()
+  const basis = basisListen()
+  const neu = basis ? neueListen(listen, basis) : new Set()
+  if (!basis) console.warn('mutationsanker: weder origin/zug noch origin/main lesbar, neue Listen des Zweigs werden nicht ausgelassen')
+  const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), neu, ziel ?? null)
+  for (const f of r.fehler) console.error(`  ✖ ${f}`)
+  console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar${neu.size ? `, ${neu.size} neue Listen ausgelassen` : ''}`)
+  return r.fehler.length ? 1 : 0
+}
+
 /** --schieben <datei> <ab> <n>: `zeile` aller Anker der Datei ab Zeile `ab` um n verschieben, dann jeden verschobenen Anker prüfen. */
 function schiebeMain([ziel, ab, um]) {
   if (!ziel || !/^\d+$/.test(ab ?? '') || !/^-?\d+$/.test(um ?? '')) {
@@ -206,6 +221,8 @@ function main() {
     console.log(`Mutationsanker (Diff): ${rot.length} Anker nicht auffindbar`)
     return rot.length ? 1 : 0
   }
+  const ai = process.argv.indexOf('--ankern')
+  if (ai !== -1) return ankernMain(process.argv.slice(ai + 1))
   const si = process.argv.indexOf('--schieben')
   if (si !== -1) return schiebeMain(process.argv.slice(si + 1))
   const umhaengen = process.argv.includes('--umhaengen')

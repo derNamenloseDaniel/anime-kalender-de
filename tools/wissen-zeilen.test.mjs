@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { basisFehler, bereiche, nachbar, neueGrenze, pruefDateien, urteil, wissenZeilen } from './wissen-zeilen.mjs'
+import { basisFehler, bereiche, istZitat, nachbar, neueGrenze, pruefDateien, urteil, wissenZeilen, zitateJeBeleg } from './wissen-zeilen.mjs'
 
 // Fixture-Dateien: a.ts hat 10 Zeilen, `alpha` steht in Zeile 3, `beta` in Zeile 8; b.ts hat 2 Zeilen.
 const a = ['x', 'x', 'function alpha() {', 'x', 'x', 'x', 'x', 'const beta = 1', 'x', 'x']
@@ -57,19 +57,62 @@ assert.equal(nachbar('`x` (`tools/a.ts:3`)', 5, 19), 'x')
 assert.equal(nachbar('`tools/a.ts:3` `y()`', 0, 14), 'y')
 console.log('  ✓ Bereiche und Nachbar-Bezeichner')
 
+// Klasse zitat. d.ts: Zeile 2 trägt `HTTP 503`, Zeile 4 trägt `Fehler 404`, sonst leer.
+const d = ['x', "throw new Error('HTTP 503')", 'x', "const m = 'Fehler 404'", 'x']
+const zitiert = (satz) => wissenZeilen(satz, (p) => (p === 'tools/d.ts' ? d : zeilenVon(p)))
+const fall = (satz) => { const e = zitiert(satz); return `${e.zitiert.length}/${e.zitat.length}` }
+assert.equal(fall('Wirft `HTTP 503` (`tools/d.ts:4`).'), '1/1', 'Treffer: Zitat davor, steht in Zeile 4 nicht')
+assert.equal(fall('`tools/d.ts:4` wirft `HTTP 503`.'), '1/1', 'Treffer: Zitat danach')
+assert.equal(fall('`tools/d.ts:2` wirft `HTTP 503`.'), '1/0', 'Nicht-Treffer: Zitat steht in der Zeile')
+assert.equal(fall('`tools/d.ts:3` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 3')
+assert.equal(fall('`tools/d.ts:1` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 1')
+assert.equal(fall('`tools/d.ts:4` zeigt `HTTP 503` und `foo/d.ts:2`.'), '1/1', 'ein Pfad ohne Repo-Ordner ist kein Beleg auf der anderen Seite')
+assert.equal(fall("`tools/d.ts:1-2` zeigt `x,throw new Error('HTTP 503')`."), '1/1', 'ein Zitat reicht nicht über eine Zeilengrenze')
+assert.equal(fall('`Ende. Neu` steht in `tools/d.ts:4`. Danach steht `HTTP 503` in `tools/d.ts:2`.'), '2/1', 'Satzende im Zitat trennt nicht; zweiter Satz wird eigenständig beurteilt')
+assert.equal(fall('Erst. `tools/d.ts:2` und `tools/d.ts:4` werfen `HTTP 503`.'), '2/1', 'Gruppe in einem späteren Satz')
+assert.equal(fall('`tools/d.ts:1-3` wirft `HTTP 503`.'), '1/0', 'Bereich: Zitat irgendwo im Bereich')
+assert.equal(fall('`tools/d.ts:3-5` wirft `HTTP 503`.'), '1/1', 'Bereich: Zitat nicht im Bereich')
+assert.equal(fall('`tools/d.ts:2,4` kennt `Fehler 404`.'), '1/0', 'Liste: Zitat in einem Teil')
+assert.equal(fall('`tools/d.ts:2` kennt `Fehler 404`.'), '1/1', 'Liste: dasselbe Zitat nur an der anderen Stelle')
+assert.equal(zitiert('`tools/d.ts:4` wirft `HTTP 503`.').zitat[0].fehlend.join('|'), 'HTTP 503')
+assert.equal(fall('`tools/d.ts:2` und `tools/d.ts:4` werfen `HTTP 503`.'), '2/1', 'Gruppe: Zitat gilt für beide Belege, nur Zeile 4 fehlt')
+assert.equal(fall('`tools/d.ts:4` und `tools/d.ts:2` werfen `HTTP 503`.'), '2/1', 'Gruppe: Reihenfolge egal')
+assert.equal(fall('`tools/d.ts:2` zeigt `Fehler 404` und `tools/d.ts:4`.'), '0/0', 'Zitat zwischen zwei Belegen: kein Urteil')
+assert.equal(fall('`tools/d.ts:4`. Danach kommt `HTTP 503`.'), '0/0', 'anderer Satz: kein Zitat des Belegs')
+assert.equal(fall('`tools/d.ts:4`; `HTTP 503` anderswo.'), '0/0', 'Semikolon trennt Sätze')
+assert.equal(fall('`a` `b` `c` `d` `tools/d.ts:4`. Danach `HTTP 503`.'), '0/0', 'Satzende bleibt an seiner Stelle, wenn kurze Spans davor stehen (Maske gleich lang)')
+assert.equal(fall('`tools/d.ts:4` mit `foo.bar` und `HTTP-503` und `tools/a.ts` und `tools/a.ts:99` und `npm run x` und `shared/*.ts` und `:5` und `a.ts --flag`.'), '0/0', 'Bezeichner, Pfade, datei:zeile, Befehle sind keine Zitate')
+assert.equal(fall('Beleg `tools/d.ts:9` zitiert `HTTP 503`.'), '0/0', 'toter Beleg zählt nur als tot')
+assert.equal(zitiert('Beleg `tools/d.ts:9` zitiert `HTTP 503`.').tot.length, 1)
+assert.equal(fall('Beleg `tools/weg.ts:9` zitiert `HTTP 503`.'), '0/0', 'fehlende Datei zählt nur als Datei fehlt')
+assert.equal(fall('Kein Repo `foo/d.ts:2` zitiert `HTTP 503`.'), '0/0', 'Pfad ohne Repo-Ordner ist kein Beleg')
+assert.equal(fall('```\n`tools/d.ts:4` wirft `HTTP 503`.\n```'), '0/0', 'im Zaun')
+assert.equal(fall('`HTTP 503` (`tools/d.ts:4`) und `Fehler 404`.'), '1/1', 'mehrere Zitate beidseits: eins fehlt, ein Eintrag je Beleg')
+assert.equal(zitiert('`HTTP 503` (`tools/d.ts:4`) und `Fehler 404`.').zitat[0].fehlend.join('|'), 'HTTP 503', 'nur das fehlende Zitat wird genannt')
+assert.equal(fall('`tools/d.ts:4` wirft `Fehler 404` und `HTTP 503`.'), '1/0', 'nur das unmittelbar angrenzende Zitat gehört zum Beleg')
+assert.deepEqual(['HTTP 503', 'UID:${ev.id}@x', 'a = b', '[a, b]'].map(istZitat), [true, true, true, true])
+assert.deepEqual(['', 'foo', 'foo()', 'a.b[0]', 'tv-programm', 'npm run x', 'tick --x', 'tools/a.ts', 'a.ts -x', 'x:12', ':12', 'a/b c'].map(istZitat), Array(12).fill(false))
+assert.deepEqual([...zitateJeBeleg('`tools/d.ts:2` wirft `HTTP 503`.').values()], [['HTTP 503']])
+console.log('  ✓ zitat: Treffer, Nicht-Treffer, Bereich, Gruppe, Satzgrenze, Pfad/Befehl/Bezeichner ignoriert')
+
 assert.deepEqual(pruefDateien(new Set(['docs/wissen/b.md', 'docs/wissen/a.md', 'docs/wissen/u/c.md', 'docs/konzept/k.md', 'status.md'])), ['docs/wissen/a.md', 'docs/wissen/b.md'])
 assert.ok(lies(join(dirname(fileURLToPath(import.meta.url)), 'check-logic-liste.txt'), 'utf8').split(/\r?\n/).includes('tools/wissen-zeilen.mjs'), 'in check-logic-liste.txt')
 console.log('  ✓ Umfang und Verdrahtung in check:logic')
 
 // Ratsche: je Klasse einzeln.
-assert.deepEqual(urteil({ tot: 2, verrutscht: 6 }, { tot: 2, verrutscht: 6 }), { rot: false, senkbar: false })
-assert.deepEqual(urteil({ tot: 3, verrutscht: 1 }, { tot: 2, verrutscht: 6 }), { rot: true, senkbar: false }, 'eine Klasse darüber ist rot, auch wenn die andere sinkt')
-assert.deepEqual(urteil({ tot: 2, verrutscht: 7 }, { tot: 2, verrutscht: 6 }), { rot: true, senkbar: false })
-assert.deepEqual(urteil({ tot: 1, verrutscht: 6 }, { tot: 2, verrutscht: 6 }), { rot: false, senkbar: true })
-assert.deepEqual(neueGrenze({ tot: 1, verrutscht: 9 }, { tot: 2, verrutscht: 6 }), { tot: 1, verrutscht: 6 })
-assert.match(basisFehler({ tot: 3, verrutscht: 6 }, { tot: 2, verrutscht: 6 }), /tot 3 > Basis 2/)
-assert.equal(basisFehler({ tot: 2, verrutscht: 5 }, { tot: 2, verrutscht: 6 }), null)
-assert.equal(basisFehler({ tot: 9, verrutscht: 9 }, null), null)
+assert.deepEqual(urteil({ tot: 2, verrutscht: 6, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: false, senkbar: false })
+assert.deepEqual(urteil({ tot: 2, verrutscht: 6, zitat: 5 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: true, senkbar: false }, 'zitat allein über der Grenze: rot')
+assert.deepEqual(urteil({ tot: 2, verrutscht: 6, zitat: 3 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: false, senkbar: true }, 'zitat allein darunter: senkbar')
+assert.deepEqual(neueGrenze({ tot: 2, verrutscht: 6, zitat: 9 }, { tot: 2, verrutscht: 6, zitat: 4 }), { tot: 2, verrutscht: 6, zitat: 4 }, 'zitat steigt nie')
+assert.match(basisFehler({ tot: 2, verrutscht: 6, zitat: 5 }, { tot: 2, verrutscht: 6, zitat: 4 }), /zitat 5 > Basis 4/)
+assert.equal(basisFehler({ tot: 2, verrutscht: 6, zitat: 5 }, { tot: 2, verrutscht: 6 }), null, 'Basis ohne zitat: kein Vergleich')
+assert.deepEqual(urteil({ tot: 3, verrutscht: 1, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: true, senkbar: false }, 'eine Klasse darüber ist rot, auch wenn die andere sinkt')
+assert.deepEqual(urteil({ tot: 2, verrutscht: 7, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: true, senkbar: false })
+assert.deepEqual(urteil({ tot: 1, verrutscht: 6, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), { rot: false, senkbar: true })
+assert.deepEqual(neueGrenze({ tot: 1, verrutscht: 9, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), { tot: 1, verrutscht: 6, zitat: 4 })
+assert.match(basisFehler({ tot: 3, verrutscht: 6, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), /tot 3 > Basis 2/)
+assert.equal(basisFehler({ tot: 2, verrutscht: 5, zitat: 4 }, { tot: 2, verrutscht: 6, zitat: 4 }), null)
+assert.equal(basisFehler({ tot: 9, verrutscht: 9, zitat: 9 }, null), null)
 console.log('  ✓ Ratsche: Urteil je Klasse, Festschreiben, Vergleich mit der Basis')
 
 // Prozess: echtes git im Wegwerf-Repo (AK_ROOT).
@@ -79,7 +122,7 @@ const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-zeilen-'))
 try {
   const dat = {
     'tools/a.ts': a.join('\n') + '\n',
-    'docs/wissen/x.md': 'Tot `tools/a.ts:11`, tot `tools/a.ts:12`.\nWeg `alpha` (`tools/a.ts:9`), gut `beta` (`tools/a.ts:8`).\nFehlt `tools/weg.ts:1`.\n',
+    'docs/wissen/x.md': 'Tot `tools/a.ts:11`, tot `tools/a.ts:12`.\nWeg `alpha` (`tools/a.ts:9`), gut `beta` (`tools/a.ts:8`).\nFehlt `tools/weg.ts:1`.\nWirft `HTTP 503` (`tools/a.ts:2`) und `Fehler 404`.\n',
     'docs/wissen/unter/y.md': '`tools/a.ts:99`\n',
   }
   for (const [n, inhalt] of Object.entries(dat)) {
@@ -93,24 +136,40 @@ try {
   const zeilen = bericht.stdout.split('\n')
   assert.ok(zeilen.includes('  docs/wissen/x.md:1 tot tools/a.ts:11') && zeilen.includes('  docs/wissen/x.md:1 tot tools/a.ts:12'), bericht.stdout)
   assert.ok(zeilen.includes('  docs/wissen/x.md:2 verrutscht tools/a.ts:9 (alpha)'), bericht.stdout)
-  assert.ok(zeilen.includes('Summe: tot 2, verrutscht 1, Datei fehlt 1 (nicht gezählt, das meldet wissen-pfade)'), bericht.stdout)
+  assert.ok(zeilen.includes('Summe: tot 2, verrutscht 1, zitat 1 (von 1 Belegen mit Zitat), Datei fehlt 1 (nicht gezählt, das meldet wissen-pfade)'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/x.md: tot 2, verrutscht 1, zitat 1'), `Dateizeile mit allen Klassen: ${bericht.stdout}`)
   assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   const grenzDatei = join(wegwerf, 'tools', 'wissen-zeilen-grenze.json')
   const ohne = lauf(wegwerf)
   assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0/0, rot')
-  assert.ok(ohne.stderr.includes('tot 2 (erlaubt 0), verrutscht 1 (erlaubt 0)'), ohne.stderr)
-  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1 }\n')
+  assert.ok(ohne.stderr.includes('tot 2 (erlaubt 0), verrutscht 1 (erlaubt 0), zitat 1 (erlaubt 0)'), ohne.stderr)
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n')
   assert.equal(lauf(wegwerf).status, 0, 'an der Grenze grün')
-  writeFileSync(grenzDatei, '{ "tot": 1, "verrutscht": 9 }\n')
+  writeFileSync(grenzDatei, '{ "tot": 1, "verrutscht": 9, "zitat": 9 }\n')
   assert.equal(lauf(wegwerf).status, 1, 'tot über der Grenze: rot, auch bei viel Luft bei verrutscht')
-  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 0 }\n')
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 0, "zitat": 9 }\n')
   assert.equal(lauf(wegwerf).status, 1, 'verrutscht über der Grenze: rot')
-  writeFileSync(grenzDatei, '{ "tot": 5, "verrutscht": 4 }\n')
-  assert.ok(lauf(wegwerf).stdout.includes('Die Grenze kann sinken'), 'darunter: Hinweis')
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 0 }\n')
+  const nurZitat = lauf(wegwerf)
+  assert.equal(nurZitat.status, 1, 'zitat über der Grenze: rot, auch wenn tot und verrutscht genau stehen')
+  assert.ok(nurZitat.stderr.includes('zitat 1 (erlaubt 0)'), `Grenze 0 ist erlaubt und wird verglichen: ${nurZitat.stderr}`)
+  assert.ok(nurZitat.stdout.includes('  docs/wissen/x.md:4 zitat tools/a.ts:2 (HTTP 503 | Fehler 404)'), nurZitat.stdout)
+  writeFileSync(grenzDatei, '{ "tot": 5, "verrutscht": 4, "zitat": 4 }\n')
+  const darunter = lauf(wegwerf)
+  assert.ok(darunter.stdout.includes('Zeilenbelege in Ordnung: tot 2/5, verrutscht 1/4, zitat 1/4. Die Grenze kann sinken'), `darunter: Hinweis ${darunter.stdout}`)
+  const senken = lauf(wegwerf, '--festschreiben')
+  assert.equal(senken.status, 0)
+  assert.ok(senken.stdout.includes('Grenze tot 5 → 2, verrutscht 4 → 1, zitat 4 → 1.'), senken.stdout)
+  assert.equal(lies(grenzDatei, 'utf8'), '{\n  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026.",\n  "tot": 2,\n  "verrutscht": 1,\n  "zitat": 1\n}\n', 'festschreiben senkt auf den Stand, auch zitat; feste Form')
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n')
   assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
-  const fest = JSON.parse(lies(grenzDatei, 'utf8'))
-  assert.deepEqual([fest.tot, fest.verrutscht], [2, 1], 'festschreiben senkt auf den Stand')
-  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1 }\n')
+  assert.equal(lies(grenzDatei, 'utf8'), '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n', 'gleicher Stand: Datei bleibt unberührt')
+  for (const kaputt of ['{ "tot": 2, "verrutscht": 1 }', '{ "tot": 2, "verrutscht": 1, "zitat": -1 }', '{ "tot": 2, "verrutscht": 1, "zitat": 1.5 }']) {
+    writeFileSync(grenzDatei, `${kaputt}\n`)
+    const k = lauf(wegwerf)
+    assert.ok(k.status !== 0 && k.stderr.includes('„zitat“ ist keine ganze Zahl ≥ 0'), `Grenzdatei ${kaputt} ist rot: ${k.stderr}`)
+  }
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n')
   writeFileSync(join(wegwerf, 'docs/wissen/x.md'), lies(join(wegwerf, 'docs/wissen/x.md'), 'utf8') + '`tools/a.ts:13`\n')
   assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
   assert.deepEqual(JSON.parse(lies(grenzDatei, 'utf8')).tot, 2, 'festschreiben hebt nie')

@@ -3,7 +3,7 @@
  * auf seiner `zeile` steht, und meldet nur einen Hinweis. Wächter und Läufer bleiben grün, bis die Quelle so weit wandert, dass der Suchtext
  * mehrdeutig wird; Mutanten treffen dann still die falsche Stelle (6381: acht Anker in shared-bereiche-tmdb-part.json). Diese Zählung nutzt dieselbe Suche
  * (`findeStelle`, keine zweite Fassung): Zahl je Liste in tools/mutationsanker-verrutscht-bekannt.json, darf nur sinken (Basis origin/main bzw.
- * erster Elternteil des Merge-Commits, tools/ratsche-basis.mjs). Nachziehen: node tools/mutationsanker.mjs --schieben <datei> <ab> <n>.
+ * erster Elternteil des Merge-Commits, tools/ratsche-basis.mjs). Nachziehen: node tools/mutationsanker.mjs --schieben <datei> <ab> <n> (ein Abstand) bzw. --ankern [<datei>] (je Anker die Ist-Zeile).
  * Test: tools/mutationsanker-zeilen.test.mjs.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'

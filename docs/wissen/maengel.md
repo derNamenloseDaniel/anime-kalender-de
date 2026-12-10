@@ -2,6 +2,8 @@
 
 Auftrag `maengel-inventur-1611`. Nur gelesen und gemessen, kein Code, keine Daten geändert. Anlass: Titel 10019697 stand ohne Cover live, bemerkt hat es der Betreiber. Alle Zahlen: Stand `main` 16.11.2026 (Bestandsbau 11:22 UTC), Messung lokal an den committeten Dateien; Live-Netz war aus der Sitzung nicht erreichbar.
 
+Stand 11.12.2026: Alle Zahlen in den Abschnitten 1 bis 4 sind der Stand vom 16.11.2026 und bleiben Geschichte. Der laufende Stand steht im Register `data/maengel.json` (Stand 10.12.2026: 28 Arten, 1.971 offene Mängel; Messbefehl `node tools/maengel.mjs`, Summe über `zaehler.*.offen`, gleich der Zahl der Zeilen mit `status` `offen`). Die Bestandsprüfungen führen `tools/check-bestand-liste.txt` mit 129 und `tools/check-logic-liste.txt` mit 1.089 Einträgen (Messbefehl `grep -cvE '^\s*(#|$)' <Datei>`); die 98 Prüfungen, 15 Skripte und die 737 Zeilen unten gelten nur für den 16.11.2026.
+
 ## Kurzbefund
 
 1. **Gemessen wird viel, gemeldet wird wenig.** Nur `mitStreamingWeg` (Rückgang > 1 %) und drei HART-Zahlen lösen `DATEN_WARNUNG` oder Abbruch aus. Alle übrigen Kennzahlen aus `check-qualitaet.ts` (ohne Verweis 1.208, ohne Sprachurteil 166, ohne deutschen Namen 77, Serien ohne Folgenzahl 16) haben keinen Leser außer der Verlaufsdatei.
@@ -20,7 +22,7 @@ Spalte „Leser": **Abbruch** = Bau stoppt oder Titel in Quarantäne; **Warnung*
 |---|---|---|---|---|
 | `pipeline/check-qualitaet.ts` → `data/qualitaet-verlauf.json` (80 Tage ab 28.08.) | Titel, mit Verweis/Streaming-Weg, ohne Verweis, mit Synchro, ohne Sprachurteil, ohne deutschen Namen, Serien ohne Folgenzahl, künftige Termine; HART: dubFalse, doppelte Adressen, verwaiste Termine | 2.923 Titel; Streaming-Weg 1.932; ohne Verweis 1.208; ohne Sprachurteil 166; ohne dt. Namen 77; Serien ohne Folgenzahl 16; künftige Termine 429; HART 0/0/0 | nein | HART > 0: Abbruch; Streaming-Weg-Rückgang > 1 %: Warnung (`bestand-bauen.yml:315`); Rest: niemand |
 | `pipeline/lib/pruefung.ts` (`pruefeErgebnis`) | Termin ohne Quelle, Ende vor Start, Folgenzahl über Werk, Herkunftsland, TMDB-Weg ungekennzeichnet; Warnungen: Folgen gegen AniList, Termin > 1,5 Jahre voraus | keine Zahl gespeichert | nur Log | Fehler: Abbruch; Warnungen: niemand (erreichen `DATEN_WARNUNG` nicht) |
-| `bestand-pruefung.txt` | liegt nicht im Repo: `tools/commit-data.sh` schreibt dort `check:bestand` + `check:logic` hin (`:206–228`) | — | nur in Warnzeilen | Exit ≠ 0: Quarantäne (max. 3 Titel) oder rot; `⚠ WARNUNG` → `::warning::` |
+| `bestand-pruefung.txt` | liegt nicht im Repo: `tools/commit-data.sh` schreibt dort `check:bestand` + `check:logic` hin (`:205–228`) | — | nur in Warnzeilen | Exit ≠ 0: Quarantäne (max. 3 Titel) oder rot; `⚠ WARNUNG` → `::warning::` |
 | `npm run check:bestand` | 15 Skripte + 98 Prüfungen in `tools/check-bestand-liste.txt` (Details B) | s. B | teils | Abbruch/Warnung |
 | `npm run data:validate` | nur kuratierte Eingaben (`data/curated/*.yaml`, Handlisten): Quelle, Plattform, Datum, FSK, Uhrzeit | — | nein | PR-Kette, nicht der Bestandsbau |
 
@@ -162,6 +164,8 @@ Nenner, wenn nicht anders genannt: 2.923 Titel in `public/data/titles.json` (Hau
 - Cartoons (916): 502 ohne deutschen Titel, 4 ohne Cover; ohne Synchro (17.769): 98 ohne Cover, 492 ohne Jahr, 275 TV ohne Folgenzahl (16.267 ohne deutschen Titel erwartbar).
 
 ## 4. Zählregeln (Messskript nicht im Repo)
+
+Stand 11.12.2026: Das Messskript der Inventur liegt weiterhin nicht im Repo. Die Zählregeln der laufenden Mängelzählung stehen je Art in `pipeline/lib/maengel-regeln.ts` (Tabelle `REGELN`, Zeile 183); `tools/streaming-weg-zaehlen.mjs` zählt „kein Streaming-Weg“ weiter.
 
 Alles aus `public/data/*.json` mit Datum 16.11.2026; `T` = `titles.json`, `R` = `releases.json`, `E` = `events.json`, `F` = `folgen/<id>.json`, `S` = `synopses/*.json` (nach Kennung), `V` = `voices/<id>.json`, `L` = `data/link-check.json`.
 

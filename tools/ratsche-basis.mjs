@@ -37,11 +37,11 @@ export function basisBekannt(lesen, holen) {
 }
 
 /** Basis im PR-Ereignis: die Datei im ersten Elternteil des Merge-Commits (nie das heutige origin/main); null, wenn er nicht lesbar ist. */
-function basisImMergeCommit(cwd) {
+function basisImMergeCommit(cwd, pfad) {
   const g = (...args) => git(args, cwd)
   try {
     const sha = ladeBasis(g)
-    return leseVonMain(() => git(['show', `${sha}:${BEKANNT_PFAD}`], cwd))
+    return leseVonMain(() => git(['show', `${sha}:${pfad}`], cwd))
   } catch {
     return null
   }
@@ -51,11 +51,11 @@ function basisImMergeCommit(cwd) {
  * Basis im Git-Ordner `cwd`: im PR-Ereignis der erste Elternteil des Merge-Commits (läuft die Kette, während main weiterzieht,
  * stammen Grenze und Baum sonst aus zwei Ständen), sonst origin/main, bei flachem Checkout flach nachgeholt.
  */
-export const basisImOrdner = (cwd, env = process.env) =>
+export const basisImOrdner = (cwd, env = process.env, pfad = BEKANNT_PFAD) =>
   env.GITHUB_EVENT_NAME === 'pull_request'
-    ? basisImMergeCommit(cwd)
+    ? basisImMergeCommit(cwd, pfad)
     : basisBekannt(
-        () => leseVonMain(() => git(['show', `origin/main:${BEKANNT_PFAD}`], cwd)),
+        () => leseVonMain(() => git(['show', `origin/main:${pfad}`], cwd)),
         () => git(['fetch', '--no-tags', '--depth=1', 'origin', 'main:refs/remotes/origin/main'], cwd),
       )
 

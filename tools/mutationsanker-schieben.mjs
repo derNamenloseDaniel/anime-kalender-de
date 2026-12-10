@@ -46,11 +46,18 @@ export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cw
   return { text: ergebnis + listeText.slice(ende), geschoben, fehler }
 }
 
-/** Alle Listen: geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geschoben: Zahl, fehler: Zeilen mit Listenname }. */
-export function schiebeAlle(listen, ziel, ab, um, lies, schreibe) {
+/**
+ * Listen, die der Zweig neu anlegt: auf der Platte, aber nicht im Baum der Basis (`basisDateien` = Pfade dort). Sie sind erst nach der Einfügung
+ * geschrieben und tragen schon die Zeilen des Endstands; Schieben würde sie verrücken.
+ */
+export const neueListen = (listen, basisDateien) => new Set(listen.filter((name) => !basisDateien.includes(name)))
+
+/** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geschoben: Zahl, fehler: Zeilen mit Listenname }. */
+export function schiebeAlle(listen, ziel, ab, um, lies, schreibe, ausgelassen = new Set()) {
   let geschoben = 0
   const fehler = []
   for (const name of listen) {
+    if (ausgelassen.has(name)) continue
     const text = lies(name)
     if (text === null) continue
     const r = schiebeListeText(text, ziel, ab, um, lies)

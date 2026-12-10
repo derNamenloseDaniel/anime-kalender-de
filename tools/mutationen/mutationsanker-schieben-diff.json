@@ -868,13 +868,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:51 Zahl 0 → 1",
+    "name": "tools/mutationsanker-schieben.mjs:57 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 51
+        "zeile": 57
       }
     ],
     "tests": [
@@ -888,7 +888,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "lies(name)",
         "ersetze": "lies()",
-        "zeile": 54
+        "zeile": 61
       }
     ],
     "tests": [
@@ -902,7 +902,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "text === null",
         "ersetze": "text !== null",
-        "zeile": 55
+        "zeile": 62
       }
     ],
     "tests": [
@@ -916,7 +916,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(ziel, text, ab, um, lies)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -930,7 +930,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(ziel, ab, um, lies)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -944,7 +944,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(text, ab, um, lies)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -958,7 +958,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(text, ziel, um, lies)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -972,7 +972,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(text, ziel, ab, lies)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -986,7 +986,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schiebeListeText(text, ziel, ab, um, lies)",
         "ersetze": "schiebeListeText(text, ziel, ab, um)",
-        "zeile": 56
+        "zeile": 63
       }
     ],
     "tests": [
@@ -1000,7 +1000,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "geschoben += r.geschoben",
         "ersetze": "{ if (false) geschoben += r.geschoben }",
-        "zeile": 57
+        "zeile": 64
       }
     ],
     "tests": [
@@ -1014,7 +1014,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler.push(...r.fehler.map((f) => `${name}: ${f}`))",
         "ersetze": "void 0",
-        "zeile": 58
+        "zeile": 65
       }
     ],
     "tests": [
@@ -1028,7 +1028,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler.push(...r.fehler.map((f) => `${name}: ${f}`))",
         "ersetze": "fehler.push()",
-        "zeile": 58
+        "zeile": 65
       }
     ],
     "tests": [
@@ -1042,7 +1042,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "r.fehler.map((f) => `${name}: ${f}`)",
         "ersetze": "r.fehler.map()",
-        "zeile": 58
+        "zeile": 65
       }
     ],
     "tests": [
@@ -1056,7 +1056,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "r.text !== text",
         "ersetze": "r.text === text",
-        "zeile": 59
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1070,7 +1070,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schreibe(name, r.text)",
         "ersetze": "void 0",
-        "zeile": 59
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1084,7 +1084,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schreibe(name, r.text)",
         "ersetze": "schreibe(r.text, name)",
-        "zeile": 59
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1098,7 +1098,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schreibe(name, r.text)",
         "ersetze": "schreibe(r.text)",
-        "zeile": 59
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1112,7 +1112,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "schreibe(name, r.text)",
         "ersetze": "schreibe(name)",
-        "zeile": 59
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1126,7 +1126,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "return { geschoben, fehler }",
         "ersetze": "{ if (false) return { geschoben, fehler } }",
-        "zeile": 61
+        "zeile": 68
       }
     ],
     "tests": [
@@ -1140,7 +1140,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "geschoben",
         "ersetze": "...{}",
-        "zeile": 61
+        "zeile": 68
       }
     ],
     "tests": [
@@ -1154,7 +1154,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler",
         "ersetze": "...{}",
-        "zeile": 61
+        "zeile": 68
       }
     ],
     "tests": [
@@ -1168,7 +1168,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.indexOf('--schieben')",
         "ersetze": "process.argv.indexOf()",
-        "zeile": 189
+        "zeile": 209
       }
     ],
     "tests": [
@@ -1183,7 +1183,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "si !== -1",
         "ersetze": "si === -1",
-        "zeile": 190
+        "zeile": 210
       }
     ],
     "tests": [
@@ -1198,7 +1198,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 190,
+        "zeile": 210,
         "nr": 1
       }
     ],
@@ -1214,7 +1214,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "schiebeMain(process.argv.slice(si + 1))",
         "ersetze": "schiebeMain()",
-        "zeile": 190
+        "zeile": 210
       }
     ],
     "tests": [
@@ -1229,7 +1229,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.slice(si + 1)",
         "ersetze": "process.argv.slice()",
-        "zeile": 190
+        "zeile": 210
       }
     ],
     "tests": [
@@ -1244,7 +1244,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 190,
+        "zeile": 210,
         "nr": 2
       }
     ],

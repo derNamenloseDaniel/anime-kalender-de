@@ -30,7 +30,7 @@ assert.match(bauerZweigAbweisung('claude/x'), /Vorsatz „claude\/“ steht nich
 assert.match(bauerZweigAbweisung('meinzweig'), /Vorsatz \(keiner\) steht nicht in der Liste.*git branch -m config\/meinzweig$/)
 assert.match(bauerZweigAbweisung('wip/a/b'), /git branch -m config\/a-b$/, 'Beispiel ohne weiteren Schrägstrich')
 
-const lauf = (z) => spawnSync(process.execPath, [MODUL, z], { encoding: 'utf8' })
+const lauf = (z) => spawnSync(process.execPath, [MODUL, z], { encoding: 'utf8', timeout: 20000 })
 const ok = lauf('config/x')
 assert.equal(ok.status, 0)
 assert.equal(ok.stderr, '')

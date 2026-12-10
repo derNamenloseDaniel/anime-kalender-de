@@ -41,16 +41,6 @@ tools/daten-befund.mjs # Altbestand 12.11.2026, Test fehlt
 tools/daten-detektiv.ts # Altbestand 12.11.2026, Test fehlt
 tools/datum-sprung-bild.mjs # Altbestand 12.11.2026, Test fehlt
 tools/deploy-aus-build-messen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/design-klassen.d.mts # Altbestand 12.11.2026, Test fehlt
-tools/disney-gegenprobe.js # Altbestand 12.11.2026, Test fehlt
-tools/disney-kasten-bild.mjs # Altbestand 12.11.2026, Test fehlt
-tools/dmarc-auswerten.mjs # Altbestand 12.11.2026, Test fehlt
-tools/dub-abgleich.mjs # Altbestand 12.11.2026, Test fehlt
-tools/einstellungen-bild.mjs # Altbestand 12.11.2026, Test fehlt
-tools/extension-laden-pruefen.cjs # Altbestand 12.11.2026, Test fehlt
-tools/extension-listenstand-pruefen.cjs # Altbestand 12.11.2026, Test fehlt
-tools/filter-messung.mjs # Altbestand 12.11.2026, Test fehlt
-tools/filter-tempo.mjs # Altbestand 12.11.2026, Test fehlt
 tools/folgenzahl-abdeckung-messen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/handlung-fakten.ts # Altbestand 12.11.2026, Test fehlt
 tools/handlung-luecken.ts # Altbestand 12.11.2026, Test fehlt

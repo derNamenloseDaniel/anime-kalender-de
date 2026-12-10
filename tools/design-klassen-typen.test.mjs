@@ -7,7 +7,7 @@
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +16,8 @@ const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsc = join(wurzel, 'node_modules', 'typescript', 'bin', 'tsc')
 const ordner = mkdtempSync(join(tmpdir(), 'design-klassen-typen-'))
 // Relativ zur Wegwerf-Quelle; tsc findet neben `design-klassen.mjs` die Typdatei `design-klassen.d.mts`.
+const TYPDATEI = join(wurzel, 'tools', 'design-klassen.d.mts')
+if (!existsSync(TYPDATEI)) throw new Error('Typdatei fehlt: ' + TYPDATEI)
 const importPfad = relative(ordner, join(wurzel, 'tools', 'design-klassen.mjs')).split('\\').join('/')
 
 const QUELLE = `import { zuViel, gesenkt } from '${importPfad}'

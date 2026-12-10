@@ -6,7 +6,7 @@
  * CPU-Drosselung streckt), aber nur, wenn der Tipp die erwartete Art hat (Touch auf dem Handy, Maus am Desktop); jeder Tipp hängt außerdem einen
  * Knoten an die Seite, darüber sind Zahl der Tipps und Gerätegröße (Desktop-Fassung trägt fünf Knoten mehr) im Ergebnis ablesbar.
  * Fälle: Handy-Vorgabe mit Standard-Rundenzahl (Kopfzeile, Chip-Reihenfolge, Spaltenbreite, Knotenzahlen aus dem Tipp-Modell, lange Tasks nur beim
- * TV-Chip, Maximum über Median); Desktop mit hoher Grenze (Exit 0, ✓, 4× Drosselung am Handy deutlich träger als 1× am Desktop);
+ * TV-Chip, Maximum über Median); Desktop mit hoher Grenze (Exit 0, ✓); die übergebene CDP-Drosselrate wird über einen Vorlauf im Kindprozess abgelesen (Handy 4, Desktop 1, `--drossel 4` → 4; kein Laufzeitvergleich, die Drosselung wirkt auf dem CI-Läufer nur grob);
  * `--drossel 4` am Desktop mit zu niedriger Grenze (Exit 1, ✖); hohe Grenze mit zu niedriger Spitze (Exit 1); bereits offenes Filterfenster
  * wird nicht zugeklappt, `--spitze` ohne `--grenze` wirkt nicht; Fehler in der Messung (keine Chips) → Exit 1 mit Meldung.
  */
@@ -15,7 +15,8 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 
@@ -77,10 +78,42 @@ document.querySelector('[aria-controls=ak-filter]').addEventListener('click', ()
   )
   return dist
 }
-const DIST = { zu: baueDist('zu'), offen: baueDist('offen'), leer: baueDist('leer') }
+/**
+ * Vorlauf für den Kindprozess: meldet jede Drosselrate, die das Werkzeug an den Browser (CDP) übergibt, als Zeile `DROSSEL-RATE <n>`.
+ * Die Drosselung selbst wirkt auf dem CI-Läufer nur grob; deterministisch prüfbar ist, WAS das Werkzeug übergibt.
+ */
+const VORLAUF = join(wurzel, 'vorlauf-drossel.mjs')
+const playwrightPfad = createRequire(import.meta.url).resolve('playwright')
+writeFileSync(
+  VORLAUF,
+  `import pw from ${JSON.stringify(pathToFileURL(playwrightPfad).href)}
+const { chromium } = pw
+const start = chromium.launch.bind(chromium)
+chromium.launch = async (...a) => {
+  const browser = await start(...a)
+  const neuerKontext = browser.newContext.bind(browser)
+  browser.newContext = async (...b) => {
+    const ctx = await neuerKontext(...b)
+    const neueSitzung = ctx.newCDPSession.bind(ctx)
+    ctx.newCDPSession = async (...c) => {
+      const s = await neueSitzung(...c)
+      const senden = s.send.bind(s)
+      s.send = (methode, p) => {
+        if (methode === 'Emulation.setCPUThrottlingRate') console.log('DROSSEL-RATE ' + p.rate)
+        return senden(methode, p)
+      }
+      return s
+    }
+    return ctx
+  }
+  return browser
+}
+`,
+)
+const DIST = { zu:baueDist('zu'), offen: baueDist('offen'), leer: baueDist('leer') }
 
 function fahre(dist, args) {
-  const r = spawnSync(process.execPath, [werkzeug, '--dist', dist, ...args], { encoding: 'utf8', timeout: 170_000 })
+  const r = spawnSync(process.execPath, ['--import', pathToFileURL(VORLAUF).href, werkzeug, '--dist', dist, ...args], { encoding: 'utf8', timeout: 170_000 })
   const aus = r.stdout + r.stderr
   const zeile = (chip) => {
     const m = aus.match(new RegExp(`^${chip} Reaktion Median ( *)(\\d+) ms \\(max (\\d+)\\) · stabil (\\d+) ms · lange Tasks (\\d+) \\(größter (\\d+) ms\\) · Knoten (\\d+)$`, 'm'))
@@ -88,7 +121,8 @@ function fahre(dist, args) {
     assert.equal(m[1].length + m[2].length, Math.max(4, m[2].length), `Reaktion auf vier Stellen aufgefüllt: "${m[1]}${m[2]}"`)
     return { reaktion: Number(m[2]), maximum: Number(m[3]), stabil: Number(m[4]), lange: Number(m[5]), langeMax: Number(m[6]), knoten: Number(m[7]) }
   }
-  return { status: r.status, aus, kopf: aus.split('\n')[0], tv: zeile('TV   '), disc: zeile('Disc '), ohneZeilen: !/^(TV|Disc) /m.test(aus) }
+  const raten = [...aus.matchAll(/^DROSSEL-RATE (\S+)$/gm)].map((m) => m[1])
+  return { raten, status: r.status, aus, kopf: aus.split('\n').find((z) => !z.startsWith('DROSSEL-RATE')), tv: zeile('TV   '), disc: zeile('Disc '), ohneZeilen: !/^(TV|Disc) /m.test(aus) }
 }
 
 /** Erwartete Knotenzahl-Mediane aus dem Tipp-Modell: je Runde erst 3 TV-, dann 3 Disc-Tipps, jeder Tipp ein Knoten mehr. */
@@ -107,6 +141,7 @@ function knotenMediane(runden, extra) {
 const handy = fahre(DIST.zu, [])
 assert.equal(handy.status, 0, handy.aus)
 assert.equal(handy.kopf, `${DIST.zu} · Pixel 7 · 4× CPU · 3 Runden × 3 Tipps je Chip`, handy.aus)
+assert.deepEqual(handy.raten, ['4'], 'Handy übergibt Drosselrate 4 an den Browser')
 assert.ok(handy.tv && handy.disc, handy.aus)
 assert.ok(handy.aus.indexOf('TV   ') < handy.aus.indexOf('Disc '), 'TV vor Disc')
 assert.ok(handy.aus.includes('(ohne Grenze)'), handy.aus)
@@ -128,19 +163,19 @@ assert.equal(handy.disc.langeMax, 0)
 const desktop = fahre(DIST.zu, ['--n', '1', '--desktop', '--grenze', '60000'])
 assert.equal(desktop.status, 0, desktop.aus)
 assert.equal(desktop.kopf, `${DIST.zu} · Desktop · 1× CPU · 1 Runden × 3 Tipps je Chip`, desktop.aus)
+assert.deepEqual(desktop.raten, ['1'], 'Desktop übergibt Drosselrate 1')
 assert.ok(desktop.aus.includes('filter-tempo: ✓ Reaktion größter Median') && desktop.aus.includes('Grenze 60000 ms, 2 Chips'), desktop.aus)
 const desktopKnoten = knotenMediane(1, DESKTOP_EXTRA)
 assert.equal(desktop.tv.knoten, desktopKnoten.tv, 'Knoten TV am Desktop (1280 px: fünf Knoten mehr)')
 assert.equal(desktop.disc.knoten, desktopKnoten.disc)
 assert.ok(desktop.tv.reaktion > desktop.disc.reaktion + 50, `Maus-Tipp am Desktop wird als Maus erkannt (${desktop.tv.reaktion} vs ${desktop.disc.reaktion})`)
-assert.ok(handy.tv.reaktion > desktop.tv.reaktion * 2, `4× Drosselung streckt die Rechenlast (${handy.tv.reaktion} vs ${desktop.tv.reaktion})`)
 
 /* --drossel am Desktop, Grenze zu niedrig */
 const drossel = fahre(DIST.zu, ['--n', '1', '--desktop', '--drossel', '4', '--grenze', '10'])
 assert.equal(drossel.status, 1, drossel.aus)
 assert.equal(drossel.kopf, `${DIST.zu} · Desktop · 4× CPU · 1 Runden × 3 Tipps je Chip`, drossel.aus)
+assert.deepEqual(drossel.raten, ['4'], '--drossel 4 wird an den Browser übergeben')
 assert.ok(drossel.aus.includes('filter-tempo: ✖ Reaktion größter Median') && drossel.aus.includes('Grenze 10 ms, 2 Chips'), drossel.aus)
-assert.ok(drossel.tv.reaktion > desktop.tv.reaktion * 2, `--drossel 4 streckt auch am Desktop (${drossel.tv.reaktion} vs ${desktop.tv.reaktion})`)
 
 /* hohe Grenze, zu niedrige Spitze: nur die Spitze entscheidet */
 const spitze = fahre(DIST.zu, ['--n', '1', '--desktop', '--grenze', '60000', '--spitze', '10'])

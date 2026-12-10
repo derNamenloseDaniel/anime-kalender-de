@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-10T15:01:36.069Z",
+  "scrapedAt": "2026-12-10T17:02:15.480Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
     "schon in einem Rubrik-Feed gelesen": 11,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -80,6 +80,23 @@
         {
           "iso": "2027-01-10",
           "context": "lainess« wurde heute verkündet, dass der zweite Teil der Serie ab dem 10. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Neuer Original-Anime »GROTESQQQUE« erscheint auf Netflix + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-24",
+          "context": "m Original-Anime »GROTESQQQUE« gesichert hat. Wir fassen zusammen. Ab 24. Dezember 2026 Der rund 104-minütige Anthologie-Film steht voraussi"
         }
       ],
       "dub": "unklar",

@@ -6,7 +6,7 @@
  * Kandidat nur, wenn ALLES gilt:
  *  1. offen, kein Entwurf, kein Daten-PR (`daten/`: Sache des Sammlers), mindestens eine geänderte Datei
  *  2. Prüfstufe 0, 1 oder 2 (`tools/pr-stufe.mjs`); unlesbar ist nie Kandidat. Stufe 2 mergt ohne Sondertor wie 0 und 1 (Daniel, 27.11.2026:
- *     F131 aufgehoben, geprüft wird danach über das Label `nachpruefung-offen`, siehe `nacht-merger.mjs`); Workflow-PRs (3) bleiben Handarbeit
+ *     F131 aufgehoben, geprüft wird danach über das Label `nachpruefung-offen`, siehe `nacht-merger.mjs`); Workflow-PRs (3) bleiben Handarbeit, außer mit Workflow-Freigabe des Dirigenten (Punkt 3)
  *  3. kein Pfad unter `.github/workflows/` (auch kein Umbenennungs-Ursprung), außer der Inhaber gab den Kopf (oder einen reinen zug-Merge-Vorgänger) mit
  *     `## Workflow-Freigabe (Dirigent) — Kopf <9>` frei (`workflowFreigabe`, 10.12.2026); Kette und Prüfer-ok gelten dann wie bei jedem PR
  *  4. die Prüfkette (`PR-Prüfkette`) ist am aktuellen Kopf grün, kein anderer Check rot, wartend oder abgebrochen

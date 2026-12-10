@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-10T10:01:48.644Z",
+  "scrapedAt": "2026-12-10T11:01:42.426Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 13,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
+    "schon in einem Rubrik-Feed gelesen": 13,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -44,6 +44,27 @@
         {
           "month": "2026-12",
           "context": "utscher Vertonung ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Dezember 2026 »Higurashi GOU« startet demzufolge am 28. Dezember 20"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Trailer zeigt Anime-Klassiker »Peter Pan« erstmals in HD-Qualität",
+      "articleUrl": "https://www.anime2you.de/news/1082947/peter-pan-deutscher-hd-trailer/",
+      "publishedAt": "2026-12-10",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-10",
+          "context": "t ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer Komplettbox mit vier Blu-rays, die alle 41"
+        },
+        {
+          "month": "2026-12",
+          "context": "ker in HD-Qualität bietet. Das Video findet ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer K"
         }
       ],
       "dub": "ja",
@@ -122,7 +143,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "»Kill Blue« erscheint als Limited Edition auf Blu-ray + Design",
+      "articleTitle": "Action-Anime »Kill Blue« erhält limitierte Blu-ray-Edition mit Sammelschuber",
       "articleUrl": "https://www.anime2you.de/news/1080696/kill-blue-limited-edition-blu-ray/",
       "publishedAt": "2026-12-09",
       "category": "disc",
@@ -136,7 +157,7 @@
         },
         {
           "iso": "2027-01-29",
-          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag »Kill Blue« erscheint a"
+          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blue"
         },
         {
           "month": "2027-01",

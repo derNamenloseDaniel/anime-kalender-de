@@ -32,6 +32,10 @@ try {
   writeFileSync(datei, JSON.stringify({ ...zustandAus(200, HALT), geprueft: 0 }))
   assert.match(await meldung(FRIST_MS * 5, async () => { throw new Error('Netz weg') }, datei), /ALARM/, 'Netzfehler: alter Halt bleibt gemeldet')
   assert.match(await meldung(FRIST_MS * 5, async () => null, datei), /ALARM/, 'unlesbare Antwort überschreibt den Halt nicht')
+  // Prüfer 6470: eine halb geschriebene Cache-Datei darf den Hook nicht dauerhaft stumm machen
+  writeFileSync(datei, '{"halt":tr')
+  assert.match(await meldung(FRIST_MS * 6, async () => zustandAus(200, HALT), datei), /ALARM Zug steht/, 'kaputte Cache-Datei: holt neu und meldet')
+  assert.equal(JSON.parse(readFileSync(datei, 'utf8')).halt, true, 'kaputte Cache-Datei wird ersetzt')
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

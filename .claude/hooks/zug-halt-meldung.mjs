@@ -3,7 +3,7 @@
 // `laeufe-aufraeumen --trocken` ausließen; die Regel stand im Skill autonomer-modus, gegriffen hat sie nicht.
 // Netz höchstens alle 10 min (öffentliche REST-API ohne Token, eigener Cache), sonst stiller Rückfall auf den Cache.
 // Ohne Token gilt das Limit von 60 Abrufen je Stunde und IP; dieser Hook braucht höchstens 6 davon.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { homedir } from 'node:os'
 import { get } from 'node:https'
@@ -43,15 +43,26 @@ function abrufen() {
   })
 }
 
+/** Cache lesen; eine kaputte oder halb geschriebene Datei zählt wie „kein Cache“, sonst bliebe der Hook stumm (Prüfer 6470). */
+function cacheLesen(datei) {
+  try {
+    return existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : null
+  } catch {
+    return null
+  }
+}
+
 export async function meldung(jetzt = Date.now(), holen = abrufen, datei = STATE) {
-  let st = existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : null
+  let st = cacheLesen(datei)
   if (!st || jetzt - st.geprueft > FRIST_MS) {
     let neu = null
     try { neu = await holen() } catch { /* Netz weg: alten Stand melden */ }
     if (neu) {
       st = { ...neu, geprueft: jetzt }
       mkdirSync(dirname(datei), { recursive: true })
-      writeFileSync(datei, JSON.stringify(st))
+      const tmp = `${datei}.${process.pid}.tmp`
+      writeFileSync(tmp, JSON.stringify(st))
+      renameSync(tmp, datei) // atomar: eine zweite Sitzung liest nie eine halbe Datei
     }
   }
   return text(st)

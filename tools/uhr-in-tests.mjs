@@ -106,14 +106,14 @@ function liestUhrIndirekt(n) {
   return ts.isImportSpecifier(n) && n.propertyName !== undefined && ZEIT_HELFER.has(n.propertyName.text) && n.propertyName.text !== n.name.text
 }
 
-/** Zeilen (1-basiert) mit einem Kommentar `uhr-echt: <Grund>`: Kommentare hängen als Trivia an einem Token, nie in einem String. */
-function ausnahmeZeilen(sf, text) {
+/** Zeilen (1-basiert) mit einem Kommentar nach dem Muster `grund` (Vorgabe `uhr-echt: <Grund>`): Kommentare hängen als Trivia an einem Token, nie in einem String. */
+function ausnahmeZeilen(sf, text, grund) {
   const zeilen = new Set()
   // Hinter dem Ende von Knoten und Token: ein Kommentar derselben Zeile ist immer Trailing-Trivia des Tokens davor.
   const kommentare = (pos) => ts.getTrailingCommentRanges(text, pos) ?? []
   const besuche = (n) => {
     for (const k of [...kommentare(n.pos), ...kommentare(n.end)]) {
-      if (!GRUND.test(text.slice(k.pos, k.end))) continue
+      if (!grund.test(text.slice(k.pos, k.end))) continue
       const von = sf.getLineAndCharacterOfPosition(k.pos).line + 1
       const bis = sf.getLineAndCharacterOfPosition(k.end).line + 1
       for (let z = von; z <= bis; z++) zeilen.add(z)
@@ -125,9 +125,9 @@ function ausnahmeZeilen(sf, text) {
 }
 
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
-export function stellenInQuelle(pfad, text, liest = liestUhr) {
+export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
-  const frei = ausnahmeZeilen(sf, text)
+  const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
   const besuche = (n) => {
     const zeile = sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
@@ -138,8 +138,8 @@ export function stellenInQuelle(pfad, text, liest = liestUhr) {
   return funde
 }
 
-export function fundstellen(quelle, liest = liestUhr) {
-  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8'), liest))
+export function fundstellen(quelle, liest = liestUhr, grund = GRUND) {
+  return testdateien(quelle).flatMap((pfad) => stellenInQuelle(pfad, readFileSync(join(quelle, pfad), 'utf8'), liest, grund))
 }
 
 /** Die Uhr über shared/time.ts: eigene Grenze `erlaubtIndirekt`, sonst hätte jede Zeile die direkte Grenze gehoben. */

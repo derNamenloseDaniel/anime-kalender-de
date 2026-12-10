@@ -61,7 +61,9 @@ if (browserDa('handy-tempo.test', chromium)) {
 
     // Fest: Knotenzahl der Seite ohne Aktion (gezählt im Browser, nicht aus dem Werkzeug).
     const browser = await chromium.launch()
-    const probe = await (await browser.newContext({ ...devices['Pixel 7'] })).newPage()
+    const probeKontext = await browser.newContext({ ...devices['Pixel 7'] })
+    await probeKontext.route('**/*', (r) => r.abort())
+    const probe = await probeKontext.newPage()
     await probe.setContent(SEITE)
     const basis = await probe.evaluate(() => document.getElementsByTagName('*').length)
     await browser.close()

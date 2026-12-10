@@ -90,6 +90,8 @@ Newsletter) — eine Zeile, kein neues Schema.
 
 ## Aufwand je Baustein
 
+Stand 10.12.2026: Der Prototyp ist gelöscht (`git ls-files web/src/lib/meine-woche.ts` ist leer); „Prototyp steht“ und „im Prototyp“ in der Tabelle beschreiben den Stand des Entwurfs vom 04.12.2026, nicht heutigen Code.
+
 | Baustein | Aufwand | Ohne neuen Server? |
 |---|---|---|
 | Wochenansicht „Meine Woche" (Umschaltung, Plattform-Chips, Tageszeilen, „ruhig", Anbieter-Sprung) | **S** — Prototyp steht (eigener Chunk, 6,9 KB roh) | ja |
@@ -130,6 +132,8 @@ Newsletter) — eine Zeile, kein neues Schema.
 - Keine Änderung am Worker in diesem Schritt.
 
 ## Prototyp (dieser Zweig)
+
+Stand 10.12.2026: Prototyp gelöscht; „dieser Zweig“ meint den Entwurfszweig von damals, die Punkte darunter sind Geschichte (Git-Historie, `git show 909ec0cbfb`).
 
 - Die Vorschau-Schalter (`akVorschau`) und der Debug-Bereich sind seit 09.10.2026 entfernt; der Prototyp liegt in der Git-Historie (vor Commit "UI aufräumen").
 - Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546)

@@ -56,7 +56,7 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
     const holenAlsRequest = (s, pfad) => s.evaluate(async (p) => (await fetch(new Request(p))).text(), pfad)
     const xhr = (s, pfad) =>
       s.evaluate((p) => new Promise((ok) => {
-        const x = new XMLHttpRequest()
+        const x = new globalThis.XMLHttpRequest()
         x.open('GET', p)
         x.addEventListener('loadend', () => setTimeout(ok, 50))
         x.send()
@@ -118,14 +118,14 @@ if (browserDa('kino-netzwerk-messen.test', chromium)) {
     await einspielen(c.s)
     assert.equal(await holen(c.s, '/klein'), 'kurz', 'fetch liefert den Text unverändert')
     assert.equal(await c.s.evaluate(() => new Promise((ok) => {
-      const x = new XMLHttpRequest()
+      const x = new globalThis.XMLHttpRequest()
       x.open('GET', '/klein')
       x.addEventListener('load', () => ok(x.responseText))
       x.send()
     })), 'kurz', 'XMLHttpRequest liefert den Text unverändert')
     // Zusätzliche Parameter von open() (hier: synchron) bleiben erhalten; die Antwort liegt sofort vor.
     assert.equal(await c.s.evaluate(() => {
-      const x = new XMLHttpRequest()
+      const x = new globalThis.XMLHttpRequest()
       x.open('GET', '/klein', false)
       x.send()
       return x.responseText

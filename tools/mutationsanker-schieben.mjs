@@ -9,7 +9,7 @@ import { findeStelle, normalisierePfad, zeileVon } from './mutationslaeufer.mjs'
  * Spannen [von, bis) aller Objekte im Listentext, nach Ende sortiert (innere vor äußeren). Strings werden als Ganzes übersprungen;
  * ein Anker mit `datei` und `zeile` ist ein Objekt ohne weiteres Objekt darin, äußere Mutanten-Objekte tragen beides nicht.
  */
-function objektSpannen(text) {
+export function objektSpannen(text) {
   const spannen = []
   const starts = []
   for (const t of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}]/g)) {
@@ -18,6 +18,9 @@ function objektSpannen(text) {
   }
   return spannen
 }
+
+/** Ersetzt im Text eines Anker-Objekts den Wert von `zeile`. In Strings steht `"` nur maskiert (`\"zeile\"`), der Schlüssel ist also die einzige Fundstelle. */
+export const setzeZeile = (stueck, neu) => stueck.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + neu)
 
 /**
  * Schiebt in einem Listentext die `zeile` aller Anker mit `datei` = ziel und zeile >= ab um um.
@@ -39,8 +42,7 @@ export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cw
     const quelle = lies(a.datei)
     const stelle = quelle === null ? { fehler: 'Datei fehlt' } : findeStelle(quelle, { ...a, zeile: neu })
     if (stelle.fehler || zeileVon(quelle, stelle.index) !== neu) fehler.push(`${a.datei}: Anker „${a.suche}“ trifft nicht auf Zeile ${neu} (vorher ${a.zeile})`)
-    // In Strings steht `"` nur maskiert (`\"zeile\"`), der Schlüssel ist also die einzige Fundstelle.
-    ergebnis += listeText.slice(ende, von) + stueck.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + neu)
+    ergebnis += listeText.slice(ende, von) + setzeZeile(stueck, neu)
     ende = bis
   }
   return { text: ergebnis + listeText.slice(ende), geschoben, fehler }

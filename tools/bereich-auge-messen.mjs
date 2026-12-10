@@ -5,7 +5,7 @@
  * Aufruf: `node tools/bereich-auge-messen.mjs --dist dist`
  */
 import { chromium } from 'playwright'
-import { BASIS, ausDistLiefern } from './tempo-kern.mjs'
+import { BASIS, ausDistLiefern, fehlendUrteil } from './tempo-kern.mjs'
 import { urteil } from './bereich-auge-urteil.mjs'
 
 const i = process.argv.indexOf('--dist')
@@ -15,7 +15,7 @@ const BREITE = 360
 async function main() {
   const browser = await chromium.launch()
   const ctx = await browser.newContext({ viewport: { width: BREITE, height: 740 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })
-  if (DIST) await ausDistLiefern(ctx, DIST)
+  const fehlend = DIST ? await ausDistLiefern(ctx, DIST) : []
   const seite = await ctx.newPage()
   await seite.goto(`${BASIS}#/woche`, { waitUntil: 'load' })
   await seite.waitForSelector('.ak-oeffnen', { timeout: 60000 })
@@ -38,7 +38,9 @@ async function main() {
   await browser.close()
   const u = urteil([...gefunden.values()], BREITE)
   console.log(u.zeile)
-  process.exit(u.ok ? 0 : 1)
+  const f = fehlendUrteil(fehlend)
+  if (DIST) console.log(f.zeile)
+  process.exit(u.ok && f.ok ? 0 : 1)
 }
 
 main().catch((e) => {

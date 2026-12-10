@@ -48,6 +48,11 @@ Läufe samt dem, was gerade lief, und die längsten Schritte. Erst dann entschei
 
 Wer `schedule` (oder einen anderen Auslöser) streicht oder ersetzt, sucht alle `github.event_name`-Bedingungen im Workflow ab. Im Nativ-Repo hing die Regel „gleicher Stand, kein Bau“ am `schedule`-Ereignis; nach dem Wechsel auf den Wecker-Dispatch hätte jede Stunde ein voller Bau samt Deploy gestartet. Vorher auch die Actions-Policies des Repos lesen (`gh api repos/<r>/actions/policies`): Eine Regel `restrict_action_events` für den Pfad lässt nur ihre Ereignisse zu, jeder andere Start endet als `startup_failure` ohne Jobs (21.11.2026, Prüfer nach PR 4495). Die Policy-Änderung gehört als E-Zeile vor den Merge.
 
+## Auslöser hinzufügen: Kontingent rechnen (10.12.2026)
+
+Wer einem Workflow einen Auslöser gibt (`workflow_run`, `push`, Wecker), rechnet vorher Läufe je Stunde × REST-Abrufe je Lauf gegen das Kontingent des benutzten Tokens: PAT = Daniels Konto, 5000/h für alles, was mit ihm läuft; `GITHUB_TOKEN` = 1000/h je Repo. Ein Ereignis-Lauf arbeitet nur ab, was das Ereignis betrifft, ein Vollscan bleibt dem Zeitplan. Anlass: Ab 08.12. startete jedes Ende von Kette und Prüfer den Nacht-Merger, der jedes Mal alle offenen PRs mit dem PAT las; am 10.12. 32 Läufe in einer Stunde, rund 3900 Abrufe/h, Kontingent um 12:05 leer (Lehre 287).
+
+
 ## Takt eines Sammlers erhöhen: gemeinsame Dateien und Statusanzeige zuerst (27.10.2026)
 
 Wer einen Sammler in einen häufigeren Lauf hebt (PR 2186, CR-Neu stündlich), listet **vor** dem PR jede Datei, die danach zwei Läufe schreiben (`tools/quellen-pr.sh`: wer gewinnt bei Überschneidung?), und was ein Scheitern des neuen Schritts in der Statusanzeige auslöst (`lauf-abmelden.sh`, eigener `$MELDER fehler`). Beides fand sonst erst der Prüfer (A2/A3). Eine Erhöhung gegen einen Dienst mit Nutzungsverbot ist Daniels Entscheidung (F90), nicht die des Dirigenten.

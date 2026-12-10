@@ -13,7 +13,7 @@ function pruefe(name: string, ok: boolean): void {
   if (!ok) verletzt++
   console.log(`  ${ok ? '✓' : '✖'} ${name}`)
 }
-const t = (id: number, format: string, fsk?: number, fskQuelle?: 'justwatch' | 'franchise', franchiseId = 1): Title =>
+const t = (id: number, format: string, fsk?: number, fskQuelle?: Title['fskQuelle'], franchiseId = 1): Title =>
   ({ id, format, fsk, fskQuelle, franchiseId }) as unknown as Title
 
 const alle = [t(90001, 'TV', 12), t(90002, 'TV', 12), t(90003, 'TV'), t(90004, 'MOVIE', 16), t(90005, 'MOVIE'), t(90006, 'TV', 16, 'justwatch'), t(90007, 'TV', 18, undefined, 9), t(90008, 'TV', undefined, undefined, 9)]
@@ -69,8 +69,8 @@ const mitTermin = new Map([t(900050, 'TV', 12), t(900051, 'TV', 12, 'franchise')
 pruefe('Franchise-FSK: Zusicherung meldet abweichende Freigabe am Termin', franchiseFskFehler(mitTermin, [{ titleId: 900051, fsk: 16 }, { titleId: 900051, fsk: 12 }, { titleId: 900050, fsk: 16 }] as unknown as Release[]).length === 1)
 pruefe('Franchise-FSK: Zusicherung meldet ungültige Stufe und TMDB-Freigabe', fskQuelleFehler([t(900020, 'TV', 14, 'franchise')], () => undefined).length === 1 && fskQuelleFehler([t(900021, 'TV', 12, 'franchise')], () => 16).length === 1)
 const pool = (x: Title): Title => ({ ...x, titleDe: 'T', genres: [], keywords: [], coverImage: 'c.jpg', streams: [{ platform: 'netflix', url: 'u', dub: true, zugang: 'abo' }] }) as unknown as Title
-const einstiege = baueEmpfehlung([pool(t(900030, 'TV', 12, 'franchise', 900030)), pool(t(900031, 'TV', 16, undefined, 900031)), pool(t(900032, 'TV', 6, 'justwatch', 900032))], {}).einstiege
-pruefe('Franchise-FSK: die Empfehlung führt abgeleitete FSK nie, Freigabe und Anbieter wie bisher', einstiege.find((k) => k.id === 900030)?.fsk === undefined && einstiege.find((k) => k.id === 900031)?.fsk === 16 && einstiege.find((k) => k.id === 900032)?.fsk === 6)
+const einstiege = baueEmpfehlung([pool(t(900030, 'TV', 12, 'franchise', 900030)), pool(t(900031, 'TV', 16, undefined, 900031)), pool(t(900032, 'TV', 6, 'justwatch', 900032)), pool(t(900033, 'MOVIE', 16, 'tmdb-geteilt', 900033))], {}).einstiege
+pruefe('Franchise-FSK: die Empfehlung führt abgeleitete FSK nie, Freigabe und Anbieter wie bisher', einstiege.find((k) => k.id === 900030)?.fsk === undefined && einstiege.find((k) => k.id === 900031)?.fsk === 16 && einstiege.find((k) => k.id === 900032)?.fsk === 6 && einstiege.some((k) => k.id === 900033) && einstiege.find((k) => k.id === 900033)?.fsk === undefined)
 const film = (fsk: number | undefined) => ({ f: 'MOVIE', fsk }) as never
 pruefe('Franchise-FSK: Profil Familienfilm trifft nur Kandidaten mit belegter FSK (abgeleitet kommt als leer an)', PROFILE.Familienfilm!(() => true, film(12)) === true && PROFILE.Familienfilm!(() => true, film(undefined)) === false)
 if (verletzt) process.exit(1)

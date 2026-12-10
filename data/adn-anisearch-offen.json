@@ -1,5 +1,5 @@
 {
-  "anzahl": 24,
+  "anzahl": 25,
   "serien": [
     {
       "showId": 444,
@@ -181,6 +181,13 @@
       "title": "Yakari",
       "originalTitle": "Yakari",
       "grund": "kein-kandidat",
+      "kandidaten": []
+    },
+    {
+      "showId": 1304,
+      "title": "Angel Beats!",
+      "originalTitle": "Angel Beats! (エンジェルビーツ)",
+      "grund": "titelliste-fehlt",
       "kandidaten": []
     },
     {

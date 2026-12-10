@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { normalisierePfad, planeMutant } from './mutationslaeufer.mjs'
-import { SONDE, basisAus, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, testsFuer, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
+import { SONDE, basisAus, bestandHinweis, blinde, sondenFuer, geaenderteZeilen, istCodeDatei, listeAusDiff, mutantenListe, testFuer, testsFuer, testsMitHinweis, ueberlebende, unbrauchbare } from './diff-mutanten.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -158,6 +158,36 @@ pruefe('listeAusDiff trägt die ganze Gruppe als tests ein (a und b)', gruppenDi
 const nurGruppe = listeAusDiff('+++ b/tools/d.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], () => false, welt)
 pruefe('listeAusDiff: Datei nur mit Gruppentest gilt nicht als „ohne Test“ (d)', nurGruppe.ohneTest.length === 0 && nurGruppe.liste[0].tests.join() === 'node tools/d-lauf.test.mjs')
 pruefe('listeAusDiff: --test überschreibt auch die Gruppe', listeAusDiff('+++ b/tools/a.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], alleDa, welt).liste[0].tests.join() === 'mein test')
+// Bestandslauf als Namenstest (N-24, 10.12.2026): er fängt keine Mutanten, der Fixture-Test tritt an seine Stelle
+const TSX = 'node node_modules/tsx/dist/cli.mjs'
+const nur = (...da) => (p) => da.includes(p)
+const keinImporteur = () => {
+  throw new Error('Importeursuche darf hier nicht laufen')
+}
+const mitStamm = testsMitHinweis('pipeline/lib/x-bestand.ts', nur('pipeline/check-x-bestand.ts', 'pipeline/check-x.ts'), welt, keinImporteur)
+pruefe('Bestandslauf + Fixture gleichen Stamms: nur der Fixture-Test, kein Hinweis', mitStamm.tests.join() === `${TSX} pipeline/check-x.ts` && mitStamm.nurBestand === false)
+const mitImporteur = testsMitHinweis('pipeline/lib/z-bestand.ts', nur('pipeline/check-z-bestand.ts'), welt, (n) => (n === 'z-bestand' ? ['pipeline/check-a-fixture.ts', 'tools/z.test.mjs'] : []))
+pruefe('Bestandslauf ohne Stamm-Fixture: der Test, der das Modul importiert, ersetzt ihn', mitImporteur.tests.join() === `${TSX} pipeline/check-a-fixture.ts,node tools/z.test.mjs` && mitImporteur.nurBestand === false)
+const ueberDiff = listeAusDiff('+++ b/pipeline/lib/z-bestand.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], nur('pipeline/check-z-bestand.ts'), welt, (n) => (n === 'z-bestand' ? ['pipeline/check-a-fixture.ts'] : []))
+pruefe('listeAusDiff reicht die Importeursuche durch: Importeur-Test als tests, kein Hinweis', ueberDiff.nurBestand.length === 0 && ueberDiff.liste.length > 0 && ueberDiff.liste.every((m) => m.tests.join() === `${TSX} pipeline/check-a-fixture.ts`))
+const nurLauf = testsMitHinweis('pipeline/lib/w-bestand.ts', nur('pipeline/check-w-bestand.ts'), welt, () => [])
+pruefe('nur Bestandslauf: nie als Test vorgeschlagen, Hinweis gesetzt', nurLauf.tests === null && nurLauf.nurBestand === true)
+const lauf1 = listeAusDiff('+++ b/pipeline/lib/w-bestand.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], nur('pipeline/check-w-bestand.ts'), welt, () => [])
+pruefe('listeAusDiff: nur Bestandslauf → Datei in nurBestand und ohneTest, Mutanten ohne tests', lauf1.nurBestand.join() === 'pipeline/lib/w-bestand.ts' && lauf1.ohneTest.join() === 'pipeline/lib/w-bestand.ts' && lauf1.liste.length > 0 && lauf1.liste.every((m) => !m.tests))
+pruefe('Hinweiszeile nennt Datei und Wortlaut', bestandHinweis('pipeline/lib/w-bestand.ts').includes('pipeline/lib/w-bestand.ts') && bestandHinweis('a').includes('Bestandslauf fängt keine Mutanten – Fixture-Test nötig'))
+const lauf2 = listeAusDiff('+++ b/pipeline/lib/x-bestand.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', [], nur('pipeline/check-x-bestand.ts', 'pipeline/check-x.ts'), welt, keinImporteur)
+pruefe('listeAusDiff: mit Fixture kein Hinweis, Mutanten tragen den Fixture-Test', lauf2.nurBestand.length === 0 && lauf2.ohneTest.length === 0 && lauf2.liste.every((m) => m.tests.join() === `${TSX} pipeline/check-x.ts`))
+const lauf3 = listeAusDiff('+++ b/pipeline/lib/x-bestand.ts\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b', ['mein test'], nur('pipeline/check-x-bestand.ts'), welt, keinImporteur)
+pruefe('--test schlägt auch hier, kein Hinweis', lauf3.nurBestand.length === 0 && lauf3.liste[0].tests.join() === 'mein test')
+const gruppeBestand = testsMitHinweis('tools/g-bestand.mjs', nur('pipeline/check-g-bestand.ts'), ordner({ tools: ['g-bestand-lauf.test.mjs'] }), () => [])
+pruefe('nur Bestandslauf, aber Gruppentest da: Gruppentest bleibt, Hinweis trotzdem', gruppeBestand.tests.join() === 'node tools/g-bestand-lauf.test.mjs' && gruppeBestand.nurBestand === true)
+const gewoehnlich = testsMitHinweis('pipeline/lib/x.ts', nur('pipeline/check-x.ts'), welt, keinImporteur)
+pruefe('gewöhnliche Datei: Namenstest unverändert, kein Hinweis', gewoehnlich.tests.join() === `${TSX} pipeline/check-x.ts` && gewoehnlich.nurBestand === false)
+const nachbar = testsMitHinweis('pipeline/lib/v.ts', nur('pipeline/lib/v.test.ts'), welt, keinImporteur)
+pruefe('gewöhnliche Datei mit Test daneben (.test.ts): bleibt Namenstest, kein Hinweis', nachbar.tests.join() === `${TSX} pipeline/lib/v.test.ts` && nachbar.nurBestand === false)
+pruefe('gewöhnliche Datei ohne Test: null ohne Hinweis', testsMitHinweis('pipeline/lib/q.ts', () => false, welt, keinImporteur).tests === null && testsMitHinweis('pipeline/lib/q.ts', () => false, welt, keinImporteur).nurBestand === false)
+pruefe('Test mit „bestand“ im Namen, aber kein check-…-bestand.ts: bleibt Namenstest', testsMitHinweis('tools/pr-bestand-vergleich.mjs', nur('tools/pr-bestand-vergleich.test.mjs'), welt, keinImporteur).tests.join() === 'node tools/pr-bestand-vergleich.test.mjs')
+
 // Vorgaben (echtes Dateisystem, Wegwerf-Ordner als Arbeitsordner): Namenstest, Gruppe und fehlender Ordner
 const vorgabe = mkdtempSync(join(tmpdir(), 'diff-mutanten-vorgabe-'))
 const vorher = process.cwd()
@@ -167,6 +197,13 @@ try {
   process.chdir(vorgabe)
   pruefe('Vorgaben: echte Ordner, Namenstest zuerst, Gruppe sortiert, fremde Namen und Nicht-Tests fehlen', testsFuer('tools/k.mjs').join() === 'node tools/k.test.mjs,node tools/k-lauf.test.mjs,node tools/k-zeit.test.mjs' && testsFuer('tools/q.mjs').join() === 'node tools/q.test.mjs')
   pruefe('Vorgaben: Ordner der Datei fehlt (pipeline/), tools/ liefert trotzdem die Gruppe', testsFuer('pipeline/k.ts').join() === 'node tools/k.test.mjs,node tools/k-lauf.test.mjs,node tools/k-zeit.test.mjs' && testsFuer('pipeline/nix.ts') === null)
+  // Importeursuche im echten Dateisystem: der Fixture-Test, der das Modul importiert, nicht der Bestandslauf (er importiert es auch)
+  mkdirSync(join(vorgabe, 'pipeline'))
+  writeFileSync(join(vorgabe, 'pipeline/check-n-bestand.ts'), "import { f } from './lib/n-bestand.ts'\n")
+  writeFileSync(join(vorgabe, 'pipeline/check-n-lauf.ts'), "import { f } from './lib/n-bestand'\n")
+  writeFileSync(join(vorgabe, 'pipeline/check-fremd.ts'), "import { f } from './lib/n-bestand-anders.ts'\n")
+  const ausFs = testsMitHinweis('pipeline/lib/n-bestand.ts')
+  pruefe('Vorgaben: Importeursuche im Dateisystem findet nur den Fixture-Test, der das Modul importiert', ausFs.tests.join() === `${TSX} pipeline/check-n-lauf.ts` && ausFs.nurBestand === false)
   const echt = listeAusDiff('+++ b/tools/k.mjs\n@@ -1 +1 @@\n+x = a && b\n', () => 'x = a && b')
   pruefe('Vorgaben: listeAusDiff ohne Hilfsfunktionen nutzt das Dateisystem, Mutanten tragen die Gruppe', echt.ohneTest.length === 0 && echt.liste.length > 0 && echt.liste.every((m) => m.tests.length === 3))
 } finally {
@@ -287,6 +324,27 @@ try {
   git('commit', '-q', '-m', 'doku')
   const doku = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
   pruefe('Diff ohne Code-Zeilen: „keine fahrbaren Mutanten“', doku.stdout.includes('diff-mutanten: keine fahrbaren Mutanten (Diff ohne Code-Zeilen oder ohne Test).') && doku.status === 0)
+  // Bestandslauf als einziger Namenstest (N-24): Hinweiszeile im Lauf und auf stderr von --liste; mit Fixture-Test kein Hinweis, der Fixture-Test als tests
+  mkdirSync(join(wurzel, 'pipeline/lib'), { recursive: true })
+  writeFileSync(join(wurzel, 'pipeline/lib/bst-bestand.ts'), 'export const f = (a: number): number => (a > 1 ? 1 : 2)\n')
+  writeFileSync(join(wurzel, 'pipeline/check-bst-bestand.ts'), "import { f } from './lib/bst-bestand.ts'\nif (f(0) !== 2) process.exit(1)\n")
+  git('add', '-A')
+  git('commit', '-q', '-m', 'bestand')
+  const hinweisZeile = '  ! Nur Bestandslauf für pipeline/lib/bst-bestand.ts: Bestandslauf fängt keine Mutanten – Fixture-Test nötig (--test angeben).\n'
+  const bstLauf = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
+  pruefe('Nur Bestandslauf: Hinweiszeile im Lauf, kein Mutant gefahren', bstLauf.stdout.includes(hinweisZeile) && bstLauf.stdout.includes('keine fahrbaren Mutanten') && bstLauf.status === 0)
+  const bstListe = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1', '--liste'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
+  pruefe('Nur Bestandslauf: --liste meldet den Hinweis auf stderr, stdout bleibt JSON ohne Bestandslauf als tests', bstListe.stderr.includes(hinweisZeile) && Array.isArray(JSON.parse(bstListe.stdout)) && !bstListe.stdout.includes('check-bst-bestand'))
+  writeFileSync(join(wurzel, 'pipeline/check-bst.ts'), "import { f } from './lib/bst-bestand.ts'\nif (f(0) !== 2 || f(5) !== 1) process.exit(1)\n")
+  git('add', '-A')
+  git('commit', '-q', '-m', 'fixture')
+  writeFileSync(join(wurzel, 'pipeline/lib/bst-bestand.ts'), 'export const f = (a: number): number => (a > 2 ? 1 : 2)\n')
+  git('commit', '-q', '-am', 'bestand geaendert')
+  const bstFix = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1', '--liste'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
+  const bstTests = JSON.parse(bstFix.stdout).flatMap((m) => m.tests ?? [])
+  pruefe('Bestandslauf + Fixture-Test: kein Hinweis, alle Mutanten tragen den Fixture-Test', !bstFix.stderr.includes('Nur Bestandslauf') && bstTests.length > 0 && bstTests.every((t) => t === `${TSX} pipeline/check-bst.ts`))
+  git('rm', '-q', '-r', 'pipeline')
+  git('commit', '-q', '-m', 'bestand weg')
   // Grundlauf rot: Läuferfehler wird ausgegeben
   writeFileSync(join(wurzel, 'tools/lib.test.mjs'), 'process.exit(1)\n')
   git('commit', '-q', '-am', 'rot')

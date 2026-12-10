@@ -32,6 +32,8 @@ const SPANNE = '\\d+(?:[-–]\\d+)?'
 const BELEG = new RegExp(`^([^\\s:]+):(${SPANNE}(?:,\\s*${SPANNE})*)(?=$|[\\s,;)])`)
 const BEZEICHNER = /^[A-Za-z_$][\w$]*(?:\(\))?$/
 const SPIELRAUM = 2
+/** Gezählte Klassen der Ratsche (Reihenfolge = Ausgabe). */
+export const KLASSEN = ['tot', 'verrutscht']
 
 /** Zeilenbereiche (`[von, bis]`) aus `12`, `12-15`, `260,362`. */
 export function bereiche(spec) {
@@ -89,17 +91,17 @@ export function wissenZeilen(text, zeilenVon) {
 
 /** Urteil der Ratsche: rot, wenn eine Klasse über ihrer Grenze liegt; `senkbar`, wenn eine darunter liegt. */
 export function urteil(stand, grenze) {
-  const k = ['tot', 'verrutscht']
+  const k = KLASSEN
   return { rot: k.some((n) => stand[n] > grenze[n]), senkbar: !k.some((n) => stand[n] > grenze[n]) && k.some((n) => stand[n] < grenze[n]) }
 }
 
 /** Neue Grenze nach --festschreiben: je Klasse das kleinere. */
-export const neueGrenze = (stand, grenze) => ({ tot: Math.min(stand.tot, grenze.tot), verrutscht: Math.min(stand.verrutscht, grenze.verrutscht) })
+export const neueGrenze = (stand, grenze) => Object.fromEntries(KLASSEN.map((n) => [n, Math.min(stand[n], grenze[n])]))
 
 /** Fehlertext, wenn eine Grenze höher steht als auf der Basis; sonst null. */
 export function basisFehler(grenze, basis) {
   if (!basis) return null
-  const h = ['tot', 'verrutscht'].filter((n) => Number.isInteger(basis[n]) && grenze[n] > basis[n])
+  const h = KLASSEN.filter((n) => Number.isInteger(basis[n]) && grenze[n] > basis[n])
   return h.length ? `${GRENZE_PFAD}: ${h.map((n) => `${n} ${grenze[n]} > Basis ${basis[n]}`).join(', ')}, die Grenze darf nur sinken.` : null
 }
 
@@ -109,10 +111,10 @@ export const pruefDateien = (repoPfade) => [...repoPfade].filter((p) => /^docs\/
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
 function leseGrenze(datei) {
-  if (!existsSync(datei)) return { tot: 0, verrutscht: 0 }
+  if (!existsSync(datei)) return Object.fromEntries(KLASSEN.map((n) => [n, 0]))
   const j = JSON.parse(readFileSync(datei, 'utf8'))
-  for (const n of ['tot', 'verrutscht']) if (!Number.isInteger(j[n]) || j[n] < 0) throw new Error(`${GRENZE_PFAD}: „${n}“ ist keine ganze Zahl ≥ 0`)
-  return { tot: j.tot, verrutscht: j.verrutscht }
+  for (const n of KLASSEN) if (!Number.isInteger(j[n]) || j[n] < 0) throw new Error(`${GRENZE_PFAD}: „${n}“ ist keine ganze Zahl ≥ 0`)
+  return Object.fromEntries(KLASSEN.map((n) => [n, j[n]]))
 }
 
 /** Grenze auf der Basis (PR-Ereignis: erster Elternteil des Merge-Commits); sonst null, ebenso ohne Datei dort. */

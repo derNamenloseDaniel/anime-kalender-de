@@ -37,6 +37,14 @@ assert.match(alle()[0], /^fragen\/e1\.md:/)
 writeFileSync(join(wurzel, 'fragen', 'e1.md'), '`C:\\a\\__b`')
 assert.deepEqual(alle(), [])
 
+// Daniel-Todo: nur ganze Wörter melden („gemergter“ im Fragetitel ist keine Erledigung).
+const TODO = (f) => f.includes('Daniel-Todo')
+writeFileSync(join(wurzel, 'stand.md'), '# Stand\n## Daniel-Todo\n- E157 · Worktrees gemergter PRs entfernen?\n## In Arbeit\n')
+assert.deepEqual(sammleFunde().filter(TODO), [], '„gemergter“ ist kein Fund')
+writeFileSync(join(wurzel, 'stand.md'), '# Stand\n## Daniel-Todo\n- E150 gemergt\n## In Arbeit\n')
+assert.equal(sammleFunde().filter(TODO).length, 1, '„gemergt“ als Wort ist ein Fund')
+writeFileSync(join(wurzel, 'stand.md'), '# Stand\n')
+
 // Ziele: `[aktiv]` in einem plan.md, das über 6 h unverändert ist; Meilensteine und andere Status zählen nicht.
 const PLAN = '# Fehlerfrei — Gesamtplan\n\n## Aufgaben\n- [aktiv] bauer.md kürzen — [Aufgabe](aufgaben/a.md)\n- [bald] Bilanz\n\n## Meilensteine\n- [aktiv] kein Aufgabenstatus\n'
 mkdirSync(join(wurzel, 'ziele', '3-fehlerfrei'), { recursive: true })

@@ -195,6 +195,7 @@ export function staffelRelease(
   }
   const nrn = Object.keys(observed).map(Number)
   const ab = nrn.length ? Math.min(...nrn) : 1
+  /* Spanne bis zur höchsten gesichteten Nummer (`ab + anzahl − 1` = Endnummer), keine Zahl der Sichtungen; Lücken bleiben ohne Termin (wie `sichtungsZahl` in tv-termine.ts). */
   const anzahl = nrn.length ? Math.max(...nrn) - ab + 1 : sortiert.length
   const eineZeit = new Set(Object.values(zeiten)).size === 1 ? Object.values(zeiten)[0] : undefined
   neu.name = staffelName(plan, nr)

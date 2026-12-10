@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { mitZaehler, zaehlTeil } from './nacht-merger-ereignis.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
 import { warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
@@ -54,7 +55,9 @@ export function mergeMit5xxPruefung(gh, pr) {
   }
 }
 
-export const ghEcht = ghMitWiederholung((args) => mitLimit('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }, { limitMs: LIMIT_STAPEL_MS }))
+/** Zählt jeden echten gh-Aufruf, auch die Wiederholung nach einem 5xx (Abrufzeile je Lauf, 10.12.2026; `welt.abrufe()` liest `ghEcht.zaehler`). */
+const ghGezaehlt = mitZaehler((args) => mitLimit('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }, { limitMs: LIMIT_STAPEL_MS }))
+export const ghEcht = Object.assign(ghMitWiederholung(ghGezaehlt), { zaehler: ghGezaehlt.zaehler })
 
 /** Läuft der Bestandsbau gerade im Schritt „Änderungen committen“? (`jobs`: Antwort von `gh run view --json jobs`.) Ein Merge dann erzwingt einen zweiten Bau. */
 export const bauCommittetGerade = (jobs) => jobs.some((j) => (j.steps ?? []).some((s) => s.status === 'in_progress' && s.name.includes('Änderungen committen')))
@@ -269,6 +272,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     },
     bestandRot: () => bestandIstRot(JSON.parse(gh(['run', 'list', '--workflow', BAU, '--limit', '30', '--json', 'status,conclusion,createdAt'])), Date.now()),
     jetzt: () => Date.now(),
+    ...zaehlTeil(gh),
     merge: (pr) => {
       mergeMit5xxPruefung(gh, pr)
       gemergt.add(pr.nummer)

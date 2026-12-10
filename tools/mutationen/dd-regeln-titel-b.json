@@ -13,7 +13,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "b.releases.map((r) => r.titleId)",
         "ersetze": "b.releases.map((r) => r.id)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -27,7 +27,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "!t.streams.length && !t.watchLinks",
         "ersetze": "!t.watchLinks",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -41,7 +41,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "!t.watchLinks?.length && !mitRelease",
         "ersetze": "!mitRelease",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -55,7 +55,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "!mitRelease.has(t.id) && !t.angebotSeit",
         "ersetze": "!t.angebotSeit",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -69,7 +69,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": " && !t.angebotSeit)",
         "ersetze": ")",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -83,7 +83,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(t) => !t.streams.length",
         "ersetze": "(t) => t.streams.length",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -97,7 +97,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "!t.streams.length && !t.watchLinks",
         "ersetze": "!t.streams.length || !t.watchLinks",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -111,7 +111,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of kandidaten)",
         "ersetze": "for (const t of b.titles)",
-        "zeile": 72
+        "zeile": 73
       }
     ],
     "tests": [
@@ -125,7 +125,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?.angebote ?? [])",
         "ersetze": "?.angebote!)",
-        "zeile": 73
+        "zeile": 74
       }
     ],
     "tests": [
@@ -139,7 +139,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "includes('de')",
         "ersetze": "includes('ja')",
-        "zeile": 73
+        "zeile": 74
       }
     ],
     "tests": [
@@ -153,7 +153,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "a.audio?.includes",
         "ersetze": "a.audio.includes",
-        "zeile": 73
+        "zeile": 74
       }
     ],
     "tests": [
@@ -167,7 +167,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": ".filter((a) => a.audio?.includes('de'))",
         "ersetze": "",
-        "zeile": 73
+        "zeile": 74
       }
     ],
     "tests": [
@@ -181,7 +181,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (de.length) treffer",
         "ersetze": "if (de.length > 1) treffer",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -195,7 +195,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...new Set(de.map((a) => a.anbieter))]",
         "ersetze": "de.map((a) => a.anbieter)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -209,7 +209,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: String(t.id), text: `${titelName(t)}: kein Weg",
         "ersetze": "schluessel: t.slug, text: `${titelName(t)}: kein Weg",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -223,7 +223,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "ort: `/t/${t.slug}/` })\n  }\n  const r = regel('DD-08'",
         "ersetze": "ort: `/r/${t.slug}/` })\n  }\n  const r = regel('DD-08'",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -237,7 +237,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Besucher erfährt nicht, wo er den Titel sehen kann', kandidaten.length",
         "ersetze": "'Besucher erfährt nicht, wo er den Titel sehen kann', b.titles.length",
-        "zeile": 76
+        "zeile": 77
       }
     ],
     "tests": [
@@ -251,7 +251,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(${kandidaten.length} ohne Weg und Termin)",
         "ersetze": "(${treffer.length} ohne Weg und Termin)",
-        "zeile": 77
+        "zeile": 78
       }
     ],
     "tests": [
@@ -265,7 +265,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.cartoons]",
-        "zeile": 83
+        "zeile": 84
       }
     ],
     "tests": [
@@ -279,7 +279,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.ohneSynchro]",
-        "zeile": 83
+        "zeile": 84
       }
     ],
     "tests": [
@@ -293,7 +293,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
-        "zeile": 83
+        "zeile": 84
       }
     ],
     "tests": [
@@ -307,7 +307,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of b.titles) if (t.franchiseId != null) glieder",
         "ersetze": "for (const t of b.titles) if (t.franchiseId) glieder",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -321,7 +321,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(glieder.get(t.franchiseId) ?? 0) + 1)",
         "ersetze": "(glieder.get(t.franchiseId) ?? 0) + 2)",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -335,7 +335,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 0 && !b.franchises",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -349,7 +349,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 2 && !b.franchises",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -363,7 +363,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "> 1 && !b.franchises[String(t.franchiseId)]",
         "ersetze": "> 1 && b.franchises[String(t.franchiseId)]",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -377,7 +377,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": " && !b.franchises[String(t.franchiseId)]) treffer",
         "ersetze": ") treffer",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -391,7 +391,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `titel:${t.id}`",
         "ersetze": "schluessel: `reihe:${t.id}`",
-        "zeile": 88
+        "zeile": 89
       }
     ],
     "tests": [
@@ -405,7 +405,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (!bekannt.has(g.id))",
         "ersetze": "if (bekannt.has(g.id))",
-        "zeile": 89
+        "zeile": 90
       }
     ],
     "tests": [
@@ -419,7 +419,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `reihe:${fid}:${g.id}`",
         "ersetze": "schluessel: `reihe:${fid}`",
-        "zeile": 89
+        "zeile": 90
       }
     ],
     "tests": [
@@ -433,7 +433,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length",
         "ersetze": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length + b.ohneSynchro.length",
-        "zeile": 90
+        "zeile": 91
       }
     ],
     "tests": [

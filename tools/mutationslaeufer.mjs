@@ -19,11 +19,13 @@
  * Vor dem Testlauf druckt der Läufer je Mutant `@@ Datei:Zeile` mit `-`/`+`-Zeilen; ändert die Änderung den Text nicht
  * (suche == ersetze), gilt der Mutant als „wirkungslos“ (unbrauchbar, Exit 1) und die Tests laufen nicht.
  * Mutant ohne ausführbaren Testbefehl (fehlt, leer): „unbrauchbar“, wird nicht gefahren; Liste ganz ohne Test: Exit 1.
- * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
+ * Datenwache (N-38): liegt --cwd in einem git-Arbeitsverzeichnis, vergleicht der Läufer nach jedem Mutanten `git status` von `data/` mit dem
+ * Stand davor; Neues oder Geändertes wird zurückgesetzt (nur diese Pfade) und gilt als Fehler des Laufs (Exit 1, Zeile „schreibt in data/“).
+ * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
 import { join, resolve, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
 
@@ -220,7 +222,7 @@ function schreibeLog(ordner, nr, z) {
 
 // Urteil des Gesamtlaufs: Anzahl der Mutanten, die nicht wie erwartet ausgehen.
 function bewerte(zeilen) {
-  return zeilen.filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot")).length
+  return zeilen.filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0).length
 }
 
 // Schlusszeile: Anker-Fehler (nicht gefunden, mehrdeutig, wirkungslos) getrennt von echten Überlebenden.
@@ -233,6 +235,7 @@ export function schlusszeile(zeilen) {
     `${zahl("mehrdeutig")} mehrdeutig`,
     `${zahl("wirkungslos")} wirkungslos`,
     ...(zeilen.some((z) => z.urteil === "unbrauchbar") ? [`${zeilen.filter((z) => z.urteil === "unbrauchbar").length} unbrauchbar (kein Testbefehl)`] : []),
+    ...(zeilen.some((z) => z.daten?.length > 0) ? [`${zeilen.filter((z) => z.daten?.length > 0).length} schreiben in data/ (Fehler des Laufs)`] : []),
     `${zeilen.length} gesamt`,
   ]
   return `mutationslaeufer: ${teile.join(", ")}`
@@ -242,6 +245,65 @@ export function schlusszeile(zeilen) {
 export function ueberlebendeZeile(zeilen) {
   const echt = zeilen.filter((z) => !z.kontrolle)
   return `Überlebende: ${echt.filter((z) => z.urteil === "GRÜN").length} von ${echt.length}`
+}
+
+// Datenwache (N-38, 10.12.2026): ein Mutant, der Pfad-Wurzeln (AK_ROOT o. ä.) verändert, ließ den Test in die echte `data/` schreiben
+// (PR 6423: `data/cr-vorschlaege.json`). Nach jedem Mutanten vergleicht der Läufer `git status` von `data/` mit dem Stand davor.
+// Kleinere Lösung als eine Wegwerf-Wurzel je Testlauf (die der Test selbst setzen müsste): wirkt für jede Liste, braucht nur git.
+const gitStatusDaten = (cwd) => execFileSync("git", ["status", "--porcelain", "-z", "-uall", "--", "data/"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 60000 })
+
+// Pfad -> { xy, bytes } der geänderten oder neuen Dateien unter data/; null, wenn cwd kein git-Arbeitsverzeichnis ist (dann keine Wache).
+export function leseDatenStand(cwd, git = gitStatusDaten) {
+  let roh
+  try {
+    roh = git(cwd)
+  } catch {
+    return null
+  }
+  const stand = new Map()
+  const eintraege = roh.split("\0").filter((e) => e !== "")
+  for (let i = 0; i < eintraege.length; i++) {
+    const xy = eintraege[i].slice(0, 2)
+    const pfad = eintraege[i].slice(3)
+    if (/[RC]/.test(xy)) i++ // Umbenennen/Kopieren liefert den alten Pfad als eigenen Eintrag
+    if (/\.mutlauf-(orig|marke|tmp)$/.test(pfad)) continue
+    const abs = join(cwd, pfad)
+    stand.set(pfad, { xy, bytes: existsSync(abs) ? readFileSync(abs) : null })
+  }
+  return stand
+}
+
+// Pfade, die gegenüber dem Stand davor neu, anders markiert oder anders im Inhalt sind (sortiert).
+export function veraenderteDaten(vorher, nachher) {
+  const gleich = (a, b) => a.xy === b.xy && (a.bytes === null || b.bytes === null ? a.bytes === b.bytes : a.bytes.equals(b.bytes))
+  return [...nachher].filter(([pfad, s]) => !vorher.has(pfad) || !gleich(vorher.get(pfad), s)).map(([pfad]) => pfad).sort()
+}
+
+// Setzt nur die veränderten Pfade zurück (nie ganz data/): schon vorher veränderte Dateien auf ihre Bytes von vorher, neue unbekannte
+// auf den git-Stand (`git checkout`), unversionierte werden gelöscht. Rückgabe: Fehlertexte.
+export function datenZuruecksetzen(cwd, pfade, vorher, nachher, git = (args) => execFileSync("git", args, { cwd, stdio: "ignore", windowsHide: true, timeout: 60000 })) {
+  const fehler = []
+  for (const pfad of pfade) {
+    try {
+      if (!pfad.startsWith("data/")) throw new Error("außerhalb von data/")
+      const abs = join(cwd, pfad)
+      const davor = vorher.get(pfad)
+      if (davor?.bytes) writeFileSync(abs, davor.bytes)
+      else if (davor || nachher.get(pfad).xy === "??") rmSync(abs, { force: true })
+      else git(["checkout", "--", pfad])
+    } catch (e) {
+      fehler.push(`${pfad}: ${e.message}`)
+    }
+  }
+  return fehler
+}
+
+// Prüft nach einem Mutanten die Datenwache: Rückgabe { daten: [Pfade], fehler: [Rücksetzfehler] } (leer = sauber).
+export function pruefeDatenNach(cwd, vorher) {
+  const nachher = leseDatenStand(cwd)
+  if (!vorher || !nachher) return { daten: [], fehler: [] }
+  const daten = veraenderteDaten(vorher, nachher)
+  return { daten, fehler: daten.length > 0 ? datenZuruecksetzen(cwd, daten, vorher, nachher) : [] }
 }
 
 async function lauf(opt, mutanten, originale) {
@@ -264,11 +326,17 @@ async function lauf(opt, mutanten, originale) {
     if (z.texte) {
       for (const [pfad, text] of plan.texte) schreibeMutant(pfad, text)
       const start = Date.now()
+      const datenVorher = leseDatenStand(opt.cwd)
       z = { ...z, ...(await probiereTests(tests, opt.cwd, opt.timeout)) }
       if (z.kontrolle && z.urteil === "GRÜN" && Date.now() - start < KONTROLLE_MIN_MS) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell, Test prüft vermutlich nichts" }
       }
       for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
+      const wache = pruefeDatenNach(opt.cwd, datenVorher)
+      if (wache.daten.length > 0) {
+        const text = `schreibt in data/: ${wache.daten.join(", ")}${wache.fehler.length > 0 ? ` (Rücksetzen fehlgeschlagen: ${wache.fehler.join("; ")})` : " (zurückgesetzt)"}`
+        z = { ...z, daten: wache.daten, detail: z.detail ? `${z.detail}; ${text}` : text }
+      }
     }
     zeilen.push(z)
     if (opt.log) schreibeLog(opt.log, zeilen.length, z)

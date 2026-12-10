@@ -27,7 +27,7 @@ const einsetzen = (text, github) => text.replace(/\$\{\{\s*(.+?)\s*\}\}/g, (_, a
 
 const KOPF = 'k'.repeat(40)
 const kette = (conclusion, ereignis = 'pull_request') => ({ event_name: 'workflow_run', event: { workflow_run: { event: ereignis, conclusion, head_sha: KOPF } } })
-const kommentar = (login = 'inhaber') => ({ event_name: 'issue_comment', event: { issue: { number: 7, pull_request: {} }, comment: { user: { login } } } })
+const kommentar = (login = 'inhaber', body = '## Nachtrag eins') => ({ event_name: 'issue_comment', event: { issue: { number: 7, pull_request: {} }, comment: { user: { login }, body } } })
 const laeuft = (jobName, github) => werte(wf.jobs[jobName].if, github) === true
 
 gleich('Kettenende success: nach-kette läuft', laeuft('nach-kette', kette('success')), true)
@@ -38,6 +38,8 @@ gleich('Kettenende eines Push-Laufs: nach-kette läuft nicht', laeuft('nach-kett
 gleich('Kettenende cancelled: neustart läuft auch nicht', laeuft('neustart', kette('cancelled')), false)
 gleich('Kommentar: neustart läuft, nach-kette nicht', [laeuft('neustart', kommentar()), laeuft('nach-kette', kommentar())], [true, false])
 gleich('Kommentar des Prüfer-Bots: nichts', laeuft('neustart', kommentar('github-actions[bot]')), false)
+gleich('Kommentar ohne Nachtrag-Kopf: neustart läuft nicht (10.12.2026)', [laeuft('neustart', kommentar('inhaber', 'Hallo')), laeuft('neustart', kommentar('inhaber', 'siehe ## Nachtrag')), laeuft('neustart', kommentar('inhaber', '**Nachtrag**'))], [false, false, false])
+gleich('Kommentar mit ## Nachtrag oder ## Nachbesserung: neustart läuft (auch Abnahme-Kopf, das Werkzeug lehnt sie ab)', [laeuft('neustart', kommentar('inhaber', '## Nachtrag')), laeuft('neustart', kommentar('inhaber', '## Nachbesserung 2')), laeuft('neustart', kommentar('inhaber', '## Nachtrag (Abnahme Dirigent x)'))], [true, true, true])
 
 const gruppe = (g) => einsetzen(wf.concurrency.group, g)
 gleich('Gruppe Kommentar: PR-Nummer', gruppe(kommentar()), 'pr-pruefer-nachtrag-7')

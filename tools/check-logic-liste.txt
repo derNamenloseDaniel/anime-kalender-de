@@ -1086,4 +1086,6 @@ pipeline/check-pille-folgen-kalender.ts
 pipeline/check-folgentitel-gegenprobe.ts
 tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts
+pipeline/check-titles-eindeutschen.ts
+pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts

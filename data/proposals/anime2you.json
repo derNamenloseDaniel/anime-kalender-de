@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-10T18:03:33.407Z",
+  "scrapedAt": "2026-12-10T19:01:41.834Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 11,
+    "schon in einem Rubrik-Feed gelesen": 12,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -114,7 +114,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Neuer Original-Anime »GROTESQQQUE« erscheint auf Netflix + Trailer",
+      "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/",
       "publishedAt": "2026-12-10",
       "category": "streaming",
@@ -131,19 +131,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei ADN verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/",
-      "publishedAt": "2026-12-10",
-      "category": "allgemein",
-      "platforms": [
-        "adn"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "ProSieben MAXX streicht bald fünf Anime-Sendeplätze",
       "articleUrl": "https://www.anime2you.de/news/1083452/prosieben-maxx-streicht-fuenf-anime-sendeplaetze/",
       "publishedAt": "2026-12-10",
@@ -156,6 +143,18 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "articleUrl": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

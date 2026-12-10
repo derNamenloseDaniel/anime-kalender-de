@@ -1,5 +1,6 @@
 import { readJson } from '../lib/util.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
+import { loadSynchroVonHand } from '../lib/curated.ts'
 import { hochOhneBeleg, ladeBelegsignale } from '../lib/belegstaerke.ts'
 import { keinAnisearchSuchlink, reihenVerweiseAufgeloest, synchroNichtHinterToggle } from '../lib/invarianten-auslieferung.ts'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
@@ -44,6 +45,7 @@ export function auslieferungsInvarianten(releases: Release[]): string[] {
       dubIds: dubIdsNachAnisearch(),
       handbelegteIds,
       handKeine: ohneSynchroVonHand(),
+      synchroVonHand: new Set(loadSynchroVonHand().map((e) => e.anilistId)),
       heute: todayIso(),
     }),
     ...anisearchZeilenDoppelt([...auslieferung.titles, ...auslieferung.ohneSynchro], anisearchEintraege()),

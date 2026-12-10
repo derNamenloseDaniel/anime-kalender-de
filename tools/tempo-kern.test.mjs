@@ -42,6 +42,8 @@ try {
   assert.equal(fehlendUrteil(fehlend).ok, false, 'eine abgebrochene Anfrage macht die Messung rot')
   assert.match(fehlendUrteil(fehlend).zeile, /: 3 \(\/fehlt\.js, \/ohne-endung, \/data\)$/)
   assert.match(fehlendUrteil(['/a', '/a']).zeile, /: 2 \(\/a\)$/, 'Beispiele ohne Dubletten')
+  assert.match(fehlendUrteil(['/1', '/2', '/3', '/4', '/5', '/6']).zeile, /: 6 \(\/1, \/2, \/3, \/4, \/5\)$/, 'höchstens fünf Beispiele')
+  assert.equal(fehlendUrteil(['/a']).ok, false, 'schon eine einzige fehlende Datei ist rot')
   const geteilt = []
   await ausDistLiefern({ route: async (_m, h) => (handler = h) }, dist, geteilt)
   await lauf(`${BASIS}zweiter-kontext.js`)

@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, leseDatenStand, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, datenZuruecksetzen, leseDatenStand, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -608,7 +608,7 @@ assert.equal(normalisiereListe([{ datei: "a", suche: "x", ersetze: "y", tests: [
   writeFileSync(join(repo, "test.mjs"), `import { writeFileSync, mkdirSync } from "node:fs"
 import { f } from "./a.mjs"
 const schreibe = (p, t) => writeFileSync(p, t)
-if (f() === 2) { schreibe("data/x.json", "{\\"neu\\":1}\\n"); schreibe("data/neu.json", "1\\n"); mkdirSync("data/sub", { recursive: true }); schreibe("data/sub/n.json", "1\\n") }
+if (f() === 2) { schreibe("aussen.txt", "1\\n"); schreibe("data/x.json", "{\\"neu\\":1}\\n"); schreibe("data/neu.json", "1\\n"); mkdirSync("data/sub", { recursive: true }); schreibe("data/sub/n.json", "1\\n") }
 if (f() === 4) schreibe("data/neu.json", "1\\n")
 if (f() === 6) schreibe("data/vor.json", "vom Mutanten\\n")
 process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
@@ -649,12 +649,41 @@ process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
   assert.equal(lies("data/vor.json"), "schon vorher geändert\n", "vorher geänderte Datei auf ihren Stand von vorher zurück")
   assert.equal(spawnSync("git", ["status", "--porcelain", "-uall", "--", "data/"], { cwd: repo, encoding: "utf8", windowsHide: true }).stdout.trimEnd(), " M data/vor.json", "git status wie vor dem Lauf")
 
-  // Reine Teile: Vergleich vor/nach.
+  // Schreiber, der rot gefangen wird, aber der einzige Fehler ist: der Lauf endet trotzdem mit Exit 1 (nicht nur über Überlebende).
+  const nurRot = fahre([m("nur schreibt rot", "() => 2"), m("sauber 3", "() => 3")])
+  assert.equal(nurRot.exit, 1, `ein roter Mutant, der in data/ schreibt, macht den Lauf rot\n${nurRot.aus}`)
+  assert.match(nurRot.aus, /mutationslaeufer: 2 rot, 0 überlebt, .*1 schreiben in data\/ \(Fehler des Laufs\), 2 gesamt/)
+  assert.match(nurRot.aus, /Überlebende: 0 von 2/, "die maschinenlesbare Zeile zählt Schreiber nicht als Überlebende")
+  assert.equal(lies("data/x.json"), "{\"alt\":1}\n")
+
+  // Reine Teile: Auslesen von `git status -z` (Umbenennung hat zwei Einträge, Läufer-Reste zählen nicht), Vergleich vor/nach, Rücksetzen.
+  const wurzel = mkdtempSync(join(tmpdir(), "mutlaeufer-stand-"))
+  mkdirSync(join(wurzel, "data"))
+  writeFileSync(join(wurzel, "data", "neu.json"), "n")
+  writeFileSync(join(wurzel, "data", "a.json"), "a")
+  const roh = "R  data/neu.json\0data/alt.json\0 M data/a.json\0?? data/a.json.mutlauf-marke\0?? data/b.mjs.mutlauf-orig\0"
+  assert.deepEqual([...leseDatenStand(wurzel, () => roh).keys()], ["data/neu.json", "data/a.json"], "Umbenennung: neuer Pfad, alter Eintrag übersprungen; Läufer-Reste ausgenommen")
+  assert.equal(leseDatenStand(wurzel, () => roh).get("data/a.json").bytes.toString(), "a")
+  assert.equal(leseDatenStand(wurzel, () => " D data/weg.json\0").get("data/weg.json").bytes, null, "gelöschte Datei: keine Bytes")
+  const aufrufe = []
+  const fake = (args) => aufrufe.push(args.join(" "))
+  const fehlerAussen = datenZuruecksetzen(wurzel, ["geheim.txt", "../x"], new Map(), new Map([["geheim.txt", { xy: "??", bytes: null }], ["../x", { xy: " M", bytes: null }]]), fake)
+  assert.equal(fehlerAussen.length, 2, "Pfade außerhalb von data/ werden nie angefasst")
+  assert.deepEqual(aufrufe, [])
+  assert.deepEqual(datenZuruecksetzen(wurzel, ["data/a.json"], new Map(), new Map([["data/a.json", { xy: " M", bytes: Buffer.from("a") }]]), fake), [])
+  assert.deepEqual(aufrufe, ["checkout -- data/a.json"], "versionierte, neu geänderte Datei: git checkout nur dieses Pfads")
+  assert.deepEqual(datenZuruecksetzen(wurzel, ["data/neu.json"], new Map(), new Map([["data/neu.json", { xy: "??", bytes: Buffer.from("n") }]]), fake), [])
+  assert.equal(existsSync(join(wurzel, "data", "neu.json")), false, "unversionierte Datei gelöscht")
+  assert.equal(aufrufe.length, 1, "kein git-Aufruf für unversionierte Dateien")
+  rmSync(wurzel, { recursive: true, force: true })
   const s = (xy, text) => ({ xy, bytes: text === null ? null : Buffer.from(text) })
   const vor = new Map([["data/a", s(" M", "1")], ["data/b", s(" M", "2")]])
   const nach = new Map([["data/a", s(" M", "1")], ["data/b", s(" M", "3")], ["data/c", s("??", "x")], ["data/d", s(" D", null)]])
   assert.deepEqual(veraenderteDaten(vor, nach), ["data/b", "data/c", "data/d"])
   assert.deepEqual(veraenderteDaten(vor, new Map(vor)), [])
+  assert.deepEqual(veraenderteDaten(new Map([["data/a", s(" M", "1")]]), new Map([["data/a", s("M ", "1")]])), ["data/a"], "gleiche Bytes, anders markiert (z. B. gestaged): Fund")
+  assert.deepEqual(veraenderteDaten(new Map([["data/d", s(" D", null)]]), new Map([["data/d", s(" D", null)]])), [], "zweimal gelöscht: kein Fund")
+  assert.deepEqual(veraenderteDaten(new Map([["data/d", s(" D", null)]]), new Map([["data/d", s(" M", "x")]])), ["data/d"], "gelöscht, dann wieder da: Fund")
   assert.equal(leseDatenStand(ordner), null, "ohne git-Arbeitsverzeichnis keine Wache")
   rmSync(repo, { recursive: true, force: true })
 }

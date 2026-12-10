@@ -51,29 +51,23 @@ try {
   writeFileSync(join(wurzel, 'data', 'tmdb-titles.json'), JSON.stringify(Object.fromEntries(Object.keys(seit).map((id) => [id, { tmdbId: id, kind: 'tv' }]))))
 
   const { schreibeDatensatz } = await import('./bau/13-schreiben.ts')
-  let abbruch = ''
-  try {
-    schreibeDatensatz({
-      allTitles: alle,
-      releases: alle.map(disc),
-      kanalJeAdresse: new Map(),
-      motnTon: new Set(),
-      anisearch: {},
-      tmdbTitles: {},
-      mitStimmen: new Set(),
-      verschoben: [],
-      verweiseEntfernt: [],
-      titles: new Map(alle.map((t) => [t.id, t])),
-      jpStartAnzeige: new Map(),
-      events: [],
-      istTot: () => false,
-      suchOffen: [],
-      meta: { generatedAt: '2026-12-11T00:00:00Z', titleCount: 4, belegtCount: 4, releaseCount: 0, eventCount: 0, genres: [], keywords: [], platforms: [], providers: [], years: [], attribution: [] } as unknown as DataMeta,
-    })
-  } catch (e) {
-    abbruch = e instanceof Error ? e.message : String(e) // die Invariante am Ergebnis (`kernAngebotSeitFehler`) bricht den Bau ab, wenn der Aufruf fehlt
-  }
-  pruefe('Phase 13 läuft bis zum Ende durch (die Invarianten am Ergebnis brechen nicht ab)', abbruch === '', abbruch)
+  schreibeDatensatz({
+    allTitles: alle,
+    releases: alle.map(disc),
+    kanalJeAdresse: new Map(),
+    motnTon: new Set(),
+    anisearch: {},
+    tmdbTitles: {},
+    mitStimmen: new Set(),
+    verschoben: [],
+    verweiseEntfernt: [],
+    titles: new Map(alle.map((t) => [t.id, t])),
+    jpStartAnzeige: new Map(),
+    events: [],
+    istTot: () => false,
+    suchOffen: [],
+    meta: { generatedAt: '2026-12-11T00:00:00Z', titleCount: 4, belegtCount: 4, releaseCount: 0, eventCount: 0, genres: [], keywords: [], platforms: [], providers: [], years: [], attribution: [] } as unknown as DataMeta,
+  })
 
   const lies = (datei: string) => JSON.parse(readFileSync(join(wurzel, 'public', 'data', datei), 'utf8')) as Pick<Title, 'id' | 'angebotSeit'>[]
   const von = (liste: Pick<Title, 'id' | 'angebotSeit'>[], id: number) => liste.find((t) => t.id === id)

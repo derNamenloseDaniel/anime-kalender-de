@@ -4,6 +4,7 @@ import { useStartdaten } from './lib/start-daten.ts'
 import { useEinstellungenOffen } from './lib/einstellungen-offen.ts'
 import type { FilterState } from './lib/filters.ts'
 import { useKalenderFilter } from './lib/kalender-filter.ts'
+import { tasteZuSprung } from './lib/kalender-tasten.ts'
 import { useFavorites, useHidden } from './lib/favorites.ts'
 import { speicherSichern } from './lib/newsletterSync.ts'
 import { useFavoritenAbgleich } from './lib/favoriten-abgleich.ts'
@@ -140,11 +141,12 @@ function useTastenSpruenge(route: ReturnType<typeof useRoute>[0], navigate: Retu
       const el = document.activeElement
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return
       if (route.title) return
-      if (route.view !== 'woche' && route.view !== 'monat') return
+      const sprung = tasteZuSprung(e, route.view)
+      if (!sprung) return
       const isMonth = route.view === 'monat'
-      if (e.key === 'ArrowLeft') navigate({ date: isMonth ? addMonths(route.date, -1) : addDays(route.date, -7) })
-      else if (e.key === 'ArrowRight') navigate({ date: isMonth ? addMonths(route.date, 1) : addDays(route.date, 7) })
-      else if (e.key.toLowerCase() === 't') navigate({ date: todayIso() })
+      if (sprung === 'zurueck') navigate({ date: isMonth ? addMonths(route.date, -1) : addDays(route.date, -7) })
+      else if (sprung === 'vor') navigate({ date: isMonth ? addMonths(route.date, 1) : addDays(route.date, 7) })
+      else navigate({ date: todayIso() })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

@@ -31,12 +31,15 @@ const titel = [
   { id: 40, titleDe: 'Anime', format: 'TV', streams: cr('EEE') },
   { id: 41, titleDe: 'Anime Part 2', titleEn: 'Anime', format: 'TV', streams: cr('EEE') },
   { id: 42, titleEn: 'Anime 3rd Season', format: 'TV', streams: cr('EEE') },
+  { id: 60, titleDe: 'Reihe', format: 'TV', streams: cr('FFF') },
+  { id: 61, titleDe: 'Reihe 2nd Season', format: 'TV', streams: cr('FFF') },
+  { id: 62, titleDe: 'Reihe 4th Season', format: 'TV', streams: cr('FFF') },
   { id: 43, titleDe: 'Anime', format: 'OVA', streams: cr('EEE') },
   { id: 44, titleDe: 'Anime', format: 'SPECIAL', streams: cr('EEE') },
   { id: 50, titleDe: 'Fremder Anbieter', format: 'TV', streams: [{ platform: 'netflix', url: 'https://x.test/series/AAA' }, { platform: 'crunchyroll' }] },
 ]
 const release = (titleId, platform, observed) => ({ titleId, platform, schedule: { observed } })
-const releases = [release(1, 'crunchyroll', { 1: 'x', 2: 'x' }), release(1, 'crunchyroll', { 3: 'x' }), release(1, 'netflix', { 3: 'x', 4: 'x' }), release(10, 'crunchyroll', { 5: 'x' }), release(11, 'crunchyroll', { 1: 'x' })]
+const releases = [release(1, 'crunchyroll', { 1: 'x', 2: 'x' }), release(1, 'crunchyroll', { 3: 'x' }), release(1, 'netflix', { 3: 'x', 4: 'x' }), release(10, 'crunchyroll', { 5: 'x' }), release(11, 'crunchyroll', { 1: 'x' }), release(41, 'crunchyroll', { 2: 'x' })]
 const eintrag = (seriesId, titelText, von, bis, extra = {}) => ({ sprache: 'de', seriesId, titel: titelText, datum: '2026-12-01', von, bis, ...extra })
 const LANG = 'Ohne Termin mit einer sehr langen Ueberschrift die abgeschnitten wird'
 const woche = {
@@ -48,8 +51,10 @@ const woche = {
     eintrag('CCC', 'Zwilling', 1, 1), // zwei passende Kandidaten
     eintrag('ZZZ', 'Unbekannte Serie', 1, 1),
     eintrag('DDD', LANG, 1, 1),
-    eintrag('EEE', 'Anime Teil 2', 1, 1), // Staffel 2 aus „Teil“: Titel 41
+    eintrag('EEE', 'Anime Teil 2', 1, 2), // Staffel 2 aus „Teil“: Titel 41
     eintrag('EEE', 'Anime 3rd Season', 1, 1), // Staffel 3 aus „3rd Season“: Titel 42
+    eintrag('FFF', 'Reihe 2nd Season', 1, 1), // Staffel 2 aus „2nd Season“: Titel 61
+    eintrag('FFF', 'Reihe 4th Season', 1, 1), // Staffel 4 aus „4th Season“: Titel 62
     eintrag('EEE', 'Anime', 1, 1), // Staffel 1: nur Titel 40 (OVA und Special scheiden aus)
     { ...eintrag('AAA', 'Japanische Zeile', 9, 9), sprache: 'ja' },
   ],
@@ -80,17 +85,19 @@ pruefe('unbekannte Kennung: offen', zeile('Unbekannte Serie').includes('→ offe
 pruefe('Titel ohne Release: kein Termin bei uns, Titelname auf 30 Zeichen gekürzt', zeile('Ohne Termin').includes('→ 30 Ohne Termin Serie mit einem se (Kennung) · kein Termin bei uns'))
 pruefe('Artikeltitel auf 44 Zeichen gekürzt, ohne Rest', zeilen.some((z) => z.startsWith(`2026-12-01 ${LANG.slice(0, 44)} F1 → `)) && !r.stdout.includes(LANG.slice(0, 45)))
 pruefe('„Teil 2“ im Artikeltitel wählt Titel 41 („Part 2“)', zeile('Anime Teil 2').includes('→ 41 Anime Part 2 (Kennung + Staffel 2)'))
+pruefe('„Teil 2“ mit Folgen 1-2: nur Folge 2 beobachtet, Folge 1 ist neu', zeile('Anime Teil 2').endsWith('neu: Folge 1'))
+pruefe('„2nd Season“ und „4th Season“ wählen die Titel 61 und 62', zeile('Reihe 2nd Season').includes('→ 61 Reihe 2nd Season (Kennung + Staffel 2)') && zeile('Reihe 4th Season').includes('→ 62 Reihe 4th Season (Kennung + Staffel 4)'))
 pruefe('„3rd Season“ im Artikeltitel wählt Titel 42', zeile('Anime 3rd Season').includes('→ 42 Anime 3rd Season (Kennung + Staffel 3)'))
 pruefe('Staffel 1: OVA und Special gleichen Namens scheiden aus, Titel 40 bleibt', zeilen.some((z) => z.startsWith(`2026-12-01 ${'Anime'.padEnd(44)} `) && z.includes('→ 40 Anime (Kennung + Staffel 1)')))
 pruefe('Netflix-Weg mit Serienadresse und Weg ohne Adresse machen die Kennung nicht mehrdeutig', zeile('Einzelserie').includes('→ 1 Einzelserie (Kennung)'))
-pruefe('japanische Zeile entfällt', !r.stdout.includes('Japanische Zeile') && zeilen.filter((z) => z.startsWith('2026-')).length === 10)
-pruefe('Schlusszeile: 10 Zeilen, 8 eindeutig zugeordnet, 1 mit unbekannten Folgen', r.stdout.includes('10 Synchro-Zeilen · 8 eindeutig zugeordnet · 1 mit Folgen, die unser Bestand nicht kennt'))
+pruefe('japanische Zeile entfällt', !r.stdout.includes('Japanische Zeile') && zeilen.filter((z) => z.startsWith('2026-')).length === 12)
+pruefe('Schlusszeile: 12 Zeilen, 10 eindeutig zugeordnet, 2 mit unbekannten Folgen', r.stdout.includes('12 Synchro-Zeilen · 10 eindeutig zugeordnet · 2 mit Folgen, die unser Bestand nicht kennt'))
 
 const r2 = lauf(JSON.stringify({ releases }))
 pruefe('releases.json als Objekt mit releases-Feld ergibt dieselbe Ausgabe', r2.stdout === r.stdout)
 
 const lang = lauf(JSON.stringify([])).stdout
-pruefe('ohne Releases: jeder zugeordnete Titel „kein Termin bei uns“, 0 mit neuen Folgen', (lang.match(/kein Termin bei uns/g) ?? []).length === 8 && lang.includes('· 0 mit Folgen'))
+pruefe('ohne Releases: jeder zugeordnete Titel „kein Termin bei uns“, 0 mit neuen Folgen', (lang.match(/kein Termin bei uns/g) ?? []).length === 10 && lang.includes('· 0 mit Folgen'))
 
 rmSync(wurzel, { recursive: true, force: true })
 if (fehler.length) {

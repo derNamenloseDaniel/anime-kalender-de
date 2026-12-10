@@ -36,6 +36,9 @@ function lauf(welt) {
 const ev = (releaseSlug, episode, date, id) => ({ releaseSlug, episode, date, id })
 
 // ── Saubere Welt ─────────────────────────────────────────────────────────────────────────────────────────
+// Feste Zufallsfolge (LCG): 20000 Hexzeichen, gzip ≈ 8 KB, damit die Startdaten-Zeile eine messbare Größe hat.
+let zufall = 12345
+const HEX = Array.from({ length: 20000 }, () => ((zufall = (zufall * 1103515245 + 12345) % 2147483648) >> 16 & 15).toString(16)).join('')
 const sauber = {
   titles: [
     { id: 1, titleDe: 'A', streams: [{ dub: true }], dubConfidence: 'high' },
@@ -45,16 +48,18 @@ const sauber = {
     { id: 5, titleDe: 'E', streams: [], dubConfidence: 'medium', ankuendigung: true },
     { id: 6, titleDe: 'F', streams: [], dubConfidence: 'medium' },
     { id: 8, titleDe: 'G', streams: [], dubConfidence: 'medium', deErstausgabe: { synchro: true } },
+    { id: 9, titleDe: 'H', streams: [{ dub: true }], dubConfidence: 'medium' }, // Beleg nur über den Stream
   ],
   releases: [
     { slug: 'a', titleId: 1, platform: 'crunchyroll', releaseType: 'stream', schedule: { firstEpisodeDate: '2999-01-01' } },
     { slug: 'd', titleId: 2, platform: 'disc', releaseType: 'disc', buyUrl: 'https://www.amazon.de/dp/B000', schedule: {} },
-    { slug: 'n', titleId: 6, platform: 'netflix', releaseType: 'stream', schedule: { firstEpisodeDate: '2999-01-01' } },
+    { slug: 'n', titleId: 6, platform: 'netflix', releaseType: 'stream', schedule: { firstEpisodeDate: '2999-01-01' }, notiz: HEX },
+    { slug: 'c50', titleId: 50, platform: 'netflix', releaseType: 'stream', schedule: { firstEpisodeDate: '2999-01-01' } }, // Titel steht nur in cartoons.json
   ],
-  events: [ev('a', 1, '2000-01-01', 'e1'), ev('a', 2, '2999-01-08', 'e2'), ev('a', 3, '2999-01-15', 'e3')],
+  events: [ev('a', 1, '2000-01-01', 'e1'), ev('a', 2, '2999-01-08', 'e2'), ev('a', 3, '2999-01-08', 'e3')],
   cartoons: [{ id: 50, titleEn: 'Alt', jpYear: 1990, land: 'US' }],
   news: [{ titel: 'N', meldungen: [{ art: 'angekuendigt', datum: '2999-01-01', release: 'a' }] }],
-  meta: { releaseCount: 3, eventCount: 3 },
+  meta: { releaseCount: 4, eventCount: 3 },
 }
 const s = lauf(sauber)
 const befundZeile = (l, muster) => l.zeilen.find((z) => z.includes(muster)) ?? ''
@@ -63,8 +68,8 @@ pruefe('sauber: Slugs eindeutig, Release-Titel da, Folgen ohne Doppel und Rückw
 pruefe('sauber: Meta-Zahlen stimmen', befundZeile(s, 'releaseCount').startsWith('✓') && befundZeile(s, 'eventCount').startsWith('✓'))
 pruefe('sauber: kein Titel ohne Beleg (Stream, Disc), Cartoons ohne Zukunftsjahr, Kaufadressen, News-Datum', ['ohne jeden Beleg', 'Zukunftsjahr', 'Disc-Kaufadressen', 'News-Datum'].every((m) => befundZeile(s, m).startsWith('✓')))
 pruefe('sauber: Anteil vergangener Termine 33 % (1 von 3) ist unter der Grenze', befundZeile(s, 'Anteil vergangener Termine') === '✓ Anteil vergangener Termine in events.json: 33 % (1 von 3)')
-pruefe('sauber: Zeile ohne Stream/Termin zählt 3 von 7 (Titel mit Marke, Termin, Disc, Stream ausgenommen) und nennt 1 low und 1 Cartoon', befundZeile(s, 'ohne Stream, Termin, Disc-Termin') === '✗ ohne Stream, Termin, Disc-Termin und aniSearch-Marke „Synchronisiert“: 3 von 7; dubConfidence=low insgesamt 1; Cartoons 1 (alle low)')
-pruefe('sauber: Startdaten-Zeile in KB und genau 1 Befund (die Messzeile ist immer ✗)', /^ {2}Startdaten gzip: \d+ KB /.test(befundZeile(s, 'Startdaten gzip')) && s.aus.includes('\n1 Befund(e).'))
+pruefe('sauber: Zeile ohne Stream/Termin zählt 3 von 8 (Titel mit Marke, Termin, Disc, Stream ausgenommen) und nennt 1 low und 1 Cartoon', befundZeile(s, 'ohne Stream, Termin, Disc-Termin') === '✗ ohne Stream, Termin, Disc-Termin und aniSearch-Marke „Synchronisiert“: 3 von 8; dubConfidence=low insgesamt 1; Cartoons 1 (alle low)')
+pruefe('sauber: Startdaten-Zeile in KB und genau 1 Befund (die Messzeile ist immer ✗)', /^ {2}Startdaten gzip: (8|9) KB /.test(befundZeile(s, 'Startdaten gzip')) && s.aus.includes('\n1 Befund(e).'))
 
 // ── Kaputte Welt: jede Prüfung schlägt an ────────────────────────────────────────────────────────────────
 const kaputt = {

@@ -41,7 +41,7 @@ globalThis.fetch = async (url, opt = {}) => {
   const u = new URL(url)
   const q = u.searchParams.get('q')
   log('SUCHE ' + q + ' n=' + u.searchParams.get('n') + ' ' + u.searchParams.get('type') + ' ' + u.searchParams.get('locale') + ' ' + kopf.Authorization)
-  if (konfig.fehler?.[q]) return { ok: false, status: konfig.fehler[q], json: async () => ({}) }
+  if (konfig.fehler?.[q]) return { ok: false, status: konfig.fehler[q], json: async () => ({ data: [{ type: 'series', items: konfig.treffer?.[q] ?? [] }] }) }
   const items = konfig.treffer?.[q] ?? []
   // gruppen: 'vorn' = Ablenkgruppe vor der Serien-Gruppe, 'andere' = nur eine Gruppe anderer Art (Rückfall auf die erste), 'keine' = ohne data
   const frage = { type: 'top_results', items: [{ id: 'ABLENKUNG', title: 'Ablenkung', series_metadata: {} }] }
@@ -75,7 +75,7 @@ function lauf(skript, dateien, konfig, args = [], umgebung = {}) {
 // ── cr-kennungen-suchen.mjs ──────────────────────────────────────────────────────────────────────────────
 const cr = (id, extra = {}) => ({ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/X${id}`, ...extra })
 const kTitel = [
-  { id: 901, titleDe: 'Detektiv Conan', streams: [cr(901)] },
+  { id: 901, titleDe: 'Detektiv Conan', titleEn: 'Case Closed', streams: [cr(901)] },
   { id: 902, titleDe: 'Zzz Unbekannt', streams: [cr(902)] },
   { id: 903, titleDe: 'Schon Belegt', streams: [cr(903, { dub: true })] },
   { id: 904, titleDe: 'Hat Kennung', streams: [cr(904)] },

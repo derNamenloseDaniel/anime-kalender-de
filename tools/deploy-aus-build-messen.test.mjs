@@ -30,7 +30,7 @@ const log = [
   `${MERGES[101]} Gleicher Baum (#101)`,
   `${MERGES[102]} Anderer Baum, Sammler-Workflow (#102)`,
   `${sha('f')} Revert ohne Nummer`,
-  `${MERGES[103]} Kein grüner Lauf (#103)`,
+  `${MERGES[103]} Kein grüner Lauf (#77) Nachtrag (#103)`,
   `${MERGES[104]} Gleicher Baum, fremder Workflow (#104)`,
   `${MERGES[105]} Gleicher Baum, Kette geändert (#105)`,
 ].join('\n')
@@ -64,7 +64,7 @@ if (a[0] === 'cat-file') process.exit(k.fehlendeKoepfe.includes(a[2]) ? 1 : 0)
 if (a[0] === 'fetch') antwort('')
 if (a[0] === 'rev-list') antwort('BASIS_' + a[a.length - 1] + '\\n')
 if (a[0] === 'merge-tree') antwort('BAUM_' + a[3] + '\\nKonfliktzeile\\n')
-if (a[0] === 'diff' && a[1] === '--no-renames') antwort((k.github[a[3].replace('~1', '')] ?? []).join('\\n'))
+if (a[0] === 'diff' && a[1] === '--no-renames') antwort((a[3].endsWith('~1') ? k.github[a[3].slice(0, -2)] ?? [] : []).join('\\n'))
 if (a[0] === 'diff') antwort((k.pfade[a[2].replace('BAUM_', '')] ?? []).join('\\n'))`,
 )
 attrappe(

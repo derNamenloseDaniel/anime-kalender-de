@@ -30,7 +30,7 @@ assert.equal(pruefe({ tool_name: 'Edit', tool_input: { command: 'git push' } }),
 
 // Mutationsprobe: Anker aus tools/mutationen/beleg-marken.json (Datei pipeline/lib/beleg-marken.ts).
 const ZEILE = 'if (gruppen.length < 2) return []'
-const DATEIEN = ['tools/mutationsanker.mjs', 'tools/mutationsanker-umhaengen.mjs', 'tools/mutationsanker-schieben.mjs', 'tools/mutationslaeufer.mjs', 'tools/mutationen/beleg-marken.json', 'pipeline/lib/beleg-marken.ts']
+const DATEIEN = ['tools/mutationsanker.mjs', 'tools/mutationsanker-umhaengen.mjs', 'tools/mutationsanker-schieben.mjs', 'tools/mutationsanker-ankern.mjs', 'tools/mutationslaeufer.mjs', 'tools/mutationen/beleg-marken.json', 'pipeline/lib/beleg-marken.ts']
 const repo = mkdtempSync(join(tmpdir(), 'anker-wache-'))
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { timeout: 60000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } }).trim()
 // Commit ohne Hooks: den Hook des Hauptrepos (Umfang, braucht node_modules) braucht der Wegwerf-Ordner nicht.

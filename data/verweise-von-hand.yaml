@@ -439,3 +439,13 @@
   url: https://www.amazon.de/gp/video/detail/B0GTCJLRPT
   belegtAm: '2026-11-30'
   beleg: 'Amazon-Seite B0GTCJLRPT (Edge-Abruf 30.11.2026, Handbeleg in data/dub-confirmed.yaml): 13 Folgen. Kanal Crunchyroll laut Prime-Termin auto-196144-primevideo (Anime2You, Artikel 1060717). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+
+# Weg-ohne-Adresse (10.12.2026): Der Prime-Termin auto-152677-primevideo (Anime2You 1050718, Kanal Crunchyroll) baute einen Weg mit leerer Adresse.
+# Die Adresse ist JustWatchs Zuordnung (wie die Prüflisten-Fälle vom 19.09.2026); die Seite selbst ist aus der Cloud nicht abrufbar (amazon.de), Titel und Staffel bestätigt erst eine Meldung der Erweiterung.
+- anilistId: 152677
+  title: 'The Detective Is Already Dead: Staffel 2'
+  platform: primevideo
+  kanal: Crunchyroll
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b
+  belegtAm: '2026-12-10'
+  beleg: 'JustWatch ts279925 (TMDB 117061, data/justwatch-audio.json, geprüft 16.11.2026): Staffel 2, Anbieter „Crunchyroll Amazon Channel“, gti 631f1feb…; Staffel 1 hat dort eine eigene gti (fb11c80b…). Seite nicht geöffnet; dieser Eintrag urteilt nicht über den Ton.'

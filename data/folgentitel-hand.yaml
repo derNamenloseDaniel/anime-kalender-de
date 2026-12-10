@@ -225,3 +225,16 @@
 - {anilistId: 7791, folge: 25, titel: "Planungssitzung!", quelle: "de.wikipedia 'K-On!/Episodenliste', 2. Staffel Nr. 25 (Extra), deutschsprachige Ausstrahlung 22.03.2020 (Abruf 26.11.2026); die 24 vorhandenen Titel stehen dort unter denselben Nummern"}
 - {anilistId: 7791, folge: 26, titel: "Besuch!", quelle: "de.wikipedia 'K-On!/Episodenliste', 2. Staffel Nr. 26 (Extra), deutschsprachige Ausstrahlung 22.03.2020 (Abruf 26.11.2026); die 24 vorhandenen Titel stehen dort unter denselben Nummern"}
 - {anilistId: 112153, folge: 131, titel: "Wer gibt hier den Takt an?!", quelle: "de.wikipedia 'Pokémon (Anime)/Reisen', gesamt Nr. 1218 = unsere Folge 131 (Versatz 1087) (Abruf 26.11.2026); 124 von 131 vorhandenen Titeln gleich auf derselben Nummer, 7 nur in der Schreibweise"}
+
+# Tougen Anki: Nikko Kegon Falls Arc (204650): ADN Show 1311 zählt je Staffel neu; ADN-Staffel 2 (seasonReference tougenanki_tv2) Folge n = unsere Folge n,
+# Erstausstrahlung wöchentlich ab 02.10.2026 wie unser ADN-Termin; die zwei Recap-Specials (30.09./01.10.) zählt ADN ohne Folgennummer. Folgen 11–12 noch nicht erschienen.
+- {anilistId: 204650, folge: 1, titel: "Trainingsbeginn", quelle: "ADN Show 1311 Staffel 2 Folge 1, Video 32922, 02.10.2026 (data/adn-catalog.json, Feld title, Stand 07.12.2026)"}
+- {anilistId: 204650, folge: 2, titel: "Der Weg zu Stärke", quelle: "ADN Show 1311 Staffel 2 Folge 2, Video 32923, 09.10.2026"}
+- {anilistId: 204650, folge: 3, titel: "Sinn", quelle: "ADN Show 1311 Staffel 2 Folge 3, Video 32924, 16.10.2026"}
+- {anilistId: 204650, folge: 4, titel: "Hayate Todoroki, Kind des Teufelsgottes", quelle: "ADN Show 1311 Staffel 2 Folge 4, Video 32925, 23.10.2026"}
+- {anilistId: 204650, folge: 5, titel: "Frisches Blut", quelle: "ADN Show 1311 Staffel 2 Folge 5, Video 32926, 30.10.2026"}
+- {anilistId: 204650, folge: 6, titel: "Unterschiedliche Ansichten", quelle: "ADN Show 1311 Staffel 2 Folge 6, Video 32927, 06.11.2026"}
+- {anilistId: 204650, folge: 7, titel: "Tapferkeit", quelle: "ADN Show 1311 Staffel 2 Folge 7, Video 32928, 13.11.2026"}
+- {anilistId: 204650, folge: 8, titel: "Jeder geht seinen Weg", quelle: "ADN Show 1311 Staffel 2 Folge 8, Video 32929, 20.11.2026"}
+- {anilistId: 204650, folge: 9, titel: "Live-Konzert", quelle: "ADN Show 1311 Staffel 2 Folge 9, Video 32930, 27.11.2026"}
+- {anilistId: 204650, folge: 10, titel: "Was das Herz sieht", quelle: "ADN Show 1311 Staffel 2 Folge 10, Video 32931, 04.12.2026"}

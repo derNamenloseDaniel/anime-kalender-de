@@ -3300,6 +3300,10 @@
     "1083239": {
       "am": "2026-12-10",
       "vorschlaege": 2
+    },
+    "1083265": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -25547,6 +25551,27 @@
       "artikelId": "1083239",
       "artikel": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
       "quelle": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "One Punch Man",
+      "zitat": "Die ersten zwölf Folgen wurden im Herbst 2025 ausgestrahlt und sind bei Crunchyroll bereits auf Deutsch und Japanisch verfügbar. Die restlichen 13 Episoden werden ab dem 9. Januar 2027 im Simulcast gezeigt.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Deutsche Sprachfassung für die Fortsetzung nicht ausdrücklich bestätigt, nur für die ersten 12 Folgen genannt.",
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1083265",
+      "artikel": "Dritte »One Punch Man«-Staffel erhält sechs Bonusepisoden + Teaser",
+      "quelle": "https://www.anime2you.de/news/1083265/dritte-one-punch-man-staffel-erhaelt-bonusepisoden/",
       "veroeffentlicht": "2026-12-10",
       "gelesenAm": "2026-12-10"
     }

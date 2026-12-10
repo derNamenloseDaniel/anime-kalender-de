@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-10T15:01:36.069Z",
+  "scrapedAt": "2026-12-10T19:01:41.834Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "schon in einem Rubrik-Feed gelesen": 11,
+    "schon in einem Rubrik-Feed gelesen": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -83,6 +83,78 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "HBO Max erhöht zum Jahreswechsel alle Abo-Preise in Deutschland",
+      "articleUrl": "https://www.anime2you.de/news/1083433/hbo-max-preiserhoehung-2027/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-01",
+          "context": "dass die monatlichen Kosten für alle drei Abomodelle von HBO Max zum 1. Januar 2027 […] Der Beitrag HBO Max erhöht zum Jahreswechsel alle"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Drei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-24",
+          "context": "m Original-Anime »GROTESQQQUE« gesichert hat. Wir fassen zusammen. Ab 24. Dezember 2026 Der rund 104-minütige Anthologie-Film steht voraussi"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX streicht bald fünf Anime-Sendeplätze",
+      "articleUrl": "https://www.anime2you.de/news/1083452/prosieben-maxx-streicht-fuenf-anime-sendeplaetze/",
+      "publishedAt": "2026-12-10",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-19",
+          "context": "ichen werden. Wir fassen zusammen. Anime-Block am Samstag entfällt Am 19. Dezember 2026 strahlt ProSieben MAXX zwischen 05:50 Uhr und 07:50"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix ergänzt vier weitere Neuzugänge auf Deutsch",
+      "articleUrl": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "publishedAt": "2026-12-10",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

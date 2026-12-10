@@ -42,9 +42,10 @@ export const VERGLEICHS_WORKER =
  * Die Dauer läuft im Seitenkontext ab dem Zeigerereignis (`performance.now()`), nicht außen. Beim Zeigerereignis stellt ein
  * dedizierter Worker (`workerQuelle`) einen Vergleichstimer mit derselben Frist; nur dessen Verspätung (`verspaetung`) gilt als
  * Läuferlast. Blockiert die App den Seitenfaden, bleibt der Worker pünktlich und die Vorschau über der Grenze. Ohne Worker
- * (Fehler, keine Antwort binnen 1500 ms) bleibt `verspaetung` leer, es wird nichts abgezogen.
+ * (Fehler, keine Antwort binnen 1500 ms) bleibt `verspaetung` leer, es wird nichts abgezogen. Kommt keine Vorschau, endet die
+ * Messung nach `abbruchMs` (Vorgabe 3000) mit `null`; Tests heben die Grenze an, damit Läuferlast sie nicht reißt.
  */
-export function beobachteVorschau({ fristMs, workerQuelle, marke }) {
+export function beobachteVorschau({ fristMs, workerQuelle, marke, abbruchMs = 3000 }) {
   return new Promise((fertig) => {
     const t0 = { v: 0, verspaetung: undefined, antwort: () => {} }
     let worker = null
@@ -57,7 +58,7 @@ export function beobachteVorschau({ fristMs, workerQuelle, marke }) {
     }
     addEventListener('pointerover', () => ((t0.v ||= performance.now()), worker?.postMessage(fristMs)), { capture: true, once: true })
     window.__hoverBereit = marke
-    const ende = setTimeout(() => (worker?.terminate(), fertig(null)), 3000)
+    const ende = setTimeout(() => (worker?.terminate(), fertig(null)), abbruchMs)
     new MutationObserver((_, o) => {
       const karte = document.querySelector('[data-hover-cover]')
       if (!karte) return

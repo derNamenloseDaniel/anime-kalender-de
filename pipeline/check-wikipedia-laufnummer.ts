@@ -48,7 +48,17 @@ const ohneZahl = folgenAusTabellen(
 )
 pruefe('Laufnummer ohne Zahl: die Zeile fällt weg, nichts wird geraten', JSON.stringify(ohneZahl) === '[{"nr":5,"st":1,"dt":"Titel A"},{"nr":7,"st":3,"dt":"Titel C"}]', ohneZahl)
 
+const mitUeberschrift = folgenAusTabellen(
+  ['{| class="wikitable"', '|+ Staffel 1', '! Folge !! Deutscher Titel !! Laufnummer', '|-', '| 1 || Titel A || 9', '|}'].join('\n'),
+)
+pruefe('Tabellenüberschrift „|+“ verschiebt die Spalten nicht', JSON.stringify(mitUeberschrift) === '[{"nr":9,"st":1,"dt":"Titel A"}]', mitUeberschrift)
+pruefe('Tabelle ohne Zelle (nur Überschrift): keine Folge', folgenAusTabellen(['{| class="wikitable"', '|+ Deutscher Titel', '|-', '|-', '|-', '|}'].join('\n')).length === 0)
+
 console.log('T2 Conan und One Piece: ohne Laufnummer-Spalte unverändert')
+const gesamtTitel = folgenAusTabellen(['{| class="wikitable"', '! Nr. !! Deutscher Titel', '|-', '| 4 || Gesamtkunstwerk', '|-', '| 5 || Titel B', '|}'].join('\n'))
+pruefe('ein Titel „Gesamtkunstwerk“ in einer Datenzeile ist keine Laufnummer-Spalte', JSON.stringify(gesamtTitel) === '[{"nr":4,"dt":"Gesamtkunstwerk"},{"nr":5,"dt":"Titel B"}]', gesamtTitel)
+const spanImText = folgenAusTabellen(['{| class="wikitable"', '! Nr. !! Deutscher Titel', '|-', '| 1 || style="x"| Titel A rowspan="2"', '|-', '| 2 || Titel B', '|}'].join('\n'))
+pruefe('„rowspan“ im Zellinhalt (nicht im Attribut) spannt keine Zeile', JSON.stringify(spanImText) === '[{"nr":1,"dt":"Titel A rowspan=\\"2\\""},{"nr":2,"dt":"Titel B"}]', spanImText)
 const conan = folgenAusTabellen(fixture('conan'))
 pruefe(
   'Conan: japanische Nummer als nr, deutsche als st, rowspan trägt die Nummer 11 in die Folgezeile, Doppelnummer bleibt',

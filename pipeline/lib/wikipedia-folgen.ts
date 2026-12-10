@@ -84,10 +84,11 @@ function tabellenZelle(roh: string): { inhalt: string; attribute: string } {
 
 /**
  * Die Spalte „Laufnummer“ (oder „Gesamt…“) aus der Kopfzeile, ab 0; -1 ohne sie (Conan, One Piece: „Nr.“).
- * Kopfzeile ist die erste Zeile mit Zellen unter den ersten drei: `!`-Zellen oder, wie bei Super Wings, fett gesetzte `|`-Zellen.
+ * Kopfzeile ist die erste Zeile mit Zellen (eine Überschrift `|+` ist keine): `!`-Zellen oder, wie bei Super Wings, fett gesetzte `|`-Zellen.
+ * Nur sie wird gelesen: ein Titel „Gesamt…“ in einer Datenzeile macht keine Spalte zur Laufnummer.
  */
 function laufnummerSpalte(koerper: string): number {
-  for (const teil of koerper.split(/^\|-.*$/m).slice(0, 3)) {
+  for (const teil of koerper.split(/^\|-.*$/m)) {
     const kopf = teil
       .split('\n')
       .filter((l) => /^[!|]/.test(l) && !/^\|[+}]/.test(l))

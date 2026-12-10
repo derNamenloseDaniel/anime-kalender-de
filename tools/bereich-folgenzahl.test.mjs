@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bereicheUeberFolgenzahl, sonderfolgenDesWegs } from '../pipeline/lib/bereich-folgenzahl.ts'
+import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
 
 const weg = (platform, url, bis, extra = []) => ({ platform, url, dubRanges: [{ from: 1, to: bis, dub: true }, ...extra] })
 const titel = (id, episodes, streams) => ({ id, episodes, streams })
@@ -55,6 +56,13 @@ const ids = (r) => r.treffer.map((t) => `${t.titleId}|${t.platform}|${t.bis}`)
   assert.deepEqual(sonderfolgenDesWegs(belege, 2, { platform: 'primevideo', url: 'U2' }), [12])
   assert.deepEqual(sonderfolgenDesWegs(belege, 2, { platform: 'primevideo', url: 'X' }), [], 'fremde Adresse')
 }
+
+// hoechsteEchteFolge (Zählung ohne Sonderfolgen am oberen Ende)
+assert.equal(hoechsteEchteFolge({ from: 1, to: 12 }, [12]), 11)
+assert.equal(hoechsteEchteFolge({ from: 1, to: 12 }, [11, 12]), 10)
+assert.equal(hoechsteEchteFolge({ from: 12, to: 12 }, [12]), 0, 'Spanne nur aus Sonderfolgen')
+assert.equal(hoechsteEchteFolge({ to: 5 }, []), 5)
+assert.equal(hoechsteEchteFolge({ from: 1, to: 12 }, [5]), 12, 'Sonderfolge in der Mitte verdeckt nichts')
 
 // ---- Prozess: das CLI an einer Kulisse ----
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..')

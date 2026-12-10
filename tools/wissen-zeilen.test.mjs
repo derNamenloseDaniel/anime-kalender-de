@@ -67,6 +67,9 @@ assert.equal(fall('`tools/d.ts:2` wirft `HTTP 503`.'), '1/0', 'Nicht-Treffer: Zi
 assert.equal(fall('`tools/d.ts:3` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 3')
 assert.equal(fall('`tools/d.ts:1` wirft `HTTP 503`.'), '1/1', 'Spielraum 0: Zeile 2 genügt nicht für Beleg auf Zeile 1')
 assert.equal(fall('`tools/d.ts:4` zeigt `HTTP 503` und `foo/d.ts:2`.'), '1/1', 'ein Pfad ohne Repo-Ordner ist kein Beleg auf der anderen Seite')
+assert.equal(fall("`tools/d.ts:1-2` zeigt `x,throw new Error('HTTP 503')`."), '1/1', 'ein Zitat reicht nicht über eine Zeilengrenze')
+assert.equal(fall('`Ende. Neu` steht in `tools/d.ts:4`. Danach steht `HTTP 503` in `tools/d.ts:2`.'), '2/1', 'Satzende im Zitat trennt nicht; zweiter Satz wird eigenständig beurteilt')
+assert.equal(fall('Erst. `tools/d.ts:2` und `tools/d.ts:4` werfen `HTTP 503`.'), '2/1', 'Gruppe in einem späteren Satz')
 assert.equal(fall('`tools/d.ts:1-3` wirft `HTTP 503`.'), '1/0', 'Bereich: Zitat irgendwo im Bereich')
 assert.equal(fall('`tools/d.ts:3-5` wirft `HTTP 503`.'), '1/1', 'Bereich: Zitat nicht im Bereich')
 assert.equal(fall('`tools/d.ts:2,4` kennt `Fehler 404`.'), '1/0', 'Liste: Zitat in einem Teil')
@@ -77,6 +80,7 @@ assert.equal(fall('`tools/d.ts:4` und `tools/d.ts:2` werfen `HTTP 503`.'), '2/1'
 assert.equal(fall('`tools/d.ts:2` zeigt `Fehler 404` und `tools/d.ts:4`.'), '0/0', 'Zitat zwischen zwei Belegen: kein Urteil')
 assert.equal(fall('`tools/d.ts:4`. Danach kommt `HTTP 503`.'), '0/0', 'anderer Satz: kein Zitat des Belegs')
 assert.equal(fall('`tools/d.ts:4`; `HTTP 503` anderswo.'), '0/0', 'Semikolon trennt Sätze')
+assert.equal(fall('`a` `b` `c` `d` `tools/d.ts:4`. Danach `HTTP 503`.'), '0/0', 'Satzende bleibt an seiner Stelle, wenn kurze Spans davor stehen (Maske gleich lang)')
 assert.equal(fall('`tools/d.ts:4` mit `foo.bar` und `HTTP-503` und `tools/a.ts` und `tools/a.ts:99` und `npm run x` und `shared/*.ts` und `:5` und `a.ts --flag`.'), '0/0', 'Bezeichner, Pfade, datei:zeile, Befehle sind keine Zitate')
 assert.equal(fall('Beleg `tools/d.ts:9` zitiert `HTTP 503`.'), '0/0', 'toter Beleg zählt nur als tot')
 assert.equal(zitiert('Beleg `tools/d.ts:9` zitiert `HTTP 503`.').tot.length, 1)
@@ -118,7 +122,7 @@ const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-zeilen-'))
 try {
   const dat = {
     'tools/a.ts': a.join('\n') + '\n',
-    'docs/wissen/x.md': 'Tot `tools/a.ts:11`, tot `tools/a.ts:12`.\nWeg `alpha` (`tools/a.ts:9`), gut `beta` (`tools/a.ts:8`).\nFehlt `tools/weg.ts:1`.\nWirft `HTTP 503` (`tools/a.ts:2`).\n',
+    'docs/wissen/x.md': 'Tot `tools/a.ts:11`, tot `tools/a.ts:12`.\nWeg `alpha` (`tools/a.ts:9`), gut `beta` (`tools/a.ts:8`).\nFehlt `tools/weg.ts:1`.\nWirft `HTTP 503` (`tools/a.ts:2`) und `Fehler 404`.\n',
     'docs/wissen/unter/y.md': '`tools/a.ts:99`\n',
   }
   for (const [n, inhalt] of Object.entries(dat)) {
@@ -133,6 +137,7 @@ try {
   assert.ok(zeilen.includes('  docs/wissen/x.md:1 tot tools/a.ts:11') && zeilen.includes('  docs/wissen/x.md:1 tot tools/a.ts:12'), bericht.stdout)
   assert.ok(zeilen.includes('  docs/wissen/x.md:2 verrutscht tools/a.ts:9 (alpha)'), bericht.stdout)
   assert.ok(zeilen.includes('Summe: tot 2, verrutscht 1, zitat 1 (von 1 Belegen mit Zitat), Datei fehlt 1 (nicht gezählt, das meldet wissen-pfade)'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/x.md: tot 2, verrutscht 1, zitat 1'), `Dateizeile mit allen Klassen: ${bericht.stdout}`)
   assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   const grenzDatei = join(wegwerf, 'tools', 'wissen-zeilen-grenze.json')
   const ohne = lauf(wegwerf)
@@ -147,12 +152,23 @@ try {
   writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 0 }\n')
   const nurZitat = lauf(wegwerf)
   assert.equal(nurZitat.status, 1, 'zitat über der Grenze: rot, auch wenn tot und verrutscht genau stehen')
-  assert.ok(nurZitat.stdout.includes('  docs/wissen/x.md:4 zitat tools/a.ts:2 (HTTP 503)'), nurZitat.stdout)
+  assert.ok(nurZitat.stderr.includes('zitat 1 (erlaubt 0)'), `Grenze 0 ist erlaubt und wird verglichen: ${nurZitat.stderr}`)
+  assert.ok(nurZitat.stdout.includes('  docs/wissen/x.md:4 zitat tools/a.ts:2 (HTTP 503 | Fehler 404)'), nurZitat.stdout)
   writeFileSync(grenzDatei, '{ "tot": 5, "verrutscht": 4, "zitat": 4 }\n')
-  assert.ok(lauf(wegwerf).stdout.includes('Die Grenze kann sinken'), 'darunter: Hinweis')
+  const darunter = lauf(wegwerf)
+  assert.ok(darunter.stdout.includes('Zeilenbelege in Ordnung: tot 2/5, verrutscht 1/4, zitat 1/4. Die Grenze kann sinken'), `darunter: Hinweis ${darunter.stdout}`)
+  const senken = lauf(wegwerf, '--festschreiben')
+  assert.equal(senken.status, 0)
+  assert.ok(senken.stdout.includes('Grenze tot 5 → 2, verrutscht 4 → 1, zitat 4 → 1.'), senken.stdout)
+  assert.equal(lies(grenzDatei, 'utf8'), '{\n  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026.",\n  "tot": 2,\n  "verrutscht": 1,\n  "zitat": 1\n}\n', 'festschreiben senkt auf den Stand, auch zitat; feste Form')
+  writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n')
   assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
-  const fest = JSON.parse(lies(grenzDatei, 'utf8'))
-  assert.deepEqual([fest.tot, fest.verrutscht, fest.zitat], [2, 1, 1], 'festschreiben senkt auf den Stand, auch zitat')
+  assert.equal(lies(grenzDatei, 'utf8'), '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n', 'gleicher Stand: Datei bleibt unberührt')
+  for (const kaputt of ['{ "tot": 2, "verrutscht": 1 }', '{ "tot": 2, "verrutscht": 1, "zitat": -1 }', '{ "tot": 2, "verrutscht": 1, "zitat": 1.5 }']) {
+    writeFileSync(grenzDatei, `${kaputt}\n`)
+    const k = lauf(wegwerf)
+    assert.ok(k.status !== 0 && k.stderr.includes('„zitat“ ist keine ganze Zahl ≥ 0'), `Grenzdatei ${kaputt} ist rot: ${k.stderr}`)
+  }
   writeFileSync(grenzDatei, '{ "tot": 2, "verrutscht": 1, "zitat": 1 }\n')
   writeFileSync(join(wegwerf, 'docs/wissen/x.md'), lies(join(wegwerf, 'docs/wissen/x.md'), 'utf8') + '`tools/a.ts:13`\n')
   assert.equal(lauf(wegwerf, '--festschreiben').status, 0)

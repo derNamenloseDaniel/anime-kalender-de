@@ -36,7 +36,7 @@ text=""
 if [ "$modus" = "--schlank" ]; then text="[schlank]"; fi
 zweig="$(git rev-parse --abbrev-ref HEAD)"
 if [ "$zweig" = main ] || [ "$zweig" = HEAD ]; then
-  git switch -q -c "push/$(date -u +%Y%m%d-%H%M%S)"
+  git switch -q -c "chore/push-$(date -u +%Y%m%d-%H%M%S)"
 fi
 git log --oneline -1
 bash "$(dirname "${BASH_SOURCE[0]}")/pr-einreichen.sh" "$(git log -1 --format=%s)" "$text"

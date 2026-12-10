@@ -77,6 +77,12 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           # `pr-nachrechnen` ruft `gh api repos/{owner}/{repo}/…`: gh löst die Platzhalter über GH_REPO auf, ohne auf den Git-Remote des Checkouts angewiesen zu sein.
           GH_REPO: ${{ github.repository }}
+          # Ereignis-Lauf (10.12.2026, Daniels REST-Kontingent leer): bei workflow_run prüft der Merger nur den PR des auslösenden Laufs
+          # (`tools/nacht-merger-ereignis.mjs`: Prüfer über den Laufnamen, sonst Kopf-SHA, sonst Zweig); Wecker und Dispatch bleiben Vollscan.
+          MERGER_EREIGNIS: ${{ github.event_name }}
+          EREIGNIS_SHA: ${{ github.event.workflow_run.head_sha }}
+          EREIGNIS_ZWEIG: ${{ github.event.workflow_run.head_branch }}
+          EREIGNIS_TITEL: ${{ github.event.workflow_run.display_title }}
         run: |
           set -u
           args=(--hoechstens "$HOECHSTENS")

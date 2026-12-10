@@ -1,5 +1,6 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/daten-detektiv-wache.test.mjs", "node tools/wache-detektiv-liste.test.mjs"] },
+  { "name": "wache.ts:12 DD-07 nicht mehr in den weichen Regeln", "aenderungen": [{ "datei": "tools/daten-detektiv/wache.ts", "zeile": 12, "suche": "'DD-20', 'DD-07']", "ersetze": "'DD-20']" }], "tests": ["npx tsx tools/daten-detektiv-wache.test.mjs"] },
   { "name": "wache.ts:45 nicht gelaufene weiche Regel nicht mehr übersprungen", "aenderungen": [{ "datei": "tools/daten-detektiv/wache.ts", "suche": "if (weich && !lauf.has(id)) continue", "ersetze": "if (false && weich && !lauf.has(id)) continue" }], "tests": ["npx tsx tools/daten-detektiv-wache.test.mjs"] },
   { "name": "wache.ts:45 jede nicht gelaufene Regel übersprungen", "aenderungen": [{ "datei": "tools/daten-detektiv/wache.ts", "suche": "if (weich && !lauf.has(id)) continue", "ersetze": "if (!lauf.has(id)) continue" }], "tests": ["npx tsx tools/daten-detektiv-wache.test.mjs"] },
   { "name": "wache.ts:47 Grund nicht geprüft", "aenderungen": [{ "datei": "tools/daten-detektiv/wache.ts", "suche": "const unvollstaendig = !e.grund?.trim() || ", "ersetze": "const unvollstaendig = " }], "tests": ["npx tsx tools/daten-detektiv-wache.test.mjs"] },

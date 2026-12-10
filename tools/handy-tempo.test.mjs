@@ -70,6 +70,8 @@ if (browserDa('handy-tempo.test', chromium)) {
 
     const auswerten = (stdout) => {
       const z = stdout.trimEnd().split('\n')
+      // N-38: mit --dist meldet das Werkzeug zuletzt, wie viele Anfragen der Build nicht liefern konnte (hier keine).
+      assert.equal(z.pop(), 'Fehlend im Build (abgebrochen, nicht ins Netz): 0')
       return { kopf: z[0], zeilen: z.slice(1).map((s) => ZEILE.exec(s) ?? assert.fail(`Zeile ohne die erwartete Form: ${s}`)) }
     }
 

@@ -4,6 +4,7 @@
  * Nur 404 heißt „fehlt“, jeder andere gh-Fehler wirft (Exit 2 im Aufrufer).
  */
 import { execFileSync } from 'node:child_process'
+import { appendFileSync } from 'node:fs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { stufeVon } from './nacht-merger-welt.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -31,7 +32,24 @@ const fehlerText = (e) => `${e.message}\n${e.stderr ?? ''}\n${e.stdout ?? ''}`
 const ist404 = (e) => /HTTP 404/.test(fehlerText(e))
 const kodiert = (pfad) => pfad.split('/').map(encodeURIComponent).join('/')
 
-export function echteWelt({ ausfuehren = execFileSync, gh = ghMit(ausfuehren), repo = process.env.GITHUB_REPOSITORY || REPO_STANDARD, zeile = (t) => console.log(t), stufeAus = stufeMit(ausfuehren) } = {}) {
+/** Ausgabe des Schritts für Folge-Jobs (`name=wert` in die Datei GITHUB_OUTPUT); ohne die Variable (lokal) still, Zeilenumbrüche im Wert sind verboten (keine eingeschleusten Ausgaben). */
+export function ausgabeSchreiben(datei, name, wert) {
+  if (!datei) return
+  if (/[\r\n]/.test(`${name}${wert}`)) throw new Error('Ausgabe mit Zeilenumbruch')
+  appendFileSync(datei, `${name}=${wert}\n`)
+}
+
+/** Übergabezweig löschen, nur `prtext/…` (aufgerufen im Job ohne App-Token, mit dem GITHUB_TOKEN des Laufs); 404 = schon weg. */
+export function uebergabezweigLoeschen(gh, repo, zweig) {
+  if (!zweig.startsWith('prtext/')) throw new Error(`nur prtext-Zweige werden gelöscht, nicht „${zweig}“`)
+  try {
+    gh(['api', '-X', 'DELETE', `repos/${repo}/git/refs/heads/${kodiert(zweig)}`])
+  } catch (e) {
+    if (!ist404(e)) throw e
+  }
+}
+
+export function echteWelt({ ausfuehren = execFileSync, gh = ghMit(ausfuehren), repo = process.env.GITHUB_REPOSITORY || REPO_STANDARD, zeile = (t) => console.log(t), stufeAus = stufeMit(ausfuehren), ausgabeDatei = process.env.GITHUB_OUTPUT } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('GITHUB_REPOSITORY ungültig')
   const besitzer = repo.split('/')[0]
   const lesen = (args) => gh(['api', ...args])
@@ -88,6 +106,8 @@ export function echteWelt({ ausfuehren = execFileSync, gh = ghMit(ausfuehren), r
         void schreiben('POST', 'labels', { name, color: LABEL_FARBE[name.slice(-1)] ?? 'ededed', description: 'Prüfstufe (tools/pr-stufe.mjs), gesetzt von cloud-abgabe' })
       }
     },
+    ausgabe: (name, wert) => ausgabeSchreiben(ausgabeDatei, name, wert),
+    zweigLoeschen: (zweig) => uebergabezweigLoeschen(gh, repo, zweig),
     labelSetzen: (nr, name) => void schreiben('POST', `issues/${nr}/labels`, { labels: [name] }),
     labelEntfernen: (nr, name) => {
       try {

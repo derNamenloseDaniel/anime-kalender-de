@@ -1802,10 +1802,10 @@ Anlass: Drei Testtitel standen in `data/erneut-melden.yaml` und in den Erweiteru
 nicht in der Status-App — `tools/pruefstand.mjs` war nicht gefahren.
 
 Die Kette hat vier Glieder: YAML → `extension/offene-*.js` samt Standdateien → `public/data/pruefstand.json`
-→ Commit, Push, Deploy. **Eingabe ist nur noch die Kennung:**
+→ Commit, Pull Request, Deploy. **Eingabe ist nur noch die Kennung:**
 `node tools/erneut-melden.mjs 99088 20966:primevideo --grund "…"` (ohne Anbieter: bei jedem mit
 Verweis). Das Skript fährt die Kette, prüft, dass jeder Eintrag in Liste **und** Prüfstand steht,
-nimmt bei einem Fehlschlag alles zurück und pusht. `check:wiedervorlage` (in `check:vor-commit`)
+nimmt bei einem Fehlschlag alles zurück und reicht einen Pull Request ein (`tools/pr-einreichen.sh`). `check:wiedervorlage` (in `check:vor-commit`)
 fängt eine YAML-Zeile, die ohne das Skript hineinkam.
 
 Grenze, gemessen an Dr. Stone: Stone Wars: Ein Titel mit Beleg **von heute** ist erst morgen

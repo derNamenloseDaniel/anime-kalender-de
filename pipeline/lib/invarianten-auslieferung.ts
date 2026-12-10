@@ -25,6 +25,7 @@ export interface SynchroQuellen {
   handbelegteIds: Set<number>
   /** Titel, für die ein Handurteil „keine Synchro" vorliegt: bleiben hinter dem Toggle. */
   handKeine: Set<number>
+  synchroVonHand?: Set<number> // Handbelege aus `data/synchro-von-hand.yaml` (`loadSynchroVonHand`): nicht hinter den Toggle, außer ein Hand-Nein steht dagegen (N-48)
   heute: string
   /** Weitere, schwächere Quellen (nur der Daten-Detektiv): Namen der Quellen, die für diesen Titel Synchro führen. */
   weitere?: (t: Title) => string[]
@@ -47,6 +48,7 @@ export function synchroHinterToggle(a: Pick<Auslieferung, 'titles' | 'ohneSynchr
       o.anisearchId && q.dubIds[String(o.anisearchId)] === 'd' && 'aniSearch-Kennung „d"',
       q.handbelegteIds.has(o.id) && 'Handbeleg dub:true',
       ...(q.weitere?.(o) ?? []),
+      q.synchroVonHand?.has(o.id) && 'Handbeleg synchro-von-hand.yaml',
     ].filter((x): x is string => !!x)
     if (quellen.length) treffer.push({ titel: o, quellen })
   }

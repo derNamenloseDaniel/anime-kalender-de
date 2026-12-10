@@ -49,6 +49,12 @@ export const buildHash = (_zustand: unknown) => '#/woche'
   const gerissen = kaputt.stdout.split('\n').filter((z) => z.startsWith('✗ '))
   pruefe('Attrappe: gerissen sind Disc-Ausblenden, Schnellfilter der Datenbank und Kostenlos nach Push-Link', gerissen.length === 3 && gerissen[0].includes('Disc-Ausblenden bleibt nach dem Neuladen') && gerissen[1].includes('alle Schnellfilter der Datenbank bleiben') && gerissen[2].includes('Kostenlos schon'), gerissen)
   pruefe('Attrappe: Schlusszeile nennt „3 Fehler“', kaputt.stdout.trim().split('\n').pop() === '3 Fehler', kaputt.stdout)
+
+  // Zweite Attrappe: schreibt in den Speicher, den die Prüfung am Ende sperrt — die Zusicherung „gesperrter Speicher wirft nicht“ muss reißen.
+  writeFileSync(join(wurzel, 'web/src/lib/vorlieben.ts'), "export const vorliebenNachfuehren = (_ansicht: string, _alt: unknown, _neu: unknown) => { localStorage.setItem('vorlieben', '1') }\n")
+  const wirft = lauf(join(wurzel, 'tools/vorlieben-pruefen.mts'), wurzel)
+  const gerissenZwei = wirft.stdout.split('\n').filter((z) => z.startsWith('✗ '))
+  pruefe('Attrappe, die in den gesperrten Speicher schreibt: Exit 1, vier Zusicherungen gerissen, die letzte ist „gesperrter Speicher wirft nicht“', wirft.status === 1 && gerissenZwei.length === 4 && gerissenZwei[3].includes('gesperrter Speicher wirft nicht'), [wirft.status, wirft.stdout, wirft.stderr])
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

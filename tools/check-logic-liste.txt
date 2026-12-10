@@ -1087,4 +1087,6 @@ pipeline/check-folgentitel-gegenprobe.ts
 tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
+pipeline/check-titles-eindeutschen.ts
+pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts

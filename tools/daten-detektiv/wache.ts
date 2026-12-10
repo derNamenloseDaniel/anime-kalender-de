@@ -9,7 +9,7 @@ import { WURZEL } from './laden.ts'
 import type { Regel } from './regel.ts'
 
 /** Die weichen Regeln laut `docs/wissen/daten-detektiv.md`; die harten stehen als Bau-Invarianten in `pipeline/lib/invarianten*.ts`. */
-export const WEICHE_REGELN = ['DD-02', 'DD-11', 'DD-17', 'DD-19', 'DD-24', 'DD-16', 'DD-08', 'DD-10', 'DD-03', 'DD-12', 'DD-20']
+export const WEICHE_REGELN = ['DD-02', 'DD-11', 'DD-17', 'DD-19', 'DD-24', 'DD-16', 'DD-08', 'DD-10', 'DD-03', 'DD-12', 'DD-20', 'DD-07']
 
 /** Warum der Fund bleibt, wann zuletzt geprüft (ISO-Datum) und bis wann er gilt (ISO-Datum). */
 export type BekannterEintrag = { grund: string; geprueft: string; ablauf: string }

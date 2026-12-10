@@ -69,6 +69,13 @@ export function staffelUnklarVerworfen(proposals: Vorschlag[]): NichtZugeordnet[
   )
 }
 
+/** Die Liste für den Bau, dazu eine Zählzeile im Bau-Protokoll (auch bei 0): ein stiller Verwurf fiele sonst nicht auf. */
+export function staffelUnklarMelden(proposals: Vorschlag[]): NichtZugeordnet[] {
+  const liste = staffelUnklarVerworfen(proposals)
+  log(`${liste.length} Sammelzeilen mit deutschem Ton wegen unklarer Staffel kein Termin — auf nicht-zugeordnet.json${liste.length ? `: ${liste.map((e) => `${e.titel} (${e.anbieter.join('/') || 'ohne Anbieter'}, ${e.tag})`).join(' | ')}` : ''}`)
+  return liste
+}
+
 /** `abgedeckt`: Meldungen, deren Titel beim Anbieter schon ein Termin belegt (`releasesAus`) — sie sind zugeordnet, nur nicht neu. */
 export function unzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Release[], abgedeckt: Vorschlag[] = []): NichtZugeordnet[] {
   return ohneNeuenTermin(sammelVorschlaege, neueReleases)

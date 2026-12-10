@@ -11,7 +11,7 @@ import { discAufGeschwisterUmhaengen } from '../lib/disc-geschwister.ts'
 import type { DiscAusgabe } from '../lib/disc-termin.ts'
 import { aniSearchDatumAnwenden, veroeffentlichungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
-import { schreibeUnzugeordnet, staffelUnklarVerworfen } from '../lib/sammel-unzugeordnet.ts'
+import { schreibeUnzugeordnet, staffelUnklarMelden } from '../lib/sammel-unzugeordnet.ts'
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import { schreibeNurOriginalton } from '../lib/nur-originalton-liste.ts'
 import { ladeEigeneTitel } from './eigene-titel.ts'
@@ -67,9 +67,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const melde = nurOmu.length > 10 ? warn : log
   melde(`${nurOmu.length} Anime2You-Meldungen nennen nur Originalton mit Untertiteln — kein deutscher Termin daraus${nurOmu.length ? `: ${nurOmu.map((v) => v.articleTitle).join(' | ')}` : ''}`)
   schreibeNurOriginalton(nurOmu)
-  const staffelUnklar = staffelUnklarVerworfen(rohVorschlaege.proposals ?? [])
-  log(`${staffelUnklar.length} Sammelzeilen mit deutschem Ton wegen unklarer Staffel kein Termin — auf nicht-zugeordnet.json${staffelUnklar.length ? `: ${staffelUnklar.map((e) => `${e.titel} (${e.anbieter.join('/') || 'ohne Anbieter'}, ${e.tag})`).join(' | ')}` : ''}`)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklar])
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   const umgehaengt = discAufGeschwisterUmhaengen(releases, titles, discIndexLaden().ausgaben as Record<string, DiscAusgabe[]>)
   if (umgehaengt.length) log(`${umgehaengt.length} Disc-Termine an die Staffel umgehängt, deren Ausgabe sie führt: ${umgehaengt.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   const verschoben = verschiebungenAnwenden(releases, mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand()), todayIso(), titles, discIndexLaden())

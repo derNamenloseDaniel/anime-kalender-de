@@ -19,6 +19,7 @@ import { kanalProben, kanalWegProben, kanalWegeVorhanden } from './check-invaria
 import { kanalFehler } from './bau/kanal-fehler.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT } from './lib/util.ts'
+import { loadSynchroVonHand } from './lib/curated.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -142,6 +143,11 @@ console.log('\nHarte Regeln des Daten-Detektivs:')
   pruefe('DD-06: ein Start in der Vergangenheit (jpStartTag) wird gemeldet', hinter([], quellen, [{ ...scott, jpStart: undefined, jpStartTag: '2026-10-07' } as Title]).length === 1)
   pruefe('DD-06: Handbeleg dub:true wird gemeldet, auch ohne aniSearch', hinter([], { ...quellen, dubIds: {}, handbelegteIds: new Set([170206]) }).length === 1)
   pruefe('DD-06: ohne jede Quelle bleibt ein Titel hinter dem Toggle', hinter([], { ...quellen, dubIds: {} }).length === 0)
+  const hand = { ...quellen, dubIds: {}, synchroVonHand: new Set([170206, 170207]) }
+  pruefe('DD-06: Handbeleg aus synchro-von-hand.yaml hinter dem Toggle wird gemeldet (N-48)', hinter([], hand).length === 1, hinter([], hand))
+  pruefe('DD-06: Handbeleg synchro-von-hand.yaml mit Hand-Nein geht durch (N-48)', hinter([], { ...hand, handKeine: new Set([170206]) }).length === 0)
+  pruefe('DD-06: Handbeleg synchro-von-hand.yaml im Hauptbestand geht durch (N-48)', hinter([titelMit({ id: 170206 })], hand).length === 0)
+  pruefe('DD-06: ein Titel ohne Handbeleg in der Menge bleibt ungemeldet (N-48)', hinter([], { ...hand, synchroVonHand: new Set([170207]) }).length === 0)
 
   // DD-15: Reihen-Verweise
   const reihe = (id: number, franchiseId?: number) => titelMit({ id, franchiseId })
@@ -182,7 +188,7 @@ if (process.argv.includes('--bestand')) {
   const handKeine = new Set((yaml.load(readFileSync(join(ROOT, 'data', 'ohne-synchro-von-hand.yaml'), 'utf8')) as { anilistId?: number; sources?: string[] }[]).filter((e) => e.anilistId && e.sources?.length).map((e) => e.anilistId!))
   const auslieferung = { titles: [...titles.values()], ohneSynchro: d<Title[]>('ohne-synchro.json'), cartoons: d<Title[]>('cartoons.json'), franchises: d<Record<string, { id: number; name: string }[]>>('franchises.json') }
   const a = [
-    ...synchroNichtHinterToggle(auslieferung, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: handbelegt, handKeine, heute: todayIso() }),
+    ...synchroNichtHinterToggle(auslieferung, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: handbelegt, handKeine, synchroVonHand: new Set(loadSynchroVonHand().map((e) => e.anilistId)), heute: todayIso() }),
     ...reihenVerweiseAufgeloest(auslieferung),
     ...geplantNichtDeutschHeute(releases, titles, ladeGeplantQuelle()), // uhr-echt: Bestandsprüfung gegen den heutigen Tag
     ...kanalFehler(titles.values(), releases),

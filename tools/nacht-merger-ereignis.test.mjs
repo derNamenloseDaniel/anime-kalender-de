@@ -77,19 +77,22 @@ pruefe('abrufArt: gh run list ist REST', abrufArt(['run', 'list']) === 'rest')
   z(['api', 'repos/o/r/pulls/2'])
   z(['pr', 'list'])
   z(['api', 'rate_limit'])
+  let geworfen = ''
   try {
     z(['api', 'kaputt'])
-  } catch {}
-  pruefe('mitZaehler: je Art gezählt, rate_limit nicht, ein Fehlschlag zählt', JSON.stringify(z.zaehler) === '{"rest":3,"graphql":1}', JSON.stringify(z.zaehler))
+  } catch (e) {
+    geworfen = e.message
+  }
+  pruefe('mitZaehler: je Art gezählt, rate_limit nicht, ein Fehlschlag zählt und wird durchgereicht', JSON.stringify(z.zaehler) === '{"rest":3,"graphql":1}' && geworfen === 'HTTP 502', JSON.stringify(z.zaehler))
   pruefe('mitZaehler: reicht das Ergebnis durch', z(['run', 'list']) === 'ok')
 }
 const RATE = JSON.stringify({ resources: { core: { remaining: 4321 }, graphql: { remaining: 4999 } } })
 pruefe('kontingentVon: REST und GraphQL', JSON.stringify(kontingentVon(() => RATE)) === '{"rest":4321,"graphql":4999}')
-pruefe('kontingentVon: Fehler -> null', kontingentVon(() => { throw new Error('x') }) === null)
-pruefe('kontingentVon: unlesbar -> null', kontingentVon(() => '{}') === null)
+pruefe('kontingentVon: Fehler -> erste Fehlerzeile', JSON.stringify(kontingentVon(() => { throw new Error('HTTP 401\nzweite') })) === '{"fehler":"HTTP 401"}')
+pruefe('kontingentVon: unlesbar -> Fehler', typeof kontingentVon(() => '{}').fehler === 'string')
 pruefe('abrufZeile: Rest vorher, nachher und Verbrauch (negativ)', abrufZeile({ rest: 30, graphql: 2 }, { rest: 4000, graphql: 5000 }, { rest: 3965, graphql: 4997 }) === 'GitHub-Abrufe dieses Laufs: REST 30, GraphQL 2 (ohne pr-stufe); x-ratelimit-remaining REST 4000 -> 3965 (-35), GraphQL 5000 -> 4997 (-3)')
-pruefe('abrufZeile: Kontingent vorher unlesbar', abrufZeile({ rest: 1, graphql: 0 }, null, { rest: 1, graphql: 2 }).endsWith('REST unbekannt, GraphQL unbekannt'))
-pruefe('abrufZeile: Kontingent nachher unlesbar', abrufZeile({ rest: 1, graphql: 0 }, { rest: 1, graphql: 2 }, null).endsWith('REST unbekannt, GraphQL unbekannt'))
+pruefe('abrufZeile: Kontingent vorher unlesbar, Grund steht da', abrufZeile({ rest: 1, graphql: 0 }, { fehler: 'HTTP 401' }, { rest: 1, graphql: 2 }).endsWith('REST unbekannt (HTTP 401), GraphQL unbekannt (HTTP 401)'))
+pruefe('abrufZeile: Kontingent nachher unlesbar, Grund steht da', abrufZeile({ rest: 1, graphql: 0 }, { rest: 1, graphql: 2 }, { fehler: 'HTTP 5' }).endsWith('REST unbekannt (HTTP 5), GraphQL unbekannt (HTTP 5)'))
 
 // --- echteWelt zählt jeden Aufruf ihrer Seiteneffekte -----------------------------------------------------------
 {

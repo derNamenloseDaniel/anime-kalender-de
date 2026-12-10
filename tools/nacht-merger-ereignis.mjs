@@ -61,20 +61,23 @@ export function mitZaehler(gh) {
   return gezaehlt
 }
 
-/** Rest beider Kontingente aus `gh api rate_limit` ({ rest, graphql }); unlesbar -> null. */
+/** Rest beider Kontingente aus `gh api rate_limit` ({ rest, graphql }); unlesbar -> { fehler } mit der ersten Fehlerzeile (steht dann in der Abrufzeile). */
 export function kontingentVon(gh) {
   try {
     const r = JSON.parse(gh(['api', 'rate_limit'])).resources
     return { rest: r.core.remaining, graphql: r.graphql.remaining }
-  } catch {
-    return null
+  } catch (e) {
+    return { fehler: String(e?.message ?? e).split('\n')[0] }
   }
 }
 
 /** Zähl-Teil einer Welt über ein gezähltes `gh` (`mitZaehler`): `abrufe()` als Kopie des Zählers, `kontingent()` aus `gh api rate_limit`. */
 export const zaehlTeil = (gh) => ({ abrufe: () => ({ ...gh.zaehler }), kontingent: () => kontingentVon(gh) })
 
-const restText = (vor, nach, art) => (vor === null || nach === null ? 'unbekannt' : `${vor[art]} -> ${nach[art]} (${nach[art] - vor[art]})`)
+const restText = (vor, nach, art) => {
+  const fehler = vor.fehler ?? nach.fehler
+  return fehler !== undefined ? `unbekannt (${fehler})` : `${vor[art]} -> ${nach[art]} (${nach[art] - vor[art]})`
+}
 
 /** Zeile für Protokoll und Job-Summary: gezählte Aufrufe je Art und der Rest beider Kontingente vor und nach dem Lauf (enthält jeden Verbraucher des Kontos). */
 export function abrufZeile(zaehler, vor, nach) {

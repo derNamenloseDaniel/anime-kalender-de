@@ -379,8 +379,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-ereignis.mjs",
-        "suche": "  } catch {\n    return null",
-        "ersetze": "  } catch {\n    return { rest: 0, graphql: 0 }"
+        "suche": "return { fehler: String(e?.message ?? e).split('\\n')[0] }",
+        "ersetze": "return { rest: 0, graphql: 0 }"
       }
     ],
     "tests": [
@@ -405,8 +405,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-ereignis.mjs",
-        "suche": "vor === null || nach === null",
-        "ersetze": "nach === null"
+        "suche": "const fehler = vor.fehler ?? nach.fehler",
+        "ersetze": "const fehler = nach.fehler"
       }
     ],
     "tests": [
@@ -418,8 +418,8 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-ereignis.mjs",
-        "suche": "vor === null || nach === null",
-        "ersetze": "vor === null"
+        "suche": "const fehler = vor.fehler ?? nach.fehler",
+        "ersetze": "const fehler = vor.fehler"
       }
     ],
     "tests": [

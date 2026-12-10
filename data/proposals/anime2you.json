@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-10T11:01:42.426Z",
+  "scrapedAt": "2026-12-10T15:01:36.069Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
-    "schon in einem Rubrik-Feed gelesen": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "schon in einem Rubrik-Feed gelesen": 11,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -68,6 +68,21 @@
         }
       ],
       "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
+      "publishedAt": "2026-12-10",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-10",
+          "context": "lainess« wurde heute verkündet, dass der zweite Teil der Serie ab dem 10. Januar 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

@@ -2719,6 +2719,11 @@
       "am": "2026-12-03",
       "vorschlaege": 0
     },
+    "1079672": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1079724": {
       "am": "2026-12-02",
       "vorschlaege": 0
@@ -3004,6 +3009,11 @@
       "am": "2026-12-06",
       "vorschlaege": 0
     },
+    "1081227": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1081262": {
       "am": "2026-12-06",
       "vorschlaege": 0,
@@ -3243,6 +3253,11 @@
       "am": "2026-12-09",
       "vorschlaege": 2
     },
+    "1082947": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1082964": {
       "am": "2026-12-10",
       "vorschlaege": 1
@@ -3266,6 +3281,25 @@
     "1083096": {
       "am": "2026-12-09",
       "vorschlaege": 1
+    },
+    "1083148": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083193": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083217": {
+      "am": "2026-12-10",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083239": {
+      "am": "2026-12-10",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -25471,6 +25505,48 @@
       "artikelId": "1080935",
       "artikel": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
       "quelle": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "Die beiden Streaming-Dienste Crunchyroll und Disney+ zeigen die Fortsetzung im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der Artikel nennt den 10. Januar 2027 nur für die japanische TV-Ausstrahlung, nicht ausdrücklich für den Simulcast bei Crunchyroll.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083239",
+      "artikel": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess",
+      "zitat": "Die beiden Streaming-Dienste Crunchyroll und Disney+ zeigen die Fortsetzung im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der Artikel nennt den 10. Januar 2027 nur für die japanische TV-Ausstrahlung, nicht ausdrücklich für den Simulcast bei Disney+.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083239",
+      "artikel": "Simulcast-Termin der Fortsetzung von »Though I Am an Inept Villainess« + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083239/though-i-am-an-inept-villainess-part-2-termin/",
       "veroeffentlicht": "2026-12-10",
       "gelesenAm": "2026-12-10"
     }

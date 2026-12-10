@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'adn-kalender-lauf-'))
 process.env.AK_ROOT = wurzel
@@ -16,8 +17,9 @@ mkdirSync(join(wurzel, 'data', 'adn-raw'), { recursive: true })
 /* Beim Laden liest `bau/grundlagen.ts` diese Handdatei (Kette über fetch-adn.ts); leer genügt. */
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
 
-const { todayIso } = await import('../shared/time.ts')
-const heute = todayIso()
+/* Feste Uhr: `kalenderLauf` liest `todayIso()` selbst; ohne sie hinge der Test am Tageswechsel. */
+const heute = '2026-12-10'
+const uhrZurueck = festeUhr(`${heute}T12:00:00Z`)
 const video = (sprachen: string[]) => ({
   id: 1,
   title: 'ERFUNDEN - Folge 1',
@@ -79,6 +81,7 @@ try {
 } finally {
   console.log = stumm
   console.warn = warnung
+  uhrZurueck()
   rmSync(wurzel, { recursive: true, force: true })
 }
 console.log('check-adn-kalender-lauf: Urteil ist im Kalenderlauf verdrahtet (4 Fälle)')

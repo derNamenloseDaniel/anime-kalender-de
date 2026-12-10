@@ -88,15 +88,14 @@ function tabellenZelle(roh: string): { inhalt: string; attribute: string } {
  * Nur sie wird gelesen: ein Titel „Gesamt…“ in einer Datenzeile macht keine Spalte zur Laufnummer.
  */
 function laufnummerSpalte(koerper: string): number {
-  for (const teil of koerper.split(/^\|-.*$/m)) {
-    const kopf = teil
+  const zellenVon = (teil: string) =>
+    teil
       .split('\n')
       .filter((l) => /^[!|]/.test(l) && !/^\|[+}]/.test(l))
       .flatMap((l) => l.slice(1).split(/\|\||!!/))
       .map((z) => tabellenZelle(z).inhalt)
-    if (kopf.length) return kopf.findIndex((z) => /^(laufnummer|gesamt)/i.test(z))
-  }
-  return -1
+  const kopf = koerper.split(/^\|-.*$/m).map(zellenVon).find((z) => z.length) ?? []
+  return kopf.findIndex((z) => /^(laufnummer|gesamt)/i.test(z))
 }
 
 /**

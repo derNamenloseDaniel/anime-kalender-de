@@ -6,12 +6,15 @@
  *   main    Merge von main (zweiter Elternteil in origin/main) mit genau dem Baum, den `git merge-tree` dafür baut (Nachzug, Fahrt-Merge, Marke)
  *   revert  Revert eines schon angenommenen Commits dieser Linie mit genau dem Baum, den `git revert` baut (Rücknahme nach roter Fahrt)
  * Alles andere ist fremd (Halt). Ein Abruffehler ist keine Auskunft: unlesbar, keine Fahrt, kein Halt.
+ * Ist „Kette offen“ der einzige Grund gegen einen PR-Commit (Merge-Lauf noch nicht fertig, Anlass 10.12.2026: PR 6443), wartet die Fahrt:
+ * wie unlesbar keine Fahrt, kein Halt; ein fremder Commit weiter oben in der Linie hält trotzdem.
  */
 import { kopfZeitVon } from './liegegut.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { sperrGruende } from './zug.mjs'
 
 const PR_FELDER = 'number,isDraft,headRefOid,statusCheckRollup,comments'
+const KETTE_OFFEN = 'Kette offen' // Text aus sperrGruende (tools/zug.mjs); als einziger Grund: Lauf noch nicht fertig, nicht fremd
 const REVERT = /^This reverts commit ([0-9a-f]{40})/m
 const ersteZeile = (e) => String(e?.stderr || e?.message || e).trim().split('\n')[0]
 const kurz = (sha) => sha.slice(0, 9)
@@ -67,7 +70,9 @@ function alsZugPr(gh, c) {
   if (!pr) return { grund: 'kein gemergter PR mit Basis zug' }
   const daten = JSON.parse(gh(['pr', 'view', String(pr.number), '--json', PR_FELDER]))
   const gruende = sperrGruende({ ...daten, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
-  return gruende.length === 0 ? { art: 'pr', nr: pr.number } : { grund: `PR #${pr.number}: ${gruende.join(', ')}` }
+  if (gruende.length === 0) return { art: 'pr', nr: pr.number }
+  const grund = `PR #${pr.number}: ${gruende.join(', ')}`
+  return gruende.every((g) => g === KETTE_OFFEN) ? { art: 'wartet', grund } : { grund }
 }
 
 /**
@@ -78,7 +83,7 @@ function herkunftVon({ git, gh }, c, angenommen) {
   const main = alsMainMerge(git, c)
   if (main) return main
   const pr = alsZugPr(gh, c)
-  if (pr.art === 'pr') return pr
+  if (pr.art === 'pr' || pr.art === 'wartet') return pr
   return (REVERT.test(c.text) ? alsRevert(git, c, angenommen) : null) ?? pr
 }
 
@@ -99,14 +104,20 @@ export function linie(git, kopf) {
 export function zugHerkunft({ git, gh }, kopf) {
   const angenommen = new Set()
   const je = { pr: 0, main: 0, revert: 0 }
+  let wartet = null
   try {
     const commits = linie(git, kopf)
     for (const c of commits) {
       const r = herkunftVon({ git, gh }, c, angenommen)
+      if (r.art === 'wartet') {
+        wartet ??= r.grund
+        continue
+      }
       if (!r.art) return { art: 'fremd', sha: c.sha, grund: `fremder Commit ${kurz(c.sha)} im Zug: ${r.grund}` }
       angenommen.add(c.sha)
       je[r.art]++
     }
+    if (wartet) return { art: 'unlesbar', grund: `Herkunft wartet: ${wartet}` }
     return { art: 'ok', zahl: commits.length, je }
   } catch (e) {
     return { art: 'unlesbar', grund: `Herkunft nicht lesbar: ${ersteZeile(e)}` }

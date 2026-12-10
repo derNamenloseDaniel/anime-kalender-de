@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node tools/zug-herkunft.test.mjs", "node tools/zug-fahrt.test.mjs"], "aenderungen": [] },
+  { "name": "herkunft wartet: nie wartet (Kette offen bleibt fremd)", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 75, "suche": "gruende.every((g) => g === KETTE_OFFEN) ?", "ersetze": "false ?" }] },
+  { "name": "herkunft wartet: ein Grund unter mehreren reicht (some statt every)", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 75, "suche": "gruende.every(", "ersetze": "gruende.some(" }] },
+  { "name": "herkunft wartet: jeder Sperrgrund wartet", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 75, "suche": "(g) => g === KETTE_OFFEN", "ersetze": "(g) => g !== ''" }] },
+  { "name": "herkunft wartet: Kette rot wartet auch", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 75, "suche": "(g) => g === KETTE_OFFEN", "ersetze": "(g) => g.startsWith('Kette')" }] },
+  { "name": "herkunft herkunftVon: wartet fällt in den Revert-Weg durch", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 86, "suche": "if (pr.art === 'pr' || pr.art === 'wartet') return pr", "ersetze": "if (pr.art === 'pr') return pr" }] },
+  { "name": "herkunft zugHerkunft: wartender Commit gilt als angenommen", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 112, "suche": "if (r.art === 'wartet') {", "ersetze": "if (false) {" }] },
+  { "name": "herkunft zugHerkunft: wartet bricht die Prüfung ab (späterer fremder Commit unentdeckt)", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 113, "suche": "wartet ??= r.grund\n        continue", "ersetze": "return { art: 'unlesbar', grund: r.grund }" }] },
+  { "name": "herkunft zugHerkunft: Warten wird als ok gemeldet", "tests": ["node tools/zug-herkunft.test.mjs"], "aenderungen": [{ "datei": "tools/zug-herkunft.mjs", "zeile": 120, "suche": "if (wartet) return", "ersetze": "if (false) return" }] }
+]

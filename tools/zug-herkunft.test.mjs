@@ -96,6 +96,23 @@ console.log('PR-Merges')
   nur({ pulls, prs: { 102: { comments: [] } } }, 'kein Prüfer-Urteil → fremd', /PR #102: kein Urteil auf dem Kopf$/)
   nur({ pulls, prs: { 102: { comments: [urteil('aendern')] } } }, 'Prüfer: ändern → fremd', /PR #102: Prüfer: ändern$/)
   nur({ pulls, prs: { 102: { isDraft: true } } }, 'Entwurf → fremd', /PR #102: Entwurf$/)
+  const OFFEN = [{ name: 'PR-Prüfkette', status: 'IN_PROGRESS', conclusion: '', completedAt: null }]
+  const wartet = (name, zustand, erwartet) => {
+    const r = pruefeWelt(w, zustand)
+    pruefe(name, erwartet(r), r)
+  }
+  wartet('nur „Kette offen“ → unlesbar mit PR-Nummer und Grund, kein fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'unlesbar' && /PR #102: Kette offen$/.test(r.grund))
+  wartet('„Kette offen“ + „Prüfer: ändern“ → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, comments: [urteil('aendern')] } } }, (r) => r.art === 'fremd' && r.sha === b && /Kette offen, Prüfer: ändern$/.test(r.grund))
+  wartet('„Kette offen“ + „kein Urteil auf dem Kopf“ → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, comments: [] } } }, (r) => r.art === 'fremd' && /Kette offen, kein Urteil auf dem Kopf$/.test(r.grund))
+  wartet('„Kette offen“ + Entwurf → fremd', { pulls, prs: { 102: { statusCheckRollup: OFFEN, isDraft: true } } }, (r) => r.art === 'fremd')
+  wartet('Commit ohne PR vor wartendem PR → fremd', { pulls: { [b]: pulls[b] }, prs: { 102: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'fremd' && r.sha === a)
+  wartet('wartender PR zuerst, später Commit ohne PR → fremd (Halt gewinnt)', { pulls: { [a]: pulls[a] }, prs: { 101: { statusCheckRollup: OFFEN } } }, (r) => r.art === 'fremd' && r.sha === b)
+  {
+    const w2 = welt()
+    const c = w2.schreibe('z.txt', 'z\n', `feat: Unter-PR (#103)\n\nThis reverts commit ${'e'.repeat(40)}.`)
+    const r = pruefeWelt(w2, { pulls: { [c]: gemergt(c, 103) }, prs: { 103: { statusCheckRollup: OFFEN } } })
+    pruefe('wartender PR mit Revert-Zeile im Text → unlesbar (wartet), nicht fremd über den Revert-Weg', r.art === 'unlesbar' && /PR #103: Kette offen$/.test(r.grund), r)
+  }
   const f = fakeGh({ pulls: { [a]: pulls[a], [b]: [{ number: 7, merge_commit_sha: 'f'.repeat(40), merged_at: 'x', base: { ref: 'zug' } }, ...pulls[b]] } })
   pruefe('mehrere PRs am Commit: der mit passendem merge_commit_sha zählt (nicht der erste)', zugHerkunft({ git: w.git, gh: f.gh }, w.kopf()).art === 'ok' && f.aufrufe.includes('pr view 102 --json number,isDraft,headRefOid,statusCheckRollup,comments'), f.aufrufe)
 }

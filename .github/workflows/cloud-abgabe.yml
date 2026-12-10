@@ -35,6 +35,8 @@ jobs:
     name: PR anlegen und Bericht anhängen
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.abgabe.outputs.uebergabe-sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,8 +52,35 @@ jobs:
           permission-contents: read
           permission-pull-requests: write
 
+      # Erfolgreiche Abgabe meldet den gelesenen Stand des Übergabezweigs (Ausgabe `uebergabe-sha`); Exit 2 meldet nichts, der Zweig bleibt (Job „loeschen“ läuft nicht).
       - name: Abgabe verarbeiten
+        id: abgabe
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           ZWEIG: ${{ github.event.inputs.zweig || github.ref_name }}
         run: node tools/cloud-abgabe.mjs "$ZWEIG"
+
+  # E158 (10.12.2026): Übergabezweig nach erfolgreicher Abgabe löschen. Eigener Job, weil das Löschen contents: write braucht und das App-Token
+  # (tools/app-token-sperre.mjs) kein contents: write trägt und keine zweite env im Abgabe-Schritt duldet: hier sieht nur das GITHUB_TOKEN des Laufs
+  # den Zweig, die Rechte stehen am Job, nicht am Workflow. Gelöscht wird nur, wenn der Zweig noch auf dem Stand der Abgabe steht.
+  loeschen:
+    name: Übergabezweig löschen
+    needs: abgeben
+    if: ${{ needs.abgeben.result == 'success' && needs.abgeben.outputs.sha != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Übergabezweig löschen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ZWEIG: ${{ github.event.inputs.zweig || github.ref_name }}
+          SHA: ${{ needs.abgeben.outputs.sha }}
+        run: node tools/cloud-abgabe.mjs --loeschen "$ZWEIG" "$SHA"

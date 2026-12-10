@@ -18,6 +18,7 @@
 import { pathToFileURL } from 'node:url'
 import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
+import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
@@ -219,17 +220,16 @@ export function stillstandWarnung(gemergt, unentschieden) {
 }
 
 /**
- * Erste Runde eines Laufs: offene PRs lesen, Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
+ * Erste Runde eines Laufs über die offenen PRs (`offene`, von `lauf` gelesen): Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
  * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
  * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Rückgabe { vorKandidaten, dirty }.
  */
-function sammleVorKandidaten(welt, trocken) {
+function sammleVorKandidaten(welt, trocken, offene) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
   const dirty = []
   let uebernahmen = 0
-  const offene = welt.offene()
   for (const pr of offene) {
     if (nurDirty(pr)) {
       dirty.push(pr)
@@ -244,7 +244,7 @@ function sammleVorKandidaten(welt, trocken) {
     }
     vorKandidaten.push(pr)
   }
-  return { vorKandidaten, dirty, offene }
+  return { vorKandidaten, dirty }
 }
 
 /**
@@ -471,13 +471,19 @@ export function unionNachzugFall(welt, pr, z) {
  *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
  *   vorgaenger(pr) -> [Köpfe]; unionNachziehen(pr, trocken) -> Ergebnis von `unionNachzug` (`nacht-merger-union.mjs`);
  *   kommentiere(n, text), markiere(n, label), labelEntfernen(n, label) (Konflikt-Alarm, `nacht-merger-konflikt.mjs`).
+ * `ereignis` (`ereignisAus` in `nacht-merger-ereignis.mjs`): mit Ereignis nur der PR des auslösenden Laufs (Basis zug), ohne passenden PR kein Scan;
+ * `z.offene` bleibt die ganze Liste (die Nachzug-Sperre fragt nach anderen Kandidaten unterwegs).
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
-export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS } = {}) {
+export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS, ereignis = null } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
-  const { vorKandidaten, dirty, offene } = sammleVorKandidaten(welt, trocken)
+  const offene = welt.offene()
+  const { prs, zeile } = auswahl(offene, ereignis)
+  if (zeile !== null) welt.zeile(zeile)
+  if (prs.length === 0) return { gemergt: [], fehler: 0, stillstand: false }
+  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, prs)
   z.offene = offene
-  konfliktLabelAufraeumen(welt, offene, z)
+  konfliktLabelAufraeumen(welt, prs, z)
   z.bestandRot = welt.bestandRot()
   let fehler = 0
   let kandidaten = 0
@@ -521,14 +527,21 @@ export function argumente(argv) {
   return opt
 }
 
-/** Startlogik: Argumente lesen, `weltHole()` erst bei gültigen Argumenten rufen, Lauf mit den Optionen; Rückgabe ist der Prozess-Exit (2 = Aufruffehler). */
-export function starte(argv, weltHole) {
+/**
+ * Startlogik: Argumente lesen, `weltHole()` erst bei gültigen Argumenten rufen, Lauf mit den Optionen und dem Ereignis aus `env`; danach die Abrufzeile
+ * (`welt.abrufe()`, `welt.kontingent()` vor und nach dem Lauf) ins Protokoll. Rückgabe ist der Prozess-Exit (2 = Aufruffehler).
+ */
+export function starte(argv, weltHole, env = process.env) {
   const opt = argumente(argv)
   if (opt === null) {
     console.error('Aufruf: node tools/nacht-merger.mjs [--trocken] [--hoechstens N]')
     return 2
   }
-  return exitCode(lauf(weltHole(), opt))
+  const welt = weltHole()
+  const vor = welt.kontingent()
+  const ergebnis = lauf(welt, { ...opt, ereignis: ereignisAus(env) })
+  welt.zeile(abrufZeile(welt.abrufe(), vor, welt.kontingent()))
+  return exitCode(ergebnis)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

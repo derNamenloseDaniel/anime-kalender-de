@@ -6,12 +6,16 @@
  *   main    Merge von main (zweiter Elternteil in origin/main) mit genau dem Baum, den `git merge-tree` dafür baut (Nachzug, Fahrt-Merge, Marke)
  *   revert  Revert eines schon angenommenen Commits dieser Linie mit genau dem Baum, den `git revert` baut (Rücknahme nach roter Fahrt)
  * Alles andere ist fremd (Halt). Ein Abruffehler ist keine Auskunft: unlesbar, keine Fahrt, kein Halt.
+ * Ist „Kette offen“ der einzige Grund gegen einen PR-Commit (Merge-Lauf noch nicht fertig, Anlass 10.12.2026: PR 6443), wartet die Fahrt:
+ * wie unlesbar keine Fahrt, kein Halt; ein fremder Commit weiter oben in der Linie hält trotzdem.
  */
 import { kopfZeitVon } from './liegegut.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { sperrGruende } from './zug.mjs'
 
 const PR_FELDER = 'number,isDraft,headRefOid,statusCheckRollup,comments'
+const KETTE_OFFEN = 'Kette offen' // Text aus sperrGruende (tools/zug.mjs); als einziger Grund: Lauf noch nicht fertig, nicht fremd
+const WARTE_FRIST_MS = 60 * 60000 // Messung 06.11.2026: Kette höchstens 16 min; hängt sie nach dem Merge länger, ist das ein Fehler und hält wieder (Prüfer PR 6471)
 const REVERT = /^This reverts commit ([0-9a-f]{40})/m
 const ersteZeile = (e) => String(e?.stderr || e?.message || e).trim().split('\n')[0]
 const kurz = (sha) => sha.slice(0, 9)
@@ -62,23 +66,26 @@ export function zugPrVonCommit(gh, sha) {
 }
 
 /** Gemergter Unter-PR? { art: 'pr', nr } oder { grund }. Abruffehler werfen (unlesbar). */
-function alsZugPr(gh, c) {
+function alsZugPr(gh, c, jetzt) {
   const pr = zugPrVonCommit(gh, c.sha)
   if (!pr) return { grund: 'kein gemergter PR mit Basis zug' }
   const daten = JSON.parse(gh(['pr', 'view', String(pr.number), '--json', PR_FELDER]))
   const gruende = sperrGruende({ ...daten, kopfZeit: kopfZeitVon(gh, daten, new Map()) })
-  return gruende.length === 0 ? { art: 'pr', nr: pr.number } : { grund: `PR #${pr.number}: ${gruende.join(', ')}` }
+  if (gruende.length === 0) return { art: 'pr', nr: pr.number }
+  const grund = `PR #${pr.number}: ${gruende.join(', ')}`
+  const frisch = jetzt - Date.parse(pr.merged_at) < WARTE_FRIST_MS
+  return frisch && gruende.every((g) => g === KETTE_OFFEN) ? { art: 'wartet', grund } : { grund }
 }
 
 /**
  * Herkunft eines Commits: Merge von main, sonst gemergter Unter-PR (auch wenn sein Text die Revert-Zeile eines inneren Commits trägt,
  * PR 5989 / 7be8501a7), sonst Revert eines angenommenen Commits, sonst der Grund aus dem PR-Weg. Ein unlesbares gh wirft (unlesbar).
  */
-function herkunftVon({ git, gh }, c, angenommen) {
+function herkunftVon({ git, gh, jetzt }, c, angenommen) {
   const main = alsMainMerge(git, c)
   if (main) return main
-  const pr = alsZugPr(gh, c)
-  if (pr.art === 'pr') return pr
+  const pr = alsZugPr(gh, c, jetzt)
+  if (pr.art === 'pr' || pr.art === 'wartet') return pr
   return (REVERT.test(c.text) ? alsRevert(git, c, angenommen) : null) ?? pr
 }
 
@@ -96,17 +103,23 @@ export function linie(git, kopf) {
  * Prüft origin/main..`kopf` (erste Elternlinie). Rückgabe { art: 'ok', zahl, je } | { art: 'fremd', sha, grund } | { art: 'unlesbar', grund }.
  * `je`: Anzahl je Herkunft, für das Fahrt-Log.
  */
-export function zugHerkunft({ git, gh }, kopf) {
+export function zugHerkunft({ git, gh, jetzt = Date.now() }, kopf) {
   const angenommen = new Set()
   const je = { pr: 0, main: 0, revert: 0 }
+  let wartet = null
   try {
     const commits = linie(git, kopf)
     for (const c of commits) {
-      const r = herkunftVon({ git, gh }, c, angenommen)
+      const r = herkunftVon({ git, gh, jetzt }, c, angenommen)
+      if (r.art === 'wartet') {
+        wartet ??= r.grund
+        continue
+      }
       if (!r.art) return { art: 'fremd', sha: c.sha, grund: `fremder Commit ${kurz(c.sha)} im Zug: ${r.grund}` }
       angenommen.add(c.sha)
       je[r.art]++
     }
+    if (wartet) return { art: 'unlesbar', grund: `Herkunft wartet: ${wartet}` }
     return { art: 'ok', zahl: commits.length, je }
   } catch (e) {
     return { art: 'unlesbar', grund: `Herkunft nicht lesbar: ${ersteZeile(e)}` }

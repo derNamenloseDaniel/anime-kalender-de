@@ -20,12 +20,12 @@ function junctionLoesen(pfad) {
 export const worktreePfad = (haupt, stempel) => join(process.env.AK_WORKTREES ?? WURZEL, basename(haupt), `erneut-melden-${stempel}`)
 
 /**
- * Legt `C:/code/_worktrees/<repo>/erneut-melden-<stempel>` auf `origin/main` mit neuem Zweig `erneut-melden/<stempel>` an
+ * Legt `C:/code/_worktrees/<repo>/erneut-melden-<stempel>` auf `origin/main` mit neuem Zweig `data/erneut-melden-<stempel>` an
  * (Junctions für `node_modules` und `data/cache`, falls der Hauptordner sie hat). `aufraeumen` ist wiederholbar.
  */
 export function legeWorktreeAn(haupt, stempel) {
   const pfad = worktreePfad(haupt, stempel)
-  const zweig = `erneut-melden/${stempel}`
+  const zweig = `data/erneut-melden-${stempel}`
   git(haupt, ['fetch', '-q', 'origin', 'main'])
   git(haupt, ['worktree', 'add', '-q', '-b', zweig, pfad, 'origin/main'])
   const verknuepft = []

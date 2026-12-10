@@ -74,7 +74,7 @@ const hauptUnberuehrt = (fall) => {
 }
 const aufgeraeumt = (fall) => {
   assert.deepEqual(wtNamen().filter((n) => n.startsWith('erneut-melden-')), [], `${fall}: Arbeitsbaum entfernt`)
-  assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', `${fall}: Zweig entfernt`)
+  assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', `${fall}: Zweig entfernt`)
   assert.equal(git(haupt, 'worktree', 'list', '--porcelain').split('\n').filter((z) => z.startsWith('worktree ')).length, 1, `${fall}: kein Arbeitsbaum registriert`)
   assert.ok(existsSync(join(haupt, 'node_modules', 'js-yaml')), `${fall}: node_modules des Hauptordners bleibt voll`)
 }
@@ -91,7 +91,7 @@ try {
   imArbeitsbaum(pr[0], 'Erfolg (PR)')
   imArbeitsbaum(readFileSync(join(sonde, 'vorcommit.txt'), 'utf8'), 'Erfolg (check:vor-commit)')
   imArbeitsbaum(readFileSync(join(sonde, 'pruefstand.txt'), 'utf8'), 'Erfolg (pruefstand)')
-  assert.match(pr[1], /^erneut-melden\/\d{14}$/, 'Erfolg: Zweig erneut-melden/<Stempel>')
+  assert.match(pr[1], /^data\/erneut-melden-\d{14}$/, 'Erfolg: Zweig data/erneut-melden-<Stempel>')
   assert.match(pr[2], /^Prüfliste: Testtitel \(netflix\) erneut melden$/, 'Erfolg: PR-Titel')
   assert.deepEqual(pr.slice(3).sort(), ['data/erneut-melden.yaml', 'extension/offene-netflix.js'], 'Erfolg: Commit enthält YAML und Liste')
   const prText = readFileSync(join(sonde, 'pr-text.txt'), 'utf8')
@@ -150,8 +150,8 @@ try {
   /* 4b. PR-Skript scheitert nach dem Push: Exit-Code bleibt, Restzweig wird gemeldet, bleibt auf origin (nie gelöscht), lokal aufgeräumt. */
   const pushFehl = lauf(['900001'], { AK_PR_FEHL: '1' })
   assert.equal(pushFehl.status, 3, `PR-Skript scheitert: Exit-Code 3 durchgereicht (${pushFehl.stderr})`)
-  const rest = git(haupt, 'ls-remote', '--heads', 'origin', 'erneut-melden/*')
-  assert.match(rest, /refs\/heads\/erneut-melden\/\d{14}$/, 'PR-Skript scheitert: Zweig liegt weiter auf origin')
+  const rest = git(haupt, 'ls-remote', '--heads', 'origin', 'data/erneut-melden-*')
+  assert.match(rest, /refs\/heads\/data\/erneut-melden-\d{14}$/, 'PR-Skript scheitert: Zweig liegt weiter auf origin')
   const restName = rest.split('refs/heads/')[1]
   assert.ok(pushFehl.stderr.includes(`Zweig ${restName} liegt auf origin`), `PR-Skript scheitert: Hinweis nennt den Zweig (${pushFehl.stderr})`)
   assert.ok(pushFehl.stderr.includes(`git push origin --delete ${restName}`), 'PR-Skript scheitert: Hinweis nennt den Löschbefehl')
@@ -160,7 +160,7 @@ try {
   git(haupt, 'push', '-q', 'origin', '--delete', restName)
 
   /* 4c. Erfolg und vor-commit rot lassen keinen Restzweig auf origin. */
-  assert.equal(git(haupt, 'ls-remote', '--heads', 'origin', 'erneut-melden/*'), '', 'sonst: kein Zweig auf origin')
+  assert.equal(git(haupt, 'ls-remote', '--heads', 'origin', 'data/erneut-melden-*'), '', 'sonst: kein Zweig auf origin')
 
   /* 4d. --neu-erzeugen: arbeitet im aktuellen Ordner, kein Arbeitsbaum, kein Zweig, kein PR, Exit 0. */
   const neuErz = lauf(['--neu-erzeugen'])
@@ -169,8 +169,8 @@ try {
   assert.ok(!existsSync(join(sonde, 'pr.txt')), '--neu-erzeugen: kein PR')
   assert.match(neuErz.stdout, /^Neu erzeugt und geprüft — Änderungen liegen im aktuellen Ordner/m, '--neu-erzeugen: Hinweis')
   assert.equal(git(haupt, 'rev-parse', 'HEAD'), kopf, '--neu-erzeugen: kein Commit')
-  assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', '--neu-erzeugen: kein Zweig')
-  assert.equal(git(haupt, 'ls-remote', '--heads', 'origin', 'erneut-melden/*'), '', '--neu-erzeugen: nichts auf origin')
+  assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', '--neu-erzeugen: kein Zweig')
+  assert.equal(git(haupt, 'ls-remote', '--heads', 'origin', 'data/erneut-melden-*'), '', '--neu-erzeugen: nichts auf origin')
   assert.deepEqual(wtNamen().filter((n) => n.startsWith('erneut-melden-')), [], '--neu-erzeugen: kein Arbeitsbaum')
   git(haupt, 'checkout', '-q', '--', '.')
 
@@ -180,7 +180,7 @@ try {
   assert.equal(readFileSync(join(sonde, 'vorcommit.txt'), 'utf8').trim(), haupt, '--neu-erzeugen mit Kennung: im aktuellen Ordner')
   assert.ok(!existsSync(join(sonde, 'pr.txt')), '--neu-erzeugen mit Kennung: kein PR')
   assert.equal(git(haupt, 'rev-parse', 'HEAD'), kopf, '--neu-erzeugen mit Kennung: kein Commit')
-  assert.equal(git(haupt, 'branch', '--list', 'erneut-melden/*'), '', '--neu-erzeugen mit Kennung: kein Zweig')
+  assert.equal(git(haupt, 'branch', '--list', 'data/erneut-melden-*'), '', '--neu-erzeugen mit Kennung: kein Zweig')
   git(haupt, 'checkout', '-q', '--', '.')
 
   /* 5. Ohne Einreichen (--ohne-push) und ohne Kennung: kein Arbeitsbaum. */

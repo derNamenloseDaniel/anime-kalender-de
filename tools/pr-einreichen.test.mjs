@@ -103,6 +103,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     mkdirSync(join(arbeit, 'tools'))
     if (tools) copyFileSync(SKRIPT, join(arbeit, 'tools', 'pr-einreichen.sh'))
     copyFileSync(join(dirname(SKRIPT), 'berlin-tagesanfang.mjs'), join(arbeit, 'tools', 'berlin-tagesanfang.mjs'))
+    copyFileSync(join(dirname(SKRIPT), 'zweig-kategorien.mjs'), join(arbeit, 'tools', 'zweig-kategorien.mjs'))
     if (zug) {
       copyFileSync(join(dirname(SKRIPT), 'zug-aktiv.mjs'), join(arbeit, 'tools', 'zug-aktiv.mjs'))
       writeFileSync(join(arbeit, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv: zug === 'an' }))
@@ -183,6 +184,21 @@ const graphql = (aufrufe) => aufrufe.filter((a) => a[0] === 'pr' || a.includes('
   assert.equal(s.exit, 1, s.aus)
   assert.equal(s.aufrufe.length, 0, 'auf main kein gh-Aufruf')
 }
+// Zweigkategorien (10.12.2026): erlaubt nur <kategorie>/<thema> aus tools/zweig-kategorien.mjs; abgelehnt vor jedem gh-Aufruf und Push, Meldung mit Liste und Beispiel
+for (const k of ['feat', 'fix', 'data', 'pipeline', 'ci', 'config', 'docs', 'test', 'refactor', 'chore']) {
+  const s = szenario({ zweig: `${k}/thema-1012` })
+  assert.equal(s.exit, 0, `${k}/: erlaubt\n${s.aus}`)
+  assert.ok(s.zweige.includes(`${k}/thema-1012`), `${k}/: gepusht`)
+}
+for (const zweig of ['prtext/x', 'daten/x', 'bilder/x', 'patchnotes/x', 'claude/x', 'wip/x', 'plan/x', 'doku/x', 'task/x', 'meinzweig']) {
+  const s = szenario({ zweig })
+  assert.equal(s.exit, 1, `${zweig}: abgelehnt\n${s.aus}`)
+  assert.match(s.aus, /Erlaubt ist <kategorie>\/<thema> mit kategorie aus: feat, fix, data, pipeline, ci, config, docs, test, refactor, chore/, `${zweig}: Liste`)
+  assert.match(s.aus, /Beispiel: git branch -m config\//, `${zweig}: Beispiel`)
+  assert.equal(s.aufrufe.length, 0, `${zweig}: kein gh-Aufruf`)
+  assert.equal(s.zweige, '', `${zweig}: nichts gepusht`)
+}
+assert.match(szenario({ zweig: 'prtext/x' }).aus, /„prtext\/“ ist Automatik/, 'Automatik-Vorsatz wird als solcher benannt')
 // Repo aus GH_REPO oder GITHUB_REPOSITORY (Cloud-Remote ist ein Proxy): kein Platzhalter im Pfad, GH_REPO vor GITHUB_REPOSITORY
 for (const repo of [{ name: 'GH_REPO', wert: 'eigner/repo' }, { name: 'GITHUB_REPOSITORY', wert: 'andere/sache' }]) {
   const s = szenario({ repo })
@@ -292,9 +308,6 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   assert.equal(anlegen(c.aufrufe).length, 0, 'nichts angelegt')
   const d = szenario({ zweig: 'fix/test', titel: 'fix/test', text: 'fix/test' })
   assert.equal(d.exit, 1, 'Titel und Text gleich dem Zweignamen: Abbruch')
-  // Zweigname ohne Schrägstrich: nur der Vergleich mit dem Zweig fängt ihn; ein anderes Pfad-Wort (fremder Zweigname) fängt nur die Form
-  const f = szenario({ zweig: 'meinzweig', titel: 'meinzweig', text: '' })
-  assert.equal(f.exit, 1, 'Zweigname ohne Schrägstrich als Titel: Abbruch')
   const g = szenario({ zweig: 'fix/test', titel: 'docs/anderer-zweig-name', text: 'Echte Zeile' })
   assert.equal(g.exit, 0, g.aus)
   assert.equal(titelAn(g), 'title=Echte Zeile', 'Titel in Zweigform (auch fremder Name): ersetzt')

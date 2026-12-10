@@ -29,6 +29,16 @@
       "quelle": "Einzelartikel"
     },
     {
+      "titel": "Sonic the Hedgehog 2",
+      "artikel": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "tag": "2026-12-31",
+      "anbieter": [
+        "netflix"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
       "titel": "Infinite Stratos – Staffel 2 (Komplettbox)",
       "artikel": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "tag": "2027-01-29",
@@ -707,6 +717,58 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Detektiv Conan",
+      "artikel": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
+      "tag": "2026-12-09",
+      "anbieter": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Episode 151 bis 235“ — keine Staffel geraten, kein Release"
+    },
+    {
+      "titel": "Detektiv Conan",
+      "artikel": "https://www.anime2you.de/news/1077111/crunchyroll-detektiv-conan-rueckkehr-und-mehr/",
+      "tag": "2026-11-27",
+      "anbieter": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Episode 484 bis 486“ — keine Staffel geraten, kein Release"
+    },
+    {
+      "titel": "One Punch Man",
+      "artikel": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
+      "tag": "2026-11-25",
+      "anbieter": [
+        "disneyplus"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Staffel 1 und 2“ — keine Staffel geraten, kein Release"
+    },
+    {
+      "titel": "Detektiv Conan",
+      "artikel": "https://www.anime2you.de/news/1070797/crunchyroll-detektiv-conan-untertitel-und-mehr/",
+      "tag": "2026-11-12",
+      "anbieter": [
+        "crunchyroll"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Episode 1 bis 150“ — keine Staffel geraten, kein Release"
+    },
+    {
+      "titel": "My Happy Marriage",
+      "artikel": "https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/",
+      "tag": "2026-11-01",
+      "anbieter": [
+        "netflix"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Special-Episoden“ — keine Staffel geraten, kein Release"
     }
   ]
 }

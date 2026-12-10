@@ -18,6 +18,7 @@
  * gehen nur als Dateiinhalt/JSON an die API, nie in einen Shell-Befehl.
  */
 import { pathToFileURL } from 'node:url'
+import { bauerZweigAbweisung } from './zweig-kategorien.mjs'
 import { bewerte, neueEintraege, neueVorratEintraege } from './check-patchnotes-pflicht.mjs'
 
 export const PRTEXT = 'prtext/'
@@ -55,6 +56,8 @@ export const zweigErlaubt = (z) => ZWEIG_FORM.test(z) && !z.includes('..') && !V
 export function codeZweig(auftrag, zeile, welt) {
   if (zeile !== null) {
     if (!zweigErlaubt(zeile)) abbruch(`pr.md nennt einen unzulässigen Zweig „${zeile}“`)
+    const abweisung = bauerZweigAbweisung(zeile) // Vorsatz aus tools/zweig-kategorien.mjs (10.12.2026)
+    if (abweisung !== null) abbruch(`pr.md: ${abweisung}`)
     if (welt.zweigSha(zeile) === null) abbruch(`Code-Zweig „${zeile}“ (Zeile zweig: in pr.md) existiert nicht`)
     return zeile
   }

@@ -6,8 +6,9 @@
  * Kandidat nur, wenn ALLES gilt:
  *  1. offen, kein Entwurf, kein Daten-PR (`daten/`: Sache des Sammlers), mindestens eine geänderte Datei
  *  2. Prüfstufe 0, 1 oder 2 (`tools/pr-stufe.mjs`); unlesbar ist nie Kandidat. Stufe 2 mergt ohne Sondertor wie 0 und 1 (Daniel, 27.11.2026:
- *     F131 aufgehoben, geprüft wird danach über das Label `nachpruefung-offen`, siehe `nacht-merger.mjs`); Workflow-PRs (3) bleiben Handarbeit
- *  3. kein Pfad unter `.github/workflows/` (auch kein Umbenennungs-Ursprung)
+ *     F131 aufgehoben, geprüft wird danach über das Label `nachpruefung-offen`, siehe `nacht-merger.mjs`); Workflow-PRs (3) bleiben Handarbeit, außer mit Workflow-Freigabe des Dirigenten (Punkt 3)
+ *  3. kein Pfad unter `.github/workflows/` (auch kein Umbenennungs-Ursprung), außer der Inhaber gab den Kopf (oder einen reinen zug-Merge-Vorgänger) mit
+ *     `## Workflow-Freigabe (Dirigent) — Kopf <9>` frei (`workflowFreigabe`, 10.12.2026); Kette und Prüfer-ok gelten dann wie bei jedem PR
  *  4. die Prüfkette (`PR-Prüfkette`) ist am aktuellen Kopf grün, kein anderer Check rot, wartend oder abgebrochen
  *  5. Freigabe für genau diesen Kopf: jüngstes CI-Urteil „ok“ zu seinem Kurz-Hash, oder der Nachtrag des Inhabers
  *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
@@ -25,6 +26,8 @@ export const NACHPRUEFUNG_LABEL = 'nachpruefung-offen'
 /** Kennzeichen eigener Merges: der Merger mergt mit Daniels PAT, `mergedBy` verrät ihn nicht (Bilanz 05.12.2026, PR 6030). */
 export const MERGER_LABEL = 'nacht-merger'
 const WORKFLOW_ORDNER = '.github/workflows/'
+/** Erste Zeile der Workflow-Freigabe des Dirigenten (10.12.2026); danach mindestens 9 Zeichen eines Kopfs. Nur der Inhaber gibt frei, nie ein Bauer oder das Orchester. */
+export const WORKFLOW_FREIGABE_PRAEFIX = '## Workflow-Freigabe (Dirigent) — Kopf '
 /** Das CI-Urteil schreibt `github-actions[bot]` (REST-Name, gemessen 01.11.2026 an PR 2639; `gh pr view` zeigt ihn ohne `[bot]`); ein gleich lautender Kommentar anderer Nutzer zählt nie. */
 export const PRUEFER_LOGIN = 'github-actions[bot]'
 const URTEIL = /^\*\*Prüfer-Review\*\* für ([0-9a-f]{9}) - Urteil: \*\*([^*\r\n]+)\*\*/
@@ -36,6 +39,20 @@ export const urteilIstOk = (titel) => /^ok(,|$)/.test(titel) && !/rot/i.test(tit
 
 /** Gibt es einen Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) zu genau diesem Kopf? Eine Regel für Nacht-Merger und liegegut. */
 export const hatNachtrag = (kommentare, kopf) => kommentare.some((k) => entscheide({ autor: k.login, assoziation: k.assoc, text: k.body, kopf }).art === 'frei')
+
+/**
+ * Gilt die Workflow-Freigabe des Dirigenten für `kopf`? Erste Zeile eines Inhaber-Kommentars (OWNER) beginnt mit `WORKFLOW_FREIGABE_PRAEFIX` und nennt einen
+ * Kopf-Präfix (>= 9 Zeichen) des aktuellen Kopfs oder eines der `vorgaenger` (reine zug-Merges davor, `vorgaengerKette`: jede eigene Änderung bricht die
+ * Kette, die Freigabe verfällt). `fehlt`: es gibt eine Freigabe, aber keinen Treffer (der Läufer soll dann die Vorgänger-Köpfe lesen).
+ */
+export function workflowFreigabe(kommentare, kopf, vorgaenger = []) {
+  const praefixe = kommentare
+    .filter((k) => k.login === INHABER && k.assoc === 'OWNER')
+    .map((k) => String(k.body).split('\n', 1)[0])
+    .filter((zeile) => zeile.startsWith(WORKFLOW_FREIGABE_PRAEFIX))
+    .flatMap((zeile) => zeile.slice(WORKFLOW_FREIGABE_PRAEFIX.length).match(/\b[0-9a-f]{9,40}\b/g) ?? [])
+  return { frei: [kopf, ...vorgaenger].some((k) => praefixe.some((h) => k.startsWith(h))), fehlt: praefixe.length > 0 }
+}
 
 /** Freigabe genau für `kopf` wie `freigabe`, dazu `urteilDa`: es gibt ein Urteil oder einen Nachtrag zu diesem Kopf (dann entscheidet er, kein Vorgänger). */
 function freigabeKopf(kommentare, kopf) {
@@ -254,7 +271,10 @@ export function kandidat(pr) {
   if (vorab !== null) return nein(vorab)
   if (![0, 1, 2].includes(pr.stufe)) return nein(`Prüfstufe ${pr.stufe} unlesbar: nur von Hand`)
   const workflow = pr.pfade.find((p) => p.startsWith('.github/workflows/'))
-  if (workflow !== undefined) return nein(`berührt ${workflow}: Workflow-PR nur von Hand`)
+  if (workflow !== undefined) {
+    const wfFrei = workflowFreigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
+    if (!wfFrei.frei) return { ...nein(`berührt ${workflow}: Workflow-PR nur von Hand`), freigabeFehlt: wfFrei.fehlt && pr.vorgaenger === undefined }
+  }
   const kette = ketteStand(pr.checks)
   if (!kette.gruen) return nein(kette.grund)
   const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)

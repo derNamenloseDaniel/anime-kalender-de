@@ -1938,19 +1938,19 @@
     },
     {
       "am": "2026-12-10",
-      "leser": 242,
-      "verglichen": 183,
-      "gleich": 180,
+      "leser": 247,
+      "verglichen": 184,
+      "gleich": 181,
       "abweichend": 3,
-      "nurLeser": 59,
-      "nurClaude": 48,
-      "quote": 0.0164,
-      "belastbar": 50,
+      "nurLeser": 63,
+      "nurClaude": 43,
+      "quote": 0.0163,
+      "belastbar": 61,
       "widerspruch": 1,
-      "deutschJa": 163,
+      "deutschJa": 158,
       "ausgelassen": {
         "kein genauer Tag": 51,
-        "Tag nicht genannt (tag-der-meldung)": 121,
+        "Tag nicht genannt (tag-der-meldung)": 115,
         "Anbieter nicht eindeutig": 4,
         "Tag nicht genannt (abgeleitet-kw)": 16
       },
@@ -2323,7 +2323,7 @@
           "tag": "2026-12-10"
         }
       ],
-      "faelleGekappt": 50
+      "faelleGekappt": 49
     }
   ]
 }

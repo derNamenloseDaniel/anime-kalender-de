@@ -106,6 +106,7 @@ Seit 27.11.2026 mergt der Nacht-Merger Stufe 2 ohne Sondertor (Daniel hat F131 a
 - **Grenzen:** Das Bot-Urteil zum Kopf, grüne Kette, APPROVED und CLEAN bleiben Bedingung des Merges; Workflow-PRs merged der Dirigent von Hand. Ein altes `## Nachtrag (Abnahme Dirigent) — Kopf …` gilt weiter als Freigabe, wird aber für Stufe 2 nicht mehr verlangt.
 - **Verworfene Freigabe:** Ein Main-Nachzug verwirft die Freigabe (Ruleset `dismiss_stale`, bleibt). Der Merger stößt die Prüfer-Übernahme dann selbst an (`ÜBERNAHME ANGESTOSSEN #<PR>` im Protokoll); `node tools/liegegut.mjs` zeigt Signal 14 „Freigabe verworfen nach Main-Nachzug“ und `WARTESCHLANGE: …`, wenn Prüfer- oder Freigabe-Läufe seit 30 min auf `queued` stehen. Bei Signal 14 ohne Anstoß: `gh workflow run pr-pruefer.yml --ref main -f pr=<PR>`; bei WARTESCHLANGE nichts neu starten (ein zweiter Lauf bricht den ersten ab), sondern warten und den Stau in `## Frage` oder im Nachtbericht nennen.
 - **Wirkung:** Stufe-2-PRs mit Prüfer-Ok und grüner Kette sind nachts innerhalb von ≤ 40 min gemergt; Messung in der Nacht auf den 28.11.2026.
+- **Workflow-Freigabe (10.12.2026):** Ein Kommentar, dessen erste Zeile mit `## Workflow-Freigabe (Dirigent) — Kopf <9 Zeichen>` beginnt, schreibt nur der Dirigent (Inhaber) nach eigener Abnahme der Workflow-Änderung; ein Bauer oder das Orchester schreibt ihn nie (der Merger wertet nur Kommentare des Inhabers mit Rolle OWNER). Ein Bauer.md-Eintrag entfällt, weil die Datei an der Grenze von 20000 Zeichen liegt.
 
 ## Ergänzungen und Bauer-Weg (22.11.2026)
 

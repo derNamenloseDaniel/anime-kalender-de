@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { BASIS, ausDistLiefern, median } from './tempo-kern.mjs'
+import { BASIS, ausDistLiefern, fehlendUrteil, median } from './tempo-kern.mjs'
 
 assert.equal(median([3, 1, 2]), 2)
 assert.equal(median([5, 1, 9, 3]), 5, 'gerade Zahl: das obere mittlere Element')
@@ -19,10 +19,10 @@ try {
   writeFileSync(join(dist, 'data/woche.json'), '{"a":1}')
   writeFileSync(join(dist, 'x.unbekannt'), 'roh')
   let handler
-  await ausDistLiefern({ route: async (muster, h) => { assert.equal(muster, `${BASIS}**`); handler = h } }, dist)
+  const fehlend = await ausDistLiefern({ route: async (muster, h) => { assert.equal(muster, `${BASIS}**`); handler = h } }, dist)
   const lauf = async (url) => {
     const r = {}
-    await handler({ request: () => ({ url: () => url }), fulfill: async (o) => (r.fulfill = o), continue: async () => (r.weiter = true) })
+    await handler({ request: () => ({ url: () => url }), fulfill: async (o) => (r.fulfill = o), continue: async () => (r.weiter = true), abort: async () => (r.abbruch = true) })
     return r
   }
   const start = await lauf(`${BASIS}`)
@@ -30,9 +30,24 @@ try {
   assert.equal(String(start.fulfill.body), '<h1>start</h1>', 'Wurzel liefert index.html')
   assert.equal((await lauf(`${BASIS}data/woche.json`)).fulfill.contentType, 'application/json')
   assert.equal((await lauf(`${BASIS}x.unbekannt`)).fulfill.contentType, 'application/octet-stream', 'unbekannte Endung')
-  assert.equal((await lauf(`${BASIS}fehlt.js`)).weiter, true, 'fehlende Datei geht ins Netz')
-  assert.equal((await lauf(`${BASIS}ohne-endung`)).weiter, true, 'Pfad ohne Endung geht ins Netz (Cover u. a.)')
-  assert.equal((await lauf(`${BASIS}data`)).weiter, true, 'ein Ordner ohne Endung wird nicht gelesen')
+  assert.equal(fehlend.length, 0, 'bis hierher fehlte nichts')
+  for (const url of [`${BASIS}fehlt.js`, `${BASIS}ohne-endung`, `${BASIS}data`]) {
+    const r = await lauf(url)
+    assert.equal(r.abbruch, true, `${url}: fehlt im Build, wird abgebrochen`)
+    assert.equal(r.weiter, undefined, `${url}: geht nie ins Netz`)
+    assert.equal(r.fulfill, undefined, `${url}: wird nicht geliefert`)
+  }
+  assert.deepEqual(fehlend, ['/fehlt.js', '/ohne-endung', '/data'], 'jede abgebrochene Anfrage wird gezählt')
+  assert.equal(fehlendUrteil([]).ok, true)
+  assert.equal(fehlendUrteil(fehlend).ok, false, 'eine abgebrochene Anfrage macht die Messung rot')
+  assert.match(fehlendUrteil(fehlend).zeile, /: 3 \(\/fehlt\.js, \/ohne-endung, \/data\)$/)
+  assert.match(fehlendUrteil(['/a', '/a']).zeile, /: 2 \(\/a\)$/, 'Beispiele ohne Dubletten')
+  assert.match(fehlendUrteil(['/1', '/2', '/3', '/4', '/5', '/6']).zeile, /: 6 \(\/1, \/2, \/3, \/4, \/5\)$/, 'höchstens fünf Beispiele')
+  assert.equal(fehlendUrteil(['/a']).ok, false, 'schon eine einzige fehlende Datei ist rot')
+  const geteilt = []
+  await ausDistLiefern({ route: async (_m, h) => (handler = h) }, dist, geteilt)
+  await lauf(`${BASIS}zweiter-kontext.js`)
+  assert.deepEqual(geteilt, ['/zweiter-kontext.js'], 'eine übergebene Liste wird gefüllt (Leerlauf-Test: mehrere Kontexte)')
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }

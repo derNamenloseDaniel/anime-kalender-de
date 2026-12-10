@@ -384,6 +384,8 @@ pipeline/check-handbeleg-anbieter-zaehlung.ts
 pipeline/check-handbeleg-fast-doppel-ratsche.ts
 pipeline/check-handbeleg-fast-doppel.ts
 pipeline/check-handbeleg-fremde-adresse.ts
+pipeline/check-handbeleg-hinter-toggle.ts
+pipeline/check-handbeleg-invariante-lauf.ts
 pipeline/check-handbeleg-note-asin-lauf.ts
 pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts

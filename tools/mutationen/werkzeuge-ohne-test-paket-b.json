@@ -1,0 +1,3632 @@
+[
+  {
+    "name": "Kontrolle",
+    "aenderungen": []
+  },
+  {
+    "name": "wellen: Eintrag ohne seit zählt mit",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "if (!x.seit) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Zähler +2",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "(m.get(x.seit) ?? 0) + 1",
+        "ersetze": "(m.get(x.seit) ?? 0) + 2",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Zähler-Start 1",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "(m.get(x.seit) ?? 0) + 1",
+        "ersetze": "(m.get(x.seit) ?? 1) + 1",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Schwelle 13",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "n >= 12",
+        "ersetze": "n >= 13",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Schwelle 11",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "n >= 12",
+        "ersetze": "n >= 11",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Standardpfad",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "'data/motn.json'",
+        "ersetze": "'data/anders.json'",
+        "zeile": 4
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Argument ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "process.argv[2] ?? 'data/motn.json'",
+        "ersetze": "'data/motn.json'",
+        "zeile": 4
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Tag in 864e4 statt 864e5 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "n * 864e5",
+        "ersetze": "n * 864e4",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Nachbar -2 wird -3",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "[-2, -1, 1, 2]",
+        "ersetze": "[-3, -1, 1, 2]",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Nachbar -1 wird -2",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "[-2, -1, 1, 2]",
+        "ersetze": "[-2, -2, 1, 2]",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Nachbar +1 wird +2",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "[-2, -1, 1, 2]",
+        "ersetze": "[-2, -1, 2, 2]",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Nachbar +2 wird +3",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "[-2, -1, 1, 2]",
+        "ersetze": "[-2, -1, 1, 3]",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Vorzeichen +",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "k > 0 ? '+' : ''",
+        "ersetze": "k > 0 ? '' : ''",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Wellen unsortiert",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "wellen.sort()",
+        "ersetze": "wellen",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Titelsumme minus",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": ".reduce((x, y) => x + y, 0)",
+        "ersetze": ".reduce((x, y) => x - y, 0)",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Nachbar ohne Eintrag zählt 1",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "m.get(tag(t, k)) ?? 0",
+        "ersetze": "m.get(tag(t, k)) ?? 1",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Datum um ein Zeichen gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": ".slice(0, 10)",
+        "ersetze": ".slice(0, 9)",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Sendung ohne dienste wirft",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "Object.entries(s.dienste ?? {})",
+        "ersetze": "Object.entries(s.dienste)",
+        "zeile": 7
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Tage-Zahl aus Titelsumme",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "${m.size} Tage",
+        "ersetze": "${gesamt} Tage",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Wellen-Zahl aus Tagen",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "${wellen.length} Wellen",
+        "ersetze": "${m.size} Wellen",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "wellen: Zähler je Anbieter neu",
+    "aenderungen": [
+      {
+        "datei": "tools/angebot-wellen-messen.mjs",
+        "suche": "jeTag.get(a) ?? new Map()",
+        "ersetze": "new Map()",
+        "zeile": 9
+      }
+    ],
+    "tests": [
+      "node tools/angebot-wellen-messen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Plattform nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "if (s.platform !== 'crunchyroll') continue",
+        "ersetze": "if (false) continue",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Serienkennung nur Buchstaben (Teil 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "const id = (/series\\/([A-Z0-9]+)/",
+        "ersetze": "const id = (/series\\/([A-Z]+)/",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Serienkennung nur Buchstaben (Teil 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "const sid = (u) => (/series\\/([A-Z0-9]+)/",
+        "ersetze": "const sid = (u) => (/series\\/([A-Z]+)/",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Weg ohne Kennung nicht übersprungen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "if (!id) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: ohne-Katalog-Zähler",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "ohneKatalog++",
+        "ersetze": "ohneKatalog += 0",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: geprüft-Zähler",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "geprueft++",
+        "ersetze": "geprueft += 0",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Grenze <= 0,6",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "best < 0.6",
+        "ersetze": "best <= 0.6",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Grenze 0,5",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "best < 0.6",
+        "ersetze": "best < 0.5",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Grenze 0,7",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "best < 0.6",
+        "ersetze": "best < 0.7",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: schlechtester statt bester Name",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "Math.max(...namen.map",
+        "ersetze": "Math.min(...namen.map",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: titleEn nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "[T.titleEn, T.titleDe, T.titleRomaji, T.titleNative]",
+        "ersetze": "[T.titleDe, T.titleRomaji, T.titleNative]",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: titleDe nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "[T.titleEn, T.titleDe, T.titleRomaji, T.titleNative]",
+        "ersetze": "[T.titleEn, T.titleRomaji, T.titleNative]",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: titleRomaji nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "[T.titleEn, T.titleDe, T.titleRomaji, T.titleNative]",
+        "ersetze": "[T.titleEn, T.titleDe, T.titleNative]",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: titleNative nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "[T.titleEn, T.titleDe, T.titleRomaji, T.titleNative]",
+        "ersetze": "[T.titleEn, T.titleDe, T.titleRomaji]",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Großschreibung zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": ".toLowerCase()",
+        "ersetze": "",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Akzente zählen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": ".normalize('NFKD')",
+        "ersetze": "",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Satzzeichen ohne Leerzeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": ".replace(/[^a-z0-9 ]+/g, ' ')",
+        "ersetze": ".replace(/[^a-z0-9 ]+/g, '')",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort season zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(staffel|part|teil|the|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort staffel zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|part|teil|the|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort part zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|staffel|teil|the|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort teil zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|staffel|part|the|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort the zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|staffel|part|teil|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwort an zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|staffel|part|teil|the|a)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwörter ohne Wortanfang-Grenze",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "(season|staffel|part|teil|the|a|an)\\b",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Füllwörter ohne Wortende-Grenze",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "\\b(season|staffel|part|teil|the|a|an)\\b",
+        "ersetze": "\\b(season|staffel|part|teil|the|a|an)",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Ein-Buchstaben-Wörter zählen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "w.length > 1",
+        "ersetze": "w.length > 0",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Zwei-Buchstaben-Wörter zählen nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "w.length > 1",
+        "ersetze": "w.length > 2",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: leere Wortmengen ergeben NaN",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "if (!A.size || !B.size) return 0",
+        "ersetze": "if (false) return 0",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Treffer doppelt gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "if (B.has(w)) g++",
+        "ersetze": "if (B.has(w)) g += 2",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: kleinere Wortmenge als Nenner",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "Math.max(A.size, B.size)",
+        "ersetze": "Math.min(A.size, B.size)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: 61 Verdachtszeilen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "verdaechtig.slice(0, 60)",
+        "ersetze": "verdaechtig.slice(0, 61)",
+        "zeile": 47
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Ähnlichkeit mit einer Nachkommastelle",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "best.toFixed(2)",
+        "ersetze": "best.toFixed(1)",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Romaji nicht als Anzeigename",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "T.titleEn || T.titleRomaji",
+        "ersetze": "T.titleEn",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Katalog ohne Staffelzahl gilt als einstufig",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "(e.staffeln ?? 0) !== 1",
+        "ersetze": "(e.staffeln ?? 1) !== 1",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: mehrstufige Serien zählen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "(e.staffeln ?? 0) !== 1",
+        "ersetze": "(e.staffeln ?? 0) === 1",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: einzelner Titel gilt als überbelegt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "titel.length < 2",
+        "ersetze": "titel.length < 1",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Serie ohne Katalog nicht abgefangen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "!e || (e.staffeln",
+        "ersetze": "(e.staffeln",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Summe gleich Katalog gilt als überbelegt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "summe <= e.folgen",
+        "ersetze": "summe < e.folgen",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Folgenzahl fehlt gibt NaN",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "(x.episodes || 0)",
+        "ersetze": "x.episodes",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: erster statt Crunchyroll-Stream",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "(x.streams || []).find((s) => s.platform === 'crunchyroll')",
+        "ersetze": "(x.streams || [])[0]",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: nur der letzte Titel je Serie",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "[...(jeSerie.get(k) || []), x]",
+        "ersetze": "[x]",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Kennungsliste ohne Leerzeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": ".join(', ')",
+        "ersetze": ".join(',')",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Überbelegt-Zähler",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "ueber++",
+        "ersetze": "ueber += 0",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Titel ohne streams (Teil 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "for (const s of T.streams || [])",
+        "ersetze": "for (const s of T.streams)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Titel ohne streams (Teil 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "const s = (x.streams || []).find",
+        "ersetze": "const s = (x.streams).find",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Eingabe immer als Liste",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "Array.isArray(t) ? t : t.titles",
+        "ersetze": "t",
+        "zeile": 7
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "anilist: Eingabe immer als Objekt",
+    "aenderungen": [
+      {
+        "datei": "tools/anilist-links-pruefen.mjs",
+        "suche": "Array.isArray(t) ? t : t.titles",
+        "ersetze": "t.titles",
+        "zeile": 7
+      }
+    ],
+    "tests": [
+      "node tools/anilist-links-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: andere Karte",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "[data-seite=\"a\"]",
+        "ersetze": "[data-seite=\"b\"]",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Frist 20 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "timeout: 10_000",
+        "ersetze": "timeout: 20_000",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Klassen nicht beide entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "    e.classList.remove('gewinnt', 'verliert')",
+        "ersetze": "    e.classList.remove('gewinnt')",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: leere Klasse wird gesetzt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "if (k) e.classList.add(k)",
+        "ersetze": "e.classList.add(k)",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Zeiger an anderer Stelle",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "seite.mouse.move(1, 1)",
+        "ersetze": "seite.mouse.move(2, 2)",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Wartezeit 200 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "waitForTimeout(300)",
+        "ersetze": "waitForTimeout(200)",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Unterkante aus Breite",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "Math.round(r.y + r.h)",
+        "ersetze": "Math.round(r.y + r.w)",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Unterkante abgerundet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "Math.round(r.y + r.h)",
+        "ersetze": "Math.floor(r.y + r.h)",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Unterkante aufgerundet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "Math.round(r.y + r.h)",
+        "ersetze": "Math.ceil(r.y + r.h)",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Bild nicht als base64",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": ".toString('base64')",
+        "ersetze": ".toString()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Ausgangszustand mit Klasse",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "messeZustand(seite, '', lesePixel)",
+        "ersetze": "messeZustand(seite, 'gewinnt', lesePixel)",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Sieger als Verlierer gemessen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "const gewinnt = await messeZustand(seite, 'gewinnt', lesePixel)",
+        "ersetze": "const gewinnt = await messeZustand(seite, 'verliert', lesePixel)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Verlierer als Sieger gemessen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "const verliert = await messeZustand(seite, 'verliert', lesePixel)",
+        "ersetze": "const verliert = await messeZustand(seite, 'gewinnt', lesePixel)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Klassen am Ende nicht entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "(e) => e.classList.remove('gewinnt', 'verliert')",
+        "ersetze": "(e) => e",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Sieger doppelt übergeben",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "duellFehler({ ohne, gewinnt, verliert })",
+        "ersetze": "duellFehler({ ohne, gewinnt, verliert: gewinnt })",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "duell: Unterkante ohne Höhe",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-duell.mjs",
+        "suche": "Math.round(r.y + r.h)",
+        "ersetze": "Math.round(r.y)",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-duell.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Breite 320 wird 321",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "[320, 375, 393, 440]",
+        "ersetze": "[321, 375, 393, 440]",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Breite 375 wird 376",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "[320, 375, 393, 440]",
+        "ersetze": "[320, 376, 393, 440]",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Breite 393 wird 394",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "[320, 375, 393, 440]",
+        "ersetze": "[320, 375, 394, 440]",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Breite 440 wird 441",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "[320, 375, 393, 440]",
+        "ersetze": "[320, 375, 393, 441]",
+        "zeile": 8
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Routen vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "['woche', 'datenbank']",
+        "ersetze": "['datenbank', 'woche']",
+        "zeile": 9
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: nur eine Route",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "['woche', 'datenbank']",
+        "ersetze": "['woche']",
+        "zeile": 9
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Höhe 801",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "height: 800",
+        "ersetze": "height: 801",
+        "zeile": 77
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: S5 mit falscher Route",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "route === 'datenbank')",
+        "ersetze": "route === 'woche')",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Bündigkeit ab 0,5",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "Math.abs(m.links) > 0.5",
+        "ersetze": "Math.abs(m.links) >= 0.5",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: rechts ab 0,5",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "Math.abs(m.rechts) > 0.5",
+        "ersetze": "Math.abs(m.rechts) >= 0.5",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: rechts ohne Betrag",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "Math.abs(m.rechts) > 0.5",
+        "ersetze": "m.rechts > 0.5",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: links ohne Betrag",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "Math.abs(m.links) > 0.5",
+        "ersetze": "m.links > 0.5",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: links und rechts verknüpft mit und",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "Math.abs(m.links) > 0.5 || Math.abs(m.rechts) > 0.5",
+        "ersetze": "Math.abs(m.links) > 0.5 && Math.abs(m.rechts) > 0.5",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Rahmen ab 0",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.kasten > 0",
+        "ersetze": "m.kasten >= 0",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Abstandsregel nicht angeschlossen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "a.push(...abstandsAbweichungen(wo, m))",
+        "ersetze": "a.push()",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Suchfeld ab 40 zu klein",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.suche < 40",
+        "ersetze": "m.suche <= 40",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Suchfeld Grenze 39",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.suche < 40",
+        "ersetze": "m.suche < 39",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chip-x ab 13",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.chipX > 13",
+        "ersetze": "m.chipX >= 13",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chip-x Grenze 14",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.chipX > 13",
+        "ersetze": "m.chipX > 14",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: ohne Chips ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "if (!m.chips.length)",
+        "ersetze": "if (false)",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chip-Treffer verfehlt zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "(c) => !c.ok || c.h !== 44",
+        "ersetze": "(c) => c.h !== 44",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chip-Höhe zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "(c) => !c.ok || c.h !== 44",
+        "ersetze": "(c) => !c.ok",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chip zu hoch zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "(c) => !c.ok || c.h !== 44",
+        "ersetze": "(c) => !c.ok || c.h < 44",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Mehr-Filter ab 44",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "h < 44",
+        "ersetze": "h <= 44",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Fuß nach Scrollen ab 1",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "k.fussUnten > 1",
+        "ersetze": "k.fussUnten >= 1",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Fuß ohne Scrollen ab -1",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.fussUnten < -1",
+        "ersetze": "m.fussUnten <= -1",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Fuß-Bedingungen verknüpft mit und",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "k.fussUnten > 1 || m.fussUnten < -1",
+        "ersetze": "k.fussUnten > 1 && m.fussUnten < -1",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Überbreite ab 0",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "m.ueberbreite > 0",
+        "ersetze": "m.ueberbreite >= 0",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Kleben-Wert überschreibt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "...m, ...k }",
+        "ersetze": "...k, ...m }",
+        "zeile": 87
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: S5-Abweichungen zuerst",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "alle.push(...abweichungen(`${route} ${breite} px`, m, k), ...s5Abweichungen(`${route} ${breite} px`, s5))",
+        "ersetze": "alle.push(...s5Abweichungen(`${route} ${breite} px`, s5), ...abweichungen(`${route} ${breite} px`, m, k))",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chipzeile ohne Filter-Adresse",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "q=One%20Piece&p=crunchyroll",
+        "ersetze": "q=One%20Piece&p=netflix",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Chipzeile ohne Bezeichnung",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "datenbank ${breite} px, viele Filter",
+        "ersetze": "datenbank ${breite} px",
+        "zeile": 94
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Warten auf load statt networkidle",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "await seite.goto(`http://ak.test/#/${route}`, { waitUntil: 'networkidle' })",
+        "ersetze": "await seite.goto(`http://ak.test/#/${route}`, { waitUntil: 'load' })",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Fenster attached statt visible",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "waitFor({ state: 'visible' })",
+        "ersetze": "waitFor({ state: 'attached' })",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Ruhe 1,5 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "await seite.waitForTimeout(1500)\n      const m",
+        "ersetze": "await seite.waitForTimeout(1000)\n      const m",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "filterfenster: Messung ohne Kleben",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-filterfenster.mjs",
+        "suche": "const k = await seite.evaluate(messeKleben)",
+        "ersetze": "const k = { fussUnten: 0 }",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-filterfenster.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Mindestfrist 101 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "FRIST_MIN_MS = 100",
+        "ersetze": "FRIST_MIN_MS = 101",
+        "zeile": 9
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Höchstfrist 601 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "FRIST_MAX_MS = 600",
+        "ersetze": "FRIST_MAX_MS = 601",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: 13 Kandidaten",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "KANDIDATEN = 12",
+        "ersetze": "KANDIDATEN = 13",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: andere Kartenwahl",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "'[data-hover-cover]'",
+        "ersetze": "'[data-hover-karte]'",
+        "zeile": 11
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeiger nicht begrenzt (Verdeckung)",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "const verdeckt = await verdeckung(zeile, box.x + Math.min(box.width / 2, 40)",
+        "ersetze": "const verdeckt = await verdeckung(zeile, box.x + box.width / 2",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeiger nicht begrenzt (Bewegung)",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "await seite.mouse.move(box.x + Math.min(box.width / 2, 40), box.y + box.height / 2)",
+        "ersetze": "await seite.mouse.move(box.x + box.width / 2, box.y + box.height / 2)",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Verdeckung an der Oberkante",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "box.y + box.height / 2)\n  if (verdeckt)",
+        "ersetze": "box.y)\n  if (verdeckt)",
+        "zeile": 20
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Verdeckung wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (verdeckt) throw new Error(verdeckt)",
+        "ersetze": "if (false) throw new Error(verdeckt)",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: 50 statt 40 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "waitForTimeout(40)",
+        "ersetze": "waitForTimeout(50)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeiger-weg vor der Zeile an anderer Stelle",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(200)\n  const box",
+        "ersetze": "await seite.mouse.move(3, 3)\n  await seite.waitForTimeout(200)\n  const box",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeiger-weg danach an anderer Stelle",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(200)\n  return",
+        "ersetze": "await seite.mouse.move(3, 3)\n  await seite.waitForTimeout(200)\n  return",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Vorlauf 100 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(200)\n  const box",
+        "ersetze": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(100)\n  const box",
+        "zeile": 17
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Nachlauf 100 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(200)\n  return",
+        "ersetze": "await seite.mouse.move(2, 2)\n  await seite.waitForTimeout(100)\n  return",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Bleiben aus der falschen Zählung",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "return { zuFrueh, steht, bleibt: await seite.locator(KARTE).count() }",
+        "ersetze": "return { zuFrueh, steht, bleibt: zuFrueh }",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Karte gilt immer als gestanden",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": ".then(() => true, () => false)",
+        "ersetze": ".then(() => true, () => true)",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: ohne Zeilen keine Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (!anzahl) return",
+        "ersetze": "if (false) return",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeile ohne Karte nicht übersprungen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (!m.steht) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: zu frühe Karte nicht gemeldet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (m.zuFrueh) a.push",
+        "ersetze": "if (false) a.push",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: stehende Karte nicht gemeldet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (m.bleibt) a.push",
+        "ersetze": "if (false) a.push",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Zeilenzahl nicht begrenzt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "Math.min(await zeilen.count(), KANDIDATEN)",
+        "ersetze": "await zeilen.count()",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Titel ohne Cover zählen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "woche.titles.filter((t) => t.coverImage).map((t) => t.id)",
+        "ersetze": "woche.titles.map((t) => t.id)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Kennungen doppelt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "[...new Set(woche.titles",
+        "ersetze": "[...(woche.titles",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Stichprobe nicht begrenzt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": ".slice(0, KANDIDATEN)",
+        "ersetze": ".slice(0, KANDIDATEN + 1)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Panel-Zählung entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "if (!(await panel.count())) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Scroll-Timeout nicht abgefangen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "{ timeout: 4000 }).catch(() => {})",
+        "ersetze": "{ timeout: 4000 })",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Warten auf Kachel nicht abgefangen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "{ state: 'attached', timeout: 4000 }).catch(() => {})",
+        "ersetze": "{ state: 'attached', timeout: 4000 })",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Scroll-Timeout 5 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "{ timeout: 4000 }).catch(() => {})",
+        "ersetze": "{ timeout: 5000 }).catch(() => {})",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Kachel-Timeout 5 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "{ state: 'attached', timeout: 4000 }",
+        "ersetze": "{ state: 'attached', timeout: 5000 }",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Panel-Ruhe 900 ms",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "waitForTimeout(800)",
+        "ersetze": "waitForTimeout(900)",
+        "zeile": 53
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Saison-Ruhe 2 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "waitForTimeout(2500)",
+        "ersetze": "waitForTimeout(2000)",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Ergebnis ohne Saison",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "return [...saison, ...(await messeAehnliche(seite, woche))]",
+        "ersetze": "return [...(await messeAehnliche(seite, woche))]",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Reihenfolge Ähnliche zuerst",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "return [...saison, ...(await messeAehnliche(seite, woche))]",
+        "ersetze": "return [...(await messeAehnliche(seite, woche)), ...saison]",
+        "zeile": 70
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "hover: Saison-Wahl geändert",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-hover-weitere.mjs",
+        "suche": "'li > button[data-hover-zeile]'",
+        "ersetze": "'li button[data-hover-zeile]'",
+        "zeile": 69
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-hover-weitere.test.mjs"
+    ]
+  },
+  {
+    "name": "saison-chip: rot nur beim ersten Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-saison-chip.mjs",
+        "suche": "ergebnisse.some((e) => e.fehler.length)",
+        "ersetze": "ergebnisse.every((e) => e.fehler.length)",
+        "zeile": 92
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-saison-chip.test.mjs"
+    ]
+  },
+  {
+    "name": "saison-chip: ok-Marke vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-saison-chip.mjs",
+        "suche": "${rot ? '' : 'ok'}",
+        "ersetze": "${rot ? 'ok' : ''}",
+        "zeile": 93
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-saison-chip.test.mjs"
+    ]
+  },
+  {
+    "name": "saison-chip: Kartenzahl fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-saison-chip.mjs",
+        "suche": "${e.thema}: ${e.karten} Karten",
+        "ersetze": "${e.thema}: Karten",
+        "zeile": 95
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-saison-chip.test.mjs"
+    ]
+  },
+  {
+    "name": "saison-chip: Fehlerzeile ohne Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-saison-chip.mjs",
+        "suche": "✕ ${e.thema}: ${f}",
+        "ersetze": "✕ ${f}",
+        "zeile": 96
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-saison-chip.test.mjs"
+    ]
+  },
+  {
+    "name": "saison-chip: Rückgabe vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-saison-chip.mjs",
+        "suche": "  return rot\n",
+        "ersetze": "  return !rot\n",
+        "zeile": 98
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-saison-chip.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Breite 361",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "width: 360",
+        "ersetze": "width: 361",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Höhe 801",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "height: 800",
+        "ersetze": "height: 801",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Themen vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "['hell', 'dunkel']",
+        "ersetze": "['dunkel', 'hell']",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: dunkel ist light",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "thema === 'dunkel' ? 'dark' : 'light'",
+        "ersetze": "thema === 'dunkel' ? 'light' : 'dark'",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Woche → Monat",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "{ name: 'Woche', route: 'woche'",
+        "ersetze": "{ name: 'Woche', route: 'monat'",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Datenbank-Liste → Woche",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'datenbank', filter: false",
+        "ersetze": "route: 'woche', filter: false",
+        "zeile": 11
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Monat → Woche",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'monat'",
+        "ersetze": "route: 'woche'",
+        "zeile": 12
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: News → Quellen",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'news'",
+        "ersetze": "route: 'quellen'",
+        "zeile": 13
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Quellen → News",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'quellen'",
+        "ersetze": "route: 'news'",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Woche-Filter ohne Filter",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'woche', filter: true",
+        "ersetze": "route: 'woche', filter: false",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Datenbank-Filter ohne Filter",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "route: 'datenbank', filter: true",
+        "ersetze": "route: 'datenbank', filter: false",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Woche-Filter ohne Wurzel",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "filter: true, wurzel: '#ak-filter' },\n  { name: 'Datenbank",
+        "ersetze": "filter: true, wurzel: undefined },\n  { name: 'Datenbank",
+        "zeile": 15
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Datenbank-Filter ohne Wurzel",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "filter: true, wurzel: '#ak-filter' },\n]",
+        "ersetze": "filter: true, wurzel: undefined },\n]",
+        "zeile": 16
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Fenster nicht abgewartet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "waitFor({ state: 'visible' })",
+        "ersetze": "waitFor({ state: 'hidden' })",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Filter nicht geöffnet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "if (!z.filter) return",
+        "ersetze": "if (true) return",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Filter immer geöffnet",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "if (!z.filter) return",
+        "ersetze": "if (false) return",
+        "zeile": 25
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Kopf-Timeout 30 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "timeout: 20_000",
+        "ersetze": "timeout: 30_000",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Ruhe 2 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "waitForTimeout(2500)",
+        "ersetze": "waitForTimeout(2000)",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Filter-Ruhe 2 s",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "waitForTimeout(1000)",
+        "ersetze": "waitForTimeout(2000)",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Leerseite entfällt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "await seite.goto('about:blank')",
+        "ersetze": "await Promise.resolve()",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: load statt networkidle",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "waitUntil: 'networkidle'",
+        "ersetze": "waitUntil: 'load'",
+        "zeile": 22
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Ausnahmen leer",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "ausnahmen: AUSNAHMEN",
+        "ersetze": "ausnahmen: []",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Leerlauf bei 1",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "r.geprueft === 0",
+        "ersetze": "r.geprueft === 1",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Leerlauf nie",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "if (r.geprueft === 0)",
+        "ersetze": "if (false)",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Leerlauf-Text",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "kein Bedienelement gefunden (Probe läuft ins Leere)",
+        "ersetze": "kein Bedienelement",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Befunde ohne Zustand",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "abweichungen.push(`${z.name} ${thema}: ${b}`)",
+        "ersetze": "abweichungen.push(b)",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Zahl ohne Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "geprueft[`${z.name} ${thema}`]",
+        "ersetze": "geprueft[z.name]",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Zahl aus Befunden",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "= r.geprueft\n",
+        "ersetze": "= r.befunde.length\n",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "trefferprobe: Messwurzel unbenannt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-trefferprobe.mjs",
+        "suche": "{ wurzel: z.wurzel,",
+        "ersetze": "{ wurzel: undefined,",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-trefferprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: rot nur beim ersten Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "ergebnisse.some((e) => e.fehler.length)",
+        "ersetze": "ergebnisse.every((e) => e.fehler.length)",
+        "zeile": 171
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: 13 Termine",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "ANZAHL_TV = 12",
+        "ersetze": "ANZAHL_TV = 13",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: ok-Marke vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "${rot ? '' : 'ok'}",
+        "ersetze": "${rot ? 'ok' : ''}",
+        "zeile": 172
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Kacheln ohne Strich",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "${e.kacheln ?? '-'}",
+        "ersetze": "${e.kacheln}",
+        "zeile": 174
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Knopf ohne Strich",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "${e.minKnopf ?? '-'}",
+        "ersetze": "${e.minKnopf}",
+        "zeile": 174
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Breite ohne Strich",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "${e.scrollBreite ?? '-'}",
+        "ersetze": "${e.scrollBreite}",
+        "zeile": 174
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Fehlerzeile ohne Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "✕ ${e.thema}: ${f}",
+        "ersetze": "✕ ${f}",
+        "zeile": 175
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Rückgabe vertauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "  return rot\n",
+        "ersetze": "  return !rot\n",
+        "zeile": 177
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: meta.json am falschen Ort",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "path.join(dist, 'data', 'meta.json')",
+        "ersetze": "path.join(dist, 'meta.json')",
+        "zeile": 155
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Datum nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": ".generatedAt.slice(0, 10)",
+        "ersetze": ".generatedAt",
+        "zeile": 155
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Ausstieg ohne Thema",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "thema: '-', fehler: [`data/meta.json",
+        "ersetze": "thema: 'x', fehler: [`data/meta.json",
+        "zeile": 157
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Ausstieg ohne Ursache",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "nicht lesbar (${e.message})",
+        "ersetze": "nicht lesbar",
+        "zeile": 157
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "tv-reihe: Ausstieg ohne Ordner",
+    "aenderungen": [
+      {
+        "datei": "tools/ansicht-tv-reihe.mjs",
+        "suche": "data/meta.json in ${dist} nicht lesbar",
+        "ersetze": "data/meta.json nicht lesbar",
+        "zeile": 157
+      }
+    ],
+    "tests": [
+      "node tools/ansicht-tv-reihe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Standardanzahl 3",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "Number(process.argv[2] ?? 30)",
+        "ersetze": "Number(process.argv[2] ?? 3)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Argument ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "Number(process.argv[2] ?? 30)",
+        "ersetze": "Number(30)",
+        "zeile": 23
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: auch Serien",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "if (t.format !== 'MOVIE') continue",
+        "ersetze": "if (false) continue",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: jeder Anbieter",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "if (!/^Apple TV/i.test(w.name ?? '')) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Name irgendwo",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "/^Apple TV/i",
+        "ersetze": "/Apple TV/i",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Name nur in Großschreibung",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "/^Apple TV/i",
+        "ersetze": "/^Apple TV/",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: auch ohne Synchron",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "if (!w.dubRanges?.some((r) => r.dub)) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: jede Spanne zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": ".some((r) => r.dub)",
+        "ersetze": ".some((r) => true)",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Abruf mit Abfrageteil",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "fetch(p.url.split('?')[0]",
+        "ersetze": "fetch(p.url",
+        "zeile": 60
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Sprachkopf englisch",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "'Accept-Language': 'de-DE'",
+        "ersetze": "'Accept-Language': 'en-US'",
+        "zeile": 63
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Browserkopf fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "'User-Agent': 'Mozilla/5.0",
+        "ersetze": "'User-Agent': 'Test/5.0",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Schritt aus Produkt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "Math.floor(faelle.length / ANZAHL)",
+        "ersetze": "Math.floor(faelle.length * ANZAHL)",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Mindestschritt 2",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "Math.max(1, Math.floor",
+        "ersetze": "Math.max(2, Math.floor",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Stichprobe nicht am Schritt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "i % schritt === 0",
+        "ersetze": "i % schritt !== 0",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Stichprobe nicht begrenzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": ".slice(0, ANZAHL)",
+        "ersetze": ".slice(0, ANZAHL + 1)",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Beleg ohne Titel nicht mit Kennung",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "String(t.id)",
+        "ersetze": "''",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: englischer Titel zuerst",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "t.titleDe ?? t.titleEn",
+        "ersetze": "t.titleEn ?? t.titleDe",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Titel ohne Links wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "t.watchLinks ?? []",
+        "ersetze": "t.watchLinks",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Marker ohne Leerraum davor",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "HTML_TAG_START\\s*-->",
+        "ersetze": "HTML_TAG_START-->",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Marker ohne Leerraum dahinter",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "<!--\\s*HTML_TAG",
+        "ersetze": "<!--HTML_TAG",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Zeile höchstens 20 Zeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "[^<]{2,200}",
+        "ersetze": "[^<]{2,20}",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format AAC zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format Dolby zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(AAC|DTS|Stereo|5\\.1|Atmos)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format DTS zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(AAC|Dolby|Stereo|5\\.1|Atmos)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format Stereo zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(AAC|Dolby|DTS|5\\.1|Atmos)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format 5.1 zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(AAC|Dolby|DTS|Stereo|Atmos)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Format Atmos zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "\\b(AAC|Dolby|DTS|Stereo|5\\.1|Atmos)\\b",
+        "ersetze": "\\b(AAC|Dolby|DTS|Stereo|5\\.1)\\b",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Punkt in 5.1 ungeschützt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "5\\.1",
+        "ersetze": "5.1",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Formate ohne Wortanfang",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "/\\b(AAC|Dolby",
+        "ersetze": "/(AAC|Dolby",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Formate ohne Wortende",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "Atmos)\\b/",
+        "ersetze": "Atmos)/",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Deutsch nur großgeschrieben",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "/Deutsch/i.test(ton)",
+        "ersetze": "/Deutsch/.test(ton)",
+        "zeile": 85
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: bestätigt gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "ja++",
+        "ersetze": "ja += 0",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: widersprochen gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "nein++",
+        "ersetze": "nein += 0",
+        "zeile": 88
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: HTTP-Fehler nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "unklar++\n      continue\n    }\n    text",
+        "ersetze": "unklar += 0\n      continue\n    }\n    text",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Netzfehler nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "unklar++\n    continue\n  }\n  const zeilen",
+        "ersetze": "unklar += 0\n    continue\n  }\n  const zeilen",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: fehlende Sprachliste nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "unklar++\n    continue\n  }\n  if (/Deutsch",
+        "ersetze": "unklar += 0\n    continue\n  }\n  if (/Deutsch",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: HTTP-Status ignoriert",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "if (!antwort.ok)",
+        "ersetze": "if (false)",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Status ohne Wert",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "— HTTP ${antwort.status}",
+        "ersetze": "— HTTP",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Titel im HTTP-Fall nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "${p.titel.slice(0, 40)} — HTTP",
+        "ersetze": "${p.titel} — HTTP",
+        "zeile": 67
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Titel im Netzfehler nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "${p.titel.slice(0, 40)} — ${String(e)",
+        "ersetze": "${p.titel} — ${String(e)",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Netzfehler nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "String(e).slice(0, 60)",
+        "ersetze": "String(e)",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Titel ohne Sprachliste nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "${p.titel.slice(0, 40)} — keine",
+        "ersetze": "${p.titel} — keine",
+        "zeile": 81
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Titel im Widerspruch nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "${p.titel.slice(0, 40)} — Apple",
+        "ersetze": "${p.titel} — Apple",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Tonzeile nicht gekürzt",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "ton.slice(0, 70)",
+        "ersetze": "ton",
+        "zeile": 89
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Tonzeile nicht die erste mit Format",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "zeilen.find((z) => TONSPUR.test(z))",
+        "ersetze": "zeilen[0]",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: keine Pause zwischen Abrufen",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "setTimeout(r, 400)",
+        "ersetze": "setTimeout(r, 0)",
+        "zeile": 91
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Hinweis immer",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "if (nein) console.log",
+        "ersetze": "if (true) console.log",
+        "zeile": 95
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "apple: Kopfzeile ohne Zahl",
+    "aenderungen": [
+      {
+        "datei": "tools/apple-tonspur-gegenprobe.mjs",
+        "suche": "${proben.length} werden",
+        "ersetze": "${faelle.length} werden",
+        "zeile": 41
+      }
+    ],
+    "tests": [
+      "node tools/apple-tonspur-gegenprobe.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Durchgang verbucht nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "!verbucht ||",
+        "ersetze": "false ||",
+        "zeile": 245
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Frist ohne Folge",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "if (!ok) fehlgeschlagen = true",
+        "ersetze": "if (false) fehlgeschlagen = true",
+        "zeile": 269
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Stand-Probe ohne Folge",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "if (!passt) fehlgeschlagen = true",
+        "ersetze": "if (false) fehlgeschlagen = true",
+        "zeile": 519
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: leere Suche ohne Melde-Zeile erlaubt",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "if (leer && !texte.some",
+        "ersetze": "if (false && !texte.some",
+        "zeile": 553
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Prime-Video-Seite ohne Kasten erlaubt",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "if (pfad.startsWith('/gp/video/') && !kasten && !frist) {",
+        "ersetze": "if (false) {",
+        "zeile": 563
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Suchseite ohne Kasten erlaubt",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "if (pfad === '/s' && (!kasten || zeilen === 0)) {",
+        "ersetze": "if (false) {",
+        "zeile": 567
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Suchseite mit leerem Kasten erlaubt",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "(!kasten || zeilen === 0)",
+        "ersetze": "(!kasten)",
+        "zeile": 567
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Frist-Fall zählt für den Kasten",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "!kasten && !frist",
+        "ersetze": "!kasten",
+        "zeile": 563
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Fehlschlag ohne Exit",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "process.exit(1)",
+        "ersetze": "process.exit(0)",
+        "zeile": 602
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Fehlschlag ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "console.error('\\nDer Suchkasten",
+        "ersetze": "console.log('\\nDer Suchkasten",
+        "zeile": 601
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "amazon: Nachprüfungen laufen nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/amazon-startseite-pruefen.cjs",
+        "suche": "for (const pruefung of nachDenAbrufen) pruefung()",
+        "ersetze": "for (const pruefung of []) pruefung()",
+        "zeile": 599
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.test.mjs"
+    ]
+  }
+]

@@ -75,7 +75,7 @@ function zeilenArten(sortiert: Wege, title: Title, releases: Release[]): DubStat
   ]
 }
 
-/** Sprachzustand eines Wegs nach seinem ersten Eintrag, der keine Vorschaufolge ist (Gruppen je Host: Vorschau und ganzer Weg können sich eine teilen); nur Vorschau: offen. */
+/** Sprachzustand eines Wegs nach seinem ersten Eintrag, der keine Vorschaufolge ist (Gruppen je Host: Vorschau und ganzer Weg können sich eine teilen); nur Vorschau: offen. `streamWegStatus` liest nur `eintraege[0]`; die übrigen Felder aus `...g` ändern das Ergebnis nicht. */
 function wegOhneVorschauStatus(g: Kaufweg, title: Title): DubStatusArt {
   const ganz = g.eintraege.find((e) => !istVorschauFolge(e))
   return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'

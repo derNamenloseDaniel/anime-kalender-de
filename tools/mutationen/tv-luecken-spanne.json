@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "a tv-termine.ts:444 n = Zahl der Sichtungen statt Spanne", "aenderungen": [{ "datei": "pipeline/lib/tv-termine.ts", "suche": "n = Math.max(...nrn) - ab + 1", "ersetze": "n = nrn.length", "zeile": 444 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "b logic.ts:472 Lücken werden aufgefüllt (Sichtung ohne observed-Sprung)", "aenderungen": [{ "datei": "shared/logic.ts", "suche": "release.tvLetzteSichtung && !s.observed?.[episode]", "ersetze": "false", "zeile": 472 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "c logic.ts:346 Gesamtzahl auch bei nur gesichteter Zahl", "aenderungen": [{ "datei": "shared/logic.ts", "suche": "s.episodeCountNurGesichtet ? {} : { episodeCount: letzte }", "ersetze": "{ episodeCount: letzte }", "zeile": 346 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "d tv-termine.ts:443 erste Nummer fest 1", "aenderungen": [{ "datei": "pipeline/lib/tv-termine.ts", "suche": "ab = Math.min(...nrn)", "ersetze": "ab = 1", "zeile": 443 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "e tv-termine.ts:419 Guard gegen title.episodes entfernt", "aenderungen": [{ "datei": "pipeline/lib/tv-termine.ts", "suche": "title.episodes && Math.max(...vergeben) > title.episodes", "ersetze": "false", "zeile": 419 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] },
+  { "name": "f tv-termine.ts:444 Spanne um 1 zu klein", "aenderungen": [{ "datei": "pipeline/lib/tv-termine.ts", "suche": "n = Math.max(...nrn) - ab + 1", "ersetze": "n = Math.max(...nrn) - ab", "zeile": 444 }], "tests": ["npx tsx pipeline/check-tv-luecken-spanne.ts"] }
+]

@@ -344,7 +344,7 @@ Gegenprobe am selben Abend — JustWatch führt „Pokémon: Der Film – Weiß"
 Amazon-Angebot trägt aber die gti von „Schwarz". Die erste Fassung stellte 198 Verweise
 ungeprüft um und ersetzte 22 tote; beides ist zurückgenommen. Bis dahin rechnet er mit der ASIN. Sie bleibt als `seite` am Verweis, und alles, was
 an ihr hängt, liest sie: Handbelege (`check:handbelege`), Import der Meldungen, Rohfolgen,
-Prüfliste, Wiedervorlage, Linkprüfung. Der Ersatz toter Adressen ist abgeschaltet (`ERSATZ_TOTER_AMAZON_LINKS`): Ohne alte Seite gibt
+Prüfliste, Wiedervorlage, Linkprüfung. Der Ersatz toter Adressen entfällt (der frühere Schalter `ERSATZ_TOTER_AMAZON_LINKS` ist aus dem Code entfernt, Stand 10.12.2026): Ohne alte Seite gibt
 es nichts, woran sich JustWatchs Zuordnung prüfen ließe. **Wer eine neue Stelle baut, die Prime-Adressen aus dem
 Datensatz liest, nimmt `seite ?? url`.**
 
@@ -459,8 +459,8 @@ Netflix, eine Erstausgabe mit Synchro, eine andere Prime-Ausgabe). Liste der bet
 `daniel-zum-abarbeiten/archiv/listen/2026-10/kanal-titel-belege.md`.
 
 **Drei Wege führten zum selben Ja, alle sind zu** (Bau-Vergleich 12.10.2026): der Handbeleg (`lib/kanal-titel.ts`),
-das Urteil aus Stufe 3 und die gemeldeten Folgen (`prime-zugeordnet.json`, `rohBelegtDeutsch()` in
-`09-3-prime.ts`: der Verweis wird weiter angelegt, nur das Häkchen entfällt). Der Schlüssel ist
+das Urteil aus Stufe 3 und die gemeldeten Folgen (`prime-zugeordnet.json`, `rohDeutsch()` in `pipeline/lib/kanal-titel.ts`,
+aufgerufen aus `09-3-0-prime-meldungen.ts`: der Verweis wird weiter angelegt, nur das Häkchen entfällt). Der Schlüssel ist
 „Titel|Adresse", weil eine Seite mehreren Titeln gehören kann (Stardust Crusaders und Battle in Egypt).
 D-25 meldet nur, wo der Titel sonst nichts Deutsches trägt: Termin bei Prime, aniSearch „deutsch",
 Erstausgabe, Sprecher oder ein anderer Weg mit Häkchen schlagen an (Pokémon, Attack on Titan). Gemessen
@@ -3336,7 +3336,7 @@ Weg darf nicht davon abhängen, welche Stelle ihn zufällig gefunden hat.
 ## Crunchyroll-Simulcast-Kalender entfallen, Wochenprogramm ist die Quelle (27.10.2026)
 
 - **Befund:** `/de/simulcastcalendar` antwortet seit ~21.10.2026 mit 302 auf `/de/simulcasts` (200, „Simulcasts durchstöbern", keine
-  Challenge; Stundenlauf 40477608641, 27.10. 09:02 UTC, Diagnose aus PR 2161). Der Kalender-Abruf (`scrape-crunchyroll.ts`) und
+  Challenge; Stundenlauf 40477608641, 27.10. 09:02 UTC, Diagnose aus PR 2161). Der Kalender-Abruf (`scrape-crunchyroll.ts`, heute gibt es nur `scrape-crunchyroll-dub.ts` und `scrape-crunchyroll-woche.ts`) und
   seine Workflow-Schritte (stündlich, täglich, wöchentlich) sind entfernt, ebenso die Quelle `crunchyroll` in `source-health.json`
   und `quellen-fristen.mjs`. Die Adresse wird nicht ersetzt: kein neuer Host, kein neuer Pfad, also keine neue robots-/AGB-Prüfung
   (das Wochenprogramm unter `/de/news/seasonal-lineup/…` las der Lauf schon; robots.txt sperrt `/news` nicht, gemessen 25.09.2026).
@@ -4301,7 +4301,7 @@ Anlass: „All You Need Is Kill" (Titel 187892, Panel `/t/16669/`) zeigte nur Bl
 
 **Behoben:** (1) `bau/11-2-4-kauf-wege.ts` (`ergaenzeKaufWege`, aufgerufen in `legeWegeAn`): JustWatch-Angebot „Amazon Video"/„Amazon Prime Video" mit Art `BUY`/`RENT` und deutschem Ton am Angebot → Stream `primevideo`, `zugang: 'kauf'`, `herkunft: 'justwatch'`, kein `dub` (Umriss „Deutsch laut JustWatch" über `11-6`). Riegel: kein anderer Prime-Weg, kein entfernter Prime-Verweis (Abgang bleibt), kein Nein-Handbeleg, kein belegtes Nein in `data/verweise-entfernt.json`, keine gti, die JustWatch bei mehreren Titeln führt. `herkunft: 'justwatch'` hält den Weg aus der Meldung „Jetzt auch auf Deutsch bei …" (`news.ts`, `meldetNeu`): ohne das erschien beim ersten Bau eine rückdatierte Meldung. (2) `lib/jw-frische.ts` + `lib/jw-schlange.ts`: Titel mit Kino- oder Disc-Termin von 90 Tagen zurück bis 3 Tage voraus kommen alle 3 Tage an die Reihe, solange der Befund kein Prime-Kauf/-Leihe kennt; sie stehen in der Schlange vorn (`vor`). (3) `refresh-data.yml`, Schritt „JustWatch — frische Kino- und Disc-Titel" (`npm run data:justwatch-frisch`, `--alter 100000 --limit 60`, täglich 04:00 durch den Wecker, montags übersprungen: der Wochenlauf fragt die frischen Titel mit, zwei Läufe kurz hintereinander lösten am 23.09.2026 ein 429 aus). Kein neuer Host, kein MOTN-, kein AniList-Abruf.
 
-**Gemessen (Welt: `public/data` und `data/justwatch-audio.json` von main am 23.10.2026; Vergleichsbasis: main `a2f25ebce4c3`, `tools/bau-vergleich.mjs`):** 29 neue Prime-Kauf-/Leihwege (`titles.json`, 3 davon in `titles-core.json`), „Deutsch laut JustWatch" 54 → 57 Wege, „Kandidaten ohne Weg" 417 → 414, keine Änderung an `news.json`, `entfernteStreams` oder Terminen. JustWatch führt 300 Titel mit Amazon-Video-Kauf/-Leihe und deutschem Ton, davon 240 mit Prime-Weg, 43 ohne (ohne Abgang, Nein, geteilte gti: 29). Frische Titel (23.10.): 77, davon 57 mit Befund, 32 fällig (Alter 4 bis 36 Tage) — der erste Tageslauf holt sie, danach höchstens ein paar je Tag. 187892 selbst bekommt den Prime-Kauf, sobald JustWatch ihn mit deutschem Ton führt; der erste Tageslauf fragt ihn ab (Befund 36 Tage alt, Kino 29.09., Disc 22.10.). **Offen:** ob JustWatch bei 187892 `audio: de` meldet, ist von hier nicht abgerufen (kein Abruf bei Streaming-Anbietern vom Rechner). Titel mit entferntem Prime-Verweis (4 im Probebau) bleiben bewusst Abgang; `ERSATZ_TOTER_AMAZON_LINKS` in `11-4-ausgaben.ts` ist aus.
+**Gemessen (Welt: `public/data` und `data/justwatch-audio.json` von main am 23.10.2026; Vergleichsbasis: main `a2f25ebce4c3`, `tools/bau-vergleich.mjs`):** 29 neue Prime-Kauf-/Leihwege (`titles.json`, 3 davon in `titles-core.json`), „Deutsch laut JustWatch" 54 → 57 Wege, „Kandidaten ohne Weg" 417 → 414, keine Änderung an `news.json`, `entfernteStreams` oder Terminen. JustWatch führt 300 Titel mit Amazon-Video-Kauf/-Leihe und deutschem Ton, davon 240 mit Prime-Weg, 43 ohne (ohne Abgang, Nein, geteilte gti: 29). Frische Titel (23.10.): 77, davon 57 mit Befund, 32 fällig (Alter 4 bis 36 Tage) — der erste Tageslauf holt sie, danach höchstens ein paar je Tag. 187892 selbst bekommt den Prime-Kauf, sobald JustWatch ihn mit deutschem Ton führt; der erste Tageslauf fragt ihn ab (Befund 36 Tage alt, Kino 29.09., Disc 22.10.). **Offen:** ob JustWatch bei 187892 `audio: de` meldet, ist von hier nicht abgerufen (kein Abruf bei Streaming-Anbietern vom Rechner). Titel mit entferntem Prime-Verweis (4 im Probebau) bleiben bewusst Abgang; `ERSATZ_TOTER_AMAZON_LINKS` in `11-4-ausgaben.ts` ist aus (Stand 23.10.2026; heute ist der Schalter aus dem Code entfernt).
 
 **Nachbesserung 24.10.2026 (Datenbau rot: 26 × `luecke|primevideo` in `sprache-netz-bestand-pruefen`):** Der Kaufweg kam ohne Kennzeichnung „Deutsch laut JustWatch" in den Bestand, weil `kennzeichneJwSeiten` nur Befunde jünger als `BEFUND_MAX_TAGE` (28 Tage), Adressen mit gti und keine Mehrteiler kennzeichnet. 585, 597, 4447, 14837, 20978 hatten Befunde vom 16./17.09. (38 Tage), die Prüfliste der Erweiterung nimmt sie nicht auf (Wahl (b), nicht (a): die Quelle trägt die Sprache, sobald der Befund frisch ist). `ergaenzeKaufWege` legt den Weg deshalb nur an, wo `wirdGekennzeichnet` zutrifft (dieselben drei Bedingungen, Parameter `heute`); ein veralteter Befund legt ihn erst nach dem nächsten Abruf an. Simulation (Welt: `public/data/titles.json` und `data/justwatch-audio.json` von main am 24.10.2026, Vergleichsbasis: derselbe Lauf mit dem Stand davor): 53 → 8 Kaufwege, „Sprache offen" ohne Kennzeichnung 45 → 0.
 

@@ -1,5 +1,6 @@
 import type { Release } from '../../shared/types.ts'
 import { terminDerMeldung, type Verluste, type Vorschlag } from './meldungen.ts'
+import { anbieterDesSammelartikels, sammelAnbieter, sammelVerwurf } from './sammelartikel.ts'
 import { spracheDerMeldung } from './sprachbefund.ts'
 import { log } from './util.ts'
 import { writeJsonStand } from './stand-halten.ts'
@@ -46,6 +47,33 @@ export function einzelOhneRelease(verluste: Verluste, sammelVorschlaege: Vorschl
   return [...verluste.ohneTitel, ...verluste.mehrdeutig, ...verluste.ohneTeil, ...verluste.ohneAnbieter]
     .filter((v) => !sammelVorschlaege.includes(v) && !v.sammel?.length && v.category === 'streaming' && spracheDerMeldung(v) === 'ja')
     .map((v) => ({ titel: /»([^«]+)«/.exec(v.articleTitle)?.[1] ?? v.articleTitle, artikel: v.articleUrl, tag: terminDerMeldung(v)!, anbieter: v.platforms ?? [], quelle: 'Einzelartikel' }))
+}
+
+/**
+ * **Sammelzeilen mit deutschem Ton und Starttag, die `sammelVerwurf` wegen unklarer Staffel wegwirft** (One Punch Man „Staffel 1 und 2“, Disney+,
+ * Anime2You 1075866, 25.11.2026: weder auf der Liste noch eine Warnung, der Disney+-Start fehlte unbemerkt). Kein Release wird erfunden, keine
+ * Staffel geraten: die Zeile steht mit Grund auf der Liste, damit sie jemand von Hand zuordnet. Zeilen ohne deutschen Ton fehlen hier wie bisher.
+ */
+export function staffelUnklarVerworfen(proposals: Vorschlag[]): NichtZugeordnet[] {
+  return proposals.flatMap((p) =>
+    (p.sammel ?? [])
+      .filter((e) => sammelVerwurf(e, anbieterDesSammelartikels(p)) === 'Staffel unklar')
+      .map((e) => ({
+        titel: e.titel,
+        artikel: p.articleUrl,
+        tag: e.datum!,
+        anbieter: sammelAnbieter(e, anbieterDesSammelartikels(p)),
+        quelle: 'Sammelartikel',
+        grund: `Staffel unklar: „${e.zusatz}“ — keine Staffel geraten, kein Release`,
+      })),
+  )
+}
+
+/** Die Liste für den Bau, dazu eine Zählzeile im Bau-Protokoll (auch bei 0): ein stiller Verwurf fiele sonst nicht auf. */
+export function staffelUnklarMelden(proposals: Vorschlag[]): NichtZugeordnet[] {
+  const liste = staffelUnklarVerworfen(proposals)
+  log(`${liste.length} Sammelzeilen mit deutschem Ton wegen unklarer Staffel kein Termin — auf nicht-zugeordnet.json${liste.length ? `: ${liste.map((e) => `${e.titel} (${e.anbieter.join('/') || 'ohne Anbieter'}, ${e.tag})`).join(' | ')}` : ''}`)
+  return liste
 }
 
 /** `abgedeckt`: Meldungen, deren Titel beim Anbieter schon ein Termin belegt (`releasesAus`) — sie sind zugeordnet, nur nicht neu. */

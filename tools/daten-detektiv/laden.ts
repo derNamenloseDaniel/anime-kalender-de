@@ -10,6 +10,7 @@ import { parse as yaml } from 'yaml'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ladeGewerteteBefunde } from '../../pipeline/lib/netflix-404-gate.ts'
+import type { BelegSonder } from '../../pipeline/lib/bereich-folgenzahl.ts'
 
 export const WURZEL = process.env.AK_ROOT ?? resolve(fileURLToPath(new URL('../../', import.meta.url)))
 
@@ -53,6 +54,8 @@ export interface Bestand {
   crDub: CrSerie[]
   /** Handbelege `anilistId|platform` → dub (true/false), höchste Beweisstufe. */
   dubConfirmed: Map<string, boolean>
+  /** Handbelege mit `sonderfolgen` (Bonusfolgen, die keine Folge des Titels sind); DD-18 zählt sie nicht als Bereich über der Folgenzahl. */
+  belegeSonder: BelegSonder[]
   /** AniList-Kennungen mit Handbeleg `dub: true`, ohne die bewusst nicht im Bestand geführten (`nichtImBestand`). */
   handbelegteIds: Set<number>
   /** AniList-Kennungen mit Handurteil „keine Synchro" samt Quelle (`data/ohne-synchro-von-hand.yaml`). */
@@ -72,6 +75,12 @@ function handbelege(): Map<string, boolean> {
   for (const e of (yaml(readFileSync(pfad, 'utf8')) as Array<{ anilistId: number; platform: string; dub?: boolean }>) ?? [])
     if (typeof e.dub === 'boolean') m.set(`${e.anilistId}|${e.platform}`, e.dub)
   return m
+}
+
+function belegeSonder(): BelegSonder[] {
+  const pfad = resolve(WURZEL, 'data/dub-confirmed.yaml')
+  const liste = (existsSync(pfad) ? yaml(readFileSync(pfad, 'utf8')) : []) as BelegSonder[] | null
+  return (liste ?? []).filter((e) => e.sonderfolgen?.length)
 }
 
 function handbelegteIds(): Set<number> {
@@ -144,6 +153,7 @@ export function ladeBestand(heute = todayIso()): Bestand {
     motnTonspur: lies('data/motn-tonspur.json', []),
     crDub: lies<{ serien: CrSerie[] }>('data/crunchyroll-dub.json', { serien: [] }).serien,
     dubConfirmed: handbelege(),
+    belegeSonder: belegeSonder(),
     handbelegteIds: handbelegteIds(),
     handKeine: handKeine(),
     synchroVonHand: synchroVonHand(),

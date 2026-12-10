@@ -204,9 +204,14 @@ const EINZELNER_PART = /^\s*(?:part|teil)\s*0*\d{1,2}\s*$/i
 export function vorschlaegeAusAllenSammelartikeln(vorschlaege: Vorschlag[]): Vorschlag[] {
   return vorschlaege.flatMap((p) => {
     if (!p.sammel?.length) return []
-    const anbieter = [...new Set((p.platforms ?? []).map((x) => (x === 'aniverse' ? 'primevideo' : x)))]
-    return vorschlaegeAusSammelartikel({ url: p.articleUrl, publishedAt: p.publishedAt }, p.sammel, anbieter.length === 1 ? anbieter[0] : undefined, p.platforms?.includes('aniverse') ? 'Aniverse' : undefined)
+    return vorschlaegeAusSammelartikel({ url: p.articleUrl, publishedAt: p.publishedAt }, p.sammel, anbieterDesSammelartikels(p), p.platforms?.includes('aniverse') ? 'Aniverse' : undefined)
   })
+}
+
+/** Der eine Anbieter der Überschrift eines Sammelartikels (Aniverse zählt als Prime Video); nennt sie mehrere oder keinen: `undefined`. */
+export function anbieterDesSammelartikels(p: Pick<Vorschlag, 'platforms'>): string | undefined {
+  const anbieter = [...new Set((p.platforms ?? []).map((x) => (x === 'aniverse' ? 'primevideo' : x)))]
+  return anbieter.length === 1 ? anbieter[0] : undefined
 }
 
 export type SammelVerwurf = 'kein deutscher Ton' | 'kein Starttag' | 'Staffel unklar' | 'kein Anbieter'
@@ -229,7 +234,7 @@ export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | und
   return anbieter.includes('prime video') && anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
 }
 
-const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
+export const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
   [...new Set([...e.stream.map((s) => ANBIETER[s.toLowerCase()]), anbieterDesArtikels].filter((p): p is string => Boolean(p)))]
 
 /** Zählt je Grund, wie viele Einträge eines Sammelartikels nicht übernommen werden (fürs Laufprotokoll). */

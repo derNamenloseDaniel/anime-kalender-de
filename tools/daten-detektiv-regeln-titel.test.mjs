@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { coverFehltTrotzQuelle, wegFelder, folgenzahlGegenAnisearch } from './daten-detektiv/regeln-titel.ts'
 
 const titel = (id, extra = {}) => ({ id, slug: `t${id}`, titleRomaji: `Name ${id}`, jpYear: 2020, episodes: 12, streams: [], ...extra })
-const leer = { titles: [], ohneSynchro: [], releases: [], anisearchCover: {}, tmdbPoster: {}, anisearchFolgen: {} }
+const leer = { titles: [], belegeSonder: [], ohneSynchro: [], releases: [], anisearchCover: {}, tmdbPoster: {}, anisearchFolgen: {} }
 const keys = (r) => r.treffer.map((t) => t.schluessel)
 
 // ---- DD-05 ----
@@ -53,6 +53,25 @@ const wege = (b) => wegFelder({ ...leer, ...b })
   assert.deepEqual(keys(r), ['1|u1|bereich', '2|u2|bereich'], 'Bereich bis Folge 13 bei 12 Folgen; genau 12 ist erlaubt; ohne Folgenzahl kein Treffer')
   assert.match(r.treffer[0].text, /Prime-Bereich bis Folge 13 bei 12 Folgen/)
   assert.match(r.treffer[1].text, /bis Folge 15 bei 12 Folgen/, 'größtes Bereichsende wird genannt')
+}
+{
+  // belegte `sonderfolgen` (Oshi no Ko, Prime Folge 12 = Bonus-Recap bei 11 Folgen) sind kein Treffer, N-46; Bereich über der Sonderfolge bleibt einer
+  const r = wege({
+    titles: [
+      titel(1, { episodes: 11, streams: [weg('u1', { dubRanges: [{ from: 1, to: 11 }, { from: 12, to: 12 }] })] }),
+      titel(2, { episodes: 11, streams: [weg('u2', { dubRanges: [{ from: 1, to: 12 }] })] }),
+      titel(3, { episodes: 11, streams: [weg('u3', { dubRanges: [{ from: 1, to: 13 }] })] }),
+      titel(4, { episodes: 11, streams: [weg('u4', { dubRanges: [{ from: 1, to: 12 }] })] }),
+    ],
+    belegeSonder: [
+      { anilistId: 1, platform: 'Prime', url: 'u1', sonderfolgen: [12] },
+      { anilistId: 2, platform: 'Prime', url: 'u2', sonderfolgen: [12] },
+      { anilistId: 3, platform: 'Prime', url: 'u3', sonderfolgen: [12] },
+      { anilistId: 4, platform: 'Prime', url: 'u4', sonderfolgen: [14] },
+    ],
+  })
+  assert.deepEqual(keys(r), ['3|u3|bereich', '4|u4|bereich'], 'Folge 12 als Sonderfolge belegt = grün; Folge 13 darüber und eine andere Sonderfolge (14) bleiben rot')
+  assert.match(r.treffer[0].text, /bis Folge 13 bei 11 Folgen/)
 }
 {
   // sharedWith gegen Zahl der Adressnutzer (ohneSynchro zählt mit, wird selbst nicht geprüft)

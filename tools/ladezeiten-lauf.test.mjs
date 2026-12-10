@@ -20,12 +20,14 @@ try {
   const dist = join(wurzel, 'dist')
 
   // Form: zwei Ladungen, zwei Wiederholungen.
-  schreibe(wurzel, 'dist/index.html', kalenderSeite({ verzoegerungMs: 600 }))
+  schreibe(wurzel, 'dist/index.html', kalenderSeite({ verzoegerungMs: 600, aenderungMs: 200 }))
   const werte = await messlauf({ dist, drossel: 1, ladungen: 2, wiederholungen: 2 })
   assert.deepEqual([...werte.keys()], NAMEN)
   assert.equal(werte.get('Kalender sichtbar').length, 2)
   for (const name of NAMEN.slice(1)) assert.equal(werte.get(name).length, 2, name)
   for (const [name, w] of werte) for (const x of w) assert.ok(Number.isFinite(x) && x > 0 && x < 5000, `${name}: ${x}`)
+  // Jede Bedienung ändert die Seite erst nach 200 ms: der Wert ist die Zeit bis zur Ruhe („stabil“), nicht die Dauer des Ereignisses.
+  for (const name of NAMEN.slice(1)) for (const x of werte.get(name)) assert.ok(x >= 200 && x < 2000, `${name}: ${x}`)
   // Der Termin erscheint erst nach 600 ms: der Ladewert liegt darüber (und weit unter einer Hängerfrist).
   for (const x of werte.get('Kalender sichtbar')) assert.ok(x >= 600 && x < 4000, `Kalender sichtbar ${x}`)
 

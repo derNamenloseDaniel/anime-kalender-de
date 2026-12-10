@@ -51,9 +51,10 @@ export function schreibe(wurzel, rel, inhalt) {
 /**
  * Kleine Kalender-Seite für die Handy-Messungen (Ladezeiten): Werkzeugleiste mit Woche/Monat/Blättern/Filter, nach `verzoegerungMs`
  * erscheint ein Termin (`.ak-oeffnen`, Tipp öffnet ein Panel mit „Schließen“); `fremd`: früher Termin nur bei abgefangenem Fremdbild, abgebrochenem Fremdabruf und 412 px Breite (sonst nach 4 s). `arbeit` = Schleifendurchläufe Rechenarbeit vor dem
- * Zeichnen (fester Aufwand: die CPU-Drosselung der Messung streckt ihn).
+ * Zeichnen (fester Aufwand: die CPU-Drosselung der Messung streckt ihn). `aenderungMs` > 0: jede Bedienung ändert die Seite erst so viele ms
+ * später (Zeit bis zur Ruhe, ohne dass der Tipp selbst lange rechnet).
  */
-export function kalenderSeite({ verzoegerungMs = 0, arbeit = 0, fremd = false } = {}) {
+export function kalenderSeite({ verzoegerungMs = 0, arbeit = 0, fremd = false, aenderungMs = 0 } = {}) {
   return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
 <div role="toolbar"><button>Woche</button><button>Monat</button><button aria-label="Nächster Zeitraum">&gt;</button><button aria-label="Voriger Zeitraum">&lt;</button><button aria-controls="ak-filter">Filter</button></div>
 <div id="ak-filter" hidden>Filter</div><div id="stand"></div><main id="m"></main><div id="panel" hidden><button>Schließen</button></div>
@@ -61,20 +62,21 @@ export function kalenderSeite({ verzoegerungMs = 0, arbeit = 0, fremd = false } 
 let summe = 0
 for (let i = 0; i < ${arbeit}; i++) summe += Math.sqrt(i)
 const m = document.getElementById('m')
+const spaeter = (fn) => (${aenderungMs} ? setTimeout(fn, ${aenderungMs}) : fn())
 const schalte = (text) => { document.getElementById("stand").textContent = text }
 for (const b of document.querySelectorAll('[role=toolbar] button')) {
-  b.addEventListener('click', () => {
+  b.addEventListener("click", () => spaeter(() => {
     if (b.hasAttribute('aria-controls')) document.getElementById('ak-filter').hidden = !document.getElementById('ak-filter').hidden
     else schalte((b.getAttribute('aria-label') || b.textContent) + Math.random())
-  })
+  }))
 }
-document.querySelector('#panel button').addEventListener('click', () => { document.getElementById('panel').hidden = true })
+document.querySelector('#panel button').addEventListener('click', () => spaeter(() => { document.getElementById('panel').hidden = true }))
 let gezeigt = false
 const zeige = () => {
   if (gezeigt) return
   gezeigt = true
   m.innerHTML = '<div id="karte" style="padding:20px"><button class="ak-oeffnen">Termin</button></div>'
-  document.getElementById('karte').addEventListener('click', () => { document.getElementById('panel').hidden = false })
+  document.getElementById('karte').addEventListener('click', () => spaeter(() => { document.getElementById('panel').hidden = false }))
 }
 if (${fremd}) {
   // Der Termin erscheint früh nur, wenn ein fremdes Bild ein Pixel bekommt, ein fremder Abruf abgebrochen wird und das Fenster 412 px breit ist (Pixel 7).

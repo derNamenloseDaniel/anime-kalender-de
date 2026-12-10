@@ -95,8 +95,10 @@ try {
     assert.ok(vorgabe.includes(teil), teil)
   }
   assert.ok(vorgabe.includes('i < 0;') && vorgabe.includes('if (false) {') && vorgabe.includes('setTimeout(zeige, 0)'))
-  const eigen = kalenderSeite({ verzoegerungMs: 1234, arbeit: 777, fremd: true })
+  assert.ok(vorgabe.includes('(0 ? setTimeout(fn, 0) : fn())'))
+  const eigen = kalenderSeite({ verzoegerungMs: 1234, arbeit: 777, fremd: true, aenderungMs: 321 })
   assert.ok(eigen.includes('i < 777;') && eigen.includes('if (true) {') && eigen.includes('setTimeout(zeige, 1234)') && eigen.includes('innerWidth === 412'))
+  assert.ok(eigen.includes('(321 ? setTimeout(fn, 321) : fn())'))
 } finally {
   raeumeAuf(wurzel)
   // Ein zweites Aufräumen (nichts mehr da) wirft nicht.

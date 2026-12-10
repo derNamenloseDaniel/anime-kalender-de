@@ -18,638 +18,6 @@
     ]
   },
   {
-    "name": "tools/pille-blase-messen.ts:15 Objekt-Eigenschaft entfernt text",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "text: 'ab ≈ 10.12.'",
-        "ersetze": "...{}",
-        "zeile": 15
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:15 Objekt-Eigenschaft entfernt vorlesen",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "vorlesen: 'ab etwa 10.12.2026'",
-        "ersetze": "...{}",
-        "zeile": 15
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:15 Objekt-Eigenschaft entfernt text",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "text: 'ab 10.12.'",
-        "ersetze": "...{}",
-        "zeile": 15
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:15 Objekt-Eigenschaft entfernt vorlesen",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "vorlesen: 'ab 10.12.2026'",
-        "ersetze": "...{}",
-        "zeile": 15
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt ARTEN.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "ARTEN.map((art) => ({ key: art, status: createElement(DubStatus, { art }) }))",
-        "ersetze": "ARTEN.map()",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt key",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "key: art",
-        "ersetze": "...{}",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt status",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "status: createElement(DubStatus, { art })",
-        "ersetze": "...{}",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Argumente getauscht createElement",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(DubStatus, { art })",
-        "ersetze": "createElement({ art }, DubStatus)",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt createElement (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(DubStatus, { art })",
-        "ersetze": "createElement({ art })",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt createElement (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(DubStatus, { art })",
-        "ersetze": "createElement(DubStatus)",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt art",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "art",
-        "ersetze": "...{}",
-        "zeile": 16,
-        "nr": 3
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt AB.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "AB.map((ab) => ({ key: ab.text, status: createElement(AbBlase, { ab }) }))",
-        "ersetze": "AB.map()",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt key",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "key: ab.text",
-        "ersetze": "...{}",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt status",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "status: createElement(AbBlase, { ab })",
-        "ersetze": "...{}",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Argumente getauscht createElement",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(AbBlase, { ab })",
-        "ersetze": "createElement({ ab }, AbBlase)",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt createElement (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(AbBlase, { ab })",
-        "ersetze": "createElement({ ab })",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Parameter am Aufrufort entfernt createElement (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(AbBlase, { ab })",
-        "ersetze": "createElement(AbBlase)",
-        "zeile": 16
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:16 Objekt-Eigenschaft entfernt ab",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "ab",
-        "ersetze": "...{}",
-        "zeile": 16,
-        "nr": 3
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Parameter am Aufrufort entfernt BLASEN.flatMap (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "BLASEN.flatMap(({ key, status }) => NAMEN.map((name) => createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))))",
-        "ersetze": "BLASEN.flatMap()",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Parameter am Aufrufort entfernt NAMEN.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "NAMEN.map((name) => createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status })))",
-        "ersetze": "NAMEN.map()",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Argumente getauscht createElement",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "ersetze": "createElement({ key: `${key}-${name}`, className: 'pille-test mt-6' }, 'div',\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Parameter am Aufrufort entfernt createElement (1. von 3)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "ersetze": "createElement({ key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Parameter am Aufrufort entfernt createElement (2. von 3)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "ersetze": "createElement('div', createElement(Pille, { name, url: 'https://x', status }))",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Parameter am Aufrufort entfernt createElement (3. von 3)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' },\n  createElement(Pille, { name, url: 'https://x', status }))",
-        "ersetze": "createElement('div', { key: `${key}-${name}`, className: 'pille-test mt-6' })",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Objekt-Eigenschaft entfernt key",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "key: `${key}-${name}`",
-        "ersetze": "...{}",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:21 Objekt-Eigenschaft entfernt className",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "className: 'pille-test mt-6'",
-        "ersetze": "...{}",
-        "zeile": 21
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Argumente getauscht createElement",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(Pille, { name, url: 'https://x', status })",
-        "ersetze": "createElement({ name, url: 'https://x', status }, Pille)",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Parameter am Aufrufort entfernt createElement (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(Pille, { name, url: 'https://x', status })",
-        "ersetze": "createElement({ name, url: 'https://x', status })",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Parameter am Aufrufort entfernt createElement (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "createElement(Pille, { name, url: 'https://x', status })",
-        "ersetze": "createElement(Pille)",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Objekt-Eigenschaft entfernt name",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "name",
-        "ersetze": "...{}",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Objekt-Eigenschaft entfernt url",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "url: 'https://x'",
-        "ersetze": "...{}",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:22 Objekt-Eigenschaft entfernt status",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "status",
-        "ersetze": "...{}",
-        "zeile": 22
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:41 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "console.log(`  ${raus.length ? '✖' : '✓'} ${thema} ${breite}px: ${BLASEN.length * NAMEN.length} Blasen gemessen`)",
-        "ersetze": "void 0",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:41 Parameter am Aufrufort entfernt console.log (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "console.log(`  ${raus.length ? '✖' : '✓'} ${thema} ${breite}px: ${BLASEN.length * NAMEN.length} Blasen gemessen`)",
-        "ersetze": "console.log()",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "tools/pille-blase-messen.ts:41 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "tools/pille-blase-messen.ts",
-        "suche": "raus.length ? '✖' : '✓'",
-        "ersetze": "raus.length ? '✓' : '✖'",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
     "name": "web/src/components/detail/antwort-berechnen.ts:44 ?: Zweige vertauscht",
     "aenderungen": [
       {
@@ -844,7 +212,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1025,7 +394,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-folgenzahl-kasten.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1043,7 +414,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1061,7 +433,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-kopfzeile-premiere.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1097,7 +471,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1169,7 +544,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-antwort-vorstart.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -1187,7 +564,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-antwort-vorstart.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -2807,7 +2186,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -2925,24 +2305,6 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus({ ...g, eintraege: [ganz] })",
-        "zeile": 81
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Objekt-Eigenschaft entfernt ...",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/legende-zeilen.ts",
-        "suche": "...g",
-        "ersetze": "...{}",
         "zeile": 81
       }
     ],
@@ -3441,24 +2803,6 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille-unten.ts",
-        "suche": "streamStatus(e.title, e.s, e.releases)",
-        "ersetze": "streamStatus(e.title, e.s)",
-        "zeile": 35
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
     "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
@@ -3473,7 +2817,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4013,7 +3358,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4031,7 +3378,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4049,7 +3398,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4067,7 +3418,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4085,7 +3438,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4103,7 +3458,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4121,7 +3478,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4139,7 +3498,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4157,7 +3518,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -4168,24 +3531,6 @@
         "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
         "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
         "zeile": 147
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/seit-datum.ts:8 Parameter-Vorgabe → 0 geschaetzt",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/seit-datum.ts",
-        "suche": "geschaetzt = false",
-        "ersetze": "geschaetzt = 0",
-        "zeile": 8
       }
     ],
     "tests": [
@@ -5237,7 +4582,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5291,7 +4637,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5309,7 +4656,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5345,7 +4693,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5763,7 +5112,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5781,7 +5132,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5799,7 +5152,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5817,7 +5172,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5835,7 +5192,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5853,7 +5212,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5871,7 +5232,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5889,7 +5252,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5907,7 +5272,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5925,7 +5292,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5943,7 +5312,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5961,7 +5332,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5979,7 +5352,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -5997,7 +5371,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6015,7 +5391,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-staffel-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6033,7 +5411,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-anbieter-anzeige.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6105,7 +5485,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6123,7 +5504,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6177,7 +5559,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-cartoon-wege-falten-bestand.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6195,7 +5579,9 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-beleg-abzeichen.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6213,7 +5599,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6231,7 +5618,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6249,7 +5637,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {
@@ -6267,7 +5656,8 @@
       "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
+      "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
   {

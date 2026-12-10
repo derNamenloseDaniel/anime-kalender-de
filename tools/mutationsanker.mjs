@@ -11,7 +11,9 @@
  *         --umhaengen (zusätzlich)                      totem Anker: enthält genau eine Quelldatei (ohne Tests) die `suche`, wird sie eingetragen;
  *                                                       mehrere oder keine Treffer: nur gemeldet (tools/mutationsanker-umhaengen.mjs)
  *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
- *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung)
+ *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
+ *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand
+ * Verrutschte Anker (eindeutig gefunden, aber nicht auf `zeile`) zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
  * tests-alle fährt dasselbe über tools/mutationsanker-alle.test.mjs für jeden PR (Merge-Ref = Stand von main):
  * so fallen Rennen paralleler PRs auf, die der Diff-Filter unten nicht sieht.
  * Mutanten ohne `tests`-Eintrag meldet der Aufruf mit Listen als Warnung (⚠, Exit unverändert); die Ratsche steht in
@@ -23,7 +25,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ankerVorschlaege, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
-import { schiebeAlle } from './mutationsanker-schieben.mjs'
+import { neueListen, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
 const LISTEN_ORDNER = 'tools/mutationen/'
@@ -166,15 +168,33 @@ function diffRot() {
   return ankerRot(diff.split('\n').filter(Boolean))
 }
 
+/** Pfade der Mutationslisten im Baum der Basis des Zweigs (erster lesbarer Ref: origin/zug, origin/main); null, wenn keiner lesbar ist. */
+function basisListen() {
+  for (const ref of ['origin/zug', 'origin/main']) {
+    try {
+      const dateien = execFileSync('git', ['ls-tree', '-r', '--name-only', ref, '--', LISTEN_ORDNER], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean)
+      if (dateien.length) return dateien // ein Baum ohne Listen sagt nichts über „neu“
+    } catch {
+      // Ref fehlt: nächster
+    }
+  }
+  return null
+}
+
 /** --schieben <datei> <ab> <n>: `zeile` aller Anker der Datei ab Zeile `ab` um n verschieben, dann jeden verschobenen Anker prüfen. */
 function schiebeMain([ziel, ab, um]) {
   if (!ziel || !/^\d+$/.test(ab ?? '') || !/^-?\d+$/.test(um ?? '')) {
     console.error('Aufruf: node tools/mutationsanker.mjs --schieben <datei> <ab-zeile> <n>')
     return 2
   }
-  const r = schiebeAlle(listenAufPlatte(), ziel, Number(ab), Number(um), leseDatei, (name, text) => writeFileSync(name, text))
+  const listen = listenAufPlatte()
+  const basis = basisListen()
+  const neu = basis ? neueListen(listen, basis) : new Set()
+  if (!basis) console.warn('mutationsanker: weder origin/zug noch origin/main lesbar, neue Listen des Zweigs werden nicht ausgelassen')
+  const r = schiebeAlle(listen, ziel, Number(ab), Number(um), leseDatei, (name, text) => writeFileSync(name, text), neu)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
-  console.log(`Mutationsanker (schieben): ${r.geschoben} Anker in ${ziel} ab Zeile ${ab} um ${um} verschoben, ${r.fehler.length} treffen nicht`)
+  const ausgelassen = neu.size ? `, ${neu.size} neue Listen ausgelassen` : ''
+  console.log(`Mutationsanker (schieben): ${r.geschoben} Anker in ${ziel} ab Zeile ${ab} um ${um} verschoben, ${r.fehler.length} treffen nicht${ausgelassen}`)
   return r.fehler.length ? 1 : 0
 }
 

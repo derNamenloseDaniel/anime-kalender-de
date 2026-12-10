@@ -1,0 +1,765 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne einzelnen Großbuchstaben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "/^[A-Z]$|[<>*…{}$]|",
+        "ersetze": "/[<>*…{}$]|",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne spitze Klammern",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[<>*…{}$]",
+        "ersetze": "[*…{}$]",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne Stern",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[<>*…{}$]",
+        "ersetze": "[<>…{}$]",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne Auslassungszeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[<>*…{}$]",
+        "ersetze": "[<>*{}$]",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne Dollar",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[<>*…{}$]",
+        "ersetze": "[<>*…{}]",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne Klammern {}",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[<>*…{}$]",
+        "ersetze": "[<>*…$]",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:29 Platzhalter ohne drei Punkte",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "|\\.\\.\\./",
+        "ersetze": "/",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:30 fremd ohne --prefix",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "--prefix|",
+        "ersetze": "",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:30 fremd ohne --workspace",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "|--workspace",
+        "ersetze": "",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:30 fremd ohne -w",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "|-w)",
+        "ersetze": ")",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:30 fremd braucht kein Leerzeichen davor",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "(?:^|\\s)(?:--prefix",
+        "ersetze": "(?:--prefix",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:31 Optionen vor dem Namen nicht erkannt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "((?:\\s+-{1,2}[\\w-]+)*)",
+        "ersetze": "()",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:31 Name darf Anführungszeichen enthalten",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "([^\\s`'\")„“”‚‘’»«]+)",
+        "ersetze": "([^\\s`'\")]+)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:31 Name darf Hochkomma enthalten",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "([^\\s`'\")„“”‚‘’»«]+)",
+        "ersetze": "([^\\s`\")„“”‚‘’»«]+)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Datei CLAUDE.md nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": " || p === 'CLAUDE.md'",
+        "ersetze": "",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Pfad docs/wissen nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "/^docs\\/wissen\\/[^/]+\\.md$/.test(p) || ",
+        "ersetze": "",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Agenten nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "|| /^\\.claude\\/agents\\/[^/]+\\.md$/.test(p) ",
+        "ersetze": "",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Baum nicht rekursiv",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "/^\\.claude\\/baum\\/.+\\.md$/",
+        "ersetze": "/^\\.claude\\/baum\\/[^/]+\\.md$/",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Skills auch andere Dateien",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "skills\\/[^/]+\\/SKILL\\.md",
+        "ersetze": "skills\\/[^/]+\\/[^/]+\\.md",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:35 Skills nur eine Ebene tief",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "skills\\/[^/]+\\/SKILL\\.md",
+        "ersetze": "skills\\/SKILL\\.md",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:38 Satzzeichen: Doppelpunkt bleibt am Namen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[.,;:!?]+$",
+        "ersetze": "[.,;!?]+$",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:38 Satzzeichen: Punkt bleibt am Namen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[.,;:!?]+$",
+        "ersetze": "[,;:!?]+$",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:38 Satzzeichen: Komma bleibt am Namen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[.,;:!?]+$",
+        "ersetze": "[.;:!?]+$",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:38 Satzzeichen nur einzeln ab",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "[.,;:!?]+$",
+        "ersetze": "[.,;:!?]$",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:46 leerer Name zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (!name) continue",
+        "ersetze": "",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:49 fremdes Paket nie",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (FREMD.test(zeile))",
+        "ersetze": "else if (false)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:49 fremdes Paket immer",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (FREMD.test(zeile))",
+        "ersetze": "else if (true)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:50 vorhandenes Skript fehlt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (skripte.has(name))",
+        "ersetze": "else if (!skripte.has(name))",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:50 Skript nie vorhanden",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (skripte.has(name))",
+        "ersetze": "else if (false)",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:51 überholt nie",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (UEBERHOLT.test(zeile))",
+        "ersetze": "else if (false)",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:51 überholt immer",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "else if (UEBERHOLT.test(zeile))",
+        "ersetze": "else if (true)",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:59 Ratsche: gleich ist rot",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "fehlend > grenze",
+        "ersetze": "fehlend >= grenze",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:59 Ratsche: nie rot",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "fehlend > grenze",
+        "ersetze": "false",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:59 Ratsche: gleich ist senkbar",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "fehlend < grenze",
+        "ersetze": "fehlend <= grenze",
+        "zeile": 59
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:62 Festschreiben hebt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "Math.min(fehlend, grenze)",
+        "ersetze": "Math.max(fehlend, grenze)",
+        "zeile": 62
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:66 Basis: gleiche Grenze ist Fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "grenze > basis",
+        "ersetze": "grenze >= basis",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:66 Basis: nie Fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "Number.isInteger(basis) && grenze > basis",
+        "ersetze": "false",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:66 Basis: Zahl nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "Number.isInteger(basis) && grenze > basis",
+        "ersetze": "grenze > basis",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:72 fehlende Grenzdatei gilt als 1",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "return 0",
+        "ersetze": "return 1",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:110 --bericht nicht still",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (bericht) return 0",
+        "ersetze": "if (false) return 0",
+        "zeile": 110
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben schreibt immer",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (neu < grenze) writeFileSync",
+        "ersetze": "if (true) writeFileSync",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben schreibt nie",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (neu < grenze) writeFileSync",
+        "ersetze": "if (false) writeFileSync",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:132 Gate rot ohne Wirkung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (u.rot) {",
+        "ersetze": "if (false) {",
+        "zeile": 132
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:127 Basisfehler ohne Wirkung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (gestiegen) {",
+        "ersetze": "if (false) {",
+        "zeile": 127
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:80 Basis nur ohne Ereignis",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "env.GITHUB_EVENT_NAME !== 'pull_request'",
+        "ersetze": "env.GITHUB_EVENT_NAME === 'pull_request'",
+        "zeile": 80
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: Nicht-Zahl gilt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "!Number.isInteger(wert) || wert < 0",
+        "ersetze": "wert < 0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: negative gilt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "!Number.isInteger(wert) || wert < 0",
+        "ersetze": "!Number.isInteger(wert)",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: 0 ungültig",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "wert < 0",
+        "ersetze": "wert <= 0",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:74 Grenze: kaputte wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "throw new Error(`${GRENZE_PFAD}: „fehlend“",
+        "ersetze": "void new Error(`${GRENZE_PFAD}: „fehlend“",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:83 git-Fehler wirft nicht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "if (r.status !== 0) throw",
+        "ersetze": "if (false) throw",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:83 git-Fehler ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "r.stderr || ",
+        "ersetze": "",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben ohne Hinweis",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "_hinweis: HINWEIS, ",
+        "ersetze": "",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:115 Festschreiben ohne Einrückung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "null, 2)",
+        "ersetze": "null, 0)",
+        "zeile": 115
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  },
+  {
+    "name": "wissen-npm-skripte:116 Festschreiben ohne Meldung",
+    "aenderungen": [
+      {
+        "datei": "tools/wissen-npm-skripte.mjs",
+        "suche": "console.log(`Grenze ${grenze} → ${neu}.`)",
+        "ersetze": "void 0",
+        "zeile": 116
+      }
+    ],
+    "tests": [
+      "node tools/wissen-npm-skripte.test.mjs"
+    ]
+  }
+]

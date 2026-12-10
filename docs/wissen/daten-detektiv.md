@@ -8,7 +8,7 @@ aus `data/` (`link-check.json`, `anisearch-dubs.json`, `anisearch-dub-ids.json`,
 bis 06.12.2026 lag beides direkt in `daniel-zum-abarbeiten/`).
 Sortierung: **Hebel = Nutzerwirkung (1–3) × Sicherheit (1 − Fehlalarmquote der Handstichprobe)**, dann
 Trefferzahl. Nur lesen, Exit 0, nicht in den Bau eingehängt. Module: `tools/daten-detektiv/`
-(`laden.ts`, `regeln-termine.ts`, `regeln-titel.ts`, `regeln-quellen.ts`, `einstufung.ts`, `bericht.ts`).
+(`laden.ts`, `regeln-termine.ts`, `regeln-titel.ts`, `regeln-quellen.ts`, `einstufung.ts`, `bericht.ts`; Stand 10.12.2026 zusätzlich `regel.ts`, `wache.ts`, `wache-lauf.ts`, Beleg `ls tools/daten-detektiv/`).
 
 **Abgrenzung.** Die Wache (`delta-pruefen.mjs`) sieht Verluste zwischen zwei Ständen, die Invarianten
 (`pipeline/lib/invarianten.ts`, PR 479) brechen den Bau bei innerem Widerspruch ab, `tools/daten-befund.mjs`
@@ -58,7 +58,7 @@ Disney+-Katalogaufnahmen als „Premiere" (DD-11); (5) acht News-Meldungen ohne 
 - **Weich — Wochenwache:** `tools/wache-woechentlich.mjs` ruft `tools/daten-detektiv.ts --wache` (DD-02, DD-03, DD-07, DD-08, DD-10, DD-11, DD-12, DD-16, DD-17, DD-19, DD-20, DD-24) und meldet
   nur Schlüssel, die nicht in `data/detektiv-bekannt.json` stehen. Neue Funde: beheben oder mit `npx tsx tools/daten-detektiv.ts --bekannt-schreiben --neue-aufnehmen --grund "…" [--ablauf JJJJ-MM-TT] [--regel DD-02,DD-10] [--schluessel a,b]`
   bewusst aufnehmen; ohne `--neue-aufnehmen` wird die Datei nur kleiner. `--regel` (nur diese Regeln) und `--schluessel` (nur diese Schlüssel, beides zusammen = Schnittmenge) nehmen nur die gewählten neuen Funde auf, damit jede Regel ihren eigenen Grund bekommt; alle anderen neuen Funde bleiben offen, bestehende Einträge aller Regeln bleiben unverändert (anders als bei `--nur`); unbekannte Regeln oder Schlüssel und Filter ohne `--neue-aufnehmen` sind ein Fehler (Stand 04.12.2026). Die Datei enthält nur Fälle, die geprüft und als gegeben eingestuft sind; Format
-  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 03.12.2026: 52 Schlüssel, 152 tote entfernt; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler gehören als Korrektur in `data/`, nicht hierher.
+  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 03.12.2026: 52 Schlüssel, 152 tote entfernt; Stand 10.12.2026: 69 Schlüssel, DD-02 9, DD-10 3, DD-16 38, DD-24 19, gemessen als Summe der Schlüssel aller Regeln in `data/detektiv-bekannt.json`; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler gehören als Korrektur in `data/`, nicht hierher.
   Die Wochenwache meldet zusätzlich Mängel der Liste (`bekanntBefunde` in `tools/daten-detektiv/wache.ts`): tot (Schlüssel schlägt nicht mehr an), abgelaufen (Ablauf vor heute), unvollständig (ohne Grund oder Datum).
 - **Nicht laufen lassen:** DD-04, DD-05, DD-09, DD-18, DD-22, DD-25 — Kennzahlen ohne Handlung oder Zählweise-Unterschiede.
 

@@ -1,0 +1,93 @@
+/**
+ * Test für `tools/handy-tempo.mjs` (misst am emulierten Pixel 7 mit gedrosselter CPU, wie zäh Monat/Woche, Zeitraum, Filter und Panel reagieren).
+ * Echter Browser (headless): das Werkzeug liefert mit `--dist` die Dateien eines Build-Ordners unter der Live-Adresse aus; hier ist der Ordner
+ * eine Kleinseite mit genau den Bedienelementen, die das Werkzeug sucht (Leiste mit Monat, Woche, Zeitraum vor/zurück, Filter, eine Kachel, ein Panel
+ * mit „Schließen“). Nur „Filter auf“ rechnet 120 ms (ein langer Task), „Woche → Monat“ legt 10 Knoten an; alles andere ist sofort fertig.
+ * Wegen der Messung (Zeiten schwanken) prüft der Test die Form jeder Zeile, die Namen und Reihenfolge, die Knotenzahl (fest) und die langen Tasks (fest 0 bzw. mindestens 1).
+ */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium } from 'playwright'
+import { browserDa } from './browser-weiche.mjs'
+
+const skript = join(dirname(fileURLToPath(import.meta.url)), 'handy-tempo.mjs')
+
+const SEITE = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>t</title></head>
+<body>
+<div role="toolbar">
+  <button id="monat">Monat</button><button id="woche">Woche</button>
+  <button aria-label="Nächster Zeitraum">&gt;</button><button aria-label="Voriger Zeitraum">&lt;</button>
+  <button aria-controls="ak-filter" id="fb">Filter</button>
+</div>
+<div id="ak-filter" hidden>Filter</div>
+<div id="raum"></div>
+<div class="karte" style="padding:20px"><span class="ak-oeffnen">Titel</span></div>
+<div id="panel" hidden><button>Schließen</button></div>
+<script>
+const $ = (id) => document.getElementById(id)
+$('monat').onclick = () => { $('raum').innerHTML = '<i></i>'.repeat(10) }
+$('woche').onclick = () => { $('raum').innerHTML = '' }
+$('fb').onclick = () => {
+  const f = $('ak-filter')
+  if (f.hidden) { const t = performance.now(); while (performance.now() - t < 120); }
+  f.hidden = !f.hidden
+}
+document.querySelector('.karte').onclick = () => { $('panel').hidden = false }
+document.querySelector('#panel button').onclick = () => { $('panel').hidden = true }
+</script></body></html>`
+
+const ZEILEN = ['Woche → Monat', 'Monat → Woche', 'Woche vor', 'Woche zurück', 'Filter auf', 'Filter zu', 'Panel auf', 'Panel zu']
+const ZEILE = /^(.{14}) Reaktion +(\d+) ms · stabil +(\d+) ms \((\d+)–(\d+)\) · lange Tasks (\d+) \(Σ (\d+), max (\d+) ms\) · Knoten (\d+)$/
+
+if (browserDa('handy-tempo.test', chromium)) {
+  const wurzel = mkdtempSync(join(tmpdir(), 'handy-tempo-'))
+  try {
+    const dist = join(wurzel, 'dist')
+    mkdirSync(dist)
+    writeFileSync(join(dist, 'index.html'), SEITE)
+    const lauf = (...args) => spawnSync(process.execPath, [skript, ...args], { cwd: wurzel, encoding: 'utf8', timeout: 240000 })
+
+    // Fest: Knotenzahl der Seite ohne Aktion (gezählt im Browser, nicht aus dem Werkzeug).
+    const browser = await chromium.launch()
+    const probe = await browser.newPage()
+    await probe.setContent(SEITE)
+    const basis = await probe.evaluate(() => document.getElementsByTagName('*').length)
+    await browser.close()
+
+    const auswerten = (stdout) => {
+      const z = stdout.trimEnd().split('\n')
+      return { kopf: z[0], zeilen: z.slice(1).map((s) => ZEILE.exec(s) ?? assert.fail(`Zeile ohne die erwartete Form: ${s}`)) }
+    }
+
+    // 1. Mit Parametern: eine Wiederholung, Drossel 2.
+    let r = lauf('--dist', dist, '--n', '1', '--drossel', '2')
+    assert.equal(r.status, 0, r.stderr)
+    let { kopf, zeilen } = auswerten(r.stdout)
+    assert.equal(kopf, `${dist} · Pixel 7 · 2× CPU · 1 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
+    assert.deepEqual(zeilen.map((m) => m[1].trim()), ZEILEN, 'acht Aktionen in fester Reihenfolge')
+    const knoten = zeilen.map((m) => Number(m[9]))
+    assert.deepEqual(knoten, [basis + 10, basis, basis, basis, basis, basis, basis, basis], 'Knoten nach jeder Aktion: nur der Monat legt zehn an')
+    const lange = zeilen.map((m) => Number(m[6]))
+    assert.deepEqual(lange, [0, 0, 0, 0, 1, 0, 0, 0], 'nur „Filter auf“ hat einen langen Task')
+    const f = zeilen[4]
+    assert.ok(Number(f[8]) >= 100, `größter Task von „Filter auf“ ≥ 100 ms (war ${f[8]})`)
+    assert.equal(Number(f[7]), Number(f[8]), 'ein Task: Summe = größter')
+    assert.ok(Number(f[2]) >= 100, `Reaktion von „Filter auf“ ≥ 100 ms (war ${f[2]})`)
+    for (const m of zeilen) assert.ok(Number(m[4]) <= Number(m[3]) && Number(m[3]) <= Number(m[5]), `Median innerhalb der Streuung: ${m[0]}`)
+
+    // 2. Vorgaben: vier Mal Drossel, fünf Wiederholungen.
+    r = lauf('--dist', dist)
+    assert.equal(r.status, 0, r.stderr)
+    const zweiter = auswerten(r.stdout)
+    assert.equal(zweiter.kopf, `${dist} · Pixel 7 · 4× CPU · 5 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
+    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[6])), [0, 0, 0, 0, 1, 0, 0, 0], 'bei fünf Läufen derselbe Median der langen Tasks')
+    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[9])), [basis + 10, basis, basis, basis, basis, basis, basis, basis])
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+  console.log('handy-tempo.test: ok (acht Aktionen, Knoten, lange Tasks, Parameter und Vorgaben)')
+}

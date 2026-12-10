@@ -1,0 +1,82 @@
+name: Zweige aufräumen
+
+# Wöchentlicher Räumer für alte Zweige (E158, Daniel 10.12.2026: „permanent lösen“). Regeln, Ausnahmen, Wiederherstellung und Kosten:
+# tools/zweige-aufraeumen.mjs und docs/wissen/betrieb.md, Abschnitt „Zweige aufräumen“. Kurz: gelöscht wird (a) ein Zweig, dessen geschlossener oder
+# gemergter PR genau diesen Kopf hat, seit ≥ 7 Tagen zu; (b) prtext/* mit letztem Commit vor mehr als 2 Tagen; (c) ein Zweig ohne PR mit letztem
+# Commit vor ≥ 30 Tagen. Nie main, zug, ein Zweig mit offenem PR, claude/auftrag-* (eigener Räumer) und archiv/*.
+#
+# Ablauf: Plan (Liste in die Job-Summary und in eine Datei) → Artefakt (90 Tage) → Löschen. Wer einen Zweig braucht, holt ihn mit dem
+# Befehl aus der Summary zurück (POST git/refs mit Kopf-sha).
+#
+# Zugang: nur das GITHUB_TOKEN des Laufs (contents: write zum Löschen, pull-requests: read für `gh pr list`), nie ein PAT, nie das App-Token.
+# Das GITHUB_TOKEN hat einen eigenen Eimer (1000 REST-Abrufe je Stunde und Repo); dieser Lauf braucht davon keinen: Zweigliste per git ls-remote,
+# Commit-Zeiten per git fetch --filter=tree:0, PRs per gh pr list (GraphQL), Löschen per git push mit Lease. Höchstens 400 Löschungen je Lauf, der Rest
+# kommt eine Woche später dran und wird in der Summary genannt.
+#
+# Zeitplan: sonntags 04:17 UTC (ungerade Minute; GitHubs Cron kommt gemessen Stunden zu spät, für ein Aufräumen ohne Frist gleichgültig).
+# Von Hand (workflow_dispatch) ist die Voreinstellung der Trockenlauf: Plan und Artefakt entstehen, gelöscht wird nichts. Gelöscht wird nur bei
+# ausdrücklichem trocken=false und beim Zeitplan.
+
+on:
+  schedule:
+    - cron: '17 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      trocken:
+        description: 'Trockenlauf: Liste schreiben, nichts löschen'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zweige-aufraeumen
+  cancel-in-progress: false
+
+jobs:
+  raeumen:
+    name: Plan, Sicherung, Löschen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # Zweige löschen (git push --delete mit Lease)
+      pull-requests: read # gh pr list
+    steps:
+      # Anmeldung bleibt gespeichert: der Löschschritt pusht mit dem GITHUB_TOKEN des Laufs.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Plan schreiben
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node tools/zweige-aufraeumen.mjs --plan "$RUNNER_TEMP/zweige"
+
+      - name: Liste als Artefakt sichern
+        id: artefakt
+        if: ${{ always() && steps.plan.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: zweige-loeschliste
+          path: ${{ runner.temp }}/zweige/
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Zweige löschen
+        if: ${{ steps.plan.outcome == 'success' && steps.artefakt.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          # Gelöscht wird beim Zeitplan und bei dispatch mit ausdrücklichem trocken=false; jede andere Eingabe heißt Trockenlauf.
+          TROCKEN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.trocken != 'false' }}
+        run: |
+          if [ "$TROCKEN" = "true" ]; then
+            node tools/zweige-aufraeumen.mjs --loeschen "$RUNNER_TEMP/zweige" --trocken
+          else
+            node tools/zweige-aufraeumen.mjs --loeschen "$RUNNER_TEMP/zweige"
+          fi

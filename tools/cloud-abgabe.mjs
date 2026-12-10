@@ -6,6 +6,13 @@
  *
  *   node tools/cloud-abgabe.mjs <prtext/auftrag>
  *
+ * Übergabezweig löschen (E158, 10.12.2026): Nach erfolgreicher Abgabe (PR angelegt oder Nachtrag geschrieben, auch „lag schon vor“) meldet der Lauf den
+ * gelesenen Stand des Zweigs als Ausgabe `uebergabe-sha` (Datei GITHUB_OUTPUT); ein zweiter Job ohne App-Token (nur GITHUB_TOKEN mit contents: write)
+ * ruft `node tools/cloud-abgabe.mjs --loeschen <prtext/auftrag> <sha>` auf. Das löscht den Zweig nur, wenn er noch auf diesem Stand steht
+ * (eine Nachbesserung, die währenddessen auf denselben Namen gepusht wurde, bleibt für ihre eigene Abgabe). Exit 2 der Abgabe: keine Ausgabe, der Zweig bleibt.
+ * Ein späterer Push desselben Namens legt den Zweig neu an und löst die Abgabe wie vorher aus. Scheitert nur das Löschen: Exit 0 mit gelber Meldung
+ * (der PR steht; `prtext/*` ab 2 Tage räumt zusätzlich der Wochenlauf zweige-aufraeumen.yml).
+ *
  * Exit 0 = erledigt (auch „schon abgegeben“), 2 = Eingabe- oder Abruffehler (Code-Zweig fehlt oder mehrdeutig, pr.md ohne Titel,
  * gh-Fehler): nie raten, nie still. Die Beschreibung eines vorhandenen PR wird nie geändert; pr.md und bericht.md sind Daten und
  * gehen nur als Dateiinhalt/JSON an die API, nie in einen Shell-Befehl.
@@ -121,14 +128,47 @@ export function abgabe(zweig, welt) {
   return `${angelegt ? 'PR angelegt' : 'offener PR'} #${pr.nummer} (${code}, Kopf ${sha.slice(0, 7)}): ${kommentar}; Label stufe-${stufe}`
 }
 
-/** Einstieg; Rückgabe ist der Exit-Code. */
-export function lauf(args, welt) {
-  if (args.length !== 1) {
-    welt.zeile('Aufruf: node tools/cloud-abgabe.mjs <prtext/auftrag>')
+/**
+ * Übergabezweig nach erfolgreicher Abgabe löschen, aber nur, wenn er noch auf dem gelesenen Stand `sha` steht (sonst käme die Nachbesserung,
+ * die gerade darauf gepusht wurde, ohne Zweig in die nächste Abgabe). Rückgabe: Zeile für das Protokoll.
+ */
+export function uebergabeLoeschen(zweig, sha, welt) {
+  const jetzt = welt.zweigSha(zweig)
+  if (jetzt === null) return 'Übergabezweig war schon weg'
+  if (jetzt !== sha) return 'Übergabezweig hat sich bewegt (Nachbesserung), bleibt stehen'
+  welt.zweigLoeschen(zweig)
+  return 'Übergabezweig gelöscht'
+}
+
+const SHA_FORM = /^[0-9a-f]{40}$/
+const AUFRUF = 'Aufruf: node tools/cloud-abgabe.mjs <prtext/auftrag> | --loeschen <prtext/auftrag> <sha>'
+
+/** `--loeschen <zweig> <sha>`: Exit 0 auch wenn das Löschen scheitert (gelbe Meldung, der PR steht), Exit 2 bei falschem Aufruf. */
+function loeschenLauf(zweig, sha, welt) {
+  if (!zweig.startsWith(PRTEXT) || zweig.length === PRTEXT.length || !ZWEIG_FORM.test(zweig) || zweig.includes('..') || !SHA_FORM.test(sha)) {
+    welt.zeile(`FEHLER: --loeschen braucht einen prtext-Zweig und eine 40-stellige sha; ${AUFRUF}`)
     return 2
   }
   try {
+    welt.zeile(uebergabeLoeschen(zweig, sha, welt))
+  } catch (e) {
+    welt.zeile(`::warning title=Übergabezweig bleibt stehen::${zweig} nicht gelöscht: ${e.message}`)
+  }
+  return 0
+}
+
+/** Einstieg; Rückgabe ist der Exit-Code. */
+export function lauf(args, welt) {
+  if (args[0] === '--loeschen' && args.length === 3) return loeschenLauf(args[1], args[2], welt)
+  if (args.length !== 1) {
+    welt.zeile(AUFRUF)
+    return 2
+  }
+  try {
+    // Stand vor der Abgabe (nur für prtext-Namen; die Formprüfung steht in abgabe()): nur dieser Stand darf später gelöscht werden
+    const sha = args[0].startsWith(PRTEXT) ? welt.zweigSha(args[0]) : null
     welt.zeile(abgabe(args[0], welt))
+    welt.ausgabe('uebergabe-sha', sha ?? '')
     return 0
   } catch (e) {
     welt.zeile(`FEHLER: ${e.message}`)

@@ -476,3 +476,188 @@
   beleg: "Thalia: „Midnight Occult Civil Servants OVA-Collection (3 OVAs)“ Blu-ray, KSM, 79 Min., FSK 12."
   sources:
     - "https://www.thalia.de/shop/home/artikeldetails/A1059615969"
+
+# --- Auftrag fsk-1112 (10.12.2026): Belege aus WebSearch-Zusammenfassungen der Händler- und Datenbankseiten (Seiten aus der Cloud nicht abrufbar) ---
+
+- anilistId: 146984
+  titel: "Attack on Titan: Final Season - The Final Chapters (Special 1)"
+  fsk: 16
+  art: disc
+  beleg: "Thalia, OFDb und bluray-disc.de (Feld FSK): Blu-ray „Attack on Titan Final Season – The Final Chapters“, Kazé/Crunchyroll, 21.03.2025, FSK 16, 146 Min.; anime2you: Komplettbox mit beiden TV-Specials, deutsche und japanische Tonspur. DVD laut OFDb ebenfalls FSK 16."
+  sources:
+    - "https://www.thalia.de/shop/home/artikeldetails/A1073052392"
+    - "https://www.ofdb.de/film/367972,Attack-on-Titan-Final-Season-The-Final-Chapters/"
+    - "https://bluray-disc.de/blu-ray-filme/194122-attack_on_titan_staffel_4_the_final_chapters"
+    - "https://www.anime2you.de/news/873909/attack-on-titan-final-chapters-blu-ray-design/"
+
+- anilistId: 162314
+  titel: "Attack on Titan: Final Season - The Final Chapters (Special 2)"
+  fsk: 16
+  art: disc
+  beleg: "Dieselbe Komplettbox wie Special 1 (anime2you: beide TV-Specials; bluray-disc.de 146 Min.): Blu-ray Kazé/Crunchyroll, 21.03.2025, FSK 16 laut Thalia, OFDb und bluray-disc.de (Feld FSK)."
+  sources:
+    - "https://www.thalia.de/shop/home/artikeldetails/A1073052392"
+    - "https://www.ofdb.de/film/367972,Attack-on-Titan-Final-Season-The-Final-Chapters/"
+    - "https://www.anime2you.de/news/873909/attack-on-titan-final-chapters-blu-ray-design/"
+
+- anilistId: 1344
+  titel: "8 Man After (Cyber Desperado)"
+  fsk: 16
+  art: disc
+  beleg: "OFDb: DVD SchröderMedia (Limited Edition), Deutschland, FSK 16, ungekürzt; Amazon.de: dieselbe DVD (02.02.2017) ab 16."
+  sources:
+    - "https://ssl.ofdb.de/view.php?fid=12530&page=fassung&vid=422334"
+    - "https://www.amazon.de/Man-After-Cyber-Desperado-Limited/dp/B01MQMQLI3"
+
+- anilistId: 3024
+  titel: "Choppy und die Prinzessin"
+  fsk: 6
+  art: disc
+  beleg: "Thalia und jpc: DVD „Choppy und die Prinzessin“ (Anime Stars, 31.01.2025), FSK 6; OFDb: DVD Picture Lake (Welt der Anime Box), FSK 6."
+  sources:
+    - "https://www.thalia.de/shop/home/artikeldetails/A1073418734"
+    - "https://www.jpc.de/jpcng/movie/detail/-/art/choppy-und-die-prinzessin-1967/hnum/12113974"
+    - "https://www.ofdb.de/ean.php?ean=807297168198&partner=39210"
+
+- anilistId: 3843
+  titel: "Alibaba und die 40 Räuber"
+  fsk: 6
+  art: disc
+  beleg: "jpc: DVD „Ali Baba und die 40 Räuber (1971)“, Japan 1971, Regie Hiroshi Shidara, 24.01.2025, FSK 6; Thalia ebenso ab 6; Amazon.de: ältere DVD (Picture Lake, 2012) ab 6."
+  sources:
+    - "https://www.jpc.de/jpcng/movie/detail/-/art/ali-baba-und-die-40-raeuber-1971/hnum/12099354"
+    - "https://www.thalia.de/shop/home/artikeldetails/A1073418900"
+    - "https://www.amazon.de/Ali-Baba-Die-R%C3%A4uber-ANIME/dp/B009E3WVEM"
+
+- anilistId: 1375
+  titel: "Das Geheimnis von Daddy Langbein"
+  fsk: 0
+  art: disc
+  beleg: "Amazon.de: VHS „Das Geheimnis von Daddy Langbein 3 – Der erste Tag in der Highschool“, Concorde Video (Publisher der Erstausgabe), deutsch, ohne Altersbeschränkung. Nur dieser Teil gefunden; andere Teile oder Ausgaben nicht geprüft."
+  sources:
+    - "https://www.amazon.de/Das-Geheimnis-von-Daddy-Langbein/dp/B001KTZ7Z8"
+
+- anilistId: 3070
+  titel: "Negadon: Das Monster vom Mars"
+  fsk: 12
+  art: disc
+  beleg: "eBay-Produktkatalog: DVD „Negadon – Das Monster vom Mars“ (2008, EAN 4260039671602), Deutsch/Japanisch, FSK ab 12; Amazon.de: dieselbe DVD, Anime House, 28.01.2008, ab 12."
+  sources:
+    - "https://www.ebay.de/p/Negadon-Das-Monster-vom-Mars-2008/62304890"
+    - "https://www.amazon.de/-/en/Negadon-Das-Monster-vom-Mars/dp/B000V2SGEO"
+
+- anilistId: 385
+  titel: "Gilgamesh"
+  fsk: 16
+  art: disc
+  beleg: "Amazon.de: „Gilgamesh – Complete Collection“ (7 DVDs, 29.10.2007) ab 16, Vol. 1 „Kinder der Apokalypse“ (27.02.2006) ab 16; Vol. 7 „Alles bricht zusammen“ ab 12. Höchste Freigabe 16."
+  sources:
+    - "https://www.amazon.de/Gilgamesh-Complete-Collection-7-DVDs/dp/B000UF3F2U"
+    - "https://www.amazon.de/Gilgamesh-Vol-1-Kinder-Apokalypse/dp/B000CNEP5G"
+    - "https://www.amazon.de/-/en/Gilgamesh-Vol-Alles-bricht-zusammen/dp/B000LXGWT4"
+
+- anilistId: 1167
+  titel: "Samurai Gun"
+  fsk: 16
+  art: disc
+  beleg: "Amazon.de: deutsche DVDs „Samurai Gun“ Vol. 1 (Eye See Movies), Vol. 2 und Vol. 4 je „Freigegeben ab 16 Jahren“."
+  sources:
+    - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000M2DJYK"
+    - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000ND7UJ8"
+    - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000PMGMJG"
+
+- anilistId: 52
+  titel: "Angelic Layer"
+  fsk: 12
+  art: disc
+  beleg: "Amazon.de: Vol. 2 „Auf den Schwingen der Engel“ ab 12; Vol. 1 und Vol. 4 ab 6; OFDb: Vol. 7 (ADV Films, 27.11.2006) FSK 6. Höchste Freigabe 12."
+  sources:
+    - "https://www.amazon.de/Angelic-Layer-Vol-Schwingen-Engel/dp/B000CJD3I0"
+    - "https://www.amazon.de/Angelic-Layer-Vol-G%C3%B6ttliche-Inspiration/dp/B000BC9ZQC"
+    - "https://www.amazon.de/Angelic-Layer-Vol-Klugheit-Liebe/dp/B000EUMLOY"
+    - "https://www.ofdb.de/fassung/87101,226362,Angelic-Layer/"
+
+- anilistId: 222
+  titel: "Mezzo"
+  fsk: 16
+  art: disc
+  beleg: "Amazon.de: DVD „Mezzo – Vol. 1“ (Eye See Movies, 25.07.2005, deutscher Ton) ab 16; eBay-Produktkatalog: dieselbe DVD FSK 16."
+  sources:
+    - "https://www.amazon.de/Mezzo-Vol-1-Yasuomi-Umetsu/dp/B0009EK6WY"
+    - "https://www.ebay.de/p/46308332"
+
+- anilistId: 236
+  titel: "E’s Otherwise"
+  fsk: 12
+  art: disc
+  beleg: "Amazon.de: DVD „E's Otherwise – Vol. 03“ (30.07.2007) und „Vol. 06“ (16.11.2007), deutscher Ton, je ab 12. Übrige Volumes nicht geprüft."
+  sources:
+    - "https://www.amazon.de/Es-Otherwise-Vol-Katsuhiko-Chiba/dp/B000PC1M0U"
+    - "https://www.amazon.de/Es-Otherwise-Vol-Katsuhiko-Chiba/dp/B000VCVROA"
+
+- anilistId: 870
+  titel: "Dragon Half"
+  fsk: 12
+  art: disc
+  beleg: "Amazon.de: deutsche DVD „Dragon Half“ (Universum Film, beide Folgen, Ton Deutsch/Japanisch/Englisch), Altersfreigabe ab 12."
+  sources:
+    - "https://www.amazon.de/-/en/Dragon-Half-Shinya-Sadamitsu/dp/B0006PV96I"
+
+- anilistId: 2262
+  titel: "Sin: The Movie"
+  fsk: 16
+  art: disc
+  beleg: "Amazon.de: DVD „Sin – The Movie“, 30.04.2007 (Tag der deutschen Erstausgabe), deutscher Ton Dolby Digital 5.1, ab 16."
+  sources:
+    - "https://www.amazon.de/-/en/Sin-Movie-Yasunori-Urata/dp/B000MXOTSE"
+
+- anilistId: 1191
+  titel: "Saber Marionette J Again"
+  fsk: 12
+  art: disc
+  beleg: "jpc: DVD „Saber Marionette J Again Vol. 1“ FSK 12; Amazon.de: Vol. 2 (Episode 04-06) „Freigegeben ab 12 Jahren“."
+  sources:
+    - "https://www.jpc.de/jpcng/movie/detail/-/art/Saber-Marionette-J-Again-Vol-1/hnum/5282414"
+    - "https://www.amazon.de/Saber-Marionette-Again-Vol-02/dp/B0009UUMS6"
+
+- anilistId: 1862
+  titel: "Strike Witches OVA"
+  fsk: 16
+  art: disc
+  beleg: "Thalia: „Strike Witches Volume 3“ (Limited Mediabook), 11.03.2022 (Tag der deutschen Erstausgabe), Folgen 9-12 plus OVA, deutsche Synchro, FSK 16; Amazon.de: dieselbe Ausgabe ab 16."
+  sources:
+    - "https://www.thalia.de/shop/home/artikeldetails/A1062097809"
+    - "https://www.amazon.de/Strike-Witches-Vol-3-Limited-Mediabook/dp/B09R7YNLG8"
+
+- anilistId: 824
+  titel: "Guardian Hearts"
+  fsk: 16
+  art: disc
+  beleg: "Amazon.de: DVD „Guardian Hearts“, 20.02.2006 (Tag der deutschen Erstausgabe), deutscher Ton, ab 16."
+  sources:
+    - "https://www.amazon.de/Guardian-Hearts-Yasuhiro-Kuroda/dp/B000B2XZ5E"
+
+- anilistId: 1224
+  titel: "Aquarian Age: Sign for Evolution"
+  fsk: 12
+  art: disc
+  beleg: "eBay-Produktkatalog: „Aquarian Age – Limited Edition Complete Box Set“ (2006), deutscher Ton, FSK ab 12; Amazon.de: dieselbe Box (3 DVDs) ab 12."
+  sources:
+    - "https://www.ebay.de/p/Aquarian-Age-Limited-Edition-Complete-Box-Set-2006/69677760"
+    - "https://www.amazon.de/Aquarian-Age-Complete-Limited-DVDs/dp/B000GG4NWO"
+
+- anilistId: 1797
+  titel: "Animation Runner Kuromi"
+  fsk: 6
+  art: disc
+  beleg: "Amazon.de: DVD „Animation Runner Kuromi-Chan OVA 1“, 26.05.2008 (Tag der deutschen Erstausgabe), deutsch, ab 6."
+  sources:
+    - "https://www.amazon.de/-/en/Animation-Runner-Kuromi-Chan-OVA-1/dp/B000V2SG5S"
+
+- anilistId: 1798
+  titel: "Animation Runner Kuromi 2"
+  fsk: 6
+  art: disc
+  beleg: "Amazon.de: DVD „Animation Runner Kuromi-Chan OVA 2“, 28.07.2008 (Tag der deutschen Erstausgabe), deutsch, ab 6."
+  sources:
+    - "https://www.amazon.de/-/en/Animation-Runner-Kuromi-Chan-OVA-2/dp/B000V2SG7G"

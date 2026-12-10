@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-09T23:18:32.390Z",
+ "erzeugtAm": "2026-12-10T04:42:24.635Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -890,8 +890,8 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 188,
-   "gesamt": 354,
-   "offen": 166,
+   "gesamt": 360,
+   "offen": 172,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -940,6 +940,10 @@
      "seit": "2026-11-09"
     },
     {
+     "url": "https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3",
+     "titel": "Classroom of the Elite"
+    },
+    {
      "url": "https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc",
      "titel": "The Rising of the Shield Hero"
     },
@@ -959,13 +963,13 @@
      "seit": "2026-12-09"
     },
     {
+     "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+     "titel": "My Hero Academia"
+    },
+    {
      "url": "https://www.disneyplus.com/de-de/movies/children-of-the-sea/PPmmokvapG3T",
      "titel": "Children of the Sea",
      "seit": "2026-11-11"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
-     "titel": "My Hero Academia"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",

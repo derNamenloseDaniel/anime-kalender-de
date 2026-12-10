@@ -1,12 +1,13 @@
 {
-  "scrapedAt": "2026-12-10T00:03:11.872Z",
+  "scrapedAt": "2026-12-10T04:16:28.066Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 39,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 16,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
-    "schon in einem Rubrik-Feed gelesen": 13,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 45,
+    "schon in einem Rubrik-Feed gelesen": 39,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -181,7 +182,50 @@
           "satz": "in der sie sich mit ihrer Zukunft abseits des Schlachtfelds beschäftigen. »Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
         }
       ],
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Detektiv Conan",
+          "zusatz": "Episode 151 bis 235",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2026-12-09"
+        },
+        {
+          "titel": "Fafner",
+          "zusatz": "Special und Spin-off",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "folgen": 1,
+          "datum": "2026-12-09"
+        },
+        {
+          "titel": "Huo Wang",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2026-12-09"
+        },
+        {
+          "titel": "Spirit Circle",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [],
+          "datum": "2026-12-27"
+        }
+      ],
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -558,7 +602,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -1191,7 +1235,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1937,7 +1981,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-06"
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -2028,7 +2072,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -2066,7 +2110,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-10"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",

@@ -2944,6 +2944,10 @@
       "am": "2026-12-04",
       "vorschlaege": 0
     },
+    "1080935": {
+      "am": "2026-12-10",
+      "vorschlaege": 2
+    },
     "1080949": {
       "am": "2026-12-05",
       "vorschlaege": 0
@@ -3231,9 +3235,17 @@
       "am": "2026-12-09",
       "vorschlaege": 0
     },
+    "1082873": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
+    },
     "1082946": {
       "am": "2026-12-09",
       "vorschlaege": 2
+    },
+    "1082964": {
+      "am": "2026-12-10",
+      "vorschlaege": 1
     },
     "1082972": {
       "am": "2026-12-09",
@@ -25398,6 +25410,69 @@
       "quelle": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
       "veroeffentlicht": "2026-12-09",
       "gelesenAm": "2026-12-09"
+    },
+    {
+      "titel": "Higurashi GOU",
+      "zitat": "»Higurashi GOU« startet demzufolge am 28. Dezember 2026 und läuft fortan jeden Montag ab 21:45 Uhr in Doppelfolgen auf ProSieben FUN.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-28",
+      "uhrzeit": "21:45",
+      "anbieter": null,
+      "sender": "ProSieben FUN",
+      "wochentage": "jeden Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1082964",
+      "artikel": "»Higurashi«-Fortsetzung bald wieder im deutschen Fernsehen",
+      "quelle": "https://www.anime2you.de/news/1082964/prosieben-fun-wiederholt-higurashi-gou/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Arte",
+      "zitat": "Die Komplettbox, die alle zwölf Episoden auf Deutsch und Japanisch mit Untertiteln auf drei Blu-rays beinhaltet, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären Handel erhältlich.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-01-22",
+      "uhrzeit": null,
+      "anbieter": "polyband-Shop",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080935",
+      "artikel": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
+      "quelle": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Arte",
+      "zitat": "Die Komplettbox, die alle zwölf Episoden auf Deutsch und Japanisch mit Untertiteln auf drei Blu-rays beinhaltet, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären Handel erhältlich.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-01-29",
+      "uhrzeit": null,
+      "anbieter": "regulären Handel",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080935",
+      "artikel": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
+      "quelle": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-10",
+      "gelesenAm": "2026-12-10"
     }
   ]
 }

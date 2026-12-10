@@ -387,7 +387,7 @@ const RESTGRUND = {
 // (N-13, 09.12.2026: Fragment mit JSON-Namen im Worktree-Wurzelverzeichnis). Entfernt wird nur, wenn kein anderer Schreiber lebt.
 export const FRAGMENT_ENDEN = [".mutlauf-marke.mutlauf-tmp", ".mutlauf-orig.mutlauf-tmp", ".mutlauf-tmp"]
 
-export function raeumeFragmente(pfad, lebt = prozessLebt) {
+export function raeumeFragmente(pfad, lebt) {
   const fragmente = FRAGMENT_ENDEN.map((ende) => `${pfad}${ende}`).filter((f) => existsSync(f))
   if (fragmente.length === 0) return []
   let marke = null

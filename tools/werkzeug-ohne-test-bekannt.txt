@@ -17,14 +17,11 @@ tools/ansicht-tv-reihe.mjs # Altbestand 12.11.2026, Test fehlt
 tools/apple-tonspur-gegenprobe.mjs # Altbestand 12.11.2026, Test fehlt
 tools/arbeiterpool-pruefung.mjs # Altbestand 12.11.2026, Test fehlt
 tools/bereich-auge-messen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/bestand-db.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-fenster-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-name-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-panel-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-zeit-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
 tools/buehne-zustand-pruefen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/cartoon-termine-messen.mjs # Altbestand 12.11.2026, Test fehlt
-tools/check-logic-historie.d.mts # Altbestand 12.11.2026, Test fehlt
 tools/cr-blockwahl.d.mts # Altbestand 12.11.2026, Test fehlt
 tools/cr-katalogblock.d.mts # Altbestand 12.11.2026, Test fehlt
 tools/cr-kennungen-suchen.mjs # Altbestand 12.11.2026, Test fehlt

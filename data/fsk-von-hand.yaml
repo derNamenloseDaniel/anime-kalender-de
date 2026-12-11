@@ -555,8 +555,9 @@
   titel: "Samurai Gun"
   fsk: 16
   art: disc
-  beleg: "Amazon.de: deutsche DVDs „Samurai Gun“ Vol. 1 (Eye See Movies), Vol. 2 und Vol. 4 je „Freigegeben ab 16 Jahren“."
+  beleg: "Amazon.de: alle vier deutschen DVDs „Samurai Gun“ ab 16: Vol. 1 (Eye See Movies), Vol. 2, Vol. 3 (Episoden 08-10, 11.06.2007) und Vol. 4 (Episoden 11-12)."
   sources:
+    - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000O59PHU"
     - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000M2DJYK"
     - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000ND7UJ8"
     - "https://www.amazon.de/Samurai-Gun-Vol-Kazuo-Jibiki/dp/B000PMGMJG"
@@ -565,8 +566,9 @@
   titel: "Angelic Layer"
   fsk: 12
   art: disc
-  beleg: "Amazon.de: Vol. 2 „Auf den Schwingen der Engel“ ab 12; Vol. 1 und Vol. 4 ab 6; OFDb: Vol. 7 (ADV Films, 27.11.2006) FSK 6. Höchste Freigabe 12."
+  beleg: "Amazon.de: „Angelic Layer – Complete Collection“ (7 DVDs, Universum Film, 25.02.2008, alle Folgen) ab 12; Vol. 2 „Auf den Schwingen der Engel“ ab 12; Vol. 1 und Vol. 4 ab 6; OFDb: Vol. 7 (ADV Films, 27.11.2006) FSK 6. Höchste Freigabe 12."
   sources:
+    - "https://www.amazon.de/Angelic-Layer-Complete-Collection-DVDs/dp/B0011FDTTM"
     - "https://www.amazon.de/Angelic-Layer-Vol-Schwingen-Engel/dp/B000CJD3I0"
     - "https://www.amazon.de/Angelic-Layer-Vol-G%C3%B6ttliche-Inspiration/dp/B000BC9ZQC"
     - "https://www.amazon.de/Angelic-Layer-Vol-Klugheit-Liebe/dp/B000EUMLOY"
@@ -576,8 +578,9 @@
   titel: "Mezzo"
   fsk: 16
   art: disc
-  beleg: "Amazon.de: DVD „Mezzo – Vol. 1“ (Eye See Movies, 25.07.2005, deutscher Ton) ab 16; eBay-Produktkatalog: dieselbe DVD FSK 16."
+  beleg: "Amazon.de: „Mezzo Vol. 1-3 – Complete Collection“ (3 DVDs, Eye See Movies, 03.12.2007, alle Folgen) ab 16; Vol. 1 (25.07.2005, deutscher Ton) und Vol. 3 ab 16; eBay-Produktkatalog: Vol. 1 FSK 16."
   sources:
+    - "https://www.amazon.de/-/en/Mezzo-Vol-1-3-Complete-Collection/dp/B000VULHEC"
     - "https://www.amazon.de/Mezzo-Vol-1-Yasuomi-Umetsu/dp/B0009EK6WY"
     - "https://www.ebay.de/p/46308332"
 

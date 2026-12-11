@@ -19,6 +19,8 @@ export interface Weckplan {
   abstandMin: number
   /** Der Wecker prüft den Eintrag auch im 5-Minuten-Cron, nicht nur zur vollen Stunde; wirklicher Takt dann `abstandMin`, aufgerundet auf ein Vielfaches von 5 Minuten. Ohne das Feld startet nur der Stunden-Cron. */
   auchImFuenfMinutenCron?: boolean
+  /** Ereignisarten (`event` der Läufe-API), die für Sperre und Abstand nicht zählen; fehlt das Feld, zählt jeder Lauf. */
+  ereignisseOhneSperre?: string[]
 }
 
 export const WECKPLAN: Weckplan[] = [
@@ -72,6 +74,8 @@ export interface LaufStand {
   created_at?: string
   status?: string | null
   conclusion?: string | null
+  /** Ereignisart des Starts (`workflow_dispatch`, `schedule`, `workflow_run`, …). */
+  event?: string
 }
 
 /** So lange nach einem Abbruch (z. B. durch Concurrency) startet der Wecker denselben Workflow nicht gleich neu. */

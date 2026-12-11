@@ -111,7 +111,7 @@ import { coverBild, KACHEL_DICHTE } from '../web/src/lib/cover.ts'
 import { digestMail } from '../worker/src/templates.ts'
 import { LAUF_ABFRAGEN, LAUF_ARTEN, SQL_EINE_ART } from '../worker/src/lauf-sql.ts'
 import { geteilteWegeTrotzWiderlegung, pruefeErgebnis, releasesAusNurOriginalton } from './lib/pruefung.ts'
-import { anisearchUmgezogen, dubNurHinterToggle } from './bau/anisearch-titel.ts'
+import { anisearchUmgezogen, anisearchUmgezogenInBestand, dubNurHinterToggle } from './bau/anisearch-titel.ts'
 import { MAL_AUSNAHMEN, malDubletten } from './lib/mal-dubletten.ts'
 import { pruefeKalenderKonsistenz } from './lib/kalender-konsistenz.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
@@ -8532,6 +8532,11 @@ pruefe('TV-Beleg springt zur Stunde der Sendung (Boruto, ProSieben MAXX)', tvdeS
   pruefe('Deutsch (c, d) nur hinter dem Toggle wird gemeldet, - und Ankündigung (p, noch nicht gestartet) nicht', abseits([]).join() === '10,13', abseits([]))
   pruefe('eigener Titel oder zugeordneter AniList-Titel im Hauptbestand genügt', abseits([10_000_010, 503]).length === 0)
   pruefe('Handurteil „keine Synchro" nimmt den Eintrag aus', dubNurHinterToggle(new Set(), '2026-10-08', new Set([500, 10_000_013]), zuordnung, eintraege).length === 0)
+  /* Quarantäne (Lauf 48669247112): ein zurückgestellter Titel fehlt mit Grund im Hauptbestand; jeder andere Verlust mit d/c bleibt hart. */
+  const riegel = (zurueck: number[]) => { try { anisearchUmgezogenInBestand(new Set([10_000_013]), new Set(), new Set(), zurueck, eintraege, zuordnung); return 'durch' } catch (e) { return String((e as Error).message) } }
+  pruefe('Riegel: Seite 10 (c) ohne Titel 500 im Hauptbestand und ohne Quarantäne bricht ab', riegel([]).includes('1 aniSearch-Einträge') && riegel([]).includes(': 10'), riegel([]))
+  pruefe('Riegel: Titel 500 in Quarantäne ist der Grund, der Bau läuft durch', riegel([500]) === 'durch', riegel([500]))
+  pruefe('Riegel: fremder Titel in Quarantäne ändert nichts, Seite 10 bleibt rot', riegel([999]).includes(': 10'), riegel([999]))
   /* Geplanter Dub (p) bei angekündigtem oder noch nicht gestartetem AniList-Titel ist ein dokumentierter Grund; für d und c gilt er nicht (Scott Pilgrim hebt ab, Lauf 37832745133). */
   const gestartetP = { ...eintraege, 12: eintrag('p', '2026-10-08') }
   const mitP = (angekuendigt: number[]) => dubNurHinterToggle(new Set(), '2026-10-08', ausgenommen, { ...zuordnung, 502: { anisearchId: 12 } }, gestartetP, new Set(angekuendigt)).join()

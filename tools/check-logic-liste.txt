@@ -26,6 +26,8 @@ pipeline/check-adn-kuratiert-ton.ts
 pipeline/check-adn-kuratiert.ts
 pipeline/check-adn-laufend-archiv.ts
 pipeline/check-adn-lesetag.ts
+pipeline/check-adn-kalender-leer.ts
+pipeline/check-adn-kalender-lauf.ts
 pipeline/check-adn-mehrfachstart.ts
 pipeline/check-adn-neuzugaenge.ts
 pipeline/check-adn-news-lauf.ts
@@ -500,6 +502,7 @@ pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
 pipeline/check-kern-angebot-seit-lauf.ts
+pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-angebot-seit.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-menue.ts
@@ -1087,9 +1090,11 @@ pipeline/check-pille-folgen-kalender.ts
 pipeline/check-folgentitel-gegenprobe.ts
 tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts
+pipeline/check-wikipedia-laufnummer.ts
 pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
+tools/cinestar-gesundheit.test.ts

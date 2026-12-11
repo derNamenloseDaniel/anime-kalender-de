@@ -5355,19 +5355,19 @@
   ],
   "auto-148969-disc": [
     {
-      "url": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-12-09",
-      "sagt": "2026-12-10",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anime2you.de/news/1044503/kubo-wont-let-me-be-invisible-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2026-12-10",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2026-12-10"
+      "grund": "Termin verschoben auf: 2026-11-19"
     }
   ],
   "auto-113971-netflix": [
@@ -6291,6 +6291,12 @@
     }
   ],
   "my-happy-marriage-special-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1045378/my-happy-marriage-specials-netflix-termin/",
       "name": "anime2you.de",
@@ -9251,6 +9257,12 @@
   ],
   "naruto-shippuden-s4-disneyplus": [
     {
+      "url": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-16",
@@ -9534,11 +9546,18 @@
   ],
   "auto-60-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-21",
       "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-3231-primevideo": [
@@ -10322,11 +10341,18 @@
   ],
   "auto-a2y-148969-disc-2026-12-10": [
     {
+      "url": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-101759-disc-2026-12-04": [
@@ -10490,20 +10516,34 @@
   ],
   "auto-a2y-179950-disc-2027-03-25": [
     {
-      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-12-09",
+      "gesehenAm": "2026-12-11",
       "sagt": "2027-03-25",
       "stand": "aktuell"
-    }
-  ],
-  "auto-a2y-196144-disc-2027-03-25": [
+    },
     {
       "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-03-25",
+      "stand": "vermutlich-ueberholt"
+    }
+  ],
+  "auto-a2y-196144-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2027-03-25",
       "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-03-25",
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "naruto-shippuden-s5-disneyplus": [
@@ -10556,6 +10596,65 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-10",
       "sagt": "2027-01-22",
+      "stand": "aktuell"
+    }
+  ],
+  "one-punch-man-s1-disneyplus": [
+    {
+      "url": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    }
+  ],
+  "one-punch-man-s2-disneyplus": [
+    {
+      "url": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    }
+  ],
+  "detektiv-conan-folge-1-150-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1070797/crunchyroll-detektiv-conan-untertitel-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    }
+  ],
+  "detektiv-conan-folge-484-486-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1077111/crunchyroll-detektiv-conan-rueckkehr-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-20806-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-112300-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-60-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2026-12-10",
       "stand": "aktuell"
     }
   ]

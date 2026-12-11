@@ -173,7 +173,7 @@ gleich('Auslöser: issue_comment created, Ende der PR-Prüfkette, Merge einer Ba
   pull_request_target: { types: ['closed'] },
 })
 gleich('Rechte: Aktionen schreiben, sonst lesen', wf.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'write' })
-gleich('Bedingung: nur PR-Kommentare, nicht vom Prüfer', job.if, "github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]'")
+gleich('Bedingung: nur PR-Kommentare, nicht vom Prüfer, nur mit Nachtrag-Kopf (10.12.2026)', job.if, "github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]' && (startsWith(github.event.comment.body, '## Nachtrag') || startsWith(github.event.comment.body, '## Nachbesserung'))")
 gleich('Schritt ruft das Skript ohne Argumente', schritt.run, 'node tools/pr-pruefer-neustart.mjs')
 gleich('Kommentartext nur über env', Object.entries(schritt.env).filter(([, w]) => w.includes('comment.body')).map(([s]) => s), ['KOMMENTAR'])
 gleich('run enthält keinen Ausdruck', schritt.run.includes('${{'), false)

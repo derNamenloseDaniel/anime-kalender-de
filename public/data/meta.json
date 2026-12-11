@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T21:07:26.908Z",
-  "titleCount": 2930,
-  "belegtCount": 2643,
-  "releaseCount": 1008,
-  "eventCount": 4803,
+  "generatedAt": "2026-12-11T13:14:28.236Z",
+  "titleCount": 2928,
+  "belegtCount": 2642,
+  "releaseCount": 1014,
+  "eventCount": 4813,
   "genres": [
     "Action",
     "Adventure",
@@ -170,10 +170,10 @@
   "platforms": [
     "disneyplus",
     "netflix",
+    "crunchyroll",
     "adn",
     "disc",
     "kino",
-    "crunchyroll",
     "rtlplus",
     "primevideo",
     "joyn",
@@ -194,9 +194,9 @@
     "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
+    "Amazon Video",
     "Rakuten TV",
     "Sky Store",
-    "Amazon Video",
     "Videobuster",
     "Thalia",
     "Rtl+",
@@ -305,7 +305,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-10",
+  "patchnotesStand": "2026-12-11",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -317,6 +317,20 @@
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
   "quarantaene": [
+    {
+      "titleId": 174188,
+      "pruefung": "disc-termin-frische",
+      "grund": "Titelseite seit 61 Tagen nicht gelesen",
+      "releases": [
+        "nukitashi-vol1"
+      ]
+    },
+    {
+      "titleId": 199112,
+      "pruefung": "disc-termin-frische",
+      "grund": "Titelseite seit 61 Tagen nicht gelesen",
+      "releases": []
+    },
     {
       "titleId": 8964,
       "pruefung": "folgen-vor-start",

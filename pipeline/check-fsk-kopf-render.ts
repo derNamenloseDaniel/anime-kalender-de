@@ -52,6 +52,11 @@ pruefe('franchise: sichtbarer Text mit ≈', reihe.text === '≈ FSK 6', reihe.t
 pruefe('franchise: kein „wie die anderen Teile“ im Kopf', !/anderen Teile/.test(reihe.html), reihe.html)
 pruefe('franchise: Auslöser unterstrichen und per Tab erreichbar', ausloeser(reihe.html), reihe.html)
 
+const geteilt = kopfAbsatz({ fsk: 6, fskQuelle: 'tmdb-geteilt' })
+pruefe('tmdb-geteilt: sichtbarer Text mit ≈', geteilt.text === '≈ FSK 6', geteilt.text)
+pruefe('tmdb-geteilt: kein „gemeinsame Film“ im Kopf', !/gemeinsame/.test(geteilt.html), geteilt.html)
+pruefe('tmdb-geteilt: Auslöser unterstrichen und per Tab erreichbar', ausloeser(geteilt.html), geteilt.html)
+
 const belegt = kopfAbsatz({ fsk: 6 })
 pruefe('ohne Quelle: sichtbarer Text', belegt.text === 'FSK 6', belegt.text)
 pruefe('ohne Quelle: kein Auslöser', !/underline|tabindex/.test(belegt.html), belegt.html)

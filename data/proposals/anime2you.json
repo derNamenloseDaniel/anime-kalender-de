@@ -1,7 +1,7 @@
 {
-  "scrapedAt": "2026-12-10T19:01:41.834Z",
+  "scrapedAt": "2026-12-10T23:01:32.152Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "schon in einem Rubrik-Feed gelesen": 12,
@@ -58,10 +58,6 @@
         "disc"
       ],
       "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "t ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer Komplettbox mit vier Blu-rays, die alle 41"
-        },
         {
           "month": "2026-12",
           "context": "ker in HD-Qualität bietet. Das Video findet ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer K"
@@ -217,10 +213,6 @@
         "disc"
       ],
       "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "»Kubo Won’t Let Me Be Invisible« erscheint nach einer Verschiebung am 10. Dezember 2026 in einer Blu-ray-Komplettbox, die alle […] Der Bei"
-        },
         {
           "month": "2026-12",
           "context": "veröffentlicht, den ihr euch weiter unten ansehen könnt. Disc-Release im Dezember 2026 »Kubo Won’t Let Me Be Invisible« erscheint nach einer"
@@ -807,12 +799,7 @@
         "netflix",
         "disc"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "h von peppermint anime auf Blu-ray veröffentlicht wurde, steht ab dem 10. Dezember 2026 auf Netflix zur Verfügung. Welche Sprachfassungen an"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [

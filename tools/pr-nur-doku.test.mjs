@@ -86,11 +86,12 @@ for (const e of DOKU_PRUEFUNGEN) assert.ok(['docs', 'patchnotes', 'skills', 'all
 const wurzel = mkdtempSync(join(tmpdir(), 'pr-nur-doku-'))
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60_000 })
 const skript = join(import.meta.dirname, 'pr-nur-doku.mjs')
-const lauf = (cwd, a = 'HEAD^1', b = 'HEAD') => {
+const laufRoh = (cwd, a = 'HEAD^1', b = 'HEAD') => {
   const r = spawnSync(process.execPath, [skript, a, b], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60_000 })
   assert.equal(r.status, 0, `Exit 0 erwartet: ${r.stderr}`)
-  return r.stdout.trim()
+  return r
 }
+const lauf = (...args) => laufRoh(...args).stdout.trim()
 const schreibe = (ordner, pfad, inhalt) => {
   mkdirSync(join(ordner, pfad, '..'), { recursive: true })
   writeFileSync(join(ordner, pfad), inhalt)
@@ -132,12 +133,18 @@ try {
   assert.equal(lauf(repo('geloescht', (o) => git(o, 'rm', '-q', 'docs/wissen/a.md'))), 'nur_doku=1', 'Doku-Datei gelöscht')
   assert.equal(lauf(repo('leer', () => {})), 'nur_doku=0', 'leerer Diff (nur Basis-Commit ohne Änderung)')
   assert.equal(lauf(nurDoku, 'HEAD^1', 'gibtsnicht'), 'nur_doku=0', 'Abruffehler: volle Kette, Exit 0')
+  assert.match(laufRoh(nurDoku, 'HEAD^1', 'gibtsnicht').stderr, /pr-nur-doku: git diff fehlgeschlagen .*volle Kette/s, 'Abruffehler steht auf stderr')
+  assert.equal(laufRoh(nurDoku).stderr, '', 'ohne Fehler bleibt stderr leer')
+  // Große Ausgabe: über 1 MB Rohformat (Standardpuffer von spawnSync) muss noch durchlaufen
+  assert.equal(lauf(repo('gross', (o) => { for (let i = 0; i < 20000; i++) schreibe(o, `docs/wissen/gross/datei-nummer-${i}.md`, 'x\n') })), 'nur_doku=1', 'Diff über 1 MB Rohausgabe (20000 Dateien)')
   // Flacher Klon (Tiefe 2) wie der Checkout der CI: HEAD^1 muss erreichbar sein
   const klon = join(wurzel, 'klon')
   execFileSync('git', ['clone', '-q', '--depth=2', `file://${nurDoku.replaceAll('\\', '/')}`, klon], { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
   assert.equal(lauf(klon), 'nur_doku=1', 'flacher Klon, nur Doku')
   const r = spawnSync(process.execPath, [skript, 'a'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
   assert.equal(r.status, 2, 'falscher Aufruf: Exit 2')
+  assert.match(r.stderr, /Aufruf: node tools\/pr-nur-doku\.mjs <ref-a> <ref-b>/, 'falscher Aufruf nennt die Form')
+  assert.equal(r.stdout, '', 'falscher Aufruf gibt dem Workflow keine Ausgabe')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

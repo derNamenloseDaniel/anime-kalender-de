@@ -2,6 +2,7 @@ import { FORMAT_DE } from '@shared/mappings.ts'
 import type { Title, FranchiseMember } from '@shared/types.ts'
 import { jpAngabe } from './kino.tsx'
 import type { Translate } from '../../lib/i18n.tsx'
+import { FSK_GESCHLOSSEN, FSK_HINWEIS } from '../../lib/fsk-hinweis.ts'
 
 /** Zweite Zeile unter dem Namen: der Teil der Reihe („Staffel 3“) und die Folgenzahl (wo der Kasten sie nicht nennt); die Altersfreigabe steht daneben (`fskAngabeVon`). */
 export function unterzeileVon(title: Title, teil: string | undefined, folgenImKasten: boolean, t: Translate): string {
@@ -18,8 +19,7 @@ export function fskAngabeVon(title: Title, t: Translate): { text: string; hinwei
   if (!title.fsk) return undefined
   const kurz = t('antwort.fsk', { n: title.fsk })
   if (!title.fskQuelle) return { text: kurz }
-  const franchise = title.fskQuelle === 'franchise'
-  return { text: franchise ? `≈ ${kurz}` : kurz, hinweis: t(franchise ? 'antwort.fskFranchise' : 'antwort.fskAnbieter', { n: title.fsk }) }
+  return { text: FSK_GESCHLOSSEN.has(title.fskQuelle) ? `≈ ${kurz}` : kurz, hinweis: t(FSK_HINWEIS[title.fskQuelle], { n: title.fsk }) }
 }
 
 /** Dritte Zeile: Format, Laufzeit (nur hier), Start und Studio. */

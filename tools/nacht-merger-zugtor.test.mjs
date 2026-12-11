@@ -8,7 +8,7 @@ import { lauf, zugNachzug } from './nacht-merger.mjs'
 import { echteWelt, hinterZugFeld, ketteFehltStandVon, neuAnstossenVon } from './nacht-merger-welt.mjs'
 import { HINTER_ZUG, fahrtWartetGrund, kandidat, ketteErfolgGrund, ketteFehltUrteil, nurHinterZug, unterwegs, warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain } from './pr-nachrechnen.mjs'
-import { EXIT_HINTER_ZUG, EXIT_ZUG_SPERRE, hinterZugVon } from './pr-nachrechnen-zug.mjs'
+import { COMPARE_DATEIEN_MAX, EXIT_HINTER_ZUG, EXIT_ZUG_SPERRE, ZUG_ABSTAND_JQ, zugAbstandVon, zugPfadeSeit, zugStandAmKopf } from './pr-nachrechnen-zug.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(true)
@@ -26,7 +26,7 @@ function pruefe(name, ok, info = '') {
 const KOPF = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
 const NEU = 'f00dfeedf00dfeedf00dfeedf00dfeedf00dfeed'
 const kette = (conclusion, status = 'COMPLETED') => ({ __typename: 'CheckRun', name: 'PR-Prüfkette', workflowName: 'PR-Prüfung', status, conclusion, startedAt: '2026-12-07T10:00:00Z' })
-const COMPARE = `api repos/{owner}/{repo}/compare/zug...${KOPF} --jq .behind_by`
+const COMPARE = `api repos/{owner}/{repo}/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`
 
 pruefe('Exit-Codes: 5 bleibt, 6 neu', EXIT_ZUG_SPERRE === 5 && EXIT_HINTER_ZUG === 6)
 
@@ -72,12 +72,12 @@ function handweg(pr, hinter) {
 }
 {
   const r = handweg(ZUG_PR, '0\n')
-  pruefe('Handweg: enthält zug-Spitze, Kette SUCCESS, ok -> Exit 0', r.code === 0 && /frei \(Kette grün, Prüfer-ok, enthält die zug-Spitze\)$/.test(r.text) && r.aufrufe.includes(COMPARE), r)
+  pruefe('Handweg: enthält zug-Spitze, Kette SUCCESS, ok -> Exit 0', r.code === 0 && /frei \(Kette grün, Prüfer-ok, zug-Spitze enthalten oder keine Überschneidung\)$/.test(r.text) && r.aufrufe.includes(COMPARE), r)
 }
 {
   // Anlass PR 6255: Kopf ohne die zug-Spitze ging mit Exit 0 durch
   const r = handweg(ZUG_PR, '1\n')
-  pruefe('Handweg: 1 Commit hinter zug, sonst frei -> Exit 6 mit Grund', r.code === 6 && r.text === `PR 7: Sammelzug: nicht frei – ${HINTER_ZUG} (1 Commits dahinter): zug nachziehen, dann Kette und Urteil am neuen Kopf`, r)
+  pruefe('Handweg: 1 Commit hinter zug, sonst frei -> Exit 6 mit Grund', r.code === 6 && r.text === `PR 7: Sammelzug: nicht frei – ${HINTER_ZUG} (1 Commits dahinter, Überschneidung unlesbar): zug nachziehen, dann Kette und Urteil am neuen Kopf`, r)
 }
 {
   const r = handweg({ ...ZUG_PR, comments: [] }, '3\n')
@@ -105,7 +105,7 @@ function handweg(pr, hinter) {
   const r = handweg({ ...ZUG_PR, baseRefName: 'main', labels: [{ name: 'ausnahme' }] }, new Error('darf nicht gefragt werden'))
   pruefe('Handweg: main-PR mit Ausnahme fragt zug-Stand nicht', r.code === 0 && !r.aufrufe.includes(COMPARE), r)
 }
-pruefe('hinterZugVon: Zahl aus behind_by, Pfad mit Repo', hinterZugVon((a) => (a.join(' ') === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by` ? '12\n' : 'x'), 'o/r', KOPF) === 12)
+pruefe('zugAbstandVon: Zahl aus behind_by, Pfad mit Repo, ohne Basis keine Dateiliste', JSON.stringify(zugAbstandVon((a) => (a.join(' ') === `api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}` ? '12\n' : 'x'), 'o/r', KOPF)) === JSON.stringify({ hinter: 12, basis: null, pfade: null }))
 
 // --- ketteErfolgGrund und nurHinterZug ------------------------------------------------------------------------------------------------
 pruefe('Kette: SUCCESS frei', ketteErfolgGrund([kette('SUCCESS')]) === null)
@@ -285,7 +285,7 @@ const nachzuege = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen'))
   lauf(w)
   pruefe('C1: DIRTY und hinter zug zusammen -> genau ein Nachzug, der älteste (#41 per Union)', nachzuege(w).join() === 'nachziehen 41 union', w.log)
   pruefe('C1: PRs der Nachzug-Liste werden nicht auf „unterwegs“ abgefragt', !w.log.aufrufe.some((a) => a.startsWith('zugStand')), w.log.aufrufe)
-  pruefe('C1: der update-branch-Kandidat wartet mit Grund', w.log.zeilen.includes(`ÜBERSPRUNGEN #42: ${HINTER_ZUG} (1 Commits dahinter): zug nachziehen, dann Kette und Urteil am neuen Kopf; Nachzug je Lauf nur für den nächsten Kandidaten (#41)`), w.log.zeilen)
+  pruefe('C1: der update-branch-Kandidat wartet mit Grund', w.log.zeilen.includes(`ÜBERSPRUNGEN #42: ${HINTER_ZUG} (1 Commits dahinter, Überschneidung unlesbar): zug nachziehen, dann Kette und Urteil am neuen Kopf; Nachzug je Lauf nur für den nächsten Kandidaten (#41)`), w.log.zeilen)
   pruefe('C1: der zweite DIRTY-PR wartet mit Grund', w.log.zeilen.includes(`NACHZUG RIEGEL #43 Kopf ${KOPF.slice(0, 9)}: Mergestatus DIRTY, auf zug höchstens ein Nachzug je Lauf (#41), kommt im nächsten Lauf dran`), w.log.zeilen)
   const v = welt([pr(44, { hinterZug: 1 }), pr(45, { mergeStateStatus: 'DIRTY' })])
   lauf(v)
@@ -508,7 +508,7 @@ const kopfKurz = NEU.slice(0, 9)
     gefragt.push(a.join(' '))
     return '5\n'
   }
-  pruefe('hinterZugFeld: zug bei Schalter an -> behind_by über compare', hinterZugFeld(gh, 'o/r', pr(1)).hinterZug === 5 && gefragt.join() === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by`, gefragt)
+  pruefe('hinterZugFeld: zug bei Schalter an -> behind_by über compare', hinterZugFeld(gh, 'o/r', pr(1)).hinterZug === 5 && gefragt.join() === `api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`, gefragt)
   pruefe('hinterZugFeld: Abruffehler -> null (unlesbar)', hinterZugFeld(() => { throw new Error('HTTP 502') }, 'o/r', pr(1)).hinterZug === null)
   const vorher = gefragt.length
   const leer = [hinterZugFeld(gh, 'o/r', pr(1, { basis: 'main' })), hinterZugFeld(gh, 'o/r', pr(1, { zugAktiv: false }))]
@@ -523,12 +523,12 @@ const kopfKurz = NEU.slice(0, 9)
     if (j.includes('/files')) return 'tools/a.mjs\n'
     if (j.includes('/comments')) return ''
     if (j.includes('statusCheckRollup')) return JSON.stringify([kette('SUCCESS')])
-    if (j === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by`) return '3\n'
+    if (j === `api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`) return '3\n'
     throw new Error(`unbekannt: ${j}`)
   }
   const w = echteWelt({ gh, stufeAus: (args) => (args.at(-1) === '31' ? '{"stufe":0}' : '{"stufe":1}'), repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })
   const d = w.details(pr(31, { checks: undefined, kommentare: undefined, hinterZug: undefined }))
-  pruefe('echteWelt details: zug-Stand aus compare und Stufe aus pr-stufe', d.hinterZug === 3 && d.stufe === 0 && aufrufe.includes(`api repos/o/r/compare/zug...${KOPF} --jq .behind_by`), { d: { h: d.hinterZug, s: d.stufe }, aufrufe })
+  pruefe('echteWelt details: zug-Stand aus compare und Stufe aus pr-stufe', d.hinterZug === 3 && d.stufe === 0 && aufrufe.includes(`api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`), { d: { h: d.hinterZug, s: d.stufe }, aufrufe })
 }
 
 {
@@ -540,7 +540,7 @@ const kopfKurz = NEU.slice(0, 9)
       aufrufe.push(j)
       if (j.includes('/comments')) return kommentarZeilen
       if (j.includes('statusCheckRollup')) return JSON.stringify([kette('', 'IN_PROGRESS')])
-      if (j === `api repos/o/r/compare/zug...${KOPF} --jq .behind_by`) return '0\n'
+      if (j === `api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`) return '0\n'
       throw new Error(`unbekannt: ${j}`)
     }
     const w = echteWelt({ gh, repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true })

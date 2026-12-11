@@ -1,4 +1,5 @@
 import { merkeLesestelle, ortJetzt } from './lesestelle.ts'
+import { speicherHandle } from './speicher.ts'
 
 declare const __APP_VERSION__: string | undefined
 const MEINE_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
@@ -53,7 +54,7 @@ async function neuLaden(version: string, nurVerborgen = false): Promise<void> {
   }
   await cacheLeeren()
   if (nurVerborgen && !document.hidden) return abgebrochen()
-  merkeLesestelle(document, sessionStorage, ortJetzt(), Date.now())
+  merkeLesestelle(document, speicherHandle('sitzung'), ortJetzt(), Date.now())
   location.reload()
 }
 

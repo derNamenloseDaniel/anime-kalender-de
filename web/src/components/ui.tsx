@@ -3,6 +3,7 @@ import { FSK_COLORS, PLATFORMS, RELEASE_TYPES, anbieterName } from '@shared/type
 import type { Fsk, PlatformId, ReleaseStatus, ReleaseType } from '@shared/types.ts'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import { plakettenStil } from '../lib/kontrast.ts'
+import { FSK_HINWEIS, type FskQuelle } from '../lib/fsk-hinweis.ts'
 import { TIPPFLAECHE, TREFFER_24, TREFFER_24_MIN } from './detail/tippziel.ts'
 import { PILLE_JA, PILLE_NEIN, ZUSTAND_TEXT } from './filter/pille-zustand.ts'
 import { fokusZeigtBlase, mausZeigtBlase, useEinzigeBlase } from './tooltip-einzeln.ts'
@@ -176,13 +177,13 @@ export function DiscZeichen({ className = 'size-3.5' }: { className?: string }) 
 }
 
 /** `quelle` gesetzt (justwatch = Anbieter, franchise = andere Teile der Reihe) = keine Freigabe: Hinweis im Tooltip, gestrichelter Rand. */
-export function FskBadge({ fsk, small, quelle }: { fsk: Fsk; small?: boolean; quelle?: 'justwatch' | 'franchise' }) {
+export function FskBadge({ fsk, small, quelle }: { fsk: Fsk; small?: boolean; quelle?: FskQuelle }) {
   const { t } = useLang()
   const bg = FSK_COLORS[fsk]
   /* Dunkle Ziffer bis FSK 12: Weiß auf dem FSK-Grün hatte nur 3,6:1, #111 hat 5,3:1 (18.09.2026). */
   const dark = fsk <= 12
   return mitHinweis(
-    quelle ? t(quelle === 'franchise' ? 'antwort.fskFranchise' : 'antwort.fskAnbieter', { n: fsk }) : `FSK ${fsk}`,
+    quelle ? t(FSK_HINWEIS[quelle], { n: fsk }) : `FSK ${fsk}`,
     'oben',
     <span
       className={[

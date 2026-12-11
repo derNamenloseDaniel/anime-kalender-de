@@ -3,6 +3,18 @@
 Auftrag Daniel (20.10.2026): „reihen box design ändern. 1 zeile je type (zB hauptserie) mit covern und swiping links rechts mobile, und arrow links rechts desktop. arrow klicks sollen mehrere springen (soviele in view passen), nicht einzeln. Sinn: Größere Cover anzeigen, sodass man visuell inspiriert wird.“
 Mockup: `mockups/reihen-karussell.html` (hell/dunkel × 375/512 px; Fälle Edgerunners, Attack on Titan, Gantz). Das Mockup ist die Vorlage, der Bühnen-Vergleich (unten) der spätere Test.
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug`): gebaut.** Die Abschnitte unten sind der Entwurf vom 20.10.2026 und bleiben Geschichte; wo der Code abweicht, steht es hier:
+
+- Gebaut in `web/src/components/detail/reihen-spur.tsx`, `reihen-cover.tsx`, `reihen-spur-regeln.ts`; Tests `pipeline/check-reihen-spur.ts` und `pipeline/check-reihen-spur-hook.ts` (beide in `tools/check-logic-liste.txt`, Zeilen 715–716).
+- `mockups/reihen-karussell.html` gibt es nicht mehr (`find . -name "reihen-karussell*"` findet nur diese Wissensdatei). `ReihenListeKarussell` wurde nie gebaut (`git grep -w ReihenListeKarussell` leer); die echte `ReihenListe` ist das Karussell.
+- Die Zeilenangaben zu `reihen-liste.tsx` (Z. 155–336, 269–326, 402–424) sind überholt: die Datei hat 28 Zeilen (`wc -l`), den Inhalt baut `reihen-inhalt.tsx`. `zeile()` und die Reiter-Logik sind weg (`git grep -w` leer für `reiterZeile`, `mitReitern`, `aktiverReiter`, `zeileInListeSichtbar`, `reiheReiter`; ebenso der Innen-Scroll `max-h-[22rem]`). Nicht verwechseln: `reihen-reiter.tsx` ist der Staffel-Reiter am Antwortkasten (F157), ein anderes Bauteil.
+- `angabenZeile` steht in `reihen-teil.ts` (nicht in `reihen-regeln.ts`), `reihen-kopf.tsx` hat nur noch die Suche (17 Zeilen), `DetailPanel.tsx` hat 108 Zeilen und keinen Reiter-State.
+- `reihen-spur-regeln.ts` kennt mehr als die drei Funktionen: `nachbarKarte`, `brauchtTooltip`, `coverDichte`, `sprungVerhalten`, `sprungZiel`, `setzeStart`, `springeSpur`, `verfolgeSpur`, die Konstanten `KARTEN_BREITE` (120), `KARTEN_LUECKE` (8), `COVER_DICHTE` (2) und `PANEL_KENNUNG`. `sprungWeite(clientWidth, kartenBreite = 120, luecke = 8)` rechnet `max(1, floor(clientWidth / schritt)) · schritt`.
+- Abweichungen von der Mechanik unten: Pfeile nur bei `pointer-fine:flex` (Klasse) statt `@media (hover: none)`; `disabled:opacity-45` statt 30; das Gleiten kommt aus `scrollBy({ behavior })` über `sprungVerhalten`, nicht aus `scroll-behavior: smooth` an der Spur (Begründung im Kommentar der Funktion); Cover-Dichte `COVER_DICHTE = 2` statt `KACHEL_DICHTE`, bei „Datensparen“ 1; Pfeile hängen als `PfeilPaar` rechts im Gruppenkopf, die Überschrift ist `text-t5 uppercase`.
+- Neu seit dem Entwurf: Reihen mit einer Gruppe über 12 Teile zeigen `reihen-uebersicht.tsx` mit eingeklappten Gruppen (`istGrosseReihe` in `reihen-uebersicht-regeln.ts`, F148); die Spur trägt dort die Pfeile ohne Überschrift. Die i18n-Schlüssel `detail.reiheZurueck` und `detail.reiheWeiter` stehen in `web/src/lib/i18n-spaet.ts:184–185`.
+- `tools/design-info.test.mjs` prüft `reihen-karte.tsx` auf Zeile 63 und `reihen-marke.tsx` auf Zeile 69 (Entwurf: 62/67).
+- Messung der Cover-Anfragen (Riegel 12 Anfragen, +400 KB): im Repo kein Werkzeug dafür (`git grep -niE "anfragen" -- tools/*.mjs` trifft nur `ansicht-hover-cover.mjs`, das die Wochen-Vorschau misst, nicht die Reihen-Spur); bleibt offen.
+
 ## Komponenten (Neues = eigene Datei, nichts in `reihen-liste.tsx` anbauen)
 
 - **Neu `reihen-spur.tsx`** — eine Gruppenzeile: Kopf (Überschrift `text-t5 uppercase`, Linie, Pfeilpaar) + Scroller `role="tablist"`. Hält `ref` auf die Spur, Pfeilzustand als State, `useLayoutEffect` für die Startposition.

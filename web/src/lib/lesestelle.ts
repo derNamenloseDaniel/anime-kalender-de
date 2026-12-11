@@ -10,6 +10,8 @@
  * - Gemerkt wird auch beim Verbergen des Tabs und bei `pagehide`; wiederhergestellt nur nach Neuladen, `back_forward` oder verworfenem Tab (`darfWiederherstellen`).
  * - Solange eine Lesestelle offen ist (bis `NACHLAUF_MS` nach dem Erfolg) und ihr Tag gezeigt wird, unterdrückt `lesestelleOffenFuer` den Sprung zu „heute“.
  */
+import { speicherHandle, speicherLoeschen } from './speicher.ts'
+
 export const SCHLUESSEL = 'ak-lesestelle'
 /* 12 h: Ein Tab bleibt über Nacht offen, und der Browser verwirft ihn irgendwann (Chrome Memory Saver/Edge Schlafende Registerkarten, Zeitpunkt
    nicht festgelegt; Chrome-Doku „Page Lifecycle API“: Zustand beim Wechsel zu hidden in sessionStorage sichern, bei Rückkehr `document.wasDiscarded`). */
@@ -129,21 +131,18 @@ export function starteWiederherstellungImBrowser(): void {
   const fenster = window as unknown as { akLesestelleGestartet?: boolean }
   if (fenster.akLesestelleGestartet) return
   fenster.akLesestelleGestartet = true
-  merkeBeimVerbergen(document, window, sessionStorage, () => Date.now())
+  const sitzung = speicherHandle('sitzung') // gesperrt: der leere Speicher, nichts wird gemerkt
+  merkeBeimVerbergen(document, window, sitzung, () => Date.now())
   const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type
   if (!darfWiederherstellen(nav, (document as { wasDiscarded?: boolean }).wasDiscarded === true)) {
-    try {
-      sessionStorage.removeItem(SCHLUESSEL)
-    } catch {
-      /* ohne Speicher keine Lesestelle */
-    }
+    speicherLoeschen(SCHLUESSEL, 'sitzung') // ohne Speicher keine Lesestelle
     return
   }
   starteWiederherstellung(
     {
       doc: document,
       win: window,
-      speicher: sessionStorage,
+      speicher: sitzung,
       jetzt: () => Date.now(),
       beobachte: (rueck) => {
         const m = new MutationObserver(rueck)

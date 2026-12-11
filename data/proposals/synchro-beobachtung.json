@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-11",
   "eintraege": [
     {
       "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
@@ -34,7 +34,7 @@
       "id": 174188,
       "anbieter": "disc",
       "start": "2026-12-10",
-      "seit": "2026-11-10"
+      "seit": "2026-12-11"
     },
     {
       "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
@@ -226,6 +226,13 @@
       "seit": "2026-12-07"
     },
     {
+      "titel": "Nabe ni Dangan wo Ukenagara",
+      "id": 213498,
+      "anbieter": "unbekannt",
+      "start": "2027-01-06",
+      "seit": "2026-12-11"
+    },
+    {
       "titel": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
       "id": 194030,
       "anbieter": "unbekannt",
@@ -364,6 +371,104 @@
       "anbieter": "unbekannt",
       "start": "2027-01-09",
       "seit": "2026-12-10"
+    },
+    {
+      "titel": "Mashle: Magic and Muscles - Staffel 3",
+      "id": 177704,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Ramen Aka Neko: Sono ni",
+      "id": 185699,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Shangri-La Frontier Staffel 3",
+      "id": 189323,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Kaketa Tsuki no Mercedes",
+      "id": 197095,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Inherit the Winds",
+      "id": 198728,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Game Sekai Tensei <Dankatsu>: Gamer wa [Dungeon Shuukatsu no Susume] wo <Hajime kara> Play Suru",
+      "id": 209224,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Love Live! Hasunosora Jogakuin School Idol Club",
+      "id": 210157,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "The Fable Staffel 2",
+      "id": 210199,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Pen to Wappa to Jijitsukon",
+      "id": 211070,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Kizuguchi to Houtai",
+      "id": 214049,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Shin no Seijo de aru Watashi wa Tsuihou Saremashita. Dakara Kono Kuni wa Mou Owari desu",
+      "id": 214461,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Though I Am an Inept Villainess Teil 2",
+      "id": 217070,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Pero Pero★Sparkles",
+      "id": 219505,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
+    },
+    {
+      "titel": "Josemaru",
+      "id": 220004,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-11"
     }
   ],
   "abgeloest": [

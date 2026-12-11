@@ -1,11 +1,12 @@
 {
-  "scrapedAt": "2026-12-10T23:01:32.152Z",
+  "scrapedAt": "2026-12-11T04:14:41.567Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 40,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
+    "schon in einem Rubrik-Feed gelesen": 41,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 44,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -107,7 +108,44 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Chrono Crusade",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 24,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Cross Ange: Rondo of Angel and Dragon",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 25,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "The Irregular at Magic High School",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 13,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -151,7 +189,48 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Banana Fish",
+          "datum": "2026-12-10",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Sonic the Hedgehog",
+          "datum": "2026-12-10",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "GROTESQQQUE",
+          "datum": "2026-12-24",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 3
+        },
+        {
+          "titel": "Sonic the Hedgehog 2",
+          "datum": "2026-12-31",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -1369,7 +1448,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2780,7 +2859,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Termin der fünften Blu-ray-Box von »Dragon Ball Z« + Vorbestellung",
@@ -2915,8 +2994,8 @@
       ],
       "dates": [
         {
-          "iso": "2026-12-10",
-          "context": "me-Highlights im Dezember 2026 zählen die Serie »Banana Fish«, die am 10. Dezember 2026 erscheint, sowie alle vier Filme der […] Der Beitr"
+          "iso": "2026-12-18",
+          "context": "a Fish« (10. Dezember 2026), alle vier »Rebuild of Evangelion«-Filme (18. Dezember 2026) […] Der Beitrag Netflix: Alle Anime-Neuzugänge im"
         },
         {
           "month": "2026-12",
@@ -2939,7 +3018,7 @@
         {
           "titel": "Banana Fish",
           "datum": "2026-12-10",
-          "deutsch": false,
+          "deutsch": true,
           "woechentlich": false,
           "stream": [
             "Netflix"
@@ -2977,6 +3056,25 @@
           "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
           "datum": "2026-12-18",
           "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "GROTESQQQUE",
+          "datum": "2026-12-24",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 3
+        },
+        {
+          "titel": "Sonic the Hedgehog 2",
+          "datum": "2026-12-31",
+          "deutsch": true,
           "woechentlich": false,
           "stream": [
             "Netflix"
@@ -3027,7 +3125,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -3082,7 +3180,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",

@@ -1,6 +1,6 @@
 /**
- * Nachbereitung des Vite-Builds: legt je Release eine echte Seite unter
- * `dist/r/<slug>/index.html` an, damit ein geteilter Link eine eigene
+ * Nachbereitung des Vite-Builds: legt je Titel eine echte Seite unter
+ * `dist/t/<ak>/index.html` an, damit ein geteilter Link eine eigene
  * Vorschau bekommt.
  *
  * Warum überhaupt: Diese App nutzt Hash-Routing. Alles hinter dem `#` schickt

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T16:16:47.289Z",
-  "titleCount": 2928,
+  "generatedAt": "2026-12-11T19:18:50.096Z",
+  "titleCount": 2930,
   "belegtCount": 2642,
-  "releaseCount": 1014,
-  "eventCount": 4813,
+  "releaseCount": 1015,
+  "eventCount": 4814,
   "genres": [
     "Action",
     "Adventure",
@@ -317,20 +317,6 @@
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
   "quarantaene": [
-    {
-      "titleId": 174188,
-      "pruefung": "disc-termin-frische",
-      "grund": "Titelseite seit 61 Tagen nicht gelesen",
-      "releases": [
-        "nukitashi-vol1"
-      ]
-    },
-    {
-      "titleId": 199112,
-      "pruefung": "disc-termin-frische",
-      "grund": "Titelseite seit 61 Tagen nicht gelesen",
-      "releases": []
-    },
     {
       "titleId": 8964,
       "pruefung": "folgen-vor-start",

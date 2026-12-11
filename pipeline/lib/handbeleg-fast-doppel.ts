@@ -10,8 +10,7 @@ import { adressKern, dubKey } from './dub-confirmed.ts'
  * blieb der jüngere Beleg weiter hinten, änderte sich bei Pokémon und Food Wars! The Second Plate der Prime-Weg).
  *
  * Nicht zusammengeführt wird eine Gruppe, wenn
- *  - ihre Belege aus verschiedener Herkunft stammen (Abschnitt „Aus dem Browser gemeldet“ gegen von Hand geprüft;
- *    `tools/poc-urteil/beobachtungen.mjs` zählt nur die von Hand geprüften), oder
+ *  - ihre Belege aus verschiedener Herkunft stammen (Abschnitt „Aus dem Browser gemeldet“ gegen von Hand geprüft), oder
  *  - ein überzähliger Beleg einen eigenen Kommentar unmittelbar davor trägt (er würde am Nachbarn hängen bleiben), oder
  *  - der bleibende Beleg keine eigene `checkedAt`-Zeile hat, in die das jüngste Datum passt.
  */

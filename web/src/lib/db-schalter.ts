@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { AppRoute } from './router.ts'
+import { speicherLesen, speicherSchreiben } from './speicher.ts'
 
 /**
  * **Die beiden Schalter der Datenbank** („Staffeln zusammenfassen“, „Anime ohne deutsche Synchro“). Die Adresse (`staffeln=`, `ohne=`) gilt
@@ -9,7 +10,7 @@ import type { AppRoute } from './router.ts'
  */
 export function useDbSchalter(route: AppRoute, ersetze: (next: Partial<AppRoute>) => void) {
   // Vorgabe aus (Daniel, 13.10.2026): jede Staffel als eigene Kachel; nur ein gespeichertes '1' schaltet es ein.
-  const [staffeln, setStaffeln] = useState(() => localStorage.getItem('groupSeasons') === '1')
+  const [staffeln, setStaffeln] = useState(() => speicherLesen('groupSeasons') === '1')
   const [ohne, setOhne] = useState(false)
   const imDb = route.view === 'datenbank'
 
@@ -25,7 +26,7 @@ export function useDbSchalter(route: AppRoute, ersetze: (next: Partial<AppRoute>
   }, [imDb, route.staffeln, route.ohne])
 
   const setGrouped = (next: boolean) => {
-    localStorage.setItem('groupSeasons', next ? '1' : '0')
+    speicherSchreiben('groupSeasons', next ? '1' : '0') // gesperrt: gilt nur für diesen Besuch
     setStaffeln(next)
     ersetze({ staffeln: next })
   }

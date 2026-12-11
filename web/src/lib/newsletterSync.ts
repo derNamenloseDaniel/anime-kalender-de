@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { dienstFetch } from './dienstFetch.ts'
+import { speicherLesen, speicherLoeschen, speicherSchreiben } from './speicher.ts'
 
 /**
  * Hält die im Newsletter gespeicherten Favoriten aktuell.
@@ -49,8 +50,8 @@ const horcher = new Set<() => void>()
 let stand: NewsletterVerbindung = lies()
 
 function lies(): NewsletterVerbindung {
-  const token = localStorage.getItem(TOKEN_KEY) ?? undefined
-  return { verbunden: !!token, mail: localStorage.getItem(MAIL_KEY) ?? undefined }
+  const token = speicherLesen(TOKEN_KEY)
+  return { verbunden: !!token, mail: speicherLesen(MAIL_KEY) }
 }
 
 function melden(): void {
@@ -80,24 +81,24 @@ export function useNewsletterVerbindung(): NewsletterVerbindung {
 }
 
 export function getSyncToken(): string | undefined {
-  return localStorage.getItem(TOKEN_KEY) ?? undefined
+  return speicherLesen(TOKEN_KEY)
 }
 
 export function setSyncToken(token: string): void {
-  localStorage.setItem(TOKEN_KEY, token)
+  speicherSchreiben(TOKEN_KEY, token)
   melden()
 }
 
 /** Stand des letzten erfolgreichen Abgleichs (Basis der Vereinigung); `null` = noch nie. */
-export const gesendeterStand = (): string | null => localStorage.getItem(BASIS_KEY)
-export const merkeGesendet = (text: string): void => localStorage.setItem(BASIS_KEY, text)
-export const vergissAltenSendestand = (): void => localStorage.removeItem(ALT_SENT_KEY)
+export const gesendeterStand = (): string | null => speicherLesen(BASIS_KEY) ?? null
+export const merkeGesendet = (text: string): void => void speicherSchreiben(BASIS_KEY, text)
+export const vergissAltenSendestand = (): void => void speicherLoeschen(ALT_SENT_KEY)
 
 export function clearSyncToken(): void {
-  localStorage.removeItem(TOKEN_KEY)
-  localStorage.removeItem(BASIS_KEY)
-  localStorage.removeItem(ALT_SENT_KEY)
-  localStorage.removeItem(MAIL_KEY)
+  speicherLoeschen(TOKEN_KEY)
+  speicherLoeschen(BASIS_KEY)
+  speicherLoeschen(ALT_SENT_KEY)
+  speicherLoeschen(MAIL_KEY)
   melden()
 }
 
@@ -112,7 +113,7 @@ export function clearSyncToken(): void {
  * zusammen gelöscht. Der Dienst liefert sie nur gegen diesen Schlüssel aus.
  */
 export function setSyncMail(mail: string): void {
-  localStorage.setItem(MAIL_KEY, mail)
+  speicherSchreiben(MAIL_KEY, mail)
   melden()
 }
 

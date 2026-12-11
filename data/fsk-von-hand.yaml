@@ -2,6 +2,8 @@
 # Nur Freigaben der deutschen Disc/VHS oder der FSK-Datenbank, nie Streaming-Altersangaben (die stehen als `fskQuelle: justwatch`).
 # Mehrere deutsche Ausgaben mit verschiedener Freigabe: die höchste, alle stehen im Beleg. Ein Zusammenschnitt zählt nur,
 # wenn er die deutsche Erstausgabe des Titels ist. Der Bau setzt die Zeile nur an Titeln ohne Freigabe (TMDB/Termin geht vor).
+# Erschien der Titel in mehreren Teilen/Volumes, braucht der Beleg alle Teile oder eine Gesamtausgabe; ein einzelnes Volume ist
+# nur eine Untergrenze und bleibt offen (Prüfer PR 6504: Daddy Langbein, nur VHS Teil 3).
 
 - anilistId: 2827
   titel: "Calimero"
@@ -529,13 +531,6 @@
     - "https://www.thalia.de/shop/home/artikeldetails/A1073418900"
     - "https://www.amazon.de/Ali-Baba-Die-R%C3%A4uber-ANIME/dp/B009E3WVEM"
 
-- anilistId: 1375
-  titel: "Das Geheimnis von Daddy Langbein"
-  fsk: 0
-  art: disc
-  beleg: "Amazon.de: VHS „Das Geheimnis von Daddy Langbein 3 – Der erste Tag in der Highschool“, Concorde Video (Publisher der Erstausgabe), deutsch, ohne Altersbeschränkung. Nur dieser Teil gefunden; andere Teile oder Ausgaben nicht geprüft."
-  sources:
-    - "https://www.amazon.de/Das-Geheimnis-von-Daddy-Langbein/dp/B001KTZ7Z8"
 
 - anilistId: 3070
   titel: "Negadon: Das Monster vom Mars"
@@ -586,14 +581,6 @@
     - "https://www.amazon.de/Mezzo-Vol-1-Yasuomi-Umetsu/dp/B0009EK6WY"
     - "https://www.ebay.de/p/46308332"
 
-- anilistId: 236
-  titel: "E’s Otherwise"
-  fsk: 12
-  art: disc
-  beleg: "Amazon.de: DVD „E's Otherwise – Vol. 03“ (30.07.2007) und „Vol. 06“ (16.11.2007), deutscher Ton, je ab 12. Übrige Volumes nicht geprüft."
-  sources:
-    - "https://www.amazon.de/Es-Otherwise-Vol-Katsuhiko-Chiba/dp/B000PC1M0U"
-    - "https://www.amazon.de/Es-Otherwise-Vol-Katsuhiko-Chiba/dp/B000VCVROA"
 
 - anilistId: 870
   titel: "Dragon Half"
@@ -615,10 +602,12 @@
   titel: "Saber Marionette J Again"
   fsk: 12
   art: disc
-  beleg: "jpc: DVD „Saber Marionette J Again Vol. 1“ FSK 12; Amazon.de: Vol. 2 (Episode 04-06) „Freigegeben ab 12 Jahren“."
+  beleg: "Alle gefundenen deutschen Ausgaben FSK 12: jpc Vol. 1 (Episode 01-03); Amazon.de Vol. 2 (Episode 04-06, „Freigegeben ab 12 Jahren“), Box mit beiden DVDs (Anime House, 27.02.2006, ab 12) und 7-DVD-Set mit Saber Marionette J (ab 12). Die Serie hat 6 Folgen, Vol. 1 und 2 decken sie ganz ab."
   sources:
     - "https://www.jpc.de/jpcng/movie/detail/-/art/Saber-Marionette-J-Again-Vol-1/hnum/5282414"
     - "https://www.amazon.de/Saber-Marionette-Again-Vol-02/dp/B0009UUMS6"
+    - "https://www.amazon.de/Saber-Marionette-Again-Box-DVDs/dp/B000EHR9IK"
+    - "https://www.amazon.de/-/en/Saber-Marionette-Again-DVDs/dp/B000K2Q6FQ"
 
 - anilistId: 1862
   titel: "Strike Witches OVA"

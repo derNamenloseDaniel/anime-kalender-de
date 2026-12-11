@@ -1,5 +1,5 @@
 /** Fälle für `tasteZuSprung`: ← → T blättern den Kalender nur ohne Alt, Strg, Befehl, Umschalt und nur in Woche und Monat. */
-import { tasteZuSprung, zielDatum, type KalenderTaste } from '../web/src/lib/kalender-tasten.ts'
+import { behandleTaste, istEingabeElement, tasteZuSprung, zielDatum, type KalenderTaste } from '../web/src/lib/kalender-tasten.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -56,6 +56,45 @@ for (const ansicht of ['woche', 'monat']) {
 }
 pruefe('Kette Taste → Datum: Alt+← in der Woche ändert nichts', zielDatum(tasteZuSprung(taste('ArrowLeft', { altKey: true }), 'woche'), 'woche', '2026-03-15', HEUTE) === undefined)
 pruefe('Kette Taste → Datum: → im Monat', zielDatum(tasteZuSprung(taste('ArrowRight'), 'monat'), 'monat', '2026-03-31', HEUTE) === '2026-04-30')
+
+console.log('Kalender-Tasten: behandleTaste mit Navigate-Spion (ganze Kette bis navigate)')
+type Route = { view: string; date: string; title?: number }
+function lauf(e: KalenderTaste, aktivTag: string | undefined, route: Route): Array<{ date: string }> {
+  const aufrufe: Array<{ date: string }> = []
+  behandleTaste(e, aktivTag, route, HEUTE, (z) => aufrufe.push(z))
+  return aufrufe
+}
+const woche: Route = { view: 'woche', date: '2026-03-15' }
+const monat: Route = { view: 'monat', date: '2026-03-31' }
+const einmal = (a: Array<{ date: string }>, datum: string): boolean => a.length === 1 && a[0].date === datum
+const w1 = lauf(taste('ArrowRight'), 'BODY', woche)
+pruefe('Woche: → ruft navigate genau einmal mit +7 Tagen', einmal(w1, '2026-03-22'), w1)
+const w2 = lauf(taste('ArrowLeft'), undefined, woche)
+pruefe('Woche: ← ohne fokussiertes Element: navigate einmal mit -7 Tagen', einmal(w2, '2026-03-08'), w2)
+const m1 = lauf(taste('ArrowRight'), 'BUTTON', monat)
+pruefe('Monat: → ruft navigate einmal mit +1 Monat', einmal(m1, '2026-04-30'), m1)
+const h1 = lauf(taste('t'), 'DIV', woche)
+pruefe('t: navigate einmal mit dem übergebenen heutigen Datum', einmal(h1, HEUTE), h1)
+for (const tag of ['INPUT', 'TEXTAREA', 'SELECT', 'input', 'Textarea']) {
+  for (const key of ['ArrowLeft', 'ArrowRight', 't']) {
+    const r = lauf(taste(key), tag, woche)
+    pruefe(`Fokus auf ${tag}: ${key} ruft navigate nie`, r.length === 0, r)
+  }
+}
+for (const tag of ['INPUT', 'TEXTAREA', 'SELECT']) pruefe(`istEingabeElement(${tag})`, istEingabeElement(tag))
+for (const tag of ['BUTTON', 'A', 'BODY', 'DIV', 'INPUTX', '', undefined]) pruefe(`istEingabeElement(${String(tag)}) ist falsch`, !istEingabeElement(tag))
+for (const key of ['ArrowLeft', 'ArrowRight', 't']) {
+  const r = lauf(taste(key), 'BODY', { ...woche, title: 4711 })
+  pruefe(`Titel offen (route.title gesetzt): ${key} ruft navigate nie`, r.length === 0, r)
+}
+for (const key of ['ArrowUp', 'x', 'Escape', 'Enter']) {
+  const r = lauf(taste(key), 'BODY', woche)
+  pruefe(`Taste ${key} ohne Sprung: navigate nie`, r.length === 0, r)
+}
+const l1 = lauf(taste('ArrowRight'), 'BODY', { view: 'liste', date: '2026-03-15' })
+pruefe('Andere Ansicht: navigate nie', l1.length === 0, l1)
+const a1 = lauf(taste('ArrowRight', { altKey: true }), 'BODY', woche)
+pruefe('Alt+→: navigate nie', a1.length === 0, a1)
 
 if (verletzt > 0) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

@@ -325,10 +325,31 @@ function meldeErgebnis(ergebnis: Record<string, Sammlung>, fehler: number): void
   }
 }
 
+/**
+ * Was der Lauf der Gesundheitsliste meldet.
+ *
+ * **Ein Lauf, der Standorte abgefragt und keinen Anime-Film gefunden hat,
+ * ist ein Erfolg** (Kino-Anime sind Sondervorstellungen, in vielen Wochen gibt
+ * es keine; Frist-Kommentar in `tools/quellen-fristen.mjs`). Ohne `gearbeitet`
+ * zählte 0 Filme als Misserfolg: `lastOk` blieb am 23.11. stehen, und der
+ * Alarm „seit 18 Tagen ohne Erfolg“ kam trotz grünem Wochenlauf (11.12.2026).
+ * Gearbeitet heißt: mindestens ein Standort antwortete.
+ */
+export function gesundheitMeldung(
+  standorte: number,
+  fehler: number,
+  filme: number,
+): [string, number, string | undefined, number] {
+  const erreicht = standorte - fehler
+  const err = erreicht <= 0 ? 'kein Standort erreichbar' : fehler ? `${fehler} Standorte nicht erreichbar` : undefined
+  return ['cinestar', filme, err, Math.max(erreicht, 0)]
+}
+
 async function main(): Promise<void> {
   const kinos = alsListe<Kino>(await holeJson('/api/cinema/'))
   if (!kinos.length) {
     warn('CineStar: keine Kinoliste erhalten.')
+    recordSource('cinestar', 0, 'keine Kinoliste erhalten', 0)
     return
   }
   log(`CineStar: ${kinos.length} Standorte`)
@@ -343,7 +364,7 @@ async function main(): Promise<void> {
 
   meldeErgebnis(ergebnis, fehler)
 
-  recordSource('cinestar', Object.keys(ergebnis).length)
+  recordSource(...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length))
 }
 
-await main()
+if (process.argv[1]?.endsWith('fetch-cinestar.ts')) await main()

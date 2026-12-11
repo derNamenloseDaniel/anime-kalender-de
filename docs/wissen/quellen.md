@@ -4743,3 +4743,7 @@ Jetzt: Ein verworfener Abzug zählt wie eine leere Antwort. Der Katalogeintrag b
 ## ADN-Kalender seit 02.12.2026 leer, Serien-Endpunkt nicht (10.12.2026)
 
 `fetch-adn.ts` (Kalender) meldete ab 02.12. „121 Tage geprüft, 0 Folgen mit deutscher Synchro", der Lauf blieb grün. Das Archiv `data/adn-raw` (Serien-Endpunkt) kennt für 02.–10.12. dagegen 29 Folgen mit `vde` (TOUGEN ANKI Folge 10 am 04.12., Rascal Does Not Dream of Bunny Girl Senpai Folgen 1–13 am 05.12.), Format unverändert. Echte Leere ist damit widerlegt; ob der Kalender-Endpunkt kaputt ist oder sein Format wechselte, war aus der Cloud nicht prüfbar (Host dort gesperrt, kein Worker-Zugang). Neu: `lib/adn-kalender.ts` — Antwort ohne `videos`-Liste zählt nicht als Tag; leerer Kalender ist nur „erreichbar, aber leer", wenn das Archiv im Fenster keine `vde`-Folge kennt, sonst Fehler in `source-health.json`. Offen: eine Kalender-Rohantwort von einem Tag nach dem 02.12. über den Worker lesen.
+
+## CineStar „seit 18 Tagen ohne Erfolg“ trotz grünem Lauf (11.12.2026)
+
+Ursache: `fetch-cinestar.ts` meldete `recordSource("cinestar", 0)` ohne `gearbeitet`; bei 0 Anime-Filmen (Normalfall, Sondervorstellungen) galt der Lauf als Misserfolg, `lastOk` blieb am 23.11. stehen. Fix: `gesundheitMeldung()` meldet erreichte Standorte als `gearbeitet`; auch „keine Kinoliste“ wird jetzt als Fehler gemeldet. Test `tools/cinestar-gesundheit.test.ts`. Der Host war aus der Cloud-Umgebung nicht erreichbar (Proxy 403), die Antwortform wurde nicht neu gemessen; `data/cinestar.json` vom 30.11. zeigt 42 Standorte, 0 Filme.

@@ -172,7 +172,7 @@ console.log('bereiteFahrt: echtes git')
 }
 
 /** Wie weltMitZug, aber 00-wache.md (Basis) wird auf zug und auf main verschieden geändert; `mitCode` lässt zusätzlich web/src/x.ts kollidieren. */
-function weltMitWacheKonflikt({ mitCode = false, bot = 'daniel-zum-abarbeiten/00-wache.md' } = {}) {
+function weltMitWacheKonflikt({ mitCode = false, bot = 'daniel-zum-abarbeiten/00-wache.md', mainLoescht = false } = {}) {
   const w = welt()
   w.schreibe(bot, 'basis\n', 'Wache-Basis')
   w.schreibe('web/src/x.ts', 'basis\n', 'Code-Basis')
@@ -182,7 +182,10 @@ function weltMitWacheKonflikt({ mitCode = false, bot = 'daniel-zum-abarbeiten/00
   if (mitCode) w.schreibe('web/src/x.ts', 'zug\n', 'feat(a): Unter-PR (#101)')
   w.git(['push', '-q', 'origin', 'zug'])
   w.git(['checkout', '-q', 'main'])
-  w.schreibe(bot, 'main\n', 'chore(wache): Befund')
+  if (mainLoescht) {
+    w.git(['rm', '-q', bot])
+    w.git(['commit', '-q', '-m', 'chore(wache): Datei entfernt'])
+  } else w.schreibe(bot, 'main\n', 'chore(wache): Befund')
   if (mitCode) w.schreibe('web/src/x.ts', 'main\n', 'fix: anderer Stand')
   w.git(['push', '-q', 'origin', 'main'])
   return w
@@ -195,11 +198,17 @@ console.log('Bot-Datei im Konflikt: main gewinnt')
   const f = bereiteFahrt(w.git)
   const stand = f.art === 'bereit' ? w.git(['show', 'HEAD:daniel-zum-abarbeiten/00-wache.md']) : null
   pruefe('Konflikt nur in 00-wache.md → bereit, Datei hat Stand main', f.art === 'bereit' && stand === 'main\n' && f.botDateien.join() === 'daniel-zum-abarbeiten/00-wache.md', f)
+  pruefe('Bot-Konflikt: Merge-Betreff wie beim Merge ohne Konflikt (zählt als Fahrt)', w.git(['log', '-1', '--format=%s']).trim() === "Merge branch 'main' into zug")
   pruefe('Bot-Konflikt: Merge-Commit mit zwei Eltern, Arbeitsbaum sauber', w.git(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(' ').length === 3 && w.git(['status', '--porcelain']).trim() === '')
   const w2 = weltMitWacheKonflikt()
   const c = ctx(w2, fakeGh().gh)
   const exit = start(c)
   pruefe('start: Zeile „Bot-Datei(en) vom Stand main übernommen“, kein FEHLER, Exit 0', exit === 0 && !/FEHLER/.test(c.zeilen.join('\n')) && c.zeilen.includes('Bot-Datei(en) vom Stand main übernommen: daniel-zum-abarbeiten/00-wache.md'), c.zeilen)
+}
+{
+  const w = weltMitWacheKonflikt({ mainLoescht: true })
+  const f = bereiteFahrt(w.git)
+  pruefe('Bot-Datei auf main gelöscht, auf zug geändert → bereit, Datei fehlt im Baum', f.art === 'bereit' && !w.git(['ls-tree', '-r', '--name-only', 'HEAD']).split('\n').includes('daniel-zum-abarbeiten/00-wache.md') && w.git(['status', '--porcelain']).trim() === '', f)
 }
 {
   const w = weltMitWacheKonflikt({ bot: BOT_AUS_LISTE })

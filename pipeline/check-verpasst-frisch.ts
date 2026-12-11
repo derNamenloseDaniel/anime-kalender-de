@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict'
 import type { ReleaseEvent } from '../shared/types.ts'
 import type { Uhr } from '../web/src/lib/aktualisierung.ts'
-import { FRISCH_MS, frischVerpasst, naechsterWechsel, ordneVerpasst, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
+import { FRISCH_MS, frischVerpasst, naechsterWechsel, ordneVerpasst, verpasstHeute, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
 import { wartezeitBis, zeitpunktTakt } from '../web/src/lib/zeitpunkt-takt.ts'
 
 const ms = (iso: string) => new Date(iso).getTime()
@@ -186,6 +186,14 @@ function welt(hidden = false) {
   assert.deepEqual([...w.timer.values()].map((t) => t.ms), [ziel - 2_147_483_647 + 1000], 'nachgeplant auf den Rest')
   w.feuere()
   assert.equal(ticks, 1, 'am Ziel: gezeichnet')
+}
+
+/* verpasstHeute (11.12.2026): zählt nur der jüngste Termin, verglichen mit dem Berliner Tag. */
+{
+  assert.equal(verpasstHeute(eintrag(folge(900300, '2026-12-11', '17:00')), '2026-12-11'), true, 'heute: Reiter')
+  assert.equal(verpasstHeute(eintrag(folge(900301, '2026-12-10', '23:30')), '2026-12-11'), false, 'gestern: kein Reiter')
+  assert.equal(verpasstHeute(eintrag(folge(900302, '2026-12-09'), folge(900302, '2026-12-11')), '2026-12-11'), true, 'mehrere Termine, jüngster heute: Reiter')
+  assert.equal(verpasstHeute(eintrag(folge(900303, '2026-12-11'), folge(900303, '2026-12-12')), '2026-12-11'), false, 'nur der jüngste zählt')
 }
 
 console.log('check-verpasst-frisch: ok')

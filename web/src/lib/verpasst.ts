@@ -121,6 +121,9 @@ export function frischVerpasst(e: VerpasstEintrag, jetztMs: number): boolean {
   return jetztMs - erscheintMs(e.tage.at(-1)!) <= FRISCH_MS
 }
 
+/** Reiter „Heute“ der Karte (Daniel, 11.12.2026): der jüngste verpasste Termin liegt am heutigen Berliner Tag (`todayIso`). */
+export const verpasstHeute = (e: VerpasstEintrag, heute: string): boolean => e.tage.at(-1)!.date === heute
+
 /**
  * Nächster Zeitpunkt in ms, an dem sich „Verpasst?“ ändert: ein Termin eines Favoriten erscheint, oder eine Karte ist nicht mehr
  * frisch. `undefined`, wenn nichts mehr ansteht. Der Reiter plant genau darauf einen Timer statt eines Dauertakts (Mobile Performance).

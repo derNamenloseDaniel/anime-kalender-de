@@ -316,6 +316,25 @@ function riegel(liste: number[] | undefined): Lauf {
   pruefe('cr-batch-bestand: ohne Bestand rot, aber ohne Marke', ohneDatei.code === 1 && ohneDatei.marken.length === 0, ohneDatei)
 }
 
+// disc-termin-frische (Lauf 48669247112): zwei Titel mit alter Titelseite und künftiger Disc; der zurückgestellte (7) trägt keine Marke
+// und keinen Verstoß mehr, der andere (8) bleibt rot — auch bei fremdem Eintrag in der Quarantäne.
+{
+  const disc = (id: number) => [{ edition: `Disc ${id}`, datum: '2999-01-01' }]
+  const dateien = { 'data/disc-ausgaben.json': { 7: disc(7), 8: disc(8) }, 'data/anisearch.json': { 7: { fetchedAt: '2000-01-01' }, 8: { fetchedAt: '2000-01-01' } } }
+  const mit = (quarantaene?: number[]) => lauf('pipeline/check-disc-termin-frische-bestand.ts', { dateien: { ...dateien, ...metaDatei(quarantaene && { quarantaene: quarantaene.map((titleId) => ({ titleId, releases: [] })) }) } })
+  pruefe('disc-frische: ohne Quarantäne melden beide Titel', gleich(mit().marken, [7, 8]) && mit().code === 1, mit())
+  pruefe('disc-frische: zurückgestellter Titel 7 fällt weg, Titel 8 bleibt rot', gleich(mit([7]).marken, [8]) && mit([7]).code === 1, mit([7]))
+  pruefe('disc-frische: fremde Quarantäne ändert nichts', gleich(mit([99]).marken, [7, 8]), mit([99]))
+  pruefe('disc-frische: beide zurückgestellt ist sauber', mit([7, 8]).code === 0 && mit([7, 8]).marken.length === 0, mit([7, 8]))
+}
+
+// Aufruf-Wächter von tools/quarantaene.mjs: ohne argv[1] darf der Import nicht werfen und main nicht laufen.
+{
+  const code = `process.argv = [process.argv[0]]; await import('${pathToFileURL(join(WURZEL, 'tools/quarantaene.mjs')).href}'); console.log('import-ok')`
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' })
+  pruefe('quarantaene.mjs: Import ohne argv[1] wirft nicht', r.status === 0 && r.stdout.includes('import-ok'), `${r.stdout}${r.stderr}`.slice(-400))
+}
+
 if (fehler) {
   console.error(`quarantaene-pruefungen: ${fehler} Fehler`)
   process.exit(1)

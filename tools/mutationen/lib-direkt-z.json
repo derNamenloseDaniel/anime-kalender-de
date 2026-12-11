@@ -282,7 +282,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "dub !== 'unklar' ||",
     "ersetze": "false ||",
-    "zeile": 103
+    "zeile": 102
    }
   ]
  },
@@ -296,7 +296,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "dub !== 'unklar'",
     "ersetze": "dub === 'unklar'",
-    "zeile": 103
+    "zeile": 102
    }
   ]
  },
@@ -310,7 +310,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|| DEUTSCHLAND_BEZUG.test(text)",
     "ersetze": "|| false",
-    "zeile": 103
+    "zeile": 102
    }
   ]
  },
@@ -324,7 +324,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "'unklar' || DEUTSCHLAND",
     "ersetze": "'unklar' && DEUTSCHLAND",
-    "zeile": 103
+    "zeile": 102
    }
   ]
  },
@@ -338,7 +338,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "/prosieben|",
     "ersetze": "/",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -352,7 +352,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "rtl zwei|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -366,7 +366,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "toggo|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -380,7 +380,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "\\bsky\\b",
     "ersetze": "sky",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -394,7 +394,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "\\bsky\\b|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -408,7 +408,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "free-tv|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -422,7 +422,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "pay-tv|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -436,7 +436,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "fernseh|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -450,7 +450,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "tv-guide|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -464,7 +464,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "paramount\\+|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -478,7 +478,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "deutschland|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -492,7 +492,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "kinos?|",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -506,7 +506,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "kinos?",
     "ersetze": "kinos",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -520,7 +520,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|synchro",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -534,7 +534,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|sprach",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -548,7 +548,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|fassung)",
     "ersetze": ")",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -562,7 +562,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "deutsche[rn]?",
     "ersetze": "deutsche",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -576,7 +576,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|auf deutsch",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -590,7 +590,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|polyband",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -604,7 +604,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|peppermint",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -618,7 +618,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|animoon",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -632,7 +632,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|kazé",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -646,7 +646,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "|akiba",
     "ersetze": "",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },
@@ -660,7 +660,7 @@
     "datei": "pipeline/lib/sprachbefund.ts",
     "suche": "akiba/i",
     "ersetze": "akiba/",
-    "zeile": 99
+    "zeile": 98
    }
   ]
  },

@@ -19,6 +19,10 @@ gleich('Der Film kann bis zum 31. Dezember 2026 ohne Mehrkosten mit deutscher un
 console.log('\nVerneinung (kein ja):')
 gleich('Die Disc erscheint ohne deutsche Sprachausgabe.', 'unklar')
 gleich('Es gibt keine deutsche Vertonung.', 'unklar')
+gleich('Keine Blu-ray mit deutscher Sprachausgabe.', 'unklar')
+gleich('Ohne Untertitel und ohne Extras mit deutscher Vertonung.', 'unklar')
+gleich('Kein Anime mit deutscher Sprachausgabe.', 'unklar')
+gleich('Ohne Mehrkosten, aber ohne deutsche Sprachausgabe.', 'unklar')
 gleich('Die deutsche Sprachausgabe fehlt noch.', 'unklar')
 gleich('Die Serie erscheint nur mit japanischer Sprachausgabe.', 'unklar')
 

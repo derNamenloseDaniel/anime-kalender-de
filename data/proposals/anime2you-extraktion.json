@@ -2657,6 +2657,10 @@
       "am": "2026-12-02",
       "vorschlaege": 2
     },
+    "1079151": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
     "1079303": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -3335,6 +3339,10 @@
       "am": "2026-12-10",
       "vorschlaege": 2
     },
+    "1083405": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
     "1083433": {
       "am": "2026-12-10",
       "vorschlaege": 0,
@@ -3374,6 +3382,14 @@
       "am": "2026-12-11",
       "vorschlaege": 0,
       "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
+    },
+    "1084050": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
+    "1084087": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -25997,6 +26013,69 @@
       "artikelId": "1082936",
       "artikel": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
       "quelle": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "Witch on the Holy Night",
+      "zitat": "»Witch on the Holy Night« kommt am 26. Januar 2027 durch Crunchyroll und Sony Pictures Entertainment mit deutscher Synchronisation sowie im Originalton mit Untertiteln in Deutschland, Österreich und der deutschsprachigen Schweiz ins Kino.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-01-26",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll und Sony Pictures Entertainment",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1084050",
+      "artikel": "Deutscher Synchro-Trailer zu »Witch on the Holy Night« + Kinoplakat",
+      "quelle": "https://www.anime2you.de/news/1084050/witch-on-the-holy-night-synchro-trailer/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "My Dress-Up Darling",
+      "zitat": "Die zwölfteilige erste Staffel ist seit dem 4. Dezember 2026 zudem in einer limitierten Steelbook-Edition auf Blu-ray erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-04",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1084087",
+      "artikel": "Neue »My Dress-Up Darling«-Figur zeigt Marin im Bunny-Outfit",
+      "quelle": "https://www.anime2you.de/news/1084087/my-dress-up-darling-marin-arisa-izayoi-figur/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "Frieren: Beyond Journey’s End",
+      "zitat": "Eine dritte Staffel startet im Oktober 2027.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079151",
+      "artikel": "Drei »Frieren«-Minifiguren von Fern, Stark und Himmel vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1079151/drei-fern-stark-himmel-frieren-minifiguren/",
       "veroeffentlicht": "2026-12-11",
       "gelesenAm": "2026-12-11"
     }

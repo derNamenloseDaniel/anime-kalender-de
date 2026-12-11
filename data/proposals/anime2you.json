@@ -1,9 +1,9 @@
 {
-  "scrapedAt": "2026-12-11T22:02:09.353Z",
+  "scrapedAt": "2026-12-11T23:02:03.193Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "schon in einem Rubrik-Feed gelesen": 10,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
@@ -6601,24 +6601,6 @@
         {
           "month": "2026-12",
           "context": "ttbox veröffentlichen wird. Wir fassen alle Details zusammen. Release im Dezember 2026 Die Komplettbox von »Fate/stay night: Heaven’s Feel«"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
-      "articleTitle": "Crunchyroll bringt »Apothecary Diaries«-Film in die deutschen Kinos",
-      "articleUrl": "https://www.anime2you.de/news/1058311/crunchyroll-apothecary-diaries-film-im-kino/",
-      "publishedAt": "2026-10-08",
-      "category": "kino",
-      "platforms": [
-        "crunchyroll",
-        "kino"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-11",
-          "context": "»Die Tagebücher der Apothekerin: The Late Lady’s Treasure« feiert am 11. Dezember 2026 seine Premiere […] Der Beitrag Crunchyroll bringt"
         }
       ],
       "dub": "unklar",

@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-09 · 14 offen_
+_Stand 2026-12-11 · 15 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -27,6 +27,12 @@ hinter einem /dp/ kann eine DVD liegen.
 
 - Anbieter: **primevideo** · unser Titel 60
 - war verlinkt als: <https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video>
+- **Antwort:** 
+
+## Cross Ange: Rondo of Angel and Dragon
+
+- Anbieter: **primevideo** · unser Titel 20806
+- war verlinkt als: <https://www.amazon.de/s?k=Cross%20Ange%3A%20Rondo%20of%20Angel%20and%20Dragon&i=instant-video>
 - **Antwort:** 
 
 ## Gunslinger Girl

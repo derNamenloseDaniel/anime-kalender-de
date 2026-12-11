@@ -3249,6 +3249,10 @@
       "am": "2026-12-10",
       "vorschlaege": 1
     },
+    "1082936": {
+      "am": "2026-12-11",
+      "vorschlaege": 4
+    },
     "1082946": {
       "am": "2026-12-09",
       "vorschlaege": 2
@@ -3310,6 +3314,10 @@
       "am": "2026-12-10",
       "vorschlaege": 1
     },
+    "1083289": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
     "1083309": {
       "am": "2026-12-10",
       "vorschlaege": 0,
@@ -3347,6 +3355,25 @@
     "1083544": {
       "am": "2026-12-10",
       "vorschlaege": 1
+    },
+    "1083592": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "Plattform und deutsche Fassung laut Artikel noch unbekannt"
+    },
+    "1083607": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
+    "1083956": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083974": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
     }
   },
   "vorschlaege": [
@@ -25902,6 +25929,76 @@
       "quelle": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
       "veroeffentlicht": "2026-12-10",
       "gelesenAm": "2026-12-10"
+    },
+    {
+      "titel": "Cyberpunk: Night City Stories",
+      "zitat": "Die neue Serie trägt den Titel »Cyberpunk: Night City Stories« und besteht aus acht eigenständigen Episoden, die das Leben in der dystopischen Metropole Night City aus verschiedenen Perspektiven beleuchten. Die Veröffentlichung ist für 2027 geplant.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "8",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1083607",
+      "artikel": "Netflix kündigt neue »Cyberpunk«-Serie für 2027 an + Trailer",
+      "quelle": "https://www.anime2you.de/news/1083607/netflix-kuendigt-neue-cyberpunk-serie-an/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "Petals of Reincarnation",
+      "zitat": "Zu den Neuheiten am 25. März 2027 zählen unter anderem die Actionserie »Petals of Reincarnation« und die erste Staffel der Science-Fiction-Serie »Snowball Earth«, die jeweils mit allen 13 Episoden in Komplettboxen erscheinen.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082936",
+      "artikel": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "Snowball Earth",
+      "zitat": "Zu den Neuheiten am 25. März 2027 zählen unter anderem die Actionserie »Petals of Reincarnation« und die erste Staffel der Science-Fiction-Serie »Snowball Earth«, die jeweils mit allen 13 Episoden in Komplettboxen erscheinen.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082936",
+      "artikel": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
     }
   ]
 }

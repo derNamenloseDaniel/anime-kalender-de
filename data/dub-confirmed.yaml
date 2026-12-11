@@ -39080,6 +39080,18 @@
       checked: [1, 2]
   checkedAt: '2026-11-09'
   note: "Folgen 1–2 ohne deutschen Ton — Tonspuren: ja"
+- anilistId: 204650
+  title: "Tougen Anki: Nikko Kegon Falls Arc"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1311-tougen-anki
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 10
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  checkedAt: '2026-12-07'
+  note: "Folgen 1–10 mit deutschem Ton — ADN-API Show 1311 (data/adn-catalog.json, scrapedAt 2026-12-07T05:30Z, führt nur Folgen mit vde): ADN-Staffel 2 (seasonReference tougenanki_tv2) Folge 1–10, Videos 32922–32931, 02.10.–04.12.2026; ADN zählt je Staffel neu, Folge n = unsere Folge n. Löst die Messung vom 09.11. (Folgen 1–2 nur ja) ab: die deutsche Fassung kam nachträglich. Folgen 11–12 noch nicht erschienen."
 - anilistId: -72376
   title: "Bobby und Bill"
   platform: primevideo
@@ -42616,3 +42628,12 @@
   dub: true
   checkedAt: '2026-12-10'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/ (2026-12-10): „»Angel Beats!« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Anime2You-Automatik, 2026-12-11: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 60
+  title: "Chrono Crusade"
+  platform: aniverse
+  dub: true
+  checkedAt: '2026-12-11'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/ (2026-12-10): „»Chrono Crusade« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

@@ -35,7 +35,7 @@ import { BELEG_SCHLUESSEL as ABLAGE_SCHLUESSEL } from '../shared/beleg-schluesse
 import { kalenderTag, ohneDoppelteFolgen, verspaetungsMeldungen } from './lib/news-verspaetung.ts'
 import { nachgereichteFolgen } from './bau/verpasst-am-termin.ts'
 import { mitArtikeldaten, textHash } from './lib/beleg-lesung.ts'
-import { faelligeLaeufe, startErlaubt } from '../shared/weckplan.ts'
+import { WECKPLAN, faelligeLaeufe, startErlaubt } from '../shared/weckplan.ts'
 import type { NewsEintrag } from '../shared/types.ts'
 import { hauptstaffeln, reihenAnfang, staffelBeschriftungen, staffelStaende } from '../shared/titles.ts'
 import { staffelNummerAusQuelle } from './bau/staffel-quelle.ts'
@@ -111,7 +111,7 @@ import { coverBild, KACHEL_DICHTE } from '../web/src/lib/cover.ts'
 import { digestMail } from '../worker/src/templates.ts'
 import { LAUF_ABFRAGEN, LAUF_ARTEN, SQL_EINE_ART } from '../worker/src/lauf-sql.ts'
 import { geteilteWegeTrotzWiderlegung, pruefeErgebnis, releasesAusNurOriginalton } from './lib/pruefung.ts'
-import { anisearchUmgezogen, dubNurHinterToggle } from './bau/anisearch-titel.ts'
+import { anisearchUmgezogen, anisearchUmgezogenInBestand, dubNurHinterToggle } from './bau/anisearch-titel.ts'
 import { MAL_AUSNAHMEN, malDubletten } from './lib/mal-dubletten.ts'
 import { pruefeKalenderKonsistenz } from './lib/kalender-konsistenz.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
@@ -8341,6 +8341,25 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
     pruefe('Wecker: laufender oder wartender Lauf sperrt jeden Plan', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', '', 'in_progress')], montag) && !startErlaubt(wo, [lauf('2026-11-20T00:00:00Z', '', 'queued')], montag))
     pruefe('Wecker: roter Lauf zählt weiter (kein Dauerstart), letzter Erfolg vor 7 Tagen genügt', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', 'failure')], montag) && startErlaubt(wo, [lauf('2026-11-23T05:00:00Z', 'success')], montag))
     pruefe('Doppelstart-Schutz der übrigen Workflows bleibt: neuester Lauf zählt auch abgebrochen', !startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:50:00Z', 'cancelled')], am3) && startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:00:00Z', 'success')], am3))
+    // Wecker 11.12.2026: Ereignisläufe (workflow_run) des Mergers standen bei Runner-Stau auf queued und sperrten den Wecker-Start über eine Stunde.
+    {
+      const m = 'nacht-merger.yml'
+      const jetzt = new Date('2026-12-11T00:20:00Z')
+      const ev = (event: string, created_at: string, status: string, conclusion = '') => ({ event, created_at, status, conclusion })
+      const dispatchVor30 = ev('workflow_dispatch', '2026-12-10T23:50:00Z', 'completed', 'success')
+      pruefe('Merger: queued workflow_run-Lauf sperrt nicht, letzter Dispatch vor 30 min', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:15:00Z', 'queued'), dispatchVor30], jetzt))
+      pruefe('Merger: pending und in_progress workflow_run-Läufe sperren nicht', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:18:00Z', 'pending'), ev('workflow_run', '2026-12-11T00:17:00Z', 'in_progress'), dispatchVor30], jetzt))
+      pruefe('Merger: queued workflow_dispatch-Lauf sperrt weiter', !startErlaubt(m, [ev('workflow_dispatch', '2026-12-11T00:10:00Z', 'queued'), dispatchVor30], jetzt))
+      pruefe('Merger: in_progress schedule-Lauf sperrt weiter', !startErlaubt(m, [ev('schedule', '2026-12-11T00:10:00Z', 'in_progress'), dispatchVor30], jetzt))
+      pruefe('Merger: queued Lauf ohne Ereignisangabe sperrt weiter (unbekannte Art zählt)', !startErlaubt(m, [{ created_at: '2026-12-11T00:10:00Z', status: 'queued' }, dispatchVor30], jetzt))
+      pruefe('Merger: workflow_run-Lauf vor 2 min setzt den 15-min-Abstand nicht neu', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:18:00Z', 'completed', 'success'), dispatchVor30], jetzt))
+      pruefe('Merger: Dispatch vor 14 min sperrt (Abstand), vor 15 min nicht, auch hinter einem workflow_run-Lauf', !startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-11T00:06:00Z', 'completed', 'success')], jetzt) && startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-11T00:05:00Z', 'completed', 'success')], jetzt))
+      pruefe('Merger: nur workflow_run-Läufe, kein Dispatch im Fenster -> Start', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'queued'), ev('workflow_run', '2026-12-11T00:10:00Z', 'completed', 'success')], jetzt))
+      // Andere Workflows: Verhalten unverändert, ein wartender Ereignislauf sperrt.
+      pruefe('Andere Workflows: queued workflow_run-Lauf sperrt weiter', !startErlaubt('zug-fahrt.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'queued'), ev('workflow_dispatch', '2026-12-10T23:50:00Z', 'completed', 'success')], jetzt) && !startErlaubt('refresh-hourly.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'pending')], jetzt))
+      pruefe('Andere Workflows: workflow_run-Lauf vor 5 min setzt den Abstand weiter', !startErlaubt('zug-fahrt.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-10T23:00:00Z', 'completed', 'success')], jetzt))
+      pruefe('Plan: nur nacht-merger.yml trägt ereignisseOhneSperre', WECKPLAN.filter((p) => p.ereignisseOhneSperre).map((p) => p.workflow).join() === 'nacht-merger.yml' && WECKPLAN.find((p) => p.workflow === m)?.ereignisseOhneSperre?.join() === 'workflow_run')
+    }
   }
   /* Ein Artikel für zwei Titel: Jeder bekommt die Marke seiner eigenen Zeile (Bleach und Madoka, 05.10.2026). */
   {
@@ -8513,6 +8532,11 @@ pruefe('TV-Beleg springt zur Stunde der Sendung (Boruto, ProSieben MAXX)', tvdeS
   pruefe('Deutsch (c, d) nur hinter dem Toggle wird gemeldet, - und Ankündigung (p, noch nicht gestartet) nicht', abseits([]).join() === '10,13', abseits([]))
   pruefe('eigener Titel oder zugeordneter AniList-Titel im Hauptbestand genügt', abseits([10_000_010, 503]).length === 0)
   pruefe('Handurteil „keine Synchro" nimmt den Eintrag aus', dubNurHinterToggle(new Set(), '2026-10-08', new Set([500, 10_000_013]), zuordnung, eintraege).length === 0)
+  /* Quarantäne (Lauf 48669247112): ein zurückgestellter Titel fehlt mit Grund im Hauptbestand; jeder andere Verlust mit d/c bleibt hart. */
+  const riegel = (zurueck: number[]) => { try { anisearchUmgezogenInBestand(new Set([10_000_013]), new Set(), new Set(), zurueck, eintraege, zuordnung); return 'durch' } catch (e) { return String((e as Error).message) } }
+  pruefe('Riegel: Seite 10 (c) ohne Titel 500 im Hauptbestand und ohne Quarantäne bricht ab', riegel([]).includes('1 aniSearch-Einträge') && riegel([]).includes(': 10'), riegel([]))
+  pruefe('Riegel: Titel 500 in Quarantäne ist der Grund, der Bau läuft durch', riegel([500]) === 'durch', riegel([500]))
+  pruefe('Riegel: fremder Titel in Quarantäne ändert nichts, Seite 10 bleibt rot', riegel([999]).includes(': 10'), riegel([999]))
   /* Geplanter Dub (p) bei angekündigtem oder noch nicht gestartetem AniList-Titel ist ein dokumentierter Grund; für d und c gilt er nicht (Scott Pilgrim hebt ab, Lauf 37832745133). */
   const gestartetP = { ...eintraege, 12: eintrag('p', '2026-10-08') }
   const mitP = (angekuendigt: number[]) => dubNurHinterToggle(new Set(), '2026-10-08', ausgenommen, { ...zuordnung, 502: { anisearchId: 12 } }, gestartetP, new Set(angekuendigt)).join()

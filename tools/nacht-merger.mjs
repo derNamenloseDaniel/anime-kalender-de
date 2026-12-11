@@ -10,7 +10,8 @@
  * Kandidaten im selben Lauf dran; das Zusammenspiel zeigt der Lauf auf main (`deploy.yml`). Kein `--admin`. Im Trockenlauf wird nichts gemergt.
  * Abgenommene PRs mit Mergestatus DIRTY bekommen nach der Merge-Runde einen Union-Nachzug (`unionNachzugFall`, 07.12.2026), gemergt wird erst danach.
  * Geht auch der nicht (echter Konflikt, Basis zug), meldet `konfliktAlarm` einmal (Label `zug-konflikt`, ein Kommentar); `konfliktLabelAufraeumen` nimmt es ab.
- * PRs auf zug, denen nur die zug-Spitze im Kopf fehlt (Tor am PR, 07.12.2026), bekommen nach der Merge-Runde einen update-branch-Nachzug (`zugNachzug`).
+ * PRs auf zug, denen nur die zug-Spitze im Kopf fehlt (Tor am PR, 07.12.2026), bekommen nach der Merge-Runde einen update-branch-Nachzug (`zugNachzug`);
+ * seit F176 (11.12.2026) nur noch bei Überschneidung: ohne sie wird ein PR hinter der Spitze gemergt, auf zug bis `ZUG_MERGES_JE_LAUF` je Lauf.
  * Auf zug gilt EIN Nachzug je Lauf für update-branch und Union zusammen, keiner, solange ein Kandidat unterwegs ist oder die Fahrt-Kette läuft
  * (`zugNachzugSperre`, Zeile `NACHZUG WARTET`; Auftrag C, 07.12.2026). Fristen für „unterwegs“ (Kette fehlt, Urteil fehlt): `ketteFehltFall`. Basis main: bis `NACHZUEGE_JE_LAUF` wie bisher.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
@@ -25,6 +26,13 @@ import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
 export const HOECHSTENS_VORGABE = 3
+/**
+ * Merges je Lauf auf zug (F176, Daniel 11.12.2026): ein PR ohne Überschneidung darf hinter der Spitze liegen, mehrere passen in einen Lauf. Der
+ * Workflow reicht `--hoechstens 3` immer mit (Vorgabe in nacht-merger.yml, die Datei bleibt unberührt); steht `hoechstens` auf der Vorgabe,
+ * gilt für PRs auf zug darum `ZUG_MERGES_JE_LAUF`, jeder andere Wert (Handstart mit Eingabe) wie angegeben. Nach jedem Merge rechnet `details`
+ * den zug-Stand des nächsten Kandidaten gegen die neue Spitze (`hinterZugFeld`).
+ */
+export const ZUG_MERGES_JE_LAUF = 8
 /** Übernahme-Anstöße (Prüfer-Läufe) je Lauf: jeder ist ein Actions-Lauf, nicht mehr als beim Merge */
 export const UEBERNAHMEN_JE_LAUF = 3
 /** Wartezeit vor der einen Wiederholung, wenn GitHub die Mergebarkeit noch rechnet (UNKNOWN, gemessen 07.11.2026 bei #2994/#3049: wenig später CLEAN). */
@@ -475,7 +483,7 @@ export function unionNachzugFall(welt, pr, z) {
  * `z.offene` bleibt die ganze Liste (die Nachzug-Sperre fragt nach anderen Kandidaten unterwegs).
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
-export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, budgetMs = BUDGET_MS, ereignis = null } = {}) {
+export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = hoechstens === HOECHSTENS_VORGABE ? ZUG_MERGES_JE_LAUF : hoechstens, trocken = false, budgetMs = BUDGET_MS, ereignis = null } = {}) {
   const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
   const offene = welt.offene()
   const { prs, zeile } = auswahl(offene, ereignis)
@@ -489,9 +497,10 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, trocken = false, b
   let kandidaten = 0
   let ungeprueft = 0
   for (const vor of reihenfolge(vorKandidaten, z.bestandRot)) {
-    if (z.gemergt.length >= z.hoechstens) {
+    const riegel = vor.zugAktiv === true && vor.basis === ZUG ? zugHoechstens : z.hoechstens
+    if (z.gemergt.length >= riegel) {
       // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
-      welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)
+      welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)
       ungeprueft += 1
       continue
     }

@@ -728,7 +728,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)",
         "ersetze": "nachrechnenMain(ghNachrechnen, [String(n)], (t) => meldungen.push(t))",
         "zeile": 266
       }
@@ -743,7 +743,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)",
         "ersetze": "nachrechnenMain(ghNachrechnen, (t) => meldungen.push(t))",
         "zeile": 266
       }
@@ -758,7 +758,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)",
         "ersetze": "nachrechnenMain([String(n)], (t) => meldungen.push(t))",
         "zeile": 266
       }
@@ -773,7 +773,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
-        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))",
+        "suche": "nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)",
         "ersetze": "nachrechnenMain([String(n)], ghNachrechnen)",
         "zeile": 266
       }
@@ -1283,7 +1283,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "z.gemergt.length >= z.hoechstens",
+        "suche": "z.gemergt.length >= riegel",
         "ersetze": "z.gemergt.length > z.hoechstens",
         "zeile": 492
       }
@@ -1298,7 +1298,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "z.gemergt.length >= z.hoechstens",
+        "suche": "z.gemergt.length >= riegel",
         "ersetze": "z.gemergt.length < z.hoechstens",
         "zeile": 492
       }
@@ -1313,7 +1313,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
         "ersetze": "void 0",
         "zeile": 494
       }
@@ -1328,7 +1328,7 @@
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
-        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${z.hoechstens} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
+        "suche": "welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)",
         "ersetze": "welt.zeile()",
         "zeile": 494
       }

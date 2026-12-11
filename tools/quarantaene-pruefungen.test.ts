@@ -44,7 +44,7 @@ function lauf(skript: string | ((wo: string) => string), { dateien = {}, kopien 
     }
     const ziel = typeof skript === 'string' ? join(WURZEL, skript) : skript(wo)
     const env = { ...process.env, AK_ROOT: wo, ...umgebung(wo) }
-    const r = spawnSync(process.execPath, [TSX, ziel], { cwd: wo, env, encoding: 'utf8' })
+    const r = spawnSync(process.execPath, [TSX, ziel], { cwd: wo, env, encoding: 'utf8', timeout: 120_000 })
     return { code: r.status ?? -1, marken: liesMarken(r.stdout).map((m) => m.titleId), aus: `${r.stdout}${r.stderr}` }
   } finally {
     rmSync(wo, { recursive: true, force: true })
@@ -331,7 +331,7 @@ function riegel(liste: number[] | undefined): Lauf {
 // Aufruf-Wächter von tools/quarantaene.mjs: ohne argv[1] darf der Import nicht werfen und main nicht laufen.
 {
   const code = `process.argv = [process.argv[0]]; await import('${pathToFileURL(join(WURZEL, 'tools/quarantaene.mjs')).href}'); console.log('import-ok')`
-  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' })
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8', timeout: 120_000 })
   pruefe('quarantaene.mjs: Import ohne argv[1] wirft nicht', r.status === 0 && r.stdout.includes('import-ok'), `${r.stdout}${r.stderr}`.slice(-400))
 }
 

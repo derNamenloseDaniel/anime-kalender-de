@@ -497,10 +497,10 @@ export function unionNachzugFall(welt, pr, z) {
   return true
 }
 
-/** Die Zeile `ZEIT #n: …` eines PR ins Protokoll (Zeitprotokoll, N-149); ohne gemessenen Schritt keine Zeile. */
+/** Die Zeile `ZEIT #n: …` eines PR ins Protokoll (Zeitprotokoll, N-149); ohne Zeitstand (der PR wurde in diesem Lauf nie gelesen) keine Zeile. */
 function zeigeZeit(welt, z, nummer) {
   const zeiten = z.zeiten.get(nummer)
-  if (zeiten !== undefined && zeiten.size > 0) welt.zeile(zeitZeile(nummer, zeiten, welt.jetzt() - z.start))
+  if (zeiten !== undefined) welt.zeile(zeitZeile(nummer, zeiten, welt.jetzt() - z.start))
 }
 
 /** `pruefeKandidat` für einen PR; ein Abruffehler trifft nur diesen PR (Zeile, unentschieden), nie den ganzen Lauf. Rückgabe wie `pruefeKandidat`. */
@@ -556,12 +556,11 @@ function bearbeite(welt, z, e, zugHoechstens, erste) {
  * ohne (null) ist es Runde 2 über die zurückgestellten. Rückgabe true, wenn ein Merge scheiterte (der Lauf endet dann).
  */
 function mergeRunde(welt, z, liste, zugHoechstens, spaeter) {
-  for (const e of liste) {
+  return liste.some((e) => {
     const r = bearbeite(welt, z, e, zugHoechstens, spaeter !== null)
     if (r === 'spaeter') spaeter.push(e)
-    if (r === 'fehler') return true
-  }
-  return false
+    return r === 'fehler'
+  })
 }
 
 /**

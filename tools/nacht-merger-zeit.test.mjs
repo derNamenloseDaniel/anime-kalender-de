@@ -130,6 +130,26 @@ pruefe('zeitZeile: ohne Schritt nur die Summe', zeitZeile(8, new Map(), 0) === '
   const r = lauf(w, { hoechstens: 2 })
   pruefe('Riegel: 52 und 53 gemergt, 51 bleibt (kein teures Tor)', r.gemergt.join() === '52,53' && reihe(w, /^nachrechnen/) === '52,53', `${r.gemergt} / ${reihe(w, /^nachrechnen/)}`)
   pruefe('Riegel: #51 steht mit Riegelgrund im Protokoll', zeilen(w, /^ÜBERSPRUNGEN #51: Riegel/).length === 1)
+  pruefe('Riegel: #51 wurde gelesen und hat darum seine Zeitzeile', zeilen(w, /^ZEIT #51: lesen 0\.0 s, gesamt 0\.0 s/).length === 1, JSON.stringify(zeilen(w, /^ZEIT/)))
+}
+{
+  // Ein PR, den der Riegel schon vor dem Lesen stoppt, hat keinen Zeitstand und keine ZEIT-Zeile; die Riegelzeile steht trotzdem
+  const w = welt([pr(54), pr(55), pr(56)])
+  lauf(w, { hoechstens: 1 })
+  pruefe('Riegel: nur #54 gelesen und gemergt, #55 und #56 ohne Zeitzeile mit Riegelgrund', zeilen(w, /^ZEIT #/).length === 1 && zeilen(w, /^ÜBERSPRUNGEN #5[56]: Riegel/).length === 2 && reihe(w, /^lesen/) === '54', JSON.stringify(w.log.zeilen))
+}
+{
+  // Riegel auf zug (`zugHoechstens`) gilt in Runde 1 und in Runde 2 für die zurückgestellten
+  const aufZug = (nummer, o) => pr(nummer, { zugAktiv: true, basis: 'zug', zugUeberschneidung: [], ...o })
+  const eins = welt([aufZug(111, { hinterZug: 0, erstellt: '2026-11-01T01:00:00Z' }), aufZug(112, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' })])
+  const r1 = lauf(eins, { hoechstens: 5, zugHoechstens: 1 })
+  pruefe('Zug-Riegel 1: #111 gemergt, #112 mit Riegelgrund (Runde 1)', r1.gemergt.join() === '111' && zeilen(eins, /^ÜBERSPRUNGEN #112: Riegel: höchstens 1 Merges/).length === 1, JSON.stringify(eins.log.zeilen))
+  const zwei = welt([aufZug(114, { hinterZug: 0, erstellt: '2026-11-01T01:00:00Z' }), aufZug(115, { hinterZug: 2, erstellt: '2026-11-01T02:00:00Z' })])
+  const r2 = lauf(zwei, { hoechstens: 5, zugHoechstens: 2 })
+  pruefe('Zug-Riegel 2: beide gemergt, der zurückgestellte #115 in Runde 2 noch innerhalb des Riegels', r2.gemergt.join() === '114,115', r2.gemergt.join())
+  const drei = welt([aufZug(117, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' }), aufZug(118, { hinterZug: 2, erstellt: '2026-11-01T01:00:00Z' })])
+  const r3 = lauf(drei, { hoechstens: 5, zugHoechstens: 1 })
+  pruefe('Zug-Riegel 1: der zurückgestellte #118 trifft in Runde 2 auf den Riegel', r3.gemergt.join() === '117' && zeilen(drei, /^ÜBERSPRUNGEN #118: Riegel: höchstens 1 Merges/).length === 1 && zeilen(drei, /^ZEIT #118:/).length === 1, JSON.stringify(drei.log.zeilen))
 }
 
 {

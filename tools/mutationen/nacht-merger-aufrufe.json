@@ -1105,7 +1105,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken, prs)",
         "ersetze": "sammleVorKandidaten(trocken, welt, prs)",
-        "zeile": 583
+        "zeile": 582
       }
     ],
     "tests": [
@@ -1120,7 +1120,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken, prs)",
         "ersetze": "sammleVorKandidaten(trocken, prs)",
-        "zeile": 583
+        "zeile": 582
       }
     ],
     "tests": [
@@ -1135,7 +1135,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken, prs)",
         "ersetze": "sammleVorKandidaten(welt, prs)",
-        "zeile": 583
+        "zeile": 582
       }
     ],
     "tests": [
@@ -1150,7 +1150,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken, prs)",
         "ersetze": "sammleVorKandidaten(trocken, trocken, prs)",
-        "zeile": 583
+        "zeile": 582
       }
     ],
     "tests": [
@@ -1165,7 +1165,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "sammleVorKandidaten(welt, trocken, prs)",
         "ersetze": "sammleVorKandidaten(welt, welt, prs)",
-        "zeile": 583
+        "zeile": 582
       }
     ],
     "tests": [
@@ -1208,7 +1208,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(z.bestandRot, vorKandidaten)",
-        "zeile": 591
+        "zeile": 590
       }
     ],
     "tests": [
@@ -1223,7 +1223,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(z.bestandRot)",
-        "zeile": 591
+        "zeile": 590
       }
     ],
     "tests": [
@@ -1238,7 +1238,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(vorKandidaten)",
-        "zeile": 591
+        "zeile": 590
       }
     ],
     "tests": [
@@ -1253,7 +1253,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(z.bestandRot, z.bestandRot)",
-        "zeile": 591
+        "zeile": 590
       }
     ],
     "tests": [
@@ -1268,7 +1268,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "reihenfolge(vorKandidaten, z.bestandRot)",
         "ersetze": "reihenfolge(vorKandidaten, vorKandidaten)",
-        "zeile": 591
+        "zeile": 590
       }
     ],
     "tests": [
@@ -1491,7 +1491,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
         "ersetze": "void 0",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [
@@ -1506,7 +1506,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)",
         "ersetze": "welt.zeile()",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [
@@ -1521,7 +1521,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "trocken ? 'wären gemergt' : 'gemergt'",
         "ersetze": "trocken ? 'gemergt' : 'wären gemergt'",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [
@@ -1536,7 +1536,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''",
         "ersetze": "ungeprueft > 0 ? '' : `, ${ungeprueft} nach dem Riegel nicht geprüft`",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [
@@ -1551,7 +1551,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft > 0",
         "ersetze": "ungeprueft >= 0",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [
@@ -1566,7 +1566,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "ungeprueft > 0",
         "ersetze": "ungeprueft <= 0",
-        "zeile": 598
+        "zeile": 597
       }
     ],
     "tests": [

@@ -254,6 +254,8 @@ pruefe('Handeinträge nur für Vol. 1 und 3: Vol. 2 bekommt seinen Termin (15.01
 const ohneVol = (extra: Partial<GespeicherterVorschlag>) => discVon('Bocchi the Rock!', { artikelId: '1060934', veroeffentlicht: '2026-10-20', datum: '2026-11-06', ...extra })
 const ersterBand = bandLauf([ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!«, das die ersten vier Episoden enthält, erscheint am 6. November 2026.' })], [bandHand(1, '2026-09-04')])
 pruefe('der Titel nennt keinen Band, der Satz „Das erste Volume“ schon: Handeintrag Vol. 1 hat ihn', ersterBand.releases.length === 0 && ersterBand.gezaehlt.schonBelegt === 1, ersterBand.gezaehlt)
+const volImSatz = bandLauf([ohneVol({ zitat: 'Bocchi the Rock! Vol. 1 erscheint am 6. November 2026.' })], [bandHand(1, '2026-09-04')])
+pruefe('der Satz nennt „Vol. 1“ ohne Zusatz: derselbe Band, kein zweiter Termin', volImSatz.releases.length === 0 && volImSatz.gezaehlt.schonBelegt === 1, volImSatz.gezaehlt)
 const zweiBaende = bandLauf([ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!« erscheint am 6. November 2026, das zweite Volume folgt.' })], [bandHand(1, '2026-09-04')])
 pruefe('der Satz nennt zwei Bände: kein Band geraten, der Termin bleibt (Handeintrag blockiert nicht)', zweiBaende.releases.length === 1, zweiBaende.gezaehlt)
 const handAnderesWerk = bandLauf([bandNeu], [{ ...bandHand(1, '2026-12-18'), titleId: 7 }])

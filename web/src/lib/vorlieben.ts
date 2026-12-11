@@ -1,4 +1,5 @@
 import { EMPTY_FILTERS, emptyLists, type FilterState } from './filters.ts'
+import { speicherLesen } from './speicher.ts'
 
 /**
  * **Die Schnellfilter sind Vorlieben, je Ansicht ein Speicher** (Daniel, 02.10.2026; getrennt am 22.11.2026): Sie bleiben im
@@ -44,8 +45,8 @@ const LEER: Vorlieben = {
 }
 
 function rohLesen(a: Ansicht): Partial<Vorlieben> {
-  const eigen = localStorage.getItem(schluessel(a))
-  return JSON.parse(eigen ?? localStorage.getItem(ALT) ?? '{}') as Partial<Vorlieben>
+  const eigen = speicherLesen(schluessel(a))
+  return JSON.parse(eigen ?? speicherLesen(ALT) ?? '{}') as Partial<Vorlieben>
 }
 
 export function vorliebenLesen(ansicht: Ansicht): Vorlieben {

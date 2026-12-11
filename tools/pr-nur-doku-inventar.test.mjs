@@ -31,6 +31,7 @@ assert.match(fundzeile("sh('git grep -l x -- docs')") ?? '', /git grep/, 'git gr
 assert.match(fundzeile("const h2 = 'docs/konzept/a.md'") ?? '', /konzept/, 'docs/konzept im Code')
 assert.match(fundzeile("const h3 = '.claude/baum/bauen'") ?? '', /baum/, 'Wissensbaum im Code')
 assert.match(fundzeile('const k = 1\nconst l = "docs"\n') ?? '', /"docs"/, 'Doppelte Anführungszeichen, spätere Zeile')
+assert.equal(fundzeile("const a1 = 1\nconst e1 = join(wurzel, 'docs')  \nconst z1 = 2\n"), "const e1 = join(wurzel, 'docs')", 'die Fundzeile ist genau die Zeile, getrimmt')
 // fundzeile: kein Treffer
 assert.equal(fundzeile("const m = './lib/patchnotes.ts' // nur ein Name, kein Import\n"), null, 'Modulname ohne Import zählt nicht')
 assert.equal(fundzeile('// docs/wissen/betrieb.md steht nur im Kommentar\nconst h = 1\n'), null, 'Kommentar allein zählt nicht')

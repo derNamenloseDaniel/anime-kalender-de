@@ -38,7 +38,7 @@ export function fundzeile(text) {
   return null
 }
 
-const quelle = (eintrag) => eintrag.match(/(\S+\.(?:ts|mts|mjs|cjs|js))/)?.[1] ?? null
+const quelle = (eintrag) => eintrag.match(/\S+\.(?:ts|mts|mjs|cjs|js)/)?.[0] ?? null
 const zeilen = (wurzel, pfad) => readFileSync(join(wurzel, pfad), 'utf8').split('\n').filter((z) => z.trim() && !z.startsWith('#'))
 
 /** Alle Prüfungen mit Art und Quelldatei, ohne Dubletten; Einträge ohne vorhandene Datei werden übersprungen. */

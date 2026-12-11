@@ -78,7 +78,8 @@ assert.equal(betrifftPatchnotes([f('data/patchnotes-x/a.yaml')]), false, 'Namens
 const alle = [...DOKU_PRUEFUNGEN, ...DOKU_AUSNAHMEN]
 assert.ok(DOKU_PRUEFUNGEN.length >= 10 && DOKU_AUSNAHMEN.length >= 10, 'beide Listen sind gefüllt')
 assert.equal(new Set(alle.map((e) => e.pfad)).size, alle.length, 'ein Pfad steht in genau einer Liste, einmal')
-for (const e of alle) assert.ok(typeof e.grund === 'string' && e.grund.length >= 20, `Begründung fehlt: ${e.pfad}`)
+for (const e of alle) assert.ok(typeof e.grund === 'string' && e.grund.length >= 20 && e.grund.includes(' '), `Begründung fehlt oder ist kein Satz: ${e.pfad}`)
+assert.ok(alle.every((e) => /^[\w.-]+(\/[\w.-]+)+$/.test(e.pfad)), 'jeder Eintrag nennt einen Dateipfad, kein Sammler-Argument ist verrutscht')
 for (const e of DOKU_PRUEFUNGEN) assert.ok(['docs', 'patchnotes', 'skills', 'alles'].includes(e.liest), `liest unbekannt: ${e.pfad}`)
 
 // Echter Aufruf gegen Wegwerf-Repos

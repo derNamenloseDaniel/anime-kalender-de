@@ -7,6 +7,8 @@ Weg trägt. **Nichts davon ist in den Bau eingehängt**; der Code liegt in `pipe
 und `pipeline/lib/aussagen*.ts`, die Zusicherungen in `pipeline/check-sammelartikel.ts`, die Ausgabe in
 `data/proposals/aussagen.json` (ohne Handlungstexte, siehe Rechte).
 
+**Stand 11.12.2026:** Der Leser läuft weiter im Vorschlagsmodus, aber der Bau liest `data/proposals/aussagen.json` seit PR 6057: `pipeline/bau/claude-termine.ts:26` stellt die Aussagen als Schatten neben Claudes Vorschläge (Protokoll `data/proposals/anime2you-leser-schatten.json`); scharf, also als Termine, werden sie nur mit `ANIME2YOU_LESER_SCHARF=1` (Vorgabe aus, kein Treffer unter `.github`; Abschnitt „Leser-Aussagen neben Claude“ in `quellen.md`). Abschnitte „Vorschlagslauf“ und „Leser erweitert“ unten beschreiben den Vorschlagslauf davor. Die Bausteine liegen heute so: Aussage und `konfidenz()` in `pipeline/lib/aussagen.ts:164`, `ordneZu` in `pipeline/lib/aussagen-zuordnung.ts:179`, `bestandZu()` in `pipeline/lib/aussagen-abgleich.ts:63` (nicht mehr in `sammelartikel-poc.ts`), der Lauf in `pipeline/lib/sammelartikel-lauf.ts` (`aussagenAusAnime2You`, Zeile 190), die Zusicherungen in `pipeline/check-sammelartikel.ts` und `pipeline/check-sammelartikel-tabellen.ts`. Zahlen und Tabellen unten sind der Lauf vom 08.10.2026 und bleiben Geschichte.
+
 Aufruf: `npx tsx pipeline/sammelartikel-poc.ts --roh <Ordner mit HTML-Kopien>` (ohne Kopie holt er live;
 Anime2You per `fetch`, Crunchyroll per Playwright). Alle Zahlen unten: Lauf vom 08.10.2026 gegen
 `public/data/*` vom Stand `e18cb9e74`.
@@ -30,7 +32,7 @@ Anime2You per `fetch`, Crunchyroll per Playwright). Alle Zahlen unten: Lauf vom 
    desselben Jahres neben dem AniList-Titel fällt weg. Was nicht eindeutig ist, bleibt **offen** mit Grund und
    Kandidaten; ein Zusatz, der keine Staffel benennt („Staffel 4 bis 8", „Episode 121 bis 240",
    „Sonderfolgen"), wird zum `vorbehalt` an der Zuordnung.
-3. **Abgleichen** (`sammelartikel-poc.ts`, `bestandZu()`): `bekannt` (Release desselben Anbieters am
+3. **Abgleichen** (`bestandZu()`, Stand 11.12.2026 in `lib/aussagen-abgleich.ts`, am 08.10.2026 in `sammelartikel-poc.ts`): `bekannt` (Release desselben Anbieters am
    selben Tag bzw. Ankündigung/Synchro-Beleg vorhanden), `abweichend` (anderer Tag), `neu`.
 
 Kein Schritt braucht ein Sprachmodell: Die Artikel folgen einer festen Vorlage (Kopfzeile in Guillemets,
@@ -146,6 +148,7 @@ Nötig oder hilfreich, heute an einen Menschen zu geben (im Korpus 8 von 221 Aus
    (`sammelartikelNachholen`), `releasesAus` bekommt die Aussagen als Vorschläge; `ordneZu` arbeitet im Bau
    mit der `jpStart`-Karte aus `bau/02-titel.ts` statt mit `franchises.json`. Umbau und Verhaltensänderung
    getrennt: erst der Leser mit Bau-Vergleich (`tools/bau-vergleich.mjs`), dann die Übernahme.
+   *Stand 11.12.2026: so nicht gebaut, anders gelöst.* `scrape-anime2you.ts` importiert weiter `leseSammelartikel` (Zeile 29, Aufruf Zeile 223); `aussagenAusAnime2You` läuft nur im Vorschlagslauf (`lib/sammelartikel-lauf.ts:190`; `git grep -n "aussagenAusAnime2You" origin/zug -- pipeline/bau` ist leer). Die Übernahme ging stattdessen über `termineAusClaude` (`pipeline/bau/claude-termine.ts`, Schatten und Schalter `ANIME2YOU_LESER_SCHARF`, siehe oben). Die Analyse dazu steht in `daniel-zum-abarbeiten/berichte/2026-12/anime2you-automatisch-2026-12-05.md`.
 6. **Wiederlesen bei Änderung**: Crunchyroll pflegt den Lineup-Artikel nach (`dateModified` 05.10. bei
    Veröffentlichung 15.09.), Anime2You trägt Titel nach (`modified` in der REST-Antwort). Gelesen wird, wenn
    sich das Änderungsdatum bewegt — dieselbe Regel wie in `belege-lesen.ts`.

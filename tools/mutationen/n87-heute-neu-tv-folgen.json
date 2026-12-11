@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "alte Fehlerzeile: folgen aus episodeCount", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "...folgenAngabe(r.schedule), quelle", "ersetze": "folgen: r.schedule?.episodeCount || null, quelle", "zeile": 146 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "Weiche TV immer aus", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "if (schedule?.episodeCountNurGesichtet) {", "ersetze": "if (false) {", "zeile": 132 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "Weiche TV immer an", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "if (schedule?.episodeCountNurGesichtet) {", "ersetze": "if (true) {", "zeile": 132 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "gesichtet = Spanne statt Anzahl", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "gesichtet: nummern.length,", "ersetze": "gesichtet: schedule.episodeCount,", "zeile": 134 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "bisFolge Minimum statt Maximum", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "Math.max(...nummern)", "ersetze": "Math.min(...nummern)", "zeile": 134 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "bisFolge ohne Rückfall auf episodeCount", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "nummern.length ? Math.max(...nummern) : schedule.episodeCount || null", "ersetze": "Math.max(...nummern)", "zeile": 134 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "normaler Termin: folgen null", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "return { folgen: schedule?.episodeCount || null }", "ersetze": "return { folgen: null }", "zeile": 136 }], "tests": ["node tools/heute-neu.test.mjs"] },
+  { "name": "normaler Termin: Feld heißt gesichtet", "aenderungen": [{ "datei": "tools/heute-neu.mjs", "suche": "return { folgen: schedule?.episodeCount || null }", "ersetze": "return { gesichtet: schedule?.episodeCount || null }", "zeile": 136 }], "tests": ["node tools/heute-neu.test.mjs"] }
+]

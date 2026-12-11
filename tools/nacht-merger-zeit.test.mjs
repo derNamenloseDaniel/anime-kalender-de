@@ -8,6 +8,7 @@
  */
 import { lauf } from './nacht-merger.mjs'
 import { zeitZeile } from './nacht-merger-zeit.mjs'
+import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)
@@ -131,6 +132,35 @@ pruefe('zeitZeile: ohne Schritt nur die Summe', zeitZeile(8, new Map(), 0) === '
   pruefe('Riegel: #51 steht mit Riegelgrund im Protokoll', zeilen(w, /^ÜBERSPRUNGEN #51: Riegel/).length === 1)
 }
 
+{
+  // Grenze: schon ein Commit hinter der Spitze zählt als absehbar langsam, null nicht
+  const w = welt([pr(36, { hinterZug: 1 }), pr(37, { hinterZug: 0 })])
+  lauf(w, { hoechstens: 5 })
+  pruefe('Reihenfolge: hinterZug 1 wird zurückgestellt, hinterZug 0 nicht (37 vor 36)', reihe(w, /^nachrechnen/) === '37,36', reihe(w, /^nachrechnen/))
+}
+{
+  // Zurückgestellter PR auf zug: nach einem Merge des Laufs wird sein zug-Stand frisch gelesen (zweites Lesen), ohne Merge nicht
+  const aufZug = (nummer, o) => pr(nummer, { zugAktiv: true, basis: 'zug', zugUeberschneidung: [], ...o })
+  const mit = welt([aufZug(102, { hinterZug: 3, erstellt: '2026-11-01T01:00:00Z' }), aufZug(101, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' })])
+  const r = lauf(mit, { hoechstens: 5 })
+  pruefe('Zug: der zurückgestellte #102 wird nach dem Merge von #101 erneut gelesen (2 Lesezugriffe), #101 einmal', r.gemergt.join() === '101,102' && reihe(mit, /^lesen/) === '102,101,102', `${r.gemergt} / ${reihe(mit, /^lesen/)}`)
+  const ohne = welt([aufZug(103, { hinterZug: 3 })])
+  lauf(ohne, { hoechstens: 5 })
+  pruefe('Zug: ohne Merge dazwischen bleibt es beim einen Lesen des zurückgestellten PR', reihe(ohne, /^lesen/) === '103' && ohne.log.gemergt.join() === '103', reihe(ohne, /^lesen/))
+  const zeit = welt([aufZug(102, { hinterZug: 3, erstellt: '2026-11-01T01:00:00Z' }), aufZug(101, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' })], { dauer: { lesen: 1000 } })
+  lauf(zeit, { hoechstens: 5 })
+  pruefe('Zug: die zwei Lesezugriffe von #102 stehen summiert in der Zeitzeile (lesen 2.0 s bei 1.0 s je Zugriff)', zeilen(zeit, /^ZEIT #102: lesen 2\.0 s,/).length === 1 && zeilen(zeit, /^ZEIT #101: lesen 1\.0 s,/).length === 1, JSON.stringify(zeit.log.zeilen.filter((t) => /^ZEIT/.test(t))))
+  // Nur beide Merkmale zusammen (Schalter gelegt und Basis zug) lösen das zweite Lesen aus
+  for (const [nummer, o] of [[106, { zugAktiv: true, basis: 'main', labels: [AUSNAHME_LABEL] }], [108, { zugAktiv: false, basis: 'zug' }]]) {
+    const halb = welt([pr(nummer, { hinterZug: 3, erstellt: '2026-11-01T01:00:00Z', ...o }), pr(nummer + 1, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' })])
+    lauf(halb, { hoechstens: 5 })
+    pruefe(`Zug: nur ${JSON.stringify(o)} reicht für kein zweites Lesen`, reihe(halb, /^lesen/) === `${nummer},${nummer + 1}`, reihe(halb, /^lesen/))
+  }
+  const keinZug = welt([pr(105, { hinterZug: 3, erstellt: '2026-11-01T01:00:00Z' }), pr(104, { hinterZug: 0, erstellt: '2026-11-01T02:00:00Z' })])
+  lauf(keinZug, { hoechstens: 5 })
+  pruefe('Ohne zug-Basis kein zweites Lesen (hinterZugFeld ist dort leer)', reihe(keinZug, /^lesen/) === '105,104', reihe(keinZug, /^lesen/))
+}
+
 // --- Abruffehler überspringt nur diesen PR -----------------------------------------------------------------------------
 for (const [schritt, nummern] of [['nachrechnen', [61]], ['status', [61]], ['anker', [61]], ['lesen', [61]]]) {
   const w = welt([pr(61), pr(62), pr(63)], { wirft: { [schritt]: nummern } })
@@ -138,6 +168,11 @@ for (const [schritt, nummern] of [['nachrechnen', [61]], ['status', [61]], ['ank
   pruefe(`Fehler bei ${schritt}: #62 und #63 werden trotzdem gemergt`, r.gemergt.join() === '62,63', r.gemergt.join())
   pruefe(`Fehler bei ${schritt}: #61 nicht gemergt, mit Zeile „Abruf fehlgeschlagen“ oder „nicht möglich“ und Erste-Zeile-Grund`, w.log.gemergt.includes(61) === false && zeilen(w, /^ÜBERSPRUNGEN #61: .*(Abruf fehlgeschlagen|nicht möglich).*HTTP 502/).length === 1, JSON.stringify(zeilen(w, /#61/)))
   pruefe(`Fehler bei ${schritt}: kein Lauf-Abbruch (Schlusszeile da, Fehlerzahl 0)`, r.fehler === 0 && zeilen(w, /^Nacht-Merger: 2 gemergt, 0 Fehler/).length === 1, JSON.stringify(w.log.zeilen.at(-1)))
+}
+for (const schritt of ['nachrechnen', 'lesen']) {
+  const w = welt([pr(66), pr(67)], { wirft: { [schritt]: [66, 67] } })
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe(`Fehler bei ${schritt} in jedem PR: nichts gemergt, beide unentschieden, Stillstand-Warnung statt Abbruch`, r.gemergt.length === 0 && r.stillstand === true && zeilen(w, /^::warning::.*#66, #67/).length === 1, JSON.stringify(w.log.zeilen.slice(-2)))
 }
 {
   // Kopfabfrage wirft: dasselbe
@@ -163,15 +198,16 @@ for (const [schritt, nummern] of [['nachrechnen', [61]], ['status', [61]], ['ank
   }
   const r = lauf(w, { hoechstens: 5 })
   pruefe('Zeitgrenze: #81 nicht gemergt, Grund „Zeitgrenze je PR“', r.gemergt.join() === '82' && zeilen(w, /^ÜBERSPRUNGEN #81: Zeitgrenze je PR \(180 s\) überschritten/).length === 1, JSON.stringify(w.log.zeilen))
-  pruefe('Zeitgrenze: knapp darunter (179 s) wird noch gemergt', (() => {
-    const v = welt([pr(83)])
+  // Grenzen: bis einschließlich 180 s gemergt (genau 180 s und 179 s), erst darüber (181 s) übersprungen
+  for (const [nummer, ms, soll] of [[83, 179_000, true], [84, 180_000, true], [85, 181_000, false]]) {
+    const v = welt([pr(nummer)])
     const a = v.ankerRot
     v.ankerRot = (p) => {
-      v.warte(179_000)
+      v.warte(ms)
       return a(p)
     }
-    return lauf(v, { hoechstens: 5 }).gemergt.join() === '83'
-  })())
+    pruefe(`Zeitgrenze: ${ms / 1000} s Ankerprüfung ${soll ? 'wird noch gemergt' : 'wird übersprungen'}`, (lauf(v, { hoechstens: 5 }).gemergt.join() === String(nummer)) === soll)
+  }
 }
 
 // --- Ankerprüfung: dauerhaft unklar nicht wiederholen ---------------------------------------------------------------------

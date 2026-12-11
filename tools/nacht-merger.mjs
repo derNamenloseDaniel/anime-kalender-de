@@ -25,7 +25,7 @@ import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
-import { PR_LIMIT_MS, messe, neueZeiten, ohneBauWarten, zeitZeile } from './nacht-merger-zeit.mjs'
+import { PR_LIMIT_MS, messe, neueZeiten, summe, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -173,7 +173,7 @@ function toreVorMerge(welt, pr, z) {
   if (status !== null) return status
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
-  if (ohneBauWarten(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
+  if (summe(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
   const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
@@ -291,7 +291,6 @@ function pruefeKandidat(welt, pr, z) {
     urteil = kandidat(voll)
   }
   z.gelesen.set(pr.nummer, voll)
-  z.hinterZug = z.hinterZug.filter((w) => w.pr.nummer !== pr.nummer) // ein zweites Lesen nach einem Merge ersetzt das erste
   if (urteil.kandidat) return { ...voll, grund: urteil.grund }
   if (urteil.hinterZug === true) z.hinterZug.push({ pr: voll, grund: urteil.grund })
   else welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${urteil.grund}`)
@@ -553,6 +552,19 @@ function bearbeite(welt, z, e, zugHoechstens, erste) {
 }
 
 /**
+ * Eine Runde über `liste` ({ vor }-Einträge): `bearbeite` je PR; mit `spaeter` (Liste) kommen absehbar langsame Bereite dorthin statt an die teuren Tore (Runde 1),
+ * ohne (null) ist es Runde 2 über die zurückgestellten. Rückgabe true, wenn ein Merge scheiterte (der Lauf endet dann).
+ */
+function mergeRunde(welt, z, liste, zugHoechstens, spaeter) {
+  for (const e of liste) {
+    const r = bearbeite(welt, z, e, zugHoechstens, spaeter !== null)
+    if (r === 'spaeter') spaeter.push(e)
+    if (r === 'fehler') return true
+  }
+  return false
+}
+
+/**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
  *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
@@ -576,17 +588,8 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   // Runde 1: billige Bereitschaftsprüfung (Lesen) je PR in Merge-Reihenfolge; nicht Bereite kosten kein teures Tor, absehbar langsame Bereite (`erwartetLangsam`)
   // werden zurückgestellt. Runde 2: die zurückgestellten, wie bisher mit frischem Lesen nach einem Merge.
   const spaeter = []
-  for (const vor of reihenfolge(vorKandidaten, z.bestandRot)) {
-    const e = { vor }
-    const r = bearbeite(welt, z, e, zugHoechstens, true)
-    if (r === 'spaeter') spaeter.push(e)
-    fehler += r === 'fehler' ? 1 : 0
-    if (fehler > 0) break
-  }
-  for (const e of fehler > 0 ? [] : spaeter) {
-    fehler += bearbeite(welt, z, e, zugHoechstens, false) === 'fehler' ? 1 : 0
-    if (fehler > 0) break
-  }
+  const erste = reihenfolge(vorKandidaten, z.bestandRot).map((vor) => ({ vor }))
+  if (mergeRunde(welt, z, erste, zugHoechstens, spaeter) || mergeRunde(welt, z, spaeter, zugHoechstens, null)) fehler += 1
   const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
   const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG

@@ -21,14 +21,13 @@ export function messe(welt, zeiten, schritt, f) {
   }
 }
 
-/** Summe der Tor-Schritte ohne Warten auf den Bestandsbau (für `PR_LIMIT_MS`). */
-export const ohneBauWarten = (zeiten) => [...zeiten].filter(([s]) => s !== 'bau').reduce((a, [, ms]) => a + ms, 0)
+/** Summe aller bisher gemessenen Schritte eines PR (ms); vor dem Bau-Schritt ist das die Dauer ohne das Warten auf den Bestandsbau (für `PR_LIMIT_MS`). */
+export const summe = (zeiten) => [...zeiten.values()].reduce((a, ms) => a + ms, 0)
 
 const sek = (ms) => `${(ms / 1000).toFixed(1)} s`
 
 /** Protokollzeile eines PR: `ZEIT #n: lesen 1.0 s, nachrechnen 8.0 s, …, gesamt 20.0 s, seit Laufbeginn 95.0 s`. */
 export function zeitZeile(nummer, zeiten, seitStartMs) {
   const teile = [...zeiten].map(([s, ms]) => `${s} ${sek(ms)}`)
-  const gesamt = [...zeiten].reduce((a, [, ms]) => a + ms, 0)
-  return `ZEIT #${nummer}: ${teile.length > 0 ? `${teile.join(', ')}, ` : ''}gesamt ${sek(gesamt)}, seit Laufbeginn ${sek(seitStartMs)}`
+  return `ZEIT #${nummer}: ${teile.length > 0 ? `${teile.join(', ')}, ` : ''}gesamt ${sek(summe(zeiten))}, seit Laufbeginn ${sek(seitStartMs)}`
 }

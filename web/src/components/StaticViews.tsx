@@ -10,7 +10,8 @@ import {
   getSyncToken,
   useNewsletterVerbindung
 } from '../lib/newsletterSync.ts'
-import { AdminPanel, readAdminToken } from './AdminPanel.tsx'
+import { readAdminToken } from '../lib/admin-token.ts'
+import { AdminPanel } from './AdminPanel.tsx'
 import { Button, SectionTitle } from './ui.tsx'
 import { PushTest } from './PushTest.tsx'
 import type { AbmeldeState } from './AboBeenden.tsx'

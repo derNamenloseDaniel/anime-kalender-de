@@ -39,7 +39,7 @@ if (!existsSync(fern) || !existsSync(arbeit)) {
 
 /*
   Ein Block ist ein Beleg samt den Kommentarzeilen davor: der Abschnittskopf „# --- Aus dem Browser gemeldet …“
-  gehört zum Beleg dahinter (`tools/poc-urteil/beobachtungen.mjs` liest ihn) und kommt mit ihm. Reine Kommentarblöcke
+  gehört zum Beleg dahinter und kommt mit ihm. Reine Kommentarblöcke
   am Dateiende zählen nicht.
 */
 const bloecke = (text) => {

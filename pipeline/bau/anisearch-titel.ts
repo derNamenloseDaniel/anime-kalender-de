@@ -4,6 +4,7 @@ import { ladeAnisearchAbruf } from '../lib/anisearch-verworfen.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ohneSynchroVonHand } from './ohne-beleg.ts'
+import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import type { DubConfidence, Title } from '../../shared/types.ts'
 import { anisearchHand } from './grundlagen.ts'
 import { anisearchKatalogPaare } from '../lib/anisearch-katalog-ids.ts'
@@ -114,10 +115,11 @@ export function dubNurHinterToggle(hauptbestand: Set<number>, heute: string, aus
  * noch einen dokumentierten Grund hat (noch nicht gestartet, Handurteil „keine Synchro"). Ein geplanter Dub (p) ohne Grund (auch `angekuendigt` zählt) wird gemeldet,
  * nicht hart geprüft: Er kann seit Jahren offen sein (Servamp-Film 2018).
  */
-export function anisearchUmgezogenInBestand(hauptbestand: Set<number>, hinterToggle: Set<number>, angekuendigt: Set<number> = new Set()): Set<number> {
+export function anisearchUmgezogenInBestand(hauptbestand: Set<number>, hinterToggle: Set<number>, angekuendigt: Set<number> = new Set(), zurueck: number[] = ladeQuarantaene().map((e) => e.titleId), eintraege: Record<string, Eintrag> = alle(), zuordnung: Zuordnung = zuordnungen()): Set<number> {
   const katalog = ladeKatalogEintraege()
-  const abseits = dubNurHinterToggle(hauptbestand, todayIso(), ohneSynchroVonHand(), zuordnungen(), alle(), angekuendigt)
-  const hart = abseits.filter((id) => alle()[id]?.dub !== 'p')
+  /* Ein zurückgestellter Titel (Quarantäne) fehlt mit Grund im Hauptbestand; sonst bräche jeder Neubau ab, dessen Titel eine aniSearch-Seite mit Deutsch trägt (Lauf 48669247112: Titel 199112 ↔ Seite 20905). */
+  const abseits = dubNurHinterToggle(hauptbestand, todayIso(), new Set([...ohneSynchroVonHand(), ...zurueck]), zuordnung, eintraege, angekuendigt)
+  const hart = abseits.filter((id) => eintraege[id]?.dub !== 'p')
   if (hart.length) throw new Error(`${hart.length} aniSearch-Einträge mit vertontem oder abgebrochenem Deutsch (d/c) stehen nicht im Hauptbestand und haben keinen Grund: ${hart.slice(0, 10).join(', ')}`)
   if (abseits.length > hart.length) warn(`${abseits.length - hart.length} aniSearch-Einträge mit geplantem Deutsch (p) stehen nicht im Hauptbestand: ${abseits.filter((id) => !hart.includes(id)).slice(0, 10).join(', ')}`)
   return anisearchUmgezogen(hauptbestand, new Set([...hinterToggle, ...katalog.map((e) => e.id)]))

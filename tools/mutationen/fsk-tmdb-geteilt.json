@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Kontrolle: unmutiert",
+  "aenderungen": [],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts", "npx tsx pipeline/check-fsk-franchise.ts", "npx tsx pipeline/check-fsk-kopf-hinweis.ts", "npx tsx pipeline/check-fsk-kopf-render.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-wege-abschluss.ts:75 Aufruf im Abschluss entfernt",
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "  uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })\n", "ersetze": "", "zeile": 75 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-wege-abschluss.ts:75 releases nicht weitergereicht",
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })", "ersetze": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig })", "zeile": 75 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:15 Mengenbedingung weg",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "!mehrdeutig.has(String(titelId)) || ", "ersetze": "", "zeile": 15 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:15 Filmbedingung weg (Serien zählen)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "mein?.kind !== 'movie' || ", "ersetze": "", "zeile": 15 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:16 Art ignoriert (Serie derselben Nummer zählt mit)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "e?.kind === 'movie' && e.tmdbId === mein.tmdbId", "ersetze": "e.tmdbId === mein.tmdbId", "zeile": 16 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:17 Mindestgröße 2 auf 1",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "gruppe.length < 2", "ersetze": "gruppe.length < 1", "zeile": 17 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:17 Widerspruch gilt nicht (nur fehlender Wert)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "gruppe.some((e) => e.fsk !== mein.fsk)", "ersetze": "gruppe.some((e) => e.fsk === undefined)", "zeile": 17 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:17 fehlender Wert gilt nicht (nur Widerspruch)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "gruppe.some((e) => e.fsk !== mein.fsk)", "ersetze": "gruppe.some((e) => e.fsk !== undefined && e.fsk !== mein.fsk)", "zeile": 17 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:18 Stufenprüfung weg",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "FSK_STUFEN.includes(mein.fsk) ? mein.fsk : undefined", "ersetze": "mein.fsk", "zeile": 18 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:35 eigene Freigabe wird überschrieben",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "if (t.fsk !== undefined || amTermin.has(t.id)) continue", "ersetze": "if (amTermin.has(t.id)) continue", "zeile": 35 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:35 Freigabe am Termin zählt nicht",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "if (t.fsk !== undefined || amTermin.has(t.id)) continue", "ersetze": "if (t.fsk !== undefined) continue", "zeile": 35 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts:39 Kennzeichnung fehlt",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-tmdb-geteilt.ts", "suche": "    t.fskQuelle = 'tmdb-geteilt'\n", "ersetze": "", "zeile": 39 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-justwatch.ts:28 Abgleich mit TMDB-Wert weg",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-justwatch.ts", "suche": "if (tmdbFsk(t.id) !== t.fsk) fehler.push", "ersetze": "if (false) fehler.push", "zeile": 28 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-justwatch.ts:27 Ausnahme tmdb-geteilt weg",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-justwatch.ts", "suche": "if (t.fskQuelle === 'tmdb-geteilt') {", "ersetze": "if (false) {", "zeile": 27 }],
+  "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
+ },
+ {
+  "name": "shared/empfehlung-pool.ts:123 abgeleiteter Wert wird empfohlen",
+  "aenderungen": [{ "datei": "shared/empfehlung-pool.ts", "suche": " || t.fskQuelle === 'tmdb-geteilt'", "ersetze": "", "zeile": 123 }],
+  "tests": ["npx tsx pipeline/check-fsk-franchise.ts"]
+ },
+ {
+  "name": "web/src/lib/fsk-hinweis.ts:15 kein ≈ bei tmdb-geteilt",
+  "aenderungen": [{ "datei": "web/src/lib/fsk-hinweis.ts", "suche": "['franchise', 'tmdb-geteilt']", "ersetze": "['franchise']", "zeile": 15 }],
+  "tests": ["npx tsx pipeline/check-fsk-kopf-hinweis.ts", "npx tsx pipeline/check-fsk-kopf-render.ts"]
+ },
+ {
+  "name": "web/src/lib/fsk-hinweis.ts:11 Hinweis wie Anbieter",
+  "aenderungen": [{ "datei": "web/src/lib/fsk-hinweis.ts", "suche": "'tmdb-geteilt': 'antwort.fskTmdbGeteilt'", "ersetze": "'tmdb-geteilt': 'antwort.fskAnbieter'", "zeile": 11 }],
+  "tests": ["npx tsx pipeline/check-fsk-kopf-hinweis.ts"]
+ }
+]

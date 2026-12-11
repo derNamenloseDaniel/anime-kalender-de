@@ -470,3 +470,15 @@
       dubRanges: [{ from: 1, to: 1, dub: true }]
   sources:
     - https://shop.freenet-video.de/aura-koga-maryuins-last-war-mo43752638
+
+# Die unerzählte Geschichte von Infamomo (Kurzfilm der Pokémon Company, Januar 2024): das ganze Video steht auf dem
+# Kanal „Offizieller Pokémon Youtube Kanal“ (@Pokemonoffiziell), der in `data/curated/youtube-kanaele-deutsch.yaml` als
+# durchgehend deutsch geführt wird. oEmbed am 11.12.2026: Titel „Die unerzählte Geschichte von Infamomo“,
+# author_name „Offizieller Pokémon Youtube Kanal“ (Kanal-Regel, Lehre 108).
+- anilistId: 10019036
+  title: "Die unerzählte Geschichte von Infamomo"
+  streams:
+    - platform: youtube
+      url: https://www.youtube.com/watch?v=_WOgvEIjskc
+  sources:
+    - https://www.youtube.com/watch?v=_WOgvEIjskc

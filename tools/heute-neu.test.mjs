@@ -59,6 +59,22 @@ const tv = vergleicheTermine([r('a', { episodeCount: 2 }), r('b', { episodeCount
 assert.deepEqual(tv.termineNeu.map((x) => [x.slug, x.ab, x.folgen]), [['d', '2026-11-08', 12]])
 assert.deepEqual(tv.termineGeaendert.map((x) => x.slug), ['b'])
 
+// TV-Termine: episodeCount ist die Spanne bis zur höchsten gesichteten Nummer, nicht die Zahl der Folgen
+const tvR = (slug, observed, episodeCount) => r(slug, { firstEpisodeDate: '2026-12-01', episodeCount, episodeCountAssumed: true, episodeCountNurGesichtet: true, observed })
+const tvNeu = vergleicheTermine([], [
+  tvR('onepiece', { 1: '2026-12-01', 5: '2026-12-02', 1122: '2026-12-03' }, 1122),
+  tvR('lueckig', { 3: '2026-12-01', 9: '2026-12-02' }, 9),
+  tvR('ohneListe', undefined, 7),
+  r('normal1', { firstEpisodeDate: '2026-12-04', episodeCount: 12 }),
+  r('normal2', { firstEpisodeDate: '2026-12-05', episodeCount: 24, observed: { 1: '2026-12-05' } }),
+]).termineNeu
+const je = (slug) => tvNeu.find((x) => x.slug === slug)
+assert.deepEqual([je('onepiece').gesichtet, je('onepiece').bisFolge, 'folgen' in je('onepiece')], [3, 1122, false])
+assert.deepEqual([je('lueckig').gesichtet, je('lueckig').bisFolge, 'folgen' in je('lueckig')], [2, 9, false])
+assert.deepEqual([je('ohneListe').gesichtet, je('ohneListe').bisFolge], [0, 7])
+assert.deepEqual([je('normal1').folgen, 'gesichtet' in je('normal1')], [12, false])
+assert.deepEqual([je('normal2').folgen, 'bisFolge' in je('normal2')], [24, false])
+
 const news = [{ am: '2026-11-08', titelId: 1, titel: 'A', meldungen: [{ art: 'folgen', platform: 'crunchyroll', von: 3, bis: 3 }] }, { am: '2026-11-07', titelId: 2, titel: 'B', meldungen: [] }]
 assert.deepEqual(newsDesTages(news, '2026-11-08').map((n) => n.titel), ['A'])
 assert.equal(newsDesTages(news, '2026-11-08')[0].meldungen[0].von, 3)

@@ -14,6 +14,7 @@ gleich('Die Blu-ray ist mit deutscher und japanischer Sprachausgabe geplant.', '
 gleich('ProSieben MAXX zeigt die Serie erneut mit deutscher Vertonung.', 'ja')
 gleich('Alle Episoden mit japanischer und deutscher Sprachausgabe.', 'ja')
 gleich('Die Serie startet mit deutscher Sprachfassung.', 'ja')
+gleich('Der Film kann bis zum 31. Dezember 2026 ohne Mehrkosten mit deutscher und japanischer Sprachausgabe angesehen werden.', 'ja')
 
 console.log('\nVerneinung (kein ja):')
 gleich('Die Disc erscheint ohne deutsche Sprachausgabe.', 'unklar')

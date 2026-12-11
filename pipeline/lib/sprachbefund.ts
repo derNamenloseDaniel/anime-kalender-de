@@ -12,8 +12,16 @@ const DUB_CONFIRMED =
  */
 const DEUTSCH_AUSGABE =
   /(?:deutsch\w*(?:\s+und\s+japanisch\w*)?|japanisch\w*\s+und\s+deutsch\w*)\s+(?:sprachausgabe|vertonung|sprachfassung)/i
-const AUSGABE_VERNEINT = /\b(?:ohne|kein\w*|fehlt|fehlen)\b/i
-const istAusgabeZusage = (satz: string) => DEUTSCH_AUSGABE.test(satz) && !AUSGABE_VERNEINT.test(satz)
+/**
+ * Verneint ist nur, was die Wendung selbst verneint: „ohne/kein“ höchstens ein Wort davor („ohne deutsche Sprachausgabe“) oder „fehlt/fehlen“ im Satz.
+ * „ohne Mehrkosten mit deutscher und japanischer Sprachausgabe“ (Prime Video, 07.12.2026) ist eine Zusage; `ohne` irgendwo im Satz machte sie `unklar`.
+ */
+const AUSGABE_VORNE_VERNEINT = /\b(?:ohne|kein\w*)\s+(?:\S+\s+)?$/i
+const AUSGABE_FEHLT = /\b(?:fehlt|fehlen)\b/i
+const istAusgabeZusage = (satz: string) => {
+  const m = DEUTSCH_AUSGABE.exec(satz)
+  return !!m && !AUSGABE_FEHLT.test(satz) && !AUSGABE_VORNE_VERNEINT.test(satz.slice(0, m.index))
+}
 
 /** Formulierungen, die sie ausdrücklich offen lassen — das ist die Warnung. */
 const DUB_OPEN =

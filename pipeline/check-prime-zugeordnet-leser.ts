@@ -19,6 +19,7 @@ export const AUSNAHMEN: Record<string, string> = {
   'pipeline/lib/rohfolgen-abschluss.ts': 'Schreibziel des Zuordners; gelesen wird über leseZugeordnet',
   'tools/urteile-aus-kopie.mjs': 'kopiert die Datei nur in die Wegwerf-Wurzel; gelesen wird sie vom Baum über leseZugeordnet',
   'tools/pr-nachrechnen-bot-erzeugt.mjs': 'nennt den Namen nur in der Positivliste bot-erzeugter Pfade, liest die Datei nicht',
+  'tools/pr-nur-doku.mjs': 'nennt nur den Pfad der Prüfung check-prime-zugeordnet-leser.ts in DOKU_AUSNAHMEN, liest die Datei nicht',
   'tools/worker-rohfolgen-rettung.ts': 'kopiert die Datei als Ganzes aus dem Briefkasten-Zweig, liest keine Meldungen',
   'tools/zug.mjs': 'nennt den Namen nur in der festen Pfadliste der Datenläufe (DATEN_APP_DATEIEN, schneller Weg der Zug-Fahrt), liest die Datei nicht',
 }

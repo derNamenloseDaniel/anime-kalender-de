@@ -15,6 +15,16 @@ wiederkehrt.
 
 **Was läuft komplett falsch?** Nichts, was hier noch zu reparieren wäre: Ursache und Fix stehen in Issue #6492 und `docs/wissen/quellen.md` (Abschnitt „Disc-Termin-Frische rot“, 11.12.2026). Kein Pull Request. Zu prüfen bleibt, ob nach dem nächsten Tageslauf `fetchedAt` von 19045/20905 neu ist und beide Titel zurück im Bestand sind.
 
+## 11.12.2026, 18:20 — Wache meldet „2 Titel weniger“ (Lauf 48833826533, Issue #6555)
+
+**Was läuft korrekt.** Die Wache hat den Verlust auf einen Lauf eingegrenzt: Bau `3a083cd6` (11.12. 12:19 UTC) senkte 2930 auf 2928 Titel; betroffen sind 199112 und 174188 (`disc-termin-frische`, Titelseite 61 Tage ungelesen). Das ist die gewollte Quarantäne, kein Verlust durch eine Quelle; der Lauf ist absichtlich rot (`exit 1`). Briefkasten und alle Workflow-Fristen ✓. PR 6541 (`a7e3446a`, gemergt 14:38 UTC) ist im headSha enthalten.
+
+**Wo ist Verbesserungspotenzial?** Die Wache sagt „Titel entfernt“, ohne zu nennen, dass `meta.quarantaene` den Grund trägt (gleiche Lücke wie am 04.12.). Der Befund bleibt 24 h im Fenster und löst bei jedem Lauf erneut rot aus, bis die Titel zurück sind.
+
+**Wo sind echte Risiken und Lücken?** Dass die Titel zurückkehren, ist **nicht gemessen**: `data/anisearch.json` wurde zuletzt 04:17 UTC committet, also vor PR 6541; auch der `anisearch-katalog`-Lauf von 06:00 UTC lag davor. Erst der nächste `data:anisearch`-Lauf zeigt, ob die Seiten 19045/20905 gelesen werden und die Titel im Bestandsbau zurückkommen.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein weiterer Pull Request. Zu prüfen: nächster Bestandsbau nach dem aniSearch-Lauf mit 2930 Titeln, Wache ohne ⚠.
+
 ## 11.12.2026, 10:07 — Claude-Lauf, Befund
 
 **Was läuft korrekt.** Briefkasten (03) zeigt alle 236 Adressen gelistet, 0 zurückgestellt, letzte Übernahme 07.12. um 00:12 Uhr. Zugänge und Fristen (04, 05) liegen innerhalb ihrer Grenzen; der ausgelieferte Datensatz (`meta.generatedAt`, 05) ist erst 10,6 Stunden alt (Frist 36 h) — Nutzer bekommen trotz des unten genannten Alarms noch keine veralteten Daten. Delta (02) zeigt über 18 Läufe der letzten 24 Stunden keinen stillen Titel- oder Termineverlust, nur kleine Zuwächse; Stand jetzt 2930 Titel, 2376 Urteile, 155 offen. Mutationsprobe liegt laut (01) bei 65 von 69 Erfolgen, im bisher üblichen Rahmen (10).

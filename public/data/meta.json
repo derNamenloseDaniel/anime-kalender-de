@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T21:07:26.908Z",
+  "generatedAt": "2026-12-11T19:18:50.096Z",
   "titleCount": 2930,
-  "belegtCount": 2643,
-  "releaseCount": 1008,
-  "eventCount": 4803,
+  "belegtCount": 2642,
+  "releaseCount": 1015,
+  "eventCount": 4814,
   "genres": [
     "Action",
     "Adventure",
@@ -170,10 +170,10 @@
   "platforms": [
     "disneyplus",
     "netflix",
+    "crunchyroll",
     "adn",
     "disc",
     "kino",
-    "crunchyroll",
     "rtlplus",
     "primevideo",
     "joyn",
@@ -194,9 +194,9 @@
     "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
+    "Amazon Video",
     "Rakuten TV",
     "Sky Store",
-    "Amazon Video",
     "Videobuster",
     "Thalia",
     "Rtl+",
@@ -305,7 +305,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-10",
+  "patchnotesStand": "2026-12-11",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",

@@ -78,17 +78,17 @@ Wo die AniList-ID heute in `public/data/` und darum herum steht und beim Umstell
 `bau-vergleich`, Handbelege und Gedächtnisdateien bleiben unberührt). Die **Übersetzung geschieht beim Seitenbau**: `tools/vite-kennungen.ts` (Vite-Baustein) ruft nach `vite build`
 `pipeline/lib/ausgabe-kennung.ts` auf und schreibt `dist/data/` um; im Entwicklungsserver liefert er eine umgeschriebene Kopie unter `/data/`. Eine Datei, ein Ort, kein Rücklesen.
 Übersetzt werden Titel (`id`, `franchiseId`, `slug` = Kennung, `al` = AniList für den Quellenverweis), Termine, Ereignisse, News, Meldungen, Reihen, Synonyme, Folgenzählung,
-die Teildateien `synopses/`, `disc/` (neu nach `ak % 32` gruppiert), `folgen/`, `voices/`. Cartoons (negative TMDB-Kennung) bleiben. Dazu entsteht `dist/data/anilist-ak.json` (`[[ak, anilist], …]`).
+die Teildateien `synopses/`, `disc/` (neu nach `ak % 32` gruppiert), `folgen/`, `voices/`. Cartoons (negative TMDB-Kennung) bleiben. Dazu entstand `dist/data/anilist-ak.json` (`[[ak, anilist], …]`; entfällt seit 11.12.2026, kein Leser).
 **Vollständigkeit:** `tools/kennungen-erzeugen.mjs` läuft am Ende jedes Datenbaus (`pipeline/bau/13-6-kennungen.ts`) und vergibt auch für Reihen-Mitglieder, Termine und Meldungen eine
 Kennung (Stand 05.10.2026: 17.966 Zeilen); fehlt eine, bricht der Seitenbau mit Klartext ab.
 **Gemessen** (Kopie von `public/data`, 05.10.2026): Anzahl, Reihenfolge und alle Verweise gleich bis auf die Schlüssel; Teildateien in der richtigen Gruppe; Releases ohne Titel vorher und nachher 1.
 
 **Adressen:** `/t/<ak>/` (Teilen-Seiten je Titel, `build-share-pages.ts`), `#/…?t=<ak>`. Termin-Seiten `/r/<slug>/` und `r=<slug>` bestehen noch (**Schritt 1d offen:** `/r/` entfällt, die Karten öffnen den Titel).
 
-**Favoriten (Karenz am 05.11.2026 beendet, Umschreibung entfernt; `anilist-ak.json` wird noch erzeugt, hat aber keinen Leser mehr in Seite und Worker):** Browser: `web/src/lib/kennung-umzug.ts` schreibt `favorites`, `hidden`, `favorites:seit`, `gesehenBis` einmal um (Marke `kennung:ak1`), vor dem ersten Rendern.
+**Favoriten (Karenz am 05.11.2026 beendet, Umschreibung entfernt; `anilist-ak.json` entfällt seit 11.12.2026: hatte keinen Leser mehr in Seite und Worker):** Browser: `web/src/lib/kennung-umzug.ts` schreibt `favorites`, `hidden`, `favorites:seit`, `gesehenBis` einmal um (Marke `kennung:ak1`), vor dem ersten Rendern.
 Worker: neue Listen tragen den Vorsatz `ak:` (der Browser schickt `ak: 1`), Listen ohne Vorsatz werden beim Lesen über `anilist-ak.json` der Seite umgerechnet
 (`worker/src/favoriten-kennung.ts`); kein Schemawechsel in D1. **Am 05.11.2026 entfernen:** `kennung-umzug.ts` (samt Aufruf in `main.tsx`), den Zweig ohne Vorsatz und `ladeAbbild`
-im Worker, `anilist-ak.json` aus `ausgabe-kennung.ts`. `check:logic` wird an dem Tag rot (Zusicherung „Favoriten-Umschreibung … ausgelaufen").
+im Worker, `anilist-ak.json` aus `ausgabe-kennung.ts` (erledigt, entfällt seit 11.12.2026). `check:logic` wird an dem Tag rot (Zusicherung „Favoriten-Umschreibung … ausgelaufen").
 **Werkzeuge:** Prüfwerkzeuge, die die ausgelieferte Seite öffnen, übersetzen ihre Fälle mit `tools/ak-von.mjs`; `tools/panel-vergleich.mjs` vergleicht über diese Grenze hinweg nicht (Stand vor Stufe 1 kennt `ak` nicht).
 
 ## Stufe 1d umgesetzt (05.10.2026): eine Adresse für alles

@@ -343,6 +343,7 @@ const TEXTE = {
   'einstellungen.titel': 'Einstellungen',
   'antwort.fskAnbieter': 'FSK {n} laut Anbieter',
   'antwort.fskFranchise': '≈ FSK {n}, wie die anderen Teile',
+  'antwort.fskTmdbGeteilt': '≈ FSK {n}, wie der gemeinsame Film bei TMDB',
   'detail.lastEpisode': 'Letzte Folge',
   // Ein Knopf sagt, was der Klick bewirkt, nicht wohin er zeigt (Daniel,
   // 24.08.2026: „das button-label sollte lieber sagen was der effekt des

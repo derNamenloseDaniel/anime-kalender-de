@@ -26,7 +26,8 @@ const schritt = job.steps.find((s) => s.name === 'Freigegebene PRs mergen')
 
 pruefe('Auslöser workflow_dispatch (Wecker) und workflow_run (Ereignis, 08.12.2026)', JSON.stringify(Object.keys(wf.on)) === '["workflow_dispatch","workflow_run"]')
 pruefe('Eingaben trocken und hoechstens, Vorgabe 3', wf.on.workflow_dispatch.inputs.trocken.default === false && wf.on.workflow_dispatch.inputs.hoechstens.default === '3')
-pruefe('workflow_run: genau Kette, Prüfer, Nachtrag-Neustart, nur completed', JSON.stringify(wf.on.workflow_run) === '{"workflows":["PR-Prüfkette","PR-Prüfer","PR-Prüfer — Neustart bei Nachtrag"],"types":["completed"]}', JSON.stringify(wf.on.workflow_run))
+// 10.12.2026 (1823 Läufe/Tag): Kette und Nachtrag-Workflow enden ohne Urteil, der Merger kann dann nichts tun; sie starten den Prüfer, dessen Ende zählt.
+pruefe('workflow_run: genau der Prüfer, nur completed', JSON.stringify(wf.on.workflow_run) === '{"workflows":["PR-Prüfer"],"types":["completed"]}', JSON.stringify(wf.on.workflow_run))
 // Die Namen müssen die echten `name:` der Workflow-Dateien sein, sonst löst GitHub still nie aus
 const namen = new Set(readdirSync(join(wurzel, '.github/workflows')).filter((d) => /\.ya?ml$/.test(d)).map((d) => parse(readFileSync(join(wurzel, '.github/workflows', d), 'utf8'))?.name))
 for (const n of wf.on.workflow_run.workflows) pruefe(`workflow_run: „${n}“ ist ein echter Workflow-Name`, namen.has(n))

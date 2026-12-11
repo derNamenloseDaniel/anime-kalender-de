@@ -232,4 +232,4 @@ Zählbasis: `data/proposals/aussagen.json` am Stand `origin/zug` 615cbca166, `er
 | 38, 39, 40 | Sonic the Hedgehog 1–3 (Kinostart Teil 4, 18.03.2027; 1083096) | kein Animationsfilm (Realfilm mit CGI-Figur): nicht anlegen | `titles.json` führt keinen dieser Filme; ein Ausschlussweg ist nicht nötig, solange sie nie im Titelbestand stehen |
 | 41, 42 | Sonic the Hedgehog 2 bei Netflix am 31.12. (1083454, 1073600) | wie 38–40 | wie 38–40 |
 
-Überschneidung mit dem Zweig `data/detektiv-wochenwache-1112` (Daten-Detektiv): nur dieselben Disc-Kennungen (`auto-110547-disc`, `auto-198113-disc`, `auto-a2y-109-disc-2027-03-25`) in `data/detektiv-bekannt.json` (Kaufweg-Hinweis, anderes Feld); dieser PR fasst keine davon an.
+Überschneidung mit dem Zweig „detektiv-wochenwache-1112“ (Daten-Detektiv): nur dieselben Disc-Kennungen (`auto-110547-disc`, `auto-198113-disc`, `auto-a2y-109-disc-2027-03-25`) in `data/detektiv-bekannt.json` (Kaufweg-Hinweis, anderes Feld); dieser PR fasst keine davon an.

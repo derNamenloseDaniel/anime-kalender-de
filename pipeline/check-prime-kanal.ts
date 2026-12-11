@@ -7,6 +7,8 @@ import type { Release, StreamLink, Title } from '../shared/types.ts'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 import { titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
 
+/** Feste Uhr (gleicher Tag wie `today` unten): die Prüfung hängt nie am Kalendertag. */
+const JETZT = new Date('2026-10-10T12:00:00Z')
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
   if (ok) return
@@ -46,7 +48,7 @@ const kanal = (extra: Partial<StreamLink> = {}): StreamLink =>
 
 /** Die Pille je Weg, so wie das Panel sie rechnet; die Übersetzung gibt Schlüssel und Zahl zurück. */
 function pillen(t: Title, releases: Release[]): Record<string, string> {
-  const mit = titelMitTerminBereichen(t, releases)!
+  const mit = titelMitTerminBereichen(t, releases, JETZT)!
   const releaseJePlattform = new Map<string, Release>()
   for (const r of releases) if (!releaseJePlattform.has(r.platform)) releaseJePlattform.set(r.platform, r)
   const uebersetze = ((k: string, p?: Record<string, unknown>) => (p ? `${k}${JSON.stringify(p)}` : k)) as never
@@ -71,7 +73,7 @@ pruefe('Ist Prime weiter, bleibt sein Beleg (Vereinigung)', weiter.primevideo ==
 /* Lupin III Part 6: ein belegter Bestand wird nie kleiner — Kanal 1–25, Crunchyroll 1–24 ergibt 25 Folgen; ohne eigene Bereiche (so im Bestand) bleibt es bei 25. */
 const lupinEigen = pillen(titel([cr({ dubRanges: [{ from: 1, to: 24, dub: true }] }), kanal({ dubRanges: [{ from: 1, to: 25, dub: true }] })], 25), [])
 pruefe('Lupin: Kanal 1–25, Crunchyroll 1–24 gibt 25 Fg.', lupinEigen.primevideo === 'detail.folgenBereich{"bereich":"1–25"}', lupinEigen)
-const lupinOhne = titelMitTerminBereichen(titel([cr({ dubRanges: [{ from: 1, to: 24, dub: true }] }), kanal()], 25), [])!.streams!
+const lupinOhne = titelMitTerminBereichen(titel([cr({ dubRanges: [{ from: 1, to: 24, dub: true }] }), kanal()], 25), [], JETZT)!.streams!
 pruefe('Lupin: Kanal ohne eigene Bereiche erbt keine kleinere Zahl', lupinOhne[1]!.dubRanges === undefined, lupinOhne)
 
 const crBereiche = pillen(titel([cr({ dubRanges: [{ from: 1, to: 21, dub: true }] }), kanal({ dubRanges: bereich19 })]), [])
@@ -94,7 +96,7 @@ const hensukiRanges = [
   { from: 6, to: 12, dub: true },
 ]
 const crRanges = [{ from: 1, to: 12, dub: true }]
-const hensuki = titelMitTerminBereichen(titel([cr({ dubRanges: crRanges }), kanal({ dubRanges: hensukiRanges })], 12), [])!.streams!
+const hensuki = titelMitTerminBereichen(titel([cr({ dubRanges: crRanges }), kanal({ dubRanges: hensukiRanges })], 12), [], JETZT)!.streams!
 pruefe('Hensuki: „ohne Ton“ am Kanal weicht den Bereichen von Crunchyroll', JSON.stringify(hensuki[1]!.dubRanges) === JSON.stringify(crRanges), hensuki)
 
 /* ADN: der Prime-Kanal „ADN“ führt den Bestand von animationdigitalnetwork.com. */

@@ -339,10 +339,10 @@ export function gesundheitMeldung(
   standorte: number,
   fehler: number,
   filme: number,
-): [string, number, string | undefined, number] {
+): [number, string | undefined, number] {
   const erreicht = standorte - fehler
   const err = erreicht <= 0 ? 'kein Standort erreichbar' : fehler ? `${fehler} Standorte nicht erreichbar` : undefined
-  return ['cinestar', filme, err, Math.max(erreicht, 0)]
+  return [filme, err, Math.max(erreicht, 0)]
 }
 
 async function main(): Promise<void> {
@@ -364,7 +364,7 @@ async function main(): Promise<void> {
 
   meldeErgebnis(ergebnis, fehler)
 
-  recordSource(...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length))
+  recordSource('cinestar', ...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length))
 }
 
 if (process.argv[1]?.endsWith('fetch-cinestar.ts')) await main()

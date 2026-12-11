@@ -11,16 +11,16 @@ const { recordSource } = await import('../pipeline/lib/health.ts')
 const { gesundheitMeldung } = await import('../pipeline/fetch-cinestar.ts')
 const lies = () => JSON.parse(readFileSync(join(wurzel, 'data', ['source', 'health.json'].join('-')), 'utf8')).cinestar
 
-recordSource(...gesundheitMeldung(42, 0, 0))
+recordSource('cinestar', ...gesundheitMeldung(42, 0, 0))
 assert.ok(lies().lastOk, '42 Standorte erreicht, 0 Filme: Erfolg')
 assert.equal(lies().lastError, undefined)
 
-recordSource(...gesundheitMeldung(42, 3, 0))
+recordSource('cinestar', ...gesundheitMeldung(42, 3, 0))
 assert.ok(lies().lastOk, 'einzelne Ausfälle bei 0 Filmen: weiter Erfolg')
 
 const vorher = lies().lastOk
 await new Promise((r) => setTimeout(r, 5))
-recordSource(...gesundheitMeldung(42, 42, 0))
+recordSource('cinestar', ...gesundheitMeldung(42, 42, 0))
 assert.equal(lies().lastOk, vorher, 'kein Standort erreichbar: lastOk bleibt stehen')
 assert.match(lies().lastError, /kein Standort/)
 console.log('cinestar-gesundheit: ok')

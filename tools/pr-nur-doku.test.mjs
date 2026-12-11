@@ -44,6 +44,8 @@ assert.equal(istNurDoku([f('.github/workflows/pr-pruefung.yml')]), false, 'Workf
 assert.equal(istNurDoku([f('docsx/a.md')]), false, 'Namenspräfix docsx')
 assert.equal(istNurDoku([f('web/docs/a.md')]), false, 'verschachteltes docs: Muster ist am Anfang verankert')
 assert.equal(istNurDoku([f('data/patchnotes-x/a.yaml')]), false, 'Namenspräfix data/patchnotes-x')
+assert.equal(istNurDoku([f('web/data/patchnotes/a.yaml')]), false, 'verschachtelte Patchnotes: Muster ist am Anfang verankert')
+assert.equal(istNurDoku([f('pipeline/.claude/skills/x/SKILL.md')]), false, 'verschachtelter Skill-Pfad: Muster ist am Anfang verankert')
 assert.equal(istNurDoku([f('data/patchnotes')]), false, 'Ordnername allein ist keine Datei darunter')
 
 // Sicherheitsregeln wie bei istNurMod

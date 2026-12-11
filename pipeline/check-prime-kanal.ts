@@ -15,10 +15,10 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 }
 
 /** Folgen 1 bis `erschienen` wöchentlich ab 2020, die übrigen erst 2099 — also noch nicht erschienen. */
-function wochenplan(erschienen: number, gesamt: number, platform = 'crunchyroll'): Release {
+function wochenplan(erschienen: number, gesamt: number, platform = 'crunchyroll', jahr = 2020): Release {
   const observed: Record<string, string> = {}
   for (let n = 1; n <= gesamt; n++) {
-    const tag = new Date(Date.UTC(2020, 0, 3 + 7 * (n - 1)))
+    const tag = new Date(Date.UTC(jahr, 0, 3 + 7 * (n - 1)))
     observed[String(n)] = n <= erschienen ? tag.toISOString().slice(0, 10) : '2099-01-01'
   }
   return {
@@ -106,6 +106,17 @@ pruefe('ADN-Kanal ohne ADN-Weg erbt nichts von Crunchyroll', adnFremd.primevideo
 /* Golden Wind: Kanal-Weg ohne Urteil (dub undefined) erbt keine Zahl, auch wenn Crunchyroll Deutsch hätte. */
 const gwDirekt = pillen(titel([cr(), kanal({ dub: undefined })]), rel)
 pruefe('Kanal ohne dub-Urteil: keine Crunchyroll-Zahl', gwDirekt.primevideo === '', gwDirekt)
+
+/* Feste Uhr (2030/2031), nie die Systemuhr: Der Wochenplan liegt in 2030, `jetzt` steht in 2031 — erschienen ist er nur nach der übergebenen Uhr. */
+const plan2030 = wochenplan(3, 3, 'crunchyroll', 2030)
+const uhr2031 = new Date(Date.UTC(2031, 0, 1, 12))
+const uhr2029 = new Date(Date.UTC(2029, 0, 1, 12))
+const kanalNach = (jetzt: Date) => titelMitTerminBereichen(titel([cr(), kanal({ dubRanges: [{ from: 1, to: 1, dub: true }, { from: 5, to: 5, dub: true }] })], 5), [plan2030], jetzt)!.streams![1]!.dubRanges
+pruefe('Feste Uhr 2031: der Kanal übernimmt die drei erschienenen Folgen des Anbieter-Plans', JSON.stringify(kanalNach(uhr2031)) === JSON.stringify([{ from: 1, to: 3, dub: true }, { from: 5, to: 5, dub: true }]), kanalNach(uhr2031))
+pruefe('Feste Uhr 2029: noch keine Folge des Plans erschienen, der Kanal zählt wie der Anbieter (keine eigene Vereinigung)', JSON.stringify(kanalNach(uhr2029)) === undefined, kanalNach(uhr2029))
+const ergaenztNach = (jetzt: Date) => (titelMitTerminBereichen(titel([cr({ dubRanges: [{ from: 1, to: 1, dub: true }] })], 3), [plan2030], jetzt)!.streams![0] as { ergaenzteFolgen?: number[] }).ergaenzteFolgen
+pruefe('Feste Uhr 2031: der Weg ergänzt die Folgen 2 und 3 aus dem Plan', JSON.stringify(ergaenztNach(uhr2031)) === '[2,3]', ergaenztNach(uhr2031))
+pruefe('Feste Uhr 2029: nichts ergänzt', ergaenztNach(uhr2029) === undefined, ergaenztNach(uhr2029))
 
 if (fehler) {
   console.error(`${fehler} Prüfung(en) fehlgeschlagen`)

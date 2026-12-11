@@ -5,7 +5,7 @@
  * wird nach jedem Merge gegen die neue Spitze neu gerechnet.
  * Läufe über die echte Welt (`echteWelt`) mit der Zähl-Attrappe und ihrem zug-Modell (`nacht-merger-zaehler.mjs`), dazu die reinen Regeln.
  */
-import { ZUG_MERGES_JE_LAUF, lauf } from './nacht-merger.mjs'
+import { ZUG_MERGES_JE_LAUF, lauf, mergeRiegel } from './nacht-merger.mjs'
 import { echteWelt } from './nacht-merger-welt.mjs'
 import { HINTER_ZUG, hinterZugGrund, kandidat, ueberschneidung, unterwegs } from './nacht-merger-wahl.mjs'
 import { zaehlerWelt } from './nacht-merger-zaehler.mjs'
@@ -83,7 +83,10 @@ const gemergt = (r) => JSON.stringify(r.ergebnis.gemergt)
 // --- Bedingung 4: Obergrenze je Lauf auf zug (Vorgabe 3 vom Workflow -> ZUG_MERGES_JE_LAUF) ---------------------------------------
 {
   const r = fahre({ anzahl: ZUG_MERGES_JE_LAUF + 2 })
-  pruefe('B4: Vorgabe -> auf zug höchstens ZUG_MERGES_JE_LAUF Merges, der Rest wartet', r.ergebnis.gemergt.length === ZUG_MERGES_JE_LAUF && r.alle.filter((t) => t.includes(`Riegel: höchstens ${ZUG_MERGES_JE_LAUF} Merges je Lauf`)).length === 2, r.alle)
+  pruefe('B4: Vorgabe -> auf zug höchstens 8 Merges, der Rest wartet', ZUG_MERGES_JE_LAUF === 8 && r.ergebnis.gemergt.length === 8 && r.alle.filter((t) => t.includes('Riegel: höchstens 8 Merges je Lauf')).length === 2, r.alle)
+  pruefe('B4: mergeRiegel: zug mit Schalter -> zug-Grenze', mergeRiegel({ zugAktiv: true, basis: 'zug' }, 3, 8) === 8)
+  pruefe('B4: mergeRiegel: main (Ausnahme) -> Grenze wie angegeben', mergeRiegel({ zugAktiv: true, basis: 'main' }, 3, 8) === 3)
+  pruefe('B4: mergeRiegel: Schalter aus -> Grenze wie angegeben', mergeRiegel({ zugAktiv: false, basis: 'zug' }, 3, 8) === 3)
   const hand = fahre({ anzahl: 4 }, { hoechstens: 2 })
   pruefe('B4: Handstart mit anderem Wert gilt wie angegeben', hand.ergebnis.gemergt.length === 2, hand.alle)
 }
@@ -131,7 +134,8 @@ pruefe('unterwegs: hinter mit Überschneidung -> nicht unterwegs', unterwegs(pr(
 // --- zugAbstandVon / zugPfadeSeit / zugStandAmKopf: Abruf, Grenzen, fail closed ------------------------------------------------------
 const antwort = (zeilen) => (a) => (a.join(' ') === `api repos/o/r/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}` ? `${zeilen.join('\n')}\n` : 'x')
 pruefe('zugAbstandVon: Basis und Dateien (Umbenennung: beide Namen)', JSON.stringify(zugAbstandVon(antwort([2, BASIS, 2, 'neu.ts', 'alt.ts', 'b.ts']), 'o/r', KOPF)) === JSON.stringify({ hinter: 2, basis: BASIS, pfade: ['neu.ts', 'alt.ts', 'b.ts'] }))
-pruefe('zugAbstandVon: Grenze erreicht -> Liste unlesbar', zugAbstandVon(antwort([2, BASIS, COMPARE_DATEIEN_MAX, 'a.ts']), 'o/r', KOPF).pfade === null)
+pruefe('zugAbstandVon: Grenze erreicht -> Liste unlesbar (auch mit allen Namen)', zugAbstandVon(antwort([2, BASIS, COMPARE_DATEIEN_MAX, ...Array.from({ length: COMPARE_DATEIEN_MAX }, (_, i) => `f${i}`)]), 'o/r', KOPF).pfade === null)
+pruefe('zugAbstandVon: Zahl leer -> Liste unlesbar', zugAbstandVon(antwort([2, BASIS, '', 'a.ts']), 'o/r', KOPF).pfade === null)
 pruefe('zugAbstandVon: eine Datei unter der Grenze -> lesbar', zugAbstandVon(antwort([2, BASIS, COMPARE_DATEIEN_MAX - 1, ...Array.from({ length: COMPARE_DATEIEN_MAX - 1 }, (_, i) => `f${i}`)]), 'o/r', KOPF).pfade?.length === COMPARE_DATEIEN_MAX - 1)
 pruefe('zugAbstandVon: weniger Namen als gezählt -> unlesbar', zugAbstandVon(antwort([2, BASIS, 3, 'a.ts']), 'o/r', KOPF).pfade === null)
 pruefe('zugAbstandVon: Basis kein SHA -> unlesbar', zugAbstandVon(antwort([2, 'null', 1, 'a.ts']), 'o/r', KOPF).pfade === null)
@@ -180,6 +184,10 @@ pruefe('zugAbstandVon: Basis kein SHA -> unlesbar', zugAbstandVon(antwort([2, 'n
   })
   pruefe('zugStandAmKopf: Kopf enthält die Spitze -> git nie gefragt', gitGefragt === false)
   pruefe('zugStandAmKopf: PR-Liste unlesbar -> null, git nie gefragt', zugStandAmKopf(antwort([1, BASIS, COMPARE_DATEIEN_MAX]), 'o/r', KOPF, () => { throw new Error('nie') }).ueberschneidung === null)
+  const scheitert = () => {
+    throw new Error('weg')
+  }
+  pruefe('zugStandAmKopf: zug-Seite unlesbar (git und REST) -> null', zugStandAmKopf((a) => (a.includes(ZUG_ABSTAND_JQ) ? `1\n${BASIS}\n1\na.ts\n` : scheitert()), 'o/r', KOPF, scheitert).ueberschneidung === null)
 }
 
 // --- Handweg (`pr-nachrechnen` → `zugSperre`): dieselbe Regel, git eingespeist -------------------------------------------------------

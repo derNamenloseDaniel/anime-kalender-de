@@ -33,6 +33,9 @@ export const HOECHSTENS_VORGABE = 3
  * den zug-Stand des nächsten Kandidaten gegen die neue Spitze (`hinterZugFeld`).
  */
 export const ZUG_MERGES_JE_LAUF = 8
+
+/** Höchstzahl Merges je Lauf, an der `pr` gemessen wird: auf zug bei gelegtem Schalter `zugHoechstens`, sonst `hoechstens`. */
+export const mergeRiegel = (pr, hoechstens, zugHoechstens) => (pr.zugAktiv === true && pr.basis === ZUG ? zugHoechstens : hoechstens)
 /** Übernahme-Anstöße (Prüfer-Läufe) je Lauf: jeder ist ein Actions-Lauf, nicht mehr als beim Merge */
 export const UEBERNAHMEN_JE_LAUF = 3
 /** Wartezeit vor der einen Wiederholung, wenn GitHub die Mergebarkeit noch rechnet (UNKNOWN, gemessen 07.11.2026 bei #2994/#3049: wenig später CLEAN). */
@@ -497,7 +500,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   let kandidaten = 0
   let ungeprueft = 0
   for (const vor of reihenfolge(vorKandidaten, z.bestandRot)) {
-    const riegel = vor.zugAktiv === true && vor.basis === ZUG ? zugHoechstens : z.hoechstens
+    const riegel = mergeRiegel(vor, z.hoechstens, zugHoechstens)
     if (z.gemergt.length >= riegel) {
       // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
       welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)

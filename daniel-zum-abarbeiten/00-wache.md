@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 11.12.2026 um 17:26 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 11.12.2026 um 18:14 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -24,7 +24,7 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Bestand — die letzten 24 Stunden
 
 ```
-17 Läufe in den letzten 1 Tagen (3147 insgesamt)
+18 Läufe in den letzten 1 Tagen (3148 insgesamt)
 
 10.12., 18:24  --ersetzen               mitUrteil +2, ohneUrteil -2, titelMitSynchro +1
 11.12., 12:18  --ersetzen               titel -2, verweise +5, mitUrteil +2, ohneUrteil +3, releases +6, termine +10
@@ -48,18 +48,18 @@ Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
 Übernahme: zuletzt 2026-12-07T00:12:37.266Z (data/meldungen-uebernahme.json)
 ✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 12 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 107 h (Frist 336 h)
+✓ refresh-data.yml: letzter Erfolg vor 13 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 108 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 3 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 10 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 304 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 11 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 305 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
 ✓ d1-verbrauch.yml: letzter Erfolg vor 16 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 8 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 138 h (Frist 252 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 139 h (Frist 252 h)
 ✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 

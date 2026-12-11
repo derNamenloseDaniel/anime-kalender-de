@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { speicherLesen, speicherSchreiben } from './speicher.ts'
 
 /**
  * **„Gesehen bis Folge n" — was der Nutzer selbst einträgt** (18.09.2026, Feature-Vergleich:
@@ -10,7 +11,7 @@ const GESEHEN = 'gesehenBis'
 
 export function gesehenLesen(): Record<string, number> {
   try {
-    return JSON.parse(localStorage.getItem(GESEHEN) ?? '{}') as Record<string, number>
+    return JSON.parse(speicherLesen(GESEHEN) ?? '{}') as Record<string, number>
   } catch {
     return {}
   }
@@ -20,11 +21,8 @@ export function gesehenSchreiben(titelId: number, n: number | undefined): void {
   const alle = gesehenLesen()
   if (n === undefined) delete alle[titelId]
   else alle[titelId] = n
-  try {
-    localStorage.setItem(GESEHEN, JSON.stringify(alle))
-  } catch {
-    /* Gesperrter Speicher: dann gilt es nur für diesen Besuch. */
-  }
+  /* Gesperrter Speicher: dann gilt es nur für diesen Besuch. */
+  speicherSchreiben(GESEHEN, JSON.stringify(alle))
 }
 
 /** Eingetragener Stand eines Titels samt Setzer. */

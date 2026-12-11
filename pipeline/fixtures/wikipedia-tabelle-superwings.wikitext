@@ -1,0 +1,161 @@
+== Episodenliste ==
+=== Staffel 1 ===
+{| class="wikitable"
+|'''Folge'''
+|'''deutscher Titel'''
+|'''Zielort'''
+|'''Super Wing'''
+|'''englischer Titel'''
+|'''deutsche Erstausstrahlung'''
+|'''Laufnummer'''
+|-
+|1
+|Drachenfliegen leicht gemacht
+|[[Himalaya]]
+|Dizzy
+|The Right Kite
+|25. Januar 2017
+|1
+|-
+|2
+|Schattenspiele
+|[[Peking]]
+|Donnie
+|Shadow Play
+|25. Januar 2017
+|2
+|-
+|3
+|Einladung zum Maskenball
+|[[Venedig]]
+|Paul
+|Great Gondolas
+|26. Januar 2017
+|3
+|-
+|4
+|Ein Lava spuckender Vulkan
+|[[Hawaii]]
+|Donnie
+|Aloha Adventure
+|26. Januar 2017
+|4
+|-
+|5
+|Königliche Hundebabys
+|[[England]]
+|Jerome
+|Puppies For A Princess
+|27. Januar 2017
+|5
+|-
+|6
+|Schlittenfahren in der Wüste
+|[[Marokko]]
+|Dizzy, Donnie
+|Sahara Sled
+|27. Januar 2017
+|6
+|}
+
+=== Staffel 2 ===
+{| class="wikitable"
+|'''Folge'''
+|'''deutscher Titel'''
+|'''Zielort'''
+|'''Super Wing'''
+|'''englischer Titel'''
+|'''deutsche Erstausstrahlung'''
+|'''Laufnummer'''
+|-
+|1
+|Chaos in Hong Kong
+|[[Hongkong]]
+|Astra, Paul, Mira
+|It came from Hong Kong
+|29. April 2019
+|53
+|-
+|2
+|Die Suche nach dem Yeti
+|[[Bhutan]]
+|Dizzy, Agent Chase
+|Yeti Quest
+|30. April 2019
+|54
+|-
+|3
+|Schwimmende Schweinchen
+|[[Bahamas]]
+|Mira, Dizzy, Donnie
+|Swimming Pigs
+|2. Mai 2019
+|55
+|-
+|4
+|Das Muskelpaket
+|[[Athen]]
+|Donnie, Jerome
+|The great inflate
+|3. Mai 2019
+|56
+|-
+|5
+|Team Tango
+|[[Buenos Aires]]
+|Paul, Jerome
+|Team Tango
+|29. April 2019
+|57
+|-
+|6
+|Eisbären und Eisberge
+|[[Alaska]]
+|Dizzy, Bello
+|Tip of the Iceberg
+|7. Mai 2019
+|58
+|-
+|23
+|Verschwunden im Bermuda-Dreieck
+|[[Hamilton (Bermuda)|Hamilton]]
+|Dizzy, Mira, Agent Chase
+|The Bermuda Blunder (1)
+|24. Oktober 2019
+|75
+|-
+|24
+|Verschwunden im Bermuda-Dreieck
+|[[Hamilton (Bermuda)|Hamilton]]
+|Dizzy, Mira, Agent Chase
+|The Bermuda Blunder (2)
+|25. Oktober 2019
+|76
+|}
+
+=== Staffel 3 ===
+{| class="wikitable"
+|'''Folge'''
+|'''deutscher Titel'''
+|'''Zielort'''
+|'''Super Wing'''
+|'''englischer Titel'''
+|'''deutsche Erstausstrahlung'''
+|'''Laufnummer'''
+|-
+|1
+|Auf den Spuren der Wildpferde
+|[[Patagonien]]
+|Rettungshelfer (Dizzy, Zoey & Sparky)
+|Wild Horse Heroes
+|09.03.2020
+|105
+|-
+|12
+|Jett, der Surfer
+|[[Gold Coast (Australien)]]
+|Wasserflitzer
+|Shark Surf Surprise
+|
+|116
+|}

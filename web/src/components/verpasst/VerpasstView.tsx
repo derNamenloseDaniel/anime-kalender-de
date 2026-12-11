@@ -64,7 +64,7 @@ export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favor
               <h2 className="mb-2 text-sm font-bold text-ak-leise">
                 {t(UEBERSCHRIFT[b])} <span className="font-normal">· {liste.length}</span>
               </h2>
-              <ul className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3${liste.some((e) => verpasstHeute(e, heute)) ? ' pt-2' : ''}`}>
+              <ul className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3${liste.some((e) => verpasstHeute(e, heute)) ? ' pt-3' : ''}`}>
                 {liste.map((e) => (
                   <VerpasstKarte key={e.titelId} e={e} frisch={frischVerpasst(e, jetztMs)} heute={verpasstHeute(e, heute)} data={data} jahr={heute.slice(0, 4)} oeffne={oeffne} gesehen={gesehen} />
                 ))}

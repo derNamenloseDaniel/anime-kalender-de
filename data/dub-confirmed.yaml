@@ -42616,3 +42616,12 @@
   dub: true
   checkedAt: '2026-12-10'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/ (2026-12-10): „»Angel Beats!« Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Anime2You-Automatik, 2026-12-11: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 60
+  title: "Chrono Crusade"
+  platform: aniverse
+  dub: true
+  checkedAt: '2026-12-11'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/ (2026-12-10): „»Chrono Crusade« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: aniverse“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

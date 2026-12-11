@@ -121,6 +121,8 @@ function schlicht(s: string): string {
     .trim()
 }
 
+type Abruf = <T>(pfad: string) => Promise<T | null>
+
 async function holeJson<T>(pfad: string): Promise<T | null> {
   try {
     const antwort = await fetch(`https://www.cinestar.de${pfad}`, { headers: KOPF })
@@ -270,6 +272,8 @@ function nimmFilmAuf(
 
 /** Ruft alle Standorte nacheinander ab; `fehler` zählt die nicht erreichbaren. */
 async function sammleStandorte(
+  abruf: Abruf,
+  abstandMs: number,
   kinos: Kino[],
   kandidaten: Kandidat[],
 ): Promise<{ filme: Map<string, Sammlung>; fehler: number }> {
@@ -277,8 +281,8 @@ async function sammleStandorte(
   let fehler = 0
 
   for (const [i, kino] of kinos.entries()) {
-    await sleep(ABSTAND_MS)
-    const daten = await holeJson(`/api/cinema/${kino.id}/show/`)
+    await sleep(abstandMs)
+    const daten = await abruf(`/api/cinema/${kino.id}/show/`)
     if (!daten) {
       fehler++
       continue
@@ -325,10 +329,32 @@ function meldeErgebnis(ergebnis: Record<string, Sammlung>, fehler: number): void
   }
 }
 
-async function main(): Promise<void> {
-  const kinos = alsListe<Kino>(await holeJson('/api/cinema/'))
+/**
+ * Was der Lauf der Gesundheitsliste meldet.
+ *
+ * **Ein Lauf, der Standorte abgefragt und keinen Anime-Film gefunden hat,
+ * ist ein Erfolg** (Kino-Anime sind Sondervorstellungen, in vielen Wochen gibt
+ * es keine; Frist-Kommentar in `tools/quellen-fristen.mjs`). Ohne `gearbeitet`
+ * zählte 0 Filme als Misserfolg: `lastOk` blieb am 23.11. stehen, und der
+ * Alarm „seit 18 Tagen ohne Erfolg“ kam trotz grünem Wochenlauf (11.12.2026).
+ * Gearbeitet heißt: mindestens ein Standort antwortete.
+ */
+export function gesundheitMeldung(
+  standorte: number,
+  fehler: number,
+  filme: number,
+): [number, string | undefined, number] {
+  const erreicht = standorte - fehler
+  const err = erreicht <= 0 ? 'kein Standort erreichbar' : fehler ? `${fehler} Standorte nicht erreichbar` : undefined
+  return [filme, err, Math.max(erreicht, 0)]
+}
+
+/** `abruf` und `abstandMs` sind für den Test einspeisbar; im Betrieb der echte Abruf mit 1 Anfrage/s. */
+export async function main(abruf: Abruf = holeJson, abstandMs = ABSTAND_MS): Promise<void> {
+  const kinos = alsListe<Kino>(await abruf('/api/cinema/'))
   if (!kinos.length) {
     warn('CineStar: keine Kinoliste erhalten.')
+    recordSource('cinestar', 0, 'keine Kinoliste erhalten', 0)
     return
   }
   log(`CineStar: ${kinos.length} Standorte`)
@@ -336,14 +362,14 @@ async function main(): Promise<void> {
   const titles = readJson<Title[]>('public/data/titles.json', [])
   const kandidaten = baueKandidaten(titles)
 
-  const { filme, fehler } = await sammleStandorte(kinos, kandidaten)
+  const { filme, fehler } = await sammleStandorte(abruf, abstandMs, kinos, kandidaten)
   const ergebnis = nurKuenftige(filme, todayIso())
 
   writeJson(ZIEL, { geholtAm: new Date().toISOString(), standorte: kinos.length, filme: ergebnis })
 
   meldeErgebnis(ergebnis, fehler)
 
-  recordSource('cinestar', Object.keys(ergebnis).length)
+  recordSource('cinestar', ...gesundheitMeldung(kinos.length, fehler, Object.keys(ergebnis).length))
 }
 
-await main()
+if (process.argv[1]?.endsWith('fetch-cinestar.ts')) await main()

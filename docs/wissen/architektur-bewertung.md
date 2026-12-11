@@ -3,6 +3,30 @@
 Stand 02.10.2026. Grundlage: Code, Datensatz, Live-Messung (siehe [karte.md](karte.md), [befund-2026-10-02.md](befund-2026-10-02.md)).
 Maßstab ist das Projektziel in `CLAUDE.md`: *nichts behaupten, was nicht belegt ist* — bei einem Ein-Personen-Betrieb mit Agenten als Hauptentwickler.
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug`).** Bewertung, Zahlen und Empfehlungen unten sind die Momentaufnahme vom 02.10.2026 und bleiben Geschichte (ein datiertes Urteil, kein Umschreiben). Was sich im Code seither messbar verändert hat oder nie gebaut wurde:
+
+| Aussage vom 02.10.2026 | Stand 11.12.2026 | Messbefehl |
+|---|---|---|
+| `build.ts` mit 7.809-Zeilen-`main()`, Phasen `bau/NN-*` | `pipeline/build.ts` hat 59 Zeilen, `pipeline/bau/` 255 Dateien | `wc -l pipeline/build.ts`, `ls pipeline/bau \| wc -l` |
+| `werteWeitereQuellenAus` 619 Z. | steht in `pipeline/bau/09-5-weitere-quellen.ts` Z. 178–192 (15 Zeilen) | `awk 'NR>=178 && /^}/ {print NR; exit}' pipeline/bau/09-5-weitere-quellen.ts` |
+| `pruefung.ts` (B-07) | liegt unter `pipeline/lib/pruefung.ts`, 370 Zeilen; der alte Pfad `pipeline/pruefung.ts` ist entfernt | `wc -l pipeline/lib/pruefung.ts` |
+| `check-logic.ts` 7.749 Zeilen, 91 Prüfdateien | `pipeline/check-logic.ts` 8.597 Zeilen, 1.177 Dateien `pipeline/check-*.ts`, dazu die Liste `tools/check-logic-liste.txt` | `wc -l pipeline/check-logic.ts`, `ls pipeline/check-*.ts \| wc -l` |
+| `DetailPanel` 1.290 Z., `StaticViews` 1.282 Z. | `web/src/components/DetailPanel.tsx` 108 Zeilen, `StaticViews.tsx` 487 Zeilen, der Rest liegt in 144 Dateien unter `web/src/components/detail/` | `wc -l web/src/components/DetailPanel.tsx web/src/components/StaticViews.tsx` |
+| `amazon.js` 11.174 Z., Erweiterung 31,8 k Zeilen | `extension/amazon.js` 7.790 Zeilen (mit `amazon-leser.js`, `amazon-knopf-zeichnen.js` 9.425), 74 Nicht-Test-Dateien `extension/*.js` neben 144 `extension/*.test.*` | `wc -l extension/amazon*.js` |
+| 18 Workflows | 44 Dateien unter `.github/workflows/` | `ls .github/workflows \| wc -l` |
+| `concurrency: daten` | nur noch als Kommentar in `daten-auf-abruf.yml`; die Gruppen heißen dort `abruf`, in `bestand-bauen.yml` `bau`, in `deploy.yml` `pages` | `git grep -n "group:" -- .github/workflows` |
+| 209 MB `data/` | 411 MB `data/`, 52 MB `public/data/` (die `.git`-Größe im Worktree nicht messbar) | `du -sm data public/data` |
+| 2.783 Seiten (Titel) | 2930 Titel in `public/data/titles.json`, 925 in `cartoons.json` | `node -e` mit `.length` |
+| `TODO.md` mit veralteten Zahlen | `TODO.md` gibt es nicht mehr; `ARCHITEKTUR.md` bekommt seine Kennzahlen aus `node tools/kennzahlen.mjs` (Marker `<!-- kennzahlen:NAME -->`) | `ls TODO.md`, `git grep -n kennzahlen -- tools/kennzahlen.mjs` |
+| Hebel 1: SQLite-Invarianten im Bau | `tools/bestand-db.mjs` (`npm run db:bestand`) baut `data/bestand.sqlite`, ein ignoriertes Artefakt (`.gitignore:43`); der Bau ruft es nicht auf, nur `package.json` nennt es | `git grep -n "bestand-db" -- package.json .github tools pipeline` |
+| Hebel 2: Beweisregister, Risikoregister | nicht gebaut: `git grep -niE "Beweisregister\|Risikoregister" -- ':!docs'` leer | siehe links |
+| Hebel 3: Hosting bei Cloudflare, Bildproxy, `events.json` geteilt | nicht gebaut: die Seite liegt weiter auf GitHub Pages (`docs/wissen/betrieb.md` Z. 966, 1304), `git grep -ni bildproxy -- ':!docs'` leer, `public/data/events.json` hat 4803 Einträge ab 2001-11-08; gebaut ist nur die Ladewacht (`tools/start-budget-wache.mjs`, `pipeline/check-woche-groesse-bestand.ts`) | `node -e` über `events.json` |
+| Router „Hash + Pfad-Umschreibung“ | unverändert: `parseHash`, `buildHash`, `adressHash`, `panelUnterlegen` in `web/src/lib/router.ts` | `git grep -nw panelUnterlegen -- web/src` |
+| Vitest, `zod`/`valibot`, `axe-core`, Playwright-Runner | nicht in `package.json` (`git grep -nE '"vitest"\|"zod"\|"valibot"\|"axe-core"\|"@playwright/test"' package.json` leer) | siehe links |
+| Skill `zerlegen`, Skill `anime-kalender-orientierung`, `karte.md` | alle drei vorhanden (`ls .claude/skills`, `docs/wissen/karte.md`) | `ls .claude/skills \| grep -E "zerlegen\|orientierung"` |
+
+Nicht neu gemessen (keine Messung im Repo, bleibt Stand 02.10.2026): Erstaufruf 470 statt 142 KB, 26 Setzstellen, Deckung 74,8 % (`docs/konzept-meldungen-architektur.md` Z. 539), Mobilwoche 4,3 MB.
+
 ## Urteil in drei Sätzen
 
 Die **Auslieferung** (statische Dateien, Nachladen in Gruppen, kein Tracking) ist richtig und billig. Die **Datenherstellung** ist das Risiko:

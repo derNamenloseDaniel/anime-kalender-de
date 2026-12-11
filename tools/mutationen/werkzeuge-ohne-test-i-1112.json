@@ -1,0 +1,257 @@
+[
+  {"name":"Kontrolle unmutiert","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs","node tools/tmdb-ohne-zahl-bilanz.test.mjs","node tools/nur-kommentare.test.mjs","node tools/prime-geteilte-adressen.test.mjs","node tools/omu-blockname-bilanz.test.mjs","node tools/pruefstand-bekannt-pruefen.test.mjs","node tools/vorlieben-pruefen.test.mjs","node tools/reihen-vergleich-lauf.test.mjs","node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[]},
+
+  {"name":"folgenzahl-abdeckung-messen: Crunchyroll-Zählung ohne Feld deutsch","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":39,"suche":"st.deutscheFolgen?.length ?? st.deutsch ?? 0","ersetze":"st.deutscheFolgen?.length ?? 0"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Serie ohne deutsche Folgen zählt mit","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":40,"suche":"if (!deutsch) continue","ersetze":""}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Slug behält die Abfrage","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":35,"suche":".replace(/[?#].*$/, '')","ersetze":""}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Slug unterscheidet Groß- und Kleinschreibung","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":35,"suche":".split('/').pop().toLowerCase()","ersetze":".split('/').pop()"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Verweis ohne dub zählt mit","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":54,"suche":"if (s.dub !== true) continue","ersetze":""}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Film zählt nie als Film","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":56,"suche":"if (t.format === 'MOVIE')","ersetze":"if (false)"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Bereiche ohne deutsche Spanne gelten","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":57,"suche":".some((r) => r.dub)","ersetze":".some(() => true)"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Crunchyroll nur über den Slug","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":60,"suche":"(kennung && crNachKennung.has(kennung)) || crNachSlug.has(slug(s.url))","ersetze":"crNachSlug.has(slug(s.url))"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Crunchyroll nur über die Kennung","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":60,"suche":"(kennung && crNachKennung.has(kennung)) || crNachSlug.has(slug(s.url))","ersetze":"(kennung && crNachKennung.has(kennung))"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Prime Video aus der MOTN-Liste gestrichen","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":62,"suche":"['netflix', 'primevideo', 'disneyplus']","ersetze":"['netflix', 'disneyplus']"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: leere MOTN-Liste zählt","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":65,"suche":"Array.isArray(d) && d.length","ersetze":"Array.isArray(d)"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: leere ADN-Historie zählt","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":69,"suche":"adn[id] && Object.keys(adn[id]).length","ersetze":"adn[id]"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: abgeschlossen verkehrt","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":71,"suche":"t.jpEnd < heute","ersetze":"t.jpEnd > heute"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Sortierung aufsteigend","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":80,"suche":"b[1].gesamt - a[1].gesamt","ersetze":"a[1].gesamt - b[1].gesamt"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Prozent abgerundet","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":84,"suche":"Math.round(","ersetze":"Math.floor("}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Einzelbeleg ohne ADN","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":85,"suche":"['film', 'bereiche', 'crunchyroll', 'motn', 'adn'].reduce","ersetze":"['film', 'bereiche', 'crunchyroll', 'motn'].reduce"}]},
+
+  {"name":"folgenzahl-abdeckung-messen: Fallback ohne serien-Feld der Crunchyroll-Datei","tests":["node tools/folgenzahl-abdeckung-messen.test.mjs"],"aenderungen":[{"datei":"tools/folgenzahl-abdeckung-messen.mjs","zeile":31,"suche":"lies('data/crunchyroll-dub.json').serien ?? []","ersetze":"lies('data/crunchyroll-dub.json').serien"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: 404-Datei wird nie gelesen","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":39,"suche":"fs.existsSync('data/tmdb-folgen-404.json') ?","ersetze":"false ?"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Platzhalter „Folge“ ohne Zahl zählt nicht als leer","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":40,"suche":"(folge|episode)","ersetze":"(episode)"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: leerer Name zählt nicht als leer","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":40,"suche":"!n || /^","ersetze":"false || /^"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: deutscher Bereich ohne obere Grenze","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":48,"suche":"n >= a && n <= b","ersetze":"n >= a && n < b"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: deutscher Bereich ohne untere Grenze","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":48,"suche":"n >= a && n <= b","ersetze":"n > a && n <= b"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Lücke braucht nur eine Bedingung","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":49,"suche":"inDe(a[0]) && leer(a[1])","ersetze":"inDe(a[0]) || leer(a[1])"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Gegenprobe auch ohne episodes","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":53,"suche":"if (e && x.episodes)","ersetze":"if (e)"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: neue Regel mit Folgenzahl","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":56,"suche":"const neu = tmdbFolgentitel({ ...x, episodes: undefined }","ersetze":"const neu = tmdbFolgentitel({ ...x }"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: abgewiesen ohne Verneinung","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":59,"suche":"if (!neu && tmdbFolgentitel","ersetze":"if (neu && tmdbFolgentitel"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: strenger zählt als gleich","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":62,"suche":"else if (alt) z.strenger++","ersetze":"else if (alt) z.gleich++"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: nur neu ohne Titelnamen","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":63,"suche":"`${x.id} ${x.titleEn}`","ersetze":"`${x.id}`"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: TMDB 404 verkehrt","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":66,"suche":"n404[x.id]?.tmdbId === ti[x.id]?.tmdbId","ersetze":"n404[x.id]?.tmdbId !== ti[x.id]?.tmdbId"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Film nie als Film","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":66,"suche":"x.format === 'MOVIE' ? 'Film'","ersetze":"false ? 'Film'"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: ONA nicht mehr Serienformat","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":66,"suche":"['TV', 'TV_SHORT', 'ONA'].includes(x.format)","ersetze":"['TV', 'TV_SHORT'].includes(x.format)"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: episodes-Zusatz vertauscht","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":67,"suche":"x.episodes ? ', mit episodes' : ', ohne episodes'","ersetze":"x.episodes ? ', ohne episodes' : ', mit episodes'"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Folgen je Titel statt je Folge","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":70,"suche":"summe[schluessel][1] += luecken.length","ersetze":"summe[schluessel][1] += 1"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Ausgabe unsortiert","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":73,"suche":"Object.entries(summe).sort()","ersetze":"Object.entries(summe)"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: fehlende Folgendatei bricht nicht ab","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":46,"suche":"if (!roh) continue","ersetze":""}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Titeldatei mit Schlüssel titles nicht erkannt","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":35,"suche":"(t.titles ?? Object.values(t))","ersetze":"Object.values(t)"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Titeldatei als Objekt nicht erkannt","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":35,"suche":"(t.titles ?? Object.values(t))","ersetze":"(t.titles ?? [])"}]},
+
+  {"name":"tmdb-ohne-zahl-bilanz: Vorgabe-Commit nicht HEAD","tests":["node tools/tmdb-ohne-zahl-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/tmdb-ohne-zahl-bilanz.ts","zeile":13,"suche":"process.argv[2] ?? 'HEAD'","ersetze":"process.argv[2] ?? 'HEAD~0'"}]},
+
+  {"name":"nur-kommentare: Kommentare bleiben im Vergleich","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":26,"suche":"removeComments: true","ersetze":"removeComments: false"}]},
+
+  {"name":"nur-kommentare: .mjs nicht geprüft","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":18,"suche":"'.mjs', ","ersetze":""}]},
+
+  {"name":"nur-kommentare: .tsx nicht geprüft","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":18,"suche":"'.tsx', ","ersetze":""}]},
+
+  {"name":"nur-kommentare: .js nicht geprüft","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":18,"suche":"'.js', ","ersetze":""}]},
+
+  {"name":"nur-kommentare: Vergleich verkehrt","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":36,"suche":"if (a !== b) {","ersetze":"if (a === b) {"}]},
+
+  {"name":"nur-kommentare: Endung am Anfang statt am Ende","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":21,"suche":"d.endsWith(e)","ersetze":"d.startsWith(e)"}]},
+
+  {"name":"nur-kommentare: nur der Arbeitsordner, nicht der Index","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":19,"suche":"['diff', '--name-only', 'HEAD']","ersetze":"['diff', '--name-only']"}]},
+
+  {"name":"nur-kommentare: Exit-Code immer 0","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":43,"suche":"process.exitCode = abweichend ? 1 : 0","ersetze":"process.exitCode = 0"}]},
+
+  {"name":"nur-kommentare: Zählung der geprüften Dateien falsch","tests":["node tools/nur-kommentare.test.mjs"],"aenderungen":[{"datei":"tools/nur-kommentare.mjs","zeile":42,"suche":"${dateien.length} Dateien geprüft","ersetze":"${abweichend} Dateien geprüft"}]},
+
+  {"name":"prime-geteilte-adressen: ein Titel genügt als geteilt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":40,"suche":"titelJe.get(b.a).size >= 2","ersetze":"titelJe.get(b.a).size >= 1"}]},
+
+  {"name":"prime-geteilte-adressen: drei Titel nötig","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":40,"suche":"titelJe.get(b.a).size >= 2","ersetze":"titelJe.get(b.a).size > 2"}]},
+
+  {"name":"prime-geteilte-adressen: gleiche Seitenadresse zählt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":40,"suche":" && b.seite !== b.a)","ersetze":")"}]},
+
+  {"name":"prime-geteilte-adressen: Beleg ohne Seitenadresse zählt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":40,"suche":"titelJe.get(b.a).size >= 2 && b.seite &&","ersetze":"titelJe.get(b.a).size >= 2 &&"}]},
+
+  {"name":"prime-geteilte-adressen: alle Anbieter zählen","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":36,"suche":"b.platform === 'primevideo' && asin(b.url)","ersetze":"asin(b.url)"}]},
+
+  {"name":"prime-geteilte-adressen: /detail/ nicht erkannt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":33,"suche":"(?:\\/dp\\/|\\/detail\\/)","ersetze":"(?:\\/dp\\/)"}]},
+
+  {"name":"prime-geteilte-adressen: kein Cache","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":46,"suche":"if (cache.has(kennung)) return cache.get(kennung)","ersetze":""}]},
+
+  {"name":"prime-geteilte-adressen: erster title statt Block headerDetail","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":54,"suche":"h.indexOf('\"headerDetail\":{')","ersetze":"h.indexOf('\"title\":\"')"}]},
+
+  {"name":"prime-geteilte-adressen: Staffel nicht gelesen","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":59,"suche":"\"seasonNumber\":(\\d+)","ersetze":"\"seasonNr\":(\\d+)"}]},
+
+  {"name":"prime-geteilte-adressen: Jahr nicht gelesen","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":60,"suche":"\"releaseYear\":(\\d+)","ersetze":"\"releaseJahr\":(\\d+)"}]},
+
+  {"name":"prime-geteilte-adressen: Zähler nie zurückgesetzt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":63,"suche":"leerInFolge = k ? 0 : leerInFolge + 1","ersetze":"leerInFolge = leerInFolge + 1"}]},
+
+  {"name":"prime-geteilte-adressen: Zähler zählt nicht","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":63,"suche":"leerInFolge = k ? 0 : leerInFolge + 1","ersetze":"leerInFolge = k ? 0 : leerInFolge"}]},
+
+  {"name":"prime-geteilte-adressen: Sperre erst bei sechs","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":73,"suche":"leerInFolge >= 5","ersetze":"leerInFolge >= 6"}]},
+
+  {"name":"prime-geteilte-adressen: Sperre schon bei fünf (strenger Vergleich)","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":73,"suche":"leerInFolge >= 5","ersetze":"leerInFolge > 5"}]},
+
+  {"name":"prime-geteilte-adressen: Titel nicht gekürzt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":77,"suche":".slice(0, 42)","ersetze":""}]},
+
+  {"name":"prime-geteilte-adressen: Titel zu lang","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":77,"suche":".slice(0, 42)","ersetze":".slice(0, 43)"}]},
+
+  {"name":"prime-geteilte-adressen: Staffel ohne Platzhalter","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":68,"suche":"k.staffel ?? '?'","ersetze":"k.staffel ?? ''"}]},
+
+  {"name":"prime-geteilte-adressen: Jahr ohne Platzhalter","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":68,"suche":"k.jahr ?? '?'","ersetze":"k.jahr ?? ''"}]},
+
+  {"name":"prime-geteilte-adressen: andere Sprache","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":50,"suche":"'Accept-Language': 'de-DE'","ersetze":"'Accept-Language': 'en-US'"}]},
+
+  {"name":"prime-geteilte-adressen: andere Adresse","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":47,"suche":"gp/video/detail/${kennung}","ersetze":"dp/${kennung}"}]},
+
+  {"name":"prime-geteilte-adressen: Adressen statt Belege gezählt","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":41,"suche":"new Set(geteilt.map((b) => b.a)).size} geteilte","ersetze":"geteilt.length} geteilte"}]},
+
+  {"name":"prime-geteilte-adressen: Netzfehler wirft","tests":["node tools/prime-geteilte-adressen.test.mjs"],"aenderungen":[{"datei":"tools/prime-geteilte-adressen.mjs","zeile":52,"suche":"}).catch(() => undefined)","ersetze":"})"}]},
+
+  {"name":"omu-blockname-bilanz: abgeleitete Wege zählen als belegt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":51,"suche":"s.dub === true && !s.dubAbgeleitet)","ersetze":"s.dub === true)"}]},
+
+  {"name":"omu-blockname-bilanz: Ausfall ohne Beleg nicht gezählt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":52,"suche":"ausfaelle.ohneBeleg += crWege.length - wege.length","ersetze":"ausfaelle.ohneBeleg += 0"}]},
+
+  {"name":"omu-blockname-bilanz: Ausfall ohne Serien-ID verkehrt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":56,"suche":"if (!k) ausfaelle.ohneSerienId++","ersetze":"if (k) ausfaelle.ohneSerienId++"}]},
+
+  {"name":"omu-blockname-bilanz: Ausfall ohne datierten Block verkehrt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":57,"suche":"else if (!bloecke.some(hatDatum)) ausfaelle.ohneDatiertenBlock++","ersetze":"else if (bloecke.some(hatDatum)) ausfaelle.ohneDatiertenBlock++"}]},
+
+  {"name":"omu-blockname-bilanz: Paar ohne datierten Block zählt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":61,"suche":"if (!k || !bloecke.some(hatDatum)) continue","ersetze":"if (!k) continue"}]},
+
+  {"name":"omu-blockname-bilanz: Starttag nicht übergeben","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":63,"suche":"ab: startTag(t),","ersetze":"ab: undefined,"}]},
+
+  {"name":"omu-blockname-bilanz: Platzhalter-Datum zählt als echt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":27,"suche":"&& !istPlatzhalter(f))","ersetze":")"}]},
+
+  {"name":"omu-blockname-bilanz: jeder Name doppelt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":86,"suche":".some((n) => n.size > 1)","ersetze":".some((n) => n.size > 0)"}]},
+
+  {"name":"omu-blockname-bilanz: Kollision nie wegen des Namens","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":89,"suche":"startsWith('Blockname gleicht')","ersetze":"startsWith('Zzz')"}]},
+
+  {"name":"omu-blockname-bilanz: vorher ohne Staffelnummern","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":104,"suche":"katalogStaffeln(p.t, titles, p.k)))","ersetze":"[]))"}]},
+
+  {"name":"omu-blockname-bilanz: Tabelle ohne Weg name","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":98,"suche":"for (const weg of ['zahl', 'einzig', 'name', 'folgen']) console.log","ersetze":"for (const weg of ['zahl', 'einzig', 'folgen']) console.log"}]},
+
+  {"name":"omu-blockname-bilanz: Tabelle: zugeordnet insgesamt ohne Abzug","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":99,"suche":"${paare.length - offen} |","ersetze":"${paare.length} |"}]},
+
+  {"name":"omu-blockname-bilanz: Platzhaltergrund geändert","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":180,"suche":"p.wahlAb.grund === 'deutsche Folgen nur mit Platzhalter-Datum'","ersetze":"p.wahlAb.grund === 'deutsche Folgen'"}]},
+
+  {"name":"omu-blockname-bilanz: Liste auch ohne --liste","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":114,"suche":"mitListe ? v.join('; ') : ''","ersetze":"v.join('; ')"}]},
+
+  {"name":"omu-blockname-bilanz: Abgleich auch ohne --abgleich","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":185,"suche":"if (process.argv.includes('--abgleich'))","ersetze":"if (true)"}]},
+
+  {"name":"omu-blockname-bilanz: um 1 gezählt als um 2","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":125,"suche":"Math.abs(zahl(p) ?? 0) === 1).length","ersetze":"Math.abs(zahl(p) ?? 0) === 2).length"}]},
+
+  {"name":"omu-blockname-bilanz: um mehr schon ab 1","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":127,"suche":"Math.abs(zahl(p) ?? 0) > 1)","ersetze":"Math.abs(zahl(p) ?? 0) > 0)"}]},
+
+  {"name":"omu-blockname-bilanz: vor Japan verkehrt","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":128,"suche":"slice(0, 4) < String(p.t.jpYear)","ersetze":"slice(0, 4) > String(p.t.jpYear)"}]},
+
+  {"name":"omu-blockname-bilanz: Bau und Wache verkehrt verglichen","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":159,"suche":"const gleich = bau === wacheTag","ersetze":"const gleich = bau !== wacheTag"}]},
+
+  {"name":"omu-blockname-bilanz: Folgenzahl-Abgleich ohne Titelangabe","tests":["node tools/omu-blockname-bilanz.test.mjs"],"aenderungen":[{"datei":"tools/omu-blockname-bilanz.ts","zeile":123,"suche":"(p.t.episodes === undefined ? undefined :","ersetze":"(p.t.episodes === undefined ? 0 :"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: obere Grenze falsch erwartet","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":27,"suche":"b[BAND] === 11","ersetze":"b[BAND] === 10"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: Teilsynchro erwartet","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":28,"suche":"!(BLEACH in b)","ersetze":"(BLEACH in b)"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: geteilte Adresse erwartet","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":34,"suche":"!(NARUTO in bekannteFolgen(geteilt","ersetze":"(NARUTO in bekannteFolgen(geteilt"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: anderer Anbieter erwartet","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":36,"suche":"bekannteFolgen(titel, 'netflix', kennung)).length === 0","ersetze":"bekannteFolgen(titel, 'netflix', kennung)).length === 1"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: Exit 0 bei gerissener Zusicherung","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":40,"suche":"process.exit(1)","ersetze":"process.exit(0)"}]},
+
+  {"name":"pruefstand-bekannt-pruefen: Fehler nicht gemerkt","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":12,"suche":"fehler.push(name)","ersetze":""}]},
+
+  {"name":"pruefstand-bekannt-pruefen: Zusicherung gilt immer","tests":["node tools/pruefstand-bekannt-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/pruefstand-bekannt-pruefen.mjs","zeile":11,"suche":"  if (ok) return console.log","ersetze":"  if (true) return console.log"}]},
+
+  {"name":"vorlieben-pruefen: Exit 0 bei Fehler","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":50,"suche":"process.exit(fehler ? 1 : 0)","ersetze":"process.exit(0)"}]},
+
+  {"name":"vorlieben-pruefen: Fehler nicht gezählt","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":11,"suche":"if (!ok) fehler++","ersetze":""}]},
+
+  {"name":"vorlieben-pruefen: Disc-Ausblenden nicht geprüft","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":20,"suche":"ist(nach.filters.excluded.releaseTypes.includes('disc'),","ersetze":"ist(true,"}]},
+
+  {"name":"vorlieben-pruefen: Adresse trägt xrt (anderer Suchtext)","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":21,"suche":".includes('xrt'), 'Adresse trägt","ersetze":".includes('woche'), 'Adresse trägt"}]},
+
+  {"name":"vorlieben-pruefen: Verfügbar nicht gemerkt","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":24,"suche":"favoritesOnly: true, availableOnly: true }","ersetze":"favoritesOnly: true, availableOnly: false }"}]},
+
+  {"name":"vorlieben-pruefen: Push-Link ohne fav","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":37,"suche":"parseHash('#/woche?fav=1')","ersetze":"parseHash('#/woche')"}]},
+
+  {"name":"vorlieben-pruefen: Speicher liest nichts","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":4,"suche":"getItem: (k: string) => speicher.get(k) ?? null,","ersetze":"getItem: (k: string) => null,"}]},
+
+  {"name":"vorlieben-pruefen: Fehler im gesperrten Speicher verschluckt","tests":["node tools/vorlieben-pruefen.test.mjs"],"aenderungen":[{"datei":"tools/vorlieben-pruefen.mts","zeile":47,"suche":"ist(!geworfen,","ersetze":"ist(true,"}]},
+
+  {"name":"reihen-vergleich-lauf: Cache nie genutzt","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":34,"suche":"if (!existsSync(join(ordner, 'shared/titles.ts'))) {","ersetze":"if (true) {"}]},
+
+  {"name":"reihen-vergleich-lauf: halber Ordner bleibt","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":35,"suche":"rmSync(ordner, { recursive: true, force: true })","ersetze":"void 0"}]},
+
+  {"name":"reihen-vergleich-lauf: Tar-Datei bleibt liegen","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":41,"suche":"rmSync(join(ordner, 'shared.tar'))","ersetze":"void 0"}]},
+
+  {"name":"reihen-vergleich-lauf: unbekannte Referenz: Exit 3","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":64,"suche":"process.exit(2)","ersetze":"process.exit(3)"}]},
+
+  {"name":"reihen-vergleich-lauf: Vorgabe-Basis nicht origin/main","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":67,"suche":"basisName ?? 'origin/main'","ersetze":"basisName ?? 'HEAD'"}]},
+
+  {"name":"reihen-vergleich-lauf: Vorgabe-Kandidat nicht HEAD","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":68,"suche":"kandidatName ?? 'HEAD'","ersetze":"kandidatName ?? 'origin/main'"}]},
+
+  {"name":"reihen-vergleich-lauf: geänderte Reihen zählen nicht","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":70,"suche":" && !v.geaendert.length","ersetze":""}]},
+
+  {"name":"reihen-vergleich-lauf: entfernte Reihen zählen nicht","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":70,"suche":" && !v.weg.length","ersetze":""}]},
+
+  {"name":"reihen-vergleich-lauf: neue Reihen zählen nicht","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":70,"suche":"!v.neu.length && ","ersetze":""}]},
+
+  {"name":"reihen-vergleich-lauf: Schalter --json ignoriert","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":56,"suche":"process.argv.includes('--json')","ersetze":"false"}]},
+
+  {"name":"reihen-vergleich-lauf: Schalter bleiben in den Referenzen","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":57,"suche":".filter((a) => !a.startsWith('--'))","ersetze":""}]},
+
+  {"name":"reihen-vergleich-lauf: Kurzhash zu kurz","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":75,"suche":"${kandidat.slice(0, 12)} gegen","ersetze":"${kandidat.slice(0, 11)} gegen"}]},
+
+  {"name":"reihen-vergleich-lauf: Exit 0 bei Unterschied","tests":["node tools/reihen-vergleich-lauf.test.mjs"],"aenderungen":[{"datei":"tools/reihen-vergleich.mjs","zeile":77,"suche":"process.exit(gleich ? 0 : 1)","ersetze":"process.exit(0)"}]},
+
+  {"name":"handlung-fakten-lauf: --max ignoriert","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":33,"suche":"Number(argument('--max') ?? gewaehlt.length)","ersetze":"gewaehlt.length"}]},
+
+  {"name":"handlung-fakten-lauf: --ids ignoriert","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":32,"suche":"const gewaehlt = ids ? alle.filter((l) => ids.includes(l.id)) : alle","ersetze":"const gewaehlt = alle"}]},
+
+  {"name":"handlung-fakten-lauf: Zählung titel vertauscht","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":40,"suche":"titel: zahl('titel')","ersetze":"titel: zahl('reihe')"}]},
+
+  {"name":"handlung-fakten-lauf: Zählung gesamt falsch","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":44,"suche":"gesamt: karten.length,","ersetze":"gesamt: karten.length + 1,"}]},
+
+  {"name":"handlung-fakten-lauf: Teil-Lauf schreibt die volle Zusammenfassung","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":65,"suche":"argument('--ids') || argument('--max') ? 'zusammenfassung-teil' : 'zusammenfassung'","ersetze":"'zusammenfassung'"}]},
+
+  {"name":"handlung-fakten-lauf: Schlusszeile geändert","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":70,"suche":"console.log('ENDE 0')","ersetze":"console.log('ENDE 1')"}]},
+
+  {"name":"handlung-fakten-lauf: robots.txt nicht geprüft","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":52,"suche":"const regeln = await pruefeRobots()","ersetze":"const regeln = undefined as never"}]},
+
+  {"name":"handlung-fakten-lauf: Titelzahl falsch","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":51,"suche":"${luecken.length} Titel`","ersetze":"${luecken.length + 1} Titel`"}]},
+
+  {"name":"handlung-fakten-lauf: Karte nicht geschrieben","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":59,"suche":"schreibeKarte(karte, quelltexteVon(l, funde, as))","ersetze":""}]},
+
+  {"name":"handlung-fakten-lauf: Fortschritt ab 0","tests":["node tools/handlung-fakten-lauf.test.mjs"],"aenderungen":[{"datei":"tools/handlung-fakten.ts","zeile":61,"suche":"${i + 1}/${luecken.length}","ersetze":"${i}/${luecken.length}"}]}
+]

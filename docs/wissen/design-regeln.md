@@ -13,7 +13,7 @@ Vorher/Nachher der ganzen App und des Filterfensters: Mockups `design-app` und `
 - **Ein Akzent, Orange** (`--ak-akzent`). Er steht für „hier geht es weiter“: Klickbares mit Gewicht, der gewählte Reiter, Heute, Läuft.
   Keine zweite Markenfarbe. Teal, Violett, Blau, Gold sind **Kennfarben** mit je genau einer Bedeutung (Abschnitt 4), nie Schmuck.
 - **Das Thema tragen die Tokens.** Ein `ak-*`-Token hat je Thema einen Wert; neuer Code schreibt nie `dark:`-Paare und nie `slate`/`sky`.
-  Die Umbelegung von `slate`/`sky` in `styles.css` ist eine Brücke für Altbestand (26.09.2026) und wird mit den Aufträgen abgebaut.
+  Die Umbelegung von `slate`/`sky` in `styles.css` ist eine Brücke für Altbestand (26.09.2026) und wird mit den Aufträgen abgebaut (Stand 11.12.2026: `slate-` 1, `sky-` 0, `dark:` 3 Vorkommen in `web/src`, siehe Abschnitt 7; die Umbelegung selbst steht weiter in `web/src/styles.css` ab Zeile 578).
 - **Farbe ist nie das einzige Merkmal.** Gewählt trägt `aria-pressed`/`aria-current`/`aria-selected` und Gewicht oder Füllung, Ausgeschlossen
   ist durchgestrichen und trägt ⊘, Links sind unterstrichen, Deaktiviertes ist blass **und** ohne Zeiger, Fokus hat einen Ring.
 - **Kontrast AA**: Text 4,5:1, Zeichen/Ränder/Füllungen 3:1 — nachgerechnet, nicht geschätzt (Abschnitt 3).
@@ -175,30 +175,30 @@ Bilder: Scratchpad `design-regeln/bilder/vorher-*` (Woche, Panel, Filter, Suche,
   `Hex in .css`; außer `detail/pillen.tsx`, `filter/Flagge.tsx`, `de-flagge.tsx`; `styles.css` zählt nicht; nur gültige Längen 3, 4, 6, 8). Die
   Prüfung vergleicht mit `tools/design-klassen-grenzen.json`; Zahl über der Grenze = Exit 1 (in `check:logic`,
   Gegenprobe `tools/design-klassen.test.mjs`); `--liste` zeigt Datei:Zeile je Muster; `--festschreiben` senkt die Grenzen und läuft nur im
-  Bestandsbau (`tools/commit-data.sh`, nur 02 UTC), nie in einem PR; ist die Grenzdatei unlesbar, bricht es mit Exit 1 ab. Startwerte 14.10.2026: `slate-` 564, `dark:` 419, `sky-` 91, `white/` 106, Hex 51 (`.tsx`) / 4 (`.ts`) / 4 (`.css`) u. a.
+  Bestandsbau (`tools/commit-data.sh`, nur 02 UTC), nie in einem PR; ist die Grenzdatei unlesbar, bricht es mit Exit 1 ab. Startwerte 14.10.2026: `slate-` 564, `dark:` 419, `sky-` 91, `white/` 106, Hex 51 (`.tsx`) / 4 (`.ts`) / 4 (`.css`) u. a. Stand 11.12.2026 (`node tools/design-klassen.mjs --liste`, gleich `tools/design-klassen-grenzen.json`): `slate-` 1, `dark:` 3, `white/` 1, `sky-` 0, Hex 4 (`.tsx`) / 3 (`.ts`) / 0 (`.css`).
   Wer eine Fläche auf Tokens umstellt, sieht die Zahl sinken; der nächtliche Bestandsbau schreibt sie fest. Eine Grenze kommt in keinem PR hoch.
 - `tools/design-info.test.mjs`, `design-hover.test.mjs`, `design-deaktiviert.test.mjs` (14.10.2026, laufen über `check:workflows` → `tests-alle`) halten `blue-/indigo-/violet-/teal-`, die alten Hover-Paare und `opacity-30/40/50/60` in `web/src` bei null und prüfen, dass Chip und Punkt jeder Meldungsart (`news-farben.ts`) dieselbe Kennfarbe tragen; Helfer: `tools/design-quelle.mjs`. Dunkle Fenster (Beleg-Dialog, Trailer) tragen `.ak-immer-dunkel`; der Block setzt `ak-grund`, `ak-flaeche`, `ak-flaeche-2`, `ak-flaeche-3`, `ak-rand`, `ak-linie`, `ak-text`, `ak-leise`, `ak-sehr-leise`, `ak-akzent-text`, `ak-link`, `ak-fokus`, `ak-fehler`, `ak-fehler-text` auf die Werte von `html.dark`. `tools/design-immer-dunkel.test.mjs` (15.10.2026) streicht jede dieser Zeilen einzeln und setzt sie auf den hellen Wert (muss rot werden: Text-auf-Fläche-Rollen über die Kontrastrechnung in `design-kontrast.mjs`, `rand`/`linie`/`fokus`/`fehler`/`fehler-text` über die Gleichheit mit `html.dark`), prüft Ruhe/Hover der Pille (≥ 1,2:1) und dass `bg-ak-pille`/`hover:bg-ak-pille-hover` an jeder Pillen-Stelle einzeln stehen (`pille.tsx` zweimal plus Hover, `pillen.tsx`, `merken-optik.ts`). Das Kontrastmodell löst, was der Block setzt, gegen den Block auf und, was er nicht setzt, gegen das Hauptthema (so wie der Browser erbt).
-- `tools/design-status.test.mjs` (in `check:logic`) hält `amber-`, `emerald-`, `rose-`, `red-` in `web/src` bei null (die Grenzdatei sinkt erst im Bestandsbau) und prüft die Zuordnungen; `tools/ansicht-statusfarben.mjs` (aus `check:ansichten`, Rechner) misst im gebauten Filterfenster und in den Patch Notes, dass gewählt `--ak-gut`, ausgeschlossen `--ak-fehler`, Feature `--ak-gut-text`, Bugfix `--ak-warnung-text` tragen, hell und dunkel.
+- `tools/design-status.test.mjs` (läuft über `tests-alle`, also `check:tests-1/2` und `check:workflows`; nicht in `check:logic`, Stand 11.12.2026: nicht in `tools/check-logic-liste.txt`) hält `amber-`, `emerald-`, `rose-`, `red-` in `web/src` bei null (die Grenzdatei sinkt erst im Bestandsbau) und prüft die Zuordnungen; `tools/ansicht-statusfarben.mjs` (aus `check:ansichten`, Rechner) misst im gebauten Filterfenster und in den Patch Notes, dass gewählt `--ak-gut`, ausgeschlossen `--ak-fehler`, Feature `--ak-gut-text`, Bugfix `--ak-warnung-text` tragen, hell und dunkel.
 - Bühne: `web/buehne/ausschnitte/design.tsx` (Rollen und Zustände), Mockups `web/buehne/mockups/design-regeln.tsx`; `Variante.stil` legt
   ein Nachher-Stylesheet über die echte App (`zelle.tsx`).
 - Umsetzung in kleinen PRs: `daniel-zum-abarbeiten/vorrat/design-01-…` bis `design-08-…` (Tokens zuerst ohne sichtbare Änderung, dann je Bereich).
 - Nach jeder Umstellung: `npm run check:ansichten` und `check:panel`, Screenshots beider Themen im PR.
 - Umgestellte Klassen ohne Server prüfen (Zeile 02.12.2026): `tools/klassen-vergleich.mjs` rendert je Paar alt und neu mit dem gebauten CSS auf Streifengrund im hellen und dunklen Thema und vergleicht den berechneten Stil (Farben, Rand, Schatten, Deckkraft); Exit 1 nennt Abweichung mit beiden Farbwerten oder eine Klasse ohne Wirkung. Aufruf nach `npx vite build`: `node tools/klassen-vergleich.mjs --paare "bg-white dark:bg-slate-900|bg-ak-flaeche" [--css-alt <CSS der Basis>]`; Paare auch als JSON (`--datei`).
 
-**Umbelegte `slate`-/`sky`-Klassen und ihre `ak-*`-Ziele (02.12.2026).** Belegt aus `web/src/styles.css`: Kommentar Zeile 567–574, Werte in `:root` ab Zeile 575, hell Zeile 597–600, dunkel Zeile 601–604. Dort sind die Tailwind-Paletten `slate` und `sky` auf Werte der Poster-Gestaltung umgelegt. Wer eine alte Klasse umstellt, nimmt das Token mit gleichem Wert. `ak-info` ist für `sky-*` falsch, es färbt blau (Zeilen 130 und 201: `#60a5fa`/`#2563eb`; Beispiel PR 5674, `ui.tsx`, Stand 02.12.2026 offen auf `zug`).
+**Umbelegte `slate`-/`sky`-Klassen und ihre `ak-*`-Ziele (02.12.2026).** Belegt aus `web/src/styles.css`: Kommentar Zeile 578–585, Werte in `:root` ab Zeile 586, hell Zeile 608–611, dunkel Zeile 612–616 (Zeilennummern am 11.12.2026 nachgeführt; am 02.12.2026 standen sie 11 Zeilen früher, die `ak-*`-Zeilen 5 früher). Dort sind die Tailwind-Paletten `slate` und `sky` auf Werte der Poster-Gestaltung umgelegt. Wer eine alte Klasse umstellt, nimmt das Token mit gleichem Wert. `ak-info` ist für `sky-*` falsch, es färbt blau (Zeilen 135 und 206: `#60a5fa`/`#2563eb`; Beispiel PR 5674, `ui.tsx`, am 02.12.2026 offen, seit dem Merge auf `zug` umgestellt).
 
 | alte Klasse | Wert in `styles.css` | Token mit gleichem Wert |
 |---|---|---|
-| `sky-500` | `#ff5a36` (Zeile 590) | `ak-akzent` dunkel (Zeile 91) |
-| `sky-400` | `#ff7a5c` (Zeile 589) | `ak-akzent-text` dunkel (Zeile 92) |
-| `sky-*` allgemein (Links, aktive Zustände) | Akzentpalette Zeilen 585–595 | `ak-akzent` bzw. `ak-akzent-text`, nie `ak-info` |
-| `slate-400` | dunkel `#9aa0ab` (Zeile 602) | `ak-leise` dunkel (Zeile 89); PR 5667 (`abschnitte.tsx`, offen auf `zug`) |
-| `slate-500` | hell `#555b66` (Zeile 599) | `ak-leise` hell (Zeile 160) |
-| `slate-200` | `#e2dfd8` (Zeile 578) | `ak-linie` hell (Zeile 158) |
-| `slate-900` | `#151922` (Zeile 583) | `ak-flaeche` dunkel (Zeile 84) |
-| `slate-950` | `#0d0f14` (Zeile 584) | `ak-grund` dunkel (Zeile 83) |
+| `sky-500` | `#ff5a36` (Zeile 601) | `ak-akzent` dunkel (Zeile 96) |
+| `sky-400` | `#ff7a5c` (Zeile 600) | `ak-akzent-text` dunkel (Zeile 97) |
+| `sky-*` allgemein (Links, aktive Zustände) | Akzentpalette Zeilen 596–606 | `ak-akzent` bzw. `ak-akzent-text`, nie `ak-info` |
+| `slate-400` | dunkel `#9aa0ab` (Zeile 613) | `ak-leise` dunkel (Zeile 94); PR 5667 (`abschnitte.tsx`, inzwischen auf `zug`) |
+| `slate-500` | hell `#555b66` (Zeile 610) | `ak-leise` hell (Zeile 165) |
+| `slate-200` | `#e2dfd8` (Zeile 589) | `ak-linie` hell (Zeile 163) |
+| `slate-900` | `#151922` (Zeile 594) | `ak-flaeche` dunkel (Zeile 89) |
+| `slate-950` | `#0d0f14` (Zeile 595) | `ak-grund` dunkel (Zeile 88) |
 
-Alle anderen Stufen haben keinen Token mit gleichem Wert; dort entscheidet die Rolle (Text, Fläche, Rand, Abschnitt 2), nicht die Nähe der Farbe. Hell- und Dunkelwert einer alten Klasse weichen ab (`slate-400`: hell `#6a6f79`, Zeile 598), darum Token je Rolle wählen und beide Themen ansehen.
+Alle anderen Stufen haben keinen Token mit gleichem Wert; dort entscheidet die Rolle (Text, Fläche, Rand, Abschnitt 2), nicht die Nähe der Farbe. Hell- und Dunkelwert einer alten Klasse weichen ab (`slate-400`: hell `#6a6f79`, Zeile 609), darum Token je Rolle wählen und beide Themen ansehen.
 
 ## 8. Kachel-Rand und Anbieter-Leiste (17.10.2026, Daniel)
 

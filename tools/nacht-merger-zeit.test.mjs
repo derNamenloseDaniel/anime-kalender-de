@@ -1,0 +1,193 @@
+/**
+ * Test zu tools/nacht-merger-zeit.mjs und zum Ablauf in tools/nacht-merger.mjs (N-149, 12.12.2026; Anlass Lauf 48868666275: 0 Merges in 15 min):
+ *  - Zeitprotokoll: je PR eine Zeile `ZEIT #n: …` mit allen Schritten (Attrappe-Uhr, feste Dauern),
+ *  - Reihenfolge: Bereite vor absehbar langsamen (Kopf hinter der zug-Spitze), Nicht-Bereite kosten kein teures Tor,
+ *  - ein Abruffehler oder eine Zeitüberschreitung überspringt nur diesen PR,
+ *  - dauerhaftes „unklar“ der Ankerprüfung wird nicht nach 20 s wiederholt, vorübergehendes schon.
+ * Der Ablauf läuft über `lauf` mit einer Attrappe-Welt; erwartete Werte stehen fest im Test.
+ */
+import { lauf } from './nacht-merger.mjs'
+import { zeitZeile } from './nacht-merger-zeit.mjs'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+schalterFest(false)
+
+let fehler = 0
+let anzahl = 0
+function pruefe(name, ok, info = '') {
+  anzahl++
+  if (!ok) {
+    fehler++
+    console.error(`✗ ${name} ${info}`)
+  }
+}
+
+const KOPF = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
+const gruen = [
+  { __typename: 'CheckRun', name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS' },
+  { __typename: 'CheckRun', name: 'Prüfer-Review', status: 'COMPLETED', conclusion: 'SUCCESS' },
+]
+const rotKette = [{ __typename: 'CheckRun', name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'FAILURE' }]
+const urteil = { login: 'github-actions[bot]', assoc: 'NONE', at: '2026-11-01T10:00:00Z', body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**\n\nProtokoll` }
+const pr = (nummer, o = {}) => ({
+  nummer,
+  titel: `Titel ${nummer}`,
+  beschreibung: '',
+  kopf: KOPF,
+  zweig: 'fix/etwas',
+  entwurf: false,
+  offen: true,
+  erstellt: `2026-11-01T0${nummer % 10}:00:00Z`,
+  reviewDecision: 'APPROVED',
+  mergeStateStatus: 'CLEAN',
+  geaenderteDateien: 2,
+  stufe: 1,
+  pfade: ['web/src/a.tsx', 'docs/x.md'],
+  checks: gruen,
+  kommentare: [urteil],
+  ...o,
+})
+
+/**
+ * Attrappe-Welt mit Uhr: `o.dauer` = ms je Schritt (lesen, nachrechnen, status, anker, merge), `o.wirft` = { schritt: [Nummern] },
+ * `o.anker` = Antwort je PR (sonst sauber).
+ */
+function welt(prs, o = {}) {
+  const log = { zeilen: [], aufrufe: [], gemergt: [] }
+  let uhr = 1_000_000
+  const dauer = { lesen: 0, nachrechnen: 0, status: 0, anker: 0, merge: 0, ...o.dauer }
+  const schritt = (name, n, f) => {
+    log.aufrufe.push(`${name} ${n}`)
+    uhr += dauer[name]
+    if (o.wirft?.[name]?.includes(n)) throw new Error(`HTTP 502: ${name}\nZweite Zeile`)
+    return f()
+  }
+  return {
+    log,
+    zeile: (t) => log.zeilen.push(t),
+    offene: () => prs,
+    details: (p) => schritt('lesen', p.nummer, () => p),
+    leicht: (p) => p,
+    jetzt: () => uhr,
+    warte: (ms) => {
+      uhr += ms
+      log.aufrufe.push(`warte ${ms}`)
+    },
+    kopfVon: (n) => prs.find((p) => p.nummer === n).kopf,
+    mergeStatus: (n) => schritt('status', n, () => 'CLEAN'),
+    nachrechnen: (n) => schritt('nachrechnen', n, () => ({ exit: 0, text: 'Exit 0' })),
+    ankerRot: (p) => schritt('anker', p.nummer, () => o.anker?.[p.nummer] ?? { unklar: null, fehler: [] }),
+    bauCommittet: () => false,
+    bestandRot: () => false,
+    merge: (p) => schritt('merge', p.nummer, () => log.gemergt.push(p.nummer)),
+    markiere: () => {},
+    pruefungLaeuft: () => false,
+  }
+}
+const zeilen = (w, muster) => w.log.zeilen.filter((z) => muster.test(z))
+const reihe = (w, muster) => w.log.aufrufe.filter((a) => muster.test(a)).map((a) => a.split(' ')[1]).join(',')
+
+// --- zeitZeile (reine Funktion, feste Werte) ----------------------------------------------------------------------
+pruefe('zeitZeile: alle Schritte in Einfügereihenfolge, Summe und Laufzeit', zeitZeile(7, new Map([['lesen', 1000], ['anker', 2500]]), 95_250) === 'ZEIT #7: lesen 1.0 s, anker 2.5 s, gesamt 3.5 s, seit Laufbeginn 95.3 s', zeitZeile(7, new Map([['lesen', 1000], ['anker', 2500]]), 95_250))
+pruefe('zeitZeile: ohne Schritt nur die Summe', zeitZeile(8, new Map(), 0) === 'ZEIT #8: gesamt 0.0 s, seit Laufbeginn 0.0 s')
+
+// --- Zeitprotokoll im Lauf -------------------------------------------------------------------------------------------
+{
+  const w = welt([pr(11), pr(12)], { dauer: { lesen: 1000, nachrechnen: 8000, status: 500, anker: 1500, merge: 300 } })
+  const r = lauf(w, { hoechstens: 3 })
+  pruefe('Zeit: beide gemergt', r.gemergt.join() === '11,12')
+  const z11 = zeilen(w, /^ZEIT #11:/)
+  pruefe('Zeit: genau eine Zeile je PR', z11.length === 1 && zeilen(w, /^ZEIT #12:/).length === 1, JSON.stringify(w.log.zeilen))
+  pruefe('Zeit: Zeile von #11 nennt jeden Schritt mit seiner Dauer (Summe 11,3 s)', z11[0] === 'ZEIT #11: lesen 1.0 s, nachrechnen 8.0 s, status 0.5 s, anker 1.5 s, bau 0.0 s, merge 0.3 s, gesamt 11.3 s, seit Laufbeginn 11.3 s', z11[0])
+  pruefe('Zeit: #12 zeigt die Laufzeit seit Beginn (zwei PR: 22,6 s)', /seit Laufbeginn 22\.6 s$/.test(zeilen(w, /^ZEIT #12:/)[0]), zeilen(w, /^ZEIT #12:/)[0])
+}
+{
+  // Auch ein abgewiesener PR (Prüfer-Kette rot) bekommt seine Zeile, mit dem Schritt, der ihn kostete
+  const w = welt([pr(21, { checks: rotKette }), pr(22)], { dauer: { lesen: 2000 } })
+  lauf(w, { hoechstens: 3 })
+  pruefe('Zeit: abgewiesener PR hat eine Zeile mit „lesen“', zeilen(w, /^ZEIT #21: lesen 2\.0 s, gesamt 2\.0 s/).length === 1, JSON.stringify(w.log.zeilen))
+}
+
+// --- Reihenfolge: Bereite zuerst, absehbar Langsame danach ------------------------------------------------------------
+{
+  // #31 (älter) liegt 5 Commits hinter der zug-Spitze, #32 und #34 sind aktuell, #33 ist nicht bereit (Kette rot)
+  const w = welt([pr(31, { hinterZug: 5 }), pr(32, { hinterZug: 0 }), pr(33, { checks: rotKette }), pr(34, { hinterZug: 0 })])
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Reihenfolge: gemergt wird 32, 34, dann der langsame 31', r.gemergt.join() === '32,34,31', r.gemergt.join())
+  pruefe('Reihenfolge: nachrechnen (teures Tor) in dieser Folge', reihe(w, /^nachrechnen/) === '32,34,31', reihe(w, /^nachrechnen/))
+  pruefe('Reihenfolge: der nicht bereite #33 kostet kein teures Tor', !w.log.aufrufe.some((a) => /^(nachrechnen|status|anker) 33$/.test(a)))
+}
+{
+  // Ohne zug-Stand (hinterZug fehlt) bleibt die Reihenfolge nach Alter wie bisher
+  const w = welt([pr(41), pr(42), pr(43)])
+  lauf(w, { hoechstens: 5 })
+  pruefe('Reihenfolge: ohne zug-Stand nach Alter 41, 42, 43', reihe(w, /^nachrechnen/) === '41,42,43', reihe(w, /^nachrechnen/))
+}
+{
+  // Zurückgestellte zählen beim Riegel: höchstens 2 Merges, die zwei aktuellen gehen vor, der langsame #51 wird nicht mehr geprüft
+  const w = welt([pr(51, { hinterZug: 9 }), pr(52, { hinterZug: 0 }), pr(53, { hinterZug: 0 })])
+  const r = lauf(w, { hoechstens: 2 })
+  pruefe('Riegel: 52 und 53 gemergt, 51 bleibt (kein teures Tor)', r.gemergt.join() === '52,53' && reihe(w, /^nachrechnen/) === '52,53', `${r.gemergt} / ${reihe(w, /^nachrechnen/)}`)
+  pruefe('Riegel: #51 steht mit Riegelgrund im Protokoll', zeilen(w, /^ÜBERSPRUNGEN #51: Riegel/).length === 1)
+}
+
+// --- Abruffehler überspringt nur diesen PR -----------------------------------------------------------------------------
+for (const [schritt, nummern] of [['nachrechnen', [61]], ['status', [61]], ['anker', [61]], ['lesen', [61]]]) {
+  const w = welt([pr(61), pr(62), pr(63)], { wirft: { [schritt]: nummern } })
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe(`Fehler bei ${schritt}: #62 und #63 werden trotzdem gemergt`, r.gemergt.join() === '62,63', r.gemergt.join())
+  pruefe(`Fehler bei ${schritt}: #61 nicht gemergt, mit Zeile „Abruf fehlgeschlagen“ oder „nicht möglich“ und Erste-Zeile-Grund`, w.log.gemergt.includes(61) === false && zeilen(w, /^ÜBERSPRUNGEN #61: .*(Abruf fehlgeschlagen|nicht möglich).*HTTP 502/).length === 1, JSON.stringify(zeilen(w, /#61/)))
+  pruefe(`Fehler bei ${schritt}: kein Lauf-Abbruch (Schlusszeile da, Fehlerzahl 0)`, r.fehler === 0 && zeilen(w, /^Nacht-Merger: 2 gemergt, 0 Fehler/).length === 1, JSON.stringify(w.log.zeilen.at(-1)))
+}
+{
+  // Kopfabfrage wirft: dasselbe
+  const w = welt([pr(71), pr(72)])
+  const kopf = w.kopfVon
+  w.kopfVon = (n) => {
+    if (n === 71) throw new Error('HTTP 502: kopf')
+    return kopf(n)
+  }
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Fehler bei kopfVon: #72 gemergt, #71 mit Zeile', r.gemergt.join() === '72' && zeilen(w, /^ÜBERSPRUNGEN #71: Abruf fehlgeschlagen/).length === 1)
+}
+
+// --- Zeitgrenze je PR -------------------------------------------------------------------------------------------------
+{
+  // #81: Ankerprüfung dauert 200 s (Grenze 180 s): nur dieser PR wird übersprungen; #82 mit Dauer 0 kommt dran (die Dauer gilt je Aufruf, darum nur #81 langsam)
+  const w = welt([pr(81), pr(82)])
+  const anker = w.ankerRot
+  w.ankerRot = (p) => {
+    const a = anker(p)
+    if (p.nummer === 81) w.warte(200_000)
+    return a
+  }
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Zeitgrenze: #81 nicht gemergt, Grund „Zeitgrenze je PR“', r.gemergt.join() === '82' && zeilen(w, /^ÜBERSPRUNGEN #81: Zeitgrenze je PR \(180 s\) überschritten/).length === 1, JSON.stringify(w.log.zeilen))
+  pruefe('Zeitgrenze: knapp darunter (179 s) wird noch gemergt', (() => {
+    const v = welt([pr(83)])
+    const a = v.ankerRot
+    v.ankerRot = (p) => {
+      v.warte(179_000)
+      return a(p)
+    }
+    return lauf(v, { hoechstens: 5 }).gemergt.join() === '83'
+  })())
+}
+
+// --- Ankerprüfung: dauerhaft unklar nicht wiederholen ---------------------------------------------------------------------
+{
+  const dauerhaft = { unklar: 'Vergleich Basis gegen PR-Kopf hat 300 oder mehr Dateien, möglicherweise abgeschnitten', fehler: [], dauerhaft: true }
+  const w = welt([pr(91), pr(92)], { anker: { 91: dauerhaft, 92: dauerhaft } })
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Anker dauerhaft unklar: je PR genau eine Frage, kein 20-s-Warten', reihe(w, /^anker/) === '91,92' && w.log.aufrufe.filter((a) => a === 'warte 20000').length === 0, JSON.stringify(w.log.aufrufe))
+  pruefe('Anker dauerhaft unklar: nichts gemergt, beide unentschieden (Stillstand-Warnung)', r.gemergt.length === 0 && r.stillstand === true)
+}
+{
+  const vorueber = { unklar: 'Test-Merge noch nicht berechnet', fehler: [] }
+  const w = welt([pr(95)], { anker: { 95: vorueber } })
+  lauf(w, { hoechstens: 5 })
+  pruefe('Anker vorübergehend unklar: eine Wiederholung nach 20 s', reihe(w, /^anker/) === '95,95' && w.log.aufrufe.filter((a) => a === 'warte 20000').length === 1, JSON.stringify(w.log.aufrufe))
+}
+
+console.log(`nacht-merger-zeit.test: ${anzahl} Fälle, ${fehler} rot`)
+if (fehler > 0) process.exit(1)

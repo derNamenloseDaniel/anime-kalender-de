@@ -5,6 +5,16 @@ verliert. Sie kann nicht wissen, **warum** — hier steht es. Neue Auswertungen
 kommen oben dazu, ältere bleiben stehen: An der Reihe zeigt sich, ob eine Lücke
 wiederkehrt.
 
+## 11.12.2026, 17:30 — Wache meldet „2 Titel weniger“ (199112, 174188) (Lauf 48824712922, Issue #6555)
+
+**Was läuft korrekt.** Die Wache hat den Verlust auf einen Bau eingegrenzt: `3a083cd6` (11.12. 12:19 UTC) hat 2930 → 2928 Titel; 199112 (There's No Freaking Way … Next Shine) und 174188 (Nukitashi THE ANIMATION) stehen im Vorbau noch, danach nicht mehr. Der Bau hat sie nicht verloren, sondern per Quarantäne zurückgehalten: `meta.quarantaene` (Stand `fa23f624`) nennt beide mit `disc-termin-frische`, „Titelseite seit 61 Tagen nicht gelesen“. Briefkasten und alle Workflow-Fristen ✓; der Lauf ist absichtlich rot (`exit 1`), kein Fehlerschritt.
+
+**Wo ist Verbesserungspotenzial?** Die Wache schreibt „Titel entfernt“, ohne die Quarantäne und ihren Grund zu nennen (gleiche Lücke wie am 22.11. und 04.12.); der Grund steht nur in `meta.quarantaene`. Quelle des Verlusts ist `data/anisearch.json`: `fetchedAt` beider Seiten (19045, 20905) ist der 10.10.2026, gemessen am 11.12.
+
+**Wo sind echte Risiken und Lücken?** Die beiden Titel hatten eine anisearchId, aber keine ID-Brücke; die 7-Tage-Frist griff darum nie, und es fiel erst nach 61 Tagen auf. Die Reparatur (PR 6541, `a7e3446a`, 11.12. 15:38 +0100; im `headSha` des Laufs enthalten) ist gemergt, aber **noch nicht wirksam gemessen**: `data/anisearch.json` trägt den alten Zeitstempel, der nächste Lauf `data:anisearch` (täglich) muss beide Seiten lesen. Liest er sie nicht, bleibt die Quarantäne und die Wache wieder rot.
+
+**Was läuft komplett falsch?** Nichts, was hier noch zu reparieren wäre: Ursache und Fix stehen in Issue #6492 und `docs/wissen/quellen.md` (Abschnitt „Disc-Termin-Frische rot“, 11.12.2026). Kein Pull Request. Zu prüfen bleibt, ob nach dem nächsten Tageslauf `fetchedAt` von 19045/20905 neu ist und beide Titel zurück im Bestand sind.
+
 ## 11.12.2026, 10:07 — Claude-Lauf, Befund
 
 **Was läuft korrekt.** Briefkasten (03) zeigt alle 236 Adressen gelistet, 0 zurückgestellt, letzte Übernahme 07.12. um 00:12 Uhr. Zugänge und Fristen (04, 05) liegen innerhalb ihrer Grenzen; der ausgelieferte Datensatz (`meta.generatedAt`, 05) ist erst 10,6 Stunden alt (Frist 36 h) — Nutzer bekommen trotz des unten genannten Alarms noch keine veralteten Daten. Delta (02) zeigt über 18 Läufe der letzten 24 Stunden keinen stillen Titel- oder Termineverlust, nur kleine Zuwächse; Stand jetzt 2930 Titel, 2376 Urteile, 155 offen. Mutationsprobe liegt laut (01) bei 65 von 69 Erfolgen, im bisher üblichen Rahmen (10).

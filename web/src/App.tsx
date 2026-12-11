@@ -4,13 +4,14 @@ import { useStartdaten } from './lib/start-daten.ts'
 import { useEinstellungenOffen } from './lib/einstellungen-offen.ts'
 import type { FilterState } from './lib/filters.ts'
 import { useKalenderFilter } from './lib/kalender-filter.ts'
+import { behandleTaste } from './lib/kalender-tasten.ts'
 import { useFavorites, useHidden } from './lib/favorites.ts'
 import { speicherSichern } from './lib/newsletterSync.ts'
 import { useFavoritenAbgleich } from './lib/favoriten-abgleich.ts'
 import { usePushNachfuehren } from './lib/push-nachfuehren.ts'
 import { useRoute, type ViewId } from './lib/router.ts'
 import { useDbSchalter } from './lib/db-schalter.ts'
-import { addDays, addMonths, todayIso } from '@shared/time.ts'
+import { todayIso } from '@shared/time.ts'
 import { useCoverSicherung, useKalenderTermine, useNachladeTitel, useTitelAnsicht } from './lib/app-ansicht.ts'
 import { AppDetail, AppInhalt, appKopf } from './components/AppBereiche.tsx'
 import { InstallDialog } from './components/InstallPrompt.tsx'
@@ -136,16 +137,7 @@ export default function App() {
 /** Wochen- und Monatssprünge per Tastatur (← → T), solange kein Textfeld den Fokus hat. */
 function useTastenSpruenge(route: ReturnType<typeof useRoute>[0], navigate: ReturnType<typeof useRoute>[1]) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = document.activeElement
-      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return
-      if (route.title) return
-      if (route.view !== 'woche' && route.view !== 'monat') return
-      const isMonth = route.view === 'monat'
-      if (e.key === 'ArrowLeft') navigate({ date: isMonth ? addMonths(route.date, -1) : addDays(route.date, -7) })
-      else if (e.key === 'ArrowRight') navigate({ date: isMonth ? addMonths(route.date, 1) : addDays(route.date, 7) })
-      else if (e.key.toLowerCase() === 't') navigate({ date: todayIso() })
-    }
+    const onKey = (e: KeyboardEvent) => behandleTaste(e, document.activeElement?.tagName, route, todayIso(), navigate)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [route, navigate])

@@ -1,4 +1,5 @@
 /** Reine Entscheidung der Kalender-Tastenkürzel (← → T) in Wochen- und Monatsansicht; der Hook in App.tsx ruft sie nur auf. */
+import { addDays, addMonths } from '@shared/time.ts'
 
 export type KalenderSprung = 'zurueck' | 'vor' | 'heute'
 
@@ -18,4 +19,13 @@ export function tasteZuSprung(e: KalenderTaste, ansicht: string): KalenderSprung
   if (e.key === 'ArrowRight') return 'vor'
   if (e.key.toLowerCase() === 't') return 'heute'
   return undefined
+}
+
+/** Neues Datum nach einem Sprung: Woche ±7 Tage, Monat ±1 Monat, „heute“ das übergebene heutige Datum; ohne Sprung `undefined` (nichts tun). */
+export function zielDatum(sprung: KalenderSprung | undefined, ansicht: string, datum: string, heute: string): string | undefined {
+  if (!sprung) return undefined
+  const monat = ansicht === 'monat'
+  if (sprung === 'zurueck') return monat ? addMonths(datum, -1) : addDays(datum, -7)
+  if (sprung === 'vor') return monat ? addMonths(datum, 1) : addDays(datum, 7)
+  return heute
 }

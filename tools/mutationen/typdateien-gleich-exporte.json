@@ -1,0 +1,289 @@
+[
+ {
+  "name": "Kontrolle unmutiert",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": []
+ },
+ {
+  "name": "pr-basis.d.mts: ersterElternteil umbenannt",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/pr-basis.d.mts",
+    "zeile": 2,
+    "suche": "function ersterElternteil(",
+    "ersetze": "function ersterElternteilX("
+   }
+  ]
+ },
+ {
+  "name": "netflix-zweite-kennung.d.mts: ladeZusatz umbenannt",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/netflix-zweite-kennung.d.mts",
+    "zeile": 3,
+    "suche": "function ladeZusatz(",
+    "ersetze": "function ladeZusatzX("
+   }
+  ]
+ },
+ {
+  "name": "quarantaene.d.mts: liesMarken mit zweitem Parameter",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quarantaene.d.mts",
+    "zeile": 10,
+    "suche": "liesMarken(text: string)",
+    "ersetze": "liesMarken(text: string, extra: number)"
+   }
+  ]
+ },
+ {
+  "name": "quarantaene.d.mts: entscheide ohne Parameter marken",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quarantaene.d.mts",
+    "zeile": 11,
+    "suche": "alt: QuarantaeneEintrag[], marken: QuarantaeneEintrag[]",
+    "ersetze": "alt: QuarantaeneEintrag[]"
+   }
+  ]
+ },
+ {
+  "name": "quarantaene.d.mts: schuldigenPfad ohne Parameter env",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quarantaene.d.mts",
+    "zeile": 13,
+    "suche": "(env: Record<string, string | undefined>) => string",
+    "ersetze": "() => string"
+   }
+  ]
+ },
+ {
+  "name": "quarantaene.d.mts: MARKE als Funktion",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quarantaene.d.mts",
+    "zeile": 7,
+    "suche": "export declare const MARKE: string",
+    "ersetze": "export declare function MARKE(): string"
+   }
+  ]
+ },
+ {
+  "name": "quarantaene.mjs: liesMarken nicht mehr exportiert",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quarantaene.mjs",
+    "zeile": 31,
+    "suche": "export function liesMarken",
+    "ersetze": "function liesMarken"
+   }
+  ]
+ },
+ {
+  "name": "quellen-leer.d.mts: leerZeilen ohne Parameter tage",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quellen-leer.d.mts",
+    "zeile": 6,
+    "suche": ", tage?: number",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "quellen-leer.d.mts: LEER_TAGE als Funktion",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quellen-leer.d.mts",
+    "zeile": 2,
+    "suche": "export const LEER_TAGE: number",
+    "ersetze": "export function LEER_TAGE(): number"
+   }
+  ]
+ },
+ {
+  "name": "quellen-fristen.mjs: FRISTEN nicht mehr exportiert",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/quellen-fristen.mjs",
+    "zeile": 14,
+    "suche": "export const FRISTEN",
+    "ersetze": "const FRISTEN"
+   }
+  ]
+ },
+ {
+  "name": "streaming-weg-zaehlen.mjs: nurKaufWeg nicht mehr exportiert",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/streaming-weg-zaehlen.mjs",
+    "zeile": 13,
+    "suche": "export function nurKaufWeg",
+    "ersetze": "function nurKaufWeg"
+   }
+  ]
+ },
+ {
+  "name": "netz-sperre.mjs: sperreNetz mit zweitem Parameter",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/netz-sperre.mjs",
+    "zeile": 4,
+    "suche": "sperreNetz(seiteOderKontext)",
+    "ersetze": "sperreNetz(seiteOderKontext, optionen)"
+   }
+  ]
+ },
+ {
+  "name": "netz-sperre.mjs: neuer undeklarierter Export",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/netz-sperre.mjs",
+    "zeile": 4,
+    "suche": "export async function sperreNetz(",
+    "ersetze": "export const NEU = 1\nexport async function sperreNetz("
+   }
+  ]
+ },
+ {
+  "name": "patchnotes-vorrat-alter.mjs: veralteterVorrat ohne Vorgabeparameter",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/patchnotes-vorrat-alter.mjs",
+    "zeile": 17,
+    "suche": "heute, maxTage = VORRAT_MAX_TAGE",
+    "ersetze": "heute"
+   }
+  ]
+ },
+ {
+  "name": "patchnotes-stempel-alter.mjs: ENTWURF_MAX_TAGE nicht mehr exportiert",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/patchnotes-stempel-alter.mjs",
+    "zeile": 8,
+    "suche": "export const ENTWURF_MAX_TAGE",
+    "ersetze": "const ENTWURF_MAX_TAGE"
+   }
+  ]
+ },
+ {
+  "name": "patchnotes-stempel-alter.d.mts: heuteBerlin ohne Parameter",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/patchnotes-stempel-alter.d.mts",
+    "zeile": 2,
+    "suche": "heuteBerlin(jetzt?: Date)",
+    "ersetze": "heuteBerlin()"
+   }
+  ]
+ },
+ {
+  "name": "pruef-schaltung.d.mts: istErweitert ohne Parameter regelDatei",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/pruef-schaltung.d.mts",
+    "zeile": 1,
+    "suche": ", regelDatei: unknown",
+    "ersetze": ""
+   }
+  ]
+ },
+ {
+  "name": "pruef-bestand.d.mts: regeln mit zwei Parametern",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/pruef-bestand.d.mts",
+    "zeile": 2,
+    "suche": "regeln(wurzel?: string)",
+    "ersetze": "regeln(wurzel: string, x: number)"
+   }
+  ]
+ },
+ {
+  "name": "pr-basis.mjs: undeklarierter Export vorladeBasis entfällt (UNDEKLARIERT überholt)",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/pr-basis.mjs",
+    "zeile": 31,
+    "suche": "export function vorladeBasis",
+    "ersetze": "function vorladeBasis"
+   }
+  ]
+ },
+ {
+  "name": "synchro-wartezeit.mjs: fruehesteDeutsche ohne Vorgabeparameter cr",
+  "tests": [
+   "node tools/typdateien-gleich-exporte.test.mjs"
+  ],
+  "aenderungen": [
+   {
+    "datei": "tools/synchro-wartezeit.mjs",
+    "zeile": 63,
+    "suche": "omu, cr = [])",
+    "ersetze": "omu)"
+   }
+  ]
+ }
+]

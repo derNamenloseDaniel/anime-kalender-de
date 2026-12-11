@@ -54,7 +54,7 @@ export function VerpasstKarte({ e, frisch, heute, data, jahr, oeffne, gesehen }:
       className={`relative flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${frisch ? 'border-ak-favorit-rand ring-1 ring-ak-favorit-rand' : 'border-ak-rand hover:border-ak-leise'}`}
     >
       {heute && (
-        <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[60%] rounded-full border border-ak-favorit-rand bg-ak-flaeche px-2 text-[11px] font-bold leading-4 text-ak-favorit-text">
+        <span data-reiter className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[60%] rounded-full border border-ak-favorit-rand bg-ak-flaeche px-2 text-[11px] font-bold leading-4 text-ak-favorit-text">
           {t('verpasst.heute')}
         </span>
       )}

@@ -27,6 +27,7 @@ mockup({
   titel: 'Verpasst?: Reiter „Heute“ auf der Karte',
   ausschnitt: 'entwurf',
   faelle: ['fernsehtag-dragon-ball'],
+  mit360: true,
   zeiten: { 'Sonntag 11.10.2026, 20:00': '2026-10-11T20:00:00+02:00' },
   varianten: {
     A: { ersatz: {}, entwurf: VerpasstHeute, notiz: 'Echte Ansicht „Verpasst?“: Karten, deren jüngster Termin heute ist, tragen oben mittig den Reiter „Heute“.' },

@@ -19,7 +19,7 @@ import { pathToFileURL } from 'node:url'
 import { argument, durchlaufe, starteBuehne } from './buehne-seite.mjs'
 import { meldeDeckung } from './buehne-basis-warnung.mjs'
 import { umgebungsOptionen } from './buehne-umfang.mjs'
-import { kontrastImRahmen, MIN_TIPPZIEL, tippzieleImRahmen } from './buehne-messung.mjs'
+import { kontrastImRahmen, MIN_TIPPZIEL, reiterImRahmen, tippzieleImRahmen } from './buehne-messung.mjs'
 
 const LISTE = process.argv.includes('--liste')
 
@@ -29,16 +29,17 @@ async function messeZelle(z) {
   /* Immer vom Anfang der Seite: Die App rollt von selbst zu „heute“ und schaltet dabei Knöpfe um — das soll nicht zwischen Vorher und Nachher auseinanderlaufen. */
   await z.frame.evaluate(() => scrollTo(0, 0))
   await z.frame.waitForTimeout(500)
-  const tipp = geraet === '375' ? await z.frame.evaluate(tippzieleImRahmen, MIN_TIPPZIEL) : []
+  const tipp = geraet === '375' || geraet === '360' ? await z.frame.evaluate(tippzieleImRahmen, MIN_TIPPZIEL) : []
   const kontrast = await z.frame.evaluate(kontrastImRahmen)
   const einmalig = (liste) => [...new Map(liste.map((f) => [f.schluessel, f])).values()]
-  return { tipp: einmalig(tipp), kontrast: einmalig(kontrast) }
+  const reiter = (await z.frame.evaluate(reiterImRahmen)) ?? []
+  return { tipp: einmalig(tipp), kontrast: einmalig(kontrast), reiter }
 }
 
 /** Der Rest der Zellenkennung nach „vorher-"/„nachher-": `375-hell`. */
 const ort = (schluessel) => schluessel.split('-').slice(1).join('-')
 
-const zeile = (art, f) => (art === 'tipp' ? `${f.schluessel} ${f.w}×${f.h} px` : `${f.schluessel} ${f.verhaeltnis}:1 (soll ${f.soll}:1)`)
+const zeile = (art, f) => (art === 'reiter' ? `Reiter ${f.schluessel}: ${f.wert}` : art === 'tipp' ? `${f.schluessel} ${f.w}×${f.h} px` : `${f.schluessel} ${f.verhaeltnis}:1 (soll ${f.soll}:1)`)
 
 /** Die Kachelknöpfe der Datenbank-Liste: Details (1×1, unsichtbar über der Kachel) und Favorit (28 px). Beleg: Bühne-Messen auf main zeigt sie als bestehend in jedem Fall mit Kachel (z. B. suchhinweis-ohne-synchro). Ausnahme gilt für alle Mockups, getestet in buehne-lauf.test.mjs. */
 const KACHELKNOPF = /„(Details zu |Als Favorit merken)/
@@ -115,10 +116,12 @@ export async function lauf({ starte, filter, ausgabe, liste = LISTE, basis = nul
         const [geraet, thema] = ort(z.schluessel).split('-')
         const alt = vorher.get(`${schluesselVorFall}/${geraet}-${thema}`)
         const andere = vorher.get(`${schluesselVorFall}/${geraet}-${thema === 'hell' ? 'dunkel' : 'hell'}`)
-        const neu = await bestaendige(neueBefunde(messung, alt, andere), z, alt, andere)
+        const vergleich = await bestaendige(neueBefunde(messung, alt, andere), z, alt, andere)
+        /* Reiter-Verstöße sind absolut (kein Vorher-Vergleich): Ein Reiter, der den Titel überdeckt, ist nie „bestehend“. */
+        const neu = [...vergleich, ...messung.reiter.map((f) => ({ art: 'reiter', f }))]
         gemessen++
-        const bestehend = messung.tipp.length + messung.kontrast.length - neu.length
-        ausgabe(`  ${neu.length ? '✕' : 'ok'} ${schluesselVorFall} ${variante} ${ort(z.schluessel)}: ${neu.length} neu, ${bestehend} bestehend (Tippziele ${messung.tipp.length}, Kontrast ${messung.kontrast.length})`)
+        const bestehend = messung.tipp.length + messung.kontrast.length - vergleich.length
+        ausgabe(`  ${neu.length ? '✕' : 'ok'} ${schluesselVorFall} ${variante} ${ort(z.schluessel)}: ${neu.length} neu, ${bestehend} bestehend (Tippziele ${messung.tipp.length}, Kontrast ${messung.kontrast.length}, Reiter-Verstöße ${messung.reiter.length})`)
         for (const { art, f } of neu) befunde.push(`${schluesselVorFall} ${variante} ${ort(z.schluessel)}: ${zeile(art, f)}`)
         if (liste) for (const art of ['tipp', 'kontrast']) for (const f of messung[art]) ausgabe(`      ${art === 'tipp' ? 'Tippziel' : 'Kontrast'} ${zeile(art, f)}`)
       }

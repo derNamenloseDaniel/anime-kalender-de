@@ -475,6 +475,7 @@ pipeline/check-kalender-filter.ts
 pipeline/check-kalender-listen-speicher.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
+pipeline/check-kalender-tasten.ts
 pipeline/check-kanal-abgehakt.ts
 pipeline/check-kanal-anbieter-eigen.ts
 pipeline/check-kanal-anbieter-weg.ts

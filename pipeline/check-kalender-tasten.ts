@@ -1,5 +1,5 @@
 /** Fälle für `tasteZuSprung`: ← → T blättern den Kalender nur ohne Alt, Strg, Befehl, Umschalt und nur in Woche und Monat. */
-import { tasteZuSprung, type KalenderTaste } from '../web/src/lib/kalender-tasten.ts'
+import { tasteZuSprung, zielDatum, type KalenderTaste } from '../web/src/lib/kalender-tasten.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -39,6 +39,23 @@ for (const ansicht of ['liste', 'detail', 'entdecken', 'meine-woche', '', 'Woche
     pruefe(`Ansicht „${ansicht}“: ${key} löst nichts aus`, tasteZuSprung(taste(key), ansicht) === undefined)
   }
 }
+
+console.log('Kalender-Tasten: Sprung zum neuen Datum')
+// 2026-03-31 im Monat: ein Monat zurück ist der 28.02. (kürzerer Vormonat), vor der 30.04.; Woche: genau 7 Tage
+const HEUTE = '2026-12-01'
+const dz = (s: Parameters<typeof zielDatum>[0], a: string, d: string): string | undefined => zielDatum(s, a, d, HEUTE)
+pruefe('Woche: zurück = 7 Tage vorher', dz('zurueck', 'woche', '2026-03-15') === '2026-03-08', dz('zurueck', 'woche', '2026-03-15'))
+pruefe('Woche: vor = 7 Tage später', dz('vor', 'woche', '2026-03-15') === '2026-03-22', dz('vor', 'woche', '2026-03-15'))
+pruefe('Woche: über die Monatsgrenze', dz('vor', 'woche', '2026-03-29') === '2026-04-05' && dz('zurueck', 'woche', '2026-03-03') === '2026-02-24')
+pruefe('Monat: zurück = ein Monat vorher (28.02. statt 31.02.)', dz('zurueck', 'monat', '2026-03-31') === '2026-02-28', dz('zurueck', 'monat', '2026-03-31'))
+pruefe('Monat: vor = ein Monat später (30.04. statt 31.04.)', dz('vor', 'monat', '2026-03-31') === '2026-04-30', dz('vor', 'monat', '2026-03-31'))
+pruefe('Monat: über den Jahreswechsel', dz('vor', 'monat', '2026-12-15') === '2027-01-15' && dz('zurueck', 'monat', '2026-01-15') === '2025-12-15')
+for (const ansicht of ['woche', 'monat']) {
+  pruefe(`${ansicht}: heute springt auf das übergebene heutige Datum`, dz('heute', ansicht, '2026-03-15') === HEUTE, dz('heute', ansicht, '2026-03-15'))
+  pruefe(`${ansicht}: ohne Sprung bleibt alles unverändert (kein Datum, nichts tun)`, dz(undefined, ansicht, '2026-03-15') === undefined, dz(undefined, ansicht, '2026-03-15'))
+}
+pruefe('Kette Taste → Datum: Alt+← in der Woche ändert nichts', zielDatum(tasteZuSprung(taste('ArrowLeft', { altKey: true }), 'woche'), 'woche', '2026-03-15', HEUTE) === undefined)
+pruefe('Kette Taste → Datum: → im Monat', zielDatum(tasteZuSprung(taste('ArrowRight'), 'monat'), 'monat', '2026-03-31', HEUTE) === '2026-04-30')
 
 if (verletzt > 0) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

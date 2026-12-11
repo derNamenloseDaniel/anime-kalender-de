@@ -171,6 +171,65 @@ console.log('bereiteFahrt: echtes git')
   pruefe('Konflikt: Merge abgebrochen, Arbeitsbaum sauber', w.git(['status', '--porcelain']).trim() === '' && !hatLokal(w, 'MERGE_HEAD'))
 }
 
+/** Wie weltMitZug, aber 00-wache.md (Basis) wird auf zug und auf main verschieden geändert; `mitCode` lässt zusätzlich web/src/x.ts kollidieren. */
+function weltMitWacheKonflikt({ mitCode = false, bot = 'daniel-zum-abarbeiten/00-wache.md' } = {}) {
+  const w = welt()
+  w.schreibe(bot, 'basis\n', 'Wache-Basis')
+  w.schreibe('web/src/x.ts', 'basis\n', 'Code-Basis')
+  w.git(['push', '-q', 'origin', 'main'])
+  w.git(['checkout', '-q', '-b', 'zug'])
+  w.schreibe(bot, 'zug\n', 'chore(wache): Auswertung (#6556)')
+  if (mitCode) w.schreibe('web/src/x.ts', 'zug\n', 'feat(a): Unter-PR (#101)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  w.git(['checkout', '-q', 'main'])
+  w.schreibe(bot, 'main\n', 'chore(wache): Befund')
+  if (mitCode) w.schreibe('web/src/x.ts', 'main\n', 'fix: anderer Stand')
+  w.git(['push', '-q', 'origin', 'main'])
+  return w
+}
+console.log('Bot-Datei im Konflikt: main gewinnt')
+{
+  const w = weltMitWacheKonflikt()
+  const f = bereiteFahrt(w.git)
+  const stand = f.art === 'bereit' ? w.git(['show', 'HEAD:daniel-zum-abarbeiten/00-wache.md']) : null
+  pruefe('Konflikt nur in 00-wache.md → bereit, Datei hat Stand main', f.art === 'bereit' && stand === 'main\n' && f.botDateien.join() === 'daniel-zum-abarbeiten/00-wache.md', f)
+  pruefe('Bot-Konflikt: Merge-Commit mit zwei Eltern, Arbeitsbaum sauber', w.git(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(' ').length === 3 && w.git(['status', '--porcelain']).trim() === '')
+  const w2 = weltMitWacheKonflikt()
+  const c = ctx(w2, fakeGh().gh)
+  const exit = start(c)
+  pruefe('start: Zeile „Bot-Datei(en) vom Stand main übernommen“, kein FEHLER, Exit 0', exit === 0 && !/FEHLER/.test(c.zeilen.join('\n')) && c.zeilen.includes('Bot-Datei(en) vom Stand main übernommen: daniel-zum-abarbeiten/00-wache.md'), c.zeilen)
+}
+{
+  const w = weltMitWacheKonflikt({ bot: 'data/source-health.json' })
+  const f = bereiteFahrt(w.git)
+  pruefe('Konflikt nur in einer Datei aus istBotDatei (data/source-health.json) → bereit, Stand main', f.art === 'bereit' && w.git(['show', 'HEAD:data/source-health.json']) === 'main\n', f)
+}
+{
+  const w = weltMitWacheKonflikt()
+  const git = (a) => {
+    if (a[0] === 'merge' && a.includes('--no-edit')) throw new Error('merge scheitert ohne Konfliktdatei')
+    if (a[0] === 'merge' && a[1] === '--abort') return ''
+    if (a[0] === 'diff' && a.includes('--diff-filter=U')) return ''
+    return w.git(a)
+  }
+  const f = bereiteFahrt(git)
+  pruefe('Merge scheitert ohne erkennbare Konfliktdatei → konflikt mit leerer Liste, kein Übernehmen', f.art === 'konflikt' && f.dateien.length === 0, f)
+}
+{
+  const w = weltMitWacheKonflikt({ mitCode: true })
+  const f = bereiteFahrt(w.git)
+  pruefe('Konflikt in 00-wache.md und Code-Datei → konflikt, nur die Code-Datei in dateien', f.art === 'konflikt' && f.dateien.join() === 'web/src/x.ts', f)
+  pruefe('gemischter Konflikt: Merge abgebrochen, Arbeitsbaum sauber', w.git(['status', '--porcelain']).trim() === '' && !hatLokal(w, 'MERGE_HEAD'))
+  const w2 = weltMitWacheKonflikt({ mitCode: true })
+  const c = ctx(w2, fakeGh().gh)
+  pruefe('start: Exit 1, Meldung nennt nur die Code-Datei', start(c) === 1 && /Konflikt in: web\/src\/x\.ts$/.test(c.zeilen.join('\n')) && !/00-wache/.test(c.zeilen.join('\n')), c.zeilen)
+}
+{
+  const w = weltMitZug()
+  const f = bereiteFahrt(w.git)
+  pruefe('kein Konflikt → bereit ohne botDateien', f.art === 'bereit' && f.botDateien === undefined, f)
+}
+
 console.log('start: Push, PR, laufende Fahrt, Trockenlauf')
 {
   const w = weltMitZug()

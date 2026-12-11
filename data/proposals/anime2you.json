@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-11T14:01:54.409Z",
+  "scrapedAt": "2026-12-11T15:02:00.096Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "schon in einem Rubrik-Feed gelesen": 11,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -28,6 +28,28 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Synchro-Trailer zu »Witch on the Holy Night« + Kinoplakat",
+      "articleUrl": "https://www.anime2you.de/news/1084050/witch-on-the-holy-night-synchro-trailer/",
+      "publishedAt": "2026-12-11",
+      "category": "kino",
+      "platforms": [
+        "crunchyroll",
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-26",
+          "context": "er unten. Kinostart im Januar 2027 »Witch on the Holy Night« kommt am 26. Januar 2027 durch Crunchyroll und Sony Pictures Entertainment mit"
+        },
+        {
+          "month": "2027-01",
+          "context": "o Yoru«) veröffentlicht. Das Video findet ihr weiter unten. Kinostart im Januar 2027 »Witch on the Holy Night« kommt am 26. Januar 2027 durc"
+        }
+      ],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

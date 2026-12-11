@@ -3364,6 +3364,16 @@
     "1083607": {
       "am": "2026-12-11",
       "vorschlaege": 1
+    },
+    "1083956": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1083974": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
     }
   },
   "vorschlaege": [

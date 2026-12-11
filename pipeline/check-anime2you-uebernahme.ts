@@ -260,6 +260,13 @@ const zweiBaende = bandLauf([ohneVol({ zitat: 'Das erste Volume von »Bocchi the
 pruefe('der Satz nennt zwei Bände: kein Band geraten, der Termin bleibt (Handeintrag blockiert nicht)', zweiBaende.releases.length === 1, zweiBaende.gezaehlt)
 const handAnderesWerk = bandLauf([bandNeu], [{ ...bandHand(1, '2026-12-18'), titleId: 7 }])
 pruefe('Handeintrag „Vol. 1“ an einem anderen Titel zählt nicht', handAnderesWerk.releases.length === 1, handAnderesWerk.gezaehlt)
+const titelGeht = bandLauf([bandZeile(2, '04.12.', '15.01.', { datum: '2027-01-15', zitat: 'Bocchi the Rock! – Vol. 2 (Limited Edition mit Sammelschuber) 04.12. 15.01. Vol. 1 20.11.' })], [bandHand(2, '2026-09-04')])
+pruefe('der Band im Titel gilt vor dem Satz (der Satz nennt Vol. 2 und Vol. 1, der Titel Vol. 2)', titelGeht.releases.length === 0 && titelGeht.gezaehlt.schonBelegt === 1, titelGeht.gezaehlt)
+const dreiWege = lauf(
+  [basis, { ...basis, sender: 'ZDF neo', zitat: basis.zitat }, discVon('Prinzessin Mononoke', { datum: '2026-12-24', zitat: 'Prinzessin Mononoke (Komplettbox) 24.12. Blu-ray' })],
+  { vorhanden: [] },
+)
+pruefe('derselbe Film als Disc und auf zwei Sendern am selben Tag: drei Wege, drei Termine', dreiWege.releases.length === 3 && new Set(dreiWege.releases.map((x) => x.slug)).size === 3, dreiWege.gezaehlt)
 const dbz = tv(813, 'Dragon Ball Z', 1989, 291)
 const filmkollektion = discVon('Dragon Ball Z', { artikelId: '1073232', veroeffentlicht: '2026-11-19', datum: '2027-01-15', zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.' })
 const filmLauf = lauf([filmkollektion], { titel: [dbz] })

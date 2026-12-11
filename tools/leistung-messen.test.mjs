@@ -1,0 +1,52 @@
+/**
+ * Test für tools/leistung-messen.mjs (Ladeleistung der Live-Seite, Desktop und gedrosseltes Handy): Das Werkzeug läuft als Kopie in einer
+ * Wegwerf-Wurzel; einzige Ersetzung ist die Adresse (Live-Seite → Fixture-Datei unter file://), es gibt keinen Netzabruf.
+ * Die Fixture zeichnet eine große Überschrift (LCP), zeigt nach 300 ms einen Termin (`.ak-oeffnen`) und rechnet bei 900 ms 3e7 Schritte in einem
+ * langen Task (gemessen ~60 ms am Desktop): erst die Wartezeit des Werkzeugs nach dem Termin fängt ihn ein.
+ * Soll: drei Zeilen: „Desktop: …“, „größte Antworten“, „Handy 4x CPU: …“ in dieser Reihenfolge, Zeit bis zum Termin ≥ 300 ms, LCP > 0, mindestens
+ * ein langer Task von ≥ 25 ms, am Handy (4× CPU) mehr als doppelt so lang wie am Desktop; die Liste „größte Antworten“ nur beim Desktop. Ohne Playwright-Browser „übersprungen“ (browser-weiche).
+ */
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { browserDa } from './browser-weiche.mjs'
+import { kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
+
+if (!browserDa('leistung-messen.test', chromium)) process.exit()
+
+const SEITE = `<!doctype html><meta charset="utf-8"><title>Kulisse</title><link rel="icon" href="data:,">
+<h1 style="font-size:48px">Kalender Kulisse mit einer größeren Überschrift</h1><main id="m"></main>
+<script>
+setTimeout(() => { let s = 0; for (let i = 0; i < 3e7; i++) s += Math.sqrt(i) }, 900)
+setTimeout(() => { document.getElementById('m').innerHTML = '<button class="ak-oeffnen">Termin</button>' }, 300)
+</script>`
+
+const wurzel = wegwerfWurzel('leistung-messen-test')
+try {
+  schreibe(wurzel, 'seite/index.html', SEITE)
+  const adresse = `${pathToFileURL(join(wurzel, 'seite/index.html')).href}#/woche`
+  const skript = kopiere(wurzel, 'tools/leistung-messen.mjs', [["'https://anime-kalender.de/#/woche'", JSON.stringify(adresse)]])
+  const r = laufe(skript, [], { cwd: wurzel, frist: 90_000 })
+  assert.equal(r.code, 0, r.aus)
+  const zeilen = r.stdout.trim().split('\n')
+  assert.equal(zeilen.length, 3, r.stdout)
+  const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
+  const [desktop, antworten, handy] = [muster.exec(zeilen[0]), zeilen[1], muster.exec(zeilen[2])]
+  assert.ok(desktop && handy, r.stdout)
+  assert.equal(desktop[1], 'Desktop')
+  assert.equal(handy[1], 'Handy 4x CPU')
+  // Das Werkzeug kürzt den Pfad auf 50 Zeichen: bei langem Temp-Pfad (Mutationsläufer) fehlt das Ende „seite/index.html“.
+  assert.match(antworten, /^ {2}größte Antworten: \/\S+ \d+ KB$/)
+  for (const z of [desktop, handy]) {
+    const [, , termin, lcp, , anzahl, summe, max] = z.map(Number)
+    assert.ok(termin >= 300 && termin < 20_000, `erster Termin ${termin}`)
+    assert.ok(lcp > 0, `LCP ${lcp}`)
+    assert.ok(anzahl >= 1 && max >= 25 && summe >= max, `lange Tasks ${anzahl}, Summe ${summe}, max ${max}`)
+  }
+  // Das Handy rechnet mit vierfacher CPU-Drosselung länger an derselben festen Arbeit (gemessen ~4,6-fach; Schwelle 2-fach).
+  assert.ok(Number(handy[6]) > 2 * Number(desktop[6]), `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms`)
+} finally {
+  raeumeAuf(wurzel)
+}
+console.log('leistung-messen.test: ok')

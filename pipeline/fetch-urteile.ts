@@ -7,7 +7,7 @@
  *
  * **Der Bau liest die Datei noch nicht.** Bis Stufe 4 ist sie ein Messwert: Wie viele Folgen tragen
  * ein Urteil, wie viele sind unbekannt, und wie steht es gegen den heutigen Datensatz
- * (`tools/poc-urteil/urteil-folge.ts`).
+ * (früher `tools/poc-urteil/urteil-folge.ts`, gelöscht am 11.12.2026).
  *
  * Aufruf: LAUF_TOKEN=… npx tsx pipeline/fetch-urteile.ts   (höchstens alle 6 Stunden, `--voll` erzwingt: `lib/abruf-stempel.ts`)
  */

@@ -8,23 +8,29 @@
 import { ANISEARCH_AB, type Auftrag } from './anisearch-archiv-vorrang.ts'
 
 export interface Nachlese {
-  /** Seiten, die der Lauf zusätzlich liest (kein Cache-Eintrag, nur Archiv). */
+  /** Seiten, die der Lauf zusätzlich liest; `titelIds` füllt den Cache-Eintrag (gesetzt, wenn der Titel einen hat, aber nicht in der ID-Brücke steht). */
   auftraege: Auftrag[]
-  /** Titel mit Disc-Termin, die weder Eintrag noch lesbare Kennung haben: der Termin wird nie neu gelesen. */
+  /** Titel mit Disc-Termin, die weder Brücke noch lesbare Kennung haben: der Termin wird nie neu gelesen. */
   ohneQuelle: number[]
 }
 
+/**
+ * Titel mit Cache-Eintrag **und** Brücke übernimmt `baueWarteschlange`. Fehlt die Brücke (Titel 174188 und 199112: Eintrag mit eigener `anisearchId`,
+ * aber nicht in `anime-ids.json`), fiele der Titel sonst durch beide Netze und seine Seite bliebe ungelesen (11.12.2026: 61 Tage, Bestand rot).
+ * Dann zählt die Kennung im Cache-Eintrag selbst.
+ */
 export function discNachlese(
   discTitel: Set<number>,
-  cache: Record<string, unknown>,
+  cache: Record<string, { anisearchId?: number; fetchedAt?: string } | undefined>,
   bruecke: Record<number, number>,
 ): Nachlese {
   const auftraege: Auftrag[] = []
   const ohneQuelle: number[] = []
   for (const id of [...discTitel].sort((a, b) => a - b)) {
-    if (cache[id]) continue
-    const asId = id >= ANISEARCH_AB ? id - ANISEARCH_AB : bruecke[id]
-    if (asId) auftraege.push({ asId, titelIds: [] })
+    const eintrag = cache[id]
+    if (eintrag && bruecke[id]) continue
+    const asId = id >= ANISEARCH_AB ? id - ANISEARCH_AB : (bruecke[id] ?? eintrag?.anisearchId)
+    if (asId) auftraege.push({ asId, titelIds: eintrag ? [id] : [] })
     else ohneQuelle.push(id)
   }
   return { auftraege, ohneQuelle }

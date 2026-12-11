@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { botPfadeNoetig, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
-import { basisZweigVon, eingabeVon, LEER_MELDUNG, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
+import { basisZweigVon, eingabeVon, LEER_MELDUNG, existiertIn, genanntePfade, hinweiseVon, istErwaehnt, istVermerkt, fundeImDiff, listenRot, prtextRot, vorpruefe } from './pr-vorpruefung.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 const fehler = []
@@ -27,6 +27,22 @@ pruefe('Test-Datei über Kernnamen', !rot({ dateien: ['tools/foo-bar.test.mjs'],
 pruefe('leerer Text → rot', rot({ dateien: ['docs/a.md'], text: '  ' }))
 pruefe('leerer Text ohne Dateien → rot mit Meldung „leer“', lauf({ dateien: [], text: ' ' }).rot.join().includes('leer'))
 pruefe('erfundene Datei im Text → rot', rot({ dateien: ['docs/a.md'], text: 'docs/a.md und tools/erfunden.mjs' }))
+// Pfade, die der PR selbst abschafft (N-104): gelöscht im Diff oder mit Vermerkwort in derselben Zeile; ohne Vermerk bleibt der fehlende Pfad rot.
+const FEHLT = 'tools/erfunden.mjs'
+const mitZeile = (zeile) => ({ dateien: ['docs/a.md'], text: `docs/a.md\n${zeile}` })
+pruefe('Gelöschter Pfad im Diff (Status D) → grün', !rot({ dateien: ['docs/a.md', FEHLT], text: `docs/a.md und ${FEHLT}` }))
+pruefe('Zweiter gelöschter Pfad im Diff → grün', !rot({ dateien: ['docs/a.md', 'public/data/anilist-ak.json'], text: 'docs/a.md, public/data/anilist-ak.json' }))
+pruefe('Pfad mit „entfällt“ in derselben Zeile → grün', !rot(mitZeile(`${FEHLT} entfällt.`)))
+pruefe('Pfad mit „fällt weg“ → grün', !rot(mitZeile(`Es fällt weg: ${FEHLT}`)))
+pruefe('Pfad mit „gelöscht“ (Wörter aus wissen-pfade) → grün', !rot(mitZeile(`${FEHLT} ist gelöscht`)))
+pruefe('Pfad mit „entfernt“, großer Anfang „Entfällt“ → grün', !rot(mitZeile(`Entfernt: ${FEHLT}`)) && !rot(mitZeile(`Entfällt: ${FEHLT}`)))
+pruefe('Pfad ohne Vermerk bleibt rot', rot(mitZeile(`Dazu ${FEHLT}.`)))
+pruefe('Vermerk in anderer Zeile zählt nicht → rot', rot(mitZeile(`${FEHLT} neu.\nAnderes entfällt.`)))
+pruefe('Pfad in zwei Zeilen, nur eine mit Vermerk → rot', rot(mitZeile(`${FEHLT} entfällt.\nSiehe ${FEHLT}.`)))
+pruefe('Wortteil „entfällt“ in „unentfällt“ zählt nicht → rot', rot(mitZeile(`${FEHLT} unentfällt`)))
+pruefe('istVermerkt: Pfad kommt im Text nicht vor → nein', istVermerkt(FEHLT, 'entfällt') === false && istVermerkt(FEHLT, `${FEHLT} entfällt`) === true)
+pruefe('„fällt wegen“ ist kein Vermerk → rot', rot(mitZeile(`${FEHLT} fällt wegen Umbau auf`)))
+pruefe('Existierender Pfad mit Vermerk → grün, ohne Vermerk nur gelb', !rot(mitZeile('tools/alt.mjs entfällt.')) && lauf(mitZeile('tools/alt.mjs entfällt.')).gelb.length === 0 && lauf(mitZeile('tools/alt.mjs.')).gelb.length === 1)
 pruefe('kurzer Pfad relativ zum Diff-Pfad zählt als vorhanden', !rot({ dateien: ['pipeline/lib/a.ts'], text: 'lib/a.ts' }))
 pruefe('lokal ausgeschlossener Ordner wird nicht auf Existenz geprüft', !rot({ dateien: ['docs/a.md'], text: 'docs/a.md, daniel-zum-abarbeiten/stand.md' }))
 pruefe('vorhandene, aber ungeänderte Datei → nur Hinweis', !rot({ dateien: ['docs/a.md'], text: 'docs/a.md wie tools/alt.mjs' }) && lauf({ dateien: ['docs/a.md'], text: 'docs/a.md wie tools/alt.mjs' }).gelb.length === 1)

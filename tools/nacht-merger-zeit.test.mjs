@@ -206,8 +206,17 @@ for (const schritt of ['nachrechnen', 'lesen']) {
       v.warte(ms)
       return a(p)
     }
-    pruefe(`Zeitgrenze: ${ms / 1000} s Ankerprüfung ${soll ? 'wird noch gemergt' : 'wird übersprungen'}`, (lauf(v, { hoechstens: 5 }).gemergt.join() === String(nummer)) === soll)
+    const rv = lauf(v, { hoechstens: 5 })
+    pruefe(`Zeitgrenze: ${ms / 1000} s Ankerprüfung ${soll ? 'wird noch gemergt' : 'wird übersprungen'}`, (rv.gemergt.join() === String(nummer)) === soll)
+    // Eine Überschreitung ist technisch unentschieden (Stillstand-Warnung, wenn sonst nichts gemergt wird), keine Abweisung in der Sache
+    pruefe(`Zeitgrenze: ${ms / 1000} s: Stillstand-Warnung nur bei Überschreitung`, rv.stillstand === !soll, String(rv.stillstand))
   }
+}
+{
+  // Ein Schritt, der wirft, wird trotzdem gebucht (die Zeile zeigt, welcher Abruf die Zeit fraß)
+  const w = welt([pr(87)], { dauer: { nachrechnen: 2000 }, wirft: { nachrechnen: [87] } })
+  lauf(w, { hoechstens: 5 })
+  pruefe('Zeit: der werfende Schritt steht mit seiner Dauer in der Zeile', zeilen(w, /^ZEIT #87: lesen 0\.0 s, nachrechnen 2\.0 s, gesamt 2\.0 s/).length === 1, JSON.stringify(w.log.zeilen))
 }
 
 // --- Ankerprüfung: dauerhaft unklar nicht wiederholen ---------------------------------------------------------------------

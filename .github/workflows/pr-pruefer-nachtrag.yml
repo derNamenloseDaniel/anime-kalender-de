@@ -42,7 +42,12 @@ jobs:
   neustart:
     name: Prüfer neu starten
     # Kommentare auf Issues und die des Prüfers selbst starten nichts (keine Schleife).
-    if: github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]'
+    # Seit 10.12.2026 (1823 Läufe/Tag) nur Kommentare, die mit „## Nachtrag“ oder „## Nachbesserung“ beginnen (startsWith ignoriert Groß/Klein): sonst
+    # startete jeder PR-Kommentar einen Job mit Checkout und Node, den `entscheide` (NACHTRAG in tools/pr-nachtraege.mjs) mit „kein Nachtrag“ beendete.
+    # Der Lauf selbst entsteht für jeden Kommentar (issue_comment lässt sich nicht nach Text filtern); gespart wird der Job.
+    if: >-
+      github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]' &&
+      (startsWith(github.event.comment.body, '## Nachtrag') || startsWith(github.event.comment.body, '## Nachbesserung'))
     runs-on: ubuntu-latest
     # 20 min = 5 min (Checkout, vier Abfragen, Dispatch) plus das Zeitkonto KONTO_MS (15 min für alle Warteplätze bei „rate limit“,
     # tools/gh-ratelimit.mjs); Rechnung: tools/pr-pruefer-neustart.test.mjs.

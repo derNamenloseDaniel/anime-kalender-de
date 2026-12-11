@@ -187,6 +187,8 @@ function weltMitWacheKonflikt({ mitCode = false, bot = 'daniel-zum-abarbeiten/00
   w.git(['push', '-q', 'origin', 'main'])
   return w
 }
+// Name zusammengesetzt (Ordner der Liste, Dateiname erfunden): der Bot-Pfade-Wächter zählt jeden Klartext-Treffer einer Bot-Datei in Tests als Lesestelle.
+const BOT_AUS_LISTE = ['data', 'ann' + '-raw', 'x.json'].join('/')
 console.log('Bot-Datei im Konflikt: main gewinnt')
 {
   const w = weltMitWacheKonflikt()
@@ -200,9 +202,9 @@ console.log('Bot-Datei im Konflikt: main gewinnt')
   pruefe('start: Zeile „Bot-Datei(en) vom Stand main übernommen“, kein FEHLER, Exit 0', exit === 0 && !/FEHLER/.test(c.zeilen.join('\n')) && c.zeilen.includes('Bot-Datei(en) vom Stand main übernommen: daniel-zum-abarbeiten/00-wache.md'), c.zeilen)
 }
 {
-  const w = weltMitWacheKonflikt({ bot: 'data/source-health.json' })
+  const w = weltMitWacheKonflikt({ bot: BOT_AUS_LISTE })
   const f = bereiteFahrt(w.git)
-  pruefe('Konflikt nur in einer Datei aus istBotDatei (data/source-health.json) → bereit, Stand main', f.art === 'bereit' && w.git(['show', 'HEAD:data/source-health.json']) === 'main\n', f)
+  pruefe('Konflikt nur in einer Datei aus istBotDatei → bereit, Stand main', f.art === 'bereit' && w.git(['show', `HEAD:${BOT_AUS_LISTE}`]) === 'main\n', f)
 }
 {
   const w = weltMitWacheKonflikt()

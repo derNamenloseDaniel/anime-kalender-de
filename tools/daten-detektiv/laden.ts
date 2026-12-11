@@ -162,6 +162,9 @@ export function ladeBestand(heute = todayIso()): Bestand {
   }
 }
 
+/** aniSearchs Dub-Kennzeichen des Titels: AniList-Kennung zuerst, sonst über seine aniSearch-Kennung (reine aniSearch-Titel). */
+export const anisearchMarke = (b: Bestand, t: Title): string | undefined => b.anisearchDubs[String(t.id)] ?? b.anisearchDubIds[String(t.anisearchId ?? '')]
+
 /** Lesbarer Name eines Titels — nie eine nackte Nummer. */
 export function titelName(t: Title | undefined, id?: number): string {
   if (!t) return `Titel ${id ?? '?'}`

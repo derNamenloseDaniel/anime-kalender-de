@@ -1,14 +1,57 @@
 {
-  "scrapedAt": "2026-12-10T19:01:41.834Z",
+  "scrapedAt": "2026-12-11T15:02:00.096Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 12,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "schon in einem Rubrik-Feed gelesen": 11,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
+      "articleUrl": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "publishedAt": "2026-12-11",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "en findet ihr nachfolgend. Vier Blu-ray-Neuheiten Zu den Neuheiten am 25. März 2027 zählen unter anderem die Actionserie »Petals of Reincarn"
+        },
+        {
+          "month": "2027-03",
+          "context": "hop Anime Planet vier neue Disc-Veröffentlichungen von KSM Anime, die im März 2027 in den Handel kommen, vorbestellt werden. Einen Überblick"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Deutscher Synchro-Trailer zu »Witch on the Holy Night« + Kinoplakat",
+      "articleUrl": "https://www.anime2you.de/news/1084050/witch-on-the-holy-night-synchro-trailer/",
+      "publishedAt": "2026-12-11",
+      "category": "kino",
+      "platforms": [
+        "crunchyroll",
+        "kino"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-26",
+          "context": "er unten. Kinostart im Januar 2027 »Witch on the Holy Night« kommt am 26. Januar 2027 durch Crunchyroll und Sony Pictures Entertainment mit"
+        },
+        {
+          "month": "2027-01",
+          "context": "o Yoru«) veröffentlicht. Das Video findet ihr weiter unten. Kinostart im Januar 2027 »Witch on the Holy Night« kommt am 26. Januar 2027 durc"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "»Arte« erscheint in einer Blu-ray-Komplettbox + Design",
       "articleUrl": "https://www.anime2you.de/news/1080935/arte-blu-ray-komplettbox/",
@@ -59,10 +102,6 @@
       ],
       "dates": [
         {
-          "iso": "2026-12-10",
-          "context": "t ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer Komplettbox mit vier Blu-rays, die alle 41"
-        },
-        {
           "month": "2026-12",
           "context": "ker in HD-Qualität bietet. Das Video findet ihr weiter unten. Release im Dezember 2026 »Peter Pan« ist seit dem 10. Dezember 2026 in einer K"
         }
@@ -111,7 +150,44 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": true,
+      "sammel": [
+        {
+          "titel": "Chrono Crusade",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 24,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Cross Ange: Rondo of Angel and Dragon",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 25,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "The Irregular at Magic High School",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 13,
+          "datum": "2026-12-10",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -155,7 +231,48 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Banana Fish",
+          "datum": "2026-12-10",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Sonic the Hedgehog",
+          "datum": "2026-12-10",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "GROTESQQQUE",
+          "datum": "2026-12-24",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 3
+        },
+        {
+          "titel": "Sonic the Hedgehog 2",
+          "datum": "2026-12-31",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -217,10 +334,6 @@
         "disc"
       ],
       "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "»Kubo Won’t Let Me Be Invisible« erscheint nach einer Verschiebung am 10. Dezember 2026 in einer Blu-ray-Komplettbox, die alle […] Der Bei"
-        },
         {
           "month": "2026-12",
           "context": "veröffentlicht, den ihr euch weiter unten ansehen könnt. Disc-Release im Dezember 2026 »Kubo Won’t Let Me Be Invisible« erscheint nach einer"
@@ -807,12 +920,7 @@
         "netflix",
         "disc"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "h von peppermint anime auf Blu-ray veröffentlicht wurde, steht ab dem 10. Dezember 2026 auf Netflix zur Verfügung. Welche Sprachfassungen an"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [
@@ -1382,7 +1490,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1691,7 +1799,7 @@
       ],
       "dates": [],
       "dub": "nein",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Detektiv Conan",
@@ -2231,7 +2339,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "One Punch Man",
@@ -2793,7 +2901,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Termin der fünften Blu-ray-Box von »Dragon Ball Z« + Vorbestellung",
@@ -2928,8 +3036,8 @@
       ],
       "dates": [
         {
-          "iso": "2026-12-10",
-          "context": "me-Highlights im Dezember 2026 zählen die Serie »Banana Fish«, die am 10. Dezember 2026 erscheint, sowie alle vier Filme der […] Der Beitr"
+          "iso": "2026-12-18",
+          "context": "a Fish« (10. Dezember 2026), alle vier »Rebuild of Evangelion«-Filme (18. Dezember 2026) […] Der Beitrag Netflix: Alle Anime-Neuzugänge im"
         },
         {
           "month": "2026-12",
@@ -2952,7 +3060,7 @@
         {
           "titel": "Banana Fish",
           "datum": "2026-12-10",
-          "deutsch": false,
+          "deutsch": true,
           "woechentlich": false,
           "stream": [
             "Netflix"
@@ -2990,6 +3098,25 @@
           "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
           "datum": "2026-12-18",
           "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "GROTESQQQUE",
+          "datum": "2026-12-24",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 3
+        },
+        {
+          "titel": "Sonic the Hedgehog 2",
+          "datum": "2026-12-31",
+          "deutsch": true,
           "woechentlich": false,
           "stream": [
             "Netflix"
@@ -3040,7 +3167,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-07"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -3095,7 +3222,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-11"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -3666,7 +3793,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Detektiv Conan",
@@ -4338,7 +4465,7 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Der Held ohne Klasse: Der Aufstieg eines Talentlosen",

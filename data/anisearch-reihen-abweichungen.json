@@ -1,8 +1,8 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-11",
   "deckung": {
-    "titel": 20742,
-    "mitSeite": 16359,
+    "titel": 20740,
+    "mitSeite": 16357,
     "ohneSeite": 8,
     "ohneAnisearchKennung": 3103,
     "ohneReferenz": 1272,
@@ -10,36 +10,36 @@
     "kanten": 18622
   },
   "gesamt": {
-    "titel": 16359,
-    "gleich": 13994,
+    "titel": 16357,
+    "gleich": 13992,
     "fehlen": 948,
     "zusaetzlich": 1300,
     "gemischt": 117
   },
   "hauptbestand": {
-    "titel": 2876,
-    "gleich": 2290,
+    "titel": 2874,
+    "gleich": 2288,
     "fehlen": 328,
     "zusaetzlich": 242,
     "gemischt": 16
   },
   "haelfteA": {
-    "titel": 7454,
-    "gleich": 6335,
+    "titel": 7453,
+    "gleich": 6334,
     "fehlen": 314,
     "zusaetzlich": 695,
     "gemischt": 110
   },
   "haelfteB": {
-    "titel": 8905,
-    "gleich": 7659,
+    "titel": 8904,
+    "gleich": 7658,
     "fehlen": 634,
     "zusaetzlich": 605,
     "gemischt": 7
   },
   "cluster": {
     "einzel": 5774,
-    "gleich": 2443,
+    "gleich": 2442,
     "zerlegt": 103,
     "verschmilzt": 104,
     "gemischt": 10

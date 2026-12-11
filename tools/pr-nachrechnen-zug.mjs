@@ -73,7 +73,9 @@ export function zugPfadeSeit(basis, { gh, git = gitLokal, repoPfad = '{owner}/{r
     try {
       const [zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${basis}...${ZUG}`, '--jq', DATEIEN_JQ]))
       return dateiListe(zahl, namen)
-    } catch {
+    } catch (e) {
+      // sichtbar im Protokoll; der Aufrufer nimmt dann den bisherigen Weg (Nachzug, Grund „Überschneidung unlesbar“)
+      console.error(`zug-Dateien seit ${basis.slice(0, 9)} unlesbar (git und REST gescheitert): ${String(e?.message ?? e).split('\n')[0]}`)
       return null
     }
   }

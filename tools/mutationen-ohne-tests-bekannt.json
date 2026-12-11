@@ -10,7 +10,6 @@
   "buehne-fenster.json": 12,
   "cartoon-meldungen.json": 54,
   "check-logic-laufzeit.json": 16,
-  "cr-abruf-logik-2945.json": 110,
   "cr-block-zaehlung.json": 23,
   "cr-katalog-null-block-riegel.json": 6,
   "disc-anisearch-only.json": 25,
@@ -28,7 +27,6 @@
   "handbeleg-fast-doppel.json": 38,
   "handbeleg-notizseite.json": 15,
   "hinweis-anzeige.json": 5,
-  "job-haenger.json": 101,
   "joyn-hand-tv.json": 23,
   "joyn-luecke.json": 9,
   "jw-anbieterliste.json": 37,
@@ -78,6 +76,5 @@
   "wache-woechentlich-prozess.json": 8,
   "workflow-ohne-pakete.json": 19,
   "workflows-beleg.json": 69,
-  "zug-fahrt.json": 41,
-  "zug.json": 127
+  "zug-fahrt.json": 41
 }

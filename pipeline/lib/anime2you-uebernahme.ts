@@ -16,7 +16,7 @@ import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
-import { ohneProduktzusatz, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
+import { bandImSatz, ohneProduktzusatz, volNummer, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 
@@ -131,7 +131,7 @@ const TEIL_ZAHL = /\b(\d{1,2})\.\s*(?:staffel|season)\b|\b(?:staffel|season|part
 const ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
 const teilZahlen = (s: string): number[] => [...s.matchAll(TEIL_ZAHL)].map((m) => Number(m[1] ?? m[2] ?? m[3] ?? ORDINAL.indexOf(m[4]!.toLowerCase()) + 1))
 /** „Der 28. Film“, „Kinofilm“, „Movie“: ein Film ist ein eigener Titel, nicht die Serie gleichen Namens. */
-const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b/i
+const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b|\bfilm(?:kollektion|sammlung)\b/i
 
 /**
  * Nennt das Zitat eine Staffel oder einen Teil, muss der gefundene Titel sie tragen („Spy x Family – Staffel 2“ gehört nicht an den Titel ohne Zahl): ein Termin an
@@ -243,7 +243,10 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
     const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
     const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
-    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
+    /* Ein Band („Vol. 2“), den ein Handeintrag schon führt, hat seinen Tag dort: Die späteren Schritte (`verschiebungenAnwenden`, aniSearch) ziehen ihn nach, ein zweiter Eintrag würde zum Doppel. */
+    const band = platform === 'disc' ? (volNummer(v.titel) ?? bandImSatz(v.zitat)) : undefined
+    const handBand = band !== undefined && vorher.some((r) => !r.automatisch && volNummer(r.name) === band)
+    if (gleichTag || handBand || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
       continue
     }
@@ -251,7 +254,8 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
       verlust('handGewinnt', `Handeintrag ${handAndererTag.slug} nennt ${handAndererTag.schedule.firstEpisodeDate}, die Lesung ${tag}: der Handeintrag gewinnt`)
       continue
     }
-    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${tag}` : ''}`
+    /* Disc: ein Tag je Weg, bei einem Band ein Eintrag je Band (der neueste Artikel kommt zuerst; der ältere Tag desselben Bands ist überholt, nicht ein zweiter Termin). */
+    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}`
     if (neu.has(k)) {
       zaehle(gezaehlt, 'doppelt')
       continue

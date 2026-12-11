@@ -236,6 +236,33 @@ const handMaja = { ...handTermin({ titleId: 2571, platform: 'rtlplus', sender: u
 const mitHand = mitMaja([maja], majaTitel, { vorhanden: [handMaja] })
 pruefe('Handeintrag zu einem der beiden Titel: nur der andere kommt dazu', ids(mitHand).join() === '8373' && mitHand.gezaehlt.schonBelegt === 1, mitHand.gezaehlt)
 
+console.log('\nÜbernahme: ein Band (Vol.) hat einen Eintrag, nicht je Artikel einen (Bocchi the Rock!, Artikel 1072337 und 1076668, N-169)')
+const bocchi = tv(130003, 'Bocchi the Rock!', 2022, 12)
+const bandZeile = (vol: number, alt: string, neu: string, extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag =>
+  discVon(`Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber)`, { zitat: `Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber) ${alt} ${neu}`, ...extra })
+const bandAlt = bandZeile(1, '20.11.', '04.12.', { datum: '2026-12-04', artikelId: '1072337', veroeffentlicht: '2026-11-20', quelle: 'https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/' })
+const bandNeu = bandZeile(1, '04.12.', '18.12.', { datum: '2026-12-18', artikelId: '1076668', veroeffentlicht: '2026-11-27', quelle: 'https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/' })
+const bandHand = (vol: number, tag: string): Release => ({ ...handTermin({ tag }), slug: `bocchi-the-rock-vol${vol}`, titleId: 130003, name: `Bocchi the Rock! – Vol. ${vol}`, platform: 'disc', sender: undefined, releaseType: 'disc' }) as Release
+const bandLauf = (v: GespeicherterVorschlag[], vorhanden: Release[] = []) => lauf(v, { titel: [bocchi], vorhanden })
+const ohneHand = bandLauf([bandAlt, bandNeu])
+pruefe('zwei Artikel zu Vol. 1 (04.12. älter, 18.12. neuer), kein Handeintrag: ein Termin, der des neuen Artikels', ohneHand.releases.length === 1 && ohneHand.releases[0]!.schedule.firstEpisodeDate === '2026-12-18' && ohneHand.gezaehlt.doppelt === 1, ohneHand.gezaehlt)
+pruefe('die Reihenfolge der Eingabe ändert das nicht (neuer Artikel zuerst gelesen)', bandLauf([bandNeu, bandAlt]).releases.map((x) => x.schedule.firstEpisodeDate).join() === '2026-12-18')
+const mitHandBand = bandLauf([bandAlt, bandNeu], [bandHand(1, '2026-09-04')])
+pruefe('ein Handeintrag „Vol. 1“ (Tag noch vor der Verschiebung): beide Artikel ergeben keinen zweiten Termin', mitHandBand.releases.length === 0 && mitHandBand.gezaehlt.schonBelegt === 2, mitHandBand.gezaehlt)
+const andererBand = bandLauf([bandZeile(2, '04.12.', '15.01.', { datum: '2027-01-15', artikelId: '1072337', veroeffentlicht: '2026-11-20' })], [bandHand(1, '2026-09-04'), bandHand(3, '2027-02-05')])
+pruefe('Handeinträge nur für Vol. 1 und 3: Vol. 2 bekommt seinen Termin (15.01.)', andererBand.releases.length === 1 && andererBand.releases[0]!.schedule.firstEpisodeDate === '2027-01-15', andererBand.gezaehlt)
+const ohneVol = (extra: Partial<GespeicherterVorschlag>) => discVon('Bocchi the Rock!', { artikelId: '1060934', veroeffentlicht: '2026-10-20', datum: '2026-11-06', ...extra })
+const ersterBand = bandLauf([ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!«, das die ersten vier Episoden enthält, erscheint am 6. November 2026.' })], [bandHand(1, '2026-09-04')])
+pruefe('der Titel nennt keinen Band, der Satz „Das erste Volume“ schon: Handeintrag Vol. 1 hat ihn', ersterBand.releases.length === 0 && ersterBand.gezaehlt.schonBelegt === 1, ersterBand.gezaehlt)
+const zweiBaende = bandLauf([ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!« erscheint am 6. November 2026, das zweite Volume folgt.' })], [bandHand(1, '2026-09-04')])
+pruefe('der Satz nennt zwei Bände: kein Band geraten, der Termin bleibt (Handeintrag blockiert nicht)', zweiBaende.releases.length === 1, zweiBaende.gezaehlt)
+const handAnderesWerk = bandLauf([bandNeu], [{ ...bandHand(1, '2026-12-18'), titleId: 7 }])
+pruefe('Handeintrag „Vol. 1“ an einem anderen Titel zählt nicht', handAnderesWerk.releases.length === 1, handAnderesWerk.gezaehlt)
+const dbz = tv(813, 'Dragon Ball Z', 1989, 291)
+const filmkollektion = discVon('Dragon Ball Z', { artikelId: '1073232', veroeffentlicht: '2026-11-19', datum: '2027-01-15', zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.' })
+const filmLauf = lauf([filmkollektion], { titel: [dbz] })
+pruefe('„Filmkollektion“ im Zitat ist nicht die Serie: kein Termin an der Serie (ohneTeil)', filmLauf.releases.length === 0 && filmLauf.verluste[0]?.grund === 'ohneTeil', filmLauf.gezaehlt)
+
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)
   process.exit(1)

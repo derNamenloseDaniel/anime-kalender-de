@@ -6,7 +6,7 @@
  * Außer der Oberfläche zählen genau die Dateien, die diese Jobs ausführen: die Werkzeuge von check:panel und check:ansichten, deren direkte Importe
  * (Liste `tools/pr-aussehen-pfade.txt`, Test `tools/pr-aussehen-pfade.test.mjs`), der Workflow und dieses Werkzeug selbst (sonst käme ein PR, der es auf `aussehen=0` umstellt, ohne Aussehen-Jobs durch).
  * `package.json` zählt nur, wenn die Oberfläche davon etwas hat (N-114; PR 6446 änderte nur `check:worker` und löste 19 Aussehen-Jobs aus): bei jeder Änderung außerhalb
- * von `scripts` und bei einem geänderten Skript, das ein Teil des Aussehen-Jobs (samt `npm run`-Ketten und pre/post-Hooks) aufruft. Diese Skriptmenge liest das Werkzeug
+ * von `scripts` und bei einem geänderten Skript, das ein Teil des Aussehen-Jobs (samt `npm run`-Ketten und pre/post-Hooks) aufruft, und bei jeder Änderung an den Install-Hooks `preinstall`, `install`, `postinstall`, `prepublish`, `prepare` (samt `preprepare`/`postprepare`), die `npm ci` im Job ausführt. Diese Skriptmenge liest das Werkzeug
  * zur Laufzeit aus dem Job `aussehen` von pr-pruefung.yml und aus package.json; im Zweifel (nicht lesbar, kaputtes JSON) zählt die Datei.
  * Aufruf (nur Node-Bordmittel, der Job hat kein `npm ci`): node tools/pr-aussehen-betroffen.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
  */
@@ -51,6 +51,12 @@ export function aussehenSkripte(workflowText, scripts) {
   return menge
 }
 
+/**
+ * Install-Hooks, die `npm ci` (über `.github/actions/kette-einrichten` in jedem Job, auch `aussehen`) selbst ausführt: `preinstall`, `install`, `postinstall`, `prepublish`,
+ * `prepare` mit `preprepare`/`postprepare`. Jede Änderung daran (neu, geändert, entfernt) zählt für die Oberfläche, auch wenn kein `npm run` des Jobs sie nennt.
+ */
+export const INSTALL_HOOKS = ['preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare', 'postprepare']
+
 /** Objektschlüssel in fester Reihenfolge, damit eine bloße Umsortierung nichts ändert. */
 const kanonisch = (w) => (Array.isArray(w) ? w.map(kanonisch) : w && typeof w === 'object' ? Object.fromEntries(Object.keys(w).sort().map((k) => [k, kanonisch(w[k])])) : w)
 const istObjekt = (w) => w !== null && typeof w === 'object' && !Array.isArray(w)
@@ -73,6 +79,7 @@ export function paketUrteil(altText, neuText, workflowText) {
   if (JSON.stringify(kanonisch(altRest)) !== JSON.stringify(kanonisch(neuRest))) return true
   const menge = new Set([...aussehenSkripte(workflowText, altSkripte), ...aussehenSkripte(workflowText, neuSkripte)])
   if (menge.size === 0) return true
+  for (const hook of INSTALL_HOOKS) menge.add(hook)
   const namen = new Set([...Object.keys(altSkripte), ...Object.keys(neuSkripte)])
   return [...namen].some((n) => altSkripte[n] !== neuSkripte[n] && menge.has(n))
 }

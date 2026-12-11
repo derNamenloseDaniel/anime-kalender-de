@@ -4,7 +4,7 @@
  * übersprungene Aussehen-Jobs nur bei `aussehen=0` zu.
  */
 import assert from 'node:assert/strict'
-import { LISTE_DATEI, aussehenSkripte, ausgabe, betroffen, listeAus, paketUrteil } from './pr-aussehen-betroffen.mjs'
+import { INSTALL_HOOKS, LISTE_DATEI, aussehenSkripte, ausgabe, betroffen, listeAus, paketUrteil } from './pr-aussehen-betroffen.mjs'
 
 const liste = listeAus('# Kopf\n\ntools/a-b.mjs\ntools/c.mjs\n')
 assert.deepEqual([...liste], ['tools/a-b.mjs', 'tools/c.mjs'], 'Kommentar- und Leerzeilen zählen nicht')
@@ -109,6 +109,16 @@ assert.equal(betroffen(['docs/a.md', 'tools/c.mjs', 'data/x.yaml'], liste), true
   assert.equal(lauf(mitSkript('test', 'node tools/t2.mjs')), 'aussehen=1', '`npm test` im Job')
   assert.equal(lauf(mitSkript('prefremd', 'node tools/v.mjs')), 'aussehen=0', 'Hook eines fremden Skripts')
   assert.equal(lauf(paket(), 'package.json\n', mitSkript('prebuild', 'node tools/v.mjs')), 'aussehen=1', 'Hook des Basisstands entfernt')
+  // Install-Hooks von `npm ci` (läuft in jedem Job): neu, geändert, entfernt je 1
+  assert.equal(lauf(mitSkript('postinstall', 'node tools/v.mjs')), 'aussehen=1', 'Install-Hook postinstall neu')
+  assert.equal(lauf(mitSkript('prepare', 'node tools/v.mjs')), 'aussehen=1', 'Install-Hook prepare neu')
+  assert.equal(lauf(mitSkript('postprepare', 'node tools/v.mjs')), 'aussehen=1', 'Hook postprepare neu')
+  assert.equal(lauf(mitSkript('preinstall', 'node tools/v2.mjs'), 'package.json\n', mitSkript('preinstall', 'node tools/v.mjs')), 'aussehen=1', 'Install-Hook preinstall geändert')
+  assert.equal(lauf(mitSkript('install', 'node tools/v2.mjs'), 'package.json\n', mitSkript('install', 'node tools/v.mjs')), 'aussehen=1', 'Install-Hook install geändert')
+  assert.equal(lauf(paket(), 'package.json\n', mitSkript('postinstall', 'node tools/v.mjs')), 'aussehen=1', 'Install-Hook postinstall entfernt')
+  assert.equal(lauf(paket(), 'package.json\n', mitSkript('preprepare', 'node tools/v.mjs')), 'aussehen=1', 'Hook preprepare entfernt')
+  assert.equal(lauf(mitSkript('postinstall', 'node tools/v.mjs'), 'package.json\n', mitSkript('postinstall', 'node tools/v.mjs')), 'aussehen=0', 'Install-Hook unverändert: nichts')
+  assert.deepEqual(INSTALL_HOOKS, ['preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare', 'postprepare'], 'Liste der Install-Hooks von npm ci')
   // die Bausteine beim Namen: Menge des Jobs aus Workflow und Skripten, Urteil auch ohne das Drumherum
   assert.deepEqual([...aussehenSkripte(workflow, skripte)].sort(), ['build', 'check:lighthouse', 'check:panel', 'check:panel-teile', 'check:tief', 'test'], 'Menge: Ziele, Ketten, kein fremder Job, kein Kommentar')
   const mitHooks = aussehenSkripte(workflow, { ...skripte, prebuild: 'x', postbuild: 'y', prefremd: 'z' })

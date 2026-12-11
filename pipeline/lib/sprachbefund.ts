@@ -12,8 +12,15 @@ const DUB_CONFIRMED =
  */
 const DEUTSCH_AUSGABE =
   /(?:deutsch\w*(?:\s+und\s+japanisch\w*)?|japanisch\w*\s+und\s+deutsch\w*)\s+(?:sprachausgabe|vertonung|sprachfassung)/i
+/**
+ * Verneint ist „ohne/kein/fehlt“ irgendwo im Satz (konservativ: lieber `unklar` als ein falsches `ja`).
+ * Ausgenommen sind Kostenwendungen: „ohne Mehrkosten mit deutscher und japanischer Sprachausgabe“
+ * (Prime Video, 07.12.2026) ist eine Zusage. Prüfer 11.12.2026: „Keine Blu-ray mit deutscher Sprachausgabe“ bleibt `unklar`.
+ */
+const OHNE_KOSTEN = /\bohne\s+(?:zusätzliche\w*\s+)?(?:mehrkosten|zusatzkosten|aufpreis|kosten)\b/gi
 const AUSGABE_VERNEINT = /\b(?:ohne|kein\w*|fehlt|fehlen)\b/i
-const istAusgabeZusage = (satz: string) => DEUTSCH_AUSGABE.test(satz) && !AUSGABE_VERNEINT.test(satz)
+const istAusgabeZusage = (satz: string) =>
+  DEUTSCH_AUSGABE.test(satz) && !AUSGABE_VERNEINT.test(satz.replace(OHNE_KOSTEN, ' '))
 
 /** Formulierungen, die sie ausdrücklich offen lassen — das ist die Warnung. */
 const DUB_OPEN =

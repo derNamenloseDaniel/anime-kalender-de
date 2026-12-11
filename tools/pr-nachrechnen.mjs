@@ -10,7 +10,9 @@
  *   Exit 5: Sammelzug-Schalter an (`tools/zug-aktiv.json`) und der PR ist nicht frei (`pr-nachrechnen-zug.mjs`): auf `zug` ohne grüne
  *           Kette oder Prüfer-ok auf dem Kopf (Prüfkette übersprungen zählt nicht als grün), auf `main` ohne Tor-Freigabe (Fahrt, Daten-Bot,
  *           Label `ausnahme`): nicht mergen.
- *   Exit 6 (07.12.2026): Basis `zug`, alles frei außer: der Kopf enthält die aktuelle zug-Spitze nicht (`compare/zug...<kopf>`, `behind_by` > 0).
+ *   Exit 6 (07.12.2026): Basis `zug`, alles frei außer: der Kopf enthält die aktuelle zug-Spitze nicht (`compare/zug...<kopf>`, `behind_by` > 0)
+ *           und eine Datei des PR hat zug seit der Merge-Basis auch geändert (oder das ist unlesbar). Ohne Überschneidung darf der Kopf hinter der
+ *           Spitze liegen (F176, Daniel 11.12.2026: „prs müssen konfliktfrei und fehlerfrei sein, eine 100% commitspitze ist nicht notwendig“).
  *           Erst zug in den Zweig mergen, dann Kette und Prüfer-ok (bzw. Übernahme-Urteil) am neuen Kopf abwarten; nicht mergen.
  *           Fehlt daneben noch etwas, bleibt es Exit 5 mit allen Gründen.
  *   Exit 4: der letzte Prüfer-Kommentar verlangt „ändern“, danach kam kein Commit (`pr-nachrechnen-pruefer.mjs`): nicht mergen.
@@ -31,7 +33,7 @@ import { ersetzer, ersetztMeldung } from './pr-ersetzt.mjs'
 import { prueferSperre } from './pr-nachrechnen-pruefer.mjs'
 import { compareKennung, diffGleich } from './pr-eigener-diff.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
-import { ZUG_FELDER, zugSperre } from './pr-nachrechnen-zug.mjs'
+import { ZUG_FELDER, gitLokal, zugSperre } from './pr-nachrechnen-zug.mjs'
 
 const OEFFNEN_VERSUCHE = 3
 /** Warten auf den neu gerechneten Merge-Commit nach dem ersten Wiederöffnen (gemessen 19.10.2026: nach wenigen Sekunden da). */
@@ -79,16 +81,16 @@ function vorpruefung(nummer, gh, melde, zugAktiv) {
 const zugMeldung = (nummer) => `PR ${nummer}: Basis ${ZUG}, kein Nachrechnen gegen main (die Fahrt rechnet den ganzen Zug)`
 
 /** Ablauf für einen PR; `gh(args)` ist eingespeist, `melde` schreibt eine Zeile. Rückgabe: Exit-Code (siehe Kopf). Liest nur, schreibt nie. */
-export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv()) {
+export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = gitLokal) {
   const { exit, pr } = vorpruefung(nummer, gh, melde, zugAktiv)
   if (exit !== undefined) return exit
-  const sperre = zugAktiv === true ? zugSperre(pr, gh) : null
+  const sperre = zugAktiv === true ? zugSperre(pr, gh, git) : null
   if (sperre !== null) {
     melde(`PR ${nummer}: ${sperre.grund}`)
     return sperre.exit
   }
   if (istZugPr(pr, zugAktiv)) {
-    melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok, enthält die ${ZUG}-Spitze)`)
+    melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok, ${ZUG}-Spitze enthalten oder keine Überschneidung)`)
     return 0
   }
   melde(`PR ${nummer}: mergebar, kein Konflikt mit main (Kopf ${kurz(pr.headRefOid)}); eine Bewegung auf main erzwingt keinen Nachzug`)
@@ -205,7 +207,7 @@ function mitArgumenten(argv, melde, ablauf) {
 }
 
 /** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger); `zugAktiv` setzen Tests fest, sonst gilt der Schalter. */
-export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv()) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv))
+export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv(), git = gitLokal) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv, git))
 
 /** Startlogik für Stapel-PRs (`basis-gemergt-neustart.mjs`). */
 export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZugAktiv()) =>

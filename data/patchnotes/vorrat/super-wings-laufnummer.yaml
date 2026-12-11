@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Super Wings zeigt im Fernsehen die richtige Folgennummer
+untertitel: Die Nummer zählt durch statt in jeder Staffel neu
+wartetAuf: "Nächster Lauf von data:wikipedia-folgen nach PR zu fix/wikipedia-tabelle-laufnummer. Probe: data/wikipedia-folgen.json, Titel 10012621, hat 144 verschiedene nr (bisher 52) und die Sendung „Jett, der Surfer“ trägt im nächsten Bau Folge 116 statt 12. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-10'

@@ -28,7 +28,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 2. **Merken:** Stern an Karte oder im Panel — wie heute. Jeder Stern macht „Meine Woche" voller; die Zahl
    im Kopf („5 Termine deiner 7 Favoriten") gibt Rückmeldung.
 3. **Plattformen wählen:** Chips „Meine Plattformen" (Crunchyroll, Netflix, …, TV). Nichts gewählt = alle.
-   Wahl bleibt im Browser (`meinePlattformen`), geht nie in die Adresse, nie an den Worker.
+   Wahl bleibt im Browser (`meinePlattformen`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe), geht nie in die Adresse, nie an den Worker.
 4. **Woche lesen:** Je Tag die eigenen Termine als Zeile (Cover, Titel, „Anbieter · Folge 4/12 · ≈ 10:00",
    Knopf „Ansehen ↗" zum Anbieter aus `release.platformUrl`). Darunter „Diese Woche nur auf abgewählten
    Anbietern: …" und „Gerade ruhig · n" mit dem nächsten Termin je Favorit — niemand glaubt, die Seite hätte
@@ -36,7 +36,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 5. **Mitnehmen:** „Nichts verpassen": (a) Kalenderdatei nur mit den eigenen Titeln, im Browser gebaut,
    acht Wochen voraus, mit Wecker (`shared/ics.ts`, `erinnerung: true`); (b) Kalender-Abo, das sich selbst
    aktualisiert — der vorhandene Favoriten-Feed des Workers (`#/abo`); (c) Push am Tag der Folge (`#/abo`).
-6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`); der nächste Besuch startet
+6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe); der nächste Besuch startet
    dort. Push und Newsletter-Links führen schon heute auf `#/woche?fav=1`, künftig direkt in „Meine Woche".
 
 ## Datenmodell
@@ -47,8 +47,8 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 |---|---|---|
 | `favorites` | `number[]` (ak-Kennungen) | nein |
 | `favorites:seit`, `gesehenBis`, `hidden` | wie bisher | nein |
-| `meinePlattformen` | `PlatformId[]`, leer = alle | **ja** |
-| `meineWoche` | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
+| `meinePlattformen` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `PlatformId[]`, leer = alle | **ja** |
+| `meineWoche` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
 `web/src/lib/meine-woche.ts` (gelöscht mit #546): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),

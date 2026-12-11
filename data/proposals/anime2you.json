@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-11T20:01:52.475Z",
+  "scrapedAt": "2026-12-11T22:02:09.353Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 11,
+    "schon in einem Rubrik-Feed gelesen": 10,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
@@ -65,6 +65,21 @@
         {
           "month": "2027-01",
           "context": "roll Die zweite Staffel umfasst demnach insgesamt zwölf Episoden, die ab Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande b"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Horror-Anime »In a World Full of Zombies« erhält drei Zensurstufen + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1084103/in-a-world-full-of-zombies-drei-zensurstufen/",
+      "publishedAt": "2026-12-11",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-01",
+          "context": "Pay-TV Die vollständig unzensierte »Genkai Toppa«-Version startet am 1. Januar 2027 im japanischen Pay-TV auf AT-X sowie […] Der Beitrag"
         }
       ],
       "dub": "unklar",

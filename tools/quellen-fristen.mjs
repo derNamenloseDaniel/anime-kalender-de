@@ -126,8 +126,14 @@ export const FRISTEN = {
   'motn-changes': 33,
   /* Wöchentlich, 150 Titel je Lauf gegen 90 Tage Wiedervorlage. */
   'anisearch-folgen': 9,
-  // Nur auf Abruf (daten-auf-abruf.yml, ohne Zeitplan): Stille ist Normalfall, erst ein Monat ohne Lauf fällt auf.
-  'anisearch-cover-eigen': 30,
+  /*
+    Nur auf Abruf (daten-auf-abruf.yml, Option data:anisearch-cover, ohne Zeitplan und ohne Eintrag in shared/weckplan.ts): Stille ist Normalfall.
+    Wochenwache 11.12.2026: letzter Lauf 04.11.2026 (138 Treffer), danach 37 Tage still, Frist 30 überschritten, obwohl nichts zu tun war:
+    `offeneKennungen` gab am 11.12.2026 gegen titles.json + ohne-synchro.json und cover-eigen.json 0 Titel zurück. Der Sammler läuft also
+    absichtlich nicht (Absicht, kein Fehler). 90 Tage statt 30: Neue aniSearch-only-Titel ohne Cover kommen laufend dazu, ein Quartal ohne
+    Abruf von Hand wäre dann ein vergessener Handgriff und nicht mehr Ruhe.
+  */
+  'anisearch-cover-eigen': 90,
   // Wöchentlich. Anime laufen im Kino als Sondervorstellung — in vielen
   // Wochen gibt es keinen einzigen, und das ist kein Ausfall.
   cinestar: 9,

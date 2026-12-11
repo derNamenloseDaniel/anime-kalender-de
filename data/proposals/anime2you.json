@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-11T15:02:00.096Z",
+  "scrapedAt": "2026-12-11T17:03:01.900Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 11,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 11,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -772,7 +772,7 @@
           "context": "mit deutscher und japanischer Sprachausgabe angesehen werden kann. Am 23. Januar […] Der Beitrag Prime Video entfernt zwei Anime-Filme aus"
         }
       ],
-      "dub": "unklar",
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

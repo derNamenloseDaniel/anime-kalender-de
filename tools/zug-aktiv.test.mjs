@@ -10,7 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { liegegut, liegegutAlleFunde, liegegutFunde, naechsterSchritt, stapelKandidat } from './liegegut.mjs'
 import { nachrechnen } from './pr-nachrechnen.mjs'
-import { autorLogin } from './pr-nachrechnen-zug.mjs'
+import { ZUG_ABSTAND_JQ, autorLogin } from './pr-nachrechnen-zug.mjs'
 import { SCHALTER_DATEI, istZugPr, leseZugAktiv, schalterDatei } from './zug-aktiv.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
@@ -93,7 +93,7 @@ function lauf(aktiv, prJson) {
     if (args[0] === 'pr' && args[1] === 'view') return JSON.stringify(prJson)
     if (args[0] === 'pr' && args[1] === 'list') return '[]'
     if (args.join(' ') === `api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`) return '2026-12-01T09:00:00Z\n'
-    if (args.join(' ') === `api repos/{owner}/{repo}/compare/zug...${KOPF} --jq .behind_by`) return '0\n'
+    if (args.join(' ') === `api repos/{owner}/{repo}/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`) return '0\n'
     throw new Error('STOPP nach pr view')
   }
   let code

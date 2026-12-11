@@ -14,7 +14,8 @@
  *  6. GitHub meldet APPROVED und CLEAN, BEHIND (wird vor dem Merge nachgezogen) oder noch UNKNOWN (= nicht berechnet, gemessen 14.11.2026 auch bei frisch gemergten PRs);
  *     vor dem Merge bestätigt der Läufer CLEAN per Einzelabfrage, `pr-nachrechnen` MERGEABLE. DIRTY allein (`nurDirty`) ist ein Nachzug-Fall: abgenommen
  *     (`nachzugGrund`), zieht der Läufer die Basis mit Union-Treiber nach (07.12.2026); die Freigabe zählt dann über den Vorgänger-Kopf (`freigabe`)
- *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze und die Prüfkette endete SUCCESS (`zugTorGruende`)
+ *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze oder liegt ohne Überschneidung dahinter (F176,
+ *     11.12.2026: keine Datei des PR hat zug seit der Merge-Basis geändert) und die Prüfkette endete SUCCESS (`zugTorGruende`)
  */
 import { INHABER, PRAEFIX, entscheide } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -129,7 +130,8 @@ export function ketteStand(rollup) {
 /**
  * Tor am PR nach `zug` (Daniel 07.12.2026: „in zug darf nur gemerged werden, wenn alles grün ist“, „aktuellen stand vom zug mergen dann alle
  * checks grün, erst dann ist merge in zug erlaubt“). Eine Regel für beide Tore: `kandidat` hier (Nacht-Merger) und `zugSperre` in
- * `pr-nachrechnen-zug.mjs` (Handweg). Fail closed: (1) der Kopf enthält die zug-Spitze (`compare/zug...<kopf>`: `behind_by` 0, unlesbar = nicht frei);
+ * `pr-nachrechnen-zug.mjs` (Handweg). Fail closed: (1) der Kopf enthält die zug-Spitze (`compare/zug...<kopf>`: `behind_by` 0, unlesbar = nicht frei)
+ * oder liegt seit F176 (11.12.2026) dahinter ohne Überschneidung (`hinterZugGrund`, Überschneidung unlesbar = Nachzug);
  * (2) der neueste Lauf der Prüfkette auf genau diesem Kopf endete SUCCESS (übersprungen, fehlend, laufend, rot = nicht grün).
  * Prüfer-ok bzw. Übernahme-Urteil zum Kopf prüfen die Tore wie bisher.
  */
@@ -145,14 +147,29 @@ export function ketteErfolgGrund(rollup) {
   return `Check „${PFLICHT_CHECK}“ ${nicht.conclusion === 'SKIPPED' ? 'übersprungen (SKIPPED), nicht grün' : `endete ${nicht.conclusion || 'ohne Ergebnis'}`}`
 }
 
-/** Grund zu `hinter` (Commits, die zug dem Kopf voraus hat; keine ganze Zahl = unlesbar); null = Kopf enthält die zug-Spitze. */
-export function hinterZugGrund(hinter) {
+/** Dateien aus `prPfade`, die auch in `zugPfade` stehen (sortiert, ohne Doppelte). */
+export function ueberschneidung(prPfade, zugPfade) {
+  const zug = new Set(zugPfade)
+  return [...new Set(prPfade)].filter((p) => zug.has(p)).sort()
+}
+
+const UEBER_IM_GRUND = 5
+
+/**
+ * Grund zu `hinter` (Commits, die zug dem Kopf voraus hat; keine ganze Zahl = unlesbar); null = frei. Frei ist der Kopf, wenn er die zug-Spitze
+ * enthält oder (F176, Daniel 11.12.2026: „prs müssen konfliktfrei und fehlerfrei sein, eine 100% commitspitze ist nicht notwendig“) dahinter liegt und
+ * `ueber` (Dateien des PR, die zug seit der Merge-Basis auch geändert hat) leer ist. Überschneidung oder unlesbar (`ueber` kein Array): Nachzug wie bisher.
+ */
+export function hinterZugGrund(hinter, ueber = null) {
   if (!Number.isInteger(hinter) || hinter < 0) return `${ZUG}-Stand am Kopf unlesbar (compare ${ZUG}...Kopf), nicht frei`
-  return hinter === 0 ? null : `${HINTER_ZUG} (${hinter} Commits dahinter): ${ZUG} nachziehen, dann Kette und Urteil am neuen Kopf`
+  if (hinter === 0 || (Array.isArray(ueber) && ueber.length === 0)) return null
+  const mehr = Array.isArray(ueber) && ueber.length > UEBER_IM_GRUND ? ` und ${ueber.length - UEBER_IM_GRUND} weitere` : ''
+  const warum = Array.isArray(ueber) ? `überschneidet sich mit ${ZUG} in ${ueber.slice(0, UEBER_IM_GRUND).join(', ')}${mehr}` : 'Überschneidung unlesbar'
+  return `${HINTER_ZUG} (${hinter} Commits dahinter, ${warum}): ${ZUG} nachziehen, dann Kette und Urteil am neuen Kopf`
 }
 
 /** Alle Gründe des Tors, Prüfkette zuerst (leer = frei). */
-export const zugTorGruende = ({ hinter, rollup }) => [ketteErfolgGrund(rollup), hinterZugGrund(hinter)].filter((g) => g !== null)
+export const zugTorGruende = ({ hinter, ueber, rollup }) => [ketteErfolgGrund(rollup), hinterZugGrund(hinter, ueber)].filter((g) => g !== null)
 
 /** Fehlt nur Punkt 1 (Kopf hinter zug)? Dann genügt ein Nachzug. */
 export const nurHinterZug = (gruende) => gruende.length > 0 && gruende.every((g) => g.startsWith(HINTER_ZUG))
@@ -168,8 +185,8 @@ export const warAbgenommen = (kommentare) =>
   kommentare.some((k) => (k.login === INHABER && k.assoc === 'OWNER' && String(k.body).startsWith(PRAEFIX)) || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
 
 /**
- * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf (`hinterZug` 0) und wartet auf seine Prüfkette (läuft, wartet) oder
- * auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil, höchstens `URTEIL_FRIST_MS` nach dem Kettenende, gemessen an `jetzt`)? Rote Kette,
+ * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf oder ohne Überschneidung dahinter (`hinterZugGrund`) und wartet auf
+ * seine Prüfkette (läuft, wartet) oder auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil, höchstens `URTEIL_FRIST_MS` nach dem Kettenende, gemessen an `jetzt`)? Rote Kette,
  * übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“ ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach,
  * fail closed). Fehlt die Kette am Kopf ganz: 'fehlt' (Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
  */
@@ -177,7 +194,8 @@ export function unterwegs(pr, jetzt) {
   const nein = (grund) => ({ art: 'nein', grund })
   const kommentare = pr.kommentare ?? []
   if (!warAbgenommen(kommentare)) return nein('nie abgenommen')
-  if (pr.hinterZug !== 0) return Number.isInteger(pr.hinterZug) && pr.hinterZug > 0 ? nein(HINTER_ZUG) : { art: 'unklar', grund: `${ZUG}-Stand am Kopf unlesbar` }
+  if (!Number.isInteger(pr.hinterZug) || pr.hinterZug < 0) return { art: 'unklar', grund: `${ZUG}-Stand am Kopf unlesbar` }
+  if (hinterZugGrund(pr.hinterZug, pr.zugUeberschneidung) !== null) return nein(HINTER_ZUG)
   const eigen = freigabeKopf(kommentare, pr.kopf)
   if (eigen.urteilDa && !eigen.frei) return nein(eigen.grund)
   const checks = neuesteJeCheck(pr.checks ?? [])
@@ -261,9 +279,10 @@ export function vorabGrund(pr) {
 
 /**
  * Ist der PR Kandidat? `pr`: { nummer, offen, entwurf, zweig, geaenderteDateien, kopf, stufe, pfade, checks, kommentare, reviewDecision, mergeStateStatus,
- * vorgaenger?, hinterZug? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt (der Läufer prüft dann Vorgänger-Köpfe).
- * Basis zug bei gelegtem Schalter: zuletzt das Tor am PR (`zugTorGruende`, `hinterZug` = behind_by aus `compare/zug...<kopf>`); `hinterZug: true` im
- * Ergebnis heißt, nur der zug-Stand fehlt (der Läufer zieht dann zug nach, höchstens einen PR je Lauf).
+ * vorgaenger?, hinterZug?, zugUeberschneidung? }. Rückgabe { kandidat, grund, weg }; die erste Abweisung zählt. `freigabeFehlt`: nur die Freigabe fehlt
+ * (der Läufer prüft dann Vorgänger-Köpfe). Basis zug bei gelegtem Schalter: zuletzt das Tor am PR (`zugTorGruende`; `hinterZug` = behind_by aus
+ * `compare/zug...<kopf>`, `zugUeberschneidung` = Dateien des PR, die zug seit der Merge-Basis auch änderte, F176); `hinterZug: true` im Ergebnis heißt,
+ * nur der zug-Stand fehlt (der Läufer zieht dann zug nach, höchstens einen PR je Lauf).
  */
 export function kandidat(pr) {
   const nein = (grund) => ({ kandidat: false, grund })
@@ -280,7 +299,7 @@ export function kandidat(pr) {
   const frei = freigabe(pr.kommentare, pr.kopf, pr.vorgaenger)
   if (!frei.frei) return { ...nein(frei.grund), freigabeFehlt: true }
   if (pr.zugAktiv === true && pr.basis === ZUG) {
-    const tor = zugTorGruende({ hinter: pr.hinterZug, rollup: pr.checks })
+    const tor = zugTorGruende({ hinter: pr.hinterZug, ueber: pr.zugUeberschneidung, rollup: pr.checks })
     if (tor.length > 0) return { ...nein(tor.join('; ')), hinterZug: nurHinterZug(tor) }
   }
   return { kandidat: true, grund: `Stufe ${pr.stufe}, ${kette.grund}, ${frei.grund}`, weg: frei.weg }

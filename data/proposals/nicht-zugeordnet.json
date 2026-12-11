@@ -1,12 +1,30 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-11",
   "eintraege": [
     {
-      "titel": "Naruto Shippuden",
-      "artikel": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
-      "tag": "2026-11-25",
+      "titel": "Sonic the Hedgehog",
+      "artikel": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "tag": "2026-12-10",
       "anbieter": [
-        "disneyplus"
+        "netflix"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Sonic the Hedgehog 2",
+      "artikel": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+      "tag": "2026-12-31",
+      "anbieter": [
+        "netflix"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Sonic the Hedgehog 2",
+      "artikel": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+      "tag": "2026-12-31",
+      "anbieter": [
+        "netflix"
       ],
       "quelle": "Sammelartikel"
     },

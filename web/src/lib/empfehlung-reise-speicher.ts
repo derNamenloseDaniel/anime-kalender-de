@@ -2,6 +2,7 @@ import { istFertig, neuerZustand, type Zustand } from '@shared/empfehlung-kern.t
 import type { Kontext } from '@shared/empfehlung-vektor.ts'
 import type { Ablauf } from './empfehlung-ablauf.ts'
 import { fuelleAuf, rangliste } from './empfehlung-reise.ts'
+import { speicherHandle } from './speicher.ts'
 
 /** Die letzten Vorschläge im Browser: wer zurückkommt, landet wieder bei ihnen. Nur Ergebnis und Leinwand werden gemerkt, kein halbes Duell. */
 
@@ -46,7 +47,7 @@ function alsReise(roh: unknown, einstiege: number, pool: number): (Omit<Gemerkte
   return { ziel: r.ziel, gezeigt: r.gezeigt, zustand: passt ? (z as Zustand) : undefined, pool: r.pool }
 }
 
-export function reiseMerken(a: Ablauf, k: Kontext | undefined, speicher: ReiseSpeicher = localStorage): void {
+export function reiseMerken(a: Ablauf, k: Kontext | undefined, speicher: ReiseSpeicher = speicherHandle()): void {
   const imDuell = a.phase === 'duell' && (a.sitzung?.zustand.gewertet ?? 0) > 0
   if (!k || !a.sitzung || (a.phase !== 'ergebnis' && a.phase !== 'leinwand' && !imDuell)) return
   const reise: GemerkteReise = { ziel: a.ziel, gezeigt: a.gezeigt, zustand: a.sitzung.zustand, pool: poolKennung(k) }
@@ -57,7 +58,7 @@ export function reiseMerken(a: Ablauf, k: Kontext | undefined, speicher: ReiseSp
   }
 }
 
-export function reiseVergessen(speicher: ReiseSpeicher = localStorage): void {
+export function reiseVergessen(speicher: ReiseSpeicher = speicherHandle()): void {
   try {
     speicher.removeItem(REISE_SCHLUESSEL)
   } catch {
@@ -72,7 +73,7 @@ export function reiseVergessen(speicher: ReiseSpeicher = localStorage): void {
 export function reiseWiederherstellen(
   k: Kontext,
   weg: ReadonlySet<number>,
-  speicher: ReiseSpeicher = localStorage,
+  speicher: ReiseSpeicher = speicherHandle(),
   eigene: ReadonlySet<string> = new Set(),
 ): Ablauf | undefined {
   try {

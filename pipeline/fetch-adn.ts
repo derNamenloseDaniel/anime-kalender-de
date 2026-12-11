@@ -22,6 +22,7 @@ import { gunzipSync } from 'node:zlib'
 import { addDays, diffDays, todayIso } from '../shared/time.ts'
 import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { archivDeutschImFenster, kalenderUrteil, kalenderVideos } from './lib/adn-kalender.ts'
 import { episodeAus, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
@@ -89,7 +90,7 @@ const numberArg = (name: string, fallback: number) => {
 const FROM = numberArg('--from', -45)
 const TO = numberArg('--to', 75)
 
-async function fetchDay(date: string): Promise<AdnVideo[]> {
+async function fetchDay(date: string): Promise<AdnVideo[] | undefined> {
   const res = await fetch(`${API}?date=${date}`, {
     headers: HEADERS,
   })
@@ -97,8 +98,8 @@ async function fetchDay(date: string): Promise<AdnVideo[]> {
     warn(`ADN ${date}: HTTP ${res.status}`)
     return []
   }
-  const body = (await res.json()) as { videos?: AdnVideo[] }
-  return body.videos ?? []
+  /* `undefined`: Antwort ohne `videos`-Liste — kein gelesener Tag (lib/adn-kalender.ts), sonst gälte ein Formatwechsel als „leer". */
+  return kalenderVideos(await res.json())
 }
 
 /**
@@ -594,6 +595,21 @@ async function auffrischLauf(): Promise<void> {
   log(`ADN-Auffrischung: ${shows.length} Serien aktualisiert`)
 }
 
+/** Deutsche Folgen im Archiv `data/adn-raw` im Fenster (Gegenprobe für einen leeren Kalender). */
+function archivDeutschZaehlen(von: string, bis: string): number {
+  if (!existsSync(ARCHIV_DIR)) return 0
+  const archive: { videos?: AdnVideo[] }[] = []
+  for (const datei of readdirSync(ARCHIV_DIR)) {
+    if (!datei.endsWith('.json.gz')) continue
+    try {
+      archive.push(JSON.parse(gunzipSync(readFileSync(`${ARCHIV_DIR}/${datei}`)).toString()))
+    } catch {
+      /* unlesbare Datei: zählt nicht */
+    }
+  }
+  return archivDeutschImFenster(archive, von, bis)
+}
+
 /** Standarddurchgang: Kalender von `FROM` bis `TO` Tag für Tag abrufen, `data/adn.json` schreiben. */
 async function kalenderLauf(): Promise<void> {
   const today = todayIso()
@@ -602,14 +618,20 @@ async function kalenderLauf(): Promise<void> {
 
   const byShow = new Map<number, AdnShow>()
   let days = 0
+  let formfehler = 0
   let dubbed = 0
 
   for (let date = from; date <= to; date = addDays(date, 1)) {
-    let videos: AdnVideo[]
+    let videos: AdnVideo[] | undefined
     try {
       videos = await fetchDay(date)
     } catch (err) {
       warn(`ADN ${date}: ${(err as Error).message}`)
+      continue
+    }
+    if (!videos) {
+      formfehler++
+      warn(`ADN ${date}: Antwort ohne videos-Liste`)
       continue
     }
     days++
@@ -638,11 +660,15 @@ async function kalenderLauf(): Promise<void> {
   }
 
   if (!days) {
-    recordSource('adn', 0, 'kein einziger Tag abrufbar')
+    const kaputt = kalenderUrteil({ tageOk: 0, tageFormfehler: formfehler, serien: 0, archivDeutsch: 0 })
+    recordSource('adn', 0, kaputt.fehler)
     warn('ADN nicht erreichbar — Bestand bleibt unangetastet.')
     return
   }
-  recordSource('adn', byShow.size, byShow.size ? undefined : 'keine Folge mit vde gefunden')
+  /* Leere Kalenderantwort ist nur in Ordnung, wenn auch das Archiv im Fenster keine deutsche Folge kennt (lib/adn-kalender.ts). */
+  const urteil = kalenderUrteil({ tageOk: days, tageFormfehler: formfehler, serien: byShow.size, archivDeutsch: byShow.size ? 0 : archivDeutschZaehlen(from, to) })
+  recordSource('adn', byShow.size, urteil.fehler, undefined, urteil.erfolg)
+  if (!urteil.erfolg) warn(`ADN: ${urteil.fehler}`)
 
   const shows = [...byShow.values()].map((show) => {
     sortiereFolgen(show.episodes)

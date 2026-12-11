@@ -39,7 +39,8 @@ assert.equal(r.ergebnis, 117)
 
 // Auch +30 % mit Rauschen nach unten bleibt rot, solange kein Versuch die Grenze einhält.
 f = folge([140, 117, 121])
-assert.equal(ersterGelungener(f.messe, ok).gelungen, false)
+r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, r.ergebnis, r.alle], [false, 121, [140, 117, 121]])
 
 // Grenzen: genau 100 besteht, 101 in allen Versuchen nicht.
 assert.equal(ersterGelungener(folge([100]).messe, ok).gelungen, true)

@@ -1,12 +1,12 @@
 [
-  { "name": "Kontrolle (unmutiert, muss grün bleiben)", "aenderungen": [] },
-  { "name": "VERSUCHE 3 -> 2", "datei": "tools/zeit-wiederholung.mjs", "suche": "export const VERSUCHE = 3", "ersetze": "export const VERSUCHE = 2", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "VERSUCHE 3 -> 4", "datei": "tools/zeit-wiederholung.mjs", "suche": "export const VERSUCHE = 3", "ersetze": "export const VERSUCHE = 4", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Schleife: eine Wiederholung zu wenig (< versuche - 1)", "datei": "tools/zeit-wiederholung.mjs", "suche": "nr < versuche;", "ersetze": "nr < versuche - 1;", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Schleife: eine Wiederholung zu viel (<= versuche)", "datei": "tools/zeit-wiederholung.mjs", "suche": "nr < versuche;", "ersetze": "nr <= versuche;", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Urteil umgekehrt (!gelingt)", "datei": "tools/zeit-wiederholung.mjs", "suche": "if (gelingt(ergebnis))", "ersetze": "if (!gelingt(ergebnis))", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Urteil immer wahr (kein Rot mehr bei +30 %)", "datei": "tools/zeit-wiederholung.mjs", "suche": "if (gelingt(ergebnis))", "ersetze": "if (true || gelingt(ergebnis))", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Misserfolg meldet gelungen", "datei": "tools/zeit-wiederholung.mjs", "suche": "return { gelungen: false, ergebnis: alle[alle.length - 1], alle }", "ersetze": "return { gelungen: true, ergebnis: alle[alle.length - 1], alle }", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Misserfolg liefert ersten statt letzten Versuch", "datei": "tools/zeit-wiederholung.mjs", "suche": "ergebnis: alle[alle.length - 1], alle }", "ersetze": "ergebnis: alle[0], alle }", "tests": "node tools/zeit-wiederholung.test.mjs" },
-  { "name": "Erfolg meldet nicht gelungen", "datei": "tools/zeit-wiederholung.mjs", "suche": "return { gelungen: true, ergebnis, alle }", "ersetze": "return { gelungen: false, ergebnis, alle }", "tests": "node tools/zeit-wiederholung.test.mjs" }
+  {"name":"Kontrolle (unmutiert, muss grün bleiben)","aenderungen":[]},
+  {"name":"VERSUCHE 3 -> 2","datei":"tools/zeit-wiederholung.mjs","suche":"export const VERSUCHE = 3","ersetze":"export const VERSUCHE = 2","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"VERSUCHE 3 -> 4","datei":"tools/zeit-wiederholung.mjs","suche":"export const VERSUCHE = 3","ersetze":"export const VERSUCHE = 4","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Schleife: eine Wiederholung zu wenig (< versuche - 1)","datei":"tools/zeit-wiederholung.mjs","suche":"nr < versuche;","ersetze":"nr < versuche - 1;","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Schleife: eine Wiederholung zu viel (<= versuche)","datei":"tools/zeit-wiederholung.mjs","suche":"nr < versuche;","ersetze":"nr <= versuche;","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Urteil umgekehrt (!gelingt)","datei":"tools/zeit-wiederholung.mjs","suche":"if (gelingt(ergebnis))","ersetze":"if (!gelingt(ergebnis))","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Urteil immer wahr (kein Rot mehr bei +30 %)","datei":"tools/zeit-wiederholung.mjs","suche":"if (gelingt(ergebnis))","ersetze":"if (true || gelingt(ergebnis))","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Misserfolg meldet gelungen","datei":"tools/zeit-wiederholung.mjs","suche":"return { gelungen: false, ergebnis: alle[alle.length - 1], alle }","ersetze":"return { gelungen: true, ergebnis: alle[alle.length - 1], alle }","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Misserfolg liefert ersten statt letzten Versuch","datei":"tools/zeit-wiederholung.mjs","suche":"ergebnis: alle[alle.length - 1], alle }","ersetze":"ergebnis: alle[0], alle }","tests":["node tools/zeit-wiederholung.test.mjs"]},
+  {"name":"Erfolg meldet nicht gelungen","datei":"tools/zeit-wiederholung.mjs","suche":"return { gelungen: true, ergebnis, alle }","ersetze":"return { gelungen: false, ergebnis, alle }","tests":["node tools/zeit-wiederholung.test.mjs"]}
 ]

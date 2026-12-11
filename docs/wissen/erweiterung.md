@@ -122,7 +122,7 @@ für `amazon.js` nach; Zugang und Kanal stimmten danach, „🇩🇪 Deutsch" bl
 zeigte es auf die Zehntelsekunde: 19,896 s nach dem Wechsel „✕ kein Deutsch", 0,18 s später
 wieder „Deutsch" mit zwölf Folgen „Deutsch Dialogue Boost" — die Tonspuren von Staffel 3. Der
 **Mitleser** (`amazon-leser.js`) las den Hydration-Block aus dem DOM und stempelte ihn mit der
-neuen Adresse; `hydrationFinger()` enthält den Pfad, also las er bei jedem Wechsel denselben
+neuen Adresse; `hydrationFinger()` (Stand 11.12.2026: entfallen, Commit 141e692d8) enthält den Pfad, also las er bei jedem Wechsel denselben
 alten Block „neu". Seit 4.20.9 liest er den DOM-Block nur auf der geladenen Seite
 (`startPfad`); nach einem Wechsel holt `ausNachgeholterSeite()` die neue Seite, liest den Block aus
 der Antwort und reicht den Quelltext an `amazon.js` weiter — ein Abruf statt zwei.
@@ -1844,8 +1844,8 @@ Daniel: „man kann die extension einfach alle staffeln durchgehen und melden la
 (wenn nicht bereits getan), das geht schneller und ist sowieso das ziel alles zu melden".
 
 Seit 4.21.8 prüft sie die angezeigte Staffel, wenn dort etwas offen ist, und geht danach jede
-noch nicht besuchte Staffel im Menü durch (`selbstStaffelnBesucht`, Schlüssel über
-`menueSchluessel()`, weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
+noch nicht besuchte Staffel im Menü durch (`selbstStaffelnBesucht` [Stand 11.12.2026: entfallen, Commit acf0d1864], Schlüssel über
+`menueSchluessel()` [Stand 11.12.2026: entfallen, Commit acf0d1864], weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
 unterscheiden). Ein Lauf ohne neue Meldung macht die Staffel fertig (`selbstStaffelnGeprueft`),
 sonst drehte eine uneinheitliche Randprobe endlos.
 
@@ -1875,7 +1875,7 @@ Konsole — Daniel hielt das stille Ende für ein Hängen.
 - **Der Zuordner liest `staffel` in Netflix' Zählung, sobald die Meldung Netflix' Staffelliste
   trägt** (`ordneMeldungZu`: `anbieter.seq === meldung.staffel`). Bei Titeln, deren Folgen nur
   Nummern als Titel haben, ist das der einzige Weg (Daniel). Bei unklarer eigener Staffel geht
-  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`), ohne
+  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`; Stand 11.12.2026: entfallen, Commit 255e6cec1), ohne
   `titelId`.
 - **Der Staffelname aus dem Menü geht mit jeder Meldung hinaus** — in der Notiz („— Netflix:
   Golden Wind") und als `staffelText`. Dabei gemessen: Die Notiz der Einzelmeldung lautete
@@ -1924,7 +1924,7 @@ sind wie im Menü, der Leser nichts mehr nachlädt (`leserLaedtNach`, aus dem Ab
 Liste drei Sekunden ruht; nach 40 Sekunden geht es mit dem weiter, was da ist (Spur
 „gesammelt"). Danach prüft `selbstStartenSchritt()` jede Staffel mit offenen Folgen über
 `DURCHLAUF.folgen = gruppe` — die Leser-Liste bleibt über die Player-Besuche hinweg erhalten, das
-Menü wird nicht mehr angefasst. Die Menü-Logik (`menueSchluessel`, `naechsteOffeneNetflixStaffel`,
+Menü wird nicht mehr angefasst. Die Menü-Logik (`menueSchluessel`, `naechsteOffeneNetflixStaffel` [Stand 11.12.2026: beide entfallen, Commit acf0d1864],
 Wechsel-Warten) ist entfernt.
 
 **Nachtrag 4.22.2 (24.09.2026): „Offen" entscheiden die Folgenkennungen, nicht die Zuordnung.**
@@ -1951,7 +1951,7 @@ Die Staffeln stammen aus `seasons` im Quelltext. Gemessen am 25.09.2026 an Narut
 
 Suchaufträge überspringt der Durchgang (seit 31.10.2026 nicht mehr, siehe „Durchgang durch Suchaufträge“); welcher Treffer gemeint ist, entscheidet Daniel. Hängt eine Seite eine Minute, wird sie übersprungen. Das Ende steht im Dialog, der Verlauf im Bericht unter `durchgang`. Zwei Fallen, beide im Sandkasten gefunden (`amazon-durchgang.test.cjs`):
 
-- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`) sprang der Durchgang zweimal und ließ eine Staffel aus.
+- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`; Stand 11.12.2026: entfallen, Commit 733c3df73) sprang der Durchgang zweimal und ließ eine Staffel aus.
 - Die Amazon-Sandkästen stellen die Uhr je `setInterval` um 500 ms vor. Ein zusätzliches Intervall ließ in `amazon-uebersicht.test.cjs` die Zeit doppelt so schnell laufen. Der Durchgang taktet deshalb über eine `setTimeout`-Kette.
 
 
@@ -2331,7 +2331,7 @@ Shin-chan, Cyberpunk: Edgerunners 2, Fool Night) kommen als Verdachtsquelle `fol
 - **Staffel-Unschärfe:** Cartoon-Serien tragen `staffelUnscharf: true` und `hinweis` (TMDB zählt Gesamtfolgen; der Anbieter kann anders schneiden, z. B.
   Avatar Buch 1–3). Die Erweiterung zeigt das Feld noch nicht (nur `pruefstand.json` `ziele[].hinweis`); der Zuordner ordnet nur zu, wenn die Folgenzahl
   stimmt (`ordneNachStaffelliste`), eine unpassende Meldung bleibt unzugeordnet statt falsch belegt zu werden.
-- **Zuordner:** `titelId` negativ verwirft der Worker (`zahlOrNull`); der Zuordner findet den Cartoon dann über die Adresse. Kein Worker-Deploy nötig.
+- **Zuordner:** `titelId` negativ verwirft der Worker (`zahlOderNull`); der Zuordner findet den Cartoon dann über die Adresse. Kein Worker-Deploy nötig.
 - Bugfix nebenbei: `geprueftePrime` las `- anilistId: -…` (Cartoon-Handbelege) nicht und warf deren Adressen mit dem Vorgänger zusammen.
 
 ## Stichprobe 50 + 50: Stimmt JustWatch bei Cartoons? (11.10.2026, Schalter bleibt aus)
@@ -2625,9 +2625,9 @@ Daniel (Prime, 23:27 „Vom Landei zum Schwertheiligen“ Staffel 2; 23:29/23:32
 Nur die Erweiterung ändert sich; Worker und D1-Schema bleiben. Neue Dateien: `extension/prime-durchgang-suche.js` (reine Rechnung auf dem Lauf-Objekt), `extension/prime-treffer-kopf.js`.
 
 - **Staffeln einer ASIN (Miraculous):** Das Dropdown führt 24 Staffeln plus „Tagebuch Besonders“ und „Besonders“ unter B0B6HHFR44. Der Plan hielt nur Kennungen und verwarf jede zweite Staffel derselben ASIN. Ein Planeintrag ist jetzt die Kennung (erste Staffel dieser ASIN) oder `<Kennung><Query des seasonLink>` (`?ref_=atv_dp_season_select_sN`); `amazon-leser.js` reicht dafür `link` durch, `frameFertig` zusätzlich `gewaehlt`. Das ist dieselbe Unterscheidung, mit der der Leser Sammel-Kennungen (JoJo) pro Seite trennt (`staffelAusAdresse`). **Nicht gemessen:** Wie die echte Miraculous-Seite die 26 Einträge benennt, wurde von hier aus nicht abgerufen; die Fixture im Test (`amazon-durchgang.test.cjs`) ist nach dem Aufbau der Zexal-Fixture und Daniels Beschreibung gebaut. Zeigt der Durchgang bei Miraculous weniger als 26 Seiten, nennt das Tagebuch des Berichts (`durchgang-plan`) die gefundenen Einträge. Von Hand geöffnete Seiten melden weiter nur die gezeigte Staffel; ein „Alle Staffeln dieser Seite“ ohne Durchgang gibt es nicht.
-- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`, frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
+- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`; Stand 11.12.2026: entfallen, Commit 566991de2; frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
 - **Übersicht der Suchseite:** Die Kästen sind vorbefüllt (auch bei „ähnlich“) und dienen als Ausschluss, darüber steht „Alles angehakt – nimm ab, was nicht zum Titel gehört.“ Die Jahreswarnung („Diese Seite ist von …“) entfällt auf Seiten der bestätigten Auswahl (Ribbit: deutsche Fassung 2020, Film von 2014).
-- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`, vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
+- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`; Stand 11.12.2026: `sucheFrame` entfallen, Commit 566991de2; vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
 - **Frame-Tagebuch:** Scheitert ein Frame, trägt die Antwort seine letzten acht Knopftexte mit Millisekunden seit Seitenstart (`tagebuch`), die Spur `durchgang-seite` im Bericht zeigt sie.
 
 ## Suchaufträge sind nur noch eine Auswahl (20.11.2026)
@@ -2734,7 +2734,7 @@ Nachtrag 16.11.2026 (Endzeile): `besucht` der Endzeile nennt Zähler plus zurüc
 
 ## Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
 
-Anlass: Der Klick auf „Anime-Kalender N“ (Netflix) wartete bis zu 1,5 s, weil `dialogOeffnen()` je Titel `?gemeldet=` fragte (98 bis 230 Anfragen je Klick). Jetzt: Worker-Route `?gemeldet-liste=<Endungen>&vor=<Anfang>` (`worker/src/pruefung-gemeldet-sammel.ts`, Riegel 400 Adressen, Edge-Cache 120 s, Schlüsselabfragen in `DB.batch`), Client `akGemeldetSammel` in `netflix-uebernahme.js:86` (den Namen `akMeldungenSammeln` gibt es im Code nicht). Der Dialog öffnet sofort mit dem bekannten Stand und zeichnet sich mit der einen Antwort neu (`dialogNeuZeichnen`); ein Worker ohne die Route (403) löst den Rückfall je Reihe aus. Nicht umgestellt: `akNetflixUebernahme` und Disney+ (`frischGemeldet`, je Adresse, 30 Minuten in `localStorage` gemerkt, Takt statt Klick), ADN (eine Adresse je Seite), Amazon (`?zaehlen=1`, eine Anfrage).
+Anlass: Der Klick auf „Anime-Kalender N“ (Netflix) wartete bis zu 1,5 s, weil `dialogOeffnen()` je Titel `?gemeldet=` fragte (98 bis 230 Anfragen je Klick). Jetzt: Worker-Route `?gemeldet-liste=<Endungen>&vor=<Anfang>` (`worker/src/pruefung-gemeldet-sammel.ts`, Riegel 400 Adressen, Edge-Cache 120 s, Schlüsselabfragen in `DB.batch`), Client `akGemeldetSammel` in `netflix-uebernahme.js:86` (den Namen `akMeldungenSammeln` gibt es im Code nicht; Stand 11.12.2026: entfernt, Commit 86570652a). Der Dialog öffnet sofort mit dem bekannten Stand und zeichnet sich mit der einen Antwort neu (`dialogNeuZeichnen`); ein Worker ohne die Route (403) löst den Rückfall je Reihe aus. Nicht umgestellt: `akNetflixUebernahme` und Disney+ (`frischGemeldet`, je Adresse, 30 Minuten in `localStorage` gemerkt, Takt statt Klick), ADN (eine Adresse je Seite), Amazon (`?zaehlen=1`, eine Anfrage).
 Zählweise: Ob D1 eine `batch`-Anweisung einzeln oder den Aufruf als Ganzes zählt, ist offen (`pruefung-speichern.ts` sagt einzeln); der Test hält darum die Aufrufe klein (16 Batches zu höchstens 50 bei 400 Adressen) und beweist die Zählung nicht.
 
 ## Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)

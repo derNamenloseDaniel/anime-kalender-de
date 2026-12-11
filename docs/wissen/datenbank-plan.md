@@ -54,6 +54,8 @@ der nicht mehr belegbar ist, muss von Hand gelöscht werden (Overgeared: `212888
 kostet **jede Antwort** 554 kB.
 Nutzen: Ausfälle weg, Antwortkosten weg.
 
+**Stand 11.12.2026: nicht gebaut** als Tabellen. `data/synchro-historie.json`, `data/news-historie.json`, `data/quellen-historie.json` und `data/folgen-zuordnung.json` sind weiter Merge-JSON (`git ls-files data/synchro-historie.json data/news-historie.json data/quellen-historie.json data/folgen-zuordnung.json` listet alle vier). `tools/bestand-db.mjs` liest nur `data/synchro-historie.json` in die Tabelle `historie` (`tools/bestand-db.mjs:43` und `:54`).
+
 ### Stufe 2 — Bestand als Schema
 `titel`, `release`, `event`, `stream`, `quelle`, `beleg`, `ankuendigung`, `slot` mit
 **Fremdschlüsseln**. Der Bau wird zu Abfragen; Zusicherungen werden SQL statt Quelltext-Regex.
@@ -61,15 +63,21 @@ Der heutige Fehler wäre hier aufgefallen: Ein deutscher Crunchyroll-Slot **ohne
 ist eine verletzte Zusicherung, kein stilles Loch.
 Nutzen: die 68 % bewegter Masse werden indiziert; genau diese Fehlerklasse verschwindet.
 
+**Stand 11.12.2026: teilweise.** `tools/bestand-db.mjs` legt fünf Tabellen an (`titel`, `stream`, `release`, `slot`, `historie`; `tools/bestand-db.mjs:36-43`), nicht die acht des Plans (`event`, `quelle`, `beleg`, `ankuendigung` fehlen). Der Bau wird nicht aus Abfragen erzeugt (`git grep -n sqlite -- pipeline shared web` ist leer); die Zusicherungen stehen weiter in `pipeline/check-logic.ts`.
+
 ### Stufe 3 — Publish aus Abfragen
 `public/data/*.json` je Ansicht aus der DB geschrieben, mit `stand`/ETag. Heute lädt die Seite
 möglicherweise Dateien mit, die sie nie zeigt (`anisearch.json` 10 MB).
 Nutzen: Ladevolumen und Bauzeit sinken; messbar am ausgelieferten Umfang.
 
+**Stand 11.12.2026: nicht gebaut** (`public/data/*.json` schreibt weiter die Pipeline, siehe Prüfung bei Stufe 2). Die Beispieldatei `anisearch.json` liegt nicht in `public/data/`, sondern unter `data/anisearch.json` (29,7 MB, `ls -l data/anisearch.json`); `git ls-files public/data | grep anisearch` ist leer.
+
 ### Stufe 4 — D1 für das Belegmodell
 `Quelle → Lesung → Snapshot (R2)`; „Sicherheit der Angaben" wird `COUNT(DISTINCT artikel)`. Der
 Worker hat D1 bereits (Prüfungen, Lauf-Status).
 Wartet auf Daniels Entscheidungen (öffentlicher Bucket? Schreibweg?).
+
+**Stand 11.12.2026: teilweise.** Gebaut ist nur die Ablage: R2-Bucket `BELEGE`, je Lesung eines Artikels Bild und HTML, privat, Zugriff über `/beleg` mit `LAUF_TOKEN` (`worker/wrangler.toml:66-70`), dazu `STAND` für den gebauten Datenstand (`worker/wrangler.toml:73-75`). Das Belegmodell in D1 mit `COUNT(DISTINCT artikel)` ist nicht gebaut (`git grep -n "COUNT(DISTINCT" -- worker shared pipeline` trifft nur `worker/einmalig/titel-zeile-verlust.sql:23`, eine Einmalabfrage).
 
 ### Stufe 5 — `status.md` teilen
 **Vorgezogen am 02.10.2026, ohne DB:** Offenes bleibt in `status.md` (23 kB), Erledigtes und die
@@ -78,6 +86,8 @@ zu machen.
 Die **Liste** wird Daten (Stufe 1), die **Anlässe und Lehren** bleiben Text und wandern nach
 `docs/wissen/` (dort gibt es den Ort schon). Nicht in eine Tabelle gezwungen: Prosa mit
 Begründungen ist kein Bestand.
+
+**Stand 11.12.2026:** Die Trennung hält, die Größen nicht mehr: `status.md` misst 108.673 Byte (`wc -c status.md`), `docs/archiv/status-archiv.md` 587.503 Byte (`wc -c docs/archiv/status-archiv.md`). Die Liste der offenen Punkte ist weiter Text, keine Tabelle.
 
 ## Was ausdrücklich nicht passiert
 
@@ -94,3 +104,5 @@ Begründungen ist kein Bestand.
 (`titles.json`, `releases.json`, `data/crunchyroll.json`, `data/synchro-historie.json`) und kennt
 eine erste Frage: **deutsche Crunchyroll-Slots, zu deren Serie kein deutscher Weg im Bestand
 steht.** Genau dieser Fall (Overgeared, 02.10.2026) hat den Anlass gegeben.
+
+**Stand 11.12.2026:** Gebaut: `tools/bestand-db.mjs` liest zusätzlich `public/data/ohne-synchro.json` (Zeile 51) und kennt drei Fragen, `--frage slots` (Zeile 112), `--frage ohne-stream` (140) und `--frage dub` (144); Aufruf `npm run db:bestand` (`package.json:16`), Test `tools/bestand-db.test.mjs`, `data/bestand.sqlite` steht in `.gitignore:43`. Die Zahlen des Plans (02.10.2026) bleiben Geschichte; heute: `git ls-files pipeline | grep -c '^pipeline/[^/]*$'` ergibt 1285 Dateien (Plan: 182), `pipeline/check-logic.ts` hat 526.848 Byte (`wc -c`; Plan: 366 kB).

@@ -30,6 +30,13 @@
       "seit": "2026-12-06"
     },
     {
+      "titel": "Nukitashi: Welcome to Love Island!",
+      "id": 174188,
+      "anbieter": "disc",
+      "start": "2026-12-10",
+      "seit": "2026-12-11"
+    },
+    {
       "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
       "id": 200929,
       "anbieter": "unbekannt",
@@ -465,13 +472,6 @@
     }
   ],
   "abgeloest": [
-    {
-      "titel": "Nukitashi: Welcome to Love Island!",
-      "id": 174188,
-      "anbieter": "disc",
-      "start": "2026-12-10",
-      "seit": "2026-11-10"
-    },
     {
       "titel": "Battle Through The Heavens: Battle Of The Two Emperors",
       "id": 219986,

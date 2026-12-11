@@ -3151,6 +3151,11 @@
       "am": "2026-12-07",
       "vorschlaege": 0
     },
+    "1082080": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "Webcomic-Feature, kein Anime"
+    },
     "1082110": {
       "am": "2026-12-07",
       "vorschlaege": 1
@@ -3373,15 +3378,33 @@
       "am": "2026-12-11",
       "vorschlaege": 1
     },
+    "1083682": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "Schuhkollektion, kein Termin, keine Preisaktion"
+    },
     "1083956": {
       "am": "2026-12-11",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1083973": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
+    },
     "1083974": {
       "am": "2026-12-11",
       "vorschlaege": 0,
       "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
+    },
+    "1084004": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1084039": {
+      "am": "2026-12-11",
+      "vorschlaege": 1
     },
     "1084050": {
       "am": "2026-12-11",
@@ -26076,6 +26099,27 @@
       "artikelId": "1079151",
       "artikel": "Drei »Frieren«-Minifiguren von Fern, Stark und Himmel vorgestellt",
       "quelle": "https://www.anime2you.de/news/1079151/drei-fern-stark-himmel-frieren-minifiguren/",
+      "veroeffentlicht": "2026-12-11",
+      "gelesenAm": "2026-12-11"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Der erste Kinofilm zu »The Apothecary Diaries«, der eine eigens von Originalautorin Natsu Hyuuga entworfene Geschichte erzählt, kommt am 30. März 2027 unter dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« auch in die deutschen Kinos – sowohl auf Deutsch als auch im Originalton.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083973",
+      "artikel": "»Apothecary Diaries«-Zeichnerinnen feiern Filmstart mit besonderen Bildern",
+      "quelle": "https://www.anime2you.de/news/1083973/the-apothecary-diaries-zeichnerinnen-feiern-kinostart/",
       "veroeffentlicht": "2026-12-11",
       "gelesenAm": "2026-12-11"
     }

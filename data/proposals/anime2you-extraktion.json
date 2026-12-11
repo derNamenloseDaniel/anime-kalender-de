@@ -3397,6 +3397,10 @@
       "vorschlaege": 0,
       "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
     },
+    "1084002": {
+      "am": "2026-12-11",
+      "vorschlaege": 2
+    },
     "1084004": {
       "am": "2026-12-11",
       "vorschlaege": 0,
@@ -3413,6 +3417,11 @@
     "1084087": {
       "am": "2026-12-11",
       "vorschlaege": 1
+    },
+    "1084091": {
+      "am": "2026-12-11",
+      "vorschlaege": 0,
+      "grund": "Netflix-Charts/Rankings ohne Deutschland-Bezug"
     }
   },
   "vorschlaege": [

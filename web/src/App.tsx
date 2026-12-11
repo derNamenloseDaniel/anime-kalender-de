@@ -4,7 +4,7 @@ import { useStartdaten } from './lib/start-daten.ts'
 import { useEinstellungenOffen } from './lib/einstellungen-offen.ts'
 import type { FilterState } from './lib/filters.ts'
 import { useKalenderFilter } from './lib/kalender-filter.ts'
-import { tasteZuSprung, zielDatum } from './lib/kalender-tasten.ts'
+import { behandleTaste } from './lib/kalender-tasten.ts'
 import { useFavorites, useHidden } from './lib/favorites.ts'
 import { speicherSichern } from './lib/newsletterSync.ts'
 import { useFavoritenAbgleich } from './lib/favoriten-abgleich.ts'
@@ -137,14 +137,7 @@ export default function App() {
 /** Wochen- und Monatssprünge per Tastatur (← → T), solange kein Textfeld den Fokus hat. */
 function useTastenSpruenge(route: ReturnType<typeof useRoute>[0], navigate: ReturnType<typeof useRoute>[1]) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = document.activeElement
-      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return
-      if (route.title) return
-      const ziel = zielDatum(tasteZuSprung(e, route.view), route.view, route.date, todayIso())
-      if (ziel === undefined) return
-      navigate({ date: ziel })
-    }
+    const onKey = (e: KeyboardEvent) => behandleTaste(e, document.activeElement?.tagName, route, todayIso(), navigate)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [route, navigate])

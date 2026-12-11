@@ -29,3 +29,24 @@ export function zielDatum(sprung: KalenderSprung | undefined, ansicht: string, d
   if (sprung === 'vor') return monat ? addMonths(datum, 1) : addDays(datum, 7)
   return heute
 }
+
+/** Ist das fokussierte Element ein Eingabefeld (input, textarea, select)? Dann gehören die Tasten dem Feld. */
+export function istEingabeElement(tagName: string | undefined): boolean {
+  const tag = tagName?.toLowerCase()
+  return tag === 'input' || tag === 'textarea' || tag === 'select'
+}
+
+/** Die ganze Entscheidung des Tasten-Hooks: nichts bei Eingabefokus oder offenem Titel, sonst Sprung und `navigate({ date })`. */
+export function behandleTaste(
+  e: KalenderTaste,
+  aktivTag: string | undefined,
+  route: { view: string; date: string; title?: number },
+  heute: string,
+  navigate: (ziel: { date: string }) => void,
+): void {
+  if (istEingabeElement(aktivTag)) return
+  if (route.title) return
+  const ziel = zielDatum(tasteZuSprung(e, route.view), route.view, route.date, heute)
+  if (ziel === undefined) return
+  navigate({ date: ziel })
+}

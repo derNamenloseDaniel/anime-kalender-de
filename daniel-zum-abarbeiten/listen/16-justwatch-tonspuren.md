@@ -1,13 +1,13 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-10. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-11. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-32 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+34 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
@@ -24,7 +24,9 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [Attack on Titan: Staffel 3](https://anime-kalender.de/#/datenbank?t=99147) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Attack-on-Titan) |
 | [Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion](https://anime-kalender.de/#/datenbank?t=101166) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Film/Is-It-Wrong-to-Try-to-Pick-Up-Girls-in-a-Dungeon-Arrow-of-the-Orion) |
 | [Karakai Jozu no Takagi-san: Staffel 2](https://anime-kalender.de/#/datenbank?t=107068) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja, ru` | [JustWatch](https://www.justwatch.com/de/Serie/karakaiShang-Shou-noGao-Mu-san) |
+| [Bofuri: I Don’t Want to Get Hurt, So I’ll Max Out My Defense. Staffel 2](https://anime-kalender.de/#/datenbank?t=116867) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, id, ja, th` | [JustWatch](https://www.justwatch.com/de/Serie/Tong-inohaXian-nanodeFang-Yu-Li-niJi-Zhen-rishitaitoSi-imasu) |
 | [Beauty Water](https://anime-kalender.de/#/datenbank?t=119978) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
+| [Tokyo Revengers: Christmas Showdown](https://anime-kalender.de/#/datenbank?t=142853) | crunchyroll | 🇩🇪 **Deutsch dabei** | `ar, de, en, es, fr, id, it, ja, pt, ru, th` | [JustWatch](https://www.justwatch.com/de/Serie/Tokyo-Revengers) |
 | [Lazarus](https://anime-kalender.de/#/datenbank?t=167336) | primevideo | 🇩🇪 **Deutsch dabei** | `ar, cs, de, en, es, fr, hi, hu, it, ja, kn, ml, pl, pt, ta, te, th, tr` | [JustWatch](https://www.justwatch.com/de/Serie/harlan-cobens-lazarus) |
 | [Saint Seiya: Die Krieger des Zodiac](https://anime-kalender.de/#/datenbank?t=102427) | crunchyroll | kein Deutsch | `en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Saint-Seiya-Knights-of-the-Zodiac-2019) |
 | [Sonic X Season 2](https://anime-kalender.de/#/datenbank?t=129610) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sonic-X) |

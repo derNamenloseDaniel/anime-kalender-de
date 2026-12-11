@@ -19,12 +19,14 @@ export interface Weckplan {
   abstandMin: number
   /** Der Wecker prüft den Eintrag auch im 5-Minuten-Cron, nicht nur zur vollen Stunde; wirklicher Takt dann `abstandMin`, aufgerundet auf ein Vielfaches von 5 Minuten. Ohne das Feld startet nur der Stunden-Cron. */
   auchImFuenfMinutenCron?: boolean
+  /** Ereignisarten (`event` der Läufe-API), die für Sperre und Abstand nicht zählen; fehlt das Feld, zählt jeder Lauf. */
+  ereignisseOhneSperre?: string[]
 }
 
 export const WECKPLAN: Weckplan[] = [
   { workflow: 'refresh-hourly.yml', abstandMin: 40 },
   // Nacht-Merger (ab 01.11.2026, F99): alle 20 min (F131: Abstand 15, weil der Start Sekunden nach dem Takt liegt; auch im 5-Minuten-Cron des Weckers); mergt höchstens drei freigegebene PRs je Lauf und endet nach wenigen Minuten (timeout 20).
-  { workflow: 'nacht-merger.yml', abstandMin: 15, auchImFuenfMinutenCron: true },
+  { workflow: 'nacht-merger.yml', abstandMin: 15, auchImFuenfMinutenCron: true, ereignisseOhneSperre: ['workflow_run'] },
   // Vorher 04:17 / 05:41 / 06:00 nach GitHub-Cron; der Tageslauf endet nach höchstens 75 Minuten, bevor der aniSearch-Katalog um 06:00 beginnt.
   { workflow: 'refresh-data.yml', stunden: [4], abstandMin: 600 },
   { workflow: 'refresh-weekly.yml', stunden: [5], wochentag: 1, abstandMin: 4320 },
@@ -72,6 +74,8 @@ export interface LaufStand {
   created_at?: string
   status?: string | null
   conclusion?: string | null
+  /** Ereignisart des Starts (`workflow_dispatch`, `schedule`, `workflow_run`, …). */
+  event?: string
 }
 
 /** So lange nach einem Abbruch (z. B. durch Concurrency) startet der Wecker denselben Workflow nicht gleich neu. */
@@ -82,7 +86,10 @@ const ABBRUCH_SCHUTZ_MIN = 30
  * abgebrochene Läufe zählen nur in den ersten `ABBRUCH_SCHUTZ_MIN` Minuten, bei `nachholen` nie — so holt der nächste Tag einen abgebrochenen Monatslauf nach, ein Lauf im selben Monat wird nicht wiederholt.
  * `null` im Altersfall (keine Läufe) heißt: starten.
  */
-export function startErlaubt(workflow: string, laeufe: LaufStand[], jetzt: Date, plan: Weckplan[] = WECKPLAN): boolean {
+export function startErlaubt(workflow: string, alleLaeufe: LaufStand[], jetzt: Date, plan: Weckplan[] = WECKPLAN): boolean {
+  // Ereignisläufe (Nacht-Merger: `workflow_run`) sperren nicht und setzen den Abstand nicht neu: sie scannen ohne offenen PR nichts, der Wecker-Lauf prüft alle (11.12.2026: über eine Stunde kein Start).
+  const ohne = plan.find((p) => p.workflow === workflow)?.ereignisseOhneSperre ?? []
+  const laeufe = alleLaeufe.filter((l) => !ohne.includes(l.event ?? ''))
   const nachholen = plan.find((p) => p.workflow === workflow)?.nachholen === true
   if (laeufe.some((l) => l.status === 'in_progress' || l.status === 'queued' || l.status === 'pending' || l.status === 'waiting')) return false
   // Abgebrochen = unvollständig, nicht leer (28.11.2026: 7 von 8 Jobs grün, doch der Abbruch sperrte den Montagslauf über 3 Tage). Preis: der Slot fährt nach einem fast vollständigen Lauf alle Familien erneut.

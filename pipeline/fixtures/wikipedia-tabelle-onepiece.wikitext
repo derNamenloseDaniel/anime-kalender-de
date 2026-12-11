@@ -1,0 +1,29 @@
+{| class="wikitable zebra toptextcells defaultright col3center col4center col7center"
+|-
+! Nr.<br /><small style="font-weight:normal;">(<abbr title="gesamt">ges.</abbr>)</small>
+! Nr.<br /><small style="font-weight:normal;">(<abbr title="Staffel">St.</abbr>)</small>
+! Deutscher Titel
+! Originaltitel
+! class="nowrap"| Erstausstrahlung<br />Japan
+! class="nowrap"| Deutschsprachige<br />Erstausstrahlung
+! Deutscher Titel<br />([[Netflix]]-Synchro)
+! class="nowrap"| Deutschsprachige<br />Erstveröffentlichung<br />(Netflix-Synchro)
+|-
+| 1
+| 1
+| '''Hier kommt Ruffy, der künftige König der Piraten!'''
+| {{lang|ja|俺はルフィ！海賊王になる男だ！}}<br />(Ore wa Rufi! Kaizoku Ō ni Naru Otoko da!)
+| 20. Okt. 1999
+| 22. Apr. 2003
+| Ich bin Luffy! Der zukünftige König der Piraten!!
+| 15. Nov. 2025
+|-
+| 2
+| 2
+| '''Piratenjäger Lorenor Zorro'''
+| {{lang|ja|大剣豪現る！海賊狩りロロノア・ゾロ}}<br />(Dai Kengō Arawaru! Kaizoku Gari Roronoa Zoro)
+| 17. Nov. 1999
+| 23. Apr. 2003
+| Auftritt des großen Schwertkämpfers! Piratenjäger Roronoa Zoro!
+| 15. Nov. 2025
+|}

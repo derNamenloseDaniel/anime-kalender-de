@@ -14,10 +14,15 @@ gleich('Die Blu-ray ist mit deutscher und japanischer Sprachausgabe geplant.', '
 gleich('ProSieben MAXX zeigt die Serie erneut mit deutscher Vertonung.', 'ja')
 gleich('Alle Episoden mit japanischer und deutscher Sprachausgabe.', 'ja')
 gleich('Die Serie startet mit deutscher Sprachfassung.', 'ja')
+gleich('Der Film kann bis zum 31. Dezember 2026 ohne Mehrkosten mit deutscher und japanischer Sprachausgabe angesehen werden.', 'ja')
 
 console.log('\nVerneinung (kein ja):')
 gleich('Die Disc erscheint ohne deutsche Sprachausgabe.', 'unklar')
 gleich('Es gibt keine deutsche Vertonung.', 'unklar')
+gleich('Keine Blu-ray mit deutscher Sprachausgabe.', 'unklar')
+gleich('Ohne Untertitel und ohne Extras mit deutscher Vertonung.', 'unklar')
+gleich('Kein Anime mit deutscher Sprachausgabe.', 'unklar')
+gleich('Ohne Mehrkosten, aber ohne deutsche Sprachausgabe.', 'unklar')
 gleich('Die deutsche Sprachausgabe fehlt noch.', 'unklar')
 gleich('Die Serie erscheint nur mit japanischer Sprachausgabe.', 'unklar')
 

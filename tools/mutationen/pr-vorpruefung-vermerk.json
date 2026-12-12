@@ -1,0 +1,14 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Vermerk-Weiche in pruefeText entfernt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "    if (istVermerkt(pfad, text)) continue\n", "ersetze": "" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Vermerk-Weiche gedreht", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (istVermerkt(pfad, text)) continue", "ersetze": "if (!istVermerkt(pfad, text)) continue" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "jede Zeile -> irgendeine Zeile", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "zeilen.every((z)", "ersetze": "zeilen.some((z)" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Leer-Zeilen-Riegel weg", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "zeilen.length > 0 && ", "ersetze": "" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Zeilenfilter immer wahr", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "filter((z) => z.includes(pfad))", "ersetze": "filter((z) => z.includes(''))" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "nur Wörter aus wissen-pfade", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "const VERMERK = [UEBERHOLT, ENTFAELLT]", "ersetze": "const VERMERK = [UEBERHOLT]" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "nur entfällt/fällt weg", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "const VERMERK = [UEBERHOLT, ENTFAELLT]", "ersetze": "const VERMERK = [ENTFAELLT]" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "„fällt weg“ nicht erkannt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "|[fF]ällt weg)", "ersetze": "|[fF]ällt wegg)" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "„entfällt“ nicht erkannt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "(?:[eE]ntfällt|", "ersetze": "(?:[eE]ntfälltt|" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Wortanfang nicht verankert", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "export const ENTFAELLT = /(?<!\\p{L})", "ersetze": "export const ENTFAELLT = /" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
+  { "name": "Wortende nicht verankert", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "weg)(?!\\p{L})/u", "ersetze": "weg)/u" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] }
+]

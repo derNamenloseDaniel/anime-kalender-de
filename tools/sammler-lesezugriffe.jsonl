@@ -102,3 +102,4 @@
 {"datei":"pipeline/check-lib-direkt-aa.ts","liest":"data/luecken-titel.json","grund":"Attrappe lies() bzw. selbst angelegte Datei in der Wegwerf-Wurzel (AK_ROOT unter os.tmpdir()), nie der Bestand im Repo"}
 {"datei":"pipeline/check-lib-direkt-r.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
 {"datei":"pipeline/check-handbeleg-hinter-toggle.ts","liest":"data/anisearch-dubs.json","grund":"dynamischer Import nur für setzeMarkenFuerPruefung: setzt eine leere Markenliste in einer Kulisse (AK_ROOT), liest die Datei nicht"}
+{"datei":"pipeline/check-fetch-pruefungen-nahtstellen.ts","liest":"data/amazon-gti-belegt.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}

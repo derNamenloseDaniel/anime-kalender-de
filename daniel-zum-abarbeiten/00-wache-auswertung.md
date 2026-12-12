@@ -1330,3 +1330,13 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 **Wo sind echte Risiken und Lücken?** Warum der RTL+-Block entfiel, ist nicht nachgestellt: plausibel ist, dass die Sichtung 15 Tage alt ist und der Block deshalb ausläuft, belegt ist es nicht (kein `data/cache/` in diesem Lauf). Nur drei der zehn Disc-Doppel wurden einzeln gegen ihren `vol`-Eintrag geprüft, und die Verteilung der 30 Termine auf die elf Blöcke ist nicht ausgezählt. Die `vol`-Einträge tragen die Termine jetzt allein; verschiebt sich ein Disc-Termin, fängt nur noch die Handpflege es auf.
 
 **Was läuft komplett falsch?** Nichts am Code belegt. Kein Pull Request: Die Disc-Bereinigung ist gewollt, der RTL+-Ablauf folgt vermutlich der Quelle. Zu prüfen bleibt, ob der nächste Bestandsbau Beyblade X RTL+ nicht zurückbringt und ob die `vol`-Einträge der betroffenen Titel die Disc-Daten vollständig tragen.
+
+## 12.12.2026, abends — Wache meldet erneut „30 Termine weniger“ (Lauf 49038167227, Issue #6678)
+
+**Was läuft korrekt.** Es ist derselbe Verlust wie im Lauf 48985950745 (#6663): Die Wache führt den Bestandsbau vom 12.12. 11:46 (`79f7652b`, `termine -30`) im 24-Stunden-Fenster noch auf; seitdem kamen nur +1 und −1 Termin (14:51, 16:34). Gemessen an der Wache-Ausgabe, kein neuer Verlust. `79f7652b` ist Vorfahr des `headSha` `f2ab4a4c`. Die Ursache steht oben (zehn Disc-Doppel, PR #6589, und Beyblade X auf RTL+). Briefkasten und alle Workflow-Fristen ✓.
+
+**Wo ist Verbesserungspotenzial?** Ein Verlust macht die Wache in jedem Lauf rot, solange er im 24-Stunden-Fenster liegt: zwei rote Läufe, zwei Issues (#6663, #6678) für ein Ereignis. Die Wache könnte einen Befund unterdrücken, den sie am Vortag schon gemeldet hat (gleicher Bau, gleiche Zahl).
+
+**Wo sind echte Risiken und Lücken?** Die Doppelmeldung kostet Aufmerksamkeit, und ein echter zweiter Verlust im selben Fenster ginge in der alten Zeile unter. Die Offen-Punkte vom Vormittag (RTL+-Ablauf, Verteilung der 30 Termine) sind unverändert nicht nachgestellt.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request.
